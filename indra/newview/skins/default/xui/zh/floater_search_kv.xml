@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Search" title="S24 搜尋"><line_editor name="kv_search" label="搜尋 Second Life，然後按 Enter" /></floater>

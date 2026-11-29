@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="simple_snapshot" title="ÖĞE FOTOĞRAFI"><button name="save_btn" label="Kaydet" /><button name="cancel_btn" label="İptal" /><button name="new_snapshot_btn" label="Fotoğraf çek" /></floater>

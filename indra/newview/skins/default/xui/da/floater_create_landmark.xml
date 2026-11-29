@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="create_landmark"><text name="name_label" value="Navn" /><button name="ok_btn" label="Ok" /><button name="cancel_btn" label="Annullér" /><string name="favorites_bar">Favoritlinjen</string><text name="title_label" value="Landmærke tilføjet" /><text name="folder_label" value="Gem dette landmærke i:" /><text name="new_folder_textbox">[secondlife:/// Opret ny mappe]</text><text name="notes_label" value="Mine noter" /></floater>

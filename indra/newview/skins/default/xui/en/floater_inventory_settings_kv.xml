@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_close="true"
+ can_minimize="true"
+ can_resize="false"
+ save_rect="true"
+ height="760"
+ width="500"
+ layout="topleft"
+ name="inventory_settings"
+ title="Inventory Settings">
+
+ <!-- The S24 Inventory Settings window: the same floater class (LLFloaterInventorySettings) and the same settings, drawn by one
+      view (kvinvsettings.cpp). The favourites check box and colour swatch stay here, hidden, because the class keeps them in step
+      and the colour picker belongs to the swatch. The floater is sized by its draw(). -->
+ <kv_invsettings_view
+  follows="all"
+  height="738"
+  layout="topleft"
+  left="0"
+  name="settings_view"
+  top="22"
+  width="500" />
+
+ <panel
+  follows="left|top"
+  height="10"
+  width="10"
+  layout="topleft"
+  left="0"
+  top="0"
+  name="state_holder"
+  visible="false">
+  <button height="20" width="20" layout="topleft" name="ok_btn" label="OK" />
+  <check_box
+   control_name="InventoryFavoritesColorText"
+   height="16"
+   layout="topleft"
+   name="favorites_color"
+   label="Colored text"
+   initial_value="false" />
+  <color_swatch
+   can_apply_immediately="true"
+   layout="topleft"
+   height="24"
+   label_height="0"
+   name="favorites_swatch"
+   width="44" >
+    <color_swatch.init_callback
+     function="ScriptPref.getUIColor"
+     parameter="InventoryFavoriteColor" />
+    <color_swatch.commit_callback
+     function="ScriptPref.applyUIColor"
+     parameter="InventoryFavoriteColor" />
+  </color_swatch>
+ </panel>
+</floater>

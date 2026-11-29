@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="presets_camera_pulldown"><text name="Camera Presets">Kamera-Presets</text><button name="open_prefs_btn" label="Kamerafenster öffnen" tool_tip="Kamerafenster öffnen" /></panel>

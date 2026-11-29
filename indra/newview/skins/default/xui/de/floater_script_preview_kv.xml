@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview lsl text" title="SKRIPT: ROTATIONS-SKRIPT"><floater.string name="Title">Skript-Editor: [NAME]</floater.string><text name="path_txt">Dateipfad</text></floater>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_burst"><text name="burst_title">Prise en rafale</text><spinner name="burst_count_spinner" label="Photos" /><spinner name="burst_interval_spinner" label="Intervalle (s)" /><check_box name="burst_bracket_check" label="Bracketing d'exposition" /><spinner name="burst_ev_spinner" label="Pas EV" /><button name="burst_start_btn" label="Lancer la rafale" /></panel>

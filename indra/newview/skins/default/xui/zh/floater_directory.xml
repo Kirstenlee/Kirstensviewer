@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="directory" title="搜尋"><tab_container name="Directory Tabs"><panel name="panel_dir_people" label="人群" /><panel name="panel_dir_groups" label="群組" /><panel name="panel_dir_places" label="地點" /><panel name="panel_dir_events" label="活動" /><panel name="panel_dir_web" label="網頁" /><panel name="panel_dir_land" label="土地出售" /><panel name="panel_dir_classified" label="分類廣告" /></tab_container></floater>

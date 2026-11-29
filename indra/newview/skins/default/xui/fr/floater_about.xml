@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_about" title="À propos de Kirstens S24"><line_editor name="licence_filter" label="Filtrer les composants tiers" /></floater>

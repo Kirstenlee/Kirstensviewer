@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_burst"><text name="burst_title">Captura em rajada</text><spinner name="burst_count_spinner" label="Fotos" /><spinner name="burst_interval_spinner" label="Intervalo (s)" /><check_box name="burst_bracket_check" label="Variar exposição" /><spinner name="burst_ev_spinner" label="Passo EV" /><button name="burst_start_btn" label="Iniciar rajada" /></panel>

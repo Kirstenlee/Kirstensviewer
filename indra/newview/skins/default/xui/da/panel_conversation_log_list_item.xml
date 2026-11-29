@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="conversation_log_list_item"><icon name="voice_session_icon" tool_tip="Indeholdt en stemmesamtale" /><icon name="unread_ims_icon" tool_tip="Der kom beskeder, mens du var logget af" /><button name="delete_btn" tool_tip="Fjern denne post" /></panel>

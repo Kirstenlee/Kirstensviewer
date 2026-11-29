@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Sort Outfit"><menu_item_call name="expand" label="展開全部資料夾" /><menu_item_call name="collapse" label="摺疊全部資料夾" /><menu_item_check name="sort_favorites_to_top" label="最愛項目排在最上方" /><menu_item_check name="show_entire_outfit_in_search" label="搜尋時顯示整套裝扮" /></toggleable_menu>

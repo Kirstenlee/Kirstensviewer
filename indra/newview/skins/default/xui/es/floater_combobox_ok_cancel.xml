@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_combo"><button name="combo_ok" label="Aceptar" /><button name="combo_cancel" label="Cancelar" /><text name="combo_text">Elige una opción:</text></floater>

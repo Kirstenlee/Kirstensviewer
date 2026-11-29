@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="directory" title="Ara"><tab_container name="Directory Tabs"><panel name="panel_dir_people" label="Kişiler" /><panel name="panel_dir_groups" label="Gruplar" /><panel name="panel_dir_places" label="Yerler" /><panel name="panel_dir_events" label="Etkinlikler" /><panel name="panel_dir_land" label="Arazi Satışları" /><panel name="panel_dir_classified" label="İlanlar" /><panel name="panel_dir_web" label="Web" /></tab_container></floater>

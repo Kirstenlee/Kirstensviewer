@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview_texture"><floater.string name="Copy">Копировать в инвентарь</floater.string><floater.string name="Title">Просмотр текстуры: [NAME]</floater.string></floater>

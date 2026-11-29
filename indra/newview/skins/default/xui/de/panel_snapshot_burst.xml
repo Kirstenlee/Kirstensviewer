@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_burst"><text name="burst_title">Serienaufnahme</text><spinner name="burst_count_spinner" label="Aufnahmen" /><spinner name="burst_interval_spinner" label="Intervall (s)" /><check_box name="burst_bracket_check" label="Belichtungsreihe" /><spinner name="burst_ev_spinner" label="EV-Schritt" /><button name="burst_start_btn" label="Serie starten" /></panel>

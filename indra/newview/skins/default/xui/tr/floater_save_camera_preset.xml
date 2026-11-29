@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="save_camera_preset" title="Kamera Ön Ayarını Kaydet"><string name="btn_label_save">Kaydet</string><string name="btn_label_replace">Değiştir</string><button name="save" label="Kaydet" /><button name="cancel" label="İptal" /><radio_group name="radio_save_preset"><radio_item name="new_preset" label="Yeni ön ayar kaydet" /><radio_item name="replace_preset" label="Ön ayarı değiştir" /></radio_group></floater>

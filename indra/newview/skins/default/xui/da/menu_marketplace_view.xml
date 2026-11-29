@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_marketplace_sort"><menu_item_check name="sort_by_name" label="Sortér efter navn" /><menu_item_check name="sort_by_recent" label="Sortér efter nyeste" /><menu_item_check name="sort_by_stock_amount" label="Sortér efter lagerantal (lavt til højt)" /><menu_item_check name="show_only_listing_folders" label="Vis kun opslagsmapper" /></toggleable_menu>

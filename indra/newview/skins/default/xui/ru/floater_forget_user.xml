@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="ЗАПОМНЕННЫЕ ИМЕНА"><button name="forget" label="Забыть" label_selected="Забыть" /><check_box name="delete_data" label="Удалить и локальные данные этого имени" tool_tip="Удаляет локальные файлы: историю чата, снимок экрана последнего сеанса, cookie браузера, историю телепортов, настройки панелей инструментов и т. д. Некоторые локальные файлы общие для разных гридов." /></floater>

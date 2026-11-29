@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview lsl text" title="KOMUT DOSYASI: DÖNDÜRME KOMUT DOSYASI"><floater.string name="Title">Komut Dosyası Düzenleyici: [NAME]</floater.string><text name="path_txt">Dosya yolu</text></floater>

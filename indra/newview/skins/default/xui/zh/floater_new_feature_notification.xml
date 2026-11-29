@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_new_feature_notification" title="新功能"><floater.string name="title_txt_inventory">收納區新功能</floater.string><floater.string name="description_txt_inventory">現在你可以將物品與資料夾標示為最愛。標為最愛的物品會出現在收納區的「最愛」分頁，且預設會在收納區主檢視中以星號突顯。</floater.string><text name="title_txt">新功能</text><text name="description_txt">功能說明</text><button name="close_btn" label="知道了！" /></floater>

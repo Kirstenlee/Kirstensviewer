@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="profile_permissions"><button name="perms_btn_ok" label="Ok" /><button name="perms_btn_cancel" label="Annullér" /><text name="perm_description" value="Tillad personen at:" /><check_box name="online_check" label="Se, når jeg er online" /><check_box name="map_check" label="Finde mig på verdenskortet" /><check_box name="objects_check" label="Redigere, slette eller tage mine objekter" /></floater>

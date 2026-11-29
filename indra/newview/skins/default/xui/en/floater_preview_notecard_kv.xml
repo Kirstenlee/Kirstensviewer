@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_resize="true"
+ default_tab_group="1"
+ height="660"
+ layout="topleft"
+ min_height="480"
+ min_width="420"
+ name="preview notecard"
+ help_topic="preview_notecard"
+ title="NOTECARD:"
+ width="520">
+    <floater.string
+     name="no_object">
+        Unable to find object containing this notecard.
+    </floater.string>
+    <floater.string
+     name="not_allowed">
+        You do not have permission to view this notecard.
+    </floater.string>
+    <floater.string
+     name="Title">
+        Notecard Preview: [NAME]
+    </floater.string>
+
+    <!-- One custom-drawn view (kvnotepreview.cpp, KVNoteView) holds the name, the strips round the text, the buttons and the
+         state line. It lays itself out to the size of the window and puts the real text editor and the description box where
+         they belong. There is no pop-out button: the Edit Outside button covers that. -->
+    <kv_note_view
+     follows="all"
+     height="638"
+     layout="topleft"
+     left="0"
+     name="note_view"
+     top="22"
+     width="520" />
+
+    <icon
+     follows="top|right"
+     height="18"
+     image_name="Lock"
+     layout="topleft"
+     left="440"
+     mouse_opaque="true"
+     name="lock"
+     top="4"
+     width="18" />
+
+    <!-- the three buttons keep the save, edit and delete logic of the classic window; they stay hidden and the view presses them -->
+    <button
+     follows="left|top"
+     height="20"
+     label="Edit..."
+     layout="topleft"
+     left="0"
+     name="Edit"
+     top="0"
+     visible="false"
+     width="20" />
+    <button
+     follows="left|top"
+     height="20"
+     label="Save"
+     layout="topleft"
+     left="0"
+     name="Save"
+     top="0"
+     visible="false"
+     width="20" />
+    <button
+     follows="left|top"
+     height="20"
+     label="Delete"
+     layout="topleft"
+     left="0"
+     name="Delete"
+     top="0"
+     visible="false"
+     width="20" />
+
+    <!-- the description and the text: the view puts these in their places -->
+    <line_editor
+     border_style="line"
+     border_thickness="1"
+     follows="left|top"
+     font="SansSerif"
+     height="22"
+     layout="topleft"
+     left="0"
+     max_length_bytes="127"
+     bg_color="0.02 0.04 0.07 1"
+     cursor_color="0.35 0.95 0.80 1"
+     text_color="0.91 0.93 0.97 1"
+     use_bg_color="true"
+     name="desc"
+     top="0"
+     width="100" />
+    <text_editor
+     type="string"
+     length="1"
+     embedded_items="true"
+     follows="left|top"
+     font="SansSerif"
+     height="200"
+     ignore_tab="false"
+     layout="topleft"
+     left="0"
+     max_length="65536"
+     name="Notecard Editor"
+     parse_urls="false"
+     spellcheck="true"
+     tab_group="1"
+     top="0"
+     use_color="true"
+     show_emoji_helper="true"
+     border_visible="false"
+     bg_readonly_color="0 0.169 0.212 1"
+     bg_writeable_color="0 0.169 0.212 1"
+     bg_focus_color="0 0.169 0.212 1"
+     text_color="0.576 0.631 0.631 1"
+     text_readonly_color="0.514 0.580 0.588 1"
+     cursor_color="0.576 0.631 0.631 1"
+     width="100"
+     word_wrap="true">
+        Loading...
+    </text_editor>
+</floater>

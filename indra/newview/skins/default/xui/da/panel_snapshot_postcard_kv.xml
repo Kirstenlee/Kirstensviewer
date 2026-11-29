@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_postcard"><panel name="state_holder"><button name="cancel_btn" label="Annullér" /></panel><string name="default_subject">Postkort fra [SECOND_LIFE].</string><string name="default_message">Se lige det her!</string><string name="upload_message">Sender...</string><text_editor name="msg_form">Skriv din besked her.</text_editor></panel>

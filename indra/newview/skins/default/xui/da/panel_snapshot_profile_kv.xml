@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_profile"><panel name="state_holder"><text name="title">Profil</text><button name="cancel_btn" label="Annullér" /></panel><check_box name="add_location_cb" label="Medtag placering" /></panel>

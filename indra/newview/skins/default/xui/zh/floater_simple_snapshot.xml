@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="simple_snapshot" title="物品快照"><button name="save_btn" label="儲存" /><button name="cancel_btn" label="取消" /><button name="new_snapshot_btn" label="拍照" /></floater>

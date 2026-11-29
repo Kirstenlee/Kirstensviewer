@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_people" label="Kişiler"><string name="searching_text">Arıyor...</string><button name="Search" label="Ara" /><scroll_list name="results"><column name="name" label="Ad" /></scroll_list><string name="not_found_text">Hiçbir Şey Bulunamadı.</string><text name="find">Arama terimlerini girin:</text><button name="prev_btn" tool_tip="Önceki sayfa" /><button name="next_btn" tool_tip="Sonraki sayfa" /></panel>

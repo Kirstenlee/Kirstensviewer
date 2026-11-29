@@ -1,0 +1,3253 @@
+# Traditional Chinese words for text drawn by code: english<TAB>context<TAB>translation
+mention		提及
+link		連結
+Widen this list		加寬這個清單
+ACTIVE		進行中
+LOG		記錄
+Conversation log and saved history		交談記錄與已儲存的歷史記錄
+Narrow this list		縮窄這個清單
+PINNED		已釘選
+HERE		此地
+GROUPS AND CONFERENCES		群組與多人聊天
+PEOPLE		人員
+1 person nearby		附近有 1 人
+[COUNT] people nearby		附近有 [COUNT] 人
+Draft:		草稿：
+OWN WINDOW		獨立視窗
+UNPIN		解釘
+PIN		釘選
+Keep this conversation at the top of the list		將這個交談固定在清單頂端
+Start a conversation		開始交談
+Sort, preferences, log and translation		排序、偏好設定、記錄與翻譯
+TALK		說話
+HOLD TO SPEAK		按住說話
+Speak with your microphone		用麥克風說話
+Everyone within chat range		聊天範圍內的所有人
+Private conversation		私人交談
+Online		上線
+Offline		離線
+Group conversation		群組交談
+Conference		多人聊天
+voice on		語音開啟中
+End this conversation		結束這個交談
+PUT BACK		移回主視窗
+CARD		資料卡
+Show or hide the person's card		顯示或隱藏此人的資料卡
+Show or hide the people in this conversation		顯示或隱藏這個交談的參與者
+HISTORY		歷史記錄
+Saved history of this conversation		這個交談已儲存的歷史記錄
+FIND		尋找
+Find in this conversation		在這個交談中尋找
+VIEW		檢視
+How messages are shown		訊息的顯示方式
+PERSON		此人
+Actions on this person		對此人採取動作
+ADD		加人
+Add someone to this conversation		新增某人到這個交談
+HANG UP		掛斷
+CALL		通話
+WHISPER		耳語
+SAY		說話
+SHOUT		吶喊
+Enter whispers (also Shift+Enter)		按 Enter 耳語（Shift+Enter 亦同）
+Enter says		按 Enter 以一般音量說話
+Enter shouts (also Ctrl+Enter)		按 Enter 吶喊（Ctrl+Enter 亦同）
+TRANSLATE: ON		翻譯：開
+TRANSLATE		翻譯
+Translate incoming chat		翻譯收到的聊天內容
+SEND		送出
+QUICK CHAT		快速聊天
+Esc closes		按 Esc 關閉
+offline message		離線訊息
+Change the order		變更排序方式
+SORT: NAME		排序：名稱
+SORT: DATE		排序：日期
+LOG WINDOW		記錄視窗
+The conversation log in its own window		在獨立視窗中顯示交談記錄
+FRIENDS TOP		朋友優先
+Friends listed before others		朋友排在其他人之前
+BLOCKED		已封鎖者
+Show people you have blocked		顯示你已封鎖的人
+IM		IM
+Group		群組
+Local		附近
+OPEN FILE		開啟檔案
+Open the saved transcript in your text editor		用文字編輯器開啟已儲存的交談內容
+REPLY (IM)		以 IM 回覆
+Open a conversation		開啟交談
+Saved history, read only		已儲存的歷史記錄（唯讀）
+< OLDER		< 較舊
+NEWER >		較新 >
+History is not available		無法取得歷史記錄
+Open in another history window: close that to read it here		已在另一個歷史記錄視窗開啟：關閉該視窗即可在此閱讀
+Loading...		載入中...
+Page [PAGE] of [COUNT]		第 [PAGE] 頁，共 [COUNT] 頁
+Nothing saved		沒有儲存任何內容
+blocked		已封鎖
+voice blocked		語音已封鎖
+text blocked		文字已封鎖
+Not on your friends list		不在你的朋友清單中
+friend		朋友
+Voice blocked by you		你已封鎖其語音
+Text blocked by you		你已封鎖其文字
+Blocked by you		你已封鎖此人
+PROFILE		個人檔案
+TELEPORT		邀請傳送
+REQUEST TP		請求傳送
+PAY		支付
+SHARE		分享
+MAP		地圖
+ZOOM IN		放大
+UNFRIEND		移除朋友
+ADD FRIEND		加為朋友
+INVITE...		邀請入群...
+UNBLOCK		解除封鎖
+BLOCK		封鎖
+REPORT		舉報
+PEOPLE HERE		此地的人
+PARTICIPANTS		參與者
+Hidden by a restriction		因限制而隱藏
+DISTANCE		距離
+NAME		名稱
+RECENT		最近
+Change the order of the list		變更清單的排序方式
+INFO		資訊
+Profile		個人檔案
+muted		已消音
+mod		主持
+MODERATOR		主持人
+MUTE ALL		全部消音
+Mute everyone's voice		將所有人的語音消音
+UNMUTE ALL		全部取消消音
+Allow everyone to speak		允許所有人說話
+UNMUTE		取消消音
+MUTE		消音
+The picked person's voice		所選人員的語音
+TEXT: OFF		文字：關
+TEXT: ON		文字：開
+Whether the picked person may type here		所選人員是否可以在此打字
+BAN...		禁入群組...
+Ban the picked person from the group		禁止所選人員進入這個群組
+Pick a person		請選擇一人
+CONVERSATIONS		交談
+INCOMING CALL		來電
+CALL	title	通話
+Incoming Call		來電
+System default		系統預設
+12-hour clock		12 小時制
+24-hour clock		24 小時制
+General, Moderate, Adult		一般、適度成人、完全成人
+General and Moderate		一般與適度成人
+General		一般
+Off		關閉
+On		開啟
+Show briefly		短暫顯示
+No group tags		不顯示群組標籤
+Only my group tag		僅我的群組標籤
+All group tags		所有群組標籤
+Starts local chat		開始附近聊天
+Affects movement (i.e. WASD)		控制移動（如 WASD）
+2 minutes		2 分鐘
+5 minutes		5 分鐘
+10 minutes		10 分鐘
+30 minutes		30 分鐘
+never		永不
+Use the default system browser for all links		所有連結都用系統預設瀏覽器
+Use the built-in browser for Second Life links only		僅 Second Life 連結用內建瀏覽器
+Use the built-in browser for all links		所有連結都用內建瀏覽器
+No Authentication		無驗證
+Username/Password		使用者名稱/密碼
+Do not proxy		不使用代理伺服器
+Use HTTP Proxy		使用 HTTP 代理伺服器
+Use SOCKS 5 Proxy		使用 SOCKS 5 代理伺服器
+Nearby chat		附近聊天
+Separate window		獨立視窗
+Limit by complexity		依複雜度限制
+Always show friends		一律顯示朋友
+Only show friends		僅顯示朋友
+Disabled		已停用
+FXAA		FXAA
+SMAA		SMAA
+Low		低
+Medium		中
+High		高
+Ultra		極高
+None		無
+Sun/Moon		日/月
+Sun/Moon + Projectors		日/月 + 投影物
+Sky and clouds		天空與雲
++ terrain		+ 地形
++ water		+ 水面
+Everything		全部內容
+Once		一次
+Static		靜態
+Static and dynamic		靜態與動態
+Realtime		即時
+1 (sky only)		1（僅天空）
+Khronos Neutral		Khronos Neutral
+ACES		ACES
+Hable (Uncharted 2)		Hable (Uncharted 2)
+Uchimura		Uchimura
+ACES (Fast)		ACES（快速）
+AgX		AgX
+Camera position		攝影機位置
+Avatar position		化身位置
+Never		永不
+Always		一律
+Ask		詢問
+Worn HUDs only		僅穿戴的 HUD
+Owned objects		自己的物件
+Friends' objects		朋友的物件
+Group objects		群組的物件
+Landowner objects		地主的物件
+Anyone's objects		任何人的物件
+All MOAP		所有 MOAP
+Moderate		中等
+Max		最大
+Small		小
+Large		大
+Open Conversations window		開啟交談視窗
+Pop up the message		彈出訊息
+Flash toolbar button		閃爍工具列按鈕
+No action		不動作
+Log and transcripts		記錄與交談內容
+Log only		僅記錄
+No log or transcripts		不保存記錄與內容
+Automatic		自動
+Language (restart)		語言（需重啟）
+Time format		時間格式
+Content I want to access		我要瀏覽的內容分級
+Show favorite locations on the login screen		在登入畫面顯示最愛地點
+Name tags		名稱標籤
+My name		我的名稱
+Usernames		使用者名稱
+Show username, like bobsmith123		顯示使用者名稱，例如 bobsmith123
+Display names		顯示名稱
+Check to use display names in chat, IM, name tags, etc.		勾選後在聊天、IM、名稱標籤等處使用顯示名稱
+Highlight friends		突顯朋友
+Highlight the name tags of your friends		突顯朋友的名稱標籤
+Group titles		群組頭銜
+Pressing letter keys		按下字母鍵時
+Away timeout		離開逾時
+Do Not Disturb response		請勿打擾回覆
+Maximum bandwidth (kbps)		最大頻寬（kbps）
+Use a custom port		使用自訂埠
+Port number		埠號
+Open web links in		網頁連結開啟方式
+Enable JavaScript		啟用 JavaScript
+Use an HTTP proxy for web pages		網頁使用 HTTP 代理伺服器
+Address		位址
+The DNS name or IP address of the HTTP proxy you would like to use.		你要使用的 HTTP 代理伺服器的 DNS 名稱或 IP 位址。
+Port		埠
+The port of the HTTP proxy you would like to use.		你要使用的 HTTP 代理伺服器的埠號。
+Use a SOCKS 5 proxy for UDP traffic		UDP 流量使用 SOCKS 5 代理伺服器
+Host		主機
+The DNS name or IP address of the SOCKS 5 proxy you would like to use.		你要使用的 SOCKS 5 代理伺服器的 DNS 名稱或 IP 位址。
+The port of the SOCKS 5 proxy you would like to use.		你要使用的 SOCKS 5 代理伺服器的埠號。
+SOCKS authentication		SOCKS 驗證
+Other web traffic		其他網頁流量
+SOCKS login		SOCKS 登入
+Cache size (MB)		快取大小（MB）
+Cache location		快取位置
+Clear cache		清除快取
+Move cache folder...		移動快取資料夾...
+Default location		預設位置
+Allow multiple viewers		允許開啟多個瀏覽器
+Show grid selection at login		登入時顯示網格選擇
+Show the Advanced menu		顯示進階選單
+Show the Develop menu		顯示開發選單
+Show script errors		顯示腳本錯誤
+Show them in		顯示位置
+Remembered usernames		已記住的使用者名稱
+Default creation permissions		預設的創建權限
+Graphics quality		圖形品質
+Save preset		儲存預設集
+Load preset		載入預設集
+Delete preset		刪除預設集
+Reset to recommended		重設為建議值
+Draw distance (m)		描繪距離（m）
+Avatar display		化身顯示方式
+Maximum avatar complexity		最大化身複雜度
+Controls at what point a visually complex avatar is drawn as a JellyDoll		控制視覺上多複雜的化身會呈像為 JellyDoll
+Maximum fully drawn avatars		完整呈像的化身上限
+Exceptions		例外
+S24 Tune-Up		S24 調校
+Brightness (exposure)		亮度（曝光）
+Objects		物件
+Terrain mesh detail		地形網格細節
+Trees		樹木
+Flexiprims		彈性物件
+Avatar detail		化身細節
+Avatar physics		化身物理
+Sky		天空
+Maximum particles		粒子數上限
+Maximum texture resolution		材質解析度上限
+Maximum resolution for 'level of detail' textures		「細節層次」材質的最大解析度
+Anisotropic filtering		各向異性過濾
+0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time		0 會停用各向異性過濾。數值越高，斜角觀看越清晰，但耗用更多 GPU 時間
+BC7 texture compression		BC7 材質壓縮
+Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.		即時 BC7 GPU 材質壓縮 - VRAM 用量約減至四分之一（約 4:1），對畫格時間影響極小。套用於新載入/重新解碼的材質，無需重啟。實驗性功能。
+VSync		垂直同步
+Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.		將畫格率與顯示器更新率同步，讓畫面流暢。
+Antialiasing		消除鋸齒
+Antialiasing quality		消除鋸齒品質
+Sharpening (CAS, 100% scale)		銳化（CAS，100% 比例）
+Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.		呈像比例 100% 時的銳化。低於 100% 時呈灰色 - 請改用「S24 Engine」中的「銳化（FSR，低於 100% 比例）」。
+Maximum nearby lights		附近光源上限
+Transparent water		透明水面
+Ambient occlusion (SSAO)		環境光遮蔽（SSAO）
+Depth of field		景深
+Render Depth of Field.		呈像景深效果。
+HDR and emissive		HDR 與自發光
+Shadows		陰影
+Post process quality		後製處理品質
+Screen space reflections		螢幕空間反射
+Reflection content		反射內容
+Update mode		更新模式
+Cube slots		立方體欄位
+Box probes		方形探針
+Mirrors		鏡子
+Mirror resolution		鏡面解析度
+Mirror update rate		鏡面更新頻率
+Tone mapper		色調映射器
+Tone mapping mix		色調映射混合
+Mix between linear and tone mapped colors		線性色彩與色調映射色彩之間的混合
+Rendering		呈像
+Reflections		反射
+Environment		環境
+All volume		主音量
+Buttons		按鈕
+Ambient		環境音
+Effects		音效
+Music		音樂
+Media		媒體
+Voice		語音
+Mute all		全部靜音
+Mute buttons		按鈕靜音
+Mute ambient		環境音靜音
+Mute effects		音效靜音
+Mute music		音樂靜音
+Mute media		媒體靜音
+Mute voice		語音靜音
+Streaming music		串流音樂
+Streaming media		串流媒體
+Voice chat		語音聊天
+Mute when the window is minimized		視窗最小化時靜音
+Hear media and sounds from		聆聽媒體與聲音的位置
+Auto-play media		自動播放媒體
+This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones.		此設定控制哪些已載入的媒體不需先點一下取得焦點即可互動。點按可直接傳給媒體，略過取得焦點的點按要求。每個選項也包含前面各選項。
+Play media attached to other avatars		播放其他化身附著的媒體
+Uncheck this to hide media attached to other avatars nearby		取消勾選以隱藏附近其他化身附著的媒體
+Auto-play media on your HUD		自動播放 HUD 上的媒體
+Uncheck this to make HUDs follow the standard media auto-play setting		取消勾選後，HUD 依照標準的媒體自動播放設定
+Doppler effect		都卜勒效應
+How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off.		移動中聲音的音調變化強度。1 為正常，0 關閉都卜勒效應。
+Distance falloff		距離衰減
+How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster.		聲音隨距離減弱的速度。1 為正常，0 表示不衰減，數值越高衰減越快。
+Underwater falloff		水下衰減
+Distance falloff while the camera is underwater. 5 is normal.		攝影機在水下時的距離衰減。5 為正常。
+Equalizer		等化器
+Enable voice chat		啟用語音聊天
+Microphone noise suppression		麥克風雜訊抑制
+Hear voice from		聆聽語音的位置
+Move avatar lips when speaking		說話時化身嘴唇會動
+Toggle speak with the toolbar button		用工具列按鈕切換說話
+When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down.		切換模式下，按下並放開觸發鍵「一次」即可開啟或關閉麥克風。非切換模式下，僅在按住觸發鍵時麥克風才傳送你的聲音。
+Play sounds from gestures		播放姿勢的聲音
+Check this to hear sounds from gestures		勾選後可聽到姿勢的聲音
+Echo cancellation		回音消除
+Check to enable voice echo cancellation		勾選以啟用語音回音消除
+Automatic gain control		自動增益控制
+Check to enable automatic gain control		勾選以啟用自動增益控制
+Show voice dot above avatars		在化身上方顯示語音圓點
+Check to show voice dot indicator above avatars		勾選以在化身上方顯示語音指示圓點
+Stop capture while muted		靜音時停止收音
+Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode.		勾選後靜音時停止麥克風收音。取消靜音時可能有嘶聲，但可避免藍牙裝置一直處於語音模式。
+Microphone		麥克風
+Speakers or headset		喇叭或耳機
+Microphone level		麥克風音量
+New conversations window (restart)		新版交談視窗（需重啟）
+Off brings back the classic conversations window. Takes effect after a restart.		關閉即恢復傳統交談視窗。重啟後生效。
+Font size		字型大小
+Bubble chat		泡泡聊天
+Auto-complete gestures in nearby chat		附近聊天中自動完成姿勢
+Typing animation when chatting		聊天打字時播放打字動作
+FriendIM		朋友 IM
+NonFriendIM		非朋友 IM
+ConferenceIM		多人聊天 IM
+GroupChat		群組聊天
+NearbyChat		附近聊天
+ObjectIM		物件 IM
+GroupChatIM		群組聊天 IM
+NearbyChatIM		附近聊天 IM
+New conversation		新交談
+Incoming voice call		語音來電
+Teleport offer		傳送邀請
+Inventory offer		收納區贈予
+Chat mention		聊天中提及
+When I spend L$		當我支出 L$ 時
+When I get L$		當我收到 L$ 時
+When friends log in or out		朋友登入或登出時
+Pop-up messages		彈出訊息
+Only friends and groups can call or IM me		僅朋友與群組可來電或傳 IM 給我
+Reject unsolicited group conversations		拒絕不請自來的群組交談
+Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected.		拒絕非朋友發出、且並非你所屬群組真正工作階段的臨時與多人聊天及通話邀請。這可封堵一種騷擾漏洞：機器人把你加入不請自來的類群組交談。你所屬群組的真正群組聊天，以及個人直接發來的 IM 與通話，一律不受影響。
+Save		儲存
+Location		位置
+Choose folder...		選擇資料夾...
+Clear log...		清除記錄...
+Delete transcripts...		刪除交談內容...
+Translation		翻譯
+Auto-replace		自動取代
+Spell checking		拼字檢查
+View angle		視角
+Camera lag		攝影機延遲
+Distance		距離
+Smoothing		平滑化
+Zoom time		縮放時間
+Disable camera constraints		取消鏡頭限制
+Move the camera when building		建造時移動攝影機
+Use automatic camera positioning when entering and exiting edit mode		進入和離開編輯模式時自動定位攝影機
+Move the camera in Appearance		編輯外觀時移動攝影機
+Use automatic camera positioning while in edit mode		處於編輯模式時自動定位攝影機
+Advanced camera offsets		進階攝影機位移
+Sensitivity		靈敏度
+Invert		反轉
+Mouse warp		滑鼠歸中
+Controls warping of the mouse to the center of the screen during alt-zoom and mouse look.		控制在 Alt 縮放與第一人稱視角時是否將滑鼠移回螢幕中央。
+Show me in mouselook		第一人稱時顯示自己
+Show crosshairs		顯示準星
+Vertical		垂直
+Horizontal		水平
+Arrow keys always move me in chat		聊天時方向鍵一律控制移動
+Tap, tap, hold to run		連按兩下並按住即奔跑
+Hold jump or crouch to start or stop flying		按住跳躍或蹲下以開始或停止飛行
+Play sound on collisions		碰撞時播放音效
+Keyboard bindings		按鍵設定
+Game controller		遊戲控制器
+Other devices		其他裝置
+S24 skin (restart)		S24 面板（需重啟）
+Interface size		介面大小
+HUD scale		HUD 比例
+Borderless window		無邊框視窗
+Enable borderless window (no titlebar/frame). Requires restart to take effect.		啟用無邊框視窗（無標題列/外框）。需重啟後生效。
+Active window opacity		使用中視窗不透明度
+Inactive window opacity		非使用中視窗不透明度
+Name tag background opacity		名稱標籤背景不透明度
+Choose name tag opacity		選擇名稱標籤不透明度
+My selection beam		我的選取光束
+My chat		我的聊天
+Other avatars		其他化身
+System		系統
+Script errors		腳本錯誤
+Direct chat		直接聊天
+Owner say		物主訊息
+Links		連結
+Mentions		提及
+Mentions of me		提及我
+Mentions of others		提及他人
+Friend name highlight		朋友名稱突顯
+Name tag background		名稱標籤背景
+Switch off microphone when ending calls		通話結束時關閉麥克風
+Enable LookAt		啟用 LookAt
+Enable tracking cursor position with avatar head's rotation		讓化身頭部轉動追隨游標位置
+Limit LookAt distance		限制注視距離
+Limit the look at target's distance by restricting it around the avatar's head		將注視目標限制在化身頭部周圍，以限制注視距離
+Show selection info pop-ups		顯示選取資訊彈窗
+Display information popups when selecting objects		選取物件時顯示資訊彈窗
+Show selection beam		顯示選取光束
+Display visual beam effect when grabbing or editing objects		抓取或編輯物件時顯示光束效果
+Enable Discord integration		啟用 Discord 整合
+Show avatar name		顯示化身名稱
+Show location		顯示位置
+Block list		封鎖清單
+Clear web history		清除網頁瀏覽記錄
+Field of view (deg)		視野角（度）
+Vertical camera field of view for DoF effect (in degrees)		景深效果的攝影機垂直視野角（度）
+f-number		光圈值
+Camera f-number value for DoF effect		景深效果的攝影機光圈值
+Focal length (mm)		焦距（mm）
+Camera focal length for DoF effect (in millimeters)		景深效果的攝影機焦距（毫米）
+Aspect ratio		長寬比
+Camera aspect ratio for DoF effect		景深效果的攝影機長寬比
+Focus transition (s)		對焦轉換時間（秒）
+Time taken to alter focus from one place to the next		焦點從一處移到另一處所需的時間
+Anaglyph 3D		分色立體 3D
+Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)		啟用紅/青分色立體 3D 呈像（自選功能）
+Auto-adjust (recommended)		自動調整（建議）
+Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!		移動攝影機時自動調整對焦距離以對準你的關注點 - 無需手動微調！
+Eye separation		雙眼間距
+Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)		瞳孔間距，單位公尺（0.065m = 65mm 為一般成人，範圍 50-80mm）
+Strength		強度
+3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)		3D 效果強度倍數（1.0 = 正常，0.5 = 減半適合大螢幕，1.5 = 增強）
+Manual focal distance		手動對焦距離
+Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, >6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!		會聚距離：負值 = 強烈出屏（窗口違例 - 所有物件都在螢幕前方），0m = 位於螢幕，1-6m = 深度感強的最佳範圍，>6m = 深度感遞減。負值可能造成疲勞 - 僅偶爾用於戲劇效果！
+Minimum focal distance		最小對焦距離
+Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users.		最小自動對焦距離：負值 = 實驗性窗口違例（會聚點在攝影機後方），0-4m = 舒適範圍，4m+ = 保守。數值越低出屏效果越強。預設 4m 對多數使用者安全。
+Focal smoothing		對焦平滑化
+Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)		自動對焦轉換平滑度（0.01=瞬間/抖動，0.15=平衡，0.95=非常平滑/遲緩）
+Near clip offset		近裁切面位移
+Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)		近裁切平面位移，單位公尺（進階，預設 0.01，通常保持接近 0）
+FOV multiplier		FOV 倍數
+Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)		立體視錐寬度的視野角縮放係數（不影響會聚 - 那由雙眼間距/對焦距離處理）
+Black and white		黑白
+Apply BW Render Effect.		套用黑白呈像效果。
+Apply Inversion Of Render.		套用呈像反轉效果。
+Cel shade		卡通著色
+Apply cel shading to the view.		對畫面套用卡通著色。
+Pixel interval		像素間隔
+Number of colours divided into cels.		分成色階的顏色數量。
+Divisor		除數
+Vignette		暗角
+Darken the edges of the view.		讓畫面邊緣變暗。
+Intensity		強度
+Strength of Vignette Effect.		暗角效果的強度。
+Night vision		夜視
+Green night-vision effect.		綠色夜視效果。
+Green Multiplier		綠色倍數
+Boost		增強
+0-100 Boost To Brightness.		亮度增強 0-100。
+Noise scale		雜訊比例
+How Much Noise Effect.		雜訊效果的多寡。
+Edge glow		邊緣光暈
+Apply Sobel Glow Effect.		套用 Sobel 光暈效果。
+Edge Detection.		邊緣偵測。
+Glow Intensity.		光暈強度。
+Edge blur		邊緣模糊
+Edge Smoothing.		邊緣平滑化。
+Motion blur		動態模糊
+Apply Motion Blur Effect with Frame Accumulation.		以畫格累積套用動態模糊效果。
+Blur amount		模糊量
+0.0 = Maximum trail, 1.0 = No blur		0.0 = 最長拖影，1.0 = 無模糊
+RGB twister		RGB 扭轉
+Red		紅
+Adjust intensity of the red channel.		調整紅色色版的強度。
+Green		綠
+Adjust intensity of the green channel.		調整綠色色版的強度。
+Blue		藍
+Adjust intensity of the blue channel.		調整藍色色版的強度。
+Global multiplier for RGB adjustments.		RGB 調整的整體倍數。
+Hue rotation		色相旋轉
+Rotate the hue of the image (0-360 degrees).		旋轉影像色相（0-360 度）。
+Saturation		飽和度
+Adjust the saturation of the image.		調整影像飽和度。
+Contrast		對比
+Adjust the contrast of the image.		調整影像對比。
+Gamma		Gamma
+Apply gamma correction to the image.		對影像套用 Gamma 校正。
+Open S24 Engine		開啟 S24 Engine
+Performance		效能
+Language and region		語言與地區
+Typing, away and busy		打字、離開與忙碌
+Bandwidth		頻寬
+Web		網頁
+Proxy		代理伺服器
+Texture cache		材質快取
+Upload folders		上傳資料夾
+Startup and menus		啟動與選單
+Quality and presets		品質與預設集
+View and avatars		視野與化身
+Brightness		亮度
+Level of detail		細節層次
+Textures and screen		材質與螢幕
+Lighting and shadows		光照與陰影
+Tone mapping		色調映射
+Deeper in S24 Engine		S24 Engine 中更多設定
+Level of detail, shadows, reflections, water and sky have many more controls in the Engine window.		細節層次、陰影、反射、水面與天空在引擎視窗中有更多控制項。
+Volume		音量
+Distance and motion		距離與運動
+Equalizer and engine		等化器與引擎
+The streaming audio engine and its equalizers are in the Engine window.		串流音訊引擎及其等化器在引擎視窗中。
+Input and output devices		輸入與輸出裝置
+Display		顯示
+Chat notifications		聊天通知
+Alert sounds		提示音效
+Alerts		提示
+Who can reach me		誰能聯絡我
+Conversation logs		交談記錄
+Tools		工具
+View		檢視
+Behaviour		行為
+Mouselook		第一人稱視角
+Head tracking		頭部追蹤
+Walking and flying		步行與飛行
+Clicking in the world		在虛擬世界中點按
+Keyboard and mouse buttons		鍵盤與滑鼠按鍵
+Game controllers		遊戲控制器
+Skin and size		面板與大小
+Windows		視窗
+Chat and effects		聊天與效果
+Calls and microphone		通話與麥克風
+Online status and search		上線狀態與搜尋
+Looking and selecting		注視與選取
+Discord		Discord
+Lists and history		清單與歷史記錄
+The engine room		引擎室
+The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting.		S24 Engine 是深入設定之處：CPU 與記憶體、RAM 快取、著色器、陰影、反射、水面、天空、音訊等化器與移動，每項設定都附有指南。
+You		你
+Network and connection		網路與連線
+Cache and folders		快取與資料夾
+Quality		品質
+Detail		細節
+Mixer		混音器
+Media and 3D sound		媒體與 3D 音效
+Chat window		交談視窗
+Notifications		通知
+Logs and tools		記錄與工具
+Camera		攝影機
+Mouse and mouselook		滑鼠與第一人稱
+Movement		移動
+Keys and controllers		按鍵與控制器
+Interface		介面
+Colours		顏色
+Who sees what		誰能看到什麼
+Camera effects		攝影機效果
+Visual effects		視覺效果
+S24 Engine		S24 Engine
+Graphics		圖形
+Sound and Voice		聲音與語音
+Chat		聊天
+Camera and Controls		攝影機與控制
+Appearance		外觀
+Privacy		隱私
+S24 Effects		S24 特效
+Third person		第三人稱
+Editing avatar		編輯化身
+Sitting		坐著
+Flycam		移動攝影機
+[OLD] gave up that key. It now does [NEW].		[OLD] 已讓出該按鍵，它現在用於 [NEW]。
+No action or key matches the search.		沒有符合搜尋的動作或按鍵。
+Press a key		請按一個鍵
+Restore defaults...		還原預設值...
+Restore defaults		還原預設值
+Show keys with		顯示按鍵組合
+Undo		復原
+Keyboard map		鍵盤配置圖
+Keys as controller buttons		作為控制器按鈕的按鍵
+Button [NUMBER]		按鈕 [NUMBER]
+A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page.		每個按鍵在每種模式下只做一件事。指定已使用中的按鍵會將它移過來，且可復原。動作的控制器輸入在「遊戲控制器」頁面設定。
+Walking and turning		步行與轉向
+Up and down		上升與下降
+Running		跑步
+Fly, sit and stop		飛行、坐下與停止
+Look and zoom		環顧與縮放
+Spin and pan		環繞與平移
+Chat and voice		聊天與語音
+Media and interaction		媒體與互動
+Editing the avatar		編輯化身
+Other		其他
+Walk to		走到
+Walk to location mouse cursor points to		走到滑鼠游標指向的位置
+Teleport to		瞬間傳送到
+Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead		瞬間傳送到滑鼠游標指向的位置；但並非所有位置都允許直接傳送，你可能只會被傳到較接近目的地之處
+Move Forward		向前移動
+Move Backward		向後移動
+Left		向左
+Right		向右
+Strafe Left		向左橫移
+Strafe Right		向右橫移
+Jump/Up		跳躍/上升
+Down		向下
+Toggle Down		切換下降
+Run Forward		向前跑
+Run Backward		向後跑
+Run Left		向左跑
+Run Right		向右跑
+Toggle Run		切換跑步
+Fly/Stop flying		飛行/停止飛行
+Toggle flycam		切換移動攝影機
+Turn flycam on or off		開啟或關閉移動攝影機
+Sit/Stand		坐下/站起
+Stop Moving		停止移動
+Freeze Position		凍結位置
+Lock avatar position (server-side, prevents movement)		鎖定化身位置（伺服器端，阻止移動）
+Freeze Animation		凍結動作
+Freeze all animations (client-side visual only, for screenshots/machinima)		凍結所有動作（僅用戶端畫面，供截圖/machinima 使用）
+Look Up		向上看
+Look Down		向下看
+Camera Forward		攝影機向前
+Camera Backward		攝影機向後
+Camera Forward Fast		攝影機快速向前
+Camera Backward Fast		攝影機快速向後
+Camera Spin Over		攝影機向上環繞
+Camera Spin Under		攝影機向下環繞
+Camera Pan Up		攝影機向上平移
+Camera Pan Down		攝影機向下平移
+Camera Pan Left		攝影機向左平移
+Camera Pan Right		攝影機向右平移
+Camera Pan In		攝影機拉近
+Camera Pan Out		攝影機拉遠
+Counterclockwise		逆時針
+Camera spin around counterclockwise		攝影機逆時針環繞
+Clockwise		順時針
+Camera spin around clockwise		攝影機順時針環繞
+Camera Forward Sitting		坐著時攝影機向前
+Camera Backward Sitting		坐著時攝影機向後
+Camera Spin Over Sitting		坐著時攝影機向上環繞
+Camera Spin Under Sitting		坐著時攝影機向下環繞
+Counterclockwise Sitting		坐著時逆時針
+Camera spin around counterclockwise sitting		坐著時攝影機逆時針環繞
+Clockwise Sitting		坐著時順時針
+Camera spin around clockwise sitting		坐著時攝影機順時針環繞
+Camera spin around avatar counterclockwise		攝影機繞化身逆時針旋轉
+Camera spin around avatar clockwise		攝影機繞化身順時針旋轉
+Camera spin over avatar		攝影機繞到化身上方
+Camera spin under avatar		攝影機繞到化身下方
+Play/Pause Media		播放/暫停媒體
+Play/Stop All Media		播放/停止所有媒體
+Toggle Voice		切換語音
+Start Chat		開始聊天
+Start Gesture		開始輸入姿勢
+Interact (Script LMB)		互動（腳本滑鼠左鍵）
+Flycam Forward		移動攝影機前進
+Flycam Backward		移動攝影機後退
+Flycam Truck Left		移動攝影機左橫移
+Flycam Truck Right		移動攝影機右橫移
+Flycam Up		移動攝影機上升
+Flycam Down		移動攝影機下降
+Flycam Yaw Left		移動攝影機左偏航
+Flycam Yaw Right		移動攝影機右偏航
+Flycam Pitch Up		移動攝影機上仰
+Flycam Pitch Down		移動攝影機下俯
+Flycam Unroll		移動攝影機回正
+Reset flycam roll to level		將移動攝影機的翻滾角回復水平
+Avatar		化身
+Mouse cursor		滑鼠游標
+Strafe left/right		左右橫移
+Advance forward/back		前進/後退
+Turn left/right		左右轉向
+Look up/down		上下環顧
+Fly up/down		上下飛行
+Zoom +/-		縮放 +/-
+Scroll +/-		捲動 +/-
+Truck left/right		左右橫移
+Dolly forward/back		推近/拉遠
+Pan left/right		左右平移
+Tilt up/down		上下俯仰
+Boom up/down		升降
+Roll CCW/CW		翻滾逆/順時針
+Zoom in/out		放大/縮小
+Mouse left/right		滑鼠左右
+Mouse up/down		滑鼠上下
+Jump		跳躍
+Crouch		蹲下
+Toggle sit		切換坐下
+Toggle speak		切換說話
+Toggle mouselook		切換第一人稱
+Toggle mouse cursor		切換滑鼠游標
+Advance forward		前進
+Advance back		後退
+Strafe left		向左橫移
+Strafe right		向右橫移
+Fly up		向上飛
+Fly down		向下飛
+Turn left		左轉
+Turn right		右轉
+Zoom +		縮放 +
+Zoom -		縮放 -
+Scroll +		捲動 +
+Scroll -		捲動 -
+Mouse click left		滑鼠左鍵點按
+Mouse click right		滑鼠右鍵點按
+ESC		Esc
+Zoom out		縮小
+Pan right		向右平移
+Pan left		向左平移
+Zoom in		放大
+Unroll		回正翻滾
+Roll CCW		逆時針翻滾
+Roll CW		順時針翻滾
+Orbit		環繞
+Dolly forward		推近
+Dolly back		拉遠
+Truck left		向左橫移
+Truck right		向右橫移
+Boom up		上升
+Boom down		下降
+Cursor up		游標上移
+Cursor down		游標下移
+Cursor left		游標左移
+Cursor right		游標右移
+Left stick		左搖桿
+Right stick		右搖桿
+Triggers		扳機鍵
+Left bumper		左肩鍵
+Right bumper		右肩鍵
+Menu		選單
+Guide		指南
+D-pad		方向鍵
+Other buttons		其他按鈕
+Sideways		左右
+Press		按下
+Both triggers: the left pulls one way, the right the other		雙扳機：左扳機往一方向，右扳機往另一方向
+Up		向上
+Paddle 1		撥片 1
+Paddle 2		撥片 2
+Paddle 3		撥片 3
+Paddle 4		撥片 4
+Touchpad		觸控板
+Extra button 1		額外按鈕 1
+Button 21		按鈕 21
+Button 22		按鈕 22
+Button 23		按鈕 23
+Button 24		按鈕 24
+Button 25		按鈕 25
+Button 26		按鈕 26
+Button 27		按鈕 27
+Button 28		按鈕 28
+Button 29		按鈕 29
+Button 30		按鈕 30
+Button 31		按鈕 31
+Nothing		無
+No controller connected		未連接控制器
+[NAME] mode		[NAME]模式
+No sticks are used while sitting.		坐著時不使用搖桿。
+Does		作用
+Click a part of the controller to choose it.		點按控制器的某個部位以選取。
+[NAME] options		[NAME]選項
+This mode is on		此模式已啟用
+Speed		速度
+Slow		慢
+Fast		快
+Allow roll		允許翻滾
+Show a crosshair		顯示準星
+Hide the mouse cursor		隱藏滑鼠游標
+At a glance		一覽
+Left stick press		按下左搖桿
+Right stick press		按下右搖桿
+D-pad up		方向鍵上
+D-pad down		方向鍵下
+D-pad left		方向鍵左
+D-pad right		方向鍵右
+Left stick sideways		左搖桿左右
+Left stick up and down		左搖桿上下
+Right stick sideways		右搖桿左右
+Right stick up and down		右搖桿上下
+Left trigger		左扳機
+Right trigger		右扳機
+Both triggers		雙扳機
+Device tuning: dead zone, offset and invert for each axis		裝置微調：各軸的盲區、位移與反轉
+Device mapping: for controllers the viewer does not know		裝置對應：供瀏覽器不認得的控制器使用
+Data for scripts		提供腳本的資料
+Send the controller state to the region so scripts can read it		將控制器狀態傳送給地區，讓腳本可讀取
+Scripts see the controller as set above, not the raw device.		腳本看到的是依上方設定的控制器，而非原始裝置。
+No controller connected.		未連接控制器。
+Axis [NUMBER]		軸 [NUMBER]
+Dead zone		盲區
+Offset		位移
+Controller calibrated		控制器已校準
+Calibrating...		校準中...
+Auto calibrate		自動校準
+Controller		控制器
+Click a part to see or change what it does		點按部位以查看或變更其功能
+This mode is switched off, so the controller does nothing in it.		此模式已關閉，控制器在此模式下沒有作用。
+Controller back at its defaults		控制器已恢復預設值
+No pop-up messages can be switched off.		沒有可關閉的彈出訊息。
+Nothing matches.		沒有符合的項目。
+All		全部
+Shown		顯示中
+Hidden		已隱藏
+Hide all		全部隱藏
+Show all		全部顯示
+Adaptive (inflow-driven)		自適應（依流入量）
+Original (count-based)		原始（依數量）
+Auto (detected)		自動（偵測）
+0 - Lowest		0 - 最低
+1 - Low		1 - 低
+2 - Medium		2 - 中
+3 - High		3 - 高
+4 - Very High		4 - 很高
+5 - Ultra		5 - 極高
+64 px		64 px
+128 px		128 px
+256 px		256 px
+512 px		512 px
+Default		預設
+Real Constellations		真實星座
+Starry Night (Van Gogh)		星夜（梵谷）
+Flat (Manual)		平坦（手動）
+Rock		搖滾
+Pop		流行
+Jazz		爵士
+Classical		古典
+Dance		舞曲
+Bass Boost		低音增強
+Vocal Boost		人聲增強
+Treble Boost		高音增強
+Full Bass & Treble		全低音與高音
+Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata		媒體外掛（libVLC）- 更佳編解碼器、10 段 EQ、中繼資料
+FMOD - 3-band EQ, Metadata support		FMOD - 3 段 EQ，支援中繼資料
+Particles Only (Classic)		僅粒子（傳統）
+Solid Line Only (Clean)		僅實線（簡潔）
+Hybrid Line + Glow (Lightsaber!)		線條 + 光暈混合（光劍！）
+Solid Line		實線
+Dotted Line		點線
+Dashed Line		虛線
+Dash-Dot Line		點虛線
+Override CPU Core Count (0=Auto)		覆寫 CPU 核心數（0=自動）
+Default Cores for Texture Decode		材質解碼預設核心數
+Min Cores for Decode		解碼最少核心數
+Max Cores for Decode		解碼最多核心數
+CPU Process QoS		CPU 處理程序 QoS
+Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing).		真正的 Windows 處理程序/執行緒排程層級，啟動時套用。0 = 節能（啟用 EcoQoS 電源節流 - 適合背景執行，優先順序較低）。1 = 一般（作業系統預設排程）。2 = 高（停用節流，提升主執行緒與處理程序優先順序，取得最佳畫格時序）。
+Keep Background Threads Active		讓背景執行緒保持運作
+If TRUE, keep background threads active during render		若為 TRUE，呈像時讓背景執行緒保持運作
+Main Loop Time Budget (ms)		主迴圈時間預算（ms）
+Boost Main Thread (MMCSS High)		提升主執行緒（MMCSS 高）
+Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off.		將主執行緒的多媒體排程器（MMCSS Games 工作）優先順序從一般提高為高，使其在其他程式使用 CPU 時較不易被搶占。立即生效。預設開啟：請比較開啟與關閉時的畫格時間低點。
+Low Latency Present (queue of 1)		低延遲呈現（佇列 1）
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off.		呈現佇列只保留一個畫格而非兩個：輸入提早一個畫格顯示到螢幕，但吸收慢畫格的餘裕較少。僅影響 flip 模型交換鏈。立即生效。預設關閉：請比較開啟與關閉時的畫格時間低點。
+Max Heap Size (GB)		堆積大小上限（GB）
+Max VRAM Budget MB (0=Auto)		VRAM 預算上限 MB（0=自動）
+VRAM Soft Pressure Fraction		VRAM 軟性壓力比例
+Min Free RAM Threshold (MB)		可用 RAM 下限（MB）
+Frames Non-Visible Objects Cached		不可見物件快取畫格數
+Threaded Avatar Motion		多執行緒化身動作
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		將一般（非自己、非 animesh）化身的動畫/動作混合分派到工作執行緒，而非主執行緒。預設關閉。無需重啟。
+Enable KVRAM Cache		啟用 KVRAM 快取
+Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		啟用 RAM 緩衝區暫存從 GPU 接收的材質資料（減少重新要求材質時的磁碟 I/O）
+RAM Budget (User Control)		RAM 預算（使用者控制）
+RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)		材質緩衝區配置的 RAM - 存放從 GPU 被動接收的材質（256 MB - 4 GB，每級 256 MB）
+Soft Threshold (Begin)		軟性門檻（開始）
+Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)		緩衝區用量達此程度時開始溫和的 RAM→磁碟逐出（50%-85%，一律至少比硬性門檻低 5%）
+Hard Threshold (Force Eviction)		硬性門檻（強制逐出）
+Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds.		緩衝區用量達此程度時強制積極的 RAM→磁碟逐出（70%-90%）。從此值起拒收新材質，因此自適應模式約在 10 秒內降回軟性門檻。
+Retention Time (Min. Hold Time)		保留時間（最短保存）
+Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)		最短保留時間 - 材質須在快取中停留這麼久才可被逐出（0.1-30 秒，每級 0.1 秒）
+Save / Pre-Load Count (0 = off)		儲存/預載數量（0 = 關閉）
+How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal.		登出時儲存的材質數量，也就是下次預載到 RAM 的上限（0-15000，每級 100）。最佳者優先儲存：先看最高優先順序，再看最近使用。0 = 關閉：不儲存也不預載，瀏覽器照常從網路或磁碟快取載入材質。
+Pre-Load Timeout (Startup)		預載逾時（啟動）
+Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses.		主視窗開啟前從磁碟預熱 RAM 快取的實際時間上限（1.0-30.0 秒）。時間一到即照常啟動。
+Shutdown Flush Timeout (Logoff)		關閉寫入逾時（登出）
+Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds).		登出時、瀏覽器處理程序結束前，將 RAM 中材質寫入磁碟的實際時間上限（1.0-30.0 秒）。
+Eviction Mode		逐出模式
+Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second.		自適應：逐出依材質到達速度進行，步幅隨快取大小調整，快取超載時大力清出。原始：每秒固定數量的材質。
+Enable Debug Logging (Verbose)		啟用除錯記錄（詳細）
+Enable detailed logging of evictions, queries, and pressure (performance impact)		啟用逐出、查詢與壓力的詳細記錄（影響效能）
+Force Discard Level		強制捨棄等級
+Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)		強制使用較低解析度材質。0=完整品質，越高品質越低（節省 VRAM）
+Force Full Resolution Textures (Ignore Discard)		強制全解析度材質（忽略捨棄）
+Always load textures at highest resolution regardless of other settings		不論其他設定，一律以最高解析度載入材質
+Max Texture Resolution		最大材質解析度
+Maximum allowed texture resolution in pixels (per dimension)		允許的最大材質解析度，單位像素（每一邊）
+HTTP Fetch Concurrency (0=Auto)		HTTP 擷取並行數（0=自動）
+Enable HTTP Byte-Range Texture Fetching		啟用 HTTP 位元組範圍擷取材質
+Use HTTP range requests for progressive texture loading		使用 HTTP 範圍要求漸進載入材質
+Reverse Byte-Range Size		反向位元組範圍大小
+Size of reverse byte-range requests for texture headers (0=disabled)		讀取材質標頭的反向位元組範圍要求大小（0=停用）
+Max HUD Textures		HUD 材質上限
+Warn when HUD exceeds this many textures		HUD 超過此材質數量時警告
+Max HUD Oversized Textures		HUD 超大材質上限
+Warn when HUD exceeds this many oversized textures		HUD 超過此超大材質數量時警告
+Max HUD Texture Memory (MB)		HUD 材質記憶體上限（MB）
+Warn when HUD textures exceed this memory usage		HUD 材質超過此記憶體用量時警告
+Max Bandwidth (kbps, 50 Mbps max)		頻寬上限（kbps，最高 50 Mbps）
+ACK Collection Time (sec)		ACK 收集時間（秒）
+Time to collect ACK messages before sending (affects network efficiency)		送出前收集 ACK 訊息的時間（影響網路效率）
+Use Separate Thread for Plugin Reading		外掛讀取使用獨立執行緒
+Offload plugin I/O to dedicated thread		將外掛 I/O 交給專用執行緒
+Plugin CPU Usage Limit		外掛 CPU 用量限制
+Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)		外掛 CPU 用量上限，以比例表示（0=停用，0.90=90%）
+Max UI Plugin Instances		介面外掛執行個體上限
+S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted.		S24：限制瀏覽器介面（個人檔案面板、搜尋、marketplace、網頁/說明瀏覽器、彈出浮動視窗）同時使用的 CEF/Dullahan 執行個體數 - 以往無上限。超過限制時，先卸載閒置最久的隱藏執行個體；可見或有焦點者絕不逐出。
+Disable GPU Process for Web Content		停用網頁內容的 GPU 處理程序
+S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances.		S24：讓每個 CEF/Dullahan 執行個體略過 CEF 的 GPU 處理程序，每個執行個體少一個子處理程序。瀏覽器的網頁介面不需硬體加速合成。套用於新建立的媒體執行個體。
+WebView2 engine (off uses CEF)		WebView2 引擎（關閉用 CEF）
+Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart.		使用 Windows 持續更新的 Edge WebView2 執行階段。可在媒體表面播放 MP4/H.264 影片。重啟後生效。
+Object LOD Factor		物件 LOD 係數
+Avatar LOD Factor		化身 LOD 係數
+Terrain LOD Factor		地形 LOD 係數
+Tree LOD Factor		樹木 LOD 係數
+Flexi Prim Time Factor		彈性元件時間係數
+Draw Distance (meters)		描繪距離（公尺）
+Auto-Mute Surface Area Limit (m²)		自動消音表面積上限（m²）
+Automatically mute avatars exceeding this surface area		自動消音超過此表面積的化身
+Avatar Extent Refresh Period (frames)		化身範圍更新週期（畫格）
+Avatar Feathering		化身邊緣羽化
+Enable Texture Compression (BC7)		啟用材質壓縮（BC7）
+Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental.		即時 BC7 GPU 材質壓縮（OpenCL）。照常上傳，幾個畫格後在背景壓縮以減少 VRAM 用量，對畫格時間影響極小。實驗性功能。
+Flush orphaned textures on teleport		傳送時清除孤立材質
+Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes.		立即逐出跨地區傳送後遺留的材質，而非等待緩慢的背景清理。預設關閉 -- 測試顯示它與化身呈像不穩定及繁重場景中畫格率降低有關。
+Render Scale (% of native)		呈像比例（原生 %）
+Sharpening (FSR, below 100% scale)		銳化（FSR，低於 100% 比例）
+Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead.		FSR 放大後套用的銳化。呈像比例 100% 時呈灰色 - 請改用「偏好設定」中的「銳化（CAS，100% 比例）」。
+Tier		層級
+SSAO Scale		SSAO 比例
+Base scale for screen-space ambient occlusion effect		螢幕空間環境光遮蔽效果的基本比例
+SSAO Max Scale		SSAO 最大比例
+Maximum scale limit for SSAO effect		SSAO 效果的最大比例限制
+SSAO Factor		SSAO 係數
+Intensity factor for ambient occlusion		環境光遮蔽的強度係數
+SSAO Effect Strength		SSAO 效果強度
+Overall strength/visibility of SSAO effect		SSAO 效果的整體強度/可見度
+Enable Bump Mapping & Shiny		啟用凹凸映射與閃亮
+Enable Glow Effects		啟用光暈效果
+Glow Resolution (2^N)		光暈解析度（2^N）
+Enable D3D11 Debug Layer		啟用 D3D11 偵錯層
+Enable DX Shader Cache		啟用 DX 著色器快取
+Base Transparency		基本透明度
+How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'.		JellyDoll 幽影身體的不透明程度 - 0 完全看不見，1 完全不透明。約 0.2 大致相當於「80% 透明」。
+Rim Glow Intensity		邊緣光暈強度
+Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only).		JellyDoll 幽影輪廓邊緣發光的強度。0 完全停用（僅平面半透明剪影）。
+Rim Glow Width		邊緣光暈寬度
+How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow.		JellyDoll 幽影的邊緣光暈從輪廓邊界延伸多遠 - 數值越高光暈越厚。
+Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off.		太陽體積光束的強度 - 是真正的光線步進效果，而非廉價的螢幕空間拖光（已遠超出最初的「godrays」）。0=關閉。
+Shadow Resolution Scale		陰影解析度比例
+Shadow Bias		陰影偏差
+Adjust shadow depth bias to reduce shadow acne or peter-panning		調整陰影深度偏差，減少陰影痤瘡或漂浮（peter-panning）
+Shadow Offset		陰影位移
+Offset shadow projection to fine-tune shadow positioning		位移陰影投影以微調陰影位置
+Shadow Noise Magnitude		陰影雜訊幅度
+Shadow Blur Kernel Scale		陰影模糊核心比例
+Shadow Blur Distance Factor		陰影模糊距離係數
+Enable Dynamic Cascade Throttling		啟用動態串接節流
+When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates.		啟用後，攝影機靜止時遠處陰影串接較少更新。提升效能而無可見的品質損失。停用則採傳統固定頻率更新。
+Throttle Settle Frames		節流穩定畫格數
+Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems.		攝影機停止後到節流啟動前等待的畫格數。較高的值可減少慢速系統上的閃爍。
+Shadow Bias Error (Altitude)		陰影偏差誤差（高度）
+Altitude-based shadow bias adjustment		依高度調整陰影偏差
+Shadow Offset Error (Altitude)		陰影位移誤差（高度）
+Altitude-based shadow offset adjustment		依高度調整陰影位移
+Spot Shadow Bias		聚光陰影偏差
+Spot Shadow Offset		聚光陰影位移
+Tree Shadow Bias		樹木陰影偏差
+Tree Shadow Offset		樹木陰影位移
+Max Local Lights		本地光源上限
+Maximum number of local lights to render (0=unlimited)		要呈像的本地光源最大數量（0=無限制）
+Enable Attached Lights		啟用附著燈光
+Spotlights in Non-Deferred Mode		非遞延模式的聚光燈
+⚡ HardLight Mode		⚡ HardLight 模式
+S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - 讓畫面外的本地光源不再爭奪呈像優先順序，使可見光源（以及你化身附近的光源，不論攝影機取景一律保留）優先於遠處畫面外光源。大幅改善複雜場景的光照穩定度。關閉 = 傳統 LL 行為（選取的光源略過距離判斷，遠處光源可能搶走優先順序）。
+Spotlight Shadow Bias		聚光燈陰影偏差
+Depth bias for spotlight shadows (reduce acne/peter-panning)		聚光燈陰影的深度偏差（減少痤瘡/漂浮）
+Spotlight Shadow Offset		聚光燈陰影位移
+Projection offset for spotlight shadows		聚光燈陰影的投影位移
+Light Hold Time (s)		光源保持時間（秒）
+Frustum Cull Margin (m)		視錐剔除邊界（m）
+Min Light Radius (m)		光源最小半徑（m）
+Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach.		將小型本地光源的光暈延伸到至少這麼多公尺，而不改變近距離的實際亮度。修正小型裝飾燈（步道燈籠等）須讓攝影機幾乎站進去才有光的問題。延伸部分是柔和光暈 - 強度由下方的「延伸光暈強度」設定。0 = 原始行為，不延伸。
+Reach Glow Strength		延伸光暈強度
+How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0.		（上述）光源延伸範圍的發光強度，以光源自身中心亮度的比例表示。0 使延伸範圍不可見 - 外觀等同「光源最小半徑」= 0。
+Pointlight Shadows for Non-Projected Lights		非投影光源的點光陰影
+S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default.		S24 - 透過 6 面立方體貼圖擷取，為一般本地點光/全向光（非投影物）即時投射陰影。非常實驗性：啟用時 GPU 成本很高，且手動立方體貼圖的面邊界接縫是已知、尚未完全解決的限制。預設關閉。
+Sort mode (0 or 1)		排序模式（0 或 1）
+Per-face sort distance (m)		逐面排序距離（m）
+Depth extent factor		深度範圍係數
+Depth-write alpha threshold (1.01 = off)		深度寫入透明度門檻（1.01=關閉）
+Alpha projector lights (max)		半透明投影光源（上限）
+Projected lights on transparent surfaces		透明表面上的投影光源
+Enable Screen Space Reflections		啟用螢幕空間反射
+SSR Ray March Iterations		SSR 光線步進次數
+Number of ray marching steps. Higher = better quality but lower performance.		光線步進的步數。越高品質越好但效能越低。
+SSR Ray Step Size		SSR 光線步長
+Step size for ray marching. Larger = longer distance, less accuracy.		光線步進的步長。越大距離越遠、精確度越低。
+SSR Distance Bias		SSR 距離偏差
+Bias to apply when rejecting samples based on distance.		依距離剔除取樣時套用的偏差。
+SSR Glossy Samples		SSR 光澤取樣數
+Samples for glossy reflections. Higher = smoother but slower.		光澤反射的取樣數。越高越平滑但越慢。
+SSR Adaptive Step Multiplier		SSR 自適應步長倍數
+Multiplier for adaptive ray step sizing. Higher = faster but less accurate.		自適應光線步長的倍數。越高越快但越不精確。
+SSR Glossiness Threshold		SSR 光澤度門檻
+Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		SSR 介入前的最低光澤度。越低則越多表面獲得真正的螢幕空間反射，但會納入遠多於此的一般（非鏡面）幾何體並耗用更多 GPU 時間。與「材料」分頁上的反射探針門檻分開，後者影響探針而非 SSR。
+SSR Depth Reject Bias		SSR 深度剔除偏差
+Rejects screen-space reflection hits closer than this depth bias.		剔除比此深度偏差更近的螢幕空間反射命中。
+SSR Miss Fill		SSR 未命中填補
+Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it.		SSR 未命中處保留的探針反射量。0 = 無，1 = 完整探針。命中一律取代它。
+Water SSR Iterations		水面 SSR 次數
+Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR.		水面的光線步進次數。低於全域 SSR 以改善水面效能。設為 0 停用水面 SSR。
+Water SSR Ray Step		水面 SSR 步長
+Step size for water reflections. Adjust to balance distance vs accuracy.		水面反射的步長。調整以平衡距離與精確度。
+Content in each reflection: sky and clouds, plus terrain, plus water, or everything.		每個反射包含的內容：天空與雲、再加地形、再加水面，或全部內容。
+Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame.		「一次」只擷取一次。「靜態」更新靜態場景。「靜態與動態」加入化身與移動物件。「即時」每畫格重新擷取。
+Cube slots (max 256)		立方體欄位（最多 256）
+Number of cubes held at once. The sky cube always takes one.		同時保存的立方體數量。天空立方體一律占用一個。
+Cube face size		立方體面大小
+Resolution of each probe cube face. Higher uses more video memory.		每個探針立方體面的解析度。越高使用越多視訊記憶體。
+Parallax correction (automatic)		視差校正（自動）
+Off samples automatic probes by direction only, which reads as infinitely far away.		關閉時自動探針僅依方向取樣，看起來如在無限遠處。
+Off stops box-volume probe capture and rendering. Sphere probes are unaffected.		關閉時停止方形體積探針的擷取與呈像。球形探針不受影響。
+Exclude avatar from Dynamic		「靜態與動態」排除化身
+A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic.		效能取捨：在「靜態與動態」下，主反射立方體不含化身與粒子。
+Exclude avatar from Realtime		「即時」排除化身
+A performance choice: keeps avatars and particles out of the master reflection cube under Realtime.		效能取捨：在「即時」下，主反射立方體不含化身與粒子。
+Calibration (debug): swap X/Y		校準（除錯）：交換 X/Y
+Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default.		交換探針產生器的 X 與 Y 軸。搭配翻轉可測試全部 8 種方向。關閉 = 目前預設。
+Calibration (debug): flip X		校準（除錯）：翻轉 X
+Mirrors the probe generator along X. Off = current default.		沿 X 軸鏡像探針產生器。關閉 = 目前預設。
+Calibration (debug): flip Y		校準（除錯）：翻轉 Y
+Mirrors the probe generator along Y. Off = current default.		沿 Y 軸鏡像探針產生器。關閉 = 目前預設。
+Reflection Intensity		反射強度
+Brightness: 0=off, 1=normal, 10=extreme HDR		亮度：0=關閉，1=正常，10=極端 HDR
+Reflection Saturation		反射飽和度
+Color: 0=gray, 1=normal, 5=vivid		色彩：0=灰，1=正常，5=鮮豔
+Reflection Contrast		反射對比
+Contrast: low=soft, 1=normal, high=dramatic		對比：低=柔和，1=正常，高=強烈
+Tonemap Everywhere!		處處色調映射！
+Reflection Blur		反射模糊
+Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)		抹糊：0=清晰（預設，無成本），越高反射越柔和，但即使數值小也有實際的每像素 16 次取樣成本（實用範圍很小 - 超過約 0.06-0.08 模糊又會開始分裂成殘影）
+Ambient Contribution		環境光貢獻
+Ambient: 0=dark, 1=normal (default), 10=bright glow		環境光：0=暗，1=正常（預設），10=明亮光暈
+Equalize Faces		各面均化
+Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces		向此探針自身的完全平均反射混合：0=完整細節，1=6 個面完全均化
+Opacity		不透明度
+Reflection probe visibility: 100%=fully visible, 0%=fully transparent		反射探針可見度：100%=完全可見，0%=完全透明
+Local Light Capture Cap		本地光源擷取上限
+Caps local light level while probes are captured. Lower values reduce light bleed into reflections.		限制擷取探針時的本地光源亮度。較低的值可減少光線滲入反射。
+Capture far clip (m)		擷取遠裁切面（m）
+How far each reflection capture reaches. Not the view draw distance.		每次反射擷取所及的距離。並非畫面的描繪距離。
+Default Probe Update Period (s)		預設探針更新週期（秒）
+Seconds between refreshes of the sky/default probe, which also drives ambient light.		天空/預設探針每次更新的間隔秒數，它同時驅動環境光。
+Probe Fade Weight		探針淡入權重
+How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change.		每次天空/預設探針更新一次套用多少。1.0=立即切換（舊行為），較低則平滑天空/雲變化時的跳變。
+Mirror Probe Distance (m)		鏡面探針距離（m）
+Distance at which the mirror probe is considered by the reflection scheduler.		反射排程器考慮鏡面探針的距離。
+SSAO Irradiance Scale		SSAO 輻照度比例
+Strength of ambient occlusion applied to probe irradiance.		套用到探針輻照度的環境光遮蔽強度。
+SSAO Irradiance Max		SSAO 輻照度上限
+Upper clamp on the ambient occlusion applied to probe irradiance.		套用到探針輻照度的環境光遮蔽上限值。
+Shadows in Captures		擷取中的陰影
+Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected.		在反射/鏡面探針擷取與 360 擷取中計算真正的太陽陰影。關閉可在探針繁忙時（例如剛登入後）省去每面的成本 - 反射與 360 擷取會失去陰影細節，主畫面自身的陰影不受影響。
+Reject below		低於即剔除
+Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		光澤度等於或低於此值者沒有反射。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。
+Accept above		高於即接受
+Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		光澤度等於或高於此值者獲得完整反射。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。
+Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		金屬度等於或低於此值者沒有反射（僅 PBR）。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。
+Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		金屬度等於或高於此值者獲得完整反射（僅 PBR）。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。
+Normal Map Scale		法線貼圖比例
+Height-map scale used when generating normal maps from bump textures.		從凹凸材質產生法線貼圖時使用的高度圖比例。
+Legacy Specular Exponent		傳統高光指數
+Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight.		用於產生傳統（非 PBR）高光貼圖的高光指數。越高亮點越銳利。
+Widen highlight, keep colour		加寬亮點、保留色彩
+Projector lights only. Off = LL behaviour. Enables the two sliders below.		僅限投影光源。關閉 = LL 行為。啟用下方兩個滑桿。
+Exponent cap		指數上限
+Lower = wider highlight. Only used while the checkbox above is on.		越低亮點越寬。僅在上方核取方塊勾選時使用。
+Mip cap		Mip 上限
+Lower = sharper colour at distance. Only used while the checkbox above is on.		越低遠處色彩越清晰。僅在上方核取方塊勾選時使用。
+PBR: use legacy lobe, not GGX		PBR：用傳統波瓣而非 GGX
+PBR surfaces under projector lights only. Off = GGX.		僅限投影光源下的 PBR 表面。關閉 = GGX。
+Water Metallic Factor		水面金屬係數
+Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!		控制水面的金屬感。1.0=如金屬般完全反射，0.35=最小值（更低會造成泛白）。原版瀏覽器中寫死為 1.0！
+Water Roughness Override		水面粗糙度覆寫
+Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout).		直接控制粗糙度。0.0=使用環境模糊，0.01-0.60=覆寫（更高會造成泛白）。
+Fresnel Power Curve		Fresnel 次方曲線
+HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges		原版瀏覽器中寫死為 2.0！1.0=柔和線性，2.0=正常，4.0=銳利強烈的邊緣
+Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect.		水面反射的整體倍數。1.0=預設，0.0=無反射，3.0=最大鏡面效果。
+Specular Highlight Intensity		高光亮點強度
+Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles.		水面上日/月高光亮點的倍數。越高閃光越亮。
+Reflection Color Temperature		反射色溫
+<1.0=cool/cold moonlight, 1.0=neutral, >1.0=warm golden hour. Artistic color grading.		<1.0=清冷月光，1.0=中性，>1.0=溫暖黃金時刻。藝術性調色。
+Gloss Gate Reject below (0=off)		光澤門檻剔除下限（0=關閉）
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it.		水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為 - 上游從未對水面做光澤門檻。水面光澤跟隨目前水面預設集的模糊倍數，而非接近 1.0 的固定值，因此為其他東西調好的門檻可能理所當然地把它裁掉。
+Gloss Gate Accept above (0=off)		光澤門檻接受下限（0=關閉）
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff.		水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為。與剔除值分開，可得平滑漸變而非硬性切換。
+Red Channel		紅色色版
+Red tint (1.0=neutral, <1.0=less red, >1.0=more red)		紅色色偏（1.0=中性，<1.0=紅色較少，>1.0=紅色較多）
+Green Channel		綠色色版
+Green tint (1.0=neutral, <1.0=less green, >1.0=more green). Try 1.2 for tropical turquoise!		綠色色偏（1.0=中性，<1.0=綠色較少，>1.0=綠色較多）。試試 1.2 呈現熱帶青綠色！
+Blue Channel		藍色色版
+Blue tint (1.0=neutral, <1.0=less blue, >1.0=more blue). Boost for deep ocean look!		藍色色偏（1.0=中性，<1.0=藍色較少，>1.0=藍色較多）。調高呈現深海風貌！
+Tint Strength (Alpha)		染色強度（Alpha）
+Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied		染色強度/不透明度。0.0=無染色效果，1.0=完全染色
+Wave Animation Speed		波浪動畫速度
+0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation		0.5=緩慢平靜的水面，1.0=正常，2.0=急促的風浪。0.0=凍結動畫
+Live Wind Influence		即時風力影響
+Blends live simulator wind (Develop>Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind.		將模擬器的即時風向（可用「開發>風力向量」顯示）混入波浪方向/速度。0.0=忽略風，僅用 EEP 預設集編寫的波浪（預設）。1.0=完全跟隨即時風。
+Wind Strength Cap		風力強度上限
+Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence > 0. 0.0=always treat wind as calm.		即時風推動波浪速度/方向的強度上限，不論模擬器實際風力多極端。僅在「即時風力影響」> 0 時有作用。0.0=一律視為無風。
+Shore Transition Distance		岸邊過渡距離
+HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast		原版瀏覽器中寫死為 60！越低海灘越柔和，越高岩岸越銳利
+Color Absorption Rate		色彩吸收率
+How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore		水色隨深度加深的速度。越低淺水越清澈、漸層越長，越高則岸邊幾乎立即出現水色
+Underwater Fog Multiplier		水下霧氣倍數
+Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog.		控制水下能見度。0.3=清澈見底，1.0=正常，3.0=非常混濁。不影響水面上的霧。
+Horizon Fade Intensity		地平線淡化強度
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close.		以大氣霧靄柔化生硬的水天交界線。0=關閉（原版清晰線條）。低於約 3.0 偏暗，高於約 6.0 過曝 - 約 4.0 最佳。依視角淡化，只影響遠方地平線，不影響近處水面。
+Theme		主題
+Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style.		「真實星座」在星空中放置風格化、可辨認的星座形狀（非精確天文資料）。「星夜」是受梵谷啟發的藍/金漩渦風格。
+Draw constellation lines		繪製星座連線
+Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed.		以細虛線連接各星座的星星成為實際形狀 - 星圖疊加層。即時切換，無需重啟。
+Star Glow		星星光暈
+0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white.		0-1 調整星星亮度（1.0 為正常）。超過 1.0 會淡入柔和的彩色霧狀光環，推得越高越寬，而不是爆成白色。
+Star Density		星星密度
+Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way.		顯示的星場比例。0.0=幾乎空無一星，1.0=完整星場。純粹的可見度剔除，兩端都沒有效能成本。
+Galactic Dust Band		銀河塵帶
+Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced.		橫越天空的銀河式塵帶強度。0.0=關閉，1.0=正常，2.0=非常明顯。
+Nebula Intensity		星雲強度
+Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid.		柔和彩色星雲斑塊的亮度/飽和度。0.0=不可見，1.0=正常，2.0=鮮豔。
+Show Nebula Patches		顯示星雲斑塊
+Enable soft colored nebula patches in the night sky.		啟用夜空中的柔和彩色星雲斑塊。
+Show Shooting Stars		顯示流星
+Enable occasional shooting stars/meteors streaking across the sky.		啟用偶爾劃過天空的流星。
+Shooting Star Frequency		流星頻率
+Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower.		平均每分鐘流星數。0=實際上關閉，4=偶爾，20=流星雨。
+Enable 2.5D Clouds		啟用 2.5D 雲
+Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth.		在一般雲層之上加入快速的薄高層卷雲層與緩慢的大積雲層，營造深度感。
+Cloud Layer Opacity		雲層不透明度
+Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced.		額外卷雲/積雲層的不透明度倍數。0.0=不可見，1.0=正常，2.0=非常明顯。
+Cloud Base (Height Skew)		雲底（高度偏斜）
+0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude.		0=卷雲/積雲看起來與基本雲層等高。1=卷雲明顯較高，積雲明顯較低。這是視覺偏斜技巧，並非真實高度。
+Cirrus Cell Size		卷雲單元大小
+Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells.		卷雲層單元大小比例，相對於使用中預設集自身的雲比例。越低單元越細/越纖薄。
+Cumulus Cell Size		積雲單元大小
+Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells.		積雲層單元大小比例，相對於使用中預設集自身的雲比例。越高單元越大/越蓬鬆。
+Cirrus Scroll Speed		卷雲飄移速度
+Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		卷雲層隨風飄移速度，相對於基本雲層自身的飄移速率。
+Cumulus Scroll Speed		積雲飄移速度
+Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		積雲層隨風飄移速度，相對於基本雲層自身的飄移速率。
+Enable 10-band equalizer (VLC engine)		啟用 10 段等化器（VLC 引擎）
+Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)		啟用含前級增益的進階 10 段參數等化器（僅限 MediaPlugins/VLC 串流引擎）
+Preset		預設集
+Preamp: -20 to +20 dB		前級增益：-20 到 +20 dB
+60Hz		60Hz
+60 Hz: -20 to +20 dB		60 Hz：-20 到 +20 dB
+170Hz		170Hz
+170 Hz: -20 to +20 dB		170 Hz：-20 到 +20 dB
+310Hz		310Hz
+310 Hz: -20 to +20 dB		310 Hz：-20 到 +20 dB
+600Hz		600Hz
+600 Hz: -20 to +20 dB		600 Hz：-20 到 +20 dB
+1kHz		1kHz
+1 kHz: -20 to +20 dB		1 kHz：-20 到 +20 dB
+3kHz		3kHz
+3 kHz: -20 to +20 dB		3 kHz：-20 到 +20 dB
+6kHz		6kHz
+6 kHz: -20 to +20 dB		6 kHz：-20 到 +20 dB
+12kHz		12kHz
+12 kHz: -20 to +20 dB		12 kHz：-20 到 +20 dB
+14kHz		14kHz
+14 kHz: -20 to +20 dB		14 kHz：-20 到 +20 dB
+16kHz		16kHz
+16 kHz: -20 to +20 dB		16 kHz：-20 到 +20 dB
+Show streaming audio metadata		顯示串流音訊中繼資料
+Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications		以通知顯示串流音訊（Shoutcast/Icecast）的歌曲名稱與演出者
+Streaming audio engine		串流音訊引擎
+Enable 3-band equalizer (FMOD engine)		啟用 3 段等化器（FMOD 引擎）
+Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)		啟用 3 段等化器以調整低音、中音與高音頻率（僅限 FMOD 串流引擎）
+Low (Bass)		低頻（低音）
+Mid		中音
+High (Treble)		高頻（高音）
+Grayscale		灰階
+Desaturates every UI element covered by this system, independent of the sliders below		將此系統涵蓋的所有介面元素去飽和，與下方滑桿無關
+1.0=neutral, <1.0=flatter/lower contrast, >1.0=punchier/higher contrast		1.0=中性，<1.0=較平淡/對比較低，>1.0=較鮮明/對比較高
+Shine		光澤
+Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest		固定的斜向玻璃反光疊加層。0=關閉，1.0=最強
+Floaters, Panels & Notifications		浮動視窗、面板與通知
+Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles		浮動視窗外框、面板背景（通知快顯、音量/下拉面板）、標題列、調整大小控點
+Menu Bar & Pie Menu		選單列與圓形選單
+Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here.		選單列與圓形（放射狀）選單背景、chiclet 閃爍、系統匣。工具列按鈕圖示歸在「按鈕、圖示與控制項」而非此處。
+Buttons, Icons & Controls		按鈕、圖示與控制項
+Buttons, toolbar & CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected.		按鈕、工具列與 CHUI 圖示、滑桿、捲軸、進度列、色票。化身/真實生活個人檔案相片一律受保護。
+Text, Chat & Tooltips		文字、聊天與工具提示
+Chat/IM text, nametags, tooltip & notification text colors (notification backgrounds are under Floaters)		聊天/IM 文字、名稱標籤、工具提示與通知文字顏色（通知背景歸在「浮動視窗、面板與通知」）
+Inventory, Folders & Items		收納區、資料夾與物項
+Inventory panel colors, folder & item type icons, filters, outfit gallery		收納區面板顏色、資料夾與物項類型圖示、篩選器、裝扮相簿
+Map & World Overlays		地圖與世界疊加層
+Minimap, beacons, pathfinding, selection silhouettes		迷你地圖、指標、尋徑、選取輪廓
+Script Editor		腳本編輯器
+Script editor background and syntax highlighting		腳本編輯器背景與語法突顯
+Everything Else		其他所有項目
+Login screen and any other flat UI color not covered by the categories above		登入畫面，以及上述類別未涵蓋的其他單色介面顏色
+Enable fade-in		啟用淡入
+Floaters fade in smoothly over time instead of appearing instantly		浮動視窗隨時間平滑淡入，而非瞬間出現
+Fade-in time (seconds)		淡入時間（秒）
+How long a floater takes to fade from transparent to fully visible when it opens		浮動視窗開啟時從透明到完全可見所需的時間
+Enable Ground Movement Smoothing		啟用地面移動平滑化
+Smooth acceleration/deceleration for walking and running		步行與跑步時平滑加速/減速
+Acceleration (s)		加速（秒）
+Time to reach full speed when walking/running		步行/跑步時達到全速所需時間
+Deceleration (s)		減速（秒）
+Time to come to a stop when walking/running		步行/跑步時停下所需時間
+Enable Flight Movement Smoothing		啟用飛行移動平滑化
+Smooth acceleration/deceleration for flight controls - reduces overshoot		飛行控制平滑加速/減速 - 減少衝過頭
+Flight Acceleration (s)		飛行加速（秒）
+Time to reach full flight speed		達到飛行全速所需時間
+Flight Deceleration (s)		飛行減速（秒）
+Time to come to a stop when flying		飛行時停下所需時間
+Fast Movement (%)		快速移動（%）
+Threshold to trigger fast movement (lower = more responsive)		觸發快速移動的門檻（越低反應越靈敏）
+Min. Activation (%)		最小啟動值（%）
+Dead zone before any movement starts - higher = more damping of initial boost		開始任何移動前的盲區 - 越高對起始衝力的抑制越強
+Enable GLTF Support		啟用 GLTF 支援
+WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts.		警告：可能觸發需花費 L$ 的隱含材質上傳。此設定現在重啟後仍會保留。
+Enable Planar Mirrors (Experimental)		啟用平面鏡（實驗性）
+Enable Environment Cubemaps		啟用環境立方體貼圖
+Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch.		立方體貼圖反射（水面、凹凸/閃亮材料、天空）的總開關。啟動時套用。
+Master Reflection Cube (Debug)		主反射立方體（除錯）
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves.		所有光澤/閃亮/鏡面表面都取樣同一個以化身為中心的擷取，而非逐位置選擇探針。建議預設值 - 在「動態/即時」細節下更新夠快，移動時仍保有就地相關性。並非依房間貼合，很近的反射可能看起來被縮放/放大。若表現異常，關閉即可退回逐位置選擇探針。
+Master Cube Radius (m)		主立方體半徑（m）
+Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed.		主立方體擷取球的視差校正半徑。預設 32m 是舒適的通用值；狹小房間可再縮小，開闊/廣大地區可調高。立即生效，無需重啟或切換。
+Show Emoji Icons in Menu Bar		在選單列顯示表情符號圖示
+Display emoji icons next to menu labels. Changes take effect on next viewer restart.		在選單標籤旁顯示表情符號圖示。變更於下次重啟瀏覽器時生效。
+Hovertext Distance (m)		懸浮文字距離（m）
+Hovertext Fade Distance (m)		懸浮文字淡出距離（m）
+Crisp line core with customizable particle glow.		清晰的線芯搭配可自訂的粒子光暈。
+Beam Width		光束寬度
+Particle Glow		粒子光暈
+Use DXVK (Vulkan)		使用 DXVK（Vulkan）
+Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default.		將 D3D11/DXGI 後端換成 DXVK 內附的 Vulkan 轉譯層。預設關閉。
+Purge Texture Cache		清除材質快取
+Clear all cached textures (restart recommended)		清除所有快取的材質（建議重啟）
+Purge Browser Data		清除網頁瀏覽資料
+Clear the saved web browser data (restart recommended)		清除已儲存的網頁瀏覽資料（建議重啟）
+Purge RAM Cache		清除 RAM 快取
+Clear passive texture buffer in RAM (immediate effect)		清除 RAM 中的被動材質緩衝區（立即生效）
+Purge Shader Cache		清除著色器快取
+Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)		刪除所有已編譯的著色器以重新建置（需要重啟）
+Purge Logs		清除記錄檔
+Delete all log files (immediate effect)		刪除所有記錄檔（立即生效）
+FACTORY RESET EVERYTHING		全部恢復出廠設定
+DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)		危險：清除所有快取與所有設定，回到首次執行狀態（需要重啟）
+CPU Cores		CPU 核心
+Scheduling		排程
+Heap and VRAM		堆積與 VRAM
+Free Memory		可用記憶體
+Threading		執行緒處理
+KVRAM Cache		KVRAM 快取
+Budget and thresholds		預算與門檻
+Retention		保留
+Eviction & Diagnostics		逐出與診斷
+Discard and Resolution		捨棄與解析度
+HTTP Fetching		HTTP 擷取
+HUD Limits		HUD 限制
+Plugins		外掛
+Web Engine		網頁引擎
+Level of Detail		細節層次
+Draw Distance		描繪距離
+Avatars		化身
+Textures		材質
+AMD FidelityFX Super Resolution (FSR)		AMD FidelityFX Super Resolution (FSR)
+Shader Hardware Tier		著色器硬體層級
+SSAO		SSAO
+Materials and Glow		材料與光暈
+D3D11 Engine		D3D11 引擎
+Jelly Doll Ghost		JellyDoll 幽影
+Volumetric Light		體積光
+Shadow Core		陰影核心
+Filtering		過濾
+Cascade Throttling		串接節流
+Altitude Error		高度誤差
+Spot and Tree		聚光與樹木
+Local Lights		本地光源
+Spot Shadows		聚光陰影
+Light Culling		光源剔除
+K-Light (Experimental)		K-Light（實驗性）
+Sorting		排序
+Distance and Depth		距離與深度
+Projectors		投影物
+Global		全域
+Depth and Fill		深度與填補
+Water		水面
+Sampling		取樣
+Tone		色調
+Light		光線
+Limits		限制
+Ambient and AO		環境光與 AO
+Reflection gates		反射門檻
+Normal & Specular Maps		法線與高光貼圖
+Projector Specular		投影高光
+Legacy Materials		傳統材料
+Surface		表面
+Reflection		反射
+Colour tint		水色染色
+Motion		動態
+Depth		深度
+Presets		預設集
+Star Theme		星空主題
+Stars		星星
+Nebula and Meteors		星雲與流星
+2.5D Clouds		2.5D 雲
+Cloud Cells		雲單元
+Cloud Motion		雲的移動
+10-band equalizer (VLC)		10 段等化器（VLC）
+Stream and Engine		串流與引擎
+3-band equalizer (FMOD)		3 段等化器（FMOD）
+Hue shift by area		依區域調整色相
+Colour profiles		色彩設定檔
+UI Fade-in Time		介面淡入時間
+Ground		地面
+Flight		飛行
+Flight Thresholds		飛行門檻
+GLTF		GLTF
+Mirrors and Cubemaps		鏡面與立方體貼圖
+Selection Beam		選取光束
+DXVK (Vulkan Backend)		DXVK（Vulkan 後端）
+Settings		設定
+Caches		快取
+Shaders and Logs		著色器與記錄
+Danger Zone		危險區域
+CPU & Memory		CPU 與記憶體
+RAM Cache		RAM 快取
+Network		網路
+Core		核心
+Advanced		進階
+Lighting		光照
+Alpha		半透明
+Screen Space		螢幕空間
+Cubemap		立方體貼圖
+Materials		材料
+Experimental		實驗性
+Maintenance		維護
+Audio		音訊
+Every setting is back at its default		所有設定已恢復預設值
+Active with the media plugin engine		使用媒體外掛引擎時有效
+Active with the FMOD engine		使用 FMOD 引擎時有效
+Bass		低音
+Treble		高音
+Tint		染色
+Over water		水面上
+rejected		剔除
+blended		混合
+accepted		接受
+Below the left handle: none. Above the right: all.		左控點以下：無。右控點以上：全部。
+Gloss		光澤度
+Metallic		金屬度
+normal		正常
+evicting		逐出中
+forced		強制
+Eviction starts at [START] MB and is forced at [FORCE] MB.		達 [START] MB 開始逐出，達 [FORCE] MB 強制逐出。
+Delete		刪除
+Reset		重設
+[COUNT] changed		已變更 [COUNT] 項
+[COUNT] advanced settings hidden.  Show with Expert		已隱藏 [COUNT] 項進階設定。按「專家」顯示
+1 advanced setting hidden.  Show with Expert		已隱藏 1 項進階設定。按「專家」顯示
+Nothing differs from the defaults.		沒有任何項目與預設值不同。
+No setting matches the search.		沒有符合搜尋的設定。
+Engine		Engine
+Compact		精簡
+Expert		專家
+Changed only ([COUNT])		僅已變更（[COUNT]）
+Changed only		僅已變更
+Click again to reset [COUNT]		再按一次重設 [COUNT] 項
+Reset all changed		重設所有變更
+[COUNT] settings differ from the defaults. Changes apply as you make them.		有 [COUNT] 項設定與預設值不同。變更即時套用。
+1 setting differs from the defaults. Changes apply as you make them.		有 1 項設定與預設值不同。變更即時套用。
+Every setting is at its default.		所有設定皆為預設值。
+Fastest		最快
+Faster		較快
+Balanced		均衡
+Good		良好
+Better		更佳
+Best		最佳
+Back to what you opened with		回到開啟時的狀態
+Available once you are logged in		登入後即可使用
+Not loaded yet		尚未載入
+no shadows		無陰影
+shadows from the sun and moon		日月產生的陰影
+shadows from every light		所有光源產生的陰影
+Mute		靜音
+The switches under Music, Media and Voice turn each one on or off.		「音樂」、「媒體」與「語音」下方的開關可分別開啟或關閉各項。
+Friend IMs		朋友 IM
+Non-friend IMs		非朋友 IM
+Conference IMs		多人聊天 IM
+Group chat		群組聊天
+Object IMs		物件 IM
+TELL ME WITH		通知方式
+SOUND		音效
+Voice chat is off		語音聊天已關閉
+Turn on voice chat		開啟語音聊天
+These are key bindings. The Keyboard page shows them all.		這些是按鍵設定。「鍵盤」頁面會全部列出。
+Available once you are logged in.		登入後即可使用。
+Up to date with your account.		已與你的帳戶同步。
+Nothing has changed since you opened Preferences.		開啟偏好設定後沒有任何變更。
+No preference matches the search.		沒有符合搜尋的偏好設定。
+Keyboard		鍵盤
+Game Controller		遊戲控制器
+Pop-up Messages		彈出訊息
+CONTROLS		控制
+MESSAGES		訊息
+Preferences		偏好設定
+Changed ([COUNT])		已變更（[COUNT]）
+Changed		已變更
+Done		完成
+Revert changes		還原變更
+[COUNT] settings changed since you opened Preferences. They are live now.		開啟偏好設定後已變更 [COUNT] 項設定，現已生效。
+1 setting changed since you opened Preferences. It is live now.		開啟偏好設定後已變更 1 項設定，現已生效。
+No changes since you opened Preferences.		開啟偏好設定後沒有任何變更。
+Back to what it was when you opened Preferences		回到開啟偏好設定時的狀態
+[MODE], with [KEYS]		[MODE]，搭配 [KEYS]
+(detected: Class [NUMBER])		（偵測到：等級 [NUMBER]）
+Delete UI hue color profile '[NAME]'?		要刪除介面色調設定檔「[NAME]」嗎？
+[NAME] is back at its defaults		[NAME]已回復預設值
+Back to the default, [VALUE]		回復預設值：[VALUE]
+Back to the default		回復預設值
+Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights.		描繪距離 [DISTANCE] m，[SHADOWS]，最多 [LIGHTS] 個光源。
+No device		無裝置
+Default system device		系統預設裝置
+Waiting for your account details...		正在等待您的帳戶資料...
+Images		圖像
+Sounds		聲音
+Animations		動作
+Models		模型
+PBR materials		PBR 材料
+Open Statistics		開啟統計資料
+Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself.		下載材質所用的連線數。0 = 自動（64），1-64 為自行設定。
+Maximum network bandwidth in kbps. 20000-40000 suits a fast connection.		網路頻寬上限（kbps）。高速連線適合 20000-40000。
+Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance.		每次繪製呼叫都執行完整的 D3D11 狀態/著色器繫結驗證，將危害以偵錯輸出訊息呈現，而非默默產生錯誤像素。每次繪製呼叫都有實際成本 - 在繪製呼叫多的階段代價特別高（例如陰影呈像，每個串接/聚光燈都重繪場景一次）。預設關閉 - 僅供開發人員，測試時才啟用；一般執行應保有完整效能。
+Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader.		將編譯好的 D3D11 著色器位元組碼快取到磁碟（shader_cache 資料夾），不必每次啟動都從 HLSL 原始碼重新編譯所有著色器。目前僅限一小份已證實安全的著色器清單，日後逐步擴充。若懷疑快取的著色器過時/損壞，請用下方的「清除著色器快取」清除。
+Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		本地光源在允許切換可見狀態前，維持上次狀態的最短時間。平滑視錐邊緣臨界情況殘留的閃現 - 僅在啟用（上方的）HardLight 模式時才有實際作用。適合低階系統：積極剔除以換取實際效能餘裕，短暫保持以免出現可見閃爍。0 = 即時/原本的硬性切換行為。
+Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff.		在 HardLight 模式可見性測試中，為光源的方框半徑增加的額外世界空間餘量。數值越大，臨界/視野邊緣的光源越不易被排除。0 = 精確硬性切換。
+Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour.		傳統天空（Linden/內建天空與水面，或任何早於 HDR/探針支援的天空）通常會強制關閉色調映射混合與曝光，且無法透過編輯繞過 - Linden 自有的天空是不可修改的資料庫資產。此選項給傳統天空一個極小的反射探針環境光值（不保存/不儲存），僅足以解鎖色調映射與曝光，不像完整的傳統天空自動調整那樣明顯改變環境光。預設關閉，以保留一般傳統 Linden 天空/水面表現。
+Bump and shiny effects on legacy materials. Off disables them entirely.		傳統材料上的凹凸與閃亮效果。關閉會完全停用。
+Reset S24 Engine to defaults		將 S24 Engine 重設為預設值
+Reset every S24 Engine setting to its default. Takes effect at once.		將所有 S24 Engine 設定重設為預設值。立即生效。
+Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood.		總開關 - 完全啟用/停用探針系統。需要重建著色器！進階玩家提示：降低反射強度讓效果細緻，降低飽和度去除室內的天空色，提高模糊讓反射柔和，降低環境光貢獻營造較暗氣氛。
+First click on media		首次點按媒體
+Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance.		移除攝影機限制，無論描繪距離設定為何，攝影機都可往任何方向自由移動。
+Adjust the red, green and blue of the view.		調整畫面的紅、綠、藍色。
+Divides the pixel interval to set the size of each colour band.		將像素間隔相除，以設定每個色帶的大小。
+LOADING MOTION		動作載入中
+PLAYING - WORLD		播放中 - 世界
+PLAYING - LOCAL		播放中 - 本地
+STARTING		啟動中
+READY		就緒
+IN	ease	漸入
+HOLD	ease	保持
+OUT	ease	漸出
+LOOP		循環
+ANIMATION		動作
+Animation		動作
+DESCRIPTION		描述
+STOP		停止
+PLAY LOCALLY		本地播放
+Playing on you only		僅對你播放
+Only you can see it		只有你看得到
+PLAY IN WORLD		世界中播放
+Visible to everyone nearby		附近所有人可見
+Other people can see it		其他人看得到
+PRIORITY		優先度
+DURATION		時長
+JOINTS		關節
+EASE IN		漸入
+EASE OUT		漸出
+YES		是
+NO		否
+Fetching the animation, play unlocks when it is ready		正在擷取動作，備妥後即可播放
+Everyone nearby can see this animation		附近所有人都看得到這個動作
+Only you can see this animation		只有你看得到這個動作
+Motion loaded		動作已載入
+EDIT WEARABLE		編輯可穿戴項
+EDIT OUTFIT		編輯裝扮
+APPEARANCE		外觀
+Math		數學
+RAM		RAM
+Disk		磁碟
+Running: [TEST]...		執行中：[TEST]...
+Ready		就緒
+Cores		核心
+[CORES] cores, [THREADS] threads		[CORES] 核心，[THREADS] 執行緒
+[THREADS] threads		[THREADS] 執行緒
+Memory		記憶體
+Driver		驅動程式
+Cache drive		快取磁碟
+[DRIVE] [FREE] GB free of [TOTAL] GB		[DRIVE] 可用 [FREE] GB／共 [TOTAL] GB
+Viewer		瀏覽器
+please wait		請稍候
+[PERCENT] faster		快 [PERCENT]
+[PERCENT] slower		慢 [PERCENT]
+than the reference rig		相較於參考機器
+than the reference rig, last run		相較於參考機器（上次執行）
+Not run yet		尚未執行
+1000 Kmarks matches the reference rig		1000 Kmarks 相當於參考機器
+Stop		停止
+Run benchmark		執行標竿測試
+VSync on: capped by the display		垂直同步開啟：受顯示器限制
+VSync on: this score will be capped		垂直同步開啟：此分數會受限
+[PERCENT] vs reference		相對參考值 [PERCENT]
+reference [VALUE] [UNIT]		參考值 [VALUE] [UNIT]
+GRAPHICS STRESS VIEW		圖形壓力測試畫面
+[COUNT] run		[COUNT] 次執行
+[COUNT] runs		[COUNT] 次執行
+Run the benchmark twice to see a trend		執行兩次標竿測試即可看到趨勢
+1000 reference		1000 參考值
+[SCORE]  best		最佳 [SCORE]
+THIS COMPUTER		本機電腦
+what was measured		測量項目
+Copy result		複製結果
+Click again to clear		再按一次即清除
+Clear history		清除歷史記錄
+Copied to the clipboard		已複製到剪貼簿
+Benchmark		標竿測試
+Press Deal to start a hand.		按「發牌」開始一局。
+Push - both blackjack.		和局 - 雙方都是 Blackjack。
+Blackjack! You win [AMOUNT].		Blackjack！你贏得 [AMOUNT]。
+Dealer has blackjack. You lose.		莊家拿到 Blackjack。你輸了。
+Your move: hit, stand, or double.		輪到你：要牌、停牌或雙倍下注。
+Bust! You lose.		爆牌！你輸了。
+Bust on double! You lose.		雙倍下注後爆牌！你輸了。
+Cashed out at [AMOUNT]. New stake: 500.		已兌現 [AMOUNT]。新賭本：500。
+Dealer busts with [TOTAL]. You win [AMOUNT].		莊家以 [TOTAL] 點爆牌。你贏得 [AMOUNT]。
+Dealer wins, [DEALER] to [YOU].		莊家勝，[DEALER] 比 [YOU]。
+You win, [YOU] to [DEALER].		你贏了，[YOU] 比 [DEALER]。
+Push at [TOTAL].		[TOTAL] 點和局。
+[RESULT]  (Deal for another hand.)		[RESULT]  （按「發牌」再來一局。）
+Broke! Bankroll reset to 500.		輸光了！資金重設為 500。
+BANKROLL		資金
+BET		賭注
+BEST		最佳
+Cash out		兌現
+DEALER		莊家
+YOU		你
+Deal	blackjack	發牌
+Hit	blackjack	要牌
+Stand	blackjack	停牌
+Double	blackjack	雙倍
+BUILD TOOLS		建造工具
+Window colours		視窗配色
+Focus	build tool	聚焦
+Move	build tool	移動
+Edit	build tool	編輯
+Create	build tool	創造
+Land	build tool	土地
+Focus tool (Ctrl+1)		聚焦工具（Ctrl+1）
+Move tool (Ctrl+2)		移動工具（Ctrl+2）
+Edit tool (Ctrl+3)		編輯工具（Ctrl+3）
+Create tool (Ctrl+4)		創造工具（Ctrl+4）
+Land tool (Ctrl+5)		土地工具（Ctrl+5）
+Zoom		縮放
+Drag to move an object in the world.		拖曳以移動世界中的物件。
+Grid		格線
+GRID OPTIONS		格線選項
+See more grid options		察看更多格線選項
+APPLY		套用
+Modify selected land		修改所選擇的土地
+Size		尺寸
+UNDO		復原
+REDO		重做
+Redo		重做
+DUPLICATE		複製
+Duplicate the selection		複製所選項目
+TAKE		取得
+Take into your inventory		取得到你的收納區
+TAKE COPY		取得副本
+Take a copy into your inventory		取得副本到你的收納區
+FOCUS		聚焦
+Focus on the selection		聚焦於所選項目
+ZOOM		縮放
+Zoom to the selection		縮放至所選項目
+Previous part or face (Ctrl+,)		上一個部分或面（Ctrl+,）
+Next part or face (Ctrl+.)		下一個部分或面（Ctrl+.）
+LINK		聯結
+Link (Ctrl+L)		聯結（Ctrl+L）
+UNLINK		取消聯結
+Unlink (Ctrl+Shift+L)		取消聯結（Ctrl+Shift+L）
+SELECT...		選取...
+Selection and snapping options		選取與貼齊選項
+Err		錯誤
+Overflow		溢位
+VERY FUNNY!		太好笑了！
+L$ per US$ (live)		每 US$ 兌 L$（即時）
+L$ per US$ (saved)		每 US$ 兌 L$（已儲存）
+regions wide		個地區寬
+regions		個地區
+from tape		取自紙帶
+Calculator		計算機
+Tape		紙帶
+SECOND LIFE CONVERSIONS		SECOND LIFE 換算
+scroll for more		捲動看更多
+TAPE		紙帶
+Clear		清除
+Finished calculations and conversions appear here		完成的計算與換算會顯示在這裡
+Lens		鏡頭
+Guides		參考線
+Recorder		錄製器
+TRACK		平移
+Front view		正面視角
+Side view		側面視角
+Rear view		背面視角
+Object view		物件視角
+Fewer controls		精簡控制項
+Lens, presets, guides and the recorder		鏡頭、預設集、參考線與錄製器
+[DISTANCE] m  |  view [ANGLE]		[DISTANCE] m  |  視角 [ANGLE]
+Wide 24		廣角 24
+Normal 60		標準 60
+Tele 85		望遠 85
+Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m		方位 [HEADING]   仰角 [ELEVATION]   距離 [DISTANCE] m
+Reset camera		重設攝影機
+Precise controls		精確控制
+No saved camera presets yet.		尚無儲存的攝影機預設集。
+Save this view...		儲存此視角...
+Manage		管理
+Show the guide on screen		在螢幕上顯示參考線
+Thirds	guide	三分法
+Golden	guide	黃金比例
+Cross	guide	十字
+Safe	guide	安全框
+Diagonal	guide	對角線
+Triangle	guide	三角形
+Scale		比例
+Record the camera. It unlocks from the avatar while recording.		錄製攝影機運鏡。錄製時攝影機與化身脫鉤。
+Stop recording or playback		停止錄製或播放
+Play the recorded path. The avatar can still move.		播放錄下的路徑。化身仍可移動。
+Pause playback		暫停播放
+Clear the recorded path		清除錄下的路徑
+Recording		錄製中
+Playing		播放中
+Paused		已暫停
+Loop		循環
+Smooth		平滑
+Camera reset		攝影機已重設
+CHANGE IMAGE		更換圖像
+SEVERAL		多個
+FOLDER		資料夾
+ITEM		物項
+MULTIPLE IMAGES		多張圖像
+NO IMAGE YET		尚無圖像
+Each item has its own		每個物項各有不同
+Drop a texture here, or pick an action below		將材質拖放到此，或選擇下方動作
+Hover an action to see what it does		游標停在動作上可查看說明
+Drop a texture on the picture to use it		將材質拖放到圖片上即可使用
+No place set		未設定地點
+You have the most classifieds you can have		你的分類廣告已達數量上限
+A classified needs a title.		分類廣告需要標題。
+The title must start with a letter or a number.		標題必須以字母或數字開頭。
+The least a listing can cost is L$ [PRICE].		刊登費用最低為 L$ [PRICE]。
+You do not have L$ [PRICE] for this listing.		你沒有 L$ [PRICE] 可支付此刊登。
+Published		已發布
+Saved		已儲存
+Classified deleted		分類廣告已刪除
+SELECT CLASSIFIED PICTURE		選擇分類廣告圖片
++ New		+ 新增
+Untitled		未命名
+Loading your classifieds...		正在載入你的分類廣告...
+No classifieds yet		尚無分類廣告
+Write one to show a place, a shop or a service in search.		撰寫一則，讓地點、商店或服務出現在搜尋中。
+New classified		新增分類廣告
+PICTURE AND DETAILS		圖片與詳情
+No picture		無圖片
+Change picture		更換圖片
+Use parcel picture		使用地段圖片
+Title		標題
+Description		描述
+No description.		沒有描述。
+WHERE IT POINTS		指向位置
+Set to my location		設為我的所在位置
+LISTING		刊登
+Status		狀態
+Not published yet		尚未發布
+Expired		已過期
+Live		刊登中
+Live, 1 day left		刊登中，剩 1 天
+Live, [COUNT] days left		刊登中，剩 [COUNT] 天
+Listed on		刊登日期
+Expired on		過期日期
+Expires		到期日
+Price for this listing		本次刊登費用
+Renew automatically		自動續登
+CATEGORY		類別
+The categories are still loading.		類別仍在載入中。
+CONTENT RATING		內容分級
+Mature regions		適度成人地區
+Everyone		任何人
+IN SEARCH		搜尋顯示
+preview		預覽
+PERFORMANCE		成效
+clicks so far		目前點擊數
+Teleports		瞬間傳送
+Map clicks		地圖點擊
+Profile clicks		檔案點擊
+Publish for L$ [PRICE]		發布（L$ [PRICE]）
+Save changes		儲存變更
+Discard		丟棄
+Copy link		複製連結
+Teleport		瞬間傳送
+Map		地圖
+Creator's profile		創造者檔案
+Not published yet. It stays here until you publish or discard it.		尚未發布。在你發布或丟棄之前會保留在此。
+This classified has expired. Saving does not list it again.		此分類廣告已過期。儲存並不會重新刊登。
+PUBLISH THIS CLASSIFIED		發布此分類廣告
+Listed for		刊登期間
+[COUNT] days		[COUNT] 天
+Charged now		本次扣款
+Balance after		扣款後餘額
+Pay L$ [PRICE] and publish		支付 L$ [PRICE] 並發布
+Cancel		取消
+Discarded		已丟棄
+Copied classified link		已複製分類廣告連結
+Object Weights		物件權重
+ADVANCED		進階
+Grid Options		格線選項
+Grid units of [SIZE] m		格線單位 [SIZE] m
+MATERIAL EDITOR		材料編輯器
+LIVE  -  changes go straight onto the selected faces		即時  -  變更直接套用到所選的面
+MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it		收納區中的材料  -  套用前世界中不會有任何改變
+NEW FROM FILE  -  nothing in the world changes until you apply it		從檔案新增  -  套用前世界中不會有任何改變
+SAVE TO INVENTORY...		儲存到收納區...
+Keep a copy of this material in your inventory		在收納區保留此材料的副本
+Buy Land		購買土地
+BUY LAND		購買土地
+Sell Land		出售土地
+SELL LAND		出售土地
+What's Hot		熱門話題
+New		最新
+Popular		熱門
+Editor's Picks		編輯精選
+Events		活動
+Newcomers		新手
+Adventure & Fantasy		冒險與奇幻
+Anime		動漫
+Anthro / Furry		獸人 / Furry
+Art		藝術
+Bars & Restaurants		酒吧與餐廳
+Beaches		海灘
+Cafes & Hangouts		咖啡館與聚會點
+Castles & Ruins		城堡與遺跡
+Combat		戰鬥
+Discussions		討論
+Education		教育
+Fashion & Style		時尚與風格
+Shopping Events		購物活動
+All Destinations		所有目的地
+DESTINATIONS		目的地
+Back to the previous page		回到上一頁
+Forward		向前
+HOME		首頁
+Back to your start page		回到你的起始頁
+RELOAD		重新載入
+Fetch this page again		重新擷取此頁
+OPEN IN BROWSER		瀏覽器開啟
+BROWSER		瀏覽器
+Open this page in your web browser		用網頁瀏覽器開啟此頁
+COPY LINK		複製連結
+Copy this page's address		複製此頁網址
+Destinations  >  [NAME]		目的地  >  [NAME]
+MORE CATEGORIES		更多類別
+The guide did not load		指南未能載入
+Check your connection, then reload, or open it in your browser.		請檢查連線後重新載入，或用網頁瀏覽器開啟。
+THIS IS YOUR START PAGE		這是你的起始頁
+MAKE THIS MY START PAGE		設為我的起始頁
+Home will come here		「首頁」將回到這裡
+Click a destination, then Teleport on its page.		點選目的地，再按其頁面上的「瞬間傳送」。
+No answer from the guide.		指南沒有回應。
+SKIES		天空
+WATER		水面
+DAYS		日循環
+sky		天空
+water		水面
+day		日循環
+That preset could not be read.		無法讀取該預設集。
+ENVIRONMENTS		環境
+MY INVENTORY		我的收納區
+WINDLIGHT PRESETS		WINDLIGHT 預設集
+A restriction is stopping environment changes. You can browse, but not apply.		有限制阻止變更環境。你可以瀏覽，但無法套用。
+No presets were found.		找不到預設集。
+SHOW ALL FOLDERS		顯示所有資料夾
+PREVIEW AS I BROWSE		瀏覽時預覽
+[COUNT] shown of [TOTAL]		顯示 [COUNT]／[TOTAL]
+APPLY TO ME		套用到自己
+APPLY TO PARCEL		套用到地段
+APPLY TO REGION		套用到地區
+only you see it		只有你看得到
+inventory items only		僅限收納區物項
+for the parcel		套用於地段
+not available here		此處無法使用
+for the region		套用於地區
+MORE		更多
+NEW		新增
+EDIT		編輯
+DELETE		刪除
+To keep a preset, import it in a New sky or water editor and save it.		若要保留預設集，請在新的天空或水面編輯器中匯入並儲存。
+USE SHARED ENVIRONMENT		使用共享環境
+You are seeing the shared environment.		你看到的是共享環境。
+You are seeing your own choice.		你看到的是自己的選擇。
+You are seeing [NAME].		你看到的是 [NAME]。
+Sound		聲音
+Wait		等待
+GESTURE		姿勢
+UNSAVED		未儲存
+TRIGGER		觸發詞
+Trigger word		觸發詞
+Replace with		取代為
+Shortcut key		快捷鍵
+STEPS		步驟
+UP		上移
+DOWN		下移
+REMOVE		移除
+No steps yet. Pick a step type above.		尚無步驟。請在上方選擇步驟類型。
+When		時機
+START		開始
+Say		說出
+until key is released		直到放開按鍵
+until animations are done		直到動作結束
+time in seconds		時間（秒）
+Select a step to edit its options		選取步驟以編輯其選項
+All steps happen at the same time unless you add a Wait step.		除非加入「等待」步驟，否則所有步驟同時進行。
+Drop an animation or sound from Inventory on this window to add it as a step		將收納區中的動作或聲音拖放到此視窗即可加為步驟
+Active	gesture	啟用中
+PREVIEW		預覽
+Stop playing		停止播放
+Play it once		播放一次
+SAVE		儲存
+Previewing: everything else is locked		預覽中：其他一切已鎖定
+Read only		唯讀
+Unsaved changes		有未儲存的變更
+GESTURES		姿勢
+ALL		全部
+WITH A KEY		有快捷鍵
+Search name, chat trigger or key		搜尋名稱、聊天觸發詞或按鍵
+Name		名稱
+Key		按鍵
+(playing)		（播放中）
+Activate or deactivate		啟用或停用
+Another active gesture uses this trigger		另一個啟用中的姿勢使用了此觸發詞
+Another active gesture uses this key		另一個啟用中的姿勢使用了此按鍵
+No gestures match.		沒有符合的姿勢。
+No gestures yet.		尚無姿勢。
+PLAY		播放
+stop this gesture		停止此姿勢
+in world		在世界中
+open the gesture editor		開啟姿勢編輯器
+COPY TRIGGER		複製觸發詞
+none set		未設定
++ NEW GESTURE		+ 新增姿勢
+Make new gesture		製作新姿勢
+DEACTIVATE		停用
+ACTIVATE		啟用
+Activate or deactivate the selected gestures		啟用或停用所選姿勢
+Delete the selected gestures		刪除所選姿勢
+[COUNT] gesture, [ACTIVE] active		[COUNT] 個姿勢，[ACTIVE] 個啟用中
+[COUNT] gestures, [ACTIVE] active		[COUNT] 個姿勢，[ACTIVE] 個啟用中
+[COUNT] selected		已選 [COUNT] 項
+STOP ALL ([COUNT])		全部停止（[COUNT]）
+[COUNT] shares a trigger or key		[COUNT] 個觸發詞或按鍵重複
+[COUNT] share a trigger or key		[COUNT] 個觸發詞或按鍵重複
+Working		運作中
+Partly down		部分故障
+Unknown		未知
+GRID STATUS		網格狀態
+Checking the grid...		正在查詢網格...
+Asking status.secondlifegrid.net		正在詢問 status.secondlifegrid.net
+1 service checked		已檢查 1 項服務
+[COUNT] services checked		已檢查 [COUNT] 項服務
+The status could not be read		無法讀取狀態
+Use the button below for the full page.		請用下方按鈕檢視完整頁面。
+SERVICES		服務
+RECENT NOTICES		最近公告
+REFRESH		重新整理
+[BAD] of [COUNT] affected		[COUNT] 項中 [BAD] 項受影響
+1 working		1 項正常
+[COUNT] working		[COUNT] 項正常
+No service list.		沒有服務清單。
+The notices could not be read.		無法讀取公告。
+No notices.		沒有公告。
+OPEN STATUS PAGE		開啟狀態頁面
+Status page updated [WHEN]		狀態頁面更新於 [WHEN]
+Secure check failed: shown unverified		安全檢查失敗：顯示內容未經驗證
+People		人員
+Notices		通知
+Land & L$		土地與 L$
+Experiences		體驗
+Members		成員
+Roles		角色
+Abilities		能力
+Banned		禁入名單
+A notice needs a subject.		通知需要主旨。
+Notice sent		通知已送出
+The contribution could not be set		無法設定貢獻額度
+Changes discarded		已丟棄變更
+Needs: [ABILITY]		需要：[ABILITY]
+[COUNT] member		[COUNT] 位成員
+[COUNT] members		[COUNT] 位成員
+founded by [NAME]		創立者：[NAME]
+you are an owner		你是擁有者
+you are a member		你是成員
+you are not a member		你不是成員
+Join		加入
+Active		使用中
+Activate		啟用
+Call		通話
+Invite		邀請
+You have unsaved changes.		你有尚未儲存的變更。
+[COUNT] role		[COUNT] 個角色
+[COUNT] roles		[COUNT] 個角色
+Changes you make here are saved with Save.		此處的變更需按「儲存」才會保存。
+[COUNT] notice		[COUNT] 則通知
+[COUNT] notices		[COUNT] 則通知
+[COUNT] experience		[COUNT] 項體驗
+[COUNT] experiences		[COUNT] 項體驗
+[COUNT] parcel		[COUNT] 個地段
+[COUNT] parcels		[COUNT] 個地段
+About		關於
+Drop a texture		拖放材質
+No charter.		沒有宗旨。
+My settings		我的設定
+Title: [TITLE]		頭銜：[TITLE]
+My title in this group		我在此群組的頭銜
+(no title)		（無頭銜）
+Receive group notices		接收群組通知
+Receive group chat		接收群組聊天
+Show it in my profile		顯示在我的個人檔案
+Open	membership	開放加入
+By invitation		限邀請
+Membership		成員資格
+Anyone can join		任何人皆可加入
+Change open enrollment and fee		變更開放加入與費用
+Charge a fee to join		收取加入費
+Content rating		內容分級
+Show in search		顯示在搜尋中
+Change charter, picture and listing		變更宗旨、圖片與刊登設定
+[COUNT], [SHOWN] shown		[COUNT]，顯示 [SHOWN]
+No members to show.		沒有可顯示的成員。
+Open the People tab to load the members.		開啟「人員」分頁以載入成員。
+Member		成員
+online		上線
+All members		所有成員
+ROLES		角色
+Assign members to roles		將成員指派到角色
+This group has no roles other than Everyone.		此群組除「所有人」外沒有其他角色。
+Confirm eject		確認踢出
+Eject		踢出
+Confirm ban		確認禁入
+Ban		禁入
+Invite people, and give them the role:		邀請他人，並賦予角色：
+Choose people...		選擇人員...
+Send invitations		送出邀請
+Send invitations ([COUNT])		送出邀請（[COUNT]）
+Loading the members...		正在載入成員...
+No members.		沒有成員。
+Nobody matches the filter.		沒有人符合篩選條件。
+ABILITIES  ([COUNT])		能力  （[COUNT]）
+[COUNT] of [TOTAL]		[COUNT]／[TOTAL]
+The owners role can always do everything		擁有者角色一律可執行所有操作
+Needs: Change what a role can do		需要：變更角色的能力
+You can only grant abilities you have yourself		你只能授予自己擁有的能力
+Copy role		複製角色
+Confirm delete		確認刪除
+Delete role		刪除角色
+Loading the roles...		正在載入角色...
+new	role	新
+New role		新增角色
+[COUNT] ability		[COUNT] 項能力
+[COUNT] abilities		[COUNT] 項能力
+Open a group of abilities to see which roles have each one.		展開能力分類即可查看哪些角色擁有各項能力。
+no role		無角色
+Banned residents		被禁入的居民
+[COUNT] banned		已禁入 [COUNT] 人
+Nobody is banned from this group.		此群組沒有任何人被禁入。
+Banned [DATE]		[DATE] 禁入
+Remove ban		解除禁入
+Ban someone...		禁入某人...
+Past notices		過往通知
+Needs: Receive notices		需要：接收通知
+You need the ability to receive notices and view the history.		你需要「接收通知並查看歷史記錄」的能力。
+Refresh		重新整理
+Loading the notices...		正在載入通知...
+This group has no notices.		此群組沒有通知。
+(no message)		（沒有訊息）
+Loading the notice...		正在載入通知...
+(no subject)		（沒有主旨）
+attachment		附件
+Open attachment		開啟附件
+New notice		新增通知
+You can send notices		你可以傳送通知
+Needs: Send notices		需要：傳送通知
+Write a notice		撰寫通知
+Subject		主旨
+Message		訊息
+Drop an inventory item here to attach it		將收納區物項拖放到此即可附加
+Send notice		傳送通知
+Group experiences		群組體驗
+Loading the experiences...		正在載入體驗...
+This group owns no experiences.		此群組沒有擁有任何體驗。
+disabled		已停用
+suspended		已停權
+Open		開啟
+Summary		摘要
+Details		詳情
+Sales		銷售
+Later		較新
+Earlier		較早
+Week starting [DATE]		[DATE] 起的一週
+Next stipend day [DATE]		下次津貼日 [DATE]
+Balance		餘額
+Credits		收入
+Debits		支出
+Total		總額
+Nothing this week.		本週沒有紀錄。
+No sales this week.		本週沒有銷售。
+members only		僅限成員
+Join the group to see its land and L$.		加入群組後才能查看其土地與 L$。
+Land		土地
+[AREA] m2 contributed		已貢獻 [AREA] m2
+Contributed by the members		成員貢獻
+In use by the group		群組使用中
+Available		可用
+The group is using more land than its members contribute.		群組使用的土地超過成員貢獻的面積。
+Your contribution		你的貢獻
+up to [AREA] m2		最多 [AREA] m2
+Group parcels		群組地段
+Loading the parcels...		正在載入地段...
+The group owns no land.		群組沒有任何土地。
+Show on map		在地圖上顯示
+Group L$		群組 L$
+Filter members		篩選成員
+Ejected		已踢出
+Banned	done	已禁入
+Invited [COUNT]		已邀請 [COUNT] 人
+The attachment is in your inventory		附件已在你的收納區
+The server could not create the group.		伺服器無法建立群組。
+4 to 35 characters, no space at the start.		4 到 35 個字元，開頭不可有空格。
+The name cannot start with a space.		名稱不能以空格開頭。
+A little longer: at least 4 characters.		再長一點：至少 4 個字元。
+Too long: at most 35 characters.		太長：最多 35 個字元。
+That name is fine.		這個名稱可以使用。
+name		名稱
+rating		分級
+Group created		群組已建立
+New group		新群組
+GROUP CREATED		群組已建立
+A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them.		只有一名成員的群組會被刪除，請在 48 小時內邀請他人。接下來會開啟群組資訊，可在那裡邀請。
+(optional)		（選填）
+Group name		群組名稱
+Charter		宗旨
+Creating this group costs		建立此群組需花費
+Your balance		你的餘額
+A group with one member is deleted: invite people within 48 hours.		只有一名成員的群組會被刪除：請在 48 小時內邀請他人。
+Open Group Info		開啟群組資訊
+L$ [AMOUNT] charged.		已扣款 L$ [AMOUNT]。
+Create group for L$ [AMOUNT]		建立群組（L$ [AMOUNT]）
+Creating the group...		正在建立群組...
+Still needed: [LIST]		尚缺：[LIST]
+Ready to create.		可以建立了。
+CREATE THIS GROUP		建立此群組
+Moderate content, anyone can join		適度成人內容，任何人皆可加入
+Moderate content, by invitation		適度成人內容，限邀請
+General content, anyone can join		一般內容，任何人皆可加入
+General content, by invitation		一般內容，限邀請
+[SUMMARY], joining costs L$ [AMOUNT]		[SUMMARY]，加入費用 L$ [AMOUNT]
+Pay L$ [AMOUNT] and create		支付 L$ [AMOUNT] 並建立
+Back		返回
+RECEIVED ITEMS		收到的物項
+MARK ALL SEEN		全部標為已看
+[COUNT] NEW		[COUNT] 件新品
+All items		所有物項
+Recent		最近
+Worn		已穿戴
+Favourites		最愛
+Everything in your inventory		收納區中的所有內容
+What arrived or changed lately		最近收到或變更的物項
+What you are wearing		你目前穿戴的物項
+Items you marked as favourites		你標為最愛的物項
+Creator		創造者
+Gestures		姿勢
+Notecards		記事卡
+Scripts		腳本
+Clothing		服裝
+Landmarks		地標
+Calling cards		名片
+Search: [NAME]		搜尋：[NAME]
+Colour scheme of the S24 windows		S24 視窗的配色
+New window		新視窗
+Open another Inventory window		開啟另一個收納區視窗
+Normal		標準
+Roomy		寬鬆
+Rows: [NAME]		列高：[NAME]
+Row height of the item lists		物項清單的列高
+What the search box looks in. Click to change.		搜尋框的搜尋範圍。點按以變更。
+Calling card		名片
+Gesture		姿勢
+Landmark		地標
+Material		材料
+Notecard		記事卡
+Object		物件
+Script		腳本
+Texture		材質
+Snapshot		快照
+FILTERS		篩選器
+ITEM TYPES		物項類型
+NONE		無
+SHOW		顯示
+Always show empty folders		一律顯示空資料夾
+Created by me		我建立的
+Created by others		他人建立的
+Folders with nothing in them stay in the list		沒有內容的資料夾仍留在清單中
+TIME		時間
+Since logoff		自上次登出
+Only what has arrived since you logged off		僅顯示上次登出後收到的物項
+OR		或
+NEWER THAN		新於
+OLDER THAN		早於
+HOURS		小時
+Showing all types		顯示所有類型
+Showing no types		不顯示任何類型
+Showing [COUNT] of [TOTAL] types		顯示 [COUNT]／[TOTAL] 種類型
+made by anyone		任何人製作
+made by you		你製作
+made by others		他人製作
+made by nobody		無人製作
+since logoff		自上次登出
+[COUNT] day		[COUNT] 天
+[COUNT] hour		[COUNT] 小時
+[COUNT] hours		[COUNT] 小時
+older than [TIME]		早於 [TIME]
+newer than [TIME]		新於 [TIME]
+empty folders shown		顯示空資料夾
+RESET		重設
+Show everything again		再次顯示全部
+CLOSE		關閉
+Keep the filter		保留篩選條件
+Nothing matches this filter		沒有符合此篩選條件的項目
+The list is filtered		清單已篩選
+Showing everything		顯示全部
+FOLDERS IN THE MULTI-FOLDER VIEW		多資料夾檢視中的資料夾
+Double-click on a folder		按兩下資料夾時
+Expand and collapse		展開與收合
+Opens it where it is		在原位置開啟
+Opens the folder alone		單獨開啟該資料夾
+Switch view		切換檢視
+Goes to single-folder		改為單一資料夾
+FOLDERS IN THE SINGLE-FOLDER VIEW		單一資料夾檢視中的資料夾
+Stay in this window		留在此視窗
+The window follows you in		視窗隨你進入
+Each folder gets its own		每個資料夾各自開窗
+SHOW IN INVENTORY AND FIND ORIGINAL		在收納區顯示與尋找原件
+Where the item is shown		物項顯示位置
+Main window		主視窗
+Scrolls to it in the tree		在樹狀清單中捲到該處
+New single-folder window		新單一資料夾視窗
+Opens its folder alone		單獨開啟其資料夾
+AVATAR ATTACHMENTS		化身附件
+Pressing enter or double clicking on one		按 Enter 或按兩下時
+Add (recommended)		加上（建議）
+Keeps what is on that point		保留該附著點上的物項
+Wear		穿上
+Replaces what is on that point		取代該附著點上的物項
+INVENTORY SETTINGS		收納區設定
+FAVORITES		最愛
+Star on favorite items		最愛物項顯示星號
+Star on folders containing a favorite		含最愛的資料夾顯示星號
+Colored text		彩色文字
+My Favorite Outfit		我最愛的裝扮
+Folder with a favorite inside		內含最愛的資料夾
+OK		確定
+Every choice applies as you click		每個選項點按後立即套用
+COPY		複製
+CONTENTS		內容
+ORIGINAL		原件
+TEXTURE		材質
+CALLING CARD		名片
+LANDMARK		地標
+CLOTHING		服裝
+OBJECT		物件
+NOTECARD		記事卡
+SCRIPT		腳本
+BODY PART		身體部位
+MESH		網面
+SETTINGS		設定
+MATERIAL		材料
+READ ONLY		唯讀
+OWNER		所有人
+CREATOR		創造者
+ACQUIRED		取得日期
+EXPERIENCE		體驗
+PERMISSIONS		權限
+YOU CAN		你可以
+MODIFY		修改
+TRANSFER		轉移
+NEXT OWNER		下任所有人
+who gets it from you		從你取得者
+ANYONE		任何人
+can copy it, no need to ask		不需詢問即可複製
+GROUP		群組
+share: modify, move and copy		共享：修改、移動與複製
+SALE		銷售
+FOR SALE		出售中
+PRICE  L$		價格  L$
+Price is L$0: this gives it away		價格為 L$0：等於免費贈送
+Loading the item		正在載入物項
+You cannot modify this item: what is locked stays locked		你無法修改此物項：鎖定的部分維持鎖定
+Changes save as you make them		變更隨即儲存
+About Land		土地資料
+ABOUT LAND		土地資料
+COPY SLURL		複製 SLURL
+Copy this parcel's SLurl		複製此地段的 SLurl
+Show this parcel on the World Map		在世界地圖上顯示此地段
+FOR SALE L$[PRICE]		出售中 L$[PRICE]
+NOT FOR SALE		不出售
+(location hidden)		（位置已隱藏）
+(hidden)		（已隱藏）
+Close this tab		關閉此分頁
++ ADD		+ 新增
+Add the parcel you are standing on		加入你所在的地段
+You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit.		你不在此地區或其鄰近地區，因此無法從這裡讀取或變更此地段。以下是你上次造訪時的資料。
+TELEPORT THERE		傳送到那裡
+Teleport to this parcel		瞬間傳送到此地段
+SHOW ON MAP		在地圖顯示
+Show on the World Map		在世界地圖上顯示
+This land has changed since your last visit.		此土地自你上次造訪後已有變更。
+No answer from the region yet.		地區尚未回應。
+Fetching this parcel...		正在擷取此地段...
+It may have been split, joined or replaced.		它可能已被分割、合併或取代。
+Nothing can be changed until it arrives.		資料到達前無法做任何變更。
+SHOW WHAT IS THERE		顯示目前內容
+Show the parcel now at this place and point the tab at it		顯示此處現有的地段，並讓分頁指向它
+ASK AGAIN		再次查詢
+Ask the region again		再次詢問地區
+MARKETPLACE		MARKETPLACE
+[COUNT] listing, [LISTED] listed		[COUNT] 筆刊登，[LISTED] 筆上架
+[COUNT] listings, [LISTED] listed		[COUNT] 筆刊登，[LISTED] 筆上架
+MINES		踩地雷
+New game		新遊戲
+Size: [SIZE]		大小：[SIZE]
+Level: [LEVEL]		難度：[LEVEL]
+BOOM		轟
+CLEARED		過關
+Easy		簡單
+Hard		困難
+Click to reveal, right-click or hold to flag. First click is always safe.		點按翻開，右鍵或長按插旗。第一下一定安全。
+Boom! Game over - New Game to try again.		轟！遊戲結束 - 按「新遊戲」再試一次。
+You win! Time: [SECONDS]s		你贏了！時間：[SECONDS] 秒
+BEST [SECONDS]s		最佳 [SECONDS] 秒
+BEST --		最佳 --
+WALK / RUN / FLY		行走 / 跑步 / 飛行
+Turning left		左轉中
+Forward	movement	前進
+Turning right		右轉中
+Up	movement	上升
+Stepping left		向左橫移中
+Back	movement	後退
+Stepping right		向右橫移中
+Down	movement	下降
+[MOVES] (until pressed again)		[MOVES]（再按一次停止）
+You are sitting.		你正坐著。
+Flying, not moving.		飛行中，未移動。
+Standing still.		站立不動。
+HOLD		按住
+MOMENTARY		按住才動
+CAM		鏡頭
+CAMERA CONTROLS		攝影機控制
+CAMERA		攝影機
+SIZE [SIZE]		大小 [SIZE]
+Momentary: moves only while held		按住模式：僅在按住時移動
+TOG		切換
+TOGGLE		切換
+Toggle: press to start, press again to stop		切換模式：按一下開始，再按一下停止
+Camera controls		攝影機控制
+SIZE		尺寸
+Next window size		下一個視窗大小
+STAND UP		起立
+STOP FLYING		停止飛行
+STOP	movement	停止
+WALK	movement	步行
+RUN	movement	跑步
+FLY	movement	飛行
+Walking mode		步行模式
+Running mode		跑步模式
+Flying mode		飛行模式
+Fly forward		向前飛
+Run forward		向前跑
+Walk forward		向前走
+Step left		向左跨步
+Fly back		向後飛
+Run back		向後跑
+Walk back		向後走
+Step right		向右跨步
+TEXT		文字
+WRAP		換行
+STYLE: [NAME]		樣式：[NAME]
+LOADING NOTECARD...		正在載入記事卡...
+THIS NOTECARD COULD NOT BE LOADED		無法載入此記事卡
+[COUNT] / [MAX] characters		[COUNT]／[MAX] 字元
+[COUNT] line		[COUNT] 行
+[COUNT] lines		[COUNT] 行
+[COUNT] embedded item		[COUNT] 個內嵌物項
+[COUNT] embedded items		[COUNT] 個內嵌物項
+unsaved changes		有未儲存的變更
+saved		已儲存
+Nothing to save		沒有需要儲存的內容
+EDIT OUTSIDE		外部編輯
+In your text editor		用你的文字編輯器
+Move it to the trash		移到垃圾桶
+Not for this notecard		此記事卡無法使用
+The notecard could not be loaded		無法載入記事卡
+Fetching the notecard		正在擷取記事卡
+You do not have permission to edit this notecard		你沒有編輯此記事卡的權限
+You have unsaved changes		你有尚未儲存的變更
+Notecard loaded		記事卡已載入
+Nearby		附近
+Friends		朋友
+Groups		群組
+Blocked		已封鎖
+Recent speakers		最近說話者
+Recent arrival		最近抵達
+Age		帳齡
+Most recent		最近
+Type		類型
+SORT BY		排序依據
+RANGE		範圍
+People icons		人員圖示
+Group icons		群組圖示
+Permissions you have granted		你授予的權限
+Radar		雷達
+Conversation log		交談記錄
+[COUNT] within [RANGE] m		[RANGE] m 內有 [COUNT] 人
+Add friend		加為朋友
+[COUNT] of [TOTAL] online		[COUNT]／[TOTAL] 人上線
+Create		創造
+[COUNT] of [LIMIT] groups		[COUNT]／[LIMIT] 個群組
+People you talked to or stood near lately		你最近交談或身邊停留過的人
+Block resident		封鎖居民
+Block object		封鎖物件
+[COUNT] of [LIMIT]		[COUNT]／[LIMIT]
+Filter groups		篩選群組
+Filter blocked		篩選封鎖名單
+Filter people		篩選人員
+Rotate		旋轉
+Rings		距離環
+Parcel lines		地段界線
+rings every [RANGE] m		每 [RANGE] m 一環
+Pay		支付
+Offer TP		邀請傳送
+Request TP		請求傳送
+Share		分享
+[RANGE] m away		距 [RANGE] m
+account [AGE] old		帳齡 [AGE]
+here [TIME]		在此 [TIME]
+last seen [TIME] ago		[TIME]前出現過
+WHAT YOU SHARE WITH THEM		你與對方分享的項目
+See when I am online		查看我是否在線上
+See me on the map		在地圖上查看我
+Edit my objects		編輯我的物件
+Remove friend		移除朋友
+Invite to group		邀請加入群組
+Unblock		解除封鎖
+Block		封鎖
+copy key		複製金鑰
+No group is active, so no group tag shows beside your name.		沒有使用中的群組，因此名稱旁不顯示群組標籤。
+Activate none		不啟用任何群組
+1 member		1 位成員
+Info		資訊
+YOUR SETTINGS FOR THIS GROUP		你的此群組設定
+Leave group		離開群組
+WHAT IS BLOCKED		封鎖內容
+Text chat		文字聊天
+Particles		粒子效果
+Object sounds		物件聲音
+No one is near you.		附近沒有人。
+You have no friends yet.		你還沒有朋友。
+You are not in any groups.		你未加入任何群組。
+No one yet.		還沒有任何人。
+Nobody is blocked.		沒有封鎖任何人。
+Nothing matches the filter.		沒有符合篩選條件的項目。
+ONLINE		上線
+OFFLINE		離線
+Can see when you are online		可查看你是否在線上
+Can see you on the map		可在地圖上看到你
+Can edit your objects		可編輯你的物件
+[PERMISSION]: no		[PERMISSION]：否
+active		使用中
+sounds		聲音
+particles		粒子效果
+text		文字
+voice		語音
+Resident		居民
+External		外部
+Copied avatar key		已複製化身金鑰
+Visited		造訪紀錄
+Here		此地
+sorted by name		依名稱排序
+sorted by distance		依距離排序
+sorted by newest		依最新排序
+Sorted by name		依名稱排序
+Sorted by distance		依距離排序
+Sorted by newest		依最新排序
+Today		今天
+Yesterday		昨天
+Last 7 days		最近 7 天
+Older		更早
+here		此地
+Favorites		最愛
+finding where it is...		正在查詢位置...
+New folder		新資料夾
+Landmark the place you are in		為所在地點建立地標
+Sort		排序
+1 landmark		1 個地標
+[COUNT] landmarks		[COUNT] 個地標
+1 visited		1 個造訪地點
+[COUNT] visited		[COUNT] 個造訪地點
+The place you are in		你所在的地點
+Edit		編輯
+Landmark this		建立此處地標
+Remove		移除
+No landmarks yet. Use + to landmark the place you are in.		尚無地標。按 + 為所在地點建立地標。
+No landmarks match.		沒有符合的地標。
+Nothing visited yet.		尚無造訪紀錄。
+Nothing visited matches.		沒有符合的造訪紀錄。
+Confirm clear history		確認清除記錄
+Folder		資料夾
+Position		位置
+Confirm remove		確認移除
+A place can be landmarked only where you are standing now		只能為你目前所在的地點建立地標
+Waiting for the parcel...		正在等待地段資料...
+Group owned		群組所擁有
+Owner		所有人
+Area		面積
+Prims		幾何元件
+[USED] of [MAX]		[USED]／[MAX]
+For sale		出售中
+No		否
+Fly		飛行
+Build		建造
+Push		推撞
+Damage		傷害
+See avatars		看見化身
+Safe		安全
+Landmark here		在此建立地標
+Parcel info		地段資訊
+Landmarked		已建立地標
+Search places		搜尋地點
+Teleporting to [NAME]		正在瞬間傳送到 [NAME]
+Where this landmark is has not loaded yet		此地標的位置尚未載入
+Link copied		連結已複製
+Landmark moved to the trash		地標已移到垃圾桶
+Removed from the history		已從記錄移除
+History cleared		記錄已清除
+This place is already a landmark		此地點已有地標
+Landmark created		地標已建立
+Removed from the favourites bar		已從最愛列移除
+Added to the favourites bar		已加入最愛列
+Folder created		資料夾已建立
+(none)		（無）
+Public		公開
+[AVAILABLE] available, [ALLOCATED] allocated		可用 [AVAILABLE]，已配置 [ALLOCATED]
+All residents		所有居民
+Can be changed		可變更
+Cannot be changed		不可變更
+Cannot be resold		不可轉售
+Can be resold		可轉售
+Not for sale		不出售
+Anyone		任何人
+(unnamed)		（未命名）
+[BILLABLE] of [ACTUAL] m2		[BILLABLE]／[ACTUAL] m2
+This place's details are not available from the server right now.		目前無法從伺服器取得此地點的詳情。
+Loading the details...		正在載入詳情...
+YOU ARE HERE		你在這裡
+Edit landmark		編輯地標
+Create pick		建立精選地點
+My landmark		我的地標
+Notes		筆記
+No notes.		沒有筆記。
+unknown		未知
+Made [DATE] by [NAME]		[NAME] 於 [DATE] 建立
+Revert		還原
+Parcel		地段
+[COUNT] of 8 allowed		允許 8 個中的 [COUNT] 個
+[AREA], traffic [TRAFFIC]		[AREA]，流量 [TRAFFIC]
+Traffic		流量
+Terraform		地形改造
+Subdivide		分割
+Resale		轉售
+Sale to		出售對象
+Region and estate		地區與領地
+Region		地區
+Rating		分級
+Estate		領地
+Estate rating		領地分級
+Estate owner		領地所有人
+No covenant for this estate.		此領地沒有契約。
+Loading the covenant...		正在載入契約...
+Covenant		契約
+PLACE		地點
+VISITED PLACE		造訪過的地點
+Landmark saved		地標已儲存
+Bio		簡介
+Feed		動態
+Picks		精選地點
+Classifieds		分類廣告
+Real Life		真實世界
+Data		資料
+Charter Member		創始成員
+Beta Tester		Beta 測試者
+Internal		內部
+Complimentary		贈送
+Beta Lifetime		Beta 終身
+Lifetime		終身
+Beta		Beta
+Trial		試用
+Saved your about text		已儲存你的自我介紹
+Saved your real life text		已儲存你的真實世界文字
+Saved your notes		已儲存你的筆記
+This pick is still loading		此精選地點仍在載入
+Pick created		精選地點已建立
+Pick saved		精選地點已儲存
+Pick deleted		精選地點已刪除
+Cannot save: the profile service is not available yet		無法儲存：個人檔案服務尚不可用
+SELECT PHOTO		選擇相片
+SELECT REAL LIFE PHOTO		選擇真實世界相片
+SELECT PICK PICTURE		選擇精選地點圖片
+Picture changed		圖片已變更
+Change		變更
+Compact size		精簡大小
+Normal size		標準大小
+Full size		完整大小
+Change the colour scheme		變更配色
+Online now		目前在線
+Born [DATE]		出生於 [DATE]
+With [NAME]		伴侶 [NAME]
+Edit profile		編輯檔案
+More		更多
+Copy		複製
+Copy SLurl		複製 SLurl
+Copy texture ID		複製材質 ID
+Edit pick		編輯精選地點
+Edit classified		編輯分類廣告
+Close		關閉
+Loading the profile...		正在載入個人檔案...
+No about text.		沒有自我介紹。
+About me		關於我
+[COUNT] character		[COUNT] 字元
+[COUNT] characters		[COUNT] 字元
+Account		帳戶
+YEARS		年
+Born		出生
+SL birthday		SL 生日
+Partner		伴侶
+Not shown		不顯示
+[YEARS] years, [MONTHS] months		[YEARS] 年 [MONTHS] 個月
+today		今天
+in [COUNT] day		[COUNT] 天後
+in [COUNT] days		[COUNT] 天後
+Show my profile in search results		在搜尋結果中顯示我的檔案
+Hide my age		隱藏我的年齡
+What you share		你分享的項目
+friend rights		朋友權限
+They can see when I am online		對方可查看我是否在線上
+They can see me on the map		對方可在地圖上看到我
+They can edit my objects		對方可編輯我的物件
+Groups in common		共同群組
+None.		無。
+[COUNT], [HIDDEN] hidden from your profile		[COUNT]，其中 [HIDDEN] 個未顯示於你的檔案
+Not in any groups, or they are hidden.		未加入任何群組，或群組已隱藏。
+Web feed		網頁動態
+Open externally		外部開啟
+New pick		新增精選地點
+No place		無地點
+Delete pick		刪除精選地點
+No picks.		沒有精選地點。
+No classifieds.		沒有分類廣告。
+No real life text.		沒有真實世界文字。
+Real life		真實世界
+Edit text		編輯文字
+You have not written any notes about this person.		你尚未寫下任何關於此人的筆記。
+My notes		我的筆記
+only you can see these		只有你看得到
+Allow Publish		允許發布
+Mature Publish		成人內容發布
+Payment Identified		已驗證付款資料
+Payment Transacted		已有付款交易
+Age Verified		已驗證年齡
+Basic information		基本資料
+Avatar ID		化身 ID
+Display name		顯示名稱
+User name		使用者名稱
+Legacy name		舊式名稱
+Born on		出生日期
+Account age		帳齡
+Age hidden		年齡已隱藏
+Yes		是
+Account type		帳戶類型
+Caption		標題文字
+Flags		旗標
+Raw flags		原始旗標
+Decoded		解碼結果
+Profile content		檔案內容
+Second Life image		Second Life 圖像
+About text		自我介紹文字
+(empty)		（空白）
+Real life image		真實世界圖像
+Real life text		真實世界文字
+Partner ID		伴侶 ID
+Partner name		伴侶名稱
+Web and notes		網頁與筆記
+Profile URL		個人檔案網址
+Your notes		你的筆記
+Groups ([COUNT])		群組（[COUNT]）
+[NAME] (hidden)		[NAME]（已隱藏）
+Powers		權限值
+Picks ([COUNT])		精選地點（[COUNT]）
+Pick		精選地點
+Snapshot ID		快照 ID
+Classifieds ([COUNT])		分類廣告（[COUNT]）
+Classified		分類廣告
+Price		價格
+Everything the server sends		伺服器傳回的所有資料
+Copy all as text		全部複製為文字
+Copy as JSON		複製為 JSON
+Copy as Markdown		複製為 Markdown
+Click any row to copy its value.		點按任一列即可複製其值。
+Copy section		複製此區段
+less		更少
+more		更多
+[NAME] - profile picture		[NAME] - 檔案相片
+[NAME] - real life picture		[NAME] - 真實世界相片
+Copied display name		已複製顯示名稱
+Copied user name		已複製使用者名稱
+Copied about text		已複製自我介紹
+Open in the classic profile		以傳統個人檔案開啟
+Offer teleport		發出傳送邀請
+Request teleport		要求瞬間傳送
+Invite to a group		邀請加入群組
+Show on the map		在地圖上顯示
+Report		舉報
+Avatar key		化身金鑰
+Profile link		個人檔案連結
+Name and key		名稱與金鑰
+Real life picture removed		真實世界相片已移除
+Copied [WHAT]		已複製 [WHAT]
+Copied all fields as text		已將所有欄位複製為文字
+Copied all fields as JSON		已將所有欄位複製為 JSON
+Copied all fields as Markdown		已將所有欄位複製為 Markdown
+Copied SLurl		已複製 SLurl
+Copied texture ID		已複製材質 ID
+Copied profile link		已複製個人檔案連結
+Copied name and key		已複製名稱與金鑰
+GO TO		跳至
+INSERT		插入
+HELP		說明
+LOAD FILE		載入檔案
+SAVE FILE		存成檔案
+REVERT		還原
+SMALL		小
+DEFAULT		預設
+MEDIUM		中
+LARGE		大
+HUGE		特大
+LSL · LEGACY		LSL · 舊版
+IN USE		使用中
+RUNNING		執行中
+STOPPED		已停止
+inside the object: [NAME]		物件內：[NAME]
+in your inventory: [PATH]		你的收納區：[PATH]
+CODE		程式碼
+LINES		行數
+THEME: [NAME]		主題：[NAME]
+Ln [LINE], Col [COLUMN]		第 [LINE] 行，第 [COLUMN] 欄
+read only		唯讀
+COMPILER		編譯器
+Compile and save		編譯並儲存
+VS Code or your editor		VS Code 或你的編輯器
+Not for this script		此腳本無法使用
+Restart the script		重新啟動腳本
+choose an experience		選擇體驗
+Compile failed: [COUNT] error		編譯失敗：[COUNT] 個錯誤
+Compile failed: [COUNT] errors		編譯失敗：[COUNT] 個錯誤
+You do not have permission to edit this script		你沒有編輯此腳本的權限
+CAPTURE		擷取
+LOOK		外觀
+OUTPUT		輸出
+SEQUENCE		序列
+THIRDS		三分法
+GOLDEN		黃金比例
+DIAGONALS		對角線
+CENTRE		中心
+SAFE 16:9		安全 16:9
+9:16 REEL		9:16 短片
+1:1 SQUARE		1:1 正方形
+2.39:1 CINE		2.39:1 電影
+WINDOW		視窗
+as it is now		目前視窗
+HUDs		HUD
+L$ balance		L$ 餘額
+No post-processing		不做後製處理
+Freeze frame		凍結畫面
+Auto-refresh		自動重新整理
+DISK		磁碟
+INVENTORY		收納區
+E-MAIL		電郵
+SNAPSHOT STUDIO		快照工作室
+UPSCALED		放大補點
+TRUE DETAIL		真實細節
+WORKING...		處理中...
+save to disk		儲存到磁碟
+save to inventory		儲存到收納區
+post to your profile feed		發布到你的檔案動態
+send as e-mail		以電郵寄送
+Refresh the picture first		請先重新整理圖片
+SAVE AS		另存為
+choose a file		選擇檔案
+Ready  -  [WIDTH] x [HEIGHT]		就緒  -  [WIDTH] x [HEIGHT]
+Rendering the picture...		正在呈像圖片...
+Take the picture again		重新拍攝
+Red marks show where the picture is blown out to pure white		紅色標記表示圖片過曝成純白的部分
+Hold the mouse over the picture to see its real pixels six times larger		將滑鼠停在圖片上，可看到放大六倍的實際像素
+Show the [GUIDE] guide over the picture		在圖片上顯示「[GUIDE]」參考線
+Take a 360 degree snapshot		拍攝 360 度快照
+Set the picture to the window as it is now		將圖片設為目前視窗大小
+Set the picture to [SIZE]		將圖片設為 [SIZE]
+GUIDES		參考線
+LOUPE		放大鏡
+CLIP	clipping marks	過曝
+HISTOGRAM		直方圖
+clipped [PERCENT]		過曝 [PERCENT]
+Aspect		長寬比
+Megapixels		百萬像素
+File	snapshot size	檔案
+DETAIL		細節
+Window		視窗
+Rendered		呈像
+window size, scaled		視窗大小，經縮放
+real pixels		實際像素
+Look		效果
+raw (no post)		原始（無後製）
+with post		含後製
+Limit		限制
+window size (UI/HUD)		視窗大小（介面/HUD）
+none	limit	無
+Width		寬度
+Height		高度
+Keep proportions		保持比例
+Layer		圖層
+COLOUR		色彩
+DEPTH		深度
+FILTER		濾鏡
+No Filter		不用濾鏡
+EXPOSURE		曝光
+Exposure		曝光
+FORMAT		格式
+Format is fixed for this destination.		此目的地的格式固定。
+Quality applies to JPEG.		品質僅適用於 JPEG。
+BURST		連拍
+Shots		張數
+Every (s)		間隔（秒）
+Exposure bracket		包圍曝光
+EV step		EV 級距
+START BURST		開始連拍
+CAMERA SWEEP		攝影機掃掠
+SET A		設定 A
+SET B		設定 B
+Frames		畫格數
+LINEAR	easing	線性
+IN	easing	漸入
+OUT	easing	漸出
+IN/OUT	easing	漸入出
+RENDER SWEEP		呈像掃掠
+DESTINATION		目的地
+Saves to		儲存到
+your Pictures folder, you choose with Save As		你的「圖片」資料夾，用「另存為」自行選擇
+Include location		加入所在位置
+To	e-mail	收件人
+Your name		你的名字
+Subject	e-mail	主旨
+New deal. Click a card to select it, or click Stock to draw.		新牌局。點牌即可選取，或點牌堆抽牌。
+You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)		你贏了！52 張牌全部歸位。積分：[SCORE]  （按「新遊戲」再玩一次。）
+No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)		無步可走。[COUNT]/52 張牌歸位（[PERCENT]）。積分：[SCORE]  （按「新遊戲」再玩一次。）
+Card selected - click a column or foundation to move it (or click it again to deselect).		已選取牌 - 點某一列或收牌區即可移動（再點一次取消選取）。
+Click a card to select it, or Stock to draw 3 (recycles when empty).		點牌選取，或點牌堆抽 3 張（抽完會重新循環）。
+SCORE		積分
+MOVES		步數
+PLAYED		局數
+WON		勝場
+CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3		先點牌，再點列  |  按兩下收牌  |  牌堆每次抽 3 張
+UNAVAILABLE		無法使用
+AUDIO ENGINE OFF		音訊引擎關閉
+Only you hear it		只有你聽得到
+Everyone nearby hears it		附近所有人聽得到
+known after the first play		首次播放後得知
+LENGTH		長度
+ASSET		資產
+COPIED		已複製
+RIGHTS		權利
+COPY	permission	複製
+MOD	permission	修改
+TRANS	permission	轉移
+Audio engine is off. Turn sound on in Preferences.		音訊引擎已關閉。請在偏好設定中開啟聲音。
+Triggered for everyone nearby		已對附近所有人觸發
+Playing on your machine only		僅在你的電腦上播放
+Audio engine ready, sound cached		音訊引擎就緒，聲音已快取
+Audio engine ready, loads on first play		音訊引擎就緒，首次播放時載入
+FPS		FPS
+Frame time		畫格時間
+Worst frame		最差畫格
+CPU time		CPU 時間
+GPU time		GPU 時間
+UDP data in		UDP 傳入資料
+Packet loss		封包損失
+Ping (sim)		Ping（sim）
+Triangles		三角形
+Cached objects		快取物件
+New objects		新物件
+Object cache hits		物件快取命中
+Occlusion queries		遮擋查詢
+Occluded objects		被遮擋物件
+Cache hits		快取命中
+Cache read latency		快取讀取延遲
+Bound memory		繫結記憶體
+Decode backlog		解碼積壓
+Fetch requests		擷取要求
+Packets in		進入封包
+Packets out		出去封包
+Asset		資產
+Layers		層次
+Actual in		實入
+Actual out		實出
+Time dilation		時間膨脹
+Sim FPS		Sim FPS
+Physics FPS		物理 FPS
+Main agents		主代理人
+Active objects		使用中物件
+Active scripts		使用中腳本
+Scripts run		已執行腳本
+Script events		腳本事件
+Sim frame time		Sim 畫格時間
+Physics time		物理時間
+Script time		腳本時間
+Pending downloads		擱置下載
+Process memory		處理程序記憶體
+VRAM		VRAM
+KVRAM cache		KVRAM 快取
+VRAM headroom		VRAM 餘裕
+FREE		自由
+RECEIVING THE FULL IMAGE		正在接收完整圖像
+RECEIVING		接收中
+ASSET MISSING		資產遺失
+ALPHA GRID		Alpha 格線
+FIT		適合
+GRAY		灰階
+GRAY + ALPHA		灰階 + ALPHA
+full detail		完整細節
+detail [LEVEL] of [COUNT]		細節 [LEVEL]／[COUNT]
+VIEW AS		檢視比例
+Write the full image to a file		將完整圖像寫入檔案
+Saving, receiving the image		儲存中，正在接收圖像
+Asset not available		資產無法取得
+Available when loaded		載入後可用
+Needs full permissions		需要完整權限
+COPY TO INVENTORY		複製到收納區
+Take a copy of this texture		取得此材質的副本
+Keep it and close		保留並關閉
+DISCARD		丟棄
+The asset is missing or has not arrived		資產遺失或尚未到達
+Receiving the full image to save it		正在接收完整圖像以便儲存
+Receiving the image		正在接收圖像
+File saved		檔案已儲存
+From an object, take a copy to keep it		來自物件的材質，需取得副本才能保留
+Save is locked: you do not have full permissions		儲存已鎖定：你沒有完整權限
+Showing a reduced detail level, the rest is still arriving		目前顯示較低細節，其餘仍在傳入
+Full image loaded		完整圖像已載入
+Shadows: sun and moon only		陰影：僅日月
+Lamps stop casting shadows.		燈具不再投射陰影。
+Shadows off		關閉陰影
+Nothing casts a shadow.		任何東西都不投射陰影。
+Draw distance [FROM] m to [TO] m		描繪距離 [FROM] m 改為 [TO] m
+Far scenery disappears sooner.		遠處景物更早消失。
+Screen-space reflections off		關閉螢幕空間反射
+Water and shiny floors reflect less.		水面與光亮地板的反射減少。
+Depth of field off		關閉景深
+The background is no longer blurred.		背景不再模糊。
+Ambient occlusion off		關閉環境光遮蔽
+Corners and creases look flatter.		角落與摺痕看起來較平。
+Fully draw 12 nearest avatars		完整呈像最近 12 個化身
+Others become flat stand-ins.		其他化身改為平面替身。
+Fully draw 6 nearest avatars		完整呈像最近 6 個化身
+Object detail one step down		物件細節降一級
+Distant shapes look rougher.		遠處形狀看起來較粗糙。
+A resident		某位居民
+TUNE-UP		調校
+NEARBY AVATARS		附近化身
+MY ATTACHMENTS		我的附件
+MY HUDS		我的 HUD
+Stand where it feels slow, then check.		站到覺得卡頓的地方，再檢查。
+Updates once a second while this tab is open.		此分頁開啟時每秒更新一次。
+Trying a change: keep the view still.		正在試行變更：請保持畫面不動。
+Checking...		檢查中...
+Nothing changes unless you ask.		除非你要求，否則不做任何變更。
+ALL GRAPHICS SETTINGS		所有圖形設定
+Watching your frames		正在觀察畫格
+Is it running slowly here?		這裡執行得很慢嗎？
+Keep the view still for the best answer.		保持畫面不動，結果最準確。
+The check watches for a few seconds. It changes nothing.		檢查會觀察幾秒鐘，不會變更任何設定。
+CANCEL		取消
+CHECK MY FRAME RATE		檢查我的畫格率
+Your graphics card is the limit here		此處瓶頸在顯示卡
+It is busy for nearly all of every frame.		它幾乎整個畫格時間都在忙。
+Your processor is the limit here		此處瓶頸在處理器
+The graphics card waits for it. Usually many avatars or objects are in view.		顯示卡在等它。通常是視野中化身或物件很多。
+You are at your frame rate cap: [FPS] fps		已達畫格率上限：[FPS] fps
+VSync is holding the rate. Lowering graphics would not make it faster.		垂直同步限制了畫格率。降低圖形設定也不會更快。
+You are already faster than your screen		你已經比螢幕更快
+There is nothing to gain by lowering graphics here.		在這裡降低圖形設定沒有任何好處。
+The check could not read your frames		檢查無法讀取你的畫格
+Try it again.		請再試一次。
+Whole frame		整個畫格
+Graphics card		顯示卡
+THINGS YOU COULD TRY		可以嘗試的做法
+KEPT - UNDO		已保留 - 復原
+TRY IT		試試看
+Trying...		嘗試中...
+[BEFORE] to [AFTER] fps measured with this change		此變更實測 [BEFORE] 到 [AFTER] fps
+No clear gain here ([BEFORE] fps before, [AFTER] after).		此處沒有明顯提升（之前 [BEFORE] fps，之後 [AFTER]）。
+KEEP ANYWAY		仍要保留
+KEEP		保留
+CHECK AGAIN		再次檢查
+Time to draw each person, most expensive first.		呈像每個人所需時間，耗費最多者在前。
+What each thing you wear costs to draw.		你穿戴的每個物項的呈像成本。
+What each HUD costs to draw.		每個 HUD 的呈像成本。
+EXCEPTIONS		例外
+TIME LIMIT IS ON: TURN OFF		時間限制開啟中：關閉
+You are wearing no HUDs.		你沒有穿戴任何 HUD。
+Nothing to show yet.		目前沒有可顯示的內容。
+DON'T DRAW		不呈像
+ALWAYS DRAW		一律呈像
+DETACH		卸下
+WELCOME PACK		新手禮包
+LOADING		載入中
+Pick a starting avatar		挑選起始化身
+Click one below to wear it. You can change it again at any time.		點下方任一個即可穿上。隨時可以再更換。
+The welcome pack did not load		新手禮包未能載入
+Check your connection, then reload. Your own outfits are still in Inventory.		請檢查連線後重新載入。你自己的裝扮仍在收納區。
+MY OUTFITS		我的裝扮
+what you already own		你已擁有的
+EDIT APPEARANCE		編輯外觀
+shape, skin and clothes		體型、皮膚與服裝
+fetch the page again		重新擷取頁面
+Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.		選擇化身會改變你目前穿戴的內容。收納區不會移除任何東西。
+Connecting to the avatar picker...		正在連線到化身挑選器...
+No answer from the avatar picker.		化身挑選器沒有回應。
+Fetching the avatars		正在擷取化身
+SL Time		SL 時間
+West Coast		美西
+East Coast		美東
+London		倫敦
+Paris		巴黎
+Amsterdam		阿姆斯特丹
+Moscow		莫斯科
+Tokyo		東京
+Beijing		北京
+Sydney		雪梨
+Sao Paulo		聖保羅
+Sun		週日
+Mon		週一
+Tue		週二
+Wed		週三
+Thu		週四
+Fri		週五
+Sat		週六
+Jan		1月
+Feb		2月
+Mar		3月
+Apr		4月
+May		5月
+Jun		6月
+Jul		7月
+Aug		8月
+Sep		9月
+Oct		10月
+Nov		11月
+Dec		12月
+same		相同
+NOW		現在
+PLAN [OFFSET]		規劃 [OFFSET]
+zone unavailable		時區無法使用
+[WEEKDAY] [DAY] [MONTH]		[MONTH][DAY]日 [WEEKDAY]
+SL TIME		SL 時間
+Your time [TIME]		你的時間 [TIME]
+same from SL Time		與 SL 時間相同
+[OFFSET] from SL Time		與 SL 時間差 [OFFSET]
+DAY		白天
+NIGHT		夜晚
+Sec		秒
+Now		現在
+World Clock		世界時鐘
+INFOHUBS		資訊中心
+LAND FOR SALE		出售土地
+EVENTS		活動
+GRID COORDS		網格座標
+Shaded relief		地形暈渲
+Contour lines		等高線
+Water depth		水深
+Buildings		建築物
+Sun shadows		日照陰影
+Maturity borders		分級邊界
+Activity glow		活動光暈
+Compass ring		羅盤環
+Scan lines + vignette		掃描線 + 暗角
+REGIONS		地區
+FRIENDS		朋友
+LANDMARKS		地標
+LIVE DATA NEAR YOU		你附近的即時資料
+FLAT TILES: WHOLE GRID		平面圖磚：整個網格
+GO HOME		回家
+MY LOCATION		我的位置
+EFFECTS		效果
+Drag to move, wheel to zoom, double-click to teleport		拖曳移動，滾輪縮放，按兩下瞬間傳送
+Type a region name and press Find		輸入地區名稱後按「尋找」
+CLEAR TRACKING AND RESET MAP		清除追蹤並重設地圖
+Pick an online friend to find them.		選擇一位上線的朋友以找出位置。
+Pick a landmark to show it.		選擇地標以顯示位置。
+SELECTION		選擇
+Nothing chosen		尚未選擇
+to [REGION]		到 [REGION]
+choose a place		請選擇地點
+to the clipboard		到剪貼簿
+SHOW SELECTION		顯示所選項目
+centre the map on it		將地圖置中於此
+MAP EFFECTS		地圖效果
+REGION		地區
+RATING		分級
+Content Permissions		調整內容物權限
+CONTENT PERMISSIONS		調整內容物權限
+EYEDROPPER		滴管
+Take any colour seen in the main view		擷取主畫面中看到的任何顏色
+FACE TINT		面染色
+Take the colour tint set on an object's face		取用物件某一面設定的染色
+PASTE		貼上
+Read a colour from the clipboard: hex, RGB or an LSL vector		從剪貼簿讀取顏色：hex、RGB 或 LSL 向量
+HOVER HEIGHT		懸浮高度
+Hits		命中
+Inflow		流入
+controller		控制器
+count slices		依數量分批
+deck [COUNT]		預載 [COUNT]
+rejected [COUNT] (incomplete / corrupt)		已拒收 [COUNT]（不完整/損毀）
+disk writes pending [COUNT]		待寫入磁碟 [COUNT]
+EVICTION PRESSURE		逐出壓力
+Hit rate		命中率
+PRESSURE		壓力
+TEXTURES		材質
+INFLOW		流入
+EVICTED		逐出
+DROPPED		丟棄
+LAST 2 MINUTES		最近 2 分鐘
+[SECONDS]s ago		[SECONDS] 秒前
+collecting		收集中
+The RAM cache is switched off		RAM 快取已關閉
+Turn it on with the [SETTING] setting		請用 [SETTING] 設定開啟
+RAM Cache Statistics		RAM 快取統計
+BASIC		基本
+RENDER		呈像
+NETWORK		網路
+SIMULATOR		模擬器
+MEMORY		記憶體
+frame and link		畫格與連線
+scene load		場景負載
+cache and queues		快取與佇列
+traffic		流量
+region health		地區健康狀態
+process and video		處理程序與顯示
+Statistics		統計資料
+Full		完整
+Resume		繼續
+Pause		暫停
+HITCHING		嚴重卡頓
+ROUGH		不太順
+SMOOTH		流暢
+[TIME] ms of a 16.7 ms frame		16.7 ms 畫格中的 [TIME] ms
+no frame data		沒有畫格資料
+typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]		典型 [TYPICAL] ms    最差 p95 [HIGH]    最差 p99 [TOP]
+typ [TYPICAL]  p95 [HIGH]  p99 [TOP]		典型 [TYPICAL]  p95 [HIGH]  p99 [TOP]
+worst frame per sample, last [SECONDS] s		每次取樣的最差畫格，最近 [SECONDS] 秒
+[PERCENT] vs avg		比平均 [PERCENT]
+min [VALUE]		最小 [VALUE]
+avg [VALUE]		平均 [VALUE]
+peak [VALUE]		峰值 [VALUE]
+now		目前
+[SECONDS] s ago		[SECONDS] 秒前
+Media Settings		媒體設定
+MEDIA SETTINGS		媒體設定
+Object Contents		物件內容
+OBJECT CONTENTS		物件內容
+Default Permissions		預設的權限
+DEFAULT CREATION PERMISSIONS		預設的創建權限
+A: [FIRST]    B: [SECOND]		A：[FIRST]    B：[SECOND]
+set	camera point	已設定
+not set		未設定
+Allowed Address		許可的項目
+ALLOWED ADDRESS		許可的項目
+Title	member title	頭銜
+Visited	date line	造訪時間
+ACTIVE	gestures	啟用中
+Texture memory		材質記憶體
+PLACES		地點
+MY AVATAR		我的化身
+VIEW AND BUILD		檢視與建造
+HELP AND SETTINGS		說明與設定
+Toolbar Buttons		工具列按鈕
+BAR STYLE		工具列樣式
+BOTTOM BAR		底部工具列
+LEFT BAR		左側工具列
+RIGHT BAR		右側工具列
+Glow on hover		指向時發光
+Sleep and rise		收合與升起
+Icons, floating names		圖示與浮動名稱
+The standard look. Always on screen.		標準外觀，永遠顯示在畫面上。
+Shrinks to a thin rail until you approach.		收成一條細線，直到你靠近。
+Icons only. Names appear on hover.		僅顯示圖示，指向時顯示名稱。
+ANIMATION: ON		動畫：開
+ANIMATION: OFF		動畫：關
+Drag a button to a bar, or off a bar to remove it.		將按鈕拖到工具列上，或拖出工具列以移除。
+Find a button		尋找按鈕
+BOTTOM	toolbar tag	底部
+LEFT	toolbar tag	左側
+RIGHT	toolbar tag	右側
+Nearby Cube Ambient		周圍立方體環境光
+How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country.		陰影中的柔和光線有多少來自您周圍的立方體：0=全部來自天空，1=全部來自立方體。數值較高時，在開闊地帶可能會在您周圍看到一圈暗影。
+Places		地點
+Destinations		目的地
+Marketplace		購物市集
+Search		搜尋
+Buy L$		購買 L$
+My listings		我的上架商品
+Received items		收到的物項
+Change ratings		變更內容分級
+No answer from the page.		頁面沒有回應。
+Adult		成人
+Content ratings shown: [LIST]		顯示的內容分級：[LIST]
+Open Engine network settings		開啟 Engine 網路設定
+Network tuning		網路微調
+Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network.		確認回應時間、外掛程式與網頁引擎可在 S24 Engine 的「效能」→「網路」中調整。
+Sound theme		音效主題
+The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets.		介面發出的音效：Second Life 的標準音效，或兩組 S24 音效之一。
+Interface sounds		介面音效
+not started (waiting for login)		尚未啟動（等待登入）
+HMAC-SHA256, per-install key		HMAC-SHA256，每次安裝專屬金鑰
+legacy (HMAC not available)		舊版方式（無法使用 HMAC）
+KRLV version		KRLV 版本
+RLV API version		RLV API 版本
+Specification		規格
+Tamper protection		防竄改保護
+Last state check		上次狀態檢查
+Timestamp checks		時間戳記檢查
+tolerance 5 minutes, must persist 60 seconds		容許誤差 5 分鐘，須持續 60 秒
+Owners notified by IM		以 IM 通知的擁有者
+Safeword		安全詞
+set	safeword	已設定
+not set	safeword	未設定
+State file signing		狀態檔案簽章
+KRLV Control		KRLV 控制
+KRLV ON		KRLV 已啟用
+KRLV OFF		KRLV 已停用
+All categories		所有類別
+Safeword: set. Change it below if needed.		安全詞：已設定。需要時可在下方變更。
+Safeword: not set. Set one now.		安全詞：未設定。請立即設定。
+DISABLED	command state	已停用
+SCRIPT	command state	腳本
+ACTIVE	command state	作用中
+LOCKED	command state	已鎖定
+No changes to apply.		沒有可套用的變更。
+Applied [COUNT] change(s).		已套用 [COUNT] 項變更。
+Upload Model		上傳模型
+Match Skin		跟隨面板
+Aero Navy		Aero Navy
+Graphite		石墨
+Amber		琥珀
+Malachite		孔雀石
+Royale		Royale
+CyberDeck		CyberDeck
+Custom		自訂
+Accent		強調色
+Second accent		第二強調色
+Window ground		視窗底色
+Glass		玻璃
+Paste		貼上
+No effect		無效果
+Colour cycle		色彩循環
+Breathe		呼吸
+Tint window grounds too		視窗底色一併著色
+Follow the Windows accent colour		跟隨 Windows 強調色
+Tint older windows to match		舊式視窗一併配色
+The ground is darkened so that text stays readable.		底色已調暗，以保持文字清晰可讀。
+Windows set to DISP: Auto follow this theme. Warning colours never change.		設為 DISP: Auto 的視窗會套用此主題。警告顏色永不改變。
+Drift		漂移
+No reply from the server. Check your groups first.		伺服器沒有回應。請先查看你的群組。
+RESIDENTS IN WORLD		線上居民
+L$ PER US$		每 US$ 兌 L$
+SIGN-UPS		註冊人數

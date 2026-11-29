@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_options"><panel name="state_holder"><button name="save_to_computer_btn" label="Enreg. sur le disque" /><button name="save_to_inventory_btn" label="Enreg. dans l'inventaire" /><button name="save_to_profile_btn" label="Partager sur le flux de profil" /><button name="save_to_email_btn" label="Envoyer par e-mail" /></panel></panel>

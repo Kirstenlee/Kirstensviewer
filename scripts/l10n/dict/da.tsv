@@ -1,0 +1,3253 @@
+# Danish words for text drawn by code: english<TAB>context<TAB>translation
+mention		omtale
+link		link
+Widen this list		Gør listen bredere
+ACTIVE		AKTIVE
+LOG		LOG
+Conversation log and saved history		Samtalelog og gemt historik
+Narrow this list		Gør listen smallere
+PINNED		FASTGJORTE
+HERE		HER
+GROUPS AND CONFERENCES		GRUPPER OG KONFERENCER
+PEOPLE		PERSONER
+1 person nearby		1 person i nærheden
+[COUNT] people nearby		[COUNT] personer i nærheden
+Draft:		Kladde:
+OWN WINDOW		EGET VINDUE
+UNPIN		LØSN
+PIN		FÆST
+Keep this conversation at the top of the list		Hold denne samtale øverst på listen
+Start a conversation		Start en samtale
+Sort, preferences, log and translation		Sortering, indstillinger, log og oversættelse
+TALK		TAL
+HOLD TO SPEAK		HOLD FOR AT TALE
+Speak with your microphone		Tal med din mikrofon
+Everyone within chat range		Alle inden for chatafstand
+Private conversation		Privat samtale
+Online		Online
+Offline		Offline
+Group conversation		Gruppesamtale
+Conference		Konference
+voice on		stemme slået til
+End this conversation		Afslut denne samtale
+PUT BACK		SÆT TILBAGE
+CARD		INFOKORT
+Show or hide the person's card		Vis eller skjul personens infokort
+Show or hide the people in this conversation		Vis eller skjul deltagerne i denne samtale
+HISTORY		HISTORIK
+Saved history of this conversation		Gemt historik for denne samtale
+FIND		FIND
+Find in this conversation		Find i denne samtale
+VIEW		VISNING
+How messages are shown		Hvordan beskeder vises
+PERSON		PERSON
+Actions on this person		Handlinger for denne person
+ADD		TILFØJ
+Add someone to this conversation		Føj nogen til denne samtale
+HANG UP		LÆG PÅ
+CALL		RING OP
+WHISPER		HVISK
+SAY		SIG
+SHOUT		RÅB
+Enter whispers (also Shift+Enter)		Enter hvisker (også Shift+Enter)
+Enter says		Enter siger
+Enter shouts (also Ctrl+Enter)		Enter råber (også Ctrl+Enter)
+TRANSLATE: ON		OVERSÆT: TIL
+TRANSLATE		OVERSÆT
+Translate incoming chat		Oversæt indgående chat
+SEND		SEND
+QUICK CHAT		HURTIGCHAT
+Esc closes		Esc lukker
+offline message		offlinebesked
+Change the order		Skift rækkefølgen
+SORT: NAME		SORTÉR: NAVN
+SORT: DATE		SORTÉR: DATO
+LOG WINDOW		LOGVINDUE
+The conversation log in its own window		Samtaleloggen i sit eget vindue
+FRIENDS TOP		VENNER ØVERST
+Friends listed before others		Venner vises før andre
+BLOCKED		BLOKEREDE
+Show people you have blocked		Vis personer, du har blokeret
+IM		IM
+Group		Gruppe
+Local		Lokal
+OPEN FILE		ÅBN FIL
+Open the saved transcript in your text editor		Åbn den gemte udskrift i din teksteditor
+REPLY (IM)		SVAR (IM)
+Open a conversation		Åbn en samtale
+Saved history, read only		Gemt historik, skrivebeskyttet
+< OLDER		< ÆLDRE
+NEWER >		NYERE >
+History is not available		Historikken er ikke tilgængelig
+Open in another history window: close that to read it here		Åben i et andet historikvindue: luk det for at læse den her
+Loading...		Indlæser...
+Page [PAGE] of [COUNT]		Side [PAGE] af [COUNT]
+Nothing saved		Intet gemt
+blocked		blokeret
+voice blocked		stemme blokeret
+text blocked		tekst blokeret
+Not on your friends list		Ikke på din venneliste
+friend		ven
+Voice blocked by you		Stemme blokeret af dig
+Text blocked by you		Tekst blokeret af dig
+Blocked by you		Blokeret af dig
+PROFILE		PROFIL
+TELEPORT		TILBYD TP
+REQUEST TP		ANMOD OM TP
+PAY		BETAL
+SHARE		DEL
+MAP		KORT
+ZOOM IN		ZOOM IND
+UNFRIEND		FJERN VEN
+ADD FRIEND		TILFØJ VEN
+INVITE...		INVITÉR...
+UNBLOCK		AFBLOKÉR
+BLOCK		BLOKÉR
+REPORT		ANMELD
+PEOPLE HERE		PERSONER HER
+PARTICIPANTS		DELTAGERE
+Hidden by a restriction		Skjult på grund af en begrænsning
+DISTANCE		AFSTAND
+NAME		NAVN
+RECENT		SENESTE
+Change the order of the list		Skift listens rækkefølge
+INFO		INFO
+Profile		Profil
+muted		lyd slukket
+mod		mod.
+MODERATOR		MODERATOR
+MUTE ALL		SLUK FOR ALLE
+Mute everyone's voice		Sluk for alles stemmer
+UNMUTE ALL		TÆND FOR ALLE
+Allow everyone to speak		Tillad alle at tale
+UNMUTE		TÆND LYD
+MUTE		SLUK LYD
+The picked person's voice		Den valgte persons stemme
+TEXT: OFF		TEKST: FRA
+TEXT: ON		TEKST: TIL
+Whether the picked person may type here		Om den valgte person må skrive her
+BAN...		BANDLYS...
+Ban the picked person from the group		Bandlys den valgte person fra gruppen
+Pick a person		Vælg en person
+CONVERSATIONS		SAMTALER
+INCOMING CALL		INDGÅENDE OPKALD
+CALL	title	OPKALD
+Incoming Call		Indgående opkald
+System default		Systemstandard
+12-hour clock		12-timers ur
+24-hour clock		24-timers ur
+General, Moderate, Adult		Generelt, Moderat, Voksen
+General and Moderate		Generelt og Moderat
+General		Generelt
+Off		Fra
+On		Til
+Show briefly		Vis kortvarigt
+No group tags		Ingen gruppetitler
+Only my group tag		Kun min gruppetitel
+All group tags		Alle gruppetitler
+Starts local chat		Starter lokal chat
+Affects movement (i.e. WASD)		Styrer bevægelse (dvs. WASD)
+2 minutes		2 minutter
+5 minutes		5 minutter
+10 minutes		10 minutter
+30 minutes		30 minutter
+never		aldrig
+Use the default system browser for all links		Brug systemets standardbrowser til alle links
+Use the built-in browser for Second Life links only		Brug kun den indbyggede browser til Second Life-links
+Use the built-in browser for all links		Brug den indbyggede browser til alle links
+No Authentication		Ingen godkendelse
+Username/Password		Brugernavn/adgangskode
+Do not proxy		Brug ikke proxy
+Use HTTP Proxy		Brug HTTP-proxy
+Use SOCKS 5 Proxy		Brug SOCKS 5-proxy
+Nearby chat		Chat i nærheden
+Separate window		Separat vindue
+Limit by complexity		Efter kompleksitet
+Always show friends		Vis altid venner
+Only show friends		Vis kun venner
+Disabled		Deaktiveret
+FXAA		FXAA
+SMAA		SMAA
+Low		Lav
+Medium		Mellem
+High		Høj
+Ultra		Ultra
+None		Ingen
+Sun/Moon		Sol/måne
+Sun/Moon + Projectors		Sol/måne + projektorer
+Sky and clouds		Himmel og skyer
++ terrain		+ terræn
++ water		+ vand
+Everything		Alt
+Once		Én gang
+Static		Statisk
+Static and dynamic		Statisk og dynamisk
+Realtime		Realtid
+1 (sky only)		1 (kun himmel)
+Khronos Neutral		Khronos Neutral
+ACES		ACES
+Hable (Uncharted 2)		Hable (Uncharted 2)
+Uchimura		Uchimura
+ACES (Fast)		ACES (hurtig)
+AgX		AgX
+Camera position		Kameraets position
+Avatar position		Avatarens position
+Never		Aldrig
+Always		Altid
+Ask		Spørg
+Worn HUDs only		Kun båret HUD
+Owned objects		Egne objekter
+Friends' objects		Venners objekter
+Group objects		Gruppeobjekter
+Landowner objects		Grundejerens objekter
+Anyone's objects		Alles objekter
+All MOAP		Al MOAP
+Moderate		Moderat
+Max		Maks.
+Small		Lille
+Large		Stor
+Open Conversations window		Åbn vinduet Samtaler
+Pop up the message		Vis beskeden som pop op
+Flash toolbar button		Blink med værktøjsknap
+No action		Ingen handling
+Log and transcripts		Log og udskrifter
+Log only		Kun log
+No log or transcripts		Ingen log eller udskrifter
+Automatic		Automatisk
+Language (restart)		Sprog (genstart)
+Time format		Tidsformat
+Content I want to access		Indhold, jeg vil have adgang til
+Show favorite locations on the login screen		Vis favoritsteder på loginskærmen
+Name tags		Navneskilte
+My name		Mit navn
+Usernames		Brugernavne
+Show username, like bobsmith123		Vis brugernavn, f.eks. bobsmith123
+Display names		Visningsnavne
+Check to use display names in chat, IM, name tags, etc.		Markér for at bruge visningsnavne i chat, IM, navneskilte osv.
+Highlight friends		Fremhæv venner
+Highlight the name tags of your friends		Fremhæv dine venners navneskilte
+Group titles		Gruppetitler
+Pressing letter keys		Tryk på bogstavtaster
+Away timeout		Tid før Væk
+Do Not Disturb response		Svar ved Vil ikke forstyrres
+Maximum bandwidth (kbps)		Maks. båndbredde (kbps)
+Use a custom port		Brug egen port
+Port number		Portnummer
+Open web links in		Åbn weblinks i
+Enable JavaScript		Aktivér JavaScript
+Use an HTTP proxy for web pages		Brug en HTTP-proxy til websider
+Address		Adresse
+The DNS name or IP address of the HTTP proxy you would like to use.		DNS-navnet eller IP-adressen på den HTTP-proxy, du vil bruge.
+Port		Port
+The port of the HTTP proxy you would like to use.		Porten på den HTTP-proxy, du vil bruge.
+Use a SOCKS 5 proxy for UDP traffic		Brug en SOCKS 5-proxy til UDP-trafik
+Host		Vært
+The DNS name or IP address of the SOCKS 5 proxy you would like to use.		DNS-navnet eller IP-adressen på den SOCKS 5-proxy, du vil bruge.
+The port of the SOCKS 5 proxy you would like to use.		Porten på den SOCKS 5-proxy, du vil bruge.
+SOCKS authentication		SOCKS-godkendelse
+Other web traffic		Anden webtrafik
+SOCKS login		SOCKS-login
+Cache size (MB)		Cachestørrelse (MB)
+Cache location		Cacheplacering
+Clear cache		Ryd cache
+Move cache folder...		Flyt cachemappe...
+Default location		Standardplacering
+Allow multiple viewers		Tillad flere viewere
+Show grid selection at login		Vis valg af grid ved login
+Show the Advanced menu		Vis menuen Avanceret
+Show the Develop menu		Vis menuen Udvikling
+Show script errors		Vis scriptfejl
+Show them in		Vis dem i
+Remembered usernames		Huskede brugernavne
+Default creation permissions		Standardrettigheder for nyt indhold
+Graphics quality		Grafikkvalitet
+Save preset		Gem preset
+Load preset		Indlæs preset
+Delete preset		Slet preset
+Reset to recommended		Nulstil til anbefalet
+Draw distance (m)		Tegneafstand (m)
+Avatar display		Visning af avatarer
+Maximum avatar complexity		Maks. avatarkompleksitet
+Controls at what point a visually complex avatar is drawn as a JellyDoll		Styrer, hvornår en visuelt kompleks avatar tegnes som en JellyDoll
+Maximum fully drawn avatars		Maks. fuldt tegnede avatarer
+Exceptions		Undtagelser
+S24 Tune-Up		S24 Tune-Up
+Brightness (exposure)		Lysstyrke (eksponering)
+Objects		Objekter
+Terrain mesh detail		Detaljer i terrænet
+Trees		Træer
+Flexiprims		Flexiprims
+Avatar detail		Avatardetaljer
+Avatar physics		Avatarfysik
+Sky		Himmel
+Maximum particles		Maks. antal partikler
+Maximum texture resolution		Maks. teksturopløsning
+Maximum resolution for 'level of detail' textures		Maks. opløsning for teksturer med 'level of detail'
+Anisotropic filtering		Anisotropisk filtrering
+0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time		0 slår anisotropisk filtrering fra. Højere værdier ser skarpere ud i skrå vinkler, men koster mere GPU-tid
+BC7 texture compression		BC7-teksturkomprimering
+Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.		BC7-teksturkomprimering på GPU'en i realtid - reducerer VRAM-forbruget cirka 4:1 med minimal påvirkning af frametiden. Gælder nyindlæste/genafkodede teksturer, ingen genstart nødvendig. Eksperimentel.
+VSync		VSync
+Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.		Synkroniserer billedhastigheden med skærmens opdateringshastighed, hvilket giver jævn ydelse.
+Antialiasing		Antialiasing
+Antialiasing quality		Antialiasing-kvalitet
+Sharpening (CAS, 100% scale)		Skarphed (CAS, 100% skala)
+Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.		Skarphed ved 100% Gengivelsesskala. Nedtonet under 100% - brug i stedet Skarphed (FSR, under 100% skala) i S24 Engine.
+Maximum nearby lights		Maks. antal lys i nærheden
+Transparent water		Gennemsigtigt vand
+Ambient occlusion (SSAO)		Ambient occlusion (SSAO)
+Depth of field		Dybdeskarphed
+Render Depth of Field.		Gengiv dybdeskarphed.
+HDR and emissive		HDR og emissive
+Shadows		Skygger
+Post process quality		Kvalitet af efterbehandling
+Screen space reflections		Screen space-refleksioner
+Reflection content		Indhold i refleksioner
+Update mode		Opdatering
+Cube slots		Cube-pladser
+Box probes		Boksprober
+Mirrors		Spejle
+Mirror resolution		Spejlopløsning
+Mirror update rate		Spejlfrekvens
+Tone mapper		Tone mapper
+Tone mapping mix		Andel af tone mapping
+Mix between linear and tone mapped colors		Blanding mellem lineære og tone mappede farver
+Rendering		Gengivelse
+Reflections		Refleksioner
+Environment		Miljø
+All volume		Samlet styrke
+Buttons		Knapper
+Ambient		Omgivelser
+Effects		Effekter
+Music		Musik
+Media		Medier
+Voice		Stemme
+Mute all		Sluk al lyd
+Mute buttons		Sluk knaplyde
+Mute ambient		Sluk omgivelser
+Mute effects		Sluk effekter
+Mute music		Sluk musik
+Mute media		Sluk medier
+Mute voice		Sluk stemme
+Streaming music		Streamet musik
+Streaming media		Streamede medier
+Voice chat		Stemmechat
+Mute when the window is minimized		Sluk lyden, når vinduet er minimeret
+Hear media and sounds from		Hør medier og lyde fra
+Auto-play media		Autoafspil medier
+This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones.		Denne indstilling styrer, hvilke medier (når de er indlæst) der ikke kræver et første klik for at få fokus, før du kan interagere. Så sendes klik direkte til mediet uden fokusklikket. Hver mulighed arver også de foregående.
+Play media attached to other avatars		Afspil medier på andre avatarer
+Uncheck this to hide media attached to other avatars nearby		Fjern markeringen for at skjule medier på andre avatarer i nærheden
+Auto-play media on your HUD		Afspil medier på din HUD automatisk
+Uncheck this to make HUDs follow the standard media auto-play setting		Fjern markeringen, så HUD følger standardindstillingen for automatisk afspilning
+Doppler effect		Dopplereffekt
+How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off.		Hvor kraftigt lyde i bevægelse skifter tonehøjde. 1 er normalt, 0 slår dopplereffekten fra.
+Distance falloff		Dæmpning med afstand
+How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster.		Hvor hurtigt lyde aftager med afstanden. 1 er normalt, 0 betyder ingen dæmpning, højere aftager hurtigere.
+Underwater falloff		Dæmpning under vand
+Distance falloff while the camera is underwater. 5 is normal.		Dæmpning med afstand, mens kameraet er under vand. 5 er normalt.
+Equalizer		Equalizer
+Enable voice chat		Aktivér stemmechat
+Microphone noise suppression		Støjdæmpning af mikrofon
+Hear voice from		Hør stemmer fra
+Move avatar lips when speaking		Bevæg avatarens læber ved tale
+Toggle speak with the toolbar button		Skift tale til/fra med værktøjsknappen
+When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down.		I skiftetilstand skal du trykke og slippe tasten ÉN gang for at tænde eller slukke mikrofonen. Uden skiftetilstand sender mikrofonen kun din stemme, mens tasten holdes nede.
+Play sounds from gestures		Afspil lyde fra bevægelser
+Check this to hear sounds from gestures		Markér for at høre lyde fra bevægelser
+Echo cancellation		Ekkoannullering
+Check to enable voice echo cancellation		Markér for at aktivere ekkoannullering af stemme
+Automatic gain control		Automatisk forstærkning
+Check to enable automatic gain control		Markér for at aktivere automatisk forstærkningskontrol
+Show voice dot above avatars		Vis stemmeprik over avatarer
+Check to show voice dot indicator above avatars		Markér for at vise en stemmeindikator over avatarer
+Stop capture while muted		Stop optagelse, når slukket
+Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode.		Markér for at stoppe mikrofonoptagelsen, mens lyden er slukket. Kan give en susen, når den tændes igen, men forhindrer, at bluetooth-enheder altid er i taletilstand.
+Microphone		Mikrofon
+Speakers or headset		Højttalere eller headset
+Microphone level		Mikrofonniveau
+New conversations window (restart)		Nyt samtalevindue (genstart)
+Off brings back the classic conversations window. Takes effect after a restart.		Fra giver det klassiske samtalevindue tilbage. Træder i kraft efter genstart.
+Font size		Skriftstørrelse
+Bubble chat		Chatbobler
+Auto-complete gestures in nearby chat		Autofuldfør bevægelser i chat i nærheden
+Typing animation when chatting		Skriveanimation, når du chatter
+FriendIM		IM fra venner
+NonFriendIM		IM fra ikke-venner
+ConferenceIM		Konference-IM
+GroupChat		Gruppechat
+NearbyChat		Chat i nærheden
+ObjectIM		IM fra objekter
+GroupChatIM		Gruppechat (IM)
+NearbyChatIM		Chat i nærheden (IM)
+New conversation		Ny samtale
+Incoming voice call		Indgående taleopkald
+Teleport offer		Tilbud om teleport
+Inventory offer		Tilbud fra beholdning
+Chat mention		Omtale i chat
+When I spend L$		Når jeg bruger L$
+When I get L$		Når jeg modtager L$
+When friends log in or out		Når venner logger på eller af
+Pop-up messages		Pop op-beskeder
+Only friends and groups can call or IM me		Kun venner og grupper kan ringe eller sende IM til mig
+Reject unsolicited group conversations		Afvis uopfordrede gruppesamtaler
+Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected.		Afviser invitationer til ad hoc- og konferencechat og -opkald fra ikke-venner, der ikke er en reel session i en gruppe, du er med i. Det lukker et chikanehul, hvor en bot føjer dig til en uopfordret gruppelignende samtale. Ægte gruppechat fra dine grupper samt direkte IM og opkald fra enkeltpersoner påvirkes aldrig.
+Save		Gem
+Location		Placering
+Choose folder...		Vælg mappe...
+Clear log...		Ryd log...
+Delete transcripts...		Slet udskrifter...
+Translation		Oversættelse
+Auto-replace		Autoerstat
+Spell checking		Stavekontrol
+View angle		Synsvinkel
+Camera lag		Kameratræghed
+Distance		Afstand
+Smoothing		Udjævning
+Zoom time		Zoomtid
+Disable camera constraints		Fjern kamerabegrænsninger
+Move the camera when building		Flyt kameraet ved bygning
+Use automatic camera positioning when entering and exiting edit mode		Brug automatisk kameraplacering, når du går ind i og ud af redigering
+Move the camera in Appearance		Flyt kameraet i Udseende
+Use automatic camera positioning while in edit mode		Brug automatisk kameraplacering i redigeringstilstand
+Advanced camera offsets		Avancerede kameraforskydninger
+Sensitivity		Følsomhed
+Invert		Invertér
+Mouse warp		Musecentrering
+Controls warping of the mouse to the center of the screen during alt-zoom and mouse look.		Styrer, om musen flyttes til skærmens midte under alt-zoom og første person.
+Show me in mouselook		Vis mig i første person
+Show crosshairs		Vis sigtekorn
+Vertical		Lodret
+Horizontal		Vandret
+Arrow keys always move me in chat		Piletaster flytter mig altid i chat
+Tap, tap, hold to run		Tryk, tryk, hold for at løbe
+Hold jump or crouch to start or stop flying		Hold hop eller duk for at starte/stoppe flyvning
+Play sound on collisions		Afspil lyd ved kollisioner
+Keyboard bindings		Tastebindinger
+Game controller		Spilcontroller
+Other devices		Andre enheder
+S24 skin (restart)		S24-skin (genstart)
+Interface size		UI-størrelse
+HUD scale		HUD-skala
+Borderless window		Vindue uden kant
+Enable borderless window (no titlebar/frame). Requires restart to take effect.		Aktivér vindue uden kant (ingen titellinje/ramme). Kræver genstart for at træde i kraft.
+Active window opacity		Opacitet for aktivt vindue
+Inactive window opacity		Opacitet for inaktivt vindue
+Name tag background opacity		Opacitet for navneskiltes baggrund
+Choose name tag opacity		Vælg navneskiltets opacitet
+My selection beam		Min markeringsstråle
+My chat		Min chat
+Other avatars		Andre avatarer
+System		System
+Script errors		Scriptfejl
+Direct chat		Direkte chat
+Owner say		Ejerbeskeder
+Links		Links
+Mentions		Omtaler
+Mentions of me		Omtaler af mig
+Mentions of others		Omtaler af andre
+Friend name highlight		Fremhævning af venners navne
+Name tag background		Baggrund på navneskilt
+Switch off microphone when ending calls		Sluk mikrofonen, når opkald slutter
+Enable LookAt		Aktivér LookAt
+Enable tracking cursor position with avatar head's rotation		Lad avatarens hoved følge markørens position
+Limit LookAt distance		Begræns LookAt-afstand
+Limit the look at target's distance by restricting it around the avatar's head		Begræns afstanden til det, der ses på, omkring avatarens hoved
+Show selection info pop-ups		Vis pop op-info om markering
+Display information popups when selecting objects		Vis informationsvinduer, når objekter markeres
+Show selection beam		Vis markeringsstråle
+Display visual beam effect when grabbing or editing objects		Vis en synlig stråle, når du griber eller redigerer objekter
+Enable Discord integration		Aktivér Discord-integration
+Show avatar name		Vis avatarnavn
+Show location		Vis placering
+Block list		Blokliste
+Clear web history		Ryd webhistorik
+Field of view (deg)		Synsfelt (grader)
+Vertical camera field of view for DoF effect (in degrees)		Kameraets lodrette synsfelt for DoF-effekten (i grader)
+f-number		f-tal
+Camera f-number value for DoF effect		Kameraets f-tal for DoF-effekten
+Focal length (mm)		Brændvidde (mm)
+Camera focal length for DoF effect (in millimeters)		Kameraets brændvidde for DoF-effekten (i millimeter)
+Aspect ratio		Billedformat
+Camera aspect ratio for DoF effect		Kameraets billedformat for DoF-effekten
+Focus transition (s)		Fokusovergang (s)
+Time taken to alter focus from one place to the next		Tid det tager at flytte fokus fra et sted til det næste
+Anaglyph 3D		Anaglyf 3D
+Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)		Aktivér stereoskopisk 3D-gengivelse med rød/cyan anaglyf (tilvalg)
+Auto-adjust (recommended)		Autojustering (anbefalet)
+Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!		Justerer automatisk fokusafstanden efter dit interessepunkt, når du flytter kameraet - ingen manuel finjustering!
+Eye separation		Øjenafstand
+Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)		Pupilafstand i meter (0.065m = 65mm typisk voksen, interval 50-80mm)
+Strength		Styrke
+3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)		Multiplikator for 3D-effektens styrke (1.0 = normal, 0.5 = halv til store skærme, 1.5 = forstærket)
+Manual focal distance		Manuel fokusafstand
+Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, >6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!		Konvergensafstand: NEGATIV = dramatisk pop-ud (vinduesbrud - alle objekter foran skærmen), 0m = ved skærmen, 1-6m = ideelt med stærk dybde, >6m = aftagende dybde. Negative værdier kan trætte øjnene - brug dem sparsomt til dramatisk effekt!
+Minimum focal distance		Mindste fokusafstand
+Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users.		Mindste autofokusafstand: Negativ = eksperimentelt vinduesbrud (konvergens bag kameraet), 0-4m = behageligt interval, 4m+ = forsigtigt. Lavere værdier øger pop-ud-effekten. Standard 4m er sikkert for de fleste.
+Focal smoothing		Udjævning af fokus
+Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)		Blødhed i autofokusovergange (0.01=øjeblikkelig/rystende, 0.15=afbalanceret, 0.95=meget blød/træg)
+Near clip offset		Near clip-offset
+Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)		Forskydning af det nære klipplan i meter (avanceret, standard 0.01, holdes normalt tæt på 0)
+FOV multiplier		FOV-multiplikator
+Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)		Skaleringsfaktor for stereo-frustummets bredde (påvirker ikke konvergens - det klares af øjenafstand/fokusafstand)
+Black and white		Sort og hvid
+Apply BW Render Effect.		Anvend sort/hvid-effekt på gengivelsen.
+Apply Inversion Of Render.		Anvend invertering af gengivelsen.
+Cel shade		Cel shading
+Apply cel shading to the view.		Anvend cel shading på visningen.
+Pixel interval		Pixelinterval
+Number of colours divided into cels.		Antal farver opdelt i celler.
+Divisor		Divisor
+Vignette		Vignet
+Darken the edges of the view.		Gør kanterne af visningen mørkere.
+Intensity		Intensitet
+Strength of Vignette Effect.		Styrken af vigneteffekten.
+Night vision		Nattesyn
+Green night-vision effect.		Grøn nattesynseffekt.
+Green Multiplier		Grøn multiplikator
+Boost		Boost
+0-100 Boost To Brightness.		0-100 boost af lysstyrken.
+Noise scale		Støjskala
+How Much Noise Effect.		Mængden af støjeffekt.
+Edge glow		Kantglød
+Apply Sobel Glow Effect.		Anvend Sobel-glødeffekt.
+Edge Detection.		Kantdetektion.
+Glow Intensity.		Glødens intensitet.
+Edge blur		Kantsløring
+Edge Smoothing.		Kantudjævning.
+Motion blur		Bevægelsessløring
+Apply Motion Blur Effect with Frame Accumulation.		Anvend bevægelsessløring med akkumulering af frames.
+Blur amount		Sløringsmængde
+0.0 = Maximum trail, 1.0 = No blur		0.0 = maks. spor, 1.0 = ingen sløring
+RGB twister		RGB-twister
+Red		Rød
+Adjust intensity of the red channel.		Justér intensiteten af den røde kanal.
+Green		Grøn
+Adjust intensity of the green channel.		Justér intensiteten af den grønne kanal.
+Blue		Blå
+Adjust intensity of the blue channel.		Justér intensiteten af den blå kanal.
+Global multiplier for RGB adjustments.		Samlet multiplikator for RGB-justeringer.
+Hue rotation		Drej farvetone
+Rotate the hue of the image (0-360 degrees).		Rotér billedets farvetone (0-360 grader).
+Saturation		Mætning
+Adjust the saturation of the image.		Justér billedets mætning.
+Contrast		Kontrast
+Adjust the contrast of the image.		Justér billedets kontrast.
+Gamma		Gamma
+Apply gamma correction to the image.		Anvend gammakorrektion på billedet.
+Open S24 Engine		Åbn S24 Engine
+Performance		Ydelse
+Language and region		Sprog og område
+Typing, away and busy		Skrivning, væk og optaget
+Bandwidth		Båndbredde
+Web		Web
+Proxy		Proxy
+Texture cache		Teksturcache
+Upload folders		Uploadmapper
+Startup and menus		Opstart og menuer
+Quality and presets		Kvalitet og presets
+View and avatars		Udsyn og avatarer
+Brightness		Lysstyrke
+Level of detail		Detaljeniveau
+Textures and screen		Teksturer og skærm
+Lighting and shadows		Lys og skygger
+Tone mapping		Tone mapping
+Deeper in S24 Engine		Mere i S24 Engine
+Level of detail, shadows, reflections, water and sky have many more controls in the Engine window.		Detaljeniveau, skygger, refleksioner, vand og himmel har mange flere indstillinger i Engine-vinduet.
+Volume		Lydstyrke
+Distance and motion		Afstand og bevægelse
+Equalizer and engine		Equalizer og lydmotor
+The streaming audio engine and its equalizers are in the Engine window.		Lydmotoren til streaming og dens equalizere findes i Engine-vinduet.
+Input and output devices		Ind- og udgangsenheder
+Display		Skærm
+Chat notifications		Chatbeskeder
+Alert sounds		Advarselslyde
+Alerts		Advarsler
+Who can reach me		Hvem kan kontakte mig
+Conversation logs		Samtalelogge
+Tools		Værktøjer
+View		Visning
+Behaviour		Adfærd
+Mouselook		Første person
+Head tracking		Hovedsporing
+Walking and flying		Gang og flyvning
+Clicking in the world		Klik i verden
+Keyboard and mouse buttons		Tastatur og museknapper
+Game controllers		Spilcontrollere
+Skin and size		Skin og størrelse
+Windows		Vinduer
+Chat and effects		Chat og effekter
+Calls and microphone		Opkald og mikrofon
+Online status and search		Onlinestatus og søgning
+Looking and selecting		Blik og markering
+Discord		Discord
+Lists and history		Lister og historik
+The engine room		Maskinrummet
+The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting.		S24 Engine er dybt vand: CPU og hukommelse, RAM-cachen, shadere, skygger, refleksioner, vand, himmel, lydequalizere og bevægelse, med en guide til hver indstilling.
+You		Dig
+Network and connection		Netværk og forbindelse
+Cache and folders		Cache og mapper
+Quality		Kvalitet
+Detail		Detaljer
+Mixer		Mixer
+Media and 3D sound		Medier og 3D-lyd
+Chat window		Chatvindue
+Notifications		Notifikationer
+Logs and tools		Logge og værktøjer
+Camera		Kamera
+Mouse and mouselook		Mus og første person
+Movement		Bevægelse
+Keys and controllers		Taster og controllere
+Interface		Brugerflade
+Colours		Farver
+Who sees what		Hvem ser hvad
+Camera effects		Kameraeffekter
+Visual effects		Visuelle effekter
+S24 Engine		S24 Engine
+Graphics		Grafik
+Sound and Voice		Lyd og stemme
+Chat		Chat
+Camera and Controls		Kamera og styring
+Appearance		Udseende
+Privacy		Privatliv
+S24 Effects		S24-effekter
+Third person		Tredje person
+Editing avatar		Redigerer avatar
+Sitting		Sidder
+Flycam		Flycam
+[OLD] gave up that key. It now does [NEW].		[OLD] slap den tast. Den gør nu [NEW].
+No action or key matches the search.		Ingen handling eller tast matcher søgningen.
+Press a key		Tryk på en tast
+Restore defaults...		Gendan standard...
+Restore defaults		Gendan standard
+Show keys with		Vis taster med
+Undo		Fortryd
+Keyboard map		Tastaturkort
+Keys as controller buttons		Taster som controllerknapper
+Button [NUMBER]		Knap [NUMBER]
+A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page.		En tast gør én ting i hver tilstand. Binder du en tast, der allerede bruges, flyttes den, og det kan fortrydes. Controllerinput til en handling indstilles på siden Spilcontroller.
+Walking and turning		Gå og dreje
+Up and down		Op og ned
+Running		Løb
+Fly, sit and stop		Flyv, sid og stop
+Look and zoom		Kig og zoom
+Spin and pan		Drej og panorér
+Chat and voice		Chat og stemme
+Media and interaction		Medier og interaktion
+Editing the avatar		Redigering af avataren
+Other		Andet
+Walk to		Gå til
+Walk to location mouse cursor points to		Gå til det sted, musemarkøren peger på
+Teleport to		Teleportér til
+Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead		Teleportér til det sted, musemarkøren peger på. Ikke alle steder tillader direkte teleport, så du kan i stedet ende tæt på målet
+Move Forward		Gå frem
+Move Backward		Gå tilbage
+Left		Venstre
+Right		Højre
+Strafe Left		Sidelæns venstre
+Strafe Right		Sidelæns højre
+Jump/Up		Hop/op
+Down		Ned
+Toggle Down		Ned til/fra
+Run Forward		Løb frem
+Run Backward		Løb tilbage
+Run Left		Løb til venstre
+Run Right		Løb til højre
+Toggle Run		Løb til/fra
+Fly/Stop flying		Flyv/stop flyvning
+Toggle flycam		Flycam til/fra
+Turn flycam on or off		Tænd eller sluk flycam
+Sit/Stand		Sid/rejs dig
+Stop Moving		Stop bevægelse
+Freeze Position		Frys position
+Lock avatar position (server-side, prevents movement)		Lås avatarens position (på serversiden, forhindrer bevægelse)
+Freeze Animation		Frys animation
+Freeze all animations (client-side visual only, for screenshots/machinima)		Frys alle animationer (kun visuelt hos dig, til skærmbilleder/machinima)
+Look Up		Kig op
+Look Down		Kig ned
+Camera Forward		Kamera frem
+Camera Backward		Kamera tilbage
+Camera Forward Fast		Kamera hurtigt frem
+Camera Backward Fast		Kamera hurtigt tilbage
+Camera Spin Over		Kamera drej over
+Camera Spin Under		Kamera drej under
+Camera Pan Up		Panorér kamera op
+Camera Pan Down		Panorér kamera ned
+Camera Pan Left		Panorér kamera venstre
+Camera Pan Right		Panorér kamera højre
+Camera Pan In		Panorér kamera ind
+Camera Pan Out		Panorér kamera ud
+Counterclockwise		Mod uret
+Camera spin around counterclockwise		Drej kameraet rundt mod uret
+Clockwise		Med uret
+Camera spin around clockwise		Drej kameraet rundt med uret
+Camera Forward Sitting		Kamera frem, siddende
+Camera Backward Sitting		Kamera tilbage, siddende
+Camera Spin Over Sitting		Kamera drej over, siddende
+Camera Spin Under Sitting		Kamera drej under, siddende
+Counterclockwise Sitting		Mod uret, siddende
+Camera spin around counterclockwise sitting		Drej kameraet rundt mod uret, siddende
+Clockwise Sitting		Med uret, siddende
+Camera spin around clockwise sitting		Drej kameraet rundt med uret, siddende
+Camera spin around avatar counterclockwise		Drej kameraet om avataren mod uret
+Camera spin around avatar clockwise		Drej kameraet om avataren med uret
+Camera spin over avatar		Drej kameraet over avataren
+Camera spin under avatar		Drej kameraet under avataren
+Play/Pause Media		Afspil/pause medie
+Play/Stop All Media		Afspil/stop alle medier
+Toggle Voice		Stemme til/fra
+Start Chat		Start chat
+Start Gesture		Start bevægelse
+Interact (Script LMB)		Interager (script LMB)
+Flycam Forward		Flycam frem
+Flycam Backward		Flycam tilbage
+Flycam Truck Left		Flycam truck venstre
+Flycam Truck Right		Flycam truck højre
+Flycam Up		Flycam op
+Flycam Down		Flycam ned
+Flycam Yaw Left		Flycam drej venstre
+Flycam Yaw Right		Flycam drej højre
+Flycam Pitch Up		Flycam vip op
+Flycam Pitch Down		Flycam vip ned
+Flycam Unroll		Flycam ret op
+Reset flycam roll to level		Nulstil flycam-rulning til vandret
+Avatar		Avatar
+Mouse cursor		Musemarkør
+Strafe left/right		Sidelæns venstre/højre
+Advance forward/back		Frem/tilbage
+Turn left/right		Drej venstre/højre
+Look up/down		Kig op/ned
+Fly up/down		Flyv op/ned
+Zoom +/-		Zoom +/-
+Scroll +/-		Scroll +/-
+Truck left/right		Truck venstre/højre
+Dolly forward/back		Dolly frem/tilbage
+Pan left/right		Panorér v./h.
+Tilt up/down		Tilt op/ned
+Boom up/down		Boom op/ned
+Roll CCW/CW		Rul CCW/CW
+Zoom in/out		Zoom ind/ud
+Mouse left/right		Mus venstre/højre
+Mouse up/down		Mus op/ned
+Jump		Hop
+Crouch		Duk
+Toggle sit		Sid til/fra
+Toggle speak		Tale til/fra
+Toggle mouselook		Første person til/fra
+Toggle mouse cursor		Musemarkør til/fra
+Advance forward		Gå frem
+Advance back		Gå tilbage
+Strafe left		Sidelæns venstre
+Strafe right		Sidelæns højre
+Fly up		Flyv op
+Fly down		Flyv ned
+Turn left		Drej til venstre
+Turn right		Drej til højre
+Zoom +		Zoom +
+Zoom -		Zoom -
+Scroll +		Scroll +
+Scroll -		Scroll -
+Mouse click left		Venstre museklik
+Mouse click right		Højre museklik
+ESC		ESC
+Zoom out		Zoom ud
+Pan right		Panorér højre
+Pan left		Panorér venstre
+Zoom in		Zoom ind
+Unroll		Ret op
+Roll CCW		Rul mod uret
+Roll CW		Rul med uret
+Orbit		Kredsløb
+Dolly forward		Dolly frem
+Dolly back		Dolly tilbage
+Truck left		Truck venstre
+Truck right		Truck højre
+Boom up		Boom op
+Boom down		Boom ned
+Cursor up		Markør op
+Cursor down		Markør ned
+Cursor left		Markør venstre
+Cursor right		Markør højre
+Left stick		Venstre pind
+Right stick		Højre pind
+Triggers		Aftrækkere
+Left bumper		Venstre bumper
+Right bumper		Højre bumper
+Menu		Menu
+Guide		Guide
+D-pad		D-pad
+Other buttons		Andre knapper
+Sideways		Sidelæns
+Press		Tryk
+Both triggers: the left pulls one way, the right the other		Begge aftrækkere: venstre trækker den ene vej, højre den anden
+Up		Op
+Paddle 1		Paddle 1
+Paddle 2		Paddle 2
+Paddle 3		Paddle 3
+Paddle 4		Paddle 4
+Touchpad		Touchpad
+Extra button 1		Ekstra knap 1
+Button 21		Knap 21
+Button 22		Knap 22
+Button 23		Knap 23
+Button 24		Knap 24
+Button 25		Knap 25
+Button 26		Knap 26
+Button 27		Knap 27
+Button 28		Knap 28
+Button 29		Knap 29
+Button 30		Knap 30
+Button 31		Knap 31
+Nothing		Intet
+No controller connected		Ingen controller tilsluttet
+[NAME] mode		[NAME]-tilstand
+No sticks are used while sitting.		Ingen pinde bruges, mens du sidder.
+Does		Gør
+Click a part of the controller to choose it.		Klik på en del af controlleren for at vælge den.
+[NAME] options		Valg for [NAME]
+This mode is on		Denne tilstand er til
+Speed		Hastighed
+Slow		Langsom
+Fast		Hurtig
+Allow roll		Tillad rul
+Show a crosshair		Vis sigtekorn
+Hide the mouse cursor		Skjul musemarkøren
+At a glance		Overblik
+Left stick press		Tryk på venstre pind
+Right stick press		Tryk på højre pind
+D-pad up		D-pad op
+D-pad down		D-pad ned
+D-pad left		D-pad venstre
+D-pad right		D-pad højre
+Left stick sideways		Venstre pind sidelæns
+Left stick up and down		Venstre pind op og ned
+Right stick sideways		Højre pind sidelæns
+Right stick up and down		Højre pind op og ned
+Left trigger		Venstre aftrækker
+Right trigger		Højre aftrækker
+Both triggers		Begge aftrækkere
+Device tuning: dead zone, offset and invert for each axis		Finjustering: dødzone, forskydning og invertering for hver akse
+Device mapping: for controllers the viewer does not know		Tildeling: til controllere, som vieweren ikke kender
+Data for scripts		Data til scripts
+Send the controller state to the region so scripts can read it		Send controllerens tilstand til regionen, så scripts kan læse den
+Scripts see the controller as set above, not the raw device.		Scripts ser controlleren som indstillet ovenfor, ikke den rå enhed.
+No controller connected.		Ingen controller tilsluttet.
+Axis [NUMBER]		Akse [NUMBER]
+Dead zone		Dødzone
+Offset		Forskydning
+Controller calibrated		Controller kalibreret
+Calibrating...		Kalibrerer...
+Auto calibrate		Autokalibrér
+Controller		Controller
+Click a part to see or change what it does		Klik på en del for at se eller ændre, hvad den gør
+This mode is switched off, so the controller does nothing in it.		Denne tilstand er slået fra, så controlleren gør intet i den.
+Controller back at its defaults		Controlleren er tilbage på standard
+No pop-up messages can be switched off.		Ingen pop op-beskeder kan slås fra.
+Nothing matches.		Intet matcher.
+All		Alle
+Shown		Vist
+Hidden		Skjult
+Hide all		Skjul alle
+Show all		Vis alle
+Adaptive (inflow-driven)		Adaptiv (efter tilgang)
+Original (count-based)		Original (efter antal)
+Auto (detected)		Auto (registreret)
+0 - Lowest		0 - Lavest
+1 - Low		1 - Lav
+2 - Medium		2 - Mellem
+3 - High		3 - Høj
+4 - Very High		4 - Meget høj
+5 - Ultra		5 - Ultra
+64 px		64 px
+128 px		128 px
+256 px		256 px
+512 px		512 px
+Default		Standard
+Real Constellations		Virkelige stjernebilleder
+Starry Night (Van Gogh)		Stjernenat (Van Gogh)
+Flat (Manual)		Flad (manuel)
+Rock		Rock
+Pop		Pop
+Jazz		Jazz
+Classical		Klassisk
+Dance		Dance
+Bass Boost		Mere bas
+Vocal Boost		Mere vokal
+Treble Boost		Mere diskant
+Full Bass & Treble		Fuld bas og diskant
+Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata		Medieplugins (libVLC) - bedre codecs, 10-bånds EQ, metadata
+FMOD - 3-band EQ, Metadata support		FMOD - 3-bånds EQ, understøtter metadata
+Particles Only (Classic)		Kun partikler (klassisk)
+Solid Line Only (Clean)		Kun fuldt optrukket (ren)
+Hybrid Line + Glow (Lightsaber!)		Hybrid linje + glød (lyssværd!)
+Solid Line		Fuldt optrukket linje
+Dotted Line		Prikket linje
+Dashed Line		Stiplet linje
+Dash-Dot Line		Streg-prik-linje
+Override CPU Core Count (0=Auto)		Tilsidesæt antal CPU-kerner (0=Auto)
+Default Cores for Texture Decode		Standardkerner til teksturafkodning
+Min Cores for Decode		Min. kerner til afkodning
+Max Cores for Decode		Maks. kerner til afkodning
+CPU Process QoS		CPU-proces-QoS
+Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing).		Reelt planlægningsniveau for processer/tråde i Windows, anvendes ved start. 0 = Eco (EcoQoS-strømbegrænsning aktiv - skånsom i baggrunden, lavere prioritet). 1 = Normal (operativsystemets standardplanlægning). 2 = Høj (begrænsning slået fra, hovedtrådens og processens prioritet hævet for bedste frametider).
+Keep Background Threads Active		Hold baggrundstråde aktive
+If TRUE, keep background threads active during render		Hvis TRUE, holdes baggrundstråde aktive under gengivelse
+Main Loop Time Budget (ms)		Tidsbudget for hovedløkken (ms)
+Boost Main Thread (MMCSS High)		Boost hovedtråden (MMCSS høj)
+Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off.		Hæver hovedtrådens prioritet i multimedieplanlæggeren (MMCSS Games-opgaven) fra normal til høj, så den sjældnere afbrydes, når andre programmer bruger CPU'en. Virker straks. Slået til som standard: sammenlign de laveste frametider med det til og fra.
+Low Latency Present (queue of 1)		Lav latenstid (kø på 1)
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off.		Holder én frame i præsentationskøen i stedet for to: input når skærmen en frame tidligere, men der er mindre plads til at opfange en langsom frame. Påvirker kun swap chain med flip-model. Virker straks. Slået fra som standard: sammenlign de laveste frametider med det til og fra.
+Max Heap Size (GB)		Maks. heapstørrelse (GB)
+Max VRAM Budget MB (0=Auto)		Maks. VRAM-budget MB (0=Auto)
+VRAM Soft Pressure Fraction		Andel for blødt VRAM-pres
+Min Free RAM Threshold (MB)		Min. grænse for ledig RAM (MB)
+Frames Non-Visible Objects Cached		Frames, usynlige objekter caches
+Threaded Avatar Motion		Flertrådet avatarbevægelse
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Fordeler animations-/bevægelsesblanding for almindelige (ikke egen, ikke animesh) avatarer på arbejdstråde i stedet for hovedtråden. Slået fra som standard. Ingen genstart nødvendig.
+Enable KVRAM Cache		Aktivér KVRAM-cache
+Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		Aktivér RAM-buffer til teksturdata modtaget fra GPU'en (færre disklæsninger, når teksturer anmodes igen)
+RAM Budget (User Control)		RAM-budget (brugerstyret)
+RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)		RAM afsat til teksturbuffer - gemmer teksturer modtaget passivt fra GPU'en (256 MB - 4 GB i trin på 256 MB)
+Soft Threshold (Begin)		Blød grænse (start)
+Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)		Start skånsom udsmidning RAM→disk, når bufferen når dette niveau (50%-85%, altid mindst 5% under den hårde grænse)
+Hard Threshold (Force Eviction)		Hård grænse (tvungen udsmidning)
+Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds.		Tving aggressiv udsmidning RAM→disk, når bufferen når dette niveau (70%-90%). Nye teksturer afvises herfra og op, så den adaptive tilstand tømmer ned til den bløde grænse på omkring 10 sekunder.
+Retention Time (Min. Hold Time)		Fastholdelse (min. holdetid)
+Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)		Mindste fastholdelsestid - teksturer skal være så længe i cachen, før de kan smides ud (0.1-30 sekunder i trin på 0.1 sekunder)
+Save / Pre-Load Count (0 = off)		Antal til gem/forindlæs (0 = fra)
+How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal.		Hvor mange teksturer der gemmes, når du logger af, og dermed højst forindlæses i RAM næste gang (0-15000 i trin på 100). De bedste gemmes først: højeste prioritet, derefter senest brugt. 0 = fra: intet gemmes eller forindlæses, og vieweren henter teksturer fra netværket eller diskcachen som normalt.
+Pre-Load Timeout (Startup)		Timeout for forindlæsning (start)
+Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses.		Fast øvre tidsgrænse for opvarmning af RAM-cachen fra disk, før hovedvinduet åbnes (1.0-30.0 sekunder). Opstarten fortsætter uanset, når tiden er gået.
+Shutdown Flush Timeout (Logoff)		Timeout for tømning (logaf)
+Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds).		Fast øvre tidsgrænse for at skrive teksturer i RAM til disk ved logaf, før viewerprocessen afsluttes (1.0-30.0 sekunder).
+Eviction Mode		Udsmidning
+Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second.		Adaptiv: udsmidningen følger, hvor hurtigt teksturer ankommer, skalerer trinnet efter cachestørrelsen og tømmer hårdt, når cachen overvældes. Original: et fast antal teksturer pr. sekund.
+Enable Debug Logging (Verbose)		Aktivér fejlfindingslog (udførlig)
+Enable detailed logging of evictions, queries, and pressure (performance impact)		Aktivér detaljeret logning af udsmidninger, forespørgsler og pres (påvirker ydelsen)
+Force Discard Level		Tving discard-niveau
+Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)		Tving teksturer i lavere opløsning. 0=fuld kvalitet, højere=lavere kvalitet (sparer VRAM)
+Force Full Resolution Textures (Ignore Discard)		Tving fuld opløsning (ignorér discard)
+Always load textures at highest resolution regardless of other settings		Indlæs altid teksturer i højeste opløsning uanset andre indstillinger
+Max Texture Resolution		Maks. teksturopløsning
+Maximum allowed texture resolution in pixels (per dimension)		Største tilladte teksturopløsning i pixels (pr. dimension)
+HTTP Fetch Concurrency (0=Auto)		Samtidige HTTP-hentninger (0=Auto)
+Enable HTTP Byte-Range Texture Fetching		Aktivér HTTP byte-range-hentning af teksturer
+Use HTTP range requests for progressive texture loading		Brug HTTP range-anmodninger til progressiv indlæsning af teksturer
+Reverse Byte-Range Size		Omvendt byte-range-str.
+Size of reverse byte-range requests for texture headers (0=disabled)		Størrelse på omvendte byte-range-anmodninger for teksturheadere (0=slået fra)
+Max HUD Textures		Maks. HUD-teksturer
+Warn when HUD exceeds this many textures		Advar, når HUD overstiger dette antal teksturer
+Max HUD Oversized Textures		Maks. store HUD-teksturer
+Warn when HUD exceeds this many oversized textures		Advar, når HUD overstiger dette antal overstore teksturer
+Max HUD Texture Memory (MB)		Maks. HUD-teksturhukommelse (MB)
+Warn when HUD textures exceed this memory usage		Advar, når HUD-teksturer overstiger dette hukommelsesforbrug
+Max Bandwidth (kbps, 50 Mbps max)		Maks. båndbredde (kbps, maks. 50 Mbps)
+ACK Collection Time (sec)		Indsamlingstid for ACK (sek.)
+Time to collect ACK messages before sending (affects network efficiency)		Tid til at samle ACK-beskeder før afsendelse (påvirker netværkets effektivitet)
+Use Separate Thread for Plugin Reading		Separat tråd til plugin-læsning
+Offload plugin I/O to dedicated thread		Flyt plugin-I/O til en dedikeret tråd
+Plugin CPU Usage Limit		CPU-grænse for plugins
+Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)		Største CPU-forbrug for plugins som brøk (0=slået fra, 0.90=90%)
+Max UI Plugin Instances		Maks. plugin-instanser til UI
+S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted.		S24: begrænser antallet af samtidige CEF/Dullahan-instanser brugt af viewerens UI (profilpaneler, søgning, marketplace, web-/hjælpebrowser, udskilte vinduer) - tidligere ubegrænset. Den skjulte, der har været inaktiv længst, lukkes først, når grænsen overskrides; intet synligt eller i fokus fjernes nogensinde.
+Disable GPU Process for Web Content		Slå GPU-proces fra for webindhold
+S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances.		S24: springer CEF's GPU-proces over for alle CEF/Dullahan-instanser, så hver instans har én underproces mindre. Viewerens web-UI behøver ikke hardwareaccelereret compositing. Gælder nyoprettede medieinstanser.
+WebView2 engine (off uses CEF)		WebView2-motor (fra bruger CEF)
+Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart.		Bruger Edge WebView2-runtime, som Windows holder opdateret. Afspiller MP4/H.264-video på medieflader. Træder i kraft efter genstart.
+Object LOD Factor		LOD-faktor for objekter
+Avatar LOD Factor		LOD-faktor for avatarer
+Terrain LOD Factor		LOD-faktor for terræn
+Tree LOD Factor		LOD-faktor for træer
+Flexi Prim Time Factor		Tidsfaktor for flexiprims
+Draw Distance (meters)		Tegneafstand (meter)
+Auto-Mute Surface Area Limit (m²)		Auto-mute: overfladegrænse (m²)
+Automatically mute avatars exceeding this surface area		Sluk automatisk for avatarer, der overstiger dette overfladeareal
+Avatar Extent Refresh Period (frames)		Opdatering af avatarudstrækning (frames)
+Avatar Feathering		Avatar-feathering
+Enable Texture Compression (BC7)		Aktivér teksturkomprimering (BC7)
+Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental.		BC7-teksturkomprimering på GPU'en i realtid (OpenCL). Uploader normalt og komprimerer så i baggrunden et par frames senere for at mindske VRAM-forbruget med minimal påvirkning af frametiden. Eksperimentel.
+Flush orphaned textures on teleport		Ryd forældreløse teksturer ved teleport
+Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes.		Smider straks teksturer ud, der er efterladt efter teleport til en anden region, i stedet for at vente på den langsomme baggrundsoprydning. Slået fra som standard -- test har knyttet det til ustabil avatargengivelse og lavere billedhastighed i tunge scener.
+Render Scale (% of native)		Gengivelsesskala (% af native)
+Sharpening (FSR, below 100% scale)		Skarphed (FSR, under 100% skala)
+Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead.		Skarphed, der anvendes efter FSR-opskaleringen. Nedtonet ved 100% Gengivelsesskala - brug i stedet Skarphed (CAS, 100% skala) i Indstillinger.
+Tier		Niveau
+SSAO Scale		SSAO-skala
+Base scale for screen-space ambient occlusion effect		Grundskala for screen space ambient occlusion-effekten
+SSAO Max Scale		SSAO maks. skala
+Maximum scale limit for SSAO effect		Øvre skalagrænse for SSAO-effekten
+SSAO Factor		SSAO-faktor
+Intensity factor for ambient occlusion		Intensitetsfaktor for ambient occlusion
+SSAO Effect Strength		SSAO-effektens styrke
+Overall strength/visibility of SSAO effect		Samlet styrke/synlighed af SSAO-effekten
+Enable Bump Mapping & Shiny		Aktivér bump mapping og glans
+Enable Glow Effects		Aktivér glødeffekter
+Glow Resolution (2^N)		Glødopløsning (2^N)
+Enable D3D11 Debug Layer		Aktivér D3D11-fejlfindingslag
+Enable DX Shader Cache		Aktivér DX-shadercache
+Base Transparency		Grundtransparens
+How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'.		Hvor ugennemsigtig jelly doll-spøgelsets krop er - 0 er helt usynlig, 1 er helt ugennemsigtig. ~0.2 svarer nogenlunde til '80% gennemsigtig'.
+Rim Glow Intensity		Intensitet af kantglød
+Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only).		Styrken af den glødende kant langs jelly doll-spøgelsets silhuet. 0 slår den helt fra (kun flad gennemskinnelig silhuet).
+Rim Glow Width		Bredde på kantglød
+How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow.		Hvor langt jelly doll-spøgelsets kantglød når fra silhuettens grænse - højere værdier giver en tykkere glød.
+Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off.		Styrken af solens volumetriske lysstråler - en ægte raymarched effekt, ikke en billig stribe i screen space (vokset langt ud over de oprindelige 'godrays'). 0=fra.
+Shadow Resolution Scale		Skala for skyggeopløsning
+Shadow Bias		Skyggebias
+Adjust shadow depth bias to reduce shadow acne or peter-panning		Justér skyggens dybdebias for at mindske skyggeacne eller peter-panning
+Shadow Offset		Skyggeforskydning
+Offset shadow projection to fine-tune shadow positioning		Forskyd skyggeprojektionen for at finjustere skyggernes placering
+Shadow Noise Magnitude		Størrelse af skyggestøj
+Shadow Blur Kernel Scale		Skala for skyggesløringens kerne
+Shadow Blur Distance Factor		Afstandsfaktor for skyggesløring
+Enable Dynamic Cascade Throttling		Aktivér dynamisk kaskadedrosling
+When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates.		Når aktiveret, opdateres fjerne skyggekaskader sjældnere, når kameraet står stille. Forbedrer ydelsen uden synligt kvalitetstab. Slå fra for traditionelle opdateringer med fast frekvens.
+Throttle Settle Frames		Frames før drosling
+Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems.		Frames, der ventes efter kameraet stopper, før droslingen træder til. Højere værdier mindsker flimmer på langsomme systemer.
+Shadow Bias Error (Altitude)		Fejl i skyggebias (højde)
+Altitude-based shadow bias adjustment		Højdebaseret justering af skyggebias
+Shadow Offset Error (Altitude)		Fejl i skyggeforskydning (højde)
+Altitude-based shadow offset adjustment		Højdebaseret justering af skyggeforskydning
+Spot Shadow Bias		Skyggebias for spotlys
+Spot Shadow Offset		Spotskyggers offset
+Tree Shadow Bias		Skyggebias for træer
+Tree Shadow Offset		Træskyggers offset
+Max Local Lights		Maks. lokale lys
+Maximum number of local lights to render (0=unlimited)		Største antal lokale lys, der gengives (0=ubegrænset)
+Enable Attached Lights		Aktivér vedhæftede lys
+Spotlights in Non-Deferred Mode		Spotlys i ikke-udskudt tilstand
+⚡ HardLight Mode		⚡ HardLight-tilstand
+S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Udelukker lokale lys uden for skærmen fra at konkurrere om gengivelsesprioritet, så synlige lys (og lys nær din egen avatar, som altid beholdes uanset kameraets udsnit) får forrang for fjerne lys uden for skærmen. Giver markant mere stabil belysning i komplekse scener. FRA = traditionel LL-adfærd (valgte lys omgår afstand, fjerne lys kan stjæle prioritet).
+Spotlight Shadow Bias		Projektørskyggers bias
+Depth bias for spotlight shadows (reduce acne/peter-panning)		Dybdebias for skygger fra spotlys (mindsker acne/peter-panning)
+Spotlight Shadow Offset		Projektørskyggers offset
+Projection offset for spotlight shadows		Projektionsforskydning for skygger fra spotlys
+Light Hold Time (s)		Holdetid for lys (s)
+Frustum Cull Margin (m)		Margen for frustum culling (m)
+Min Light Radius (m)		Min. lysradius (m)
+Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach.		Udvider rækkevidden af et lille lokalt lys' glød til mindst så mange meter uden at ændre dets reelle lysstyrke tæt på. Retter, at små dekorationslys (lanterner langs stier osv.) kræver, at kameraet næsten står inde i dem, før de giver lys. Den ekstra rækkevidde er en blød glød - styrken sættes med Styrke af rækkeviddeglød nedenfor. 0 = oprindelig adfærd uden udvidet rækkevidde.
+Reach Glow Strength		Styrke af rækkeviddeglød
+How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0.		Hvor kraftigt et lys' udvidede rækkevidde (ovenfor) gløder, som en brøkdel af lysets egen lysstyrke i midten. 0 gør den udvidede rækkevidde usynlig - samme udseende som Min. lysradius = 0.
+Pointlight Shadows for Non-Projected Lights		Punktlysskygger uden projektion
+S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default.		S24 - Skygger i realtid fra almindelige lokale punkt-/omnilys (ikke projektører) via optagelse i et cubemap med 6 flader. MEGET EKSPERIMENTEL: betydelig GPU-omkostning, mens den er aktiv, og samlinger mellem fladerne i det manuelle cubemap er en kendt, ikke fuldt løst begrænsning. Slået fra som standard.
+Sort mode (0 or 1)		Sortering (0 eller 1)
+Per-face sort distance (m)		Sorteringsafstand pr. flade (m)
+Depth extent factor		Dybdefaktor
+Depth-write alpha threshold (1.01 = off)		Alfagrænse for dybdeskrivning (1.01 = fra)
+Alpha projector lights (max)		Alfa-projektørlys (maks.)
+Projected lights on transparent surfaces		Projiceret lys på transparente flader
+Enable Screen Space Reflections		Aktivér screen space-refleksioner
+SSR Ray March Iterations		SSR ray march-iterationer
+Number of ray marching steps. Higher = better quality but lower performance.		Antal ray marching-trin. Højere = bedre kvalitet, men lavere ydelse.
+SSR Ray Step Size		SSR-trinstørrelse
+Step size for ray marching. Larger = longer distance, less accuracy.		Trinstørrelse for ray marching. Større = længere afstand, mindre nøjagtighed.
+SSR Distance Bias		SSR-afstandsbias
+Bias to apply when rejecting samples based on distance.		Bias ved afvisning af samples ud fra afstand.
+SSR Glossy Samples		SSR-samples til glans
+Samples for glossy reflections. Higher = smoother but slower.		Samples til blanke refleksioner. Højere = blødere, men langsommere.
+SSR Adaptive Step Multiplier		SSR adaptiv trinmultiplikator
+Multiplier for adaptive ray step sizing. Higher = faster but less accurate.		Multiplikator for adaptiv trinstørrelse på strålen. Højere = hurtigere, men mindre nøjagtigt.
+SSR Glossiness Threshold		SSR-grænse for glans
+Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Mindste glans, før SSR træder til. Lavere = flere flader får ægte screen space-refleksioner, men det trækker langt mere almindelig geometri (ikke spejle) med og koster mere GPU-tid. Adskilt fra refleksionssondens port på fanen Materialer, som påvirker sonder, ikke SSR.
+SSR Depth Reject Bias		SSR-bias for dybdeafvisning
+Rejects screen-space reflection hits closer than this depth bias.		Afviser træffere i screen space-refleksioner, der er tættere end denne dybdebias.
+SSR Miss Fill		SSR-udfyldning
+Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it.		Sonderefleksion, der beholdes, hvor SSR ikke rammer. 0 = ingen, 1 = fuld sonde. Træffere erstatter den altid.
+Water SSR Iterations		SSR-iterationer for vand
+Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR.		Ray march-iterationer for vand. Lavere end den globale SSR for bedre ydelse på vand. Sæt til 0 for at slå SSR på vand fra.
+Water SSR Ray Step		SSR-stråletrin for vand
+Step size for water reflections. Adjust to balance distance vs accuracy.		Trinstørrelse for vandrefleksioner. Justér for at afveje afstand mod nøjagtighed.
+Content in each reflection: sky and clouds, plus terrain, plus water, or everything.		Indhold i hver refleksion: himmel og skyer, plus terræn, plus vand eller alt.
+Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame.		Én gang optager en enkelt gang. Statisk opdaterer den statiske scene. Statisk og dynamisk tilføjer avatarer og objekter i bevægelse. Realtid optager igen hver frame.
+Cube slots (max 256)		Cube-pladser (maks. 256)
+Number of cubes held at once. The sky cube always takes one.		Antal cubes, der holdes på én gang. Himlens cube optager altid én.
+Cube face size		Cubefladestr.
+Resolution of each probe cube face. Higher uses more video memory.		Opløsning for hver flade i en sondecube. Højere bruger mere videohukommelse.
+Parallax correction (automatic)		Parallaksekorrektion (automatisk)
+Off samples automatic probes by direction only, which reads as infinitely far away.		Fra sampler automatiske sonder kun efter retning, hvilket virker uendeligt langt væk.
+Off stops box-volume probe capture and rendering. Sphere probes are unaffected.		Fra stopper optagelse og gengivelse af boksvolumen-sonder. Kuglesonder påvirkes ikke.
+Exclude avatar from Dynamic		Udelad avatar fra Dynamisk
+A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic.		Et ydelsesvalg: holder avatarer og partikler ude af hovedrefleksionscuben under Statisk og dynamisk.
+Exclude avatar from Realtime		Udelad avatar fra Realtid
+A performance choice: keeps avatars and particles out of the master reflection cube under Realtime.		Et ydelsesvalg: holder avatarer og partikler ude af hovedrefleksionscuben under Realtid.
+Calibration (debug): swap X/Y		Kalibrering (debug): byt X/Y
+Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default.		Bytter sondegeneratorens X- og Y-akser. Kombinér med spejlingerne for at teste alle 8 retninger. Fra = nuværende standard.
+Calibration (debug): flip X		Kalibrering (debug): spejl X
+Mirrors the probe generator along X. Off = current default.		Spejler sondegeneratoren langs X. Fra = nuværende standard.
+Calibration (debug): flip Y		Kalibrering (debug): spejl Y
+Mirrors the probe generator along Y. Off = current default.		Spejler sondegeneratoren langs Y. Fra = nuværende standard.
+Reflection Intensity		Refleksionsintensitet
+Brightness: 0=off, 1=normal, 10=extreme HDR		Lysstyrke: 0=fra, 1=normal, 10=ekstrem HDR
+Reflection Saturation		Refleksionsmætning
+Color: 0=gray, 1=normal, 5=vivid		Farve: 0=grå, 1=normal, 5=livlig
+Reflection Contrast		Refleksionskontrast
+Contrast: low=soft, 1=normal, high=dramatic		Kontrast: lav=blød, 1=normal, høj=dramatisk
+Tonemap Everywhere!		Tonemap overalt!
+Reflection Blur		Refleksionssløring
+Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)		Udtværing: 0=skarp (standard, ingen omkostning), højere=blødere refleksioner, men en reel omkostning på 16 taps pr. pixel selv ved små værdier (det brugbare interval er lille - over ca. 0.06-0.08 begynder sløringen igen at dele sig i spøgelsesbilleder)
+Ambient Contribution		Bidrag fra omgivende lys
+Ambient: 0=dark, 1=normal (default), 10=bright glow		Omgivende lys: 0=mørkt, 1=normalt (standard), 10=kraftig glød
+Equalize Faces		Udlign flader
+Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces		Blend mod denne sondes egen fuldt udjævnede refleksion: 0=fulde detaljer, 1=helt udlignet på alle 6 flader
+Opacity		Opacitet
+Reflection probe visibility: 100%=fully visible, 0%=fully transparent		Refleksionssondens synlighed: 100%=helt synlig, 0%=helt gennemsigtig
+Local Light Capture Cap		Lysloft ved optagelse
+Caps local light level while probes are captured. Lower values reduce light bleed into reflections.		Begrænser niveauet af lokalt lys, mens sonder optages. Lavere værdier mindsker lys, der løber ind i refleksioner.
+Capture far clip (m)		Far clip, optagelse (m)
+How far each reflection capture reaches. Not the view draw distance.		Hvor langt hver refleksionsoptagelse rækker. Ikke visningens tegneafstand.
+Default Probe Update Period (s)		Opdateringsinterval, standardsonde (s)
+Seconds between refreshes of the sky/default probe, which also drives ambient light.		Sekunder mellem opdateringer af himmel-/standardsonden, som også styrer det omgivende lys.
+Probe Fade Weight		Vægt for sondeovergang
+How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change.		Hvor meget af hver opdatering af himmel-/standardsonden der anvendes ad gangen. 1.0=skift straks (gammel adfærd), lavere udjævner springet, når himmel/skyer ændres.
+Mirror Probe Distance (m)		Afstand for spejlsonde (m)
+Distance at which the mirror probe is considered by the reflection scheduler.		Afstand, hvor refleksionsplanlæggeren tager spejlsonden i betragtning.
+SSAO Irradiance Scale		SSAO-skala for irradians
+Strength of ambient occlusion applied to probe irradiance.		Styrken af ambient occlusion anvendt på sondens irradians.
+SSAO Irradiance Max		SSAO-maks. for irradians
+Upper clamp on the ambient occlusion applied to probe irradiance.		Øvre grænse for ambient occlusion anvendt på sondens irradians.
+Shadows in Captures		Skygger i optagelser
+Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected.		Beregner ægte solskygger i optagelser til refleksions-/spejlsonder og 360-optagelser. Slå fra for at spare den omkostning pr. flade i sondetunge øjeblikke (f.eks. lige efter login) - refleksioner og 360-optagelser mister skyggedetaljer, hovedvisningens egne skygger påvirkes ikke.
+Reject below		Afvis under
+Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Glans på eller under denne værdi giver ingen refleksion. 0 slår bunden fra. Standard 0.65 svarer omtrent til den oprindelige hårdkodede LL-adfærd.
+Accept above		Accepter over
+Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Glans på eller over denne værdi giver fuld refleksion. Standard 0.65, det samme som Afvis - en hård afskæring, der svarer omtrent til den oprindelige hårdkodede LL-adfærd; adskil de to for en jævn overgang.
+Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Metallisk på eller under denne værdi giver ingen refleksion (kun PBR). 0 slår bunden fra. Standard 0.65 svarer omtrent til den oprindelige hårdkodede LL-adfærd.
+Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Metallisk på eller over denne værdi giver fuld refleksion (kun PBR). Standard 0.65, det samme som Afvis - en hård afskæring, der svarer omtrent til den oprindelige hårdkodede LL-adfærd; adskil de to for en jævn overgang.
+Normal Map Scale		Skala for normal map
+Height-map scale used when generating normal maps from bump textures.		Højdekortskala, der bruges, når normal maps genereres ud fra bump-teksturer.
+Legacy Specular Exponent		Ældre spejlingseksponent
+Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight.		Spejlingseksponent til at generere det ældre (ikke-PBR) specular map. Højere = skarpere højlys.
+Widen highlight, keep colour		Bredere højlys, behold farven
+Projector lights only. Off = LL behaviour. Enables the two sliders below.		Kun projektørlys. Fra = LL-adfærd. Aktiverer de to skydere nedenfor.
+Exponent cap		Loft for eksponent
+Lower = wider highlight. Only used while the checkbox above is on.		Lavere = bredere højlys. Bruges kun, mens afkrydsningsfeltet ovenfor er markeret.
+Mip cap		Loft for mip
+Lower = sharper colour at distance. Only used while the checkbox above is on.		Lavere = skarpere farve på afstand. Bruges kun, mens afkrydsningsfeltet ovenfor er markeret.
+PBR: use legacy lobe, not GGX		PBR: brug ældre lobe, ikke GGX
+PBR surfaces under projector lights only. Off = GGX.		Kun PBR-flader under projektørlys. Fra = GGX.
+Water Metallic Factor		Metalfaktor for vand
+Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!		Styrer vandets metalpræg. 1.0=fuldt reflekterende som metal, 0.35=minimum (lavere værdier giver udbrændt hvid). HÅRDKODET til 1.0 i standardvieweren!
+Water Roughness Override		Tilsidesæt vandets ruhed
+Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout).		Direkte styring af ruhed. 0.0=brug miljøets sløring, 0.01-0.60=tilsidesæt (højere værdier giver udbrændt hvid).
+Fresnel Power Curve		Fresnel-potenskurve
+HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges		HÅRDKODET til 2.0 i standardvieweren! 1.0=blød lineær, 2.0=normal, 4.0=skarpe dramatiske kanter
+Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect.		Samlet multiplikator for vandrefleksioner. 1.0=standard, 0.0=ingen refleksioner, 3.0=maksimal spejleffekt.
+Specular Highlight Intensity		Intensitet af spejlende højlys
+Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles.		Multiplikator for sol-/månehøjlys på vandet. Højere=klarere glimt.
+Reflection Color Temperature		Refleksionens farvetemperatur
+<1.0=cool/cold moonlight, 1.0=neutral, >1.0=warm golden hour. Artistic color grading.		<1.0=køligt/koldt måneskin, 1.0=neutral, >1.0=varm gylden time. Kunstnerisk farvegradering.
+Gloss Gate Reject below (0=off)		Glansport: afvis under (0=fra)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it.		Vandets EGEN glansport for refleksion - uafhængig af den fælles på fanen Materialer. 0 (standard) slår den fra, den kanoniske oprindelige LL-adfærd - vand har aldrig haft glansport upstream. Vandets glans følger den aktive vandpresets sløringsmultiplikator, ikke en fast konstant nær 1.0, så en port indstillet til alt andet kan med rette klippe det.
+Gloss Gate Accept above (0=off)		Glansport: accepter over (0=fra)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff.		Vandets EGEN glansport for refleksion - uafhængig af den fælles på fanen Materialer. 0 (standard) slår den fra, den kanoniske oprindelige LL-adfærd. Adskilt fra Afvis for en jævn overgang i stedet for en hård afskæring.
+Red Channel		Rød kanal
+Red tint (1.0=neutral, <1.0=less red, >1.0=more red)		Rød farvetoning (1.0=neutral, <1.0=mindre rød, >1.0=mere rød)
+Green Channel		Grøn kanal
+Green tint (1.0=neutral, <1.0=less green, >1.0=more green). Try 1.2 for tropical turquoise!		Grøn farvetoning (1.0=neutral, <1.0=mindre grøn, >1.0=mere grøn). Prøv 1.2 for tropisk turkis!
+Blue Channel		Blå kanal
+Blue tint (1.0=neutral, <1.0=less blue, >1.0=more blue). Boost for deep ocean look!		Blå farvetoning (1.0=neutral, <1.0=mindre blå, >1.0=mere blå). Skru op for et dybt oceanudtryk!
+Tint Strength (Alpha)		Toningsstyrke (alfa)
+Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied		Farvetoningens styrke/opacitet. 0.0=ingen effekt, 1.0=fuld toning
+Wave Animation Speed		Bølgehastighed
+0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation		0.5=langsomt roligt vand, 1.0=normal, 2.0=hurtig stormfuld sø. 0.0=frys animationen
+Live Wind Influence		Aktuel vinds effekt
+Blends live simulator wind (Develop>Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind.		Blander simulatorens aktuelle vind (Udvikling>Wind Vectors viser den) ind i bølgernes retning/hastighed. 0.0=ignorér vinden, brug kun EEP-presettets egne bølger (standard). 1.0=følg den aktuelle vind fuldt ud.
+Wind Strength Cap		Loft for vindstyrke
+Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence > 0. 0.0=always treat wind as calm.		Øvre grænse for, hvor kraftigt den aktuelle vind må påvirke bølgernes hastighed/retning, uanset hvor ekstrem simulatorens vind bliver. Har kun betydning, når Aktuel vinds effekt > 0. 0.0=behandl altid vinden som stille.
+Shore Transition Distance		Overgangsafstand ved kysten
+HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast		HÅRDKODET til 60 i standardvieweren! Lavere=blødere strand, højere=skarpere klippekyst
+Color Absorption Rate		Farveabsorptionshastighed
+How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore		Hvor hurtigt vandets farvetone tager til med dybden. Lavere=klarere lavvande med lang overgang, højere=farven viser sig næsten straks ved kysten
+Underwater Fog Multiplier		Multiplikator for tåge under vand
+Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog.		Styrer sigtbarheden under vand. 0.3=krystalklart, 1.0=normalt, 3.0=meget grumset. Påvirker ikke tåge over vand.
+Horizon Fade Intensity		Horisontudtoning
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close.		Blødgør den hårde horisontlinje mellem vand og himmel med atmosfærisk dis. 0=fra (standardens skarpe linje). Under ~3.0 virker mørkt, over ~6.0 overeksponerer - ~4.0 er det ideelle. Udtones efter synsvinkel, så kun den fjerne horisont påvirkes, ikke vandet tæt på.
+Theme		Tema
+Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style.		Virkelige stjernebilleder placerer stiliserede, genkendelige former af stjernebilleder (ikke præcise astronomiske data) blandt stjernerne. Stjernenat er en blå/gylden hvirvelstil inspireret af Van Gogh.
+Draw constellation lines		Tegn stjernebilledernes linjer
+Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed.		Tynde prikkede linjer, der forbinder stjernerne i hvert stjernebillede til dets rigtige form - et stjernekort-overlay. Slås til/fra direkte, ingen genstart nødvendig.
+Star Glow		Stjerneglød
+0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white.		0-1 skalerer stjernernes lysstyrke (normal ved 1.0). Over 1.0 toner en blød farvet halo ind, som bliver bredere, jo højere du går, i stedet for at brænde ud til hvidt.
+Star Density		Stjernetæthed
+Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way.		Andel af stjernefeltet, der vises. 0.0=næsten tom himmel, 1.0=fuldt felt. Kun synlighed, ingen ydelsesomkostning hverken den ene eller anden vej.
+Galactic Dust Band		Galaktisk støvbånd
+Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced.		Styrken af det mælkevejsagtige støvbånd over himlen. 0.0=fra, 1.0=normal, 2.0=meget udtalt.
+Nebula Intensity		Tågeintensitet
+Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid.		Lysstyrke/mætning af de bløde farvede stjernetåger. 0.0=usynlig, 1.0=normal, 2.0=livlig.
+Show Nebula Patches		Vis stjernetåger
+Enable soft colored nebula patches in the night sky.		Aktivér bløde farvede stjernetåger på nattehimlen.
+Show Shooting Stars		Vis stjerneskud
+Enable occasional shooting stars/meteors streaking across the sky.		Aktivér lejlighedsvise stjerneskud/meteorer hen over himlen.
+Shooting Star Frequency		Hyppighed af stjerneskud
+Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower.		Gennemsnitligt antal stjerneskud pr. minut. 0=reelt fra, 4=lejlighedsvis, 20=meteorsværm.
+Enable 2.5D Clouds		Aktivér 2.5D-skyer
+Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth.		Tilføjer et hurtigt, tyndt lag høje cirrusskyer og et langsomt lag store cumulusskyer oven på det normale skylag for en følelse af dybde.
+Cloud Layer Opacity		Opacitet for skylag
+Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced.		Opacitetsmultiplikator for de ekstra cirrus-/cumuluslag. 0.0=usynlig, 1.0=normal, 2.0=meget udtalt.
+Cloud Base (Height Skew)		Skybase (højdeforskydning)
+0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude.		0=cirrus/cumulus ses i samme tilsyneladende højde som grundlaget. 1=cirrus virker markant højere, cumulus markant lavere. Et visuelt trick, ikke ægte højde.
+Cirrus Cell Size		Cirrus-cellestr.
+Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells.		Forholdet for cirruslagets cellestørrelse i forhold til den aktive presets egen skyskala. Lavere=finere/mere totede celler.
+Cumulus Cell Size		Cumulus-cellestr.
+Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells.		Forholdet for cumuluslagets cellestørrelse i forhold til den aktive presets egen skyskala. Højere=større/mere bulede celler.
+Cirrus Scroll Speed		Rullehastighed for cirrus
+Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Cirruslagets rullehastighed med vinden i forhold til grundskylagets egen hastighed.
+Cumulus Scroll Speed		Rullehastighed for cumulus
+Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Cumuluslagets rullehastighed med vinden i forhold til grundskylagets egen hastighed.
+Enable 10-band equalizer (VLC engine)		Aktivér 10-bånds equalizer (VLC-motor)
+Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)		Aktivér avanceret 10-bånds parametrisk equalizer med preamp (kun streamingmotoren MediaPlugins/VLC)
+Preset		Preset
+Preamp: -20 to +20 dB		Preamp: -20 til +20 dB
+60Hz		60Hz
+60 Hz: -20 to +20 dB		60 Hz: -20 til +20 dB
+170Hz		170Hz
+170 Hz: -20 to +20 dB		170 Hz: -20 til +20 dB
+310Hz		310Hz
+310 Hz: -20 to +20 dB		310 Hz: -20 til +20 dB
+600Hz		600Hz
+600 Hz: -20 to +20 dB		600 Hz: -20 til +20 dB
+1kHz		1kHz
+1 kHz: -20 to +20 dB		1 kHz: -20 til +20 dB
+3kHz		3kHz
+3 kHz: -20 to +20 dB		3 kHz: -20 til +20 dB
+6kHz		6kHz
+6 kHz: -20 to +20 dB		6 kHz: -20 til +20 dB
+12kHz		12kHz
+12 kHz: -20 to +20 dB		12 kHz: -20 til +20 dB
+14kHz		14kHz
+14 kHz: -20 to +20 dB		14 kHz: -20 til +20 dB
+16kHz		16kHz
+16 kHz: -20 to +20 dB		16 kHz: -20 til +20 dB
+Show streaming audio metadata		Vis metadata for streamet lyd
+Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications		Vis sangtitel og kunstner fra streamet lyd (Shoutcast/Icecast) som notifikationer
+Streaming audio engine		Lydmotor til streaming
+Enable 3-band equalizer (FMOD engine)		Aktivér 3-bånds equalizer (FMOD-motor)
+Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)		Aktivér en 3-bånds equalizer til at justere bas, mellemtone og diskant (kun FMOD-streamingmotoren)
+Low (Bass)		Lav (bas)
+Mid		Mellem
+High (Treble)		Høj (diskant)
+Grayscale		Gråtoner
+Desaturates every UI element covered by this system, independent of the sliders below		Fjerner farven fra alle UI-elementer omfattet af dette system, uafhængigt af skyderne nedenfor
+1.0=neutral, <1.0=flatter/lower contrast, >1.0=punchier/higher contrast		1.0=neutral, <1.0=fladere/lavere kontrast, >1.0=mere slagkraftig/højere kontrast
+Shine		Skær
+Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest		Fast diagonalt højlys som glasskær. 0=fra, 1.0=kraftigst
+Floaters, Panels & Notifications		Vinduer, paneler og notifikationer
+Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles		Vinduesrammer, panelbaggrunde (notifikationsbokse, lydstyrke-/rullepaneler), titellinjer, håndtag til størrelse
+Menu Bar & Pie Menu		Menulinje og cirkelmenu
+Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here.		Baggrunde for menulinje og cirkelmenu (pie), blinkende chiclets, systembrønd. Værktøjslinjens knapikoner findes under Knapper, ikoner og styring, ikke her.
+Buttons, Icons & Controls		Knapper, ikoner og styring
+Buttons, toolbar & CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected.		Knapper, ikoner på værktøjslinje og CHUI, skydere, rullepaneler, statuslinjer, farveprøver. Profilfotos for avatar/RL er altid beskyttet.
+Text, Chat & Tooltips		Tekst, chat og værktøjstip
+Chat/IM text, nametags, tooltip & notification text colors (notification backgrounds are under Floaters)		Tekst i chat/IM, navneskilte, tekstfarver i værktøjstip og notifikationer (notifikationers baggrunde findes under Vinduer, paneler og notifikationer)
+Inventory, Folders & Items		Beholdning, mapper og genstande
+Inventory panel colors, folder & item type icons, filters, outfit gallery		Farver i beholdningspanelet, ikoner for mapper og genstandstyper, filtre, galleri med sæt
+Map & World Overlays		Kort og lag i verden
+Minimap, beacons, pathfinding, selection silhouettes		Minikort, pejlelys, pathfinding, markeringssilhuetter
+Script Editor		Scripteditor
+Script editor background and syntax highlighting		Scripteditorens baggrund og syntaksfremhævning
+Everything Else		Alt andet
+Login screen and any other flat UI color not covered by the categories above		Loginskærmen og alle andre flade UI-farver, der ikke er dækket af kategorierne ovenfor
+Enable fade-in		Aktivér indtoning
+Floaters fade in smoothly over time instead of appearing instantly		Vinduer toner blødt ind i stedet for at dukke op med det samme
+Fade-in time (seconds)		Indtoningstid (sekunder)
+How long a floater takes to fade from transparent to fully visible when it opens		Hvor lang tid et vindue er om at tone fra gennemsigtigt til helt synligt, når det åbnes
+Enable Ground Movement Smoothing		Aktivér udjævnet bevægelse på jorden
+Smooth acceleration/deceleration for walking and running		Jævn acceleration/opbremsning ved gang og løb
+Acceleration (s)		Acceleration (s)
+Time to reach full speed when walking/running		Tid til fuld hastighed ved gang/løb
+Deceleration (s)		Opbremsning (s)
+Time to come to a stop when walking/running		Tid til at standse ved gang/løb
+Enable Flight Movement Smoothing		Aktivér udjævning af flyvning
+Smooth acceleration/deceleration for flight controls - reduces overshoot		Jævn acceleration/opbremsning for flyvestyring - mindsker oversving
+Flight Acceleration (s)		Acceleration i flugt (s)
+Time to reach full flight speed		Tid til fuld flyvehastighed
+Flight Deceleration (s)		Opbremsning i flugt (s)
+Time to come to a stop when flying		Tid til at standse under flyvning
+Fast Movement (%)		Hurtig bevægelse (%)
+Threshold to trigger fast movement (lower = more responsive)		Tærskel for hurtig bevægelse (lavere = mere responsiv)
+Min. Activation (%)		Min. aktivering (%)
+Dead zone before any movement starts - higher = more damping of initial boost		Dødzone før bevægelse starter - højere = mere dæmpning af det første ryk
+Enable GLTF Support		Aktivér GLTF
+WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts.		ADVARSEL: Kan udløse implicitte teksturuploads, der koster L$. Indstillingen huskes nu efter genstart.
+Enable Planar Mirrors (Experimental)		Aktivér plane spejle (eksperimentel)
+Enable Environment Cubemaps		Aktivér cubemaps for omgivelser
+Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch.		Hovedafbryder for refleksioner baseret på cubemaps (vand, bump-/glansmaterialer, himmel). Anvendes ved start.
+Master Reflection Cube (Debug)		Hovedrefleksionscube (debug)
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves.		Alle blanke/spejlende flader sampler én optagelse centreret om avataren i stedet for at vælge sonde efter sted. Anbefalet standard - opdateres hurtigt nok ved detaljeniveauet Dynamisk/Realtid til at forblive lokalt relevant, mens du bevæger dig. Ikke tilpasset rummet, så meget nære refleksioner kan virke skaleret/zoomet. Slå fra for at gå tilbage til sondevalg efter sted, hvis det driller.
+Master Cube Radius (m)		Radius for hovedcube (m)
+Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed.		Radius for parallaksekorrektion af hovedcubens optagekugle. Standard 32m er en behagelig værdi til det meste; mindsk den til et trangt rum, øg den til åbne/vidtstrakte regioner. Virker straks, uden genstart eller skift.
+Show Emoji Icons in Menu Bar		Vis emoji-ikoner i menulinjen
+Display emoji icons next to menu labels. Changes take effect on next viewer restart.		Vis emoji-ikoner ved siden af menupunkter. Ændringer træder i kraft ved næste genstart af vieweren.
+Hovertext Distance (m)		Afstand for svævetekst (m)
+Hovertext Fade Distance (m)		Udtoningsafstand for svævetekst (m)
+Crisp line core with customizable particle glow.		Skarp linjekerne med tilpasselig partikelglød.
+Beam Width		Strålebredde
+Particle Glow		Partikelglød
+Use DXVK (Vulkan)		Brug DXVK (Vulkan)
+Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default.		Udskifter D3D11/DXGI-backenden med DXVK's medfølgende Vulkan-oversættelseslag. Slået fra som standard.
+Purge Texture Cache		Ryd teksturcache
+Clear all cached textures (restart recommended)		Ryd alle cachede teksturer (genstart anbefales)
+Purge Browser Data		Ryd browserdata
+Clear the saved web browser data (restart recommended)		Ryd de gemte webbrowserdata (genstart anbefales)
+Purge RAM Cache		Ryd RAM-cache
+Clear passive texture buffer in RAM (immediate effect)		Ryd den passive teksturbuffer i RAM (virker straks)
+Purge Shader Cache		Ryd shadercache
+Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)		Slet alle kompilerede shadere for en frisk genopbygning (KRÆVER GENSTART)
+Purge Logs		Ryd logfiler
+Delete all log files (immediate effect)		Slet alle logfiler (virker straks)
+FACTORY RESET EVERYTHING		NULSTIL ALT TIL FABRIKSSTAND
+DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)		FARE: Rydder ALLE caches og ALLE indstillinger og vender tilbage til FØRSTEGANGSTILSTAND (kræver genstart)
+CPU Cores		CPU-kerner
+Scheduling		Planlægning
+Heap and VRAM		Heap og VRAM
+Free Memory		Ledig hukommelse
+Threading		Tråde
+KVRAM Cache		KVRAM-cache
+Budget and thresholds		Budget og grænser
+Retention		Fastholdelse
+Eviction & Diagnostics		Udsmidning og diagnostik
+Discard and Resolution		Discard og opløsning
+HTTP Fetching		HTTP-hentning
+HUD Limits		HUD-grænser
+Plugins		Plugins
+Web Engine		Webmotor
+Level of Detail		Detaljeniveau
+Draw Distance		Tegneafstand
+Avatars		Avatarer
+Textures		Teksturer
+AMD FidelityFX Super Resolution (FSR)		AMD FidelityFX Super Resolution (FSR)
+Shader Hardware Tier		Hardwareniveau for shadere
+SSAO		SSAO
+Materials and Glow		Materialer og glød
+D3D11 Engine		D3D11-motor
+Jelly Doll Ghost		Jelly Doll-spøgelse
+Volumetric Light		Volumetrisk lys
+Shadow Core		Skyggernes kerne
+Filtering		Filtrering
+Cascade Throttling		Kaskadedrosling
+Altitude Error		Højdefejl
+Spot and Tree		Spot og træer
+Local Lights		Lokale lys
+Spot Shadows		Spotskygger
+Light Culling		Lys-culling
+K-Light (Experimental)		K-Light (eksperimentel)
+Sorting		Sortering
+Distance and Depth		Afstand og dybde
+Projectors		Projektører
+Global		Global
+Depth and Fill		Dybde og udfyldning
+Water		Vand
+Sampling		Sampling
+Tone		Tone
+Light		Lys
+Limits		Grænser
+Ambient and AO		Omgivende lys og AO
+Reflection gates		Refleksionsporte
+Normal & Specular Maps		Normal og specular maps
+Projector Specular		Projektørspejling
+Legacy Materials		Ældre materialer
+Surface		Overflade
+Reflection		Refleksion
+Colour tint		Farvetoning
+Motion		Bevægelse
+Depth		Dybde
+Presets		Presets
+Star Theme		Stjernetema
+Stars		Stjerner
+Nebula and Meteors		Stjernetåger og meteorer
+2.5D Clouds		2.5D-skyer
+Cloud Cells		Skyceller
+Cloud Motion		Skybevægelse
+10-band equalizer (VLC)		10-bånds equalizer (VLC)
+Stream and Engine		Stream og motor
+3-band equalizer (FMOD)		3-bånds equalizer (FMOD)
+Hue shift by area		Farveskift efter område
+Colour profiles		Farveprofiler
+UI Fade-in Time		UI-indtoningstid
+Ground		Jorden
+Flight		Flyvning
+Flight Thresholds		Tærskler for flyvning
+GLTF		GLTF
+Mirrors and Cubemaps		Spejle og cubemaps
+Selection Beam		Markeringsstråle
+DXVK (Vulkan Backend)		DXVK (Vulkan-backend)
+Settings		Indstillinger
+Caches		Caches
+Shaders and Logs		Shadere og logfiler
+Danger Zone		Farezone
+CPU & Memory		CPU og hukommelse
+RAM Cache		RAM-cache
+Network		Netværk
+Core		Kerne
+Advanced		Avanceret
+Lighting		Belysning
+Alpha		Alfa
+Screen Space		Screen space
+Cubemap		Cubemap
+Materials		Materialer
+Experimental		Eksperimentelt
+Maintenance		Vedligeholdelse
+Audio		Lyd
+Every setting is back at its default		Alle indstillinger er tilbage på standard
+Active with the media plugin engine		Aktiv med medieplugin-motoren
+Active with the FMOD engine		Aktiv med FMOD-motoren
+Bass		Bas
+Treble		Diskant
+Tint		Farvetoning
+Over water		Over vand
+rejected		afvist
+blended		blandet
+accepted		accepteret
+Below the left handle: none. Above the right: all.		Under venstre håndtag: ingen. Over højre: alle.
+Gloss		Glans
+Metallic		Metallisk
+normal		normal
+evicting		udsmider
+forced		tvunget
+Eviction starts at [START] MB and is forced at [FORCE] MB.		Udsmidning starter ved [START] MB og tvinges ved [FORCE] MB.
+Delete		Slet
+Reset		Nulstil
+[COUNT] changed		[COUNT] ændret
+[COUNT] advanced settings hidden.  Show with Expert		[COUNT] avancerede indstillinger skjult.  Vis med Ekspert
+1 advanced setting hidden.  Show with Expert		1 avanceret indstilling skjult.  Vis med Ekspert
+Nothing differs from the defaults.		Intet afviger fra standard.
+No setting matches the search.		Ingen indstilling matcher søgningen.
+Engine		Engine
+Compact		Kompakt
+Expert		Ekspert
+Changed only ([COUNT])		Kun ændrede ([COUNT])
+Changed only		Kun ændrede
+Click again to reset [COUNT]		Klik igen: nulstil [COUNT]
+Reset all changed		Nulstil alle ændrede
+[COUNT] settings differ from the defaults. Changes apply as you make them.		[COUNT] indstillinger afviger fra standard. Ændringer anvendes straks.
+1 setting differs from the defaults. Changes apply as you make them.		1 indstilling afviger fra standard. Ændringer anvendes straks.
+Every setting is at its default.		Alle indstillinger er på standard.
+Fastest		Hurtigst
+Faster		Hurtigere
+Balanced		Balanceret
+Good		God
+Better		Bedre
+Best		Bedst
+Back to what you opened with		Tilbage til det, du åbnede med
+Available once you are logged in		Tilgængelig, når du er logget på
+Not loaded yet		Ikke indlæst endnu
+no shadows		ingen skygger
+shadows from the sun and moon		skygger fra sol og måne
+shadows from every light		skygger fra alle lys
+Mute		Sluk
+The switches under Music, Media and Voice turn each one on or off.		Kontakterne under Musik, Medier og Stemme tænder eller slukker hver enkelt.
+Friend IMs		IM fra venner
+Non-friend IMs		IM fra ikke-venner
+Conference IMs		Konference-IM
+Group chat		Gruppechat
+Object IMs		IM fra objekter
+TELL ME WITH		GIV BESKED MED
+SOUND		LYD
+Voice chat is off		Stemmechat er slået fra
+Turn on voice chat		Slå stemmechat til
+These are key bindings. The Keyboard page shows them all.		Det er tastebindinger. Siden Tastatur viser dem alle.
+Available once you are logged in.		Tilgængelig, når du er logget på.
+Up to date with your account.		Opdateret med din konto.
+Nothing has changed since you opened Preferences.		Intet er ændret, siden du åbnede Indstillinger.
+No preference matches the search.		Ingen indstilling matcher søgningen.
+Keyboard		Tastatur
+Game Controller		Spilcontroller
+Pop-up Messages		Pop op-beskeder
+CONTROLS		STYRING
+MESSAGES		BESKEDER
+Preferences		Indstillinger
+Changed ([COUNT])		Ændrede ([COUNT])
+Changed		Ændrede
+Done		Færdig
+Revert changes		Fortryd ændringer
+[COUNT] settings changed since you opened Preferences. They are live now.		[COUNT] indstillinger er ændret, siden du åbnede Indstillinger. De gælder nu.
+1 setting changed since you opened Preferences. It is live now.		1 indstilling er ændret, siden du åbnede Indstillinger. Den gælder nu.
+No changes since you opened Preferences.		Ingen ændringer, siden du åbnede Indstillinger.
+Back to what it was when you opened Preferences		Tilbage til værdien, da du åbnede Indstillinger
+[MODE], with [KEYS]		[MODE], med [KEYS]
+(detected: Class [NUMBER])		(registreret: klasse [NUMBER])
+Delete UI hue color profile '[NAME]'?		Slet farvetoneprofilen '[NAME]' for brugerfladen?
+[NAME] is back at its defaults		[NAME] er tilbage på standard
+Back to the default, [VALUE]		Tilbage til standard, [VALUE]
+Back to the default		Tilbage til standard
+Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights.		Tegneafstand [DISTANCE] m, [SHADOWS], op til [LIGHTS] lys.
+No device		Ingen enhed
+Default system device		Systemets standardenhed
+Waiting for your account details...		Venter på dine kontooplysninger...
+Images		Billeder
+Sounds		Lyde
+Animations		Animationer
+Models		Modeller
+PBR materials		PBR-materialer
+Open Statistics		Åbn statistik
+Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself.		Antal forbindelser, der bruges til at downloade teksturer. 0 = automatisk (64), 1-64 vælger du selv.
+Maximum network bandwidth in kbps. 20000-40000 suits a fast connection.		Maksimal netværksbåndbredde i kbps. 20000-40000 passer til en hurtig forbindelse.
+Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance.		Kører fuld D3D11-validering af tilstand/shaderbindinger ved hvert draw call og viser farer som fejlfindingsbeskeder i stedet for lydløst forkerte pixels. Reel omkostning pr. draw call - uforholdsmæssigt dyrt i passes med mange draw calls (f.eks. skyggegengivelse, der gentegner scenen én gang pr. kaskade/spotlys). Slået fra som standard - kun for udviklere, aktivér ved test; normal brug bør give fuld ydelse.
+Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader.		Gemmer kompileret D3D11-shaderbytekode på disken (mappen shader_cache) i stedet for at kompilere alle shadere fra HLSL-kilden ved hver start. Foreløbig begrænset til en lille liste over gennemprøvede shadere, som udvides med tiden. Brug 'Ryd shadercache' nedenfor, hvis du får mistanke om en forældet/defekt shader i cachen.
+Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		Mindste tid, et lokalt lys holder sin seneste synlighed, før den må skifte. Udjævner resterende popping ved grænsetilfælde i frustummets kant - gør kun reelt noget, når HardLight-tilstand (ovenfor) er slået til. Nyttigt på svagere systemer: cull aggressivt for reelt ydelsesoverskud, og hold kortvarigt, så det ikke koster synligt flimmer. 0 = øjeblikkelig/oprindelig hård afskæring.
+Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff.		Ekstra plads i verdensrummet lagt til et lys' boksradius i synlighedstesten for HardLight-tilstand. Større værdier gør, at lys på kanten af udsynet sjældnere udelukkes. 0 = nøjagtig hård afskæring.
+Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour.		Ældre himle (Lindens standardhimmel og -vand eller enhver himmel fra før HDR/sonder) tvinger normalt tonemap-blanding og eksponering fra, uden mulighed for at ændre det - Lindens egen himmel er et bibliotekselement uden ret til ændring. Giver ældre himle en meget lille værdi for sondens omgivende lys (gemmes ikke), lige nok til at låse op for tonemap og eksponering uden mærkbart at ændre den omgivende belysning, sådan som fuld autojustering af ældre himle ville. Slået fra som standard for at bevare normal adfærd for Lindens ældre himmel/vand.
+Bump and shiny effects on legacy materials. Off disables them entirely.		Bump- og glanseffekter på ældre materialer. Fra slår dem helt fra.
+Reset S24 Engine to defaults		Nulstil S24 Engine til standard
+Reset every S24 Engine setting to its default. Takes effect at once.		Nulstil alle indstillinger i S24 Engine til standard. Virker straks.
+Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood.		Hovedafbryder - slår hele sondesystemet helt til/fra. Kræver genopbygning af shadere! Tip til øvede: sænk Refleksionsintensitet for et diskret udtryk, sænk Mætning for at fjerne himlens farve indendørs, øg Sløring for blødere refleksioner, sænk Bidrag fra omgivende lys for en mørkere stemning.
+First click on media		Første klik på medie
+Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance.		Fjerner kameraets grænser, så det kan bevæges frit i alle retninger, uanset tegneafstanden.
+Adjust the red, green and blue of the view.		Justér visningens røde, grønne og blå.
+Divides the pixel interval to set the size of each colour band.		Dividerer pixelintervallet for at bestemme størrelsen på hvert farvebånd.
+LOADING MOTION		INDLÆSER BEVÆGELSE
+PLAYING - WORLD		AFSPILLER - I VERDEN
+PLAYING - LOCAL		AFSPILLER - LOKALT
+STARTING		STARTER
+READY		KLAR
+IN	ease	IND
+HOLD	ease	HOLD
+OUT	ease	UD
+LOOP		GENTAG
+ANIMATION		ANIMATION
+Animation		Animation
+DESCRIPTION		BESKRIVELSE
+STOP		STOP
+PLAY LOCALLY		AFSPIL LOKALT
+Playing on you only		Afspilles kun på dig
+Only you can see it		Kun du kan se den
+PLAY IN WORLD		AFSPIL I VERDEN
+Visible to everyone nearby		Synlig for alle i nærheden
+Other people can see it		Andre kan se den
+PRIORITY		PRIORITET
+DURATION		VARIGHED
+JOINTS		LED
+EASE IN		BLØD START
+EASE OUT		BLØD SLUT
+YES		JA
+NO		NEJ
+Fetching the animation, play unlocks when it is ready		Henter animationen, afspilning låses op, når den er klar
+Everyone nearby can see this animation		Alle i nærheden kan se denne animation
+Only you can see this animation		Kun du kan se denne animation
+Motion loaded		Bevægelse indlæst
+EDIT WEARABLE		REDIGÉR TØJ/KROP
+EDIT OUTFIT		REDIGÉR SÆT
+APPEARANCE		UDSEENDE
+Math		Matematik
+RAM		RAM
+Disk		Disk
+Running: [TEST]...		Kører: [TEST]...
+Ready		Klar
+Cores		Kerner
+[CORES] cores, [THREADS] threads		[CORES] kerner, [THREADS] tråde
+[THREADS] threads		[THREADS] tråde
+Memory		Hukommelse
+Driver		Driver
+Cache drive		Cachedrev
+[DRIVE] [FREE] GB free of [TOTAL] GB		[DRIVE] [FREE] GB ledig af [TOTAL] GB
+Viewer		Viewer
+please wait		vent venligst
+[PERCENT] faster		[PERCENT] hurtigere
+[PERCENT] slower		[PERCENT] langsommere
+than the reference rig		end reference-pc'en
+than the reference rig, last run		end reference-pc'en, sidste kørsel
+Not run yet		Ikke kørt endnu
+1000 Kmarks matches the reference rig		1000 Kmarks svarer til reference-pc'en
+Stop		Stop
+Run benchmark		Kør benchmark
+VSync on: capped by the display		VSync til: begrænses af skærmen
+VSync on: this score will be capped		VSync til: resultatet vil blive begrænset
+[PERCENT] vs reference		[PERCENT] mod reference
+reference [VALUE] [UNIT]		reference [VALUE] [UNIT]
+GRAPHICS STRESS VIEW		GRAFIK-STRESSTEST
+[COUNT] run		[COUNT] kørsel
+[COUNT] runs		[COUNT] kørsler
+Run the benchmark twice to see a trend		Kør benchmark to gange for at se en tendens
+1000 reference		1000 reference
+[SCORE]  best		[SCORE]  bedste
+THIS COMPUTER		DENNE COMPUTER
+what was measured		hvad der blev målt
+Copy result		Kopiér resultat
+Click again to clear		Klik igen for at rydde
+Clear history		Ryd historik
+Copied to the clipboard		Kopieret til udklipsholderen
+Benchmark		Benchmark
+Press Deal to start a hand.		Tryk på Giv for at starte en runde.
+Push - both blackjack.		Uafgjort - begge har blackjack.
+Blackjack! You win [AMOUNT].		Blackjack! Du vinder [AMOUNT].
+Dealer has blackjack. You lose.		Dealeren har blackjack. Du taber.
+Your move: hit, stand, or double.		Din tur: tag kort, stå eller fordobl.
+Bust! You lose.		Over 21! Du taber.
+Bust on double! You lose.		Over 21 efter fordobling! Du taber.
+Cashed out at [AMOUNT]. New stake: 500.		Udbetalt ved [AMOUNT]. Ny indsats: 500.
+Dealer busts with [TOTAL]. You win [AMOUNT].		Dealeren går over med [TOTAL]. Du vinder [AMOUNT].
+Dealer wins, [DEALER] to [YOU].		Dealeren vinder, [DEALER] mod [YOU].
+You win, [YOU] to [DEALER].		Du vinder, [YOU] mod [DEALER].
+Push at [TOTAL].		Uafgjort på [TOTAL].
+[RESULT]  (Deal for another hand.)		[RESULT]  (Giv for en ny runde.)
+Broke! Bankroll reset to 500.		Flad! Beholdningen er nulstillet til 500.
+BANKROLL		SALDO
+BET		INDSATS
+BEST		BEDSTE
+Cash out		Udbetal
+DEALER		DEALER
+YOU		DIG
+Deal	blackjack	Giv
+Hit	blackjack	Kort
+Stand	blackjack	Stå
+Double	blackjack	Fordobl
+BUILD TOOLS		BYGGEVÆRKTØJER
+Window colours		Vinduesfarver
+Focus	build tool	Fokus
+Move	build tool	Flyt
+Edit	build tool	Redigér
+Create	build tool	Opret
+Land	build tool	Land
+Focus tool (Ctrl+1)		Fokusværktøj (Ctrl+1)
+Move tool (Ctrl+2)		Flytteværktøj (Ctrl+2)
+Edit tool (Ctrl+3)		Redigeringsværktøj (Ctrl+3)
+Create tool (Ctrl+4)		Opretværktøj (Ctrl+4)
+Land tool (Ctrl+5)		Landværktøj (Ctrl+5)
+Zoom		Zoom
+Drag to move an object in the world.		Træk for at flytte et objekt i verden.
+Grid		Gitter
+GRID OPTIONS		GITTERVALG
+See more grid options		Se flere muligheder for gitter
+APPLY		ANVEND
+Modify selected land		Ændr valgte land
+Size		Størrelse
+UNDO		FORTRYD
+REDO		GENTAG
+Redo		Gentag
+DUPLICATE		DUBLÉR
+Duplicate the selection		Dublér markeringen
+TAKE		TAG
+Take into your inventory		Tag til din beholdning
+TAKE COPY		TAG KOPI
+Take a copy into your inventory		Tag en kopi til din beholdning
+FOCUS		FOKUS
+Focus on the selection		Fokusér på markeringen
+ZOOM		ZOOM
+Zoom to the selection		Zoom til markeringen
+Previous part or face (Ctrl+,)		Forrige del eller flade (Ctrl+,)
+Next part or face (Ctrl+.)		Næste del eller flade (Ctrl+.)
+LINK		SAMMENKÆD
+Link (Ctrl+L)		Sammenkæd (Ctrl+L)
+UNLINK		ADSKIL
+Unlink (Ctrl+Shift+L)		Adskil (Ctrl+Shift+L)
+SELECT...		VÆLG...
+Selection and snapping options		Indstillinger for markering og fastgørelse
+Err		Fejl
+Overflow		Overløb
+VERY FUNNY!		MEGET SJOVT!
+L$ per US$ (live)		L$ pr. US$ (live)
+L$ per US$ (saved)		L$ pr. US$ (gemt)
+regions wide		regioners bredde
+regions		regioner
+from tape		fra strimlen
+Calculator		Lommeregner
+Tape		Strimmel
+SECOND LIFE CONVERSIONS		SECOND LIFE-OMREGNING
+scroll for more		rul for mere
+TAPE		STRIMMEL
+Clear		Ryd
+Finished calculations and conversions appear here		Færdige udregninger og omregninger vises her
+Lens		Linse
+Guides		Linjer
+Recorder		Optager
+TRACK		SPOR
+Front view		Set forfra
+Side view		Set fra siden
+Rear view		Set bagfra
+Object view		Objektvisning
+Fewer controls		Færre valg
+Lens, presets, guides and the recorder		Linse, presets, hjælpelinjer og optager
+[DISTANCE] m  |  view [ANGLE]		[DISTANCE] m  |  vinkel [ANGLE]
+Wide 24		Vid 24
+Normal 60		Normal 60
+Tele 85		Tele 85
+Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m		Retning [HEADING]   Højde [ELEVATION]   Afstand [DISTANCE] m
+Reset camera		Nulstil kamera
+Precise controls		Præcis styring
+No saved camera presets yet.		Ingen gemte kamerapresets endnu.
+Save this view...		Gem denne vinkel...
+Manage		Administrér
+Show the guide on screen		Vis hjælpelinjen på skærmen
+Thirds	guide	Tredjedele
+Golden	guide	Gyldne snit
+Cross	guide	Kryds
+Safe	guide	Sikker
+Diagonal	guide	Diagonal
+Triangle	guide	Trekant
+Scale		Skala
+Record the camera. It unlocks from the avatar while recording.		Optag kameraet. Det slippes fra avataren under optagelse.
+Stop recording or playback		Stop optagelse eller afspilning
+Play the recorded path. The avatar can still move.		Afspil den optagne bane. Avataren kan stadig bevæge sig.
+Pause playback		Sæt afspilningen på pause
+Clear the recorded path		Ryd den optagne bane
+Recording		Optager
+Playing		Afspiller
+Paused		På pause
+Loop		Gentag
+Smooth		Udjævn
+Camera reset		Kamera nulstillet
+CHANGE IMAGE		SKIFT BILLEDE
+SEVERAL		FLERE
+FOLDER		MAPPE
+ITEM		GENSTAND
+MULTIPLE IMAGES		FLERE BILLEDER
+NO IMAGE YET		INTET BILLEDE ENDNU
+Each item has its own		Hver genstand har sit eget
+Drop a texture here, or pick an action below		Slip en tekstur her, eller vælg en handling nedenfor
+Hover an action to see what it does		Hold musen over en handling for at se, hvad den gør
+Drop a texture on the picture to use it		Slip en tekstur på billedet for at bruge den
+No place set		Intet sted angivet
+You have the most classifieds you can have		Du har det højeste antal annoncer, du kan have
+A classified needs a title.		En annonce skal have en titel.
+The title must start with a letter or a number.		Titlen skal begynde med et bogstav eller et tal.
+The least a listing can cost is L$ [PRICE].		En annonce koster mindst L$ [PRICE].
+You do not have L$ [PRICE] for this listing.		Du har ikke L$ [PRICE] til denne annonce.
+Published		Udgivet
+Saved		Gemt
+Classified deleted		Annonce slettet
+SELECT CLASSIFIED PICTURE		VÆLG ANNONCEBILLEDE
++ New		+ Ny
+Untitled		Uden titel
+Loading your classifieds...		Indlæser dine annoncer...
+No classifieds yet		Ingen annoncer endnu
+Write one to show a place, a shop or a service in search.		Skriv en for at vise et sted, en butik eller en service i søgningen.
+New classified		Ny annonce
+PICTURE AND DETAILS		BILLEDE OG DETALJER
+No picture		Intet billede
+Change picture		Skift billede
+Use parcel picture		Brug parcelbillede
+Title		Titel
+Description		Beskrivelse
+No description.		Ingen beskrivelse.
+WHERE IT POINTS		HVOR DEN PEGER HEN
+Set to my location		Sæt til mit sted
+LISTING		ANNONCE
+Status		Status
+Not published yet		Ikke udgivet endnu
+Expired		Udløbet
+Live		Aktiv
+Live, 1 day left		Aktiv, 1 dag tilbage
+Live, [COUNT] days left		Aktiv, [COUNT] dage tilbage
+Listed on		Opslået
+Expired on		Udløb
+Expires		Udløber
+Price for this listing		Pris for denne annonce
+Renew automatically		Forny automatisk
+CATEGORY		KATEGORI
+The categories are still loading.		Kategorierne indlæses stadig.
+CONTENT RATING		INDHOLDSVURDERING
+Mature regions		Moderate regioner
+Everyone		Alle
+IN SEARCH		I SØGNING
+preview		eksempel
+PERFORMANCE		RESULTATER
+clicks so far		klik indtil nu
+Teleports		Teleporter
+Map clicks		Kortklik
+Profile clicks		Profilklik
+Publish for L$ [PRICE]		Udgiv for L$ [PRICE]
+Save changes		Gem ændringer
+Discard		Kassér
+Copy link		Kopiér link
+Teleport		Teleportér
+Map		Kort
+Creator's profile		Skaberens profil
+Not published yet. It stays here until you publish or discard it.		Ikke udgivet endnu. Den bliver her, indtil du udgiver eller kasserer den.
+This classified has expired. Saving does not list it again.		Denne annonce er udløbet. At gemme slår den ikke op igen.
+PUBLISH THIS CLASSIFIED		UDGIV DENNE ANNONCE
+Listed for		Opslået i
+[COUNT] days		[COUNT] dage
+Charged now		Trækkes nu
+Balance after		Saldo bagefter
+Pay L$ [PRICE] and publish		Betal L$ [PRICE] og udgiv
+Cancel		Annullér
+Discarded		Kasseret
+Copied classified link		Annoncelink kopieret
+Object Weights		Objektvægte
+ADVANCED		AVANCERET
+Grid Options		Gittervalg
+Grid units of [SIZE] m		Gitterenheder på [SIZE] m
+MATERIAL EDITOR		MATERIALEEDITOR
+LIVE  -  changes go straight onto the selected faces		LIVE  -  ændringer går direkte på de valgte flader
+MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it		MATERIALE I BEHOLDNING  -  intet i verden ændres, før du anvender det
+NEW FROM FILE  -  nothing in the world changes until you apply it		NYT FRA FIL  -  intet i verden ændres, før du anvender det
+SAVE TO INVENTORY...		GEM I BEHOLDNING...
+Keep a copy of this material in your inventory		Gem en kopi af dette materiale i din beholdning
+Buy Land		Køb land
+BUY LAND		KØB LAND
+Sell Land		Sælg land
+SELL LAND		SÆLG LAND
+What's Hot		Populært nu
+New		Nyt
+Popular		Populært
+Editor's Picks		Redaktørens valg
+Events		Begivenheder
+Newcomers		Nybegyndere
+Adventure & Fantasy		Eventyr og fantasy
+Anime		Anime
+Anthro / Furry		Anthro / Furry
+Art		Kunst
+Bars & Restaurants		Barer og restauranter
+Beaches		Strande
+Cafes & Hangouts		Caféer og mødesteder
+Castles & Ruins		Slotte og ruiner
+Combat		Kamp
+Discussions		Debatter
+Education		Uddannelse
+Fashion & Style		Mode og stil
+Shopping Events		Shoppingevents
+All Destinations		Alle rejsemål
+DESTINATIONS		REJSEMÅL
+Back to the previous page		Tilbage til forrige side
+Forward		Frem
+HOME		HJEM
+Back to your start page		Tilbage til din startside
+RELOAD		GENINDLÆS
+Fetch this page again		Hent siden igen
+OPEN IN BROWSER		ÅBN I BROWSER
+BROWSER		BROWSER
+Open this page in your web browser		Åbn siden i din webbrowser
+COPY LINK		KOPIÉR LINK
+Copy this page's address		Kopiér sidens adresse
+Destinations  >  [NAME]		Rejsemål  >  [NAME]
+MORE CATEGORIES		FLERE KATEGORIER
+The guide did not load		Guiden blev ikke indlæst
+Check your connection, then reload, or open it in your browser.		Tjek forbindelsen, og genindlæs, eller åbn den i din browser.
+THIS IS YOUR START PAGE		DETTE ER DIN STARTSIDE
+MAKE THIS MY START PAGE		GØR TIL MIN STARTSIDE
+Home will come here		Hjem vil føre hertil
+Click a destination, then Teleport on its page.		Klik på et rejsemål, og derefter Teleportér på dets side.
+No answer from the guide.		Intet svar fra guiden.
+SKIES		HIMLE
+WATER		VAND
+DAYS		DAGE
+sky		himmel
+water		vand
+day		dag
+That preset could not be read.		Det preset kunne ikke læses.
+ENVIRONMENTS		MILJØER
+MY INVENTORY		MIN BEHOLDNING
+WINDLIGHT PRESETS		WINDLIGHT-PRESETS
+A restriction is stopping environment changes. You can browse, but not apply.		En begrænsning forhindrer ændring af miljøet. Du kan se, men ikke anvende.
+No presets were found.		Ingen presets fundet.
+SHOW ALL FOLDERS		VIS ALLE MAPPER
+PREVIEW AS I BROWSE		VIS MENS JEG BLADRER
+[COUNT] shown of [TOTAL]		[COUNT] vist af [TOTAL]
+APPLY TO ME		ANVEND PÅ MIG
+APPLY TO PARCEL		ANVEND PÅ PARCEL
+APPLY TO REGION		ANVEND PÅ REGION
+only you see it		kun du ser det
+inventory items only		kun genstande i beholdning
+for the parcel		for parcellen
+not available here		ikke muligt her
+for the region		for regionen
+MORE		MERE
+NEW		NY
+EDIT		REDIGÉR
+DELETE		SLET
+To keep a preset, import it in a New sky or water editor and save it.		Vil du beholde et preset, så importér det i en Ny himmel- eller vandeditor og gem det.
+USE SHARED ENVIRONMENT		BRUG DELT MILJØ
+You are seeing the shared environment.		Du ser det delte miljø.
+You are seeing your own choice.		Du ser dit eget valg.
+You are seeing [NAME].		Du ser [NAME].
+Sound		Lyd
+Wait		Vent
+GESTURE		BEVÆGELSE
+UNSAVED		IKKE GEMT
+TRIGGER		UDLØSER
+Trigger word		Udløserord
+Replace with		Erstat med
+Shortcut key		Genvejstast
+STEPS		TRIN
+UP		OP
+DOWN		NED
+REMOVE		FJERN
+No steps yet. Pick a step type above.		Ingen trin endnu. Vælg en trintype ovenfor.
+When		Når
+START		START
+Say		Sig
+until key is released		indtil tasten slippes
+until animations are done		indtil animationerne er færdige
+time in seconds		tid i sekunder
+Select a step to edit its options		Vælg et trin for at redigere det
+All steps happen at the same time unless you add a Wait step.		Alle trin sker samtidig, medmindre du tilføjer et Vent-trin.
+Drop an animation or sound from Inventory on this window to add it as a step		Slip en animation eller lyd fra beholdningen på vinduet for at tilføje den som trin
+Active	gesture	Aktiv
+PREVIEW		EKSEMPEL
+Stop playing		Stop afspilning
+Play it once		Afspil én gang
+SAVE		GEM
+Previewing: everything else is locked		Eksempel afspilles: alt andet er låst
+Read only		Skrivebeskyttet
+Unsaved changes		Ikke-gemte ændringer
+GESTURES		BEVÆGELSER
+ALL		ALLE
+WITH A KEY		MED TAST
+Search name, chat trigger or key		Søg på navn, chatudløser eller tast
+Name		Navn
+Key		Tast
+(playing)		(afspilles)
+Activate or deactivate		Aktivér eller deaktivér
+Another active gesture uses this trigger		En anden aktiv bevægelse bruger denne udløser
+Another active gesture uses this key		En anden aktiv bevægelse bruger denne tast
+No gestures match.		Ingen bevægelser matcher.
+No gestures yet.		Ingen bevægelser endnu.
+PLAY		AFSPIL
+stop this gesture		stop denne bevægelse
+in world		i verden
+open the gesture editor		åbn bevægelseseditoren
+COPY TRIGGER		KOPIÉR UDLØSER
+none set		ingen angivet
++ NEW GESTURE		+ NY BEVÆGELSE
+Make new gesture		Lav ny bevægelse
+DEACTIVATE		DEAKTIVÉR
+ACTIVATE		AKTIVÉR
+Activate or deactivate the selected gestures		Aktivér eller deaktivér de valgte bevægelser
+Delete the selected gestures		Slet de valgte bevægelser
+[COUNT] gesture, [ACTIVE] active		[COUNT] bevægelse, [ACTIVE] aktive
+[COUNT] gestures, [ACTIVE] active		[COUNT] bevægelser, [ACTIVE] aktive
+[COUNT] selected		[COUNT] valgt
+STOP ALL ([COUNT])		STOP ALLE ([COUNT])
+[COUNT] shares a trigger or key		[COUNT] deler udløser eller tast
+[COUNT] share a trigger or key		[COUNT] deler udløser eller tast
+Working		Virker
+Partly down		Delvist nede
+Unknown		Ukendt
+GRID STATUS		GRIDSTATUS
+Checking the grid...		Tjekker grid'et...
+Asking status.secondlifegrid.net		Spørger status.secondlifegrid.net
+1 service checked		1 tjeneste tjekket
+[COUNT] services checked		[COUNT] tjenester tjekket
+The status could not be read		Status kunne ikke læses
+Use the button below for the full page.		Brug knappen nedenfor til hele siden.
+SERVICES		TJENESTER
+RECENT NOTICES		SENESTE MEDDELELSER
+REFRESH		OPDATÉR
+[BAD] of [COUNT] affected		[BAD] af [COUNT] berørt
+1 working		1 virker
+[COUNT] working		[COUNT] virker
+No service list.		Ingen liste over tjenester.
+The notices could not be read.		Meddelelserne kunne ikke læses.
+No notices.		Ingen meddelelser.
+OPEN STATUS PAGE		ÅBN STATUSSIDEN
+Status page updated [WHEN]		Statussiden opdateret [WHEN]
+Secure check failed: shown unverified		Sikkerhedstjek fejlede: vist ubekræftet
+People		Personer
+Notices		Meddelelser
+Land & L$		Land og L$
+Experiences		Oplevelser
+Members		Medlemmer
+Roles		Roller
+Abilities		Beføjelser
+Banned		Bandlyste
+A notice needs a subject.		En meddelelse skal have et emne.
+Notice sent		Meddelelse sendt
+The contribution could not be set		Bidraget kunne ikke indstilles
+Changes discarded		Ændringer kasseret
+Needs: [ABILITY]		Kræver: [ABILITY]
+[COUNT] member		[COUNT] medlem
+[COUNT] members		[COUNT] medlemmer
+founded by [NAME]		stiftet af [NAME]
+you are an owner		du er ejer
+you are a member		du er medlem
+you are not a member		du er ikke medlem
+Join		Tilmeld
+Active		Aktiv
+Activate		Aktivér
+Call		Opkald
+Invite		Invitér
+You have unsaved changes.		Du har ændringer, der ikke er gemt.
+[COUNT] role		[COUNT] rolle
+[COUNT] roles		[COUNT] roller
+Changes you make here are saved with Save.		Ændringer her gemmes med Gem.
+[COUNT] notice		[COUNT] meddelelse
+[COUNT] notices		[COUNT] meddelelser
+[COUNT] experience		[COUNT] oplevelse
+[COUNT] experiences		[COUNT] oplevelser
+[COUNT] parcel		[COUNT] parcel
+[COUNT] parcels		[COUNT] parceller
+About		Om
+Drop a texture		Slip en tekstur
+No charter.		Intet charter.
+My settings		Mine valg
+Title: [TITLE]		Titel: [TITLE]
+My title in this group		Min titel i gruppen
+(no title)		(ingen titel)
+Receive group notices		Modtag gruppemeddelelser
+Receive group chat		Modtag gruppechat
+Show it in my profile		Vis den i min profil
+Open	membership	Åben
+By invitation		Efter invitation
+Membership		Medlemskab
+Anyone can join		Alle kan blive medlem
+Change open enrollment and fee		Ændr åben tilmelding og gebyr
+Charge a fee to join		Tag gebyr for medlemskab
+Content rating		Indholdsvurdering
+Show in search		Vis i søgning
+Change charter, picture and listing		Ændr charter, billede og opslag
+[COUNT], [SHOWN] shown		[COUNT], [SHOWN] vist
+No members to show.		Ingen medlemmer at vise.
+Open the People tab to load the members.		Åbn fanen Personer for at indlæse medlemmerne.
+Member		Medlem
+online		online
+All members		Alle medlemmer
+ROLES		ROLLER
+Assign members to roles		Tildel medlemmer til roller
+This group has no roles other than Everyone.		Gruppen har ingen andre roller end Alle.
+Confirm eject		Bekræft udsmidning
+Eject		Smid ud
+Confirm ban		Bekræft bandlysning
+Ban		Bandlys
+Invite people, and give them the role:		Invitér personer, og giv dem rollen:
+Choose people...		Vælg personer...
+Send invitations		Send invitationer
+Send invitations ([COUNT])		Send invitationer ([COUNT])
+Loading the members...		Indlæser medlemmerne...
+No members.		Ingen medlemmer.
+Nobody matches the filter.		Ingen matcher filteret.
+ABILITIES  ([COUNT])		BEFØJELSER  ([COUNT])
+[COUNT] of [TOTAL]		[COUNT] af [TOTAL]
+The owners role can always do everything		Ejerrollen kan altid alt
+Needs: Change what a role can do		Kræver: Ændre, hvad en rolle kan
+You can only grant abilities you have yourself		Du kan kun give beføjelser, du selv har
+Copy role		Kopiér rolle
+Confirm delete		Bekræft sletning
+Delete role		Slet rolle
+Loading the roles...		Indlæser rollerne...
+new	role	ny
+New role		Ny rolle
+[COUNT] ability		[COUNT] beføjelse
+[COUNT] abilities		[COUNT] beføjelser
+Open a group of abilities to see which roles have each one.		Åbn en gruppe af beføjelser for at se, hvilke roller der har dem.
+no role		ingen rolle
+Banned residents		Bandlyste beboere
+[COUNT] banned		[COUNT] bandlyste
+Nobody is banned from this group.		Ingen er bandlyst fra denne gruppe.
+Banned [DATE]		Bandlyst [DATE]
+Remove ban		Ophæv bandlysning
+Ban someone...		Bandlys nogen...
+Past notices		Tidligere meddelelser
+Needs: Receive notices		Kræver: Modtage meddelelser
+You need the ability to receive notices and view the history.		Du skal kunne modtage meddelelser for at se historikken.
+Refresh		Opdatér
+Loading the notices...		Indlæser meddelelserne...
+This group has no notices.		Gruppen har ingen meddelelser.
+(no message)		(ingen besked)
+Loading the notice...		Indlæser meddelelsen...
+(no subject)		(intet emne)
+attachment		bilag
+Open attachment		Åbn bilag
+New notice		Ny meddelelse
+You can send notices		Du kan sende meddelelser
+Needs: Send notices		Kræver: Sende meddelelser
+Write a notice		Skriv en meddelelse
+Subject		Emne
+Message		Besked
+Drop an inventory item here to attach it		Slip en genstand fra beholdningen her for at vedhæfte den
+Send notice		Send meddelelse
+Group experiences		Gruppeoplevelser
+Loading the experiences...		Indlæser oplevelserne...
+This group owns no experiences.		Gruppen ejer ingen oplevelser.
+disabled		deaktiveret
+suspended		suspenderet
+Open		Åbn
+Summary		Oversigt
+Details		Detaljer
+Sales		Salg
+Later		Senere
+Earlier		Tidligere
+Week starting [DATE]		Ugen fra [DATE]
+Next stipend day [DATE]		Næste stipendiedag [DATE]
+Balance		Saldo
+Credits		Kredit
+Debits		Debet
+Total		I alt
+Nothing this week.		Intet i denne uge.
+No sales this week.		Intet salg i denne uge.
+members only		kun medlemmer
+Join the group to see its land and L$.		Bliv medlem for at se gruppens land og L$.
+Land		Land
+[AREA] m2 contributed		[AREA] m2 bidraget
+Contributed by the members		Bidraget af medlemmerne
+In use by the group		Brugt af gruppen
+Available		Til rådighed
+The group is using more land than its members contribute.		Gruppen bruger mere land, end medlemmerne bidrager med.
+Your contribution		Dit bidrag
+up to [AREA] m2		op til [AREA] m2
+Group parcels		Gruppens parceller
+Loading the parcels...		Indlæser parcellerne...
+The group owns no land.		Gruppen ejer intet land.
+Show on map		Vis på kort
+Group L$		Gruppens L$
+Filter members		Filtrér medlemmer
+Ejected		Smidt ud
+Banned	done	Bandlyst
+Invited [COUNT]		Inviteret: [COUNT]
+The attachment is in your inventory		Bilaget er i din beholdning
+The server could not create the group.		Serveren kunne ikke oprette gruppen.
+4 to 35 characters, no space at the start.		4 til 35 tegn, intet mellemrum først.
+The name cannot start with a space.		Navnet må ikke starte med mellemrum.
+A little longer: at least 4 characters.		Lidt længere: mindst 4 tegn.
+Too long: at most 35 characters.		For langt: højst 35 tegn.
+That name is fine.		Navnet er fint.
+name		navn
+rating		vurdering
+Group created		Gruppe oprettet
+New group		Ny gruppe
+GROUP CREATED		GRUPPE OPRETTET
+A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them.		En gruppe med kun ét medlem slettes, så invitér personer inden 48 timer. Gruppeinfo åbnes nu, hvor du kan invitere dem.
+(optional)		(valgfrit)
+Group name		Gruppens navn
+Charter		Charter
+Creating this group costs		At oprette gruppen koster
+Your balance		Din saldo
+A group with one member is deleted: invite people within 48 hours.		En gruppe med ét medlem slettes: invitér personer inden 48 timer.
+Open Group Info		Åbn gruppeinfo
+L$ [AMOUNT] charged.		L$ [AMOUNT] trukket.
+Create group for L$ [AMOUNT]		Opret gruppe for L$ [AMOUNT]
+Creating the group...		Opretter gruppen...
+Still needed: [LIST]		Mangler stadig: [LIST]
+Ready to create.		Klar til at oprette.
+CREATE THIS GROUP		OPRET DENNE GRUPPE
+Moderate content, anyone can join		Moderat indhold, alle kan blive medlem
+Moderate content, by invitation		Moderat indhold, efter invitation
+General content, anyone can join		Generelt indhold, alle kan blive medlem
+General content, by invitation		Generelt indhold, efter invitation
+[SUMMARY], joining costs L$ [AMOUNT]		[SUMMARY], medlemskab koster L$ [AMOUNT]
+Pay L$ [AMOUNT] and create		Betal L$ [AMOUNT] og opret
+Back		Tilbage
+RECEIVED ITEMS		MODTAGNE GENSTANDE
+MARK ALL SEEN		MARKÉR ALLE SET
+[COUNT] NEW		[COUNT] NYE
+All items		Alle genstande
+Recent		Seneste
+Worn		Båret
+Favourites		Favoritter
+Everything in your inventory		Alt i din beholdning
+What arrived or changed lately		Hvad der er kommet eller ændret for nylig
+What you are wearing		Hvad du har på
+Items you marked as favourites		Genstande, du har markeret som favoritter
+Creator		Skaber
+Gestures		Bevægelser
+Notecards		Noter
+Scripts		Scripts
+Clothing		Tøj
+Landmarks		Landemærker
+Calling cards		Visitkort
+Search: [NAME]		Søg: [NAME]
+Colour scheme of the S24 windows		Farveskema for S24-vinduerne
+New window		Nyt vindue
+Open another Inventory window		Åbn endnu et beholdningsvindue
+Normal		Normal
+Roomy		Luftig
+Rows: [NAME]		Rækker: [NAME]
+Row height of the item lists		Rækkehøjde i genstandslisterne
+What the search box looks in. Click to change.		Hvad søgefeltet leder i. Klik for at ændre.
+Calling card		Visitkort
+Gesture		Bevægelse
+Landmark		Landemærke
+Material		Materiale
+Notecard		Note
+Object		Objekt
+Script		Script
+Texture		Tekstur
+Snapshot		Foto
+FILTERS		FILTRE
+ITEM TYPES		GENSTANDSTYPER
+NONE		INGEN
+SHOW		VIS
+Always show empty folders		Vis altid tomme mapper
+Created by me		Skabt af mig
+Created by others		Skabt af andre
+Folders with nothing in them stay in the list		Mapper uden indhold bliver på listen
+TIME		TID
+Since logoff		Siden logoff
+Only what has arrived since you logged off		Kun det, der er kommet, siden du loggede af
+OR		ELLER
+NEWER THAN		NYERE END
+OLDER THAN		ÆLDRE END
+HOURS		TIMER
+Showing all types		Viser alle typer
+Showing no types		Viser ingen typer
+Showing [COUNT] of [TOTAL] types		Viser [COUNT] af [TOTAL] typer
+made by anyone		skabt af hvem som helst
+made by you		skabt af dig
+made by others		skabt af andre
+made by nobody		skabt af ingen
+since logoff		siden logoff
+[COUNT] day		[COUNT] dag
+[COUNT] hour		[COUNT] time
+[COUNT] hours		[COUNT] timer
+older than [TIME]		ældre end [TIME]
+newer than [TIME]		nyere end [TIME]
+empty folders shown		tomme mapper vises
+RESET		NULSTIL
+Show everything again		Vis alt igen
+CLOSE		LUK
+Keep the filter		Behold filteret
+Nothing matches this filter		Intet matcher filteret
+The list is filtered		Listen er filtreret
+Showing everything		Viser alt
+FOLDERS IN THE MULTI-FOLDER VIEW		MAPPER I VISNING MED FLERE MAPPER
+Double-click on a folder		Dobbeltklik på en mappe
+Expand and collapse		Fold ud og sammen
+Opens it where it is		Åbner den, hvor den er
+Opens the folder alone		Åbner mappen alene
+Switch view		Skift visning
+Goes to single-folder		Går til enkeltmappe
+FOLDERS IN THE SINGLE-FOLDER VIEW		MAPPER I VISNING MED ÉN MAPPE
+Stay in this window		Bliv i dette vindue
+The window follows you in		Vinduet følger dig ind
+Each folder gets its own		Hver mappe får sit eget
+SHOW IN INVENTORY AND FIND ORIGINAL		VIS I BEHOLDNING OG FIND ORIGINAL
+Where the item is shown		Hvor genstanden vises
+Main window		Hovedvindue
+Scrolls to it in the tree		Ruller til den i træet
+New single-folder window		Nyt enkeltmappevindue
+Opens its folder alone		Åbner dens mappe alene
+AVATAR ATTACHMENTS		AVATARENS VEDHÆFTNINGER
+Pressing enter or double clicking on one		Ved tryk på Enter eller dobbeltklik
+Add (recommended)		Tilføj (anbefalet)
+Keeps what is on that point		Beholder det på punktet
+Wear		Tag på
+Replaces what is on that point		Erstatter det på punktet
+INVENTORY SETTINGS		BEHOLDNINGSINDSTILLINGER
+FAVORITES		FAVORITTER
+Star on favorite items		Stjerne på favoritgenstande
+Star on folders containing a favorite		Stjerne på mapper med favoritter
+Colored text		Farvet tekst
+My Favorite Outfit		Mit favoritsæt
+Folder with a favorite inside		Mappe med en favorit i
+OK		OK
+Every choice applies as you click		Alle valg gælder, når du klikker
+COPY		KOPIÉR
+CONTENTS		INDHOLD
+ORIGINAL		ORIGINAL
+TEXTURE		TEKSTUR
+CALLING CARD		VISITKORT
+LANDMARK		LANDEMÆRKE
+CLOTHING		TØJ
+OBJECT		OBJEKT
+NOTECARD		NOTE
+SCRIPT		SCRIPT
+BODY PART		KROPSDEL
+MESH		MESH
+SETTINGS		INDSTILLINGER
+MATERIAL		MATERIALE
+READ ONLY		SKRIVEBESKYTTET
+OWNER		EJER
+CREATOR		SKABER
+ACQUIRED		ERHVERVET
+EXPERIENCE		OPLEVELSE
+PERMISSIONS		RETTIGHEDER
+YOU CAN		DU KAN
+MODIFY		REDIGERE
+TRANSFER		OVERFØRE
+NEXT OWNER		NÆSTE EJER
+who gets it from you		den, der får den af dig
+ANYONE		ALLE
+can copy it, no need to ask		kan kopiere den uden at spørge
+GROUP		GRUPPE
+share: modify, move and copy		del: redigere, flytte og kopiere
+SALE		SALG
+FOR SALE		TIL SALG
+PRICE  L$		PRIS  L$
+Price is L$0: this gives it away		Prisen er L$0: genstanden gives væk
+Loading the item		Indlæser genstanden
+You cannot modify this item: what is locked stays locked		Du kan ikke redigere denne genstand: det låste forbliver låst
+Changes save as you make them		Ændringer gemmes, mens du laver dem
+About Land		Om land
+ABOUT LAND		OM LAND
+COPY SLURL		KOPIÉR SLURL
+Copy this parcel's SLurl		Kopiér parcellens SLurl
+Show this parcel on the World Map		Vis parcellen på verdenskortet
+FOR SALE L$[PRICE]		TIL SALG L$[PRICE]
+NOT FOR SALE		IKKE TIL SALG
+(location hidden)		(placering skjult)
+(hidden)		(skjult)
+Close this tab		Luk denne fane
++ ADD		+ TILFØJ
+Add the parcel you are standing on		Tilføj parcellen, du står på
+You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit.		Du er ikke i eller ved siden af denne region, så parcellen kan hverken læses eller ændres herfra. Dette er oplysningerne fra dit sidste besøg.
+TELEPORT THERE		TELEPORTÉR DERTIL
+Teleport to this parcel		Teleportér til parcellen
+SHOW ON MAP		VIS PÅ KORT
+Show on the World Map		Vis på verdenskortet
+This land has changed since your last visit.		Dette land er ændret siden dit sidste besøg.
+No answer from the region yet.		Intet svar fra regionen endnu.
+Fetching this parcel...		Henter parcellen...
+It may have been split, joined or replaced.		Den kan være delt, slået sammen eller erstattet.
+Nothing can be changed until it arrives.		Intet kan ændres, før den er hentet.
+SHOW WHAT IS THERE		VIS HVAD DER ER DER
+Show the parcel now at this place and point the tab at it		Vis parcellen, der nu er her, og ret fanen mod den
+ASK AGAIN		SPØRG IGEN
+Ask the region again		Spørg regionen igen
+MARKETPLACE		MARKETPLACE
+[COUNT] listing, [LISTED] listed		[COUNT] opslag, [LISTED] aktive
+[COUNT] listings, [LISTED] listed		[COUNT] opslag, [LISTED] aktive
+MINES		MINER
+New game		Nyt spil
+Size: [SIZE]		Størrelse: [SIZE]
+Level: [LEVEL]		Niveau: [LEVEL]
+BOOM		BANG
+CLEARED		RYDDET
+Easy		Let
+Hard		Svær
+Click to reveal, right-click or hold to flag. First click is always safe.		Klik for at afsløre, højreklik eller hold for at sætte flag. Første klik er altid sikkert.
+Boom! Game over - New Game to try again.		Bang! Spillet er slut - Nyt spil for at prøve igen.
+You win! Time: [SECONDS]s		Du vinder! Tid: [SECONDS]s
+BEST [SECONDS]s		BEDSTE [SECONDS]s
+BEST --		BEDSTE --
+WALK / RUN / FLY		GÅ / LØB / FLYV
+Turning left		Drejer til venstre
+Forward	movement	Frem
+Turning right		Drejer til højre
+Up	movement	Op
+Stepping left		Træder til venstre
+Back	movement	Tilbage
+Stepping right		Træder til højre
+Down	movement	Ned
+[MOVES] (until pressed again)		[MOVES] (indtil der trykkes igen)
+You are sitting.		Du sidder.
+Flying, not moving.		Flyver, står stille.
+Standing still.		Står stille.
+HOLD		HOLD
+MOMENTARY		HOLD NEDE
+CAM		KAM
+CAMERA CONTROLS		KAMERASTYRING
+CAMERA		KAMERA
+SIZE [SIZE]		STR. [SIZE]
+Momentary: moves only while held		Momentan: bevæger kun, mens der holdes
+TOG		SKIFT
+TOGGLE		SKIFTE
+Toggle: press to start, press again to stop		Skifte: tryk for at starte, tryk igen for at stoppe
+Camera controls		Kamerastyring
+SIZE		STR.
+Next window size		Næste vinduesstørrelse
+STAND UP		REJS DIG
+STOP FLYING		STOP FLYVNING
+STOP	movement	STOP
+WALK	movement	GÅ
+RUN	movement	LØB
+FLY	movement	FLYV
+Walking mode		Gå-tilstand
+Running mode		Løbetilstand
+Flying mode		Flyvetilstand
+Fly forward		Flyv frem
+Run forward		Løb frem
+Walk forward		Gå frem
+Step left		Træd til venstre
+Fly back		Flyv tilbage
+Run back		Løb tilbage
+Walk back		Gå tilbage
+Step right		Træd til højre
+TEXT		TEKST
+WRAP		OMBRYD
+STYLE: [NAME]		STIL: [NAME]
+LOADING NOTECARD...		INDLÆSER NOTE...
+THIS NOTECARD COULD NOT BE LOADED		NOTEN KUNNE IKKE INDLÆSES
+[COUNT] / [MAX] characters		[COUNT] / [MAX] tegn
+[COUNT] line		[COUNT] linje
+[COUNT] lines		[COUNT] linjer
+[COUNT] embedded item		[COUNT] indlejret genstand
+[COUNT] embedded items		[COUNT] indlejrede genstande
+unsaved changes		ikke-gemte ændringer
+saved		gemt
+Nothing to save		Intet at gemme
+EDIT OUTSIDE		REDIGÉR EKSTERNT
+In your text editor		I din teksteditor
+Move it to the trash		Flyt til papirkurven
+Not for this notecard		Ikke for denne note
+The notecard could not be loaded		Noten kunne ikke indlæses
+Fetching the notecard		Henter noten
+You do not have permission to edit this notecard		Du har ikke rettighed til at redigere denne note
+You have unsaved changes		Du har ikke-gemte ændringer
+Notecard loaded		Note indlæst
+Nearby		I nærheden
+Friends		Venner
+Groups		Grupper
+Blocked		Blokeret
+Recent speakers		Talte for nylig
+Recent arrival		Nyankomne
+Age		Alder
+Most recent		Nyeste
+Type		Type
+SORT BY		SORTÉR EFTER
+RANGE		OMRÅDE
+People icons		Personikoner
+Group icons		Gruppeikoner
+Permissions you have granted		Rettigheder, du har givet
+Radar		Radar
+Conversation log		Samtalelog
+[COUNT] within [RANGE] m		[COUNT] inden for [RANGE] m
+Add friend		Tilføj ven
+[COUNT] of [TOTAL] online		[COUNT] af [TOTAL] online
+Create		Opret
+[COUNT] of [LIMIT] groups		[COUNT] af [LIMIT] grupper
+People you talked to or stood near lately		Personer, du har talt med eller stået nær for nylig
+Block resident		Blokér beboer
+Block object		Blokér objekt
+[COUNT] of [LIMIT]		[COUNT] af [LIMIT]
+Filter groups		Filtrér grupper
+Filter blocked		Filtrér blokerede
+Filter people		Filtrér personer
+Rotate		Rotér
+Rings		Ringe
+Parcel lines		Parcelskel
+rings every [RANGE] m		ringe for hver [RANGE] m
+Pay		Betal
+Offer TP		Tilbyd TP
+Request TP		Anmod om TP
+Share		Del
+[RANGE] m away		[RANGE] m væk
+account [AGE] old		konto [AGE] gammel
+here [TIME]		her i [TIME]
+last seen [TIME] ago		sidst set for [TIME] siden
+WHAT YOU SHARE WITH THEM		HVAD DU DELER MED PERSONEN
+See when I am online		Se, når jeg er online
+See me on the map		Se mig på kortet
+Edit my objects		Redigere mine objekter
+Remove friend		Fjern ven
+Invite to group		Invitér til gruppe
+Unblock		Fjern blokering
+Block		Blokér
+copy key		kopiér nøgle
+No group is active, so no group tag shows beside your name.		Ingen gruppe er aktiv, så der vises ingen gruppetitel ved dit navn.
+Activate none		Aktivér ingen
+1 member		1 medlem
+Info		Info
+YOUR SETTINGS FOR THIS GROUP		DINE VALG FOR GRUPPEN
+Leave group		Forlad gruppe
+WHAT IS BLOCKED		HVAD ER BLOKERET
+Text chat		Tekstchat
+Particles		Partikler
+Object sounds		Objektlyde
+No one is near you.		Ingen er i nærheden af dig.
+You have no friends yet.		Du har ingen venner endnu.
+You are not in any groups.		Du er ikke med i nogen grupper.
+No one yet.		Ingen endnu.
+Nobody is blocked.		Ingen er blokeret.
+Nothing matches the filter.		Intet matcher filteret.
+ONLINE		ONLINE
+OFFLINE		OFFLINE
+Can see when you are online		Kan se, når du er online
+Can see you on the map		Kan se dig på kortet
+Can edit your objects		Kan redigere dine objekter
+[PERMISSION]: no		[PERMISSION]: nej
+active		aktiv
+sounds		lyde
+particles		partikler
+text		tekst
+voice		stemme
+Resident		Beboer
+External		Ekstern
+Copied avatar key		Avatarnøgle kopieret
+Visited		Besøgte
+Here		Her
+sorted by name		sorteret efter navn
+sorted by distance		sorteret efter afstand
+sorted by newest		sorteret efter nyeste
+Sorted by name		Sorteret efter navn
+Sorted by distance		Sorteret efter afstand
+Sorted by newest		Sorteret efter nyeste
+Today		I dag
+Yesterday		I går
+Last 7 days		Seneste 7 dage
+Older		Ældre
+here		her
+Favorites		Favoritter
+finding where it is...		finder placeringen...
+New folder		Ny mappe
+Landmark the place you are in		Lav landemærke for stedet, du er på
+Sort		Sortér
+1 landmark		1 landemærke
+[COUNT] landmarks		[COUNT] landemærker
+1 visited		1 besøgt
+[COUNT] visited		[COUNT] besøgte
+The place you are in		Stedet, du er på
+Edit		Redigér
+Landmark this		Lav landemærke
+Remove		Fjern
+No landmarks yet. Use + to landmark the place you are in.		Ingen landemærker endnu. Brug + for at lave et for stedet, du er på.
+No landmarks match.		Ingen landemærker matcher.
+Nothing visited yet.		Intet besøgt endnu.
+Nothing visited matches.		Intet besøgt matcher.
+Confirm clear history		Bekræft rydning
+Folder		Mappe
+Position		Position
+Confirm remove		Bekræft fjernelse
+A place can be landmarked only where you are standing now		Du kan kun lave landemærke for det sted, hvor du står nu
+Waiting for the parcel...		Venter på parcellen...
+Group owned		Gruppeejet
+Owner		Ejer
+Area		Areal
+Prims		Prims
+[USED] of [MAX]		[USED] af [MAX]
+For sale		Til salg
+No		Nej
+Fly		Flyv
+Build		Byg
+Push		Skub
+Damage		Skade
+See avatars		Se avatarer
+Safe		Sikker
+Landmark here		Landemærke her
+Parcel info		Parcelinfo
+Landmarked		Gemt som landemærke
+Search places		Søg steder
+Teleporting to [NAME]		Teleporterer til [NAME]
+Where this landmark is has not loaded yet		Landemærkets placering er ikke indlæst endnu
+Link copied		Link kopieret
+Landmark moved to the trash		Landemærket flyttet til papirkurven
+Removed from the history		Fjernet fra historikken
+History cleared		Historik ryddet
+This place is already a landmark		Stedet er allerede et landemærke
+Landmark created		Landemærke oprettet
+Removed from the favourites bar		Fjernet fra favoritbjælken
+Added to the favourites bar		Føjet til favoritbjælken
+Folder created		Mappe oprettet
+(none)		(ingen)
+Public		Offentlig
+[AVAILABLE] available, [ALLOCATED] allocated		[AVAILABLE] ledige, [ALLOCATED] tildelt
+All residents		Alle beboere
+Can be changed		Kan ændres
+Cannot be changed		Kan ikke ændres
+Cannot be resold		Kan ikke videresælges
+Can be resold		Kan videresælges
+Not for sale		Ikke til salg
+Anyone		Alle
+(unnamed)		(uden navn)
+[BILLABLE] of [ACTUAL] m2		[BILLABLE] af [ACTUAL] m2
+This place's details are not available from the server right now.		Serveren kan ikke levere stedets oplysninger lige nu.
+Loading the details...		Indlæser oplysningerne...
+YOU ARE HERE		DU ER HER
+Edit landmark		Redigér landemærke
+Create pick		Opret favorit
+My landmark		Mit landemærke
+Notes		Noter
+No notes.		Ingen noter.
+unknown		ukendt
+Made [DATE] by [NAME]		Lavet [DATE] af [NAME]
+Revert		Tilbagefør
+Parcel		Parcel
+[COUNT] of 8 allowed		[COUNT] af 8 tilladt
+[AREA], traffic [TRAFFIC]		[AREA], trafik [TRAFFIC]
+Traffic		Trafik
+Terraform		Terraform
+Subdivide		Opdel
+Resale		Videresalg
+Sale to		Sælges til
+Region and estate		Region og estate
+Region		Region
+Rating		Vurdering
+Estate		Estate
+Estate rating		Estatets vurdering
+Estate owner		Estate-ejer
+No covenant for this estate.		Ingen regler for dette estate.
+Loading the covenant...		Indlæser reglerne...
+Covenant		Regler
+PLACE		STED
+VISITED PLACE		BESØGT STED
+Landmark saved		Landemærke gemt
+Bio		Bio
+Feed		Feed
+Picks		Favoritter
+Classifieds		Annoncer
+Real Life		Virkelige liv
+Data		Data
+Charter Member		Æresmedlem
+Beta Tester		Betatester
+Internal		Intern
+Complimentary		Gratis konto
+Beta Lifetime		Beta livstid
+Lifetime		Livstid
+Beta		Beta
+Trial		Prøve
+Saved your about text		Din Om-tekst er gemt
+Saved your real life text		Teksten om dit virkelige liv er gemt
+Saved your notes		Dine noter er gemt
+This pick is still loading		Denne favorit indlæses stadig
+Pick created		Favorit oprettet
+Pick saved		Favorit gemt
+Pick deleted		Favorit slettet
+Cannot save: the profile service is not available yet		Kan ikke gemme: profiltjenesten er ikke tilgængelig endnu
+SELECT PHOTO		VÆLG FOTO
+SELECT REAL LIFE PHOTO		VÆLG FOTO FRA VIRKELIGE LIV
+SELECT PICK PICTURE		VÆLG FAVORITBILLEDE
+Picture changed		Billede skiftet
+Change		Skift
+Compact size		Kompakt størrelse
+Normal size		Normal størrelse
+Full size		Fuld størrelse
+Change the colour scheme		Skift farveskema
+Online now		Online nu
+Born [DATE]		Født [DATE]
+With [NAME]		Med [NAME]
+Edit profile		Redigér profil
+More		Mere
+Copy		Kopiér
+Copy SLurl		Kopiér SLurl
+Copy texture ID		Kopiér tekstur-ID
+Edit pick		Redigér favorit
+Edit classified		Redigér annonce
+Close		Luk
+Loading the profile...		Indlæser profilen...
+No about text.		Ingen Om-tekst.
+About me		Om mig
+[COUNT] character		[COUNT] tegn
+[COUNT] characters		[COUNT] tegn
+Account		Konto
+YEARS		ÅR
+Born		Født
+SL birthday		SL-fødselsdag
+Partner		Partner
+Not shown		Vises ikke
+[YEARS] years, [MONTHS] months		[YEARS] år, [MONTHS] måneder
+today		i dag
+in [COUNT] day		om [COUNT] dag
+in [COUNT] days		om [COUNT] dage
+Show my profile in search results		Vis min profil i søgeresultater
+Hide my age		Skjul min alder
+What you share		Hvad du deler
+friend rights		vennerettigheder
+They can see when I am online		De kan se, når jeg er online
+They can see me on the map		De kan se mig på kortet
+They can edit my objects		De kan redigere mine objekter
+Groups in common		Fælles grupper
+None.		Ingen.
+[COUNT], [HIDDEN] hidden from your profile		[COUNT], [HIDDEN] skjult i din profil
+Not in any groups, or they are hidden.		Ikke med i nogen grupper, eller de er skjult.
+Web feed		Webfeed
+Open externally		Åbn eksternt
+New pick		Ny favorit
+No place		Intet sted
+Delete pick		Slet favorit
+No picks.		Ingen favoritter.
+No classifieds.		Ingen annoncer.
+No real life text.		Ingen tekst om virkelige liv.
+Real life		Virkelige liv
+Edit text		Redigér tekst
+You have not written any notes about this person.		Du har ikke skrevet noter om denne person.
+My notes		Mine noter
+only you can see these		kun du kan se dem
+Allow Publish		Tillad udgivelse
+Mature Publish		Udgiv moderat
+Payment Identified		Betalingsoplysninger givet
+Payment Transacted		Har betalt
+Age Verified		Alder bekræftet
+Basic information		Grundoplysninger
+Avatar ID		Avatar-ID
+Display name		Visningsnavn
+User name		Brugernavn
+Legacy name		Gammelt navn
+Born on		Født den
+Account age		Kontoens alder
+Age hidden		Alder skjult
+Yes		Ja
+Account type		Kontotype
+Caption		Billedtekst
+Flags		Flag
+Raw flags		Rå flag
+Decoded		Afkodet
+Profile content		Profilindhold
+Second Life image		Second Life-billede
+About text		Om-tekst
+(empty)		(tom)
+Real life image		Billede fra virkelige liv
+Real life text		Tekst om virkelige liv
+Partner ID		Partner-ID
+Partner name		Partnerens navn
+Web and notes		Web og noter
+Profile URL		Profil-URL
+Your notes		Dine noter
+Groups ([COUNT])		Grupper ([COUNT])
+[NAME] (hidden)		[NAME] (skjult)
+Powers		Beføjelser
+Picks ([COUNT])		Favoritter ([COUNT])
+Pick		Favorit
+Snapshot ID		Foto-ID
+Classifieds ([COUNT])		Annoncer ([COUNT])
+Classified		Annonce
+Price		Pris
+Everything the server sends		Alt, hvad serveren sender
+Copy all as text		Kopiér alt som tekst
+Copy as JSON		Kopiér som JSON
+Copy as Markdown		Kopiér som Markdown
+Click any row to copy its value.		Klik på en række for at kopiere værdien.
+Copy section		Kopiér afsnit
+less		mindre
+more		mere
+[NAME] - profile picture		[NAME] - profilbillede
+[NAME] - real life picture		[NAME] - billede fra virkelige liv
+Copied display name		Visningsnavn kopieret
+Copied user name		Brugernavn kopieret
+Copied about text		Om-tekst kopieret
+Open in the classic profile		Åbn i den klassiske profil
+Offer teleport		Tilbyd teleport
+Request teleport		Anmod om teleport
+Invite to a group		Invitér til en gruppe
+Show on the map		Vis på kortet
+Report		Anmeld
+Avatar key		Avatarnøgle
+Profile link		Profillink
+Name and key		Navn og nøgle
+Real life picture removed		Billede fra virkelige liv fjernet
+Copied [WHAT]		Kopieret: [WHAT]
+Copied all fields as text		Alle felter kopieret som tekst
+Copied all fields as JSON		Alle felter kopieret som JSON
+Copied all fields as Markdown		Alle felter kopieret som Markdown
+Copied SLurl		SLurl kopieret
+Copied texture ID		Tekstur-ID kopieret
+Copied profile link		Profillink kopieret
+Copied name and key		Navn og nøgle kopieret
+GO TO		GÅ TIL
+INSERT		INDSÆT
+HELP		HJÆLP
+LOAD FILE		HENT FIL
+SAVE FILE		GEM FIL
+REVERT		TILBAGEFØR
+SMALL		LILLE
+DEFAULT		STANDARD
+MEDIUM		MELLEM
+LARGE		STOR
+HUGE		ENORM
+LSL · LEGACY		LSL · GAMMEL
+IN USE		I BRUG
+RUNNING		KØRER
+STOPPED		STOPPET
+inside the object: [NAME]		inde i objektet: [NAME]
+in your inventory: [PATH]		i din beholdning: [PATH]
+CODE		KODE
+LINES		LINJER
+THEME: [NAME]		TEMA: [NAME]
+Ln [LINE], Col [COLUMN]		Ln [LINE], Kol [COLUMN]
+read only		skrivebeskyttet
+COMPILER		KOMPILATOR
+Compile and save		Kompilér og gem
+VS Code or your editor		VS Code eller din editor
+Not for this script		Ikke for dette script
+Restart the script		Genstart scriptet
+choose an experience		vælg en oplevelse
+Compile failed: [COUNT] error		Kompilering fejlede: [COUNT] fejl
+Compile failed: [COUNT] errors		Kompilering fejlede: [COUNT] fejl
+You do not have permission to edit this script		Du har ikke rettighed til at redigere dette script
+CAPTURE		OPTAG
+LOOK		UDTRYK
+OUTPUT		OUTPUT
+SEQUENCE		SEKVENS
+THIRDS		TREDJEDELE
+GOLDEN		GYLDNE SNIT
+DIAGONALS		DIAGONALER
+CENTRE		MIDTE
+SAFE 16:9		SIKKER 16:9
+9:16 REEL		9:16 REEL
+1:1 SQUARE		1:1 KVADRAT
+2.39:1 CINE		2.39:1 BIOGRAF
+WINDOW		VINDUE
+as it is now		som det er nu
+HUDs		HUD'er
+L$ balance		L$-saldo
+No post-processing		Ingen efterbehandling
+Freeze frame		Frys billedet
+Auto-refresh		Opdatér automatisk
+DISK		DISK
+INVENTORY		BEHOLDNING
+E-MAIL		E-MAIL
+SNAPSHOT STUDIO		FOTOSTUDIE
+UPSCALED		OPSKALERET
+TRUE DETAIL		ÆGTE DETALJE
+WORKING...		ARBEJDER...
+save to disk		gem på disk
+save to inventory		gem i beholdning
+post to your profile feed		læg på din profilfeed
+send as e-mail		send som e-mail
+Refresh the picture first		Opdatér billedet først
+SAVE AS		GEM SOM
+choose a file		vælg en fil
+Ready  -  [WIDTH] x [HEIGHT]		Klar  -  [WIDTH] x [HEIGHT]
+Rendering the picture...		Gengiver billedet...
+Take the picture again		Tag billedet igen
+Red marks show where the picture is blown out to pure white		Røde mærker viser, hvor billedet er udbrændt til rent hvidt
+Hold the mouse over the picture to see its real pixels six times larger		Hold musen over billedet for at se de rigtige pixels seks gange større
+Show the [GUIDE] guide over the picture		Vis hjælpelinjen [GUIDE] over billedet
+Take a 360 degree snapshot		Tag et 360 graders foto
+Set the picture to the window as it is now		Sæt billedet til vinduet, som det er nu
+Set the picture to [SIZE]		Sæt billedet til [SIZE]
+GUIDES		LINJER
+LOUPE		LUP
+CLIP	clipping marks	KLIP
+HISTOGRAM		HISTOGRAM
+clipped [PERCENT]		klippet [PERCENT]
+Aspect		Format
+Megapixels		Megapixels
+File	snapshot size	Fil
+DETAIL		DETALJER
+Window		Vindue
+Rendered		Gengivet
+window size, scaled		vinduesstørrelse, skaleret
+real pixels		ægte pixels
+Look		Udtryk
+raw (no post)		rå (uden efterbeh.)
+with post		med efterbeh.
+Limit		Grænse
+window size (UI/HUD)		vinduesstr. (UI/HUD)
+none	limit	ingen
+Width		Bredde
+Height		Højde
+Keep proportions		Bevar proportioner
+Layer		Lag
+COLOUR		FARVE
+DEPTH		DYBDE
+FILTER		FILTER
+No Filter		Intet filter
+EXPOSURE		EKSPONERING
+Exposure		Eksponering
+FORMAT		FORMAT
+Format is fixed for this destination.		Formatet er låst for denne destination.
+Quality applies to JPEG.		Kvalitet gælder JPEG.
+BURST		SERIE
+Shots		Billeder
+Every (s)		Hver (s)
+Exposure bracket		Eksponeringsrække
+EV step		EV-trin
+START BURST		START SERIE
+CAMERA SWEEP		KAMERASVING
+SET A		SÆT A
+SET B		SÆT B
+Frames		Billeder
+LINEAR	easing	LINEÆR
+IN	easing	IND
+OUT	easing	UD
+IN/OUT	easing	IND/UD
+RENDER SWEEP		GENGIV FORLØB
+DESTINATION		DESTINATION
+Saves to		Gemmes i
+your Pictures folder, you choose with Save As		din billedmappe, du vælger med Gem som
+Include location		Medtag placering
+To	e-mail	Til
+Your name		Dit navn
+Subject	e-mail	Emne
+New deal. Click a card to select it, or click Stock to draw.		Nyt spil. Klik på et kort for at vælge det, eller klik på bunken for at trække.
+You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)		Du vinder! Alle 52 kort er hjemme. Point: [SCORE]  (Nyt spil for at spille igen.)
+No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)		Ingen træk tilbage. [COUNT]/52 kort hjemme ([PERCENT]). Point: [SCORE]  (Nyt spil for at spille igen.)
+Card selected - click a column or foundation to move it (or click it again to deselect).		Kort valgt - klik på en kolonne eller grundbunke for at flytte det (eller klik igen for at fravælge).
+Click a card to select it, or Stock to draw 3 (recycles when empty).		Klik på et kort for at vælge det, eller på bunken for at trække 3 (genbruges, når den er tom).
+SCORE		POINT
+MOVES		TRÆK
+PLAYED		SPILLET
+WON		VUNDET
+CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3		KLIK PÅ ET KORT, SÅ EN KOLONNE  |  DOBBELTKLIK SENDER DET OP  |  BUNKEN GIVER 3
+UNAVAILABLE		IKKE MULIG
+AUDIO ENGINE OFF		LYDMOTOR FRA
+Only you hear it		Kun du hører den
+Everyone nearby hears it		Alle i nærheden hører den
+known after the first play		kendes efter første afspilning
+LENGTH		LÆNGDE
+ASSET		ASSET
+COPIED		KOPIERET
+RIGHTS		RETTIGHEDER
+COPY	permission	KOPI
+MOD	permission	RED.
+TRANS	permission	OVERF.
+Audio engine is off. Turn sound on in Preferences.		Lydmotoren er slået fra. Slå lyd til i Indstillinger.
+Triggered for everyone nearby		Afspillet for alle i nærheden
+Playing on your machine only		Afspilles kun på din computer
+Audio engine ready, sound cached		Lydmotor klar, lyden er cachet
+Audio engine ready, loads on first play		Lydmotor klar, indlæses ved første afspilning
+FPS		FPS
+Frame time		Frametid
+Worst frame		Værste frame
+CPU time		CPU-tid
+GPU time		GPU-tid
+UDP data in		UDP-data ind
+Packet loss		Pakketab
+Ping (sim)		Ping (sim)
+Triangles		Trekanter
+Cached objects		Cachede objekter
+New objects		Nye objekter
+Object cache hits		Objektcache-træf
+Occlusion queries		Occlusion queries
+Occluded objects		Skjulte objekter
+Cache hits		Cachetræf
+Cache read latency		Ventetid ved cachelæsning
+Bound memory		Bundet hukommelse
+Decode backlog		Afkodningskø
+Fetch requests		Hentningskø
+Packets in		Pakker ind
+Packets out		Pakker ud
+Asset		Assets
+Layers		Lag
+Actual in		Faktisk ind
+Actual out		Faktisk ud
+Time dilation		Tidsforlængelse
+Sim FPS		Sim-FPS
+Physics FPS		Fysik-FPS
+Main agents		Hovedagenter
+Active objects		Aktive objekter
+Active scripts		Aktive scripts
+Scripts run		Scripts kørt
+Script events		Scripthændelser
+Sim frame time		Sim-frametid
+Physics time		Fysiktid
+Script time		Scripttid
+Pending downloads		Ventende downloads
+Process memory		Proceshukommelse
+VRAM		VRAM
+KVRAM cache		KVRAM-cache
+VRAM headroom		Ledig VRAM-margen
+FREE		FRI
+RECEIVING THE FULL IMAGE		MODTAGER DET FULDE BILLEDE
+RECEIVING		MODTAGER
+ASSET MISSING		ASSET MANGLER
+ALPHA GRID		ALFAGITTER
+FIT		TILPAS
+GRAY		GRÅ
+GRAY + ALPHA		GRÅ + ALFA
+full detail		fulde detaljer
+detail [LEVEL] of [COUNT]		detalje [LEVEL] af [COUNT]
+VIEW AS		VIS SOM
+Write the full image to a file		Skriv det fulde billede til en fil
+Saving, receiving the image		Gemmer, modtager billedet
+Asset not available		Asset ikke tilgængeligt
+Available when loaded		Muligt, når indlæst
+Needs full permissions		Kræver fulde rettigheder
+COPY TO INVENTORY		KOPIÉR TIL BEHOLDNING
+Take a copy of this texture		Tag en kopi af denne tekstur
+Keep it and close		Behold og luk
+DISCARD		KASSÉR
+The asset is missing or has not arrived		Assettet mangler eller er ikke ankommet
+Receiving the full image to save it		Modtager det fulde billede for at gemme det
+Receiving the image		Modtager billedet
+File saved		Fil gemt
+From an object, take a copy to keep it		Fra et objekt: tag en kopi for at beholde den
+Save is locked: you do not have full permissions		Gem er låst: du har ikke fulde rettigheder
+Showing a reduced detail level, the rest is still arriving		Viser lavere detaljeniveau, resten er stadig på vej
+Full image loaded		Det fulde billede er indlæst
+Shadows: sun and moon only		Skygger: kun sol og måne
+Lamps stop casting shadows.		Lamper kaster ikke længere skygger.
+Shadows off		Skygger fra
+Nothing casts a shadow.		Intet kaster skygge.
+Draw distance [FROM] m to [TO] m		Tegneafstand [FROM] m til [TO] m
+Far scenery disappears sooner.		Fjerne omgivelser forsvinder tidligere.
+Screen-space reflections off		Screen space-refleksioner fra
+Water and shiny floors reflect less.		Vand og blanke gulve spejler mindre.
+Depth of field off		Dybdeskarphed fra
+The background is no longer blurred.		Baggrunden sløres ikke længere.
+Ambient occlusion off		Ambient occlusion fra
+Corners and creases look flatter.		Hjørner og folder ser fladere ud.
+Fully draw 12 nearest avatars		Tegn de 12 nærmeste avatarer fuldt
+Others become flat stand-ins.		Andre bliver til flade stedfortrædere.
+Fully draw 6 nearest avatars		Tegn de 6 nærmeste avatarer fuldt
+Object detail one step down		Objektdetaljer et trin ned
+Distant shapes look rougher.		Fjerne former ser grovere ud.
+A resident		En beboer
+TUNE-UP		TUNE-UP
+NEARBY AVATARS		AVATARER NÆR DIG
+MY ATTACHMENTS		MINE VEDHÆFTNINGER
+MY HUDS		MINE HUD'ER
+Stand where it feels slow, then check.		Stil dig, hvor det føles langsomt, og tjek så.
+Updates once a second while this tab is open.		Opdateres en gang i sekundet, mens fanen er åben.
+Trying a change: keep the view still.		Prøver en ændring: hold udsynet stille.
+Checking...		Tjekker...
+Nothing changes unless you ask.		Intet ændres, medmindre du beder om det.
+ALL GRAPHICS SETTINGS		ALLE GRAFIKINDSTILLINGER
+Watching your frames		Holder øje med dine frames
+Is it running slowly here?		Kører det langsomt her?
+Keep the view still for the best answer.		Hold udsynet stille for det bedste svar.
+The check watches for a few seconds. It changes nothing.		Tjekket ser med i få sekunder. Det ændrer intet.
+CANCEL		ANNULLÉR
+CHECK MY FRAME RATE		TJEK MIN BILLEDHASTIGHED
+Your graphics card is the limit here		Dit grafikkort er grænsen her
+It is busy for nearly all of every frame.		Det har travlt i næsten hele hver frame.
+Your processor is the limit here		Din processor er grænsen her
+The graphics card waits for it. Usually many avatars or objects are in view.		Grafikkortet venter på den. Som regel er mange avatarer eller objekter i syne.
+You are at your frame rate cap: [FPS] fps		Du har nået dit loft for billedhastighed: [FPS] fps
+VSync is holding the rate. Lowering graphics would not make it faster.		VSync holder hastigheden. Lavere grafik ville ikke gøre det hurtigere.
+You are already faster than your screen		Du er allerede hurtigere end din skærm
+There is nothing to gain by lowering graphics here.		Der er intet at vinde ved at sænke grafikken her.
+The check could not read your frames		Tjekket kunne ikke aflæse dine frames
+Try it again.		Prøv igen.
+Whole frame		Hele framen
+Graphics card		Grafikkort
+THINGS YOU COULD TRY		DET KAN DU PRØVE
+KEPT - UNDO		BEHOLDT - FORTRYD
+TRY IT		PRØV DET
+Trying...		Prøver...
+[BEFORE] to [AFTER] fps measured with this change		[BEFORE] til [AFTER] fps målt med denne ændring
+No clear gain here ([BEFORE] fps before, [AFTER] after).		Ingen klar gevinst her ([BEFORE] fps før, [AFTER] efter).
+KEEP ANYWAY		BEHOLD ALLIGEVEL
+KEEP		BEHOLD
+CHECK AGAIN		TJEK IGEN
+Time to draw each person, most expensive first.		Tid til at tegne hver person, dyreste først.
+What each thing you wear costs to draw.		Hvad hver ting, du har på, koster at tegne.
+What each HUD costs to draw.		Hvad hver HUD koster at tegne.
+EXCEPTIONS		UNDTAGELSER
+TIME LIMIT IS ON: TURN OFF		TIDSGRÆNSE ER TIL: SLÅ FRA
+You are wearing no HUDs.		Du har ingen HUD'er på.
+Nothing to show yet.		Intet at vise endnu.
+DON'T DRAW		TEGN IKKE
+ALWAYS DRAW		TEGN ALTID
+DETACH		TAG AF
+WELCOME PACK		VELKOMSTPAKKE
+LOADING		INDLÆSER
+Pick a starting avatar		Vælg en startavatar
+Click one below to wear it. You can change it again at any time.		Klik på en nedenfor for at tage den på. Du kan altid skifte igen.
+The welcome pack did not load		Velkomstpakken blev ikke indlæst
+Check your connection, then reload. Your own outfits are still in Inventory.		Tjek forbindelsen, og genindlæs. Dine egne sæt er stadig i beholdningen.
+MY OUTFITS		MINE SÆT
+what you already own		det, du allerede ejer
+EDIT APPEARANCE		REDIGÉR UDSEENDE
+shape, skin and clothes		figur, hud og tøj
+fetch the page again		hent siden igen
+Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.		At vælge en avatar ændrer, hvad du har på. Intet fjernes fra beholdningen.
+Connecting to the avatar picker...		Forbinder til avatarvælgeren...
+No answer from the avatar picker.		Intet svar fra avatarvælgeren.
+Fetching the avatars		Henter avatarerne
+SL Time		SL-tid
+West Coast		Vestkysten
+East Coast		Østkysten
+London		London
+Paris		Paris
+Amsterdam		Amsterdam
+Moscow		Moskva
+Tokyo		Tokyo
+Beijing		Beijing
+Sydney		Sydney
+Sao Paulo		São Paulo
+Sun		Søn
+Mon		Man
+Tue		Tir
+Wed		Ons
+Thu		Tor
+Fri		Fre
+Sat		Lør
+Jan		Jan
+Feb		Feb
+Mar		Mar
+Apr		Apr
+May		Maj
+Jun		Jun
+Jul		Jul
+Aug		Aug
+Sep		Sep
+Oct		Okt
+Nov		Nov
+Dec		Dec
+same		samme
+NOW		NU
+PLAN [OFFSET]		PLAN [OFFSET]
+zone unavailable		zone ikke tilgængelig
+[WEEKDAY] [DAY] [MONTH]		[WEEKDAY] [DAY]. [MONTH]
+SL TIME		SL-TID
+Your time [TIME]		Din tid [TIME]
+same from SL Time		samme som SL-tid
+[OFFSET] from SL Time		[OFFSET] fra SL-tid
+DAY		DAG
+NIGHT		NAT
+Sec		Sek
+Now		Nu
+World Clock		Verdensur
+INFOHUBS		INFOHUBS
+LAND FOR SALE		LAND TIL SALG
+EVENTS		BEGIVENHEDER
+GRID COORDS		GRIDKOORD.
+Shaded relief		Skygget relief
+Contour lines		Højdekurver
+Water depth		Vanddybde
+Buildings		Bygninger
+Sun shadows		Solskygger
+Maturity borders		Vurderingsgrænser
+Activity glow		Aktivitetsglød
+Compass ring		Kompasring
+Scan lines + vignette		Scanlinjer + vignet
+REGIONS		REGIONER
+FRIENDS		VENNER
+LANDMARKS		LANDEMÆRKER
+LIVE DATA NEAR YOU		LIVEDATA NÆR DIG
+FLAT TILES: WHOLE GRID		FLADE FELTER: HELE GRID'ET
+GO HOME		TAG HJEM
+MY LOCATION		MIN PLACERING
+EFFECTS		EFFEKTER
+Drag to move, wheel to zoom, double-click to teleport		Træk for at flytte, rul for at zoome, dobbeltklik for at teleportere
+Type a region name and press Find		Skriv et regionsnavn, og tryk på Find
+CLEAR TRACKING AND RESET MAP		RYD SPORING OG NULSTIL KORT
+Pick an online friend to find them.		Vælg en online ven for at finde vedkommende.
+Pick a landmark to show it.		Vælg et landemærke for at vise det.
+SELECTION		MARKERING
+Nothing chosen		Intet valgt
+to [REGION]		til [REGION]
+choose a place		vælg et sted
+to the clipboard		til udklipsholderen
+SHOW SELECTION		VIS DET VALGTE
+centre the map on it		centrér kortet på det
+MAP EFFECTS		KORTEFFEKTER
+REGION		REGION
+RATING		VURDERING
+Content Permissions		Rettigheder for indhold
+CONTENT PERMISSIONS		RETTIGHEDER FOR INDHOLD
+EYEDROPPER		PIPETTE
+Take any colour seen in the main view		Tag en farve, der ses i hovedvisningen
+FACE TINT		FLADEFARVE
+Take the colour tint set on an object's face		Tag farvetonen, der er sat på et objekts flade
+PASTE		SÆT IND
+Read a colour from the clipboard: hex, RGB or an LSL vector		Læs en farve fra udklipsholderen: hex, RGB eller en LSL-vektor
+HOVER HEIGHT		SVÆVEHØJDE
+Hits		Træf
+Inflow		Tilgang
+controller		controller
+count slices		antalsudsnit
+deck [COUNT]		bunke [COUNT]
+rejected [COUNT] (incomplete / corrupt)		afvist [COUNT] (ufuldstændig / beskadiget)
+disk writes pending [COUNT]		diskskrivninger i kø [COUNT]
+EVICTION PRESSURE		UDSMIDNINGSPRES
+Hit rate		Træfrate
+PRESSURE		PRES
+TEXTURES		TEKSTURER
+INFLOW		TILGANG
+EVICTED		UDSMIDT
+DROPPED		DROPPET
+LAST 2 MINUTES		SENESTE 2 MINUTTER
+[SECONDS]s ago		[SECONDS]s siden
+collecting		indsamler
+The RAM cache is switched off		RAM-cachen er slået fra
+Turn it on with the [SETTING] setting		Slå den til med indstillingen [SETTING]
+RAM Cache Statistics		Statistik for RAM-cache
+BASIC		BASIS
+RENDER		GENGIVELSE
+NETWORK		NETVÆRK
+SIMULATOR		SIMULATOR
+MEMORY		HUKOMMELSE
+frame and link		frame og forbindelse
+scene load		sceneindlæsning
+cache and queues		cache og køer
+traffic		trafik
+region health		regionens tilstand
+process and video		proces og video
+Statistics		Statistik
+Full		Fuld
+Resume		Fortsæt
+Pause		Pause
+HITCHING		HAKKER
+ROUGH		UJÆVN
+SMOOTH		FLYDENDE
+[TIME] ms of a 16.7 ms frame		[TIME] ms af en 16.7 ms frame
+no frame data		ingen framedata
+typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]		typisk [TYPICAL] ms    værste p95 [HIGH]    værste p99 [TOP]
+typ [TYPICAL]  p95 [HIGH]  p99 [TOP]		typ [TYPICAL]  p95 [HIGH]  p99 [TOP]
+worst frame per sample, last [SECONDS] s		værste frame pr. måling, seneste [SECONDS] s
+[PERCENT] vs avg		[PERCENT] mod gns.
+min [VALUE]		min [VALUE]
+avg [VALUE]		gns [VALUE]
+peak [VALUE]		top [VALUE]
+now		nu
+[SECONDS] s ago		[SECONDS] s siden
+Media Settings		Medieindstillinger
+MEDIA SETTINGS		MEDIEINDSTILLINGER
+Object Contents		Objektets indhold
+OBJECT CONTENTS		OBJEKTETS INDHOLD
+Default Permissions		Standardrettigheder
+DEFAULT CREATION PERMISSIONS		STANDARDRETTIGHEDER FOR NYT INDHOLD
+A: [FIRST]    B: [SECOND]		A: [FIRST]    B: [SECOND]
+set	camera point	sat
+not set		ikke sat
+Allowed Address		Tilladt adresse
+ALLOWED ADDRESS		TILLADT ADRESSE
+Title	member title	Titel
+Visited	date line	Besøgt
+ACTIVE	gestures	AKTIVE
+Texture memory		Teksturhukommelse
+PLACES		STEDER
+MY AVATAR		MIN AVATAR
+VIEW AND BUILD		VISNING OG BYG
+HELP AND SETTINGS		HJÆLP OG INDSTILLINGER
+Toolbar Buttons		Værktøjsknapper
+BAR STYLE		BJÆLKESTIL
+BOTTOM BAR		NEDERSTE
+LEFT BAR		VENSTRE
+RIGHT BAR		HØJRE
+Glow on hover		Glød ved berøring
+Sleep and rise		Sov og stig frem
+Icons, floating names		Ikoner, svævende navne
+The standard look. Always on screen.		Standardudseendet. Altid på skærmen.
+Shrinks to a thin rail until you approach.		Skrumper til en tynd skinne, indtil du nærmer dig.
+Icons only. Names appear on hover.		Kun ikoner. Navne vises ved berøring.
+ANIMATION: ON		ANIMATION: TIL
+ANIMATION: OFF		ANIMATION: FRA
+Drag a button to a bar, or off a bar to remove it.		Træk en knap til en bjælke, eller væk for at fjerne den.
+Find a button		Find en knap
+BOTTOM	toolbar tag	NEDE
+LEFT	toolbar tag	VENSTRE
+RIGHT	toolbar tag	HØJRE
+Nearby Cube Ambient		Omgivelseslys fra nær terning
+How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country.		Hvor meget af det bløde lys i skygger, der kommer fra terningen omkring dig: 0=alt fra himlen, 1=alt fra terningen. Højere værdier kan vise en mørk cirkel omkring dig i åbent land.
+Places		Steder
+Destinations		Destinationer
+Marketplace		Markedsplads
+Search		Søg
+Buy L$		Køb L$
+My listings		Mine opslag
+Received items		Modtagne genstande
+Change ratings		Skift klassificeringer
+No answer from the page.		Intet svar fra siden.
+Adult		Voksent
+Content ratings shown: [LIST]		Viste klassificeringer: [LIST]
+Open Engine network settings		Åbn Engines netværksindstillinger
+Network tuning		Netværksfinjustering
+Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network.		Kvitteringstiming, plugins og webmotoren justeres i S24 Engine, under Ydelse, Netværk.
+Sound theme		Lydtema
+The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets.		De lyde, brugerfladen laver: standardlydene fra Second Life eller et af de to S24-sæt.
+Interface sounds		Brugerfladelyde
+not started (waiting for login)		ikke startet (venter på login)
+HMAC-SHA256, per-install key		HMAC-SHA256, nøgle pr. installation
+legacy (HMAC not available)		ældre metode (HMAC ikke tilgængelig)
+KRLV version		KRLV-version
+RLV API version		RLV API-version
+Specification		Specifikation
+Tamper protection		Manipulationsbeskyttelse
+Last state check		Seneste tilstandskontrol
+Timestamp checks		Tidsstempelkontrol
+tolerance 5 minutes, must persist 60 seconds		tolerance 5 minutter, skal vare 60 sekunder
+Owners notified by IM		Ejere der får besked pr. IM
+Safeword		Sikkerhedsord
+set	safeword	angivet
+not set	safeword	ikke angivet
+State file signing		Signering af tilstandsfil
+KRLV Control		KRLV-kontrol
+KRLV ON		KRLV TIL
+KRLV OFF		KRLV FRA
+All categories		Alle kategorier
+Safeword: set. Change it below if needed.		Sikkerhedsord: angivet. Skift det nedenfor om nødvendigt.
+Safeword: not set. Set one now.		Sikkerhedsord: ikke angivet. Angiv et nu.
+DISABLED	command state	FRA
+SCRIPT	command state	SCRIPT
+ACTIVE	command state	AKTIV
+LOCKED	command state	LÅST
+No changes to apply.		Ingen ændringer at anvende.
+Applied [COUNT] change(s).		Anvendte [COUNT] ændring(er).
+Upload Model		Upload model
+Match Skin		Følg skinnet
+Aero Navy		Aero Navy
+Graphite		Grafit
+Amber		Rav
+Malachite		Malakit
+Royale		Royale
+CyberDeck		CyberDeck
+Custom		Brugerdefineret
+Accent		Accent
+Second accent		Anden accent
+Window ground		Vinduesbaggrund
+Glass		Glas
+Paste		Indsæt
+No effect		Ingen effekt
+Colour cycle		Farvecyklus
+Breathe		Ånde
+Tint window grounds too		Farv også vinduesbaggrunde
+Follow the Windows accent colour		Følg Windows’ accentfarve
+Tint older windows to match		Tilpas ældre vinduer
+The ground is darkened so that text stays readable.		Baggrunden gøres mørkere, så teksten forbliver læselig.
+Windows set to DISP: Auto follow this theme. Warning colours never change.		Vinduer på DISP: Auto følger dette tema. Advarselsfarver ændres aldrig.
+Drift		Glid
+No reply from the server. Check your groups first.		Intet svar fra serveren. Tjek først dine grupper.
+RESIDENTS IN WORLD		BEBOERE I VERDENEN
+L$ PER US$		L$ PR. US$
+SIGN-UPS		TILMELDINGER

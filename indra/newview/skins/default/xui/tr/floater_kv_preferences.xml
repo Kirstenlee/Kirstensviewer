@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_preferences" title="Tercihler"><line_editor name="prefs_search" label="Tüm tercihlerde ara" /></floater>

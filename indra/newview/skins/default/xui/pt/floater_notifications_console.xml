@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="notifications_console" title="PAINEL DE NOTIFICAÇÕES"><button name="add_notification" label="Incluir" /><combo_box name="notification_types" label="Selecione o tipo de notificação" /></floater>

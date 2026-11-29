@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview notecard" title="記事卡："><floater.string name="no_object">未發現物件包含此記事卡。</floater.string><floater.string name="not_allowed">你並沒有權限去察看此記事卡。</floater.string><button name="Edit" label="編輯…" /><button name="Save" label="儲存" /><button name="Delete" label="刪除" /><text_editor name="Notecard Editor">載入中...</text_editor><floater.string name="Title">記事卡預覽：[NAME]</floater.string></floater>

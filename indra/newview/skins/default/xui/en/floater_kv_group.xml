@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ positioning="cascading"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="true"
+ height="702"
+ layout="topleft"
+ min_height="520"
+ min_width="400"
+ name="kv_group"
+ help_topic="group_info"
+ single_instance="true"
+ save_rect="true"
+ title="Group"
+ width="470">
+
+  <!-- One custom-drawn view (kvgroup.cpp, KVGroupView) holds the five areas of a group. It lays itself out to the size of
+       the window; the pop-out button is added by LLFloaterPopoutManager. -->
+  <kv_group_view
+   follows="all"
+   height="680"
+   layout="topleft"
+   left="0"
+   name="group_view"
+   top="22"
+   width="470" />
+
+  <!-- the text boxes: the view puts them in the section being edited and hides them otherwise -->
+  <text_editor
+   follows="left|top"
+   height="64"
+   layout="topleft"
+   left="0"
+   max_length="511"
+   bg_focus_color="0.03 0.06 0.10 1"
+   bg_readonly_color="0.03 0.06 0.10 1"
+   bg_writeable_color="0.02 0.04 0.07 1"
+   border_visible="false"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   name="charter"
+   top="0"
+   visible="false"
+   width="100"
+   word_wrap="true" />
+
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="63"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="role_name"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="19"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="role_title"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <text_editor
+   follows="left|top"
+   height="44"
+   layout="topleft"
+   left="0"
+   max_length="127"
+   bg_focus_color="0.03 0.06 0.10 1"
+   bg_readonly_color="0.03 0.06 0.10 1"
+   bg_writeable_color="0.02 0.04 0.07 1"
+   border_visible="false"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   name="role_desc"
+   top="0"
+   visible="false"
+   width="100"
+   word_wrap="true" />
+
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="64"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="member_filter"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <!-- the notice being written -->
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="63"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="notice_subject"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <text_editor
+   follows="left|top"
+   height="84"
+   layout="topleft"
+   left="0"
+   max_length="511"
+   bg_focus_color="0.03 0.06 0.10 1"
+   bg_readonly_color="0.03 0.06 0.10 1"
+   bg_writeable_color="0.02 0.04 0.07 1"
+   border_visible="false"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   name="notice_message"
+   top="0"
+   visible="false"
+   width="100"
+   word_wrap="true" />
+
+</floater>

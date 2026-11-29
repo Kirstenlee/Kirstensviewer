@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="Reproductor multimedia"><line_editor name="filter_entry" label="Filtrar por título, artista o carpeta" /><line_editor name="url_entry" label="Pega una URL de radio o stream de internet" tool_tip="Pega una URL de radio o stream de internet y pulsa Intro" /></floater>

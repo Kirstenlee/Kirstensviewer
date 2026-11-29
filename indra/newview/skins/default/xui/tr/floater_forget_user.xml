@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="HATIRLANAN KULLANICI ADLARI"><button name="forget" label="Unut" label_selected="Unut" /><check_box name="delete_data" label="Bu adın yerel verilerini de sil" tool_tip="Yerel dosyaları siler: sohbet geçmişi, son oturum ekran görüntüsü, tarayıcı çerezleri, ışınlanma geçmişi, araç çubuğu ayarları vb. Bazı yerel dosyalar gridler arasında paylaşılır." /></floater>

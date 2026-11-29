@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="Media-Player"><line_editor name="filter_entry" label="Nach Titel, Interpret oder Ordner filtern" /><line_editor name="url_entry" label="URL für Internetradio oder Stream einfügen" tool_tip="URL für Internetradio oder Stream einfügen und Eingabetaste drücken" /></floater>

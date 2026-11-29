@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="panel_im">
+	<layout_stack name="im_panels">
+		<layout_panel>
+			<line_editor label="Til" name="chat_editor" />
+		</layout_panel>
+	</layout_stack>
+<view name="contents_view"><layout_stack name="main_stack"><layout_panel name="body_panel"><layout_stack name="im_panels"><layout_panel name="right_part_holder"><layout_stack name="translate_and_chat_stack"><layout_panel name="chat_holder"><panel name="chat_service_loading"><text name="chat_service_loading_text" value="Henter..." /></panel></layout_panel><layout_panel name="kv_find_panel"><line_editor name="kv_find_box" label="Find i denne samtale" /><button name="kv_find_next" label="NÆSTE" /></layout_panel></layout_stack></layout_panel></layout_stack></layout_panel><layout_panel name="emoji_recent_layout_panel"><button name="emoji_picker_show_btn" label="Mere" tool_tip="Viser/skjuler emojivælgeren" /><text name="emoji_recent_empty_text">Senest brugte emojis vises her</text></layout_panel><layout_panel name="chat_layout_panel"><layout_stack name="input_panels"><layout_panel name="input_editor_layout_panel"><button name="emoji_recent_panel_toggle_btn" tool_tip="Viser/skjuler seneste emojis" /></layout_panel><layout_panel name="input_button_layout_panel"><button name="minz_btn" tool_tip="Viser/skjuler beskedpanelet" /></layout_panel></layout_stack></layout_panel></layout_stack></view></floater>

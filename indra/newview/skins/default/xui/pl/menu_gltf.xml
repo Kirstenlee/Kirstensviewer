@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<menu name="Popup"><menu_item_call name="psr_copy" label="Kopiuj wszystko" /><menu_item_call name="psr_paste" label="Wklej wszystko" /><menu_item_call name="pos_copy" label="Kopiuj pozycję" /><menu_item_call name="pos_paste" label="Wklej pozycję" /><menu_item_call name="rot_copy" label="Kopiuj obrót" /><menu_item_call name="rot_paste" label="Wklej obrót" /><menu_item_call name="size_copy" label="Kopiuj skalę" /><menu_item_call name="size_paste" label="Wklej skalę" /></menu>

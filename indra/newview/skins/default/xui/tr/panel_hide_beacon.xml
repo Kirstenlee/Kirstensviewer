@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_hide_beacon"><button name="hide_beacon_btn" label="İşareti gizle" tool_tip="İzlemeyi durdurur ve işareti gizler" /></panel>

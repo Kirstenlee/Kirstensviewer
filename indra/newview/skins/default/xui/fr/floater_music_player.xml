@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="Lecteur multimédia"><line_editor name="filter_entry" label="Filtrer par titre, artiste ou dossier" /><line_editor name="url_entry" label="Collez l'URL d'une radio ou d'un flux" tool_tip="Collez l'URL d'une radio internet / d'un flux, puis appuyez sur Entrée" /></floater>

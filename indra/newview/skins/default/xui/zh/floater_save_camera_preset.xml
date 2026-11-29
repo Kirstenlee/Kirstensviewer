@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="save_camera_preset" title="儲存攝影機預設"><string name="btn_label_save">儲存</string><string name="btn_label_replace">取代</string><button name="save" label="儲存" /><button name="cancel" label="取消" /><radio_group name="radio_save_preset"><radio_item name="new_preset" label="儲存為新預設" /><radio_item name="replace_preset" label="取代預設" /></radio_group></floater>

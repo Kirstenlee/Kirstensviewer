@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_nearby_media"><menu_item_call name="copy_url" label="Копировать URL" /><menu_item_call name="copy_data" label="Копировать данные" /></toggleable_menu>

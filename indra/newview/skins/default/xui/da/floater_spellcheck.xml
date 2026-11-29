@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="spellcheck_floater" title="Indstillinger for stavekontrol"><text name="spellcheck_active">Aktiv</text><button name="spellcheck_remove_btn" label="Fjern" /><check_box name="spellcheck_enable" label="Slå stavekontrol til" /><text name="spellcheck_main">Hovedordbog :</text><text name="spellcheck_additional" label="Logfiler:">Ekstra ordbøger :</text><text name="spellcheck_available">Tilgængelige</text><button name="spellcheck_import_btn" label="Importér..." /></floater>

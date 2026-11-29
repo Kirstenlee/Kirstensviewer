@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="Animation Overrider"><floater.string name="ao_no_sets_loaded">Keine Sets geladen</floater.string><floater.string name="ao_no_animations_loaded">Keine Animationen geladen</floater.string><floater.string name="ao_dnd_only_on_full_interface">Eine Animations-Notizkarte kann nur im vollständigen Fenster per Drag-and-drop abgelegt werden. Drücken Sie die Schaltfläche „Editor“, um es zu öffnen.</floater.string></floater>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="true"
+ height="720"
+ layout="topleft"
+ min_height="440"
+ min_width="680"
+ name="kv_preferences"
+ help_topic="preferences"
+ single_instance="true"
+ save_rect="true"
+ title="Preferences"
+ width="980">
+
+  <!-- The window is one custom-drawn view (llfloaterkvprefs.cpp, KVPrefsView) over the table in kvprefsdata.cpp; the
+       pop-out button is added by LLFloaterPopoutManager. The two text fields are real ones that the view shows and
+       positions: the search box in the toolbar and the box a value is typed into. The colour swatch is never shown; the
+       view uses it to open the colour picker. -->
+  <kv_prefs_view
+   follows="all"
+   height="698"
+   layout="topleft"
+   left="0"
+   name="prefs_view"
+   top="22"
+   width="980" />
+
+  <!-- the keyboard page: shown over the content area when its rail entry is chosen -->
+  <kv_keys_view
+   follows="all"
+   height="400"
+   layout="topleft"
+   left="172"
+   name="keys_view"
+   top="50"
+   visible="false"
+   width="700" />
+
+  <!-- the game controller page -->
+  <kv_pad_view
+   follows="all"
+   height="400"
+   layout="topleft"
+   left="172"
+   name="pad_view"
+   top="50"
+   visible="false"
+   width="700" />
+
+  <!-- the pop-up messages page -->
+  <kv_popups_view
+   follows="all"
+   height="400"
+   layout="topleft"
+   left="172"
+   name="popups_view"
+   top="50"
+   visible="false"
+   width="700" />
+
+  <line_editor
+   follows="left|top"
+   height="22"
+   label="Search every preference"
+   layout="topleft"
+   left="140"
+   max_length_bytes="128"
+   name="prefs_search"
+   top="26"
+   use_bg_color="true"
+   bg_color="0.043 0.071 0.110 1"
+   text_color="0.91 0.93 0.97 1"
+   cursor_color="0.21 0.82 1 1"
+   width="240" />
+
+  <line_editor
+   follows="left|top"
+   height="20"
+   layout="topleft"
+   left="400"
+   max_length_bytes="512"
+   name="prefs_value"
+   top="200"
+   use_bg_color="true"
+   bg_color="0.043 0.071 0.110 1"
+   text_color="0.91 0.93 0.97 1"
+   cursor_color="0.21 0.82 1 1"
+   visible="false"
+   width="62" />
+
+  <color_swatch
+   follows="left|top"
+   height="1"
+   layout="topleft"
+   left="0"
+   name="prefs_color_helper"
+   top="0"
+   visible="false"
+   width="1" />
+
+</floater>

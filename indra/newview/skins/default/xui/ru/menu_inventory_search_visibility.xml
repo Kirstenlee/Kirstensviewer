@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_search_visibility"><menu_item_check name="search_outfits" label="Искать в папках костюмов" /><menu_item_check name="search_trash" label="Искать в Корзине" /><menu_item_check name="search_library" label="Искать в Библиотеке" /><menu_item_check name="include_links" label="Включая ссылки" /></toggleable_menu>

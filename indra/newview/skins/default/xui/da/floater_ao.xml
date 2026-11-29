@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="Animation Overrider"><floater.string name="ao_no_sets_loaded">Ingen sæt indlæst</floater.string><floater.string name="ao_no_animations_loaded">Ingen animationer indlæst</floater.string><floater.string name="ao_dnd_only_on_full_interface">Du kan kun trække og slippe et animationsnotecard i vinduet med den fulde brugerflade. Tryk på knappen Editor for at åbne det.</floater.string></floater>

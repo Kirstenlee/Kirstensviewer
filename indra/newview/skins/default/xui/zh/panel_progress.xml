@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="login_progress_panel"><layout_stack name="horizontal_centering"><layout_panel name="center"><layout_stack name="vertical_centering1"><layout_panel name="panel4"><layout_stack name="vertical_centering2"><layout_panel name="panel_tech_status"><text name="tech_status_header">系統狀態</text><text name="tech_startup_timer">啟動：0.0 秒</text><text_editor name="tech_status_text">⚙ 初始化中...</text_editor></layout_panel></layout_stack></layout_panel></layout_stack></layout_panel></layout_stack></panel>

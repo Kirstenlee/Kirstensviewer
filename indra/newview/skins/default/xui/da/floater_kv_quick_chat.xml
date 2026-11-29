@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="Hurtigchat"><line_editor name="chat_box" label="Skriv for at chatte..." tool_tip="Tryk på Enter for at sige, Ctrl+Enter for at råbe, ESC for at lukke" /><button name="emoji_picker_btn" tool_tip="Indsæt emoji" /></floater>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_presets"><text name="presets_title">形式プリセット</text><button name="preset_916_reel" label="9:16  リール" /><button name="preset_11_square" label="1:1  正方形" /><button name="preset_239_cine" label="2.39:1 シネマ" /><button name="preset_current_window" label="現在の画面" /></panel>

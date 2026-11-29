@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_people" label="Pessoas"><string name="searching_text">Buscando...</string><button name="Search" label="Buscar" /><scroll_list name="results"><column name="name" label="Nome" /></scroll_list><string name="not_found_text">Nada encontrado.</string><text name="find">Digite os termos da busca:</text><button name="prev_btn" tool_tip="Página anterior" /><button name="next_btn" tool_tip="Próxima página" /></panel>

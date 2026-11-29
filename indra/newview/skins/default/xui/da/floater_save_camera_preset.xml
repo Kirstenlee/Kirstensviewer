@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="save_camera_preset" title="Gem kameraindstilling"><string name="btn_label_save">Gem</string><string name="btn_label_replace">Erstat</string><button name="save" label="Gem" /><button name="cancel" label="Annullér" /><radio_group name="radio_save_preset"><radio_item name="new_preset" label="Gem som ny" /><radio_item name="replace_preset" label="Erstat indstilling" /></radio_group></floater>

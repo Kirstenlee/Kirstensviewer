@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Settings"><menu_item_check name="always_render" label="Altid fuld detaljegrad" /><menu_item_check name="never_render" label="Aldrig fuld detaljegrad" /><menu_item_check name="default" label="Fjern fra undtagelser" /></context_menu>

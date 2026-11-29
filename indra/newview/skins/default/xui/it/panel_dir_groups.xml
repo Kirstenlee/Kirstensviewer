@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_groups" label="Gruppi"><button name="Search" label="Cerca" /><scroll_list name="results"><column name="name" label="Nome" /><column name="members" label="Membri" /></scroll_list><button name="prev_btn" tool_tip="Pagina precedente" /><button name="next_btn" tool_tip="Pagina successiva" /><text name="find">Inserisci i termini di ricerca:</text><check_box name="incmature" label="Incl. gruppi Moderati" /></panel>

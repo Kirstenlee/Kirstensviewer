@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<contents><rows name="camera_actions"><columns name="lst_action" label="攝影機" /></rows><rows name="spin_around_ccw"><columns name="lst_action" tool_tip="攝影機逆時針環繞" /></rows><rows name="spin_around_cw"><columns name="lst_action" tool_tip="攝影機順時針環繞" /></rows><rows name="spin_around_ccw_sitting"><columns name="lst_action" tool_tip="坐著時攝影機逆時針環繞" /></rows><rows name="spin_around_cw_sitting"><columns name="lst_action" tool_tip="坐著時攝影機順時針環繞" /></rows></contents>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_groups" label="Grupy"><button name="Search" label="Szukaj" /><scroll_list name="results"><column name="name" label="Nazwa" /><column name="members" label="Członkowie" /></scroll_list><button name="prev_btn" tool_tip="Poprzednia strona" /><button name="next_btn" tool_tip="Następna strona" /><text name="find">Wpisz szukane hasła:</text><check_box name="incmature" label="Z grupami Mature" /></panel>

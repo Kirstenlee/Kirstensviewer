@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="create_landmark"><text name="name_label" value="Имя" /><button name="ok_btn" label="ОК" /><button name="cancel_btn" label="Отмена" /><string name="favorites_bar">Панель избранного</string><text name="title_label" value="Закладка добавлена" /><text name="folder_label" value="Сохранить эту закладку в:" /><text name="new_folder_textbox">[secondlife:/// Создать новую папку]</text><text name="notes_label" value="Мои заметки" /></floater>

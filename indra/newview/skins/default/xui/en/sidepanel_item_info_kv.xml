@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- The S24 Item Properties panel (KVInventoryNew on). The same panel class (LLSidepanelItemInfo) as the classic one, with the
+     same control names, so every rule stays where it was. One custom-drawn view (kvitemprops.cpp, KVItemView) draws the window;
+     the text boxes it needs are real ones that it places, and the classic check boxes, combo and spinner stay as hidden state
+     that the view reads and presses. -->
+<panel
+  follows="all"
+  height="700"
+  layout="topleft"
+  name="item properties"
+  help_topic="item_properties"
+  title="Item Profile"
+  width="420">
+  <panel.string name="loading_experience">(loading)</panel.string>
+  <panel.string name="unknown">(unknown)</panel.string>
+  <panel.string name="unknown_multiple">(unknown / multiple)</panel.string>
+  <panel.string name="public">(public)</panel.string>
+  <panel.string name="you_can">You can:</panel.string>
+  <panel.string name="owner_can">Owner can:</panel.string>
+  <panel.string name="acquiredDateAMPM">[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]</panel.string>
+  <panel.string name="acquiredDate">[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [year,datetime,slt]</panel.string>
+  <panel.string name="origin_inventory">(Inventory)</panel.string>
+  <panel.string name="origin_inworld">(Inworld)</panel.string>
+
+  <kv_item_view
+    follows="all"
+    height="700"
+    layout="topleft"
+    left="0"
+    name="item_view"
+    top="0"
+    width="420" />
+
+  <!-- the real widgets the view places -->
+  <thumbnail
+    name="item_thumbnail"
+    fallback_image="Thumbnail_Fallback"
+    follows="top|left"
+    layout="topleft"
+    left="0"
+    top="0"
+    height="96"
+    width="96" />
+  <icon
+    follows="top|left"
+    height="16"
+    image_name="Inv_Object"
+    layout="topleft"
+    left="0"
+    mouse_opaque="true"
+    name="item_type_icon"
+    top="0"
+    width="16" />
+  <line_editor
+    border_style="line"
+    border_thickness="1"
+    follows="left|top"
+    font="SansSerif"
+    height="22"
+    layout="topleft"
+    left="0"
+    top="0"
+    width="100"
+    max_length_bytes="63"
+    bg_color="0.02 0.04 0.07 1"
+    cursor_color="0.35 0.95 0.80 1"
+    text_color="0.91 0.93 0.97 1"
+    use_bg_color="true"
+    tab_stop="false"
+    name="LabelItemName"
+    tool_tip="The name is limited to 63 characters. Names can only consist of printable ASCII characters, without the vertical bar." />
+  <text
+    type="string"
+    font="SansSerifSmall"
+    follows="left|top"
+    layout="topleft"
+    height="15"
+    width="100"
+    left="0"
+    top="0"
+    name="LabelOwnerName"
+    use_ellipses="true"
+    translate="false">
+    TestString PleaseIgnore
+  </text>
+  <text
+    type="string"
+    font="SansSerifSmall"
+    follows="left|top"
+    layout="topleft"
+    height="15"
+    width="100"
+    left="0"
+    top="0"
+    name="LabelCreatorName"
+    use_ellipses="true"
+    translate="false">
+    TestString PleaseIgnore
+  </text>
+  <text
+    type="string"
+    font="SansSerifSmall"
+    follows="left|top"
+    layout="topleft"
+    height="15"
+    width="100"
+    left="0"
+    top="0"
+    name="LabelItemExperience"
+    visible="false" />
+  <line_editor
+    prevalidator="ascii_printable_no_pipe"
+    commit_on_focus_lost="true"
+    border_style="line"
+    border_thickness="1"
+    use_ellipses="false"
+    follows="left|top"
+    layout="topleft"
+    left="0"
+    top="0"
+    height="23"
+    width="100"
+    max_length="127"
+    bg_color="0.02 0.04 0.07 1"
+    cursor_color="0.35 0.95 0.80 1"
+    text_color="0.91 0.93 0.97 1"
+    use_bg_color="true"
+    tab_stop="false"
+    name="LabelItemDescSingleLine"
+    visible="false"
+    tool_tip="The description is limited to 127 bytes." />
+  <text_editor
+    prevalidator="ascii_with_newline_no_pipe"
+    commit_on_focus_lost="true"
+    border_style="line"
+    border_thickness="1"
+    word_wrap="true"
+    use_ellipses="false"
+    follows="left|top"
+    layout="topleft"
+    left="0"
+    top="0"
+    height="46"
+    width="100"
+    max_length="127"
+    name="LabelItemDescMultiLine"
+    tool_tip="The description is limited to 127 bytes." />
+  <line_editor
+    border_style="line"
+    border_thickness="1"
+    follows="left|top"
+    font="SansSerif"
+    height="22"
+    layout="topleft"
+    left="0"
+    top="0"
+    width="100"
+    max_length_bytes="9"
+    bg_color="0.02 0.04 0.07 1"
+    cursor_color="0.35 0.95 0.80 1"
+    text_color="0.91 0.93 0.97 1"
+    use_bg_color="true"
+    tab_stop="false"
+    name="kv_price"
+    visible="false" />
+
+  <!-- the classic controls, kept as state: nothing here is drawn, the view reads them and presses them -->
+  <panel
+    follows="left|top"
+    height="10"
+    width="10"
+    layout="topleft"
+    left="0"
+    top="0"
+    name="state_holder"
+    visible="false">
+    <button height="20" width="20" layout="topleft" name="change_thumbnail_btn" />
+    <text type="string" height="10" width="78" layout="topleft" name="LabelItemNameTitle">Name:</text>
+    <text type="string" height="10" width="78" layout="topleft" name="LabelItemDescTitle">Description:</text>
+    <text type="string" height="10" width="78" layout="topleft" name="LabelItemExperienceTitle" visible="false">Experience:</text>
+    <text type="string" height="10" width="78" layout="topleft" name="LabelCreatorTitle">Creator:</text>
+    <text type="string" height="10" width="78" layout="topleft" name="LabelOwnerTitle">Owner:</text>
+    <text type="string" height="10" width="187" layout="topleft" name="LabelAcquiredDate">Acquired</text>
+    <text type="string" height="10" width="78" layout="topleft" name="perm_modify">Modify</text>
+    <text type="string" height="10" width="78" layout="topleft" name="GroupLabel">Group:</text>
+    <text type="string" height="10" width="78" layout="topleft" name="AnyoneLabel">Anyone:</text>
+    <text type="string" height="10" width="78" layout="topleft" name="NextOwnerLabel">Next owner:</text>
+    <check_box height="16" layout="topleft" label="Modify" name="CheckOwnerModify" />
+    <check_box height="16" layout="topleft" label="Copy" name="CheckOwnerCopy" />
+    <check_box height="16" layout="topleft" label="Transfer" name="CheckOwnerTransfer" />
+    <check_box height="16" layout="topleft" label="Copy" name="CheckEveryoneCopy" />
+    <check_box height="16" layout="topleft" label="Share" name="CheckShareWithGroup" />
+    <check_box height="16" layout="topleft" label="Modify" name="CheckNextOwnerModify" />
+    <check_box height="16" layout="topleft" label="Copy" name="CheckNextOwnerCopy" />
+    <check_box height="16" layout="topleft" label="Transfer" name="CheckNextOwnerTransfer" />
+    <check_box height="16" layout="topleft" label="For Sale" name="CheckPurchase" />
+    <combo_box height="23" width="170" layout="topleft" name="ComboBoxSaleType">
+      <combo_box.item name="Copy" label="Copy" value="2" />
+      <combo_box.item name="Contents" label="Contents" value="3" />
+      <combo_box.item name="Original" label="Original" value="1" />
+    </combo_box>
+    <spinner
+      decimal_digits="0"
+      increment="1"
+      control_name="Edit Cost"
+      name="Edit Cost"
+      label="Price: L$"
+      label_width="75"
+      width="170"
+      min_val="0"
+      height="23"
+      max_val="999999999"
+      layout="topleft" />
+    <panel height="10" width="10" layout="topleft" name="layout_debug_permissions" visible="false">
+      <text type="string" height="10" width="130" layout="topleft" name="BaseMaskDebug">B:</text>
+      <text type="string" height="10" width="130" layout="topleft" name="OwnerMaskDebug">O:</text>
+      <text type="string" height="10" width="130" layout="topleft" name="GroupMaskDebug">G:</text>
+      <text type="string" height="10" width="130" layout="topleft" name="EveryoneMaskDebug">E:</text>
+      <text type="string" height="10" width="130" layout="topleft" name="NextMaskDebug">N:</text>
+    </panel>
+  </panel>
+</panel>

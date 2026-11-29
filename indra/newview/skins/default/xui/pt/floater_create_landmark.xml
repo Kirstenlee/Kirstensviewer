@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="create_landmark"><text name="name_label" value="Nome" /><button name="ok_btn" label="OK" /><button name="cancel_btn" label="Cancelar" /><string name="favorites_bar">Barra de favoritos</string><text name="title_label" value="Landmark adicionado" /><text name="folder_label" value="Salvar este landmark em:" /><text name="new_folder_textbox">[secondlife:/// Criar nova pasta]</text><text name="notes_label" value="Minhas notas" /></floater>

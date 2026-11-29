@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="bulk_upload"><layout_stack name="maint_layout"><layout_panel name="buttoms_panel"><button name="upload_btn" label="Hochladen" /><button name="cancel_btn" label="Abbrechen" /></layout_panel><layout_panel name="count_panel"><text name="number_of_items">Anzahl hochzuladender Objekte: [COUNT]</text></layout_panel><layout_panel name="warning_panel"><text name="textures_2k_warning">Standardmäßig werden eine oder mehrere ausgewählte Texturen auf 2048px skaliert.</text></layout_panel><layout_panel name="checkbox_panel"><check_box name="upload_2k" label="Texturen auf höchstens 1024px skalieren" /></layout_panel><layout_panel name="cost_panel"><text name="upload_cost">Upload-Gebühr: L$[COST]</text></layout_panel><layout_panel name="link_panel"><text name="new_folder_textbox">
+So werden Texturen beim Upload skaliert:
+https://wiki.secondlife.com/wiki/Limits#All_Viewers
+</text></layout_panel></layout_stack></floater>

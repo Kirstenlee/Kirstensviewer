@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<menu name="Popup"><menu_item_call name="psr_copy" label="Копировать все" /><menu_item_call name="psr_paste" label="Вставить все" /><menu_item_call name="pos_copy" label="Копировать позицию" /><menu_item_call name="pos_paste" label="Вставить позицию" /><menu_item_call name="size_copy" label="Копировать масштаб" /><menu_item_call name="size_paste" label="Вставить масштаб" /><menu_item_call name="rot_copy" label="Копировать поворот" /><menu_item_call name="rot_paste" label="Вставить поворот" /></menu>

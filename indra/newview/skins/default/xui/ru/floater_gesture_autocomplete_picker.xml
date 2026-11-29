@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gesture_autocomplete_picker" title="ЖЕСТЫ"><scroll_list name="gesture_list"><scroll_list.columns name="name" label="Имя" /><scroll_list.columns name="trigger" label="Триггер" /></scroll_list><floater.string name="showing_count">Показано [COUNT] из [TOTAL]</floater.string></floater>

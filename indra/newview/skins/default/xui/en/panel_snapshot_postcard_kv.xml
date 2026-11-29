@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- The S24 Snapshot Studio (KVInventoryNew on). Same class and the same control names as the classic file; the classic controls are kept as hidden state in state_holder, and the editors that must be seen sit outside it. kvsnapshot.cpp draws and places them. -->
+<panel height="380" layout="topleft" name="panel_snapshot_postcard" width="490" follows="all">
+  <panel name="state_holder" visible="false" follows="left|top" layout="topleft" left="0" top="0" height="300" width="300" background_visible="false" border="false">
+    <icon follows="top|left" height="18" image_name="Snapshot_Email" layout="topleft" left="12" mouse_opaque="true" name="title_icon" top="7" width="18" />
+    <text follows="top|left|right" font="SansSerifBold" height="14" layout="topleft" left_pad="12" length="1" name="title" right="-10" text_color="white" type="string" top_delta="2">
+        E-mail
+    </text>
+    <view_border bevel_style="in" follows="left|top|right" height="1" left="9" layout="topleft" name="hr" right="-5" top_pad="5" />
+    <button follows="right|bottom" height="23" label="Cancel" layout="topleft" name="cancel_btn" right="-6" bottom="-20" width="97">
+      <button.commit_callback function="Postcard.Cancel" />
+    </button>
+    <button follows="left|bottom" height="23" label="Send" layout="topleft" left="10" name="send_btn" top_delta="0" width="97">
+      <button.commit_callback function="Postcard.Send" />
+    </button>
+    <text type="string" length="1" bottom="35" follows="top|left" font="SansSerif" height="16" layout="topleft" left="5" name="to_label" top="10" width="60">
+        To:
+    </text>
+    <text type="string" length="1" bottom_delta="23" follows="top|left" font="SansSerif" height="16" layout="topleft" left="5" name="name_label" width="60">
+        From:
+    </text>
+    <text type="string" length="1" bottom_delta="23" follows="top|left" font="SansSerif" height="16" layout="topleft" left="5" name="subject_label" width="60">
+        Subject:
+    </text>
+    <combo_box follows="left|top|right" height="23" label="Resolution" layout="topleft" left="5" name="postcard_size_combo" right="-3" top_pad="5">
+      <combo_box.item label="Current Window" name="CurrentWindow" value="[i0,i0]" />
+      <combo_box.item label="640x480" name="640x480" value="[i640,i480]" />
+      <combo_box.item label="800x600" name="800x600" value="[i800,i600]" />
+      <combo_box.item label="1024x768" name="1024x768" value="[i1024,i768]" />
+      <combo_box.item label="Custom" name="Custom" value="[i-1,i-1]" />
+    </combo_box>
+    <spinner allow_text_entry="false" decimal_digits="0" follows="left|top" height="20" increment="32" label="Width x Height" label_width="90" layout="topleft" left="5" max_val="6016" min_val="32" name="postcard_snapshot_width" top_pad="5" width="144" />
+    <spinner allow_text_entry="false" decimal_digits="0" follows="left|top" height="20" increment="32" label="" label_width="0" layout="topleft" left_pad="0" max_val="6016" min_val="32" name="postcard_snapshot_height" top_delta="0" width="52" />
+    <check_box top_pad="12" follows="left|top" label="Constrain proportions" layout="topleft" left="5" name="postcard_keep_aspect_check" />
+    <slider decimal_digits="0" follows="left|top" height="15" increment="1" initial_value="75" label="Quality:" label_width="45" layout="topleft" left="5" max_val="100" name="image_quality_slider" top_pad="6" width="190" />
+  </panel>
+  <string name="default_subject">
+        Postcard from [SECOND_LIFE].
+    </string>
+  <string name="default_message">
+        Check this out!
+    </string>
+  <string name="upload_message">
+        Sending...
+    </string>
+  <line_editor control_name="LastPostcardRecipient" follows="left|top|right" height="20" layout="topleft" left_pad="10" name="to_form" right="-3" top_delta="-4" />
+  <line_editor follows="left|top|right" height="20" layout="topleft" left_pad="10" max_length_bytes="100" name="name_form" right="-3" top_delta="-4" />
+  <line_editor follows="left|top|right" height="20" layout="topleft" left_pad="10" max_length_bytes="100" name="subject_form" right="-3" top_delta="-4" />
+  <text_editor type="string" length="1" follows="left|top|right" height="48" layout="topleft" left="5" max_length="700" name="msg_form" spellcheck="true" right="-4" top_pad="5" word_wrap="true">
+        Type your message here.
+    </text_editor>
+</panel>

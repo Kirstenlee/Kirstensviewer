@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="bulk_upload"><layout_stack name="maint_layout"><layout_panel name="buttoms_panel"><button name="cancel_btn" label="Annullér" /><button name="upload_btn" label="Upload" /></layout_panel><layout_panel name="count_panel"><text name="number_of_items">Antal genstande, der skal uploades: [COUNT]</text></layout_panel><layout_panel name="warning_panel"><text name="textures_2k_warning">Som standard skaleres en eller flere af de valgte teksturer til 2048px.</text></layout_panel><layout_panel name="checkbox_panel"><check_box name="upload_2k" label="Skalér teksturer til højst 1024px" /></layout_panel><layout_panel name="cost_panel"><text name="upload_cost">Pris for upload: L$[COST]</text></layout_panel><layout_panel name="link_panel"><text name="new_folder_textbox">
+Sådan skaleres teksturer under upload:
+https://wiki.secondlife.com/wiki/Limits#All_Viewers
+</text></layout_panel></layout_stack></floater>

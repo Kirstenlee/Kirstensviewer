@@ -1,0 +1,791 @@
+accordion_parent.xml		label	splitter_parent
+floater_about_land.xml	Minute	#text	min.
+floater_about_land.xml	Minutes	#text	[MINUTES] min.
+floater_about_land.xml	landtab/land_audio_panel/media	#text	Media:
+floater_about_land.xml	landtab/land_covenant_panel/region_landtype_text	#text	Mainland / Homestead
+floater_about_land.xml	landtab/land_covenant_panel/region_name_text	#text	EricaVille
+floater_about_land.xml	landtab/land_covenant_panel/region_section_lbl	#text	Region:
+floater_about_land.xml	landtab/land_general_panel/DateClaimText	#text	Tue Aug 15 13:47:25 2006
+floater_about_land.xml	landtab/land_general_panel/GroupText	#text	TestString PleaseIgnore
+floater_about_land.xml	landtab/land_general_panel/LandTypeText	#text	Mainland / Homestead
+floater_about_land.xml	landtab/land_general_panel/OwnerText	#text	TestString PleaseIgnore
+floater_about_land.xml	landtab/land_general_panel/PriceText	#text	4048 m²
+floater_about_land.xml	landtab/land_general_panel/area_size_text	#text	[AREA] m²
+floater_about_land.xml	landtab/land_general_panel/time_stamp_template	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [year,datetime,slt]
+floater_about_land.xml	landtab/land_general_panel/time_stamp_template_ampm	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+floater_about_land.xml	landtab/land_media_panel	label	MEDIA
+floater_about_land.xml	landtab/land_objects_panel/group_objects_text	#text	[COUNT]
+floater_about_land.xml	landtab/land_objects_panel/object_contrib_text	#text	[COUNT]
+floater_about_land.xml	landtab/land_objects_panel/other_objects_text	#text	[COUNT]
+floater_about_land.xml	landtab/land_objects_panel/owner_objects_text	#text	[COUNT]
+floater_about_land.xml	landtab/land_objects_panel/selected_objects_text	#text	[COUNT]
+floater_about_land.xml	landtab/land_objects_panel/total_objects_text	#text	[COUNT]
+floater_about_land.xml	maturity_icon_adult	#text	"Parcel_R_Dark"
+floater_about_land.xml	maturity_icon_general	#text	"Parcel_PG_Dark"
+floater_about_land.xml	maturity_icon_moderate	#text	"Parcel_M_Dark"
+floater_animation_anim_preview.xml		title	ANIMATION.ANIM
+floater_animation_bvh_preview.xml	emote_combo/Aaaaah	label	Aaaaah
+floater_animation_bvh_preview.xml	emote_combo/Plllppt	label	Plllppt
+floater_avatar_textures.xml	profile_scroll/scroll_content_panel/scroll_content_panel2/aux1-baked	label	AUX 1
+floater_avatar_textures.xml	profile_scroll/scroll_content_panel/scroll_content_panel2/aux2-baked	label	AUX 2
+floater_avatar_textures.xml	profile_scroll/scroll_content_panel/scroll_content_panel2/aux3-baked	label	AUX 3
+floater_bumps.xml	timeStr	#text	[[hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt]]
+floater_buy_currency.xml	estimated_zero	#text	US$ 0.00
+floater_buy_land.xml	info_parcel	#text	Scotopteryx 138,204
+floater_buy_land.xml	info_price_string	#text	L$ [PRICE] (L$ [PRICE_PER_SQM]/m²) [SOLD_WITH_OBJECTS]
+floater_buy_land.xml	info_size	#text	1024 m²
+floater_buy_land.xml	region_name_label	#text	Region:
+floater_buy_object.xml	buy_name_text	#text	[NAME]?
+floater_change_item_thumbnail.xml	tooltip_text	#text	tooltip
+floater_color_picker.xml	copy_color_combobox/cmyk_color	label	CMYK
+floater_color_picker.xml	copy_color_combobox/hex_color	label	HEX
+floater_color_picker.xml	copy_color_combobox/hsl_color	label	HSL
+floater_color_picker.xml	copy_color_combobox/lsl_color	label	LSL
+floater_color_picker.xml	copy_color_combobox/rgb_color	label	RGB
+floater_color_picker.xml	hex_text	#text	Hex:
+floater_combobox_ok_cancel.xml		title	floater_combo
+floater_critical.xml	tos_text	#text	TOS_TEXT
+floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/current_time	value	[PRCNT]% [DSC]
+floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p0	value	0% [DSC]
+floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p1	value	25% [DSC]
+floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p2	value	50% [DSC]
+floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p3	value	75% [DSC]
+floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p4	value	100% [DSC]
+floater_edit_ext_day_cycle.xml	time_label	#text	([HH]:[MM])
+floater_experienceprofile.xml	maturity_icon_adult	#text	"Parcel_R_Light"
+floater_experienceprofile.xml	maturity_icon_general	#text	"Parcel_PG_Light"
+floater_experienceprofile.xml	maturity_icon_moderate	#text	"Parcel_M_Light"
+floater_fast_timers.xml	metric_combo/Hz	label	Hz
+floater_fast_timers.xml	time_scale_combo/100ms	label	100ms
+floater_gltf_asset_editor.xml		title	[OBJECT_NAME]
+floater_god_tools.xml	GodTools Tabs/grid	label	Grid
+floater_god_tools.xml	GodTools Tabs/objects/region name	#text	Welsh
+floater_god_tools.xml	GodTools Tabs/region	label	Region
+floater_im_session.xml	call_btn_start	#text	Conv_toolbar_open_call
+floater_im_session.xml	call_btn_stop	#text	Conv_toolbar_hang_up
+floater_im_session_kv.xml	call_btn_start	#text	Conv_toolbar_open_call
+floater_im_session_kv.xml	call_btn_stop	#text	Conv_toolbar_hang_up
+floater_inspect.xml	timeStamp	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [year,datetime,slt]
+floater_inspect.xml	timeStampAMPM	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+floater_krlv_control.xml	content_panel/krlv_tabs/communicate_tab/owner_list/uuid	label	UUID
+floater_krlv_control.xml	content_panel/krlv_tabs/communicate_tab/owner_uuid_label	#text	UUID:
+floater_kv_blackbox.xml		title	Blackbox
+floater_kv_blackbox.xml	hitch_list/wall	label	ms
+floater_kv_blackbox.xml	legend_cpu	#text	CPU
+floater_kv_blackbox.xml	legend_gpu	#text	GPU
+floater_kv_blackjack.xml		title	Blackjack
+floater_kv_reversi.xml		title	Reversi
+floater_land_holdings.xml	allowed_text	#text	[AREA] m²
+floater_land_holdings.xml	area_string	#text	[AREA] m²
+floater_land_holdings.xml	available_text	#text	[AREA] m²
+floater_land_holdings.xml	current_text	#text	[AREA] m²
+floater_land_holdings.xml	parcel list/location	label	Region
+floater_linkreplace.xml	btn_start	label	Start
+floater_map.xml	ParcelNameMsg	#text	[PARCEL_NAME]
+floater_map.xml	RegionNameMsg	#text	Region: [REGION_NAME]
+floater_marketplace.xml		title	MARKETPLACE
+floater_marketplace_validation.xml	validation_text	#text	MARKETPLACE_VALIDATION_TEXT
+floater_material_editor.xml		title	[MATERIAL_NAME]
+floater_media_browser.xml	home_page_url	#text	http://www.secondlife.com
+floater_media_browser.xml	stack1/time_controls/stop	label	stop
+floater_media_browser.xml	support_page_url	#text	http://support.secondlife.com
+floater_mem_leaking.xml	note_label_1	#text	[NOTE1]
+floater_mem_leaking.xml	note_label_2	#text	[NOTE2]
+floater_mem_leaking.xml	start_btn	label	Start
+floater_model_preview.xml	left_panel/import_tab/logs_panel	label	Log
+floater_model_preview.xml	left_panel/import_tab/logs_panel	title	Log
+floater_model_preview.xml	left_panel/import_tab/rigging_panel	title	Rigging
+floater_model_preview.xml	left_panel/import_tab/rigging_panel/pos_overrides_list/model_name	label	Model
+floater_model_preview.xml	left_panel/weights_and_warning_panel/physics_costs_panel/physics_breakdown	#text	[PCH] [PM] [PHU]
+floater_model_preview.xml	left_panel/weights_and_warning_panel/price_breakdown_panel/price_breakdown	#text	[STREAMING] [PHYSICS] [INSTANCES] [TEXTURES] [MODEL]
+floater_model_preview.xml	left_panel/weights_and_warning_panel/status	#text	[STATUS]
+floater_notifications_tabbed.xml	TabButtonsStack/TabButtonsLayoutPanel/ButtonsStack/GapLayoutPanel/GapPanel	label	Gap Panel
+floater_openobject.xml	object_name	#text	[DESC]:
+floater_pathfinding_characters.xml	character_cpu_time	#text	[CPU_TIME] µs
+floater_pathfinding_characters.xml	pathfinding_chars_main/objects_scroll_list/cpu_time	label	CPU
+floater_pathfinding_console.xml	view_test_tab_container/view_panel/show_navmesh	label	Navmesh
+floater_pathfinding_linksets.xml	pathfinding_linksets_attributes/suggested_use_a_label	#text	(Humanoid)
+floater_pay.xml	payee_name	#text	Test Name That Is Extremely Long To Check Clipping
+floater_pay_object.xml	object_name_text	#text	My awesome object with a really damn long name
+floater_pay_object.xml	payee_name	#text	Ericacita Moostopolison
+floater_preferences_graphics_advanced.xml	HeroProbeUpdateRate/0	label	Ultra
+floater_preferences_graphics_advanced.xml	RenderAvatarMaxComplexity	label	RenderAvatarMaxComplexity
+floater_preferences_graphics_advanced.xml	RenderAvatarMaxNonImpostors	label	RenderAvatarMaxNonImpostors
+floater_preferences_graphics_advanced.xml	TonemapType/0	label	Khronos Neutral
+floater_preferences_graphics_advanced.xml	TonemapType/1	label	ACES
+floater_preferences_graphics_advanced.xml	TonemapType/2	label	Hable (Uncharted 2)
+floater_preferences_graphics_advanced.xml	TonemapType/3	label	Uchimura
+floater_preferences_graphics_advanced.xml	TonemapType/4	label	ACES (Fast)
+floater_preferences_graphics_advanced.xml	TonemapType/5	label	AgX
+floater_preferences_graphics_advanced.xml	fsaa quality/Ultra	label	Ultra
+floater_preferences_graphics_advanced.xml	fsaa/FXAA	label	FXAA
+floater_preferences_graphics_advanced.xml	fsaa/SMAA	label	SMAA
+floater_preferences_kvtweaks.xml		title	Engine
+floater_preview_gesture.xml	animation_trigger_type/start	label	Start
+floater_preview_gesture.xml	animation_trigger_type/stop	label	Stop
+floater_preview_texture.xml	preview_stack/texture_panel/dimensions	#text	[WIDTH]px x [HEIGHT]px
+floater_region_restart_schedule.xml	am_pm_btn	label	am
+floater_region_restart_schedule.xml	am_string	#text	am
+floater_region_restart_schedule.xml	pm_string	#text	pm
+floater_region_restart_schedule.xml	utc_label	#text	UTC
+floater_report_abuse.xml	object_name	#text	Consetetur Sadipscing
+floater_report_abuse.xml	owner_name	#text	Hendrerit Vulputate Kamawashi Longname
+floater_report_abuse.xml	reporter_field	#text	Loremipsum Dolorsitamut Longnamez
+floater_report_abuse.xml	sim_title	#text	Region:
+floater_s24_tuneup.xml		title	S24 Tune-Up
+floater_sell_land.xml	profile_scroll/scroll_content_panel/info_size	#text	[AREA] m²
+floater_snapshot.xml	file_size_label	#text	[SIZE] KB
+floater_sound_preview.xml		title	SOUND.WAV
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_AUX1	label	BAKED_AUX1
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_AUX2	label	BAKED_AUX2
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_AUX3	label	BAKED_AUX3
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_EYES	label	BAKED_EYES
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_HAIR	label	BAKED_HAIR
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_HEAD	label	BAKED_HEAD
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_LEFTARM	label	BAKED_LEFTARM
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_LEFTLEG	label	BAKED_LEFTLEG
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_LOWER	label	BAKED_LOWER
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_SKIRT	label	BAKED_SKIRT
+floater_texture_ctrl.xml	l_bake_use_texture_combo_box/BAKED_UPPER	label	BAKED_UPPER
+floater_texture_ctrl.xml	mode_selection/bake	label	Bake
+floater_texture_ctrl.xml	size_lbl	#text	[DIMENSIONS]
+floater_tools.xml	Object Info Tabs/Features/material/Metal	label	Metal
+floater_tools.xml	Object Info Tabs/General/Creator Name	#text	TestString PleaseIgnore (please.ignore)
+floater_tools.xml	Object Info Tabs/General/Owner Name	#text	TestString PleaseIgnore (please.ignore)
+floater_tools.xml	Object Info Tabs/Object/comboBaseType/Torus	label	Torus
+floater_tools.xml	Object Info Tabs/Object/sculpt type control/Torus	label	Torus
+floater_tools.xml	ToolTorus	tool_tip	Torus
+floater_tos.xml	real_url	#text	http://secondlife.com/app/tos/
+floater_translation_settings.xml	azure_api_endpoint_combo/api-apc	label	https://api-apc.cognitive.microsofttranslator.com
+floater_translation_settings.xml	azure_api_endpoint_combo/api-eur	label	https://api-eur.cognitive.microsofttranslator.com
+floater_translation_settings.xml	azure_api_endpoint_combo/api-nam	label	https://api-nam.cognitive.microsofttranslator.com
+floater_translation_settings.xml	azure_api_endpoint_combo/global	label	https://api.cognitive.microsofttranslator.com
+floater_translation_settings.xml	azure_api_region_label	#text	Region:
+floater_translation_settings.xml	deepl_api_domain_combo/api-apc	label	DeepL Pro
+floater_translation_settings.xml	deepl_api_domain_combo/global	label	DeepL Free
+floater_translation_settings.xml	translation_service_rg/azure	label	Azure Translator
+floater_translation_settings.xml	translation_service_rg/deepl	label	DeepL Translator
+floater_translation_settings.xml	translation_service_rg/google	label	Google Translate
+floater_voice_volume.xml	avatar_name	value	TestString PleaseIgnore
+floater_window_size.xml	resolution_format	#text	[RES_X] x [RES_Y]
+floater_window_size.xml	window_size_combo/item10	label	1680 x 1050 (8:5 WSXGA+)
+floater_window_size.xml	window_size_combo/item11	label	1920 x 1080 (16:9 HDTV)
+floater_window_size.xml	window_size_combo/item12	label	1920 x 1200 (8:5 WUXGA)
+floater_window_size.xml	window_size_combo/item13	label	2560 x 1080 (21:9 Ultrawide FHD)
+floater_window_size.xml	window_size_combo/item14	label	2560 x 1440 (16:9 QHD/1440p)
+floater_window_size.xml	window_size_combo/item15	label	2560 x 1600 (16:10 WQXGA)
+floater_window_size.xml	window_size_combo/item16	label	3440 x 1440 (21:9 Ultrawide QHD)
+floater_window_size.xml	window_size_combo/item17	label	3840 x 1600 (24:10 Ultrawide QHD+)
+floater_window_size.xml	window_size_combo/item18	label	3840 x 2160 (16:9 4K UHD)
+floater_window_size.xml	window_size_combo/item2	label	1024 x 768 (4:3 XGA)
+floater_window_size.xml	window_size_combo/item3	label	1280 x 720 (16:9 HDTV)
+floater_window_size.xml	window_size_combo/item4	label	1280 x 800 (5:8 WXGA)
+floater_window_size.xml	window_size_combo/item4	label	1280 x 800 (8:5 WXGA)
+floater_window_size.xml	window_size_combo/item5	label	1280 x 1024 (5:4 SXGA)
+floater_window_size.xml	window_size_combo/item7	label	1440 x 900 (8:5 WSXGA)
+floater_window_size.xml	window_size_combo/item8	label	1600 x 900 (16:9 HD+)
+floater_window_size.xml	window_size_combo/item9	label	1600 x 1200 (4:3 UXGA)
+floater_world_map.xml	floater_map_stack/controls_lp/layout_panel_2/infohub_label	#text	Infohub
+inspect_avatar.xml	Details	#text	[SL_PROFILE]
+inspect_avatar.xml	Subtitle	#text	[AGE]
+inspect_avatar.xml	user_details	#text	This is my second life description and I really think it is great. But for some reason my description is super extra long because I like to talk a whole lot
+inspect_avatar.xml	user_name	value	TestString PleaseIgnore
+inspect_avatar.xml	user_name_small	value	TestString PleaseIgnore
+inspect_avatar.xml	user_slid	value	teststring.pleaseignore
+inspect_avatar.xml	user_subtitle	value	11 Months, 3 days old
+inspect_group.xml	group_cost	#text	L$123 to join
+inspect_group.xml	group_details	#text	A group of folks charged with creating a room with a moose. Fear the moose! Fear it! And the mongoose too!
+inspect_group.xml	group_name	#text	TestString PleaseIgnore
+inspect_group.xml	group_subtitle	#text	123 members
+inspect_object.xml	object_creator	#text	by secondlife:///app/agent/0e346d8b-4433-4d66-a6b0-fd37083abc4c/about owner secondlife:///app/agent/0e346d8b-4433-4d66-a6b0-fd37083abc4c/about
+inspect_object.xml	object_media_url	#text	http://www.superdupertest.com
+inspect_remote_object.xml	object_name	#text	Test Object Name That Is Really Long OMG so long I can't believe how long the name of this object is, I mean really.
+inspect_remote_object.xml	object_owner	#text	Longavatarname Johnsonlongstonnammer
+inspect_remote_object.xml	object_slurl	#text	http://slurl.com/Ahern/50/50/50
+menu_attachment_self.xml	Take Off >/Detach Self HUD	label	HUD
+menu_avatar_self.xml	Take Off >/Object Detach HUD	label	HUD
+menu_gallery_inventory.xml	upload_options/Bulk Upload Folder	label	Folder...
+menu_hide_navbar.xml	TopBarColour/TopBarColourAuto	label	Auto
+menu_hide_navbar.xml	TopBarColour/TopBarColourMagenta	label	Magenta
+menu_inventory.xml	upload_options/Bulk Upload Folder	label	Folder...
+menu_inventory_add.xml	upload/Bulk Upload Folder	label	Folder...
+menu_navbar.xml	Landmark	label	Landmark
+menu_topinfobar.xml	Landmark	label	Landmark
+menu_viewer.xml	Admin/Region	label	Region
+menu_viewer.xml	Advanced/Rendering Types/Rendering Type PBR	label	PBR
+menu_viewer.xml	Avatar/Take Off >/Avatar Detach HUD	label	HUD
+menu_viewer.xml	BuildTools/Upload/Bulk Upload Folder	label	Folder...
+menu_viewer.xml	Develop/GLTF	label	GLTF
+menu_viewer.xml	Extras/KV Blackjack	label	Blackjack...
+menu_viewer.xml	Extras/KV Reversi	label	Reversi...
+menu_viewer.xml	Film	label	Film
+menu_viewer.xml	Me/Membership	label	[Membership]
+menu_viewer.xml	Me/S24 Engine	label	S24 Engine...
+menu_viewer.xml	World/Performance	label	S24 Tune-Up...
+menu_viewer.xml	World/TopBarMenu/TopBarColour/TopBarColourAuto	label	Auto
+menu_viewer.xml	World/TopBarMenu/TopBarColour/TopBarColourMagenta	label	Magenta
+notifications.xml	AddAutoReplaceList/form/SetName	text	OK
+notifications.xml	AddFriendWithMessage/form/Offer	text	OK
+notifications.xml	AdvancedLightingConfirm/okcancelbuttons	yestext	OK
+notifications.xml	AlertMerchantListingActivateRequired/okignore	yestext	OK
+notifications.xml	AlertMerchantListingNotUpdated/okbutton	yestext	OK
+notifications.xml	AlertMerchantStockFolderEmpty/okignore	yestext	OK
+notifications.xml	AlertMerchantStockFolderSplit/okignore	yestext	OK
+notifications.xml	AlertMerchantVersionFolderEmpty/okignore	yestext	OK
+notifications.xml	AllowMultipleViewers/okbutton	yestext	OK
+notifications.xml	ApplyInventoryToObject/okcancelignore	yestext	OK
+notifications.xml	AssignBanAbilityWarning/okbutton	yestext	OK
+notifications.xml	AutoAdjustHDRSky/okignore	yestext	OK
+notifications.xml	BadInstallation/okbutton	yestext	OK
+notifications.xml	BulkUploadIncompatibleFiles/okbutton	yestext	OK
+notifications.xml	BulkUploadNoCompatibleFiles/okbutton	yestext	OK
+notifications.xml	BuyContents/okcancelbuttons	yestext	OK
+notifications.xml	BuyContentsNoOwner/okcancelbuttons	yestext	OK
+notifications.xml	BuyCopy/okcancelbuttons	yestext	OK
+notifications.xml	BuyCopyNoOwner/okcancelbuttons	yestext	OK
+notifications.xml	BuyOriginal/okcancelbuttons	yestext	OK
+notifications.xml	BuyOriginalNoOwner/okcancelbuttons	yestext	OK
+notifications.xml	CannotPasteFolderIntoSelf/okbutton	yestext	OK
+notifications.xml	CannotUploadMaterial/okbutton	yestext	OK
+notifications.xml	CantDeleteRequiredClothing/okbutton	yestext	OK
+notifications.xml	CantModifyContentInNoModTask/okbutton	yestext	OK
+notifications.xml	CantOfferCallingCard/okbutton	yestext	OK
+notifications.xml	CantOfferFriendship/okbutton	yestext	OK
+notifications.xml	CantSelectReflectionProbe/okignore	yestext	OK
+notifications.xml	CantTeleportToGrid/okbutton	yestext	OK
+notifications.xml	ChangeLindenAccess/okcancelbuttons	yestext	OK
+notifications.xml	ChangeLindenEstate/okcancelbuttons	yestext	OK
+notifications.xml	ChangeObjectBonusFactor/okcancelignore	yestext	OK
+notifications.xml	ChangeProxySettings/okbutton	yestext	OK
+notifications.xml	ChatHistoryIsBusyAlert/okbutton	yestext	OK
+notifications.xml	ChatterBoxSessionEventError	#text	[EVENT] [REASON]
+notifications.xml	ChatterBoxSessionEventError/okbutton	yestext	OK
+notifications.xml	ChatterBoxSessionStartError/okbutton	yestext	OK
+notifications.xml	ConfirmBakeTerrain/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmClearAllToybox/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmClearBrowserCache/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmClearCache/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmClearTeleportHistory/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmCloseAll/okcancelignore	yestext	OK
+notifications.xml	ConfirmDeleteProtectedCategory/okcancelignore	yestext	OK
+notifications.xml	ConfirmEmptyTrash/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmHideUI/okcancelignore	yestext	OK
+notifications.xml	ConfirmItemDeleteHasLinks/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmLandBuyChanged/okbutton	yestext	OK
+notifications.xml	ConfirmLandSaleChange/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmLandSaleToAnyoneChange/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmListingCutOrDelete/okcancelignore	yestext	OK
+notifications.xml	ConfirmMerchantActiveChange/okcancelignore	yestext	OK
+notifications.xml	ConfirmMerchantClearVersion/okcancelignore	yestext	OK
+notifications.xml	ConfirmMerchantMoveInventory/okcancelignore	yestext	OK
+notifications.xml	ConfirmMerchantUnlist/okcancelignore	yestext	OK
+notifications.xml	ConfirmMuteAll/okcancelignore	yestext	OK
+notifications.xml	ConfirmNotecardSave/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectDeleteLock/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectDeleteLockNoCopy/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectDeleteLockNoCopyNoOwn/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectDeleteLockNoOwn/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectDeleteNoCopy/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectDeleteNoCopyNoOwn/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectDeleteNoOwn/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectTakeLock/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectTakeLockNoOwn/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmObjectTakeNoOwn/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmPurchase/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmPurchasePassword/form/ConfirmPurchase	text	OK
+notifications.xml	ConfirmRestart/okcancelbuttons	yestext	OK
+notifications.xml	ConfirmRestoreToybox/okcancelbuttons	yestext	OK
+notifications.xml	CorruptedProtectedDataStore/okbutton	yestext	OK
+notifications.xml	CouldNotBuyCurrency	#text	[TITLE] [MESSAGE]
+notifications.xml	CouldNotBuyCurrency/okbutton	yestext	OK
+notifications.xml	CreateLandmarkFolder/form/OK	text	OK
+notifications.xml	CreateSubfolder/form/OK	text	OK
+notifications.xml	DayCycleTooManyKeyframes/okbutton	yestext	OK
+notifications.xml	DebitPermissionDetails/okbutton	yestext	OK
+notifications.xml	DeedLandToGroup/okcancelbuttons	yestext	OK
+notifications.xml	DeedLandToGroupWithContribution/okcancelbuttons	yestext	OK
+notifications.xml	DefaultObjectPermissions/okbutton	yestext	OK
+notifications.xml	DeleteClassified/okcancelbuttons	yestext	OK
+notifications.xml	DeleteFilteredItems/okcancelignore	yestext	OK
+notifications.xml	DeleteItems	#text	[QUESTION]
+notifications.xml	DeleteItems/form/Yes	text	OK
+notifications.xml	DeleteNotecard/okcancelbuttons	yestext	OK
+notifications.xml	DeleteOutfits/okcancelbuttons	yestext	OK
+notifications.xml	DisableAllTopObjects/okcancelbuttons	yestext	OK
+notifications.xml	DoNotDisturbModePay/form/Yes	text	OK
+notifications.xml	DoNotDisturbModeSet/okignore	yestext	OK
+notifications.xml	EnvCannotDeleteLastDayCycleKey/okbutton	yestext	OK
+notifications.xml	EnvUpdateRate/okbutton	yestext	OK
+notifications.xml	ErrorMessage	#text	[ERROR_MESSAGE]
+notifications.xml	ErrorMessage/okbutton	yestext	OK
+notifications.xml	EstateChangeCovenant/okcancelbuttons	yestext	OK
+notifications.xml	EstateKickUser/okcancelbuttons	yestext	OK
+notifications.xml	EstateObjectReturn/okcancelbuttons	yestext	OK
+notifications.xml	EstateParcelAccessOverride/okbutton	yestext	OK
+notifications.xml	EstateParcelEnvironmentOverride/okcancelbuttons	yestext	OK
+notifications.xml	ExperienceAcquireFailed/okbutton	yestext	OK
+notifications.xml	FacePasteFailed/okbutton	yestext	OK
+notifications.xml	FacePasteTexturePermissions/okbutton	yestext	OK
+notifications.xml	FailedToApplyGLTFNoCopyToMultiple/okbutton	yestext	OK
+notifications.xml	FailedToApplyTextureNoCopyToMultiple/okbutton	yestext	OK
+notifications.xml	FailedToGetBenefits/okbutton	yestext	OK
+notifications.xml	FavoritesOnLogin/okbutton	yestext	OK
+notifications.xml	FloaterNotFound/okbutton	yestext	OK
+notifications.xml	FlushMapVisibilityCaches/okcancelbuttons	yestext	OK
+notifications.xml	ForceCloseChatterBoxSession/okbutton	yestext	OK
+notifications.xml	ForceOwnerAuctionWarning/okcancelbuttons	yestext	OK
+notifications.xml	FreezeUser/form/OK	text	OK
+notifications.xml	FriendsAndGroupsOnly/okbutton	yestext	OK
+notifications.xml	GLTFLoadFailed/okbutton	yestext	OK
+notifications.xml	GLTFOpenSelection/okbutton	yestext	OK
+notifications.xml	GLTFSaveFailed/okbutton	yestext	OK
+notifications.xml	GLTFSaveSelection/okbutton	yestext	OK
+notifications.xml	GLTFUploadInProgress/okbutton	yestext	OK
+notifications.xml	GLTFUploadSelection/okbutton	yestext	OK
+notifications.xml	GeneralCertificateError/okbutton	yestext	OK
+notifications.xml	GeneralCertificateErrorShort/okbutton	yestext	OK
+notifications.xml	GenericAlert	#text	[MESSAGE]
+notifications.xml	GenericAlertOK	#text	[MESSAGE]
+notifications.xml	GenericAlertOK/okbutton	yestext	OK
+notifications.xml	GenericAlertYesCancel	#text	[MESSAGE]
+notifications.xml	GoToAuctionPage/okcancelbuttons	yestext	OK
+notifications.xml	GodDeleteAllObjectsByUser/okcancelbuttons	yestext	OK
+notifications.xml	GodDeleteAllScriptedObjectsByUser/okcancelbuttons	yestext	OK
+notifications.xml	GodDeleteAllScriptedPublicObjectsByUser/okcancelbuttons	yestext	OK
+notifications.xml	GodMessage	#text	[NAME] [MESSAGE]
+notifications.xml	GotoURL	#text	[MESSAGE] [URL]
+notifications.xml	GroupDepartError/okbutton	yestext	OK
+notifications.xml	HelpReportAbuseConfirm/okbutton	yestext	OK
+notifications.xml	IMSystemMessageTip	#text	[MESSAGE]
+notifications.xml	IMToast	#text	[MESSAGE]
+notifications.xml	ImageUploadResized/okignore	yestext	OK
+notifications.xml	InvalidFileExtension/okbutton	yestext	OK
+notifications.xml	JoinGroup	#text	[MESSAGE]
+notifications.xml	JoinGroupClosedEnrollment/okbutton	yestext	OK
+notifications.xml	JoinGroupError/okbutton	yestext	OK
+notifications.xml	JoinGroupErrorReason/okbutton	yestext	OK
+notifications.xml	JoinGroupInaccessible/okbutton	yestext	OK
+notifications.xml	JoinGroupInsufficientFunds/okbutton	yestext	OK
+notifications.xml	JoinGroupMaxGroups/okbutton	yestext	OK
+notifications.xml	JoinGroupTrialUser/okbutton	yestext	OK
+notifications.xml	JoinLandWarning/okcancelbuttons	yestext	OK
+notifications.xml	JoinedTooManyGroups/okbutton	yestext	OK
+notifications.xml	KRLVSafewordInvalid	#text	[REASON]
+notifications.xml	KickAllUsers/form/OK	text	OK
+notifications.xml	KickUser/form/OK	text	OK
+notifications.xml	KickUsersFromRegion/okcancelbuttons	yestext	OK
+notifications.xml	LandBuyAccessBlocked/okbutton	yestext	OK
+notifications.xml	LandBuyPass/okcancelbuttons	yestext	OK
+notifications.xml	LandClaimAccessBlocked/okbutton	yestext	OK
+notifications.xml	LandDivideWarning/okcancelbuttons	yestext	OK
+notifications.xml	LandmarkAlreadyExists/okbutton	yestext	OK
+notifications.xml	LandmarkLocationUnknown/okbutton	yestext	OK
+notifications.xml	LivePreviewUnavailable/okignore	yestext	OK
+notifications.xml	LivePreviewUnavailablePBR/okignore	yestext	OK
+notifications.xml	LoadPreviousReportScreenshot/okcancelbuttons	yestext	OK
+notifications.xml	LoginFailedNoNetwork/okbutton	yestext	OK
+notifications.xml	LoginFailedToParse/okbutton	yestext	OK
+notifications.xml	LoginPacketNeverReceived/form/OK	text	OK
+notifications.xml	LoginPacketNeverReceivedNoTP/form/OK	text	OK
+notifications.xml	MaterialImagesWereScaled/okignore	yestext	OK
+notifications.xml	MaturityChangeError/okbutton	yestext	OK
+notifications.xml	MediaFileDownloadUnsupported/okignore	yestext	OK
+notifications.xml	MerchantFolderActivationFailed/okbutton	yestext	OK
+notifications.xml	MerchantForceValidateListing/okignore	yestext	OK
+notifications.xml	MerchantListingFailed/okbutton	yestext	OK
+notifications.xml	MerchantPasteFailed/okbutton	yestext	OK
+notifications.xml	MerchantTransactionFailed/okbutton	yestext	OK
+notifications.xml	MerchantUnprocessableEntity/okbutton	yestext	OK
+notifications.xml	MessageEstate/form/OK	text	OK
+notifications.xml	MessageRegion/form/OK	text	OK
+notifications.xml	MessageTemplateNotFound/okbutton	yestext	OK
+notifications.xml	MissingAlert/okbutton	yestext	OK
+notifications.xml	MissingNotecardAssetID/okbutton	yestext	OK
+notifications.xml	MoveInventoryFromObject/okcancelignore	yestext	OK
+notifications.xml	MoveInventoryFromScriptedObject/okcancelignore	yestext	OK
+notifications.xml	MultipleFacesSelected/okcancelignore	yestext	OK
+notifications.xml	MustSpecifyGroupNoticeSubject/okbutton	yestext	OK
+notifications.xml	MuteByNameFailed/okbutton	yestext	OK
+notifications.xml	MuteLinden/okbutton	yestext	OK
+notifications.xml	MyOutfitsPasteFailed/okbutton	yestext	OK
+notifications.xml	NewAOCantContainNonASCII/okbutton	yestext	OK
+notifications.xml	NewAOSet/form/OK	text	OK
+notifications.xml	NoConnect/okbutton	yestext	OK
+notifications.xml	NoSupportGLTFShader/okbutton	yestext	OK
+notifications.xml	NoVoiceConnect-GIAB/okbutton	yestext	OK
+notifications.xml	NoVoiceConnect/okbutton	yestext	OK
+notifications.xml	NotAgeVerified/okignore	yestext	OK
+notifications.xml	NotAllowedToViewNotecard/okbutton	yestext	OK
+notifications.xml	ObjectMediaFailure/okbutton	yestext	OK
+notifications.xml	ObjectMessage	#text	[NAME]: [MESSAGE]
+notifications.xml	OfferTeleport/form/OK	text	OK
+notifications.xml	OfferTeleportFromGod/form/OK	text	OK
+notifications.xml	OnlyCopyContentsOfSingleItem/okcancelbuttons	yestext	OK
+notifications.xml	OptionalUpdateReady/okbutton	yestext	OK
+notifications.xml	OutboxFolderCreated/okignore	yestext	OK
+notifications.xml	OutboxImportComplete/okignore	yestext	OK
+notifications.xml	OutboxImportFailed/okbutton	yestext	OK
+notifications.xml	OutboxImportHadErrors/okbutton	yestext	OK
+notifications.xml	OutboxInitFailed/okbutton	yestext	OK
+notifications.xml	OutfitPhotoLoadError	#text	[REASON]
+notifications.xml	OutfitPhotoLoadError/okbutton	yestext	OK
+notifications.xml	OwnerCannotLeaveGroup/okbutton	yestext	OK
+notifications.xml	PROXY_INVALID_HTTP_HOST/okbutton	yestext	OK
+notifications.xml	PROXY_INVALID_SOCKS_HOST/okbutton	yestext	OK
+notifications.xml	PanelGroupApply	#text	[NEEDS_APPLY_MESSAGE] [WANT_APPLY_MESSAGE]
+notifications.xml	PathfindingCannotRebakeNavmesh/okbutton	yestext	OK
+notifications.xml	PathfindingLinksets_ChangeToFlexiblePath/okcancelignore	yestext	OK
+notifications.xml	PathfindingLinksets_MismatchOnRestricted/okcancelignore	yestext	OK
+notifications.xml	PathfindingLinksets_MismatchOnRestricted_MismatchOnVolume/okcancelignore	yestext	OK
+notifications.xml	PathfindingLinksets_MismatchOnVolume/okcancelignore	yestext	OK
+notifications.xml	PathfindingLinksets_WarnOnPhantom/okcancelignore	yestext	OK
+notifications.xml	PathfindingLinksets_WarnOnPhantom_MismatchOnRestricted/okcancelignore	yestext	OK
+notifications.xml	PathfindingLinksets_WarnOnPhantom_MismatchOnRestricted_MismatchOnVolume/okcancelignore	yestext	OK
+notifications.xml	PathfindingLinksets_WarnOnPhantom_MismatchOnVolume/okcancelignore	yestext	OK
+notifications.xml	PauseForUpdate/okbutton	yestext	OK
+notifications.xml	PayObjectFailed/okbutton	yestext	OK
+notifications.xml	PaymentBlockedButtonMismatch/okbutton	yestext	OK
+notifications.xml	PaymentFailure	#text	[MESSAGE]
+notifications.xml	PaymentReceived	#text	[MESSAGE]
+notifications.xml	PaymentSent	#text	[MESSAGE]
+notifications.xml	PreferenceChatClearLog/okcancelignore	yestext	OK
+notifications.xml	PreferenceChatDeleteTranscripts/okcancelignore	yestext	OK
+notifications.xml	PreferenceChatDeleteTranscriptsBusy/okbutton	yestext	OK
+notifications.xml	PreferenceChatPathChanged/okignore	yestext	OK
+notifications.xml	PreferredMaturityChanged/okbutton	yestext	OK
+notifications.xml	PresetAlreadyExists/okbutton	yestext	OK
+notifications.xml	ProblemImportingEstateCovenant/okbutton	yestext	OK
+notifications.xml	ProfileDeletePick/okcancelbuttons	yestext	OK
+notifications.xml	PromptGoToCurrencyPage/okcancelbuttons	yestext	OK
+notifications.xml	PromptGoToEventsPage/okcancelbuttons	yestext	OK
+notifications.xml	PromptMFAToken	#text	[MESSAGE]
+notifications.xml	PromptMFATokenWithSave	#text	[MESSAGE]
+notifications.xml	PromptMissingSubjMsg/okcancelbuttons	yestext	OK
+notifications.xml	PublishClassified/okcancelbuttons	yestext	OK
+notifications.xml	PurgeSelectedItems/okcancelbuttons	yestext	OK
+notifications.xml	ReclaimLandChanged/okbutton	yestext	OK
+notifications.xml	ReflectionProbeApplied/okcancelignore	yestext	OK
+notifications.xml	RegionEntryAccessBlocked/okbutton	yestext	OK
+notifications.xml	RegionEntryAccessBlocked_PreferencesOutOfSync/okbutton	yestext	OK
+notifications.xml	RegionMaturityChange/okbutton	yestext	OK
+notifications.xml	RegionTPAccessBlocked/okbutton	yestext	OK
+notifications.xml	RegionTPAccessBlocked_NotifyAdultsOnly/okbutton	yestext	OK
+notifications.xml	RegionTPSpecialUsageBlocked/okbutton	yestext	OK
+notifications.xml	ReleaseLandWarning/okcancelbuttons	yestext	OK
+notifications.xml	RemoveBanAbilityWarning/okbutton	yestext	OK
+notifications.xml	RemoveFromFriends/okcancelbuttons	yestext	OK
+notifications.xml	RemoveMultipleFromFriends/okcancelbuttons	yestext	OK
+notifications.xml	RenameAOMustBeASCII/okbutton	yestext	OK
+notifications.xml	RenameGesture/form/OK	text	OK
+notifications.xml	RenameItem/form/OK	text	OK
+notifications.xml	RenameLandmark/form/OK	text	OK
+notifications.xml	RenameOutfit/form/OK	text	OK
+notifications.xml	ReplaceAttachment/form/Yes	text	OK
+notifications.xml	RequiredUpdate/okbutton	yestext	OK
+notifications.xml	ReturnAllTopObjects/okcancelbuttons	yestext	OK
+notifications.xml	ReturnObjectsDeededToGroup/okcancelbuttons	yestext	OK
+notifications.xml	ReturnObjectsNotOwnedByGroup/okcancelbuttons	yestext	OK
+notifications.xml	ReturnObjectsNotOwnedBySelf/okcancelbuttons	yestext	OK
+notifications.xml	ReturnObjectsNotOwnedByUser/okcancelbuttons	yestext	OK
+notifications.xml	ReturnObjectsOwnedBySelf/okcancelbuttons	yestext	OK
+notifications.xml	ReturnObjectsOwnedByUser/okcancelbuttons	yestext	OK
+notifications.xml	ReturnToOwner/okcancelignore	yestext	OK
+notifications.xml	RiggedMeshAttachedToHUD/okignore	yestext	OK
+notifications.xml	S24BakeBrdfLutFailure/okbutton	yestext	OK
+notifications.xml	S24BakeBrdfLutSuccess/okbutton	yestext	OK
+notifications.xml	S24PurgeTextureCache/okcancelbuttons	yestext	OK
+notifications.xml	SLM_UPDATE_FOLDER	#text	[MESSAGE]
+notifications.xml	SOCKS_AUTH_FAIL/okbutton	yestext	OK
+notifications.xml	SOCKS_BAD_CREDS/okbutton	yestext	OK
+notifications.xml	SOCKS_CONNECT_ERROR/okbutton	yestext	OK
+notifications.xml	SOCKS_HOST_CONNECT_FAILED/okbutton	yestext	OK
+notifications.xml	SOCKS_INVALID_HOST/okbutton	yestext	OK
+notifications.xml	SOCKS_NOT_ACCEPTABLE/okbutton	yestext	OK
+notifications.xml	SOCKS_NOT_PERMITTED/okbutton	yestext	OK
+notifications.xml	SOCKS_UDP_FWD_NOT_GRANTED/okbutton	yestext	OK
+notifications.xml	SOCKS_UNKNOWN_STATUS/okbutton	yestext	OK
+notifications.xml	SameFolderRequired/okbutton	yestext	OK
+notifications.xml	SaveMaterialAs/form/OK	text	OK
+notifications.xml	SaveOutfitAs/form/OK	text	OK
+notifications.xml	SaveSettingAs/form/OK	text	OK
+notifications.xml	SaveUIHueProfileAs/form/OK	text	OK
+notifications.xml	SaveWearableAs/form/OK	text	OK
+notifications.xml	ScriptCannotUndo/okcancelbuttons	yestext	OK
+notifications.xml	SetPickLocation/okbutton	yestext	OK
+notifications.xml	ShadowsConfirm/okcancelbuttons	yestext	OK
+notifications.xml	ShareItemsConfirmation/okcancelbuttons	yestext	OK
+notifications.xml	StartRegionEmpty/okbutton	yestext	OK
+notifications.xml	StockPasteFailed/okbutton	yestext	OK
+notifications.xml	SystemMessage	#text	[MESSAGE]
+notifications.xml	SystemMessageTip	#text	[MESSAGE]
+notifications.xml	TeleportEntryAccessBlocked/okbutton	yestext	OK
+notifications.xml	TeleportEntryAccessBlocked_PreferencesOutOfSync/okbutton	yestext	OK
+notifications.xml	TeleportRequestPrompt/form/OK	text	OK
+notifications.xml	TextChatIsMutedByModerator/okbutton	yestext	OK
+notifications.xml	ThumbnailDimentionsLimit/okbutton	yestext	OK
+notifications.xml	ThumbnailInsufficientPermissions/okbutton	yestext	OK
+notifications.xml	ThumbnailOutfitPhoto/okbutton	yestext	OK
+notifications.xml	ThumbnailSelectionTooLarge/okbutton	yestext	OK
+notifications.xml	TooManyPrimsSelected/okbutton	yestext	OK
+notifications.xml	TooManyScriptsSelected/okbutton	yestext	OK
+notifications.xml	TooManyTeleportOffers/okbutton	yestext	OK
+notifications.xml	TooMuchObjectInventorySelected/okbutton	yestext	OK
+notifications.xml	TutorialNotFound/okbutton	yestext	OK
+notifications.xml	UnFreezeUser/form/OK	text	OK
+notifications.xml	UnableToCreateGroup/okbutton	yestext	OK
+notifications.xml	UnableToLoadMaterial/okbutton	yestext	OK
+notifications.xml	UnableToLoadNotecardAsset/okbutton	yestext	OK
+notifications.xml	VoiceEffectsNotSupported/okignore	yestext	OK
+notifications.xml	VoiceEffectsWillExpire/okignore	yestext	OK
+notifications.xml	VoiceIsMutedByModerator/okbutton	yestext	OK
+notifications.xml	WebLaunchExternalTarget/okcancelignore	yestext	OK
+notifications.xml	WebLaunchJoinNow/okcancelignore	yestext	OK
+notifications.xml	WebLaunchLSLGuide/okcancelignore	yestext	OK
+notifications.xml	WebLaunchQAWiki/okcancelignore	yestext	OK
+notifications.xml	WebLaunchSecurityIssues/okcancelignore	yestext	OK
+notifications.xml	WebLaunchSupportWiki/okcancelignore	yestext	OK
+outfit_accordion_tab.xml		title	MOCKUP TAB
+panel_avatar_list_item.xml	FormatDays	#text	[COUNT]d
+panel_avatar_list_item.xml	FormatSeconds	#text	[COUNT]s
+panel_avatar_tag.xml	msg_caption/sender_tag_name	#text	Angela Tester
+panel_avatar_tag.xml	msg_text	#text	The quick brown fox jumps over the lazy dog.
+panel_chat_header_kv.xml		label	im_header
+panel_chat_header_kv.xml	user_name	value	TestString PleaseIgnore
+panel_dir_land.xml	areacheck_symbol	#text	m²
+panel_dir_land.xml	results/per_meter	label	L$/m²
+panel_edit_shape.xml	height_label_color	#text	White_50
+panel_edit_shape.xml	height_value_label_color	#text	White
+panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/details panel/OwnerText	#text	Kyle
+panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/location panel/LocationTextText	#text	someplace
+panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/marketplace panel/LocationTextText	#text	someplace
+panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/title panel/experience_title	value	Kyle's Superhero RPG
+panel_experience_list_item.xml	experience_name	#text	Dummy Name
+panel_experience_search.xml	maturity_icon_adult	#text	"Parcel_R_Light"
+panel_experience_search.xml	maturity_icon_general	#text	"Parcel_PG_Light"
+panel_experience_search.xml	maturity_icon_moderate	#text	"Parcel_M_Light"
+panel_group_notify.xml		label	instant_message
+panel_group_notify.xml	header	label	header
+panel_group_notify.xml	message	value	message
+panel_instant_message.xml		label	im_panel
+panel_instant_message.xml	im_header	label	im_header
+panel_instant_message.xml	im_header/user_name	value	TestString PleaseIgnore (testing plsignore)
+panel_inventory_gallery_item.xml	text_bg_panel/item_name	#text	Item name, folder name.
+panel_landmark_info.xml	acquired_date	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [year,datetime,slt]
+panel_landmark_info.xml	acquired_date_ampm	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+panel_landmark_info.xml	place_scroll/scrolling_panel/parcel_owner	value	TempOwner
+panel_landmark_info.xml	place_scroll/scrolling_panel/parcel_title	value	SampleParcel, Name Long
+panel_landmark_info.xml	place_scroll/scrolling_panel/region_title	#text	Region: [REGIONAMEPOS]
+panel_login.xml	forgot_password_url	#text	http://secondlife.com/account/request.php
+panel_login.xml	main_stack/center_stage/ui_stack/ui_container/login_stack/grid_panel/grid_text	#text	Grid
+panel_login.xml	sign_up_url	#text	https://join.secondlife.com/
+panel_main_inventory.xml	default_mode_btn	#text	Multi_Folder_Mode
+panel_main_inventory.xml	single_folder_mode_btn	#text	Single_Folder_Mode
+panel_main_inventory.xml	top_stack/filter_layout_panel/search_type/UUID	label	UUID
+panel_main_inventory_kv.xml	default_mode_btn	#text	Multi_Folder_Mode
+panel_main_inventory_kv.xml	single_folder_mode_btn	#text	Single_Folder_Mode
+panel_main_inventory_kv.xml	top_stack/filter_layout_panel/search_type/UUID	label	UUID
+panel_notification.xml		label	notification_panel
+panel_notification.xml	control_panel	label	control_panel
+panel_notification.xml	info_panel	label	info_panel
+panel_notification_list_item.xml		title	panel_notification_list_item
+panel_notification_list_item.xml	panel_total_view/item_vertical_stack/layout_panel_condensed_view/panel_condensed_view/horizontal_stack/layout_panel_middle/main_info_panel/notification_title_panel/notification_title	#text	Group Name:Notice Title N o t i c e T i t l e N o t i c e T i t l e N o t i c e T i t l e N oticeTitle
+panel_notification_list_item.xml	panel_total_view/item_vertical_stack/layout_panel_condensed_view/panel_condensed_view/horizontal_stack/layout_panel_middle/main_info_panel/sender_time_panel/sender_or_fee_box	#text	Sender: "Resident R e s i d e n t R e s i d e n t"
+panel_notification_list_item.xml	panel_total_view/item_vertical_stack/layout_panel_expanded_view/panel_expanded_view/horizontal_stack/layout_panel_middle_exp/main_info_panel_expanded/attachment_panel/attachment_text	#text	Attachment goes here b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a b l a bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla. bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla bla .
+panel_notification_list_item.xml	panel_total_view/item_vertical_stack/layout_panel_expanded_view/panel_expanded_view/horizontal_stack/layout_panel_middle_exp/main_info_panel_expanded/button_panel/info_btn	label	Info
+panel_notification_list_item.xml	panel_total_view/item_vertical_stack/layout_panel_expanded_view/panel_expanded_view/horizontal_stack/layout_panel_middle_exp/main_info_panel_expanded/notification_title_panel_exp/group_name_exp	#text	Group Name Group Name Group Na m e e
+panel_notification_list_item.xml	panel_total_view/item_vertical_stack/layout_panel_expanded_view/panel_expanded_view/horizontal_stack/layout_panel_middle_exp/main_info_panel_expanded/notification_title_panel_exp/notification_title_exp	#text	Notice Title Notice Title N o t i c e T i t l e N o t i c e T i t l e
+panel_notification_list_item.xml	panel_total_view/item_vertical_stack/layout_panel_expanded_view/panel_expanded_view/horizontal_stack/layout_panel_middle_exp/main_info_panel_expanded/sender_time_panel_exp/sender_or_fee_box_exp	#text	Sender: "Resident R e s i d e n t R e s i d e n t"
+panel_notify_textbox.xml		label	instant_message
+panel_notify_textbox.xml	control_panel	label	control_panel
+panel_notify_textbox.xml	textbox_panel	label	info_panel
+panel_notify_textbox.xml	textbox_panel/message	value	message
+panel_online_status_toast.xml		label	friend_online_status
+panel_outfit_edit.xml	header_panel/outfit_name_and_status/curr_outfit_name	value	[Current Outfit]
+panel_outfit_gallery_item.xml	text_bg_panel/outfit_name	#text	Summer hipster, Pierce Pierce Pierce Pierce
+panel_place_profile.xml	acquired_date	#text	[wkday,datetime,local] [mth,datetime,local] [day,datetime,local] [hour,datetime,local]:[min,datetime,local]:[second,datetime,local] [year,datetime,local]
+panel_place_profile.xml	acquired_date_ampm	#text	[wkday,datetime,local] [mth,datetime,local] [day,datetime,local] [hour12,datetime,local]:[min,datetime,local]:[second,datetime,local] [ampm,datetime,local] [year,datetime,local]
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/estate_information_tab/estate_information_panel/estate_owner	value	Testing owner name length with long name
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/region_information_tab	title	Region
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/region_information_tab/region_information_panel/region_group	#text	The Mighty Moose of mooseville soundvillemoose
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/region_information_tab/region_information_panel/region_name	value	Mooseland
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/region_information_tab/region_information_panel/region_name_label	value	Region:
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/region_information_tab/region_information_panel/region_owner	value	moose Van Moose extra long name moose
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/region_information_tab/region_information_panel/region_type	value	Moose
+panel_place_profile.xml	place_scroll/scrolling_panel/parcel_owner	value	Alex Superduperlongenamenton
+panel_place_profile.xml	place_scroll/scrolling_panel/parcel_title	value	SampleParcel
+panel_place_profile.xml	place_scroll/scrolling_panel/region_title	#text	Region: [REGIONAMEPOS]
+panel_prim_media_controls.xml	control_background_image_name	#text	Inspector_Background
+panel_profile_secondlife.xml	image_stack/badge_layout/badge_text	value	Badge Tester
+panel_region_access.xml	tabs/allowed_groups_panel/allowed_group_search_panel	label	top_panel
+panel_region_access.xml	tabs/allowed_panel/allowed_search_panel	label	top_panel
+panel_region_access.xml	tabs/banned_panel/banned_search_panel	label	top_panel
+panel_region_covenant.xml	region_landtype_text	#text	Mainland / Homestead
+panel_region_covenant.xml	region_name_text	#text	Erica
+panel_region_covenant.xml	region_section_lbl	#text	Region
+panel_region_debug.xml	region_text_lbl	#text	Region:
+panel_region_general.xml		label	Region
+panel_region_general.xml	region_text_lbl	#text	Region:
+panel_region_terrain.xml	region_text_lbl	#text	Region:
+panel_region_terrain_texture_transform.xml	region_text_lbl	#text	Region:
+panel_script_ed.xml	compile_target/compile_target_luau	label	Lua
+panel_script_ed_kv.xml	compile_target/compile_target_luau	label	Lua
+panel_script_question_toast.xml		label	script_question_panel
+panel_script_question_toast.xml	buttons_panel	label	buttons_panel
+panel_scrolling_param.xml	param slider	label	[DESC]
+panel_scrolling_param.xml	reset	label	Reset
+panel_scrolling_param_base.xml	param slider	label	[DESC]
+panel_snapshot_local.xml	local_format_combo	label	Format
+panel_snapshot_local.xml	local_format_combo/JPEG	label	JPEG
+panel_snapshot_local.xml	local_format_label	#text	Format:
+panel_snapshot_postcard.xml	title	#text	E-mail
+panel_status_bar.xml	TimeText	#text	24:00 AM PST
+panel_status_bar.xml	time	#text	[hour, datetime, slt]:[min, datetime, slt] [timezone,datetime, slt]
+panel_status_bar.xml	timeTooltip	#text	[weekday, datetime, slt], [day, datetime, slt] [month, datetime, slt] [year, datetime, slt]
+panel_status_bar.xml	time_ampm	#text	[hour12, datetime, slt]:[min, datetime, slt] [ampm, datetime, slt] [timezone,datetime, slt]
+panel_sys_well_item.xml		title	sys_well_item
+panel_sys_well_item.xml	title	#text	Beware the trout. BEWARE! THE! TROUT!
+panel_toast.xml	wrapper_panel	label	wrapper_panel
+panel_toast.xml	wrapper_panel/toast_text	#text	Toast text;
+panel_volume_pulldown.xml	Media Volume	label	Media
+sidepanel_appearance.xml	panel_currentlook/currentlook_name	#text	MyOutfit With a really Long Name like MOOSE
+sidepanel_item_info.xml	acquiredDate	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [year,datetime,slt]
+sidepanel_item_info.xml	acquiredDateAMPM	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+sidepanel_item_info.xml	main_stack/layout_item_details/LabelCreatorName	#text	TestString PleaseIgnore
+sidepanel_item_info.xml	main_stack/layout_item_details/LabelOwnerName	#text	TestString PleaseIgnore
+sidepanel_item_info_kv.xml	LabelCreatorName	#text	TestString PleaseIgnore
+sidepanel_item_info_kv.xml	LabelOwnerName	#text	TestString PleaseIgnore
+sidepanel_item_info_kv.xml	acquiredDate	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [year,datetime,slt]
+sidepanel_item_info_kv.xml	acquiredDateAMPM	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+sidepanel_task_info.xml	properties_panel/Owner Name	#text	TestString PleaseIgnore
+strings.xml	/bow	#text	/bow
+strings.xml	/clap	#text	/clap
+strings.xml	/count	#text	/count
+strings.xml	/extinguish	#text	/extinguish
+strings.xml	/kmb	#text	/kmb
+strings.xml	/muscle	#text	/muscle
+strings.xml	/no	#text	/no
+strings.xml	/no!	#text	/no!
+strings.xml	/paper	#text	/paper
+strings.xml	/pointme	#text	/pointme
+strings.xml	/pointyou	#text	/pointyou
+strings.xml	/rock	#text	/rock
+strings.xml	/scissor	#text	/scissor
+strings.xml	/smoke	#text	/smoke
+strings.xml	/stretch	#text	/stretch
+strings.xml	/whistle	#text	/whistle
+strings.xml	/yes	#text	/yes
+strings.xml	/yes!	#text	/yes!
+strings.xml	AM	#text	AM
+strings.xml	AMDDriverPage	#text	http://support.amd.com/us/Pages/AMDSupportHub.aspx
+strings.xml	APP_NAME	#text	Kirstens S24
+strings.xml	AboutHeader	#text	[CHANNEL] [VIEWER_VERSION_0].[VIEWER_VERSION_1].[VIEWER_VERSION_2].[VIEWER_VERSION_3] ([ADDRESS_SIZE]bit) [[VIEWER_RELEASE_NOTES_URL] [ReleaseNotes]]
+strings.xml	AditiGridLabelShort	#text	Aditi (beta)
+strings.xml	Alt	#text	Alt
+strings.xml	AvatarBirthDateFormatFull	#text	[mthnum,datetime,slt]/[day,datetime,slt]/[year,datetime,slt]
+strings.xml	AvatarBirthDateFormatShort	#text	[mthnum,datetime,slt]/[day,datetime,slt]
+strings.xml	Backsp	#text	Backsp
+strings.xml	CAPITALIZED_APP_NAME	#text	KIRSTENS S24
+strings.xml	CapsLock	#text	CapsLock
+strings.xml	Chaplin	#text	Chaplin
+strings.xml	Command_AO_Label	#text	AO
+strings.xml	Command_MarketplaceListings_Label	#text	Marketplace
+strings.xml	Command_Marketplace_Label	#text	Marketplace
+strings.xml	Command_Performance_Label	#text	Tune-Up
+strings.xml	Ctrl	#text	Ctrl
+strings.xml	Del	#text	Del
+strings.xml	End	#text	End
+strings.xml	Enter	#text	Enter
+strings.xml	Esc	#text	Esc
+strings.xml	Home	#text	Home
+strings.xml	IMMainland	#text	mainland
+strings.xml	IM_moderator_label	#text	(Moderator)
+strings.xml	Ins	#text	Ins
+strings.xml	IntelDriverPage	#text	http://www.intel.com/p/en_US/support/detect/graphics
+strings.xml	InventoryFolderDebug	#text	( F:[FOLDER_COUNT] I:[ITEMS_COUNT] V:[VERSION] DC:[VIEWER_DESCENDANT_COUNT]/[SERVER_DESCENDANT_COUNT] )
+strings.xml	KBCtrl	#text	Ctrl
+strings.xml	KBShift	#text	Shift
+strings.xml	LSLTipText_llGetMemoryLimit	#text	integer llGetMemoryLimit()
+strings.xml	LSLTipText_llSetContentType	#text	llSetContentType(key id, integer content_type)
+strings.xml	LSLTipText_llSetLinkCamera	#text	llSetLinkCamera(integer link, vector eye, vector at)
+strings.xml	LSLTipText_llSetMemoryLimit	#text	integer llSetMemoryLimit(integer mem)
+strings.xml	Mainland / Homestead	#text	Mainland / Homestead
+strings.xml	MarketplaceURL	#text	https://marketplace.[MARKETPLACE_DOMAIN_NAME]/
+strings.xml	MarketplaceURL_CreateStore	#text	http://community.secondlife.com/t5/English-Knowledge-Base/Selling-in-the-Marketplace/ta-p/700193#Section_.3
+strings.xml	MarketplaceURL_Dashboard	#text	https://marketplace.[MARKETPLACE_DOMAIN_NAME]/merchants/store/dashboard
+strings.xml	MarketplaceURL_Imports	#text	https://marketplace.[MARKETPLACE_DOMAIN_NAME]/merchants/store/imports
+strings.xml	MarketplaceURL_LearnMore	#text	https://marketplace.[MARKETPLACE_DOMAIN_NAME]/learn_more
+strings.xml	Metal	#text	Metal
+strings.xml	NvidiaDriverPage	#text	http://www.nvidia.com/Download/index.aspx?lang=en-us
+strings.xml	Ok	#text	OK
+strings.xml	PAD_BUTTON0	#text	PAD_BUTTON0
+strings.xml	PAD_BUTTON1	#text	PAD_BUTTON1
+strings.xml	PAD_BUTTON10	#text	PAD_BUTTON10
+strings.xml	PAD_BUTTON11	#text	PAD_BUTTON11
+strings.xml	PAD_BUTTON12	#text	PAD_BUTTON12
+strings.xml	PAD_BUTTON13	#text	PAD_BUTTON13
+strings.xml	PAD_BUTTON14	#text	PAD_BUTTON14
+strings.xml	PAD_BUTTON15	#text	PAD_BUTTON15
+strings.xml	PAD_BUTTON2	#text	PAD_BUTTON2
+strings.xml	PAD_BUTTON3	#text	PAD_BUTTON3
+strings.xml	PAD_BUTTON4	#text	PAD_BUTTON4
+strings.xml	PAD_BUTTON5	#text	PAD_BUTTON5
+strings.xml	PAD_BUTTON6	#text	PAD_BUTTON6
+strings.xml	PAD_BUTTON7	#text	PAD_BUTTON7
+strings.xml	PAD_BUTTON8	#text	PAD_BUTTON8
+strings.xml	PAD_BUTTON9	#text	PAD_BUTTON9
+strings.xml	PAD_CENTER	#text	PAD_CENTER
+strings.xml	PAD_DEL	#text	PAD_DEL
+strings.xml	PAD_DIVIDE	#text	PAD_DIVIDE
+strings.xml	PAD_DOWN	#text	PAD_DOWN
+strings.xml	PAD_END	#text	PAD_END
+strings.xml	PAD_Enter	#text	PAD_Enter
+strings.xml	PAD_HOME	#text	PAD_HOME
+strings.xml	PAD_INS	#text	PAD_INS
+strings.xml	PAD_LEFT	#text	PAD_LEFT
+strings.xml	PAD_PGDN	#text	PAD_PGDN
+strings.xml	PAD_PGUP	#text	PAD_PGUP
+strings.xml	PAD_RIGHT	#text	PAD_RIGHT
+strings.xml	PAD_UP	#text	PAD_UP
+strings.xml	PDT	#text	PDT
+strings.xml	PM	#text	PM
+strings.xml	PST	#text	PST
+strings.xml	PanelDirEventsDateText	#text	[mthnum,datetime,slt]/[day,datetime,slt]
+strings.xml	Pathfinding_Wiki_URL	#text	http://wiki.secondlife.com/wiki/Pathfinding_Tools_in_the_Second_Life_Viewer
+strings.xml	PgDn	#text	PgDn
+strings.xml	PgUp	#text	PgUp
+strings.xml	Pigment	#text	Pigment
+strings.xml	PremiumMembership	#text	Premium
+strings.xml	Premium_PlusMembership	#text	Premium Plus
+strings.xml	RELEASE_NOTES_BASE_URL	#text	https://sourceforge.net/projects/kirstensviewers/files/
+strings.xml	SECOND_LIFE	#text	Second Life
+strings.xml	SECOND_LIFE_GRID	#text	Second Life Grid
+strings.xml	Sepia	#text	Sepia
+strings.xml	Shift	#text	Shift
+strings.xml	Space	#text	Space
+strings.xml	Tab	#text	Tab
+strings.xml	ViewerDownloadURL	#text	http://secondlife.com/download
+strings.xml	accel-win-alt	#text	Alt+
+strings.xml	accel-win-control	#text	Ctrl+
+strings.xml	accel-win-shift	#text	Shift+
+strings.xml	afk	#text	afk
+strings.xml	create_account_url	#text	http://join.secondlife.com/?sourceid=[sourceid]
+strings.xml	dance1	#text	dance1
+strings.xml	dance2	#text	dance2
+strings.xml	dance3	#text	dance3
+strings.xml	dance4	#text	dance4
+strings.xml	dance5	#text	dance5
+strings.xml	dance6	#text	dance6
+strings.xml	dance7	#text	dance7
+strings.xml	dance8	#text	dance8
+strings.xml	dateTimeAM	#text	AM
+strings.xml	dateTimeDayFormat	#text	[MDAY]
+strings.xml	dateTimePM	#text	PM
+strings.xml	folder	#text	folder
+strings.xml	lindenhomes_get_home_url	#text	https://secondlife.com/land/lindenhomes/member.php
+strings.xml	lindenhomes_my_home_url	#text	https://land.secondlife.com/en-Us/lindenhomes/my-home.php
+strings.xml	membership_url	#text	https://secondlife.com/my/account/membership.php
+strings.xml	no_voice_morphing_faq_url	#text	https://lindenlab.freshdesk.com/support/solutions/articles/31000173560-webrtc-update-for-voice-chat-faq/
+strings.xml	ok	#text	OK
+strings.xml	premium_voice_morphing_url	#text	https://secondlife.com/destination/voice-morphing-premium
+strings.xml	symbolic link	#text	link
+strings.xml	voice_morphing_url	#text	https://secondlife.com/destination/voice-island

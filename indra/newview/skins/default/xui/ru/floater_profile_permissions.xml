@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="profile_permissions"><button name="perms_btn_ok" label="ОК" /><button name="perms_btn_cancel" label="Отмена" /><text name="perm_description" value="Разрешить жителю:" /><check_box name="online_check" label="Видеть, когда я в сети" /><check_box name="map_check" label="Находить меня на карте мира" /><check_box name="objects_check" label="Менять, удалять и брать мои объекты" /></floater>

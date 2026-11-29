@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_web" label="Sieć"><button name="back_btn" tool_tip="Wstecz" /><button name="forward_btn" tool_tip="Do przodu" /><button name="home_btn" tool_tip="Strona wyszukiwania" /></panel>

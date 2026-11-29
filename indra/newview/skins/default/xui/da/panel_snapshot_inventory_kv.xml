@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_inventory"><panel name="state_holder"><text name="title">Beholdning</text><button name="cancel_btn" label="Annullér" /><button name="save_btn" label="Gem" /></panel></panel>

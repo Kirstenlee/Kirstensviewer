@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="associate listing" title="Tilknyt annonce"><button name="OK" label="Ok" /><button name="Cancel" label="Annullér" /><text name="message">Annonce-id:</text><line_editor name="listing_id">Skriv id her</line_editor></floater>

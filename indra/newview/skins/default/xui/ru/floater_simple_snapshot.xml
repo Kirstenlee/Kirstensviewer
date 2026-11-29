@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="simple_snapshot" title="СНИМОК ВЕЩИ"><button name="save_btn" label="Сохранить" /><button name="cancel_btn" label="Отмена" /><button name="new_snapshot_btn" label="Снять фото" /></floater>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="save_settings_menu"><menu_item_check name="save_settings" label="Gem" /><menu_item_check name="save_as_new_settings" label="Gem som" /><menu_item_check name="commit_changes" label="Gem ændringer" /><menu_item_check name="apply_local" label="Anvend kun på mig selv" /><menu_item_check name="apply_parcel" label="Anvend på parcel" /><menu_item_check name="apply_region" label="Anvend på region" /></toggleable_menu>

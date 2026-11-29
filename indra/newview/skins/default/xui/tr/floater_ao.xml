@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="Animasyon Değiştirici"><floater.string name="ao_no_sets_loaded">Yüklü Set Yok</floater.string><floater.string name="ao_no_animations_loaded">Yüklü Animasyon Yok</floater.string><floater.string name="ao_dnd_only_on_full_interface">Animasyon not kartını yalnızca tam arayüz penceresine sürükleyip bırakabilirsiniz. Açmak için Düzenleyici düğmesine basın.</floater.string></floater>

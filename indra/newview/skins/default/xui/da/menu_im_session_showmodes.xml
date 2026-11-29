@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_modes"><menu_item_check name="compact_view" label="Kompakt visning" /><menu_item_check name="expanded_view" label="Udvidet visning" /><menu_item_check name="IMShowTime" label="Vis tidspunkt" /><menu_item_check name="IMShowNamesForP2PConv" label="Vis navne i samtaler mellem to" /></toggleable_menu>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+  legacy_header_height="18"
+  can_resize="true"
+  height="720"
+  layout="topleft"
+  min_height="500"
+  min_width="520"
+  name="script ed float"
+  help_topic="script_ed_float"
+  save_rect="true"
+  title="SCRIPT: NEW SCRIPT"
+  width="640">
+  <floater.string
+    name="not_allowed">
+    You can not view or edit this script, since it has been set as &quot;no copy&quot; or &quot;no modify&quot;. You need these permissions to view or edit a script.
+  </floater.string>
+  <floater.string
+    name="script_running">
+    Running
+  </floater.string>
+  <floater.string
+    name="Title">
+    Script Editor: [NAME]
+  </floater.string>
+  <floater.string
+    name="experience_enabled">
+    Uncheck to remove the current experience
+  </floater.string>
+  <floater.string
+    name="no_experiences">
+    You are not authorized for any experiences
+  </floater.string>
+  <floater.string
+    name="add_experiences">
+    Select to add an experience
+  </floater.string>
+  <floater.string
+    name="show_experience_profile">
+    Click to view the experience profile
+  </floater.string>
+  <floater.string
+    name="loading">
+    Loading...
+  </floater.string>
+
+  <!-- The S24 Script window for a script inside an object. The body is the S24 script panel (panel_script_ed_kv.xml): one
+       custom-drawn view with the real script editor in it. There is no pop-out button: Edit Outside covers that. -->
+  <panel
+    bevel_style="none"
+    follows="left|top|right|bottom"
+    height="698"
+    layout="topleft"
+    left="0"
+    name="script ed panel"
+    top="22"
+    width="640" />
+
+  <!-- the object name, the running switch, Reset and the experience controls: the classic controls, kept as state; the view
+       draws them and presses them -->
+  <text
+   type="string"
+   length="1"
+   follows="left|top"
+   width="100"
+   font="SansSerif"
+   height="18"
+   layout="topleft"
+   left="0"
+   name="obj_name"
+   top="0"
+   visible="false">
+    Object name
+  </text>
+  <button
+    follows="left|top"
+    height="23"
+    label="Reset"
+    label_selected="Reset"
+    layout="topleft"
+    name="Reset"
+    left="0"
+    top="0"
+    visible="false"
+    width="85" />
+  <check_box
+    left="0"
+    top="0"
+    enabled="false"
+    follows="left|top"
+    font="SansSerif"
+    height="18"
+    initial_value="true"
+    label="Running"
+    layout="topleft"
+    name="running"
+    visible="false"
+    width="205" />
+  <check_box
+    width="130"
+    height="21"
+    enabled="false"
+    left="0"
+    top="0"
+    layout="topleft"
+    follows="left|top"
+    label="Use Experience:"
+    name="enable_xp"
+    visible="false"/>
+  <combo_box
+    label=""
+    top="0"
+    left="0"
+    width="100"
+    layout="topleft"
+    follows="left|top"
+    visible="false"
+    name="Experiences..."/>
+  <button
+    label="&gt;"
+    name="view_profile"
+    height="23"
+    width="23"
+    left="0"
+    layout="topleft"
+    top="0"
+    follows="left|top"
+    visible="false"/>
+</floater>

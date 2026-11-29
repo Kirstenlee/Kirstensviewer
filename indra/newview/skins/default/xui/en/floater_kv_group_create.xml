@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="false"
+ height="570"
+ layout="topleft"
+ name="kv_group_create"
+ help_topic="group_creation"
+ single_instance="true"
+ save_rect="true"
+ title="Create Group"
+ width="370">
+
+  <!-- One custom-drawn view (kvgroupcreate.cpp, KVGroupCreateView). The window has one fixed size. -->
+  <kv_group_create_view
+   follows="all"
+   height="548"
+   layout="topleft"
+   left="0"
+   name="create_view"
+   top="22"
+   width="370" />
+
+  <!-- the three text boxes: the view puts them in its cards and hides them otherwise -->
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="35"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="group_name"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="40"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="pic_key"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <text_editor
+   follows="left|top"
+   height="50"
+   layout="topleft"
+   left="0"
+   max_length="511"
+   bg_focus_color="0.03 0.06 0.10 1"
+   bg_readonly_color="0.03 0.06 0.10 1"
+   bg_writeable_color="0.02 0.04 0.07 1"
+   border_visible="false"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   name="charter"
+   top="0"
+   visible="false"
+   width="100"
+   word_wrap="true" />
+
+</floater>

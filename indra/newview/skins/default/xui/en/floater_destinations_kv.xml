@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- S24 Destinations: kvdestinations.cpp draws the window and places the web page in its frame. -->
+<floater
+ positioning="cascading"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_close="true"
+ can_resize="true"
+ min_height="565"
+ min_width="620"
+ height="900"
+ layout="topleft"
+ name="Destinations"
+ single_instance="true"
+ help_topic="destinations"
+ save_rect="true"
+ save_visibility="true"
+ title="S24 Destinations"
+ width="1080">
+    <kv_destinations_view
+      follows="all"
+      layout="topleft"
+      left="0"
+      top="22"
+      width="1080"
+      height="878"
+      name="destinations_view"/>
+    <web_browser
+      follows="all"
+      layout="topleft"
+      left="13"
+      top="150"
+      width="1054"
+      height="700"
+      name="destination_guide_contents"
+      trusted_content="true"/>
+</floater>

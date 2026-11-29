@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Copy Paste Size Menu"><menu_item_call name="psr_copy" label="全部複製" /><menu_item_call name="size_copy" label="複製大小" /><menu_item_call name="psr_paste" label="全部貼上" /><menu_item_call name="size_paste" label="貼上大小" /></toggleable_menu>

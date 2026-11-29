@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Search" title="S24 検索"><line_editor name="kv_search" label="Second Life を検索して Enter キーを押す" /></floater>

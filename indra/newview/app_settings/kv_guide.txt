@@ -1,0 +1,729 @@
+; S24 Engine Guide text. The settings reference (names, defaults, ranges, choices) is built from the Engine window's own
+; table, so it cannot go stale. This file holds only the words that go with it.
+;
+; [page NAME]       a whole page of text (Home, Preferences, Console, Troubleshooting, More settings)
+; [intro SECTION]   text shown before a section's settings (SECTION is the section name in the Engine window)
+; [note KEY ...]    the note shown under a setting; with several keys it is shown under the first
+; [other NAME]      a setting that is not in the Engine window, listed under More settings
+;
+; Inside a block: a blank line starts a new paragraph. A line starting with '- ' is a bullet, '1. ' a numbered item,
+; '! ' a warning, '> ' a tip, '== ' a heading. In the Console page: 'cmd: usage', then indented lines of description,
+; and an indented line starting 'e.g.' for an example. A line starting with ';' is a comment.
+
+[page Home]
+Welcome to the S24 Engine Guide. It explains every setting in the S24 Engine window, the S24 Console commands, and what to try when something looks wrong.
+
+The settings pages are built from the Engine window itself, so the names, defaults and ranges shown here are always the ones the viewer really uses. Only the explanations are written by hand.
+
+== Quick start
+- Most settings take effect immediately. Shaders are the exception: after a shader change use Maintenance, Purge Shader Cache, then restart.
+- Hover a setting in the Engine window for its tooltip. Search finds any setting by name, and Changed only lists everything you have moved from its default.
+- The reset arrow beside a changed setting puts that one back. A section's Reset puts the whole section back, and Reset all changed in the status bar puts everything back.
+- Expert shows the advanced debug and fine-tuning settings. They are hidden until you ask for them.
+- Each setting below has a Show in Engine button that opens the Engine window on it.
+- Everyday settings live in S24 Preferences (Me, Preferences, or Ctrl+P). The Preferences page in this guide explains its groups, the Keyboard and Game Controller pages, and how Done and Revert work.
+
+! These are expert controls. Changes can affect stability and performance. Reflection and water additions are opt-in and default to the standard viewer behaviour. Ground movement smoothing is off by default and flight smoothing is on.
+
+[intro Water]
+== Presets
+Save, load and delete named water profiles with the preset chips. A preset holds every water setting in this section, not just one.
+
+[intro Cubemap]
+! If any of these tweaks appear to do nothing: Maintenance, Purge Shader Cache, then restart.
+
+[intro Colours]
+== Colour profiles
+Save the current hue shifts as a named profile, or load or delete a saved one. Changes apply live, with no separate apply step.
+
+[intro Experimental]
+== Beam colour
+The selection beam's colour is set under Preferences, Colors, My Effects. It is not an Engine setting.
+
+[intro Maintenance]
+Reset all changed in the status bar puts every setting back to its default. It takes effect at once, with no restart and no confirmation.
+
+== The purge buttons
+- Purge Texture Cache: empties the disk texture cache at the next start, so it needs a restart.
+- Purge Browser Data: deletes the saved web browser data now. A relog is recommended.
+- Purge RAM Cache: clears the RAM texture cache now.
+- Purge Shader Cache: deletes the compiled shaders now. They rebuild on the next launch, so restart afterwards.
+- Purge Logs: scheduled for the next start, because the log files are locked while the viewer runs.
+
+== Factory reset
+Asks for confirmation, then schedules a full cache and settings wipe and quits the viewer. The wipe runs at the final shutdown through an external helper, so the viewer must be started again afterwards. A last resort.
+
+[note EmulateCoreCount]
+Override CPU core count detection. 0 = auto, 1-128 = manual override
+
+[note KVdefault_cores KVmin_cores KVmax_cores]
+Default/min/max cores allocated for texture decode operations
+
+[note RenderProcessQoS]
+Real Windows process/thread scheduling tier, applied at launch. Eco enables EcoQoS power throttling (background-friendly); High disables throttling and boosts main-thread/process priority for best frame timing.
+
+[note RenderParallelAvatarCharacter]
+Dispatches other avatars' (not self, not animesh) animation/motion blending across worker threads instead of the main thread. No restart needed.
+
+[note MainWorkTime]
+Main loop time budget per frame
+
+[note RenderMMCSSHighPriority]
+Raises the main thread's multimedia scheduler (MMCSS "Games" task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately.
+
+[note RenderLowLatencyPresent]
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Flip model swap chain only. Takes effect immediately.
+
+[note RenderVRAMSoftPressureFraction]
+VRAM usage fraction where the budget allocator starts lowering texture discard levels to stay under budget
+
+[note RenderVolumeLODFactor]
+object mesh detail multiplier
+
+[note RenderTreeLODFactor]
+legacy Linden tree detail
+
+[note RenderFlexTimeFactor]
+flexi-prim time factor
+
+[note AvatarExtentRefreshPeriodBatch]
+spreads avatar extent recompute load
+
+[note AvatarFeathering]
+softens avatar LOD transitions, lower = softer
+
+[note RenderFlushOrphanedTexturesOnTeleport]
+Evicts region-change-orphaned textures immediately instead of the slow background cleanup. Off by default - testing linked it to lower framerate.
+
+[note RenderScalePercent RenderFSR1Sharpness]
+Below 100% scale, FSR EASU upscale engages automatically and sharpening (RCAS, this slider) applies after it. At 100% this slider is inactive and the Advanced Graphics CAS Sharpening slider is used instead - never both.
+
+[note RenderHardwareShaderTier]
+Pins a lighting/reflection/SSR cost ceiling instead of following your detected GPU class. Persists until changed or "Reset to recommended settings" in Preferences.
+
+[note RenderSSAOScale RenderSSAOMaxScale RenderSSAOFactor RenderSSAOEffect]
+Ambient occlusion base scale, max scale clamp, intensity, and overall strength
+
+[note S24DXDebugLayerEnabled]
+multi-pass work like shadows. Requires restart.
+
+[note RenderDXShaderCacheEnabled]
+recompiling from HLSL every launch. Requires restart.
+
+[note RenderJellyGhostBaseAlpha RimIntensity RimWidth]
+intensity, and edge-glow width
+
+[note RenderGodrayIntensity]
+Real raymarched sun light-shaft strength, 0=off
+
+[note RenderScreenSpaceReflectionGlossySamples AdaptiveStepMultiplier GlossThreshold]
+minimum glossiness before SSR engages (separate from the Materials section's probe gloss gate, which affects probes, not SSR)
+
+[note RenderScreenSpaceReflectionDepthRejectBias RenderSSRMissFill]
+shows through where SSR misses (0=none, 1=full probe)
+
+[note RenderWaterSSRIterations RenderWaterSSRRayStep]
+(0 iterations disables water SSR)
+
+[note TextureFetchConcurrency]
+S24 raised the manual cap from 16→64 for modern connections
+
+[note TextureNewByteRange TextureReverseByteRange]
+reverse byte-range size for texture headers (0=disabled)
+
+[note RenderWaterMetallic]
+S24 runtime control - LL hardcodes this at 1.0, now fully adjustable
+
+[note RenderWaterRoughnessOverride]
+0.0 = LL behavior, 0.01+ = manual override for custom reflections
+
+[note RenderWaterReflectionIntensity RenderWaterSpecularIntensity]
+Global reflection strength, and sun/moon specular sparkle intensity
+
+[note RenderWaterReflectionGateGlossReject RenderWaterReflectionGateGlossAccept]
+Water's OWN gloss reflection gate, independent of the Materials section's shared one - 0 disables it (canonical LL behavior, water has never been gloss-gated upstream). Water's gloss tracks the active preset's Blur Multiplier, not a fixed constant, so a gate tuned for everything else can legitimately clip it.
+
+[note RenderWaterColorTintR RenderWaterColorTintG RenderWaterColorTintB RenderWaterColorTintA]
+A is the master strength - 0.0 disables the tint entirely regardless of RGB
+
+[note RenderWaterFresnelPower]
+LL hardcodes this at 2.0. Lower=soft linear edge, higher=sharp dramatic edge
+
+[note RenderWaterWaveSpeed]
+Wave animation playback speed
+
+[note RenderWaterShoreFadeDistance]
+LL hardcodes this at 60. Lower=softer beach, higher=sharper rocky coast
+
+[note RenderWaterUnderwaterFogMult]
+Underwater-only visibility multiplier, doesn't affect above-water fog
+
+[note RenderWaterHorizonFadeIntensity]
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes. Fades by view angle, so only the far horizon is affected, not water up close.
+
+[note RenderWaterReflectionWarmth]
+Artistic color grading - below 1.0 cools toward moonlight, above warms toward golden hour
+
+[note RenderWaterColorAbsorptionRate]
+How fast the water tint ramps in with depth (Beer-Lambert style). Lower=clearer shallow water with a long gradient to full tint, higher=tint appears almost immediately at the shore
+
+[note RenderWaterWindInfluence]
+Blends live simulator wind (the same system used for sailing - Develop>Wind Vectors to visualize it) into water wave direction and animation speed. 0.0=ignore wind, use only the EEP water preset's authored waves. 1.0=fully follow live wind
+
+[note RenderWaterWindMagnitudeCap]
+Ceiling on the live wind vector's own strength before it affects water - limits how much a storm/gust can push wave speed/direction regardless of how extreme the simulator's actual wind gets. Only matters when RenderWaterWindInfluence > 0. 0.0=always treat wind as calm
+
+[note RenderSkyStyle]
+Requires a viewer restart - star placement is baked once at startup
+
+[note RenderConstellationLines]
+Thin dotted lines connecting each constellation's stars into its real shape
+
+[note RenderStarGlow]
+0-1 scales brightness; above 1.0 adds a soft colored haze halo instead of blowing out to white
+
+[note RenderStarDensity]
+Fraction of the star field shown - pure visibility cull, no performance cost
+
+[note RenderStarDustIntensity RenderNebulaIntensity]
+Milky-Way-style dust band, and soft colored nebula patch strength
+
+[note RenderShootingStars RenderShootingStarFrequency]
+Range (frequency): 0.0-20.0 0=effectively off, 20=meteor shower
+
+[note RenderCloudLayers]
+Extra cirrus/cumulus decks layered on top of the active preset's own clouds - complementary, not a replacement
+
+[note RenderCloudLayerOpacity]
+Opacity multiplier for the extra decks
+
+[note RenderCloudLayerHeightSkew]
+Visual skew trick to make cirrus read higher / cumulus read lower than the base layer - not true altitude
+
+[note RenderCloudCirrusScale RenderCloudCumulusScale]
+Cell-size ratios relative to the active preset's own cloud scale
+
+[note RenderCloudCirrusScrollMult RenderCloudCumulusScrollMult]
+Wind-scroll speed multipliers relative to the base cloud layer's own rate
+
+[note KVRAMCacheEnabled]
+Fast RAM buffer for GPU-evicted textures. Reduces disk I/O when textures are re-requested. Passive equilibrium system with user-controlled budget.
+
+[note KVRAMCacheRAMBudgetMB]
+RAM cache size for texture buffer. Higher values = more texture cache hits before disk fetch. Monitor system RAM usage when increasing.
+
+[note KVRAMCacheSoftThreshold]
+Begin gentle RAM-to-Disk eviction at this buffer usage level. Passive cleanup.
+
+[note KVRAMCacheHardThreshold]
+Aggressive RAM-to-Disk eviction at this usage (emergency mode). Prevents overflow.
+
+[note KVRAMCacheRetentionTimeSec]
+Minimum retention time before a texture is eligible for eviction. Lower = more aggressive cleanup, higher = less churn.
+
+[note KVRAMCacheMinDeckSize]
+How many textures are saved to the RAM cache snapshot at logoff, and so the most that are pre-loaded into RAM at the next start. The best ones are saved first (highest priority, then most recently used). 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or disk cache as normal. Does not protect textures during play.
+
+[note KVRAMCacheHotLoadTimeoutSec KVRAMCacheShutdownFlushTimeoutSec]
+Time allowed for the pre-load at startup, and for writing the snapshot at shutdown. Whatever is not finished when the time runs out is skipped.
+
+[note KVRAMEvictionScheme]
+Adaptive paces eviction to how fast textures are arriving and sizes each batch by the cache size, with a pressure valve that drains an overloaded cache quickly. Takes effect immediately.
+
+[note KVRAMCacheDebugLogging]
+Enable verbose logging (evictions, queries, pressure). Use for diagnostics.
+
+[note RenderShadowBias RenderShadowOffset]
+Main directional-light shadow depth bias/offset - reduces acne (too low) or peter-panning (too high)
+
+[note RenderShadowNoise RenderShadowBlurSize RenderShadowBlurDistFactor]
+Shadow-edge noise magnitude, blur kernel scale, and blur distance falloff
+
+[note RenderShadowThrottleEnabled RenderShadowThrottleSettleFrames]
+Distant cascades update less often while the camera is still, for free performance with no visible quality loss. Settle frames = how long to wait after the camera stops before throttling kicks in.
+
+[note RenderShadowBiasError RenderShadowOffsetError]
+Altitude-based bias/offset correction
+
+[note RenderLocalLightFrustumCulling]
+Excludes off-screen local lights from competing for rendering priority - dramatically improves lighting stability in complex scenes. Lights near your own avatar are always exempt, so a cammed-out shot doesn't extinguish your own surroundings. Off = traditional LL behavior (distant off-screen lights can steal priority).
+
+[note RenderLocalLightHoldTime]
+Minimum time a local light holds its last visibility state before flipping - smooths flicker from marginal frustum-edge cases. Only does real work when Frustum Culling is enabled. 0=instant/hard cutoff.
+
+[note RenderLocalLightFrustumMargin]
+Extra world-space slack added to a light's frustum visibility test
+
+[note RenderLocalLightMinRadius]
+Extends how far a local light's glow reaches to at least this many meters via a soft tail, without changing its true brightness up close - fixes small decorative lights needing the camera almost inside them to light anything. 0 = no extended reach.
+
+[note RenderLocalLightReachGlow]
+Peak strength of the reach-extension glow above, as a fraction of a light's own center brightness. 0 = extended reach is invisible (same look as RenderLocalLightMinRadius=0).
+
+[note RenderPointLightShadows]
+Real-time shadow casting for ordinary point/omni lights via a 6-face cubemap capture. Significant GPU cost while active, face-boundary seams are a known limitation.
+
+[note RenderReflectionProbesEnabled]
+Shader Cache → Restart) to take effect
+
+[note RenderReflectionProbeLevel Detail Count Resolution]
+Content captured (sky+clouds / +terrain / +water / everything), update mode (Once/Static/Static+dynamic/Realtime), how many cube slots held at once (16-256), and resolution per cube face (64-512 px)
+
+[note RenderReflectionExcludeAvatarDynamic RenderReflectionExcludeAvatarRealtime]
+Performance choices - keep avatars/particles out of the master reflection cube under Static+dynamic / Realtime detail
+
+[note RenderTonemapEverywhere]
+Legacy skies (Linden/stock sky and water, or anything predating HDR probe support) normally force tonemap and exposure off with no user edit path - Linden's own sky is a no-modify asset. This gives legacy skies a tiny, unsaved reflection-probe-ambiance value just large enough to unlock tonemap/exposure, without visibly changing ambient lighting the way "Auto-Adjust Legacy Skies" (Advanced Graphics) would.
+
+[note RenderReflectionProbeBlurSpread]
+Direction-space smudge, independent of probe mip resolution. Real per-pixel 16-tap cost even at small values - past ~0.06-0.08 the kernel's sample gaps separate into ghosts again.
+
+[note RenderReflectionProbeMaxLocalLightAmbiance]
+Caps local light level while probes are captured - lower reduces light bleed into reflections
+
+[note RenderReflectionProbeDrawDistance]
+How far each capture reaches - NOT the view draw distance
+
+[note RenderDefaultProbeUpdatePeriod RenderDefaultProbeFadeWeight]
+Seconds between sky/default probe refreshes (also drives ambient light), and how much of each refresh applies at once (1.0=snap instantly, lower smooths the pop as sky/clouds change)
+
+[note RenderSSAOIrradianceScale RenderSSAOIrradianceMax]
+Strength and clamp of ambient occlusion applied to probe irradiance
+
+[note RenderReflectionProbeCaptureShadows]
+Computes real sun shadows inside reflection/mirror/360 captures. Off skips that per-face cost during probe-heavy moments (e.g. right after login) at the cost of shadow detail in reflections only.
+
+[note RenderReflectionGateGlossReject RenderReflectionGateGlossAccept]
+Gloss (=1-roughness) at or below Reject gets no probe reflection; at or above Accept gets full reflection; ramped between. Probes only - SSR has its own separate threshold on the Screen Space section. Equal defaults approximate the original LL hardcoded hard-cutoff behavior.
+
+[note RenderReflectionGateMetallicReject RenderReflectionGateMetallicAccept]
+Same gate shape, for the PBR-only metallic channel. Legacy materials have no metallic channel and are unaffected.
+
+[note RenderNormalMapScale]
+Height-map scale used when generating normal maps from bump textures
+
+[note RenderSpecularExponent]
+Specular exponent for the legacy (non-PBR) specular map
+
+[note RenderProjectorSpecularReliable]
+Projector lights only - widens the specular highlight and keeps its color with distance. Enables the two settings below.
+
+[note RenderProjectorSpecularExponent RenderProjectorSpecularLODCap]
+Only used while the checkbox above is on - lower exponent=wider highlight, lower LOD cap=sharper color at distance
+
+[note RenderProjectorPBRLegacySpecular]
+specular lobe instead of GGX when enabled
+
+[note RenderAlphaSortMode]
+0=batch order (faces draw in build order), 1=per face (sorted by distance, farthest first). Near-opaque faces write depth in both modes.
+
+[note RenderAlphaFaceSortDistance RenderAlphaSortExtentFactor RenderAlphaDepthWriteThreshold]
+Per-face sort distance, depth extent factor, and the alpha threshold above which a face writes depth (1.01=off)
+
+[note RenderAlphaProjectorCount RenderAlphaProjectors]
+Max alpha-affecting projector lights, and whether projected lights light transparent surfaces at all (fading with their alpha)
+
+[note RenderUIGrayscale RenderUIContrast RenderUIShine]
+Desaturate the whole system independent of hue; contrast (<1.0 flatter, >1.0 punchier); a fixed diagonal glass-sheen overlay (0=off)
+
+[note RenderUIHueShiftFloaters Menus Controls Text Inventory Map Script Misc]
+Rotates each UI color category's hue independently. Floaters=window chrome/panels/notification toasts, Menus=menu bar/pie menu, Controls= buttons/icons/sliders/scrollbars, Text=chat/nametags/tooltips, Inventory=inventory/folders/outfits, Map=minimap/beacons/pathfinding, Script=script editor, Misc=login screen/everything else. 0=skin default; pure white/gray/black is unaffected (no hue at zero saturation)
+
+[note SmoothFlightFastThreshold SmoothFlightMinThreshold]
+Fast-movement trigger threshold (lower=more responsive), and the dead zone before any movement starts (higher=more damping of initial boost)
+
+[note ThrottleBandwidthKBPS]
+S24 raised the cap from 10 Mbps to 50 Mbps for modern connections. Recommend 20000-40000 for fast fiber
+
+[note PluginInstancesUIMax]
+Caps concurrent CEF/Dullahan instances used by viewer UI (profiles, search, marketplace, web/help browser, popout windows) - previously unbounded. The longest-idle hidden instance unloads first when over this limit; anything visible/focused is never evicted.
+
+[note PluginDisableGPU]
+Skips CEF's GPU process for every web-UI instance, dropping one subprocess per instance - viewer web UI doesn't need hardware compositing. Applies to newly-created instances.
+
+[note AudioEqualizerEnabled]
+AudioEqualizerLowGain / MidGain / HighGain
+
+[note VLCAudioEQEnabled]
+VLCAudioEQBand0-9 (60Hz/170Hz/310Hz/600Hz/1k/3k/6k/12k/14k/16k) VLCAudioEQPreamp VLCAudioEQPreset Treble Boost, Full Bass & Treble
+
+[note GLTFEnabled]
+⚠ Can trigger implicit texture uploads costing L$. Persists across restarts.
+
+[note RenderCubeMap]
+bump/shiny, sky). Requires restart.
+
+[note RenderReflectionMasterCube RenderReflectionMasterCubeRadius]
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection - recommended default, fast enough under Dynamic/Realtime to stay locally relevant as you move. Radius takes effect immediately, no restart needed.
+
+[note RenderUseDXVK]
+⚠ EXPERIMENTAL: routes D3D11 through DXVK's Vulkan translation layer instead of the native driver. DX context popout windows are incompatible in Vulkan mode. Requires restart.
+
+[note SelectionBeamWidth]
+Real DX11 billboard geometry - D3D11 has no glLineWidth() equivalent
+
+[note SelectionBeamParticleScale]
+Glow particle size for the Hybrid style
+
+[other RenderWaitableSwapChain]
+Default: true
+With vsync on, waits for a free present-queue slot at the start of each
+frame so input is sampled right before rendering. Takes effect immediately.
+
+[other RenderReserveCoresForMainThread]
+Default: true
+Windows CPU Sets: reserves the detected (or overridden) preferred cores for the
+main/render and window threads, structurally - not via priority elevation.
+
+[other RenderPreferredCoresOverride]
+Default: empty (auto-detect)
+Manually force which logical processor indices count as "preferred" for the
+setting above, e.g. "16-31". Needed on dual-CCD AMD X3D chips where
+auto-detection can't fully confirm which CCD actually has the 3D V-Cache -
+check Task Manager's per-core view or HWiNFO, then set the real range here.
+
+[other RenderCPUBasis]
+Default: 3000 MHz
+Reference CPU frequency the GPU benchmark biases its classification against
+
+[other RenderAlphaSortStickiness]
+Default: 0.25   0 = off
+Notes: Keeps the order of batches beyond the per-face sort distance steady from
+frame to frame (trees and other overlapping far alpha). A batch drawn
+per face stays per-face until it is this fraction beyond the limit, and
+a whole far batch keeps its sort depth until it moves by a tenth of this
+fraction of its distance.
+
+[page Preferences]
+S24 Preferences is the window for every everyday setting: how the viewer looks, sounds, chats and answers your keyboard and controller. Open it from Me, Preferences, or press Ctrl+P. It also opens on the login screen, where anything that needs an account says so.
+
+The S24 Engine goes deeper. Preferences has the settings most people change, and the Engine has the fine tuning behind them. Where the two meet, a card says so and opens the Engine on the right group.
+
+== Getting around
+- The rail on the left lists the groups: General, Graphics, Sound and Voice, Chat, Camera and Controls, Appearance, Privacy and S24 Effects. Under CONTROLS are the Keyboard and Game Controller pages, and under MESSAGES the Pop-up Messages page.
+- Search finds a setting by its name or by what its tooltip says, in every group at once. Clear the box to go back.
+- Hover any setting for its tooltip. A small dot and a reset arrow mark a setting you have changed, and the arrow puts that one back.
+- Changed lists everything you have moved since you opened the window, and the rail shows how many in each group.
+- Compact tightens the spacing. DISP picks the colour scheme of the window.
+- The window resizes and pops out like the other S24 windows. The Keyboard and Game Controller pages have a smallest size, so their drawings are never squashed.
+
+== Done and Revert
+Changes take effect as you make them, so you can see the result. Done saves everything to disk. Revert puts every setting back to how it was when you opened the window, including the Keyboard, Game Controller and Pop-up Messages pages and your online status.
+
+If you close the window with its close button instead, the changes stay for this session and are saved when the viewer closes.
+
+== The groups
+- General: your language, time format and maturity, name tags, typing, away and busy behaviour, bandwidth, web and proxy settings, and the texture cache with the folders for cache, uploads and startup.
+- Graphics: the quality level and graphics presets, view distance and avatar limits, level of detail, textures, lighting, shadows, reflections and tone mapping. Reset to recommended is here too.
+- Sound and Voice: the mixer, media and 3D sound, and voice chat with its microphone and devices.
+- Chat: how chat looks, notifications and alert sounds, who can reach you, and your conversation logs.
+- Camera and Controls: the camera, mouselook, movement, and your keyboard, mouse and game controller.
+- Appearance: the skin, interface size, window options and chat colours.
+- Privacy: calls, online status and search, look-at and selection effects, and your lists and history.
+- S24 Effects: depth of field, anaglyph 3D and the visual effects, with a door to the S24 Engine.
+
+== The Keyboard page
+Every key binding, laid out by what it does.
+- Pick the mode at the top: Third person, Mouselook, Editing avatar, Sitting or Flycam. Each mode has its own keys.
+- The keyboard drawing lights every key that does something, in the colour of its function. Shift, Ctrl and Alt show the keys that work with them. Hover a key to see what it does.
+- Below it the actions are grouped by function: Walking and turning, Up and down, Running, Look and zoom, and so on. Each action shows up to three keys. Click a key to change it, or the plus to add one.
+- A dot marks an action you have changed from its default, and the arrow beside it puts that one back.
+- If you give an action a key another action had, it takes the key, a notice says which action lost it, and Undo gives it back.
+- Keys as controller buttons, at the bottom, lists the 32 controller button slots, so a key can stand in for a button.
+- Restore defaults asks whether you mean every mode, only this one, or neither.
+
+== Setting a key
+Clicking a key opens a small window that asks you to press the new one. It shows what you are setting and what it is now, and lights Shift, Ctrl and Alt as you hold them. A mouse button counts as a key, and so does a double click.
+- Use it in every mode puts the same key in all five modes.
+- Clear removes the binding, Default restores the standard one, and Cancel or Esc leaves it as it was.
+- A key that belongs to a menu is refused, with a note saying so.
+
+== The Game Controller page
+- Pick your controller at the top. Auto calibrate centres its sticks, and Restore defaults puts everything back.
+- The drawn controller shows what you press, live. Click a part to see what it does in the chosen mode, and change it from the list.
+- There is a mode for Avatar, Mouselook, Flycam, Sitting and Mouse cursor. Each has its own on switch, and a speed where one applies.
+- Under the drawing, Device tuning shows live bars with a dead zone, offset and invert for every axis. Device mapping is for controllers the viewer does not know. Data for scripts decides whether the controller is sent to the region.
+
+> Click to walk and double click to walk or teleport are under Camera and Controls, Clicking in the world. They are key bindings, so they show up on the Keyboard page too.
+
+== Pop-up Messages
+The viewer asks before some actions and tells you about others. This page lists every message that can be switched off, each with a switch. On means the viewer asks. Off means it stays quiet and uses the answer it remembered, which is shown in amber.
+- All, Shown and Hidden filter the list, and the search box narrows it further.
+- Show all and Hide all act on the messages that are listed.
+
+== Voice devices
+Sound and Voice, Voice has the microphone and speaker lists. The level meter moves as you speak, and it only runs while the card is on screen. Turn voice chat on first if the card says it is off.
+
+== Online status and search
+Under Privacy, two switches go to the grid when you press Done: only friends and groups know I am online, and show my profile in search results. They are greyed out until you are logged in and your account details have arrived.
+
+== Before you log in
+Preferences opens on the login screen. Settings that belong to an account are hidden, and actions that need one, such as graphics presets, the block list and default creation permissions, say they are available once you are logged in.
+
+== Good to know
+- A new skin needs a restart. A notice appears after Done.
+- A graphics preset saves every graphics setting, including the ones in the Advanced Graphics window, and loading it puts them all back.
+- Moving the cache folder takes effect at the next start. Clearing the cache, the web history, the log or the transcripts asks first.
+- A changed interface size applies when you press Done.
+
+> Looking for something? Type part of its name in the search box. If it is not in Preferences it is probably in the S24 Engine.
+
+[page Console]
+Command-line interface to the viewer. Access with Ctrl+Shift+4
+
+
+== Object & Avatar Commands
+cmd: find <name|uuid>
+  Select and beacon a specific avatar (or object, by UUID) - great for
+  locating something transparent or hard to see
+  e.g. find john
+cmd: find clear
+  Remove the active beacon (also: find off)
+cmd: top [mode] [options]
+  Top objects by cost/physics/streaming/triangles/scripts (UNIX-style tool)
+  Modes: cost/render, physics/phys, streaming, triangles/tris, script/scripts
+  Scope: -p/--parcel, -r/--region
+  Ownership: -s/--self, -g/--group, -o/--owner UUID
+  Display: -n/--limit N (default 10, max 50)
+  e.g. top scripts -p -s
+  Full syntax: top --help
+cmd: lookat <name|uuid>
+  Point camera at avatar or object (partial name matching)
+  e.g. lookat john
+cmd: scan [range]
+  Show all avatars in sim with distance and UUID (optional range in meters,
+  default unlimited)
+  e.g. scan 50
+cmd: whois <name|uuid>
+  Show detailed avatar information (UUID, display name, profile)
+  e.g. whois john
+
+== Settings Management
+cmd: get <setting>
+  Read current value of a debug setting
+  Supports wildcard: get *texture*
+  e.g. get RenderFarClip
+cmd: set <setting> <value>
+  Change a debug setting value (auto-detects BOOL/S32/U32/F32/STRING)
+  e.g. set RenderFarClip 256
+
+== Web & Information
+cmd: motd
+  Display Message of the Day with URL
+cmd: web <url>
+  Open URL in preferred browser (internal/external)
+  e.g. web https://secondlife.com
+cmd: ver
+  Show S24 version and build information
+cmd: time
+  Display current SL time and local time
+cmd: uptime
+  Show viewer session uptime
+
+== Floater Management
+cmd: open list
+  Show all registered floater names in the viewer
+cmd: open <name>
+  Open a specific floater window
+  e.g. open preferences
+cmd: open close <name>
+  Close a specific floater window
+  e.g. open close inventory
+cmd: open toggle <name>
+  Toggle a floater's visibility
+  e.g. open toggle preferences
+
+== Movement & Positioning
+cmd: tp <home|back|cam|name|uuid>
+  Teleport to home, your previous location, your camera position, or a
+  named/UUID avatar - use lookat/scan first to identify a target
+  e.g. tp home
+cmd: fly
+  Toggle flight mode on/off
+cmd: fly <altitude>
+  Fly to absolute altitude (smooth autopilot movement)
+  e.g. fly 1000
+cmd: fly <altitude> --fast
+  Fly to altitude with turbo boost
+  e.g. fly 1000 --fast
+cmd: fly down
+  Descend to ground level (0.5m hover)
+cmd: fly down --fast
+  Fast descent to ground
+
+== Chat & Communication
+cmd: say <message>
+  Send message to local chat
+  e.g. say Hello World
+cmd: shout <message>
+  Send message with extended range (shout)
+  e.g. shout Can anyone hear me?
+cmd: echo <text>
+  Echo text back to console (testing/debugging)
+  e.g. echo test message
+
+== Utility Commands
+cmd: calc <expression>
+  Evaluate mathematical expression
+  e.g. calc 2 + 2 * 3
+cmd: uuid <uuid>
+  Identify what a UUID represents (avatar, object, texture, inventory,
+  group, or your own agent/session ID)
+  e.g. uuid 00000000-0000-0000-0000-000000000000
+cmd: clear (alias: cls)
+  Clear the console output buffer
+cmd: quit (alias: exit)
+  Close the S24 Console window
+cmd: shutdown now
+  Quit the viewer immediately (clean shutdown - skips the confirmation
+  dialog, logout/metrics still run normally)
+cmd: shutdown <seconds>
+  Quit the viewer after a countdown
+  e.g. shutdown 300 (exit in 5 minutes)
+cmd: shutdown cancel
+  Abort a scheduled shutdown timer (aliases: abort, stop)
+
+== Help System
+cmd: list
+  Display the full command list with syntax (this reference, in-console)
+cmd: help <command>
+  Show quick help for specific command
+  e.g. help top
+cmd: <command> --help
+  Show detailed documentation with examples (where available, e.g. top)
+  e.g. top --help
+
+== Tips & Best Practices
+
+== Commands Are Case-Insensitive: Get, Get, Get All Work
+
+== Use / Arrow Keys To Recall Command History
+
+== Partial Name Matching: Lookat Foo Finds "Foo Resident"
+
+== Unlimited Range: Scan And Find Work Beyond Draw Distance
+
+== Beacon Persistence: Beacons Track Moving Avatars Automatically
+
+== Wildcard Search: Use * In Get Commands To Find Related Settings
+
+== Privacy & Safety
+
+== Help Examples Use Privacy-Safe Placeholders (Not Real Uuids)
+
+== Tpv Policy Compliant - Respects Ll'S Viewer Boundaries
+
+== No Remote Execution - All Commands Are Local To Your Viewer
+
+== No Automated Scanning - All Actions Require Explicit Commands
+
+[page Troubleshooting]
+
+Common issues and solutions
+
+
+== Low Fps / Stuttering
+
+Symptom: Viewer runs slowly or has periodic frame drops
+
+Solutions:
+- Reduce RenderFarClip (draw distance) to 64-128m
+- Lower RenderVolumeLODFactor to 1.5 or 1.0
+- Disable Advanced Lighting in Preferences if GPU-limited
+- Check shadow resolution scale - lower if needed
+- Use Performance Test Mode to isolate GPU vs CPU bottlenecks
+- Monitor texture memory - reduce if exceeding VRAM
+
+
+== Water Looks Wrong
+
+Symptom: Water appears too bright, too dark, or wrong color
+
+Solutions:
+- Verify environment has proper water settings loaded
+- Disable the Colour tint in Environment, Water if it is on
+- Check Reflections: Reflection Probes must be enabled
+(Preferences → Graphics → Advanced)
+- Purge Shaders: Water shader changes may require cache purge + restart
+- Reset Water Metallic to 1.0 and Roughness Override to 0.0
+
+
+== Shadow Acne / Light Leaks
+
+Symptom: Surfaces show speckled patterns or light bleeding through
+
+Solutions:
+- Adjust the Shadow Bias settings in Rendering, Shadows
+- Check Resolution Scale - default is 1.0
+- Increase Normal Offset slightly if acne persists
+- Try different shadow quality presets
+- Update GPU drivers - shadow artifacts often driver-related
+
+
+== Missing Trees / Grass
+
+Symptom: Legacy Linden trees and grass not visible
+
+Solutions:
+- Check render types: Advanced → Rendering → Types
+- Verify TREE and GRASS render types are enabled
+- Disable Performance Test Mode if active
+- Ensure pool skip isn't hiding vegetation (should be protected)
+- Region must support legacy vegetation objects
+
+
+== Smooth Movement Feels Wrong
+
+Symptom: Movement feels sluggish or unresponsive after enabling
+
+Solutions:
+- Reduce Acceleration Time from 0.2 to 0.1 seconds
+- Reduce Deceleration Time from 0.15 to 0.05 seconds
+- Disable feature if unnecessary - purely aesthetic
+- Find it in the Engine window under Interface, Movement
+
+
+== Settings Don't Persist
+
+Symptom: Engine settings reset after viewer restart
+
+Solutions:
+- Ensure settings.xml is not read-only
+- Exit viewer properly (use Quit, not force-close)
+- Check file permissions in AppData folder
+- Most settings save immediately when changed
+
+
+== Crashes After Changes
+
+Symptom: Viewer crashes or becomes unstable
+
+Recovery Steps:
+1. Start viewer with -noprobe flag (disables reflection probes)
+2. Open the Engine window, then press Reset all changed in the status bar
+3. Under Maintenance, purge the shader cache and the texture cache
+4. Restart normally
+5. Re-enable settings gradually to isolate problem
+
+
+== Nuclear Option: Complete Reset
+
+When all else fails - return to absolute default state:
+
+1. Engine window, Reset all changed (restores the Engine defaults)
+2. Maintenance, purge the shader, texture and RAM caches
+3. Preferences, Graphics, Reset to Defaults
+4. Restart the viewer
+5. Verify the standard settings work before re-tweaking
+
+
+== Still Having Issues?
+
+Document before seeking help:
+- Turn on Changed only in the Engine window and screenshot the list of settings you have moved
+- Note GPU model, RAM, driver version
+- Try updating GPU drivers first (most common fix)
+- Check viewer log for errors (Help → Report Bug → View Log)
+
+Most rendering issues are GPU driver related!
+

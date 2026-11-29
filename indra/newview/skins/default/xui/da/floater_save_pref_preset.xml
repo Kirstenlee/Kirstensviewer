@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="save_pref_preset" title="Gem grafikindstilling"><button name="save" label="Gem" /><button name="cancel" label="Annullér" /><text name="Preset">Skriv et navn til forudindstillingen, eller vælg en eksisterende.</text></floater>

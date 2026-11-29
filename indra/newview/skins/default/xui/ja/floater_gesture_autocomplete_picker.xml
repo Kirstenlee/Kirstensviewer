@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gesture_autocomplete_picker" title="ジェスチャー"><scroll_list name="gesture_list"><scroll_list.columns name="name" label="名前" /><scroll_list.columns name="trigger" label="トリガー" /></scroll_list><floater.string name="showing_count">[TOTAL]件中[COUNT]件を表示</floater.string></floater>

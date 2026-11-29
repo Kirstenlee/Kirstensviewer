@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="load_pref_preset" title="INDLÆS PRÆF.-PRESET"><button name="ok" label="Ok" /><button name="cancel" label="Annullér" /><string name="title_graphic">Indlæs grafikpreset</string><string name="title_camera">Indlæs kamerapreset</string><text name="Preset">Vælg et preset</text></floater>

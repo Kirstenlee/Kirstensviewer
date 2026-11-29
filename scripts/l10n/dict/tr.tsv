@@ -1,0 +1,3253 @@
+# Turkish words for text drawn by code: english<TAB>context<TAB>translation
+mention		bahsetme
+link		bağlantı
+Widen this list		Bu listeyi genişlet
+ACTIVE		ETKİN
+LOG		KAYIT
+Conversation log and saved history		Sohbet günlüğü ve kaydedilen geçmiş
+Narrow this list		Bu listeyi daralt
+PINNED		İĞNELENENLER
+HERE		BURADA
+GROUPS AND CONFERENCES		GRUPLAR VE KONFERANSLAR
+PEOPLE		KİŞİLER
+1 person nearby		Yakında 1 kişi
+[COUNT] people nearby		Yakında [COUNT] kişi
+Draft:		Taslak:
+OWN WINDOW		AYRI PENCERE
+UNPIN		BIRAK
+PIN		İĞNELE
+Keep this conversation at the top of the list		Bu sohbeti listenin en üstünde tut
+Start a conversation		Sohbet başlat
+Sort, preferences, log and translation		Sıralama, tercihler, günlük ve çeviri
+TALK		KONUŞ
+HOLD TO SPEAK		BASILI TUT, KONUŞ
+Speak with your microphone		Mikrofonunuzla konuşun
+Everyone within chat range		Sohbet menzilindeki herkes
+Private conversation		Özel sohbet
+Online		Çevrimiçi
+Offline		Çevrimdışı
+Group conversation		Grup sohbeti
+Conference		Konferans
+voice on		ses açık
+End this conversation		Bu sohbeti bitir
+PUT BACK		GERİ KOY
+CARD		KART
+Show or hide the person's card		Kişinin kartını göster veya gizle
+Show or hide the people in this conversation		Bu sohbetteki kişileri göster veya gizle
+HISTORY		GEÇMİŞ
+Saved history of this conversation		Bu sohbetin kaydedilen geçmişi
+FIND		BUL
+Find in this conversation		Bu sohbette bul
+VIEW		GÖRÜNÜM
+How messages are shown		İletilerin gösterilme biçimi
+PERSON		KİŞİ
+Actions on this person		Bu kişiyle ilgili eylemler
+ADD		EKLE
+Add someone to this conversation		Bu sohbete birini ekle
+HANG UP		KAPAT
+CALL		ARA
+WHISPER		FISILDA
+SAY		SÖYLE
+SHOUT		BAĞIR
+Enter whispers (also Shift+Enter)		Enter ile fısıldanır (Shift+Enter de)
+Enter says		Enter ile normal konuşulur
+Enter shouts (also Ctrl+Enter)		Enter ile bağırılır (Ctrl+Enter de)
+TRANSLATE: ON		ÇEVİRİ: AÇIK
+TRANSLATE		ÇEVİR
+Translate incoming chat		Gelen sohbeti çevir
+SEND		GÖNDER
+QUICK CHAT		HIZLI SOHBET
+Esc closes		Esc kapatır
+offline message		çevrim dışı ileti
+Change the order		Sıralamayı değiştir
+SORT: NAME		SIRALA: AD
+SORT: DATE		SIRALA: TARİH
+LOG WINDOW		KAYIT PENCERESİ
+The conversation log in its own window		Sohbet günlüğünü ayrı penceresinde aç
+FRIENDS TOP		ARKADAŞLAR ÜSTTE
+Friends listed before others		Arkadaşlar diğerlerinden önce listelenir
+BLOCKED		ENGELLENENLER
+Show people you have blocked		Engellediğiniz kişileri göster
+IM		Aİ
+Group		Grup
+Local		Yerel
+OPEN FILE		DOSYAYI AÇ
+Open the saved transcript in your text editor		Kaydedilen dökümü metin düzenleyicinizde açın
+REPLY (IM)		YANITLA (Aİ)
+Open a conversation		Sohbet aç
+Saved history, read only		Kaydedilen geçmiş, salt okunur
+< OLDER		< ESKİ
+NEWER >		YENİ >
+History is not available		Geçmiş kullanılamıyor
+Open in another history window: close that to read it here		Başka bir geçmiş penceresinde açık: burada okumak için onu kapatın
+Loading...		Yükleniyor...
+Page [PAGE] of [COUNT]		Sayfa [PAGE] / [COUNT]
+Nothing saved		Kaydedilmiş bir şey yok
+blocked		engellenmiş
+voice blocked		ses engellendi
+text blocked		yazı engellendi
+Not on your friends list		Arkadaş listenizde değil
+friend		arkadaş
+Voice blocked by you		Sesi sizin tarafınızdan engellendi
+Text blocked by you		Yazıları sizin tarafınızdan engellendi
+Blocked by you		Sizin tarafınızdan engellendi
+PROFILE		PROFİL
+TELEPORT		IŞINLA
+REQUEST TP		TP İSTE
+PAY		ÖDE
+SHARE		PAYLAŞ
+MAP		HARİTA
+ZOOM IN		YAKINLAŞTIR
+UNFRIEND		ARKADAŞI SİL
+ADD FRIEND		ARKADAŞ EKLE
+INVITE...		DAVET ET...
+UNBLOCK		ENGELİ KALDIR
+BLOCK		ENGELLE
+REPORT		İHLAL BİLDİR
+PEOPLE HERE		BURADAKİLER
+PARTICIPANTS		KATILIMCILAR
+Hidden by a restriction		Bir kısıtlama nedeniyle gizli
+DISTANCE		MESAFE
+NAME		AD
+RECENT		EN SON
+Change the order of the list		Listenin sıralamasını değiştir
+INFO		BİLGİ
+Profile		Profil
+muted		susturulmuş
+mod		mod
+MODERATOR		MODERATÖR
+MUTE ALL		TÜMÜNÜ SUSTUR
+Mute everyone's voice		Herkesin sesini kapat
+UNMUTE ALL		TÜMÜNÜ AÇ
+Allow everyone to speak		Herkesin konuşmasına izin ver
+UNMUTE		SESİNİ AÇ
+MUTE		SUSTUR
+The picked person's voice		Seçilen kişinin sesi
+TEXT: OFF		YAZI: KAPALI
+TEXT: ON		YAZI: AÇIK
+Whether the picked person may type here		Seçilen kişi burada yazabilir mi
+BAN...		YASAKLA...
+Ban the picked person from the group		Seçilen kişiyi gruptan yasakla
+Pick a person		Bir kişi seçin
+CONVERSATIONS		SOHBETLER
+INCOMING CALL		GELEN ARAMA
+CALL	title	ARAMA
+Incoming Call		Gelen Arama
+System default		Sistem varsayılanı
+12-hour clock		12 saatlik biçim
+24-hour clock		24 saatlik biçim
+General, Moderate, Adult		Genel, Orta, Yetişkin
+General and Moderate		Genel ve Orta
+General		Genel
+Off		Kapalı
+On		Açık
+Show briefly		Kısaca göster
+No group tags		Grup etiketi yok
+Only my group tag		Yalnızca grup etiketim
+All group tags		Tüm grup etiketleri
+Starts local chat		Yakındaki sohbeti başlatır
+Affects movement (i.e. WASD)		Hareketi etkiler (ör. WASD)
+2 minutes		2 dakika
+5 minutes		5 dakika
+10 minutes		10 dakika
+30 minutes		30 dakika
+never		asla
+Use the default system browser for all links		Tüm bağlantılarda varsayılan sistem tarayıcısını kullan
+Use the built-in browser for Second Life links only		Yerleşik tarayıcıyı yalnızca Second Life bağlantılarında kullan
+Use the built-in browser for all links		Tüm bağlantılarda yerleşik tarayıcıyı kullan
+No Authentication		Kimlik doğrulama yok
+Username/Password		Kullanıcı adı/parola
+Do not proxy		Proxy kullanma
+Use HTTP Proxy		HTTP proxy kullan
+Use SOCKS 5 Proxy		SOCKS 5 proxy kullan
+Nearby chat		Yakındaki sohbet
+Separate window		Ayrı pencere
+Limit by complexity		Karmaşıklığa göre sınırla
+Always show friends		Arkadaşları hep göster
+Only show friends		Yalnızca arkadaşlar
+Disabled		Devre dışı
+FXAA		FXAA
+SMAA		SMAA
+Low		Düşük
+Medium		Orta
+High		Yüksek
+Ultra		Ultra
+None		Yok
+Sun/Moon		Güneş/Ay
+Sun/Moon + Projectors		Güneş/Ay + projektörler
+Sky and clouds		Gökyüzü ve bulutlar
++ terrain		+ arazi
++ water		+ su
+Everything		Her şey
+Once		Bir kez
+Static		Statik
+Static and dynamic		Statik ve dinamik
+Realtime		Gerçek zamanlı
+1 (sky only)		1 (yalnızca gökyüzü)
+Khronos Neutral		Khronos Neutral
+ACES		ACES
+Hable (Uncharted 2)		Hable (Uncharted 2)
+Uchimura		Uchimura
+ACES (Fast)		ACES (Hızlı)
+AgX		AgX
+Camera position		Kamera konumu
+Avatar position		Avatar konumu
+Never		Asla
+Always		Her zaman
+Ask		Sor
+Worn HUDs only		Yalnızca takılı HUD'lar
+Owned objects		Sahip olunan nesneler
+Friends' objects		Arkadaşların nesneleri
+Group objects		Grup nesneleri
+Landowner objects		Arazi sahibi nesneleri
+Anyone's objects		Herkesin nesneleri
+All MOAP		Tüm MOAP
+Moderate		Orta
+Max		Maks.
+Small		Küçük
+Large		Büyük
+Open Conversations window		Sohbetler penceresini aç
+Pop up the message		İletiyi açılır göster
+Flash toolbar button		Araç düğmesini yanıp söndür
+No action		Eylem yok
+Log and transcripts		Günlük ve dökümler
+Log only		Yalnızca günlük
+No log or transcripts		Günlük ve döküm yok
+Automatic		Otomatik
+Language (restart)		Dil (yeniden başlatın)
+Time format		Saat biçimi
+Content I want to access		Erişmek istediğim içerik
+Show favorite locations on the login screen		Giriş ekranında favori konumları göster
+Name tags		Ad etiketleri
+My name		Kendi adım
+Usernames		Kullanıcı adları
+Show username, like bobsmith123		Kullanıcı adını göster, ör. bobsmith123
+Display names		Görünen adlar
+Check to use display names in chat, IM, name tags, etc.		Sohbet, Aİ, ad etiketleri vb. yerlerde görünen adları kullanmak için işaretleyin
+Highlight friends		Arkadaşları vurgula
+Highlight the name tags of your friends		Arkadaşlarınızın ad etiketlerini vurgular
+Group titles		Grup unvanları
+Pressing letter keys		Harf tuşlarına basınca
+Away timeout		Uzakta süresi
+Do Not Disturb response		Rahatsız Etme yanıtı
+Maximum bandwidth (kbps)		En yüksek bant genişliği (kbps)
+Use a custom port		Özel port kullan
+Port number		Port numarası
+Open web links in		Bağlantıları şurada aç
+Enable JavaScript		JavaScript'i etkinleştir
+Use an HTTP proxy for web pages		Web sayfaları için HTTP proxy kullan
+Address		Adres
+The DNS name or IP address of the HTTP proxy you would like to use.		Kullanmak istediğiniz HTTP proxy'nin DNS adı veya IP adresi.
+Port		Port
+The port of the HTTP proxy you would like to use.		Kullanmak istediğiniz HTTP proxy'nin portu.
+Use a SOCKS 5 proxy for UDP traffic		UDP trafiği için SOCKS 5 proxy kullan
+Host		Sunucu
+The DNS name or IP address of the SOCKS 5 proxy you would like to use.		Kullanmak istediğiniz SOCKS 5 proxy'nin DNS adı veya IP adresi.
+The port of the SOCKS 5 proxy you would like to use.		Kullanmak istediğiniz SOCKS 5 proxy'nin portu.
+SOCKS authentication		SOCKS kimlik doğrulaması
+Other web traffic		Diğer web trafiği
+SOCKS login		SOCKS girişi
+Cache size (MB)		Önbellek boyutu (MB)
+Cache location		Önbellek konumu
+Clear cache		Önbelleği temizle
+Move cache folder...		Önbelleği taşı...
+Default location		Varsayılan konum
+Allow multiple viewers		Çoklu görüntüleyiciye izin ver
+Show grid selection at login		Girişte grid seçimini göster
+Show the Advanced menu		Gelişmiş menüsünü göster
+Show the Develop menu		Geliştir menüsünü göster
+Show script errors		Komut dosyası hatalarını göster
+Show them in		Gösterileceği yer
+Remembered usernames		Hatırlanan kullanıcı adları
+Default creation permissions		Varsayılan oluşturma izinleri
+Graphics quality		Grafik kalitesi
+Save preset		Ön ayarı kaydet
+Load preset		Ön ayarı yükle
+Delete preset		Ön ayarı sil
+Reset to recommended		Önerilene sıfırla
+Draw distance (m)		Çizim mesafesi (m)
+Avatar display		Avatar görüntüleme
+Maximum avatar complexity		En yüksek avatar karmaşıklığı
+Controls at what point a visually complex avatar is drawn as a JellyDoll		Görsel olarak karmaşık bir avatarın ne zaman JellyDoll olarak çizileceğini belirler
+Maximum fully drawn avatars		En fazla tam çizilen avatar
+Exceptions		İstisnalar
+S24 Tune-Up		S24 Tune-Up
+Brightness (exposure)		Parlaklık (pozlama)
+Objects		Nesneler
+Terrain mesh detail		Arazi ağ ayrıntısı
+Trees		Ağaçlar
+Flexiprims		Esnek primler
+Avatar detail		Avatar ayrıntısı
+Avatar physics		Avatar fiziği
+Sky		Gökyüzü
+Maximum particles		En fazla parçacık
+Maximum texture resolution		En yüksek doku çözünürlüğü
+Maximum resolution for 'level of detail' textures		'Ayrıntı düzeyi' dokuları için en yüksek çözünürlük
+Anisotropic filtering		Anizotropik filtreleme
+0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time		0, anizotropik filtrelemeyi kapatır. Yüksek değerler eğik açılarda daha keskin görünür ama GPU'ya daha çok yük bindirir
+BC7 texture compression		BC7 doku sıkıştırma
+Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.		Gerçek zamanlı BC7 GPU doku sıkıştırma - kare süresine en az etkiyle VRAM kullanımını yaklaşık 4:1 azaltır. Yeni yüklenen/yeniden çözülen dokulara uygulanır, yeniden başlatma gerekmez. Deneysel.
+VSync		VSync
+Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.		Kare hızını monitörün yenileme hızıyla eşitler; böylece akıcı bir performans sağlanır.
+Antialiasing		Kenar yumuşatma
+Antialiasing quality		Kenar yumuşatma kalitesi
+Sharpening (CAS, 100% scale)		Keskinleştirme (CAS, %100 ölçek)
+Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.		%100 İşleme Ölçeğinde keskinleştirme. %100'ün altında devre dışıdır - bunun yerine S24 Engine içindeki Keskinleştirme (FSR, %100 altı ölçek) ayarını kullanın.
+Maximum nearby lights		En fazla yakın ışık
+Transparent water		Saydam su
+Ambient occlusion (SSAO)		Ortam kapatma (SSAO)
+Depth of field		Alan derinliği
+Render Depth of Field.		Alan derinliğini işler.
+HDR and emissive		HDR ve ışıma
+Shadows		Gölgeler
+Post process quality		Son işleme kalitesi
+Screen space reflections		Ekran uzayı yansımaları
+Reflection content		Yansıma içeriği
+Update mode		Güncelleme modu
+Cube slots		Küp yuvaları
+Box probes		Kutu sondaları
+Mirrors		Aynalar
+Mirror resolution		Ayna çözünürlüğü
+Mirror update rate		Ayna güncelleme hızı
+Tone mapper		Ton eşleyici
+Tone mapping mix		Ton eşleme karışımı
+Mix between linear and tone mapped colors		Doğrusal ve ton eşlemeli renkler arasında karışım
+Rendering		İşleme
+Reflections		Yansımalar
+Environment		Ortam
+All volume		Ana ses
+Buttons		Düğmeler
+Ambient		Ortam sesi
+Effects		Efektler
+Music		Müzik
+Media		Medya
+Voice		Konuşma
+Mute all		Tümünü sustur
+Mute buttons		Düğme seslerini sustur
+Mute ambient		Ortam sesini sustur
+Mute effects		Efektleri sustur
+Mute music		Müziği sustur
+Mute media		Medyayı sustur
+Mute voice		Konuşmayı sustur
+Streaming music		Müzik akışı
+Streaming media		Medya akışı
+Voice chat		Sesli sohbet
+Mute when the window is minimized		Pencere simge durumundayken sustur
+Hear media and sounds from		Medya ve sesleri duyma yeri
+Auto-play media		Medyayı otomatik oynat
+This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones.		Bu ayar, hangi medyanın (yüklendikten sonra) etkileşimden önce odaklanmak için ilk tıklamayı gerektirmeyeceğini belirler. Böylece tıklamalar, odak tıklaması gerekmeden doğrudan medyaya iletilir. Her seçenek öncekileri de kapsar.
+Play media attached to other avatars		Diğer avatarlardaki medyayı oynat
+Uncheck this to hide media attached to other avatars nearby		Yakındaki diğer avatarlara takılı medyayı gizlemek için işareti kaldırın
+Auto-play media on your HUD		HUD medyasını otomatik oynat
+Uncheck this to make HUDs follow the standard media auto-play setting		HUD'ların standart medya otomatik oynatma ayarına uyması için işareti kaldırın
+Doppler effect		Doppler etkisi
+How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off.		Hareketli seslerin perdesinin ne kadar değişeceği. 1 normaldir, 0 Doppler etkisini kapatır.
+Distance falloff		Mesafeyle azalma
+How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster.		Seslerin mesafeyle ne kadar hızlı zayıfladığı. 1 normaldir, 0 azalma yok demektir, yüksek değerler daha hızlı zayıflatır.
+Underwater falloff		Su altında azalma
+Distance falloff while the camera is underwater. 5 is normal.		Kamera su altındayken mesafeyle azalma. 5 normaldir.
+Equalizer		Ekolayzır
+Enable voice chat		Sesli sohbeti etkinleştir
+Microphone noise suppression		Mikrofon gürültü bastırma
+Hear voice from		Konuşmaları duyma yeri
+Move avatar lips when speaking		Konuşurken avatar dudakları oynasın
+Toggle speak with the toolbar button		Konuş düğmesi aç/kapat çalışsın
+When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down.		Aç/kapat modunda, mikrofonu açmak veya kapatmak için tetik tuşuna BİR KEZ basıp bırakın. Bu mod kapalıyken mikrofon sesinizi yalnızca tetik basılı tutulduğu sürece iletir.
+Play sounds from gestures		Mimik seslerini çal
+Check this to hear sounds from gestures		Mimik seslerini duymak için işaretleyin
+Echo cancellation		Yankı giderme
+Check to enable voice echo cancellation		Sesli sohbette yankı gidermeyi etkinleştirmek için işaretleyin
+Automatic gain control		Otomatik kazanç denetimi
+Check to enable automatic gain control		Otomatik kazanç denetimini etkinleştirmek için işaretleyin
+Show voice dot above avatars		Avatar üstünde ses noktası
+Check to show voice dot indicator above avatars		Avatarların üzerinde ses göstergesi noktasını göstermek için işaretleyin
+Stop capture while muted		Susturulunca kaydı durdur
+Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode.		Susturulmuşken mikrofon kaydını durdurmak için işaretleyin. Sesi açarken hışırtıya yol açabilir ama bluetooth cihazların sürekli ses modunda kalmasını önler.
+Microphone		Mikrofon
+Speakers or headset		Hoparlör veya kulaklık
+Microphone level		Mikrofon düzeyi
+New conversations window (restart)		Yeni sohbet penceresi (yeniden başlatın)
+Off brings back the classic conversations window. Takes effect after a restart.		Kapalıyken klasik sohbet penceresi geri gelir. Yeniden başlatmadan sonra geçerli olur.
+Font size		Yazı boyutu
+Bubble chat		Balon sohbet
+Auto-complete gestures in nearby chat		Yakındaki sohbette mimikleri otomatik tamamla
+Typing animation when chatting		Sohbet ederken yazma animasyonu
+FriendIM		Arkadaş Aİ
+NonFriendIM		Yabancı Aİ
+ConferenceIM		Konferans Aİ
+GroupChat		Grup sohbeti
+NearbyChat		Yakındaki sohbet
+ObjectIM		Nesne Aİ
+GroupChatIM		Grup sohbeti Aİ
+NearbyChatIM		Yakındaki sohbet Aİ
+New conversation		Yeni sohbet
+Incoming voice call		Gelen sesli arama
+Teleport offer		Işınlanma teklifi
+Inventory offer		Envanter teklifi
+Chat mention		Sohbette bahsetme
+When I spend L$		L$ harcadığımda
+When I get L$		L$ aldığımda
+When friends log in or out		Arkadaşlar girip çıktığında
+Pop-up messages		Açılır iletiler
+Only friends and groups can call or IM me		Yalnızca arkadaşlar ve gruplar beni arayabilir veya Aİ gönderebilir
+Reject unsolicited group conversations		İstenmeyen grup sohbetlerini reddet
+Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected.		Arkadaş olmayanlardan gelen, katıldığınız bir grubun gerçek oturumu olmayan anlık ve konferans sohbet/arama davetlerini reddeder. Bir botun sizi istenmeyen grup benzeri bir sohbete eklemesine dayanan taciz açığını kapatır. Gruplarınızdaki gerçek grup sohbetleri ile kişilerden gelen doğrudan Aİ ve aramalar hiçbir zaman etkilenmez.
+Save		Kaydet
+Location		Konum
+Choose folder...		Klasör seç...
+Clear log...		Günlüğü temizle...
+Delete transcripts...		Dökümleri sil...
+Translation		Çeviri
+Auto-replace		Otomatik değiştirme
+Spell checking		Yazım denetimi
+View angle		Görüş açısı
+Camera lag		Kamera gecikmesi
+Distance		Mesafe
+Smoothing		Yumuşatma
+Zoom time		Yakınlaştırma süresi
+Disable camera constraints		Kamera kısıtlarını kaldır
+Move the camera when building		İnşa ederken kamerayı oynat
+Use automatic camera positioning when entering and exiting edit mode		Düzenleme moduna girerken ve çıkarken kamerayı otomatik konumlandır
+Move the camera in Appearance		Görünüm'de kamerayı oynat
+Use automatic camera positioning while in edit mode		Düzenleme modundayken kamerayı otomatik konumlandır
+Advanced camera offsets		Gelişmiş kamera ofsetleri
+Sensitivity		Hassasiyet
+Invert		Ters çevir
+Mouse warp		Fareyi ortala
+Controls warping of the mouse to the center of the screen during alt-zoom and mouse look.		Alt ile yakınlaştırma ve fare görünümü sırasında farenin ekran ortasına atlamasını denetler.
+Show me in mouselook		Fare görünümünde beni göster
+Show crosshairs		Nişangâhı göster
+Vertical		Dikey
+Horizontal		Yatay
+Arrow keys always move me in chat		Ok tuşları sohbette de beni hareket ettirsin
+Tap, tap, hold to run		Koşmak için iki kez bas, tut
+Hold jump or crouch to start or stop flying		Zıpla veya çömel tuşunu tutunca uçuş başlasın/bitsin
+Play sound on collisions		Çarpışmalarda ses çal
+Keyboard bindings		Klavye atamaları
+Game controller		Oyun kumandası
+Other devices		Diğer aygıtlar
+S24 skin (restart)		S24 teması (yeniden başlatın)
+Interface size		Arayüz boyutu
+HUD scale		HUD ölçeği
+Borderless window		Kenarlıksız pencere
+Enable borderless window (no titlebar/frame). Requires restart to take effect.		Kenarlıksız pencereyi etkinleştirir (başlık çubuğu/çerçeve yok). Geçerli olması için yeniden başlatma gerekir.
+Active window opacity		Etkin pencere opaklığı
+Inactive window opacity		Pasif pencere opaklığı
+Name tag background opacity		Ad etiketi arka plan opaklığı
+Choose name tag opacity		Ad etiketi opaklığını seçin
+My selection beam		Seçim ışınım
+My chat		Benim sohbetim
+Other avatars		Diğer avatarlar
+System		Sistem
+Script errors		Komut dosyası hataları
+Direct chat		Doğrudan sohbet
+Owner say		Sahibe mesaj
+Links		Bağlantılar
+Mentions		Bahsetmeler
+Mentions of me		Benden bahsedilmesi
+Mentions of others		Başkalarından bahsedilmesi
+Friend name highlight		Arkadaş adı vurgusu
+Name tag background		Ad etiketi arka planı
+Switch off microphone when ending calls		Arama bitince mikrofonu kapat
+Enable LookAt		LookAt'i etkinleştir
+Enable tracking cursor position with avatar head's rotation		Avatar başının dönüşüyle imleç konumunu izlemeyi etkinleştirir
+Limit LookAt distance		LookAt mesafesini sınırla
+Limit the look at target's distance by restricting it around the avatar's head		Bakış hedefinin mesafesini avatarın başı çevresinde kısıtlayarak sınırlar
+Show selection info pop-ups		Seçim bilgisi balonlarını göster
+Display information popups when selecting objects		Nesne seçerken bilgi açılır pencereleri gösterir
+Show selection beam		Seçim ışınını göster
+Display visual beam effect when grabbing or editing objects		Nesneleri tutarken veya düzenlerken görsel ışın efekti gösterir
+Enable Discord integration		Discord entegrasyonunu etkinleştir
+Show avatar name		Avatar adını göster
+Show location		Konumu göster
+Block list		Engelleme listesi
+Clear web history		Web geçmişini temizle
+Field of view (deg)		Görüş alanı (derece)
+Vertical camera field of view for DoF effect (in degrees)		Alan derinliği efekti için dikey kamera görüş alanı (derece)
+f-number		f sayısı
+Camera f-number value for DoF effect		Alan derinliği efekti için kamera f sayısı
+Focal length (mm)		Odak uzaklığı (mm)
+Camera focal length for DoF effect (in millimeters)		Alan derinliği efekti için kamera odak uzaklığı (milimetre)
+Aspect ratio		En boy oranı
+Camera aspect ratio for DoF effect		Alan derinliği efekti için kamera en boy oranı
+Focus transition (s)		Odak geçişi (sn)
+Time taken to alter focus from one place to the next		Odağın bir yerden diğerine geçmesi için gereken süre
+Anaglyph 3D		Anaglif 3B
+Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)		Kırmızı/camgöbeği anaglif stereoskopik 3B işlemeyi etkinleştirir (isteğe bağlı)
+Auto-adjust (recommended)		Otomatik ayar (önerilen)
+Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!		Kamerayı hareket ettirdikçe odak mesafesini ilgi noktanıza göre otomatik ayarlar - elle ince ayar gerekmez!
+Eye separation		Göz aralığı
+Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)		Metre cinsinden göz bebekleri arası mesafe (0.065m = 65mm tipik yetişkin, aralık 50-80mm)
+Strength		Güç
+3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)		3B efekt gücü çarpanı (1.0 = normal, 0.5 = büyük monitörler için yarım, 1.5 = güçlendirilmiş)
+Manual focal distance		Elle odak mesafesi
+Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, >6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!		Yakınsama mesafesi: NEGATİF = çarpıcı dışarı fırlama (pencere ihlali - tüm nesneler ekranın önünde), 0m = ekranda, 1-6m = güçlü derinlikli ideal aralık, >6m = azalan derinlik. Negatif değerler yorucu olabilir - çarpıcı etki için ölçülü kullanın!
+Minimum focal distance		En küçük odak mesafesi
+Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users.		En küçük otomatik odak mesafesi: Negatif = deneysel pencere ihlali (yakınsama kameranın arkasında), 0-4m = rahat aralık, 4m+ = temkinli. Düşük değerler dışarı fırlama etkisini artırır. Varsayılan 4m çoğu kullanıcı için güvenlidir.
+Focal smoothing		Odak yumuşatma
+Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)		Otomatik odak geçişi yumuşaklığı (0.01=anlık/titrek, 0.15=dengeli, 0.95=çok yumuşak/gecikmeli)
+Near clip offset		Yakın kırpma ofseti
+Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)		Metre cinsinden yakın kırpma düzlemi ofseti (gelişmiş, varsayılan 0.01, genellikle 0'a yakın tutulur)
+FOV multiplier		FOV çarpanı
+Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)		Stereo görüş piramidi genişliği için görüş alanı ölçek çarpanı (yakınsamayı etkilemez - bunu göz aralığı/odak mesafesi belirler)
+Black and white		Siyah beyaz
+Apply BW Render Effect.		Siyah beyaz efektini uygular.
+Apply Inversion Of Render.		Görüntüyü ters çevirme efekti uygular.
+Cel shade		Cel gölgeleme
+Apply cel shading to the view.		Görüntüye cel (çizgi film) gölgeleme uygular.
+Pixel interval		Piksel aralığı
+Number of colours divided into cels.		Cel'lere bölünen renk sayısı.
+Divisor		Bölen
+Vignette		Vinyet
+Darken the edges of the view.		Görüntünün kenarlarını karartır.
+Intensity		Yoğunluk
+Strength of Vignette Effect.		Vinyet efektinin gücü.
+Night vision		Gece görüşü
+Green night-vision effect.		Yeşil gece görüşü efekti.
+Green Multiplier		Yeşil çarpanı
+Boost		Güçlendirme
+0-100 Boost To Brightness.		Parlaklığa 0-100 güçlendirme.
+Noise scale		Gürültü ölçeği
+How Much Noise Effect.		Gürültü efektinin miktarı.
+Edge glow		Kenar ışıması
+Apply Sobel Glow Effect.		Sobel ışıma efekti uygular.
+Edge Detection.		Kenar algılama.
+Glow Intensity.		Işıma yoğunluğu.
+Edge blur		Kenar bulanıklığı
+Edge Smoothing.		Kenar yumuşatma.
+Motion blur		Hareket bulanıklığı
+Apply Motion Blur Effect with Frame Accumulation.		Kare biriktirmeli hareket bulanıklığı efekti uygular.
+Blur amount		Bulanıklık miktarı
+0.0 = Maximum trail, 1.0 = No blur		0.0 = En uzun iz, 1.0 = Bulanıklık yok
+RGB twister		RGB bükücü
+Red		Kırmızı
+Adjust intensity of the red channel.		Kırmızı kanalın yoğunluğunu ayarlar.
+Green		Yeşil
+Adjust intensity of the green channel.		Yeşil kanalın yoğunluğunu ayarlar.
+Blue		Mavi
+Adjust intensity of the blue channel.		Mavi kanalın yoğunluğunu ayarlar.
+Global multiplier for RGB adjustments.		RGB ayarları için genel çarpan.
+Hue rotation		Renk tonu döndürme
+Rotate the hue of the image (0-360 degrees).		Görüntünün renk tonunu döndürür (0-360 derece).
+Saturation		Doygunluk
+Adjust the saturation of the image.		Görüntünün doygunluğunu ayarlar.
+Contrast		Kontrast
+Adjust the contrast of the image.		Görüntünün kontrastını ayarlar.
+Gamma		Gama
+Apply gamma correction to the image.		Görüntüye gama düzeltmesi uygular.
+Open S24 Engine		S24 Engine'i aç
+Performance		Performans
+Language and region		Dil ve bölge
+Typing, away and busy		Yazma, uzakta ve meşgul
+Bandwidth		Bant genişliği
+Web		Web
+Proxy		Proxy
+Texture cache		Doku önbelleği
+Upload folders		Yükleme klasörleri
+Startup and menus		Başlangıç ve menüler
+Quality and presets		Kalite ve ön ayarlar
+View and avatars		Görüş ve avatarlar
+Brightness		Parlaklık
+Level of detail		Ayrıntı düzeyi
+Textures and screen		Dokular ve ekran
+Lighting and shadows		Aydınlatma ve gölgeler
+Tone mapping		Ton eşleme
+Deeper in S24 Engine		S24 Engine'de daha fazlası
+Level of detail, shadows, reflections, water and sky have many more controls in the Engine window.		Ayrıntı düzeyi, gölgeler, yansımalar, su ve gökyüzü için S24 Engine penceresinde çok daha fazla denetim vardır.
+Volume		Ses düzeyi
+Distance and motion		Mesafe ve hareket
+Equalizer and engine		Ekolayzır ve motor
+The streaming audio engine and its equalizers are in the Engine window.		Ses akış motoru ve ekolayzırları S24 Engine penceresindedir.
+Input and output devices		Giriş ve çıkış aygıtları
+Display		Ekran
+Chat notifications		Sohbet bildirimleri
+Alert sounds		Uyarı sesleri
+Alerts		Uyarılar
+Who can reach me		Bana kim ulaşabilir
+Conversation logs		Sohbet günlükleri
+Tools		Araçlar
+View		Görünüm
+Behaviour		Davranış
+Mouselook		Fare görünümü
+Head tracking		Baş takibi
+Walking and flying		Yürüme ve uçma
+Clicking in the world		Dünyada tıklama
+Keyboard and mouse buttons		Klavye ve fare düğmeleri
+Game controllers		Oyun kumandaları
+Skin and size		Tema ve boyut
+Windows		Pencereler
+Chat and effects		Sohbet ve efektler
+Calls and microphone		Aramalar ve mikrofon
+Online status and search		Çevrimiçi durumu ve arama
+Looking and selecting		Bakış ve seçim
+Discord		Discord
+Lists and history		Listeler ve geçmiş
+The engine room		Makine dairesi
+The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting.		S24 Engine işin derin kısmıdır: CPU ve bellek, RAM önbelleği, gölgelendiriciler, gölgeler, yansımalar, su, gökyüzü, ses ekolayzırları ve hareket; her ayar için bir kılavuzla.
+You		Siz
+Network and connection		Ağ ve bağlantı
+Cache and folders		Önbellek ve klasörler
+Quality		Kalite
+Detail		Ayrıntı
+Mixer		Karıştırıcı
+Media and 3D sound		Medya ve 3B ses
+Chat window		Sohbet penceresi
+Notifications		Bildirimler
+Logs and tools		Günlükler ve araçlar
+Camera		Kamera
+Mouse and mouselook		Fare ve fare görünümü
+Movement		Hareket
+Keys and controllers		Tuşlar ve kumandalar
+Interface		Arayüz
+Colours		Renkler
+Who sees what		Kim neyi görür
+Camera effects		Kamera efektleri
+Visual effects		Görsel efektler
+S24 Engine		S24 Engine
+Graphics		Grafikler
+Sound and Voice		Ses ve konuşma
+Chat		Sohbet
+Camera and Controls		Kamera ve denetimler
+Appearance		Görünüm
+Privacy		Gizlilik
+S24 Effects		S24 Efektleri
+Third person		Üçüncü şahıs
+Editing avatar		Avatar düzenleme
+Sitting		Oturma
+Flycam		Flycam
+[OLD] gave up that key. It now does [NEW].		[OLD] bu tuşu bıraktı. Tuş artık şunu yapıyor: [NEW].
+No action or key matches the search.		Aramayla eşleşen eylem veya tuş yok.
+Press a key		Bir tuşa basın
+Restore defaults...		Varsayılanlara dön...
+Restore defaults		Varsayılanlara dön
+Show keys with		Tuşları göster:
+Undo		Geri al
+Keyboard map		Klavye haritası
+Keys as controller buttons		Kumanda düğmesi olarak tuşlar
+Button [NUMBER]		Düğme [NUMBER]
+A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page.		Her tuş her modda tek bir iş yapar. Kullanımdaki bir tuşu atamak onu taşır; bunu geri alabilirsiniz. Bir eylemin kumanda girdileri Oyun Kumandası sayfasında ayarlanır.
+Walking and turning		Yürüme ve dönme
+Up and down		Yukarı ve aşağı
+Running		Koşma
+Fly, sit and stop		Uçma, oturma ve durma
+Look and zoom		Bakış ve yakınlaştırma
+Spin and pan		Döndürme ve kaydırma
+Chat and voice		Sohbet ve konuşma
+Media and interaction		Medya ve etkileşim
+Editing the avatar		Avatarı düzenleme
+Other		Diğer
+Walk to		Yürü
+Walk to location mouse cursor points to		Fare imlecinin gösterdiği konuma yürür
+Teleport to		Işınlan
+Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead		Fare imlecinin gösterdiği konuma ışınlar; her konum doğrudan ışınlanmaya izin vermediğinden hedefin yakınına ışınlanabilirsiniz
+Move Forward		İleri git
+Move Backward		Geri git
+Left		Sol
+Right		Sağ
+Strafe Left		Sola yan adım
+Strafe Right		Sağa yan adım
+Jump/Up		Zıpla/Yüksel
+Down		Aşağı
+Toggle Down		Aşağıyı aç/kapat
+Run Forward		İleri koş
+Run Backward		Geri koş
+Run Left		Sola koş
+Run Right		Sağa koş
+Toggle Run		Koşmayı aç/kapat
+Fly/Stop flying		Uç/Uçmayı bırak
+Toggle flycam		Flycam aç/kapat
+Turn flycam on or off		Flycam'i açar veya kapatır
+Sit/Stand		Otur/Kalk
+Stop Moving		Hareketi durdur
+Freeze Position		Konumu dondur
+Lock avatar position (server-side, prevents movement)		Avatar konumunu kilitler (sunucu tarafında, hareketi engeller)
+Freeze Animation		Animasyonu dondur
+Freeze all animations (client-side visual only, for screenshots/machinima)		Tüm animasyonları dondurur (yalnızca istemcide görsel, ekran görüntüsü/machinima için)
+Look Up		Yukarı bak
+Look Down		Aşağı bak
+Camera Forward		Kamera ileri
+Camera Backward		Kamera geri
+Camera Forward Fast		Kamera hızlı ileri
+Camera Backward Fast		Kamera hızlı geri
+Camera Spin Over		Kamera üstten dön
+Camera Spin Under		Kamera alttan dön
+Camera Pan Up		Kamerayı yukarı kaydır
+Camera Pan Down		Kamerayı aşağı kaydır
+Camera Pan Left		Kamerayı sola kaydır
+Camera Pan Right		Kamerayı sağa kaydır
+Camera Pan In		Kamerayı içeri kaydır
+Camera Pan Out		Kamerayı dışarı kaydır
+Counterclockwise		Saat yönünün tersi
+Camera spin around counterclockwise		Kamerayı saat yönünün tersine döndürür
+Clockwise		Saat yönü
+Camera spin around clockwise		Kamerayı saat yönünde döndürür
+Camera Forward Sitting		Otururken kamera ileri
+Camera Backward Sitting		Otururken kamera geri
+Camera Spin Over Sitting		Otururken üstten dön
+Camera Spin Under Sitting		Otururken alttan dön
+Counterclockwise Sitting		Otururken ters saat yönü
+Camera spin around counterclockwise sitting		Otururken kamerayı saat yönünün tersine döndürür
+Clockwise Sitting		Otururken saat yönü
+Camera spin around clockwise sitting		Otururken kamerayı saat yönünde döndürür
+Camera spin around avatar counterclockwise		Kamerayı avatar çevresinde saat yönünün tersine döndürür
+Camera spin around avatar clockwise		Kamerayı avatar çevresinde saat yönünde döndürür
+Camera spin over avatar		Kamerayı avatarın üstünden döndürür
+Camera spin under avatar		Kamerayı avatarın altından döndürür
+Play/Pause Media		Medyayı oynat/duraklat
+Play/Stop All Media		Tüm medyayı oynat/durdur
+Toggle Voice		Konuşmayı aç/kapat
+Start Chat		Sohbet başlat
+Start Gesture		Mimik başlat
+Interact (Script LMB)		Etkileşim (komut LMB)
+Flycam Forward		Flycam ileri
+Flycam Backward		Flycam geri
+Flycam Truck Left		Flycam sola kaydır
+Flycam Truck Right		Flycam sağa kaydır
+Flycam Up		Flycam yukarı
+Flycam Down		Flycam aşağı
+Flycam Yaw Left		Flycam sola sapma
+Flycam Yaw Right		Flycam sağa sapma
+Flycam Pitch Up		Flycam yukarı eğim
+Flycam Pitch Down		Flycam aşağı eğim
+Flycam Unroll		Flycam yatışı düzelt
+Reset flycam roll to level		Flycam yatışını düz konuma sıfırlar
+Avatar		Avatar
+Mouse cursor		Fare imleci
+Strafe left/right		Sola/sağa yan adım
+Advance forward/back		İleri/geri git
+Turn left/right		Sola/sağa dön
+Look up/down		Yukarı/aşağı bak
+Fly up/down		Yukarı/aşağı uç
+Zoom +/-		Zum +/-
+Scroll +/-		Kaydırma +/-
+Truck left/right		Sola/sağa kaydır
+Dolly forward/back		İleri/geri sür
+Pan left/right		Sola/sağa çevir
+Tilt up/down		Yukarı/aşağı eğ
+Boom up/down		Yükselt/alçalt
+Roll CCW/CW		Yatış sola/sağa
+Zoom in/out		Yakınlaş/uzaklaş
+Mouse left/right		Fare sola/sağa
+Mouse up/down		Fare yukarı/aşağı
+Jump		Zıpla
+Crouch		Çömel
+Toggle sit		Otur/kalk
+Toggle speak		Konuşmayı aç/kapat
+Toggle mouselook		Fare görünümü aç/kapat
+Toggle mouse cursor		Fare imlecini aç/kapat
+Advance forward		İleri git
+Advance back		Geri git
+Strafe left		Sola yan adım
+Strafe right		Sağa yan adım
+Fly up		Yukarı uç
+Fly down		Aşağı uç
+Turn left		Sola dön
+Turn right		Sağa dön
+Zoom +		Zum +
+Zoom -		Zum -
+Scroll +		Kaydırma +
+Scroll -		Kaydırma -
+Mouse click left		Fare sol tık
+Mouse click right		Fare sağ tık
+ESC		ESC
+Zoom out		Uzaklaştır
+Pan right		Sağa çevir
+Pan left		Sola çevir
+Zoom in		Yakınlaştır
+Unroll		Yatışı düzelt
+Roll CCW		Sola yatır
+Roll CW		Sağa yatır
+Orbit		Yörünge
+Dolly forward		İleri sür
+Dolly back		Geri sür
+Truck left		Sola kaydır
+Truck right		Sağa kaydır
+Boom up		Yükselt
+Boom down		Alçalt
+Cursor up		İmleç yukarı
+Cursor down		İmleç aşağı
+Cursor left		İmleç sola
+Cursor right		İmleç sağa
+Left stick		Sol çubuk
+Right stick		Sağ çubuk
+Triggers		Tetikler
+Left bumper		Sol tampon
+Right bumper		Sağ tampon
+Menu		Menü
+Guide		Kılavuz
+D-pad		Yön tuşları
+Other buttons		Diğer düğmeler
+Sideways		Yana
+Press		Basma
+Both triggers: the left pulls one way, the right the other		İki tetik: sol bir yöne, sağ diğer yöne çeker
+Up		Yukarı
+Paddle 1		Pedal 1
+Paddle 2		Pedal 2
+Paddle 3		Pedal 3
+Paddle 4		Pedal 4
+Touchpad		Dokunmatik yüzey
+Extra button 1		Ek düğme 1
+Button 21		Düğme 21
+Button 22		Düğme 22
+Button 23		Düğme 23
+Button 24		Düğme 24
+Button 25		Düğme 25
+Button 26		Düğme 26
+Button 27		Düğme 27
+Button 28		Düğme 28
+Button 29		Düğme 29
+Button 30		Düğme 30
+Button 31		Düğme 31
+Nothing		Hiçbir şey
+No controller connected		Bağlı kumanda yok
+[NAME] mode		[NAME] modu
+No sticks are used while sitting.		Otururken çubuklar kullanılmaz.
+Does		İşlevi
+Click a part of the controller to choose it.		Seçmek için kumandanın bir parçasına tıklayın.
+[NAME] options		[NAME] seçenekleri
+This mode is on		Bu mod açık
+Speed		Hız
+Slow		Yavaş
+Fast		Hızlı
+Allow roll		Yatışa izin ver
+Show a crosshair		Nişangâh göster
+Hide the mouse cursor		Fare imlecini gizle
+At a glance		Bir bakışta
+Left stick press		Sol çubuğa basma
+Right stick press		Sağ çubuğa basma
+D-pad up		Yön tuşu yukarı
+D-pad down		Yön tuşu aşağı
+D-pad left		Yön tuşu sol
+D-pad right		Yön tuşu sağ
+Left stick sideways		Sol çubuk yana
+Left stick up and down		Sol çubuk yukarı-aşağı
+Right stick sideways		Sağ çubuk yana
+Right stick up and down		Sağ çubuk yukarı-aşağı
+Left trigger		Sol tetik
+Right trigger		Sağ tetik
+Both triggers		İki tetik
+Device tuning: dead zone, offset and invert for each axis		Aygıt ince ayarı: her eksen için ölü bölge, ofset ve ters çevirme
+Device mapping: for controllers the viewer does not know		Aygıt eşleme: görüntüleyicinin tanımadığı kumandalar için
+Data for scripts		Komut dosyası verisi
+Send the controller state to the region so scripts can read it		Komut dosyaları okuyabilsin diye kumanda durumunu bölgeye gönder
+Scripts see the controller as set above, not the raw device.		Komut dosyaları ham aygıtı değil, kumandayı yukarıda ayarlandığı gibi görür.
+No controller connected.		Bağlı kumanda yok.
+Axis [NUMBER]		Eksen [NUMBER]
+Dead zone		Ölü bölge
+Offset		Ofset
+Controller calibrated		Kumanda kalibre edildi
+Calibrating...		Kalibre ediliyor...
+Auto calibrate		Otomatik kalibre
+Controller		Kumanda
+Click a part to see or change what it does		Ne yaptığını görmek veya değiştirmek için bir parçaya tıklayın
+This mode is switched off, so the controller does nothing in it.		Bu mod kapalı olduğundan kumanda bu modda hiçbir şey yapmaz.
+Controller back at its defaults		Kumanda varsayılanlarına döndü
+No pop-up messages can be switched off.		Hiçbir açılır ileti kapatılamaz.
+Nothing matches.		Eşleşen bir şey yok.
+All		Tümü
+Shown		Görünen
+Hidden		Gizli
+Hide all		Tümünü gizle
+Show all		Tümünü göster
+Adaptive (inflow-driven)		Uyarlanır (giriş hızına göre)
+Original (count-based)		Özgün (sayıya göre)
+Auto (detected)		Otomatik (algılanan)
+0 - Lowest		0 - En düşük
+1 - Low		1 - Düşük
+2 - Medium		2 - Orta
+3 - High		3 - Yüksek
+4 - Very High		4 - Çok yüksek
+5 - Ultra		5 - Ultra
+64 px		64 px
+128 px		128 px
+256 px		256 px
+512 px		512 px
+Default		Varsayılan
+Real Constellations		Gerçek takımyıldızlar
+Starry Night (Van Gogh)		Yıldızlı Gece (Van Gogh)
+Flat (Manual)		Düz (elle)
+Rock		Rock
+Pop		Pop
+Jazz		Caz
+Classical		Klasik
+Dance		Dans
+Bass Boost		Bas güçlendirme
+Vocal Boost		Vokal güçlendirme
+Treble Boost		Tiz güçlendirme
+Full Bass & Treble		Tam bas ve tiz
+Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata		Medya eklentileri (libVLC) - Daha iyi codec'ler, 10 bantlı EQ, üst veri
+FMOD - 3-band EQ, Metadata support		FMOD - 3 bantlı EQ, üst veri desteği
+Particles Only (Classic)		Yalnızca parçacıklar (klasik)
+Solid Line Only (Clean)		Yalnızca düz çizgi (sade)
+Hybrid Line + Glow (Lightsaber!)		Karma çizgi + ışıma (ışın kılıcı!)
+Solid Line		Düz çizgi
+Dotted Line		Noktalı çizgi
+Dashed Line		Kesikli çizgi
+Dash-Dot Line		Çizgi-nokta
+Override CPU Core Count (0=Auto)		CPU çekirdek sayısını geçersiz kıl (0=Oto)
+Default Cores for Texture Decode		Doku çözme için varsayılan çekirdek
+Min Cores for Decode		Çözme için en az çekirdek
+Max Cores for Decode		Çözme için en çok çekirdek
+CPU Process QoS		CPU işlem QoS
+Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing).		Başlatılırken uygulanan gerçek Windows işlem/iş parçacığı zamanlama katmanı. 0 = Eco (EcoQoS güç kısıtlaması etkin - arka plana uygun, düşük öncelik). 1 = Normal (varsayılan işletim sistemi zamanlaması). 2 = High (kısıtlama kapalı, en iyi kare zamanlaması için ana iş parçacığı ve işlem önceliği yükseltilir).
+Keep Background Threads Active		Arka plan iş parçacıklarını etkin tut
+If TRUE, keep background threads active during render		TRUE ise işleme sırasında arka plan iş parçacıklarını etkin tutar
+Main Loop Time Budget (ms)		Ana döngü zaman bütçesi (ms)
+Boost Main Thread (MMCSS High)		Ana iş parçacığını yükselt (MMCSS High)
+Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off.		Ana iş parçacığının çoklu ortam zamanlayıcısı (MMCSS Games görevi) önceliğini normalden yükseğe çıkarır; böylece başka programlar CPU'yu kullanırken kesintiye uğrama olasılığı azalır. Hemen geçerli olur. Varsayılan olarak açıktır: açık ve kapalıyken en düşük kare süresi değerlerini karşılaştırın.
+Low Latency Present (queue of 1)		Düşük gecikmeli sunum (kuyruk 1)
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off.		Sunum kuyruğunda iki yerine bir kare tutar: girdi ekrana bir kare erken ulaşır ama yavaş bir kareyi telafi edecek pay azalır. Yalnızca flip modelli takas zincirini etkiler. Hemen geçerli olur. Varsayılan olarak kapalıdır: açık ve kapalıyken en düşük kare süresi değerlerini karşılaştırın.
+Max Heap Size (GB)		En büyük yığın boyutu (GB)
+Max VRAM Budget MB (0=Auto)		En yüksek VRAM bütçesi MB (0=Oto)
+VRAM Soft Pressure Fraction		VRAM yumuşak baskı oranı
+Min Free RAM Threshold (MB)		En az boş RAM eşiği (MB)
+Frames Non-Visible Objects Cached		Görünmeyen nesnelerin önbellek karesi
+Threaded Avatar Motion		Çok iş parçacıklı avatar hareketi
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Sıradan (kendiniz ve animesh dışındaki) avatarların animasyon/hareket harmanlamasını ana iş parçacığı yerine işçi iş parçacıklarına dağıtır. Varsayılan olarak kapalı. Yeniden başlatma gerekmez.
+Enable KVRAM Cache		KVRAM önbelleğini etkinleştir
+Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		GPU'dan alınan doku verisi için RAM arabelleği etkinleştirir (dokular yeniden istendiğinde disk G/Ç'yi azaltır)
+RAM Budget (User Control)		RAM bütçesi (kullanıcı denetimi)
+RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)		Doku arabelleğine ayrılan RAM - GPU'dan pasif olarak alınan dokuları saklar (256 MB - 4 GB, 256 MB adımlarla)
+Soft Threshold (Begin)		Yumuşak eşik (başlangıç)
+Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)		Arabellek kullanımı bu düzeye ulaşınca nazik RAM→Disk boşaltmasını başlatır (%50-%85, her zaman sert eşiğin en az %5 altında)
+Hard Threshold (Force Eviction)		Sert eşik (zorla boşaltma)
+Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds.		Arabellek kullanımı bu düzeye ulaşınca agresif RAM→Disk boşaltmasını zorlar (%70-%90). Bu düzeyden itibaren yeni dokular reddedilir; böylece uyarlanır mod yaklaşık 10 saniye içinde yumuşak eşiğe kadar boşaltır.
+Retention Time (Min. Hold Time)		Saklama süresi (en az tutma)
+Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)		En az saklama süresi - dokular boşaltmaya uygun olmadan önce en az bu kadar önbellekte kalmalıdır (0.1-30 saniye, 0.1 saniyelik adımlarla)
+Save / Pre-Load Count (0 = off)		Kayıt / ön yükleme sayısı (0 = kapalı)
+How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal.		Oturumu kapatırken kaydedilen doku sayısı; dolayısıyla bir sonraki sefer RAM'e en fazla bu kadarı ön yüklenir (0-15000, 100'lük adımlarla). Önce en iyiler kaydedilir: en yüksek öncelik, sonra en son kullanılan. 0 = kapalı: hiçbir şey kaydedilmez veya ön yüklenmez; görüntüleyici dokuları her zamanki gibi ağdan veya disk önbelleğinden yükler.
+Pre-Load Timeout (Startup)		Ön yükleme zaman aşımı (başlangıç)
+Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses.		Ana pencere açılmadan önce RAM önbelleğini diskten ısıtmak için kesin süre üst sınırı (1.0-30.0 saniye). Bu süre dolunca başlatma her durumda devam eder.
+Shutdown Flush Timeout (Logoff)		Kapanış boşaltma zaman aşımı (çıkış)
+Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds).		Oturum kapatılırken, görüntüleyici işlemi sonlanmadan önce RAM'deki dokuları diske yazmak için kesin süre üst sınırı (1.0-30.0 saniye).
+Eviction Mode		Boşaltma modu
+Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second.		Uyarlanır: boşaltma, dokuların geliş hızını izler, adımını önbellek boyutuna göre ölçekler ve önbellek aşırı yüklenince hızla boşaltır. Özgün: saniyede sabit sayıda doku.
+Enable Debug Logging (Verbose)		Hata ayıklama günlüğü (ayrıntılı)
+Enable detailed logging of evictions, queries, and pressure (performance impact)		Boşaltma, sorgu ve baskı için ayrıntılı günlük kaydını etkinleştirir (performansı etkiler)
+Force Discard Level		Zorunlu atma düzeyi
+Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)		Daha düşük çözünürlüklü dokuları zorlar. 0=tam kalite, yüksek=daha düşük kalite (VRAM tasarrufu)
+Force Full Resolution Textures (Ignore Discard)		Tam çözünürlüklü dokuları zorla (atmayı yok say)
+Always load textures at highest resolution regardless of other settings		Diğer ayarlar ne olursa olsun dokuları her zaman en yüksek çözünürlükte yükler
+Max Texture Resolution		En yüksek doku çözünürlüğü
+Maximum allowed texture resolution in pixels (per dimension)		İzin verilen en yüksek doku çözünürlüğü, piksel olarak (her boyut için)
+HTTP Fetch Concurrency (0=Auto)		HTTP getirme eşzamanlılığı (0=Oto)
+Enable HTTP Byte-Range Texture Fetching		HTTP bayt aralıklı doku getirme
+Use HTTP range requests for progressive texture loading		Dokuları aşamalı yüklemek için HTTP aralık istekleri kullanır
+Reverse Byte-Range Size		Ters bayt aralığı boyutu
+Size of reverse byte-range requests for texture headers (0=disabled)		Doku başlıkları için ters bayt aralığı isteklerinin boyutu (0=devre dışı)
+Max HUD Textures		En fazla HUD dokusu
+Warn when HUD exceeds this many textures		HUD bu sayıdan fazla doku kullanırsa uyar
+Max HUD Oversized Textures		En fazla aşırı büyük HUD dokusu
+Warn when HUD exceeds this many oversized textures		HUD bu sayıdan fazla aşırı büyük doku kullanırsa uyar
+Max HUD Texture Memory (MB)		En fazla HUD doku belleği (MB)
+Warn when HUD textures exceed this memory usage		HUD dokuları bu bellek kullanımını aşınca uyar
+Max Bandwidth (kbps, 50 Mbps max)		En yüksek bant genişliği (kbps, en çok 50 Mbps)
+ACK Collection Time (sec)		ACK toplama süresi (sn)
+Time to collect ACK messages before sending (affects network efficiency)		ACK iletilerini göndermeden önce toplama süresi (ağ verimliliğini etkiler)
+Use Separate Thread for Plugin Reading		Eklenti okuma için ayrı iş parçacığı kullan
+Offload plugin I/O to dedicated thread		Eklenti G/Ç işlemlerini özel bir iş parçacığına aktarır
+Plugin CPU Usage Limit		Eklenti CPU kullanım sınırı
+Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)		Eklentilerin en yüksek CPU kullanımı, oran olarak (0=devre dışı, 0.90=%90)
+Max UI Plugin Instances		En çok arayüz eklentisi
+S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted.		S24: görüntüleyici arayüzünün (profil panelleri, arama, pazaryeri, web/yardım tarayıcısı, ayrılan pencereler) kullandığı eşzamanlı CEF/Dullahan örneklerini sınırlar - önceden sınırsızdı. Sınır aşılınca önce en uzun süredir boşta olan gizli örnek kaldırılır; görünen veya odaktaki hiçbir şey çıkarılmaz.
+Disable GPU Process for Web Content		Web içeriği için GPU işlemini kapat
+S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances.		S24: her CEF/Dullahan örneğinde CEF'in GPU işlemini atlayarak örnek başına bir alt işlem azaltır. Görüntüleyicinin web arayüzü donanım hızlandırmalı birleştirmeye ihtiyaç duymaz. Yeni oluşturulan medya örneklerine uygulanır.
+WebView2 engine (off uses CEF)		WebView2 motoru (kapalıysa CEF)
+Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart.		Windows'un güncel tuttuğu Edge WebView2 çalışma zamanını kullanır. Medya yüzeylerinde MP4/H.264 video oynatır. Yeniden başlatmadan sonra geçerli olur.
+Object LOD Factor		Nesne LOD çarpanı
+Avatar LOD Factor		Avatar LOD çarpanı
+Terrain LOD Factor		Arazi LOD çarpanı
+Tree LOD Factor		Ağaç LOD çarpanı
+Flexi Prim Time Factor		Esnek prim süre çarpanı
+Draw Distance (meters)		Çizim mesafesi (metre)
+Auto-Mute Surface Area Limit (m²)		Otomatik susturma yüzey alanı sınırı (m²)
+Automatically mute avatars exceeding this surface area		Bu yüzey alanını aşan avatarları otomatik susturur
+Avatar Extent Refresh Period (frames)		Avatar kapsamı yenileme aralığı (kare)
+Avatar Feathering		Avatar kenar yumuşatma
+Enable Texture Compression (BC7)		Doku sıkıştırmayı etkinleştir (BC7)
+Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental.		Gerçek zamanlı BC7 GPU doku sıkıştırma (OpenCL). Normal şekilde yükler, birkaç kare sonra arka planda sıkıştırır; kare süresine en az etkiyle VRAM kullanımını azaltır. Deneysel.
+Flush orphaned textures on teleport		Işınlanınca sahipsiz dokuları boşalt
+Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes.		Bölge değiştiren bir ışınlanmadan geriye kalan dokuları, yavaş arka plan temizliğini beklemeden hemen atar. Varsayılan olarak kapalı -- testlerde bunun, kalabalık sahnelerde avatar işlemede tutarsızlık ve daha düşük kare hızıyla ilişkili olduğu görüldü.
+Render Scale (% of native)		İşleme Ölçeği (yerelin %'si)
+Sharpening (FSR, below 100% scale)		Keskinleştirme (FSR, %100 altı ölçek)
+Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead.		FSR büyütmesinden sonra uygulanan keskinleştirme. %100 İşleme Ölçeğinde devre dışıdır - bunun yerine Tercihler'deki Keskinleştirme (CAS, %100 ölçek) ayarını kullanın.
+Tier		Katman
+SSAO Scale		SSAO ölçeği
+Base scale for screen-space ambient occlusion effect		Ekran uzayı ortam kapatma efekti için temel ölçek
+SSAO Max Scale		SSAO en yüksek ölçek
+Maximum scale limit for SSAO effect		SSAO efekti için en yüksek ölçek sınırı
+SSAO Factor		SSAO çarpanı
+Intensity factor for ambient occlusion		Ortam kapatma yoğunluk çarpanı
+SSAO Effect Strength		SSAO efekt gücü
+Overall strength/visibility of SSAO effect		SSAO efektinin genel gücü/görünürlüğü
+Enable Bump Mapping & Shiny		Tümsek eşleme ve parlaklığı etkinleştir
+Enable Glow Effects		Işıma efektlerini etkinleştir
+Glow Resolution (2^N)		Işıma çözünürlüğü (2^N)
+Enable D3D11 Debug Layer		D3D11 hata ayıklama katmanını etkinleştir
+Enable DX Shader Cache		DX gölgelendirici önbelleğini etkinleştir
+Base Transparency		Temel saydamlık
+How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'.		Jelly-doll hayaletinin gövdesinin ne kadar opak olduğu - 0 tamamen görünmez, 1 tamamen opak. ~0.2 kabaca '%80 saydam' demektir.
+Rim Glow Intensity		Kenar ışıması yoğunluğu
+Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only).		Jelly-doll hayaletinin silüeti boyunca ışıyan kenarın gücü. 0 tamamen kapatır (yalnızca düz yarı saydam silüet).
+Rim Glow Width		Kenar ışıması genişliği
+How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow.		Jelly-doll hayaletinin kenar ışımasının silüet sınırından ne kadar uzandığı - yüksek değerler daha kalın ışıma verir.
+Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off.		Güneşin hacimsel ışık huzmelerinin gücü - ucuz bir ekran uzayı çizgisi değil, gerçek bir ışın yürütme efektidir (başladığı özgün 'godrays' efektinin çok ötesine geçti). 0=kapalı.
+Shadow Resolution Scale		Gölge çözünürlük ölçeği
+Shadow Bias		Gölge sapması
+Adjust shadow depth bias to reduce shadow acne or peter-panning		Gölge aknesini veya havada süzülme (peter-panning) hatasını azaltmak için gölge derinlik sapmasını ayarlar
+Shadow Offset		Gölge ofseti
+Offset shadow projection to fine-tune shadow positioning		Gölge konumlandırmasına ince ayar için gölge izdüşümünü kaydırır
+Shadow Noise Magnitude		Gölge gürültü büyüklüğü
+Shadow Blur Kernel Scale		Gölge bulanıklığı çekirdek ölçeği
+Shadow Blur Distance Factor		Gölge bulanıklığı mesafe çarpanı
+Enable Dynamic Cascade Throttling		Dinamik kademe kısmayı etkinleştir
+When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates.		Etkinken, kamera sabitken uzak gölge kademeleri daha seyrek güncellenir. Görünür kalite kaybı olmadan performansı artırır. Geleneksel sabit hızlı güncelleme için kapatın.
+Throttle Settle Frames		Kısma bekleme karesi
+Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems.		Kamera durduktan sonra kısma devreye girmeden beklenecek kare sayısı. Yüksek değerler yavaş sistemlerde titremeyi azaltır.
+Shadow Bias Error (Altitude)		Gölge sapması hatası (irtifa)
+Altitude-based shadow bias adjustment		İrtifaya bağlı gölge sapması ayarı
+Shadow Offset Error (Altitude)		Gölge ofseti hatası (irtifa)
+Altitude-based shadow offset adjustment		İrtifaya bağlı gölge ofseti ayarı
+Spot Shadow Bias		Spot gölge sapması
+Spot Shadow Offset		Spot gölge ofseti
+Tree Shadow Bias		Ağaç gölge sapması
+Tree Shadow Offset		Ağaç gölge ofseti
+Max Local Lights		En fazla yerel ışık
+Maximum number of local lights to render (0=unlimited)		İşlenecek en fazla yerel ışık sayısı (0=sınırsız)
+Enable Attached Lights		Takılı ışıkları etkinleştir
+Spotlights in Non-Deferred Mode		Ertelemesiz modda spot ışıklar
+⚡ HardLight Mode		⚡ HardLight modu
+S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Ekran dışındaki yerel ışıkları işleme önceliği yarışından çıkarır; böylece görünen ışıklar (ve kamera kadrajından bağımsız olarak her zaman tutulan, kendi avatarınıza yakın ışıklar) uzaktaki ekran dışı ışıklara göre öncelik alır. Karmaşık sahnelerde aydınlatma kararlılığını büyük ölçüde artırır. KAPALI = geleneksel LL davranışı (seçili ışıklar mesafeyi atlar, uzak ışıklar önceliği kapabilir).
+Spotlight Shadow Bias		Spot ışık gölge sapması
+Depth bias for spotlight shadows (reduce acne/peter-panning)		Spot ışık gölgeleri için derinlik sapması (akne/peter-panning azaltır)
+Spotlight Shadow Offset		Spot ışık gölge ofseti
+Projection offset for spotlight shadows		Spot ışık gölgeleri için izdüşüm ofseti
+Light Hold Time (s)		Işık tutma süresi (sn)
+Frustum Cull Margin (m)		Frustum ayıklama payı (m)
+Min Light Radius (m)		En küçük ışık yarıçapı (m)
+Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach.		Küçük bir yerel ışığın parıltısını, yakındaki gerçek parlaklığını değiştirmeden en az bu kadar metreye uzatır. Küçük süs ışıklarının (yürüyüş yolu fenerleri vb.) ışık vermesi için kameranın neredeyse içlerinde durması gerekmesini giderir. Ek erişim yumuşak bir parıltıdır - gücü aşağıdaki Erişim ışıması gücü ile ayarlanır. 0 = özgün davranış, uzatılmış erişim yok.
+Reach Glow Strength		Erişim ışıması gücü
+How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0.		Bir ışığın uzatılmış erişiminin (yukarıda), ışığın merkez parlaklığına oranla ne kadar güçlü parlayacağı. 0, uzatılmış erişimi görünmez yapar - En küçük ışık yarıçapı = 0 ile aynı görünüm.
+Pointlight Shadows for Non-Projected Lights		İzdüşümsüz ışıklar için nokta ışık gölgesi
+S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default.		S24 - Sıradan yerel nokta/her yöne ışıklar (projektör olmayan) için 6 yüzlü küp harita yakalamayla gerçek zamanlı gölge. ÇOK DENEYSEL: etkinken ciddi GPU maliyeti vardır ve elle küp haritadaki yüz sınırı dikişleri bilinen, tam çözülmemiş bir kısıtlamadır. Varsayılan olarak kapalı.
+Sort mode (0 or 1)		Sıralama modu (0 veya 1)
+Per-face sort distance (m)		Yüz başına sıralama mesafesi (m)
+Depth extent factor		Derinlik kapsamı çarpanı
+Depth-write alpha threshold (1.01 = off)		Derinlik yazma alfa eşiği (1.01 = kapalı)
+Alpha projector lights (max)		Alfa projektör ışıkları (en çok)
+Projected lights on transparent surfaces		Saydam yüzeylerde izdüşüm ışıkları
+Enable Screen Space Reflections		Ekran uzayı yansımalarını etkinleştir
+SSR Ray March Iterations		SSR ışın yürütme yinelemesi
+Number of ray marching steps. Higher = better quality but lower performance.		Işın yürütme adım sayısı. Yüksek = daha iyi kalite, daha düşük performans.
+SSR Ray Step Size		SSR ışın adım boyu
+Step size for ray marching. Larger = longer distance, less accuracy.		Işın yürütme adım boyu. Büyük = daha uzun mesafe, daha az doğruluk.
+SSR Distance Bias		SSR mesafe sapması
+Bias to apply when rejecting samples based on distance.		Örnekleri mesafeye göre reddederken uygulanan sapma.
+SSR Glossy Samples		SSR parlak yansıma örneği
+Samples for glossy reflections. Higher = smoother but slower.		Parlak yansımalar için örnek sayısı. Yüksek = daha pürüzsüz ama daha yavaş.
+SSR Adaptive Step Multiplier		SSR uyarlanır adım çarpanı
+Multiplier for adaptive ray step sizing. Higher = faster but less accurate.		Uyarlanır ışın adım boyu çarpanı. Yüksek = daha hızlı ama daha az doğru.
+SSR Glossiness Threshold		SSR cila eşiği
+Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		SSR'nin devreye girmesi için en düşük cila. Düşük = daha çok yüzey gerçek ekran uzayı yansıması alır ama çok daha fazla sıradan (ayna olmayan) geometriyi de dahil eder ve GPU'ya daha çok yük bindirir. Materyaller sekmesindeki yansıma sondası eşiğinden ayrıdır; o SSR'yi değil sondaları etkiler.
+SSR Depth Reject Bias		SSR derinlik red sapması
+Rejects screen-space reflection hits closer than this depth bias.		Bu derinlik sapmasından yakın ekran uzayı yansıma isabetlerini reddeder.
+SSR Miss Fill		SSR ıskalama dolgusu
+Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it.		SSR'nin ıskaladığı yerde korunan sonda yansıması. 0 = yok, 1 = tam sonda. İsabetler her zaman onun yerini alır.
+Water SSR Iterations		Su SSR yinelemesi
+Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR.		Su için ışın yürütme yinelemesi. Su performansını artırmak için genel SSR'den düşüktür. Su SSR'sini kapatmak için 0 yapın.
+Water SSR Ray Step		Su SSR ışın adımı
+Step size for water reflections. Adjust to balance distance vs accuracy.		Su yansımaları için adım boyu. Mesafe ile doğruluk dengesine göre ayarlayın.
+Content in each reflection: sky and clouds, plus terrain, plus water, or everything.		Her yansımadaki içerik: gökyüzü ve bulutlar, artı arazi, artı su veya her şey.
+Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame.		Bir kez tek sefer yakalar. Statik, durağan sahneyi yeniler. Statik ve dinamik, avatarları ve hareketli nesneleri ekler. Gerçek zamanlı her karede yeniden yakalar.
+Cube slots (max 256)		Küp yuvaları (en çok 256)
+Number of cubes held at once. The sky cube always takes one.		Aynı anda tutulan küp sayısı. Gökyüzü küpü her zaman birini kullanır.
+Cube face size		Küp yüzü boyutu
+Resolution of each probe cube face. Higher uses more video memory.		Her sonda küp yüzünün çözünürlüğü. Yüksek değer daha çok video belleği kullanır.
+Parallax correction (automatic)		Paralaks düzeltme (otomatik)
+Off samples automatic probes by direction only, which reads as infinitely far away.		Kapalıyken otomatik sondalar yalnızca yöne göre örneklenir; bu da sonsuz uzaklıkta gibi görünür.
+Off stops box-volume probe capture and rendering. Sphere probes are unaffected.		Kapalıyken kutu hacimli sonda yakalama ve işleme durur. Küre sondalar etkilenmez.
+Exclude avatar from Dynamic		Avatarı Dinamikten hariç tut
+A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic.		Performans tercihi: Statik ve dinamik modunda avatarları ve parçacıkları ana yansıma küpünün dışında tutar.
+Exclude avatar from Realtime		Avatarı Gerçek zamanlıdan hariç tut
+A performance choice: keeps avatars and particles out of the master reflection cube under Realtime.		Performans tercihi: Gerçek zamanlı modunda avatarları ve parçacıkları ana yansıma küpünün dışında tutar.
+Calibration (debug): swap X/Y		Kalibrasyon (hata ayıkl.): X/Y değiştir
+Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default.		Sonda üreticisinin X ve Y eksenlerini değiştirir. 8 yönelimin tümünü sınamak için çevirmelerle birleştirin. Kapalı = geçerli varsayılan.
+Calibration (debug): flip X		Kalibrasyon (hata ayıkl.): X çevir
+Mirrors the probe generator along X. Off = current default.		Sonda üreticisini X boyunca aynalar. Kapalı = geçerli varsayılan.
+Calibration (debug): flip Y		Kalibrasyon (hata ayıkl.): Y çevir
+Mirrors the probe generator along Y. Off = current default.		Sonda üreticisini Y boyunca aynalar. Kapalı = geçerli varsayılan.
+Reflection Intensity		Yansıma yoğunluğu
+Brightness: 0=off, 1=normal, 10=extreme HDR		Parlaklık: 0=kapalı, 1=normal, 10=aşırı HDR
+Reflection Saturation		Yansıma doygunluğu
+Color: 0=gray, 1=normal, 5=vivid		Renk: 0=gri, 1=normal, 5=canlı
+Reflection Contrast		Yansıma kontrastı
+Contrast: low=soft, 1=normal, high=dramatic		Kontrast: düşük=yumuşak, 1=normal, yüksek=çarpıcı
+Tonemap Everywhere!		Her yerde ton eşleme!
+Reflection Blur		Yansıma bulanıklığı
+Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)		Leke: 0=keskin (varsayılan, maliyetsiz), yüksek=daha yumuşak yansımalar ama küçük değerlerde bile piksel başına gerçek bir 16 örnek maliyeti (yararlı aralık küçüktür - ~0.06-0.08 üzerinde bulanıklık yeniden hayalet görüntülere ayrılır)
+Ambient Contribution		Ortam katkısı
+Ambient: 0=dark, 1=normal (default), 10=bright glow		Ortam: 0=karanlık, 1=normal (varsayılan), 10=parlak ışıma
+Equalize Faces		Yüzleri eşitle
+Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces		Bu sondanın tümüyle ortalanmış yansımasına doğru karıştırır: 0=tam ayrıntı, 1=6 yüzün tümünde tam eşit
+Opacity		Opaklık
+Reflection probe visibility: 100%=fully visible, 0%=fully transparent		Yansıma sondası görünürlüğü: %100=tam görünür, %0=tam saydam
+Local Light Capture Cap		Yerel ışık yakalama sınırı
+Caps local light level while probes are captured. Lower values reduce light bleed into reflections.		Sondalar yakalanırken yerel ışık düzeyini sınırlar. Düşük değerler yansımalara ışık sızmasını azaltır.
+Capture far clip (m)		Yakalama uzak kırpma (m)
+How far each reflection capture reaches. Not the view draw distance.		Her yansıma yakalamasının ne kadar uzağa eriştiği. Görüşün çizim mesafesi değildir.
+Default Probe Update Period (s)		Varsayılan sonda güncelleme aralığı (sn)
+Seconds between refreshes of the sky/default probe, which also drives ambient light.		Ortam ışığını da belirleyen gökyüzü/varsayılan sondanın yenilenmeleri arasındaki saniye.
+Probe Fade Weight		Sonda geçiş ağırlığı
+How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change.		Her gökyüzü/varsayılan sonda yenilemesinin ne kadarının bir kerede uygulanacağı. 1.0=anında geçer (eski davranış), düşük değerler gökyüzü/bulutlar değişirken sıçramayı yumuşatır.
+Mirror Probe Distance (m)		Ayna sondası mesafesi (m)
+Distance at which the mirror probe is considered by the reflection scheduler.		Yansıma zamanlayıcısının ayna sondasını dikkate aldığı mesafe.
+SSAO Irradiance Scale		SSAO ışınım ölçeği
+Strength of ambient occlusion applied to probe irradiance.		Sonda ışınımına uygulanan ortam kapatmanın gücü.
+SSAO Irradiance Max		SSAO ışınım üst sınırı
+Upper clamp on the ambient occlusion applied to probe irradiance.		Sonda ışınımına uygulanan ortam kapatmanın üst sınırı.
+Shadows in Captures		Yakalamalarda gölgeler
+Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected.		Yansıma/ayna sondası yakalamalarında ve 360 yakalamalarda gerçek güneş gölgelerini hesaplar. Sondaların yoğun olduğu anlarda (ör. girişten hemen sonra) bu yüz başına maliyeti atlamak için kapatın - yansımalar ve 360 yakalamalar gölge ayrıntısını yitirir, ana görünümün kendi gölgeleri etkilenmez.
+Reject below		Altını reddet
+Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Bu değerde veya altında cilaya sahip yüzeyler yansıma almaz. 0 alt sınırı kapatır. Varsayılan 0.65, özgün LL sabit davranışına yaklaşır.
+Accept above		Üstünü kabul et
+Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Bu değerde veya üstünde cilaya sahip yüzeyler tam yansıma alır. Varsayılan 0.65, Reddet ile eşit - özgün LL sabit davranışına yaklaşan sert kesme; yumuşak geçiş için ikisini ayırın.
+Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Bu değerde veya altında metalikliğe sahip yüzeyler yansıma almaz (yalnızca PBR). 0 alt sınırı kapatır. Varsayılan 0.65, özgün LL sabit davranışına yaklaşır.
+Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Bu değerde veya üstünde metalikliğe sahip yüzeyler tam yansıma alır (yalnızca PBR). Varsayılan 0.65, Reddet ile eşit - özgün LL sabit davranışına yaklaşan sert kesme; yumuşak geçiş için ikisini ayırın.
+Normal Map Scale		Normal haritası ölçeği
+Height-map scale used when generating normal maps from bump textures.		Tümsek dokularından normal haritası üretirken kullanılan yükseklik haritası ölçeği.
+Legacy Specular Exponent		Eski speküler üssü
+Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight.		Eski (PBR olmayan) speküler haritayı üretmek için kullanılan speküler üs. Yüksek = daha keskin parlama.
+Widen highlight, keep colour		Parlamayı genişlet, rengi koru
+Projector lights only. Off = LL behaviour. Enables the two sliders below.		Yalnızca projektör ışıkları. Kapalı = LL davranışı. Aşağıdaki iki kaydırıcıyı etkinleştirir.
+Exponent cap		Üs sınırı
+Lower = wider highlight. Only used while the checkbox above is on.		Düşük = daha geniş parlama. Yalnızca yukarıdaki onay kutusu açıkken kullanılır.
+Mip cap		Mip sınırı
+Lower = sharper colour at distance. Only used while the checkbox above is on.		Düşük = uzakta daha keskin renk. Yalnızca yukarıdaki onay kutusu açıkken kullanılır.
+PBR: use legacy lobe, not GGX		PBR: GGX yerine eski lob
+PBR surfaces under projector lights only. Off = GGX.		Yalnızca projektör ışığı altındaki PBR yüzeyler. Kapalı = GGX.
+Water Metallic Factor		Su metaliklik çarpanı
+Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!		Suyun metalikliğini belirler. 1.0=tam yansıtıcı metal benzeri, 0.35=en düşük (daha düşük değerler beyazlaşmaya yol açar). Standart görüntüleyicide SABİT KODLU olarak 1.0!
+Water Roughness Override		Su pürüzlülüğünü geçersiz kıl
+Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout).		Doğrudan pürüzlülük denetimi. 0.0=ortam bulanıklığını kullan, 0.01-0.60=geçersiz kıl (daha yüksek değerler beyazlaşmaya yol açar).
+Fresnel Power Curve		Fresnel güç eğrisi
+HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges		Standart görüntüleyicide SABİT KODLU olarak 2.0! 1.0=yumuşak doğrusal, 2.0=normal, 4.0=keskin, çarpıcı kenarlar
+Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect.		Su yansımaları için genel çarpan. 1.0=varsayılan, 0.0=yansıma yok, 3.0=en yüksek ayna etkisi.
+Specular Highlight Intensity		Speküler parlama yoğunluğu
+Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles.		Su üzerindeki güneş/ay speküler parlamaları için çarpan. Yüksek=daha parlak ışıltılar.
+Reflection Color Temperature		Yansıma renk sıcaklığı
+<1.0=cool/cold moonlight, 1.0=neutral, >1.0=warm golden hour. Artistic color grading.		<1.0=serin/soğuk ay ışığı, 1.0=nötr, >1.0=sıcak altın saat. Sanatsal renk derecelendirme.
+Gloss Gate Reject below (0=off)		Cila eşiği altı reddet (0=kapalı)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it.		Suyun KENDİ cila yansıma eşiği - Materyaller sekmesindeki ortak eşikten bağımsızdır. 0 (varsayılan) kapatır; bu özgün LL davranışıdır - üst projede su hiçbir zaman cila eşiğine tabi olmadı. Suyun cilası 1.0'a yakın sabit bir değeri değil, etkin su ön ayarının Bulanıklık Çarpanını izler; bu yüzden başka her şey için ayarlanmış bir eşik onu haklı olarak kırpabilir.
+Gloss Gate Accept above (0=off)		Cila eşiği üstü kabul (0=kapalı)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff.		Suyun KENDİ cila yansıma eşiği - Materyaller sekmesindeki ortak eşikten bağımsızdır. 0 (varsayılan) kapatır; bu özgün LL davranışıdır. Sert kesme yerine yumuşak geçiş için Reddet'ten ayrıdır.
+Red Channel		Kırmızı kanal
+Red tint (1.0=neutral, <1.0=less red, >1.0=more red)		Kırmızı renk tonu (1.0=nötr, <1.0=daha az kırmızı, >1.0=daha çok kırmızı)
+Green Channel		Yeşil kanal
+Green tint (1.0=neutral, <1.0=less green, >1.0=more green). Try 1.2 for tropical turquoise!		Yeşil renk tonu (1.0=nötr, <1.0=daha az yeşil, >1.0=daha çok yeşil). Tropikal turkuaz için 1.2 deneyin!
+Blue Channel		Mavi kanal
+Blue tint (1.0=neutral, <1.0=less blue, >1.0=more blue). Boost for deep ocean look!		Mavi renk tonu (1.0=nötr, <1.0=daha az mavi, >1.0=daha çok mavi). Derin okyanus görünümü için artırın!
+Tint Strength (Alpha)		Renk tonu gücü (alfa)
+Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied		Renk tonu gücü/opaklığı. 0.0=renk tonu etkisi yok, 1.0=tam renk tonu
+Wave Animation Speed		Dalga animasyonu hızı
+0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation		0.5=yavaş sakin su, 1.0=normal, 2.0=hızlı fırtınalı çırpıntı. 0.0=animasyonu dondur
+Live Wind Influence		Canlı rüzgâr etkisi
+Blends live simulator wind (Develop>Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind.		Canlı simülatör rüzgârını (görmek için Geliştir>Wind Vectors) dalga yönü/hızına karıştırır. 0.0=rüzgârı yok say, yalnızca EEP ön ayarının tasarlanmış dalgalarını kullan (varsayılan). 1.0=canlı rüzgârı tümüyle izle.
+Wind Strength Cap		Rüzgâr gücü sınırı
+Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence > 0. 0.0=always treat wind as calm.		Simülatörün gerçek rüzgârı ne kadar aşırı olursa olsun, canlı rüzgârın dalga hızını/yönünü ne kadar güçlü itebileceğinin üst sınırı. Yalnızca Canlı rüzgâr etkisi > 0 iken önemlidir. 0.0=rüzgârı her zaman sakin say.
+Shore Transition Distance		Kıyı geçiş mesafesi
+HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast		Standart görüntüleyicide SABİT KODLU olarak 60! Düşük=daha yumuşak kumsal, Yüksek=daha keskin kayalık kıyı
+Color Absorption Rate		Renk soğurma hızı
+How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore		Su renginin derinlikle ne kadar hızlı belirginleştiği. Düşük=uzun geçişli, daha berrak sığlıklar; Yüksek=renk neredeyse hemen kıyıda belirir
+Underwater Fog Multiplier		Su altı sis çarpanı
+Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog.		Su altı görüşünü belirler. 0.3=kristal berraklığında, 1.0=normal, 3.0=çok bulanık. Su üstündeki sisi etkilemez.
+Horizon Fade Intensity		Ufuk geçiş yoğunluğu
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close.		Sert su/gökyüzü ufuk çizgisini atmosferik pusla yumuşatır. 0=kapalı (standart net çizgi). ~3.0 altı koyu görünür, ~6.0 üstü aşırı pozlanır - ~4.0 idealdir. Görüş açısına göre solar; yakındaki suyu değil yalnızca uzak ufku etkiler.
+Theme		Tema
+Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style.		Gerçek takımyıldızlar, yıldız alanına stilize, tanınabilir takımyıldız şekilleri (kesin astronomik veri değil) yerleştirir. Yıldızlı Gece, Van Gogh'tan esinlenen mavi/altın girdap tarzıdır.
+Draw constellation lines		Takımyıldız çizgilerini çiz
+Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed.		Her takımyıldızın yıldızlarını gerçek şekline bağlayan ince noktalı çizgiler - yıldız haritası katmanı. Anında açılıp kapanır, yeniden başlatma gerekmez.
+Star Glow		Yıldız ışıması
+0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white.		0-1 yıldız parlaklığını ölçekler (1.0'da normal). 1.0 üstünde, beyaza patlamak yerine, artırdıkça genişleyen yumuşak renkli bir pus halesi belirir.
+Star Density		Yıldız yoğunluğu
+Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way.		Yıldız alanının gösterilen oranı. 0.0=neredeyse boş gökyüzü, 1.0=tam alan. Yalnızca görünürlük ayıklamasıdır, hiçbir yönde performans maliyeti yoktur.
+Galactic Dust Band		Galaktik toz kuşağı
+Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced.		Gökyüzündeki Samanyolu tarzı toz kuşağının gücü. 0.0=kapalı, 1.0=normal, 2.0=çok belirgin.
+Nebula Intensity		Bulutsu yoğunluğu
+Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid.		Yumuşak renkli bulutsu lekelerinin parlaklığı/doygunluğu. 0.0=görünmez, 1.0=normal, 2.0=canlı.
+Show Nebula Patches		Bulutsu lekelerini göster
+Enable soft colored nebula patches in the night sky.		Gece gökyüzünde yumuşak renkli bulutsu lekelerini etkinleştirir.
+Show Shooting Stars		Kayan yıldızları göster
+Enable occasional shooting stars/meteors streaking across the sky.		Gökyüzünde ara sıra süzülen kayan yıldızları/meteorları etkinleştirir.
+Shooting Star Frequency		Kayan yıldız sıklığı
+Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower.		Dakikada ortalama kayan yıldız. 0=fiilen kapalı, 4=ara sıra, 20=meteor yağmuru.
+Enable 2.5D Clouds		2.5D bulutları etkinleştir
+Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth.		Derinlik hissi için normal bulut katmanının üstüne hızlı, ince, yüksek bir sirüs tabakası ve yavaş, büyük bir kümülüs tabakası ekler.
+Cloud Layer Opacity		Bulut katmanı opaklığı
+Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced.		Ek sirüs/kümülüs tabakaları için opaklık çarpanı. 0.0=görünmez, 1.0=normal, 2.0=çok belirgin.
+Cloud Base (Height Skew)		Bulut tabanı (yükseklik kayması)
+0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude.		0=sirüs/kümülüs, taban katmanla aynı görünür yükseklikte. 1=sirüs belirgin biçimde yüksekte, kümülüs belirgin biçimde alçakta görünür. Gerçek irtifa değil, görsel bir kaydırma hilesidir.
+Cirrus Cell Size		Sirüs hücre boyutu
+Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells.		Etkin ön ayarın bulut ölçeğine göre sirüs tabakası hücre boyutu oranı. Düşük=daha ince/tel tel hücreler.
+Cumulus Cell Size		Kümülüs hücre boyutu
+Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells.		Etkin ön ayarın bulut ölçeğine göre kümülüs tabakası hücre boyutu oranı. Yüksek=daha büyük/kabarık hücreler.
+Cirrus Scroll Speed		Sirüs kayma hızı
+Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Taban bulut katmanının kayma hızına göre sirüs tabakasının rüzgârla kayma hızı.
+Cumulus Scroll Speed		Kümülüs kayma hızı
+Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Taban bulut katmanının kayma hızına göre kümülüs tabakasının rüzgârla kayma hızı.
+Enable 10-band equalizer (VLC engine)		10 bantlı ekolayzır (VLC motoru)
+Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)		Ön yükselteçli gelişmiş 10 bantlı parametrik ekolayzırı etkinleştirir (yalnızca MediaPlugins/VLC akış motoru)
+Preset		Ön ayar
+Preamp: -20 to +20 dB		Ön yükselteç: -20 ile +20 dB
+60Hz		60Hz
+60 Hz: -20 to +20 dB		60 Hz: -20 ile +20 dB
+170Hz		170Hz
+170 Hz: -20 to +20 dB		170 Hz: -20 ile +20 dB
+310Hz		310Hz
+310 Hz: -20 to +20 dB		310 Hz: -20 ile +20 dB
+600Hz		600Hz
+600 Hz: -20 to +20 dB		600 Hz: -20 ile +20 dB
+1kHz		1kHz
+1 kHz: -20 to +20 dB		1 kHz: -20 ile +20 dB
+3kHz		3kHz
+3 kHz: -20 to +20 dB		3 kHz: -20 ile +20 dB
+6kHz		6kHz
+6 kHz: -20 to +20 dB		6 kHz: -20 ile +20 dB
+12kHz		12kHz
+12 kHz: -20 to +20 dB		12 kHz: -20 ile +20 dB
+14kHz		14kHz
+14 kHz: -20 to +20 dB		14 kHz: -20 ile +20 dB
+16kHz		16kHz
+16 kHz: -20 to +20 dB		16 kHz: -20 ile +20 dB
+Show streaming audio metadata		Akış sesi üst verisini göster
+Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications		Akış sesinden (Shoutcast/Icecast) şarkı adı ve sanatçıyı bildirim olarak gösterir
+Streaming audio engine		Ses akış motoru
+Enable 3-band equalizer (FMOD engine)		3 bantlı ekolayzır (FMOD motoru)
+Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)		Bas, orta ve tiz frekansları ayarlamak için 3 bantlı ekolayzırı etkinleştirir (yalnızca FMOD akış motoru)
+Low (Bass)		Alçak (Bas)
+Mid		Orta
+High (Treble)		Yüksek (Tiz)
+Grayscale		Gri tonlama
+Desaturates every UI element covered by this system, independent of the sliders below		Aşağıdaki kaydırıcılardan bağımsız olarak bu sistemin kapsadığı tüm arayüz öğelerinin doygunluğunu giderir
+1.0=neutral, <1.0=flatter/lower contrast, >1.0=punchier/higher contrast		1.0=nötr, <1.0=daha düz/düşük kontrast, >1.0=daha çarpıcı/yüksek kontrast
+Shine		Parıltı
+Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest		Sabit çapraz cam parıltısı katmanı. 0=kapalı, 1.0=en güçlü
+Floaters, Panels & Notifications		Pencereler, paneller ve bildirimler
+Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles		Pencere çerçeveleri, panel arka planları (bildirim balonları, ses/açılır paneller), başlık çubukları, boyutlandırma tutamaçları
+Menu Bar & Pie Menu		Menü çubuğu ve pasta menüsü
+Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here.		Menü çubuğu ve pasta (dairesel) menü arka planları, chiclet yanıp sönmesi, sistem kutusu. Araç çubuğu düğme simgeleri burada değil, Denetimler altındadır.
+Buttons, Icons & Controls		Düğmeler, simgeler, denetimler
+Buttons, toolbar & CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected.		Düğmeler, araç çubuğu ve CHUI simgeleri, kaydırıcılar, kaydırma çubukları, ilerleme çubukları, renk örnekleri. Avatar/RL profil fotoğrafları her zaman korunur.
+Text, Chat & Tooltips		Metin, sohbet ve ipuçları
+Chat/IM text, nametags, tooltip & notification text colors (notification backgrounds are under Floaters)		Sohbet/Aİ metni, ad etiketleri, ipucu ve bildirim metni renkleri (bildirim arka planları Pencereler altındadır)
+Inventory, Folders & Items		Envanter, klasörler ve öğeler
+Inventory panel colors, folder & item type icons, filters, outfit gallery		Envanter paneli renkleri, klasör ve öğe türü simgeleri, filtreler, kıyafet galerisi
+Map & World Overlays		Harita ve dünya katmanları
+Minimap, beacons, pathfinding, selection silhouettes		Mini harita, işaretler, yol bulma, seçim silüetleri
+Script Editor		Komut dosyası düzenleyicisi
+Script editor background and syntax highlighting		Komut dosyası düzenleyicisi arka planı ve sözdizimi vurgulama
+Everything Else		Diğer her şey
+Login screen and any other flat UI color not covered by the categories above		Giriş ekranı ve yukarıdaki kategorilerin kapsamadığı diğer düz arayüz renkleri
+Enable fade-in		Yavaşça belirmeyi etkinleştir
+Floaters fade in smoothly over time instead of appearing instantly		Pencereler anında görünmek yerine zamanla yumuşakça belirir
+Fade-in time (seconds)		Belirme süresi (saniye)
+How long a floater takes to fade from transparent to fully visible when it opens		Bir pencerenin açılırken saydamdan tam görünür hale gelme süresi
+Enable Ground Movement Smoothing		Yerde hareket yumuşatmayı etkinleştir
+Smooth acceleration/deceleration for walking and running		Yürüme ve koşmada yumuşak hızlanma/yavaşlama
+Acceleration (s)		Hızlanma (sn)
+Time to reach full speed when walking/running		Yürürken/koşarken tam hıza ulaşma süresi
+Deceleration (s)		Yavaşlama (sn)
+Time to come to a stop when walking/running		Yürürken/koşarken tamamen durma süresi
+Enable Flight Movement Smoothing		Uçuşta hareket yumuşatmayı etkinleştir
+Smooth acceleration/deceleration for flight controls - reduces overshoot		Uçuş denetimlerinde yumuşak hızlanma/yavaşlama - hedefi aşmayı azaltır
+Flight Acceleration (s)		Uçuş hızlanması (sn)
+Time to reach full flight speed		Tam uçuş hızına ulaşma süresi
+Flight Deceleration (s)		Uçuş yavaşlaması (sn)
+Time to come to a stop when flying		Uçarken tamamen durma süresi
+Fast Movement (%)		Hızlı hareket (%)
+Threshold to trigger fast movement (lower = more responsive)		Hızlı hareketi tetikleme eşiği (düşük = daha duyarlı)
+Min. Activation (%)		En az etkinleşme (%)
+Dead zone before any movement starts - higher = more damping of initial boost		Hareket başlamadan önceki ölü bölge - yüksek = ilk atılım daha çok sönümlenir
+Enable GLTF Support		GLTF desteğini etkinleştir
+WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts.		UYARI: L$ ücreti doğuran örtük doku yüklemelerini tetikleyebilir. Ayar artık yeniden başlatmalarda da korunur.
+Enable Planar Mirrors (Experimental)		Düzlemsel aynaları etkinleştir (deneysel)
+Enable Environment Cubemaps		Ortam küp haritalarını etkinleştir
+Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch.		Küp harita tabanlı yansımalar (su, tümsek/parlak materyaller, gökyüzü) için ana anahtar. Başlatılırken uygulanır.
+Master Reflection Cube (Debug)		Ana yansıma küpü (hata ayıklama)
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves.		Her parlak/ışıltılı/ayna yüzey, konuma göre sonda seçmek yerine avatar merkezli tek bir yakalamayı örnekler. Önerilen varsayılan - Dinamik/Gerçek zamanlı ayrıntıda, hareket ettikçe yerel olarak geçerli kalacak kadar hızlı yenilenir. Odaya göre sığdırılmadığından çok yakın yansımalar ölçeklenmiş/yakınlaştırılmış görünebilir. Sorun çıkarırsa konuma göre sonda seçimine dönmek için kapatın.
+Master Cube Radius (m)		Ana küp yarıçapı (m)
+Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed.		Ana küpün yakalama küresinin paralaks düzeltme yarıçapı. Varsayılan 32m genel amaçlı rahat bir değerdir; dar bir oda için daha da küçültün, açık/geniş bölgeler için artırın. Yeniden başlatma veya aç/kapat gerekmeden hemen geçerli olur.
+Show Emoji Icons in Menu Bar		Menü çubuğunda emoji simgeleri
+Display emoji icons next to menu labels. Changes take effect on next viewer restart.		Menü etiketlerinin yanında emoji simgeleri gösterir. Değişiklikler görüntüleyici yeniden başlatılınca geçerli olur.
+Hovertext Distance (m)		Üzerindeki yazı mesafesi (m)
+Hovertext Fade Distance (m)		Üzerindeki yazı solma mesafesi (m)
+Crisp line core with customizable particle glow.		Özelleştirilebilir parçacık ışımalı net çizgi çekirdeği.
+Beam Width		Işın genişliği
+Particle Glow		Parçacık ışıması
+Use DXVK (Vulkan)		DXVK kullan (Vulkan)
+Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default.		D3D11/DXGI arka ucunu DXVK ile gelen Vulkan çeviri katmanıyla değiştirir. Varsayılan olarak kapalı.
+Purge Texture Cache		Doku önbelleğini sil
+Clear all cached textures (restart recommended)		Önbelleğe alınmış tüm dokuları temizler (yeniden başlatma önerilir)
+Purge Browser Data		Tarayıcı verilerini sil
+Clear the saved web browser data (restart recommended)		Kaydedilen web tarayıcı verilerini temizler (yeniden başlatma önerilir)
+Purge RAM Cache		RAM önbelleğini sil
+Clear passive texture buffer in RAM (immediate effect)		RAM'deki pasif doku arabelleğini temizler (hemen etkili)
+Purge Shader Cache		Gölgelendirici önbelleğini sil
+Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)		Sıfırdan derleme için tüm derlenmiş gölgelendiricileri siler (YENİDEN BAŞLATMA GEREKLİ)
+Purge Logs		Günlükleri sil
+Delete all log files (immediate effect)		Tüm günlük dosyalarını siler (hemen etkili)
+FACTORY RESET EVERYTHING		HER ŞEYİ FABRİKAYA SIFIRLA
+DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)		TEHLİKE: TÜM önbellekleri ve TÜM ayarları siler, İLK ÇALIŞTIRMA durumuna döndürür (yeniden başlatma gerekir)
+CPU Cores		CPU çekirdekleri
+Scheduling		Zamanlama
+Heap and VRAM		Yığın ve VRAM
+Free Memory		Boş bellek
+Threading		İş parçacığı
+KVRAM Cache		KVRAM önbelleği
+Budget and thresholds		Bütçe ve eşikler
+Retention		Saklama
+Eviction & Diagnostics		Boşaltma ve tanılama
+Discard and Resolution		Atma ve çözünürlük
+HTTP Fetching		HTTP getirme
+HUD Limits		HUD sınırları
+Plugins		Eklentiler
+Web Engine		Web motoru
+Level of Detail		Ayrıntı düzeyi
+Draw Distance		Çizim mesafesi
+Avatars		Avatarlar
+Textures		Dokular
+AMD FidelityFX Super Resolution (FSR)		AMD FidelityFX Super Resolution (FSR)
+Shader Hardware Tier		Gölgelendirici donanım katmanı
+SSAO		SSAO
+Materials and Glow		Materyaller ve ışıma
+D3D11 Engine		D3D11 motoru
+Jelly Doll Ghost		Jelly Doll hayaleti
+Volumetric Light		Hacimsel ışık
+Shadow Core		Gölge temelleri
+Filtering		Filtreleme
+Cascade Throttling		Kademe kısma
+Altitude Error		İrtifa hatası
+Spot and Tree		Spot ve ağaç
+Local Lights		Yerel ışıklar
+Spot Shadows		Spot gölgeleri
+Light Culling		Işık ayıklama
+K-Light (Experimental)		K-Light (deneysel)
+Sorting		Sıralama
+Distance and Depth		Mesafe ve derinlik
+Projectors		Projektörler
+Global		Genel
+Depth and Fill		Derinlik ve dolgu
+Water		Su
+Sampling		Örnekleme
+Tone		Ton
+Light		Işık
+Limits		Sınırlar
+Ambient and AO		Ortam ışığı ve AO
+Reflection gates		Yansıma eşikleri
+Normal & Specular Maps		Normal ve speküler haritalar
+Projector Specular		Projektör speküleri
+Legacy Materials		Eski materyaller
+Surface		Yüzey
+Reflection		Yansıma
+Colour tint		Renk tonu
+Motion		Hareket
+Depth		Derinlik
+Presets		Ön ayarlar
+Star Theme		Yıldız teması
+Stars		Yıldızlar
+Nebula and Meteors		Bulutsu ve meteorlar
+2.5D Clouds		2.5D bulutlar
+Cloud Cells		Bulut hücreleri
+Cloud Motion		Bulut hareketi
+10-band equalizer (VLC)		10 bantlı ekolayzır (VLC)
+Stream and Engine		Akış ve motor
+3-band equalizer (FMOD)		3 bantlı ekolayzır (FMOD)
+Hue shift by area		Alana göre ton kaydırma
+Colour profiles		Renk profilleri
+UI Fade-in Time		Arayüz belirme süresi
+Ground		Zemin
+Flight		Uçuş
+Flight Thresholds		Uçuş eşikleri
+GLTF		GLTF
+Mirrors and Cubemaps		Aynalar ve küp haritaları
+Selection Beam		Seçim ışını
+DXVK (Vulkan Backend)		DXVK (Vulkan arka ucu)
+Settings		Ayarlar
+Caches		Önbellekler
+Shaders and Logs		Gölgelendiriciler ve günlükler
+Danger Zone		Tehlikeli bölge
+CPU & Memory		CPU ve bellek
+RAM Cache		RAM önbelleği
+Network		Ağ
+Core		Çekirdek
+Advanced		Gelişmiş
+Lighting		Aydınlatma
+Alpha		Alfa
+Screen Space		Ekran uzayı
+Cubemap		Küp harita
+Materials		Materyaller
+Experimental		Deneysel
+Maintenance		Bakım
+Audio		Ses
+Every setting is back at its default		Tüm ayarlar varsayılanında
+Active with the media plugin engine		Medya eklentisi motoruyla etkin
+Active with the FMOD engine		FMOD motoruyla etkin
+Bass		Bas
+Treble		Tiz
+Tint		Renk tonu
+Over water		Su üzerinde
+rejected		reddedilen
+blended		karışık
+accepted		kabul edilen
+Below the left handle: none. Above the right: all.		Sol tutamacın altı: hiç. Sağdakinin üstü: tümü.
+Gloss		Cila
+Metallic		Metaliklik
+normal		normal
+evicting		boşaltıyor
+forced		zorlanıyor
+Eviction starts at [START] MB and is forced at [FORCE] MB.		Boşaltma [START] MB'ta başlar, [FORCE] MB'ta zorlanır.
+Delete		Sil
+Reset		Sıfırla
+[COUNT] changed		[COUNT] değişti
+[COUNT] advanced settings hidden.  Show with Expert		[COUNT] gelişmiş ayar gizli.  Uzman ile gösterin
+1 advanced setting hidden.  Show with Expert		1 gelişmiş ayar gizli.  Uzman ile gösterin
+Nothing differs from the defaults.		Varsayılanlardan farklı bir şey yok.
+No setting matches the search.		Aramayla eşleşen ayar yok.
+Engine		Engine
+Compact		Kompakt
+Expert		Uzman
+Changed only ([COUNT])		Yalnızca değişen ([COUNT])
+Changed only		Yalnızca değişen
+Click again to reset [COUNT]		Sıfırlamak için yine tıkla ([COUNT])
+Reset all changed		Değişenleri sıfırla
+[COUNT] settings differ from the defaults. Changes apply as you make them.		[COUNT] ayar varsayılandan farklı. Değişiklikler yaptıkça uygulanır.
+1 setting differs from the defaults. Changes apply as you make them.		1 ayar varsayılandan farklı. Değişiklikler yaptıkça uygulanır.
+Every setting is at its default.		Tüm ayarlar varsayılanında.
+Fastest		En hızlı
+Faster		Daha hızlı
+Balanced		Dengeli
+Good		İyi
+Better		Daha iyi
+Best		En iyi
+Back to what you opened with		Açılıştaki değere dön
+Available once you are logged in		Giriş yaptıktan sonra kullanılabilir
+Not loaded yet		Henüz yüklenmedi
+no shadows		gölge yok
+shadows from the sun and moon		güneş ve ay gölgeleri
+shadows from every light		tüm ışıklardan gölgeler
+Mute		Sustur
+The switches under Music, Media and Voice turn each one on or off.		Müzik, Medya ve Konuşma altındaki anahtarlar her birini açar veya kapatır.
+Friend IMs		Arkadaş Aİ'leri
+Non-friend IMs		Yabancı Aİ'leri
+Conference IMs		Konferans Aİ'leri
+Group chat		Grup sohbeti
+Object IMs		Nesne Aİ'leri
+TELL ME WITH		BİLDİRİM BİÇİMİ
+SOUND		SES
+Voice chat is off		Sesli sohbet kapalı
+Turn on voice chat		Sesli sohbeti aç
+These are key bindings. The Keyboard page shows them all.		Bunlar tuş atamalarıdır. Tümü Klavye sayfasında gösterilir.
+Available once you are logged in.		Giriş yaptıktan sonra kullanılabilir.
+Up to date with your account.		Hesabınızla güncel.
+Nothing has changed since you opened Preferences.		Tercihler'i açtığınızdan beri bir şey değişmedi.
+No preference matches the search.		Aramayla eşleşen tercih yok.
+Keyboard		Klavye
+Game Controller		Oyun Kumandası
+Pop-up Messages		Açılır İletiler
+CONTROLS		DENETİMLER
+MESSAGES		İLETİLER
+Preferences		Tercihler
+Changed ([COUNT])		Değişen ([COUNT])
+Changed		Değişen
+Done		Bitti
+Revert changes		Değişiklikleri geri al
+[COUNT] settings changed since you opened Preferences. They are live now.		Tercihler'i açtığınızdan beri [COUNT] ayar değişti. Şu anda geçerliler.
+1 setting changed since you opened Preferences. It is live now.		Tercihler'i açtığınızdan beri 1 ayar değişti. Şu anda geçerli.
+No changes since you opened Preferences.		Tercihler'i açtığınızdan beri değişiklik yok.
+Back to what it was when you opened Preferences		Tercihler'i açtığınız andaki değerine dön
+[MODE], with [KEYS]		[MODE], [KEYS] ile
+(detected: Class [NUMBER])		(algılanan: Sınıf [NUMBER])
+Delete UI hue color profile '[NAME]'?		'[NAME]' arayüz renk tonu profili silinsin mi?
+[NAME] is back at its defaults		[NAME]: varsayılanlara döndürüldü
+Back to the default, [VALUE]		Varsayılana dön: [VALUE]
+Back to the default		Varsayılana dön
+Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights.		Çizim mesafesi [DISTANCE] m, [SHADOWS], en fazla [LIGHTS] ışık.
+No device		Aygıt yok
+Default system device		Varsayılan sistem aygıtı
+Waiting for your account details...		Hesap bilgileriniz bekleniyor...
+Images		Görüntüler
+Sounds		Sesler
+Animations		Animasyonlar
+Models		Modeller
+PBR materials		PBR malzemeleri
+Open Statistics		İstatistikleri aç
+Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself.		Doku indirmek için kullanılan bağlantı sayısı. 0 = otomatik (64), 1-64 ile kendiniz belirlersiniz.
+Maximum network bandwidth in kbps. 20000-40000 suits a fast connection.		kbps cinsinden en yüksek ağ bant genişliği. Hızlı bir bağlantıya 20000-40000 uygundur.
+Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance.		Her çizim çağrısında tam D3D11 durum/gölgelendirici bağlama doğrulaması yapar; tehlikeleri sessizce yanlış pikseller yerine hata ayıklama iletisi olarak gösterir. Her çizim çağrısında gerçek bir maliyeti vardır - çok çizim çağrılı geçişlerde (ör. sahneyi her kademe/spot ışık için yeniden çizen gölge işleme) orantısız pahalıdır. Varsayılan olarak kapalı - yalnızca geliştiriciler içindir, test ederken açın; normal kullanımda tam performans alınmalıdır.
+Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader.		Derlenmiş D3D11 gölgelendirici bayt kodunu her açılışta HLSL kaynağından yeniden derlemek yerine diske (shader_cache klasörü) önbelleğe alır. Şimdilik güvenli olduğu kanıtlanmış küçük bir gölgelendirici listesiyle sınırlıdır, zamanla genişletilecektir. Eski/bozuk bir önbellekten şüphelenirseniz aşağıdaki 'Gölgelendirici önbelleğini sil' ile temizleyin.
+Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		Bir yerel ışığın, değişmesine izin verilmeden önce son görünürlük durumunu koruduğu en kısa süre. Görüş piramidi kenarındaki durumlardan kalan belirip kaybolmayı yumuşatır - yalnızca HardLight modu (yukarıda) açıkken gerçekten çalışır. Düşük donanımlı sistemlerde yararlıdır: gerçek performans payı için agresif ayıklayın, görünür titreme olmadan bedelini ödemek için kısa süre tutun. 0 = anlık/özgün sert kesme davranışı.
+Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff.		HardLight modu görünürlük testi için ışığın kutu yarıçapına eklenen ek dünya uzayı payı. Büyük değerler, kenardaki/görüş sınırındaki ışıkların dışlanma olasılığını azaltır. 0 = tam sert kesme.
+Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour.		Eski gökyüzleri (Linden/standart gökyüzü ve su veya HDR/sonda desteğinden eski herhangi bir gökyüzü) normalde ton eşleme karışımını ve pozlamayı zorla kapatır ve bunu düzenlemenin yolu yoktur - Linden'in kendi gökyüzü değiştirilemez bir kütüphane öğesidir. Eski gökyüzlerine, ortam aydınlatmasını eski gökyüzlerini tümüyle otomatik ayarlamanın yapacağı gibi fark edilir biçimde değiştirmeden, yalnızca ton eşleme ve pozlamayı açmaya yetecek çok küçük bir yansıma sondası ortam değeri verir (kalıcı olmaz/kaydedilmez). Normal eski Linden gökyüzü/su davranışını korumak için varsayılan olarak kapalıdır.
+Bump and shiny effects on legacy materials. Off disables them entirely.		Eski materyallerdeki tümsek ve parlaklık efektleri. Kapalıyken tümüyle devre dışıdır.
+Reset S24 Engine to defaults		S24 Engine'i varsayılanlara sıfırla
+Reset every S24 Engine setting to its default. Takes effect at once.		Tüm S24 Engine ayarlarını varsayılanlarına sıfırlar. Hemen geçerli olur.
+Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood.		Ana anahtar - sonda sistemini tümüyle açar/kapatır. Gölgelendiricilerin yeniden derlenmesi gerekir! Uzman ipuçları: hafif görünüm için Yansıma yoğunluğunu, iç mekânlarda gökyüzü rengini gidermek için Doygunluğu düşürün; daha yumuşak yansımalar için Bulanıklığı artırın; daha kasvetli hava için Ortam katkısını düşürün.
+First click on media		Medyaya ilk tıklama
+Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance.		Kamera sınırlarını kaldırır; böylece çizim mesafesi ne olursa olsun kamera her yöne serbestçe hareket edebilir.
+Adjust the red, green and blue of the view.		Görünümün kırmızı, yeşil ve mavi değerlerini ayarlar.
+Divides the pixel interval to set the size of each colour band.		Her renk bandının boyutunu belirlemek için piksel aralığını böler.
+LOADING MOTION		HAREKET YÜKLENİYOR
+PLAYING - WORLD		OYNUYOR - DÜNYADA
+PLAYING - LOCAL		OYNUYOR - YEREL
+STARTING		BAŞLIYOR
+READY		HAZIR
+IN	ease	GİRİŞ
+HOLD	ease	SABİT
+OUT	ease	ÇIKIŞ
+LOOP		DÖNGÜ
+ANIMATION		ANİMASYON
+Animation		Animasyon
+DESCRIPTION		AÇIKLAMA
+STOP		DURDUR
+PLAY LOCALLY		YERELDE OYNAT
+Playing on you only		Yalnızca sizde oynuyor
+Only you can see it		Yalnızca siz görürsünüz
+PLAY IN WORLD		DÜNYADA OYNAT
+Visible to everyone nearby		Yakındaki herkes görür
+Other people can see it		Başkaları da görür
+PRIORITY		ÖNCELİK
+DURATION		SÜRE
+JOINTS		EKLEMLER
+EASE IN		YUMUŞAK GİRİŞ
+EASE OUT		YUMUŞAK ÇIKIŞ
+YES		EVET
+NO		HAYIR
+Fetching the animation, play unlocks when it is ready		Animasyon alınıyor, hazır olunca oynatılabilir
+Everyone nearby can see this animation		Yakındaki herkes bu animasyonu görebilir
+Only you can see this animation		Bu animasyonu yalnızca siz görebilirsiniz
+Motion loaded		Hareket yüklendi
+EDIT WEARABLE		GİYSİYİ DÜZENLE
+EDIT OUTFIT		DIŞ GÖRÜNÜMÜ DÜZENLE
+APPEARANCE		GÖRÜNÜM
+Math		Matematik
+RAM		RAM
+Disk		Disk
+Running: [TEST]...		Çalışıyor: [TEST]...
+Ready		Hazır
+Cores		Çekirdek
+[CORES] cores, [THREADS] threads		[CORES] çekirdek, [THREADS] iş parçacığı
+[THREADS] threads		[THREADS] iş parçacığı
+Memory		Bellek
+Driver		Sürücü
+Cache drive		Önbellek diski
+[DRIVE] [FREE] GB free of [TOTAL] GB		[DRIVE] [TOTAL] GB içinde [FREE] GB boş
+Viewer		Görüntüleyici
+please wait		lütfen bekleyin
+[PERCENT] faster		[PERCENT] daha hızlı
+[PERCENT] slower		[PERCENT] daha yavaş
+than the reference rig		referans sisteme göre
+than the reference rig, last run		referans sisteme göre, son çalıştırma
+Not run yet		Henüz çalıştırılmadı
+1000 Kmarks matches the reference rig		1000 Kmarks referans sisteme eşittir
+Stop		Durdur
+Run benchmark		Testi başlat
+VSync on: capped by the display		VSync açık: ekran sınırlıyor
+VSync on: this score will be capped		VSync açık: bu puan sınırlı kalacak
+[PERCENT] vs reference		Referansa göre [PERCENT]
+reference [VALUE] [UNIT]		referans [VALUE] [UNIT]
+GRAPHICS STRESS VIEW		GRAFİK ZORLAMA GÖRÜNÜMÜ
+[COUNT] run		[COUNT] test
+[COUNT] runs		[COUNT] test
+Run the benchmark twice to see a trend		Eğilimi görmek için testi iki kez çalıştırın
+1000 reference		1000 referans
+[SCORE]  best		[SCORE]  en iyi
+THIS COMPUTER		BU BİLGİSAYAR
+what was measured		ölçülen donanım
+Copy result		Sonucu kopyala
+Click again to clear		Silmek için tekrar tıkla
+Clear history		Geçmişi temizle
+Copied to the clipboard		Panoya kopyalandı
+Benchmark		Performans Testi
+Press Deal to start a hand.		El başlatmak için Dağıt'a basın.
+Push - both blackjack.		Berabere - ikisi de blackjack.
+Blackjack! You win [AMOUNT].		Blackjack! [AMOUNT] kazandınız.
+Dealer has blackjack. You lose.		Kurpiyerde blackjack. Kaybettiniz.
+Your move: hit, stand, or double.		Sıra sizde: kart çek, kal veya katla.
+Bust! You lose.		Battınız! Kaybettiniz.
+Bust on double! You lose.		Katlayınca battınız! Kaybettiniz.
+Cashed out at [AMOUNT]. New stake: 500.		[AMOUNT] ile masadan kalktınız. Yeni kasa: 500.
+Dealer busts with [TOTAL]. You win [AMOUNT].		Kurpiyer [TOTAL] ile battı. [AMOUNT] kazandınız.
+Dealer wins, [DEALER] to [YOU].		Kurpiyer kazandı: [DEALER] - [YOU].
+You win, [YOU] to [DEALER].		Siz kazandınız: [YOU] - [DEALER].
+Push at [TOTAL].		[TOTAL] ile berabere.
+[RESULT]  (Deal for another hand.)		[RESULT]  (Yeni el için Dağıt.)
+Broke! Bankroll reset to 500.		Para bitti! Kasa 500 olarak sıfırlandı.
+BANKROLL		KASA
+BET		BAHİS
+BEST		EN İYİ
+Cash out		Parayı al
+DEALER		KURPİYER
+YOU		SİZ
+Deal	blackjack	Dağıt
+Hit	blackjack	Çek
+Stand	blackjack	Kal
+Double	blackjack	Katla
+BUILD TOOLS		İNŞA ET ARAÇLARI
+Window colours		Pencere renkleri
+Focus	build tool	Odak
+Move	build tool	Taşı
+Edit	build tool	Düzenle
+Create	build tool	Oluştur
+Land	build tool	Arazi
+Focus tool (Ctrl+1)		Odak aracı (Ctrl+1)
+Move tool (Ctrl+2)		Taşıma aracı (Ctrl+2)
+Edit tool (Ctrl+3)		Düzenleme aracı (Ctrl+3)
+Create tool (Ctrl+4)		Oluşturma aracı (Ctrl+4)
+Land tool (Ctrl+5)		Arazi aracı (Ctrl+5)
+Zoom		Yakınlaştır
+Drag to move an object in the world.		Dünyadaki bir nesneyi taşımak için sürükleyin.
+Grid		Ağ
+GRID OPTIONS		AĞ SEÇENEKLERİ
+See more grid options		Diğer ağ seçenekleri
+APPLY		UYGULA
+Modify selected land		Seçili araziyi değiştir
+Size		Boyut
+UNDO		GERİ AL
+REDO		YİNELE
+Redo		Yinele
+DUPLICATE		ÇOĞALT
+Duplicate the selection		Seçimi çoğalt
+TAKE		AL
+Take into your inventory		Envanterinize alın
+TAKE COPY		KOPYA AL
+Take a copy into your inventory		Envanterinize bir kopya alın
+FOCUS		ODAK
+Focus on the selection		Seçime odaklan
+ZOOM		YAKINLAŞ
+Zoom to the selection		Seçime yakınlaş
+Previous part or face (Ctrl+,)		Önceki parça veya yüz (Ctrl+,)
+Next part or face (Ctrl+.)		Sonraki parça veya yüz (Ctrl+.)
+LINK		BAĞLA
+Link (Ctrl+L)		Bağla (Ctrl+L)
+UNLINK		BAĞI KOPAR
+Unlink (Ctrl+Shift+L)		Bağı kopar (Ctrl+Shift+L)
+SELECT...		SEÇ...
+Selection and snapping options		Seçim ve yaslama seçenekleri
+Err		Hata
+Overflow		Taşma
+VERY FUNNY!		ÇOK KOMİK!
+L$ per US$ (live)		US$ başına L$ (canlı)
+L$ per US$ (saved)		US$ başına L$ (kayıtlı)
+regions wide		bölge genişliği
+regions		bölge
+from tape		şeritten
+Calculator		Hesap Makinesi
+Tape		Şerit
+SECOND LIFE CONVERSIONS		SECOND LIFE DÖNÜŞÜMLERİ
+scroll for more		devamı için kaydırın
+TAPE		ŞERİT
+Clear		Temizle
+Finished calculations and conversions appear here		Biten hesaplar ve dönüşümler burada görünür
+Lens		Mercek
+Guides		Kılavuzlar
+Recorder		Kaydedici
+TRACK		KAYDIR
+Front view		Ön görünüm
+Side view		Yan görünüm
+Rear view		Arka görünüm
+Object view		Nesne görünümü
+Fewer controls		Daha az denetim
+Lens, presets, guides and the recorder		Mercek, ön ayarlar, kılavuzlar ve kaydedici
+[DISTANCE] m  |  view [ANGLE]		[DISTANCE] m  |  açı [ANGLE]
+Wide 24		Geniş 24
+Normal 60		Normal 60
+Tele 85		Tele 85
+Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m		Yön [HEADING]   Yükseliş [ELEVATION]   Mesafe [DISTANCE] m
+Reset camera		Kamerayı sıfırla
+Precise controls		Hassas denetimler
+No saved camera presets yet.		Henüz kayıtlı kamera ön ayarı yok.
+Save this view...		Bu görünümü kaydet...
+Manage		Yönet
+Show the guide on screen		Kılavuzu ekranda göster
+Thirds	guide	Üçte bir
+Golden	guide	Altın
+Cross	guide	Artı
+Safe	guide	Güvenli
+Diagonal	guide	Köşegen
+Triangle	guide	Üçgen
+Scale		Ölçek
+Record the camera. It unlocks from the avatar while recording.		Kamerayı kaydedin. Kayıtta kamera avatardan ayrılır.
+Stop recording or playback		Kaydı veya oynatmayı durdur
+Play the recorded path. The avatar can still move.		Kayıtlı yolu oynat. Avatar yine hareket edebilir.
+Pause playback		Oynatmayı duraklat
+Clear the recorded path		Kayıtlı yolu sil
+Recording		Kaydediliyor
+Playing		Oynatılıyor
+Paused		Duraklatıldı
+Loop		Döngü
+Smooth		Yumuşat
+Camera reset		Kamera sıfırlandı
+CHANGE IMAGE		GÖRSELİ DEĞİŞTİR
+SEVERAL		BİRKAÇ
+FOLDER		KLASÖR
+ITEM		ÖĞE
+MULTIPLE IMAGES		BİRDEN ÇOK GÖRSEL
+NO IMAGE YET		HENÜZ GÖRSEL YOK
+Each item has its own		Her öğenin kendi görseli var
+Drop a texture here, or pick an action below		Buraya bir doku bırakın veya aşağıdan eylem seçin
+Hover an action to see what it does		Ne yaptığını görmek için eylemin üzerine gelin
+Drop a texture on the picture to use it		Kullanmak için dokuyu resmin üzerine bırakın
+No place set		Yer ayarlanmadı
+You have the most classifieds you can have		Sahip olabileceğiniz en fazla ilana ulaştınız
+A classified needs a title.		İlanın bir başlığı olmalı.
+The title must start with a letter or a number.		Başlık bir harf veya rakamla başlamalı.
+The least a listing can cost is L$ [PRICE].		Bir ilan en az L$ [PRICE] tutar.
+You do not have L$ [PRICE] for this listing.		Bu ilan için L$ [PRICE] paranız yok.
+Published		Yayımlandı
+Saved		Kaydedildi
+Classified deleted		İlan silindi
+SELECT CLASSIFIED PICTURE		İLAN RESMİNİ SEÇ
++ New		+ Yeni
+Untitled		Başlıksız
+Loading your classifieds...		İlanlarınız yükleniyor...
+No classifieds yet		Henüz ilan yok
+Write one to show a place, a shop or a service in search.		Bir yeri, dükkânı veya hizmeti aramada göstermek için ilan yazın.
+New classified		Yeni ilan
+PICTURE AND DETAILS		RESİM VE AYRINTILAR
+No picture		Resim yok
+Change picture		Resmi değiştir
+Use parcel picture		Parsel resmini kullan
+Title		Başlık
+Description		Açıklama
+No description.		Açıklama yok.
+WHERE IT POINTS		GÖSTERDİĞİ YER
+Set to my location		Konumumu ayarla
+LISTING		İLAN
+Status		Durum
+Not published yet		Henüz yayımlanmadı
+Expired		Süresi doldu
+Live		Yayında
+Live, 1 day left		Yayında, 1 gün kaldı
+Live, [COUNT] days left		Yayında, [COUNT] gün kaldı
+Listed on		Listelendi
+Expired on		Sona erdi
+Expires		Bitiş
+Price for this listing		Bu ilanın ücreti
+Renew automatically		Otomatik yenile
+CATEGORY		KATEGORİ
+The categories are still loading.		Kategoriler hâlâ yükleniyor.
+CONTENT RATING		İÇERİK DERECESİ
+Mature regions		Orta bölgeler
+Everyone		Herkes
+IN SEARCH		ARAMADA
+preview		önizleme
+PERFORMANCE		PERFORMANS
+clicks so far		tıklama (toplam)
+Teleports		Işınlanma
+Map clicks		Harita tıklaması
+Profile clicks		Profil tıklaması
+Publish for L$ [PRICE]		L$ [PRICE] ile yayımla
+Save changes		Kaydet
+Discard		Vazgeç
+Copy link		Linki kopyala
+Teleport		Işınlan
+Map		Harita
+Creator's profile		Oluşturanın profili
+Not published yet. It stays here until you publish or discard it.		Henüz yayımlanmadı. Yayımlayana veya vazgeçene kadar burada kalır.
+This classified has expired. Saving does not list it again.		Bu ilanın süresi doldu. Kaydetmek onu yeniden listelemez.
+PUBLISH THIS CLASSIFIED		BU İLANI YAYIMLA
+Listed for		Süre
+[COUNT] days		[COUNT] gün
+Charged now		Şimdi alınacak
+Balance after		Sonraki bakiye
+Pay L$ [PRICE] and publish		L$ [PRICE] öde ve yayımla
+Cancel		İptal
+Discarded		Vazgeçildi
+Copied classified link		İlan bağlantısı kopyalandı
+Object Weights		Nesne Ağırlıkları
+ADVANCED		GELİŞMİŞ
+Grid Options		Ağ Seçenekleri
+Grid units of [SIZE] m		[SIZE] m'lik ağ birimleri
+MATERIAL EDITOR		MATERYAL DÜZENLEYİCİ
+LIVE  -  changes go straight onto the selected faces		CANLI  -  değişiklikler doğrudan seçili yüzlere uygulanır
+MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it		ENVANTERDEKİ MATERYAL  -  siz uygulayana kadar dünyada hiçbir şey değişmez
+NEW FROM FILE  -  nothing in the world changes until you apply it		DOSYADAN YENİ  -  siz uygulayana kadar dünyada hiçbir şey değişmez
+SAVE TO INVENTORY...		ENVANTERE KAYDET...
+Keep a copy of this material in your inventory		Bu materyalin bir kopyasını envanterinizde saklayın
+Buy Land		Arazi Satın Al
+BUY LAND		ARAZİ SATIN AL
+Sell Land		Araziyi Sat
+SELL LAND		ARAZİ SAT
+What's Hot		Gündemdekiler
+New		Yeni
+Popular		Popüler
+Editor's Picks		Editörün Seçimi
+Events		Etkinlikler
+Newcomers		Yeni Gelenler
+Adventure & Fantasy		Macera ve Fantezi
+Anime		Anime
+Anthro / Furry		Antro / Furry
+Art		Sanat
+Bars & Restaurants		Bar ve Restoranlar
+Beaches		Plajlar
+Cafes & Hangouts		Kafe ve Buluşma
+Castles & Ruins		Şatolar ve Harabeler
+Combat		Dövüş
+Discussions		Tartışmalar
+Education		Eğitim
+Fashion & Style		Moda ve Stil
+Shopping Events		Alışveriş Etkinlikleri
+All Destinations		Tüm Hedefler
+DESTINATIONS		HEDEF KONUMLAR
+Back to the previous page		Önceki sayfaya dön
+Forward		İleri
+HOME		ANA SAYFA
+Back to your start page		Başlangıç sayfanıza dönün
+RELOAD		YENİLE
+Fetch this page again		Bu sayfayı yeniden getir
+OPEN IN BROWSER		TARAYICIDA AÇ
+BROWSER		TARAYICI
+Open this page in your web browser		Bu sayfayı web tarayıcınızda açın
+COPY LINK		LİNKİ KOPYALA
+Copy this page's address		Bu sayfanın adresini kopyala
+Destinations  >  [NAME]		Hedef Konumlar  >  [NAME]
+MORE CATEGORIES		DİĞER KATEGORİLER
+The guide did not load		Rehber yüklenemedi
+Check your connection, then reload, or open it in your browser.		Bağlantınızı denetleyip yeniden yükleyin veya tarayıcınızda açın.
+THIS IS YOUR START PAGE		BU BAŞLANGIÇ SAYFANIZ
+MAKE THIS MY START PAGE		BAŞLANGIÇ SAYFAM YAP
+Home will come here		Ana Sayfa buraya gelecek
+Click a destination, then Teleport on its page.		Bir hedefe tıklayın, sonra sayfasında Işınlan'a basın.
+No answer from the guide.		Rehberden yanıt yok.
+SKIES		GÖKYÜZLERİ
+WATER		SU
+DAYS		GÜNLER
+sky		gökyüzü
+water		su
+day		gün
+That preset could not be read.		Bu ön ayar okunamadı.
+ENVIRONMENTS		ORTAMLAR
+MY INVENTORY		ENVANTERİM
+WINDLIGHT PRESETS		WINDLIGHT ÖN AYARLARI
+A restriction is stopping environment changes. You can browse, but not apply.		Bir kısıtlama ortam değişikliklerini engelliyor. Göz atabilir ama uygulayamazsınız.
+No presets were found.		Ön ayar bulunamadı.
+SHOW ALL FOLDERS		TÜM KLASÖRLERİ GÖSTER
+PREVIEW AS I BROWSE		GEZERKEN ÖNİZLE
+[COUNT] shown of [TOTAL]		[TOTAL] içinden [COUNT] gösteriliyor
+APPLY TO ME		BANA UYGULA
+APPLY TO PARCEL		PARSELE UYGULA
+APPLY TO REGION		BÖLGEYE UYGULA
+only you see it		yalnızca siz görürsünüz
+inventory items only		yalnızca envanter öğeleri
+for the parcel		parsel için
+not available here		burada kullanılamaz
+for the region		bölge için
+MORE		DİĞER
+NEW		YENİ
+EDIT		DÜZENLE
+DELETE		SİL
+To keep a preset, import it in a New sky or water editor and save it.		Ön ayarı saklamak için Yeni gökyüzü veya su düzenleyicisine aktarıp kaydedin.
+USE SHARED ENVIRONMENT		ORTAK ORTAMI KULLAN
+You are seeing the shared environment.		Ortak ortamı görüyorsunuz.
+You are seeing your own choice.		Kendi seçiminizi görüyorsunuz.
+You are seeing [NAME].		Şu an gördüğünüz: [NAME].
+Sound		Ses
+Wait		Bekle
+GESTURE		MİMİK
+UNSAVED		KAYDEDİLMEDİ
+TRIGGER		TETİK
+Trigger word		Tetik sözcüğü
+Replace with		Şununla değiştir
+Shortcut key		Kısayol tuşu
+STEPS		ADIMLAR
+UP		YUKARI
+DOWN		AŞAĞI
+REMOVE		KALDIR
+No steps yet. Pick a step type above.		Henüz adım yok. Yukarıdan bir adım türü seçin.
+When		Ne zaman
+START		BAŞLAT
+Say		Söyle
+until key is released		tuş bırakılana dek
+until animations are done		animasyonlar bitene dek
+time in seconds		saniye cinsinden süre
+Select a step to edit its options		Seçeneklerini düzenlemek için bir adım seçin
+All steps happen at the same time unless you add a Wait step.		Bekle adımı eklemedikçe tüm adımlar aynı anda gerçekleşir.
+Drop an animation or sound from Inventory on this window to add it as a step		Adım eklemek için Envanterden bu pencereye bir animasyon veya ses bırakın
+Active	gesture	Etkin
+PREVIEW		ÖNİZLEME
+Stop playing		Oynatmayı durdur
+Play it once		Bir kez oynat
+SAVE		KAYDET
+Previewing: everything else is locked		Önizleme: diğer her şey kilitli
+Read only		Salt okunur
+Unsaved changes		Kaydedilmemiş değişiklikler
+GESTURES		MİMİKLER
+ALL		TÜMÜ
+WITH A KEY		TUŞLU
+Search name, chat trigger or key		Ad, sohbet tetikleyicisi veya tuş ara
+Name		Ad
+Key		Tuş
+(playing)		(oynatılıyor)
+Activate or deactivate		Etkinleştir veya devre dışı bırak
+Another active gesture uses this trigger		Başka bir etkin mimik bu tetikleyiciyi kullanıyor
+Another active gesture uses this key		Başka bir etkin mimik bu tuşu kullanıyor
+No gestures match.		Eşleşen mimik yok.
+No gestures yet.		Henüz mimik yok.
+PLAY		OYNAT
+stop this gesture		bu mimiği durdur
+in world		dünyada
+open the gesture editor		mimik düzenleyicisini aç
+COPY TRIGGER		TETİĞİ KOPYALA
+none set		ayarlanmadı
++ NEW GESTURE		+ YENİ MİMİK
+Make new gesture		Yeni mimik oluştur
+DEACTIVATE		DEVRE DIŞI
+ACTIVATE		ETKİNLEŞTİR
+Activate or deactivate the selected gestures		Seçili mimikleri etkinleştir veya devre dışı bırak
+Delete the selected gestures		Seçili mimikleri sil
+[COUNT] gesture, [ACTIVE] active		[COUNT] mimik, [ACTIVE] etkin
+[COUNT] gestures, [ACTIVE] active		[COUNT] mimik, [ACTIVE] etkin
+[COUNT] selected		[COUNT] seçili
+STOP ALL ([COUNT])		TÜMÜNÜ DURDUR ([COUNT])
+[COUNT] shares a trigger or key		[COUNT] mimiğin tetikleyicisi veya tuşu ortak
+[COUNT] share a trigger or key		[COUNT] mimiğin tetikleyicisi veya tuşu ortak
+Working		Çalışıyor
+Partly down		Kısmen kapalı
+Unknown		Bilinmiyor
+GRID STATUS		AĞ DURUMU
+Checking the grid...		Ağ denetleniyor...
+Asking status.secondlifegrid.net		status.secondlifegrid.net sorgulanıyor
+1 service checked		1 hizmet denetlendi
+[COUNT] services checked		[COUNT] hizmet denetlendi
+The status could not be read		Durum okunamadı
+Use the button below for the full page.		Tam sayfa için aşağıdaki düğmeyi kullanın.
+SERVICES		HİZMETLER
+RECENT NOTICES		SON DUYURULAR
+REFRESH		YENİLE
+[BAD] of [COUNT] affected		[COUNT] hizmetten [BAD] tanesi etkilendi
+1 working		1 çalışıyor
+[COUNT] working		[COUNT] çalışıyor
+No service list.		Hizmet listesi yok.
+The notices could not be read.		Duyurular okunamadı.
+No notices.		Duyuru yok.
+OPEN STATUS PAGE		DURUM SAYFASINI AÇ
+Status page updated [WHEN]		Durum sayfası güncellemesi: [WHEN]
+Secure check failed: shown unverified		Güvenlik denetimi başarısız: doğrulanmadan gösterildi
+People		Kişiler
+Notices		Bildirimler
+Land & L$		Arazi ve L$
+Experiences		Deneyimler
+Members		Üyeler
+Roles		Roller
+Abilities		Yetkiler
+Banned		Yasaklılar
+A notice needs a subject.		Bildirimin bir konusu olmalı.
+Notice sent		Bildirim gönderildi
+The contribution could not be set		Katkı ayarlanamadı
+Changes discarded		Değişikliklerden vazgeçildi
+Needs: [ABILITY]		Gereken: [ABILITY]
+[COUNT] member		[COUNT] üye
+[COUNT] members		[COUNT] üye
+founded by [NAME]		kurucu: [NAME]
+you are an owner		sahiplerdensiniz
+you are a member		üyesiniz
+you are not a member		üye değilsiniz
+Join		Katıl
+Active		Etkin
+Activate		Etkinleştir
+Call		Ara
+Invite		Davet et
+You have unsaved changes.		Kaydedilmemiş değişiklikleriniz var.
+[COUNT] role		[COUNT] rol
+[COUNT] roles		[COUNT] rol
+Changes you make here are saved with Save.		Burada yaptığınız değişiklikler Kaydet ile saklanır.
+[COUNT] notice		[COUNT] bildirim
+[COUNT] notices		[COUNT] bildirim
+[COUNT] experience		[COUNT] deneyim
+[COUNT] experiences		[COUNT] deneyim
+[COUNT] parcel		[COUNT] parsel
+[COUNT] parcels		[COUNT] parsel
+About		Hakkında
+Drop a texture		Bir doku bırakın
+No charter.		Tüzük yok.
+My settings		Ayarlarım
+Title: [TITLE]		Unvan: [TITLE]
+My title in this group		Bu gruptaki unvanım
+(no title)		(unvan yok)
+Receive group notices		Grup bildirimlerini al
+Receive group chat		Grup sohbetini al
+Show it in my profile		Profilimde göster
+Open	membership	Açık
+By invitation		Davetle
+Membership		Üyelik
+Anyone can join		Herkes katılabilir
+Change open enrollment and fee		Açık kaydı ve ücreti değiştir
+Charge a fee to join		Katılım ücreti al
+Content rating		İçerik derecesi
+Show in search		Aramada göster
+Change charter, picture and listing		Tüzüğü, resmi ve listelemeyi değiştir
+[COUNT], [SHOWN] shown		[COUNT], [SHOWN] gösteriliyor
+No members to show.		Gösterilecek üye yok.
+Open the People tab to load the members.		Üyeleri yüklemek için Kişiler sekmesini açın.
+Member		Üye
+online		çevrimiçi
+All members		Tüm üyeler
+ROLES		ROLLER
+Assign members to roles		Üyeleri rollere ata
+This group has no roles other than Everyone.		Bu grupta Herkes dışında rol yok.
+Confirm eject		Çıkarmayı onayla
+Eject		Çıkar
+Confirm ban		Yasağı onayla
+Ban		Yasakla
+Invite people, and give them the role:		Kişi davet edin ve şu rolü verin:
+Choose people...		Kişi seç...
+Send invitations		Davet gönder
+Send invitations ([COUNT])		Davet gönder ([COUNT])
+Loading the members...		Üyeler yükleniyor...
+No members.		Üye yok.
+Nobody matches the filter.		Süzgeçle eşleşen kimse yok.
+ABILITIES  ([COUNT])		YETKİLER  ([COUNT])
+[COUNT] of [TOTAL]		[COUNT] / [TOTAL]
+The owners role can always do everything		Sahipler rolü her zaman her şeyi yapabilir
+Needs: Change what a role can do		Gereken: Bir rolün yapabileceklerini değiştirme
+You can only grant abilities you have yourself		Yalnızca kendinizde olan yetkileri verebilirsiniz
+Copy role		Rolü kopyala
+Confirm delete		Silmeyi onayla
+Delete role		Rolü sil
+Loading the roles...		Roller yükleniyor...
+new	role	yeni
+New role		Yeni rol
+[COUNT] ability		[COUNT] yetki
+[COUNT] abilities		[COUNT] yetki
+Open a group of abilities to see which roles have each one.		Hangi rollerde olduğunu görmek için bir yetki grubu açın.
+no role		rol yok
+Banned residents		Yasaklı sakinler
+[COUNT] banned		[COUNT] yasaklı
+Nobody is banned from this group.		Bu gruptan kimse yasaklanmamış.
+Banned [DATE]		Yasaklanma: [DATE]
+Remove ban		Yasağı kaldır
+Ban someone...		Birini yasakla...
+Past notices		Eski bildirimler
+Needs: Receive notices		Gereken: Bildirim alma
+You need the ability to receive notices and view the history.		Geçmişi görmek için bildirim alma yetkiniz olmalı.
+Refresh		Yenile
+Loading the notices...		Bildirimler yükleniyor...
+This group has no notices.		Bu grubun bildirimi yok.
+(no message)		(ileti yok)
+Loading the notice...		Bildirim yükleniyor...
+(no subject)		(konu yok)
+attachment		ek
+Open attachment		Eki aç
+New notice		Yeni bildirim
+You can send notices		Bildirim gönderebilirsiniz
+Needs: Send notices		Gereken: Bildirim gönderme
+Write a notice		Bildirim yaz
+Subject		Konu
+Message		İleti
+Drop an inventory item here to attach it		Eklemek için buraya bir envanter öğesi bırakın
+Send notice		Bildirimi gönder
+Group experiences		Grup deneyimleri
+Loading the experiences...		Deneyimler yükleniyor...
+This group owns no experiences.		Bu grubun deneyimi yok.
+disabled		devre dışı
+suspended		askıda
+Open		Aç
+Summary		Özet
+Details		Ayrıntılar
+Sales		Satışlar
+Later		Sonraki
+Earlier		Önceki
+Week starting [DATE]		[DATE] ile başlayan hafta
+Next stipend day [DATE]		Sonraki ödeme günü: [DATE]
+Balance		Bakiye
+Credits		Alacaklar
+Debits		Borçlar
+Total		Toplam
+Nothing this week.		Bu hafta hiçbir şey yok.
+No sales this week.		Bu hafta satış yok.
+members only		yalnızca üyeler
+Join the group to see its land and L$.		Arazisini ve L$ bilgisini görmek için gruba katılın.
+Land		Arazi
+[AREA] m2 contributed		[AREA] m2 katkı
+Contributed by the members		Üyelerin katkısı
+In use by the group		Grubun kullandığı
+Available		Kullanılabilir
+The group is using more land than its members contribute.		Grup, üyelerinin katkıda bulunduğundan fazla arazi kullanıyor.
+Your contribution		Sizin katkınız
+up to [AREA] m2		en çok [AREA] m2
+Group parcels		Grup parselleri
+Loading the parcels...		Parseller yükleniyor...
+The group owns no land.		Grubun arazisi yok.
+Show on map		Haritada göster
+Group L$		Grup L$
+Filter members		Üyeleri süz
+Ejected		Çıkarıldı
+Banned	done	Yasaklandı
+Invited [COUNT]		[COUNT] kişi davet edildi
+The attachment is in your inventory		Ek envanterinizde
+The server could not create the group.		Sunucu grubu oluşturamadı.
+4 to 35 characters, no space at the start.		4-35 karakter, başta boşluk olmaz.
+The name cannot start with a space.		Ad boşlukla başlayamaz.
+A little longer: at least 4 characters.		Biraz daha uzun olmalı: en az 4 karakter.
+Too long: at most 35 characters.		Çok uzun: en fazla 35 karakter.
+That name is fine.		Bu ad uygun.
+name		ad
+rating		derece
+Group created		Grup oluşturuldu
+New group		Yeni grup
+GROUP CREATED		GRUP OLUŞTURULDU
+A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them.		Tek üyeli grup silinir, bu yüzden 48 saat içinde kişi davet edin. Sırada Grup Bilgisi açılır; oradan davet edebilirsiniz.
+(optional)		(isteğe bağlı)
+Group name		Grup adı
+Charter		Tüzük
+Creating this group costs		Bu grubu oluşturma ücreti
+Your balance		Bakiyeniz
+A group with one member is deleted: invite people within 48 hours.		Tek üyeli grup silinir: 48 saat içinde kişi davet edin.
+Open Group Info		Grup Bilgisini Aç
+L$ [AMOUNT] charged.		L$ [AMOUNT] alındı.
+Create group for L$ [AMOUNT]		L$ [AMOUNT] ile grup oluştur
+Creating the group...		Grup oluşturuluyor...
+Still needed: [LIST]		Eksik olanlar: [LIST]
+Ready to create.		Oluşturmaya hazır.
+CREATE THIS GROUP		BU GRUBU OLUŞTUR
+Moderate content, anyone can join		Orta düzey içerik, herkes katılabilir
+Moderate content, by invitation		Orta düzey içerik, davetle
+General content, anyone can join		Genel içerik, herkes katılabilir
+General content, by invitation		Genel içerik, davetle
+[SUMMARY], joining costs L$ [AMOUNT]		[SUMMARY], katılım ücreti L$ [AMOUNT]
+Pay L$ [AMOUNT] and create		L$ [AMOUNT] öde ve oluştur
+Back		Geri
+RECEIVED ITEMS		ALINAN ÖĞELER
+MARK ALL SEEN		GÖRÜLDÜ YAP
+[COUNT] NEW		[COUNT] YENİ
+All items		Tüm öğeler
+Recent		Son
+Worn		Giyilen
+Favourites		Favoriler
+Everything in your inventory		Envanterinizdeki her şey
+What arrived or changed lately		Son zamanlarda gelen veya değişenler
+What you are wearing		Üzerinizdekiler
+Items you marked as favourites		Favori olarak işaretlediğiniz öğeler
+Creator		Oluşturan
+Gestures		Mimikler
+Notecards		Not Kartları
+Scripts		Komut Dosyaları
+Clothing		Giysiler
+Landmarks		Yer İmleri
+Calling cards		Arama Kartları
+Search: [NAME]		Ara: [NAME]
+Colour scheme of the S24 windows		S24 pencerelerinin renk düzeni
+New window		Yeni pencere
+Open another Inventory window		Başka bir Envanter penceresi aç
+Normal		Normal
+Roomy		Ferah
+Rows: [NAME]		Satırlar: [NAME]
+Row height of the item lists		Öğe listelerinin satır yüksekliği
+What the search box looks in. Click to change.		Arama kutusunun baktığı yer. Değiştirmek için tıklayın.
+Calling card		Arama kartı
+Gesture		Mimik
+Landmark		Yer İmi
+Material		Materyal
+Notecard		Not kartı
+Object		Nesne
+Script		Komut dosyası
+Texture		Doku
+Snapshot		Anlık görüntü
+FILTERS		SÜZGEÇLER
+ITEM TYPES		ÖĞE TÜRLERİ
+NONE		HİÇBİRİ
+SHOW		GÖSTER
+Always show empty folders		Boş klasörleri hep göster
+Created by me		Benim oluşturduklarım
+Created by others		Başkalarının oluşturdukları
+Folders with nothing in them stay in the list		İçi boş klasörler listede kalır
+TIME		SÜRE
+Since logoff		Çıkıştan beri
+Only what has arrived since you logged off		Yalnızca oturumu kapattıktan sonra gelenler
+OR		VEYA
+NEWER THAN		BUNDAN YENİ
+OLDER THAN		BUNDAN ESKİ
+HOURS		SAAT
+Showing all types		Tüm türler gösteriliyor
+Showing no types		Hiçbir tür gösterilmiyor
+Showing [COUNT] of [TOTAL] types		[TOTAL] türden [COUNT] gösteriliyor
+made by anyone		oluşturan: herkes
+made by you		oluşturan: siz
+made by others		oluşturan: başkaları
+made by nobody		oluşturan: hiç kimse
+since logoff		çıkıştan beri
+[COUNT] day		[COUNT] gün
+[COUNT] hour		[COUNT] saat
+[COUNT] hours		[COUNT] saat
+older than [TIME]		[TIME] süresinden eski
+newer than [TIME]		[TIME] süresinden yeni
+empty folders shown		boş klasörler gösteriliyor
+RESET		SIFIRLA
+Show everything again		Her şeyi yeniden göster
+CLOSE		KAPAT
+Keep the filter		Süzgeç kalsın
+Nothing matches this filter		Bu süzgeçle eşleşen yok
+The list is filtered		Liste süzülmüş
+Showing everything		Her şey gösteriliyor
+FOLDERS IN THE MULTI-FOLDER VIEW		ÇOK KLASÖRLÜ GÖRÜNÜMDE KLASÖRLER
+Double-click on a folder		Klasöre çift tıklayınca
+Expand and collapse		Genişlet ve daralt
+Opens it where it is		Olduğu yerde açar
+Opens the folder alone		Klasörü tek başına açar
+Switch view		Görünüm değiştir
+Goes to single-folder		Tek klasöre geçer
+FOLDERS IN THE SINGLE-FOLDER VIEW		TEK KLASÖRLÜ GÖRÜNÜMDE KLASÖRLER
+Stay in this window		Bu pencerede kal
+The window follows you in		Pencere sizinle içeri girer
+Each folder gets its own		Her klasöre ayrı pencere
+SHOW IN INVENTORY AND FIND ORIGINAL		ENVANTERDE GÖSTER VE ASLINI BUL
+Where the item is shown		Öğenin gösterileceği yer
+Main window		Ana pencere
+Scrolls to it in the tree		Ağaçta ona kaydırır
+New single-folder window		Yeni tek klasör penceresi
+Opens its folder alone		Klasörünü tek başına açar
+AVATAR ATTACHMENTS		AVATAR AKSESUARLARI
+Pressing enter or double clicking on one		Birine Enter veya çift tıklama
+Add (recommended)		Ekle (önerilen)
+Keeps what is on that point		O noktadakini korur
+Wear		Giy
+Replaces what is on that point		O noktadakinin yerine geçer
+INVENTORY SETTINGS		ENVANTER AYARLARI
+FAVORITES		FAVORİLER
+Star on favorite items		Favori öğelerde yıldız
+Star on folders containing a favorite		Favori içeren klasörde yıldız
+Colored text		Renkli metin
+My Favorite Outfit		Favori Dış Görünümüm
+Folder with a favorite inside		İçinde favori olan klasör
+OK		Tamam
+Every choice applies as you click		Her seçim tıkladığınız anda uygulanır
+COPY		KOPYALA
+CONTENTS		İÇERİK
+ORIGINAL		ASIL
+TEXTURE		DOKU
+CALLING CARD		ARAMA KARTI
+LANDMARK		YER İMİ
+CLOTHING		GİYSİ
+OBJECT		NESNE
+NOTECARD		NOT KARTI
+SCRIPT		KOMUT DOSYASI
+BODY PART		VÜCUT BÖLÜMÜ
+MESH		ÖRGÜ
+SETTINGS		AYARLAR
+MATERIAL		MATERYAL
+READ ONLY		SALT OKUNUR
+OWNER		SAHİP
+CREATOR		OLUŞTURAN
+ACQUIRED		EDİNİLME
+EXPERIENCE		DENEYİM
+PERMISSIONS		İZİNLER
+YOU CAN		SİZ:
+MODIFY		DEĞİŞTİR
+TRANSFER		AKTAR
+NEXT OWNER		SONRAKİ SAHİP
+who gets it from you		sizden alan kişi
+ANYONE		HERKES
+can copy it, no need to ask		sormadan kopyalayabilir
+GROUP		GRUP
+share: modify, move and copy		paylaş: değiştir, taşı, kopyala
+SALE		SATIŞ
+FOR SALE		SATILIK
+PRICE  L$		FİYAT  L$
+Price is L$0: this gives it away		Fiyat L$0: bu, ücretsiz verir
+Loading the item		Öğe yükleniyor
+You cannot modify this item: what is locked stays locked		Bu öğeyi değiştiremezsiniz: kilitli olan kilitli kalır
+Changes save as you make them		Değişiklikler yaptıkça kaydedilir
+About Land		Arazi Hakkında
+ABOUT LAND		ARAZİ HAKKINDA
+COPY SLURL		SLURL KOPYALA
+Copy this parcel's SLurl		Bu parselin SLurl adresini kopyala
+Show this parcel on the World Map		Bu parseli Dünya Haritasında göster
+FOR SALE L$[PRICE]		SATILIK L$[PRICE]
+NOT FOR SALE		SATILIK DEĞİL
+(location hidden)		(konum gizli)
+(hidden)		(gizli)
+Close this tab		Bu sekmeyi kapat
++ ADD		+ EKLE
+Add the parcel you are standing on		Üzerinde durduğunuz parseli ekle
+You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit.		Bu bölgede veya komşusunda değilsiniz; bu parsel buradan okunamaz veya değiştirilemez. Bunlar son ziyaretinizdeki ayrıntılar.
+TELEPORT THERE		ORAYA IŞINLAN
+Teleport to this parcel		Bu parsele ışınlan
+SHOW ON MAP		HARİTADA GÖSTER
+Show on the World Map		Dünya Haritasında göster
+This land has changed since your last visit.		Bu arazi son ziyaretinizden beri değişmiş.
+No answer from the region yet.		Bölgeden henüz yanıt yok.
+Fetching this parcel...		Parsel alınıyor...
+It may have been split, joined or replaced.		Bölünmüş, birleştirilmiş veya değiştirilmiş olabilir.
+Nothing can be changed until it arrives.		Gelene kadar hiçbir şey değiştirilemez.
+SHOW WHAT IS THERE		ORADAKİNİ GÖSTER
+Show the parcel now at this place and point the tab at it		Şu an burada olan parseli göster ve sekmeyi ona yönelt
+ASK AGAIN		TEKRAR SOR
+Ask the region again		Bölgeye tekrar sor
+MARKETPLACE		PAZARYERİ
+[COUNT] listing, [LISTED] listed		[COUNT] ilan, [LISTED] listede
+[COUNT] listings, [LISTED] listed		[COUNT] ilan, [LISTED] listede
+MINES		MAYIN
+New game		Yeni oyun
+Size: [SIZE]		Boyut: [SIZE]
+Level: [LEVEL]		Düzey: [LEVEL]
+BOOM		BUM
+CLEARED		TEMİZLENDİ
+Easy		Kolay
+Hard		Zor
+Click to reveal, right-click or hold to flag. First click is always safe.		Açmak için tıklayın, bayrak için sağ tıklayın veya basılı tutun. İlk tıklama hep güvenlidir.
+Boom! Game over - New Game to try again.		Bum! Oyun bitti - tekrar için Yeni oyun.
+You win! Time: [SECONDS]s		Kazandınız! Süre: [SECONDS] sn
+BEST [SECONDS]s		EN İYİ [SECONDS] sn
+BEST --		EN İYİ --
+WALK / RUN / FLY		YÜRÜ / KOŞ / UÇ
+Turning left		Sola dönüyor
+Forward	movement	İleri
+Turning right		Sağa dönüyor
+Up	movement	Yukarı
+Stepping left		Sola adım atıyor
+Back	movement	Geri
+Stepping right		Sağa adım atıyor
+Down	movement	Aşağı
+[MOVES] (until pressed again)		[MOVES] (tekrar basılana dek)
+You are sitting.		Oturuyorsunuz.
+Flying, not moving.		Uçuyor, hareketsiz.
+Standing still.		Duruyorsunuz.
+HOLD		TUT
+MOMENTARY		BASILIYKEN
+CAM		KAM
+CAMERA CONTROLS		KAMERA DENETİMLERİ
+CAMERA		KAMERA
+SIZE [SIZE]		BOYUT [SIZE]
+Momentary: moves only while held		Anlık: yalnızca basılı tutarken hareket eder
+TOG		A/K
+TOGGLE		AÇ/KAPAT
+Toggle: press to start, press again to stop		Aç/kapat: başlatmak için bas, durdurmak için tekrar bas
+Camera controls		Kamera denetimleri
+SIZE		BOYUT
+Next window size		Sonraki pencere boyutu
+STAND UP		AYAĞA KALK
+STOP FLYING		UÇMAYI BIRAK
+STOP	movement	DUR
+WALK	movement	YÜRÜ
+RUN	movement	KOŞ
+FLY	movement	UÇ
+Walking mode		Yürüme modu
+Running mode		Koşma modu
+Flying mode		Uçma modu
+Fly forward		İleri uç
+Run forward		İleri koş
+Walk forward		İleri yürü
+Step left		Sola adım
+Fly back		Geri uç
+Run back		Geri koş
+Walk back		Geri yürü
+Step right		Sağa adım
+TEXT		METİN
+WRAP		SAR
+STYLE: [NAME]		STİL: [NAME]
+LOADING NOTECARD...		NOT KARTI YÜKLENİYOR...
+THIS NOTECARD COULD NOT BE LOADED		BU NOT KARTI YÜKLENEMEDİ
+[COUNT] / [MAX] characters		[COUNT] / [MAX] karakter
+[COUNT] line		[COUNT] satır
+[COUNT] lines		[COUNT] satır
+[COUNT] embedded item		[COUNT] gömülü öğe
+[COUNT] embedded items		[COUNT] gömülü öğe
+unsaved changes		kaydedilmemiş değişiklikler
+saved		kaydedildi
+Nothing to save		Kaydedilecek bir şey yok
+EDIT OUTSIDE		DIŞARIDA AÇ
+In your text editor		Metin düzenleyicinizde
+Move it to the trash		Çöp kutusuna taşı
+Not for this notecard		Bu not kartı için olmaz
+The notecard could not be loaded		Not kartı yüklenemedi
+Fetching the notecard		Not kartı alınıyor
+You do not have permission to edit this notecard		Bu not kartını düzenleme izniniz yok
+You have unsaved changes		Kaydedilmemiş değişiklikleriniz var
+Notecard loaded		Not kartı yüklendi
+Nearby		Yakındakiler
+Friends		Arkadaşlar
+Groups		Gruplar
+Blocked		Engellenen
+Recent speakers		Son konuşanlar
+Recent arrival		Yeni gelen
+Age		Yaş
+Most recent		En son
+Type		Tür
+SORT BY		SIRALAMA
+RANGE		MESAFE
+People icons		Kişi simgeleri
+Group icons		Grup simgeleri
+Permissions you have granted		Verdiğiniz izinler
+Radar		Radar
+Conversation log		Sohbet günlüğü
+[COUNT] within [RANGE] m		[RANGE] m içinde [COUNT]
+Add friend		Arkadaş ekle
+[COUNT] of [TOTAL] online		[COUNT] / [TOTAL] çevrimiçi
+Create		Oluştur
+[COUNT] of [LIMIT] groups		[COUNT] / [LIMIT] grup
+People you talked to or stood near lately		Son zamanlarda konuştuğunuz veya yakınında durduğunuz kişiler
+Block resident		Sakini engelle
+Block object		Nesneyi engelle
+[COUNT] of [LIMIT]		[COUNT] / [LIMIT]
+Filter groups		Grupları süz
+Filter blocked		Engellenenleri süz
+Filter people		Kişileri süz
+Rotate		Döndür
+Rings		Halkalar
+Parcel lines		Parsel çizgileri
+rings every [RANGE] m		her [RANGE] m'de halka
+Pay		Öde
+Offer TP		TP öner
+Request TP		TP iste
+Share		Paylaş
+[RANGE] m away		[RANGE] m uzakta
+account [AGE] old		hesap yaşı [AGE]
+here [TIME]		[TIME] süredir burada
+last seen [TIME] ago		son görülme [TIME] önce
+WHAT YOU SHARE WITH THEM		ONUNLA PAYLAŞTIKLARINIZ
+See when I am online		Çevrimiçi olduğumu görsün
+See me on the map		Beni haritada görsün
+Edit my objects		Nesnelerimi düzenlesin
+Remove friend		Arkadaşı sil
+Invite to group		Gruba davet et
+Unblock		Engeli kaldır
+Block		Engelle
+copy key		anahtarı kopyala
+No group is active, so no group tag shows beside your name.		Etkin grup yok, adınızın yanında grup etiketi görünmez.
+Activate none		Hiçbiri etkin olmasın
+1 member		1 üye
+Info		Bilgi
+YOUR SETTINGS FOR THIS GROUP		BU GRUP İÇİN AYARLARINIZ
+Leave group		Gruptan ayrıl
+WHAT IS BLOCKED		NELER ENGELLİ
+Text chat		Yazılı sohbet
+Particles		Parçacıklar
+Object sounds		Nesne sesleri
+No one is near you.		Yakınınızda kimse yok.
+You have no friends yet.		Henüz arkadaşınız yok.
+You are not in any groups.		Hiçbir grupta değilsiniz.
+No one yet.		Henüz kimse yok.
+Nobody is blocked.		Kimse engellenmemiş.
+Nothing matches the filter.		Süzgeçle eşleşen yok.
+ONLINE		ÇEVRİMİÇİ
+OFFLINE		ÇEVRİMDIŞI
+Can see when you are online		Çevrimiçi olduğunuzu görebilir
+Can see you on the map		Sizi haritada görebilir
+Can edit your objects		Nesnelerinizi düzenleyebilir
+[PERMISSION]: no		[PERMISSION]: hayır
+active		etkin
+sounds		sesler
+particles		parçacıklar
+text		yazı
+voice		konuşma
+Resident		Sakin
+External		Harici
+Copied avatar key		Avatar anahtarı kopyalandı
+Visited		Ziyaretler
+Here		Burası
+sorted by name		ada göre sıralı
+sorted by distance		mesafeye göre sıralı
+sorted by newest		en yeniye göre sıralı
+Sorted by name		Ada göre sıralı
+Sorted by distance		Mesafeye göre sıralı
+Sorted by newest		En yeniye göre sıralı
+Today		Bugün
+Yesterday		Dün
+Last 7 days		Son 7 gün
+Older		Daha eski
+here		burada
+Favorites		Favoriler
+finding where it is...		yeri bulunuyor...
+New folder		Yeni klasör
+Landmark the place you are in		Bulunduğunuz yeri yer imlerine ekleyin
+Sort		Sırala
+1 landmark		1 yer imi
+[COUNT] landmarks		[COUNT] yer imi
+1 visited		1 ziyaret
+[COUNT] visited		[COUNT] ziyaret
+The place you are in		Bulunduğunuz yer
+Edit		Düzenle
+Landmark this		Yer imi ekle
+Remove		Kaldır
+No landmarks yet. Use + to landmark the place you are in.		Henüz yer imi yok. Bulunduğunuz yeri eklemek için + kullanın.
+No landmarks match.		Eşleşen yer imi yok.
+Nothing visited yet.		Henüz ziyaret yok.
+Nothing visited matches.		Eşleşen ziyaret yok.
+Confirm clear history		Temizlemeyi onayla
+Folder		Klasör
+Position		Konum
+Confirm remove		Kaldırmayı onayla
+A place can be landmarked only where you are standing now		Yalnızca şu an durduğunuz yer yer imlerine eklenebilir
+Waiting for the parcel...		Parsel bekleniyor...
+Group owned		Grubun malı
+Owner		Sahip
+Area		Alan
+Prims		Prim
+[USED] of [MAX]		[USED] / [MAX]
+For sale		Satılık
+No		Hayır
+Fly		Uçuş
+Build		İnşa
+Push		İtme
+Damage		Hasar
+See avatars		Avatar görme
+Safe		Güvenli
+Landmark here		Buraya yer imi
+Parcel info		Parsel bilgisi
+Landmarked		Yer imlerinde
+Search places		Yer ara
+Teleporting to [NAME]		Işınlanılıyor: [NAME]
+Where this landmark is has not loaded yet		Bu yer iminin konumu henüz yüklenmedi
+Link copied		Bağlantı kopyalandı
+Landmark moved to the trash		Yer imi çöp kutusuna taşındı
+Removed from the history		Geçmişten kaldırıldı
+History cleared		Geçmiş temizlendi
+This place is already a landmark		Bu yer zaten yer imlerinde
+Landmark created		Yer imi oluşturuldu
+Removed from the favourites bar		Favoriler çubuğundan kaldırıldı
+Added to the favourites bar		Favoriler çubuğuna eklendi
+Folder created		Klasör oluşturuldu
+(none)		(yok)
+Public		Kamuya açık
+[AVAILABLE] available, [ALLOCATED] allocated		[AVAILABLE] kullanılabilir, [ALLOCATED] ayrılmış
+All residents		Tüm sakinler
+Can be changed		Değiştirilebilir
+Cannot be changed		Değiştirilemez
+Cannot be resold		Yeniden satılamaz
+Can be resold		Yeniden satılabilir
+Not for sale		Satılık değil
+Anyone		Herkes
+(unnamed)		(adsız)
+[BILLABLE] of [ACTUAL] m2		[BILLABLE] / [ACTUAL] m2
+This place's details are not available from the server right now.		Bu yerin ayrıntıları şu anda sunucudan alınamıyor.
+Loading the details...		Ayrıntılar yükleniyor...
+YOU ARE HERE		BURADASINIZ
+Edit landmark		Yer imini düzenle
+Create pick		Seçme oluştur
+My landmark		Yer imim
+Notes		Notlar
+No notes.		Not yok.
+unknown		bilinmiyor
+Made [DATE] by [NAME]		Oluşturma: [DATE], [NAME]
+Revert		Geri çevir
+Parcel		Parsel
+[COUNT] of 8 allowed		İzin verilen 8 üzerinden [COUNT]
+[AREA], traffic [TRAFFIC]		[AREA], trafik [TRAFFIC]
+Traffic		Trafik
+Terraform		Yer şekillendirme
+Subdivide		Böl
+Resale		Yeniden satış
+Sale to		Alıcı
+Region and estate		Bölge ve gayrimenkul
+Region		Bölge
+Rating		Derece
+Estate		Gayrimenkul
+Estate rating		Gayrimenkul derecesi
+Estate owner		Gayrimenkul sahibi
+No covenant for this estate.		Bu gayrimenkul için sözleşme yok.
+Loading the covenant...		Sözleşme yükleniyor...
+Covenant		Sözleşme
+PLACE		YER
+VISITED PLACE		ZİYARET EDİLEN YER
+Landmark saved		Yer imi kaydedildi
+Bio		Biyografi
+Feed		Akış
+Picks		Seçmeler
+Classifieds		İlanlar
+Real Life		Gerçek Hayat
+Data		Veri
+Charter Member		Ayrıcalıklı Üye
+Beta Tester		Beta Test
+Internal		Dahili
+Complimentary		Ücretsiz Üyelik
+Beta Lifetime		Beta Ömür Boyu
+Lifetime		Ömür Boyu
+Beta		Beta
+Trial		Deneme
+Saved your about text		Hakkında metniniz kaydedildi
+Saved your real life text		Gerçek hayat metniniz kaydedildi
+Saved your notes		Notlarınız kaydedildi
+This pick is still loading		Bu seçme hâlâ yükleniyor
+Pick created		Seçme oluşturuldu
+Pick saved		Seçme kaydedildi
+Pick deleted		Seçme silindi
+Cannot save: the profile service is not available yet		Kaydedilemiyor: profil hizmeti henüz kullanılamıyor
+SELECT PHOTO		FOTOĞRAF SEÇ
+SELECT REAL LIFE PHOTO		GERÇEK HAYAT FOTOĞRAFI SEÇ
+SELECT PICK PICTURE		SEÇME RESMİ SEÇ
+Picture changed		Resim değiştirildi
+Change		Değiştir
+Compact size		Küçük boy
+Normal size		Normal boy
+Full size		Tam boy
+Change the colour scheme		Renk düzenini değiştir
+Online now		Şu an çevrimiçi
+Born [DATE]		Doğum: [DATE]
+With [NAME]		Partner: [NAME]
+Edit profile		Profili düzenle
+More		Daha
+Copy		Kopyala
+Copy SLurl		SLurl kopyala
+Copy texture ID		Doku kimliğini kopyala
+Edit pick		Seçmeyi düzenle
+Edit classified		İlanı düzenle
+Close		Kapat
+Loading the profile...		Profil yükleniyor...
+No about text.		Hakkında metni yok.
+About me		Hakkımda
+[COUNT] character		[COUNT] karakter
+[COUNT] characters		[COUNT] karakter
+Account		Hesap
+YEARS		YIL
+Born		Doğum
+SL birthday		SL doğum günü
+Partner		Partner
+Not shown		Gösterilmiyor
+[YEARS] years, [MONTHS] months		[YEARS] yıl, [MONTHS] ay
+today		bugün
+in [COUNT] day		[COUNT] gün sonra
+in [COUNT] days		[COUNT] gün sonra
+Show my profile in search results		Profilimi arama sonuçlarında göster
+Hide my age		Yaşımı gizle
+What you share		Paylaştıklarınız
+friend rights		arkadaş hakları
+They can see when I am online		Çevrimiçi olduğumu görebilir
+They can see me on the map		Beni haritada görebilir
+They can edit my objects		Nesnelerimi düzenleyebilir
+Groups in common		Ortak gruplar
+None.		Yok.
+[COUNT], [HIDDEN] hidden from your profile		[COUNT], [HIDDEN] tanesi profilinizde gizli
+Not in any groups, or they are hidden.		Hiçbir grupta değil veya gruplar gizli.
+Web feed		Web akışı
+Open externally		Dışarıda aç
+New pick		Yeni seçme
+No place		Yer yok
+Delete pick		Seçmeyi sil
+No picks.		Seçme yok.
+No classifieds.		İlan yok.
+No real life text.		Gerçek hayat metni yok.
+Real life		Gerçek hayat
+Edit text		Metni düzenle
+You have not written any notes about this person.		Bu kişi hakkında not yazmadınız.
+My notes		Notlarım
+only you can see these		bunları yalnızca siz görürsünüz
+Allow Publish		Yayıma İzin Ver
+Mature Publish		Orta Dereceli Yayım
+Payment Identified		Ödeme Bilgisi Var
+Payment Transacted		Ödeme Yapmış
+Age Verified		Yaşı Doğrulanmış
+Basic information		Temel bilgiler
+Avatar ID		Avatar kimliği
+Display name		Görünen ad
+User name		Kullanıcı adı
+Legacy name		Eski tip ad
+Born on		Doğum tarihi
+Account age		Hesap yaşı
+Age hidden		Yaş gizli
+Yes		Evet
+Account type		Hesap türü
+Caption		Resim yazısı
+Flags		Bayraklar
+Raw flags		Ham bayraklar
+Decoded		Çözümlenmiş
+Profile content		Profil içeriği
+Second Life image		Second Life görseli
+About text		Hakkında metni
+(empty)		(boş)
+Real life image		Gerçek hayat görseli
+Real life text		Gerçek hayat metni
+Partner ID		Partner kimliği
+Partner name		Partner adı
+Web and notes		Web ve notlar
+Profile URL		Profil URL'si
+Your notes		Notlarınız
+Groups ([COUNT])		Gruplar ([COUNT])
+[NAME] (hidden)		[NAME] (gizli)
+Powers		Yetkiler
+Picks ([COUNT])		Seçmeler ([COUNT])
+Pick		Seçme
+Snapshot ID		Anlık görüntü kimliği
+Classifieds ([COUNT])		İlanlar ([COUNT])
+Classified		İlan
+Price		Fiyat
+Everything the server sends		Sunucunun gönderdiği her şey
+Copy all as text		Tümünü metin olarak kopyala
+Copy as JSON		JSON olarak kopyala
+Copy as Markdown		Markdown olarak kopyala
+Click any row to copy its value.		Değerini kopyalamak için bir satıra tıklayın.
+Copy section		Bölümü kopyala
+less		daha az
+more		daha fazla
+[NAME] - profile picture		[NAME] - profil resmi
+[NAME] - real life picture		[NAME] - gerçek hayat resmi
+Copied display name		Görünen ad kopyalandı
+Copied user name		Kullanıcı adı kopyalandı
+Copied about text		Hakkında metni kopyalandı
+Open in the classic profile		Klasik profilde aç
+Offer teleport		Işınlanma teklif et
+Request teleport		Işınlanma iste
+Invite to a group		Bir gruba davet et
+Show on the map		Haritada göster
+Report		Raporla
+Avatar key		Avatar anahtarı
+Profile link		Profil bağlantısı
+Name and key		Ad ve anahtar
+Real life picture removed		Gerçek hayat resmi kaldırıldı
+Copied [WHAT]		Kopyalandı: [WHAT]
+Copied all fields as text		Tüm alanlar metin olarak kopyalandı
+Copied all fields as JSON		Tüm alanlar JSON olarak kopyalandı
+Copied all fields as Markdown		Tüm alanlar Markdown olarak kopyalandı
+Copied SLurl		SLurl kopyalandı
+Copied texture ID		Doku kimliği kopyalandı
+Copied profile link		Profil bağlantısı kopyalandı
+Copied name and key		Ad ve anahtar kopyalandı
+GO TO		GİT
+INSERT		EKLE
+HELP		YARDIM
+LOAD FILE		DOSYA YÜKLE
+SAVE FILE		DOSYA KAYDET
+REVERT		GERİ ÇEVİR
+SMALL		KÜÇÜK
+DEFAULT		VARSAYILAN
+MEDIUM		ORTA
+LARGE		BÜYÜK
+HUGE		DEV
+LSL · LEGACY		LSL · ESKİ
+IN USE		KULLANIMDA
+RUNNING		ÇALIŞIYOR
+STOPPED		DURDU
+inside the object: [NAME]		nesnenin içinde: [NAME]
+in your inventory: [PATH]		envanterinizde: [PATH]
+CODE		KOD
+LINES		SATIR
+THEME: [NAME]		TEMA: [NAME]
+Ln [LINE], Col [COLUMN]		Sat [LINE], Süt [COLUMN]
+read only		salt okunur
+COMPILER		DERLEYİCİ
+Compile and save		Derle ve kaydet
+VS Code or your editor		VS Code veya düzenleyiciniz
+Not for this script		Bu komut dosyası için olmaz
+Restart the script		Komut dosyasını yeniden başlat
+choose an experience		bir deneyim seçin
+Compile failed: [COUNT] error		Derleme başarısız: [COUNT] hata
+Compile failed: [COUNT] errors		Derleme başarısız: [COUNT] hata
+You do not have permission to edit this script		Bu komut dosyasını düzenleme izniniz yok
+CAPTURE		ÇEKİM
+LOOK		STİL
+OUTPUT		ÇIKTI
+SEQUENCE		DİZİ
+THIRDS		ÜÇTE BİR
+GOLDEN		ALTIN
+DIAGONALS		KÖŞEGEN
+CENTRE		MERKEZ
+SAFE 16:9		GÜVENLİ 16:9
+9:16 REEL		9:16 REEL
+1:1 SQUARE		1:1 KARE
+2.39:1 CINE		2.39:1 SİNE
+WINDOW		PENCERE
+as it is now		şu anki haliyle
+HUDs		BÜG'ler
+L$ balance		L$ bakiyesi
+No post-processing		Son işleme yok
+Freeze frame		Kareyi dondur
+Auto-refresh		Otomatik yenile
+DISK		DİSK
+INVENTORY		ENVANTER
+E-MAIL		E-POSTA
+SNAPSHOT STUDIO		ANLIK GÖRÜNTÜ STÜDYOSU
+UPSCALED		BÜYÜTÜLMÜŞ
+TRUE DETAIL		GERÇEK AYRINTI
+WORKING...		ÇALIŞIYOR...
+save to disk		diske kaydet
+save to inventory		envantere kaydet
+post to your profile feed		profil akışınıza gönderin
+send as e-mail		e-posta ile gönderin
+Refresh the picture first		Önce resmi yenileyin
+SAVE AS		FARKLI KAYDET
+choose a file		dosya seçin
+Ready  -  [WIDTH] x [HEIGHT]		Hazır  -  [WIDTH] x [HEIGHT]
+Rendering the picture...		Resim işleniyor...
+Take the picture again		Resmi yeniden çek
+Red marks show where the picture is blown out to pure white		Kırmızı işaretler resmin saf beyaza patladığı yerleri gösterir
+Hold the mouse over the picture to see its real pixels six times larger		Gerçek pikselleri altı kat büyük görmek için fareyi resmin üzerinde tutun
+Show the [GUIDE] guide over the picture		[GUIDE] kılavuzunu resmin üzerinde göster
+Take a 360 degree snapshot		360 derece anlık görüntü al
+Set the picture to the window as it is now		Resmi pencerenin şu anki boyutuna ayarla
+Set the picture to [SIZE]		Resmi [SIZE] olarak ayarla
+GUIDES		KILAVUZ
+LOUPE		BÜYÜTEÇ
+CLIP	clipping marks	KIRPMA
+HISTOGRAM		HİSTOGRAM
+clipped [PERCENT]		kırpılan [PERCENT]
+Aspect		En boy
+Megapixels		Megapiksel
+File	snapshot size	Dosya
+DETAIL		AYRINTI
+Window		Pencere
+Rendered		İşlenen
+window size, scaled		pencere boyutu, ölçekli
+real pixels		gerçek piksel
+Look		Stil
+raw (no post)		ham (son işlemsiz)
+with post		son işlemli
+Limit		Sınır
+window size (UI/HUD)		pencere boyutu (Arayüz/BÜG)
+none	limit	yok
+Width		Genişlik
+Height		Yükseklik
+Keep proportions		Oranları koru
+Layer		Katman
+COLOUR		RENK
+DEPTH		DERİNLİK
+FILTER		FİLTRE
+No Filter		Filtre yok
+EXPOSURE		POZLAMA
+Exposure		Pozlama
+FORMAT		BİÇİM
+Format is fixed for this destination.		Bu hedefte biçim sabittir.
+Quality applies to JPEG.		Kalite JPEG için geçerlidir.
+BURST		SERİ ÇEKİM
+Shots		Çekim sayısı
+Every (s)		Aralık (sn)
+Exposure bracket		Pozlama basamaklama
+EV step		EV adımı
+START BURST		SERİYİ BAŞLAT
+CAMERA SWEEP		KAMERA TARAMASI
+SET A		A'YI AYARLA
+SET B		B'Yİ AYARLA
+Frames		Kare
+LINEAR	easing	DOĞRUSAL
+IN	easing	GİRİŞ
+OUT	easing	ÇIKIŞ
+IN/OUT	easing	GİR/ÇIK
+RENDER SWEEP		TARAMAYI İŞLE
+DESTINATION		HEDEF
+Saves to		Kayıt yeri
+your Pictures folder, you choose with Save As		Resimler klasörünüz, Farklı Kaydet ile siz seçersiniz
+Include location		Konumu ekle
+To	e-mail	Kime
+Your name		Adınız
+Subject	e-mail	Konu
+New deal. Click a card to select it, or click Stock to draw.		Yeni dağıtım. Seçmek için karta, çekmek için Desteye tıklayın.
+You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)		Kazandınız! 52 kartın hepsi yerinde. Skor: [SCORE]  (Tekrar için Yeni oyun.)
+No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)		Hamle kalmadı. [COUNT]/52 kart yerinde ([PERCENT]). Skor: [SCORE]  (Tekrar için Yeni oyun.)
+Card selected - click a column or foundation to move it (or click it again to deselect).		Kart seçildi - taşımak için bir sütuna veya temele tıklayın (bırakmak için karta tekrar tıklayın).
+Click a card to select it, or Stock to draw 3 (recycles when empty).		Seçmek için karta, 3 kart çekmek için Desteye tıklayın (boşalınca baştan döner).
+SCORE		SKOR
+MOVES		HAMLE
+PLAYED		OYNANAN
+WON		KAZANILAN
+CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3		KARTA, SONRA SÜTUNA TIKLA  |  ÇİFT TIK YUKARI GÖNDERİR  |  DESTE 3 ÇEKER
+UNAVAILABLE		KULLANILAMIYOR
+AUDIO ENGINE OFF		SES MOTORU KAPALI
+Only you hear it		Yalnızca siz duyarsınız
+Everyone nearby hears it		Yakındaki herkes duyar
+known after the first play		ilk oynatmadan sonra belli olur
+LENGTH		UZUNLUK
+ASSET		VARLIK
+COPIED		KOPYALANDI
+RIGHTS		HAKLAR
+COPY	permission	KOPYA
+MOD	permission	DEĞ.
+TRANS	permission	AKTAR
+Audio engine is off. Turn sound on in Preferences.		Ses motoru kapalı. Tercihler'den sesi açın.
+Triggered for everyone nearby		Yakındaki herkes için tetiklendi
+Playing on your machine only		Yalnızca sizin bilgisayarınızda oynuyor
+Audio engine ready, sound cached		Ses motoru hazır, ses önbellekte
+Audio engine ready, loads on first play		Ses motoru hazır, ilk oynatmada yüklenir
+FPS		FPS
+Frame time		Kare süresi
+Worst frame		En kötü kare
+CPU time		CPU süresi
+GPU time		GPU süresi
+UDP data in		Gelen UDP verisi
+Packet loss		Paket kaybı
+Ping (sim)		Ping (sim)
+Triangles		Üçgenler
+Cached objects		Önbellekteki nesne
+New objects		Yeni nesneler
+Object cache hits		Nesne önbelleği isabeti
+Occlusion queries		Örtme sorguları
+Occluded objects		Örtülen nesneler
+Cache hits		Önbellek isabeti
+Cache read latency		Önbellek okuma gecikmesi
+Bound memory		Bağlı bellek
+Decode backlog		Kod çözme kuyruğu
+Fetch requests		Getirme istekleri
+Packets in		Gelen paketler
+Packets out		Giden paketler
+Asset		Varlık
+Layers		Katmanlar
+Actual in		Gerçek gelen
+Actual out		Gerçek giden
+Time dilation		Zaman genişlemesi
+Sim FPS		Sim FPS
+Physics FPS		Fizik FPS
+Main agents		Ana aracılar
+Active objects		Etkin nesneler
+Active scripts		Etkin komut dosyaları
+Scripts run		Çalışan komut dosyası
+Script events		Komut dosyası olayları
+Sim frame time		Sim kare süresi
+Physics time		Fizik süresi
+Script time		Komut dosyası süresi
+Pending downloads		Bekleyen indirmeler
+Process memory		İşlem belleği
+VRAM		VRAM
+KVRAM cache		KVRAM önbelleği
+VRAM headroom		VRAM boş payı
+FREE		SERBEST
+RECEIVING THE FULL IMAGE		TAM GÖRSEL ALINIYOR
+RECEIVING		ALINIYOR
+ASSET MISSING		VARLIK EKSİK
+ALPHA GRID		ALFA IZGARASI
+FIT		SIĞDIR
+GRAY		GRİ
+GRAY + ALPHA		GRİ + ALFA
+full detail		tam ayrıntı
+detail [LEVEL] of [COUNT]		ayrıntı [LEVEL] / [COUNT]
+VIEW AS		GÖRÜNÜM
+Write the full image to a file		Tam görseli dosyaya yaz
+Saving, receiving the image		Kaydediliyor, görsel alınıyor
+Asset not available		Varlık kullanılamıyor
+Available when loaded		Yüklenince kullanılabilir
+Needs full permissions		Tam izin gerektirir
+COPY TO INVENTORY		ENVANTERE KOPYALA
+Take a copy of this texture		Bu dokunun bir kopyasını alın
+Keep it and close		Sakla ve kapat
+DISCARD		AT
+The asset is missing or has not arrived		Varlık eksik veya henüz gelmedi
+Receiving the full image to save it		Kaydetmek için tam görsel alınıyor
+Receiving the image		Görsel alınıyor
+File saved		Dosya kaydedildi
+From an object, take a copy to keep it		Bir nesnedekini saklamak için kopyasını alın
+Save is locked: you do not have full permissions		Kaydetme kilitli: tam izniniz yok
+Showing a reduced detail level, the rest is still arriving		Düşük ayrıntı gösteriliyor, kalanı hâlâ geliyor
+Full image loaded		Tam görsel yüklendi
+Shadows: sun and moon only		Gölgeler: yalnızca güneş ve ay
+Lamps stop casting shadows.		Lambalar artık gölge düşürmez.
+Shadows off		Gölgeler kapalı
+Nothing casts a shadow.		Hiçbir şey gölge düşürmez.
+Draw distance [FROM] m to [TO] m		Çizim mesafesi [FROM] m yerine [TO] m
+Far scenery disappears sooner.		Uzak manzara daha erken kaybolur.
+Screen-space reflections off		Ekran uzayı yansımaları kapalı
+Water and shiny floors reflect less.		Su ve parlak zeminler daha az yansıtır.
+Depth of field off		Alan derinliği kapalı
+The background is no longer blurred.		Arka plan artık bulanıklaştırılmaz.
+Ambient occlusion off		Ortam kapatma kapalı
+Corners and creases look flatter.		Köşeler ve kıvrımlar daha düz görünür.
+Fully draw 12 nearest avatars		En yakın 12 avatarı tam çiz
+Others become flat stand-ins.		Diğerleri düz siluet olur.
+Fully draw 6 nearest avatars		En yakın 6 avatarı tam çiz
+Object detail one step down		Nesne ayrıntısını bir kademe düşür
+Distant shapes look rougher.		Uzak şekiller daha kaba görünür.
+A resident		Bir sakin
+TUNE-UP		TUNE-UP
+NEARBY AVATARS		YAKIN AVATARLAR
+MY ATTACHMENTS		AKSESUARLARIM
+MY HUDS		BÜG'LERİM
+Stand where it feels slow, then check.		Yavaş hissettiren yerde durup denetleyin.
+Updates once a second while this tab is open.		Bu sekme açıkken saniyede bir güncellenir.
+Trying a change: keep the view still.		Değişiklik deneniyor: görüntüyü sabit tutun.
+Checking...		Denetleniyor...
+Nothing changes unless you ask.		Siz istemedikçe hiçbir şey değişmez.
+ALL GRAPHICS SETTINGS		TÜM GRAFİK AYARLARI
+Watching your frames		Kareleriniz izleniyor
+Is it running slowly here?		Burada yavaş mı çalışıyor?
+Keep the view still for the best answer.		En iyi sonuç için görüntüyü sabit tutun.
+The check watches for a few seconds. It changes nothing.		Denetim birkaç saniye izler. Hiçbir şeyi değiştirmez.
+CANCEL		İPTAL
+CHECK MY FRAME RATE		KARE HIZIMI DENETLE
+Your graphics card is the limit here		Burada sınır ekran kartınız
+It is busy for nearly all of every frame.		Her karenin neredeyse tamamında meşgul.
+Your processor is the limit here		Burada sınır işlemciniz
+The graphics card waits for it. Usually many avatars or objects are in view.		Ekran kartı onu bekliyor. Genellikle görüşte çok avatar veya nesne vardır.
+You are at your frame rate cap: [FPS] fps		Kare hızı sınırınızdasınız: [FPS] fps
+VSync is holding the rate. Lowering graphics would not make it faster.		VSync hızı sabitliyor. Grafikleri düşürmek hızlandırmaz.
+You are already faster than your screen		Zaten ekranınızdan hızlısınız
+There is nothing to gain by lowering graphics here.		Burada grafikleri düşürmenin kazancı yok.
+The check could not read your frames		Denetim karelerinizi okuyamadı
+Try it again.		Tekrar deneyin.
+Whole frame		Tüm kare
+Graphics card		Ekran kartı
+THINGS YOU COULD TRY		DENEYEBİLECEKLERİNİZ
+KEPT - UNDO		TUTULDU - GERİ AL
+TRY IT		DENE
+Trying...		Deneniyor...
+[BEFORE] to [AFTER] fps measured with this change		Bu değişiklikle ölçülen: [BEFORE] yerine [AFTER] fps
+No clear gain here ([BEFORE] fps before, [AFTER] after).		Belirgin kazanç yok (önce [BEFORE] fps, sonra [AFTER]).
+KEEP ANYWAY		YİNE DE TUT
+KEEP		TUT
+CHECK AGAIN		TEKRAR DENETLE
+Time to draw each person, most expensive first.		Her kişiyi çizme süresi, en pahalıdan başlayarak.
+What each thing you wear costs to draw.		Giydiğiniz her şeyin çizim maliyeti.
+What each HUD costs to draw.		Her BÜG'ün çizim maliyeti.
+EXCEPTIONS		İSTİSNALAR
+TIME LIMIT IS ON: TURN OFF		SÜRE SINIRI AÇIK: KAPAT
+You are wearing no HUDs.		Hiç BÜG takmıyorsunuz.
+Nothing to show yet.		Henüz gösterilecek bir şey yok.
+DON'T DRAW		ÇİZME
+ALWAYS DRAW		HEP ÇİZ
+DETACH		AYIR
+WELCOME PACK		HOŞ GELDİN PAKETİ
+LOADING		YÜKLENİYOR
+Pick a starting avatar		Başlangıç avatarı seçin
+Click one below to wear it. You can change it again at any time.		Giymek için aşağıdan birine tıklayın. İstediğiniz zaman değiştirebilirsiniz.
+The welcome pack did not load		Hoş geldin paketi yüklenemedi
+Check your connection, then reload. Your own outfits are still in Inventory.		Bağlantınızı denetleyip yeniden yükleyin. Kendi dış görünümleriniz hâlâ Envanterde.
+MY OUTFITS		DIŞ GÖRÜNÜMLERİM
+what you already own		zaten sahip olduklarınız
+EDIT APPEARANCE		GÖRÜNÜMÜ DÜZENLE
+shape, skin and clothes		şekil, cilt ve giysiler
+fetch the page again		sayfayı yeniden getir
+Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.		Avatar seçmek üzerinizdekileri değiştirir. Envanterden hiçbir şey silinmez.
+Connecting to the avatar picker...		Avatar seçiciye bağlanılıyor...
+No answer from the avatar picker.		Avatar seçiciden yanıt yok.
+Fetching the avatars		Avatarlar alınıyor
+SL Time		SL Saati
+West Coast		Batı Yakası
+East Coast		Doğu Yakası
+London		Londra
+Paris		Paris
+Amsterdam		Amsterdam
+Moscow		Moskova
+Tokyo		Tokyo
+Beijing		Pekin
+Sydney		Sidney
+Sao Paulo		Sao Paulo
+Sun		Paz
+Mon		Pzt
+Tue		Sal
+Wed		Çar
+Thu		Per
+Fri		Cum
+Sat		Cmt
+Jan		Oca
+Feb		Şub
+Mar		Mar
+Apr		Nis
+May		May
+Jun		Haz
+Jul		Tem
+Aug		Ağu
+Sep		Eyl
+Oct		Eki
+Nov		Kas
+Dec		Ara
+same		aynı
+NOW		ŞİMDİ
+PLAN [OFFSET]		PLAN [OFFSET]
+zone unavailable		saat dilimi yok
+[WEEKDAY] [DAY] [MONTH]		[DAY] [MONTH] [WEEKDAY]
+SL TIME		SL SAATİ
+Your time [TIME]		Sizin saatiniz [TIME]
+same from SL Time		SL Saati ile aynı
+[OFFSET] from SL Time		SL Saatine göre [OFFSET]
+DAY		GÜNDÜZ
+NIGHT		GECE
+Sec		Sn
+Now		Şimdi
+World Clock		Dünya Saati
+INFOHUBS		BİLGİ MRK.
+LAND FOR SALE		SATILIK ARAZİ
+EVENTS		ETKİNLİKLER
+GRID COORDS		AĞ KOORD.
+Shaded relief		Gölgeli kabartma
+Contour lines		Eş yükselti çizgileri
+Water depth		Su derinliği
+Buildings		Binalar
+Sun shadows		Güneş gölgeleri
+Maturity borders		Derece sınırları
+Activity glow		Etkinlik parıltısı
+Compass ring		Pusula halkası
+Scan lines + vignette		Tarama çizgisi + vinyet
+REGIONS		BÖLGELER
+FRIENDS		ARKADAŞLAR
+LANDMARKS		YER İMLERİ
+LIVE DATA NEAR YOU		YAKININIZDA CANLI VERİ
+FLAT TILES: WHOLE GRID		DÜZ KARO: TÜM AĞ
+GO HOME		EVE GİT
+MY LOCATION		KONUMUM
+EFFECTS		EFEKTLER
+Drag to move, wheel to zoom, double-click to teleport		Taşımak için sürükle, yakınlaşmak için tekerlek, ışınlanmak için çift tık
+Type a region name and press Find		Bölge adı yazıp Bul'a basın
+CLEAR TRACKING AND RESET MAP		İZLEMEYİ TEMİZLE VE HARİTAYI SIFIRLA
+Pick an online friend to find them.		Bulmak için çevrimiçi bir arkadaş seçin.
+Pick a landmark to show it.		Göstermek için bir yer imi seçin.
+SELECTION		SEÇİM
+Nothing chosen		Seçim yok
+to [REGION]		[REGION] bölgesine
+choose a place		bir yer seçin
+to the clipboard		panoya
+SHOW SELECTION		SEÇİMİ GÖSTER
+centre the map on it		haritayı ona ortala
+MAP EFFECTS		HARİTA EFEKTLERİ
+REGION		BÖLGE
+RATING		DERECE
+Content Permissions		İçerik İzinleri
+CONTENT PERMISSIONS		İÇERİK İZİNLERİ
+EYEDROPPER		DAMLALIK
+Take any colour seen in the main view		Ana görünümde görülen herhangi bir rengi al
+FACE TINT		YÜZ TONU
+Take the colour tint set on an object's face		Bir nesne yüzüne ayarlı renk tonunu al
+PASTE		YAPIŞTIR
+Read a colour from the clipboard: hex, RGB or an LSL vector		Panodan renk oku: hex, RGB veya LSL vektörü
+HOVER HEIGHT		KONUM YÜKSEKLİĞİ
+Hits		İsabet
+Inflow		Giriş
+controller		denetleyici
+count slices		sayım dilimleri
+deck [COUNT]		deste [COUNT]
+rejected [COUNT] (incomplete / corrupt)		reddedilen [COUNT] (eksik / bozuk)
+disk writes pending [COUNT]		bekleyen disk yazması [COUNT]
+EVICTION PRESSURE		BOŞALTMA BASKISI
+Hit rate		İsabet oranı
+PRESSURE		BASKI
+TEXTURES		DOKULAR
+INFLOW		GİRİŞ
+EVICTED		ÇIKARILAN
+DROPPED		DÜŞEN
+LAST 2 MINUTES		SON 2 DAKİKA
+[SECONDS]s ago		[SECONDS] sn önce
+collecting		toplanıyor
+The RAM cache is switched off		RAM önbelleği kapalı
+Turn it on with the [SETTING] setting		[SETTING] ayarıyla açın
+RAM Cache Statistics		RAM Önbelleği İstatistikleri
+BASIC		TEMEL
+RENDER		İŞLEME
+NETWORK		AĞ
+SIMULATOR		SİMÜLATÖR
+MEMORY		BELLEK
+frame and link		kare ve bağlantı
+scene load		sahne yükü
+cache and queues		önbellek ve kuyruklar
+traffic		trafik
+region health		bölge sağlığı
+process and video		işlem ve görüntü
+Statistics		İstatistikler
+Full		Tam
+Resume		Sürdür
+Pause		Duraklat
+HITCHING		TAKILIYOR
+ROUGH		PÜRÜZLÜ
+SMOOTH		AKICI
+[TIME] ms of a 16.7 ms frame		16.7 ms'lik karenin [TIME] ms'si
+no frame data		kare verisi yok
+typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]		tipik [TYPICAL] ms    en kötü p95 [HIGH]    en kötü p99 [TOP]
+typ [TYPICAL]  p95 [HIGH]  p99 [TOP]		tip [TYPICAL]  p95 [HIGH]  p99 [TOP]
+worst frame per sample, last [SECONDS] s		örnek başına en kötü kare, son [SECONDS] sn
+[PERCENT] vs avg		Ort. göre [PERCENT]
+min [VALUE]		en az [VALUE]
+avg [VALUE]		ort [VALUE]
+peak [VALUE]		tepe [VALUE]
+now		şimdi
+[SECONDS] s ago		[SECONDS] sn önce
+Media Settings		Ortam Ayarları
+MEDIA SETTINGS		ORTAM AYARLARI
+Object Contents		Nesne İçerikleri
+OBJECT CONTENTS		NESNE İÇERİKLERİ
+Default Permissions		Varsayılan İzinler
+DEFAULT CREATION PERMISSIONS		VARSAYILAN OLUŞTURMA İZİNLERİ
+A: [FIRST]    B: [SECOND]		A: [FIRST]    B: [SECOND]
+set	camera point	ayarlı
+not set		ayarlanmadı
+Allowed Address		İzin Verilen Adres
+ALLOWED ADDRESS		İZİN VERİLEN ADRES
+Title	member title	Unvan
+Visited	date line	Ziyaret
+ACTIVE	gestures	ETKİN
+Texture memory		Doku belleği
+PLACES		YERLER
+MY AVATAR		AVATARIM
+VIEW AND BUILD		GÖRÜNÜM VE İNŞA
+HELP AND SETTINGS		YARDIM VE AYARLAR
+Toolbar Buttons		Araç Çubuğu Düğmeleri
+BAR STYLE		ÇUBUK STİLİ
+BOTTOM BAR		ALT ÇUBUK
+LEFT BAR		SOL ÇUBUK
+RIGHT BAR		SAĞ ÇUBUK
+Glow on hover		Üzerine gelince parla
+Sleep and rise		Gizlen ve yüksel
+Icons, floating names		Simgeler, yüzen adlar
+The standard look. Always on screen.		Standart görünüm. Her zaman ekranda.
+Shrinks to a thin rail until you approach.		Siz yaklaşana kadar ince bir çizgiye küçülür.
+Icons only. Names appear on hover.		Yalnızca simgeler. Ad üzerine gelince görünür.
+ANIMATION: ON		ANİMASYON: AÇIK
+ANIMATION: OFF		ANİMASYON: KAPALI
+Drag a button to a bar, or off a bar to remove it.		Bir düğmeyi çubuğa sürükleyin, kaldırmak için dışarı sürükleyin.
+Find a button		Düğme bul
+BOTTOM	toolbar tag	ALT
+LEFT	toolbar tag	SOL
+RIGHT	toolbar tag	SAĞ
+Nearby Cube Ambient		Yakın küpün ortam ışığı
+How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country.		Gölgelerdeki yumuşak ışığın ne kadarının çevrenizdeki küpten geldiği: 0=tamamı gökyüzünden, 1=tamamı küpten. Yüksek değerler açık arazide çevrenizde koyu bir daire gösterebilir.
+Places		Yerler
+Destinations		Hedefler
+Marketplace		Pazaryeri
+Search		Ara
+Buy L$		L$ Satın Al
+My listings		Listelemelerim
+Received items		Alınan öğeler
+Change ratings		Derecelendirmeleri değiştir
+No answer from the page.		Sayfadan yanıt yok.
+Adult		Yetişkin
+Content ratings shown: [LIST]		Gösterilen derecelendirmeler: [LIST]
+Open Engine network settings		Engine ağ ayarlarını aç
+Network tuning		Ağ ince ayarı
+Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network.		Onay zamanlaması, eklentiler ve web motoru S24 Engine içinde Performans, Ağ altında ayarlanır.
+Sound theme		Ses teması
+The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets.		Arayüzün çıkardığı sesler: Second Life’ın standart sesleri veya iki S24 setinden biri.
+Interface sounds		Arayüz sesleri
+not started (waiting for login)		başlatılmadı (oturum açılması bekleniyor)
+HMAC-SHA256, per-install key		HMAC-SHA256, kuruluma özel anahtar
+legacy (HMAC not available)		eski yöntem (HMAC kullanılamıyor)
+KRLV version		KRLV sürümü
+RLV API version		RLV API sürümü
+Specification		Şartname
+Tamper protection		Kurcalama koruması
+Last state check		Son durum denetimi
+Timestamp checks		Zaman damgası denetimi
+tolerance 5 minutes, must persist 60 seconds		5 dakika tolerans, 60 saniye sürmeli
+Owners notified by IM		Aİ ile bildirilen sahipler
+Safeword		Güvenlik sözcüğü
+set	safeword	ayarlı
+not set	safeword	ayarlanmadı
+State file signing		Durum dosyası imzası
+KRLV Control		KRLV Denetimi
+KRLV ON		KRLV AÇIK
+KRLV OFF		KRLV KAPALI
+All categories		Tüm kategoriler
+Safeword: set. Change it below if needed.		Güvenlik sözcüğü: ayarlı. Gerekirse aşağıdan değiştirin.
+Safeword: not set. Set one now.		Güvenlik sözcüğü: ayarlanmadı. Şimdi bir tane ayarlayın.
+DISABLED	command state	DEVRE DIŞI
+SCRIPT	command state	BETİK
+ACTIVE	command state	ETKİN
+LOCKED	command state	KİLİTLİ
+No changes to apply.		Uygulanacak değişiklik yok.
+Applied [COUNT] change(s).		[COUNT] değişiklik uygulandı.
+Upload Model		Model yükle
+Match Skin		Görünüme uy
+Aero Navy		Aero Navy
+Graphite		Grafit
+Amber		Kehribar
+Malachite		Malakit
+Royale		Royale
+CyberDeck		CyberDeck
+Custom		Özel
+Accent		Vurgu
+Second accent		İkinci vurgu
+Window ground		Pencere zemini
+Glass		Cam
+Paste		Yapıştır
+No effect		Efekt yok
+Colour cycle		Renk döngüsü
+Breathe		Nefes
+Tint window grounds too		Pencere zeminlerini de renklendir
+Follow the Windows accent colour		Windows vurgu rengini izle
+Tint older windows to match		Eski pencereleri uydur
+The ground is darkened so that text stays readable.		Metin okunabilir kalsın diye zemin koyulaştırıldı.
+Windows set to DISP: Auto follow this theme. Warning colours never change.		DISP: Auto olan pencereler bu temayı izler. Uyarı renkleri hiç değişmez.
+Drift		Süzülme
+No reply from the server. Check your groups first.		Sunucudan yanıt yok. Önce gruplarınızı kontrol edin.
+RESIDENTS IN WORLD		DÜNYADAKİ SAKİNLER
+L$ PER US$		US$ BAŞINA L$
+SIGN-UPS		KAYITLAR

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="Animation Overrider"><floater.string name="ao_no_sets_loaded">No hay conjuntos cargados</floater.string><floater.string name="ao_no_animations_loaded">No hay animaciones cargadas</floater.string><floater.string name="ao_dnd_only_on_full_interface">Solo puedes arrastrar y soltar una nota de animaciones en la ventana de interfaz completa. Pulsa el botón Editor para abrirla.</floater.string></floater>

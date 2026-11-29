@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_local"><panel name="state_holder"><button name="cancel_btn" label="Annullér" /><flyout_button name="save_btn" label="Gem"><flyout_button.item name="save_item" label="Gem" /></flyout_button></panel></panel>

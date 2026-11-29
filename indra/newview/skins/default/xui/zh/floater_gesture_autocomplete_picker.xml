@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gesture_autocomplete_picker" title="姿勢"><scroll_list name="gesture_list"><scroll_list.columns name="name" label="名稱" /><scroll_list.columns name="trigger" label="觸發詞" /></scroll_list><floater.string name="showing_count">顯示 [COUNT] / [TOTAL]</floater.string></floater>

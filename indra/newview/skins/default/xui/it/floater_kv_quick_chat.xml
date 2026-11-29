@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat"><line_editor name="chat_box" label="Scrivi in chat..." tool_tip="Premi Invio per parlare, Ctrl+Invio per gridare, ESC per chiudere" /><button name="emoji_picker_btn" tool_tip="Inserisci emoji" /></floater>

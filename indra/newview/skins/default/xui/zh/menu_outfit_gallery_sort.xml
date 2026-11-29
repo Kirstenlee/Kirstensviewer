@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Sort Outfit"><menu_item_check name="sort_by_name" label="依名稱排序" /><menu_item_check name="sort_favorites_to_top" label="最愛項目排在最上方" /><menu_item_check name="sort_images_to_top" label="有圖像的項目排在最上方" /></toggleable_menu>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="profile_permissions"><button name="perms_btn_ok" label="Tamam" /><button name="perms_btn_cancel" label="İptal" /><text name="perm_description" value="Şu kişiye izin ver:" /><check_box name="online_check" label="Çevrimiçi olduğumu görsün" /><check_box name="map_check" label="Beni dünya haritasında bulsun" /><check_box name="objects_check" label="Arazimdeki nesnemi düzenlesin/silsin/alsın" /></floater>

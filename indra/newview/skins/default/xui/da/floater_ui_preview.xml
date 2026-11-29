@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gui_preview_tool"><panel name="main_panel"><button name="display_floater" label="Vis" label_selected="Vis" /><button name="edit_floater" label="Redigér..." label_selected="Redigér..." /><button name="save_floater" label="Gem" label_selected="Gem" /><button name="save_all_floaters" label="Gem alt" label_selected="Gem alt" /><button name="display_floater_2" label="Vis" /><scroll_list name="name_list" label="Navn"><scroll_list.columns name="file_column" label="Fil" /></scroll_list></panel></floater>

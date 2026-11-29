@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="spellcheck_import" title="Importér ordbog"><text name="import_name">Navn:</text><button name="cancel_btn" label="Annullér" /><text name="import_dict">Ordbog:</text><button name="dictionary_path_browse" label="Gennemse" label_selected="Gennemse" /><text name="import_lang">Sprog:</text><button name="ok_btn" label="Importér" /></floater>

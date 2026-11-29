@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_groups" label="Grupper"><button name="Search" label="Søg" /><scroll_list name="results"><column name="name" label="Navn" /><column name="members" label="Medlemmer" /></scroll_list><button name="prev_btn" tool_tip="Forrige side" /><button name="next_btn" tool_tip="Næste side" /><text name="find">Skriv søgeord:</text><check_box name="incmature" label="Medtag Mature-grupper" /></panel>

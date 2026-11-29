@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_search_visibility"><menu_item_check name="search_outfits" label="Outfit-Ordner durchsuchen" /><menu_item_check name="search_trash" label="Papierkorb durchsuchen" /><menu_item_check name="search_library" label="Bibliothek durchsuchen" /><menu_item_check name="include_links" label="Links einbeziehen" /></toggleable_menu>

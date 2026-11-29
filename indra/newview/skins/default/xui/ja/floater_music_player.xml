@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="メディアプレーヤー"><line_editor name="filter_entry" label="曲名・アーティスト・フォルダで絞り込み" /><line_editor name="url_entry" label="ネットラジオ／ストリームのURLを貼り付け" tool_tip="インターネットラジオ／ストリームのURLを貼り付けて、Enterキーを押してください" /></floater>

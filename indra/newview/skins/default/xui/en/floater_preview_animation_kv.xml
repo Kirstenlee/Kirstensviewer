@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_resize="false"
+ height="470"
+ layout="topleft"
+ name="preview_anim"
+ help_topic="preview_anim"
+ width="372">
+    <floater.string
+     name="Title">
+        Animation Preview: [NAME]
+    </floater.string>
+
+    <!-- One custom-drawn view (kvanimpreview.cpp, KVAnimView) holds the name, the timeline, the play buttons and the numbers.
+         The floater is sized by LLPreviewAnim::draw() from what the view wants; the pop-out button is added by
+         LLFloaterPopoutManager. -->
+    <kv_anim_view
+     follows="all"
+     height="448"
+     layout="topleft"
+     left="0"
+     name="anim_view"
+     top="22"
+     width="372" />
+
+    <!-- the two hidden buttons keep the play state, as in the classic window; the view presses them through the floater -->
+    <button
+     height="20"
+     follows="left|top"
+     layout="topleft"
+     left="0"
+     name="Inworld"
+     top="0"
+     visible="false"
+     width="20" />
+    <button
+     height="20"
+     follows="left|top"
+     layout="topleft"
+     left="0"
+     name="Locally"
+     top="0"
+     visible="false"
+     width="20" />
+
+    <!-- the description: the view puts this text box in its place -->
+    <line_editor
+     border_style="line"
+     border_thickness="1"
+     follows="left|top"
+     font="SansSerif"
+     height="22"
+     layout="topleft"
+     left="0"
+     max_length_bytes="127"
+     bg_color="0.02 0.04 0.07 1"
+     cursor_color="0.35 0.95 0.80 1"
+     text_color="0.91 0.93 0.97 1"
+     use_bg_color="true"
+     name="desc"
+     tab_stop="false"
+     top="0"
+     width="100" />
+</floater>

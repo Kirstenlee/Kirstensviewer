@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview notecard" title="NOTA:"><floater.string name="no_object">No se ha podido encontrar el objeto que contiene esta nota.</floater.string><floater.string name="not_allowed">No tienes permiso para ver esta nota.</floater.string><button name="Edit" label="Editar..." /><button name="Save" label="Guardar" /><button name="Delete" label="Borrar" /><text_editor name="Notecard Editor">Cargando...</text_editor><floater.string name="Title">Vista previa de nota: [NAME]</floater.string></floater>

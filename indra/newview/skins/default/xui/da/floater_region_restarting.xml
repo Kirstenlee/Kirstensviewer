@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="region_restarting" title="REGIONEN GENSTARTER"><string name="RegionName">
+Den region, du er i nu ([NAME]), genstarter om lidt.
+
+Hvis du bliver i regionen, bliver du logget af.
+</string><string name="RestartSeconds">
+Sekunder til genstart
+[SECONDS]
+</string><panel name="layout_panel_1"><text name="region_name">
+Den region, du er i nu (-The longest region name-), genstarter om lidt.
+
+Hvis du bliver i regionen, bliver du logget af.
+</text><text name="restart_seconds">
+Sekunder til genstart
+32767
+</text></panel></floater>

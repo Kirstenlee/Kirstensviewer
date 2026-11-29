@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_font_size"><menu_item_check name="font_small" label="Małe" /><menu_item_check name="font_medium" label="Średni" /><menu_item_check name="font_large" label="Duże" /><menu_item_check name="font_monospace" label="Domyślny" /><menu_item_check name="font_huge" label="Ogromny" /></toggleable_menu>

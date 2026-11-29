@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<contents><rows name="editing_actions"><columns name="lst_action" label="編輯" /></rows><rows name="edit_avatar_spin_ccw"><columns name="lst_action" tool_tip="攝影機繞化身逆時針旋轉" /></rows><rows name="edit_avatar_spin_cw"><columns name="lst_action" tool_tip="攝影機繞化身順時針旋轉" /></rows><rows name="edit_avatar_spin_over"><columns name="lst_action" tool_tip="攝影機繞到化身上方" /></rows><rows name="edit_avatar_spin_under"><columns name="lst_action" tool_tip="攝影機繞到化身下方" /></rows></contents>

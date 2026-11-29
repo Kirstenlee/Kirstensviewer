@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="アニメーションオーバーライダー"><floater.string name="ao_no_sets_loaded">セットが読み込まれていません</floater.string><floater.string name="ao_no_animations_loaded">アニメーションが読み込まれていません</floater.string><floater.string name="ao_dnd_only_on_full_interface">アニメーションのノートカードは、フル表示のウィンドウにのみドラッグ＆ドロップできます。「エディター」ボタンを押して開いてください。</floater.string></floater>

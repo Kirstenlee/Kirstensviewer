@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="Bate-papo rápido"><line_editor name="chat_box" label="Digite para conversar..." tool_tip="Enter envia como escolhido à esquerda, Ctrl+Enter grita, ESC fecha" /><button name="emoji_picker_btn" tool_tip="Inserir emoji" /></floater>

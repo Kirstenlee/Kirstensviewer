@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview lsl text" title="СКРИПТ: ROTATION SCRIPT"><floater.string name="Title">Редактор скриптов: [NAME]</floater.string><text name="path_txt">Путь к файлу</text></floater>

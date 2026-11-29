@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="inventory_settings" title="Beholdningsindstillinger"><panel name="state_holder"><button name="ok_btn" label="Ok" /></panel></floater>

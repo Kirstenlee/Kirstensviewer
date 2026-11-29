@@ -1,0 +1,66 @@
+# english <tab> most characters <tab> where it is drawn
+ACTIVE	13	list tab
+LOG	13	list tab
+HOLD TO SPEAK	18	list footer button
+TALK	6	narrow list button
+PIN	12	small button on a list row
+UNPIN	12	small button on a list row
+WHISPER	9	three buttons share 190px: keep all three short
+SAY	7	say buttons
+SHOUT	8	say buttons
+TRANSLATE	15	beside Send
+TRANSLATE: ON	15	beside Send
+SEND	7	send button
+PROFILE	13	card button
+CALL	13	card and header button
+TELEPORT	13	card button
+REQUEST TP	13	card button
+PAY	13	card button
+SHARE	13	card button
+MAP	13	card button
+ZOOM IN	13	card button
+UNFRIEND	13	card button
+ADD FRIEND	13	card button
+INVITE...	13	card button
+BLOCK	13	card button
+UNBLOCK	13	card button
+REPORT	13	card button
+DISTANCE	10	sort button
+NAME	10	sort button
+RECENT	10	sort button
+INFO	10	small row button
+MUTE ALL	13	moderator button
+UNMUTE ALL	13	moderator button
+MUTE	13	moderator button
+UNMUTE	13	moderator button
+TEXT: ON	13	moderator button
+TEXT: OFF	13	moderator button
+BAN...	13	moderator button
+muted	13	note on a row
+mod	12	note on a row
+blocked	13	note on a row
+voice blocked	15	note on a row
+text blocked	15	note on a row
+Pick a person	16	beside the MODERATOR title
+SORT: NAME	16	log footer
+SORT: DATE	16	log footer
+LOG WINDOW	16	log footer
+FRIENDS TOP	16	log footer
+BLOCKED	16	log footer
+OPEN FILE	11	log header button
+REPLY (IM)	13	log header button
+< OLDER	11	pager button
+NEWER >	11	pager button
+OWN WINDOW	14	header button
+PUT BACK	12	header button
+CARD	9	header button
+PEOPLE	10	header button and list heading
+HISTORY	11	header button
+FIND	8	header button
+VIEW	9	header button
+PERSON	10	header button and card title
+ADD	9	header button
+HANG UP	11	header button
+PINNED	26	list heading
+HERE	26	list heading
+GROUPS AND CONFERENCES	28	list heading

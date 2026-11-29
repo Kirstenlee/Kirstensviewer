@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<menu name="Popup"><menu_item_call name="psr_copy" label="すべてをコピー" /><menu_item_call name="psr_paste" label="すべてをペースト" /><menu_item_call name="pos_copy" label="位置をコピー" /><menu_item_call name="pos_paste" label="位置をペースト" /><menu_item_call name="rot_copy" label="回転をコピー" /><menu_item_call name="rot_paste" label="回転をペースト" /><menu_item_call name="size_copy" label="拡大縮小値をコピー" /><menu_item_call name="size_paste" label="拡大縮小値をペースト" /></menu>

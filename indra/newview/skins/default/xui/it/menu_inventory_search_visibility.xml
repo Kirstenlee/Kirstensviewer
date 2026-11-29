@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_search_visibility"><menu_item_check name="search_outfits" label="Cerca nelle cartelle vestiario" /><menu_item_check name="search_trash" label="Cerca nel Cestino" /><menu_item_check name="search_library" label="Cerca nella Libreria" /><menu_item_check name="include_links" label="Includi collegamenti" /></toggleable_menu>

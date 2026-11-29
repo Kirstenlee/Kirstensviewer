@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floaterpreferencesviewadvanced" title="ПОЛОЖЕНИЕ КАМЕРЫ"><text name="camera_offset_lbl">Смещение камеры:</text><text name="focus_offset_lbl">Смещение фокуса:</text><text name="offset_scale_lbl">Масштаб смещения камеры:</text></floater>

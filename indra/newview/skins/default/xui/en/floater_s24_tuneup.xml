@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- S24 Tune-Up: kvtuneup.cpp draws the whole window. -->
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_close="true"
+ can_resize="true"
+ min_height="540"
+ min_width="620"
+ height="600"
+ width="660"
+ layout="topleft"
+ name="s24_tuneup"
+ single_instance="true"
+ save_rect="true"
+ save_visibility="false"
+ title="S24 Tune-Up">
+    <kv_tuneup_view
+      follows="all"
+      layout="topleft"
+      left="0"
+      top="22"
+      width="660"
+      height="578"
+      name="tuneup_view"/>
+</floater>

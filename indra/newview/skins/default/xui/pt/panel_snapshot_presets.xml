@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_presets"><text name="presets_title">Predefinições de formato</text><button name="preset_11_square" label="1:1  Quadrado" /><button name="preset_current_window" label="Janela atual" /></panel>

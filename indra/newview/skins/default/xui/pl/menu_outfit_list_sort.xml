@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Sort Outfit"><menu_item_call name="expand" label="Rozwiń wszystkie foldery" /><menu_item_call name="collapse" label="Zwiń wszystkie foldery" /><menu_item_check name="sort_favorites_to_top" label="Ulubione na górze" /><menu_item_check name="show_entire_outfit_in_search" label="Pokazuj cały strój w wynikach" /></toggleable_menu>

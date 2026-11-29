@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_profile_metadata" label="メタデータ"><scroll_list name="metadata_list"><column name="label" label="項目" /><column name="value" label="値" /></scroll_list></panel>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Toolbars Popup"><menu_item_call name="Remove button" label="Fjern denne knap" /><menu_item_call name="Choose Buttons" label="Knapper på værktøjslinjer..." /><menu_item_check name="icons_with_text" label="Ikoner og tekst" /><menu_item_check name="icons_only" label="Kun ikoner" /></context_menu>

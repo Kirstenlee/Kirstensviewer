@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="Szybki czat"><line_editor name="chat_box" label="Pisz, aby czatować..." tool_tip="Enter wysyła wg wyboru po lewej, Ctrl+Enter: krzyk, ESC zamyka" /><button name="emoji_picker_btn" tool_tip="Wstaw emoji" /></floater>

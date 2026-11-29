@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="simple_snapshot" title="FOTO AF GENSTAND"><button name="save_btn" label="Gem" /><button name="cancel_btn" label="Annullér" /><button name="new_snapshot_btn" label="Tag foto" /></floater>

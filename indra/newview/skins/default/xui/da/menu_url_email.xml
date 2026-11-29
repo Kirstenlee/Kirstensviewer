@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Email Popup"><menu_item_call name="email_open_external" label="Skriv e-mail i et eksternt program" /><menu_item_call name="email_copy" label="Kopiér e-mail til udklipsholder" /></context_menu>

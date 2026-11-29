@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="ban_duration" title="Bandlysningens varighed"><radio_group name="ban_duration_radio"><radio_item name="temporary_radio" label="Temporær">
+            Temporary
+       </radio_item><radio_item name="always_radio" label="Altid">Always</radio_item></radio_group><button name="cancel_btn" label="Annullér" /><text name="duration_textbox">Bandlysningens varighed:</text><text name="hours_textbox">timer.</text><button name="ok_btn" label="Ok" /></floater>

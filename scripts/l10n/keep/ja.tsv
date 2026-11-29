@@ -1,0 +1,607 @@
+accordion_parent.xml		label	splitter_parent
+floater_about_land.xml	landtab/land_covenant_panel/region_name_text	#text	EricaVille
+floater_about_land.xml	landtab/land_general_panel/GroupText	#text	TestString PleaseIgnore
+floater_about_land.xml	landtab/land_general_panel/OwnerText	#text	TestString PleaseIgnore
+floater_about_land.xml	landtab/land_general_panel/time_stamp_template_ampm	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+floater_about_land.xml	maturity_icon_adult	#text	"Parcel_R_Dark"
+floater_about_land.xml	maturity_icon_general	#text	"Parcel_PG_Dark"
+floater_about_land.xml	maturity_icon_moderate	#text	"Parcel_M_Dark"
+floater_bumps.xml	timeStr	#text	[[hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt]]
+floater_buy_currency.xml	estimated_zero	#text	US$ 0.00
+floater_buy_currency.xml	outer_stack/layout_panel_action/total_amount	#text	L$ [AMT]
+floater_buy_currency.xml	outer_stack/layout_panel_balance/balance_amount	#text	L$ [AMT]
+floater_buy_currency.xml	outer_stack/layout_panel_price/target_price	#text	L$ [AMT]
+floater_buy_currency.xml	outer_stack/layout_panel_required/required_amount	#text	L$ [AMT]
+floater_change_item_thumbnail.xml	tooltip_text	#text	tooltip
+floater_color_picker.xml	copy_color_combobox/cmyk_color	label	CMYK
+floater_color_picker.xml	copy_color_combobox/hex_color	label	HEX
+floater_color_picker.xml	copy_color_combobox/hsl_color	label	HSL
+floater_color_picker.xml	copy_color_combobox/lsl_color	label	LSL
+floater_color_picker.xml	copy_color_combobox/rgb_color	label	RGB
+floater_combobox_ok_cancel.xml		title	floater_combo
+floater_critical.xml	tos_text	#text	TOS_TEXT
+floater_directory.xml	Directory Tabs/panel_dir_web	label	Web
+floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p0	value	0% [DSC]
+floater_experienceprofile.xml	maturity_icon_adult	#text	"Parcel_R_Light"
+floater_experienceprofile.xml	maturity_icon_general	#text	"Parcel_PG_Light"
+floater_experienceprofile.xml	maturity_icon_moderate	#text	"Parcel_M_Light"
+floater_gltf_asset_editor.xml		title	[OBJECT_NAME]
+floater_im_session.xml	call_btn_start	#text	Conv_toolbar_open_call
+floater_im_session.xml	call_btn_stop	#text	Conv_toolbar_hang_up
+floater_im_session_kv.xml	call_btn_start	#text	Conv_toolbar_open_call
+floater_im_session_kv.xml	call_btn_stop	#text	Conv_toolbar_hang_up
+floater_inspect.xml	timeStampAMPM	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+floater_krlv_control.xml	content_panel/krlv_tabs/communicate_tab/owner_list/uuid	label	UUID
+floater_kv_blackbox.xml	hitch_list/wall	label	ms
+floater_kv_blackbox.xml	legend_cpu	#text	CPU
+floater_kv_blackbox.xml	legend_gpu	#text	GPU
+floater_map.xml	ParcelNameMsg	#text	[PARCEL_NAME]
+floater_marketplace_validation.xml	validation_text	#text	MARKETPLACE_VALIDATION_TEXT
+floater_material_editor.xml		title	[MATERIAL_NAME]
+floater_mem_leaking.xml	note_label_1	#text	[NOTE1]
+floater_mem_leaking.xml	note_label_2	#text	[NOTE2]
+floater_model_preview.xml	left_panel/weights_and_warning_panel/physics_costs_panel/physics_breakdown	#text	[PCH] [PM] [PHU]
+floater_model_preview.xml	left_panel/weights_and_warning_panel/price_breakdown_panel/price_breakdown	#text	[STREAMING] [PHYSICS] [INSTANCES] [TEXTURES] [MODEL]
+floater_model_preview.xml	left_panel/weights_and_warning_panel/status	#text	[STATUS]
+floater_pathfinding_characters.xml	character_owner_group	#text	[group]
+floater_pathfinding_characters.xml	character_owner_loading	#text	[Loading]
+floater_pathfinding_characters.xml	character_owner_unknown	#text	[Unknown]
+floater_pathfinding_linksets.xml	linkset_is_non_volume_state	#text	[concave]
+floater_pathfinding_linksets.xml	linkset_is_restricted_non_volume_state	#text	[restricted,concave]
+floater_pathfinding_linksets.xml	linkset_is_restricted_state	#text	[restricted]
+floater_pathfinding_linksets.xml	linkset_is_terrain	#text	[unmodifiable]
+floater_pathfinding_linksets.xml	linkset_owner_group	#text	[group]
+floater_pathfinding_linksets.xml	linkset_owner_loading	#text	[Loading]
+floater_pathfinding_linksets.xml	linkset_owner_unknown	#text	[Unknown]
+floater_pathfinding_linksets.xml	linkset_terrain_name	#text	[Terrain]
+floater_preferences_graphics_advanced.xml	TonemapType/0	label	Khronos Neutral
+floater_preferences_graphics_advanced.xml	TonemapType/1	label	ACES
+floater_preferences_graphics_advanced.xml	TonemapType/2	label	Hable (Uncharted 2)
+floater_preferences_graphics_advanced.xml	TonemapType/3	label	Uchimura
+floater_preferences_graphics_advanced.xml	TonemapType/5	label	AgX
+floater_preferences_graphics_advanced.xml	fsaa/FXAA	label	FXAA
+floater_preferences_graphics_advanced.xml	fsaa/SMAA	label	SMAA
+floater_preferences_kvtweaks.xml		title	Engine
+floater_region_restart_schedule.xml	utc_label	#text	UTC
+floater_report_abuse.xml	object_name	#text	Consetetur Sadipscing
+floater_report_abuse.xml	owner_name	#text	Hendrerit Vulputate Kamawashi Longname
+floater_report_abuse.xml	reporter_field	#text	Loremipsum Dolorsitamut Longnamez
+floater_s24_tuneup.xml		title	S24 Tune-Up
+floater_texture_ctrl.xml	size_lbl	#text	[DIMENSIONS]
+floater_tos.xml	real_url	#text	http://secondlife.com/app/tos/
+floater_voice_volume.xml	avatar_name	value	TestString PleaseIgnore
+floater_window_size.xml	window_size_combo/item14	label	2560 x 1440 (16:9 QHD/1440p)
+floater_window_size.xml	window_size_combo/item15	label	2560 x 1600 (16:10 WQXGA)
+floater_window_size.xml	window_size_combo/item18	label	3840 x 2160 (16:9 4K UHD)
+floater_world_map.xml	floater_map_stack/controls_lp/layout_panel_2/events_mature_label	#text	Moderate
+inspect_avatar.xml	Details	#text	[SL_PROFILE]
+inspect_avatar.xml	Subtitle	#text	[AGE]
+inspect_avatar.xml	user_name	value	TestString PleaseIgnore
+inspect_group.xml	group_name	#text	TestString PleaseIgnore
+inspect_object.xml	Price	#text	L$[AMOUNT]
+inspect_object.xml	object_media_url	#text	http://www.superdupertest.com
+inspect_remote_object.xml	object_owner	#text	Longavatarname Johnsonlongstonnammer
+inspect_remote_object.xml	object_slurl	#text	http://slurl.com/Ahern/50/50/50
+menu_attachment_self.xml	Take Off >/Detach Self HUD	label	HUD
+menu_viewer.xml	Advanced/Rendering Types/Rendering Type PBR	label	PBR
+menu_viewer.xml	Develop/GLTF	label	GLTF
+menu_viewer.xml	Me/S24 Engine	label	S24 Engine...
+notifications.xml	ChatterBoxSessionEventError	#text	[EVENT] [REASON]
+notifications.xml	CouldNotBuyCurrency	#text	[TITLE] [MESSAGE]
+notifications.xml	DeleteItems	#text	[QUESTION]
+notifications.xml	ErrorMessage	#text	[ERROR_MESSAGE]
+notifications.xml	GenericAlert	#text	[MESSAGE]
+notifications.xml	GenericAlertOK	#text	[MESSAGE]
+notifications.xml	GenericAlertYesCancel	#text	[MESSAGE]
+notifications.xml	GodMessage	#text	[NAME] [MESSAGE]
+notifications.xml	GotoURL	#text	[MESSAGE] [URL]
+notifications.xml	IMSystemMessageTip	#text	[MESSAGE]
+notifications.xml	IMToast	#text	[MESSAGE]
+notifications.xml	JoinGroup	#text	[MESSAGE]
+notifications.xml	KRLVSafewordInvalid	#text	[REASON]
+notifications.xml	ObjectMessage	#text	[NAME]: [MESSAGE]
+notifications.xml	OutfitPhotoLoadError	#text	[REASON]
+notifications.xml	PanelGroupApply	#text	[NEEDS_APPLY_MESSAGE] [WANT_APPLY_MESSAGE]
+notifications.xml	PaymentFailure	#text	[MESSAGE]
+notifications.xml	PaymentReceived	#text	[MESSAGE]
+notifications.xml	PaymentSent	#text	[MESSAGE]
+notifications.xml	PromptMFAToken	#text	[MESSAGE]
+notifications.xml	PromptMFATokenWithSave	#text	[MESSAGE]
+notifications.xml	SLM_UPDATE_FOLDER	#text	[MESSAGE]
+notifications.xml	SystemMessage	#text	[MESSAGE]
+notifications.xml	SystemMessageTip	#text	[MESSAGE]
+panel_avatar_tag.xml	msg_caption/sender_tag_name	#text	Angela Tester
+panel_chat_header_kv.xml	user_name	value	TestString PleaseIgnore
+panel_dir_classified.xml	rating_icon_moderate	tool_tip	Moderate
+panel_dir_events.xml	rating_icon_moderate	tool_tip	Moderate
+panel_dir_land.xml	areacheck_symbol	#text	m²
+panel_dir_land.xml	rating_icon_moderate	tool_tip	Moderate
+panel_dir_land.xml	results/per_meter	label	L$/m²
+panel_dir_places.xml	rating_icon_moderate	tool_tip	Moderate
+panel_dir_web.xml		label	Web
+panel_edit_shape.xml	height_label_color	#text	White_50
+panel_edit_shape.xml	height_value_label_color	#text	White
+panel_experience_search.xml	maturity_icon_adult	#text	"Parcel_R_Light"
+panel_experience_search.xml	maturity_icon_general	#text	"Parcel_PG_Light"
+panel_experience_search.xml	maturity_icon_moderate	#text	"Parcel_M_Light"
+panel_landmark_info.xml	acquired_date_ampm	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+panel_main_inventory.xml	default_mode_btn	#text	Multi_Folder_Mode
+panel_main_inventory.xml	single_folder_mode_btn	#text	Single_Folder_Mode
+panel_main_inventory_kv.xml	default_mode_btn	#text	Multi_Folder_Mode
+panel_main_inventory_kv.xml	single_folder_mode_btn	#text	Single_Folder_Mode
+panel_main_inventory_kv.xml	top_stack/filter_layout_panel/search_type/UUID	label	UUID
+panel_place_profile.xml	acquired_date_ampm	#text	[wkday,datetime,local] [mth,datetime,local] [day,datetime,local] [hour12,datetime,local]:[min,datetime,local]:[second,datetime,local] [ampm,datetime,local] [year,datetime,local]
+panel_place_profile.xml	place_scroll/scrolling_panel/advanced_info_accordion/region_information_tab/region_information_panel/region_group	#text	The Mighty Moose of mooseville soundvillemoose
+panel_place_profile.xml	place_scroll/scrolling_panel/parcel_owner	value	Alex Superduperlongenamenton
+panel_prim_media_controls.xml	control_background_image_name	#text	Inspector_Background
+panel_script_ed.xml	compile_target/compile_target_luau	label	Lua
+panel_script_ed_kv.xml	compile_target/compile_target_luau	label	Lua
+panel_status_bar.xml	buycurrencylabel	#text	L$ [AMT]
+panel_status_bar.xml	time	#text	[hour, datetime, slt]:[min, datetime, slt] [timezone,datetime, slt]
+panel_toast.xml	wrapper_panel	label	wrapper_panel
+panel_toast.xml	wrapper_panel/toast_text	#text	Toast text;
+sidepanel_item_info.xml	acquiredDateAMPM	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+sidepanel_item_info.xml	main_stack/layout_item_details/LabelCreatorName	#text	TestString PleaseIgnore
+sidepanel_item_info.xml	main_stack/layout_item_details/LabelOwnerName	#text	TestString PleaseIgnore
+sidepanel_item_info_kv.xml	LabelCreatorName	#text	TestString PleaseIgnore
+sidepanel_item_info_kv.xml	LabelOwnerName	#text	TestString PleaseIgnore
+sidepanel_item_info_kv.xml	acquiredDateAMPM	#text	[wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour12,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [ampm,datetime,slt] [year,datetime,slt]
+sidepanel_task_info.xml	properties_panel/Owner Name	#text	TestString PleaseIgnore
+strings.xml	Alt	#text	Alt
+strings.xml	AvatarBirthDateFormatFull	#text	[mthnum,datetime,slt]/[day,datetime,slt]/[year,datetime,slt]
+strings.xml	AvatarBirthDateFormatShort	#text	[mthnum,datetime,slt]/[day,datetime,slt]
+strings.xml	CapsLock	#text	CapsLock
+strings.xml	Command_AO_Label	#text	AO
+strings.xml	Command_Performance_Label	#text	Tune-Up
+strings.xml	Ctrl	#text	Ctrl
+strings.xml	DefaultMimeType	#text	none/none
+strings.xml	Del	#text	Del
+strings.xml	End	#text	End
+strings.xml	Enter	#text	Enter
+strings.xml	Esc	#text	Esc
+strings.xml	Ins	#text	Ins
+strings.xml	InventoryFolderDebug	#text	( F:[FOLDER_COUNT] I:[ITEMS_COUNT] V:[VERSION] DC:[VIEWER_DESCENDANT_COUNT]/[SERVER_DESCENDANT_COUNT] )
+strings.xml	KBCtrl	#text	Ctrl
+strings.xml	KBShift	#text	Shift
+strings.xml	LSLTipSleepTime	#text	Sleeps script for [SLEEP_TIME] seconds.
+strings.xml	LSLTipText_llAbs	#text	integer llAbs(integer val) Returns the positive version of val
+strings.xml	LSLTipText_llAcos	#text	float llAcos(float val) Returns the arccosine in radians of val
+strings.xml	LSLTipText_llAddToLandBanList	#text	llAddToLandBanList(key avatar, float hours) Adds avatar to the land ban list for hours, or indefinitely if hours is 0
+strings.xml	LSLTipText_llAddToLandPassList	#text	llAddToLandPassList(key avatar, float hours) Adds avatar to the land pass list for hours, or indefinitely if hours is 0
+strings.xml	LSLTipText_llAdjustSoundVolume	#text	llAdjustSoundVolume(float volume) Adjusts volume of attached sound (0.0 - 1.0)
+strings.xml	LSLTipText_llAllowInventoryDrop	#text	llAllowInventoryDrop(integer add) If add == TRUE, users without modify permissions can still drop inventory items onto a prim
+strings.xml	LSLTipText_llAngleBetween	#text	float llAngleBetween(rotation a, rotation b) Returns angle between rotation a and b
+strings.xml	LSLTipText_llApplyImpulse	#text	llApplyImpulse(vector force, integer local) Applies impulse to object (if the script is physical), in local coords if local == TRUE
+strings.xml	LSLTipText_llApplyRotationalImpulse	#text	llApplyRotationalImpulse(vector force, integer local) Applies rotational impulse to object (if the script is physical), in local coords if local == TRUE
+strings.xml	LSLTipText_llAsin	#text	float llAsin(float val) Returns the arcsine in radians of val
+strings.xml	LSLTipText_llAtan2	#text	float llAtan2(float y, float x) Returns the arctangent2 of y, x
+strings.xml	LSLTipText_llAttachToAvatar	#text	llAttachToAvatar(integer attach_point) Attaches the object to the avatar who has granted permission to the script
+strings.xml	LSLTipText_llAvatarOnLinkSitTarget	#text	key llAvatarOnLinkSitTarget(integer link) If an avatar is sitting on the sit target, return the avatar's key, NULL_KEY otherwise
+strings.xml	LSLTipText_llAvatarOnSitTarget	#text	key llAvatarOnSitTarget() If an avatar is seated on the sit target, returns the avatar's key, otherwise NULL_KEY
+strings.xml	LSLTipText_llAxes2Rot	#text	rotation llAxes2Rot(vector fwd, vector left, vector up) Returns the rotation defined by the coordinate axes
+strings.xml	LSLTipText_llAxisAngle2Rot	#text	rotation llAxisAngle2Rot(vector axis, float angle) Returns the rotation that is a generated angle about axis
+strings.xml	LSLTipText_llBase64ToInteger	#text	integer llBase64ToInteger(string str) Returns an integer that is the str Base64 decoded as a big endian integer
+strings.xml	LSLTipText_llBase64ToString	#text	string llBase64ToString(string str) Converts a Base64 string to a conventional string. If the conversion creates any unprintable characters, they are converted to spaces.
+strings.xml	LSLTipText_llBreakAllLinks	#text	llBreakAllLinks() Delinks all prims in the link set (requires that PERMISSION_CHANGE_LINKS be granted)
+strings.xml	LSLTipText_llBreakLink	#text	llBreakLink(integer linknum) Delinks the prim with the given link number in a linked object set (requires that PERMISSION_CHANGE_LINKS be granted)
+strings.xml	LSLTipText_llCSV2List	#text	list llCSV2List(string src) Creates a list from a string of comma separated values
+strings.xml	LSLTipText_llCastRay	#text	llCastRay(vector start, vector end, list params) Casts a ray into the physics world from 'start' to 'end' and returns data according to details in params.
+strings.xml	LSLTipText_llCeil	#text	integer llCeil(float val) Returns smallest integer value >= val
+strings.xml	LSLTipText_llClearCameraParams	#text	llClearCameraParams() Resets all camera parameters to default values and turns off scripted camera control
+strings.xml	LSLTipText_llClearLinkMedia	#text	llClearLinkMedia(integer link, integer face) Clears (deletes) the media and all params from the given face on linked prim.
+strings.xml	LSLTipText_llClearPrimMedia	#text	llClearPrimMedia(integer face) Clears (deletes) the media and all params from the given face.
+strings.xml	LSLTipText_llCloseRemoteDataChannel	#text	llCloseRemoteDataChannel(key channel) Closes XML-RPC channel
+strings.xml	LSLTipText_llCloud	#text	float llCloud(vector offset) Returns the cloud density at the object position + offset
+strings.xml	LSLTipText_llCollisionFilter	#text	llCollisionFilter(string name, key id, integer accept) Sets the collision filter, exclusively or inclusively. If accept == TRUE, only accept collisions with objects name and id (either is optional), otherwise with objects not name or id
+strings.xml	LSLTipText_llCollisionSound	#text	llCollisionSound(string impact_sound, float impact_volume) Suppresses default collision sounds, replaces default impact sounds with impact_sound at the volume impact_volume
+strings.xml	LSLTipText_llCollisionSprite	#text	llCollisionSprite(string impact_sprite) Suppresses default collision sprites, replaces default impact sprite with impact_sprite (use an empty string to just suppress)
+strings.xml	LSLTipText_llCos	#text	float llCos(float theta) Returns the cosine of theta (theta in radians)
+strings.xml	LSLTipText_llCreateCharacter	#text	llCreateCharacter(list options) Convert linkset to AI Character which can navigate the world.
+strings.xml	LSLTipText_llCreateLink	#text	llCreateLink(key target, integer parent) Attempts to link the script's object with the target (requires that PERMISSION_CHANGE_LINKS be granted). If parent == TRUE, then the script's object becomes the root
+strings.xml	LSLTipText_llDeleteCharacter	#text	llDeleteCharacter() Convert linkset from AI Character to Physics object.
+strings.xml	LSLTipText_llDeleteSubList	#text	list llDeleteSubList(list src, integer start, integer end) Removes the slice from start to end and returns the remainder of the list
+strings.xml	LSLTipText_llDeleteSubString	#text	string llDeleteSubString(string src, integer start, integer end) Removes the indicated substring and returns the result
+strings.xml	LSLTipText_llDetachFromAvatar	#text	llDetachFromAvatar() Detaches object from avatar
+strings.xml	LSLTipText_llDetectedGrab	#text	vector llDetectedGrab(integer number) Returns the grab offset of the user touching object (returns <0,0,0> if number is not a valid sensed object)
+strings.xml	LSLTipText_llDetectedGroup	#text	integer llDetectedGroup(integer number) Returns TRUE if detected object is part of same group as owner
+strings.xml	LSLTipText_llDetectedKey	#text	key llDetectedKey(integer number) Returns the key of detected object number (returns empty key if number is not a valid sensed object)
+strings.xml	LSLTipText_llDetectedLinkNumber	#text	integer llDetectedLinkNumber(integer number) Returns the link position of the triggered event for touches and collisions only
+strings.xml	LSLTipText_llDetectedName	#text	string llDetectedName(integer number) Returns the name of detected object number (returns empty string if number is not a valid sensed object)
+strings.xml	LSLTipText_llDetectedOwner	#text	key llDetectedOwner(integer number) Returns the key of detected object's owner (returns empty key if number is not a valid sensed object)
+strings.xml	LSLTipText_llDetectedPos	#text	vector llDetectedPos(integer number) Returns the position of detected object number (returns <0,0,0> if number is not a valid sensed object)
+strings.xml	LSLTipText_llDetectedRot	#text	rotation llDetectedRot(integer number) Returns the rotation of detected object number (returns <0,0,0,1> if number is not a valid sensed object)
+strings.xml	LSLTipText_llDetectedTouchBinormal	#text	vector llDetectedTouchBinormal(integer index) Returns the surface binormal for a triggered touch event
+strings.xml	LSLTipText_llDetectedTouchFace	#text	integer llDetectedTouchFace(integer index) Returns the index of the face where the avatar clicked in a triggered touch event
+strings.xml	LSLTipText_llDetectedTouchNormal	#text	vector llDetectedTouchNormal(integer index) Returns the surface normal for a triggered touch event
+strings.xml	LSLTipText_llDetectedTouchPos	#text	vector llDetectedTouchPos(integer index) Returns the position where the object was touched in a triggered touch event
+strings.xml	LSLTipText_llDetectedTouchST	#text	vector llDetectedTouchST(integer index) Returns the s and t coordinates in the first two components of a vector, for the surface coordinates where the prim was touched in a triggered touch event
+strings.xml	LSLTipText_llDetectedTouchUV	#text	vector llDetectedTouchUV(integer index) Returns the u and v coordinates in the first two components of a vector, for the texture coordinates where the prim was touched in a triggered touch event
+strings.xml	LSLTipText_llDetectedType	#text	integer llDetectedType(integer number) Returns the type (AGENT, ACTIVE, PASSIVE, SCRIPTED) of detected object (returns 0 if number is not a valid sensed object)
+strings.xml	LSLTipText_llDetectedVel	#text	vector llDetectedVel(integer number) Returns the velocity of detected object number (returns <0,0,0> if number is not a valid sensed object)
+strings.xml	LSLTipText_llDialog	#text	llDialog(key avatar, string message, list buttons, integer chat_channel) Shows a dialog box on the avatar's screen with a message and up to 12 buttons. If a button is pressed, the avatar says the text of the button label on chat_channel.
+strings.xml	LSLTipText_llDie	#text	llDie() Deletes the object
+strings.xml	LSLTipText_llDumpList2String	#text	string llDumpList2String(list src, string separator) Returns the list in a single string, using separator between the entries
+strings.xml	LSLTipText_llEdgeOfWorld	#text	integer llEdgeOfWorld(vector pos, vector dir) Checks to see whether the border hit by dir from pos is the edge of the world (has no neighboring region)
+strings.xml	LSLTipText_llEjectFromLand	#text	llEjectFromLand(key avatar) Ejects avatar from the parcel
+strings.xml	LSLTipText_llEmail	#text	llEmail(string address, string subject, string message) Sends an email to address with the subject and message
+strings.xml	LSLTipText_llEscapeURL	#text	string llEscapeURL(string url) Returns an escaped/encoded version of url, replacing spaces with %20 etc.
+strings.xml	LSLTipText_llEuler2Rot	#text	rotation llEuler2Rot(vector v) Returns the rotation representation of Euler Angles v
+strings.xml	LSLTipText_llEvade	#text	llEvade(key target, list options) For AI Character: Evade a specified target.
+strings.xml	LSLTipText_llExecCharacterCmd	#text	llExecCharacterCmd(integer cmd, list options) For AI Character: Execute a character command.
+strings.xml	LSLTipText_llFabs	#text	float llFabs(float val) Returns the positive version of val
+strings.xml	LSLTipText_llFleeFrom	#text	llFleeFrom(vector source, float radius, list options) For AI Character: Flee from a point.
+strings.xml	LSLTipText_llFloor	#text	integer llFloor(float val) Returns largest integer value <= val
+strings.xml	LSLTipText_llForceMouselook	#text	llForceMouselook(integer mouselook) If mouselook is TRUE, any avatar that sits upon the prim will be forced into mouselook mode
+strings.xml	LSLTipText_llFrand	#text	float llFrand(float mag) Returns a pseudo random number in the range [0,mag) or (mag,0]
+strings.xml	LSLTipText_llGenerateKey	#text	llGenerateKey() Retun a unique generated key
+strings.xml	LSLTipText_llGetAccel	#text	vector llGetAccel() Returns the acceleration of the object relative to the region's axes
+strings.xml	LSLTipText_llGetAgentInfo	#text	integer llGetAgentInfo(key id) Returns an integer bitfield containing the agent information about id. Returns AGENT_FLYING, AGENT_ATTACHMENTS, AGENT_SCRIPTED, AGENT_SITTING, AGENT_ON_OBJECT, AGENT_MOUSELOOK, AGENT_AWAY, AGENT_BUSY, AGENT_TYPING, AGENT_CROUCHING, AGENT_ALWAYS_RUN, AGENT_WALKING and/or AGENT_IN_AIR.
+strings.xml	LSLTipText_llGetAgentLanguage	#text	string llGetAgentLanguage(key avatar) Returns the language code of the preferred interface language of the avatar
+strings.xml	LSLTipText_llGetAgentSize	#text	vector llGetAgentSize(key id) If the avatar is in the same region, returns the size of the bounding box of the requested avatar by id, otherwise returns ZERO_VECTOR
+strings.xml	LSLTipText_llGetAlpha	#text	float llGetAlpha(integer face) Returns the alpha of face
+strings.xml	LSLTipText_llGetAndResetTime	#text	float llGetAndResetTime() Returns the script time in seconds and then resets the script timer to zero
+strings.xml	LSLTipText_llGetAnimation	#text	string llGetAnimation(key id) Returns the name of the currently playing locomotion animation for avatar id
+strings.xml	LSLTipText_llGetAnimationList	#text	list llGetAnimationList(key id) Returns a list of keys of playing animations for avatar described by id
+strings.xml	LSLTipText_llGetAttached	#text	integer llGetAttached() Returns the object's attachment point, or 0 if not attached
+strings.xml	LSLTipText_llGetBoundingBox	#text	list llGetBoundingBox(key object) Returns the bounding box around the object (including any linked prims) relative to its root prim, in a list in the format [ (vector) min_corner, (vector) max_corner ]
+strings.xml	LSLTipText_llGetCameraPos	#text	vector llGetCameraPos() Returns the current camera position for the agent the task has permissions for
+strings.xml	LSLTipText_llGetCameraRot	#text	rotation llGetCameraRot() Returns the current camera orientation for the agent the task has permissions for
+strings.xml	LSLTipText_llGetCenterOfMass	#text	vector llGetCenterOfMass() Returns the prim's center of mass (unless called from the root prim, where it returns the object's center of mass)
+strings.xml	LSLTipText_llGetClosestNavPoint	#text	list llGetClosestNavPoint(vector point, list options) For AI Character: Get the closest navigable point to the point provided.
+strings.xml	LSLTipText_llGetColor	#text	vector llGetColor(integer face) Returns the color on face
+strings.xml	LSLTipText_llGetCreator	#text	key llGetCreator() Returns a key for the creator of the prim
+strings.xml	LSLTipText_llGetDate	#text	string llGetDate() Returns the current date in the UTC time zone in the format YYYY-MM-DD
+strings.xml	LSLTipText_llGetDisplayName	#text	string llGetDisplayName(key id) Returns the name of an avatar, iff the avatar is in the current simulator, and the name has been cached, otherwise the same as llGetUsername. Use llRequestDisplayName if you absolutely must have the display name.
+strings.xml	LSLTipText_llGetEnergy	#text	float llGetEnergy() Returns how much energy is in the object as a percentage of maximum
+strings.xml	LSLTipText_llGetEnv	#text	llGetEnv(string name) Returns a string with the requested data about the region
+strings.xml	LSLTipText_llGetForce	#text	vector llGetForce() Returns the force (if the script is physical)
+strings.xml	LSLTipText_llGetFreeMemory	#text	integer llGetFreeMemory() Returns the number of free bytes of memory the script can use
+strings.xml	LSLTipText_llGetFreeURLs	#text	integer llGetFreeURLs() Returns the number of available URLs for the current script
+strings.xml	LSLTipText_llGetGMTclock	#text	float llGetGMTclock() Returns the time in seconds since midnight GMT
+strings.xml	LSLTipText_llGetGeometricCenter	#text	vector llGetGeometricCenter() Returns the geometric center of the linked set the script is attached to.
+strings.xml	LSLTipText_llGetHTTPHeader	#text	string llGetHTTPHeader(key request_id, string header) Returns the value for header for request_id
+strings.xml	LSLTipText_llGetInventoryCreator	#text	key llGetInventoryCreator(string item) Returns a key for the creator of the inventory item
+strings.xml	LSLTipText_llGetInventoryKey	#text	key llGetInventoryKey(string name) Returns the key that is the UUID of the inventory name
+strings.xml	LSLTipText_llGetInventoryName	#text	string llGetInventoryName(integer type, integer number) Returns the name of the inventory item number of a given type
+strings.xml	LSLTipText_llGetInventoryNumber	#text	integer llGetInventoryNumber(integer type) Returns the number of items of a given type (INVENTORY_* flag) in the prim's inventory
+strings.xml	LSLTipText_llGetInventoryPermMask	#text	integer llGetInventoryPermMask(string item, integer mask) Returns the requested permission mask for the inventory item
+strings.xml	LSLTipText_llGetInventoryType	#text	integer llGetInventoryType(string name) Returns the type of the inventory item name
+strings.xml	LSLTipText_llGetKey	#text	key llGetKey() Returns the key of the prim the script is attached to
+strings.xml	LSLTipText_llGetLandOwnerAt	#text	key llGetLandOwnerAt(vector pos) Returns the key of the land owner, returns NULL_KEY if public
+strings.xml	LSLTipText_llGetLinkKey	#text	key llGetLinkKey(integer linknumber) Returns the key of the linked prim linknumber
+strings.xml	LSLTipText_llGetLinkMedia	#text	list llGetLinkMedia(integer link, integer face, list params) Get the media params for a particular face on linked prim, given the desired list of names. Returns a list of values in the order requested. Returns an empty list if no media exists on the face.
+strings.xml	LSLTipText_llGetLinkName	#text	string llGetLinkName(integer linknumber) Returns the name of linknumber in a link set
+strings.xml	LSLTipText_llGetLinkNumber	#text	integer llGetLinkNumber() Returns the link number of the prim containing the script (0 means not linked, 1 the prim is the root, 2 the prim is the first child, etc)
+strings.xml	LSLTipText_llGetLinkNumberOfSides	#text	integer llGetLinkNumberOfSides(integer link) Returns the number of sides of the specified linked prim.
+strings.xml	LSLTipText_llGetLinkPrimitiveParams	#text	llGetLinkPrimitiveParams(integer linknumber,list rules) Get primitive parameters for linknumber based on rules.
+strings.xml	LSLTipText_llGetListEntryType	#text	integer llGetListEntryType(list src, integer index) Returns the type of the index entry in the list (TYPE_INTEGER, TYPE_FLOAT, TYPE_STRING, TYPE_KEY, TYPE_VECTOR, TYPE_ROTATION, or TYPE_INVALID if index is off list)
+strings.xml	LSLTipText_llGetListLength	#text	integer llGetListLength(list src) Returns the number of elements in the list
+strings.xml	LSLTipText_llGetLocalPos	#text	vector llGetLocalPos() Returns the position relative to the root
+strings.xml	LSLTipText_llGetLocalRot	#text	rotation llGetLocalRot() Returns the rotation local to the root
+strings.xml	LSLTipText_llGetMass	#text	float llGetMass() Returns the mass of object that the script is attached to
+strings.xml	LSLTipText_llGetMassMKS	#text	llGetMassMKS() returns the mass of the linkset in kilograms.
+strings.xml	LSLTipText_llGetMemoryLimit	#text	integer llGetMemoryLimit()
+strings.xml	LSLTipText_llGetNextEmail	#text	llGetNextEmail(string address, string subject) Gets the next waiting email that comes from address, with specified subject
+strings.xml	LSLTipText_llGetNotecardLine	#text	key llGetNotecardLine(string name, integer line) Returns line line of notecard name via the dataserver event
+strings.xml	LSLTipText_llGetNumberOfNotecardLines	#text	key llGetNumberOfNotecardLines(string name) Returns number of lines in notecard name via the dataserver event (cast return value to integer)
+strings.xml	LSLTipText_llGetNumberOfPrims	#text	integer llGetNumberOfPrims() Returns the number of prims in a link set the script is attached to
+strings.xml	LSLTipText_llGetNumberOfSides	#text	integer llGetNumberOfSides() Returns the number of faces (or sides) of the prim
+strings.xml	LSLTipText_llGetObjectDesc	#text	string llGetObjectDesc() Returns the description of the prim the script is attached to
+strings.xml	LSLTipText_llGetObjectDetails	#text	list llGetObjectDetails(key id, list params) Returns the object details specified in params for the object with key id. Params are OBJECT_NAME, _DESC, _POS, _ROT, _VELOCITY, _OWNER, _GROUP, _CREATOR
+strings.xml	LSLTipText_llGetObjectMass	#text	float llGetObjectMass(key id) Returns the mass of the avatar or object in the region
+strings.xml	LSLTipText_llGetObjectName	#text	string llGetObjectName() Returns the name of the prim which the script is attached to
+strings.xml	LSLTipText_llGetObjectPermMask	#text	integer llGetObjectPermMask(integer mask) Returns the requested permission mask for the root object the task is attached to
+strings.xml	LSLTipText_llGetObjectPrimCount	#text	integer llGetObjectPrimCount(key object_id) Returns the total number of prims for an object in the region
+strings.xml	LSLTipText_llGetOmega	#text	vector llGetOmega() Returns the rotation velocity in radians per second
+strings.xml	LSLTipText_llGetOwner	#text	key llGetOwner() Returns the object owner's UUID
+strings.xml	LSLTipText_llGetOwnerKey	#text	key llGetOwnerKey(key id) Returns the owner of object id
+strings.xml	LSLTipText_llGetParcelDetails	#text	list llGetParcelDetails(vector pos, list params) Returns the parcel details specified in params for the parcel at pos. Params is one or more of: PARCEL_DETAILS_NAME, _DESC, _OWNER, _GROUP, _AREA, _ID, _SEE_AVATARS
+strings.xml	LSLTipText_llGetParcelFlags	#text	integer llGetParcelFlags(vector pos) Returns a mask of the parcel flags (PARCEL_FLAG_*) for the parcel that includes the point pos
+strings.xml	LSLTipText_llGetParcelMaxPrims	#text	integer llGetParcelMaxPrims(vector pos, integer sim_wide) Returns the maximum number of prims allowed on the parcel at pos
+strings.xml	LSLTipText_llGetParcelMusicURL	#text	string llGetParcelMusicURL() Gets the streaming audio URL for the parcel of land on which the object is located.
+strings.xml	LSLTipText_llGetParcelPrimCount	#text	integer llGetParcelPrimCount(vector pos, integer category, integer sim_wide) Returns the number of prims on the parcel at pos of the given category. Categories: PARCEL_COUNT_TOTAL, _OWNER, _GROUP, _OTHER, _SELECTED, _TEMP
+strings.xml	LSLTipText_llGetParcelPrimOwners	#text	list llGetParcelPrimOwners(vector pos) Returns a list of all Residents who own objects on the parcel at pos and with individual prim counts. Requires owner-like permissions for the parcel.
+strings.xml	LSLTipText_llGetPermissions	#text	integer llGetPermissions() Returns an integer bitfield with the permissions that have been granted
+strings.xml	LSLTipText_llGetPermissionsKey	#text	key llGetPermissionsKey() Returns the key of the avatar that last granted permissions to the script
+strings.xml	LSLTipText_llGetPhysicsMaterial	#text	llGetPhysicsMaterial() returns the gravity multiplier, restitution, friction, and density of the linkset as a list in that order.
+strings.xml	LSLTipText_llGetPos	#text	vector llGetPos() Returns the position of the task in region coordinates
+strings.xml	LSLTipText_llGetPrimMediaParams	#text	list llGetPrimMediaParams(integer face, list params) Returns the media params for a particular face on an object, given the desired list of names, in the order requested. (Returns an empty list if no media exists on the face.)
+strings.xml	LSLTipText_llGetPrimitiveParams	#text	list llGetPrimitiveParams(list params) Returns the primitive parameters specified in the params list.
+strings.xml	LSLTipText_llGetRegionAgentCount	#text	integer llGetRegionAgentCount() Returns the number of avatars in the region
+strings.xml	LSLTipText_llGetRegionCorner	#text	vector llGetRegionCorner() Returns a vector in meters that is the global location of the south-west corner of the region which the object is in
+strings.xml	LSLTipText_llGetRegionFPS	#text	float llGetRegionFPS() Returns the mean region frames per second
+strings.xml	LSLTipText_llGetRegionFlags	#text	integer llGetRegionFlags() Returns the region flags (REGION_FLAG_*) for the region the object is in
+strings.xml	LSLTipText_llGetRegionName	#text	string llGetRegionName() Returns the current region name
+strings.xml	LSLTipText_llGetRegionTimeDilation	#text	float llGetRegionTimeDilation() Returns the current time dilation as a float between 0.0 (full dilation) and 1.0 (no dilation)
+strings.xml	LSLTipText_llGetRootPosition	#text	vector llGetRootPosition() Returns the position (in region coordinates) of the root prim of the object which the script is attached to
+strings.xml	LSLTipText_llGetRootRotation	#text	rotation llGetRootRotation() Returns the rotation (relative to the region) of the root prim of the object which the script is attached to
+strings.xml	LSLTipText_llGetRot	#text	rotation llGetRot() Returns the rotation relative to the region's axes
+strings.xml	LSLTipText_llGetSPMaxMemory	#text	integer llGetSPMaxMemory() Returns the maximum used memory for the current script. Only valid after using PROFILE_SCRIPT_MEMORY. Non-mono scripts always use 16k.
+strings.xml	LSLTipText_llGetScale	#text	vector llGetScale() Returns the scale of the prim
+strings.xml	LSLTipText_llGetScriptName	#text	string llGetScriptName() Returns the name of the script that this function is used in
+strings.xml	LSLTipText_llGetScriptState	#text	integer llGetScriptState(string name) Returns TRUE if the script name is running
+strings.xml	LSLTipText_llGetSimulatorHostname	#text	string llGetSimulatorHostname() Returns the hostname of the machine which the script is running on (same as string in viewer Help dialog)
+strings.xml	LSLTipText_llGetStartParameter	#text	integer llGetStartParameter() Returns an integer that is the script start/rez parameter
+strings.xml	LSLTipText_llGetStatus	#text	integer llGetStatus(integer status) Returns the boolean value of status (STATUS_PHYSICS, STATUS_PHANTOM, STATUS_BLOCK_GRAB, STATUS_BLOCK_GRAB_OBJECT, STATUS_ROTATE_X, STATUS_ROTATE_Y, or STATUS_ROTATE_Z)
+strings.xml	LSLTipText_llGetSubString	#text	string llGetSubString(string src, integer start, integer end) Returns the indicated substring
+strings.xml	LSLTipText_llGetSunDirection	#text	vector llGetSunDirection() Returns a normalized vector of the direction of the sun in the region
+strings.xml	LSLTipText_llGetTexture	#text	string llGetTexture(integer face) Returns a string that is the texture on face (the inventory name if it is a texture in the prim's inventory, otherwise the key)
+strings.xml	LSLTipText_llGetTextureOffset	#text	vector llGetTextureOffset(integer face) Returns the texture offset of face in the x and y components of a vector
+strings.xml	LSLTipText_llGetTextureRot	#text	float llGetTextureRot(integer side) Returns the texture rotation of side
+strings.xml	LSLTipText_llGetTextureScale	#text	vector llGetTextureScale(integer side) Returns the texture scale of side in the x and y components of a vector
+strings.xml	LSLTipText_llGetTime	#text	float llGetTime() Returns the time in seconds since the last region reset, script reset, or call to either llResetTime or llGetAndResetTime
+strings.xml	LSLTipText_llGetTimeOfDay	#text	float llGetTimeOfDay() Returns the time in seconds since [SECOND_LIFE] server midnight or since region up-time, whichever is smaller
+strings.xml	LSLTipText_llGetTimestamp	#text	string llGetTimestamp() Returns the timestamp in the UTC time zone in the format: YYYY-MM-DDThh:mm:ss.ff..fZ
+strings.xml	LSLTipText_llGetTorque	#text	vector llGetTorque() Returns the torque (if the script is physical)
+strings.xml	LSLTipText_llGetUnixTime	#text	integer llGetUnixTime() Returns the number of seconds elapsed since 00:00 hours, Jan 1, 1970 UTC from the system clock
+strings.xml	LSLTipText_llGetUsedMemory	#text	integer llGetUsedMemory() Returns the current used memory for the current script. Non-mono scripts always use 16k.
+strings.xml	LSLTipText_llGetUsername	#text	string llGetUsername(key id) Returns the single-word username of an avatar, iff the avatar is in the current region, otherwise the empty string.
+strings.xml	LSLTipText_llGetVel	#text	vector llGetVel() Returns the velocity of the object
+strings.xml	LSLTipText_llGetWallclock	#text	float llGetWallclock() Returns the time in seconds since midnight California Pacific time (PST/PDT)
+strings.xml	LSLTipText_llGiveInventory	#text	llGiveInventory(key destination, string inventory) Gives inventory to destination
+strings.xml	LSLTipText_llGiveInventoryList	#text	llGiveInventoryList(key target, string folder, list inventory) Gives inventory items to target, creating a new folder to put them in
+strings.xml	LSLTipText_llGiveMoney	#text	llGiveMoney(key destination, integer amount) Transfers amount of L$ from script owner to destination
+strings.xml	LSLTipText_llGodLikeRezObject	#text	llGodLikeRezObject(key inventory, vector pos) Rezzes directly off of UUID if owner is in God Mode
+strings.xml	LSLTipText_llGround	#text	float llGround(vector offset) Returns the ground height below the object position + offset
+strings.xml	LSLTipText_llGroundContour	#text	vector llGroundCountour(vector offset) Returns the ground contour direction below the object position + offset
+strings.xml	LSLTipText_llGroundNormal	#text	vector llGroundNormal(vector offset) Returns the ground normal below the object position + offset
+strings.xml	LSLTipText_llGroundRepel	#text	llGroundRepel(float height, integer water, float tau) Critically damps to height if within height*0.5 of level (either above ground level, or above the higher of land and water if water == TRUE)
+strings.xml	LSLTipText_llGroundSlope	#text	vector llGroundSlope(vector offset) Returns the ground slope below the object position + offset
+strings.xml	LSLTipText_llHTTPRequest	#text	llHTTPRequest(string url, list parameters, string body) Sends an HTTP request to the specified url with the body of the request and parameters
+strings.xml	LSLTipText_llHTTPResponse	#text	llHTTPResponse(key request_id, integer status, string body) Responds to request_id with status and body
+strings.xml	LSLTipText_llInsertString	#text	string llInsertString(string dst, integer position, string src) Returns a destination string dst with the string src inserted starting at position pos
+strings.xml	LSLTipText_llInstantMessage	#text	llInstantMessage(key user, string message) Sends the specified string as an Instant Message to the user
+strings.xml	LSLTipText_llIntegerToBase64	#text	string llIntegerToBase64(integer number) Returns a string that is a Base64 big endian encode of number
+strings.xml	LSLTipText_llKey2Name	#text	string llKey2Name(key id) Returns the name of the prim or avatar specified by id. (The id must be a valid rezzed prim or avatar key in the current simulator, otherwise an empty string is returned.)
+strings.xml	LSLTipText_llLinkParticleSystem	#text	llLinkParticleSystem(integer linknumber,list rules) Creates a particle system based on rules. Empty list removes particle system from object. List format is [ rule1, data1, rule2, data2 . . . rulen, datan ].
+strings.xml	LSLTipText_llLinkSitTarget	#text	llLinkSitTarget(integer link, vector offset, rotation rot) Set the sit location for this object (if offset == <0,0,0> clear it)
+strings.xml	LSLTipText_llList2CSV	#text	string llList2CSV(list src) Creates a string of comma separated values from list
+strings.xml	LSLTipText_llList2Float	#text	float llList2Float(list src, integer index) Copies the float at index in the list
+strings.xml	LSLTipText_llList2Integer	#text	integer llList2Integer(list src, integer index) Copies the integer at index in the list
+strings.xml	LSLTipText_llList2Key	#text	key llList2Key(list src, integer index) Copies the key at index in the list
+strings.xml	LSLTipText_llList2List	#text	list llList2List(list src, integer start, integer end) Copies the slice of the list from start to end
+strings.xml	LSLTipText_llList2ListStrided	#text	list llList2ListStrided(list src, integer start, integer end, integer stride) Copies the strided slice of the list from start to end
+strings.xml	LSLTipText_llList2Rot	#text	rotation llList2Rot(list src, integer index) Copies the rotation at index in the list
+strings.xml	LSLTipText_llList2String	#text	string llList2String(list src, integer index) Copies the string at index in the list
+strings.xml	LSLTipText_llList2Vector	#text	vector llList2Vector(list src, integer index) Copies the vector at index in the list
+strings.xml	LSLTipText_llListFindList	#text	integer llListFindList(list src, list test) Returns the index of the first instance of test in src. (Returns -1 if not found)
+strings.xml	LSLTipText_llListInsertList	#text	list llListInsertList(list dest, list src, integer start) Returns a list that contains all the elements from dest but with the elements from src inserted at position start
+strings.xml	LSLTipText_llListRandomize	#text	list llListRandomize(list src, integer stride) Returns a randomized list of blocks of size stride
+strings.xml	LSLTipText_llListReplaceList	#text	list llListReplaceList(list dest, list src, integer start, integer end) Returns a list that is dest with start through end removed and src inserted at start
+strings.xml	LSLTipText_llListSort	#text	list llListSort(list src, integer stride, integer ascending) Sorts the list into blocks of stride, in ascending order if ascending == TRUE. The sort order is affected by type.
+strings.xml	LSLTipText_llListStatistics	#text	float llListStatistics(integer operation, list src) Performs statistical aggregate functions on list src using LIST_STAT_* operations
+strings.xml	LSLTipText_llListen	#text	integer llListen(integer channel, string name, key id, string msg) Sets a callback for msg on channel from name and id (name, id, and/or msg can be empty) and returns an identifier that can be used to deactivate or remove the listen
+strings.xml	LSLTipText_llListenControl	#text	llListenControl(integer number, integer active) Makes a listen event callback active or inactive
+strings.xml	LSLTipText_llListenRemove	#text	llListenRemove(integer number) Removes listen event callback number
+strings.xml	LSLTipText_llLoadURL	#text	llLoadURL(key avatar, string message, string url) Shows a dialog to avatar offering to load the web page at url with a message. If user clicks yes, launches the page in their web browser.
+strings.xml	LSLTipText_llLog	#text	float llLog(float val) Returns the natural logarithm of val. Returns zero if val <= 0.
+strings.xml	LSLTipText_llLog10	#text	float llLog10(float val) Returns the base 10 logarithm of val. Returns zero if val <= 0.
+strings.xml	LSLTipText_llLookAt	#text	llLookAt(vector target, float strength, float damping) Causes object to point its up axis (positive z) towards target, while keeping its forward axis (positive x) below the horizon
+strings.xml	LSLTipText_llLoopSound	#text	llLoopSound(string sound, float volume) Plays attached sound looping indefinitely at volume (0.0 - 1.0)
+strings.xml	LSLTipText_llLoopSoundMaster	#text	llLoopSoundMaster(string sound, float volume) Plays attached sound looping at volume (0.0 - 1.0), declares it a sync master
+strings.xml	LSLTipText_llLoopSoundSlave	#text	llLoopSoundSlave(string sound, float volume) Plays attached sound looping at volume (0.0 - 1.0), synced to most audible sync master
+strings.xml	LSLTipText_llMD5String	#text	string llMD5String(string src, integer nonce) Returns a string of 32 hex characters that is a RSA Data Security, Inc. MD5 Message-Digest Algorithm of src with nonce
+strings.xml	LSLTipText_llMakeExplosion	#text	llMakeExplosion(integer particles, float scale, float vel, float lifetime, float arc, string texture, vector offset) Makes a round explosion of particles
+strings.xml	LSLTipText_llMakeFire	#text	llMakeFire(integer particles, float scale, float vel, float lifetime, float arc, string texture, vector offset) Makes fire like particles
+strings.xml	LSLTipText_llMakeFountain	#text	llMakeFountain(integer particles, float scale, float vel, float lifetime, float arc, integer bounce, string texture, vector offset, float bounce_offset) Makes a fountain of particles
+strings.xml	LSLTipText_llMakeSmoke	#text	llMakeSmoke(integer particles, float scale, float vel, float lifetime, float arc, string texture, vector offset) Makes smoke like particles
+strings.xml	LSLTipText_llMapDestination	#text	llMapDestination(string simname, vector pos, vector look_at) Opens the World Map centered on the region simname with pos highlighted. (NOTE: look_at currently does nothing.) Only works for scripts attached to avatar, or during touch events.
+strings.xml	LSLTipText_llMessageLinked	#text	llMessageLinked(integer linknum, integer num, string str, key id) Allows scripts in the same object to communicate. Triggers a link_message event with the same parameters num, str, and id in all scripts in the prim(s) described by linknum.
+strings.xml	LSLTipText_llMinEventDelay	#text	llMinEventDelay(float delay) Sets the minimum time between events being handled
+strings.xml	LSLTipText_llModPow	#text	integer llModPow(integer a, integer b, integer c) Returns a raised to the b power, mod c. ( (a**b)%c ) b is capped at 0xFFFF (16 bits).
+strings.xml	LSLTipText_llModifyLand	#text	llModifyLand(integer action, integer brush) Modifies land using the specified action on the specified brush size of land
+strings.xml	LSLTipText_llMoveToTarget	#text	llMoveToTarget(vector target, float tau) Critically damps to target in tau seconds (if the script is physical)
+strings.xml	LSLTipText_llNavigateTo	#text	llNavigateTo(vector point, list options) For AI Character: Navigate to destination.
+strings.xml	LSLTipText_llOffsetTexture	#text	llOffsetTexture(float u, float v, integer face) Sets the texture u & v offsets for the chosen face or ALL_SIDES
+strings.xml	LSLTipText_llOpenRemoteDataChannel	#text	llOpenRemoteDataChannel() Creates a channel to listen for XML-RPC calls, and will trigger a remote_data event with channel id once it is available
+strings.xml	LSLTipText_llOverMyLand	#text	integer llOverMyLand(key id) Returns TRUE if id is over land owned by the script owner, otherwise FALSE
+strings.xml	LSLTipText_llOwnerSay	#text	llOwnerSay(string msg) Says msg to owner only. (Owner must be in the same region.)
+strings.xml	LSLTipText_llParcelMediaCommandList	#text	llParcelMediaCommandList(list command) Sends a list of commands, some with arguments, to a parcel to control the playback of movies and other media
+strings.xml	LSLTipText_llParcelMediaQuery	#text	list llParcelMediaQuery(list query) Returns a list containing results of the sent query
+strings.xml	LSLTipText_llParseString2List	#text	list llParseString2List(string src, list separators, list spacers) Breaks src into a list, discarding separators, keeping spacers (separators and spacers must be lists of strings, maximum of 8 each)
+strings.xml	LSLTipText_llParseStringKeepNulls	#text	list llParseStringKeepNulls(string src, list separators, list spacers) Breaks src into a list, discarding separators, keeping spacers, keeping any null values generated. (separators and spacers must be lists of strings, maximum of 8 each)
+strings.xml	LSLTipText_llParticleSystem	#text	llParticleSystem(list rules) Creates a particle system based on rules. An empty list removes the particle system. List format is [ rule1, data1, rule2, data2 . . . rulen, datan ]
+strings.xml	LSLTipText_llPassCollisions	#text	llPassCollisions(integer pass) If pass == TRUE, collisions are passed from children on to parents (default is FALSE)
+strings.xml	LSLTipText_llPassTouches	#text	llPassTouches(integer pass) If pass == TRUE, touches are passed from children on to parents
+strings.xml	LSLTipText_llPatrolPoints	#text	llPatrolPoints(list points, list options) For AI Character: Patrol a list of points.
+strings.xml	LSLTipText_llPlaySound	#text	llPlaySound(string sound, float volume) Plays attached sound once at volume (0.0 - 1.0)
+strings.xml	LSLTipText_llPlaySoundSlave	#text	llPlaySoundSlave(string sound, float volume) Plays attached sound once at volume (0.0 - 1.0), synced to next loop of most audible sync master
+strings.xml	LSLTipText_llPointAt	#text	llPointAt(vector pos) Makes agent that owns object point at pos
+strings.xml	LSLTipText_llPow	#text	float llPow(float base, float exponent) Returns the base raised to the power exponent, or returns 0 and triggers Math Error for imaginary results
+strings.xml	LSLTipText_llPreloadSound	#text	llPreloadSound(string sound) Preloads a sound on viewers within range
+strings.xml	LSLTipText_llPursue	#text	llPursue(key target, list options) For AI Character: Chase after a target.
+strings.xml	LSLTipText_llPushObject	#text	llPushObject(key id, vector impulse, vector ang_impulse, integer local) Applies impulse and ang_impulse to object id
+strings.xml	LSLTipText_llRefreshPrimURL	#text	llRefreshPrimURL() Reloads the web page shown on the sides of the object
+strings.xml	LSLTipText_llRegionSay	#text	llRegionSay(integer channel, string msg) Broadcasts msg on channel (not 0) that can be heard anywhere in the region by a script listening on channel
+strings.xml	LSLTipText_llRegionSayTo	#text	llRegionSayTo(key target, integer channel, string msg) Sends msg on channel (not DEBUG_CHANNEL) directly to prim or avatar target anywhere within the region.
+strings.xml	LSLTipText_llReleaseCamera	#text	llReleaseCamera(key avatar) Returns camera to agent avatar
+strings.xml	LSLTipText_llReleaseControls	#text	llReleaseControls() Stops taking inputs that were taken with llTakeControls
+strings.xml	LSLTipText_llReleaseURL	#text	llReleaseURL(string url) Releases the specified URL, it will no longer be usable
+strings.xml	LSLTipText_llRemoteDataReply	#text	llRemoteDataReply(key channel, key message_id, string sdata, integer idata) Sends an XML-RPC reply to message_id on channel with payload of string sdata and integer idata
+strings.xml	LSLTipText_llRemoteDataSetRegion	#text	llRemoteDataSetRegion() DEPRECATED! Please use llOpenRemoteDataChannel instead. If an object using remote data channels changes regions, you must call this function to reregister the remote data channels. This call is not needed if the prim does not change regions.
+strings.xml	LSLTipText_llRemoteLoadScript	#text	DEPRECATED! Please use llRemoteLoadScriptPin instead.
+strings.xml	LSLTipText_llRemoteLoadScriptPin	#text	llRemoteLoadScriptPin(key target, string name, integer pin, integer running, integer start_param) Copies script name onto target, if the owner of this scripted object can modify target and is in the same region, and the matching pin is used. If running == TRUE, starts the script with start_param
+strings.xml	LSLTipText_llRemoveFromLandBanList	#text	llRemoveFromLandBanList(key avatar) Removes avatar from the land ban list
+strings.xml	LSLTipText_llRemoveFromLandPassList	#text	llRemoveFromLandPassList(key avatar) Removes avatar from the land pass list
+strings.xml	LSLTipText_llRemoveInventory	#text	llRemoveInventory(string item) Removes the named inventory item
+strings.xml	LSLTipText_llRemoveVehicleFlags	#text	llRemoveVehicleFlags(integer flags) Removes the enabled bits in 'flags'
+strings.xml	LSLTipText_llRequestAgentData	#text	key llRequestAgentData(key id, integer data) Requests data about agent id. When data is available the dataserver event will be raised.
+strings.xml	LSLTipText_llRequestDisplayName	#text	key llRequestDisplayName(key id) Requests name of an avatar. When data is available the dataserver event will be raised.
+strings.xml	LSLTipText_llRequestInventoryData	#text	key llRequestInventoryData(string name) Requests data from object's inventory object. When data is available the dataserver event will be raised.
+strings.xml	LSLTipText_llRequestPermissions	#text	llRequestPermissions(key agent, integer perm) Asks the agent for permission to run certain classes of functions
+strings.xml	LSLTipText_llRequestSecureURL	#text	key llRequestSecureURL() Requests one HTTPS:// (SSL) url for use by this object. An http_request event is triggered with the results.
+strings.xml	LSLTipText_llRequestSimulatorData	#text	key llRequestSimulatorData(string simulator, integer data) Requests data about simulator. When data is available the dataserver event will be raised.
+strings.xml	LSLTipText_llRequestURL	#text	key llRequestURL() Requests one HTTP:// url for use by this object. An http_request event is triggered with the results.
+strings.xml	LSLTipText_llRequestUsername	#text	key llRequestUsername(key id) Requests single-word username of an avatar. When data is available the dataserver event will be raised.
+strings.xml	LSLTipText_llResetLandBanList	#text	llResetLandBanList() Removes all Residents from the land ban list
+strings.xml	LSLTipText_llResetLandPassList	#text	llResetLandPassList() Removes all Residents from the land access/pass list
+strings.xml	LSLTipText_llResetOtherScript	#text	llResetOtherScript(string name) Resets script name
+strings.xml	LSLTipText_llResetScript	#text	llResetScript() Resets the script
+strings.xml	LSLTipText_llResetTime	#text	llResetTime() Sets the script timer to zero
+strings.xml	LSLTipText_llRezAtRoot	#text	llRezAtRoot(string inventory, vector pos, vector vel, rotation rot, integer param) Instantiates owner's inventory object rotated to rot with its root at pos, moving at vel, using param as the start parameter
+strings.xml	LSLTipText_llRezObject	#text	llRezObject(string inventory, vector pos, vector vel, rotation rot, integer param) Instantiates owner's inventory object at pos with velocity vel and rotation rot with start parameter param
+strings.xml	LSLTipText_llRot2Angle	#text	float llRot2Angle(rotation rot) Returns the rotation angle represented by rot
+strings.xml	LSLTipText_llRot2Axis	#text	vector llRot2Axis(rotation rot) Returns the rotation axis represented by rot
+strings.xml	LSLTipText_llRot2Euler	#text	vector llRot2Euler(rotation q) Returns the Euler representation (roll, pitch, yaw) of q
+strings.xml	LSLTipText_llRot2Fwd	#text	vector llRot2Fwd(rotation q) Returns the forward vector defined by q
+strings.xml	LSLTipText_llRot2Left	#text	vector llRot2Left(rotation q) Returns the left vector defined by q
+strings.xml	LSLTipText_llRot2Up	#text	vector llRot2Up(rotation q) Returns the up vector defined by q
+strings.xml	LSLTipText_llRotBetween	#text	rotation llRotBetween(vector v1, vector v2) Returns the rotation to rotate v1 to v2
+strings.xml	LSLTipText_llRotLookAt	#text	llRotLookAt(rotation target, float strength, float damping) Causes object to point its forward axis towards target
+strings.xml	LSLTipText_llRotTarget	#text	integer llRotTarget(rotation rot, float error) Set rotations with error of rot as a rotational target and return an ID for the rotational target
+strings.xml	LSLTipText_llRotTargetRemove	#text	llRotTargetRemove(integer number) Removes rotational target number registered with llRotTarget
+strings.xml	LSLTipText_llRotateTexture	#text	llRotateTexture(float rotation, integer face) Sets the texture rotation for the chosen face
+strings.xml	LSLTipText_llRound	#text	integer llRound(float val) Returns val rounded to the nearest integer
+strings.xml	LSLTipText_llSHA1String	#text	string llSHA1String(string src) Returns a string of 40 hex characters that is the SHA1 security Hash of src
+strings.xml	LSLTipText_llSameGroup	#text	integer llSameGroup(key id) Returns TRUE if avatar id is in the same region and has the same active group, otherwise FALSE
+strings.xml	LSLTipText_llSay	#text	llSay(integer channel, string msg) Says the text of msg on channel
+strings.xml	LSLTipText_llScaleTexture	#text	llScaleTexture(float u, float v, integer face) Sets the texture u & v scales for the chosen face or ALL_SIDES
+strings.xml	LSLTipText_llScriptDanger	#text	integer llScriptDanger(vector pos) Returns TRUE if pos is over public land, sandbox land, land that doesn't allow everyone to edit and build, or land that doesn't allow outside scripts
+strings.xml	LSLTipText_llScriptProfiler	#text	llScriptProfiler(integer flags) Enabled or disables script profiling options. Currently only supports PROFILE_SCRIPT_MEMORY (mono only) and PROFILE_NONE. MAY SIGNIFICANTLY REDUCE SCRIPT PERFORMANCE!
+strings.xml	LSLTipText_llSendRemoteData	#text	key llSendRemoteData(key channel, string dest, integer idata, string sdata) Sends an XML-RPC request to dest through channel with payload of channel (in a string), integer idata and string sdata. Returns a key that is the message_id for the resulting remote_data events.
+strings.xml	LSLTipText_llSensor	#text	llSensor(string name, key id, integer type, float range, float arc) Performs a single scan for name and id with type (AGENT, ACTIVE, PASSIVE, and/or SCRIPTED) within range meters and arc radians of forward vector (name, id, and/or keytype can be empty or 0)
+strings.xml	LSLTipText_llSensorRemove	#text	llSensorRemove() Removes the sensor setup by llSensorRepeat
+strings.xml	LSLTipText_llSensorRepeat	#text	llSensorRepeat(string name, key id, integer type, float range, float arc, float rate) Sets a callback for name and id with type (AGENT, ACTIVE, PASSIVE, and/or SCRIPTED) within range meters and arc radians of forward vector (name, id, and/or keytype can be empty or 0) and repeats every rate seconds
+strings.xml	LSLTipText_llSetAlpha	#text	llSetAlpha(float alpha, integer face) Sets the alpha on face
+strings.xml	LSLTipText_llSetAngularVelocity	#text	llSetAngularVelocity(vector angular_velocity, integer local) Sets an objects angular velocity, in local coords if local == TRUE (if the script is physical)
+strings.xml	LSLTipText_llSetBuoyancy	#text	llSetBuoyancy(float buoyancy) Sets the buoyancy of the task or object (0 is disabled, < 1.0 sinks, 1.0 floats, > 1.0 rises)
+strings.xml	LSLTipText_llSetCameraAtOffset	#text	llSetCameraAtOffset(vector offset) Sets the point the camera is looking at to offset for avatars that sit on the object
+strings.xml	LSLTipText_llSetCameraEyeOffset	#text	llSetCameraEyeOffset(vector offset) Sets the camera eye offset for avatars that sit on the object
+strings.xml	LSLTipText_llSetCameraParams	#text	llSetCameraParams(list rules) Sets multiple camera parameters at once. List format is [ rule1, data1, rule2, data2 . . . rulen, datan ]
+strings.xml	LSLTipText_llSetClickAction	#text	llSetClickAction(integer action) Sets the action performed when a prim is clicked upon
+strings.xml	LSLTipText_llSetColor	#text	llSetColor(vector color, integer face) Sets the color on face of the prim
+strings.xml	LSLTipText_llSetContentType	#text	llSetContentType(key id, integer content_type)
+strings.xml	LSLTipText_llSetDamage	#text	llSetDamage(float damage) Sets the amount of damage that will be done when this object hits an avatar.
+strings.xml	LSLTipText_llSetForce	#text	llSetForce(vector force, integer local) Applies force to the object (if the script is physical), in local coords if local == TRUE
+strings.xml	LSLTipText_llSetForceAndTorque	#text	llSetForceAndTorque(vector force, vector torque, integer local) Sets the force and torque of object (if the script is physical), in local coords if local == TRUE
+strings.xml	LSLTipText_llSetHoverHeight	#text	llSetHoverHeight(float height, integer water, float tau) Critically damps to a height above the ground (or water) in tau seconds
+strings.xml	LSLTipText_llSetInventoryPermMask	#text	llSetInventoryPermMask(string item, integer mask, integer value) Sets the given permission mask to the new value on the inventory item (requires God Mode)
+strings.xml	LSLTipText_llSetKeyframedMotion	#text	llSetKeyframedMotion(list keyframes, list options) Requests that a nonphysical object be keyframed according to keyframe list.
+strings.xml	LSLTipText_llSetLinkAlpha	#text	llSetLinkAlpha(integer linknumber, float alpha, integer face) If a prim exists in the link chain at linknumber, sets face to alpha
+strings.xml	LSLTipText_llSetLinkCamera	#text	llSetLinkCamera(integer link, vector eye, vector at)
+strings.xml	LSLTipText_llSetLinkColor	#text	llSetLinkColor(integer linknumber, vector color, integer face) Sets face to color if a task exists in the link chain at linknumber
+strings.xml	LSLTipText_llSetLinkMedia	#text	llSetLinkMedia(integer link, integer face, list params) Set the media params for a particular face on linked prim. List is a set of name/value pairs (in no particular order). The possible names are below, along with the types of values and what they mean. If media is not already on this object, add it. Params not specified are unchanged, or if new media is added set to the default specified.
+strings.xml	LSLTipText_llSetLinkPrimitiveParams	#text	llSetLinkPrimitiveParams(integer linknumber, list rules) Sets primitive parameters for linknumber based on rules
+strings.xml	LSLTipText_llSetLinkPrimitiveParamsFast	#text	llSetLinkPrimitiveParamsFast(integer linknumber,list rules) Set primitive parameters for linknumber based on rules.
+strings.xml	LSLTipText_llSetLinkTexture	#text	llSetLinkTexture(integer linknumber, string texture, integer face) Sets the texture of face for a task that exists in the link chain at linknumber
+strings.xml	LSLTipText_llSetLinkTextureAnim	#text	llSetLinkTextureAnim(integer link, integer mode, integer face, integer sizex, integer sizey, float start, float length, float rate) Animate the texture on the specified prim's face/faces.
+strings.xml	LSLTipText_llSetLocalRot	#text	llSetLocalRot(rotation rot) Sets the rotation of a child prim relative to the root prim
+strings.xml	LSLTipText_llSetMemoryLimit	#text	integer llSetMemoryLimit(integer mem)
+strings.xml	LSLTipText_llSetObjectDesc	#text	llSetObjectDesc(string name) Sets the prim's description
+strings.xml	LSLTipText_llSetObjectName	#text	llSetObjectName(string name) Sets the prim's name to the name parameter
+strings.xml	LSLTipText_llSetObjectPermMask	#text	llSetObjectPermMask(integer mask, integer value) Sets the given permission mask to the new value on the root object the task is attached to (requires God Mode)
+strings.xml	LSLTipText_llSetParcelMusicURL	#text	llSetParcelMusicURL(string url) Sets the streaming audio URL for the parcel which the object is on
+strings.xml	LSLTipText_llSetPayPrice	#text	llSetPayPrice(integer price, list quick_pay_buttons) Sets the default amount on the dialog that appears when someone chooses to pay this prim
+strings.xml	LSLTipText_llSetPhysicsMaterial	#text	llSetPhysicsMaterial(integer flags, float gravity_multiplier, float restitution, float friction, float density ) Sets the requested attributes of the root object's physics material.
+strings.xml	LSLTipText_llSetPos	#text	llSetPos(vector pos) Moves the object or prim towards pos without using physics (if the script isn't physical)
+strings.xml	LSLTipText_llSetPrimMediaParams	#text	llSetPrimMediaParams(integer face, list params) Sets the media params for a particular face on an object. If media is not already on this object, add it. List is a set of name/value pairs in no particular order. Params not specified are unchanged, or if new media is added then set to the default specified. The possible names are below, along with the types of values and what they mean.
+strings.xml	LSLTipText_llSetPrimURL	#text	llSetPrimURL(string url) Updates the URL for the web page shown on the sides of the object
+strings.xml	LSLTipText_llSetPrimitiveParams	#text	llSetPrimitiveParams(list rules) Sets the prim's parameters according to rules
+strings.xml	LSLTipText_llSetRegionPos	#text	integer llSetRegionPos(vector pos) Sets the position anywhere within the region (if the object isn't physical)
+strings.xml	LSLTipText_llSetRemoteScriptAccessPin	#text	llSetRemoteScriptAccessPin(integer pin) If pin is set to a non-zero number, allows a prim to have scripts remotely loaded via llRemoteLoadScriptPin when it passes in the correct pin. Otherwise, llRemoteLoadScriptPin is ignored.
+strings.xml	LSLTipText_llSetRot	#text	llSetRot(rotation rot) Sets the rotation
+strings.xml	LSLTipText_llSetScale	#text	llSetScale(vector scale) Sets the scale of the prim
+strings.xml	LSLTipText_llSetScriptState	#text	llSetScriptState(string name, integer run) Sets the running state of the specified script
+strings.xml	LSLTipText_llSetSitText	#text	llSetSitText(string text) Displays text rather than the default 'Sit Here' in the pie menu
+strings.xml	LSLTipText_llSetSoundQueueing	#text	llSetSoundQueueing(integer queue) Sets whether attached sounds wait for the current sound to finish (If queue == TRUE then queuing is enabled, if FALSE queuing is disabled [default])
+strings.xml	LSLTipText_llSetSoundRadius	#text	llSetSoundRadius(float radius) Establishes a hard cut-off radius for audibility of scripted sounds (both attached and triggered)
+strings.xml	LSLTipText_llSetStatus	#text	llSetStatus(integer status, integer value) Sets status (STATUS_PHYSICS, STATUS_PHANTOM, STATUS_BLOCK_GRAB, STATUS_BLOCK_GRAB_OBJECT, STATUS_ROTATE_X, STATUS_ROTATE_Y, and/or STATUS_ROTATE_Z) to value
+strings.xml	LSLTipText_llSetText	#text	llSetText(string text, vector color, float alpha) Displays text that hovers over the prim with specific color and translucency specified with alpha
+strings.xml	LSLTipText_llSetTexture	#text	llSetTexture(string texture, integer face) Sets the texture of face or ALL_SIDES
+strings.xml	LSLTipText_llSetTextureAnim	#text	llSetTextureAnim(integer mode, integer face, integer sizex, integer sizey, float start, float length, float rate) Animates the texture on the specified face/faces
+strings.xml	LSLTipText_llSetTimerEvent	#text	llSetTimerEvent(float sec) Causes the timer event to be triggered a maximum of once every sec seconds
+strings.xml	LSLTipText_llSetTorque	#text	llSetTorque(vector torque, integer local) Sets the torque of object (if the script is physical), in local coords if local == TRUE
+strings.xml	LSLTipText_llSetTouchText	#text	llSetTouchText(string text) Displays text rather than the default 'Touch' in the pie menu
+strings.xml	LSLTipText_llSetVehicleFlags	#text	llSetVehicleFlags(integer flags) Sets the enabled bits in 'flags'
+strings.xml	LSLTipText_llSetVehicleFloatParam	#text	llSetVehicleFloatParam(integer param, float value) Sets the specified vehicle float parameter
+strings.xml	LSLTipText_llSetVehicleRotationParam	#text	llSetVehicleVectorParam(integer param, rotation rot) Sets the specified vehicle rotation parameter
+strings.xml	LSLTipText_llSetVehicleType	#text	llSetVehicleType(integer type) Sets the vehicle to one of the default types
+strings.xml	LSLTipText_llSetVehicleVectorParam	#text	llSetVehicleVectorParam(integer param, vector vec) Sets the specified vehicle vector parameter
+strings.xml	LSLTipText_llSetVelocity	#text	llSetVelocity(vector velocity, integer local) Sets an objects velocity, in local coords if local == TRUE (if the script is physical)
+strings.xml	LSLTipText_llShout	#text	llShout(integer channel, string msg) Shouts the text of msg on channel
+strings.xml	LSLTipText_llSin	#text	float llSin(float theta) Returns the sine of theta (theta in radians)
+strings.xml	LSLTipText_llSitTarget	#text	llSitTarget(vector offset, rotation rot) Sets the sit location for the prim. If offset == <0,0,0> then the sit target is removed.
+strings.xml	LSLTipText_llSleep	#text	llSleep(float sec) Puts the script to sleep for sec seconds
+strings.xml	LSLTipText_llSound	#text	llSound(string sound, float volume, integer queue, integer loop) Plays sound at volume and whether it should loop or not.
+strings.xml	LSLTipText_llSoundPreload	#text	llSoundPreload(string sound) Preloads a sound on viewers within range
+strings.xml	LSLTipText_llSqrt	#text	float llSqrt(float val) Returns the square root of val, or returns 0 and triggers a Math Error for imaginary results
+strings.xml	LSLTipText_llStartAnimation	#text	llStartAnimation(string anim) Starts animation anim for agent that granted PERMISSION_TRIGGER_ANIMATION if the permission has not been revoked
+strings.xml	LSLTipText_llStopAnimation	#text	llStopAnimation(string anim) Stops animation anim for agent that granted permission
+strings.xml	LSLTipText_llStopHover	#text	llStopHover() Stops hovering to a height
+strings.xml	LSLTipText_llStopLookAt	#text	llStopLookAt() Stops causing object to point at a target
+strings.xml	LSLTipText_llStopMoveToTarget	#text	llStopMoveToTarget() Stops critically damped motion
+strings.xml	LSLTipText_llStopPointAt	#text	llStopPointAt() Stops pointing agent that owns object
+strings.xml	LSLTipText_llStopSound	#text	llStopSound() Stops currently attached sound
+strings.xml	LSLTipText_llStringLength	#text	integer llStringLength(string str) Returns the length of string
+strings.xml	LSLTipText_llStringToBase64	#text	string llStringToBase64(string str) Converts a string to the Base64 representation of the string
+strings.xml	LSLTipText_llStringTrim	#text	string llStringTrim(string src, integer trim_type) Trims the leading and/or trailing white spaces from a string. trim_type can be STRING_TRIM, STRING_TRIM_HEAD or STRING_TRIM_TAIL.
+strings.xml	LSLTipText_llSubStringIndex	#text	integer llSubStringIndex(string source, string pattern) Returns an integer that is the index in source where pattern first appears. (Returns -1 if not found)
+strings.xml	LSLTipText_llTakeCamera	#text	llTakeCamera(key avatar) Moves avatar's viewpoint to task
+strings.xml	LSLTipText_llTakeControls	#text	llTakeControls(integer controls, integer accept, integer pass_on) Allows for intercepting keyboard and mouse clicks from the agent the script has permissions for
+strings.xml	LSLTipText_llTan	#text	float llTan(float theta) Returns the tangent of theta (theta in radians)
+strings.xml	LSLTipText_llTarget	#text	integer llTarget(vector position, float range) Sets positions within range of position as a target and return an ID for the target
+strings.xml	LSLTipText_llTargetOmega	#text	llTargetOmega(vector axis, float spinrate, float gain) Rotates the object around axis at spinrate with strength gain
+strings.xml	LSLTipText_llTargetRemove	#text	llTargetRemove(integer number) Removes positional target number registered with llTarget
+strings.xml	LSLTipText_llTeleportAgentHome	#text	llTeleportAgentHome(key id) Teleports avatar on the owner's land to their home location without any warning
+strings.xml	LSLTipText_llTextBox	#text	llTextBox(key avatar, string message, integer chat_channel) Shows a window on the avatar's screen with the message. It contains a text box for input, and if entered that text is chatted on chat_channel.
+strings.xml	LSLTipText_llToLower	#text	string llToLower(string src) Returns a string that is src with all lower-case characters
+strings.xml	LSLTipText_llToUpper	#text	string llToUpper(string src) Returns a string that is src with all upper-case characters
+strings.xml	LSLTipText_llTransferLindenDollars	#text	key llTransferLindenDollars(key destination, integer amount) Transfer amount of linden dollars (L$) from script owner to destination. Returns a key to a corresponding transaction_result event for the success of the transfer.
+strings.xml	LSLTipText_llTriggerSound	#text	llTriggerSound(string sound, float volume) Plays sound at volume (0.0 - 1.0), centered at but not attached to object
+strings.xml	LSLTipText_llTriggerSoundLimited	#text	llTriggerSoundLimited(string sound, float volume, vector top_north_east, vector bottom_south_west) Plays sound at volume (0.0 - 1.0), centered at but not attached to object, limited to the box defined by vectors top_north_east and bottom_south_west
+strings.xml	LSLTipText_llUnSit	#text	key llUnSit(key id) If avatar identified by id is sitting on the object the script is attached to or is over land owned by the object's owner, the avatar is forced to stand up
+strings.xml	LSLTipText_llUnescapeURL	#text	string llUnescapeURL(string url) Returns an unescaped/ unencoded version of url, replacing %20 with spaces etc.
+strings.xml	LSLTipText_llUpdateCharacter	#text	llUpdateCharacter(list options) Change the AI Character's settings.
+strings.xml	LSLTipText_llVecDist	#text	float llVecDist(vector v1, vector v2) Returns the 3D distance between v1 and v2
+strings.xml	LSLTipText_llVecMag	#text	float llVecMag(vector v) Returns the magnitude of v
+strings.xml	LSLTipText_llVecNorm	#text	vector llVecNorm(vector v) Returns the v normalized
+strings.xml	LSLTipText_llVolumeDetect	#text	llVolumeDetect(integer detect) If detect = TRUE, object works much like Phantom, but triggers collision_start and collision_end events when other objects start and stop interpenetrating. Must be applied to the root prim.
+strings.xml	LSLTipText_llWanderWithin	#text	llWanderWithin(vector center, float radius, list options) For AI Character: Wander within a specified volume.
+strings.xml	LSLTipText_llWater	#text	float llWater(vector offset) Returns the water height below the object position + offset
+strings.xml	LSLTipText_llWhisper	#text	llWhisper(integer channel, string msg) Whispers the text of msg on channel
+strings.xml	LSLTipText_llWind	#text	vector llWind(vector offset) Returns the wind velocity at the object position + offset
+strings.xml	LSLTipText_llXorBase64Strings	#text	string llXorBase64Strings(string s1, string s2) DEPRECATED! Please use llXorBase64StringsCorrect instead. Incorrectly performs an exclusive or on two Base64 strings and returns a Base64 string. s2 repeats if it is shorter than s1. Retained for backwards compatability.
+strings.xml	LSLTipText_llXorBase64StringsCorrect	#text	string llXorBase64StringsCorrect(string s1, string s2) Correctly performs an exclusive or on two Base64 strings and returns a Base64 string. s2 repeats if it is shorter than s1.
+strings.xml	LocalTime	#text	[month, datetime, local] [day, datetime, local] [year, datetime, local] [hour, datetime, local]:[min, datetime, local]:[second,datetime, local]
+strings.xml	PAD_BUTTON0	#text	PAD_BUTTON0
+strings.xml	PAD_BUTTON1	#text	PAD_BUTTON1
+strings.xml	PAD_BUTTON10	#text	PAD_BUTTON10
+strings.xml	PAD_BUTTON11	#text	PAD_BUTTON11
+strings.xml	PAD_BUTTON12	#text	PAD_BUTTON12
+strings.xml	PAD_BUTTON13	#text	PAD_BUTTON13
+strings.xml	PAD_BUTTON14	#text	PAD_BUTTON14
+strings.xml	PAD_BUTTON15	#text	PAD_BUTTON15
+strings.xml	PAD_BUTTON2	#text	PAD_BUTTON2
+strings.xml	PAD_BUTTON3	#text	PAD_BUTTON3
+strings.xml	PAD_BUTTON4	#text	PAD_BUTTON4
+strings.xml	PAD_BUTTON5	#text	PAD_BUTTON5
+strings.xml	PAD_BUTTON6	#text	PAD_BUTTON6
+strings.xml	PAD_BUTTON7	#text	PAD_BUTTON7
+strings.xml	PAD_BUTTON8	#text	PAD_BUTTON8
+strings.xml	PAD_BUTTON9	#text	PAD_BUTTON9
+strings.xml	PAD_CENTER	#text	PAD_CENTER
+strings.xml	PAD_DEL	#text	PAD_DEL
+strings.xml	PAD_DIVIDE	#text	PAD_DIVIDE
+strings.xml	PAD_DOWN	#text	PAD_DOWN
+strings.xml	PAD_END	#text	PAD_END
+strings.xml	PAD_Enter	#text	PAD_Enter
+strings.xml	PAD_HOME	#text	PAD_HOME
+strings.xml	PAD_INS	#text	PAD_INS
+strings.xml	PAD_LEFT	#text	PAD_LEFT
+strings.xml	PAD_PGDN	#text	PAD_PGDN
+strings.xml	PAD_PGUP	#text	PAD_PGUP
+strings.xml	PAD_RIGHT	#text	PAD_RIGHT
+strings.xml	PAD_UP	#text	PAD_UP
+strings.xml	PanelDirEventsDateText	#text	[mthnum,datetime,slt]/[day,datetime,slt]
+strings.xml	PgDn	#text	PgDn
+strings.xml	PgUp	#text	PgUp
+strings.xml	SECOND_LIFE	#text	Second Life
+strings.xml	SLappAgentIM	#text	IM
+strings.xml	Shift	#text	Shift
+strings.xml	Space	#text	Space
+strings.xml	Tab	#text	Tab
+strings.xml	UserDictionary	#text	[User]
+strings.xml	dateTimeDayFormat	#text	[MDAY]
+strings.xml	no_voice_morphing_faq_url	#text	https://lindenlab.freshdesk.com/support/solutions/articles/31000173560-webrtc-update-for-voice-chat-faq/
+strings.xml	premium_voice_morphing_url	#text	https://secondlife.com/destination/voice-morphing-premium
+strings.xml	voice_morphing_url	#text	https://secondlife.com/destination/voice-island

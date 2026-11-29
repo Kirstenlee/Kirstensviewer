@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_test_textbox"><text_editor name="test_text_editor" tool_tip="テキストエディタ">テキストエディタ</text_editor><text_editor name="long_text_editor" tool_tip="テキストエディタ">
+Text Editor
+with multiple
+lines of text
+and hence a
+scroll bar
+  </text_editor><text_editor name="blob_text_editor" tool_tip="テキストエディタ">
+Second Life brought to you by Kirstenlee Cinquetti.
+  </text_editor><text_editor name="monospace_text_editor" tool_tip="テキストエディタ">
+Text Editor
+with multiple
+lines of text
+and hence a
+scroll bar gjyrrr
+  </text_editor><text_editor name="monospace_text_editor1" tool_tip="テキストエディタ">
+Text Editor
+with multiple
+lines of text
+and hence a
+scroll bar gjyrrr
+  </text_editor><text_editor name="sansserif_text_editor" tool_tip="テキストエディタ">
+Text Editor
+with multiple
+lines of text
+and hence a
+scroll bar gjyrrr
+  </text_editor></floater>

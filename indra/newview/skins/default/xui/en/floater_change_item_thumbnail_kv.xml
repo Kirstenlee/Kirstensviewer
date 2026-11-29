@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_resize="false"
+ height="540"
+ layout="topleft"
+ name="change_item_thumbnail"
+ help_topic="change_item_thumbnail"
+ title="Change Item Image"
+ width="340">
+
+ <!-- The S24 Change Image window: the same floater class (LLFloaterChangeItemThumbnail) and the same control names. One
+      custom-drawn view (kvchangeimage.cpp) draws the window and presses the six buttons kept below as hidden state; the real
+      thumbnail control and item icon are placed by the view. The floater is sized by its draw() from what the view wants. -->
+ <floater.string name="multiple_item_names">Multiple items selected</floater.string>
+ <floater.string name="title_item_thumbnail">Change Item Image</floater.string>
+ <floater.string name="title_folder_thumbnail">Change Folder Image</floater.string>
+ <floater.string name="tooltip_upload_local">Upload from computer</floater.string>
+ <floater.string name="tooltip_upload_snapshot">Use snapshot tool</floater.string>
+ <floater.string name="tooltip_use_texture">Choose texture</floater.string>
+ <floater.string name="tooltip_copy_to_clipboard">Copy to clipboard</floater.string>
+ <floater.string name="tooltip_paste_from_clipboard">Paste from clipboard</floater.string>
+ <floater.string name="tooltip_remove_image">Remove image</floater.string>
+
+ <kv_changeimage_view
+  follows="all"
+  height="518"
+  layout="topleft"
+  left="0"
+  name="changeimage_view"
+  top="22"
+  width="340" />
+
+ <!-- the real picture and icon, declared after the view so they draw in front of its backdrop; the view moves them into place -->
+ <thumbnail
+  name="item_thumbnail"
+  fallback_image="Thumbnail_Fallback"
+  follows="top|left"
+  layout="topleft"
+  left="42"
+  top="100"
+  height="256"
+  width="256" />
+ <icon
+  follows="top|left"
+  height="16"
+  image_name="Inv_Object"
+  layout="topleft"
+  left="22"
+  mouse_opaque="false"
+  name="item_type_icon"
+  top="40"
+  width="16" />
+
+ <panel
+  follows="left|top"
+  height="10"
+  width="10"
+  layout="topleft"
+  left="0"
+  top="0"
+  name="state_holder"
+  visible="false">
+  <text name="item_name" layout="topleft" height="19" width="200" use_ellipses="true" />
+  <text name="multiple_lbl" layout="topleft" height="19" width="200" visible="false" />
+  <text name="tooltip_text" layout="topleft" height="17" width="200" />
+  <button height="20" width="20" layout="topleft" name="upload_local" />
+  <button height="20" width="20" layout="topleft" name="upload_snapshot" />
+  <button height="20" width="20" layout="topleft" name="use_texture" />
+  <button height="20" width="20" layout="topleft" name="copy_to_clipboard" />
+  <button height="20" width="20" layout="topleft" name="paste_from_clipboard" />
+  <button height="20" width="20" layout="topleft" name="remove_image" />
+ </panel>
+</floater>

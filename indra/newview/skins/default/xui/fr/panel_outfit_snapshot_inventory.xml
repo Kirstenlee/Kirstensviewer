@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_outfit_snapshot_inventory"><text name="title">Inventaire</text><button name="cancel_btn" label="Annuler" /></panel>

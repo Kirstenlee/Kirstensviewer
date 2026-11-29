@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_notes" label="Noter og privatliv"><button name="notes_save_changes" label="Gem" /><button name="notes_discard_changes" label="Kassér" /><text name="status_message" value="Skriv noter om denne person her. Ingen andre kan se dine noter." /></panel>

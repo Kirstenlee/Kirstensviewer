@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Outfit Gallery"><text name="no_outfits_txt">搜尋中...</text><string name="outfit_photo_string">「[OUTFIT_NAME]」裝扮的照片</string><string name="no_outfits_msg">你還沒有任何裝扮。試試[secondlife:///app/search/all/ 搜尋]</string><string name="no_matched_outfits_msg">沒有相符的項目。</string></panel>

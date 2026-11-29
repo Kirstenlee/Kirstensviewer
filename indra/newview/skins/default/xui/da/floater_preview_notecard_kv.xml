@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview notecard" title="NOTE:"><floater.string name="no_object">Kunne ikke finde objekt som indeholder denne note.</floater.string><floater.string name="not_allowed">Du har ikke rettigheder til at se denne note.</floater.string><button name="Edit" label="Redigér..." /><button name="Save" label="Gem" /><button name="Delete" label="Slet" /><text_editor name="Notecard Editor">Henter...</text_editor><floater.string name="Title">Eksempelvisning af note: [NAME]</floater.string></floater>

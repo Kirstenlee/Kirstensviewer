@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="已記住的使用者名稱"><button name="forget" label="忘記" label_selected="忘記" /><check_box name="delete_data" label="一併刪除此使用者名稱的本機資料" tool_tip="刪除本機檔案：聊天記錄、上次工作階段螢幕截圖、瀏覽器 Cookie、傳送記錄、工具列設定等。部分本機檔案由各網格共用。" /></floater>

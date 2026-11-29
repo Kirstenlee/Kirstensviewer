@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview_conversation" title="SAMTALE:"><panel name="chat_service_loading"><text name="chat_service_loading_text" value="Henter..." /></panel><floater.string name="Title">SAMTALE: [NAME]</floater.string><text name="page_label" value="Side" /></floater>

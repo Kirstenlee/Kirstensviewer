@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="simple_snapshot" title="ISTANTANEA ELEMENTO"><button name="save_btn" label="Salva" /><button name="cancel_btn" label="Annulla" /><button name="new_snapshot_btn" label="Scatta foto" /></floater>

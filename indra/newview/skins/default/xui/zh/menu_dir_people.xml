@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Dir People"><menu_item_call name="View Profile" label="查看完整個人檔案" /></context_menu>

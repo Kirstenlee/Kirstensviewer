@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ can_close="false"
+ can_minimize="false"
+ can_tear_off="false"
+ height="245"
+ layout="topleft"
+ name="outgoing call"
+ help_topic="outgoing_call"
+ sound_flags="0"
+ save_dock_state="true"
+ title="CALLING"
+ width="300">
+    <kv_pick_view
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="0"
+     width="300"
+     height="220"
+     mouse_opaque="false"
+     name="call_view" />
+    <floater.string
+     name="lifetime">
+        5
+    </floater.string>
+    <floater.string
+     name="localchat">
+        Nearby Voice Chat
+    </floater.string>
+    <floater.string
+     name="anonymous">
+        anonymous
+    </floater.string>
+    <floater.string
+     name="VoiceInviteP2P">
+        is calling.
+    </floater.string>
+    <floater.string
+     name="VoiceInviteAdHoc">
+        has joined a Voice Chat call with a conference chat.
+    </floater.string>
+    <avatar_icon
+     enabled="false"
+     image_name="icon_avatar_online.tga"
+     layout="topleft" left="118" top="30" width="64" height="64" />
+    <group_icon
+     enabled="false"
+     layout="topleft" left="118" top="30" width="64" height="64" />
+    <text
+     font="SansSerifLarge"
+     layout="topleft"
+     name="connecting"
+     visible="false"
+     word_wrap="true"
+     parse_urls="false" left="10" top="102" width="280" height="40" halign="center">
+Connecting to [CALLEE_NAME]
+    </text>
+    <text
+     font="SansSerifLarge"
+     layout="topleft"
+     name="calling"
+     word_wrap="true"
+     parse_urls="false" left="10" top="102" width="280" height="40" halign="center">
+Calling [CALLEE_NAME]
+    </text>
+    <text
+     font="SansSerifLarge"
+     layout="topleft"
+     name="noanswer"
+     word_wrap="true" left="10" top="102" width="280" height="40" halign="center">
+No Answer.  Please try again later.
+    </text>
+  <text
+   font="SansSerifLarge"
+   layout="topleft"
+   name="nearby"
+   word_wrap="true"
+   parse_urls="false" left="10" top="102" width="280" height="40" halign="center">
+    You have been disconnected from [VOICE_CHANNEL_NAME].  [RECONNECT_NEARBY]
+  </text>
+  <text
+   font="SansSerifLarge"
+   layout="topleft"
+   name="nearby_P2P_by_other"
+   word_wrap="true"
+   parse_urls="false" left="10" top="102" width="280" height="40" halign="center">
+    Your call has ended.  [RECONNECT_NEARBY]
+  </text>
+  <text
+   font="SansSerifLarge"
+   layout="topleft"
+   name="nearby_P2P_by_agent"
+   word_wrap="true"
+   parse_urls="false" left="10" top="102" width="280" height="40" halign="center">
+    You have ended the call.  [RECONNECT_NEARBY]
+  </text>
+  <text
+     font="SansSerif"
+     layout="topleft"
+     name="leaving"
+     word_wrap="true"
+     parse_urls="false" left="10" top="144" width="280" height="34" halign="center">
+Leaving [CURRENT_CHAT].
+    </text>
+  <button
+     label="Cancel"
+     label_selected="Cancel"
+     layout="topleft"
+     name="Cancel" left="90" top="182" width="120" height="28" />
+</floater>

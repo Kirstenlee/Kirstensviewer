@@ -1,0 +1,3253 @@
+# German words for text drawn by code: english<TAB>context<TAB>translation
+mention		Erwähnung
+link		Link
+Widen this list		Diese Liste verbreitern
+ACTIVE		AKTIV
+LOG		PROTOKOLL
+Conversation log and saved history		Unterhaltungsprotokoll und gespeicherter Verlauf
+Narrow this list		Diese Liste verschmälern
+PINNED		ANGEHEFTET
+HERE		HIER
+GROUPS AND CONFERENCES		GRUPPEN UND KONFERENZEN
+PEOPLE		PERSONEN
+1 person nearby		1 Person in der Nähe
+[COUNT] people nearby		[COUNT] Personen in der Nähe
+Draft:		Entwurf:
+OWN WINDOW		EXTRAFENSTER
+UNPIN		LÖSEN
+PIN		PINNEN
+Keep this conversation at the top of the list		Diese Unterhaltung oben in der Liste halten
+Start a conversation		Unterhaltung beginnen
+Sort, preferences, log and translation		Sortierung, Einstellungen, Protokoll und Übersetzung
+TALK		REDEN
+HOLD TO SPEAK		ZUM REDEN HALTEN
+Speak with your microphone		Über Ihr Mikrofon sprechen
+Everyone within chat range		Alle in Chat-Reichweite
+Private conversation		Private Unterhaltung
+Online		Online
+Offline		Offline
+Group conversation		Gruppenunterhaltung
+Conference		Konferenz
+voice on		Voice an
+End this conversation		Diese Unterhaltung beenden
+PUT BACK		ZURÜCKHOLEN
+CARD		INFOKARTE
+Show or hide the person's card		Infokarte der Person ein- oder ausblenden
+Show or hide the people in this conversation		Teilnehmer dieser Unterhaltung ein- oder ausblenden
+HISTORY		VERLAUF
+Saved history of this conversation		Gespeicherter Verlauf dieser Unterhaltung
+FIND		SUCHEN
+Find in this conversation		In dieser Unterhaltung suchen
+VIEW		ANSICHT
+How messages are shown		Darstellung der Nachrichten
+PERSON		PERSON
+Actions on this person		Aktionen für diese Person
+ADD		EINLADEN
+Add someone to this conversation		Jemanden zu dieser Unterhaltung hinzufügen
+HANG UP		AUFLEGEN
+CALL		ANRUFEN
+WHISPER		FLÜSTERN
+SAY		SAGEN
+SHOUT		RUFEN
+Enter whispers (also Shift+Enter)		Eingabetaste: flüstern (auch Umschalt+Eingabe)
+Enter says		Eingabetaste: normal sprechen
+Enter shouts (also Ctrl+Enter)		Eingabetaste: rufen (auch Strg+Eingabe)
+TRANSLATE: ON		ÜBERSETZEN: AN
+TRANSLATE		ÜBERSETZEN
+Translate incoming chat		Eingehenden Chat übersetzen
+SEND		SENDEN
+QUICK CHAT		SCHNELLCHAT
+Esc closes		Esc: schließen
+offline message		Offline-Nachricht
+Change the order		Reihenfolge ändern
+SORT: NAME		NACH NAME
+SORT: DATE		NACH DATUM
+LOG WINDOW		PROTOKOLLFENSTER
+The conversation log in its own window		Unterhaltungsprotokoll in eigenem Fenster
+FRIENDS TOP		FREUNDE ZUERST
+Friends listed before others		Freunde vor allen anderen anzeigen
+BLOCKED		IGNORIERTE
+Show people you have blocked		Ignorierte Personen anzeigen
+IM		IM
+Group		Gruppe
+Local		Lokal
+OPEN FILE		ÖFFNEN
+Open the saved transcript in your text editor		Gespeichertes Protokoll im Texteditor öffnen
+REPLY (IM)		IM SENDEN
+Open a conversation		Unterhaltung öffnen
+Saved history, read only		Gespeicherter Verlauf, schreibgeschützt
+< OLDER		< ÄLTER
+NEWER >		NEUER >
+History is not available		Verlauf nicht verfügbar
+Open in another history window: close that to read it here		In anderem Verlaufsfenster offen: dort schließen, um hier zu lesen
+Loading...		Wird geladen...
+Page [PAGE] of [COUNT]		Seite [PAGE] von [COUNT]
+Nothing saved		Nichts gespeichert
+blocked		ignoriert
+voice blocked		Voice ignoriert
+text blocked		Text ignoriert
+Not on your friends list		Nicht in Ihrer Freundesliste
+friend		befreundet
+Voice blocked by you		Voice von Ihnen ignoriert
+Text blocked by you		Text von Ihnen ignoriert
+Blocked by you		Von Ihnen ignoriert
+PROFILE		PROFIL
+TELEPORT		TP ANBIETEN
+REQUEST TP		TP ANFORDERN
+PAY		BEZAHLEN
+SHARE		TEILEN
+MAP		KARTE
+ZOOM IN		HINEINZOOMEN
+UNFRIEND		ENTFREUNDEN
+ADD FRIEND		FREUND HINZU
+INVITE...		EINLADEN...
+UNBLOCK		FREISCHALTEN
+BLOCK		IGNORIEREN
+REPORT		MELDEN
+PEOPLE HERE		PERSONEN HIER
+PARTICIPANTS		TEILNEHMER
+Hidden by a restriction		Durch Einschränkung verborgen
+DISTANCE		ENTFERNUNG
+NAME		NAME
+RECENT		AKTIVITÄT
+Change the order of the list		Reihenfolge der Liste ändern
+INFO		INFO
+Profile		Profil
+muted		stumm
+mod		Mod
+MODERATOR		MODERATOR
+MUTE ALL		ALLE STUMM
+Mute everyone's voice		Voice aller Teilnehmer stummschalten
+UNMUTE ALL		ALLE HÖRBAR
+Allow everyone to speak		Allen das Sprechen erlauben
+UNMUTE		STUMM AUS
+MUTE		STUMMSCHALTEN
+The picked person's voice		Voice der ausgewählten Person
+TEXT: OFF		TEXT: AUS
+TEXT: ON		TEXT: AN
+Whether the picked person may type here		Ob die ausgewählte Person hier schreiben darf
+BAN...		VERBANNEN...
+Ban the picked person from the group		Ausgewählte Person aus der Gruppe verbannen
+Pick a person		Person wählen
+CONVERSATIONS		UNTERHALTUNGEN
+INCOMING CALL		EINGEHENDER ANRUF
+Incoming Call		Eingehender Anruf
+CALL	title	ANRUF
+Sky and clouds		Himmel und Wolken
++ terrain		+ Gelände
++ water		+ Wasser
+Everything		Alles
+Once		Einmal
+Static		Statisch
+Static and dynamic		Statisch und dynamisch
+Realtime		Echtzeit
+Sky		Himmel
+Shadows		Schatten
+Reflection content		Reflexionsinhalt
+Update mode		Update-Modus
+Box probes		Box-Sonden
+Rendering		Rendering
+Reflections		Reflexionen
+Environment		Umgebung
+Equalizer		Equalizer
+Save		Speichern
+System		System
+Intensity		Intensität
+Contrast		Kontrast
+Performance		Leistung
+Bandwidth		Bandbreite
+Quality		Qualität
+Movement		Bewegung
+Interface		Oberfläche
+Colours		Farben
+Guide		Hilfe
+Adaptive (inflow-driven)		Adaptiv (nach Zufluss)
+Original (count-based)		Original (nach Anzahl)
+Auto (detected)		Auto (erkannt)
+0 - Lowest		0 - Minimal
+1 - Low		1 - Niedrig
+2 - Medium		2 - Mittel
+3 - High		3 - Hoch
+4 - Very High		4 - Sehr hoch
+5 - Ultra		5 - Ultra
+64 px		64 px
+128 px		128 px
+256 px		256 px
+512 px		512 px
+Default		Standard
+Real Constellations		Echte Sternbilder
+Starry Night (Van Gogh)		Sternennacht (Van Gogh)
+Flat (Manual)		Linear (manuell)
+Rock		Rock
+Pop		Pop
+Jazz		Jazz
+Classical		Klassik
+Dance		Dance
+Bass Boost		Bass-Boost
+Vocal Boost		Stimmen-Boost
+Treble Boost		Höhen-Boost
+Full Bass & Treble		Volle Bässe & Höhen
+Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata		Medien-Plugins (libVLC) - bessere Codecs, 10-Band-EQ, Metadaten
+FMOD - 3-band EQ, Metadata support		FMOD - 3-Band-EQ, Metadaten-Unterstützung
+Particles Only (Classic)		Nur Partikel (klassisch)
+Solid Line Only (Clean)		Nur Linie (clean)
+Hybrid Line + Glow (Lightsaber!)		Hybrid: Linie + Glühen (Lichtschwert!)
+Solid Line		Durchgezogene Linie
+Dotted Line		Gepunktete Linie
+Dashed Line		Gestrichelte Linie
+Dash-Dot Line		Strichpunktlinie
+Override CPU Core Count (0=Auto)		CPU-Kernzahl überschreiben (0=Auto)
+Default Cores for Texture Decode		Standardkerne für Texturdekodierung
+Min Cores for Decode		Min. Dekodierkerne
+Max Cores for Decode		Max. Dekodierkerne
+CPU Process QoS		CPU-Prozess-QoS
+Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing).		Echte Windows-Planungsstufe für Prozess/Threads, wird beim Start angewendet. 0 = Eco (EcoQoS-Energiedrosselung aktiv - hintergrundfreundlich, niedrigere Priorität). 1 = Normal (Standardplanung des Betriebssystems). 2 = Hoch (Drosselung deaktiviert, Priorität von Hauptthread und Prozess angehoben für bestes Frame-Timing).
+Keep Background Threads Active		Hintergrundthreads aktiv halten
+If TRUE, keep background threads active during render		Wenn TRUE, bleiben Hintergrundthreads während des Renderns aktiv
+Main Loop Time Budget (ms)		Zeitbudget Hauptschleife (ms)
+Boost Main Thread (MMCSS High)		Hauptthread-Boost (MMCSS Hoch)
+Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off.		Hebt die Priorität des Hauptthreads im Multimedia-Scheduler (MMCSS-Task „Games“) von normal auf hoch an, damit er seltener unterbrochen wird, wenn andere Programme die CPU nutzen. Wirkt sofort. Standardmäßig an: Frametime-Tiefstwerte mit und ohne vergleichen.
+Low Latency Present (queue of 1)		Latenzarmes Present (1er-Queue)
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off.		Hält nur einen Frame statt zwei in der Present-Warteschlange: Eingaben erreichen den Bildschirm einen Frame früher, aber es bleibt weniger Spielraum, um einen langsamen Frame abzufangen. Betrifft nur die Flip-Model-Swapchain. Wirkt sofort. Standardmäßig aus: Frametime-Tiefstwerte mit und ohne vergleichen.
+Max Heap Size (GB)		Max. Heap-Größe (GB)
+Max VRAM Budget MB (0=Auto)		Max. VRAM-Budget MB (0=Auto)
+VRAM Soft Pressure Fraction		Anteil für weichen VRAM-Druck
+Min Free RAM Threshold (MB)		Min. freies RAM (MB)
+Frames Non-Visible Objects Cached		Cache-Frames unsichtbarer Objekte
+Threaded Avatar Motion		Avatar-Motion in Threads
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Verteilt das Mischen von Animationen/Bewegungen gewöhnlicher Avatare (nicht der eigene, keine Animesh) auf Worker-Threads statt auf den Hauptthread. Standardmäßig aus. Kein Neustart nötig.
+Enable KVRAM Cache		KVRAM-Cache aktivieren
+Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		RAM-Puffer für von der GPU empfangene Texturdaten aktivieren (verringert Datenträgerzugriffe bei erneuten Texturanfragen)
+RAM Budget (User Control)		RAM-Budget (einstellbar)
+RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)		RAM für den Texturpuffer - speichert passiv von der GPU empfangene Texturen (256 MB - 4 GB in Schritten von 256 MB)
+Soft Threshold (Begin)		Weiche Schwelle (Beginn)
+Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)		Beginnt mit sanfter Verdrängung RAM→Datenträger, wenn der Puffer diese Auslastung erreicht (50%-85%, immer mindestens 5% unter der harten Schwelle)
+Hard Threshold (Force Eviction)		Harte Schwelle (Zwangsräumung)
+Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds.		Erzwingt aggressive Verdrängung RAM→Datenträger, wenn der Puffer diese Auslastung erreicht (70%-90%). Ab hier werden neue Texturen abgewiesen, sodass der adaptive Modus innerhalb von etwa 10 Sekunden wieder auf die weiche Schwelle abbaut.
+Retention Time (Min. Hold Time)		Verweildauer (Mindesthaltezeit)
+Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)		Mindestverweildauer - Texturen müssen so lange im Cache sein, bevor sie verdrängt werden dürfen (0.1-30 Sekunden in Schritten von 0.1 Sekunden)
+Save / Pre-Load Count (0 = off)		Anzahl Sichern/Vorladen (0 = aus)
+How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal.		Wie viele Texturen beim Ausloggen gespeichert und damit höchstens beim nächsten Mal ins RAM vorgeladen werden (0-15000 in Schritten von 100). Die besten werden zuerst gespeichert: höchste Priorität, dann zuletzt verwendet. 0 = aus: Nichts wird gespeichert oder vorgeladen, und der Viewer lädt Texturen wie gewohnt aus dem Netz oder dem Datenträger-Cache.
+Pre-Load Timeout (Startup)		Vorlade-Timeout (Start)
+Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses.		Feste Obergrenze (Echtzeit) für das Aufwärmen des RAM-Caches vom Datenträger, bevor das Hauptfenster öffnet (1.0-30.0 Sekunden). Nach Ablauf wird der Start in jedem Fall fortgesetzt.
+Shutdown Flush Timeout (Logoff)		Flush-Timeout (Ausloggen)
+Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds).		Feste Obergrenze (Echtzeit) für das Schreiben der im RAM liegenden Texturen auf den Datenträger beim Ausloggen, bevor der Viewer-Prozess beendet wird (1.0-30.0 Sekunden).
+Eviction Mode		Verdrängungsmodus
+Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second.		Adaptiv: Die Verdrängung folgt dem Tempo, in dem Texturen eintreffen, skaliert ihre Schrittweite mit der Cache-Größe und baut stark ab, wenn der Cache überlastet ist. Original: eine feste Anzahl Texturen pro Sekunde.
+Enable Debug Logging (Verbose)		Debug-Protokoll (ausführlich)
+Enable detailed logging of evictions, queries, and pressure (performance impact)		Detaillierte Protokollierung von Verdrängungen, Abfragen und Druck aktivieren (kostet Leistung)
+Force Discard Level		Discard-Level erzwingen
+Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)		Texturen mit niedrigerer Auflösung erzwingen. 0=volle Qualität, höher=geringere Qualität (spart VRAM)
+Force Full Resolution Textures (Ignore Discard)		Volle Texturauflösung erzwingen (ohne Discard)
+Always load textures at highest resolution regardless of other settings		Texturen immer in höchster Auflösung laden, unabhängig von anderen Einstellungen
+Max Texture Resolution		Max. Texturauflösung
+Maximum allowed texture resolution in pixels (per dimension)		Maximal erlaubte Texturauflösung in Pixeln (je Dimension)
+HTTP Fetch Concurrency (0=Auto)		HTTP-Fetch parallel (0=Auto)
+Enable HTTP Byte-Range Texture Fetching		HTTP-Byte-Range für Texturen
+Use HTTP range requests for progressive texture loading		HTTP-Range-Anfragen für progressives Laden von Texturen verwenden
+Reverse Byte-Range Size		Reverse-Byte-Range-Größe
+Size of reverse byte-range requests for texture headers (0=disabled)		Größe der Reverse-Byte-Range-Anfragen für Textur-Header (0=deaktiviert)
+Max HUD Textures		Max. HUD-Texturen
+Warn when HUD exceeds this many textures		Warnen, wenn ein HUD mehr Texturen als diese verwendet
+Max HUD Oversized Textures		Max. übergroße HUD-Texturen
+Warn when HUD exceeds this many oversized textures		Warnen, wenn ein HUD mehr übergroße Texturen als diese verwendet
+Max HUD Texture Memory (MB)		Max. HUD-Texturspeicher (MB)
+Warn when HUD textures exceed this memory usage		Warnen, wenn HUD-Texturen diesen Speicherverbrauch überschreiten
+Max Bandwidth (kbps, 50 Mbps max)		Max. Bandbreite (kbps, max. 50 Mbps)
+ACK Collection Time (sec)		ACK-Sammelzeit (s)
+Time to collect ACK messages before sending (affects network efficiency)		Zeit zum Sammeln von ACK-Nachrichten vor dem Senden (beeinflusst die Netzwerkeffizienz)
+Use Separate Thread for Plugin Reading		Eigener Thread für Plugin-Lesen
+Offload plugin I/O to dedicated thread		Plugin-I/O in einen eigenen Thread auslagern
+Plugin CPU Usage Limit		CPU-Limit für Plugins
+Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)		Maximale CPU-Auslastung durch Plugins als Anteil (0=deaktiviert, 0.90=90%)
+Max UI Plugin Instances		Max. UI-Plugin-Instanzen
+S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted.		S24: begrenzt die gleichzeitigen CEF/Dullahan-Instanzen der Viewer-Oberfläche (Profile, Suche, Marketplace, Web-/Hilfebrowser, ausgekoppelte Fenster) - bisher unbegrenzt. Bei Überschreitung wird zuerst die am längsten untätige verborgene Instanz entladen; Sichtbares oder Fokussiertes wird nie entfernt.
+Disable GPU Process for Web Content		Kein GPU-Prozess für Webinhalte
+S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances.		S24: überspringt den GPU-Prozess von CEF für jede CEF/Dullahan-Instanz und spart so pro Instanz einen Unterprozess. Die Web-Oberfläche des Viewers braucht kein hardwarebeschleunigtes Compositing. Gilt für neu erstellte Medieninstanzen.
+WebView2 engine (off uses CEF)		WebView2-Engine (aus = CEF)
+Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart.		Nutzt die Edge-WebView2-Runtime, die Windows aktuell hält. Spielt MP4/H.264-Video auf Medienflächen ab. Wirkt nach einem Neustart.
+Object LOD Factor		LOD-Faktor Objekte
+Avatar LOD Factor		LOD-Faktor Avatare
+Terrain LOD Factor		LOD-Faktor Gelände
+Tree LOD Factor		LOD-Faktor Bäume
+Flexi Prim Time Factor		Zeitfaktor Flexi-Prims
+Draw Distance (meters)		Sichtweite (Meter)
+Auto-Mute Surface Area Limit (m²)		Auto-Mute: Flächenlimit (m²)
+Automatically mute avatars exceeding this surface area		Avatare, die diese Oberfläche überschreiten, automatisch stummschalten
+Avatar Extent Refresh Period (frames)		Avatar-Extent-Intervall (Frames)
+Avatar Feathering		Avatar-Feathering
+Enable Texture Compression (BC7)		Texturkompression (BC7)
+Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental.		BC7-Texturkompression in Echtzeit auf der GPU (OpenCL). Lädt normal hoch und komprimiert dann einige Frames später im Hintergrund, um den VRAM-Verbrauch bei minimalem Einfluss auf die Frametime zu senken. Experimentell.
+Flush orphaned textures on teleport		Verwaiste Texturen bei TP leeren
+Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes.		Entfernt Texturen, die ein Teleport mit Regionswechsel zurücklässt, sofort, statt auf die langsame Bereinigung im Hintergrund zu warten. Standardmäßig aus -- in Tests wurde dies mit unzuverlässigem Avatar-Rendering und niedrigerer Framerate in anspruchsvollen Szenen in Verbindung gebracht.
+Render Scale (% of native)		Renderskalierung (% von nativ)
+Tier		Stufe
+SSAO Scale		SSAO-Skala
+Base scale for screen-space ambient occlusion effect		Basisskala für den Screen-Space-Ambient-Occlusion-Effekt
+SSAO Max Scale		SSAO-Maximalskala
+Maximum scale limit for SSAO effect		Maximale Skalengrenze für den SSAO-Effekt
+SSAO Factor		SSAO-Faktor
+Intensity factor for ambient occlusion		Intensitätsfaktor für Ambient Occlusion
+SSAO Effect Strength		SSAO-Effektstärke
+Overall strength/visibility of SSAO effect		Gesamtstärke/Sichtbarkeit des SSAO-Effekts
+Enable Bump Mapping & Shiny		Bumpmapping & Glanz aktivieren
+Enable Glow Effects		Glow-Effekte aktivieren
+Glow Resolution (2^N)		Glow-Auflösung (2^N)
+Enable D3D11 Debug Layer		D3D11-Debug-Layer aktivieren
+Enable DX Shader Cache		DX-Shader-Cache aktivieren
+Base Transparency		Grundtransparenz
+How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'.		Wie deckend der Körper des Jelly-Doll-Geists ist - 0 ist völlig unsichtbar, 1 völlig deckend. ~0.2 entspricht etwa „80% transparent“.
+Rim Glow Intensity		Intensität Randglühen
+Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only).		Stärke der leuchtenden Kante entlang der Silhouette des Jelly-Doll-Geists. 0 schaltet sie ganz ab (nur flache, durchscheinende Silhouette).
+Rim Glow Width		Breite Randglühen
+How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow.		Wie weit das Randglühen des Jelly-Doll-Geists von der Silhouettenkante reicht - höhere Werte ergeben ein dickeres Glühen.
+Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off.		Stärke der volumetrischen Lichtstrahlen der Sonne - ein echter Raymarching-Effekt, kein billiger Screen-Space-Streifen (weit über die ursprünglichen „Godrays“ hinausgewachsen, mit denen er begann). 0=aus.
+Shadow Resolution Scale		Schattenauflösung (Skala)
+Shadow Bias		Schatten-Bias
+Adjust shadow depth bias to reduce shadow acne or peter-panning		Tiefen-Bias der Schatten anpassen, um Shadow Acne oder Peter-Panning zu verringern
+Shadow Offset		Schattenversatz
+Offset shadow projection to fine-tune shadow positioning		Versetzt die Schattenprojektion zur Feinabstimmung der Schattenposition
+Shadow Noise Magnitude		Stärke Schattenrauschen
+Shadow Blur Kernel Scale		Kernelgröße Schattenunschärfe
+Shadow Blur Distance Factor		Distanzfaktor Schattenunschärfe
+Enable Dynamic Cascade Throttling		Dyn. Kaskadendrosselung
+When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates.		Wenn aktiviert, werden entfernte Schattenkaskaden bei ruhender Kamera seltener aktualisiert. Verbessert die Leistung ohne sichtbaren Qualitätsverlust. Für herkömmliche Updates mit fester Rate deaktivieren.
+Throttle Settle Frames		Beruhigungsframes
+Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems.		Frames, die nach dem Anhalten der Kamera gewartet wird, bevor die Drosselung greift. Höhere Werte verringern Flackern auf langsamen Systemen.
+Shadow Bias Error (Altitude)		Schatten-Bias-Fehler (Höhe)
+Altitude-based shadow bias adjustment		Höhenabhängige Anpassung des Schatten-Bias
+Shadow Offset Error (Altitude)		Schattenversatz-Fehler (Höhe)
+Altitude-based shadow offset adjustment		Höhenabhängige Anpassung des Schattenversatzes
+Spot Shadow Bias		Spot-Schatten-Bias
+Spot Shadow Offset		Spot-Schattenversatz
+Tree Shadow Bias		Baumschatten-Bias
+Tree Shadow Offset		Baumschattenversatz
+Max Local Lights		Max. lokale Lichter
+Maximum number of local lights to render (0=unlimited)		Maximale Anzahl zu rendernder lokaler Lichter (0=unbegrenzt)
+Enable Attached Lights		Anhang-Lichter aktivieren
+Spotlights in Non-Deferred Mode		Spotlichter ohne Deferred-Modus
+⚡ HardLight Mode		⚡ HardLight-Modus
+S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Schließt lokale Lichter außerhalb des Bildes vom Wettbewerb um die Renderpriorität aus, sodass sichtbare Lichter (und Lichter nahe dem eigenen Avatar, die unabhängig vom Kameraausschnitt immer behalten werden) Vorrang vor entfernten Lichtern außerhalb des Bildes erhalten. Verbessert die Lichtstabilität in komplexen Szenen drastisch. AUS = herkömmliches LL-Verhalten (ausgewählte Lichter umgehen die Entfernung, entfernte Lichter können Priorität stehlen).
+Spotlight Shadow Bias		Spotlicht-Schatten-Bias
+Depth bias for spotlight shadows (reduce acne/peter-panning)		Tiefen-Bias für Spotlicht-Schatten (verringert Acne/Peter-Panning)
+Spotlight Shadow Offset		Spotlicht-Schattenversatz
+Projection offset for spotlight shadows		Projektionsversatz für Spotlicht-Schatten
+Light Hold Time (s)		Licht-Haltezeit (s)
+Frustum Cull Margin (m)		Frustum-Cull-Spielraum (m)
+Min Light Radius (m)		Min. Lichtradius (m)
+Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach.		Erweitert die Reichweite des Scheins eines kleinen lokalen Lichts auf mindestens diese Meterzahl, ohne seine wahre Helligkeit aus der Nähe zu ändern. Behebt, dass kleine Dekolichter (Weglaternen usw.) erst Licht beitragen, wenn die Kamera fast darin steht. Die zusätzliche Reichweite ist ein weicher Schein - Stärke über Stärke Reichweitenschein unten. 0 = ursprüngliches Verhalten ohne erweiterte Reichweite.
+Reach Glow Strength		Stärke Reichweitenschein
+How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0.		Wie stark die erweiterte Reichweite eines Lichts (oben) leuchtet, als Anteil der Helligkeit im Zentrum des Lichts. 0 macht die erweiterte Reichweite unsichtbar - gleiches Bild wie Min. Lichtradius = 0.
+Pointlight Shadows for Non-Projected Lights		Punktlicht-Schatten ohne Projektion
+S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default.		S24 - Echtzeit-Schattenwurf für gewöhnliche lokale Punkt-/Omni-Lichter (ohne Projektor) über eine Cubemap-Erfassung mit 6 Flächen. SEHR EXPERIMENTELL: erhebliche GPU-Kosten, solange aktiv, und Nähte an den Flächengrenzen der manuellen Cubemap sind eine bekannte, noch nicht vollständig gelöste Einschränkung. Standardmäßig aus.
+Sort mode (0 or 1)		Sortiermodus (0 oder 1)
+Per-face sort distance (m)		Sortierdistanz pro Fläche (m)
+Depth extent factor		Tiefenausdehnungsfaktor
+Depth-write alpha threshold (1.01 = off)		Alpha-Grenze Tiefe (1.01 = aus)
+Alpha projector lights (max)		Alpha-Projektorlichter (max.)
+Projected lights on transparent surfaces		Projektorlicht auf Transparenz
+Enable Screen Space Reflections		Screen-Space-Reflexionen
+SSR Ray March Iterations		SSR-Raymarch-Iterationen
+Number of ray marching steps. Higher = better quality but lower performance.		Anzahl der Raymarching-Schritte. Höher = bessere Qualität, aber weniger Leistung.
+SSR Ray Step Size		SSR-Strahlschrittweite
+Step size for ray marching. Larger = longer distance, less accuracy.		Schrittweite für das Raymarching. Größer = längere Distanz, weniger Genauigkeit.
+SSR Distance Bias		SSR-Distanz-Bias
+Bias to apply when rejecting samples based on distance.		Bias beim Verwerfen von Samples aufgrund der Entfernung.
+SSR Glossy Samples		SSR-Glossy-Samples
+Samples for glossy reflections. Higher = smoother but slower.		Samples für glänzende Reflexionen. Höher = glatter, aber langsamer.
+SSR Adaptive Step Multiplier		SSR-Multiplikator Adaptivschritt
+Multiplier for adaptive ray step sizing. Higher = faster but less accurate.		Multiplikator für die adaptive Strahlschrittweite. Höher = schneller, aber ungenauer.
+SSR Glossiness Threshold		SSR-Glanzschwelle
+Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Mindestglanz, ab dem SSR greift. Niedriger = mehr Oberflächen erhalten echte Screen-Space-Reflexionen, zieht aber weit mehr gewöhnliche (nicht spiegelnde) Geometrie ein und kostet mehr GPU-Zeit. Unabhängig vom Reflexionssonden-Gate auf dem Reiter Materialien, das Sonden betrifft, nicht SSR.
+SSR Depth Reject Bias		SSR-Tiefen-Reject-Bias
+Rejects screen-space reflection hits closer than this depth bias.		Verwirft Treffer von Screen-Space-Reflexionen, die näher als dieser Tiefen-Bias liegen.
+SSR Miss Fill		SSR-Füllung
+Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it.		Sondenreflexion, die erhalten bleibt, wo SSR nicht trifft. 0 = keine, 1 = volle Sonde. Treffer ersetzen sie immer.
+Water SSR Iterations		Wasser-SSR-Iterationen
+Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR.		Raymarch-Iterationen für Wasser. Niedriger als beim globalen SSR, um die Wasserleistung zu verbessern. Auf 0 setzen, um Wasser-SSR zu deaktivieren.
+Water SSR Ray Step		Wasser-SSR-Schrittweite
+Step size for water reflections. Adjust to balance distance vs accuracy.		Schrittweite für Wasserreflexionen. Anpassen, um Distanz und Genauigkeit abzuwägen.
+Content in each reflection: sky and clouds, plus terrain, plus water, or everything.		Inhalt jeder Reflexion: Himmel und Wolken, plus Gelände, plus Wasser, oder alles.
+Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame.		Einmal erfasst ein einziges Mal. Statisch aktualisiert die statische Szene. Statisch und dynamisch ergänzt Avatare und bewegte Objekte. Echtzeit erfasst in jedem Frame neu.
+Cube slots (max 256)		Cube-Slots (max. 256)
+Number of cubes held at once. The sky cube always takes one.		Anzahl gleichzeitig gehaltener Cubes. Der Himmels-Cube belegt immer einen.
+Cube face size		Cube-Flächengröße
+Resolution of each probe cube face. Higher uses more video memory.		Auflösung jeder Fläche eines Sonden-Cubes. Höher belegt mehr Videospeicher.
+Parallax correction (automatic)		Parallaxenkorrektur (automatisch)
+Off samples automatic probes by direction only, which reads as infinitely far away.		Aus tastet automatische Sonden nur nach Richtung ab, was wie unendlich weit entfernt wirkt.
+Off stops box-volume probe capture and rendering. Sphere probes are unaffected.		Aus stoppt Erfassung und Rendering von Box-Volumen-Sonden. Kugelsonden sind nicht betroffen.
+Exclude avatar from Dynamic		Avatar bei Dynamisch ausnehmen
+A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic.		Eine Leistungsentscheidung: hält unter Statisch und dynamisch Avatare und Partikel aus dem Master-Reflexions-Cube heraus.
+Exclude avatar from Realtime		Avatar bei Echtzeit ausnehmen
+A performance choice: keeps avatars and particles out of the master reflection cube under Realtime.		Eine Leistungsentscheidung: hält unter Echtzeit Avatare und Partikel aus dem Master-Reflexions-Cube heraus.
+Calibration (debug): swap X/Y		Kalibrierung (Debug): X/Y tauschen
+Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default.		Vertauscht die X- und Y-Achse des Sondengenerators. Mit den Spiegelungen kombinieren, um alle 8 Ausrichtungen zu testen. Aus = aktueller Standard.
+Calibration (debug): flip X		Kalibrierung (Debug): X spiegeln
+Mirrors the probe generator along X. Off = current default.		Spiegelt den Sondengenerator entlang X. Aus = aktueller Standard.
+Calibration (debug): flip Y		Kalibrierung (Debug): Y spiegeln
+Mirrors the probe generator along Y. Off = current default.		Spiegelt den Sondengenerator entlang Y. Aus = aktueller Standard.
+Reflection Intensity		Reflexionsintensität
+Brightness: 0=off, 1=normal, 10=extreme HDR		Helligkeit: 0=aus, 1=normal, 10=extremes HDR
+Reflection Saturation		Reflexionssättigung
+Color: 0=gray, 1=normal, 5=vivid		Farbe: 0=grau, 1=normal, 5=kräftig
+Reflection Contrast		Reflexionskontrast
+Contrast: low=soft, 1=normal, high=dramatic		Kontrast: niedrig=weich, 1=normal, hoch=dramatisch
+Tonemap Everywhere!		Überall Tonemapping!
+Reflection Blur		Reflexionsunschärfe
+Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)		Verwischen: 0=scharf (Standard, ohne Kosten), höher=weichere Reflexionen, aber schon bei kleinen Werten echte Kosten von 16 Taps pro Pixel (der nützliche Bereich ist klein - ab etwa 0.06-0.08 zerfällt die Unschärfe wieder in Geisterbilder)
+Ambient Contribution		Ambient-Anteil
+Ambient: 0=dark, 1=normal (default), 10=bright glow		Ambient: 0=dunkel, 1=normal (Standard), 10=helles Leuchten
+Equalize Faces		Flächen angleichen
+Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces		Überblendung zur vollständig gemittelten Reflexion dieser Sonde: 0=volle Details, 1=über alle 6 Flächen vollständig angeglichen
+Opacity		Deckkraft
+Reflection probe visibility: 100%=fully visible, 0%=fully transparent		Sichtbarkeit der Reflexionssonde: 100%=voll sichtbar, 0%=völlig transparent
+Local Light Capture Cap		Limit Erfassungslicht
+Caps local light level while probes are captured. Lower values reduce light bleed into reflections.		Begrenzt die Stärke lokaler Lichter während der Sondenerfassung. Niedrigere Werte verringern das Einstreuen von Licht in Reflexionen.
+Capture far clip (m)		Erfassungs-Far-Clip (m)
+How far each reflection capture reaches. Not the view draw distance.		Wie weit jede Reflexionserfassung reicht. Nicht die Sichtweite der Ansicht.
+Default Probe Update Period (s)		Update-Intervall Standardsonde (s)
+Seconds between refreshes of the sky/default probe, which also drives ambient light.		Sekunden zwischen Aktualisierungen der Himmels-/Standardsonde, die auch das Umgebungslicht steuert.
+Probe Fade Weight		Sonden-Blendgewicht
+How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change.		Wie viel von jeder Aktualisierung der Himmels-/Standardsonde auf einmal übernommen wird. 1.0=sofort einrasten (altes Verhalten), niedriger glättet den Sprung, wenn sich Himmel/Wolken ändern.
+Mirror Probe Distance (m)		Distanz Spiegelsonde (m)
+Distance at which the mirror probe is considered by the reflection scheduler.		Entfernung, in der die Spiegelsonde vom Reflexionsplaner berücksichtigt wird.
+SSAO Irradiance Scale		SSAO-Irradianz-Skala
+Strength of ambient occlusion applied to probe irradiance.		Stärke der Ambient Occlusion, die auf die Sonden-Irradianz angewendet wird.
+SSAO Irradiance Max		SSAO-Irradianz-Maximum
+Upper clamp on the ambient occlusion applied to probe irradiance.		Obere Begrenzung der Ambient Occlusion, die auf die Sonden-Irradianz angewendet wird.
+Shadows in Captures		Schatten in Erfassungen
+Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected.		Berechnet echte Sonnenschatten in Erfassungen von Reflexions-/Spiegelsonden und in 360-Aufnahmen. Ausschalten, um diese Kosten pro Fläche in sondenlastigen Momenten (z. B. direkt nach dem Login) zu sparen - Reflexionen und 360-Aufnahmen verlieren Schattendetails, die Schatten der Hauptansicht bleiben unberührt.
+Reject below		Ablehnen unter
+Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Glanz bei oder unter diesem Wert erhält keine Reflexion. 0 deaktiviert die Untergrenze. Der Standard 0.65 nähert das ursprünglich fest codierte LL-Verhalten an.
+Accept above		Annehmen über
+Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Glanz bei oder über diesem Wert erhält die volle Reflexion. Standard 0.65, gleich Ablehnen - eine harte Grenze, die das ursprünglich fest codierte LL-Verhalten annähert; die beiden trennen für einen weichen Verlauf.
+Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Metallic bei oder unter diesem Wert erhält keine Reflexion (nur PBR). 0 deaktiviert die Untergrenze. Der Standard 0.65 nähert das ursprünglich fest codierte LL-Verhalten an.
+Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Metallic bei oder über diesem Wert erhält die volle Reflexion (nur PBR). Standard 0.65, gleich Ablehnen - eine harte Grenze, die das ursprünglich fest codierte LL-Verhalten annähert; die beiden trennen für einen weichen Verlauf.
+Normal Map Scale		Normal-Map-Skala
+Height-map scale used when generating normal maps from bump textures.		Höhenmap-Skala, die beim Erzeugen von Normal-Maps aus Bump-Texturen verwendet wird.
+Legacy Specular Exponent		Alter Specular-Exponent
+Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight.		Specular-Exponent zum Erzeugen der alten (nicht-PBR) Specular-Map. Höher = schärferes Glanzlicht.
+Widen highlight, keep colour		Glanzlicht breiter, Farbe halten
+Projector lights only. Off = LL behaviour. Enables the two sliders below.		Nur Projektorlichter. Aus = LL-Verhalten. Aktiviert die beiden Regler darunter.
+Exponent cap		Exponent-Limit
+Lower = wider highlight. Only used while the checkbox above is on.		Niedriger = breiteres Glanzlicht. Wird nur verwendet, solange das Kontrollkästchen oben aktiviert ist.
+Mip cap		Mip-Limit
+Lower = sharper colour at distance. Only used while the checkbox above is on.		Niedriger = schärfere Farbe in der Ferne. Wird nur verwendet, solange das Kontrollkästchen oben aktiviert ist.
+PBR: use legacy lobe, not GGX		PBR: alte Lobe statt GGX
+PBR surfaces under projector lights only. Off = GGX.		Nur PBR-Oberflächen unter Projektorlichtern. Aus = GGX.
+Water Metallic Factor		Metallfaktor Wasser
+Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!		Steuert, wie metallisch Wasser ist. 1.0=voll spiegelnd wie Metall, 0.35=Minimum (niedrigere Werte führen zu Whiteout). Im Standardviewer FEST als 1.0 CODIERT!
+Water Roughness Override		Wasserrauheit überschreiben
+Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout).		Direkte Steuerung der Rauheit. 0.0=Umgebungsunschärfe verwenden, 0.01-0.60=überschreiben (höhere Werte führen zu Whiteout).
+Fresnel Power Curve		Fresnel-Potenzkurve
+HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges		Im Standardviewer FEST als 2.0 CODIERT! 1.0=weich linear, 2.0=normal, 4.0=scharfe, dramatische Kanten
+Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect.		Globaler Multiplikator für Wasserreflexionen. 1.0=Standard, 0.0=keine Reflexionen, 3.0=maximaler Spiegeleffekt.
+Specular Highlight Intensity		Intensität Glanzlichter
+Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles.		Multiplikator für die Glanzlichter von Sonne/Mond auf dem Wasser. Höher=helleres Funkeln.
+Reflection Color Temperature		Farbtemperatur Reflexion
+<1.0=cool/cold moonlight, 1.0=neutral, >1.0=warm golden hour. Artistic color grading.		<1.0=kühles/kaltes Mondlicht, 1.0=neutral, >1.0=warme goldene Stunde. Künstlerisches Color Grading.
+Gloss Gate Reject below (0=off)		Glanz-Gate: ablehnen unter (0=aus)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it.		EIGENES Glanz-Reflexions-Gate des Wassers - unabhängig vom gemeinsamen des Reiters Materialien. 0 (Standard) deaktiviert es, das ursprüngliche LL-Verhalten - Wasser wurde upstream nie nach Glanz gefiltert. Der Glanz des Wassers folgt dem Unschärfemultiplikator der aktiven Wasser-Voreinstellung, keiner festen Konstante nahe 1.0, sodass ein für alles andere abgestimmtes Gate ihn durchaus abschneiden kann.
+Gloss Gate Accept above (0=off)		Glanz-Gate: annehmen über (0=aus)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff.		EIGENES Glanz-Reflexions-Gate des Wassers - unabhängig vom gemeinsamen des Reiters Materialien. 0 (Standard) deaktiviert es, das ursprüngliche LL-Verhalten. Getrennt von Ablehnen für einen weichen Verlauf statt einer harten Grenze.
+Red Channel		Rotkanal
+Red tint (1.0=neutral, <1.0=less red, >1.0=more red)		Rotstich (1.0=neutral, <1.0=weniger Rot, >1.0=mehr Rot)
+Green Channel		Grünkanal
+Green tint (1.0=neutral, <1.0=less green, >1.0=more green). Try 1.2 for tropical turquoise!		Grünstich (1.0=neutral, <1.0=weniger Grün, >1.0=mehr Grün). Probieren Sie 1.2 für tropisches Türkis!
+Blue Channel		Blaukanal
+Blue tint (1.0=neutral, <1.0=less blue, >1.0=more blue). Boost for deep ocean look!		Blaustich (1.0=neutral, <1.0=weniger Blau, >1.0=mehr Blau). Erhöhen für Tiefseeoptik!
+Tint Strength (Alpha)		Tönungsstärke (Alpha)
+Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied		Stärke/Deckkraft der Tönung. 0.0=kein Tönungseffekt, 1.0=volle Tönung angewendet
+Wave Animation Speed		Tempo der Wellenanimation
+0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation		0.5=langsames, ruhiges Wasser, 1.0=normal, 2.0=schnelle, stürmische See. 0.0=Animation einfrieren
+Live Wind Influence		Einfluss des Live-Winds
+Blends live simulator wind (Develop>Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind.		Mischt den Live-Wind des Simulators (Anzeige über Entwickler>Windvektoren) in Richtung/Tempo der Wellen. 0.0=Wind ignorieren, nur die in der EEP-Voreinstellung erstellten Wellen verwenden (Standard). 1.0=dem Live-Wind vollständig folgen.
+Wind Strength Cap		Windstärke-Limit
+Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence > 0. 0.0=always treat wind as calm.		Obergrenze dafür, wie stark der Live-Wind Tempo/Richtung der Wellen beeinflussen darf, egal wie extrem der tatsächliche Wind des Simulators wird. Nur relevant, wenn Einfluss des Live-Winds > 0. 0.0=Wind immer als Flaute behandeln.
+Shore Transition Distance		Uferübergangsdistanz
+HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast		Im Standardviewer FEST als 60 CODIERT! Niedriger=weicherer Strand, Höher=schärfere Felsküste
+Color Absorption Rate		Farbabsorptionsrate
+How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore		Wie schnell die Wassertönung mit der Tiefe einsetzt. Niedriger=klarere Untiefen mit langem Verlauf, Höher=Tönung erscheint fast sofort am Ufer
+Underwater Fog Multiplier		Multiplikator Unterwassernebel
+Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog.		Steuert die Sicht unter Wasser. 0.3=kristallklar, 1.0=normal, 3.0=sehr trüb. Beeinflusst den Nebel über Wasser nicht.
+Horizon Fade Intensity		Horizontausblendung
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close.		Mildert die harte Horizontlinie zwischen Wasser und Himmel mit atmosphärischem Dunst. 0=aus (scharfe Standardlinie). Unter ~3.0 wirkt es dunkel, über ~6.0 überbelichtet - ~4.0 ist der Idealwert. Blendet nach Blickwinkel ein, betrifft also nur den fernen Horizont, nicht das Wasser in der Nähe.
+Theme		Thema
+Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style.		Echte Sternbilder setzt stilisierte, erkennbare Sternbildformen (keine exakten astronomischen Daten) in das Sternenfeld. Sternennacht ist ein von Van Gogh inspirierter Stil mit blau-goldenen Wirbeln.
+Draw constellation lines		Sternbildlinien zeichnen
+Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed.		Dünne gepunktete Linien verbinden die Sterne jedes Sternbilds zu seiner echten Form - eine Sternkarten-Überlagerung. Sofort umschaltbar, kein Neustart nötig.
+Star Glow		Sternenglühen
+0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white.		0-1 skaliert die Sternhelligkeit (normal bei 1.0). Über 1.0 wird ein weicher farbiger Dunsthof eingeblendet, der sich beim Weiterschieben verbreitert, statt zu Weiß auszubrennen.
+Star Density		Sternendichte
+Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way.		Anteil des angezeigten Sternenfelds. 0.0=fast leerer Himmel, 1.0=volles Feld. Reines Sichtbarkeits-Culling, in beiden Richtungen ohne Leistungskosten.
+Galactic Dust Band		Galaktisches Staubband
+Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced.		Stärke des milchstraßenartigen Staubbands am Himmel. 0.0=aus, 1.0=normal, 2.0=sehr ausgeprägt.
+Nebula Intensity		Nebelintensität
+Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid.		Helligkeit/Sättigung der weichen farbigen Nebelflecken (Nebula). 0.0=unsichtbar, 1.0=normal, 2.0=kräftig.
+Show Nebula Patches		Nebelflecken anzeigen
+Enable soft colored nebula patches in the night sky.		Weiche farbige Nebelflecken (Nebula) am Nachthimmel aktivieren.
+Show Shooting Stars		Sternschnuppen anzeigen
+Enable occasional shooting stars/meteors streaking across the sky.		Gelegentliche Sternschnuppen/Meteore aktivieren, die über den Himmel ziehen.
+Shooting Star Frequency		Häufigkeit Sternschnuppen
+Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower.		Durchschnittliche Sternschnuppen pro Minute. 0=praktisch aus, 4=gelegentlich, 20=Meteorschauer.
+Enable 2.5D Clouds		2.5D-Wolken aktivieren
+Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth.		Ergänzt über der normalen Wolkenschicht eine schnelle, dünne Decke hoher Zirruswolken und eine langsame, große Kumulusdecke für mehr Tiefenwirkung.
+Cloud Layer Opacity		Deckkraft Wolkenschicht
+Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced.		Deckkraft-Multiplikator für die zusätzlichen Zirrus-/Kumulusdecken. 0.0=unsichtbar, 1.0=normal, 2.0=sehr ausgeprägt.
+Cloud Base (Height Skew)		Wolkenbasis (Höhenversatz)
+0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude.		0=Zirrus/Kumulus wirken scheinbar auf gleicher Höhe wie die Basisschicht. 1=Zirrus wirkt deutlich höher, Kumulus deutlich tiefer. Ein optischer Verzerrungstrick, keine echte Höhe.
+Cirrus Cell Size		Zirrus-Zellengröße
+Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells.		Verhältnis der Zellengröße der Zirrusdecke zur Wolkenskala der aktiven Voreinstellung. Niedriger=feinere/faserigere Zellen.
+Cumulus Cell Size		Kumulus-Zellengröße
+Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells.		Verhältnis der Zellengröße der Kumulusdecke zur Wolkenskala der aktiven Voreinstellung. Höher=größere/bauschigere Zellen.
+Cirrus Scroll Speed		Zirrus-Zugtempo
+Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Windzugtempo der Zirrusdecke im Verhältnis zum Zugtempo der Basiswolkenschicht.
+Cumulus Scroll Speed		Kumulus-Zugtempo
+Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Windzugtempo der Kumulusdecke im Verhältnis zum Zugtempo der Basiswolkenschicht.
+Enable 10-band equalizer (VLC engine)		10-Band-Equalizer (VLC-Engine)
+Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)		Erweiterten parametrischen 10-Band-Equalizer mit Vorverstärker aktivieren (nur Streaming-Engine MediaPlugins/VLC)
+Preset		Preset
+Preamp: -20 to +20 dB		Preamp: -20 bis +20 dB
+60Hz		60Hz
+60 Hz: -20 to +20 dB		60 Hz: -20 bis +20 dB
+170Hz		170Hz
+170 Hz: -20 to +20 dB		170 Hz: -20 bis +20 dB
+310Hz		310Hz
+310 Hz: -20 to +20 dB		310 Hz: -20 bis +20 dB
+600Hz		600Hz
+600 Hz: -20 to +20 dB		600 Hz: -20 bis +20 dB
+1kHz		1kHz
+1 kHz: -20 to +20 dB		1 kHz: -20 bis +20 dB
+3kHz		3kHz
+3 kHz: -20 to +20 dB		3 kHz: -20 bis +20 dB
+6kHz		6kHz
+6 kHz: -20 to +20 dB		6 kHz: -20 bis +20 dB
+12kHz		12kHz
+12 kHz: -20 to +20 dB		12 kHz: -20 bis +20 dB
+14kHz		14kHz
+14 kHz: -20 to +20 dB		14 kHz: -20 bis +20 dB
+16kHz		16kHz
+16 kHz: -20 to +20 dB		16 kHz: -20 bis +20 dB
+Show streaming audio metadata		Streaming-Metadaten anzeigen
+Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications		Songtitel und Interpret aus dem Audiostream (Shoutcast/Icecast) als Benachrichtigungen anzeigen
+Streaming audio engine		Audio-Streaming-Engine
+Enable 3-band equalizer (FMOD engine)		3-Band-Equalizer (FMOD-Engine)
+Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)		3-Band-Equalizer zum Anpassen von Bässen, Mitten und Höhen aktivieren (nur FMOD-Streaming-Engine)
+Low (Bass)		Tief (Bass)
+Mid		Mitten
+High (Treble)		Hoch (Höhen)
+Grayscale		Graustufen
+Desaturates every UI element covered by this system, independent of the sliders below		Entsättigt jedes von diesem System erfasste UI-Element, unabhängig von den Reglern darunter
+1.0=neutral, <1.0=flatter/lower contrast, >1.0=punchier/higher contrast		1.0=neutral, <1.0=flacher/weniger Kontrast, >1.0=knackiger/mehr Kontrast
+Shine		Glanz
+Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest		Feste diagonale Glasglanz-Überlagerung. 0=aus, 1.0=am stärksten
+Floaters, Panels & Notifications		Fenster, Panels & Hinweise
+Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles		Fensterrahmen, Panel-Hintergründe (Benachrichtigungs-Toasts, Lautstärke-/Ausklappfelder), Titelleisten, Griffe zur Größenänderung
+Menu Bar & Pie Menu		Menüleiste & Tortenmenü
+Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here.		Hintergründe von Menüleiste und Tortenmenü (Radialmenü), Blinken der Chiclets, System-Well. Symbole der Werkzeugleisten-Buttons stehen unter Steuerelemente, nicht hier.
+Buttons, Icons & Controls		Buttons, Symbole & Regler
+Buttons, toolbar & CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected.		Buttons, Symbole für Werkzeugleiste und CHUI, Schieberegler, Bildlaufleisten, Fortschrittsbalken, Farbfelder. Profilfotos (Avatar/RL) sind immer geschützt.
+Text, Chat & Tooltips		Text, Chat & Tooltips
+Chat/IM text, nametags, tooltip & notification text colors (notification backgrounds are under Floaters)		Chat-/IM-Text, Namensschilder, Textfarben von Tooltips und Benachrichtigungen (Hintergründe der Benachrichtigungen stehen unter Fenster)
+Inventory, Folders & Items		Inventar, Ordner & Objekte
+Inventory panel colors, folder & item type icons, filters, outfit gallery		Farben des Inventarfensters, Symbole für Ordner- und Objekttypen, Filter, Outfit-Galerie
+Map & World Overlays		Karte & Welt-Overlays
+Minimap, beacons, pathfinding, selection silhouettes		Minikarte, Beacons, Pathfinding, Auswahlsilhouetten
+Script Editor		Skripteditor
+Script editor background and syntax highlighting		Hintergrund und Syntaxhervorhebung des Skripteditors
+Everything Else		Alles Übrige
+Login screen and any other flat UI color not covered by the categories above		Login-Bildschirm und jede andere flache UI-Farbe, die nicht unter die obigen Kategorien fällt
+Enable fade-in		Sanft einblenden
+Floaters fade in smoothly over time instead of appearing instantly		Fenster werden sanft über die Zeit eingeblendet, statt sofort zu erscheinen
+Fade-in time (seconds)		Einblendzeit (Sekunden)
+How long a floater takes to fade from transparent to fully visible when it opens		Wie lange ein Fenster beim Öffnen von transparent bis voll sichtbar braucht
+Enable Ground Movement Smoothing		Bodenbewegung glätten
+Smooth acceleration/deceleration for walking and running		Sanftes Beschleunigen/Abbremsen beim Gehen und Rennen
+Acceleration (s)		Beschleunigung (s)
+Time to reach full speed when walking/running		Zeit bis zum vollen Tempo beim Gehen/Rennen
+Deceleration (s)		Abbremsen (s)
+Time to come to a stop when walking/running		Zeit bis zum Stillstand beim Gehen/Rennen
+Enable Flight Movement Smoothing		Flugbewegung glätten
+Smooth acceleration/deceleration for flight controls - reduces overshoot		Sanftes Beschleunigen/Abbremsen der Flugsteuerung - verringert das Überschießen
+Flight Acceleration (s)		Flugbeschleunigung (s)
+Time to reach full flight speed		Zeit bis zum vollen Flugtempo
+Flight Deceleration (s)		Flugabbremsung (s)
+Time to come to a stop when flying		Zeit bis zum Stillstand beim Fliegen
+Fast Movement (%)		Schnelle Bewegung (%)
+Threshold to trigger fast movement (lower = more responsive)		Schwelle zum Auslösen der schnellen Bewegung (niedriger = reaktionsschneller)
+Min. Activation (%)		Min. Aktivierung (%)
+Dead zone before any movement starts - higher = more damping of initial boost		Totzone, bevor eine Bewegung beginnt - höher = stärkere Dämpfung des anfänglichen Schubs
+Enable GLTF Support		GLTF-Unterstützung
+WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts.		WARNUNG: Kann implizite Textur-Uploads auslösen, die L$ kosten. Die Einstellung bleibt jetzt über Neustarts hinweg gespeichert.
+Enable Planar Mirrors (Experimental)		Planare Spiegel (experimentell)
+Enable Environment Cubemaps		Umgebungs-Cubemaps aktivieren
+Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch.		Hauptschalter für Cubemap-basierte Reflexionen (Wasser, Bump-/Glanzmaterialien, Himmel). Wird beim Start angewendet.
+Master Reflection Cube (Debug)		Master-Reflexions-Cube (Debug)
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves.		Jede glänzende/spiegelnde Oberfläche tastet eine einzige, auf den Avatar zentrierte Erfassung ab, statt Sonden je nach Ort auszuwählen. Empfohlener Standard - aktualisiert sich bei Detailstufe Dynamisch/Echtzeit schnell genug, um beim Bewegen lokal passend zu bleiben. Nicht an den Raum angepasst, daher können sehr nahe Reflexionen skaliert/gezoomt wirken. Ausschalten, um bei Fehlverhalten zur ortsbezogenen Sondenauswahl zurückzukehren.
+Master Cube Radius (m)		Radius des Master-Cube (m)
+Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed.		Radius der Parallaxenkorrektur für die Erfassungskugel des Master-Cube. Der Standard von 32m ist ein angenehmer Allzweckwert; für enge Räume weiter verkleinern, für offene/weitläufige Regionen erhöhen. Wirkt sofort, ohne Neustart oder Umschalten.
+Show Emoji Icons in Menu Bar		Emoji-Symbole in der Menüleiste
+Display emoji icons next to menu labels. Changes take effect on next viewer restart.		Emoji-Symbole neben Menübeschriftungen anzeigen. Änderungen wirken beim nächsten Neustart des Viewers.
+Hovertext Distance (m)		Entfernung Hovertext (m)
+Hovertext Fade Distance (m)		Ausblenddistanz Hovertext (m)
+Crisp line core with customizable particle glow.		Scharfer Linienkern mit anpassbarem Partikelglühen.
+Beam Width		Strahlbreite
+Particle Glow		Partikelglühen
+Use DXVK (Vulkan)		DXVK (Vulkan) verwenden
+Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default.		Ersetzt das D3D11/DXGI-Backend durch die mitgelieferte Vulkan-Übersetzungsschicht von DXVK. Standardmäßig aus.
+Purge Texture Cache		Textur-Cache leeren
+Clear all cached textures (restart recommended)		Alle zwischengespeicherten Texturen löschen (Neustart empfohlen)
+Purge Browser Data		Browserdaten löschen
+Clear the saved web browser data (restart recommended)		Gespeicherte Webbrowserdaten löschen (Neustart empfohlen)
+Purge RAM Cache		RAM-Cache leeren
+Clear passive texture buffer in RAM (immediate effect)		Passiven Texturpuffer im RAM leeren (wirkt sofort)
+Purge Shader Cache		Shader-Cache leeren
+Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)		Alle kompilierten Shader für einen frischen Neuaufbau löschen (NEUSTART ERFORDERLICH)
+Purge Logs		Logs löschen
+Delete all log files (immediate effect)		Alle Protokolldateien löschen (wirkt sofort)
+FACTORY RESET EVERYTHING		ALLES AUF WERKSZUSTAND
+DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)		GEFAHR: Löscht ALLE Caches und ALLE Einstellungen und kehrt in den Zustand des ERSTEN STARTS zurück (Neustart erforderlich)
+CPU Cores		CPU-Kerne
+Scheduling		Planung
+Heap and VRAM		Heap und VRAM
+Free Memory		Freier Speicher
+Threading		Threading
+KVRAM Cache		KVRAM-Cache
+Budget and thresholds		Budget und Schwellen
+Retention		Verweildauer
+Eviction & Diagnostics		Verdrängung & Diagnose
+Discard and Resolution		Discard und Auflösung
+HTTP Fetching		HTTP-Abruf
+HUD Limits		HUD-Limits
+Plugins		Plugins
+Web Engine		Web-Engine
+Level of Detail		Detailstufe
+Draw Distance		Sichtweite
+Avatars		Avatare
+Textures		Texturen
+AMD FidelityFX Super Resolution (FSR)		AMD FidelityFX Super Resolution (FSR)
+Shader Hardware Tier		Shader-Hardwarestufe
+SSAO		SSAO
+Materials and Glow		Materialien und Glow
+D3D11 Engine		D3D11-Engine
+Jelly Doll Ghost		Jelly-Doll-Geist
+Volumetric Light		Volumetrisches Licht
+Shadow Core		Schattenkern
+Filtering		Filterung
+Cascade Throttling		Kaskadendrosselung
+Altitude Error		Höhenfehler
+Spot and Tree		Spot und Bäume
+Local Lights		Lokale Lichter
+Spot Shadows		Spot-Schatten
+Light Culling		Licht-Culling
+K-Light (Experimental)		K-Light (experimentell)
+Sorting		Sortierung
+Distance and Depth		Distanz und Tiefe
+Projectors		Projektoren
+Global		Global
+Depth and Fill		Tiefe und Füllung
+Water		Wasser
+Sampling		Sampling
+Tone		Ton
+Light		Licht
+Limits		Limits
+Ambient and AO		Ambient und AO
+Reflection gates		Reflexions-Gates
+Normal & Specular Maps		Normal- & Specular-Maps
+Projector Specular		Projektor-Glanzlicht
+Legacy Materials		Alte Materialien
+Surface		Oberfläche
+Reflection		Reflexion
+Colour tint		Farbtönung
+Motion		Bewegung
+Depth		Tiefe
+Presets		Presets
+Star Theme		Sternenthema
+Stars		Sterne
+Nebula and Meteors		Nebel und Meteore
+2.5D Clouds		2.5D-Wolken
+Cloud Cells		Wolkenzellen
+Cloud Motion		Wolkenbewegung
+10-band equalizer (VLC)		10-Band-Equalizer (VLC)
+Stream and Engine		Stream und Engine
+3-band equalizer (FMOD)		3-Band-Equalizer (FMOD)
+Hue shift by area		Farbton je Bereich
+Colour profiles		Farbprofile
+UI Fade-in Time		UI-Einblendzeit
+Ground		Boden
+Flight		Flug
+Flight Thresholds		Flugschwellen
+GLTF		GLTF
+Mirrors and Cubemaps		Spiegel und Cubemaps
+Selection Beam		Auswahlstrahl
+DXVK (Vulkan Backend)		DXVK (Vulkan-Backend)
+Settings		Einstellungen
+Caches		Caches
+Shaders and Logs		Shader und Protokolle
+Danger Zone		Gefahrenzone
+CPU & Memory		CPU & Speicher
+RAM Cache		RAM-Cache
+Network		Netzwerk
+Core		Kern
+Advanced		Erweitert
+Lighting		Beleuchtung
+Alpha		Alpha
+Screen Space		Screen Space
+Cubemap		Cubemap
+Materials		Materialien
+Experimental		Experimentell
+Maintenance		Wartung
+Audio		Audio
+Every setting is back at its default		Alle Einstellungen sind wieder auf Standard
+Active with the media plugin engine		Aktiv mit der Medien-Plugin-Engine
+Active with the FMOD engine		Aktiv mit der FMOD-Engine
+Bass		Bass
+Treble		Höhen
+Tint		Tönung
+Over water		Über Wasser
+rejected		abgelehnt
+blended		gemischt
+accepted		angenommen
+Below the left handle: none. Above the right: all.		Unter dem linken Griff: nichts. Über dem rechten: alles.
+Gloss		Glanz
+Metallic		Metallic
+normal		normal
+evicting		verdrängt
+forced		erzwungen
+Eviction starts at [START] MB and is forced at [FORCE] MB.		Verdrängung beginnt bei [START] MB und wird bei [FORCE] MB erzwungen.
+Delete		Löschen
+Reset		Zurücksetzen
+[COUNT] changed		[COUNT] geändert
+[COUNT] advanced settings hidden.  Show with Expert		[COUNT] erweiterte Einstellungen verborgen.  Mit „Experte“ anzeigen
+1 advanced setting hidden.  Show with Expert		1 erweiterte Einstellung verborgen.  Mit „Experte“ anzeigen
+Nothing differs from the defaults.		Nichts weicht vom Standard ab.
+No setting matches the search.		Keine Einstellung passt zur Suche.
+Engine		Engine
+Compact		Kompakt
+Expert		Experte
+Changed only ([COUNT])		Nur Geändertes ([COUNT])
+Changed only		Nur Geändertes
+Click again to reset [COUNT]		Nochmal: [COUNT] zurücksetzen
+Reset all changed		Geänderte zurücksetzen
+[COUNT] settings differ from the defaults. Changes apply as you make them.		[COUNT] Einstellungen weichen vom Standard ab. Änderungen wirken sofort.
+1 setting differs from the defaults. Changes apply as you make them.		1 Einstellung weicht vom Standard ab. Änderungen wirken sofort.
+Every setting is at its default.		Alle Einstellungen sind auf Standard.
+System default		Systemstandard
+12-hour clock		12-Stunden-Uhr
+24-hour clock		24-Stunden-Uhr
+General, Moderate, Adult		Allgemein, Moderat, Adult
+General and Moderate		Allgemein und Moderat
+General		Allgemein
+Off		Aus
+On		Ein
+Show briefly		Kurz anzeigen
+No group tags		Keine Gruppentitel
+Only my group tag		Nur mein Gruppentitel
+All group tags		Alle Gruppentitel
+Starts local chat		Startet lokalen Chat
+Affects movement (i.e. WASD)		Beeinflusst Bewegung (z. B. WASD)
+2 minutes		2 Minuten
+5 minutes		5 Minuten
+10 minutes		10 Minuten
+30 minutes		30 Minuten
+never		nie
+Use the default system browser for all links		Standard-Systembrowser für alle Links verwenden
+Use the built-in browser for Second Life links only		Integrierten Browser nur für Second Life-Links verwenden
+Use the built-in browser for all links		Integrierten Browser für alle Links verwenden
+No Authentication		Ohne Anmeldung
+Username/Password		Benutzername/Kennwort
+Do not proxy		Kein Proxy
+Use HTTP Proxy		HTTP-Proxy verwenden
+Use SOCKS 5 Proxy		SOCKS 5-Proxy verwenden
+Nearby chat		Chat in der Nähe
+Separate window		Getrenntes Fenster
+Limit by complexity		Nach Komplexität
+Always show friends		Freunde immer zeigen
+Only show friends		Nur Freunde zeigen
+Disabled		Deaktiviert
+FXAA		FXAA
+SMAA		SMAA
+Low		Niedrig
+Medium		Mittel
+High		Hoch
+Ultra		Ultra
+None		Keine
+Sun/Moon		Sonne/Mond
+Sun/Moon + Projectors		Sonne/Mond + Projektoren
+1 (sky only)		1 (nur Himmel)
+Khronos Neutral		Khronos Neutral
+ACES		ACES
+Hable (Uncharted 2)		Hable (Uncharted 2)
+Uchimura		Uchimura
+ACES (Fast)		ACES (schnell)
+AgX		AgX
+Camera position		Kameraposition
+Avatar position		Avatarposition
+Never		Nie
+Always		Immer
+Ask		Fragen
+Worn HUDs only		Nur getragene HUDs
+Owned objects		Eigene Objekte
+Friends' objects		Objekte v. Freunden
+Group objects		Gruppenobjekte
+Landowner objects		Objekte d. Landeigners
+Anyone's objects		Objekte von allen
+All MOAP		Alle MOAP
+Moderate		Moderat
+Max		Maximal
+Small		Klein
+Large		Groß
+Open Conversations window		Unterhaltungsfenster öffnen
+Pop up the message		Als Popup zeigen
+Flash toolbar button		Symbolleiste blinken
+No action		Keine Aktion
+Log and transcripts		Protokoll und Transkripte
+Log only		Nur Protokoll
+No log or transcripts		Kein Protokoll/Transkript
+Automatic		Automatisch
+Language (restart)		Sprache (Neustart)
+Time format		Zeitformat
+Content I want to access		Gewünschte Inhaltseinstufung
+Show favorite locations on the login screen		Lieblingsorte auf dem Anmeldebildschirm anzeigen
+Name tags		Avatarnamen
+My name		Mein Name
+Usernames		Benutzernamen
+Show username, like bobsmith123		Benutzernamen wie berndschmidt123 anzeigen
+Display names		Anzeigenamen
+Check to use display names in chat, IM, name tags, etc.		Aktivieren, um Anzeigenamen in Chat, IM, Avatarnamen usw. zu verwenden
+Highlight friends		Freunde hervorheben
+Highlight the name tags of your friends		Avatarnamen Ihrer Freunde hervorheben
+Group titles		Gruppentitel
+Pressing letter keys		Buchstabentasten
+Away timeout		Abwesend nach
+Do Not Disturb response		Nicht-stören-Antwort
+Maximum bandwidth (kbps)		Max. Bandbreite (kbps)
+Use a custom port		Eigener Port
+Port number		Portnummer
+Open web links in		Weblinks öffnen in
+Enable JavaScript		JavaScript aktivieren
+Use an HTTP proxy for web pages		HTTP-Proxy für Webseiten verwenden
+Address		Adresse
+The DNS name or IP address of the HTTP proxy you would like to use.		DNS-Name oder IP-Adresse des gewünschten HTTP-Proxys.
+Port		Port
+The port of the HTTP proxy you would like to use.		Portnummer des gewünschten HTTP-Proxys.
+Use a SOCKS 5 proxy for UDP traffic		SOCKS 5-Proxy für UDP-Verkehr verwenden
+Host		Host
+The DNS name or IP address of the SOCKS 5 proxy you would like to use.		DNS-Name oder IP-Adresse des gewünschten SOCKS 5-Proxys.
+The port of the SOCKS 5 proxy you would like to use.		Portnummer des gewünschten SOCKS 5-Proxys.
+SOCKS authentication		SOCKS-Anmeldeart
+Other web traffic		Anderer Webverkehr
+SOCKS login		SOCKS-Anmeldung
+Cache size (MB)		Cachegröße (MB)
+Cache location		Cache-Ordner
+Clear cache		Cache leeren
+Move cache folder...		Cache verschieben...
+Default location		Vorgabestandort
+Allow multiple viewers		Mehrere Viewer zulassen
+Show grid selection at login		Rasterauswahl bei Anmeldung
+Show the Advanced menu		Menü „Erweitert“ anzeigen
+Show the Develop menu		Menü „Entwickler“ anzeigen
+Show script errors		Skriptfehler anzeigen
+Show them in		Anzeigen in
+Remembered usernames		Gemerkte Benutzernamen
+Default creation permissions		Standard-Erstellungsrechte
+Graphics quality		Grafikqualität
+Save preset		Preset speichern
+Load preset		Preset laden
+Delete preset		Preset löschen
+Reset to recommended		Empfohlene Werte
+Draw distance (m)		Sichtweite (m)
+Avatar display		Avatardarstellung
+Maximum avatar complexity		Max. Avatarkomplexität
+Controls at what point a visually complex avatar is drawn as a JellyDoll		Bestimmt, an welchem Punkt ein visuell komplexer Avatar als JellyDoll dargestellt wird
+Maximum fully drawn avatars		Max. voll gezeigte Avatare
+Exceptions		Ausnahmen
+S24 Tune-Up		S24 Tune-Up
+Brightness (exposure)		Helligkeit (Belichtung)
+Objects		Objekte
+Terrain mesh detail		Gitterdetails Terrain
+Trees		Bäume
+Flexiprims		Flexiprimitiva
+Avatar detail		Avatardetails
+Avatar physics		Avatarphysik
+Maximum particles		Max. Partikelzahl
+Maximum texture resolution		Max. Texturauflösung
+Maximum resolution for 'level of detail' textures		Maximale Auflösung für „Level of Detail“-Texturen
+Anisotropic filtering		Anisotrope Filterung
+0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time		0 deaktiviert die anisotrope Filterung. Höhere Werte wirken bei schrägen Blickwinkeln schärfer, kosten aber mehr GPU-Zeit
+BC7 texture compression		BC7-Texturkompression
+Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.		BC7-Texturkompression auf der GPU in Echtzeit: senkt den VRAM-Verbrauch etwa im Verhältnis 4:1 bei minimaler Auswirkung auf die Framezeit. Gilt für neu geladene/neu dekodierte Texturen, kein Neustart erforderlich. Experimentell.
+VSync		VSync
+Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.		Synchronisiert die Bildrate mit der Bildwiederholrate des Monitors, was für eine flüssige Darstellung sorgt.
+Antialiasing		Antialiasing
+Antialiasing quality		Antialiasing-Qualität
+Maximum nearby lights		Max. Lichter in der Nähe
+Transparent water		Transparentes Wasser
+Ambient occlusion (SSAO)		Ambient Occlusion (SSAO)
+Depth of field		Schärfentiefe
+Render Depth of Field.		Schärfentiefe rendern.
+HDR and emissive		HDR und Emissive
+Post process quality		Post-Processing-Qualität
+Screen space reflections		Screen-Space-Reflexionen
+Cube slots		Cube-Slots
+Mirrors		Spiegel
+Mirror resolution		Spiegelauflösung
+Mirror update rate		Spiegel-Updaterate
+Tone mapper		Tone-Mapper
+Tone mapping mix		Tone-Mapping-Anteil
+Mix between linear and tone mapped colors		Mischung zwischen linearen und tone-gemappten Farben
+All volume		Gesamt
+Buttons		Buttons
+Ambient		Umgebung
+Effects		Effekte
+Music		Musik
+Media		Medien
+Voice		Voice
+Mute all		Alles stumm
+Mute buttons		Buttons stumm
+Mute ambient		Umgebung stumm
+Mute effects		Effekte stumm
+Mute music		Musik stumm
+Mute media		Medien stumm
+Mute voice		Voice stumm
+Streaming music		Musik-Streaming
+Streaming media		Medien-Streaming
+Voice chat		Voice-Chat
+Mute when the window is minimized		Stumm bei minimiertem Fenster
+Hear media and sounds from		Medien/Sounds hören ab
+Auto-play media		Medien-Autostart
+This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones.		Diese Einstellung legt fest, bei welchen Medien (nach dem Laden) kein erster Klick zum Fokussieren nötig ist, bevor man mit ihnen interagieren kann. Klicks werden dann direkt an die Medien weitergegeben, ohne den Fokus-Klick zu verlangen. Jede Option schließt auch die vorherigen ein.
+Play media attached to other avatars		Medien anderer Avatare abspielen
+Uncheck this to hide media attached to other avatars nearby		Deaktivieren, um an andere Avatare in der Nähe angehängte Medien auszublenden
+Auto-play media on your HUD		Medien im HUD automatisch starten
+Uncheck this to make HUDs follow the standard media auto-play setting		Deaktivieren, damit HUDs der normalen Einstellung für automatische Medienwiedergabe folgen
+Doppler effect		Dopplereffekt
+How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off.		Wie stark sich bewegende Klänge die Tonhöhe ändern. 1 ist normal, 0 schaltet den Dopplereffekt aus.
+Distance falloff		Abfall mit Entfernung
+How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster.		Wie schnell Klänge mit der Entfernung leiser werden. 1 ist normal, 0 bedeutet kein Abfall, höhere Werte lassen sie schneller verklingen.
+Underwater falloff		Abfall unter Wasser
+Distance falloff while the camera is underwater. 5 is normal.		Abfall mit der Entfernung, während die Kamera unter Wasser ist. 5 ist normal.
+Enable voice chat		Voice-Chat aktivieren
+Microphone noise suppression		Mikrofon-Rauschunterdrückung
+Hear voice from		Voice hören ab
+Move avatar lips when speaking		Lippen beim Sprechen bewegen
+Toggle speak with the toolbar button		Sprechen per Symbolleisten-Button umschalten
+When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down.		Im Umschaltmodus drücken Sie die Auslösetaste EINMAL (drücken und loslassen), um Ihr Mikrofon ein- oder auszuschalten. Ohne Umschaltmodus überträgt das Mikrofon Ihre Stimme nur, solange der Auslöser gedrückt gehalten wird.
+Play sounds from gestures		Sounds von Gesten abspielen
+Check this to hear sounds from gestures		Markieren, um Sounds von Gesten zu hören
+Echo cancellation		Echounterdrückung
+Check to enable voice echo cancellation		Aktivieren, um die Echounterdrückung für Voice einzuschalten
+Automatic gain control		Autom. Pegelregelung
+Check to enable automatic gain control		Aktivieren, um die automatische Pegelregelung einzuschalten
+Show voice dot above avatars		Voice-Punkt über Avataren
+Check to show voice dot indicator above avatars		Aktivieren, um den Voice-Indikatorpunkt über Avataren anzuzeigen
+Stop capture while muted		Bei Stumm keine Aufnahme
+Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode.		Aktivieren, um die Mikrofonaufnahme bei Stummschaltung zu stoppen. Kann beim Aufheben der Stummschaltung ein Zischen verursachen, verhindert aber, dass Bluetooth-Geräte ständig im Sprachmodus bleiben.
+Microphone		Mikrofon
+Speakers or headset		Lautsprecher oder Headset
+Microphone level		Mikrofonpegel
+New conversations window (restart)		Neues Chatfenster (Neustart)
+Off brings back the classic conversations window. Takes effect after a restart.		„Aus“ bringt das klassische Unterhaltungsfenster zurück. Wirkt nach einem Neustart.
+Font size		Schriftgröße
+Bubble chat		Blasen-Chat
+Auto-complete gestures in nearby chat		Gesten im Nähe-Chat automatisch vervollständigen
+Typing animation when chatting		Tippanimation beim Chatten
+FriendIM		Freunde-IM
+NonFriendIM		Fremden-IM
+ConferenceIM		Konferenz-IM
+GroupChat		Gruppenchat
+NearbyChat		Nähe-Chat
+ObjectIM		Objekt-IM
+GroupChatIM		Gruppen-IM
+NearbyChatIM		Nähe-Chat-IM
+New conversation		Neue Unterhaltung
+Incoming voice call		Eingehender Anruf
+Teleport offer		Teleport-Angebot
+Inventory offer		Inventarangebot
+Chat mention		Erwähnung im Chat
+When I spend L$		Wenn ich L$ ausgebe
+When I get L$		Wenn ich L$ erhalte
+When friends log in or out		Wenn Freunde sich an-/abmelden
+Pop-up messages		Popup-Meldungen
+Only friends and groups can call or IM me		Anrufe/IMs nur von Freunden und Gruppen
+Reject unsolicited group conversations		Unverlangte Gruppengespräche ablehnen
+Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected.		Lehnt Einladungen von Nicht-Freunden zu Ad-hoc- und Konferenz-Chats und -Anrufen ab, die keine echte Sitzung einer Gruppe sind, der Sie beigetreten sind. Das schließt eine Griefing-Lücke, bei der ein Bot Sie zu einer unverlangten gruppenartigen Unterhaltung hinzufügt. Echter Gruppenchat Ihrer Gruppen sowie direkte IMs und Anrufe von Einzelpersonen sind nie betroffen.
+Location		Speicherort
+Choose folder...		Ordner wählen...
+Clear log...		Log löschen...
+Delete transcripts...		Transkripte löschen...
+Translation		Übersetzung
+Auto-replace		Autom. ersetzen
+Spell checking		Rechtschreibung
+View angle		Sichtwinkel
+Camera lag		Kameraträgheit
+Distance		Abstand
+Smoothing		Glättung
+Zoom time		Zoomdauer
+Disable camera constraints		Kameragrenzen aufheben
+Move the camera when building		Kamera beim Bauen bewegen
+Use automatic camera positioning when entering and exiting edit mode		Automatische Kamerapositionierung bei Wechsel in und aus dem Bearbeitungsmodus verwenden
+Move the camera in Appearance		Kamera bei Aussehen bewegen
+Use automatic camera positioning while in edit mode		Automatische Kamerapositionierung im Bearbeitungsmodus verwenden
+Advanced camera offsets		Erweiterte Kameraversätze
+Sensitivity		Empfindlichkeit
+Invert		Umkehren
+Mouse warp		Maus-Warp
+Controls warping of the mouse to the center of the screen during alt-zoom and mouse look.		Steuert, ob der Mauszeiger beim Alt-Zoom und im Mouselook in die Bildschirmmitte gesetzt wird.
+Show me in mouselook		Mich im Mouselook zeigen
+Show crosshairs		Fadenkreuz anzeigen
+Vertical		Vertikal
+Horizontal		Horizontal
+Arrow keys always move me in chat		Pfeiltasten bewegen mich auch im Chat
+Tap, tap, hold to run		Tipp, tipp, halten: Rennen
+Hold jump or crouch to start or stop flying		Springen/Ducken halten: Flug an/aus
+Play sound on collisions		Sound bei Kollisionen
+Keyboard bindings		Tastenbelegung
+Game controller		Gamecontroller
+Other devices		Andere Geräte
+S24 skin (restart)		S24-Skin (Neustart)
+Interface size		Oberflächengröße
+HUD scale		HUD-Größe
+Borderless window		Rahmenloses Fenster
+Enable borderless window (no titlebar/frame). Requires restart to take effect.		Rahmenloses Fenster aktivieren (ohne Titelleiste/Rahmen). Wirkt erst nach einem Neustart.
+Active window opacity		Deckkraft aktives Fenster
+Inactive window opacity		Deckkraft inaktive Fenster
+Name tag background opacity		Deckkraft Namenshintergrund
+Choose name tag opacity		Deckkraft für Avatarnamen wählen
+My selection beam		Mein Auswahlstrahl
+My chat		Mein Chat
+Other avatars		Andere Avatare
+Script errors		Skriptfehler
+Direct chat		Direktchat
+Owner say		Owner Say
+Links		Links
+Mentions		Erwähnungen
+Mentions of me		Erwähnungen von mir
+Mentions of others		Erwähnungen anderer
+Friend name highlight		Hervorhebung Freunde
+Name tag background		Namenshintergrund
+Switch off microphone when ending calls		Mikrofon bei Anrufende ausschalten
+Enable LookAt		LookAt aktivieren
+Enable tracking cursor position with avatar head's rotation		Kopfdrehung des Avatars folgt der Cursorposition
+Limit LookAt distance		LookAt-Distanz begrenzen
+Limit the look at target's distance by restricting it around the avatar's head		Begrenzt die Entfernung des Blickziels, indem es auf den Bereich um den Kopf des Avatars beschränkt wird
+Show selection info pop-ups		Auswahl-Info-Popups zeigen
+Display information popups when selecting objects		Info-Popups beim Auswählen von Objekten anzeigen
+Show selection beam		Auswahlstrahl anzeigen
+Display visual beam effect when grabbing or editing objects		Visuellen Strahleffekt beim Greifen oder Bearbeiten von Objekten anzeigen
+Enable Discord integration		Discord-Integration aktivieren
+Show avatar name		Avatarnamen zeigen
+Show location		Standort anzeigen
+Block list		Blockierliste
+Clear web history		Webverlauf löschen
+Field of view (deg)		Sichtfeld (Grad)
+Vertical camera field of view for DoF effect (in degrees)		Vertikales Kamera-Sichtfeld für den Schärfentiefe-Effekt (in Grad)
+f-number		Blende
+Camera f-number value for DoF effect		Blendenzahl der Kamera für den Schärfentiefe-Effekt
+Focal length (mm)		Brennweite (mm)
+Camera focal length for DoF effect (in millimeters)		Brennweite der Kamera für den Schärfentiefe-Effekt (in Millimetern)
+Aspect ratio		Seitenverhältnis
+Camera aspect ratio for DoF effect		Seitenverhältnis der Kamera für den Schärfentiefe-Effekt
+Focus transition (s)		Fokusübergang (s)
+Time taken to alter focus from one place to the next		Zeit, um den Fokus von einer Stelle auf die nächste zu verlagern
+Anaglyph 3D		Anaglyph-3D
+Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)		Stereoskopisches 3D-Rendering als Rot/Cyan-Anaglyphe aktivieren (optional)
+Auto-adjust (recommended)		Autom. anpassen (empfohlen)
+Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!		Passt die Fokusdistanz beim Bewegen der Kamera automatisch an Ihren Blickpunkt an - kein manuelles Nachjustieren nötig!
+Eye separation		Augenabstand
+Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)		Pupillenabstand in Metern (0.065m = 65mm typisch für Erwachsene, Bereich 50-80mm)
+Strength		Stärke
+3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)		Multiplikator für die Stärke des 3D-Effekts (1.0 = normal, 0.5 = halb für große Monitore, 1.5 = verstärkt)
+Manual focal distance		Manuelle Fokusdistanz
+Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, >6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!		Konvergenzabstand: NEGATIV = dramatischer Pop-out (Fensterverletzung - alle Objekte vor dem Bildschirm), 0m = auf Bildschirmebene, 1-6m = optimaler Bereich mit starker Tiefe, >6m = abnehmende Tiefe. Negative Werte können ermüden - sparsam für dramatische Effekte einsetzen!
+Minimum focal distance		Minimale Fokusdistanz
+Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users.		Minimale Autofokus-Distanz: Negativ = experimentelle Fensterverletzung (Konvergenz hinter der Kamera), 0-4m = angenehmer Bereich, 4m+ = zurückhaltend. Niedrigere Werte verstärken den Pop-out-Effekt. Der Standardwert 4m ist für die meisten Nutzer sicher.
+Focal smoothing		Fokusglättung
+Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)		Weichheit des Autofokus-Übergangs (0.01=sofort/zittrig, 0.15=ausgewogen, 0.95=sehr weich/träge)
+Near clip offset		Near-Clip-Versatz
+Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)		Versatz der vorderen Clipping-Ebene in Metern (für Fortgeschrittene, Standard 0.01, meist nahe 0 belassen)
+FOV multiplier		FOV-Multiplikator
+Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)		Sichtfeld-Skalierungsfaktor für die Breite des Stereo-Frustums (beeinflusst nicht die Konvergenz - das regeln Augenabstand/Fokusdistanz)
+Black and white		Schwarzweiß
+Apply BW Render Effect.		Schwarzweiß-Rendereffekt anwenden.
+Apply Inversion Of Render.		Bild invertiert rendern.
+Cel shade		Cel-Shading
+Pixel interval		Pixelintervall
+Divisor		Teiler
+Vignette		Vignette
+Strength of Vignette Effect.		Stärke des Vignetteneffekts.
+Night vision		Nachtsicht
+Green Multiplier		Grün-Multiplikator
+Boost		Verstärkung
+0-100 Boost To Brightness.		Helligkeitsverstärkung von 0-100.
+Noise scale		Rauschskala
+How Much Noise Effect.		Stärke des Rauscheffekts.
+Edge glow		Kantenleuchten
+Apply Sobel Glow Effect.		Sobel-Leuchteffekt anwenden.
+Edge Detection.		Kantenerkennung.
+Glow Intensity.		Leuchtintensität.
+Edge blur		Kantenunschärfe
+Edge Smoothing.		Kantenglättung.
+Motion blur		Bewegungsunschärfe
+Apply Motion Blur Effect with Frame Accumulation.		Bewegungsunschärfe mit Bildakkumulation anwenden.
+Blur amount		Unschärfestärke
+0.0 = Maximum trail, 1.0 = No blur		0.0 = maximale Nachzieher, 1.0 = keine Unschärfe
+RGB twister		RGB-Twister
+Red		Rot
+Adjust intensity of the red channel.		Intensität des Rotkanals anpassen.
+Green		Grün
+Adjust intensity of the green channel.		Intensität des Grünkanals anpassen.
+Blue		Blau
+Adjust intensity of the blue channel.		Intensität des Blaukanals anpassen.
+Global multiplier for RGB adjustments.		Globaler Multiplikator für RGB-Anpassungen.
+Hue rotation		Farbtondrehung
+Rotate the hue of the image (0-360 degrees).		Den Farbton des Bildes drehen (0-360 Grad).
+Saturation		Sättigung
+Adjust the saturation of the image.		Die Sättigung des Bildes anpassen.
+Adjust the contrast of the image.		Den Kontrast des Bildes anpassen.
+Gamma		Gamma
+Apply gamma correction to the image.		Gammakorrektur auf das Bild anwenden.
+Open S24 Engine		S24 Engine öffnen
+Language and region		Sprache und Region
+Typing, away and busy		Tippen, abwesend, beschäftigt
+Web		Web
+Proxy		Proxy
+Texture cache		Texturen-Cache
+Upload folders		Upload-Ordner
+Startup and menus		Start und Menüs
+Quality and presets		Qualität und Presets
+View and avatars		Sicht und Avatare
+Brightness		Helligkeit
+Level of detail		Detailstufe
+Textures and screen		Texturen und Bildschirm
+Lighting and shadows		Licht und Schatten
+Tone mapping		Tone-Mapping
+Deeper in S24 Engine		Mehr in der S24 Engine
+Level of detail, shadows, reflections, water and sky have many more controls in the Engine window.		Für Detailstufe, Schatten, Reflexionen, Wasser und Himmel gibt es im Engine-Fenster viele weitere Regler.
+Volume		Lautstärke
+Distance and motion		Entfernung und Bewegung
+Equalizer and engine		Equalizer und Engine
+The streaming audio engine and its equalizers are in the Engine window.		Die Audio-Streaming-Engine und ihre Equalizer finden Sie im Engine-Fenster.
+Input and output devices		Ein- und Ausgabegeräte
+Display		Anzeige
+Chat notifications		Chat-Hinweise
+Alert sounds		Hinweistöne
+Alerts		Hinweise
+Who can reach me		Wer mich erreichen kann
+Conversation logs		Gesprächsprotokolle
+Tools		Werkzeuge
+View		Ansicht
+Behaviour		Verhalten
+Mouselook		Mouselook
+Head tracking		Kopfverfolgung
+Walking and flying		Gehen und Fliegen
+Clicking in the world		Klicken in der Welt
+Keyboard and mouse buttons		Tastatur und Maustasten
+Game controllers		Gamecontroller
+Skin and size		Skin und Größe
+Windows		Fenster
+Chat and effects		Chat und Effekte
+Calls and microphone		Anrufe und Mikrofon
+Online status and search		Onlinestatus und Suche
+Looking and selecting		Ansehen und Auswählen
+Discord		Discord
+Lists and history		Listen und Verlauf
+The engine room		Der Maschinenraum
+The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting.		Die S24 Engine geht in die Tiefe: CPU und Speicher, der RAM-Cache, Shader, Schatten, Reflexionen, Wasser, Himmel, Audio-Equalizer und Bewegung, mit einer Anleitung zu jeder Einstellung.
+You		Persönlich
+Network and connection		Netzwerk und Verbindung
+Cache and folders		Cache und Ordner
+Detail		Details
+Mixer		Mixer
+Media and 3D sound		Medien und 3D-Sound
+Chat window		Chatfenster
+Notifications		Benachrichtigungen
+Logs and tools		Protokolle und Tools
+Camera		Kamera
+Mouse and mouselook		Maus und Mouselook
+Keys and controllers		Tasten und Controller
+Who sees what		Wer was sieht
+Camera effects		Kameraeffekte
+Visual effects		Visuelle Effekte
+S24 Engine		S24 Engine
+Graphics		Grafik
+Sound and Voice		Sound und Voice
+Chat		Chat
+Camera and Controls		Kamera und Steuerung
+Appearance		Aussehen
+Privacy		Privatsphäre
+S24 Effects		S24 Effekte
+Fast		Schnell
+Fastest		Schnellste
+Faster		Schneller
+Balanced		Ausgewogen
+Good		Gut
+Better		Besser
+Best		Beste
+Back to what you opened with		Zurück zum Stand beim Öffnen
+Available once you are logged in		Verfügbar, sobald Sie angemeldet sind
+Not loaded yet		Noch nicht geladen
+no shadows		keine Schatten
+shadows from the sun and moon		Schatten von Sonne und Mond
+shadows from every light		Schatten von allen Lichtern
+Mute		Stumm
+The switches under Music, Media and Voice turn each one on or off.		Die Schalter unter Musik, Medien und Voice schalten diese jeweils ein oder aus.
+Friend IMs		Freunde-IMs
+Non-friend IMs		Fremden-IMs
+Conference IMs		Konferenz-IMs
+Group chat		Gruppenchat
+Object IMs		Objekt-IMs
+TELL ME WITH		HINWEIS PER
+SOUND		SOUND
+Voice chat is off		Voice-Chat ist aus
+Turn on voice chat		Voice-Chat einschalten
+These are key bindings. The Keyboard page shows them all.		Dies sind Tastenbelegungen. Die Seite „Tastatur“ zeigt alle.
+Available once you are logged in.		Verfügbar, sobald Sie angemeldet sind.
+Up to date with your account.		Auf dem Stand Ihres Kontos.
+Nothing has changed since you opened Preferences.		Seit dem Öffnen der Einstellungen wurde nichts geändert.
+No preference matches the search.		Keine Einstellung passt zur Suche.
+Keyboard		Tastatur
+Game Controller		Gamecontroller
+Pop-up Messages		Popup-Meldungen
+CONTROLS		STEUERUNG
+MESSAGES		MELDUNGEN
+Preferences		Einstellungen
+Changed ([COUNT])		Geändert ([COUNT])
+Changed		Geändert
+Done		Fertig
+Revert changes		Zurücksetzen
+[COUNT] settings changed since you opened Preferences. They are live now.		[COUNT] Einstellungen seit dem Öffnen geändert. Sie sind bereits aktiv.
+1 setting changed since you opened Preferences. It is live now.		1 Einstellung seit dem Öffnen geändert. Sie ist bereits aktiv.
+No changes since you opened Preferences.		Keine Änderungen seit dem Öffnen der Einstellungen.
+Back to what it was when you opened Preferences		Zurück zum Stand beim Öffnen der Einstellungen
+Third person		Dritte Person
+Editing avatar		Avatar bearbeiten
+Sitting		Sitzen
+Flycam		Flycam
+[OLD] gave up that key. It now does [NEW].		[OLD] hat diese Taste abgegeben. Sie löst jetzt [NEW] aus.
+No action or key matches the search.		Keine Aktion oder Taste passt zur Suche.
+Press a key		Taste drücken
+Restore defaults...		Standards wiederherstellen...
+Restore defaults		Standards wiederherstellen
+Show keys with		Tasten zeigen mit
+Undo		Rückgängig
+Keyboard map		Tastaturbelegung
+Keys as controller buttons		Tasten als Controller-Buttons
+Button [NUMBER]		Button [NUMBER]
+A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page.		Eine Taste hat in jedem Modus nur eine Funktion. Wenn Sie eine bereits belegte Taste zuweisen, wird sie verschoben; das können Sie rückgängig machen. Controller-Eingaben für eine Aktion legen Sie auf der Seite für den Game-Controller fest.
+Walking and turning		Gehen und Drehen
+Up and down		Hoch und runter
+Running		Rennen
+Fly, sit and stop		Fliegen, Sitzen, Anhalten
+Look and zoom		Blick und Zoom
+Spin and pan		Kreisen und Schwenken
+Chat and voice		Chat und Voice
+Media and interaction		Medien und Interaktion
+Editing the avatar		Avatar bearbeiten
+Other		Sonstige
+Walk to		Gehen zu
+Walk to location mouse cursor points to		Zu der Stelle gehen, auf die der Mauszeiger zeigt
+Teleport to		Teleport zu
+Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead		Zu der Stelle teleportieren, auf die der Mauszeiger zeigt. Nicht überall ist Direktteleport erlaubt; dann werden Sie eventuell nur in die Nähe des Ziels teleportiert.
+Move Forward		Vorwärts gehen
+Move Backward		Rückwärts gehen
+Left		Links
+Right		Rechts
+Strafe Left		Seitwärts links
+Strafe Right		Seitwärts rechts
+Jump/Up		Springen/Hoch
+Down		Runter
+Toggle Down		Runter ein/aus
+Run Forward		Vorwärts rennen
+Run Backward		Rückwärts rennen
+Run Left		Links rennen
+Run Right		Rechts rennen
+Toggle Run		Rennen ein/aus
+Fly/Stop flying		Fliegen ein/aus
+Toggle flycam		Flycam ein/aus
+Turn flycam on or off		Flycam ein- oder ausschalten
+Sit/Stand		Sitzen/Stehen
+Stop Moving		Anhalten
+Freeze Position		Position fixieren
+Lock avatar position (server-side, prevents movement)		Avatarposition sperren (serverseitig, verhindert Bewegung)
+Freeze Animation		Animation anhalten
+Freeze all animations (client-side visual only, for screenshots/machinima)		Alle Animationen anhalten (nur optisch bei Ihnen, für Fotos/Machinima)
+Look Up		Nach oben sehen
+Look Down		Nach unten sehen
+Camera Forward		Kamera vor
+Camera Backward		Kamera zurück
+Camera Forward Fast		Kamera schnell vor
+Camera Backward Fast		Kamera schnell zurück
+Camera Spin Over		Kamera Kreis oben
+Camera Spin Under		Kamera Kreis unten
+Camera Pan Up		Kameraschwenk hoch
+Camera Pan Down		Kameraschwenk runter
+Camera Pan Left		Kameraschwenk links
+Camera Pan Right		Kameraschwenk rechts
+Camera Pan In		Kameraschwenk rein
+Camera Pan Out		Kameraschwenk raus
+Counterclockwise		Linksherum
+Camera spin around counterclockwise		Kamera gegen den Uhrzeigersinn kreisen
+Clockwise		Rechtsherum
+Camera spin around clockwise		Kamera im Uhrzeigersinn kreisen
+Camera Forward Sitting		Kamera vor (Sitzen)
+Camera Backward Sitting		Kamera zurück (Sitzen)
+Camera Spin Over Sitting		Kamera Kreis oben (Sitzen)
+Camera Spin Under Sitting		Kamera Kreis unten (Sitzen)
+Counterclockwise Sitting		Linksherum (Sitzen)
+Camera spin around counterclockwise sitting		Kamera im Sitzen gegen den Uhrzeigersinn kreisen
+Clockwise Sitting		Rechtsherum (Sitzen)
+Camera spin around clockwise sitting		Kamera im Sitzen im Uhrzeigersinn kreisen
+Camera spin around avatar counterclockwise		Kamera gegen den Uhrzeigersinn um den Avatar kreisen
+Camera spin around avatar clockwise		Kamera im Uhrzeigersinn um den Avatar kreisen
+Camera spin over avatar		Kamera nach oben um den Avatar kreisen
+Camera spin under avatar		Kamera nach unten um den Avatar kreisen
+Play/Pause Media		Medien Start/Pause
+Play/Stop All Media		Alle Medien Start/Stopp
+Toggle Voice		Voice ein/aus
+Start Chat		Chat beginnen
+Start Gesture		Geste beginnen
+Interact (Script LMB)		Interagieren (Skript-LMT)
+Flycam Forward		Flycam vorwärts
+Flycam Backward		Flycam rückwärts
+Flycam Truck Left		Flycam Seitfahrt links
+Flycam Truck Right		Flycam Seitfahrt rechts
+Flycam Up		Flycam hoch
+Flycam Down		Flycam runter
+Flycam Yaw Left		Flycam Gieren links
+Flycam Yaw Right		Flycam Gieren rechts
+Flycam Pitch Up		Flycam Neigen hoch
+Flycam Pitch Down		Flycam Neigen runter
+Flycam Unroll		Flycam ausrichten
+Reset flycam roll to level		Rollwinkel der Flycam waagerecht stellen
+Avatar		Avatar
+Mouse cursor		Mauszeiger
+Strafe left/right		Seitwärts li./re.
+Advance forward/back		Vorwärts/rückwärts
+Turn left/right		Drehen li./re.
+Look up/down		Blick hoch/runter
+Fly up/down		Flug hoch/runter
+Zoom +/-		Zoom +/-
+Scroll +/-		Scrollen +/-
+Truck left/right		Seitfahrt li./re.
+Dolly forward/back		Fahrt vor/zurück
+Pan left/right		Schwenk li./re.
+Tilt up/down		Neigen hoch/runter
+Boom up/down		Kran hoch/runter
+Roll CCW/CW		Rollen li./re.
+Zoom in/out		Zoom rein/raus
+Mouse left/right		Maus links/rechts
+Mouse up/down		Maus hoch/runter
+Jump		Springen
+Crouch		Ducken
+Toggle sit		Sitzen ein/aus
+Toggle speak		Sprechen ein/aus
+Toggle mouselook		Mouselook ein/aus
+Toggle mouse cursor		Mauszeiger ein/aus
+Advance forward		Vorwärts
+Advance back		Rückwärts
+Strafe left		Seitwärts links
+Strafe right		Seitwärts rechts
+Fly up		Hochfliegen
+Fly down		Runterfliegen
+Turn left		Links drehen
+Turn right		Rechts drehen
+Zoom +		Zoom +
+Zoom -		Zoom -
+Scroll +		Scrollen +
+Scroll -		Scrollen -
+Mouse click left		Linksklick
+Mouse click right		Rechtsklick
+ESC		ESC
+Zoom out		Rauszoomen
+Pan right		Schwenk rechts
+Pan left		Schwenk links
+Zoom in		Reinzoomen
+Unroll		Ausrichten
+Roll CCW		Rollen links
+Roll CW		Rollen rechts
+Orbit		Umkreisen
+Dolly forward		Fahrt vor
+Dolly back		Fahrt zurück
+Truck left		Seitfahrt links
+Truck right		Seitfahrt rechts
+Boom up		Kran hoch
+Boom down		Kran runter
+Cursor up		Zeiger hoch
+Cursor down		Zeiger runter
+Cursor left		Zeiger links
+Cursor right		Zeiger rechts
+Left stick		Linker Stick
+Right stick		Rechter Stick
+Triggers		Trigger
+Left bumper		Linker Bumper
+Right bumper		Rechter Bumper
+Menu		Menü
+D-pad		Steuerkreuz
+Other buttons		Weitere Buttons
+Sideways		Seitwärts
+Press		Drücken
+Both triggers: the left pulls one way, the right the other		Beide Trigger: der linke zieht in eine Richtung, der rechte in die andere
+Up		Hoch
+Paddle 1		Paddle 1
+Paddle 2		Paddle 2
+Paddle 3		Paddle 3
+Paddle 4		Paddle 4
+Touchpad		Touchpad
+Extra button 1		Zusatzbutton 1
+Button 21		Button 21
+Button 22		Button 22
+Button 23		Button 23
+Button 24		Button 24
+Button 25		Button 25
+Button 26		Button 26
+Button 27		Button 27
+Button 28		Button 28
+Button 29		Button 29
+Button 30		Button 30
+Button 31		Button 31
+Nothing		Nichts
+No controller connected		Kein Controller verbunden
+[NAME] mode		Modus: [NAME]
+No sticks are used while sitting.		Im Sitzen werden keine Sticks verwendet.
+Does		Funktion
+Click a part of the controller to choose it.		Klicken Sie auf ein Teil des Controllers, um es auszuwählen.
+[NAME] options		Optionen: [NAME]
+This mode is on		Dieser Modus ist an
+Speed		Tempo
+Slow		Langsam
+Allow roll		Rollen zulassen
+Show a crosshair		Fadenkreuz zeigen
+Hide the mouse cursor		Mauszeiger ausblenden
+At a glance		Auf einen Blick
+Left stick press		Linker Stick-Klick
+Right stick press		Rechter Stick-Klick
+D-pad up		Steuerkreuz hoch
+D-pad down		Steuerkreuz runter
+D-pad left		Steuerkreuz links
+D-pad right		Steuerkreuz rechts
+Left stick sideways		Linker Stick seitwärts
+Left stick up and down		Linker Stick hoch/runter
+Right stick sideways		Rechter Stick seitwärts
+Right stick up and down		Rechter Stick hoch/runter
+Left trigger		Linker Trigger
+Right trigger		Rechter Trigger
+Both triggers		Beide Trigger
+Device tuning: dead zone, offset and invert for each axis		Gerät abstimmen: Totzone, Versatz und Umkehren je Achse
+Device mapping: for controllers the viewer does not know		Gerätezuordnung: für Controller, die der Viewer nicht kennt
+Data for scripts		Daten für Skripte
+Send the controller state to the region so scripts can read it		Controllerstatus an die Region senden, damit Skripte ihn lesen können
+Scripts see the controller as set above, not the raw device.		Skripte sehen den Controller wie oben eingestellt, nicht die Rohdaten.
+No controller connected.		Kein Controller verbunden.
+Axis [NUMBER]		Achse [NUMBER]
+Dead zone		Totzone
+Offset		Versatz
+Controller calibrated		Controller kalibriert
+Calibrating...		Kalibrieren...
+Auto calibrate		Auto-Kalibrierung
+Controller		Controller
+Click a part to see or change what it does		Teil anklicken, um die Funktion zu sehen oder zu ändern
+This mode is switched off, so the controller does nothing in it.		Dieser Modus ist ausgeschaltet; der Controller bewirkt darin nichts.
+Controller back at its defaults		Controller auf Standards zurückgesetzt
+No pop-up messages can be switched off.		Es gibt keine abschaltbaren Pop-up-Meldungen.
+Nothing matches.		Keine Treffer.
+All		Alle
+Shown		Angezeigt
+Hidden		Ausgeblendet
+Hide all		Alle ausblenden
+Show all		Alle anzeigen
+Apply cel shading to the view.		Cel-Shading auf die Ansicht anwenden.
+Number of colours divided into cels.		Anzahl der Farben, in Cels unterteilt.
+Darken the edges of the view.		Die Ränder der Ansicht abdunkeln.
+Green night-vision effect.		Grüner Nachtsicht-Effekt.
+Sharpening (CAS, 100% scale)		Schärfen (CAS, 100% Skala)
+Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.		Schärfen bei 100% Renderskalierung. Unter 100% ausgegraut - verwenden Sie dann Schärfen (FSR) in der S24 Engine.
+Sharpening (FSR, below 100% scale)		Schärfen (FSR, unter 100% Skala)
+Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead.		Schärfen nach dem FSR-Upscaling. Bei 100% Renderskalierung ausgegraut - verwenden Sie dann Schärfen (CAS) in den Einstellungen.
+[MODE], with [KEYS]		[MODE], mit [KEYS]
+(detected: Class [NUMBER])		(erkannt: Klasse [NUMBER])
+Delete UI hue color profile '[NAME]'?		UI-Farbprofil „[NAME]“ löschen?
+[NAME] is back at its defaults		[NAME]: wieder auf Standard
+Back to the default, [VALUE]		Zurück zum Standard, [VALUE]
+Back to the default		Zurück zum Standard
+Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights.		Sichtweite [DISTANCE] m, [SHADOWS], bis zu [LIGHTS] Lichter.
+No device		Kein Gerät
+Default system device		Standardgerät des Systems
+Waiting for your account details...		Warten auf Ihre Kontodaten...
+Images		Bilder
+Sounds		Sounds
+Animations		Animationen
+Models		Modelle
+PBR materials		PBR-Materialien
+Open Statistics		Statistik öffnen
+Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself.		Anzahl der Verbindungen zum Herunterladen von Texturen. 0 = automatisch (64), 1-64 legt sie selbst fest.
+Maximum network bandwidth in kbps. 20000-40000 suits a fast connection.		Maximale Netzwerkbandbreite in kbps. Für einen schnellen Anschluss eignen sich 20000-40000.
+Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance.		Führt bei jedem Draw-Call die vollständige D3D11-Prüfung von Zustand/Shader-Bindungen durch und meldet Gefahren als Debug-Ausgaben statt stiller falscher Pixel. Echte Kosten pro Draw-Call - unverhältnismäßig teuer in Passes mit vielen Draw-Calls (z. B. Schattenrendering, das die Szene einmal pro Kaskade/Spotlicht neu zeichnet). Standardmäßig aus - nur für Entwickler, zum Testen aktivieren; normale Läufe sollten die volle Leistung erhalten.
+Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader.		Speichert kompilierten D3D11-Shader-Bytecode auf dem Datenträger (Ordner shader_cache), statt bei jedem Start alle Shader aus dem HLSL-Quelltext neu zu kompilieren. Derzeit auf eine kleine Positivliste nachweislich sicherer Shader beschränkt, die mit der Zeit erweitert wird. Mit „Shader-Cache leeren“ weiter unten lässt er sich löschen, falls Sie einen veralteten/fehlerhaften Shader im Cache vermuten.
+Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		Mindestzeit, die ein lokales Licht seinen letzten Sichtbarkeitszustand hält, bevor er wechseln darf. Glättet verbleibendes Aufpoppen in Grenzfällen am Frustum-Rand - wirkt nur wirklich, wenn der HardLight-Modus (oben) eingeschaltet ist. Nützlich auf schwächeren Systemen: aggressiv cullen für echte Leistungsreserve und kurz halten, um dies ohne sichtbares Flackern zu erkaufen. 0 = sofort/ursprüngliches Verhalten mit harter Grenze.
+Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff.		Zusätzlicher Spielraum im Weltraum, der für den Sichtbarkeitstest des HardLight-Modus zum Box-Radius eines Lichts addiert wird. Größere Werte machen es unwahrscheinlicher, dass Lichter am Rand des Sichtfelds ausgeschlossen werden. 0 = exakte harte Grenze.
+Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour.		Alte Himmel (Linden-/Standardhimmel und -wasser oder jeder Himmel aus der Zeit vor HDR-/Sondenunterstützung) erzwingen normalerweise, dass Tonemap-Mix und Belichtung aus sind, ohne dass man dies umgehen kann - Lindens eigener Himmel ist ein nicht änderbares Bibliotheksobjekt. Gibt alten Himmeln einen winzigen Reflexionssonden-Ambiance-Wert (wird nicht gespeichert), gerade groß genug, um Tonemapping und Belichtung freizuschalten, ohne das Umgebungslicht spürbar so zu verändern, wie es eine vollständige automatische Anpassung alter Himmel täte. Standardmäßig aus, um das normale Verhalten alter Linden-Himmel und -Gewässer zu erhalten.
+Bump and shiny effects on legacy materials. Off disables them entirely.		Bump- und Glanzeffekte auf alten Materialien. Aus deaktiviert sie vollständig.
+Reset S24 Engine to defaults		S24 Engine auf Standardwerte zurücksetzen
+Reset every S24 Engine setting to its default. Takes effect at once.		Setzt jede Einstellung der S24 Engine auf ihren Standardwert zurück. Wirkt sofort.
+Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood.		Hauptschalter - aktiviert/deaktiviert das Sondensystem vollständig. Erfordert Shader-Neuaufbau! Tipps für Profis: Reflexionsintensität senken für dezente Optik, Sättigung senken, um Himmelsfarbe in Innenräumen zu entfernen, Unschärfe erhöhen für weichere Reflexionen, Ambient-Anteil senken für eine dunklere Stimmung.
+First click on media		Erster Klick auf Medien
+Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance.		Hebt die Kamerabeschränkungen auf, sodass sich die Kamera unabhängig von der Sichtweite frei in alle Richtungen bewegen kann.
+Adjust the red, green and blue of the view.		Rot, Grün und Blau der Ansicht anpassen.
+Divides the pixel interval to set the size of each colour band.		Teilt das Pixelintervall, um die Größe jedes Farbbands festzulegen.
+LOADING MOTION		BEWEGUNG LÄDT
+PLAYING - WORLD		SPIELT - INWORLD
+PLAYING - LOCAL		SPIELT - LOKAL
+STARTING		STARTET
+READY		BEREIT
+IN	ease	EIN
+HOLD	ease	HALTEN
+OUT	ease	AUS
+LOOP		SCHLEIFE
+ANIMATION		ANIMATION
+Animation		Animation
+DESCRIPTION		BESCHREIBUNG
+STOP		STOPP
+PLAY LOCALLY		LOKAL ABSPIELEN
+Playing on you only		Läuft nur bei Ihnen
+Only you can see it		Nur Sie sehen es
+PLAY IN WORLD		INWORLD ABSPIELEN
+Visible to everyone nearby		Für alle in der Nähe sichtbar
+Other people can see it		Andere Personen sehen es
+PRIORITY		PRIORITÄT
+DURATION		DAUER
+JOINTS		GELENKE
+EASE IN		EINBLENDEN
+EASE OUT		AUSBLENDEN
+YES		JA
+NO		NEIN
+Fetching the animation, play unlocks when it is ready		Animation wird geladen, Abspielen wird frei, sobald sie bereit ist
+Everyone nearby can see this animation		Alle in der Nähe können diese Animation sehen
+Only you can see this animation		Nur Sie können diese Animation sehen
+Motion loaded		Bewegung geladen
+EDIT WEARABLE		KLEIDUNG BEARBEITEN
+EDIT OUTFIT		OUTFIT BEARBEITEN
+APPEARANCE		AUSSEHEN
+Math		Mathe
+RAM		RAM
+Disk		Datenträger
+Running: [TEST]...		Läuft: [TEST]...
+Ready		Bereit
+Cores		Kerne
+[CORES] cores, [THREADS] threads		[CORES] Kerne, [THREADS] Threads
+[THREADS] threads		[THREADS] Threads
+Memory		Speicher
+Driver		Treiber
+Cache drive		Cache-Laufwerk
+[DRIVE] [FREE] GB free of [TOTAL] GB		[DRIVE] [FREE] GB frei von [TOTAL] GB
+Viewer		Viewer
+please wait		bitte warten
+[PERCENT] faster		[PERCENT] schneller
+[PERCENT] slower		[PERCENT] langsamer
+than the reference rig		als der Referenzrechner
+than the reference rig, last run		als der Referenzrechner, letzter Lauf
+Not run yet		Noch nicht gelaufen
+1000 Kmarks matches the reference rig		1000 Kmarks entsprechen dem Referenzrechner
+Stop		Stopp
+Run benchmark		Test starten
+VSync on: capped by the display		VSync an: durch das Display begrenzt
+VSync on: this score will be capped		VSync an: Dieser Wert wird begrenzt
+[PERCENT] vs reference		[PERCENT] zur Referenz
+reference [VALUE] [UNIT]		Referenz [VALUE] [UNIT]
+GRAPHICS STRESS VIEW		GRAFIK-STRESSANSICHT
+[COUNT] run		[COUNT] Lauf
+[COUNT] runs		[COUNT] Läufe
+Run the benchmark twice to see a trend		Test zweimal ausführen, um einen Trend zu sehen
+1000 reference		1000 Referenz
+[SCORE]  best		[SCORE]  Bestwert
+THIS COMPUTER		DIESER COMPUTER
+what was measured		was gemessen wurde
+Copy result		Ergebnis kopieren
+Click again to clear		Zum Löschen erneut klicken
+Clear history		Verlauf löschen
+Copied to the clipboard		In die Zwischenablage kopiert
+Benchmark		Leistungstest
+Press Deal to start a hand.		Klicken Sie auf Geben, um eine Runde zu starten.
+Push - both blackjack.		Unentschieden - beide Blackjack.
+Blackjack! You win [AMOUNT].		Blackjack! Sie gewinnen [AMOUNT].
+Dealer has blackjack. You lose.		Der Dealer hat Blackjack. Sie verlieren.
+Your move: hit, stand, or double.		Sie sind dran: Karte, Halten oder Verdoppeln.
+Bust! You lose.		Überkauft! Sie verlieren.
+Bust on double! You lose.		Beim Verdoppeln überkauft! Sie verlieren.
+Cashed out at [AMOUNT]. New stake: 500.		Ausgezahlt bei [AMOUNT]. Neuer Einsatz: 500.
+Dealer busts with [TOTAL]. You win [AMOUNT].		Dealer überkauft mit [TOTAL]. Sie gewinnen [AMOUNT].
+Dealer wins, [DEALER] to [YOU].		Dealer gewinnt, [DEALER] zu [YOU].
+You win, [YOU] to [DEALER].		Sie gewinnen, [YOU] zu [DEALER].
+Push at [TOTAL].		Unentschieden bei [TOTAL].
+[RESULT]  (Deal for another hand.)		[RESULT]  (Geben für eine neue Runde.)
+Broke! Bankroll reset to 500.		Pleite! Guthaben auf 500 zurückgesetzt.
+BANKROLL		GUTHABEN
+BET		EINSATZ
+BEST		BEST
+Cash out		Auszahlen
+DEALER		DEALER
+YOU		SIE
+Deal	blackjack	Geben
+Hit	blackjack	Karte
+Stand	blackjack	Halten
+Double	blackjack	Doppeln
+BUILD TOOLS		BAU-WERKZEUGE
+Window colours		Fensterfarben
+Focus	build tool	Fokus
+Move	build tool	Bewegen
+Edit	build tool	Ändern
+Create	build tool	Bauen
+Land	build tool	Land
+Focus tool (Ctrl+1)		Fokus-Werkzeug (Strg+1)
+Move tool (Ctrl+2)		Bewegen-Werkzeug (Strg+2)
+Edit tool (Ctrl+3)		Ändern-Werkzeug (Strg+3)
+Create tool (Ctrl+4)		Bauen-Werkzeug (Strg+4)
+Land tool (Ctrl+5)		Land-Werkzeug (Strg+5)
+Zoom		Zoom
+Drag to move an object in the world.		Ziehen, um ein Objekt inworld zu bewegen.
+Grid		Raster
+GRID OPTIONS		RASTER-OPTIONEN
+See more grid options		Mehr Raster-Optionen anzeigen
+APPLY		ANWENDEN
+Modify selected land		Ausgewähltes Land bearbeiten
+Size		Größe
+UNDO		RÜCKG.
+REDO		WDH.
+Redo		Wiederholen
+DUPLICATE		DUPLIZIEREN
+Duplicate the selection		Auswahl duplizieren
+TAKE		NEHMEN
+Take into your inventory		In Ihr Inventar nehmen
+TAKE COPY		KOPIE NEHMEN
+Take a copy into your inventory		Eine Kopie in Ihr Inventar nehmen
+FOCUS		FOKUS
+Focus on the selection		Auf die Auswahl fokussieren
+ZOOM		ZOOM
+Zoom to the selection		Auf die Auswahl zoomen
+Previous part or face (Ctrl+,)		Vorheriges Teil oder Fläche (Strg+,)
+Next part or face (Ctrl+.)		Nächstes Teil oder Fläche (Strg+.)
+LINK		LINK
+Link (Ctrl+L)		Verknüpfen (Strg+L)
+UNLINK		TRENNEN
+Unlink (Ctrl+Shift+L)		Verknüpfung lösen (Strg+Umschalt+L)
+SELECT...		AUSWAHL...
+Selection and snapping options		Optionen für Auswahl und Einrasten
+Err		Fehler
+Overflow		Überlauf
+VERY FUNNY!		SEHR WITZIG!
+L$ per US$ (live)		L$ pro US$ (live)
+L$ per US$ (saved)		L$ pro US$ (gespeichert)
+regions wide		Regionen breit
+regions		Regionen
+from tape		vom Streifen
+Calculator		Taschenrechner
+Tape		Streifen
+SECOND LIFE CONVERSIONS		SECOND LIFE UMRECHNUNGEN
+scroll for more		für mehr scrollen
+TAPE		STREIFEN
+Clear		Löschen
+Finished calculations and conversions appear here		Fertige Rechnungen und Umrechnungen erscheinen hier
+Lens		Objektiv
+Guides		Hilfslinien
+Recorder		Rekorder
+TRACK		SCHWENKEN
+Front view		Vorderansicht
+Side view		Seitenansicht
+Rear view		Rückansicht
+Object view		Objektansicht
+Fewer controls		Weniger Regler
+Lens, presets, guides and the recorder		Objektiv, Presets, Hilfslinien und Rekorder
+[DISTANCE] m  |  view [ANGLE]		[DISTANCE] m  |  Winkel [ANGLE]
+Wide 24		Weit 24
+Normal 60		Normal 60
+Tele 85		Tele 85
+Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m		Richtung [HEADING]   Höhe [ELEVATION]   Abstand [DISTANCE] m
+Reset camera		Kamera-Reset
+Precise controls		Feinregler
+No saved camera presets yet.		Noch keine gespeicherten Kamera-Presets.
+Save this view...		Ansicht speichern...
+Manage		Verwalten
+Show the guide on screen		Hilfslinie am Bildschirm zeigen
+Thirds	guide	Drittel
+Golden	guide	Goldener S.
+Cross	guide	Kreuz
+Safe	guide	Sicher
+Diagonal	guide	Diagonale
+Triangle	guide	Dreieck
+Scale		Skala
+Record the camera. It unlocks from the avatar while recording.		Kamera aufzeichnen. Sie löst sich während der Aufnahme vom Avatar.
+Stop recording or playback		Aufnahme oder Wiedergabe stoppen
+Play the recorded path. The avatar can still move.		Aufgezeichneten Pfad abspielen. Der Avatar kann sich weiter bewegen.
+Pause playback		Wiedergabe pausieren
+Clear the recorded path		Aufgezeichneten Pfad löschen
+Recording		Aufnahme läuft
+Playing		Wiedergabe
+Paused		Pausiert
+Loop		Schleife
+Smooth		Glätten
+Camera reset		Kamera zurückgesetzt
+CHANGE IMAGE		BILD ÄNDERN
+SEVERAL		MEHRERE
+FOLDER		ORDNER
+ITEM		OBJEKT
+MULTIPLE IMAGES		MEHRERE BILDER
+NO IMAGE YET		NOCH KEIN BILD
+Each item has its own		Jedes Objekt hat sein eigenes
+Drop a texture here, or pick an action below		Textur hier ablegen oder unten eine Aktion wählen
+Hover an action to see what it does		Auf eine Aktion zeigen, um ihre Wirkung zu sehen
+Drop a texture on the picture to use it		Textur auf dem Bild ablegen, um sie zu verwenden
+No place set		Kein Ort festgelegt
+You have the most classifieds you can have		Sie haben die maximale Anzahl an Anzeigen
+A classified needs a title.		Eine Anzeige braucht einen Titel.
+The title must start with a letter or a number.		Der Titel muss mit einem Buchstaben oder einer Zahl beginnen.
+The least a listing can cost is L$ [PRICE].		Ein Eintrag kostet mindestens L$ [PRICE].
+You do not have L$ [PRICE] for this listing.		Sie haben keine L$ [PRICE] für diesen Eintrag.
+Published		Veröffentlicht
+Saved		Gespeichert
+Classified deleted		Anzeige gelöscht
+SELECT CLASSIFIED PICTURE		ANZEIGENBILD WÄHLEN
++ New		+ Neu
+Untitled		Ohne Titel
+Loading your classifieds...		Ihre Anzeigen werden geladen...
+No classifieds yet		Noch keine Anzeigen
+Write one to show a place, a shop or a service in search.		Erstellen Sie eine, um einen Ort, Shop oder Service in der Suche zu zeigen.
+New classified		Neue Anzeige
+PICTURE AND DETAILS		BILD UND DETAILS
+No picture		Kein Bild
+Change picture		Bild ändern
+Use parcel picture		Parzellenbild nutzen
+Title		Titel
+Description		Beschreibung
+No description.		Keine Beschreibung.
+WHERE IT POINTS		WOHIN SIE FÜHRT
+Set to my location		Meinen Standort setzen
+LISTING		EINTRAG
+Status		Status
+Not published yet		Noch nicht veröffentlicht
+Expired		Abgelaufen
+Live		Aktiv
+Live, 1 day left		Aktiv, noch 1 Tag
+Live, [COUNT] days left		Aktiv, noch [COUNT] Tage
+Listed on		Gelistet am
+Expired on		Abgelaufen am
+Expires		Läuft ab
+Price for this listing		Preis für diesen Eintrag
+Renew automatically		Automatisch erneuern
+CATEGORY		KATEGORIE
+The categories are still loading.		Die Kategorien werden noch geladen.
+CONTENT RATING		INHALTSEINSTUFUNG
+Mature regions		Moderate Regionen
+Everyone		Jeder
+IN SEARCH		IN DER SUCHE
+preview		Vorschau
+PERFORMANCE		LEISTUNG
+clicks so far		Klicks bisher
+Teleports		Teleports
+Map clicks		Kartenklicks
+Profile clicks		Profilklicks
+Publish for L$ [PRICE]		Für L$ [PRICE] veröffentlichen
+Save changes		Speichern
+Discard		Verwerfen
+Copy link		Link kopieren
+Teleport		Teleportieren
+Map		Karte
+Creator's profile		Profil des Erstellers
+Not published yet. It stays here until you publish or discard it.		Noch nicht veröffentlicht. Bleibt hier, bis Sie sie veröffentlichen oder verwerfen.
+This classified has expired. Saving does not list it again.		Diese Anzeige ist abgelaufen. Speichern listet sie nicht erneut.
+PUBLISH THIS CLASSIFIED		DIESE ANZEIGE VERÖFFENTLICHEN
+Listed for		Gelistet für
+[COUNT] days		[COUNT] Tage
+Charged now		Jetzt berechnet
+Balance after		Kontostand danach
+Pay L$ [PRICE] and publish		L$ [PRICE] zahlen und veröffentlichen
+Cancel		Abbrechen
+Discarded		Verworfen
+Copied classified link		Anzeigenlink kopiert
+Object Weights		Objektgewichte
+ADVANCED		ERWEITERT
+Grid Options		Raster-Optionen
+Grid units of [SIZE] m		Rastereinheiten von [SIZE] m
+MATERIAL EDITOR		MATERIALEDITOR
+LIVE  -  changes go straight onto the selected faces		LIVE  -  Änderungen gehen direkt auf die ausgewählten Flächen
+MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it		MATERIAL IM INVENTAR  -  inworld ändert sich nichts, bis Sie es anwenden
+NEW FROM FILE  -  nothing in the world changes until you apply it		NEU AUS DATEI  -  inworld ändert sich nichts, bis Sie es anwenden
+SAVE TO INVENTORY...		IM INVENTAR SPEICHERN...
+Keep a copy of this material in your inventory		Eine Kopie dieses Materials im Inventar behalten
+Buy Land		Land kaufen
+BUY LAND		LAND KAUFEN
+Sell Land		Land verkaufen
+SELL LAND		LAND VERKAUFEN
+What's Hot		Angesagt
+New		Neu
+Popular		Beliebt
+Editor's Picks		Redaktionstipps
+Events		Events
+Newcomers		Neulinge
+Adventure & Fantasy		Abenteuer & Fantasy
+Anime		Anime
+Anthro / Furry		Anthro / Furry
+Art		Kunst
+Bars & Restaurants		Bars & Restaurants
+Beaches		Strände
+Cafes & Hangouts		Cafés & Treffpunkte
+Castles & Ruins		Burgen & Ruinen
+Combat		Kampf
+Discussions		Diskussionen
+Education		Bildung
+Fashion & Style		Mode & Stil
+Shopping Events		Shopping-Events
+All Destinations		Alle Ziele
+DESTINATIONS		ZIELE
+Back to the previous page		Zurück zur vorherigen Seite
+Forward		Vorwärts
+HOME		START
+Back to your start page		Zurück zu Ihrer Startseite
+RELOAD		NEU LADEN
+Fetch this page again		Diese Seite erneut abrufen
+OPEN IN BROWSER		IM BROWSER ÖFFNEN
+BROWSER		BROWSER
+Open this page in your web browser		Diese Seite im Webbrowser öffnen
+COPY LINK		LINK KOPIEREN
+Copy this page's address		Adresse dieser Seite kopieren
+Destinations  >  [NAME]		Ziele  >  [NAME]
+MORE CATEGORIES		MEHR KATEGORIEN
+The guide did not load		Der Reiseführer wurde nicht geladen
+Check your connection, then reload, or open it in your browser.		Verbindung prüfen, dann neu laden oder im Browser öffnen.
+THIS IS YOUR START PAGE		DIES IST IHRE STARTSEITE
+MAKE THIS MY START PAGE		ALS STARTSEITE FESTLEGEN
+Home will come here		Start führt künftig hierher
+Click a destination, then Teleport on its page.		Auf ein Ziel klicken, dann auf dessen Seite Teleportieren.
+No answer from the guide.		Keine Antwort vom Reiseführer.
+SKIES		HIMMEL
+WATER		WASSER
+DAYS		TAGE
+sky		Himmel
+water		Wasser
+day		Tag
+That preset could not be read.		Dieses Preset konnte nicht gelesen werden.
+ENVIRONMENTS		UMGEBUNGEN
+MY INVENTORY		MEIN INVENTAR
+WINDLIGHT PRESETS		WINDLIGHT-PRESETS
+A restriction is stopping environment changes. You can browse, but not apply.		Eine Beschränkung verhindert Umgebungsänderungen. Sie können stöbern, aber nicht anwenden.
+No presets were found.		Keine Presets gefunden.
+SHOW ALL FOLDERS		ALLE ORDNER ZEIGEN
+PREVIEW AS I BROWSE		VORSCHAU BEIM STÖBERN
+[COUNT] shown of [TOTAL]		[COUNT] von [TOTAL] gezeigt
+APPLY TO ME		AUF MICH ANWENDEN
+APPLY TO PARCEL		AUF PARZELLE ANWENDEN
+APPLY TO REGION		AUF REGION ANWENDEN
+only you see it		nur Sie sehen es
+inventory items only		nur Inventarobjekte
+for the parcel		für die Parzelle
+not available here		hier nicht verfügbar
+for the region		für die Region
+MORE		MEHR
+NEW		NEU
+EDIT		ÄNDERN
+DELETE		LÖSCHEN
+To keep a preset, import it in a New sky or water editor and save it.		Um ein Preset zu behalten, in einen neuen Himmel- oder Wasser-Editor importieren und speichern.
+USE SHARED ENVIRONMENT		GEMEINSAME UMGEBUNG NUTZEN
+You are seeing the shared environment.		Sie sehen die gemeinsame Umgebung.
+You are seeing your own choice.		Sie sehen Ihre eigene Wahl.
+You are seeing [NAME].		Sie sehen [NAME].
+Sound		Sound
+Wait		Warten
+GESTURE		GESTE
+UNSAVED		UNGESPEICHERT
+TRIGGER		AUSLÖSER
+Trigger word		Auslösewort
+Replace with		Ersetzen durch
+Shortcut key		Tastenkürzel
+STEPS		SCHRITTE
+UP		HOCH
+DOWN		RUNTER
+REMOVE		ENTFERNEN
+No steps yet. Pick a step type above.		Noch keine Schritte. Oben einen Schritt-Typ wählen.
+When		Wann
+START		START
+Say		Sagen
+until key is released		bis Taste losgelassen
+until animations are done		bis Animationen fertig sind
+time in seconds		Zeit in Sekunden
+Select a step to edit its options		Schritt auswählen, um seine Optionen zu bearbeiten
+All steps happen at the same time unless you add a Wait step.		Alle Schritte laufen gleichzeitig, außer Sie fügen einen Warteschritt ein.
+Drop an animation or sound from Inventory on this window to add it as a step		Animation oder Sound aus dem Inventar auf dieses Fenster ziehen, um ihn als Schritt einzufügen
+Active	gesture	Aktiv
+PREVIEW		VORSCHAU
+Stop playing		Abspielen stoppen
+Play it once		Einmal abspielen
+SAVE		SPEICHERN
+Previewing: everything else is locked		Vorschau: alles andere ist gesperrt
+Read only		Schreibgeschützt
+Unsaved changes		Nicht gespeicherte Änderungen
+GESTURES		GESTEN
+ALL		ALLE
+WITH A KEY		MIT TASTE
+Search name, chat trigger or key		Name, Chat-Auslöser oder Taste suchen
+Name		Name
+Key		Taste
+(playing)		(wird abgespielt)
+Activate or deactivate		Aktivieren oder deaktivieren
+Another active gesture uses this trigger		Eine andere aktive Geste nutzt diesen Auslöser
+Another active gesture uses this key		Eine andere aktive Geste nutzt diese Taste
+No gestures match.		Keine passenden Gesten.
+No gestures yet.		Noch keine Gesten.
+PLAY		ABSPIELEN
+stop this gesture		diese Geste stoppen
+in world		inworld
+open the gesture editor		Gesten-Editor öffnen
+COPY TRIGGER		AUSLÖSER KOPIEREN
+none set		keiner
++ NEW GESTURE		+ NEUE GESTE
+Make new gesture		Neue Geste erstellen
+DEACTIVATE		DEAKTIVIEREN
+ACTIVATE		AKTIVIEREN
+Activate or deactivate the selected gestures		Ausgewählte Gesten aktivieren oder deaktivieren
+Delete the selected gestures		Ausgewählte Gesten löschen
+[COUNT] gesture, [ACTIVE] active		[COUNT] Geste, [ACTIVE] aktiv
+[COUNT] gestures, [ACTIVE] active		[COUNT] Gesten, [ACTIVE] aktiv
+[COUNT] selected		[COUNT] ausgewählt
+STOP ALL ([COUNT])		ALLE STOPPEN ([COUNT])
+[COUNT] shares a trigger or key		[COUNT] teilt Auslöser oder Taste
+[COUNT] share a trigger or key		[COUNT] teilen Auslöser oder Taste
+Working		In Betrieb
+Partly down		Teilausfall
+Unknown		Unbekannt
+GRID STATUS		GRID-STATUS
+Checking the grid...		Grid wird geprüft...
+Asking status.secondlifegrid.net		Anfrage an status.secondlifegrid.net
+1 service checked		1 Dienst geprüft
+[COUNT] services checked		[COUNT] Dienste geprüft
+The status could not be read		Der Status konnte nicht gelesen werden
+Use the button below for the full page.		Die ganze Seite über die Schaltfläche unten öffnen.
+SERVICES		DIENSTE
+RECENT NOTICES		AKTUELLE MELDUNGEN
+REFRESH		NEU LADEN
+[BAD] of [COUNT] affected		[BAD] von [COUNT] betroffen
+1 working		1 in Betrieb
+[COUNT] working		[COUNT] in Betrieb
+No service list.		Keine Dienstliste.
+The notices could not be read.		Die Meldungen konnten nicht gelesen werden.
+No notices.		Keine Meldungen.
+OPEN STATUS PAGE		STATUSSEITE ÖFFNEN
+Status page updated [WHEN]		Statusseite aktualisiert [WHEN]
+Secure check failed: shown unverified		Sicherheitsprüfung fehlgeschlagen: ungeprüft angezeigt
+People		Personen
+Notices		Mitteilungen
+Land & L$		Land & L$
+Experiences		Erlebnisse
+Members		Mitglieder
+Roles		Rollen
+Abilities		Fähigkeiten
+Banned		Verbannt
+A notice needs a subject.		Eine Mitteilung braucht einen Betreff.
+Notice sent		Mitteilung gesendet
+The contribution could not be set		Der Beitrag konnte nicht gesetzt werden
+Changes discarded		Änderungen verworfen
+Needs: [ABILITY]		Benötigt: [ABILITY]
+[COUNT] member		[COUNT] Mitglied
+[COUNT] members		[COUNT] Mitglieder
+founded by [NAME]		gegründet von [NAME]
+you are an owner		Sie sind Eigentümer
+you are a member		Sie sind Mitglied
+you are not a member		Sie sind kein Mitglied
+Join		Beitreten
+Active		Aktiv
+Activate		Aktivieren
+Call		Anrufen
+Invite		Einladen
+You have unsaved changes.		Sie haben nicht gespeicherte Änderungen.
+[COUNT] role		[COUNT] Rolle
+[COUNT] roles		[COUNT] Rollen
+Changes you make here are saved with Save.		Änderungen hier werden mit Speichern gespeichert.
+[COUNT] notice		[COUNT] Mitteilung
+[COUNT] notices		[COUNT] Mitteilungen
+[COUNT] experience		[COUNT] Erlebnis
+[COUNT] experiences		[COUNT] Erlebnisse
+[COUNT] parcel		[COUNT] Parzelle
+[COUNT] parcels		[COUNT] Parzellen
+About		Info
+Drop a texture		Textur ablegen
+No charter.		Keine Charta.
+My settings		Meine Einstellungen
+Title: [TITLE]		Titel: [TITLE]
+My title in this group		Mein Titel in dieser Gruppe
+(no title)		(kein Titel)
+Receive group notices		Gruppenmitteilungen empfangen
+Receive group chat		Gruppenchat empfangen
+Show it in my profile		In meinem Profil zeigen
+Open	membership	Offen
+By invitation		Auf Einladung
+Membership		Mitgliedschaft
+Anyone can join		Jeder kann beitreten
+Change open enrollment and fee		Offenen Beitritt und Gebühr ändern
+Charge a fee to join		Beitrittsgebühr verlangen
+Content rating		Inhaltseinstufung
+Show in search		In Suche anzeigen
+Change charter, picture and listing		Charta, Bild und Eintrag ändern
+[COUNT], [SHOWN] shown		[COUNT], [SHOWN] gezeigt
+No members to show.		Keine Mitglieder anzuzeigen.
+Open the People tab to load the members.		Öffnen Sie den Reiter Personen, um die Mitglieder zu laden.
+Member		Mitglied
+online		online
+All members		Alle Mitglieder
+ROLES		ROLLEN
+Assign members to roles		Mitglieder Rollen zuweisen
+This group has no roles other than Everyone.		Diese Gruppe hat außer Jeder keine Rollen.
+Confirm eject		Hinauswurf bestätigen
+Eject		Hinauswerfen
+Confirm ban		Bann bestätigen
+Ban		Verbannen
+Invite people, and give them the role:		Personen einladen und ihnen diese Rolle geben:
+Choose people...		Personen wählen...
+Send invitations		Einladungen senden
+Send invitations ([COUNT])		Einladungen senden ([COUNT])
+Loading the members...		Mitglieder werden geladen...
+No members.		Keine Mitglieder.
+Nobody matches the filter.		Niemand passt zum Filter.
+ABILITIES  ([COUNT])		FÄHIGKEITEN  ([COUNT])
+[COUNT] of [TOTAL]		[COUNT] von [TOTAL]
+The owners role can always do everything		Die Eigentümerrolle darf immer alles
+Needs: Change what a role can do		Benötigt: Ändern, was eine Rolle darf
+You can only grant abilities you have yourself		Sie können nur Fähigkeiten vergeben, die Sie selbst haben
+Copy role		Rolle kopieren
+Confirm delete		Löschen bestätigen
+Delete role		Rolle löschen
+Loading the roles...		Rollen werden geladen...
+new	role	neu
+New role		Neue Rolle
+[COUNT] ability		[COUNT] Fähigkeit
+[COUNT] abilities		[COUNT] Fähigkeiten
+Open a group of abilities to see which roles have each one.		Öffnen Sie eine Fähigkeitengruppe, um zu sehen, welche Rollen welche haben.
+no role		keine Rolle
+Banned residents		Verbannte Einwohner
+[COUNT] banned		[COUNT] verbannt
+Nobody is banned from this group.		Niemand ist aus dieser Gruppe verbannt.
+Banned [DATE]		Verbannt [DATE]
+Remove ban		Bann aufheben
+Ban someone...		Jemanden verbannen...
+Past notices		Frühere Mitteilungen
+Needs: Receive notices		Benötigt: Mitteilungen empfangen
+You need the ability to receive notices and view the history.		Zum Ansehen des Verlaufs benötigen Sie die Fähigkeit, Mitteilungen zu empfangen.
+Refresh		Aktualisieren
+Loading the notices...		Mitteilungen werden geladen...
+This group has no notices.		Diese Gruppe hat keine Mitteilungen.
+(no message)		(keine Nachricht)
+Loading the notice...		Mitteilung wird geladen...
+(no subject)		(kein Betreff)
+attachment		Anhang
+Open attachment		Anhang öffnen
+New notice		Neue Mitteilung
+You can send notices		Sie können Mitteilungen senden
+Needs: Send notices		Benötigt: Mitteilungen senden
+Write a notice		Mitteilung schreiben
+Subject		Betreff
+Message		Nachricht
+Drop an inventory item here to attach it		Inventarobjekt hier ablegen, um es anzuhängen
+Send notice		Mitteilung senden
+Group experiences		Gruppenerlebnisse
+Loading the experiences...		Erlebnisse werden geladen...
+This group owns no experiences.		Diese Gruppe besitzt keine Erlebnisse.
+disabled		deaktiviert
+suspended		ausgesetzt
+Open		Öffnen
+Summary		Übersicht
+Details		Details
+Sales		Verkäufe
+Later		Später
+Earlier		Früher
+Week starting [DATE]		Woche ab [DATE]
+Next stipend day [DATE]		Nächster Stipendientag [DATE]
+Balance		Kontostand
+Credits		Gutschriften
+Debits		Belastungen
+Total		Summe
+Nothing this week.		Nichts diese Woche.
+No sales this week.		Keine Verkäufe diese Woche.
+members only		nur Mitglieder
+Join the group to see its land and L$.		Treten Sie der Gruppe bei, um Land und L$ zu sehen.
+Land		Land
+[AREA] m2 contributed		[AREA] m2 beigetragen
+Contributed by the members		Von den Mitgliedern beigetragen
+In use by the group		Von der Gruppe genutzt
+Available		Verfügbar
+The group is using more land than its members contribute.		Die Gruppe nutzt mehr Land, als ihre Mitglieder beitragen.
+Your contribution		Ihr Beitrag
+up to [AREA] m2		bis zu [AREA] m2
+Group parcels		Gruppenparzellen
+Loading the parcels...		Parzellen werden geladen...
+The group owns no land.		Die Gruppe besitzt kein Land.
+Show on map		Auf Karte zeigen
+Group L$		Gruppen-L$
+Filter members		Mitglieder filtern
+Ejected		Hinausgeworfen
+Banned	done	Verbannt
+Invited [COUNT]		[COUNT] eingeladen
+The attachment is in your inventory		Der Anhang ist in Ihrem Inventar
+The server could not create the group.		Der Server konnte die Gruppe nicht erstellen.
+4 to 35 characters, no space at the start.		4 bis 35 Zeichen, kein Leerzeichen am Anfang.
+The name cannot start with a space.		Der Name darf nicht mit einem Leerzeichen beginnen.
+A little longer: at least 4 characters.		Etwas länger: mindestens 4 Zeichen.
+Too long: at most 35 characters.		Zu lang: höchstens 35 Zeichen.
+That name is fine.		Dieser Name passt.
+name		Name
+rating		Einstufung
+Group created		Gruppe erstellt
+New group		Neue Gruppe
+GROUP CREATED		GRUPPE ERSTELLT
+A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them.		Eine Gruppe mit nur einem Mitglied wird gelöscht, laden Sie daher innerhalb von 48 Stunden Personen ein. Als Nächstes öffnet sich die Gruppeninfo, wo Sie einladen können.
+(optional)		(optional)
+Group name		Gruppenname
+Charter		Charta
+Creating this group costs		Das Erstellen dieser Gruppe kostet
+Your balance		Ihr Kontostand
+A group with one member is deleted: invite people within 48 hours.		Eine Gruppe mit einem Mitglied wird gelöscht: innerhalb von 48 Stunden einladen.
+Open Group Info		Gruppeninfo öffnen
+L$ [AMOUNT] charged.		L$ [AMOUNT] berechnet.
+Create group for L$ [AMOUNT]		Gruppe für L$ [AMOUNT] erstellen
+Creating the group...		Gruppe wird erstellt...
+Still needed: [LIST]		Noch nötig: [LIST]
+Ready to create.		Bereit zum Erstellen.
+CREATE THIS GROUP		DIESE GRUPPE ERSTELLEN
+Moderate content, anyone can join		Moderater Inhalt, jeder kann beitreten
+Moderate content, by invitation		Moderater Inhalt, auf Einladung
+General content, anyone can join		Genereller Inhalt, jeder kann beitreten
+General content, by invitation		Genereller Inhalt, auf Einladung
+[SUMMARY], joining costs L$ [AMOUNT]		[SUMMARY], Beitritt kostet L$ [AMOUNT]
+Pay L$ [AMOUNT] and create		L$ [AMOUNT] zahlen und erstellen
+Back		Zurück
+RECEIVED ITEMS		ERHALTENE OBJEKTE
+MARK ALL SEEN		ALLE GESEHEN
+[COUNT] NEW		[COUNT] NEU
+All items		Alle Objekte
+Recent		Aktuell
+Worn		Getragen
+Favourites		Favoriten
+Everything in your inventory		Alles in Ihrem Inventar
+What arrived or changed lately		Was kürzlich kam oder sich änderte
+What you are wearing		Was Sie tragen
+Items you marked as favourites		Als Favorit markierte Objekte
+Creator		Ersteller
+Gestures		Gesten
+Notecards		Notizkarten
+Scripts		Skripts
+Clothing		Kleidung
+Landmarks		Landmarken
+Calling cards		Visitenkarten
+Search: [NAME]		Suche: [NAME]
+Colour scheme of the S24 windows		Farbschema der S24-Fenster
+New window		Neues Fenster
+Open another Inventory window		Weiteres Inventarfenster öffnen
+Normal		Normal
+Roomy		Luftig
+Rows: [NAME]		Zeilen: [NAME]
+Row height of the item lists		Zeilenhöhe der Objektlisten
+What the search box looks in. Click to change.		Worin die Suche sucht. Zum Ändern klicken.
+Calling card		Visitenkarte
+Gesture		Geste
+Landmark		Landmarke
+Material		Material
+Notecard		Notizkarte
+Object		Objekt
+Script		Skript
+Texture		Textur
+Snapshot		Foto
+FILTERS		FILTER
+ITEM TYPES		OBJEKTTYPEN
+NONE		KEINE
+SHOW		ANZEIGEN
+Always show empty folders		Leere Ordner immer zeigen
+Created by me		Von mir erstellt
+Created by others		Von anderen erstellt
+Folders with nothing in them stay in the list		Ordner ohne Inhalt bleiben in der Liste
+TIME		ZEIT
+Since logoff		Seit Abmeldung
+Only what has arrived since you logged off		Nur was seit Ihrer Abmeldung angekommen ist
+OR		ODER
+NEWER THAN		NEUER ALS
+OLDER THAN		ÄLTER ALS
+HOURS		STUNDEN
+Showing all types		Alle Typen angezeigt
+Showing no types		Keine Typen angezeigt
+Showing [COUNT] of [TOTAL] types		[COUNT] von [TOTAL] Typen angezeigt
+made by anyone		von allen erstellt
+made by you		von Ihnen erstellt
+made by others		von anderen erstellt
+made by nobody		von niemandem erstellt
+since logoff		seit Abmeldung
+[COUNT] day		[COUNT] Tag
+[COUNT] hour		[COUNT] Stunde
+[COUNT] hours		[COUNT] Stunden
+older than [TIME]		älter als [TIME]
+newer than [TIME]		neuer als [TIME]
+empty folders shown		leere Ordner gezeigt
+RESET		RESET
+Show everything again		Wieder alles zeigen
+CLOSE		SCHLIESSEN
+Keep the filter		Filter beibehalten
+Nothing matches this filter		Nichts passt zu diesem Filter
+The list is filtered		Die Liste ist gefiltert
+Showing everything		Alles angezeigt
+FOLDERS IN THE MULTI-FOLDER VIEW		ORDNER IN DER MEHRORDNERANSICHT
+Double-click on a folder		Doppelklick auf einen Ordner
+Expand and collapse		Auf-/zuklappen
+Opens it where it is		Öffnet ihn an Ort und Stelle
+Opens the folder alone		Öffnet den Ordner allein
+Switch view		Ansicht wechseln
+Goes to single-folder		Wechselt zu Einzelordner
+FOLDERS IN THE SINGLE-FOLDER VIEW		ORDNER IN DER EINZELORDNERANSICHT
+Stay in this window		Im Fenster bleiben
+The window follows you in		Das Fenster folgt Ihnen hinein
+Each folder gets its own		Jeder bekommt sein eigenes
+SHOW IN INVENTORY AND FIND ORIGINAL		IM INVENTAR ZEIGEN UND ORIGINAL SUCHEN
+Where the item is shown		Wo das Objekt gezeigt wird
+Main window		Hauptfenster
+Scrolls to it in the tree		Scrollt im Baum dorthin
+New single-folder window		Neues Einzelordnerfenster
+Opens its folder alone		Öffnet nur dessen Ordner
+AVATAR ATTACHMENTS		AVATAR-ANHÄNGE
+Pressing enter or double clicking on one		Eingabetaste oder Doppelklick darauf
+Add (recommended)		Hinzufügen (empfohlen)
+Keeps what is on that point		Behält, was an dem Punkt ist
+Wear		Anziehen
+Replaces what is on that point		Ersetzt, was an dem Punkt ist
+INVENTORY SETTINGS		INVENTAREINSTELLUNGEN
+FAVORITES		FAVORITEN
+Star on favorite items		Stern bei favorisierten Objekten
+Star on folders containing a favorite		Stern bei Ordnern mit Favoriten
+Colored text		Farbiger Text
+My Favorite Outfit		Mein Lieblingsoutfit
+Folder with a favorite inside		Ordner mit Favorit darin
+OK		OK
+Every choice applies as you click		Jede Wahl gilt sofort beim Klicken
+COPY		KOPIEREN
+CONTENTS		INHALT
+ORIGINAL		ORIGINAL
+TEXTURE		TEXTUR
+CALLING CARD		VISITENKARTE
+LANDMARK		LANDMARKE
+CLOTHING		KLEIDUNG
+OBJECT		OBJEKT
+NOTECARD		NOTIZKARTE
+SCRIPT		SKRIPT
+BODY PART		KÖRPERTEIL
+MESH		MESH
+SETTINGS		EINSTELLUNGEN
+MATERIAL		MATERIAL
+READ ONLY		SCHREIBGESCHÜTZT
+OWNER		EIGENTÜMER
+CREATOR		ERSTELLER
+ACQUIRED		ERHALTEN
+EXPERIENCE		ERLEBNIS
+PERMISSIONS		BERECHTIGUNGEN
+YOU CAN		SIE DÜRFEN
+MODIFY		ÄNDERN
+TRANSFER		ÜBERTRAGEN
+NEXT OWNER		NÄCHSTER EIGENT.
+who gets it from you		wer es von Ihnen bekommt
+ANYONE		JEDER
+can copy it, no need to ask		darf kopieren, ohne zu fragen
+GROUP		GRUPPE
+share: modify, move and copy		teilen: ändern, verschieben und kopieren
+SALE		VERKAUF
+FOR SALE		ZUM VERKAUF
+PRICE  L$		PREIS  L$
+Price is L$0: this gives it away		Preis ist L$0: es wird verschenkt
+Loading the item		Objekt wird geladen
+You cannot modify this item: what is locked stays locked		Sie können dieses Objekt nicht ändern: Gesperrtes bleibt gesperrt
+Changes save as you make them		Änderungen werden direkt gespeichert
+About Land		Land-Info
+ABOUT LAND		LAND-INFO
+COPY SLURL		SLURL KOPIEREN
+Copy this parcel's SLurl		SLurl dieser Parzelle kopieren
+Show this parcel on the World Map		Diese Parzelle auf der Weltkarte zeigen
+FOR SALE L$[PRICE]		ZUM VERKAUF L$[PRICE]
+NOT FOR SALE		NICHT ZU VERKAUFEN
+(location hidden)		(Standort verborgen)
+(hidden)		(verborgen)
+Close this tab		Diesen Reiter schließen
++ ADD		+ NEU
+Add the parcel you are standing on		Die Parzelle hinzufügen, auf der Sie stehen
+You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit.		Sie sind weder in dieser Region noch daneben, daher kann diese Parzelle von hier nicht gelesen oder geändert werden. Dies sind die Details Ihres letzten Besuchs.
+TELEPORT THERE		DORTHIN TELEPORTIEREN
+Teleport to this parcel		Zu dieser Parzelle teleportieren
+SHOW ON MAP		AUF KARTE ZEIGEN
+Show on the World Map		Auf der Weltkarte zeigen
+This land has changed since your last visit.		Dieses Land hat sich seit Ihrem letzten Besuch geändert.
+No answer from the region yet.		Noch keine Antwort von der Region.
+Fetching this parcel...		Parzelle wird abgerufen...
+It may have been split, joined or replaced.		Sie wurde vielleicht geteilt, zusammengelegt oder ersetzt.
+Nothing can be changed until it arrives.		Nichts kann geändert werden, bis sie ankommt.
+SHOW WHAT IS THERE		ZEIGEN, WAS DA IST
+Show the parcel now at this place and point the tab at it		Die Parzelle zeigen, die jetzt hier ist, und den Reiter darauf richten
+ASK AGAIN		ERNEUT FRAGEN
+Ask the region again		Region erneut fragen
+MARKETPLACE		MARKTPLATZ
+[COUNT] listing, [LISTED] listed		[COUNT] Auflistung, [LISTED] gelistet
+[COUNT] listings, [LISTED] listed		[COUNT] Auflistungen, [LISTED] gelistet
+MINES		MINEN
+New game		Neues Spiel
+Size: [SIZE]		Größe: [SIZE]
+Level: [LEVEL]		Stufe: [LEVEL]
+BOOM		BUMM
+CLEARED		GERÄUMT
+Easy		Leicht
+Hard		Schwer
+Click to reveal, right-click or hold to flag. First click is always safe.		Klicken deckt auf, Rechtsklick oder Halten setzt eine Flagge. Erster Klick ist immer sicher.
+Boom! Game over - New Game to try again.		Bumm! Spiel vorbei - mit Neues Spiel erneut versuchen.
+You win! Time: [SECONDS]s		Gewonnen! Zeit: [SECONDS]s
+BEST [SECONDS]s		BEST [SECONDS]s
+BEST --		BEST --
+WALK / RUN / FLY		GEHEN / RENNEN / FLIEGEN
+Turning left		Dreht nach links
+Forward	movement	Vorwärts
+Turning right		Dreht nach rechts
+Up	movement	Hoch
+Stepping left		Schritt nach links
+Back	movement	Zurück
+Stepping right		Schritt nach rechts
+Down	movement	Runter
+[MOVES] (until pressed again)		[MOVES] (bis zum erneuten Drücken)
+You are sitting.		Sie sitzen.
+Flying, not moving.		Schweben ohne Bewegung.
+Standing still.		Sie stehen still.
+HOLD		HALTEN
+MOMENTARY		TASTEND
+CAM		KAM
+CAMERA CONTROLS		KAMERASTEUERUNG
+CAMERA		KAMERA
+SIZE [SIZE]		GRÖSSE [SIZE]
+Momentary: moves only while held		Halten: Bewegung nur, solange gedrückt
+TOG		UMS
+TOGGLE		UMSCHALTEN
+Toggle: press to start, press again to stop		Umschalten: drücken zum Starten, erneut drücken zum Stoppen
+Camera controls		Kamerasteuerung
+SIZE		GRÖSSE
+Next window size		Nächste Fenstergröße
+STAND UP		AUFSTEHEN
+STOP FLYING		FLUG STOPPEN
+STOP	movement	STOPP
+WALK	movement	GEHEN
+RUN	movement	RENNEN
+FLY	movement	FLIEGEN
+Walking mode		Gehmodus
+Running mode		Rennmodus
+Flying mode		Flugmodus
+Fly forward		Vorwärts fliegen
+Run forward		Vorwärts rennen
+Walk forward		Vorwärts gehen
+Step left		Schritt links
+Fly back		Rückwärts fliegen
+Run back		Rückwärts rennen
+Walk back		Rückwärts gehen
+Step right		Schritt rechts
+TEXT		TEXT
+WRAP		UMBRUCH
+STYLE: [NAME]		STIL: [NAME]
+LOADING NOTECARD...		NOTIZKARTE LÄDT...
+THIS NOTECARD COULD NOT BE LOADED		DIESE NOTIZKARTE KONNTE NICHT GELADEN WERDEN
+[COUNT] / [MAX] characters		[COUNT] / [MAX] Zeichen
+[COUNT] line		[COUNT] Zeile
+[COUNT] lines		[COUNT] Zeilen
+[COUNT] embedded item		[COUNT] eingebettetes Objekt
+[COUNT] embedded items		[COUNT] eingebettete Objekte
+unsaved changes		nicht gespeicherte Änderungen
+saved		gespeichert
+Nothing to save		Nichts zu speichern
+EDIT OUTSIDE		EXTERN BEARB.
+In your text editor		In Ihrem Texteditor
+Move it to the trash		In den Papierkorb verschieben
+Not for this notecard		Nicht für diese Notizkarte
+The notecard could not be loaded		Die Notizkarte konnte nicht geladen werden
+Fetching the notecard		Notizkarte wird abgerufen
+You do not have permission to edit this notecard		Sie dürfen diese Notizkarte nicht bearbeiten
+You have unsaved changes		Sie haben nicht gespeicherte Änderungen
+Notecard loaded		Notizkarte geladen
+Nearby		In der Nähe
+Friends		Freunde
+Groups		Gruppen
+Blocked		Ignoriert
+Recent speakers		Letzte Sprecher
+Recent arrival		Zuletzt gekommen
+Age		Alter
+Most recent		Neueste
+Type		Typ
+SORT BY		SORTIEREN
+RANGE		REICHWEITE
+People icons		Personensymbole
+Group icons		Gruppensymbole
+Permissions you have granted		Von Ihnen erteilte Rechte
+Radar		Radar
+Conversation log		Gesprächsprotokoll
+[COUNT] within [RANGE] m		[COUNT] im Umkreis von [RANGE] m
+Add friend		Als Freund
+[COUNT] of [TOTAL] online		[COUNT] von [TOTAL] online
+Create		Erstellen
+[COUNT] of [LIMIT] groups		[COUNT] von [LIMIT] Gruppen
+People you talked to or stood near lately		Personen, mit denen Sie zuletzt sprachen oder in deren Nähe Sie waren
+Block resident		Einwohner ignorieren
+Block object		Objekt ignorieren
+[COUNT] of [LIMIT]		[COUNT] von [LIMIT]
+Filter groups		Gruppen filtern
+Filter blocked		Ignorierte filtern
+Filter people		Nach Personen filtern
+Rotate		Drehen
+Rings		Ringe
+Parcel lines		Parzellengrenzen
+rings every [RANGE] m		Ringe alle [RANGE] m
+Pay		Bezahlen
+Offer TP		TP anbieten
+Request TP		TP anfragen
+Share		Teilen
+[RANGE] m away		[RANGE] m entfernt
+account [AGE] old		Konto [AGE] alt
+here [TIME]		seit [TIME] hier
+last seen [TIME] ago		zuletzt vor [TIME] gesehen
+WHAT YOU SHARE WITH THEM		WAS SIE MIT DIESER PERSON TEILEN
+See when I am online		Sehen, wann ich online bin
+See me on the map		Mich auf der Karte sehen
+Edit my objects		Meine Objekte bearbeiten
+Remove friend		Freund entfernen
+Invite to group		In Gruppe einladen
+Unblock		Freischalten
+Block		Ignorieren
+copy key		Key kopieren
+No group is active, so no group tag shows beside your name.		Keine Gruppe ist aktiv, daher erscheint kein Gruppen-Tag neben Ihrem Namen.
+Activate none		Keine aktivieren
+1 member		1 Mitglied
+Info		Info
+YOUR SETTINGS FOR THIS GROUP		IHRE EINSTELLUNGEN FÜR DIESE GRUPPE
+Leave group		Gruppe verlassen
+WHAT IS BLOCKED		WAS IGNORIERT WIRD
+Text chat		Textchat
+Particles		Partikel
+Object sounds		Objektsounds
+No one is near you.		Niemand ist in Ihrer Nähe.
+You have no friends yet.		Sie haben noch keine Freunde.
+You are not in any groups.		Sie sind in keiner Gruppe.
+No one yet.		Noch niemand.
+Nobody is blocked.		Niemand wird ignoriert.
+Nothing matches the filter.		Nichts passt zum Filter.
+ONLINE		ONLINE
+OFFLINE		OFFLINE
+Can see when you are online		Sieht, wann Sie online sind
+Can see you on the map		Sieht Sie auf der Karte
+Can edit your objects		Kann Ihre Objekte bearbeiten
+[PERMISSION]: no		[PERMISSION]: nein
+active		aktiv
+sounds		Sounds
+particles		Partikel
+text		Text
+voice		Voice
+Resident		Einwohner
+External		Extern
+Copied avatar key		Avatar-Key kopiert
+Visited		Besucht
+Here		Hier
+sorted by name		nach Name sortiert
+sorted by distance		nach Entfernung sortiert
+sorted by newest		nach Neuheit sortiert
+Sorted by name		Nach Name sortiert
+Sorted by distance		Nach Entfernung sortiert
+Sorted by newest		Nach Neuheit sortiert
+Today		Heute
+Yesterday		Gestern
+Last 7 days		Letzte 7 Tage
+Older		Älter
+here		hier
+Favorites		Favoriten
+finding where it is...		Ort wird ermittelt...
+New folder		Neuer Ordner
+Landmark the place you are in		Landmarke für Ihren aktuellen Ort
+Sort		Sortieren
+1 landmark		1 Landmarke
+[COUNT] landmarks		[COUNT] Landmarken
+1 visited		1 besucht
+[COUNT] visited		[COUNT] besucht
+The place you are in		Ihr aktueller Ort
+Edit		Ändern
+Landmark this		Als Landmarke
+Remove		Entfernen
+No landmarks yet. Use + to landmark the place you are in.		Noch keine Landmarken. Mit + eine für Ihren aktuellen Ort erstellen.
+No landmarks match.		Keine passenden Landmarken.
+Nothing visited yet.		Noch nichts besucht.
+Nothing visited matches.		Nichts Besuchtes passt.
+Confirm clear history		Verlauf löschen bestätigen
+Folder		Ordner
+Position		Position
+Confirm remove		Entfernen bestätigen
+A place can be landmarked only where you are standing now		Eine Landmarke geht nur dort, wo Sie gerade stehen
+Waiting for the parcel...		Warten auf die Parzelle...
+Group owned		In Gruppenbesitz
+Owner		Eigentümer
+Area		Fläche
+Prims		Prims
+[USED] of [MAX]		[USED] von [MAX]
+For sale		Zum Verkauf
+No		Nein
+Fly		Fliegen
+Build		Bauen
+Push		Stoßen
+Damage		Schaden
+See avatars		Avatare sehen
+Safe		Sicher
+Landmark here		Landmarke hier
+Parcel info		Parzelleninfo
+Landmarked		Als Landmarke
+Search places		Orte suchen
+Teleporting to [NAME]		Teleport nach [NAME]
+Where this landmark is has not loaded yet		Der Ort dieser Landmarke ist noch nicht geladen
+Link copied		Link kopiert
+Landmark moved to the trash		Landmarke in den Papierkorb verschoben
+Removed from the history		Aus dem Verlauf entfernt
+History cleared		Verlauf gelöscht
+This place is already a landmark		Dieser Ort ist bereits eine Landmarke
+Landmark created		Landmarke erstellt
+Removed from the favourites bar		Aus der Favoritenleiste entfernt
+Added to the favourites bar		Zur Favoritenleiste hinzugefügt
+Folder created		Ordner erstellt
+(none)		(keine)
+Public		Öffentlich
+[AVAILABLE] available, [ALLOCATED] allocated		[AVAILABLE] verfügbar, [ALLOCATED] zugeteilt
+All residents		Alle Einwohner
+Can be changed		Änderbar
+Cannot be changed		Nicht änderbar
+Cannot be resold		Kein Weiterverkauf
+Can be resold		Weiterverkauf möglich
+Not for sale		Nicht zu verkaufen
+Anyone		Jeder
+(unnamed)		(unbenannt)
+[BILLABLE] of [ACTUAL] m2		[BILLABLE] von [ACTUAL] m2
+This place's details are not available from the server right now.		Die Details dieses Orts sind derzeit nicht vom Server verfügbar.
+Loading the details...		Details werden geladen...
+YOU ARE HERE		SIE SIND HIER
+Edit landmark		Landmarke bearbeiten
+Create pick		Auswahl erstellen
+My landmark		Meine Landmarke
+Notes		Notizen
+No notes.		Keine Notizen.
+unknown		unbekannt
+Made [DATE] by [NAME]		Erstellt am [DATE] von [NAME]
+Revert		Zurücksetzen
+Parcel		Parzelle
+[COUNT] of 8 allowed		[COUNT] von 8 erlaubt
+[AREA], traffic [TRAFFIC]		[AREA], Verkehr [TRAFFIC]
+Traffic		Verkehr
+Terraform		Terraform
+Subdivide		Unterteilen
+Resale		Weiterverkauf
+Sale to		Verkauf an
+Region and estate		Region und Grundbesitz
+Region		Region
+Rating		Einstufung
+Estate		Grundbesitz
+Estate rating		Einstufung des Grundbesitzes
+Estate owner		Grundbesitzer
+No covenant for this estate.		Kein Vertrag für diesen Grundbesitz.
+Loading the covenant...		Vertrag wird geladen...
+Covenant		Vertrag
+PLACE		ORT
+VISITED PLACE		BESUCHTER ORT
+Landmark saved		Landmarke gespeichert
+Bio		Bio
+Feed		Feed
+Picks		Auswahlen
+Classifieds		Anzeigen
+Real Life		Echtes Leben
+Data		Daten
+Charter Member		Charta-Mitglied
+Beta Tester		Betatester
+Internal		Intern
+Complimentary		Gratiskonto
+Beta Lifetime		Beta auf Lebenszeit
+Lifetime		Auf Lebenszeit
+Beta		Beta
+Trial		Test
+Saved your about text		Ihr Info-Text wurde gespeichert
+Saved your real life text		Ihr Text zum echten Leben wurde gespeichert
+Saved your notes		Ihre Notizen wurden gespeichert
+This pick is still loading		Diese Auswahl lädt noch
+Pick created		Auswahl erstellt
+Pick saved		Auswahl gespeichert
+Pick deleted		Auswahl gelöscht
+Cannot save: the profile service is not available yet		Speichern nicht möglich: Der Profildienst ist noch nicht verfügbar
+SELECT PHOTO		FOTO WÄHLEN
+SELECT REAL LIFE PHOTO		FOTO (ECHTES LEBEN) WÄHLEN
+SELECT PICK PICTURE		BILD FÜR AUSWAHL WÄHLEN
+Picture changed		Bild geändert
+Change		Ändern
+Compact size		Kompakte Größe
+Normal size		Normale Größe
+Full size		Volle Größe
+Change the colour scheme		Farbschema ändern
+Online now		Jetzt online
+Born [DATE]		Geboren [DATE]
+With [NAME]		Mit [NAME]
+Edit profile		Profil bearbeiten
+More		Mehr
+Copy		Kopieren
+Copy SLurl		SLurl kopieren
+Copy texture ID		Textur-ID kopieren
+Edit pick		Auswahl bearbeiten
+Edit classified		Anzeige bearbeiten
+Close		Schließen
+Loading the profile...		Profil wird geladen...
+No about text.		Kein Info-Text.
+About me		Über mich
+[COUNT] character		[COUNT] Zeichen
+[COUNT] characters		[COUNT] Zeichen
+Account		Konto
+YEARS		JAHRE
+Born		Geboren
+SL birthday		SL-Geburtstag
+Partner		Partner
+Not shown		Nicht gezeigt
+[YEARS] years, [MONTHS] months		[YEARS] Jahre, [MONTHS] Monate
+today		heute
+in [COUNT] day		in [COUNT] Tag
+in [COUNT] days		in [COUNT] Tagen
+Show my profile in search results		Mein Profil in Suchergebnissen zeigen
+Hide my age		Mein Alter verbergen
+What you share		Was Sie teilen
+friend rights		Freundesrechte
+They can see when I am online		Kann sehen, wann ich online bin
+They can see me on the map		Kann mich auf der Karte sehen
+They can edit my objects		Kann meine Objekte bearbeiten
+Groups in common		Gemeinsame Gruppen
+None.		Keine.
+[COUNT], [HIDDEN] hidden from your profile		[COUNT], [HIDDEN] in Ihrem Profil verborgen
+Not in any groups, or they are hidden.		In keiner Gruppe, oder sie sind verborgen.
+Web feed		Web-Feed
+Open externally		Extern öffnen
+New pick		Neue Auswahl
+No place		Kein Ort
+Delete pick		Auswahl löschen
+No picks.		Keine Auswahlen.
+No classifieds.		Keine Anzeigen.
+No real life text.		Kein Text zum echten Leben.
+Real life		Echtes Leben
+Edit text		Text bearbeiten
+You have not written any notes about this person.		Sie haben keine Notizen über diese Person geschrieben.
+My notes		Meine Notizen
+only you can see these		nur Sie sehen diese
+Allow Publish		Veröffentl. erlaubt
+Mature Publish		Moderate Veröffentl.
+Payment Identified		Zahlungsinfo bestätigt
+Payment Transacted		Zahlung erfolgt
+Age Verified		Alter verifiziert
+Basic information		Basisinformationen
+Avatar ID		Avatar-ID
+Display name		Anzeigename
+User name		Benutzername
+Legacy name		Alter Name
+Born on		Geboren am
+Account age		Kontoalter
+Age hidden		Alter verborgen
+Yes		Ja
+Account type		Kontotyp
+Caption		Bildtext
+Flags		Flags
+Raw flags		Roh-Flags
+Decoded		Dekodiert
+Profile content		Profilinhalt
+Second Life image		Second Life-Bild
+About text		Info-Text
+(empty)		(leer)
+Real life image		Bild (echtes Leben)
+Real life text		Text (echtes Leben)
+Partner ID		Partner-ID
+Partner name		Partnername
+Web and notes		Web und Notizen
+Profile URL		Profil-URL
+Your notes		Ihre Notizen
+Groups ([COUNT])		Gruppen ([COUNT])
+[NAME] (hidden)		[NAME] (verborgen)
+Powers		Befugnisse
+Picks ([COUNT])		Auswahlen ([COUNT])
+Pick		Auswahl
+Snapshot ID		Foto-ID
+Classifieds ([COUNT])		Anzeigen ([COUNT])
+Classified		Anzeige
+Price		Preis
+Everything the server sends		Alles, was der Server sendet
+Copy all as text		Alles als Text kopieren
+Copy as JSON		Als JSON kopieren
+Copy as Markdown		Als Markdown kopieren
+Click any row to copy its value.		Zeile anklicken, um ihren Wert zu kopieren.
+Copy section		Abschnitt kopieren
+less		weniger
+more		mehr
+[NAME] - profile picture		[NAME] - Profilbild
+[NAME] - real life picture		[NAME] - Bild aus dem echten Leben
+Copied display name		Anzeigename kopiert
+Copied user name		Benutzername kopiert
+Copied about text		Info-Text kopiert
+Open in the classic profile		Im klassischen Profil öffnen
+Offer teleport		Teleport anbieten
+Request teleport		Teleport anfordern
+Invite to a group		In eine Gruppe einladen
+Show on the map		Auf der Karte zeigen
+Report		Melden
+Avatar key		Avatar-Key
+Profile link		Profillink
+Name and key		Name und Key
+Real life picture removed		Bild aus dem echten Leben entfernt
+Copied [WHAT]		[WHAT] kopiert
+Copied all fields as text		Alle Felder als Text kopiert
+Copied all fields as JSON		Alle Felder als JSON kopiert
+Copied all fields as Markdown		Alle Felder als Markdown kopiert
+Copied SLurl		SLurl kopiert
+Copied texture ID		Textur-ID kopiert
+Copied profile link		Profillink kopiert
+Copied name and key		Name und Key kopiert
+GO TO		GEHE ZU
+INSERT		EINFÜGEN
+HELP		HILFE
+LOAD FILE		DATEI LADEN
+SAVE FILE		ALS DATEI
+REVERT		ZURÜCKSETZEN
+SMALL		KLEIN
+DEFAULT		STANDARD
+MEDIUM		MITTEL
+LARGE		GROSS
+HUGE		RIESIG
+LSL · LEGACY		LSL · ALT
+IN USE		AKTIV
+RUNNING		LÄUFT
+STOPPED		GESTOPPT
+inside the object: [NAME]		im Objekt: [NAME]
+in your inventory: [PATH]		in Ihrem Inventar: [PATH]
+CODE		CODE
+LINES		ZEILEN
+THEME: [NAME]		DESIGN: [NAME]
+Ln [LINE], Col [COLUMN]		Z [LINE], Sp [COLUMN]
+read only		schreibgeschützt
+COMPILER		COMPILER
+Compile and save		Kompilieren und speichern
+VS Code or your editor		VS Code oder Ihr Editor
+Not for this script		Nicht für dieses Skript
+Restart the script		Skript neu starten
+choose an experience		Erlebnis wählen
+Compile failed: [COUNT] error		Kompilieren fehlgeschlagen: [COUNT] Fehler
+Compile failed: [COUNT] errors		Kompilieren fehlgeschlagen: [COUNT] Fehler
+You do not have permission to edit this script		Sie dürfen dieses Skript nicht bearbeiten
+CAPTURE		AUFNAHME
+LOOK		LOOK
+OUTPUT		AUSGABE
+SEQUENCE		SERIE
+THIRDS		DRITTEL
+GOLDEN		GOLDENER S.
+DIAGONALS		DIAGONALEN
+CENTRE		MITTE
+SAFE 16:9		SICHER 16:9
+9:16 REEL		9:16 REEL
+1:1 SQUARE		1:1 QUADRAT
+2.39:1 CINE		2.39:1 KINO
+WINDOW		FENSTER
+as it is now		wie es jetzt ist
+HUDs		HUDs
+L$ balance		L$-Stand
+No post-processing		Ohne Nachbearbeitung
+Freeze frame		Standbild
+Auto-refresh		Auto-Aktualisierung
+DISK		DATENTRÄGER
+INVENTORY		INVENTAR
+E-MAIL		E-MAIL
+SNAPSHOT STUDIO		FOTOSTUDIO
+UPSCALED		HOCHSKALIERT
+TRUE DETAIL		ECHTE DETAILS
+WORKING...		ARBEITE...
+save to disk		auf Datenträger speichern
+save to inventory		im Inventar speichern
+post to your profile feed		in Ihren Profil-Feed stellen
+send as e-mail		als E-Mail senden
+Refresh the picture first		Zuerst das Bild aktualisieren
+SAVE AS		SPEICHERN UNTER
+choose a file		Datei wählen
+Ready  -  [WIDTH] x [HEIGHT]		Bereit  -  [WIDTH] x [HEIGHT]
+Rendering the picture...		Bild wird gerendert...
+Take the picture again		Bild neu aufnehmen
+Red marks show where the picture is blown out to pure white		Rote Marken zeigen, wo das Bild zu reinem Weiß ausgebrannt ist
+Hold the mouse over the picture to see its real pixels six times larger		Maus über das Bild halten, um echte Pixel sechsfach vergrößert zu sehen
+Show the [GUIDE] guide over the picture		Hilfslinie [GUIDE] über dem Bild zeigen
+Take a 360 degree snapshot		360-Grad-Foto aufnehmen
+Set the picture to the window as it is now		Bildgröße auf das aktuelle Fenster setzen
+Set the picture to [SIZE]		Bildgröße auf [SIZE] setzen
+GUIDES		HILFSLINIEN
+LOUPE		LUPE
+CLIP	clipping marks	CLIP
+HISTOGRAM		HISTOGRAMM
+clipped [PERCENT]		abgeschnitten [PERCENT]
+Aspect		Format
+Megapixels		Megapixel
+File	snapshot size	Datei
+DETAIL		DETAILS
+Window		Fenster
+Rendered		Gerendert
+window size, scaled		Fenstergröße, skaliert
+real pixels		echte Pixel
+Look		Look
+raw (no post)		roh (ohne Post)
+with post		mit Post
+Limit		Grenze
+window size (UI/HUD)		Fenstergröße (UI/HUD)
+none	limit	keine
+Width		Breite
+Height		Höhe
+Keep proportions		Proportionen halten
+Layer		Ebene
+COLOUR		FARBE
+DEPTH		TIEFE
+FILTER		FILTER
+No Filter		Kein Filter
+EXPOSURE		BELICHTUNG
+Exposure		Belichtung
+FORMAT		FORMAT
+Format is fixed for this destination.		Das Format ist für dieses Ziel fest.
+Quality applies to JPEG.		Qualität gilt für JPEG.
+BURST		SERIE
+Shots		Aufnahmen
+Every (s)		Alle (s)
+Exposure bracket		Belichtungsreihe
+EV step		EV-Schritt
+START BURST		SERIE STARTEN
+CAMERA SWEEP		KAMERAFAHRT
+SET A		A SETZEN
+SET B		B SETZEN
+Frames		Bilder
+LINEAR	easing	LINEAR
+IN	easing	EIN
+OUT	easing	AUS
+IN/OUT	easing	EIN/AUS
+RENDER SWEEP		FAHRT RENDERN
+DESTINATION		ZIEL
+Saves to		Speichert in
+your Pictures folder, you choose with Save As		Ihren Bilderordner, wählbar mit Speichern unter
+Include location		Ort einschließen
+To	e-mail	An
+Your name		Ihr Name
+Subject	e-mail	Betreff
+New deal. Click a card to select it, or click Stock to draw.		Neu gegeben. Karte anklicken zum Wählen oder den Stapel zum Ziehen.
+You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)		Gewonnen! Alle 52 Karten abgelegt. Punkte: [SCORE]  (Neues Spiel für eine weitere Runde.)
+No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)		Keine Züge mehr. [COUNT]/52 Karten abgelegt ([PERCENT]). Punkte: [SCORE]  (Neues Spiel für eine weitere Runde.)
+Card selected - click a column or foundation to move it (or click it again to deselect).		Karte gewählt - Spalte oder Ablage anklicken zum Verschieben (oder erneut klicken zum Abwählen).
+Click a card to select it, or Stock to draw 3 (recycles when empty).		Karte anklicken zum Wählen oder den Stapel, um 3 zu ziehen (wird neu gemischt, wenn leer).
+SCORE		PUNKTE
+MOVES		ZÜGE
+PLAYED		GESPIELT
+WON		SIEGE
+CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3		KARTE, DANN SPALTE KLICKEN  |  DOPPELKLICK LEGT AB  |  STAPEL ZIEHT 3
+UNAVAILABLE		NICHT VERFÜGBAR
+AUDIO ENGINE OFF		AUDIO-ENGINE AUS
+Only you hear it		Nur Sie hören es
+Everyone nearby hears it		Alle in der Nähe hören es
+known after the first play		erst nach erstem Abspielen bekannt
+LENGTH		LÄNGE
+ASSET		ASSET
+COPIED		KOPIERT
+RIGHTS		RECHTE
+COPY	permission	KOP.
+MOD	permission	ÄND.
+TRANS	permission	TRANS.
+Audio engine is off. Turn sound on in Preferences.		Die Audio-Engine ist aus. Schalten Sie Sound in den Einstellungen ein.
+Triggered for everyone nearby		Für alle in der Nähe ausgelöst
+Playing on your machine only		Wird nur auf Ihrem Rechner abgespielt
+Audio engine ready, sound cached		Audio-Engine bereit, Sound im Cache
+Audio engine ready, loads on first play		Audio-Engine bereit, lädt beim ersten Abspielen
+FPS		FPS
+Frame time		Framezeit
+Worst frame		Schlechtester Frame
+CPU time		CPU-Zeit
+GPU time		GPU-Zeit
+UDP data in		UDP-Daten ein
+Packet loss		Paketverlust
+Ping (sim)		Ping (Sim)
+Triangles		Dreiecke
+Cached objects		Gecachte Objekte
+New objects		Neue Objekte
+Object cache hits		Objektcache-Treffer
+Occlusion queries		Occlusion-Abfragen
+Occluded objects		Verdeckte Objekte
+Cache hits		Cache-Treffer
+Cache read latency		Cache-Leselatenz
+Bound memory		Gebund. Speicher
+Decode backlog		Dekodierstau
+Fetch requests		Abrufanfragen
+Packets in		Paketeingang
+Packets out		Paketausgang
+Asset		Asset
+Layers		Ebenen
+Actual in		Tatsächlich ein
+Actual out		Tatsächlich aus
+Time dilation		Zeitdilatation
+Sim FPS		Sim-FPS
+Physics FPS		Physik-FPS
+Main agents		Haupt-Agents
+Active objects		Aktive Objekte
+Active scripts		Aktive Skripts
+Scripts run		Skripts gelaufen
+Script events		Skript-Events
+Sim frame time		Sim-Framezeit
+Physics time		Physikzeit
+Script time		Skriptzeit
+Pending downloads		Ausstehende Downloads
+Process memory		Prozessspeicher
+VRAM		VRAM
+KVRAM cache		KVRAM-Cache
+VRAM headroom		VRAM-Reserve
+FREE		FREI
+RECEIVING THE FULL IMAGE		VOLLBILD WIRD EMPFANGEN
+RECEIVING		EMPFANG
+ASSET MISSING		ASSET FEHLT
+ALPHA GRID		ALPHA-RASTER
+FIT		EINPASSEN
+GRAY		GRAU
+GRAY + ALPHA		GRAU + ALPHA
+full detail		volle Details
+detail [LEVEL] of [COUNT]		Detail [LEVEL] von [COUNT]
+VIEW AS		ANSICHT
+Write the full image to a file		Das volle Bild in eine Datei schreiben
+Saving, receiving the image		Speichern, Bild wird empfangen
+Asset not available		Asset nicht verfügbar
+Available when loaded		Verfügbar, wenn geladen
+Needs full permissions		Benötigt volle Rechte
+COPY TO INVENTORY		INS INVENTAR KOPIEREN
+Take a copy of this texture		Eine Kopie dieser Textur nehmen
+Keep it and close		Behalten und schließen
+DISCARD		VERWERFEN
+The asset is missing or has not arrived		Das Asset fehlt oder ist noch nicht angekommen
+Receiving the full image to save it		Volles Bild wird zum Speichern empfangen
+Receiving the image		Bild wird empfangen
+File saved		Datei gespeichert
+From an object, take a copy to keep it		Aus einem Objekt: Kopie nehmen, um es zu behalten
+Save is locked: you do not have full permissions		Speichern gesperrt: Sie haben keine vollen Rechte
+Showing a reduced detail level, the rest is still arriving		Reduzierte Detailstufe gezeigt, der Rest kommt noch an
+Full image loaded		Volles Bild geladen
+Shadows: sun and moon only		Schatten: nur Sonne und Mond
+Lamps stop casting shadows.		Lampen werfen keine Schatten mehr.
+Shadows off		Schatten aus
+Nothing casts a shadow.		Nichts wirft einen Schatten.
+Draw distance [FROM] m to [TO] m		Sichtweite [FROM] m auf [TO] m
+Far scenery disappears sooner.		Ferne Landschaft verschwindet früher.
+Screen-space reflections off		Screen-Space-Reflexionen aus
+Water and shiny floors reflect less.		Wasser und glänzende Böden spiegeln weniger.
+Depth of field off		Tiefenschärfe aus
+The background is no longer blurred.		Der Hintergrund ist nicht mehr unscharf.
+Ambient occlusion off		Ambient Occlusion aus
+Corners and creases look flatter.		Ecken und Falten wirken flacher.
+Fully draw 12 nearest avatars		12 nächste Avatare voll darstellen
+Others become flat stand-ins.		Andere werden flache Platzhalter.
+Fully draw 6 nearest avatars		6 nächste Avatare voll darstellen
+Object detail one step down		Objektdetails eine Stufe niedriger
+Distant shapes look rougher.		Ferne Formen sehen gröber aus.
+A resident		Ein Einwohner
+TUNE-UP		TUNE-UP
+NEARBY AVATARS		AVATARE IN DER NÄHE
+MY ATTACHMENTS		MEINE ANHÄNGE
+MY HUDS		MEINE HUDs
+Stand where it feels slow, then check.		Stellen Sie sich dorthin, wo es langsam ist, dann prüfen.
+Updates once a second while this tab is open.		Wird sekündlich aktualisiert, solange dieser Reiter offen ist.
+Trying a change: keep the view still.		Änderung wird getestet: Ansicht ruhig halten.
+Checking...		Prüfen...
+Nothing changes unless you ask.		Nichts ändert sich ohne Ihren Wunsch.
+ALL GRAPHICS SETTINGS		ALLE GRAFIKEINSTELLUNGEN
+Watching your frames		Ihre Frames werden beobachtet
+Is it running slowly here?		Läuft es hier langsam?
+Keep the view still for the best answer.		Für das beste Ergebnis die Ansicht ruhig halten.
+The check watches for a few seconds. It changes nothing.		Die Prüfung beobachtet einige Sekunden. Sie ändert nichts.
+CANCEL		ABBRECHEN
+CHECK MY FRAME RATE		FRAMERATE PRÜFEN
+Your graphics card is the limit here		Hier begrenzt Ihre Grafikkarte
+It is busy for nearly all of every frame.		Sie ist fast den ganzen Frame lang ausgelastet.
+Your processor is the limit here		Hier begrenzt Ihr Prozessor
+The graphics card waits for it. Usually many avatars or objects are in view.		Die Grafikkarte wartet auf ihn. Meist sind viele Avatare oder Objekte im Blick.
+You are at your frame rate cap: [FPS] fps		Sie sind an Ihrem Framerate-Limit: [FPS] fps
+VSync is holding the rate. Lowering graphics would not make it faster.		VSync hält die Rate. Weniger Grafik würde nichts beschleunigen.
+You are already faster than your screen		Sie sind schon schneller als Ihr Bildschirm
+There is nothing to gain by lowering graphics here.		Weniger Grafik bringt hier nichts.
+The check could not read your frames		Die Prüfung konnte Ihre Frames nicht lesen
+Try it again.		Versuchen Sie es erneut.
+Whole frame		Ganzer Frame
+Graphics card		Grafikkarte
+THINGS YOU COULD TRY		VORSCHLÄGE ZUM AUSPROBIEREN
+KEPT - UNDO		BEHALTEN - RÜCKG.
+TRY IT		TESTEN
+Trying...		Test läuft...
+[BEFORE] to [AFTER] fps measured with this change		[BEFORE] auf [AFTER] fps mit dieser Änderung gemessen
+No clear gain here ([BEFORE] fps before, [AFTER] after).		Kein klarer Gewinn hier ([BEFORE] fps vorher, [AFTER] nachher).
+KEEP ANYWAY		TROTZDEM BEHALTEN
+KEEP		BEHALTEN
+CHECK AGAIN		ERNEUT PRÜFEN
+Time to draw each person, most expensive first.		Zeichenzeit pro Person, die teuerste zuerst.
+What each thing you wear costs to draw.		Was jedes getragene Teil beim Zeichnen kostet.
+What each HUD costs to draw.		Was jedes HUD beim Zeichnen kostet.
+EXCEPTIONS		AUSNAHMEN
+TIME LIMIT IS ON: TURN OFF		ZEITLIMIT IST AN: AUSSCHALTEN
+You are wearing no HUDs.		Sie tragen keine HUDs.
+Nothing to show yet.		Noch nichts anzuzeigen.
+DON'T DRAW		NICHT ZEICHNEN
+ALWAYS DRAW		IMMER ZEICHNEN
+DETACH		ABNEHMEN
+WELCOME PACK		WILLKOMMENSPAKET
+LOADING		LÄDT
+Pick a starting avatar		Wählen Sie einen Start-Avatar
+Click one below to wear it. You can change it again at any time.		Unten anklicken, um ihn anzuziehen. Sie können ihn jederzeit wieder wechseln.
+The welcome pack did not load		Das Willkommenspaket wurde nicht geladen
+Check your connection, then reload. Your own outfits are still in Inventory.		Verbindung prüfen, dann neu laden. Ihre eigenen Outfits sind weiter im Inventar.
+MY OUTFITS		MEINE OUTFITS
+what you already own		was Sie schon besitzen
+EDIT APPEARANCE		AUSSEHEN BEARBEITEN
+shape, skin and clothes		Form, Haut und Kleidung
+fetch the page again		Seite erneut abrufen
+Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.		Die Wahl eines Avatars ändert, was Sie tragen. Aus dem Inventar wird nichts entfernt.
+Connecting to the avatar picker...		Verbindung zur Avatarauswahl...
+No answer from the avatar picker.		Keine Antwort von der Avatarauswahl.
+Fetching the avatars		Avatare werden abgerufen
+SL Time		SL-Zeit
+West Coast		Westküste
+East Coast		Ostküste
+London		London
+Paris		Paris
+Amsterdam		Amsterdam
+Moscow		Moskau
+Tokyo		Tokio
+Beijing		Peking
+Sydney		Sydney
+Sao Paulo		São Paulo
+Sun		So
+Mon		Mo
+Tue		Di
+Wed		Mi
+Thu		Do
+Fri		Fr
+Sat		Sa
+Jan		Jan
+Feb		Feb
+Mar		Mär
+Apr		Apr
+May		Mai
+Jun		Jun
+Jul		Jul
+Aug		Aug
+Sep		Sep
+Oct		Okt
+Nov		Nov
+Dec		Dez
+same		gleich
+NOW		JETZT
+PLAN [OFFSET]		PLAN [OFFSET]
+zone unavailable		Zone nicht verfügbar
+[WEEKDAY] [DAY] [MONTH]		[WEEKDAY] [DAY]. [MONTH]
+SL TIME		SL-ZEIT
+Your time [TIME]		Ihre Zeit [TIME]
+same from SL Time		wie SL-Zeit
+[OFFSET] from SL Time		[OFFSET] zur SL-Zeit
+DAY		TAG
+NIGHT		NACHT
+Sec		Sek
+Now		Jetzt
+World Clock		Weltzeituhr
+INFOHUBS		INFOHUBS
+LAND FOR SALE		LANDVERKAUF
+EVENTS		EVENTS
+GRID COORDS		GRID-KOORD.
+Shaded relief		Reliefschattierung
+Contour lines		Höhenlinien
+Water depth		Wassertiefe
+Buildings		Gebäude
+Sun shadows		Sonnenschatten
+Maturity borders		Einstufungsgrenzen
+Activity glow		Aktivitätsglühen
+Compass ring		Kompassring
+Scan lines + vignette		Scanlinien + Vignette
+REGIONS		REGIONEN
+FRIENDS		FREUNDE
+LANDMARKS		LANDMARKEN
+LIVE DATA NEAR YOU		LIVE-DATEN IN IHRER NÄHE
+FLAT TILES: WHOLE GRID		FLACHE KACHELN: GANZES GRID
+GO HOME		NACH HAUSE
+MY LOCATION		MEIN STANDORT
+EFFECTS		EFFEKTE
+Drag to move, wheel to zoom, double-click to teleport		Ziehen verschiebt, Mausrad zoomt, Doppelklick teleportiert
+Type a region name and press Find		Regionsnamen eingeben und Suchen drücken
+CLEAR TRACKING AND RESET MAP		VERFOLGUNG LÖSCHEN, KARTE ZURÜCK
+Pick an online friend to find them.		Wählen Sie einen Freund online, um ihn zu finden.
+Pick a landmark to show it.		Wählen Sie eine Landmarke, um sie zu zeigen.
+SELECTION		AUSWAHL
+Nothing chosen		Nichts gewählt
+to [REGION]		nach [REGION]
+choose a place		Ort wählen
+to the clipboard		in die Zwischenablage
+SHOW SELECTION		AUSWAHL ZEIGEN
+centre the map on it		Karte darauf zentrieren
+MAP EFFECTS		KARTENEFFEKTE
+REGION		REGION
+RATING		EINSTUFUNG
+Content Permissions		Inhaltsberechtigungen
+CONTENT PERMISSIONS		INHALTSBERECHTIGUNGEN
+EYEDROPPER		PIPETTE
+Take any colour seen in the main view		Eine in der Hauptansicht sichtbare Farbe aufnehmen
+FACE TINT		FLÄCHENTÖNUNG
+Take the colour tint set on an object's face		Die Farbtönung einer Objektfläche aufnehmen
+PASTE		EINFÜGEN
+Read a colour from the clipboard: hex, RGB or an LSL vector		Farbe aus der Zwischenablage lesen: Hex, RGB oder LSL-Vektor
+HOVER HEIGHT		SCHWEBEHÖHE
+Hits		Treffer
+Inflow		Zufluss
+controller		Regler
+count slices		Slices zählen
+deck [COUNT]		Deck [COUNT]
+rejected [COUNT] (incomplete / corrupt)		[COUNT] abgelehnt (unvollständig / beschädigt)
+disk writes pending [COUNT]		Schreibvorgänge ausstehend [COUNT]
+EVICTION PRESSURE		VERDRÄNGUNGSDRUCK
+Hit rate		Trefferrate
+PRESSURE		DRUCK
+TEXTURES		TEXTUREN
+INFLOW		ZUFLUSS
+EVICTED		VERDRÄNGT
+DROPPED		VERLOREN
+LAST 2 MINUTES		LETZTE 2 MINUTEN
+[SECONDS]s ago		vor [SECONDS]s
+collecting		sammelt
+The RAM cache is switched off		Der RAM-Cache ist ausgeschaltet
+Turn it on with the [SETTING] setting		Mit der Einstellung [SETTING] einschalten
+RAM Cache Statistics		RAM-Cache-Statistik
+BASIC		BASIS
+RENDER		RENDERN
+NETWORK		NETZWERK
+SIMULATOR		SIMULATOR
+MEMORY		SPEICHER
+frame and link		Frame und Verbindung
+scene load		Szenenlast
+cache and queues		Cache und Warteschlangen
+traffic		Verkehr
+region health		Zustand der Region
+process and video		Prozess und Video
+Statistics		Statistik
+Full		Voll
+Resume		Weiter
+Pause		Pause
+HITCHING		RUCKELT
+ROUGH		HOLPRIG
+SMOOTH		FLÜSSIG
+[TIME] ms of a 16.7 ms frame		[TIME] ms von 16.7 ms pro Frame
+no frame data		keine Framedaten
+typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]		typisch [TYPICAL] ms    max. p95 [HIGH]    max. p99 [TOP]
+typ [TYPICAL]  p95 [HIGH]  p99 [TOP]		typ [TYPICAL]  p95 [HIGH]  p99 [TOP]
+worst frame per sample, last [SECONDS] s		schlechtester Frame je Messung, letzte [SECONDS] s
+[PERCENT] vs avg		[PERCENT] zum Mittel
+min [VALUE]		min [VALUE]
+avg [VALUE]		Ø [VALUE]
+peak [VALUE]		max [VALUE]
+now		jetzt
+[SECONDS] s ago		vor [SECONDS] s
+Media Settings		Medieneinstellungen
+MEDIA SETTINGS		MEDIEN-EINSTELLUNGEN
+Object Contents		Inhalt des Objekts
+OBJECT CONTENTS		INHALT DES OBJEKTS
+Default Permissions		Standardberechtigungen
+DEFAULT CREATION PERMISSIONS		STANDARD-ERSTELLUNGSBERECHTIGUNGEN
+A: [FIRST]    B: [SECOND]		A: [FIRST]    B: [SECOND]
+set	camera point	Festlegen
+not set		nicht gesetzt
+Allowed Address		Zulässige Adresse
+ALLOWED ADDRESS		ZULÄSSIGE ADRESSE
+Title	member title	Titel
+Visited	date line	Besucht
+ACTIVE	gestures	AKTIVE
+Texture memory		Texturspeicher
+PLACES		ORTE
+MY AVATAR		MEIN AVATAR
+VIEW AND BUILD		ANSICHT UND BAUEN
+HELP AND SETTINGS		HILFE UND EINSTELLUNGEN
+Toolbar Buttons		Symbolleistenschaltflächen
+BAR STYLE		LEISTENSTIL
+BOTTOM BAR		UNTEN
+LEFT BAR		LINKS
+RIGHT BAR		RECHTS
+Glow on hover		Leuchten beim Zeigen
+Sleep and rise		Ruhen und aufsteigen
+Icons, floating names		Symbole, schwebende Namen
+The standard look. Always on screen.		Das Standardaussehen. Immer sichtbar.
+Shrinks to a thin rail until you approach.		Schrumpft zu einer schmalen Linie, bis Sie sich nähern.
+Icons only. Names appear on hover.		Nur Symbole. Namen erscheinen beim Zeigen.
+ANIMATION: ON		ANIMATION: EIN
+ANIMATION: OFF		ANIMATION: AUS
+Drag a button to a bar, or off a bar to remove it.		Schaltfläche auf eine Leiste ziehen, oder weg, um sie zu entfernen.
+Find a button		Schaltfläche suchen
+BOTTOM	toolbar tag	UNTEN
+LEFT	toolbar tag	LINKS
+RIGHT	toolbar tag	RECHTS
+Nearby Cube Ambient		Ambient vom nahen Würfel
+How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country.		Wie viel des weichen Lichts in Schatten vom Würfel um Sie herum kommt: 0=alles vom Himmel, 1=alles vom Würfel. Höhere Werte können im offenen Gelände einen dunklen Kreis um Sie zeigen.
+Places		Orte
+Destinations		Ziele
+Marketplace		Marktplatz
+Search		Suchen
+Buy L$		L$ kaufen
+My listings		Meine Angebote
+Received items		Erhaltene Artikel
+Change ratings		Einstufungen ändern
+No answer from the page.		Keine Antwort von der Seite.
+Adult		Adult
+Content ratings shown: [LIST]		Angezeigte Einstufungen: [LIST]
+Open Engine network settings		Netzwerkeinstellungen der Engine öffnen
+Network tuning		Netzwerk-Feinabstimmung
+Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network.		Bestätigungs-Timing, Plugins und die Web-Engine werden in der S24 Engine unter Leistung, Netzwerk eingestellt.
+Sound theme		Klangschema
+The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets.		Die Töne der Oberfläche: die üblichen von Second Life oder einer der beiden S24-Sätze.
+Interface sounds		Oberflächentöne
+not started (waiting for login)		nicht gestartet (wartet auf Anmeldung)
+HMAC-SHA256, per-install key		HMAC-SHA256, Schlüssel je Installation
+legacy (HMAC not available)		alte Methode (HMAC nicht verfügbar)
+KRLV version		KRLV-Version
+RLV API version		RLV-API-Version
+Specification		Spezifikation
+Tamper protection		Manipulationsschutz
+Last state check		Letzte Statusprüfung
+Timestamp checks		Zeitstempelprüfung
+tolerance 5 minutes, must persist 60 seconds		Toleranz 5 Minuten, muss 60 Sekunden anhalten
+Owners notified by IM		Per IM benachrichtigte Owner
+Safeword		Safeword
+set	safeword	festgelegt
+not set	safeword	nicht festgelegt
+State file signing		Signatur der Statusdatei
+KRLV Control		KRLV-Steuerung
+KRLV ON		KRLV EIN
+KRLV OFF		KRLV AUS
+All categories		Alle Kategorien
+Safeword: set. Change it below if needed.		Safeword: festgelegt. Bei Bedarf unten ändern.
+Safeword: not set. Set one now.		Safeword: nicht festgelegt. Jetzt festlegen.
+DISABLED	command state	DEAKTIVIERT
+SCRIPT	command state	SKRIPT
+ACTIVE	command state	AKTIV
+LOCKED	command state	GESPERRT
+No changes to apply.		Keine Änderungen zu übernehmen.
+Applied [COUNT] change(s).		[COUNT] Änderung(en) übernommen.
+Upload Model		Modell hochladen
+Match Skin		Wie der Skin
+Aero Navy		Aero Navy
+Graphite		Graphit
+Amber		Bernstein
+Malachite		Malachit
+Royale		Royale
+CyberDeck		CyberDeck
+Custom		Eigenes
+Accent		Akzent
+Second accent		Zweiter Akzent
+Window ground		Fenstergrund
+Glass		Glas
+Paste		Einfügen
+No effect		Kein Effekt
+Colour cycle		Farbwechsel
+Breathe		Atmen
+Tint window grounds too		Auch Fenstergründe färben
+Follow the Windows accent colour		Windows-Akzentfarbe übernehmen
+Tint older windows to match		Ältere Fenster angleichen
+The ground is darkened so that text stays readable.		Der Grund wird abgedunkelt, damit Text lesbar bleibt.
+Windows set to DISP: Auto follow this theme. Warning colours never change.		Fenster mit DISP: Auto folgen diesem Thema. Warnfarben ändern sich nie.
+Drift		Drift
+No reply from the server. Check your groups first.		Keine Antwort vom Server. Prüfen Sie zuerst Ihre Gruppen.
+RESIDENTS IN WORLD		EINWOHNER INWORLD
+L$ PER US$		L$ PRO US$
+SIGN-UPS		ANMELDUNGEN

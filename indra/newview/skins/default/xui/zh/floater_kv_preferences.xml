@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_preferences" title="偏好設定"><line_editor name="prefs_search" label="搜尋所有偏好設定" /></floater>

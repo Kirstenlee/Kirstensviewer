@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<menu name="Popup"><menu_item_call name="psr_copy" label="全部複製" /><menu_item_call name="psr_paste" label="全部貼上" /><menu_item_call name="pos_copy" label="複製位置" /><menu_item_call name="pos_paste" label="貼上位置" /><menu_item_call name="size_copy" label="複製縮放比例" /><menu_item_call name="size_paste" label="貼上縮放比例" /><menu_item_call name="rot_copy" label="複製旋轉" /><menu_item_call name="rot_paste" label="貼上旋轉" /></menu>

@@ -1,0 +1,3253 @@
+# Russian words for text drawn by code: english<TAB>context<TAB>translation
+mention		упоминание
+link		ссылка
+Widen this list		Расширить этот список
+ACTIVE		АКТИВНЫЕ
+LOG		ЖУРНАЛ
+Conversation log and saved history		Журнал разговоров и сохраненная история
+Narrow this list		Сузить этот список
+PINNED		ЗАКРЕПЛЕННЫЕ
+HERE		ЗДЕСЬ
+GROUPS AND CONFERENCES		ГРУППЫ И КОНФЕРЕНЦИИ
+PEOPLE		ЛЮДИ
+1 person nearby		Рядом 1 человек
+[COUNT] people nearby		Людей рядом: [COUNT]
+Draft:		Черновик:
+OWN WINDOW		ОТД. ОКНО
+UNPIN		СНЯТЬ
+PIN		ВВЕРХ
+Keep this conversation at the top of the list		Держать этот разговор вверху списка
+Start a conversation		Начать разговор
+Sort, preferences, log and translation		Сортировка, настройки, журнал и перевод
+TALK		ГОЛОС
+HOLD TO SPEAK		ЖМИТЕ И ГОВОРИТЕ
+Speak with your microphone		Говорить через микрофон
+Everyone within chat range		Все в радиусе слышимости чата
+Private conversation		Личный разговор
+Online		Онлайн
+Offline		Не в сети
+Group conversation		Групповой разговор
+Conference		Конференция
+voice on		голос включен
+End this conversation		Завершить этот разговор
+PUT BACK		ВЕРНУТЬ
+CARD		КАРТОЧКА
+Show or hide the person's card		Показать или скрыть карточку жителя
+Show or hide the people in this conversation		Показать или скрыть участников разговора
+HISTORY		ИСТОРИЯ
+Saved history of this conversation		Сохраненная история этого разговора
+FIND		НАЙТИ
+Find in this conversation		Поиск в этом разговоре
+VIEW		ВИД
+How messages are shown		Как отображаются сообщения
+PERSON		ЖИТЕЛЬ
+Actions on this person		Действия с этим жителем
+ADD		ДОБАВИТЬ
+Add someone to this conversation		Добавить участника в этот разговор
+HANG UP		ОТБОЙ
+CALL		ПОЗВОНИТЬ
+WHISPER		ШЕПОТ
+SAY		ОБЫЧНО
+SHOUT		КРИК
+Enter whispers (also Shift+Enter)		Enter — шепот (также Shift+Enter)
+Enter says		Enter — обычная речь
+Enter shouts (also Ctrl+Enter)		Enter — крик (также Ctrl+Enter)
+TRANSLATE: ON		ПЕРЕВОД: ВКЛ
+TRANSLATE		ПЕРЕВОД
+Translate incoming chat		Переводить входящий чат
+SEND		ОТПР.
+QUICK CHAT		БЫСТРЫЙ ЧАТ
+Esc closes		Esc — закрыть
+offline message		сообщение вне сети
+Change the order		Изменить порядок
+SORT: NAME		ПО ИМЕНИ
+SORT: DATE		ПО ДАТЕ
+LOG WINDOW		ОКНО ЖУРНАЛА
+The conversation log in its own window		Журнал разговоров в отдельном окне
+FRIENDS TOP		ДРУЗЬЯ ВЫШЕ
+Friends listed before others		Показывать друзей перед остальными
+BLOCKED		ЧЕРНЫЙ СПИСОК
+Show people you have blocked		Показывать заблокированных вами жителей
+IM		IM
+Group		Группа
+Local		Локальный
+OPEN FILE		ОТКР. ФАЙЛ
+Open the saved transcript in your text editor		Открыть сохраненный журнал в текстовом редакторе
+REPLY (IM)		ОТВЕТИТЬ (IM)
+Open a conversation		Открыть разговор
+Saved history, read only		Сохраненная история, только чтение
+< OLDER		< СТАРЫЕ
+NEWER >		НОВЫЕ >
+History is not available		История недоступна
+Open in another history window: close that to read it here		Открыто в другом окне истории: закройте его, чтобы читать здесь
+Loading...		Загрузка...
+Page [PAGE] of [COUNT]		Страница [PAGE] из [COUNT]
+Nothing saved		Ничего не сохранено
+blocked		заблокирован
+voice blocked		голос заблок.
+text blocked		текст заблок.
+Not on your friends list		Нет в вашем списке друзей
+friend		в друзьях
+Voice blocked by you		Голос заблокирован вами
+Text blocked by you		Текст заблокирован вами
+Blocked by you		Заблокирован вами
+PROFILE		ПРОФИЛЬ
+TELEPORT		ПРЕДЛОЖИТЬ ТП
+REQUEST TP		ПРОСИТЬ ТП
+PAY		ЗАПЛАТИТЬ
+SHARE		ПОДЕЛИТЬСЯ
+MAP		КАРТА
+ZOOM IN		ПРИБЛИЗИТЬ
+UNFRIEND		УДАЛИТЬ ДРУГА
+ADD FRIEND		В ДРУЗЬЯ
+INVITE...		В ГРУППУ...
+UNBLOCK		СНЯТЬ БЛОК
+BLOCK		БЛОКИРОВАТЬ
+REPORT		ПОЖАЛОВАТЬСЯ
+PEOPLE HERE		ЛЮДИ ЗДЕСЬ
+PARTICIPANTS		УЧАСТНИКИ
+Hidden by a restriction		Скрыто из-за ограничения
+DISTANCE		РАССТОЯНИЕ
+NAME		ИМЯ
+RECENT		НЕДАВНИЕ
+Change the order of the list		Изменить порядок списка
+INFO		ИНФО
+Profile		Профиль
+muted		заглушен
+mod		мод.
+MODERATOR		МОДЕРАТОР
+MUTE ALL		ВЫКЛ. ВСЕХ
+Mute everyone's voice		Отключить голос всем участникам
+UNMUTE ALL		ВКЛ. ВСЕХ
+Allow everyone to speak		Позволить говорить всем
+UNMUTE		ВКЛ. ГОЛОС
+MUTE		ЗАГЛУШИТЬ
+The picked person's voice		Голос выбранного участника
+TEXT: OFF		ТЕКСТ: ВЫКЛ
+TEXT: ON		ТЕКСТ: ВКЛ
+Whether the picked person may type here		Может ли выбранный участник писать здесь
+BAN...		БАН...
+Ban the picked person from the group		Забанить выбранного участника в группе
+Pick a person		Выберите жителя
+CONVERSATIONS		ОБЩЕНИЕ
+INCOMING CALL		ВХОДЯЩИЙ ЗВОНОК
+CALL	title	ЗВОНОК
+Incoming Call		Входящий звонок
+System default		Как в системе
+12-hour clock		12-часовой формат
+24-hour clock		24-часовой формат
+General, Moderate, Adult		Общие, умеренные, взрослые
+General and Moderate		Общие и умеренные
+General		Общие
+Off		Выкл.
+On		Вкл.
+Show briefly		Показывать кратко
+No group tags		Без тегов групп
+Only my group tag		Только тег моей группы
+All group tags		Все теги групп
+Starts local chat		Начинают локальный чат
+Affects movement (i.e. WASD)		Управляют движением (WASD)
+2 minutes		2 минуты
+5 minutes		5 минут
+10 minutes		10 минут
+30 minutes		30 минут
+never		никогда
+Use the default system browser for all links		Все ссылки в системном браузере
+Use the built-in browser for Second Life links only		Только ссылки Second Life во встроенном
+Use the built-in browser for all links		Все ссылки во встроенном браузере
+No Authentication		Без аутентификации
+Username/Password		Имя пользователя/пароль
+Do not proxy		Не использовать прокси
+Use HTTP Proxy		Использовать HTTP-прокси
+Use SOCKS 5 Proxy		Прокси SOCKS 5
+Nearby chat		Локальный чат
+Separate window		Отдельное окно
+Limit by complexity		Ограничивать по сложности
+Always show friends		Всегда показывать друзей
+Only show friends		Показывать только друзей
+Disabled		Отключено
+FXAA		FXAA
+SMAA		SMAA
+Low		Низкий
+Medium		Средний
+High		Высокий
+Ultra		Ультра
+None		Нет
+Sun/Moon		Солнце/луна
+Sun/Moon + Projectors		Солнце/луна + проекторы
+Sky and clouds		Небо и облака
++ terrain		+ ландшафт
++ water		+ вода
+Everything		Всё
+Once		Однократно
+Static		Статичный
+Static and dynamic		Статика и динамика
+Realtime		В реальном времени
+1 (sky only)		1 (только небо)
+Khronos Neutral		Khronos Neutral
+ACES		ACES
+Hable (Uncharted 2)		Hable (Uncharted 2)
+Uchimura		Uchimura
+ACES (Fast)		ACES (быстрый)
+AgX		AgX
+Camera position		Положение камеры
+Avatar position		Положение аватара
+Never		Никогда
+Always		Всегда
+Ask		Спросить
+Worn HUDs only		Только надетые HUD
+Owned objects		Ваши объекты
+Friends' objects		Объекты друзей
+Group objects		Объекты группы
+Landowner objects		Объекты владельца земли
+Anyone's objects		Объекты всех
+All MOAP		Все MOAP
+Moderate		Умеренный
+Max		Максимум
+Small		Мелкий
+Large		Крупный
+Open Conversations window		Открывать окно разговоров
+Pop up the message		Всплывающее сообщение
+Flash toolbar button		Мигать кнопкой панели
+No action		Ничего
+Log and transcripts		Журнал и история чатов
+Log only		Только журнал
+No log or transcripts		Без журнала и истории
+Automatic		Авто
+Language (restart)		Язык (перезапуск)
+Time format		Формат времени
+Content I want to access		Доступный мне контент
+Show favorite locations on the login screen		Показывать избранные места на экране входа
+Name tags		Теги имен
+My name		Мое имя
+Usernames		Имена пользователей
+Show username, like bobsmith123		Показывать имя пользователя, напр. bobsmith123
+Display names		Отображаемые имена
+Check to use display names in chat, IM, name tags, etc.		Использовать отображаемые имена в чате, IM, тегах имен и т. д.
+Highlight friends		Выделять друзей
+Highlight the name tags of your friends		Выделять теги имен ваших друзей
+Group titles		Титулы в группах
+Pressing letter keys		Клавиши с буквами
+Away timeout		Тайм-аут «Отошел»
+Do Not Disturb response		Ответ в режиме «Не беспокоить»
+Maximum bandwidth (kbps)		Макс. ширина канала (кбит/с)
+Use a custom port		Использовать свой порт
+Port number		Номер порта
+Open web links in		Открывать веб-ссылки
+Enable JavaScript		Включить JavaScript
+Use an HTTP proxy for web pages		HTTP-прокси для веб-страниц
+Address		Адрес
+The DNS name or IP address of the HTTP proxy you would like to use.		DNS-имя или IP-адрес HTTP-прокси, который вы хотите использовать.
+Port		Порт
+The port of the HTTP proxy you would like to use.		Порт HTTP-прокси, который вы хотите использовать.
+Use a SOCKS 5 proxy for UDP traffic		SOCKS 5 прокси для UDP-трафика
+Host		Хост
+The DNS name or IP address of the SOCKS 5 proxy you would like to use.		DNS-имя или IP-адрес прокси SOCKS 5, который вы хотите использовать.
+The port of the SOCKS 5 proxy you would like to use.		Порт прокси SOCKS 5, который вы хотите использовать.
+SOCKS authentication		Аутентификация SOCKS
+Other web traffic		Остальной веб-трафик
+SOCKS login		Логин SOCKS
+Cache size (MB)		Размер кэша (MB)
+Cache location		Расположение кэша
+Clear cache		Очистить кэш
+Move cache folder...		Переместить папку кэша...
+Default location		Путь по умолчанию
+Allow multiple viewers		Разрешить несколько клиентов
+Show grid selection at login		Выбор грида при входе
+Show the Advanced menu		Показывать меню «Расширенное»
+Show the Develop menu		Показывать меню «Разработка»
+Show script errors		Показывать ошибки скриптов
+Show them in		Где показывать
+Remembered usernames		Запомненные имена
+Default creation permissions		Права на новые объекты
+Graphics quality		Качество графики
+Save preset		Сохранить набор
+Load preset		Загрузить набор
+Delete preset		Удалить набор
+Reset to recommended		Рекомендуемые настройки
+Draw distance (m)		Дальность отрисовки (м)
+Avatar display		Отображение аватаров
+Maximum avatar complexity		Макс. сложность аватара
+Controls at what point a visually complex avatar is drawn as a JellyDoll		Задает, с какой визуальной сложности аватар рисуется как желейная кукла (JellyDoll)
+Maximum fully drawn avatars		Макс. аватаров в полном виде
+Exceptions		Исключения
+S24 Tune-Up		S24 Tune-Up
+Brightness (exposure)		Яркость (экспозиция)
+Objects		Объекты
+Terrain mesh detail		Детализация ландшафта
+Trees		Деревья
+Flexiprims		Гибкие примы
+Avatar detail		Детализация аватаров
+Avatar physics		Физика аватара
+Sky		Небо
+Maximum particles		Макс. количество частиц
+Maximum texture resolution		Макс. разрешение текстур
+Maximum resolution for 'level of detail' textures		Макс. разрешение текстур с уровнями детализации
+Anisotropic filtering		Анизотропная фильтрация
+0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time		0 отключает анизотропную фильтрацию. Чем выше значение, тем четче под острым углом, но тем больше нагрузка на GPU
+BC7 texture compression		Сжатие текстур BC7
+Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.		Сжатие текстур BC7 на GPU в реальном времени: уменьшает расход VRAM примерно 4:1 с минимальным влиянием на время кадра. Действует на вновь загруженные и заново декодированные текстуры, перезапуск не нужен. Экспериментально.
+VSync		VSync
+Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.		Синхронизирует частоту кадров с частотой обновления монитора, что обеспечивает плавную работу.
+Antialiasing		Сглаживание
+Antialiasing quality		Качество сглаживания
+Sharpening (CAS, 100% scale)		Резкость (CAS, масштаб 100%)
+Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.		Резкость при масштабе рендеринга 100%. Ниже 100% недоступно: используйте «Резкость (FSR, масштаб ниже 100%)» в S24 Engine.
+Maximum nearby lights		Макс. источников света рядом
+Transparent water		Прозрачность воды
+Ambient occlusion (SSAO)		Затенение (SSAO)
+Depth of field		Глубина резкости
+Render Depth of Field.		Отрисовывать глубину резкости.
+HDR and emissive		HDR и свечение
+Shadows		Тени
+Post process quality		Качество постобработки
+Screen space reflections		Экранные отражения
+Reflection content		Содержимое отражений
+Update mode		Режим обновления
+Cube slots		Слоты кубов
+Box probes		Боксовые зонды
+Mirrors		Зеркала
+Mirror resolution		Разрешение зеркал
+Mirror update rate		Частота обновления зеркал
+Tone mapper		Тонмаппер
+Tone mapping mix		Сила тонмаппинга
+Mix between linear and tone mapped colors		Смешение линейных цветов и цветов после тонмаппинга
+Rendering		Рендеринг
+Reflections		Отражения
+Environment		Окружение
+All volume		Общая громкость
+Buttons		Кнопки
+Ambient		Окружение
+Effects		Эффекты
+Music		Музыка
+Media		Медиа
+Voice		Голос
+Mute all		Откл. всё
+Mute buttons		Откл. кнопки
+Mute ambient		Откл. окружение
+Mute effects		Откл. эффекты
+Mute music		Откл. музыку
+Mute media		Откл. медиа
+Mute voice		Откл. голос
+Streaming music		Потоковая музыка
+Streaming media		Потоковое медиа
+Voice chat		Голосовой чат
+Mute when the window is minimized		Без звука, когда окно свернуто
+Hear media and sounds from		Откуда слышать медиа и звуки
+Auto-play media		Автозапуск медиа
+This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones.		Определяет, для каких загруженных медиа не нужен первый щелчок для получения фокуса перед взаимодействием. Щелчки передаются прямо в медиа, минуя щелчок для фокуса. Каждый вариант включает и все предыдущие.
+Play media attached to other avatars		Медиа на других аватарах
+Uncheck this to hide media attached to other avatars nearby		Снимите флажок, чтобы скрыть медиа, прикрепленные к другим аватарам поблизости
+Auto-play media on your HUD		Автозапуск медиа на вашем HUD
+Uncheck this to make HUDs follow the standard media auto-play setting		Снимите флажок, чтобы HUD следовали обычной настройке автозапуска медиа
+Doppler effect		Эффект Доплера
+How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off.		Насколько сильно движущиеся звуки меняют высоту тона. 1 — нормально, 0 отключает эффект Доплера.
+Distance falloff		Затухание с расстоянием
+How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster.		Как быстро звуки затухают с расстоянием. 1 — нормально, 0 — без затухания, чем больше, тем быстрее.
+Underwater falloff		Затухание под водой
+Distance falloff while the camera is underwater. 5 is normal.		Затухание с расстоянием, когда камера под водой. 5 — нормально.
+Equalizer		Эквалайзер
+Enable voice chat		Включить голосовой чат
+Microphone noise suppression		Шумоподавление микрофона
+Hear voice from		Чей голос слышать
+Move avatar lips when speaking		Движение губ аватара при разговоре
+Toggle speak with the toolbar button		Кнопка голоса работает как переключатель
+When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down.		В режиме переключателя нажмите и отпустите клавишу ОДИН раз, чтобы включить или выключить микрофон. Без этого режима микрофон передает голос, только пока клавиша удерживается.
+Play sounds from gestures		Звуки жестов
+Check this to hear sounds from gestures		Установите флажок, чтобы слышать звуки жестов
+Echo cancellation		Эхоподавление
+Check to enable voice echo cancellation		Установите флажок, чтобы включить эхоподавление голоса
+Automatic gain control		Автоматическая регулировка усиления
+Check to enable automatic gain control		Установите флажок, чтобы включить автоматическую регулировку усиления
+Show voice dot above avatars		Точка голоса над аватарами
+Check to show voice dot indicator above avatars		Установите флажок, чтобы показывать индикатор голоса над аватарами
+Stop capture while muted		Не захватывать звук при отключении
+Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode.		Останавливает захват микрофона, пока он отключен. При включении возможно шипение, но Bluetooth-устройства не остаются постоянно в голосовом режиме.
+Microphone		Микрофон
+Speakers or headset		Динамики или гарнитура
+Microphone level		Уровень микрофона
+New conversations window (restart)		Новое окно разговоров (перезапуск)
+Off brings back the classic conversations window. Takes effect after a restart.		Если выключено, вернется классическое окно разговоров. Вступает в силу после перезапуска.
+Font size		Размер шрифта
+Bubble chat		Чат в облачках
+Auto-complete gestures in nearby chat		Автодополнение жестов в локальном чате
+Typing animation when chatting		Анимация набора текста в чате
+FriendIM		IM от друзей
+NonFriendIM		IM от не друзей
+ConferenceIM		IM конференций
+GroupChat		Чат группы
+NearbyChat		Локальный чат
+ObjectIM		IM от объектов
+GroupChatIM		IM группового чата
+NearbyChatIM		IM локального чата
+New conversation		Новый разговор
+Incoming voice call		Входящий голосовой вызов
+Teleport offer		Предложение телепорта
+Inventory offer		Предложение инвентаря
+Chat mention		Упоминание в чате
+When I spend L$		Когда я трачу L$
+When I get L$		Когда я получаю L$
+When friends log in or out		Друзья входят и выходят
+Pop-up messages		Всплывающие сообщения
+Only friends and groups can call or IM me		Звонить и писать IM мне могут только друзья и группы
+Reject unsolicited group conversations		Отклонять непрошеные групповые разговоры
+Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected.		Отклоняет приглашения в спонтанные и конференц-чаты и звонки от не друзей, если это не настоящая сессия вашей группы. Это закрывает лазейку для гриферов, когда бот добавляет вас в непрошеный групповой разговор. Настоящий чат ваших групп, а также личные IM и звонки от отдельных людей не затрагиваются.
+Save		Сохранить
+Location		Место
+Choose folder...		Выбрать папку...
+Clear log...		Очистить журнал...
+Delete transcripts...		Удалить историю чатов...
+Translation		Перевод
+Auto-replace		Автозамена
+Spell checking		Проверка орфографии
+View angle		Угол обзора
+Camera lag		Запаздывание камеры
+Distance		Расстояние
+Smoothing		Сглаживание
+Zoom time		Время приближения
+Disable camera constraints		Снять ограничения камеры
+Move the camera when building		Двигать камеру при строительстве
+Use automatic camera positioning when entering and exiting edit mode		Автоматически выбирать положение камеры при входе в режим редактирования и выходе из него
+Move the camera in Appearance		Двигать камеру при смене внешности
+Use automatic camera positioning while in edit mode		Автоматически выбирать положение камеры в режиме редактирования
+Advanced camera offsets		Доп. смещения камеры
+Sensitivity		Чувствительность
+Invert		Инверсия
+Mouse warp		Перенос курсора мыши
+Controls warping of the mouse to the center of the screen during alt-zoom and mouse look.		Управляет переносом курсора в центр экрана при Alt-приближении и обзоре мышью.
+Show me in mouselook		Видеть себя при обзоре мышью
+Show crosshairs		Показывать прицел
+Vertical		По вертикали
+Horizontal		По горизонтали
+Arrow keys always move me in chat		Стрелки всегда двигают меня при чате
+Tap, tap, hold to run		Дважды нажать и держать — бег
+Hold jump or crouch to start or stop flying		Удержание прыжка/приседа — полет вкл./выкл.
+Play sound on collisions		Звук при столкновениях
+Keyboard bindings		Назначение клавиш
+Game controller		Игровой контроллер
+Other devices		Другие устройства
+S24 skin (restart)		Скин S24 (перезапуск)
+Interface size		Размер интерфейса
+HUD scale		Масштаб HUD
+Borderless window		Окно без рамки
+Enable borderless window (no titlebar/frame). Requires restart to take effect.		Включает окно без рамки и заголовка. Требуется перезапуск.
+Active window opacity		Непрозрачность активных окон
+Inactive window opacity		Непрозрачность неактивных окон
+Name tag background opacity		Непрозрачность фона тегов имен
+Choose name tag opacity		Выберите непрозрачность тегов имен
+My selection beam		Мой луч выделения
+My chat		Мой чат
+Other avatars		Другие аватары
+System		Система
+Script errors		Ошибки скриптов
+Direct chat		Прямой чат
+Owner say		Слова владельцу
+Links		Ссылки
+Mentions		Упоминания
+Mentions of me		Упоминания меня
+Mentions of others		Упоминания других
+Friend name highlight		Выделение имен друзей
+Name tag background		Фон тега имени
+Switch off microphone when ending calls		Выключать микрофон по окончании звонка
+Enable LookAt		Включить LookAt
+Enable tracking cursor position with avatar head's rotation		Поворачивать голову аватара вслед за курсором
+Limit LookAt distance		Ограничить дальность LookAt
+Limit the look at target's distance by restricting it around the avatar's head		Ограничивает дальность цели взгляда областью вокруг головы аватара
+Show selection info pop-ups		Подсказки при выделении
+Display information popups when selecting objects		Показывать информационные подсказки при выделении объектов
+Show selection beam		Показывать луч выделения
+Display visual beam effect when grabbing or editing objects		Показывать луч при захвате и редактировании объектов
+Enable Discord integration		Включить интеграцию с Discord
+Show avatar name		Показывать имя аватара
+Show location		Показывать местоположение
+Block list		Черный список
+Clear web history		Очистить веб-историю
+Field of view (deg)		Поле зрения (град.)
+Vertical camera field of view for DoF effect (in degrees)		Вертикальное поле зрения камеры для эффекта глубины резкости (в градусах)
+f-number		Диафрагма (f)
+Camera f-number value for DoF effect		Диафрагменное число камеры для эффекта глубины резкости
+Focal length (mm)		Фокусное расст. (мм)
+Camera focal length for DoF effect (in millimeters)		Фокусное расстояние камеры для эффекта глубины резкости (в миллиметрах)
+Aspect ratio		Соотношение сторон
+Camera aspect ratio for DoF effect		Соотношение сторон камеры для эффекта глубины резкости
+Focus transition (s)		Перевод фокуса (с)
+Time taken to alter focus from one place to the next		Время перевода фокуса с одного места на другое
+Anaglyph 3D		Анаглиф 3D
+Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)		Включить анаглифный стереоскопический 3D-рендеринг (красный/голубой), по желанию
+Auto-adjust (recommended)		Автоподстройка (реком.)
+Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!		Автоматически подстраивает фокусное расстояние под точку вашего интереса при движении камеры - без ручной настройки!
+Eye separation		Расстояние между глаз
+Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)		Межзрачковое расстояние в метрах (0.065m = 65mm у среднего взрослого, диапазон 50-80mm)
+Strength		Сила
+3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)		Множитель силы 3D-эффекта (1.0 = нормально, 0.5 = половина для больших мониторов, 1.5 = усиленно)
+Manual focal distance		Фокусное расст. вручную
+Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, >6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!		Расстояние конвергенции: ОТРИЦАТЕЛЬНОЕ = эффектный выход из экрана (нарушение окна - все объекты перед экраном), 0m = на экране, 1-6m = оптимум с выраженной глубиной, >6m = глубина убывает. Отрицательные значения могут утомлять - используйте умеренно, ради эффекта!
+Minimum focal distance		Мин. фокусное расст.
+Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users.		Минимальное расстояние автофокуса: отрицательное = экспериментальное нарушение окна (конвергенция позади камеры), 0-4m = комфортный диапазон, 4m+ = консервативно. Чем меньше значение, тем сильнее выход из экрана. Значение по умолчанию 4m безопасно для большинства.
+Focal smoothing		Сглаживание фокуса
+Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)		Плавность перехода автофокуса (0.01=мгновенно/дергано, 0.15=сбалансированно, 0.95=очень плавно/с задержкой)
+Near clip offset		Смещение ближней плоскости
+Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)		Смещение ближней плоскости отсечения в метрах (для опытных, по умолчанию 0.01, обычно около 0)
+FOV multiplier		Множитель FOV
+Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)		Коэффициент масштабирования поля зрения для ширины стереоусеченной пирамиды (не влияет на конвергенцию - ее задают расстояние между глаз и фокусное расстояние)
+Black and white		Черно-белый
+Apply BW Render Effect.		Применить черно-белый эффект рендеринга.
+Apply Inversion Of Render.		Применить инверсию изображения.
+Cel shade		Сел-шейдинг
+Apply cel shading to the view.		Применить к изображению сел-шейдинг.
+Pixel interval		Интервал пикселей
+Number of colours divided into cels.		Количество цветов, разделенных на ступени.
+Divisor		Делитель
+Vignette		Виньетка
+Darken the edges of the view.		Затемнить края изображения.
+Intensity		Интенсивность
+Strength of Vignette Effect.		Сила эффекта виньетки.
+Night vision		Ночное видение
+Green night-vision effect.		Зеленый эффект ночного видения.
+Green Multiplier		Множитель зеленого
+Boost		Усиление
+0-100 Boost To Brightness.		Усиление яркости от 0 до 100.
+Noise scale		Масштаб шума
+How Much Noise Effect.		Сила эффекта шума.
+Edge glow		Свечение краев
+Apply Sobel Glow Effect.		Применить свечение по Собелю.
+Edge Detection.		Выделение краев.
+Glow Intensity.		Интенсивность свечения.
+Edge blur		Размытие краев
+Edge Smoothing.		Сглаживание краев.
+Motion blur		Размытие в движении
+Apply Motion Blur Effect with Frame Accumulation.		Применить размытие в движении с накоплением кадров.
+Blur amount		Степень размытия
+0.0 = Maximum trail, 1.0 = No blur		0.0 = макс. шлейф, 1.0 = без размытия
+RGB twister		RGB-твистер
+Red		Красный
+Adjust intensity of the red channel.		Регулировка интенсивности красного канала.
+Green		Зеленый
+Adjust intensity of the green channel.		Регулировка интенсивности зеленого канала.
+Blue		Синий
+Adjust intensity of the blue channel.		Регулировка интенсивности синего канала.
+Global multiplier for RGB adjustments.		Общий множитель настроек RGB.
+Hue rotation		Поворот оттенка
+Rotate the hue of the image (0-360 degrees).		Поворот оттенка изображения (0-360 градусов).
+Saturation		Насыщенность
+Adjust the saturation of the image.		Регулировка насыщенности изображения.
+Contrast		Контраст
+Adjust the contrast of the image.		Регулировка контраста изображения.
+Gamma		Гамма
+Apply gamma correction to the image.		Применить к изображению гамма-коррекцию.
+Open S24 Engine		Открыть S24 Engine
+Performance		Быстродействие
+Language and region		Язык и регион
+Typing, away and busy		Набор, «Отошел», «Занят»
+Bandwidth		Ширина канала
+Web		Веб
+Proxy		Прокси
+Texture cache		Кэш текстур
+Upload folders		Папки загрузки
+Startup and menus		Запуск и меню
+Quality and presets		Качество и наборы
+View and avatars		Обзор и аватары
+Brightness		Яркость
+Level of detail		Уровень детализации
+Textures and screen		Текстуры и экран
+Lighting and shadows		Освещение и тени
+Tone mapping		Тонмаппинг
+Deeper in S24 Engine		Подробнее в S24 Engine
+Level of detail, shadows, reflections, water and sky have many more controls in the Engine window.		Для уровня детализации, теней, отражений, воды и неба в окне S24 Engine есть гораздо больше настроек.
+Volume		Громкость
+Distance and motion		Расстояние и движение
+Equalizer and engine		Эквалайзер и движок
+The streaming audio engine and its equalizers are in the Engine window.		Движок потокового аудио и его эквалайзеры находятся в окне S24 Engine.
+Input and output devices		Устройства ввода и вывода
+Display		Отображение
+Chat notifications		Уведомления чата
+Alert sounds		Звуки оповещений
+Alerts		Оповещения
+Who can reach me		Кто может связаться
+Conversation logs		Журналы разговоров
+Tools		Инструменты
+View		Вид
+Behaviour		Поведение
+Mouselook		Обзор мышью
+Head tracking		Слежение головой
+Walking and flying		Ходьба и полет
+Clicking in the world		Щелчки в мире
+Keyboard and mouse buttons		Клавиши и кнопки мыши
+Game controllers		Игровые контроллеры
+Skin and size		Скин и размер
+Windows		Окна
+Chat and effects		Чат и эффекты
+Calls and microphone		Звонки и микрофон
+Online status and search		Статус в сети и поиск
+Looking and selecting		Взгляд и выделение
+Discord		Discord
+Lists and history		Списки и история
+The engine room		Машинное отделение
+The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting.		S24 Engine — это глубокие настройки: CPU и память, кэш в RAM, шейдеры, тени, отражения, вода, небо, эквалайзеры и движение, с пояснениями к каждой настройке.
+You		Вы
+Network and connection		Сеть и подключение
+Cache and folders		Кэш и папки
+Quality		Качество
+Detail		Детализация
+Mixer		Микшер
+Media and 3D sound		Медиа и 3D-звук
+Chat window		Окно чата
+Notifications		Уведомления
+Logs and tools		Журналы и инструменты
+Camera		Камера
+Mouse and mouselook		Мышь и обзор мышью
+Movement		Движение
+Keys and controllers		Клавиши и контроллеры
+Interface		Интерфейс
+Colours		Цвета
+Who sees what		Кто что видит
+Camera effects		Эффекты камеры
+Visual effects		Визуальные эффекты
+S24 Engine		S24 Engine
+Graphics		Графика
+Sound and Voice		Звук и голос
+Chat		Чат
+Camera and Controls		Камера и управление
+Appearance		Внешний вид
+Privacy		Приватность
+S24 Effects		Эффекты S24
+Third person		От 3-го лица
+Editing avatar		Правка аватара
+Sitting		Сидя
+Flycam		Своб. камера
+[OLD] gave up that key. It now does [NEW].		[OLD] больше не на этой клавише. Теперь она: [NEW].
+No action or key matches the search.		Нет действий и клавиш по этому запросу.
+Press a key		Нажмите клавишу
+Restore defaults...		Вернуть стандартные...
+Restore defaults		Вернуть стандартные
+Show keys with		Клавиши с
+Undo		Отменить
+Keyboard map		Карта клавиатуры
+Keys as controller buttons		Клавиши как кнопки контроллера
+Button [NUMBER]		Кнопка [NUMBER]
+A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page.		В каждом режиме клавиша делает что-то одно. Назначение уже занятой клавиши переносит ее, и это можно отменить. Входы контроллера для действия задаются на странице «Игровой контроллер».
+Walking and turning		Ходьба и повороты
+Up and down		Вверх и вниз
+Running		Бег
+Fly, sit and stop		Полет, сидение и стоп
+Look and zoom		Обзор и приближение
+Spin and pan		Вращение и сдвиг
+Chat and voice		Чат и голос
+Media and interaction		Медиа и взаимодействие
+Editing the avatar		Правка аватара
+Other		Другое
+Walk to		Идти к точке
+Walk to location mouse cursor points to		Идти к месту, на которое указывает курсор мыши
+Teleport to		Телепорт сюда
+Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead		Телепорт в место под курсором мыши. Не везде разрешен прямой телепорт, поэтому вас может перенести лишь ближе к цели
+Move Forward		Вперед
+Move Backward		Назад
+Left		Влево
+Right		Вправо
+Strafe Left		Шаг влево
+Strafe Right		Шаг вправо
+Jump/Up		Прыжок/вверх
+Down		Вниз
+Toggle Down		Вниз вкл./выкл.
+Run Forward		Бежать вперед
+Run Backward		Бежать назад
+Run Left		Бежать влево
+Run Right		Бежать вправо
+Toggle Run		Бег вкл./выкл.
+Fly/Stop flying		Лететь/приземлиться
+Toggle flycam		Своб. камера вкл./выкл.
+Turn flycam on or off		Включить или выключить свободную камеру
+Sit/Stand		Сесть/встать
+Stop Moving		Остановиться
+Freeze Position		Заморозить позицию
+Lock avatar position (server-side, prevents movement)		Зафиксировать положение аватара (на стороне сервера, не дает двигаться)
+Freeze Animation		Заморозить анимацию
+Freeze all animations (client-side visual only, for screenshots/machinima)		Заморозить все анимации (только визуально у вас, для снимков и машинимы)
+Look Up		Взгляд вверх
+Look Down		Взгляд вниз
+Camera Forward		Камера вперед
+Camera Backward		Камера назад
+Camera Forward Fast		Камера быстро вперед
+Camera Backward Fast		Камера быстро назад
+Camera Spin Over		Камера: орбита вверх
+Camera Spin Under		Камера: орбита вниз
+Camera Pan Up		Камера: сдвиг вверх
+Camera Pan Down		Камера: сдвиг вниз
+Camera Pan Left		Камера: сдвиг влево
+Camera Pan Right		Камера: сдвиг вправо
+Camera Pan In		Камера: сдвиг внутрь
+Camera Pan Out		Камера: сдвиг наружу
+Counterclockwise		Против часовой
+Camera spin around counterclockwise		Вращение камеры против часовой стрелки
+Clockwise		По часовой
+Camera spin around clockwise		Вращение камеры по часовой стрелке
+Camera Forward Sitting		Камера вперед (сидя)
+Camera Backward Sitting		Камера назад (сидя)
+Camera Spin Over Sitting		Камера: орбита вверх (сидя)
+Camera Spin Under Sitting		Камера: орбита вниз (сидя)
+Counterclockwise Sitting		Против часовой (сидя)
+Camera spin around counterclockwise sitting		Вращение камеры против часовой стрелки сидя
+Clockwise Sitting		По часовой (сидя)
+Camera spin around clockwise sitting		Вращение камеры по часовой стрелке сидя
+Camera spin around avatar counterclockwise		Вращение камеры вокруг аватара против часовой стрелки
+Camera spin around avatar clockwise		Вращение камеры вокруг аватара по часовой стрелке
+Camera spin over avatar		Вращение камеры над аватаром
+Camera spin under avatar		Вращение камеры под аватаром
+Play/Pause Media		Медиа: пуск/пауза
+Play/Stop All Media		Все медиа: пуск/стоп
+Toggle Voice		Голос вкл./выкл.
+Start Chat		Начать чат
+Start Gesture		Начать жест
+Interact (Script LMB)		Действие (ЛКМ скрипта)
+Flycam Forward		Своб. камера: вперед
+Flycam Backward		Своб. камера: назад
+Flycam Truck Left		Своб. камера: влево
+Flycam Truck Right		Своб. камера: вправо
+Flycam Up		Своб. камера: вверх
+Flycam Down		Своб. камера: вниз
+Flycam Yaw Left		Своб. камера: поворот влево
+Flycam Yaw Right		Своб. камера: поворот вправо
+Flycam Pitch Up		Своб. камера: наклон вверх
+Flycam Pitch Down		Своб. камера: наклон вниз
+Flycam Unroll		Своб. камера: убрать крен
+Reset flycam roll to level		Выровнять крен свободной камеры
+Avatar		Аватар
+Mouse cursor		Курсор мыши
+Strafe left/right		Шаг влево/вправо
+Advance forward/back		Вперед/назад
+Turn left/right		Поворот влево/вправо
+Look up/down		Взгляд вверх/вниз
+Fly up/down		Лететь вверх/вниз
+Zoom +/-		Зум +/-
+Scroll +/-		Прокрутка +/-
+Truck left/right		Сдвиг влево/вправо
+Dolly forward/back		Наезд вперед/назад
+Pan left/right		Панорама влево/вправо
+Tilt up/down		Наклон вверх/вниз
+Boom up/down		Кран вверх/вниз
+Roll CCW/CW		Крен против/по час.
+Zoom in/out		Ближе/дальше
+Mouse left/right		Мышь влево/вправо
+Mouse up/down		Мышь вверх/вниз
+Jump		Прыжок
+Crouch		Присесть
+Toggle sit		Сесть/встать
+Toggle speak		Микрофон вкл./выкл.
+Toggle mouselook		Обзор мышью вкл./выкл.
+Toggle mouse cursor		Курсор мыши вкл./выкл.
+Advance forward		Вперед
+Advance back		Назад
+Strafe left		Шаг влево
+Strafe right		Шаг вправо
+Fly up		Лететь вверх
+Fly down		Лететь вниз
+Turn left		Поворот влево
+Turn right		Поворот вправо
+Zoom +		Зум +
+Zoom -		Зум -
+Scroll +		Прокрутка +
+Scroll -		Прокрутка -
+Mouse click left		Щелчок левой
+Mouse click right		Щелчок правой
+ESC		ESC
+Zoom out		Отдалить
+Pan right		Панорама вправо
+Pan left		Панорама влево
+Zoom in		Приблизить
+Unroll		Убрать крен
+Roll CCW		Крен против час.
+Roll CW		Крен по час.
+Orbit		Орбита
+Dolly forward		Наезд вперед
+Dolly back		Наезд назад
+Truck left		Сдвиг влево
+Truck right		Сдвиг вправо
+Boom up		Кран вверх
+Boom down		Кран вниз
+Cursor up		Курсор вверх
+Cursor down		Курсор вниз
+Cursor left		Курсор влево
+Cursor right		Курсор вправо
+Left stick		Левый стик
+Right stick		Правый стик
+Triggers		Триггеры
+Left bumper		Левый бампер
+Right bumper		Правый бампер
+Menu		Меню
+Guide		Гид
+D-pad		Крестовина
+Other buttons		Прочие кнопки
+Sideways		Вбок
+Press		Нажатие
+Both triggers: the left pulls one way, the right the other		Оба триггера: левый тянет в одну сторону, правый в другую
+Up		Вверх
+Paddle 1		Лепесток 1
+Paddle 2		Лепесток 2
+Paddle 3		Лепесток 3
+Paddle 4		Лепесток 4
+Touchpad		Тачпад
+Extra button 1		Доп. кнопка 1
+Button 21		Кнопка 21
+Button 22		Кнопка 22
+Button 23		Кнопка 23
+Button 24		Кнопка 24
+Button 25		Кнопка 25
+Button 26		Кнопка 26
+Button 27		Кнопка 27
+Button 28		Кнопка 28
+Button 29		Кнопка 29
+Button 30		Кнопка 30
+Button 31		Кнопка 31
+Nothing		Ничего
+No controller connected		Контроллер не подключен
+[NAME] mode		Режим «[NAME]»
+No sticks are used while sitting.		Сидя стики не используются.
+Does		Делает
+Click a part of the controller to choose it.		Щелкните часть контроллера, чтобы выбрать ее.
+[NAME] options		Параметры: [NAME]
+This mode is on		Этот режим включен
+Speed		Скорость
+Slow		Медленно
+Fast		Быстро
+Allow roll		Разрешить крен
+Show a crosshair		Показывать прицел
+Hide the mouse cursor		Скрывать курсор мыши
+At a glance		Обзор
+Left stick press		Нажатие левого стика
+Right stick press		Нажатие правого стика
+D-pad up		Крестовина вверх
+D-pad down		Крестовина вниз
+D-pad left		Крестовина влево
+D-pad right		Крестовина вправо
+Left stick sideways		Левый стик вбок
+Left stick up and down		Левый стик вверх и вниз
+Right stick sideways		Правый стик вбок
+Right stick up and down		Правый стик вверх и вниз
+Left trigger		Левый триггер
+Right trigger		Правый триггер
+Both triggers		Оба триггера
+Device tuning: dead zone, offset and invert for each axis		Настройка устройства: мертвая зона, смещение и инверсия для каждой оси
+Device mapping: for controllers the viewer does not know		Сопоставление: для контроллеров, неизвестных клиенту
+Data for scripts		Данные для скриптов
+Send the controller state to the region so scripts can read it		Отправлять состояние контроллера в регион для чтения скриптами
+Scripts see the controller as set above, not the raw device.		Скрипты видят контроллер так, как настроено выше, а не само устройство.
+No controller connected.		Контроллер не подключен.
+Axis [NUMBER]		Ось [NUMBER]
+Dead zone		Мертвая зона
+Offset		Смещение
+Controller calibrated		Контроллер откалиброван
+Calibrating...		Калибровка...
+Auto calibrate		Автокалибровка
+Controller		Контроллер
+Click a part to see or change what it does		Щелкните часть, чтобы узнать или изменить ее действие
+This mode is switched off, so the controller does nothing in it.		Этот режим выключен, и контроллер в нем ничего не делает.
+Controller back at its defaults		Настройки контроллера по умолчанию
+No pop-up messages can be switched off.		Отключаемых всплывающих сообщений нет.
+Nothing matches.		Ничего не найдено.
+All		Все
+Shown		Видимые
+Hidden		Скрытые
+Hide all		Скрыть все
+Show all		Показать все
+Adaptive (inflow-driven)		Адаптивный (по притоку)
+Original (count-based)		Исходный (по числу)
+Auto (detected)		Авто (определено)
+0 - Lowest		0 - Самый низкий
+1 - Low		1 - Низкий
+2 - Medium		2 - Средний
+3 - High		3 - Высокий
+4 - Very High		4 - Очень высокий
+5 - Ultra		5 - Ультра
+64 px		64 px
+128 px		128 px
+256 px		256 px
+512 px		512 px
+Default		По умолчанию
+Real Constellations		Настоящие созвездия
+Starry Night (Van Gogh)		Звездная ночь (Ван Гог)
+Flat (Manual)		Плоская (вручную)
+Rock		Рок
+Pop		Поп
+Jazz		Джаз
+Classical		Классика
+Dance		Танцевальная
+Bass Boost		Усиление баса
+Vocal Boost		Усиление вокала
+Treble Boost		Усиление верхов
+Full Bass & Treble		Макс. бас и верхи
+Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata		Медиаплагины (libVLC) - лучше кодеки, 10-полосный EQ, метаданные
+FMOD - 3-band EQ, Metadata support		FMOD - 3-полосный EQ, поддержка метаданных
+Particles Only (Classic)		Только частицы (классика)
+Solid Line Only (Clean)		Только сплошная линия (чисто)
+Hybrid Line + Glow (Lightsaber!)		Линия + свечение (световой меч!)
+Solid Line		Сплошная линия
+Dotted Line		Пунктир из точек
+Dashed Line		Штриховая линия
+Dash-Dot Line		Штрихпунктирная
+Override CPU Core Count (0=Auto)		Число ядер CPU вручную (0=авто)
+Default Cores for Texture Decode		Ядра для декодирования текстур по умолч.
+Min Cores for Decode		Мин. ядер для декодирования
+Max Cores for Decode		Макс. ядер для декодирования
+CPU Process QoS		QoS процесса CPU
+Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing).		Реальный уровень планирования процесса и потоков Windows, применяется при запуске. 0 = эко (включено энергосбережение EcoQoS - не мешает фоновой работе, ниже приоритет). 1 = обычный (стандартное планирование ОС). 2 = высокий (ограничение отключено, приоритет главного потока и процесса повышен для лучшего времени кадра).
+Keep Background Threads Active		Не отключать фоновые потоки
+If TRUE, keep background threads active during render		Если TRUE, фоновые потоки остаются активными во время рендеринга
+Main Loop Time Budget (ms)		Бюджет главного цикла (ms)
+Boost Main Thread (MMCSS High)		Ускорить главный поток (MMCSS High)
+Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off.		Повышает приоритет главного потока в мультимедийном планировщике (задача MMCSS Games) с обычного до высокого, чтобы его реже вытесняли, когда CPU заняты другие программы. Действует сразу. Включено по умолчанию: сравните минимумы времени кадра с этим и без.
+Low Latency Present (queue of 1)		Низкая задержка вывода (очередь 1)
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off.		Держит в очереди вывода один кадр вместо двух: ввод доходит до экрана на кадр раньше, но меньше запас на медленный кадр. Влияет только на цепочку обмена flip-модели. Действует сразу. Выключено по умолчанию: сравните минимумы времени кадра с этим и без.
+Max Heap Size (GB)		Макс. размер кучи (GB)
+Max VRAM Budget MB (0=Auto)		Макс. бюджет VRAM, MB (0=авто)
+VRAM Soft Pressure Fraction		Доля мягкого давления на VRAM
+Min Free RAM Threshold (MB)		Мин. порог свободной RAM (MB)
+Frames Non-Visible Objects Cached		Кадров в кэше для невидимых объектов
+Threaded Avatar Motion		Многопоточное движение аватаров
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Распределяет расчет анимации и смешивания движений обычных аватаров (не вашего и не animesh) по рабочим потокам вместо главного. Выключено по умолчанию. Перезапуск не нужен.
+Enable KVRAM Cache		Включить кэш KVRAM
+Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		Включить буфер в RAM для данных текстур, полученных от GPU (меньше обращений к диску при повторных запросах)
+RAM Budget (User Control)		Объем RAM (задает пользователь)
+RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)		RAM, выделенная под буфер текстур: хранит текстуры, пассивно полученные от GPU (256 MB - 4 GB с шагом 256 MB)
+Soft Threshold (Begin)		Мягкий порог (начало)
+Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)		Начинать плавное вытеснение из RAM на диск при таком заполнении буфера (50%-85%, всегда минимум на 5% ниже жесткого порога)
+Hard Threshold (Force Eviction)		Жесткий порог (принуд. вытеснение)
+Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds.		Принудительное интенсивное вытеснение из RAM на диск при таком заполнении буфера (70%-90%). Начиная с этого уровня новые текстуры не принимаются, и адаптивный режим освобождает буфер до мягкого порога примерно за 10 секунд.
+Retention Time (Min. Hold Time)		Время удержания (мин.)
+Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)		Минимальное время удержания: текстура должна пробыть в кэше столько, прежде чем ее можно вытеснить (0.1-30 секунд с шагом 0.1 секунды)
+Save / Pre-Load Count (0 = off)		Сохранять / предзагружать (0 = выкл.)
+How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal.		Сколько текстур сохраняется при выходе и, значит, максимум предзагружается в RAM в следующий раз (0-15000 с шагом 100). Сначала сохраняются лучшие: с высшим приоритетом, затем недавно использованные. 0 = выкл.: ничего не сохраняется и не предзагружается, клиент загружает текстуры из сети или дискового кэша как обычно.
+Pre-Load Timeout (Startup)		Тайм-аут предзагрузки (запуск)
+Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses.		Жесткий предел реального времени на прогрев кэша в RAM с диска до открытия главного окна (1.0-30.0 секунд). По его истечении запуск продолжается в любом случае.
+Shutdown Flush Timeout (Logoff)		Тайм-аут сброса при выходе
+Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds).		Жесткий предел реального времени на сброс текстур из RAM на диск при выходе, перед завершением процесса клиента (1.0-30.0 секунд).
+Eviction Mode		Режим вытеснения
+Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second.		Адаптивный: вытеснение следует за скоростью поступления текстур, шаг зависит от размера кэша, а при переполнении освобождение резко ускоряется. Исходный: фиксированное число текстур в секунду.
+Enable Debug Logging (Verbose)		Отладочный журнал (подробный)
+Enable detailed logging of evictions, queries, and pressure (performance impact)		Подробный журнал вытеснений, запросов и давления (влияет на быстродействие)
+Force Discard Level		Принудительный уровень сброса (discard)
+Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)		Принудительно понижать разрешение текстур. 0=полное качество, выше=ниже качество (экономит VRAM)
+Force Full Resolution Textures (Ignore Discard)		Всегда полное разрешение (без discard)
+Always load textures at highest resolution regardless of other settings		Всегда загружать текстуры в наивысшем разрешении независимо от других настроек
+Max Texture Resolution		Макс. разрешение текстур
+Maximum allowed texture resolution in pixels (per dimension)		Макс. допустимое разрешение текстур в пикселях (по каждой стороне)
+HTTP Fetch Concurrency (0=Auto)		Параллельные HTTP-загрузки (0=авто)
+Enable HTTP Byte-Range Texture Fetching		Загрузка текстур по HTTP частями
+Use HTTP range requests for progressive texture loading		Использовать HTTP-запросы диапазонов для постепенной загрузки текстур
+Reverse Byte-Range Size		Размер обратного диапазона
+Size of reverse byte-range requests for texture headers (0=disabled)		Размер обратных запросов диапазонов для заголовков текстур (0=отключено)
+Max HUD Textures		Макс. текстур на HUD
+Warn when HUD exceeds this many textures		Предупреждать, если на HUD больше стольких текстур
+Max HUD Oversized Textures		Макс. крупных текстур на HUD
+Warn when HUD exceeds this many oversized textures		Предупреждать, если на HUD больше стольких крупных текстур
+Max HUD Texture Memory (MB)		Макс. память текстур HUD (MB)
+Warn when HUD textures exceed this memory usage		Предупреждать, если текстуры HUD занимают больше этой памяти
+Max Bandwidth (kbps, 50 Mbps max)		Макс. канал (кбит/с, до 50 Mbps)
+ACK Collection Time (sec)		Время сбора ACK (с)
+Time to collect ACK messages before sending (affects network efficiency)		Время накопления ACK-сообщений перед отправкой (влияет на эффективность сети)
+Use Separate Thread for Plugin Reading		Отдельный поток чтения плагинов
+Offload plugin I/O to dedicated thread		Перенести ввод-вывод плагинов в отдельный поток
+Plugin CPU Usage Limit		Лимит CPU для плагинов
+Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)		Максимальная загрузка CPU плагинами в долях (0=отключено, 0.90=90%)
+Max UI Plugin Instances		Макс. экземпляров плагинов UI
+S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted.		S24: ограничивает число одновременных экземпляров CEF/Dullahan, используемых интерфейсом клиента (панели профиля, поиск, Marketplace, веб-браузер и справка, отделенные окна); раньше предела не было. При превышении первым выгружается дольше всех простаивающий скрытый; видимые и активные не выгружаются никогда.
+Disable GPU Process for Web Content		Без процесса GPU для веб-контента
+S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances.		S24: не запускает процесс GPU CEF ни для одного экземпляра CEF/Dullahan, убирая по одному подпроцессу на экземпляр. Веб-интерфейсу клиента не нужна аппаратная композиция. Действует на вновь созданные экземпляры медиа.
+WebView2 engine (off uses CEF)		Движок WebView2 (выкл. = CEF)
+Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart.		Использует среду выполнения Edge WebView2, которую обновляет Windows. Воспроизводит видео MP4/H.264 на медиаповерхностях. Вступает в силу после перезапуска.
+Object LOD Factor		Коэффициент LOD объектов
+Avatar LOD Factor		Коэффициент LOD аватаров
+Terrain LOD Factor		Коэффициент LOD ландшафта
+Tree LOD Factor		Коэффициент LOD деревьев
+Flexi Prim Time Factor		Коэфф. времени гибких примов
+Draw Distance (meters)		Дальность отрисовки (метры)
+Auto-Mute Surface Area Limit (m²)		Лимит площади для автоскрытия (m²)
+Automatically mute avatars exceeding this surface area		Автоматически заглушать аватары с площадью поверхности больше этой
+Avatar Extent Refresh Period (frames)		Период обновления габаритов аватара (кадры)
+Avatar Feathering		Растушевка аватаров
+Enable Texture Compression (BC7)		Включить сжатие текстур (BC7)
+Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental.		Сжатие текстур BC7 на GPU в реальном времени (OpenCL). Загрузка идет как обычно, а через несколько кадров текстура сжимается в фоне, экономя VRAM с минимальным влиянием на время кадра. Экспериментально.
+Flush orphaned textures on teleport		Сброс брошенных текстур при телепорте
+Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes.		Сразу вытесняет текстуры, оставшиеся после телепорта в другой регион, не дожидаясь медленной фоновой очистки. Выключено по умолчанию -- при тестах это связывали со сбоями отрисовки аватаров и падением частоты кадров в тяжелых сценах.
+Render Scale (% of native)		Масштаб рендеринга (% от исходного)
+Sharpening (FSR, below 100% scale)		Резкость (FSR, масштаб ниже 100%)
+Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead.		Резкость после масштабирования FSR. При масштабе рендеринга 100% недоступно: используйте «Резкость (CAS, масштаб 100%)» в окне «Настройки».
+Tier		Уровень
+SSAO Scale		Масштаб SSAO
+Base scale for screen-space ambient occlusion effect		Базовый масштаб эффекта экранного затенения (SSAO)
+SSAO Max Scale		Макс. масштаб SSAO
+Maximum scale limit for SSAO effect		Максимальный предел масштаба эффекта SSAO
+SSAO Factor		Коэффициент SSAO
+Intensity factor for ambient occlusion		Коэффициент интенсивности затенения
+SSAO Effect Strength		Сила эффекта SSAO
+Overall strength/visibility of SSAO effect		Общая сила и заметность эффекта SSAO
+Enable Bump Mapping & Shiny		Включить рельеф и блеск
+Enable Glow Effects		Включить эффекты свечения
+Glow Resolution (2^N)		Разрешение свечения (2^N)
+Enable D3D11 Debug Layer		Включить слой отладки D3D11
+Enable DX Shader Cache		Включить кэш шейдеров DX
+Base Transparency		Базовая прозрачность
+How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'.		Насколько непрозрачно тело призрака желейной куклы: 0 - полностью невидимо, 1 - полностью непрозрачно. ~0.2 - примерно «прозрачно на 80%».
+Rim Glow Intensity		Сила свечения контура
+Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only).		Сила свечения края вдоль силуэта призрака желейной куклы. 0 полностью отключает его (только плоский полупрозрачный силуэт).
+Rim Glow Width		Ширина свечения контура
+How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow.		Насколько далеко от границы силуэта распространяется свечение края призрака желейной куклы: чем больше, тем толще свечение.
+Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off.		Сила объемных лучей солнца - настоящий эффект с трассировкой лучей по объему, а не дешевая экранная полоса (давно перерос исходные «godrays»). 0=выкл.
+Shadow Resolution Scale		Масштаб разрешения теней
+Shadow Bias		Смещение теней
+Adjust shadow depth bias to reduce shadow acne or peter-panning		Регулирует смещение глубины теней, чтобы уменьшить «теневые угри» или отрыв теней (peter-panning)
+Shadow Offset		Сдвиг теней
+Offset shadow projection to fine-tune shadow positioning		Сдвигает проекцию теней для точной настройки их положения
+Shadow Noise Magnitude		Величина шума теней
+Shadow Blur Kernel Scale		Масштаб ядра размытия теней
+Shadow Blur Distance Factor		Коэфф. расстояния размытия теней
+Enable Dynamic Cascade Throttling		Динамическое прореживание каскадов
+When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates.		Если включено, дальние каскады теней обновляются реже, пока камера неподвижна. Повышает производительность без заметной потери качества. Отключите для обычного обновления с постоянной частотой.
+Throttle Settle Frames		Кадры ожидания перед прореживанием
+Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems.		Сколько кадров ждать после остановки камеры до включения прореживания. Чем больше, тем меньше мерцание на медленных системах.
+Shadow Bias Error (Altitude)		Ошибка смещения (высота)
+Altitude-based shadow bias adjustment		Поправка смещения глубины теней в зависимости от высоты
+Shadow Offset Error (Altitude)		Ошибка сдвига теней (высота)
+Altitude-based shadow offset adjustment		Поправка сдвига теней в зависимости от высоты
+Spot Shadow Bias		Смещение spot-теней
+Spot Shadow Offset		Сдвиг spot-теней
+Tree Shadow Bias		Смещение теней деревьев
+Tree Shadow Offset		Сдвиг теней деревьев
+Max Local Lights		Макс. локальных источников
+Maximum number of local lights to render (0=unlimited)		Максимальное число отрисовываемых локальных источников света (0=без ограничений)
+Enable Attached Lights		Свет от прикрепленных объектов
+Spotlights in Non-Deferred Mode		Прожекторы в режиме без Deferred
+⚡ HardLight Mode		⚡ Режим HardLight
+S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - исключает локальные источники света за кадром из борьбы за приоритет отрисовки, чтобы видимые (и ближайшие к вашему аватару, которые сохраняются всегда, независимо от кадра) имели приоритет над дальними за кадром. Резко повышает стабильность освещения в сложных сценах. ВЫКЛ = традиционное поведение LL (выбранные источники обходят расстояние, дальние могут перехватывать приоритет).
+Spotlight Shadow Bias		Смещение теней прожектора
+Depth bias for spotlight shadows (reduce acne/peter-panning)		Смещение глубины теней прожекторов (уменьшает «угри» и отрыв теней)
+Spotlight Shadow Offset		Сдвиг теней прожектора
+Projection offset for spotlight shadows		Сдвиг проекции для теней прожекторов
+Light Hold Time (s)		Время удержания света (с)
+Frustum Cull Margin (m)		Запас отсечения по пирамиде (м)
+Min Light Radius (m)		Мин. радиус света (м)
+Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach.		Увеличивает дальность свечения малого локального источника минимум до стольких метров, не меняя его настоящую яркость вблизи. Исправляет случай, когда мелкие декоративные огни (фонарики у дорожек и т. п.) дают свет, только если камера стоит почти внутри них. Дополнительная дальность - мягкое свечение, сила задается ниже в «Сила дальнего свечения». 0 = исходное поведение, без расширения.
+Reach Glow Strength		Сила дальнего свечения
+How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0.		Насколько сильно светит расширенная дальность источника (выше), в долях его яркости в центре. 0 делает ее невидимой - как при «Мин. радиус света (м)» = 0.
+Pointlight Shadows for Non-Projected Lights		Тени точечных источников без проекции
+S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default.		S24 - тени в реальном времени от обычных локальных точечных/всенаправленных источников (не прожекторов) через захват кубической карты из 6 граней. СУГУБО ЭКСПЕРИМЕНТАЛЬНО: значительная нагрузка на GPU при работе, а швы на границах граней при ручной кубической карте - известное, не до конца решенное ограничение. Выключено по умолчанию.
+Sort mode (0 or 1)		Режим сортировки (0 или 1)
+Per-face sort distance (m)		Расст. сортировки по граням (м)
+Depth extent factor		Коэфф. протяженности по глубине
+Depth-write alpha threshold (1.01 = off)		Порог альфы для глубины (1.01 = выкл.)
+Alpha projector lights (max)		Проекторы на альфе (макс.)
+Projected lights on transparent surfaces		Свет проекторов на прозрачном
+Enable Screen Space Reflections		Включить экранные отражения (SSR)
+SSR Ray March Iterations		Итерации трассировки SSR
+Number of ray marching steps. Higher = better quality but lower performance.		Число шагов трассировки луча. Больше = выше качество, но ниже производительность.
+SSR Ray Step Size		Размер шага луча SSR
+Step size for ray marching. Larger = longer distance, less accuracy.		Размер шага трассировки. Больше = дальше, но менее точно.
+SSR Distance Bias		Смещение расстояния SSR
+Bias to apply when rejecting samples based on distance.		Смещение при отбраковке выборок по расстоянию.
+SSR Glossy Samples		Выборки глянца SSR
+Samples for glossy reflections. Higher = smoother but slower.		Выборки для глянцевых отражений. Больше = глаже, но медленнее.
+SSR Adaptive Step Multiplier		Множитель адаптивного шага SSR
+Multiplier for adaptive ray step sizing. Higher = faster but less accurate.		Множитель адаптивного размера шага луча. Больше = быстрее, но менее точно.
+SSR Glossiness Threshold		Порог глянца SSR
+Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Минимальный глянец, при котором включается SSR. Меньше = больше поверхностей получают настоящие экранные отражения, но захватывается гораздо больше обычной (не зеркальной) геометрии и растет нагрузка на GPU. Не связано с порогом зондов отражений на вкладке «Материалы», который влияет на зонды, а не на SSR.
+SSR Depth Reject Bias		Отсев по глубине SSR
+Rejects screen-space reflection hits closer than this depth bias.		Отбрасывает попадания экранных отражений ближе этого смещения глубины.
+SSR Miss Fill		Заполнение промахов SSR
+Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it.		Сколько отражения зонда остается там, где SSR промахивается. 0 = нисколько, 1 = зонд полностью. Попадания всегда заменяют его.
+Water SSR Iterations		Итерации SSR на воде
+Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR.		Итерации трассировки для воды. Меньше, чем у общего SSR, ради производительности воды. 0 отключает SSR на воде.
+Water SSR Ray Step		Шаг луча SSR на воде
+Step size for water reflections. Adjust to balance distance vs accuracy.		Размер шага отражений на воде. Подберите баланс между дальностью и точностью.
+Content in each reflection: sky and clouds, plus terrain, plus water, or everything.		Что есть в каждом отражении: небо и облака, плюс ландшафт, плюс вода или всё.
+Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame.		«Однократно» снимает один раз. «Статичный» обновляет статичную сцену. «Статика и динамика» добавляет аватары и движущиеся объекты. «В реальном времени» переснимает каждый кадр.
+Cube slots (max 256)		Слоты кубов (макс. 256)
+Number of cubes held at once. The sky cube always takes one.		Число кубов, хранимых одновременно. Куб неба всегда занимает один.
+Cube face size		Размер грани куба
+Resolution of each probe cube face. Higher uses more video memory.		Разрешение каждой грани куба зонда. Чем выше, тем больше расход видеопамяти.
+Parallax correction (automatic)		Коррекция параллакса (авто)
+Off samples automatic probes by direction only, which reads as infinitely far away.		Если выключено, автоматические зонды читаются только по направлению, как бесконечно далекие.
+Off stops box-volume probe capture and rendering. Sphere probes are unaffected.		Если выключено, боксовые зонды не снимаются и не отрисовываются. Сферические не затрагиваются.
+Exclude avatar from Dynamic		Без аватара в «Динамике»
+A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic.		Выбор ради производительности: аватары и частицы не попадают в главный куб отражений в режиме «Статика и динамика».
+Exclude avatar from Realtime		Без аватара в реальном времени
+A performance choice: keeps avatars and particles out of the master reflection cube under Realtime.		Выбор ради производительности: аватары и частицы не попадают в главный куб отражений в режиме «В реальном времени».
+Calibration (debug): swap X/Y		Калибровка (отладка): обмен X/Y
+Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default.		Меняет местами оси X и Y генератора зондов. Вместе с отражениями позволяет проверить все 8 ориентаций. Выкл. = текущее по умолчанию.
+Calibration (debug): flip X		Калибровка (отладка): отразить X
+Mirrors the probe generator along X. Off = current default.		Зеркально отражает генератор зондов по X. Выкл. = текущее по умолчанию.
+Calibration (debug): flip Y		Калибровка (отладка): отразить Y
+Mirrors the probe generator along Y. Off = current default.		Зеркально отражает генератор зондов по Y. Выкл. = текущее по умолчанию.
+Reflection Intensity		Интенсивность отражений
+Brightness: 0=off, 1=normal, 10=extreme HDR		Яркость: 0=выкл., 1=норма, 10=экстремальный HDR
+Reflection Saturation		Насыщенность отражений
+Color: 0=gray, 1=normal, 5=vivid		Цвет: 0=серый, 1=норма, 5=сочный
+Reflection Contrast		Контраст отражений
+Contrast: low=soft, 1=normal, high=dramatic		Контраст: низкий=мягко, 1=норма, высокий=драматично
+Tonemap Everywhere!		Тонмаппинг везде!
+Reflection Blur		Размытие отражений
+Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)		Размазывание: 0=четко (по умолчанию, без затрат), больше=мягче отражения, но даже при малых значениях это реальные 16 выборок на пиксель (полезный диапазон мал: после ~0.06-0.08 размытие снова распадается на двойники)
+Ambient Contribution		Вклад в окружающий свет
+Ambient: 0=dark, 1=normal (default), 10=bright glow		Окружающий свет: 0=темно, 1=норма (по умолчанию), 10=яркое свечение
+Equalize Faces		Выровнять грани
+Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces		Смешивает с полностью усредненным отражением самого зонда: 0=все детали, 1=полное выравнивание по всем 6 граням
+Opacity		Непрозрачность
+Reflection probe visibility: 100%=fully visible, 0%=fully transparent		Видимость зонда отражений: 100%=полностью виден, 0%=полностью прозрачен
+Local Light Capture Cap		Предел локального света при захвате
+Caps local light level while probes are captured. Lower values reduce light bleed into reflections.		Ограничивает уровень локального света при захвате зондов. Меньшие значения уменьшают просачивание света в отражения.
+Capture far clip (m)		Дальняя граница захвата (м)
+How far each reflection capture reaches. Not the view draw distance.		Как далеко достает каждый захват отражения. Это не дальность отрисовки вида.
+Default Probe Update Period (s)		Период обновления зонда по умолч. (с)
+Seconds between refreshes of the sky/default probe, which also drives ambient light.		Секунды между обновлениями зонда неба (по умолчанию), который задает и окружающий свет.
+Probe Fade Weight		Вес перехода зонда
+How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change.		Какая часть каждого обновления зонда неба применяется сразу. 1.0=мгновенно (как раньше), меньше - сглаживает скачки при изменении неба и облаков.
+Mirror Probe Distance (m)		Дальность зеркального зонда (м)
+Distance at which the mirror probe is considered by the reflection scheduler.		Расстояние, на котором планировщик отражений учитывает зонд зеркала.
+SSAO Irradiance Scale		Масштаб SSAO для облученности
+Strength of ambient occlusion applied to probe irradiance.		Сила затенения, применяемого к облученности от зондов.
+SSAO Irradiance Max		Макс. SSAO для облученности
+Upper clamp on the ambient occlusion applied to probe irradiance.		Верхний предел затенения, применяемого к облученности от зондов.
+Shadows in Captures		Тени в захватах
+Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected.		Рассчитывает настоящие тени солнца в захватах зондов отражений и зеркал и в захватах 360. Выключите, чтобы не тратить эти ресурсы на каждую грань в моменты с множеством зондов (напр., сразу после входа): отражения и захваты 360 потеряют детали теней, тени в основном виде не изменятся.
+Reject below		Отклонять ниже
+Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Глянец, равный этому значению или меньше, не получает отражения. 0 отключает нижний порог. 0.65 по умолчанию близко к исходному жестко заданному поведению LL.
+Accept above		Принимать выше
+Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Глянец, равный этому значению или больше, получает полное отражение. По умолчанию 0.65, как «Отклонять ниже», - жесткое отсечение, близкое к исходному поведению LL; разведите значения для плавного перехода.
+Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Металличность, равная этому значению или меньше, не получает отражения (только PBR). 0 отключает нижний порог. 0.65 по умолчанию близко к исходному жестко заданному поведению LL.
+Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Металличность, равная этому значению или больше, получает полное отражение (только PBR). По умолчанию 0.65, как «Отклонять ниже», - жесткое отсечение, близкое к исходному поведению LL; разведите значения для плавного перехода.
+Normal Map Scale		Масштаб карт нормалей
+Height-map scale used when generating normal maps from bump textures.		Масштаб карты высот при создании карт нормалей из текстур рельефа.
+Legacy Specular Exponent		Степень блика (legacy)
+Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight.		Показатель степени для создания старой (не PBR) карты блеска. Больше = резче блик.
+Widen highlight, keep colour		Шире блик, сохранить цвет
+Projector lights only. Off = LL behaviour. Enables the two sliders below.		Только свет проекторов. Выкл. = поведение LL. Включает два ползунка ниже.
+Exponent cap		Предел степени
+Lower = wider highlight. Only used while the checkbox above is on.		Меньше = шире блик. Действует, только пока установлен флажок выше.
+Mip cap		Предел mip-уровня
+Lower = sharper colour at distance. Only used while the checkbox above is on.		Меньше = четче цвет на расстоянии. Действует, только пока установлен флажок выше.
+PBR: use legacy lobe, not GGX		PBR: старый лепесток вместо GGX
+PBR surfaces under projector lights only. Off = GGX.		Только PBR-поверхности под светом проекторов. Выкл. = GGX.
+Water Metallic Factor		Металличность воды
+Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!		Управляет металличностью воды. 1.0=полное отражение, как у металла, 0.35=минимум (меньшие значения дают засветку). В стандартном клиенте ЖЕСТКО задано 1.0!
+Water Roughness Override		Шероховатость воды вручную
+Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout).		Прямое управление шероховатостью. 0.0=размытие из окружения, 0.01-0.60=переопределение (большие значения дают засветку).
+Fresnel Power Curve		Кривая степени Френеля
+HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges		В стандартном клиенте ЖЕСТКО задано 2.0! 1.0=мягко и линейно, 2.0=норма, 4.0=резкие, драматичные края
+Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect.		Общий множитель отражений воды. 1.0=по умолчанию, 0.0=без отражений, 3.0=максимальный эффект зеркала.
+Specular Highlight Intensity		Интенсивность бликов
+Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles.		Множитель бликов солнца/луны на воде. Больше=ярче искры.
+Reflection Color Temperature		Цветовая темп. отражений
+<1.0=cool/cold moonlight, 1.0=neutral, >1.0=warm golden hour. Artistic color grading.		<1.0=холодный лунный свет, 1.0=нейтрально, >1.0=теплый золотой час. Художественная цветокоррекция.
+Gloss Gate Reject below (0=off)		Порог глянца: отклонять ниже (0=выкл.)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it.		СОБСТВЕННЫЙ порог глянца для отражений воды - не связан с общим на вкладке «Материалы». 0 (по умолчанию) отключает его, это исходное поведение LL - у воды в оригинале никогда не было такого порога. Глянец воды зависит от множителя размытия (Blur Multiplier) активного набора воды, а не от постоянного значения около 1.0, поэтому порог, настроенный для всего остального, вполне может его обрезать.
+Gloss Gate Accept above (0=off)		Порог глянца: принимать выше (0=выкл.)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff.		СОБСТВЕННЫЙ порог глянца для отражений воды - не связан с общим на вкладке «Материалы». 0 (по умолчанию) отключает его, это исходное поведение LL. Задается отдельно от «отклонять» для плавного перехода вместо жесткого отсечения.
+Red Channel		Красный канал
+Red tint (1.0=neutral, <1.0=less red, >1.0=more red)		Красный оттенок (1.0=нейтрально, <1.0=меньше красного, >1.0=больше красного)
+Green Channel		Зеленый канал
+Green tint (1.0=neutral, <1.0=less green, >1.0=more green). Try 1.2 for tropical turquoise!		Зеленый оттенок (1.0=нейтрально, <1.0=меньше зеленого, >1.0=больше зеленого). Попробуйте 1.2 для тропической бирюзы!
+Blue Channel		Синий канал
+Blue tint (1.0=neutral, <1.0=less blue, >1.0=more blue). Boost for deep ocean look!		Синий оттенок (1.0=нейтрально, <1.0=меньше синего, >1.0=больше синего). Добавьте для вида глубокого океана!
+Tint Strength (Alpha)		Сила оттенка (альфа)
+Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied		Сила/непрозрачность оттенка. 0.0=без оттенка, 1.0=оттенок полностью
+Wave Animation Speed		Скорость анимации волн
+0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation		0.5=медленная спокойная вода, 1.0=норма, 2.0=быстрая штормовая рябь. 0.0=остановить анимацию
+Live Wind Influence		Влияние живого ветра
+Blends live simulator wind (Develop>Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind.		Подмешивает текущий ветер симулятора (увидеть: Develop>Wind Vectors) в направление и скорость волн. 0.0=ветер не учитывается, только волны из набора EEP (по умолчанию). 1.0=полностью следовать ветру.
+Wind Strength Cap		Предел силы ветра
+Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence > 0. 0.0=always treat wind as calm.		Потолок того, насколько сильно живой ветер может менять скорость и направление волн, как бы ни разгулялся ветер симулятора. Важно только при «Влияние живого ветра» > 0. 0.0=всегда считать ветер штилем.
+Shore Transition Distance		Ширина перехода у берега
+HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast		В стандартном клиенте ЖЕСТКО задано 60! Меньше=мягче пляж, больше=резче скалистый берег
+Color Absorption Rate		Скорость поглощения цвета
+How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore		Как быстро с глубиной нарастает оттенок воды. Меньше=прозрачнее мелководье с долгим переходом, больше=оттенок виден почти сразу у берега
+Underwater Fog Multiplier		Множитель подводного тумана
+Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog.		Управляет видимостью под водой. 0.3=кристально чисто, 1.0=норма, 3.0=очень мутно. Не влияет на туман над водой.
+Horizon Fade Intensity		Затухание горизонта
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close.		Смягчает резкую линию горизонта между водой и небом атмосферной дымкой. 0=выкл. (стандартная четкая линия). Ниже ~3.0 выглядит темно, выше ~6.0 - пересвет, ~4.0 - оптимум. Зависит от угла обзора, поэтому затрагивает лишь дальний горизонт, а не воду вблизи.
+Theme		Тема
+Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style.		«Настоящие созвездия» размещает среди звезд стилизованные узнаваемые фигуры созвездий (не точные астрономические данные). «Звездная ночь» - сине-золотой вихревой стиль в духе Ван Гога.
+Draw constellation lines		Рисовать линии созвездий
+Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed.		Тонкие пунктирные линии соединяют звезды каждого созвездия в его настоящую фигуру - как на звездной карте. Переключается на ходу, без перезапуска.
+Star Glow		Свечение звезд
+0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white.		0-1 задает яркость звезд (норма при 1.0). Выше 1.0 появляется мягкий цветной ореол, который расширяется по мере увеличения, вместо ухода в белый.
+Star Density		Плотность звезд
+Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way.		Доля видимых звезд. 0.0=почти пустое небо, 1.0=все звезды. Только отсев видимости, на производительность не влияет.
+Galactic Dust Band		Галактическая полоса пыли
+Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced.		Сила полосы пыли в духе Млечного Пути через все небо. 0.0=выкл., 1.0=норма, 2.0=очень выраженно.
+Nebula Intensity		Интенсивность туманностей
+Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid.		Яркость и насыщенность мягких цветных пятен туманностей. 0.0=невидимы, 1.0=норма, 2.0=сочно.
+Show Nebula Patches		Показывать туманности
+Enable soft colored nebula patches in the night sky.		Включить мягкие цветные туманности на ночном небе.
+Show Shooting Stars		Показывать падающие звезды
+Enable occasional shooting stars/meteors streaking across the sky.		Включить изредка пролетающие по небу падающие звезды и метеоры.
+Shooting Star Frequency		Частота падающих звезд
+Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower.		Среднее число падающих звезд в минуту. 0=фактически выкл., 4=изредка, 20=метеорный дождь.
+Enable 2.5D Clouds		Включить 2.5D-облака
+Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth.		Добавляет быстрый тонкий слой высоких перистых и медленный слой крупных кучевых облаков поверх обычного слоя, создавая ощущение глубины.
+Cloud Layer Opacity		Непрозрачность слоев облаков
+Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced.		Множитель непрозрачности дополнительных слоев перистых и кучевых облаков. 0.0=невидимы, 1.0=норма, 2.0=очень выраженно.
+Cloud Base (Height Skew)		База облаков (перекос высоты)
+0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude.		0=перистые и кучевые видны на той же кажущейся высоте, что и базовый слой. 1=перистые заметно выше, кучевые заметно ниже. Это визуальный трюк, а не настоящая высота.
+Cirrus Cell Size		Размер ячеек перистых
+Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells.		Отношение размера ячеек слоя перистых к масштабу облаков активного набора. Меньше=мельче и тоньше.
+Cumulus Cell Size		Размер ячеек кучевых
+Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells.		Отношение размера ячеек слоя кучевых к масштабу облаков активного набора. Больше=крупнее и пышнее.
+Cirrus Scroll Speed		Скорость перистых
+Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Скорость сноса слоя перистых ветром относительно скорости базового слоя облаков.
+Cumulus Scroll Speed		Скорость кучевых
+Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Скорость сноса слоя кучевых ветром относительно скорости базового слоя облаков.
+Enable 10-band equalizer (VLC engine)		10-полосный эквалайзер (движок VLC)
+Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)		Включить расширенный 10-полосный параметрический эквалайзер с предусилением (только движок потоков MediaPlugins/VLC)
+Preset		Набор
+Preamp: -20 to +20 dB		Предусиление: от -20 до +20 dB
+60Hz		60Hz
+60 Hz: -20 to +20 dB		60 Hz: от -20 до +20 dB
+170Hz		170Hz
+170 Hz: -20 to +20 dB		170 Hz: от -20 до +20 dB
+310Hz		310Hz
+310 Hz: -20 to +20 dB		310 Hz: от -20 до +20 dB
+600Hz		600Hz
+600 Hz: -20 to +20 dB		600 Hz: от -20 до +20 dB
+1kHz		1kHz
+1 kHz: -20 to +20 dB		1 kHz: от -20 до +20 dB
+3kHz		3kHz
+3 kHz: -20 to +20 dB		3 kHz: от -20 до +20 dB
+6kHz		6kHz
+6 kHz: -20 to +20 dB		6 kHz: от -20 до +20 dB
+12kHz		12kHz
+12 kHz: -20 to +20 dB		12 kHz: от -20 до +20 dB
+14kHz		14kHz
+14 kHz: -20 to +20 dB		14 kHz: от -20 до +20 dB
+16kHz		16kHz
+16 kHz: -20 to +20 dB		16 kHz: от -20 до +20 dB
+Show streaming audio metadata		Сведения о потоковом аудио
+Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications		Показывать в уведомлениях название и исполнителя из потокового аудио (Shoutcast/Icecast)
+Streaming audio engine		Движок потокового аудио
+Enable 3-band equalizer (FMOD engine)		3-полосный эквалайзер (движок FMOD)
+Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)		Включить 3-полосный эквалайзер для настройки низких, средних и высоких частот (только движок потоков FMOD)
+Low (Bass)		Низкие (бас)
+Mid		Средние
+High (Treble)		Высокие (дискант)
+Grayscale		Оттенки серого
+Desaturates every UI element covered by this system, independent of the sliders below		Обесцвечивает все элементы интерфейса, охваченные этой системой, независимо от ползунков ниже
+1.0=neutral, <1.0=flatter/lower contrast, >1.0=punchier/higher contrast		1.0=нейтрально, <1.0=площе/меньше контраст, >1.0=сочнее/больше контраст
+Shine		Отлив
+Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest		Фиксированный диагональный блик в виде стеклянного отлива. 0=выкл., 1.0=самый сильный
+Floaters, Panels & Notifications		Окна, панели и уведомления
+Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles		Рамки окон, фон панелей (всплывающие уведомления, панели громкости и выпадающие), заголовки, ручки изменения размера
+Menu Bar & Pie Menu		Меню и круговое меню
+Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here.		Фон строки меню и кругового меню, мигание значков, системный колодец. Значки кнопок панели инструментов - в разделе «Кнопки, значки и элементы».
+Buttons, Icons & Controls		Кнопки, значки и элементы
+Buttons, toolbar & CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected.		Кнопки, значки панели инструментов и CHUI, ползунки, полосы прокрутки, индикаторы выполнения, образцы цвета. Фото профиля аватара и реальной жизни всегда защищены.
+Text, Chat & Tooltips		Текст, чат и подсказки
+Chat/IM text, nametags, tooltip & notification text colors (notification backgrounds are under Floaters)		Текст чата и IM, теги имен, цвета текста подсказок и уведомлений (фон уведомлений - в разделе «Окна, панели и уведомления»)
+Inventory, Folders & Items		Инвентарь, папки и предметы
+Inventory panel colors, folder & item type icons, filters, outfit gallery		Цвета панели инвентаря, значки папок и типов предметов, фильтры, галерея костюмов
+Map & World Overlays		Карта и наложения в мире
+Minimap, beacons, pathfinding, selection silhouettes		Мини-карта, маяки, поиск пути, контуры выделения
+Script Editor		Редактор скриптов
+Script editor background and syntax highlighting		Фон редактора скриптов и подсветка синтаксиса
+Everything Else		Всё остальное
+Login screen and any other flat UI color not covered by the categories above		Экран входа и любые другие сплошные цвета интерфейса, не вошедшие в категории выше
+Enable fade-in		Плавное появление
+Floaters fade in smoothly over time instead of appearing instantly		Окна плавно проявляются со временем, а не появляются мгновенно
+Fade-in time (seconds)		Время появления (секунды)
+How long a floater takes to fade from transparent to fully visible when it opens		Сколько окно проявляется от прозрачного до полностью видимого при открытии
+Enable Ground Movement Smoothing		Сглаживать движение по земле
+Smooth acceleration/deceleration for walking and running		Плавный разгон и торможение при ходьбе и беге
+Acceleration (s)		Разгон (с)
+Time to reach full speed when walking/running		Время набора полной скорости при ходьбе и беге
+Deceleration (s)		Торможение (с)
+Time to come to a stop when walking/running		Время до остановки при ходьбе и беге
+Enable Flight Movement Smoothing		Сглаживать полет
+Smooth acceleration/deceleration for flight controls - reduces overshoot		Плавный разгон и торможение при управлении полетом - меньше проскакивания цели
+Flight Acceleration (s)		Разгон в полете (с)
+Time to reach full flight speed		Время набора полной скорости полета
+Flight Deceleration (s)		Торможение в полете (с)
+Time to come to a stop when flying		Время до остановки в полете
+Fast Movement (%)		Быстрое движение (%)
+Threshold to trigger fast movement (lower = more responsive)		Порог включения быстрого движения (меньше = отзывчивее)
+Min. Activation (%)		Мин. срабатывание (%)
+Dead zone before any movement starts - higher = more damping of initial boost		Мертвая зона до начала движения: больше = сильнее гасится начальный рывок
+Enable GLTF Support		Включить поддержку GLTF
+WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts.		ВНИМАНИЕ: может вызывать неявную загрузку текстур, стоящую L$. Теперь настройка сохраняется после перезапуска.
+Enable Planar Mirrors (Experimental)		Плоские зеркала (эксперимент)
+Enable Environment Cubemaps		Кубические карты окружения
+Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch.		Главный переключатель отражений на основе кубических карт (вода, материалы с рельефом и блеском, небо). Применяется при запуске.
+Master Reflection Cube (Debug)		Главный куб отражений (отладка)
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves.		Все глянцевые, блестящие и зеркальные поверхности берут один захват с центром на аватаре вместо выбора зонда по месту. Рекомендуется по умолчанию: при детализации «Статика и динамика»/«В реальном времени» обновляется достаточно быстро, чтобы оставаться актуальным в движении. Не подогнан под помещение, поэтому очень близкие отражения могут выглядеть увеличенными. Если работает неправильно, выключите, чтобы вернуться к выбору зондов по месту.
+Master Cube Radius (m)		Радиус главного куба (м)
+Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed.		Радиус коррекции параллакса сферы захвата главного куба. 32m по умолчанию - удобное универсальное значение; уменьшите для тесной комнаты, увеличьте для открытых просторных регионов. Действует сразу, без перезапуска и переключений.
+Show Emoji Icons in Menu Bar		Эмодзи-значки в строке меню
+Display emoji icons next to menu labels. Changes take effect on next viewer restart.		Показывать эмодзи рядом с пунктами меню. Изменения вступают в силу после перезапуска клиента.
+Hovertext Distance (m)		Дальность плавающего текста (м)
+Hovertext Fade Distance (m)		Дальность затухания текста (м)
+Crisp line core with customizable particle glow.		Четкая сердцевина линии с настраиваемым свечением частиц.
+Beam Width		Ширина луча
+Particle Glow		Свечение частиц
+Use DXVK (Vulkan)		Использовать DXVK (Vulkan)
+Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default.		Заменяет бэкенд D3D11/DXGI на встроенный в DXVK слой трансляции в Vulkan. Выключено по умолчанию.
+Purge Texture Cache		Очистить кэш текстур
+Clear all cached textures (restart recommended)		Удалить все кэшированные текстуры (рекомендуется перезапуск)
+Purge Browser Data		Удалить данные браузера
+Clear the saved web browser data (restart recommended)		Удалить сохраненные данные веб-браузера (рекомендуется перезапуск)
+Purge RAM Cache		Очистить кэш в RAM
+Clear passive texture buffer in RAM (immediate effect)		Очистить пассивный буфер текстур в RAM (действует сразу)
+Purge Shader Cache		Очистить кэш шейдеров
+Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)		Удалить все скомпилированные шейдеры для сборки заново (НУЖЕН ПЕРЕЗАПУСК)
+Purge Logs		Удалить журналы
+Delete all log files (immediate effect)		Удалить все файлы журналов (действует сразу)
+FACTORY RESET EVERYTHING		ПОЛНЫЙ СБРОС ВСЕГО
+DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)		ОПАСНО: удаляет ВСЕ кэши и ВСЕ настройки, возвращает к состоянию ПЕРВОГО ЗАПУСКА (нужен перезапуск)
+CPU Cores		Ядра CPU
+Scheduling		Планирование
+Heap and VRAM		Куча и VRAM
+Free Memory		Свободная память
+Threading		Многопоточность
+KVRAM Cache		Кэш KVRAM
+Budget and thresholds		Объем и пороги
+Retention		Удержание
+Eviction & Diagnostics		Вытеснение и диагностика
+Discard and Resolution		Discard и разрешение
+HTTP Fetching		Загрузка по HTTP
+HUD Limits		Лимиты HUD
+Plugins		Плагины
+Web Engine		Веб-движок
+Level of Detail		Уровень детализации
+Draw Distance		Дальность отрисовки
+Avatars		Аватары
+Textures		Текстуры
+AMD FidelityFX Super Resolution (FSR)		AMD FidelityFX Super Resolution (FSR)
+Shader Hardware Tier		Аппаратный уровень шейдеров
+SSAO		SSAO
+Materials and Glow		Материалы и свечение
+D3D11 Engine		Движок D3D11
+Jelly Doll Ghost		Призрак желейной куклы
+Volumetric Light		Объемный свет
+Shadow Core		Основы теней
+Filtering		Фильтрация
+Cascade Throttling		Прореживание каскадов
+Altitude Error		Ошибка по высоте
+Spot and Tree		Прожекторы и деревья
+Local Lights		Локальный свет
+Spot Shadows		Тени прожекторов
+Light Culling		Отсечение света
+K-Light (Experimental)		K-Light (эксперимент)
+Sorting		Сортировка
+Distance and Depth		Расстояние и глубина
+Projectors		Проекторы
+Global		Общее
+Depth and Fill		Глубина и заполнение
+Water		Вода
+Sampling		Выборки
+Tone		Тон
+Light		Свет
+Limits		Пределы
+Ambient and AO		Окружающий свет и AO
+Reflection gates		Пороги отражений
+Normal & Specular Maps		Карты нормалей и блеска
+Projector Specular		Блики проекторов
+Legacy Materials		Старые материалы
+Surface		Поверхность
+Reflection		Отражение
+Colour tint		Цветовой оттенок
+Motion		Движение
+Depth		Глубина
+Presets		Наборы
+Star Theme		Тема звезд
+Stars		Звезды
+Nebula and Meteors		Туманности и метеоры
+2.5D Clouds		2.5D-облака
+Cloud Cells		Ячейки облаков
+Cloud Motion		Движение облаков
+10-band equalizer (VLC)		10-полосный эквалайзер (VLC)
+Stream and Engine		Поток и движок
+3-band equalizer (FMOD)		3-полосный эквалайзер (FMOD)
+Hue shift by area		Сдвиг оттенка по областям
+Colour profiles		Цветовые профили
+UI Fade-in Time		Время появления окон
+Ground		Земля
+Flight		Полет
+Flight Thresholds		Пороги полета
+GLTF		GLTF
+Mirrors and Cubemaps		Зеркала и куб-карты
+Selection Beam		Луч выделения
+DXVK (Vulkan Backend)		DXVK (бэкенд Vulkan)
+Settings		Настройки
+Caches		Кэши
+Shaders and Logs		Шейдеры и журналы
+Danger Zone		Опасная зона
+CPU & Memory		CPU и память
+RAM Cache		Кэш RAM
+Network		Сеть
+Core		Основа
+Advanced		Дополнительно
+Lighting		Освещение
+Alpha		Альфа
+Screen Space		Экранное пр-во
+Cubemap		Куб-карта
+Materials		Материалы
+Experimental		Эксперименты
+Maintenance		Обслуживание
+Audio		Звук
+Every setting is back at its default		Все настройки снова по умолчанию
+Active with the media plugin engine		Работает с движком медиаплагинов
+Active with the FMOD engine		Работает с движком FMOD
+Bass		Бас
+Treble		Верхние
+Tint		Оттенок
+Over water		Над водой
+rejected		отклонено
+blended		смешано
+accepted		принято
+Below the left handle: none. Above the right: all.		Левее левого маркера: нет. Правее правого: всё.
+Gloss		Глянец
+Metallic		Металличность
+normal		норма
+evicting		вытеснение
+forced		принудит.
+Eviction starts at [START] MB and is forced at [FORCE] MB.		Вытеснение начинается с [START] MB и становится принудительным с [FORCE] MB.
+Delete		Удалить
+Reset		Сброс
+[COUNT] changed		Изменено: [COUNT]
+[COUNT] advanced settings hidden.  Show with Expert		Скрыто доп. настроек: [COUNT].  Показать: «Эксперт»
+1 advanced setting hidden.  Show with Expert		Скрыта 1 доп. настройка.  Показать: «Эксперт»
+Nothing differs from the defaults.		Отличий от значений по умолчанию нет.
+No setting matches the search.		Нет настроек по этому запросу.
+Engine		Engine
+Compact		Компактно
+Expert		Эксперт
+Changed only ([COUNT])		Только изменения ([COUNT])
+Changed only		Только изменения
+Click again to reset [COUNT]		Еще щелчок — сброс: [COUNT]
+Reset all changed		Сбросить измененные
+[COUNT] settings differ from the defaults. Changes apply as you make them.		Настроек, отличных от значений по умолчанию: [COUNT]. Изменения действуют сразу.
+1 setting differs from the defaults. Changes apply as you make them.		1 настройка отличается от значения по умолчанию. Изменения действуют сразу.
+Every setting is at its default.		Все настройки по умолчанию.
+Fastest		Быстрее всего
+Faster		Очень быстро
+Balanced		Баланс
+Good		Хорошо
+Better		Лучше
+Best		Наилучшее
+Back to what you opened with		Возвращено как при открытии
+Available once you are logged in		Доступно после входа
+Not loaded yet		Еще не загружено
+no shadows		без теней
+shadows from the sun and moon		тени от солнца и луны
+shadows from every light		тени от всех источников света
+Mute		Откл. звук
+The switches under Music, Media and Voice turn each one on or off.		Переключатели под «Музыка», «Медиа» и «Голос» включают и выключают каждый из них.
+Friend IMs		IM от друзей
+Non-friend IMs		IM от не друзей
+Conference IMs		IM конференций
+Group chat		Чат группы
+Object IMs		IM от объектов
+TELL ME WITH		СООБЩАТЬ КАК
+SOUND		ЗВУК
+Voice chat is off		Голосовой чат выключен
+Turn on voice chat		Включить голосовой чат
+These are key bindings. The Keyboard page shows them all.		Это назначения клавиш. Все они — на странице «Клавиатура».
+Available once you are logged in.		Доступно после входа в систему.
+Up to date with your account.		Синхронизировано с вашим аккаунтом.
+Nothing has changed since you opened Preferences.		С момента открытия окна «Настройки» ничего не изменено.
+No preference matches the search.		Нет настроек по этому запросу.
+Keyboard		Клавиатура
+Game Controller		Игровой контроллер
+Pop-up Messages		Всплывающие сообщения
+CONTROLS		УПРАВЛЕНИЕ
+MESSAGES		СООБЩЕНИЯ
+Preferences		Настройки
+Changed ([COUNT])		Изменено ([COUNT])
+Changed		Изменено
+Done		Готово
+Revert changes		Отменить правки
+[COUNT] settings changed since you opened Preferences. They are live now.		Настроек изменено после открытия окна «Настройки»: [COUNT]. Они уже действуют.
+1 setting changed since you opened Preferences. It is live now.		После открытия окна «Настройки» изменена 1 настройка. Она уже действует.
+No changes since you opened Preferences.		После открытия окна «Настройки» изменений нет.
+Back to what it was when you opened Preferences		Вернуть значение, бывшее при открытии окна «Настройки»
+[MODE], with [KEYS]		[MODE], с [KEYS]
+(detected: Class [NUMBER])		(определено: класс [NUMBER])
+Delete UI hue color profile '[NAME]'?		Удалить профиль оттенка интерфейса «[NAME]»?
+[NAME] is back at its defaults		[NAME]: восстановлены значения по умолчанию
+Back to the default, [VALUE]		Вернуть значение по умолчанию: [VALUE]
+Back to the default		Вернуть значение по умолчанию
+Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights.		Дальность отрисовки [DISTANCE] м, [SHADOWS], источников света: до [LIGHTS].
+No device		Нет устройства
+Default system device		Системное устройство по умолчанию
+Waiting for your account details...		Ожидание данных вашей учётной записи...
+Images		Изображения
+Sounds		Звуки
+Animations		Анимации
+Models		Модели
+PBR materials		PBR-материалы
+Open Statistics		Открыть статистику
+Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself.		Число соединений для загрузки текстур. 0 = автоматически (64), 1-64 — задать вручную.
+Maximum network bandwidth in kbps. 20000-40000 suits a fast connection.		Максимальная пропускная способность сети в кбит/с. Для быстрого подключения подходит 20000-40000.
+Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance.		Полная проверка состояния D3D11 и привязки шейдеров при каждом вызове отрисовки; опасные ситуации выводятся как отладочные сообщения, а не дают молча неверные пиксели. Реальные затраты на каждый вызов - непропорционально дорого для проходов с множеством вызовов (напр., тени, где сцена перерисовывается для каждого каскада и прожектора). Выключено по умолчанию - только для разработчиков, включайте при тестировании; обычно нужна полная производительность.
+Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader.		Кэширует скомпилированный байт-код шейдеров D3D11 на диск (папка shader_cache), а не компилирует каждый шейдер из исходного HLSL при каждом запуске. Пока ограничено небольшим списком проверенных шейдеров, со временем он расширяется. Если подозреваете устаревший или испорченный шейдер в кэше, очистите его кнопкой «Очистить кэш шейдеров» ниже.
+Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		Минимальное время, в течение которого локальный источник сохраняет последнее состояние видимости, прежде чем его можно переключить. Сглаживает остаточные «хлопки» на краях пирамиды видимости - реально работает, только когда включен режим HardLight (выше). Полезно на слабых системах: отсекайте агрессивно ради запаса производительности и кратко удерживайте, чтобы не было видимого мерцания. 0 = мгновенно, исходное жесткое отсечение.
+Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff.		Дополнительный запас в мировых единицах к радиусу бокса источника для проверки видимости в режиме HardLight. Чем больше значение, тем реже исключаются источники на краю обзора. 0 = точное жесткое отсечение.
+Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour.		Старые небеса (небо и вода Linden/стандартные или любое небо до поддержки HDR и зондов) обычно принудительно отключают смешение тонмаппинга и экспозицию, и это никак не изменить: небо Linden - объект библиотеки без права изменения. Дает старым небесам крошечное значение окружающего освещения от зондов (не сохраняется), ровно достаточное, чтобы разблокировать тонмаппинг и экспозицию, без заметного изменения окружающего света, как это сделала бы полная автонастройка старого неба. Выключено по умолчанию, чтобы сохранить обычный вид старого неба и воды Linden.
+Bump and shiny effects on legacy materials. Off disables them entirely.		Эффекты рельефа и блеска на старых материалах. Если выключено, они полностью отключены.
+Reset S24 Engine to defaults		Сбросить настройки S24 Engine
+Reset every S24 Engine setting to its default. Takes effect at once.		Вернуть все настройки S24 Engine к значениям по умолчанию. Действует сразу.
+Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood.		Главный переключатель - полностью включает или отключает систему зондов. Требует пересборки шейдеров! Советы опытным: уменьшите «Интенсивность отражений» для более мягкого вида, уменьшите «Насыщенность», чтобы убрать цвет неба в помещении, увеличьте размытие для более мягких отражений, уменьшите «Вклад в окружающий свет» для более мрачного настроения.
+First click on media		Первый щелчок по медиа
+Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance.		Убирает ограничения камеры, и она может свободно двигаться в любом направлении при любой дальности отрисовки.
+Adjust the red, green and blue of the view.		Настройка красного, зеленого и синего каналов изображения.
+Divides the pixel interval to set the size of each colour band.		Делит интервал пикселей, задавая размер каждой цветовой полосы.
+LOADING MOTION		ЗАГРУЗКА ДВИЖЕНИЯ
+PLAYING - WORLD		ИГРАЕТ - В МИРЕ
+PLAYING - LOCAL		ИГРАЕТ - ДЛЯ ВАС
+STARTING		ЗАПУСК
+READY		ГОТОВО
+IN	ease	Вход
+HOLD	ease	УДЕРЖ.
+OUT	ease	Выход
+LOOP		ЦИКЛ
+ANIMATION		АНИМАЦИЯ
+Animation		Анимация
+DESCRIPTION		ОПИСАНИЕ
+STOP		СТОП
+PLAY LOCALLY		ДЛЯ СЕБЯ
+Playing on you only		Играет только у вас
+Only you can see it		Видите только вы
+PLAY IN WORLD		ИГРАТЬ В МИРЕ
+Visible to everyone nearby		Видно всем рядом
+Other people can see it		Видят другие
+PRIORITY		ПРИОРИТЕТ
+DURATION		ДЛИНА
+JOINTS		СУСТАВЫ
+EASE IN		РАЗГОН
+EASE OUT		ЗАТУХАНИЕ
+YES		ДА
+NO		НЕТ
+Fetching the animation, play unlocks when it is ready		Анимация загружается, проигрывание будет доступно, когда она будет готова
+Everyone nearby can see this animation		Эту анимацию видят все рядом
+Only you can see this animation		Эту анимацию видите только вы
+Motion loaded		Движение загружено
+EDIT WEARABLE		ИЗМЕНИТЬ ВЕЩЬ
+EDIT OUTFIT		ИЗМЕНИТЬ КОСТЮМ
+APPEARANCE		ВНЕШНОСТЬ
+Math		Расчеты
+RAM		RAM
+Disk		Диск
+Running: [TEST]...		Идет тест: [TEST]...
+Ready		Готово
+Cores		Ядра
+[CORES] cores, [THREADS] threads		Ядер: [CORES], потоков: [THREADS]
+[THREADS] threads		Потоков: [THREADS]
+Memory		Память
+Driver		Драйвер
+Cache drive		Диск кэша
+[DRIVE] [FREE] GB free of [TOTAL] GB		[DRIVE] свободно [FREE] ГБ из [TOTAL] ГБ
+Viewer		Клиент
+please wait		подождите
+[PERCENT] faster		быстрее на [PERCENT]
+[PERCENT] slower		медленнее на [PERCENT]
+than the reference rig		чем эталонный ПК
+than the reference rig, last run		чем эталонный ПК, прошлый запуск
+Not run yet		Еще не запускался
+1000 Kmarks matches the reference rig		1000 Kmarks соответствует эталонному ПК
+Stop		Стоп
+Run benchmark		Запустить тест
+VSync on: capped by the display		VSync вкл.: ограничено экраном
+VSync on: this score will be capped		VSync вкл.: результат будет ограничен
+[PERCENT] vs reference		[PERCENT] к эталону
+reference [VALUE] [UNIT]		эталон [VALUE] [UNIT]
+GRAPHICS STRESS VIEW		СТРЕСС-ТЕСТ ГРАФИКИ
+[COUNT] run		Запусков: [COUNT]
+[COUNT] runs		Запусков: [COUNT]
+Run the benchmark twice to see a trend		Запустите тест дважды, чтобы увидеть динамику
+1000 reference		1000 эталон
+[SCORE]  best		[SCORE]  лучший
+THIS COMPUTER		ЭТОТ КОМПЬЮТЕР
+what was measured		что измерено
+Copy result		Копировать итог
+Click again to clear		Еще раз для очистки
+Clear history		Очистить историю
+Copied to the clipboard		Скопировано в буфер обмена
+Benchmark		Тест
+Press Deal to start a hand.		Нажмите «Сдать», чтобы начать раздачу.
+Push - both blackjack.		Ничья - у обоих блэкджек.
+Blackjack! You win [AMOUNT].		Блэкджек! Вы выиграли [AMOUNT].
+Dealer has blackjack. You lose.		У дилера блэкджек. Вы проиграли.
+Your move: hit, stand, or double.		Ваш ход: еще, хватит или удвоить.
+Bust! You lose.		Перебор! Вы проиграли.
+Bust on double! You lose.		Перебор после удвоения! Вы проиграли.
+Cashed out at [AMOUNT]. New stake: 500.		Выведено [AMOUNT]. Новый банк: 500.
+Dealer busts with [TOTAL]. You win [AMOUNT].		У дилера перебор: [TOTAL]. Вы выиграли [AMOUNT].
+Dealer wins, [DEALER] to [YOU].		Выиграл дилер: [DEALER] против [YOU].
+You win, [YOU] to [DEALER].		Вы выиграли: [YOU] против [DEALER].
+Push at [TOTAL].		Ничья: [TOTAL].
+[RESULT]  (Deal for another hand.)		[RESULT]  («Сдать» - новая раздача.)
+Broke! Bankroll reset to 500.		Банк пуст! Снова 500.
+BANKROLL		БАНК
+BET		СТАВКА
+BEST		РЕКОРД
+Cash out		Вывести
+DEALER		ДИЛЕР
+YOU		ВЫ
+Deal	blackjack	Сдать
+Hit	blackjack	Еще
+Stand	blackjack	Хватит
+Double	blackjack	Удвоить
+BUILD TOOLS		СТРОИТЕЛЬСТВО
+Window colours		Цвета окон
+Focus	build tool	Фокус
+Move	build tool	Сдвиг
+Edit	build tool	Правка
+Create	build tool	Создать
+Land	build tool	Земля
+Focus tool (Ctrl+1)		Инструмент фокуса (Ctrl+1)
+Move tool (Ctrl+2)		Инструмент перемещения (Ctrl+2)
+Edit tool (Ctrl+3)		Инструмент правки (Ctrl+3)
+Create tool (Ctrl+4)		Инструмент создания (Ctrl+4)
+Land tool (Ctrl+5)		Инструмент земли (Ctrl+5)
+Zoom		Масштаб
+Drag to move an object in the world.		Перетаскивайте, чтобы двигать объект в мире.
+Grid		Сетка
+GRID OPTIONS		НАСТРОЙКИ СЕТКИ
+See more grid options		Дополнительные параметры сетки
+APPLY		ПРИМЕНИТЬ
+Modify selected land		Изменить выбранную землю
+Size		Размер
+UNDO		ОТМЕНИТЬ
+REDO		ВЕРНУТЬ
+Redo		Вернуть
+DUPLICATE		ДУБЛИРОВАТЬ
+Duplicate the selection		Дублировать выделенное
+TAKE		ВЗЯТЬ
+Take into your inventory		Взять в инвентарь
+TAKE COPY		ВЗЯТЬ КОПИЮ
+Take a copy into your inventory		Взять копию в инвентарь
+FOCUS		ФОКУС
+Focus on the selection		Навести фокус на выделенное
+ZOOM		МАСШТАБ
+Zoom to the selection		Приблизить выделенное
+Previous part or face (Ctrl+,)		Предыдущая часть или грань (Ctrl+,)
+Next part or face (Ctrl+.)		Следующая часть или грань (Ctrl+.)
+LINK		ОБЪЕДИНИТЬ
+Link (Ctrl+L)		Объединить (Ctrl+L)
+UNLINK		РАЗЪЕДИНИТЬ
+Unlink (Ctrl+Shift+L)		Разъединить (Ctrl+Shift+L)
+SELECT...		ВЫБРАТЬ...
+Selection and snapping options		Параметры выделения и привязки
+Err		Ошиб.
+Overflow		Переполнение
+VERY FUNNY!		ОЧЕНЬ СМЕШНО!
+L$ per US$ (live)		L$ за US$ (сейчас)
+L$ per US$ (saved)		L$ за US$ (сохр.)
+regions wide		регионов в ширину
+regions		регионов
+from tape		из ленты
+Calculator		Калькулятор
+Tape		Лента
+SECOND LIFE CONVERSIONS		ПЕРЕСЧЕТЫ SECOND LIFE
+scroll for more		прокрутите ниже
+TAPE		ЛЕНТА
+Clear		Очистить
+Finished calculations and conversions appear here		Здесь появятся готовые расчеты и пересчеты
+Lens		Объектив
+Guides		Сетки
+Recorder		Запись
+TRACK		СДВИГ
+Front view		Вид спереди
+Side view		Вид сбоку
+Rear view		Вид сзади
+Object view		Вид объекта
+Fewer controls		Меньше кнопок
+Lens, presets, guides and the recorder		Объектив, пресеты, сетки и запись
+[DISTANCE] m  |  view [ANGLE]		[DISTANCE] м  |  вид [ANGLE]
+Wide 24		Широкий 24
+Normal 60		Обычный 60
+Tele 85		Теле 85
+Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m		Курс [HEADING]   Высота [ELEVATION]   Расстояние [DISTANCE] м
+Reset camera		Сброс камеры
+Precise controls		Точная настройка
+No saved camera presets yet.		Сохраненных пресетов камеры пока нет.
+Save this view...		Сохранить вид...
+Manage		Управление
+Show the guide on screen		Показывать сетку на экране
+Thirds	guide	Трети
+Golden	guide	Золотая
+Cross	guide	Крест
+Safe	guide	Зона
+Diagonal	guide	Диагональ
+Triangle	guide	Треуг.
+Scale		Масштаб
+Record the camera. It unlocks from the avatar while recording.		Записать движение камеры. На время записи она отвязывается от аватара.
+Stop recording or playback		Остановить запись или проигрывание
+Play the recorded path. The avatar can still move.		Проиграть записанный путь. Аватар может двигаться.
+Pause playback		Приостановить проигрывание
+Clear the recorded path		Стереть записанный путь
+Recording		Запись
+Playing		Играет
+Paused		Пауза
+Loop		Цикл
+Smooth		Плавно
+Camera reset		Камера сброшена
+CHANGE IMAGE		СМЕНИТЬ КАРТИНКУ
+SEVERAL		НЕСКОЛЬКО
+FOLDER		ПАПКА
+ITEM		ВЕЩЬ
+MULTIPLE IMAGES		НЕСКОЛЬКО КАРТИНОК
+NO IMAGE YET		ПОКА НЕТ КАРТИНКИ
+Each item has its own		У каждой вещи своя
+Drop a texture here, or pick an action below		Перетащите сюда текстуру или выберите действие ниже
+Hover an action to see what it does		Наведите на действие, чтобы узнать, что оно делает
+Drop a texture on the picture to use it		Перетащите текстуру на картинку, чтобы применить ее
+No place set		Место не задано
+You have the most classifieds you can have		У вас максимальное число объявлений
+A classified needs a title.		Объявлению нужен заголовок.
+The title must start with a letter or a number.		Заголовок должен начинаться с буквы или цифры.
+The least a listing can cost is L$ [PRICE].		Минимальная цена размещения - L$ [PRICE].
+You do not have L$ [PRICE] for this listing.		У вас нет L$ [PRICE] для этого размещения.
+Published		Опубликовано
+Saved		Сохранено
+Classified deleted		Объявление удалено
+SELECT CLASSIFIED PICTURE		ВЫБОР КАРТИНКИ ОБЪЯВЛЕНИЯ
++ New		+ Новое
+Untitled		Без названия
+Loading your classifieds...		Загрузка ваших объявлений...
+No classifieds yet		Объявлений пока нет
+Write one to show a place, a shop or a service in search.		Создайте объявление, чтобы показать в поиске место, магазин или услугу.
+New classified		Новое объявление
+PICTURE AND DETAILS		КАРТИНКА И СВЕДЕНИЯ
+No picture		Нет картинки
+Change picture		Сменить картинку
+Use parcel picture		Картинка участка
+Title		Название
+Description		Описание
+No description.		Нет описания.
+WHERE IT POINTS		КУДА ВЕДЕТ
+Set to my location		Мое местоположение
+LISTING		РАЗМЕЩЕНИЕ
+Status		Статус
+Not published yet		Еще не опубликовано
+Expired		Истекло
+Live		Активно
+Live, 1 day left		Активно, остался 1 день
+Live, [COUNT] days left		Активно, осталось дней: [COUNT]
+Listed on		Размещено
+Expired on		Истекло
+Expires		Истекает
+Price for this listing		Цена этого размещения
+Renew automatically		Автопродление
+CATEGORY		КАТЕГОРИЯ
+The categories are still loading.		Категории еще загружаются.
+CONTENT RATING		РЕЙТИНГ КОНТЕНТА
+Mature regions		Умеренные регионы
+Everyone		Все
+IN SEARCH		В ПОИСКЕ
+preview		просмотр
+PERFORMANCE		СТАТИСТИКА
+clicks so far		щелчков пока
+Teleports		Телепорты
+Map clicks		Щелчки по карте
+Profile clicks		Щелчки по профилю
+Publish for L$ [PRICE]		Опубликовать за L$ [PRICE]
+Save changes		Сохранить
+Discard		Сбросить
+Copy link		Копир. ссылку
+Teleport		Телепорт
+Map		Карта
+Creator's profile		Профиль автора
+Not published yet. It stays here until you publish or discard it.		Еще не опубликовано. Останется здесь, пока вы не опубликуете или не сбросите его.
+This classified has expired. Saving does not list it again.		Срок объявления истек. Сохранение не размещает его снова.
+PUBLISH THIS CLASSIFIED		ОПУБЛИКОВАТЬ ОБЪЯВЛЕНИЕ
+Listed for		Размещено на
+[COUNT] days		[COUNT] дн.
+Charged now		Списывается сейчас
+Balance after		Баланс после
+Pay L$ [PRICE] and publish		Заплатить L$ [PRICE] и опубликовать
+Cancel		Отмена
+Discarded		Сброшено
+Copied classified link		Ссылка на объявление скопирована
+Object Weights		Вес объектов
+ADVANCED		ДОПОЛНИТЕЛЬНО
+Grid Options		Настройки сетки
+Grid units of [SIZE] m		Деления сетки по [SIZE] м
+MATERIAL EDITOR		РЕДАКТОР МАТЕРИАЛОВ
+LIVE  -  changes go straight onto the selected faces		ВЖИВУЮ  -  изменения сразу применяются к выбранным граням
+MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it		МАТЕРИАЛ В ИНВЕНТАРЕ  -  в мире ничего не изменится, пока вы его не примените
+NEW FROM FILE  -  nothing in the world changes until you apply it		НОВЫЙ ИЗ ФАЙЛА  -  в мире ничего не изменится, пока вы его не примените
+SAVE TO INVENTORY...		СОХРАНИТЬ В ИНВЕНТАРЬ...
+Keep a copy of this material in your inventory		Сохранить копию этого материала в инвентаре
+Buy Land		Купить землю
+BUY LAND		КУПИТЬ ЗЕМЛЮ
+Sell Land		Продать землю
+SELL LAND		ПРОДАЖА ЗЕМЛИ
+What's Hot		Популярное сейчас
+New		Новое
+Popular		Популярные
+Editor's Picks		Выбор редакции
+Events		События
+Newcomers		Новичкам
+Adventure & Fantasy		Приключения и фэнтези
+Anime		Аниме
+Anthro / Furry		Антро / фурри
+Art		Искусство
+Bars & Restaurants		Бары и рестораны
+Beaches		Пляжи
+Cafes & Hangouts		Кафе и тусовки
+Castles & Ruins		Замки и руины
+Combat		Бои
+Discussions		Дискуссии
+Education		Образование
+Fashion & Style		Мода и стиль
+Shopping Events		Торговые события
+All Destinations		Все пункты
+DESTINATIONS		ПУНКТЫ
+Back to the previous page		Назад к предыдущей странице
+Forward		Вперед
+HOME		ДОМОЙ
+Back to your start page		Назад на стартовую страницу
+RELOAD		ОБНОВИТЬ
+Fetch this page again		Загрузить эту страницу заново
+OPEN IN BROWSER		ОТКРЫТЬ В БРАУЗЕРЕ
+BROWSER		БРАУЗЕР
+Open this page in your web browser		Открыть эту страницу в веб-браузере
+COPY LINK		КОПИР. ССЫЛКУ
+Copy this page's address		Копировать адрес этой страницы
+Destinations  >  [NAME]		Пункты  >  [NAME]
+MORE CATEGORIES		ДРУГИЕ КАТЕГОРИИ
+The guide did not load		Путеводитель не загрузился
+Check your connection, then reload, or open it in your browser.		Проверьте соединение и обновите страницу или откройте ее в браузере.
+THIS IS YOUR START PAGE		ЭТО ВАША СТАРТОВАЯ СТРАНИЦА
+MAKE THIS MY START PAGE		СДЕЛАТЬ СТАРТОВОЙ
+Home will come here		«Домой» будет вести сюда
+Click a destination, then Teleport on its page.		Щелкните по месту, затем нажмите «Телепорт» на его странице.
+No answer from the guide.		Путеводитель не отвечает.
+SKIES		НЕБО
+WATER		ВОДА
+DAYS		ДНИ
+sky		небо
+water		вода
+day		день
+That preset could not be read.		Не удалось прочитать этот пресет.
+ENVIRONMENTS		ОКРУЖЕНИЕ
+MY INVENTORY		МОЙ ИНВЕНТАРЬ
+WINDLIGHT PRESETS		ПРЕСЕТЫ WINDLIGHT
+A restriction is stopping environment changes. You can browse, but not apply.		Ограничение не дает менять окружение. Просматривать можно, применять нельзя.
+No presets were found.		Пресеты не найдены.
+SHOW ALL FOLDERS		ПОКАЗАТЬ ВСЕ ПАПКИ
+PREVIEW AS I BROWSE		ПРОСМОТР ПРИ ВЫБОРЕ
+[COUNT] shown of [TOTAL]		Показано [COUNT] из [TOTAL]
+APPLY TO ME		ПРИМЕНИТЬ КО МНЕ
+APPLY TO PARCEL		К УЧАСТКУ
+APPLY TO REGION		К РЕГИОНУ
+only you see it		видите только вы
+inventory items only		только вещи инвентаря
+for the parcel		для участка
+not available here		здесь недоступно
+for the region		для региона
+MORE		ЕЩЕ
+NEW		НОВОЕ
+EDIT		ИЗМЕНИТЬ
+DELETE		УДАЛИТЬ
+To keep a preset, import it in a New sky or water editor and save it.		Чтобы оставить пресет, импортируйте его в редакторе нового неба или воды и сохраните.
+USE SHARED ENVIRONMENT		ОБЩЕЕ ОКРУЖЕНИЕ
+You are seeing the shared environment.		Вы видите общее окружение.
+You are seeing your own choice.		Вы видите свой выбор.
+You are seeing [NAME].		Вы видите: [NAME].
+Sound		Звук
+Wait		Пауза
+GESTURE		ЖЕСТ
+UNSAVED		НЕ СОХРАНЕНО
+TRIGGER		ТРИГГЕР
+Trigger word		Слово-триггер
+Replace with		Заменить на
+Shortcut key		Клавиши
+STEPS		ШАГИ
+UP		ВВЕРХ
+DOWN		ВНИЗ
+REMOVE		УДАЛИТЬ
+No steps yet. Pick a step type above.		Шагов пока нет. Выберите тип шага выше.
+When		Когда
+START		СТАРТ
+Say		Сказать
+until key is released		пока не отпущена
+until animations are done		до конца анимаций
+time in seconds		время в секундах
+Select a step to edit its options		Выберите шаг, чтобы изменить параметры
+All steps happen at the same time unless you add a Wait step.		Все шаги выполняются одновременно, если не добавить шаг паузы.
+Drop an animation or sound from Inventory on this window to add it as a step		Перетащите анимацию или звук из инвентаря в это окно, чтобы добавить их как шаг
+Active	gesture	Активен
+PREVIEW		ПРОСМОТР
+Stop playing		Остановить
+Play it once		Проиграть один раз
+SAVE		СОХРАНИТЬ
+Previewing: everything else is locked		Предпросмотр: все остальное заблокировано
+Read only		Только чтение
+Unsaved changes		Есть несохраненное
+GESTURES		ЖЕСТЫ
+ALL		ВСЕ
+WITH A KEY		С КЛАВИШЕЙ
+Search name, chat trigger or key		Поиск по имени, триггеру чата или клавише
+Name		Имя
+Key		Клавиша
+(playing)		(играет)
+Activate or deactivate		Включить или выключить
+Another active gesture uses this trigger		Этот триггер уже у другого активного жеста
+Another active gesture uses this key		Эта клавиша уже у другого активного жеста
+No gestures match.		Нет подходящих жестов.
+No gestures yet.		Жестов пока нет.
+PLAY		ИГРАТЬ
+stop this gesture		остановить этот жест
+in world		в мире
+open the gesture editor		открыть редактор жестов
+COPY TRIGGER		КОПИР. ТРИГГЕР
+none set		не задан
++ NEW GESTURE		+ НОВЫЙ ЖЕСТ
+Make new gesture		Создать новый жест
+DEACTIVATE		ВЫКЛЮЧИТЬ
+ACTIVATE		ВКЛЮЧИТЬ
+Activate or deactivate the selected gestures		Включить или выключить выбранные жесты
+Delete the selected gestures		Удалить выбранные жесты
+[COUNT] gesture, [ACTIVE] active		Жестов: [COUNT], активно: [ACTIVE]
+[COUNT] gestures, [ACTIVE] active		Жестов: [COUNT], активно: [ACTIVE]
+[COUNT] selected		Выбрано: [COUNT]
+STOP ALL ([COUNT])		СТОП ВСЕ ([COUNT])
+[COUNT] shares a trigger or key		С общим триггером или клавишей: [COUNT]
+[COUNT] share a trigger or key		С общим триггером или клавишей: [COUNT]
+Working		Работает
+Partly down		Частичный сбой
+Unknown		Неизвестно
+GRID STATUS		СОСТОЯНИЕ СЕТИ
+Checking the grid...		Проверка сети...
+Asking status.secondlifegrid.net		Запрос к status.secondlifegrid.net
+1 service checked		Проверена 1 служба
+[COUNT] services checked		Проверено служб: [COUNT]
+The status could not be read		Не удалось прочитать состояние
+Use the button below for the full page.		Полная страница - по кнопке ниже.
+SERVICES		СЛУЖБЫ
+RECENT NOTICES		ПОСЛЕДНИЕ СООБЩЕНИЯ
+REFRESH		ОБНОВИТЬ
+[BAD] of [COUNT] affected		Затронуто: [BAD] из [COUNT]
+1 working		Работает: 1
+[COUNT] working		Работает: [COUNT]
+No service list.		Нет списка служб.
+The notices could not be read.		Не удалось прочитать сообщения.
+No notices.		Сообщений нет.
+OPEN STATUS PAGE		СТРАНИЦА СОСТОЯНИЯ
+Status page updated [WHEN]		Страница состояния обновлена [WHEN]
+Secure check failed: shown unverified		Проверка защиты не пройдена: показано без проверки
+People		Люди
+Notices		Уведомления
+Land & L$		Земля и L$
+Experiences		Приключения
+Members		Участники
+Roles		Роли
+Abilities		Права
+Banned		Забаненные
+A notice needs a subject.		Уведомлению нужна тема.
+Notice sent		Уведомление отправлено
+The contribution could not be set		Не удалось задать вклад
+Changes discarded		Изменения отменены
+Needs: [ABILITY]		Нужно право: [ABILITY]
+[COUNT] member		[COUNT] участник
+[COUNT] members		Участников: [COUNT]
+founded by [NAME]		основатель: [NAME]
+you are an owner		вы владелец
+you are a member		вы участник
+you are not a member		вы не участник
+Join		Вступить
+Active		Активная
+Activate		Активировать
+Call		Звонок
+Invite		Пригласить
+You have unsaved changes.		У вас есть несохраненные изменения.
+[COUNT] role		Ролей: [COUNT]
+[COUNT] roles		Ролей: [COUNT]
+Changes you make here are saved with Save.		Изменения здесь сохраняются кнопкой «Сохранить».
+[COUNT] notice		Уведомлений: [COUNT]
+[COUNT] notices		Уведомлений: [COUNT]
+[COUNT] experience		Приключений: [COUNT]
+[COUNT] experiences		Приключений: [COUNT]
+[COUNT] parcel		Участков: [COUNT]
+[COUNT] parcels		Участков: [COUNT]
+About		О группе
+Drop a texture		Перетащите текстуру
+No charter.		Нет устава.
+My settings		Мои настройки
+Title: [TITLE]		Титул: [TITLE]
+My title in this group		Мой титул в этой группе
+(no title)		(без титула)
+Receive group notices		Получать уведомления группы
+Receive group chat		Получать чат группы
+Show it in my profile		Показывать в моем профиле
+Open	membership	Открытая
+By invitation		По приглашению
+Membership		Членство
+Anyone can join		Вступить может любой
+Change open enrollment and fee		Менять свободный вход и взнос
+Charge a fee to join		Взимать взнос за вступление
+Content rating		Рейтинг контента
+Show in search		Показывать в поиске
+Change charter, picture and listing		Менять устав, картинку и размещение в поиске
+[COUNT], [SHOWN] shown		[COUNT], показано [SHOWN]
+No members to show.		Нет участников для показа.
+Open the People tab to load the members.		Откройте вкладку «Люди», чтобы загрузить участников.
+Member		Участник
+online		в сети
+All members		Все участники
+ROLES		РОЛИ
+Assign members to roles		Назначать участникам роли
+This group has no roles other than Everyone.		В этой группе нет ролей, кроме «Все».
+Confirm eject		Да, выкинуть
+Eject		Выкинуть
+Confirm ban		Да, забанить
+Ban		Бан
+Invite people, and give them the role:		Пригласите людей и дайте им роль:
+Choose people...		Выбрать людей...
+Send invitations		Отправить приглашения
+Send invitations ([COUNT])		Отправить приглашения ([COUNT])
+Loading the members...		Загрузка участников...
+No members.		Нет участников.
+Nobody matches the filter.		Никто не подходит под фильтр.
+ABILITIES  ([COUNT])		ПРАВА  ([COUNT])
+[COUNT] of [TOTAL]		[COUNT] из [TOTAL]
+The owners role can always do everything		Роль владельцев всегда может все
+Needs: Change what a role can do		Нужно право: изменять возможности роли
+You can only grant abilities you have yourself		Можно давать только те права, что есть у вас
+Copy role		Копир. роль
+Confirm delete		Да, удалить
+Delete role		Удалить роль
+Loading the roles...		Загрузка ролей...
+new	role	новая
+New role		Новая роль
+[COUNT] ability		Прав: [COUNT]
+[COUNT] abilities		Прав: [COUNT]
+Open a group of abilities to see which roles have each one.		Откройте группу прав, чтобы увидеть, у каких ролей есть каждое.
+no role		нет роли
+Banned residents		Забаненные жители
+[COUNT] banned		Забанено: [COUNT]
+Nobody is banned from this group.		В этой группе никто не забанен.
+Banned [DATE]		Забанен [DATE]
+Remove ban		Снять бан
+Ban someone...		Забанить...
+Past notices		Прошлые уведомления
+Needs: Receive notices		Нужно право: получать уведомления
+You need the ability to receive notices and view the history.		Нужно право получать уведомления и видеть их историю.
+Refresh		Обновить
+Loading the notices...		Загрузка уведомлений...
+This group has no notices.		В этой группе нет уведомлений.
+(no message)		(нет сообщения)
+Loading the notice...		Загрузка уведомления...
+(no subject)		(без темы)
+attachment		вложение
+Open attachment		Открыть вложение
+New notice		Новое уведомление
+You can send notices		Вы можете отправлять уведомления
+Needs: Send notices		Нужно право: отправлять уведомления
+Write a notice		Написать уведомление
+Subject		Тема
+Message		Сообщение
+Drop an inventory item here to attach it		Перетащите сюда вещь из инвентаря, чтобы вложить ее
+Send notice		Отправить
+Group experiences		Приключения группы
+Loading the experiences...		Загрузка приключений...
+This group owns no experiences.		У этой группы нет приключений.
+disabled		выключено
+suspended		приостановлено
+Open		Открыть
+Summary		Сводка
+Details		Подробности
+Sales		Продажи
+Later		Позже
+Earlier		Раньше
+Week starting [DATE]		Неделя с [DATE]
+Next stipend day [DATE]		След. выплата [DATE]
+Balance		Баланс
+Credits		Расход
+Debits		Приход
+Total		Итого
+Nothing this week.		За эту неделю ничего.
+No sales this week.		За эту неделю продаж нет.
+members only		только участники
+Join the group to see its land and L$.		Вступите в группу, чтобы видеть ее землю и L$.
+Land		Земля
+[AREA] m2 contributed		Внесено [AREA] м2
+Contributed by the members		Внесено участниками
+In use by the group		Занято группой
+Available		Доступно
+The group is using more land than its members contribute.		Группа занимает больше земли, чем внесли участники.
+Your contribution		Ваш вклад
+up to [AREA] m2		до [AREA] м2
+Group parcels		Участки группы
+Loading the parcels...		Загрузка участков...
+The group owns no land.		У группы нет земли.
+Show on map		На карте
+Group L$		L$ группы
+Filter members		Фильтр участников
+Ejected		Выкинут
+Banned	done	Забанен
+Invited [COUNT]		Приглашено: [COUNT]
+The attachment is in your inventory		Вложение в вашем инвентаре
+The server could not create the group.		Сервер не смог создать группу.
+4 to 35 characters, no space at the start.		От 4 до 35 символов, без пробела в начале.
+The name cannot start with a space.		Имя не может начинаться с пробела.
+A little longer: at least 4 characters.		Чуть длиннее: не менее 4 символов.
+Too long: at most 35 characters.		Слишком длинно: не более 35 символов.
+That name is fine.		Имя подходит.
+name		имя
+rating		рейтинг
+Group created		Группа создана
+New group		Новая группа
+GROUP CREATED		ГРУППА СОЗДАНА
+A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them.		Группа с одним участником удаляется, поэтому пригласите людей в течение 48 часов. Далее откроется информация о группе, где можно их пригласить.
+(optional)		(необязательно)
+Group name		Название группы
+Charter		Устав
+Creating this group costs		Создание этой группы стоит
+Your balance		Ваш баланс
+A group with one member is deleted: invite people within 48 hours.		Группа с одним участником удаляется: пригласите людей в течение 48 часов.
+Open Group Info		О группе
+L$ [AMOUNT] charged.		Списано L$ [AMOUNT].
+Create group for L$ [AMOUNT]		Создать группу за L$ [AMOUNT]
+Creating the group...		Создание группы...
+Still needed: [LIST]		Еще нужно: [LIST]
+Ready to create.		Все готово к созданию.
+CREATE THIS GROUP		СОЗДАТЬ ГРУППУ
+Moderate content, anyone can join		Умеренный контент, вступить может любой
+Moderate content, by invitation		Умеренный контент, по приглашению
+General content, anyone can join		Общий контент, вступить может любой
+General content, by invitation		Общий контент, по приглашению
+[SUMMARY], joining costs L$ [AMOUNT]		[SUMMARY], взнос за вступление L$ [AMOUNT]
+Pay L$ [AMOUNT] and create		Заплатить L$ [AMOUNT] и создать
+Back		Назад
+RECEIVED ITEMS		ПОЛУЧЕННЫЕ ВЕЩИ
+MARK ALL SEEN		ВСЕ ПРОСМОТРЕНЫ
+[COUNT] NEW		НОВЫХ: [COUNT]
+All items		Все вещи
+Recent		Недавние
+Worn		Надето
+Favourites		Избранное
+Everything in your inventory		Все в вашем инвентаре
+What arrived or changed lately		Недавно полученное или измененное
+What you are wearing		То, что на вас надето
+Items you marked as favourites		Вещи, отмеченные как избранные
+Creator		Создатель
+Gestures		Жесты
+Notecards		Заметки
+Scripts		Скрипты
+Clothing		Одежда
+Landmarks		Закладки
+Calling cards		Визитки
+Search: [NAME]		Поиск: [NAME]
+Colour scheme of the S24 windows		Цветовая схема окон S24
+New window		Новое окно
+Open another Inventory window		Открыть еще одно окно инвентаря
+Normal		Обычные
+Roomy		Просторные
+Rows: [NAME]		Строки: [NAME]
+Row height of the item lists		Высота строк в списках вещей
+What the search box looks in. Click to change.		Где ищет поле поиска. Щелкните, чтобы сменить.
+Calling card		Визитка
+Gesture		Жест
+Landmark		Закладка
+Material		Материал
+Notecard		Заметка
+Object		Объект
+Script		Скрипт
+Texture		Текстура
+Snapshot		Снимок
+FILTERS		ФИЛЬТРЫ
+ITEM TYPES		ТИПЫ ВЕЩЕЙ
+NONE		НИЧЕГО
+SHOW		ПОКАЗАТЬ
+Always show empty folders		Всегда показывать пустые папки
+Created by me		Созданные мной
+Created by others		Созданные другими
+Folders with nothing in them stay in the list		Папки без содержимого остаются в списке
+TIME		ВРЕМЯ
+Since logoff		С выхода
+Only what has arrived since you logged off		Только то, что пришло после вашего выхода
+OR		ИЛИ
+NEWER THAN		НОВЕЕ, ЧЕМ
+OLDER THAN		СТАРШЕ, ЧЕМ
+HOURS		ЧАСЫ
+Showing all types		Показаны все типы
+Showing no types		Типы не показаны
+Showing [COUNT] of [TOTAL] types		Показано типов: [COUNT] из [TOTAL]
+made by anyone		созданы кем угодно
+made by you		созданы вами
+made by others		созданы другими
+made by nobody		созданы никем
+since logoff		с выхода
+[COUNT] day		[COUNT] дн.
+[COUNT] hour		[COUNT] ч
+[COUNT] hours		[COUNT] ч
+older than [TIME]		старше [TIME]
+newer than [TIME]		новее [TIME]
+empty folders shown		пустые папки показаны
+RESET		СБРОС
+Show everything again		Снова показать все
+CLOSE		ЗАКРЫТЬ
+Keep the filter		Оставить фильтр
+Nothing matches this filter		Фильтру ничего не соответствует
+The list is filtered		Список отфильтрован
+Showing everything		Показано все
+FOLDERS IN THE MULTI-FOLDER VIEW		ПАПКИ В МНОГОПАПОЧНОМ ВИДЕ
+Double-click on a folder		Двойной щелчок по папке
+Expand and collapse		Развернуть и свернуть
+Opens it where it is		Открывается на месте
+Opens the folder alone		Открывает только эту папку
+Switch view		Сменить вид
+Goes to single-folder		Переход к одной папке
+FOLDERS IN THE SINGLE-FOLDER VIEW		ПАПКИ В ОДНОПАПОЧНОМ ВИДЕ
+Stay in this window		Остаться в этом окне
+The window follows you in		Окно переходит в папку
+Each folder gets its own		У каждой папки свое окно
+SHOW IN INVENTORY AND FIND ORIGINAL		«ПОКАЗАТЬ В ИНВЕНТАРЕ» И «НАЙТИ ОРИГИНАЛ»
+Where the item is shown		Где показывать вещь
+Main window		Главное окно
+Scrolls to it in the tree		Прокрутка к ней в дереве
+New single-folder window		Новое окно одной папки
+Opens its folder alone		Открывает только ее папку
+AVATAR ATTACHMENTS		ПРИСОЕДИНЯЕМЫЕ ВЕЩИ
+Pressing enter or double clicking on one		Enter или двойной щелчок по вещи
+Add (recommended)		Добавить (совет)
+Keeps what is on that point		Сохраняет то, что на этой точке
+Wear		Надеть
+Replaces what is on that point		Заменяет то, что на этой точке
+INVENTORY SETTINGS		НАСТРОЙКИ ИНВЕНТАРЯ
+FAVORITES		ИЗБРАННОЕ
+Star on favorite items		Звезда на избранных вещах
+Star on folders containing a favorite		Звезда на папках с избранным
+Colored text		Цветной текст
+My Favorite Outfit		Мой любимый костюм
+Folder with a favorite inside		Папка с избранным внутри
+OK		OK
+Every choice applies as you click		Выбор применяется сразу по щелчку
+COPY		КОПИР.
+CONTENTS		СОДЕРЖИМОЕ
+ORIGINAL		ОРИГИНАЛ
+TEXTURE		ТЕКСТУРА
+CALLING CARD		ВИЗИТКА
+LANDMARK		ЗАКЛАДКА
+CLOTHING		ОДЕЖДА
+OBJECT		ОБЪЕКТ
+NOTECARD		ЗАМЕТКА
+SCRIPT		СКРИПТ
+BODY PART		ЧАСТЬ ТЕЛА
+MESH		МЕШ
+SETTINGS		НАСТРОЙКИ
+MATERIAL		МАТЕРИАЛ
+READ ONLY		ТОЛЬКО ЧТЕНИЕ
+OWNER		ВЛАДЕЛЕЦ
+CREATOR		СОЗДАТЕЛЬ
+ACQUIRED		ПОЛУЧЕНО
+EXPERIENCE		ПРИКЛЮЧЕНИЕ
+PERMISSIONS		РАЗРЕШЕНИЯ
+YOU CAN		ВАМ МОЖНО
+MODIFY		ИЗМЕНЯТЬ
+TRANSFER		ПЕРЕДАВАТЬ
+NEXT OWNER		СЛЕД. ВЛАДЕЛЕЦ
+who gets it from you		тот, кто получит это от вас
+ANYONE		ВСЕМ
+can copy it, no need to ask		могут копировать без спроса
+GROUP		ГРУППА
+share: modify, move and copy		доступ: изменять, перемещать и копировать
+SALE		ПРОДАЖА
+FOR SALE		ПРОДАЕТСЯ
+PRICE  L$		ЦЕНА  L$
+Price is L$0: this gives it away		Цена L$0: вещь отдается даром
+Loading the item		Загрузка вещи
+You cannot modify this item: what is locked stays locked		Эту вещь нельзя изменить: заблокированное остается заблокированным
+Changes save as you make them		Изменения сохраняются сразу
+About Land		О земле
+ABOUT LAND		О ЗЕМЛЕ
+COPY SLURL		КОПИР. SLURL
+Copy this parcel's SLurl		Копировать SLurl этого участка
+Show this parcel on the World Map		Показать этот участок на карте мира
+FOR SALE L$[PRICE]		ПРОДАЕТСЯ L$[PRICE]
+NOT FOR SALE		НЕ ПРОДАЕТСЯ
+(location hidden)		(место скрыто)
+(hidden)		(скрыто)
+Close this tab		Закрыть эту вкладку
++ ADD		+ ДОБАВИТЬ
+Add the parcel you are standing on		Добавить участок, на котором вы стоите
+You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit.		Вы не в этом регионе и не рядом, поэтому участок отсюда нельзя ни прочитать, ни изменить. Это сведения с вашего последнего визита.
+TELEPORT THERE		ТЕЛЕПОРТ ТУДА
+Teleport to this parcel		Телепортироваться на этот участок
+SHOW ON MAP		НА КАРТЕ
+Show on the World Map		Показать на карте мира
+This land has changed since your last visit.		Эта земля изменилась с вашего последнего визита.
+No answer from the region yet.		Регион пока не ответил.
+Fetching this parcel...		Получение данных участка...
+It may have been split, joined or replaced.		Возможно, его разделили, объединили или заменили.
+Nothing can be changed until it arrives.		Пока они не получены, ничего изменить нельзя.
+SHOW WHAT IS THERE		ЧТО ТАМ СЕЙЧАС
+Show the parcel now at this place and point the tab at it		Показать участок, который теперь на этом месте, и привязать вкладку к нему
+ASK AGAIN		ЗАПРОСИТЬ СНОВА
+Ask the region again		Снова запросить регион
+MARKETPLACE		ТОРГОВАЯ ПЛОЩАДКА
+[COUNT] listing, [LISTED] listed		Товаров: [COUNT], выставлено: [LISTED]
+[COUNT] listings, [LISTED] listed		Товаров: [COUNT], выставлено: [LISTED]
+MINES		МИНЫ
+New game		Новая игра
+Size: [SIZE]		Размер: [SIZE]
+Level: [LEVEL]		Уровень: [LEVEL]
+BOOM		БУМ
+CLEARED		РАЗМИНИРОВАНО
+Easy		Легко
+Hard		Трудно
+Click to reveal, right-click or hold to flag. First click is always safe.		Щелчок открывает, правый щелчок или удержание ставит флаг. Первый щелчок всегда безопасен.
+Boom! Game over - New Game to try again.		Бум! Игра окончена - нажмите «Новая игра».
+You win! Time: [SECONDS]s		Вы выиграли! Время: [SECONDS] с
+BEST [SECONDS]s		РЕКОРД [SECONDS] с
+BEST --		РЕКОРД --
+WALK / RUN / FLY		ХОДЬБА / БЕГ / ПОЛЕТ
+Turning left		Поворот влево
+Forward	movement	Вперед
+Turning right		Поворот вправо
+Up	movement	Вверх
+Stepping left		Шаг влево
+Back	movement	Назад
+Stepping right		Шаг вправо
+Down	movement	Вниз
+[MOVES] (until pressed again)		[MOVES] (до повторного нажатия)
+You are sitting.		Вы сидите.
+Flying, not moving.		Полет без движения.
+Standing still.		Вы стоите на месте.
+HOLD		УДЕРЖ.
+MOMENTARY		ПО УДЕРЖАНИЮ
+CAM		КАМ.
+CAMERA CONTROLS		УПРАВЛЕНИЕ КАМЕРОЙ
+CAMERA		КАМЕРА
+SIZE [SIZE]		РАЗМЕР [SIZE]
+Momentary: moves only while held		По удержанию: движение, только пока нажато
+TOG		ПЕРЕКЛ.
+TOGGLE		ПЕРЕКЛЮЧАТЕЛЬ
+Toggle: press to start, press again to stop		Переключатель: нажать для старта, еще раз для остановки
+Camera controls		Управление камерой
+SIZE		РАЗМЕР
+Next window size		Следующий размер окна
+STAND UP		ВСТАТЬ
+STOP FLYING		ПРЕКРАТИТЬ ПОЛЕТ
+STOP	movement	СТОП
+WALK	movement	ХОДЬБА
+RUN	movement	БЕГ
+FLY	movement	ПОЛЕТ
+Walking mode		Режим ходьбы
+Running mode		Режим бега
+Flying mode		Режим полета
+Fly forward		Лететь вперед
+Run forward		Бежать вперед
+Walk forward		Идти вперед
+Step left		Шаг влево
+Fly back		Лететь назад
+Run back		Бежать назад
+Walk back		Идти назад
+Step right		Шаг вправо
+TEXT		ТЕКСТ
+WRAP		ПЕРЕНОС
+STYLE: [NAME]		СТИЛЬ: [NAME]
+LOADING NOTECARD...		ЗАГРУЗКА ЗАМЕТКИ...
+THIS NOTECARD COULD NOT BE LOADED		НЕ УДАЛОСЬ ЗАГРУЗИТЬ ЗАМЕТКУ
+[COUNT] / [MAX] characters		Символов: [COUNT] / [MAX]
+[COUNT] line		Строк: [COUNT]
+[COUNT] lines		Строк: [COUNT]
+[COUNT] embedded item		Вложенных вещей: [COUNT]
+[COUNT] embedded items		Вложенных вещей: [COUNT]
+unsaved changes		не сохранено
+saved		сохранено
+Nothing to save		Нечего сохранять
+EDIT OUTSIDE		ВНЕШНИЙ РЕД.
+In your text editor		В вашем текстовом редакторе
+Move it to the trash		Переместить в корзину
+Not for this notecard		Недоступно для этой заметки
+The notecard could not be loaded		Не удалось загрузить заметку
+Fetching the notecard		Получение заметки
+You do not have permission to edit this notecard		У вас нет разрешения изменять эту заметку
+You have unsaved changes		Есть несохраненные изменения
+Notecard loaded		Заметка загружена
+Nearby		Рядом
+Friends		Друзья
+Groups		Группы
+Blocked		Черный список
+Recent speakers		Недавно говорили
+Recent arrival		Новые рядом
+Age		Возраст
+Most recent		Самые новые
+Type		Тип
+SORT BY		СОРТИРОВКА
+RANGE		РАДИУС
+People icons		Значки людей
+Group icons		Значки групп
+Permissions you have granted		Выданные вами разрешения
+Radar		Радар
+Conversation log		Журнал разговоров
+[COUNT] within [RANGE] m		[COUNT] в радиусе [RANGE] м
+Add friend		Добавить в друзья
+[COUNT] of [TOTAL] online		В сети: [COUNT] из [TOTAL]
+Create		Создать
+[COUNT] of [LIMIT] groups		Групп: [COUNT] из [LIMIT]
+People you talked to or stood near lately		Те, с кем вы недавно говорили или стояли рядом
+Block resident		Блок. жителя
+Block object		Блок. объект
+[COUNT] of [LIMIT]		[COUNT] из [LIMIT]
+Filter groups		Фильтр групп
+Filter blocked		Фильтр списка
+Filter people		Фильтр людей
+Rotate		Вращать
+Rings		Кольца
+Parcel lines		Границы участков
+rings every [RANGE] m		кольца через [RANGE] м
+Pay		Заплатить
+Offer TP		Дать ТП
+Request TP		Просить ТП
+Share		Поделиться
+[RANGE] m away		в [RANGE] м
+account [AGE] old		аккаунту [AGE]
+here [TIME]		здесь [TIME]
+last seen [TIME] ago		видели [TIME] назад
+WHAT YOU SHARE WITH THEM		ЧТО ВЫ РАЗРЕШИЛИ
+See when I am online		Видеть, когда я в сети
+See me on the map		Видеть меня на карте
+Edit my objects		Изменять мои объекты
+Remove friend		Удалить из друзей
+Invite to group		Пригласить в группу
+Unblock		Разблокировать
+Block		Заблокировать
+copy key		копир. ключ
+No group is active, so no group tag shows beside your name.		Активной группы нет, поэтому тег группы рядом с именем не показан.
+Activate none		Без активной
+1 member		1 участник
+Info		Инфо
+YOUR SETTINGS FOR THIS GROUP		ВАШИ НАСТРОЙКИ ЭТОЙ ГРУППЫ
+Leave group		Покинуть группу
+WHAT IS BLOCKED		ЧТО БЛОКИРУЕТСЯ
+Text chat		Текстовый чат
+Particles		Частицы
+Object sounds		Звуки объектов
+No one is near you.		Рядом никого нет.
+You have no friends yet.		У вас пока нет друзей.
+You are not in any groups.		Вы не состоите в группах.
+No one yet.		Пока никого.
+Nobody is blocked.		Никто не заблокирован.
+Nothing matches the filter.		Фильтру ничего не соответствует.
+ONLINE		В СЕТИ
+OFFLINE		НЕ В СЕТИ
+Can see when you are online		Видит, когда вы в сети
+Can see you on the map		Видит вас на карте
+Can edit your objects		Может изменять ваши объекты
+[PERMISSION]: no		[PERMISSION]: нет
+active		активно
+sounds		звуки
+particles		частицы
+text		текст
+voice		голос
+Resident		Житель
+External		Внешний
+Copied avatar key		Ключ аватара скопирован
+Visited		Посещенные
+Here		Здесь
+sorted by name		по имени
+sorted by distance		по расстоянию
+sorted by newest		сначала новые
+Sorted by name		По имени
+Sorted by distance		По расстоянию
+Sorted by newest		Сначала новые
+Today		Сегодня
+Yesterday		Вчера
+Last 7 days		Последние 7 дней
+Older		Раньше
+here		здесь
+Favorites		Избранное
+finding where it is...		определяем, где это...
+New folder		Новая папка
+Landmark the place you are in		Сделать закладку на этом месте
+Sort		Сорт.
+1 landmark		1 закладка
+[COUNT] landmarks		Закладок: [COUNT]
+1 visited		1 посещенное
+[COUNT] visited		Посещенных: [COUNT]
+The place you are in		Место, где вы находитесь
+Edit		Изменить
+Landmark this		В закладки
+Remove		Удалить
+No landmarks yet. Use + to landmark the place you are in.		Закладок пока нет. Нажмите +, чтобы добавить место, где вы находитесь.
+No landmarks match.		Нет подходящих закладок.
+Nothing visited yet.		Посещенных мест пока нет.
+Nothing visited matches.		Среди посещенных нет подходящих.
+Confirm clear history		Да, очистить историю
+Folder		Папка
+Position		Позиция
+Confirm remove		Да, удалить
+A place can be landmarked only where you are standing now		Закладку на место можно сделать, только стоя на нем
+Waiting for the parcel...		Ожидание участка...
+Group owned		Земля группы
+Owner		Владелец
+Area		Площадь
+Prims		Примы
+[USED] of [MAX]		[USED] из [MAX]
+For sale		Продается
+No		Нет
+Fly		Полет
+Build		Стройка
+Push		Толчки
+Damage		Урон
+See avatars		Видно аватаров
+Safe		Без урона
+Landmark here		Закладка здесь
+Parcel info		Об участке
+Landmarked		В закладках
+Search places		Поиск мест
+Teleporting to [NAME]		Телепортация: [NAME]
+Where this landmark is has not loaded yet		Расположение этой закладки еще не загружено
+Link copied		Ссылка скопирована
+Landmark moved to the trash		Закладка перемещена в корзину
+Removed from the history		Удалено из истории
+History cleared		История очищена
+This place is already a landmark		Это место уже есть в закладках
+Landmark created		Закладка создана
+Removed from the favourites bar		Удалено из панели избранного
+Added to the favourites bar		Добавлено на панель избранного
+Folder created		Папка создана
+(none)		(нет)
+Public		Общедоступно
+[AVAILABLE] available, [ALLOCATED] allocated		доступно [AVAILABLE], выделено [ALLOCATED]
+All residents		Все жители
+Can be changed		Можно изменить
+Cannot be changed		Нельзя изменить
+Cannot be resold		Нельзя перепродать
+Can be resold		Можно перепродать
+Not for sale		Не продается
+Anyone		Все
+(unnamed)		(без имени)
+[BILLABLE] of [ACTUAL] m2		[BILLABLE] из [ACTUAL] м2
+This place's details are not available from the server right now.		Сервер сейчас не дает сведения об этом месте.
+Loading the details...		Загрузка сведений...
+YOU ARE HERE		ВЫ ЗДЕСЬ
+Edit landmark		Изменить закладку
+Create pick		Создать подборку
+My landmark		Моя закладка
+Notes		Заметки
+No notes.		Нет заметок.
+unknown		неизвестно
+Made [DATE] by [NAME]		Создано [DATE], автор: [NAME]
+Revert		Вернуть
+Parcel		Участок
+[COUNT] of 8 allowed		[COUNT] из 8 разрешенных
+[AREA], traffic [TRAFFIC]		[AREA], посещаемость [TRAFFIC]
+Traffic		Посещаемость
+Terraform		Терраформинг
+Subdivide		Разделять
+Resale		Перепродажа
+Sale to		Кому продается
+Region and estate		Регион и землевладение
+Region		Регион
+Rating		Рейтинг
+Estate		Землевладение
+Estate rating		Рейтинг землевладения
+Estate owner		Хозяин землевладения
+No covenant for this estate.		У этого землевладения нет соглашения.
+Loading the covenant...		Загрузка соглашения...
+Covenant		Соглашение
+PLACE		МЕСТО
+VISITED PLACE		ПОСЕЩЕННОЕ МЕСТО
+Landmark saved		Закладка сохранена
+Bio		О себе
+Feed		Лента
+Picks		Подборка
+Classifieds		Объявления
+Real Life		Реальная жизнь
+Data		Данные
+Charter Member		Учредитель
+Beta Tester		Бета-тестер
+Internal		Служебный
+Complimentary		Бесплатный
+Beta Lifetime		Бета навсегда
+Lifetime		Пожизненный
+Beta		Бета
+Trial		Пробный
+Saved your about text		Текст о себе сохранен
+Saved your real life text		Текст о реальной жизни сохранен
+Saved your notes		Ваши заметки сохранены
+This pick is still loading		Эта подборка еще загружается
+Pick created		Подборка создана
+Pick saved		Подборка сохранена
+Pick deleted		Подборка удалена
+Cannot save: the profile service is not available yet		Нельзя сохранить: служба профилей пока недоступна
+SELECT PHOTO		ВЫБОР ФОТО
+SELECT REAL LIFE PHOTO		ФОТО ИЗ РЕАЛЬНОЙ ЖИЗНИ
+SELECT PICK PICTURE		КАРТИНКА ПОДБОРКИ
+Picture changed		Картинка изменена
+Change		Сменить
+Compact size		Компактный размер
+Normal size		Обычный размер
+Full size		Полный размер
+Change the colour scheme		Сменить цветовую схему
+Online now		Сейчас в сети
+Born [DATE]		Дата рождения: [DATE]
+With [NAME]		С [NAME]
+Edit profile		Изменить профиль
+More		Еще
+Copy		Копировать
+Copy SLurl		Копир. SLurl
+Copy texture ID		Копир. ID текстуры
+Edit pick		Изменить
+Edit classified		Изменить объявление
+Close		Закрыть
+Loading the profile...		Загрузка профиля...
+No about text.		Нет текста о себе.
+About me		Обо мне
+[COUNT] character		Символов: [COUNT]
+[COUNT] characters		Символов: [COUNT]
+Account		Аккаунт
+YEARS		ЛЕТ
+Born		Дата рождения
+SL birthday		День рождения в SL
+Partner		Партнер
+Not shown		Не показано
+[YEARS] years, [MONTHS] months		лет: [YEARS], мес.: [MONTHS]
+today		сегодня
+in [COUNT] day		через [COUNT] дн.
+in [COUNT] days		через [COUNT] дн.
+Show my profile in search results		Показывать мой профиль в поиске
+Hide my age		Скрыть мой возраст
+What you share		Что вы разрешили
+friend rights		права друга
+They can see when I am online		Этот человек видит, когда я в сети
+They can see me on the map		Этот человек видит меня на карте
+They can edit my objects		Этот человек может изменять мои объекты
+Groups in common		Общие группы
+None.		Нет.
+[COUNT], [HIDDEN] hidden from your profile		[COUNT], скрыто из вашего профиля: [HIDDEN]
+Not in any groups, or they are hidden.		Не состоит в группах, или они скрыты.
+Web feed		Веб-лента
+Open externally		Открыть вовне
+New pick		Новая подборка
+No place		Нет места
+Delete pick		Удалить подборку
+No picks.		Нет подборок.
+No classifieds.		Нет объявлений.
+No real life text.		Нет текста о реальной жизни.
+Real life		Реальная жизнь
+Edit text		Изменить текст
+You have not written any notes about this person.		Вы не писали заметок об этом человеке.
+My notes		Мои заметки
+only you can see these		видите только вы
+Allow Publish		Разрешить публикацию
+Mature Publish		Умеренная публикация
+Payment Identified		Платежные данные есть
+Payment Transacted		Платежи проводились
+Age Verified		Возраст подтвержден
+Basic information		Основные сведения
+Avatar ID		ID аватара
+Display name		Экранное имя
+User name		Имя пользователя
+Legacy name		Старое имя
+Born on		Дата рождения
+Account age		Возраст аккаунта
+Age hidden		Возраст скрыт
+Yes		Да
+Account type		Тип аккаунта
+Caption		Подпись
+Flags		Флаги
+Raw flags		Флаги без обработки
+Decoded		Расшифровка
+Profile content		Содержимое профиля
+Second Life image		Картинка Second Life
+About text		Текст о себе
+(empty)		(пусто)
+Real life image		Картинка из реальной жизни
+Real life text		Текст о реальной жизни
+Partner ID		ID партнера
+Partner name		Имя партнера
+Web and notes		Веб и заметки
+Profile URL		URL профиля
+Your notes		Ваши заметки
+Groups ([COUNT])		Группы ([COUNT])
+[NAME] (hidden)		[NAME] (скрыта)
+Powers		Полномочия
+Picks ([COUNT])		Подборки ([COUNT])
+Pick		Подборка
+Snapshot ID		ID снимка
+Classifieds ([COUNT])		Объявления ([COUNT])
+Classified		Объявление
+Price		Цена
+Everything the server sends		Все, что присылает сервер
+Copy all as text		Копир. все как текст
+Copy as JSON		Копир. как JSON
+Copy as Markdown		Копир. как Markdown
+Click any row to copy its value.		Щелкните строку, чтобы скопировать значение.
+Copy section		Копир. раздел
+less		меньше
+more		еще
+[NAME] - profile picture		[NAME] - картинка профиля
+[NAME] - real life picture		[NAME] - картинка из реальной жизни
+Copied display name		Экранное имя скопировано
+Copied user name		Имя пользователя скопировано
+Copied about text		Текст о себе скопирован
+Open in the classic profile		Открыть в классическом профиле
+Offer teleport		Предложить телепорт
+Request teleport		Запросить телепорт
+Invite to a group		Пригласить в группу
+Show on the map		Показать на карте
+Report		Пожаловаться
+Avatar key		Ключ аватара
+Profile link		Ссылка на профиль
+Name and key		Имя и ключ
+Real life picture removed		Картинка из реальной жизни удалена
+Copied [WHAT]		Скопировано: [WHAT]
+Copied all fields as text		Все поля скопированы как текст
+Copied all fields as JSON		Все поля скопированы как JSON
+Copied all fields as Markdown		Все поля скопированы как Markdown
+Copied SLurl		SLurl скопирован
+Copied texture ID		ID текстуры скопирован
+Copied profile link		Ссылка на профиль скопирована
+Copied name and key		Имя и ключ скопированы
+GO TO		ПЕРЕЙТИ
+INSERT		ВСТАВИТЬ
+HELP		СПРАВКА
+LOAD FILE		ИЗ ФАЙЛА
+SAVE FILE		В ФАЙЛ
+REVERT		ВЕРНУТЬ
+SMALL		МЕЛКИЙ
+DEFAULT		ОБЫЧНЫЙ
+MEDIUM		СРЕДНИЙ
+LARGE		КРУПНЫЙ
+HUGE		ОГРОМНЫЙ
+LSL · LEGACY		LSL · СТАРЫЙ
+IN USE		ВЫБРАНО
+RUNNING		РАБОТАЕТ
+STOPPED		ОСТАНОВЛЕН
+inside the object: [NAME]		внутри объекта: [NAME]
+in your inventory: [PATH]		в вашем инвентаре: [PATH]
+CODE		КОД
+LINES		СТРОКИ
+THEME: [NAME]		ТЕМА: [NAME]
+Ln [LINE], Col [COLUMN]		Стр [LINE], стб [COLUMN]
+read only		только чтение
+COMPILER		КОМПИЛЯТОР
+Compile and save		Компилировать и сохранить
+VS Code or your editor		VS Code или ваш редактор
+Not for this script		Недоступно для этого скрипта
+Restart the script		Перезапустить скрипт
+choose an experience		выберите приключение
+Compile failed: [COUNT] error		Ошибка компиляции, ошибок: [COUNT]
+Compile failed: [COUNT] errors		Ошибка компиляции, ошибок: [COUNT]
+You do not have permission to edit this script		У вас нет разрешения изменять этот скрипт
+CAPTURE		СЪЕМКА
+LOOK		ВИД
+OUTPUT		ВЫВОД
+SEQUENCE		СЕРИЯ
+THIRDS		ТРЕТИ
+GOLDEN		ЗОЛОТАЯ
+DIAGONALS		ДИАГОНАЛИ
+CENTRE		ЦЕНТР
+SAFE 16:9		ЗОНА 16:9
+9:16 REEL		9:16 РИЛС
+1:1 SQUARE		1:1 КВАДРАТ
+2.39:1 CINE		2.39:1 КИНО
+WINDOW		ОКНО
+as it is now		как сейчас
+HUDs		HUD
+L$ balance		Баланс L$
+No post-processing		Без постобработки
+Freeze frame		Стоп-кадр
+Auto-refresh		Автообновление
+DISK		ДИСК
+INVENTORY		ИНВЕНТАРЬ
+E-MAIL		ПОЧТА
+SNAPSHOT STUDIO		СТУДИЯ СНИМКОВ
+UPSCALED		УВЕЛИЧЕНО
+TRUE DETAIL		БЕЗ УВЕЛИЧЕНИЯ
+WORKING...		РАБОТАЮ...
+save to disk		сохранить на диск
+save to inventory		сохранить в инвентарь
+post to your profile feed		опубликовать в ленте профиля
+send as e-mail		отправить по почте
+Refresh the picture first		Сначала обновите картинку
+SAVE AS		СОХРАНИТЬ КАК
+choose a file		выбрать файл
+Ready  -  [WIDTH] x [HEIGHT]		Готово  -  [WIDTH] x [HEIGHT]
+Rendering the picture...		Создание картинки...
+Take the picture again		Снять заново
+Red marks show where the picture is blown out to pure white		Красные метки показывают пересвет до чистого белого
+Hold the mouse over the picture to see its real pixels six times larger		Наведите мышь на картинку, чтобы увидеть ее настоящие пиксели в шестикратном увеличении
+Show the [GUIDE] guide over the picture		Показывать на картинке сетку «[GUIDE]»
+Take a 360 degree snapshot		Сделать снимок 360 градусов
+Set the picture to the window as it is now		Задать размер картинки как у окна сейчас
+Set the picture to [SIZE]		Задать размер картинки: [SIZE]
+GUIDES		СЕТКИ
+LOUPE		ЛУПА
+CLIP	clipping marks	ПЕРЕСВЕТ
+HISTOGRAM		ГИСТОГРАММА
+clipped [PERCENT]		пересвет [PERCENT]
+Aspect		Пропорции
+Megapixels		Мегапиксели
+File	snapshot size	Файл
+DETAIL		ДЕТАЛИЗАЦИЯ
+Window		Окно
+Rendered		Рендер
+window size, scaled		размер окна, растянут
+real pixels		настоящие пиксели
+Look		Вид
+raw (no post)		без обработки
+with post		с обработкой
+Limit		Предел
+window size (UI/HUD)		размер окна (UI/HUD)
+none	limit	нет
+Width		Ширина
+Height		Высота
+Keep proportions		Сохранять пропорции
+Layer		Слой
+COLOUR		ЦВЕТ
+DEPTH		ГЛУБИНА
+FILTER		ФИЛЬТР
+No Filter		Без фильтра
+EXPOSURE		ЭКСПОЗИЦИЯ
+Exposure		Экспозиция
+FORMAT		ФОРМАТ
+Format is fixed for this destination.		Для этого назначения формат фиксирован.
+Quality applies to JPEG.		Качество действует для JPEG.
+BURST		СЕРИЯ
+Shots		Кадров
+Every (s)		Интервал (с)
+Exposure bracket		Брекетинг экспозиции
+EV step		Шаг EV
+START BURST		НАЧАТЬ СЕРИЮ
+CAMERA SWEEP		ПРОЛЕТ КАМЕРЫ
+SET A		ЗАДАТЬ A
+SET B		ЗАДАТЬ B
+Frames		Кадры
+LINEAR	easing	ЛИНЕЙНО
+IN	easing	ВХОД
+OUT	easing	ВЫХОД
+IN/OUT	easing	ВХОД/ВЫХОД
+RENDER SWEEP		СНЯТЬ ПРОЛЕТ
+DESTINATION		НАЗНАЧЕНИЕ
+Saves to		Сохраняется в
+your Pictures folder, you choose with Save As		вашу папку «Изображения», по выбору через «Сохранить как»
+Include location		Включить расположение
+To	e-mail	Кому
+Your name		Ваше имя
+Subject	e-mail	Тема
+New deal. Click a card to select it, or click Stock to draw.		Новый расклад. Щелкните карту, чтобы выбрать ее, или колоду, чтобы взять.
+You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)		Вы выиграли! Все 52 карты собраны. Счет: [SCORE]  («Новая игра» - играть снова.)
+No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)		Ходов нет. Собрано карт: [COUNT]/52 ([PERCENT]). Счет: [SCORE]  («Новая игра» - играть снова.)
+Card selected - click a column or foundation to move it (or click it again to deselect).		Карта выбрана - щелкните колонку или дом, чтобы переложить (или снова карту, чтобы снять выбор).
+Click a card to select it, or Stock to draw 3 (recycles when empty).		Щелкните карту, чтобы выбрать ее, или колоду, чтобы взять 3 (пустая перезаряжается).
+SCORE		СЧЕТ
+MOVES		ХОДЫ
+PLAYED		ИГРЫ
+WON		ПОБЕДЫ
+CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3		КАРТА, ЗАТЕМ КОЛОНКА  |  ДВОЙНОЙ ЩЕЛЧОК - НАВЕРХ  |  ИЗ КОЛОДЫ ПО 3
+UNAVAILABLE		НЕДОСТУПНО
+AUDIO ENGINE OFF		ЗВУК ОТКЛЮЧЕН
+Only you hear it		Слышите только вы
+Everyone nearby hears it		Слышат все рядом
+known after the first play		узнаем после первого проигрывания
+LENGTH		ДЛИНА
+ASSET		АССЕТ
+COPIED		СКОПИРОВАНО
+RIGHTS		ПРАВА
+COPY	permission	КОПИР.
+MOD	permission	ИЗМЕН.
+TRANS	permission	ПЕРЕД.
+Audio engine is off. Turn sound on in Preferences.		Звуковой движок выключен. Включите звук в настройках.
+Triggered for everyone nearby		Запущен для всех рядом
+Playing on your machine only		Играет только на вашем компьютере
+Audio engine ready, sound cached		Звуковой движок готов, звук в кэше
+Audio engine ready, loads on first play		Звуковой движок готов, загрузка при первом проигрывании
+FPS		FPS
+Frame time		Время кадра
+Worst frame		Худший кадр
+CPU time		Время ЦП
+GPU time		Время ГП
+UDP data in		Вход. данные UDP
+Packet loss		Потери пакетов
+Ping (sim)		Пинг (сим)
+Triangles		Треугольники
+Cached objects		Объектов в кэше
+New objects		Новых объектов
+Object cache hits		Попадания в кэш объектов
+Occlusion queries		Запросы перекрытия
+Occluded objects		Перекрытые объекты
+Cache hits		Попадания в кэш
+Cache read latency		Задержка чтения кэша
+Bound memory		Привязанная память
+Decode backlog		Очередь декодирования
+Fetch requests		Запросы загрузки
+Packets in		Входящие пакеты
+Packets out		Исходящие пакеты
+Asset		Ассеты
+Layers		Слои
+Actual in		Фактически вход
+Actual out		Фактически выход
+Time dilation		Замедление времени
+Sim FPS		FPS сима
+Physics FPS		FPS физики
+Main agents		Основные агенты
+Active objects		Активные объекты
+Active scripts		Активные скрипты
+Scripts run		Выполнено скриптов
+Script events		События скриптов
+Sim frame time		Время кадра сима
+Physics time		Время на физику
+Script time		Время на скрипты
+Pending downloads		Ожидающие загрузки
+Process memory		Память процесса
+VRAM		VRAM
+KVRAM cache		Кэш KVRAM
+VRAM headroom		Запас VRAM
+FREE		СВОБ.
+RECEIVING THE FULL IMAGE		ПОЛУЧЕНИЕ ПОЛНОЙ КАРТИНКИ
+RECEIVING		ПОЛУЧЕНИЕ
+ASSET MISSING		АССЕТ ОТСУТСТВУЕТ
+ALPHA GRID		СЕТКА АЛЬФЫ
+FIT		ВПИСАТЬ
+GRAY		СЕРЫЙ
+GRAY + ALPHA		СЕРЫЙ + АЛЬФА
+full detail		полная детализация
+detail [LEVEL] of [COUNT]		детализация [LEVEL] из [COUNT]
+VIEW AS		ПОКАЗАТЬ
+Write the full image to a file		Записать полную картинку в файл
+Saving, receiving the image		Сохранение, получение картинки
+Asset not available		Ассет недоступен
+Available when loaded		Доступно после загрузки
+Needs full permissions		Нужны полные права
+COPY TO INVENTORY		КОПИЯ В ИНВЕНТАРЬ
+Take a copy of this texture		Взять копию этой текстуры
+Keep it and close		Оставить и закрыть
+DISCARD		СБРОСИТЬ
+The asset is missing or has not arrived		Ассет отсутствует или еще не получен
+Receiving the full image to save it		Получение полной картинки для сохранения
+Receiving the image		Получение картинки
+File saved		Файл сохранен
+From an object, take a copy to keep it		Из объекта: возьмите копию, чтобы оставить
+Save is locked: you do not have full permissions		Сохранение заблокировано: у вас нет полных прав
+Showing a reduced detail level, the rest is still arriving		Показана сниженная детализация, остальное еще загружается
+Full image loaded		Картинка загружена полностью
+Shadows: sun and moon only		Тени: только солнце и луна
+Lamps stop casting shadows.		Лампы перестают отбрасывать тени.
+Shadows off		Тени выключены
+Nothing casts a shadow.		Ничто не отбрасывает тень.
+Draw distance [FROM] m to [TO] m		Дальность прорисовки: с [FROM] м до [TO] м
+Far scenery disappears sooner.		Дальние пейзажи пропадают раньше.
+Screen-space reflections off		Экранные отражения выключены
+Water and shiny floors reflect less.		Вода и блестящие полы отражают меньше.
+Depth of field off		Глубина резкости выключена
+The background is no longer blurred.		Фон больше не размывается.
+Ambient occlusion off		Затенение окружения (AO) выключено
+Corners and creases look flatter.		Углы и складки выглядят более плоскими.
+Fully draw 12 nearest avatars		Полностью рисовать 12 ближайших аватаров
+Others become flat stand-ins.		Остальные станут плоскими заглушками.
+Fully draw 6 nearest avatars		Полностью рисовать 6 ближайших аватаров
+Object detail one step down		Детализация объектов на ступень ниже
+Distant shapes look rougher.		Дальние формы выглядят грубее.
+A resident		Житель
+TUNE-UP		УСКОРЕНИЕ
+NEARBY AVATARS		АВАТАРЫ РЯДОМ
+MY ATTACHMENTS		МОИ ПРИСОЕДИНЕНИЯ
+MY HUDS		МОИ HUD
+Stand where it feels slow, then check.		Встаньте там, где тормозит, и проверьте.
+Updates once a second while this tab is open.		Обновляется раз в секунду, пока открыта эта вкладка.
+Trying a change: keep the view still.		Пробуем изменение: не двигайте вид.
+Checking...		Проверка...
+Nothing changes unless you ask.		Без вашей команды ничего не меняется.
+ALL GRAPHICS SETTINGS		ВСЕ НАСТРОЙКИ ГРАФИКИ
+Watching your frames		Наблюдаем за кадрами
+Is it running slowly here?		Здесь тормозит?
+Keep the view still for the best answer.		Для точного ответа не двигайте вид.
+The check watches for a few seconds. It changes nothing.		Проверка наблюдает несколько секунд. Она ничего не меняет.
+CANCEL		ОТМЕНА
+CHECK MY FRAME RATE		ПРОВЕРИТЬ FPS
+Your graphics card is the limit here		Здесь все упирается в видеокарту
+It is busy for nearly all of every frame.		Она занята почти все время каждого кадра.
+Your processor is the limit here		Здесь все упирается в процессор
+The graphics card waits for it. Usually many avatars or objects are in view.		Видеокарта ждет его. Обычно в поле зрения много аватаров или объектов.
+You are at your frame rate cap: [FPS] fps		Достигнут предел частоты кадров: [FPS] fps
+VSync is holding the rate. Lowering graphics would not make it faster.		Частоту сдерживает VSync. Снижение графики ее не ускорит.
+You are already faster than your screen		Вы уже быстрее вашего экрана
+There is nothing to gain by lowering graphics here.		Снижать графику здесь незачем.
+The check could not read your frames		Проверка не смогла прочитать кадры
+Try it again.		Попробуйте еще раз.
+Whole frame		Весь кадр
+Graphics card		Видеокарта
+THINGS YOU COULD TRY		МОЖНО ПОПРОБОВАТЬ
+KEPT - UNDO		ПРИНЯТО - ОТМЕНА
+TRY IT		ПРОБА
+Trying...		Пробуем...
+[BEFORE] to [AFTER] fps measured with this change		с этим изменением измерено: было [BEFORE], стало [AFTER] fps
+No clear gain here ([BEFORE] fps before, [AFTER] after).		Явного выигрыша нет (было [BEFORE] fps, стало [AFTER]).
+KEEP ANYWAY		ВСЕ РАВНО ОСТАВИТЬ
+KEEP		ОСТАВИТЬ
+CHECK AGAIN		ПРОВЕРИТЬ СНОВА
+Time to draw each person, most expensive first.		Время отрисовки каждого человека, сначала самые затратные.
+What each thing you wear costs to draw.		Сколько стоит отрисовка каждой надетой вещи.
+What each HUD costs to draw.		Сколько стоит отрисовка каждого HUD.
+EXCEPTIONS		ИСКЛЮЧЕНИЯ
+TIME LIMIT IS ON: TURN OFF		ЛИМИТ ВРЕМЕНИ ВКЛ.: ВЫКЛЮЧИТЬ
+You are wearing no HUDs.		На вас нет HUD.
+Nothing to show yet.		Пока нечего показать.
+DON'T DRAW		НЕ РИСОВАТЬ
+ALWAYS DRAW		ВСЕГДА РИСОВАТЬ
+DETACH		СНЯТЬ
+WELCOME PACK		НАБОР НОВИЧКА
+LOADING		ЗАГРУЗКА
+Pick a starting avatar		Выберите стартовый аватар
+Click one below to wear it. You can change it again at any time.		Щелкните один ниже, чтобы надеть его. Сменить можно в любое время.
+The welcome pack did not load		Набор новичка не загрузился
+Check your connection, then reload. Your own outfits are still in Inventory.		Проверьте соединение и обновите. Ваши костюмы по-прежнему в инвентаре.
+MY OUTFITS		МОИ КОСТЮМЫ
+what you already own		то, что у вас уже есть
+EDIT APPEARANCE		ИЗМЕНИТЬ ВНЕШНОСТЬ
+shape, skin and clothes		фигура, кожа и одежда
+fetch the page again		загрузить страницу заново
+Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.		Выбор аватара меняет то, что на вас надето. Из инвентаря ничего не удаляется.
+Connecting to the avatar picker...		Подключение к выбору аватара...
+No answer from the avatar picker.		Выбор аватара не отвечает.
+Fetching the avatars		Получение аватаров
+SL Time		Время SL
+West Coast		Зап. побережье
+East Coast		Вост. побережье
+London		Лондон
+Paris		Париж
+Amsterdam		Амстердам
+Moscow		Москва
+Tokyo		Токио
+Beijing		Пекин
+Sydney		Сидней
+Sao Paulo		Сан-Паулу
+Sun		Вс
+Mon		Пн
+Tue		Вт
+Wed		Ср
+Thu		Чт
+Fri		Пт
+Sat		Сб
+Jan		янв
+Feb		фев
+Mar		мар
+Apr		апр
+May		мая
+Jun		июн
+Jul		июл
+Aug		авг
+Sep		сен
+Oct		окт
+Nov		ноя
+Dec		дек
+same		так же
+NOW		СЕЙЧАС
+PLAN [OFFSET]		ПЛАН [OFFSET]
+zone unavailable		пояс недоступен
+[WEEKDAY] [DAY] [MONTH]		[WEEKDAY] [DAY] [MONTH]
+SL TIME		ВРЕМЯ SL
+Your time [TIME]		Ваше время [TIME]
+same from SL Time		как время SL
+[OFFSET] from SL Time		[OFFSET] от времени SL
+DAY		ДЕНЬ
+NIGHT		НОЧЬ
+Sec		Сек
+Now		Сейчас
+World Clock		Мировое время
+INFOHUBS		ИНФОХАБЫ
+LAND FOR SALE		ЗЕМЛЯ НА ПРОДАЖУ
+EVENTS		СОБЫТИЯ
+GRID COORDS		КООРД. СЕТИ
+Shaded relief		Рельеф с тенями
+Contour lines		Горизонтали
+Water depth		Глубина воды
+Buildings		Здания
+Sun shadows		Тени от солнца
+Maturity borders		Границы рейтингов
+Activity glow		Свечение активности
+Compass ring		Кольцо компаса
+Scan lines + vignette		Строки развертки + виньетка
+REGIONS		РЕГИОНЫ
+FRIENDS		ДРУЗЬЯ
+LANDMARKS		ЗАКЛАДКИ
+LIVE DATA NEAR YOU		ЖИВЫЕ ДАННЫЕ РЯДОМ
+FLAT TILES: WHOLE GRID		ПЛОСКИЕ ТАЙЛЫ: ВСЯ СЕТЬ
+GO HOME		ДОМОЙ
+MY LOCATION		ГДЕ Я
+EFFECTS		ЭФФЕКТЫ
+Drag to move, wheel to zoom, double-click to teleport		Тяните для сдвига, колесо - масштаб, двойной щелчок - телепорт
+Type a region name and press Find		Введите название региона и нажмите «Найти»
+CLEAR TRACKING AND RESET MAP		СНЯТЬ МЕТКУ И СБРОСИТЬ КАРТУ
+Pick an online friend to find them.		Выберите друга в сети, чтобы найти его.
+Pick a landmark to show it.		Выберите закладку, чтобы показать ее.
+SELECTION		ВЫБРАНО
+Nothing chosen		Ничего не выбрано
+to [REGION]		в [REGION]
+choose a place		выберите место
+to the clipboard		в буфер обмена
+SHOW SELECTION		ПОКАЗАТЬ ВЫБРАННОЕ
+centre the map on it		центрировать карту на нем
+MAP EFFECTS		ЭФФЕКТЫ КАРТЫ
+REGION		РЕГИОН
+RATING		РЕЙТИНГ
+Content Permissions		Разрешения содержимого
+CONTENT PERMISSIONS		РАЗРЕШЕНИЯ СОДЕРЖИМОГО
+EYEDROPPER		ПИПЕТКА
+Take any colour seen in the main view		Взять любой цвет, видимый в главном окне
+FACE TINT		ОТТЕНОК ГРАНИ
+Take the colour tint set on an object's face		Взять цветовой оттенок, заданный на грани объекта
+PASTE		ВСТАВИТЬ
+Read a colour from the clipboard: hex, RGB or an LSL vector		Прочитать цвет из буфера обмена: hex, RGB или вектор LSL
+HOVER HEIGHT		ВЫСОТА ПАРЕНИЯ
+Hits		Попадания
+Inflow		Приток
+controller		контроллер
+count slices		счетные срезы
+deck [COUNT]		колода [COUNT]
+rejected [COUNT] (incomplete / corrupt)		отклонено [COUNT] (неполные / поврежденные)
+disk writes pending [COUNT]		ожидают записи на диск: [COUNT]
+EVICTION PRESSURE		НАГРУЗКА ВЫТЕСНЕНИЯ
+Hit rate		Доля попаданий
+PRESSURE		НАГРУЗКА
+TEXTURES		ТЕКСТУРЫ
+INFLOW		ПРИТОК
+EVICTED		ВЫТЕСНЕНО
+DROPPED		СБРОШЕНО
+LAST 2 MINUTES		ПОСЛЕДНИЕ 2 МИНУТЫ
+[SECONDS]s ago		[SECONDS] с назад
+collecting		сбор данных
+The RAM cache is switched off		Кэш в RAM выключен
+Turn it on with the [SETTING] setting		Включите его настройкой [SETTING]
+RAM Cache Statistics		Статистика кэша в RAM
+BASIC		ОСНОВНОЕ
+RENDER		РЕНДЕР
+NETWORK		СЕТЬ
+SIMULATOR		СИМУЛЯТОР
+MEMORY		ПАМЯТЬ
+frame and link		кадры и связь
+scene load		загрузка сцены
+cache and queues		кэш и очереди
+traffic		трафик
+region health		состояние региона
+process and video		процесс и видео
+Statistics		Статистика
+Full		Полная
+Resume		Продолжить
+Pause		Пауза
+HITCHING		РЫВКИ
+ROUGH		НЕРОВНО
+SMOOTH		ПЛАВНО
+[TIME] ms of a 16.7 ms frame		[TIME] мс из кадра в 16.7 мс
+no frame data		нет данных о кадрах
+typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]		обычно [TYPICAL] мс    худший p95 [HIGH]    худший p99 [TOP]
+typ [TYPICAL]  p95 [HIGH]  p99 [TOP]		обыч [TYPICAL]  p95 [HIGH]  p99 [TOP]
+worst frame per sample, last [SECONDS] s		худший кадр на замер, последние [SECONDS] с
+[PERCENT] vs avg		[PERCENT] к средн.
+min [VALUE]		мин [VALUE]
+avg [VALUE]		средн [VALUE]
+peak [VALUE]		пик [VALUE]
+now		сейчас
+[SECONDS] s ago		[SECONDS] с назад
+Media Settings		Настройки медиа
+MEDIA SETTINGS		НАСТРОЙКИ МЕДИА
+Object Contents		Содержимое объекта
+OBJECT CONTENTS		СОДЕРЖИМОЕ ОБЪЕКТА
+Default Permissions		Стандартные разрешения
+DEFAULT CREATION PERMISSIONS		СТАНДАРТНЫЕ РАЗРЕШЕНИЯ НА СОЗДАНИЕ
+A: [FIRST]    B: [SECOND]		A: [FIRST]    B: [SECOND]
+set	camera point	задана
+not set		не задана
+Allowed Address		Разрешенный адрес
+ALLOWED ADDRESS		РАЗРЕШЕННЫЙ АДРЕС
+Title	member title	Должность
+Visited	date line	Посещено
+ACTIVE	gestures	АКТИВНЫЕ
+Texture memory		Память текстур
+PLACES		МЕСТА
+MY AVATAR		МОЙ АВАТАР
+VIEW AND BUILD		ВИД И СТРОИТЕЛЬСТВО
+HELP AND SETTINGS		СПРАВКА И НАСТРОЙКИ
+Toolbar Buttons		Кнопки панелей
+BAR STYLE		СТИЛЬ ПАНЕЛИ
+BOTTOM BAR		НИЖНЯЯ
+LEFT BAR		ЛЕВАЯ
+RIGHT BAR		ПРАВАЯ
+Glow on hover		Свечение при наведении
+Sleep and rise		Прятать и поднимать
+Icons, floating names		Значки и всплывающие имена
+The standard look. Always on screen.		Обычный вид. Всегда на экране.
+Shrinks to a thin rail until you approach.		Сворачивается в тонкую полосу, пока вы не приблизитесь.
+Icons only. Names appear on hover.		Только значки. Название появляется при наведении.
+ANIMATION: ON		АНИМАЦИЯ: ВКЛ.
+ANIMATION: OFF		АНИМАЦИЯ: ВЫКЛ.
+Drag a button to a bar, or off a bar to remove it.		Перетащите кнопку на панель или с панели, чтобы убрать её.
+Find a button		Найти кнопку
+BOTTOM	toolbar tag	НИЗ
+LEFT	toolbar tag	СЛЕВА
+RIGHT	toolbar tag	СПРАВА
+Nearby Cube Ambient		Рассеянный свет ближнего куба
+How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country.		Какая часть мягкого света в тенях берётся из куба вокруг вас: 0 — весь от неба, 1 — весь из куба. При высоких значениях на открытой местности вокруг вас может появиться тёмный круг.
+Places		Места
+Destinations		Пункты назначения
+Marketplace		Торговый центр
+Search		Поиск
+Buy L$		Купить L$
+My listings		Мои товары
+Received items		Полученные вещи
+Change ratings		Изменить категории
+No answer from the page.		Страница не отвечает.
+Adult		Для взрослых
+Content ratings shown: [LIST]		Показанные категории: [LIST]
+Open Engine network settings		Открыть сетевые настройки Engine
+Network tuning		Тонкая настройка сети
+Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network.		Задержка подтверждений, плагины и веб-движок настраиваются в S24 Engine, раздел «Быстродействие», «Сеть».
+Sound theme		Звуковая тема
+The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets.		Звуки интерфейса: стандартные из Second Life или один из двух наборов S24.
+Interface sounds		Звуки интерфейса
+not started (waiting for login)		не запущена (ожидание входа)
+HMAC-SHA256, per-install key		HMAC-SHA256, свой ключ для установки
+legacy (HMAC not available)		старый способ (HMAC недоступен)
+KRLV version		Версия KRLV
+RLV API version		Версия RLV API
+Specification		Спецификация
+Tamper protection		Защита от подмены
+Last state check		Последняя проверка состояния
+Timestamp checks		Проверка меток времени
+tolerance 5 minutes, must persist 60 seconds		допуск 5 минут, должно длиться 60 секунд
+Owners notified by IM		Владельцы, получающие IM
+Safeword		Стоп-слово
+set	safeword	задано
+not set	safeword	не задано
+State file signing		Подпись файла состояния
+KRLV Control		Управление KRLV
+KRLV ON		KRLV ВКЛ
+KRLV OFF		KRLV ВЫКЛ
+All categories		Все категории
+Safeword: set. Change it below if needed.		Стоп-слово задано. При необходимости измените ниже.
+Safeword: not set. Set one now.		Стоп-слово не задано. Задайте его сейчас.
+DISABLED	command state	ОТКЛЮЧЕНО
+SCRIPT	command state	СКРИПТ
+ACTIVE	command state	АКТИВНО
+LOCKED	command state	ЗАМОК
+No changes to apply.		Нет изменений для применения.
+Applied [COUNT] change(s).		Применено изменений: [COUNT].
+Upload Model		Передача модели
+Match Skin		Как в скине
+Aero Navy		Aero Navy
+Graphite		Графит
+Amber		Янтарь
+Malachite		Малахит
+Royale		Royale
+CyberDeck		CyberDeck
+Custom		Свои цвета
+Accent		Акцент
+Second accent		Второй акцент
+Window ground		Фон окна
+Glass		Стекло
+Paste		Вставить
+No effect		Без эффекта
+Colour cycle		Смена цветов
+Breathe		Дыхание
+Tint window grounds too		Окрашивать и фон окон
+Follow the Windows accent colour		Брать цвет акцента Windows
+Tint older windows to match		Подстраивать старые окна
+The ground is darkened so that text stays readable.		Фон затемняется, чтобы текст оставался читаемым.
+Windows set to DISP: Auto follow this theme. Warning colours never change.		Окна с DISP: Auto следуют этой теме. Цвета предупреждений не меняются.
+Drift		Дрейф
+No reply from the server. Check your groups first.		Сервер не отвечает. Сначала проверьте свои группы.
+RESIDENTS IN WORLD		ЖИТЕЛЕЙ В МИРЕ
+L$ PER US$		L$ ЗА US$
+SIGN-UPS		РЕГИСТРАЦИИ

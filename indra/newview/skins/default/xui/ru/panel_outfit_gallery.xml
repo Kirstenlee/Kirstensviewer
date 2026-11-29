@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Outfit Gallery"><text name="no_outfits_txt">Поиск...</text><string name="outfit_photo_string">Фото костюма «[OUTFIT_NAME]»</string><string name="no_outfits_msg">У вас еще нет костюмов. Попробуйте [secondlife:///app/search/all/ Поиск]</string><string name="no_matched_outfits_msg">Подходящих вещей нет.</string></panel>

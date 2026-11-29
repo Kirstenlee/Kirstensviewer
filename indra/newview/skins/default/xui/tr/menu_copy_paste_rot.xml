@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Copy Paste Rotation Menu"><menu_item_call name="psr_copy" label="Tümünü kopyala" /><menu_item_call name="rot_copy" label="Döndürmeyi kopyala" /><menu_item_call name="psr_paste" label="Tümünü yapıştır" /><menu_item_call name="rot_paste" label="Döndürmeyi yapıştır" /></toggleable_menu>

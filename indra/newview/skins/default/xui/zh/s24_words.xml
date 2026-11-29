@@ -1,0 +1,3254 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<words>
+  <word en="LOADING MOTION" to="動作載入中" />
+  <word en="PLAYING - WORLD" to="播放中 - 世界" />
+  <word en="PLAYING - LOCAL" to="播放中 - 本地" />
+  <word en="STARTING" to="啟動中" />
+  <word en="READY" to="就緒" />
+  <word en="IN" ctx="ease" to="漸入" />
+  <word en="HOLD" ctx="ease" to="保持" />
+  <word en="OUT" ctx="ease" to="漸出" />
+  <word en="LOOP" to="循環" />
+  <word en="ANIMATION" to="動作" />
+  <word en="Animation" to="動作" />
+  <word en="DESCRIPTION" to="描述" />
+  <word en="STOP" to="停止" />
+  <word en="PLAY LOCALLY" to="本地播放" />
+  <word en="Playing on you only" to="僅對你播放" />
+  <word en="Only you can see it" to="只有你看得到" />
+  <word en="PLAY IN WORLD" to="世界中播放" />
+  <word en="Visible to everyone nearby" to="附近所有人可見" />
+  <word en="Other people can see it" to="其他人看得到" />
+  <word en="PRIORITY" to="優先度" />
+  <word en="DURATION" to="時長" />
+  <word en="JOINTS" to="關節" />
+  <word en="EASE IN" to="漸入" />
+  <word en="EASE OUT" to="漸出" />
+  <word en="YES" to="是" />
+  <word en="NO" to="否" />
+  <word en="Fetching the animation, play unlocks when it is ready" to="正在擷取動作，備妥後即可播放" />
+  <word en="Everyone nearby can see this animation" to="附近所有人都看得到這個動作" />
+  <word en="Only you can see this animation" to="只有你看得到這個動作" />
+  <word en="Motion loaded" to="動作已載入" />
+  <word en="Appearance" to="外觀" />
+  <word en="EDIT WEARABLE" to="編輯可穿戴項" />
+  <word en="EDIT OUTFIT" to="編輯裝扮" />
+  <word en="APPEARANCE" to="外觀" />
+  <word en="Math" to="數學" />
+  <word en="RAM" to="RAM" />
+  <word en="Disk" to="磁碟" />
+  <word en="Graphics" to="圖形" />
+  <word en="Running: [TEST]..." to="執行中：[TEST]..." />
+  <word en="Done" to="完成" />
+  <word en="Ready" to="就緒" />
+  <word en="Cores" to="核心" />
+  <word en="[CORES] cores, [THREADS] threads" to="[CORES] 核心，[THREADS] 執行緒" />
+  <word en="[THREADS] threads" to="[THREADS] 執行緒" />
+  <word en="Memory" to="記憶體" />
+  <word en="Driver" to="驅動程式" />
+  <word en="Cache drive" to="快取磁碟" />
+  <word en="[DRIVE] [FREE] GB free of [TOTAL] GB" to="[DRIVE] 可用 [FREE] GB／共 [TOTAL] GB" />
+  <word en="Viewer" to="瀏覽器" />
+  <word en="Running" to="跑步" />
+  <word en="please wait" to="請稍候" />
+  <word en="[PERCENT] faster" to="快 [PERCENT]" />
+  <word en="[PERCENT] slower" to="慢 [PERCENT]" />
+  <word en="than the reference rig" to="相較於參考機器" />
+  <word en="than the reference rig, last run" to="相較於參考機器（上次執行）" />
+  <word en="Not run yet" to="尚未執行" />
+  <word en="1000 Kmarks matches the reference rig" to="1000 Kmarks 相當於參考機器" />
+  <word en="Stop" to="停止" />
+  <word en="Run benchmark" to="執行標竿測試" />
+  <word en="VSync on: capped by the display" to="垂直同步開啟：受顯示器限制" />
+  <word en="VSync on: this score will be capped" to="垂直同步開啟：此分數會受限" />
+  <word en="[PERCENT] vs reference" to="相對參考值 [PERCENT]" />
+  <word en="reference [VALUE] [UNIT]" to="參考值 [VALUE] [UNIT]" />
+  <word en="GRAPHICS STRESS VIEW" to="圖形壓力測試畫面" />
+  <word en="HISTORY" to="歷史記錄" />
+  <word en="[COUNT] run" to="[COUNT] 次執行" />
+  <word en="[COUNT] runs" to="[COUNT] 次執行" />
+  <word en="Run the benchmark twice to see a trend" to="執行兩次標竿測試即可看到趨勢" />
+  <word en="1000 reference" to="1000 參考值" />
+  <word en="[SCORE]  best" to="最佳 [SCORE]" />
+  <word en="THIS COMPUTER" to="本機電腦" />
+  <word en="what was measured" to="測量項目" />
+  <word en="Copy result" to="複製結果" />
+  <word en="Click again to clear" to="再按一次即清除" />
+  <word en="Clear history" to="清除歷史記錄" />
+  <word en="Copied to the clipboard" to="已複製到剪貼簿" />
+  <word en="Compact" to="精簡" />
+  <word en="Benchmark" to="標竿測試" />
+  <word en="Press Deal to start a hand." to="按「發牌」開始一局。" />
+  <word en="Push - both blackjack." to="和局 - 雙方都是 Blackjack。" />
+  <word en="Blackjack! You win [AMOUNT]." to="Blackjack！你贏得 [AMOUNT]。" />
+  <word en="Dealer has blackjack. You lose." to="莊家拿到 Blackjack。你輸了。" />
+  <word en="Your move: hit, stand, or double." to="輪到你：要牌、停牌或雙倍下注。" />
+  <word en="Bust! You lose." to="爆牌！你輸了。" />
+  <word en="Bust on double! You lose." to="雙倍下注後爆牌！你輸了。" />
+  <word en="Cashed out at [AMOUNT]. New stake: 500." to="已兌現 [AMOUNT]。新賭本：500。" />
+  <word en="Dealer busts with [TOTAL]. You win [AMOUNT]." to="莊家以 [TOTAL] 點爆牌。你贏得 [AMOUNT]。" />
+  <word en="Dealer wins, [DEALER] to [YOU]." to="莊家勝，[DEALER] 比 [YOU]。" />
+  <word en="You win, [YOU] to [DEALER]." to="你贏了，[YOU] 比 [DEALER]。" />
+  <word en="Push at [TOTAL]." to="[TOTAL] 點和局。" />
+  <word en="[RESULT]  (Deal for another hand.)" to="[RESULT]  （按「發牌」再來一局。）" />
+  <word en="Broke! Bankroll reset to 500." to="輸光了！資金重設為 500。" />
+  <word en="BANKROLL" to="資金" />
+  <word en="BET" to="賭注" />
+  <word en="BEST" to="最佳" />
+  <word en="Cash out" to="兌現" />
+  <word en="DEALER" to="莊家" />
+  <word en="YOU" to="你" />
+  <word en="Deal" ctx="blackjack" to="發牌" />
+  <word en="Hit" ctx="blackjack" to="要牌" />
+  <word en="Stand" ctx="blackjack" to="停牌" />
+  <word en="Double" ctx="blackjack" to="雙倍" />
+  <word en="BUILD TOOLS" to="建造工具" />
+  <word en="Window colours" to="視窗配色" />
+  <word en="Focus" ctx="build tool" to="聚焦" />
+  <word en="Move" ctx="build tool" to="移動" />
+  <word en="Edit" ctx="build tool" to="編輯" />
+  <word en="Create" ctx="build tool" to="創造" />
+  <word en="Land" ctx="build tool" to="土地" />
+  <word en="Focus tool (Ctrl+1)" to="聚焦工具（Ctrl+1）" />
+  <word en="Move tool (Ctrl+2)" to="移動工具（Ctrl+2）" />
+  <word en="Edit tool (Ctrl+3)" to="編輯工具（Ctrl+3）" />
+  <word en="Create tool (Ctrl+4)" to="創造工具（Ctrl+4）" />
+  <word en="Land tool (Ctrl+5)" to="土地工具（Ctrl+5）" />
+  <word en="Zoom" to="縮放" />
+  <word en="Drag to move an object in the world." to="拖曳以移動世界中的物件。" />
+  <word en="Grid" to="格線" />
+  <word en="GRID OPTIONS" to="格線選項" />
+  <word en="See more grid options" to="察看更多格線選項" />
+  <word en="APPLY" to="套用" />
+  <word en="Modify selected land" to="修改所選擇的土地" />
+  <word en="Size" to="尺寸" />
+  <word en="Strength" to="強度" />
+  <word en="UNDO" to="復原" />
+  <word en="Undo" to="復原" />
+  <word en="REDO" to="重做" />
+  <word en="Redo" to="重做" />
+  <word en="DUPLICATE" to="複製" />
+  <word en="Duplicate the selection" to="複製所選項目" />
+  <word en="TAKE" to="取得" />
+  <word en="Take into your inventory" to="取得到你的收納區" />
+  <word en="TAKE COPY" to="取得副本" />
+  <word en="Take a copy into your inventory" to="取得副本到你的收納區" />
+  <word en="FOCUS" to="聚焦" />
+  <word en="Focus on the selection" to="聚焦於所選項目" />
+  <word en="ZOOM" to="縮放" />
+  <word en="Zoom to the selection" to="縮放至所選項目" />
+  <word en="Previous part or face (Ctrl+,)" to="上一個部分或面（Ctrl+,）" />
+  <word en="Next part or face (Ctrl+.)" to="下一個部分或面（Ctrl+.）" />
+  <word en="LINK" to="聯結" />
+  <word en="Link (Ctrl+L)" to="聯結（Ctrl+L）" />
+  <word en="UNLINK" to="取消聯結" />
+  <word en="Unlink (Ctrl+Shift+L)" to="取消聯結（Ctrl+Shift+L）" />
+  <word en="SELECT..." to="選取..." />
+  <word en="Selection and snapping options" to="選取與貼齊選項" />
+  <word en="Err" to="錯誤" />
+  <word en="Overflow" to="溢位" />
+  <word en="VERY FUNNY!" to="太好笑了！" />
+  <word en="L$ per US$ (live)" to="每 US$ 兌 L$（即時）" />
+  <word en="L$ per US$ (saved)" to="每 US$ 兌 L$（已儲存）" />
+  <word en="regions wide" to="個地區寬" />
+  <word en="regions" to="個地區" />
+  <word en="from tape" to="取自紙帶" />
+  <word en="Calculator" to="計算機" />
+  <word en="Tape" to="紙帶" />
+  <word en="SECOND LIFE CONVERSIONS" to="SECOND LIFE 換算" />
+  <word en="scroll for more" to="捲動看更多" />
+  <word en="TAPE" to="紙帶" />
+  <word en="Clear" to="清除" />
+  <word en="Finished calculations and conversions appear here" to="完成的計算與換算會顯示在這裡" />
+  <word en="Lens" to="鏡頭" />
+  <word en="Presets" to="預設集" />
+  <word en="Guides" to="參考線" />
+  <word en="Recorder" to="錄製器" />
+  <word en="TRACK" to="平移" />
+  <word en="Front view" to="正面視角" />
+  <word en="Side view" to="側面視角" />
+  <word en="Rear view" to="背面視角" />
+  <word en="Object view" to="物件視角" />
+  <word en="Mouselook" to="第一人稱視角" />
+  <word en="Fewer controls" to="精簡控制項" />
+  <word en="Lens, presets, guides and the recorder" to="鏡頭、預設集、參考線與錄製器" />
+  <word en="[DISTANCE] m  |  view [ANGLE]" to="[DISTANCE] m  |  視角 [ANGLE]" />
+  <word en="View angle" to="視角" />
+  <word en="Wide 24" to="廣角 24" />
+  <word en="Normal 60" to="標準 60" />
+  <word en="Tele 85" to="望遠 85" />
+  <word en="Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m" to="方位 [HEADING]   仰角 [ELEVATION]   距離 [DISTANCE] m" />
+  <word en="Reset camera" to="重設攝影機" />
+  <word en="Precise controls" to="精確控制" />
+  <word en="No saved camera presets yet." to="尚無儲存的攝影機預設集。" />
+  <word en="Save this view..." to="儲存此視角..." />
+  <word en="Manage" to="管理" />
+  <word en="Show the guide on screen" to="在螢幕上顯示參考線" />
+  <word en="Thirds" ctx="guide" to="三分法" />
+  <word en="Golden" ctx="guide" to="黃金比例" />
+  <word en="Cross" ctx="guide" to="十字" />
+  <word en="Safe" ctx="guide" to="安全框" />
+  <word en="Diagonal" ctx="guide" to="對角線" />
+  <word en="Triangle" ctx="guide" to="三角形" />
+  <word en="Opacity" to="不透明度" />
+  <word en="Scale" to="比例" />
+  <word en="Record the camera. It unlocks from the avatar while recording." to="錄製攝影機運鏡。錄製時攝影機與化身脫鉤。" />
+  <word en="Stop recording or playback" to="停止錄製或播放" />
+  <word en="Play the recorded path. The avatar can still move." to="播放錄下的路徑。化身仍可移動。" />
+  <word en="Pause playback" to="暫停播放" />
+  <word en="Clear the recorded path" to="清除錄下的路徑" />
+  <word en="Recording" to="錄製中" />
+  <word en="Playing" to="播放中" />
+  <word en="Paused" to="已暫停" />
+  <word en="Loop" to="循環" />
+  <word en="Smooth" to="平滑" />
+  <word en="Camera reset" to="攝影機已重設" />
+  <word en="CHANGE IMAGE" to="更換圖像" />
+  <word en="SEVERAL" to="多個" />
+  <word en="FOLDER" to="資料夾" />
+  <word en="ITEM" to="物項" />
+  <word en="MULTIPLE IMAGES" to="多張圖像" />
+  <word en="NO IMAGE YET" to="尚無圖像" />
+  <word en="Each item has its own" to="每個物項各有不同" />
+  <word en="Drop a texture here, or pick an action below" to="將材質拖放到此，或選擇下方動作" />
+  <word en="Hover an action to see what it does" to="游標停在動作上可查看說明" />
+  <word en="Drop a texture on the picture to use it" to="將材質拖放到圖片上即可使用" />
+  <word en="mention" to="提及" />
+  <word en="link" to="連結" />
+  <word en="Widen this list" to="加寬這個清單" />
+  <word en="ACTIVE" to="進行中" />
+  <word en="LOG" to="記錄" />
+  <word en="Conversation log and saved history" to="交談記錄與已儲存的歷史記錄" />
+  <word en="Narrow this list" to="縮窄這個清單" />
+  <word en="PINNED" to="已釘選" />
+  <word en="HERE" to="此地" />
+  <word en="GROUPS AND CONFERENCES" to="群組與多人聊天" />
+  <word en="PEOPLE" to="人員" />
+  <word en="1 person nearby" to="附近有 1 人" />
+  <word en="[COUNT] people nearby" to="附近有 [COUNT] 人" />
+  <word en="Draft:" to="草稿：" />
+  <word en="OWN WINDOW" to="獨立視窗" />
+  <word en="UNPIN" to="解釘" />
+  <word en="PIN" to="釘選" />
+  <word en="Keep this conversation at the top of the list" to="將這個交談固定在清單頂端" />
+  <word en="Start a conversation" to="開始交談" />
+  <word en="Sort, preferences, log and translation" to="排序、偏好設定、記錄與翻譯" />
+  <word en="TALK" to="說話" />
+  <word en="HOLD TO SPEAK" to="按住說話" />
+  <word en="Speak with your microphone" to="用麥克風說話" />
+  <word en="Everyone within chat range" to="聊天範圍內的所有人" />
+  <word en="Private conversation" to="私人交談" />
+  <word en="Online" to="上線" />
+  <word en="Offline" to="離線" />
+  <word en="Group conversation" to="群組交談" />
+  <word en="Conference" to="多人聊天" />
+  <word en="voice on" to="語音開啟中" />
+  <word en="End this conversation" to="結束這個交談" />
+  <word en="PUT BACK" to="移回主視窗" />
+  <word en="CARD" to="資料卡" />
+  <word en="Show or hide the person's card" to="顯示或隱藏此人的資料卡" />
+  <word en="Show or hide the people in this conversation" to="顯示或隱藏這個交談的參與者" />
+  <word en="Saved history of this conversation" to="這個交談已儲存的歷史記錄" />
+  <word en="FIND" to="尋找" />
+  <word en="Find in this conversation" to="在這個交談中尋找" />
+  <word en="VIEW" to="檢視" />
+  <word en="How messages are shown" to="訊息的顯示方式" />
+  <word en="PERSON" to="此人" />
+  <word en="Actions on this person" to="對此人採取動作" />
+  <word en="ADD" to="加人" />
+  <word en="Add someone to this conversation" to="新增某人到這個交談" />
+  <word en="HANG UP" to="掛斷" />
+  <word en="CALL" to="通話" />
+  <word en="WHISPER" to="耳語" />
+  <word en="SAY" to="說話" />
+  <word en="SHOUT" to="吶喊" />
+  <word en="Enter whispers (also Shift+Enter)" to="按 Enter 耳語（Shift+Enter 亦同）" />
+  <word en="Enter says" to="按 Enter 以一般音量說話" />
+  <word en="Enter shouts (also Ctrl+Enter)" to="按 Enter 吶喊（Ctrl+Enter 亦同）" />
+  <word en="TRANSLATE: ON" to="翻譯：開" />
+  <word en="TRANSLATE" to="翻譯" />
+  <word en="Translate incoming chat" to="翻譯收到的聊天內容" />
+  <word en="SEND" to="送出" />
+  <word en="QUICK CHAT" to="快速聊天" />
+  <word en="Esc closes" to="按 Esc 關閉" />
+  <word en="offline message" to="離線訊息" />
+  <word en="Change the order" to="變更排序方式" />
+  <word en="SORT: NAME" to="排序：名稱" />
+  <word en="SORT: DATE" to="排序：日期" />
+  <word en="LOG WINDOW" to="記錄視窗" />
+  <word en="The conversation log in its own window" to="在獨立視窗中顯示交談記錄" />
+  <word en="FRIENDS TOP" to="朋友優先" />
+  <word en="Friends listed before others" to="朋友排在其他人之前" />
+  <word en="BLOCKED" to="已封鎖者" />
+  <word en="Show people you have blocked" to="顯示你已封鎖的人" />
+  <word en="IM" to="IM" />
+  <word en="Group" to="群組" />
+  <word en="Local" to="附近" />
+  <word en="OPEN FILE" to="開啟檔案" />
+  <word en="Open the saved transcript in your text editor" to="用文字編輯器開啟已儲存的交談內容" />
+  <word en="REPLY (IM)" to="以 IM 回覆" />
+  <word en="Open a conversation" to="開啟交談" />
+  <word en="Saved history, read only" to="已儲存的歷史記錄（唯讀）" />
+  <word en="&lt; OLDER" to="&lt; 較舊" />
+  <word en="NEWER &gt;" to="較新 &gt;" />
+  <word en="History is not available" to="無法取得歷史記錄" />
+  <word en="Open in another history window: close that to read it here" to="已在另一個歷史記錄視窗開啟：關閉該視窗即可在此閱讀" />
+  <word en="Loading..." to="載入中..." />
+  <word en="Page [PAGE] of [COUNT]" to="第 [PAGE] 頁，共 [COUNT] 頁" />
+  <word en="Nothing saved" to="沒有儲存任何內容" />
+  <word en="blocked" to="已封鎖" />
+  <word en="voice blocked" to="語音已封鎖" />
+  <word en="text blocked" to="文字已封鎖" />
+  <word en="Not on your friends list" to="不在你的朋友清單中" />
+  <word en="friend" to="朋友" />
+  <word en="Voice blocked by you" to="你已封鎖其語音" />
+  <word en="Text blocked by you" to="你已封鎖其文字" />
+  <word en="Blocked by you" to="你已封鎖此人" />
+  <word en="PROFILE" to="個人檔案" />
+  <word en="TELEPORT" to="邀請傳送" />
+  <word en="REQUEST TP" to="請求傳送" />
+  <word en="PAY" to="支付" />
+  <word en="SHARE" to="分享" />
+  <word en="MAP" to="地圖" />
+  <word en="ZOOM IN" to="放大" />
+  <word en="UNFRIEND" to="移除朋友" />
+  <word en="ADD FRIEND" to="加為朋友" />
+  <word en="INVITE..." to="邀請入群..." />
+  <word en="UNBLOCK" to="解除封鎖" />
+  <word en="BLOCK" to="封鎖" />
+  <word en="REPORT" to="舉報" />
+  <word en="PEOPLE HERE" to="此地的人" />
+  <word en="PARTICIPANTS" to="參與者" />
+  <word en="Hidden by a restriction" to="因限制而隱藏" />
+  <word en="DISTANCE" to="距離" />
+  <word en="NAME" to="名稱" />
+  <word en="RECENT" to="最近" />
+  <word en="Change the order of the list" to="變更清單的排序方式" />
+  <word en="INFO" to="資訊" />
+  <word en="Profile" to="個人檔案" />
+  <word en="muted" to="已消音" />
+  <word en="mod" to="主持" />
+  <word en="MODERATOR" to="主持人" />
+  <word en="MUTE ALL" to="全部消音" />
+  <word en="Mute everyone's voice" to="將所有人的語音消音" />
+  <word en="UNMUTE ALL" to="全部取消消音" />
+  <word en="Allow everyone to speak" to="允許所有人說話" />
+  <word en="UNMUTE" to="取消消音" />
+  <word en="MUTE" to="消音" />
+  <word en="The picked person's voice" to="所選人員的語音" />
+  <word en="TEXT: OFF" to="文字：關" />
+  <word en="TEXT: ON" to="文字：開" />
+  <word en="Whether the picked person may type here" to="所選人員是否可以在此打字" />
+  <word en="BAN..." to="禁入群組..." />
+  <word en="Ban the picked person from the group" to="禁止所選人員進入這個群組" />
+  <word en="Pick a person" to="請選擇一人" />
+  <word en="No place set" to="未設定地點" />
+  <word en="You have the most classifieds you can have" to="你的分類廣告已達數量上限" />
+  <word en="A classified needs a title." to="分類廣告需要標題。" />
+  <word en="The title must start with a letter or a number." to="標題必須以字母或數字開頭。" />
+  <word en="The least a listing can cost is L$ [PRICE]." to="刊登費用最低為 L$ [PRICE]。" />
+  <word en="You do not have L$ [PRICE] for this listing." to="你沒有 L$ [PRICE] 可支付此刊登。" />
+  <word en="Published" to="已發布" />
+  <word en="Saved" to="已儲存" />
+  <word en="Classified deleted" to="分類廣告已刪除" />
+  <word en="SELECT CLASSIFIED PICTURE" to="選擇分類廣告圖片" />
+  <word en="+ New" to="+ 新增" />
+  <word en="Untitled" to="未命名" />
+  <word en="Loading your classifieds..." to="正在載入你的分類廣告..." />
+  <word en="No classifieds yet" to="尚無分類廣告" />
+  <word en="Write one to show a place, a shop or a service in search." to="撰寫一則，讓地點、商店或服務出現在搜尋中。" />
+  <word en="New classified" to="新增分類廣告" />
+  <word en="PICTURE AND DETAILS" to="圖片與詳情" />
+  <word en="No picture" to="無圖片" />
+  <word en="Change picture" to="更換圖片" />
+  <word en="Use parcel picture" to="使用地段圖片" />
+  <word en="Title" to="標題" />
+  <word en="Description" to="描述" />
+  <word en="No description." to="沒有描述。" />
+  <word en="WHERE IT POINTS" to="指向位置" />
+  <word en="Set to my location" to="設為我的所在位置" />
+  <word en="LISTING" to="刊登" />
+  <word en="Status" to="狀態" />
+  <word en="Not published yet" to="尚未發布" />
+  <word en="Expired" to="已過期" />
+  <word en="Live" to="刊登中" />
+  <word en="Live, 1 day left" to="刊登中，剩 1 天" />
+  <word en="Live, [COUNT] days left" to="刊登中，剩 [COUNT] 天" />
+  <word en="Listed on" to="刊登日期" />
+  <word en="Expired on" to="過期日期" />
+  <word en="Expires" to="到期日" />
+  <word en="Price for this listing" to="本次刊登費用" />
+  <word en="Renew automatically" to="自動續登" />
+  <word en="CATEGORY" to="類別" />
+  <word en="The categories are still loading." to="類別仍在載入中。" />
+  <word en="CONTENT RATING" to="內容分級" />
+  <word en="Mature regions" to="適度成人地區" />
+  <word en="Everyone" to="任何人" />
+  <word en="IN SEARCH" to="搜尋顯示" />
+  <word en="preview" to="預覽" />
+  <word en="PERFORMANCE" to="成效" />
+  <word en="clicks so far" to="目前點擊數" />
+  <word en="Teleports" to="瞬間傳送" />
+  <word en="Map clicks" to="地圖點擊" />
+  <word en="Profile clicks" to="檔案點擊" />
+  <word en="Publish for L$ [PRICE]" to="發布（L$ [PRICE]）" />
+  <word en="Save changes" to="儲存變更" />
+  <word en="Discard" to="丟棄" />
+  <word en="Delete" to="刪除" />
+  <word en="Copy link" to="複製連結" />
+  <word en="Teleport" to="瞬間傳送" />
+  <word en="Map" to="地圖" />
+  <word en="Creator's profile" to="創造者檔案" />
+  <word en="Not published yet. It stays here until you publish or discard it." to="尚未發布。在你發布或丟棄之前會保留在此。" />
+  <word en="This classified has expired. Saving does not list it again." to="此分類廣告已過期。儲存並不會重新刊登。" />
+  <word en="PUBLISH THIS CLASSIFIED" to="發布此分類廣告" />
+  <word en="Listed for" to="刊登期間" />
+  <word en="[COUNT] days" to="[COUNT] 天" />
+  <word en="Charged now" to="本次扣款" />
+  <word en="Balance after" to="扣款後餘額" />
+  <word en="Pay L$ [PRICE] and publish" to="支付 L$ [PRICE] 並發布" />
+  <word en="Cancel" to="取消" />
+  <word en="Discarded" to="已丟棄" />
+  <word en="Copied classified link" to="已複製分類廣告連結" />
+  <word en="COPIED" to="已複製" />
+  <word en="COPY" to="複製" />
+  <word en="Resume" to="繼續" />
+  <word en="Pause" to="暫停" />
+  <word en="Object Weights" to="物件權重" />
+  <word en="ADVANCED" to="進階" />
+  <word en="Grid Options" to="格線選項" />
+  <word en="Grid units of [SIZE] m" to="格線單位 [SIZE] m" />
+  <word en="MATERIAL EDITOR" to="材料編輯器" />
+  <word en="LIVE  -  changes go straight onto the selected faces" to="即時  -  變更直接套用到所選的面" />
+  <word en="MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it" to="收納區中的材料  -  套用前世界中不會有任何改變" />
+  <word en="NEW FROM FILE  -  nothing in the world changes until you apply it" to="從檔案新增  -  套用前世界中不會有任何改變" />
+  <word en="SAVE TO INVENTORY..." to="儲存到收納區..." />
+  <word en="Keep a copy of this material in your inventory" to="在收納區保留此材料的副本" />
+  <word en="Buy Land" to="購買土地" />
+  <word en="BUY LAND" to="購買土地" />
+  <word en="Sell Land" to="出售土地" />
+  <word en="SELL LAND" to="出售土地" />
+  <word en="What's Hot" to="熱門話題" />
+  <word en="New" to="最新" />
+  <word en="Popular" to="熱門" />
+  <word en="Editor's Picks" to="編輯精選" />
+  <word en="Events" to="活動" />
+  <word en="Newcomers" to="新手" />
+  <word en="Adventure &amp; Fantasy" to="冒險與奇幻" />
+  <word en="Anime" to="動漫" />
+  <word en="Anthro / Furry" to="獸人 / Furry" />
+  <word en="Art" to="藝術" />
+  <word en="Bars &amp; Restaurants" to="酒吧與餐廳" />
+  <word en="Beaches" to="海灘" />
+  <word en="Cafes &amp; Hangouts" to="咖啡館與聚會點" />
+  <word en="Castles &amp; Ruins" to="城堡與遺跡" />
+  <word en="Combat" to="戰鬥" />
+  <word en="Discussions" to="討論" />
+  <word en="Education" to="教育" />
+  <word en="Fashion &amp; Style" to="時尚與風格" />
+  <word en="Shopping Events" to="購物活動" />
+  <word en="All Destinations" to="所有目的地" />
+  <word en="DESTINATIONS" to="目的地" />
+  <word en="Back to the previous page" to="回到上一頁" />
+  <word en="Forward" to="向前" />
+  <word en="HOME" to="首頁" />
+  <word en="Back to your start page" to="回到你的起始頁" />
+  <word en="RELOAD" to="重新載入" />
+  <word en="Fetch this page again" to="重新擷取此頁" />
+  <word en="OPEN IN BROWSER" to="瀏覽器開啟" />
+  <word en="BROWSER" to="瀏覽器" />
+  <word en="Open this page in your web browser" to="用網頁瀏覽器開啟此頁" />
+  <word en="COPY LINK" to="複製連結" />
+  <word en="Copy this page's address" to="複製此頁網址" />
+  <word en="Destinations  &gt;  [NAME]" to="目的地  &gt;  [NAME]" />
+  <word en="MORE CATEGORIES" to="更多類別" />
+  <word en="The guide did not load" to="指南未能載入" />
+  <word en="Check your connection, then reload, or open it in your browser." to="請檢查連線後重新載入，或用網頁瀏覽器開啟。" />
+  <word en="THIS IS YOUR START PAGE" to="這是你的起始頁" />
+  <word en="MAKE THIS MY START PAGE" to="設為我的起始頁" />
+  <word en="Home will come here" to="「首頁」將回到這裡" />
+  <word en="Click a destination, then Teleport on its page." to="點選目的地，再按其頁面上的「瞬間傳送」。" />
+  <word en="No answer from the guide." to="指南沒有回應。" />
+  <word en="SKIES" to="天空" />
+  <word en="WATER" to="水面" />
+  <word en="DAYS" to="日循環" />
+  <word en="sky" to="天空" />
+  <word en="water" to="水面" />
+  <word en="day" to="日循環" />
+  <word en="That preset could not be read." to="無法讀取該預設集。" />
+  <word en="ENVIRONMENTS" to="環境" />
+  <word en="MY INVENTORY" to="我的收納區" />
+  <word en="WINDLIGHT PRESETS" to="WINDLIGHT 預設集" />
+  <word en="A restriction is stopping environment changes. You can browse, but not apply." to="有限制阻止變更環境。你可以瀏覽，但無法套用。" />
+  <word en="No presets were found." to="找不到預設集。" />
+  <word en="Nothing matches." to="沒有符合的項目。" />
+  <word en="SHOW ALL FOLDERS" to="顯示所有資料夾" />
+  <word en="PREVIEW AS I BROWSE" to="瀏覽時預覽" />
+  <word en="[COUNT] shown of [TOTAL]" to="顯示 [COUNT]／[TOTAL]" />
+  <word en="APPLY TO ME" to="套用到自己" />
+  <word en="APPLY TO PARCEL" to="套用到地段" />
+  <word en="APPLY TO REGION" to="套用到地區" />
+  <word en="only you see it" to="只有你看得到" />
+  <word en="inventory items only" to="僅限收納區物項" />
+  <word en="for the parcel" to="套用於地段" />
+  <word en="not available here" to="此處無法使用" />
+  <word en="for the region" to="套用於地區" />
+  <word en="MORE" to="更多" />
+  <word en="NEW" to="新增" />
+  <word en="EDIT" to="編輯" />
+  <word en="DELETE" to="刪除" />
+  <word en="To keep a preset, import it in a New sky or water editor and save it." to="若要保留預設集，請在新的天空或水面編輯器中匯入並儲存。" />
+  <word en="USE SHARED ENVIRONMENT" to="使用共享環境" />
+  <word en="You are seeing the shared environment." to="你看到的是共享環境。" />
+  <word en="You are seeing your own choice." to="你看到的是自己的選擇。" />
+  <word en="You are seeing [NAME]." to="你看到的是 [NAME]。" />
+  <word en="Sound" to="聲音" />
+  <word en="Chat" to="聊天" />
+  <word en="Wait" to="等待" />
+  <word en="GESTURE" to="姿勢" />
+  <word en="UNSAVED" to="未儲存" />
+  <word en="TRIGGER" to="觸發詞" />
+  <word en="Trigger word" to="觸發詞" />
+  <word en="Replace with" to="取代為" />
+  <word en="Shortcut key" to="快捷鍵" />
+  <word en="STEPS" to="步驟" />
+  <word en="UP" to="上移" />
+  <word en="DOWN" to="下移" />
+  <word en="REMOVE" to="移除" />
+  <word en="No steps yet. Pick a step type above." to="尚無步驟。請在上方選擇步驟類型。" />
+  <word en="When" to="時機" />
+  <word en="START" to="開始" />
+  <word en="Say" to="說出" />
+  <word en="until key is released" to="直到放開按鍵" />
+  <word en="until animations are done" to="直到動作結束" />
+  <word en="time in seconds" to="時間（秒）" />
+  <word en="Select a step to edit its options" to="選取步驟以編輯其選項" />
+  <word en="All steps happen at the same time unless you add a Wait step." to="除非加入「等待」步驟，否則所有步驟同時進行。" />
+  <word en="Drop an animation or sound from Inventory on this window to add it as a step" to="將收納區中的動作或聲音拖放到此視窗即可加為步驟" />
+  <word en="Active" ctx="gesture" to="啟用中" />
+  <word en="PREVIEW" to="預覽" />
+  <word en="Stop playing" to="停止播放" />
+  <word en="Play it once" to="播放一次" />
+  <word en="SAVE" to="儲存" />
+  <word en="Previewing: everything else is locked" to="預覽中：其他一切已鎖定" />
+  <word en="Read only" to="唯讀" />
+  <word en="Unsaved changes" to="有未儲存的變更" />
+  <word en="GESTURES" to="姿勢" />
+  <word en="ALL" to="全部" />
+  <word en="WITH A KEY" to="有快捷鍵" />
+  <word en="ACTIVE" ctx="gestures" to="啟用中" />
+  <word en="Search name, chat trigger or key" to="搜尋名稱、聊天觸發詞或按鍵" />
+  <word en="Name" to="名稱" />
+  <word en="Key" to="按鍵" />
+  <word en="(playing)" to="（播放中）" />
+  <word en="Activate or deactivate" to="啟用或停用" />
+  <word en="Another active gesture uses this trigger" to="另一個啟用中的姿勢使用了此觸發詞" />
+  <word en="Another active gesture uses this key" to="另一個啟用中的姿勢使用了此按鍵" />
+  <word en="No gestures match." to="沒有符合的姿勢。" />
+  <word en="No gestures yet." to="尚無姿勢。" />
+  <word en="PLAY" to="播放" />
+  <word en="stop this gesture" to="停止此姿勢" />
+  <word en="in world" to="在世界中" />
+  <word en="open the gesture editor" to="開啟姿勢編輯器" />
+  <word en="COPY TRIGGER" to="複製觸發詞" />
+  <word en="none set" to="未設定" />
+  <word en="+ NEW GESTURE" to="+ 新增姿勢" />
+  <word en="Make new gesture" to="製作新姿勢" />
+  <word en="DEACTIVATE" to="停用" />
+  <word en="ACTIVATE" to="啟用" />
+  <word en="Activate or deactivate the selected gestures" to="啟用或停用所選姿勢" />
+  <word en="Delete the selected gestures" to="刪除所選姿勢" />
+  <word en="[COUNT] gesture, [ACTIVE] active" to="[COUNT] 個姿勢，[ACTIVE] 個啟用中" />
+  <word en="[COUNT] gestures, [ACTIVE] active" to="[COUNT] 個姿勢，[ACTIVE] 個啟用中" />
+  <word en="[COUNT] selected" to="已選 [COUNT] 項" />
+  <word en="STOP ALL ([COUNT])" to="全部停止（[COUNT]）" />
+  <word en="[COUNT] shares a trigger or key" to="[COUNT] 個觸發詞或按鍵重複" />
+  <word en="[COUNT] share a trigger or key" to="[COUNT] 個觸發詞或按鍵重複" />
+  <word en="Working" to="運作中" />
+  <word en="Maintenance" to="維護" />
+  <word en="Slow" to="慢" />
+  <word en="Partly down" to="部分故障" />
+  <word en="Down" to="向下" />
+  <word en="Unknown" to="未知" />
+  <word en="GRID STATUS" to="網格狀態" />
+  <word en="Checking the grid..." to="正在查詢網格..." />
+  <word en="Asking status.secondlifegrid.net" to="正在詢問 status.secondlifegrid.net" />
+  <word en="1 service checked" to="已檢查 1 項服務" />
+  <word en="[COUNT] services checked" to="已檢查 [COUNT] 項服務" />
+  <word en="The status could not be read" to="無法讀取狀態" />
+  <word en="Use the button below for the full page." to="請用下方按鈕檢視完整頁面。" />
+  <word en="SERVICES" to="服務" />
+  <word en="RECENT NOTICES" to="最近公告" />
+  <word en="REFRESH" to="重新整理" />
+  <word en="[BAD] of [COUNT] affected" to="[COUNT] 項中 [BAD] 項受影響" />
+  <word en="1 working" to="1 項正常" />
+  <word en="[COUNT] working" to="[COUNT] 項正常" />
+  <word en="No service list." to="沒有服務清單。" />
+  <word en="The notices could not be read." to="無法讀取公告。" />
+  <word en="No notices." to="沒有公告。" />
+  <word en="OPEN STATUS PAGE" to="開啟狀態頁面" />
+  <word en="Status page updated [WHEN]" to="狀態頁面更新於 [WHEN]" />
+  <word en="General" to="一般" />
+  <word en="People" to="人員" />
+  <word en="Notices" to="通知" />
+  <word en="Land &amp; L$" to="土地與 L$" />
+  <word en="Experiences" to="體驗" />
+  <word en="Members" to="成員" />
+  <word en="Roles" to="角色" />
+  <word en="Abilities" to="能力" />
+  <word en="Banned" to="禁入名單" />
+  <word en="A notice needs a subject." to="通知需要主旨。" />
+  <word en="Notice sent" to="通知已送出" />
+  <word en="The contribution could not be set" to="無法設定貢獻額度" />
+  <word en="Changes discarded" to="已丟棄變更" />
+  <word en="Needs: [ABILITY]" to="需要：[ABILITY]" />
+  <word en="[COUNT] member" to="[COUNT] 位成員" />
+  <word en="[COUNT] members" to="[COUNT] 位成員" />
+  <word en="founded by [NAME]" to="創立者：[NAME]" />
+  <word en="you are an owner" to="你是擁有者" />
+  <word en="you are a member" to="你是成員" />
+  <word en="you are not a member" to="你不是成員" />
+  <word en="Join" to="加入" />
+  <word en="Active" to="使用中" />
+  <word en="Activate" to="啟用" />
+  <word en="Call" to="通話" />
+  <word en="Invite" to="邀請" />
+  <word en="Save" to="儲存" />
+  <word en="You have unsaved changes." to="你有尚未儲存的變更。" />
+  <word en="[COUNT] role" to="[COUNT] 個角色" />
+  <word en="[COUNT] roles" to="[COUNT] 個角色" />
+  <word en="Changes you make here are saved with Save." to="此處的變更需按「儲存」才會保存。" />
+  <word en="[COUNT] notice" to="[COUNT] 則通知" />
+  <word en="[COUNT] notices" to="[COUNT] 則通知" />
+  <word en="[COUNT] experience" to="[COUNT] 項體驗" />
+  <word en="[COUNT] experiences" to="[COUNT] 項體驗" />
+  <word en="[COUNT] parcel" to="[COUNT] 個地段" />
+  <word en="[COUNT] parcels" to="[COUNT] 個地段" />
+  <word en="About" to="關於" />
+  <word en="Drop a texture" to="拖放材質" />
+  <word en="No charter." to="沒有宗旨。" />
+  <word en="My settings" to="我的設定" />
+  <word en="Title: [TITLE]" to="頭銜：[TITLE]" />
+  <word en="My title in this group" to="我在此群組的頭銜" />
+  <word en="(no title)" to="（無頭銜）" />
+  <word en="Receive group notices" to="接收群組通知" />
+  <word en="Receive group chat" to="接收群組聊天" />
+  <word en="Show it in my profile" to="顯示在我的個人檔案" />
+  <word en="Open" ctx="membership" to="開放加入" />
+  <word en="By invitation" to="限邀請" />
+  <word en="Membership" to="成員資格" />
+  <word en="Anyone can join" to="任何人皆可加入" />
+  <word en="Change open enrollment and fee" to="變更開放加入與費用" />
+  <word en="Charge a fee to join" to="收取加入費" />
+  <word en="Content rating" to="內容分級" />
+  <word en="Show in search" to="顯示在搜尋中" />
+  <word en="Change charter, picture and listing" to="變更宗旨、圖片與刊登設定" />
+  <word en="[COUNT], [SHOWN] shown" to="[COUNT]，顯示 [SHOWN]" />
+  <word en="No members to show." to="沒有可顯示的成員。" />
+  <word en="Open the People tab to load the members." to="開啟「人員」分頁以載入成員。" />
+  <word en="Member" to="成員" />
+  <word en="online" to="上線" />
+  <word en="All members" to="所有成員" />
+  <word en="ROLES" to="角色" />
+  <word en="Assign members to roles" to="將成員指派到角色" />
+  <word en="This group has no roles other than Everyone." to="此群組除「所有人」外沒有其他角色。" />
+  <word en="Confirm eject" to="確認踢出" />
+  <word en="Eject" to="踢出" />
+  <word en="Confirm ban" to="確認禁入" />
+  <word en="Ban" to="禁入" />
+  <word en="Invite people, and give them the role:" to="邀請他人，並賦予角色：" />
+  <word en="Choose people..." to="選擇人員..." />
+  <word en="Send invitations" to="送出邀請" />
+  <word en="Send invitations ([COUNT])" to="送出邀請（[COUNT]）" />
+  <word en="Loading the members..." to="正在載入成員..." />
+  <word en="No members." to="沒有成員。" />
+  <word en="Nobody matches the filter." to="沒有人符合篩選條件。" />
+  <word en="Title" ctx="member title" to="頭銜" />
+  <word en="ABILITIES  ([COUNT])" to="能力  （[COUNT]）" />
+  <word en="[COUNT] of [TOTAL]" to="[COUNT]／[TOTAL]" />
+  <word en="The owners role can always do everything" to="擁有者角色一律可執行所有操作" />
+  <word en="Needs: Change what a role can do" to="需要：變更角色的能力" />
+  <word en="You can only grant abilities you have yourself" to="你只能授予自己擁有的能力" />
+  <word en="Copy role" to="複製角色" />
+  <word en="Confirm delete" to="確認刪除" />
+  <word en="Delete role" to="刪除角色" />
+  <word en="Loading the roles..." to="正在載入角色..." />
+  <word en="new" ctx="role" to="新" />
+  <word en="New role" to="新增角色" />
+  <word en="[COUNT] ability" to="[COUNT] 項能力" />
+  <word en="[COUNT] abilities" to="[COUNT] 項能力" />
+  <word en="Open a group of abilities to see which roles have each one." to="展開能力分類即可查看哪些角色擁有各項能力。" />
+  <word en="no role" to="無角色" />
+  <word en="Banned residents" to="被禁入的居民" />
+  <word en="[COUNT] banned" to="已禁入 [COUNT] 人" />
+  <word en="Nobody is banned from this group." to="此群組沒有任何人被禁入。" />
+  <word en="Banned [DATE]" to="[DATE] 禁入" />
+  <word en="Remove ban" to="解除禁入" />
+  <word en="Ban someone..." to="禁入某人..." />
+  <word en="Past notices" to="過往通知" />
+  <word en="Needs: Receive notices" to="需要：接收通知" />
+  <word en="You need the ability to receive notices and view the history." to="你需要「接收通知並查看歷史記錄」的能力。" />
+  <word en="Refresh" to="重新整理" />
+  <word en="Loading the notices..." to="正在載入通知..." />
+  <word en="This group has no notices." to="此群組沒有通知。" />
+  <word en="(no message)" to="（沒有訊息）" />
+  <word en="Loading the notice..." to="正在載入通知..." />
+  <word en="(no subject)" to="（沒有主旨）" />
+  <word en="attachment" to="附件" />
+  <word en="Open attachment" to="開啟附件" />
+  <word en="New notice" to="新增通知" />
+  <word en="You can send notices" to="你可以傳送通知" />
+  <word en="Needs: Send notices" to="需要：傳送通知" />
+  <word en="Write a notice" to="撰寫通知" />
+  <word en="Subject" to="主旨" />
+  <word en="Message" to="訊息" />
+  <word en="Drop an inventory item here to attach it" to="將收納區物項拖放到此即可附加" />
+  <word en="Send notice" to="傳送通知" />
+  <word en="Group experiences" to="群組體驗" />
+  <word en="Loading the experiences..." to="正在載入體驗..." />
+  <word en="This group owns no experiences." to="此群組沒有擁有任何體驗。" />
+  <word en="disabled" to="已停用" />
+  <word en="suspended" to="已停權" />
+  <word en="Open" to="開啟" />
+  <word en="Summary" to="摘要" />
+  <word en="Details" to="詳情" />
+  <word en="Sales" to="銷售" />
+  <word en="Later" to="較新" />
+  <word en="Earlier" to="較早" />
+  <word en="Week starting [DATE]" to="[DATE] 起的一週" />
+  <word en="Next stipend day [DATE]" to="下次津貼日 [DATE]" />
+  <word en="Balance" to="餘額" />
+  <word en="Credits" to="收入" />
+  <word en="Debits" to="支出" />
+  <word en="Total" to="總額" />
+  <word en="Nothing this week." to="本週沒有紀錄。" />
+  <word en="No sales this week." to="本週沒有銷售。" />
+  <word en="members only" to="僅限成員" />
+  <word en="Join the group to see its land and L$." to="加入群組後才能查看其土地與 L$。" />
+  <word en="Land" to="土地" />
+  <word en="[AREA] m2 contributed" to="已貢獻 [AREA] m2" />
+  <word en="Contributed by the members" to="成員貢獻" />
+  <word en="In use by the group" to="群組使用中" />
+  <word en="Available" to="可用" />
+  <word en="The group is using more land than its members contribute." to="群組使用的土地超過成員貢獻的面積。" />
+  <word en="Your contribution" to="你的貢獻" />
+  <word en="up to [AREA] m2" to="最多 [AREA] m2" />
+  <word en="Group parcels" to="群組地段" />
+  <word en="Loading the parcels..." to="正在載入地段..." />
+  <word en="The group owns no land." to="群組沒有任何土地。" />
+  <word en="Show on map" to="在地圖上顯示" />
+  <word en="Group L$" to="群組 L$" />
+  <word en="Filter members" to="篩選成員" />
+  <word en="Ejected" to="已踢出" />
+  <word en="Banned" ctx="done" to="已禁入" />
+  <word en="Invited [COUNT]" to="已邀請 [COUNT] 人" />
+  <word en="The attachment is in your inventory" to="附件已在你的收納區" />
+  <word en="The server could not create the group." to="伺服器無法建立群組。" />
+  <word en="4 to 35 characters, no space at the start." to="4 到 35 個字元，開頭不可有空格。" />
+  <word en="The name cannot start with a space." to="名稱不能以空格開頭。" />
+  <word en="A little longer: at least 4 characters." to="再長一點：至少 4 個字元。" />
+  <word en="Too long: at most 35 characters." to="太長：最多 35 個字元。" />
+  <word en="That name is fine." to="這個名稱可以使用。" />
+  <word en="name" to="名稱" />
+  <word en="rating" to="分級" />
+  <word en="Group created" to="群組已建立" />
+  <word en="New group" to="新群組" />
+  <word en="GROUP CREATED" to="群組已建立" />
+  <word en="A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them." to="只有一名成員的群組會被刪除，請在 48 小時內邀請他人。接下來會開啟群組資訊，可在那裡邀請。" />
+  <word en="(optional)" to="（選填）" />
+  <word en="Group name" to="群組名稱" />
+  <word en="Charter" to="宗旨" />
+  <word en="Creating this group costs" to="建立此群組需花費" />
+  <word en="Your balance" to="你的餘額" />
+  <word en="A group with one member is deleted: invite people within 48 hours." to="只有一名成員的群組會被刪除：請在 48 小時內邀請他人。" />
+  <word en="Open Group Info" to="開啟群組資訊" />
+  <word en="L$ [AMOUNT] charged." to="已扣款 L$ [AMOUNT]。" />
+  <word en="Create group for L$ [AMOUNT]" to="建立群組（L$ [AMOUNT]）" />
+  <word en="Creating the group..." to="正在建立群組..." />
+  <word en="No reply from the server. Check your groups first." to="伺服器沒有回應。請先查看你的群組。" />
+  <word en="Still needed: [LIST]" to="尚缺：[LIST]" />
+  <word en="Ready to create." to="可以建立了。" />
+  <word en="CREATE THIS GROUP" to="建立此群組" />
+  <word en="Moderate content, anyone can join" to="適度成人內容，任何人皆可加入" />
+  <word en="Moderate content, by invitation" to="適度成人內容，限邀請" />
+  <word en="General content, anyone can join" to="一般內容，任何人皆可加入" />
+  <word en="General content, by invitation" to="一般內容，限邀請" />
+  <word en="[SUMMARY], joining costs L$ [AMOUNT]" to="[SUMMARY]，加入費用 L$ [AMOUNT]" />
+  <word en="Pay L$ [AMOUNT] and create" to="支付 L$ [AMOUNT] 並建立" />
+  <word en="Back" to="返回" />
+  <word en="RECEIVED ITEMS" to="收到的物項" />
+  <word en="MARK ALL SEEN" to="全部標為已看" />
+  <word en="[COUNT] NEW" to="[COUNT] 件新品" />
+  <word en="All items" to="所有物項" />
+  <word en="Recent" to="最近" />
+  <word en="Worn" to="已穿戴" />
+  <word en="Favourites" to="最愛" />
+  <word en="Everything in your inventory" to="收納區中的所有內容" />
+  <word en="What arrived or changed lately" to="最近收到或變更的物項" />
+  <word en="What you are wearing" to="你目前穿戴的物項" />
+  <word en="Items you marked as favourites" to="你標為最愛的物項" />
+  <word en="Creator" to="創造者" />
+  <word en="Textures" to="材質" />
+  <word en="Sounds" to="聲音" />
+  <word en="Animations" to="動作" />
+  <word en="Gestures" to="姿勢" />
+  <word en="Notecards" to="記事卡" />
+  <word en="Objects" to="物件" />
+  <word en="Scripts" to="腳本" />
+  <word en="Clothing" to="服裝" />
+  <word en="Landmarks" to="地標" />
+  <word en="Calling cards" to="名片" />
+  <word en="Settings" to="設定" />
+  <word en="Materials" to="材料" />
+  <word en="Search: [NAME]" to="搜尋：[NAME]" />
+  <word en="Colour scheme of the S24 windows" to="S24 視窗的配色" />
+  <word en="New window" to="新視窗" />
+  <word en="Open another Inventory window" to="開啟另一個收納區視窗" />
+  <word en="Normal" to="標準" />
+  <word en="Roomy" to="寬鬆" />
+  <word en="Rows: [NAME]" to="列高：[NAME]" />
+  <word en="Row height of the item lists" to="物項清單的列高" />
+  <word en="What the search box looks in. Click to change." to="搜尋框的搜尋範圍。點按以變更。" />
+  <word en="Calling card" to="名片" />
+  <word en="Gesture" to="姿勢" />
+  <word en="Landmark" to="地標" />
+  <word en="Material" to="材料" />
+  <word en="Notecard" to="記事卡" />
+  <word en="Object" to="物件" />
+  <word en="Script" to="腳本" />
+  <word en="Texture" to="材質" />
+  <word en="Snapshot" to="快照" />
+  <word en="FILTERS" to="篩選器" />
+  <word en="ITEM TYPES" to="物項類型" />
+  <word en="NONE" to="無" />
+  <word en="SHOW" to="顯示" />
+  <word en="Always show empty folders" to="一律顯示空資料夾" />
+  <word en="Created by me" to="我建立的" />
+  <word en="Created by others" to="他人建立的" />
+  <word en="Folders with nothing in them stay in the list" to="沒有內容的資料夾仍留在清單中" />
+  <word en="TIME" to="時間" />
+  <word en="Since logoff" to="自上次登出" />
+  <word en="Only what has arrived since you logged off" to="僅顯示上次登出後收到的物項" />
+  <word en="OR" to="或" />
+  <word en="NEWER THAN" to="新於" />
+  <word en="OLDER THAN" to="早於" />
+  <word en="HOURS" to="小時" />
+  <word en="Showing all types" to="顯示所有類型" />
+  <word en="Showing no types" to="不顯示任何類型" />
+  <word en="Showing [COUNT] of [TOTAL] types" to="顯示 [COUNT]／[TOTAL] 種類型" />
+  <word en="made by anyone" to="任何人製作" />
+  <word en="made by you" to="你製作" />
+  <word en="made by others" to="他人製作" />
+  <word en="made by nobody" to="無人製作" />
+  <word en="since logoff" to="自上次登出" />
+  <word en="[COUNT] day" to="[COUNT] 天" />
+  <word en="[COUNT] hour" to="[COUNT] 小時" />
+  <word en="[COUNT] hours" to="[COUNT] 小時" />
+  <word en="older than [TIME]" to="早於 [TIME]" />
+  <word en="newer than [TIME]" to="新於 [TIME]" />
+  <word en="empty folders shown" to="顯示空資料夾" />
+  <word en="RESET" to="重設" />
+  <word en="Show everything again" to="再次顯示全部" />
+  <word en="CLOSE" to="關閉" />
+  <word en="Keep the filter" to="保留篩選條件" />
+  <word en="Nothing matches this filter" to="沒有符合此篩選條件的項目" />
+  <word en="The list is filtered" to="清單已篩選" />
+  <word en="Showing everything" to="顯示全部" />
+  <word en="FOLDERS IN THE MULTI-FOLDER VIEW" to="多資料夾檢視中的資料夾" />
+  <word en="Double-click on a folder" to="按兩下資料夾時" />
+  <word en="Expand and collapse" to="展開與收合" />
+  <word en="Opens it where it is" to="在原位置開啟" />
+  <word en="Opens the folder alone" to="單獨開啟該資料夾" />
+  <word en="Switch view" to="切換檢視" />
+  <word en="Goes to single-folder" to="改為單一資料夾" />
+  <word en="FOLDERS IN THE SINGLE-FOLDER VIEW" to="單一資料夾檢視中的資料夾" />
+  <word en="Stay in this window" to="留在此視窗" />
+  <word en="The window follows you in" to="視窗隨你進入" />
+  <word en="Each folder gets its own" to="每個資料夾各自開窗" />
+  <word en="SHOW IN INVENTORY AND FIND ORIGINAL" to="在收納區顯示與尋找原件" />
+  <word en="Where the item is shown" to="物項顯示位置" />
+  <word en="Main window" to="主視窗" />
+  <word en="Scrolls to it in the tree" to="在樹狀清單中捲到該處" />
+  <word en="New single-folder window" to="新單一資料夾視窗" />
+  <word en="Opens its folder alone" to="單獨開啟其資料夾" />
+  <word en="AVATAR ATTACHMENTS" to="化身附件" />
+  <word en="Pressing enter or double clicking on one" to="按 Enter 或按兩下時" />
+  <word en="Add (recommended)" to="加上（建議）" />
+  <word en="Keeps what is on that point" to="保留該附著點上的物項" />
+  <word en="Wear" to="穿上" />
+  <word en="Replaces what is on that point" to="取代該附著點上的物項" />
+  <word en="INVENTORY SETTINGS" to="收納區設定" />
+  <word en="FAVORITES" to="最愛" />
+  <word en="Star on favorite items" to="最愛物項顯示星號" />
+  <word en="Star on folders containing a favorite" to="含最愛的資料夾顯示星號" />
+  <word en="Colored text" to="彩色文字" />
+  <word en="My Favorite Outfit" to="我最愛的裝扮" />
+  <word en="Folder with a favorite inside" to="內含最愛的資料夾" />
+  <word en="OK" to="確定" />
+  <word en="Every choice applies as you click" to="每個選項點按後立即套用" />
+  <word en="CONTENTS" to="內容" />
+  <word en="ORIGINAL" to="原件" />
+  <word en="TEXTURE" to="材質" />
+  <word en="SOUND" to="音效" />
+  <word en="CALLING CARD" to="名片" />
+  <word en="LANDMARK" to="地標" />
+  <word en="CLOTHING" to="服裝" />
+  <word en="OBJECT" to="物件" />
+  <word en="NOTECARD" to="記事卡" />
+  <word en="SCRIPT" to="腳本" />
+  <word en="BODY PART" to="身體部位" />
+  <word en="MESH" to="網面" />
+  <word en="SETTINGS" to="設定" />
+  <word en="MATERIAL" to="材料" />
+  <word en="READ ONLY" to="唯讀" />
+  <word en="OWNER" to="所有人" />
+  <word en="CREATOR" to="創造者" />
+  <word en="ACQUIRED" to="取得日期" />
+  <word en="EXPERIENCE" to="體驗" />
+  <word en="PERMISSIONS" to="權限" />
+  <word en="YOU CAN" to="你可以" />
+  <word en="MODIFY" to="修改" />
+  <word en="TRANSFER" to="轉移" />
+  <word en="NEXT OWNER" to="下任所有人" />
+  <word en="who gets it from you" to="從你取得者" />
+  <word en="ANYONE" to="任何人" />
+  <word en="can copy it, no need to ask" to="不需詢問即可複製" />
+  <word en="GROUP" to="群組" />
+  <word en="share: modify, move and copy" to="共享：修改、移動與複製" />
+  <word en="SALE" to="銷售" />
+  <word en="FOR SALE" to="出售中" />
+  <word en="PRICE  L$" to="價格  L$" />
+  <word en="Price is L$0: this gives it away" to="價格為 L$0：等於免費贈送" />
+  <word en="Loading the item" to="正在載入物項" />
+  <word en="You cannot modify this item: what is locked stays locked" to="你無法修改此物項：鎖定的部分維持鎖定" />
+  <word en="Changes save as you make them" to="變更隨即儲存" />
+  <word en="About Land" to="土地資料" />
+  <word en="ABOUT LAND" to="土地資料" />
+  <word en="COPY SLURL" to="複製 SLURL" />
+  <word en="Copy this parcel's SLurl" to="複製此地段的 SLurl" />
+  <word en="Show this parcel on the World Map" to="在世界地圖上顯示此地段" />
+  <word en="FOR SALE L$[PRICE]" to="出售中 L$[PRICE]" />
+  <word en="NOT FOR SALE" to="不出售" />
+  <word en="(location hidden)" to="（位置已隱藏）" />
+  <word en="(hidden)" to="（已隱藏）" />
+  <word en="Close this tab" to="關閉此分頁" />
+  <word en="+ ADD" to="+ 新增" />
+  <word en="Add the parcel you are standing on" to="加入你所在的地段" />
+  <word en="You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit." to="你不在此地區或其鄰近地區，因此無法從這裡讀取或變更此地段。以下是你上次造訪時的資料。" />
+  <word en="TELEPORT THERE" to="傳送到那裡" />
+  <word en="Teleport to this parcel" to="瞬間傳送到此地段" />
+  <word en="SHOW ON MAP" to="在地圖顯示" />
+  <word en="Show on the World Map" to="在世界地圖上顯示" />
+  <word en="This land has changed since your last visit." to="此土地自你上次造訪後已有變更。" />
+  <word en="No answer from the region yet." to="地區尚未回應。" />
+  <word en="Fetching this parcel..." to="正在擷取此地段..." />
+  <word en="It may have been split, joined or replaced." to="它可能已被分割、合併或取代。" />
+  <word en="Nothing can be changed until it arrives." to="資料到達前無法做任何變更。" />
+  <word en="SHOW WHAT IS THERE" to="顯示目前內容" />
+  <word en="Show the parcel now at this place and point the tab at it" to="顯示此處現有的地段，並讓分頁指向它" />
+  <word en="ASK AGAIN" to="再次查詢" />
+  <word en="Ask the region again" to="再次詢問地區" />
+  <word en="RESIDENTS IN WORLD" to="線上居民" />
+  <word en="L$ PER US$" to="每 US$ 兌 L$" />
+  <word en="SIGN-UPS" to="註冊人數" />
+  <word en="SL TIME" to="SL 時間" />
+  <word en="MARKETPLACE" to="MARKETPLACE" />
+  <word en="[COUNT] listing, [LISTED] listed" to="[COUNT] 筆刊登，[LISTED] 筆上架" />
+  <word en="[COUNT] listings, [LISTED] listed" to="[COUNT] 筆刊登，[LISTED] 筆上架" />
+  <word en="MINES" to="踩地雷" />
+  <word en="New game" to="新遊戲" />
+  <word en="Size: [SIZE]" to="大小：[SIZE]" />
+  <word en="Level: [LEVEL]" to="難度：[LEVEL]" />
+  <word en="BOOM" to="轟" />
+  <word en="CLEARED" to="過關" />
+  <word en="Small" to="小" />
+  <word en="Medium" to="中" />
+  <word en="Large" to="大" />
+  <word en="Easy" to="簡單" />
+  <word en="Hard" to="困難" />
+  <word en="Click to reveal, right-click or hold to flag. First click is always safe." to="點按翻開，右鍵或長按插旗。第一下一定安全。" />
+  <word en="Boom! Game over - New Game to try again." to="轟！遊戲結束 - 按「新遊戲」再試一次。" />
+  <word en="You win! Time: [SECONDS]s" to="你贏了！時間：[SECONDS] 秒" />
+  <word en="BEST [SECONDS]s" to="最佳 [SECONDS] 秒" />
+  <word en="BEST --" to="最佳 --" />
+  <word en="WALK / RUN / FLY" to="行走 / 跑步 / 飛行" />
+  <word en="Turning left" to="左轉中" />
+  <word en="Forward" ctx="movement" to="前進" />
+  <word en="Turning right" to="右轉中" />
+  <word en="Up" ctx="movement" to="上升" />
+  <word en="Stepping left" to="向左橫移中" />
+  <word en="Back" ctx="movement" to="後退" />
+  <word en="Stepping right" to="向右橫移中" />
+  <word en="Down" ctx="movement" to="下降" />
+  <word en="[MOVES] (until pressed again)" to="[MOVES]（再按一次停止）" />
+  <word en="You are sitting." to="你正坐著。" />
+  <word en="Flying, not moving." to="飛行中，未移動。" />
+  <word en="Standing still." to="站立不動。" />
+  <word en="HOLD" to="按住" />
+  <word en="MOMENTARY" to="按住才動" />
+  <word en="CAM" to="鏡頭" />
+  <word en="CAMERA CONTROLS" to="攝影機控制" />
+  <word en="CAMERA" to="攝影機" />
+  <word en="SIZE [SIZE]" to="大小 [SIZE]" />
+  <word en="Momentary: moves only while held" to="按住模式：僅在按住時移動" />
+  <word en="TOG" to="切換" />
+  <word en="TOGGLE" to="切換" />
+  <word en="Toggle: press to start, press again to stop" to="切換模式：按一下開始，再按一下停止" />
+  <word en="Camera controls" to="攝影機控制" />
+  <word en="SIZE" to="尺寸" />
+  <word en="Next window size" to="下一個視窗大小" />
+  <word en="STAND UP" to="起立" />
+  <word en="STOP FLYING" to="停止飛行" />
+  <word en="STOP" ctx="movement" to="停止" />
+  <word en="WALK" ctx="movement" to="步行" />
+  <word en="RUN" ctx="movement" to="跑步" />
+  <word en="FLY" ctx="movement" to="飛行" />
+  <word en="Walking mode" to="步行模式" />
+  <word en="Running mode" to="跑步模式" />
+  <word en="Flying mode" to="飛行模式" />
+  <word en="Turn left" to="左轉" />
+  <word en="Fly forward" to="向前飛" />
+  <word en="Run forward" to="向前跑" />
+  <word en="Walk forward" to="向前走" />
+  <word en="Turn right" to="右轉" />
+  <word en="Fly up" to="向上飛" />
+  <word en="Jump" to="跳躍" />
+  <word en="Step left" to="向左跨步" />
+  <word en="Fly back" to="向後飛" />
+  <word en="Run back" to="向後跑" />
+  <word en="Walk back" to="向後走" />
+  <word en="Step right" to="向右跨步" />
+  <word en="Fly down" to="向下飛" />
+  <word en="Crouch" to="蹲下" />
+  <word en="TEXT" to="文字" />
+  <word en="WRAP" to="換行" />
+  <word en="STYLE: [NAME]" to="樣式：[NAME]" />
+  <word en="LOADING NOTECARD..." to="正在載入記事卡..." />
+  <word en="THIS NOTECARD COULD NOT BE LOADED" to="無法載入此記事卡" />
+  <word en="[COUNT] / [MAX] characters" to="[COUNT]／[MAX] 字元" />
+  <word en="[COUNT] line" to="[COUNT] 行" />
+  <word en="[COUNT] lines" to="[COUNT] 行" />
+  <word en="[COUNT] embedded item" to="[COUNT] 個內嵌物項" />
+  <word en="[COUNT] embedded items" to="[COUNT] 個內嵌物項" />
+  <word en="unsaved changes" to="有未儲存的變更" />
+  <word en="saved" to="已儲存" />
+  <word en="Nothing to save" to="沒有需要儲存的內容" />
+  <word en="EDIT OUTSIDE" to="外部編輯" />
+  <word en="In your text editor" to="用你的文字編輯器" />
+  <word en="Move it to the trash" to="移到垃圾桶" />
+  <word en="Not for this notecard" to="此記事卡無法使用" />
+  <word en="The notecard could not be loaded" to="無法載入記事卡" />
+  <word en="Fetching the notecard" to="正在擷取記事卡" />
+  <word en="You do not have permission to edit this notecard" to="你沒有編輯此記事卡的權限" />
+  <word en="You have unsaved changes" to="你有尚未儲存的變更" />
+  <word en="Notecard loaded" to="記事卡已載入" />
+  <word en="Nearby" to="附近" />
+  <word en="Friends" to="朋友" />
+  <word en="Groups" to="群組" />
+  <word en="Blocked" to="已封鎖" />
+  <word en="Distance" to="距離" />
+  <word en="Recent speakers" to="最近說話者" />
+  <word en="Recent arrival" to="最近抵達" />
+  <word en="Age" to="帳齡" />
+  <word en="Most recent" to="最近" />
+  <word en="Type" to="類型" />
+  <word en="SORT BY" to="排序依據" />
+  <word en="RANGE" to="範圍" />
+  <word en="People icons" to="人員圖示" />
+  <word en="Group icons" to="群組圖示" />
+  <word en="Usernames" to="使用者名稱" />
+  <word en="Permissions you have granted" to="你授予的權限" />
+  <word en="Radar" to="雷達" />
+  <word en="Conversation log" to="交談記錄" />
+  <word en="[COUNT] within [RANGE] m" to="[RANGE] m 內有 [COUNT] 人" />
+  <word en="Add friend" to="加為朋友" />
+  <word en="[COUNT] of [TOTAL] online" to="[COUNT]／[TOTAL] 人上線" />
+  <word en="Create" to="創造" />
+  <word en="[COUNT] of [LIMIT] groups" to="[COUNT]／[LIMIT] 個群組" />
+  <word en="People you talked to or stood near lately" to="你最近交談或身邊停留過的人" />
+  <word en="Block resident" to="封鎖居民" />
+  <word en="Block object" to="封鎖物件" />
+  <word en="[COUNT] of [LIMIT]" to="[COUNT]／[LIMIT]" />
+  <word en="Filter groups" to="篩選群組" />
+  <word en="Filter blocked" to="篩選封鎖名單" />
+  <word en="Filter people" to="篩選人員" />
+  <word en="Rotate" to="旋轉" />
+  <word en="Rings" to="距離環" />
+  <word en="Parcel lines" to="地段界線" />
+  <word en="rings every [RANGE] m" to="每 [RANGE] m 一環" />
+  <word en="Pay" to="支付" />
+  <word en="Offer TP" to="邀請傳送" />
+  <word en="Request TP" to="請求傳送" />
+  <word en="Share" to="分享" />
+  <word en="[RANGE] m away" to="距 [RANGE] m" />
+  <word en="account [AGE] old" to="帳齡 [AGE]" />
+  <word en="here [TIME]" to="在此 [TIME]" />
+  <word en="last seen [TIME] ago" to="[TIME]前出現過" />
+  <word en="WHAT YOU SHARE WITH THEM" to="你與對方分享的項目" />
+  <word en="See when I am online" to="查看我是否在線上" />
+  <word en="See me on the map" to="在地圖上查看我" />
+  <word en="Edit my objects" to="編輯我的物件" />
+  <word en="Remove friend" to="移除朋友" />
+  <word en="Invite to group" to="邀請加入群組" />
+  <word en="Unblock" to="解除封鎖" />
+  <word en="Block" to="封鎖" />
+  <word en="copy key" to="複製金鑰" />
+  <word en="No group is active, so no group tag shows beside your name." to="沒有使用中的群組，因此名稱旁不顯示群組標籤。" />
+  <word en="Activate none" to="不啟用任何群組" />
+  <word en="1 member" to="1 位成員" />
+  <word en="Info" to="資訊" />
+  <word en="YOUR SETTINGS FOR THIS GROUP" to="你的此群組設定" />
+  <word en="Leave group" to="離開群組" />
+  <word en="WHAT IS BLOCKED" to="封鎖內容" />
+  <word en="Voice" to="語音" />
+  <word en="Text chat" to="文字聊天" />
+  <word en="Particles" to="粒子效果" />
+  <word en="Object sounds" to="物件聲音" />
+  <word en="No one is near you." to="附近沒有人。" />
+  <word en="You have no friends yet." to="你還沒有朋友。" />
+  <word en="You are not in any groups." to="你未加入任何群組。" />
+  <word en="No one yet." to="還沒有任何人。" />
+  <word en="Nobody is blocked." to="沒有封鎖任何人。" />
+  <word en="Nothing matches the filter." to="沒有符合篩選條件的項目。" />
+  <word en="ONLINE" to="上線" />
+  <word en="OFFLINE" to="離線" />
+  <word en="Can see when you are online" to="可查看你是否在線上" />
+  <word en="Can see you on the map" to="可在地圖上看到你" />
+  <word en="Can edit your objects" to="可編輯你的物件" />
+  <word en="[PERMISSION]: no" to="[PERMISSION]：否" />
+  <word en="active" to="使用中" />
+  <word en="sounds" to="聲音" />
+  <word en="particles" to="粒子效果" />
+  <word en="text" to="文字" />
+  <word en="voice" to="語音" />
+  <word en="Resident" to="居民" />
+  <word en="External" to="外部" />
+  <word en="View" to="檢視" />
+  <word en="Copied avatar key" to="已複製化身金鑰" />
+  <word en="Visited" to="造訪紀錄" />
+  <word en="Here" to="此地" />
+  <word en="sorted by name" to="依名稱排序" />
+  <word en="sorted by distance" to="依距離排序" />
+  <word en="sorted by newest" to="依最新排序" />
+  <word en="Sorted by name" to="依名稱排序" />
+  <word en="Sorted by distance" to="依距離排序" />
+  <word en="Sorted by newest" to="依最新排序" />
+  <word en="Today" to="今天" />
+  <word en="Yesterday" to="昨天" />
+  <word en="Last 7 days" to="最近 7 天" />
+  <word en="Older" to="更早" />
+  <word en="here" to="此地" />
+  <word en="Favorites" to="最愛" />
+  <word en="finding where it is..." to="正在查詢位置..." />
+  <word en="New folder" to="新資料夾" />
+  <word en="Landmark the place you are in" to="為所在地點建立地標" />
+  <word en="Sort" to="排序" />
+  <word en="All" to="全部" />
+  <word en="1 landmark" to="1 個地標" />
+  <word en="[COUNT] landmarks" to="[COUNT] 個地標" />
+  <word en="1 visited" to="1 個造訪地點" />
+  <word en="[COUNT] visited" to="[COUNT] 個造訪地點" />
+  <word en="The place you are in" to="你所在的地點" />
+  <word en="Edit" to="編輯" />
+  <word en="Landmark this" to="建立此處地標" />
+  <word en="Remove" to="移除" />
+  <word en="No landmarks yet. Use + to landmark the place you are in." to="尚無地標。按 + 為所在地點建立地標。" />
+  <word en="No landmarks match." to="沒有符合的地標。" />
+  <word en="Nothing visited yet." to="尚無造訪紀錄。" />
+  <word en="Nothing visited matches." to="沒有符合的造訪紀錄。" />
+  <word en="Confirm clear history" to="確認清除記錄" />
+  <word en="Folder" to="資料夾" />
+  <word en="Visited" ctx="date line" to="造訪時間" />
+  <word en="Position" to="位置" />
+  <word en="Confirm remove" to="確認移除" />
+  <word en="A place can be landmarked only where you are standing now" to="只能為你目前所在的地點建立地標" />
+  <word en="Waiting for the parcel..." to="正在等待地段資料..." />
+  <word en="Group owned" to="群組所擁有" />
+  <word en="Owner" to="所有人" />
+  <word en="Area" to="面積" />
+  <word en="Prims" to="幾何元件" />
+  <word en="[USED] of [MAX]" to="[USED]／[MAX]" />
+  <word en="For sale" to="出售中" />
+  <word en="No" to="否" />
+  <word en="Fly" to="飛行" />
+  <word en="Build" to="建造" />
+  <word en="Push" to="推撞" />
+  <word en="Damage" to="傷害" />
+  <word en="See avatars" to="看見化身" />
+  <word en="Safe" to="安全" />
+  <word en="Landmark here" to="在此建立地標" />
+  <word en="Parcel info" to="地段資訊" />
+  <word en="Landmarked" to="已建立地標" />
+  <word en="Search places" to="搜尋地點" />
+  <word en="Teleporting to [NAME]" to="正在瞬間傳送到 [NAME]" />
+  <word en="Where this landmark is has not loaded yet" to="此地標的位置尚未載入" />
+  <word en="Link copied" to="連結已複製" />
+  <word en="Landmark moved to the trash" to="地標已移到垃圾桶" />
+  <word en="Removed from the history" to="已從記錄移除" />
+  <word en="History cleared" to="記錄已清除" />
+  <word en="This place is already a landmark" to="此地點已有地標" />
+  <word en="Landmark created" to="地標已建立" />
+  <word en="Removed from the favourites bar" to="已從最愛列移除" />
+  <word en="Added to the favourites bar" to="已加入最愛列" />
+  <word en="Folder created" to="資料夾已建立" />
+  <word en="(none)" to="（無）" />
+  <word en="Public" to="公開" />
+  <word en="[AVAILABLE] available, [ALLOCATED] allocated" to="可用 [AVAILABLE]，已配置 [ALLOCATED]" />
+  <word en="All residents" to="所有居民" />
+  <word en="Off" to="關閉" />
+  <word en="On" to="開啟" />
+  <word en="Can be changed" to="可變更" />
+  <word en="Cannot be changed" to="不可變更" />
+  <word en="Cannot be resold" to="不可轉售" />
+  <word en="Can be resold" to="可轉售" />
+  <word en="Not for sale" to="不出售" />
+  <word en="Anyone" to="任何人" />
+  <word en="(unnamed)" to="（未命名）" />
+  <word en="[BILLABLE] of [ACTUAL] m2" to="[BILLABLE]／[ACTUAL] m2" />
+  <word en="This place's details are not available from the server right now." to="目前無法從伺服器取得此地點的詳情。" />
+  <word en="Loading the details..." to="正在載入詳情..." />
+  <word en="YOU ARE HERE" to="你在這裡" />
+  <word en="Edit landmark" to="編輯地標" />
+  <word en="Create pick" to="建立精選地點" />
+  <word en="My landmark" to="我的地標" />
+  <word en="Notes" to="筆記" />
+  <word en="No notes." to="沒有筆記。" />
+  <word en="unknown" to="未知" />
+  <word en="Made [DATE] by [NAME]" to="[NAME] 於 [DATE] 建立" />
+  <word en="Revert" to="還原" />
+  <word en="Parcel" to="地段" />
+  <word en="[COUNT] of 8 allowed" to="允許 8 個中的 [COUNT] 個" />
+  <word en="[AREA], traffic [TRAFFIC]" to="[AREA]，流量 [TRAFFIC]" />
+  <word en="Traffic" to="流量" />
+  <word en="Terraform" to="地形改造" />
+  <word en="Subdivide" to="分割" />
+  <word en="Resale" to="轉售" />
+  <word en="Sale to" to="出售對象" />
+  <word en="Region and estate" to="地區與領地" />
+  <word en="Region" to="地區" />
+  <word en="Rating" to="分級" />
+  <word en="Estate" to="領地" />
+  <word en="Estate rating" to="領地分級" />
+  <word en="Estate owner" to="領地所有人" />
+  <word en="No covenant for this estate." to="此領地沒有契約。" />
+  <word en="Loading the covenant..." to="正在載入契約..." />
+  <word en="Covenant" to="契約" />
+  <word en="PLACE" to="地點" />
+  <word en="VISITED PLACE" to="造訪過的地點" />
+  <word en="Landmark saved" to="地標已儲存" />
+  <word en="System default" to="系統預設" />
+  <word en="12-hour clock" to="12 小時制" />
+  <word en="24-hour clock" to="24 小時制" />
+  <word en="General, Moderate, Adult" to="一般、適度成人、完全成人" />
+  <word en="General and Moderate" to="一般與適度成人" />
+  <word en="Show briefly" to="短暫顯示" />
+  <word en="No group tags" to="不顯示群組標籤" />
+  <word en="Only my group tag" to="僅我的群組標籤" />
+  <word en="All group tags" to="所有群組標籤" />
+  <word en="Starts local chat" to="開始附近聊天" />
+  <word en="Affects movement (i.e. WASD)" to="控制移動（如 WASD）" />
+  <word en="2 minutes" to="2 分鐘" />
+  <word en="5 minutes" to="5 分鐘" />
+  <word en="10 minutes" to="10 分鐘" />
+  <word en="30 minutes" to="30 分鐘" />
+  <word en="never" to="永不" />
+  <word en="Use the default system browser for all links" to="所有連結都用系統預設瀏覽器" />
+  <word en="Use the built-in browser for Second Life links only" to="僅 Second Life 連結用內建瀏覽器" />
+  <word en="Use the built-in browser for all links" to="所有連結都用內建瀏覽器" />
+  <word en="No Authentication" to="無驗證" />
+  <word en="Username/Password" to="使用者名稱/密碼" />
+  <word en="Do not proxy" to="不使用代理伺服器" />
+  <word en="Use HTTP Proxy" to="使用 HTTP 代理伺服器" />
+  <word en="Use SOCKS 5 Proxy" to="使用 SOCKS 5 代理伺服器" />
+  <word en="Nearby chat" to="附近聊天" />
+  <word en="Separate window" to="獨立視窗" />
+  <word en="Limit by complexity" to="依複雜度限制" />
+  <word en="Always show friends" to="一律顯示朋友" />
+  <word en="Only show friends" to="僅顯示朋友" />
+  <word en="Disabled" to="已停用" />
+  <word en="FXAA" to="FXAA" />
+  <word en="SMAA" to="SMAA" />
+  <word en="Low" to="低" />
+  <word en="High" to="高" />
+  <word en="Ultra" to="極高" />
+  <word en="None" to="無" />
+  <word en="Sun/Moon" to="日/月" />
+  <word en="Sun/Moon + Projectors" to="日/月 + 投影物" />
+  <word en="Sky and clouds" to="天空與雲" />
+  <word en="+ terrain" to="+ 地形" />
+  <word en="+ water" to="+ 水面" />
+  <word en="Everything" to="全部內容" />
+  <word en="Once" to="一次" />
+  <word en="Static" to="靜態" />
+  <word en="Static and dynamic" to="靜態與動態" />
+  <word en="Realtime" to="即時" />
+  <word en="1 (sky only)" to="1（僅天空）" />
+  <word en="Khronos Neutral" to="Khronos Neutral" />
+  <word en="ACES" to="ACES" />
+  <word en="Hable (Uncharted 2)" to="Hable (Uncharted 2)" />
+  <word en="Uchimura" to="Uchimura" />
+  <word en="ACES (Fast)" to="ACES（快速）" />
+  <word en="AgX" to="AgX" />
+  <word en="Camera position" to="攝影機位置" />
+  <word en="Avatar position" to="化身位置" />
+  <word en="Never" to="永不" />
+  <word en="Always" to="一律" />
+  <word en="Ask" to="詢問" />
+  <word en="Worn HUDs only" to="僅穿戴的 HUD" />
+  <word en="Owned objects" to="自己的物件" />
+  <word en="Friends' objects" to="朋友的物件" />
+  <word en="Group objects" to="群組的物件" />
+  <word en="Landowner objects" to="地主的物件" />
+  <word en="Anyone's objects" to="任何人的物件" />
+  <word en="All MOAP" to="所有 MOAP" />
+  <word en="Moderate" to="中等" />
+  <word en="Max" to="最大" />
+  <word en="Open Conversations window" to="開啟交談視窗" />
+  <word en="Pop up the message" to="彈出訊息" />
+  <word en="Flash toolbar button" to="閃爍工具列按鈕" />
+  <word en="No action" to="不動作" />
+  <word en="Log and transcripts" to="記錄與交談內容" />
+  <word en="Log only" to="僅記錄" />
+  <word en="No log or transcripts" to="不保存記錄與內容" />
+  <word en="Automatic" to="自動" />
+  <word en="Default" to="預設" />
+  <word en="Language (restart)" to="語言（需重啟）" />
+  <word en="Time format" to="時間格式" />
+  <word en="Content I want to access" to="我要瀏覽的內容分級" />
+  <word en="Show favorite locations on the login screen" to="在登入畫面顯示最愛地點" />
+  <word en="Name tags" to="名稱標籤" />
+  <word en="My name" to="我的名稱" />
+  <word en="Show username, like bobsmith123" to="顯示使用者名稱，例如 bobsmith123" />
+  <word en="Display names" to="顯示名稱" />
+  <word en="Check to use display names in chat, IM, name tags, etc." to="勾選後在聊天、IM、名稱標籤等處使用顯示名稱" />
+  <word en="Highlight friends" to="突顯朋友" />
+  <word en="Highlight the name tags of your friends" to="突顯朋友的名稱標籤" />
+  <word en="Group titles" to="群組頭銜" />
+  <word en="Pressing letter keys" to="按下字母鍵時" />
+  <word en="Away timeout" to="離開逾時" />
+  <word en="Do Not Disturb response" to="請勿打擾回覆" />
+  <word en="Maximum bandwidth (kbps)" to="最大頻寬（kbps）" />
+  <word en="Use a custom port" to="使用自訂埠" />
+  <word en="Port number" to="埠號" />
+  <word en="Open web links in" to="網頁連結開啟方式" />
+  <word en="Enable JavaScript" to="啟用 JavaScript" />
+  <word en="Use an HTTP proxy for web pages" to="網頁使用 HTTP 代理伺服器" />
+  <word en="Address" to="位址" />
+  <word en="The DNS name or IP address of the HTTP proxy you would like to use." to="你要使用的 HTTP 代理伺服器的 DNS 名稱或 IP 位址。" />
+  <word en="Port" to="埠" />
+  <word en="The port of the HTTP proxy you would like to use." to="你要使用的 HTTP 代理伺服器的埠號。" />
+  <word en="Use a SOCKS 5 proxy for UDP traffic" to="UDP 流量使用 SOCKS 5 代理伺服器" />
+  <word en="Host" to="主機" />
+  <word en="The DNS name or IP address of the SOCKS 5 proxy you would like to use." to="你要使用的 SOCKS 5 代理伺服器的 DNS 名稱或 IP 位址。" />
+  <word en="The port of the SOCKS 5 proxy you would like to use." to="你要使用的 SOCKS 5 代理伺服器的埠號。" />
+  <word en="SOCKS authentication" to="SOCKS 驗證" />
+  <word en="Other web traffic" to="其他網頁流量" />
+  <word en="SOCKS login" to="SOCKS 登入" />
+  <word en="Open Engine network settings" to="開啟 Engine 網路設定" />
+  <word en="Cache size (MB)" to="快取大小（MB）" />
+  <word en="Cache location" to="快取位置" />
+  <word en="Clear cache" to="清除快取" />
+  <word en="Move cache folder..." to="移動快取資料夾..." />
+  <word en="Default location" to="預設位置" />
+  <word en="Allow multiple viewers" to="允許開啟多個瀏覽器" />
+  <word en="Show grid selection at login" to="登入時顯示網格選擇" />
+  <word en="Show the Advanced menu" to="顯示進階選單" />
+  <word en="Show the Develop menu" to="顯示開發選單" />
+  <word en="Show script errors" to="顯示腳本錯誤" />
+  <word en="Show them in" to="顯示位置" />
+  <word en="Remembered usernames" to="已記住的使用者名稱" />
+  <word en="Default creation permissions" to="預設的創建權限" />
+  <word en="Graphics quality" to="圖形品質" />
+  <word en="Save preset" to="儲存預設集" />
+  <word en="Load preset" to="載入預設集" />
+  <word en="Delete preset" to="刪除預設集" />
+  <word en="Reset to recommended" to="重設為建議值" />
+  <word en="Draw distance (m)" to="描繪距離（m）" />
+  <word en="Avatar display" to="化身顯示方式" />
+  <word en="Maximum avatar complexity" to="最大化身複雜度" />
+  <word en="Controls at what point a visually complex avatar is drawn as a JellyDoll" to="控制視覺上多複雜的化身會呈像為 JellyDoll" />
+  <word en="Maximum fully drawn avatars" to="完整呈像的化身上限" />
+  <word en="Exceptions" to="例外" />
+  <word en="S24 Tune-Up" to="S24 調校" />
+  <word en="Brightness (exposure)" to="亮度（曝光）" />
+  <word en="Terrain mesh detail" to="地形網格細節" />
+  <word en="Trees" to="樹木" />
+  <word en="Flexiprims" to="彈性物件" />
+  <word en="Avatar detail" to="化身細節" />
+  <word en="Avatar physics" to="化身物理" />
+  <word en="Sky" to="天空" />
+  <word en="Maximum particles" to="粒子數上限" />
+  <word en="Maximum texture resolution" to="材質解析度上限" />
+  <word en="Maximum resolution for 'level of detail' textures" to="「細節層次」材質的最大解析度" />
+  <word en="Anisotropic filtering" to="各向異性過濾" />
+  <word en="0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time" to="0 會停用各向異性過濾。數值越高，斜角觀看越清晰，但耗用更多 GPU 時間" />
+  <word en="BC7 texture compression" to="BC7 材質壓縮" />
+  <word en="Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental." to="即時 BC7 GPU 材質壓縮 - VRAM 用量約減至四分之一（約 4:1），對畫格時間影響極小。套用於新載入/重新解碼的材質，無需重啟。實驗性功能。" />
+  <word en="VSync" to="垂直同步" />
+  <word en="Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance." to="將畫格率與顯示器更新率同步，讓畫面流暢。" />
+  <word en="Antialiasing" to="消除鋸齒" />
+  <word en="Antialiasing quality" to="消除鋸齒品質" />
+  <word en="Sharpening (CAS, 100% scale)" to="銳化（CAS，100% 比例）" />
+  <word en="Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead." to="呈像比例 100% 時的銳化。低於 100% 時呈灰色 - 請改用「S24 Engine」中的「銳化（FSR，低於 100% 比例）」。" />
+  <word en="Maximum nearby lights" to="附近光源上限" />
+  <word en="Transparent water" to="透明水面" />
+  <word en="Ambient occlusion (SSAO)" to="環境光遮蔽（SSAO）" />
+  <word en="Depth of field" to="景深" />
+  <word en="Render Depth of Field." to="呈像景深效果。" />
+  <word en="HDR and emissive" to="HDR 與自發光" />
+  <word en="Shadows" to="陰影" />
+  <word en="Post process quality" to="後製處理品質" />
+  <word en="Screen space reflections" to="螢幕空間反射" />
+  <word en="Reflection content" to="反射內容" />
+  <word en="Update mode" to="更新模式" />
+  <word en="Cube slots" to="立方體欄位" />
+  <word en="Box probes" to="方形探針" />
+  <word en="Mirrors" to="鏡子" />
+  <word en="Mirror resolution" to="鏡面解析度" />
+  <word en="Mirror update rate" to="鏡面更新頻率" />
+  <word en="Tone mapper" to="色調映射器" />
+  <word en="Tone mapping mix" to="色調映射混合" />
+  <word en="Mix between linear and tone mapped colors" to="線性色彩與色調映射色彩之間的混合" />
+  <word en="Rendering" to="呈像" />
+  <word en="Reflections" to="反射" />
+  <word en="Environment" to="環境" />
+  <word en="All volume" to="主音量" />
+  <word en="Buttons" to="按鈕" />
+  <word en="Ambient" to="環境音" />
+  <word en="Effects" to="音效" />
+  <word en="Music" to="音樂" />
+  <word en="Media" to="媒體" />
+  <word en="Mute all" to="全部靜音" />
+  <word en="Mute buttons" to="按鈕靜音" />
+  <word en="Mute ambient" to="環境音靜音" />
+  <word en="Mute effects" to="音效靜音" />
+  <word en="Mute music" to="音樂靜音" />
+  <word en="Mute media" to="媒體靜音" />
+  <word en="Mute voice" to="語音靜音" />
+  <word en="Streaming music" to="串流音樂" />
+  <word en="Streaming media" to="串流媒體" />
+  <word en="Voice chat" to="語音聊天" />
+  <word en="Mute when the window is minimized" to="視窗最小化時靜音" />
+  <word en="Sound theme" to="音效主題" />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="介面發出的音效：Second Life 的標準音效，或兩組 S24 音效之一。" />
+  <word en="Hear media and sounds from" to="聆聽媒體與聲音的位置" />
+  <word en="Auto-play media" to="自動播放媒體" />
+  <word en="First click on media" to="首次點按媒體" />
+  <word en="This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones." to="此設定控制哪些已載入的媒體不需先點一下取得焦點即可互動。點按可直接傳給媒體，略過取得焦點的點按要求。每個選項也包含前面各選項。" />
+  <word en="Play media attached to other avatars" to="播放其他化身附著的媒體" />
+  <word en="Uncheck this to hide media attached to other avatars nearby" to="取消勾選以隱藏附近其他化身附著的媒體" />
+  <word en="Auto-play media on your HUD" to="自動播放 HUD 上的媒體" />
+  <word en="Uncheck this to make HUDs follow the standard media auto-play setting" to="取消勾選後，HUD 依照標準的媒體自動播放設定" />
+  <word en="Doppler effect" to="都卜勒效應" />
+  <word en="How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off." to="移動中聲音的音調變化強度。1 為正常，0 關閉都卜勒效應。" />
+  <word en="Distance falloff" to="距離衰減" />
+  <word en="How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster." to="聲音隨距離減弱的速度。1 為正常，0 表示不衰減，數值越高衰減越快。" />
+  <word en="Underwater falloff" to="水下衰減" />
+  <word en="Distance falloff while the camera is underwater. 5 is normal." to="攝影機在水下時的距離衰減。5 為正常。" />
+  <word en="Equalizer" to="等化器" />
+  <word en="Enable voice chat" to="啟用語音聊天" />
+  <word en="Microphone noise suppression" to="麥克風雜訊抑制" />
+  <word en="Hear voice from" to="聆聽語音的位置" />
+  <word en="Move avatar lips when speaking" to="說話時化身嘴唇會動" />
+  <word en="Toggle speak with the toolbar button" to="用工具列按鈕切換說話" />
+  <word en="When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down." to="切換模式下，按下並放開觸發鍵「一次」即可開啟或關閉麥克風。非切換模式下，僅在按住觸發鍵時麥克風才傳送你的聲音。" />
+  <word en="Play sounds from gestures" to="播放姿勢的聲音" />
+  <word en="Check this to hear sounds from gestures" to="勾選後可聽到姿勢的聲音" />
+  <word en="Echo cancellation" to="回音消除" />
+  <word en="Check to enable voice echo cancellation" to="勾選以啟用語音回音消除" />
+  <word en="Automatic gain control" to="自動增益控制" />
+  <word en="Check to enable automatic gain control" to="勾選以啟用自動增益控制" />
+  <word en="Show voice dot above avatars" to="在化身上方顯示語音圓點" />
+  <word en="Check to show voice dot indicator above avatars" to="勾選以在化身上方顯示語音指示圓點" />
+  <word en="Stop capture while muted" to="靜音時停止收音" />
+  <word en="Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode." to="勾選後靜音時停止麥克風收音。取消靜音時可能有嘶聲，但可避免藍牙裝置一直處於語音模式。" />
+  <word en="Microphone" to="麥克風" />
+  <word en="Speakers or headset" to="喇叭或耳機" />
+  <word en="Microphone level" to="麥克風音量" />
+  <word en="New conversations window (restart)" to="新版交談視窗（需重啟）" />
+  <word en="Off brings back the classic conversations window. Takes effect after a restart." to="關閉即恢復傳統交談視窗。重啟後生效。" />
+  <word en="Font size" to="字型大小" />
+  <word en="Bubble chat" to="泡泡聊天" />
+  <word en="Auto-complete gestures in nearby chat" to="附近聊天中自動完成姿勢" />
+  <word en="Typing animation when chatting" to="聊天打字時播放打字動作" />
+  <word en="FriendIM" to="朋友 IM" />
+  <word en="NonFriendIM" to="非朋友 IM" />
+  <word en="ConferenceIM" to="多人聊天 IM" />
+  <word en="GroupChat" to="群組聊天" />
+  <word en="NearbyChat" to="附近聊天" />
+  <word en="ObjectIM" to="物件 IM" />
+  <word en="GroupChatIM" to="群組聊天 IM" />
+  <word en="NearbyChatIM" to="附近聊天 IM" />
+  <word en="New conversation" to="新交談" />
+  <word en="Incoming voice call" to="語音來電" />
+  <word en="Teleport offer" to="傳送邀請" />
+  <word en="Inventory offer" to="收納區贈予" />
+  <word en="Chat mention" to="聊天中提及" />
+  <word en="When I spend L$" to="當我支出 L$ 時" />
+  <word en="When I get L$" to="當我收到 L$ 時" />
+  <word en="When friends log in or out" to="朋友登入或登出時" />
+  <word en="Pop-up messages" to="彈出訊息" />
+  <word en="Only friends and groups can call or IM me" to="僅朋友與群組可來電或傳 IM 給我" />
+  <word en="Reject unsolicited group conversations" to="拒絕不請自來的群組交談" />
+  <word en="Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected." to="拒絕非朋友發出、且並非你所屬群組真正工作階段的臨時與多人聊天及通話邀請。這可封堵一種騷擾漏洞：機器人把你加入不請自來的類群組交談。你所屬群組的真正群組聊天，以及個人直接發來的 IM 與通話，一律不受影響。" />
+  <word en="Location" to="位置" />
+  <word en="Choose folder..." to="選擇資料夾..." />
+  <word en="Clear log..." to="清除記錄..." />
+  <word en="Delete transcripts..." to="刪除交談內容..." />
+  <word en="Translation" to="翻譯" />
+  <word en="Auto-replace" to="自動取代" />
+  <word en="Spell checking" to="拼字檢查" />
+  <word en="Camera lag" to="攝影機延遲" />
+  <word en="Smoothing" to="平滑化" />
+  <word en="Zoom time" to="縮放時間" />
+  <word en="Disable camera constraints" to="取消鏡頭限制" />
+  <word en="Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance." to="移除攝影機限制，無論描繪距離設定為何，攝影機都可往任何方向自由移動。" />
+  <word en="Move the camera when building" to="建造時移動攝影機" />
+  <word en="Use automatic camera positioning when entering and exiting edit mode" to="進入和離開編輯模式時自動定位攝影機" />
+  <word en="Move the camera in Appearance" to="編輯外觀時移動攝影機" />
+  <word en="Use automatic camera positioning while in edit mode" to="處於編輯模式時自動定位攝影機" />
+  <word en="Advanced camera offsets" to="進階攝影機位移" />
+  <word en="Sensitivity" to="靈敏度" />
+  <word en="Invert" to="反轉" />
+  <word en="Mouse warp" to="滑鼠歸中" />
+  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="控制在 Alt 縮放與第一人稱視角時是否將滑鼠移回螢幕中央。" />
+  <word en="Show me in mouselook" to="第一人稱時顯示自己" />
+  <word en="Show crosshairs" to="顯示準星" />
+  <word en="Vertical" to="垂直" />
+  <word en="Horizontal" to="水平" />
+  <word en="Arrow keys always move me in chat" to="聊天時方向鍵一律控制移動" />
+  <word en="Tap, tap, hold to run" to="連按兩下並按住即奔跑" />
+  <word en="Hold jump or crouch to start or stop flying" to="按住跳躍或蹲下以開始或停止飛行" />
+  <word en="Play sound on collisions" to="碰撞時播放音效" />
+  <word en="Keyboard bindings" to="按鍵設定" />
+  <word en="Game controller" to="遊戲控制器" />
+  <word en="Other devices" to="其他裝置" />
+  <word en="S24 skin (restart)" to="S24 面板（需重啟）" />
+  <word en="Interface size" to="介面大小" />
+  <word en="HUD scale" to="HUD 比例" />
+  <word en="Borderless window" to="無邊框視窗" />
+  <word en="Enable borderless window (no titlebar/frame). Requires restart to take effect." to="啟用無邊框視窗（無標題列/外框）。需重啟後生效。" />
+  <word en="Active window opacity" to="使用中視窗不透明度" />
+  <word en="Inactive window opacity" to="非使用中視窗不透明度" />
+  <word en="Name tag background opacity" to="名稱標籤背景不透明度" />
+  <word en="Choose name tag opacity" to="選擇名稱標籤不透明度" />
+  <word en="My selection beam" to="我的選取光束" />
+  <word en="My chat" to="我的聊天" />
+  <word en="Other avatars" to="其他化身" />
+  <word en="System" to="系統" />
+  <word en="Script errors" to="腳本錯誤" />
+  <word en="Direct chat" to="直接聊天" />
+  <word en="Owner say" to="物主訊息" />
+  <word en="Links" to="連結" />
+  <word en="Mentions" to="提及" />
+  <word en="Mentions of me" to="提及我" />
+  <word en="Mentions of others" to="提及他人" />
+  <word en="Friend name highlight" to="朋友名稱突顯" />
+  <word en="Name tag background" to="名稱標籤背景" />
+  <word en="Switch off microphone when ending calls" to="通話結束時關閉麥克風" />
+  <word en="Enable LookAt" to="啟用 LookAt" />
+  <word en="Enable tracking cursor position with avatar head's rotation" to="讓化身頭部轉動追隨游標位置" />
+  <word en="Limit LookAt distance" to="限制注視距離" />
+  <word en="Limit the look at target's distance by restricting it around the avatar's head" to="將注視目標限制在化身頭部周圍，以限制注視距離" />
+  <word en="Show selection info pop-ups" to="顯示選取資訊彈窗" />
+  <word en="Display information popups when selecting objects" to="選取物件時顯示資訊彈窗" />
+  <word en="Show selection beam" to="顯示選取光束" />
+  <word en="Display visual beam effect when grabbing or editing objects" to="抓取或編輯物件時顯示光束效果" />
+  <word en="Enable Discord integration" to="啟用 Discord 整合" />
+  <word en="Show avatar name" to="顯示化身名稱" />
+  <word en="Show location" to="顯示位置" />
+  <word en="Block list" to="封鎖清單" />
+  <word en="Clear web history" to="清除網頁瀏覽記錄" />
+  <word en="Field of view (deg)" to="視野角（度）" />
+  <word en="Vertical camera field of view for DoF effect (in degrees)" to="景深效果的攝影機垂直視野角（度）" />
+  <word en="f-number" to="光圈值" />
+  <word en="Camera f-number value for DoF effect" to="景深效果的攝影機光圈值" />
+  <word en="Focal length (mm)" to="焦距（mm）" />
+  <word en="Camera focal length for DoF effect (in millimeters)" to="景深效果的攝影機焦距（毫米）" />
+  <word en="Aspect ratio" to="長寬比" />
+  <word en="Camera aspect ratio for DoF effect" to="景深效果的攝影機長寬比" />
+  <word en="Focus transition (s)" to="對焦轉換時間（秒）" />
+  <word en="Time taken to alter focus from one place to the next" to="焦點從一處移到另一處所需的時間" />
+  <word en="Anaglyph 3D" to="分色立體 3D" />
+  <word en="Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)" to="啟用紅/青分色立體 3D 呈像（自選功能）" />
+  <word en="Auto-adjust (recommended)" to="自動調整（建議）" />
+  <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="移動攝影機時自動調整對焦距離以對準你的關注點 - 無需手動微調！" />
+  <word en="Eye separation" to="雙眼間距" />
+  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="瞳孔間距，單位公尺（0.065m = 65mm 為一般成人，範圍 50-80mm）" />
+  <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="3D 效果強度倍數（1.0 = 正常，0.5 = 減半適合大螢幕，1.5 = 增強）" />
+  <word en="Manual focal distance" to="手動對焦距離" />
+  <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="會聚距離：負值 = 強烈出屏（窗口違例 - 所有物件都在螢幕前方），0m = 位於螢幕，1-6m = 深度感強的最佳範圍，&gt;6m = 深度感遞減。負值可能造成疲勞 - 僅偶爾用於戲劇效果！" />
+  <word en="Minimum focal distance" to="最小對焦距離" />
+  <word en="Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users." to="最小自動對焦距離：負值 = 實驗性窗口違例（會聚點在攝影機後方），0-4m = 舒適範圍，4m+ = 保守。數值越低出屏效果越強。預設 4m 對多數使用者安全。" />
+  <word en="Focal smoothing" to="對焦平滑化" />
+  <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="自動對焦轉換平滑度（0.01=瞬間/抖動，0.15=平衡，0.95=非常平滑/遲緩）" />
+  <word en="Near clip offset" to="近裁切面位移" />
+  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="近裁切平面位移，單位公尺（進階，預設 0.01，通常保持接近 0）" />
+  <word en="FOV multiplier" to="FOV 倍數" />
+  <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="立體視錐寬度的視野角縮放係數（不影響會聚 - 那由雙眼間距/對焦距離處理）" />
+  <word en="Black and white" to="黑白" />
+  <word en="Apply BW Render Effect." to="套用黑白呈像效果。" />
+  <word en="Apply Inversion Of Render." to="套用呈像反轉效果。" />
+  <word en="Cel shade" to="卡通著色" />
+  <word en="Apply cel shading to the view." to="對畫面套用卡通著色。" />
+  <word en="Pixel interval" to="像素間隔" />
+  <word en="Number of colours divided into cels." to="分成色階的顏色數量。" />
+  <word en="Divisor" to="除數" />
+  <word en="Divides the pixel interval to set the size of each colour band." to="將像素間隔相除，以設定每個色帶的大小。" />
+  <word en="Vignette" to="暗角" />
+  <word en="Darken the edges of the view." to="讓畫面邊緣變暗。" />
+  <word en="Intensity" to="強度" />
+  <word en="Strength of Vignette Effect." to="暗角效果的強度。" />
+  <word en="Night vision" to="夜視" />
+  <word en="Green night-vision effect." to="綠色夜視效果。" />
+  <word en="Green Multiplier" to="綠色倍數" />
+  <word en="Boost" to="增強" />
+  <word en="0-100 Boost To Brightness." to="亮度增強 0-100。" />
+  <word en="Noise scale" to="雜訊比例" />
+  <word en="How Much Noise Effect." to="雜訊效果的多寡。" />
+  <word en="Edge glow" to="邊緣光暈" />
+  <word en="Apply Sobel Glow Effect." to="套用 Sobel 光暈效果。" />
+  <word en="Edge Detection." to="邊緣偵測。" />
+  <word en="Glow Intensity." to="光暈強度。" />
+  <word en="Edge blur" to="邊緣模糊" />
+  <word en="Edge Smoothing." to="邊緣平滑化。" />
+  <word en="Motion blur" to="動態模糊" />
+  <word en="Apply Motion Blur Effect with Frame Accumulation." to="以畫格累積套用動態模糊效果。" />
+  <word en="Blur amount" to="模糊量" />
+  <word en="0.0 = Maximum trail, 1.0 = No blur" to="0.0 = 最長拖影，1.0 = 無模糊" />
+  <word en="RGB twister" to="RGB 扭轉" />
+  <word en="Adjust the red, green and blue of the view." to="調整畫面的紅、綠、藍色。" />
+  <word en="Red" to="紅" />
+  <word en="Adjust intensity of the red channel." to="調整紅色色版的強度。" />
+  <word en="Green" to="綠" />
+  <word en="Adjust intensity of the green channel." to="調整綠色色版的強度。" />
+  <word en="Blue" to="藍" />
+  <word en="Adjust intensity of the blue channel." to="調整藍色色版的強度。" />
+  <word en="Global multiplier for RGB adjustments." to="RGB 調整的整體倍數。" />
+  <word en="Hue rotation" to="色相旋轉" />
+  <word en="Rotate the hue of the image (0-360 degrees)." to="旋轉影像色相（0-360 度）。" />
+  <word en="Saturation" to="飽和度" />
+  <word en="Adjust the saturation of the image." to="調整影像飽和度。" />
+  <word en="Contrast" to="對比" />
+  <word en="Adjust the contrast of the image." to="調整影像對比。" />
+  <word en="Gamma" to="Gamma" />
+  <word en="Apply gamma correction to the image." to="對影像套用 Gamma 校正。" />
+  <word en="Open S24 Engine" to="開啟 S24 Engine" />
+  <word en="Performance" to="效能" />
+  <word en="Language and region" to="語言與地區" />
+  <word en="Typing, away and busy" to="打字、離開與忙碌" />
+  <word en="Bandwidth" to="頻寬" />
+  <word en="Web" to="網頁" />
+  <word en="Proxy" to="代理伺服器" />
+  <word en="Network tuning" to="網路微調" />
+  <word en="Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network." to="確認回應時間、外掛程式與網頁引擎可在 S24 Engine 的「效能」→「網路」中調整。" />
+  <word en="Texture cache" to="材質快取" />
+  <word en="Upload folders" to="上傳資料夾" />
+  <word en="Startup and menus" to="啟動與選單" />
+  <word en="Quality and presets" to="品質與預設集" />
+  <word en="View and avatars" to="視野與化身" />
+  <word en="Brightness" to="亮度" />
+  <word en="Level of detail" to="細節層次" />
+  <word en="Textures and screen" to="材質與螢幕" />
+  <word en="Lighting and shadows" to="光照與陰影" />
+  <word en="Tone mapping" to="色調映射" />
+  <word en="Deeper in S24 Engine" to="S24 Engine 中更多設定" />
+  <word en="Level of detail, shadows, reflections, water and sky have many more controls in the Engine window." to="細節層次、陰影、反射、水面與天空在引擎視窗中有更多控制項。" />
+  <word en="Volume" to="音量" />
+  <word en="Interface sounds" to="介面音效" />
+  <word en="Distance and motion" to="距離與運動" />
+  <word en="Equalizer and engine" to="等化器與引擎" />
+  <word en="The streaming audio engine and its equalizers are in the Engine window." to="串流音訊引擎及其等化器在引擎視窗中。" />
+  <word en="Input and output devices" to="輸入與輸出裝置" />
+  <word en="Display" to="顯示" />
+  <word en="Chat notifications" to="聊天通知" />
+  <word en="Alert sounds" to="提示音效" />
+  <word en="Alerts" to="提示" />
+  <word en="Who can reach me" to="誰能聯絡我" />
+  <word en="Conversation logs" to="交談記錄" />
+  <word en="Tools" to="工具" />
+  <word en="Behaviour" to="行為" />
+  <word en="Head tracking" to="頭部追蹤" />
+  <word en="Walking and flying" to="步行與飛行" />
+  <word en="Clicking in the world" to="在虛擬世界中點按" />
+  <word en="Keyboard and mouse buttons" to="鍵盤與滑鼠按鍵" />
+  <word en="Game controllers" to="遊戲控制器" />
+  <word en="Skin and size" to="面板與大小" />
+  <word en="Windows" to="視窗" />
+  <word en="Chat and effects" to="聊天與效果" />
+  <word en="Calls and microphone" to="通話與麥克風" />
+  <word en="Online status and search" to="上線狀態與搜尋" />
+  <word en="Looking and selecting" to="注視與選取" />
+  <word en="Discord" to="Discord" />
+  <word en="Lists and history" to="清單與歷史記錄" />
+  <word en="The engine room" to="引擎室" />
+  <word en="The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting." to="S24 Engine 是深入設定之處：CPU 與記憶體、RAM 快取、著色器、陰影、反射、水面、天空、音訊等化器與移動，每項設定都附有指南。" />
+  <word en="You" to="你" />
+  <word en="Network and connection" to="網路與連線" />
+  <word en="Cache and folders" to="快取與資料夾" />
+  <word en="Quality" to="品質" />
+  <word en="Detail" to="細節" />
+  <word en="Mixer" to="混音器" />
+  <word en="Media and 3D sound" to="媒體與 3D 音效" />
+  <word en="Chat window" to="交談視窗" />
+  <word en="Notifications" to="通知" />
+  <word en="Logs and tools" to="記錄與工具" />
+  <word en="Camera" to="攝影機" />
+  <word en="Mouse and mouselook" to="滑鼠與第一人稱" />
+  <word en="Movement" to="移動" />
+  <word en="Keys and controllers" to="按鍵與控制器" />
+  <word en="Interface" to="介面" />
+  <word en="Colours" to="顏色" />
+  <word en="Who sees what" to="誰能看到什麼" />
+  <word en="Camera effects" to="攝影機效果" />
+  <word en="Visual effects" to="視覺效果" />
+  <word en="S24 Engine" to="S24 Engine" />
+  <word en="Sound and Voice" to="聲音與語音" />
+  <word en="Camera and Controls" to="攝影機與控制" />
+  <word en="Privacy" to="隱私" />
+  <word en="S24 Effects" to="S24 特效" />
+  <word en="Third person" to="第三人稱" />
+  <word en="Editing avatar" to="編輯化身" />
+  <word en="Sitting" to="坐著" />
+  <word en="Flycam" to="移動攝影機" />
+  <word en="[OLD] gave up that key. It now does [NEW]." to="[OLD] 已讓出該按鍵，它現在用於 [NEW]。" />
+  <word en="No action or key matches the search." to="沒有符合搜尋的動作或按鍵。" />
+  <word en="Press a key" to="請按一個鍵" />
+  <word en="Restore defaults..." to="還原預設值..." />
+  <word en="Restore defaults" to="還原預設值" />
+  <word en="Show keys with" to="顯示按鍵組合" />
+  <word en="[MODE], with [KEYS]" to="[MODE]，搭配 [KEYS]" />
+  <word en="Keyboard map" to="鍵盤配置圖" />
+  <word en="Keys as controller buttons" to="作為控制器按鈕的按鍵" />
+  <word en="Button [NUMBER]" to="按鈕 [NUMBER]" />
+  <word en="A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page." to="每個按鍵在每種模式下只做一件事。指定已使用中的按鍵會將它移過來，且可復原。動作的控制器輸入在「遊戲控制器」頁面設定。" />
+  <word en="Walking and turning" to="步行與轉向" />
+  <word en="Up and down" to="上升與下降" />
+  <word en="Fly, sit and stop" to="飛行、坐下與停止" />
+  <word en="Look and zoom" to="環顧與縮放" />
+  <word en="Spin and pan" to="環繞與平移" />
+  <word en="Chat and voice" to="聊天與語音" />
+  <word en="Media and interaction" to="媒體與互動" />
+  <word en="Editing the avatar" to="編輯化身" />
+  <word en="Other" to="其他" />
+  <word en="Walk to" to="走到" />
+  <word en="Walk to location mouse cursor points to" to="走到滑鼠游標指向的位置" />
+  <word en="Teleport to" to="瞬間傳送到" />
+  <word en="Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead" to="瞬間傳送到滑鼠游標指向的位置；但並非所有位置都允許直接傳送，你可能只會被傳到較接近目的地之處" />
+  <word en="Move Forward" to="向前移動" />
+  <word en="Move Backward" to="向後移動" />
+  <word en="Left" to="向左" />
+  <word en="Right" to="向右" />
+  <word en="Strafe Left" to="向左橫移" />
+  <word en="Strafe Right" to="向右橫移" />
+  <word en="Jump/Up" to="跳躍/上升" />
+  <word en="Toggle Down" to="切換下降" />
+  <word en="Run Forward" to="向前跑" />
+  <word en="Run Backward" to="向後跑" />
+  <word en="Run Left" to="向左跑" />
+  <word en="Run Right" to="向右跑" />
+  <word en="Toggle Run" to="切換跑步" />
+  <word en="Fly/Stop flying" to="飛行/停止飛行" />
+  <word en="Toggle flycam" to="切換移動攝影機" />
+  <word en="Turn flycam on or off" to="開啟或關閉移動攝影機" />
+  <word en="Sit/Stand" to="坐下/站起" />
+  <word en="Stop Moving" to="停止移動" />
+  <word en="Freeze Position" to="凍結位置" />
+  <word en="Lock avatar position (server-side, prevents movement)" to="鎖定化身位置（伺服器端，阻止移動）" />
+  <word en="Freeze Animation" to="凍結動作" />
+  <word en="Freeze all animations (client-side visual only, for screenshots/machinima)" to="凍結所有動作（僅用戶端畫面，供截圖/machinima 使用）" />
+  <word en="Look Up" to="向上看" />
+  <word en="Look Down" to="向下看" />
+  <word en="Camera Forward" to="攝影機向前" />
+  <word en="Camera Backward" to="攝影機向後" />
+  <word en="Camera Forward Fast" to="攝影機快速向前" />
+  <word en="Camera Backward Fast" to="攝影機快速向後" />
+  <word en="Camera Spin Over" to="攝影機向上環繞" />
+  <word en="Camera Spin Under" to="攝影機向下環繞" />
+  <word en="Camera Pan Up" to="攝影機向上平移" />
+  <word en="Camera Pan Down" to="攝影機向下平移" />
+  <word en="Camera Pan Left" to="攝影機向左平移" />
+  <word en="Camera Pan Right" to="攝影機向右平移" />
+  <word en="Camera Pan In" to="攝影機拉近" />
+  <word en="Camera Pan Out" to="攝影機拉遠" />
+  <word en="Counterclockwise" to="逆時針" />
+  <word en="Camera spin around counterclockwise" to="攝影機逆時針環繞" />
+  <word en="Clockwise" to="順時針" />
+  <word en="Camera spin around clockwise" to="攝影機順時針環繞" />
+  <word en="Camera Forward Sitting" to="坐著時攝影機向前" />
+  <word en="Camera Backward Sitting" to="坐著時攝影機向後" />
+  <word en="Camera Spin Over Sitting" to="坐著時攝影機向上環繞" />
+  <word en="Camera Spin Under Sitting" to="坐著時攝影機向下環繞" />
+  <word en="Counterclockwise Sitting" to="坐著時逆時針" />
+  <word en="Camera spin around counterclockwise sitting" to="坐著時攝影機逆時針環繞" />
+  <word en="Clockwise Sitting" to="坐著時順時針" />
+  <word en="Camera spin around clockwise sitting" to="坐著時攝影機順時針環繞" />
+  <word en="Camera spin around avatar counterclockwise" to="攝影機繞化身逆時針旋轉" />
+  <word en="Camera spin around avatar clockwise" to="攝影機繞化身順時針旋轉" />
+  <word en="Camera spin over avatar" to="攝影機繞到化身上方" />
+  <word en="Camera spin under avatar" to="攝影機繞到化身下方" />
+  <word en="Play/Pause Media" to="播放/暫停媒體" />
+  <word en="Play/Stop All Media" to="播放/停止所有媒體" />
+  <word en="Toggle Voice" to="切換語音" />
+  <word en="Start Chat" to="開始聊天" />
+  <word en="Start Gesture" to="開始輸入姿勢" />
+  <word en="Interact (Script LMB)" to="互動（腳本滑鼠左鍵）" />
+  <word en="Flycam Forward" to="移動攝影機前進" />
+  <word en="Flycam Backward" to="移動攝影機後退" />
+  <word en="Flycam Truck Left" to="移動攝影機左橫移" />
+  <word en="Flycam Truck Right" to="移動攝影機右橫移" />
+  <word en="Flycam Up" to="移動攝影機上升" />
+  <word en="Flycam Down" to="移動攝影機下降" />
+  <word en="Flycam Yaw Left" to="移動攝影機左偏航" />
+  <word en="Flycam Yaw Right" to="移動攝影機右偏航" />
+  <word en="Flycam Pitch Up" to="移動攝影機上仰" />
+  <word en="Flycam Pitch Down" to="移動攝影機下俯" />
+  <word en="Flycam Unroll" to="移動攝影機回正" />
+  <word en="Reset flycam roll to level" to="將移動攝影機的翻滾角回復水平" />
+  <word en="Avatar" to="化身" />
+  <word en="Mouse cursor" to="滑鼠游標" />
+  <word en="Strafe left/right" to="左右橫移" />
+  <word en="Advance forward/back" to="前進/後退" />
+  <word en="Turn left/right" to="左右轉向" />
+  <word en="Look up/down" to="上下環顧" />
+  <word en="Fly up/down" to="上下飛行" />
+  <word en="Zoom +/-" to="縮放 +/-" />
+  <word en="Scroll +/-" to="捲動 +/-" />
+  <word en="Truck left/right" to="左右橫移" />
+  <word en="Dolly forward/back" to="推近/拉遠" />
+  <word en="Pan left/right" to="左右平移" />
+  <word en="Tilt up/down" to="上下俯仰" />
+  <word en="Boom up/down" to="升降" />
+  <word en="Roll CCW/CW" to="翻滾逆/順時針" />
+  <word en="Zoom in/out" to="放大/縮小" />
+  <word en="Mouse left/right" to="滑鼠左右" />
+  <word en="Mouse up/down" to="滑鼠上下" />
+  <word en="Toggle sit" to="切換坐下" />
+  <word en="Toggle speak" to="切換說話" />
+  <word en="Toggle mouselook" to="切換第一人稱" />
+  <word en="Toggle mouse cursor" to="切換滑鼠游標" />
+  <word en="Advance forward" to="前進" />
+  <word en="Advance back" to="後退" />
+  <word en="Strafe left" to="向左橫移" />
+  <word en="Strafe right" to="向右橫移" />
+  <word en="Zoom +" to="縮放 +" />
+  <word en="Zoom -" to="縮放 -" />
+  <word en="Scroll +" to="捲動 +" />
+  <word en="Scroll -" to="捲動 -" />
+  <word en="Mouse click left" to="滑鼠左鍵點按" />
+  <word en="Mouse click right" to="滑鼠右鍵點按" />
+  <word en="ESC" to="Esc" />
+  <word en="Zoom out" to="縮小" />
+  <word en="Pan right" to="向右平移" />
+  <word en="Pan left" to="向左平移" />
+  <word en="Zoom in" to="放大" />
+  <word en="Unroll" to="回正翻滾" />
+  <word en="Roll CCW" to="逆時針翻滾" />
+  <word en="Roll CW" to="順時針翻滾" />
+  <word en="Orbit" to="環繞" />
+  <word en="Dolly forward" to="推近" />
+  <word en="Dolly back" to="拉遠" />
+  <word en="Truck left" to="向左橫移" />
+  <word en="Truck right" to="向右橫移" />
+  <word en="Boom up" to="上升" />
+  <word en="Boom down" to="下降" />
+  <word en="Cursor up" to="游標上移" />
+  <word en="Cursor down" to="游標下移" />
+  <word en="Cursor left" to="游標左移" />
+  <word en="Cursor right" to="游標右移" />
+  <word en="Left stick" to="左搖桿" />
+  <word en="Right stick" to="右搖桿" />
+  <word en="Triggers" to="扳機鍵" />
+  <word en="Left bumper" to="左肩鍵" />
+  <word en="Right bumper" to="右肩鍵" />
+  <word en="Menu" to="選單" />
+  <word en="Guide" to="指南" />
+  <word en="D-pad" to="方向鍵" />
+  <word en="Other buttons" to="其他按鈕" />
+  <word en="Sideways" to="左右" />
+  <word en="Press" to="按下" />
+  <word en="Both triggers: the left pulls one way, the right the other" to="雙扳機：左扳機往一方向，右扳機往另一方向" />
+  <word en="Up" to="向上" />
+  <word en="Paddle 1" to="撥片 1" />
+  <word en="Paddle 2" to="撥片 2" />
+  <word en="Paddle 3" to="撥片 3" />
+  <word en="Paddle 4" to="撥片 4" />
+  <word en="Touchpad" to="觸控板" />
+  <word en="Extra button 1" to="額外按鈕 1" />
+  <word en="Button 21" to="按鈕 21" />
+  <word en="Button 22" to="按鈕 22" />
+  <word en="Button 23" to="按鈕 23" />
+  <word en="Button 24" to="按鈕 24" />
+  <word en="Button 25" to="按鈕 25" />
+  <word en="Button 26" to="按鈕 26" />
+  <word en="Button 27" to="按鈕 27" />
+  <word en="Button 28" to="按鈕 28" />
+  <word en="Button 29" to="按鈕 29" />
+  <word en="Button 30" to="按鈕 30" />
+  <word en="Button 31" to="按鈕 31" />
+  <word en="Nothing" to="無" />
+  <word en="No controller connected" to="未連接控制器" />
+  <word en="[NAME] mode" to="[NAME]模式" />
+  <word en="No sticks are used while sitting." to="坐著時不使用搖桿。" />
+  <word en="Does" to="作用" />
+  <word en="Click a part of the controller to choose it." to="點按控制器的某個部位以選取。" />
+  <word en="[NAME] options" to="[NAME]選項" />
+  <word en="This mode is on" to="此模式已啟用" />
+  <word en="Speed" to="速度" />
+  <word en="Fast" to="快" />
+  <word en="Allow roll" to="允許翻滾" />
+  <word en="Show a crosshair" to="顯示準星" />
+  <word en="Hide the mouse cursor" to="隱藏滑鼠游標" />
+  <word en="At a glance" to="一覽" />
+  <word en="Left stick press" to="按下左搖桿" />
+  <word en="Right stick press" to="按下右搖桿" />
+  <word en="D-pad up" to="方向鍵上" />
+  <word en="D-pad down" to="方向鍵下" />
+  <word en="D-pad left" to="方向鍵左" />
+  <word en="D-pad right" to="方向鍵右" />
+  <word en="Left stick sideways" to="左搖桿左右" />
+  <word en="Left stick up and down" to="左搖桿上下" />
+  <word en="Right stick sideways" to="右搖桿左右" />
+  <word en="Right stick up and down" to="右搖桿上下" />
+  <word en="Left trigger" to="左扳機" />
+  <word en="Right trigger" to="右扳機" />
+  <word en="Both triggers" to="雙扳機" />
+  <word en="Device tuning: dead zone, offset and invert for each axis" to="裝置微調：各軸的盲區、位移與反轉" />
+  <word en="Device mapping: for controllers the viewer does not know" to="裝置對應：供瀏覽器不認得的控制器使用" />
+  <word en="Data for scripts" to="提供腳本的資料" />
+  <word en="Send the controller state to the region so scripts can read it" to="將控制器狀態傳送給地區，讓腳本可讀取" />
+  <word en="Scripts see the controller as set above, not the raw device." to="腳本看到的是依上方設定的控制器，而非原始裝置。" />
+  <word en="No controller connected." to="未連接控制器。" />
+  <word en="Axis [NUMBER]" to="軸 [NUMBER]" />
+  <word en="Dead zone" to="盲區" />
+  <word en="Offset" to="位移" />
+  <word en="Controller calibrated" to="控制器已校準" />
+  <word en="Calibrating..." to="校準中..." />
+  <word en="Auto calibrate" to="自動校準" />
+  <word en="Controller" to="控制器" />
+  <word en="Click a part to see or change what it does" to="點按部位以查看或變更其功能" />
+  <word en="This mode is switched off, so the controller does nothing in it." to="此模式已關閉，控制器在此模式下沒有作用。" />
+  <word en="Controller back at its defaults" to="控制器已恢復預設值" />
+  <word en="No pop-up messages can be switched off." to="沒有可關閉的彈出訊息。" />
+  <word en="Shown" to="顯示中" />
+  <word en="Hidden" to="已隱藏" />
+  <word en="Hide all" to="全部隱藏" />
+  <word en="Show all" to="全部顯示" />
+  <word en="Bio" to="簡介" />
+  <word en="Feed" to="動態" />
+  <word en="Picks" to="精選地點" />
+  <word en="Classifieds" to="分類廣告" />
+  <word en="Real Life" to="真實世界" />
+  <word en="Data" to="資料" />
+  <word en="Charter Member" to="創始成員" />
+  <word en="Beta Tester" to="Beta 測試者" />
+  <word en="Internal" to="內部" />
+  <word en="Complimentary" to="贈送" />
+  <word en="Beta Lifetime" to="Beta 終身" />
+  <word en="Lifetime" to="終身" />
+  <word en="Beta" to="Beta" />
+  <word en="Trial" to="試用" />
+  <word en="Saved your about text" to="已儲存你的自我介紹" />
+  <word en="Saved your real life text" to="已儲存你的真實世界文字" />
+  <word en="Saved your notes" to="已儲存你的筆記" />
+  <word en="This pick is still loading" to="此精選地點仍在載入" />
+  <word en="Pick created" to="精選地點已建立" />
+  <word en="Pick saved" to="精選地點已儲存" />
+  <word en="Pick deleted" to="精選地點已刪除" />
+  <word en="Cannot save: the profile service is not available yet" to="無法儲存：個人檔案服務尚不可用" />
+  <word en="SELECT PHOTO" to="選擇相片" />
+  <word en="SELECT REAL LIFE PHOTO" to="選擇真實世界相片" />
+  <word en="SELECT PICK PICTURE" to="選擇精選地點圖片" />
+  <word en="Picture changed" to="圖片已變更" />
+  <word en="Change" to="變更" />
+  <word en="Compact size" to="精簡大小" />
+  <word en="Normal size" to="標準大小" />
+  <word en="Full size" to="完整大小" />
+  <word en="Change the colour scheme" to="變更配色" />
+  <word en="Online now" to="目前在線" />
+  <word en="Born [DATE]" to="出生於 [DATE]" />
+  <word en="With [NAME]" to="伴侶 [NAME]" />
+  <word en="Edit profile" to="編輯檔案" />
+  <word en="More" to="更多" />
+  <word en="Copy" to="複製" />
+  <word en="Copy SLurl" to="複製 SLurl" />
+  <word en="Copy texture ID" to="複製材質 ID" />
+  <word en="Edit pick" to="編輯精選地點" />
+  <word en="Edit classified" to="編輯分類廣告" />
+  <word en="Close" to="關閉" />
+  <word en="Loading the profile..." to="正在載入個人檔案..." />
+  <word en="No about text." to="沒有自我介紹。" />
+  <word en="About me" to="關於我" />
+  <word en="[COUNT] character" to="[COUNT] 字元" />
+  <word en="[COUNT] characters" to="[COUNT] 字元" />
+  <word en="Account" to="帳戶" />
+  <word en="YEARS" to="年" />
+  <word en="Born" to="出生" />
+  <word en="SL birthday" to="SL 生日" />
+  <word en="Partner" to="伴侶" />
+  <word en="Not shown" to="不顯示" />
+  <word en="[YEARS] years, [MONTHS] months" to="[YEARS] 年 [MONTHS] 個月" />
+  <word en="today" to="今天" />
+  <word en="in [COUNT] day" to="[COUNT] 天後" />
+  <word en="in [COUNT] days" to="[COUNT] 天後" />
+  <word en="Show my profile in search results" to="在搜尋結果中顯示我的檔案" />
+  <word en="Hide my age" to="隱藏我的年齡" />
+  <word en="What you share" to="你分享的項目" />
+  <word en="friend rights" to="朋友權限" />
+  <word en="They can see when I am online" to="對方可查看我是否在線上" />
+  <word en="They can see me on the map" to="對方可在地圖上看到我" />
+  <word en="They can edit my objects" to="對方可編輯我的物件" />
+  <word en="Groups in common" to="共同群組" />
+  <word en="None." to="無。" />
+  <word en="[COUNT], [HIDDEN] hidden from your profile" to="[COUNT]，其中 [HIDDEN] 個未顯示於你的檔案" />
+  <word en="Not in any groups, or they are hidden." to="未加入任何群組，或群組已隱藏。" />
+  <word en="Web feed" to="網頁動態" />
+  <word en="Open externally" to="外部開啟" />
+  <word en="New pick" to="新增精選地點" />
+  <word en="No place" to="無地點" />
+  <word en="Delete pick" to="刪除精選地點" />
+  <word en="No picks." to="沒有精選地點。" />
+  <word en="No classifieds." to="沒有分類廣告。" />
+  <word en="No real life text." to="沒有真實世界文字。" />
+  <word en="Real life" to="真實世界" />
+  <word en="Edit text" to="編輯文字" />
+  <word en="You have not written any notes about this person." to="你尚未寫下任何關於此人的筆記。" />
+  <word en="My notes" to="我的筆記" />
+  <word en="only you can see these" to="只有你看得到" />
+  <word en="Allow Publish" to="允許發布" />
+  <word en="Mature Publish" to="成人內容發布" />
+  <word en="Payment Identified" to="已驗證付款資料" />
+  <word en="Payment Transacted" to="已有付款交易" />
+  <word en="Age Verified" to="已驗證年齡" />
+  <word en="Basic information" to="基本資料" />
+  <word en="Avatar ID" to="化身 ID" />
+  <word en="Display name" to="顯示名稱" />
+  <word en="User name" to="使用者名稱" />
+  <word en="Legacy name" to="舊式名稱" />
+  <word en="Born on" to="出生日期" />
+  <word en="Account age" to="帳齡" />
+  <word en="Age hidden" to="年齡已隱藏" />
+  <word en="Yes" to="是" />
+  <word en="Account type" to="帳戶類型" />
+  <word en="Caption" to="標題文字" />
+  <word en="Flags" to="旗標" />
+  <word en="Raw flags" to="原始旗標" />
+  <word en="Decoded" to="解碼結果" />
+  <word en="Profile content" to="檔案內容" />
+  <word en="Second Life image" to="Second Life 圖像" />
+  <word en="About text" to="自我介紹文字" />
+  <word en="(empty)" to="（空白）" />
+  <word en="Real life image" to="真實世界圖像" />
+  <word en="Real life text" to="真實世界文字" />
+  <word en="Partner ID" to="伴侶 ID" />
+  <word en="Partner name" to="伴侶名稱" />
+  <word en="Web and notes" to="網頁與筆記" />
+  <word en="Profile URL" to="個人檔案網址" />
+  <word en="Your notes" to="你的筆記" />
+  <word en="Groups ([COUNT])" to="群組（[COUNT]）" />
+  <word en="[NAME] (hidden)" to="[NAME]（已隱藏）" />
+  <word en="Powers" to="權限值" />
+  <word en="Picks ([COUNT])" to="精選地點（[COUNT]）" />
+  <word en="Pick" to="精選地點" />
+  <word en="Snapshot ID" to="快照 ID" />
+  <word en="Classifieds ([COUNT])" to="分類廣告（[COUNT]）" />
+  <word en="Classified" to="分類廣告" />
+  <word en="Price" to="價格" />
+  <word en="Everything the server sends" to="伺服器傳回的所有資料" />
+  <word en="Copy all as text" to="全部複製為文字" />
+  <word en="Copy as JSON" to="複製為 JSON" />
+  <word en="Copy as Markdown" to="複製為 Markdown" />
+  <word en="Click any row to copy its value." to="點按任一列即可複製其值。" />
+  <word en="Copy section" to="複製此區段" />
+  <word en="less" to="更少" />
+  <word en="more" to="更多" />
+  <word en="[NAME] - profile picture" to="[NAME] - 檔案相片" />
+  <word en="[NAME] - real life picture" to="[NAME] - 真實世界相片" />
+  <word en="Copied display name" to="已複製顯示名稱" />
+  <word en="Copied user name" to="已複製使用者名稱" />
+  <word en="Copied about text" to="已複製自我介紹" />
+  <word en="Open in the classic profile" to="以傳統個人檔案開啟" />
+  <word en="Offer teleport" to="發出傳送邀請" />
+  <word en="Request teleport" to="要求瞬間傳送" />
+  <word en="Invite to a group" to="邀請加入群組" />
+  <word en="Show on the map" to="在地圖上顯示" />
+  <word en="Report" to="舉報" />
+  <word en="Avatar key" to="化身金鑰" />
+  <word en="Profile link" to="個人檔案連結" />
+  <word en="Name and key" to="名稱與金鑰" />
+  <word en="Real life picture removed" to="真實世界相片已移除" />
+  <word en="Copied [WHAT]" to="已複製 [WHAT]" />
+  <word en="Copied all fields as text" to="已將所有欄位複製為文字" />
+  <word en="Copied all fields as JSON" to="已將所有欄位複製為 JSON" />
+  <word en="Copied all fields as Markdown" to="已將所有欄位複製為 Markdown" />
+  <word en="Copied SLurl" to="已複製 SLurl" />
+  <word en="Copied texture ID" to="已複製材質 ID" />
+  <word en="Copied profile link" to="已複製個人檔案連結" />
+  <word en="Copied name and key" to="已複製名稱與金鑰" />
+  <word en="GO TO" to="跳至" />
+  <word en="INSERT" to="插入" />
+  <word en="HELP" to="說明" />
+  <word en="LOAD FILE" to="載入檔案" />
+  <word en="SAVE FILE" to="存成檔案" />
+  <word en="REVERT" to="還原" />
+  <word en="SMALL" to="小" />
+  <word en="DEFAULT" to="預設" />
+  <word en="MEDIUM" to="中" />
+  <word en="LARGE" to="大" />
+  <word en="HUGE" to="特大" />
+  <word en="LSL · LEGACY" to="LSL · 舊版" />
+  <word en="IN USE" to="使用中" />
+  <word en="RUNNING" to="執行中" />
+  <word en="STOPPED" to="已停止" />
+  <word en="inside the object: [NAME]" to="物件內：[NAME]" />
+  <word en="in your inventory: [PATH]" to="你的收納區：[PATH]" />
+  <word en="CODE" to="程式碼" />
+  <word en="LINES" to="行數" />
+  <word en="THEME: [NAME]" to="主題：[NAME]" />
+  <word en="Ln [LINE], Col [COLUMN]" to="第 [LINE] 行，第 [COLUMN] 欄" />
+  <word en="read only" to="唯讀" />
+  <word en="COMPILER" to="編譯器" />
+  <word en="Compile and save" to="編譯並儲存" />
+  <word en="VS Code or your editor" to="VS Code 或你的編輯器" />
+  <word en="Not for this script" to="此腳本無法使用" />
+  <word en="Restart the script" to="重新啟動腳本" />
+  <word en="choose an experience" to="選擇體驗" />
+  <word en="Compile failed: [COUNT] error" to="編譯失敗：[COUNT] 個錯誤" />
+  <word en="Compile failed: [COUNT] errors" to="編譯失敗：[COUNT] 個錯誤" />
+  <word en="You do not have permission to edit this script" to="你沒有編輯此腳本的權限" />
+  <word en="CAPTURE" to="擷取" />
+  <word en="LOOK" to="外觀" />
+  <word en="OUTPUT" to="輸出" />
+  <word en="SEQUENCE" to="序列" />
+  <word en="THIRDS" to="三分法" />
+  <word en="GOLDEN" to="黃金比例" />
+  <word en="DIAGONALS" to="對角線" />
+  <word en="CENTRE" to="中心" />
+  <word en="SAFE 16:9" to="安全 16:9" />
+  <word en="9:16 REEL" to="9:16 短片" />
+  <word en="1:1 SQUARE" to="1:1 正方形" />
+  <word en="2.39:1 CINE" to="2.39:1 電影" />
+  <word en="WINDOW" to="視窗" />
+  <word en="as it is now" to="目前視窗" />
+  <word en="HUDs" to="HUD" />
+  <word en="L$ balance" to="L$ 餘額" />
+  <word en="No post-processing" to="不做後製處理" />
+  <word en="Freeze frame" to="凍結畫面" />
+  <word en="Auto-refresh" to="自動重新整理" />
+  <word en="DISK" to="磁碟" />
+  <word en="INVENTORY" to="收納區" />
+  <word en="E-MAIL" to="電郵" />
+  <word en="SNAPSHOT STUDIO" to="快照工作室" />
+  <word en="UPSCALED" to="放大補點" />
+  <word en="TRUE DETAIL" to="真實細節" />
+  <word en="WORKING..." to="處理中..." />
+  <word en="save to disk" to="儲存到磁碟" />
+  <word en="save to inventory" to="儲存到收納區" />
+  <word en="post to your profile feed" to="發布到你的檔案動態" />
+  <word en="send as e-mail" to="以電郵寄送" />
+  <word en="Refresh the picture first" to="請先重新整理圖片" />
+  <word en="SAVE AS" to="另存為" />
+  <word en="choose a file" to="選擇檔案" />
+  <word en="Ready  -  [WIDTH] x [HEIGHT]" to="就緒  -  [WIDTH] x [HEIGHT]" />
+  <word en="Rendering the picture..." to="正在呈像圖片..." />
+  <word en="Take the picture again" to="重新拍攝" />
+  <word en="Red marks show where the picture is blown out to pure white" to="紅色標記表示圖片過曝成純白的部分" />
+  <word en="Hold the mouse over the picture to see its real pixels six times larger" to="將滑鼠停在圖片上，可看到放大六倍的實際像素" />
+  <word en="Show the [GUIDE] guide over the picture" to="在圖片上顯示「[GUIDE]」參考線" />
+  <word en="Take a 360 degree snapshot" to="拍攝 360 度快照" />
+  <word en="Set the picture to the window as it is now" to="將圖片設為目前視窗大小" />
+  <word en="Set the picture to [SIZE]" to="將圖片設為 [SIZE]" />
+  <word en="GUIDES" to="參考線" />
+  <word en="CLIP" ctx="clipping marks" to="過曝" />
+  <word en="LOUPE" to="放大鏡" />
+  <word en="HISTOGRAM" to="直方圖" />
+  <word en="clipped [PERCENT]" to="過曝 [PERCENT]" />
+  <word en="Aspect" to="長寬比" />
+  <word en="Megapixels" to="百萬像素" />
+  <word en="File" ctx="snapshot size" to="檔案" />
+  <word en="DETAIL" to="細節" />
+  <word en="Window" to="視窗" />
+  <word en="Rendered" to="呈像" />
+  <word en="window size, scaled" to="視窗大小，經縮放" />
+  <word en="real pixels" to="實際像素" />
+  <word en="Look" to="效果" />
+  <word en="raw (no post)" to="原始（無後製）" />
+  <word en="with post" to="含後製" />
+  <word en="Limit" to="限制" />
+  <word en="window size (UI/HUD)" to="視窗大小（介面/HUD）" />
+  <word en="none" ctx="limit" to="無" />
+  <word en="Width" to="寬度" />
+  <word en="Height" to="高度" />
+  <word en="Keep proportions" to="保持比例" />
+  <word en="Layer" to="圖層" />
+  <word en="COLOUR" to="色彩" />
+  <word en="DEPTH" to="深度" />
+  <word en="FILTER" to="濾鏡" />
+  <word en="No Filter" to="不用濾鏡" />
+  <word en="EXPOSURE" to="曝光" />
+  <word en="Exposure" to="曝光" />
+  <word en="FORMAT" to="格式" />
+  <word en="Format is fixed for this destination." to="此目的地的格式固定。" />
+  <word en="Quality applies to JPEG." to="品質僅適用於 JPEG。" />
+  <word en="BURST" to="連拍" />
+  <word en="Shots" to="張數" />
+  <word en="Every (s)" to="間隔（秒）" />
+  <word en="Exposure bracket" to="包圍曝光" />
+  <word en="EV step" to="EV 級距" />
+  <word en="START BURST" to="開始連拍" />
+  <word en="CAMERA SWEEP" to="攝影機掃掠" />
+  <word en="SET A" to="設定 A" />
+  <word en="SET B" to="設定 B" />
+  <word en="Frames" to="畫格數" />
+  <word en="LINEAR" ctx="easing" to="線性" />
+  <word en="IN" ctx="easing" to="漸入" />
+  <word en="OUT" ctx="easing" to="漸出" />
+  <word en="IN/OUT" ctx="easing" to="漸入出" />
+  <word en="RENDER SWEEP" to="呈像掃掠" />
+  <word en="DESTINATION" to="目的地" />
+  <word en="Saves to" to="儲存到" />
+  <word en="your Pictures folder, you choose with Save As" to="你的「圖片」資料夾，用「另存為」自行選擇" />
+  <word en="Include location" to="加入所在位置" />
+  <word en="To" ctx="e-mail" to="收件人" />
+  <word en="Your name" to="你的名字" />
+  <word en="Subject" ctx="e-mail" to="主旨" />
+  <word en="New deal. Click a card to select it, or click Stock to draw." to="新牌局。點牌即可選取，或點牌堆抽牌。" />
+  <word en="You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)" to="你贏了！52 張牌全部歸位。積分：[SCORE]  （按「新遊戲」再玩一次。）" />
+  <word en="No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)" to="無步可走。[COUNT]/52 張牌歸位（[PERCENT]）。積分：[SCORE]  （按「新遊戲」再玩一次。）" />
+  <word en="Card selected - click a column or foundation to move it (or click it again to deselect)." to="已選取牌 - 點某一列或收牌區即可移動（再點一次取消選取）。" />
+  <word en="Click a card to select it, or Stock to draw 3 (recycles when empty)." to="點牌選取，或點牌堆抽 3 張（抽完會重新循環）。" />
+  <word en="SCORE" to="積分" />
+  <word en="MOVES" to="步數" />
+  <word en="PLAYED" to="局數" />
+  <word en="WON" to="勝場" />
+  <word en="CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3" to="先點牌，再點列  |  按兩下收牌  |  牌堆每次抽 3 張" />
+  <word en="UNAVAILABLE" to="無法使用" />
+  <word en="AUDIO ENGINE OFF" to="音訊引擎關閉" />
+  <word en="Only you hear it" to="只有你聽得到" />
+  <word en="Everyone nearby hears it" to="附近所有人聽得到" />
+  <word en="known after the first play" to="首次播放後得知" />
+  <word en="LENGTH" to="長度" />
+  <word en="ASSET" to="資產" />
+  <word en="RIGHTS" to="權利" />
+  <word en="COPY" ctx="permission" to="複製" />
+  <word en="MOD" ctx="permission" to="修改" />
+  <word en="TRANS" ctx="permission" to="轉移" />
+  <word en="Audio engine is off. Turn sound on in Preferences." to="音訊引擎已關閉。請在偏好設定中開啟聲音。" />
+  <word en="Triggered for everyone nearby" to="已對附近所有人觸發" />
+  <word en="Playing on your machine only" to="僅在你的電腦上播放" />
+  <word en="Audio engine ready, sound cached" to="音訊引擎就緒，聲音已快取" />
+  <word en="Audio engine ready, loads on first play" to="音訊引擎就緒，首次播放時載入" />
+  <word en="FPS" to="FPS" />
+  <word en="Frame time" to="畫格時間" />
+  <word en="Worst frame" to="最差畫格" />
+  <word en="CPU time" to="CPU 時間" />
+  <word en="GPU time" to="GPU 時間" />
+  <word en="UDP data in" to="UDP 傳入資料" />
+  <word en="Packet loss" to="封包損失" />
+  <word en="Ping (sim)" to="Ping（sim）" />
+  <word en="Triangles" to="三角形" />
+  <word en="Cached objects" to="快取物件" />
+  <word en="New objects" to="新物件" />
+  <word en="Object cache hits" to="物件快取命中" />
+  <word en="Occlusion queries" to="遮擋查詢" />
+  <word en="Occluded objects" to="被遮擋物件" />
+  <word en="Cache hits" to="快取命中" />
+  <word en="Cache read latency" to="快取讀取延遲" />
+  <word en="Images" to="圖像" />
+  <word en="Texture memory" to="材質記憶體" />
+  <word en="Bound memory" to="繫結記憶體" />
+  <word en="Decode backlog" to="解碼積壓" />
+  <word en="Fetch requests" to="擷取要求" />
+  <word en="Packets in" to="進入封包" />
+  <word en="Packets out" to="出去封包" />
+  <word en="Asset" to="資產" />
+  <word en="Layers" to="層次" />
+  <word en="Actual in" to="實入" />
+  <word en="Actual out" to="實出" />
+  <word en="Time dilation" to="時間膨脹" />
+  <word en="Sim FPS" to="Sim FPS" />
+  <word en="Physics FPS" to="物理 FPS" />
+  <word en="Main agents" to="主代理人" />
+  <word en="Active objects" to="使用中物件" />
+  <word en="Active scripts" to="使用中腳本" />
+  <word en="Scripts run" to="已執行腳本" />
+  <word en="Script events" to="腳本事件" />
+  <word en="Sim frame time" to="Sim 畫格時間" />
+  <word en="Physics time" to="物理時間" />
+  <word en="Script time" to="腳本時間" />
+  <word en="Pending downloads" to="擱置下載" />
+  <word en="Process memory" to="處理程序記憶體" />
+  <word en="VRAM" to="VRAM" />
+  <word en="KVRAM cache" to="KVRAM 快取" />
+  <word en="VRAM headroom" to="VRAM 餘裕" />
+  <word en="FREE" to="自由" />
+  <word en="RECEIVING THE FULL IMAGE" to="正在接收完整圖像" />
+  <word en="RECEIVING" to="接收中" />
+  <word en="ASSET MISSING" to="資產遺失" />
+  <word en="ALPHA GRID" to="Alpha 格線" />
+  <word en="FIT" to="適合" />
+  <word en="GRAY" to="灰階" />
+  <word en="GRAY + ALPHA" to="灰階 + ALPHA" />
+  <word en="full detail" to="完整細節" />
+  <word en="detail [LEVEL] of [COUNT]" to="細節 [LEVEL]／[COUNT]" />
+  <word en="VIEW AS" to="檢視比例" />
+  <word en="Write the full image to a file" to="將完整圖像寫入檔案" />
+  <word en="Saving, receiving the image" to="儲存中，正在接收圖像" />
+  <word en="Asset not available" to="資產無法取得" />
+  <word en="Available when loaded" to="載入後可用" />
+  <word en="Needs full permissions" to="需要完整權限" />
+  <word en="COPY TO INVENTORY" to="複製到收納區" />
+  <word en="Take a copy of this texture" to="取得此材質的副本" />
+  <word en="Keep it and close" to="保留並關閉" />
+  <word en="DISCARD" to="丟棄" />
+  <word en="The asset is missing or has not arrived" to="資產遺失或尚未到達" />
+  <word en="Receiving the full image to save it" to="正在接收完整圖像以便儲存" />
+  <word en="Receiving the image" to="正在接收圖像" />
+  <word en="File saved" to="檔案已儲存" />
+  <word en="From an object, take a copy to keep it" to="來自物件的材質，需取得副本才能保留" />
+  <word en="Save is locked: you do not have full permissions" to="儲存已鎖定：你沒有完整權限" />
+  <word en="Showing a reduced detail level, the rest is still arriving" to="目前顯示較低細節，其餘仍在傳入" />
+  <word en="Full image loaded" to="完整圖像已載入" />
+  <word en="Match Skin" to="跟隨面板" />
+  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Graphite" to="石墨" />
+  <word en="Amber" to="琥珀" />
+  <word en="Malachite" to="孔雀石" />
+  <word en="Royale" to="Royale" />
+  <word en="CyberDeck" to="CyberDeck" />
+  <word en="Custom" to="自訂" />
+  <word en="Shadows: sun and moon only" to="陰影：僅日月" />
+  <word en="Lamps stop casting shadows." to="燈具不再投射陰影。" />
+  <word en="Shadows off" to="關閉陰影" />
+  <word en="Nothing casts a shadow." to="任何東西都不投射陰影。" />
+  <word en="Draw distance [FROM] m to [TO] m" to="描繪距離 [FROM] m 改為 [TO] m" />
+  <word en="Far scenery disappears sooner." to="遠處景物更早消失。" />
+  <word en="Screen-space reflections off" to="關閉螢幕空間反射" />
+  <word en="Water and shiny floors reflect less." to="水面與光亮地板的反射減少。" />
+  <word en="Depth of field off" to="關閉景深" />
+  <word en="The background is no longer blurred." to="背景不再模糊。" />
+  <word en="Ambient occlusion off" to="關閉環境光遮蔽" />
+  <word en="Corners and creases look flatter." to="角落與摺痕看起來較平。" />
+  <word en="Fully draw 12 nearest avatars" to="完整呈像最近 12 個化身" />
+  <word en="Others become flat stand-ins." to="其他化身改為平面替身。" />
+  <word en="Fully draw 6 nearest avatars" to="完整呈像最近 6 個化身" />
+  <word en="Object detail one step down" to="物件細節降一級" />
+  <word en="Distant shapes look rougher." to="遠處形狀看起來較粗糙。" />
+  <word en="A resident" to="某位居民" />
+  <word en="TUNE-UP" to="調校" />
+  <word en="NEARBY AVATARS" to="附近化身" />
+  <word en="MY ATTACHMENTS" to="我的附件" />
+  <word en="MY HUDS" to="我的 HUD" />
+  <word en="Stand where it feels slow, then check." to="站到覺得卡頓的地方，再檢查。" />
+  <word en="Updates once a second while this tab is open." to="此分頁開啟時每秒更新一次。" />
+  <word en="Trying a change: keep the view still." to="正在試行變更：請保持畫面不動。" />
+  <word en="Checking..." to="檢查中..." />
+  <word en="Nothing changes unless you ask." to="除非你要求，否則不做任何變更。" />
+  <word en="ALL GRAPHICS SETTINGS" to="所有圖形設定" />
+  <word en="Watching your frames" to="正在觀察畫格" />
+  <word en="Is it running slowly here?" to="這裡執行得很慢嗎？" />
+  <word en="Keep the view still for the best answer." to="保持畫面不動，結果最準確。" />
+  <word en="The check watches for a few seconds. It changes nothing." to="檢查會觀察幾秒鐘，不會變更任何設定。" />
+  <word en="CANCEL" to="取消" />
+  <word en="CHECK MY FRAME RATE" to="檢查我的畫格率" />
+  <word en="Your graphics card is the limit here" to="此處瓶頸在顯示卡" />
+  <word en="It is busy for nearly all of every frame." to="它幾乎整個畫格時間都在忙。" />
+  <word en="Your processor is the limit here" to="此處瓶頸在處理器" />
+  <word en="The graphics card waits for it. Usually many avatars or objects are in view." to="顯示卡在等它。通常是視野中化身或物件很多。" />
+  <word en="You are at your frame rate cap: [FPS] fps" to="已達畫格率上限：[FPS] fps" />
+  <word en="VSync is holding the rate. Lowering graphics would not make it faster." to="垂直同步限制了畫格率。降低圖形設定也不會更快。" />
+  <word en="You are already faster than your screen" to="你已經比螢幕更快" />
+  <word en="There is nothing to gain by lowering graphics here." to="在這裡降低圖形設定沒有任何好處。" />
+  <word en="The check could not read your frames" to="檢查無法讀取你的畫格" />
+  <word en="Try it again." to="請再試一次。" />
+  <word en="Whole frame" to="整個畫格" />
+  <word en="Graphics card" to="顯示卡" />
+  <word en="THINGS YOU COULD TRY" to="可以嘗試的做法" />
+  <word en="KEPT - UNDO" to="已保留 - 復原" />
+  <word en="TRY IT" to="試試看" />
+  <word en="Trying..." to="嘗試中..." />
+  <word en="[BEFORE] to [AFTER] fps measured with this change" to="此變更實測 [BEFORE] 到 [AFTER] fps" />
+  <word en="No clear gain here ([BEFORE] fps before, [AFTER] after)." to="此處沒有明顯提升（之前 [BEFORE] fps，之後 [AFTER]）。" />
+  <word en="KEEP ANYWAY" to="仍要保留" />
+  <word en="KEEP" to="保留" />
+  <word en="CHECK AGAIN" to="再次檢查" />
+  <word en="Time to draw each person, most expensive first." to="呈像每個人所需時間，耗費最多者在前。" />
+  <word en="What each thing you wear costs to draw." to="你穿戴的每個物項的呈像成本。" />
+  <word en="What each HUD costs to draw." to="每個 HUD 的呈像成本。" />
+  <word en="EXCEPTIONS" to="例外" />
+  <word en="TIME LIMIT IS ON: TURN OFF" to="時間限制開啟中：關閉" />
+  <word en="You are wearing no HUDs." to="你沒有穿戴任何 HUD。" />
+  <word en="Nothing to show yet." to="目前沒有可顯示的內容。" />
+  <word en="DON'T DRAW" to="不呈像" />
+  <word en="ALWAYS DRAW" to="一律呈像" />
+  <word en="DETACH" to="卸下" />
+  <word en="Adaptive (inflow-driven)" to="自適應（依流入量）" />
+  <word en="Original (count-based)" to="原始（依數量）" />
+  <word en="Auto (detected)" to="自動（偵測）" />
+  <word en="0 - Lowest" to="0 - 最低" />
+  <word en="1 - Low" to="1 - 低" />
+  <word en="2 - Medium" to="2 - 中" />
+  <word en="3 - High" to="3 - 高" />
+  <word en="4 - Very High" to="4 - 很高" />
+  <word en="5 - Ultra" to="5 - 極高" />
+  <word en="64 px" to="64 px" />
+  <word en="128 px" to="128 px" />
+  <word en="256 px" to="256 px" />
+  <word en="512 px" to="512 px" />
+  <word en="Real Constellations" to="真實星座" />
+  <word en="Starry Night (Van Gogh)" to="星夜（梵谷）" />
+  <word en="Flat (Manual)" to="平坦（手動）" />
+  <word en="Rock" to="搖滾" />
+  <word en="Pop" to="流行" />
+  <word en="Jazz" to="爵士" />
+  <word en="Classical" to="古典" />
+  <word en="Dance" to="舞曲" />
+  <word en="Bass Boost" to="低音增強" />
+  <word en="Vocal Boost" to="人聲增強" />
+  <word en="Treble Boost" to="高音增強" />
+  <word en="Full Bass &amp; Treble" to="全低音與高音" />
+  <word en="Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata" to="媒體外掛（libVLC）- 更佳編解碼器、10 段 EQ、中繼資料" />
+  <word en="FMOD - 3-band EQ, Metadata support" to="FMOD - 3 段 EQ，支援中繼資料" />
+  <word en="Particles Only (Classic)" to="僅粒子（傳統）" />
+  <word en="Solid Line Only (Clean)" to="僅實線（簡潔）" />
+  <word en="Hybrid Line + Glow (Lightsaber!)" to="線條 + 光暈混合（光劍！）" />
+  <word en="Solid Line" to="實線" />
+  <word en="Dotted Line" to="點線" />
+  <word en="Dashed Line" to="虛線" />
+  <word en="Dash-Dot Line" to="點虛線" />
+  <word en="Override CPU Core Count (0=Auto)" to="覆寫 CPU 核心數（0=自動）" />
+  <word en="Default Cores for Texture Decode" to="材質解碼預設核心數" />
+  <word en="Min Cores for Decode" to="解碼最少核心數" />
+  <word en="Max Cores for Decode" to="解碼最多核心數" />
+  <word en="CPU Process QoS" to="CPU 處理程序 QoS" />
+  <word en="Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing)." to="真正的 Windows 處理程序/執行緒排程層級，啟動時套用。0 = 節能（啟用 EcoQoS 電源節流 - 適合背景執行，優先順序較低）。1 = 一般（作業系統預設排程）。2 = 高（停用節流，提升主執行緒與處理程序優先順序，取得最佳畫格時序）。" />
+  <word en="Keep Background Threads Active" to="讓背景執行緒保持運作" />
+  <word en="If TRUE, keep background threads active during render" to="若為 TRUE，呈像時讓背景執行緒保持運作" />
+  <word en="Main Loop Time Budget (ms)" to="主迴圈時間預算（ms）" />
+  <word en="Boost Main Thread (MMCSS High)" to="提升主執行緒（MMCSS 高）" />
+  <word en="Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off." to="將主執行緒的多媒體排程器（MMCSS Games 工作）優先順序從一般提高為高，使其在其他程式使用 CPU 時較不易被搶占。立即生效。預設開啟：請比較開啟與關閉時的畫格時間低點。" />
+  <word en="Low Latency Present (queue of 1)" to="低延遲呈現（佇列 1）" />
+  <word en="Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off." to="呈現佇列只保留一個畫格而非兩個：輸入提早一個畫格顯示到螢幕，但吸收慢畫格的餘裕較少。僅影響 flip 模型交換鏈。立即生效。預設關閉：請比較開啟與關閉時的畫格時間低點。" />
+  <word en="Max Heap Size (GB)" to="堆積大小上限（GB）" />
+  <word en="Max VRAM Budget MB (0=Auto)" to="VRAM 預算上限 MB（0=自動）" />
+  <word en="VRAM Soft Pressure Fraction" to="VRAM 軟性壓力比例" />
+  <word en="Min Free RAM Threshold (MB)" to="可用 RAM 下限（MB）" />
+  <word en="Frames Non-Visible Objects Cached" to="不可見物件快取畫格數" />
+  <word en="Threaded Avatar Motion" to="多執行緒化身動作" />
+  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed." to="將一般（非自己、非 animesh）化身的動畫/動作混合分派到工作執行緒，而非主執行緒。預設關閉。無需重啟。" />
+  <word en="Enable KVRAM Cache" to="啟用 KVRAM 快取" />
+  <word en="Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)" to="啟用 RAM 緩衝區暫存從 GPU 接收的材質資料（減少重新要求材質時的磁碟 I/O）" />
+  <word en="RAM Budget (User Control)" to="RAM 預算（使用者控制）" />
+  <word en="RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)" to="材質緩衝區配置的 RAM - 存放從 GPU 被動接收的材質（256 MB - 4 GB，每級 256 MB）" />
+  <word en="Soft Threshold (Begin)" to="軟性門檻（開始）" />
+  <word en="Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)" to="緩衝區用量達此程度時開始溫和的 RAM→磁碟逐出（50%-85%，一律至少比硬性門檻低 5%）" />
+  <word en="Hard Threshold (Force Eviction)" to="硬性門檻（強制逐出）" />
+  <word en="Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds." to="緩衝區用量達此程度時強制積極的 RAM→磁碟逐出（70%-90%）。從此值起拒收新材質，因此自適應模式約在 10 秒內降回軟性門檻。" />
+  <word en="Retention Time (Min. Hold Time)" to="保留時間（最短保存）" />
+  <word en="Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)" to="最短保留時間 - 材質須在快取中停留這麼久才可被逐出（0.1-30 秒，每級 0.1 秒）" />
+  <word en="Save / Pre-Load Count (0 = off)" to="儲存/預載數量（0 = 關閉）" />
+  <word en="How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal." to="登出時儲存的材質數量，也就是下次預載到 RAM 的上限（0-15000，每級 100）。最佳者優先儲存：先看最高優先順序，再看最近使用。0 = 關閉：不儲存也不預載，瀏覽器照常從網路或磁碟快取載入材質。" />
+  <word en="Pre-Load Timeout (Startup)" to="預載逾時（啟動）" />
+  <word en="Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses." to="主視窗開啟前從磁碟預熱 RAM 快取的實際時間上限（1.0-30.0 秒）。時間一到即照常啟動。" />
+  <word en="Shutdown Flush Timeout (Logoff)" to="關閉寫入逾時（登出）" />
+  <word en="Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds)." to="登出時、瀏覽器處理程序結束前，將 RAM 中材質寫入磁碟的實際時間上限（1.0-30.0 秒）。" />
+  <word en="Eviction Mode" to="逐出模式" />
+  <word en="Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second." to="自適應：逐出依材質到達速度進行，步幅隨快取大小調整，快取超載時大力清出。原始：每秒固定數量的材質。" />
+  <word en="Enable Debug Logging (Verbose)" to="啟用除錯記錄（詳細）" />
+  <word en="Enable detailed logging of evictions, queries, and pressure (performance impact)" to="啟用逐出、查詢與壓力的詳細記錄（影響效能）" />
+  <word en="Open Statistics" to="開啟統計資料" />
+  <word en="Force Discard Level" to="強制捨棄等級" />
+  <word en="Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)" to="強制使用較低解析度材質。0=完整品質，越高品質越低（節省 VRAM）" />
+  <word en="Force Full Resolution Textures (Ignore Discard)" to="強制全解析度材質（忽略捨棄）" />
+  <word en="Always load textures at highest resolution regardless of other settings" to="不論其他設定，一律以最高解析度載入材質" />
+  <word en="Max Texture Resolution" to="最大材質解析度" />
+  <word en="Maximum allowed texture resolution in pixels (per dimension)" to="允許的最大材質解析度，單位像素（每一邊）" />
+  <word en="HTTP Fetch Concurrency (0=Auto)" to="HTTP 擷取並行數（0=自動）" />
+  <word en="Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself." to="下載材質所用的連線數。0 = 自動（64），1-64 為自行設定。" />
+  <word en="Enable HTTP Byte-Range Texture Fetching" to="啟用 HTTP 位元組範圍擷取材質" />
+  <word en="Use HTTP range requests for progressive texture loading" to="使用 HTTP 範圍要求漸進載入材質" />
+  <word en="Reverse Byte-Range Size" to="反向位元組範圍大小" />
+  <word en="Size of reverse byte-range requests for texture headers (0=disabled)" to="讀取材質標頭的反向位元組範圍要求大小（0=停用）" />
+  <word en="Max HUD Textures" to="HUD 材質上限" />
+  <word en="Warn when HUD exceeds this many textures" to="HUD 超過此材質數量時警告" />
+  <word en="Max HUD Oversized Textures" to="HUD 超大材質上限" />
+  <word en="Warn when HUD exceeds this many oversized textures" to="HUD 超過此超大材質數量時警告" />
+  <word en="Max HUD Texture Memory (MB)" to="HUD 材質記憶體上限（MB）" />
+  <word en="Warn when HUD textures exceed this memory usage" to="HUD 材質超過此記憶體用量時警告" />
+  <word en="Max Bandwidth (kbps, 50 Mbps max)" to="頻寬上限（kbps，最高 50 Mbps）" />
+  <word en="Maximum network bandwidth in kbps. 20000-40000 suits a fast connection." to="網路頻寬上限（kbps）。高速連線適合 20000-40000。" />
+  <word en="ACK Collection Time (sec)" to="ACK 收集時間（秒）" />
+  <word en="Time to collect ACK messages before sending (affects network efficiency)" to="送出前收集 ACK 訊息的時間（影響網路效率）" />
+  <word en="Use Separate Thread for Plugin Reading" to="外掛讀取使用獨立執行緒" />
+  <word en="Offload plugin I/O to dedicated thread" to="將外掛 I/O 交給專用執行緒" />
+  <word en="Plugin CPU Usage Limit" to="外掛 CPU 用量限制" />
+  <word en="Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)" to="外掛 CPU 用量上限，以比例表示（0=停用，0.90=90%）" />
+  <word en="Max UI Plugin Instances" to="介面外掛執行個體上限" />
+  <word en="S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted." to="S24：限制瀏覽器介面（個人檔案面板、搜尋、marketplace、網頁/說明瀏覽器、彈出浮動視窗）同時使用的 CEF/Dullahan 執行個體數 - 以往無上限。超過限制時，先卸載閒置最久的隱藏執行個體；可見或有焦點者絕不逐出。" />
+  <word en="Disable GPU Process for Web Content" to="停用網頁內容的 GPU 處理程序" />
+  <word en="S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances." to="S24：讓每個 CEF/Dullahan 執行個體略過 CEF 的 GPU 處理程序，每個執行個體少一個子處理程序。瀏覽器的網頁介面不需硬體加速合成。套用於新建立的媒體執行個體。" />
+  <word en="WebView2 engine (off uses CEF)" to="WebView2 引擎（關閉用 CEF）" />
+  <word en="Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart." to="使用 Windows 持續更新的 Edge WebView2 執行階段。可在媒體表面播放 MP4/H.264 影片。重啟後生效。" />
+  <word en="Object LOD Factor" to="物件 LOD 係數" />
+  <word en="Avatar LOD Factor" to="化身 LOD 係數" />
+  <word en="Terrain LOD Factor" to="地形 LOD 係數" />
+  <word en="Tree LOD Factor" to="樹木 LOD 係數" />
+  <word en="Flexi Prim Time Factor" to="彈性元件時間係數" />
+  <word en="Draw Distance (meters)" to="描繪距離（公尺）" />
+  <word en="Auto-Mute Surface Area Limit (m²)" to="自動消音表面積上限（m²）" />
+  <word en="Automatically mute avatars exceeding this surface area" to="自動消音超過此表面積的化身" />
+  <word en="Avatar Extent Refresh Period (frames)" to="化身範圍更新週期（畫格）" />
+  <word en="Avatar Feathering" to="化身邊緣羽化" />
+  <word en="Enable Texture Compression (BC7)" to="啟用材質壓縮（BC7）" />
+  <word en="Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental." to="即時 BC7 GPU 材質壓縮（OpenCL）。照常上傳，幾個畫格後在背景壓縮以減少 VRAM 用量，對畫格時間影響極小。實驗性功能。" />
+  <word en="Flush orphaned textures on teleport" to="傳送時清除孤立材質" />
+  <word en="Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes." to="立即逐出跨地區傳送後遺留的材質，而非等待緩慢的背景清理。預設關閉 -- 測試顯示它與化身呈像不穩定及繁重場景中畫格率降低有關。" />
+  <word en="Render Scale (% of native)" to="呈像比例（原生 %）" />
+  <word en="Sharpening (FSR, below 100% scale)" to="銳化（FSR，低於 100% 比例）" />
+  <word en="Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead." to="FSR 放大後套用的銳化。呈像比例 100% 時呈灰色 - 請改用「偏好設定」中的「銳化（CAS，100% 比例）」。" />
+  <word en="Tier" to="層級" />
+  <word en="SSAO Scale" to="SSAO 比例" />
+  <word en="Base scale for screen-space ambient occlusion effect" to="螢幕空間環境光遮蔽效果的基本比例" />
+  <word en="SSAO Max Scale" to="SSAO 最大比例" />
+  <word en="Maximum scale limit for SSAO effect" to="SSAO 效果的最大比例限制" />
+  <word en="SSAO Factor" to="SSAO 係數" />
+  <word en="Intensity factor for ambient occlusion" to="環境光遮蔽的強度係數" />
+  <word en="SSAO Effect Strength" to="SSAO 效果強度" />
+  <word en="Overall strength/visibility of SSAO effect" to="SSAO 效果的整體強度/可見度" />
+  <word en="Enable Bump Mapping &amp; Shiny" to="啟用凹凸映射與閃亮" />
+  <word en="Enable Glow Effects" to="啟用光暈效果" />
+  <word en="Glow Resolution (2^N)" to="光暈解析度（2^N）" />
+  <word en="Enable D3D11 Debug Layer" to="啟用 D3D11 偵錯層" />
+  <word en="Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance." to="每次繪製呼叫都執行完整的 D3D11 狀態/著色器繫結驗證，將危害以偵錯輸出訊息呈現，而非默默產生錯誤像素。每次繪製呼叫都有實際成本 - 在繪製呼叫多的階段代價特別高（例如陰影呈像，每個串接/聚光燈都重繪場景一次）。預設關閉 - 僅供開發人員，測試時才啟用；一般執行應保有完整效能。" />
+  <word en="Enable DX Shader Cache" to="啟用 DX 著色器快取" />
+  <word en="Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader." to="將編譯好的 D3D11 著色器位元組碼快取到磁碟（shader_cache 資料夾），不必每次啟動都從 HLSL 原始碼重新編譯所有著色器。目前僅限一小份已證實安全的著色器清單，日後逐步擴充。若懷疑快取的著色器過時/損壞，請用下方的「清除著色器快取」清除。" />
+  <word en="Base Transparency" to="基本透明度" />
+  <word en="How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'." to="JellyDoll 幽影身體的不透明程度 - 0 完全看不見，1 完全不透明。約 0.2 大致相當於「80% 透明」。" />
+  <word en="Rim Glow Intensity" to="邊緣光暈強度" />
+  <word en="Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only)." to="JellyDoll 幽影輪廓邊緣發光的強度。0 完全停用（僅平面半透明剪影）。" />
+  <word en="Rim Glow Width" to="邊緣光暈寬度" />
+  <word en="How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow." to="JellyDoll 幽影的邊緣光暈從輪廓邊界延伸多遠 - 數值越高光暈越厚。" />
+  <word en="Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off." to="太陽體積光束的強度 - 是真正的光線步進效果，而非廉價的螢幕空間拖光（已遠超出最初的「godrays」）。0=關閉。" />
+  <word en="Shadow Resolution Scale" to="陰影解析度比例" />
+  <word en="Shadow Bias" to="陰影偏差" />
+  <word en="Adjust shadow depth bias to reduce shadow acne or peter-panning" to="調整陰影深度偏差，減少陰影痤瘡或漂浮（peter-panning）" />
+  <word en="Shadow Offset" to="陰影位移" />
+  <word en="Offset shadow projection to fine-tune shadow positioning" to="位移陰影投影以微調陰影位置" />
+  <word en="Shadow Noise Magnitude" to="陰影雜訊幅度" />
+  <word en="Shadow Blur Kernel Scale" to="陰影模糊核心比例" />
+  <word en="Shadow Blur Distance Factor" to="陰影模糊距離係數" />
+  <word en="Enable Dynamic Cascade Throttling" to="啟用動態串接節流" />
+  <word en="When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates." to="啟用後，攝影機靜止時遠處陰影串接較少更新。提升效能而無可見的品質損失。停用則採傳統固定頻率更新。" />
+  <word en="Throttle Settle Frames" to="節流穩定畫格數" />
+  <word en="Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems." to="攝影機停止後到節流啟動前等待的畫格數。較高的值可減少慢速系統上的閃爍。" />
+  <word en="Shadow Bias Error (Altitude)" to="陰影偏差誤差（高度）" />
+  <word en="Altitude-based shadow bias adjustment" to="依高度調整陰影偏差" />
+  <word en="Shadow Offset Error (Altitude)" to="陰影位移誤差（高度）" />
+  <word en="Altitude-based shadow offset adjustment" to="依高度調整陰影位移" />
+  <word en="Spot Shadow Bias" to="聚光陰影偏差" />
+  <word en="Spot Shadow Offset" to="聚光陰影位移" />
+  <word en="Tree Shadow Bias" to="樹木陰影偏差" />
+  <word en="Tree Shadow Offset" to="樹木陰影位移" />
+  <word en="Max Local Lights" to="本地光源上限" />
+  <word en="Maximum number of local lights to render (0=unlimited)" to="要呈像的本地光源最大數量（0=無限制）" />
+  <word en="Enable Attached Lights" to="啟用附著燈光" />
+  <word en="Spotlights in Non-Deferred Mode" to="非遞延模式的聚光燈" />
+  <word en="⚡ HardLight Mode" to="⚡ HardLight 模式" />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - 讓畫面外的本地光源不再爭奪呈像優先順序，使可見光源（以及你化身附近的光源，不論攝影機取景一律保留）優先於遠處畫面外光源。大幅改善複雜場景的光照穩定度。關閉 = 傳統 LL 行為（選取的光源略過距離判斷，遠處光源可能搶走優先順序）。" />
+  <word en="Spotlight Shadow Bias" to="聚光燈陰影偏差" />
+  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="聚光燈陰影的深度偏差（減少痤瘡/漂浮）" />
+  <word en="Spotlight Shadow Offset" to="聚光燈陰影位移" />
+  <word en="Projection offset for spotlight shadows" to="聚光燈陰影的投影位移" />
+  <word en="Light Hold Time (s)" to="光源保持時間（秒）" />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="本地光源在允許切換可見狀態前，維持上次狀態的最短時間。平滑視錐邊緣臨界情況殘留的閃現 - 僅在啟用（上方的）HardLight 模式時才有實際作用。適合低階系統：積極剔除以換取實際效能餘裕，短暫保持以免出現可見閃爍。0 = 即時/原本的硬性切換行為。" />
+  <word en="Frustum Cull Margin (m)" to="視錐剔除邊界（m）" />
+  <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="在 HardLight 模式可見性測試中，為光源的方框半徑增加的額外世界空間餘量。數值越大，臨界/視野邊緣的光源越不易被排除。0 = 精確硬性切換。" />
+  <word en="Min Light Radius (m)" to="光源最小半徑（m）" />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="將小型本地光源的光暈延伸到至少這麼多公尺，而不改變近距離的實際亮度。修正小型裝飾燈（步道燈籠等）須讓攝影機幾乎站進去才有光的問題。延伸部分是柔和光暈 - 強度由下方的「延伸光暈強度」設定。0 = 原始行為，不延伸。" />
+  <word en="Reach Glow Strength" to="延伸光暈強度" />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="（上述）光源延伸範圍的發光強度，以光源自身中心亮度的比例表示。0 使延伸範圍不可見 - 外觀等同「光源最小半徑」= 0。" />
+  <word en="Pointlight Shadows for Non-Projected Lights" to="非投影光源的點光陰影" />
+  <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - 透過 6 面立方體貼圖擷取，為一般本地點光/全向光（非投影物）即時投射陰影。非常實驗性：啟用時 GPU 成本很高，且手動立方體貼圖的面邊界接縫是已知、尚未完全解決的限制。預設關閉。" />
+  <word en="Sort mode (0 or 1)" to="排序模式（0 或 1）" />
+  <word en="Per-face sort distance (m)" to="逐面排序距離（m）" />
+  <word en="Depth extent factor" to="深度範圍係數" />
+  <word en="Depth-write alpha threshold (1.01 = off)" to="深度寫入透明度門檻（1.01=關閉）" />
+  <word en="Alpha projector lights (max)" to="半透明投影光源（上限）" />
+  <word en="Projected lights on transparent surfaces" to="透明表面上的投影光源" />
+  <word en="Enable Screen Space Reflections" to="啟用螢幕空間反射" />
+  <word en="SSR Ray March Iterations" to="SSR 光線步進次數" />
+  <word en="Number of ray marching steps. Higher = better quality but lower performance." to="光線步進的步數。越高品質越好但效能越低。" />
+  <word en="SSR Ray Step Size" to="SSR 光線步長" />
+  <word en="Step size for ray marching. Larger = longer distance, less accuracy." to="光線步進的步長。越大距離越遠、精確度越低。" />
+  <word en="SSR Distance Bias" to="SSR 距離偏差" />
+  <word en="Bias to apply when rejecting samples based on distance." to="依距離剔除取樣時套用的偏差。" />
+  <word en="SSR Glossy Samples" to="SSR 光澤取樣數" />
+  <word en="Samples for glossy reflections. Higher = smoother but slower." to="光澤反射的取樣數。越高越平滑但越慢。" />
+  <word en="SSR Adaptive Step Multiplier" to="SSR 自適應步長倍數" />
+  <word en="Multiplier for adaptive ray step sizing. Higher = faster but less accurate." to="自適應光線步長的倍數。越高越快但越不精確。" />
+  <word en="SSR Glossiness Threshold" to="SSR 光澤度門檻" />
+  <word en="Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="SSR 介入前的最低光澤度。越低則越多表面獲得真正的螢幕空間反射，但會納入遠多於此的一般（非鏡面）幾何體並耗用更多 GPU 時間。與「材料」分頁上的反射探針門檻分開，後者影響探針而非 SSR。" />
+  <word en="SSR Depth Reject Bias" to="SSR 深度剔除偏差" />
+  <word en="Rejects screen-space reflection hits closer than this depth bias." to="剔除比此深度偏差更近的螢幕空間反射命中。" />
+  <word en="SSR Miss Fill" to="SSR 未命中填補" />
+  <word en="Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it." to="SSR 未命中處保留的探針反射量。0 = 無，1 = 完整探針。命中一律取代它。" />
+  <word en="Water SSR Iterations" to="水面 SSR 次數" />
+  <word en="Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR." to="水面的光線步進次數。低於全域 SSR 以改善水面效能。設為 0 停用水面 SSR。" />
+  <word en="Water SSR Ray Step" to="水面 SSR 步長" />
+  <word en="Step size for water reflections. Adjust to balance distance vs accuracy." to="水面反射的步長。調整以平衡距離與精確度。" />
+  <word en="Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood." to="總開關 - 完全啟用/停用探針系統。需要重建著色器！進階玩家提示：降低反射強度讓效果細緻，降低飽和度去除室內的天空色，提高模糊讓反射柔和，降低環境光貢獻營造較暗氣氛。" />
+  <word en="Content in each reflection: sky and clouds, plus terrain, plus water, or everything." to="每個反射包含的內容：天空與雲、再加地形、再加水面，或全部內容。" />
+  <word en="Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame." to="「一次」只擷取一次。「靜態」更新靜態場景。「靜態與動態」加入化身與移動物件。「即時」每畫格重新擷取。" />
+  <word en="Cube slots (max 256)" to="立方體欄位（最多 256）" />
+  <word en="Number of cubes held at once. The sky cube always takes one." to="同時保存的立方體數量。天空立方體一律占用一個。" />
+  <word en="Cube face size" to="立方體面大小" />
+  <word en="Resolution of each probe cube face. Higher uses more video memory." to="每個探針立方體面的解析度。越高使用越多視訊記憶體。" />
+  <word en="Parallax correction (automatic)" to="視差校正（自動）" />
+  <word en="Off samples automatic probes by direction only, which reads as infinitely far away." to="關閉時自動探針僅依方向取樣，看起來如在無限遠處。" />
+  <word en="Off stops box-volume probe capture and rendering. Sphere probes are unaffected." to="關閉時停止方形體積探針的擷取與呈像。球形探針不受影響。" />
+  <word en="Exclude avatar from Dynamic" to="「靜態與動態」排除化身" />
+  <word en="A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic." to="效能取捨：在「靜態與動態」下，主反射立方體不含化身與粒子。" />
+  <word en="Exclude avatar from Realtime" to="「即時」排除化身" />
+  <word en="A performance choice: keeps avatars and particles out of the master reflection cube under Realtime." to="效能取捨：在「即時」下，主反射立方體不含化身與粒子。" />
+  <word en="Calibration (debug): swap X/Y" to="校準（除錯）：交換 X/Y" />
+  <word en="Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default." to="交換探針產生器的 X 與 Y 軸。搭配翻轉可測試全部 8 種方向。關閉 = 目前預設。" />
+  <word en="Calibration (debug): flip X" to="校準（除錯）：翻轉 X" />
+  <word en="Mirrors the probe generator along X. Off = current default." to="沿 X 軸鏡像探針產生器。關閉 = 目前預設。" />
+  <word en="Calibration (debug): flip Y" to="校準（除錯）：翻轉 Y" />
+  <word en="Mirrors the probe generator along Y. Off = current default." to="沿 Y 軸鏡像探針產生器。關閉 = 目前預設。" />
+  <word en="Reflection Intensity" to="反射強度" />
+  <word en="Brightness: 0=off, 1=normal, 10=extreme HDR" to="亮度：0=關閉，1=正常，10=極端 HDR" />
+  <word en="Reflection Saturation" to="反射飽和度" />
+  <word en="Color: 0=gray, 1=normal, 5=vivid" to="色彩：0=灰，1=正常，5=鮮豔" />
+  <word en="Reflection Contrast" to="反射對比" />
+  <word en="Contrast: low=soft, 1=normal, high=dramatic" to="對比：低=柔和，1=正常，高=強烈" />
+  <word en="Tonemap Everywhere!" to="處處色調映射！" />
+  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="傳統天空（Linden/內建天空與水面，或任何早於 HDR/探針支援的天空）通常會強制關閉色調映射混合與曝光，且無法透過編輯繞過 - Linden 自有的天空是不可修改的資料庫資產。此選項給傳統天空一個極小的反射探針環境光值（不保存/不儲存），僅足以解鎖色調映射與曝光，不像完整的傳統天空自動調整那樣明顯改變環境光。預設關閉，以保留一般傳統 Linden 天空/水面表現。" />
+  <word en="Reflection Blur" to="反射模糊" />
+  <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="抹糊：0=清晰（預設，無成本），越高反射越柔和，但即使數值小也有實際的每像素 16 次取樣成本（實用範圍很小 - 超過約 0.06-0.08 模糊又會開始分裂成殘影）" />
+  <word en="Ambient Contribution" to="環境光貢獻" />
+  <word en="Ambient: 0=dark, 1=normal (default), 10=bright glow" to="環境光：0=暗，1=正常（預設），10=明亮光暈" />
+  <word en="Nearby Cube Ambient" to="周圍立方體環境光" />
+  <word en="How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country." to="陰影中的柔和光線有多少來自您周圍的立方體：0=全部來自天空，1=全部來自立方體。數值較高時，在開闊地帶可能會在您周圍看到一圈暗影。" />
+  <word en="Equalize Faces" to="各面均化" />
+  <word en="Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces" to="向此探針自身的完全平均反射混合：0=完整細節，1=6 個面完全均化" />
+  <word en="Reflection probe visibility: 100%=fully visible, 0%=fully transparent" to="反射探針可見度：100%=完全可見，0%=完全透明" />
+  <word en="Local Light Capture Cap" to="本地光源擷取上限" />
+  <word en="Caps local light level while probes are captured. Lower values reduce light bleed into reflections." to="限制擷取探針時的本地光源亮度。較低的值可減少光線滲入反射。" />
+  <word en="Capture far clip (m)" to="擷取遠裁切面（m）" />
+  <word en="How far each reflection capture reaches. Not the view draw distance." to="每次反射擷取所及的距離。並非畫面的描繪距離。" />
+  <word en="Default Probe Update Period (s)" to="預設探針更新週期（秒）" />
+  <word en="Seconds between refreshes of the sky/default probe, which also drives ambient light." to="天空/預設探針每次更新的間隔秒數，它同時驅動環境光。" />
+  <word en="Probe Fade Weight" to="探針淡入權重" />
+  <word en="How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change." to="每次天空/預設探針更新一次套用多少。1.0=立即切換（舊行為），較低則平滑天空/雲變化時的跳變。" />
+  <word en="Mirror Probe Distance (m)" to="鏡面探針距離（m）" />
+  <word en="Distance at which the mirror probe is considered by the reflection scheduler." to="反射排程器考慮鏡面探針的距離。" />
+  <word en="SSAO Irradiance Scale" to="SSAO 輻照度比例" />
+  <word en="Strength of ambient occlusion applied to probe irradiance." to="套用到探針輻照度的環境光遮蔽強度。" />
+  <word en="SSAO Irradiance Max" to="SSAO 輻照度上限" />
+  <word en="Upper clamp on the ambient occlusion applied to probe irradiance." to="套用到探針輻照度的環境光遮蔽上限值。" />
+  <word en="Shadows in Captures" to="擷取中的陰影" />
+  <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="在反射/鏡面探針擷取與 360 擷取中計算真正的太陽陰影。關閉可在探針繁忙時（例如剛登入後）省去每面的成本 - 反射與 360 擷取會失去陰影細節，主畫面自身的陰影不受影響。" />
+  <word en="Reject below" to="低於即剔除" />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="光澤度等於或低於此值者沒有反射。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。" />
+  <word en="Accept above" to="高於即接受" />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="光澤度等於或高於此值者獲得完整反射。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。" />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="金屬度等於或低於此值者沒有反射（僅 PBR）。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。" />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="金屬度等於或高於此值者獲得完整反射（僅 PBR）。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。" />
+  <word en="Normal Map Scale" to="法線貼圖比例" />
+  <word en="Height-map scale used when generating normal maps from bump textures." to="從凹凸材質產生法線貼圖時使用的高度圖比例。" />
+  <word en="Legacy Specular Exponent" to="傳統高光指數" />
+  <word en="Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight." to="用於產生傳統（非 PBR）高光貼圖的高光指數。越高亮點越銳利。" />
+  <word en="Widen highlight, keep colour" to="加寬亮點、保留色彩" />
+  <word en="Projector lights only. Off = LL behaviour. Enables the two sliders below." to="僅限投影光源。關閉 = LL 行為。啟用下方兩個滑桿。" />
+  <word en="Exponent cap" to="指數上限" />
+  <word en="Lower = wider highlight. Only used while the checkbox above is on." to="越低亮點越寬。僅在上方核取方塊勾選時使用。" />
+  <word en="Mip cap" to="Mip 上限" />
+  <word en="Lower = sharper colour at distance. Only used while the checkbox above is on." to="越低遠處色彩越清晰。僅在上方核取方塊勾選時使用。" />
+  <word en="PBR: use legacy lobe, not GGX" to="PBR：用傳統波瓣而非 GGX" />
+  <word en="PBR surfaces under projector lights only. Off = GGX." to="僅限投影光源下的 PBR 表面。關閉 = GGX。" />
+  <word en="Bump and shiny effects on legacy materials. Off disables them entirely." to="傳統材料上的凹凸與閃亮效果。關閉會完全停用。" />
+  <word en="Water Metallic Factor" to="水面金屬係數" />
+  <word en="Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!" to="控制水面的金屬感。1.0=如金屬般完全反射，0.35=最小值（更低會造成泛白）。原版瀏覽器中寫死為 1.0！" />
+  <word en="Water Roughness Override" to="水面粗糙度覆寫" />
+  <word en="Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout)." to="直接控制粗糙度。0.0=使用環境模糊，0.01-0.60=覆寫（更高會造成泛白）。" />
+  <word en="Fresnel Power Curve" to="Fresnel 次方曲線" />
+  <word en="HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges" to="原版瀏覽器中寫死為 2.0！1.0=柔和線性，2.0=正常，4.0=銳利強烈的邊緣" />
+  <word en="Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect." to="水面反射的整體倍數。1.0=預設，0.0=無反射，3.0=最大鏡面效果。" />
+  <word en="Specular Highlight Intensity" to="高光亮點強度" />
+  <word en="Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles." to="水面上日/月高光亮點的倍數。越高閃光越亮。" />
+  <word en="Reflection Color Temperature" to="反射色溫" />
+  <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=清冷月光，1.0=中性，&gt;1.0=溫暖黃金時刻。藝術性調色。" />
+  <word en="Gloss Gate Reject below (0=off)" to="光澤門檻剔除下限（0=關閉）" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為 - 上游從未對水面做光澤門檻。水面光澤跟隨目前水面預設集的模糊倍數，而非接近 1.0 的固定值，因此為其他東西調好的門檻可能理所當然地把它裁掉。" />
+  <word en="Gloss Gate Accept above (0=off)" to="光澤門檻接受下限（0=關閉）" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為。與剔除值分開，可得平滑漸變而非硬性切換。" />
+  <word en="Red Channel" to="紅色色版" />
+  <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="紅色色偏（1.0=中性，&lt;1.0=紅色較少，&gt;1.0=紅色較多）" />
+  <word en="Green Channel" to="綠色色版" />
+  <word en="Green tint (1.0=neutral, &lt;1.0=less green, &gt;1.0=more green). Try 1.2 for tropical turquoise!" to="綠色色偏（1.0=中性，&lt;1.0=綠色較少，&gt;1.0=綠色較多）。試試 1.2 呈現熱帶青綠色！" />
+  <word en="Blue Channel" to="藍色色版" />
+  <word en="Blue tint (1.0=neutral, &lt;1.0=less blue, &gt;1.0=more blue). Boost for deep ocean look!" to="藍色色偏（1.0=中性，&lt;1.0=藍色較少，&gt;1.0=藍色較多）。調高呈現深海風貌！" />
+  <word en="Tint Strength (Alpha)" to="染色強度（Alpha）" />
+  <word en="Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied" to="染色強度/不透明度。0.0=無染色效果，1.0=完全染色" />
+  <word en="Wave Animation Speed" to="波浪動畫速度" />
+  <word en="0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation" to="0.5=緩慢平靜的水面，1.0=正常，2.0=急促的風浪。0.0=凍結動畫" />
+  <word en="Live Wind Influence" to="即時風力影響" />
+  <word en="Blends live simulator wind (Develop&gt;Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind." to="將模擬器的即時風向（可用「開發&gt;風力向量」顯示）混入波浪方向/速度。0.0=忽略風，僅用 EEP 預設集編寫的波浪（預設）。1.0=完全跟隨即時風。" />
+  <word en="Wind Strength Cap" to="風力強度上限" />
+  <word en="Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence &gt; 0. 0.0=always treat wind as calm." to="即時風推動波浪速度/方向的強度上限，不論模擬器實際風力多極端。僅在「即時風力影響」&gt; 0 時有作用。0.0=一律視為無風。" />
+  <word en="Shore Transition Distance" to="岸邊過渡距離" />
+  <word en="HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast" to="原版瀏覽器中寫死為 60！越低海灘越柔和，越高岩岸越銳利" />
+  <word en="Color Absorption Rate" to="色彩吸收率" />
+  <word en="How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore" to="水色隨深度加深的速度。越低淺水越清澈、漸層越長，越高則岸邊幾乎立即出現水色" />
+  <word en="Underwater Fog Multiplier" to="水下霧氣倍數" />
+  <word en="Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog." to="控制水下能見度。0.3=清澈見底，1.0=正常，3.0=非常混濁。不影響水面上的霧。" />
+  <word en="Horizon Fade Intensity" to="地平線淡化強度" />
+  <word en="Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close." to="以大氣霧靄柔化生硬的水天交界線。0=關閉（原版清晰線條）。低於約 3.0 偏暗，高於約 6.0 過曝 - 約 4.0 最佳。依視角淡化，只影響遠方地平線，不影響近處水面。" />
+  <word en="Theme" to="主題" />
+  <word en="Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style." to="「真實星座」在星空中放置風格化、可辨認的星座形狀（非精確天文資料）。「星夜」是受梵谷啟發的藍/金漩渦風格。" />
+  <word en="Draw constellation lines" to="繪製星座連線" />
+  <word en="Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed." to="以細虛線連接各星座的星星成為實際形狀 - 星圖疊加層。即時切換，無需重啟。" />
+  <word en="Star Glow" to="星星光暈" />
+  <word en="0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white." to="0-1 調整星星亮度（1.0 為正常）。超過 1.0 會淡入柔和的彩色霧狀光環，推得越高越寬，而不是爆成白色。" />
+  <word en="Star Density" to="星星密度" />
+  <word en="Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way." to="顯示的星場比例。0.0=幾乎空無一星，1.0=完整星場。純粹的可見度剔除，兩端都沒有效能成本。" />
+  <word en="Galactic Dust Band" to="銀河塵帶" />
+  <word en="Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced." to="橫越天空的銀河式塵帶強度。0.0=關閉，1.0=正常，2.0=非常明顯。" />
+  <word en="Nebula Intensity" to="星雲強度" />
+  <word en="Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid." to="柔和彩色星雲斑塊的亮度/飽和度。0.0=不可見，1.0=正常，2.0=鮮豔。" />
+  <word en="Show Nebula Patches" to="顯示星雲斑塊" />
+  <word en="Enable soft colored nebula patches in the night sky." to="啟用夜空中的柔和彩色星雲斑塊。" />
+  <word en="Show Shooting Stars" to="顯示流星" />
+  <word en="Enable occasional shooting stars/meteors streaking across the sky." to="啟用偶爾劃過天空的流星。" />
+  <word en="Shooting Star Frequency" to="流星頻率" />
+  <word en="Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower." to="平均每分鐘流星數。0=實際上關閉，4=偶爾，20=流星雨。" />
+  <word en="Enable 2.5D Clouds" to="啟用 2.5D 雲" />
+  <word en="Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth." to="在一般雲層之上加入快速的薄高層卷雲層與緩慢的大積雲層，營造深度感。" />
+  <word en="Cloud Layer Opacity" to="雲層不透明度" />
+  <word en="Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced." to="額外卷雲/積雲層的不透明度倍數。0.0=不可見，1.0=正常，2.0=非常明顯。" />
+  <word en="Cloud Base (Height Skew)" to="雲底（高度偏斜）" />
+  <word en="0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude." to="0=卷雲/積雲看起來與基本雲層等高。1=卷雲明顯較高，積雲明顯較低。這是視覺偏斜技巧，並非真實高度。" />
+  <word en="Cirrus Cell Size" to="卷雲單元大小" />
+  <word en="Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells." to="卷雲層單元大小比例，相對於使用中預設集自身的雲比例。越低單元越細/越纖薄。" />
+  <word en="Cumulus Cell Size" to="積雲單元大小" />
+  <word en="Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells." to="積雲層單元大小比例，相對於使用中預設集自身的雲比例。越高單元越大/越蓬鬆。" />
+  <word en="Cirrus Scroll Speed" to="卷雲飄移速度" />
+  <word en="Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate." to="卷雲層隨風飄移速度，相對於基本雲層自身的飄移速率。" />
+  <word en="Cumulus Scroll Speed" to="積雲飄移速度" />
+  <word en="Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate." to="積雲層隨風飄移速度，相對於基本雲層自身的飄移速率。" />
+  <word en="Enable 10-band equalizer (VLC engine)" to="啟用 10 段等化器（VLC 引擎）" />
+  <word en="Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)" to="啟用含前級增益的進階 10 段參數等化器（僅限 MediaPlugins/VLC 串流引擎）" />
+  <word en="Preset" to="預設集" />
+  <word en="Preamp: -20 to +20 dB" to="前級增益：-20 到 +20 dB" />
+  <word en="60Hz" to="60Hz" />
+  <word en="60 Hz: -20 to +20 dB" to="60 Hz：-20 到 +20 dB" />
+  <word en="170Hz" to="170Hz" />
+  <word en="170 Hz: -20 to +20 dB" to="170 Hz：-20 到 +20 dB" />
+  <word en="310Hz" to="310Hz" />
+  <word en="310 Hz: -20 to +20 dB" to="310 Hz：-20 到 +20 dB" />
+  <word en="600Hz" to="600Hz" />
+  <word en="600 Hz: -20 to +20 dB" to="600 Hz：-20 到 +20 dB" />
+  <word en="1kHz" to="1kHz" />
+  <word en="1 kHz: -20 to +20 dB" to="1 kHz：-20 到 +20 dB" />
+  <word en="3kHz" to="3kHz" />
+  <word en="3 kHz: -20 to +20 dB" to="3 kHz：-20 到 +20 dB" />
+  <word en="6kHz" to="6kHz" />
+  <word en="6 kHz: -20 to +20 dB" to="6 kHz：-20 到 +20 dB" />
+  <word en="12kHz" to="12kHz" />
+  <word en="12 kHz: -20 to +20 dB" to="12 kHz：-20 到 +20 dB" />
+  <word en="14kHz" to="14kHz" />
+  <word en="14 kHz: -20 to +20 dB" to="14 kHz：-20 到 +20 dB" />
+  <word en="16kHz" to="16kHz" />
+  <word en="16 kHz: -20 to +20 dB" to="16 kHz：-20 到 +20 dB" />
+  <word en="Show streaming audio metadata" to="顯示串流音訊中繼資料" />
+  <word en="Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications" to="以通知顯示串流音訊（Shoutcast/Icecast）的歌曲名稱與演出者" />
+  <word en="Streaming audio engine" to="串流音訊引擎" />
+  <word en="Enable 3-band equalizer (FMOD engine)" to="啟用 3 段等化器（FMOD 引擎）" />
+  <word en="Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)" to="啟用 3 段等化器以調整低音、中音與高音頻率（僅限 FMOD 串流引擎）" />
+  <word en="Low (Bass)" to="低頻（低音）" />
+  <word en="Mid" to="中音" />
+  <word en="High (Treble)" to="高頻（高音）" />
+  <word en="Grayscale" to="灰階" />
+  <word en="Desaturates every UI element covered by this system, independent of the sliders below" to="將此系統涵蓋的所有介面元素去飽和，與下方滑桿無關" />
+  <word en="1.0=neutral, &lt;1.0=flatter/lower contrast, &gt;1.0=punchier/higher contrast" to="1.0=中性，&lt;1.0=較平淡/對比較低，&gt;1.0=較鮮明/對比較高" />
+  <word en="Shine" to="光澤" />
+  <word en="Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest" to="固定的斜向玻璃反光疊加層。0=關閉，1.0=最強" />
+  <word en="Floaters, Panels &amp; Notifications" to="浮動視窗、面板與通知" />
+  <word en="Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles" to="浮動視窗外框、面板背景（通知快顯、音量/下拉面板）、標題列、調整大小控點" />
+  <word en="Menu Bar &amp; Pie Menu" to="選單列與圓形選單" />
+  <word en="Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here." to="選單列與圓形（放射狀）選單背景、chiclet 閃爍、系統匣。工具列按鈕圖示歸在「按鈕、圖示與控制項」而非此處。" />
+  <word en="Buttons, Icons &amp; Controls" to="按鈕、圖示與控制項" />
+  <word en="Buttons, toolbar &amp; CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected." to="按鈕、工具列與 CHUI 圖示、滑桿、捲軸、進度列、色票。化身/真實生活個人檔案相片一律受保護。" />
+  <word en="Text, Chat &amp; Tooltips" to="文字、聊天與工具提示" />
+  <word en="Chat/IM text, nametags, tooltip &amp; notification text colors (notification backgrounds are under Floaters)" to="聊天/IM 文字、名稱標籤、工具提示與通知文字顏色（通知背景歸在「浮動視窗、面板與通知」）" />
+  <word en="Inventory, Folders &amp; Items" to="收納區、資料夾與物項" />
+  <word en="Inventory panel colors, folder &amp; item type icons, filters, outfit gallery" to="收納區面板顏色、資料夾與物項類型圖示、篩選器、裝扮相簿" />
+  <word en="Map &amp; World Overlays" to="地圖與世界疊加層" />
+  <word en="Minimap, beacons, pathfinding, selection silhouettes" to="迷你地圖、指標、尋徑、選取輪廓" />
+  <word en="Script Editor" to="腳本編輯器" />
+  <word en="Script editor background and syntax highlighting" to="腳本編輯器背景與語法突顯" />
+  <word en="Everything Else" to="其他所有項目" />
+  <word en="Login screen and any other flat UI color not covered by the categories above" to="登入畫面，以及上述類別未涵蓋的其他單色介面顏色" />
+  <word en="Enable fade-in" to="啟用淡入" />
+  <word en="Floaters fade in smoothly over time instead of appearing instantly" to="浮動視窗隨時間平滑淡入，而非瞬間出現" />
+  <word en="Fade-in time (seconds)" to="淡入時間（秒）" />
+  <word en="How long a floater takes to fade from transparent to fully visible when it opens" to="浮動視窗開啟時從透明到完全可見所需的時間" />
+  <word en="Enable Ground Movement Smoothing" to="啟用地面移動平滑化" />
+  <word en="Smooth acceleration/deceleration for walking and running" to="步行與跑步時平滑加速/減速" />
+  <word en="Acceleration (s)" to="加速（秒）" />
+  <word en="Time to reach full speed when walking/running" to="步行/跑步時達到全速所需時間" />
+  <word en="Deceleration (s)" to="減速（秒）" />
+  <word en="Time to come to a stop when walking/running" to="步行/跑步時停下所需時間" />
+  <word en="Enable Flight Movement Smoothing" to="啟用飛行移動平滑化" />
+  <word en="Smooth acceleration/deceleration for flight controls - reduces overshoot" to="飛行控制平滑加速/減速 - 減少衝過頭" />
+  <word en="Flight Acceleration (s)" to="飛行加速（秒）" />
+  <word en="Time to reach full flight speed" to="達到飛行全速所需時間" />
+  <word en="Flight Deceleration (s)" to="飛行減速（秒）" />
+  <word en="Time to come to a stop when flying" to="飛行時停下所需時間" />
+  <word en="Fast Movement (%)" to="快速移動（%）" />
+  <word en="Threshold to trigger fast movement (lower = more responsive)" to="觸發快速移動的門檻（越低反應越靈敏）" />
+  <word en="Min. Activation (%)" to="最小啟動值（%）" />
+  <word en="Dead zone before any movement starts - higher = more damping of initial boost" to="開始任何移動前的盲區 - 越高對起始衝力的抑制越強" />
+  <word en="Enable GLTF Support" to="啟用 GLTF 支援" />
+  <word en="WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts." to="警告：可能觸發需花費 L$ 的隱含材質上傳。此設定現在重啟後仍會保留。" />
+  <word en="Enable Planar Mirrors (Experimental)" to="啟用平面鏡（實驗性）" />
+  <word en="Enable Environment Cubemaps" to="啟用環境立方體貼圖" />
+  <word en="Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch." to="立方體貼圖反射（水面、凹凸/閃亮材料、天空）的總開關。啟動時套用。" />
+  <word en="Master Reflection Cube (Debug)" to="主反射立方體（除錯）" />
+  <word en="Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves." to="所有光澤/閃亮/鏡面表面都取樣同一個以化身為中心的擷取，而非逐位置選擇探針。建議預設值 - 在「動態/即時」細節下更新夠快，移動時仍保有就地相關性。並非依房間貼合，很近的反射可能看起來被縮放/放大。若表現異常，關閉即可退回逐位置選擇探針。" />
+  <word en="Master Cube Radius (m)" to="主立方體半徑（m）" />
+  <word en="Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed." to="主立方體擷取球的視差校正半徑。預設 32m 是舒適的通用值；狹小房間可再縮小，開闊/廣大地區可調高。立即生效，無需重啟或切換。" />
+  <word en="Show Emoji Icons in Menu Bar" to="在選單列顯示表情符號圖示" />
+  <word en="Display emoji icons next to menu labels. Changes take effect on next viewer restart." to="在選單標籤旁顯示表情符號圖示。變更於下次重啟瀏覽器時生效。" />
+  <word en="Hovertext Distance (m)" to="懸浮文字距離（m）" />
+  <word en="Hovertext Fade Distance (m)" to="懸浮文字淡出距離（m）" />
+  <word en="Crisp line core with customizable particle glow." to="清晰的線芯搭配可自訂的粒子光暈。" />
+  <word en="Beam Width" to="光束寬度" />
+  <word en="Particle Glow" to="粒子光暈" />
+  <word en="Use DXVK (Vulkan)" to="使用 DXVK（Vulkan）" />
+  <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="將 D3D11/DXGI 後端換成 DXVK 內附的 Vulkan 轉譯層。預設關閉。" />
+  <word en="Reset S24 Engine to defaults" to="將 S24 Engine 重設為預設值" />
+  <word en="Reset every S24 Engine setting to its default. Takes effect at once." to="將所有 S24 Engine 設定重設為預設值。立即生效。" />
+  <word en="Purge Texture Cache" to="清除材質快取" />
+  <word en="Clear all cached textures (restart recommended)" to="清除所有快取的材質（建議重啟）" />
+  <word en="Purge Browser Data" to="清除網頁瀏覽資料" />
+  <word en="Clear the saved web browser data (restart recommended)" to="清除已儲存的網頁瀏覽資料（建議重啟）" />
+  <word en="Purge RAM Cache" to="清除 RAM 快取" />
+  <word en="Clear passive texture buffer in RAM (immediate effect)" to="清除 RAM 中的被動材質緩衝區（立即生效）" />
+  <word en="Purge Shader Cache" to="清除著色器快取" />
+  <word en="Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)" to="刪除所有已編譯的著色器以重新建置（需要重啟）" />
+  <word en="Purge Logs" to="清除記錄檔" />
+  <word en="Delete all log files (immediate effect)" to="刪除所有記錄檔（立即生效）" />
+  <word en="FACTORY RESET EVERYTHING" to="全部恢復出廠設定" />
+  <word en="DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)" to="危險：清除所有快取與所有設定，回到首次執行狀態（需要重啟）" />
+  <word en="CPU Cores" to="CPU 核心" />
+  <word en="Scheduling" to="排程" />
+  <word en="Heap and VRAM" to="堆積與 VRAM" />
+  <word en="Free Memory" to="可用記憶體" />
+  <word en="Threading" to="執行緒處理" />
+  <word en="KVRAM Cache" to="KVRAM 快取" />
+  <word en="Budget and thresholds" to="預算與門檻" />
+  <word en="Retention" to="保留" />
+  <word en="Eviction &amp; Diagnostics" to="逐出與診斷" />
+  <word en="Discard and Resolution" to="捨棄與解析度" />
+  <word en="HTTP Fetching" to="HTTP 擷取" />
+  <word en="HUD Limits" to="HUD 限制" />
+  <word en="Plugins" to="外掛" />
+  <word en="Web Engine" to="網頁引擎" />
+  <word en="Level of Detail" to="細節層次" />
+  <word en="Draw Distance" to="描繪距離" />
+  <word en="Avatars" to="化身" />
+  <word en="AMD FidelityFX Super Resolution (FSR)" to="AMD FidelityFX Super Resolution (FSR)" />
+  <word en="Shader Hardware Tier" to="著色器硬體層級" />
+  <word en="SSAO" to="SSAO" />
+  <word en="Materials and Glow" to="材料與光暈" />
+  <word en="D3D11 Engine" to="D3D11 引擎" />
+  <word en="Jelly Doll Ghost" to="JellyDoll 幽影" />
+  <word en="Volumetric Light" to="體積光" />
+  <word en="Shadow Core" to="陰影核心" />
+  <word en="Filtering" to="過濾" />
+  <word en="Cascade Throttling" to="串接節流" />
+  <word en="Altitude Error" to="高度誤差" />
+  <word en="Spot and Tree" to="聚光與樹木" />
+  <word en="Local Lights" to="本地光源" />
+  <word en="Spot Shadows" to="聚光陰影" />
+  <word en="Light Culling" to="光源剔除" />
+  <word en="K-Light (Experimental)" to="K-Light（實驗性）" />
+  <word en="Sorting" to="排序" />
+  <word en="Distance and Depth" to="距離與深度" />
+  <word en="Projectors" to="投影物" />
+  <word en="Global" to="全域" />
+  <word en="Depth and Fill" to="深度與填補" />
+  <word en="Water" to="水面" />
+  <word en="Sampling" to="取樣" />
+  <word en="Tone" to="色調" />
+  <word en="Light" to="光線" />
+  <word en="Limits" to="限制" />
+  <word en="Ambient and AO" to="環境光與 AO" />
+  <word en="Reflection gates" to="反射門檻" />
+  <word en="Normal &amp; Specular Maps" to="法線與高光貼圖" />
+  <word en="Projector Specular" to="投影高光" />
+  <word en="Legacy Materials" to="傳統材料" />
+  <word en="Surface" to="表面" />
+  <word en="Reflection" to="反射" />
+  <word en="Colour tint" to="水色染色" />
+  <word en="Motion" to="動態" />
+  <word en="Depth" to="深度" />
+  <word en="Star Theme" to="星空主題" />
+  <word en="Stars" to="星星" />
+  <word en="Nebula and Meteors" to="星雲與流星" />
+  <word en="2.5D Clouds" to="2.5D 雲" />
+  <word en="Cloud Cells" to="雲單元" />
+  <word en="Cloud Motion" to="雲的移動" />
+  <word en="10-band equalizer (VLC)" to="10 段等化器（VLC）" />
+  <word en="Stream and Engine" to="串流與引擎" />
+  <word en="3-band equalizer (FMOD)" to="3 段等化器（FMOD）" />
+  <word en="Hue shift by area" to="依區域調整色相" />
+  <word en="Colour profiles" to="色彩設定檔" />
+  <word en="UI Fade-in Time" to="介面淡入時間" />
+  <word en="Ground" to="地面" />
+  <word en="Flight" to="飛行" />
+  <word en="Flight Thresholds" to="飛行門檻" />
+  <word en="GLTF" to="GLTF" />
+  <word en="Mirrors and Cubemaps" to="鏡面與立方體貼圖" />
+  <word en="Selection Beam" to="選取光束" />
+  <word en="DXVK (Vulkan Backend)" to="DXVK（Vulkan 後端）" />
+  <word en="Caches" to="快取" />
+  <word en="Shaders and Logs" to="著色器與記錄" />
+  <word en="Danger Zone" to="危險區域" />
+  <word en="CPU &amp; Memory" to="CPU 與記憶體" />
+  <word en="RAM Cache" to="RAM 快取" />
+  <word en="Network" to="網路" />
+  <word en="Core" to="核心" />
+  <word en="Advanced" to="進階" />
+  <word en="Lighting" to="光照" />
+  <word en="Alpha" to="半透明" />
+  <word en="Screen Space" to="螢幕空間" />
+  <word en="Cubemap" to="立方體貼圖" />
+  <word en="Experimental" to="實驗性" />
+  <word en="Audio" to="音訊" />
+  <word en="Places" to="地點" />
+  <word en="Destinations" to="目的地" />
+  <word en="Marketplace" to="購物市集" />
+  <word en="Search" to="搜尋" />
+  <word en="Buy L$" to="購買 L$" />
+  <word en="My listings" to="我的上架商品" />
+  <word en="Received items" to="收到的物項" />
+  <word en="Change ratings" to="變更內容分級" />
+  <word en="No answer from the page." to="頁面沒有回應。" />
+  <word en="Adult" to="成人" />
+  <word en="Content ratings shown: [LIST]" to="顯示的內容分級：[LIST]" />
+  <word en="WELCOME PACK" to="新手禮包" />
+  <word en="LOADING" to="載入中" />
+  <word en="Pick a starting avatar" to="挑選起始化身" />
+  <word en="Click one below to wear it. You can change it again at any time." to="點下方任一個即可穿上。隨時可以再更換。" />
+  <word en="The welcome pack did not load" to="新手禮包未能載入" />
+  <word en="Check your connection, then reload. Your own outfits are still in Inventory." to="請檢查連線後重新載入。你自己的裝扮仍在收納區。" />
+  <word en="MY OUTFITS" to="我的裝扮" />
+  <word en="what you already own" to="你已擁有的" />
+  <word en="EDIT APPEARANCE" to="編輯外觀" />
+  <word en="shape, skin and clothes" to="體型、皮膚與服裝" />
+  <word en="fetch the page again" to="重新擷取頁面" />
+  <word en="Choosing an avatar changes what you are wearing. Nothing is removed from Inventory." to="選擇化身會改變你目前穿戴的內容。收納區不會移除任何東西。" />
+  <word en="Connecting to the avatar picker..." to="正在連線到化身挑選器..." />
+  <word en="No answer from the avatar picker." to="化身挑選器沒有回應。" />
+  <word en="Fetching the avatars" to="正在擷取化身" />
+  <word en="SL Time" to="SL 時間" />
+  <word en="West Coast" to="美西" />
+  <word en="East Coast" to="美東" />
+  <word en="London" to="倫敦" />
+  <word en="Paris" to="巴黎" />
+  <word en="Amsterdam" to="阿姆斯特丹" />
+  <word en="Moscow" to="莫斯科" />
+  <word en="Tokyo" to="東京" />
+  <word en="Beijing" to="北京" />
+  <word en="Sydney" to="雪梨" />
+  <word en="Sao Paulo" to="聖保羅" />
+  <word en="Sun" to="週日" />
+  <word en="Mon" to="週一" />
+  <word en="Tue" to="週二" />
+  <word en="Wed" to="週三" />
+  <word en="Thu" to="週四" />
+  <word en="Fri" to="週五" />
+  <word en="Sat" to="週六" />
+  <word en="Jan" to="1月" />
+  <word en="Feb" to="2月" />
+  <word en="Mar" to="3月" />
+  <word en="Apr" to="4月" />
+  <word en="May" to="5月" />
+  <word en="Jun" to="6月" />
+  <word en="Jul" to="7月" />
+  <word en="Aug" to="8月" />
+  <word en="Sep" to="9月" />
+  <word en="Oct" to="10月" />
+  <word en="Nov" to="11月" />
+  <word en="Dec" to="12月" />
+  <word en="same" to="相同" />
+  <word en="NOW" to="現在" />
+  <word en="PLAN [OFFSET]" to="規劃 [OFFSET]" />
+  <word en="zone unavailable" to="時區無法使用" />
+  <word en="[WEEKDAY] [DAY] [MONTH]" to="[MONTH][DAY]日 [WEEKDAY]" />
+  <word en="Your time [TIME]" to="你的時間 [TIME]" />
+  <word en="same from SL Time" to="與 SL 時間相同" />
+  <word en="[OFFSET] from SL Time" to="與 SL 時間差 [OFFSET]" />
+  <word en="DAY" to="白天" />
+  <word en="NIGHT" to="夜晚" />
+  <word en="Sec" to="秒" />
+  <word en="Now" to="現在" />
+  <word en="World Clock" to="世界時鐘" />
+  <word en="INFOHUBS" to="資訊中心" />
+  <word en="LAND FOR SALE" to="出售土地" />
+  <word en="EVENTS" to="活動" />
+  <word en="GRID COORDS" to="網格座標" />
+  <word en="Shaded relief" to="地形暈渲" />
+  <word en="Contour lines" to="等高線" />
+  <word en="Water depth" to="水深" />
+  <word en="Buildings" to="建築物" />
+  <word en="Sun shadows" to="日照陰影" />
+  <word en="Maturity borders" to="分級邊界" />
+  <word en="Activity glow" to="活動光暈" />
+  <word en="Compass ring" to="羅盤環" />
+  <word en="Scan lines + vignette" to="掃描線 + 暗角" />
+  <word en="REGIONS" to="地區" />
+  <word en="FRIENDS" to="朋友" />
+  <word en="LANDMARKS" to="地標" />
+  <word en="LIVE DATA NEAR YOU" to="你附近的即時資料" />
+  <word en="FLAT TILES: WHOLE GRID" to="平面圖磚：整個網格" />
+  <word en="GO HOME" to="回家" />
+  <word en="MY LOCATION" to="我的位置" />
+  <word en="EFFECTS" to="效果" />
+  <word en="Drag to move, wheel to zoom, double-click to teleport" to="拖曳移動，滾輪縮放，按兩下瞬間傳送" />
+  <word en="Type a region name and press Find" to="輸入地區名稱後按「尋找」" />
+  <word en="CLEAR TRACKING AND RESET MAP" to="清除追蹤並重設地圖" />
+  <word en="Pick an online friend to find them." to="選擇一位上線的朋友以找出位置。" />
+  <word en="Pick a landmark to show it." to="選擇地標以顯示位置。" />
+  <word en="SELECTION" to="選擇" />
+  <word en="Nothing chosen" to="尚未選擇" />
+  <word en="to [REGION]" to="到 [REGION]" />
+  <word en="choose a place" to="請選擇地點" />
+  <word en="to the clipboard" to="到剪貼簿" />
+  <word en="SHOW SELECTION" to="顯示所選項目" />
+  <word en="centre the map on it" to="將地圖置中於此" />
+  <word en="MAP EFFECTS" to="地圖效果" />
+  <word en="REGION" to="地區" />
+  <word en="RATING" to="分級" />
+  <word en="Every setting is back at its default" to="所有設定已恢復預設值" />
+  <word en="(detected: Class [NUMBER])" to="（偵測到：等級 [NUMBER]）" />
+  <word en="Active with the media plugin engine" to="使用媒體外掛引擎時有效" />
+  <word en="Active with the FMOD engine" to="使用 FMOD 引擎時有效" />
+  <word en="Bass" to="低音" />
+  <word en="Treble" to="高音" />
+  <word en="Tint" to="染色" />
+  <word en="Over water" to="水面上" />
+  <word en="rejected" to="剔除" />
+  <word en="blended" to="混合" />
+  <word en="accepted" to="接受" />
+  <word en="Below the left handle: none. Above the right: all." to="左控點以下：無。右控點以上：全部。" />
+  <word en="Gloss" to="光澤度" />
+  <word en="Metallic" to="金屬度" />
+  <word en="normal" to="正常" />
+  <word en="evicting" to="逐出中" />
+  <word en="forced" to="強制" />
+  <word en="Eviction starts at [START] MB and is forced at [FORCE] MB." to="達 [START] MB 開始逐出，達 [FORCE] MB 強制逐出。" />
+  <word en="Accent" to="強調色" />
+  <word en="Second accent" to="第二強調色" />
+  <word en="Window ground" to="視窗底色" />
+  <word en="Glass" to="玻璃" />
+  <word en="Paste" to="貼上" />
+  <word en="No effect" to="無效果" />
+  <word en="Colour cycle" to="色彩循環" />
+  <word en="Breathe" to="呼吸" />
+  <word en="Drift" to="漂移" />
+  <word en="Tint window grounds too" to="視窗底色一併著色" />
+  <word en="Follow the Windows accent colour" to="跟隨 Windows 強調色" />
+  <word en="Tint older windows to match" to="舊式視窗一併配色" />
+  <word en="The ground is darkened so that text stays readable." to="底色已調暗，以保持文字清晰可讀。" />
+  <word en="Windows set to DISP: Auto follow this theme. Warning colours never change." to="設為 DISP: Auto 的視窗會套用此主題。警告顏色永不改變。" />
+  <word en="Reset" to="重設" />
+  <word en="[COUNT] changed" to="已變更 [COUNT] 項" />
+  <word en="[COUNT] advanced settings hidden.  Show with Expert" to="已隱藏 [COUNT] 項進階設定。按「專家」顯示" />
+  <word en="1 advanced setting hidden.  Show with Expert" to="已隱藏 1 項進階設定。按「專家」顯示" />
+  <word en="Nothing differs from the defaults." to="沒有任何項目與預設值不同。" />
+  <word en="No setting matches the search." to="沒有符合搜尋的設定。" />
+  <word en="Engine" to="Engine" />
+  <word en="Expert" to="專家" />
+  <word en="Changed only ([COUNT])" to="僅已變更（[COUNT]）" />
+  <word en="Changed only" to="僅已變更" />
+  <word en="Click again to reset [COUNT]" to="再按一次重設 [COUNT] 項" />
+  <word en="Reset all changed" to="重設所有變更" />
+  <word en="[COUNT] settings differ from the defaults. Changes apply as you make them." to="有 [COUNT] 項設定與預設值不同。變更即時套用。" />
+  <word en="1 setting differs from the defaults. Changes apply as you make them." to="有 1 項設定與預設值不同。變更即時套用。" />
+  <word en="Every setting is at its default." to="所有設定皆為預設值。" />
+  <word en="Delete UI hue color profile '[NAME]'?" to="要刪除介面色調設定檔「[NAME]」嗎？" />
+  <word en="[NAME] is back at its defaults" to="[NAME]已回復預設值" />
+  <word en="Back to the default, [VALUE]" to="回復預設值：[VALUE]" />
+  <word en="Back to the default" to="回復預設值" />
+  <word en="Content Permissions" to="調整內容物權限" />
+  <word en="CONTENT PERMISSIONS" to="調整內容物權限" />
+  <word en="EYEDROPPER" to="滴管" />
+  <word en="Take any colour seen in the main view" to="擷取主畫面中看到的任何顏色" />
+  <word en="FACE TINT" to="面染色" />
+  <word en="Take the colour tint set on an object's face" to="取用物件某一面設定的染色" />
+  <word en="PASTE" to="貼上" />
+  <word en="Read a colour from the clipboard: hex, RGB or an LSL vector" to="從剪貼簿讀取顏色：hex、RGB 或 LSL 向量" />
+  <word en="HOVER HEIGHT" to="懸浮高度" />
+  <word en="CONVERSATIONS" to="交談" />
+  <word en="All categories" to="所有類別" />
+  <word en="not started (waiting for login)" to="尚未啟動（等待登入）" />
+  <word en="HMAC-SHA256, per-install key" to="HMAC-SHA256，每次安裝專屬金鑰" />
+  <word en="legacy (HMAC not available)" to="舊版方式（無法使用 HMAC）" />
+  <word en="KRLV version" to="KRLV 版本" />
+  <word en="RLV API version" to="RLV API 版本" />
+  <word en="Specification" to="規格" />
+  <word en="Tamper protection" to="防竄改保護" />
+  <word en="Last state check" to="上次狀態檢查" />
+  <word en="Timestamp checks" to="時間戳記檢查" />
+  <word en="tolerance 5 minutes, must persist 60 seconds" to="容許誤差 5 分鐘，須持續 60 秒" />
+  <word en="Owners notified by IM" to="以 IM 通知的擁有者" />
+  <word en="Safeword" to="安全詞" />
+  <word en="set" ctx="safeword" to="已設定" />
+  <word en="not set" ctx="safeword" to="未設定" />
+  <word en="State file signing" to="狀態檔案簽章" />
+  <word en="KRLV Control" to="KRLV 控制" />
+  <word en="KRLV ON" to="KRLV 已啟用" />
+  <word en="KRLV OFF" to="KRLV 已停用" />
+  <word en="Safeword: set. Change it below if needed." to="安全詞：已設定。需要時可在下方變更。" />
+  <word en="Safeword: not set. Set one now." to="安全詞：未設定。請立即設定。" />
+  <word en="DISABLED" ctx="command state" to="已停用" />
+  <word en="SCRIPT" ctx="command state" to="腳本" />
+  <word en="ACTIVE" ctx="command state" to="作用中" />
+  <word en="LOCKED" ctx="command state" to="已鎖定" />
+  <word en="No changes to apply." to="沒有可套用的變更。" />
+  <word en="Applied [COUNT] change(s)." to="已套用 [COUNT] 項變更。" />
+  <word en="Fastest" to="最快" />
+  <word en="Faster" to="較快" />
+  <word en="Balanced" to="均衡" />
+  <word en="Good" to="良好" />
+  <word en="Better" to="更佳" />
+  <word en="Best" to="最佳" />
+  <word en="Back to what you opened with" to="回到開啟時的狀態" />
+  <word en="Available once you are logged in" to="登入後即可使用" />
+  <word en="Not loaded yet" to="尚未載入" />
+  <word en="no shadows" to="無陰影" />
+  <word en="shadows from the sun and moon" to="日月產生的陰影" />
+  <word en="shadows from every light" to="所有光源產生的陰影" />
+  <word en="Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights." to="描繪距離 [DISTANCE] m，[SHADOWS]，最多 [LIGHTS] 個光源。" />
+  <word en="Mute" to="靜音" />
+  <word en="The switches under Music, Media and Voice turn each one on or off." to="「音樂」、「媒體」與「語音」下方的開關可分別開啟或關閉各項。" />
+  <word en="Friend IMs" to="朋友 IM" />
+  <word en="Non-friend IMs" to="非朋友 IM" />
+  <word en="Conference IMs" to="多人聊天 IM" />
+  <word en="Group chat" to="群組聊天" />
+  <word en="Object IMs" to="物件 IM" />
+  <word en="TELL ME WITH" to="通知方式" />
+  <word en="No device" to="無裝置" />
+  <word en="Default system device" to="系統預設裝置" />
+  <word en="Voice chat is off" to="語音聊天已關閉" />
+  <word en="Turn on voice chat" to="開啟語音聊天" />
+  <word en="These are key bindings. The Keyboard page shows them all." to="這些是按鍵設定。「鍵盤」頁面會全部列出。" />
+  <word en="Available once you are logged in." to="登入後即可使用。" />
+  <word en="Up to date with your account." to="已與你的帳戶同步。" />
+  <word en="Waiting for your account details..." to="正在等待您的帳戶資料..." />
+  <word en="Models" to="模型" />
+  <word en="PBR materials" to="PBR 材料" />
+  <word en="Nothing has changed since you opened Preferences." to="開啟偏好設定後沒有任何變更。" />
+  <word en="No preference matches the search." to="沒有符合搜尋的偏好設定。" />
+  <word en="Keyboard" to="鍵盤" />
+  <word en="Game Controller" to="遊戲控制器" />
+  <word en="Pop-up Messages" to="彈出訊息" />
+  <word en="CONTROLS" to="控制" />
+  <word en="MESSAGES" to="訊息" />
+  <word en="Preferences" to="偏好設定" />
+  <word en="Changed ([COUNT])" to="已變更（[COUNT]）" />
+  <word en="Changed" to="已變更" />
+  <word en="Revert changes" to="還原變更" />
+  <word en="[COUNT] settings changed since you opened Preferences. They are live now." to="開啟偏好設定後已變更 [COUNT] 項設定，現已生效。" />
+  <word en="1 setting changed since you opened Preferences. It is live now." to="開啟偏好設定後已變更 1 項設定，現已生效。" />
+  <word en="No changes since you opened Preferences." to="開啟偏好設定後沒有任何變更。" />
+  <word en="Back to what it was when you opened Preferences" to="回到開啟偏好設定時的狀態" />
+  <word en="Hits" to="命中" />
+  <word en="Inflow" to="流入" />
+  <word en="controller" to="控制器" />
+  <word en="count slices" to="依數量分批" />
+  <word en="deck [COUNT]" to="預載 [COUNT]" />
+  <word en="rejected [COUNT] (incomplete / corrupt)" to="已拒收 [COUNT]（不完整/損毀）" />
+  <word en="disk writes pending [COUNT]" to="待寫入磁碟 [COUNT]" />
+  <word en="EVICTION PRESSURE" to="逐出壓力" />
+  <word en="Hit rate" to="命中率" />
+  <word en="PRESSURE" to="壓力" />
+  <word en="TEXTURES" to="材質" />
+  <word en="INFLOW" to="流入" />
+  <word en="EVICTED" to="逐出" />
+  <word en="DROPPED" to="丟棄" />
+  <word en="LAST 2 MINUTES" to="最近 2 分鐘" />
+  <word en="[SECONDS]s ago" to="[SECONDS] 秒前" />
+  <word en="collecting" to="收集中" />
+  <word en="The RAM cache is switched off" to="RAM 快取已關閉" />
+  <word en="Turn it on with the [SETTING] setting" to="請用 [SETTING] 設定開啟" />
+  <word en="RAM Cache Statistics" to="RAM 快取統計" />
+  <word en="BASIC" to="基本" />
+  <word en="RENDER" to="呈像" />
+  <word en="NETWORK" to="網路" />
+  <word en="SIMULATOR" to="模擬器" />
+  <word en="MEMORY" to="記憶體" />
+  <word en="frame and link" to="畫格與連線" />
+  <word en="scene load" to="場景負載" />
+  <word en="cache and queues" to="快取與佇列" />
+  <word en="traffic" to="流量" />
+  <word en="region health" to="地區健康狀態" />
+  <word en="process and video" to="處理程序與顯示" />
+  <word en="Statistics" to="統計資料" />
+  <word en="Full" to="完整" />
+  <word en="HITCHING" to="嚴重卡頓" />
+  <word en="ROUGH" to="不太順" />
+  <word en="SMOOTH" to="流暢" />
+  <word en="[TIME] ms of a 16.7 ms frame" to="16.7 ms 畫格中的 [TIME] ms" />
+  <word en="no frame data" to="沒有畫格資料" />
+  <word en="typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]" to="典型 [TYPICAL] ms    最差 p95 [HIGH]    最差 p99 [TOP]" />
+  <word en="typ [TYPICAL]  p95 [HIGH]  p99 [TOP]" to="典型 [TYPICAL]  p95 [HIGH]  p99 [TOP]" />
+  <word en="worst frame per sample, last [SECONDS] s" to="每次取樣的最差畫格，最近 [SECONDS] 秒" />
+  <word en="[PERCENT] vs avg" to="比平均 [PERCENT]" />
+  <word en="min [VALUE]" to="最小 [VALUE]" />
+  <word en="avg [VALUE]" to="平均 [VALUE]" />
+  <word en="peak [VALUE]" to="峰值 [VALUE]" />
+  <word en="now" to="目前" />
+  <word en="[SECONDS] s ago" to="[SECONDS] 秒前" />
+  <word en="Media Settings" to="媒體設定" />
+  <word en="MEDIA SETTINGS" to="媒體設定" />
+  <word en="Upload Model" to="上傳模型" />
+  <word en="Object Contents" to="物件內容" />
+  <word en="OBJECT CONTENTS" to="物件內容" />
+  <word en="Default Permissions" to="預設的權限" />
+  <word en="DEFAULT CREATION PERMISSIONS" to="預設的創建權限" />
+  <word en="A: [FIRST]    B: [SECOND]" to="A：[FIRST]    B：[SECOND]" />
+  <word en="set" ctx="camera point" to="已設定" />
+  <word en="not set" to="未設定" />
+  <word en="PLACES" to="地點" />
+  <word en="MY AVATAR" to="我的化身" />
+  <word en="VIEW AND BUILD" to="檢視與建造" />
+  <word en="HELP AND SETTINGS" to="說明與設定" />
+  <word en="Toolbar Buttons" to="工具列按鈕" />
+  <word en="BAR STYLE" to="工具列樣式" />
+  <word en="BOTTOM BAR" to="底部工具列" />
+  <word en="LEFT BAR" to="左側工具列" />
+  <word en="RIGHT BAR" to="右側工具列" />
+  <word en="Glow on hover" to="指向時發光" />
+  <word en="Sleep and rise" to="收合與升起" />
+  <word en="Icons, floating names" to="圖示與浮動名稱" />
+  <word en="The standard look. Always on screen." to="標準外觀，永遠顯示在畫面上。" />
+  <word en="Shrinks to a thin rail until you approach." to="收成一條細線，直到你靠近。" />
+  <word en="Icons only. Names appear on hover." to="僅顯示圖示，指向時顯示名稱。" />
+  <word en="ANIMATION: ON" to="動畫：開" />
+  <word en="ANIMATION: OFF" to="動畫：關" />
+  <word en="Drag a button to a bar, or off a bar to remove it." to="將按鈕拖到工具列上，或拖出工具列以移除。" />
+  <word en="Find a button" to="尋找按鈕" />
+  <word en="BOTTOM" ctx="toolbar tag" to="底部" />
+  <word en="LEFT" ctx="toolbar tag" to="左側" />
+  <word en="RIGHT" ctx="toolbar tag" to="右側" />
+  <word en="Allowed Address" to="許可的項目" />
+  <word en="ALLOWED ADDRESS" to="許可的項目" />
+  <word en="INCOMING CALL" to="來電" />
+  <word en="CALL" ctx="title" to="通話" />
+  <word en="Incoming Call" to="來電" />
+</words>

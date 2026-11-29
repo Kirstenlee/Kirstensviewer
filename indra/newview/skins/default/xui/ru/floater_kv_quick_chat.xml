@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="Быстрый чат"><line_editor name="chat_box" label="Введите сообщение..." tool_tip="Enter — сказать, Ctrl+Enter — крикнуть, ESC — закрыть" /><button name="emoji_picker_btn" tool_tip="Вставить эмодзи" /></floater>

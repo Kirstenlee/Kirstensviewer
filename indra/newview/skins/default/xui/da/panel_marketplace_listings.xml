@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Marketplace Panel" label="Marketplace"><panel name="tool_panel"><menu_button name="sort_btn" label="SORTÉR" tool_tip="Indstillinger for visning/sortering" /><button name="add_btn" label="+ NY MAPPE" tool_tip="Opret en ny mappe til et opslag" /><button name="audit_btn" label="TJEK FOR FEJL" tool_tip="Kontrollér dine Marketplace-opslag" /></panel><panel name="tab_container_panel"><filter_editor name="filter_editor" label="Filtrér Marketplace-opslag" /></panel></panel>

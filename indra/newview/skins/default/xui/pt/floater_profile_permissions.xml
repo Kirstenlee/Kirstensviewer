@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="profile_permissions"><button name="perms_btn_ok" label="OK" /><button name="perms_btn_cancel" label="Cancelar" /><text name="perm_description" value="Permitir que o agente:" /><check_box name="online_check" label="Veja quando estou online" /><check_box name="map_check" label="Me encontre no mapa-múndi" /><check_box name="objects_check" label="Edite, exclua ou pegue meus objetos" /></floater>

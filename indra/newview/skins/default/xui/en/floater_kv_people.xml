@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ positioning="cascading"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="true"
+ height="682"
+ layout="topleft"
+ min_height="420"
+ min_width="340"
+ name="kv_people"
+ help_topic="sidebar_people"
+ single_instance="true"
+ save_rect="true"
+ title="People"
+ width="420">
+
+  <!-- One custom-drawn view (kvpeople.cpp, KVPeopleView) holds the five tabs. It lays itself out to the size of the window;
+       the pop-out button is added by LLFloaterPopoutManager. -->
+  <kv_people_view
+   follows="all"
+   height="660"
+   layout="topleft"
+   left="0"
+   name="people_view"
+   top="22"
+   width="420" />
+
+  <!-- the filter: the view puts it in the bar under the tabs -->
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="64"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="filter"
+   tab_stop="false"
+   top="0"
+   width="100" />
+
+  <!-- the minimap: the view puts it in the strip under the map controls on the Nearby tab -->
+  <net_map
+   bg_color="NetMapBackgroundColor"
+   follows="left|top"
+   height="150"
+   layout="topleft"
+   left="0"
+   name="kv_net_map"
+   top="0"
+   visible="false"
+   width="100" />
+
+</floater>

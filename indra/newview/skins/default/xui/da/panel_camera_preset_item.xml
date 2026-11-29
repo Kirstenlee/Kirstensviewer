@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="camera_preset_item"><text name="preset_name" value="Standard" /><button name="delete_btn" tool_tip="Slet forudindstilling" /><button name="reset_btn" tool_tip="Nulstil forudindstillingen til standard" /></panel>

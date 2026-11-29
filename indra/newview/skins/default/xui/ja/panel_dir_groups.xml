@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_groups" label="グループ"><button name="Search" label="検索" /><scroll_list name="results"><column name="name" label="名前" /><column name="members" label="メンバー" /></scroll_list><button name="prev_btn" tool_tip="前のページ" /><button name="next_btn" tool_tip="次のページ" /><text name="find">検索語を入力：</text><check_box name="incmature" label="Moderateグループ含む" /></panel>

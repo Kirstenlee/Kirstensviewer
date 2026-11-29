@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+  legacy_header_height="18"
+  can_minimize="true"
+  can_resize="true"
+  height="470"
+  layout="topleft"
+  min_height="360"
+  min_width="480"
+  name="kv_blackbox"
+  save_rect="true"
+  title="Blackbox"
+  width="580">
+
+  <check_box
+    control_name="KVBlackboxEnabled"
+    follows="left|top"
+    height="16"
+    label="Record"
+    layout="topleft"
+    left="12"
+    name="record_check"
+    tool_tip="Record every frame. Off by default; while off the recorder costs one boolean test per frame."
+    top="28"
+    width="70" />
+
+  <button
+    follows="left|top"
+    height="20"
+    label="Clear"
+    layout="topleft"
+    left_pad="8"
+    name="clear_btn"
+    tool_tip="Forget the recorded frames and hitches (recording continues)"
+    top_delta="-2"
+    width="60" />
+
+  <button
+    follows="left|top"
+    height="20"
+    label="Dump CSV"
+    layout="topleft"
+    left_pad="6"
+    name="dump_btn"
+    tool_tip="Write the frame ring and the hitch list to CSV files in the logs folder"
+    width="80" />
+
+  <text
+    follows="left|top|right"
+    height="16"
+    layout="topleft"
+    left_pad="10"
+    name="status_text"
+    text_color="LtGray"
+    top_delta="3"
+    width="330"
+    use_ellipses="true" />
+
+  <panel
+    follows="left|top|right"
+    height="160"
+    layout="topleft"
+    left="12"
+    name="graph_area"
+    top="56"
+    width="556" />
+
+  <text
+    follows="left|top"
+    height="14"
+    layout="topleft"
+    left="12"
+    name="legend_wall"
+    text_color="White"
+    top="222"
+    width="70">
+    wall
+  </text>
+  <text
+    follows="left|top"
+    height="14"
+    layout="topleft"
+    left_pad="4"
+    name="legend_cpu"
+    text_color="0.3 0.9 0.4 1"
+    top_delta="0"
+    width="70">
+    CPU
+  </text>
+  <text
+    follows="left|top"
+    height="14"
+    layout="topleft"
+    left_pad="4"
+    name="legend_gpu"
+    text_color="1 0.6 0.2 1"
+    top_delta="0"
+    width="70">
+    GPU
+  </text>
+  <text
+    follows="left|top"
+    height="14"
+    layout="topleft"
+    left_pad="4"
+    name="legend_hitch"
+    text_color="1 0.25 0.25 1"
+    top_delta="0"
+    width="70">
+    hitch
+  </text>
+  <text
+    follows="left|top|right"
+    height="14"
+    layout="topleft"
+    left_pad="4"
+    name="legend_guides"
+    text_color="LtGray"
+    top_delta="0"
+    width="270">
+    guides: 60 and 30 fps, blue line = event (about the last 4 seconds)
+  </text>
+
+  <text
+    follows="left|top|right"
+    height="16"
+    layout="topleft"
+    left="12"
+    name="summary_text"
+    text_color="White"
+    top="242"
+    use_ellipses="true"
+    width="556" />
+
+  <text
+    follows="left|top|right"
+    height="16"
+    layout="topleft"
+    left="12"
+    name="counters_text"
+    text_color="LtGray"
+    top="258"
+    use_ellipses="true"
+    width="556" />
+
+  <text
+    follows="left|top|right"
+    height="16"
+    layout="topleft"
+    left="12"
+    name="event_text"
+    text_color="0.4 0.6 1 1"
+    top="274"
+    use_ellipses="true"
+    width="556" />
+
+  <spinner
+    control_name="KVBlackboxHitchFloorMs"
+    decimal_digits="0"
+    follows="left|top"
+    height="20"
+    increment="1"
+    label="Hitch floor (ms)"
+    label_width="100"
+    layout="topleft"
+    left="12"
+    max_val="500"
+    min_val="8"
+    name="floor_spin"
+    tool_tip="A frame is only called a hitch above this many milliseconds"
+    top="296"
+    width="170" />
+
+  <spinner
+    control_name="KVBlackboxHitchMultiplier"
+    decimal_digits="1"
+    follows="left|top"
+    height="20"
+    increment="0.5"
+    label="x median"
+    label_width="60"
+    layout="topleft"
+    left_pad="20"
+    max_val="10"
+    min_val="1.5"
+    name="mult_spin"
+    tool_tip="...and above this multiple of the rolling median frame time"
+    width="130" />
+
+  <check_box
+    control_name="KVBlackboxHitchToast"
+    follows="left|top"
+    height="16"
+    label="Toast on hitch"
+    layout="topleft"
+    left_pad="20"
+    name="toast_check"
+    tool_tip="Show a short popup with the verdict when a hitch is captured (at most one every 10 seconds)"
+    top_delta="2"
+    width="130" />
+
+  <scroll_list
+    column_padding="3"
+    draw_heading="true"
+    draw_stripes="true"
+    follows="all"
+    height="136"
+    layout="topleft"
+    left="12"
+    name="hitch_list"
+    top="324"
+    width="556">
+    <scroll_list.columns
+      label="Frame"
+      name="frame"
+      width="62" />
+    <scroll_list.columns
+      label="Ago"
+      name="ago"
+      width="48" />
+    <scroll_list.columns
+      label="ms"
+      name="wall"
+      width="40" />
+    <scroll_list.columns
+      label="Verdict"
+      name="verdict"
+      dynamicwidth="true" />
+  </scroll_list>
+
+</floater>

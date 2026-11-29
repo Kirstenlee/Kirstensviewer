@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_options"><panel name="state_holder"><button name="save_to_computer_btn" label="Auf Datenträger speichern" /><button name="save_to_inventory_btn" label="In Inventar speichern" /><button name="save_to_profile_btn" label="Im Profil-Feed teilen" /><button name="save_to_email_btn" label="Per E-Mail senden" /></panel></panel>

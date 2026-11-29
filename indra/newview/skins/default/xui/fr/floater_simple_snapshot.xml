@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="simple_snapshot" title="PHOTO DE L'OBJET"><button name="save_btn" label="Enregistrer" /><button name="cancel_btn" label="Annuler" /><button name="new_snapshot_btn" label="Prendre" /></floater>

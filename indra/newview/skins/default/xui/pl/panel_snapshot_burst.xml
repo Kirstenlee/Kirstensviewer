@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_burst"><text name="burst_title">Zdjęcia seryjne</text><spinner name="burst_count_spinner" label="Liczba zdjęć" /><spinner name="burst_interval_spinner" label="Odstęp (s)" /><check_box name="burst_bracket_check" label="Bracketing ekspozycji" /><spinner name="burst_ev_spinner" label="Krok EV" /><button name="burst_start_btn" label="Rozpocznij serię" /></panel>

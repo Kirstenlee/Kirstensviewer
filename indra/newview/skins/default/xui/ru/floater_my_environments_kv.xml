@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="my_environments" label="Места" title="Мои окружения S24"><panel name="state_holder"><check_box name="chk_days" label="Дни" /><check_box name="chk_water" label="Вода" /></panel><filter_editor name="flt_search" label="Фильтр окружений" /><menu_button name="btn_gear" tool_tip="Другие параметры" /><menu_button name="btn_newsettings" tool_tip="Создать новую настройку" /></floater>

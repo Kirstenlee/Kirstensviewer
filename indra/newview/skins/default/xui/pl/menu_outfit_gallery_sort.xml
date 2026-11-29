@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Sort Outfit"><menu_item_check name="sort_by_name" label="Sortuj według imion" /><menu_item_check name="sort_favorites_to_top" label="Ulubione na górze" /><menu_item_check name="sort_images_to_top" label="Obrazy na górze" /></toggleable_menu>

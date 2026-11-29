@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Search" title="S24 Søgning"><line_editor name="kv_search" label="Søg i Second Life, og tryk derefter på Enter" /></floater>

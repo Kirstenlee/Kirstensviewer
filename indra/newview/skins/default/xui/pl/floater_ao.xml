@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="Nadpisywanie animacji"><floater.string name="ao_no_sets_loaded">Nie wczytano zestawów</floater.string><floater.string name="ao_no_animations_loaded">Nie wczytano animacji</floater.string><floater.string name="ao_dnd_only_on_full_interface">Notę z animacjami można przeciągnąć i upuścić tylko w pełnym oknie interfejsu. Naciśnij przycisk Edytor, aby je otworzyć.</floater.string></floater>

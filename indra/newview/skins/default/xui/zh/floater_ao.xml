@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="動作覆蓋器"><floater.string name="ao_no_sets_loaded">未載入任何組合</floater.string><floater.string name="ao_no_animations_loaded">未載入任何動作</floater.string><floater.string name="ao_dnd_only_on_full_interface">只能在完整介面視窗中拖放動作記事卡。請按「編輯器」按鈕開啟該視窗。</floater.string></floater>

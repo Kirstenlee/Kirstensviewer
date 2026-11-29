@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_marketplace_validation" title="Gennemgå Marketplace-opslag"><button name="OK" label="Ok" label_selected="Ok" /></floater>

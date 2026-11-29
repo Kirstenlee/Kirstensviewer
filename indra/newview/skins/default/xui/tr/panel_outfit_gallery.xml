@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Outfit Gallery"><text name="no_outfits_txt">Arıyor...</text><string name="outfit_photo_string">"[OUTFIT_NAME]" dış görünümünün fotoğrafı</string><string name="no_outfits_msg">Henüz hiç dış görünümünüz yok. [secondlife:///app/search/all/ Arama] yapmayı deneyin</string><string name="no_matched_outfits_msg">Eşleşen öğe yok.</string></panel>

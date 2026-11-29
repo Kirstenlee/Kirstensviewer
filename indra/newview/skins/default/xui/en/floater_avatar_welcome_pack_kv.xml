@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!-- The S24 Welcome Pack: kvwelcomepack.cpp draws the window and places the web page in its frame. -->
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_close="true"
+ can_resize="true"
+ min_height="660"
+ min_width="700"
+ height="680"
+ width="760"
+ layout="topleft"
+ name="Avatar Welcome Pack"
+ single_instance="true"
+ save_rect="false"
+ save_visibility="true"
+ title="S24 Avatar Welcome Pack">
+    <kv_welcome_view
+      follows="all"
+      layout="topleft"
+      left="0"
+      top="22"
+      width="760"
+      height="658"
+      name="welcome_view"/>
+    <web_browser
+      follows="all"
+      layout="topleft"
+      left="13"
+      top="110"
+      width="734"
+      height="480"
+      name="avatar_picker_contents"
+      trusted_content="true"/>
+</floater>

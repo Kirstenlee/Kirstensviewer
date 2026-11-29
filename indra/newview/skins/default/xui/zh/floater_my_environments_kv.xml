@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="my_environments" label="地點" title="S24 我的環境"><panel name="state_holder"><check_box name="chk_days" label="日循環" /><check_box name="chk_water" label="水文" /></panel><filter_editor name="flt_search" label="篩選環境" /><menu_button name="btn_gear" tool_tip="更多選項" /><menu_button name="btn_newsettings" tool_tip="建立新設定" /></floater>

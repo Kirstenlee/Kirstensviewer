@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_people" label="Personer"><string name="searching_text">Søger...</string><button name="Search" label="Søg" /><scroll_list name="results"><column name="name" label="Navn" /></scroll_list><string name="not_found_text">Intet fundet.</string><text name="find">Skriv søgeord:</text><button name="prev_btn" tool_tip="Forrige side" /><button name="next_btn" tool_tip="Næste side" /></panel>

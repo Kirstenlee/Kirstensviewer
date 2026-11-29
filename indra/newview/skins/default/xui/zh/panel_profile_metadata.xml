@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_profile_metadata" label="中繼資料"><scroll_list name="metadata_list"><column name="label" label="欄位" /><column name="value" label="值" /></scroll_list></panel>

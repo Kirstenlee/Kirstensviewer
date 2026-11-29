@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="Медиаплеер"><line_editor name="filter_entry" label="Фильтр: название, артист или папка" /><line_editor name="url_entry" label="Вставьте URL радио или потока" tool_tip="Вставьте URL интернет-радио / потока и нажмите Enter" /></floater>

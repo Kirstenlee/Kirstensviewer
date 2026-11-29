@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="false"
+ height="622"
+ layout="topleft"
+ name="kv_classified"
+ help_topic="classified"
+ single_instance="true"
+ save_rect="true"
+ title="Classified"
+ width="780">
+
+  <!-- One custom-drawn view (kvclassified.cpp, KVClassifiedView) holds a tab for every classified that is open. The window
+       has one fixed size; the pop-out button is added by LLFloaterPopoutManager. -->
+  <kv_classified_view
+   follows="all"
+   height="600"
+   layout="topleft"
+   left="0"
+   name="classified_view"
+   top="22"
+   width="780" />
+
+  <!-- the title and the description: the view puts them over the card that is being written, and hides them otherwise -->
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="30"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="edit_title"
+   tab_stop="false"
+   prevalidator="ascii"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <text_editor
+   follows="left|top"
+   height="100"
+   layout="topleft"
+   left="0"
+   max_length="256"
+   bg_focus_color="0.03 0.06 0.10 1"
+   bg_readonly_color="0.03 0.06 0.10 1"
+   bg_writeable_color="0.02 0.04 0.07 1"
+   border_visible="false"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   name="edit_desc"
+   top="0"
+   visible="false"
+   width="100"
+   word_wrap="true" />
+
+</floater>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_resize="false"
+ height="700"
+ layout="topleft"
+ name="Inventory Finder"
+ help_topic="inventory_finder"
+ title="INVENTORY_RECENT_ITEMS"
+ width="380">
+
+ <!-- The S24 Inventory Filters window. The same floater class as the classic window (LLFloaterInventoryFinder) with the same
+      control names: it applies the filter itself every frame from the check boxes and spinners below. One custom-drawn view
+      (kvinventoryfinder.cpp, KVFinderView) draws the window and sets those controls. The floater is sized by its draw() from
+      what the view wants. -->
+ <kv_finder_view
+  follows="all"
+  height="678"
+  layout="topleft"
+  left="0"
+  name="finder_view"
+  top="22"
+  width="380" />
+
+ <!-- the classic controls, kept as state: nothing here is drawn -->
+ <panel
+  follows="left|top"
+  height="10"
+  width="10"
+  layout="topleft"
+  left="0"
+  top="0"
+  name="state_holder"
+  visible="false">
+  <button height="20" width="20" layout="topleft" name="All" label="All" />
+  <button height="20" width="20" layout="topleft" name="None" label="None" />
+  <button height="20" width="20" layout="topleft" name="Close" label="Close" />
+  <button height="20" width="20" layout="topleft" name="KVReset" label="Reset" />
+  <check_box height="16" layout="topleft" name="check_animation" label="Animation" />
+  <check_box height="16" layout="topleft" name="check_calling_card" label="Calling card" />
+  <check_box height="16" layout="topleft" name="check_clothing" label="Clothing" />
+  <check_box height="16" layout="topleft" name="check_gesture" label="Gesture" />
+  <check_box height="16" layout="topleft" name="check_landmark" label="Landmark" />
+  <check_box height="16" layout="topleft" name="check_material" label="Material" />
+  <check_box height="16" layout="topleft" name="check_notecard" label="Notecard" />
+  <check_box height="16" layout="topleft" name="check_object" label="Object" />
+  <check_box height="16" layout="topleft" name="check_script" label="Script" />
+  <check_box height="16" layout="topleft" name="check_sound" label="Sound" />
+  <check_box height="16" layout="topleft" name="check_texture" label="Texture" />
+  <check_box height="16" layout="topleft" name="check_snapshot" label="Snapshot" />
+  <check_box height="16" layout="topleft" name="check_settings" label="Settings" />
+  <check_box height="16" layout="topleft" name="check_show_empty" label="Always show empty folders" />
+  <check_box height="16" layout="topleft" name="check_created_by_me" label="Created by me" />
+  <check_box height="16" layout="topleft" name="check_created_by_others" label="Created by others" />
+  <check_box height="16" layout="topleft" name="check_since_logoff" label="Since logoff" />
+  <radio_group height="16" layout="topleft" name="date_search_direction" width="270">
+   <radio_item label="Newer than" layout="topleft" name="newer" />
+   <radio_item label="Older than" layout="topleft" name="older" />
+  </radio_group>
+  <spinner
+   height="16"
+   increment="1"
+   initial_value="0"
+   layout="topleft"
+   max_val="240000"
+   name="spin_hours_ago"
+   width="64" />
+  <spinner
+   height="16"
+   increment="1"
+   initial_value="0"
+   layout="topleft"
+   max_val="240000"
+   name="spin_days_ago"
+   width="64" />
+ </panel>
+</floater>

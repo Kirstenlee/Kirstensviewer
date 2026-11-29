@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_postcard_settings"><combo_box name="postcard_size_combo" label="Opløsning"><combo_box.item name="CurrentWindow" label="Nuværende vindue" /><combo_box.item name="Custom" label="Brugerdefineret" /></combo_box><spinner name="postcard_snapshot_width" label="Bredde x højde" /><check_box name="postcard_keep_aspect_check" label="Bevar proportioner" /><slider name="image_quality_slider" label="Kvalitet:" /></panel>

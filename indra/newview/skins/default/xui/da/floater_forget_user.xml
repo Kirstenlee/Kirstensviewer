@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="HUSKEDE BRUGERNAVNE"><button name="forget" label="Glem" label_selected="Glem" /><check_box name="delete_data" label="Slet også lokale data for brugernavnet" tool_tip="Sletter lokale filer: chathistorik, skærmbillede fra sidste session, browsercookies, teleporthistorik, indstillinger for værktøjslinjen osv. Nogle lokale filer deles mellem grids." /></floater>

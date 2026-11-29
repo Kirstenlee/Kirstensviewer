@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+  legacy_header_height="18"
+  can_minimize="true"
+  can_resize="true"
+  height="640"
+  layout="topleft"
+  min_height="260"
+  min_width="260"
+  name="kv_stats"
+  save_rect="true"
+  title="Statistics"
+  width="460">
+
+  <kv_stats_view
+    follows="all"
+    height="618"
+    layout="topleft"
+    left="0"
+    name="stats_view"
+    top="22"
+    width="460" />
+
+</floater>

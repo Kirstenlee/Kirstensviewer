@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_web" label="Веб"><button name="back_btn" tool_tip="Назад" /><button name="forward_btn" tool_tip="Вперед" /><button name="home_btn" tool_tip="Страница поиска" /></panel>

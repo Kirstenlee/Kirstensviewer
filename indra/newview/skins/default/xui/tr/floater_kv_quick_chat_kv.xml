@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="Hızlı Sohbet"><line_editor name="chat_box" label="Sohbet için yazın..." tool_tip="Enter soldaki seçime göre gönderir, Ctrl+Enter bağırır, ESC kapatır" /><button name="emoji_picker_btn" tool_tip="Emoji ekle" /></floater>

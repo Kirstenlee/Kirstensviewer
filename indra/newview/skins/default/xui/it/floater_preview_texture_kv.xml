@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview_texture"><floater.string name="Copy">Copia nell'Inventario</floater.string><floater.string name="Title">Anteprima texture: [NAME]</floater.string></floater>

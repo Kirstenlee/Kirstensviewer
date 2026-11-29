@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="simple_snapshot" title="アイテムの撮影"><button name="save_btn" label="保存" /><button name="cancel_btn" label="キャンセル" /><button name="new_snapshot_btn" label="写真を撮る" /></floater>

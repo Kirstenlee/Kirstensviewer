@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview notecard" title="BIGLIETTO:"><floater.string name="no_object">Impossibile trovare un oggetto contenente questo biglietto</floater.string><floater.string name="not_allowed">Non hai il permesso di leggere questo biglietto.</floater.string><button name="Edit" label="Modifica..." /><button name="Save" label="Salva" /><button name="Delete" label="Elimina" /><text_editor name="Notecard Editor">Attendi...</text_editor><floater.string name="Title">Anteprima biglietto: [NAME]</floater.string></floater>

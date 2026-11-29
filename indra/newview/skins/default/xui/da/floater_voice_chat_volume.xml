@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_voice_volume" title="LYDSTYRKE FOR STEMMECHAT"><slider name="chat_voice_volume" label="Stemmechat" /></floater>

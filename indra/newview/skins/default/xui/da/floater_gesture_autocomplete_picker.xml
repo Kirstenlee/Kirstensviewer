@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gesture_autocomplete_picker" title="BEVÆGELSER"><scroll_list name="gesture_list"><scroll_list.columns name="name" label="Navn" /><scroll_list.columns name="trigger" label="Udløser" /></scroll_list><floater.string name="showing_count">Viser [COUNT] af [TOTAL]</floater.string></floater>

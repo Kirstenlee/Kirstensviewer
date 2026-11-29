@@ -1,0 +1,3254 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<words>
+  <word en="LOADING MOTION" to="モーション読込中" />
+  <word en="PLAYING - WORLD" to="再生中 - ワールド" />
+  <word en="PLAYING - LOCAL" to="再生中 - ローカル" />
+  <word en="STARTING" to="開始中" />
+  <word en="READY" to="準備完了" />
+  <word en="IN" ctx="ease" to="イン" />
+  <word en="HOLD" ctx="ease" to="保持" />
+  <word en="OUT" ctx="ease" to="アウト" />
+  <word en="LOOP" to="ループ" />
+  <word en="ANIMATION" to="アニメーション" />
+  <word en="Animation" to="アニメーション" />
+  <word en="DESCRIPTION" to="説明" />
+  <word en="STOP" to="停止" />
+  <word en="PLAY LOCALLY" to="ローカル再生" />
+  <word en="Playing on you only" to="自分にだけ再生中" />
+  <word en="Only you can see it" to="あなたにだけ見えます" />
+  <word en="PLAY IN WORLD" to="ワールドで再生" />
+  <word en="Visible to everyone nearby" to="近くの全員に見えます" />
+  <word en="Other people can see it" to="他の人にも見えます" />
+  <word en="PRIORITY" to="優先度" />
+  <word en="DURATION" to="長さ" />
+  <word en="JOINTS" to="ジョイント" />
+  <word en="EASE IN" to="イーズイン" />
+  <word en="EASE OUT" to="イーズアウト" />
+  <word en="YES" to="はい" />
+  <word en="NO" to="いいえ" />
+  <word en="Fetching the animation, play unlocks when it is ready" to="アニメーションを取得中です。準備ができると再生できます" />
+  <word en="Everyone nearby can see this animation" to="近くの全員がこのアニメーションを見られます" />
+  <word en="Only you can see this animation" to="このアニメーションはあなたにしか見えません" />
+  <word en="Motion loaded" to="モーションを読み込みました" />
+  <word en="Appearance" to="外観" />
+  <word en="EDIT WEARABLE" to="装着アイテム編集" />
+  <word en="EDIT OUTFIT" to="アウトフィット編集" />
+  <word en="APPEARANCE" to="容姿" />
+  <word en="Math" to="演算" />
+  <word en="RAM" to="RAM" />
+  <word en="Disk" to="ディスク" />
+  <word en="Graphics" to="グラフィック" />
+  <word en="Running: [TEST]..." to="実行中：[TEST]..." />
+  <word en="Done" to="完了" />
+  <word en="Ready" to="準備完了" />
+  <word en="Cores" to="コア" />
+  <word en="[CORES] cores, [THREADS] threads" to="[CORES]コア、[THREADS]スレッド" />
+  <word en="[THREADS] threads" to="[THREADS]スレッド" />
+  <word en="Memory" to="メモリ" />
+  <word en="Driver" to="ドライバー" />
+  <word en="Cache drive" to="キャッシュ用ドライブ" />
+  <word en="[DRIVE] [FREE] GB free of [TOTAL] GB" to="[DRIVE] 空き[FREE] GB／全[TOTAL] GB" />
+  <word en="Viewer" to="ビューワ" />
+  <word en="Running" to="走る" />
+  <word en="please wait" to="お待ちください" />
+  <word en="[PERCENT] faster" to="[PERCENT]高速" />
+  <word en="[PERCENT] slower" to="[PERCENT]低速" />
+  <word en="than the reference rig" to="基準機との比較" />
+  <word en="than the reference rig, last run" to="基準機との比較（前回）" />
+  <word en="Not run yet" to="未実行" />
+  <word en="1000 Kmarks matches the reference rig" to="1000 Kmarksが基準機と同等です" />
+  <word en="Stop" to="停止" />
+  <word en="Run benchmark" to="ベンチマーク実行" />
+  <word en="VSync on: capped by the display" to="垂直同期オン：画面の更新速度が上限です" />
+  <word en="VSync on: this score will be capped" to="垂直同期オン：このスコアは頭打ちになります" />
+  <word en="[PERCENT] vs reference" to="基準比 [PERCENT]" />
+  <word en="reference [VALUE] [UNIT]" to="基準 [VALUE] [UNIT]" />
+  <word en="GRAPHICS STRESS VIEW" to="グラフィック負荷表示" />
+  <word en="HISTORY" to="履歴" />
+  <word en="[COUNT] run" to="[COUNT]回" />
+  <word en="[COUNT] runs" to="[COUNT]回" />
+  <word en="Run the benchmark twice to see a trend" to="推移を見るには2回実行してください" />
+  <word en="1000 reference" to="基準 1000" />
+  <word en="[SCORE]  best" to="[SCORE]  最高" />
+  <word en="THIS COMPUTER" to="このPC" />
+  <word en="what was measured" to="測定した内容" />
+  <word en="Copy result" to="結果をコピー" />
+  <word en="Click again to clear" to="もう一度で消去" />
+  <word en="Clear history" to="履歴を消去" />
+  <word en="Copied to the clipboard" to="クリップボードにコピーしました" />
+  <word en="Compact" to="コンパクト" />
+  <word en="Benchmark" to="ベンチマーク" />
+  <word en="Press Deal to start a hand." to="「配る」を押すと勝負が始まります。" />
+  <word en="Push - both blackjack." to="引き分け - 両者ブラックジャックです。" />
+  <word en="Blackjack! You win [AMOUNT]." to="ブラックジャック！[AMOUNT]の勝ちです。" />
+  <word en="Dealer has blackjack. You lose." to="ディーラーがブラックジャックです。あなたの負けです。" />
+  <word en="Your move: hit, stand, or double." to="あなたの番です：ヒット、スタンド、ダブル。" />
+  <word en="Bust! You lose." to="バースト！あなたの負けです。" />
+  <word en="Bust on double! You lose." to="ダブルでバースト！あなたの負けです。" />
+  <word en="Cashed out at [AMOUNT]. New stake: 500." to="[AMOUNT]で精算しました。新しい持ち金：500。" />
+  <word en="Dealer busts with [TOTAL]. You win [AMOUNT]." to="ディーラーが[TOTAL]でバースト。[AMOUNT]の勝ちです。" />
+  <word en="Dealer wins, [DEALER] to [YOU]." to="ディーラーの勝ち。[DEALER]対[YOU]。" />
+  <word en="You win, [YOU] to [DEALER]." to="あなたの勝ち。[YOU]対[DEALER]。" />
+  <word en="Push at [TOTAL]." to="[TOTAL]で引き分けです。" />
+  <word en="[RESULT]  (Deal for another hand.)" to="[RESULT]  （「配る」で次の勝負）" />
+  <word en="Broke! Bankroll reset to 500." to="資金切れ！持ち金を500に戻しました。" />
+  <word en="BANKROLL" to="持ち金" />
+  <word en="BET" to="賭け金" />
+  <word en="BEST" to="最高" />
+  <word en="Cash out" to="精算する" />
+  <word en="DEALER" to="ディーラー" />
+  <word en="YOU" to="あなた" />
+  <word en="Deal" ctx="blackjack" to="配る" />
+  <word en="Hit" ctx="blackjack" to="ヒット" />
+  <word en="Stand" ctx="blackjack" to="スタンド" />
+  <word en="Double" ctx="blackjack" to="ダブル" />
+  <word en="BUILD TOOLS" to="制作ツール" />
+  <word en="Window colours" to="ウィンドウの配色" />
+  <word en="Focus" ctx="build tool" to="フォーカス" />
+  <word en="Move" ctx="build tool" to="移動" />
+  <word en="Edit" ctx="build tool" to="編集" />
+  <word en="Create" ctx="build tool" to="作成" />
+  <word en="Land" ctx="build tool" to="土地" />
+  <word en="Focus tool (Ctrl+1)" to="フォーカスツール (Ctrl+1)" />
+  <word en="Move tool (Ctrl+2)" to="移動ツール (Ctrl+2)" />
+  <word en="Edit tool (Ctrl+3)" to="編集ツール (Ctrl+3)" />
+  <word en="Create tool (Ctrl+4)" to="作成ツール (Ctrl+4)" />
+  <word en="Land tool (Ctrl+5)" to="土地ツール (Ctrl+5)" />
+  <word en="Zoom" to="ズーム" />
+  <word en="Drag to move an object in the world." to="ドラッグするとワールド内のオブジェクトが動きます。" />
+  <word en="Grid" to="グリッド" />
+  <word en="GRID OPTIONS" to="グリッドオプション" />
+  <word en="See more grid options" to="その他のグリッドオプション" />
+  <word en="APPLY" to="適用" />
+  <word en="Modify selected land" to="選択した土地を修正" />
+  <word en="Size" to="サイズ" />
+  <word en="Strength" to="強さ" />
+  <word en="UNDO" to="元に戻す" />
+  <word en="Undo" to="元に戻す" />
+  <word en="REDO" to="やり直し" />
+  <word en="Redo" to="やり直し" />
+  <word en="DUPLICATE" to="複製" />
+  <word en="Duplicate the selection" to="選択したものを複製する" />
+  <word en="TAKE" to="取る" />
+  <word en="Take into your inventory" to="持ち物に取り込む" />
+  <word en="TAKE COPY" to="コピーを取る" />
+  <word en="Take a copy into your inventory" to="コピーを持ち物に取り込む" />
+  <word en="FOCUS" to="フォーカス" />
+  <word en="Focus on the selection" to="選択したものにフォーカスする" />
+  <word en="ZOOM" to="ズーム" />
+  <word en="Zoom to the selection" to="選択したものにズームする" />
+  <word en="Previous part or face (Ctrl+,)" to="前のパーツ／面 (Ctrl+,)" />
+  <word en="Next part or face (Ctrl+.)" to="次のパーツ／面 (Ctrl+.)" />
+  <word en="LINK" to="リンク" />
+  <word en="Link (Ctrl+L)" to="リンク (Ctrl+L)" />
+  <word en="UNLINK" to="リンク解除" />
+  <word en="Unlink (Ctrl+Shift+L)" to="リンク解除 (Ctrl+Shift+L)" />
+  <word en="SELECT..." to="選択..." />
+  <word en="Selection and snapping options" to="選択とスナップの設定" />
+  <word en="Err" to="エラー" />
+  <word en="Overflow" to="桁あふれ" />
+  <word en="VERY FUNNY!" to="おもしろいね！" />
+  <word en="L$ per US$ (live)" to="1US$あたりのL$（最新）" />
+  <word en="L$ per US$ (saved)" to="1US$あたりのL$（保存値）" />
+  <word en="regions wide" to="リージョン幅" />
+  <word en="regions" to="リージョン分" />
+  <word en="from tape" to="テープから" />
+  <word en="Calculator" to="電卓" />
+  <word en="Tape" to="テープ" />
+  <word en="SECOND LIFE CONVERSIONS" to="SECOND LIFE 換算" />
+  <word en="scroll for more" to="スクロールで続き" />
+  <word en="TAPE" to="テープ" />
+  <word en="Clear" to="クリア" />
+  <word en="Finished calculations and conversions appear here" to="計算と換算の結果がここに表示されます" />
+  <word en="Lens" to="レンズ" />
+  <word en="Presets" to="プリセット" />
+  <word en="Guides" to="ガイド" />
+  <word en="Recorder" to="レコーダー" />
+  <word en="TRACK" to="平行移動" />
+  <word en="Front view" to="正面" />
+  <word en="Side view" to="側面" />
+  <word en="Rear view" to="背面" />
+  <word en="Object view" to="対象を見る" />
+  <word en="Mouselook" to="マウスルック" />
+  <word en="Fewer controls" to="操作を減らす" />
+  <word en="Lens, presets, guides and the recorder" to="レンズ、プリセット、ガイド、レコーダー" />
+  <word en="[DISTANCE] m  |  view [ANGLE]" to="[DISTANCE] m  |  視野 [ANGLE]" />
+  <word en="View angle" to="視野角" />
+  <word en="Wide 24" to="広角 24" />
+  <word en="Normal 60" to="標準 60" />
+  <word en="Tele 85" to="望遠 85" />
+  <word en="Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m" to="方位 [HEADING]   仰角 [ELEVATION]   距離 [DISTANCE] m" />
+  <word en="Reset camera" to="カメラをリセット" />
+  <word en="Precise controls" to="精密操作" />
+  <word en="No saved camera presets yet." to="保存したカメラプリセットはありません。" />
+  <word en="Save this view..." to="この視点を保存..." />
+  <word en="Manage" to="管理" />
+  <word en="Show the guide on screen" to="画面にガイドを表示" />
+  <word en="Thirds" ctx="guide" to="三分割" />
+  <word en="Golden" ctx="guide" to="黄金比" />
+  <word en="Cross" ctx="guide" to="十字" />
+  <word en="Safe" ctx="guide" to="セーフ枠" />
+  <word en="Diagonal" ctx="guide" to="対角線" />
+  <word en="Triangle" ctx="guide" to="三角形" />
+  <word en="Opacity" to="不透明度" />
+  <word en="Scale" to="倍率" />
+  <word en="Record the camera. It unlocks from the avatar while recording." to="カメラを録画します。録画中はアバターから切り離されます。" />
+  <word en="Stop recording or playback" to="録画または再生を停止" />
+  <word en="Play the recorded path. The avatar can still move." to="録画した軌跡を再生します。アバターは動けます。" />
+  <word en="Pause playback" to="再生を一時停止" />
+  <word en="Clear the recorded path" to="録画した軌跡を消去" />
+  <word en="Recording" to="録画中" />
+  <word en="Playing" to="再生中" />
+  <word en="Paused" to="一時停止中" />
+  <word en="Loop" to="ループ" />
+  <word en="Smooth" to="滑らか" />
+  <word en="Camera reset" to="カメラをリセットしました" />
+  <word en="CHANGE IMAGE" to="画像を変更" />
+  <word en="SEVERAL" to="複数" />
+  <word en="FOLDER" to="フォルダ" />
+  <word en="ITEM" to="アイテム" />
+  <word en="MULTIPLE IMAGES" to="複数の画像" />
+  <word en="NO IMAGE YET" to="画像なし" />
+  <word en="Each item has its own" to="アイテムごとに異なります" />
+  <word en="Drop a texture here, or pick an action below" to="テクスチャをここにドロップするか、下の操作を選択" />
+  <word en="Hover an action to see what it does" to="操作にカーソルを合わせると説明を表示します" />
+  <word en="Drop a texture on the picture to use it" to="テクスチャを画像にドロップすると使用します" />
+  <word en="mention" to="メンション" />
+  <word en="link" to="リンク" />
+  <word en="Widen this list" to="この一覧の幅を広げる" />
+  <word en="ACTIVE" to="アクティブ" />
+  <word en="LOG" to="ログ" />
+  <word en="Conversation log and saved history" to="会話ログと保存された履歴" />
+  <word en="Narrow this list" to="この一覧の幅を狭める" />
+  <word en="PINNED" to="固定表示" />
+  <word en="HERE" to="近く" />
+  <word en="GROUPS AND CONFERENCES" to="グループと複数人チャット" />
+  <word en="PEOPLE" to="人物" />
+  <word en="1 person nearby" to="近くに1人います" />
+  <word en="[COUNT] people nearby" to="近くに[COUNT]人います" />
+  <word en="Draft:" to="下書き：" />
+  <word en="OWN WINDOW" to="別ウィンドウ" />
+  <word en="UNPIN" to="解除" />
+  <word en="PIN" to="固定" />
+  <word en="Keep this conversation at the top of the list" to="この会話を一覧の上部に固定する" />
+  <word en="Start a conversation" to="新しい会話を開始" />
+  <word en="Sort, preferences, log and translation" to="並べ替え、設定、ログ、翻訳" />
+  <word en="TALK" to="発話" />
+  <word en="HOLD TO SPEAK" to="押している間発言" />
+  <word en="Speak with your microphone" to="マイクを使って話します" />
+  <word en="Everyone within chat range" to="チャットが届く範囲の全員" />
+  <word en="Private conversation" to="個別の会話" />
+  <word en="Online" to="オンライン" />
+  <word en="Offline" to="オフライン" />
+  <word en="Group conversation" to="グループチャット" />
+  <word en="Conference" to="複数人チャット" />
+  <word en="voice on" to="ボイスオン" />
+  <word en="End this conversation" to="この会話を終了する" />
+  <word en="PUT BACK" to="戻す" />
+  <word en="CARD" to="カード" />
+  <word en="Show or hide the person's card" to="人物カードの表示／非表示" />
+  <word en="Show or hide the people in this conversation" to="この会話の参加者の表示／非表示" />
+  <word en="Saved history of this conversation" to="この会話の保存された履歴" />
+  <word en="FIND" to="検索" />
+  <word en="Find in this conversation" to="この会話内を検索" />
+  <word en="VIEW" to="表示" />
+  <word en="How messages are shown" to="メッセージの表示方法" />
+  <word en="PERSON" to="人物" />
+  <word en="Actions on this person" to="この人物に対するアクション" />
+  <word en="ADD" to="追加" />
+  <word en="Add someone to this conversation" to="この会話に他の人を追加する" />
+  <word en="HANG UP" to="通話終了" />
+  <word en="CALL" to="コール" />
+  <word en="WHISPER" to="ささやく" />
+  <word en="SAY" to="話す" />
+  <word en="SHOUT" to="叫ぶ" />
+  <word en="Enter whispers (also Shift+Enter)" to="Enterキーでささやきます（Shift+Enterでも可）" />
+  <word en="Enter says" to="Enterキーで普通に話します" />
+  <word en="Enter shouts (also Ctrl+Enter)" to="Enterキーで叫びます（Ctrl+Enterでも可）" />
+  <word en="TRANSLATE: ON" to="翻訳：オン" />
+  <word en="TRANSLATE" to="翻訳" />
+  <word en="Translate incoming chat" to="受信したチャットを翻訳する" />
+  <word en="SEND" to="送信" />
+  <word en="QUICK CHAT" to="クイックチャット" />
+  <word en="Esc closes" to="Escで閉じる" />
+  <word en="offline message" to="オフラインメッセージ" />
+  <word en="Change the order" to="並び順を変更" />
+  <word en="SORT: NAME" to="並び順：名前" />
+  <word en="SORT: DATE" to="並び順：日付" />
+  <word en="LOG WINDOW" to="ログウィンドウ" />
+  <word en="The conversation log in its own window" to="会話ログを別のウィンドウで開く" />
+  <word en="FRIENDS TOP" to="フレンド優先" />
+  <word en="Friends listed before others" to="フレンドを他の人より先に表示する" />
+  <word en="BLOCKED" to="ブロック中" />
+  <word en="Show people you have blocked" to="ブロックしている人を表示する" />
+  <word en="IM" to="IM" />
+  <word en="Group" to="グループ" />
+  <word en="Local" to="ローカル" />
+  <word en="OPEN FILE" to="開く" />
+  <word en="Open the saved transcript in your text editor" to="保存された会話記録をテキストエディタで開く" />
+  <word en="REPLY (IM)" to="IMで返信" />
+  <word en="Open a conversation" to="会話を開く" />
+  <word en="Saved history, read only" to="保存された履歴（読み取り専用）" />
+  <word en="&lt; OLDER" to="&lt; 古い" />
+  <word en="NEWER &gt;" to="新しい &gt;" />
+  <word en="History is not available" to="履歴は利用できません" />
+  <word en="Open in another history window: close that to read it here" to="別の履歴ウィンドウで開いています。ここで読むには、そちらを閉じてください" />
+  <word en="Loading..." to="読み込み中…" />
+  <word en="Page [PAGE] of [COUNT]" to="[PAGE]／[COUNT]ページ" />
+  <word en="Nothing saved" to="保存された履歴はありません" />
+  <word en="blocked" to="ブロック中" />
+  <word en="voice blocked" to="声ブロック中" />
+  <word en="text blocked" to="文字ブロック中" />
+  <word en="Not on your friends list" to="フレンドではありません" />
+  <word en="friend" to="フレンド" />
+  <word en="Voice blocked by you" to="あなたがボイスをブロック中" />
+  <word en="Text blocked by you" to="あなたがテキストをブロック中" />
+  <word en="Blocked by you" to="あなたがブロック中" />
+  <word en="PROFILE" to="プロフィール" />
+  <word en="TELEPORT" to="TPオファー" />
+  <word en="REQUEST TP" to="TPリクエスト" />
+  <word en="PAY" to="支払う" />
+  <word en="SHARE" to="共有" />
+  <word en="MAP" to="マップ" />
+  <word en="ZOOM IN" to="ズームイン" />
+  <word en="UNFRIEND" to="フレンド解除" />
+  <word en="ADD FRIEND" to="フレンド登録" />
+  <word en="INVITE..." to="招待..." />
+  <word en="UNBLOCK" to="ブロック解除" />
+  <word en="BLOCK" to="ブロック" />
+  <word en="REPORT" to="報告" />
+  <word en="PEOPLE HERE" to="近くにいる人" />
+  <word en="PARTICIPANTS" to="参加者" />
+  <word en="Hidden by a restriction" to="制限により非表示" />
+  <word en="DISTANCE" to="距離順" />
+  <word en="NAME" to="名前順" />
+  <word en="RECENT" to="新しい順" />
+  <word en="Change the order of the list" to="一覧の並び順を変更" />
+  <word en="INFO" to="情報" />
+  <word en="Profile" to="プロフィール" />
+  <word en="muted" to="ミュート中" />
+  <word en="mod" to="MOD" />
+  <word en="MODERATOR" to="モデレーター" />
+  <word en="MUTE ALL" to="全員ミュート" />
+  <word en="Mute everyone's voice" to="全員のボイスをミュートする" />
+  <word en="UNMUTE ALL" to="全員解除" />
+  <word en="Allow everyone to speak" to="全員の発言を許可する（ミュート解除）" />
+  <word en="UNMUTE" to="ミュート解除" />
+  <word en="MUTE" to="ミュート" />
+  <word en="The picked person's voice" to="選択した人のボイス" />
+  <word en="TEXT: OFF" to="文字：禁止" />
+  <word en="TEXT: ON" to="文字：許可" />
+  <word en="Whether the picked person may type here" to="選択した人がここで文字入力できるかどうか" />
+  <word en="BAN..." to="バン..." />
+  <word en="Ban the picked person from the group" to="選択した人をグループからバン（追放して再参加を禁止）する" />
+  <word en="Pick a person" to="人を選択" />
+  <word en="No place set" to="場所が未設定です" />
+  <word en="You have the most classifieds you can have" to="クラシファイド広告の数が上限に達しています" />
+  <word en="A classified needs a title." to="クラシファイド広告にはタイトルが必要です。" />
+  <word en="The title must start with a letter or a number." to="タイトルは文字か数字で始めてください。" />
+  <word en="The least a listing can cost is L$ [PRICE]." to="掲載料の最低額は L$ [PRICE] です。" />
+  <word en="You do not have L$ [PRICE] for this listing." to="この掲載に必要な L$ [PRICE] がありません。" />
+  <word en="Published" to="掲載しました" />
+  <word en="Saved" to="保存しました" />
+  <word en="Classified deleted" to="クラシファイド広告を削除しました" />
+  <word en="SELECT CLASSIFIED PICTURE" to="クラシファイド広告の画像を選択" />
+  <word en="+ New" to="+ 新規" />
+  <word en="Untitled" to="無題" />
+  <word en="Loading your classifieds..." to="クラシファイド広告を読み込み中..." />
+  <word en="No classifieds yet" to="クラシファイド広告はありません" />
+  <word en="Write one to show a place, a shop or a service in search." to="場所、ショップ、サービスを検索に載せるには、広告を作成してください。" />
+  <word en="New classified" to="新規広告" />
+  <word en="PICTURE AND DETAILS" to="画像と詳細" />
+  <word en="No picture" to="画像なし" />
+  <word en="Change picture" to="画像を変更" />
+  <word en="Use parcel picture" to="区画の画像を使う" />
+  <word en="Title" to="タイトル" />
+  <word en="Description" to="説明" />
+  <word en="No description." to="説明はありません。" />
+  <word en="WHERE IT POINTS" to="案内先" />
+  <word en="Set to my location" to="現在地を設定" />
+  <word en="LISTING" to="掲載" />
+  <word en="Status" to="状態" />
+  <word en="Not published yet" to="未掲載" />
+  <word en="Expired" to="期限切れ" />
+  <word en="Live" to="掲載中" />
+  <word en="Live, 1 day left" to="掲載中、残り1日" />
+  <word en="Live, [COUNT] days left" to="掲載中、残り[COUNT]日" />
+  <word en="Listed on" to="掲載日" />
+  <word en="Expired on" to="期限切れ日" />
+  <word en="Expires" to="有効期限" />
+  <word en="Price for this listing" to="この掲載の料金" />
+  <word en="Renew automatically" to="自動更新する" />
+  <word en="CATEGORY" to="カテゴリ" />
+  <word en="The categories are still loading." to="カテゴリを読み込み中です。" />
+  <word en="CONTENT RATING" to="コンテンツ区分" />
+  <word en="Mature regions" to="Moderate地域" />
+  <word en="Everyone" to="全員" />
+  <word en="IN SEARCH" to="検索での表示" />
+  <word en="preview" to="プレビュー" />
+  <word en="PERFORMANCE" to="実績" />
+  <word en="clicks so far" to="これまでのクリック" />
+  <word en="Teleports" to="テレポート" />
+  <word en="Map clicks" to="マップのクリック" />
+  <word en="Profile clicks" to="プロフィールのクリック" />
+  <word en="Publish for L$ [PRICE]" to="L$ [PRICE] で掲載" />
+  <word en="Save changes" to="変更を保存" />
+  <word en="Discard" to="破棄" />
+  <word en="Delete" to="削除" />
+  <word en="Copy link" to="リンクをコピー" />
+  <word en="Teleport" to="テレポート" />
+  <word en="Map" to="マップ" />
+  <word en="Creator's profile" to="作成者プロフィール" />
+  <word en="Not published yet. It stays here until you publish or discard it." to="未掲載です。掲載か破棄をするまで、ここに残ります。" />
+  <word en="This classified has expired. Saving does not list it again." to="この広告は期限切れです。保存しても再掲載はされません。" />
+  <word en="PUBLISH THIS CLASSIFIED" to="この広告を掲載" />
+  <word en="Listed for" to="掲載期間" />
+  <word en="[COUNT] days" to="[COUNT]日間" />
+  <word en="Charged now" to="今回の請求額" />
+  <word en="Balance after" to="支払後の残高" />
+  <word en="Pay L$ [PRICE] and publish" to="L$ [PRICE] を支払って掲載" />
+  <word en="Cancel" to="キャンセル" />
+  <word en="Discarded" to="破棄しました" />
+  <word en="Copied classified link" to="広告のリンクをコピーしました" />
+  <word en="COPIED" to="コピー済み" />
+  <word en="COPY" to="コピー" />
+  <word en="Resume" to="再開" />
+  <word en="Pause" to="一時停止" />
+  <word en="Object Weights" to="オブジェクト負荷" />
+  <word en="ADVANCED" to="詳しい設定" />
+  <word en="Grid Options" to="グリッドオプション" />
+  <word en="Grid units of [SIZE] m" to="グリッド単位 [SIZE] m" />
+  <word en="MATERIAL EDITOR" to="マテリアルエディタ" />
+  <word en="LIVE  -  changes go straight onto the selected faces" to="ライブ  -  変更は選択した面に直接反映されます" />
+  <word en="MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it" to="持ち物内のマテリアル  -  適用するまでワールドは変わりません" />
+  <word en="NEW FROM FILE  -  nothing in the world changes until you apply it" to="ファイルから新規作成  -  適用するまでワールドは変わりません" />
+  <word en="SAVE TO INVENTORY..." to="持ち物に保存..." />
+  <word en="Keep a copy of this material in your inventory" to="このマテリアルのコピーを持ち物に保存" />
+  <word en="Buy Land" to="土地の購入" />
+  <word en="BUY LAND" to="土地の購入" />
+  <word en="Sell Land" to="土地の販売" />
+  <word en="SELL LAND" to="土地の販売" />
+  <word en="What's Hot" to="話題の場所" />
+  <word en="New" to="新着" />
+  <word en="Popular" to="人気" />
+  <word en="Editor's Picks" to="編集部のおすすめ" />
+  <word en="Events" to="イベント" />
+  <word en="Newcomers" to="初心者向け" />
+  <word en="Adventure &amp; Fantasy" to="冒険・ファンタジー" />
+  <word en="Anime" to="アニメ" />
+  <word en="Anthro / Furry" to="獣人・ファーリー" />
+  <word en="Art" to="アート" />
+  <word en="Bars &amp; Restaurants" to="バー・レストラン" />
+  <word en="Beaches" to="ビーチ" />
+  <word en="Cafes &amp; Hangouts" to="カフェ・たまり場" />
+  <word en="Castles &amp; Ruins" to="城・遺跡" />
+  <word en="Combat" to="戦闘" />
+  <word en="Discussions" to="ディスカッション" />
+  <word en="Education" to="教育" />
+  <word en="Fashion &amp; Style" to="ファッション" />
+  <word en="Shopping Events" to="ショッピングイベント" />
+  <word en="All Destinations" to="すべての行き先" />
+  <word en="DESTINATIONS" to="行き先" />
+  <word en="Back to the previous page" to="前のページに戻る" />
+  <word en="Forward" to="進む" />
+  <word en="HOME" to="ホーム" />
+  <word en="Back to your start page" to="開始ページに戻る" />
+  <word en="RELOAD" to="再読込" />
+  <word en="Fetch this page again" to="このページを取得し直す" />
+  <word en="OPEN IN BROWSER" to="ブラウザで開く" />
+  <word en="BROWSER" to="ブラウザ" />
+  <word en="Open this page in your web browser" to="このページをWebブラウザで開きます" />
+  <word en="COPY LINK" to="リンクをコピー" />
+  <word en="Copy this page's address" to="このページのアドレスをコピー" />
+  <word en="Destinations  &gt;  [NAME]" to="行き先  &gt;  [NAME]" />
+  <word en="MORE CATEGORIES" to="他のカテゴリ" />
+  <word en="The guide did not load" to="ガイドを読み込めませんでした" />
+  <word en="Check your connection, then reload, or open it in your browser." to="接続を確認して再読込するか、ブラウザで開いてください。" />
+  <word en="THIS IS YOUR START PAGE" to="ここが開始ページです" />
+  <word en="MAKE THIS MY START PAGE" to="開始ページに設定" />
+  <word en="Home will come here" to="ホームでここを開きます" />
+  <word en="Click a destination, then Teleport on its page." to="行き先をクリックし、そのページで「テレポート」を押してください。" />
+  <word en="No answer from the guide." to="ガイドからの応答がありません。" />
+  <word en="SKIES" to="空" />
+  <word en="WATER" to="水" />
+  <word en="DAYS" to="日周期" />
+  <word en="sky" to="空" />
+  <word en="water" to="水" />
+  <word en="day" to="日周期" />
+  <word en="That preset could not be read." to="そのプリセットは読み込めませんでした。" />
+  <word en="ENVIRONMENTS" to="環境" />
+  <word en="MY INVENTORY" to="マイ持ち物" />
+  <word en="WINDLIGHT PRESETS" to="WINDLIGHTプリセット" />
+  <word en="A restriction is stopping environment changes. You can browse, but not apply." to="制限により環境を変更できません。閲覧はできますが、適用はできません。" />
+  <word en="No presets were found." to="プリセットが見つかりません。" />
+  <word en="Nothing matches." to="一致する項目はありません。" />
+  <word en="SHOW ALL FOLDERS" to="全フォルダを表示" />
+  <word en="PREVIEW AS I BROWSE" to="閲覧しながらプレビュー" />
+  <word en="[COUNT] shown of [TOTAL]" to="[TOTAL]件中[COUNT]件を表示" />
+  <word en="APPLY TO ME" to="自分に適用" />
+  <word en="APPLY TO PARCEL" to="区画に適用" />
+  <word en="APPLY TO REGION" to="リージョンに適用" />
+  <word en="only you see it" to="自分にだけ見えます" />
+  <word en="inventory items only" to="持ち物のアイテムのみ" />
+  <word en="for the parcel" to="区画向け" />
+  <word en="not available here" to="ここでは利用不可" />
+  <word en="for the region" to="リージョン向け" />
+  <word en="MORE" to="その他" />
+  <word en="NEW" to="新規" />
+  <word en="EDIT" to="編集" />
+  <word en="DELETE" to="削除" />
+  <word en="To keep a preset, import it in a New sky or water editor and save it." to="プリセットを残すには、新しい空か水のエディタで読み込んで保存してください。" />
+  <word en="USE SHARED ENVIRONMENT" to="共有環境を使う" />
+  <word en="You are seeing the shared environment." to="共有環境を表示しています。" />
+  <word en="You are seeing your own choice." to="自分で選んだ環境を表示しています。" />
+  <word en="You are seeing [NAME]." to="[NAME]を表示しています。" />
+  <word en="Sound" to="サウンド" />
+  <word en="Chat" to="チャット" />
+  <word en="Wait" to="待機" />
+  <word en="GESTURE" to="ジェスチャー" />
+  <word en="UNSAVED" to="未保存" />
+  <word en="TRIGGER" to="トリガー" />
+  <word en="Trigger word" to="トリガー語" />
+  <word en="Replace with" to="置換後の文字" />
+  <word en="Shortcut key" to="ショートカットキー" />
+  <word en="STEPS" to="ステップ" />
+  <word en="UP" to="上へ" />
+  <word en="DOWN" to="下へ" />
+  <word en="REMOVE" to="削除" />
+  <word en="No steps yet. Pick a step type above." to="ステップがありません。上で種類を選んでください。" />
+  <word en="When" to="タイミング" />
+  <word en="START" to="開始" />
+  <word en="Say" to="発言" />
+  <word en="until key is released" to="キーを離すまで" />
+  <word en="until animations are done" to="アニメーションが完了するまで" />
+  <word en="time in seconds" to="時間（秒）" />
+  <word en="Select a step to edit its options" to="ステップを選ぶとオプションを編集できます" />
+  <word en="All steps happen at the same time unless you add a Wait step." to="「待機」を入れない限り、全ステップは同時に実行されます。" />
+  <word en="Drop an animation or sound from Inventory on this window to add it as a step" to="持ち物のアニメーションやサウンドをこのウィンドウにドロップするとステップになります" />
+  <word en="Active" ctx="gesture" to="有効" />
+  <word en="PREVIEW" to="プレビュー" />
+  <word en="Stop playing" to="再生を停止" />
+  <word en="Play it once" to="1回再生する" />
+  <word en="SAVE" to="保存" />
+  <word en="Previewing: everything else is locked" to="プレビュー中：他の操作はできません" />
+  <word en="Read only" to="読み取り専用" />
+  <word en="Unsaved changes" to="未保存の変更" />
+  <word en="GESTURES" to="ジェスチャー" />
+  <word en="ALL" to="すべて" />
+  <word en="WITH A KEY" to="キーあり" />
+  <word en="ACTIVE" ctx="gestures" to="有効" />
+  <word en="Search name, chat trigger or key" to="名前、チャットトリガー、キーで検索" />
+  <word en="Name" to="名前" />
+  <word en="Key" to="キー" />
+  <word en="(playing)" to="（再生中）" />
+  <word en="Activate or deactivate" to="有効化／無効化" />
+  <word en="Another active gesture uses this trigger" to="別の有効なジェスチャーが同じトリガーを使っています" />
+  <word en="Another active gesture uses this key" to="別の有効なジェスチャーが同じキーを使っています" />
+  <word en="No gestures match." to="一致するジェスチャーはありません。" />
+  <word en="No gestures yet." to="ジェスチャーはまだありません。" />
+  <word en="PLAY" to="再生" />
+  <word en="stop this gesture" to="このジェスチャーを停止" />
+  <word en="in world" to="ワールドで" />
+  <word en="open the gesture editor" to="ジェスチャーエディタを開く" />
+  <word en="COPY TRIGGER" to="トリガーをコピー" />
+  <word en="none set" to="未設定" />
+  <word en="+ NEW GESTURE" to="+ 新規ジェスチャー" />
+  <word en="Make new gesture" to="新しいジェスチャーを作成" />
+  <word en="DEACTIVATE" to="無効化" />
+  <word en="ACTIVATE" to="有効化" />
+  <word en="Activate or deactivate the selected gestures" to="選択したジェスチャーを有効化／無効化" />
+  <word en="Delete the selected gestures" to="選択したジェスチャーを削除" />
+  <word en="[COUNT] gesture, [ACTIVE] active" to="ジェスチャー[COUNT]件、有効[ACTIVE]件" />
+  <word en="[COUNT] gestures, [ACTIVE] active" to="ジェスチャー[COUNT]件、有効[ACTIVE]件" />
+  <word en="[COUNT] selected" to="[COUNT]件選択中" />
+  <word en="STOP ALL ([COUNT])" to="全停止 ([COUNT])" />
+  <word en="[COUNT] shares a trigger or key" to="[COUNT]件のトリガー／キーが重複" />
+  <word en="[COUNT] share a trigger or key" to="[COUNT]件のトリガー／キーが重複" />
+  <word en="Working" to="正常" />
+  <word en="Maintenance" to="メンテナンス" />
+  <word en="Slow" to="遅い" />
+  <word en="Partly down" to="一部停止" />
+  <word en="Down" to="下" />
+  <word en="Unknown" to="不明" />
+  <word en="GRID STATUS" to="グリッド状況" />
+  <word en="Checking the grid..." to="グリッドを確認中..." />
+  <word en="Asking status.secondlifegrid.net" to="status.secondlifegrid.netに問い合わせ中" />
+  <word en="1 service checked" to="1件のサービスを確認" />
+  <word en="[COUNT] services checked" to="[COUNT]件のサービスを確認" />
+  <word en="The status could not be read" to="状況を読み取れませんでした" />
+  <word en="Use the button below for the full page." to="詳細ページは下のボタンから開けます。" />
+  <word en="SERVICES" to="サービス" />
+  <word en="RECENT NOTICES" to="最近のお知らせ" />
+  <word en="REFRESH" to="更新" />
+  <word en="[BAD] of [COUNT] affected" to="[COUNT]件中[BAD]件に影響" />
+  <word en="1 working" to="1件正常" />
+  <word en="[COUNT] working" to="[COUNT]件正常" />
+  <word en="No service list." to="サービス一覧がありません。" />
+  <word en="The notices could not be read." to="お知らせを読み取れませんでした。" />
+  <word en="No notices." to="お知らせはありません。" />
+  <word en="OPEN STATUS PAGE" to="状況ページを開く" />
+  <word en="Status page updated [WHEN]" to="状況ページ更新：[WHEN]" />
+  <word en="General" to="全般" />
+  <word en="People" to="人物" />
+  <word en="Notices" to="通知" />
+  <word en="Land &amp; L$" to="土地とL$" />
+  <word en="Experiences" to="体験" />
+  <word en="Members" to="メンバー" />
+  <word en="Roles" to="役割" />
+  <word en="Abilities" to="能力" />
+  <word en="Banned" to="バン" />
+  <word en="A notice needs a subject." to="通知には件名が必要です。" />
+  <word en="Notice sent" to="通知を送信しました" />
+  <word en="The contribution could not be set" to="貢献を設定できませんでした" />
+  <word en="Changes discarded" to="変更を破棄しました" />
+  <word en="Needs: [ABILITY]" to="必要な能力：[ABILITY]" />
+  <word en="[COUNT] member" to="メンバー[COUNT]人" />
+  <word en="[COUNT] members" to="メンバー[COUNT]人" />
+  <word en="founded by [NAME]" to="創設者：[NAME]" />
+  <word en="you are an owner" to="あなたはオーナーです" />
+  <word en="you are a member" to="あなたはメンバーです" />
+  <word en="you are not a member" to="あなたはメンバーではありません" />
+  <word en="Join" to="参加" />
+  <word en="Active" to="アクティブ" />
+  <word en="Activate" to="有効化" />
+  <word en="Call" to="コール" />
+  <word en="Invite" to="招待" />
+  <word en="Save" to="保存" />
+  <word en="You have unsaved changes." to="保存されていない変更があります。" />
+  <word en="[COUNT] role" to="役割[COUNT]件" />
+  <word en="[COUNT] roles" to="役割[COUNT]件" />
+  <word en="Changes you make here are saved with Save." to="ここでの変更は「保存」で保存されます。" />
+  <word en="[COUNT] notice" to="通知[COUNT]件" />
+  <word en="[COUNT] notices" to="通知[COUNT]件" />
+  <word en="[COUNT] experience" to="体験[COUNT]件" />
+  <word en="[COUNT] experiences" to="体験[COUNT]件" />
+  <word en="[COUNT] parcel" to="区画[COUNT]件" />
+  <word en="[COUNT] parcels" to="区画[COUNT]件" />
+  <word en="About" to="概要" />
+  <word en="Drop a texture" to="テクスチャをドロップ" />
+  <word en="No charter." to="憲章はありません。" />
+  <word en="My settings" to="自分の設定" />
+  <word en="Title: [TITLE]" to="肩書：[TITLE]" />
+  <word en="My title in this group" to="このグループでの肩書" />
+  <word en="(no title)" to="（肩書なし）" />
+  <word en="Receive group notices" to="グループ通知を受け取る" />
+  <word en="Receive group chat" to="グループチャットを受信" />
+  <word en="Show it in my profile" to="プロフィールに表示" />
+  <word en="Open" ctx="membership" to="自由参加" />
+  <word en="By invitation" to="招待制" />
+  <word en="Membership" to="メンバーシップ" />
+  <word en="Anyone can join" to="誰でも参加可能" />
+  <word en="Change open enrollment and fee" to="自由参加と参加費の変更" />
+  <word en="Charge a fee to join" to="参加費を徴収する" />
+  <word en="Content rating" to="コンテンツ区分" />
+  <word en="Show in search" to="検索に表示" />
+  <word en="Change charter, picture and listing" to="憲章、画像、掲載内容の変更" />
+  <word en="[COUNT], [SHOWN] shown" to="[COUNT]人中[SHOWN]人を表示" />
+  <word en="No members to show." to="表示するメンバーはいません。" />
+  <word en="Open the People tab to load the members." to="「人物」タブを開くとメンバーを読み込みます。" />
+  <word en="Member" to="メンバー" />
+  <word en="online" to="オンライン" />
+  <word en="All members" to="全メンバー" />
+  <word en="ROLES" to="役割" />
+  <word en="Assign members to roles" to="メンバーへの役割の割り当て" />
+  <word en="This group has no roles other than Everyone." to="このグループには「全員」以外の役割がありません。" />
+  <word en="Confirm eject" to="追放を確定" />
+  <word en="Eject" to="追放" />
+  <word en="Confirm ban" to="バンを確定" />
+  <word en="Ban" to="バン" />
+  <word en="Invite people, and give them the role:" to="人を招待し、次の役割を与えます：" />
+  <word en="Choose people..." to="人を選択..." />
+  <word en="Send invitations" to="招待を送信" />
+  <word en="Send invitations ([COUNT])" to="招待を送信 ([COUNT])" />
+  <word en="Loading the members..." to="メンバーを読み込み中..." />
+  <word en="No members." to="メンバーはいません。" />
+  <word en="Nobody matches the filter." to="フィルタに一致する人はいません。" />
+  <word en="Title" ctx="member title" to="役職名" />
+  <word en="ABILITIES  ([COUNT])" to="能力  ([COUNT])" />
+  <word en="[COUNT] of [TOTAL]" to="[COUNT]／[TOTAL]" />
+  <word en="The owners role can always do everything" to="オーナー役割は常にすべて実行できます" />
+  <word en="Needs: Change what a role can do" to="必要な能力：役割の権限の変更" />
+  <word en="You can only grant abilities you have yourself" to="付与できるのは自分が持つ能力のみです" />
+  <word en="Copy role" to="役割をコピー" />
+  <word en="Confirm delete" to="削除を確定" />
+  <word en="Delete role" to="役割を削除" />
+  <word en="Loading the roles..." to="役割を読み込み中..." />
+  <word en="new" ctx="role" to="新規" />
+  <word en="New role" to="新しい役割" />
+  <word en="[COUNT] ability" to="能力[COUNT]件" />
+  <word en="[COUNT] abilities" to="能力[COUNT]件" />
+  <word en="Open a group of abilities to see which roles have each one." to="能力の分類を開くと、各能力を持つ役割が分かります。" />
+  <word en="no role" to="役割なし" />
+  <word en="Banned residents" to="バンされた住人" />
+  <word en="[COUNT] banned" to="[COUNT]人をバン中" />
+  <word en="Nobody is banned from this group." to="このグループでバンされている人はいません。" />
+  <word en="Banned [DATE]" to="バン日：[DATE]" />
+  <word en="Remove ban" to="バンを解除" />
+  <word en="Ban someone..." to="誰かをバン..." />
+  <word en="Past notices" to="過去の通知" />
+  <word en="Needs: Receive notices" to="必要な能力：通知の受信" />
+  <word en="You need the ability to receive notices and view the history." to="履歴を見るには通知を受信する能力が必要です。" />
+  <word en="Refresh" to="更新" />
+  <word en="Loading the notices..." to="通知を読み込み中..." />
+  <word en="This group has no notices." to="このグループに通知はありません。" />
+  <word en="(no message)" to="（本文なし）" />
+  <word en="Loading the notice..." to="通知を読み込み中..." />
+  <word en="(no subject)" to="（件名なし）" />
+  <word en="attachment" to="添付" />
+  <word en="Open attachment" to="添付アイテムを開く" />
+  <word en="New notice" to="新規通知" />
+  <word en="You can send notices" to="通知を送信できます" />
+  <word en="Needs: Send notices" to="必要な能力：通知の送信" />
+  <word en="Write a notice" to="通知を書く" />
+  <word en="Subject" to="件名" />
+  <word en="Message" to="メッセージ" />
+  <word en="Drop an inventory item here to attach it" to="添付するアイテムを持ち物からここにドロップ" />
+  <word en="Send notice" to="通知を送信" />
+  <word en="Group experiences" to="グループの体験" />
+  <word en="Loading the experiences..." to="体験を読み込み中..." />
+  <word en="This group owns no experiences." to="このグループが所有する体験はありません。" />
+  <word en="disabled" to="無効" />
+  <word en="suspended" to="停止中" />
+  <word en="Open" to="開く" />
+  <word en="Summary" to="集計" />
+  <word en="Details" to="詳細" />
+  <word en="Sales" to="売上" />
+  <word en="Later" to="次へ" />
+  <word en="Earlier" to="前へ" />
+  <word en="Week starting [DATE]" to="[DATE]からの週" />
+  <word en="Next stipend day [DATE]" to="次の給付日：[DATE]" />
+  <word en="Balance" to="残高" />
+  <word en="Credits" to="収入" />
+  <word en="Debits" to="支出" />
+  <word en="Total" to="合計" />
+  <word en="Nothing this week." to="今週はありません。" />
+  <word en="No sales this week." to="今週の売上はありません。" />
+  <word en="members only" to="メンバー限定" />
+  <word en="Join the group to see its land and L$." to="土地とL$を見るにはグループに参加してください。" />
+  <word en="Land" to="土地" />
+  <word en="[AREA] m2 contributed" to="[AREA] m2を貢献中" />
+  <word en="Contributed by the members" to="メンバーからの貢献" />
+  <word en="In use by the group" to="グループが使用中" />
+  <word en="Available" to="利用可能" />
+  <word en="The group is using more land than its members contribute." to="グループの使用面積がメンバーの貢献分を超えています。" />
+  <word en="Your contribution" to="あなたの貢献" />
+  <word en="up to [AREA] m2" to="最大 [AREA] m2" />
+  <word en="Group parcels" to="グループの区画" />
+  <word en="Loading the parcels..." to="区画を読み込み中..." />
+  <word en="The group owns no land." to="このグループは土地を所有していません。" />
+  <word en="Show on map" to="マップに表示" />
+  <word en="Group L$" to="グループL$" />
+  <word en="Filter members" to="メンバーを絞り込み" />
+  <word en="Ejected" to="追放しました" />
+  <word en="Banned" ctx="done" to="バンしました" />
+  <word en="Invited [COUNT]" to="[COUNT]人を招待しました" />
+  <word en="The attachment is in your inventory" to="添付アイテムは持ち物にあります" />
+  <word en="The server could not create the group." to="サーバーはグループを作成できませんでした。" />
+  <word en="4 to 35 characters, no space at the start." to="4～35文字。先頭に空白は不可。" />
+  <word en="The name cannot start with a space." to="名前は空白で始められません。" />
+  <word en="A little longer: at least 4 characters." to="短すぎます：4文字以上にしてください。" />
+  <word en="Too long: at most 35 characters." to="長すぎます：35文字以内にしてください。" />
+  <word en="That name is fine." to="この名前で問題ありません。" />
+  <word en="name" to="名前" />
+  <word en="rating" to="区分" />
+  <word en="Group created" to="グループを作成しました" />
+  <word en="New group" to="新規グループ" />
+  <word en="GROUP CREATED" to="グループを作成しました" />
+  <word en="A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them." to="メンバーが1人だけのグループは削除されるため、48時間以内に招待してください。次にグループ情報が開き、そこで招待できます。" />
+  <word en="(optional)" to="（任意）" />
+  <word en="Group name" to="グループ名" />
+  <word en="Charter" to="憲章" />
+  <word en="Creating this group costs" to="このグループの作成費用" />
+  <word en="Your balance" to="あなたの残高" />
+  <word en="A group with one member is deleted: invite people within 48 hours." to="メンバー1人のグループは削除されます。48時間以内に招待してください。" />
+  <word en="Open Group Info" to="グループ情報を開く" />
+  <word en="L$ [AMOUNT] charged." to="L$ [AMOUNT] を支払いました。" />
+  <word en="Create group for L$ [AMOUNT]" to="L$ [AMOUNT] でグループ作成" />
+  <word en="Creating the group..." to="グループを作成中..." />
+  <word en="No reply from the server. Check your groups first." to="サーバーから応答がありません。先に自分のグループを確認してください。" />
+  <word en="Still needed: [LIST]" to="未入力：[LIST]" />
+  <word en="Ready to create." to="作成できます。" />
+  <word en="CREATE THIS GROUP" to="このグループを作成" />
+  <word en="Moderate content, anyone can join" to="Moderateコンテンツ、誰でも参加可能" />
+  <word en="Moderate content, by invitation" to="Moderateコンテンツ、招待制" />
+  <word en="General content, anyone can join" to="全般コンテンツ、誰でも参加可能" />
+  <word en="General content, by invitation" to="全般コンテンツ、招待制" />
+  <word en="[SUMMARY], joining costs L$ [AMOUNT]" to="[SUMMARY]、参加費 L$ [AMOUNT]" />
+  <word en="Pay L$ [AMOUNT] and create" to="L$ [AMOUNT] を支払って作成" />
+  <word en="Back" to="戻る" />
+  <word en="RECEIVED ITEMS" to="受け取った商品" />
+  <word en="MARK ALL SEEN" to="すべて確認済みにする" />
+  <word en="[COUNT] NEW" to="新着[COUNT]件" />
+  <word en="All items" to="全アイテム" />
+  <word en="Recent" to="最近" />
+  <word en="Worn" to="着用中" />
+  <word en="Favourites" to="お気に入り" />
+  <word en="Everything in your inventory" to="持ち物内のすべて" />
+  <word en="What arrived or changed lately" to="最近届いた物や変更された物" />
+  <word en="What you are wearing" to="身に着けている物" />
+  <word en="Items you marked as favourites" to="お気に入りにしたアイテム" />
+  <word en="Creator" to="制作者" />
+  <word en="Textures" to="テクスチャ" />
+  <word en="Sounds" to="サウンド" />
+  <word en="Animations" to="アニメーション" />
+  <word en="Gestures" to="ジェスチャー" />
+  <word en="Notecards" to="ノートカード" />
+  <word en="Objects" to="オブジェクト" />
+  <word en="Scripts" to="スクリプト" />
+  <word en="Clothing" to="服装" />
+  <word en="Landmarks" to="ランドマーク" />
+  <word en="Calling cards" to="コーリングカード" />
+  <word en="Settings" to="設定" />
+  <word en="Materials" to="マテリアル" />
+  <word en="Search: [NAME]" to="検索：[NAME]" />
+  <word en="Colour scheme of the S24 windows" to="S24ウィンドウの配色" />
+  <word en="New window" to="新規ウィンドウ" />
+  <word en="Open another Inventory window" to="持ち物ウィンドウをもう1つ開く" />
+  <word en="Normal" to="標準" />
+  <word en="Roomy" to="広め" />
+  <word en="Rows: [NAME]" to="行：[NAME]" />
+  <word en="Row height of the item lists" to="アイテム一覧の行の高さ" />
+  <word en="What the search box looks in. Click to change." to="検索の対象。クリックで変更。" />
+  <word en="Calling card" to="コーリングカード" />
+  <word en="Gesture" to="ジェスチャー" />
+  <word en="Landmark" to="ランドマーク" />
+  <word en="Material" to="マテリアル" />
+  <word en="Notecard" to="ノートカード" />
+  <word en="Object" to="オブジェクト" />
+  <word en="Script" to="スクリプト" />
+  <word en="Texture" to="テクスチャ" />
+  <word en="Snapshot" to="スナップショット" />
+  <word en="FILTERS" to="フィルタ" />
+  <word en="ITEM TYPES" to="アイテムの種類" />
+  <word en="NONE" to="なし" />
+  <word en="SHOW" to="表示" />
+  <word en="Always show empty folders" to="空のフォルダも常に表示" />
+  <word en="Created by me" to="自作" />
+  <word en="Created by others" to="他のユーザー作成" />
+  <word en="Folders with nothing in them stay in the list" to="中身のないフォルダも一覧に残します" />
+  <word en="TIME" to="時間" />
+  <word en="Since logoff" to="ログオフ以降" />
+  <word en="Only what has arrived since you logged off" to="ログオフ後に届いた物のみ" />
+  <word en="OR" to="または" />
+  <word en="NEWER THAN" to="より新しい" />
+  <word en="OLDER THAN" to="より古い" />
+  <word en="HOURS" to="時間" />
+  <word en="Showing all types" to="全種類を表示中" />
+  <word en="Showing no types" to="どの種類も表示していません" />
+  <word en="Showing [COUNT] of [TOTAL] types" to="[TOTAL]種類中[COUNT]種類を表示" />
+  <word en="made by anyone" to="作成者を問わない" />
+  <word en="made by you" to="自作のみ" />
+  <word en="made by others" to="他のユーザー作成のみ" />
+  <word en="made by nobody" to="該当する作成者なし" />
+  <word en="since logoff" to="ログオフ以降" />
+  <word en="[COUNT] day" to="[COUNT]日" />
+  <word en="[COUNT] hour" to="[COUNT]時間" />
+  <word en="[COUNT] hours" to="[COUNT]時間" />
+  <word en="older than [TIME]" to="[TIME]より古い" />
+  <word en="newer than [TIME]" to="[TIME]より新しい" />
+  <word en="empty folders shown" to="空フォルダを表示" />
+  <word en="RESET" to="リセット" />
+  <word en="Show everything again" to="すべてを再表示" />
+  <word en="CLOSE" to="閉じる" />
+  <word en="Keep the filter" to="フィルタを維持" />
+  <word en="Nothing matches this filter" to="フィルタに一致する物はありません" />
+  <word en="The list is filtered" to="一覧は絞り込まれています" />
+  <word en="Showing everything" to="すべて表示中" />
+  <word en="FOLDERS IN THE MULTI-FOLDER VIEW" to="複数フォルダ表示でのフォルダ操作" />
+  <word en="Double-click on a folder" to="フォルダをダブルクリック" />
+  <word en="Expand and collapse" to="展開／折りたたみ" />
+  <word en="Opens it where it is" to="その場で開きます" />
+  <word en="Opens the folder alone" to="そのフォルダだけを開きます" />
+  <word en="Switch view" to="表示を切替" />
+  <word en="Goes to single-folder" to="単一フォルダ表示になります" />
+  <word en="FOLDERS IN THE SINGLE-FOLDER VIEW" to="単一フォルダ表示でのフォルダ操作" />
+  <word en="Stay in this window" to="このウィンドウで開く" />
+  <word en="The window follows you in" to="ウィンドウ内で移動します" />
+  <word en="Each folder gets its own" to="フォルダごとに別ウィンドウ" />
+  <word en="SHOW IN INVENTORY AND FIND ORIGINAL" to="「持ち物で表示」と「オリジナルを検索」" />
+  <word en="Where the item is shown" to="アイテムを表示する場所" />
+  <word en="Main window" to="メインウィンドウ" />
+  <word en="Scrolls to it in the tree" to="ツリー内でそこへ移動" />
+  <word en="New single-folder window" to="新規の単一フォルダ画面" />
+  <word en="Opens its folder alone" to="そのフォルダだけを開きます" />
+  <word en="AVATAR ATTACHMENTS" to="アバターの装着物" />
+  <word en="Pressing enter or double clicking on one" to="Enterキーまたはダブルクリック時" />
+  <word en="Add (recommended)" to="追加（推奨）" />
+  <word en="Keeps what is on that point" to="その装着先の物は残ります" />
+  <word en="Wear" to="装着" />
+  <word en="Replaces what is on that point" to="その装着先の物と入れ替えます" />
+  <word en="INVENTORY SETTINGS" to="持ち物の設定" />
+  <word en="FAVORITES" to="お気に入り" />
+  <word en="Star on favorite items" to="お気に入りのアイテムに星を表示" />
+  <word en="Star on folders containing a favorite" to="お気に入りを含むフォルダに星" />
+  <word en="Colored text" to="文字に色を付ける" />
+  <word en="My Favorite Outfit" to="お気に入りのアウトフィット" />
+  <word en="Folder with a favorite inside" to="お気に入りを含むフォルダ" />
+  <word en="OK" to="OK" />
+  <word en="Every choice applies as you click" to="選択はクリックするとすぐ反映されます" />
+  <word en="CONTENTS" to="中身" />
+  <word en="ORIGINAL" to="オリジナル" />
+  <word en="TEXTURE" to="テクスチャ" />
+  <word en="SOUND" to="サウンド" />
+  <word en="CALLING CARD" to="コーリングカード" />
+  <word en="LANDMARK" to="ランドマーク" />
+  <word en="CLOTHING" to="服装" />
+  <word en="OBJECT" to="オブジェクト" />
+  <word en="NOTECARD" to="ノートカード" />
+  <word en="SCRIPT" to="スクリプト" />
+  <word en="BODY PART" to="身体部位" />
+  <word en="MESH" to="メッシュ" />
+  <word en="SETTINGS" to="設定" />
+  <word en="MATERIAL" to="マテリアル" />
+  <word en="READ ONLY" to="読み取り専用" />
+  <word en="OWNER" to="所有者" />
+  <word en="CREATOR" to="制作者" />
+  <word en="ACQUIRED" to="入手日" />
+  <word en="EXPERIENCE" to="体験" />
+  <word en="PERMISSIONS" to="権限" />
+  <word en="YOU CAN" to="あなたの権限" />
+  <word en="MODIFY" to="修正" />
+  <word en="TRANSFER" to="再販・譲渡" />
+  <word en="NEXT OWNER" to="次の所有者" />
+  <word en="who gets it from you" to="あなたから受け取る人" />
+  <word en="ANYONE" to="全員" />
+  <word en="can copy it, no need to ask" to="許可なしでコピーできます" />
+  <word en="GROUP" to="グループ" />
+  <word en="share: modify, move and copy" to="共有：修正・移動・コピー" />
+  <word en="SALE" to="販売" />
+  <word en="FOR SALE" to="販売中" />
+  <word en="PRICE  L$" to="価格  L$" />
+  <word en="Price is L$0: this gives it away" to="価格が L$0 のため、無料で渡すことになります" />
+  <word en="Loading the item" to="アイテムを読み込み中" />
+  <word en="You cannot modify this item: what is locked stays locked" to="このアイテムは修正できません：ロックされた項目は変更できません" />
+  <word en="Changes save as you make them" to="変更はその場で保存されます" />
+  <word en="About Land" to="土地情報" />
+  <word en="ABOUT LAND" to="土地情報" />
+  <word en="COPY SLURL" to="SLURLをコピー" />
+  <word en="Copy this parcel's SLurl" to="この区画のSLurlをコピー" />
+  <word en="Show this parcel on the World Map" to="この区画をワールドマップに表示" />
+  <word en="FOR SALE L$[PRICE]" to="販売中 L$[PRICE]" />
+  <word en="NOT FOR SALE" to="販売対象外" />
+  <word en="(location hidden)" to="（場所は非公開）" />
+  <word en="(hidden)" to="（非公開）" />
+  <word en="Close this tab" to="このタブを閉じる" />
+  <word en="+ ADD" to="+ 追加" />
+  <word en="Add the parcel you are standing on" to="今いる区画を追加" />
+  <word en="You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit." to="このリージョンやその隣にいないため、この区画はここから読み取りも変更もできません。これは前回訪問時の情報です。" />
+  <word en="TELEPORT THERE" to="そこへTP" />
+  <word en="Teleport to this parcel" to="この区画へテレポート" />
+  <word en="SHOW ON MAP" to="マップに表示" />
+  <word en="Show on the World Map" to="ワールドマップに表示" />
+  <word en="This land has changed since your last visit." to="この土地は前回の訪問後に変わっています。" />
+  <word en="No answer from the region yet." to="リージョンからの応答はまだありません。" />
+  <word en="Fetching this parcel..." to="区画を取得中..." />
+  <word en="It may have been split, joined or replaced." to="分割、統合、または置き換えられた可能性があります。" />
+  <word en="Nothing can be changed until it arrives." to="届くまで何も変更できません。" />
+  <word en="SHOW WHAT IS THERE" to="現在の区画を表示" />
+  <word en="Show the parcel now at this place and point the tab at it" to="この場所の現在の区画を表示し、タブをそれに合わせます" />
+  <word en="ASK AGAIN" to="再問合せ" />
+  <word en="Ask the region again" to="リージョンに再び問い合わせる" />
+  <word en="RESIDENTS IN WORLD" to="インワールドの住人" />
+  <word en="L$ PER US$" to="1 US$あたりのL$" />
+  <word en="SIGN-UPS" to="登録者数" />
+  <word en="SL TIME" to="SL時間" />
+  <word en="MARKETPLACE" to="マーケットプレイス" />
+  <word en="[COUNT] listing, [LISTED] listed" to="出品[COUNT]件、公開中[LISTED]件" />
+  <word en="[COUNT] listings, [LISTED] listed" to="出品[COUNT]件、公開中[LISTED]件" />
+  <word en="MINES" to="地雷" />
+  <word en="New game" to="新規ゲーム" />
+  <word en="Size: [SIZE]" to="サイズ：[SIZE]" />
+  <word en="Level: [LEVEL]" to="レベル：[LEVEL]" />
+  <word en="BOOM" to="ドカン" />
+  <word en="CLEARED" to="クリア" />
+  <word en="Small" to="小" />
+  <word en="Medium" to="中" />
+  <word en="Large" to="大" />
+  <word en="Easy" to="簡単" />
+  <word en="Hard" to="難しい" />
+  <word en="Click to reveal, right-click or hold to flag. First click is always safe." to="クリックで開き、右クリックか長押しで旗を立てます。最初のクリックは必ず安全です。" />
+  <word en="Boom! Game over - New Game to try again." to="ドカン！ゲームオーバー。「新規ゲーム」で再挑戦。" />
+  <word en="You win! Time: [SECONDS]s" to="あなたの勝ち！タイム：[SECONDS]秒" />
+  <word en="BEST [SECONDS]s" to="最速 [SECONDS]秒" />
+  <word en="BEST --" to="最速 --" />
+  <word en="WALK / RUN / FLY" to="歩行／走行／飛行" />
+  <word en="Turning left" to="左旋回中" />
+  <word en="Forward" ctx="movement" to="前進" />
+  <word en="Turning right" to="右旋回中" />
+  <word en="Up" ctx="movement" to="上昇" />
+  <word en="Stepping left" to="左へ移動中" />
+  <word en="Back" ctx="movement" to="後退" />
+  <word en="Stepping right" to="右へ移動中" />
+  <word en="Down" ctx="movement" to="下降" />
+  <word en="[MOVES] (until pressed again)" to="[MOVES]（もう一度押すまで）" />
+  <word en="You are sitting." to="座っています。" />
+  <word en="Flying, not moving." to="飛行中、静止しています。" />
+  <word en="Standing still." to="静止しています。" />
+  <word en="HOLD" to="長押し" />
+  <word en="MOMENTARY" to="押下中のみ" />
+  <word en="CAM" to="CAM" />
+  <word en="CAMERA CONTROLS" to="カメラ操作" />
+  <word en="CAMERA" to="カメラ" />
+  <word en="SIZE [SIZE]" to="サイズ [SIZE]" />
+  <word en="Momentary: moves only while held" to="押下中のみ：押している間だけ移動します" />
+  <word en="TOG" to="切替" />
+  <word en="TOGGLE" to="トグル" />
+  <word en="Toggle: press to start, press again to stop" to="トグル：押すと開始、もう一度押すと停止" />
+  <word en="Camera controls" to="カメラ操作" />
+  <word en="SIZE" to="サイズ" />
+  <word en="Next window size" to="次のウィンドウサイズ" />
+  <word en="STAND UP" to="立ち上がる" />
+  <word en="STOP FLYING" to="飛行停止" />
+  <word en="STOP" ctx="movement" to="停止" />
+  <word en="WALK" ctx="movement" to="歩く" />
+  <word en="RUN" ctx="movement" to="走る" />
+  <word en="FLY" ctx="movement" to="飛ぶ" />
+  <word en="Walking mode" to="歩行モード" />
+  <word en="Running mode" to="走行モード" />
+  <word en="Flying mode" to="飛行モード" />
+  <word en="Turn left" to="左旋回" />
+  <word en="Fly forward" to="前へ飛ぶ" />
+  <word en="Run forward" to="前へ走る" />
+  <word en="Walk forward" to="前へ歩く" />
+  <word en="Turn right" to="右旋回" />
+  <word en="Fly up" to="上昇飛行" />
+  <word en="Jump" to="ジャンプ" />
+  <word en="Step left" to="左へ一歩" />
+  <word en="Fly back" to="後ろへ飛ぶ" />
+  <word en="Run back" to="後ろへ走る" />
+  <word en="Walk back" to="後ろへ歩く" />
+  <word en="Step right" to="右へ一歩" />
+  <word en="Fly down" to="下降飛行" />
+  <word en="Crouch" to="しゃがむ" />
+  <word en="TEXT" to="テキスト" />
+  <word en="WRAP" to="折返し" />
+  <word en="STYLE: [NAME]" to="スタイル：[NAME]" />
+  <word en="LOADING NOTECARD..." to="ノートカード読込中..." />
+  <word en="THIS NOTECARD COULD NOT BE LOADED" to="このノートカードは読み込めませんでした" />
+  <word en="[COUNT] / [MAX] characters" to="[COUNT]／[MAX]文字" />
+  <word en="[COUNT] line" to="[COUNT]行" />
+  <word en="[COUNT] lines" to="[COUNT]行" />
+  <word en="[COUNT] embedded item" to="埋め込みアイテム[COUNT]件" />
+  <word en="[COUNT] embedded items" to="埋め込みアイテム[COUNT]件" />
+  <word en="unsaved changes" to="未保存の変更" />
+  <word en="saved" to="保存済み" />
+  <word en="Nothing to save" to="保存する変更なし" />
+  <word en="EDIT OUTSIDE" to="外部で編集" />
+  <word en="In your text editor" to="テキストエディタで" />
+  <word en="Move it to the trash" to="ごみ箱へ移動" />
+  <word en="Not for this notecard" to="このノートカードは対象外" />
+  <word en="The notecard could not be loaded" to="ノートカードを読み込めませんでした" />
+  <word en="Fetching the notecard" to="ノートカードを取得中" />
+  <word en="You do not have permission to edit this notecard" to="このノートカードを編集する権限がありません" />
+  <word en="You have unsaved changes" to="未保存の変更があります" />
+  <word en="Notecard loaded" to="ノートカードを読み込みました" />
+  <word en="Nearby" to="近く" />
+  <word en="Friends" to="フレンド" />
+  <word en="Groups" to="グループ" />
+  <word en="Blocked" to="ブロック中" />
+  <word en="Distance" to="距離" />
+  <word en="Recent speakers" to="最近の発言者" />
+  <word en="Recent arrival" to="最近来た順" />
+  <word en="Age" to="年齢" />
+  <word en="Most recent" to="新しい順" />
+  <word en="Type" to="種類" />
+  <word en="SORT BY" to="並べ替え" />
+  <word en="RANGE" to="範囲" />
+  <word en="People icons" to="人のアイコン" />
+  <word en="Group icons" to="グループのアイコン" />
+  <word en="Usernames" to="ユーザー名" />
+  <word en="Permissions you have granted" to="付与した権限" />
+  <word en="Radar" to="レーダー" />
+  <word en="Conversation log" to="会話ログ" />
+  <word en="[COUNT] within [RANGE] m" to="[RANGE] m以内に[COUNT]人" />
+  <word en="Add friend" to="フレンド追加" />
+  <word en="[COUNT] of [TOTAL] online" to="[TOTAL]人中[COUNT]人がオンライン" />
+  <word en="Create" to="作成" />
+  <word en="[COUNT] of [LIMIT] groups" to="グループ [COUNT]／[LIMIT]" />
+  <word en="People you talked to or stood near lately" to="最近話した人や近くにいた人" />
+  <word en="Block resident" to="住人をブロック" />
+  <word en="Block object" to="オブジェクトをブロック" />
+  <word en="[COUNT] of [LIMIT]" to="[COUNT]／[LIMIT]" />
+  <word en="Filter groups" to="グループを絞り込み" />
+  <word en="Filter blocked" to="ブロック中を絞り込み" />
+  <word en="Filter people" to="人物を絞り込み" />
+  <word en="Rotate" to="回転" />
+  <word en="Rings" to="リング" />
+  <word en="Parcel lines" to="区画線" />
+  <word en="rings every [RANGE] m" to="[RANGE] mごとのリング" />
+  <word en="Pay" to="支払う" />
+  <word en="Offer TP" to="TPオファー" />
+  <word en="Request TP" to="TPリクエスト" />
+  <word en="Share" to="共有" />
+  <word en="[RANGE] m away" to="[RANGE] m先" />
+  <word en="account [AGE] old" to="アカウント歴 [AGE]" />
+  <word en="here [TIME]" to="滞在 [TIME]" />
+  <word en="last seen [TIME] ago" to="最終確認：[TIME]前" />
+  <word en="WHAT YOU SHARE WITH THEM" to="相手に許可していること" />
+  <word en="See when I am online" to="自分のオンライン状況を表示" />
+  <word en="See me on the map" to="マップで自分を表示" />
+  <word en="Edit my objects" to="自分のオブジェクトを編集" />
+  <word en="Remove friend" to="フレンド削除" />
+  <word en="Invite to group" to="グループに招待" />
+  <word en="Unblock" to="ブロック解除" />
+  <word en="Block" to="ブロック" />
+  <word en="copy key" to="キーコピー" />
+  <word en="No group is active, so no group tag shows beside your name." to="アクティブなグループがないため、名前の横にグループタグは表示されません。" />
+  <word en="Activate none" to="すべて解除" />
+  <word en="1 member" to="メンバー1人" />
+  <word en="Info" to="情報" />
+  <word en="YOUR SETTINGS FOR THIS GROUP" to="このグループの自分の設定" />
+  <word en="Leave group" to="グループを脱退" />
+  <word en="WHAT IS BLOCKED" to="ブロックする内容" />
+  <word en="Voice" to="ボイス" />
+  <word en="Text chat" to="テキストチャット" />
+  <word en="Particles" to="パーティクル" />
+  <word en="Object sounds" to="オブジェクトの音" />
+  <word en="No one is near you." to="近くには誰もいません。" />
+  <word en="You have no friends yet." to="まだフレンドがいません。" />
+  <word en="You are not in any groups." to="どのグループにも参加していません。" />
+  <word en="No one yet." to="まだ誰もいません。" />
+  <word en="Nobody is blocked." to="ブロックしている相手はいません。" />
+  <word en="Nothing matches the filter." to="フィルタに一致する物はありません。" />
+  <word en="ONLINE" to="オンライン" />
+  <word en="OFFLINE" to="オフライン" />
+  <word en="Can see when you are online" to="あなたのオンライン状況を確認できます" />
+  <word en="Can see you on the map" to="マップであなたを確認できます" />
+  <word en="Can edit your objects" to="あなたのオブジェクトを編集できます" />
+  <word en="[PERMISSION]: no" to="[PERMISSION]：不可" />
+  <word en="active" to="有効" />
+  <word en="sounds" to="サウンド" />
+  <word en="particles" to="パーティクル" />
+  <word en="text" to="テキスト" />
+  <word en="voice" to="ボイス" />
+  <word en="Resident" to="住人" />
+  <word en="External" to="外部" />
+  <word en="View" to="表示" />
+  <word en="Copied avatar key" to="アバターキーをコピーしました" />
+  <word en="Visited" to="訪問履歴" />
+  <word en="Here" to="現在地" />
+  <word en="sorted by name" to="名前順" />
+  <word en="sorted by distance" to="距離順" />
+  <word en="sorted by newest" to="新しい順" />
+  <word en="Sorted by name" to="名前順" />
+  <word en="Sorted by distance" to="距離順" />
+  <word en="Sorted by newest" to="新しい順" />
+  <word en="Today" to="今日" />
+  <word en="Yesterday" to="昨日" />
+  <word en="Last 7 days" to="過去7日間" />
+  <word en="Older" to="それ以前" />
+  <word en="here" to="ここ" />
+  <word en="Favorites" to="お気に入り" />
+  <word en="finding where it is..." to="場所を確認中..." />
+  <word en="New folder" to="新規フォルダ" />
+  <word en="Landmark the place you are in" to="今いる場所のランドマークを作成" />
+  <word en="Sort" to="並べ替え" />
+  <word en="All" to="すべて" />
+  <word en="1 landmark" to="ランドマーク1件" />
+  <word en="[COUNT] landmarks" to="ランドマーク[COUNT]件" />
+  <word en="1 visited" to="訪問1件" />
+  <word en="[COUNT] visited" to="訪問[COUNT]件" />
+  <word en="The place you are in" to="今いる場所" />
+  <word en="Edit" to="編集" />
+  <word en="Landmark this" to="ここを登録" />
+  <word en="Remove" to="削除" />
+  <word en="No landmarks yet. Use + to landmark the place you are in." to="ランドマークがありません。+ で今いる場所を登録できます。" />
+  <word en="No landmarks match." to="一致するランドマークはありません。" />
+  <word en="Nothing visited yet." to="訪問履歴はまだありません。" />
+  <word en="Nothing visited matches." to="一致する訪問履歴はありません。" />
+  <word en="Confirm clear history" to="履歴消去を確定" />
+  <word en="Folder" to="フォルダ" />
+  <word en="Visited" ctx="date line" to="訪問日時" />
+  <word en="Position" to="位置" />
+  <word en="Confirm remove" to="削除を確定" />
+  <word en="A place can be landmarked only where you are standing now" to="ランドマークは今いる場所にしか作成できません" />
+  <word en="Waiting for the parcel..." to="区画を待っています..." />
+  <word en="Group owned" to="グループ所有" />
+  <word en="Owner" to="所有者" />
+  <word en="Area" to="面積" />
+  <word en="Prims" to="プリム" />
+  <word en="[USED] of [MAX]" to="[USED]／[MAX]" />
+  <word en="For sale" to="販売" />
+  <word en="No" to="いいえ" />
+  <word en="Fly" to="飛行" />
+  <word en="Build" to="制作" />
+  <word en="Push" to="プッシュ" />
+  <word en="Damage" to="ダメージ" />
+  <word en="See avatars" to="アバター閲覧" />
+  <word en="Safe" to="安全" />
+  <word en="Landmark here" to="ここを登録" />
+  <word en="Parcel info" to="区画情報" />
+  <word en="Landmarked" to="ランドマークに登録済み" />
+  <word en="Search places" to="場所を検索" />
+  <word en="Teleporting to [NAME]" to="[NAME]へテレポート中" />
+  <word en="Where this landmark is has not loaded yet" to="このランドマークの場所はまだ読み込まれていません" />
+  <word en="Link copied" to="リンクをコピーしました" />
+  <word en="Landmark moved to the trash" to="ランドマークをごみ箱に移動しました" />
+  <word en="Removed from the history" to="履歴から削除しました" />
+  <word en="History cleared" to="履歴を消去しました" />
+  <word en="This place is already a landmark" to="この場所はすでにランドマークがあります" />
+  <word en="Landmark created" to="ランドマークを作成しました" />
+  <word en="Removed from the favourites bar" to="お気に入りバーから削除しました" />
+  <word en="Added to the favourites bar" to="お気に入りバーに追加しました" />
+  <word en="Folder created" to="フォルダを作成しました" />
+  <word en="(none)" to="（なし）" />
+  <word en="Public" to="公共" />
+  <word en="[AVAILABLE] available, [ALLOCATED] allocated" to="利用可能[AVAILABLE]、割当[ALLOCATED]" />
+  <word en="All residents" to="全住人" />
+  <word en="Off" to="オフ" />
+  <word en="On" to="オン" />
+  <word en="Can be changed" to="変更可能" />
+  <word en="Cannot be changed" to="変更不可" />
+  <word en="Cannot be resold" to="再販不可" />
+  <word en="Can be resold" to="再販可能" />
+  <word en="Not for sale" to="販売対象外" />
+  <word en="Anyone" to="全員" />
+  <word en="(unnamed)" to="（名前なし）" />
+  <word en="[BILLABLE] of [ACTUAL] m2" to="[ACTUAL] m2中[BILLABLE]" />
+  <word en="This place's details are not available from the server right now." to="現在、この場所の詳細はサーバーから取得できません。" />
+  <word en="Loading the details..." to="詳細を読み込み中..." />
+  <word en="YOU ARE HERE" to="現在地" />
+  <word en="Edit landmark" to="ランドマーク編集" />
+  <word en="Create pick" to="ピックを作成" />
+  <word en="My landmark" to="自分のランドマーク" />
+  <word en="Notes" to="ノート" />
+  <word en="No notes." to="ノートはありません。" />
+  <word en="unknown" to="不明" />
+  <word en="Made [DATE] by [NAME]" to="[DATE]に[NAME]が作成" />
+  <word en="Revert" to="元に戻す" />
+  <word en="Parcel" to="区画" />
+  <word en="[COUNT] of 8 allowed" to="8件中[COUNT]件許可" />
+  <word en="[AREA], traffic [TRAFFIC]" to="[AREA]、トラフィック [TRAFFIC]" />
+  <word en="Traffic" to="トラフィック" />
+  <word en="Terraform" to="地形編集" />
+  <word en="Subdivide" to="再分割" />
+  <word en="Resale" to="再販" />
+  <word en="Sale to" to="販売先" />
+  <word en="Region and estate" to="リージョンと不動産" />
+  <word en="Region" to="リージョン" />
+  <word en="Rating" to="区分" />
+  <word en="Estate" to="不動産" />
+  <word en="Estate rating" to="不動産の区分" />
+  <word en="Estate owner" to="不動産の所有者" />
+  <word en="No covenant for this estate." to="この不動産に約款はありません。" />
+  <word en="Loading the covenant..." to="約款を読み込み中..." />
+  <word en="Covenant" to="約款" />
+  <word en="PLACE" to="場所" />
+  <word en="VISITED PLACE" to="訪問した場所" />
+  <word en="Landmark saved" to="ランドマークを保存しました" />
+  <word en="System default" to="システム標準" />
+  <word en="12-hour clock" to="12時間表示" />
+  <word en="24-hour clock" to="24時間表示" />
+  <word en="General, Moderate, Adult" to="全般、Moderate、アダルト" />
+  <word en="General and Moderate" to="全般とModerate" />
+  <word en="Show briefly" to="短時間表示" />
+  <word en="No group tags" to="グループタグなし" />
+  <word en="Only my group tag" to="自分のグループタグのみ" />
+  <word en="All group tags" to="すべてのグループタグ" />
+  <word en="Starts local chat" to="ローカルチャットを開始" />
+  <word en="Affects movement (i.e. WASD)" to="移動に使う（WASDなど）" />
+  <word en="2 minutes" to="2分" />
+  <word en="5 minutes" to="5分" />
+  <word en="10 minutes" to="10分" />
+  <word en="30 minutes" to="30分" />
+  <word en="never" to="しない" />
+  <word en="Use the default system browser for all links" to="すべてのリンクを既定のブラウザーで開く" />
+  <word en="Use the built-in browser for Second Life links only" to="Second Lifeのリンクのみ内蔵ブラウザーで開く" />
+  <word en="Use the built-in browser for all links" to="すべてのリンクを内蔵ブラウザーで開く" />
+  <word en="No Authentication" to="認証なし" />
+  <word en="Username/Password" to="ユーザー名/パスワード" />
+  <word en="Do not proxy" to="プロキシを使用しない" />
+  <word en="Use HTTP Proxy" to="HTTP プロキシを使う" />
+  <word en="Use SOCKS 5 Proxy" to="SOCKS 5 プロキシを使う" />
+  <word en="Nearby chat" to="近くのチャット" />
+  <word en="Separate window" to="別ウィンドウ" />
+  <word en="Limit by complexity" to="複雑度で制限" />
+  <word en="Always show friends" to="フレンドは常に表示" />
+  <word en="Only show friends" to="フレンドのみ表示" />
+  <word en="Disabled" to="無効" />
+  <word en="FXAA" to="FXAA" />
+  <word en="SMAA" to="SMAA" />
+  <word en="Low" to="低" />
+  <word en="High" to="高" />
+  <word en="Ultra" to="ウルトラ" />
+  <word en="None" to="なし" />
+  <word en="Sun/Moon" to="太陽／月" />
+  <word en="Sun/Moon + Projectors" to="太陽／月＋プロジェクター" />
+  <word en="Sky and clouds" to="空と雲" />
+  <word en="+ terrain" to="+ 地形" />
+  <word en="+ water" to="+ 水" />
+  <word en="Everything" to="すべて" />
+  <word en="Once" to="1回" />
+  <word en="Static" to="静的" />
+  <word en="Static and dynamic" to="静的と動的" />
+  <word en="Realtime" to="リアルタイム" />
+  <word en="1 (sky only)" to="1（空のみ）" />
+  <word en="Khronos Neutral" to="Khronos Neutral" />
+  <word en="ACES" to="ACES" />
+  <word en="Hable (Uncharted 2)" to="Hable (Uncharted 2)" />
+  <word en="Uchimura" to="Uchimura" />
+  <word en="ACES (Fast)" to="ACES（高速）" />
+  <word en="AgX" to="AgX" />
+  <word en="Camera position" to="カメラの位置" />
+  <word en="Avatar position" to="アバターの位置" />
+  <word en="Never" to="しない" />
+  <word en="Always" to="常時" />
+  <word en="Ask" to="確認する" />
+  <word en="Worn HUDs only" to="装着中のHUDのみ" />
+  <word en="Owned objects" to="自分のオブジェクト" />
+  <word en="Friends' objects" to="フレンドのオブジェクト" />
+  <word en="Group objects" to="グループのオブジェクト" />
+  <word en="Landowner objects" to="土地所有者のオブジェクト" />
+  <word en="Anyone's objects" to="全員のオブジェクト" />
+  <word en="All MOAP" to="すべてのMOAP" />
+  <word en="Moderate" to="中程度" />
+  <word en="Max" to="最大" />
+  <word en="Open Conversations window" to="会話ウィンドウを開く" />
+  <word en="Pop up the message" to="メッセージをポップアップ" />
+  <word en="Flash toolbar button" to="ツールバーボタンを点滅" />
+  <word en="No action" to="何もしない" />
+  <word en="Log and transcripts" to="ログと会話記録" />
+  <word en="Log only" to="ログのみ" />
+  <word en="No log or transcripts" to="ログも記録もなし" />
+  <word en="Automatic" to="自動" />
+  <word en="Default" to="デフォルト" />
+  <word en="Language (restart)" to="言語（要再起動）" />
+  <word en="Time format" to="時刻の形式" />
+  <word en="Content I want to access" to="アクセスするコンテンツ" />
+  <word en="Show favorite locations on the login screen" to="お気に入りの場所をログイン画面に表示" />
+  <word en="Name tags" to="ネームタグ" />
+  <word en="My name" to="自分の名前" />
+  <word en="Show username, like bobsmith123" to="bobsmith123のようなユーザー名を表示" />
+  <word en="Display names" to="表示名" />
+  <word en="Check to use display names in chat, IM, name tags, etc." to="チャット、IM、ネームタグなどで表示名を使う場合はオンにします" />
+  <word en="Highlight friends" to="フレンドを強調表示" />
+  <word en="Highlight the name tags of your friends" to="フレンドのネームタグを強調表示します" />
+  <word en="Group titles" to="グループの肩書" />
+  <word en="Pressing letter keys" to="文字キーを押したとき" />
+  <word en="Away timeout" to="退席までの時間" />
+  <word en="Do Not Disturb response" to="着信拒否の応答" />
+  <word en="Maximum bandwidth (kbps)" to="最大帯域幅 (kbps)" />
+  <word en="Use a custom port" to="ポートを指定する" />
+  <word en="Port number" to="ポート番号" />
+  <word en="Open web links in" to="Webリンクを開く方法" />
+  <word en="Enable JavaScript" to="JavaScriptを有効化" />
+  <word en="Use an HTTP proxy for web pages" to="WebページにHTTPプロキシを使う" />
+  <word en="Address" to="アドレス" />
+  <word en="The DNS name or IP address of the HTTP proxy you would like to use." to="使用する HTTP プロキシの DNS 名または IP アドレス。" />
+  <word en="Port" to="ポート" />
+  <word en="The port of the HTTP proxy you would like to use." to="使用する HTTP プロキシのポート。" />
+  <word en="Use a SOCKS 5 proxy for UDP traffic" to="UDP通信にSOCKS 5プロキシを使う" />
+  <word en="Host" to="ホスト" />
+  <word en="The DNS name or IP address of the SOCKS 5 proxy you would like to use." to="使用する SOCKS 5 プロキシの DNS 名または IP アドレス。" />
+  <word en="The port of the SOCKS 5 proxy you would like to use." to="使用する SOCKS 5 プロキシのポート。" />
+  <word en="SOCKS authentication" to="SOCKS認証" />
+  <word en="Other web traffic" to="その他のWeb通信" />
+  <word en="SOCKS login" to="SOCKSログイン" />
+  <word en="Open Engine network settings" to="Engineのネットワーク設定を開く" />
+  <word en="Cache size (MB)" to="キャッシュ容量 (MB)" />
+  <word en="Cache location" to="キャッシュの場所" />
+  <word en="Clear cache" to="キャッシュを削除" />
+  <word en="Move cache folder..." to="キャッシュを移動..." />
+  <word en="Default location" to="既定の場所" />
+  <word en="Allow multiple viewers" to="複数のビューワ起動を許可" />
+  <word en="Show grid selection at login" to="ログイン時にグリッド選択を表示" />
+  <word en="Show the Advanced menu" to="アドバンスメニューを表示" />
+  <word en="Show the Develop menu" to="開発メニューを表示" />
+  <word en="Show script errors" to="スクリプトエラーを表示" />
+  <word en="Show them in" to="表示場所" />
+  <word en="Remembered usernames" to="記録済みのユーザー名" />
+  <word en="Default creation permissions" to="デフォルトの作成権限" />
+  <word en="Graphics quality" to="グラフィック品質" />
+  <word en="Save preset" to="プリセット保存" />
+  <word en="Load preset" to="プリセット読込" />
+  <word en="Delete preset" to="プリセット削除" />
+  <word en="Reset to recommended" to="推奨設定にリセット" />
+  <word en="Draw distance (m)" to="描画距離 (m)" />
+  <word en="Avatar display" to="アバター表示" />
+  <word en="Maximum avatar complexity" to="アバター最大複雑度" />
+  <word en="Controls at what point a visually complex avatar is drawn as a JellyDoll" to="複雑なアバターがどの時点でJellyDollとして描画されるかを制御します" />
+  <word en="Maximum fully drawn avatars" to="完全描画するアバター数" />
+  <word en="Exceptions" to="例外" />
+  <word en="S24 Tune-Up" to="S24 Tune-Up" />
+  <word en="Brightness (exposure)" to="明るさ（露出）" />
+  <word en="Terrain mesh detail" to="地形メッシュの詳細" />
+  <word en="Trees" to="木" />
+  <word en="Flexiprims" to="フレキシプリム" />
+  <word en="Avatar detail" to="アバターの詳細" />
+  <word en="Avatar physics" to="アバターの物理演算" />
+  <word en="Sky" to="空" />
+  <word en="Maximum particles" to="最大パーティクル数" />
+  <word en="Maximum texture resolution" to="テクスチャ最大解像度" />
+  <word en="Maximum resolution for 'level of detail' textures" to="LODテクスチャの最大解像度" />
+  <word en="Anisotropic filtering" to="異方性フィルタリング" />
+  <word en="0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time" to="0で異方性フィルタリングは無効。値が高いほど斜めの角度で鮮明になりますが、GPU時間が増えます" />
+  <word en="BC7 texture compression" to="BC7テクスチャ圧縮" />
+  <word en="Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental." to="GPUでのリアルタイムBC7テクスチャ圧縮です。フレーム時間への影響を最小限に抑え、VRAM使用量を約4分の1に削減します。新たに読込・再デコードされるテクスチャに適用され、再起動は不要です。実験的機能です。" />
+  <word en="VSync" to="垂直同期" />
+  <word en="Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance." to="フレームレートをモニターのリフレッシュレートに同期させ、スムーズなパフォーマンスを実現します。" />
+  <word en="Antialiasing" to="アンチエイリアス" />
+  <word en="Antialiasing quality" to="アンチエイリアス品質" />
+  <word en="Sharpening (CAS, 100% scale)" to="シャープ化（CAS、100%時）" />
+  <word en="Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead." to="レンダースケール100%でのシャープ化です。100%未満ではグレー表示になります。代わりにS24 Engineの「シャープ化（FSR、100%未満）」を使ってください。" />
+  <word en="Maximum nearby lights" to="周囲の光源の最大数" />
+  <word en="Transparent water" to="透明な水" />
+  <word en="Ambient occlusion (SSAO)" to="環境遮蔽 (SSAO)" />
+  <word en="Depth of field" to="被写界深度（DoF）" />
+  <word en="Render Depth of Field." to="被写界深度を描画します。" />
+  <word en="HDR and emissive" to="HDRと発光" />
+  <word en="Shadows" to="影" />
+  <word en="Post process quality" to="ポストプロセス品質" />
+  <word en="Screen space reflections" to="スクリーンスペース反射" />
+  <word en="Reflection content" to="反射の内容" />
+  <word en="Update mode" to="更新モード" />
+  <word en="Cube slots" to="キューブ枠数" />
+  <word en="Box probes" to="ボックスプローブ" />
+  <word en="Mirrors" to="ミラー" />
+  <word en="Mirror resolution" to="ミラー解像度" />
+  <word en="Mirror update rate" to="ミラー更新頻度" />
+  <word en="Tone mapper" to="トーンマッパー" />
+  <word en="Tone mapping mix" to="トーンマップの混合" />
+  <word en="Mix between linear and tone mapped colors" to="リニア色とトーンマップ後の色を混合します" />
+  <word en="Rendering" to="レンダリング" />
+  <word en="Reflections" to="反射" />
+  <word en="Environment" to="環境" />
+  <word en="All volume" to="全体の音量" />
+  <word en="Buttons" to="ボタン" />
+  <word en="Ambient" to="環境音" />
+  <word en="Effects" to="効果音" />
+  <word en="Music" to="音楽" />
+  <word en="Media" to="メディア" />
+  <word en="Mute all" to="すべてミュート" />
+  <word en="Mute buttons" to="ボタン音をミュート" />
+  <word en="Mute ambient" to="環境音をミュート" />
+  <word en="Mute effects" to="効果音をミュート" />
+  <word en="Mute music" to="音楽をミュート" />
+  <word en="Mute media" to="メディアをミュート" />
+  <word en="Mute voice" to="ボイスをミュート" />
+  <word en="Streaming music" to="音楽配信" />
+  <word en="Streaming media" to="メディア配信" />
+  <word en="Voice chat" to="ボイスチャット" />
+  <word en="Mute when the window is minimized" to="ウィンドウ最小化時はミュート" />
+  <word en="Sound theme" to="サウンドテーマ" />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="インターフェースの効果音です。Second Life標準の音か、S24の2種類のセットから選びます。" />
+  <word en="Hear media and sounds from" to="メディアと音を聞く位置" />
+  <word en="Auto-play media" to="メディア自動再生" />
+  <word en="First click on media" to="メディアの最初のクリック" />
+  <word en="This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones." to="読み込み済みのメディアのうち、操作前にフォーカス用の最初のクリックが不要なものを指定します。クリックはフォーカス操作を省いて直接メディアに渡されます。各選択肢はそれより前の選択肢の内容も含みます。" />
+  <word en="Play media attached to other avatars" to="他のアバターのメディアを再生" />
+  <word en="Uncheck this to hide media attached to other avatars nearby" to="オフにすると、近くの他のアバターに装着されたメディアを非表示にします" />
+  <word en="Auto-play media on your HUD" to="HUDのメディアを自動再生" />
+  <word en="Uncheck this to make HUDs follow the standard media auto-play setting" to="オフにすると、HUDも通常のメディア自動再生の設定に従います" />
+  <word en="Doppler effect" to="ドップラー効果" />
+  <word en="How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off." to="動く音の音程変化の強さです。1が標準、0でドップラー効果はオフになります。" />
+  <word en="Distance falloff" to="距離減衰" />
+  <word en="How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster." to="距離に応じて音が小さくなる速さです。1が標準、0は減衰なし、大きいほど速く減衰します。" />
+  <word en="Underwater falloff" to="水中の減衰" />
+  <word en="Distance falloff while the camera is underwater. 5 is normal." to="カメラが水中にあるときの距離減衰です。5が標準です。" />
+  <word en="Equalizer" to="イコライザー" />
+  <word en="Enable voice chat" to="ボイスチャットを有効化" />
+  <word en="Microphone noise suppression" to="マイクのノイズ抑制" />
+  <word en="Hear voice from" to="ボイスを聞く位置" />
+  <word en="Move avatar lips when speaking" to="発言時にアバターの口を動かす" />
+  <word en="Toggle speak with the toolbar button" to="ツールバーボタンで発話を切替" />
+  <word en="When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down." to="切替モードでは、トリガーキーを1回押して離すとマイクのオン／オフが切り替わります。切替モードでない場合、トリガーを押している間だけ声が送信されます。" />
+  <word en="Play sounds from gestures" to="ジェスチャーの音を再生" />
+  <word en="Check this to hear sounds from gestures" to="オンにするとジェスチャーの音が聞こえます" />
+  <word en="Echo cancellation" to="エコーキャンセル" />
+  <word en="Check to enable voice echo cancellation" to="オンにするとボイスのエコーキャンセルが有効になります" />
+  <word en="Automatic gain control" to="自動ゲイン調整" />
+  <word en="Check to enable automatic gain control" to="オンにすると自動ゲイン調整が有効になります" />
+  <word en="Show voice dot above avatars" to="アバター上にボイスドット表示" />
+  <word en="Check to show voice dot indicator above avatars" to="オンにするとアバターの上にボイスドットを表示します" />
+  <word en="Stop capture while muted" to="ミュート中は録音を停止" />
+  <word en="Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode." to="オンにするとミュート中はマイク入力を停止します。ミュート解除時に雑音が出ることがありますが、Bluetooth機器が常に通話モードになるのを防ぎます。" />
+  <word en="Microphone" to="マイク" />
+  <word en="Speakers or headset" to="スピーカー／ヘッドセット" />
+  <word en="Microphone level" to="マイク音量" />
+  <word en="New conversations window (restart)" to="新しい会話ウィンドウ（要再起動）" />
+  <word en="Off brings back the classic conversations window. Takes effect after a restart." to="オフにすると従来の会話ウィンドウに戻ります。再起動後に反映されます。" />
+  <word en="Font size" to="文字の大きさ" />
+  <word en="Bubble chat" to="吹き出しチャット" />
+  <word en="Auto-complete gestures in nearby chat" to="近くのチャットでジェスチャー補完" />
+  <word en="Typing animation when chatting" to="チャット入力中のアニメーション" />
+  <word en="FriendIM" to="フレンドのIM" />
+  <word en="NonFriendIM" to="フレンド以外のIM" />
+  <word en="ConferenceIM" to="複数人チャットのIM" />
+  <word en="GroupChat" to="グループチャット" />
+  <word en="NearbyChat" to="近くのチャット" />
+  <word en="ObjectIM" to="オブジェクトのIM" />
+  <word en="GroupChatIM" to="グループチャットのIM" />
+  <word en="NearbyChatIM" to="近くのチャット" />
+  <word en="New conversation" to="新しい会話" />
+  <word en="Incoming voice call" to="ボイス着信" />
+  <word en="Teleport offer" to="テレポートのオファー" />
+  <word en="Inventory offer" to="持ち物のオファー" />
+  <word en="Chat mention" to="チャットのメンション" />
+  <word en="When I spend L$" to="L$を支払ったとき" />
+  <word en="When I get L$" to="L$を受け取ったとき" />
+  <word en="When friends log in or out" to="フレンドのログイン／ログアウト時" />
+  <word en="Pop-up messages" to="ポップアップメッセージ" />
+  <word en="Only friends and groups can call or IM me" to="フレンドとグループのみ通話・IM可" />
+  <word en="Reject unsolicited group conversations" to="迷惑なグループ会話を拒否" />
+  <word en="Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected." to="フレンド以外からの臨時・複数人チャットや通話の招待のうち、参加中のグループの実際のセッションではないものを拒否します。ボットがあなたを勝手にグループ風の会話に追加する嫌がらせの抜け道を塞ぎます。所属グループの正規のグループチャットや、個人からの直接のIM・通話には一切影響しません。" />
+  <word en="Location" to="保存場所" />
+  <word en="Choose folder..." to="フォルダーを選択..." />
+  <word en="Clear log..." to="ログを消去..." />
+  <word en="Delete transcripts..." to="会話記録を削除..." />
+  <word en="Translation" to="翻訳" />
+  <word en="Auto-replace" to="自動置換" />
+  <word en="Spell checking" to="スペルチェック" />
+  <word en="Camera lag" to="カメラの遅れ" />
+  <word en="Smoothing" to="スムージング" />
+  <word en="Zoom time" to="ズーム時間" />
+  <word en="Disable camera constraints" to="カメラ制限を解除" />
+  <word en="Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance." to="カメラの制限を解除し、描画距離に関係なく全方向に自由に動かせるようにします。" />
+  <word en="Move the camera when building" to="建築時にカメラを移動" />
+  <word en="Use automatic camera positioning when entering and exiting edit mode" to="編集モードの開始・終了時にカメラを自動で配置します" />
+  <word en="Move the camera in Appearance" to="容姿の編集時にカメラを移動" />
+  <word en="Use automatic camera positioning while in edit mode" to="編集モード中にカメラを自動で配置します" />
+  <word en="Advanced camera offsets" to="カメラオフセット詳細設定" />
+  <word en="Sensitivity" to="感度" />
+  <word en="Invert" to="反転" />
+  <word en="Mouse warp" to="マウスワープ" />
+  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="Altズーム中やマウスルック中に、マウスを画面中央に移動させるかを制御します。" />
+  <word en="Show me in mouselook" to="マウスルックで自分を表示" />
+  <word en="Show crosshairs" to="照準を表示" />
+  <word en="Vertical" to="縦" />
+  <word en="Horizontal" to="横" />
+  <word en="Arrow keys always move me in chat" to="矢印キーはチャット中も移動に使う" />
+  <word en="Tap, tap, hold to run" to="2回押して長押しで走る" />
+  <word en="Hold jump or crouch to start or stop flying" to="ジャンプ／しゃがむ長押しで飛行切替" />
+  <word en="Play sound on collisions" to="衝突時に音を鳴らす" />
+  <word en="Keyboard bindings" to="キー割り当て" />
+  <word en="Game controller" to="ゲームコントローラー" />
+  <word en="Other devices" to="その他のデバイス" />
+  <word en="S24 skin (restart)" to="S24スキン（要再起動）" />
+  <word en="Interface size" to="画面UIの大きさ" />
+  <word en="HUD scale" to="HUDの倍率" />
+  <word en="Borderless window" to="枠なしウィンドウ" />
+  <word en="Enable borderless window (no titlebar/frame). Requires restart to take effect." to="枠なしウィンドウ（タイトルバー・枠なし）を有効にします。反映には再起動が必要です。" />
+  <word en="Active window opacity" to="操作中ウィンドウの不透明度" />
+  <word en="Inactive window opacity" to="非操作ウィンドウの不透明度" />
+  <word en="Name tag background opacity" to="ネームタグ背景の不透明度" />
+  <word en="Choose name tag opacity" to="ネームタグの不透明度を選択します" />
+  <word en="My selection beam" to="自分の選択ビーム" />
+  <word en="My chat" to="自分のチャット" />
+  <word en="Other avatars" to="他のアバター" />
+  <word en="System" to="システム" />
+  <word en="Script errors" to="スクリプトエラー" />
+  <word en="Direct chat" to="直接チャット" />
+  <word en="Owner say" to="オーナーへの発言" />
+  <word en="Links" to="リンク" />
+  <word en="Mentions" to="メンション" />
+  <word en="Mentions of me" to="自分へのメンション" />
+  <word en="Mentions of others" to="他人へのメンション" />
+  <word en="Friend name highlight" to="フレンド名の強調色" />
+  <word en="Name tag background" to="ネームタグの背景" />
+  <word en="Switch off microphone when ending calls" to="通話終了時にマイクをオフ" />
+  <word en="Enable LookAt" to="LookAtを有効化" />
+  <word en="Enable tracking cursor position with avatar head's rotation" to="カーソル位置に合わせてアバターの頭が追従して回転します" />
+  <word en="Limit LookAt distance" to="LookAtの距離を制限" />
+  <word en="Limit the look at target's distance by restricting it around the avatar's head" to="視線の対象までの距離を、アバターの頭の周囲に制限します" />
+  <word en="Show selection info pop-ups" to="選択情報のポップアップを表示" />
+  <word en="Display information popups when selecting objects" to="オブジェクトの選択時に情報ポップアップを表示します" />
+  <word en="Show selection beam" to="選択ビームを表示" />
+  <word en="Display visual beam effect when grabbing or editing objects" to="オブジェクトをつかむ／編集するときにビーム効果を表示します" />
+  <word en="Enable Discord integration" to="Discord連携を有効化" />
+  <word en="Show avatar name" to="アバター名を表示" />
+  <word en="Show location" to="現在地を表示" />
+  <word en="Block list" to="ブロックリスト" />
+  <word en="Clear web history" to="Web履歴を消去" />
+  <word en="Field of view (deg)" to="視野角（度）" />
+  <word en="Vertical camera field of view for DoF effect (in degrees)" to="被写界深度効果の垂直方向のカメラ視野角（度）" />
+  <word en="f-number" to="F値" />
+  <word en="Camera f-number value for DoF effect" to="被写界深度効果のカメラのF値" />
+  <word en="Focal length (mm)" to="焦点距離 (mm)" />
+  <word en="Camera focal length for DoF effect (in millimeters)" to="被写界深度効果のカメラの焦点距離（ミリメートル）" />
+  <word en="Aspect ratio" to="アスペクト比" />
+  <word en="Camera aspect ratio for DoF effect" to="被写界深度効果のカメラのアスペクト比" />
+  <word en="Focus transition (s)" to="ピント移動時間（秒）" />
+  <word en="Time taken to alter focus from one place to the next" to="ピントが別の場所へ移るのにかかる時間" />
+  <word en="Anaglyph 3D" to="アナグリフ3D" />
+  <word en="Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)" to="赤／シアンのアナグリフ立体3D描画を有効にします（任意）" />
+  <word en="Auto-adjust (recommended)" to="自動調整（推奨）" />
+  <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="カメラの動きに合わせ、注目点に焦点距離を自動で調整します。手動の調整は不要です。" />
+  <word en="Eye separation" to="眼の間隔" />
+  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="瞳孔間距離（メートル。0.065m = 65mmが成人の標準、範囲50-80mm）" />
+  <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="3D効果の強さの倍率（1.0 = 標準、0.5 = 大型モニター向けに半分、1.5 = 強調）" />
+  <word en="Manual focal distance" to="手動の焦点距離" />
+  <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="輻輳距離: 負の値 = 強烈な飛び出し（ウィンドウ違反 - すべての物体が画面の手前）、0m = 画面上、1-6m = 奥行き感が強い最適範囲、&gt;6m = 奥行き感が弱まる。負の値は疲れやすいので、劇的な効果を狙うときに控えめに使ってください。" />
+  <word en="Minimum focal distance" to="最小焦点距離" />
+  <word en="Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users." to="自動焦点の最小距離: 負の値 = 実験的なウィンドウ違反（輻輳点がカメラの後方）、0-4m = 快適な範囲、4m+ = 控えめ。値が低いほど飛び出し効果が増します。既定の4mはほとんどの人に安全です。" />
+  <word en="Focal smoothing" to="焦点の平滑化" />
+  <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="自動焦点の移行の滑らかさ（0.01=即時／ぶれる、0.15=バランス、0.95=非常に滑らか／遅れる）" />
+  <word en="Near clip offset" to="ニアクリップ補正" />
+  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="ニアクリップ面のオフセット（メートル。上級者向け、既定0.01、通常は0付近）" />
+  <word en="FOV multiplier" to="FOV倍率" />
+  <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="ステレオ視錐台の幅の視野角倍率（輻輳には影響しません。輻輳は眼の間隔と焦点距離で決まります）" />
+  <word en="Black and white" to="白黒" />
+  <word en="Apply BW Render Effect." to="白黒の描画効果を適用します。" />
+  <word en="Apply Inversion Of Render." to="描画の色を反転します。" />
+  <word en="Cel shade" to="セルシェード" />
+  <word en="Apply cel shading to the view." to="画面にセルシェーディングを適用します。" />
+  <word en="Pixel interval" to="ピクセル間隔" />
+  <word en="Number of colours divided into cels." to="セルに分ける色の数。" />
+  <word en="Divisor" to="除数" />
+  <word en="Divides the pixel interval to set the size of each colour band." to="ピクセル間隔を割って、各色の帯の大きさを決めます。" />
+  <word en="Vignette" to="周辺減光" />
+  <word en="Darken the edges of the view." to="画面の端を暗くします。" />
+  <word en="Intensity" to="強度" />
+  <word en="Strength of Vignette Effect." to="周辺減光効果の強さ。" />
+  <word en="Night vision" to="暗視" />
+  <word en="Green night-vision effect." to="緑色の暗視効果。" />
+  <word en="Green Multiplier" to="緑の倍率" />
+  <word en="Boost" to="ブースト" />
+  <word en="0-100 Boost To Brightness." to="明るさを0-100で増幅します。" />
+  <word en="Noise scale" to="ノイズ倍率" />
+  <word en="How Much Noise Effect." to="ノイズ効果の量。" />
+  <word en="Edge glow" to="輪郭グロー" />
+  <word en="Apply Sobel Glow Effect." to="Sobelグロー効果を適用します。" />
+  <word en="Edge Detection." to="輪郭検出。" />
+  <word en="Glow Intensity." to="グローの強度。" />
+  <word en="Edge blur" to="輪郭ぼかし" />
+  <word en="Edge Smoothing." to="輪郭の平滑化。" />
+  <word en="Motion blur" to="モーションブラー" />
+  <word en="Apply Motion Blur Effect with Frame Accumulation." to="フレーム蓄積によるモーションブラー効果を適用します。" />
+  <word en="Blur amount" to="ぼかし量" />
+  <word en="0.0 = Maximum trail, 1.0 = No blur" to="0.0 = 残像が最大、1.0 = ぼかしなし" />
+  <word en="RGB twister" to="RGBツイスター" />
+  <word en="Adjust the red, green and blue of the view." to="表示の赤、緑、青を調整します。" />
+  <word en="Red" to="赤" />
+  <word en="Adjust intensity of the red channel." to="赤チャンネルの強度を調整します。" />
+  <word en="Green" to="緑" />
+  <word en="Adjust intensity of the green channel." to="緑チャンネルの強度を調整します。" />
+  <word en="Blue" to="青" />
+  <word en="Adjust intensity of the blue channel." to="青チャンネルの強度を調整します。" />
+  <word en="Global multiplier for RGB adjustments." to="RGB調整全体の倍率。" />
+  <word en="Hue rotation" to="色相回転" />
+  <word en="Rotate the hue of the image (0-360 degrees)." to="画像の色相を回転します（0-360度）。" />
+  <word en="Saturation" to="彩度" />
+  <word en="Adjust the saturation of the image." to="画像の彩度を調整します。" />
+  <word en="Contrast" to="コントラスト" />
+  <word en="Adjust the contrast of the image." to="画像のコントラストを調整します。" />
+  <word en="Gamma" to="ガンマ" />
+  <word en="Apply gamma correction to the image." to="画像にガンマ補正を適用します。" />
+  <word en="Open S24 Engine" to="S24 Engineを開く" />
+  <word en="Performance" to="パフォーマンス" />
+  <word en="Language and region" to="言語と地域" />
+  <word en="Typing, away and busy" to="入力中・退席・着信拒否" />
+  <word en="Bandwidth" to="帯域幅" />
+  <word en="Web" to="Web" />
+  <word en="Proxy" to="プロキシ" />
+  <word en="Network tuning" to="ネットワークの調整" />
+  <word en="Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network." to="確認応答のタイミング、プラグイン、Webエンジンは、S24 Engineの「パフォーマンス」の「ネットワーク」で調整します。" />
+  <word en="Texture cache" to="テクスチャキャッシュ" />
+  <word en="Upload folders" to="アップロード先" />
+  <word en="Startup and menus" to="起動とメニュー" />
+  <word en="Quality and presets" to="品質とプリセット" />
+  <word en="View and avatars" to="表示とアバター" />
+  <word en="Brightness" to="明るさ" />
+  <word en="Level of detail" to="描画詳細度" />
+  <word en="Textures and screen" to="テクスチャと画面" />
+  <word en="Lighting and shadows" to="光源と影" />
+  <word en="Tone mapping" to="トーンマッピング" />
+  <word en="Deeper in S24 Engine" to="S24 Engineの詳細設定" />
+  <word en="Level of detail, shadows, reflections, water and sky have many more controls in the Engine window." to="描画詳細度、影、反射、水、空には、エンジンウィンドウにさらに多くの設定があります。" />
+  <word en="Volume" to="音量" />
+  <word en="Interface sounds" to="インターフェース音" />
+  <word en="Distance and motion" to="距離と動き" />
+  <word en="Equalizer and engine" to="イコライザーとエンジン" />
+  <word en="The streaming audio engine and its equalizers are in the Engine window." to="音声ストリーミングエンジンとそのイコライザーは、エンジンウィンドウにあります。" />
+  <word en="Input and output devices" to="入出力デバイス" />
+  <word en="Display" to="ディスプレイ" />
+  <word en="Chat notifications" to="チャット通知" />
+  <word en="Alert sounds" to="通知音" />
+  <word en="Alerts" to="アラート" />
+  <word en="Who can reach me" to="連絡を受ける相手" />
+  <word en="Conversation logs" to="会話ログ" />
+  <word en="Tools" to="ツール" />
+  <word en="Behaviour" to="動作" />
+  <word en="Head tracking" to="頭の追従" />
+  <word en="Walking and flying" to="歩行と飛行" />
+  <word en="Clicking in the world" to="ワールド内のクリック" />
+  <word en="Keyboard and mouse buttons" to="キーとマウスボタン" />
+  <word en="Game controllers" to="ゲームコントローラー" />
+  <word en="Skin and size" to="スキンと大きさ" />
+  <word en="Windows" to="ウィンドウ" />
+  <word en="Chat and effects" to="チャットと効果" />
+  <word en="Calls and microphone" to="通話とマイク" />
+  <word en="Online status and search" to="オンライン状態と検索" />
+  <word en="Looking and selecting" to="視線と選択" />
+  <word en="Discord" to="Discord" />
+  <word en="Lists and history" to="一覧と履歴" />
+  <word en="The engine room" to="エンジンルーム" />
+  <word en="The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting." to="S24 Engineは奥の深い設定画面です。CPUとメモリ、RAMキャッシュ、シェーダー、影、反射、水、空、音声イコライザー、移動の設定があり、各項目にガイドが付いています。" />
+  <word en="You" to="あなた" />
+  <word en="Network and connection" to="ネットワークと接続" />
+  <word en="Cache and folders" to="キャッシュとフォルダー" />
+  <word en="Quality" to="品質" />
+  <word en="Detail" to="詳細" />
+  <word en="Mixer" to="ミキサー" />
+  <word en="Media and 3D sound" to="メディアと3Dサウンド" />
+  <word en="Chat window" to="チャットウィンドウ" />
+  <word en="Notifications" to="通知" />
+  <word en="Logs and tools" to="ログとツール" />
+  <word en="Camera" to="カメラ" />
+  <word en="Mouse and mouselook" to="マウスとマウスルック" />
+  <word en="Movement" to="移動" />
+  <word en="Keys and controllers" to="キーとコントローラー" />
+  <word en="Interface" to="インターフェース" />
+  <word en="Colours" to="色" />
+  <word en="Who sees what" to="公開範囲" />
+  <word en="Camera effects" to="カメラ効果" />
+  <word en="Visual effects" to="視覚効果" />
+  <word en="S24 Engine" to="S24 Engine" />
+  <word en="Sound and Voice" to="サウンドとボイス" />
+  <word en="Camera and Controls" to="カメラと操作" />
+  <word en="Privacy" to="プライバシー" />
+  <word en="S24 Effects" to="S24 エフェクト" />
+  <word en="Third person" to="三人称視点" />
+  <word en="Editing avatar" to="アバター編集中" />
+  <word en="Sitting" to="着座中" />
+  <word en="Flycam" to="フライカメラ" />
+  <word en="[OLD] gave up that key. It now does [NEW]." to="そのキーは[OLD]から外れ、[NEW]に割り当てられました。" />
+  <word en="No action or key matches the search." to="一致するアクションやキーはありません。" />
+  <word en="Press a key" to="キーを押す" />
+  <word en="Restore defaults..." to="デフォルトに戻す..." />
+  <word en="Restore defaults" to="デフォルトに戻す" />
+  <word en="Show keys with" to="修飾キー表示" />
+  <word en="[MODE], with [KEYS]" to="[MODE]（[KEYS] 併用）" />
+  <word en="Keyboard map" to="キーボードマップ" />
+  <word en="Keys as controller buttons" to="コントローラーボタン用キー" />
+  <word en="Button [NUMBER]" to="ボタン[NUMBER]" />
+  <word en="A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page." to="各モードで、1つのキーの動作は1つです。使用中のキーを割り当てると移し替えられ、元に戻すこともできます。アクションのコントローラー入力は「ゲームコントローラー」ページで設定します。" />
+  <word en="Walking and turning" to="歩行と方向転換" />
+  <word en="Up and down" to="上下" />
+  <word en="Fly, sit and stop" to="飛行・着座・停止" />
+  <word en="Look and zoom" to="視点とズーム" />
+  <word en="Spin and pan" to="回転とパン" />
+  <word en="Chat and voice" to="チャットとボイス" />
+  <word en="Media and interaction" to="メディアと操作" />
+  <word en="Editing the avatar" to="アバターの編集" />
+  <word en="Other" to="その他" />
+  <word en="Walk to" to="歩いて移動" />
+  <word en="Walk to location mouse cursor points to" to="マウスカーソルが指している場所に向かって歩きます。" />
+  <word en="Teleport to" to="テレポート移動" />
+  <word en="Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead" to="マウスカーソルが指す場所にテレポートしますが、すべての場所に直接テレポートできるとは限らないため、代わりに目的地の近くにテレポートする場合があります。" />
+  <word en="Move Forward" to="前に移動" />
+  <word en="Move Backward" to="後ろに移動" />
+  <word en="Left" to="左" />
+  <word en="Right" to="右" />
+  <word en="Strafe Left" to="左へ平行移動" />
+  <word en="Strafe Right" to="右へ平行移動" />
+  <word en="Jump/Up" to="ジャンプ／上昇" />
+  <word en="Toggle Down" to="下降の切り替え" />
+  <word en="Run Forward" to="前に走る" />
+  <word en="Run Backward" to="後ろに走る" />
+  <word en="Run Left" to="左に走る" />
+  <word en="Run Right" to="右に走る" />
+  <word en="Toggle Run" to="常時走行の切り替え" />
+  <word en="Fly/Stop flying" to="飛行／飛行停止" />
+  <word en="Toggle flycam" to="フライカメラ切替" />
+  <word en="Turn flycam on or off" to="フライカメラのオン／オフ" />
+  <word en="Sit/Stand" to="座る／立つ" />
+  <word en="Stop Moving" to="立ち止まる" />
+  <word en="Freeze Position" to="位置を固定" />
+  <word en="Lock avatar position (server-side, prevents movement)" to="アバターの位置をロックします（サーバー側。移動できなくなります）" />
+  <word en="Freeze Animation" to="アニメーション停止" />
+  <word en="Freeze all animations (client-side visual only, for screenshots/machinima)" to="すべてのアニメーションを停止します（自分の画面上のみ。撮影やマシニマ向け）" />
+  <word en="Look Up" to="上を向く" />
+  <word en="Look Down" to="下を向く" />
+  <word en="Camera Forward" to="カメラ前進" />
+  <word en="Camera Backward" to="カメラ後退" />
+  <word en="Camera Forward Fast" to="カメラ高速前進" />
+  <word en="Camera Backward Fast" to="カメラ高速後退" />
+  <word en="Camera Spin Over" to="カメラを上に回す" />
+  <word en="Camera Spin Under" to="カメラを下に回す" />
+  <word en="Camera Pan Up" to="カメラを上にパン" />
+  <word en="Camera Pan Down" to="カメラを下にパン" />
+  <word en="Camera Pan Left" to="カメラを左にパン" />
+  <word en="Camera Pan Right" to="カメラを右にパン" />
+  <word en="Camera Pan In" to="カメラを前にパン" />
+  <word en="Camera Pan Out" to="カメラを後ろにパン" />
+  <word en="Counterclockwise" to="反時計回り" />
+  <word en="Camera spin around counterclockwise" to="対象を中心にカメラを反時計回りに回します。" />
+  <word en="Clockwise" to="時計回り" />
+  <word en="Camera spin around clockwise" to="対象を中心にカメラを時計回りに回します。" />
+  <word en="Camera Forward Sitting" to="カメラ前進（着座）" />
+  <word en="Camera Backward Sitting" to="カメラ後退（着座）" />
+  <word en="Camera Spin Over Sitting" to="カメラを上に回す（着座）" />
+  <word en="Camera Spin Under Sitting" to="カメラを下に回す（着座）" />
+  <word en="Counterclockwise Sitting" to="反時計回り（着座）" />
+  <word en="Camera spin around counterclockwise sitting" to="座った状態で、対象を中心にカメラを反時計回りに回します。" />
+  <word en="Clockwise Sitting" to="時計回り（着座）" />
+  <word en="Camera spin around clockwise sitting" to="座った状態で、対象を中心にカメラを時計回りに回します。" />
+  <word en="Camera spin around avatar counterclockwise" to="アバターを中心にカメラを反時計回りに回します。" />
+  <word en="Camera spin around avatar clockwise" to="アバターを中心にカメラを時計回りに回します。" />
+  <word en="Camera spin over avatar" to="アバターに対するカメラの仰角を上げます。" />
+  <word en="Camera spin under avatar" to="アバターに対するカメラの仰角を下げます。" />
+  <word en="Play/Pause Media" to="メディアの再生／一時停止" />
+  <word en="Play/Stop All Media" to="全メディアの再生／停止" />
+  <word en="Toggle Voice" to="ボイス切り替え" />
+  <word en="Start Chat" to="チャットを開始" />
+  <word en="Start Gesture" to="ジェスチャーを開始" />
+  <word en="Interact (Script LMB)" to="操作（スクリプト左クリック）" />
+  <word en="Flycam Forward" to="フライカメラ前進" />
+  <word en="Flycam Backward" to="フライカメラ後退" />
+  <word en="Flycam Truck Left" to="フライカメラ左トラック" />
+  <word en="Flycam Truck Right" to="フライカメラ右トラック" />
+  <word en="Flycam Up" to="フライカメラ上昇" />
+  <word en="Flycam Down" to="フライカメラ下降" />
+  <word en="Flycam Yaw Left" to="フライカメラ左ヨー" />
+  <word en="Flycam Yaw Right" to="フライカメラ右ヨー" />
+  <word en="Flycam Pitch Up" to="フライカメラ上ピッチ" />
+  <word en="Flycam Pitch Down" to="フライカメラ下ピッチ" />
+  <word en="Flycam Unroll" to="フライカメラのロール解除" />
+  <word en="Reset flycam roll to level" to="フライカメラの傾きを水平に戻します" />
+  <word en="Avatar" to="アバター" />
+  <word en="Mouse cursor" to="マウスカーソル" />
+  <word en="Strafe left/right" to="左右に平行移動" />
+  <word en="Advance forward/back" to="前後に移動" />
+  <word en="Turn left/right" to="左右に旋回" />
+  <word en="Look up/down" to="上下を見る" />
+  <word en="Fly up/down" to="上下に飛行" />
+  <word en="Zoom +/-" to="ズーム +/-" />
+  <word en="Scroll +/-" to="スクロール +/-" />
+  <word en="Truck left/right" to="左右トラック" />
+  <word en="Dolly forward/back" to="前後ドリー" />
+  <word en="Pan left/right" to="左右パン" />
+  <word en="Tilt up/down" to="上下チルト" />
+  <word en="Boom up/down" to="上下ブーム" />
+  <word en="Roll CCW/CW" to="ロール 反時計/時計" />
+  <word en="Zoom in/out" to="ズームイン／アウト" />
+  <word en="Mouse left/right" to="マウス左右" />
+  <word en="Mouse up/down" to="マウス上下" />
+  <word en="Toggle sit" to="座る切替" />
+  <word en="Toggle speak" to="発話切替" />
+  <word en="Toggle mouselook" to="マウスルック切替" />
+  <word en="Toggle mouse cursor" to="マウスカーソル切替" />
+  <word en="Advance forward" to="前進" />
+  <word en="Advance back" to="後退" />
+  <word en="Strafe left" to="左へ平行移動" />
+  <word en="Strafe right" to="右へ平行移動" />
+  <word en="Zoom +" to="ズーム +" />
+  <word en="Zoom -" to="ズーム -" />
+  <word en="Scroll +" to="スクロール +" />
+  <word en="Scroll -" to="スクロール -" />
+  <word en="Mouse click left" to="マウス左クリック" />
+  <word en="Mouse click right" to="マウス右クリック" />
+  <word en="ESC" to="ESC" />
+  <word en="Zoom out" to="ズームアウト" />
+  <word en="Pan right" to="右にパン" />
+  <word en="Pan left" to="左にパン" />
+  <word en="Zoom in" to="ズームイン" />
+  <word en="Unroll" to="ロール解除" />
+  <word en="Roll CCW" to="反時計ロール" />
+  <word en="Roll CW" to="時計ロール" />
+  <word en="Orbit" to="周回" />
+  <word en="Dolly forward" to="ドリー前進" />
+  <word en="Dolly back" to="ドリー後退" />
+  <word en="Truck left" to="左トラック" />
+  <word en="Truck right" to="右トラック" />
+  <word en="Boom up" to="ブーム上昇" />
+  <word en="Boom down" to="ブーム下降" />
+  <word en="Cursor up" to="カーソル上" />
+  <word en="Cursor down" to="カーソル下" />
+  <word en="Cursor left" to="カーソル左" />
+  <word en="Cursor right" to="カーソル右" />
+  <word en="Left stick" to="左スティック" />
+  <word en="Right stick" to="右スティック" />
+  <word en="Triggers" to="トリガー" />
+  <word en="Left bumper" to="左バンパー" />
+  <word en="Right bumper" to="右バンパー" />
+  <word en="Menu" to="メニュー" />
+  <word en="Guide" to="ガイド" />
+  <word en="D-pad" to="十字キー" />
+  <word en="Other buttons" to="その他のボタン" />
+  <word en="Sideways" to="左右" />
+  <word en="Press" to="押す" />
+  <word en="Both triggers: the left pulls one way, the right the other" to="両トリガー: 左は一方向、右は逆方向に働きます" />
+  <word en="Up" to="上" />
+  <word en="Paddle 1" to="パドル1" />
+  <word en="Paddle 2" to="パドル2" />
+  <word en="Paddle 3" to="パドル3" />
+  <word en="Paddle 4" to="パドル4" />
+  <word en="Touchpad" to="タッチパッド" />
+  <word en="Extra button 1" to="追加ボタン1" />
+  <word en="Button 21" to="ボタン21" />
+  <word en="Button 22" to="ボタン22" />
+  <word en="Button 23" to="ボタン23" />
+  <word en="Button 24" to="ボタン24" />
+  <word en="Button 25" to="ボタン25" />
+  <word en="Button 26" to="ボタン26" />
+  <word en="Button 27" to="ボタン27" />
+  <word en="Button 28" to="ボタン28" />
+  <word en="Button 29" to="ボタン29" />
+  <word en="Button 30" to="ボタン30" />
+  <word en="Button 31" to="ボタン31" />
+  <word en="Nothing" to="なし" />
+  <word en="No controller connected" to="コントローラー未接続" />
+  <word en="[NAME] mode" to="[NAME]モード" />
+  <word en="No sticks are used while sitting." to="着座中はスティックを使いません。" />
+  <word en="Does" to="動作" />
+  <word en="Click a part of the controller to choose it." to="コントローラーの部位をクリックして選んでください。" />
+  <word en="[NAME] options" to="[NAME]のオプション" />
+  <word en="This mode is on" to="このモードはオン" />
+  <word en="Speed" to="速さ" />
+  <word en="Fast" to="速い" />
+  <word en="Allow roll" to="ロールを許可" />
+  <word en="Show a crosshair" to="照準を表示" />
+  <word en="Hide the mouse cursor" to="マウスカーソルを隠す" />
+  <word en="At a glance" to="概要" />
+  <word en="Left stick press" to="左スティック押し込み" />
+  <word en="Right stick press" to="右スティック押し込み" />
+  <word en="D-pad up" to="十字キー上" />
+  <word en="D-pad down" to="十字キー下" />
+  <word en="D-pad left" to="十字キー左" />
+  <word en="D-pad right" to="十字キー右" />
+  <word en="Left stick sideways" to="左スティック左右" />
+  <word en="Left stick up and down" to="左スティック上下" />
+  <word en="Right stick sideways" to="右スティック左右" />
+  <word en="Right stick up and down" to="右スティック上下" />
+  <word en="Left trigger" to="左トリガー" />
+  <word en="Right trigger" to="右トリガー" />
+  <word en="Both triggers" to="両トリガー" />
+  <word en="Device tuning: dead zone, offset and invert for each axis" to="デバイス調整: 軸ごとのデッドゾーン、オフセット、反転" />
+  <word en="Device mapping: for controllers the viewer does not know" to="デバイス割り当て: ビューワが認識しないコントローラー用" />
+  <word en="Data for scripts" to="スクリプト向けデータ" />
+  <word en="Send the controller state to the region so scripts can read it" to="コントローラーの状態をリージョンに送り、スクリプトで読めるようにする" />
+  <word en="Scripts see the controller as set above, not the raw device." to="スクリプトには、生のデバイス入力ではなく上の設定を反映した状態が渡ります。" />
+  <word en="No controller connected." to="コントローラーが接続されていません。" />
+  <word en="Axis [NUMBER]" to="軸[NUMBER]" />
+  <word en="Dead zone" to="デッドゾーン" />
+  <word en="Offset" to="オフセット" />
+  <word en="Controller calibrated" to="コントローラー較正済み" />
+  <word en="Calibrating..." to="較正中..." />
+  <word en="Auto calibrate" to="自動較正" />
+  <word en="Controller" to="コントローラー" />
+  <word en="Click a part to see or change what it does" to="部位をクリックすると機能の確認・変更ができます" />
+  <word en="This mode is switched off, so the controller does nothing in it." to="このモードはオフのため、コントローラーは何も動作しません。" />
+  <word en="Controller back at its defaults" to="コントローラーを初期設定値に戻しました" />
+  <word en="No pop-up messages can be switched off." to="オフにできるポップアップメッセージはありません。" />
+  <word en="Shown" to="表示" />
+  <word en="Hidden" to="非表示" />
+  <word en="Hide all" to="すべて非表示" />
+  <word en="Show all" to="すべて表示" />
+  <word en="Bio" to="自己紹介" />
+  <word en="Feed" to="フィード" />
+  <word en="Picks" to="ピック" />
+  <word en="Classifieds" to="広告" />
+  <word en="Real Life" to="リアル" />
+  <word en="Data" to="データ" />
+  <word en="Charter Member" to="創立メンバー" />
+  <word en="Beta Tester" to="ベータテスター" />
+  <word en="Internal" to="内部" />
+  <word en="Complimentary" to="無料提供" />
+  <word en="Beta Lifetime" to="ベータ終身" />
+  <word en="Lifetime" to="終身" />
+  <word en="Beta" to="ベータ" />
+  <word en="Trial" to="トライアル" />
+  <word en="Saved your about text" to="自己紹介を保存しました" />
+  <word en="Saved your real life text" to="リアルライフの文章を保存しました" />
+  <word en="Saved your notes" to="ノートを保存しました" />
+  <word en="This pick is still loading" to="このピックはまだ読み込み中です" />
+  <word en="Pick created" to="ピックを作成しました" />
+  <word en="Pick saved" to="ピックを保存しました" />
+  <word en="Pick deleted" to="ピックを削除しました" />
+  <word en="Cannot save: the profile service is not available yet" to="保存できません：プロフィールサービスがまだ利用できません" />
+  <word en="SELECT PHOTO" to="写真を選択" />
+  <word en="SELECT REAL LIFE PHOTO" to="リアルライフの写真を選択" />
+  <word en="SELECT PICK PICTURE" to="ピックの画像を選択" />
+  <word en="Picture changed" to="画像を変更しました" />
+  <word en="Change" to="変更" />
+  <word en="Compact size" to="小サイズ" />
+  <word en="Normal size" to="標準サイズ" />
+  <word en="Full size" to="フルサイズ" />
+  <word en="Change the colour scheme" to="配色を変更" />
+  <word en="Online now" to="現在オンライン" />
+  <word en="Born [DATE]" to="誕生日：[DATE]" />
+  <word en="With [NAME]" to="パートナー：[NAME]" />
+  <word en="Edit profile" to="プロフィール編集" />
+  <word en="More" to="その他" />
+  <word en="Copy" to="コピー" />
+  <word en="Copy SLurl" to="SLurlをコピー" />
+  <word en="Copy texture ID" to="テクスチャIDをコピー" />
+  <word en="Edit pick" to="ピックを編集" />
+  <word en="Edit classified" to="広告を編集" />
+  <word en="Close" to="閉じる" />
+  <word en="Loading the profile..." to="プロフィールを読み込み中..." />
+  <word en="No about text." to="自己紹介はありません。" />
+  <word en="About me" to="自己紹介" />
+  <word en="[COUNT] character" to="[COUNT]文字" />
+  <word en="[COUNT] characters" to="[COUNT]文字" />
+  <word en="Account" to="アカウント" />
+  <word en="YEARS" to="年" />
+  <word en="Born" to="誕生日" />
+  <word en="SL birthday" to="SL誕生日" />
+  <word en="Partner" to="パートナー" />
+  <word en="Not shown" to="非表示" />
+  <word en="[YEARS] years, [MONTHS] months" to="[YEARS]年[MONTHS]か月" />
+  <word en="today" to="今日" />
+  <word en="in [COUNT] day" to="[COUNT]日後" />
+  <word en="in [COUNT] days" to="[COUNT]日後" />
+  <word en="Show my profile in search results" to="プロフィールを検索結果に表示" />
+  <word en="Hide my age" to="年齢を非表示" />
+  <word en="What you share" to="共有している内容" />
+  <word en="friend rights" to="フレンド権限" />
+  <word en="They can see when I am online" to="相手は自分のオンライン状況を確認できます" />
+  <word en="They can see me on the map" to="相手はマップで自分を確認できます" />
+  <word en="They can edit my objects" to="相手は自分のオブジェクトを編集できます" />
+  <word en="Groups in common" to="共通のグループ" />
+  <word en="None." to="なし。" />
+  <word en="[COUNT], [HIDDEN] hidden from your profile" to="[COUNT]件、うち[HIDDEN]件はプロフィールで非表示" />
+  <word en="Not in any groups, or they are hidden." to="グループに未参加か、非表示にされています。" />
+  <word en="Web feed" to="Webフィード" />
+  <word en="Open externally" to="外部で開く" />
+  <word en="New pick" to="新規ピック" />
+  <word en="No place" to="場所なし" />
+  <word en="Delete pick" to="ピックを削除" />
+  <word en="No picks." to="ピックはありません。" />
+  <word en="No classifieds." to="クラシファイド広告はありません。" />
+  <word en="No real life text." to="リアルライフの文章はありません。" />
+  <word en="Real life" to="リアルライフ" />
+  <word en="Edit text" to="文章を編集" />
+  <word en="You have not written any notes about this person." to="この人についてのノートはまだありません。" />
+  <word en="My notes" to="私のノート" />
+  <word en="only you can see these" to="自分にしか見えません" />
+  <word en="Allow Publish" to="公開を許可" />
+  <word en="Mature Publish" to="Moderate公開" />
+  <word en="Payment Identified" to="支払情報登録済み" />
+  <word en="Payment Transacted" to="支払実績あり" />
+  <word en="Age Verified" to="年齢確認済み" />
+  <word en="Basic information" to="基本情報" />
+  <word en="Avatar ID" to="アバターID" />
+  <word en="Display name" to="表示名" />
+  <word en="User name" to="ユーザー名" />
+  <word en="Legacy name" to="旧形式の名前" />
+  <word en="Born on" to="誕生日" />
+  <word en="Account age" to="アカウント歴" />
+  <word en="Age hidden" to="年齢非表示" />
+  <word en="Yes" to="はい" />
+  <word en="Account type" to="アカウントの種類" />
+  <word en="Caption" to="キャプション" />
+  <word en="Flags" to="フラグ" />
+  <word en="Raw flags" to="生のフラグ" />
+  <word en="Decoded" to="解読結果" />
+  <word en="Profile content" to="プロフィール内容" />
+  <word en="Second Life image" to="Second Lifeの画像" />
+  <word en="About text" to="自己紹介文" />
+  <word en="(empty)" to="（空）" />
+  <word en="Real life image" to="リアルライフの画像" />
+  <word en="Real life text" to="リアルライフの文章" />
+  <word en="Partner ID" to="パートナーID" />
+  <word en="Partner name" to="パートナー名" />
+  <word en="Web and notes" to="Webとノート" />
+  <word en="Profile URL" to="プロフィールURL" />
+  <word en="Your notes" to="あなたのノート" />
+  <word en="Groups ([COUNT])" to="グループ ([COUNT])" />
+  <word en="[NAME] (hidden)" to="[NAME]（非表示）" />
+  <word en="Powers" to="権限" />
+  <word en="Picks ([COUNT])" to="ピック ([COUNT])" />
+  <word en="Pick" to="ピック" />
+  <word en="Snapshot ID" to="スナップショットID" />
+  <word en="Classifieds ([COUNT])" to="クラシファイド広告 ([COUNT])" />
+  <word en="Classified" to="クラシファイド広告" />
+  <word en="Price" to="価格" />
+  <word en="Everything the server sends" to="サーバーが送る全情報" />
+  <word en="Copy all as text" to="全部をテキストでコピー" />
+  <word en="Copy as JSON" to="JSONでコピー" />
+  <word en="Copy as Markdown" to="Markdownでコピー" />
+  <word en="Click any row to copy its value." to="行をクリックすると値をコピーします。" />
+  <word en="Copy section" to="この節をコピー" />
+  <word en="less" to="閉じる" />
+  <word en="more" to="詳細" />
+  <word en="[NAME] - profile picture" to="[NAME] - プロフィール画像" />
+  <word en="[NAME] - real life picture" to="[NAME] - リアルライフの画像" />
+  <word en="Copied display name" to="表示名をコピーしました" />
+  <word en="Copied user name" to="ユーザー名をコピーしました" />
+  <word en="Copied about text" to="自己紹介をコピーしました" />
+  <word en="Open in the classic profile" to="従来のプロフィールで開く" />
+  <word en="Offer teleport" to="テレポートをオファー" />
+  <word en="Request teleport" to="テレポートをリクエスト" />
+  <word en="Invite to a group" to="グループに招待" />
+  <word en="Show on the map" to="マップに表示" />
+  <word en="Report" to="報告" />
+  <word en="Avatar key" to="アバターキー" />
+  <word en="Profile link" to="プロフィールリンク" />
+  <word en="Name and key" to="名前とキー" />
+  <word en="Real life picture removed" to="リアルライフの画像を削除しました" />
+  <word en="Copied [WHAT]" to="[WHAT]をコピーしました" />
+  <word en="Copied all fields as text" to="全項目をテキストでコピーしました" />
+  <word en="Copied all fields as JSON" to="全項目をJSONでコピーしました" />
+  <word en="Copied all fields as Markdown" to="全項目をMarkdownでコピーしました" />
+  <word en="Copied SLurl" to="SLurlをコピーしました" />
+  <word en="Copied texture ID" to="テクスチャIDをコピーしました" />
+  <word en="Copied profile link" to="プロフィールリンクをコピーしました" />
+  <word en="Copied name and key" to="名前とキーをコピーしました" />
+  <word en="GO TO" to="移動" />
+  <word en="INSERT" to="挿入" />
+  <word en="HELP" to="ヘルプ" />
+  <word en="LOAD FILE" to="読込" />
+  <word en="SAVE FILE" to="書出し" />
+  <word en="REVERT" to="元に戻す" />
+  <word en="SMALL" to="小" />
+  <word en="DEFAULT" to="デフォルト" />
+  <word en="MEDIUM" to="中" />
+  <word en="LARGE" to="大" />
+  <word en="HUGE" to="特大" />
+  <word en="LSL · LEGACY" to="LSL · 従来型" />
+  <word en="IN USE" to="使用中" />
+  <word en="RUNNING" to="実行中" />
+  <word en="STOPPED" to="停止中" />
+  <word en="inside the object: [NAME]" to="オブジェクト内：[NAME]" />
+  <word en="in your inventory: [PATH]" to="持ち物内：[PATH]" />
+  <word en="CODE" to="コード" />
+  <word en="LINES" to="行" />
+  <word en="THEME: [NAME]" to="テーマ：[NAME]" />
+  <word en="Ln [LINE], Col [COLUMN]" to="[LINE]行 [COLUMN]列" />
+  <word en="read only" to="読み取り専用" />
+  <word en="COMPILER" to="コンパイラ" />
+  <word en="Compile and save" to="コンパイルして保存" />
+  <word en="VS Code or your editor" to="VS Codeや好みのエディタ" />
+  <word en="Not for this script" to="このスクリプトは対象外" />
+  <word en="Restart the script" to="スクリプトを再起動" />
+  <word en="choose an experience" to="体験を選択" />
+  <word en="Compile failed: [COUNT] error" to="コンパイル失敗：エラー[COUNT]件" />
+  <word en="Compile failed: [COUNT] errors" to="コンパイル失敗：エラー[COUNT]件" />
+  <word en="You do not have permission to edit this script" to="このスクリプトを編集する権限がありません" />
+  <word en="CAPTURE" to="撮影" />
+  <word en="LOOK" to="外観" />
+  <word en="OUTPUT" to="出力" />
+  <word en="SEQUENCE" to="連続撮影" />
+  <word en="THIRDS" to="三分割" />
+  <word en="GOLDEN" to="黄金比" />
+  <word en="DIAGONALS" to="対角線" />
+  <word en="CENTRE" to="中央" />
+  <word en="SAFE 16:9" to="16:9枠" />
+  <word en="9:16 REEL" to="9:16 リール" />
+  <word en="1:1 SQUARE" to="1:1 正方形" />
+  <word en="2.39:1 CINE" to="2.39:1 シネマ" />
+  <word en="WINDOW" to="ウィンドウ" />
+  <word en="as it is now" to="現在のまま" />
+  <word en="HUDs" to="HUD" />
+  <word en="L$ balance" to="L$残高" />
+  <word en="No post-processing" to="後処理なし" />
+  <word en="Freeze frame" to="画面を静止" />
+  <word en="Auto-refresh" to="自動更新" />
+  <word en="DISK" to="ディスク" />
+  <word en="INVENTORY" to="持ち物" />
+  <word en="E-MAIL" to="Eメール" />
+  <word en="SNAPSHOT STUDIO" to="スナップショットスタジオ" />
+  <word en="UPSCALED" to="拡大処理" />
+  <word en="TRUE DETAIL" to="実解像度" />
+  <word en="WORKING..." to="処理中..." />
+  <word en="save to disk" to="ディスクに保存" />
+  <word en="save to inventory" to="持ち物に保存" />
+  <word en="post to your profile feed" to="プロフィールのフィードに投稿" />
+  <word en="send as e-mail" to="Eメールで送信" />
+  <word en="Refresh the picture first" to="先に画像を更新してください" />
+  <word en="SAVE AS" to="別名で保存" />
+  <word en="choose a file" to="ファイルを選択" />
+  <word en="Ready  -  [WIDTH] x [HEIGHT]" to="準備完了  -  [WIDTH] x [HEIGHT]" />
+  <word en="Rendering the picture..." to="画像を描画中..." />
+  <word en="Take the picture again" to="撮り直す" />
+  <word en="Red marks show where the picture is blown out to pure white" to="赤い印は白飛びしている部分です" />
+  <word en="Hold the mouse over the picture to see its real pixels six times larger" to="画像にマウスを重ねると、実際のピクセルを6倍で表示します" />
+  <word en="Show the [GUIDE] guide over the picture" to="画像に[GUIDE]ガイドを重ねて表示" />
+  <word en="Take a 360 degree snapshot" to="360度スナップショットを撮る" />
+  <word en="Set the picture to the window as it is now" to="画像を現在のウィンドウサイズに設定" />
+  <word en="Set the picture to [SIZE]" to="画像を[SIZE]に設定" />
+  <word en="GUIDES" to="ガイド" />
+  <word en="CLIP" ctx="clipping marks" to="白飛び" />
+  <word en="LOUPE" to="ルーペ" />
+  <word en="HISTOGRAM" to="ヒストグラム" />
+  <word en="clipped [PERCENT]" to="白飛び [PERCENT]" />
+  <word en="Aspect" to="縦横比" />
+  <word en="Megapixels" to="メガピクセル" />
+  <word en="File" ctx="snapshot size" to="ファイル" />
+  <word en="DETAIL" to="詳細" />
+  <word en="Window" to="ウィンドウ" />
+  <word en="Rendered" to="描画" />
+  <word en="window size, scaled" to="ウィンドウサイズを拡縮" />
+  <word en="real pixels" to="実ピクセル" />
+  <word en="Look" to="外観" />
+  <word en="raw (no post)" to="生（後処理なし）" />
+  <word en="with post" to="後処理あり" />
+  <word en="Limit" to="制限" />
+  <word en="window size (UI/HUD)" to="ウィンドウサイズ（UI/HUD）" />
+  <word en="none" ctx="limit" to="なし" />
+  <word en="Width" to="幅" />
+  <word en="Height" to="高さ" />
+  <word en="Keep proportions" to="縦横比を固定" />
+  <word en="Layer" to="レイヤー" />
+  <word en="COLOUR" to="カラー" />
+  <word en="DEPTH" to="深度" />
+  <word en="FILTER" to="フィルタ" />
+  <word en="No Filter" to="フィルタなし" />
+  <word en="EXPOSURE" to="露出" />
+  <word en="Exposure" to="露出" />
+  <word en="FORMAT" to="ファイル形式" />
+  <word en="Format is fixed for this destination." to="この保存先では形式が固定です。" />
+  <word en="Quality applies to JPEG." to="画質はJPEGに適用されます。" />
+  <word en="BURST" to="連写" />
+  <word en="Shots" to="枚数" />
+  <word en="Every (s)" to="間隔（秒）" />
+  <word en="Exposure bracket" to="露出ブラケット" />
+  <word en="EV step" to="EVステップ" />
+  <word en="START BURST" to="連写開始" />
+  <word en="CAMERA SWEEP" to="カメラスイープ" />
+  <word en="SET A" to="Aを設定" />
+  <word en="SET B" to="Bを設定" />
+  <word en="Frames" to="コマ数" />
+  <word en="LINEAR" ctx="easing" to="リニア" />
+  <word en="IN" ctx="easing" to="イン" />
+  <word en="OUT" ctx="easing" to="アウト" />
+  <word en="IN/OUT" ctx="easing" to="イン／アウト" />
+  <word en="RENDER SWEEP" to="連続レンダー" />
+  <word en="DESTINATION" to="保存先" />
+  <word en="Saves to" to="保存場所" />
+  <word en="your Pictures folder, you choose with Save As" to="ピクチャフォルダ（「別名で保存」で選択）" />
+  <word en="Include location" to="場所を含む" />
+  <word en="To" ctx="e-mail" to="宛先" />
+  <word en="Your name" to="あなたの名前" />
+  <word en="Subject" ctx="e-mail" to="件名" />
+  <word en="New deal. Click a card to select it, or click Stock to draw." to="配り直しました。カードをクリックして選ぶか、山札をクリックして引きます。" />
+  <word en="You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)" to="勝ちです！52枚すべて上がりました。スコア：[SCORE]  （「新規ゲーム」でもう一度）" />
+  <word en="No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)" to="手がありません。[COUNT]/52枚が上がりました ([PERCENT])。スコア：[SCORE]  （「新規ゲーム」でもう一度）" />
+  <word en="Card selected - click a column or foundation to move it (or click it again to deselect)." to="カードを選択中 - 列か組札をクリックして移動します（もう一度クリックで解除）。" />
+  <word en="Click a card to select it, or Stock to draw 3 (recycles when empty)." to="カードをクリックして選ぶか、山札をクリックして3枚引きます（空になると戻ります）。" />
+  <word en="SCORE" to="スコア" />
+  <word en="MOVES" to="手数" />
+  <word en="PLAYED" to="プレイ数" />
+  <word en="WON" to="勝利数" />
+  <word en="CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3" to="カードをクリックし次に列へ  |  ダブルクリックで組札へ  |  山札は3枚引き" />
+  <word en="UNAVAILABLE" to="利用不可" />
+  <word en="AUDIO ENGINE OFF" to="音声エンジン停止中" />
+  <word en="Only you hear it" to="自分にだけ聞こえます" />
+  <word en="Everyone nearby hears it" to="近くの全員に聞こえます" />
+  <word en="known after the first play" to="初回再生後に判明" />
+  <word en="LENGTH" to="長さ" />
+  <word en="ASSET" to="アセット" />
+  <word en="RIGHTS" to="権利" />
+  <word en="COPY" ctx="permission" to="コピー" />
+  <word en="MOD" ctx="permission" to="修正" />
+  <word en="TRANS" ctx="permission" to="譲渡" />
+  <word en="Audio engine is off. Turn sound on in Preferences." to="音声エンジンがオフです。環境設定でサウンドをオンにしてください。" />
+  <word en="Triggered for everyone nearby" to="近くの全員に向けて再生しました" />
+  <word en="Playing on your machine only" to="このPCだけで再生中" />
+  <word en="Audio engine ready, sound cached" to="音声エンジン準備完了、サウンドはキャッシュ済み" />
+  <word en="Audio engine ready, loads on first play" to="音声エンジン準備完了、初回再生時に読み込みます" />
+  <word en="FPS" to="FPS" />
+  <word en="Frame time" to="フレーム時間" />
+  <word en="Worst frame" to="最悪フレーム" />
+  <word en="CPU time" to="CPU時間" />
+  <word en="GPU time" to="GPU時間" />
+  <word en="UDP data in" to="UDP受信" />
+  <word en="Packet loss" to="パケットロス" />
+  <word en="Ping (sim)" to="Ping (sim)" />
+  <word en="Triangles" to="三角形" />
+  <word en="Cached objects" to="キャッシュ内オブジェクト" />
+  <word en="New objects" to="新しいオブジェクト" />
+  <word en="Object cache hits" to="オブジェクトキャッシュ命中" />
+  <word en="Occlusion queries" to="オクルージョンクエリ" />
+  <word en="Occluded objects" to="遮蔽オブジェクト" />
+  <word en="Cache hits" to="キャッシュ命中" />
+  <word en="Cache read latency" to="キャッシュ読込遅延" />
+  <word en="Images" to="画像" />
+  <word en="Texture memory" to="テクスチャメモリ" />
+  <word en="Bound memory" to="バインド中メモリ" />
+  <word en="Decode backlog" to="デコード待ち" />
+  <word en="Fetch requests" to="取得リクエスト" />
+  <word en="Packets in" to="受信パケット" />
+  <word en="Packets out" to="送信パケット" />
+  <word en="Asset" to="アセット" />
+  <word en="Layers" to="レイヤー" />
+  <word en="Actual in" to="実効受信量" />
+  <word en="Actual out" to="実効送信量" />
+  <word en="Time dilation" to="時間の遅れ" />
+  <word en="Sim FPS" to="Sim FPS" />
+  <word en="Physics FPS" to="物理FPS" />
+  <word en="Main agents" to="メインエージェント" />
+  <word en="Active objects" to="アクティブオブジェクト" />
+  <word en="Active scripts" to="アクティブスクリプト" />
+  <word en="Scripts run" to="スクリプト実行率" />
+  <word en="Script events" to="スクリプトイベント" />
+  <word en="Sim frame time" to="Simフレーム時間" />
+  <word en="Physics time" to="物理演算時間" />
+  <word en="Script time" to="スクリプト時間" />
+  <word en="Pending downloads" to="保留中ダウンロード" />
+  <word en="Process memory" to="プロセスメモリ" />
+  <word en="VRAM" to="VRAM" />
+  <word en="KVRAM cache" to="KVRAMキャッシュ" />
+  <word en="VRAM headroom" to="VRAM余裕" />
+  <word en="FREE" to="自由" />
+  <word en="RECEIVING THE FULL IMAGE" to="完全な画像を受信中" />
+  <word en="RECEIVING" to="受信中" />
+  <word en="ASSET MISSING" to="アセット欠落" />
+  <word en="ALPHA GRID" to="アルファ格子" />
+  <word en="FIT" to="全体" />
+  <word en="GRAY" to="グレー" />
+  <word en="GRAY + ALPHA" to="グレー＋アルファ" />
+  <word en="full detail" to="完全な画質" />
+  <word en="detail [LEVEL] of [COUNT]" to="画質 [LEVEL]／[COUNT]" />
+  <word en="VIEW AS" to="表示形式" />
+  <word en="Write the full image to a file" to="完全な画像をファイルに書き出す" />
+  <word en="Saving, receiving the image" to="保存中、画像を受信しています" />
+  <word en="Asset not available" to="アセットは利用できません" />
+  <word en="Available when loaded" to="読込後に利用可能" />
+  <word en="Needs full permissions" to="全権限が必要です" />
+  <word en="COPY TO INVENTORY" to="持ち物にコピー" />
+  <word en="Take a copy of this texture" to="このテクスチャのコピーを取る" />
+  <word en="Keep it and close" to="残して閉じる" />
+  <word en="DISCARD" to="破棄" />
+  <word en="The asset is missing or has not arrived" to="アセットが欠落しているか、まだ届いていません" />
+  <word en="Receiving the full image to save it" to="保存のため完全な画像を受信中" />
+  <word en="Receiving the image" to="画像を受信中" />
+  <word en="File saved" to="ファイルを保存しました" />
+  <word en="From an object, take a copy to keep it" to="オブジェクト内の物は、コピーを取ると保持できます" />
+  <word en="Save is locked: you do not have full permissions" to="保存不可：全権限がありません" />
+  <word en="Showing a reduced detail level, the rest is still arriving" to="低い詳細度を表示中。残りは受信中です" />
+  <word en="Full image loaded" to="完全な画像を読み込みました" />
+  <word en="Match Skin" to="スキンに合わせる" />
+  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Graphite" to="グラファイト" />
+  <word en="Amber" to="アンバー" />
+  <word en="Malachite" to="マラカイト" />
+  <word en="Royale" to="Royale" />
+  <word en="CyberDeck" to="CyberDeck" />
+  <word en="Custom" to="カスタム" />
+  <word en="Shadows: sun and moon only" to="影：太陽と月のみ" />
+  <word en="Lamps stop casting shadows." to="照明は影を落とさなくなります。" />
+  <word en="Shadows off" to="影オフ" />
+  <word en="Nothing casts a shadow." to="影は一切表示されません。" />
+  <word en="Draw distance [FROM] m to [TO] m" to="描画距離 [FROM] m → [TO] m" />
+  <word en="Far scenery disappears sooner." to="遠くの景色が早く消えます。" />
+  <word en="Screen-space reflections off" to="スクリーンスペース反射オフ" />
+  <word en="Water and shiny floors reflect less." to="水や光沢のある床の反射が減ります。" />
+  <word en="Depth of field off" to="被写界深度オフ" />
+  <word en="The background is no longer blurred." to="背景がぼけなくなります。" />
+  <word en="Ambient occlusion off" to="環境遮蔽オフ" />
+  <word en="Corners and creases look flatter." to="隅やしわが平坦に見えます。" />
+  <word en="Fully draw 12 nearest avatars" to="近い順に12人のアバターを完全描画" />
+  <word en="Others become flat stand-ins." to="他は平面の代替表示になります。" />
+  <word en="Fully draw 6 nearest avatars" to="近い順に6人のアバターを完全描画" />
+  <word en="Object detail one step down" to="オブジェクトの詳細を1段下げる" />
+  <word en="Distant shapes look rougher." to="遠くの形が粗く見えます。" />
+  <word en="A resident" to="住人" />
+  <word en="TUNE-UP" to="TUNE-UP" />
+  <word en="NEARBY AVATARS" to="近くのアバター" />
+  <word en="MY ATTACHMENTS" to="自分の装着物" />
+  <word en="MY HUDS" to="自分のHUD" />
+  <word en="Stand where it feels slow, then check." to="重いと感じる場所に立って確認してください。" />
+  <word en="Updates once a second while this tab is open." to="このタブを開いている間、1秒ごとに更新します。" />
+  <word en="Trying a change: keep the view still." to="変更を試しています：視点を動かさないでください。" />
+  <word en="Checking..." to="確認中..." />
+  <word en="Nothing changes unless you ask." to="指示しない限り何も変わりません。" />
+  <word en="ALL GRAPHICS SETTINGS" to="全グラフィック設定" />
+  <word en="Watching your frames" to="フレームを計測中" />
+  <word en="Is it running slowly here?" to="ここは動作が重いですか？" />
+  <word en="Keep the view still for the best answer." to="正確な結果のため、視点を動かさないでください。" />
+  <word en="The check watches for a few seconds. It changes nothing." to="数秒間計測するだけで、何も変更しません。" />
+  <word en="CANCEL" to="キャンセル" />
+  <word en="CHECK MY FRAME RATE" to="フレームレートを確認" />
+  <word en="Your graphics card is the limit here" to="ここではグラフィックカードが限界です" />
+  <word en="It is busy for nearly all of every frame." to="毎フレームのほぼ全時間、処理に追われています。" />
+  <word en="Your processor is the limit here" to="ここではプロセッサが限界です" />
+  <word en="The graphics card waits for it. Usually many avatars or objects are in view." to="グラフィックカードが待たされています。通常は視界内のアバターやオブジェクトが多いためです。" />
+  <word en="You are at your frame rate cap: [FPS] fps" to="フレームレート上限に達しています：[FPS] fps" />
+  <word en="VSync is holding the rate. Lowering graphics would not make it faster." to="垂直同期が速度を抑えています。画質を下げても速くなりません。" />
+  <word en="You are already faster than your screen" to="すでに画面の更新より速く動いています" />
+  <word en="There is nothing to gain by lowering graphics here." to="ここで画質を下げても得るものはありません。" />
+  <word en="The check could not read your frames" to="フレームを計測できませんでした" />
+  <word en="Try it again." to="もう一度お試しください。" />
+  <word en="Whole frame" to="フレーム全体" />
+  <word en="Graphics card" to="グラフィックカード" />
+  <word en="THINGS YOU COULD TRY" to="試せること" />
+  <word en="KEPT - UNDO" to="適用中・戻す" />
+  <word en="TRY IT" to="試す" />
+  <word en="Trying..." to="試行中..." />
+  <word en="[BEFORE] to [AFTER] fps measured with this change" to="この変更で [BEFORE] → [AFTER] fps を計測" />
+  <word en="No clear gain here ([BEFORE] fps before, [AFTER] after)." to="明確な向上はありません（前 [BEFORE] fps、後 [AFTER]）。" />
+  <word en="KEEP ANYWAY" to="それでも維持" />
+  <word en="KEEP" to="維持" />
+  <word en="CHECK AGAIN" to="再確認" />
+  <word en="Time to draw each person, most expensive first." to="各アバターの描画時間（負荷の高い順）。" />
+  <word en="What each thing you wear costs to draw." to="身に着けている各アイテムの描画負荷。" />
+  <word en="What each HUD costs to draw." to="各HUDの描画負荷。" />
+  <word en="EXCEPTIONS" to="例外" />
+  <word en="TIME LIMIT IS ON: TURN OFF" to="時間制限オン：解除" />
+  <word en="You are wearing no HUDs." to="HUDは装着していません。" />
+  <word en="Nothing to show yet." to="表示するものはまだありません。" />
+  <word en="DON'T DRAW" to="描画しない" />
+  <word en="ALWAYS DRAW" to="常に描画" />
+  <word en="DETACH" to="取り外す" />
+  <word en="Adaptive (inflow-driven)" to="適応型（流入量に連動）" />
+  <word en="Original (count-based)" to="従来型（件数ベース）" />
+  <word en="Auto (detected)" to="自動（検出値）" />
+  <word en="0 - Lowest" to="0 - 最低" />
+  <word en="1 - Low" to="1 - 低" />
+  <word en="2 - Medium" to="2 - 中" />
+  <word en="3 - High" to="3 - 高" />
+  <word en="4 - Very High" to="4 - 非常に高" />
+  <word en="5 - Ultra" to="5 - ウルトラ" />
+  <word en="64 px" to="64 px" />
+  <word en="128 px" to="128 px" />
+  <word en="256 px" to="256 px" />
+  <word en="512 px" to="512 px" />
+  <word en="Real Constellations" to="実際の星座" />
+  <word en="Starry Night (Van Gogh)" to="星月夜（ゴッホ）" />
+  <word en="Flat (Manual)" to="フラット（手動）" />
+  <word en="Rock" to="ロック" />
+  <word en="Pop" to="ポップ" />
+  <word en="Jazz" to="ジャズ" />
+  <word en="Classical" to="クラシック" />
+  <word en="Dance" to="ダンス" />
+  <word en="Bass Boost" to="低音強調" />
+  <word en="Vocal Boost" to="ボーカル強調" />
+  <word en="Treble Boost" to="高音強調" />
+  <word en="Full Bass &amp; Treble" to="低音・高音強調" />
+  <word en="Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata" to="メディアプラグイン (libVLC) - 高品質コーデック、10バンドEQ、メタデータ" />
+  <word en="FMOD - 3-band EQ, Metadata support" to="FMOD - 3バンドEQ、メタデータ対応" />
+  <word en="Particles Only (Classic)" to="パーティクルのみ（従来型）" />
+  <word en="Solid Line Only (Clean)" to="実線のみ（すっきり）" />
+  <word en="Hybrid Line + Glow (Lightsaber!)" to="線＋グロー（ライトセーバー！）" />
+  <word en="Solid Line" to="実線" />
+  <word en="Dotted Line" to="点線" />
+  <word en="Dashed Line" to="破線" />
+  <word en="Dash-Dot Line" to="一点鎖線" />
+  <word en="Override CPU Core Count (0=Auto)" to="CPUコア数の指定 (0=自動)" />
+  <word en="Default Cores for Texture Decode" to="テクスチャデコードの既定コア数" />
+  <word en="Min Cores for Decode" to="デコードの最小コア数" />
+  <word en="Max Cores for Decode" to="デコードの最大コア数" />
+  <word en="CPU Process QoS" to="CPUプロセスのQoS" />
+  <word en="Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing)." to="起動時に適用される、Windowsの実際のプロセス／スレッドのスケジューリング階層です。0 = エコ（EcoQoS省電力制限が有効。バックグラウンド向き、低優先度）。1 = 標準（OS既定のスケジューリング）。2 = 高（制限を無効化し、フレームのタイミングが最良になるようメインスレッドとプロセスの優先度を上げます）。" />
+  <word en="Keep Background Threads Active" to="バックグラウンドスレッドを維持" />
+  <word en="If TRUE, keep background threads active during render" to="TRUEの場合、描画中もバックグラウンドスレッドを動作させ続けます" />
+  <word en="Main Loop Time Budget (ms)" to="メインループの時間枠 (ms)" />
+  <word en="Boost Main Thread (MMCSS High)" to="メインスレッド優先 (MMCSS High)" />
+  <word en="Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off." to="メインスレッドのマルチメディアスケジューラ（MMCSSのGamesタスク）優先度を標準から高に上げ、他のプログラムがCPUを使っていても割り込まれにくくします。即時に反映されます。既定はオン: オンとオフでフレーム時間の落ち込みを比較してください。" />
+  <word en="Low Latency Present (queue of 1)" to="低遅延プレゼント（キュー1）" />
+  <word en="Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off." to="プレゼントキューに保持するフレームを2から1にします。入力が1フレーム早く画面に反映されますが、遅いフレームを吸収する余裕は減ります。フリップモデルのスワップチェーンにのみ影響します。即時に反映されます。既定はオフ: オンとオフでフレーム時間の落ち込みを比較してください。" />
+  <word en="Max Heap Size (GB)" to="最大ヒープサイズ (GB)" />
+  <word en="Max VRAM Budget MB (0=Auto)" to="VRAM上限 MB (0=自動)" />
+  <word en="VRAM Soft Pressure Fraction" to="VRAMソフト圧迫の割合" />
+  <word en="Min Free RAM Threshold (MB)" to="最小空きRAMしきい値 (MB)" />
+  <word en="Frames Non-Visible Objects Cached" to="非表示オブジェクト保持フレーム数" />
+  <word en="Threaded Avatar Motion" to="アバター動作のマルチスレッド化" />
+  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed." to="通常の（自分以外、アニメッシュ以外の）アバターのアニメーション／モーション合成を、メインスレッドではなくワーカースレッドに分散します。既定はオフ。再起動は不要です。" />
+  <word en="Enable KVRAM Cache" to="KVRAMキャッシュを有効化" />
+  <word en="Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)" to="GPUから受け取ったテクスチャデータのRAMバッファを有効にします（テクスチャ再要求時のディスクI/Oを削減）" />
+  <word en="RAM Budget (User Control)" to="RAM割当量（ユーザー指定）" />
+  <word en="RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)" to="テクスチャバッファに割り当てるRAM。GPUから受動的に受け取ったテクスチャを保持します（256 MB - 4 GB、256 MB刻み）" />
+  <word en="Soft Threshold (Begin)" to="ソフトしきい値（開始）" />
+  <word en="Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)" to="バッファ使用率がこの値に達すると、RAM→ディスクへの緩やかな退避を開始します（50%-85%。常にハードしきい値より5%以上低い値）" />
+  <word en="Hard Threshold (Force Eviction)" to="ハードしきい値（強制退避）" />
+  <word en="Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds." to="バッファ使用率がこの値に達すると、RAM→ディスクへの積極的な退避を強制します（70%-90%）。これ以上では新しいテクスチャを受け付けないため、適応型モードは約10秒でソフトしきい値まで排出します。" />
+  <word en="Retention Time (Min. Hold Time)" to="保持時間（最短）" />
+  <word en="Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)" to="最短保持時間。テクスチャは、退避の対象になる前にこの時間以上キャッシュに残る必要があります（0.1-30秒、0.1秒刻み）" />
+  <word en="Save / Pre-Load Count (0 = off)" to="保存／先読み数 (0=オフ)" />
+  <word en="How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal." to="ログオフ時に保存するテクスチャ数で、次回RAMに先読みする最大数でもあります（0-15000、100刻み）。優先度が高いもの、次に最近使われたものから順に保存します。0 = オフ: 保存も先読みもせず、ビューワは通常どおりネットワークかディスクキャッシュから読み込みます。" />
+  <word en="Pre-Load Timeout (Startup)" to="先読みの制限時間（起動時）" />
+  <word en="Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses." to="メインウィンドウを開く前に、ディスクからRAMキャッシュを準備する時間の絶対上限です（1.0-30.0秒）。この時間が過ぎると、状況にかかわらず起動を続行します。" />
+  <word en="Shutdown Flush Timeout (Logoff)" to="書き出し制限時間（ログオフ）" />
+  <word en="Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds)." to="ログオフ時、ビューワのプロセス終了前に、RAM上のテクスチャをディスクに書き出す時間の絶対上限です（1.0-30.0秒）。" />
+  <word en="Eviction Mode" to="退避モード" />
+  <word en="Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second." to="適応型: テクスチャの到着速度に合わせて退避し、キャッシュサイズに応じて量を調整し、キャッシュがあふれそうなときは一気に排出します。従来型: 毎秒一定数のテクスチャを退避します。" />
+  <word en="Enable Debug Logging (Verbose)" to="デバッグログを有効化（詳細）" />
+  <word en="Enable detailed logging of evictions, queries, and pressure (performance impact)" to="退避、問い合わせ、圧迫の詳細ログを有効にします（パフォーマンスに影響）" />
+  <word en="Open Statistics" to="統計を開く" />
+  <word en="Force Discard Level" to="強制ディスカードレベル" />
+  <word en="Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)" to="低解像度テクスチャを強制します。0=最高品質、値が大きいほど低品質（VRAMを節約）" />
+  <word en="Force Full Resolution Textures (Ignore Discard)" to="常にフル解像度（ディスカード無視）" />
+  <word en="Always load textures at highest resolution regardless of other settings" to="他の設定に関係なく、テクスチャを常に最高解像度で読み込みます" />
+  <word en="Max Texture Resolution" to="テクスチャ最大解像度" />
+  <word en="Maximum allowed texture resolution in pixels (per dimension)" to="許可するテクスチャの最大解像度（1辺あたりのピクセル数）" />
+  <word en="HTTP Fetch Concurrency (0=Auto)" to="HTTP同時取得数 (0=自動)" />
+  <word en="Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself." to="テクスチャのダウンロードに使う接続数。0 = 自動 (64)、1-64 で自分で指定します。" />
+  <word en="Enable HTTP Byte-Range Texture Fetching" to="HTTPバイトレンジ取得を有効化" />
+  <word en="Use HTTP range requests for progressive texture loading" to="HTTPレンジリクエストでテクスチャを段階的に読み込みます" />
+  <word en="Reverse Byte-Range Size" to="逆バイトレンジのサイズ" />
+  <word en="Size of reverse byte-range requests for texture headers (0=disabled)" to="テクスチャヘッダー用の逆バイトレンジリクエストのサイズ (0=無効)" />
+  <word en="Max HUD Textures" to="HUDテクスチャの上限数" />
+  <word en="Warn when HUD exceeds this many textures" to="HUDのテクスチャ数がこれを超えると警告します" />
+  <word en="Max HUD Oversized Textures" to="HUD大型テクスチャの上限数" />
+  <word en="Warn when HUD exceeds this many oversized textures" to="HUDの大型テクスチャ数がこれを超えると警告します" />
+  <word en="Max HUD Texture Memory (MB)" to="HUDテクスチャメモリ上限 (MB)" />
+  <word en="Warn when HUD textures exceed this memory usage" to="HUDテクスチャのメモリ使用量がこれを超えると警告します" />
+  <word en="Max Bandwidth (kbps, 50 Mbps max)" to="最大帯域幅 (kbps、最大50 Mbps)" />
+  <word en="Maximum network bandwidth in kbps. 20000-40000 suits a fast connection." to="ネットワーク帯域幅の上限 (kbps)。高速回線には 20000-40000 が適しています。" />
+  <word en="ACK Collection Time (sec)" to="ACK収集時間（秒）" />
+  <word en="Time to collect ACK messages before sending (affects network efficiency)" to="ACKメッセージを送信前にまとめる時間（ネットワーク効率に影響）" />
+  <word en="Use Separate Thread for Plugin Reading" to="プラグイン読込を別スレッド化" />
+  <word en="Offload plugin I/O to dedicated thread" to="プラグインのI/Oを専用スレッドに任せます" />
+  <word en="Plugin CPU Usage Limit" to="プラグインのCPU使用上限" />
+  <word en="Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)" to="プラグインのCPU使用量の上限を割合で指定します (0=無効、0.90=90%)" />
+  <word en="Max UI Plugin Instances" to="UIプラグインの最大数" />
+  <word en="S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted." to="S24: ビューワのUI（プロフィールパネル、検索、マーケットプレイス、Web／ヘルプブラウザー、ポップアウトウィンドウ）が使うCEF/Dullahanインスタンスの同時数を制限します（以前は無制限）。上限を超えると、非表示で最も長く未使用のものから解放します。表示中やフォーカス中のものは解放しません。" />
+  <word en="Disable GPU Process for Web Content" to="WebコンテンツのGPUプロセス無効化" />
+  <word en="S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances." to="S24: すべてのCEF/DullahanインスタンスでCEFのGPUプロセスを省き、インスタンスごとにサブプロセスを1つ減らします。ビューワのWeb UIにハードウェアアクセラレーション合成は不要です。新しく作られるメディアインスタンスに適用されます。" />
+  <word en="WebView2 engine (off uses CEF)" to="WebView2エンジン（オフはCEF）" />
+  <word en="Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart." to="Windowsが最新に保つEdge WebView2ランタイムを使います。メディア面でMP4/H.264動画を再生できます。再起動後に反映されます。" />
+  <word en="Object LOD Factor" to="オブジェクトLOD係数" />
+  <word en="Avatar LOD Factor" to="アバターLOD係数" />
+  <word en="Terrain LOD Factor" to="地形LOD係数" />
+  <word en="Tree LOD Factor" to="木のLOD係数" />
+  <word en="Flexi Prim Time Factor" to="フレキシプリム時間係数" />
+  <word en="Draw Distance (meters)" to="描画距離（メートル）" />
+  <word en="Auto-Mute Surface Area Limit (m²)" to="自動ミュートの表面積上限 (m²)" />
+  <word en="Automatically mute avatars exceeding this surface area" to="この表面積を超えるアバターを自動的にミュートします" />
+  <word en="Avatar Extent Refresh Period (frames)" to="アバター範囲の更新間隔（フレーム）" />
+  <word en="Avatar Feathering" to="アバターのフェザリング" />
+  <word en="Enable Texture Compression (BC7)" to="テクスチャ圧縮を有効化 (BC7)" />
+  <word en="Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental." to="GPUでのリアルタイムBC7テクスチャ圧縮 (OpenCL)。通常どおりアップロードした後、数フレーム後にバックグラウンドで圧縮し、フレーム時間への影響を最小限にしてVRAM使用量を削減します。実験的機能です。" />
+  <word en="Flush orphaned textures on teleport" to="テレポート時に不要テクスチャ破棄" />
+  <word en="Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes." to="リージョン移動のテレポートで残ったテクスチャを、遅いバックグラウンド清掃を待たず即座に退避します。既定はオフ -- テストでは、混雑したシーンでのアバター描画の不安定化とフレームレート低下との関連が見られました。" />
+  <word en="Render Scale (% of native)" to="レンダースケール（ネイティブ比%）" />
+  <word en="Sharpening (FSR, below 100% scale)" to="シャープ化（FSR、100%未満）" />
+  <word en="Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead." to="FSRアップスケール後に適用するシャープ化です。レンダースケール100%ではグレー表示になります。代わりに初期設定の「シャープ化（CAS、100%時）」を使ってください。" />
+  <word en="Tier" to="ティア" />
+  <word en="SSAO Scale" to="SSAOスケール" />
+  <word en="Base scale for screen-space ambient occlusion effect" to="スクリーンスペース環境遮蔽効果の基準スケール" />
+  <word en="SSAO Max Scale" to="SSAO最大スケール" />
+  <word en="Maximum scale limit for SSAO effect" to="SSAO効果のスケール上限" />
+  <word en="SSAO Factor" to="SSAO係数" />
+  <word en="Intensity factor for ambient occlusion" to="環境遮蔽の強度係数" />
+  <word en="SSAO Effect Strength" to="SSAO効果の強さ" />
+  <word en="Overall strength/visibility of SSAO effect" to="SSAO効果全体の強さ／見え方" />
+  <word en="Enable Bump Mapping &amp; Shiny" to="バンプマッピングと光沢を有効化" />
+  <word en="Enable Glow Effects" to="グロー効果を有効化" />
+  <word en="Glow Resolution (2^N)" to="グロー解像度 (2^N)" />
+  <word en="Enable D3D11 Debug Layer" to="D3D11デバッグレイヤーを有効化" />
+  <word en="Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance." to="すべての描画呼び出しでD3D11のステート／シェーダーバインドを完全検証し、危険な状態を、黙って誤った画素を出す代わりにデバッグ出力メッセージで知らせます。描画呼び出しごとに実際の負荷がかかり、呼び出しの多いパス（カスケードやスポット光源ごとにシーンを描き直す影の描画など）では特に重くなります。既定はオフ。開発者専用で、テスト時にのみ有効にしてください。通常の使用では本来の性能を得られるようにしてください。" />
+  <word en="Enable DX Shader Cache" to="DXシェーダーキャッシュを有効化" />
+  <word en="Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader." to="起動のたびにHLSLソースから全シェーダーを再コンパイルする代わりに、コンパイル済みのD3D11シェーダーバイトコードをディスク（shader_cacheフォルダー）にキャッシュします。現在は安全が確認された少数のシェーダーの許可リストに限られ、順次拡大します。古い／壊れたシェーダーキャッシュが疑われる場合は、下の「シェーダーキャッシュを削除」で消去してください。" />
+  <word en="Base Transparency" to="基本の透明度" />
+  <word en="How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'." to="JellyDollゴーストの本体の不透明度です。0は完全に透明、1は完全に不透明。約0.2でおよそ「80%透明」になります。" />
+  <word en="Rim Glow Intensity" to="リムグローの強度" />
+  <word en="Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only)." to="JellyDollゴーストの輪郭に沿った発光の強さ。0で完全に無効になります（平坦な半透明シルエットのみ）。" />
+  <word en="Rim Glow Width" to="リムグローの幅" />
+  <word en="How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow." to="JellyDollゴーストの輪郭発光が境界からどこまで広がるか。値が大きいほど太くなります。" />
+  <word en="Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off." to="太陽の体積光（光の筋）の強さです。安価な画面空間の筋ではなく、本格的なレイマーチによる効果です（当初の「ゴッドレイ」を大きく超えて発展しました）。0=オフ。" />
+  <word en="Shadow Resolution Scale" to="影の解像度倍率" />
+  <word en="Shadow Bias" to="影のバイアス" />
+  <word en="Adjust shadow depth bias to reduce shadow acne or peter-panning" to="影の深度バイアスを調整し、シャドウアクネやピーターパン現象を軽減します" />
+  <word en="Shadow Offset" to="影のオフセット" />
+  <word en="Offset shadow projection to fine-tune shadow positioning" to="影の投影をずらし、影の位置を微調整します" />
+  <word en="Shadow Noise Magnitude" to="影のノイズ量" />
+  <word en="Shadow Blur Kernel Scale" to="影ぼかしのカーネル倍率" />
+  <word en="Shadow Blur Distance Factor" to="影ぼかしの距離係数" />
+  <word en="Enable Dynamic Cascade Throttling" to="カスケード動的間引きを有効化" />
+  <word en="When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates." to="有効にすると、カメラが静止しているときは遠くの影カスケードの更新頻度を下げます。見た目の品質を保ったまま性能が向上します。従来の一定間隔の更新にするには無効にしてください。" />
+  <word en="Throttle Settle Frames" to="間引き開始までのフレーム数" />
+  <word en="Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems." to="カメラが止まってから間引きが働くまで待つフレーム数。値を大きくすると、低速なシステムでのちらつきが減ります。" />
+  <word en="Shadow Bias Error (Altitude)" to="影バイアス誤差（高度）" />
+  <word en="Altitude-based shadow bias adjustment" to="高度に応じた影バイアスの調整" />
+  <word en="Shadow Offset Error (Altitude)" to="影オフセット誤差（高度）" />
+  <word en="Altitude-based shadow offset adjustment" to="高度に応じた影オフセットの調整" />
+  <word en="Spot Shadow Bias" to="スポット影のバイアス" />
+  <word en="Spot Shadow Offset" to="スポット影のオフセット" />
+  <word en="Tree Shadow Bias" to="木の影のバイアス" />
+  <word en="Tree Shadow Offset" to="木の影のオフセット" />
+  <word en="Max Local Lights" to="ローカル光源の最大数" />
+  <word en="Maximum number of local lights to render (0=unlimited)" to="描画するローカル光源の最大数 (0=無制限)" />
+  <word en="Enable Attached Lights" to="装着物の光源を有効化" />
+  <word en="Spotlights in Non-Deferred Mode" to="非ディファード時のスポットライト" />
+  <word en="⚡ HardLight Mode" to="⚡ HardLightモード" />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - 画面外のローカル光源を描画優先度の競争から除外し、見えている光源（および自分のアバター付近の光源。カメラの向きに関係なく常に維持）を、遠くの画面外の光源より優先します。複雑なシーンの光源の安定性が大幅に向上します。オフ = 従来のLLの動作（選択された光源は距離を無視し、遠くの光源が優先度を奪うことがあります）。" />
+  <word en="Spotlight Shadow Bias" to="スポットライト影のバイアス" />
+  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="スポットライトの影の深度バイアス（アクネ／ピーターパン現象を軽減）" />
+  <word en="Spotlight Shadow Offset" to="スポットライト影のオフセット" />
+  <word en="Projection offset for spotlight shadows" to="スポットライトの影の投影オフセット" />
+  <word en="Light Hold Time (s)" to="光源の保持時間（秒）" />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="ローカル光源が直前の表示状態を切り替えられるまで保持する最短時間です。視錐台の端のきわどい場合に残るちらつきを抑えます。実際に働くのは、HardLightモード（上）がオンのときだけです。低性能のシステムで便利です: 積極的にカリングして性能の余裕を確保し、短時間保持することで、目に見えるちらつきなしにその代償を払えます。0 = 即時／従来の即時切り替え。" />
+  <word en="Frustum Cull Margin (m)" to="視錐台カリングの余白 (m)" />
+  <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="HardLightモードの可視判定で、光源のボックス半径に加えるワールド空間の余裕です。値が大きいほど、画面端のきわどい光源が除外されにくくなります。0 = 厳密な即時切り捨て。" />
+  <word en="Min Light Radius (m)" to="光源の最小半径 (m)" />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="小さなローカル光源の光が届く範囲を、少なくともこのメートル数まで広げます。近くでの実際の明るさは変わりません。小さな装飾用の光源（通路のランタンなど）が、カメラがほぼ内側に入らないと光を出さない問題を解消します。拡張した範囲は柔らかい光で、強さは下の「拡張光の強さ」で設定します。0 = 従来の動作、拡張なし。" />
+  <word en="Reach Glow Strength" to="拡張光の強さ" />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="上の拡張範囲の光の強さを、光源の中心の明るさに対する割合で指定します。0では拡張範囲が見えなくなり、「光源の最小半径」= 0と同じ見た目になります。" />
+  <word en="Pointlight Shadows for Non-Projected Lights" to="非投影ライトの点光源シャドウ" />
+  <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - 通常の（プロジェクターでない）ローカル点光源／全方向光源に、6面のキューブマップ撮影でリアルタイムの影を付けます。非常に実験的です: 有効中はGPU負荷が大きく、手動キューブマップの面の境目が出ることは、完全には解決していない既知の制限です。既定はオフ。" />
+  <word en="Sort mode (0 or 1)" to="ソートモード（0か1）" />
+  <word en="Per-face sort distance (m)" to="面ごとのソート距離 (m)" />
+  <word en="Depth extent factor" to="奥行き範囲の係数" />
+  <word en="Depth-write alpha threshold (1.01 = off)" to="深度書込アルファ閾値 (1.01=オフ)" />
+  <word en="Alpha projector lights (max)" to="アルファ投影光源（最大）" />
+  <word en="Projected lights on transparent surfaces" to="透明な面への投影光" />
+  <word en="Enable Screen Space Reflections" to="スクリーンスペース反射を有効化" />
+  <word en="SSR Ray March Iterations" to="SSRレイマーチ反復回数" />
+  <word en="Number of ray marching steps. Higher = better quality but lower performance." to="レイマーチのステップ数。大きいほど高品質ですが、性能は下がります。" />
+  <word en="SSR Ray Step Size" to="SSRレイのステップ幅" />
+  <word en="Step size for ray marching. Larger = longer distance, less accuracy." to="レイマーチのステップ幅。大きいほど遠くまで届きますが、精度は下がります。" />
+  <word en="SSR Distance Bias" to="SSR距離バイアス" />
+  <word en="Bias to apply when rejecting samples based on distance." to="距離に基づいてサンプルを除外するときに適用するバイアス。" />
+  <word en="SSR Glossy Samples" to="SSR光沢サンプル数" />
+  <word en="Samples for glossy reflections. Higher = smoother but slower." to="光沢反射のサンプル数。大きいほど滑らかですが、遅くなります。" />
+  <word en="SSR Adaptive Step Multiplier" to="SSR適応ステップ倍率" />
+  <word en="Multiplier for adaptive ray step sizing. Higher = faster but less accurate." to="適応型レイステップ幅の倍率。大きいほど速いですが、精度は下がります。" />
+  <word en="SSR Glossiness Threshold" to="SSR光沢しきい値" />
+  <word en="Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="SSRが働く最小の光沢度。低くすると本物のスクリーンスペース反射を持つ面が増えますが、鏡面でない通常のジオメトリも大量に対象になり、GPU時間が増えます。「マテリアル」タブの反射プローブのゲートとは別物で、そちらはSSRではなくプローブに影響します。" />
+  <word en="SSR Depth Reject Bias" to="SSR深度除外バイアス" />
+  <word en="Rejects screen-space reflection hits closer than this depth bias." to="この深度バイアスより近いスクリーンスペース反射のヒットを除外します。" />
+  <word en="SSR Miss Fill" to="SSRミス補完" />
+  <word en="Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it." to="SSRが当たらない箇所に残すプローブ反射。0 = なし、1 = プローブそのまま。ヒットした箇所は常に置き換わります。" />
+  <word en="Water SSR Iterations" to="水面SSR反復回数" />
+  <word en="Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR." to="水面のレイマーチ反復回数。水面の性能向上のため、全体のSSRより少なくします。0にすると水面SSRは無効です。" />
+  <word en="Water SSR Ray Step" to="水面SSRレイステップ" />
+  <word en="Step size for water reflections. Adjust to balance distance vs accuracy." to="水面反射のステップ幅。距離と精度のバランスを調整します。" />
+  <word en="Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood." to="マスタースイッチ。プローブシステムを完全に有効／無効にします。シェーダーの再構築が必要です。上級者向けのヒント: 控えめな見た目には「反射の強度」を下げ、屋内で空の色を消すには「彩度」を下げ、反射を柔らかくするにはぼかしを上げ、暗い雰囲気にするには「環境光への寄与」を下げます。" />
+  <word en="Content in each reflection: sky and clouds, plus terrain, plus water, or everything." to="各反射の内容: 空と雲、それに地形、さらに水、またはすべて。" />
+  <word en="Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame." to="「1回」は一度だけ撮影します。「静的」は静的な景色を更新します。「静的と動的」はアバターと動くオブジェクトも加えます。「リアルタイム」は毎フレーム撮影し直します。" />
+  <word en="Cube slots (max 256)" to="キューブ枠数（最大256）" />
+  <word en="Number of cubes held at once. The sky cube always takes one." to="同時に保持するキューブの数。空のキューブが常に1つ使います。" />
+  <word en="Cube face size" to="キューブ面のサイズ" />
+  <word en="Resolution of each probe cube face. Higher uses more video memory." to="各プローブのキューブ面の解像度。高いほどビデオメモリを多く使います。" />
+  <word en="Parallax correction (automatic)" to="視差補正（自動）" />
+  <word en="Off samples automatic probes by direction only, which reads as infinitely far away." to="オフでは、自動プローブを方向だけでサンプリングするため、無限遠にあるように見えます。" />
+  <word en="Off stops box-volume probe capture and rendering. Sphere probes are unaffected." to="オフにすると、ボックス型ボリュームプローブの撮影と描画を停止します。球形プローブには影響しません。" />
+  <word en="Exclude avatar from Dynamic" to="「静的と動的」でアバターを除外" />
+  <word en="A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic." to="性能のための選択です: 「静的と動的」で、アバターとパーティクルをマスター反射キューブに含めません。" />
+  <word en="Exclude avatar from Realtime" to="「リアルタイム」でアバターを除外" />
+  <word en="A performance choice: keeps avatars and particles out of the master reflection cube under Realtime." to="性能のための選択です: 「リアルタイム」で、アバターとパーティクルをマスター反射キューブに含めません。" />
+  <word en="Calibration (debug): swap X/Y" to="較正（デバッグ）: X/Y入替" />
+  <word en="Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default." to="プローブ生成のX軸とY軸を入れ替えます。反転と組み合わせて8通りの向きをすべて試せます。オフ = 現在の既定。" />
+  <word en="Calibration (debug): flip X" to="較正（デバッグ）: X反転" />
+  <word en="Mirrors the probe generator along X. Off = current default." to="プローブ生成をX方向に反転します。オフ = 現在の既定。" />
+  <word en="Calibration (debug): flip Y" to="較正（デバッグ）: Y反転" />
+  <word en="Mirrors the probe generator along Y. Off = current default." to="プローブ生成をY方向に反転します。オフ = 現在の既定。" />
+  <word en="Reflection Intensity" to="反射の強度" />
+  <word en="Brightness: 0=off, 1=normal, 10=extreme HDR" to="明るさ: 0=オフ、1=標準、10=極端なHDR" />
+  <word en="Reflection Saturation" to="反射の彩度" />
+  <word en="Color: 0=gray, 1=normal, 5=vivid" to="色: 0=灰色、1=標準、5=鮮やか" />
+  <word en="Reflection Contrast" to="反射のコントラスト" />
+  <word en="Contrast: low=soft, 1=normal, high=dramatic" to="コントラスト: 低=柔らか、1=標準、高=劇的" />
+  <word en="Tonemap Everywhere!" to="どこでもトーンマップ！" />
+  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="従来の空（Linden標準の空と水、またはHDR／プローブ対応より前の空）は通常、トーンマップの混合と露出が強制的にオフになり、編集で回避する方法もありません（Lindenの空は改変不可のライブラリアセットです）。この設定は、従来の空にごく小さな反射プローブ環境光の値（保存されません）を与え、従来の空の完全な自動調整のように環境光を目立って変えることなく、トーンマップと露出を使えるようにします。従来のLindenの空／水の通常の挙動を保つため、既定はオフです。" />
+  <word en="Reflection Blur" to="反射のぼかし" />
+  <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="にじみ: 0=鮮明（既定、負荷なし）、大きいほど反射が柔らかくなりますが、小さい値でも画素ごとに16タップの実負荷がかかります（有効な範囲は狭く、約0.06-0.08を超えると、ぼかしが再び多重像に分かれ始めます）" />
+  <word en="Ambient Contribution" to="環境光への寄与" />
+  <word en="Ambient: 0=dark, 1=normal (default), 10=bright glow" to="環境光: 0=暗い、1=標準（既定）、10=強い発光" />
+  <word en="Nearby Cube Ambient" to="周囲キューブの環境光" />
+  <word en="How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country." to="影の柔らかい光のうち、周囲のキューブから来る割合: 0=すべて空から、1=すべてキューブから。値を高くすると、開けた場所で自分の周りに暗い円が見えることがあります。" />
+  <word en="Equalize Faces" to="面の均一化" />
+  <word en="Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces" to="このプローブ自身の完全平均した反射へ近づけます: 0=細部そのまま、1=6面すべてを完全に均一化" />
+  <word en="Reflection probe visibility: 100%=fully visible, 0%=fully transparent" to="反射プローブの可視度: 100%=完全に表示、0%=完全に透明" />
+  <word en="Local Light Capture Cap" to="撮影時のローカル光上限" />
+  <word en="Caps local light level while probes are captured. Lower values reduce light bleed into reflections." to="プローブ撮影中のローカル光の明るさを制限します。低くすると反射への光の漏れが減ります。" />
+  <word en="Capture far clip (m)" to="撮影のファークリップ (m)" />
+  <word en="How far each reflection capture reaches. Not the view draw distance." to="各反射撮影が届く距離。画面の描画距離とは別です。" />
+  <word en="Default Probe Update Period (s)" to="既定プローブの更新間隔（秒）" />
+  <word en="Seconds between refreshes of the sky/default probe, which also drives ambient light." to="空／既定プローブを更新する間隔（秒）。このプローブは環境光にも使われます。" />
+  <word en="Probe Fade Weight" to="プローブのフェード量" />
+  <word en="How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change." to="空／既定プローブの更新を一度にどれだけ反映するか。1.0=瞬時に切替（従来の動作）、小さいほど空や雲の変化時の急な切り替わりが滑らかになります。" />
+  <word en="Mirror Probe Distance (m)" to="ミラープローブ距離 (m)" />
+  <word en="Distance at which the mirror probe is considered by the reflection scheduler." to="反射スケジューラがミラープローブを対象にする距離。" />
+  <word en="SSAO Irradiance Scale" to="SSAO放射照度スケール" />
+  <word en="Strength of ambient occlusion applied to probe irradiance." to="プローブの放射照度に適用する環境遮蔽の強さ。" />
+  <word en="SSAO Irradiance Max" to="SSAO放射照度の上限" />
+  <word en="Upper clamp on the ambient occlusion applied to probe irradiance." to="プローブの放射照度に適用する環境遮蔽の上限値。" />
+  <word en="Shadows in Captures" to="撮影内の影" />
+  <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="反射／ミラープローブの撮影と360度撮影の中で、本物の太陽の影を計算します。プローブの負荷が高いとき（ログイン直後など）はオフにすると、その面ごとの負荷を省けます。反射と360度撮影の影の細部は失われますが、通常画面の影には影響しません。" />
+  <word en="Reject below" to="これ以下を除外" />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="光沢がこの値以下の面には反射が付きません。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。" />
+  <word en="Accept above" to="これ以上を適用" />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="光沢がこの値以上の面には完全な反射が付きます。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。" />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="メタリックがこの値以下の面には反射が付きません（PBRのみ）。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。" />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="メタリックがこの値以上の面には完全な反射が付きます（PBRのみ）。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。" />
+  <word en="Normal Map Scale" to="法線マップの倍率" />
+  <word en="Height-map scale used when generating normal maps from bump textures." to="バンプテクスチャから法線マップを生成するときのハイトマップ倍率。" />
+  <word en="Legacy Specular Exponent" to="従来のスペキュラ指数" />
+  <word en="Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight." to="従来（非PBR）のスペキュラマップ生成に使う指数。大きいほどハイライトが鋭くなります。" />
+  <word en="Widen highlight, keep colour" to="ハイライトを広げ色を保つ" />
+  <word en="Projector lights only. Off = LL behaviour. Enables the two sliders below." to="プロジェクター光源のみ。オフ = LLの動作。下の2つのスライダーを有効にします。" />
+  <word en="Exponent cap" to="指数の上限" />
+  <word en="Lower = wider highlight. Only used while the checkbox above is on." to="低いほどハイライトが広くなります。上のチェックボックスがオンのときのみ使われます。" />
+  <word en="Mip cap" to="ミップの上限" />
+  <word en="Lower = sharper colour at distance. Only used while the checkbox above is on." to="低いほど遠くの色が鮮明になります。上のチェックボックスがオンのときのみ使われます。" />
+  <word en="PBR: use legacy lobe, not GGX" to="PBR: GGXでなく従来ローブを使う" />
+  <word en="PBR surfaces under projector lights only. Off = GGX." to="プロジェクター光源下のPBR面のみ。オフ = GGX。" />
+  <word en="Bump and shiny effects on legacy materials. Off disables them entirely." to="従来のマテリアルのバンプと光沢の効果です。オフにすると完全に無効になります。" />
+  <word en="Water Metallic Factor" to="水のメタリック係数" />
+  <word en="Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!" to="水の金属感を制御します。1.0=金属のような完全反射、0.35=最小値（これより低いと白飛びします）。標準ビューワでは1.0に固定されています！" />
+  <word en="Water Roughness Override" to="水の粗さの指定" />
+  <word en="Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout)." to="粗さを直接指定します。0.0=環境のぼかしを使用、0.01-0.60=指定値（これより高いと白飛びします）。" />
+  <word en="Fresnel Power Curve" to="フレネル指数カーブ" />
+  <word en="HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges" to="標準ビューワでは2.0に固定されています！1.0=柔らかい直線的変化、2.0=標準、4.0=鋭く劇的な縁" />
+  <word en="Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect." to="水面反射全体の倍率。1.0=既定、0.0=反射なし、3.0=鏡のような効果が最大。" />
+  <word en="Specular Highlight Intensity" to="鏡面ハイライトの強度" />
+  <word en="Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles." to="水面の太陽／月の鏡面ハイライトの倍率。大きいほどきらめきが明るくなります。" />
+  <word en="Reflection Color Temperature" to="反射の色温度" />
+  <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=冷たい月光、1.0=中間、&gt;1.0=暖かい夕暮れの光。演出用のカラーグレーディングです。" />
+  <word en="Gloss Gate Reject below (0=off)" to="光沢ゲート 以下を除外 (0=オフ)" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です（本家では水が光沢で制限されたことはありません）。水の光沢は、1.0付近の固定値ではなく、使用中の水プリセットのブラー乗数に追従するため、他の物向けに調整したゲートでは水が切り捨てられることがあります。" />
+  <word en="Gloss Gate Accept above (0=off)" to="光沢ゲート 以上を適用 (0=オフ)" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です。即時の切り替えではなく滑らかに変化させるため、除外側とは別になっています。" />
+  <word en="Red Channel" to="赤チャンネル" />
+  <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="赤の色味（1.0=中間、&lt;1.0=赤が減る、&gt;1.0=赤が増える）" />
+  <word en="Green Channel" to="緑チャンネル" />
+  <word en="Green tint (1.0=neutral, &lt;1.0=less green, &gt;1.0=more green). Try 1.2 for tropical turquoise!" to="緑の色味（1.0=中間、&lt;1.0=緑が減る、&gt;1.0=緑が増える）。南国風のターコイズには1.2を試してください！" />
+  <word en="Blue Channel" to="青チャンネル" />
+  <word en="Blue tint (1.0=neutral, &lt;1.0=less blue, &gt;1.0=more blue). Boost for deep ocean look!" to="青の色味（1.0=中間、&lt;1.0=青が減る、&gt;1.0=青が増える）。深い海の表現には強めに！" />
+  <word en="Tint Strength (Alpha)" to="色味の強さ（アルファ）" />
+  <word en="Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied" to="色味の強さ／不透明度。0.0=色味の効果なし、1.0=色味を完全に適用" />
+  <word en="Wave Animation Speed" to="波の動きの速さ" />
+  <word en="0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation" to="0.5=ゆったり穏やかな水面、1.0=標準、2.0=速く荒れた波。0.0=アニメーション停止" />
+  <word en="Live Wind Influence" to="リアルタイム風の影響" />
+  <word en="Blends live simulator wind (Develop&gt;Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind." to="シミュレーターの現在の風（「開発＞風のベクトル」で可視化）を波の向き／速さに反映します。0.0=風を無視し、EEPプリセットで作られた波のみ使用（既定）。1.0=現在の風に完全に追従。" />
+  <word en="Wind Strength Cap" to="風の強さの上限" />
+  <word en="Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence &gt; 0. 0.0=always treat wind as calm." to="シミュレーターの実際の風がどれほど強くても、波の速さ／向きに反映する風の強さの上限です。「リアルタイム風の影響」が0より大きいときのみ有効。0.0=常に無風として扱います。" />
+  <word en="Shore Transition Distance" to="岸の移り変わり距離" />
+  <word en="HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast" to="標準ビューワでは60に固定されています！低い=柔らかな浜辺、高い=鋭い岩の海岸" />
+  <word en="Color Absorption Rate" to="色の吸収率" />
+  <word en="How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore" to="水の色味が深さに応じて濃くなる速さ。低い=浅瀬が澄み、長いグラデーション、高い=岸のすぐ近くから色味が出る" />
+  <word en="Underwater Fog Multiplier" to="水中フォグの倍率" />
+  <word en="Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog." to="水中の見通しを制御します。0.3=非常に透明、1.0=標準、3.0=非常に濁る。水上のフォグには影響しません。" />
+  <word en="Horizon Fade Intensity" to="水平線フェードの強度" />
+  <word en="Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close." to="くっきりした水と空の境界線を、大気のかすみで和らげます。0=オフ（標準の鮮明な線）。約3.0未満は暗く、約6.0超は露出過多になります。約4.0が最適です。視線の角度に応じてフェードするため、影響するのは遠くの水平線だけで、近くの水には及びません。" />
+  <word en="Theme" to="テーマ" />
+  <word en="Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style." to="「実際の星座」は、様式化した見分けやすい星座の形（正確な天文データではありません）を星空に配置します。「星月夜」はゴッホ風の青と金の渦巻きスタイルです。" />
+  <word en="Draw constellation lines" to="星座線を描く" />
+  <word en="Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed." to="各星座の星を実際の形に結ぶ細い点線で、星図のように重ねます。再起動せず切り替えられます。" />
+  <word en="Star Glow" to="星の輝き" />
+  <word en="0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white." to="0-1は星の明るさを調整します（1.0が標準）。1.0を超えると白飛びせず、値を上げるほど広がる柔らかな色のにじみが現れます。" />
+  <word en="Star Density" to="星の密度" />
+  <word en="Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way." to="表示する星の割合。0.0=ほぼ空っぽの空、1.0=すべて表示。表示を間引くだけで、性能への影響はどちらもありません。" />
+  <word en="Galactic Dust Band" to="銀河の塵の帯" />
+  <word en="Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced." to="空を横切る天の川風の塵の帯の強さ。0.0=オフ、1.0=標準、2.0=非常に目立つ。" />
+  <word en="Nebula Intensity" to="星雲の強度" />
+  <word en="Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid." to="柔らかな色の星雲の明るさ／彩度。0.0=見えない、1.0=標準、2.0=鮮やか。" />
+  <word en="Show Nebula Patches" to="星雲を表示" />
+  <word en="Enable soft colored nebula patches in the night sky." to="夜空に柔らかな色の星雲を表示します。" />
+  <word en="Show Shooting Stars" to="流れ星を表示" />
+  <word en="Enable occasional shooting stars/meteors streaking across the sky." to="ときどき空を横切る流れ星を表示します。" />
+  <word en="Shooting Star Frequency" to="流れ星の頻度" />
+  <word en="Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower." to="1分あたりの流れ星の平均数。0=実質オフ、4=ときどき、20=流星群。" />
+  <word en="Enable 2.5D Clouds" to="2.5D雲を有効化" />
+  <word en="Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth." to="通常の雲の層の上に、速く流れる薄い高層の巻雲と、ゆっくり流れる大きな積雲の層を加え、奥行き感を出します。" />
+  <word en="Cloud Layer Opacity" to="雲の層の不透明度" />
+  <word en="Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced." to="追加の巻雲／積雲の層の不透明度の倍率。0.0=見えない、1.0=標準、2.0=非常に目立つ。" />
+  <word en="Cloud Base (Height Skew)" to="雲の高さの差" />
+  <word en="0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude." to="0=巻雲／積雲が基本層と同じ高さに見えます。1=巻雲は明らかに高く、積雲は明らかに低く見えます。実際の高度ではなく、見た目のずらしです。" />
+  <word en="Cirrus Cell Size" to="巻雲のセルサイズ" />
+  <word en="Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells." to="使用中のプリセットの雲スケールに対する、巻雲層のセルサイズ比。低いほど細かく繊細になります。" />
+  <word en="Cumulus Cell Size" to="積雲のセルサイズ" />
+  <word en="Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells." to="使用中のプリセットの雲スケールに対する、積雲層のセルサイズ比。高いほど大きくふくらみます。" />
+  <word en="Cirrus Scroll Speed" to="巻雲の流れる速さ" />
+  <word en="Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate." to="基本の雲の層の流れる速さに対する、巻雲層の風で流れる速さ。" />
+  <word en="Cumulus Scroll Speed" to="積雲の流れる速さ" />
+  <word en="Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate." to="基本の雲の層の流れる速さに対する、積雲層の風で流れる速さ。" />
+  <word en="Enable 10-band equalizer (VLC engine)" to="10バンドイコライザー（VLC）" />
+  <word en="Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)" to="プリアンプ付きの高度な10バンドパラメトリックイコライザーを有効にします（MediaPlugins/VLCストリーミングエンジンのみ）" />
+  <word en="Preset" to="プリセット" />
+  <word en="Preamp: -20 to +20 dB" to="プリアンプ: -20～+20 dB" />
+  <word en="60Hz" to="60Hz" />
+  <word en="60 Hz: -20 to +20 dB" to="60 Hz: -20～+20 dB" />
+  <word en="170Hz" to="170Hz" />
+  <word en="170 Hz: -20 to +20 dB" to="170 Hz: -20～+20 dB" />
+  <word en="310Hz" to="310Hz" />
+  <word en="310 Hz: -20 to +20 dB" to="310 Hz: -20～+20 dB" />
+  <word en="600Hz" to="600Hz" />
+  <word en="600 Hz: -20 to +20 dB" to="600 Hz: -20～+20 dB" />
+  <word en="1kHz" to="1kHz" />
+  <word en="1 kHz: -20 to +20 dB" to="1 kHz: -20～+20 dB" />
+  <word en="3kHz" to="3kHz" />
+  <word en="3 kHz: -20 to +20 dB" to="3 kHz: -20～+20 dB" />
+  <word en="6kHz" to="6kHz" />
+  <word en="6 kHz: -20 to +20 dB" to="6 kHz: -20～+20 dB" />
+  <word en="12kHz" to="12kHz" />
+  <word en="12 kHz: -20 to +20 dB" to="12 kHz: -20～+20 dB" />
+  <word en="14kHz" to="14kHz" />
+  <word en="14 kHz: -20 to +20 dB" to="14 kHz: -20～+20 dB" />
+  <word en="16kHz" to="16kHz" />
+  <word en="16 kHz: -20 to +20 dB" to="16 kHz: -20～+20 dB" />
+  <word en="Show streaming audio metadata" to="配信音声の曲情報を表示" />
+  <word en="Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications" to="ストリーミング音声（Shoutcast/Icecast）の曲名とアーティストを通知で表示します" />
+  <word en="Streaming audio engine" to="音声ストリーミングエンジン" />
+  <word en="Enable 3-band equalizer (FMOD engine)" to="3バンドイコライザー（FMOD）" />
+  <word en="Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)" to="低音、中音、高音を調整する3バンドイコライザーを有効にします（FMODストリーミングエンジンのみ）" />
+  <word en="Low (Bass)" to="低音" />
+  <word en="Mid" to="中音" />
+  <word en="High (Treble)" to="高音" />
+  <word en="Grayscale" to="グレースケール" />
+  <word en="Desaturates every UI element covered by this system, independent of the sliders below" to="下のスライダーとは別に、この仕組みの対象となるすべてのUI要素の彩度をなくします" />
+  <word en="1.0=neutral, &lt;1.0=flatter/lower contrast, &gt;1.0=punchier/higher contrast" to="1.0=中間、&lt;1.0=平坦で低コントラスト、&gt;1.0=くっきり高コントラスト" />
+  <word en="Shine" to="つや" />
+  <word en="Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest" to="固定の斜めのガラス風光沢ハイライトを重ねます。0=オフ、1.0=最も強い" />
+  <word en="Floaters, Panels &amp; Notifications" to="ウィンドウ・パネル・通知" />
+  <word en="Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles" to="ウィンドウの枠、パネルの背景（通知ポップアップ、音量／プルダウンパネル）、タイトルバー、サイズ変更ハンドル" />
+  <word en="Menu Bar &amp; Pie Menu" to="メニューバーとパイメニュー" />
+  <word en="Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here." to="メニューバーとパイ（円形）メニューの背景、チクレットの点滅、システムウェル。ツールバーボタンのアイコンは、ここではなく操作部品の項目です。" />
+  <word en="Buttons, Icons &amp; Controls" to="ボタン・アイコン・操作部品" />
+  <word en="Buttons, toolbar &amp; CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected." to="ボタン、ツールバーとCHUIのアイコン、スライダー、スクロールバー、進行状況バー、色見本。アバター／RLのプロフィール写真は常に保護されます。" />
+  <word en="Text, Chat &amp; Tooltips" to="文字・チャット・ツールチップ" />
+  <word en="Chat/IM text, nametags, tooltip &amp; notification text colors (notification backgrounds are under Floaters)" to="チャット／IMの文字、ネームタグ、ツールチップと通知の文字色（通知の背景はウィンドウの項目です）" />
+  <word en="Inventory, Folders &amp; Items" to="持ち物・フォルダ・アイテム" />
+  <word en="Inventory panel colors, folder &amp; item type icons, filters, outfit gallery" to="持ち物パネルの色、フォルダとアイテム種類のアイコン、フィルター、アウトフィットギャラリー" />
+  <word en="Map &amp; World Overlays" to="地図とワールド上の表示" />
+  <word en="Minimap, beacons, pathfinding, selection silhouettes" to="ミニマップ、ビーコン、パスファインディング、選択時の輪郭" />
+  <word en="Script Editor" to="スクリプトエディター" />
+  <word en="Script editor background and syntax highlighting" to="スクリプトエディターの背景と構文の色分け" />
+  <word en="Everything Else" to="その他すべて" />
+  <word en="Login screen and any other flat UI color not covered by the categories above" to="ログイン画面と、上の分類に含まれないその他の単色UI" />
+  <word en="Enable fade-in" to="フェードインを有効化" />
+  <word en="Floaters fade in smoothly over time instead of appearing instantly" to="ウィンドウが瞬時に現れず、滑らかにフェードインします" />
+  <word en="Fade-in time (seconds)" to="フェードイン時間（秒）" />
+  <word en="How long a floater takes to fade from transparent to fully visible when it opens" to="ウィンドウを開くとき、透明から完全に表示されるまでの時間" />
+  <word en="Enable Ground Movement Smoothing" to="地上移動の平滑化を有効化" />
+  <word en="Smooth acceleration/deceleration for walking and running" to="歩行と走行の加速／減速を滑らかにします" />
+  <word en="Acceleration (s)" to="加速時間（秒）" />
+  <word en="Time to reach full speed when walking/running" to="歩行／走行で最高速度に達するまでの時間" />
+  <word en="Deceleration (s)" to="減速時間（秒）" />
+  <word en="Time to come to a stop when walking/running" to="歩行／走行で停止するまでの時間" />
+  <word en="Enable Flight Movement Smoothing" to="飛行移動の平滑化を有効化" />
+  <word en="Smooth acceleration/deceleration for flight controls - reduces overshoot" to="飛行操作の加速／減速を滑らかにし、行き過ぎを抑えます" />
+  <word en="Flight Acceleration (s)" to="飛行の加速時間（秒）" />
+  <word en="Time to reach full flight speed" to="飛行の最高速度に達するまでの時間" />
+  <word en="Flight Deceleration (s)" to="飛行の減速時間（秒）" />
+  <word en="Time to come to a stop when flying" to="飛行中に停止するまでの時間" />
+  <word en="Fast Movement (%)" to="高速移動 (%)" />
+  <word en="Threshold to trigger fast movement (lower = more responsive)" to="高速移動を始めるしきい値（低いほど敏感）" />
+  <word en="Min. Activation (%)" to="最小作動 (%)" />
+  <word en="Dead zone before any movement starts - higher = more damping of initial boost" to="移動が始まるまでの遊び。高いほど出だしの勢いを強く抑えます" />
+  <word en="Enable GLTF Support" to="GLTF対応を有効化" />
+  <word en="WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts." to="警告: L$の費用がかかるテクスチャの自動アップロードが発生する可能性があります。この設定は再起動後も保持されます。" />
+  <word en="Enable Planar Mirrors (Experimental)" to="平面ミラーを有効化（実験的）" />
+  <word en="Enable Environment Cubemaps" to="環境キューブマップを有効化" />
+  <word en="Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch." to="キューブマップによる反射（水、バンプ／光沢マテリアル、空）のマスタースイッチ。起動時に適用されます。" />
+  <word en="Master Reflection Cube (Debug)" to="マスター反射キューブ（デバッグ）" />
+  <word en="Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves." to="すべての光沢面／鏡面が、場所ごとのプローブ選択ではなく、アバター中心の1つの撮影を参照します。推奨の既定値です。動的／リアルタイムの詳細設定なら十分速く更新され、移動しても周囲に合った状態を保ちます。部屋の形には合わせないため、ごく近くの反射は拡大されて見えることがあります。不具合がある場合はオフにして、場所ごとのプローブ選択に戻してください。" />
+  <word en="Master Cube Radius (m)" to="マスターキューブ半径 (m)" />
+  <word en="Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed." to="マスターキューブの撮影球の視差補正半径。既定の32mは汎用的で扱いやすい値です。狭い部屋ではさらに小さく、開けた広い場所では大きくしてください。再起動や切り替えなしで即時に反映されます。" />
+  <word en="Show Emoji Icons in Menu Bar" to="メニューバーに絵文字アイコン表示" />
+  <word en="Display emoji icons next to menu labels. Changes take effect on next viewer restart." to="メニュー名の横に絵文字アイコンを表示します。変更は次回のビューワ再起動時に反映されます。" />
+  <word en="Hovertext Distance (m)" to="ホバーテキスト距離 (m)" />
+  <word en="Hovertext Fade Distance (m)" to="ホバーテキストの消える距離 (m)" />
+  <word en="Crisp line core with customizable particle glow." to="くっきりした中心線と、調整できるパーティクルの発光。" />
+  <word en="Beam Width" to="ビームの幅" />
+  <word en="Particle Glow" to="パーティクルの発光" />
+  <word en="Use DXVK (Vulkan)" to="DXVK (Vulkan) を使う" />
+  <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="D3D11/DXGIのバックエンドを、DXVK同梱のVulkan変換レイヤーに置き換えます。既定はオフ。" />
+  <word en="Reset S24 Engine to defaults" to="S24 Engine を初期値に戻す" />
+  <word en="Reset every S24 Engine setting to its default. Takes effect at once." to="S24 Engine のすべての設定を初期値に戻します。すぐに反映されます。" />
+  <word en="Purge Texture Cache" to="テクスチャキャッシュを削除" />
+  <word en="Clear all cached textures (restart recommended)" to="キャッシュされたテクスチャをすべて消去します（再起動を推奨）" />
+  <word en="Purge Browser Data" to="ブラウザーデータを削除" />
+  <word en="Clear the saved web browser data (restart recommended)" to="保存されたWebブラウザーのデータを消去します（再起動を推奨）" />
+  <word en="Purge RAM Cache" to="RAMキャッシュを削除" />
+  <word en="Clear passive texture buffer in RAM (immediate effect)" to="RAM内の受動テクスチャバッファを消去します（即時反映）" />
+  <word en="Purge Shader Cache" to="シェーダーキャッシュを削除" />
+  <word en="Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)" to="コンパイル済みシェーダーをすべて削除し、作り直します（要再起動）" />
+  <word en="Purge Logs" to="ログを削除" />
+  <word en="Delete all log files (immediate effect)" to="すべてのログファイルを削除します（即時反映）" />
+  <word en="FACTORY RESET EVERYTHING" to="すべてを出荷時に戻す" />
+  <word en="DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)" to="危険: すべてのキャッシュとすべての設定を削除し、初回起動の状態に戻します（要再起動）" />
+  <word en="CPU Cores" to="CPUコア" />
+  <word en="Scheduling" to="スケジューリング" />
+  <word en="Heap and VRAM" to="ヒープとVRAM" />
+  <word en="Free Memory" to="空きメモリ" />
+  <word en="Threading" to="スレッド処理" />
+  <word en="KVRAM Cache" to="KVRAMキャッシュ" />
+  <word en="Budget and thresholds" to="割当量としきい値" />
+  <word en="Retention" to="保持" />
+  <word en="Eviction &amp; Diagnostics" to="退避と診断" />
+  <word en="Discard and Resolution" to="ディスカードと解像度" />
+  <word en="HTTP Fetching" to="HTTP取得" />
+  <word en="HUD Limits" to="HUDの制限" />
+  <word en="Plugins" to="プラグイン" />
+  <word en="Web Engine" to="Webエンジン" />
+  <word en="Level of Detail" to="描画詳細度" />
+  <word en="Draw Distance" to="描画距離" />
+  <word en="Avatars" to="アバター" />
+  <word en="AMD FidelityFX Super Resolution (FSR)" to="AMD FidelityFX Super Resolution (FSR)" />
+  <word en="Shader Hardware Tier" to="シェーダーのハードウェア階層" />
+  <word en="SSAO" to="SSAO" />
+  <word en="Materials and Glow" to="マテリアルとグロー" />
+  <word en="D3D11 Engine" to="D3D11エンジン" />
+  <word en="Jelly Doll Ghost" to="JellyDollゴースト" />
+  <word en="Volumetric Light" to="体積光" />
+  <word en="Shadow Core" to="影の基本" />
+  <word en="Filtering" to="フィルタリング" />
+  <word en="Cascade Throttling" to="カスケード間引き" />
+  <word en="Altitude Error" to="高度誤差" />
+  <word en="Spot and Tree" to="スポットと木" />
+  <word en="Local Lights" to="ローカル光源" />
+  <word en="Spot Shadows" to="スポット影" />
+  <word en="Light Culling" to="光源カリング" />
+  <word en="K-Light (Experimental)" to="K-Light（実験的）" />
+  <word en="Sorting" to="ソート" />
+  <word en="Distance and Depth" to="距離と深度" />
+  <word en="Projectors" to="プロジェクター" />
+  <word en="Global" to="全体" />
+  <word en="Depth and Fill" to="深度と補完" />
+  <word en="Water" to="水" />
+  <word en="Sampling" to="サンプリング" />
+  <word en="Tone" to="色調" />
+  <word en="Light" to="光" />
+  <word en="Limits" to="制限" />
+  <word en="Ambient and AO" to="環境光とAO" />
+  <word en="Reflection gates" to="反射ゲート" />
+  <word en="Normal &amp; Specular Maps" to="法線・スペキュラマップ" />
+  <word en="Projector Specular" to="プロジェクターのスペキュラ" />
+  <word en="Legacy Materials" to="従来のマテリアル" />
+  <word en="Surface" to="表面" />
+  <word en="Reflection" to="反射" />
+  <word en="Colour tint" to="色味" />
+  <word en="Motion" to="動き" />
+  <word en="Depth" to="深さ" />
+  <word en="Star Theme" to="星のテーマ" />
+  <word en="Stars" to="星" />
+  <word en="Nebula and Meteors" to="星雲と流星" />
+  <word en="2.5D Clouds" to="2.5D雲" />
+  <word en="Cloud Cells" to="雲のセル" />
+  <word en="Cloud Motion" to="雲の動き" />
+  <word en="10-band equalizer (VLC)" to="10バンドイコライザー (VLC)" />
+  <word en="Stream and Engine" to="ストリームとエンジン" />
+  <word en="3-band equalizer (FMOD)" to="3バンドイコライザー (FMOD)" />
+  <word en="Hue shift by area" to="領域別の色相シフト" />
+  <word en="Colour profiles" to="カラープロファイル" />
+  <word en="UI Fade-in Time" to="UIのフェードイン時間" />
+  <word en="Ground" to="地上" />
+  <word en="Flight" to="飛行" />
+  <word en="Flight Thresholds" to="飛行のしきい値" />
+  <word en="GLTF" to="GLTF" />
+  <word en="Mirrors and Cubemaps" to="ミラーとキューブマップ" />
+  <word en="Selection Beam" to="選択ビーム" />
+  <word en="DXVK (Vulkan Backend)" to="DXVK（Vulkanバックエンド）" />
+  <word en="Caches" to="キャッシュ" />
+  <word en="Shaders and Logs" to="シェーダーとログ" />
+  <word en="Danger Zone" to="危険な操作" />
+  <word en="CPU &amp; Memory" to="CPUとメモリ" />
+  <word en="RAM Cache" to="RAMキャッシュ" />
+  <word en="Network" to="ネットワーク" />
+  <word en="Core" to="コア" />
+  <word en="Advanced" to="詳細設定" />
+  <word en="Lighting" to="光源" />
+  <word en="Alpha" to="アルファ" />
+  <word en="Screen Space" to="スクリーンスペース" />
+  <word en="Cubemap" to="キューブマップ" />
+  <word en="Experimental" to="実験的機能" />
+  <word en="Audio" to="オーディオ" />
+  <word en="Places" to="場所" />
+  <word en="Destinations" to="行き先" />
+  <word en="Marketplace" to="マーケットプレイス" />
+  <word en="Search" to="検索" />
+  <word en="Buy L$" to="L$を購入" />
+  <word en="My listings" to="自分の出品" />
+  <word en="Received items" to="受け取ったアイテム" />
+  <word en="Change ratings" to="レーティングを変更" />
+  <word en="No answer from the page." to="ページから応答がありません。" />
+  <word en="Adult" to="アダルト" />
+  <word en="Content ratings shown: [LIST]" to="表示するレーティング: [LIST]" />
+  <word en="WELCOME PACK" to="ウェルカムパック" />
+  <word en="LOADING" to="読み込み中" />
+  <word en="Pick a starting avatar" to="最初のアバターを選ぶ" />
+  <word en="Click one below to wear it. You can change it again at any time." to="下の1つをクリックすると装着します。いつでも変更できます。" />
+  <word en="The welcome pack did not load" to="ウェルカムパックを読み込めませんでした" />
+  <word en="Check your connection, then reload. Your own outfits are still in Inventory." to="接続を確認して再読込してください。自分のアウトフィットは持ち物に残っています。" />
+  <word en="MY OUTFITS" to="自分のアウトフィット" />
+  <word en="what you already own" to="すでに持っている物" />
+  <word en="EDIT APPEARANCE" to="容姿の編集" />
+  <word en="shape, skin and clothes" to="シェイプ、スキン、服" />
+  <word en="fetch the page again" to="ページを取得し直す" />
+  <word en="Choosing an avatar changes what you are wearing. Nothing is removed from Inventory." to="アバターを選ぶと着ている物が変わります。持ち物からは何も削除されません。" />
+  <word en="Connecting to the avatar picker..." to="アバター選択画面に接続中..." />
+  <word en="No answer from the avatar picker." to="アバター選択画面からの応答がありません。" />
+  <word en="Fetching the avatars" to="アバターを取得中" />
+  <word en="SL Time" to="SL時間" />
+  <word en="West Coast" to="米西海岸" />
+  <word en="East Coast" to="米東海岸" />
+  <word en="London" to="ロンドン" />
+  <word en="Paris" to="パリ" />
+  <word en="Amsterdam" to="アムステルダム" />
+  <word en="Moscow" to="モスクワ" />
+  <word en="Tokyo" to="東京" />
+  <word en="Beijing" to="北京" />
+  <word en="Sydney" to="シドニー" />
+  <word en="Sao Paulo" to="サンパウロ" />
+  <word en="Sun" to="日" />
+  <word en="Mon" to="月" />
+  <word en="Tue" to="火" />
+  <word en="Wed" to="水" />
+  <word en="Thu" to="木" />
+  <word en="Fri" to="金" />
+  <word en="Sat" to="土" />
+  <word en="Jan" to="1月" />
+  <word en="Feb" to="2月" />
+  <word en="Mar" to="3月" />
+  <word en="Apr" to="4月" />
+  <word en="May" to="5月" />
+  <word en="Jun" to="6月" />
+  <word en="Jul" to="7月" />
+  <word en="Aug" to="8月" />
+  <word en="Sep" to="9月" />
+  <word en="Oct" to="10月" />
+  <word en="Nov" to="11月" />
+  <word en="Dec" to="12月" />
+  <word en="same" to="同じ" />
+  <word en="NOW" to="現在" />
+  <word en="PLAN [OFFSET]" to="予定 [OFFSET]" />
+  <word en="zone unavailable" to="タイムゾーン不明" />
+  <word en="[WEEKDAY] [DAY] [MONTH]" to="[MONTH][DAY]日([WEEKDAY])" />
+  <word en="Your time [TIME]" to="現地時間 [TIME]" />
+  <word en="same from SL Time" to="SL時間と同じ" />
+  <word en="[OFFSET] from SL Time" to="SL時間から[OFFSET]" />
+  <word en="DAY" to="昼" />
+  <word en="NIGHT" to="夜" />
+  <word en="Sec" to="秒" />
+  <word en="Now" to="現在" />
+  <word en="World Clock" to="世界時計" />
+  <word en="INFOHUBS" to="インフォハブ" />
+  <word en="LAND FOR SALE" to="売地" />
+  <word en="EVENTS" to="イベント" />
+  <word en="GRID COORDS" to="グリッド座標" />
+  <word en="Shaded relief" to="陰影起伏" />
+  <word en="Contour lines" to="等高線" />
+  <word en="Water depth" to="水深" />
+  <word en="Buildings" to="建物" />
+  <word en="Sun shadows" to="太陽の影" />
+  <word en="Maturity borders" to="区分の境界線" />
+  <word en="Activity glow" to="賑わいの光" />
+  <word en="Compass ring" to="方位リング" />
+  <word en="Scan lines + vignette" to="走査線＋周辺減光" />
+  <word en="REGIONS" to="リージョン" />
+  <word en="FRIENDS" to="フレンド" />
+  <word en="LANDMARKS" to="ランドマーク" />
+  <word en="LIVE DATA NEAR YOU" to="周辺はライブ情報" />
+  <word en="FLAT TILES: WHOLE GRID" to="平面タイル：全グリッド" />
+  <word en="GO HOME" to="ホームへ" />
+  <word en="MY LOCATION" to="現在地" />
+  <word en="EFFECTS" to="効果" />
+  <word en="Drag to move, wheel to zoom, double-click to teleport" to="ドラッグで移動、ホイールでズーム、ダブルクリックでテレポート" />
+  <word en="Type a region name and press Find" to="リージョン名を入力して「検索」を押してください" />
+  <word en="CLEAR TRACKING AND RESET MAP" to="追跡を解除してマップをリセット" />
+  <word en="Pick an online friend to find them." to="オンラインのフレンドを選ぶと位置を表示します。" />
+  <word en="Pick a landmark to show it." to="ランドマークを選ぶと表示します。" />
+  <word en="SELECTION" to="選択" />
+  <word en="Nothing chosen" to="未選択" />
+  <word en="to [REGION]" to="[REGION]へ" />
+  <word en="choose a place" to="場所を選択" />
+  <word en="to the clipboard" to="クリップボードへ" />
+  <word en="SHOW SELECTION" to="選択場所を表示" />
+  <word en="centre the map on it" to="そこを地図の中央にする" />
+  <word en="MAP EFFECTS" to="マップ効果" />
+  <word en="REGION" to="リージョン" />
+  <word en="RATING" to="区分" />
+  <word en="Every setting is back at its default" to="すべての設定が初期値に戻りました" />
+  <word en="(detected: Class [NUMBER])" to="（検出: クラス [NUMBER]）" />
+  <word en="Active with the media plugin engine" to="メディアプラグインエンジンで有効" />
+  <word en="Active with the FMOD engine" to="FMODエンジンで有効" />
+  <word en="Bass" to="低音" />
+  <word en="Treble" to="高音" />
+  <word en="Tint" to="色味" />
+  <word en="Over water" to="水に重ねた色" />
+  <word en="rejected" to="除外" />
+  <word en="blended" to="混合" />
+  <word en="accepted" to="適用" />
+  <word en="Below the left handle: none. Above the right: all." to="左ハンドル未満: なし。右より上: 完全。" />
+  <word en="Gloss" to="光沢" />
+  <word en="Metallic" to="メタリック" />
+  <word en="normal" to="通常" />
+  <word en="evicting" to="退避中" />
+  <word en="forced" to="強制" />
+  <word en="Eviction starts at [START] MB and is forced at [FORCE] MB." to="退避は[START] MBで開始し、[FORCE] MBで強制されます。" />
+  <word en="Accent" to="アクセント" />
+  <word en="Second accent" to="第2アクセント" />
+  <word en="Window ground" to="ウィンドウの地色" />
+  <word en="Glass" to="ガラス" />
+  <word en="Paste" to="貼り付け" />
+  <word en="No effect" to="効果なし" />
+  <word en="Colour cycle" to="カラーサイクル" />
+  <word en="Breathe" to="呼吸" />
+  <word en="Drift" to="ドリフト" />
+  <word en="Tint window grounds too" to="ウィンドウの地色も染める" />
+  <word en="Follow the Windows accent colour" to="Windowsのアクセントカラーに合わせる" />
+  <word en="Tint older windows to match" to="従来のウィンドウも合わせる" />
+  <word en="The ground is darkened so that text stays readable." to="文字が読めるように地色を暗くしています。" />
+  <word en="Windows set to DISP: Auto follow this theme. Warning colours never change." to="DISP: Autoのウィンドウはこのテーマに従います。警告の色は変わりません。" />
+  <word en="Reset" to="リセット" />
+  <word en="[COUNT] changed" to="[COUNT]件変更" />
+  <word en="[COUNT] advanced settings hidden.  Show with Expert" to="詳細設定[COUNT]件が非表示です。「エキスパート」で表示" />
+  <word en="1 advanced setting hidden.  Show with Expert" to="詳細設定1件が非表示です。「エキスパート」で表示" />
+  <word en="Nothing differs from the defaults." to="初期値と異なる項目はありません。" />
+  <word en="No setting matches the search." to="一致する設定はありません。" />
+  <word en="Engine" to="Engine" />
+  <word en="Expert" to="エキスパート" />
+  <word en="Changed only ([COUNT])" to="変更分のみ ([COUNT])" />
+  <word en="Changed only" to="変更分のみ" />
+  <word en="Click again to reset [COUNT]" to="再クリックで[COUNT]件をリセット" />
+  <word en="Reset all changed" to="変更をすべてリセット" />
+  <word en="[COUNT] settings differ from the defaults. Changes apply as you make them." to="[COUNT]件の設定が初期値と異なります。変更は操作と同時に反映されます。" />
+  <word en="1 setting differs from the defaults. Changes apply as you make them." to="1件の設定が初期値と異なります。変更は操作と同時に反映されます。" />
+  <word en="Every setting is at its default." to="すべての設定が初期値です。" />
+  <word en="Delete UI hue color profile '[NAME]'?" to="UI色相プロファイル「[NAME]」を削除しますか？" />
+  <word en="[NAME] is back at its defaults" to="[NAME]を初期値に戻しました" />
+  <word en="Back to the default, [VALUE]" to="初期値に戻す: [VALUE]" />
+  <word en="Back to the default" to="初期値に戻す" />
+  <word en="Content Permissions" to="コンテンツの権限" />
+  <word en="CONTENT PERMISSIONS" to="コンテンツの権限" />
+  <word en="EYEDROPPER" to="スポイト" />
+  <word en="Take any colour seen in the main view" to="メイン画面に見える色を取得します" />
+  <word en="FACE TINT" to="面の色味" />
+  <word en="Take the colour tint set on an object's face" to="オブジェクトの面に設定された色味を取得します" />
+  <word en="PASTE" to="貼り付け" />
+  <word en="Read a colour from the clipboard: hex, RGB or an LSL vector" to="クリップボードから色を読み取ります：16進、RGB、LSLベクトル" />
+  <word en="HOVER HEIGHT" to="ホバー高さ" />
+  <word en="CONVERSATIONS" to="会話" />
+  <word en="All categories" to="すべてのカテゴリ" />
+  <word en="not started (waiting for login)" to="未開始（ログイン待ち）" />
+  <word en="HMAC-SHA256, per-install key" to="HMAC-SHA256、インストールごとの鍵" />
+  <word en="legacy (HMAC not available)" to="旧方式（HMAC使用不可）" />
+  <word en="KRLV version" to="KRLVのバージョン" />
+  <word en="RLV API version" to="RLV APIのバージョン" />
+  <word en="Specification" to="仕様" />
+  <word en="Tamper protection" to="改ざん防止" />
+  <word en="Last state check" to="前回の状態チェック" />
+  <word en="Timestamp checks" to="タイムスタンプ確認" />
+  <word en="tolerance 5 minutes, must persist 60 seconds" to="許容差5分、60秒続いた場合に通知" />
+  <word en="Owners notified by IM" to="IMで通知するオーナー" />
+  <word en="Safeword" to="セーフワード" />
+  <word en="set" ctx="safeword" to="設定済み" />
+  <word en="not set" ctx="safeword" to="未設定" />
+  <word en="State file signing" to="状態ファイルの署名" />
+  <word en="KRLV Control" to="KRLVコントロール" />
+  <word en="KRLV ON" to="KRLV 有効" />
+  <word en="KRLV OFF" to="KRLV 無効" />
+  <word en="Safeword: set. Change it below if needed." to="セーフワード：設定済み。必要なら下で変更できます。" />
+  <word en="Safeword: not set. Set one now." to="セーフワード：未設定。今すぐ設定してください。" />
+  <word en="DISABLED" ctx="command state" to="無効" />
+  <word en="SCRIPT" ctx="command state" to="スクリプト" />
+  <word en="ACTIVE" ctx="command state" to="有効" />
+  <word en="LOCKED" ctx="command state" to="ロック中" />
+  <word en="No changes to apply." to="適用する変更はありません。" />
+  <word en="Applied [COUNT] change(s)." to="[COUNT]件の変更を適用しました。" />
+  <word en="Fastest" to="最速" />
+  <word en="Faster" to="高速" />
+  <word en="Balanced" to="バランス" />
+  <word en="Good" to="良好" />
+  <word en="Better" to="高品質" />
+  <word en="Best" to="最高品質" />
+  <word en="Back to what you opened with" to="開いた時の状態に戻す" />
+  <word en="Available once you are logged in" to="ログイン後に利用できます" />
+  <word en="Not loaded yet" to="未読み込み" />
+  <word en="no shadows" to="影なし" />
+  <word en="shadows from the sun and moon" to="太陽と月の影" />
+  <word en="shadows from every light" to="すべての光源の影" />
+  <word en="Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights." to="描画距離 [DISTANCE] m、[SHADOWS]、光源は最大 [LIGHTS] 個。" />
+  <word en="Mute" to="ミュート" />
+  <word en="The switches under Music, Media and Voice turn each one on or off." to="「音楽」「メディア」「ボイス」の下のスイッチで、それぞれのオン／オフを切り替えます。" />
+  <word en="Friend IMs" to="フレンドのIM" />
+  <word en="Non-friend IMs" to="フレンド以外のIM" />
+  <word en="Conference IMs" to="複数人チャット" />
+  <word en="Group chat" to="グループチャット" />
+  <word en="Object IMs" to="オブジェクトのIM" />
+  <word en="TELL ME WITH" to="通知方法" />
+  <word en="No device" to="デバイスなし" />
+  <word en="Default system device" to="システムの既定デバイス" />
+  <word en="Voice chat is off" to="ボイスチャットはオフです" />
+  <word en="Turn on voice chat" to="ボイスチャットをオン" />
+  <word en="These are key bindings. The Keyboard page shows them all." to="これらはキー割り当てです。「キーボード」ページですべて確認できます。" />
+  <word en="Available once you are logged in." to="ログイン後に利用できます。" />
+  <word en="Up to date with your account." to="アカウントと同期済みです。" />
+  <word en="Waiting for your account details..." to="アカウント情報を待っています..." />
+  <word en="Models" to="モデル" />
+  <word en="PBR materials" to="PBRマテリアル" />
+  <word en="Nothing has changed since you opened Preferences." to="初期設定を開いてから何も変更されていません。" />
+  <word en="No preference matches the search." to="一致する設定項目はありません。" />
+  <word en="Keyboard" to="キーボード" />
+  <word en="Game Controller" to="ゲームコントローラー" />
+  <word en="Pop-up Messages" to="ポップアップメッセージ" />
+  <word en="CONTROLS" to="操作" />
+  <word en="MESSAGES" to="メッセージ" />
+  <word en="Preferences" to="初期設定" />
+  <word en="Changed ([COUNT])" to="変更済み ([COUNT])" />
+  <word en="Changed" to="変更済み" />
+  <word en="Revert changes" to="変更を元に戻す" />
+  <word en="[COUNT] settings changed since you opened Preferences. They are live now." to="初期設定を開いてから[COUNT]件の設定を変更しました。すでに反映されています。" />
+  <word en="1 setting changed since you opened Preferences. It is live now." to="初期設定を開いてから1件の設定を変更しました。すでに反映されています。" />
+  <word en="No changes since you opened Preferences." to="初期設定を開いてからの変更はありません。" />
+  <word en="Back to what it was when you opened Preferences" to="初期設定を開いた時の状態に戻す" />
+  <word en="Hits" to="命中" />
+  <word en="Inflow" to="流入" />
+  <word en="controller" to="コントローラー" />
+  <word en="count slices" to="件数分割" />
+  <word en="deck [COUNT]" to="デッキ [COUNT]" />
+  <word en="rejected [COUNT] (incomplete / corrupt)" to="拒否 [COUNT]（不完全／破損）" />
+  <word en="disk writes pending [COUNT]" to="ディスク書込待ち [COUNT]" />
+  <word en="EVICTION PRESSURE" to="追い出し圧力" />
+  <word en="Hit rate" to="ヒット率" />
+  <word en="PRESSURE" to="圧力" />
+  <word en="TEXTURES" to="テクスチャ" />
+  <word en="INFLOW" to="流入" />
+  <word en="EVICTED" to="追い出し" />
+  <word en="DROPPED" to="破棄" />
+  <word en="LAST 2 MINUTES" to="直近2分間" />
+  <word en="[SECONDS]s ago" to="[SECONDS]秒前" />
+  <word en="collecting" to="収集中" />
+  <word en="The RAM cache is switched off" to="RAMキャッシュはオフです" />
+  <word en="Turn it on with the [SETTING] setting" to="[SETTING]設定でオンにしてください" />
+  <word en="RAM Cache Statistics" to="RAMキャッシュ統計" />
+  <word en="BASIC" to="基本" />
+  <word en="RENDER" to="描画" />
+  <word en="NETWORK" to="ネットワーク" />
+  <word en="SIMULATOR" to="シミュレーター" />
+  <word en="MEMORY" to="メモリ" />
+  <word en="frame and link" to="フレームと回線" />
+  <word en="scene load" to="シーン負荷" />
+  <word en="cache and queues" to="キャッシュと待ち行列" />
+  <word en="traffic" to="トラフィック" />
+  <word en="region health" to="リージョンの状態" />
+  <word en="process and video" to="プロセスと映像" />
+  <word en="Statistics" to="統計" />
+  <word en="Full" to="フル" />
+  <word en="HITCHING" to="カクつき" />
+  <word en="ROUGH" to="やや粗い" />
+  <word en="SMOOTH" to="滑らか" />
+  <word en="[TIME] ms of a 16.7 ms frame" to="16.7 msのフレーム中 [TIME] ms" />
+  <word en="no frame data" to="フレームデータなし" />
+  <word en="typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]" to="通常 [TYPICAL] ms    最悪p95 [HIGH]    最悪p99 [TOP]" />
+  <word en="typ [TYPICAL]  p95 [HIGH]  p99 [TOP]" to="通常 [TYPICAL]  p95 [HIGH]  p99 [TOP]" />
+  <word en="worst frame per sample, last [SECONDS] s" to="各サンプルの最悪フレーム、直近[SECONDS]秒" />
+  <word en="[PERCENT] vs avg" to="平均比 [PERCENT]" />
+  <word en="min [VALUE]" to="最小 [VALUE]" />
+  <word en="avg [VALUE]" to="平均 [VALUE]" />
+  <word en="peak [VALUE]" to="最大 [VALUE]" />
+  <word en="now" to="現在" />
+  <word en="[SECONDS] s ago" to="[SECONDS]秒前" />
+  <word en="Media Settings" to="メディアの設定" />
+  <word en="MEDIA SETTINGS" to="メディアの設定" />
+  <word en="Upload Model" to="モデルのアップロード" />
+  <word en="Object Contents" to="オブジェクトのコンテンツ" />
+  <word en="OBJECT CONTENTS" to="オブジェクトのコンテンツ" />
+  <word en="Default Permissions" to="デフォルト権限" />
+  <word en="DEFAULT CREATION PERMISSIONS" to="デフォルトの作成権限" />
+  <word en="A: [FIRST]    B: [SECOND]" to="A: [FIRST]    B: [SECOND]" />
+  <word en="set" ctx="camera point" to="設定済" />
+  <word en="not set" to="未設定" />
+  <word en="PLACES" to="場所" />
+  <word en="MY AVATAR" to="マイアバター" />
+  <word en="VIEW AND BUILD" to="表示と制作" />
+  <word en="HELP AND SETTINGS" to="ヘルプと設定" />
+  <word en="Toolbar Buttons" to="ツールバーのボタン" />
+  <word en="BAR STYLE" to="バーのスタイル" />
+  <word en="BOTTOM BAR" to="下のバー" />
+  <word en="LEFT BAR" to="左のバー" />
+  <word en="RIGHT BAR" to="右のバー" />
+  <word en="Glow on hover" to="ホバーで発光" />
+  <word en="Sleep and rise" to="隠れて浮上" />
+  <word en="Icons, floating names" to="アイコンと浮かぶ名前" />
+  <word en="The standard look. Always on screen." to="標準の見た目。常に表示されます。" />
+  <word en="Shrinks to a thin rail until you approach." to="近づくまで細いラインに縮みます。" />
+  <word en="Icons only. Names appear on hover." to="アイコンのみ。ホバーで名前を表示します。" />
+  <word en="ANIMATION: ON" to="アニメーション: オン" />
+  <word en="ANIMATION: OFF" to="アニメーション: オフ" />
+  <word en="Drag a button to a bar, or off a bar to remove it." to="ボタンをバーへドラッグ。バーの外へドラッグすると削除します。" />
+  <word en="Find a button" to="ボタンを検索" />
+  <word en="BOTTOM" ctx="toolbar tag" to="下" />
+  <word en="LEFT" ctx="toolbar tag" to="左" />
+  <word en="RIGHT" ctx="toolbar tag" to="右" />
+  <word en="Allowed Address" to="許可アドレス" />
+  <word en="ALLOWED ADDRESS" to="許可アドレス" />
+  <word en="INCOMING CALL" to="着信" />
+  <word en="CALL" ctx="title" to="ボイスコール" />
+  <word en="Incoming Call" to="着信" />
+</words>

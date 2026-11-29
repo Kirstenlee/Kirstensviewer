@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ positioning="cascading"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="true"
+ height="582"
+ layout="topleft"
+ min_height="300"
+ min_width="300"
+ name="kv_places"
+ help_topic="places"
+ single_instance="true"
+ save_rect="true"
+ title="Places"
+ width="372">
+
+  <!-- One custom-drawn view (kvplaces.cpp, KVPlacesView) holds the three tabs; it lays itself out to the size of the window.
+       The pop-out button is added by LLFloaterPopoutManager. -->
+  <kv_places_view
+   follows="all"
+   height="560"
+   layout="topleft"
+   left="0"
+   name="places_view"
+   top="22"
+   width="372" />
+
+  <!-- the filter box: the view puts it in the tools row and hides it on the Here tab -->
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="64"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="places_filter"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <!-- the name and the notes of the landmark whose profile is open: the view puts them in its card and hides them otherwise -->
+  <line_editor
+   follows="left|top"
+   height="22"
+   layout="topleft"
+   left="0"
+   max_length_bytes="63"
+   bg_color="0.02 0.04 0.07 1"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   use_bg_color="true"
+   name="place_name"
+   tab_stop="false"
+   top="0"
+   visible="false"
+   width="100" />
+
+  <text_editor
+   follows="left|top"
+   height="56"
+   layout="topleft"
+   left="0"
+   max_length="127"
+   bg_focus_color="0.03 0.06 0.10 1"
+   bg_readonly_color="0.03 0.06 0.10 1"
+   bg_writeable_color="0.02 0.04 0.07 1"
+   border_visible="false"
+   cursor_color="0.35 0.95 0.80 1"
+   text_color="0.91 0.93 0.97 1"
+   name="place_notes"
+   top="0"
+   visible="false"
+   width="100"
+   word_wrap="true" />
+</floater>

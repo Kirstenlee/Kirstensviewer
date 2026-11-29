@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_profile_metadata" label="METADADOS"><scroll_list name="metadata_list"><column name="label" label="Campo" /><column name="value" label="Valor" /></scroll_list></panel>

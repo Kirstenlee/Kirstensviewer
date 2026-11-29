@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Avatar Profile Menu Self"><menu_item_call name="edit_display_name" label="編輯顯示名稱" /><menu_item_call name="edit_partner" label="編輯伴侶" /><menu_item_call name="upload_photo" label="上傳相片" /><menu_item_call name="change_photo" label="變更相片" /><menu_item_call name="remove_photo" label="移除相片" /><menu_item_call name="copy_display_name" label="複製顯示名稱" /><menu_item_call name="copy_name" label="複製帳戶名稱" /><menu_item_call name="copy_id" label="複製居民 ID" /></toggleable_menu>

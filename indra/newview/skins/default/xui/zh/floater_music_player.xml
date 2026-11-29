@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="媒體播放器"><line_editor name="filter_entry" label="依標題、演出者或資料夾篩選" /><line_editor name="url_entry" label="貼上網路電台或串流網址" tool_tip="貼上網路電台／串流網址，然後按 Enter" /></floater>

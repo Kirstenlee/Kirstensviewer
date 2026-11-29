@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="create_landmark"><text name="name_label" value="名稱" /><button name="ok_btn" label="確定" /><button name="cancel_btn" label="取消" /><string name="favorites_bar">最愛列</string><text name="title_label" value="已新增地標" /><text name="folder_label" value="將此地標儲存至：" /><text name="new_folder_textbox">[secondlife:/// 建立新資料夾]</text><text name="notes_label" value="我的筆記" /></floater>

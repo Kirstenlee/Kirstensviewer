@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_web" label="Web"><button name="back_btn" tool_tip="Navigér tilbage" /><button name="forward_btn" tool_tip="Navigér frem" /><button name="home_btn" tool_tip="Søgeside" /></panel>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floaterpreferencesviewadvanced" title="KAMERA KONUMU"><text name="camera_offset_lbl">Kamera kayması:</text><text name="focus_offset_lbl">Odak kayması:</text><text name="offset_scale_lbl">Kamera kayma ölçeği:</text></floater>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Sort Outfit"><menu_item_call name="expand" label="Expandir todas as pastas" /><menu_item_call name="collapse" label="Recolher todas as pastas" /><menu_item_check name="sort_favorites_to_top" label="Favoritos no topo" /><menu_item_check name="show_entire_outfit_in_search" label="Mostrar o look inteiro na busca" /></toggleable_menu>

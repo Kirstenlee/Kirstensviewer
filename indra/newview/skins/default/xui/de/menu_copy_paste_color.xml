@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Copy Paste Color Menu"><menu_item_call name="params_copy" label="Kopieren" /><menu_item_call name="params_paste" label="Einfügen" /></toggleable_menu>

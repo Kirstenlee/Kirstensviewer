@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_search_visibility"><menu_item_check name="search_outfits" label="Søg i sætmapper" /><menu_item_check name="search_trash" label="Søg i papirkurven" /><menu_item_check name="search_library" label="Søg i biblioteket" /><menu_item_check name="include_links" label="Medtag links" /></toggleable_menu>

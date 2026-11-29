@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_preferences" title="初期設定"><line_editor name="prefs_search" label="すべての環境設定を検索" /></floater>

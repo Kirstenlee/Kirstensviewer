@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="settings_color" title="RENK AYARLARI"><filter_editor name="filter_input" label="Arama metnini gir" /><scroll_list name="setting_list"><scroll_list.columns name="color" label="Renk" /></scroll_list><spinner name="alpha_spinner" label="Alfa" /><button name="default_btn" label="Varsayılana sıfırla" /><text name="color_name_txt">Renk adı</text><check_box name="hide_default" label="Yalnızca değiştirilen renkleri göster" /></floater>

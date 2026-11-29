@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- S24 Grid Status: kvgridstatus.cpp draws the whole window. -->
+<floater
+  positioning="cascading"
+  legacy_header_height="18"
+  can_resize="true"
+  can_minimize="true"
+  height="660"
+  width="520"
+  min_height="380"
+  min_width="380"
+  layout="topleft"
+  name="floater_grid_status"
+  help_topic="floater_grid_status"
+  save_rect="true"
+  save_visibility="true"
+  single_instance="true"
+  title="S24 Grid Status">
+    <kv_gridstatus_view
+      follows="all"
+      layout="topleft"
+      left="0"
+      top="22"
+      width="520"
+      height="638"
+      name="gridstatus_view"/>
+</floater>

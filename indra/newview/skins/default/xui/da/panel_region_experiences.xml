@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Experiences" label="Oplevelser"><panel.string name="estate_caption">Ændringer her vil påvirke alle regioner i dette estate.</panel.string><panel.string name="trusted_estate_text">
+Enhver oplevelse kan være en nøgleoplevelse.
+
+Nøgleoplevelser har tilladelse til at køre på dette estate.
+
+Hvis estatet ikke tillader offentlig adgang, må beboere, der deltager i en nøgleoplevelse, desuden komme ind på estatet og blive, så længe de er i en nøgleoplevelse.
+</panel.string><panel.string name="allowed_estate_text">
+Kun oplevelser med land-rækkevidde kan tillades.
+
+Tilladte oplevelser har tilladelse til at køre på dette estate.
+</panel.string><panel.string name="blocked_estate_text">
+Kun oplevelser med grid-rækkevidde kan blokeres.
+
+Blokerede oplevelser må ikke køre på dette estate.
+</panel.string><panel.string name="allowed_parcel_text">
+Kun oplevelser med land-rækkevidde kan tillades.
+
+Tilladte oplevelser har tilladelse til at køre på denne parcel, hvis de ikke er blokeret af estatet.
+</panel.string><panel.string name="blocked_parcel_text">
+Enhver beboeroplevelse kan blokeres.
+
+Blokerede oplevelser må ikke køre på denne parcel.
+</panel.string></panel>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="prefs_kvtweaks" title="Движок"><line_editor name="tweaks_search" label="Поиск по всем настройкам" /></floater>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Search" title="S24 Поиск"><line_editor name="kv_search" label="Поиск по Second Life, затем нажмите Enter" /></floater>

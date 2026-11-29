@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_sorter_gear"><menu_item_call name="expand_all" label="展開全部資料夾" /><menu_item_call name="collapse_all" label="摺疊全部資料夾" /><menu_item_check name="sort_by_date" label="依日期排序" /></toggleable_menu>

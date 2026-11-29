@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_avatar_render_settings" title="UNDTAGELSER FOR AVATARVISNING"><name_list name="render_settings_list"><name_list.columns name="name" label="Navn" /><name_list.columns name="setting" label="Fulde detaljer" /></name_list><panel name="add_subpanel"><menu_button name="plus_btn" label="Tilføj nogen..." tool_tip="Handlinger for den valgte person" /></panel></floater>

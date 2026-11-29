@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="animation_overrider" title="Замена анимаций (AO)"><floater.string name="ao_no_sets_loaded">Наборы не загружены</floater.string><floater.string name="ao_no_animations_loaded">Анимации не загружены</floater.string><floater.string name="ao_dnd_only_on_full_interface">Перетащить заметку с анимациями можно только в окно полного интерфейса. Нажмите кнопку редактора, чтобы открыть его.</floater.string></floater>

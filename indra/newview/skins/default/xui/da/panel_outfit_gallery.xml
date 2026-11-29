@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Outfit Gallery"><text name="no_outfits_txt">Søger...</text><string name="outfit_photo_string">Foto af sættet "[OUTFIT_NAME]"</string><string name="no_outfits_msg">Du har ingen sæt endnu. Prøv [secondlife:///app/search/all/ Search]</string><string name="no_matched_outfits_msg">Ingen matchende genstande.</string></panel>

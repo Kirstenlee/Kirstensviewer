@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="クイックチャット"><line_editor name="chat_box" label="入力してチャット..." tool_tip="Enterで発言、Ctrl+Enterで叫ぶ、ESCで閉じる" /><button name="emoji_picker_btn" tool_tip="絵文字を挿入" /></floater>

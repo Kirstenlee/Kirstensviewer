@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_options"><panel name="state_holder"><button name="save_to_computer_btn" label="Сохранить на диск" /><button name="save_to_inventory_btn" label="Сохранить в инвентаре" /><button name="save_to_profile_btn" label="Поделиться в профиле" /><button name="save_to_email_btn" label="Отправить по почте" /></panel></panel>

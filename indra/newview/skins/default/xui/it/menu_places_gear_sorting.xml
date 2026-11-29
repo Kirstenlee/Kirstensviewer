@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_sorter_gear"><menu_item_call name="expand_all" label="Apri tutte le cartelle" /><menu_item_call name="collapse_all" label="Chiudi tutte le cartelle" /><menu_item_check name="sort_by_date" label="Ordina per data" /></toggleable_menu>

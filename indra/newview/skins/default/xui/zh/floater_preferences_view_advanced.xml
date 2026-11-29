@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floaterpreferencesviewadvanced" title="攝影機位置"><text name="camera_offset_lbl">攝影機位移：</text><text name="focus_offset_lbl">焦點位移：</text><text name="offset_scale_lbl">攝影機位移比例：</text></floater>

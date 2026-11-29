@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="prefs_kvtweaks" title="Engine"><line_editor name="tweaks_search" label="Buscar em todos os ajustes" /></floater>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="bulk_upload"><layout_stack name="maint_layout"><layout_panel name="buttoms_panel"><button name="upload_btn" label="Charger" /><button name="cancel_btn" label="Annuler" /></layout_panel><layout_panel name="count_panel"><text name="number_of_items">Nombre d'éléments à importer : [COUNT]</text></layout_panel><layout_panel name="warning_panel"><text name="textures_2k_warning">Par défaut, une ou plusieurs textures sélectionnées seront redimensionnées à 2048px.</text></layout_panel><layout_panel name="checkbox_panel"><check_box name="upload_2k" label="Réduire les textures à 1024px maximum" /></layout_panel><layout_panel name="cost_panel"><text name="upload_cost">Coût d'importation : L$[COST]</text></layout_panel><layout_panel name="link_panel"><text name="new_folder_textbox">
+Mise à l'échelle des textures lors de l'importation :
+https://wiki.secondlife.com/wiki/Limits#All_Viewers
+</text></layout_panel></layout_stack></floater>

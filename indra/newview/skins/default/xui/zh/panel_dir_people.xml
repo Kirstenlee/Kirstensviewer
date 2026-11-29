@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_people" label="人群"><string name="searching_text">搜尋中...</string><button name="Search" label="搜尋" /><scroll_list name="results"><column name="name" label="名稱" /></scroll_list><string name="not_found_text">找不到任何項目。</string><text name="find">輸入搜尋詞：</text><button name="prev_btn" tool_tip="上一頁" /><button name="next_btn" tool_tip="下一頁" /></panel>

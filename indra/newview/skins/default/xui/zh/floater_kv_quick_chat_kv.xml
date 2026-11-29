@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="快速聊天"><line_editor name="chat_box" label="輸入聊天內容..." tool_tip="Enter 依左側所選方式送出，Ctrl+Enter 吶喊，Esc 關閉" /><button name="emoji_picker_btn" tool_tip="插入表情符號" /></floater>

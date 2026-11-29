@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="presets_pulldown"><text name="Graphic Presets">Grafikindstillinger</text><button name="open_prefs_btn" label="Grafikindstillinger" tool_tip="Åbn grafikindstillingerne" /><button name="open_autofps_btn" label="S24 Tune-Up" tool_tip="Åbn S24 Tune-Up" /></panel>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="notification" title="MEDDELELSESKONSOL"><text_editor name="payload">Henter...</text_editor><combo_box name="response" label="Svar" /></floater>

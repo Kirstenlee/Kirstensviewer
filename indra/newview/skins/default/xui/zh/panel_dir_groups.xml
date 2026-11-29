@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_groups" label="群組"><button name="Search" label="搜尋" /><scroll_list name="results"><column name="name" label="名稱" /><column name="members" label="成員" /></scroll_list><button name="prev_btn" tool_tip="上一頁" /><button name="next_btn" tool_tip="下一頁" /><text name="find">輸入搜尋詞：</text><check_box name="incmature" label="包含適度成人群組" /></panel>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ can_close="false"
+ can_minimize="false"
+ can_tear_off="false"
+ height="268"
+ layout="topleft"
+ name="incoming call"
+ help_topic="incoming_call"
+ sound_flags="0"
+ width="300">
+    <kv_pick_view
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="0"
+     width="300"
+     height="243"
+     mouse_opaque="false"
+     name="call_view" />
+    <floater.string
+     name="lifetime">
+        30
+    </floater.string>
+    <floater.string
+     name="localchat">
+        Nearby Voice Chat
+    </floater.string>
+    <floater.string
+     name="anonymous">
+        anonymous
+    </floater.string>
+    <floater.string
+     name="VoiceInviteP2P">
+        is calling you.
+    </floater.string>
+    <floater.string
+     name="VoiceInviteAdHoc">
+        has joined a Voice Chat call with a conference chat.
+    </floater.string>
+    <floater.string
+     name="VoiceInviteGroup">
+      just joined '[GROUP]' voice channel.
+    </floater.string>
+    <floater.string
+     name="VoiceInviteQuestionGroup">
+      Would you like to leave [CURRENT_CHAT] and join the call with '[GROUP]'?
+    </floater.string>
+    <floater.string
+     name="VoiceInviteQuestionDefault">
+      Do you want to leave [CURRENT_CHAT] and join this voice chat?
+    </floater.string>
+    <avatar_icon
+     enabled="false"
+     image_name="icon_avatar_online.tga"
+     layout="topleft" left="118" top="30" width="64" height="64" />
+    <group_icon
+     enabled="false"
+     layout="topleft" left="118" top="30" width="64" height="64" />
+    <text
+     clip_partial="true"
+     font="SansSerifLarge"
+     layout="topleft"
+     name="caller name"
+     use_ellipses="true"
+     word_wrap="true" left="10" top="102" width="280" height="38" halign="center" />
+     <button
+     label="Answer"
+     label_selected="Answer"
+     layout="topleft"
+     name="Accept" left="20" top="148" width="125" height="28" />
+    <button
+     label="Ignore"
+     label_selected="Ignore"
+     layout="topleft"
+     name="Reject" left="155" top="148" width="125" height="28" />
+    <button
+     label="Open IM instead"
+     layout="topleft"
+     name="Start IM" left="20" top="182" width="260" height="24" />
+    <text
+     clip_partial="true"
+     font="SansSerif"
+     layout="topleft"
+     name="question"
+     use_ellipses="true"
+     word_wrap="true" left="10" top="210" width="280" height="30" halign="center" text_color="LtGray">
+     If you answer, you will be disconnected from your current voice conversation.
+    </text>
+</floater>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview notecard" title="NOT KARTI:"><floater.string name="no_object">Bu not kartını içeren nesne bulunamadı.</floater.string><floater.string name="not_allowed">Bu not kartını görüntüleme izniniz yok.</floater.string><button name="Edit" label="Düzenle..." /><button name="Save" label="Kaydet" /><button name="Delete" label="Sil" /><text_editor name="Notecard Editor">Yükleniyor...</text_editor><floater.string name="Title">Not Kartı Önizlemesi: [NAME]</floater.string></floater>

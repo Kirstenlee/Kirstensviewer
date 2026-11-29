@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gesture_autocomplete_picker" title="GESTES"><scroll_list name="gesture_list"><scroll_list.columns name="name" label="Nom" /><scroll_list.columns name="trigger" label="Déclencheur" /></scroll_list><floater.string name="showing_count">[COUNT] sur [TOTAL] affichés</floater.string></floater>

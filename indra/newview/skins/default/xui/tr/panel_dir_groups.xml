@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_groups" label="Gruplar"><button name="Search" label="Ara" /><scroll_list name="results"><column name="name" label="Ad" /><column name="members" label="Üyeler" /></scroll_list><button name="prev_btn" tool_tip="Önceki sayfa" /><button name="next_btn" tool_tip="Sonraki sayfa" /><text name="find">Arama terimlerini girin:</text><check_box name="incmature" label="Orta grupları ekle" /></panel>

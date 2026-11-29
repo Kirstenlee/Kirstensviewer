@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Toybox" title="Værktøjsknapper"><text name="toybox label 1">Tilføj eller fjern knapper ved at trække dem til eller fra værktøjslinjerne.</text><text name="toybox label 2">Knapper vises som her eller kun som ikoner, afhængigt af den enkelte værktøjslinjes indstillinger.</text><button name="btn_clear_all" label="Ryd værktøjslinjer" label_selected="Ryd værktøjslinjer" /><button name="btn_restore_defaults" label="Gendan standard" label_selected="Gendan standard" /></floater>

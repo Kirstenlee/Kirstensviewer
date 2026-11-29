@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_resize="false"
+ height="820"
+ layout="topleft"
+ name="gesture_preview"
+ help_topic="gesture_preview"
+ width="470">
+
+ <!-- The S24 Gesture Editor (KVInventoryNew on): the same floater class (LLPreviewGesture) and the same control names as the
+      classic window. One custom-drawn view (kvgestureedit.cpp, KVGestureView) draws the window. The text boxes and combo boxes
+      below the view are the real ones and the view places them; the lists, buttons, check boxes and radio group in the hidden
+      panel are state that the view reads and presses. Later children are in front, so the view comes first. -->
+ <floater.string name="step_anim">Animation to play:</floater.string>
+ <floater.string name="step_sound">Sound to play:</floater.string>
+ <floater.string name="step_chat">Chat to say:</floater.string>
+ <floater.string name="step_wait">Wait:</floater.string>
+ <floater.string name="stop_txt">Stop</floater.string>
+ <floater.string name="preview_txt">Preview</floater.string>
+ <floater.string name="none_text">-- None --</floater.string>
+ <floater.string name="Title">Gesture: [NAME]</floater.string>
+
+ <kv_gesture_view
+  follows="all"
+  height="798"
+  layout="topleft"
+  left="0"
+  name="gesture_view"
+  top="22"
+  width="470" />
+
+ <line_editor
+  follows="left|top"
+  height="20"
+  layout="topleft"
+  left="120"
+  name="desc"
+  top="100"
+  width="200" />
+ <line_editor
+  follows="left|top"
+  height="20"
+  layout="topleft"
+  left="120"
+  max_length_bytes="31"
+  name="trigger_editor"
+  top="130"
+  width="200" />
+ <line_editor
+  follows="left|top"
+  height="20"
+  layout="topleft"
+  left="120"
+  max_length_bytes="31"
+  name="replace_editor"
+  tool_tip="Replace the trigger word(s) with these words. For example, trigger &apos;hello&apos; replace with &apos;howdy&apos; will turn the chat &apos;I wanted to say hello&apos; into &apos;I wanted to say howdy&apos; as well as playing the gesture"
+  top="160"
+  width="200" />
+ <line_editor
+  follows="left|top"
+  height="20"
+  layout="topleft"
+  left="120"
+  max_length_bytes="127"
+  name="chat_editor"
+  top="500"
+  width="200" />
+ <line_editor
+  follows="left|top"
+  height="20"
+  layout="topleft"
+  left="120"
+  max_length_bytes="15"
+  name="wait_time_editor"
+  top="530"
+  width="60" />
+ <combo_box
+  height="20"
+  label="None"
+  layout="topleft"
+  left="120"
+  name="modifier_combo"
+  top="190"
+  width="100" />
+ <combo_box
+  height="20"
+  label="None"
+  layout="topleft"
+  left="230"
+  name="key_combo"
+  top="190"
+  width="100" />
+ <combo_box
+  follows="top|left"
+  height="20"
+  layout="topleft"
+  left="120"
+  name="animation_list"
+  top="500"
+  width="200" />
+ <combo_box
+  follows="top|left"
+  height="20"
+  layout="topleft"
+  left="120"
+  name="sound_list"
+  top="500"
+  width="200" />
+
+ <panel
+  follows="left|top"
+  height="10"
+  width="10"
+  layout="topleft"
+  left="0"
+  top="0"
+  name="state_holder"
+  visible="false">
+  <text
+   type="string"
+   length="1"
+   follows="top|left"
+   height="10"
+   layout="topleft"
+   name="replace_text"
+   width="100">
+    Replace with:
+  </text>
+  <text
+   follows="top|left"
+   height="20"
+   layout="topleft"
+   name="options_text"
+   width="100">
+    (options)
+  </text>
+  <scroll_list
+   follows="top|left"
+   height="60"
+   layout="topleft"
+   name="library_list"
+   width="180">
+    <scroll_list.rows
+     name="action_animation"
+     value="Animation" />
+    <scroll_list.rows
+     name="action_sound"
+     value="Sound" />
+    <scroll_list.rows
+     name="action_chat"
+     value="Chat" />
+    <scroll_list.rows
+     name="action_wait"
+     value="Wait" />
+  </scroll_list>
+  <scroll_list
+   follows="top|left"
+   height="85"
+   layout="topleft"
+   name="step_list"
+   width="180" />
+  <button height="20" label="Add &gt;&gt;" layout="topleft" name="add_btn" width="70" />
+  <button height="20" label="Up" layout="topleft" name="up_btn" width="70" />
+  <button height="20" label="Down" layout="topleft" name="down_btn" width="70" />
+  <button height="20" label="Remove" layout="topleft" name="delete_btn" width="70" />
+  <radio_group
+   draw_border="false"
+   follows="top|left"
+   height="40"
+   layout="topleft"
+   name="animation_trigger_type"
+   width="80">
+    <radio_item
+     height="16"
+     label="Start"
+     layout="topleft"
+     name="start"
+     width="80" />
+    <radio_item
+     height="16"
+     label="Stop"
+     layout="topleft"
+     name="stop"
+     width="80" />
+  </radio_group>
+  <check_box
+   height="20"
+   label="until key is released"
+   layout="topleft"
+   name="wait_key_release_check"
+   width="100" />
+  <check_box
+   height="20"
+   label="until animations are done"
+   layout="topleft"
+   name="wait_anim_check"
+   width="100" />
+  <check_box
+   height="20"
+   label="time in seconds:"
+   layout="topleft"
+   name="wait_time_check"
+   width="115" />
+  <check_box
+   height="20"
+   label="Active"
+   layout="topleft"
+   name="active_check"
+   tool_tip="Active gestures can be triggered by chatting their trigger phrases or pressing their hot keys.  Gestures usually become inactive when there is a key binding conflict."
+   width="100" />
+  <button height="20" label="Preview" layout="topleft" name="preview_btn" width="80" />
+  <button height="20" label="Save" layout="topleft" name="save_btn" width="80" />
+ </panel>
+</floater>

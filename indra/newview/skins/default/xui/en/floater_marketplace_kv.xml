@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- S24 S24 Marketplace: kvwebframe.cpp draws the window and places the web page in its frame. -->
+<floater
+ positioning="cascading"
+ legacy_header_height="18"
+ can_minimize="true"
+ can_close="true"
+ can_resize="true"
+ min_height="500"
+ min_width="600"
+ height="800"
+ layout="topleft"
+ name="Marketplace"
+ single_instance="true"
+ save_rect="true"
+ save_visibility="true"
+ tab_stop="true"
+ title="S24 Marketplace"
+ width="940">
+    <kv_web_frame
+      follows="all"
+      layout="topleft"
+      left="0"
+      top="22"
+      width="940"
+      height="778"
+      mouse_opaque="false"
+      name="web_frame"/>
+    <web_browser
+      follows="all"
+      layout="topleft"
+      left="13"
+      top="150"
+      width="914"
+      height="600"
+      name="webbrowser"
+      trusted_content="true"/>
+    <!-- the web window code underneath still looks for these; the drawn frame does their work -->
+    <panel follows="left|top" layout="topleft" left="0" top="0" width="400" height="100" visible="false" name="kv_unseen">
+        <layout_stack follows="all" layout="topleft" left="0" top="0" width="400" height="60" name="stack1" orientation="vertical">
+            <layout_panel layout="topleft" height="20" name="nav_controls"/>
+            <layout_panel layout="topleft" height="20" name="debug_controls"/>
+            <layout_panel layout="topleft" height="20" name="status_bar"/>
+        </layout_stack>
+        <button layout="topleft" left="0" top="62" width="20" height="18" name="back"/>
+        <button layout="topleft" left_pad="2" top="62" width="20" height="18" name="forward"/>
+        <button layout="topleft" left_pad="2" top="62" width="20" height="18" name="reload"/>
+        <button layout="topleft" left_pad="2" top="62" width="20" height="18" name="stop"/>
+        <button layout="topleft" left_pad="2" top="62" width="20" height="18" name="popexternal"/>
+        <combo_box layout="topleft" left_pad="2" top="62" width="120" height="18" name="address" allow_text_entry="true"/>
+        <icon layout="topleft" left_pad="2" top="62" width="16" height="16" name="media_secure_lock_flag" image_name="Lock2"/>
+        <text layout="topleft" left="0" top="82" width="200" height="16" name="statusbartext" parse_urls="false"/>
+        <progress_bar layout="topleft" left_pad="4" top="82" width="64" height="16" name="statusbarprogress"/>
+    </panel>
+</floater>

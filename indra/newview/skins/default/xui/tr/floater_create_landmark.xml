@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="create_landmark"><text name="name_label" value="Ad" /><button name="ok_btn" label="Tamam" /><button name="cancel_btn" label="İptal" /><string name="favorites_bar">Sık kullanılanlar çubuğu</string><text name="title_label" value="Yer imi eklendi" /><text name="folder_label" value="Bu yer imini şuraya kaydet:" /><text name="new_folder_textbox">[secondlife:/// Yeni klasör oluştur]</text><text name="notes_label" value="Notlarım" /></floater>

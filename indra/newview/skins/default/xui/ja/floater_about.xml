@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_about" title="Kirstens S24について"><line_editor name="licence_filter" label="サードパーティコンポーネントを絞り込み" /></floater>

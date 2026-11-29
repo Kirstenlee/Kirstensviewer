@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_maturity_dialog" title="內容分級"><button name="cancel_btn" label="取消" /><text name="location_rated_lbl">你選擇的地點分級為完全成人。</text><text name="current_maturity_lbl">你目前的內容分級偏好不包括完全成人內容。允許後將更新你的偏好設定。</text><button name="continue_btn" label="允許該內容" /><text name="learn_more_lbl">[https://lindenlab.freshdesk.com/support/solutions/articles/31000135220-i-can-t-access-adult-land-and-content- 進一步了解]內容分級。</text></floater>

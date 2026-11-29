@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Inventory Finder"><panel name="state_holder"><button name="All" label="Alle" /><button name="None" label="Ingen" /><button name="Close" label="Luk" /><check_box name="check_clothing" label="Tøj" /><check_box name="check_gesture" label="Bevægelse" /><check_box name="check_landmark" label="Landemærke" /><check_box name="check_object" label="Objekt" /><check_box name="check_texture" label="Tekstur" /><check_box name="check_snapshot" label="Foto" /></panel></floater>

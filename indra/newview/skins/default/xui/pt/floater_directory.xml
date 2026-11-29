@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="directory" title="Buscar"><tab_container name="Directory Tabs"><panel name="panel_dir_people" label="Pessoas" /><panel name="panel_dir_groups" label="Grupos" /><panel name="panel_dir_places" label="Lugares" /><panel name="panel_dir_events" label="Eventos" /><panel name="panel_dir_land" label="Venda de terrenos" /><panel name="panel_dir_classified" label="Classificados" /><panel name="panel_dir_web" label="Web" /></tab_container></floater>

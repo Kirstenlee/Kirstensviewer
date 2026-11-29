@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="script goto" title="GÅ TIL LINJE"><button name="goto_btn" label="Ok" label_selected="Ok" /><text name="txt">Gå til linje</text></floater>

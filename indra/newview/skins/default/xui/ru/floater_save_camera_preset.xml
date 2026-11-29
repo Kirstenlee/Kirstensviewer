@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="save_camera_preset" title="Сохранить пресет камеры"><string name="btn_label_save">Сохранить</string><string name="btn_label_replace">Заменить</string><button name="save" label="Сохранить" /><button name="cancel" label="Отмена" /><radio_group name="radio_save_preset"><radio_item name="new_preset" label="Как новый пресет" /><radio_item name="replace_preset" label="Заменить пресет" /></radio_group></floater>

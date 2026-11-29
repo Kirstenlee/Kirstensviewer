@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_preferences" title="Preferenze"><line_editor name="prefs_search" label="Cerca in tutte le preferenze" /></floater>

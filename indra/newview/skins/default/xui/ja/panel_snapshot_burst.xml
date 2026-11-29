@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_burst"><text name="burst_title">連続撮影</text><spinner name="burst_count_spinner" label="枚数" /><spinner name="burst_interval_spinner" label="間隔（秒）" /><check_box name="burst_bracket_check" label="露出ブラケット" /><spinner name="burst_ev_spinner" label="EVステップ" /><button name="burst_start_btn" label="連続撮影を開始" /></panel>

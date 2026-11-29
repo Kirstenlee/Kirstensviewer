@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_web" label="網頁"><button name="back_btn" tool_tip="向後導覽" /><button name="forward_btn" tool_tip="向前導覽" /><button name="home_btn" tool_tip="搜尋頁面" /></panel>

@@ -1,0 +1,3253 @@
+# Japanese words for text drawn by code: english<TAB>context<TAB>translation
+mention		メンション
+link		リンク
+Widen this list		この一覧の幅を広げる
+ACTIVE		アクティブ
+LOG		ログ
+Conversation log and saved history		会話ログと保存された履歴
+Narrow this list		この一覧の幅を狭める
+PINNED		固定表示
+HERE		近く
+GROUPS AND CONFERENCES		グループと複数人チャット
+PEOPLE		人物
+1 person nearby		近くに1人います
+[COUNT] people nearby		近くに[COUNT]人います
+Draft:		下書き：
+OWN WINDOW		別ウィンドウ
+UNPIN		解除
+PIN		固定
+Keep this conversation at the top of the list		この会話を一覧の上部に固定する
+Start a conversation		新しい会話を開始
+Sort, preferences, log and translation		並べ替え、設定、ログ、翻訳
+TALK		発話
+HOLD TO SPEAK		押している間発言
+Speak with your microphone		マイクを使って話します
+Everyone within chat range		チャットが届く範囲の全員
+Private conversation		個別の会話
+Online		オンライン
+Offline		オフライン
+Group conversation		グループチャット
+Conference		複数人チャット
+voice on		ボイスオン
+End this conversation		この会話を終了する
+PUT BACK		戻す
+CARD		カード
+Show or hide the person's card		人物カードの表示／非表示
+Show or hide the people in this conversation		この会話の参加者の表示／非表示
+HISTORY		履歴
+Saved history of this conversation		この会話の保存された履歴
+FIND		検索
+Find in this conversation		この会話内を検索
+VIEW		表示
+How messages are shown		メッセージの表示方法
+PERSON		人物
+Actions on this person		この人物に対するアクション
+ADD		追加
+Add someone to this conversation		この会話に他の人を追加する
+HANG UP		通話終了
+CALL		コール
+WHISPER		ささやく
+SAY		話す
+SHOUT		叫ぶ
+Enter whispers (also Shift+Enter)		Enterキーでささやきます（Shift+Enterでも可）
+Enter says		Enterキーで普通に話します
+Enter shouts (also Ctrl+Enter)		Enterキーで叫びます（Ctrl+Enterでも可）
+TRANSLATE: ON		翻訳：オン
+TRANSLATE		翻訳
+Translate incoming chat		受信したチャットを翻訳する
+SEND		送信
+QUICK CHAT		クイックチャット
+Esc closes		Escで閉じる
+offline message		オフラインメッセージ
+Change the order		並び順を変更
+SORT: NAME		並び順：名前
+SORT: DATE		並び順：日付
+LOG WINDOW		ログウィンドウ
+The conversation log in its own window		会話ログを別のウィンドウで開く
+FRIENDS TOP		フレンド優先
+Friends listed before others		フレンドを他の人より先に表示する
+BLOCKED		ブロック中
+Show people you have blocked		ブロックしている人を表示する
+IM		IM
+Group		グループ
+Local		ローカル
+OPEN FILE		開く
+Open the saved transcript in your text editor		保存された会話記録をテキストエディタで開く
+REPLY (IM)		IMで返信
+Open a conversation		会話を開く
+Saved history, read only		保存された履歴（読み取り専用）
+< OLDER		< 古い
+NEWER >		新しい >
+History is not available		履歴は利用できません
+Open in another history window: close that to read it here		別の履歴ウィンドウで開いています。ここで読むには、そちらを閉じてください
+Loading...		読み込み中…
+Page [PAGE] of [COUNT]		[PAGE]／[COUNT]ページ
+Nothing saved		保存された履歴はありません
+blocked		ブロック中
+voice blocked		声ブロック中
+text blocked		文字ブロック中
+Not on your friends list		フレンドではありません
+friend		フレンド
+Voice blocked by you		あなたがボイスをブロック中
+Text blocked by you		あなたがテキストをブロック中
+Blocked by you		あなたがブロック中
+PROFILE		プロフィール
+TELEPORT		TPオファー
+REQUEST TP		TPリクエスト
+PAY		支払う
+SHARE		共有
+MAP		マップ
+ZOOM IN		ズームイン
+UNFRIEND		フレンド解除
+ADD FRIEND		フレンド登録
+INVITE...		招待...
+UNBLOCK		ブロック解除
+BLOCK		ブロック
+REPORT		報告
+PEOPLE HERE		近くにいる人
+PARTICIPANTS		参加者
+Hidden by a restriction		制限により非表示
+DISTANCE		距離順
+NAME		名前順
+RECENT		新しい順
+Change the order of the list		一覧の並び順を変更
+INFO		情報
+Profile		プロフィール
+muted		ミュート中
+mod		MOD
+MODERATOR		モデレーター
+MUTE ALL		全員ミュート
+Mute everyone's voice		全員のボイスをミュートする
+UNMUTE ALL		全員解除
+Allow everyone to speak		全員の発言を許可する（ミュート解除）
+UNMUTE		ミュート解除
+MUTE		ミュート
+The picked person's voice		選択した人のボイス
+TEXT: OFF		文字：禁止
+TEXT: ON		文字：許可
+Whether the picked person may type here		選択した人がここで文字入力できるかどうか
+BAN...		バン...
+Ban the picked person from the group		選択した人をグループからバン（追放して再参加を禁止）する
+Pick a person		人を選択
+CONVERSATIONS		会話
+INCOMING CALL		着信
+CALL	title	ボイスコール
+Incoming Call		着信
+System default		システム標準
+12-hour clock		12時間表示
+24-hour clock		24時間表示
+General, Moderate, Adult		全般、Moderate、アダルト
+General and Moderate		全般とModerate
+General		全般
+Off		オフ
+On		オン
+Show briefly		短時間表示
+No group tags		グループタグなし
+Only my group tag		自分のグループタグのみ
+All group tags		すべてのグループタグ
+Starts local chat		ローカルチャットを開始
+Affects movement (i.e. WASD)		移動に使う（WASDなど）
+2 minutes		2分
+5 minutes		5分
+10 minutes		10分
+30 minutes		30分
+never		しない
+Use the default system browser for all links		すべてのリンクを既定のブラウザーで開く
+Use the built-in browser for Second Life links only		Second Lifeのリンクのみ内蔵ブラウザーで開く
+Use the built-in browser for all links		すべてのリンクを内蔵ブラウザーで開く
+No Authentication		認証なし
+Username/Password		ユーザー名/パスワード
+Do not proxy		プロキシを使用しない
+Use HTTP Proxy		HTTP プロキシを使う
+Use SOCKS 5 Proxy		SOCKS 5 プロキシを使う
+Nearby chat		近くのチャット
+Separate window		別ウィンドウ
+Limit by complexity		複雑度で制限
+Always show friends		フレンドは常に表示
+Only show friends		フレンドのみ表示
+Disabled		無効
+FXAA		FXAA
+SMAA		SMAA
+Low		低
+Medium		中
+High		高
+Ultra		ウルトラ
+None		なし
+Sun/Moon		太陽／月
+Sun/Moon + Projectors		太陽／月＋プロジェクター
+Sky and clouds		空と雲
++ terrain		+ 地形
++ water		+ 水
+Everything		すべて
+Once		1回
+Static		静的
+Static and dynamic		静的と動的
+Realtime		リアルタイム
+1 (sky only)		1（空のみ）
+Khronos Neutral		Khronos Neutral
+ACES		ACES
+Hable (Uncharted 2)		Hable (Uncharted 2)
+Uchimura		Uchimura
+ACES (Fast)		ACES（高速）
+AgX		AgX
+Camera position		カメラの位置
+Avatar position		アバターの位置
+Never		しない
+Always		常時
+Ask		確認する
+Worn HUDs only		装着中のHUDのみ
+Owned objects		自分のオブジェクト
+Friends' objects		フレンドのオブジェクト
+Group objects		グループのオブジェクト
+Landowner objects		土地所有者のオブジェクト
+Anyone's objects		全員のオブジェクト
+All MOAP		すべてのMOAP
+Moderate		中程度
+Max		最大
+Small		小
+Large		大
+Open Conversations window		会話ウィンドウを開く
+Pop up the message		メッセージをポップアップ
+Flash toolbar button		ツールバーボタンを点滅
+No action		何もしない
+Log and transcripts		ログと会話記録
+Log only		ログのみ
+No log or transcripts		ログも記録もなし
+Automatic		自動
+Language (restart)		言語（要再起動）
+Time format		時刻の形式
+Content I want to access		アクセスするコンテンツ
+Show favorite locations on the login screen		お気に入りの場所をログイン画面に表示
+Name tags		ネームタグ
+My name		自分の名前
+Usernames		ユーザー名
+Show username, like bobsmith123		bobsmith123のようなユーザー名を表示
+Display names		表示名
+Check to use display names in chat, IM, name tags, etc.		チャット、IM、ネームタグなどで表示名を使う場合はオンにします
+Highlight friends		フレンドを強調表示
+Highlight the name tags of your friends		フレンドのネームタグを強調表示します
+Group titles		グループの肩書
+Pressing letter keys		文字キーを押したとき
+Away timeout		退席までの時間
+Do Not Disturb response		着信拒否の応答
+Maximum bandwidth (kbps)		最大帯域幅 (kbps)
+Use a custom port		ポートを指定する
+Port number		ポート番号
+Open web links in		Webリンクを開く方法
+Enable JavaScript		JavaScriptを有効化
+Use an HTTP proxy for web pages		WebページにHTTPプロキシを使う
+Address		アドレス
+The DNS name or IP address of the HTTP proxy you would like to use.		使用する HTTP プロキシの DNS 名または IP アドレス。
+Port		ポート
+The port of the HTTP proxy you would like to use.		使用する HTTP プロキシのポート。
+Use a SOCKS 5 proxy for UDP traffic		UDP通信にSOCKS 5プロキシを使う
+Host		ホスト
+The DNS name or IP address of the SOCKS 5 proxy you would like to use.		使用する SOCKS 5 プロキシの DNS 名または IP アドレス。
+The port of the SOCKS 5 proxy you would like to use.		使用する SOCKS 5 プロキシのポート。
+SOCKS authentication		SOCKS認証
+Other web traffic		その他のWeb通信
+SOCKS login		SOCKSログイン
+Cache size (MB)		キャッシュ容量 (MB)
+Cache location		キャッシュの場所
+Clear cache		キャッシュを削除
+Move cache folder...		キャッシュを移動...
+Default location		既定の場所
+Allow multiple viewers		複数のビューワ起動を許可
+Show grid selection at login		ログイン時にグリッド選択を表示
+Show the Advanced menu		アドバンスメニューを表示
+Show the Develop menu		開発メニューを表示
+Show script errors		スクリプトエラーを表示
+Show them in		表示場所
+Remembered usernames		記録済みのユーザー名
+Default creation permissions		デフォルトの作成権限
+Graphics quality		グラフィック品質
+Save preset		プリセット保存
+Load preset		プリセット読込
+Delete preset		プリセット削除
+Reset to recommended		推奨設定にリセット
+Draw distance (m)		描画距離 (m)
+Avatar display		アバター表示
+Maximum avatar complexity		アバター最大複雑度
+Controls at what point a visually complex avatar is drawn as a JellyDoll		複雑なアバターがどの時点でJellyDollとして描画されるかを制御します
+Maximum fully drawn avatars		完全描画するアバター数
+Exceptions		例外
+S24 Tune-Up		S24 Tune-Up
+Brightness (exposure)		明るさ（露出）
+Objects		オブジェクト
+Terrain mesh detail		地形メッシュの詳細
+Trees		木
+Flexiprims		フレキシプリム
+Avatar detail		アバターの詳細
+Avatar physics		アバターの物理演算
+Sky		空
+Maximum particles		最大パーティクル数
+Maximum texture resolution		テクスチャ最大解像度
+Maximum resolution for 'level of detail' textures		LODテクスチャの最大解像度
+Anisotropic filtering		異方性フィルタリング
+0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time		0で異方性フィルタリングは無効。値が高いほど斜めの角度で鮮明になりますが、GPU時間が増えます
+BC7 texture compression		BC7テクスチャ圧縮
+Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.		GPUでのリアルタイムBC7テクスチャ圧縮です。フレーム時間への影響を最小限に抑え、VRAM使用量を約4分の1に削減します。新たに読込・再デコードされるテクスチャに適用され、再起動は不要です。実験的機能です。
+VSync		垂直同期
+Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.		フレームレートをモニターのリフレッシュレートに同期させ、スムーズなパフォーマンスを実現します。
+Antialiasing		アンチエイリアス
+Antialiasing quality		アンチエイリアス品質
+Sharpening (CAS, 100% scale)		シャープ化（CAS、100%時）
+Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.		レンダースケール100%でのシャープ化です。100%未満ではグレー表示になります。代わりにS24 Engineの「シャープ化（FSR、100%未満）」を使ってください。
+Maximum nearby lights		周囲の光源の最大数
+Transparent water		透明な水
+Ambient occlusion (SSAO)		環境遮蔽 (SSAO)
+Depth of field		被写界深度（DoF）
+Render Depth of Field.		被写界深度を描画します。
+HDR and emissive		HDRと発光
+Shadows		影
+Post process quality		ポストプロセス品質
+Screen space reflections		スクリーンスペース反射
+Reflection content		反射の内容
+Update mode		更新モード
+Cube slots		キューブ枠数
+Box probes		ボックスプローブ
+Mirrors		ミラー
+Mirror resolution		ミラー解像度
+Mirror update rate		ミラー更新頻度
+Tone mapper		トーンマッパー
+Tone mapping mix		トーンマップの混合
+Mix between linear and tone mapped colors		リニア色とトーンマップ後の色を混合します
+Rendering		レンダリング
+Reflections		反射
+Environment		環境
+All volume		全体の音量
+Buttons		ボタン
+Ambient		環境音
+Effects		効果音
+Music		音楽
+Media		メディア
+Voice		ボイス
+Mute all		すべてミュート
+Mute buttons		ボタン音をミュート
+Mute ambient		環境音をミュート
+Mute effects		効果音をミュート
+Mute music		音楽をミュート
+Mute media		メディアをミュート
+Mute voice		ボイスをミュート
+Streaming music		音楽配信
+Streaming media		メディア配信
+Voice chat		ボイスチャット
+Mute when the window is minimized		ウィンドウ最小化時はミュート
+Hear media and sounds from		メディアと音を聞く位置
+Auto-play media		メディア自動再生
+This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones.		読み込み済みのメディアのうち、操作前にフォーカス用の最初のクリックが不要なものを指定します。クリックはフォーカス操作を省いて直接メディアに渡されます。各選択肢はそれより前の選択肢の内容も含みます。
+Play media attached to other avatars		他のアバターのメディアを再生
+Uncheck this to hide media attached to other avatars nearby		オフにすると、近くの他のアバターに装着されたメディアを非表示にします
+Auto-play media on your HUD		HUDのメディアを自動再生
+Uncheck this to make HUDs follow the standard media auto-play setting		オフにすると、HUDも通常のメディア自動再生の設定に従います
+Doppler effect		ドップラー効果
+How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off.		動く音の音程変化の強さです。1が標準、0でドップラー効果はオフになります。
+Distance falloff		距離減衰
+How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster.		距離に応じて音が小さくなる速さです。1が標準、0は減衰なし、大きいほど速く減衰します。
+Underwater falloff		水中の減衰
+Distance falloff while the camera is underwater. 5 is normal.		カメラが水中にあるときの距離減衰です。5が標準です。
+Equalizer		イコライザー
+Enable voice chat		ボイスチャットを有効化
+Microphone noise suppression		マイクのノイズ抑制
+Hear voice from		ボイスを聞く位置
+Move avatar lips when speaking		発言時にアバターの口を動かす
+Toggle speak with the toolbar button		ツールバーボタンで発話を切替
+When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down.		切替モードでは、トリガーキーを1回押して離すとマイクのオン／オフが切り替わります。切替モードでない場合、トリガーを押している間だけ声が送信されます。
+Play sounds from gestures		ジェスチャーの音を再生
+Check this to hear sounds from gestures		オンにするとジェスチャーの音が聞こえます
+Echo cancellation		エコーキャンセル
+Check to enable voice echo cancellation		オンにするとボイスのエコーキャンセルが有効になります
+Automatic gain control		自動ゲイン調整
+Check to enable automatic gain control		オンにすると自動ゲイン調整が有効になります
+Show voice dot above avatars		アバター上にボイスドット表示
+Check to show voice dot indicator above avatars		オンにするとアバターの上にボイスドットを表示します
+Stop capture while muted		ミュート中は録音を停止
+Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode.		オンにするとミュート中はマイク入力を停止します。ミュート解除時に雑音が出ることがありますが、Bluetooth機器が常に通話モードになるのを防ぎます。
+Microphone		マイク
+Speakers or headset		スピーカー／ヘッドセット
+Microphone level		マイク音量
+New conversations window (restart)		新しい会話ウィンドウ（要再起動）
+Off brings back the classic conversations window. Takes effect after a restart.		オフにすると従来の会話ウィンドウに戻ります。再起動後に反映されます。
+Font size		文字の大きさ
+Bubble chat		吹き出しチャット
+Auto-complete gestures in nearby chat		近くのチャットでジェスチャー補完
+Typing animation when chatting		チャット入力中のアニメーション
+FriendIM		フレンドのIM
+NonFriendIM		フレンド以外のIM
+ConferenceIM		複数人チャットのIM
+GroupChat		グループチャット
+NearbyChat		近くのチャット
+ObjectIM		オブジェクトのIM
+GroupChatIM		グループチャットのIM
+NearbyChatIM		近くのチャット
+New conversation		新しい会話
+Incoming voice call		ボイス着信
+Teleport offer		テレポートのオファー
+Inventory offer		持ち物のオファー
+Chat mention		チャットのメンション
+When I spend L$		L$を支払ったとき
+When I get L$		L$を受け取ったとき
+When friends log in or out		フレンドのログイン／ログアウト時
+Pop-up messages		ポップアップメッセージ
+Only friends and groups can call or IM me		フレンドとグループのみ通話・IM可
+Reject unsolicited group conversations		迷惑なグループ会話を拒否
+Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected.		フレンド以外からの臨時・複数人チャットや通話の招待のうち、参加中のグループの実際のセッションではないものを拒否します。ボットがあなたを勝手にグループ風の会話に追加する嫌がらせの抜け道を塞ぎます。所属グループの正規のグループチャットや、個人からの直接のIM・通話には一切影響しません。
+Save		保存
+Location		保存場所
+Choose folder...		フォルダーを選択...
+Clear log...		ログを消去...
+Delete transcripts...		会話記録を削除...
+Translation		翻訳
+Auto-replace		自動置換
+Spell checking		スペルチェック
+View angle		視野角
+Camera lag		カメラの遅れ
+Distance		距離
+Smoothing		スムージング
+Zoom time		ズーム時間
+Disable camera constraints		カメラ制限を解除
+Move the camera when building		建築時にカメラを移動
+Use automatic camera positioning when entering and exiting edit mode		編集モードの開始・終了時にカメラを自動で配置します
+Move the camera in Appearance		容姿の編集時にカメラを移動
+Use automatic camera positioning while in edit mode		編集モード中にカメラを自動で配置します
+Advanced camera offsets		カメラオフセット詳細設定
+Sensitivity		感度
+Invert		反転
+Mouse warp		マウスワープ
+Controls warping of the mouse to the center of the screen during alt-zoom and mouse look.		Altズーム中やマウスルック中に、マウスを画面中央に移動させるかを制御します。
+Show me in mouselook		マウスルックで自分を表示
+Show crosshairs		照準を表示
+Vertical		縦
+Horizontal		横
+Arrow keys always move me in chat		矢印キーはチャット中も移動に使う
+Tap, tap, hold to run		2回押して長押しで走る
+Hold jump or crouch to start or stop flying		ジャンプ／しゃがむ長押しで飛行切替
+Play sound on collisions		衝突時に音を鳴らす
+Keyboard bindings		キー割り当て
+Game controller		ゲームコントローラー
+Other devices		その他のデバイス
+S24 skin (restart)		S24スキン（要再起動）
+Interface size		画面UIの大きさ
+HUD scale		HUDの倍率
+Borderless window		枠なしウィンドウ
+Enable borderless window (no titlebar/frame). Requires restart to take effect.		枠なしウィンドウ（タイトルバー・枠なし）を有効にします。反映には再起動が必要です。
+Active window opacity		操作中ウィンドウの不透明度
+Inactive window opacity		非操作ウィンドウの不透明度
+Name tag background opacity		ネームタグ背景の不透明度
+Choose name tag opacity		ネームタグの不透明度を選択します
+My selection beam		自分の選択ビーム
+My chat		自分のチャット
+Other avatars		他のアバター
+System		システム
+Script errors		スクリプトエラー
+Direct chat		直接チャット
+Owner say		オーナーへの発言
+Links		リンク
+Mentions		メンション
+Mentions of me		自分へのメンション
+Mentions of others		他人へのメンション
+Friend name highlight		フレンド名の強調色
+Name tag background		ネームタグの背景
+Switch off microphone when ending calls		通話終了時にマイクをオフ
+Enable LookAt		LookAtを有効化
+Enable tracking cursor position with avatar head's rotation		カーソル位置に合わせてアバターの頭が追従して回転します
+Limit LookAt distance		LookAtの距離を制限
+Limit the look at target's distance by restricting it around the avatar's head		視線の対象までの距離を、アバターの頭の周囲に制限します
+Show selection info pop-ups		選択情報のポップアップを表示
+Display information popups when selecting objects		オブジェクトの選択時に情報ポップアップを表示します
+Show selection beam		選択ビームを表示
+Display visual beam effect when grabbing or editing objects		オブジェクトをつかむ／編集するときにビーム効果を表示します
+Enable Discord integration		Discord連携を有効化
+Show avatar name		アバター名を表示
+Show location		現在地を表示
+Block list		ブロックリスト
+Clear web history		Web履歴を消去
+Field of view (deg)		視野角（度）
+Vertical camera field of view for DoF effect (in degrees)		被写界深度効果の垂直方向のカメラ視野角（度）
+f-number		F値
+Camera f-number value for DoF effect		被写界深度効果のカメラのF値
+Focal length (mm)		焦点距離 (mm)
+Camera focal length for DoF effect (in millimeters)		被写界深度効果のカメラの焦点距離（ミリメートル）
+Aspect ratio		アスペクト比
+Camera aspect ratio for DoF effect		被写界深度効果のカメラのアスペクト比
+Focus transition (s)		ピント移動時間（秒）
+Time taken to alter focus from one place to the next		ピントが別の場所へ移るのにかかる時間
+Anaglyph 3D		アナグリフ3D
+Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)		赤／シアンのアナグリフ立体3D描画を有効にします（任意）
+Auto-adjust (recommended)		自動調整（推奨）
+Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!		カメラの動きに合わせ、注目点に焦点距離を自動で調整します。手動の調整は不要です。
+Eye separation		眼の間隔
+Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)		瞳孔間距離（メートル。0.065m = 65mmが成人の標準、範囲50-80mm）
+Strength		強さ
+3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)		3D効果の強さの倍率（1.0 = 標準、0.5 = 大型モニター向けに半分、1.5 = 強調）
+Manual focal distance		手動の焦点距離
+Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, >6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!		輻輳距離: 負の値 = 強烈な飛び出し（ウィンドウ違反 - すべての物体が画面の手前）、0m = 画面上、1-6m = 奥行き感が強い最適範囲、>6m = 奥行き感が弱まる。負の値は疲れやすいので、劇的な効果を狙うときに控えめに使ってください。
+Minimum focal distance		最小焦点距離
+Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users.		自動焦点の最小距離: 負の値 = 実験的なウィンドウ違反（輻輳点がカメラの後方）、0-4m = 快適な範囲、4m+ = 控えめ。値が低いほど飛び出し効果が増します。既定の4mはほとんどの人に安全です。
+Focal smoothing		焦点の平滑化
+Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)		自動焦点の移行の滑らかさ（0.01=即時／ぶれる、0.15=バランス、0.95=非常に滑らか／遅れる）
+Near clip offset		ニアクリップ補正
+Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)		ニアクリップ面のオフセット（メートル。上級者向け、既定0.01、通常は0付近）
+FOV multiplier		FOV倍率
+Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)		ステレオ視錐台の幅の視野角倍率（輻輳には影響しません。輻輳は眼の間隔と焦点距離で決まります）
+Black and white		白黒
+Apply BW Render Effect.		白黒の描画効果を適用します。
+Apply Inversion Of Render.		描画の色を反転します。
+Cel shade		セルシェード
+Apply cel shading to the view.		画面にセルシェーディングを適用します。
+Pixel interval		ピクセル間隔
+Number of colours divided into cels.		セルに分ける色の数。
+Divisor		除数
+Vignette		周辺減光
+Darken the edges of the view.		画面の端を暗くします。
+Intensity		強度
+Strength of Vignette Effect.		周辺減光効果の強さ。
+Night vision		暗視
+Green night-vision effect.		緑色の暗視効果。
+Green Multiplier		緑の倍率
+Boost		ブースト
+0-100 Boost To Brightness.		明るさを0-100で増幅します。
+Noise scale		ノイズ倍率
+How Much Noise Effect.		ノイズ効果の量。
+Edge glow		輪郭グロー
+Apply Sobel Glow Effect.		Sobelグロー効果を適用します。
+Edge Detection.		輪郭検出。
+Glow Intensity.		グローの強度。
+Edge blur		輪郭ぼかし
+Edge Smoothing.		輪郭の平滑化。
+Motion blur		モーションブラー
+Apply Motion Blur Effect with Frame Accumulation.		フレーム蓄積によるモーションブラー効果を適用します。
+Blur amount		ぼかし量
+0.0 = Maximum trail, 1.0 = No blur		0.0 = 残像が最大、1.0 = ぼかしなし
+RGB twister		RGBツイスター
+Red		赤
+Adjust intensity of the red channel.		赤チャンネルの強度を調整します。
+Green		緑
+Adjust intensity of the green channel.		緑チャンネルの強度を調整します。
+Blue		青
+Adjust intensity of the blue channel.		青チャンネルの強度を調整します。
+Global multiplier for RGB adjustments.		RGB調整全体の倍率。
+Hue rotation		色相回転
+Rotate the hue of the image (0-360 degrees).		画像の色相を回転します（0-360度）。
+Saturation		彩度
+Adjust the saturation of the image.		画像の彩度を調整します。
+Contrast		コントラスト
+Adjust the contrast of the image.		画像のコントラストを調整します。
+Gamma		ガンマ
+Apply gamma correction to the image.		画像にガンマ補正を適用します。
+Open S24 Engine		S24 Engineを開く
+Performance		パフォーマンス
+Language and region		言語と地域
+Typing, away and busy		入力中・退席・着信拒否
+Bandwidth		帯域幅
+Web		Web
+Proxy		プロキシ
+Texture cache		テクスチャキャッシュ
+Upload folders		アップロード先
+Startup and menus		起動とメニュー
+Quality and presets		品質とプリセット
+View and avatars		表示とアバター
+Brightness		明るさ
+Level of detail		描画詳細度
+Textures and screen		テクスチャと画面
+Lighting and shadows		光源と影
+Tone mapping		トーンマッピング
+Deeper in S24 Engine		S24 Engineの詳細設定
+Level of detail, shadows, reflections, water and sky have many more controls in the Engine window.		描画詳細度、影、反射、水、空には、エンジンウィンドウにさらに多くの設定があります。
+Volume		音量
+Distance and motion		距離と動き
+Equalizer and engine		イコライザーとエンジン
+The streaming audio engine and its equalizers are in the Engine window.		音声ストリーミングエンジンとそのイコライザーは、エンジンウィンドウにあります。
+Input and output devices		入出力デバイス
+Display		ディスプレイ
+Chat notifications		チャット通知
+Alert sounds		通知音
+Alerts		アラート
+Who can reach me		連絡を受ける相手
+Conversation logs		会話ログ
+Tools		ツール
+View		表示
+Behaviour		動作
+Mouselook		マウスルック
+Head tracking		頭の追従
+Walking and flying		歩行と飛行
+Clicking in the world		ワールド内のクリック
+Keyboard and mouse buttons		キーとマウスボタン
+Game controllers		ゲームコントローラー
+Skin and size		スキンと大きさ
+Windows		ウィンドウ
+Chat and effects		チャットと効果
+Calls and microphone		通話とマイク
+Online status and search		オンライン状態と検索
+Looking and selecting		視線と選択
+Discord		Discord
+Lists and history		一覧と履歴
+The engine room		エンジンルーム
+The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting.		S24 Engineは奥の深い設定画面です。CPUとメモリ、RAMキャッシュ、シェーダー、影、反射、水、空、音声イコライザー、移動の設定があり、各項目にガイドが付いています。
+You		あなた
+Network and connection		ネットワークと接続
+Cache and folders		キャッシュとフォルダー
+Quality		品質
+Detail		詳細
+Mixer		ミキサー
+Media and 3D sound		メディアと3Dサウンド
+Chat window		チャットウィンドウ
+Notifications		通知
+Logs and tools		ログとツール
+Camera		カメラ
+Mouse and mouselook		マウスとマウスルック
+Movement		移動
+Keys and controllers		キーとコントローラー
+Interface		インターフェース
+Colours		色
+Who sees what		公開範囲
+Camera effects		カメラ効果
+Visual effects		視覚効果
+S24 Engine		S24 Engine
+Graphics		グラフィック
+Sound and Voice		サウンドとボイス
+Chat		チャット
+Camera and Controls		カメラと操作
+Appearance		外観
+Privacy		プライバシー
+S24 Effects		S24 エフェクト
+Third person		三人称視点
+Editing avatar		アバター編集中
+Sitting		着座中
+Flycam		フライカメラ
+[OLD] gave up that key. It now does [NEW].		そのキーは[OLD]から外れ、[NEW]に割り当てられました。
+No action or key matches the search.		一致するアクションやキーはありません。
+Press a key		キーを押す
+Restore defaults...		デフォルトに戻す...
+Restore defaults		デフォルトに戻す
+Show keys with		修飾キー表示
+Undo		元に戻す
+Keyboard map		キーボードマップ
+Keys as controller buttons		コントローラーボタン用キー
+Button [NUMBER]		ボタン[NUMBER]
+A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page.		各モードで、1つのキーの動作は1つです。使用中のキーを割り当てると移し替えられ、元に戻すこともできます。アクションのコントローラー入力は「ゲームコントローラー」ページで設定します。
+Walking and turning		歩行と方向転換
+Up and down		上下
+Running		走る
+Fly, sit and stop		飛行・着座・停止
+Look and zoom		視点とズーム
+Spin and pan		回転とパン
+Chat and voice		チャットとボイス
+Media and interaction		メディアと操作
+Editing the avatar		アバターの編集
+Other		その他
+Walk to		歩いて移動
+Walk to location mouse cursor points to		マウスカーソルが指している場所に向かって歩きます。
+Teleport to		テレポート移動
+Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead		マウスカーソルが指す場所にテレポートしますが、すべての場所に直接テレポートできるとは限らないため、代わりに目的地の近くにテレポートする場合があります。
+Move Forward		前に移動
+Move Backward		後ろに移動
+Left		左
+Right		右
+Strafe Left		左へ平行移動
+Strafe Right		右へ平行移動
+Jump/Up		ジャンプ／上昇
+Down		下
+Toggle Down		下降の切り替え
+Run Forward		前に走る
+Run Backward		後ろに走る
+Run Left		左に走る
+Run Right		右に走る
+Toggle Run		常時走行の切り替え
+Fly/Stop flying		飛行／飛行停止
+Toggle flycam		フライカメラ切替
+Turn flycam on or off		フライカメラのオン／オフ
+Sit/Stand		座る／立つ
+Stop Moving		立ち止まる
+Freeze Position		位置を固定
+Lock avatar position (server-side, prevents movement)		アバターの位置をロックします（サーバー側。移動できなくなります）
+Freeze Animation		アニメーション停止
+Freeze all animations (client-side visual only, for screenshots/machinima)		すべてのアニメーションを停止します（自分の画面上のみ。撮影やマシニマ向け）
+Look Up		上を向く
+Look Down		下を向く
+Camera Forward		カメラ前進
+Camera Backward		カメラ後退
+Camera Forward Fast		カメラ高速前進
+Camera Backward Fast		カメラ高速後退
+Camera Spin Over		カメラを上に回す
+Camera Spin Under		カメラを下に回す
+Camera Pan Up		カメラを上にパン
+Camera Pan Down		カメラを下にパン
+Camera Pan Left		カメラを左にパン
+Camera Pan Right		カメラを右にパン
+Camera Pan In		カメラを前にパン
+Camera Pan Out		カメラを後ろにパン
+Counterclockwise		反時計回り
+Camera spin around counterclockwise		対象を中心にカメラを反時計回りに回します。
+Clockwise		時計回り
+Camera spin around clockwise		対象を中心にカメラを時計回りに回します。
+Camera Forward Sitting		カメラ前進（着座）
+Camera Backward Sitting		カメラ後退（着座）
+Camera Spin Over Sitting		カメラを上に回す（着座）
+Camera Spin Under Sitting		カメラを下に回す（着座）
+Counterclockwise Sitting		反時計回り（着座）
+Camera spin around counterclockwise sitting		座った状態で、対象を中心にカメラを反時計回りに回します。
+Clockwise Sitting		時計回り（着座）
+Camera spin around clockwise sitting		座った状態で、対象を中心にカメラを時計回りに回します。
+Camera spin around avatar counterclockwise		アバターを中心にカメラを反時計回りに回します。
+Camera spin around avatar clockwise		アバターを中心にカメラを時計回りに回します。
+Camera spin over avatar		アバターに対するカメラの仰角を上げます。
+Camera spin under avatar		アバターに対するカメラの仰角を下げます。
+Play/Pause Media		メディアの再生／一時停止
+Play/Stop All Media		全メディアの再生／停止
+Toggle Voice		ボイス切り替え
+Start Chat		チャットを開始
+Start Gesture		ジェスチャーを開始
+Interact (Script LMB)		操作（スクリプト左クリック）
+Flycam Forward		フライカメラ前進
+Flycam Backward		フライカメラ後退
+Flycam Truck Left		フライカメラ左トラック
+Flycam Truck Right		フライカメラ右トラック
+Flycam Up		フライカメラ上昇
+Flycam Down		フライカメラ下降
+Flycam Yaw Left		フライカメラ左ヨー
+Flycam Yaw Right		フライカメラ右ヨー
+Flycam Pitch Up		フライカメラ上ピッチ
+Flycam Pitch Down		フライカメラ下ピッチ
+Flycam Unroll		フライカメラのロール解除
+Reset flycam roll to level		フライカメラの傾きを水平に戻します
+Avatar		アバター
+Mouse cursor		マウスカーソル
+Strafe left/right		左右に平行移動
+Advance forward/back		前後に移動
+Turn left/right		左右に旋回
+Look up/down		上下を見る
+Fly up/down		上下に飛行
+Zoom +/-		ズーム +/-
+Scroll +/-		スクロール +/-
+Truck left/right		左右トラック
+Dolly forward/back		前後ドリー
+Pan left/right		左右パン
+Tilt up/down		上下チルト
+Boom up/down		上下ブーム
+Roll CCW/CW		ロール 反時計/時計
+Zoom in/out		ズームイン／アウト
+Mouse left/right		マウス左右
+Mouse up/down		マウス上下
+Jump		ジャンプ
+Crouch		しゃがむ
+Toggle sit		座る切替
+Toggle speak		発話切替
+Toggle mouselook		マウスルック切替
+Toggle mouse cursor		マウスカーソル切替
+Advance forward		前進
+Advance back		後退
+Strafe left		左へ平行移動
+Strafe right		右へ平行移動
+Fly up		上昇飛行
+Fly down		下降飛行
+Turn left		左旋回
+Turn right		右旋回
+Zoom +		ズーム +
+Zoom -		ズーム -
+Scroll +		スクロール +
+Scroll -		スクロール -
+Mouse click left		マウス左クリック
+Mouse click right		マウス右クリック
+ESC		ESC
+Zoom out		ズームアウト
+Pan right		右にパン
+Pan left		左にパン
+Zoom in		ズームイン
+Unroll		ロール解除
+Roll CCW		反時計ロール
+Roll CW		時計ロール
+Orbit		周回
+Dolly forward		ドリー前進
+Dolly back		ドリー後退
+Truck left		左トラック
+Truck right		右トラック
+Boom up		ブーム上昇
+Boom down		ブーム下降
+Cursor up		カーソル上
+Cursor down		カーソル下
+Cursor left		カーソル左
+Cursor right		カーソル右
+Left stick		左スティック
+Right stick		右スティック
+Triggers		トリガー
+Left bumper		左バンパー
+Right bumper		右バンパー
+Menu		メニュー
+Guide		ガイド
+D-pad		十字キー
+Other buttons		その他のボタン
+Sideways		左右
+Press		押す
+Both triggers: the left pulls one way, the right the other		両トリガー: 左は一方向、右は逆方向に働きます
+Up		上
+Paddle 1		パドル1
+Paddle 2		パドル2
+Paddle 3		パドル3
+Paddle 4		パドル4
+Touchpad		タッチパッド
+Extra button 1		追加ボタン1
+Button 21		ボタン21
+Button 22		ボタン22
+Button 23		ボタン23
+Button 24		ボタン24
+Button 25		ボタン25
+Button 26		ボタン26
+Button 27		ボタン27
+Button 28		ボタン28
+Button 29		ボタン29
+Button 30		ボタン30
+Button 31		ボタン31
+Nothing		なし
+No controller connected		コントローラー未接続
+[NAME] mode		[NAME]モード
+No sticks are used while sitting.		着座中はスティックを使いません。
+Does		動作
+Click a part of the controller to choose it.		コントローラーの部位をクリックして選んでください。
+[NAME] options		[NAME]のオプション
+This mode is on		このモードはオン
+Speed		速さ
+Slow		遅い
+Fast		速い
+Allow roll		ロールを許可
+Show a crosshair		照準を表示
+Hide the mouse cursor		マウスカーソルを隠す
+At a glance		概要
+Left stick press		左スティック押し込み
+Right stick press		右スティック押し込み
+D-pad up		十字キー上
+D-pad down		十字キー下
+D-pad left		十字キー左
+D-pad right		十字キー右
+Left stick sideways		左スティック左右
+Left stick up and down		左スティック上下
+Right stick sideways		右スティック左右
+Right stick up and down		右スティック上下
+Left trigger		左トリガー
+Right trigger		右トリガー
+Both triggers		両トリガー
+Device tuning: dead zone, offset and invert for each axis		デバイス調整: 軸ごとのデッドゾーン、オフセット、反転
+Device mapping: for controllers the viewer does not know		デバイス割り当て: ビューワが認識しないコントローラー用
+Data for scripts		スクリプト向けデータ
+Send the controller state to the region so scripts can read it		コントローラーの状態をリージョンに送り、スクリプトで読めるようにする
+Scripts see the controller as set above, not the raw device.		スクリプトには、生のデバイス入力ではなく上の設定を反映した状態が渡ります。
+No controller connected.		コントローラーが接続されていません。
+Axis [NUMBER]		軸[NUMBER]
+Dead zone		デッドゾーン
+Offset		オフセット
+Controller calibrated		コントローラー較正済み
+Calibrating...		較正中...
+Auto calibrate		自動較正
+Controller		コントローラー
+Click a part to see or change what it does		部位をクリックすると機能の確認・変更ができます
+This mode is switched off, so the controller does nothing in it.		このモードはオフのため、コントローラーは何も動作しません。
+Controller back at its defaults		コントローラーを初期設定値に戻しました
+No pop-up messages can be switched off.		オフにできるポップアップメッセージはありません。
+Nothing matches.		一致する項目はありません。
+All		すべて
+Shown		表示
+Hidden		非表示
+Hide all		すべて非表示
+Show all		すべて表示
+Adaptive (inflow-driven)		適応型（流入量に連動）
+Original (count-based)		従来型（件数ベース）
+Auto (detected)		自動（検出値）
+0 - Lowest		0 - 最低
+1 - Low		1 - 低
+2 - Medium		2 - 中
+3 - High		3 - 高
+4 - Very High		4 - 非常に高
+5 - Ultra		5 - ウルトラ
+64 px		64 px
+128 px		128 px
+256 px		256 px
+512 px		512 px
+Default		デフォルト
+Real Constellations		実際の星座
+Starry Night (Van Gogh)		星月夜（ゴッホ）
+Flat (Manual)		フラット（手動）
+Rock		ロック
+Pop		ポップ
+Jazz		ジャズ
+Classical		クラシック
+Dance		ダンス
+Bass Boost		低音強調
+Vocal Boost		ボーカル強調
+Treble Boost		高音強調
+Full Bass & Treble		低音・高音強調
+Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata		メディアプラグイン (libVLC) - 高品質コーデック、10バンドEQ、メタデータ
+FMOD - 3-band EQ, Metadata support		FMOD - 3バンドEQ、メタデータ対応
+Particles Only (Classic)		パーティクルのみ（従来型）
+Solid Line Only (Clean)		実線のみ（すっきり）
+Hybrid Line + Glow (Lightsaber!)		線＋グロー（ライトセーバー！）
+Solid Line		実線
+Dotted Line		点線
+Dashed Line		破線
+Dash-Dot Line		一点鎖線
+Override CPU Core Count (0=Auto)		CPUコア数の指定 (0=自動)
+Default Cores for Texture Decode		テクスチャデコードの既定コア数
+Min Cores for Decode		デコードの最小コア数
+Max Cores for Decode		デコードの最大コア数
+CPU Process QoS		CPUプロセスのQoS
+Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing).		起動時に適用される、Windowsの実際のプロセス／スレッドのスケジューリング階層です。0 = エコ（EcoQoS省電力制限が有効。バックグラウンド向き、低優先度）。1 = 標準（OS既定のスケジューリング）。2 = 高（制限を無効化し、フレームのタイミングが最良になるようメインスレッドとプロセスの優先度を上げます）。
+Keep Background Threads Active		バックグラウンドスレッドを維持
+If TRUE, keep background threads active during render		TRUEの場合、描画中もバックグラウンドスレッドを動作させ続けます
+Main Loop Time Budget (ms)		メインループの時間枠 (ms)
+Boost Main Thread (MMCSS High)		メインスレッド優先 (MMCSS High)
+Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off.		メインスレッドのマルチメディアスケジューラ（MMCSSのGamesタスク）優先度を標準から高に上げ、他のプログラムがCPUを使っていても割り込まれにくくします。即時に反映されます。既定はオン: オンとオフでフレーム時間の落ち込みを比較してください。
+Low Latency Present (queue of 1)		低遅延プレゼント（キュー1）
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off.		プレゼントキューに保持するフレームを2から1にします。入力が1フレーム早く画面に反映されますが、遅いフレームを吸収する余裕は減ります。フリップモデルのスワップチェーンにのみ影響します。即時に反映されます。既定はオフ: オンとオフでフレーム時間の落ち込みを比較してください。
+Max Heap Size (GB)		最大ヒープサイズ (GB)
+Max VRAM Budget MB (0=Auto)		VRAM上限 MB (0=自動)
+VRAM Soft Pressure Fraction		VRAMソフト圧迫の割合
+Min Free RAM Threshold (MB)		最小空きRAMしきい値 (MB)
+Frames Non-Visible Objects Cached		非表示オブジェクト保持フレーム数
+Threaded Avatar Motion		アバター動作のマルチスレッド化
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		通常の（自分以外、アニメッシュ以外の）アバターのアニメーション／モーション合成を、メインスレッドではなくワーカースレッドに分散します。既定はオフ。再起動は不要です。
+Enable KVRAM Cache		KVRAMキャッシュを有効化
+Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		GPUから受け取ったテクスチャデータのRAMバッファを有効にします（テクスチャ再要求時のディスクI/Oを削減）
+RAM Budget (User Control)		RAM割当量（ユーザー指定）
+RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)		テクスチャバッファに割り当てるRAM。GPUから受動的に受け取ったテクスチャを保持します（256 MB - 4 GB、256 MB刻み）
+Soft Threshold (Begin)		ソフトしきい値（開始）
+Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)		バッファ使用率がこの値に達すると、RAM→ディスクへの緩やかな退避を開始します（50%-85%。常にハードしきい値より5%以上低い値）
+Hard Threshold (Force Eviction)		ハードしきい値（強制退避）
+Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds.		バッファ使用率がこの値に達すると、RAM→ディスクへの積極的な退避を強制します（70%-90%）。これ以上では新しいテクスチャを受け付けないため、適応型モードは約10秒でソフトしきい値まで排出します。
+Retention Time (Min. Hold Time)		保持時間（最短）
+Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)		最短保持時間。テクスチャは、退避の対象になる前にこの時間以上キャッシュに残る必要があります（0.1-30秒、0.1秒刻み）
+Save / Pre-Load Count (0 = off)		保存／先読み数 (0=オフ)
+How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal.		ログオフ時に保存するテクスチャ数で、次回RAMに先読みする最大数でもあります（0-15000、100刻み）。優先度が高いもの、次に最近使われたものから順に保存します。0 = オフ: 保存も先読みもせず、ビューワは通常どおりネットワークかディスクキャッシュから読み込みます。
+Pre-Load Timeout (Startup)		先読みの制限時間（起動時）
+Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses.		メインウィンドウを開く前に、ディスクからRAMキャッシュを準備する時間の絶対上限です（1.0-30.0秒）。この時間が過ぎると、状況にかかわらず起動を続行します。
+Shutdown Flush Timeout (Logoff)		書き出し制限時間（ログオフ）
+Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds).		ログオフ時、ビューワのプロセス終了前に、RAM上のテクスチャをディスクに書き出す時間の絶対上限です（1.0-30.0秒）。
+Eviction Mode		退避モード
+Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second.		適応型: テクスチャの到着速度に合わせて退避し、キャッシュサイズに応じて量を調整し、キャッシュがあふれそうなときは一気に排出します。従来型: 毎秒一定数のテクスチャを退避します。
+Enable Debug Logging (Verbose)		デバッグログを有効化（詳細）
+Enable detailed logging of evictions, queries, and pressure (performance impact)		退避、問い合わせ、圧迫の詳細ログを有効にします（パフォーマンスに影響）
+Force Discard Level		強制ディスカードレベル
+Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)		低解像度テクスチャを強制します。0=最高品質、値が大きいほど低品質（VRAMを節約）
+Force Full Resolution Textures (Ignore Discard)		常にフル解像度（ディスカード無視）
+Always load textures at highest resolution regardless of other settings		他の設定に関係なく、テクスチャを常に最高解像度で読み込みます
+Max Texture Resolution		テクスチャ最大解像度
+Maximum allowed texture resolution in pixels (per dimension)		許可するテクスチャの最大解像度（1辺あたりのピクセル数）
+HTTP Fetch Concurrency (0=Auto)		HTTP同時取得数 (0=自動)
+Enable HTTP Byte-Range Texture Fetching		HTTPバイトレンジ取得を有効化
+Use HTTP range requests for progressive texture loading		HTTPレンジリクエストでテクスチャを段階的に読み込みます
+Reverse Byte-Range Size		逆バイトレンジのサイズ
+Size of reverse byte-range requests for texture headers (0=disabled)		テクスチャヘッダー用の逆バイトレンジリクエストのサイズ (0=無効)
+Max HUD Textures		HUDテクスチャの上限数
+Warn when HUD exceeds this many textures		HUDのテクスチャ数がこれを超えると警告します
+Max HUD Oversized Textures		HUD大型テクスチャの上限数
+Warn when HUD exceeds this many oversized textures		HUDの大型テクスチャ数がこれを超えると警告します
+Max HUD Texture Memory (MB)		HUDテクスチャメモリ上限 (MB)
+Warn when HUD textures exceed this memory usage		HUDテクスチャのメモリ使用量がこれを超えると警告します
+Max Bandwidth (kbps, 50 Mbps max)		最大帯域幅 (kbps、最大50 Mbps)
+ACK Collection Time (sec)		ACK収集時間（秒）
+Time to collect ACK messages before sending (affects network efficiency)		ACKメッセージを送信前にまとめる時間（ネットワーク効率に影響）
+Use Separate Thread for Plugin Reading		プラグイン読込を別スレッド化
+Offload plugin I/O to dedicated thread		プラグインのI/Oを専用スレッドに任せます
+Plugin CPU Usage Limit		プラグインのCPU使用上限
+Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)		プラグインのCPU使用量の上限を割合で指定します (0=無効、0.90=90%)
+Max UI Plugin Instances		UIプラグインの最大数
+S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted.		S24: ビューワのUI（プロフィールパネル、検索、マーケットプレイス、Web／ヘルプブラウザー、ポップアウトウィンドウ）が使うCEF/Dullahanインスタンスの同時数を制限します（以前は無制限）。上限を超えると、非表示で最も長く未使用のものから解放します。表示中やフォーカス中のものは解放しません。
+Disable GPU Process for Web Content		WebコンテンツのGPUプロセス無効化
+S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances.		S24: すべてのCEF/DullahanインスタンスでCEFのGPUプロセスを省き、インスタンスごとにサブプロセスを1つ減らします。ビューワのWeb UIにハードウェアアクセラレーション合成は不要です。新しく作られるメディアインスタンスに適用されます。
+WebView2 engine (off uses CEF)		WebView2エンジン（オフはCEF）
+Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart.		Windowsが最新に保つEdge WebView2ランタイムを使います。メディア面でMP4/H.264動画を再生できます。再起動後に反映されます。
+Object LOD Factor		オブジェクトLOD係数
+Avatar LOD Factor		アバターLOD係数
+Terrain LOD Factor		地形LOD係数
+Tree LOD Factor		木のLOD係数
+Flexi Prim Time Factor		フレキシプリム時間係数
+Draw Distance (meters)		描画距離（メートル）
+Auto-Mute Surface Area Limit (m²)		自動ミュートの表面積上限 (m²)
+Automatically mute avatars exceeding this surface area		この表面積を超えるアバターを自動的にミュートします
+Avatar Extent Refresh Period (frames)		アバター範囲の更新間隔（フレーム）
+Avatar Feathering		アバターのフェザリング
+Enable Texture Compression (BC7)		テクスチャ圧縮を有効化 (BC7)
+Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental.		GPUでのリアルタイムBC7テクスチャ圧縮 (OpenCL)。通常どおりアップロードした後、数フレーム後にバックグラウンドで圧縮し、フレーム時間への影響を最小限にしてVRAM使用量を削減します。実験的機能です。
+Flush orphaned textures on teleport		テレポート時に不要テクスチャ破棄
+Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes.		リージョン移動のテレポートで残ったテクスチャを、遅いバックグラウンド清掃を待たず即座に退避します。既定はオフ -- テストでは、混雑したシーンでのアバター描画の不安定化とフレームレート低下との関連が見られました。
+Render Scale (% of native)		レンダースケール（ネイティブ比%）
+Sharpening (FSR, below 100% scale)		シャープ化（FSR、100%未満）
+Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead.		FSRアップスケール後に適用するシャープ化です。レンダースケール100%ではグレー表示になります。代わりに初期設定の「シャープ化（CAS、100%時）」を使ってください。
+Tier		ティア
+SSAO Scale		SSAOスケール
+Base scale for screen-space ambient occlusion effect		スクリーンスペース環境遮蔽効果の基準スケール
+SSAO Max Scale		SSAO最大スケール
+Maximum scale limit for SSAO effect		SSAO効果のスケール上限
+SSAO Factor		SSAO係数
+Intensity factor for ambient occlusion		環境遮蔽の強度係数
+SSAO Effect Strength		SSAO効果の強さ
+Overall strength/visibility of SSAO effect		SSAO効果全体の強さ／見え方
+Enable Bump Mapping & Shiny		バンプマッピングと光沢を有効化
+Enable Glow Effects		グロー効果を有効化
+Glow Resolution (2^N)		グロー解像度 (2^N)
+Enable D3D11 Debug Layer		D3D11デバッグレイヤーを有効化
+Enable DX Shader Cache		DXシェーダーキャッシュを有効化
+Base Transparency		基本の透明度
+How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'.		JellyDollゴーストの本体の不透明度です。0は完全に透明、1は完全に不透明。約0.2でおよそ「80%透明」になります。
+Rim Glow Intensity		リムグローの強度
+Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only).		JellyDollゴーストの輪郭に沿った発光の強さ。0で完全に無効になります（平坦な半透明シルエットのみ）。
+Rim Glow Width		リムグローの幅
+How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow.		JellyDollゴーストの輪郭発光が境界からどこまで広がるか。値が大きいほど太くなります。
+Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off.		太陽の体積光（光の筋）の強さです。安価な画面空間の筋ではなく、本格的なレイマーチによる効果です（当初の「ゴッドレイ」を大きく超えて発展しました）。0=オフ。
+Shadow Resolution Scale		影の解像度倍率
+Shadow Bias		影のバイアス
+Adjust shadow depth bias to reduce shadow acne or peter-panning		影の深度バイアスを調整し、シャドウアクネやピーターパン現象を軽減します
+Shadow Offset		影のオフセット
+Offset shadow projection to fine-tune shadow positioning		影の投影をずらし、影の位置を微調整します
+Shadow Noise Magnitude		影のノイズ量
+Shadow Blur Kernel Scale		影ぼかしのカーネル倍率
+Shadow Blur Distance Factor		影ぼかしの距離係数
+Enable Dynamic Cascade Throttling		カスケード動的間引きを有効化
+When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates.		有効にすると、カメラが静止しているときは遠くの影カスケードの更新頻度を下げます。見た目の品質を保ったまま性能が向上します。従来の一定間隔の更新にするには無効にしてください。
+Throttle Settle Frames		間引き開始までのフレーム数
+Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems.		カメラが止まってから間引きが働くまで待つフレーム数。値を大きくすると、低速なシステムでのちらつきが減ります。
+Shadow Bias Error (Altitude)		影バイアス誤差（高度）
+Altitude-based shadow bias adjustment		高度に応じた影バイアスの調整
+Shadow Offset Error (Altitude)		影オフセット誤差（高度）
+Altitude-based shadow offset adjustment		高度に応じた影オフセットの調整
+Spot Shadow Bias		スポット影のバイアス
+Spot Shadow Offset		スポット影のオフセット
+Tree Shadow Bias		木の影のバイアス
+Tree Shadow Offset		木の影のオフセット
+Max Local Lights		ローカル光源の最大数
+Maximum number of local lights to render (0=unlimited)		描画するローカル光源の最大数 (0=無制限)
+Enable Attached Lights		装着物の光源を有効化
+Spotlights in Non-Deferred Mode		非ディファード時のスポットライト
+⚡ HardLight Mode		⚡ HardLightモード
+S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - 画面外のローカル光源を描画優先度の競争から除外し、見えている光源（および自分のアバター付近の光源。カメラの向きに関係なく常に維持）を、遠くの画面外の光源より優先します。複雑なシーンの光源の安定性が大幅に向上します。オフ = 従来のLLの動作（選択された光源は距離を無視し、遠くの光源が優先度を奪うことがあります）。
+Spotlight Shadow Bias		スポットライト影のバイアス
+Depth bias for spotlight shadows (reduce acne/peter-panning)		スポットライトの影の深度バイアス（アクネ／ピーターパン現象を軽減）
+Spotlight Shadow Offset		スポットライト影のオフセット
+Projection offset for spotlight shadows		スポットライトの影の投影オフセット
+Light Hold Time (s)		光源の保持時間（秒）
+Frustum Cull Margin (m)		視錐台カリングの余白 (m)
+Min Light Radius (m)		光源の最小半径 (m)
+Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach.		小さなローカル光源の光が届く範囲を、少なくともこのメートル数まで広げます。近くでの実際の明るさは変わりません。小さな装飾用の光源（通路のランタンなど）が、カメラがほぼ内側に入らないと光を出さない問題を解消します。拡張した範囲は柔らかい光で、強さは下の「拡張光の強さ」で設定します。0 = 従来の動作、拡張なし。
+Reach Glow Strength		拡張光の強さ
+How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0.		上の拡張範囲の光の強さを、光源の中心の明るさに対する割合で指定します。0では拡張範囲が見えなくなり、「光源の最小半径」= 0と同じ見た目になります。
+Pointlight Shadows for Non-Projected Lights		非投影ライトの点光源シャドウ
+S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default.		S24 - 通常の（プロジェクターでない）ローカル点光源／全方向光源に、6面のキューブマップ撮影でリアルタイムの影を付けます。非常に実験的です: 有効中はGPU負荷が大きく、手動キューブマップの面の境目が出ることは、完全には解決していない既知の制限です。既定はオフ。
+Sort mode (0 or 1)		ソートモード（0か1）
+Per-face sort distance (m)		面ごとのソート距離 (m)
+Depth extent factor		奥行き範囲の係数
+Depth-write alpha threshold (1.01 = off)		深度書込アルファ閾値 (1.01=オフ)
+Alpha projector lights (max)		アルファ投影光源（最大）
+Projected lights on transparent surfaces		透明な面への投影光
+Enable Screen Space Reflections		スクリーンスペース反射を有効化
+SSR Ray March Iterations		SSRレイマーチ反復回数
+Number of ray marching steps. Higher = better quality but lower performance.		レイマーチのステップ数。大きいほど高品質ですが、性能は下がります。
+SSR Ray Step Size		SSRレイのステップ幅
+Step size for ray marching. Larger = longer distance, less accuracy.		レイマーチのステップ幅。大きいほど遠くまで届きますが、精度は下がります。
+SSR Distance Bias		SSR距離バイアス
+Bias to apply when rejecting samples based on distance.		距離に基づいてサンプルを除外するときに適用するバイアス。
+SSR Glossy Samples		SSR光沢サンプル数
+Samples for glossy reflections. Higher = smoother but slower.		光沢反射のサンプル数。大きいほど滑らかですが、遅くなります。
+SSR Adaptive Step Multiplier		SSR適応ステップ倍率
+Multiplier for adaptive ray step sizing. Higher = faster but less accurate.		適応型レイステップ幅の倍率。大きいほど速いですが、精度は下がります。
+SSR Glossiness Threshold		SSR光沢しきい値
+Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		SSRが働く最小の光沢度。低くすると本物のスクリーンスペース反射を持つ面が増えますが、鏡面でない通常のジオメトリも大量に対象になり、GPU時間が増えます。「マテリアル」タブの反射プローブのゲートとは別物で、そちらはSSRではなくプローブに影響します。
+SSR Depth Reject Bias		SSR深度除外バイアス
+Rejects screen-space reflection hits closer than this depth bias.		この深度バイアスより近いスクリーンスペース反射のヒットを除外します。
+SSR Miss Fill		SSRミス補完
+Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it.		SSRが当たらない箇所に残すプローブ反射。0 = なし、1 = プローブそのまま。ヒットした箇所は常に置き換わります。
+Water SSR Iterations		水面SSR反復回数
+Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR.		水面のレイマーチ反復回数。水面の性能向上のため、全体のSSRより少なくします。0にすると水面SSRは無効です。
+Water SSR Ray Step		水面SSRレイステップ
+Step size for water reflections. Adjust to balance distance vs accuracy.		水面反射のステップ幅。距離と精度のバランスを調整します。
+Content in each reflection: sky and clouds, plus terrain, plus water, or everything.		各反射の内容: 空と雲、それに地形、さらに水、またはすべて。
+Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame.		「1回」は一度だけ撮影します。「静的」は静的な景色を更新します。「静的と動的」はアバターと動くオブジェクトも加えます。「リアルタイム」は毎フレーム撮影し直します。
+Cube slots (max 256)		キューブ枠数（最大256）
+Number of cubes held at once. The sky cube always takes one.		同時に保持するキューブの数。空のキューブが常に1つ使います。
+Cube face size		キューブ面のサイズ
+Resolution of each probe cube face. Higher uses more video memory.		各プローブのキューブ面の解像度。高いほどビデオメモリを多く使います。
+Parallax correction (automatic)		視差補正（自動）
+Off samples automatic probes by direction only, which reads as infinitely far away.		オフでは、自動プローブを方向だけでサンプリングするため、無限遠にあるように見えます。
+Off stops box-volume probe capture and rendering. Sphere probes are unaffected.		オフにすると、ボックス型ボリュームプローブの撮影と描画を停止します。球形プローブには影響しません。
+Exclude avatar from Dynamic		「静的と動的」でアバターを除外
+A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic.		性能のための選択です: 「静的と動的」で、アバターとパーティクルをマスター反射キューブに含めません。
+Exclude avatar from Realtime		「リアルタイム」でアバターを除外
+A performance choice: keeps avatars and particles out of the master reflection cube under Realtime.		性能のための選択です: 「リアルタイム」で、アバターとパーティクルをマスター反射キューブに含めません。
+Calibration (debug): swap X/Y		較正（デバッグ）: X/Y入替
+Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default.		プローブ生成のX軸とY軸を入れ替えます。反転と組み合わせて8通りの向きをすべて試せます。オフ = 現在の既定。
+Calibration (debug): flip X		較正（デバッグ）: X反転
+Mirrors the probe generator along X. Off = current default.		プローブ生成をX方向に反転します。オフ = 現在の既定。
+Calibration (debug): flip Y		較正（デバッグ）: Y反転
+Mirrors the probe generator along Y. Off = current default.		プローブ生成をY方向に反転します。オフ = 現在の既定。
+Reflection Intensity		反射の強度
+Brightness: 0=off, 1=normal, 10=extreme HDR		明るさ: 0=オフ、1=標準、10=極端なHDR
+Reflection Saturation		反射の彩度
+Color: 0=gray, 1=normal, 5=vivid		色: 0=灰色、1=標準、5=鮮やか
+Reflection Contrast		反射のコントラスト
+Contrast: low=soft, 1=normal, high=dramatic		コントラスト: 低=柔らか、1=標準、高=劇的
+Tonemap Everywhere!		どこでもトーンマップ！
+Reflection Blur		反射のぼかし
+Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)		にじみ: 0=鮮明（既定、負荷なし）、大きいほど反射が柔らかくなりますが、小さい値でも画素ごとに16タップの実負荷がかかります（有効な範囲は狭く、約0.06-0.08を超えると、ぼかしが再び多重像に分かれ始めます）
+Ambient Contribution		環境光への寄与
+Ambient: 0=dark, 1=normal (default), 10=bright glow		環境光: 0=暗い、1=標準（既定）、10=強い発光
+Equalize Faces		面の均一化
+Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces		このプローブ自身の完全平均した反射へ近づけます: 0=細部そのまま、1=6面すべてを完全に均一化
+Opacity		不透明度
+Reflection probe visibility: 100%=fully visible, 0%=fully transparent		反射プローブの可視度: 100%=完全に表示、0%=完全に透明
+Local Light Capture Cap		撮影時のローカル光上限
+Caps local light level while probes are captured. Lower values reduce light bleed into reflections.		プローブ撮影中のローカル光の明るさを制限します。低くすると反射への光の漏れが減ります。
+Capture far clip (m)		撮影のファークリップ (m)
+How far each reflection capture reaches. Not the view draw distance.		各反射撮影が届く距離。画面の描画距離とは別です。
+Default Probe Update Period (s)		既定プローブの更新間隔（秒）
+Seconds between refreshes of the sky/default probe, which also drives ambient light.		空／既定プローブを更新する間隔（秒）。このプローブは環境光にも使われます。
+Probe Fade Weight		プローブのフェード量
+How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change.		空／既定プローブの更新を一度にどれだけ反映するか。1.0=瞬時に切替（従来の動作）、小さいほど空や雲の変化時の急な切り替わりが滑らかになります。
+Mirror Probe Distance (m)		ミラープローブ距離 (m)
+Distance at which the mirror probe is considered by the reflection scheduler.		反射スケジューラがミラープローブを対象にする距離。
+SSAO Irradiance Scale		SSAO放射照度スケール
+Strength of ambient occlusion applied to probe irradiance.		プローブの放射照度に適用する環境遮蔽の強さ。
+SSAO Irradiance Max		SSAO放射照度の上限
+Upper clamp on the ambient occlusion applied to probe irradiance.		プローブの放射照度に適用する環境遮蔽の上限値。
+Shadows in Captures		撮影内の影
+Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected.		反射／ミラープローブの撮影と360度撮影の中で、本物の太陽の影を計算します。プローブの負荷が高いとき（ログイン直後など）はオフにすると、その面ごとの負荷を省けます。反射と360度撮影の影の細部は失われますが、通常画面の影には影響しません。
+Reject below		これ以下を除外
+Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		光沢がこの値以下の面には反射が付きません。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。
+Accept above		これ以上を適用
+Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		光沢がこの値以上の面には完全な反射が付きます。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。
+Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		メタリックがこの値以下の面には反射が付きません（PBRのみ）。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。
+Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		メタリックがこの値以上の面には完全な反射が付きます（PBRのみ）。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。
+Normal Map Scale		法線マップの倍率
+Height-map scale used when generating normal maps from bump textures.		バンプテクスチャから法線マップを生成するときのハイトマップ倍率。
+Legacy Specular Exponent		従来のスペキュラ指数
+Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight.		従来（非PBR）のスペキュラマップ生成に使う指数。大きいほどハイライトが鋭くなります。
+Widen highlight, keep colour		ハイライトを広げ色を保つ
+Projector lights only. Off = LL behaviour. Enables the two sliders below.		プロジェクター光源のみ。オフ = LLの動作。下の2つのスライダーを有効にします。
+Exponent cap		指数の上限
+Lower = wider highlight. Only used while the checkbox above is on.		低いほどハイライトが広くなります。上のチェックボックスがオンのときのみ使われます。
+Mip cap		ミップの上限
+Lower = sharper colour at distance. Only used while the checkbox above is on.		低いほど遠くの色が鮮明になります。上のチェックボックスがオンのときのみ使われます。
+PBR: use legacy lobe, not GGX		PBR: GGXでなく従来ローブを使う
+PBR surfaces under projector lights only. Off = GGX.		プロジェクター光源下のPBR面のみ。オフ = GGX。
+Water Metallic Factor		水のメタリック係数
+Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!		水の金属感を制御します。1.0=金属のような完全反射、0.35=最小値（これより低いと白飛びします）。標準ビューワでは1.0に固定されています！
+Water Roughness Override		水の粗さの指定
+Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout).		粗さを直接指定します。0.0=環境のぼかしを使用、0.01-0.60=指定値（これより高いと白飛びします）。
+Fresnel Power Curve		フレネル指数カーブ
+HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges		標準ビューワでは2.0に固定されています！1.0=柔らかい直線的変化、2.0=標準、4.0=鋭く劇的な縁
+Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect.		水面反射全体の倍率。1.0=既定、0.0=反射なし、3.0=鏡のような効果が最大。
+Specular Highlight Intensity		鏡面ハイライトの強度
+Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles.		水面の太陽／月の鏡面ハイライトの倍率。大きいほどきらめきが明るくなります。
+Reflection Color Temperature		反射の色温度
+<1.0=cool/cold moonlight, 1.0=neutral, >1.0=warm golden hour. Artistic color grading.		<1.0=冷たい月光、1.0=中間、>1.0=暖かい夕暮れの光。演出用のカラーグレーディングです。
+Gloss Gate Reject below (0=off)		光沢ゲート 以下を除外 (0=オフ)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it.		水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です（本家では水が光沢で制限されたことはありません）。水の光沢は、1.0付近の固定値ではなく、使用中の水プリセットのブラー乗数に追従するため、他の物向けに調整したゲートでは水が切り捨てられることがあります。
+Gloss Gate Accept above (0=off)		光沢ゲート 以上を適用 (0=オフ)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff.		水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です。即時の切り替えではなく滑らかに変化させるため、除外側とは別になっています。
+Red Channel		赤チャンネル
+Red tint (1.0=neutral, <1.0=less red, >1.0=more red)		赤の色味（1.0=中間、<1.0=赤が減る、>1.0=赤が増える）
+Green Channel		緑チャンネル
+Green tint (1.0=neutral, <1.0=less green, >1.0=more green). Try 1.2 for tropical turquoise!		緑の色味（1.0=中間、<1.0=緑が減る、>1.0=緑が増える）。南国風のターコイズには1.2を試してください！
+Blue Channel		青チャンネル
+Blue tint (1.0=neutral, <1.0=less blue, >1.0=more blue). Boost for deep ocean look!		青の色味（1.0=中間、<1.0=青が減る、>1.0=青が増える）。深い海の表現には強めに！
+Tint Strength (Alpha)		色味の強さ（アルファ）
+Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied		色味の強さ／不透明度。0.0=色味の効果なし、1.0=色味を完全に適用
+Wave Animation Speed		波の動きの速さ
+0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation		0.5=ゆったり穏やかな水面、1.0=標準、2.0=速く荒れた波。0.0=アニメーション停止
+Live Wind Influence		リアルタイム風の影響
+Blends live simulator wind (Develop>Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind.		シミュレーターの現在の風（「開発＞風のベクトル」で可視化）を波の向き／速さに反映します。0.0=風を無視し、EEPプリセットで作られた波のみ使用（既定）。1.0=現在の風に完全に追従。
+Wind Strength Cap		風の強さの上限
+Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence > 0. 0.0=always treat wind as calm.		シミュレーターの実際の風がどれほど強くても、波の速さ／向きに反映する風の強さの上限です。「リアルタイム風の影響」が0より大きいときのみ有効。0.0=常に無風として扱います。
+Shore Transition Distance		岸の移り変わり距離
+HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast		標準ビューワでは60に固定されています！低い=柔らかな浜辺、高い=鋭い岩の海岸
+Color Absorption Rate		色の吸収率
+How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore		水の色味が深さに応じて濃くなる速さ。低い=浅瀬が澄み、長いグラデーション、高い=岸のすぐ近くから色味が出る
+Underwater Fog Multiplier		水中フォグの倍率
+Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog.		水中の見通しを制御します。0.3=非常に透明、1.0=標準、3.0=非常に濁る。水上のフォグには影響しません。
+Horizon Fade Intensity		水平線フェードの強度
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close.		くっきりした水と空の境界線を、大気のかすみで和らげます。0=オフ（標準の鮮明な線）。約3.0未満は暗く、約6.0超は露出過多になります。約4.0が最適です。視線の角度に応じてフェードするため、影響するのは遠くの水平線だけで、近くの水には及びません。
+Theme		テーマ
+Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style.		「実際の星座」は、様式化した見分けやすい星座の形（正確な天文データではありません）を星空に配置します。「星月夜」はゴッホ風の青と金の渦巻きスタイルです。
+Draw constellation lines		星座線を描く
+Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed.		各星座の星を実際の形に結ぶ細い点線で、星図のように重ねます。再起動せず切り替えられます。
+Star Glow		星の輝き
+0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white.		0-1は星の明るさを調整します（1.0が標準）。1.0を超えると白飛びせず、値を上げるほど広がる柔らかな色のにじみが現れます。
+Star Density		星の密度
+Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way.		表示する星の割合。0.0=ほぼ空っぽの空、1.0=すべて表示。表示を間引くだけで、性能への影響はどちらもありません。
+Galactic Dust Band		銀河の塵の帯
+Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced.		空を横切る天の川風の塵の帯の強さ。0.0=オフ、1.0=標準、2.0=非常に目立つ。
+Nebula Intensity		星雲の強度
+Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid.		柔らかな色の星雲の明るさ／彩度。0.0=見えない、1.0=標準、2.0=鮮やか。
+Show Nebula Patches		星雲を表示
+Enable soft colored nebula patches in the night sky.		夜空に柔らかな色の星雲を表示します。
+Show Shooting Stars		流れ星を表示
+Enable occasional shooting stars/meteors streaking across the sky.		ときどき空を横切る流れ星を表示します。
+Shooting Star Frequency		流れ星の頻度
+Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower.		1分あたりの流れ星の平均数。0=実質オフ、4=ときどき、20=流星群。
+Enable 2.5D Clouds		2.5D雲を有効化
+Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth.		通常の雲の層の上に、速く流れる薄い高層の巻雲と、ゆっくり流れる大きな積雲の層を加え、奥行き感を出します。
+Cloud Layer Opacity		雲の層の不透明度
+Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced.		追加の巻雲／積雲の層の不透明度の倍率。0.0=見えない、1.0=標準、2.0=非常に目立つ。
+Cloud Base (Height Skew)		雲の高さの差
+0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude.		0=巻雲／積雲が基本層と同じ高さに見えます。1=巻雲は明らかに高く、積雲は明らかに低く見えます。実際の高度ではなく、見た目のずらしです。
+Cirrus Cell Size		巻雲のセルサイズ
+Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells.		使用中のプリセットの雲スケールに対する、巻雲層のセルサイズ比。低いほど細かく繊細になります。
+Cumulus Cell Size		積雲のセルサイズ
+Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells.		使用中のプリセットの雲スケールに対する、積雲層のセルサイズ比。高いほど大きくふくらみます。
+Cirrus Scroll Speed		巻雲の流れる速さ
+Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		基本の雲の層の流れる速さに対する、巻雲層の風で流れる速さ。
+Cumulus Scroll Speed		積雲の流れる速さ
+Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		基本の雲の層の流れる速さに対する、積雲層の風で流れる速さ。
+Enable 10-band equalizer (VLC engine)		10バンドイコライザー（VLC）
+Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)		プリアンプ付きの高度な10バンドパラメトリックイコライザーを有効にします（MediaPlugins/VLCストリーミングエンジンのみ）
+Preset		プリセット
+Preamp: -20 to +20 dB		プリアンプ: -20～+20 dB
+60Hz		60Hz
+60 Hz: -20 to +20 dB		60 Hz: -20～+20 dB
+170Hz		170Hz
+170 Hz: -20 to +20 dB		170 Hz: -20～+20 dB
+310Hz		310Hz
+310 Hz: -20 to +20 dB		310 Hz: -20～+20 dB
+600Hz		600Hz
+600 Hz: -20 to +20 dB		600 Hz: -20～+20 dB
+1kHz		1kHz
+1 kHz: -20 to +20 dB		1 kHz: -20～+20 dB
+3kHz		3kHz
+3 kHz: -20 to +20 dB		3 kHz: -20～+20 dB
+6kHz		6kHz
+6 kHz: -20 to +20 dB		6 kHz: -20～+20 dB
+12kHz		12kHz
+12 kHz: -20 to +20 dB		12 kHz: -20～+20 dB
+14kHz		14kHz
+14 kHz: -20 to +20 dB		14 kHz: -20～+20 dB
+16kHz		16kHz
+16 kHz: -20 to +20 dB		16 kHz: -20～+20 dB
+Show streaming audio metadata		配信音声の曲情報を表示
+Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications		ストリーミング音声（Shoutcast/Icecast）の曲名とアーティストを通知で表示します
+Streaming audio engine		音声ストリーミングエンジン
+Enable 3-band equalizer (FMOD engine)		3バンドイコライザー（FMOD）
+Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)		低音、中音、高音を調整する3バンドイコライザーを有効にします（FMODストリーミングエンジンのみ）
+Low (Bass)		低音
+Mid		中音
+High (Treble)		高音
+Grayscale		グレースケール
+Desaturates every UI element covered by this system, independent of the sliders below		下のスライダーとは別に、この仕組みの対象となるすべてのUI要素の彩度をなくします
+1.0=neutral, <1.0=flatter/lower contrast, >1.0=punchier/higher contrast		1.0=中間、<1.0=平坦で低コントラスト、>1.0=くっきり高コントラスト
+Shine		つや
+Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest		固定の斜めのガラス風光沢ハイライトを重ねます。0=オフ、1.0=最も強い
+Floaters, Panels & Notifications		ウィンドウ・パネル・通知
+Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles		ウィンドウの枠、パネルの背景（通知ポップアップ、音量／プルダウンパネル）、タイトルバー、サイズ変更ハンドル
+Menu Bar & Pie Menu		メニューバーとパイメニュー
+Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here.		メニューバーとパイ（円形）メニューの背景、チクレットの点滅、システムウェル。ツールバーボタンのアイコンは、ここではなく操作部品の項目です。
+Buttons, Icons & Controls		ボタン・アイコン・操作部品
+Buttons, toolbar & CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected.		ボタン、ツールバーとCHUIのアイコン、スライダー、スクロールバー、進行状況バー、色見本。アバター／RLのプロフィール写真は常に保護されます。
+Text, Chat & Tooltips		文字・チャット・ツールチップ
+Chat/IM text, nametags, tooltip & notification text colors (notification backgrounds are under Floaters)		チャット／IMの文字、ネームタグ、ツールチップと通知の文字色（通知の背景はウィンドウの項目です）
+Inventory, Folders & Items		持ち物・フォルダ・アイテム
+Inventory panel colors, folder & item type icons, filters, outfit gallery		持ち物パネルの色、フォルダとアイテム種類のアイコン、フィルター、アウトフィットギャラリー
+Map & World Overlays		地図とワールド上の表示
+Minimap, beacons, pathfinding, selection silhouettes		ミニマップ、ビーコン、パスファインディング、選択時の輪郭
+Script Editor		スクリプトエディター
+Script editor background and syntax highlighting		スクリプトエディターの背景と構文の色分け
+Everything Else		その他すべて
+Login screen and any other flat UI color not covered by the categories above		ログイン画面と、上の分類に含まれないその他の単色UI
+Enable fade-in		フェードインを有効化
+Floaters fade in smoothly over time instead of appearing instantly		ウィンドウが瞬時に現れず、滑らかにフェードインします
+Fade-in time (seconds)		フェードイン時間（秒）
+How long a floater takes to fade from transparent to fully visible when it opens		ウィンドウを開くとき、透明から完全に表示されるまでの時間
+Enable Ground Movement Smoothing		地上移動の平滑化を有効化
+Smooth acceleration/deceleration for walking and running		歩行と走行の加速／減速を滑らかにします
+Acceleration (s)		加速時間（秒）
+Time to reach full speed when walking/running		歩行／走行で最高速度に達するまでの時間
+Deceleration (s)		減速時間（秒）
+Time to come to a stop when walking/running		歩行／走行で停止するまでの時間
+Enable Flight Movement Smoothing		飛行移動の平滑化を有効化
+Smooth acceleration/deceleration for flight controls - reduces overshoot		飛行操作の加速／減速を滑らかにし、行き過ぎを抑えます
+Flight Acceleration (s)		飛行の加速時間（秒）
+Time to reach full flight speed		飛行の最高速度に達するまでの時間
+Flight Deceleration (s)		飛行の減速時間（秒）
+Time to come to a stop when flying		飛行中に停止するまでの時間
+Fast Movement (%)		高速移動 (%)
+Threshold to trigger fast movement (lower = more responsive)		高速移動を始めるしきい値（低いほど敏感）
+Min. Activation (%)		最小作動 (%)
+Dead zone before any movement starts - higher = more damping of initial boost		移動が始まるまでの遊び。高いほど出だしの勢いを強く抑えます
+Enable GLTF Support		GLTF対応を有効化
+WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts.		警告: L$の費用がかかるテクスチャの自動アップロードが発生する可能性があります。この設定は再起動後も保持されます。
+Enable Planar Mirrors (Experimental)		平面ミラーを有効化（実験的）
+Enable Environment Cubemaps		環境キューブマップを有効化
+Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch.		キューブマップによる反射（水、バンプ／光沢マテリアル、空）のマスタースイッチ。起動時に適用されます。
+Master Reflection Cube (Debug)		マスター反射キューブ（デバッグ）
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves.		すべての光沢面／鏡面が、場所ごとのプローブ選択ではなく、アバター中心の1つの撮影を参照します。推奨の既定値です。動的／リアルタイムの詳細設定なら十分速く更新され、移動しても周囲に合った状態を保ちます。部屋の形には合わせないため、ごく近くの反射は拡大されて見えることがあります。不具合がある場合はオフにして、場所ごとのプローブ選択に戻してください。
+Master Cube Radius (m)		マスターキューブ半径 (m)
+Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed.		マスターキューブの撮影球の視差補正半径。既定の32mは汎用的で扱いやすい値です。狭い部屋ではさらに小さく、開けた広い場所では大きくしてください。再起動や切り替えなしで即時に反映されます。
+Show Emoji Icons in Menu Bar		メニューバーに絵文字アイコン表示
+Display emoji icons next to menu labels. Changes take effect on next viewer restart.		メニュー名の横に絵文字アイコンを表示します。変更は次回のビューワ再起動時に反映されます。
+Hovertext Distance (m)		ホバーテキスト距離 (m)
+Hovertext Fade Distance (m)		ホバーテキストの消える距離 (m)
+Crisp line core with customizable particle glow.		くっきりした中心線と、調整できるパーティクルの発光。
+Beam Width		ビームの幅
+Particle Glow		パーティクルの発光
+Use DXVK (Vulkan)		DXVK (Vulkan) を使う
+Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default.		D3D11/DXGIのバックエンドを、DXVK同梱のVulkan変換レイヤーに置き換えます。既定はオフ。
+Purge Texture Cache		テクスチャキャッシュを削除
+Clear all cached textures (restart recommended)		キャッシュされたテクスチャをすべて消去します（再起動を推奨）
+Purge Browser Data		ブラウザーデータを削除
+Clear the saved web browser data (restart recommended)		保存されたWebブラウザーのデータを消去します（再起動を推奨）
+Purge RAM Cache		RAMキャッシュを削除
+Clear passive texture buffer in RAM (immediate effect)		RAM内の受動テクスチャバッファを消去します（即時反映）
+Purge Shader Cache		シェーダーキャッシュを削除
+Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)		コンパイル済みシェーダーをすべて削除し、作り直します（要再起動）
+Purge Logs		ログを削除
+Delete all log files (immediate effect)		すべてのログファイルを削除します（即時反映）
+FACTORY RESET EVERYTHING		すべてを出荷時に戻す
+DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)		危険: すべてのキャッシュとすべての設定を削除し、初回起動の状態に戻します（要再起動）
+CPU Cores		CPUコア
+Scheduling		スケジューリング
+Heap and VRAM		ヒープとVRAM
+Free Memory		空きメモリ
+Threading		スレッド処理
+KVRAM Cache		KVRAMキャッシュ
+Budget and thresholds		割当量としきい値
+Retention		保持
+Eviction & Diagnostics		退避と診断
+Discard and Resolution		ディスカードと解像度
+HTTP Fetching		HTTP取得
+HUD Limits		HUDの制限
+Plugins		プラグイン
+Web Engine		Webエンジン
+Level of Detail		描画詳細度
+Draw Distance		描画距離
+Avatars		アバター
+Textures		テクスチャ
+AMD FidelityFX Super Resolution (FSR)		AMD FidelityFX Super Resolution (FSR)
+Shader Hardware Tier		シェーダーのハードウェア階層
+SSAO		SSAO
+Materials and Glow		マテリアルとグロー
+D3D11 Engine		D3D11エンジン
+Jelly Doll Ghost		JellyDollゴースト
+Volumetric Light		体積光
+Shadow Core		影の基本
+Filtering		フィルタリング
+Cascade Throttling		カスケード間引き
+Altitude Error		高度誤差
+Spot and Tree		スポットと木
+Local Lights		ローカル光源
+Spot Shadows		スポット影
+Light Culling		光源カリング
+K-Light (Experimental)		K-Light（実験的）
+Sorting		ソート
+Distance and Depth		距離と深度
+Projectors		プロジェクター
+Global		全体
+Depth and Fill		深度と補完
+Water		水
+Sampling		サンプリング
+Tone		色調
+Light		光
+Limits		制限
+Ambient and AO		環境光とAO
+Reflection gates		反射ゲート
+Normal & Specular Maps		法線・スペキュラマップ
+Projector Specular		プロジェクターのスペキュラ
+Legacy Materials		従来のマテリアル
+Surface		表面
+Reflection		反射
+Colour tint		色味
+Motion		動き
+Depth		深さ
+Presets		プリセット
+Star Theme		星のテーマ
+Stars		星
+Nebula and Meteors		星雲と流星
+2.5D Clouds		2.5D雲
+Cloud Cells		雲のセル
+Cloud Motion		雲の動き
+10-band equalizer (VLC)		10バンドイコライザー (VLC)
+Stream and Engine		ストリームとエンジン
+3-band equalizer (FMOD)		3バンドイコライザー (FMOD)
+Hue shift by area		領域別の色相シフト
+Colour profiles		カラープロファイル
+UI Fade-in Time		UIのフェードイン時間
+Ground		地上
+Flight		飛行
+Flight Thresholds		飛行のしきい値
+GLTF		GLTF
+Mirrors and Cubemaps		ミラーとキューブマップ
+Selection Beam		選択ビーム
+DXVK (Vulkan Backend)		DXVK（Vulkanバックエンド）
+Settings		設定
+Caches		キャッシュ
+Shaders and Logs		シェーダーとログ
+Danger Zone		危険な操作
+CPU & Memory		CPUとメモリ
+RAM Cache		RAMキャッシュ
+Network		ネットワーク
+Core		コア
+Advanced		詳細設定
+Lighting		光源
+Alpha		アルファ
+Screen Space		スクリーンスペース
+Cubemap		キューブマップ
+Materials		マテリアル
+Experimental		実験的機能
+Maintenance		メンテナンス
+Audio		オーディオ
+Every setting is back at its default		すべての設定が初期値に戻りました
+Active with the media plugin engine		メディアプラグインエンジンで有効
+Active with the FMOD engine		FMODエンジンで有効
+Bass		低音
+Treble		高音
+Tint		色味
+Over water		水に重ねた色
+rejected		除外
+blended		混合
+accepted		適用
+Below the left handle: none. Above the right: all.		左ハンドル未満: なし。右より上: 完全。
+Gloss		光沢
+Metallic		メタリック
+normal		通常
+evicting		退避中
+forced		強制
+Eviction starts at [START] MB and is forced at [FORCE] MB.		退避は[START] MBで開始し、[FORCE] MBで強制されます。
+Delete		削除
+Reset		リセット
+[COUNT] changed		[COUNT]件変更
+[COUNT] advanced settings hidden.  Show with Expert		詳細設定[COUNT]件が非表示です。「エキスパート」で表示
+1 advanced setting hidden.  Show with Expert		詳細設定1件が非表示です。「エキスパート」で表示
+Nothing differs from the defaults.		初期値と異なる項目はありません。
+No setting matches the search.		一致する設定はありません。
+Engine		Engine
+Compact		コンパクト
+Expert		エキスパート
+Changed only ([COUNT])		変更分のみ ([COUNT])
+Changed only		変更分のみ
+Click again to reset [COUNT]		再クリックで[COUNT]件をリセット
+Reset all changed		変更をすべてリセット
+[COUNT] settings differ from the defaults. Changes apply as you make them.		[COUNT]件の設定が初期値と異なります。変更は操作と同時に反映されます。
+1 setting differs from the defaults. Changes apply as you make them.		1件の設定が初期値と異なります。変更は操作と同時に反映されます。
+Every setting is at its default.		すべての設定が初期値です。
+Fastest		最速
+Faster		高速
+Balanced		バランス
+Good		良好
+Better		高品質
+Best		最高品質
+Back to what you opened with		開いた時の状態に戻す
+Available once you are logged in		ログイン後に利用できます
+Not loaded yet		未読み込み
+no shadows		影なし
+shadows from the sun and moon		太陽と月の影
+shadows from every light		すべての光源の影
+Mute		ミュート
+The switches under Music, Media and Voice turn each one on or off.		「音楽」「メディア」「ボイス」の下のスイッチで、それぞれのオン／オフを切り替えます。
+Friend IMs		フレンドのIM
+Non-friend IMs		フレンド以外のIM
+Conference IMs		複数人チャット
+Group chat		グループチャット
+Object IMs		オブジェクトのIM
+TELL ME WITH		通知方法
+SOUND		サウンド
+Voice chat is off		ボイスチャットはオフです
+Turn on voice chat		ボイスチャットをオン
+These are key bindings. The Keyboard page shows them all.		これらはキー割り当てです。「キーボード」ページですべて確認できます。
+Available once you are logged in.		ログイン後に利用できます。
+Up to date with your account.		アカウントと同期済みです。
+Nothing has changed since you opened Preferences.		初期設定を開いてから何も変更されていません。
+No preference matches the search.		一致する設定項目はありません。
+Keyboard		キーボード
+Game Controller		ゲームコントローラー
+Pop-up Messages		ポップアップメッセージ
+CONTROLS		操作
+MESSAGES		メッセージ
+Preferences		初期設定
+Changed ([COUNT])		変更済み ([COUNT])
+Changed		変更済み
+Done		完了
+Revert changes		変更を元に戻す
+[COUNT] settings changed since you opened Preferences. They are live now.		初期設定を開いてから[COUNT]件の設定を変更しました。すでに反映されています。
+1 setting changed since you opened Preferences. It is live now.		初期設定を開いてから1件の設定を変更しました。すでに反映されています。
+No changes since you opened Preferences.		初期設定を開いてからの変更はありません。
+Back to what it was when you opened Preferences		初期設定を開いた時の状態に戻す
+[MODE], with [KEYS]		[MODE]（[KEYS] 併用）
+(detected: Class [NUMBER])		（検出: クラス [NUMBER]）
+Delete UI hue color profile '[NAME]'?		UI色相プロファイル「[NAME]」を削除しますか？
+[NAME] is back at its defaults		[NAME]を初期値に戻しました
+Back to the default, [VALUE]		初期値に戻す: [VALUE]
+Back to the default		初期値に戻す
+Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights.		描画距離 [DISTANCE] m、[SHADOWS]、光源は最大 [LIGHTS] 個。
+No device		デバイスなし
+Default system device		システムの既定デバイス
+Waiting for your account details...		アカウント情報を待っています...
+Images		画像
+Sounds		サウンド
+Animations		アニメーション
+Models		モデル
+PBR materials		PBRマテリアル
+Open Statistics		統計を開く
+Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself.		テクスチャのダウンロードに使う接続数。0 = 自動 (64)、1-64 で自分で指定します。
+Maximum network bandwidth in kbps. 20000-40000 suits a fast connection.		ネットワーク帯域幅の上限 (kbps)。高速回線には 20000-40000 が適しています。
+Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance.		すべての描画呼び出しでD3D11のステート／シェーダーバインドを完全検証し、危険な状態を、黙って誤った画素を出す代わりにデバッグ出力メッセージで知らせます。描画呼び出しごとに実際の負荷がかかり、呼び出しの多いパス（カスケードやスポット光源ごとにシーンを描き直す影の描画など）では特に重くなります。既定はオフ。開発者専用で、テスト時にのみ有効にしてください。通常の使用では本来の性能を得られるようにしてください。
+Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader.		起動のたびにHLSLソースから全シェーダーを再コンパイルする代わりに、コンパイル済みのD3D11シェーダーバイトコードをディスク（shader_cacheフォルダー）にキャッシュします。現在は安全が確認された少数のシェーダーの許可リストに限られ、順次拡大します。古い／壊れたシェーダーキャッシュが疑われる場合は、下の「シェーダーキャッシュを削除」で消去してください。
+Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		ローカル光源が直前の表示状態を切り替えられるまで保持する最短時間です。視錐台の端のきわどい場合に残るちらつきを抑えます。実際に働くのは、HardLightモード（上）がオンのときだけです。低性能のシステムで便利です: 積極的にカリングして性能の余裕を確保し、短時間保持することで、目に見えるちらつきなしにその代償を払えます。0 = 即時／従来の即時切り替え。
+Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff.		HardLightモードの可視判定で、光源のボックス半径に加えるワールド空間の余裕です。値が大きいほど、画面端のきわどい光源が除外されにくくなります。0 = 厳密な即時切り捨て。
+Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour.		従来の空（Linden標準の空と水、またはHDR／プローブ対応より前の空）は通常、トーンマップの混合と露出が強制的にオフになり、編集で回避する方法もありません（Lindenの空は改変不可のライブラリアセットです）。この設定は、従来の空にごく小さな反射プローブ環境光の値（保存されません）を与え、従来の空の完全な自動調整のように環境光を目立って変えることなく、トーンマップと露出を使えるようにします。従来のLindenの空／水の通常の挙動を保つため、既定はオフです。
+Bump and shiny effects on legacy materials. Off disables them entirely.		従来のマテリアルのバンプと光沢の効果です。オフにすると完全に無効になります。
+Reset S24 Engine to defaults		S24 Engine を初期値に戻す
+Reset every S24 Engine setting to its default. Takes effect at once.		S24 Engine のすべての設定を初期値に戻します。すぐに反映されます。
+Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood.		マスタースイッチ。プローブシステムを完全に有効／無効にします。シェーダーの再構築が必要です。上級者向けのヒント: 控えめな見た目には「反射の強度」を下げ、屋内で空の色を消すには「彩度」を下げ、反射を柔らかくするにはぼかしを上げ、暗い雰囲気にするには「環境光への寄与」を下げます。
+First click on media		メディアの最初のクリック
+Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance.		カメラの制限を解除し、描画距離に関係なく全方向に自由に動かせるようにします。
+Adjust the red, green and blue of the view.		表示の赤、緑、青を調整します。
+Divides the pixel interval to set the size of each colour band.		ピクセル間隔を割って、各色の帯の大きさを決めます。
+LOADING MOTION		モーション読込中
+PLAYING - WORLD		再生中 - ワールド
+PLAYING - LOCAL		再生中 - ローカル
+STARTING		開始中
+READY		準備完了
+IN	ease	イン
+HOLD	ease	保持
+OUT	ease	アウト
+LOOP		ループ
+ANIMATION		アニメーション
+Animation		アニメーション
+DESCRIPTION		説明
+STOP		停止
+PLAY LOCALLY		ローカル再生
+Playing on you only		自分にだけ再生中
+Only you can see it		あなたにだけ見えます
+PLAY IN WORLD		ワールドで再生
+Visible to everyone nearby		近くの全員に見えます
+Other people can see it		他の人にも見えます
+PRIORITY		優先度
+DURATION		長さ
+JOINTS		ジョイント
+EASE IN		イーズイン
+EASE OUT		イーズアウト
+YES		はい
+NO		いいえ
+Fetching the animation, play unlocks when it is ready		アニメーションを取得中です。準備ができると再生できます
+Everyone nearby can see this animation		近くの全員がこのアニメーションを見られます
+Only you can see this animation		このアニメーションはあなたにしか見えません
+Motion loaded		モーションを読み込みました
+EDIT WEARABLE		装着アイテム編集
+EDIT OUTFIT		アウトフィット編集
+APPEARANCE		容姿
+Math		演算
+RAM		RAM
+Disk		ディスク
+Running: [TEST]...		実行中：[TEST]...
+Ready		準備完了
+Cores		コア
+[CORES] cores, [THREADS] threads		[CORES]コア、[THREADS]スレッド
+[THREADS] threads		[THREADS]スレッド
+Memory		メモリ
+Driver		ドライバー
+Cache drive		キャッシュ用ドライブ
+[DRIVE] [FREE] GB free of [TOTAL] GB		[DRIVE] 空き[FREE] GB／全[TOTAL] GB
+Viewer		ビューワ
+please wait		お待ちください
+[PERCENT] faster		[PERCENT]高速
+[PERCENT] slower		[PERCENT]低速
+than the reference rig		基準機との比較
+than the reference rig, last run		基準機との比較（前回）
+Not run yet		未実行
+1000 Kmarks matches the reference rig		1000 Kmarksが基準機と同等です
+Stop		停止
+Run benchmark		ベンチマーク実行
+VSync on: capped by the display		垂直同期オン：画面の更新速度が上限です
+VSync on: this score will be capped		垂直同期オン：このスコアは頭打ちになります
+[PERCENT] vs reference		基準比 [PERCENT]
+reference [VALUE] [UNIT]		基準 [VALUE] [UNIT]
+GRAPHICS STRESS VIEW		グラフィック負荷表示
+[COUNT] run		[COUNT]回
+[COUNT] runs		[COUNT]回
+Run the benchmark twice to see a trend		推移を見るには2回実行してください
+1000 reference		基準 1000
+[SCORE]  best		[SCORE]  最高
+THIS COMPUTER		このPC
+what was measured		測定した内容
+Copy result		結果をコピー
+Click again to clear		もう一度で消去
+Clear history		履歴を消去
+Copied to the clipboard		クリップボードにコピーしました
+Benchmark		ベンチマーク
+Press Deal to start a hand.		「配る」を押すと勝負が始まります。
+Push - both blackjack.		引き分け - 両者ブラックジャックです。
+Blackjack! You win [AMOUNT].		ブラックジャック！[AMOUNT]の勝ちです。
+Dealer has blackjack. You lose.		ディーラーがブラックジャックです。あなたの負けです。
+Your move: hit, stand, or double.		あなたの番です：ヒット、スタンド、ダブル。
+Bust! You lose.		バースト！あなたの負けです。
+Bust on double! You lose.		ダブルでバースト！あなたの負けです。
+Cashed out at [AMOUNT]. New stake: 500.		[AMOUNT]で精算しました。新しい持ち金：500。
+Dealer busts with [TOTAL]. You win [AMOUNT].		ディーラーが[TOTAL]でバースト。[AMOUNT]の勝ちです。
+Dealer wins, [DEALER] to [YOU].		ディーラーの勝ち。[DEALER]対[YOU]。
+You win, [YOU] to [DEALER].		あなたの勝ち。[YOU]対[DEALER]。
+Push at [TOTAL].		[TOTAL]で引き分けです。
+[RESULT]  (Deal for another hand.)		[RESULT]  （「配る」で次の勝負）
+Broke! Bankroll reset to 500.		資金切れ！持ち金を500に戻しました。
+BANKROLL		持ち金
+BET		賭け金
+BEST		最高
+Cash out		精算する
+DEALER		ディーラー
+YOU		あなた
+Deal	blackjack	配る
+Hit	blackjack	ヒット
+Stand	blackjack	スタンド
+Double	blackjack	ダブル
+BUILD TOOLS		制作ツール
+Window colours		ウィンドウの配色
+Focus	build tool	フォーカス
+Move	build tool	移動
+Edit	build tool	編集
+Create	build tool	作成
+Land	build tool	土地
+Focus tool (Ctrl+1)		フォーカスツール (Ctrl+1)
+Move tool (Ctrl+2)		移動ツール (Ctrl+2)
+Edit tool (Ctrl+3)		編集ツール (Ctrl+3)
+Create tool (Ctrl+4)		作成ツール (Ctrl+4)
+Land tool (Ctrl+5)		土地ツール (Ctrl+5)
+Zoom		ズーム
+Drag to move an object in the world.		ドラッグするとワールド内のオブジェクトが動きます。
+Grid		グリッド
+GRID OPTIONS		グリッドオプション
+See more grid options		その他のグリッドオプション
+APPLY		適用
+Modify selected land		選択した土地を修正
+Size		サイズ
+UNDO		元に戻す
+REDO		やり直し
+Redo		やり直し
+DUPLICATE		複製
+Duplicate the selection		選択したものを複製する
+TAKE		取る
+Take into your inventory		持ち物に取り込む
+TAKE COPY		コピーを取る
+Take a copy into your inventory		コピーを持ち物に取り込む
+FOCUS		フォーカス
+Focus on the selection		選択したものにフォーカスする
+ZOOM		ズーム
+Zoom to the selection		選択したものにズームする
+Previous part or face (Ctrl+,)		前のパーツ／面 (Ctrl+,)
+Next part or face (Ctrl+.)		次のパーツ／面 (Ctrl+.)
+LINK		リンク
+Link (Ctrl+L)		リンク (Ctrl+L)
+UNLINK		リンク解除
+Unlink (Ctrl+Shift+L)		リンク解除 (Ctrl+Shift+L)
+SELECT...		選択...
+Selection and snapping options		選択とスナップの設定
+Err		エラー
+Overflow		桁あふれ
+VERY FUNNY!		おもしろいね！
+L$ per US$ (live)		1US$あたりのL$（最新）
+L$ per US$ (saved)		1US$あたりのL$（保存値）
+regions wide		リージョン幅
+regions		リージョン分
+from tape		テープから
+Calculator		電卓
+Tape		テープ
+SECOND LIFE CONVERSIONS		SECOND LIFE 換算
+scroll for more		スクロールで続き
+TAPE		テープ
+Clear		クリア
+Finished calculations and conversions appear here		計算と換算の結果がここに表示されます
+Lens		レンズ
+Guides		ガイド
+Recorder		レコーダー
+TRACK		平行移動
+Front view		正面
+Side view		側面
+Rear view		背面
+Object view		対象を見る
+Fewer controls		操作を減らす
+Lens, presets, guides and the recorder		レンズ、プリセット、ガイド、レコーダー
+[DISTANCE] m  |  view [ANGLE]		[DISTANCE] m  |  視野 [ANGLE]
+Wide 24		広角 24
+Normal 60		標準 60
+Tele 85		望遠 85
+Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m		方位 [HEADING]   仰角 [ELEVATION]   距離 [DISTANCE] m
+Reset camera		カメラをリセット
+Precise controls		精密操作
+No saved camera presets yet.		保存したカメラプリセットはありません。
+Save this view...		この視点を保存...
+Manage		管理
+Show the guide on screen		画面にガイドを表示
+Thirds	guide	三分割
+Golden	guide	黄金比
+Cross	guide	十字
+Safe	guide	セーフ枠
+Diagonal	guide	対角線
+Triangle	guide	三角形
+Scale		倍率
+Record the camera. It unlocks from the avatar while recording.		カメラを録画します。録画中はアバターから切り離されます。
+Stop recording or playback		録画または再生を停止
+Play the recorded path. The avatar can still move.		録画した軌跡を再生します。アバターは動けます。
+Pause playback		再生を一時停止
+Clear the recorded path		録画した軌跡を消去
+Recording		録画中
+Playing		再生中
+Paused		一時停止中
+Loop		ループ
+Smooth		滑らか
+Camera reset		カメラをリセットしました
+CHANGE IMAGE		画像を変更
+SEVERAL		複数
+FOLDER		フォルダ
+ITEM		アイテム
+MULTIPLE IMAGES		複数の画像
+NO IMAGE YET		画像なし
+Each item has its own		アイテムごとに異なります
+Drop a texture here, or pick an action below		テクスチャをここにドロップするか、下の操作を選択
+Hover an action to see what it does		操作にカーソルを合わせると説明を表示します
+Drop a texture on the picture to use it		テクスチャを画像にドロップすると使用します
+No place set		場所が未設定です
+You have the most classifieds you can have		クラシファイド広告の数が上限に達しています
+A classified needs a title.		クラシファイド広告にはタイトルが必要です。
+The title must start with a letter or a number.		タイトルは文字か数字で始めてください。
+The least a listing can cost is L$ [PRICE].		掲載料の最低額は L$ [PRICE] です。
+You do not have L$ [PRICE] for this listing.		この掲載に必要な L$ [PRICE] がありません。
+Published		掲載しました
+Saved		保存しました
+Classified deleted		クラシファイド広告を削除しました
+SELECT CLASSIFIED PICTURE		クラシファイド広告の画像を選択
++ New		+ 新規
+Untitled		無題
+Loading your classifieds...		クラシファイド広告を読み込み中...
+No classifieds yet		クラシファイド広告はありません
+Write one to show a place, a shop or a service in search.		場所、ショップ、サービスを検索に載せるには、広告を作成してください。
+New classified		新規広告
+PICTURE AND DETAILS		画像と詳細
+No picture		画像なし
+Change picture		画像を変更
+Use parcel picture		区画の画像を使う
+Title		タイトル
+Description		説明
+No description.		説明はありません。
+WHERE IT POINTS		案内先
+Set to my location		現在地を設定
+LISTING		掲載
+Status		状態
+Not published yet		未掲載
+Expired		期限切れ
+Live		掲載中
+Live, 1 day left		掲載中、残り1日
+Live, [COUNT] days left		掲載中、残り[COUNT]日
+Listed on		掲載日
+Expired on		期限切れ日
+Expires		有効期限
+Price for this listing		この掲載の料金
+Renew automatically		自動更新する
+CATEGORY		カテゴリ
+The categories are still loading.		カテゴリを読み込み中です。
+CONTENT RATING		コンテンツ区分
+Mature regions		Moderate地域
+Everyone		全員
+IN SEARCH		検索での表示
+preview		プレビュー
+PERFORMANCE		実績
+clicks so far		これまでのクリック
+Teleports		テレポート
+Map clicks		マップのクリック
+Profile clicks		プロフィールのクリック
+Publish for L$ [PRICE]		L$ [PRICE] で掲載
+Save changes		変更を保存
+Discard		破棄
+Copy link		リンクをコピー
+Teleport		テレポート
+Map		マップ
+Creator's profile		作成者プロフィール
+Not published yet. It stays here until you publish or discard it.		未掲載です。掲載か破棄をするまで、ここに残ります。
+This classified has expired. Saving does not list it again.		この広告は期限切れです。保存しても再掲載はされません。
+PUBLISH THIS CLASSIFIED		この広告を掲載
+Listed for		掲載期間
+[COUNT] days		[COUNT]日間
+Charged now		今回の請求額
+Balance after		支払後の残高
+Pay L$ [PRICE] and publish		L$ [PRICE] を支払って掲載
+Cancel		キャンセル
+Discarded		破棄しました
+Copied classified link		広告のリンクをコピーしました
+Object Weights		オブジェクト負荷
+ADVANCED		詳しい設定
+Grid Options		グリッドオプション
+Grid units of [SIZE] m		グリッド単位 [SIZE] m
+MATERIAL EDITOR		マテリアルエディタ
+LIVE  -  changes go straight onto the selected faces		ライブ  -  変更は選択した面に直接反映されます
+MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it		持ち物内のマテリアル  -  適用するまでワールドは変わりません
+NEW FROM FILE  -  nothing in the world changes until you apply it		ファイルから新規作成  -  適用するまでワールドは変わりません
+SAVE TO INVENTORY...		持ち物に保存...
+Keep a copy of this material in your inventory		このマテリアルのコピーを持ち物に保存
+Buy Land		土地の購入
+BUY LAND		土地の購入
+Sell Land		土地の販売
+SELL LAND		土地の販売
+What's Hot		話題の場所
+New		新着
+Popular		人気
+Editor's Picks		編集部のおすすめ
+Events		イベント
+Newcomers		初心者向け
+Adventure & Fantasy		冒険・ファンタジー
+Anime		アニメ
+Anthro / Furry		獣人・ファーリー
+Art		アート
+Bars & Restaurants		バー・レストラン
+Beaches		ビーチ
+Cafes & Hangouts		カフェ・たまり場
+Castles & Ruins		城・遺跡
+Combat		戦闘
+Discussions		ディスカッション
+Education		教育
+Fashion & Style		ファッション
+Shopping Events		ショッピングイベント
+All Destinations		すべての行き先
+DESTINATIONS		行き先
+Back to the previous page		前のページに戻る
+Forward		進む
+HOME		ホーム
+Back to your start page		開始ページに戻る
+RELOAD		再読込
+Fetch this page again		このページを取得し直す
+OPEN IN BROWSER		ブラウザで開く
+BROWSER		ブラウザ
+Open this page in your web browser		このページをWebブラウザで開きます
+COPY LINK		リンクをコピー
+Copy this page's address		このページのアドレスをコピー
+Destinations  >  [NAME]		行き先  >  [NAME]
+MORE CATEGORIES		他のカテゴリ
+The guide did not load		ガイドを読み込めませんでした
+Check your connection, then reload, or open it in your browser.		接続を確認して再読込するか、ブラウザで開いてください。
+THIS IS YOUR START PAGE		ここが開始ページです
+MAKE THIS MY START PAGE		開始ページに設定
+Home will come here		ホームでここを開きます
+Click a destination, then Teleport on its page.		行き先をクリックし、そのページで「テレポート」を押してください。
+No answer from the guide.		ガイドからの応答がありません。
+SKIES		空
+WATER		水
+DAYS		日周期
+sky		空
+water		水
+day		日周期
+That preset could not be read.		そのプリセットは読み込めませんでした。
+ENVIRONMENTS		環境
+MY INVENTORY		マイ持ち物
+WINDLIGHT PRESETS		WINDLIGHTプリセット
+A restriction is stopping environment changes. You can browse, but not apply.		制限により環境を変更できません。閲覧はできますが、適用はできません。
+No presets were found.		プリセットが見つかりません。
+SHOW ALL FOLDERS		全フォルダを表示
+PREVIEW AS I BROWSE		閲覧しながらプレビュー
+[COUNT] shown of [TOTAL]		[TOTAL]件中[COUNT]件を表示
+APPLY TO ME		自分に適用
+APPLY TO PARCEL		区画に適用
+APPLY TO REGION		リージョンに適用
+only you see it		自分にだけ見えます
+inventory items only		持ち物のアイテムのみ
+for the parcel		区画向け
+not available here		ここでは利用不可
+for the region		リージョン向け
+MORE		その他
+NEW		新規
+EDIT		編集
+DELETE		削除
+To keep a preset, import it in a New sky or water editor and save it.		プリセットを残すには、新しい空か水のエディタで読み込んで保存してください。
+USE SHARED ENVIRONMENT		共有環境を使う
+You are seeing the shared environment.		共有環境を表示しています。
+You are seeing your own choice.		自分で選んだ環境を表示しています。
+You are seeing [NAME].		[NAME]を表示しています。
+Sound		サウンド
+Wait		待機
+GESTURE		ジェスチャー
+UNSAVED		未保存
+TRIGGER		トリガー
+Trigger word		トリガー語
+Replace with		置換後の文字
+Shortcut key		ショートカットキー
+STEPS		ステップ
+UP		上へ
+DOWN		下へ
+REMOVE		削除
+No steps yet. Pick a step type above.		ステップがありません。上で種類を選んでください。
+When		タイミング
+START		開始
+Say		発言
+until key is released		キーを離すまで
+until animations are done		アニメーションが完了するまで
+time in seconds		時間（秒）
+Select a step to edit its options		ステップを選ぶとオプションを編集できます
+All steps happen at the same time unless you add a Wait step.		「待機」を入れない限り、全ステップは同時に実行されます。
+Drop an animation or sound from Inventory on this window to add it as a step		持ち物のアニメーションやサウンドをこのウィンドウにドロップするとステップになります
+Active	gesture	有効
+PREVIEW		プレビュー
+Stop playing		再生を停止
+Play it once		1回再生する
+SAVE		保存
+Previewing: everything else is locked		プレビュー中：他の操作はできません
+Read only		読み取り専用
+Unsaved changes		未保存の変更
+GESTURES		ジェスチャー
+ALL		すべて
+WITH A KEY		キーあり
+Search name, chat trigger or key		名前、チャットトリガー、キーで検索
+Name		名前
+Key		キー
+(playing)		（再生中）
+Activate or deactivate		有効化／無効化
+Another active gesture uses this trigger		別の有効なジェスチャーが同じトリガーを使っています
+Another active gesture uses this key		別の有効なジェスチャーが同じキーを使っています
+No gestures match.		一致するジェスチャーはありません。
+No gestures yet.		ジェスチャーはまだありません。
+PLAY		再生
+stop this gesture		このジェスチャーを停止
+in world		ワールドで
+open the gesture editor		ジェスチャーエディタを開く
+COPY TRIGGER		トリガーをコピー
+none set		未設定
++ NEW GESTURE		+ 新規ジェスチャー
+Make new gesture		新しいジェスチャーを作成
+DEACTIVATE		無効化
+ACTIVATE		有効化
+Activate or deactivate the selected gestures		選択したジェスチャーを有効化／無効化
+Delete the selected gestures		選択したジェスチャーを削除
+[COUNT] gesture, [ACTIVE] active		ジェスチャー[COUNT]件、有効[ACTIVE]件
+[COUNT] gestures, [ACTIVE] active		ジェスチャー[COUNT]件、有効[ACTIVE]件
+[COUNT] selected		[COUNT]件選択中
+STOP ALL ([COUNT])		全停止 ([COUNT])
+[COUNT] shares a trigger or key		[COUNT]件のトリガー／キーが重複
+[COUNT] share a trigger or key		[COUNT]件のトリガー／キーが重複
+Working		正常
+Partly down		一部停止
+Unknown		不明
+GRID STATUS		グリッド状況
+Checking the grid...		グリッドを確認中...
+Asking status.secondlifegrid.net		status.secondlifegrid.netに問い合わせ中
+1 service checked		1件のサービスを確認
+[COUNT] services checked		[COUNT]件のサービスを確認
+The status could not be read		状況を読み取れませんでした
+Use the button below for the full page.		詳細ページは下のボタンから開けます。
+SERVICES		サービス
+RECENT NOTICES		最近のお知らせ
+REFRESH		更新
+[BAD] of [COUNT] affected		[COUNT]件中[BAD]件に影響
+1 working		1件正常
+[COUNT] working		[COUNT]件正常
+No service list.		サービス一覧がありません。
+The notices could not be read.		お知らせを読み取れませんでした。
+No notices.		お知らせはありません。
+OPEN STATUS PAGE		状況ページを開く
+Status page updated [WHEN]		状況ページ更新：[WHEN]
+Secure check failed: shown unverified		安全確認に失敗：未検証の情報を表示
+People		人物
+Notices		通知
+Land & L$		土地とL$
+Experiences		体験
+Members		メンバー
+Roles		役割
+Abilities		能力
+Banned		バン
+A notice needs a subject.		通知には件名が必要です。
+Notice sent		通知を送信しました
+The contribution could not be set		貢献を設定できませんでした
+Changes discarded		変更を破棄しました
+Needs: [ABILITY]		必要な能力：[ABILITY]
+[COUNT] member		メンバー[COUNT]人
+[COUNT] members		メンバー[COUNT]人
+founded by [NAME]		創設者：[NAME]
+you are an owner		あなたはオーナーです
+you are a member		あなたはメンバーです
+you are not a member		あなたはメンバーではありません
+Join		参加
+Active		アクティブ
+Activate		有効化
+Call		コール
+Invite		招待
+You have unsaved changes.		保存されていない変更があります。
+[COUNT] role		役割[COUNT]件
+[COUNT] roles		役割[COUNT]件
+Changes you make here are saved with Save.		ここでの変更は「保存」で保存されます。
+[COUNT] notice		通知[COUNT]件
+[COUNT] notices		通知[COUNT]件
+[COUNT] experience		体験[COUNT]件
+[COUNT] experiences		体験[COUNT]件
+[COUNT] parcel		区画[COUNT]件
+[COUNT] parcels		区画[COUNT]件
+About		概要
+Drop a texture		テクスチャをドロップ
+No charter.		憲章はありません。
+My settings		自分の設定
+Title: [TITLE]		肩書：[TITLE]
+My title in this group		このグループでの肩書
+(no title)		（肩書なし）
+Receive group notices		グループ通知を受け取る
+Receive group chat		グループチャットを受信
+Show it in my profile		プロフィールに表示
+Open	membership	自由参加
+By invitation		招待制
+Membership		メンバーシップ
+Anyone can join		誰でも参加可能
+Change open enrollment and fee		自由参加と参加費の変更
+Charge a fee to join		参加費を徴収する
+Content rating		コンテンツ区分
+Show in search		検索に表示
+Change charter, picture and listing		憲章、画像、掲載内容の変更
+[COUNT], [SHOWN] shown		[COUNT]人中[SHOWN]人を表示
+No members to show.		表示するメンバーはいません。
+Open the People tab to load the members.		「人物」タブを開くとメンバーを読み込みます。
+Member		メンバー
+online		オンライン
+All members		全メンバー
+ROLES		役割
+Assign members to roles		メンバーへの役割の割り当て
+This group has no roles other than Everyone.		このグループには「全員」以外の役割がありません。
+Confirm eject		追放を確定
+Eject		追放
+Confirm ban		バンを確定
+Ban		バン
+Invite people, and give them the role:		人を招待し、次の役割を与えます：
+Choose people...		人を選択...
+Send invitations		招待を送信
+Send invitations ([COUNT])		招待を送信 ([COUNT])
+Loading the members...		メンバーを読み込み中...
+No members.		メンバーはいません。
+Nobody matches the filter.		フィルタに一致する人はいません。
+ABILITIES  ([COUNT])		能力  ([COUNT])
+[COUNT] of [TOTAL]		[COUNT]／[TOTAL]
+The owners role can always do everything		オーナー役割は常にすべて実行できます
+Needs: Change what a role can do		必要な能力：役割の権限の変更
+You can only grant abilities you have yourself		付与できるのは自分が持つ能力のみです
+Copy role		役割をコピー
+Confirm delete		削除を確定
+Delete role		役割を削除
+Loading the roles...		役割を読み込み中...
+new	role	新規
+New role		新しい役割
+[COUNT] ability		能力[COUNT]件
+[COUNT] abilities		能力[COUNT]件
+Open a group of abilities to see which roles have each one.		能力の分類を開くと、各能力を持つ役割が分かります。
+no role		役割なし
+Banned residents		バンされた住人
+[COUNT] banned		[COUNT]人をバン中
+Nobody is banned from this group.		このグループでバンされている人はいません。
+Banned [DATE]		バン日：[DATE]
+Remove ban		バンを解除
+Ban someone...		誰かをバン...
+Past notices		過去の通知
+Needs: Receive notices		必要な能力：通知の受信
+You need the ability to receive notices and view the history.		履歴を見るには通知を受信する能力が必要です。
+Refresh		更新
+Loading the notices...		通知を読み込み中...
+This group has no notices.		このグループに通知はありません。
+(no message)		（本文なし）
+Loading the notice...		通知を読み込み中...
+(no subject)		（件名なし）
+attachment		添付
+Open attachment		添付アイテムを開く
+New notice		新規通知
+You can send notices		通知を送信できます
+Needs: Send notices		必要な能力：通知の送信
+Write a notice		通知を書く
+Subject		件名
+Message		メッセージ
+Drop an inventory item here to attach it		添付するアイテムを持ち物からここにドロップ
+Send notice		通知を送信
+Group experiences		グループの体験
+Loading the experiences...		体験を読み込み中...
+This group owns no experiences.		このグループが所有する体験はありません。
+disabled		無効
+suspended		停止中
+Open		開く
+Summary		集計
+Details		詳細
+Sales		売上
+Later		次へ
+Earlier		前へ
+Week starting [DATE]		[DATE]からの週
+Next stipend day [DATE]		次の給付日：[DATE]
+Balance		残高
+Credits		収入
+Debits		支出
+Total		合計
+Nothing this week.		今週はありません。
+No sales this week.		今週の売上はありません。
+members only		メンバー限定
+Join the group to see its land and L$.		土地とL$を見るにはグループに参加してください。
+Land		土地
+[AREA] m2 contributed		[AREA] m2を貢献中
+Contributed by the members		メンバーからの貢献
+In use by the group		グループが使用中
+Available		利用可能
+The group is using more land than its members contribute.		グループの使用面積がメンバーの貢献分を超えています。
+Your contribution		あなたの貢献
+up to [AREA] m2		最大 [AREA] m2
+Group parcels		グループの区画
+Loading the parcels...		区画を読み込み中...
+The group owns no land.		このグループは土地を所有していません。
+Show on map		マップに表示
+Group L$		グループL$
+Filter members		メンバーを絞り込み
+Ejected		追放しました
+Banned	done	バンしました
+Invited [COUNT]		[COUNT]人を招待しました
+The attachment is in your inventory		添付アイテムは持ち物にあります
+The server could not create the group.		サーバーはグループを作成できませんでした。
+4 to 35 characters, no space at the start.		4～35文字。先頭に空白は不可。
+The name cannot start with a space.		名前は空白で始められません。
+A little longer: at least 4 characters.		短すぎます：4文字以上にしてください。
+Too long: at most 35 characters.		長すぎます：35文字以内にしてください。
+That name is fine.		この名前で問題ありません。
+name		名前
+rating		区分
+Group created		グループを作成しました
+New group		新規グループ
+GROUP CREATED		グループを作成しました
+A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them.		メンバーが1人だけのグループは削除されるため、48時間以内に招待してください。次にグループ情報が開き、そこで招待できます。
+(optional)		（任意）
+Group name		グループ名
+Charter		憲章
+Creating this group costs		このグループの作成費用
+Your balance		あなたの残高
+A group with one member is deleted: invite people within 48 hours.		メンバー1人のグループは削除されます。48時間以内に招待してください。
+Open Group Info		グループ情報を開く
+L$ [AMOUNT] charged.		L$ [AMOUNT] を支払いました。
+Create group for L$ [AMOUNT]		L$ [AMOUNT] でグループ作成
+Creating the group...		グループを作成中...
+Still needed: [LIST]		未入力：[LIST]
+Ready to create.		作成できます。
+CREATE THIS GROUP		このグループを作成
+Moderate content, anyone can join		Moderateコンテンツ、誰でも参加可能
+Moderate content, by invitation		Moderateコンテンツ、招待制
+General content, anyone can join		全般コンテンツ、誰でも参加可能
+General content, by invitation		全般コンテンツ、招待制
+[SUMMARY], joining costs L$ [AMOUNT]		[SUMMARY]、参加費 L$ [AMOUNT]
+Pay L$ [AMOUNT] and create		L$ [AMOUNT] を支払って作成
+Back		戻る
+RECEIVED ITEMS		受け取った商品
+MARK ALL SEEN		すべて確認済みにする
+[COUNT] NEW		新着[COUNT]件
+All items		全アイテム
+Recent		最近
+Worn		着用中
+Favourites		お気に入り
+Everything in your inventory		持ち物内のすべて
+What arrived or changed lately		最近届いた物や変更された物
+What you are wearing		身に着けている物
+Items you marked as favourites		お気に入りにしたアイテム
+Creator		制作者
+Gestures		ジェスチャー
+Notecards		ノートカード
+Scripts		スクリプト
+Clothing		服装
+Landmarks		ランドマーク
+Calling cards		コーリングカード
+Search: [NAME]		検索：[NAME]
+Colour scheme of the S24 windows		S24ウィンドウの配色
+New window		新規ウィンドウ
+Open another Inventory window		持ち物ウィンドウをもう1つ開く
+Normal		標準
+Roomy		広め
+Rows: [NAME]		行：[NAME]
+Row height of the item lists		アイテム一覧の行の高さ
+What the search box looks in. Click to change.		検索の対象。クリックで変更。
+Calling card		コーリングカード
+Gesture		ジェスチャー
+Landmark		ランドマーク
+Material		マテリアル
+Notecard		ノートカード
+Object		オブジェクト
+Script		スクリプト
+Texture		テクスチャ
+Snapshot		スナップショット
+FILTERS		フィルタ
+ITEM TYPES		アイテムの種類
+NONE		なし
+SHOW		表示
+Always show empty folders		空のフォルダも常に表示
+Created by me		自作
+Created by others		他のユーザー作成
+Folders with nothing in them stay in the list		中身のないフォルダも一覧に残します
+TIME		時間
+Since logoff		ログオフ以降
+Only what has arrived since you logged off		ログオフ後に届いた物のみ
+OR		または
+NEWER THAN		より新しい
+OLDER THAN		より古い
+HOURS		時間
+Showing all types		全種類を表示中
+Showing no types		どの種類も表示していません
+Showing [COUNT] of [TOTAL] types		[TOTAL]種類中[COUNT]種類を表示
+made by anyone		作成者を問わない
+made by you		自作のみ
+made by others		他のユーザー作成のみ
+made by nobody		該当する作成者なし
+since logoff		ログオフ以降
+[COUNT] day		[COUNT]日
+[COUNT] hour		[COUNT]時間
+[COUNT] hours		[COUNT]時間
+older than [TIME]		[TIME]より古い
+newer than [TIME]		[TIME]より新しい
+empty folders shown		空フォルダを表示
+RESET		リセット
+Show everything again		すべてを再表示
+CLOSE		閉じる
+Keep the filter		フィルタを維持
+Nothing matches this filter		フィルタに一致する物はありません
+The list is filtered		一覧は絞り込まれています
+Showing everything		すべて表示中
+FOLDERS IN THE MULTI-FOLDER VIEW		複数フォルダ表示でのフォルダ操作
+Double-click on a folder		フォルダをダブルクリック
+Expand and collapse		展開／折りたたみ
+Opens it where it is		その場で開きます
+Opens the folder alone		そのフォルダだけを開きます
+Switch view		表示を切替
+Goes to single-folder		単一フォルダ表示になります
+FOLDERS IN THE SINGLE-FOLDER VIEW		単一フォルダ表示でのフォルダ操作
+Stay in this window		このウィンドウで開く
+The window follows you in		ウィンドウ内で移動します
+Each folder gets its own		フォルダごとに別ウィンドウ
+SHOW IN INVENTORY AND FIND ORIGINAL		「持ち物で表示」と「オリジナルを検索」
+Where the item is shown		アイテムを表示する場所
+Main window		メインウィンドウ
+Scrolls to it in the tree		ツリー内でそこへ移動
+New single-folder window		新規の単一フォルダ画面
+Opens its folder alone		そのフォルダだけを開きます
+AVATAR ATTACHMENTS		アバターの装着物
+Pressing enter or double clicking on one		Enterキーまたはダブルクリック時
+Add (recommended)		追加（推奨）
+Keeps what is on that point		その装着先の物は残ります
+Wear		装着
+Replaces what is on that point		その装着先の物と入れ替えます
+INVENTORY SETTINGS		持ち物の設定
+FAVORITES		お気に入り
+Star on favorite items		お気に入りのアイテムに星を表示
+Star on folders containing a favorite		お気に入りを含むフォルダに星
+Colored text		文字に色を付ける
+My Favorite Outfit		お気に入りのアウトフィット
+Folder with a favorite inside		お気に入りを含むフォルダ
+OK		OK
+Every choice applies as you click		選択はクリックするとすぐ反映されます
+COPY		コピー
+CONTENTS		中身
+ORIGINAL		オリジナル
+TEXTURE		テクスチャ
+CALLING CARD		コーリングカード
+LANDMARK		ランドマーク
+CLOTHING		服装
+OBJECT		オブジェクト
+NOTECARD		ノートカード
+SCRIPT		スクリプト
+BODY PART		身体部位
+MESH		メッシュ
+SETTINGS		設定
+MATERIAL		マテリアル
+READ ONLY		読み取り専用
+OWNER		所有者
+CREATOR		制作者
+ACQUIRED		入手日
+EXPERIENCE		体験
+PERMISSIONS		権限
+YOU CAN		あなたの権限
+MODIFY		修正
+TRANSFER		再販・譲渡
+NEXT OWNER		次の所有者
+who gets it from you		あなたから受け取る人
+ANYONE		全員
+can copy it, no need to ask		許可なしでコピーできます
+GROUP		グループ
+share: modify, move and copy		共有：修正・移動・コピー
+SALE		販売
+FOR SALE		販売中
+PRICE  L$		価格  L$
+Price is L$0: this gives it away		価格が L$0 のため、無料で渡すことになります
+Loading the item		アイテムを読み込み中
+You cannot modify this item: what is locked stays locked		このアイテムは修正できません：ロックされた項目は変更できません
+Changes save as you make them		変更はその場で保存されます
+About Land		土地情報
+ABOUT LAND		土地情報
+COPY SLURL		SLURLをコピー
+Copy this parcel's SLurl		この区画のSLurlをコピー
+Show this parcel on the World Map		この区画をワールドマップに表示
+FOR SALE L$[PRICE]		販売中 L$[PRICE]
+NOT FOR SALE		販売対象外
+(location hidden)		（場所は非公開）
+(hidden)		（非公開）
+Close this tab		このタブを閉じる
++ ADD		+ 追加
+Add the parcel you are standing on		今いる区画を追加
+You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit.		このリージョンやその隣にいないため、この区画はここから読み取りも変更もできません。これは前回訪問時の情報です。
+TELEPORT THERE		そこへTP
+Teleport to this parcel		この区画へテレポート
+SHOW ON MAP		マップに表示
+Show on the World Map		ワールドマップに表示
+This land has changed since your last visit.		この土地は前回の訪問後に変わっています。
+No answer from the region yet.		リージョンからの応答はまだありません。
+Fetching this parcel...		区画を取得中...
+It may have been split, joined or replaced.		分割、統合、または置き換えられた可能性があります。
+Nothing can be changed until it arrives.		届くまで何も変更できません。
+SHOW WHAT IS THERE		現在の区画を表示
+Show the parcel now at this place and point the tab at it		この場所の現在の区画を表示し、タブをそれに合わせます
+ASK AGAIN		再問合せ
+Ask the region again		リージョンに再び問い合わせる
+MARKETPLACE		マーケットプレイス
+[COUNT] listing, [LISTED] listed		出品[COUNT]件、公開中[LISTED]件
+[COUNT] listings, [LISTED] listed		出品[COUNT]件、公開中[LISTED]件
+MINES		地雷
+New game		新規ゲーム
+Size: [SIZE]		サイズ：[SIZE]
+Level: [LEVEL]		レベル：[LEVEL]
+BOOM		ドカン
+CLEARED		クリア
+Easy		簡単
+Hard		難しい
+Click to reveal, right-click or hold to flag. First click is always safe.		クリックで開き、右クリックか長押しで旗を立てます。最初のクリックは必ず安全です。
+Boom! Game over - New Game to try again.		ドカン！ゲームオーバー。「新規ゲーム」で再挑戦。
+You win! Time: [SECONDS]s		あなたの勝ち！タイム：[SECONDS]秒
+BEST [SECONDS]s		最速 [SECONDS]秒
+BEST --		最速 --
+WALK / RUN / FLY		歩行／走行／飛行
+Turning left		左旋回中
+Forward	movement	前進
+Turning right		右旋回中
+Up	movement	上昇
+Stepping left		左へ移動中
+Back	movement	後退
+Stepping right		右へ移動中
+Down	movement	下降
+[MOVES] (until pressed again)		[MOVES]（もう一度押すまで）
+You are sitting.		座っています。
+Flying, not moving.		飛行中、静止しています。
+Standing still.		静止しています。
+HOLD		長押し
+MOMENTARY		押下中のみ
+CAM		CAM
+CAMERA CONTROLS		カメラ操作
+CAMERA		カメラ
+SIZE [SIZE]		サイズ [SIZE]
+Momentary: moves only while held		押下中のみ：押している間だけ移動します
+TOG		切替
+TOGGLE		トグル
+Toggle: press to start, press again to stop		トグル：押すと開始、もう一度押すと停止
+Camera controls		カメラ操作
+SIZE		サイズ
+Next window size		次のウィンドウサイズ
+STAND UP		立ち上がる
+STOP FLYING		飛行停止
+STOP	movement	停止
+WALK	movement	歩く
+RUN	movement	走る
+FLY	movement	飛ぶ
+Walking mode		歩行モード
+Running mode		走行モード
+Flying mode		飛行モード
+Fly forward		前へ飛ぶ
+Run forward		前へ走る
+Walk forward		前へ歩く
+Step left		左へ一歩
+Fly back		後ろへ飛ぶ
+Run back		後ろへ走る
+Walk back		後ろへ歩く
+Step right		右へ一歩
+TEXT		テキスト
+WRAP		折返し
+STYLE: [NAME]		スタイル：[NAME]
+LOADING NOTECARD...		ノートカード読込中...
+THIS NOTECARD COULD NOT BE LOADED		このノートカードは読み込めませんでした
+[COUNT] / [MAX] characters		[COUNT]／[MAX]文字
+[COUNT] line		[COUNT]行
+[COUNT] lines		[COUNT]行
+[COUNT] embedded item		埋め込みアイテム[COUNT]件
+[COUNT] embedded items		埋め込みアイテム[COUNT]件
+unsaved changes		未保存の変更
+saved		保存済み
+Nothing to save		保存する変更なし
+EDIT OUTSIDE		外部で編集
+In your text editor		テキストエディタで
+Move it to the trash		ごみ箱へ移動
+Not for this notecard		このノートカードは対象外
+The notecard could not be loaded		ノートカードを読み込めませんでした
+Fetching the notecard		ノートカードを取得中
+You do not have permission to edit this notecard		このノートカードを編集する権限がありません
+You have unsaved changes		未保存の変更があります
+Notecard loaded		ノートカードを読み込みました
+Nearby		近く
+Friends		フレンド
+Groups		グループ
+Blocked		ブロック中
+Recent speakers		最近の発言者
+Recent arrival		最近来た順
+Age		年齢
+Most recent		新しい順
+Type		種類
+SORT BY		並べ替え
+RANGE		範囲
+People icons		人のアイコン
+Group icons		グループのアイコン
+Permissions you have granted		付与した権限
+Radar		レーダー
+Conversation log		会話ログ
+[COUNT] within [RANGE] m		[RANGE] m以内に[COUNT]人
+Add friend		フレンド追加
+[COUNT] of [TOTAL] online		[TOTAL]人中[COUNT]人がオンライン
+Create		作成
+[COUNT] of [LIMIT] groups		グループ [COUNT]／[LIMIT]
+People you talked to or stood near lately		最近話した人や近くにいた人
+Block resident		住人をブロック
+Block object		オブジェクトをブロック
+[COUNT] of [LIMIT]		[COUNT]／[LIMIT]
+Filter groups		グループを絞り込み
+Filter blocked		ブロック中を絞り込み
+Filter people		人物を絞り込み
+Rotate		回転
+Rings		リング
+Parcel lines		区画線
+rings every [RANGE] m		[RANGE] mごとのリング
+Pay		支払う
+Offer TP		TPオファー
+Request TP		TPリクエスト
+Share		共有
+[RANGE] m away		[RANGE] m先
+account [AGE] old		アカウント歴 [AGE]
+here [TIME]		滞在 [TIME]
+last seen [TIME] ago		最終確認：[TIME]前
+WHAT YOU SHARE WITH THEM		相手に許可していること
+See when I am online		自分のオンライン状況を表示
+See me on the map		マップで自分を表示
+Edit my objects		自分のオブジェクトを編集
+Remove friend		フレンド削除
+Invite to group		グループに招待
+Unblock		ブロック解除
+Block		ブロック
+copy key		キーコピー
+No group is active, so no group tag shows beside your name.		アクティブなグループがないため、名前の横にグループタグは表示されません。
+Activate none		すべて解除
+1 member		メンバー1人
+Info		情報
+YOUR SETTINGS FOR THIS GROUP		このグループの自分の設定
+Leave group		グループを脱退
+WHAT IS BLOCKED		ブロックする内容
+Text chat		テキストチャット
+Particles		パーティクル
+Object sounds		オブジェクトの音
+No one is near you.		近くには誰もいません。
+You have no friends yet.		まだフレンドがいません。
+You are not in any groups.		どのグループにも参加していません。
+No one yet.		まだ誰もいません。
+Nobody is blocked.		ブロックしている相手はいません。
+Nothing matches the filter.		フィルタに一致する物はありません。
+ONLINE		オンライン
+OFFLINE		オフライン
+Can see when you are online		あなたのオンライン状況を確認できます
+Can see you on the map		マップであなたを確認できます
+Can edit your objects		あなたのオブジェクトを編集できます
+[PERMISSION]: no		[PERMISSION]：不可
+active		有効
+sounds		サウンド
+particles		パーティクル
+text		テキスト
+voice		ボイス
+Resident		住人
+External		外部
+Copied avatar key		アバターキーをコピーしました
+Visited		訪問履歴
+Here		現在地
+sorted by name		名前順
+sorted by distance		距離順
+sorted by newest		新しい順
+Sorted by name		名前順
+Sorted by distance		距離順
+Sorted by newest		新しい順
+Today		今日
+Yesterday		昨日
+Last 7 days		過去7日間
+Older		それ以前
+here		ここ
+Favorites		お気に入り
+finding where it is...		場所を確認中...
+New folder		新規フォルダ
+Landmark the place you are in		今いる場所のランドマークを作成
+Sort		並べ替え
+1 landmark		ランドマーク1件
+[COUNT] landmarks		ランドマーク[COUNT]件
+1 visited		訪問1件
+[COUNT] visited		訪問[COUNT]件
+The place you are in		今いる場所
+Edit		編集
+Landmark this		ここを登録
+Remove		削除
+No landmarks yet. Use + to landmark the place you are in.		ランドマークがありません。+ で今いる場所を登録できます。
+No landmarks match.		一致するランドマークはありません。
+Nothing visited yet.		訪問履歴はまだありません。
+Nothing visited matches.		一致する訪問履歴はありません。
+Confirm clear history		履歴消去を確定
+Folder		フォルダ
+Position		位置
+Confirm remove		削除を確定
+A place can be landmarked only where you are standing now		ランドマークは今いる場所にしか作成できません
+Waiting for the parcel...		区画を待っています...
+Group owned		グループ所有
+Owner		所有者
+Area		面積
+Prims		プリム
+[USED] of [MAX]		[USED]／[MAX]
+For sale		販売
+No		いいえ
+Fly		飛行
+Build		制作
+Push		プッシュ
+Damage		ダメージ
+See avatars		アバター閲覧
+Safe		安全
+Landmark here		ここを登録
+Parcel info		区画情報
+Landmarked		ランドマークに登録済み
+Search places		場所を検索
+Teleporting to [NAME]		[NAME]へテレポート中
+Where this landmark is has not loaded yet		このランドマークの場所はまだ読み込まれていません
+Link copied		リンクをコピーしました
+Landmark moved to the trash		ランドマークをごみ箱に移動しました
+Removed from the history		履歴から削除しました
+History cleared		履歴を消去しました
+This place is already a landmark		この場所はすでにランドマークがあります
+Landmark created		ランドマークを作成しました
+Removed from the favourites bar		お気に入りバーから削除しました
+Added to the favourites bar		お気に入りバーに追加しました
+Folder created		フォルダを作成しました
+(none)		（なし）
+Public		公共
+[AVAILABLE] available, [ALLOCATED] allocated		利用可能[AVAILABLE]、割当[ALLOCATED]
+All residents		全住人
+Can be changed		変更可能
+Cannot be changed		変更不可
+Cannot be resold		再販不可
+Can be resold		再販可能
+Not for sale		販売対象外
+Anyone		全員
+(unnamed)		（名前なし）
+[BILLABLE] of [ACTUAL] m2		[ACTUAL] m2中[BILLABLE]
+This place's details are not available from the server right now.		現在、この場所の詳細はサーバーから取得できません。
+Loading the details...		詳細を読み込み中...
+YOU ARE HERE		現在地
+Edit landmark		ランドマーク編集
+Create pick		ピックを作成
+My landmark		自分のランドマーク
+Notes		ノート
+No notes.		ノートはありません。
+unknown		不明
+Made [DATE] by [NAME]		[DATE]に[NAME]が作成
+Revert		元に戻す
+Parcel		区画
+[COUNT] of 8 allowed		8件中[COUNT]件許可
+[AREA], traffic [TRAFFIC]		[AREA]、トラフィック [TRAFFIC]
+Traffic		トラフィック
+Terraform		地形編集
+Subdivide		再分割
+Resale		再販
+Sale to		販売先
+Region and estate		リージョンと不動産
+Region		リージョン
+Rating		区分
+Estate		不動産
+Estate rating		不動産の区分
+Estate owner		不動産の所有者
+No covenant for this estate.		この不動産に約款はありません。
+Loading the covenant...		約款を読み込み中...
+Covenant		約款
+PLACE		場所
+VISITED PLACE		訪問した場所
+Landmark saved		ランドマークを保存しました
+Bio		自己紹介
+Feed		フィード
+Picks		ピック
+Classifieds		広告
+Real Life		リアル
+Data		データ
+Charter Member		創立メンバー
+Beta Tester		ベータテスター
+Internal		内部
+Complimentary		無料提供
+Beta Lifetime		ベータ終身
+Lifetime		終身
+Beta		ベータ
+Trial		トライアル
+Saved your about text		自己紹介を保存しました
+Saved your real life text		リアルライフの文章を保存しました
+Saved your notes		ノートを保存しました
+This pick is still loading		このピックはまだ読み込み中です
+Pick created		ピックを作成しました
+Pick saved		ピックを保存しました
+Pick deleted		ピックを削除しました
+Cannot save: the profile service is not available yet		保存できません：プロフィールサービスがまだ利用できません
+SELECT PHOTO		写真を選択
+SELECT REAL LIFE PHOTO		リアルライフの写真を選択
+SELECT PICK PICTURE		ピックの画像を選択
+Picture changed		画像を変更しました
+Change		変更
+Compact size		小サイズ
+Normal size		標準サイズ
+Full size		フルサイズ
+Change the colour scheme		配色を変更
+Online now		現在オンライン
+Born [DATE]		誕生日：[DATE]
+With [NAME]		パートナー：[NAME]
+Edit profile		プロフィール編集
+More		その他
+Copy		コピー
+Copy SLurl		SLurlをコピー
+Copy texture ID		テクスチャIDをコピー
+Edit pick		ピックを編集
+Edit classified		広告を編集
+Close		閉じる
+Loading the profile...		プロフィールを読み込み中...
+No about text.		自己紹介はありません。
+About me		自己紹介
+[COUNT] character		[COUNT]文字
+[COUNT] characters		[COUNT]文字
+Account		アカウント
+YEARS		年
+Born		誕生日
+SL birthday		SL誕生日
+Partner		パートナー
+Not shown		非表示
+[YEARS] years, [MONTHS] months		[YEARS]年[MONTHS]か月
+today		今日
+in [COUNT] day		[COUNT]日後
+in [COUNT] days		[COUNT]日後
+Show my profile in search results		プロフィールを検索結果に表示
+Hide my age		年齢を非表示
+What you share		共有している内容
+friend rights		フレンド権限
+They can see when I am online		相手は自分のオンライン状況を確認できます
+They can see me on the map		相手はマップで自分を確認できます
+They can edit my objects		相手は自分のオブジェクトを編集できます
+Groups in common		共通のグループ
+None.		なし。
+[COUNT], [HIDDEN] hidden from your profile		[COUNT]件、うち[HIDDEN]件はプロフィールで非表示
+Not in any groups, or they are hidden.		グループに未参加か、非表示にされています。
+Web feed		Webフィード
+Open externally		外部で開く
+New pick		新規ピック
+No place		場所なし
+Delete pick		ピックを削除
+No picks.		ピックはありません。
+No classifieds.		クラシファイド広告はありません。
+No real life text.		リアルライフの文章はありません。
+Real life		リアルライフ
+Edit text		文章を編集
+You have not written any notes about this person.		この人についてのノートはまだありません。
+My notes		私のノート
+only you can see these		自分にしか見えません
+Allow Publish		公開を許可
+Mature Publish		Moderate公開
+Payment Identified		支払情報登録済み
+Payment Transacted		支払実績あり
+Age Verified		年齢確認済み
+Basic information		基本情報
+Avatar ID		アバターID
+Display name		表示名
+User name		ユーザー名
+Legacy name		旧形式の名前
+Born on		誕生日
+Account age		アカウント歴
+Age hidden		年齢非表示
+Yes		はい
+Account type		アカウントの種類
+Caption		キャプション
+Flags		フラグ
+Raw flags		生のフラグ
+Decoded		解読結果
+Profile content		プロフィール内容
+Second Life image		Second Lifeの画像
+About text		自己紹介文
+(empty)		（空）
+Real life image		リアルライフの画像
+Real life text		リアルライフの文章
+Partner ID		パートナーID
+Partner name		パートナー名
+Web and notes		Webとノート
+Profile URL		プロフィールURL
+Your notes		あなたのノート
+Groups ([COUNT])		グループ ([COUNT])
+[NAME] (hidden)		[NAME]（非表示）
+Powers		権限
+Picks ([COUNT])		ピック ([COUNT])
+Pick		ピック
+Snapshot ID		スナップショットID
+Classifieds ([COUNT])		クラシファイド広告 ([COUNT])
+Classified		クラシファイド広告
+Price		価格
+Everything the server sends		サーバーが送る全情報
+Copy all as text		全部をテキストでコピー
+Copy as JSON		JSONでコピー
+Copy as Markdown		Markdownでコピー
+Click any row to copy its value.		行をクリックすると値をコピーします。
+Copy section		この節をコピー
+less		閉じる
+more		詳細
+[NAME] - profile picture		[NAME] - プロフィール画像
+[NAME] - real life picture		[NAME] - リアルライフの画像
+Copied display name		表示名をコピーしました
+Copied user name		ユーザー名をコピーしました
+Copied about text		自己紹介をコピーしました
+Open in the classic profile		従来のプロフィールで開く
+Offer teleport		テレポートをオファー
+Request teleport		テレポートをリクエスト
+Invite to a group		グループに招待
+Show on the map		マップに表示
+Report		報告
+Avatar key		アバターキー
+Profile link		プロフィールリンク
+Name and key		名前とキー
+Real life picture removed		リアルライフの画像を削除しました
+Copied [WHAT]		[WHAT]をコピーしました
+Copied all fields as text		全項目をテキストでコピーしました
+Copied all fields as JSON		全項目をJSONでコピーしました
+Copied all fields as Markdown		全項目をMarkdownでコピーしました
+Copied SLurl		SLurlをコピーしました
+Copied texture ID		テクスチャIDをコピーしました
+Copied profile link		プロフィールリンクをコピーしました
+Copied name and key		名前とキーをコピーしました
+GO TO		移動
+INSERT		挿入
+HELP		ヘルプ
+LOAD FILE		読込
+SAVE FILE		書出し
+REVERT		元に戻す
+SMALL		小
+DEFAULT		デフォルト
+MEDIUM		中
+LARGE		大
+HUGE		特大
+LSL · LEGACY		LSL · 従来型
+IN USE		使用中
+RUNNING		実行中
+STOPPED		停止中
+inside the object: [NAME]		オブジェクト内：[NAME]
+in your inventory: [PATH]		持ち物内：[PATH]
+CODE		コード
+LINES		行
+THEME: [NAME]		テーマ：[NAME]
+Ln [LINE], Col [COLUMN]		[LINE]行 [COLUMN]列
+read only		読み取り専用
+COMPILER		コンパイラ
+Compile and save		コンパイルして保存
+VS Code or your editor		VS Codeや好みのエディタ
+Not for this script		このスクリプトは対象外
+Restart the script		スクリプトを再起動
+choose an experience		体験を選択
+Compile failed: [COUNT] error		コンパイル失敗：エラー[COUNT]件
+Compile failed: [COUNT] errors		コンパイル失敗：エラー[COUNT]件
+You do not have permission to edit this script		このスクリプトを編集する権限がありません
+CAPTURE		撮影
+LOOK		外観
+OUTPUT		出力
+SEQUENCE		連続撮影
+THIRDS		三分割
+GOLDEN		黄金比
+DIAGONALS		対角線
+CENTRE		中央
+SAFE 16:9		16:9枠
+9:16 REEL		9:16 リール
+1:1 SQUARE		1:1 正方形
+2.39:1 CINE		2.39:1 シネマ
+WINDOW		ウィンドウ
+as it is now		現在のまま
+HUDs		HUD
+L$ balance		L$残高
+No post-processing		後処理なし
+Freeze frame		画面を静止
+Auto-refresh		自動更新
+DISK		ディスク
+INVENTORY		持ち物
+E-MAIL		Eメール
+SNAPSHOT STUDIO		スナップショットスタジオ
+UPSCALED		拡大処理
+TRUE DETAIL		実解像度
+WORKING...		処理中...
+save to disk		ディスクに保存
+save to inventory		持ち物に保存
+post to your profile feed		プロフィールのフィードに投稿
+send as e-mail		Eメールで送信
+Refresh the picture first		先に画像を更新してください
+SAVE AS		別名で保存
+choose a file		ファイルを選択
+Ready  -  [WIDTH] x [HEIGHT]		準備完了  -  [WIDTH] x [HEIGHT]
+Rendering the picture...		画像を描画中...
+Take the picture again		撮り直す
+Red marks show where the picture is blown out to pure white		赤い印は白飛びしている部分です
+Hold the mouse over the picture to see its real pixels six times larger		画像にマウスを重ねると、実際のピクセルを6倍で表示します
+Show the [GUIDE] guide over the picture		画像に[GUIDE]ガイドを重ねて表示
+Take a 360 degree snapshot		360度スナップショットを撮る
+Set the picture to the window as it is now		画像を現在のウィンドウサイズに設定
+Set the picture to [SIZE]		画像を[SIZE]に設定
+GUIDES		ガイド
+LOUPE		ルーペ
+CLIP	clipping marks	白飛び
+HISTOGRAM		ヒストグラム
+clipped [PERCENT]		白飛び [PERCENT]
+Aspect		縦横比
+Megapixels		メガピクセル
+File	snapshot size	ファイル
+DETAIL		詳細
+Window		ウィンドウ
+Rendered		描画
+window size, scaled		ウィンドウサイズを拡縮
+real pixels		実ピクセル
+Look		外観
+raw (no post)		生（後処理なし）
+with post		後処理あり
+Limit		制限
+window size (UI/HUD)		ウィンドウサイズ（UI/HUD）
+none	limit	なし
+Width		幅
+Height		高さ
+Keep proportions		縦横比を固定
+Layer		レイヤー
+COLOUR		カラー
+DEPTH		深度
+FILTER		フィルタ
+No Filter		フィルタなし
+EXPOSURE		露出
+Exposure		露出
+FORMAT		ファイル形式
+Format is fixed for this destination.		この保存先では形式が固定です。
+Quality applies to JPEG.		画質はJPEGに適用されます。
+BURST		連写
+Shots		枚数
+Every (s)		間隔（秒）
+Exposure bracket		露出ブラケット
+EV step		EVステップ
+START BURST		連写開始
+CAMERA SWEEP		カメラスイープ
+SET A		Aを設定
+SET B		Bを設定
+Frames		コマ数
+LINEAR	easing	リニア
+IN	easing	イン
+OUT	easing	アウト
+IN/OUT	easing	イン／アウト
+RENDER SWEEP		連続レンダー
+DESTINATION		保存先
+Saves to		保存場所
+your Pictures folder, you choose with Save As		ピクチャフォルダ（「別名で保存」で選択）
+Include location		場所を含む
+To	e-mail	宛先
+Your name		あなたの名前
+Subject	e-mail	件名
+New deal. Click a card to select it, or click Stock to draw.		配り直しました。カードをクリックして選ぶか、山札をクリックして引きます。
+You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)		勝ちです！52枚すべて上がりました。スコア：[SCORE]  （「新規ゲーム」でもう一度）
+No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)		手がありません。[COUNT]/52枚が上がりました ([PERCENT])。スコア：[SCORE]  （「新規ゲーム」でもう一度）
+Card selected - click a column or foundation to move it (or click it again to deselect).		カードを選択中 - 列か組札をクリックして移動します（もう一度クリックで解除）。
+Click a card to select it, or Stock to draw 3 (recycles when empty).		カードをクリックして選ぶか、山札をクリックして3枚引きます（空になると戻ります）。
+SCORE		スコア
+MOVES		手数
+PLAYED		プレイ数
+WON		勝利数
+CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3		カードをクリックし次に列へ  |  ダブルクリックで組札へ  |  山札は3枚引き
+UNAVAILABLE		利用不可
+AUDIO ENGINE OFF		音声エンジン停止中
+Only you hear it		自分にだけ聞こえます
+Everyone nearby hears it		近くの全員に聞こえます
+known after the first play		初回再生後に判明
+LENGTH		長さ
+ASSET		アセット
+COPIED		コピー済み
+RIGHTS		権利
+COPY	permission	コピー
+MOD	permission	修正
+TRANS	permission	譲渡
+Audio engine is off. Turn sound on in Preferences.		音声エンジンがオフです。環境設定でサウンドをオンにしてください。
+Triggered for everyone nearby		近くの全員に向けて再生しました
+Playing on your machine only		このPCだけで再生中
+Audio engine ready, sound cached		音声エンジン準備完了、サウンドはキャッシュ済み
+Audio engine ready, loads on first play		音声エンジン準備完了、初回再生時に読み込みます
+FPS		FPS
+Frame time		フレーム時間
+Worst frame		最悪フレーム
+CPU time		CPU時間
+GPU time		GPU時間
+UDP data in		UDP受信
+Packet loss		パケットロス
+Ping (sim)		Ping (sim)
+Triangles		三角形
+Cached objects		キャッシュ内オブジェクト
+New objects		新しいオブジェクト
+Object cache hits		オブジェクトキャッシュ命中
+Occlusion queries		オクルージョンクエリ
+Occluded objects		遮蔽オブジェクト
+Cache hits		キャッシュ命中
+Cache read latency		キャッシュ読込遅延
+Bound memory		バインド中メモリ
+Decode backlog		デコード待ち
+Fetch requests		取得リクエスト
+Packets in		受信パケット
+Packets out		送信パケット
+Asset		アセット
+Layers		レイヤー
+Actual in		実効受信量
+Actual out		実効送信量
+Time dilation		時間の遅れ
+Sim FPS		Sim FPS
+Physics FPS		物理FPS
+Main agents		メインエージェント
+Active objects		アクティブオブジェクト
+Active scripts		アクティブスクリプト
+Scripts run		スクリプト実行率
+Script events		スクリプトイベント
+Sim frame time		Simフレーム時間
+Physics time		物理演算時間
+Script time		スクリプト時間
+Pending downloads		保留中ダウンロード
+Process memory		プロセスメモリ
+VRAM		VRAM
+KVRAM cache		KVRAMキャッシュ
+VRAM headroom		VRAM余裕
+FREE		自由
+RECEIVING THE FULL IMAGE		完全な画像を受信中
+RECEIVING		受信中
+ASSET MISSING		アセット欠落
+ALPHA GRID		アルファ格子
+FIT		全体
+GRAY		グレー
+GRAY + ALPHA		グレー＋アルファ
+full detail		完全な画質
+detail [LEVEL] of [COUNT]		画質 [LEVEL]／[COUNT]
+VIEW AS		表示形式
+Write the full image to a file		完全な画像をファイルに書き出す
+Saving, receiving the image		保存中、画像を受信しています
+Asset not available		アセットは利用できません
+Available when loaded		読込後に利用可能
+Needs full permissions		全権限が必要です
+COPY TO INVENTORY		持ち物にコピー
+Take a copy of this texture		このテクスチャのコピーを取る
+Keep it and close		残して閉じる
+DISCARD		破棄
+The asset is missing or has not arrived		アセットが欠落しているか、まだ届いていません
+Receiving the full image to save it		保存のため完全な画像を受信中
+Receiving the image		画像を受信中
+File saved		ファイルを保存しました
+From an object, take a copy to keep it		オブジェクト内の物は、コピーを取ると保持できます
+Save is locked: you do not have full permissions		保存不可：全権限がありません
+Showing a reduced detail level, the rest is still arriving		低い詳細度を表示中。残りは受信中です
+Full image loaded		完全な画像を読み込みました
+Shadows: sun and moon only		影：太陽と月のみ
+Lamps stop casting shadows.		照明は影を落とさなくなります。
+Shadows off		影オフ
+Nothing casts a shadow.		影は一切表示されません。
+Draw distance [FROM] m to [TO] m		描画距離 [FROM] m → [TO] m
+Far scenery disappears sooner.		遠くの景色が早く消えます。
+Screen-space reflections off		スクリーンスペース反射オフ
+Water and shiny floors reflect less.		水や光沢のある床の反射が減ります。
+Depth of field off		被写界深度オフ
+The background is no longer blurred.		背景がぼけなくなります。
+Ambient occlusion off		環境遮蔽オフ
+Corners and creases look flatter.		隅やしわが平坦に見えます。
+Fully draw 12 nearest avatars		近い順に12人のアバターを完全描画
+Others become flat stand-ins.		他は平面の代替表示になります。
+Fully draw 6 nearest avatars		近い順に6人のアバターを完全描画
+Object detail one step down		オブジェクトの詳細を1段下げる
+Distant shapes look rougher.		遠くの形が粗く見えます。
+A resident		住人
+TUNE-UP		TUNE-UP
+NEARBY AVATARS		近くのアバター
+MY ATTACHMENTS		自分の装着物
+MY HUDS		自分のHUD
+Stand where it feels slow, then check.		重いと感じる場所に立って確認してください。
+Updates once a second while this tab is open.		このタブを開いている間、1秒ごとに更新します。
+Trying a change: keep the view still.		変更を試しています：視点を動かさないでください。
+Checking...		確認中...
+Nothing changes unless you ask.		指示しない限り何も変わりません。
+ALL GRAPHICS SETTINGS		全グラフィック設定
+Watching your frames		フレームを計測中
+Is it running slowly here?		ここは動作が重いですか？
+Keep the view still for the best answer.		正確な結果のため、視点を動かさないでください。
+The check watches for a few seconds. It changes nothing.		数秒間計測するだけで、何も変更しません。
+CANCEL		キャンセル
+CHECK MY FRAME RATE		フレームレートを確認
+Your graphics card is the limit here		ここではグラフィックカードが限界です
+It is busy for nearly all of every frame.		毎フレームのほぼ全時間、処理に追われています。
+Your processor is the limit here		ここではプロセッサが限界です
+The graphics card waits for it. Usually many avatars or objects are in view.		グラフィックカードが待たされています。通常は視界内のアバターやオブジェクトが多いためです。
+You are at your frame rate cap: [FPS] fps		フレームレート上限に達しています：[FPS] fps
+VSync is holding the rate. Lowering graphics would not make it faster.		垂直同期が速度を抑えています。画質を下げても速くなりません。
+You are already faster than your screen		すでに画面の更新より速く動いています
+There is nothing to gain by lowering graphics here.		ここで画質を下げても得るものはありません。
+The check could not read your frames		フレームを計測できませんでした
+Try it again.		もう一度お試しください。
+Whole frame		フレーム全体
+Graphics card		グラフィックカード
+THINGS YOU COULD TRY		試せること
+KEPT - UNDO		適用中・戻す
+TRY IT		試す
+Trying...		試行中...
+[BEFORE] to [AFTER] fps measured with this change		この変更で [BEFORE] → [AFTER] fps を計測
+No clear gain here ([BEFORE] fps before, [AFTER] after).		明確な向上はありません（前 [BEFORE] fps、後 [AFTER]）。
+KEEP ANYWAY		それでも維持
+KEEP		維持
+CHECK AGAIN		再確認
+Time to draw each person, most expensive first.		各アバターの描画時間（負荷の高い順）。
+What each thing you wear costs to draw.		身に着けている各アイテムの描画負荷。
+What each HUD costs to draw.		各HUDの描画負荷。
+EXCEPTIONS		例外
+TIME LIMIT IS ON: TURN OFF		時間制限オン：解除
+You are wearing no HUDs.		HUDは装着していません。
+Nothing to show yet.		表示するものはまだありません。
+DON'T DRAW		描画しない
+ALWAYS DRAW		常に描画
+DETACH		取り外す
+WELCOME PACK		ウェルカムパック
+LOADING		読み込み中
+Pick a starting avatar		最初のアバターを選ぶ
+Click one below to wear it. You can change it again at any time.		下の1つをクリックすると装着します。いつでも変更できます。
+The welcome pack did not load		ウェルカムパックを読み込めませんでした
+Check your connection, then reload. Your own outfits are still in Inventory.		接続を確認して再読込してください。自分のアウトフィットは持ち物に残っています。
+MY OUTFITS		自分のアウトフィット
+what you already own		すでに持っている物
+EDIT APPEARANCE		容姿の編集
+shape, skin and clothes		シェイプ、スキン、服
+fetch the page again		ページを取得し直す
+Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.		アバターを選ぶと着ている物が変わります。持ち物からは何も削除されません。
+Connecting to the avatar picker...		アバター選択画面に接続中...
+No answer from the avatar picker.		アバター選択画面からの応答がありません。
+Fetching the avatars		アバターを取得中
+SL Time		SL時間
+West Coast		米西海岸
+East Coast		米東海岸
+London		ロンドン
+Paris		パリ
+Amsterdam		アムステルダム
+Moscow		モスクワ
+Tokyo		東京
+Beijing		北京
+Sydney		シドニー
+Sao Paulo		サンパウロ
+Sun		日
+Mon		月
+Tue		火
+Wed		水
+Thu		木
+Fri		金
+Sat		土
+Jan		1月
+Feb		2月
+Mar		3月
+Apr		4月
+May		5月
+Jun		6月
+Jul		7月
+Aug		8月
+Sep		9月
+Oct		10月
+Nov		11月
+Dec		12月
+same		同じ
+NOW		現在
+PLAN [OFFSET]		予定 [OFFSET]
+zone unavailable		タイムゾーン不明
+[WEEKDAY] [DAY] [MONTH]		[MONTH][DAY]日([WEEKDAY])
+SL TIME		SL時間
+Your time [TIME]		現地時間 [TIME]
+same from SL Time		SL時間と同じ
+[OFFSET] from SL Time		SL時間から[OFFSET]
+DAY		昼
+NIGHT		夜
+Sec		秒
+Now		現在
+World Clock		世界時計
+INFOHUBS		インフォハブ
+LAND FOR SALE		売地
+EVENTS		イベント
+GRID COORDS		グリッド座標
+Shaded relief		陰影起伏
+Contour lines		等高線
+Water depth		水深
+Buildings		建物
+Sun shadows		太陽の影
+Maturity borders		区分の境界線
+Activity glow		賑わいの光
+Compass ring		方位リング
+Scan lines + vignette		走査線＋周辺減光
+REGIONS		リージョン
+FRIENDS		フレンド
+LANDMARKS		ランドマーク
+LIVE DATA NEAR YOU		周辺はライブ情報
+FLAT TILES: WHOLE GRID		平面タイル：全グリッド
+GO HOME		ホームへ
+MY LOCATION		現在地
+EFFECTS		効果
+Drag to move, wheel to zoom, double-click to teleport		ドラッグで移動、ホイールでズーム、ダブルクリックでテレポート
+Type a region name and press Find		リージョン名を入力して「検索」を押してください
+CLEAR TRACKING AND RESET MAP		追跡を解除してマップをリセット
+Pick an online friend to find them.		オンラインのフレンドを選ぶと位置を表示します。
+Pick a landmark to show it.		ランドマークを選ぶと表示します。
+SELECTION		選択
+Nothing chosen		未選択
+to [REGION]		[REGION]へ
+choose a place		場所を選択
+to the clipboard		クリップボードへ
+SHOW SELECTION		選択場所を表示
+centre the map on it		そこを地図の中央にする
+MAP EFFECTS		マップ効果
+REGION		リージョン
+RATING		区分
+Content Permissions		コンテンツの権限
+CONTENT PERMISSIONS		コンテンツの権限
+EYEDROPPER		スポイト
+Take any colour seen in the main view		メイン画面に見える色を取得します
+FACE TINT		面の色味
+Take the colour tint set on an object's face		オブジェクトの面に設定された色味を取得します
+PASTE		貼り付け
+Read a colour from the clipboard: hex, RGB or an LSL vector		クリップボードから色を読み取ります：16進、RGB、LSLベクトル
+HOVER HEIGHT		ホバー高さ
+Hits		命中
+Inflow		流入
+controller		コントローラー
+count slices		件数分割
+deck [COUNT]		デッキ [COUNT]
+rejected [COUNT] (incomplete / corrupt)		拒否 [COUNT]（不完全／破損）
+disk writes pending [COUNT]		ディスク書込待ち [COUNT]
+EVICTION PRESSURE		追い出し圧力
+Hit rate		ヒット率
+PRESSURE		圧力
+TEXTURES		テクスチャ
+INFLOW		流入
+EVICTED		追い出し
+DROPPED		破棄
+LAST 2 MINUTES		直近2分間
+[SECONDS]s ago		[SECONDS]秒前
+collecting		収集中
+The RAM cache is switched off		RAMキャッシュはオフです
+Turn it on with the [SETTING] setting		[SETTING]設定でオンにしてください
+RAM Cache Statistics		RAMキャッシュ統計
+BASIC		基本
+RENDER		描画
+NETWORK		ネットワーク
+SIMULATOR		シミュレーター
+MEMORY		メモリ
+frame and link		フレームと回線
+scene load		シーン負荷
+cache and queues		キャッシュと待ち行列
+traffic		トラフィック
+region health		リージョンの状態
+process and video		プロセスと映像
+Statistics		統計
+Full		フル
+Resume		再開
+Pause		一時停止
+HITCHING		カクつき
+ROUGH		やや粗い
+SMOOTH		滑らか
+[TIME] ms of a 16.7 ms frame		16.7 msのフレーム中 [TIME] ms
+no frame data		フレームデータなし
+typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]		通常 [TYPICAL] ms    最悪p95 [HIGH]    最悪p99 [TOP]
+typ [TYPICAL]  p95 [HIGH]  p99 [TOP]		通常 [TYPICAL]  p95 [HIGH]  p99 [TOP]
+worst frame per sample, last [SECONDS] s		各サンプルの最悪フレーム、直近[SECONDS]秒
+[PERCENT] vs avg		平均比 [PERCENT]
+min [VALUE]		最小 [VALUE]
+avg [VALUE]		平均 [VALUE]
+peak [VALUE]		最大 [VALUE]
+now		現在
+[SECONDS] s ago		[SECONDS]秒前
+Media Settings		メディアの設定
+MEDIA SETTINGS		メディアの設定
+Object Contents		オブジェクトのコンテンツ
+OBJECT CONTENTS		オブジェクトのコンテンツ
+Default Permissions		デフォルト権限
+DEFAULT CREATION PERMISSIONS		デフォルトの作成権限
+A: [FIRST]    B: [SECOND]		A: [FIRST]    B: [SECOND]
+set	camera point	設定済
+not set		未設定
+Allowed Address		許可アドレス
+ALLOWED ADDRESS		許可アドレス
+Title	member title	役職名
+Visited	date line	訪問日時
+ACTIVE	gestures	有効
+Texture memory		テクスチャメモリ
+PLACES		場所
+MY AVATAR		マイアバター
+VIEW AND BUILD		表示と制作
+HELP AND SETTINGS		ヘルプと設定
+Toolbar Buttons		ツールバーのボタン
+BAR STYLE		バーのスタイル
+BOTTOM BAR		下のバー
+LEFT BAR		左のバー
+RIGHT BAR		右のバー
+Glow on hover		ホバーで発光
+Sleep and rise		隠れて浮上
+Icons, floating names		アイコンと浮かぶ名前
+The standard look. Always on screen.		標準の見た目。常に表示されます。
+Shrinks to a thin rail until you approach.		近づくまで細いラインに縮みます。
+Icons only. Names appear on hover.		アイコンのみ。ホバーで名前を表示します。
+ANIMATION: ON		アニメーション: オン
+ANIMATION: OFF		アニメーション: オフ
+Drag a button to a bar, or off a bar to remove it.		ボタンをバーへドラッグ。バーの外へドラッグすると削除します。
+Find a button		ボタンを検索
+BOTTOM	toolbar tag	下
+LEFT	toolbar tag	左
+RIGHT	toolbar tag	右
+Nearby Cube Ambient		周囲キューブの環境光
+How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country.		影の柔らかい光のうち、周囲のキューブから来る割合: 0=すべて空から、1=すべてキューブから。値を高くすると、開けた場所で自分の周りに暗い円が見えることがあります。
+Places		場所
+Destinations		行き先
+Marketplace		マーケットプレイス
+Search		検索
+Buy L$		L$を購入
+My listings		自分の出品
+Received items		受け取ったアイテム
+Change ratings		レーティングを変更
+No answer from the page.		ページから応答がありません。
+Adult		アダルト
+Content ratings shown: [LIST]		表示するレーティング: [LIST]
+Open Engine network settings		Engineのネットワーク設定を開く
+Network tuning		ネットワークの調整
+Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network.		確認応答のタイミング、プラグイン、Webエンジンは、S24 Engineの「パフォーマンス」の「ネットワーク」で調整します。
+Sound theme		サウンドテーマ
+The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets.		インターフェースの効果音です。Second Life標準の音か、S24の2種類のセットから選びます。
+Interface sounds		インターフェース音
+not started (waiting for login)		未開始（ログイン待ち）
+HMAC-SHA256, per-install key		HMAC-SHA256、インストールごとの鍵
+legacy (HMAC not available)		旧方式（HMAC使用不可）
+KRLV version		KRLVのバージョン
+RLV API version		RLV APIのバージョン
+Specification		仕様
+Tamper protection		改ざん防止
+Last state check		前回の状態チェック
+Timestamp checks		タイムスタンプ確認
+tolerance 5 minutes, must persist 60 seconds		許容差5分、60秒続いた場合に通知
+Owners notified by IM		IMで通知するオーナー
+Safeword		セーフワード
+set	safeword	設定済み
+not set	safeword	未設定
+State file signing		状態ファイルの署名
+KRLV Control		KRLVコントロール
+KRLV ON		KRLV 有効
+KRLV OFF		KRLV 無効
+All categories		すべてのカテゴリ
+Safeword: set. Change it below if needed.		セーフワード：設定済み。必要なら下で変更できます。
+Safeword: not set. Set one now.		セーフワード：未設定。今すぐ設定してください。
+DISABLED	command state	無効
+SCRIPT	command state	スクリプト
+ACTIVE	command state	有効
+LOCKED	command state	ロック中
+No changes to apply.		適用する変更はありません。
+Applied [COUNT] change(s).		[COUNT]件の変更を適用しました。
+Upload Model		モデルのアップロード
+Match Skin		スキンに合わせる
+Aero Navy		Aero Navy
+Graphite		グラファイト
+Amber		アンバー
+Malachite		マラカイト
+Royale		Royale
+CyberDeck		CyberDeck
+Custom		カスタム
+Accent		アクセント
+Second accent		第2アクセント
+Window ground		ウィンドウの地色
+Glass		ガラス
+Paste		貼り付け
+No effect		効果なし
+Colour cycle		カラーサイクル
+Breathe		呼吸
+Tint window grounds too		ウィンドウの地色も染める
+Follow the Windows accent colour		Windowsのアクセントカラーに合わせる
+Tint older windows to match		従来のウィンドウも合わせる
+The ground is darkened so that text stays readable.		文字が読めるように地色を暗くしています。
+Windows set to DISP: Auto follow this theme. Warning colours never change.		DISP: Autoのウィンドウはこのテーマに従います。警告の色は変わりません。
+Drift		ドリフト
+No reply from the server. Check your groups first.		サーバーから応答がありません。先に自分のグループを確認してください。
+RESIDENTS IN WORLD		インワールドの住人
+L$ PER US$		1 US$あたりのL$
+SIGN-UPS		登録者数

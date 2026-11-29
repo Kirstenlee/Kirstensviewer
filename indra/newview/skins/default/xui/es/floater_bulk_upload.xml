@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="bulk_upload"><layout_stack name="maint_layout"><layout_panel name="buttoms_panel"><button name="upload_btn" label="Subir" /><button name="cancel_btn" label="Cancelar" /></layout_panel><layout_panel name="count_panel"><text name="number_of_items">Número de elementos para subir: [COUNT]</text></layout_panel><layout_panel name="warning_panel"><text name="textures_2k_warning">De forma predeterminada, una o más texturas seleccionadas se escalarán a 2048px.</text></layout_panel><layout_panel name="checkbox_panel"><check_box name="upload_2k" label="Escalar las texturas a un máximo de 1024px" /></layout_panel><layout_panel name="cost_panel"><text name="upload_cost">Coste de la subida: L$[COST]</text></layout_panel><layout_panel name="link_panel"><text name="new_folder_textbox">
+Cómo se escalan las texturas al subirlas:
+https://wiki.secondlife.com/wiki/Limits#All_Viewers
+</text></layout_panel></layout_stack></floater>

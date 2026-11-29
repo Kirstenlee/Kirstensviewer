@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="notifications_console" title="CONSOLA DE NOTIFICACIONES"><button name="add_notification" label="Añadir" /><combo_box name="notification_types" label="Selecciona el tipo de aviso" /></floater>

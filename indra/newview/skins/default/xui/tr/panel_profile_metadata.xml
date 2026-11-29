@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_profile_metadata" label="META VERİ"><scroll_list name="metadata_list"><column name="label" label="Alan" /><column name="value" label="Değer" /></scroll_list></panel>

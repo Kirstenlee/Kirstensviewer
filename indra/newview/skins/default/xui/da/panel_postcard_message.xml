@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_postcard_message"><text name="to_label">Til:</text><text name="name_label">Fra:</text><text name="subject_label">Emne:</text><text_editor name="msg_form">Skriv din besked her.</text_editor></panel>

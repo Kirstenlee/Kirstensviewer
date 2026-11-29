@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="notifications_console" title="MEDDELELSESKONSOL"><button name="add_notification" label="Tilføj" /><combo_box name="notification_types" label="Vælg meddelelsestype" /></floater>

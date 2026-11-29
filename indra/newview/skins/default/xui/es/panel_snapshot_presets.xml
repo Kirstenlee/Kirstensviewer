@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_presets"><text name="presets_title">Formatos predefinidos</text><button name="preset_916_reel" label="9:16  Reel" /><button name="preset_11_square" label="1:1  Cuadrado" /><button name="preset_239_cine" label="2.39:1 Cine" /><button name="preset_current_window" label="Ventana" /></panel>

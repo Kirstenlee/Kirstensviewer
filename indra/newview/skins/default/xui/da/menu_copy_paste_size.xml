@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Copy Paste Size Menu"><menu_item_call name="psr_copy" label="Kopiér alt" /><menu_item_call name="size_copy" label="Kopiér størrelse" /><menu_item_call name="psr_paste" label="Indsæt alt" /><menu_item_call name="size_paste" label="Indsæt størrelse" /></toggleable_menu>

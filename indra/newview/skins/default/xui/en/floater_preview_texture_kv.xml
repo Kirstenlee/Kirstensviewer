@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_resize="true"
+ height="640"
+ layout="topleft"
+ min_height="480"
+ min_width="400"
+ name="preview_texture"
+ help_topic="preview_texture"
+ width="480">
+    <floater.string
+     name="Title">
+        Texture Preview: [NAME]
+    </floater.string>
+    <floater.string
+     name="Copy">
+        Copy To Inventory
+    </floater.string>
+
+    <!-- One custom-drawn view (kvtexpreview.cpp, KVTexView) holds the name, the image with its tools, the ratio chips, the
+         buttons and the details. It lays itself out to the size of the window; the pop-out button is added by
+         LLFloaterPopoutManager. -->
+    <kv_tex_view
+     follows="all"
+     height="618"
+     layout="topleft"
+     left="0"
+     name="tex_view"
+     top="22"
+     width="480" />
+
+    <!-- the three buttons keep the keep, discard and save logic of the classic window; they stay hidden and the view presses them -->
+    <button
+     height="20"
+     follows="left|top"
+     layout="topleft"
+     left="0"
+     name="Keep"
+     top="0"
+     visible="false"
+     width="20" />
+    <button
+     height="20"
+     follows="left|top"
+     layout="topleft"
+     left="0"
+     name="Discard"
+     top="0"
+     visible="false"
+     width="20" />
+    <button
+     height="20"
+     follows="left|top"
+     layout="topleft"
+     left="0"
+     name="save_tex_btn"
+     top="0"
+     visible="false"
+     width="20" />
+    <combo_box
+     allow_text_entry="true"
+     follows="left|top"
+     height="20"
+     layout="topleft"
+     left="0"
+     max_chars="20"
+     name="combo_aspect_ratio"
+     top="0"
+     visible="false"
+     width="20" />
+
+    <!-- the description and the typed ratio: the view puts these text boxes in their places -->
+    <line_editor
+     border_style="line"
+     border_thickness="1"
+     follows="left|top"
+     font="SansSerif"
+     height="22"
+     layout="topleft"
+     left="0"
+     max_length_bytes="127"
+     bg_color="0.02 0.04 0.07 1"
+     cursor_color="0.35 0.95 0.80 1"
+     text_color="0.91 0.93 0.97 1"
+     use_bg_color="true"
+     name="desc"
+     tab_stop="false"
+     top="0"
+     width="100" />
+    <line_editor
+     border_style="line"
+     border_thickness="1"
+     follows="left|top"
+     font="SansSerifSmall"
+     height="20"
+     layout="topleft"
+     left="0"
+     max_length_bytes="16"
+     bg_color="0.02 0.04 0.07 1"
+     cursor_color="0.35 0.95 0.80 1"
+     text_color="0.91 0.93 0.97 1"
+     use_bg_color="true"
+     name="ratio_edit"
+     label="w:h"
+     tab_stop="false"
+     top="0"
+     visible="false"
+     width="80" />
+</floater>

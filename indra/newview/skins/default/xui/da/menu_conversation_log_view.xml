@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_conversation_view"><menu_item_check name="sort_by_name" label="Sortér efter navn" /><menu_item_check name="sort_by_date" label="Sortér efter dato" /><menu_item_check name="sort_by_friends" label="Sortér venner øverst" /><menu_item_check name="show_blocked" label="Vis blokerede" /><menu_item_call name="view_nearby_chat_history" label="Vis historik for chat i nærheden..." /></toggleable_menu>

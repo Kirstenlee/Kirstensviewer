@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gltf asset editor"><layout_stack name="main_layout"><layout_panel name="transforms_panel"><text name="label position" tool_tip="位置（公尺）">位置（公尺）</text><text name="label size" tool_tip="大小（公尺）">尺寸（公尺）</text><text name="label rotation" tool_tip="旋轉（度）">旋轉（角度）</text><menu_button name="clipboard_pos_btn" tool_tip="貼上選項" /><menu_button name="clipboard_size_btn" tool_tip="貼上選項" /><menu_button name="clipboard_rot_btn" tool_tip="貼上選項" /></layout_panel></layout_stack></floater>

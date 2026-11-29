@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="material editor"><panel name="button_panel"><button name="save" label="儲存" /><button name="save_as" label="另存..." /><button name="cancel" label="取消" /><text name="unsaved_changes">有未儲存的變更</text><text name="total_upload_fee">上傳費用總計：L$ [FEE]</text></panel><string name="no_upload_fee_string">無上傳費用</string><string name="upload_fee_string">上傳費用 L$[FEE]</string><string name="material_override_title">編輯材料中</string></floater>

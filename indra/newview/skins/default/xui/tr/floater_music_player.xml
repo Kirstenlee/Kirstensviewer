@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="Medya Oynatıcı"><line_editor name="filter_entry" label="Başlık, sanatçı veya klasöre göre filtrele" /><line_editor name="url_entry" label="İnternet radyosu/yayın URL'si yapıştırın" tool_tip="İnternet radyosu / yayın URL'si yapıştırıp Enter'a basın" /></floater>

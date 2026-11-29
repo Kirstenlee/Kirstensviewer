@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_test_button"><button name="label_color_disabled_button" label="Выключено" label_selected="Выбрано" /><button name="highlight_color_button" label="Подсветить" /></floater>

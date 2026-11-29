@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview notecard" title="ノートカード："><floater.string name="no_object">このノートカードが含まれたオブジェクトが見つかりません。</floater.string><floater.string name="not_allowed">このノートを見る権限がありません。</floater.string><button name="Edit" label="編集…" /><button name="Save" label="保存" /><button name="Delete" label="削除" /><text_editor name="Notecard Editor">読み込み中…</text_editor><floater.string name="Title">ノートカードのプレビュー：[NAME]</floater.string></floater>

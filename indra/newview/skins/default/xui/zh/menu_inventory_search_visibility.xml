@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_search_visibility"><menu_item_check name="search_outfits" label="搜尋裝扮資料夾" /><menu_item_check name="search_trash" label="搜尋垃圾桶" /><menu_item_check name="search_library" label="搜尋資源庫" /><menu_item_check name="include_links" label="包含連結" /></toggleable_menu>
