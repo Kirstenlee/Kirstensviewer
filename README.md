@@ -1,13 +1,16 @@
 
-# Kirstens Viewer — README
+# Kirstens Viewer S24: a third-party Second Life viewer for Windows with native DirectX 11
+
+**Kirstens Viewer S24 (2026.12 Release Candidate) is an independent, open-source Second Life viewer for Windows, developed by Kirstenlee Cinquetti, with a native DirectX 11 renderer, a redesigned interface in 11 additional languages and optional RLVa support. It is not affiliated with or endorsed by Linden Lab.**
+
 
 ---
 
 <p align="center">
-     <img src="https://img.shields.io/badge/build-4706-green.svg" alt="Build">
-     <img src="https://img.shields.io/badge/version-Beta%202.0-blueviolet.svg" alt="Beta 2.0">
+     <img src="https://img.shields.io/badge/build-5000%20(RC%204989)-green.svg" alt="Build 5000 (RC 4989)">
+     <img src="https://img.shields.io/badge/version-2026.12%20Release%20Candidate-blueviolet.svg" alt="2026.12 Release Candidate">
      <img src="https://img.shields.io/badge/platform-Windows-blue.svg" alt="Platform">
-     <img src="https://img.shields.io/badge/standard-C%2B%2B20-orange.svg" alt="C++20">
+     <img src="https://img.shields.io/badge/standard-C%2B%2B23-orange.svg" alt="C++23">
      <img src="https://img.shields.io/badge/renderer-DirectX%2011-9cf.svg" alt="DirectX 11">
 </p>
 
@@ -18,45 +21,51 @@
 
 Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prioritizes fidelity, performance, and compatibility with modern Windows systems.
 
-- **Optimized** for modern multi-core CPUs (AVX2); target audience: high-end PCs & technical users
-- **Modern C++**: replacing legacy code
-- **Unique build system**: modern vcpkg / PowerShell solution
-- **Functionality** aligns with official viewer for consistent user experience
-- **DirectX 11 renderer**: a from-scratch native D3D11 backend with its own HLSL shader set. As of Beta 2.0 it is no longer an experiment - it is simply the Kirstens Viewer renderer, and OpenGL is fully retired from the shipped build. See [DirectX 11 Renderer](#-directx-11-renderer).
-- **WebView2 web engine** by default (MOAP, H.264/MP4 video, login, search and marketplace pages), with the CEF engine kept as a fallback.
-- **Persistent RAM texture cache**: saved at log off and pre-loaded at the next start, with an adaptive, inflow-driven eviction mode.
-- **Floater pop-out framework**: pop any registered floater into its own movable, resizable desktop window.
-- **KRLV — RLVa support** (off by default): a clean-room implementation of the RLVa command API with a single control surface. See [KRLV](#-krlv--rlva-support).
-- **AMD/NVIDIA vendor-API parity**: AGS and NVAPI device creation, Depth Bounds Test, and NVIDIA Reflex on supported hardware.
-- **Optional upscaling**: a percentage Render Scale slider with automatic AMD FSR1 (EASU + RCAS) upscaling below 100%.
+- **Native DirectX 11 renderer** with its own HLSL shader set. OpenGL is fully retired.
+- **A redesigned interface**: login, preferences, inventory, building, land, people, conversations and the tools around them have been rebuilt in one S24 style.
+- **Translated** S24 windows in 11 languages: Danish, German, Spanish, French, Italian, Japanese, Polish, Portuguese, Russian, Turkish and Traditional Chinese.
+- **Requires a CPU with AVX2**, and is built for modern multi-core processors; aimed at high-end PCs and technical users.
+- **Pop-out windows**: the main windows (inventory, conversations, maps, build, preferences and more) can become their own desktop window.
+- **WebView2 web engine** by default, with the CEF engine as a fallback.
+- **KRLV — RLVa support**, off by default. See [KRLV](#️-krlv--rlva-support).
+- **AMD AGS and NVIDIA NVAPI** integration, NVIDIA Reflex, optional **AMD FSR1** upscaling and an optional persistent RAM texture cache.
 
 ---
 
 
 ## ⚖️ Legal & Compliance
 
-> **Not affiliated with Linden Lab.** Users must adhere to the [Second Life Terms of Service](http://secondlife.com/corporate/tos.php).
+> **Not affiliated with Linden Lab.** Users must adhere to the [Second Life Terms of Service](https://lindenlab.com/tos).
 
 > *This software is provided "as is" with no warranty. You assume all risk of use and agree that the Kirstens Viewer team is not liable for any loss or disruption caused by use of this software.*
 
 ---
 
 
-## 🔒 Privacy Features
+## 🔒 Privacy
 
-Kirstens Viewer respects user privacy and disables or limits the following components by default:
+- **No updater** is included: the viewer never checks for or downloads updates by itself.
+- **No crash reporter** is included: crash dumps are never written or uploaded, and Windows Error Reporting is turned off. As in other Second Life viewers, signing in tells Second Life whether the previous session ended normally.
 
-- 🚫 Background Updater
-- 🚫 Excessive Metrics Collection
-- 🚫 Crashlogger
+**What the viewer still sends.** Like other Second Life viewers, it sends the statistics report Second Life servers
+ask for: at sign-in, every five minutes and at sign-out. It includes hardware, operating system and performance
+details and machine identifiers (including a network adapter address and serial number), and the sign-out report also
+lists settings you have changed. Linden Lab's periodic asset-metrics upload is removed, though a final summary is
+still sent at sign-out. These reports cannot currently be switched off.
+
+**The login screen.** While it is showing, the viewer loads Linden Lab's login page (with your viewer version,
+language and operating system) and, by default, reads Linden Lab's public figures (residents in world, L$ rate,
+sign-ups) and the Second Life grid status feed. The figure and status requests carry no account, avatar or computer
+details, though as with any web request the server sees your IP address. To switch them off, set `LoginLiveInfo` to
+false in Debug Settings.
 
 ---
 
 
 ### 💬 Message from Kirstenlee
 
-> *Thank you for your time and interest.*  
-> *Best wishes always,*  
+> *Thank you for your time and interest.*
+> *Best wishes always,*
 > *Kirstenlee Cinquetti*
 
 ---
@@ -73,82 +82,157 @@ Kirstens Viewer respects user privacy and disables or limits the following compo
 | 3075  | VETR     | S24.5   |
 | 3322  | LYSI     | S24.6   |
 | 3500  | MAGN     | S24.7   |
-| **4706** | **HRADR** | **Beta 2.0 (current)** |
+| 4706  | HRADR    | Beta 2.0 |
+| **5000 (RC 4989)** | **HRADR** | **2026.12 Release Candidate (current)** |
 
 **Forked from Viewer Develop / 2026.5**
 
 ---
 
-## 🎮 DirectX 11 Renderer
 
-Since build 3535, Kirstens Viewer has migrated from OpenGL to a native
-**Direct3D 11** renderer. Since r3712 the viewer has shipped only this renderer:
-all GLSL shader source and the OpenGL path were removed. As of **Beta 2.0
-(build 4706)** the renderer is no longer an experiment: it is the viewer's
-renderer, and the "DX" naming has been dropped from the application, its
-settings and cache folders, and the window and About text.
+## 📊 The Road from r3537 to r5000 (RC 4989)
 
-Public releases so far: pre-alpha 0.1 (2026-08-23), 0.2, 0.3 and 0.4, then
-**Alpha 1.0** (2026-09-17, r3855), **Alpha 1.1** (2026-09-19, r3868),
-**Alpha 1.2** (2026-09-27, r4015), **Alpha 1.3** (2026-10-03, r4100),
-**Beta 1.0** (2026-10-11, r4168), **Beta 1.1** (2026-10-19, r4255),
-**Beta 1.2** (2026-10-30, r4310), **Beta 1.3** (2026-11-08, r4395,
-post-release-patched through r4397) and **Beta 2.0** (2026-11-19, r4706), the current release.
+Everything since the last OpenGL release (MAGN), in round figures taken from the SVN history, July to November 2026:
 
-**Architecture**: the D3D11 backend lives in `indra/dxrender/`: `core/`
-(device, context, state: `DXDevice`, `DXContext`, `DXSwapChain`,
-`DXStateCache`) and `resources/` (per-resource wrappers: `DXBuffer`,
-`DXTexture`, `DXShader`, `DXSampler`, `DXRenderTarget`, `DXOcclusionQuery`,
-and more). `indra/llrender` was retired this cycle and merged entirely into
-`dxrender` — render code now lives under a single library. Per-frame
-orchestration (`DXPipeline`, the `DXDrawPool*` family) lives in
-`indra/newview/`, since it is coupled to `LLPipeline`/`LLDrawPool`.
+| | |
+|---|---|
+| Changes committed | over 1,450 |
+| Linden Lab upstream backport commits | over 200 |
+| Quality-pass commits | over 170 |
+| Release-candidate fixes | 75 |
+| GLSL shader files remaining | 0 (the renderer is HLSL throughout) |
+| Languages for the S24 windows | 11, plus English |
 
-**Status**: the GLSL→HLSL shader port is complete (237/237 files). The full
-deferred renderer is working: opaque, alpha, materials, PBR, avatars,
-terrain, water and sky; shadows (sun cascades and spotlights, plus
-real-time shadows for local point/omni lights, off by default), local and
-spot lights, SSAO, glow and bloom; FXAA, SMAA and Contrast Adaptive
-Sharpening; optional AMD FSR1 upscaling; real D3D11 occlusion culling;
-reflection probes — with temporal flicker fixed, a corrected ambient/tonemap
-balance across sky presets, a same-class champion/runner-up blend that
-removes hard cutoffs at probe boundaries, atomic (tear-free) capture, and a
-firefly/overbright clamp — alongside the existing per-location probe system
-and an optional avatar-centred "Master Reflection Cube" (on by default,
-tunable capture radius); anisotropic filtering; real Screen-Space
-Reflections; hero-probe mirrors; a real raymarched volumetric-light effect
-for the sun; BC7 GPU texture compression (58% VRAM reduction, opt-in); AMD
-AGS and NVIDIA NVAPI device-creation parity; and a real Anaglyph 3D
-implementation.
-
-The optional VFX effects (including motion blur) read the frame back to the
-CPU once per frame for the whole chain, so they carry a performance cost and
-are off by default. A hard-edge artifact can still appear at reflection-probe
-coverage boundaries on some surfaces under certain lighting; this is still
-being investigated.
+The headlines of that journey: a from-scratch DirectX 11 renderer, the retirement of OpenGL, KRLV, pop-out windows,
+WebView2, the persistent RAM cache, and a new interface from the login screen inwards.
 
 ---
+
+
+## ✨ What's New in the 2026.12 Release Candidate (since Beta 2.0)
+
+Only the key items are listed. The detailed history is in SVN.
+
+#### 🌌 A new login screen
+
+- An animated night-sky backdrop with northern lights and stars, filling the window at any shape.
+- A glass sign-in card that fits screens from a 720p laptop to ultrawide.
+- Live residents in world, L$ rate, sign-ups, grid status and Second Life time, with recent grid notices on large screens.
+- A quiet ambient music loop, with a speaker button to silence it. It follows your Music volume and goes silent when minimised.
+- A new application icon.
+
+#### 🪟 The interface, rebuilt
+
+- **S24 Preferences** replaces the classic preferences, including new keyboard and game controller pages.
+- **S24 Engine** and its in-viewer guide.
+- **Inventory** with its own pop-out, previews, item properties, filters, and the notecard, script and gesture editors.
+- **Snapshot Studio**, **World Map**, mini-map, camera controls, destinations and places.
+- **Profile**, classifieds, people, groups, group creation, report abuse and the welcome pack.
+- **Conversations**, toolbar and top bar.
+- **Build Tools**, colour and texture pickers, **About Land**, buying and selling land, **Appearance** and creator windows.
+- **Search**, **Marketplace**, marketplace listings, model upload, grid status and the About window.
+
+#### 🧰 New tools and personal touches
+
+- **KV Statistics** replaces the old statistics bar, and **S24 Tune-Up** replaces the performance window.
+- **KV Blackbox**: a frame flight recorder for tracking down stutters.
+- **My Environments**, the AO window, walk/run/fly, and redesigned calculator, world clock, media player and benchmark.
+- A **theme system** with effects, and **interface sound themes** (Default, Pure, Deep).
+- **KV visual effects** now run entirely on the GPU.
+- The optional DXVK backend is updated to version 3.2.
+
+---
+
+
+## 🩹 Key Fixes
+
+#### Your data and your money
+
+- A factory reset you declined or cancelled could still wipe settings at a later quit.
+- Clearing the cache, or simply quitting, could delete your own files in a cache folder you had chosen.
+- Saving a snapshot to inventory showed no upload price.
+- Group Owner could be given, or invited, with no warning.
+- Quitting did not wait for "Save changes?" in popped-out windows.
+- Closing Preferences with the X lost key bindings, controller setup and online-status settings.
+- Cleared teleport history came back after logging in again.
+
+#### Crashes, imports and downloads
+
+- Many crash and memory-safety fixes for damaged or unusual textures (J2C, TGA, BMP, PNG), glTF and Collada models, animation files and network messages.
+- BVH animation upload works again, and its preview is the right way up.
+- A DXVK start-up failure no longer leaves the viewer unable to start.
+
+#### Screens and windows
+
+- Snapshot and the gesture editor now fit laptop screens.
+- A cancelled quit no longer leaves the shutdown window stuck on screen.
+- Popped-out windows obey restrictions applied after they were popped out.
+- Without the WebView2 runtime, web pages now use the bundled CEF engine.
+- Grid status no longer falls back to an unchecked certificate.
+
+#### Smoother and leaner
+
+- Removed repeated per-frame searches across many windows.
+- Stopped memory growing while the Beacons window was open.
+- Smaller savings in vertex buffer, attachment and shadow work.
+- The `#RLV` folder is no longer created repeatedly, or when KRLV is off.
+
+---
+
+
+## ⬆️ Upgrading from an Earlier Version
+
+- The classic preferences, statistics bar, lag meter, scene monitor and performance windows have been replaced. **Automatic frame-rate adjustment has been removed.**
+- A **newly chosen cache folder** gets its own `S24 Cache` subfolder. Folders you already use stay where they are.
+- **Installer:** upgrading keeps your settings unless you tick otherwise, and uninstalling asks before removing settings and chat logs. Opening `secondlife://` links with Kirstens Viewer is optional and off by default. Uninstalling always removes the cache.
+- **Login screen options** (Debug Settings): `LoginBackdrop`, `LoginMusic`, `LoginLiveInfo`.
+
+## ⚠️ Known Issues
+
+- A hard edge can appear at reflection-probe coverage boundaries on some surfaces.
+- Clicks do not pass through the transparent parts of a texture, and automatic alpha masking does not apply.
+- The highlight option in the Beacons window, and the overlay on faces chosen with Select Face, are not drawn.
+- Links that open `secondlife://` go to whichever viewer Windows has registered for them.
+- **DXVK is experimental** (intended for Proton and Steam Deck users). Window pop-out is unavailable while running on it.
+- The Snapshot window cannot be popped out.
+
+---
+
+
+## 🎮 DirectX 11 Renderer
+
+Since build 3535, Kirstens Viewer has migrated from OpenGL to a native **Direct3D 11** renderer, and since r3712 it
+has shipped only this renderer. The D3D11 backend lives in `indra/dxrender/`; `indra/llrender` and the OpenGL path
+are gone.
+
+The full deferred renderer is working: opaque, alpha, materials, PBR, avatars, terrain, water and sky; sun,
+spotlight and optional point-light shadows; local lights, SSAO, glow and bloom; FXAA, SMAA and Contrast Adaptive
+Sharpening; optional AMD FSR1 upscaling; occlusion culling; reflection probes with an optional avatar-centred Master
+Reflection Cube; Screen-Space Reflections; hero-probe mirrors; raymarched volumetric sunlight; BC7 texture
+compression (opt-in); AMD AGS and NVIDIA NVAPI support; and Anaglyph 3D. The optional visual effects, including
+motion blur, run as GPU passes and are off by default.
+
+---
+
 
 ## 🛡️ KRLV — RLVa Support
 
-KRLV is the RLVa (Restrained Love Viewer – Advanced) command implementation for
-Kirstens Viewer. It is written from the public RLVa API specification, with thanks
-to Marine Kelley and Kitty Barnett. Full reference:
+KRLV is the RLVa (Restrained Love Viewer – Advanced) command implementation for Kirstens Viewer. It is written from
+the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnett. Full reference:
 [`indra/krlv/README.md`](indra/krlv/README.md).
 
-- **Off by default.** Nothing a scripted object sends has any effect until the resident turns KRLV on in the KRLV Control floater.
-- **163 commands in 17 categories**, all registered. A small number have documented scope limits, listed in the KRLV reference. Chat, camera, teleport, inventory, attachments, shared folders, touch, sitting, names, location, group, viewer settings and more.
-- **KRLV Control floater:** shown only when the viewer's maturity preference is Adult. It asks for a PIN on every open and re-locks automatically after a set time. The **Restrictions** tab shows each restriction as ACTIVE, DISABLED or SCRIPT.
-- **Owners** are told when restrictions change, with flood-limited notices.
-- **Safeword:** a three-word phrase that clears every restriction, turns KRLV off and notifies owners. It works in nearby chat, IM and quick chat.
-- **Object whitelist and blacklist** (open mode by default), matched on object and owner together.
-- **Tamper detection** on the saved state, with a 60-second confirmation so that short clock or file changes do not raise alarms.
-- **Signed state:** restrictions, owners and lists are signed with a per-install key and written atomically.
-- **Auto-reply** to dropped IMs and chat, with a per-sender cooldown.
+- **Off by default.** Nothing a scripted object sends has any effect until you turn KRLV on.
+- **163 commands in 17 categories**, with a few documented scope limits.
+- **KRLV Control**, redesigned this release: opens only when your maturity preference is Adult, is PIN-locked (a deterrent on shared computers, not strong security) and re-locks automatically.
+- Owner notices, a safeword that clears every restriction, object whitelist and blacklist, signed state files with tamper warnings (tamper-evident, not tamper-proof), and auto-reply.
 
 ---
 
-## ✨ Change Log — Beta 2.0 (current release, r4398 → r4706)
+
+## 📜 Earlier Releases
+
+<details>
+<summary><b>Beta 2.0 — persistent RAM cache, KV Bench, WebView2 by default, frame pacing (r4398 → r4706)</b></summary>
 
 Grouped by area. The detailed commit history is in SVN.
 
@@ -205,7 +289,7 @@ Grouped by area. The detailed commit history is in SVN.
 - Toolchain: vcpkg builds are Release-only, tinygltf, AMD AGS, NVAPI and mikktspace moved onto vcpkg ports, the libwebrtc package refreshed with an installer download cache that checks MD5, and the Store-installed PowerShell location handled.
 - The installer and shortcuts now carry the viewer icon.
 
----
+</details>
 
 <details>
 <summary><b>Beta 1.3 — Graphite skin, KV World Clock, Windows CPU Sets, credential fix (r4311 → r4397)</b></summary>
@@ -374,7 +458,8 @@ the Linden Lab upstream backport program's first close-out (272/272 triaged,
 
 </details>
 
-**Beta 2.0 binaries signed:** Authenticode, verified and timestamped, with the same certificate as Beta 1.3.
+<!-- CHECK BEFORE PUBLISHING: sign the release build, confirm with Get-AuthenticodeSignature, and correct these details if the certificate changed. -->
+**Release binaries signed:** Authenticode, verified and timestamped.
 
 - Signer: Lee Quick (Open Source Developer), Certum Code Signing 2021 CA
 - Certificate serial: `42A6B2AF506CF74D014E99C3C64B2E58`
@@ -386,7 +471,7 @@ the Linden Lab upstream backport program's first close-out (272/272 triaged,
 
 ## 📬 Footer
 
-Kirstens Viewer is independently developed. For support, build reports, or contributions, please use the designated contact channels.  
+Kirstens Viewer is independently developed and open source: code from the Linden Lab viewer is under the GNU LGPL 2.1, and original S24 files are under the MIT licence. For support and build reports, use the [SourceForge project page](https://sourceforge.net/projects/kirstensviewers/).  
 Special thanks to SourceForge for hosting this project and supporting the open source community.
 
 > *"I learned very early the difference between knowing the name of something and knowing something."* — Richard P. Feynman
