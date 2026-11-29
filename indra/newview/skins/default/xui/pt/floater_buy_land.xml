@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy land" title="COMPRAR TERRENO">
 	<floater.string name="can_resell">
 		Pode ser revendida.
@@ -101,10 +101,10 @@ suporta [AMOUNT2] objetos
 		objetos não incluídos
 	</floater.string>
 	<floater.string name="info_price_string">
-		L$ [PRICE]
+L$ [PRICE]
 (L$ [PRICE_PER_SQM]/m²)
 [SOLD_WITH_OBJECTS]
-	</floater.string>
+</floater.string>
 	<floater.string name="insufficient_land_credits">
 		O grupo [GROUP] precisará de fundos suficientes de terras
 contribuídas para cobrir este lote antes da aquisição se completar.
@@ -160,11 +160,11 @@ contribuídas para cobrir este lote antes da aquisição se completar.
 	<text name="covenant_text">
 		Você deve concordar com o Corretor da Propriedade:
 	</text>
-	<text name="covenant_timestamp_text"/>
+	<text name="covenant_timestamp_text" />
 	<text_editor name="covenant_editor">
 		Carregando...
 	</text_editor>
-	<check_box label="Eu concordo com as definições do Corretor feitas acima." name="agree_covenant" left="-330"/>
+	<check_box label="Eu concordo com as definições do Corretor feitas acima." name="agree_covenant" left="-330" />
 	<text name="info_parcel_label">
 		Lote:
 	</text>
@@ -190,7 +190,7 @@ contribuídas para cobrir este lote antes da aquisição se completar.
 	<text name="error_message">
 		Algo ainda não está correto.
 	</text>
-	<button label="Ir para a página da web" name="error_web" width="150"/>
+	<button label="Ir para a página da web" name="error_web" width="150" />
 	<text name="account_action">
 		Evoluir sua conta para membro Premium
 	</text>
@@ -198,9 +198,9 @@ contribuídas para cobrir este lote antes da aquisição se completar.
 		Somente membros Premium podem possuir terra.
 	</text>
 	<combo_box name="account_level">
-		<combo_box.item label="US$9.95/mês, pagamento mensal" name="US$9.95/month,billedmonthly"/>
-		<combo_box.item label="US$7,50/mês, pagamento trimestral" name="US$7.50/month,billedquarterly"/>
-		<combo_box.item label="US$6.00/mês, pagamento trimestral" name="US$6.00/month,billedannually"/>
+		<combo_box.item label="US$9.95/mês, pagamento mensal" name="US$9.95/month,billedmonthly" />
+		<combo_box.item label="US$7,50/mês, pagamento trimestral" name="US$7.50/month,billedquarterly" />
+		<combo_box.item label="US$6.00/mês, pagamento trimestral" name="US$6.00/month,billedannually" />
 	</combo_box>
 	<text name="land_use_action">
 		Aumente sua taxa de locação de terra para US$ 40/mês.
@@ -227,7 +227,7 @@ Este lote mede 512 m².
 	<text name="currency_balance">
 		Você tem L$2,100.
 	</text>
-	<check_box label="Subtrair [AMOUNT] m² da minha contribuição." name="remove_contribution"/>
-	<button label="Adquirir" name="buy_btn"/>
-	<button label="Cancelar" name="cancel_btn"/>
+	<check_box label="Subtrair [AMOUNT] m² da minha contribuição." name="remove_contribution" />
+	<button label="Adquirir" name="buy_btn" />
+	<button label="Cancelar" name="cancel_btn" />
 </floater>

@@ -853,9 +853,8 @@ std::set<U32> LLOcclusionCullingGroup::sPendingQueries;
 
 // S24: the free-list pool that used to live here (1024-at-a-time growth via
 // DXOcclusionQuery::genQueries()) moved into DXOcclusionQuery itself
-// (acquire()/release()) - llhudnametag.cpp/llvoicevisualizer.cpp/
-// llscenemonitor.cpp all call these same two static methods directly too,
-// so they shared this exact pool already; it's now a single real
+// (acquire()/release()) - llhudnametag.cpp/llvoicevisualizer.cpp
+// call these same two static methods directly too, so they shared this exact pool already; it's now a single real
 // implementation instead of this one plus DXOcclusionQuery's own internal
 // handle bookkeeping duplicating the same shape.
 U32 LLOcclusionCullingGroup::getNewOcclusionQueryObjectName()

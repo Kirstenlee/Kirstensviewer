@@ -954,8 +954,7 @@ void LLViewerObjectList::update(LLAgent& agent)
 		// Self/control avatars are permanently excluded from Task #283 Phase 2 dispatch (gAgent
 		// coupling, cross-object hazards - see idleUpdatePreamble()'s comment) and always run
 		// their full idleUpdate() serially, unchanged. Ordinary avatars only run
-		// idleUpdatePreamble() here (it has its own unsynchronized shared-counter hazard,
-		// LLPerfStats::tunedAvatars++/-- inside updateTooSlow(), so it must stay serial) -
+		// idleUpdatePreamble() here (updateTooSlow() is kept serial) -
 		// survivors are collected for the separate parallel updateCharacter() dispatch below.
 		static std::vector<LLVOAvatar*> avatar_dispatch_list;
 		avatar_dispatch_list.clear();

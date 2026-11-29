@@ -327,7 +327,7 @@ public:
     // small avatar-facing camera into avatar->mImpostor.
     static void profileAvatar(LLPipeline& pipeline, LLVOAvatar* avatar, bool profile_attachments = false);
     // S24: polls profileAvatar()'s per-attachment async GPU queries - call once per frame
-    // from LLFloaterPerformance::draw(); cheap no-op when nothing is pending.
+    // from S24 Tune-Up's draw; cheap no-op when nothing is pending.
     static void pollAttachmentProfiles();
     static void generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool preview_avatar = false, bool for_profile = false, LLViewerObject* specific_attachment = nullptr);
 
