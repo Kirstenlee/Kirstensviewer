@@ -51,6 +51,9 @@ public:
     LLFolderViewItem * createFolderViewItem(LLInvFVBridge * bridge);
 
     void onRemoveItemFreshness(const LLUUID& item_id);
+
+    // [S24] bumped whenever an inbox view's freshness or parent may have changed; keys the cached fresh count
+    static U32 sFreshGeneration;
 };
 
 
@@ -67,7 +70,9 @@ public:
     };
 
     LLInboxFolderViewFolder(const Params& p);
+    ~LLInboxFolderViewFolder();
 
+    void addToFolder(LLFolderViewFolder* folder);
     void addItem(LLFolderViewItem* item);
     void draw();
 
@@ -79,7 +84,7 @@ public:
     void deFreshify();
 
     bool isFresh() const { return mFresh; }
-    void setFresh(bool is_fresh)  { mFresh = is_fresh; }
+    void setFresh(bool is_fresh)  { mFresh = is_fresh; ++LLInboxInventoryPanel::sFreshGeneration; }
 
 protected:
     bool mFresh;
@@ -99,6 +104,7 @@ public:
     };
 
     LLInboxFolderViewItem(const Params& p);
+    ~LLInboxFolderViewItem();
 
     void addToFolder(LLFolderViewFolder* folder);
     bool handleDoubleClick(S32 x, S32 y, MASK mask);
@@ -111,7 +117,7 @@ public:
     void deFreshify();
 
     bool isFresh() const { return mFresh; }
-    void setFresh(bool is_fresh)  { mFresh = is_fresh; }
+    void setFresh(bool is_fresh)  { mFresh = is_fresh; ++LLInboxInventoryPanel::sFreshGeneration; }
 
 protected:
     bool mFresh;

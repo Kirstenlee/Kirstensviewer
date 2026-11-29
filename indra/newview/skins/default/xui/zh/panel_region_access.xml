@@ -51,7 +51,7 @@
 				<columns label="名稱" name="name"/>
 				<columns label="上次登入日期" name="last_login_date"/>
 				<columns label="遭禁日期" name="ban_date"/>
-				<columns label="封鎖者：" name="bannedby"/>
+				<columns label="執行禁入者：" name="bannedby"/>
 			</name_list>
 			<button label="新增…" name="add_banned_avatar_btn"/>
 			<button label="移除…" name="remove_banned_avatar_btn"/>

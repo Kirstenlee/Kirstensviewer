@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="world_map">
 	<panel.string name="Loading">
 		Wird geladen...
@@ -24,12 +24,8 @@
 	<panel.string name="world_map_northeast">
 		NO
 	</panel.string>
-	<panel.string name="world_map_southwest">
-		SW
-	</panel.string>
-	<panel.string name="world_map_northwest">
-		NW
-	</panel.string>
+	<panel.string name="world_map_southwest">SW</panel.string>
+	<panel.string name="world_map_northwest">NW</panel.string>
 	<panel.string name="world_map_person">
 		1 Person
 	</panel.string>
@@ -54,10 +50,6 @@
 	<text label="NO" name="floater_map_northeast" text="NO">
 		NO
 	</text>
-	<text label="SW" name="floater_map_southwest" text="SW">
-		SW
-	</text>
-	<text label="NW" name="floater_map_northwest" text="NW">
-		NW
-	</text>
+	<text label="SW" name="floater_map_southwest" text="SW">SW</text>
+	<text label="NW" name="floater_map_northwest" text="NW">NW</text>
 </panel>

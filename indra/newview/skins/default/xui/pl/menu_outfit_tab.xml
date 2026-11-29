@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Outfit">
 	<menu_item_call label="Załóż - Zastąp obecny strój" name="wear_replace" />
 	<menu_item_call label="Załóż - Dodaj do obecnego stroju" name="wear_add" />
@@ -6,4 +6,4 @@
 	<menu_item_call label="Edytuj strój" name="edit" />
 	<menu_item_call label="Zmień nazwę stroju" name="rename" />
 	<menu_item_call label="Usuń strój" name="delete" />
-</context_menu>
+<menu_item_call name="thumbnail" label="Obraz..." /><menu_item_call name="favorites_add" label="Dodaj do ulubionych" /><menu_item_call name="favorites_remove" label="Usuń z ulubionych" /><menu_item_call name="save" label="Zapisz w tym stroju" /></context_menu>

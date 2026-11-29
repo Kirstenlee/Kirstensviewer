@@ -184,6 +184,10 @@ extern LLHLSLShader         gIrradianceGenProgram;
 extern LLHLSLShader         gEquirectProjectProgram;
 // S24 : un-mirrors one captured cube face before storage - see flipXF.hlsl.
 extern LLHLSLShader         gFlipXProgram;
+// [S24] login backdrop (kvloginbackdrop.cpp): the reduced-size sky, and the pass that paints it on the login panel.
+// Optional: neither failing to build counts as a shader failure.
+extern LLHLSLShader         gLoginBackdropSkyProgram;
+extern LLHLSLShader         gLoginBackdropProgram;
 extern LLHLSLShader         gGlowCombineFXAAProgram;
 extern LLHLSLShader         gDebugProgram;
 enum NormalDebugShaderVariant : S32
@@ -281,10 +285,25 @@ extern LLHLSLShader         gSMAAEdgeDetectProgram[4];
 extern LLHLSLShader         gSMAABlendWeightsProgram[4];
 extern LLHLSLShader         gSMAANeighborhoodBlendProgram[4];
 extern LLHLSLShader         gCASProgram;
-extern LLHLSLShader         gCASLegacyGammaProgram;
 extern LLHLSLShader         gFSR1RcasProgram;
-extern LLHLSLShader         gFSR1RcasLegacyGammaProgram;
 extern LLHLSLShader         gFSR1EasuProgram;
+
+// KV Effects: each effect as an in-engine pixel pass (see kveffectsgpu.cpp); edge glow takes three
+enum KVEffectProgram
+{
+    KVFX_DESATURATE,
+    KVFX_INVERT,
+    KVFX_RGB_CONTROL,
+    KVFX_CEL_SHADE,
+    KVFX_VIGNETTE,
+    KVFX_NIGHT_VISION,
+    KVFX_EDGE_MAP,
+    KVFX_EDGE_BLUR,
+    KVFX_EDGE_GLOW,
+    KVFX_MOTION_BLUR,
+    KVFX_COUNT
+};
+extern LLHLSLShader         gKVEffectProgram[KVFX_COUNT];
 extern LLHLSLShader         gDeferredPostNoDoFProgram;
 extern LLHLSLShader         gDeferredPostNoDoFNoiseProgram;
 extern LLHLSLShader         gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
@@ -338,7 +357,6 @@ extern LLHLSLShader         gDeferredSkyLineProgram;
 extern LLHLSLShader         gDeferredGalacticBandProgram;
 extern LLHLSLShader         gDeferredFullbrightShinyProgram;
 extern LLHLSLShader         gHUDFullbrightShinyProgram;
-extern LLHLSLShader         gNormalMapGenProgram;
 extern LLHLSLShader         gDeferredGenBrdfLutProgram;
 // S24: loop-free analytic fallback for gDeferredGenBrdfLutProgram - see
 // LLPipeline::createLUTBuffers()'s comment. Compiled eagerly (cheap, no

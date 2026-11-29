@@ -37,6 +37,13 @@ class LLFloaterSearch:
         void onOpen(const LLSD& key) override;
         void onClose(bool app_quitting) override;
 
+        // [S24] for the drawn frame (kvwebframe.cpp): chips are Everything, People, Places, Groups, Events,
+        // Destinations, Land, Classifieds
+        void runSearch(S32 chip, const std::string& query);
+        S32 searchSerial() const { return mSearchSerial; }
+        S32 shownChip() const { return mShownChip; }
+        const std::string& shownQuery() const { return mShownQuery; }
+
     private:
         LLFloaterSearch(const LLSD& key);
         ~LLFloaterSearch();
@@ -45,4 +52,7 @@ class LLFloaterSearch:
 
         std::set<std::string> mSearchType;
         std::set<std::string> mCollectionType;
+        std::string mShownQuery;
+        S32 mShownChip = 0;
+        S32 mSearchSerial = 0;
 };

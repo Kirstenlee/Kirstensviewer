@@ -1,17 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="avatar_list_item">
-	<string name="FormatSeconds">
-		[COUNT]s
-	</string>
-	<string name="FormatMinutes">
-		[COUNT]m
-	</string>
+	<string name="FormatSeconds">[COUNT] s</string>
+	<string name="FormatMinutes">[COUNT] m</string>
 	<string name="FormatHours">
 		[COUNT]t
 	</string>
-	<string name="FormatDays">
-		[COUNT]d
-	</string>
+	<string name="FormatDays">[COUNT] d</string>
 	<string name="FormatWeeks">
 		[COUNT]u
 	</string>
@@ -21,10 +15,10 @@
 	<string name="FormatYears">
 		[COUNT]å
 	</string>
-	<text name="avatar_name" value="(henter)"/>
-	<icon name="permission_edit_theirs_icon" tool_tip="Du kan redigere denne vens objekter"/>
-	<icon name="permission_edit_mine_icon" tool_tip="Denne ven kan redigere, slette eller tage dine objekter"/>
-	<icon name="permission_map_icon" tool_tip="Denne ven kan finde dig på kortet"/>
-	<icon name="permission_online_icon" tool_tip="Denne ven kan se når du er online"/>
-	<button name="profile_btn" tool_tip="Vis profil"/>
-</panel>
+	<text name="avatar_name" value="(henter)" />
+	<icon name="permission_edit_theirs_icon" tool_tip="Du kan redigere denne vens objekter" />
+	<icon name="permission_edit_mine_icon" tool_tip="Denne ven kan redigere, slette eller tage dine objekter" />
+	<icon name="permission_map_icon" tool_tip="Denne ven kan finde dig på kortet" />
+	<icon name="permission_online_icon" tool_tip="Denne ven kan se når du er online" />
+	<button name="profile_btn" tool_tip="Vis profil" />
+<output_monitor name="speaking_indicator" tool_tip="Stemmelydstyrke" /><button name="info_btn" tool_tip="Flere oplysninger" /></panel>

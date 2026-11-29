@@ -28,18 +28,28 @@
 #pragma once
 
 #include "llfloater.h"
+#include "llframetimer.h"
+#include "llviewermediaobserver.h"
 
 class LLMediaCtrl;
 
 class LLFloaterAvatarWelcomePack:
-    public LLFloater
+    public LLFloater,
+    public LLViewerMediaObserver
 {
     friend class LLFloaterReg;
+
+    public:
+        // S24 : fetch the page (again)
+        void loadPage();
+        void draw() override;
+        void handleMediaEvent(LLPluginClassMedia* self, EMediaEvent event) override;
 
     private:
         LLFloaterAvatarWelcomePack(const LLSD& key);
         ~LLFloaterAvatarWelcomePack();
         bool postBuild() override;
 
-        LLMediaCtrl* mAvatarPicker;
+        LLMediaCtrl* mAvatarPicker = nullptr;
+        LLFrameTimer mLoadTimer;
 };

@@ -40,6 +40,7 @@ void audio_update_listener();
 void audio_update_wind(bool force_update = true);
 void audio_update_stream_metadata();
 void audio_update_equalizer(); // S24 - Update FMOD equalizer
+void kv_apply_ui_sound_theme(); // [S24] KVUISoundTheme: Linden's interface sounds or ours
 
 class LLViewerAudio : public LLSingleton<LLViewerAudio>
 {

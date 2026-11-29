@@ -1,23 +1,23 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Outfit">
 	<menu name="New Clothes" label="Nouveaux vêtements">
-		<menu_item_call name="New Skirt" label="Nouvelle jupe"/>
-		<menu_item_call name="New Underpants" label="Nouveaux sous-vêtements"/>
-		<menu_item_call name="New Undershirt" label="Nouveau maillot de corps"/>
-		<menu_item_call name="New Shirt" label="Nouvelle chemise"/>
-		<menu_item_call name="New Pants" label="Nouveau pantalon"/>
-		<menu_item_call name="New Tattoo" label="Nouveau tatouage"/>
-		<menu_item_call name="New Physics" label="Nouvelle physique"/>
-		<menu_item_call name="New Jacket" label="Nouvelle veste"/>
-		<menu_item_call name="New Shoes" label="Nouvelles chaussures"/>
-		<menu_item_call name="New Gloves" label="Nouveaux gants"/>
-		<menu_item_call name="New Alpha" label="Nouveau Alpha"/>
-		<menu_item_call name="New Socks" label="Nouvelles chaussettes"/>
+		<menu_item_call name="New Skirt" label="Nouvelle jupe" />
+		<menu_item_call name="New Underpants" label="Nouveaux sous-vêtements" />
+		<menu_item_call name="New Undershirt" label="Nouveau maillot de corps" />
+		<menu_item_call name="New Shirt" label="Nouvelle chemise" />
+		<menu_item_call name="New Pants" label="Nouveau pantalon" />
+		<menu_item_call name="New Tattoo" label="Nouveau tatouage" />
+		<menu_item_call name="New Physics" label="Nouvelle physique" />
+		<menu_item_call name="New Jacket" label="Nouvelle veste" />
+		<menu_item_call name="New Shoes" label="Nouvelles chaussures" />
+		<menu_item_call name="New Gloves" label="Nouveaux gants" />
+		<menu_item_call name="New Alpha" label="Nouveau Alpha" />
+		<menu_item_call name="New Socks" label="Nouvelles chaussettes" />
 	</menu>
 	<menu name="New Body Parts" label="Nouvelles parties du corps">
-		<menu_item_call name="New Hair" label="Nouvelle coiffure"/>
-		<menu_item_call name="New Eyes" label="Nouveaux yeux"/>
-		<menu_item_call name="New Shape" label="Nouvelle forme"/>
-		<menu_item_call name="New Skin" label="Nouvelle peau"/>
+		<menu_item_call name="New Hair" label="Nouvelle coiffure" />
+		<menu_item_call name="New Eyes" label="Nouveaux yeux" />
+		<menu_item_call name="New Shape" label="Nouvelle forme" />
+		<menu_item_call name="New Skin" label="Nouvelle peau" />
 	</menu>
-</context_menu>
+<menu_item_call name="wear_replace" label="Remplacer la tenue actuelle" /><menu_item_call name="wear_add" label="Ajouter à la tenue actuelle" /><menu_item_call name="take_off" label="Retirer de la tenue actuelle" /><menu_item_call name="edit" label="Modifier la tenue" /><menu_item_call name="rename" label="Renommer la tenue" /><menu_item_call name="delete" label="Supprimer la tenue" /><menu_item_call name="thumbnail" label="Image..." /><menu_item_call name="favorites_add" label="Ajouter aux favoris" /><menu_item_call name="favorites_remove" label="Retirer des favoris" /><menu_item_call name="save" label="Enregistrer dans cette tenue" /></context_menu>

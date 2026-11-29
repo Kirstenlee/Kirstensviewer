@@ -235,9 +235,9 @@ float3 calcPointLightOrSpotLight(float3 light_col, float3 npos, float3 diffuse, 
                 float gtdenom = 2 * nh;
                 float gt = max(0, min(gtdenom * nv / vh, gtdenom * da / vh));
 
-                if (nh > 0.0)
+                if (nh > 0.0 && da > 0.0)
                 {
-                    float scol = fres*lightFunc.Sample(lightFuncSampler, float2(nh, spec.a)).r*gt / (nh*da);
+                    float scol = fres*lightFunc.SampleLevel(lightFuncSampler, float2(nh, spec.a), 0).r*gt / (nh*da);
                     float3 speccol = lit*scol*light_col.rgb*spec.rgb;
                     speccol = clamp(speccol, float3(0, 0, 0), float3(1, 1, 1));
                     col += speccol;
@@ -462,7 +462,7 @@ PSOutput main(PSInput IN)
             float gtdenom = 2 * nh;
             float gt = max(0,(min(gtdenom * nv / vh, gtdenom * nl / vh)));
 
-            float scol = shadow*fres*lightFunc.Sample(lightFuncSampler, float2(nh, glossiness)).r*gt/(nh*nl);
+            float scol = shadow*fres*lightFunc.SampleLevel(lightFuncSampler, float2(nh, glossiness), 0).r*gt/(nh*nl);
             color.rgb += lit*scol*sunlit_linear.rgb*spec.rgb;
         }
 

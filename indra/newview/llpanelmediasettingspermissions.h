@@ -68,6 +68,10 @@ private:
     LLCheckBoxCtrl* mPermsGroupControl;
     LLCheckBoxCtrl* mPermsWorldInteract;
     LLCheckBoxCtrl* mPermsWorldControl;
+
+    // [S24] What the name box was last set from; null/empty matches its initial blank state.
+    LLUUID mShownGroupID;
+    std::string mShownGroupName;
 };
 
 #endif  // LL_LLPANELMEDIAMEDIASETTINGSPERMISSIONS_H

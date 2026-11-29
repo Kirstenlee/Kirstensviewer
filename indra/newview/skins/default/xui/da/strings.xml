@@ -1,11 +1,9 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <strings>
 	<string name="CAPITALIZED_APP_NAME">
 		SECOND LIFE
 	</string>
-	<string name="SUPPORT_SITE">
-		Second Life Support Portal
-	</string>
+	<string name="SUPPORT_SITE">Second Life supportportal</string>
 	<string name="StartupDetectingHardware">
 		Detekterer hardware...
 	</string>
@@ -219,9 +217,9 @@ Prøv at logge på om lidt igen.
 Prøv venligst om lidt igen.
 	</string>
 	<string name="LogoutFailedPendingLogin">
-		The region was logging in another session.
-Please try logging in again in a minute.
-	</string>
+Regionen var ved at logge en anden session på.
+Prøv at logge på igen om et minut.
+</string>
 	<string name="LogoutFailedLoggingOut">
 		Region har lukket sidste session ned.
 Prøv venligst om lidt igen.
@@ -263,9 +261,7 @@ Prøv venligst om lidt igen.
 	<string name="TestingDisconnect">
 		Tester frakobling af klient
 	</string>
-	<string name="TooltipPerson">
-		Person
-	</string>
+	<string name="TooltipPerson">Person</string>
 	<string name="TooltipNoName">
 		(intet navn)
 	</string>
@@ -302,13 +298,11 @@ Prøv venligst om lidt igen.
 	<string name="TooltipFlagNoScripts">
 		Ingen Scripts
 	</string>
-	<string name="TooltipLand">
-		Land:
-	</string>
+	<string name="TooltipLand">Land:</string>
 	<string name="TooltipMustSingleDrop">
 		Kun et enkelt element kan trækkes ind her
 	</string>
-	<string name="TooltipPrice" value="L$[BELØB]:"/>
+	<string name="TooltipPrice" value="L$[BELØB]:" />
 	<string name="TooltipHttpUrl">
 		Klik for at se denne hjemmeside
 	</string>
@@ -363,7 +357,7 @@ Prøv venligst om lidt igen.
 	<string name="TooltipSLAPP">
 		Klik for at starte secondlife:// kommando
 	</string>
-	<string name="CurrentURL" value=" Nuværende URL: [CurrentURL]"/>
+	<string name="CurrentURL" value=" Nuværende URL: [CurrentURL]" />
 	<string name="SLurlLabelTeleport">
 		Teleportér til
 	</string>
@@ -376,9 +370,7 @@ Prøv venligst om lidt igen.
 	<string name="SLappAgentUnmute">
 		Fjern sluk
 	</string>
-	<string name="SLappAgentIM">
-		IM
-	</string>
+	<string name="SLappAgentIM">Send besked</string>
 	<string name="SLappAgentPay">
 		Betal
 	</string>
@@ -502,15 +494,9 @@ Prøv venligst om lidt igen.
 	<string name="root">
 		rod
 	</string>
-	<string name="lsl2 script">
-		LSL2 script
-	</string>
-	<string name="lsl bytecode">
-		LSL bytecode
-	</string>
-	<string name="tga texture">
-		tga texture
-	</string>
+	<string name="lsl2 script">LSL2-script</string>
+	<string name="lsl bytecode">LSL-bytekode</string>
+	<string name="tga texture">tga-tekstur</string>
 	<string name="body part">
 		kropsdel
 	</string>
@@ -529,27 +515,19 @@ Prøv venligst om lidt igen.
 	<string name="jpeg image">
 		jpeg billede
 	</string>
-	<string name="animation">
-		animation
-	</string>
+	<string name="animation">animation</string>
 	<string name="gesture">
 		bevægelse
 	</string>
-	<string name="simstate">
-		simstate
-	</string>
+	<string name="simstate">simstate</string>
 	<string name="favorite">
 		favorit
 	</string>
-	<string name="symbolic link">
-		link
-	</string>
+	<string name="symbolic link">link</string>
 	<string name="symbolic folder link">
 		link til mappe
 	</string>
-	<string name="mesh">
-		mesh
-	</string>
+	<string name="mesh">mesh</string>
 	<string name="settings">
 		indstillinger
 	</string>
@@ -679,9 +657,7 @@ Prøv venligst om lidt igen.
 	<string name="anim_express_open_mouth">
 		Åben mund
 	</string>
-	<string name="anim_peace">
-		Peace
-	</string>
+	<string name="anim_peace">Fred</string>
 	<string name="anim_point_you">
 		Peg på andre
 	</string>
@@ -775,18 +751,14 @@ Prøv venligst om lidt igen.
 	<string name="texture_loading">
 		Indlæser...
 	</string>
-	<string name="worldmap_offline">
-		Offline
-	</string>
+	<string name="worldmap_offline">Offline</string>
 	<string name="worldmap_item_tooltip_format">
 		[AREA] m² L$[PRICE]
 	</string>
 	<string name="worldmap_results_none_found">
 		Ingen fundet.
 	</string>
-	<string name="Ok">
-		OK
-	</string>
+	<string name="Ok">Ok</string>
 	<string name="Premature end of file">
 		Fil slutter for tidligt
 	</string>
@@ -859,9 +831,7 @@ Prøv venligst om lidt igen.
 	<string name="SIM_ACCESS_MATURE">
 		Mature
 	</string>
-	<string name="SIM_ACCESS_ADULT">
-		Adult
-	</string>
+	<string name="SIM_ACCESS_ADULT">Voksent</string>
 	<string name="SIM_ACCESS_DOWN">
 		logget af
 	</string>
@@ -979,9 +949,7 @@ Prøv venligst om lidt igen.
 	<string name="skirt">
 		Nederdel
 	</string>
-	<string name="alpha">
-		Alpha
-	</string>
+	<string name="alpha">Alfa</string>
 	<string name="tattoo">
 		Tatovering
 	</string>
@@ -1090,9 +1058,7 @@ Prøv venligst om lidt igen.
 	<string name="next">
 		Næste
 	</string>
-	<string name="ok">
-		OK
-	</string>
+	<string name="ok">Ok</string>
 	<string name="GroupNotifyGroupNotice">
 		Gruppe besked
 	</string>
@@ -1168,43 +1134,43 @@ Prøv venligst om lidt igen.
 	<string name="Unconstrained">
 		Ikke låst
 	</string>
-	<string name="no_transfer" value=" (ikke overdragbar)"/>
-	<string name="no_modify" value=" (ikke redigere)"/>
-	<string name="no_copy" value=" (ikke kopiere)"/>
-	<string name="worn" value=" (båret)"/>
-	<string name="link" value=" (link)"/>
-	<string name="broken_link" value=" (brudt link)"/>
+	<string name="no_transfer" value=" (ikke overdragbar)" />
+	<string name="no_modify" value=" (ikke redigere)" />
+	<string name="no_copy" value=" (ikke kopiere)" />
+	<string name="worn" value=" (båret)" />
+	<string name="link" value=" (link)" />
+	<string name="broken_link" value=" (brudt link)" />
 	<string name="LoadingContents">
 		Henter indhold...
 	</string>
 	<string name="NoContents">
 		Intet indhold
 	</string>
-	<string name="WornOnAttachmentPoint" value=" (båret på [ATTACHMENT_POINT])"/>
-	<string name="ActiveGesture" value="[GESLABEL] (aktiv)"/>
-	<string name="Chat Message" value="Chat :"/>
-	<string name="Sound" value=" Lyd : "/>
-	<string name="Wait" value=" --- Vent : "/>
-	<string name="AnimFlagStop" value=" Stop Animation :   "/>
-	<string name="AnimFlagStart" value=" Start Animation :   "/>
-	<string name="Wave" value=" Vink "/>
-	<string name="GestureActionNone" value="Ingen"/>
-	<string name="HelloAvatar" value=" Hej, avatar! "/>
-	<string name="ViewAllGestures" value=" Se alle &gt;&gt;"/>
-	<string name="GetMoreGestures" value="Få mere &gt;&gt;"/>
-	<string name="Animations" value=" Animationer,"/>
-	<string name="Calling Cards" value=" Visitkort,"/>
-	<string name="Clothing" value=" Tøj,"/>
-	<string name="Gestures" value=" Bevægelser,"/>
-	<string name="Landmarks" value=" Landemærker,"/>
-	<string name="Notecards" value=" Note,"/>
-	<string name="Objects" value=" Objekter,"/>
-	<string name="Scripts" value=" Scripts,"/>
-	<string name="Sounds" value=" Lyde,"/>
-	<string name="Textures" value=" Teksturer,"/>
-	<string name="Snapshots" value=" Fotos,"/>
-	<string name="No Filters" value="Nej "/>
-	<string name="Since Logoff" value=" - Siden log ud"/>
+	<string name="WornOnAttachmentPoint" value=" (båret på [ATTACHMENT_POINT])" />
+	<string name="ActiveGesture" value="[GESLABEL] (aktiv)" />
+	<string name="Chat Message" value="Chat :" />
+	<string name="Sound" value=" Lyd : " />
+	<string name="Wait" value=" --- Vent : " />
+	<string name="AnimFlagStop" value=" Stop Animation :   " />
+	<string name="AnimFlagStart" value=" Start Animation :   " />
+	<string name="Wave" value=" Vink " />
+	<string name="GestureActionNone" value="Ingen" />
+	<string name="HelloAvatar" value=" Hej, avatar! " />
+	<string name="ViewAllGestures" value=" Se alle &gt;&gt;" />
+	<string name="GetMoreGestures" value="Få mere &gt;&gt;" />
+	<string name="Animations" value=" Animationer," />
+	<string name="Calling Cards" value=" Visitkort," />
+	<string name="Clothing" value=" Tøj," />
+	<string name="Gestures" value=" Bevægelser," />
+	<string name="Landmarks" value=" Landemærker," />
+	<string name="Notecards" value=" Note," />
+	<string name="Objects" value=" Objekter," />
+	<string name="Scripts" value=" Scripts," />
+	<string name="Sounds" value=" Lyde," />
+	<string name="Textures" value=" Teksturer," />
+	<string name="Snapshots" value=" Fotos," />
+	<string name="No Filters" value="Nej " />
+	<string name="Since Logoff" value=" - Siden log ud" />
 	<string name="InvFolder My Inventory">
 		Min beholdning
 	</string>
@@ -1223,9 +1189,7 @@ Prøv venligst om lidt igen.
 	<string name="InvFolder Landmarks">
 		Landemærker
 	</string>
-	<string name="InvFolder Scripts">
-		Scripts
-	</string>
+	<string name="InvFolder Scripts">Scripts</string>
 	<string name="InvFolder Clothing">
 		Tøj
 	</string>
@@ -1283,9 +1247,7 @@ Prøv venligst om lidt igen.
 	<string name="InvFolder Accessories">
 		Tilbehør
 	</string>
-	<string name="InvFolder Meshes">
-		Meshes
-	</string>
+	<string name="InvFolder Meshes">Meshes</string>
 	<string name="InvFolder Friends">
 		Venner
 	</string>
@@ -1301,9 +1263,7 @@ Prøv venligst om lidt igen.
 	<string name="Stone">
 		Sten
 	</string>
-	<string name="Metal">
-		Metal
-	</string>
+	<string name="Metal">Metal</string>
 	<string name="Glass">
 		Glas
 	</string>
@@ -1511,15 +1471,11 @@ Prøv venligst om lidt igen.
 	<string name="NotAgeVerified">
 		Ikke alders-checket
 	</string>
-	<string name="Center 2">
-		Center 2
-	</string>
+	<string name="Center 2">Centrum 2</string>
 	<string name="Top Right">
 		Øverst højre
 	</string>
-	<string name="Top">
-		Top
-	</string>
+	<string name="Top">Øverst</string>
 	<string name="Top Left">
 		Øverst venstre
 	</string>
@@ -1595,38 +1551,30 @@ Prøv venligst om lidt igen.
 	<string name="GroupsNone">
 		ingen
 	</string>
-	<string name="Group" value=" (gruppe)"/>
+	<string name="Group" value=" (gruppe)" />
 	<string name="Unknown">
 		(ukendt)
 	</string>
-	<string name="SummaryForTheWeek" value="Opsummering for denne uge, begyndende med "/>
-	<string name="NextStipendDay" value=". Næste stipendie dag er "/>
-	<string name="GroupIndividualShare" value="                      Gruppe     Individuel Delt"/>
-	<string name="GroupColumn" value="Gruppe"/>
-	<string name="Balance">
-		Balance
-	</string>
+	<string name="SummaryForTheWeek" value="Opsummering for denne uge, begyndende med " />
+	<string name="NextStipendDay" value=". Næste stipendie dag er " />
+	<string name="GroupIndividualShare" value="                      Gruppe     Individuel Delt" />
+	<string name="GroupColumn" value="Gruppe" />
+	<string name="Balance">Saldo</string>
 	<string name="Credits">
 		Kredit
 	</string>
 	<string name="Debits">
 		Debet
 	</string>
-	<string name="Total">
-		Total
-	</string>
+	<string name="Total">I alt</string>
 	<string name="NoGroupDataFound">
 		Ingen gruppedata fundet for gruppe
 	</string>
 	<string name="IMParentEstate">
 		overordnet estate
 	</string>
-	<string name="IMMainland">
-		mainland
-	</string>
-	<string name="IMTeen">
-		teen
-	</string>
+	<string name="IMMainland">mainland</string>
+	<string name="IMTeen">teen</string>
 	<string name="RegionInfoError">
 		fejl
 	</string>
@@ -1774,9 +1722,7 @@ Prøv venligst om lidt igen.
 	<string name="ATTACH_LPEC">
 		Venstre bryst
 	</string>
-	<string name="ATTACH_HUD_CENTER_2">
-		HUD Center 2
-	</string>
+	<string name="ATTACH_HUD_CENTER_2">HUD centrum 2</string>
 	<string name="ATTACH_HUD_TOP_RIGHT">
 		HUD Øverst til højre
 	</string>
@@ -1786,9 +1732,7 @@ Prøv venligst om lidt igen.
 	<string name="ATTACH_HUD_TOP_LEFT">
 		HUD Øverst til venstre
 	</string>
-	<string name="ATTACH_HUD_CENTER_1">
-		HUD Center 1
-	</string>
+	<string name="ATTACH_HUD_CENTER_1">HUD centrum 1</string>
 	<string name="ATTACH_HUD_BOTTOM_LEFT">
 		HUD Nederst til venstre
 	</string>
@@ -1834,9 +1778,9 @@ Prøv venligst om lidt igen.
 	<string name="RegionNoCovenantOtherOwner">
 		Der er ingen regler for dette estate. Land på dette estate sælges af estate ejeren, ikke af Linden Lab.  Kontakt venligst estate ejeren for detaljer om salg.
 	</string>
-	<string name="covenant_last_modified" value="Sidst rettet: "/>
-	<string name="none_text" value=" (ingen) "/>
-	<string name="never_text" value=" (aldrig) "/>
+	<string name="covenant_last_modified" value="Sidst rettet: " />
+	<string name="none_text" value=" (ingen) " />
+	<string name="never_text" value=" (aldrig) " />
 	<string name="GroupOwned">
 		Gruppe ejet
 	</string>
@@ -1885,9 +1829,7 @@ Prøv venligst om lidt igen.
 	<string name="InvOfferDecline">
 		Du afslår [DESC] fra &lt;nolink&gt;[NAME]&lt;/nolink&gt;.
 	</string>
-	<string name="GroupMoneyTotal">
-		Total
-	</string>
+	<string name="GroupMoneyTotal">I alt</string>
 	<string name="GroupMoneyBought">
 		købt
 	</string>
@@ -1906,9 +1848,7 @@ Prøv venligst om lidt igen.
 	<string name="GroupMoneyPaidPrizeForEvent">
 		betalte prisen for event
 	</string>
-	<string name="GroupMoneyBalance">
-		Balance
-	</string>
+	<string name="GroupMoneyBalance">Saldo</string>
 	<string name="GroupMoneyCredits">
 		Kredit
 	</string>
@@ -2015,9 +1955,7 @@ Forventet .wav, .tga, .bmp, .jpg, .jpeg, or .bvh
 	<string name="Any Category">
 		Enhver kategori
 	</string>
-	<string name="Shopping">
-		Shopping
-	</string>
+	<string name="Shopping">Indkøb</string>
 	<string name="Land Rental">
 		Land til leje
 	</string>
@@ -2036,9 +1974,7 @@ Forventet .wav, .tga, .bmp, .jpg, .jpeg, or .bvh
 	<string name="Wanted">
 		Søges
 	</string>
-	<string name="Service">
-		Service
-	</string>
+	<string name="Service">Service</string>
 	<string name="Personal">
 		Personlig
 	</string>
@@ -2048,15 +1984,11 @@ Forventet .wav, .tga, .bmp, .jpg, .jpeg, or .bvh
 	<string name="Linden Location">
 		Linden sted
 	</string>
-	<string name="Adult">
-		Adult
-	</string>
+	<string name="Adult">Voksent</string>
 	<string name="Arts&amp;Culture">
 		Kunst &amp; kultur
 	</string>
-	<string name="Business">
-		Business
-	</string>
+	<string name="Business">Erhverv</string>
 	<string name="Educational">
 		Uddannelse
 	</string>
@@ -2449,9 +2381,7 @@ Hvis du bliver ved med at modtage denne besked, kontakt venligst [SUPPORT_SITE].
 	<string name="more bustle">
 		Mere tournure
 	</string>
-	<string name="Chaplin">
-		Chaplin
-	</string>
+	<string name="Chaplin">Chaplin</string>
 	<string name="Cheek Bones">
 		Kindben
 	</string>
@@ -2611,9 +2541,7 @@ Hvis du bliver ved med at modtage denne besked, kontakt venligst [SUPPORT_SITE].
 	<string name="Eyelash Length">
 		Længde øjenvipper
 	</string>
-	<string name="Eyeliner">
-		Eyeliner
-	</string>
+	<string name="Eyeliner">Eyeliner</string>
 	<string name="Eyeliner Color">
 		Eyeliner farve
 	</string>
@@ -2908,9 +2836,7 @@ Hvis du bliver ved med at modtage denne besked, kontakt venligst [SUPPORT_SITE].
 	<string name="Lip Width">
 		Læbebredde
 	</string>
-	<string name="Lipgloss">
-		Lipgloss
-	</string>
+	<string name="Lipgloss">Lipgloss</string>
 	<string name="Lipstick">
 		Læbestift
 	</string>
@@ -3181,9 +3107,7 @@ Hvis du bliver ved med at modtage denne besked, kontakt venligst [SUPPORT_SITE].
 	<string name="Open Right">
 		Åben til højre
 	</string>
-	<string name="Orange">
-		Orange
-	</string>
+	<string name="Orange">Orange</string>
 	<string name="Out">
 		Ud
 	</string>
@@ -3244,9 +3168,7 @@ Hvis du bliver ved med at modtage denne besked, kontakt venligst [SUPPORT_SITE].
 	<string name="Pigtails">
 		Rottehaler
 	</string>
-	<string name="Pink">
-		Pink
-	</string>
+	<string name="Pink">Lyserød</string>
 	<string name="Pinker">
 		Mere pink
 	</string>
@@ -3454,9 +3376,7 @@ Hvis du bliver ved med at modtage denne besked, kontakt venligst [SUPPORT_SITE].
 	<string name="Socks Length">
 		Strømper - længde
 	</string>
-	<string name="Soulpatch">
-		Soulpatch
-	</string>
+	<string name="Soulpatch">Fipskæg</string>
 	<string name="Sparse">
 		Sparsomt
 	</string>
@@ -3691,9 +3611,7 @@ Hvis du bliver ved med at modtage denne besked, kontakt venligst [SUPPORT_SITE].
 	<string name="IM_to_label">
 		Til
 	</string>
-	<string name="IM_moderator_label">
-		(Moderator)
-	</string>
+	<string name="IM_moderator_label">(Moderator)</string>
 	<string name="Saved_message">
 		(Gemt [LONG_TIMESTAMP])
 	</string>
@@ -3869,9 +3787,7 @@ Læs mere på https://second.life/scripted-agents.
 	<string name="group_role_owners">
 		Ejere
 	</string>
-	<string name="group_member_status_online">
-		Online
-	</string>
+	<string name="group_member_status_online">Online</string>
 	<string name="uploading_abuse_report">
 		Uploader...
   
@@ -4057,7 +3973,7 @@ Krænkelsesanmeldelse
 	<string name="texture_load_dimensions_error">
 		Kan ikke hente billeder større end  [WIDTH]*[HEIGHT]
 	</string>
-	<string name="words_separator" value=","/>
+	<string name="words_separator" value="," />
 	<string name="server_is_down">
 		Desværre er noget gået galt.
 
@@ -4124,9 +4040,7 @@ Krænkelsesanmeldelse
 	<string name="Notices">
 		Beskeder
 	</string>
-	<string name="Chat" value=" Chat : ">
-		Chat
-	</string>
+	<string name="Chat" value=" Chat : ">Chat</string>
 	<string name="DeleteItems">
 		Slet valgte genstande?
 	</string>
@@ -4480,4 +4394,89 @@ Prøv at omkrandse stien til editor med anførselstegn.
 	<string name="ParticleHiding">
 		Skjuler partikler
 	</string>
-</strings>
+<string name="PermYes">Ja</string><string name="PermNo">Nej</string><string name="InvFolder Favorites">Mine favoritter</string><string name="InvFolder favorites">Mine favoritter</string><string name="ATTACH_LEFT_PEC">Venstre bryst</string><string name="ATTACH_RIGHT_PEC">Højre bryst</string><string name="MuteAvatar">Blokér</string><string name="UnmuteObject">Fjern blokering</string><string name="UnmuteAvatar">Fjern blokering</string><string name="LocationCtrlForSaleTooltip">Køb dette land</string><string name="Left">Venstre</string><string name="Right">Højre</string><string name="Up">Op</string><string name="Down">Ned</string><string name="Command_AboutLand_Label">Om land</string><string name="Command_Appearance_Label">Sæt</string><string name="Command_Build_Label">Byg</string><string name="Command_Gestures_Label">Bevægelser</string><string name="Command_Inventory_Label">Beholdning</string><string name="Command_Map_Label">Kort</string><string name="Command_MiniMap_Label">Minikort</string><string name="Command_Places_Label">Steder</string><string name="Command_Preferences_Label">Indstillinger</string><string name="Command_Profile_Label">Profil</string><string name="Command_Report_Abuse_Label">Anmeld</string><string name="Command_Search_Label">Søg</string><string name="Command_Snapshot_Label">Foto</string><string name="Command_Speak_Label">Tal</string><string name="Command_Preferences_Tooltip">Indstillinger</string><string name="Command_Report_Abuse_Tooltip">Anmeld</string><string name="Preview">Vis</string><string name="Pathfinding_Object_Attr_None">Ingen</string><string name="snapshot_quality_low">Lav</string><string name="snapshot_quality_high">Høj</string><string name="Recent_Experiences_Tab">Seneste</string><string name="ExperiencePermissionShort4">Vedhæft</string><string name="ExperiencePermissionShort11">Teleportér</string><string name="ExperiencePermissionShort16">Sid</string><string name="loading_chat_logs">Henter...</string><string name="Default">Standard</string><string name="sky">Himmel</string><string name="water">Vand</string><string name="StartupRequireDriverUpdate">Initialisering af grafikken mislykkedes. Opdater din grafikdriver!</string><string name="BuildConfig">Buildkonfiguration [BUILD_CONFIG]</string><string name="AboutPosition">
+Du er ved [POSITION_LOCAL_0,number,1], [POSITION_LOCAL_1,number,1], [POSITION_LOCAL_2,number,1] i [REGION] på &lt;nolink&gt;[HOSTNAME]&lt;/nolink&gt;
+SLURL: &lt;nolink&gt;[SLURL]&lt;/nolink&gt;
+(globale koordinater [POSITION_0,number,1], [POSITION_1,number,1], [POSITION_2,number,1])
+[SERVER_VERSION]
+[SERVER_RELEASE_NOTES_URL]
+</string><string name="AboutSystem">
+CPU: [CPU]
+Hukommelse: [MEMORY_MB] MB
+OS-build: [OS_VERSION]
+GPU-producent: [GRAPHICS_CARD_VENDOR]
+GPU-model: [GRAPHICS_CARD]
+</string><string name="AboutDriver">Version af Windows-grafikdriver: [GRAPHICS_DRIVER_VERSION]</string><string name="AboutOGL">Grafik-API: [OPENGL_VERSION]</string><string name="AboutSettings">
+Vinduesstørrelse: [WINDOW_WIDTH]x[WINDOW_HEIGHT]
+Justering af skriftstørrelse: [FONT_SIZE_ADJUSTMENT]pt
+Skalering af brugerflade: [UI_SCALE]
+Tegneafstand: [DRAW_DISTANCE]m
+Båndbredde: [NET_BANDWITH]kbit/s
+LOD-faktor: [LOD_FACTOR]
+Gengivelseskvalitet: [RENDER_QUALITY]
+Teksturhukommelse: [TEXTURE_MEMORY]MB
+Diskcache: [DISK_CACHE_INFO]
+</string><string name="AboutOSXHiDPI">HiDPI-skærmtilstand: [HIDPI]</string><string name="AboutLibs">
+J2C-dekoderversion: [J2C_VERSION]
+Lyddriverversion: [AUDIO_DRIVER_VERSION]
+[LIBCEF_VERSION]
+LibVLC-version: [LIBVLC_VERSION]
+Stemmeserverversion: [VOICE_VERSION]
+</string><string name="AboutTraffic">Tabte pakker: [PACKETS_LOST,number,0]/[PACKETS_IN,number,0] ([PACKETS_PCT,number,1]%)</string><string name="ErrorFetchingServerReleaseNotesURL">Fejl ved hentning af URL til serverens udgivelsesnoter.</string><string name="BuildConfiguration">Buildkonfiguration</string><string name="Fullbright">Fullbright (gammel)</string><string name="LoginRequestSeedCapGrant">Anmoder om regionsfunktioner...</string><string name="LoginRetrySeedCapGrant">Anmoder om regionsfunktioner, forsøg [NUMBER]...</string><string name="CertInvalid">Certifikatet kunne ikke indlæses. Kontakt administratoren af dit grid.</string><string name="CertAllocationFailure">Kunne ikke allokere openssl-hukommelse til certifikatet.</string><string name="AgniGridLabel">Second Life Main Grid (Agni)</string><string name="AditiGridLabel">Second Life Beta Test Grid (Aditi)</string><string name="AgniGridLabelShort">Agni (produktion)</string><string name="AditiGridLabelShort">Aditi (beta)</string><string name="LoginFailed">
+"Logon blev ikke gennemført på grund af systemproblemer. Prøv igen om nogle få minutter.
+Hvis du mener, at det er en fejl, så kontakt Support på https://support.secondlife.com"
+</string><string name="PacificTime">Pacific-tid</string><string name="LoginFailedAuthenticationMFARequired">
+Indtast en ny token fra din app til multifaktorgodkendelse for at fortsætte med at logge på.
+Hvis du mener, at det er en fejl, så kontakt support@secondlife.com
+</string><string name="Antique">Antik</string><string name="Badtrip">Dårligt trip</string><string name="BlackAndWhite">Sort og hvid</string><string name="Colors1970">70'er-farver</string><string name="Intense">Intens</string><string name="Newspaper">Avispapir</string><string name="Sepia">Sepia</string><string name="Spotlight">Spotlys</string><string name="Video">Video</string><string name="Autocontrast">Autokontrast</string><string name="LensFlare">Linserefleks</string><string name="Miniature">Miniature</string><string name="Toycamera">Legetøjskamera</string><string name="Blownhighlights">Udbrændte højlys</string><string name="Softfocus">Blød fokus</string><string name="Brighten">Lysere</string><string name="Cartoon">Tegneserie</string><string name="Darken">Mørkere</string><string name="Edges">Glødende kanter</string><string name="Focus">Centerfokus</string><string name="Heatwave">Hedebølge</string><string name="Julesverne">Jules Verne</string><string name="Lightleak">Lyslæk</string><string name="Linearize">Lineariser</string><string name="Negative">Negativ</string><string name="Overcast">Overskyet</string><string name="Posterize">Posterisér</string><string name="Rotatecolors180">Farveskift</string><string name="Sharpen">Skarphed</string><string name="Thematrix">The Matrix</string><string name="ReorderClothingTooltip">Træk for at ændre rækkefølgen af lag, eller brug pilene</string><string name="TooltipTooManyWearables">Du kan ikke tage en mappe på, der indeholder mere end [AMOUNT] genstande.  Du kan ændre denne grænse i Avanceret &gt; Vis debug valg &gt; WearFolderLimit.</string><string name="TooltipSLIcon">Dette linker til en side på det officielle domæne SecondLife.com eller LindenLab.com.</string><string name="TooltipOutboxDragToWorld">Du kan ikke rezze genstande fra mappen Marketplace Listings</string><string name="TooltipOutboxWorn">Du kan ikke lægge genstande, du har på, i mappen Marketplace Listings</string><string name="TooltipOutboxFolderLevels">Dybden af indlejrede mapper overstiger [AMOUNT]. Reducér dybden af mapper i mapper; læg om nødvendigt genstande i en boks.</string><string name="TooltipOutboxTooManyFolders">Antallet af undermapper overstiger [AMOUNT]. Reducér antallet af mapper i din annonce; læg om nødvendigt genstande i en boks.</string><string name="TooltipOutboxTooManyObjects">Antallet af genstande overstiger [AMOUNT]. Hvis du vil sælge mere end [AMOUNT] genstande i én annonce, skal du lægge nogle af dem i en boks.</string><string name="TooltipOutboxTooManyStockItems">Antallet af lagergenstande overstiger [AMOUNT].</string><string name="TooltipOutboxCannotDropOnRoot">Du kan kun slippe genstande eller mapper på fanerne ALL eller UNASSOCIATED. Vælg en af disse faner, og flyt dine genstande eller mapper igen.</string><string name="TooltipOutboxNoTransfer">Et eller flere af disse objekter kan ikke sælges eller overdrages</string><string name="TooltipOutboxNotInInventory">Du kan kun sætte genstande fra din beholdning på marketplace</string><string name="TooltipOutboxLinked">Du kan ikke sætte linkede genstande eller mapper på marketplace</string><string name="TooltipOutboxCallingCard">Du kan ikke sætte visitkort på marketplace</string><string name="TooltipOutboxDragActive">Du kan ikke flytte en aktiv annonce</string><string name="TooltipOutboxCannotMoveRoot">Du kan ikke flytte rodmappen for marketplace-annoncer</string><string name="TooltipOutboxMixedStock">Alle genstande i en lagermappe skal have samme type og tilladelse</string><string name="TooltipOutfitNotInInventory">Du kan kun lægge genstande eller sæt fra din egen beholdning i "My outfits"</string><string name="TooltipCantCreateOutfit">En eller flere genstande kan ikke bruges i "My outfits"</string><string name="TooltipCantMoveOutfitIntoOutfit">Du kan ikke flytte et sæt ind i et andet sæt</string><string name="TooltipDragOntoOwnChild">Du kan ikke flytte en mappe ind i dens undermappe</string><string name="TooltipDragOntoSelf">Du kan ikke flytte en mappe ind i sig selv</string><string name="TooltipEmail">Klik for at skrive en e-mail</string><string name="SLappAgentRemoveFriend">Fjernelse af ven</string><string name="TooltipNotecardNotAllowedTypeDrop">
+Genstande af denne type kan ikke vedhæftes
+noter i denne region.
+</string><string name="TooltipNotecardOwnerRestrictedDrop">
+Kun genstande med ubegrænsede
+tilladelser for 'næste ejer'
+kan vedhæftes noter.
+</string><string name="TooltipTextureRestrictedDrop">
+Kun teksturer med ubegrænsede
+tilladelser til kopiering og overdragelse
+er tilladt.
+</string><string name="ServerUnavailable">Tjenesten er ikke tilgængelig.</string><string name="AvatarNameMultiple">(flere)</string><string name="AssetUploadServerUnreacheble">Tjenesten kan ikke nås.</string><string name="AssetUploadServerDifficulties">Serveren har uventede problemer.</string><string name="AssetUploadServerUnavaliable">Tjenesten er ikke tilgængelig, eller upload fik timeout.</string><string name="AssetUploadRequestInvalid">
+Fejl i uploadanmodningen.  Besøg
+http://secondlife.com/support for at få hjælp til at løse problemet.
+</string><string name="SettingValidationError">Validering mislykkedes ved import af indstillingerne [NAME]</string><string name="SettingImportFileError">Kunne ikke åbne filen [FILE]</string><string name="SettingParseFileError">Kunne ikke åbne filen [FILE]</string><string name="SettingTranslateError">Kunne ikke konvertere den gamle windlight [NAME]</string><string name="settings blob">indstillinger</string><string name="render material">materiale</string><string name="AvatarDoNotDisturb">Forstyr ikke</string><string name="multiple_textures">Flere</string><string name="use_texture">Brug tekstur</string><string name="manip_hint1">Bevæg musemarkøren over linealen</string><string name="manip_hint2">for at fastgøre til gitteret</string><string name="NearbyChatTitle">Chat i nærheden</string><string name="NearbyChatLabel">(Chat i nærheden)</string><string name="ScriptTakeMoneyCaution">Objektet '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' vil have fuld adgang til din konto med Linden Dollars. Hvis du giver adgang, kan det når som helst trække penge fra din konto eller tømme kontoen helt, løbende og uden yderligere advarsler.</string><string name="PrivilegedLandAccessCaution">Objektet '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' vil have privilegeret adgang til dit land. Hvis du giver adgang, kan det sælge dit land uden yderligere advarsler.</string><string name="AdditionalPermissionsRequestHeader">Hvis du giver adgang til din konto, giver du også objektet lov til at:</string><string name="TeleportYourAgent">Teleportere dig</string><string name="ManageEstateSilently">Administrere dine estates i stilhed</string><string name="ChangeYourDefaultAnimations">Ændre dine standardanimationer</string><string name="ForceSitAvatar">Tvinge din avatar til at sidde</string><string name="ChangeEnvSettings">Ændre dine miljøindstillinger</string><string name="PrivilegedLandAccess">Sælge land på dine vegne.</string><string name="UseGameControlInputs">Bruge input fra gamepad.</string><string name="NotConnected">Ikke forbundet</string><string name="AgentNameSubst">(Dig)</string><string name="SilentlyManageEstateAccess">Undertrykke advarsler, når estatets adgangslister administreres</string><string name="OverrideYourAnimations">Erstatte dine standardanimationer</string><string name="ScriptReturnObjects">Returnere objekter på dine vegne</string><string name="UnknownScriptPermission">(ukendt)!</string><string name="png_image_files">PNG-billeder</string><string name="save_texture_image_files">Targa- eller PNG-billeder</string><string name="script_files">Scripts</string><string name="dictionary_files">Ordbøger</string><string name="Validator_InvalidNumericString">Ugyldig numerisk streng: "[STR]"</string><string name="Validator_ShouldNotBeMinus">Ugyldigt starttegn: '[CH]' (må ikke være et minus)</string><string name="Validator_ShouldNotBeMinusOrZero">Ugyldigt starttegn: '[CH]' (må hverken være et minus eller et nul)</string><string name="Validator_ShouldBeDigit">Ugyldigt tegn [NR]: '[CH]' (må kun være et ciffer)</string><string name="Validator_ShouldBeDigitOrDot">Ugyldigt tegn [NR]: '[CH]' (må kun være et ciffer eller et decimaltegn)</string><string name="Validator_ShouldBeDigitOrAlpha">Ugyldigt tegn [NR]: '[CH]' (må kun være et ciffer eller et alfanumerisk ASCII-tegn)</string><string name="Validator_ShouldBeDigitOrAlphaOrSpace">Ugyldigt tegn [NR]: '[CH]' (må kun være et ciffer, et alfanumerisk ASCII-tegn eller et mellemrum)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunct">Ugyldigt tegn [NR]: '[CH]' (må kun være et ciffer, et alfanumerisk ASCII-tegn eller et tegnsætningstegn)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunctNotSpace">Ugyldigt tegn [NR]: '[CH]' (må kun være et ciffer, et alfanumerisk ASCII-tegn eller et tegnsætningstegn uden mellemrum)</string><string name="Validator_ShouldBeDigitNotSpace">Ugyldigt tegn [NR]: '[CH]' (må kun være et ciffer uden mellemrum)</string><string name="Validator_ShouldBeASCII">Ugyldigt tegn [NR]: '[CH]' (må kun være et ASCII-tegn)</string><string name="Validator_ShouldBeNewLineOrASCIINoPipe">Tegnet [CH] på position [NR] skal være et ASCII-tegn, der kan udskrives (ikke lodret streg), eller et linjeskift</string><string name="universal">Universel</string><string name="universal_not_worn">Universel ikke i brug</string><string name="create_new_universal">Opret ny universel</string><string name="BodyPartsEnhancedSkeleton">Udvidet skelet</string><string name="InventoryNoMatchingRecentItems">Fandt du ikke det, du søgte? Prøv [secondlife:///app/inventory/filters Vis filtre].</string><string name="InventoryNoMatchingFavorites">Du har ikke markeret nogen genstande som favoritter.</string><string name="MarketplaceNoListing">Du har ingen annoncer endnu.</string><string name="MarketplaceNoMatchingItems">Ingen genstande fundet. Kontrollér stavningen af din søgning, og prøv igen.</string><string name="InventorySingleFolderEmpty">Mappen er tom.</string><string name="InventorySingleFolderNoMatches">Ingen resultater.</string><string name="InventoryNoMaterial">Du har ikke en kopi af dette materiale i din beholdning</string><string name="InventoryInboxNoItems">Dine køb fra Marketplace vises her. Du kan derefter trække dem ind i din beholdning for at bruge dem.</string><string name="InventoryPlayAnimationTooltip">Åbn et vindue med afspilningsmuligheder.</string><string name="InventoryPlayGestureTooltip">Udfør den valgte bevægelse i verdenen.</string><string name="InventoryPlaySoundTooltip">Åbn et vindue med afspilningsmuligheder.</string><string name="InventoryOutboxNotMerchantTitle">Alle kan sælge genstande på Marketplace.</string><string name="InventoryOutboxNotMerchant">Hvis du vil være sælger, skal du [[MARKETPLACE_CREATE_STORE_URL] oprette en butik på Marketplace].</string><string name="InventoryOutboxNoItemsTitle">Din udbakke er tom.</string><string name="InventoryOutboxNoItems">Træk mapper til dette område, og klik på "Send til Marketplace" for at sætte dem til salg på [[MARKETPLACE_DASHBOARD_URL] Marketplace].</string><string name="InventoryOutboxInitializingTitle">Initialiserer Marketplace.</string><string name="InventoryOutboxInitializing">Vi henter din konto i [[MARKETPLACE_CREATE_STORE_URL] Marketplace-butikken].</string><string name="InventoryOutboxErrorTitle">Fejl fra Marketplace.</string><string name="InventoryOutboxError">[[MARKETPLACE_CREATE_STORE_URL] Marketplace-butikken] returnerer fejl.</string><string name="InventoryMarketplaceError">
+Der opstod en fejl ved åbning af Marketplace-annoncer.
+Hvis du fortsat får denne meddelelse, så kontakt Second Life support for at få hjælp på http://support.secondlife.com
+</string><string name="InventoryMarketplaceConnectionError">
+Marketplace-annoncer kunne ikke oprette forbindelse.
+Hvis du fortsat får denne meddelelse, så kontakt Second Life support for at få hjælp på http://support.secondlife.com
+</string><string name="InventoryMarketplaceConnectionErrorReason">
+Marketplace-annoncer kunne ikke oprette forbindelse. Årsag: [REASON]
+Hvis du fortsat får denne meddelelse, så kontakt Second Life support for at få hjælp på http://support.secondlife.com
+</string><string name="InventoryMarketplaceListingsNoItemsTitle">Din mappe med Marketplace-annoncer er tom.</string><string name="InventoryMarketplaceListingsNoItems">Træk mapper til dette område for at sætte dem til salg på [[MARKETPLACE_DASHBOARD_URL] Marketplace].</string><string name="InventoryItemsCount">( [ITEMS_COUNT] genstande )</string><string name="Marketplace Validation Warning Stock">lagermappen skal ligge i en versionsmappe</string><string name="Marketplace Validation Error Mixed Stock">: Fejl: alle genstande i en lagermappe skal være uden kopiering og af samme type</string><string name="Marketplace Validation Error Subfolder In Stock">: Fejl: en lagermappe kan ikke indeholde undermapper</string><string name="Marketplace Validation Warning Empty">: Advarsel: mappen indeholder ingen genstande</string><string name="Marketplace Validation Warning Create Stock">: Advarsel: opretter lagermappe</string><string name="Marketplace Validation Warning Create Version">: Advarsel: opretter versionsmappe</string><string name="Marketplace Validation Warning Move">: Advarsel: flytter genstande</string><string name="Marketplace Validation Warning Delete">: Advarsel: mappens indhold er overført til lagermappen; fjerner den tomme mappe</string><string name="Marketplace Validation Error Stock Item">: Fejl: genstande uden kopiering skal ligge i en lagermappe</string><string name="Marketplace Validation Warning Unwrapped Item">: Advarsel: genstande skal ligge i en versionsmappe</string><string name="Marketplace Validation Error">: Fejl:</string><string name="Marketplace Validation Warning">: Advarsel:</string><string name="Marketplace Validation Error Empty Version">: Advarsel: en versionsmappe skal indeholde mindst 1 genstand</string><string name="Marketplace Validation Error Empty Stock">: Advarsel: en lagermappe skal indeholde mindst 1 genstand</string><string name="Marketplace Validation No Error">Ingen fejl eller advarsler at rapportere</string><string name="Marketplace Error None">Ingen fejl</string><string name="Marketplace Error Prefix">Fejl:</string><string name="Marketplace Error Not Merchant">Før du kan sende genstande til Marketplace, skal du oprette dig som sælger (gratis).</string><string name="Marketplace Error Not Accepted">Genstanden kan ikke flyttes til den mappe.</string><string name="Marketplace Error Unsellable Item">Denne genstand kan ikke sælges på Marketplace.</string><string name="MarketplaceNoID">intet Mkt-ID</string><string name="MarketplaceLive">annonceret</string><string name="MarketplaceActive">aktiv</string><string name="MarketplaceMax">maks.</string><string name="MarketplaceStock">lager</string><string name="MarketplaceNoStock">udsolgt</string><string name="MarketplaceUpdating">opdaterer...</string><string name="UploadFeeInfo">Gebyret afhænger af dit abonnementsniveau. Højere niveauer betaler lavere gebyrer. [https://secondlife.com/my/account/membership.php? Læs mere]</string><string name="Open landmarks">Åbn landemærker</string><string name="InvFolder Received Items">Modtagne genstande</string><string name="InvFolder Merchant Outbox">Sælgerens udbakke</string><string name="InvFolder Settings">Indstillinger</string><string name="InvFolder Material">Materialer</string><string name="InvFolder Materials">Materialer</string><string name="no_attachments">Ingen vedhæng på</string><string name="Attachments remain">Vedhæng ([COUNT] pladser tilbage)</string><string name="Neck">Hals</string><string name="Avatar Center">Avatarens centrum</string><string name="Left Ring Finger">Venstre ringfinger</string><string name="Right Ring Finger">Højre ringfinger</string><string name="Tail Base">Halerod</string><string name="Tail Tip">Halespids</string><string name="Left Wing">Venstre vinge</string><string name="Right Wing">Højre vinge</string><string name="Jaw">Kæbe</string><string name="Alt Left Ear">Alt. venstre øre</string><string name="Alt Right Ear">Alt. højre øre</string><string name="Alt Left Eye">Alt. venstre øje</string><string name="Alt Right Eye">Alt. højre øje</string><string name="Tongue">Tunge</string><string name="Groin">Skridt</string><string name="Left Hind Foot">Venstre bagfod</string><string name="Right Hind Foot">Højre bagfod</string><string name="ATTACHMENT_MISSING_ITEM">Fejl: genstanden mangler</string><string name="ATTACHMENT_MISSING_BASE_ITEM">Fejl: basisgenstanden mangler</string><string name="ATTACHMENT_NOT_ATTACHED">Fejl: objektet er i det aktuelle sæt, men ikke vedhæftet</string><string name="av_render_everyone_now">Alle kan se dig nu.</string><string name="av_render_not_everyone">Du bliver måske ikke gengivet for alle omkring dig.</string><string name="av_render_over_half">Du bliver måske ikke gengivet for over halvdelen af dem omkring dig.</string><string name="av_render_most_of">Du bliver måske ikke gengivet for de fleste af dem omkring dig.</string><string name="av_render_anyone">Du bliver måske ikke gengivet for nogen omkring dig.</string><string name="hud_description_total">Din HUD</string><string name="hud_name_with_joint">[OBJ_NAME] (båret på [JNT_NAME])</string><string name="hud_render_memory_warning">[HUD_DETAILS] bruger meget teksturhukommelse</string><string name="hud_render_cost_warning">[HUD_DETAILS] indeholder mange tunge objekter og teksturer</string><string name="hud_render_heavy_textures_warning">[HUD_DETAILS] indeholder mange store teksturer</string><string name="hud_render_cramped_warning">[HUD_DETAILS] indeholder for mange objekter</string><string name="hud_render_textures_warning">[HUD_DETAILS] indeholder for mange teksturer</string><string name="CompileQueueServiceUnavailable">Tjenesten til kompilering af scripts er ikke tilgængelig</string><string name="CompileNoExperiencePerm">Springer scriptet [SCRIPT] med oplevelsen [EXPERIENCE] over.</string><string name="UploadFailed">Upload af filen mislykkedes:</string><string name="ScriptWasDeleted">Script (slettet fra beholdningen)</string><string name="AlreadyInGroup">Du er allerede med i denne gruppe</string><string name="Anyone">alle</string><string name="RegionInfoEstateManagers">Estateadministratorer: ([ESTATEMANAGERS], maks. [MAXMANAGERS])</string><string name="RegionInfoBannedResidents">Altid bandlyst: ([BANNEDAGENTS], maks. [MAXBANNED])</string><string name="RegionInfoListTypeAllowedAgents">Altid tilladt</string><string name="RegionInfoListTypeBannedAgents">Altid bandlyst</string><string name="RegionInfoAllEstates">alle estates</string><string name="RegionInfoManagedEstates">administrerede estates</string><string name="RegionInfoThisEstate">dette estate</string><string name="AndNMore">og [EXTRA_COUNT] mere</string><string name="ATTACH_NECK">Hals</string><string name="ATTACH_AVATAR_CENTER">Avatarens centrum</string><string name="ATTACH_LHAND_RING1">Venstre ringfinger</string><string name="ATTACH_RHAND_RING1">Højre ringfinger</string><string name="ATTACH_TAIL_BASE">Halerod</string><string name="ATTACH_TAIL_TIP">Halespids</string><string name="ATTACH_LWING">Venstre vinge</string><string name="ATTACH_RWING">Højre vinge</string><string name="ATTACH_FACE_JAW">Kæbe</string><string name="ATTACH_FACE_LEAR">Alt. venstre øre</string><string name="ATTACH_FACE_REAR">Alt. højre øre</string><string name="ATTACH_FACE_LEYE">Alt. venstre øje</string><string name="ATTACH_FACE_REYE">Alt. højre øje</string><string name="ATTACH_FACE_TONGUE">Tunge</string><string name="ATTACH_GROIN">Skridt</string><string name="ATTACH_HIND_LFOOT">Venstre bagfod</string><string name="ATTACH_HIND_RFOOT">Højre bagfod</string><string name="DoNotDisturbModeResponseDefault">Denne beboer har slået 'Forstyr ikke' til og ser din besked senere.</string><string name="LocalSettings">Lokale indstillinger</string><string name="RegionSettings">Regionsindstillinger</string><string name="NoEnvironmentSettings">Denne region understøtter ikke miljøindstillinger.</string><string name="EnvironmentSun">Sol</string><string name="EnvironmentMoon">Måne</string><string name="EnvironmentBloom">Bloom</string><string name="EnvironmentCloudNoise">Skystøj</string><string name="EnvironmentNormalMap">Normalmap</string><string name="EnvironmentTransparent">Gennemsigtig</string><string name="NoPicksText">Du har ikke oprettet nogen Picks. Klik på knappen Ny for at oprette et Pick.</string><string name="NoAvatarPicksText">Denne person har ingen Picks</string><string name="GroupMoneyStartDate">Transaktioner siden [weekday,datetime,utc] [mth,datetime,utc] [day,datetime,utc], [year,datetime,utc]</string><string name="MBDeviceLost">Grafikenheden gik tabt (en driver crashede/blev gendannet, GPU-driveren blev opdateret, eller en GPU blev taget ud). Kirstens S24 skal lukke - genstart vieweren.</string><string name="MBOutOfMemoryTitle">Ikke mere hukommelse</string><string name="MBOutOfMemoryErr">
+[APP_NAME]s anmodning om hukommelse mislykkedes. Programmet kan ikke fortsætte og lukkes.
+
+Hvis din computer har lidt RAM, så luk tunge programmer, før du kører Second Life, tildel en sidefil, eller sænk grafikindstillinger som tegneafstand.
+</string><string name="MBMissingFile">
+[APP_NAME] kunne ikke få adgang til eller finde nogle af de nødvendige filer og lukkes.
+
+Geninstallér vieweren fra  https://secondlife.com/support/downloads/, og kontakt https://support.secondlife.com, hvis problemet fortsætter efter geninstallationen.
+</string><string name="Hover">Svæv</string><string name="LocationCtrlVoiceTooltip">Stemme er ikke tilgængelig her</string><string name="LocationCtrlFlyTooltip">Flyvning ikke tilladt</string><string name="LocationCtrlPushTooltip">Ingen skub</string><string name="LocationCtrlBuildTooltip">Det er ikke tilladt at bygge/smide objekter</string><string name="LocationCtrlScriptsTooltip">Scripts ikke tilladt</string><string name="LocationCtrlDamageTooltip">Helbred</string><string name="LocationCtrlSeeAVsTooltip">Avatarer på denne parcel kan hverken ses eller høres af avatarer uden for parcellen</string><string name="LocationCtrlPathfindingDirtyTooltip">Objekter, der bevæger sig, opfører sig måske ikke korrekt i denne region, før regionen er genbagt.</string><string name="LocationCtrlPathfindingDisabledTooltip">Dynamisk pathfinding er ikke aktiveret i denne region.</string><string name="IM_unblock_only_groups_friends">Du skal fjerne markeringen ved 'Kun venner og grupper kan ringe eller sende IM til mig' under Indstillinger/Privatliv for at se denne besked.</string><string name="OnlineStatus">Online</string><string name="OfflineStatus">Offline</string><string name="not_online_msg">Brugeren er ikke online - beskeden gemmes og leveres senere.</string><string name="not_online_inventory">Brugeren er ikke online - beholdningen er gemt.</string><string name="you_auto_rejected_call-im">Du afviste automatisk stemmeopkaldet, mens 'Forstyr ikke' var slået til.</string><string name="answering-im">Forbinder...</string><string name="conference-title">Chat med flere personer</string><string name="inventory_item_offered-im">Genstanden '[ITEM_NAME]' fra beholdningen er tilbudt</string><string name="inventory_folder_offered-im">Mappen '[ITEM_NAME]' fra beholdningen er tilbudt</string><string name="share_alert">Træk genstande fra beholdningen hertil</string><string name="teleport_preamble_compact_chat">Du er nu ved</string><string name="paid_you_ldollars_gift">[NAME] har betalt dig L$[AMOUNT]: [REASON]</string><string name="you_paid_ldollars_gift">Du har betalt [NAME] L$[AMOUNT]: [REASON]</string><string name="you_paid_failure_ldollars">Du kunne ikke betale [NAME] L$[AMOUNT] [REASON].</string><string name="you_paid_failure_ldollars_gift">Du kunne ikke betale [NAME] L$[AMOUNT]: [REASON]</string><string name="you_paid_failure_ldollars_no_info">Du kunne ikke betale L$[AMOUNT].</string><string name="you_paid_failure_ldollars_no_reason">Du kunne ikke betale [NAME] L$[AMOUNT].</string><string name="you_paid_failure_ldollars_no_name">Du kunne ikke betale L$[AMOUNT] [REASON].</string><string name="New Universal">Ny universel</string><string name="New Material">Nyt materiale</string><string name="New Daycycle">Ny dagcyklus</string><string name="New Water">Nyt vand</string><string name="New Sky">Ny himmel</string><string name="texture_load_area_error">Kan ikke indlæse billeder større end [PIXELS] pixels</string><string name="texture_load_format_error">Forkert billedformat.</string><string name="texture_load_empty_file">Filen er tom.</string><string name="outfit_photo_load_dimensions_error">Et sætfoto må højst være [WIDTH]*[HEIGHT]. Tilpas størrelsen, eller brug et andet billede</string><string name="outfit_photo_select_dimensions_error">Et sætfoto må højst være [WIDTH]*[HEIGHT]. Vælg en anden tekstur</string><string name="outfit_photo_verify_dimensions_error">Fotoets dimensioner kan ikke kontrolleres. Vent, indtil fotoets størrelse vises i vælgeren</string><string name="Group Ban">Gruppebandlysning</string><string name="InternalMembership">Intern</string><string name="MembershipUpgradeText">Skift medlemsplan...</string><string name="MembershipPremiumText">Mit Premium-medlemskab</string><string name="TranslationFailed">Oversættelsen mislykkedes: [REASON]</string><string name="TranslationResponseParseError">Fejl ved tolkning af svaret fra oversættelsen.</string><string name="Double LMB">Dobbelt LMB</string><string name="BeaconSun">Viser pejlelys for solens retning (orange)</string><string name="BeaconMoon">Viser pejlelys for månens retning (lilla)</string><string name="Command_Avatar_Label">Velkomstpakke til avatar</string><string name="Command_Chat_Label">Chat</string><string name="Command_Conversations_Label">Samtaler</string><string name="Command_Compass_Label">Kompas</string><string name="Command_Destinations_Label">Destinationer</string><string name="Command_Environments_Label">Mine miljøer</string><string name="Command_AO_Label">AO</string><string name="Command_Grid_Status_Label">Gridstatus</string><string name="Command_HowTo_Label">Guidebog</string><string name="Command_Marketplace_Label">Marketplace</string><string name="Command_MarketplaceListings_Label">Marketplace</string><string name="Command_Move_Label">Gå / løb / flyv</string><string name="Command_People_Label">Personer</string><string name="Command_Performance_Label">Tune-Up</string><string name="Command_Picks_Label">Picks</string><string name="Command_KVQuickChat_Label">Q Chat</string><string name="Command_View_Label">Kamerastyring</string><string name="Command_Voice_Label">Stemmeindstillinger</string><string name="Command_AboutLand_Tooltip">Oplysninger om det land, du besøger</string><string name="Command_Appearance_Tooltip">Skift din avatar</string><string name="Command_Avatar_Tooltip">Vælg en komplet avatar</string><string name="Command_Build_Tooltip">Byg objekter og omform terræn</string><string name="Command_Chat_Tooltip">Chat med folk i nærheden via tekst</string><string name="Command_Conversations_Tooltip">Tal med alle</string><string name="Command_Compass_Tooltip">Kompas</string><string name="Command_Destinations_Tooltip">Interessante destinationer</string><string name="Command_Environments_Tooltip">Mine miljøer</string><string name="Command_Gestures_Tooltip">Bevægelser til din avatar</string><string name="Command_AO_Tooltip">Konfigurer viewerens AO</string><string name="Command_Grid_Status_Tooltip">Vis aktuel status for grid</string><string name="Command_HowTo_Tooltip">Sådan udfører du almindelige opgaver</string><string name="Command_Inventory_Tooltip">Se og brug dine ejendele</string><string name="Command_Map_Tooltip">Kort over verdenen</string><string name="Command_Marketplace_Tooltip">Gå på indkøb</string><string name="Command_MarketplaceListings_Tooltip">Sælg dine kreationer</string><string name="Command_MiniMap_Tooltip">Vis folk i nærheden</string><string name="Command_Move_Tooltip">Bevæg din avatar</string><string name="Command_People_Tooltip">Venner, grupper og folk i nærheden</string><string name="Command_Performance_Tooltip">S24 Tune-Up: tjek din billedhastighed, og se, hvad der koster mest</string><string name="Command_Picks_Tooltip">Steder, der vises som favoritter i din profil</string><string name="Command_Places_Tooltip">Steder, du har gemt</string><string name="Command_Profile_Tooltip">Redigér eller se din profil</string><string name="Command_KVQuickChat_Tooltip">Q Chat - kompakt chatlinje til indlevende chat i verdenen</string><string name="Command_Search_Tooltip">Find steder, begivenheder og personer</string><string name="Command_Snapshot_Tooltip">Tag et billede</string><string name="Command_Speak_Tooltip">Tal med folk i nærheden via din mikrofon</string><string name="Command_View_Tooltip">Skift kameravinkel</string><string name="Command_Voice_Tooltip">Lydstyrke for opkald og folk nær dig i verdenen</string><string name="Toolbar_Bottom_Tooltip">er i din nederste værktøjslinje</string><string name="Toolbar_Left_Tooltip">er i din venstre værktøjslinje</string><string name="Toolbar_Right_Tooltip">er i din højre værktøjslinje</string><string name="Retain%">Bevar %</string><string name="Detail">Detaljer</string><string name="Better Detail">Bedre detaljer</string><string name="Surface">Overflade</string><string name="Solid">Massiv</string><string name="Wrap">Omslut</string><string name="Normal">Normal</string><string name="Pathfinding_Object_Attr_Permanent">Påvirker navmesh</string><string name="Pathfinding_Object_Attr_Character">Figur</string><string name="Pathfinding_Object_Attr_MultiSelect">(Flere)</string><string name="snapshot_quality_very_low">Meget lav</string><string name="snapshot_quality_medium">Mellem</string><string name="snapshot_quality_very_high">Meget høj</string><string name="TeleportMaturityExceeded">Beboeren kan ikke besøge denne region.</string><string name="experience_tools_experience">Oplevelse</string><string name="ExperienceNameNull">(ingen oplevelse)</string><string name="ExperienceNameUntitled">(unavngiven oplevelse)</string><string name="Land-Scope">Land-omfang</string><string name="Grid-Scope">Grid-omfang</string><string name="Allowed_Experiences_Tab">TILLADTE</string><string name="Blocked_Experiences_Tab">BLOKEREDE</string><string name="Contrib_Experiences_Tab">BIDRAGYDER</string><string name="Admin_Experiences_Tab">ADMIN</string><string name="Owned_Experiences_Tab">EJEDE</string><string name="ExperiencesCounter">([EXPERIENCES], maks. [MAXEXPERIENCES])</string><string name="ExperiencePermission1">overtage din styring</string><string name="ExperiencePermission3">udløse animationer på din avatar</string><string name="ExperiencePermission4">vedhæfte til din avatar</string><string name="ExperiencePermission9">følge dit kamera</string><string name="ExperiencePermission10">styre dit kamera</string><string name="ExperiencePermission11">teleportere dig</string><string name="ExperiencePermission12">automatisk acceptere tilladelser til oplevelser</string><string name="ExperiencePermission16">tvinge din avatar til at sidde</string><string name="ExperiencePermission17">ændre dine miljøindstillinger</string><string name="ExperiencePermissionShortUnknown">udføre en ukendt handling: [Permission]</string><string name="ExperiencePermissionShort1">Overtag styring</string><string name="ExperiencePermissionShort3">Udløs animationer</string><string name="ExperiencePermissionShort9">Følg kamera</string><string name="ExperiencePermissionShort10">Styr kamera</string><string name="ExperiencePermissionShort12">Tilladelse</string><string name="ExperiencePermissionShort17">Miljø</string><string name="Material Texture Name Header">Teksturer i dette materiale:</string><string name="material_selection_title">Valg af materiale</string><string name="material_selection_text">Vælg materiale:</string><string name="material_batch_import_text">--- Masseupload alle ---</string><string name="logging_calls_disabled_log_empty">Samtaler logges ikke. Vælg "Gem: Kun log" eller "Gem: Log og udskrifter" under Indstillinger &gt; Chat for at begynde at føre log.</string><string name="logging_calls_disabled_log_not_empty">Der logges ikke flere samtaler. Vælg "Gem: Kun log" eller "Gem: Log og udskrifter" under Indstillinger &gt; Chat for at genoptage logningen.</string><string name="logging_calls_enabled_log_empty">Der er ingen loggede samtaler. Når du kontakter nogen, eller nogen kontakter dig, vises en post i loggen her.</string><string name="preset_combo_label">-Tom liste-</string><string name="none_paren_cap">(Ingen)</string><string name="no_limit">Ingen grænse</string><string name="Mav_Details_MAV_FOUND_DEGENERATE_TRIANGLES">Fysikformen indeholder trekanter, der er for små. Prøv at forenkle fysikmodellen.</string><string name="Mav_Details_MAV_CONFIRMATION_DATA_MISMATCH">Fysikformen indeholder fejlbehæftede bekræftelsesdata. Prøv at rette fysikmodellen.</string><string name="Mav_Details_MAV_BLOCK_MISSING">Der mangler data. Sørg for, at høj LOD findes og er gyldig. Angiv fysikmodellen, hvis den ikke er angivet.</string><string name="Mav_Details_MAV_UNKNOWN_VERSION">Fysikformen har ikke den korrekte version. Angiv den korrekte version for fysikmodellen.</string><string name="couldnt_resolve_host">
+DNS kunne ikke slå værtsnavnet op ([HOSTNAME]).
+Kontrollér, at du kan oprette forbindelse til webstedet
+www.secondlife.com.  Hvis du kan det, men fortsat får denne fejl,
+så gå til supportafdelingen og rapportér problemet.
+</string><string name="ssl_peer_certificate">
+Loginserveren kunne ikke bekræfte sin identitet via SSL.
+Hvis du fortsat får denne fejl, så gå til
+Support-afdelingen på webstedet SecondLife.com
+og rapportér problemet.
+</string><string name="ssl_connect_error">
+Det betyder ofte, at uret på din computer er indstillet forkert.
+Gå til Kontrolpanel, og sørg for, at klokkeslæt og dato
+er indstillet korrekt.
+Kontrollér også, at dit netværk og din firewall er sat korrekt op.
+Hvis du fortsat får denne fejl, så gå til
+Support-afdelingen på webstedet SecondLife.com
+og rapportér problemet.
+
+[https://community.secondlife.com/knowledgebase/english/error-messages-r520/#Section__3 Vidensbase]
+</string><string name="day">Dagcyklus</string><string name="GameControlFlycamOn">Flycam til spilcontroller slået til</string><string name="GameControlFlycamOff">Flycam til spilcontroller slået fra</string><string name="GameControlFlycamBlockedRlv">Flycam er ikke tilgængeligt, mens der er kamerabegrænsninger</string><string name="CombatSettingsNoUrl">Denne region kan ikke modtage ændringer af kampindstillinger lige nu</string><string name="UserDictionary">[Bruger]</string></strings>

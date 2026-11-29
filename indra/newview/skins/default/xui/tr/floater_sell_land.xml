@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="sell land" title="ARAZİ SAT">
 	<scroll_container name="profile_scroll">
 		<panel name="scroll_content_panel">
@@ -11,9 +11,7 @@
 			<text name="info_size_label">
 				Büyüklük:
 			</text>
-			<text name="info_size">
-				[AREA] m²
-			</text>
+			<text name="info_size">[AREA] m²</text>
 			<text name="info_action">
 				Bu parseli satmak için:
 			</text>
@@ -39,11 +37,11 @@
 				Herkese mi, yoksa belirli bir alıcıya mı satacağınızı seçin.
 			</text>
 			<combo_box name="sell_to">
-				<combo_box.item label="- Birini seç -" name="--selectone--"/>
-				<combo_box.item label="Herkes" name="Anyone"/>
-				<combo_box.item label="Belirli kişi:" name="Specificuser:"/>
+				<combo_box.item label="- Birini seç -" name="--selectone--" />
+				<combo_box.item label="Herkes" name="Anyone" />
+				<combo_box.item label="Belirli kişi:" name="Specificuser:" />
 			</combo_box>
-			<button label="Seç" name="sell_to_select_agent"/>
+			<button label="Seç" name="sell_to_select_agent" />
 			<text name="sell_objects_label">
 				3. Nesneler araziyle birlikte mi satılacak?
 			</text>
@@ -51,15 +49,15 @@
 				Arazi sahibinin parsel üzerindeki devredilebilir nesnelerinin mülkiyeti değişecektir.
 			</text>
 			<radio_group name="sell_objects">
-				<radio_item label="Hayır, nesnelerin mülkiyetini koru" name="no"/>
-				<radio_item label="Evet, nesneleri araziyle birlikte sat" name="yes"/>
+				<radio_item label="Hayır, nesnelerin mülkiyetini koru" name="no" />
+				<radio_item label="Evet, nesneleri araziyle birlikte sat" name="yes" />
 			</radio_group>
-			<button label="Nesneleri Göster" name="show_objects"/>
+			<button label="Nesneleri Göster" name="show_objects" />
 			<text name="nag_message_label">
 				UNUTMAYIN: Tüm satışlar kesindir.
 			</text>
-			<button label="Araziyi Satışa Çıkar" name="sell_btn"/>
-			<button label="İptal" name="cancel_btn"/>
+			<button label="Araziyi Satışa Çıkar" name="sell_btn" />
+			<button label="İptal" name="cancel_btn" />
 		</panel>
 	</scroll_container>
 </floater>

@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy currency" title="L$ SATIN AL">
 	<floater.string name="buy_currency">
 		Yaklaşık [LOCALAMOUNT] karşılığında [LINDENS] L$ satın al
 	</floater.string>
 	<text name="info_need_more">
-		Daha fazla L$&apos;na ihtiyacınız var
+		Daha fazla L$'na ihtiyacınız var
 	</text>
 	<text name="contacting">
 		LindeX ile bağlantı kuruluyor...
@@ -57,9 +57,12 @@
 	<text name="purchase_warning_notenough">
 		Yeterli L$ satın almıyorsunuz. Lütfen miktarı artırın.
 	</text>
-	<button label="Şimdi Satın Al" name="buy_btn"/>
-	<button label="İptal" name="cancel_btn"/>
+	<button label="Şimdi Satın Al" name="buy_btn" />
+	<button label="İptal" name="cancel_btn" />
 	<floater.string name="info_cannot_buy">
 		Satın Alınamıyor
 	</floater.string>
-</floater>
+<layout_stack name="outer_stack"><layout_panel name="layout_panel_title"><text name="info_buying">L$ Satın Al</text><text name="info_need_more">Daha fazla L$ gerekiyor</text></layout_panel><layout_panel name="layout_panel_buttons"><button name="cancel_btn" label="İptal" /><text name="contacting">LindeX ile bağlantı kuruluyor...</text><button name="buy_btn" label="L$ satın al" /></layout_panel><layout_panel name="layout_panel_price"><text name="target_price_label">Gereken</text><text name="target_price">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_balance"><text name="balance_label">Mevcut paranız</text><text name="balance_amount">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_required"><text name="required_label">En az şu kadar satın almalısınız</text><text name="required_amount">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_action"><text name="currency_action">Satın alınacak miktarı seçin</text><text name="currency_est">Yaklaşık [LOCALAMOUNT]</text><text name="getting_data">Tahmin ediliyor...</text><text name="total_label">Yeni bakiyeniz</text><text name="total_amount">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_msg"><text name="currency_links">[http://www.secondlife.com/my/account/payment_method_management.php ödeme yöntemi] | [http://www.secondlife.com/my/account/currency.php para birimi]</text><text name="exchange_rate_note">Güncel döviz kurunu görmek için miktarı yeniden girin.</text><text name="purchase_warning_repurchase">
+L$ tutarınızı aldıktan sonra satın alma
+işlemini yeniden denemelisiniz.
+</text></layout_panel></layout_stack></floater>

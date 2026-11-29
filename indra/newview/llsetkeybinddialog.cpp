@@ -28,9 +28,15 @@
 
 #include "llsetkeybinddialog.h"
 
+#include "DXRender2DUtils.h"
+#include "kvuidraw.h"
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
+#include "llfontdx.h"
 #include "lleventtimer.h"
+#include "lllocalcliprect.h"
+#include "lltimer.h"
+#include "llui.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
 #include "llkeyconflict.h"
@@ -129,14 +135,7 @@ LLSetKeyBindDialog::~LLSetKeyBindDialog()
 //virtual
 bool LLSetKeyBindDialog::postBuild()
 {
-    childSetAction("SetEmpty", onBlank, this);
-    childSetAction("Default", onDefault, this);
-    childSetAction("Cancel", onCancel, this);
-    getChild<LLUICtrl>("Cancel")->setFocus(true);
-
-    pCheckBox = getChild<LLCheckBoxCtrl>("apply_all");
-    pDescription = getChild<LLTextBase>("description");
-
+    setFocus(true);
     gFocusMgr.setKeystrokesOnly(true);
 
     return true;
@@ -153,6 +152,7 @@ void LLSetKeyBindDialog::onOpen(const LLSD& data)
 void LLSetKeyBindDialog::onClose(bool app_quiting)
 {
     sRecordKeys = false;
+    mHeldMask = 0;
     if (pParent)
     {
         pParent->onCancelKeyBind();
@@ -187,21 +187,14 @@ void LLSetKeyBindDialog::setParent(LLKeyBindResponderInterface* parent, LLView* 
     mFrustumOrigin = frustum_origin->getHandle();
     mKeyFilterMask = key_mask;
 
-    std::string input;
-    if ((key_mask & ALLOW_MOUSE) != 0)
-    {
-        input = getString("mouse");
-    }
-    if ((key_mask & ALLOW_KEYS) != 0)
-    {
-        if (!input.empty())
-        {
-            input += ", ";
-        }
-        input += getString("keyboard");
-    }
-    pDescription->setText(getString("basic_description"));
-    pDescription->setTextArg("[INPUT]", input);
+    mApplyAll = false;
+    mWarning.clear();
+    mHeldMask = 0;
+    const bool mouse = (key_mask & ALLOW_MOUSE) != 0;
+    const bool keys = (key_mask & ALLOW_KEYS) != 0;
+    if (mouse && keys) { mAllowed = "Any key, or a mouse button. A double click counts too."; }
+    else if (keys) { mAllowed = "Any key."; }
+    else { mAllowed = "A mouse button. A double click counts too."; }
 }
 
 // static
@@ -225,6 +218,15 @@ bool LLSetKeyBindDialog::recordKey(KEY key, MASK mask, bool down)
 
 bool LLSetKeyBindDialog::recordAndHandleKey(KEY key, MASK mask, bool down)
 {
+    // the modifier keys are shown as they are held
+    mWarning.clear();
+    mHeldMask = mask;
+    if (!down)
+    {
+        if (key == KEY_SHIFT) { mHeldMask &= ~MASK_SHIFT; }
+        if (key == KEY_CONTROL) { mHeldMask &= ~MASK_CONTROL; }
+        if (key == KEY_ALT) { mHeldMask &= ~MASK_ALT; }
+    }
     if ((key == 'Q' && mask == MASK_CONTROL)
         || key == KEY_ESCAPE)
     {
@@ -297,13 +299,12 @@ bool LLSetKeyBindDialog::recordAndHandleKey(KEY key, MASK mask, bool down)
 
     if (LLKeyConflictHandler::isReservedByMenu(key, mask))
     {
-        pDescription->setText(getString("reserved_by_menu"));
-        pDescription->setTextArg("[KEYSTR]", LLKeyboard::stringFromAccelerator(mask,key));
+        mWarning = LLKeyboard::stringFromAccelerator(mask, key) + " belongs to a menu. Try another key.";
         mLastMaskKey = 0;
         return true;
     }
 
-    setKeyBind(CLICK_NONE, key, mask, pCheckBox->getValue().asBoolean());
+    setKeyBind(CLICK_NONE, key, mask, mApplyAll);
     // Note/Todo: To warranty zero interference we should also consume
     // an 'up' event if we recorded on 'down', not just close floater
     // on first recorded combination.
@@ -336,7 +337,7 @@ bool LLSetKeyBindDialog::handleAnyMouseClick(S32 x, S32 y, MASK mask, EMouseClic
             && (clicktype != CLICK_DOUBLERIGHT || mask != 0) // reassigning menu button is not supported
             && ((mKeyFilterMask & ALLOW_MASK_MOUSE) != 0 || mask == 0))
         {
-            setKeyBind(clicktype, KEY_NONE, mask, pCheckBox->getValue().asBoolean());
+            setKeyBind(clicktype, KEY_NONE, mask, mApplyAll);
             result = true;
             closeFloater();
         }
@@ -377,7 +378,7 @@ bool LLSetKeyBindDialog::handleAnyMouseClick(S32 x, S32 y, MASK mask, EMouseClic
             pUpdater = NULL;
             mPendingMouseClick = CLICK_NONE;
 
-            setKeyBind(double_click, KEY_NONE, mask, pCheckBox->getValue().asBoolean());
+            setKeyBind(double_click, KEY_NONE, mask, mApplyAll);
             result = true;
         }
     }
@@ -413,7 +414,7 @@ bool LLSetKeyBindDialog::handleAnyMouseClick(S32 x, S32 y, MASK mask, EMouseClic
         && (clicktype != CLICK_RIGHT || mask != 0) // reassigning menu button is not supported
         && ((mKeyFilterMask & ALLOW_MASK_MOUSE) != 0 || mask == 0)) // reserved for selection
     {
-        setKeyBind(clicktype, KEY_NONE, mask, pCheckBox->getValue().asBoolean());
+        setKeyBind(clicktype, KEY_NONE, mask, mApplyAll);
         result = true;
         if (!down)
         {
@@ -438,7 +439,7 @@ void LLSetKeyBindDialog::onBlank(void* user_data)
 {
     LLSetKeyBindDialog* self = (LLSetKeyBindDialog*)user_data;
 
-    self->setKeyBind(CLICK_NONE, KEY_NONE, MASK_NONE, self->pCheckBox->getValue().asBoolean());
+    self->setKeyBind(CLICK_NONE, KEY_NONE, MASK_NONE, self->mApplyAll);
     self->closeFloater();
 }
 
@@ -448,7 +449,7 @@ void LLSetKeyBindDialog::onDefault(void* user_data)
     LLSetKeyBindDialog* self = (LLSetKeyBindDialog*)user_data;
     if (self->pParent)
     {
-        self->pParent->onDefaultKeyBind(self->pCheckBox->getValue().asBoolean());
+        self->pParent->onDefaultKeyBind(self->mApplyAll);
         self->pParent = NULL;
     }
     self->closeFloater();
@@ -463,7 +464,7 @@ void LLSetKeyBindDialog::onClickTimeout(void* user_data, EMouseClickType clickty
     self->pUpdater = NULL;
     self->mPendingMouseClick = CLICK_NONE;
 
-    self->setKeyBind(clicktype, KEY_NONE, mask, self->pCheckBox->getValue().asBoolean());
+    self->setKeyBind(clicktype, KEY_NONE, mask, self->mApplyAll);
     self->closeFloater();
 }
 
@@ -476,3 +477,259 @@ void LLSetKeyBindDialog::setKeyBind(EMouseClickType click, KEY key, MASK mask, b
     }
 }
 
+void LLSetKeyBindDialog::setEditing(const std::string& action, const std::string& context, const std::string& current)
+{
+    mAction = action;
+    mContext = context;
+    mCurrent = current;
+}
+
+// +--------------------------------------------------------------------------+
+// | VIEW - the custom-drawn "set a key" window                               |
+// |                                                                          |
+// | What is being set, what it is now, a prompt that shows the modifier keys |
+// | as they are held, a warning when a key belongs to a menu, and the four   |
+// | ways out: a key, Clear, Default or Cancel. The window's behaviour is the |
+// | dialog's own; this is only how it looks.                                 |
+// +--------------------------------------------------------------------------+
+
+namespace
+{
+    using namespace kvui;
+
+    const kvtheme::Themed kDlgBg(0.024f, 0.039f, 0.063f, 1.f);
+    const kvtheme::Themed kDlgGlass(0.039f, 0.067f, 0.110f, 1.f);
+    const LLColor4 kDlgText(0.91f, 0.93f, 0.97f, 1.f);
+    const LLColor4 kDlgDim(0.59f, 0.64f, 0.71f, 1.f);
+    const LLColor4 kDlgMute(0.37f, 0.42f, 0.49f, 1.f);
+    const LLColor4 kDlgWarn(1.f, 0.706f, 0.329f, 1.f);
+
+    enum DlgHit { DH_ALL, DH_CLEAR, DH_DEFAULT, DH_CANCEL };
+
+    struct DlgRegion
+    {
+        LLRect rect;
+        S32 kind = 0;
+    };
+
+    void dlgDisc(F32 cx, F32 cy, F32 radius, const LLColor4& color)
+    {
+        constexpr int kSegments = 32;
+        gDX.begin(LLRender::TRIANGLES);
+        gDX.color4fv(color.mV);
+        for (int i = 0; i < kSegments; ++i)
+        {
+            const F32 a0 = 6.2831853f * (F32)i / (F32)kSegments;
+            const F32 a1 = 6.2831853f * (F32)(i + 1) / (F32)kSegments;
+            gDX.vertex2f(cx, cy);
+            gDX.vertex2f(cx + std::cos(a0) * radius, cy + std::sin(a0) * radius);
+            gDX.vertex2f(cx + std::cos(a1) * radius, cy + std::sin(a1) * radius);
+        }
+        gDX.end();
+    }
+}
+
+class KVKeyDialogView : public LLView
+{
+public:
+    struct Params : public LLInitParam::Block<Params, LLView::Params>
+    {
+        Params() {}
+    };
+
+    void draw() override;
+    bool handleMouseDown(S32 x, S32 y, MASK mask) override;
+    bool handleHover(S32 x, S32 y, MASK mask) override;
+    void onMouseLeave(S32 x, S32 y, MASK mask) override;
+
+protected:
+    friend class LLUICtrlFactory;
+    KVKeyDialogView(const Params& p) : LLView(p) {}
+
+private:
+    bool over(const LLRect& r) const { return mMouseInside && r.pointInRect(mMouseX, mMouseY); }
+    void chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint);
+
+    std::vector<DlgRegion> mRegions;
+    TextList mText;
+    S32 mMouseX = -1;
+    S32 mMouseY = -1;
+    bool mMouseInside = false;
+};
+
+static LLDefaultChildRegistry::Register<KVKeyDialogView> r_keydlg("kv_keybind_view");
+
+void KVKeyDialogView::chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint)
+{
+    dx_rect_2d(r, on ? withAlpha(tint, 0.34f) : (hover ? withAlpha(tint, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
+    dx_rect_2d(r, on || hover ? withAlpha(tint, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kDlgText : kDlgDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+}
+
+void KVKeyDialogView::draw()
+{
+    LLSetKeyBindDialog* dlg = getParentByType<LLSetKeyBindDialog>();
+    if (!dlg)
+    {
+        LLView::draw();
+        return;
+    }
+    LLColor4 a, b;
+    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    const S32 lh = std::max(sm->getLineHeight(), 10);
+
+    const LLRect rect = getLocalRect();
+    const S32 W = rect.getWidth();
+    const S32 H = rect.getHeight();
+    mRegions.clear();
+    LLLocalClipRect clip(rect);
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    dx_rect_2d(rect, kDlgBg, true);
+    dx_rect_2d(rect, withAlpha(a, 0.55f), false);
+    const S32 pad = 16;
+    S32 y = H - 14;
+
+    // what is being set, and in which mode
+    addText(mText, "SET A KEY", sm, pad, y, kDlgMute);
+    if (!dlg->getContext().empty()) { addText(mText, dlg->getContext(), sm, W - pad, y, kDlgMute, LLFontDX::RIGHT); }
+    y -= lh + 6;
+    addText(mText, fitText(big, dlg->getAction().empty() ? std::string("A trigger") : dlg->getAction(), W - 2 * pad), big, pad, y, kDlgText);
+    y -= big->getLineHeight() + 4;
+
+    // what it is now
+    {
+        addText(mText, "Now", sm, pad, y - 10, kDlgMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        const std::string cur = dlg->getCurrent().empty() ? std::string("not set") : dlg->getCurrent();
+        const S32 cw = std::max(40, sm->getWidth(cur) + 18);
+        const LLRect cr(pad + 36, y, pad + 36 + cw, y - 20);
+        const bool empty = dlg->getCurrent().empty();
+        fillChamfer(cr, 3, empty ? LLColor4(1.f, 1.f, 1.f, 0.04f) : LLColor4(1.f, 1.f, 1.f, 0.10f), LLColor4(1.f, 1.f, 1.f, 0.03f));
+        outlineChamfer(cr, 3, LLColor4(1.f, 1.f, 1.f, 0.24f));
+        addText(mText, cur, sm, (cr.mLeft + cr.mRight) / 2, (cr.mTop + cr.mBottom) / 2, empty ? kDlgMute : kDlgText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    }
+    y -= 30;
+
+    // the prompt: waiting for the new key
+    {
+        const S32 ph = 92;
+        const LLRect zone(pad, y, W - pad, y - ph);
+        const F32 breath = 0.5f + 0.5f * std::sin((F32)LLTimer::getElapsedSeconds() * 3.0f);
+        fillChamfer(zone, 6, mix(kDlgGlass, a, 0.10f), mix(kDlgGlass, a, 0.04f));
+        outlineChamfer(zone, 6, withAlpha(a, 0.35f + 0.4f * breath));
+        const bool waiting_double = dlg->waitingForDoubleClick();
+        addText(mText, waiting_double ? "Click again for a double click" : "Press the new key", bold, (zone.mLeft + zone.mRight) / 2, zone.mTop - 14, kDlgText, LLFontDX::HCENTER);
+        // the modifier keys light as they are held
+        static const struct { MASK mask; const char* label; } kMods[3] = { { MASK_SHIFT, "Shift" }, { MASK_CONTROL, "Ctrl" }, { MASK_ALT, "Alt" } };
+        S32 total = 0;
+        for (const auto& m : kMods) { total += sm->getWidth(m.label) + 26 + 6; }
+        S32 mx = (zone.mLeft + zone.mRight) / 2 - total / 2;
+        for (const auto& m : kMods)
+        {
+            const S32 w = sm->getWidth(m.label) + 26;
+            const LLRect r(mx, zone.mTop - 38, mx + w, zone.mTop - 38 - 22);
+            const bool held = (dlg->getHeldMask() & m.mask) != 0;
+            fillChamfer(r, 3, held ? withAlpha(a, 0.55f) : LLColor4(1.f, 1.f, 1.f, 0.06f), held ? withAlpha(a, 0.3f) : LLColor4(1.f, 1.f, 1.f, 0.02f));
+            outlineChamfer(r, 3, held ? withAlpha(a, 1.f) : LLColor4(1.f, 1.f, 1.f, 0.2f));
+            addText(mText, m.label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, held ? kDlgText : kDlgMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            mx += w + 6;
+        }
+        addText(mText, fitText(sm, dlg->getAllowedText(), W - 2 * pad - 20), sm, (zone.mLeft + zone.mRight) / 2, zone.mBottom + 16, kDlgDim, LLFontDX::HCENTER);
+        y -= ph + 8;
+    }
+    // a key that belongs to a menu
+    if (!dlg->getWarning().empty())
+    {
+        const LLRect wr(pad, y, W - pad, y - (lh + 10));
+        dx_rect_2d(wr, withAlpha(kDlgWarn, 0.10f), true);
+        dx_rect_2d(wr, withAlpha(kDlgWarn, 0.5f), false);
+        addText(mText, fitText(sm, dlg->getWarning(), W - 2 * pad - 16), sm, wr.mLeft + 8, (wr.mTop + wr.mBottom) / 2, kDlgText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        y -= lh + 16;
+    }
+
+    // use it in every mode
+    {
+        const S32 rh = lh + 12;
+        const LLRect row(pad, y, W - pad, y - rh);
+        const S32 mid = y - rh / 2;
+        if (over(row)) { dx_rect_2d(row, LLColor4(1.f, 1.f, 1.f, 0.035f), true); }
+        addText(mText, "Use it in every mode", sm, pad + 6, mid, kDlgText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        const bool state = dlg->applyAll();
+        const S32 right = W - pad - 6;
+        const S32 L = right - 34;
+        const LLColor4 track = state ? mix(kDlgGlass, a, 0.8f) : mix(kDlgGlass, LLColor4(1.f, 1.f, 1.f, 1.f), 0.17f);
+        const LLColor4 rim = mix(track, LLColor4(1.f, 1.f, 1.f, 1.f), state ? 0.35f : 0.22f);
+        dlgDisc((F32)L + 8.f, (F32)mid, 9.f, rim);
+        dlgDisc((F32)right - 8.f, (F32)mid, 9.f, rim);
+        dx_rect_2d(LLRect(L + 8, mid + 9, right - 8, mid - 9), rim, true);
+        dlgDisc((F32)L + 8.f, (F32)mid, 8.f, track);
+        dlgDisc((F32)right - 8.f, (F32)mid, 8.f, track);
+        dx_rect_2d(LLRect(L + 8, mid + 8, right - 8, mid - 8), track, true);
+        const F32 kx = state ? (F32)right - 8.f : (F32)L + 8.f;
+        dlgDisc(kx, (F32)mid - 0.5f, 6.6f, LLColor4(0.f, 0.f, 0.f, 0.35f));
+        dlgDisc(kx, (F32)mid, 5.8f, state ? LLColor4(1.f, 1.f, 1.f, 1.f) : LLColor4(0.80f, 0.85f, 0.92f, 1.f));
+        DlgRegion reg;
+        reg.rect = row;
+        reg.kind = DH_ALL;
+        mRegions.push_back(reg);
+        if (over(row)) { setToolTip(LLStringExplicit("The viewer has different keys for different things you do in the world. This sets the same key in all of them.")); }
+        y -= rh + 6;
+    }
+
+    // the way out
+    {
+        const S32 ch = lh + 12;
+        addText(mText, "Esc cancels, Delete clears", sm, pad + 2, y - ch / 2, kDlgMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        S32 right = W - pad;
+        static const struct { const char* label; S32 kind; } kButtons[3] = { { "Cancel", DH_CANCEL }, { "Default", DH_DEFAULT }, { "Clear", DH_CLEAR } };
+        for (const auto& btn : kButtons)
+        {
+            const S32 w = sm->getWidth(btn.label) + 26;
+            const LLRect r(right - w, y, right, y - ch);
+            chip(r, btn.label, false, over(r), a);
+            DlgRegion reg;
+            reg.rect = r;
+            reg.kind = btn.kind;
+            mRegions.push_back(reg);
+            right -= w + 6;
+        }
+    }
+    flushText(mText);
+}
+
+// a click on one of the controls is handled here; any other click is left to the dialog, where it is a mouse button to bind
+bool KVKeyDialogView::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    LLSetKeyBindDialog* dlg = getParentByType<LLSetKeyBindDialog>();
+    if (!dlg) { return false; }
+    for (auto it = mRegions.rbegin(); it != mRegions.rend(); ++it)
+    {
+        if (!it->rect.pointInRect(x, y)) { continue; }
+        switch (it->kind)
+        {
+        case DH_ALL: dlg->setApplyAll(!dlg->applyAll()); break;
+        case DH_CLEAR: dlg->clearBinding(); break;
+        case DH_DEFAULT: dlg->useDefault(); break;
+        case DH_CANCEL: dlg->cancelDialog(); break;
+        default: break;
+        }
+        return true;
+    }
+    return false;
+}
+
+bool KVKeyDialogView::handleHover(S32 x, S32 y, MASK mask)
+{
+    mMouseX = x;
+    mMouseY = y;
+    mMouseInside = true;
+    return true;
+}
+
+void KVKeyDialogView::onMouseLeave(S32 x, S32 y, MASK mask)
+{
+    mMouseInside = false;
+    LLView::onMouseLeave(x, y, mask);
+}

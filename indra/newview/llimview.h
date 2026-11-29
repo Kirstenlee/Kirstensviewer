@@ -151,6 +151,11 @@ public:
 
         chat_message_list_t mMsgs;
 
+        // [S24] cached "unread messages mention me", valid for this unread count and mMsgs size; -1 = rescan
+        S32 mKvMentionUnread = -1;
+        size_t mKvMentionSize = 0;
+        bool mKvMentioned = false;
+
         // Historical rows are replaced as one overlay so live rows remain untouched.
         LLChatServiceHistory::History mChatServiceHistory;
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="panel_login">
 	<panel.string name="forgot_password_url">
 		http://secondlife.com/account/request.php
@@ -11,7 +11,7 @@
 			<text name="username_text">
 				Brugernavn:
 			</text>
-			<combo_box name="username_combo" tool_tip="Brugernavnet du valgte da du registrerde dig, som f.eks. bobsmith12 or Steller Sunshine"/>
+			<combo_box name="username_combo" tool_tip="Brugernavnet du valgte da du registrerde dig, som f.eks. bobsmith12 or Steller Sunshine" />
 			<text name="password_text">
 				Password:
 			</text>
@@ -21,9 +21,9 @@
 				Start ved:
 			</text>
 			<combo_box name="start_location_combo">
-				<combo_box.item label="Min sidste lokation" name="MyLastLocation"/>
-				<combo_box.item label="Hjem" name="MyHome"/>
-				<combo_box.item label="&lt;Indtast regionnavn&gt;" name="Typeregionname"/>
+				<combo_box.item label="Min sidste lokation" name="MyLastLocation" />
+				<combo_box.item label="Hjem" name="MyHome" />
+				<combo_box.item label="&lt;Indtast regionnavn&gt;" name="Typeregionname" />
 			</combo_box>
 		</layout_panel>
 		<layout_panel name="links_login_panel">
@@ -33,14 +33,14 @@
 			<text name="forgot_password_text">
 				Har du glemt brugernavn eller password?
 			</text>
-			<button label="Log på" name="connect_btn"/>
-			<check_box label="Husk password" name="remember_check"/>
+			<button label="Log på" name="connect_btn" />
+			<check_box label="Husk password" name="remember_check" />
 		</layout_panel>
 		<layout_panel name="links">
 			<text name="create_account_text">
 				CREATE YǾUR ACCǾUNT
 			</text>
-			<button name="create_new_account_btn" label="Opret bruger"/>
+			<button name="create_new_account_btn" label="Opret bruger" />
 		</layout_panel>
 	</layout_stack>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="center_stage"><layout_stack name="ui_stack"><layout_panel name="ui_container"><combo_box name="username_combo" label="Brugernavn" tool_tip="Det brugernavn, du valgte ved tilmeldingen, f.eks. bobsmith12 eller Steller Sunshine" /><check_box name="remember_name" label="Husk brugernavn" tool_tip="En husket bruger kan glemmes via Mig &gt; Indstillinger &gt; Avanceret &gt; Huskede brugernavne." /><line_editor name="password_edit" label="Adgangskode" /><check_box name="remember_password" label="Husk adgangskode" /><text name="location_text">Start her</text><combo_box name="start_location_combo" label="Mine yndlingssteder"><combo_box.item name="MyLastLocation" label="Min sidste placering" /><combo_box.item name="MyHome" label="Mit hjem" /></combo_box><layout_stack name="login_stack"><layout_panel name="grid_panel"><text name="grid_text">Grid</text><combo_box name="server_combo" label="Vælg grid" /></layout_panel><layout_panel name="login_panel"><button name="connect_btn" label="Log på" /><text name="forgot_password_text">Brug for hjælp til at logge på?</text><button name="sign_btn" label="Opret konto" /></layout_panel></layout_stack></layout_panel></layout_stack></layout_panel></layout_stack></panel>

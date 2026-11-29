@@ -109,6 +109,7 @@ uniform float probe_contrast;           // Contrast adjustment (0.0-2.0, default
 uniform float probe_blur_spread;        // Direction-space blur/smudge radius (0.0-1.0, default 0.12) - see sampleRefCube()
 uniform float probe_auto_parallax;      // 1 = automatic probes use their own radius for parallax, 0 = direction only
 uniform float probe_ambient_multiplier; // Ambient contribution (0.0-2.0, default 1.0)
+uniform float master_ambient_share;     // how much of the ambient light the nearby cube supplies; 1 when it is not in use
 uniform float probe_equalize;           // Blend toward this probe's own fully-averaged top mip (0.0-1.0, default 0.0) - see sampleRefCube()
 uniform float probe_opacity;            // Dedicated visibility blend: 1.0=fully visible, 0.0=fully transparent (default 1.0)
 
@@ -530,59 +531,70 @@ float probeCoverage(float d, float r)
     return saturate(1.0 - max(d - r1, 0.0) / max(r - r1, 0.001));
 }
 
-// Tap a sphere probe.
-// w - blend weight within its class, dw - coverage (0-1), used for the auto/manual crossfade
-// c - probe origin, i - index into the sphere uniform block
-float3 tapSphereProbe(float3 pos, float3 dir, out float w, out float dw, float lod, float3 c, int i)
+// S24 probe tweaks (intensity, saturation, opacity, contrast) applied to a resolved probe colour
+float3 applyProbeTweaks(float3 result)
 {
-    float r = refSphere[i].w;
-    float rr = r * r;
+    result *= probe_intensity;
 
-    // Automatic probes sample by direction only (huge radius) unless probe_auto_parallax is set.
-    // Without parallax their reflections read as if from infinitely far away.
-    bool no_parallax = (refIndex[i].w < 1) && (probe_auto_parallax < 0.5);
-    float3 v = sphereIntersect(pos, dir, c, no_parallax ? 4096.0 * 4096.0 : rr);
-
-    float d = length(pos - c);
-    dw = probeCoverage(d, r) * refParams[i].z;
-
-    // Automatic probes are nested (terrain/water is the large base, object groups sit inside it), so
-    // the smaller probe must dominate: weight by coverage over radius. A large base probe then no
-    // longer averages in over the object probes that replace it. Manual probes weight by coverage only,
-    // on the same 0-1 scale as box probes.
-    w = (refIndex[i].w < 1) ? dw / max(r, 0.5) : dw;
-
-    return sampleRefCube(v - c, refIndex[i].x, lod, refParams[i].y);
-}
-
-// Tap a box probe.
-// w - blend weight within the manual class, dw - coverage (0-1), used for the auto/manual crossfade
-// i - index into the box uniform block
-float3 tapBoxProbe(float3 pos, float3 dir, out float w, out float dw, float lod, int i)
-{
-    float d = 0.0;
-    float3 v = boxIntersect(pos, dir, boxRefBox[i], d);
-
-    // Box-local distance to the nearest wall, normalized [0,1]: coverage ramps 0->1 across the
-    // outer ~17% of the box's own volume, on the same 0-1 scale as sphere coverage. S24: now
-    // also damped by boxRefParams[i].z (fade-in), matching tapSphereProbe()'s refParams[i].z -
-    // this was previously missing, so a box probe mid-recapture (its mComplete flag doesn't
-    // distinguish "stable" from "currently being overwritten" - see llsphereprobes.cpp) competed
-    // and won at full strength the instant it was re-selected, with no grace period to mask a
-    // torn irradiance/radiance pair. Sphere probes never had this gap.
-    dw = saturate(d * 6.0) * boxRefParams[i].z;
-    w = dw;
-
-    return sampleRefCube(v - boxRefOrigin[i].xyz, boxRefIndex[i].x, lod, boxRefParams[i].y);
-}
-
-float3 sampleProbes(float3 pos, float3 dir, float lod)
-{
-    // S24: Early out if probes disabled
-    if (probes_enabled == 0)
+    if (probe_saturation != 1.0)
     {
-        return float3(0, 0, 0);
+        float luma = dot(result, float3(0.299, 0.587, 0.114));
+        result = lerp(float3(luma, luma, luma), result, probe_saturation);
     }
+
+    result *= saturate(probe_opacity);
+
+    if (probe_contrast != 1.0)
+    {
+        result = (result - 0.5) * probe_contrast + 0.5;
+        result = max(result, float3(0.0, 0.0, 0.0));
+    }
+
+    return result;
+}
+
+// Blend of the four candidate taps of one lod: see sampleProbesDual()
+float3 resolveProbeTaps(float3 c0, float3 c1, float3 c2, float3 c3, bool on1, bool on3, bool have_auto, bool have_manual,
+                        float cov0, float cov0b, float cov1, float cov1b)
+{
+    float3 result = float3(0, 0, 0);
+    float3 auto_result = c0;
+    if (on1)
+    {
+        auto_result = lerp(c1, c0, cov0 / max(cov0 + cov0b, 0.001));
+    }
+
+    if (have_manual)
+    {
+        float3 manual_result = c2;
+        if (on3)
+        {
+            manual_result = lerp(c3, c2, cov1 / max(cov1 + cov1b, 0.001));
+        }
+
+        result = manual_result;
+
+        if (have_auto && cov1 < 1.0)
+        {
+            result = lerp(auto_result, manual_result, cov1);
+        }
+    }
+    else if (have_auto)
+    {
+        result = auto_result;
+    }
+    return result;
+}
+
+// Probe radiance at up to two lods (A and B) from one probe selection. wantA/wantB pick which are sampled;
+// an unsampled output is zero.
+void sampleProbesDual(float3 pos, float3 dir, float lodA, float lodB, bool wantA, bool wantB, out float3 colA, out float3 colB)
+{
+    colA = float3(0, 0, 0);
+    colB = float3(0, 0, 0);
+
+    if (probes_enabled != 0 && (wantA || wantB))
+    {
 
     // S24: REVERTED to winner-take-all (2026-10-18) - the top-2 margin-band blend attempt
     // triggered a D3D11 shader compile failure (X4019: "multiple variables found with the same
@@ -665,8 +677,9 @@ float3 sampleProbes(float3 pos, float3 dir, float lod)
         int i = boxIndex[bidx];
         float d = 0.0;
         boxIntersect(pos, dir, boxRefBox[i], d);
-        // S24: fade-in damping, matching the sphere competition loop's * refParams[i].z above -
-        // see tapBoxProbe()'s own comment for why this was missing and what it masks.
+        // S24: fade-in damping, matching the sphere competition loop's * refParams[i].z above - without it a box
+        // probe mid-recapture competed at full strength the instant it was re-selected, with no grace period to
+        // mask a torn irradiance/radiance pair.
         float cov = saturate(d * 6.0) * boxRefParams[i].z;
         float r = boxRefOrigin[i].w;
         if (cov > 0.0)
@@ -693,91 +706,83 @@ float3 sampleProbes(float3 pos, float3 dir, float lod)
         }
     }
 
-    float3 result = float3(0, 0, 0);
-
     // Automatic-class result: champion, faded toward its own runner-up if a second automatic
     // probe is also competing here. Automatic candidates are always spheres (the box loop above
     // only ever writes class 1), so no wType2[0] branch is needed on the tap call itself.
-    float3 auto_result = float3(0, 0, 0);
     bool have_auto = (wType[0] >= 0);
-    if (have_auto)
-    {
-        float w = 0;
-        float dw = 0;
-        auto_result = tapSphereProbe(pos, dir, w, dw, lod, refSphere[wIdx[0]].xyz, wIdx[0]);
+    bool have_manual = (wType[1] >= 0);
 
-        if (wIdx2[0] >= 0 && wCov[0] < 1.0)
+    // The four candidate taps (auto champion, auto runner-up, manual champion, manual runner-up)
+    // go through one loop, so sampleRefCube() is expanded once instead of once per candidate.
+    int tType[4];
+    int tIdx[4];
+    bool tOn[4];
+    float3 tCol[8];
+    tType[0] = 0;         tIdx[0] = wIdx[0];  tOn[0] = have_auto && !(have_manual && wCov[1] >= 1.0);
+    tType[1] = 0;         tIdx[1] = wIdx2[0]; tOn[1] = tOn[0] && wIdx2[0] >= 0 && wCov[0] < 1.0;
+    tType[2] = wType[1];  tIdx[2] = wIdx[1];  tOn[2] = have_manual;
+    tType[3] = wType2[1]; tIdx[3] = wIdx2[1]; tOn[3] = have_manual && wIdx2[1] >= 0 && wCov[1] < 1.0;
+    tCol[0] = float3(0, 0, 0);
+    tCol[1] = float3(0, 0, 0);
+    tCol[2] = float3(0, 0, 0);
+    tCol[3] = float3(0, 0, 0);
+    tCol[4] = float3(0, 0, 0);
+    tCol[5] = float3(0, 0, 0);
+    tCol[6] = float3(0, 0, 0);
+    tCol[7] = float3(0, 0, 0);
+    int tapFirst = wantA ? 0 : 4;
+    int tapLast = wantB ? 8 : 4;
+
+    [loop]
+    for (int tapn = tapFirst; tapn < tapLast; ++tapn)
+    {
+        int tap = tapn & 3;
+        if (tOn[tap])
         {
-            float w2 = 0;
-            float dw2 = 0;
-            float3 auto_runner_col = tapSphereProbe(pos, dir, w2, dw2, lod, refSphere[wIdx2[0]].xyz, wIdx2[0]);
-            auto_result = lerp(auto_runner_col, auto_result, wCov[0] / max(wCov[0] + wCov2[0], 0.001));
+            int i = tIdx[tap];
+            float3 v = float3(0, 0, 1);
+            int cube = 0;
+            float radscale = 0.0;
+            if (tType[tap] == 1)
+            {
+                float d = 0.0;
+                v = boxIntersect(pos, dir, boxRefBox[i], d) - boxRefOrigin[i].xyz;
+                cube = boxRefIndex[i].x;
+                radscale = boxRefParams[i].y;
+            }
+            else
+            {
+                float r = refSphere[i].w;
+                bool no_parallax = (refIndex[i].w < 1) && (probe_auto_parallax < 0.5);
+                float3 c = refSphere[i].xyz;
+                v = sphereIntersect(pos, dir, c, no_parallax ? 4096.0 * 4096.0 : r * r) - c;
+                cube = refIndex[i].x;
+                radscale = refParams[i].y;
+            }
+            tCol[tapn] = sampleRefCube(v, cube, (tapn < 4) ? lodA : lodB, radscale);
         }
     }
 
-    if (wType[1] >= 0)
+    if (wantA)
     {
-        float w = 0;
-        float dw = 0;
-        float3 manual_col = (wType[1] == 1)
-            ? tapBoxProbe(pos, dir, w, dw, lod, wIdx[1])
-            : tapSphereProbe(pos, dir, w, dw, lod, refSphere[wIdx[1]].xyz, wIdx[1]);
-
-        // Manual-class result: champion, faded toward its own runner-up (sphere or box, same
-        // same-class-boundary fade as the automatic case above) if a second manual probe is also
-        // competing here.
-        float3 manual_result = manual_col;
-        if (wIdx2[1] >= 0 && wCov[1] < 1.0)
-        {
-            float w2 = 0;
-            float dw2 = 0;
-            float3 manual_runner_col = (wType2[1] == 1)
-                ? tapBoxProbe(pos, dir, w2, dw2, lod, wIdx2[1])
-                : tapSphereProbe(pos, dir, w2, dw2, lod, refSphere[wIdx2[1]].xyz, wIdx2[1]);
-            manual_result = lerp(manual_runner_col, manual_col, wCov[1] / max(wCov[1] + wCov2[1], 0.001));
-        }
-
-        result = manual_result;
-
-        // Fade from the automatic result at the manual probe's edge, so there is no hard cut -
-        // same shape as before, now fading between the two classes' already-resolved results
-        // instead of two freshly-tapped colors.
-        if (have_auto && wCov[1] < 1.0)
-        {
-            result = lerp(auto_result, manual_result, wCov[1]);
-        }
+        colA = applyProbeTweaks(resolveProbeTaps(tCol[0], tCol[1], tCol[2], tCol[3], tOn[1], tOn[3], have_auto, have_manual, wCov[0], wCov2[0], wCov[1], wCov2[1]));
     }
-    else if (have_auto)
+    if (wantB)
     {
-        result = auto_result;
+        colB = applyProbeTweaks(resolveProbeTaps(tCol[4], tCol[5], tCol[6], tCol[7], tOn[1], tOn[3], have_auto, have_manual, wCov[0], wCov2[0], wCov[1], wCov2[1]));
     }
-
-    // S24: Apply reflection probe tweaks
-    // Intensity
-    result *= probe_intensity;
-
-    // Saturation
-    if (probe_saturation != 1.0)
-    {
-        float luma = dot(result, float3(0.299, 0.587, 0.114));
-        result = lerp(float3(luma, luma, luma), result, probe_saturation);
     }
-
-    // S24: probe_opacity is a plain visibility blend (0.0=this probe contributes nothing,
-    // 1.0=no change) - distinct from probe_intensity above, which can boost past 1.0.
-    result *= saturate(probe_opacity);
-
-    // Contrast
-    if (probe_contrast != 1.0)
-    {
-        result = (result - 0.5) * probe_contrast + 0.5;
-        result = max(result, float3(0.0, 0.0, 0.0)); // Clamp to prevent negative values
-    }
-
-    return result;
 }
 
-// Tap a sphere probe's irradiance map - parallels tapSphereProbe() but samples
+float3 sampleProbes(float3 pos, float3 dir, float lod)
+{
+    float3 colA;
+    float3 colB;
+    sampleProbesDual(pos, dir, lod, 0.0, true, false, colA, colB);
+    return colA;
+}
+
+// Tap a sphere probe's irradiance map - parallels the radiance sphere tap in sampleProbesDual() but samples
 // irradianceProbes (mip 0 always - irradiance is already a convolved, low-frequency signal,
 // no LOD concept) instead of reflectionProbes.
 float3 tapSphereIrradiance(float3 pos, float3 dir, out float w, out float dw, float3 c, int i, float3 amblit)
@@ -828,7 +833,7 @@ float3 tapSphereIrradiance(float3 pos, float3 dir, out float w, out float dw, fl
     return lerp(amblit, col, saturate(trust));
 }
 
-// Tap a box probe's irradiance map - parallels tapBoxProbe(). Box probes have no separate
+// Tap a box probe's irradiance map - parallels the radiance box tap in sampleProbesDual(). Box probes have no separate
 // irradiance-scale parameter (boxRefParams[i].x is unused - see the BoxProbes cbuffer
 // comment), so this reuses the fade-in (boxRefParams[i].z) as both the IBL weight damping
 // AND the blend-toward-amblit amount - same fade-in-driven trust signal tapSphereIrradiance()
@@ -919,6 +924,15 @@ float3 sampleProbeAmbient(float3 pos, float3 dir, float3 amblit)
     {
         col[1] *= 1.0 / wsum[1];
         result = col[1];
+    }
+
+    // S24: the cube around the avatar sees mostly ground out in the open, so taking all the ambient from it
+    // draws a dark circle at its radius. It keeps the reflections; the ambient is mostly the sky's.
+    if (master_ambient_share < 1.0)
+    {
+        float w = 0, dw = 0;
+        float3 sky = tapSphereIrradiance(pos, dir, w, dw, refSphere[0].xyz, 0, amblit);
+        result = lerp(sky, result, saturate(master_ambient_share));
     }
 
     return result * probe_ambient_multiplier;
@@ -1067,47 +1081,55 @@ void sampleReflectionProbes(inout float3 ambenv, inout float3 glossenv,
 void sampleReflectionProbesWater(inout float3 ambenv, inout float3 glossenv,
         float2 tc, float3 pos, float3 norm, float glossiness, float3 amblit_linear)
 {
-    // S24: probes_enabled==0 fallback mirrors sampleReflectionProbesLegacy()'s own fallback
-    // and doProbeSample()'s SSR-tap/hero-probe structure (transparent=false, matching
-    // water's own call to it further below) - keep both branches structurally equivalent.
-    if (probes_enabled == 0)
+    float3 refnormpersp = reflect(pos.xyz, norm.xyz);
+    bool legacy = (probes_enabled == 0);
+
+    if (!legacy)
     {
-        float3 refnormpersp = reflect(pos.xyz, norm.xyz);
-
-        ambenv = amblit_linear;
-        if (classic_mode == 0)
-            ambenv = sampleProbeAmbient(pos, norm, amblit_linear);
-
-        float3 env_vec = mul(env_mat, normalize(refnormpersp));
-        // S24: glossenv is always linear-space, so this sample must go through
-        // srgb_to_linear() here - unlike legacyenv (sampleReflectionProbesLegacy()'s
-        // fallback below), which applyLegacyEnv() expects raw/un-converted. Both patterns
-        // exist side by side in the GL reference; don't copy one convention to the other.
-        glossenv = srgb_to_linear(environmentMap.Sample(environmentMapSampler, env_vec).rgb);
-
-#ifdef SSR
-        if (cube_snapshot != 1 && glossiness >= ssrGlossThreshold)
+        sample_automatic = false;
+        preProbeSample(pos);
+        sample_automatic = true;
+        if (probeInfluences < REF_SAMPLE_COUNT) // S24: never write past the influence list
         {
-            float4 ssr = float4(0, 0, 0, 0);
-            tapScreenSpaceReflection(1, tc, pos, norm, ssr, sceneMap, environmentMapSampler, glossiness);
-            glossenv = lerp(glossenv, ssr.rgb, ssr.a);
+            probeIndex[probeInfluences++] = 0;
         }
-#endif
-        tapHeroProbe(glossenv, pos, norm, glossiness);
-        // S24: water has its OWN gloss gate (water_reflection_gate_gloss_*), independent of the
-        // shared Materials-tab one - see the uniform declarations above for why.
-        glossenv *= materialReflectionGate(glossiness, water_reflection_gate_gloss_reject, water_reflection_gate_gloss_accept);
-        return;
     }
 
-    // don't sample automatic probes for water
-    sample_automatic = false;
-    preProbeSample(pos);
-    sample_automatic = true;
-    // always include void probe on water
-    probeIndex[probeInfluences++] = 0;
+    ambenv = amblit_linear;
+    if (classic_mode == 0)
+        ambenv = sampleProbeAmbient(pos, norm, amblit_linear);
 
-    doProbeSample(ambenv, glossenv, tc, pos, norm, glossiness, false, amblit_linear);
+    if (legacy)
+    {
+        float3 env_vec = mul(env_mat, normalize(refnormpersp));
+        glossenv = srgb_to_linear(environmentMap.Sample(environmentMapSampler, env_vec).rgb);
+    }
+    else
+    {
+        float lod = (1.0 - glossiness) * max_probe_lod;
+        glossenv = sampleProbes(pos, normalize(refnormpersp), lod);
+    }
+
+#ifdef SSR
+    if (cube_snapshot != 1 && glossiness >= ssrGlossThreshold)
+    {
+        float4 ssr = float4(0, 0, 0, 0);
+        if (!legacy)
+        {
+            glossenv *= ssr_miss_fill;
+        }
+        if (!legacy && ssr_from_buffer != 0)
+        {
+            ssr = ssrBuffer.SampleLevel(environmentMapSampler, float2(tc.x, 1.0 - tc.y), 0);
+        }
+        else
+        {
+            tapScreenSpaceReflection(1, tc, pos, norm, ssr, sceneMap, environmentMapSampler, glossiness);
+        }
+        glossenv = lerp(glossenv, ssr.rgb, ssr.a);
+    }
+#endif
+    tapHeroProbe(glossenv, pos, norm, glossiness);
     glossenv *= materialReflectionGate(glossiness, water_reflection_gate_gloss_reject, water_reflection_gate_gloss_accept);
 }
 
@@ -1131,10 +1153,14 @@ void sampleReflectionProbesLegacy(inout float3 ambenv, inout float3 glossenv, in
     if (classic_mode == 0)
         ambenv = sampleProbeAmbient(pos, norm, amblit_linear);
 
-    if (glossiness > 0.0)
+    bool wantGloss = glossiness > 0.0;
+    bool wantEnv = envIntensity > 0.0 && probes_enabled != 0;
+    float3 probeGloss;
+    float3 probeEnv;
+    sampleProbesDual(pos, normalize(refnormpersp), (1.0 - glossiness) * reflection_lods, 0.0, wantGloss, wantEnv, probeGloss, probeEnv);
+    if (wantGloss)
     {
-        float lod = (1.0 - glossiness) * reflection_lods;
-        glossenv = sampleProbes(pos, normalize(refnormpersp), lod);
+        glossenv = probeGloss;
     }
 
     if (envIntensity > 0.0)
@@ -1149,7 +1175,7 @@ void sampleReflectionProbesLegacy(inout float3 ambenv, inout float3 glossenv, in
         }
         else
         {
-            legacyenv = sampleProbes(pos, normalize(refnormpersp), 0.0);
+            legacyenv = probeEnv;
         }
     }
 

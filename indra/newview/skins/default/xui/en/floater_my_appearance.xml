@@ -2,21 +2,30 @@
 
 <floater
   positioning="cascading"
-  legacy_header_height="18"
   can_resize="true"
-  height="588"
+  height="700"
   layout="topleft"
   name="floater_my_appearance"
   help_topic="appearance"
   save_rect="true"
   single_instance="true"
   reuse_instance="true"
-  title="AVATAR"
-  min_height="440"
-  min_width="333"
-  width="333">
+  title="S24 Appearance"
+  min_height="525"
+  min_width="420"
+  width="420">
+    <kv_pick_view
+      follows="all"
+      layout="topleft"
+      left="0"
+      top="0"
+      width="420"
+      height="700"
+      mouse_opaque="false"
+      name="appearance_view" />
     <panel
-      top="18"
+      top="28"
+      left="0"
       class="sidepanel_appearance"
       name="main_panel"
       filename="sidepanel_appearance.xml"

@@ -28,6 +28,8 @@
 
 #include "llfloaterchangeitemthumbnail.h"
 
+#include "kvchangeimage.h"
+
 #include "llbutton.h"
 #include "llclipboard.h"
 #include "lliconctrl.h"
@@ -112,6 +114,25 @@ LLFloaterChangeItemThumbnail::~LLFloaterChangeItemThumbnail()
 {
     gInventory.removeObserver(this);
     removeVOInventoryListener();
+}
+
+// [S24] the S24 window is as big as its view wants
+void LLFloaterChangeItemThumbnail::draw()
+{
+    // [S24] a minimised window keeps its bar: sizing it to the view would stretch the bar back out
+    KVChangeImageView* view = findChild<KVChangeImageView>("changeimage_view");
+    if (view && !isMinimized())
+    {
+        const S32 want_h = 22 + view->desiredHeight();
+        const S32 want_w = view->desiredWidth();
+        if (getRect().getHeight() != want_h || getRect().getWidth() != want_w)
+        {
+            const S32 old_height = getRect().getHeight();
+            reshape(want_w, want_h);
+            translate(0, old_height - getRect().getHeight());
+        }
+    }
+    LLFloater::draw();
 }
 
 bool LLFloaterChangeItemThumbnail::postBuild()

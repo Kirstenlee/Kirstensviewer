@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="script panel">
 	<panel.string name="loading">
 		Загрузка...
@@ -20,32 +20,32 @@
 	</panel.string>
 	<menu_bar name="script_menu">
 		<menu label="Файл" name="File">
-			<menu_item_call label="Сохранить" name="Save"/>
-			<menu_item_call label="Отменить все изменения" name="Revert All Changes"/>
-			<menu_item_call label="Загрузить из файла..." name="LoadFromFile"/>
-			<menu_item_call label="Сохранить в файл..." name="SaveToFile"/>
-			<menu_item_call label="Цвета..." name="Colors"/>
+			<menu_item_call label="Сохранить" name="Save" />
+			<menu_item_call label="Отменить все изменения" name="Revert All Changes" />
+			<menu_item_call label="Загрузить из файла..." name="LoadFromFile" />
+			<menu_item_call label="Сохранить в файл..." name="SaveToFile" />
+			<menu_item_call label="Цвета..." name="Colors" />
 		</menu>
 		<menu label="Изменить" name="Edit">
-			<menu_item_call label="Отменить" name="Undo"/>
-			<menu_item_call label="Вернуть" name="Redo"/>
-			<menu_item_call label="Вырезать" name="Cut"/>
-			<menu_item_call label="Копировать" name="Copy"/>
-			<menu_item_call label="Вставить" name="Paste"/>
-			<menu_item_call label="Выделить все" name="Select All"/>
-			<menu_item_call label="Снять выделение" name="Deselect"/>
-			<menu_item_call label="Поиск и замена..." name="Search / Replace..."/>
-			<menu_item_call label="Перейти на строку..." name="Go to line..."/>
+			<menu_item_call label="Отменить" name="Undo" />
+			<menu_item_call label="Вернуть" name="Redo" />
+			<menu_item_call label="Вырезать" name="Cut" />
+			<menu_item_call label="Копировать" name="Copy" />
+			<menu_item_call label="Вставить" name="Paste" />
+			<menu_item_call label="Выделить все" name="Select All" />
+			<menu_item_call label="Снять выделение" name="Deselect" />
+			<menu_item_call label="Поиск и замена..." name="Search / Replace..." />
+			<menu_item_call label="Перейти на строку..." name="Go to line..." />
 		</menu>
 		<menu label="Справка" name="Help">
-			<menu_item_call label="Справка..." name="Help..."/>
-			<menu_item_call label="Справка по ключевым словам..." name="Keyword Help..."/>
+			<menu_item_call label="Справка..." name="Help..." />
+			<menu_item_call label="Справка по ключевым словам..." name="Keyword Help..." />
 		</menu>
 	</menu_bar>
 	<script_editor name="Script Editor">
 		Загрузка...
 	</script_editor>
-	<combo_box label="Вставить..." name="Insert..."/>
-	<button label="Сохранить" label_selected="Сохранить" name="Save_btn"/>
-	<button label="Изменить..." name="Edit_btn"/>
-</panel>
+	<combo_box label="Вставить..." name="Insert..." />
+	<button label="Сохранить" label_selected="Сохранить" name="Save_btn" />
+	<button label="Изменить..." name="Edit_btn" />
+<combo_box name="compile_target"><combo_box.item name="compile_target_mono" label="LSL на Mono (рекомендуется)" /><combo_box.item name="compile_target_lsl2" label="LSL (старый)" /><combo_box.item name="compile_target_lsl_luau" label="LSL на Luau" /><combo_box.item name="compile_target_luau" label="Lua" /></combo_box><text name="compile_target_label">Компилятор:</text></panel>

@@ -38,6 +38,10 @@ class LLFolderViewFunctor;
 class LLFolderViewFilter;
 class LLFolderViewModelInterface;
 
+// [S24] the drawn type icons of the Inventory rows (kind is an EKVIconKind), in a 14 pixel box at (x, y) bottom left
+void kv_draw_type_glyph(S32 kind, S32 x, S32 y, const LLColor4& colour);
+LLColor4 kv_type_colour(S32 kind);
+
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 // Class LLFolderViewItem
 //
@@ -111,6 +115,7 @@ protected:
     S32                         mLocalIndentation;
     S32                         mIndentation;
     S32                         mItemHeight;
+    S8                          mKVLibrary = -1;    // S24: -1 unknown, 0 no, 1 Library item
     S32                         mDragStartX,
                                 mDragStartY;
 
@@ -318,7 +323,11 @@ public:
     void drawOpenFolderArrow();
     void drawFavoriteIcon();
     void drawHighlight(bool showContent, bool hasKeyboardFocus, const LLUIColor& selectColor, const LLUIColor& flashColor, const LLUIColor& outlineColor, const LLUIColor& mouseOverColor);
-    void drawLabel(const LLFontDX* font, const F32 x, const F32 y, const LLColor4& color, F32 &right_x);
+    void drawLabel(const LLFontDX* font, const F32 x, const F32 y, const LLColor4& color, F32 &right_x, S32 extra_right = 0);
+    // S24 row style (LLFolderView::setKVStyle)
+    void drawKVHighlight();
+    void drawKVIcon(S32 icon_x, S32 rect_height, bool open);
+    virtual S32 getKVChildCount() const { return -1; }
     virtual bool handleDragAndDrop(S32 x, S32 y, MASK mask, bool drop,
                                     EDragAndDropType cargo_type,
                                     void* cargo_data,
@@ -508,6 +517,7 @@ public:
 
     folders_t::iterator getFoldersBegin() { return mFolders.begin(); }
     folders_t::iterator getFoldersEnd() { return mFolders.end(); }
+    S32 getKVChildCount() const override { return (S32)(mFolders.size() + mItems.size()); }
     folders_t::size_type getFoldersCount() const { return mFolders.size(); }
 
     items_t::const_iterator getItemsBegin() const { return mItems.begin(); }

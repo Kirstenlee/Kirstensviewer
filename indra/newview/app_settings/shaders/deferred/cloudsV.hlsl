@@ -147,7 +147,7 @@ VSOutput main(VSInput IN)
     light_atten = (blue_density + float3(haze_density * 0.25, haze_density * 0.25, haze_density * 0.25)) * (density_multiplier * max_y);
 
     // Calculate relative weights
-    float3 combined_haze = abs(blue_density) + float3(abs(haze_density), abs(haze_density), abs(haze_density));
+    float3 combined_haze = max(abs(blue_density) + float3(abs(haze_density), abs(haze_density), abs(haze_density)), float3(1e-6, 1e-6, 1e-6));
     float3 blue_weight   = blue_density / combined_haze;
     float3 haze_weight   = haze_density / combined_haze;
 

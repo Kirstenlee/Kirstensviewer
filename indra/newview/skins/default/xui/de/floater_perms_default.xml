@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="perms default" title="STANDARD-ERSTELLUNGSBERECHTIGUNGEN">
 	<panel label="Standardberechtigungen" name="default permissions">
 		<text name="label_1">
@@ -22,9 +22,7 @@
 		<text name="label_7" tool_tip="Standardberechtigungen für die Erstellung von Objekten festlegen">
 			Objekte
 		</text>
-		<text name="label_8" tool_tip="Standardberechtigungen für hochgeladene Artikel festlegen">
-			Uploads
-		</text>
+		<text name="label_8" tool_tip="Standardberechtigungen für hochgeladene Artikel festlegen">Uploads</text>
 		<text name="label_9" tool_tip="Standardberechtigungen für die Erstellung von Skripts festlegen">
 			Skripts
 		</text>
@@ -40,8 +38,8 @@
 		<text name="label_13" tool_tip="Standardberechtigungen für die Erstellung von Umgebungseinstellungen festlegen">
 			Einstellungen
 		</text>
-		<check_box name="env_settings_c" value="true"/>
-	</panel>
-	<button label="OK" label_selected="OK" name="ok"/>
-	<button label="Abbrechen" label_selected="Abbrechen" name="cancel"/>
+		<check_box name="env_settings_c" value="true" />
+	<text name="label_14" tool_tip="Standardberechtigungen beim Erstellen von GLTF-Materialien festlegen">Materialien</text></panel>
+	<button label="OK" label_selected="OK" name="ok" />
+	<button label="Abbrechen" label_selected="Abbrechen" name="cancel" />
 </floater>

@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="Anim Preview" title="ANIMACIÓN.ANIM"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Anim Preview" title="ANIMACIÓN.ANIM"><text name="description_label">Descripción:</text><button name="ok_btn" label="Subir ([AMOUNT] L$)" /><button name="cancel_btn" label="Cancelar" label_selected="Cancelar" /><text name="name_label">Nombre:</text></floater>

@@ -30,6 +30,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvcreator.h"
 
 #include "llfloaterbuildoptions.h"
 #include "lluictrlfactory.h"
@@ -51,6 +52,7 @@ LLFloaterBuildOptions::~LLFloaterBuildOptions()
 
 bool LLFloaterBuildOptions::postBuild()
 {
+    kvcreator::dressGrid(this);
     return true;
 }
 

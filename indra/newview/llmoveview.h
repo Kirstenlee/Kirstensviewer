@@ -58,6 +58,8 @@ public:
     static void setSittingMode(bool bSitting);
     static void enableInstance();
     /*virtual*/ void onOpen(const LLSD& key);
+    bool handleMouseUp(S32 x, S32 y, MASK mask) override;
+    void onClose(bool app_quitting) override;
 
     static void sUpdateFlyingStatus();
 

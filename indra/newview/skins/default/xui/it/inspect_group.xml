@@ -1,8 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<!--
-  Not can_close / no title to avoid window chrome
-  Single instance - only have one at a time, recycle it each spawn
--->
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="inspect_group">
 	<string name="PrivateGroup">
 		Gruppo privato
@@ -16,7 +12,7 @@
 	<string name="YouAreMember">
 		Tu sei un iscritto
 	</string>
-	<button label="Iscriviti" name="join_btn"/>
-	<button label="Chiudi" name="leave_btn"/>
-	<button label="Vedi profilo" name="view_profile_btn"/>
-</floater>
+	<button label="Iscriviti" name="join_btn" />
+	<button label="Chiudi" name="leave_btn" />
+	<button label="Vedi profilo" name="view_profile_btn" />
+<text name="group_subtitle">123 membri</text></floater>

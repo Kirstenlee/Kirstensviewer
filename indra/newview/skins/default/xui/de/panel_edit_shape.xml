@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="edit_shape_panel">
 	<string name="meters">
 		Meter
@@ -9,18 +9,18 @@
 	<string name="height">
 		Höhe:
 	</string>
-	<text name="avatar_height"/>
+	<text name="avatar_height" />
 	<panel label="Hemd" name="accordion_panel">
 		<accordion name="wearable_accordion">
-			<accordion_tab name="shape_body_tab" title="Körper"/>
-			<accordion_tab name="shape_head_tab" title="Kopf"/>
-			<accordion_tab name="shape_eyes_tab" title="Augen"/>
-			<accordion_tab name="shape_ears_tab" title="Ohren"/>
-			<accordion_tab name="shape_nose_tab" title="Nase"/>
-			<accordion_tab name="shape_mouth_tab" title="Mund"/>
-			<accordion_tab name="shape_chin_tab" title="Kinn"/>
-			<accordion_tab name="shape_torso_tab" title="Oberkörper"/>
-			<accordion_tab name="shape_legs_tab" title="Beine"/>
+			<accordion_tab name="shape_body_tab" title="Körper" />
+			<accordion_tab name="shape_head_tab" title="Kopf" />
+			<accordion_tab name="shape_eyes_tab" title="Augen" />
+			<accordion_tab name="shape_ears_tab" title="Ohren" />
+			<accordion_tab name="shape_nose_tab" title="Nase" />
+			<accordion_tab name="shape_mouth_tab" title="Mund" />
+			<accordion_tab name="shape_chin_tab" title="Kinn" />
+			<accordion_tab name="shape_torso_tab" title="Oberkörper" />
+			<accordion_tab name="shape_legs_tab" title="Beine" />
 		</accordion>
 	</panel>
-</panel>
+<slider name="shape_hover" label="Höhe" tool_tip="Schwebehöhe: Avatar anheben oder absenken" /><check_box name="shape_hover_camera" label="Kam. binden" tool_tip="Die Kamera folgt der Schwebehöhe" /></panel>

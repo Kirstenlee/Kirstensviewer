@@ -271,7 +271,6 @@ void LLFloaterReporter::onIdle(void* user_data)
 void LLFloaterReporter::enableControls(bool enable)
 {
     getChildView("category_combo")->setEnabled(enable);
-    getChildView("chat_check")->setEnabled(enable);
     getChildView("screenshot")->setEnabled(false);
     getChildView("pick_btn")->setEnabled(enable);
     getChildView("summary_edit")->setEnabled(enable);

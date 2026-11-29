@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="groups" title="NOMI UTENTE RICORDATI"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="NOMI UTENTE RICORDATI"><button name="forget" label="Dimentica" label_selected="Dimentica" /><check_box name="delete_data" label="Elimina anche i dati locali dell'utente" tool_tip="Elimina i file locali: cronologia chat, istantanea dell'ultima sessione, cookie del browser, cronologia dei teleport, impostazioni delle barre degli strumenti, ecc. Alcuni file locali sono condivisi tra le griglie." /></floater>

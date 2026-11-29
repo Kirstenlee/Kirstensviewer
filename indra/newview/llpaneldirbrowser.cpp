@@ -46,8 +46,7 @@
 #include "lllineeditor.h"
 #include "llnotificationsutil.h"
 #include "llpanelavatar.h"
-#include "llpanelgroup.h"
-#include "llpanelclassified.h"
+#include "kvclassified.h"
 #include "llpaneldirevents.h"
 #include "llpaneldirland.h"
 #include "llproductinforequest.h"
@@ -56,6 +55,7 @@
 #include "lltrans.h"
 #include "llviewercontrol.h"
 #include "llfloaterdirectory.h"
+#include "llgroupactions.h"
 #include "llpanelprofile.h"
 #include "llpanelplaces.h"
 #include "llpaneleventinfo.h"
@@ -330,11 +330,7 @@ void LLPanelDirBrowser::showDetailPanel(S32 type, LLSD id)
         }
         break;
     case GROUP_CODE:
-        if (mFloaterDirectory && mFloaterDirectory->mPanelGroupp)
-        {
-            mFloaterDirectory->mPanelGroupp->setVisible(true);
-            mFloaterDirectory->mPanelGroupp->onOpen(LLSD().with("group_id", id));
-        }
+        LLGroupActions::show(id.asUUID());
         break;
     case PLACE_CODE:
     case FOR_SALE_CODE:
@@ -349,14 +345,7 @@ void LLPanelDirBrowser::showDetailPanel(S32 type, LLSD id)
         }
         break;
     case CLASSIFIED_CODE:
-        if (mFloaterDirectory && mFloaterDirectory->mPanelClassifiedp)
-        {
-            mFloaterDirectory->mPanelClassifiedp->setVisible(true);
-            LLSD key;
-            key["classified_id"] = id;
-            key["from_search"] = true;
-            mFloaterDirectory->mPanelClassifiedp->onOpen(key);
-        }
+        LLFloaterKVClassified::showAd(LLUUID::null, id, true, false);
         break;
     case EVENT_CODE:
         {

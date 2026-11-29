@@ -2417,7 +2417,7 @@ If you continue to receive this message, please contact Second Life support for 
 	<string name="Marketplace Validation Warning Create Stock">: Warning: creating stock folder</string>
 	<string name="Marketplace Validation Warning Create Version">: Warning: creating version folder</string>
 	<string name="Marketplace Validation Warning Move">: Warning : moving items</string>
-	<string name="Marketplace Validation Warning Delete">: Warning: folder content transfered to stock folder, removing empty folder</string>
+	<string name="Marketplace Validation Warning Delete">: Warning: folder content transferred to stock folder, removing empty folder</string>
 	<string name="Marketplace Validation Error Stock Item">: Error: no-copy items must be contained by a stock folder</string>
 	<string name="Marketplace Validation Warning Unwrapped Item">: Warning: items must be contained by a version folder</string>
 	<string name="Marketplace Validation Error">: Error: </string>
@@ -2873,17 +2873,9 @@ If you continue to receive this message, please contact Second Life support for 
 	<string name="EnvironmentNormalMap">Normal Map</string>
 	<string name="EnvironmentTransparent">Transparent</string>
 
-	<!-- panel classified -->
-	<string name="ClassifiedClicksTxt">Clicks: [TELEPORT] teleport, [MAP] map, [PROFILE] profile</string>
-	<string name="ClassifiedUpdateAfterPublish">(will update after publish)</string>
-
     <!-- panel picks -->
-    <string name="NoPicksClassifiedsText">You haven't created any Picks or Classifieds. Click the Plus button below to create a Pick or Classified.</string>
     <string name="NoPicksText">You haven't created any Picks. Click the New button to create a Pick.</string>
-    <string name="NoClassifiedsText">You haven't created any Classifieds. Click the New button to create a Classified.</string>
-    <string name="NoAvatarPicksClassifiedsText">User has no picks or classifieds</string>
     <string name="NoAvatarPicksText">This person has no picks</string>
-    <string name="NoAvatarClassifiedsText">This person has no classifieds</string>
     <string name="PicksClassifiedsLoadingText">Loading...</string>
 
 	<!-- Multi Preview Floater -->
@@ -3070,12 +3062,12 @@ If you continue to receive this message, contact the [SUPPORT_SITE].
     <string name="MBOutOfMemoryErr">
         [APP_NAME]'s request for memory failed. Application can't proceed and will be closed.
 
-If your computer's RAM is low, quit any heavy applications before runing Second Life, allocate a page file or reduce graphical settings like draw distance.
+If your computer's RAM is low, quit any heavy applications before running Second Life, allocate a page file or reduce graphical settings like draw distance.
     </string>
     <string name="MBMissingFile">
         [APP_NAME] couldn't access or find some of the files it needs and will be closed.
 
-Please reinstall viewer from  https://secondlife.com/support/downloads/ and contact https://support.secondlife.com if issue persists after reinstall.
+Please reinstall the viewer from https://secondlife.com/support/downloads/ and contact https://support.secondlife.com if the issue persists after reinstalling.
     </string>
 
 	<!-- Avatar Shape Information -->
@@ -4236,7 +4228,7 @@ Try enclosing path to the editor with double quotes.
   <string name="Command_MiniMap_Label">Mini-map</string>
   <string name="Command_Move_Label">Walk / run / fly</string>
   <string name="Command_People_Label">People</string>
-  <string name="Command_Performance_Label">Graphics speed</string>
+  <string name="Command_Performance_Label">Tune-Up</string>
   <string name="Command_Picks_Label">Picks</string>
   <string name="Command_Places_Label">Places</string>
   <string name="Command_Preferences_Label">Preferences</string>
@@ -4269,7 +4261,7 @@ Try enclosing path to the editor with double quotes.
   <string name="Command_MiniMap_Tooltip">Show nearby people</string>
   <string name="Command_Move_Tooltip">Moving your avatar</string>
   <string name="Command_People_Tooltip">Friends, groups, and nearby people</string>
-  <string name="Command_Performance_Tooltip">Improve graphics speed</string>
+  <string name="Command_Performance_Tooltip">S24 Tune-Up: check your frame rate and see what costs most</string>
   <string name="Command_Picks_Tooltip">Places to show as favorites in your profile</string>
   <string name="Command_Places_Tooltip">Places you've saved</string>
   <string name="Command_Preferences_Tooltip">Preferences</string>
@@ -4349,7 +4341,7 @@ Try enclosing path to the editor with double quotes.
   <string name="ExperiencePermissionShort17">Environment</string>
 
   <!-- PBR Materials -->
-  <string name="Material Texture Name Header">Textures present this material: </string>
+  <string name="Material Texture Name Header">Textures present in this material: </string>
   <string name="material_selection_title">Material selection</string>
   <string name="material_selection_text">Select material:</string>
   <string name="material_batch_import_text">--- Bulk Upload All ---</string>

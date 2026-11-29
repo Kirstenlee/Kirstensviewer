@@ -12,4 +12,4 @@
 	<panel.string name="world_map_people">
 		[NUMBER] ludzi
 	</panel.string>
-</panel>
+<panel.string name="world_map_southeast">PdW</panel.string><panel.string name="world_map_northeast">PnW</panel.string><panel.string name="world_map_southwest">PdZ</panel.string><panel.string name="world_map_northwest">PnZ</panel.string><text name="floater_map_southeast" label="PdW">PdW</text><text name="floater_map_northeast" label="PnW">PnW</text><text name="floater_map_southwest" label="PdZ">PdZ</text><text name="floater_map_northwest" label="PnZ">PnZ</text></panel>

@@ -1,72 +1,72 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Doku" name="Texture">
 	<text name="color label">
 		Renk
 	</text>
-	<color_swatch label="" name="colorswatch" tool_tip="Renk seçiciyi açmak için tıklayın"/>
+	<color_swatch label="" name="colorswatch" tool_tip="Renk seçiciyi açmak için tıklayın" />
 	<text name="color trans">
 		Saydamlık %
 	</text>
 	<text name="glow label">
 		Parıltı
 	</text>
-	<check_box label="Tam Parlak" name="checkbox fullbright"/>
+	<check_box label="Tam Parlak" name="checkbox fullbright" />
 	<combo_box name="combobox matmedia">
-		<combo_box.item label="Malzemeler" name="Materials"/>
-		<combo_box.item label="Ortam" name="Media"/>
-	</combo_box>
+		<combo_box.item label="Malzemeler" name="Materials" />
+		<combo_box.item label="Ortam" name="Media" />
+	<combo_box.item name="PBR" label="PBR Metalik Pürüzlülük" /></combo_box>
 	<radio_group name="radio_material_type">
-		<radio_item label="Doku (yayılmış)" name="Texture (diffuse)" value="0"/>
-		<radio_item label="Yumruluk (normal)" name="Bumpiness (normal)" value="1"/>
-		<radio_item label="Parıldama (yansıtan)" name="Shininess (specular)" value="2"/>
+		<radio_item label="Doku (yayılmış)" name="Texture (diffuse)" value="0" />
+		<radio_item label="Yumruluk (normal)" name="Bumpiness (normal)" value="1" />
+		<radio_item label="Parıldama (yansıtan)" name="Shininess (specular)" value="2" />
 	</radio_group>
-	<check_box initial_value="false" label="Kilit tekrarı" name="checkbox_sync_settings" tool_tip="Tüm harita tekrarlarını aynı anda ayarla"/>
-	<texture_picker label="Doku" name="texture control" tool_tip="Bir resim seçmek için tıklayın"/>
+	<check_box initial_value="false" label="Kilit tekrarı" name="checkbox_sync_settings" tool_tip="Tüm harita tekrarlarını aynı anda ayarla" />
+	<texture_picker label="Doku" name="texture control" tool_tip="Bir resim seçmek için tıklayın" />
 	<text name="label alphamode">
 		Alfa modu
 	</text>
 	<combo_box name="combobox alphamode">
-		<combo_box.item label="Hiçbiri" name="None"/>
-		<combo_box.item label="Alfa karıştırma" name="Alpha blending"/>
-		<combo_box.item label="Alfa maskeleme" name="Alpha masking"/>
-		<combo_box.item label="Yayımlatıcı maske" name="Emissive mask"/>
+		<combo_box.item label="Hiçbiri" name="None" />
+		<combo_box.item label="Alfa karıştırma" name="Alpha blending" />
+		<combo_box.item label="Alfa maskeleme" name="Alpha masking" />
+		<combo_box.item label="Yayımlatıcı maske" name="Emissive mask" />
 	</combo_box>
 	<text name="label maskcutoff">
 		Maske kesimi
 	</text>
-	<texture_picker label="Doku" name="bumpytexture control" tool_tip="Bir resim seçmek için tıklayın"/>
+	<texture_picker label="Doku" name="bumpytexture control" tool_tip="Bir resim seçmek için tıklayın" />
 	<text name="label bumpiness">
 		Yumruluk
 	</text>
 	<combo_box name="combobox bumpiness">
-		<combo_box.item label="Yok" name="None"/>
-		<combo_box.item label="Parlaklık" name="Brightness"/>
-		<combo_box.item label="Koyuluk" name="Darkness"/>
-		<combo_box.item label="damarlı ahşap" name="woodgrain"/>
-		<combo_box.item label="ağaç kabuğu" name="bark"/>
-		<combo_box.item label="tuğlalar" name="bricks"/>
-		<combo_box.item label="dama tahtası" name="checker"/>
-		<combo_box.item label="beton" name="concrete"/>
-		<combo_box.item label="sert çini" name="crustytile"/>
-		<combo_box.item label="kesilmiş taş" name="cutstone"/>
-		<combo_box.item label="diskler" name="discs"/>
-		<combo_box.item label="çakıl" name="gravel"/>
-		<combo_box.item label="petri kabı" name="petridish"/>
-		<combo_box.item label="dış kaplama" name="siding"/>
-		<combo_box.item label="taş çini" name="stonetile"/>
-		<combo_box.item label="stükko" name="stucco"/>
-		<combo_box.item label="vakum" name="suction"/>
-		<combo_box.item label="örgü" name="weave"/>
+		<combo_box.item label="Yok" name="None" />
+		<combo_box.item label="Parlaklık" name="Brightness" />
+		<combo_box.item label="Koyuluk" name="Darkness" />
+		<combo_box.item label="damarlı ahşap" name="woodgrain" />
+		<combo_box.item label="ağaç kabuğu" name="bark" />
+		<combo_box.item label="tuğlalar" name="bricks" />
+		<combo_box.item label="dama tahtası" name="checker" />
+		<combo_box.item label="beton" name="concrete" />
+		<combo_box.item label="sert çini" name="crustytile" />
+		<combo_box.item label="kesilmiş taş" name="cutstone" />
+		<combo_box.item label="diskler" name="discs" />
+		<combo_box.item label="çakıl" name="gravel" />
+		<combo_box.item label="petri kabı" name="petridish" />
+		<combo_box.item label="dış kaplama" name="siding" />
+		<combo_box.item label="taş çini" name="stonetile" />
+		<combo_box.item label="stükko" name="stucco" />
+		<combo_box.item label="vakum" name="suction" />
+		<combo_box.item label="örgü" name="weave" />
 	</combo_box>
-	<texture_picker label="Doku" name="shinytexture control" tool_tip="Bir resim seçmek için tıklayın"/>
+	<texture_picker label="Doku" name="shinytexture control" tool_tip="Bir resim seçmek için tıklayın" />
 	<text name="label shininess">
 		Parıldama
 	</text>
 	<combo_box name="combobox shininess">
-		<combo_box.item label="Yok" name="None"/>
-		<combo_box.item label="Düşük" name="Low"/>
-		<combo_box.item label="Orta" name="Medium"/>
-		<combo_box.item label="Yüksek" name="High"/>
+		<combo_box.item label="Yok" name="None" />
+		<combo_box.item label="Düşük" name="Low" />
+		<combo_box.item label="Orta" name="Medium" />
+		<combo_box.item label="Yüksek" name="High" />
 	</combo_box>
 	<text name="label glossiness">
 		Pürüzsüzlük
@@ -77,36 +77,36 @@
 	<text name="label shinycolor">
 		Renk
 	</text>
-	<color_swatch label="" name="shinycolorswatch" tool_tip="Renk seçiciyi açmak için tıklayın"/>
+	<color_swatch label="" name="shinycolorswatch" tool_tip="Renk seçiciyi açmak için tıklayın" />
 	<text name="media_info">
-		Varsa, seçilen ortamın URL&apos;si burada yer alır
+		Varsa, seçilen ortamın URL'si burada yer alır
 	</text>
-	<button label="Seç..." name="add_media" tool_tip="Ortam Ekle"/>
-	<button label="Kaldır" name="delete_media" tool_tip="Bu ortam dokusunu sil"/>
-	<button label="Hizala" label_selected="Ortamı Hizala" name="button align" tool_tip="Ortam dokusunu hizala (önce yüklenmelidir)"/>
+	<button label="Seç..." name="add_media" tool_tip="Ortam Ekle" />
+	<button label="Kaldır" name="delete_media" tool_tip="Bu ortam dokusunu sil" />
+	<button label="Hizala" label_selected="Ortamı Hizala" name="button align" tool_tip="Ortam dokusunu hizala (önce yüklenmelidir)" />
 	<text name="tex gen">
 		Eşleştirme
 	</text>
 	<combo_box name="combobox texgen">
-		<combo_box.item label="Varsayılan" name="Default"/>
-		<combo_box.item label="Planar" name="Planar"/>
+		<combo_box.item label="Varsayılan" name="Default" />
+		<combo_box.item label="Planar" name="Planar" />
 	</combo_box>
-	<spinner label="Yatay ölçek" name="TexScaleU"/>
-	<spinner label="Dikey ölçek" name="TexScaleV"/>
-	<spinner label="Metrede kaç kez tekrarlandığı" name="rptctrl"/>
-	<spinner label="Dönüş derecesi" name="TexRot"/>
-	<spinner label="Yatay ofset" name="TexOffsetU"/>
-	<spinner label="Dikey ofset" name="TexOffsetV"/>
-	<spinner label="Yatay ölçek" name="bumpyScaleU"/>
-	<spinner label="Dikey ölçek" name="bumpyScaleV"/>
-	<spinner label="Dönüş derecesi" name="bumpyRot"/>
-	<spinner label="Yatay ofset" name="bumpyOffsetU"/>
-	<spinner label="Dikey ofset" name="bumpyOffsetV"/>
-	<spinner label="Yatay ölçek" name="shinyScaleU"/>
-	<spinner label="Dikey ölçek" name="shinyScaleV"/>
-	<spinner label="Dönüş derecesi" name="shinyRot"/>
-	<spinner label="Yatay ofset" name="shinyOffsetU"/>
-	<spinner label="Dikey ofset" name="shinyOffsetV"/>
-	<check_box initial_value="false" label="Planar yüzleri hizala" name="checkbox planar align" tool_tip="Tüm seçili yüzeylerdeki dokuları son seçili yüzdekiyle hizalar. Planar doku eşleştirmesi gerektirir."/>
-	<button label="Hizala" label_selected="Geçerli doku katmanlarına hizala" name="button align textures" tool_tip="Geçerli doku katmanlarına hizala"/>
-</panel>
+	<spinner label="Yatay ölçek" name="TexScaleU" />
+	<spinner label="Dikey ölçek" name="TexScaleV" />
+	<spinner label="Metrede kaç kez tekrarlandığı" name="rptctrl" />
+	<spinner label="Dönüş derecesi" name="TexRot" />
+	<spinner label="Yatay ofset" name="TexOffsetU" />
+	<spinner label="Dikey ofset" name="TexOffsetV" />
+	<spinner label="Yatay ölçek" name="bumpyScaleU" />
+	<spinner label="Dikey ölçek" name="bumpyScaleV" />
+	<spinner label="Dönüş derecesi" name="bumpyRot" />
+	<spinner label="Yatay ofset" name="bumpyOffsetU" />
+	<spinner label="Dikey ofset" name="bumpyOffsetV" />
+	<spinner label="Yatay ölçek" name="shinyScaleU" />
+	<spinner label="Dikey ölçek" name="shinyScaleV" />
+	<spinner label="Dönüş derecesi" name="shinyRot" />
+	<spinner label="Yatay ofset" name="shinyOffsetU" />
+	<spinner label="Dikey ofset" name="shinyOffsetV" />
+	<check_box initial_value="false" label="Planar yüzleri hizala" name="checkbox planar align" tool_tip="Tüm seçili yüzeylerdeki dokuları son seçili yüzdekiyle hizalar. Planar doku eşleştirmesi gerektirir." />
+	<button label="Hizala" label_selected="Geçerli doku katmanlarına hizala" name="button align textures" tool_tip="Geçerli doku katmanlarına hizala" />
+<text name="material_permissions_loading_label">İçerik yükleniyor...</text><spinner name="gltfRptctrl" label="Metre başı tekrar" /><kv_build_section name="kv_section_0" label="RENK VE YÜZEY" /><kv_build_section name="kv_section_1" label="MATERYAL" /><kv_build_section name="kv_section_2" label="EŞLEME" /><panel.string name="paste_error_face_selection_mismatch">Birden çok yüz kopyalandığında, hedef nesnede aynı sayıda yüz seçili olmalıdır.</panel.string><panel.string name="paste_error_object_face_count_mismatch">Bir nesnenin tüm yüzleri kopyalandığında, hedef nesnede aynı sayıda yüz olmalıdır.</panel.string><panel.string name="paste_error_inventory_not_found">Bir veya daha fazla doku envanterde bulunamadı.</panel.string><panel.string name="paste_options">Yapıştırma seçenekleri</panel.string><menu_button name="clipboard_color_params_btn" tool_tip="Yapıştırma seçenekleri" /><check_box name="checkbox_hide_water" label="Suyu gizle" /><text name="label_matmedia">Materyal</text><radio_group name="radio_pbr_type"><radio_item name="Complete material" label="Tüm materyal" /><radio_item name="Base color" label="Temel renk" /><radio_item name="Metallic/roughness" label="Metalik/pürüzlülük" /><radio_item name="Emissive" label="Işıma" /><radio_item name="Normal" label="Normal" /></radio_group><menu_button name="clipboard_texture_params_btn" tool_tip="Yapıştırma seçenekleri" /><texture_picker name="pbr_control" label="Materyal" tool_tip="PBR materyali seçmek için tıklayın" /><button name="pbr_from_inventory" label="Envanterden seç" /><button name="edit_selected_pbr" label="Seçileni Düzenle" /><button name="save_selected_pbr" label="Envantere kaydet" /><spinner name="gltfTextureScaleU" label="Ölçek u" /><spinner name="gltfTextureScaleV" label="Ölçek v" /><spinner name="gltfTextureRotation" label="Dönüş" /><spinner name="gltfTextureOffsetU" label="Kayma u" /><spinner name="gltfTextureOffsetV" label="Kayma v" /></panel>

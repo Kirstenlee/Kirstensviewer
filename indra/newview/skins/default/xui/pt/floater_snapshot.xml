@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Snapshot" title="FOTO">
 	<floater.string name="unknown">
 		desconhecido
@@ -48,30 +48,30 @@
 	<string name="local_failed_str">
 		Falha ao salvar no computador.
 	</string>
-	<button label="ATUALIZAR" name="new_snapshot_btn"/>
+	<button label="ATUALIZAR" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
 		<text name="layer_type_label">
 			Capturar:
 		</text>
 		<combo_box label="Camadas da imagem" name="layer_types">
-			<combo_box.item label="Cores" name="Colors"/>
-			<combo_box.item label="Profundidade" name="Depth"/>
+			<combo_box.item label="Cores" name="Colors" />
+			<combo_box.item label="Profundidade" name="Depth" />
 		</combo_box>
-		<check_box label="Interface" name="ui_check"/>
-		<check_box label="HUDs" name="hud_check"/>
-		<check_box label="Gerar quadro (tela inteira)" name="freeze_frame_check"/>
-		<check_box label="Atualização automática" name="auto_snapshot_check"/>
+		<check_box label="Interface" name="ui_check" />
+		<check_box label="HUDs" name="hud_check" />
+		<check_box label="Gerar quadro (tela inteira)" name="freeze_frame_check" />
+		<check_box label="Atualização automática" name="auto_snapshot_check" />
 		<text name="filter_list_label">
 			Filtro:
 		</text>
 		<combo_box name="filters_combobox" tool_tip="Filtros de imagem">
-			<combo_box.item label="Sem filtro" name="NoFilter"/>
+			<combo_box.item label="Sem filtro" name="NoFilter" />
 		</combo_box>
-	</panel>
+	<check_box name="guide_center_check" label="Centro" tool_tip="Mira central" /><check_box name="balance_check" label="Saldo L$" /><check_box name="no_post_check" label="Sem pós-processamento" /><text name="guides_label">Guias:</text><check_box name="guide_thirds_check" label="Terços" tool_tip="Grade da regra dos terços" /><check_box name="guide_golden_check" label="Áurea" tool_tip="Grade da proporção áurea (phi)" /><check_box name="guide_diagonals_check" label="Diagonais" tool_tip="Linhas diagonais de canto a canto" /><check_box name="guide_safe_169_check" label="Seguro 16:9" tool_tip="Moldura de área segura 16:9" /><check_box name="guide_safe_43_check" label="Seguro 4:3" tool_tip="Moldura de área segura 4:3" /><check_box name="guide_safe_11_check" label="Seguro 1:1" tool_tip="Moldura de área segura 1:1 (quadrada)" /><slider name="guide_opacity_slider" label="Opacidade" /></panel>
 	<text name="image_res_text">
 		[WIDTH]px (largura) x [HEIGHT]px (altura)
 	</text>
 	<text name="file_size_label">
 		[TAMANHO] KB
 	</text>
-</floater>
+<panel name="succeeded_panel" /><panel name="failed_panel" /><text name="360_label">Tirar uma foto 360</text></floater>

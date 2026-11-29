@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <strings>
 	<string name="SECOND_LIFE">
 		第二人生
@@ -483,7 +483,7 @@ http://secondlife.com/viewer-access-faq
 	<string name="TooltipTooManyWearables">
 		你不能對含超過 [AMOUNT] 個物項的資料夾作穿戴動作。  欲變更此上限，可到「進階」&gt;「顯示除錯設定」&gt;「WearFolderLimit」。
 	</string>
-	<string name="TooltipPrice" value="L$[AMOUNT]："/>
+	<string name="TooltipPrice" value="L$[AMOUNT]：" />
 	<string name="TooltipSLIcon">
 		這將連結到位於SecondLife.com或LindenLab.com官方網域的一個網頁。
 	</string>
@@ -589,7 +589,7 @@ http://secondlife.com/viewer-access-faq
 	<string name="TooltipSLAPP">
 		點按以執行 secondlife:// 指令
 	</string>
-	<string name="CurrentURL" value="目前網址：[CurrentURL]"/>
+	<string name="CurrentURL" value="目前網址：[CurrentURL]" />
 	<string name="TooltipEmail">
 		點按一下可編寫電郵
 	</string>
@@ -605,9 +605,7 @@ http://secondlife.com/viewer-access-faq
 	<string name="SLappAgentUnmute">
 		解除封鎖
 	</string>
-	<string name="SLappAgentIM">
-		IM
-	</string>
+	<string name="SLappAgentIM">IM</string>
 	<string name="SLappAgentPay">
 		支付
 	</string>
@@ -936,9 +934,7 @@ http://secondlife.com/support 求助解決問題。
 	<string name="anim_no_head">
 		否
 	</string>
-	<string name="anim_nyanya">
-		Nya-nya-nya
-	</string>
+	<string name="anim_nyanya">略略略</string>
 	<string name="anim_punch_onetwo">
 		連續左右出拳
 	</string>
@@ -1155,7 +1151,7 @@ http://secondlife.com/support 求助解決問題。
 	<string name="AgentNameSubst">
 		（你）
 	</string>
-	<string name="JoinAnExperience"/>
+	<string name="JoinAnExperience" />
 	<string name="SilentlyManageEstateAccess">
 		管理領出入許可名單時，不顯示警示
 	</string>
@@ -1528,14 +1524,14 @@ http://secondlife.com/support 求助解決問題。
 	<string name="InventoryOutboxNotMerchantTitle">
 		任何人都可在第二人生購物市集出售物品。
 	</string>
-	<string name="InventoryOutboxNotMerchantTooltip"/>
+	<string name="InventoryOutboxNotMerchantTooltip" />
 	<string name="InventoryOutboxNotMerchant">
 		如果你想成為商家，你需要在第二人生購物市集[[MARKETPLACE_CREATE_STORE_URL]開設一間商店]。
 	</string>
 	<string name="InventoryOutboxNoItemsTitle">
 		你的發件匣目前是空的。
 	</string>
-	<string name="InventoryOutboxNoItemsTooltip"/>
+	<string name="InventoryOutboxNoItemsTooltip" />
 	<string name="InventoryOutboxNoItems">
 		將資料夾拖曳到這個區域，再點按「送往第二人生購物市集」，即可在[[MARKETPLACE_DASHBOARD_URL]第二人生購物市集]登列出售。
 	</string>
@@ -1651,50 +1647,50 @@ http://secondlife.com/support 求助解決問題。
 	<string name="Unconstrained">
 		不受限
 	</string>
-	<string name="no_transfer" value="（禁止轉讓）"/>
-	<string name="no_modify" value="（禁止修改）"/>
-	<string name="no_copy" value="（禁止複製）"/>
-	<string name="worn" value="（已穿）"/>
-	<string name="link" value="（聯結）"/>
-	<string name="broken_link" value="（損壞的聯結）"/>
+	<string name="no_transfer" value="（禁止轉讓）" />
+	<string name="no_modify" value="（禁止修改）" />
+	<string name="no_copy" value="（禁止複製）" />
+	<string name="worn" value="（已穿）" />
+	<string name="link" value="（聯結）" />
+	<string name="broken_link" value="（損壞的聯結）" />
 	<string name="LoadingContents">
 		內容載入中...
 	</string>
 	<string name="NoContents">
 		無內容
 	</string>
-	<string name="WornOnAttachmentPoint" value="（已穿 [ATTACHMENT_POINT]）"/>
-	<string name="AttachmentErrorMessage" value="（[ATTACHMENT_ERROR]）"/>
-	<string name="ActiveGesture" value="[GESLABEL]（使用中）"/>
+	<string name="WornOnAttachmentPoint" value="（已穿 [ATTACHMENT_POINT]）" />
+	<string name="AttachmentErrorMessage" value="（[ATTACHMENT_ERROR]）" />
+	<string name="ActiveGesture" value="[GESLABEL]（使用中）" />
 	<string name="PermYes">
 		是
 	</string>
 	<string name="PermNo">
 		否
 	</string>
-	<string name="Chat Message" value="聊天："/>
-	<string name="Sound" value="聲音："/>
-	<string name="Wait" value="--- 等待："/>
-	<string name="AnimFlagStop" value="停止動作："/>
-	<string name="AnimFlagStart" value="開始動作："/>
-	<string name="Wave" value="揮手"/>
-	<string name="GestureActionNone" value="無"/>
-	<string name="HelloAvatar" value="你好，化身！"/>
-	<string name="ViewAllGestures" value="察看全部 &gt;&gt;"/>
-	<string name="GetMoreGestures" value="取得更多 &gt;&gt;"/>
-	<string name="Animations" value="動作，"/>
-	<string name="Calling Cards" value="名片，"/>
-	<string name="Clothing" value="服裝，"/>
-	<string name="Gestures" value="姿勢，"/>
-	<string name="Landmarks" value="地標，"/>
-	<string name="Notecards" value="記事卡，"/>
-	<string name="Objects" value="物件，"/>
-	<string name="Scripts" value="腳本，"/>
-	<string name="Sounds" value="聲音，"/>
-	<string name="Textures" value="材質，"/>
-	<string name="Snapshots" value="快照，"/>
-	<string name="No Filters" value="否"/>
-	<string name="Since Logoff" value="- 自上次登出"/>
+	<string name="Chat Message" value="聊天：" />
+	<string name="Sound" value="聲音：" />
+	<string name="Wait" value="--- 等待：" />
+	<string name="AnimFlagStop" value="停止動作：" />
+	<string name="AnimFlagStart" value="開始動作：" />
+	<string name="Wave" value="揮手" />
+	<string name="GestureActionNone" value="無" />
+	<string name="HelloAvatar" value="你好，化身！" />
+	<string name="ViewAllGestures" value="察看全部 &gt;&gt;" />
+	<string name="GetMoreGestures" value="取得更多 &gt;&gt;" />
+	<string name="Animations" value="動作，" />
+	<string name="Calling Cards" value="名片，" />
+	<string name="Clothing" value="服裝，" />
+	<string name="Gestures" value="姿勢，" />
+	<string name="Landmarks" value="地標，" />
+	<string name="Notecards" value="記事卡，" />
+	<string name="Objects" value="物件，" />
+	<string name="Scripts" value="腳本，" />
+	<string name="Sounds" value="聲音，" />
+	<string name="Textures" value="材質，" />
+	<string name="Snapshots" value="快照，" />
+	<string name="No Filters" value="否" />
+	<string name="Since Logoff" value="- 自上次登出" />
 	<string name="InvFolder My Inventory">
 		我的收納區
 	</string>
@@ -2211,17 +2207,17 @@ http://secondlife.com/support 求助解決問題。
 	<string name="GroupsNone">
 		無
 	</string>
-	<string name="Group" value="（群組）"/>
+	<string name="Group" value="（群組）" />
 	<string name="Unknown">
 		（未知）
 	</string>
-	<string name="SummaryForTheWeek" value="本週摘要，起始日："/>
-	<string name="NextStipendDay" value="下一個發薪日為"/>
+	<string name="SummaryForTheWeek" value="本週摘要，起始日：" />
+	<string name="NextStipendDay" value="下一個發薪日為" />
 	<string name="GroupPlanningDate">
 		[mthnum,datetime,utc]/[day,datetime,utc]/[year,datetime,utc]
 	</string>
-	<string name="GroupIndividualShare" value="群組       個人份額"/>
-	<string name="GroupColumn" value="群組"/>
+	<string name="GroupIndividualShare" value="群組       個人份額" />
+	<string name="GroupColumn" value="群組" />
 	<string name="Balance">
 		餘額
 	</string>
@@ -2268,13 +2264,13 @@ http://secondlife.com/support 求助解決問題。
 		永遠允許的群組：（[ALLOWEDGROUPS]，最多 [MAXACCESS]）
 	</string>
 	<string name="RegionInfoBannedResidents">
-		永遠封鎖：（[BANNEDAGENTS]，最多可封鎖 [MAXBANNED] 名）
+		永遠禁入：（[BANNEDAGENTS]，最多可禁入 [MAXBANNED] 名）
 	</string>
 	<string name="RegionInfoListTypeAllowedAgents">
 		永遠允許
 	</string>
 	<string name="RegionInfoListTypeBannedAgents">
-		永遠封鎖
+		永遠禁入
 	</string>
 	<string name="RegionInfoAllEstates">
 		全部領地
@@ -2534,9 +2530,9 @@ http://secondlife.com/support 求助解決問題。
 	<string name="RegionNoCovenantOtherOwner">
 		此領地沒有任何契約要求。 本領地土地的出售人是領地所有人，不是林登實驗室。  請聯絡領地所有人獲知售地詳情。
 	</string>
-	<string name="covenant_last_modified" value="最後修改時間："/>
-	<string name="none_text" value="（無）"/>
-	<string name="never_text" value="（絕不）"/>
+	<string name="covenant_last_modified" value="最後修改時間：" />
+	<string name="none_text" value="（無）" />
+	<string name="never_text" value="（絕不）" />
 	<string name="GroupOwned">
 		群組所擁有
 	</string>
@@ -3233,9 +3229,7 @@ http://secondlife.com/support 求助解決問題。
 	<string name="more bustle">
 		增加側皺
 	</string>
-	<string name="Chaplin">
-		Chaplin
-	</string>
+	<string name="Chaplin">卓別林</string>
 	<string name="Cheek Bones">
 		顴骨
 	</string>
@@ -5042,7 +5036,7 @@ http://secondlife.com/support 求助解決問題。
 	<string name="outfit_photo_verify_dimensions_error">
 		無法驗證相片尺寸。 請等挑選器顯示相片尺寸再試
 	</string>
-	<string name="words_separator" value=","/>
+	<string name="words_separator" value="," />
 	<string name="server_is_down">
 		儘管我們努力避免，還是發生意料外的錯誤。
 
@@ -5540,9 +5534,7 @@ http://secondlife.com/support 求助解決問題。
 	<string name="Command_Marketplace_Label">
 		第二人生購物市集
 	</string>
-	<string name="Command_MarketplaceListings_Label">
-		Marketplace
-	</string>
+	<string name="Command_MarketplaceListings_Label">第二人生購物市集</string>
 	<string name="Command_MiniMap_Label">
 		迷你地圖
 	</string>
@@ -5708,9 +5700,7 @@ http://secondlife.com/support 求助解決問題。
 	<string name="Solid">
 		固體
 	</string>
-	<string name="Wrap">
-		Wrap
-	</string>
+	<string name="Wrap">環繞</string>
 	<string name="Preview">
 		預覽
 	</string>
@@ -5750,9 +5740,7 @@ http://secondlife.com/support 求助解決問題。
 	<string name="TeleportMaturityExceeded">
 		此居民不得進入此地區。
 	</string>
-	<string name="UserDictionary">
-		[User]
-	</string>
+	<string name="UserDictionary">[使用者]</string>
 	<string name="experience_tools_experience">
 		體驗
 	</string>
@@ -5903,4 +5891,28 @@ SecondLife.com網站的「支援」部分
 
 [https://community.secondlife.com/knowledgebase/english/error-messages-r520/#Section__3 知識庫]
 	</string>
-</strings>
+<string name="InvFolder Settings">設定</string><string name="Command_HowTo_Label">簡易教學</string><string name="sky">天空</string><string name="water">水文</string><string name="CertInvalid">無法載入憑證。請聯絡你的網格管理員。</string><string name="CertAllocationFailure">無法為憑證配置 openssl 記憶體。</string><string name="AgniGridLabelShort">Agni（正式網格）</string><string name="AditiGridLabelShort">Aditi（Beta 測試）</string><string name="LoginFailed">
+"由於系統問題，登入程序未能完成。請幾分鐘後再試一次。
+如果你認為這是錯誤，請聯絡支援中心：https://support.secondlife.com"
+</string><string name="PacificTime">太平洋時間</string><string name="LoginFailedAuthenticationMFARequired">
+若要繼續登入，請輸入多重要素驗證應用程式產生的新驗證碼。
+如果你認為這是錯誤，請聯絡 support@secondlife.com
+</string><string name="Antique">仿古</string><string name="Badtrip">迷幻</string><string name="Blownhighlights">高光過曝</string><string name="Softfocus">柔焦</string><string name="Brighten">調亮</string><string name="Cartoon">卡通</string><string name="Darken">調暗</string><string name="Edges">邊緣發光</string><string name="Focus">中央對焦</string><string name="Heatwave">熱浪</string><string name="Julesverne">凡爾納</string><string name="Lightleak">漏光</string><string name="Linearize">線性化</string><string name="Negative">負片</string><string name="Overcast">陰天</string><string name="Posterize">色調分離</string><string name="Rotatecolors180">色彩偏移</string><string name="Sharpen">銳利化</string><string name="Thematrix">駭客任務</string><string name="ReorderClothingTooltip">拖曳或使用箭頭來調整圖層順序</string><string name="TooltipOutfitNotInInventory">只能將你個人收納區中的物件或裝扮放進「我的裝扮」</string><string name="TooltipCantCreateOutfit">有一個或多個物件無法在「我的裝扮」中使用</string><string name="TooltipCantMoveOutfitIntoOutfit">無法將裝扮移入另一套裝扮</string><string name="TooltipTextureRestrictedDrop">
+僅允許擁有
+完整複製與轉讓權限的
+材質。
+</string><string name="ServerUnavailable">服務無法使用。</string><string name="render material">材料</string><string name="ScriptTakeMoneyCaution">物件「&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;」要求完全存取你的林登幣帳戶。如果你允許存取，它可以隨時從你的帳戶扣走款項，或將帳戶完全清空，並可持續如此，不會再發出任何警告。</string><string name="PrivilegedLandAccessCaution">物件「&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;」要求對你土地的特殊存取權。如果你允許存取，它可能在不再發出任何警告的情況下出售你的土地。</string><string name="ManageEstateSilently">在不另行通知的情況下管理你的領地</string><string name="ChangeYourDefaultAnimations">變更你的預設動作</string><string name="PrivilegedLandAccess">代表你出售土地。</string><string name="UseGameControlInputs">使用遊戲手把輸入。</string><string name="Linden Homes / Full Region">Linden 家園 / 完整地區</string><string name="Validator_InvalidNumericString">無效的數字字串：「[STR]」</string><string name="Validator_ShouldNotBeMinus">開頭字元無效：'[CH]'（不應為負號）</string><string name="Validator_ShouldNotBeMinusOrZero">開頭字元無效：'[CH]'（不應為負號或零）</string><string name="Validator_ShouldBeDigit">第 [NR] 個字元無效：'[CH]'（只能是數字）</string><string name="Validator_ShouldBeDigitOrDot">第 [NR] 個字元無效：'[CH]'（只能是數字或小數點）</string><string name="Validator_ShouldBeDigitOrAlpha">第 [NR] 個字元無效：'[CH]'（只能是數字或英數 ASCII 字元）</string><string name="Validator_ShouldBeDigitOrAlphaOrSpace">第 [NR] 個字元無效：'[CH]'（只能是數字、英數 ASCII 字元或空格）</string><string name="Validator_ShouldBeDigitOrAlphaOrPunct">第 [NR] 個字元無效：'[CH]'（只能是數字、英數 ASCII 字元或標點符號）</string><string name="Validator_ShouldBeDigitOrAlphaOrPunctNotSpace">第 [NR] 個字元無效：'[CH]'（只能是數字、英數 ASCII 字元或標點符號，且不含空格）</string><string name="Validator_ShouldBeDigitNotSpace">第 [NR] 個字元無效：'[CH]'（只能是數字，且不含空格）</string><string name="Validator_ShouldBeASCII">第 [NR] 個字元無效：'[CH]'（只能是 ASCII 字元）</string><string name="Validator_ShouldBeNewLineOrASCIINoPipe">位置 [NR] 的字元 [CH] 必須是可列印的 ASCII（不含豎線）或換行字元</string><string name="InventoryNoMatchingFavorites">你尚未將任何物件標示為我的最愛。</string><string name="MarketplaceNoListing">你目前沒有任何刊登。</string><string name="InventorySingleFolderEmpty">資料夾是空的。</string><string name="InventorySingleFolderNoMatches">沒有相符項目。</string><string name="InventoryNoMaterial">你的收納區中沒有此材料的拷貝</string><string name="InventoryMarketplaceConnectionError">
+無法連線到 Marketplace 刊登。
+如果你持續收到此訊息，請聯絡 Second Life 支援中心尋求協助：http://support.secondlife.com
+</string><string name="InventoryMarketplaceConnectionErrorReason">
+無法連線到 Marketplace 刊登。原因：[REASON]
+如果你持續收到此訊息，請聯絡 Second Life 支援中心尋求協助：http://support.secondlife.com
+</string><string name="UploadFeeInfo">費用依你的訂閱等級而定。等級愈高，收費愈低。[https://secondlife.com/my/account/membership.php? 深入瞭解]</string><string name="InvFolder Material">材料</string><string name="InvFolder Materials">材料</string><string name="AlreadyInGroup">你已經在這個群組中</string><string name="RegionInfoEstateManagers">領地管理員：（[ESTATEMANAGERS]，上限 [MAXMANAGERS]）</string><string name="GroupMoneyStartDate">自 [weekday,datetime,utc] [mth,datetime,utc] [day,datetime,utc], [year,datetime,utc] 起的交易</string><string name="MBDeviceLost">圖形裝置已遺失（驅動程式當機/復原、GPU 驅動程式更新，或 GPU 已拔除）。Kirstens S24 必須關閉，請重新啟動瀏覽器。</string><string name="MBOutOfMemoryTitle">記憶體不足</string><string name="MBOutOfMemoryErr">
+[APP_NAME] 要求記憶體失敗。應用程式無法繼續執行，即將關閉。
+
+如果你的電腦 RAM 不足，請在執行 Second Life 之前關閉任何耗用大量資源的應用程式、配置分頁檔，或降低繪製距離等圖形設定。
+</string><string name="MBMissingFile">
+[APP_NAME] 無法存取或找不到某些必要檔案，即將關閉。
+
+請從 https://secondlife.com/support/downloads/ 重新安裝瀏覽器；若重新安裝後問題仍存在，請聯絡 https://support.secondlife.com
+</string><string name="teleport_preamble_compact_chat">你現在位於</string><string name="New Material">新材料</string><string name="texture_load_area_error">無法載入大於 [PIXELS] 像素的影像</string><string name="texture_load_format_error">影像格式不正確。</string><string name="texture_load_empty_file">檔案是空的。</string><string name="BaseMembership">基本</string><string name="InternalMembership">內部</string><string name="MembershipUpgradeText">變更會員方案...</string><string name="MembershipPremiumText">我的 Premium 會員資格</string><string name="Double LMB">雙擊 LMB</string><string name="Command_Performance_Label">調校</string><string name="Command_KVQuickChat_Label">快聊</string><string name="Command_AO_Tooltip">設定瀏覽器的 AO</string><string name="Command_HowTo_Tooltip">如何執行常見工作</string><string name="Command_Performance_Tooltip">S24 調校：查看畫面更新率，了解哪些項目最耗效能</string><string name="Command_KVQuickChat_Tooltip">快速聊天 - 精簡聊天列，讓你沉浸於虛擬世界中聊天</string><string name="Material Texture Name Header">呈現此材料的材質：</string><string name="material_selection_title">選擇材料</string><string name="material_selection_text">選取材料：</string><string name="material_batch_import_text">--- 全部批次上傳 ---</string><string name="Mav_Details_MAV_BLOCK_MISSING">缺少資料。請確認高細節層級存在且有效。若尚未設定物理模型，請設定。</string><string name="day">日循環</string><string name="GameControlFlycamOn">遊戲控制器移動攝影機已開啟</string><string name="GameControlFlycamOff">遊戲控制器移動攝影機已關閉</string><string name="GameControlFlycamBlockedRlv">鏡頭限制啟用時無法使用移動攝影機</string><string name="CombatSettingsNoUrl">此地區目前無法接受戰鬥設定變更</string></strings>

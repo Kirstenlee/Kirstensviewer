@@ -60,14 +60,6 @@
              help_topic="profile_picks_tab"
             />
             <panel
-             name="panel_profile_classifieds"
-             label="CLASSIFIEDS"
-             layout="topleft"
-             class="panel_profile_classifieds"
-             filename="panel_profile_classifieds.xml"
-             help_topic="profile_classified_tab"
-            />
-            <panel
              name="panel_profile_firstlife"
              label="REAL LIFE"
              layout="topleft"

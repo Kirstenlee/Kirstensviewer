@@ -115,9 +115,25 @@ set(viewer_SOURCE_FILES
     gltf/llgltfloader.cpp
     groupchatlistener.cpp
     kvavatarinfocache.cpp
-    kveffects.cpp
+    kveffectsgpu.cpp
+    kvloginbackdrop.cpp
+    kvloginlive.cpp
     kvopencl.cpp
+    kvprogramcheck.cpp
     kvramcache.cpp
+    kvprefsdata.cpp
+    kvprefskeys.cpp
+    kvprefspad.cpp
+    kvprefspopups.cpp
+    kvclassified.cpp
+    kvgroup.cpp
+    kvgroupcreate.cpp
+    kvinventory.cpp
+    kvpeople.cpp
+    kvplaces.cpp
+    kvprofile.cpp
+    kvprefskeysdata.cpp
+    kvtweaksdata.cpp
     kvcachethread.cpp
     llaccountingcostmanager.cpp
     llaisapi.cpp
@@ -148,8 +164,6 @@ set(viewer_SOURCE_FILES
     llavatarrenderinfoaccountant.cpp
     llavatarrendernotifier.cpp
     llavatarpropertiesprocessor.cpp
-    llblockedlistitem.cpp
-    llblocklist.cpp
     llbox.cpp
     llbrowsernotification.cpp
     llbuycurrencyhtml.cpp
@@ -233,7 +247,6 @@ set(viewer_SOURCE_FILES
     llfloaterchangeitemthumbnail.cpp
     llfloaterchatmentionpicker.cpp
     llfloaterchatvoicevolume.cpp
-    llfloaterclassified.cpp
     llfloatercolorpicker.cpp
     llfloatercombatsettings.cpp
     llfloaterconversationlog.cpp
@@ -255,13 +268,12 @@ set(viewer_SOURCE_FILES
     llfloaterfonttest.cpp
     llfloaterforgetuser.cpp
     llfloatergesture.cpp
+    llfloatergetblockedobjectname.cpp
     llfloatergestureautocompletepicker.cpp
     llfloatergltfasseteditor.cpp
     llfloatergodtools.cpp
     llfloatergotoline.cpp
     llfloatergridstatus.cpp
-    llfloatergroupbulkban.cpp
-    llfloatergroupinvite.cpp
     llfloatergroups.cpp
     llfloaterhandler.cpp
     llfloaterhelpbrowser.cpp
@@ -276,12 +288,14 @@ set(viewer_SOURCE_FILES
     llfloaterinventorythumbnailshelper.cpp
     llfloaterjoin.cpp
     llfloaterjoystick.cpp
-    llfloaterlagmeter.cpp
     llfloaterland.cpp
     llfloaterlandholdings.cpp
     llfloaterlinkreplace.cpp
     llfloaterloadprefpreset.cpp
     llfloaterKVTweaks.cpp
+    llfloaterkvprefs.cpp
+    llfloaterkvblackbox.cpp
+    llfloaterkvstats.cpp
     llfloaterkvramcachestats.cpp
     llfloatermarketplacelistings.cpp
     llfloatermap.cpp
@@ -306,7 +320,6 @@ set(viewer_SOURCE_FILES
     llfloaterpathfindinglinksets.cpp
     llfloaterpathfindingobjects.cpp
     llfloaterpay.cpp
-    llfloaterperformance.cpp
     llfloaterperms.cpp
     llfloaterpopout.cpp
     llfloaterprofile.cpp
@@ -317,7 +330,51 @@ set(viewer_SOURCE_FILES
     llfloaterprofiletexture.cpp
     kvfloaterquickchat.cpp
     kvbench.cpp
+    kvcamera.cpp
+    kvsoundpreview.cpp
+    kvanimpreview.cpp
+    kvtexpreview.cpp
+    kvitemprops.cpp
+    kvnotepreview.cpp
+    kvscriptedit.cpp
+    kvinventoryfinder.cpp
+    kvinvsettings.cpp
+    kvinboxhead.cpp
+    kvchangeimage.cpp
+    kvgestureedit.cpp
+    kvsnapshot.cpp
+    kvmapfx.cpp
+    kvworldmap.cpp
+    kvwelcomepack.cpp
+    kvreport.cpp
+    kvtuneup.cpp
+    kvmarket.cpp
+    kvmove.cpp
+    kvbuild.cpp
+    kvpickers.cpp
+    kvtoolbar.cpp
+    kvtopbar.cpp
+    kvwebframe.cpp
+    kvland.cpp
+    kvdeal.cpp
+    kvcreator.cpp
+    kvchat.cpp
+    kvchatlog.cpp
+    kvchatpeople.cpp
+    kvlang.cpp
+    kvappearance.cpp
+    kvlandtabs.cpp
+    kvscreenpick.cpp
+    kvgridstatus.cpp
+    kvdestinations.cpp
+    kvgestures.cpp
+    kvenvironments.cpp
+    kvaudiometer.cpp
+    kvblackbox.cpp
+    kvstats.cpp
+    kvconsoleview.cpp
     kvdebugconsole.cpp
+    kvtheme.cpp
     kvblackjack.cpp
     kvminesweeper.cpp
     kvreversi.cpp
@@ -479,8 +536,6 @@ set(viewer_SOURCE_FILES
     llpanelappearancetab.cpp
     llpanelavatar.cpp
     llpanelavatartag.cpp
-    llpanelblockedlist.cpp
-    llpanelclassified.cpp
     llpanelcontents.cpp
     llpaneldirbrowser.cpp
     llpaneldirclassified.cpp
@@ -502,16 +557,6 @@ set(viewer_SOURCE_FILES
     llpanelexperiences.cpp
     llpanelface.cpp
     llpanelgenerictip.cpp
-    llpanelgroup.cpp
-    llpanelgroupcreate.cpp
-    llpanelgroupbulk.cpp
-    llpanelgroupbulkban.cpp
-    llpanelgroupexperiences.cpp
-    llpanelgroupgeneral.cpp
-    llpanelgroupinvite.cpp
-    llpanelgrouplandmoney.cpp
-    llpanelgroupnotices.cpp
-    llpanelgrouproles.cpp
     llpanelhome.cpp
     llpanelland.cpp
     llpanellandaudio.cpp
@@ -532,19 +577,15 @@ set(viewer_SOURCE_FILES
     llpanelonlinestatus.cpp
     llpaneloutfitedit.cpp
     llpaneloutfitsinventory.cpp
-    llpanelpeople.cpp
-    llpanelpeoplemenus.cpp
     llpanelpermissions.cpp
     llpanelplaceinfo.cpp
     llpanelplaceprofile.cpp
     llpanelplaces.cpp
     llpanelplacestab.cpp
-    llpanelpreferencegamecontrol.cpp
     llpanelpresetscamerapulldown.cpp
     llpanelpresetspulldown.cpp
     llpanelprimmediacontrols.cpp
     llpanelprofile.cpp
-    llpanelprofileclassifieds.cpp
     kvpanelprofilemetadata.cpp
     llpanelprofilepicks.cpp
     llpanelsnapshot.cpp
@@ -555,9 +596,7 @@ set(viewer_SOURCE_FILES
     llpanelsnapshotprofile.cpp
     llpanelteleporthistory.cpp
     llpaneltiptoast.cpp
-    llpaneltopinfobar.cpp
     llpanelpulldown.cpp
-    llpanelvoicedevicesettings.cpp
     llpanelvolume.cpp
     llpanelvolumepulldown.cpp
     llpanelwearing.cpp
@@ -607,7 +646,6 @@ set(viewer_SOURCE_FILES
     llregionposition.cpp
     llremoteparcelrequest.cpp
     llsaveoutfitcombobtn.cpp
-    llscenemonitor.cpp
     llsceneview.cpp
     llscreenchannel.cpp
     llscripteditor.cpp
@@ -821,9 +859,24 @@ set(viewer_HEADER_FILES
     gltf/animation.h
     gltf/llgltfloader.h
     kvavatarinfocache.h
-    kveffects.h
+    kveffectsgpu.h
+    kvloginbackdrop.h
+    kvloginlive.h
     kvopencl.h
+    kvprogramcheck.h
     kvramcache.h
+    kvprefsdata.h
+    kvprefskeysdata.h
+    kvprefspage.h
+    kvclassified.h
+    kvgamedraw.h
+    kvgroup.h
+    kvgroupcreate.h
+    kvinventory.h
+    kvpeople.h
+    kvplaces.h
+    kvprofile.h
+    kvtweaksdata.h
     kvcachethread.h
     llaccountingcost.h
     llaccountingcostmanager.h
@@ -855,8 +908,6 @@ set(viewer_HEADER_FILES
     llavatarpropertiesprocessor.h
     llavatarrenderinfoaccountant.h
     llavatarrendernotifier.h
-    llblockedlistitem.h
-    llblocklist.h
     llbox.h
     llbuycurrencyhtml.h
     llcallingcard.h
@@ -940,7 +991,6 @@ set(viewer_HEADER_FILES
     llfloaterchatmentionpicker.h
     llfloatercamera.h
     llfloaterchatvoicevolume.h
-    llfloaterclassified.h
     llfloatercolorpicker.h
     llfloatercombatsettings.h
     llfloaterconversationlog.h
@@ -962,13 +1012,12 @@ set(viewer_HEADER_FILES
     llfloaterfonttest.h
     llfloaterforgetuser.h
     llfloatergesture.h
+    llfloatergetblockedobjectname.h
     llfloatergestureautocompletepicker.h
     llfloatergltfasseteditor.h
     llfloatergodtools.h
     llfloatergotoline.h
     llfloatergridstatus.h
-    llfloatergroupbulkban.h
-    llfloatergroupinvite.h
     llfloatergroups.h
     llfloaterhandler.h
     llfloaterhelpbrowser.h
@@ -986,12 +1035,14 @@ set(viewer_HEADER_FILES
     llfloaterinventorythumbnailshelper.h
     llfloaterjoin.h
     llfloaterjoystick.h
-    llfloaterlagmeter.h
     llfloaterland.h
     llfloaterlandholdings.h
     llfloaterlinkreplace.h
     llfloaterloadprefpreset.h
     llfloaterKVTweaks.h
+    llfloaterkvprefs.h
+    llfloaterkvblackbox.h
+    llfloaterkvstats.h
     llfloaterkvramcachestats.h
     llfloatermap.h
     llfloatermarketplace.h
@@ -1018,7 +1069,6 @@ set(viewer_HEADER_FILES
     llfloaterpathfindinglinksets.h
     llfloaterpathfindingobjects.h
     llfloaterpay.h
-    llfloaterperformance.h
     llfloaterperms.h
     llfloaterpopout.h
     llfloaterprofile.h
@@ -1029,7 +1079,52 @@ set(viewer_HEADER_FILES
     llfloaterprofiletexture.h
     kvfloaterquickchat.h
     kvbench.h
+    kvcamera.h
+    kvsoundpreview.h
+    kvanimpreview.h
+    kvtexpreview.h
+    kvitemprops.h
+    kvnotepreview.h
+    kvscriptedit.h
+    kvinventoryfinder.h
+    kvinvsettings.h
+    kvinboxhead.h
+    kvchangeimage.h
+    kvgestureedit.h
+    kvsnapshot.h
+    kvmapfx.h
+    kvworldmap.h
+    kvwelcomepack.h
+    kvreport.h
+    kvtuneup.h
+    kvmarket.h
+    kvmove.h
+    kvbuild.h
+    kvpickers.h
+    kvland.h
+    kvdeal.h
+    kvcreator.h
+    kvchat.h
+    kvchatlog.h
+    kvchatpeople.h
+    kvlang.h
+    kvappearance.h
+    kvlandtabs.h
+    kvscreenpick.h
+    kvgridstatus.h
+    kvdestinations.h
+    kvgestures.h
+    kvenvironments.h
+    kvaudiometer.h
+    kvblackbox.h
+    kvstats.h
+    kvtoolbar.h
+    kvtopbar.h
+    kvwebframe.h
+    kvuidraw.h
+    kvconsoleview.h
     kvdebugconsole.h
+    kvtheme.h
     kvblackjack.h
     kvminesweeper.h
     kvreversi.h
@@ -1179,8 +1274,6 @@ set(viewer_HEADER_FILES
     llpanelappearancetab.h
     llpanelavatar.h
     llpanelavatartag.h
-    llpanelblockedlist.h
-    llpanelclassified.h
     llpanelcontents.h
     llpaneldirbrowser.h
     llpaneldirclassified.h
@@ -1202,17 +1295,6 @@ set(viewer_HEADER_FILES
     llpanelexperiences.h
     llpanelface.h
     llpanelgenerictip.h
-    llpanelgroup.h
-    llpanelgroupcreate.h
-    llpanelgroupbulk.h
-    llpanelgroupbulkimpl.h
-    llpanelgroupbulkban.h
-    llpanelgroupexperiences.h
-    llpanelgroupgeneral.h
-    llpanelgroupinvite.h
-    llpanelgrouplandmoney.h
-    llpanelgroupnotices.h
-    llpanelgrouproles.h
     llpanelhome.h
     llpanelland.h
     llpanellandaudio.h
@@ -1233,27 +1315,21 @@ set(viewer_HEADER_FILES
     llpanelonlinestatus.h
     llpaneloutfitedit.h
     llpaneloutfitsinventory.h
-    llpanelpeople.h
-    llpanelpeoplemenus.h
     llpanelpermissions.h
     llpanelplaceinfo.h
     llpanelplaceprofile.h
     llpanelplaces.h
     llpanelplacestab.h
-    llpanelpreferencegamecontrol.h
     llpanelpresetscamerapulldown.h
     llpanelpresetspulldown.h
     llpanelprimmediacontrols.h
     llpanelprofile.h
-    llpanelprofileclassifieds.h
     kvpanelprofilemetadata.h
     llpanelprofilepicks.h
     llpanelsnapshot.h
     llpanelteleporthistory.h
     llpaneltiptoast.h
     llpanelpulldown.h
-    llpanelvoicedevicesettings.h
-    llpaneltopinfobar.h
     llpanelvolume.h
     llpanelvolumepulldown.h
     llpanelwearing.h
@@ -1305,7 +1381,6 @@ set(viewer_HEADER_FILES
     llresourcedata.h
     llrootview.h
     llsaveoutfitcombobtn.h
-    llscenemonitor.h
     llsceneview.h
     llscreenchannel.h
     llscripteditor.h
@@ -1499,9 +1574,6 @@ set(viewer_HEADER_FILES
     pipeline.h
     roles_constants.h
     )
-
-  list(APPEND viewer_SOURCE_FILES llperfstats.cpp)
-  list(APPEND viewer_HEADER_FILES llperfstats.h)
 
 source_group("CMake Rules" FILES ViewerInstall.cmake)
 
@@ -1805,8 +1877,8 @@ if(DX_RENDER)
   # DX_RENDER: dxbc7compressor.{cpp,h} is the BC7 texture-compression
   # pipeline's compute layer (task #318) - DXGI/DXTexture-specific, so it
   # belongs in this DX_RENDER-only list rather than the unconditional
-  # kveffects.cpp/kvopencl.cpp entries above (those are backend-agnostic
-  # OpenCL utility; this is not).
+  # kvopencl.cpp entry above (that is the backend-agnostic OpenCL context
+  # this layer runs on; this is not).
   list(APPEND viewer_SOURCE_FILES dxbc7compressor.cpp)
   list(APPEND viewer_HEADER_FILES dxbc7compressor.h)
   list(APPEND viewer_SOURCE_FILES dxbc7uploadmanager.cpp)

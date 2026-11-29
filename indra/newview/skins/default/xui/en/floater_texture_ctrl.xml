@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater
- legacy_header_height="18"
  can_minimize="false"
  can_resize="true"
- height="330"
+ height="424"
  layout="topleft"
- min_height="330"
- min_width="410"
+ min_height="449"
+ min_width="560"
  name="texture picker"
  help_topic="texture_picker"
- title="PICK: TEXTURE"
- width="410">
+ title="S24 Texture Picker"
+ width="560">
+    <kv_pick_view follows="all" layout="topleft" left="0" top="0" width="560" height="424" mouse_opaque="false" name="pick_view" />
+    <kv_build_section follows="left|top|bottom" layout="topleft" left="8" top="30" width="240" height="296" label="PREVIEW" mouse_opaque="false" name="section_preview" />
+    <kv_build_section follows="all" layout="topleft" left="252" top="30" width="300" height="296" label="SOURCE" mouse_opaque="false" name="section_source" />
+    <kv_build_section follows="left|right|bottom" layout="topleft" left="8" top="330" width="544" height="62" label="RECENT" mouse_opaque="false" name="section_recent" />
  
 <!--  top static -->
  <floater.string
@@ -30,41 +33,26 @@ PICK: MATERIAL
 PICK: TEXTURE
     </floater.string>
 
-    <view
-     left="4"
-     top="20"
+    <view follows="left|top" layout="topleft" left="16" top="54" width="224" height="224"
      name="preview_widget"
-     height="165"
-     width="165"
-     follows="left|top"
     />
   
-    <text
+    <text follows="left|top" layout="topleft" left="24" top="156" width="208" height="17"
      type="string"
      length="1"
-     follows="left|top"
      text_color="White"
      font="SansSerifBig"
      halign="center"
-     height="17"
-     layout="topleft"
-     left="4"
      name="Multiple"
-     top="96"
-     width="163">
+     >
         Multiple textures
     </text>
 	
 	<!-- mode selector -->
-    <combo_box
+    <combo_box follows="left|top" layout="topleft" left="0" top="0" width="80" height="20"
      control_name="mode_selection"
-     height="20"
-     layout="topleft"
-     left="6"
-     top_pad="77"
      name="mode_selection"
-     follows="left|top"
-     width="120">
+     >
       <combo_box.item
          label="Inventory"
          name="inventory"
@@ -80,155 +68,87 @@ PICK: TEXTURE
     </combo_box>
 	<!-- -->
 	
-    <text
+    <text follows="left|top" layout="topleft" left="16" top="281" width="224" height="14"
      type="string"
      length="1"
-     follows="left|top"
-     height="14"
-     layout="topleft"
-     left="8"
      name="size_lbl"
-     top_pad="4">
+     >
         [DIMENSIONS]
     </text>
-    <text
+    <text follows="left|top" layout="topleft" left="16" top="281" width="224" height="14"
      type="string"
      text_color="Yellow"
      length="1"
      word_wrap="true"
-     follows="left|top"
-     height="56"
-     width="164"
-     layout="topleft"
-     left="8"
      name="over_limit_lbl"
      visible="false"
-     top_delta="0">
+     >
         Selected texture is [TEXDIM]. Inventory image must be square, no less than [MINTEXDIM].
     </text>
     
 <!--  middle: inventory mode -->
 
-    <button
+    <button follows="left|top" layout="topleft" left="16" top="297" width="60" height="20"
      enabled="false"
-     follows="left|top"
-     height="18"
      label="Default"
      label_selected="Default"
-     layout="topleft"
      name="Default"
-     width="73"
-	 left="94"
-     top="215"/>
-    <button
-     follows="left|top"
-     height="20"
+     />
+    <button follows="left|top" layout="topleft" left="80" top="297" width="60" height="20"
      label="Blank"
      label_selected="Blank"
-     layout="topleft"
-     left_delta="0"
      name="Blank"
-     top_pad="5"
-     width="73" />
-     <button
+     />
+     <button follows="left|top" layout="topleft" left="144" top="297" width="60" height="20"
      enabled="false"
-     follows="left|top"
-     height="20"
      label="None"
      label_selected="None"
-     layout="topleft"
-     left_delta="0"
      name="None"
-     top_pad="5"
-     width="73" />
-    <button
-     follows="left|top"
-     height="28"
+     />
+    <button follows="left|top" layout="topleft" left="210" top="293" width="28" height="28"
      image_selected="eye_button_active.tga"
      image_unselected="eye_button_inactive.tga"
-     layout="topleft"
-     left="18"
-     top_delta="-23"
      name="Pipette"
-     width="28" />
-   <text
-     follows="left|bottom"
-     height="40"
-     layout="topleft"
-     left="8"
+     />
+   <text follows="left|top" layout="topleft" left="20" top="232" width="100" height="40"
      name="preview_disabled"
-     top="285"
      value="Preview Disabled"
      word_wrap="true"
      visible="false"
-     width="87" />
+     />
 
-    <filter_editor
-     follows="left|top|right"
-     height="23"
+    <filter_editor follows="left|top|right" layout="topleft" left="260" top="82" width="284" height="23"
      label="Filter Textures"
-     layout="topleft"
-     left="175"
      name="inventory search editor"
-     top="20"
-     width="231" />
-    <asset_filtered_inv_panel
+     />
+    <asset_filtered_inv_panel follows="all" layout="topleft" left="260" top="109" width="284" height="209"
      allow_multi_select="false"
      bg_visible="true"
      bg_alpha_color="DkGray2"
      border="false"
-     follows="all"
-     height="242"
-     layout="topleft"
-     left_delta="0"
      name="inventory panel"
-     top_pad="4"
-     width="231"
      filter_asset_types="texture|material"/>
 
 <!--  middle: local mode -->
-    <button
-     follows="left|top"
-     height="18"
+    <button follows="left|bottom" layout="topleft" left="260" top="296" width="80" height="20"
      label="Add"
      label_selected="Add"
-     layout="topleft"
-     left="94"
-     top="215"
      name="l_add_btn"
-     width="73"
      visible="false"/>
-    <button
+    <button follows="left|bottom" layout="topleft" left="344" top="296" width="80" height="20"
      enabled="false"
-     follows="left|top"
-     height="20"
      label="Remove"
      label_selected="Remove"
-     layout="topleft"
-     left_delta="0"
      name="l_rem_btn"
-     top_pad="5"
-     width="73"
      visible="false"/>
-    <button
+    <button follows="left|bottom" layout="topleft" left="428" top="296" width="80" height="20"
      enabled="false"
-     follows="left|top"
-     height="20"
      label="Upload"
      label_selected="Upload"
-     layout="topleft"
-     left_delta="0"
      name="l_upl_btn"
-     top_pad="5"
-     width="73"
      visible="false"/>
-    <scroll_list
+    <scroll_list follows="all" layout="topleft" left="260" top="82" width="284" height="208"
      name="l_name_list"
-     left="170"
-     top="22"
-     width="235"
-     height="260"
-     follows="left|top|right|bottom"
      column_padding="0"
      draw_heading="true"
      multi_select="true"
@@ -239,16 +159,9 @@ PICK: TEXTURE
     </scroll_list>
 
 <!-- middle: bake mode -->
-  <combo_box
-         left="180"
-         top="30"
-			   height="19"
-			   top_delta="15"
-			   layout="topleft"
-			   follows="left|top"
+  <combo_box follows="left|top" layout="topleft" left="260" top="86" width="200" height="20"
 			   name="l_bake_use_texture_combo_box"
 			   tool_tip="Choose the bake texture"
-			   width="118"
          visible="false">
         <combo_box.item
          label="None"
@@ -300,34 +213,19 @@ PICK: TEXTURE
          value="10" />
   </combo_box>
 <!-- bottom static -->
-    <button
-     follows="bottom"
-     height="20"
+    <button follows="right|bottom" layout="topleft" left="360" top="398" width="96" height="22"
      label="OK"
      label_selected="OK"
-     layout="topleft"
-     left="176"
-     top="-30"
      name="Select"
-     width="100" />
-    <button
-     follows="bottom"
-     height="20"
+     />
+    <button follows="right|bottom" layout="topleft" left="462" top="398" width="90" height="22"
      label="Cancel"
      label_selected="Cancel"
-     layout="topleft"
-     left_delta="120"
-     top_delta="0"
      name="Cancel"
-     width="100" />
-    <check_box
-     follows="left|bottom"
-     height="20"
+     />
+    <check_box follows="left|bottom" layout="topleft" left="10" top="400" width="150" height="20"
      initial_value="true"
      label="Apply now"
-     layout="topleft"
-     left="6"
      name="apply_immediate_check"
-     top_delta="0"
-     width="150" />
+     />
 </floater>

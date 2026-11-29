@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="avatar_list_item">
 	<string name="FormatSeconds">
 		[COUNT] s
@@ -21,11 +21,11 @@
 	<string name="FormatYears">
 		[COUNT] a
 	</string>
-	<text name="avatar_name" value="(caricamento in corso)"/>
-	<icon name="permission_edit_theirs_icon" tool_tip="Puoi modificare gli oggetti di questo amico"/>
-	<icon name="permission_edit_mine_icon" tool_tip="Questo amico può modificare, cancellare o prendere i tuoi oggetti"/>
-	<icon name="permission_map_icon" tool_tip="Questo amico può identificarti sulla mappa"/>
-	<icon name="permission_online_icon" tool_tip="Questo amico può vedere se sei online"/>
-	<button name="info_btn" tool_tip="Maggiori informazioni"/>
-	<button name="profile_btn" tool_tip="Vedi profilo"/>
-</panel>
+	<text name="avatar_name" value="(caricamento in corso)" />
+	<icon name="permission_edit_theirs_icon" tool_tip="Puoi modificare gli oggetti di questo amico" />
+	<icon name="permission_edit_mine_icon" tool_tip="Questo amico può modificare, cancellare o prendere i tuoi oggetti" />
+	<icon name="permission_map_icon" tool_tip="Questo amico può identificarti sulla mappa" />
+	<icon name="permission_online_icon" tool_tip="Questo amico può vedere se sei online" />
+	<button name="info_btn" tool_tip="Maggiori informazioni" />
+	<button name="profile_btn" tool_tip="Vedi profilo" />
+<output_monitor name="speaking_indicator" tool_tip="Volume voce" /></panel>

@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="floaterpreferencesviewadvanced" title="KAMERAPOSITION"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floaterpreferencesviewadvanced" title="KAMERAPOSITION"><text name="camera_offset_lbl">Kameraversatz:</text><text name="focus_offset_lbl">Fokusversatz:</text><text name="offset_scale_lbl">Skalierung Kameraversatz:</text></floater>

@@ -44,6 +44,20 @@ public:
 
     virtual void        draw();
 
+    // [S24] what the new window (KVTexView) reads and asks for
+    LLViewerFetchedTexture* getImage() const { return mImage; }
+    bool                isLoadingFull() const { return mLoadingFullImage; }
+    bool                showsKeepDiscard() const { return mShowKeepDiscard && !mCopyToInv; }
+    bool                isCopyMode() const { return mCopyToInv; }
+    bool                isFullPerm() const { return mIsFullPerm; }
+    bool                controlsHidden() const { return mControlsHidden; }
+    bool                justSaved() const { return !mSavedFileTimer.hasExpired(); }
+    F32                 getViewRatio() const { return mAspectRatio; }
+    void                setViewRatio(F32 ratio) { setAspectRatio(ratio > 0.f ? ratio : 0.f, ratio > 0.f ? 1.f : 0.f); }
+    void                setImageClientRect(const LLRect& rect) { mClientRect = rect; }
+    // keeps the picture's loading priority up for the size it is drawn at
+    void                pumpImage(S32 draw_width, S32 draw_height);
+
     virtual bool        canSaveAs() const;
     virtual void        saveAs();
 
@@ -107,6 +121,7 @@ private:
     LLLoadedCallbackEntry::source_callback_list_t mCallbackTextureList ;
     std::vector<std::string>        mRatiosList;
 
+    bool mControlsHidden = false;
     LLLayoutPanel* mButtonsPanel = nullptr;
     LLUICtrl* mDimensionsText = nullptr;
     LLUICtrl* mAspectRatioText = nullptr;

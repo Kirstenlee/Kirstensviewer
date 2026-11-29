@@ -371,16 +371,7 @@ void KVRAMCache::beginShutdownFlush()
                 {
                     progress_timer.reset();
 
-                    // S24: in-place, not a new scrolling console line per tick
-                    // - UpdateAresDialog() would otherwise print a fresh line
-                    // roughly every 200ms, scrolling the console for no reason
-                    // during what can be a many-second flush. Kept short on
-                    // purpose - the console doesn't wrap/resize for this.
-                    static const char s_spinner[] = { '|', '/', '-', '\\' };
-                    static U32 s_spinIdx = 0;
-                    char spin = s_spinner[s_spinIdx++ % 4];
-                    AresWin32::UpdateAresDialogInPlace(llformat(
-                        "Saving RAMCache [%c] %u textures.", spin, written));
+                    AresWin32::UpdateAresCacheProgress(written, (U32)uuids.size(), false);
                 }
             }
 
@@ -392,10 +383,7 @@ void KVRAMCache::beginShutdownFlush()
 
         if (!uuids.empty())
         {
-            // Real scrolling line for the final result, so the console's
-            // permanent scrollback shows a clean confirmation after the
-            // in-place progress bar rather than just vanishing.
-            AresWin32::UpdateAresDialog(llformat("  Flushed %u/%u textures to disk.", written, (U32)uuids.size()));
+            AresWin32::UpdateAresCacheProgress(written, (U32)uuids.size(), true);
         }
 
         LL_WARNS("KVRAMCache") << "Shutdown flush: wrote " << written << "/" << uuids.size()

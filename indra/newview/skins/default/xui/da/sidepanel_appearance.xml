@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Sæt" name="appearance panel">
-	<string name="No Outfit" value="Intet sæt"/>
-	<string name="Unsaved Changes" value="Ikke gemte ændringer"/>
-	<string name="Now Wearing" value="Bærer nu..."/>
-	<string name="Changing outfits" value="Skift sæt"/>
+	<string name="No Outfit" value="Intet sæt" />
+	<string name="Unsaved Changes" value="Ikke gemte ændringer" />
+	<string name="Now Wearing" value="Bærer nu..." />
+	<string name="Changing outfits" value="Skift sæt" />
 	<panel name="panel_currentlook">
-		<button label="E" name="editappearance_btn"/>
-		<button label="O" name="openoutfit_btn"/>
+		<button label="E" name="editappearance_btn" />
+		<button label="O" name="openoutfit_btn" />
 		<text name="currentlook_status">
 			(Status)
 		</text>
-		<button label="" name="edit_outfit_btn" tool_tip="Redigér dette sæt"/>
+		<button label="" name="edit_outfit_btn" tool_tip="Redigér dette sæt" />
 	</panel>
-	<filter_editor label="Filtrér sæt" name="Filter"/>
-</panel>
+	<filter_editor label="Filtrér sæt" name="Filter" />
+<layout_stack name="top_menu_panel"><layout_panel name="filter_panel"><filter_editor name="Filter" label="Filtrér sæt" /></layout_panel><layout_panel name="options_gear_btn_panel"><menu_button name="options_gear_btn" tool_tip="Vis flere valgmuligheder" /></layout_panel><layout_panel name="options_sort_btn_panel"><menu_button name="sorting_menu_btn" tool_tip="Vis sorteringsmuligheder" /></layout_panel><layout_panel name="trash_btn_panel"><dnd_button name="trash_btn" tool_tip="Slet det valgte sæt" /></layout_panel></layout_stack></panel>

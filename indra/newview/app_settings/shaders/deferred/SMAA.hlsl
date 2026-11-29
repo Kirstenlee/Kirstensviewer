@@ -711,8 +711,9 @@ float4 SMAANeighborhoodBlendingPS(float2 texcoord,
     SMAA_BRANCH
     if (dot(a, float4(1.0, 1.0, 1.0, 1.0)) < 1e-5) {
         float4 color = SMAASampleLevelZero(colorTex, colorTexcoord);
-        color.rgb = srgb_to_linear(color.rgb);
-        color.rgb = linear_to_srgb(color.rgb);
+        // S24: no blend here, so the colour goes out as it came in; the sRGB -> linear -> sRGB round trip that used
+        // to sit here was an identity on this UNORM buffer apart from the [0,1] clamp
+        color.rgb = saturate(color.rgb);
         return color;
     } else {
         bool h = max(a.x, a.z) > max(a.y, a.w); // max(horizontal) > max(vertical)

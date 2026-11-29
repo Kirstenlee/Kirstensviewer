@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="script ed float" title="腳本：　新腳本">
 	<floater.string name="not_allowed">
 		你無法察看或編輯這腳本，因為它被設為「禁止複製」或「禁止修改」。你需要這些權限才能察看或編輯腳本。
@@ -24,9 +24,9 @@
 	<floater.string name="loading">
 		載入中…
 	</floater.string>
-	<button label="重設" label_selected="重設" name="Reset"/>
-	<check_box initial_value="true" label="執行中" name="running"/>
-	<check_box initial_value="true" label="Mono" name="mono"/>
-	<check_box label="使用體驗：" name="enable_xp"/>
-	<button label="&gt;" name="view_profile"/>
-</floater>
+	<button label="重設" label_selected="重設" name="Reset" />
+	<check_box initial_value="true" label="執行中" name="running" />
+	<check_box initial_value="true" label="Mono" name="mono" />
+	<check_box label="使用體驗：" name="enable_xp" />
+	<button label="&gt;" name="view_profile" />
+<text name="obj_name">物件名稱</text></floater>

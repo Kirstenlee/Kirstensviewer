@@ -40,16 +40,16 @@
 		<columns name="lst_action" value="カメラの中心を右に移動"/>
 	</rows>
 	<rows name="pan_in" value="pan_in">
-		<columns name="lst_action" value="カメラの中心を拡大"/>
+		<columns name="lst_action" value="カメラの中心を前に移動"/>
 	</rows>
 	<rows name="pan_out" value="pan_out">
-		<columns name="lst_action" value="カメラの中心を縮小"/>
+		<columns name="lst_action" value="カメラの中心を後ろに移動"/>
 	</rows>
 	<rows name="spin_around_ccw" value="spin_around_ccw">
 		<columns name="lst_action" tool_tip="対象に対して、カメラを反時計回りに回します。" value="反時計回り"/>
 	</rows>
 	<rows name="spin_around_cw" value="spin_around_cw">
-		<columns name="lst_action" tool_tip="対象に対して、カメラをカメラを時計回りに回します。" value="時計回り"/>
+		<columns name="lst_action" tool_tip="対象に対して、カメラを時計回りに回します。" value="時計回り"/>
 	</rows>
 	<rows name="move_forward_sitting" value="move_forward_sitting">
 		<columns name="lst_action" value="座ってカメラを近づける"/>

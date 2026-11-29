@@ -43,6 +43,7 @@
 #include "llselectmgr.h"
 #include "llmediaentry.h"
 #include "llnamebox.h"
+#include "llcachename.h"
 #include "lltrans.h"
 #include "llfloatermediasettings.h"
 
@@ -93,21 +94,28 @@ void LLPanelMediaSettingsPermissions::draw()
     // housekeeping
     LLPanel::draw();
 
-    getChild<LLUICtrl>("perms_group_name")->setValue(LLStringUtil::null);
     LLUUID group_id;
     bool groups_identical = LLSelectMgr::getInstance()->selectGetGroup(group_id);
+
+    // [S24] Rewrite the name box only when the group or its cached name changes.
+    std::string group_name;
     if (groups_identical)
     {
-        if(mPermsGroupName)
-        {
-            mPermsGroupName->setNameID(group_id, true);
-        }
+        gCacheName->getGroupName(group_id, group_name); // placeholder until the name arrives
     }
     else
     {
-        if(mPermsGroupName)
+        group_id.setNull();
+    }
+
+    if (mPermsGroupName && (group_id != mShownGroupID || group_name != mShownGroupName))
+    {
+        mShownGroupID = group_id;
+        mShownGroupName = group_name;
+
+        mPermsGroupName->setNameID(group_id, true);
+        if (!groups_identical)
         {
-            mPermsGroupName->setNameID(LLUUID::null, true);
             mPermsGroupName->refresh(LLUUID::null, std::string(), true);
         }
     }

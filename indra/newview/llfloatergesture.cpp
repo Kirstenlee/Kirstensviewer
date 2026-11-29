@@ -27,6 +27,8 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfloatergesture.h"
+#include "kvgestures.h"
+#include "llfocusmgr.h"
 
 #include "llinventory.h"
 #include "llinventorybridge.h"
@@ -129,6 +131,22 @@ LLFloaterGesture::LLFloaterGesture(const LLSD& key)
     mCommitCallbackRegistrar.add("Gesture.Action.Rename", boost::bind(&LLFloaterGesture::onRenameSelected, this));
 
     mEnableCallbackRegistrar.add("Gesture.EnableAction", boost::bind(&LLFloaterGesture::isActionEnabled, this, _2));
+}
+
+// [S24] a window coming to the front does not hand the keyboard back to the search box
+void LLFloaterGesture::setFocus(bool b)
+{
+    if (b && !hasFocus()) { gFocusMgr.clearLastFocusForGroup(this); }
+    LLFloater::setFocus(b);
+}
+
+bool LLFloaterGesture::handleKeyHere(KEY key, MASK mask)
+{
+    if (KVGesturesView* view = findChild<KVGesturesView>("gestures_view"))
+    {
+        if (view->listKey(key, mask)) { return true; }
+    }
+    return LLFloater::handleKeyHere(key, mask);
 }
 
 void LLFloaterGesture::done()

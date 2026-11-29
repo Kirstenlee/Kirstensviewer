@@ -41,6 +41,7 @@
 #include "llnotificationhandler.h"
 #include "llnotificationmanager.h"
 #include "llnotificationsutil.h"
+#include "kvitemprops.h"
 #include "llsidepaneliteminfo.h"
 #include "llsidepaneltaskinfo.h"
 #include "lltabcontainer.h"
@@ -1033,7 +1034,41 @@ LLFloaterItemProperties::~LLFloaterItemProperties()
 
 bool LLFloaterItemProperties::postBuild()
 {
+    // [S24] cached for draw(): both come from the XUI and nothing adds them later
+    KVItemView* view = findChild<KVItemView>("item_view");
+    mItemView = view ? view->getHandle() : LLHandle<LLView>();
+    LLView* panel = findChildView("sidepanel", false);
+    mSidePanel = panel ? panel->getHandle() : LLHandle<LLView>();
     return LLFloater::postBuild();
+}
+
+// [S24] the new window is as big as its view wants; one shown inside a tabbed host keeps the host's size
+void LLFloaterItemProperties::draw()
+{
+    if (KVItemView* view = static_cast<KVItemView*>(mItemView.get()))
+    {
+        // [S24] a minimised window keeps its bar: sizing it to the view would stretch the bar back out
+        if (!getHost() && !isMinimized())
+        {
+            const S32 want_h = 22 + view->desiredHeight();
+            const S32 want_w = view->desiredWidth();
+            if (getRect().getHeight() != want_h || getRect().getWidth() != want_w)
+            {
+                const S32 old_height = getRect().getHeight();
+                reshape(want_w, want_h);
+                translate(0, old_height - getRect().getHeight());
+            }
+        }
+        // the panel fills the window: under the title bar alone, edge to edge in a tab of the multi window
+        LLView* panel = mSidePanel.get();
+        if (panel && !isMinimized())
+        {
+            LLRect body = getLocalRect();
+            if (!getHost()) { body.mTop -= 22; }
+            if (!(panel->getRect() == body)) { panel->setShape(body); }
+        }
+    }
+    LLFloater::draw();
 }
 
 void LLFloaterItemProperties::onOpen(const LLSD& key)

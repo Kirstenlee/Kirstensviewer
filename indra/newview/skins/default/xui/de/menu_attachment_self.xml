@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Attachment Pie">
-	<menu_item_call label="Berühren" name="Attachment Object Touch"/>
-	<menu_item_call label="Bearbeiten" name="Edit..."/>
-	<menu_item_call label="Abnehmen" name="Detach"/>
-	<menu_item_call label="Hinsetzen" name="Sit Down Here"/>
-	<menu_item_call label="Aufstehen" name="Stand Up"/>
-	<menu_item_call label="Mein Aussehen" name="Change Outfit"/>
-	<menu_item_call label="Mein Outfit bearbeiten" name="Edit Outfit"/>
-	<menu_item_call label="Meine Form bearbeiten" name="Edit My Shape"/>
-	<menu_item_call label="Schwebehöhe" name="Hover Height"/>
-	<menu_item_call label="Skelett zurücksetzen" name="Reset Skeleton"/>
-	<menu_item_call label="Skelett und Animationen zurücksetzen" name="Reset Skeleton And Animations"/>
-	<menu_item_call label="Meine Freunde" name="Friends..."/>
-	<menu_item_call label="Meine Gruppen" name="Groups..."/>
-	<menu_item_call label="Mein Profil" name="Profile..."/>
-	<menu_item_call label="Fehler in Texturen beseitigen" name="Debug..."/>
-	<menu_item_call label="XML ausgeben" name="Dump XML"/>
-	<menu_item_call label="Fallen lassen" name="Drop"/>
-	<menu_item_call label="Partikeleigentümer blockieren" name="Mute Particle"/>
-</context_menu>
+	<menu_item_call label="Berühren" name="Attachment Object Touch" />
+	<menu_item_call label="Bearbeiten" name="Edit..." />
+	<menu_item_call label="Abnehmen" name="Detach" />
+	<menu_item_call label="Hinsetzen" name="Sit Down Here" />
+	<menu_item_call label="Aufstehen" name="Stand Up" />
+	<menu_item_call label="Mein Aussehen" name="Change Outfit" />
+	<menu_item_call label="Mein Outfit bearbeiten" name="Edit Outfit" />
+	<menu_item_call label="Meine Form bearbeiten" name="Edit My Shape" />
+	<menu_item_call label="Schwebehöhe" name="Hover Height" />
+	<menu_item_call label="Skelett zurücksetzen" name="Reset Skeleton" />
+	<menu_item_call label="Skelett und Animationen zurücksetzen" name="Reset Skeleton And Animations" />
+	<menu_item_call label="Meine Freunde" name="Friends..." />
+	<menu_item_call label="Meine Gruppen" name="Groups..." />
+	<menu_item_call label="Mein Profil" name="Profile..." />
+	<menu_item_call label="Fehler in Texturen beseitigen" name="Debug..." />
+	<menu_item_call label="XML ausgeben" name="Dump XML" />
+	<menu_item_call label="Fallen lassen" name="Drop" />
+	<menu_item_call label="Partikeleigentümer blockieren" name="Mute Particle" />
+<context_menu name="Take Off &gt;" label="Ausziehen"><context_menu name="Clothes &gt;" label="Kleidung"><menu_item_call name="Shirt" label="Hemd" /><menu_item_call name="Pants" label="Hose" /><menu_item_call name="Skirt" label="Rock" /><menu_item_call name="Shoes" label="Schuhe" /><menu_item_call name="Socks" label="Socken" /><menu_item_call name="Jacket" label="Jacke" /><menu_item_call name="Gloves" label="Handschuhe" /><menu_item_call name="Self Undershirt" label="Unterhemd" /><menu_item_call name="Self Underpants" label="Unterhose" /><menu_item_call name="Self Tattoo" label="Tätowierung" /><menu_item_call name="Self Physics" label="Physik" /><menu_item_call name="All Clothes" label="Alle Kleider" /><menu_item_call name="Self Alpha" label="Alpha" /></context_menu><context_menu name="Detach Self" label="Abnehmen" /><menu_item_call name="Detach All" label="Alles abnehmen" /><context_menu name="Detach Self HUD" label="HUD" /></context_menu><menu_item_call name="EditGLTFMaterial" label="PBR-Material bearbeiten" /><menu_item_call name="Show original" label="Im Inventar anzeigen" /><menu_item_call name="Add to favorites" label="Zu Favoriten hinzufügen" /><menu_item_call name="Remove from favorites" label="Aus Favoriten entfernen" /><menu_item_call name="NowWearing" label="Gerade getragen..." /><menu_item_call name="Edit Shape" label="Form..." /><menu_item_call name="Sit stand" label="Sitzen / Stehen" /><menu_item_call name="Fly land" label="Fliegen / Landen" /><menu_item_call name="Stop Animating My Avatar" label="Animationen stoppen" /></context_menu>

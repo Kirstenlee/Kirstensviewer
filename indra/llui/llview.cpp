@@ -71,6 +71,7 @@ bool	LLView::sDebugKeys = false;
 bool	LLView::sDebugMouseHandling = false;
 std::string LLView::sMouseHandlerMessage;
 bool    LLView::sForceReshape = false;
+bool    LLView::sDrawOffscreen = false;
 std::set<LLView*> LLView::sPreviewHighlightedElements;
 bool LLView::sHighlightingDiffs = false;
 LLView* LLView::sPreviewClickedElement = NULL;
@@ -369,14 +370,14 @@ bool LLView::isInVisibleChain() const
 	const LLView* viewp = this;
 	while(viewp)
 	{
-		if (!viewp->getVisible())
+		if (!viewp->getVisible() && !viewp->mHostedElsewhere)
 		{
             visible = false;
 			break;
 		}
 		viewp = viewp->getParent();
 	}
-	
+
 	return visible;
 }
 
@@ -1256,7 +1257,7 @@ void LLView::drawChildren()
 			{
 				LLRect screen_rect = viewp->getRect();
 				screen_rect.translate(origin_x, origin_y);
-				if ( root_rect.overlaps(screen_rect)  && sDirtyRect.overlaps(screen_rect))
+				if ( sDrawOffscreen || (root_rect.overlaps(screen_rect)  && sDirtyRect.overlaps(screen_rect)))
 				{
 					LLUI::pushMatrix();
 					{

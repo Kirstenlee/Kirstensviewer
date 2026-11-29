@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="panel_snapshot_postcard">
 	<string name="default_subject">
 		Carte postale de [SECOND_LIFE].
@@ -9,13 +9,11 @@
 	<string name="upload_message">
 		Envoi en cours...
 	</string>
-	<text name="title">
-		E-mail
-	</text>
+	<text name="title">E-mail</text>
 	<tab_container name="postcard_tabs">
-		<panel label="Message" name="panel_postcard_message"/>
-		<panel label="Paramètres" name="panel_postcard_settings"/>
+		<panel label="Message" name="panel_postcard_message" />
+		<panel label="Paramètres" name="panel_postcard_settings" />
 	</tab_container>
-	<button label="Annuler" name="cancel_btn"/>
-	<button label="Envoyer" name="send_btn"/>
+	<button label="Annuler" name="cancel_btn" />
+	<button label="Envoyer" name="send_btn" />
 </panel>

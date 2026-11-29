@@ -3,4 +3,4 @@
 	<text name="group_name" value="Nieznana" />
 	<button name="info_btn" tool_tip="Więcej informacji" />
 	<button name="profile_btn" tool_tip="Zobacz profil" />
-</panel>
+<button name="notices_btn" tool_tip="Ogłoszenia grupowe" /></panel>

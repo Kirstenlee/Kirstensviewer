@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="HoverHeight" title="DEFINIR ALTURA DE FOCO">
-	<slider label="Altura" name="HoverHeightSlider"/>
-</floater>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="HoverHeight" title="S24 Altura de Flutuação">
+	<slider label="Altura" name="HoverHeightSlider" />
+<check_box name="BindCameraCheck" label="Prender a câmera" /></floater>

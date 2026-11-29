@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Corretagem" name="Covenant">
 	<text name="estate_section_lbl">
 		Propriedade
@@ -6,9 +6,7 @@
 	<text bottom_delta="-19" name="estate_name_lbl">
 		Nome:
 	</text>
-	<text name="estate_name_text">
-		mainland
-	</text>
+	<text name="estate_name_text">continente</text>
 	<text bottom_delta="-19" name="estate_owner_lbl">
 		Dono:
 	</text>
@@ -21,11 +19,11 @@
 	<text name="covenant_timestamp_text">
 		Última modificação: Quarta, 31 de dezembro de 1969 às 16:00:00 horas
 	</text>
-	<button label="?" name="covenant_help"/>
+	<button label="?" name="covenant_help" />
 	<text_editor bottom="-247" height="162" name="covenant_editor">
 		Não há nenhuma regra fornecida para esta Propriedade.
 	</text_editor>
-	<button label="Resetar" name="reset_covenant"/>
+	<button label="Resetar" name="reset_covenant" />
 	<text bottom="-25" name="covenant_help_text">
 		As mudanças das regras serão mostradas em todos os lotes
       da propriedade.
@@ -51,9 +49,7 @@
 	<text name="region_maturity_lbl">
 		Classificação:
 	</text>
-	<text name="region_maturity_text">
-		Adult
-	</text>
+	<text name="region_maturity_text">Adulto</text>
 	<text name="resellable_lbl">
 		Revender:
 	</text>

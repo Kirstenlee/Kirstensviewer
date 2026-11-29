@@ -27,6 +27,8 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfloatersearch.h"
+#include "kvwebframe.h"
+#include "lllineeditor.h"
 
 #include "llagent.h"
 #include "llcommandhandler.h"
@@ -77,6 +79,21 @@ LLFloaterSearch::LLFloaterSearch(const LLSD& key)
     mCollectionType.insert("places");
     mCollectionType.insert("groups");
     mCollectionType.insert("people");
+
+    mShowPageTitle = false;     // [S24] the window keeps its own name
+}
+
+// [S24] the collections behind the first six chips of the frame, then the two search types
+static const char* const S24_SEARCH_CHIPS[] = { "", "people", "places", "groups", "events", "destinations", "land", "classified" };
+
+void LLFloaterSearch::runSearch(S32 chip, const std::string& query)
+{
+    LLSD tokens = llsd::map("query", query);
+    if (chip > 0 && chip < (S32)LL_ARRAY_SIZE(S24_SEARCH_CHIPS))
+    {
+        tokens[chip >= 6 ? "category" : "collection"] = std::string(S24_SEARCH_CHIPS[chip]);
+    }
+    initiateSearch(tokens);
 }
 
 LLFloaterSearch::~LLFloaterSearch()
@@ -151,6 +168,15 @@ void LLFloaterSearch::initiateSearch(const LLSD& tokens)
         subs["COLLECTION"] = collection_args;
     }
 
+    // [S24] what the frame shows as asked for
+    mShownQuery = search_text;
+    mShownChip = 0;
+    for (S32 i = 1; i < (S32)LL_ARRAY_SIZE(S24_SEARCH_CHIPS); ++i)
+    {
+        if (S24_SEARCH_CHIPS[i] == (i >= 6 ? category : collection)) { mShownChip = i; }
+    }
+    ++mSearchSerial;
+
     // Default to PG
     std::string maturity = "g";
     if (gAgent.prefersAdult())
@@ -190,6 +216,11 @@ bool LLFloaterSearch::postBuild()
 
     getChildView("address")->setEnabled(false);
     getChildView("popexternal")->setEnabled(false);
+
+    if (KVWebFrameView* frame = findChild<KVWebFrameView>("web_frame"))
+    {
+        frame->watch(mWebBrowser, getChild<LLLineEditor>("kv_search"));
+    }
 
     // This call is actioned by the preload code in llViewerWindow
     // that creates the search floater during the login process

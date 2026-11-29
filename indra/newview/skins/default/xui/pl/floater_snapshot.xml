@@ -67,7 +67,7 @@
 		<combo_box name="filters_combobox" tool_tip="Filtry obrazu">
 			<combo_box.item label="Brak filtra" name="NoFilter" />
 		</combo_box>
-	</panel>
+	<check_box name="guide_center_check" label="Środek" tool_tip="Celownik na środku" /><check_box name="balance_check" label="Saldo L$" /><check_box name="no_post_check" label="Bez postprodukcji" /><text name="guides_label">Linie pomocy:</text><check_box name="guide_thirds_check" label="Trójpodział" tool_tip="Siatka trójpodziału" /><check_box name="guide_golden_check" label="Złoty" tool_tip="Siatka złotego podziału (phi)" /><check_box name="guide_diagonals_check" label="Przekątne" tool_tip="Linie przekątne od rogu do rogu" /><check_box name="guide_safe_169_check" label="Pole 16:9" tool_tip="Ramka bezpiecznego obszaru 16:9" /><check_box name="guide_safe_43_check" label="Pole 4:3" tool_tip="Ramka bezpiecznego obszaru 4:3" /><check_box name="guide_safe_11_check" label="Pole 1:1" tool_tip="Ramka bezpiecznego obszaru 1:1 (kwadrat)" /><slider name="guide_opacity_slider" label="Krycie" /></panel>
 	<panel name="succeeded_panel">
 		<text name="succeeded_lbl">
 			Powodzenie
@@ -87,4 +87,4 @@
 	<text name="image_res_text">
 		[WIDTH]px (szerokość) x [HEIGHT]px (wysokość)
 	</text>
-</floater>
+<text name="360_label">Zrób zdjęcie 360</text></floater>

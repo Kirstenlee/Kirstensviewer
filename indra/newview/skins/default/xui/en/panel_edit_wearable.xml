@@ -150,6 +150,55 @@
     <!-- Default width of the button should be to show it without label.
      Button will be extedned in code to show whole label when wearable is being changed.
     -->
+    <filter_editor
+     follows="left|top|right"
+     height="23"
+     label="Find a slider: nose, lip..."
+     layout="topleft"
+     left="10"
+     top="97"
+     width="156"
+     name="slider_find" />
+    <button
+     follows="top|right"
+     height="23"
+     label="Pictures"
+     layout="topleft"
+     left="170"
+     top="97"
+     width="75"
+     is_toggle="true"
+     name="pictures_btn"
+     tool_tip="Show each slider with its two preview pictures" />
+    <button
+     follows="top|right"
+     height="23"
+     label="Compact"
+     layout="topleft"
+     left="247"
+     top="97"
+     width="76"
+     is_toggle="true"
+     name="compact_btn"
+     tool_tip="Sliders only, many more at once" />
+    <scroll_container
+     follows="all"
+     height="406"
+     layout="topleft"
+     left="10"
+     top="124"
+     width="313"
+     name="find_scroll"
+     visible="false">
+        <scrolling_panel_list
+         follows="left|top"
+         height="406"
+         layout="topleft"
+         left="0"
+         top="0"
+         width="296"
+         name="find_list" />
+    </scroll_container>
     <labeled_back_button
      follows="top|left"
      height="24"
@@ -157,7 +206,7 @@
      image_pressed="BackButton_Press"
      image_unselected="BackButton_Off"
      layout="topleft"
-     label="Save"
+     label="Save and back"
      left="11"
      name="back_btn"
      pad_left="24"

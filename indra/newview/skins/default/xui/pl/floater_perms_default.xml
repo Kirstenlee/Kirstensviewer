@@ -37,6 +37,6 @@
 		<text name="label_12" tool_tip="Domyślne uprawnienia dla nowych ubrań i części ciała">
 			Ubrania
 		</text>
-	</panel>
+	<text name="label_13" tool_tip="Ustaw domyślne prawa dla tworzonych ustawień otoczenia">Ustawienia</text><text name="label_14" tool_tip="Ustaw domyślne prawa dla tworzonych materiałów GLTF">Materiały</text></panel>
 	<button label="Anuluj" label_selected="Anuluj" name="cancel" />
-</floater>
+<button name="ok" label="Gotowe" label_selected="Gotowe" /></floater>

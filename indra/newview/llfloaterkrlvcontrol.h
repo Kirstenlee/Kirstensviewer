@@ -31,10 +31,14 @@
 #include "llfloater.h"
 #include <boost/signals2.hpp>
 #include <map>
+#include <string>
+#include <utility>
 #include <vector>
 #include "krlvowners.h"
 
+class KVPickView;
 class LLCheckBoxCtrl;
+class LLColor4;
 class LLLineEditor;
 class LLPanel;
 class LLScrollListCtrl;
@@ -107,6 +111,17 @@ private:
 	void onSafewordSet();
 	void updateSafewordStatus();
 	void updateStatusPanel();
+
+	// S24 look: dressing over the controls above, nothing more
+	void dressWindow();
+	void drawDressing(const LLColor4& accent);
+	std::vector<std::pair<std::string, std::string>> mStatusRows;
+	std::vector<LLHandle<LLView>> mHeadings;
+	std::vector<LLHandle<LLView>> mFields;
+	LLHandle<LLView> mBanner;
+	LLHandle<LLView> mStatusPlace;
+	KVPickView* mGround = nullptr;   // a child of this floater
+	U32 mHeadingColour = 0;
 	int  selectedOwnerIndex() const;
 
 	bool mUnlocked;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="status">
 	<panel.string name="StatBarDaysOfWeek">
 		Søndag:Mandag:Tirsdag:Onsdag:Torsdag:Fredag:Lørdag
@@ -6,9 +6,7 @@
 	<panel.string name="StatBarMonthsOfYear">
 		Januar:Februar:Marts:April:Maj:Juni:Juli:August:September:Oktober:November:December
 	</panel.string>
-	<panel.string name="packet_loss_tooltip">
-		Packet Loss
-	</panel.string>
+	<panel.string name="packet_loss_tooltip">Pakketab</panel.string>
 	<panel.string name="bandwidth_tooltip">
 		Båndbredde
 	</panel.string>
@@ -22,12 +20,12 @@
 		L$ [AMT]
 	</panel.string>
 	<panel name="balance_bg">
-		<text name="balance" tool_tip="Klik for at opdaterer din L$ balance" value="L$20"/>
-		<button label="KØB L$" name="buyL" tool_tip="Klik for at købe flere L$"/>
-	</panel>
+		<text name="balance" tool_tip="Klik for at opdaterer din L$ balance" value="L$20" />
+		<button label="KØB L$" name="buyL" tool_tip="Klik for at købe flere L$" />
+	<button name="goShop" label="Butik" tool_tip="Åbn Second Life Marketplace" /></panel>
 	<text name="TimeText" tool_tip="Nuværende tid (Pacific)">
 		24:00 PST
 	</text>
-	<button name="media_toggle_btn" tool_tip="Start/Stop Alle medier (musik, video, hjemmesider)"/>
-	<button name="volume_btn" tool_tip="Kontrol for generel lydstyrke"/>
-</panel>
+	<button name="media_toggle_btn" tool_tip="Start/Stop Alle medier (musik, video, hjemmesider)" />
+	<button name="volume_btn" tool_tip="Kontrol for generel lydstyrke" />
+<panel name="menu_search_panel"><search_editor name="search_menu_edit" label="Søg i menuer" tool_tip="Skriv det søgeord, du leder efter, her. Der vises resultater for delvise tekstmatch i menuen." /></panel></panel>

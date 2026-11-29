@@ -497,6 +497,7 @@ LLParcelSelectionHandle LLViewerParcelMgr::selectLand(const LLVector3d &corner1,
                                    bool snap_selection)
 {
     sanitize_corners( corner1, corner2, mWestSouth, mEastNorth );
+    mRequestPoint = (mWestSouth + mEastNorth) * 0.5;
 
     // ...x isn't more than one meter away
     F32 delta_x = getSelectionWidth();
@@ -638,6 +639,11 @@ void LLViewerParcelMgr::notifyObservers()
 //
 // ACCESSORS
 //
+bool LLViewerParcelMgr::selectionDataArrived() const
+{
+    return mRequestResult != PARCEL_RESULT_NO_DATA;
+}
+
 bool LLViewerParcelMgr::selectionEmpty() const
 {
     return !mSelected;

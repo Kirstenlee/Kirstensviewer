@@ -42,6 +42,7 @@ public:
     void onOpen(const LLSD& key) override;
     void setVisible(bool visible) override;
     bool handleKeyHere(KEY key, MASK mask) override;
+    bool handleMouseDown(S32 x, S32 y, MASK mask) override;
     void reshape(S32 width, S32 height, bool called_from_parent = true) override;
 
     // Docks the floater against the toolbar button that opens it, on
@@ -57,7 +58,7 @@ private:
     LLLineEditor* mInputEditor;
     LLButton* mEmojiPickerBtn;
 
-    static const S32 QUICK_CHAT_HEIGHT = 36;  // Fixed height: 8px top grab strip + controls (23px) + 5px bottom padding
+    static S32 quickHeight();   // fixed: the controls, plus the top bar of the new look
 };
 
 #endif // KV_KVFLOATERQUICKCHAT_H

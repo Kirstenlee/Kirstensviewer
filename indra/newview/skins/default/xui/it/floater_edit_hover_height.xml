@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="IMPOSTA ALTEZZA DI VOLO">
-	<slider label="Altezza" name="HoverHeightSlider"/>
-</floater>
+	<slider label="Altezza" name="HoverHeightSlider" />
+<check_box name="BindCameraCheck" label="Vincola visuale telecamera" /></floater>

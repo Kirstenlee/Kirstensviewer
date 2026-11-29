@@ -1060,4 +1060,15 @@
   <color
     name="MentionFlashBgColor"
     value="1 1 0 0.5" />
+
+	<!-- [S24] the ground of the drawn windows, top bar and toolbars on the Match Skin theme (kvtheme.cpp) -->
+	<color
+		name="KVSkinGround"
+		value="0.1882 0.1922 0.2078 1" />
+
+	<!-- [S24] not a colour: the hue this skin's pictures are painted in (red), how near to it counts fully (green) and
+	     where it stops counting (blue), as fractions of the colour wheel. The theme tints only these (lluihueshift.cpp) -->
+	<color
+		name="KVSkinArtHue"
+		value="0.5500 0.0556 0.0889 1" />
 </colors>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Regolamento" name="Covenant">
 	<text name="estate_section_lbl">
 		Proprietà immobiliare
@@ -6,9 +6,7 @@
 	<text name="estate_name_lbl">
 		Nome:
 	</text>
-	<text name="estate_name_text">
-		mainland
-	</text>
+	<text name="estate_name_text">Continente</text>
 	<text name="estate_owner_lbl">
 		Proprietario:
 	</text>
@@ -21,11 +19,11 @@
 	<text name="covenant_timestamp_text">
 		Ultima modifica Merc 31 Dic 1969 16:00:00
 	</text>
-	<button label="?" name="covenant_help"/>
+	<button label="?" name="covenant_help" />
 	<text_editor bottom="-247" height="162" name="covenant_editor">
 		Per questa proprietà non è stato emesso alcun regolamento.
 	</text_editor>
-	<button label="Ripristina" name="reset_covenant"/>
+	<button label="Ripristina" name="reset_covenant" />
 	<text bottom="-25" name="covenant_help_text">
 		Le modifiche nel regolamento saranno visibili su tutti i terreni
       della proprietà.
@@ -45,15 +43,11 @@
 	<text name="region_landtype_lbl">
 		Tipo:
 	</text>
-	<text left="126" name="region_landtype_text">
-		Mainland / Homestead
-	</text>
+	<text left="126" name="region_landtype_text">Continente / Homestead</text>
 	<text name="region_maturity_lbl" width="115">
 		Categoria di accesso:
 	</text>
-	<text left="126" name="region_maturity_text">
-		Adult
-	</text>
+	<text left="126" name="region_maturity_text">Adulti</text>
 	<text name="resellable_lbl">
 		Rivendita:
 	</text>

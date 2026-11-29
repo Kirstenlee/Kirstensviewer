@@ -2,6 +2,7 @@
 <floater
   name="debug_console"
   title="S24 Console"
+  legacy_header_height="18"
   can_resize="true"
   can_minimize="true"
   can_close="true"
@@ -9,52 +10,58 @@
   save_visibility="false"
   layout="topleft"
   min_height="300"
-  min_width="400"
+  min_width="440"
   height="500"
   width="700"
   default_tab_group="1">
-  <button
-    follows="top|right"
-    height="23"
-    label="Pause"
+  <!-- kvconsoleview.cpp draws the header and the wells; the two controls below sit in them -->
+  <kv_console_frame
+    follows="all"
     layout="topleft"
-    name="pause_btn"
-    top="5"
-    right="-10"
-    width="80" />
-  <text_editor
-    left="10"
-    top="33"
+    left="0"
+    top="18"
+    width="700"
+    height="482"
+    mouse_opaque="false"
+    name="console_frame" />
+  <kv_console_text
+    follows="all"
+    layout="topleft"
+    left="12"
+    top="66"
+    width="676"
+    height="391"
+    font="Monospace"
+    name="debug_console_output"
     type="string"
     length="1"
-    follows="left|top|right|bottom"
-    font="Monospace"
-    height="426"
-    width="676"
-    layout="topleft"
     max_length="1048576"
-    name="debug_console_output"
+    h_pad="10"
     word_wrap="false"
     track_end="true"
     read_only="true"
-    bg_readonly_color="Black_75"
+    bg_visible="false"
+    border_visible="false"
     text_color="White"
     cursor_color="White"
     allow_html="false"
-    parse_highlights="true">
-  </text_editor>
+    parse_highlights="true" />
   <line_editor
-    border_style="line"
-    border_thickness="1"
-    tab_group="1"
     follows="left|right|bottom"
-    font="Monospace"
-    height="23"
     layout="topleft"
-    left="10"
-    top_pad="5"
-    max_length="255"
+    left="28"
+    top="466"
+    width="660"
+    height="24"
+    font="Monospace"
     name="debug_console_input"
-    width="676">
-  </line_editor>
+    tab_group="1"
+    max_length_bytes="255"
+    border_style="none"
+    border.border_thickness="0"
+    use_bg_color="true"
+    bg_color="Transparent"
+    text_color="White"
+    cursor_color="White"
+    draw_focus_border="false" />
 </floater>

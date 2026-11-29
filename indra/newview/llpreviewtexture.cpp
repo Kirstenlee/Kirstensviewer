@@ -29,6 +29,7 @@
 #include "llwindow.h"
 
 #include "llpreviewtexture.h"
+#include "kvtexpreview.h"
 
 #include "llagent.h"
 #include "llbutton.h"
@@ -129,9 +130,10 @@ void LLPreviewTexture::populateRatioList()
 // virtual
 bool LLPreviewTexture::postBuild()
 {
-    mButtonsPanel = getChild<LLLayoutPanel>("buttons_panel");
-    mDimensionsText = getChild<LLUICtrl>("dimensions");
-    mAspectRatioText = getChild<LLUICtrl>("aspect_ratio");
+    // [S24] the new window has none of these three: its view draws the sizes and the buttons
+    mButtonsPanel = findChild<LLLayoutPanel>("buttons_panel");
+    mDimensionsText = findChild<LLUICtrl>("dimensions");
+    mAspectRatioText = findChild<LLUICtrl>("aspect_ratio");
 
     if (mCopyToInv)
     {
@@ -178,6 +180,19 @@ bool LLPreviewTexture::postBuild()
     LLComboBox* combo = getChild<LLComboBox>("combo_aspect_ratio");
     combo->setCurrentByIndex(0);
 
+    // [S24] the new window: the buttons and the combo stay as hidden controls that keep the logic, the view draws and presses them
+    if (findChild<KVTexView>("tex_view"))
+    {
+        for (const char* name : { "Keep", "Discard", "save_tex_btn", "combo_aspect_ratio" })
+        {
+            getChildView(name)->setVisible(false);
+        }
+        if (LLLineEditor* typed = findChild<LLLineEditor>("ratio_edit"))
+        {
+            typed->setCommitCallback([this](LLUICtrl* ctrl, const LLSD&) { onAspectRatioCommit(ctrl, this); });
+        }
+    }
+
     return LLPreview::postBuild();
 }
 
@@ -192,7 +207,14 @@ void LLPreviewTexture::draw()
 {
     updateDimensions();
 
+    fitBodyView(findChild<KVTexView>("tex_view"));
     LLPreview::draw();
+
+    // [S24] the new window draws the image from its own view
+    if (findChild<KVTexView>("tex_view"))
+    {
+        return;
+    }
 
     if (!isMinimized())
     {
@@ -287,6 +309,25 @@ void LLPreviewTexture::draw()
 }
 
 
+void LLPreviewTexture::pumpImage(S32 draw_width, S32 draw_height)
+{
+    if (mImage.isNull())
+    {
+        return;
+    }
+    // Pump the texture priority
+    mImage->addTextureStats(mLoadingFullImage ? (F32)MAX_IMAGE_AREA : (F32)(draw_width * draw_height));
+    // Don't bother decoding more than we can display, unless we're loading the full image.
+    if (!mLoadingFullImage)
+    {
+        mImage->setKnownDrawSize(draw_width, draw_height);
+    }
+    else
+    {
+        mImage->setKnownDrawSize(0, 0);
+    }
+}
+
 // virtual
 bool LLPreviewTexture::canSaveAs() const
 {
@@ -351,6 +392,12 @@ void LLPreviewTexture::reshape(S32 width, S32 height, bool called_from_parent)
 {
     LLPreview::reshape(width, height, called_from_parent);
 
+    // [S24] the new window lays itself out
+    if (findChild<KVTexView>("tex_view"))
+    {
+        return;
+    }
+
     S32 horiz_pad = 2 * (LLPANEL_BORDER_WIDTH + PREVIEW_PAD) + PREVIEW_RESIZE_HANDLE_SIZE;
 
     // add space for dimensions and aspect ratio
@@ -412,6 +459,14 @@ void LLPreviewTexture::openToSave()
 
 void LLPreviewTexture::hideCtrlButtons()
 {
+    // [S24] the new window hides the description, the ratio and the buttons itself
+    if (findChild<KVTexView>("tex_view"))
+    {
+        mControlsHidden = true;
+        mAspectRatio = 0.f;
+        return;
+    }
+
     getChildView("desc txt")->setVisible(false);
     getChildView("desc")->setVisible(false);
     getChild<LLLayoutStack>("preview_stack")->collapsePanel(mButtonsPanel, true);
@@ -558,8 +613,11 @@ void LLPreviewTexture::updateDimensions()
 
 
     // Update the width/height display every time
-    mDimensionsText->setTextArg("[WIDTH]", llformat("%d", img_width));
-    mDimensionsText->setTextArg("[HEIGHT]", llformat("%d", img_height));
+    if (mDimensionsText)
+    {
+        mDimensionsText->setTextArg("[WIDTH]", llformat("%d", img_width));
+        mDimensionsText->setTextArg("[HEIGHT]", llformat("%d", img_height));
+    }
 
     mLastHeight = img_height;
     mLastWidth = img_width;
@@ -574,9 +632,12 @@ void LLPreviewTexture::updateDimensions()
 
         gFloaterView->adjustToFitScreen(this, false);
 
-        LLRect dim_rect(mDimensionsText->getRect());
-        LLRect aspect_label_rect(mAspectRatioText->getRect());
-        mAspectRatioText->setVisible( dim_rect.mRight < aspect_label_rect.mLeft);
+        if (mDimensionsText && mAspectRatioText)
+        {
+            LLRect dim_rect(mDimensionsText->getRect());
+            LLRect aspect_label_rect(mAspectRatioText->getRect());
+            mAspectRatioText->setVisible( dim_rect.mRight < aspect_label_rect.mLeft);
+        }
     }
 }
 

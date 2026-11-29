@@ -50,6 +50,7 @@
 #include "lltextbox.h"
 #include "llresmgr.h"
 #include "llui.h"
+#include "lllocalcliprect.h"
 #include "llwindow.h"
 #include "llstl.h"
 #include "llcontrol.h"
@@ -117,6 +118,7 @@ LLFloater::click_callback LLFloater::sButtonCallbacks[BUTTON_COUNT] =
 };
 
 LLMultiFloater* LLFloater::sHostp = NULL;
+std::function<bool(LLFloater*)> LLFloater::sPopoutOpenFilter;
 bool            LLFloater::sQuitting = false; // Flag to prevent storing visibility controls while quitting
 
 LLFloaterView* gFloaterView = NULL;
@@ -387,6 +389,9 @@ void LLFloater::layoutDragHandle()
     updateTitleButtons();
 }
 
+F32 LLFloater::sKVGlassAlpha = 1.f;
+LLFloater* LLFloater::sDrawingFloater = nullptr;
+
 // static
 void LLFloater::updateActiveFloaterTransparency()
 {
@@ -628,7 +633,8 @@ void LLFloater::setVisible( bool visible )
     {
         LLFloater* floaterp = dependent_it->get();
 
-        if (floaterp)
+        // [S24] a popped-out dependent is not shown or hidden with its parent
+        if (floaterp && !floaterp->isHostedElsewhere())
         {
             floaterp->setVisible(visible);
         }
@@ -673,6 +679,15 @@ void LLFloater::openFloater(const LLSD& key)
     LLViewerEventRecorder::instance().logVisibilityChange( getPathname(), getName(), true,"floater"); // Last param is event subtype or empty string
 
     mKey = key; // in case we need to open ourselves again
+
+    // [S24] a popped-out window stays where it is: opening it again (a button, a menu) brings that window forward instead of
+    // showing a second copy of the same floater here
+    if (sPopoutOpenFilter && sPopoutOpenFilter(this))
+    {
+        mOpenSignal(this, key);
+        onOpen(key);
+        return;
+    }
 
     if (getSoundFlags() != SILENT
     // don't play open sound for hosted (tabbed) windows
@@ -1618,6 +1633,16 @@ void LLFloater::addDependentFloater(LLHandle<LLFloater> dependent, bool repositi
     }
 }
 
+void LLFloater::closeDependentFloaters()
+{
+    // closing removes the entry, so walk a copy
+    const handle_set_t dependents = mDependents;
+    for (const LLHandle<LLFloater>& handle : dependents)
+    {
+        if (LLFloater* floater = handle.get()) { floater->closeFloater(); }
+    }
+}
+
 void LLFloater::removeDependentFloater(LLFloater* floaterp)
 {
     mDependents.erase(floaterp->getHandle());
@@ -1783,6 +1808,9 @@ void LLFloater::goneFromFront()
 // virtual
 void LLFloater::setVisibleAndFrontmost(bool take_focus,const LLSD& key)
 {
+    // [S24] never a second showing here of a window that is popped out
+    if (sPopoutOpenFilter && sPopoutOpenFilter(this)) { return; }
+
     LLUIUsage::instance().logFloater(getInstanceName());
     LLMultiFloater* hostp = getHost();
     if (hostp)
@@ -2018,7 +2046,7 @@ namespace
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftFloaters", 0.f);
         F32 degrees = hue_shift_degrees;
 
-        if (!LLUI::bindUIEffectsShader(degrees))
+        if (!LLUI::bindUIEffectsShader(degrees, true))
         {
             image->draw(rect, color);
             return;
@@ -2047,6 +2075,9 @@ void LLFloater::draw()
     }
 
     const F32 alpha = getCurrentTransparency() * fade_in_mult;
+
+    // S24 glass: the floater paints its whole background texture as usual, at the active or inactive window opacity, and the
+    // S24 views lay their translucent ground over it, so the skin, its hue shift and the opacity settings all blend
 
     // draw background
     if( isBackgroundVisible() )
@@ -2108,6 +2139,13 @@ void LLFloater::draw()
     // widget's own getCurrentTransparency() already reads it.
     LLViewDrawContext fade_in_context(fade_in_mult);
 
+    // S24 glass: what the S24 views draw their ground with. The first frame has no flag yet and draws opaque.
+    static LLCachedControl<F32> glass_base(*LLUI::getInstance()->mSettingGroups["config"], "KVWindowGlass", 0.62f);
+    const F32 prev_glass_alpha = sKVGlassAlpha;
+    LLFloater* prev_drawing = sDrawingFloater;
+    sKVGlassAlpha = mKVGlass ? llclamp((F32)glass_base, 0.2f, 1.f) * alpha : 1.f;
+    sDrawingFloater = this;
+
     if (isMinimized())
     {
         for (S32 i = 0; i < BUTTON_COUNT; i++)
@@ -2121,6 +2159,9 @@ void LLFloater::draw()
         // don't call LLPanel::draw() since we've implemented custom background rendering
         LLView::draw();
     }
+
+    sKVGlassAlpha = prev_glass_alpha;
+    sDrawingFloater = prev_drawing;
 
     // update tearoff button for torn off floaters
     // when last host goes away
@@ -3612,7 +3653,8 @@ bool LLFloater::isMinimized(const LLFloater* floater)
 /* static */
 bool LLFloater::isVisible(const LLFloater* floater)
 {
-    return floater && floater->getVisible();
+    // [S24] one drawn by a pop-out window is still on view
+    return floater && (floater->getVisible() || floater->isHostedElsewhere());
 }
 
 bool LLFloater::buildFromFile(const std::string& filename)

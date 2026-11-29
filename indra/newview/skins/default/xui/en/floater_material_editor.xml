@@ -3,10 +3,10 @@
  legacy_header_height="18"
  can_resize="true"
  default_tab_group="1"
- height="891"
- width="267"
- min_height="500"
- min_width="267"
+ height="470"
+ width="548"
+ min_height="470"
+ min_width="548"
  layout="topleft"
  name="material editor"
  help_topic="material_editor"
@@ -19,12 +19,11 @@
    name="materials_scroll"
    top="18"
    left="4"
-   height="768"
-   width="261"
+   height="404"
+   width="540"
    follows="all"
    layout="topleft"
-   color="DkGray2"
-   opaque="true"
+   opaque="false"
    tab_stop="true"
    reserve_scroll_corner="false">
     <panel
@@ -35,17 +34,17 @@
      border="false"
      top="0"
      left="0"
-     height="768"
-     width="236" />
+     height="402"
+     width="532" />
   </scroll_container>
 
   <panel
          follows="right|bottom"
-         width="246"
-         height="97"
+         width="540"
+         height="44"
          layout="bottomright"
          top_pad="0"
-         left="5"
+         left="4"
          name="button_panel"
          >
     <text
@@ -56,10 +55,10 @@
                length="1"
                follows="left|top"
                height="10"
-               width="200"
+               width="130"
                layout="topleft"
-               left="10"
-               top="0"
+               left="8"
+               top="6"
            >
       Unsaved changes
     </text>
@@ -70,9 +69,8 @@
                enabled="false"
                layout="topleft"
                name="save"
-               top_pad="7"
-               left="0"
-               width="120" />
+               left="168"
+               width="116" top="8"/>
     <button
                follows="left|top"
                height="25"
@@ -80,21 +78,17 @@
                enabled="false"
                layout="topleft"
                name="save_as"
-               top_delta="0"
-               left_pad="6"
-               width="120" />
+               width="116" left="290" top="8"/>
     <text
                type="string"
                font.style="BOLD"
                length="1"
                follows="left|top"
                height="10"
-               width="220"
+               width="150"
                layout="topleft"
-               left="10"
-               top_pad="5"
-               name="total_upload_fee"
-           >
+               left="8"
+               name="total_upload_fee" top="24">
       Total upload fee: L$ [FEE]
     </text>
     
@@ -104,8 +98,7 @@
         layout="topleft"
         left="0"
         name="button_border"
-        top_pad="7"
-        width="246"/>
+        width="540" top="44" visible="false"/>
     
     <button
                follows="left|top"
@@ -113,8 +106,7 @@
                label="Cancel"
                layout="topleft"
                name="cancel"
-               top_pad="7"
-               left="61"
-               width="121" />
+               left="412"
+               width="116" top="8"/>
   </panel>
 </floater>

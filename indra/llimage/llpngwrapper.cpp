@@ -164,6 +164,12 @@ bool LLPngWrapper::readPng(U8* src, S32 dataSize, LLImageRaw* rawImage, ImageInf
 			&mBitDepth, &mColorType, &mInterlaceType,
 			&mCompressionType, &mFilterMethod);
 
+		// [S24] ImageInfo and LLImageRaw::resize hold U16 dimensions
+		if (mWidth > U16_MAX || mHeight > U16_MAX)
+		{
+			LLTHROW(PngError("PNG dimensions too large"));
+		}
+
 		// Normalize the image, then get updated image information
 		// after transformations have been applied
 		normalizeImage();

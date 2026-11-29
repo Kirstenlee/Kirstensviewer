@@ -25,6 +25,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "llfloaterpopout.h"
+#include "kvchat.h"
 
 #include "message.h"
 
@@ -226,6 +228,8 @@ void LLFloaterIMNearbyChat::closeHostedFloater()
     // If detached from conversations window close anyway
     if (!getHost())
     {
+        // [S24] this window is hidden rather than closed, which a desktop window would never hear about
+        LLFloaterPopoutManager::popInFloater(this);
         setVisible(false);
     }
 
@@ -770,6 +774,14 @@ void LLFloaterIMNearbyChat::addMessage(const LLChat& chat,bool archive,const LLS
 {
     appendMessage(chat, args);
 
+    // [S24] what people said while this was not on screen, for the list's count
+    if (archive && chat.mChatStyle != CHAT_STYLE_HISTORY && chat.mSourceType == CHAT_SOURCE_AGENT && chat.mFromID != gAgentID
+        && !chat.mMuted && !isInVisibleChain())
+    {
+        ++mKvUnread;
+        mKvMentioned = mKvMentioned || chat.mText.find(gAgentID.asString() + "/mention") != std::string::npos;
+    }
+
     if(archive)
     {
         mMessageArchive.push_back(chat);
@@ -803,7 +815,8 @@ void LLFloaterIMNearbyChat::addMessage(const LLChat& chat,bool archive,const LLS
 
 void LLFloaterIMNearbyChat::onChatBoxCommit()
 {
-    sendChat(CHAT_TYPE_NORMAL);
+    // [S24] as loudly as the new window's buttons say
+    sendChat(kvchat::sayMode());
 
     gAgent.stopTyping();
 }

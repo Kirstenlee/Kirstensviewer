@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Url Popup">
-	<menu_item_call label="Profil de l&apos;objet…" name="show_object"/>
-	<menu_item_call label="Ignorer…" name="block_object"/>
-	<menu_item_call label="Ne plus ignorer" name="unblock_object"/>
-	<menu_item_call label="Voir sur la carte" name="show_on_map"/>
-	<menu_item_call label="Me téléporter à l&apos;emplacement de l&apos;objet" name="teleport_to_object"/>
-	<menu_item_call label="Copier le nom de l&apos;objet dans le presse-papiers" name="url_copy_label"/>
-	<menu_item_call label="Copier la SLurl dans le presse-papiers" name="url_copy"/>
-</context_menu>
+	<menu_item_call label="Profil de l'objet…" name="show_object" />
+	<menu_item_call label="Bloquer…" name="block_object" />
+	<menu_item_call label="Débloquer" name="unblock_object" />
+	<menu_item_call label="Voir sur la carte" name="show_on_map" />
+	<menu_item_call label="Me téléporter à l'emplacement de l'objet" name="teleport_to_object" />
+	<menu_item_call label="Copier le nom de l'objet dans le presse-papiers" name="url_copy_label" />
+	<menu_item_call label="Copier la SLurl dans le presse-papiers" name="url_copy" />
+<menu_item_call name="zoom_in" label="Zoomer en avant" /><menu_item_call name="Report Abuse" label="Signaler une infraction..." /></context_menu>

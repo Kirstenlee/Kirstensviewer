@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Snapshot" title="PHOTO">
 	<floater.string name="unknown">
 		inconnu
@@ -13,10 +13,10 @@
 		Publication
 	</string>
 	<string name="inventory_progress_str">
-		Enregistrement dans l&apos;inventaire
+		Enregistrement dans l'inventaire
 	</string>
 	<string name="local_progress_str">
-		Enregistrement sur l&apos;ordinateur
+		Enregistrement sur l'ordinateur
 	</string>
 	<string name="facebook_succeeded_str">
 		Image chargée
@@ -28,50 +28,50 @@
 		Envoi par e-mail effectué !
 	</string>
 	<string name="inventory_succeeded_str">
-		Enregistrement dans l&apos;inventaire effectué !
+		Enregistrement dans l'inventaire effectué !
 	</string>
 	<string name="local_succeeded_str">
-		Enregistrement sur l&apos;ordinateur effectué !
+		Enregistrement sur l'ordinateur effectué !
 	</string>
 	<string name="facebook_failed_str">
-		Échec de chargement de l&apos;image dans votre journal Facebook.
+		Échec de chargement de l'image dans votre journal Facebook.
 	</string>
 	<string name="profile_failed_str">
-		Échec de chargement de l&apos;image sur le flux de votre profil.
+		Échec de chargement de l'image sur le flux de votre profil.
 	</string>
 	<string name="postcard_failed_str">
-		Échec d&apos;envoi par e-mail.
+		Échec d'envoi par e-mail.
 	</string>
 	<string name="inventory_failed_str">
-		Échec d&apos;enregistrement dans l&apos;inventaire.
+		Échec d'enregistrement dans l'inventaire.
 	</string>
 	<string name="local_failed_str">
-		Échec d&apos;enregistrement sur l&apos;ordinateur.
+		Échec d'enregistrement sur l'ordinateur.
 	</string>
-	<button label="ACTUALISER" name="new_snapshot_btn"/>
+	<button label="ACTUALISER" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
 		<text name="layer_type_label">
 			Capturer :
 		</text>
-		<combo_box label="Couches d&apos;images" name="layer_types">
-			<combo_box.item label="Couleurs" name="Colors"/>
-			<combo_box.item label="Profondeur" name="Depth"/>
+		<combo_box label="Couches d'images" name="layer_types">
+			<combo_box.item label="Couleurs" name="Colors" />
+			<combo_box.item label="Profondeur" name="Depth" />
 		</combo_box>
-		<check_box label="Interface" name="ui_check"/>
-		<check_box label="HUD" name="hud_check"/>
-		<check_box label="Arrêt sur image (plein écran)" name="freeze_frame_check"/>
-		<check_box label="Actualisation automatique" name="auto_snapshot_check"/>
+		<check_box label="Interface" name="ui_check" />
+		<check_box label="HUD" name="hud_check" />
+		<check_box label="Arrêt sur image (plein écran)" name="freeze_frame_check" />
+		<check_box label="Actualisation automatique" name="auto_snapshot_check" />
 		<text name="filter_list_label">
 			Filtre :
 		</text>
-		<combo_box name="filters_combobox" tool_tip="Filtres d&apos;image">
-			<combo_box.item label="Aucun filtre" name="NoFilter"/>
+		<combo_box name="filters_combobox" tool_tip="Filtres d'image">
+			<combo_box.item label="Aucun filtre" name="NoFilter" />
 		</combo_box>
-	</panel>
+	<check_box name="guide_center_check" label="Centre" tool_tip="Réticule central" /><check_box name="balance_check" label="Solde L$" /><check_box name="no_post_check" label="Sans post-traitement" /><text name="guides_label">Repères :</text><check_box name="guide_thirds_check" label="Tiers" tool_tip="Grille de la règle des tiers" /><check_box name="guide_golden_check" label="Nombre d'or" tool_tip="Grille du nombre d'or (phi)" /><check_box name="guide_diagonals_check" label="Diagonales" tool_tip="Diagonales d'un coin à l'autre" /><check_box name="guide_safe_169_check" label="Zone 16:9" tool_tip="Cadre de zone sûre 16:9" /><check_box name="guide_safe_43_check" label="Zone 4:3" tool_tip="Cadre de zone sûre 4:3" /><check_box name="guide_safe_11_check" label="Zone 1:1" tool_tip="Cadre de zone sûre 1:1 (carré)" /><slider name="guide_opacity_slider" label="Opacité" /></panel>
 	<text name="image_res_text">
 		[WIDTH] px (largeur) x [HEIGHT] px (hauteur)
 	</text>
 	<text name="file_size_label">
 		[SIZE] Ko
 	</text>
-</floater>
+<panel name="succeeded_panel" /><panel name="failed_panel" /><text name="360_label">Prendre une photo 360</text></floater>

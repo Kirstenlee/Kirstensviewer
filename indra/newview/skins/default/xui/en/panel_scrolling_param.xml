@@ -119,6 +119,17 @@
      max_val="100"
      name="param slider"
      bottom="1"
-     width="274" 
+     width="232" 
      slider_label.font.style="BOLD" />
+    <button
+     follows="left|bottom"
+     height="16"
+     label="Reset"
+     layout="topleft"
+     left="244"
+     top="140"
+     width="42"
+     name="reset"
+     tool_tip="Put this slider back to its saved value"
+     visible="false" />
 </panel>

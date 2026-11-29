@@ -255,7 +255,9 @@ float4 main(PSInput IN) : SV_Target
     // postDeferredNoDoFF.hlsl's tc (same vertex shader, same viewport, this
     // exact pass), then scaled to an output pixel position by out_screen_res.
     float2 tc = float2(IN.vary_fragcoord.x, 1.0 - IN.vary_fragcoord.y);
-    float2 ip = tc * out_screen_res;
+    // S24: FsrEasuF wants the integer output pixel index - con0.zw already carries the half-pixel offset, so a pixel
+    // centre (i + 0.5) here shifted every tap half an output pixel
+    float2 ip = floor(tc * out_screen_res);
 
     float3 color = FsrEasuF(ip);
 

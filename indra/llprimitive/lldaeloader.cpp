@@ -232,6 +232,19 @@ LLModel::EModelStatus load_face_from_dom_triangles(
 	}
 
 	domPRef p = tri->getP();
+	// [S24] <p> is optional in the schema: absent is an empty group only when count is 0.
+	if (!p)
+	{
+		if (tri->getCount() == 0)
+		{
+			return LLModel::NO_ERRORS;
+		}
+		LL_WARNS() << "Missing <p> in triangles, invalid model." << LL_ENDL;
+		LLSD args;
+		args["Message"] = "ParsingErrorBadElement";
+		log_msg.append(args);
+		return LLModel::BAD_ELEMENT;
+	}
 	domListOfUInts& idx = p->getValue();
 
 	domListOfFloats  dummy;
@@ -243,8 +256,13 @@ LLModel::EModelStatus load_face_from_dom_triangles(
 
 	if (pos_source)
 	{
-		if (v.getCount() == 0)
+		// [S24] Extents are seeded from the first position: need all three values.
+		if (v.getCount() < 3)
 		{
+			LL_WARNS() << "Position data too short in triangles, invalid model." << LL_ENDL;
+			LLSD args;
+			args["Message"] = "ParsingErrorBadElement";
+			log_msg.append(args);
 			return LLModel::BAD_ELEMENT;
 		}
 		// VFExtents change
@@ -292,6 +310,18 @@ LLModel::EModelStatus load_face_from_dom_triangles(
 
 	for (U32 i = 0; i < idx.getCount(); i += idx_stride)
 	{
+		// [S24] Index list length and index values come from the file: check before reading.
+		if ((pos_source && ((size_t)i + pos_offset >= idx.getCount() || idx[i + pos_offset] >= v.getCount() / 3))
+			|| (tc_source && ((size_t)i + tc_offset >= idx.getCount() || idx[i + tc_offset] >= tc.getCount() / 2))
+			|| (norm_source && ((size_t)i + norm_offset >= idx.getCount() || idx[i + norm_offset] >= n.getCount() / 3)))
+		{
+			LL_WARNS() << "Index out of range in triangles, invalid model." << LL_ENDL;
+			LLSD args;
+			args["Message"] = "ParsingErrorBadElement";
+			log_msg.append(args);
+			return LLModel::BAD_ELEMENT;
+		}
+
 		LLVolumeFace::VertexData cv;
 		if (pos_source)
 		{
@@ -444,6 +474,19 @@ LLModel::EModelStatus load_face_from_dom_polylist(
 	LLSD& log_msg)
 {
 	domPRef p = poly->getP();
+	// [S24] <p> is optional in the schema: absent is an empty group only when count is 0.
+	if (!p)
+	{
+		if (poly->getCount() == 0)
+		{
+			return LLModel::NO_ERRORS;
+		}
+		LL_WARNS() << "Missing <p> in polylist, invalid model." << LL_ENDL;
+		LLSD args;
+		args["Message"] = "ParsingErrorBadElement";
+		log_msg.append(args);
+		return LLModel::BAD_ELEMENT;
+	}
 	domListOfUInts& idx = p->getValue();
 
 	if (idx.getCount() == 0)
@@ -453,6 +496,15 @@ LLModel::EModelStatus load_face_from_dom_polylist(
 
 	const domInputLocalOffset_Array& inputs = poly->getInput_array();
 
+	// [S24] Indices without <vcount> cannot be split into polygons.
+	if (!poly->getVcount())
+	{
+		LL_WARNS() << "Missing <vcount> in polylist, invalid model." << LL_ENDL;
+		LLSD args;
+		args["Message"] = "ParsingErrorBadElement";
+		log_msg.append(args);
+		return LLModel::BAD_ELEMENT;
+	}
 	domListOfUInts& vcount = poly->getVcount()->getValue();
 
 	S32 pos_offset = -1;
@@ -488,6 +540,15 @@ LLModel::EModelStatus load_face_from_dom_polylist(
 	if (pos_source && pos_source->getFloat_array())
 	{
 		v = pos_source->getFloat_array()->getValue();
+		// [S24] Extents are seeded from the first position: need all three values.
+		if (v.getCount() < 3)
+		{
+			LL_WARNS() << "Position data too short in polylist, invalid model." << LL_ENDL;
+			LLSD args;
+			args["Message"] = "ParsingErrorBadElement";
+			log_msg.append(args);
+			return LLModel::BAD_ELEMENT;
+		}
 		// VFExtents change
 		face.mExtents[0].set((F32)v[0], (F32)v[1], (F32)v[2]);
 		face.mExtents[1].set((F32)v[0], (F32)v[1], (F32)v[2]);
@@ -514,6 +575,19 @@ LLModel::EModelStatus load_face_from_dom_polylist(
 		for (U32 j = 0; j < vcount[i]; ++j)
 		{ //for each vertex
 			LLVolumeFace::VertexData cv;
+
+			// [S24] Index list length and index values come from the file: check before reading.
+			// Texcoord values are range checked below (incomplete data is tolerated).
+			if ((pos_source && (pos_offset < 0 || (size_t)cur_idx + pos_offset >= idx.getCount() || idx[cur_idx + pos_offset] >= v.getCount() / 3))
+				|| (tc_source && (tc_offset < 0 || (size_t)cur_idx + tc_offset >= idx.getCount()))
+				|| (norm_source && (norm_offset < 0 || (size_t)cur_idx + norm_offset >= idx.getCount() || idx[cur_idx + norm_offset] >= n.getCount() / 3)))
+			{
+				LL_WARNS() << "Index out of range in polylist, invalid model." << LL_ENDL;
+				LLSD args;
+				args["Message"] = "ParsingErrorBadElement";
+				log_msg.append(args);
+				return LLModel::BAD_ELEMENT;
+			}
 
 			if (pos_source)
 			{
@@ -679,8 +753,12 @@ LLModel::EModelStatus load_face_from_dom_polylist(
 
 				face = LLVolumeFace();
 				// VFExtents change
-				face.mExtents[0].set((F32)v[0], (F32)v[1], (F32)v[2]);
-				face.mExtents[1].set((F32)v[0], (F32)v[1], (F32)v[2]);
+				// [S24] v is empty when the polylist has no position source.
+				if (v.getCount() >= 3)
+				{
+					face.mExtents[0].set((F32)v[0], (F32)v[1], (F32)v[2]);
+					face.mExtents[1].set((F32)v[0], (F32)v[1], (F32)v[2]);
+				}
 				verts.clear();
 				indices.clear();
 				point_map.clear();
@@ -812,6 +890,17 @@ LLModel::EModelStatus load_face_from_dom_polygons(std::vector<LLVolumeFace>& fac
 	for (U32 i = 0; i < ps.getCount(); ++i)
 	{ //for each polygon
 		domListOfUInts& idx = ps[i]->getValue();
+
+		// [S24] A zero stride divides by zero; an offset outside the stride reads past the list.
+		if (stride == 0
+			|| (v && (U32)v_offset >= stride)
+			|| (n && n->getCount() > 0 && (U32)n_offset >= stride)
+			|| (t && t->getCount() > 0 && (U32)t_offset >= stride))
+		{
+			LL_WARNS() << "Invalid input offsets in polygons, invalid model." << LL_ENDL;
+			return LLModel::BAD_ELEMENT;
+		}
+
 		for (U32 j = 0; j < idx.getCount() / stride; ++j)
 		{ //for each vertex
 			if (j > 2)
@@ -828,8 +917,13 @@ LLModel::EModelStatus load_face_from_dom_polygons(std::vector<LLVolumeFace>& fac
 
 			if (v)
 			{
-				U32 v_idx = (U32)idx[j * stride + v_offset] * 3;
-				v_idx = llclamp(v_idx, (U32)0, (U32)v->getCount());
+				U64 v_idx = idx[j * stride + v_offset];
+				if (v_idx >= v->getCount() / 3)
+				{
+					LL_WARNS() << "Position index out of range in polygons, invalid model." << LL_ENDL;
+					return LLModel::BAD_ELEMENT;
+				}
+				v_idx *= 3;
 				vert.getPosition().set((F32)v->get(v_idx),
 					(F32)v->get(v_idx + 1),
 					(F32)v->get(v_idx + 2));
@@ -838,10 +932,10 @@ LLModel::EModelStatus load_face_from_dom_polygons(std::vector<LLVolumeFace>& fac
 			//bounds check n and t lookups because some FBX to DAE converters
 			//use negative indices and empty arrays to indicate data does not exist
 			//for a particular channel
-			if (n && n->getCount() > 0)
+			// [S24] An out of range n or t index is treated as missing data.
+			if (n && n->getCount() > 0 && idx[j * stride + n_offset] < n->getCount() / 3)
 			{
-				U32 n_idx = (U32)idx[j * stride + n_offset] * 3;
-				n_idx = llclamp(n_idx, (U32)0, (U32)n->getCount());
+				const U64 n_idx = idx[j * stride + n_offset] * 3;
 				vert.getNormal().set((F32)n->get(n_idx),
 					(F32)n->get(n_idx + 1),
 					(F32)n->get(n_idx + 2));
@@ -851,10 +945,9 @@ LLModel::EModelStatus load_face_from_dom_polygons(std::vector<LLVolumeFace>& fac
 				vert.getNormal().clear();
 			}
 
-			if (t && t->getCount() > 0)
+			if (t && t->getCount() > 0 && idx[j * stride + t_offset] < t->getCount() / 2)
 			{
-				U32 t_idx = (U32)idx[j * stride + t_offset] * 2;
-				t_idx = llclamp(t_idx, (U32)0, (U32)t->getCount());
+				const U64 t_idx = idx[j * stride + t_offset] * 2;
 				vert.mTexCoord.setVec((F32)t->get(t_idx),
 					(F32)t->get(t_idx + 1));
 			}
@@ -1467,11 +1560,12 @@ void LLDAELoader::processDomModel(LLModel* model, DAE* dae, daeElement* root, do
 
 		domSkin::domJoints* joints = skin->getJoints();
 
-		domInputLocal_Array& joint_input = joints->getInput_array();
+		// [S24] Broken skin data from the file: reported below and the weights dropped.
+		bool bad_skin = !joints;
 
-		for (size_t i = 0; i < joint_input.getCount(); ++i)
+		for (size_t i = 0; joints && i < joints->getInput_array().getCount(); ++i)
 		{
-			domInputLocal* input = joint_input.get(i);
+			domInputLocal* input = joints->getInput_array().get(i);
 			xsNMTOKEN semantic = input->getSemantic();
 
 			if (strcmp(semantic, COMMON_PROFILE_INPUT_JOINT) == 0)
@@ -1648,13 +1742,15 @@ void LLDAELoader::processDomModel(LLModel* model, DAE* dae, daeElement* root, do
 						{
 							domListOfFloats& pos = pos_array->getValue();
 
+							if (pos.getCount() % 3 != 0)
+							{
+								LL_WARNS() << "Invalid position array size." << LL_ENDL;
+								bad_skin = true;
+								continue;
+							}
+
 							for (size_t j = 0; j < pos.getCount(); j += 3)
 							{
-								if (pos.getCount() <= j + 2)
-								{
-									LL_ERRS() << "Invalid position array size." << LL_ENDL;
-								}
-
 								LLVector3 v((F32)pos[j], (F32)pos[j + 1], (F32)pos[j + 2]);
 
 								//transform from COLLADA space to volume space
@@ -1692,9 +1788,18 @@ void LLDAELoader::processDomModel(LLModel* model, DAE* dae, daeElement* root, do
 				domListOfUInts& vcount = weights->getVcount()->getValue();
 				domListOfInts& v = weights->getV()->getValue();
 
-				U32 c_idx = 0;
-				for (size_t vc_idx = 0; vc_idx < vcount.getCount(); ++vc_idx)
+				size_t c_idx = 0;
+				bool bad_weight_idx = false;
+				for (size_t vc_idx = 0; !bad_skin && vc_idx < vcount.getCount(); ++vc_idx)
 				{ //for each vertex
+					// [S24] Entries past the last position are ignored; no positions at all is an error.
+					if (vc_idx >= model->mPosition.size())
+					{
+						LL_WARNS() << "More skin weight entries than positions in " << model->mLabel << LL_ENDL;
+						bad_skin |= model->mPosition.empty();
+						break;
+					}
+
 					daeUInt count = (daeUInt)vcount[vc_idx];
 
 					//create list of weights that influence this vertex
@@ -1702,12 +1807,26 @@ void LLDAELoader::processDomModel(LLModel* model, DAE* dae, daeElement* root, do
 
 					for (daeUInt i = 0; i < count; ++i)
 					{ //for each weight
+						if (c_idx + 2 > v.getCount())
+						{
+							LL_WARNS() << "Skin weight index list too short." << LL_ENDL;
+							bad_skin = true;
+							break;
+						}
+
 						daeInt joint_idx = (daeInt)v[c_idx++];
 						daeInt weight_idx = (daeInt)v[c_idx++];
 
 						if (joint_idx == -1)
 						{
 							//ignore bindings to bind_shape_matrix
+							continue;
+						}
+
+						// [S24] An influence with no weight value is dropped.
+						if (weight_idx < 0 || (size_t)weight_idx >= w.getCount())
+						{
+							bad_weight_idx = true;
 							continue;
 						}
 
@@ -1743,7 +1862,22 @@ void LLDAELoader::processDomModel(LLModel* model, DAE* dae, daeElement* root, do
 
 					model->mSkinWeights[model->mPosition[vc_idx]] = wght;
 				}
+
+				if (bad_weight_idx)
+				{
+					LL_WARNS() << "Skin weight value index out of range in " << model->mLabel << LL_ENDL;
+				}
 			}
+		}
+
+		// [S24] Skip the skin: the model loads unrigged and the log tab shows the error.
+		if (bad_skin)
+		{
+			LL_WARNS() << "Invalid skin data, skin skipped for " << model->mLabel << LL_ENDL;
+			model->mSkinWeights.clear();
+			LLSD args;
+			args["Message"] = "ParsingErrorBadElement";
+			mWarningsArray.append(args);
 		}
 
 		//add instance to scene for this model
@@ -1878,6 +2012,12 @@ bool LLDAELoader::verifyController(domController* pController)
 		{
 			//Skin is reference directly by geometry and get the vertex count from skin
 			domSkin::domVertex_weights* pVertexWeights = pSkin->getVertex_weights();
+			// [S24] All three are read below and by processDomModel.
+			if (!pVertexWeights || !pVertexWeights->getVcount() || !pVertexWeights->getV())
+			{
+				LL_WARNS() << "Skin is missing vertex_weights, vcount or v." << LL_ENDL;
+				return false;
+			}
 			U32 vertexWeightsCount = (U32)pVertexWeights->getCount();
 			domGeometry* pGeometry = (domGeometry*)(domElement*)uri.getElement();
 			domMesh* pMesh = pGeometry->getMesh();
@@ -1894,8 +2034,18 @@ bool LLDAELoader::verifyController(domController* pController)
 
 				if (pVertices)
 				{
+					if (pVertices->getInput_array().getCount() == 0)
+					{
+						LL_WARNS() << "Vertices have no input." << LL_ENDL;
+						return false;
+					}
 					xsAnyURI src = pVertices->getInput_array()[0]->getSource();
-					domSource* pSource = (domSource*)(domElement*)src.getElement();
+					domSource* pSource = daeSafeCast<domSource>(src.getElement());
+					if (!pSource || !pSource->getTechnique_common() || !pSource->getTechnique_common()->getAccessor())
+					{
+						LL_WARNS() << "Vertex source has no accessor." << LL_ENDL;
+						return false;
+					}
 					U32 verticesCount = (U32)pSource->getTechnique_common()->getAccessor()->getCount();
 					result = verifyCount(verticesCount, vertexWeightsCount);
 					if (!result)

@@ -1,28 +1,28 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="object_weights" title="詳しい設定">
-	<floater.string name="nothing_selected" value="─"/>
-	<text name="selected_text" value="選択済"/>
-	<text name="objects" value="─"/>
-	<text name="objects_label" value="オブジェクト"/>
-	<text name="prims" value="─"/>
-	<text name="prims_label" value="プリム"/>
-	<text name="weights_of_selected_text" value="選択済みアイテムのウエイト"/>
-	<text name="download" value="─"/>
-	<text name="download_label" value="ダウンロード"/>
-	<text name="physics" value="─"/>
-	<text name="physics_label" value="物理効果"/>
-	<text name="server" value="─"/>
-	<text name="server_label" value="サーバー"/>
-	<text name="display" value="─"/>
-	<text name="display_label" value="ディスプレイ"/>
-	<text name="land_impacts_text" value="土地の負荷"/>
-	<text name="selected" value="─"/>
-	<text name="selected_label" value="選択済"/>
-	<text name="rezzed_on_land" value="─"/>
-	<text name="rezzed_on_land_label" value="土地に Rez 済み"/>
-	<text name="remaining_capacity" value="─"/>
-	<text name="remaining_capacity_label" value="残りの許容数"/>
-	<text name="total_capacity" value="─"/>
-	<text name="total_capacity_label" value="許容合計"/>
-	<text name="help_SLURL" value="[secondlife:///app/help/object_weights オブジェクトのウェイトとは？]"/>
-</floater>
+	<floater.string name="nothing_selected" value="─" />
+	<text name="selected_text" value="選択済" />
+	<text name="objects" value="─" />
+	<text name="objects_label" value="オブジェクト" />
+	<text name="prims" value="─" />
+	<text name="prims_label" value="プリム" />
+	<text name="weights_of_selected_text" value="選択済みアイテムのウエイト" />
+	<text name="download" value="─" />
+	<text name="download_label" value="ダウンロード" />
+	<text name="physics" value="─" />
+	<text name="physics_label" value="物理効果" />
+	<text name="server" value="─" />
+	<text name="server_label" value="サーバー" />
+	<text name="display" value="─" />
+	<text name="display_label" value="ディスプレイ" />
+	<text name="land_impacts_text" value="土地の負荷" />
+	<text name="selected" value="─" />
+	<text name="selected_label" value="選択済" />
+	<text name="rezzed_on_land" value="─" />
+	<text name="rezzed_on_land_label" value="土地に Rez 済み" />
+	<text name="remaining_capacity" value="─" />
+	<text name="remaining_capacity_label" value="残りの許容数" />
+	<text name="total_capacity" value="─" />
+	<text name="total_capacity_label" value="許容合計" />
+	<text name="help_SLURL" value="[secondlife:///app/help/object_weights オブジェクトのウェイトとは？]" />
+<text name="high_lod_tris_label" value="高" /><text name="medium_lod_tris_label" value="中" /><text name="low_lod_tris_label" value="低" /><text name="lowest_lod_tris_label" value="最低" /><text name="rendering_info_text" value="レンダリング情報" /><text name="lod_level_label" value="LOD（詳細度）" /><text name="triangles_shown_label" value="表示中の三角形数" /><text name="pixel_area_label" value="ピクセル面積" /><text name="lod_triangles_text" value="LODの三角形数" /></floater>

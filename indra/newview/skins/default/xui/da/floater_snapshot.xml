@@ -1,26 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Snapshot" title="SE FOTO">
 	<floater.string name="unknown">
 		ukendt
 	</floater.string>
 	<radio_group label="foto type" name="snapshot_type_radio">
-		<radio_item label="Email" name="postcard"/>
-		<radio_item label="Min beholdning (L$[AMOUNT])" name="texture"/>
-		<radio_item label="Gem til min computer" name="local"/>
+		<radio_item label="Email" name="postcard" />
+		<radio_item label="Min beholdning (L$[AMOUNT])" name="texture" />
+		<radio_item label="Gem til min computer" name="local" />
 	</radio_group>
-	<text name="file_size_label">
-		[SIZE] KB
-	</text>
-	<button label="Tag nyt foto" name="new_snapshot_btn"/>
-	<button label="Send" name="send_btn"/>
-	<button label="Gem (L$[AMOUNT])" name="upload_btn"/>
+	<text name="file_size_label">[SIZE] KB</text>
+	<button label="Tag nyt foto" name="new_snapshot_btn" />
+	<button label="Send" name="send_btn" />
+	<button label="Gem (L$[AMOUNT])" name="upload_btn" />
 	<flyout_button label="Gem" name="save_btn" tool_tip="Gem billede til en fil">
-		<flyout_button.item label="Gem" name="save_item"/>
-		<flyout_button.item label="Gem som..." name="saveas_item"/>
+		<flyout_button.item label="Gem" name="save_item" />
+		<flyout_button.item label="Gem som..." name="saveas_item" />
 	</flyout_button>
-	<button label="Mere" name="more_btn" tool_tip="Avancerede valg"/>
-	<button label="Mindre" name="less_btn" tool_tip="Avanceret opsætning"/>
-	<button label="Annullér" name="discard_btn"/>
+	<button label="Mere" name="more_btn" tool_tip="Avancerede valg" />
+	<button label="Mindre" name="less_btn" tool_tip="Avanceret opsætning" />
+	<button label="Annullér" name="discard_btn" />
 	<text name="type_label2">
 		Størrelse
 	</text>
@@ -28,48 +26,48 @@
 		Format
 	</text>
 	<combo_box label="Opløsning" name="postcard_size_combo">
-		<combo_box.item label="Nuværende vindue" name="CurrentWindow"/>
-		<combo_box.item label="640x480" name="640x480"/>
-		<combo_box.item label="800x600" name="800x600"/>
-		<combo_box.item label="1024x768" name="1024x768"/>
-		<combo_box.item label="Brugerdefineret" name="Custom"/>
+		<combo_box.item label="Nuværende vindue" name="CurrentWindow" />
+		<combo_box.item label="640x480" name="640x480" />
+		<combo_box.item label="800x600" name="800x600" />
+		<combo_box.item label="1024x768" name="1024x768" />
+		<combo_box.item label="Brugerdefineret" name="Custom" />
 	</combo_box>
 	<combo_box label="Opløsning" name="texture_size_combo">
-		<combo_box.item label="Nuværende vindue" name="CurrentWindow"/>
-		<combo_box.item label="Lille (128x128)" name="Small(128x128)"/>
-		<combo_box.item label="Medium (256x256)" name="Medium(256x256)"/>
-		<combo_box.item label="Stor (512x512)" name="Large(512x512)"/>
-		<combo_box.item label="Brugeropsat" name="Custom"/>
+		<combo_box.item label="Nuværende vindue" name="CurrentWindow" />
+		<combo_box.item label="Lille (128x128)" name="Small(128x128)" />
+		<combo_box.item label="Medium (256x256)" name="Medium(256x256)" />
+		<combo_box.item label="Stor (512x512)" name="Large(512x512)" />
+		<combo_box.item label="Brugeropsat" name="Custom" />
 	</combo_box>
 	<combo_box label="Opløsning" name="local_size_combo">
-		<combo_box.item label="Nuværende vindue" name="CurrentWindow"/>
-		<combo_box.item label="320x240" name="320x240"/>
-		<combo_box.item label="640x480" name="640x480"/>
-		<combo_box.item label="800x600" name="800x600"/>
-		<combo_box.item label="1024x768" name="1024x768"/>
-		<combo_box.item label="1280x1024" name="1280x1024"/>
-		<combo_box.item label="1600x1200" name="1600x1200"/>
-		<combo_box.item label="Brugeropsat" name="Custom"/>
+		<combo_box.item label="Nuværende vindue" name="CurrentWindow" />
+		<combo_box.item label="320x240" name="320x240" />
+		<combo_box.item label="640x480" name="640x480" />
+		<combo_box.item label="800x600" name="800x600" />
+		<combo_box.item label="1024x768" name="1024x768" />
+		<combo_box.item label="1280x1024" name="1280x1024" />
+		<combo_box.item label="1600x1200" name="1600x1200" />
+		<combo_box.item label="Brugeropsat" name="Custom" />
 	</combo_box>
 	<combo_box label="Format" name="local_format_combo">
-		<combo_box.item label="PNG" name="PNG"/>
-		<combo_box.item label="JPEG" name="JPEG"/>
-		<combo_box.item label="BMP" name="BMP"/>
+		<combo_box.item label="PNG" name="PNG" />
+		<combo_box.item label="JPEG" name="JPEG" />
+		<combo_box.item label="BMP" name="BMP" />
 	</combo_box>
-	<spinner label="Bredde" name="snapshot_width"/>
-	<spinner label="Højde" name="snapshot_height"/>
-	<check_box label="Fasthold proportioner" name="keep_aspect_check"/>
-	<slider label="Billedkvalitet" name="image_quality_slider"/>
+	<spinner label="Bredde" name="snapshot_width" />
+	<spinner label="Højde" name="snapshot_height" />
+	<check_box label="Fasthold proportioner" name="keep_aspect_check" />
+	<slider label="Billedkvalitet" name="image_quality_slider" />
 	<text name="layer_type_label">
 		Indfang:
 	</text>
 	<combo_box label="Billedlag" name="layer_types">
-		<combo_box.item label="Farver" name="Colors"/>
-		<combo_box.item label="Dybde" name="Depth"/>
+		<combo_box.item label="Farver" name="Colors" />
+		<combo_box.item label="Dybde" name="Depth" />
 	</combo_box>
-	<check_box label="Snitflade" name="ui_check"/>
-	<check_box label="HUDs" name="hud_check"/>
-	<check_box label="Behold åben efter gem" name="keep_open_check"/>
-	<check_box label="Frys billede (fuld skærm)" name="freeze_frame_check"/>
-	<check_box label="Auto-optegn" name="auto_snapshot_check"/>
-</floater>
+	<check_box label="Snitflade" name="ui_check" />
+	<check_box label="HUDs" name="hud_check" />
+	<check_box label="Behold åben efter gem" name="keep_open_check" />
+	<check_box label="Frys billede (fuld skærm)" name="freeze_frame_check" />
+	<check_box label="Auto-optegn" name="auto_snapshot_check" />
+<panel name="advanced_options_panel"><check_box name="guide_center_check" label="Centrum" tool_tip="Sigtekors i midten" /><text name="layer_type_label">Optag:</text><combo_box name="layer_types" label="Billedlag"><combo_box.item name="Colors" label="Farver" /><combo_box.item name="Depth" label="Dybde" /></combo_box><check_box name="ui_check" label="UI" /><check_box name="balance_check" label="L$-saldo" /><check_box name="hud_check" label="HUD'er" /><check_box name="freeze_frame_check" label="Frys billede (fuld skærm)" /><check_box name="auto_snapshot_check" label="Opdatér automatisk" /><check_box name="no_post_check" label="Ingen efterbehandling" /><text name="filter_list_label">Filter:</text><combo_box name="filters_combobox" tool_tip="Billedfiltre"><combo_box.item name="NoFilter" label="Intet filter" /></combo_box><text name="guides_label">Hjælpelinjer:</text><check_box name="guide_thirds_check" label="Tredjedele" tool_tip="Gitter efter tredjedelsreglen" /><check_box name="guide_golden_check" label="Gyldne snit" tool_tip="Gitter efter det gyldne snit (phi)" /><check_box name="guide_diagonals_check" label="Diagonaler" tool_tip="Diagonale linjer fra hjørne til hjørne" /><check_box name="guide_safe_169_check" label="Sikker 16:9" tool_tip="Ramme for sikkert område i 16:9" /><check_box name="guide_safe_43_check" label="Sikker 4:3" tool_tip="Ramme for sikkert område i 4:3" /><check_box name="guide_safe_11_check" label="Sikker 1:1" tool_tip="Ramme for sikkert område i 1:1 (kvadrat)" /><slider name="guide_opacity_slider" label="Opacitet" /></panel><string name="postcard_progress_str">Sender e-mail</string><string name="profile_progress_str">Slår op</string><string name="inventory_progress_str">Gemmer i beholdning</string><string name="local_progress_str">Gemmer på computeren</string><string name="profile_succeeded_str">Billedet er uploadet</string><string name="postcard_succeeded_str">E-mailen er sendt!</string><string name="inventory_succeeded_str">Gemt i beholdningen!</string><string name="local_succeeded_str">Gemt på computeren!</string><string name="profile_failed_str">Billedet kunne ikke uploades til dit profilfeed.</string><string name="postcard_failed_str">E-mailen kunne ikke sendes.</string><string name="inventory_failed_str">Kunne ikke gemme i beholdningen.</string><string name="local_failed_str">Kunne ikke gemme på computeren.</string><text name="image_res_text">[WIDTH] px (bredde) x [HEIGHT] px (højde)</text><text name="360_label">Tag et 360-foto</text></floater>

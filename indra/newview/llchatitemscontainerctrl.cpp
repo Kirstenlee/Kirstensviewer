@@ -35,7 +35,7 @@
 #include "llcommandhandler.h"
 #include "llfloaterreg.h"
 #include "lllocalcliprect.h"
-#include "llpanelblockedlist.h"
+#include "kvpeople.h"
 #include "lltrans.h"
 #include "llfloaterimnearbychat.h"
 #include "llfloaterreporter.h"
@@ -102,7 +102,7 @@ public:
                 const std::string object_name = LLURI::unescape(params[2].asString());
                 LLMute mute(object_id, object_name, LLMute::OBJECT);
                 LLMuteList::getInstance()->add(mute);
-                LLPanelBlockedList::showPanelAndSelect(mute.mID);
+                LLFloaterKVPeople::showTab("blocked_panel", mute.mID);
             }
             return true;
         }

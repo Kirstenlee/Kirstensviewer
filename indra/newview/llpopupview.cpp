@@ -26,6 +26,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llpopupview.h"
+#include "llfloaterpopout.h"
 
 static LLPanelInjector<LLPopupView> r("popup_holder");
 
@@ -77,7 +78,8 @@ void LLPopupView::draw()
     {
         LLView* popup = popup_it->get();
 
-        if (popup->getVisible())
+        // [S24] a popup that belongs to a popped-out window is drawn there, not here
+        if (popup->getVisible() && !LLFloaterPopoutManager::isViewInAnyPoppedOutFloater(popup))
         {
             popup->localPointToScreen(0, 0, &screen_x, &screen_y);
 
@@ -109,7 +111,8 @@ bool LLPopupView::handleMouseEvent(std::function<bool(LLView*, S32, S32)> func,
     {
         LLView* popup = popup_it->get();
         if (!popup
-            || !predicate(popup))
+            || !predicate(popup)
+            || LLFloaterPopoutManager::isViewInAnyPoppedOutFloater(popup))
         {
             continue;
         }

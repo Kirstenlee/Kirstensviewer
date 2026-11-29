@@ -20,6 +20,6 @@
 		http://slurl.com/Ahern/50/50/50
 	</text>
 	<button label="Carte" name="map_btn"/>
-	<button label="Ignorer" name="block_btn"/>
+	<button label="Bloquer" name="block_btn"/>
 	<button label="Fermer" name="close_btn"/>
 </floater>

@@ -45,7 +45,8 @@ const S32 CONVERSATION_HISTORY_PAGE_SIZE = 100;
 LLFloaterConversationPreview::LLFloaterConversationPreview(const LLSD& session_id)
 :   LLFloater(session_id),
     mChatHistory(NULL),
-    mSessionID(session_id.asUUID()),
+    // [S24] the Conversations window passes a map, so its loader is never the same floater as a window's
+    mSessionID(session_id.has("kv_session") ? session_id["kv_session"].asUUID() : session_id.asUUID()),
     mParticipantID(session_id[LL_FCP_PARTICIPANT_ID].asUUID()),
     mCurrentPage(0),
     mPageSize(CONVERSATION_HISTORY_PAGE_SIZE),
@@ -381,4 +382,48 @@ void LLFloaterConversationPreview::onMoreHistoryBtnClick()
 
     mCurrentPage--;
     mShowHistory = true;
+}
+
+// [S24]
+void LLFloaterConversationPreview::kvBegin(LLChatHistory* target)
+{
+    mKvOwnHistory = mChatHistory;
+    mChatHistory = target;
+    mChatHistory->clear();
+    onOpen(getKey());
+}
+
+void LLFloaterConversationPreview::kvEnd()
+{
+    // the borrowed history must not be written to after this
+    if (mKvOwnHistory) { mChatHistory = mKvOwnHistory; }
+    closeFloater();
+}
+
+void LLFloaterConversationPreview::kvPump()
+{
+    if (mShowHistory)
+    {
+        showHistory();
+        mShowHistory = false;
+    }
+}
+
+bool LLFloaterConversationPreview::kvLoading() const
+{
+    return mIsP2P && mServiceHistory.isLoading();
+}
+
+S32 LLFloaterConversationPreview::kvPageCount() const
+{
+    return mMessages && !mMessages->empty() ? (static_cast<S32>(mMessages->size()) - 1) / mPageSize + 1 : 0;
+}
+
+void LLFloaterConversationPreview::kvGoTo(S32 page)
+{
+    if (page >= 0 && page < kvPageCount())
+    {
+        mCurrentPage = page;
+        mShowHistory = true;
+    }
 }

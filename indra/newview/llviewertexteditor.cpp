@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 
 #include "llviewertexteditor.h"
 
@@ -83,7 +84,7 @@ public:
         LLSD key;
         key["type"] = "landmark";
         key["id"] = landmark_inv_id;
-        LLFloaterSidePanelContainer::showPanel("places", key);
+        LLFloaterKVPlaces::showProfile(key);
     }
     static void processForeignLandmark(LLLandmark* landmark,
             const LLUUID& object_id, const LLUUID& notecard_inventory_id,

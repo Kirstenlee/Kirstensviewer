@@ -34,6 +34,10 @@
 #include "v4color.h"
 #include "llpointer.h"
 #include "llcoord.h"
+#include "llrect.h"
+
+#include <map>
+#include <vector>
 
 class LLColor4U;
 class LLImageRaw;
@@ -81,8 +85,21 @@ public:
     /*virtual*/ bool    handleRightMouseDown( S32 x, S32 y, MASK mask );
     /*virtual*/ bool    handleClick(S32 x, S32 y, MASK mask);
     /*virtual*/ bool    handleDoubleClick( S32 x, S32 y, MASK mask );
+    /*virtual*/ void    onMouseLeave(S32 x, S32 y, MASK mask);
 
     void            setScale(F32 scale);
+    // S24 : the floater turns on the buttons, the compass ring, the position line and the settings drawer; the People window's map has none
+    void            setShowControls(bool on) { mShowControls = on; }
+    F32             getScale() const { return mScale; }
+
+    // S24 : the S24 People window sits the map beside its list: the dot under the pointer, the one the list has under its
+    // pointer, and a click on a dot are shared with it
+    typedef std::function<void(const LLUUID&)> agent_callback_t;
+    const LLUUID&   getClosestAgentToCursor() const { return mClosestAgentToCursor; }
+    void            setHoverAgent(const LLUUID& id) { mHoverAgent = id; }
+    void            setAgentClickedCallback(agent_callback_t cb) { mAgentClicked = cb; }
+    // the distance between two range rings, in metres, for a map that shows pixels_per_meter
+    static F32      getRingStep(F32 pixels_per_meter);
 
     void            setToolTipMsg(const std::string& msg) { mToolTipMsg = msg; }
     void            setParcelNameMsg(const std::string& msg) { mParcelNameMsg = msg; }
@@ -140,6 +157,8 @@ private:
     LLPointer<LLViewerTexture>  mObjectImagep;
 
     LLUUID          mClosestAgentToCursor;
+    LLUUID          mHoverAgent;
+    agent_callback_t mAgentClicked;
     LLUUID          mClosestAgentAtLastRightClick;
 
     // S24 : the avatars drawn on the map, rebuilt every frame in draw(); kept as members so their capacity is
@@ -177,6 +196,46 @@ private:
 
     LLHandle<LLView> mPopupMenuHandle;
     uuid_vec_t      gmSelected;
+
+    // S24 : the tilted view, the radar sweep and the controls over the map
+    struct Chip
+    {
+        LLRect rect;
+        S32 id = 0;
+    };
+    void            drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby);
+    void            drawSweep(F32 ctr_x, F32 ctr_y, F32 tilt_k, const LLColor4& accent);
+    bool            handleChip(S32 x, S32 y);
+    F32             mapTiltSquash() const;
+    F32             mapRotation() const;
+    F32             mapTiltLift() const;
+    F64             mLastDrawTime = 0.0;
+    // text is queued while the map is drawn (its matrices are the map's own) and rendered once they are restored
+    void            queueText(const std::string& text, S32 offset, F32 x, F32 y, const LLColor4& color, S32 halign, S32 valign);
+    struct QText
+    {
+        std::string text;
+        S32 x = 0;
+        S32 y = 0;
+        LLColor4 color;
+        S32 halign = 0;
+        S32 valign = 0;
+    };
+    std::vector<QText> mQueuedText;
+    void            chipAction(S32 id);
+
+    bool            mShowControls = false;
+    bool            mDrawerOpen = false;
+    bool            mInside = false;
+    S32             mMouseX = -1;
+    S32             mMouseY = -1;
+    F32             mChromeAlpha = 0.f;
+    F32             mSweepAngle = 0.f;
+    std::map<LLUUID, F32> mPulse;
+    std::vector<Chip> mChips;
+    F64             mLastDownTime = -10.0;
+    S32             mLastDownX = 0;
+    S32             mLastDownY = 0;
 };
 
 

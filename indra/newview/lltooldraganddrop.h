@@ -99,6 +99,13 @@ public:
                          LLToolDragAndDrop::ESource source,
                          const LLUUID& src_id);
 
+    // [S24] a drag inside a popped-out window: x/y are local to the floater, which is the only drop target
+    void dragInHost(LLView* host, S32 x, S32 y, MASK mask, bool drop);
+    bool redirectToPopout(MASK mask, bool drop);
+
+protected:
+    LLView* mHostView = nullptr;
+
 protected:
     enum EDropTarget
     {

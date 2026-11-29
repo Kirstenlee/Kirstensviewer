@@ -121,6 +121,9 @@ public:
     virtual bool isItemInOutfits() const;
     virtual bool isLink() const;
     virtual bool isLibraryItem() const;
+    S32 getKVIconKind() const override;
+    time_t getKVDate() const override;
+    bool isKVLibrary() const override { return isLibraryItem(); }
     //virtual bool removeItem() = 0;
     virtual void removeBatch(std::vector<LLFolderViewModelItem*>& batch);
     virtual void move(LLFolderViewModelItem* new_parent_bridge) {}
@@ -815,6 +818,9 @@ public:
     virtual LLUIImagePtr getIconOpen() const;
     virtual std::string getLabelSuffix() const;
     virtual LLFontDX::StyleFlags getLabelStyle() const;
+    // S24 : a listing says at the right of its row whether it is listed; these rows carry no date
+    std::string getKVTag(LLColor4& color) const override;
+    time_t getKVDate() const override { return 0; }
 
 private:
     LLUIImagePtr getMarketplaceFolderIcon(bool is_open) const;

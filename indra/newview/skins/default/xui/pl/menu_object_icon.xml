@@ -4,4 +4,4 @@
 	<menu_item_call label="Zablokuj..." name="Block" />
 	<menu_item_call label="Pokaż na mapie" name="show_on_map" />
 	<menu_item_call label="Teleportuj do pozycji obiektu" name="teleport_to_object" />
-</menu>
+<menu_item_call name="Unblock" label="Odblokuj" /><menu_item_call name="zoom_in" label="Przybliż" /><menu_item_call name="Report Abuse" label="Zgłoś nadużycie..." /></menu>

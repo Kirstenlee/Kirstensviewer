@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <notifications>
 	<global name="skipnexttime">
 		Nie pokazuj tego ponownie
@@ -16,36 +16,36 @@
 	<notification name="MissingAlert" label="Nieznany rodzaj komunikatu">
 		Twoja wersja klienta [APP_NAME] nie może wyświetlić odebranej wiadomości. Upewnij się, że posiadasz najnowszą wersję klienta.
 
-Szczegóły błędu: Błąd o nazwie &apos;[_NAME]&apos; nie został odnaleziony w pliku notifications.xml.
-	</notification>
+Szczegóły błędu: Błąd o nazwie '[_NAME]' nie został odnaleziony w pliku notifications.xml.
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="FloaterNotFound">
 		Błąd: nie można znaleźć następujących elementów:
 
 [CONTROLS]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="TutorialNotFound">
 		Brak samouczka na ten temat.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="GenericAlertYesCancel">
 		[MESSAGE]
 		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Tak" />
 	</notification>
 	<notification name="BadInstallation">
 		Instalacja [APP_NAME] jest uszkodzona. Proszę [http://get.secondlife.com pobrać nową kopię] przeglądarki i ponownie ją zainstalować.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="LoginFailedNoNetwork">
 		Nie można połączyć z [SECOND_LIFE_GRID].
-&apos;[DIAGNOSTIC]&apos;
+'[DIAGNOSTIC]'
 Upewnij się, że Twoje połączenie z internetem działa.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="LoginFailedToParse">
 		Przeglądarka otrzymała zniekształconą odpowiedź z serwera. Upewnij się, że połączenie internetowe działa prawidłowo i spróbuj ponownie później.
 
 Jeśli uważasz, że to błąd - skontaktuj się z pomocą techniczną.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MessageTemplateNotFound">
 		Szablon komunikatu dla [PATH] nie został odnaleziony.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="WearableSave">
 		Zapisać zmiany dotyczące ubrania/części ciała?
 		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Nie zapisuj" yestext="Zapisz" />
@@ -56,13 +56,13 @@ Jeśli uważasz, że to błąd - skontaktuj się z pomocą techniczną.
 	</notification>
 	<notification name="OutboxFolderCreated">
 		Nowy folder został stworzony dla każdego przedmiotu przeniesionego do głównego poziomu Skrzynki Nadawczej Kupca.
-		<usetemplate ignoretext="Nowy folder został stworzony w Skrzynce Nadawczej Kupca" name="okignore" />
+		<usetemplate ignoretext="Nowy folder został stworzony w Skrzynce Nadawczej Kupca" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="OutboxImportComplete">
 		Powodzenie
 
 Wszystkie foldery zostały pomyślnie wysłane na Marketplace.
-		<usetemplate ignoretext="Wszystkie foldery wysłano na Marketplace" name="okignore" />
+		<usetemplate ignoretext="Wszystkie foldery wysłano na Marketplace" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="OutboxImportHadErrors">
 		Niektóre foldery nie zostały wysłane
@@ -70,80 +70,80 @@ Wszystkie foldery zostały pomyślnie wysłane na Marketplace.
 Wystąpiły błędy w wysyłaniu pewnych folderów na Marketplace. Są one ciągle obecne w Skrzynce Nadawczej Kupca.
 
 Zobacz [[MARKETPLACE_IMPORTS_URL] log błędów] aby uzyskać więcej informacji.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="OutboxImportFailed">
-		Transfer nieudany, błąd &apos;[ERROR_CODE]&apos;
+		Transfer nieudany, błąd '[ERROR_CODE]'
 
 Foldery nie zostały wysłane na Marketplace z powodu błędu sieci lub systemu. Spróbuj później.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="OutboxInitFailed">
-		Inicjalizacja Marketplace nieudana, błąd &apos;[ERROR_CODE]&apos;
+		Inicjalizacja Marketplace nieudana, błąd '[ERROR_CODE]'
 
 Inicjalizacja Marketplace nieudana z powodu błędu sieci lub systemu. Spróbuj później.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="StockPasteFailed">
 		Kopiowanie lub przeniesienie do folderu Magazynowego nie powiodło się:
 
-&apos;[ERROR_CODE]&apos;
-	</notification>
+'[ERROR_CODE]'
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MyOutfitsPasteFailed">
 		Jeden lub więcej przedmiotów nie może być użyty w "Strojach"
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MerchantPasteFailed">
 		Kopiowanie lub przenoszenie przedmiotów na Marketplace nie powiodło się:
 
-&apos;[ERROR_CODE]&apos;
-	</notification>
+'[ERROR_CODE]'
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MerchantTransactionFailed">
 		Transakcja z Marketplace nie powiodła się:
 
 [ERROR_REASON][ERROR_DESCRIPTION]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MerchantUnprocessableEntity">
 		Wylistowanie tej rzeczy lub aktywowanie folderu z wersją nie było możliwe. Zazwyczaj jest to spowodowane brakującymi informacjami w formularzu z opisem przedmiotu, ale może to również wynikać z błędów w strukturze folderów. Zmień opis przedmiotu lub sprawdź foldery, aby znaleźć błędy.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MerchantListingFailed">
 		Listowanie na Marketplace nie powiodło się:
 
-        &apos;[ERROR_CODE]&apos;
-	</notification>
+        '[ERROR_CODE]'
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MerchantFolderActivationFailed">
 		Aktywacja tego folderu wersji nie powiodła się:
 
-        &apos;[ERROR_CODE]&apos;
-	</notification>
+        '[ERROR_CODE]'
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MerchantForceValidateListing">
 		Aby wylistowanie tej rzeczy było możliwe hierarchia w jej zawartości została automatycznie naprawiona.
-		<usetemplate ignoretext="Ostrzegaj, gdy wylistowanie rzeczy automatycznie naprawia hierarchię zawartości" name="okignore" />
+		<usetemplate ignoretext="Ostrzegaj, gdy wylistowanie rzeczy automatycznie naprawia hierarchię zawartości" name="okignore" yestext="OK" />
     </notification>
 	<notification name="ConfirmMerchantActiveChange">
 		Jeśli kontynuujesz, to zmieni się aktywna zawartość tej rzeczy. Czy chcesz kontynuować?
-		<usetemplate ignoretext="Potwierdź przed zmodyfikowaniem aktywnej rzeczy na Marketplace" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź przed zmodyfikowaniem aktywnej rzeczy na Marketplace" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmMerchantMoveInventory">
 		Przedmioty przeciągnięte do okna listowania na Marketplace są przenoszone z ich oryginalnych lokalizacji, a nie kopiowane. Czy chcesz kontynuować?
-		<usetemplate ignoretext="Potwierdź, zanim prześlę na Marketplace przedmiot z mojej Szafy" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź, zanim prześlę na Marketplace przedmiot z mojej Szafy" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmListingCutOrDelete">
 		Przeniesienie lub usunięcie folderu usunie również Twój przedmiot na Marketplace. Jeśli chcesz, aby przedmiot był ciągle widoczny na Marketplace musisz przesunąć lub usunąć zawartość folderu z wersją, którą chcesz zmodyfikować. Czy chcesz kontynuować?
-		<usetemplate ignoretext="Potwierdź, zanim usunę lub przeniosę przedmiot z Marketplace" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź, zanim usunę lub przeniosę przedmiot z Marketplace" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmCopyToMarketplace">
 		Nie masz praw do skopiowania jednego lub więcej obiektów na Marketplace. Możesz je przenieść lub pozostawić.
-		<usetemplate canceltext="Anuluj" ignoretext="Potwierdź, zanim wyślę na Marketplace przedmioty bez praw kopiowania" name="yesnocancelbuttons" notext="Nie przenoś" yestext="Przenieś"/>
+		<usetemplate canceltext="Anuluj" ignoretext="Potwierdź, zanim wyślę na Marketplace przedmioty bez praw kopiowania" name="yesnocancelbuttons" notext="Nie przenoś" yestext="Przenieś" />
 	</notification>
 	<notification name="ConfirmMerchantUnlist">
 		Jeśli kontynuujesz, to ta rzecz zostanie usunięta z listy. Czy chcesz kontynuować?
-		<usetemplate ignoretext="Potwierdź, zanim usunę z listy rzecz na Marketplace" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź, zanim usunę z listy rzecz na Marketplace" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmMerchantClearVersion">
 		Jeśli kontynuujesz, to folder wersji tej rzeczy zostanie zdeaktywowany. Czy chcesz kontynuować?
-		<usetemplate ignoretext="Potwierdź przed wyłączeniem folderu wersji dla rzeczy na Marketplace" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź przed wyłączeniem folderu wersji dla rzeczy na Marketplace" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="AlertMerchantListingNotUpdated">
 		Ta rzecz nie może zostać zaktualizowana.
 [[URL] Kliknij tutaj] aby zaktualizować ją na Marketplace.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="AlertMerchantListingCannotWear">
 		Nie możesz założyć ubrań lub części ciała, które znajdują się w folderze listy rzeczy Marketplace.
 	</notification>
@@ -152,19 +152,19 @@ Inicjalizacja Marketplace nieudana z powodu błędu sieci lub systemu. Spróbuj 
 	</notification>
 	<notification name="AlertMerchantListingActivateRequired">
 		Istnieje kilka, lub żadna, wersji folderu dla tej rzeczy. Będziesz musiał/a wybrać i uaktywnić jedną oddzielnie później.
-		<usetemplate ignoretext="Powiadamiaj o aktywacji folderu wersji, gdy tworzę rzecz z kilkoma folderami wersji" name="okignore" />
+		<usetemplate ignoretext="Powiadamiaj o aktywacji folderu wersji, gdy tworzę rzecz z kilkoma folderami wersji" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="AlertMerchantStockFolderSplit">
 		Przedmioty z ograniczonymi zasobami magazynowymi różnych typów zostały rozdzielone do osobnych folderów, aby ogólna hierarchia katalogów umożliwiała ich listowanie.
-		<usetemplate ignoretext="Powiadom, gdy folder Magazynowy jest dzielony przed listowaniem" name="okignore" />
+		<usetemplate ignoretext="Powiadom, gdy folder Magazynowy jest dzielony przed listowaniem" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="AlertMerchantStockFolderEmpty">
 		Twoja rzecz została usunięta z listy, ponieważ nie ma jej już w Magazynie. Musisz dodać więcej jej jednostek do folderu Magazynowego, aby można było ją ponownie wyświetlać na liście.
-		<usetemplate ignoretext="Powiadom, gdy rzecz jest zdjęta z listy, bo folder zasobów Magazynowych jest pusty" name="okignore" />
+		<usetemplate ignoretext="Powiadom, gdy rzecz jest zdjęta z listy, bo folder zasobów Magazynowych jest pusty" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="AlertMerchantVersionFolderEmpty">
 		Twoja rzecz została usunięta z listy, ponieważ folder wersji jest pusty. Musisz dodać więcej jej jednostek do folderu wersji, aby można było ją ponownie wyświetlać na liście.
-		<usetemplate ignoretext="Powiadom, gdy rzecz jest zdjęta z listy, bo folder wersji jest pusty" name="okignore" />
+		<usetemplate ignoretext="Powiadom, gdy rzecz jest zdjęta z listy, bo folder wersji jest pusty" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="WriteAnimationFail">
 		Problem w zapisywaniu danych animacji. Spróbuj ponownie za kilka minut.
@@ -182,13 +182,13 @@ Wybierz pojedynczy obiekt i spróbuj jeszcze raz.
 	</notification>
 	<notification name="FriendsAndGroupsOnly">
 		Osoby spoza listy znajomych nie będą wiedzieć, że zdecydowałeś/aś się ignorować ich rozmowy głosowe i wiadomości IM.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="FavoritesOnLogin">
 		Pamiętaj: kiedy włączysz tą opcję to każdy kto używa tego komputera będzie mógł zobaczyć Twoją listę ulubionych miejsc.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="AllowMultipleViewers">
 		Uruchamianie kilku przeglądarek Second Life nie podlega wsparciu. Może prowadzić do kolizji pamięci podręcznej tekstur, jej uszkodzeń, pogorszenia efektów wizualnych oraz wydajności.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="GrantModifyRights">
 		Udzielenie praw modyfikacji innemu Rezydentowi umożliwia modyfikację, usuwanie lub wzięcie JAKIEGOKOLWIEK z Twoich obiektów. Używaj tej opcji z rozwagą!
 Czy chcesz udzielić prawa do modyfikacji [NAME]?
@@ -213,7 +213,7 @@ Czy chcesz dać prawa modyfikacji wybranym osobom?
 	<notification name="UnableToCreateGroup">
 		Założenie grupy nie jest możliwe.
 [MESSAGE]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PanelGroupApply">
 		[NEEDS_APPLY_MESSAGE]
 [WANT_APPLY_MESSAGE]
@@ -221,7 +221,7 @@ Czy chcesz dać prawa modyfikacji wybranym osobom?
 	</notification>
 	<notification name="MustSpecifyGroupNoticeSubject">
 		Aby wysłać ogłoszenie do grupy musisz nadać mu tytuł.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="AddGroupOwnerWarning">
 		Dodajesz osoby do funkcji [ROLE_NAME].
 Ta funkcja nie może być odebrana.
@@ -230,39 +230,39 @@ Chcesz kontynuować?
 		<usetemplate ignoretext="Potwierdź przed dodaniem nowego właściciela grupy" name="okcancelignore" notext="Nie" yestext="Tak" />
 	</notification>
 	<notification name="AssignDangerousActionWarning">
-		Dodajesz przywilej &apos;[ACTION_NAME]&apos; do funkcji &apos;[ROLE_NAME]&apos;.
+		Dodajesz przywilej '[ACTION_NAME]' do funkcji '[ROLE_NAME]'.
 
 *UWAGA*
 Osoba w funkcji z tym przywilejem może przypisać siebie i inne osoby, które nie są właścicielami do funkcji dających więcej przywilejów niż posiadane obecnie, potencjalnie dające możliwości zbliżone do możliwości właściciela.
 Udzielaj tego przywileju z rozwagą.
 
-Dodać ten przywilej do funkcji &apos;[ROLE_NAME]&apos;?
+Dodać ten przywilej do funkcji '[ROLE_NAME]'?
 		<usetemplate name="okcancelbuttons" notext="Nie" yestext="Tak" />
 	</notification>
 	<notification name="AssignDangerousAbilityWarning">
-		Dodajesz przywilej &apos;[ACTION_NAME]&apos; do funkcji &apos;[ROLE_NAME]&apos;
+		Dodajesz przywilej '[ACTION_NAME]' do funkcji '[ROLE_NAME]'
 
 *UWAGA*
 Osoba w funkcji z tym przywilejem może przypisać sobie i innym osobom, które nie są właścicielami wszystkie przywileje potencjalnie dające możliwości zbliżone do możliwości właściciela.
 Udzielaj tego przywileju z rozwagą.
 
-Dodać ten przywilej do funkcji &apos;[ROLE_NAME]&apos;?
+Dodać ten przywilej do funkcji '[ROLE_NAME]'?
 		<usetemplate name="okcancelbuttons" notext="Nie" yestext="Tak" />
 	</notification>
 	<notification name="AssignBanAbilityWarning">
-		Dodajesz przywilej &apos;[ACTION_NAME]&apos; do funkcji &apos;[ROLE_NAME]&apos;
+		Dodajesz przywilej '[ACTION_NAME]' do funkcji '[ROLE_NAME]'
 
 *UWAGA*
-Osoba w funkcji z tym przywilejem otrzyma również &apos;[ACTION_NAME_2]&apos; oraz &apos;[ACTION_NAME_3]&apos;
-	</notification>
+Osoba w funkcji z tym przywilejem otrzyma również '[ACTION_NAME_2]' oraz '[ACTION_NAME_3]'
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="RemoveBanAbilityWarning">
-		Zabierasz przywilej &apos;[ACTION_NAME]&apos; z funkcji &apos;[ROLE_NAME]&apos;
+		Zabierasz przywilej '[ACTION_NAME]' z funkcji '[ROLE_NAME]'
 
 *UWAGA*
-Zabranie tej funkcji NIE usunie &apos;[ACTION_NAME_2]&apos; oraz &apos;[ACTION_NAME_3]&apos;.
+Zabranie tej funkcji NIE usunie '[ACTION_NAME_2]' oraz '[ACTION_NAME_3]'.
 
 Jeśli nie chcesz, aby te przywileje były dłużej przypisane do tej roli, to wyłącz je natychmiast!
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="EjectGroupMemberWarning">
 		Zamierzasz wyrzucić [AVATAR_NAME] z grupy.
 		<usetemplate ignoretext="Potwierdź wyrzucenie osoby z grupy" name="okcancelignore" notext="Anuluj" yestext="Wyrzuć" />
@@ -309,30 +309,30 @@ Zaproś kogoś w ciągu 48 godzin.
 	</notification>
 	<notification name="JoinGroupInaccessible">
 		Ta grupa nie jest dla Ciebie dostępna.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="JoinGroupError">
 		Wystąpił błąd podczas próby dołączenia do grupy.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="JoinGroupErrorReason">
 		Nie można dołączyć do grupy: [reason]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="JoinGroupTrialUser">
 		Przepraszamy, ale konta próbne nie mogą dołączać do grup.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="JoinGroupMaxGroups">
-		Nie możesz dołączyć do &apos;&lt;nolink&gt;[group_name]&lt;/nolink&gt;&apos;:
+		Nie możesz dołączyć do '&lt;nolink&gt;[group_name]&lt;/nolink&gt;':
 Jesteś już w [group_count] grupach, a maksymalny dozwolony limit to [max_groups]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="JoinGroupClosedEnrollment">
-		Nie możesz dołączyć do &apos;&lt;nolink&gt;[group_name]&lt;/nolink&gt;&apos;:
+		Nie możesz dołączyć do '&lt;nolink&gt;[group_name]&lt;/nolink&gt;':
 Grupa nie umożliwia już swobodnego dołączania.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="JoinGroupInsufficientFunds">
 		Nie można przekazać wymaganej opłaty wstępu ([membership_fee] L$).
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="LandBuyPass">
-		Za [COST]L$ możesz odwiedzić tą działkę (&apos;[PARCEL_NAME]&apos;) na [TIME] godzin. Chcesz kupić przepustkę?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		Za [COST]L$ możesz odwiedzić tą działkę ('[PARCEL_NAME]') na [TIME] godzin. Chcesz kupić przepustkę?
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="SalePriceRestriction">
 		Cena sprzedaży musi być wyższa niż 0L$ jeżeli sprzedajesz komukolwiek.
@@ -341,34 +341,34 @@ Musisz wybrać kupca jeżeli chcesz sprzedać za 0L$.
 	<notification name="ConfirmLandSaleChange">
 		Działka o powierzchni [LAND_SIZE] m² zostaje wystawiona na sprzedaż.
 Cena wynosi [SALE_PRICE]L$, a sprzedaż będzie autoryzowana dla [NAME].
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmLandSaleToAnyoneChange">
-		UWAGA: Wybierając opcję &quot;Sprzedaj Każdemu&quot; udostępniasz swoją działkę na sprzedaż dla jakiegokolwiek Rezydenta [SECOND_LIFE], nawet osób nieobecnych w tym regionie.
+		UWAGA: Wybierając opcję "Sprzedaj Każdemu" udostępniasz swoją działkę na sprzedaż dla jakiegokolwiek Rezydenta [SECOND_LIFE], nawet osób nieobecnych w tym regionie.
 
 Działka o powierzchni [LAND_SIZE] m² zostaje wystawiona na sprzedaż.
 Cena wynosi [SALE_PRICE]L$, a sprzedaż będzie autoryzowana dla [NAME].
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ReturnObjectsDeededToGroup">
-		Czy na pewno chcesz zwrócić wszystkie obiekty udostępnione grupie &apos;&lt;nolink&gt;[NAME]&lt;/nolink&gt;&apos; na tej działce do szaf ich poprzednich właścicieli?
+		Czy na pewno chcesz zwrócić wszystkie obiekty udostępnione grupie '&lt;nolink&gt;[NAME]&lt;/nolink&gt;' na tej działce do szaf ich poprzednich właścicieli?
 
 *UWAGA* Wybrana opcja spowoduje usunięcie wszystkich obiektów udostępnionych grupie, które nie mają praw transferu!
 
 Obiekty: [N]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ReturnObjectsOwnedByUser">
-		Czy na pewno chcesz zwrócić wszystkie obiekty należące do Rezydenta &apos;[NAME]&apos; znajdujące się na tej działce do szafy właściciela?
+		Czy na pewno chcesz zwrócić wszystkie obiekty należące do Rezydenta '[NAME]' znajdujące się na tej działce do szafy właściciela?
 
 Obiekty: [N]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ReturnObjectsOwnedBySelf">
 		Czy na pewno chcesz zwrócić wszystkie Twoje obiekty znajdujące się na tej działce do swojej szafy?
 
 Obiekty: [N]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ReturnObjectsNotOwnedBySelf">
 		Czy na pewno chcesz zwrócić wszystkie obiekty, których NIE jesteś właścicielem znajdujące się na tej działce do szaf właścicieli?
@@ -377,7 +377,7 @@ Wszystkie obiekty udostępnione grupie z prawem transferu zostaną zwrócone pop
 *UWAGA* Wybrana opcja spowoduje usunięcie wszystkich obiektów udostępnionych grupie, które nie mają praw transferu!
 
 Obiekty: [N]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ReturnObjectsNotOwnedByUser">
 		Czy na pewno chcesz zwrócić wszystkie obiekty, które NIE należą do [NAME], a znajdujące się na tej działce - do szaf właścicieli?
@@ -386,21 +386,21 @@ Wszystkie obiekty udostępnione grupie z prawem transferu zostaną zwrócone pop
 *UWAGA* Wybrana opcja spowoduje usunięcie wszystkich obiektów udostępnionych grupie, które nie mają praw transferu!
 
 Obiekty: [N]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ReturnAllTopObjects">
 		Czy na pewno chcesz zwrócić wszystkie wymienione obiekty znajdujące się na tej działce do szaf ich właścicieli? Spowoduje to zwrot WSZYSTKICH oskryptowanych obiektów w regionie!
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="DisableAllTopObjects">
 		Czy na pewno chcesz dezaktywować wszystkie obiekty w tym regionie?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ReturnObjectsNotOwnedByGroup">
 		Zwrócić obiekty z tej działki, które NIE są udostępnione grupie &lt;nolink&gt;[NAME]&lt;/nolink&gt; do ich właścicieli?
 
 Obiekty: [N]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="UnableToDisableOutsideScripts">
 		Nie można dezaktywować skryptów.
@@ -411,7 +411,7 @@ Skrypty muszą pozostać aktywne dla prawidłowego działania broni.
 		Obecnie zaznaczono wiele powierzchni.
 Jeśli kontynuujesz, to oddzielne instancje mediów będą ustawione na wielu powierzchniach obiektu.
 W celu umieszczenia mediów tylko na jednej powierzchni skorzystaj z narzędzia wyboru powierzchni i kliknij na ten wybranej oraz na Dodaj.
-		<usetemplate ignoretext="Media zostaną ustawione na wielu zaznaczonych powierzchniach" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Media zostaną ustawione na wielu zaznaczonych powierzchniach" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="MustBeInParcel">
 		Musisz znajdować się wewnątrz działki, żeby wybrać punkt lądowania.
@@ -424,7 +424,7 @@ W celu umieszczenia mediów tylko na jednej powierzchni skorzystaj z narzędzia 
 	</notification>
 	<notification name="PromptMissingSubjMsg">
 		Wysłać zdjęcie z domyślnym tematem lub wiadomością?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ErrorProcessingSnapshot">
 		Błąd w trakcie przetwarzania danych zdjęcia.
@@ -483,9 +483,9 @@ Potrzebujesz konta aby się zalogować do [SECOND_LIFE]. Czy chcesz utworzyć je
 		Twój punkt startowy nie znajduje się w prawidłowym świecie.
 	</notification>
 	<notification name="DeleteClassified">
-		Usunąć reklamę &apos;[NAME]&apos;?
+		Usunąć reklamę '[NAME]'?
 Pamiętaj! Nie ma rekompensaty za poniesione koszta.
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="DeleteMedia">
 		Wybrano usunięcie mediów związanych z tą powierzchnią.
@@ -505,7 +505,7 @@ Czy na pewno chcesz kontynuować?
 	</notification>
 	<notification name="ProfileDeletePick">
 		Usunąć miejsce &lt;nolink&gt;[PICK]&lt;/nolink&gt;?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ProfileUnpublishedClassified">
 		Masz nieopublikowane reklamy. Przepadną, jeśli zamkniesz okno.
@@ -517,11 +517,11 @@ Czy na pewno chcesz kontynuować?
 	</notification>
 	<notification name="DeleteOutfits">
 		Skasować wybrane stroje?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PromptGoToEventsPage">
 		Odwiedzić internetową stronę imprez [SECOND_LIFE]?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="SelectProposalToView">
 		Wybierz propozycję, którą chcesz zobaczyć.
@@ -550,7 +550,7 @@ Pamiętaj: Opcja ta wyczyszcza bufor danych.
 	</notification>
 	<notification name="GoToAuctionPage">
 		Odwiedzić stronę internetową [SECOND_LIFE] żeby zobaczyć szczegóły aukcji lub zgłosić ofertę?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="SaveChanges">
 		Zapisać zmiany?
@@ -559,10 +559,10 @@ Pamiętaj: Opcja ta wyczyszcza bufor danych.
 	<notification name="DeleteNotecard">
 		Czy na pewno chcesz usunąć tą notkę?
 		<usetemplate ignoretext="Potwierdź usuwanie notki" name="okcancelignore" notext="Anuluj" />
-	</notification>
+	<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" /></notification>
 	<notification name="LoadPreviousReportScreenshot">
 		Czy chcesz użyć poprzedniego zrzutu ekranu dla swojego zgłoszenia?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="GestureSaveFailedTooManySteps">
 		Nie można zapisać gestu.
@@ -590,7 +590,7 @@ Obiekt może znajdować się zbyt daleko albo został usunięty.
 		Nie można cofnąć wszystkich zmian w Twojej wersji skryptu.
 Czy chcesz załadować ostatnią wersję zapisaną na serwerze?
 (*UWAGA* Ta operacja jest nieodwracalna.)
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="SaveScriptFailObjectNotFound">
 		Nie można zapisać skryptu ponieważ obiekt w którym się zawiera nie został znaleziony.
@@ -598,8 +598,8 @@ Obiekt może znajdować się zbyt daleko albo został usunięty.
 	</notification>
 	<notification name="StartRegionEmpty">
 		Twoje miejsce startu nie zostało określone.
-Wpisz proszę nazwę regionu w lokalizację startu w polu Lokalizacja Startu lub wybierz &apos;Moja ostatnia lokalizacja&apos; albo &apos;Miejsce Startu&apos;.
-	</notification>
+Wpisz proszę nazwę regionu w lokalizację startu w polu Lokalizacja Startu lub wybierz 'Moja ostatnia lokalizacja' albo 'Miejsce Startu'.
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="CouldNotStartStopScript">
 		Nie można uruchomić lub zatrzymać skryptu ponieważ obiekt w którym się zawiera nie został znaleziony.
 Obiekt może znajdować się zbyt daleko albo został usunięty.
@@ -609,7 +609,7 @@ Obiekt może znajdować się zbyt daleko albo został usunięty.
 	</notification>
 	<notification name="MediaFileDownloadUnsupported">
 		Zażądano pobrania pliku, jaki nie jest obsługiwany w [SECOND_LIFE].
-		<usetemplate ignoretext="Ostrzegaj o pobieraniu nieobsługiwanych typów plików" name="okignore" />
+		<usetemplate ignoretext="Ostrzegaj o pobieraniu nieobsługiwanych typów plików" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="CannotWriteFile">
 		Nie można zapisać pliku [[FILE]]
@@ -624,7 +624,7 @@ Odwiedzić [_URL], aby uzyskać więcej informacji?
 		Prawdopodobnie istnieje nowszy sterownik dla Twojej karty graficznej. Aktualizacja sterowników graficznych może znacznie zwiększyć wydajność.
 
 Odwiedzić [URL] aby sprawdzić, czy są nowsze sterowniki?
-		<usetemplate ignoretext="Moje sterowniki grafiki są przestarzałe" name="okcancelignore" notext="Nie" yestext="Tak"/>
+		<usetemplate ignoretext="Moje sterowniki grafiki są przestarzałe" name="okcancelignore" notext="Nie" yestext="Tak" />
 	</notification>
 	<notification name="UnknownGPU">
 		Twój system jest wyposażony w kartę graficzną, która nie jest rozpoznana przez [APP_NAME].
@@ -708,7 +708,7 @@ Przemieść wszystkie otrzymywane obiekty do jednego regionu.
 		[EXTRA]
 
 Odwiedzić [_URL] po więcej informacji na temat zakupu L$?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="MuteLimitReached">
 		Nie można dodać kolejnego wpisu do listy zablokowanych, ponieważ limit [MUTE_LIMIT] rekordów został osiągnięty.
@@ -737,14 +737,14 @@ Upewnij się, że żaden z obiektów nie jest zablokowany i wszystkie należą d
 Upewnij się, że wszystkie wybrane obiekty należą do Ciebie.
 	</notification>
 	<notification name="NoFileExtension">
-		Brak rozszerzenia dla pliku: &apos;[FILE]&apos;
+		Brak rozszerzenia dla pliku: '[FILE]'
 
 Upewnij się, że nazwa pliku ma poprawne rozszerzenie.
 	</notification>
 	<notification name="InvalidFileExtension">
 		Niepoprawne rozszerzenie pliku: [EXTENSION]
 Oczekiwane: [VALIDS]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="CannotUploadSoundFile">
 		Nie można otworzyć przesłanego pliku dźwiękowego:
 [FILE]
@@ -770,11 +770,11 @@ Oczekiwane: [VALIDS]
 [FILE]
 	</notification>
 	<notification name="SoundFileInvalidHeader">
-		Brak bloku &apos;data&apos; w nagłówku pliku WAV:
+		Brak bloku 'data' w nagłówku pliku WAV:
 [FILE]
 	</notification>
 	<notification name="SoundFileInvalidChunkSize">
-		Niewłaściwy rozmiar &quot;chunk&quot; w pliku WAV:
+		Niewłaściwy rozmiar "chunk" w pliku WAV:
 [FILE]
 	</notification>
 	<notification name="SoundFileInvalidTooLong">
@@ -798,7 +798,7 @@ Oczekiwane: [VALIDS]
 	<notification name="CorruptedProtectedDataStore">
 		Nie można zdekodować pliku zawierającego nazwy użytkowników i haseł. Jeśli teraz je zapiszesz lub usuniesz, to wymażesz te, które były trzymane w nim wcześniej.
 To może się zdarzyć, kiedy zmieniasz ustawienia sieci. Zrestartowanie Przeglądarki z poprzednimi ustawieniami sieci może pomóc w odzyskaniu danych.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="CorruptResourceFile">
 		Uszkodzony plik zasobów: [FILE]
 	</notification>
@@ -820,7 +820,7 @@ Spróbuj jeszcze raz później.
 	</notification>
 	<notification name="LandmarkAlreadyExists">
 		Posiadasz już landmark dla tej lokalizacji.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="CannotCreateLandmarkNotOwner">
 		Nie możesz zapamiętać tego miejsca (LM) ponieważ właściciel działki nie pozwala na to.
 	</notification>
@@ -828,25 +828,25 @@ Spróbuj jeszcze raz później.
 		Wybierz nazwę folderu:
 		<form name="form">
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="CannotRecompileSelectObjectsNoScripts">
-		&apos;Rekompilacja&apos; nie powiodła się.
+		'Rekompilacja' nie powiodła się.
 
 Wybierz obiekty zawierające skrypty.
 	</notification>
 	<notification name="CannotRecompileSelectObjectsNoPermission">
-		&apos;Rekompilacja&apos; nie powiodła się.
+		'Rekompilacja' nie powiodła się.
 
 Wybierz skryptowane obiekty do których masz prawa modyfikacji.
 	</notification>
 	<notification name="CannotResetSelectObjectsNoScripts">
-		&apos;Resetowanie&apos; nie powiodło się.
+		'Resetowanie' nie powiodło się.
 
 Wybierz obiekty zawierające skrypty.
 	</notification>
 	<notification name="CannotResetSelectObjectsNoPermission">
-		&apos;Resetowanie&apos; nie powiodło się.
+		'Resetowanie' nie powiodło się.
 
 Wybierz skryptowane obiekty do których masz prawa modyfikacji.
 	</notification>
@@ -854,12 +854,12 @@ Wybierz skryptowane obiekty do których masz prawa modyfikacji.
 		Nie można otworzyć skryptu bez prawa do modyfikacji obiektu.
 	</notification>
 	<notification name="CannotSetRunningSelectObjectsNoScripts">
-		&apos;Uruchomienie&apos; skryptów nie powiodło się.
+		'Uruchomienie' skryptów nie powiodło się.
 
 Wybierz obiekty zawierające skrypty.
 	</notification>
 	<notification name="CannotSetRunningNotSelectObjectsNoScripts">
-		&apos;Zatrzymanie&apos; skryptów nie powiodło się.
+		'Zatrzymanie' skryptów nie powiodło się.
 
 Wybierz obiekty zawierające skrypty.
 	</notification>
@@ -928,7 +928,7 @@ Działka nie została wybrana.
 	<notification name="ForceOwnerAuctionWarning">
 		Ta działka jest wystawiona na aukcję. Wymuszenie własności anuluje aukcję i potencjalnie może zdenerwować zainteresowanych Rezydentów, jeżeli licytacja już się rozpoczęła.
 Wymusić własność?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="CannotContentifyNothingSelected">
 		Nie można sfinalizować:
@@ -1021,7 +1021,7 @@ Wybierz całą działkę albo najpierw ją podziel.
 Porzucenie tej działki usunie ją z Twoich własności, ale nie otrzymasz za to żadnych L$.
 
 Porzucić działkę?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="CannotDivideLandNothingSelected">
 		Nie można podzielić działki:
@@ -1039,7 +1039,7 @@ Spróbuj wybrać część działki.
 Niektóre ustawienia zostaną zmienione na domyślne po tej operacji.
 
 Podzielić działkę?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="CannotDivideLandNoRegion">
 		Brak możliwości podziału działki:
@@ -1070,11 +1070,11 @@ Wybierz obszar usytuowany na obu działkach.
 Nazwa i opcje działki będą musiały zostać skonfigurowane.
 
 Połączyć działki?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmNotecardSave">
 		Ta notka musi być zapisana żeby mogła być skopiowana lub zobaczona. Zapisać notkę?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmItemCopy">
 		Skopiować ten obiekt do Twojej szafy?
@@ -1090,7 +1090,7 @@ Połączyć działki?
 		Błąd: niezdefiniowane drzewa: [SPECIES]
 	</notification>
 	<notification name="CannotSaveWearableOutOfSpace">
-		Nie można zapisać &apos;[NAME]&apos; do pliku stroju. Musisz zwolnić trochę miejsca na Twoim komputerze i zapisać strój jeszcze raz.
+		Nie można zapisać '[NAME]' do pliku stroju. Musisz zwolnić trochę miejsca na Twoim komputerze i zapisać strój jeszcze raz.
 	</notification>
 	<notification name="CannotSaveToAssetStore">
 		Nie można zapisać [NAME] w centralnym zbiorze danych.
@@ -1117,11 +1117,11 @@ Zaproponować znajomość [NAME]?
 				Chcesz zawrzeć ze mną znajomość?
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="Offer" text="OK" /></form>
 	</notification>
 	<notification label="Nowa lista autokorekty" name="AddAutoReplaceList">
 		Nazwa nowej listy:
-	</notification>
+	<form name="form"><button name="Cancel" text="Anuluj" /><button name="SetName" text="OK" /></form></notification>
 	<notification label="Zmiana nazwy listy autokorekty" name="RenameAutoReplaceList">
 		Nazwa '[DUPNAME]' jest w użyciu
 Wprowadź nową nazwę:
@@ -1158,7 +1158,7 @@ do
 				[DESC] (nowy)
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification label="Zapisz część stroju" name="SaveWearableAs">
 		Zapisz obiekt w mojej Szafie jako:
@@ -1167,51 +1167,51 @@ do
 				[DESC] (nowy)
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification label="Zmień nazwę stroju" name="RenameOutfit">
 		Nowa nazwa stroju:
 		<form name="form">
-			<button name="Cancel" text="Anuluj"/>
-		</form>
+			<button name="Cancel" text="Anuluj" />
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification label="Zmień nazwę gestu" name="RenameGesture">
 		Nowa nazwa gestu:
 		<form name="form">
-			<button name="Cancel" text="Anuluj"/>
-		</form>
+			<button name="Cancel" text="Anuluj" />
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification label="Zmień nazwę Landmarka" name="RenameLandmark">
 		Wybierz nową nazwę dla [NAME]
 		<form name="form">
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="RemoveFromFriends">
 		Czy chcesz usunąć &lt;nolink&gt;[NAME]&lt;/nolink&gt; z listy znajomych?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="RemoveMultipleFromFriends">
 		Chcesz usunąć grupę osób z listy Twoich znajomych?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="GodDeleteAllScriptedPublicObjectsByUser">
 		Na pewno chcesz usunąć wszystkie skryptowane obiekty należące do
 ** [AVATAR_NAME] **
 z działek innych w tym symulatorze?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="GodDeleteAllScriptedObjectsByUser">
 		Na pewno chcesz usunąć wszystkie skryptowane obiekty należące do
 ** [AVATAR_NAME] **
 ze wszystkich działek w tym symulatorze?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="GodDeleteAllObjectsByUser">
 		Na pewno chcesz usunąć wszystkie obiekty (skryptowane i nie) należące do
 ** [AVATAR_NAME] **
 ze wszystkich działek w tym symulatorze?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BlankClassifiedName">
 		Musisz nadać tytuł Twojej reklamie.
@@ -1225,46 +1225,46 @@ Wybierz wyższą cenę.
 		Co najmniej jeden z zaznaczonych przez Ciebie elementów ma połączone z nim obiekty. Jeśli go usuniesz połączenia zostaną usunięte na stałe. Zaleca się usunięcie połączeń w pierwszej kolejności.
 
 Jesteś pewien/pewna, że chcesz usunąć te elementy?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectDeleteLock">
 		Przynajmniej jeden z wybranych obiektów jest zablokowany.
 
 Na pewno chcesz usunąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectDeleteNoCopy">
 		Przynajmniej jeden z wybranych obiektów jest niekopiowalny.
 
 Na pewno chcesz usunąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectDeleteNoOwn">
 		Przynajmniej jeden z wybranych obiektów nie należy do Ciebie.
 
 Na pewno chcesz usunąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectDeleteLockNoCopy">
 		Przynajmniej jeden z wybranych obiektów jest zablokowany.
 Przynajmniej jeden z wybranych obiektów jest niekopiowalny.
 
 Na pewno chcesz usunąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectDeleteLockNoOwn">
 		Przynajmniej jeden z wybranych obiektów jest zablokowany.
 Przynajmniej jeden z wybranych obiektów nie należy do Ciebie.
 
 Na pewno chcesz usunąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectDeleteNoCopyNoOwn">
 		Przynajmniej jeden z wybranych obiektów jest niekopiowalny.
 Przynajmniej jeden z wybranych obiektów nie należy do Ciebie.
 
 Na pewno chcesz usunąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectDeleteLockNoCopyNoOwn">
 		Przynajmniej jeden z wybranych obiektów jest zablokowany.
@@ -1272,20 +1272,20 @@ Przynajmniej jeden z wybranych obiektów jest niekopiowalny.
 Przynajmniej jeden z wybranych obiektów nie należy do Ciebie.
 
 Na pewno chcesz usunąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectTakeLock">
 		Przynajmniej jeden obiekt jest zablokowany.
 
 Na pewno chcesz wziąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectTakeNoOwn">
 		Przynajmniej jeden obiekt nie należy do Ciebie.
 Jeżeli będziesz kontynuować prawa następnego właściciela zostaną przypisane, co - potencjalnie - może ograniczyć Twoje prawa do modyfikacji lub kopiowania obiektów.
 
 Na pewno chcesz wziąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmObjectTakeLockNoOwn">
 		Przynajmniej jeden obiekt jest zablokowany.
@@ -1293,7 +1293,7 @@ Przynajmniej jeden obiekt nie należy do Ciebie.
 Jeżeli będziesz kontynuować prawa następnego właściciela zostaną przypisane co - potencjalnie - może ograniczyć Twoje prawa do modyfikacji lub kopiowania obiektów.
 
 Na pewno chcesz wziąć te obiekty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="CantBuyLandAcrossMultipleRegions">
 		Nie możesz kupić działki, ponieważ wybrany obszar przekracza granicę regionów.
@@ -1304,24 +1304,24 @@ Wybierz mniejszy obszar i spróbuj jeszcze raz.
 		Po przekazaniu tej działki grupa będzie musiała mieć i utrzymywać wystarczający kredyt na używanie działki.
 Cena zakupu działki nie jest zwracana właścicielowi. Jeżeli przekazana działka zostanie sprzedana, cena sprzedaży zostanie podzielona pomiędzy członków grupy.
 
-Przekazać tą działkę o powierzchni [AREA] m² grupie &apos;&lt;nolink&gt;[GROUP_NAME]&lt;/nolink&gt;&apos;?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+Przekazać tą działkę o powierzchni [AREA] m² grupie '&lt;nolink&gt;[GROUP_NAME]&lt;/nolink&gt;'?
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="DeedLandToGroupWithContribution">
 		Po przekazaniu tej działki grupa będzie musiała mieć i utrzymywać wystarczający kredyt na używanie działki.
-Przekazanie będzie zawierać równoczesne przypisanie działki do grupy od &apos;[NAME]&apos;.
+Przekazanie będzie zawierać równoczesne przypisanie działki do grupy od '[NAME]'.
 Cena zakupu działki nie jest zwracana właścicielowi. Jeżeli przekazana działka zostanie sprzedana, cena sprzedaży zostanie podzielona pomiędzy członków grupy.
 
-Przekazać tą działkę o powierzchni [AREA] m² grupie &apos;&lt;nolink&gt;[GROUP_NAME]&lt;/nolink&gt;&apos;?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+Przekazać tą działkę o powierzchni [AREA] m² grupie '&lt;nolink&gt;[GROUP_NAME]&lt;/nolink&gt;'?
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="DisplaySetToSafe">
 		Ustawienia grafiki zostały zmienione do bezpiecznego poziomu ponieważ opcja -safe została wybrana.
 	</notification>
 	<notification name="DisplaySetToRecommendedGPUChange">
 		Ustawienia grafiki zostały zmienione do zalecanego poziomu, ponieważ karta graficzna została zmieniona
-z &apos;[LAST_GPU]&apos;
-na &apos;[THIS_GPU]&apos;
+z '[LAST_GPU]'
+na '[THIS_GPU]'
 	</notification>
 	<notification name="DisplaySetToRecommendedFeatureChange">
 		Ustawienia grafiki zostały zmienione do zalecanego poziomu ze względu na zmianę podsystemu renderingu.
@@ -1353,11 +1353,11 @@ Możesz normalnie używać [SECOND_LIFE], inni użytkownicy będą Cię widzieli
 	</notification>
 	<notification name="AgentComplexity">
 		Twój [https://community.secondlife.com/t5/English-Knowledge-Base/Avatar-Rendering-Complexity/ta-p/2967838 stopień złożoności awatara] to [AGENT_COMPLEXITY].
-		<usetemplate ignoretext="Ostrzegaj mnie, gdy zmienia się stopień złożoności mojego awatara" name="notifyignore"/>
+		<usetemplate ignoretext="Ostrzegaj mnie, gdy zmienia się stopień złożoności mojego awatara" name="notifyignore" />
 	</notification>
 	<notification name="HUDComplexityWarning">
 		[HUD_REASON]. Bardzo prawdopodobne, że wpłynie to negatywnie na Twoją wydajność.
-		<usetemplate ignoretext="Ostrzegaj mnie, gdy stopień złożoności moich dodatków HUD jest zbyt wysoki" name="notifyignore"/>
+		<usetemplate ignoretext="Ostrzegaj mnie, gdy stopień złożoności moich dodatków HUD jest zbyt wysoki" name="notifyignore" />
 	</notification>
 	<notification name="FirstRun">
 		Instalacja [APP_NAME] zakończona.
@@ -1379,15 +1379,15 @@ Możesz sprawdzić swoje połączenie z Internetem i spróbować ponownie za kil
 		<form name="form">
 			<button name="Help" text="Pomoc" />
 			<button name="Teleport" text="Teleportuj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="LoginPacketNeverReceivedNoTP">
 		Problemy z połączeniem. Problem może być spowodowany Twoim połączeniem z Internetem albo może istnieć po stronie [SECOND_LIFE_GRID].
 
 Możesz sprawdzić swoje połączenie z Internetem i spróbować ponownie za kilka minut lub połączyć się ze stroną pomocy technicznej [SUPPORT_SITE].
 		<form name="form">
-			<button name="Help" text="Pomoc"/>
-		</form>
+			<button name="Help" text="Pomoc" />
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="LoginRemoveMultiGridUserData">
 		Usuwane Dane Lokalne są współużytkowane przez wiele światów, czy na pewno chcesz je usunąć?
@@ -1402,11 +1402,11 @@ Wybierz awatara właściwej płci. Ten wybór będzie można później zmienić.
 	</notification>
 	<notification name="CantTeleportToGrid">
 		Nie można teleportować do [SLURL], ponieważ jest w innym świecie ([GRID]) niż obecny ([CURRENT_GRID]). Proszę zamknąć przeglądarkę i spróbować ponownie.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="GeneralCertificateErrorShort">
 		Połączenie z serwerem nie mogło zostać nawiązane.
 [REASON]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="GeneralCertificateError">
 		Połączenie z serwerem nie mogło zostać nawiązane.
 [REASON]
@@ -1420,7 +1420,7 @@ Odcisk palca SHA1: [MD5_DIGEST]
 Użycie klucza: [KEYUSAGE]
 Rozszerzone użycie klucza: [EXTENDEDKEYUSAGE]
 Identyfikator klucza podmiotu: [SUBJECTKEYIDENTIFIER]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="TrustCertificateError">
 		Wydawca certyfikatu dla tego serwera nie jest znany.
 
@@ -1451,7 +1451,7 @@ Czy chcesz zaufać temu wydawcy?
 		To spowoduje wyczyszczenie buforów map regionu.
 Jest to użyteczne wyłącznie podczas szukania błędów.
 (W normalnym użytkowaniu poczekaj 5 minut, a mapy wszystkich zostaną uaktualnione po relogu.)
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BuyOneObjectOnly">
 		Nie możesz zakupić więcej niż jednego obiektu w tym samym czasie. Proszę wybrać tylko jeden obiekt i spróbować ponownie.
@@ -1459,42 +1459,42 @@ Jest to użyteczne wyłącznie podczas szukania błędów.
 	<notification name="OnlyCopyContentsOfSingleItem">
 		Nie można kopiować zawartości więcej niż jednego obiektu naraz.
 Wybierz pojedynczy obiekt i spróbuj jeszcze raz.
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="KickUsersFromRegion">
 		Teleportować wszystkich Rezydentów z tego regionu do ich miejsc startu?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ChangeObjectBonusFactor">
 		Obniżenie limitu obiektów bonusowych po tym, gdy konstrukcje zostały już poustawiane w regionie może spowodować, że część z nich może zostać zwrócona lub usunięta. Na pewno chcesz zmienić tą wartość?
-		<usetemplate ignoretext="Potwierdź zmianę mnożnika obiektów bonusowych" name="okcancelignore" notext="Anuluj"/>
+		<usetemplate ignoretext="Potwierdź zmianę mnożnika obiektów bonusowych" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="EstateObjectReturn">
 		Na pewno chcesz odesłać wszystkie obiekty należące do [USER_NAME]?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="InvalidTerrainBitDepth">
 		Nie można ustawić tekstur regionu:
 Tekstura terenu [TEXTURE_NUM] ma niewłaściwą głębię koloru - [TEXTURE_BIT_DEPTH].
 
-Zamień teksturę [TEXTURE_NUM] na 24-bitową teksturę o wymiarze [MAX_SIZE]x[MAX_SIZE] lub mniejszą i ponownie kliknij na &quot;Zastosuj&quot;.
+Zamień teksturę [TEXTURE_NUM] na 24-bitową teksturę o wymiarze [MAX_SIZE]x[MAX_SIZE] lub mniejszą i ponownie kliknij na "Zastosuj".
 	</notification>
 	<notification name="InvalidTerrainSize">
 		Nie można ustawić tekstur regionu:
 Tekstura terenu [TEXTURE_NUM] jest za duża - [TEXTURE_SIZE_X]x[TEXTURE_SIZE_Y].
 
-Zamień teksturę [TEXTURE_NUM] na 24-bitową teksturę o wymiarze [MAX_SIZE]x[MAX_SIZE] lub mniejszą i ponownie kliknij na &quot;Zastosuj&quot;.
+Zamień teksturę [TEXTURE_NUM] na 24-bitową teksturę o wymiarze [MAX_SIZE]x[MAX_SIZE] lub mniejszą i ponownie kliknij na "Zastosuj".
 	</notification>
 	<notification name="RawUploadStarted">
 		Przesyłanie rozpoczęte. Może potrwać do dwóch minut zależnie od prędkości Twojego połączenia.
 	</notification>
 	<notification name="ConfirmBakeTerrain">
-		Na pewno chcesz zapisać obecne ukształtowanie terenu jako punkt odniesienia dla górnego i dolnego limitu terenu oraz jako domyślną wartość dla opcji &apos;Odtwórz&apos;?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		Na pewno chcesz zapisać obecne ukształtowanie terenu jako punkt odniesienia dla górnego i dolnego limitu terenu oraz jako domyślną wartość dla opcji 'Odtwórz'?
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmTextureHeights">
 		Zamierzasz użyć wartości 'niższych' większych niż 'wyższe' dla zakresów elewacji. Chcesz kontynuować?
-		<usetemplate name="yesnocancelbuttons" notext="Anuluj" canceltext="Nie pytaj" />
+		<usetemplate name="yesnocancelbuttons" notext="Anuluj" canceltext="Nie pytaj" yestext="OK" />
 	</notification>
 	<notification name="MaxAllowedAgentOnRegion">
 		Maksymalna liczba Rezydentów wynosi [MAX_AGENTS].
@@ -1508,13 +1508,13 @@ Zamień teksturę [TEXTURE_NUM] na 24-bitową teksturę o wymiarze [MAX_SIZE]x[M
 	</notification>
 	<notification name="MaxAllowedGroupsOnRegion">
 		Możesz mieć maksymalnie [MAX_GROUPS] dozwolonych grup.
-		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Ustal" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="MaxManagersOnRegion">
 		Możesz mieć maksymalnie [MAX_MANAGER] zarządców Majątku.
 	</notification>
 	<notification name="OwnerCanNotBeDenied">
-		Nie możesz dodać właściciela Majątku do listy &apos;Niepożądanych Rezydentów (banów)&apos; Majątku.
+		Nie możesz dodać właściciela Majątku do listy 'Niepożądanych Rezydentów (banów)' Majątku.
 	</notification>
 	<notification name="ProblemAddingEstateManagerBanned">
 		Nie możesz dodać zbanowanego rezydenta do listy zarządców Majątku.
@@ -1550,7 +1550,7 @@ Zamień teksturę [TEXTURE_NUM] na 24-bitową teksturę o wymiarze [MAX_SIZE]x[M
 		Tytuł Twojej reklamy musi zaczynać się od litery (A-Z) albo cyfry. Znaki przestankowe są niedozwolone.
 	</notification>
 	<notification name="CantSetBuyObject">
-		Nie możesz wybrać &apos;Kup obiekt&apos;, ponieważ obiekt nie jest na sprzedaż.
+		Nie możesz wybrać 'Kup obiekt', ponieważ obiekt nie jest na sprzedaż.
 Wybierz obiekt na sprzedaż i spróbuj jeszcze raz.
 	</notification>
 	<notification name="FinishedRawDownload">
@@ -1560,19 +1560,19 @@ Wybierz obiekt na sprzedaż i spróbuj jeszcze raz.
 	<notification name="RequiredUpdate">
 		Do zalogowania się wymagana jest wersja [VERSION].
 Pobierz ją z https://secondlife.com/support/downloads/
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PauseForUpdate">
 		Do zalogowania się wymagana jest wersja [VERSION].
 Informacje o wydaniu: [URL]
 
 Kliknij OK, aby pobrać i zainstalować.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="OptionalUpdateReady">
 		Wersja [VERSION] została pobrana i jest gotowa do zainstalowania.
 Informacje o wydaniu: [URL]
 
 Kliknij OK, aby zainstalować.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PromptOptionalUpdate">
 		Wersja [VERSION] została pobrana i jest gotowa do zainstalowania.
 Informacje o wydaniu: [URL]
@@ -1583,7 +1583,7 @@ Kontynuować?
 	<notification name="LoginFailedUnknown">
 		Przepraszamy, ale nie udało się zalogować - powód jest nieznany.
 Jeśli ciągle widzisz tą wiadomość sprawdź [SUPPORT_SITE].
-		<usetemplate name="okbutton" yestext="Wyjdź"/>
+		<usetemplate name="okbutton" yestext="Wyjdź" />
 	</notification>
 	<notification name="DeedObjectToGroup">
 		Przypisanie tego obiektu spowoduje, że grupa:
@@ -1593,31 +1593,31 @@ Jeśli ciągle widzisz tą wiadomość sprawdź [SUPPORT_SITE].
 	<notification name="WebLaunchExternalTarget">
 		Czy chcesz otworzyć swoją przeglądarkę internetową by zobaczyć zawartość?
 Otwieranie stron internetowych z nieznanego źródła może narazić Twój komputer na niebezpieczeństwo.
-		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć stronę" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć stronę" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="WebLaunchJoinNow">
 		By dokonać zmian i aktualizacji swojego konta, odwiedź [http://secondlife.com/account/ Tablicę].
-		<usetemplate ignoretext="Uruchom przeglądarkę internetową by dokonać zmian w konfiguracji mojego konta" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uruchom przeglądarkę internetową by dokonać zmian w konfiguracji mojego konta" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="WebLaunchSecurityIssues">
 		Odwiedź [SECOND_LIFE] Wiki i zobacz jak zgłaszać problemy z bezpieczeństwem danych.
-		<usetemplate ignoretext="Uruchom przeglądarkę internetową by dowiedzieć się więcej na temat zgłaszania problemów bezpieczeństwa" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uruchom przeglądarkę internetową by dowiedzieć się więcej na temat zgłaszania problemów bezpieczeństwa" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="WebLaunchQAWiki">
 		Odwiedź [SECOND_LIFE] Wiki pytań i odpowiedzi.
-		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć QA Wiki" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć QA Wiki" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="WebLaunchPublicIssue">
 		Odwiedź [SECOND_LIFE] katalog publicznych problemów, gdzie możesz zgłaszać błędy i inne problemy.
-		<usetemplate ignoretext="Uruchom przeglądarkę internetową by wysłać Błędy klienta" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uruchom przeglądarkę internetową by wysłać Błędy klienta" name="okcancelignore" notext="Anuluj" yestext="Pokaż stronę" />
 	</notification>
 	<notification name="WebLaunchSupportWiki">
 		Otwórz oficjalny blog Lindenów żeby zobaczyć nowe wiadomości i informacje.
-		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć blog" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć blog" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="WebLaunchLSLGuide">
 		Czy chcesz otworzyć samouczek Języka skryptowania?
-		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć samouczek Języka skryptowania" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uruchom przeglądarkę internetową by zobaczyć samouczek Języka skryptowania" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="WebLaunchLSLWiki">
 		Czy na pewno chcesz odwiedzić portal skrypterów LSL?
@@ -1627,48 +1627,48 @@ Otwieranie stron internetowych z nieznanego źródła może narazić Twój kompu
 		Czy na pewno chcesz zwrócić wybrane obiekty do ich właścicieli? Wszystkie udostępnione obiekty z prawem transferu zostaną zwrócone poprzednim właścicielom.
 
 *UWAGA* Wszystkie udostępnione obiekty bez prawa transferu zostaną usunięte!
-		<usetemplate ignoretext="Potwierdź zanim zwrócisz obiekty do ich właścicieli" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź zanim zwrócisz obiekty do ich właścicieli" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="GroupLeaveConfirmMember">
 		Jesteś członkiem grupy &lt;nolink&gt;[GROUP]&lt;/nolink&gt;.
 Chcesz ją opuścić?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Opuść" />
 	</notification>
 	<notification name="OwnerCannotLeaveGroup">
 		Nie możesz opuścić tej grupy, ponieważ jesteś ostatnim z jej właścicieli. Przydziel najpierw innemu użytkownikowi rolę właściciela.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="GroupDepartError">
 		Nie możesz opuścić tej grupy.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="ConfirmKick">
 		Na pewno chcesz wyrzucić wszystkich Rezydentów ze świata?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Wyrzuć Rezydentów"/>
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Wyrzuć Rezydentów" />
 	</notification>
 	<notification name="MuteLinden">
 		Przepraszamy, ale nie możesz zablokować Lindena.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="CannotStartAuctionAlreadyForSale">
 		Aukcja nie może zostać rozpoczęta dla działki, która została już wcześniej wystawiona na sprzedaż. Dezaktywuj opcję sprzedaży działki, jeżeli chcesz rozpocząć aukcję.
 	</notification>
 	<notification label="Blokowanie obiektów według nazwy nie powiodło się" name="MuteByNameFailed">
 		Rezydent/obiekt jest już zablokowany.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="RemoveItemWarn">
 		Pomimo, że jest to dozwolone, usunięcie zawartości może uszkodzić obiekt. Chcesz usunąć?
 		<usetemplate name="okcancelbuttons" notext="Anuluj" />
 	</notification>
 	<notification name="CantOfferCallingCard">
 		Nie możesz dać wizytówki w tym momencie. Spróbuj jeszcze raz za chwilę.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="CantOfferFriendship">
 		Nie możesz zaoferować znajomości w tym momencie. Spróbuj jeszcze raz za chwilę.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="DoNotDisturbModeSet">
 		Tryb Zajętości jest włączony. Nie będziesz powiadamiany/a o nadchodzących rozmowach.
 
 - Inni Rezydenci będą otrzymywać Twoją wiadomość Trybu Zajętości (Ustawienia &gt; Ogólne).
 - Propozycje rozmów głosowych będą odrzucane.
-		<usetemplate ignoretext="Status zmieniony na Tryb Zajętości" name="okignore" />
+		<usetemplate ignoretext="Status zmieniony na Tryb Zajętości" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="JoinedTooManyGroupsMember">
 		Należysz już do maksymalnej ilości grup. Opuść proszę przynajmniej jedną grupę żeby przyjąć członkostwo w tej grupie, albo odmów.
@@ -1677,7 +1677,7 @@ Chcesz ją opuścić?
 	</notification>
 	<notification name="JoinedTooManyGroups">
 		Należysz już do maksymalnej ilości grup. Opuść proszę przynajmniej jedną grupę żeby przyjąć członkostwo w tej grupie, albo odmów.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="GroupLimitInfo">
 		Rezydenci z członkostwem podstawowym mogą dołączyć do [MAX_BASIC] grup.
 Członkostwo premium pozwala na [MAX_PREMIUM]. [https://secondlife.com/my/account/membership.php? Dowiedz się więcej]
@@ -1696,7 +1696,7 @@ Premium Plus pozwala na [MAX_PREMIUM_PLUS]. [https://secondlife.com/my/account/m
 				Administrator wylogował Cię.
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="KickAllUsers">
 		Z jakim komunikatem wyrzucić wszystkich użytkowników ze świata?
@@ -1705,7 +1705,7 @@ Premium Plus pozwala na [MAX_PREMIUM_PLUS]. [https://secondlife.com/my/account/m
 				Administrator wylogował Cię.
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="FreezeUser">
 		Unieruchom tego Rezydenta, wysyłając następujący komunikat.
@@ -1714,7 +1714,7 @@ Premium Plus pozwala na [MAX_PREMIUM_PLUS]. [https://secondlife.com/my/account/m
 				Unieruchomiono Cię. Nie możesz się ruszać ani rozmawiać. Administrator skontaktuje się z Tobą poprzez IM.
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="UnFreezeUser">
 		Cofnij unieruchomienie (zamrożenie) tego Rezydenta, wysyłając następujący komunikat.
@@ -1723,7 +1723,7 @@ Premium Plus pozwala na [MAX_PREMIUM_PLUS]. [https://secondlife.com/my/account/m
 				Odblokowano Cię.
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="SetDisplayNameSuccess">
 		Witaj [DISPLAY_NAME]!
@@ -1772,18 +1772,18 @@ Proszę spróbować wprowadzić inne imię.
 				Zapraszam do siebie. Region: [REGION]
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="TeleportRequestPrompt">
 		Poproś [NAME] o teleport z następującą wiadomością
 		<form name="form">
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="TooManyTeleportOffers">
 		Próbujesz wysłać [OFFERS] ofert teleportu,
 co przekracza limit [LIMIT].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="OfferTeleportFromGod">
 		Wysłać propozycję teleportacji do Twojego miejsca?
 		<form name="form">
@@ -1791,7 +1791,7 @@ co przekracza limit [LIMIT].
 				Zapraszam do siebie. Region: [REGION]
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="TeleportFromLandmark">
 		Na pewno chcesz się teleportować do &lt;nolink&gt;[LOCATION]&lt;/nolink&gt;?
@@ -1817,7 +1817,7 @@ co przekracza limit [LIMIT].
 		Wpisz krótką wiadomość która zostanie wysłana do wszystkich osób w Twoim majątku.
 		<form name="form">
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification label="Zmiana Majątku Lindenów" name="ChangeLindenEstate">
 		Zamierzasz zmienić ustawienia majątku Lindenów (region główny, teen grid, orientacja, itp).
@@ -1825,7 +1825,7 @@ co przekracza limit [LIMIT].
 Jest to wyjątkowo niebezpieczna decyzja, odczuwalna przez wszystkich Rezydentów. Dla regionu głównego, spowoduje to zmianę tysięcy regionów oraz ich przestrzeń serwerową, spowoduje lagi.
 
 Kontynuować?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification label="Zmiana dostępu do Majątku Lindenów" name="ChangeLindenAccess">
 		Dokonujesz zmiany w liście dostępu Regionu głównego należącego do Lindenów (Regiony Główne, Teen Grid, Orientacja).
@@ -1834,7 +1834,7 @@ Kontynuować?
 Dodatkowo, zmiany dokonane w Regionie Głównym mogą spowodować problemy przestrzeni serwerowej innych regionów.
 
 Kontynuować?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification label="Wybierz Majątek" name="EstateAllowedAgentAdd">
 		Dodać do listy dostępu tylko do tego majątku czy do [ALL_ESTATES]?
@@ -1870,49 +1870,49 @@ Kontynuować?
 	</notification>
 	<notification label="Wybierz Majątek" name="EstateAllowedExperienceAdd">
 		Dodać do listy dostępu tylko do tego majątku czy do [ALL_ESTATES]?
-		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek"/>
+		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek" />
 	</notification>
 	<notification label="Wybierz Majątek" name="EstateAllowedExperienceRemove">
 		Usunąć z listy dostępu tylko z tego majątku czy do [ALL_ESTATES]?
-		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek"/>
+		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek" />
 	</notification>
 	<notification label="Wybierz Majątek" name="EstateBlockedExperienceAdd">
 		Zablokować dostęp tylko dla tego majątku czy dla [ALL_ESTATES]?
-		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek"/>
+		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek" />
 	</notification>
 	<notification label="Wybierz Majątek" name="EstateBlockedExperienceRemove">
 		Odblokować dostęp tylko dla tego majątku czy dla [ALL_ESTATES]?
-		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek"/>
+		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek" />
 	</notification>
 	<notification label="Wybierz Majątek" name="EstateTrustedExperienceAdd">
 		Dodać do listy kluczy tylko dla tego majątku czy dla [ALL_ESTATES]?
-		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek"/>
+		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek" />
 	</notification>
 	<notification label="Wybierz Majątek" name="EstateTrustedExperienceRemove">
 		Usunąć z listy kluczy tylko dla tego majątku czy dla [ALL_ESTATES]?
-		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek"/>
+		<usetemplate canceltext="Anuluj" name="yesnocancelbuttons" notext="Wszystkie majątki" yestext="Ten majątek" />
 	</notification>
 	<notification label="Potwierdź Wyrzucenie" name="EstateKickUser">
 		Wyrzucić [EVIL_USER] z tego majątku?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="EstateChangeCovenant">
 		Na pewno chcesz zmienić treść umowy dla tego majątku?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="EstateParcelAccessOverride">
 		Odznaczenie tej opcji może usunąć ograniczenia nadane przez właścicieli działek w celu zapobiegania dokuczaniu, zachowaniu prywatności lub aby chronić nieletnich przed materiałami dla dorosłych. Porozmawiaj z właścicielami działek, jeśli to konieczne.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="EstateParcelEnvironmentOverride">
 		(Zmiana w całym majątku: [ESTATENAME]) Odznaczenie tej opcji spowoduje usunięcie wszelkich niestandardowych otoczeń, które zostały dodane do działek przez ich właścicieli. Przedyskutuj zmianę z właścicielami działek w razie potrzeby.
 Czy chcesz kontynuować?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="RegionEntryAccessBlocked">
 		Region, który próbujesz odwiedzić, ma klasyfikację treści przekraczającą Twoje maksymalne preferencje. Możesz je zmienić używając Ja &gt; Ustawienia &gt; Ogólne.
 
 Pełne informacje na temat klasyfikacji treści można znaleźć [https://community.secondlife.com/knowledgebase/english/maturity-ratings-r52/ tutaj].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="RegionEntryAccessBlocked_AdultsOnlyContent">
 		Region, który próbujesz odwiedzić zawiera treści [REGIONMATURITY], które są dostępne tylko dla dorosłych.
 		<usetemplate ignoretext="Zmiana regionu: Region, który próbujesz odwiedzić zawiera treści, które są dostępne tylko dla dorosłych." name="okcancelignore" notext="Zamknij" yestext="Baza wiedzy" />
@@ -1933,12 +1933,12 @@ Pełne informacje na temat klasyfikacji treści można znaleźć [https://commun
 	</notification>
 	<notification name="RegionEntryAccessBlocked_PreferencesOutOfSync">
 		Mamy trudności techniczne z Twoim wejściem w region, ponieważ Twoje preferencje są rozsynchronizowane z serwerem.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="TeleportEntryAccessBlocked">
 		Region, który próbujesz odwiedzić, ma klasyfikację treści przekraczającą Twoje maksymalne preferencje. Możesz je zmienić używając Ja &gt; Ustawienia &gt; Ogólne.
 
 Pełne informacje na temat klasyfikacji treści można znaleźć [https://community.secondlife.com/knowledgebase/english/maturity-ratings-r52/ tutaj].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="TeleportEntryAccessBlocked_AdultsOnlyContent">
 		Region, który próbujesz odwiedzić zawiera treści [REGIONMATURITY], które są dostępne tylko dla dorosłych.
 		<usetemplate name="okcancelignore" yestext="Baza wiedzy" notext="Zamknij" ignoretext="Teleport: Region, który próbujesz odwiedzić zawiera treści, które są dostępne tylko dla dorosłych." />
@@ -1967,21 +1967,21 @@ Pełne informacje na temat klasyfikacji treści można znaleźć [https://commun
 	</notification>
 	<notification name="TeleportEntryAccessBlocked_PreferencesOutOfSync">
 		Mamy trudności techniczne z Twoim teleportem, ponieważ Twoje preferencje są rozsynchronizowane z serwerem.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="RegionTPSpecialUsageBlocked">
 		Nie można wejść do tego regionu. '[REGION_NAME]' jest miejscem z grami (Skill Gaming Region) - musisz spełnić określone wymagania, jeśli chcesz go odwiedzić. Aby dowiedzieć się więcej zapoznaj się z [http://wiki.secondlife.com/wiki/Linden_Lab_Official:Second_Life_Skill_Gaming_FAQ Skill Gaming FAQ].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PreferredMaturityChanged">
 		Nie będziesz już otrzymywać żadnych powiadomień związanych z odwiedzaniem regionów z treściami [RATING]. Możesz zmienić swoją preferencję treści w przyszłości używając Ja &gt; Ustawienia &gt; Ogólne w pasku menu.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MaturityChangeError">
 		Nie można zmienić Twoich preferencji odnośnie treści [PREFERRED_MATURITY] w tej chwili. Twoje preferencje zostały zresetowane do oglądania treści [ACTUAL_MATURITY]. Możesz spróbować zmienić swoją preferencję treści ponownie używając Ja &gt; Ustawienia &gt; Ogólne w pasku menu.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="LandClaimAccessBlocked">
 		Ziemia, którą próbujesz odzyskać ma klasyfikację treści przekraczającą Twoje obecne preferencje treści. Możesz je zmienić używając Ja &gt; Ustawienia &gt; Ogólne w pasku menu.
 
 Pełne informacje na temat klasyfikacji treści można znaleźć [https://community.secondlife.com/knowledgebase/english/maturity-ratings-r52/ tutaj].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="LandClaimAccessBlocked_AdultsOnlyContent">
 		Tylko dorośli mogą odzyskać tą ziemię.
 		<usetemplate ignoretext="Tylko dorośli mogą odzyskać tą ziemię." name="okcancelignore" notext="Zamknij" yestext="Baza wiedzy" />
@@ -2004,7 +2004,7 @@ Pełne informacje na temat klasyfikacji treści można znaleźć [https://commun
 		Ziemia, którą próbujesz kupić ma klasyfikację treści przekraczającą Twoje obecne preferencje treści. Możesz je zmienić używając Ja &gt; Ustawienia &gt; Ogólne w pasku menu.
 
 Pełne informacje na temat klasyfikacji treści można znaleźć [https://community.secondlife.com/knowledgebase/english/maturity-ratings-r52/ tutaj].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="LandBuyAccessBlocked_AdultsOnlyContent">
 		Tylko dorośli mogą kupić tą ziemię.
 		<usetemplate ignoretext="Tylko dorośli mogą kupić tą ziemię." name="okcancelignore" notext="Zamknij" yestext="Baza wiedzy" />
@@ -2025,13 +2025,13 @@ Pełne informacje na temat klasyfikacji treści można znaleźć [https://commun
 	</notification>
 	<notification name="TooManyPrimsSelected">
 		Zbyt wiele wybranych obiektów. Wybierz [MAX_PRIM_COUNT] lub mniej i spróbuj ponownie
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="TooManyScriptsSelected">
 		Zbyt wiele skryptów w wybranych obiektach. Wybierz mniej obiektów i spróbuj ponownie
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="ProblemImportingEstateCovenant">
 		Problem z importem umowy majątku.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="ProblemAddingEstateManager">
 		Problemy z dodawaniem nowego zarządcy majątku. Jeden lub więcej majątków może mieć wypełnioną listę zarządców.
 	</notification>
@@ -2043,18 +2043,18 @@ Pełne informacje na temat klasyfikacji treści można znaleźć [https://commun
 	</notification>
 	<notification name="UnableToLoadNotecardAsset">
 		Brak możliwości załadowania noty w tej chwili.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="NotAllowedToViewNotecard">
 		Niewystarczające prawa do zobaczenia notki przypisanej do wybranego ID.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MissingNotecardAssetID">
 		ID notki nie zostało znalezione w bazie danych.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PublishClassified">
 		Pamiętaj: Opłaty za reklamę są bezzwrotne.
 
 Zamieścić tą reklamę za [AMOUNT]L$?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="SetClassifiedMature">
 		Czy ta reklama zawiera treść Moderate?
@@ -2066,18 +2066,18 @@ Zamieścić tą reklamę za [AMOUNT]L$?
 	</notification>
 	<notification label="Potwierdź Restart" name="ConfirmRestart">
 		Na pewno chcesz zrobić restart tego regionu za 2 minuty?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification label="Wiadomość do wszystkich w tym Regionie" name="MessageRegion">
 		Wpisz krótką wiadomość która zostanie wysłana do wszystkich osób w tym regionie.
 		<form name="form">
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification label="Zmienione Restrykcje Wieku dla Regionu" name="RegionMaturityChange">
 		Klasyfikacja wieku dla tego regionu została zmieniona.
 Może minąć trochę czasu, zanim zmiana będzie odzwierciedlona na mapie.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification label="Wersja Niezgodna z Systemem Rozmów" name="VoiceVersionMismatch">
 		Ta wersja [APP_NAME] nie jest kompatybilna z systemem rozmów w tym Regionie. Musisz zainstalować aktualną wersję [APP_NAME] aby komunikacja głosowa działała poprawnie.
 	</notification>
@@ -2099,7 +2099,7 @@ Zostaniesz właścicielem tego obiektu z następującymi prawami:
  Modyfikacje: [MODIFYPERM]
  Kopiowanie: [COPYPERM]
  Odsprzedawanie i oddawanie: [RESELLPERM]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BuyOriginalNoOwner">
 		Kupić oryginalny obiekt za [PRICE]L$?
@@ -2107,7 +2107,7 @@ Zostaniesz właścicielem tego obiektu z następującymi prawami:
  Modyfikacje: [MODIFYPERM]
  Kopiowanie: [COPYPERM]
  Odsprzedawanie i oddawanie: [RESELLPERM]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BuyCopy">
 		Kupić kopię obiektu od [OWNER] za [PRICE]L$?
@@ -2115,7 +2115,7 @@ Obiekt zostanie skopiowany do Twojej szafy z następującymi prawami:
  Modyfikacje: [MODIFYPERM]
  Kopiowanie: [COPYPERM]
  Odsprzedawanie i oddawanie: [RESELLPERM]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BuyCopyNoOwner">
 		Kupić kopię obiektu za [PRICE]L$?
@@ -2123,24 +2123,24 @@ Obiekt zostanie skopiowany do Twojej szafy z następującymi prawami:
  Modyfikacje: [MODIFYPERM]
  Kopiowanie: [COPYPERM]
  Odsprzedawanie i oddawanie: [RESELLPERM]
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BuyContents">
 		Kupić zawartość od [OWNER] za [PRICE]L$?
 Zawartość zostanie skopiowana do Twojej szafy.
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BuyContentsNoOwner">
 		Kupić zawartość za [PRICE]L$?
 Zawartość zostanie skopiowana do Twojej szafy.
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmPurchase">
 		Ta transakcja spowoduje:
 [ACTION]
 
 Na pewno chcesz dokonać tego zakupu?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmPurchasePassword">
 		Ta transakcja spowoduje:
@@ -2150,18 +2150,18 @@ Na pewno chcesz dokonać tego zakupu?
 Wpisz hasło ponownie i kliknij na OK.
 		<form name="form">
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="ConfirmPurchase" text="OK" /></form>
 	</notification>
 	<notification name="SetPickLocation">
 		Uwaga:
 Lokalizacja tego miejsca została zaktualizowana, ale pozostałe szczegóły zachowają oryginalne wartości.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="MoveInventoryFromObject">
 		Wybrane obiekty Szafy nie mają praw kopiowania.
 Obiekty zostaną przeniesione do Twojej Szafy, nie zostaną skopiowane.
 
 Przenieść obiekty Szafy?
-		<usetemplate ignoretext="Uprzedź przed przeniesieniem zawartości niekopiowalnej z obiektu" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uprzedź przed przeniesieniem zawartości niekopiowalnej z obiektu" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="MoveInventoryFromScriptedObject">
 		Wybrane obiekty Szafy nie mają praw kopiowania.
@@ -2169,12 +2169,12 @@ Obiekty zostaną przeniesione do Twojej Szafy, nie zostaną skopiowane.
 Ponieważ obiekty zawierają skrypty, przeniesienie obiektów do Twojej Szafy może spowodować niepoprawne działanie skryptów.
 
 Przenieść obiekty szafy?
-		<usetemplate ignoretext="Uprzedź przed przeniesieniem zawartości niekopiowalnej z obiektu, które może uszkodzić skrypty obiektu" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Uprzedź przed przeniesieniem zawartości niekopiowalnej z obiektu, które może uszkodzić skrypty obiektu" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ClickActionNotPayable">
-		Uwaga: Opcja &apos;Zapłać obiektowi&apos; została wybrana, ale żeby ta opcja działała musi być dodany skrypt z funkcją money().
+		Uwaga: Opcja 'Zapłać obiektowi' została wybrana, ale żeby ta opcja działała musi być dodany skrypt z funkcją money().
 		<form name="form">
-			<ignore name="ignore" text="Opcja &apos;Zapłać Obiektowi&apos; została aktywowana podczas budowania obiektów bez skryptu z funkcją money()." />
+			<ignore name="ignore" text="Opcja 'Zapłać Obiektowi' została aktywowana podczas budowania obiektów bez skryptu z funkcją money()." />
 		</form>
 	</notification>
 	<notification name="PayConfirmation">
@@ -2183,10 +2183,10 @@ Przenieść obiekty szafy?
 	</notification>
 	<notification name="PayObjectFailed">
 		Płatność nie powiodła się: nie można znaleźć obiektu.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PaymentBlockedButtonMismatch">
 		Płatność nie powiodła się: zapłacona suma nie pasuje do żadnego z przycisków płatności dla tego obiektu.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="OpenObjectCannotCopy">
 		W tym obiekcie nie ma elementów które możesz skopiować.
 	</notification>
@@ -2196,36 +2196,36 @@ Przenieść obiekty szafy?
 	</notification>
 	<notification name="ConfirmAddingChatParticipants">
 		Po dodaniu osoby do istniejącej rozmowy - nowa rozmowa zostanie utworzona. Wszyscy uczestnicy otrzymają powiadomienie o nowej rozmowie.
-		<usetemplate ignoretext="Potwierdź dodanie uczestników rozmowy" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź dodanie uczestników rozmowy" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmQuit">
 		Na pewno chcesz zakończyć sesję i wyłączyć przeglądarkę?
-		<usetemplate ignoretext="Na pewno chcesz zakończyć sesję?" name="okcancelignore" notext="Anuluj" yestext="Zakończ"/>
+		<usetemplate ignoretext="Na pewno chcesz zakończyć sesję?" name="okcancelignore" notext="Anuluj" yestext="Zakończ" />
 	</notification>
 	<notification name="ConfirmRestoreToybox">
 		Ta akcja przywróci domyślny układ przycisków i pasków.
 
 Nie możesz tego cofnąć.
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmClearAllToybox">
 		Ta akcja usunie wszystkie przyciski z pasków, będą one puste.
 
 Nie możesz tego cofnąć.
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="DeleteItems">
 		[QUESTION]
 		<form name="form">
 			<ignore name="ignore" text="Potwierdź przed kasowaniem obiektów" />
 			<button name="No" text="Anuluj" />
-		</form>
+		<button name="Yes" text="OK" /></form>
 	</notification>
 	<notification name="DeleteFilteredItems">
 		Twoja Szafa jest obecnie filtrowana i nie wszystkie obiekty jakie masz zamiar usunąć są teraz widoczne.
 
 Czy na pewno chcesz je skasować?
-		<usetemplate ignoretext="Potwierdź przed kasowaniem filtrowanych obiektów" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź przed kasowaniem filtrowanych obiektów" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmUnlink">
 		To duże zaznaczenie z wieloma zestawami obiektów. Jeśli rozłączysz, to ponowne połączenie może nie być możliwe. Możesz chcieć na wszelki wypadek wziąć kopie zestawów obiektów do swojej szafy.
@@ -2234,7 +2234,7 @@ Czy na pewno chcesz je skasować?
 	<notification name="HelpReportAbuseConfirm">
 		Dziękujemy za poświęcenie czasu na poinformowanie nas o tym problemie.
 Przejrzymy Twoje zgłoszenie pod kątem ewentualnych nadużyć i podejmiemy odpowiednią akcję.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="HelpReportAbuseSelectCategory">
 		Wybierz kategorię dla tego raportu o nadużyciu.
 Określenie kategorii pomoże nam w klasyfikacji i przetwarzaniu raportu.
@@ -2265,7 +2265,7 @@ Jeżeli składasz raport dotyczący naruszenia praw autorskich proszę się upew
 
 (2) Przypadek DMCA lub Usuwanie Treści. Aby wystąpić z żądaniem o usunięcie treści ze środowiska [SECOND_LIFE] MUSISZ przedłożyć ważne zawiadomienie o nadużyciu zgodne z naszą polityką DMCA [http://secondlife.com/corporate/dmca.php DMCA Policy].
 
-Jeżeli chcesz kontynuować dalej zamknij to okno i dokończ wysyłanie raportu. Może być potrzebny wybór kategorii &apos;CopyBot albo Nadużycie Przywilejów&apos;.
+Jeżeli chcesz kontynuować dalej zamknij to okno i dokończ wysyłanie raportu. Może być potrzebny wybór kategorii 'CopyBot albo Nadużycie Przywilejów'.
 
 Dziękujemy,
 
@@ -2280,7 +2280,7 @@ Linden Lab
 Chcesz go zamienić na wybrany obiekt?
 		<form name="form">
 			<ignore name="ignore" text="Zamień dodatek z wybranym obiektem" />
-			<button ignore="Zamień automatycznie" name="Yes" />
+			<button ignore="Zamień automatycznie" name="Yes" text="OK" />
 			<button ignore="Nie zamieniaj" name="No" text="Anuluj" />
 		</form>
 	</notification>
@@ -2293,7 +2293,7 @@ Chcesz go zamienić na wybrany obiekt?
 Chcesz wyłączyć Tryb Zajętości przed zakończeniem tej transakcji?
 		<form name="form">
 			<ignore name="ignore" text="Chcę zapłacić w Trybie Zajętości" />
-			<button ignore="Zawsze wyłączaj tryb Zajętości" name="Yes" />
+			<button ignore="Zawsze wyłączaj tryb Zajętości" name="Yes" text="OK" />
 			<button ignore="Nigdy nie wyłączaj trybu Zajętości" name="No" text="Anuluj" />
 		</form>
 	</notification>
@@ -2302,22 +2302,22 @@ Chcesz wyłączyć Tryb Zajętości przed zakończeniem tej transakcji?
 [URL]
 Czy chcesz je odtworzyć?
 		<form name="form">
-			<ignore name="ignore" text="Zawsze wybieraj tę opcję dla tej ziemi."/>
-			<button ignore="Odtwarzaj media" name="Yes" text="Odtwarzaj"/>
-			<button ignore="Ignoruj media" name="No" text="Nie odtwarzaj"/>
+			<ignore name="ignore" text="Zawsze wybieraj tę opcję dla tej ziemi." />
+			<button ignore="Odtwarzaj media" name="Yes" text="Odtwarzaj" />
+			<button ignore="Ignoruj media" name="No" text="Nie odtwarzaj" />
 		</form>
 	</notification>
 	<notification name="ConfirmDeleteProtectedCategory">
-		Ten folder &apos;[FOLDERNAME]&apos; to folder systemowy. Usunięcie folderu systemowego spowoduje niestabilność. Czy na pewno chcesz go skasować?
-		<usetemplate ignoretext="Potwierdź zanim folder systemu zostanie skasowany" name="okcancelignore" notext="Anuluj" />
+		Ten folder '[FOLDERNAME]' to folder systemowy. Usunięcie folderu systemowego spowoduje niestabilność. Czy na pewno chcesz go skasować?
+		<usetemplate ignoretext="Potwierdź zanim folder systemu zostanie skasowany" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PurgeSelectedItems">
 		[COUNT] przedmiotów zostanie usuniętych. Na pewno chcesz permanentnie usunąć zaznaczoną zawartość Kosza?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmEmptyTrash">
 		[COUNT] przedmiotów i folderów zostanie usuniętych. Na pewno chcesz permanentnie usunąć zawartość Kosza?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="TrashIsFull">
 		Twój kosz się przepełnia. Może to sprawić, że będziesz mieć problemy z zalogowaniem się.
@@ -2325,11 +2325,11 @@ Czy chcesz je odtworzyć?
 	</notification>
 	<notification name="ConfirmClearBrowserCache">
 		Na pewno chcesz wyczyścić bufory przeglądarki internetowej, wyszukiwania i podróży?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmClearCache">
 		Na pewno chcesz wyczyścić bufor Przeglądarki?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ConfirmClearCookies">
 		Na pewno chcesz wyczyścić ciasteczka?
@@ -2381,13 +2381,13 @@ Otoczenia nie mogą zostać zapisane gdy lokalne tekstury są w użyciu.
 	</notification>
 	<notification name="EnvCannotDeleteLastDayCycleKey">
 		Nie można usunąć ostatniego klucza w cyklu dnia, bo nie może on być pusty. Zmodyfikuj ten klucz zamiast go usuwać, a potem dodaj nowy.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="DayCycleTooManyKeyframes">
 		Nie możesz dodać więcej klatek kluczowych w tym cyklu dnia. Maksymalna liczba klatek kluczowych zakresu [SCOPE] wynosi [MAX].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="EnvUpdateRate">
 		Możesz aktualizować ustawienia otoczenia co [WAIT] sekund. Poczekaj przynajmniej tyle i spróbuj ponownie.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PPSaveEffectAlert">
 		Efekt post-procesu już istnieje. Chcesz ciągle go nadpisać?
 		<usetemplate name="okcancelbuttons" notext="Nie" yestext="Tak" />
@@ -2395,24 +2395,24 @@ Otoczenia nie mogą zostać zapisane gdy lokalne tekstury są w użyciu.
 	<notification name="ChatterBoxSessionStartError">
 		Błąd podczas rozpoczynania czatu/IM z [RECIPIENT].
 [REASON]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="ForceCloseChatterBoxSession">
 		Twój czat/IM z [NAME] zostanie zamknięty.
 [REASON]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="Cannot_Purchase_an_Attachment">
 		Rzeczy nie mogą być kupione jeżeli są częścią dodatku.
 	</notification>
 	<notification label="Prośba o Zgodę na Pobieranie L$" name="DebitPermissionDetails">
 		Akceptując tą prośbę wyrażasz zgodę na ciągłe pobieranie Lindenów (L$) z Twojego konta. Żeby cofnąć to pozwolenie właściciel obiektu będzie musiał usunąć ten obiekt albo zresetować skrypty obiektu.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="AutoWearNewClothing">
 		Czy chcesz automatycznie nosić ubranie które tworzysz?
 		<usetemplate ignoretext="Załóż ubranie automatycznie będąc w trybie Edycji Wyglądu" name="okcancelignore" notext="Nie" yestext="Tak" />
 	</notification>
 	<notification name="NotAgeVerified">
 		Miejsce, które próbujesz odwiedzić jest dostępne dla osób mających 18 lat lub więcej.
-		<usetemplate ignoretext="Nie mam odpowiedniego wieku do odwiedzania ograniczonych wiekowo stref" name="okignore" />
+		<usetemplate ignoretext="Nie mam odpowiedniego wieku do odwiedzania ograniczonych wiekowo stref" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="NotAgeVerified_Notify">
 		Miejsce dostępne dla osób mających 18 lat lub więcej.
@@ -2555,14 +2555,14 @@ Wybierz jeden obiekt.
 		Twoja wizytówka została odrzucona.
 	</notification>
 	<notification name="TeleportToLandmark">
-		Aby teleportować się do innych miejsc, takich jak &apos;[NAME]&apos;, kliknij na przycisk &quot;Miejsca&quot;,
+		Aby teleportować się do innych miejsc, takich jak '[NAME]', kliknij na przycisk "Miejsca",
 a następnie wybierz zakładkę Landmarki w oknie, które się otworzy. Kliknij na dowolną pozycję
-by ją zaznaczyć, a potem wybierz &apos;Teleportuj&apos; na spodzie okna.
-(Możesz też kliknąć na nim podwójnie lub wybrać &apos;Teleportuj&apos; z menu kontekstowego
+by ją zaznaczyć, a potem wybierz 'Teleportuj' na spodzie okna.
+(Możesz też kliknąć na nim podwójnie lub wybrać 'Teleportuj' z menu kontekstowego
 dostępnego pod prawym przyciskiem myszy)
 	</notification>
 	<notification name="TeleportToPerson">
-		Aby rozpocząć z kimś prywatną rozmowę, kliknij prawym przyciskiem myszy na jego/jej awatarze i wybierz &apos;IM&apos; z menu.
+		Aby rozpocząć z kimś prywatną rozmowę, kliknij prawym przyciskiem myszy na jego/jej awatarze i wybierz 'IM' z menu.
 	</notification>
 	<notification name="CantSelectLandFromMultipleRegions">
 		Nie możesz przekraczać granic regionu wybierając obszar.
@@ -2662,7 +2662,7 @@ Nie możesz tutaj latać.
 	</notification>
 	<notification name="PathfindingCannotRebakeNavmesh">
 		Wystąpił błąd. To może być problem sieci, serwera lub Twojego braku praw do budowania. Czasami wylogowanie się i zalogowanie ponownie może naprawić problem.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SeeAvatars">
 		Ta działka ukrywa czat tekstowy i awatary z innych działek. Nie będziesz widzieć rezydentów na zewnątrz tej działki - ani oni Ciebie. Wspólny kanał czatu 0 również jest zablokowany.
 	</notification>
@@ -2684,7 +2684,7 @@ Nie możesz tutaj latać.
 		Region, który próbujesz odwiedzić, ma klasyfikację treści przekraczającą Twoje maksymalne preferencje. Możesz je zmienić używając Ja &gt; Ustawienia &gt; Ogólne.
 
 Pełne informacje na temat klasyfikacji treści można znaleźć [https://community.secondlife.com/knowledgebase/english/maturity-ratings-r52/ tutaj].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="RegionAboutToShutdown">
 		Region, do którego próbujesz się dostać, właśnie się wyłącza.
 	</notification>
@@ -2789,7 +2789,7 @@ Spróbuj ponownie za kilka minut.
 		<form name="form">
 			<button name="Join" text="Zaakceptuj" />
 			<button name="Decline" text="Odmów" />
-		</form>
+		<button name="Info" text="Informacje" /></form>
 	</notification>
 	<notification name="TeleportOffered">
 		[NAME_SLURL] proponuje Ci teleportację do siebie:
@@ -2914,7 +2914,7 @@ Od obiektu: &lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;, właściciela: [NAME_SLUR
 		Obiekt, który chcesz założyć używa funkcji nieobecnej w wersji klienta, którą używasz. By go założyć ściągnij najnowszą wersję [APP_NAME].
 	</notification>
 	<notification name="ScriptQuestion">
-		Obiekt &apos;&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;&apos;, którego właścicielem jest &apos;[NAME]&apos;, chciałby:
+		Obiekt '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;', którego właścicielem jest '[NAME]', chciałby:
 
 [QUESTIONS]
 Czy się zgadzasz?
@@ -2927,7 +2927,7 @@ Czy się zgadzasz?
 	<notification name="ExperienceAcquireFailed">
 		Nie można uzyskać nowej przygody:
 [ERROR_MESSAGE]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="NotInGroupExperienceProfileMessage">
 		Zmiana do grupy przygody została zignorowana, ponieważ właściciel nie jest członkiem wybranej grupy.
 	</notification>
@@ -2946,13 +2946,13 @@ Czy się zgadzasz?
 	<notification name="TeleportedHomeExperienceRemoved">
 		Zostałeś/aś wyteleportowany/a z regionu [region_name] za usunięcie przygody secondlife:///app/experience/[public_id]/profile i wobec tego nie możesz tam dłużej przebywać.
 		<form name="form">
-			<ignore name="ignore" text="Wyteleportowanie z regionu za usunięcie przygody"/>
+			<ignore name="ignore" text="Wyteleportowanie z regionu za usunięcie przygody" />
 		</form>
 	</notification>
 	<notification name="TrustedExperienceEntry">
 		Dostałeś/aś przyzwolenie na przebywanie w regionie [region_name], ponieważ zgodziłeś/aś się uczestniczyć w przygodzie secondlife:///app/experience/[public_id]/profile - usunięcie jej może spowodować, że zostaniesz usunięty/a z regionu.
 		<form name="form">
-			<ignore name="ignore" text="Przyzwolenie na przebywanie w regionie po akceptacji przygody"/>
+			<ignore name="ignore" text="Przyzwolenie na przebywanie w regionie po akceptacji przygody" />
 		</form>
 	</notification>
 	<notification name="TrustedExperiencesAvailable">
@@ -2973,7 +2973,7 @@ Nazwa działki: [ParcelName]
 Właściciel: secondlife:///app/agent/[OwnerID]/inspect
 	</notification>
 	<notification name="ScriptQuestionExperience">
-		Obiekt &apos;&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;&apos; którego właścicielem jest &apos;[NAME]&apos; prosi Cię o udział w przygodzie ([GRID_WIDE]):
+		Obiekt '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' którego właścicielem jest '[NAME]' prosi Cię o udział w przygodzie ([GRID_WIDE]):
 
 [EXPERIENCE]
 
@@ -2985,23 +2985,23 @@ Skrypty powiązane z tą przygodą będą mogły robić następujące rzeczy w r
 
 Czy wyrażasz na to zgodę?
 		<form name="form">
-			<button name="BlockExperience" text="Zablokuj przygodę"/>
-			<button name="Mute" text="Zablokuj obiekt"/>
-			<button name="Yes" text="Tak"/>
-			<button name="No" text="Nie"/>
+			<button name="BlockExperience" text="Zablokuj przygodę" />
+			<button name="Mute" text="Zablokuj obiekt" />
+			<button name="Yes" text="Tak" />
+			<button name="No" text="Nie" />
 		</form>
 	</notification>
 	<notification name="ScriptQuestionCaution">
-		Obiekt &apos;&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;&apos; chciałby uzyskać zgodę na pobieranie Linden Dolarów (L$) z Twojego konta. Jeśli zezwolisz, to będzie on mógł brać z niego wszystkie lub część środków, w dowolnej chwili, bez dodatkowych ostrzeżeń.
+		Obiekt '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' chciałby uzyskać zgodę na pobieranie Linden Dolarów (L$) z Twojego konta. Jeśli zezwolisz, to będzie on mógł brać z niego wszystkie lub część środków, w dowolnej chwili, bez dodatkowych ostrzeżeń.
 
 Zanim zezwolisz na dostęp upewnij się, że wiesz jaki to obiekt i dlaczego pyta o zgodę - oraz że ufasz jego twórcy. Jeśli nie masz pewności kliknij na Odmów.
 		<form name="form">
-			<button name="Grant" text="Zezwól na dostęp"/>
-			<button name="Deny" text="Odmów"/>
+			<button name="Grant" text="Zezwól na dostęp" />
+			<button name="Deny" text="Odmów" />
 		</form>
 	</notification>
 	<notification name="ScriptDialog">
-		&apos;&lt;nolink&gt;[TITLE]&lt;/nolink&gt;&apos; - [NAME]
+		'&lt;nolink&gt;[TITLE]&lt;/nolink&gt;' - [NAME]
 [MESSAGE]
 		<form name="form">
 			<button name="Client_Side_Mute" text="Blokuj" />
@@ -3009,7 +3009,7 @@ Zanim zezwolisz na dostęp upewnij się, że wiesz jaki to obiekt i dlaczego pyt
 		</form>
 	</notification>
 	<notification name="ScriptDialogGroup">
-		&apos;&lt;nolink&gt;[TITLE]&lt;/nolink&gt;&apos; - &lt;nolink&gt;[GROUPNAME]&lt;/nolink&gt;
+		'&lt;nolink&gt;[TITLE]&lt;/nolink&gt;' - &lt;nolink&gt;[GROUPNAME]&lt;/nolink&gt;
 [MESSAGE]
 		<form name="form">
 			<button name="Client_Side_Mute" text="Blokuj" />
@@ -3027,12 +3027,12 @@ Status transakcji możesz sprawdzić odwiedzając Historię Transakcji swojego k
 		Twoje klawisze sterujące zostały przejęte przez obiekt.
 Użyj strzałek lub AWSD żeby sprawdzić ich działanie.
 Niektóre obiekty (np broń) wymagają trybu pierwszej osoby.
-Naciśnij &apos;M&apos; żeby go włączyć.
+Naciśnij 'M' żeby go włączyć.
 	</notification>
 	<notification name="FirstSandbox">
 		Ten region to piaskownica, jego celem jest pomóc rezydentom w nauce budowania.
 
-Obiekty które tu zbudujesz zostaną usunięte gdy opuścisz ten obszar, a więc nie zapomnij ich zabrać ze sobą - kliknij prawym przyciskiem myszy na obiekcie i wybierz &apos;Weź&apos;.
+Obiekty które tu zbudujesz zostaną usunięte gdy opuścisz ten obszar, a więc nie zapomnij ich zabrać ze sobą - kliknij prawym przyciskiem myszy na obiekcie i wybierz 'Weź'.
 	</notification>
 	<notification name="MaxListSelectMessage">
 		Maksymalnie możesz wybrać [MAX_SELECT] rzeczy z tej listy.
@@ -3121,7 +3121,7 @@ Jeśli jesteś użytkownikiem premium, to [[PREMIUM_URL] kliknij tutaj] aby otrz
 		Jedno lub więcej z Twoich Przekształceń Głosu wygaśnie za mniej niż [INTERVAL] dni.
 [[URL] Kliknij tutaj] aby odnowić subskrypcję.
 Jeśli jesteś użytkownikiem premium, to [[PREMIUM_URL] kliknij tutaj] aby otrzymać swój perk Przekształceń Głosu.
-	</notification>
+	<usetemplate name="okignore" yestext="OK" ignoretext="Ostrzegaj o wygasaniu modyfikacji głosu" /></notification>
 	<notification name="VoiceEffectsNew">
 		Nowe Przekształcenia Głosu są dostępne!
 	</notification>
@@ -3158,7 +3158,7 @@ Zostaną zablokowane na kilka sekund dla bezpieczeństwa.
 	</notification>
 	<notification name="ConfirmCloseAll">
 		Czy chcesz zamknąć wszystkie wiadomości IM?
-		<usetemplate ignoretext="Potwierdź przed zamknięciem wszystkich wiadomości prywatnych (IM)." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź przed zamknięciem wszystkich wiadomości prywatnych (IM)." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="AttachmentSaved">
 		Załącznik został zapisany.
@@ -3182,9 +3182,9 @@ Zostaną zablokowane na kilka sekund dla bezpieczeństwa.
 		Nie można zastąpić domyślnego ustawienia.
 	</notification>
 	<notification name="PresetAlreadyExists">
-		&apos;[NAME]&apos; jest w użyciu. Możesz zastąpić
+		'[NAME]' jest w użyciu. Możesz zastąpić
 to ustawienie lub wybrać inną nazwę.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PresetNotDeleted">
 		Błąd podczas usuwania ustawienia [NAME].
 	</notification>
@@ -3193,34 +3193,34 @@ to ustawienie lub wybrać inną nazwę.
 	</notification>
 	<notification name="ObjectMediaFailure">
 		Błąd serwera: aktualizacja mediów nie powiodła się.
-&apos;[ERROR]&apos;
-	</notification>
+'[ERROR]'
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="TextChatIsMutedByModerator">
 		Twój czat został wyciszony przez moderatora.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="VoiceIsMutedByModerator">
 		Twoja rozmowa głosowa została wyciszona przez moderatora.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="FailedToGetBenefits">
 		Niestety nie udało nam się uzyskać informacji o korzyściach dla tej sesji. Nie powinno się to zdarzyć w normalnym środowisku produkcyjnym. Skontaktuj się z pomocą techniczną. Ta sesja nie będzie działać normalnie i zalecamy restart.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="BulkUploadCostConfirmation">
 		Spowoduje to przesłanie [COUNT] elementów o łącznym koszcie [COST]L$. Czy chcesz kontynuować przesyłanie?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Prześlij"/>
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Prześlij" />
 	</notification>
 	<notification name="BulkUploadNoCompatibleFiles">
 		Wybranych plików nie można przesłać zbiorczo.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="BulkUploadIncompatibleFiles">
 		Niektórych z wybranych plików nie można przesłać zbiorczo.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="UploadCostConfirmation">
 		Przesłanie tego na serwer będzie kosztować [PRICE]L$, chcesz kontynuować?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Prześlij"/>
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Prześlij" />
 	</notification>
 	<notification name="ConfirmClearTeleportHistory">
 		Spowoduje to usunięcie całej listy odwiedzonych przez Ciebie miejsc i nie będzie można tego cofnąć. Kontynuować?
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="BottomTrayButtonCanNotBeShown">
 		Wybrany przycisk nie może zostać wyświetlony w tej chwili.
@@ -3241,7 +3241,7 @@ Zobacz SecondLife.log, aby dowiedzieć się więcej.
 		Wystąpił błąd podczas pobierania uprawnień przesyłania meszy.
 	</notification>
 	<notification name="RegionCapabilityRequestError">
-		Nie udało się uzyskać zdolności regionu: &apos;[CAPABILITY]&apos;.
+		Nie udało się uzyskać zdolności regionu: '[CAPABILITY]'.
 	</notification>
 	<notification name="ShareItemsConfirmation">
 		Czy na pewno chcesz udostępnić następujące obiekty:
@@ -3251,7 +3251,7 @@ Zobacz SecondLife.log, aby dowiedzieć się więcej.
 następującym Rezydentom:
 
 &lt;nolink&gt;[RESIDENTS]&lt;/nolink&gt;
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ShareFolderConfirmation">
 		Możesz się podzielić tylko jednym folderem jednocześnie.
@@ -3263,7 +3263,7 @@ Czy na pewno chcesz udostępnić następujące obiekty:
 następującym Rezydentom:
 
 &lt;nolink&gt;[RESIDENTS]&lt;/nolink&gt;
-		<usetemplate name="okcancelbuttons" notext="Anuluj" />
+		<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="ItemsShared">
 		Obiekty zostały udostępnione.
@@ -3275,18 +3275,18 @@ następującym Rezydentom:
 		Działka [PARCEL_NAME] nie może teraz zostać porzucona.
 	</notification>
 	<notification name="ReleasedLandWithReclaim">
-		Działka &apos;[PARCEL_NAME]&apos; o obszarze [AREA] m² została porzucona.
+		Działka '[PARCEL_NAME]' o obszarze [AREA] m² została porzucona.
 
 Masz [RECLAIM_PERIOD] godzin na odzyskanie jej za 0L$ zanim zostanie wystawiona na sprzedaż każdemu.
 	</notification>
 	<notification name="ReleasedLandNoReclaim">
-		Działka &apos;[PARCEL_NAME]&apos; o obszarze [AREA] m² została porzucona.
+		Działka '[PARCEL_NAME]' o obszarze [AREA] m² została porzucona.
 
 Jest teraz dostępna do kupienia dla każdego.
 	</notification>
 	<notification name="AvatarRezNotification">
 		( [EXISTENCE] sekund w Second Life)
-Awatar &apos;[NAME]&apos; przestał/a być chmurą po [TIME] sekundach.
+Awatar '[NAME]' przestał/a być chmurą po [TIME] sekundach.
 	</notification>
 	<notification name="AvatarRezSelfBakedDoneNotification">
 		( [EXISTENCE] sekund w Second Life)
@@ -3299,28 +3299,28 @@ Wysłano aktualizację wyglądu po [TIME] sekundach.
 	</notification>
 	<notification name="AvatarRezCloudNotification">
 		( [EXISTENCE] sekund w Second Life )
-Awatar &apos;[NAME]&apos; stał się chmurą.
+Awatar '[NAME]' stał się chmurą.
 	</notification>
 	<notification name="AvatarRezArrivedNotification">
 		( [EXISTENCE] sekund w Second Life)
-Awatar &apos;[NAME]&apos; pojawił się.
+Awatar '[NAME]' pojawił się.
 	</notification>
 	<notification name="AvatarRezLeftCloudNotification">
 		( [EXISTENCE] sekund w Second Life )
-Awatar &apos;[NAME]&apos; pozostał [TIME] sekund chmurą.
+Awatar '[NAME]' pozostał [TIME] sekund chmurą.
 	</notification>
 	<notification name="AvatarRezEnteredAppearanceNotification">
 		( [EXISTENCE] sekund w Second Life )
-Awatar &apos;[NAME]&apos; rozpoczął edycję wyglądu.
+Awatar '[NAME]' rozpoczął edycję wyglądu.
 	</notification>
 	<notification name="AvatarRezLeftAppearanceNotification">
 		( [EXISTENCE] sekund w Second Life )
-Awatar &apos;[NAME]&apos; opuścił edycję wyglądu.
+Awatar '[NAME]' opuścił edycję wyglądu.
 	</notification>
 	<notification name="NoConnect">
 		Występuje problem z połączeniem [PROTOCOL] &lt;nolink&gt;[HOSTID]&lt;/nolink&gt;.
 Proszę sprawdź swoją sieć i ustawienia firewall.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="NoVoiceConnect">
 		Nie możemy połączyć się z serwerem głosowym:
 
@@ -3334,24 +3334,24 @@ Proszę sprawdź swoją sieć i ustawienia firewall.
 Wyłącz wszelkie funkcjonalności SIP ALG (Application Layer Gateway) w swoim routerze.
 
 Komunikacja głosowa nie będzie dostępna.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="NoVoiceConnect-GIAB">
 		Występuje problem z Twoim połączeniem głosowym.
 
 Komunikacja głosowa nie będzie dostępna.
 Proszę sprawdź swoją sieć i ustawienia firewall.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="AvatarRezLeftNotification">
 		( [EXISTENCE] sekund w Second Life)
-Awatar &apos;[NAME]&apos; pozostał w pełni załadowany.
+Awatar '[NAME]' pozostał w pełni załadowany.
 	</notification>
 	<notification name="AvatarRezSelfBakedTextureUploadNotification">
 		( [EXISTENCE] sekund w Second Life )
-Wstępnie przetworzone tekstury [RESOLUTION] dla &apos;[BODYREGION]&apos; zostały przesłane po [TIME] sekundach.
+Wstępnie przetworzone tekstury [RESOLUTION] dla '[BODYREGION]' zostały przesłane po [TIME] sekundach.
 	</notification>
 	<notification name="AvatarRezSelfBakedTextureUpdateNotification">
 		( [EXISTENCE] sekund w Second Life )
-Wstępnie przetworzone tekstury [RESOLUTION] zostały lokalnie zaktualizowane dla &apos;[BODYREGION]&apos; po [TIME] sekundach.
+Wstępnie przetworzone tekstury [RESOLUTION] zostały lokalnie zaktualizowane dla '[BODYREGION]' po [TIME] sekundach.
 	</notification>
 	<notification name="CannotUploadTexture">
 		Nie można przesłać tekstury.
@@ -3359,15 +3359,15 @@ Wstępnie przetworzone tekstury [RESOLUTION] zostały lokalnie zaktualizowane dl
 	</notification>
 	<notification name="LivePreviewUnavailable">
 		Nie można wyświetlić podglądu tej tekstury - jest niekopiowalna lub/oraz nietransferowalna.
-		<usetemplate ignoretext="Ostrzegaj, gdy podgląd na żywo nie może wyświetlić niekopiowalnych/nietransferowalnych tekstur" name="okignore" />
+		<usetemplate ignoretext="Ostrzegaj, gdy podgląd na żywo nie może wyświetlić niekopiowalnych/nietransferowalnych tekstur" name="okignore" yestext="OK" />
 	</notification>
 	<notification name="FacePasteFailed">
 		Wklejanie nie powiodło się. [REASON]
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="FacePasteTexturePermissions">
 		Zastosowano teksturę z ograniczonymi uprawnieniami, obiekt odziedziczy więc te uprawnienia.
 		<usetemplate ignoretext="Wklejanie: zastosowano teksturę z ograniczonymi uprawnieniami" name="notifyignore" />
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="ConfirmLeaveCall">
 		Czy jesteś pewien/pewna, że chcesz zakończyć rozmowę?
 		<usetemplate ignoretext="Potwierdź zanim rozmowa głosowa zostanie zakończona" name="okcancelignore" notext="Nie" yestext="Tak" />
@@ -3378,7 +3378,7 @@ To spowoduje również wyciszenie wszystkich Rezydentów, którzy dołączą pó
 do rozmowy nawet, jeśli ją zakończysz.
 
 Wyciszyć wszystkich?
-		<usetemplate ignoretext="Potwierdź zanim zostaną wyciszeni wszyscy uczestnicy rozmowy głosowej w grupie" name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź zanim zostaną wyciszeni wszyscy uczestnicy rozmowy głosowej w grupie" name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification label="Czat" name="HintChat">
 		W celu przyłączenia się do rozmowy zacznij pisać w poniższym polu czatu.
@@ -3387,11 +3387,11 @@ Wyciszyć wszystkich?
 		Aby wstać i opuścić pozycję siedzącą, kliknij przycisk Wstań.
 	</notification>
 	<notification label="Mów" name="HintSpeak">
-		Kliknij na przycisku &quot;Mów&quot; aby włączyć i wyłączyć Twój mikrofon.
+		Kliknij na przycisku "Mów" aby włączyć i wyłączyć Twój mikrofon.
 
 Kliknij w strzałkę aby zobaczyć panel kontroli głosu.
 
-Ukrycie przycisku &quot;Mów&quot; zdezaktywuje głos.
+Ukrycie przycisku "Mów" zdezaktywuje głos.
 	</notification>
 	<notification label="Odkrywaj Świat" name="HintDestinationGuide">
 		Cele podróży (Destination Guide) zawierają tysiące nowych miejsc do odkrycia. Wybierz lokalizację i teleportuj się, aby rozpocząć zwiedzanie.
@@ -3429,42 +3429,42 @@ Kliknij i przeciągnij gdziekolwiek aby obrócić widok.
 	</notification>
 	<notification name="SOCKS_NOT_PERMITTED">
 		Serwer proxy SOCKS 5 "[HOST]:[PORT]" odmawia połączenia, brak dostępu na podstawie zestawu reguł.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_CONNECT_ERROR">
 		Serwer proxy SOCKS 5 "[HOST]:[PORT]" odmawia połączenia, nie można otworzyć kanału TCP.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_NOT_ACCEPTABLE">
 		Serwer proxy SOCKS 5 "[HOST]:[PORT]" odmówił połączenia na ustawionym sposobie autoryzacji.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_AUTH_FAIL">
 		Serwer proxy SOCKS 5 "[HOST]:[PORT]" określił Twoje dane uwierzytelniające jako nieprawidłowe.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_UDP_FWD_NOT_GRANTED">
 		Serwer proxy SOCKS 5 "[HOST]:[PORT]" odmówił skojarzonego żądania UDP.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_HOST_CONNECT_FAILED">
 		Nie można połączyć z serwerem proxy SOCKS 5 "[HOST]:[PORT]".
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_UNKNOWN_STATUS">
 		Nieznany błąd proxy z serwerem "[HOST]:[PORT]".
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_INVALID_HOST">
 		Nieprawidłowy adres lub port proxy SOCKS "[HOST]:[PORT]".
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="SOCKS_BAD_CREDS">
 		Nieprawidłowy użytkownik lub hasło SOCKS 5.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PROXY_INVALID_HTTP_HOST">
 		Nieprawidłowy adres lub port proxy HTTP "[HOST]:[PORT]".
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="PROXY_INVALID_SOCKS_HOST">
 		Nieprawidłowy adres lub port proxy SOCKS "[HOST]:[PORT]".
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="ChangeProxySettings">
 		Ustawienia proxy zaczną obowiązywać po restarcie [APP_NAME].
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="AuthRequest">
-		Strona &apos;&lt;nolink&gt;[HOST_NAME]&lt;/nolink&gt;&apos; w domenie &apos;[REALM]&apos; wymaga nazwy użytkownika i hasła.
+		Strona '&lt;nolink&gt;[HOST_NAME]&lt;/nolink&gt;' w domenie '[REALM]' wymaga nazwy użytkownika i hasła.
 		<form name="form">
 			<input name="username" text="Nazwa użytkownika" />
 			<input name="password" text="Hasło" />
@@ -3518,25 +3518,25 @@ Kliknij i przeciągnij gdziekolwiek aby obrócić widok.
 	</notification>
 	<notification name="ConfirmHideUI">
 		Ta akcja ukryje wszystkie menu i przyciski. Aby je pokazać użyj skrótu [SHORTCUT] ponownie.
-		<usetemplate name="okcancelignore" notext="Anuluj" ignoretext="Potwierdź przed ukryciem interfejsu" />
+		<usetemplate name="okcancelignore" notext="Anuluj" ignoretext="Potwierdź przed ukryciem interfejsu" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_WarnOnPhantom">
 		Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy.
 
 Czy chcesz kontynuować?
-		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_MismatchOnRestricted">
 		Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQUESTED_TYPE]' ze względu na restrykcje zezwoleń zbioru części. Te zbiory części zostaną zamiast tego ustawione na '[RESTRICTED_TYPE]'.
 
 Czy chcesz kontynuować?
-		<usetemplate ignoretext="Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_MismatchOnVolume">
 		Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQUESTED_TYPE]', ponieważ kształt nie jest wypukły.
 
 Czy chcesz kontynuować?
-		<usetemplate ignoretext="Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione, ponieważ kształt nie jest wypukły." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione, ponieważ kształt nie jest wypukły." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_WarnOnPhantom_MismatchOnRestricted">
 		Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy.
@@ -3544,7 +3544,7 @@ Czy chcesz kontynuować?
 Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQUESTED_TYPE]' ze względu na restrykcje zezwoleń zbioru części. Te zbiory części zostaną zamiast tego ustawione na '[RESTRICTED_TYPE]'.
 
 Czy chcesz kontynuować?
-		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy, a inne nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy, a inne nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_WarnOnPhantom_MismatchOnVolume">
 		Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy.
@@ -3552,7 +3552,7 @@ Czy chcesz kontynuować?
 Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQUESTED_TYPE]', ponieważ kształt nie jest wypukły.
 
 Czy chcesz kontynuować?
-		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy, a inne nie mogą zostać ustawione, ponieważ kształt nie jest wypukły." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy, a inne nie mogą zostać ustawione, ponieważ kształt nie jest wypukły." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_MismatchOnRestricted_MismatchOnVolume">
 		Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQUESTED_TYPE]' ze względu na restrykcje zezwoleń zbioru części. Te zbiory części zostaną zamiast tego ustawione na '[RESTRICTED_TYPE]'.
@@ -3560,7 +3560,7 @@ Czy chcesz kontynuować?
 Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQUESTED_TYPE]', ponieważ kształt nie jest wypukły. Ich typ nie ulegnie zmianie.
 
 Czy chcesz kontynuować?
-		<usetemplate ignoretext="Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części i niewypukły kształt." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części i niewypukły kształt." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_WarnOnPhantom_MismatchOnRestricted_MismatchOnVolume">
 		Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy.
@@ -3570,11 +3570,11 @@ Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQU
 Niektóre z zaznaczonych zbiorów części nie mogą zostać ustawione na '[REQUESTED_TYPE]', ponieważ kształt nie jest wypukły. Ich typ nie ulegnie zmianie.
 
 Czy chcesz kontynuować?
-		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy, a inne nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części i niewypukły kształt." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Niektórym z zaznaczonych zbiorów części zostanie przełączony status Widmowy, a inne nie mogą zostać ustawione ze względu na restrykcje zezwoleń zbioru części i niewypukły kształt." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PathfindingLinksets_ChangeToFlexiblePath">
 		Wybrany obiekt ma wpływ na Navmesh. Dodanie elastyczności spowoduje usunięcie go z Navmesha.
-		<usetemplate ignoretext="Wybrany obiekt ma wpływ na Navmesh. Dodanie elastyczności spowoduje usunięcie go z Navmesha." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Wybrany obiekt ma wpływ na Navmesh. Dodanie elastyczności spowoduje usunięcie go z Navmesha." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<global name="UnsupportedGPU">
 		- Twoja karta graficzna nie spełnia minimalnych wymagań.
@@ -3587,7 +3587,7 @@ Czy chcesz kontynuować?
 	</global>
 	<global name="You can only set your 'Home Location' on your land or at a mainland Infohub.">
 		Jeśli jesteś właścicielem działki, to możesz ustawić na niej miejsce startu.
-W innym przypadku możesz poszukać na mapie miejsc oznaczonych jako &quot;Infohub&quot;.
+W innym przypadku możesz poszukać na mapie miejsc oznaczonych jako "Infohub".
 	</global>
 	<global name="You died and have been teleported to your home location">
 		Nastąpiła śmierć i teleportacja do Miejsca Startu.
@@ -3805,7 +3805,7 @@ Spróbuj ponownie za minutę.
 	</notification>
 	<notification name="TooMuchObjectInventorySelected">
 		Zbyt wiele obiektów z dużą zawartością zostało zaznaczonych. Zaznacz mniej obiektów i spróbuj ponownie.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="CantEnablePhysObjContributesToNav">
 		Nie można włączyć fizyki dla obiektu, który ma wpływ na Navmesh.
 	</notification>
@@ -4284,7 +4284,7 @@ Spróbuj zaznaczyć mniejszy obszar ziemi.
 	</notification>
 	<notification name="PreferenceChatClearLog">
 		Ta opcja usunie dzienniki poprzednich rozmów i wszelkie kopie zapasowe tego pliku.
-		<usetemplate ignoretext="Potwierdź, zanim usunę dzienniki poprzednich rozmów." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź, zanim usunę dzienniki poprzednich rozmów." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PreferenceControlsDefaults">
 		Czy chcesz przywrócić domyślne ustawienia klawiszy sterowania?
@@ -4292,18 +4292,18 @@ Spróbuj zaznaczyć mniejszy obszar ziemi.
 	</notification>
 	<notification name="PreferenceChatDeleteTranscripts">
 		Ta opcja usunie logi wszystkich poprzednich rozmów. Nie będzie to miało wpływu na listę rozmów odbytych w przeszłości. Wszystkie pliki z przyrostkami .txt oraz txt.backup w folderze [FOLDER] zostaną usunięte.
-		<usetemplate ignoretext="Potwierdź, zanim usunę logi rozmów." name="okcancelignore" notext="Anuluj" />
+		<usetemplate ignoretext="Potwierdź, zanim usunę logi rozmów." name="okcancelignore" notext="Anuluj" yestext="OK" />
 	</notification>
 	<notification name="PreferenceChatPathChanged">
 		Nie można przenieść plików. Przywrócono poprzednią ścieżkę.
-		<usetemplate ignoretext="Nie można przenieść plików. Przywrócono poprzednią ścieżkę." name="okignore" />
+		<usetemplate ignoretext="Nie można przenieść plików. Przywrócono poprzednią ścieżkę." name="okignore" yestext="OK" />
 	</notification>
 	<notification name="DefaultObjectPermissions">
 		Wystąpił problem z zapisywaniem domyślnych zezwoleń obiektu: [REASON]. Spróbuj ustawić je ponownie później.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="ChatHistoryIsBusyAlert">
 		Plik historii czatu jest w tej chwili przetwarzany przez poprzednią operację. Spróbuj ponownie za kilka minut lub wybierz czat innej osoby.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="AddPaymentMethod">
 		Na następnej stronie wybierz kwotę L$
 i kliknij przycisk składania zamówienia.
@@ -4332,7 +4332,7 @@ Będziesz mógł/a dodać metodę płatności w kasie.
 				[DESC] (nowe)
 			</input>
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="WLImportFail">
 		Nie można zaimportować starszych ustawień Windlight [NAME] z
@@ -4400,17 +4400,240 @@ Rozpakowywanie: [UNPACK_TIME]s [USIZE]KB
 		Nazwij nowy folder:
 		<form name="form">
 			<button name="Cancel" text="Anuluj" />
-		</form>
+		<button name="OK" text="OK" /></form>
 	</notification>
 	<notification name="SameFolderRequired">
 		Wybrane elementy muszą znajdować się w tym samym folderze.
-	</notification>
+	<usetemplate name="okbutton" yestext="OK" /></notification>
 	<notification name="RiggedMeshAttachedToHUD">
 		Dodatek o nazwie "[NAME]" dołączony do HUD "[POINT]" zawiera riggowany mesz.
 
 Riggowane mesze są przeznaczone do dodawania do samego awatara. Ani ty, ani nikt inny nie zobaczy tego obiektu.
 
 Jeśli chcesz zobaczyć ten obiekt, to usuń go i ponownie dołącz do punktu doczepienia na awatarze.
-		<usetemplate ignoretext="Ostrzegaj, gdy dodatek z riggowanym meszem jest dołączany do punktu HUD" name="okignore" />
+		<usetemplate ignoretext="Ostrzegaj, gdy dodatek z riggowanym meszem jest dołączany do punktu HUD" name="okignore" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="AdvancedLightingConfirm">Aby włączyć zaawansowane oświetlenie, musimy podnieść jakość do poziomu 4.<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" /></notification><notification name="ShadowsConfirm">Aby włączyć cienie, musimy podnieść jakość do poziomu 4.<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" /></notification><notification name="ConfirmLandBuy">
+Zamierzasz kupić teren. Spowoduje to:
+
+[ACTION]
+
+Kontynuować?
+<form name="form"><button name="OK" text="Kup" /><button name="Cancel" text="Anuluj" /></form></notification><notification name="ReclaimLandWarning">
+Zamierzasz ODZYSKAĆ działkę „[PARCEL]” ([AREA] m²).
+Jej właścicielem jest [OWNER]. Odzyskanie natychmiast odbiera mu tę działkę.
+
+Odzyskać tę działkę?
+<form name="form"><button name="OK" text="Odzyskaj działkę" /><button name="Cancel" text="Anuluj" /></form></notification><notification name="RemoveAutoReplaceList" label="Usuwanie listy autokorekty">
+Lista „[LIST_NAME]” zawiera wpisy w liczbie: [MAP_SIZE].
+
+Czy na pewno chcesz usunąć tę listę?
+<form name="form"><button name="DeleteList" text="Usuń" /><button name="Cancel" text="Anuluj" /></form></notification><notification name="SaveUIHueProfileAs" label="Zapisz profil barw interfejsu">Zapisz bieżące ustawienia suwaków barwy interfejsu jako profil kolorów:<form name="form"><button name="Cancel" text="Anuluj" /><button name="OK" text="OK" /></form></notification><notification name="RenameItem" label="Zmień nazwę wybranego przedmiotu">
+Wybierz nową nazwę dla:
+[NAME]
+<form name="form"><button name="Cancel" text="Anuluj" /><button name="OK" text="OK" /></form></notification><notification name="UsavedWearableChanges">Masz niezapisane zmiany.<usetemplate name="okcancelignore" yestext="Odrzuć" notext="Edytuj dalej" ignoretext="Potwierdź, zanim odrzucę niezapisane zmiany w częściach garderoby" /></notification><notification name="GroupLeaveConfirmMemberNoFee">
+Opuścić grupę „&lt;nolink&gt;[GROUP]&lt;/nolink&gt;”?
+Dołączenie do tej grupy nie jest obecnie płatne.
+<usetemplate name="okcancelbuttons" yestext="Opuść" notext="Anuluj" /></notification><notification name="ApplyInventoryToObject">
+Używasz przedmiotu z Szafy bez prawa kopiowania.
+Przedmiot zostanie przeniesiony do zawartości obiektu, a nie skopiowany.
+Przenieść przedmiot z Szafy?
+<usetemplate name="okcancelignore" notext="Anuluj" yestext="OK" ignoretext="Ostrzegaj mnie przed użyciem na obiekcie przedmiotów bez prawa kopiowania" /></notification><notification name="DeleteWornItems">
+Niektóre z przedmiotów, które chcesz usunąć, ma na sobie Twój awatar.
+Zdjąć te przedmioty z awatara?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Zdejmij i usuń" /></notification><notification name="DeleteThumbnail">Usunąć obraz tego przedmiotu? Nie można tego cofnąć.<usetemplate name="okcancelignore" yestext="Usuń" notext="Anuluj" ignoretext="Ostrzegaj, że miniatura zostanie trwale usunięta" /></notification><notification name="SaveMaterialAs" label="Zapisz materiał">Nazwij ten materiał:<form name="form"><button name="Cancel" text="Anuluj" /><button name="OK" text="OK" /></form></notification><notification name="UsavedMaterialChanges">Masz niezapisane zmiany.<form name="form"><button name="discard" text="Odrzuć zmiany" /><button name="keep" text="Edytuj dalej" /></form></notification><notification name="ConfirmLeaveAdhoc">Czy na pewno chcesz opuścić ten czat konferencyjny?<usetemplate name="okcancelignore" yestext="Tak" notext="Nie" ignoretext="Potwierdź, zanim opuszczę czat konferencyjny" /></notification><notification name="NewAOSet">
+Podaj nazwę nowego zestawu AO:
+(Nazwa może zawierać dowolne znaki ASCII z wyjątkiem ":" i "|")
+<form name="form"><button name="Cancel" text="Anuluj" /><button name="OK" text="OK" /></form></notification><notification name="RemoveAOSet">Usunąć zestaw AO "[AO_SET_NAME]" z listy?<usetemplate name="okcancelbuttons" yestext="Usuń" notext="Anuluj" /></notification><notification name="PreferenceQualityWithLowMemory">Twój system ma [TOTAL_MEM]MB pamięci, co może nie wystarczyć do działania przeglądarki na wyższych ustawieniach i może powodować problemy.<usetemplate name="okcancelbuttons" yestext="Kontynuuj" notext="Anuluj" /></notification><notification name="PromptMFATokenWithSave" label="Monituj o token usługi MFA">
+    [MESSAGE]
+    <form name="form"><button name="continue" text="Kontynuuj" /><button name="cancel" text="Anuluj" /><ignore name="ignore" text="Zapamiętaj ten komputer na 30 dni." /></form></notification><notification name="ConfirmOverwriteOutfit">
+To zastąpi przedmioty w
+wybranym stroju przedmiotami,
+które masz teraz na sobie.
+<usetemplate name="okcancelignore" yestext="Zapisz" notext="Anuluj" ignoretext="Potwierdzaj przed nadpisaniem stroju" /></notification><notification name="ClearInventoryThumbnailsWarning">
+Za chwilę usuniesz miniatury z przedmiotów Szafy na liście. Tej zmiany nie można cofnąć.
+
+Czy chcesz kontynuować?
+<usetemplate name="okcancelbuttons" yestext="Tak" notext="Nie" /></notification><notification name="WriteInventoryThumbnailsWarning">
+Za chwilę nadpiszesz miniatury części lub wszystkich przedmiotów Szafy na liście. Tej zmiany nie można cofnąć.
+
+Czy chcesz kontynuować?
+<usetemplate name="okcancelbuttons" yestext="Tak" notext="Nie" /></notification><notification name="ReflectionProbeApplied">OSTRZEŻENIE: Twój obiekt stał się sondą odbić.  Spowoduje to niejawną zmianę obiektu tak, aby naśladował swoją bryłę oddziaływania, i wprowadzi w nim nieodwracalne zmiany.  Czy chcesz kontynuować?<usetemplate name="okcancelignore" notext="Anuluj" yestext="OK" ignoretext="Wskazówki o sondach odbić" /></notification><notification name="WaterExclusionSurfacesWarning">Zaznaczenie pola ukrywania wody nadpisze wybraną teksturę, wypukłość i połysk.<usetemplate name="okcancelbuttons" yestext="Kontynuuj" notext="Anuluj" /></notification><notification name="S24PurgeTextureCache">
+To całkowicie wymaże dyskowy cache tekstur przy następnym uruchomieniu. Wszystkie tekstury trzeba będzie pobrać ponownie.
+
+Kontynuować?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="OK" /></notification><notification name="S24ClearRAMCacheConfirm">
+Wyczyścić cache RAM?
+
+Spowoduje to:
+• Zapisanie na dysk wpisów tekstur: [TEXTURE_ENTRIES] ([TEXTURE_MB] MB)
+• Natychmiastowe zwolnienie całej pamięci cache RAM
+• RESTART NIE JEST WYMAGANY
+
+Nowe tekstury będą w razie potrzeby ponownie wypełniać cache.
+
+Kontynuować?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Wyczyść cache RAM" /></notification><notification name="S24PurgeShaderCacheConfirm">
+To natychmiast usunie wszystkie pliki cache shaderów.
+
+Można to bezpiecznie zrobić w świecie, ale zdecydowanie zalecane jest ponowne zalogowanie, aby shadery zbudowały się od nowa bez błędów.
+
+Kontynuować?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Wyczyść cache shaderów" /></notification><notification name="S24PurgeRAMCacheConfirm">
+To natychmiast wyczyści KVRAM Cache (konfigurowalny przez użytkownika bufor tekstur w RAM).
+
+Ten cache przechowuje dane tekstur otrzymane z GPU, aby szybko dostarczyć je ponownie. Czyszczenie jest bezpieczne, ale chwilowo obniży wydajność, dopóki cache się nie odbuduje.
+
+Kontynuować?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Wyczyść cache RAM" /></notification><notification name="S24PurgeCEFCacheConfirm">
+To natychmiast usunie wszystkie zapisane dane przeglądarki internetowej.
+
+Można to bezpiecznie zrobić w świecie, ale zdecydowanie zalecane jest ponowne zalogowanie, aby cache odtworzył się bez błędów.
+
+Kontynuować?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Wyczyść cache CEF" /></notification><notification name="S24PurgeLogsConfirm">
+To usunie wszystkie pliki dzienników przy następnym uruchomieniu.
+
+Plików dzienników nie można usunąć, gdy przeglądarka działa, ponieważ są otwarte.
+
+Kontynuować?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="Usuń dzienniki" /></notification><notification name="S24FactoryResetConfirm">
+🔴 RESET FABRYCZNY - OSTATNIE OSTRZEŻENIE 🔴
+
+To NATYCHMIAST zamknie przeglądarkę i USUNIE:
+• WSZYSTKIE cache (tekstury, shadery, CEF)
+• WSZYSTKIE ustawienia użytkownika Kirstens S24 (settings.xml)
+• WSZYSTKIE dzienniki i zrzuty awaryjne
+• CAŁY folder AppData\Local\Kirstens S24
+• CAŁY folder AppData\Roaming\Kirstens S24
+
+[APP_NAME] będzie zachowywać się tak, jak przy PIERWSZYM uruchomieniu.
+
+Ta operacja jest wykonywana przez strażnika zamykania Ares.
+TEGO NIE MOŻNA COFNĄĆ.
+
+Czy na pewno?
+<usetemplate name="okcancelbuttons" notext="Anuluj" yestext="TAK, WYKONAJ RESET TERAZ" /></notification><notification name="GenericAlertOK">[MESSAGE]<usetemplate name="okbutton" yestext="OK" /></notification><notification name="CannotPasteFolderIntoSelf">Nie można wkleić folderu do niego samego ani do żadnego z jego podfolderów.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="KVBlackboxHitch">KVblackbox: klatka [FRAME] trwała [MS] ms - [VERDICT]</notification><notification name="InvalidKeystroke">
+Wprowadzono niedozwolony znak.
+[REASON].
+Wpisz poprawny tekst.
+</notification><notification name="ErrorEncodingImage">Nie udało się zakodować obrazu, przyczyna: [REASON]</notification><notification name="CouldNotBuyCurrency">[TITLE]
+[MESSAGE]<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ModelUploaderMissingPhysics">Brak biblioteki fizyki; niektóre funkcje ładowania modeli mogą nie działać lub działać nieprawidłowo.</notification><notification name="CannotUploadSnapshotEmailTooBig">
+Nie można załadować zdjęcia [FILE] z następującego powodu: [REASON]
+
+Plik może być za duży. Spróbuj zmniejszyć rozdzielczość lub jakość albo spróbuj ponownie później.
+</notification><notification name="CannotUploadSnapshotWebTooBig">
+Nie można załadować zdjęcia.
+
+Plik może być za duży. Spróbuj zmniejszyć rozdzielczość lub spróbuj ponownie później.
+</notification><notification name="CannotOpenFileTooBig">
+Nie można otworzyć pliku.
+
+Przeglądarce zabrakło pamięci podczas otwierania pliku. Plik może być za duży.
+</notification><notification name="KRLVStubHit">UWAGA! Wykryto polecenie RLVa: @[COMMAND] - nie jest jeszcze zaimplementowane w KRLV.</notification><notification name="KRLVControlAgeGate">Sterowanie KRLV jest dostępne tylko wtedy, gdy preferencja treści w przeglądarce jest ustawiona na Adult (General, Mature i Adult). Zmień to w Ustawieniach i spróbuj ponownie.</notification><notification name="KRLVControlPinWrong">Ten PIN jest nieprawidłowy.</notification><notification name="KRLVControlPinMismatch">Nowy PIN jest pusty lub oba wpisy się różnią.</notification><notification name="KRLVObjectClosedNeedConfirm">Zaznacz potwierdzenie przed przełączeniem na tryb zamknięty. W trybie zamkniętym obiekty spoza białej listy są ignorowane.</notification><notification name="KRLVObjectSelectSource">Najpierw wybierz polecenie w dzienniku poleceń z automatyczną odpowiedzią.</notification><notification name="KRLVObjectSelectEntry">Najpierw wybierz pozycję z listy.</notification><notification name="KRLVObjectNoSource">To polecenie nie ma użytecznego obiektu źródłowego ani właściciela, więc nie można go dodać do listy.</notification><notification name="KRLVControlPinSet">PIN do sterowania KRLV został ustawiony. Będzie wymagany przy każdym otwarciu okna Sterowanie KRLV.</notification><notification name="KRLVControlOwnerInvalid">To nie jest prawidłowy UUID. Skopiuj pełny UUID właściciela, np. z jego profilu.</notification><notification name="KRLVControlOwnerExists">Ten właściciel jest już na liście.</notification><notification name="KRLVControlOwnerTestSent">Wysłano testową wiadomość IM do wybranego właściciela.</notification><notification name="KRLVControlNoOwnerSelected">Najpierw wybierz właściciela z listy.</notification><notification name="KRLVControlPinRequired">Wpisz PIN w polu PIN na dole karty Komunikacja. PIN użyty do odblokowania okna nie jest tu przechowywany.</notification><notification name="KRLVControlSetPinFirst">Właścicieli można zmieniać tylko po ustawieniu PIN-u. Najpierw ustaw PIN na karcie Bezpieczeństwo.</notification><notification name="KRLVSafewordUsed">Użyto hasła bezpieczeństwa. Wszystkie ograniczenia KRLV zostały usunięte, a KRLV wyłączone. Twoi właściciele zostali powiadomieni. Twoja wiadomość została wysłana.</notification><notification name="KRLVSafewordSet">Hasło bezpieczeństwa zapisane. Wpisanie tych trzech słów, w tej kolejności, w dowolnym czacie lub IM usunie wszystkie ograniczenia i wyłączy KRLV.</notification><notification name="KRLVSafewordMismatch">Oba wpisy hasła bezpieczeństwa się różnią. Wpisz te same trzy słowa w obu polach.</notification><notification name="LandmarkLocationUnknown">Przeglądarka nie mogła ustalić położenia regionu. Region może być chwilowo niedostępny, został usunięty lub nie udało się wczytać landmarka.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ConfirmLandBuyChanged">Nic nie zostało kupione: działka lub cena zmieniła się w czasie podejmowania decyzji. Sprawdź okno i spróbuj ponownie.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ReclaimLandChanged">Niczego nie odzyskano: zaznaczona jest teraz inna działka.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="OutOfDiskSpace">W systemie brakuje miejsca na dysku. Zwolnij miejsce na komputerze lub wyczyść pamięć podręczną.</notification><notification name="ErrorMessage">[ERROR_MESSAGE]<usetemplate name="okbutton" yestext="OK" /></notification><notification name="InvalidTerrainAlphaNotFullyLoaded">
+Nie można ustawić tekstur regionu:
+Tekstura terenu [TEXTURE_NUM] nie jest w pełni wczytana, ale ze względu na głębię bitową [TEXTURE_BIT_DEPTH] przyjmuje się, że zawiera przezroczystość. Przezroczystość nie jest obecnie obsługiwana dla tekstur terenu.
+Jeśli tekstura [TEXTURE_NUM] jest nieprzezroczysta, poczekaj na jej pełne wczytanie i kliknij ponownie „Zastosuj”.
+Kanał alpha jest obsługiwany tylko dla materiałów terenu (PBR Metallic Roughness), gdy alphaMode="MASK" i doubleSided=false.
+</notification><notification name="InvalidTerrainAlpha">
+Nie można ustawić tekstur regionu:
+Tekstura terenu [TEXTURE_NUM] zawiera przezroczystość. Przezroczystość nie jest obecnie obsługiwana dla tekstur terenu.
+Zastąp teksturę [TEXTURE_NUM] nieprzezroczystym obrazem RGB i kliknij ponownie „Zastosuj”.
+Kanał alpha jest obsługiwany tylko dla materiałów terenu (PBR Metallic Roughness), gdy alphaMode="MASK" i doubleSided=false.
+</notification><notification name="InvalidTerrainMaterialNotLoaded">
+Nie można ustawić materiałów regionu:
+Materiał terenu [MATERIAL_NUM] nie jest wczytany.
+Poczekaj na wczytanie materiału lub zastąp materiał [MATERIAL_NUM] prawidłowym materiałem.
+</notification><notification name="InvalidTerrainMaterialLoadFailed">
+Nie można ustawić materiałów regionu:
+Nie udało się wczytać materiału terenu [MATERIAL_NUM].
+Zastąp materiał [MATERIAL_NUM] prawidłowym materiałem.
+</notification><notification name="InvalidTerrainMaterialDoubleSided">
+Nie można ustawić materiałów regionu:
+Materiał terenu [MATERIAL_NUM] jest dwustronny. Materiały dwustronne nie są obecnie obsługiwane dla terenu PBR.
+Zastąp materiał [MATERIAL_NUM] materiałem z doubleSided=false.
+</notification><notification name="InvalidTerrainMaterialAlphaMode">
+Nie można ustawić materiałów regionu:
+Materiał terenu [MATERIAL_NUM] używa nieobsługiwanego trybu alphaMode="[MATERIAL_ALPHA_MODE]".
+Zastąp materiał [MATERIAL_NUM] materiałem z alphaMode="OPAQUE" lub alphaMode="MASK".
+</notification><notification name="CantModifyContentInNoModTask">Nie masz praw do modyfikowania zawartości tego obiektu<usetemplate name="okbutton" yestext="OK" /></notification><notification name="RegionTPAccessBlocked_NotifyAdultsOnly">Region, który próbujesz odwiedzić, ma klasyfikację [REGIONMATURITY_CAP], która nie jest dostępna dla Twojego typu konta.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="CantDeleteRequiredClothing">
+Niektóre z przedmiotów, które chcesz usunąć, to wymagane warstwy garderoby (skórka, kształt, włosy, oczy).
+Musisz zastąpić te warstwy, zanim je usuniesz.
+<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ThumbnailDimentionsLimit">Dozwolone są tylko kwadratowe obrazy o boku od 64 do 256 pikseli.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ThumbnailInsufficientPermissions">Jako miniatury można przypisać tylko obrazy z prawem kopiowania i transferu.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ThumbnailOutfitPhoto">Aby dodać obraz do stroju, użyj okna galerii strojów albo kliknij folder stroju prawym przyciskiem myszy i wybierz „Obraz...”<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ThumbnailSelectionTooLarge">Jednocześnie można zmienić najwyżej 50 miniatur.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="CantLinkNotecard">Musisz zapisać notę przed utworzeniem linku do niej.</notification><notification name="CantLinkMaterial">Musisz zapisać materiał przed utworzeniem linku do niego.</notification><notification name="InventoryLimitReachedAIS">Wystąpiły problemy z Twoją Szafą. Skontaktuj się z pomocą techniczną.</notification><notification name="InventoryLimitReachedAISAlert">Wystąpiły problemy z Twoją Szafą. Skontaktuj się z pomocą techniczną.</notification><notification name="ChatterBoxSessionEventError">[EVENT]
+[REASON]<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ExternalEditorServerStarted">Serwer zewnętrznego edytora uruchomiony na porcie [PORT].</notification><notification name="ExternalEditorServerFailed">Nie udało się uruchomić serwera zewnętrznego edytora na porcie [PORT].</notification><notification name="ExternalEditorServerStopped">Serwer zewnętrznego edytora zatrzymany.</notification><notification name="MaterialMissing">Brak materiału w bazie danych.</notification><notification name="MaterialNoPermissions">Nie masz praw do przeglądania tego materiału.</notification><notification name="MaterialImagesWereScaled">
+Co najmniej jedną teksturę w tym materiale przeskalowano, aby mieściła się w dozwolonych limitach.
+Wymiary tekstur muszą być potęgami dwójki i nie mogą przekraczać [MAX_SIZE]x[MAX_SIZE] pikseli.
+<usetemplate name="okignore" yestext="OK" ignoretext="Ostrzegaj, jeśli tekstury będą skalowane podczas ładowania." /></notification><notification name="UnableToLoadMaterial">
+Nie można wczytać materiału.
+Spróbuj ponownie.
+<usetemplate name="okbutton" yestext="OK" /></notification><notification name="MissingMaterialCaps">Brak połączenia z regionem obsługującym materiały.</notification><notification name="CantSelectReflectionProbe">Umieszczono sondę odbić, ale opcja „Wybieraj sondy odbić” jest wyłączona. Aby móc wybierać sondy odbić, zaznacz Buduj &gt; Opcje &gt; Wybieraj sondy odbić.<usetemplate name="okignore" yestext="OK" ignoretext="Ostrzegaj, gdy wybieranie sond odbić jest wyłączone." /></notification><notification name="VoiceEffectsNotSupported">
+Ta przeglądarka nie obsługuje modyfikacji głosu.
+Więcej informacji o innych narzędziach do modyfikacji głosu znajdziesz w [[FAQ_URL] tym artykule].
+<usetemplate name="okignore" yestext="OK" ignoretext="Ostrzegaj, że modyfikacje głosu nie są obsługiwane" /></notification><notification name="SnapshotSavedToComputer">
+Zrzut ekranu zapisano w:
+[FILEPATH]
+
+Kliknij, aby otworzyć folder.
+</notification><notification name="NearbyVoiceMutedByModerator">
+Moderator wyciszył Twój czat głosowy.
+Osoby w tym miejscu nie usłyszą Cię, gdy będziesz mówić.
+</notification><notification name="NearbyVoiceUnmutedByModerator">Osoby w tym miejscu mogą teraz słyszeć Twój czat głosowy.</notification><notification name="CannotLoad">
+Nie można wczytać: [WHAT].
+[REASON]
+</notification><notification name="CannotUploadMaterial">Nie można załadować pliku materiału. Plik może być uszkodzony, mieć nieobsługiwany format lub zawierać nieprawidłowe dane. Sprawdź, czy używasz prawidłowego pliku GLTF/GLB z poprawnymi definicjami materiałów.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="InvalidMaterialName">Wpisz niepustą nazwę</notification><notification name="LivePreviewUnavailablePBR">Nie można wyświetlić podglądu tego materiału, ponieważ nie ma on prawa kopiowania, transferu i/lub modyfikacji.<usetemplate name="okignore" yestext="OK" ignoretext="Ostrzegaj, że podgląd na żywo nie jest dostępny dla materiałów bez prawa kopiowania, transferu i/lub modyfikacji" /></notification><notification name="FailedToApplyTextureNoCopyToMultiple">Nie udało się nałożyć tekstury. Nie można nałożyć tekstury bez prawa kopiowania na wiele obiektów.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="FailedToApplyGLTFNoCopyToMultiple">Nie udało się nałożyć materiału GLTF. Nie można nałożyć materiału bez prawa kopiowania na wiele obiektów.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="NewAOCantContainNonASCII">
+Nie można utworzyć nowego zestawu AO "[AO_SET_NAME]".
+Nazwa może zawierać tylko znaki ASCII, z wyjątkiem ":" i "|".
+<usetemplate name="okbutton" yestext="OK" /></notification><notification name="RenameAOMustBeASCII">
+Nie można zmienić nazwy zestawu AO "[AO_SET_NAME]".
+Nazwa może zawierać tylko znaki ASCII, z wyjątkiem ":" i "|".
+<usetemplate name="okbutton" yestext="OK" /></notification><notification name="AOForeignItemsFound">Animation overrider znalazł co najmniej jeden obiekt, który nie należał do konfiguracji. Sprawdź w folderze "Zagubione i odnalezione", jakie obiekty przeniesiono z konfiguracji animation overridera.</notification><notification name="AOImportComplete">Import notki animation overridera zakończony!</notification><notification name="AOImportSetAlreadyExists">Zestaw animacji o tej nazwie już istnieje.</notification><notification name="AOImportPermissionDenied">Brak wystarczających praw do odczytu notki.</notification><notification name="AOImportCreateSetFailed">Błąd podczas tworzenia importowanego zestawu.</notification><notification name="AOImportDownloadFailed">Nie można pobrać notki.</notification><notification name="AOImportNoText">Notka jest pusta lub nie można jej odczytać.</notification><notification name="AOImportNoFolder">Nie znaleziono folderu, z którego można odczytać animacje.</notification><notification name="AOImportNoStatePrefix">Wiersz [LINE] notki nie ma prawidłowego przedrostka stanu [ .</notification><notification name="AOImportNoValidDelimiter">Wiersz [LINE] notki nie ma prawidłowego ogranicznika ] .</notification><notification name="AOImportStateNameNotFound">Nie znaleziono stanu o nazwie [NAME].</notification><notification name="AOImportAnimationNotFound">Nie znaleziono animacji [NAME]. Upewnij się, że znajduje się w tym samym folderze co importowana notka.</notification><notification name="AOImportInvalid">Notka nie zawiera żadnych użytecznych danych. Przerywanie importu.</notification><notification name="AOImportRetryCreateSet">Nie można utworzyć folderu importu dla zestawu animacji [NAME]. Ponawianie próby ...</notification><notification name="AOImportAbortCreateSet">Nie można utworzyć folderu importu dla zestawu animacji [NAME]. Rezygnacja.</notification><notification name="AOImportLinkFailed">Nie udało się utworzyć linku do animacji "[NAME]"!</notification><notification name="LocalGLTFVerifyFail">
+Próbowano dodać nieprawidłowy lub nieczytelny materiał GLTF [FNAME], którego nie można otworzyć ani zdekodować.
+Próbę anulowano.
+</notification><notification name="NowOwnObjectInv">Jesteś teraz właścicielem obiektu [OBJECT_NAME], który został umieszczony w Twojej Szafie.</notification><notification name="PreferenceChatDeleteTranscriptsBusy">Nie można teraz usunąć zapisów rozmów - być może usuwanie już trwa. Spróbuj ponownie za chwilę.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="ChatServiceHistoryDeleteFailed">Nie udało się bezpiecznie usunąć części lokalnej historii. Historia pozostanie ukryta, dopóki usuwanie zapisów rozmów się nie powiedzie.</notification><notification name="OutfitPhotoLoadError">[REASON]<usetemplate name="okbutton" yestext="OK" /></notification><notification name="AutoAdjustHDRSky">Edytujesz niebo bez HDR, które zostało automatycznie przekonwertowane na HDR. Aby usunąć HDR i mapowanie tonów, ustaw Reflection Probe Ambiance na zero.<usetemplate name="okignore" yestext="OK" ignoretext="Ostrzeżenie o dostosowaniu nieba HDR" /></notification><notification name="GLTFOpenSelection">Musisz zaznaczyć obiekt, który posłuży jako uchwyt dla podglądanego zasobu GLTF.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="GLTFLoadFailed">Nie udało się wczytać pliku GLTF.  Szczegóły w dzienniku.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="GLTFSaveFailed">Nie udało się zapisać pliku GLTF.  Szczegóły w dzienniku.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="GLTFSaveSelection">Musisz zaznaczyć obiekt, z którym powiązany jest zasób GLTF.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="GLTFUploadSelection">Musisz zaznaczyć obiekt, z którym powiązany jest wyłącznie lokalny zasób GLTF.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="GLTFUploadInProgress">Trwa przesyłanie.  Spróbuj ponownie później.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="NoSupportGLTFShader">Sceny GLTF nie są jeszcze obsługiwane na Twojej karcie graficznej.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="WaterExclusionNoMaterial">Nie można zastosować materiału do powierzchni wykluczającej wodę.</notification><notification name="ImageUploadResized">Rozmiar przesyłanej tekstury zmieniono z [ORIGINAL_WIDTH]x[ORIGINAL_HEIGHT] na [NEW_WIDTH]x[NEW_HEIGHT], aby zmieścić się w maksymalnym rozmiarze [MAX_WIDTH]x[MAX_HEIGHT] pikseli.<usetemplate name="okignore" yestext="OK" ignoretext="Zmieniono rozmiar przesyłanego obrazu" /></notification><notification name="ReflectionSettingsReset">Ustawienia odbić przywrócono do domyślnych. Zmiany zadziałają natychmiast.</notification><notification name="S24TextureCacheWillPurge">Cache tekstur zostanie wyczyszczony po ponownym uruchomieniu [APP_NAME].</notification><notification name="S24PurgeRAMCache">Cache tekstur w RAM zostanie wyczyszczony po ponownym uruchomieniu [APP_NAME]. Może to pomóc rozwiązać problemy z wczytywaniem tekstur.</notification><notification name="S24NoRAMCacheEnabled">
+Obecnie nie jest włączony żaden cache RAM.
+
+Aby korzystać z cache RAM, włącz:
+• TextureCacheUseRAMBuffer w ustawieniach Debug Settings
+
+Zmiany ustawień cache RAM zadziałają po ponownym uruchomieniu przeglądarki.
+</notification><notification name="S24RAMCacheCleared">
+✓ Cache RAM wyczyszczony pomyślnie!
+
+Wszystkie zmienione wpisy zapisano na dysk, a pamięć zwolniono. Cache zapełni się ponownie automatycznie w miarę potrzeb.
+</notification><notification name="S24BakeBrdfLutSuccess">
+BRDF LUT wygenerowano i zapisano w app_settings/luts/brdflut_512.bin.
+
+Jeśli zmieniono obliczenia w genbrdflutF.hlsl, dostarcz ten plik ponownie razem z kompilacją - każda instalacja wczytuje ten gotowy zasób zamiast uruchamiać ten shader.
+<usetemplate name="okbutton" yestext="OK" /></notification><notification name="S24BakeBrdfLutFailure">Generowanie BRDF LUT nie powiodło się - szczegóły w dzienniku (znacznik "BrdfLut"). Istniejący gotowy zasób, jeśli jest, pozostał bez zmian.<usetemplate name="okbutton" yestext="OK" /></notification><notification name="S24ShaderCachePurged">
+✓ Cache shaderów wyczyszczony pomyślnie!
+
+Wszystkie pliki shaderów usunięto. Shadery zbudują się automatycznie przy następnym uruchomieniu przeglądarki.
+
+⚠ Dla najlepszych efektów zalecane ponowne zalogowanie.
+</notification><notification name="S24RAMCachePurged">
+✓ KVRAM Cache wyczyszczony pomyślnie!
+
+Pasywny bufor tekstur opróżniono. Wydajność wróci do normy, gdy cache zapełni się podczas gry.
+</notification><notification name="S24CEFCachePurged">
+✓ Dane przeglądarki internetowej wyczyszczone pomyślnie!
+
+Wszystkie zapisane dane usunięto. Wtyczki mediów odtworzą je w miarę potrzeb.
+
+⚠ Dla najlepszych efektów zalecane ponowne zalogowanie.
+</notification><notification name="S24LogsWillPurge">
+Pliki dzienników zostaną usunięte po ponownym uruchomieniu [APP_NAME].
+
+Wszystkie dzienniki, znaczniki i zrzuty awaryjne zostaną usunięte przed rozpoczęciem nowej sesji.
+</notification><notification name="S24FactoryResetScheduled">
+🔴 ROZPOCZĘTO RESET FABRYCZNY 🔴
+
+Przeglądarka zostanie teraz zamknięta.
+
+Podczas zamykania strażnik Ares:
+• Usunie AppData\Local\Kirstens S24
+• Usunie AppData\Roaming\Kirstens S24
+
+Szukaj w pliku dziennika komunikatów "ARES FACTORY RESET".
+
+Następne uruchomienie będzie całkowicie czystym, pierwszym uruchomieniem.
+</notification></notifications>

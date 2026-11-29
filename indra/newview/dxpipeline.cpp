@@ -57,7 +57,7 @@
 // Viewer/application headers
 #include "gltfscenemanager.h" // LL::GLTFSceneManager - renderGLTFObjects()
 #include "krlvcamera.h" // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
-#include "kveffects.h"
+#include "kveffectsgpu.h"
 #include "lllightconstants.h" // LIGHT_FADE_TIME - calcNearbyLights()/setupHWLights()
 #include "llagentcamera.h" // gAgentCamera - generateSunShadow()
 #include "llappviewer.h"
@@ -1764,40 +1764,27 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
                 }
             }
 
-            // OpenCL post-fx effects (kveffects.cpp): mirrors GL's
-            // renderFinalize() "apply effects before final draw" block.
-            // updateEffectMask()/effectsMask are normally refreshed by GL's
-            // renderFinalize() body, which never runs under DX_RENDER, so
-            // both must be called/read from here instead. No
-            // glFinish()-equivalent needed before the read:
-            // DXReadback::readPixels()'s Map(D3D11_MAP_READ) is already a
-            // synchronous GPU/CPU coherence point.
+            // KV post-fx effects (kveffectsgpu.cpp): mirrors GL's renderFinalize() "apply effects before final draw"
+            // block. updateEffectMask()/effectsMask are normally refreshed by GL's renderFinalize() body, which never
+            // runs under DX_RENDER, so both must be called/read from here instead.
             //
-            // S24: !gCubeSnapshot mirrors DoF's existing gate just above -
-            // the motion blur stage (kveffects.cpp) keeps a persistent cross-frame
-            // OpenCL history buffer, which would otherwise blend unrelated,
-            // discontinuous-orientation cube faces together during a
-            // multi-face capture (360 capture, reflection probes).
+            // S24: the effects are in-engine GPU passes between the two post targets, so the frame never goes back to
+            // the CPU. !gCubeSnapshot mirrors DoF's existing gate just above - the motion blur stage keeps a persistent
+            // cross-frame history, which would otherwise blend unrelated, discontinuous-orientation cube faces together
+            // during a multi-face capture (360 capture, reflection probes). If a pass failed to build (logged when the
+            // shaders load) the effects are skipped.
             updateEffectMask();
-            if (effectsMask != 0 && !gCubeSnapshot)
+            if (effectsMask != 0 && !gCubeSnapshot && KVEffectsGPU::ready(effectsMask))
             {
-                ID3D11Texture2D* effects_tex = sourceBuffer->getColorTexture(0);
-                if (effects_tex)
-                {
-                    int width = sourceBuffer->getWidth();
-                    int height = sourceBuffer->getHeight();
-
-                    // S24 : one read back, the enabled effects chained, one write back (was one round trip per effect)
-                    ImageProcessor::applyEffectsChainGPU(effects_tex, width, height, effectsMask);
-                }
+                KVEffectsGPU::apply(pipeline, sourceBuffer, targetBuffer, effectsMask);
             }
 
             // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/
             // @camdrawalphamax/@camdrawcolor - a real HLSL shader pass
-            // (unlike the OpenCL block above, this needs the scene depth
-            // buffer, which kveffects' color-only pipeline never touches
+            // (unlike the KV effects above, this needs the scene depth
+            // buffer, which their colour-only passes never touch
             // - see krlv/README.md's Camera section). Runs after the
-            // OpenCL effects and before presentFinal(), same insertion
+            // KV effects and before presentFinal(), same insertion
             // point, same src/dst ping-pong idiom every other pass in
             // this block already uses.
             {
@@ -3070,21 +3057,14 @@ void DXPipeline::gammaCorrect(LLPipeline& pipeline, DXRenderTarget* src, DXRende
 void DXPipeline::applyCAS(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTarget* dst)
 {
     static LLCachedControl<F32> cas_sharpness(gSavedSettings, "RenderCASSharpness", 0.4f);
-    if (cas_sharpness == 0.0f || !gCASProgram.isComplete() || !gCASLegacyGammaProgram.isComplete())
+    if (cas_sharpness == 0.0f || !gCASProgram.isComplete())
     {
         DXPipeline::copyRenderTarget(pipeline, src, dst);
         return;
     }
 
+    // S24: CASF.hlsl has no gamma variants (the old legacy-gamma program compiled to byte-identical bytecode)
     LLHLSLShader* sharpen_shader = &gCASProgram;
-    static LLCachedControl<bool> should_auto_adjust(gSavedSettings, "RenderSkyAutoAdjustLegacy", false);
-
-    LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
-    bool legacy_gamma = psky->getReflectionProbeAmbiance(should_auto_adjust) == 0.f;
-    if (legacy_gamma)
-    {
-        sharpen_shader = &gCASLegacyGammaProgram;
-    }
 
     // Bind setup:
     dst->bindTarget();
@@ -3458,20 +3438,13 @@ bool DXPipeline::applyFSR1Easu(LLPipeline& pipeline, DXRenderTarget* src, U32 de
 bool DXPipeline::applyFSR1RcasToBoundTarget(LLPipeline& pipeline, DXRenderTarget* src)
 {
     static LLCachedControl<F32> rcas_sharpness(gSavedSettings, "RenderFSR1Sharpness", 0.4f);
-    if (rcas_sharpness() == 0.0f || !gFSR1RcasProgram.isComplete() || !gFSR1RcasLegacyGammaProgram.isComplete())
+    if (rcas_sharpness() == 0.0f || !gFSR1RcasProgram.isComplete())
     {
         return false;
     }
 
+    // S24: RCASF.hlsl has no gamma variants (the old legacy-gamma program compiled to byte-identical bytecode)
     LLHLSLShader* sharpen_shader = &gFSR1RcasProgram;
-    static LLCachedControl<bool> should_auto_adjust(gSavedSettings, "RenderSkyAutoAdjustLegacy", false);
-
-    LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
-    bool legacy_gamma = psky->getReflectionProbeAmbiance(should_auto_adjust) == 0.f;
-    if (legacy_gamma)
-    {
-        sharpen_shader = &gFSR1RcasLegacyGammaProgram;
-    }
 
     sharpen_shader->bind();
 
@@ -7186,7 +7159,7 @@ namespace
 
 // static
 // S24: polls every pending per-attachment GPU profile query, non-blocking. Called once per
-// frame from LLFloaterPerformance::draw() while the floater exists - cheap no-op when the
+// frame from S24 Tune-Up's draw while the window exists - cheap no-op when the
 // map is empty (the common case: the floater is closed or no attachment is mid-measurement).
 void DXPipeline::pollAttachmentProfiles()
 {
@@ -9997,6 +9970,8 @@ void DXPipeline::clearReferences(LLPipeline& pipeline)
 {
     sCull = NULL;
     pipeline.mGroupSaveQ1.clear();
+    // [S24] postSort() refills this every frame with beacons open; also drops the LLFace pointers.
+    pipeline.mHighlightFaces.clear();
 }
 
 // static
@@ -13371,6 +13346,9 @@ void DXPipeline::releaseScreenBuffers(LLPipeline& pipeline)
     // freed before doAllocateScreenBuffer()'s retry-at-smaller-resolution
     // loop (which this is called from) has to compete for memory.
     pipeline.mFSR1EasuBuffer.release();
+
+    // S24: the KV effects' motion blur history and edge glow scratch targets follow the screen size too
+    KVEffectsGPU::releaseTargets();
 }
 
 void DXPipeline::releaseSunShadowTarget(LLPipeline& pipeline, U32 index)

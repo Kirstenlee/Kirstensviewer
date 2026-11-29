@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater
- legacy_header_height="18"
  can_minimize="false"
- height="484"
+ height="508"
  layout="topleft"
  name="buy land"
  help_topic="buy_land"
  single_instance="true"
  title="BUY LAND"
  width="740">
+    <kv_pick_view
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="0"
+     width="740"
+     height="508"
+     mouse_opaque="false"
+     name="deal_view" />
     <floater.string
      name="can_resell">
         May be resold.
@@ -193,7 +201,7 @@ supports [AMOUNT2] objects
      left="440"
      name="region_name_label"
      right="550"
-     top="21"
+     top="33"
      width="60"
      word_wrap="true">
         Region:
@@ -353,7 +361,7 @@ supports [AMOUNT2] objects
      layout="topleft"
      name="covenant_timestamp_text"
      right="-15"
-     top="175"
+     top="187"
      width="281"
      word_wrap="true" />
     <text_editor
@@ -367,7 +375,7 @@ supports [AMOUNT2] objects
      max_length="65535"
      name="covenant_editor"
      right="725"
-     top="192"
+     top="204"
      width="271"
      word_wrap="true">
         Loading...
@@ -388,7 +396,7 @@ supports [AMOUNT2] objects
      layout="topleft"
      left="16"
      name="info_image"
-     top="28"
+     top="40"
      width="180" />
     <text
      type="string"
@@ -399,7 +407,7 @@ supports [AMOUNT2] objects
      layout="topleft"
      left="204"
      name="info_parcel_label"
-     top="30"
+     top="42"
      width="48">
         Parcel:
     </text>
@@ -477,7 +485,7 @@ sold with objects
      layout="topleft"
      left="16"
      name="info_action"
-     top="166"
+     top="178"
      width="350">
         Buying this land will:
     </text>
@@ -501,7 +509,7 @@ sold with objects
      left="72"
      name="error_message"
      right="435"
-     top="208"
+     top="220"
      width="215"
      word_wrap="true">
         Something ain&apos;t right.
@@ -536,7 +544,7 @@ sold with objects
      left="72"
      name="account_action"
      right="438"
-     top="200"
+     top="212"
      width="218"
      wrap="true">
         Upgrade you to premium membership.
@@ -592,7 +600,7 @@ sold with objects
      left="72"
      name="land_use_action"
      right="438"
-     top="279"
+     top="291"
      width="218"
      wrap="true">
         Increase your monthly land use fees to US$ 40/month.
@@ -671,7 +679,7 @@ This parcel is 512 m² of land.
      layout="topleft"
      left="170"
      name="currency_amt"
-     top="424"
+     top="436"
      width="80">
         1000
     </line_editor>
@@ -687,7 +695,7 @@ This parcel is 512 m² of land.
      layout="topleft"
      left="260"
      name="currency_est"
-     top="425"
+     top="437"
      width="178">
         for approx. [LOCAL_AMOUNT]
     </text>
@@ -709,7 +717,7 @@ This parcel is 512 m² of land.
      layout="topleft"
      left="70"
      name="buy_btn"
-     top="460"
+     top="480"
      width="100" />
     <check_box
      follows="bottom|left"
@@ -727,6 +735,6 @@ This parcel is 512 m² of land.
      layout="topleft"
      left="-90"
      name="cancel_btn"
-     top="454"
+     top="480"
      width="80" />
 </floater>

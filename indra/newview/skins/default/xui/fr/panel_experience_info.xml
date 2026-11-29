@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="panel_experience_info">
-	<text name="title" value="Profil de l’expérience"/>
+	<text name="title" value="Profil de l’expérience" />
 	<scroll_container name="xp_scroll">
 		<panel name="scrolling_panel">
 			<layout_stack>
 				<layout_panel>
-					<text name="experience_title" value="Kyle’s Superhero RPG"/>
+					<text name="experience_title" value="Kyle’s Superhero RPG" />
 				</layout_panel>
 				<layout_panel name="location panel">
 					<text name="Location">
@@ -14,8 +14,8 @@
 					<text name="LocationTextText">
 						quelque part
 					</text>
-					<button label="Téléportation" name="teleport_btn"/>
-					<button label="Carte" name="map_btn"/>
+					<button label="Téléportation" name="teleport_btn" />
+					<button label="Carte" name="map_btn" />
 				</layout_panel>
 				<layout_panel name="marketplace panel">
 					<text name="Location">
@@ -38,9 +38,9 @@
 					<text name="OwnerText">
 						Kyle
 					</text>
-					<button label="Modifier" name="edit_btn"/>
+					<button label="Modifier" name="edit_btn" />
 				</layout_panel>
 			</layout_stack>
-		</panel>
+		<layout_stack name="ls1"><layout_panel name="location panel"><button name="teleport_btn" label="Téléporter" /><button name="map_btn" label="Carte" /><text name="Location">Endroit :</text></layout_panel><layout_panel name="details panel"><text name="ContentRating">Catégorie :</text><text name="ContentRatingText">Adulte</text><text name="Owner">Propriétaire :</text><button name="edit_btn" label="Modifier" /></layout_panel><layout_panel name="marketplace panel"><text name="Location">Boutique sur la Place du marché :</text></layout_panel></layout_stack></panel>
 	</scroll_container>
 </panel>

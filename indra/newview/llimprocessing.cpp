@@ -41,7 +41,7 @@
 #include "llnotifications.h"
 #include "llnotificationsutil.h"
 #include "llnotificationmanager.h"
-#include "llpanelgroup.h"
+#include "kvgroup.h"
 #include "llregex.h"
 #include "llregionhandle.h"
 #include "llsdserialize.h"
@@ -350,6 +350,16 @@ static void god_message_name_cb(const LLAvatarName& av_name, LLChat chat, std::s
     {
         nearby_chat->addMessage(chat);
     }
+}
+
+// [S24] Bucket text up to the first NUL or 'size'; the bucket need not be terminated.
+static std::string bucket_to_string(const U8* bucket, S32 size)
+{
+    if (!bucket || size <= 0)
+    {
+        return std::string();
+    }
+    return std::string(bucket, std::find(bucket, bucket + size, '\0'));
 }
 
 static bool parse_lure_bucket(const std::string& bucket,
@@ -723,11 +733,20 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                     typedef boost::tokenizer<boost::char_separator<char> > tokenizer;
                     boost::char_separator<char> sep("|", "", boost::keep_empty_tokens);
                     tokenizer tokens(str_bucket, sep);
-                    tokenizer::iterator iter = tokens.begin();
+                    // asset type | wearable type if applicable, otherwise asset type | name
+                    const std::vector<std::string> fields(tokens.begin(), tokens.end());
 
-                    asset_type = (LLAssetType::EType)(atoi((*(iter++)).c_str()));
-                    iter++; // wearable type if applicable, otherwise asset type
-                    item_name = std::string((*(iter++)).c_str());
+                    if (fields.size() >= 3)
+                    {
+                        asset_type = (LLAssetType::EType)(atoi(fields[0].c_str()));
+                        item_name = std::string(fields[2].c_str());
+                    }
+                    else
+                    {
+                        // [S24] Short bucket: show the notice without an attachment.
+                        LL_WARNS("Messaging") << "Malformed group notice binary bucket" << LL_ENDL;
+                        has_inventory = false;
+                    }
                 }
             }
             else
@@ -851,7 +870,11 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
             if (IM_GROUP_NOTICE_REQUESTED == dialog)
             {
 
-                LLPanelGroup::showNotice(subj, mes, group_id, has_inventory, item_name, info);
+                // the offer that comes with a notice is declined when no window is showing it
+                if (!LLFloaterKVGroup::showNotice(group_id, subj, mes, has_inventory, item_name, info))
+                {
+                    if (info) { info->forceResponse(IOR_DECLINE); }
+                }
             }
             else
             {
@@ -945,12 +968,12 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                     // still might be able to figure out the type... even though the offer is not retrievable.
 
                     // Should be safe to remove once DRTSIM-451 fully deploys
-                    std::string str_bucket(reinterpret_cast<char *>(binary_bucket));
+                    std::string str_bucket = bucket_to_string(binary_bucket, binary_bucket_size);
                     std::string str_type(str_bucket.substr(0, str_bucket.find('|')));
 
                     std::stringstream type_convert(str_type);
 
-                    S32 type;
+                    S32 type = 0; // [S24] an empty bucket leaves it unwritten
                     type_convert >> type;
 
                     // We could try AT_UNKNOWN which would be more accurate, but that causes an auto decline
@@ -1176,7 +1199,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                     name,
                     buffer,
                     IM_OFFLINE == offline,
-                    ll_safe_string((char*)binary_bucket),
+                    bucket_to_string(binary_bucket, binary_bucket_size),
                     IM_SESSION_INVITE,
                     parent_estate_id,
                     region_id,
@@ -1203,7 +1226,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                     name,
                     buffer,
                     (IM_OFFLINE == offline),
-                    ll_safe_string((char*)binary_bucket),   // session name
+                    bucket_to_string(binary_bucket, binary_bucket_size),   // session name
                     IM_SESSION_INVITE,
                     parent_estate_id,
                     region_id,

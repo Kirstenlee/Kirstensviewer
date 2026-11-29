@@ -19,4 +19,4 @@
 	<icon name="permission_online_icon" tool_tip="Ten Znajomy widzi Ciebie kiedy jesteś obecny/a w SL" />
 	<button name="info_btn" tool_tip="Więcej informacji" />
 	<button name="profile_btn" tool_tip="Zobacz profil" />
-</panel>
+<output_monitor name="speaking_indicator" tool_tip="Głośność głosu" /><string name="FormatMinutes">[COUNT]min</string></panel>

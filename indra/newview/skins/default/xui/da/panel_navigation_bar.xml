@@ -1,18 +1,18 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="navigation_bar">
 	<panel name="navigation_panel">
-		<pull_button name="back_btn" tool_tip="Gå tilbage til min forrige lokation"/>
-		<pull_button name="forward_btn" tool_tip="Gå en lokation fremad"/>
-		<button name="home_btn" tool_tip="Teleport til min hjemme lokation"/>
-		<location_input label="Lokation" name="location_combo"/>
+		<pull_button name="back_btn" tool_tip="Gå tilbage til min forrige lokation" />
+		<pull_button name="forward_btn" tool_tip="Gå en lokation fremad" />
+		<button name="home_btn" tool_tip="Teleport til min hjemme lokation" />
+		<location_input label="Lokation" name="location_combo" />
 		<search_combo_box label="Søg" name="search_combo_box" tool_tip="Søg">
-			<combo_editor label="Søg [SECOND_LIFE]" name="search_combo_editor"/>
+			<combo_editor label="Søg [SECOND_LIFE]" name="search_combo_editor" />
 		</search_combo_box>
 	</panel>
 	<favorites_bar name="favorite" tool_tip="Træk landemærker hertil for at få hurtig adgang til dine favoritsteder i Second Life!">
 		<label name="favorites_bar_label" tool_tip="Træk landemærker hertil for at få hurtig adgang til dine favoritsteder i Second Life!">
 			Favoritter
 		</label>
-		<chevron_button name="&gt;&gt;" tool_tip="Søg mere af mine favoritter"/>
+		<chevron_button name="&gt;&gt;" tool_tip="Søg mere af mine favoritter" />
 	</favorites_bar>
-</panel>
+<layout_stack name="nvp_stack"><layout_panel name="navigation_layout_panel"><panel name="navigation_panel"><location_input name="location_combo" label="Lokation" /><pull_button name="back_btn" tool_tip="Gå tilbage til den forrige placering" /><pull_button name="forward_btn" tool_tip="Gå en placering frem" /><button name="home_btn" tool_tip="Teleportér til mit hjem" /></panel></layout_panel><layout_panel name="favorites_layout_panel"><button name="landmarks_btn" tool_tip="Mine landemærker" /><favorites_bar name="favorite" tool_tip="Træk landemærker hertil for hurtig adgang til dine yndlingssteder i Second Life!"><label name="favorites_bar_label" tool_tip="Træk landemærker hertil for hurtig adgang til dine yndlingssteder i Second Life!">Steder, du gemmer på din favoritbjælke, vises her.</label><more_button name="&gt;&gt;" tool_tip="Vis flere af mine favoritter">More ▼</more_button></favorites_bar></layout_panel></layout_stack><button name="kv_topbar_options" tool_tip="Indstillinger for topbjælken" /></panel>

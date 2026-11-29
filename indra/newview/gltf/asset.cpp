@@ -1001,20 +1001,39 @@ bool Image::prepImpl(Asset& asset, const LLUUID& id)
     }
     else if (mBufferView != INVALID_INDEX)
     { // embedded in a buffer, load the texture from the buffer
+        // [S24] indices and byte range come from the file, check before use
+        if (mBufferView < 0 || (size_t)mBufferView >= asset.mBufferViews.size())
+        {
+            LL_WARNS("GLTF") << "Failed to load image, invalid bufferView index: " << mName << LL_ENDL;
+            return false;
+        }
         BufferView& bufferView = asset.mBufferViews[mBufferView];
+        if (bufferView.mBuffer < 0 || (size_t)bufferView.mBuffer >= asset.mBuffers.size())
+        {
+            LL_WARNS("GLTF") << "Failed to load image, invalid buffer index: " << mName << LL_ENDL;
+            return false;
+        }
         Buffer& buffer = asset.mBuffers[bufferView.mBuffer];
+        if (bufferView.mByteOffset < 0 || bufferView.mByteLength < 0 ||
+            (S64)bufferView.mByteOffset + (S64)bufferView.mByteLength > (S64)buffer.mData.size())
+        {
+            LL_WARNS("GLTF") << "Failed to load image, bufferView out of range: " << mName << LL_ENDL;
+            return false;
+        }
         if (mLoadIntoTexturePipe)
         {
             U8* data = buffer.mData.data() + bufferView.mByteOffset;
             mTexture = LLViewerTextureManager::getFetchedTextureFromMemory(data, bufferView.mByteLength, mMimeType);
-        }
-        else if (mTexture.isNull() && mLoadIntoTexturePipe)
-        {
-            LL_WARNS("GLTF") << "Failed to load image from buffer:" << LL_ENDL;
-            LL_WARNS("GLTF") << "  image: " << mName << LL_ENDL;
-            LL_WARNS("GLTF") << "  mimeType: " << mMimeType << LL_ENDL;
 
-            return false;
+            // [S24] null if the image data cannot be loaded
+            if (mTexture.isNull())
+            {
+                LL_WARNS("GLTF") << "Failed to load image from buffer:" << LL_ENDL;
+                LL_WARNS("GLTF") << "  image: " << mName << LL_ENDL;
+                LL_WARNS("GLTF") << "  mimeType: " << mMimeType << LL_ENDL;
+
+                return false;
+            }
         }
     }
     else if (!asset.mFilename.empty() && !mUri.empty())

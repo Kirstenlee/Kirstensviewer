@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="floaterpreferencesviewadvanced" title="POSICIÓN DE LA CAMARA"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floaterpreferencesviewadvanced" title="POSICIÓN DE LA CÁMARA"><text name="camera_offset_lbl">Desfase de la cámara:</text><text name="focus_offset_lbl">Desfase del foco:</text><text name="offset_scale_lbl">Escala del desfase de cámara:</text></floater>

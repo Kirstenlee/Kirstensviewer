@@ -1,22 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="beacons" title="PEJLELYS">
 	<panel name="beacons_panel">
 		<text name="label_show">
 			Vis :
 		</text>
-		<check_box label="Pejlelys" name="beacons"/>
-		<check_box label="Fremhævninger" name="highlights"/>
-		<text name="beacon_width_label" tool_tip="Pejlelys bredde">
+		<check_box label="Pejlelys" name="beacons" />
+		<check_box label="Fremhævninger" name="highlights" />
+		<text name="beacon_width_label" tool_tip="Pejlelysbredde">
 			Bredde:
 		</text>
 		<text name="label_objects">
 			For disse objekter:
 		</text>
-		<check_box label="Fysisk" name="physical"/>
-		<check_box label="Scriptet" name="scripted"/>
-		<check_box label="Kun berøring" name="touch_only"/>
-		<check_box label="Lydkilder" name="sounds"/>
-		<check_box label="Partikel kilder" name="particles"/>
-		<check_box label="Medie kilder" name="moapbeacon"/>
-	</panel>
+		<check_box label="Fysisk" name="physical" />
+		<check_box label="Scriptet" name="scripted" />
+		<check_box label="Kun berøring" name="touch_only" />
+		<check_box label="Lydkilder" name="sounds" />
+		<check_box label="Partikelkilder" name="particles" />
+		<check_box label="Mediekilder" name="moapbeacon" />
+	<text name="label_direction">Vis retning til:</text><check_box name="sun" label="Sol" /><check_box name="moon" label="Måne" /></panel>
 </floater>

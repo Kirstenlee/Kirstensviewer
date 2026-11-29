@@ -57,7 +57,6 @@
 #include "llfloaterabout.h"
 #include "llfavoritesbar.h"
 #include "llfloaterpreferencesgraphicsadvanced.h"
-#include "llfloaterperformance.h"
 #include "llfloatersidepanelcontainer.h"
 #include "llfloaterimsession.h"
 #include "llgamecontrol.h"
@@ -69,8 +68,8 @@
 #include "llnotificationsutil.h"
 #include "llnotificationtemplate.h"
 #include "llpanellogin.h"
-#include "llpanelpreferencegamecontrol.h"
-#include "llpanelvoicedevicesettings.h"
+#include "kvprefspage.h"
+#include "llfloaterkvprefs.h"
 #include "llradiogroup.h"
 #include "llsearchcombobox.h"
 #include "llsky.h"
@@ -124,9 +123,37 @@
 #include "llinventoryfunctions.h"
 
 #include "llsearchableui.h"
-#include "llperfstats.h"
 
 const F32 BANDWIDTH_UPDATER_TIMEOUT = 0.5f;
+
+static bool handleBandwidthChanged(const LLSD& newvalue)
+{
+    gViewerThrottle.setMaxBandwidth((F32) newvalue.asReal());
+    return true;
+}
+
+// S24 : the bandwidth setting reaches the viewer's throttle once it has stopped changing for a moment
+class LLBandwidthUpdater : public LLEventTimer
+{
+public:
+    LLBandwidthUpdater(F32 period) : LLEventTimer(period) { mEventTimer.stop(); }
+    void update(const LLSD& new_value)
+    {
+        mNewValue = new_value;
+        mEventTimer.start();
+    }
+
+protected:
+    bool tick() override
+    {
+        handleBandwidthChanged(mNewValue);
+        mEventTimer.stop();
+        return false;
+    }
+
+private:
+    LLSD mNewValue;
+};
 char const* const VISIBILITY_DEFAULT = "default";
 char const* const VISIBILITY_HIDDEN = "hidden";
 
@@ -276,18 +303,10 @@ public:
     {
         if (params.size() < 1) return false;
 
-        LLFloaterPreference* prefsfloater = dynamic_cast<LLFloaterPreference*>
-            (LLFloaterReg::showInstance("preferences"));
-
-        if (prefsfloater)
+        // S24 : the Keyboard page of S24 Preferences
+        if (LLFloaterKVPrefs* kvprefs = dynamic_cast<LLFloaterKVPrefs*>(LLFloaterReg::showInstance("kv_preferences")))
         {
-            // find 'controls' panel and bring it the front
-            LLTabContainer* tabcontainer = prefsfloater->getChild<LLTabContainer>("pref core");
-            LLPanel* panel = prefsfloater->getChild<LLPanel>("controls");
-            if (tabcontainer && panel)
-            {
-                tabcontainer->selectTabPanel(panel);
-            }
+            kvprefs->showGroup(8);
         }
 
         return true;
@@ -309,18 +328,10 @@ public:
     {
         if (params.size() < 1) return false;
 
-        LLFloaterPreference* prefsfloater = dynamic_cast<LLFloaterPreference*>
-            (LLFloaterReg::showInstance("preferences"));
-
-        if (prefsfloater)
+        // S24 : the Game Controller page of S24 Preferences
+        if (LLFloaterKVPrefs* kvprefs = dynamic_cast<LLFloaterKVPrefs*>(LLFloaterReg::showInstance("kv_preferences")))
         {
-            // find 'controls' panel and bring it the front
-            LLTabContainer* tabcontainer = prefsfloater->getChild<LLTabContainer>("pref core");
-            LLPanel* panel = prefsfloater->getChild<LLPanel>("game_control");
-            if (tabcontainer && panel)
-            {
-                tabcontainer->selectTabPanel(panel);
-            }
+            kvprefs->showGroup(9);
         }
 
         return true;
@@ -338,11 +349,8 @@ std::string LLFloaterPreference::sSkin = "";
 LLFloaterPreference::LLFloaterPreference(const LLSD& key)
     : LLFloater(key),
     mGotPersonalInfo(false),
-    mLanguageChanged(false),
-    mAvatarDataInitialized(false),
-    mSearchDataDirty(true)
+    mAvatarDataInitialized(false)
 {
-    LLConversationLog::instance().addObserver(this);
 
     //Build Floater is now Called from  LLFloaterReg::add("preferences", "floater_preferences.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterPreference>);
 
@@ -353,62 +361,25 @@ LLFloaterPreference::LLFloaterPreference(const LLSD& key)
         registered_dialog = true;
     }
 
-    mCommitCallbackRegistrar.add("Pref.Cancel",             boost::bind(&LLFloaterPreference::onBtnCancel, this, _2));
-    mCommitCallbackRegistrar.add("Pref.OK",                 boost::bind(&LLFloaterPreference::onBtnOK, this, _2));
 
-    mCommitCallbackRegistrar.add("Pref.ClearCache",             boost::bind(&LLFloaterPreference::onClickClearCache, this));
-    mCommitCallbackRegistrar.add("Pref.WebClearCache",          boost::bind(&LLFloaterPreference::onClickBrowserClearCache, this));
-    mCommitCallbackRegistrar.add("Pref.SetCache",               boost::bind(&LLFloaterPreference::onClickSetCache, this));
-    mCommitCallbackRegistrar.add("Pref.ResetCache",             boost::bind(&LLFloaterPreference::onClickResetCache, this));
-    mCommitCallbackRegistrar.add("Pref.ClickSkin",              boost::bind(&LLFloaterPreference::onClickSkin, this,_1, _2));
-    mCommitCallbackRegistrar.add("Pref.SelectSkin",             boost::bind(&LLFloaterPreference::onSelectSkin, this));
-    mCommitCallbackRegistrar.add("Pref.SetSounds",              boost::bind(&LLFloaterPreference::onClickSetSounds, this));
-    mCommitCallbackRegistrar.add("Pref.ClickEnablePopup",       boost::bind(&LLFloaterPreference::onClickEnablePopup, this));
-    mCommitCallbackRegistrar.add("Pref.ClickDisablePopup",      boost::bind(&LLFloaterPreference::onClickDisablePopup, this));
-    mCommitCallbackRegistrar.add("Pref.LogPath",                boost::bind(&LLFloaterPreference::onClickLogPath, this));
-    mCommitCallbackRegistrar.add("Pref.RenderExceptions",       boost::bind(&LLFloaterPreference::onClickRenderExceptions, this));
-    mCommitCallbackRegistrar.add("Pref.AutoAdjustments",         boost::bind(&LLFloaterPreference::onClickAutoAdjustments, this));
-    mCommitCallbackRegistrar.add("Pref.HardwareDefaults",       boost::bind(&LLFloaterPreference::setHardwareDefaults, this));
-    mCommitCallbackRegistrar.add("Pref.AvatarImpostorsEnable",  boost::bind(&LLFloaterPreference::onAvatarImpostorsEnable, this));
-    mCommitCallbackRegistrar.add("Pref.UpdateIndirectMaxNonImpostors", boost::bind(&LLFloaterPreference::updateMaxNonImpostors, this));
-    mCommitCallbackRegistrar.add("Pref.UpdateIndirectMaxComplexity",    boost::bind(&LLFloaterPreference::updateMaxComplexity, this));
-    mCommitCallbackRegistrar.add("Pref.RenderOptionUpdate",     boost::bind(&LLFloaterPreference::onRenderOptionEnable, this));
-    mCommitCallbackRegistrar.add("Pref.WindowedMod",            boost::bind(&LLFloaterPreference::onCommitWindowedMode, this));
-    mCommitCallbackRegistrar.add("Pref.UpdateSliderText",       boost::bind(&LLFloaterPreference::refreshUI,this));
-    mCommitCallbackRegistrar.add("Pref.QualityPerformance",     boost::bind(&LLFloaterPreference::onChangeQuality, this, _2));
-    mCommitCallbackRegistrar.add("Pref.applyUIColor",           boost::bind(&LLFloaterPreference::applyUIColor, this ,_1, _2));
-    mCommitCallbackRegistrar.add("Pref.getUIColor",             boost::bind(&LLFloaterPreference::getUIColor, this ,_1, _2));
-    mCommitCallbackRegistrar.add("Pref.MaturitySettings",       boost::bind(&LLFloaterPreference::onChangeMaturity, this));
-    mCommitCallbackRegistrar.add("Pref.BlockList",              boost::bind(&LLFloaterPreference::onClickBlockList, this));
-    mCommitCallbackRegistrar.add("Pref.Proxy",                  boost::bind(&LLFloaterPreference::onClickProxySettings, this));
-    mCommitCallbackRegistrar.add("Pref.TranslationSettings",    boost::bind(&LLFloaterPreference::onClickTranslationSettings, this));
-    mCommitCallbackRegistrar.add("Pref.AutoReplace",            boost::bind(&LLFloaterPreference::onClickAutoReplace, this));
-    mCommitCallbackRegistrar.add("Pref.PermsDefault",           boost::bind(&LLFloaterPreference::onClickPermsDefault, this));
-    mCommitCallbackRegistrar.add("Pref.RememberedUsernames",    boost::bind(&LLFloaterPreference::onClickRememberedUsernames, this));
-    mCommitCallbackRegistrar.add("Pref.SpellChecker",           boost::bind(&LLFloaterPreference::onClickSpellChecker, this));
-    mCommitCallbackRegistrar.add("Pref.Advanced",               boost::bind(&LLFloaterPreference::onClickAdvanced, this));
 	// S24
-    mCommitCallbackRegistrar.add("Pref.KVTweaks",               boost::bind(&LLFloaterPreference::onCLickKVTweaks, this));
 
     sSkin = gSavedSettings.getString("SkinCurrent");
 
-    mCommitCallbackRegistrar.add("Pref.ClickActionChange",      boost::bind(&LLFloaterPreference::onClickActionChange, this));
 
     gSavedSettings.getControl("NameTagShowUsernames")->getCommitSignal()->connect(boost::bind(&handleNameTagOptionChanged,  _2));
     gSavedSettings.getControl("NameTagShowFriends")->getCommitSignal()->connect(boost::bind(&handleNameTagOptionChanged,  _2));
     gSavedSettings.getControl("UseDisplayNames")->getCommitSignal()->connect(boost::bind(&handleDisplayNamesOptionChanged,  _2));
 
     gSavedSettings.getControl("AppearanceCameraMovement")->getCommitSignal()->connect(boost::bind(&handleAppearanceCameraMovementChanged,  _2));
-    gSavedSettings.getControl("WindLightUseAtmosShaders")->getCommitSignal()->connect(boost::bind(&LLFloaterPreference::onAtmosShaderChange, this));
 
     LLAvatarPropertiesProcessor::getInstance()->addObserver( gAgent.getID(), this );
 
-    mComplexityChangedSignal = gSavedSettings.getControl("RenderAvatarMaxComplexity")->getCommitSignal()->connect(boost::bind(&LLFloaterPreference::updateComplexityText, this));
     mImpostorsChangedSignal = gSavedSettings.getControl("RenderAvatarMaxNonImpostors")->getSignal()->connect(boost::bind(&LLFloaterPreference::updateIndirectMaxNonImpostors, this, _2));
 
-    mCommitCallbackRegistrar.add("Pref.ClearLog",               boost::bind(&LLConversationLog::onClearLog, &LLConversationLog::instance()));
-    mCommitCallbackRegistrar.add("Pref.DeleteTranscripts",      boost::bind(&LLFloaterPreference::onDeleteTranscripts, this));
-    mCommitCallbackRegistrar.add("UpdateFilter", boost::bind(&LLFloaterPreference::onUpdateFilterTerm, this, false)); // <FS:ND/> Hook up for filtering
+    mBandwidthUpdater = new LLBandwidthUpdater(BANDWIDTH_UPDATER_TIMEOUT);
+    mBandwidthChangedSignal = gSavedSettings.getControl("ThrottleBandwidthKBPS")->getSignal()->connect(boost::bind(&LLBandwidthUpdater::update, mBandwidthUpdater, _2));
+
 #ifdef LL_DISCORD
     gSavedSettings.getControl("EnableDiscord")->getCommitSignal()->connect(boost::bind(&LLAppViewer::updateDiscordActivity));
     gSavedSettings.getControl("ShowDiscordActivityDetails")->getCommitSignal()->connect(boost::bind(&LLAppViewer::updateDiscordActivity));
@@ -425,14 +396,14 @@ void LLFloaterPreference::processProperties( void* pData, EAvatarProcessorType t
         {
             mAllowPublish = (bool)(pAvatarData->flags & AVATAR_ALLOW_PUBLISH);
             mAvatarDataInitialized = true;
-            getChild<LLUICtrl>("online_searchresults")->setValue(mAllowPublish);
+            mAllowPublishNow = mAllowPublish;
         }
     }
 }
 
 void LLFloaterPreference::saveAvatarProperties( void )
 {
-    const bool allowPublish = getChild<LLUICtrl>("online_searchresults")->getValue();
+    const bool allowPublish = mAllowPublishNow;
 
     if ((LLStartUp::getStartupState() == STATE_STARTED)
         && mAvatarDataInitialized
@@ -481,54 +452,13 @@ void LLFloaterPreference::saveAvatarPropertiesCoro(const std::string cap_url, bo
 
 bool LLFloaterPreference::postBuild()
 {
-    mDeleteTranscriptsBtn = getChild<LLButton>("delete_transcripts");
-
-    mEnabledPopups = getChild<LLScrollListCtrl>("enabled_popups");
-    mDisabledPopups = getChild<LLScrollListCtrl>("disabled_popups");
-    mEnablePopupBtn = getChild<LLButton>("enable_this_popup");
-    mDisablePopupBtn = getChild<LLButton>("disable_this_popup");
-
     gSavedSettings.getControl("ChatFontSize")->getSignal()->connect(boost::bind(&LLFloaterIMSessionTab::processChatHistoryStyleUpdate, false));
 
     gSavedSettings.getControl("ChatFontSize")->getSignal()->connect(boost::bind(&LLViewerChat::signalChatFontChanged));
 
-    gSavedSettings.getControl("ChatBubbleOpacity")->getSignal()->connect(boost::bind(&LLFloaterPreference::onNameTagOpacityChange, this, _2));
 
     gSavedSettings.getControl("PreferredMaturity")->getSignal()->connect(boost::bind(&LLFloaterPreference::onChangeMaturity, this));
 
-    gSavedSettings.getControl("RenderAvatarComplexityMode")->getSignal()->connect(
-        [this](LLControlVariable* control, const LLSD& new_val, const LLSD& old_val)
-        {
-            onChangeComplexityMode(new_val);
-        });
-
-    gSavedPerAccountSettings.getControl("ModelUploadFolder")->getSignal()->connect(boost::bind(&LLFloaterPreference::onChangeModelFolder, this));
-    gSavedPerAccountSettings.getControl("PBRUploadFolder")->getSignal()->connect(boost::bind(&LLFloaterPreference::onChangePBRFolder, this));
-    gSavedPerAccountSettings.getControl("TextureUploadFolder")->getSignal()->connect(boost::bind(&LLFloaterPreference::onChangeTextureFolder, this));
-    gSavedPerAccountSettings.getControl("SoundUploadFolder")->getSignal()->connect(boost::bind(&LLFloaterPreference::onChangeSoundFolder, this));
-    gSavedPerAccountSettings.getControl("AnimationUploadFolder")->getSignal()->connect(boost::bind(&LLFloaterPreference::onChangeAnimationFolder, this));
-
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    if (!tabcontainer->selectTab(gSavedSettings.getS32("LastPrefTab")))
-        tabcontainer->selectFirstTab();
-
-    getChild<LLUICtrl>("cache_location")->setEnabled(false); // make it read-only but selectable (STORM-227)
-    std::string cache_location = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, "");
-    setCacheLocation(cache_location);
-
-    getChild<LLUICtrl>("log_path_string")->setEnabled(false); // make it read-only but selectable
-
-    mLanguageCombobox = getChild<LLComboBox>("language_combobox");
-    mLanguageCombobox->setCommitCallback(boost::bind(&LLFloaterPreference::onLanguageChange, this));
-    mTimeFormatCombobox = getChild<LLComboBox>("time_format_combobox");
-    mTimeFormatCombobox->setCommitCallback(boost::bind(&LLFloaterPreference::onTimeFormatChange, this));
-
-    getChild<LLComboBox>("FriendIMOptions")->setCommitCallback(boost::bind(&LLFloaterPreference::onNotificationsChange, this,"FriendIMOptions"));
-    getChild<LLComboBox>("NonFriendIMOptions")->setCommitCallback(boost::bind(&LLFloaterPreference::onNotificationsChange, this,"NonFriendIMOptions"));
-    getChild<LLComboBox>("ConferenceIMOptions")->setCommitCallback(boost::bind(&LLFloaterPreference::onNotificationsChange, this,"ConferenceIMOptions"));
-    getChild<LLComboBox>("GroupChatOptions")->setCommitCallback(boost::bind(&LLFloaterPreference::onNotificationsChange, this,"GroupChatOptions"));
-    getChild<LLComboBox>("NearbyChatOptions")->setCommitCallback(boost::bind(&LLFloaterPreference::onNotificationsChange, this,"NearbyChatOptions"));
-    getChild<LLComboBox>("ObjectIMOptions")->setCommitCallback(boost::bind(&LLFloaterPreference::onNotificationsChange, this,"ObjectIMOptions"));
 
     // if floater is opened before login set default localized do not disturb message
     if (LLStartUp::getStartupState() < STATE_STARTED)
@@ -536,148 +466,57 @@ bool LLFloaterPreference::postBuild()
         gSavedPerAccountSettings.setString("DoNotDisturbModeResponse", LLTrans::getString("DoNotDisturbModeResponseDefault"));
     }
 
-    // set 'enable' property for 'Clear log...' button
-    changed();
 
-    LLLogChat::getInstance()->setSaveHistorySignal(boost::bind(&LLFloaterPreference::onLogChatHistorySaved, this));
-
-    LLSliderCtrl* fov_slider = getChild<LLSliderCtrl>("camera_fov");
-    fov_slider->setMinValue(LLViewerCamera::getInstance()->getMinView());
-    fov_slider->setMaxValue(LLViewerCamera::getInstance()->getMaxView());
-
-    bool enable_complexity = gSavedSettings.getS32("RenderAvatarComplexityMode") != LLVOAvatar::AV_RENDER_ONLY_SHOW_FRIENDS;
-    getChild<LLSliderCtrl>("IndirectMaxComplexity")->setEnabled(enable_complexity);
-
-    // Hook up and init for filtering
-    mFilterEdit = getChild<LLSearchEditor>("search_prefs_edit");
-    mFilterEdit->setKeystrokeCallback(boost::bind(&LLFloaterPreference::onUpdateFilterTerm, this, false));
-
-    // Load and assign label for 'default language'
-    std::string user_filename = gDirUtilp->getExpandedFilename(LL_PATH_DEFAULT_SKIN, "default_languages.xml");
-    std::map<std::string, std::string> labels;
-    if (loadFromFilename(user_filename, labels))
-    {
-        std::string system_lang = gSavedSettings.getString("SystemLanguage");
-        std::map<std::string, std::string>::iterator iter = labels.find(system_lang);
-        if (iter != labels.end())
-        {
-            mLanguageCombobox->add(iter->second, LLSD("default"), ADD_TOP, true);
-        }
-        else
-        {
-            LL_WARNS() << "Language \"" << system_lang << "\" is not in default_languages.xml" << LL_ENDL;
-            mLanguageCombobox->add("System default", LLSD("default"), ADD_TOP, true);
-        }
-    }
-    else
-    {
-        LL_WARNS() << "Failed to load labels from " << user_filename << ". Using default." << LL_ENDL;
-        mLanguageCombobox->add("System default", LLSD("default"), ADD_TOP, true);
-    }
-
-#ifndef LL_DISCORD
-    LLPanel* panel = getChild<LLPanel>("privacy_preferences_discord");
-    getChild<LLTabContainer>("privacy_tab_container")->removeTabPanel(panel);
-#endif
+    // S24 : the Advanced Graphics window is built hidden, as the Graphics tab used to do, so graphics presets can read its settings
+    LLFloaterReg::showInstance("prefs_graphics_advanced");
+    LLFloaterReg::hideInstance("prefs_graphics_advanced");
+    LLPresetsManager::getInstance()->createMissingDefault(PRESETS_GRAPHIC);
 
     return true;
 }
 
-void LLFloaterPreference::updateDeleteTranscriptsButton()
-{
-    // S24: a ChatService-synced resident may have no local transcript file at all.
-    const bool history_exists =
-        LLLogChat::transcriptFilesExist() || LLChatServiceHistory::localHistoryExists();
-    mDeleteTranscriptsBtn->setEnabled(!mDeleteTranscriptsPending && history_exists);
-}
-
-void LLFloaterPreference::onDoNotDisturbResponseChanged()
-{
-    // set "DoNotDisturbResponseChanged" true if user edited message differs from default, false otherwise
-    bool response_changed_flag =
-            LLTrans::getString("DoNotDisturbModeResponseDefault")
-                    != getChild<LLUICtrl>("do_not_disturb_response")->getValue().asString();
-
-    gSavedPerAccountSettings.setBOOL("DoNotDisturbResponseChanged", response_changed_flag );
-}
-
 LLFloaterPreference::~LLFloaterPreference()
 {
-    LLConversationLog::instance().removeObserver(this);
     if (LLAvatarPropertiesProcessor::instanceExists())
     {
         LLAvatarPropertiesProcessor::getInstance()->removeObserver(gAgent.getID(), this);
     }
-    mComplexityChangedSignal.disconnect();
+    mBandwidthChangedSignal.disconnect();
+    delete mBandwidthUpdater;
     mImpostorsChangedSignal.disconnect();
 }
 
-void LLFloaterPreference::draw()
-{
-    bool has_first_selected = (mDisabledPopups->getFirstSelected()!=NULL);
-    mEnablePopupBtn->setEnabled(has_first_selected);
-
-    has_first_selected = (mEnabledPopups->getFirstSelected()!=NULL);
-    mDisablePopupBtn->setEnabled(has_first_selected);
-
-    LLFloater::draw();
-}
-
+// S24 : the graphics settings as they stand, for Cancel in the Advanced Graphics window
 void LLFloaterPreference::saveSettings()
 {
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    for (LLView* view : *tabcontainer->getChildList())
+    mGraphicsSaved.clear();
+    std::vector<std::string> names;
+    getControlNames(names);
+    for (const std::string& name : names)
     {
-        if (LLPanelPreference* panel = dynamic_cast<LLPanelPreference*>(view))
-        {
-            panel->saveSettings();
-        }
+        if (LLControlVariable* control = gSavedSettings.getControl(name)) { mGraphicsSaved[name] = control->getValue(); }
     }
-    saveIgnoredNotifications();
 }
 
 void LLFloaterPreference::apply()
 {
     LLAvatarPropertiesProcessor::getInstance()->addObserver(gAgent.getID(), this);
 
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    if (sSkin != gSavedSettings.getString("SkinCurrent"))
-    {
-        LLNotificationsUtil::add("ChangeSkin");
-        refreshSkin(this);
-    }
-
-    // Call apply() on all panels that derive from LLPanelPreference
-    for (LLView* view : *tabcontainer->getChildList())
-    {
-        if (LLPanelPreference* panel = dynamic_cast<LLPanelPreference*>(view))
-        {
-            panel->apply();
-        }
-    }
+    applySkinChange();
 
     gViewerWindow->requestResolutionUpdate(); // for UIScaleFactor
 
-    LLSliderCtrl* fov_slider = getChild<LLSliderCtrl>("camera_fov");
-    fov_slider->setMinValue(LLViewerCamera::getInstance()->getMinView());
-    fov_slider->setMaxValue(LLViewerCamera::getInstance()->getMaxView());
+    LLViewerMedia::getInstance()->setCookiesEnabled(gSavedSettings.getBOOL("CookiesEnabled"));
 
-    std::string cache_location = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, "");
-    setCacheLocation(cache_location);
+    applyAccountInfo();
+}
 
-    LLViewerMedia::getInstance()->setCookiesEnabled(getChild<LLUICtrl>("cookies_enabled")->getValue());
-
-    if (hasChild("web_proxy_enabled", true) && hasChild("web_proxy_editor", true) && hasChild("web_proxy_port", true))
-    {
-        bool proxy_enable = getChild<LLUICtrl>("web_proxy_enabled")->getValue();
-        std::string proxy_address = getChild<LLUICtrl>("web_proxy_editor")->getValue();
-        int proxy_port = getChild<LLUICtrl>("web_proxy_port")->getValue();
-        LLViewerMedia::getInstance()->setProxyConfig(proxy_enable, proxy_address, proxy_port);
-    }
-
+// S24 : the part of OK that sends the online status and the search visibility, so S24 Preferences can do it on Done
+void LLFloaterPreference::applyAccountInfo()
+{
     if (mGotPersonalInfo)
     {
-        bool new_hide_online = getChild<LLUICtrl>("online_visibility")->getValue().asBoolean();
+        bool new_hide_online = mHideOnlineNow;
 
         if (new_hide_online != mOriginalHideOnlineStatus)
         {
@@ -700,17 +539,27 @@ void LLFloaterPreference::apply()
     saveAvatarProperties();
 }
 
+void LLFloaterPreference::cancelAccountInfo()
+{
+    if (mGotPersonalInfo) { mHideOnlineNow = mOriginalHideOnlineStatus; }
+    if (mAvatarDataInitialized) { mAllowPublishNow = mAllowPublish; }
+}
+
+bool LLFloaterPreference::hideOnlineEditable() { return mHideOnlineEditable; }
+bool LLFloaterPreference::hideOnlineStatus() { return mHideOnlineNow; }
+void LLFloaterPreference::setHideOnlineStatus(bool hide) { mHideOnlineNow = hide; }
+bool LLFloaterPreference::allowSearchPublish() { return mAllowPublishNow; }
+void LLFloaterPreference::setAllowSearchPublish(bool allow) { mAllowPublishNow = allow; }
+
 void LLFloaterPreference::cancel(const std::vector<std::string> settings_to_skip)
 {
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    // Call cancel() on all panels that derive from LLPanelPreference
-    for (LLView* view : *tabcontainer->getChildList())
+    // the graphics settings go back to what saveSettings() kept
+    for (const auto& saved : mGraphicsSaved)
     {
-        if (LLPanelPreference* panel = dynamic_cast<LLPanelPreference*>(view))
-        {
-            panel->cancel(settings_to_skip);
-        }
+        if (std::find(settings_to_skip.begin(), settings_to_skip.end(), saved.first) != settings_to_skip.end()) { continue; }
+        if (LLControlVariable* control = gSavedSettings.getControl(saved.first)) { control->set(saved.second); }
     }
+
     // hide joystick pref floater
     LLFloaterReg::hideInstance("pref_joystick");
 
@@ -729,7 +578,6 @@ void LLFloaterPreference::cancel(const std::vector<std::string> settings_to_skip
     // reverts any changes to current skin
     gSavedSettings.setString("SkinCurrent", sSkin);
 
-    updateClickActionViews();
 
     LLFloaterPreferenceProxy * advanced_proxy_settings = LLFloaterReg::findTypedInstance<LLFloaterPreferenceProxy>("prefs_proxy");
     if (advanced_proxy_settings)
@@ -748,131 +596,6 @@ void LLFloaterPreference::cancel(const std::vector<std::string> settings_to_skip
     {
         gSavedSettings.setString("PresetGraphicActive", mSavedGraphicsPreset);
         LLPresetsManager::getInstance()->triggerChangeSignal();
-    }
-
-    restoreIgnoredNotifications();
-}
-
-void LLFloaterPreference::onOpen(const LLSD& key)
-{
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    for (LLView* view : *tabcontainer->getChildList())
-    {
-        if (LLPanelPreference* panel = dynamic_cast<LLPanelPreference*>(view))
-        {
-            panel->onOpen(key);
-        }
-    }
-
-    // this variable and if that follows it are used to properly handle do not disturb mode response message
-    static bool initialized = false;
-    // if user is logged in and we haven't initialized do not disturb mode response yet, do it
-    if (!initialized && LLStartUp::getStartupState() == STATE_STARTED)
-    {
-        // Special approach is used for do not disturb response localization, because "DoNotDisturbModeResponse" is
-        // in non-localizable xml, and also because it may be changed by user and in this case it shouldn't be localized.
-        // To keep track of whether do not disturb response is default or changed by user additional setting DoNotDisturbResponseChanged
-        // was added into per account settings.
-
-        // initialization should happen once,so setting variable to true
-        initialized = true;
-        // this connection is needed to properly set "DoNotDisturbResponseChanged" setting when user makes changes in
-        // do not disturb response message.
-        gSavedPerAccountSettings.getControl("DoNotDisturbModeResponse")->getSignal()->connect(boost::bind(&LLFloaterPreference::onDoNotDisturbResponseChanged, this));
-    }
-    gAgent.sendAgentUserInfoRequest();
-
-    /////////////////////////// From LLPanelGeneral //////////////////////////
-    // if we have no agent, we can't let them choose anything
-    // if we have an agent, then we only let them choose if they have a choice
-    bool can_choose_maturity =
-        gAgent.getID().notNull() &&
-        (gAgent.isMature() || gAgent.isGodlike());
-
-    LLComboBox* maturity_combo = getChild<LLComboBox>("maturity_desired_combobox");
-    LLAvatarPropertiesProcessor::getInstance()->sendAvatarLegacyPropertiesRequest( gAgent.getID() );
-    if (can_choose_maturity)
-    {
-        // if they're not adult or a god, they shouldn't see the adult selection, so delete it
-        if (!gAgent.isAdult() && !gAgent.isGodlikeWithoutAdminMenuFakery())
-        {
-            // we're going to remove the adult entry from the combo
-            LLScrollListCtrl* maturity_list = maturity_combo->findChild<LLScrollListCtrl>("ComboBox");
-            if (maturity_list)
-            {
-                maturity_list->deleteItems(LLSD(SIM_ACCESS_ADULT));
-            }
-        }
-        getChildView("maturity_desired_combobox")->setEnabled( true);
-        getChildView("maturity_desired_textbox")->setVisible( false);
-    }
-    else
-    {
-        getChild<LLUICtrl>("maturity_desired_textbox")->setValue(maturity_combo->getSelectedItemLabel());
-        getChildView("maturity_desired_combobox")->setEnabled( false);
-    }
-
-    // Forget previous language changes.
-    mLanguageChanged = false;
-    mLastQualityLevel = gSavedSettings.getU32("RenderQualityPerformance");
-
-    // Display selected maturity icons.
-    onChangeMaturity();
-
-    onChangeModelFolder();
-    onChangePBRFolder();
-    onChangeTextureFolder();
-    onChangeSoundFolder();
-    onChangeAnimationFolder();
-
-    // Load (double-)click to walk/teleport settings.
-    updateClickActionViews();
-
-    // Enabled/disabled popups, might have been changed by user actions
-    // while preferences floater was closed.
-    buildPopupLists();
-
-    // get the options that were checked
-    onNotificationsChange("FriendIMOptions");
-    onNotificationsChange("NonFriendIMOptions");
-    onNotificationsChange("ConferenceIMOptions");
-    onNotificationsChange("GroupChatOptions");
-    onNotificationsChange("NearbyChatOptions");
-    onNotificationsChange("ObjectIMOptions");
-
-    LLPanelLogin::setAlwaysRefresh(true);
-    refresh();
-
-    // Make sure the current state of prefs are saved away when
-    // the floater is opened.  That will make cancel() do its job
-    saveSettings();
-
-    // Make sure there is a default preference file
-    LLPresetsManager::getInstance()->createMissingDefault(PRESETS_CAMERA);
-    LLPresetsManager::getInstance()->createMissingDefault(PRESETS_GRAPHIC);
-
-    bool started = (LLStartUp::getStartupState() == STATE_STARTED);
-
-    LLButton* load_btn = findChild<LLButton>("PrefLoadButton");
-    LLButton* save_btn = findChild<LLButton>("PrefSaveButton");
-    LLButton* delete_btn = findChild<LLButton>("PrefDeleteButton");
-    LLButton* exceptions_btn = findChild<LLButton>("RenderExceptionsButton");
-    LLButton* auto_adjustments_btn = findChild<LLButton>("AutoAdjustmentsButton");
-
-    if (load_btn && save_btn && delete_btn && exceptions_btn && auto_adjustments_btn)
-    {
-        load_btn->setEnabled(started);
-        save_btn->setEnabled(started);
-        delete_btn->setEnabled(started);
-        exceptions_btn->setEnabled(started);
-        auto_adjustments_btn->setEnabled(started);
-    }
-
-    collectSearchableItems();
-    if (!mFilterEdit->getText().empty())
-    {
-        mFilterEdit->setText(LLStringExplicit(""));
-        onUpdateFilterTerm(true);
     }
 }
 
@@ -897,15 +620,6 @@ void LLFloaterPreference::initDoNotDisturbResponse()
     }
 
 //static
-void LLFloaterPreference::updateShowFavoritesCheckbox(bool val)
-{
-    LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-    if (instance)
-    {
-        instance->getChild<LLUICtrl>("favorites_on_login_check")->setValue(val);
-    }
-}
-
 void LLFloaterPreference::setHardwareDefaults()
 {
     std::string preset_graphic_active = gSavedSettings.getString("PresetGraphicActive");
@@ -919,7 +633,7 @@ void LLFloaterPreference::setHardwareDefaults()
 
 void LLFloaterPreference::setRecommendedSettings()
 {
-    resetAutotuneSettings();
+    gSavedSettings.getControl("RenderAvatarMaxART")->resetToDefault(true);
     gSavedSettings.getControl("RenderVSyncEnable")->resetToDefault(true);
     // S24 : DoF is an expensive optional effect (default off), so the reset must switch it off too
     gSavedSettings.getControl("RenderDepthOfField")->resetToDefault(true);
@@ -937,137 +651,51 @@ void LLFloaterPreference::setRecommendedSettings()
     refreshEnabledGraphics();
     gSavedSettings.setString("PresetGraphicActive", "");
     LLPresetsManager::getInstance()->triggerChangeSignal();
-
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    child_list_t::const_iterator iter = tabcontainer->getChildList()->begin();
-    child_list_t::const_iterator end = tabcontainer->getChildList()->end();
-    for ( ; iter != end; ++iter)
-    {
-        LLView* view = *iter;
-        LLPanelPreference* panel = dynamic_cast<LLPanelPreference*>(view);
-        if (panel)
-        {
-            panel->setHardwareDefaults();
-        }
-    }
 }
 
-void LLFloaterPreference::resetAutotuneSettings()
-{
-    gSavedSettings.setBOOL("AutoTuneFPS", false);
-
-    const std::string autotune_settings[] = {
-        "AutoTuneLock",
-        "KeepAutoTuneLock",
-        "TargetFPS",
-        "TuningFPSStrategy",
-        "AutoTuneImpostorByDistEnabled",
-        "AutoTuneImpostorFarAwayDistance" ,
-        "AutoTuneRenderFarClipMin",
-        "AutoTuneRenderFarClipTarget",
-        "RenderAvatarMaxART"
-    };
-
-    for (auto it : autotune_settings)
-    {
-        gSavedSettings.getControl(it)->resetToDefault(true);
-    }
-}
-
+// S24 : the settings of a graphics preset: the ones the retired Graphics tab held, and every setting in the Advanced Graphics window
 void LLFloaterPreference::getControlNames(std::vector<std::string>& names)
 {
-    LLView* view = findChild<LLView>("display");
-    LLFloater* advanced = LLFloaterReg::findTypedInstance<LLFloater>("prefs_graphics_advanced");
-    if (view && advanced)
+    auto add = [&names](const std::string& name)
+    {
+        if (std::find(names.begin(), names.end(), name) == names.end()) { names.push_back(name); }
+    };
+    static const char* const kGraphicsSettings[] =
+    {
+        "IndirectMaxComplexity", "IndirectMaxNonImpostors", "RenderAvatarComplexityMode", "RenderExposure", "RenderFarClip", "RenderQualityPerformance"
+    };
+    for (const char* name : kGraphicsSettings) { add(name); }
+
+    if (LLFloater* advanced = LLFloaterReg::getTypedInstance<LLFloater>("prefs_graphics_advanced"))
     {
         std::list<LLView*> stack;
-        stack.push_back(view);
         stack.push_back(advanced);
-        while(!stack.empty())
+        while (!stack.empty())
         {
-            // Process view on top of the stack
             LLView* curview = stack.front();
             stack.pop_front();
-
-            LLUICtrl* ctrl = dynamic_cast<LLUICtrl*>(curview);
-            if (ctrl)
+            if (LLUICtrl* ctrl = dynamic_cast<LLUICtrl*>(curview))
             {
-                LLControlVariable* control = ctrl->getControlVariable();
-                if (control)
-                {
-                    std::string control_name = control->getName();
-                    if (std::find(names.begin(), names.end(), control_name) == names.end())
-                    {
-                        names.push_back(control_name);
-                    }
-                }
+                if (LLControlVariable* control = ctrl->getControlVariable()) { add(control->getName()); }
             }
-
-            for (child_list_t::const_iterator iter = curview->getChildList()->begin();
-                iter != curview->getChildList()->end(); ++iter)
-            {
-                stack.push_back(*iter);
-            }
+            for (LLView* child : *curview->getChildList()) { stack.push_back(child); }
         }
     }
 }
 
 //virtual
-void LLFloaterPreference::onClose(bool app_quitting)
-{
-    gSavedSettings.setS32("LastPrefTab", getChild<LLTabContainer>("pref core")->getCurrentPanelIndex());
-    LLPanelLogin::setAlwaysRefresh(false);
-    if (!app_quitting)
-    {
-        // is this a BUG? cancel() should only be called in onBtnCancel()
-        // but not during closing after onBtnOK()
-        cancel();
-    }
-}
-
 // static
 void LLFloaterPreference::onBtnOK(const LLSD& userdata)
 {
-    // commit any outstanding text entry
-    if (hasFocus())
-    {
-        LLUICtrl* cur_focus = dynamic_cast<LLUICtrl*>(gFocusMgr.getKeyboardFocus());
-        if (cur_focus && cur_focus->acceptsTextInput())
-        {
-            cur_focus->onCommit();
-        }
-    }
-
     if (canClose())
     {
         saveSettings();
         apply();
 
-        if (userdata.asString() == "closeadvanced")
-        {
-            LLFloaterReg::hideInstance("prefs_graphics_advanced");
-        }
-        else
-        {
-            closeFloater(false);
-        }
+        LLFloaterReg::hideInstance("prefs_graphics_advanced");
 
         //Conversation transcript and log path changed so reload conversations based on new location
-        if (mPriorInstantMessageLogPath.length())
-        {
-            if (moveTranscriptsAndLog())
-            {
-                //When floaters are empty but have a chat history files, reload chat history into them
-                LLFloaterIMSessionTab::reloadEmptyFloaters();
-            }
-            //Couldn't move files so restore the old path and show a notification
-            else
-            {
-                gSavedPerAccountSettings.setString("InstantMessageLogPath", mPriorInstantMessageLogPath);
-                LLNotificationsUtil::add("PreferenceChatPathChanged");
-            }
-            mPriorInstantMessageLogPath.clear();
-        }
+        applyLogPathChange();
 
         LLUIColorTable::instance().saveUserSettings();
         gSavedSettings.saveToFile(gSavedSettings.getString("ClientSettingsFile"), true);
@@ -1097,26 +725,8 @@ void LLFloaterPreference::onBtnOK(const LLSD& userdata)
 // static
 void LLFloaterPreference::onBtnCancel(const LLSD& userdata)
 {
-    if (hasFocus())
-    {
-        LLUICtrl* cur_focus = dynamic_cast<LLUICtrl*>(gFocusMgr.getKeyboardFocus());
-        if (cur_focus && cur_focus->acceptsTextInput())
-        {
-            cur_focus->onCommit();
-        }
-        refresh();
-    }
-
-    if (userdata.asString() == "closeadvanced")
-    {
-        cancel({"RenderQualityPerformance"});
-        LLFloaterReg::hideInstance("prefs_graphics_advanced");
-    }
-    else
-    {
-        cancel();
-        closeFloater();
-    }
+    cancel({"RenderQualityPerformance"});
+    LLFloaterReg::hideInstance("prefs_graphics_advanced");
 }
 
 //static
@@ -1162,50 +772,6 @@ void LLFloaterPreference::onClickBrowserClearCache()
 }
 
 // Called when user changes language via the combobox.
-void LLFloaterPreference::onLanguageChange()
-{
-    // Let the user know that the change will only take effect after restart.
-    // Do it only once so that we're not too irritating.
-    if (!mLanguageChanged)
-    {
-        LLNotificationsUtil::add("ChangeLanguage");
-        mLanguageChanged = true;
-    }
-}
-
-void LLFloaterPreference::onTimeFormatChange()
-{
-    std::string val = mTimeFormatCombobox->getValue();
-    gSavedSettings.setBOOL("Use24HourClock", val == "1");
-    onLanguageChange();
-}
-
-void LLFloaterPreference::onNotificationsChange(const std::string& OptionName)
-{
-    mNotificationOptions[OptionName] = getChild<LLComboBox>(OptionName)->getSelectedItemLabel();
-
-    bool show_notifications_alert = true;
-    for (notifications_map::iterator it_notification = mNotificationOptions.begin(); it_notification != mNotificationOptions.end(); it_notification++)
-    {
-        if (it_notification->second != "No action")
-        {
-            show_notifications_alert = false;
-            break;
-        }
-    }
-
-    getChild<LLTextBox>("notifications_alert")->setVisible(show_notifications_alert);
-}
-
-void LLFloaterPreference::onNameTagOpacityChange(const LLSD& newvalue)
-{
-    if (LLColorSwatchCtrl* color_swatch = findChild<LLColorSwatchCtrl>("background"))
-    {
-        LLColor4 new_color = color_swatch->get();
-        color_swatch->set(new_color.setAlpha((F32)newvalue.asReal()));
-    }
-}
-
 void LLFloaterPreference::onClickSetCache()
 {
     std::string cur_name(gSavedSettings.getString("CacheLocation"));
@@ -1219,6 +785,13 @@ void LLFloaterPreference::onClickSetCache()
 void LLFloaterPreference::changeCachePath(const std::vector<std::string>& filenames, std::string proposed_name)
 {
     std::string dir_name = filenames[0];
+    // [S24] any folder but the default gets the cache in its own subfolder: clearing the cache deletes its contents
+    static const std::string own_folder("S24 Cache");
+    if (!dir_name.empty() && dir_name != proposed_name && dir_name != gDirUtilp->getCacheDir(true)
+        && LLStringUtil::compareInsensitive(gDirUtilp->getBaseFileName(dir_name), own_folder) != 0)
+    {
+        dir_name = gDirUtilp->add(dir_name, own_folder);
+    }
     if (!dir_name.empty() && dir_name != proposed_name)
     {
         std::string new_top_folder(gDirUtilp->getBaseFileName(dir_name));
@@ -1251,159 +824,15 @@ void LLFloaterPreference::onClickResetCache()
     gSavedSettings.setString("CacheLocationTopFolder", top_folder);
 }
 
-void LLFloaterPreference::onClickSkin(LLUICtrl* ctrl, const LLSD& userdata)
+// S24 : the part of OK that says a new skin needs a restart, so S24 Preferences can do it on Done
+void LLFloaterPreference::applySkinChange()
 {
-    gSavedSettings.setString("SkinCurrent", userdata.asString());
-    ctrl->setValue(userdata.asString());
-}
-
-// S24 - Modified to use combo box for dynamic skin selection
-void LLFloaterPreference::onSelectSkin()
-{
-    LLComboBox* skin_combo = getChild<LLComboBox>("skin_selection");
-    if (!skin_combo) return;
-
-    std::string skin_selection = skin_combo->getValue().asString();
-    gSavedSettings.setString("SkinCurrent", skin_selection);
-}
-
-// S24 - Dynamically populate skin list from skin_registry.xml
-// Add new skins by editing skins/skin_registry.xml - no C++ recompile needed!
-void LLFloaterPreference::populateSkinList(LLComboBox* skin_combo)
-{
-    if (!skin_combo) return;
-
-    skin_combo->clearRows();
-
-    // Load the skin registry XML file
-    std::string registry_path = gDirUtilp->getExpandedFilename(LL_PATH_SKINS, "skin_registry.xml");
-
-    LLXMLNodePtr root;
-    if (!LLXMLNode::parseFile(registry_path, root, NULL))
+    const std::string skin = gSavedSettings.getString("SkinCurrent");
+    if (sSkin != skin)
     {
-        LL_WARNS("Preferences") << "Failed to parse skin registry: " << registry_path << LL_ENDL;
-        return;
+        LLNotificationsUtil::add("ChangeSkin");
+        sSkin = skin;
     }
-
-    if (!root->hasName("skin_registry"))
-    {
-        LL_WARNS("Preferences") << "Invalid skin registry format" << LL_ENDL;
-        return;
-    }
-
-    // Iterate through <skin> entries
-    for (LLXMLNode* skin_node = root->getFirstChild(); skin_node != NULL; skin_node = skin_node->getNextSibling())
-    {
-        if (skin_node->hasName("skin"))
-        {
-            std::string folder_name;
-            std::string display_name;
-
-            skin_node->getAttributeString("folder", folder_name);
-            skin_node->getAttributeString("name", display_name);
-
-            if (!folder_name.empty() && !display_name.empty())
-            {
-                // Verify the folder actually exists
-                std::string skin_path = gDirUtilp->add(gDirUtilp->getExpandedFilename(LL_PATH_SKINS, ""), folder_name);
-                if (LLFile::isdir(skin_path))
-                {
-                    // Add to combo box: display name shown to user, folder name as value
-                    skin_combo->add(display_name, folder_name);
-                }
-            }
-        }
-    }
-
-    // Sort the list alphabetically by display name
-    skin_combo->sortByName();
-}
-
-// S24 - Modified to use combo box and populate skin list dynamically
-void LLFloaterPreference::refreshSkin(void* data)
-{
-    LLPanel* self = (LLPanel*)data;
-    if (!self) return;
-
-    // S24 - Get the combo box and populate it directly
-    LLComboBox* skin_combo = self->getChild<LLComboBox>("skin_selection", true);
-    if (skin_combo)
-    {
-        populateSkinList(skin_combo);
-    }
-
-    sSkin = gSavedSettings.getString("SkinCurrent");
-    if (skin_combo)
-    {
-        skin_combo->setValue(sSkin);
-    }
-}
-
-void LLFloaterPreference::buildPopupLists()
-{
-    mDisabledPopups->deleteAllItems();
-    mEnabledPopups->deleteAllItems();
-
-    for (LLNotifications::TemplateMap::const_iterator iter = LLNotifications::instance().templatesBegin();
-         iter != LLNotifications::instance().templatesEnd();
-         ++iter)
-    {
-        LLNotificationTemplatePtr templatep = iter->second;
-        LLNotificationFormPtr formp = templatep->mForm;
-
-        LLNotificationForm::EIgnoreType ignore = formp->getIgnoreType();
-        if (ignore <= LLNotificationForm::IGNORE_NO)
-            continue;
-
-        LLSD row;
-        row["columns"][0]["value"] = formp->getIgnoreMessage();
-        row["columns"][0]["font"] = "SANSSERIF_SMALL";
-        row["columns"][0]["width"] = 400;
-
-        LLScrollListItem* item = NULL;
-
-        bool show_popup = !formp->getIgnored();
-        if (!show_popup)
-        {
-            if (ignore == LLNotificationForm::IGNORE_WITH_LAST_RESPONSE)
-            {
-                LLSD last_response = LLUI::getInstance()->mSettingGroups["config"]->getLLSD("Default" + templatep->mName);
-                if (!last_response.isUndefined())
-                {
-                    for (LLSD::map_const_iterator it = last_response.beginMap();
-                         it != last_response.endMap();
-                         ++it)
-                    {
-                        if (it->second.asBoolean())
-                        {
-                            row["columns"][1]["value"] = formp->getElement(it->first)["ignore"].asString();
-                            row["columns"][1]["font"] = "SANSSERIF_SMALL";
-                            row["columns"][1]["width"] = 360;
-                            break;
-                        }
-                    }
-                }
-            }
-            item = mDisabledPopups->addElement(row);
-        }
-        else
-        {
-            item = mEnabledPopups->addElement(row);
-        }
-
-        if (item)
-        {
-            item->setUserdata((void*)&iter->first);
-        }
-    }
-}
-
-void LLFloaterPreference::refreshEnabledState()
-{
-    // Cannot have floater active until caps have been received
-    getChild<LLButton>("default_creation_permissions")->setEnabled(LLStartUp::getStartupState() >= STATE_STARTED);
-
-    getChildView("block_list")->setEnabled(LLLoginInstance::getInstance()->authSuccess());
 }
 
 void LLAvatarComplexityControls::setIndirectControls()
@@ -1449,36 +878,12 @@ void LLAvatarComplexityControls::setIndirectMaxArc()
 
 void LLFloaterPreference::refresh()
 {
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    for (LLView* view : *tabcontainer->getChildList())
-    {
-        if (LLPanelPreferenceControls* panel = dynamic_cast<LLPanelPreferenceControls*>(view))
-        {
-            panel->refresh();
-            break;
-        }
-    }
     LLFloater::refresh();
-    setMaxNonImpostorsText(
-        gSavedSettings.getU32("RenderAvatarMaxNonImpostors"),
-        getChild<LLTextBox>("IndirectMaxNonImpostorsText", true));
-    LLAvatarComplexityControls::setText(
-        gSavedSettings.getU32("RenderAvatarMaxComplexity"),
-        getChild<LLTextBox>("IndirectMaxComplexityText", true));
-    refreshEnabledState();
     if (LLFloater* advanced = LLFloaterReg::findTypedInstance<LLFloater>("prefs_graphics_advanced"))
     {
         advanced->refresh();
     }
-    updateClickActionViews();
 
-    mTimeFormatCombobox->selectByValue(gSavedSettings.getBOOL("Use24HourClock") ? "1" : "0");
-
-    std::string current_language = gSavedSettings.getString("Language");
-    if (current_language != "default" && !current_language.empty())
-    {
-        mLanguageCombobox->selectByValue(LLSD(current_language));
-    }
 }
 
 void LLFloaterPreference::onCommitWindowedMode()
@@ -1522,73 +927,27 @@ void LLFloaterPreference::onChangeQuality(const LLSD& data)
     refresh();
 }
 
-void LLFloaterPreference::onClickSetSounds()
+// S24 : the part of OK that moves the transcripts, so S24 Preferences can do it on Done
+void LLFloaterPreference::applyLogPathChange()
 {
-    // Disable Enable gesture sounds checkbox if the master sound is disabled
-    // or if sound effects are disabled.
-    getChild<LLCheckBoxCtrl>("gesture_audio_play_btn")->setEnabled(!gSavedSettings.getBOOL("MuteSounds"));
+    if (mPriorInstantMessageLogPath.empty()) { return; }
+    if (moveTranscriptsAndLog())
+    {
+        //When floaters are empty but have a chat history files, reload chat history into them
+        LLFloaterIMSessionTab::reloadEmptyFloaters();
+    }
+    //Couldn't move files so restore the old path and show a notification
+    else
+    {
+        gSavedPerAccountSettings.setString("InstantMessageLogPath", mPriorInstantMessageLogPath);
+        LLNotificationsUtil::add("PreferenceChatPathChanged");
+    }
+    mPriorInstantMessageLogPath.clear();
 }
 
-void LLFloaterPreference::onClickEnablePopup()
+void LLFloaterPreference::cancelLogPathChange()
 {
-    std::vector<LLScrollListItem*> items = mDisabledPopups->getAllSelected();
-    std::vector<LLScrollListItem*>::iterator itor;
-    for (itor = items.begin(); itor != items.end(); ++itor)
-    {
-        LLNotificationTemplatePtr templatep = LLNotifications::instance().getTemplate(*(std::string*)((*itor)->getUserdata()));
-        //gSavedSettings.setWarning(templatep->mName, true);
-        std::string notification_name = templatep->mName;
-        LLUI::getInstance()->mSettingGroups["ignores"]->setBOOL(notification_name, true);
-    }
-
-    buildPopupLists();
-    if (!mFilterEdit->getText().empty())
-    {
-        filterIgnorableNotifications();
-    }
-}
-
-void LLFloaterPreference::onClickDisablePopup()
-{
-    std::vector<LLScrollListItem*> items = mEnabledPopups->getAllSelected();
-    std::vector<LLScrollListItem*>::iterator itor;
-    for (itor = items.begin(); itor != items.end(); ++itor)
-    {
-        LLNotificationTemplatePtr templatep = LLNotifications::instance().getTemplate(*(std::string*)((*itor)->getUserdata()));
-        templatep->mForm->setIgnored(true);
-    }
-
-    buildPopupLists();
-    if (!mFilterEdit->getText().empty())
-    {
-        filterIgnorableNotifications();
-    }
-}
-
-void LLFloaterPreference::resetAllIgnored()
-{
-    for (LLNotifications::TemplateMap::const_iterator iter = LLNotifications::instance().templatesBegin();
-         iter != LLNotifications::instance().templatesEnd();
-         ++iter)
-    {
-        if (iter->second->mForm->getIgnoreType() > LLNotificationForm::IGNORE_NO)
-        {
-            iter->second->mForm->setIgnored(false);
-        }
-    }
-}
-
-void LLFloaterPreference::setAllIgnored()
-{
-    for (LLNotifications::TemplateMap::const_iterator iter = LLNotifications::instance().templatesBegin();
-         iter != LLNotifications::instance().templatesEnd();
-         ++iter)
-    {
-        if (iter->second->mForm->getIgnoreType() > LLNotificationForm::IGNORE_NO)
-        {
-            iter->second->mForm->setIgnored(true);
-        }
-    }
+    mPriorInstantMessageLogPath.clear();
 }
 
 void LLFloaterPreference::onClickLogPath()
@@ -1608,7 +967,6 @@ void LLFloaterPreference::changeLogPath(const std::vector<std::string>& filename
         mPriorInstantMessageLogPath = proposed_name;
 
         // enable/disable 'Delete transcripts button
-        updateDeleteTranscriptsButton();
     }
 }
 
@@ -1681,34 +1039,10 @@ void LLFloaterPreference::setPersonalInfo(const std::string& visibility)
     mGotPersonalInfo = true;
     mDirectoryVisibility = visibility;
 
-    if (visibility == VISIBILITY_DEFAULT)
-    {
-        mOriginalHideOnlineStatus = false;
-        getChildView("online_visibility")->setEnabled(true);
-    }
-    else if (visibility == VISIBILITY_HIDDEN)
-    {
-        mOriginalHideOnlineStatus = true;
-        getChildView("online_visibility")->setEnabled(true);
-    }
-    else
-    {
-        mOriginalHideOnlineStatus = true;
-    }
-
-    getChild<LLUICtrl>("online_searchresults")->setEnabled(true);
-    getChildView("friends_online_notify_checkbox")->setEnabled(true);
-    getChild<LLUICtrl>("online_visibility")->setValue(mOriginalHideOnlineStatus);
-    getChild<LLUICtrl>("online_visibility")->setLabelArg("[DIR_VIS]", mDirectoryVisibility);
-
-    getChildView("favorites_on_login_check")->setEnabled(true);
-    getChildView("log_path_button")->setEnabled(true);
-    getChildView("chat_font_size")->setEnabled(true);
-    getChildView("conversation_log_combo")->setEnabled(true);
-    getChild<LLUICtrl>("voice_call_friends_only_check")->setEnabled(true);
-    getChild<LLUICtrl>("voice_call_friends_only_check")->setValue(gSavedPerAccountSettings.getBOOL("VoiceCallsFriendsOnly"));
-    getChild<LLUICtrl>("reject_unsolicited_group_chat_check")->setEnabled(true);
-    getChild<LLUICtrl>("reject_unsolicited_group_chat_check")->setValue(gSavedPerAccountSettings.getBOOL("RejectUnsolicitedGroupChat"));
+    // the other values of the visibility (a liaison's) cannot be set with a switch
+    mHideOnlineEditable = (visibility == VISIBILITY_DEFAULT || visibility == VISIBILITY_HIDDEN);
+    mOriginalHideOnlineStatus = (visibility != VISIBILITY_DEFAULT);
+    mHideOnlineNow = mOriginalHideOnlineStatus;
 }
 
 void LLFloaterPreference::refreshUI()
@@ -1716,11 +1050,9 @@ void LLFloaterPreference::refreshUI()
     refresh();
 }
 
-void LLAvatarComplexityControls::updateMax(LLSliderCtrl* slider, LLTextBox* value_label, bool short_val)
+// the avatar complexity limit that an IndirectMaxComplexity value stands for
+static U32 max_arc_for_indirect(U32 indirect_value)
 {
-    // Called when the IndirectMaxComplexity control changes
-    // Responsible for fixing the slider label (IndirectMaxComplexityText) and setting RenderAvatarMaxComplexity
-    U32 indirect_value = slider->getValue().asInteger();
     U32 max_arc;
 
     if (INDIRECT_MAX_ARC_OFF == indirect_value)
@@ -1736,7 +1068,14 @@ void LLAvatarComplexityControls::updateMax(LLSliderCtrl* slider, LLTextBox* valu
         // must be changed to match
         max_arc = (U32)ll_round(exp(MIN_ARC_LOG + (ARC_LIMIT_MAP_SCALE * (indirect_value - MIN_INDIRECT_ARC_LIMIT))));
     }
+    return max_arc;
+}
 
+void LLAvatarComplexityControls::updateMax(LLSliderCtrl* slider, LLTextBox* value_label, bool short_val)
+{
+    // Called when the IndirectMaxComplexity control changes
+    // Responsible for fixing the slider label (IndirectMaxComplexityText) and setting RenderAvatarMaxComplexity
+    const U32 max_arc = max_arc_for_indirect(slider->getValue().asInteger());
     gSavedSettings.setU32("RenderAvatarMaxComplexity", (U32)max_arc);
     setText(max_arc, value_label, short_val);
 }
@@ -1754,29 +1093,10 @@ void LLAvatarComplexityControls::setText(U32 value, LLTextBox* text_box, bool sh
     }
 }
 
-void LLAvatarComplexityControls::updateMaxRenderTime(LLSliderCtrl* slider, LLTextBox* value_label, bool short_val)
-{
-    setRenderTimeText((F32)(LLPerfStats::renderAvatarMaxART_ns/1000), value_label, short_val);
-}
-
-void LLAvatarComplexityControls::setRenderTimeText(F32 value, LLTextBox* text_box, bool short_val)
-{
-    if (0 == value)
-    {
-        text_box->setText(LLTrans::getString("no_limit"));
-    }
-    else
-    {
-        text_box->setText(llformat("%.0f", value));
-    }
-}
-
 void LLFloaterPreference::updateMaxNonImpostors()
 {
-    // Called when the IndirectMaxNonImpostors control changes
-    // Responsible for fixing the slider label (IndirectMaxNonImpostorsText) and setting RenderAvatarMaxNonImpostors
-    LLSliderCtrl* ctrl = getChild<LLSliderCtrl>("IndirectMaxNonImpostors", true);
-    U32 value = ctrl->getValue().asInteger();
+    // Called when the IndirectMaxNonImpostors setting changes; sets RenderAvatarMaxNonImpostors
+    U32 value = gSavedSettings.getU32("IndirectMaxNonImpostors");
 
     if (0 == value || LLVOAvatar::NON_IMPOSTORS_MAX_SLIDER <= value)
     {
@@ -1784,7 +1104,6 @@ void LLFloaterPreference::updateMaxNonImpostors()
     }
     gSavedSettings.setU32("RenderAvatarMaxNonImpostors", value);
     LLVOAvatar::updateImpostorRendering(value); // make it effective immediately
-    setMaxNonImpostorsText(value, getChild<LLTextBox>("IndirectMaxNonImpostorsText"));
 }
 
 void LLFloaterPreference::updateIndirectMaxNonImpostors(const LLSD& newvalue)
@@ -1794,33 +1113,12 @@ void LLFloaterPreference::updateIndirectMaxNonImpostors(const LLSD& newvalue)
     {
         gSavedSettings.setU32("IndirectMaxNonImpostors", value);
     }
-    setMaxNonImpostorsText(value, getChild<LLTextBox>("IndirectMaxNonImpostorsText"));
-}
-
-void LLFloaterPreference::setMaxNonImpostorsText(U32 value, LLTextBox* text_box)
-{
-    if (0 == value)
-    {
-        text_box->setText(LLTrans::getString("no_limit"));
-    }
-    else
-    {
-        text_box->setText(llformat("%d", value));
-    }
 }
 
 void LLFloaterPreference::updateMaxComplexity()
 {
-    // Called when the IndirectMaxComplexity control changes
-    LLAvatarComplexityControls::updateMax(
-        getChild<LLSliderCtrl>("IndirectMaxComplexity"),
-        getChild<LLTextBox>("IndirectMaxComplexityText"));
-}
-
-void LLFloaterPreference::updateComplexityText()
-{
-    LLAvatarComplexityControls::setText(gSavedSettings.getU32("RenderAvatarMaxComplexity"),
-        getChild<LLTextBox>("IndirectMaxComplexityText", true));
+    // Called when the IndirectMaxComplexity setting changes; sets RenderAvatarMaxComplexity
+    gSavedSettings.setU32("RenderAvatarMaxComplexity", max_arc_for_indirect(gSavedSettings.getU32("IndirectMaxComplexity")));
 }
 
 bool LLFloaterPreference::loadFromFilename(const std::string& filename, std::map<std::string, std::string> &label_map)
@@ -1864,17 +1162,6 @@ bool LLFloaterPreference::loadFromFilename(const std::string& filename, std::map
 
 void LLFloaterPreference::onChangeMaturity()
 {
-    U8 sim_access = gSavedSettings.getU32("PreferredMaturity");
-
-    getChild<LLIconCtrl>("rating_icon_general")->setVisible(sim_access == SIM_ACCESS_PG
-                                                            || sim_access == SIM_ACCESS_MATURE
-                                                            || sim_access == SIM_ACCESS_ADULT);
-
-    getChild<LLIconCtrl>("rating_icon_moderate")->setVisible(sim_access == SIM_ACCESS_MATURE
-                                                            || sim_access == SIM_ACCESS_ADULT);
-
-    getChild<LLIconCtrl>("rating_icon_adult")->setVisible(sim_access == SIM_ACCESS_ADULT);
-
     // Update Legacy Search maturity settings
     bool can_access_mature = gAgent.canAccessMature();
     bool can_access_adult  = gAgent.canAccessAdult();
@@ -1892,152 +1179,8 @@ void LLFloaterPreference::onChangeMaturity()
     }
 }
 
-void LLFloaterPreference::onChangeComplexityMode(const LLSD& newvalue)
-{
-    bool enable_complexity = newvalue.asInteger() != LLVOAvatar::AV_RENDER_ONLY_SHOW_FRIENDS;
-    getChild<LLSliderCtrl>("IndirectMaxComplexity")->setEnabled(enable_complexity);
-}
-
-std::string get_category_path(LLFolderType::EType cat_type)
-{
-    LLUUID cat_id = gInventory.findUserDefinedCategoryUUIDForType(cat_type);
-    return get_category_path(cat_id);
-}
-
-void LLFloaterPreference::onChangeModelFolder()
-{
-    if (gInventory.isInventoryUsable())
-    {
-        getChild<LLTextBox>("upload_models")->setText(get_category_path(LLFolderType::FT_OBJECT));
-    }
-}
-
-void LLFloaterPreference::onChangePBRFolder()
-{
-    if (gInventory.isInventoryUsable())
-    {
-        getChild<LLTextBox>("upload_pbr")->setText(get_category_path(LLFolderType::FT_MATERIAL));
-    }
-}
-
-void LLFloaterPreference::onChangeTextureFolder()
-{
-    if (gInventory.isInventoryUsable())
-    {
-        getChild<LLTextBox>("upload_textures")->setText(get_category_path(LLFolderType::FT_TEXTURE));
-    }
-}
-
-void LLFloaterPreference::onChangeSoundFolder()
-{
-    if (gInventory.isInventoryUsable())
-    {
-        getChild<LLTextBox>("upload_sounds")->setText(get_category_path(LLFolderType::FT_SOUND));
-    }
-}
-
-void LLFloaterPreference::onChangeAnimationFolder()
-{
-    if (gInventory.isInventoryUsable())
-    {
-        getChild<LLTextBox>("upload_animation")->setText(get_category_path(LLFolderType::FT_ANIMATION));
-    }
-}
-
 // FIXME: this will stop you from spawning the sidetray from preferences dialog on login screen
 // but the UI for this will still be enabled
-void LLFloaterPreference::onClickBlockList()
-{
-    LLFloaterSidePanelContainer::showPanel("people", "panel_people",
-        LLSD().with("people_panel_tab_name", "blocked_panel"));
-}
-
-void LLFloaterPreference::onClickProxySettings()
-{
-    LLFloaterReg::showInstance("prefs_proxy");
-}
-
-void LLFloaterPreference::onClickTranslationSettings()
-{
-    LLFloaterReg::showInstance("prefs_translation");
-}
-
-void LLFloaterPreference::onClickAutoReplace()
-{
-    LLFloaterReg::showInstance("prefs_autoreplace");
-}
-
-void LLFloaterPreference::onClickSpellChecker()
-{
-    LLFloaterReg::showInstance("prefs_spellchecker");
-}
-
-void LLFloaterPreference::onClickRenderExceptions()
-{
-    LLFloaterReg::showInstance("avatar_render_settings");
-}
-
-void LLFloaterPreference::onClickAutoAdjustments()
-{
-    LLFloaterPerformance* performance_floater = LLFloaterReg::showTypedInstance<LLFloaterPerformance>("performance");
-    if (performance_floater)
-    {
-        performance_floater->showAutoadjustmentsPanel();
-    }
-}
-
-void LLFloaterPreference::onCLickKVTweaks()
-{
-    LLFloaterReg::showInstance("prefs_kvtweaks");  
-}
-
-void LLFloaterPreference::onClickAdvanced()
-{
-    LLFloaterReg::showInstance("prefs_graphics_advanced");
-
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    for (child_list_t::const_iterator iter = tabcontainer->getChildList()->begin();
-        iter != tabcontainer->getChildList()->end(); ++iter)
-    {
-        LLView* view = *iter;
-        LLPanelPreferenceGraphics* panel = dynamic_cast<LLPanelPreferenceGraphics*>(view);
-        if (panel)
-        {
-            panel->resetDirtyChilds();
-        }
-    }
-}
-
-void LLFloaterPreference::onClickActionChange()
-{
-    updateClickActionControls();
-}
-
-void LLFloaterPreference::onAtmosShaderChange()
-{
-    if (LLCheckBoxCtrl* ctrl_alm = getChild<LLCheckBoxCtrl>("UseLightShaders"))
-    {
-        //Deferred/SSAO/Shadows
-        bool bumpshiny = DXCubeMap::sUseCubeMaps && LLFeatureManager::getInstance()->isFeatureAvailable("RenderObjectBump") && gSavedSettings.getBOOL("RenderObjectBump");
-        bool shaders = gSavedSettings.getBOOL("WindLightUseAtmosShaders");
-        bool enabled = LLFeatureManager::getInstance()->isFeatureAvailable("RenderDeferred") &&
-                        bumpshiny &&
-                        shaders;
-
-        ctrl_alm->setEnabled(enabled);
-    }
-}
-
-void LLFloaterPreference::onClickPermsDefault()
-{
-    LLFloaterReg::showInstance("perms_default");
-}
-
-void LLFloaterPreference::onClickRememberedUsernames()
-{
-    LLFloaterReg::showInstance("forget_username");
-}
-
 void LLFloaterPreference::onDeleteTranscripts()
 {
     LLSD args;
@@ -2054,7 +1197,6 @@ void LLFloaterPreference::onDeleteTranscriptsResponse(const LLSD& notification, 
         // requests now; the weak handle guards completion if Preferences closes mid-sweep.
         LLHandle<LLFloaterPreference> handle = getDerivedHandle<LLFloaterPreference>();
         mDeleteTranscriptsPending = true;
-        updateDeleteTranscriptsButton();
 
         if (!LLChatServiceHistory::deleteTranscriptsAsync(
                 [handle](bool)
@@ -2062,1394 +1204,80 @@ void LLFloaterPreference::onDeleteTranscriptsResponse(const LLSD& notification, 
                     if (LLFloaterPreference* floater = handle.get())
                     {
                         floater->mDeleteTranscriptsPending = false;
-                        floater->updateDeleteTranscriptsButton();
                     }
                 }))
         {
             // S24: deleteTranscriptsAsync() can refuse to start (another delete already
             // active, runtime not up yet) - tell the user instead of silently doing nothing.
             mDeleteTranscriptsPending = false;
-            updateDeleteTranscriptsButton();
             LLNotificationsUtil::add("PreferenceChatDeleteTranscriptsBusy");
         }
     }
 }
 
-void LLFloaterPreference::onLogChatHistorySaved()
+// S24 : the click to walk / teleport settings of Move & View read and write the third person key bindings directly
+namespace
 {
-    updateDeleteTranscriptsButton();
-}
-
-void LLFloaterPreference::updateClickActionControls()
-{
-    const int single_clk_action = getChild<LLComboBox>("single_click_action_combo")->getValue().asInteger();
-    const int double_clk_action = getChild<LLComboBox>("double_click_action_combo")->getValue().asInteger();
-
-    // Todo: This is a very ugly way to get access to keybindings.
-    // Reconsider possible options.
-    // Potential option: make constructor of LLKeyConflictHandler private
-    // but add a getter that will return shared pointer for specific
-    // mode, pointer should only exist so long as there are external users.
-    // In such case we won't need to do this 'dynamic_cast' nightmare.
-    // updateTable() can also be avoided
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    for (LLView* view : *tabcontainer->getChildList())
+    // sets or clears one binding of a control, in a free slot when there is one
+    void set_click_binding(LLKeyConflictHandler& handler, const std::string& control, EMouseClickType click, bool set)
     {
-        if (LLPanelPreferenceControls* panel = dynamic_cast<LLPanelPreferenceControls*>(view))
+        if (!handler.canAssignControl(control)) { return; }
+        const bool recorded = handler.canHandleControl(control, click, KEY_NONE, MASK_NONE);
+        if (set)
         {
-            panel->setKeyBind("walk_to",
-                              EMouseClickType::CLICK_LEFT,
-                              KEY_NONE,
-                              MASK_NONE,
-                              single_clk_action == 1);
-
-            panel->setKeyBind("walk_to",
-                              EMouseClickType::CLICK_DOUBLELEFT,
-                              KEY_NONE,
-                              MASK_NONE,
-                              double_clk_action == 1);
-
-            panel->setKeyBind("teleport_to",
-                              EMouseClickType::CLICK_DOUBLELEFT,
-                              KEY_NONE,
-                              MASK_NONE,
-                              double_clk_action == 2);
-
-            panel->updateAndApply();
+            if (recorded) { return; }
+            S32 index = 0;
+            for (S32 i = 0; i < 3; i++)
+            {
+                if (handler.getControl(control, i).isEmpty())
+                {
+                    index = i;
+                    break;
+                }
+            }
+            handler.registerControl(control, index, click, KEY_NONE, MASK_NONE, true);
+        }
+        else if (recorded)
+        {
+            for (S32 i = 0; i < 3; i++)
+            {
+                const LLKeyData data = handler.getControl(control, i);
+                if (data.mMouse == click && data.mKey == KEY_NONE && data.mMask == MASK_NONE) { handler.clearControl(control, i); }
+            }
         }
     }
 }
 
-void LLFloaterPreference::updateClickActionViews()
+void LLFloaterPreference::setClickActions(S32 single, S32 dbl)
 {
-    bool click_to_walk = false;
-    bool dbl_click_to_walk = false;
-    bool dbl_click_to_teleport = false;
+    LLKeyConflictHandler handler;
+    handler.loadFromSettings(LLKeyConflictHandler::MODE_THIRD_PERSON);
+    set_click_binding(handler, "walk_to", EMouseClickType::CLICK_LEFT, single == 1);
+    set_click_binding(handler, "walk_to", EMouseClickType::CLICK_DOUBLELEFT, dbl == 1);
+    set_click_binding(handler, "teleport_to", EMouseClickType::CLICK_DOUBLELEFT, dbl == 2);
+    handler.saveToSettings(true);
 
-    // Todo: This is a very ugly way to get access to keybindings.
-    // Reconsider possible options.
-    LLTabContainer* tabcontainer = getChild<LLTabContainer>("pref core");
-    for (LLView* view : *tabcontainer->getChildList())
+    // the Keyboard page of S24 Preferences re-reads its bindings, unless it holds changes of its own
+    if (LLFloaterKVPrefs* kvprefs = LLFloaterReg::findTypedInstance<LLFloaterKVPrefs>("kv_preferences"))
     {
-        if (LLPanelPreferenceControls* panel = dynamic_cast<LLPanelPreferenceControls*>(view))
-        {
-            click_to_walk = panel->canKeyBindHandle("walk_to",
-                EMouseClickType::CLICK_LEFT,
-                KEY_NONE,
-                MASK_NONE);
-
-            dbl_click_to_walk = panel->canKeyBindHandle("walk_to",
-                EMouseClickType::CLICK_DOUBLELEFT,
-                KEY_NONE,
-                MASK_NONE);
-
-            dbl_click_to_teleport = panel->canKeyBindHandle("teleport_to",
-                EMouseClickType::CLICK_DOUBLELEFT,
-                KEY_NONE,
-                MASK_NONE);
-        }
-    }
-
-    getChild<LLComboBox>("single_click_action_combo")->setValue((int)click_to_walk);
-    getChild<LLComboBox>("double_click_action_combo")->setValue(dbl_click_to_teleport ? 2 : (int)dbl_click_to_walk);
-}
-
-void LLFloaterPreference::updateSearchableItems()
-{
-    mSearchDataDirty = true;
-}
-
-void LLFloaterPreference::applyUIColor(LLUICtrl* ctrl, const LLSD& param)
-{
-    LLUIColorTable::instance().setColor(param.asString(), LLColor4(ctrl->getValue()));
-}
-
-void LLFloaterPreference::getUIColor(LLUICtrl* ctrl, const LLSD& param)
-{
-    LLColorSwatchCtrl* color_swatch = (LLColorSwatchCtrl*) ctrl;
-    color_swatch->setOriginal(LLUIColorTable::instance().getColor(param.asString()));
-}
-
-void LLFloaterPreference::setCacheLocation(const LLStringExplicit& location)
-{
-    LLUICtrl* cache_location_editor = getChild<LLUICtrl>("cache_location");
-    cache_location_editor->setValue(location);
-    cache_location_editor->setToolTip(location);
-}
-
-void LLFloaterPreference::selectPanel(const LLSD& name)
-{
-    LLTabContainer * tab_containerp = getChild<LLTabContainer>("pref core");
-    LLPanel * panel = tab_containerp->getPanelByName(name.asStringRef());
-    if (NULL != panel)
-    {
-        tab_containerp->selectTabPanel(panel);
+        if (KVPrefsPage* keys = kvprefs->page(0)) { if (keys->changeCount() == 0) { keys->cancelChanges(); } }
     }
 }
 
-void LLFloaterPreference::setPanelVisibility(const LLSD& name, bool visible)
+void LLFloaterPreference::getClickActions(S32& single, S32& dbl)
 {
-    LLTabContainer * tab_containerp = getChild<LLTabContainer>("pref core");
-    LLPanel * panel = tab_containerp->getPanelByName(name.asStringRef());
-    if (NULL != panel)
-    {
-        tab_containerp->setTabVisibility(panel, visible);
-    }
-}
-
-void LLFloaterPreference::selectPrivacyPanel()
-{
-    selectPanel("im");
-}
-
-void LLFloaterPreference::selectChatPanel()
-{
-    selectPanel("chat");
-}
-
-void LLFloaterPreference::changed()
-{
-    if (LLConversationLog::instance().getIsLoggingEnabled())
-    {
-    getChild<LLButton>("clear_log")->setEnabled(LLConversationLog::instance().getConversations().size() > 0);
-    }
-    else
-    {
-        // onClearLog clears list, then notifies changed() and only then clears file,
-        // so check presence of conversations before checking file, file will cleared later.
-        llstat st;
-        bool has_logs = LLConversationLog::instance().getConversations().size() > 0
-                        && LLFile::stat(LLConversationLog::instance().getFileName(), &st) == 0
-                        && S_ISREG(st.st_mode)
-                        && st.st_size > 0;
-        getChild<LLButton>("clear_log")->setEnabled(has_logs);
-    }
-
-    // set 'enable' property for 'Delete transcripts...' button
-    updateDeleteTranscriptsButton();
+    LLKeyConflictHandler handler;
+    handler.loadFromSettings(LLKeyConflictHandler::MODE_THIRD_PERSON);
+    const bool click_to_walk = handler.canHandleControl("walk_to", EMouseClickType::CLICK_LEFT, KEY_NONE, MASK_NONE);
+    const bool dbl_click_to_walk = handler.canHandleControl("walk_to", EMouseClickType::CLICK_DOUBLELEFT, KEY_NONE, MASK_NONE);
+    const bool dbl_click_to_teleport = handler.canHandleControl("teleport_to", EMouseClickType::CLICK_DOUBLELEFT, KEY_NONE, MASK_NONE);
+    single = click_to_walk ? 1 : 0;
+    dbl = dbl_click_to_teleport ? 2 : (dbl_click_to_walk ? 1 : 0);
 }
 
 void LLFloaterPreference::saveGraphicsPreset(std::string& preset)
 {
     mSavedGraphicsPreset = preset;
-}
-
-//------------------------------Updater---------------------------------------
-
-static bool handleBandwidthChanged(const LLSD& newvalue)
-{
-    gViewerThrottle.setMaxBandwidth((F32) newvalue.asReal());
-    return true;
-}
-
-class LLPanelPreference::Updater : public LLEventTimer
-{
-
-public:
-
-    typedef std::function<bool(const LLSD&)> callback_t;
-
-    Updater(callback_t cb, F32 period)
-    :LLEventTimer(period),
-     mCallback(cb)
-    {
-        mEventTimer.stop();
-    }
-
-    virtual ~Updater(){}
-
-    void update(const LLSD& new_value)
-    {
-        mNewValue = new_value;
-        mEventTimer.start();
-    }
-
-protected:
-
-    bool tick()
-    {
-        mCallback(mNewValue);
-        mEventTimer.stop();
-
-        return false;
-    }
-
-private:
-
-    LLSD mNewValue;
-    callback_t mCallback;
-};
-//----------------------------------------------------------------------------
-static LLPanelInjector<LLPanelPreference> t_places("panel_preference");
-LLPanelPreference::LLPanelPreference()
-: LLPanel(),
-  mBandWidthUpdater(NULL)
-{
-    mCommitCallbackRegistrar.add("Pref.setControlFalse",    boost::bind(&LLPanelPreference::setControlFalse,this, _2));
-    mCommitCallbackRegistrar.add("Pref.updateMediaAutoPlayCheckbox",    boost::bind(&LLPanelPreference::updateMediaAutoPlayCheckbox, this, _1));
-    mCommitCallbackRegistrar.add("Pref.PrefDelete", boost::bind(&LLPanelPreference::deletePreset, this, _2));
-    mCommitCallbackRegistrar.add("Pref.PrefSave",   boost::bind(&LLPanelPreference::savePreset, this, _2));
-    mCommitCallbackRegistrar.add("Pref.PrefLoad",   boost::bind(&LLPanelPreference::loadPreset, this, _2));
-}
-
-//virtual
-bool LLPanelPreference::postBuild()
-{
-    ////////////////////// PanelGeneral ///////////////////
-    if (hasChild("display_names_check", true))
-    {
-        bool use_people_api = gSavedSettings.getBOOL("UsePeopleAPI");
-        LLCheckBoxCtrl* ctrl_display_name = getChild<LLCheckBoxCtrl>("display_names_check");
-        ctrl_display_name->setEnabled(use_people_api);
-        if (!use_people_api)
-        {
-            ctrl_display_name->setValue(false);
-        }
-    }
-
-    ////////////////////// PanelVoice ///////////////////
-    if (hasChild("voice_unavailable", true))
-    {
-        bool voice_disabled = gSavedSettings.getBOOL("CmdLineDisableVoice");
-        getChildView("voice_unavailable")->setVisible( voice_disabled);
-        getChildView("enable_voice_check")->setVisible( !voice_disabled);
-    }
-
-    //////////////////////PanelSkins ///////////////////
-
-    if (hasChild("skin_selection", true))
-    {
-        LLFloaterPreference::refreshSkin(this);
-
-        // S24 - Modified to use combo box instead of radio group
-        // if skin is set to a skin that no longer exists set back to default
-        LLComboBox* skin_combo = getChild<LLComboBox>("skin_selection");
-        if (skin_combo && skin_combo->getValue().asString().empty())
-        {
-            gSavedSettings.setString("SkinCurrent", "default");
-            LLFloaterPreference::refreshSkin(this);
-        }
-
-    }
-
-    //////////////////////PanelPrivacy ///////////////////
-    if (hasChild("media_enabled", true))
-    {
-        bool media_enabled = gSavedSettings.getBOOL("AudioStreamingMedia");
-        getChild<LLCheckBoxCtrl>("media_enabled")->set(media_enabled);
-        getChild<LLCheckBoxCtrl>("autoplay_enabled")->setEnabled(media_enabled);
-    }
-    if (hasChild("music_enabled", true))
-    {
-        getChild<LLCheckBoxCtrl>("music_enabled")->set(gSavedSettings.getBOOL("AudioStreamingMusic"));
-    }
-    if (hasChild("voice_call_friends_only_check", true))
-    {
-        getChild<LLCheckBoxCtrl>("voice_call_friends_only_check")->setCommitCallback(boost::bind(&showFriendsOnlyWarning, _1, _2));
-    }
-    if (hasChild("reject_unsolicited_group_chat_check", true))
-    {
-        getChild<LLCheckBoxCtrl>("reject_unsolicited_group_chat_check")->setCommitCallback(boost::bind(&handleRejectUnsolicitedGroupChatChanged, _1, _2));
-    }
-    if (hasChild("allow_multiple_viewer_check", true))
-    {
-        getChild<LLCheckBoxCtrl>("allow_multiple_viewer_check")->setCommitCallback(boost::bind(&showMultipleViewersWarning, _1, _2));
-    }
-    if (hasChild("favorites_on_login_check", true))
-    {
-        getChild<LLCheckBoxCtrl>("favorites_on_login_check")->setCommitCallback(boost::bind(&handleFavoritesOnLoginChanged, _1, _2));
-        bool show_favorites_at_login = LLPanelLogin::getShowFavorites();
-        getChild<LLCheckBoxCtrl>("favorites_on_login_check")->setValue(show_favorites_at_login);
-    }
-    if (hasChild("mute_chb_label", true))
-    {
-        getChild<LLTextBox>("mute_chb_label")->setShowCursorHand(false);
-        getChild<LLTextBox>("mute_chb_label")->setSoundFlags(LLView::MOUSE_UP);
-        getChild<LLTextBox>("mute_chb_label")->setClickedCallback(boost::bind(&toggleMuteWhenMinimized));
-    }
-
-    //////////////////////PanelSetup ///////////////////
-    if (hasChild("max_bandwidth", true))
-    {
-        mBandWidthUpdater = new LLPanelPreference::Updater(boost::bind(&handleBandwidthChanged, _1), BANDWIDTH_UPDATER_TIMEOUT);
-        gSavedSettings.getControl("ThrottleBandwidthKBPS")->getSignal()->connect(boost::bind(&LLPanelPreference::Updater::update, mBandWidthUpdater, _2));
-    }
-
-#ifdef EXTERNAL_TOS
-    LLRadioGroup* ext_browser_settings = getChild<LLRadioGroup>("preferred_browser_behavior");
-    if (ext_browser_settings)
-    {
-        // turn off ability to set external/internal browser
-        ext_browser_settings->setSelectedByValue(LLWeb::BROWSER_EXTERNAL_ONLY, true);
-        ext_browser_settings->setEnabled(false);
-    }
-#endif
-
-    return true;
-}
-
-LLPanelPreference::~LLPanelPreference()
-{
-    if (mBandWidthUpdater)
-    {
-        delete mBandWidthUpdater;
-    }
-}
-
-// virtual
-void LLPanelPreference::apply()
-{
-    // no-op
-}
-
-// virtual
-void LLPanelPreference::saveSettings()
-{
-    // Save the value of all controls in the hierarchy
-    mSavedValues.clear();
-    std::list<LLView*> view_stack;
-    view_stack.push_back(this);
-    // Search for 'Advanced' panel and add it if found
-    if (LLFloater* advanced = LLFloaterReg::findTypedInstance<LLFloater>("prefs_graphics_advanced"))
-    {
-        view_stack.push_back(advanced);
-    }
-
-    while (!view_stack.empty())
-    {
-        // Process view on top of the stack
-        LLView* curview = view_stack.front();
-        view_stack.pop_front();
-
-        if (LLColorSwatchCtrl* color_swatch = dynamic_cast<LLColorSwatchCtrl*>(curview))
-        {
-            mSavedColors[color_swatch->getName()] = color_swatch->get();
-        }
-        else
-        {
-            if (LLUICtrl* ctrl = dynamic_cast<LLUICtrl*>(curview))
-            {
-                if (LLControlVariable* control = ctrl->getControlVariable())
-                {
-                    mSavedValues[control] = control->getValue();
-                }
-            }
-        }
-
-        // Push children onto the end of the work stack
-        for (LLView* view : *curview->getChildList())
-        {
-            view_stack.push_back(view);
-        }
-    }
-
-    if (LLStartUp::getStartupState() == STATE_STARTED)
-    {
-        LLControlVariable* control = gSavedPerAccountSettings.getControl("VoiceCallsFriendsOnly");
-        if (control)
-        {
-            mSavedValues[control] = control->getValue();
-        }
-        control = gSavedPerAccountSettings.getControl("RejectUnsolicitedGroupChat");
-        if (control)
-        {
-            mSavedValues[control] = control->getValue();
-        }
-    }
-}
-
-void LLPanelPreference::showMultipleViewersWarning(LLUICtrl* checkbox, const LLSD& value)
-{
-    if (checkbox && checkbox->getValue())
-    {
-        LLNotificationsUtil::add("AllowMultipleViewers");
-    }
-}
-
-void LLPanelPreference::showFriendsOnlyWarning(LLUICtrl* checkbox, const LLSD& value)
-{
-    if (checkbox)
-    {
-        gSavedPerAccountSettings.setBOOL("VoiceCallsFriendsOnly", checkbox->getValue().asBoolean());
-        if (checkbox->getValue())
-        {
-            LLNotificationsUtil::add("FriendsAndGroupsOnly");
-        }
-    }
-}
-
-// S24: narrower alternative to VoiceCallsFriendsOnly - see llimview.cpp's inviteToSession(). No
-// warning notification needed here (unlike showFriendsOnlyWarning() above) - this only declines
-// unsolicited ad-hoc conference invites, not every non-friend IM, so there's no equivalent
-// "you just blocked everyone" surprise to warn about.
-void LLPanelPreference::handleRejectUnsolicitedGroupChatChanged(LLUICtrl* checkbox, const LLSD& value)
-{
-    if (checkbox)
-    {
-        gSavedPerAccountSettings.setBOOL("RejectUnsolicitedGroupChat", checkbox->getValue().asBoolean());
-    }
-}
-
-void LLPanelPreference::handleFavoritesOnLoginChanged(LLUICtrl* checkbox, const LLSD& value)
-{
-    if (checkbox)
-    {
-        LLFavoritesOrderStorage::instance().showFavoritesOnLoginChanged(checkbox->getValue().asBoolean());
-        if(checkbox->getValue())
-        {
-            LLNotificationsUtil::add("FavoritesOnLogin");
-        }
-    }
-}
-
-void LLPanelPreference::toggleMuteWhenMinimized()
-{
-    std::string mute("MuteWhenMinimized");
-    gSavedSettings.setBOOL(mute, !gSavedSettings.getBOOL(mute));
-    LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-    if (instance)
-    {
-        instance->getChild<LLCheckBoxCtrl>("mute_when_minimized")->setBtnFocus();
-    }
-}
-
-void LLPanelPreference::cancel(const std::vector<std::string> settings_to_skip)
-{
-    for (control_values_map_t::iterator iter =  mSavedValues.begin();
-         iter !=  mSavedValues.end(); ++iter)
-    {
-        LLControlVariable* control = iter->first;
-        LLSD ctrl_value = iter->second;
-
-        if((control->getName() == "InstantMessageLogPath") && (ctrl_value.asString() == ""))
-        {
-            continue;
-        }
-
-        auto found = std::find(settings_to_skip.begin(), settings_to_skip.end(), control->getName());
-        if (found != settings_to_skip.end())
-        {
-            continue;
-        }
-
-        control->set(ctrl_value);
-    }
-
-    for (string_color_map_t::iterator iter = mSavedColors.begin();
-         iter != mSavedColors.end(); ++iter)
-    {
-        LLColorSwatchCtrl* color_swatch = findChild<LLColorSwatchCtrl>(iter->first);
-        if (color_swatch)
-        {
-            color_swatch->set(iter->second);
-            color_swatch->onCommit();
-        }
-    }
-}
-
-void LLPanelPreference::setControlFalse(const LLSD& user_data)
-{
-    std::string control_name = user_data.asString();
-    LLControlVariable* control = findControl(control_name);
-
-    if (control)
-        control->set(LLSD(false));
-}
-
-void LLPanelPreference::updateMediaAutoPlayCheckbox(LLUICtrl* ctrl)
-{
-    std::string name = ctrl->getName();
-
-    // Disable "Allow Media to auto play" only when both
-    // "Streaming Music" and "Media" are unchecked. STORM-513.
-    if ((name == "enable_music") || (name == "enable_media"))
-    {
-        bool music_enabled = getChild<LLCheckBoxCtrl>("enable_music")->get();
-        bool media_enabled = getChild<LLCheckBoxCtrl>("enable_media")->get();
-
-        getChild<LLCheckBoxCtrl>("media_auto_play_combo")->setEnabled(music_enabled || media_enabled);
-    }
-}
-
-void LLPanelPreference::deletePreset(const LLSD& user_data)
-{
-    LLFloaterReg::showInstance("delete_pref_preset", user_data.asString());
-}
-
-void LLPanelPreference::savePreset(const LLSD& user_data)
-{
-    LLFloaterReg::showInstance("save_pref_preset", user_data.asString());
-}
-
-void LLPanelPreference::loadPreset(const LLSD& user_data)
-{
-    LLFloaterReg::showInstance("load_pref_preset", user_data.asString());
-}
-
-void LLPanelPreference::setHardwareDefaults()
-{
-}
-
-class LLPanelPreferencePrivacy : public LLPanelPreference
-{
-public:
-    LLPanelPreferencePrivacy()
-    {
-        mAccountIndependentSettings.push_back("AutoDisengageMic");
-    }
-
-    void saveSettings() override
-    {
-        LLPanelPreference::saveSettings();
-
-        // Don't save (=erase from the saved values map) per-account privacy settings
-        // if we're not logged in, otherwise they will be reset to defaults on log off.
-        if (LLStartUp::getStartupState() != STATE_STARTED)
-        {
-            // Erase only common settings, assuming there are no color settings on Privacy page.
-            for (control_values_map_t::iterator it = mSavedValues.begin(); it != mSavedValues.end(); )
-            {
-                const std::string setting = it->first->getName();
-                if (find(mAccountIndependentSettings.begin(),
-                    mAccountIndependentSettings.end(), setting) == mAccountIndependentSettings.end())
-                {
-                    it = mSavedValues.erase(it);
-                }
-                else
-                {
-                    ++it;
-                }
-            }
-        }
-    }
-
-private:
-    std::list<std::string> mAccountIndependentSettings;
-};
-
-static LLPanelInjector<LLPanelPreferenceGraphics> t_pref_graph("panel_preference_graphics");
-static LLPanelInjector<LLPanelPreferencePrivacy> t_pref_privacy("panel_preference_privacy");
-
-bool LLPanelPreferenceGraphics::postBuild()
-{
-    LLFloaterReg::showInstance("prefs_graphics_advanced");
-    LLFloaterReg::hideInstance("prefs_graphics_advanced");
-
-    resetDirtyChilds();
-    setPresetText();
-
-    LLPresetsManager* presetsMgr = LLPresetsManager::getInstance();
-    presetsMgr->setPresetListChangeCallback(boost::bind(&LLPanelPreferenceGraphics::onPresetsListChange, this));
-    presetsMgr->createMissingDefault(PRESETS_GRAPHIC); // a no-op after the first time, but that's ok
-
-    return LLPanelPreference::postBuild();
-}
-
-void LLPanelPreferenceGraphics::draw()
-{
-    LLPanelPreference::draw();
-}
-
-void LLPanelPreferenceGraphics::onPresetsListChange()
-{
-    resetDirtyChilds();
-    setPresetText();
-
-    LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-    if (instance && !gSavedSettings.getString("PresetGraphicActive").empty())
-    {
-        instance->saveSettings(); //make cancel work correctly after changing the preset
-    }
-}
-
-void LLPanelPreferenceGraphics::setPresetText()
-{
-    LLTextBox* preset_text = getChild<LLTextBox>("preset_text");
-
-    std::string preset_graphic_active = gSavedSettings.getString("PresetGraphicActive");
-
-    if (!preset_graphic_active.empty() && preset_graphic_active != preset_text->getText())
-    {
-        LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-        if (instance)
-        {
-            instance->saveGraphicsPreset(preset_graphic_active);
-        }
-    }
-
-    if (hasDirtyChilds() && !preset_graphic_active.empty())
-    {
-        gSavedSettings.setString("PresetGraphicActive", "");
-        preset_graphic_active.clear();
-        // This doesn't seem to cause an infinite recursion.  This trigger is needed to cause the pulldown
-        // panel to update.
-        LLPresetsManager::getInstance()->triggerChangeSignal();
-    }
-
-    if (!preset_graphic_active.empty())
-    {
-        if (preset_graphic_active == PRESETS_DEFAULT)
-        {
-            preset_graphic_active = LLTrans::getString(PRESETS_DEFAULT);
-        }
-        preset_text->setText(preset_graphic_active);
-    }
-    else
-    {
-        preset_text->setText(LLTrans::getString("none_paren_cap"));
-    }
-
-    preset_text->resetDirty();
-}
-
-bool LLPanelPreferenceGraphics::hasDirtyChilds()
-{
-    LLFloater* advanced = LLFloaterReg::findTypedInstance<LLFloater>("prefs_graphics_advanced");
-    std::list<LLView*> view_stack;
-    view_stack.push_back(this);
-    if (advanced)
-    {
-        view_stack.push_back(advanced);
-    }
-    while(!view_stack.empty())
-    {
-        // Process view on top of the stack
-        LLView* curview = view_stack.front();
-        view_stack.pop_front();
-
-        LLUICtrl* ctrl = dynamic_cast<LLUICtrl*>(curview);
-        if (ctrl)
-        {
-            if (ctrl->isDirty())
-            {
-                LLControlVariable* control = ctrl->getControlVariable();
-                if (control)
-                {
-                    std::string control_name = control->getName();
-                    if (!control_name.empty())
-                    {
-                        return true;
-                    }
-                }
-            }
-        }
-        // Push children onto the end of the work stack
-        for (child_list_t::const_iterator iter = curview->getChildList()->begin();
-             iter != curview->getChildList()->end(); ++iter)
-        {
-            view_stack.push_back(*iter);
-        }
-    }
-
-    return false;
-}
-
-void LLPanelPreferenceGraphics::resetDirtyChilds()
-{
-    LLFloater* advanced = LLFloaterReg::findTypedInstance<LLFloater>("prefs_graphics_advanced");
-    std::list<LLView*> view_stack;
-    view_stack.push_back(this);
-    if (advanced)
-    {
-        view_stack.push_back(advanced);
-    }
-    while(!view_stack.empty())
-    {
-        // Process view on top of the stack
-        LLView* curview = view_stack.front();
-        view_stack.pop_front();
-
-        LLUICtrl* ctrl = dynamic_cast<LLUICtrl*>(curview);
-        if (ctrl)
-        {
-            ctrl->resetDirty();
-        }
-        // Push children onto the end of the work stack
-        for (child_list_t::const_iterator iter = curview->getChildList()->begin();
-             iter != curview->getChildList()->end(); ++iter)
-        {
-            view_stack.push_back(*iter);
-        }
-    }
-}
-
-void LLPanelPreferenceGraphics::cancel(const std::vector<std::string> settings_to_skip)
-{
-    LLPanelPreference::cancel(settings_to_skip);
-}
-
-void LLPanelPreferenceGraphics::saveSettings()
-{
-    resetDirtyChilds();
-
-    std::string preset_graphic_active = gSavedSettings.getString("PresetGraphicActive");
-    if (preset_graphic_active.empty())
-    {
-        LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-        if (instance)
-        {
-            //don't restore previous preset after closing Preferences
-            instance->saveGraphicsPreset(preset_graphic_active);
-        }
-    }
-
-    LLPanelPreference::saveSettings();
-}
-
-void LLPanelPreferenceGraphics::setHardwareDefaults()
-{
-    resetDirtyChilds();
-}
-
-//------------------------LLPanelPreferenceControls--------------------------------
-static LLPanelInjector<LLPanelPreferenceControls> t_pref_contrls("panel_preference_controls");
-
-LLPanelPreferenceControls::LLPanelPreferenceControls()
-    :LLPanelPreference(),
-    mEditingColumn(-1),
-    mEditingMode(0)
-{
-    // MODE_COUNT - 1 because there are currently no settings assigned to 'saved settings'.
-    for (U32 i = 0; i < LLKeyConflictHandler::MODE_COUNT - 1; ++i)
-    {
-        mConflictHandler[i].setLoadMode((LLKeyConflictHandler::ESourceMode)i);
-    }
-}
-
-LLPanelPreferenceControls::~LLPanelPreferenceControls()
-{
-}
-
-void LLPanelPreferenceControls::refresh()
-{
-    // S24 : rebuilding and reparsing the whole table on every preferences refresh is only
-    // needed the first time and when the mode changed; otherwise just re-read the bindings
-    if (!mTablePopulated || !pControlsTable || pControlsTable->isEmpty()
-        || (pKeyModeBox && mEditingMode != pKeyModeBox->getValue().asInteger()))
-    {
-        populateControlTable();
-    }
-    else
-    {
-        updateTable();
-    }
-    LLPanelPreference::refresh();
-}
-
-bool LLPanelPreferenceControls::postBuild()
-{
-    // populate list of controls
-    pControlsTable = getChild<LLScrollListCtrl>("controls_list");
-    pKeyModeBox = getChild<LLComboBox>("key_mode");
-
-    pControlsTable->setCommitCallback(boost::bind(&LLPanelPreferenceControls::onListCommit, this));
-    pKeyModeBox->setCommitCallback(boost::bind(&LLPanelPreferenceControls::onModeCommit, this));
-    getChild<LLButton>("restore_defaults")->setCommitCallback(boost::bind(&LLPanelPreferenceControls::onRestoreDefaultsBtn, this));
-
-    return true;
-}
-
-void LLPanelPreferenceControls::regenerateControls()
-{
-    mEditingMode = pKeyModeBox->getValue().asInteger();
-    mConflictHandler[mEditingMode].loadFromSettings((LLKeyConflictHandler::ESourceMode)mEditingMode);
-    populateControlTable();
-}
-
-bool LLPanelPreferenceControls::addControlTableColumns(const std::string &filename)
-{
-    LLXMLNodePtr xmlNode;
-    LLScrollListCtrl::Contents contents;
-    if (!LLUICtrlFactory::getLayeredXMLNode(filename, xmlNode))
-    {
-        LL_WARNS("Preferences") << "Failed to load " << filename << LL_ENDL;
-        return false;
-    }
-    LLXUIParser parser;
-    parser.readXUI(xmlNode, contents, filename);
-
-    if (!contents.validateBlock())
-    {
-        return false;
-    }
-
-    for (LLInitParam::ParamIterator<LLScrollListColumn::Params>::const_iterator col_it = contents.columns.begin();
-        col_it != contents.columns.end();
-        ++col_it)
-    {
-        pControlsTable->addColumn(*col_it);
-    }
-
-    return true;
-}
-
-bool LLPanelPreferenceControls::addControlTableRows(const std::string &filename)
-{
-    LLXMLNodePtr xmlNode;
-    LLScrollListCtrl::Contents contents;
-    if (!LLUICtrlFactory::getLayeredXMLNode(filename, xmlNode))
-    {
-        LL_WARNS("Preferences") << "Failed to load " << filename << LL_ENDL;
-        return false;
-    }
-    LLXUIParser parser;
-    parser.readXUI(xmlNode, contents, filename);
-
-    if (!contents.validateBlock())
-    {
-        return false;
-    }
-
-    LLScrollListCell::Params cell_params;
-    // init basic cell params
-    cell_params.font = LLFontDX::getFontSansSerif();
-    cell_params.font_halign = LLFontDX::LEFT;
-    cell_params.column = "";
-    cell_params.value = "";
-
-    for (LLScrollListItem::Params& row_params : contents.rows)
-    {
-        std::string control = row_params.value.getValue().asString();
-        if (!control.empty() && control != "menu_separator")
-        {
-            bool show = true;
-            bool enabled = mConflictHandler[mEditingMode].canAssignControl(control);
-            if (!enabled)
-            {
-                // If empty: this is a placeholder to make sure user won't assign
-                // value by accident, don't show it
-                // If not empty: predefined control combination user should see
-                // to know that combination is reserved
-                show = !mConflictHandler[mEditingMode].isControlEmpty(control);
-                // example: teleport_to and walk_to in first person view, and
-                // sitting related functions, see generatePlaceholders()
-            }
-
-            if (show)
-            {
-                // At the moment viewer is hardcoded to assume that columns are named as lst_ctrl%d
-                LLScrollListItem::Params item_params(row_params);
-                item_params.enabled.setValue(enabled);
-
-                S32 num_columns = pControlsTable->getNumColumns();
-                for (S32 col = 1; col < num_columns; col++)
-                {
-                    cell_params.column = llformat("lst_ctrl%d", col);
-                    cell_params.value = mConflictHandler[mEditingMode].getControlString(control, col - 1);
-                    item_params.columns.add(cell_params);
-                }
-                pControlsTable->addRow(item_params, EAddPosition::ADD_BOTTOM);
-            }
-        }
-        else
-        {
-            // Separator example:
-            // <rows
-            //  enabled = "false">
-            //  <columns
-            //   type = "icon"
-            //   color = "0 0 0 0.7"
-            //   halign = "center"
-            //   value = "menu_separator"
-            //   column = "lst_action" / >
-            //</rows>
-            pControlsTable->addRow(row_params, EAddPosition::ADD_BOTTOM);
-        }
-    }
-    return true;
-}
-
-void LLPanelPreferenceControls::addControlTableSeparator()
-{
-    LLScrollListItem::Params separator_params;
-    separator_params.enabled(false);
-    LLScrollListCell::Params column_params;
-    column_params.type = "icon";
-    column_params.value = "menu_separator";
-    column_params.column = "lst_action";
-    column_params.color = LLColor4(0.f, 0.f, 0.f, 0.7f);
-    column_params.font_halign = LLFontDX::HCENTER;
-    separator_params.columns.add(column_params);
-    pControlsTable->addRow(separator_params, EAddPosition::ADD_BOTTOM);
-}
-
-void LLPanelPreferenceControls::populateControlTable()
-{
-    // The mode combo is the source of truth for which bindings to display.
-    // Keep mEditingMode in sync with it and make sure that mode's bindings are
-    // loaded before we render; otherwise the table shows empty cells on first
-    // open (refresh() populates before any load has happened, and mEditingMode
-    // may not match the mode currently selected in the combo).
-    if (pKeyModeBox)
-    {
-        mEditingMode = pKeyModeBox->getValue().asInteger();
-    }
-    if (mEditingMode >= 0
-        && mEditingMode < (S32)LLKeyConflictHandler::MODE_COUNT
-        && mConflictHandler[mEditingMode].empty())
-    {
-        mConflictHandler[mEditingMode].loadFromSettings((LLKeyConflictHandler::ESourceMode)mEditingMode);
-    }
-
-    pControlsTable->clearRows();
-    pControlsTable->clearColumns();
-
-    // Add columns
-    std::string filename;
-    switch ((LLKeyConflictHandler::ESourceMode)mEditingMode)
-    {
-    case LLKeyConflictHandler::MODE_THIRD_PERSON:
-    case LLKeyConflictHandler::MODE_FIRST_PERSON:
-    case LLKeyConflictHandler::MODE_EDIT_AVATAR:
-    case LLKeyConflictHandler::MODE_SITTING:
-    case LLKeyConflictHandler::MODE_FLYCAM:
-        filename = "control_table_contents_columns_basic.xml";
-        break;
-    default:
-        {
-            // Either unknown mode or MODE_SAVED_SETTINGS
-            // It doesn't have UI or actual settings yet
-            LL_WARNS("Preferences") << "Unimplemented mode" << LL_ENDL;
-
-            // Searchable columns were removed, mark searchables for an update
-            LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-            if (instance)
-            {
-                instance->updateSearchableItems();
-            }
-            return;
-        }
-    }
-    addControlTableColumns(filename);
-
-    // Add rows.
-    // Each file represents individual visual group (movement/camera/media...)
-    if (mEditingMode == LLKeyConflictHandler::MODE_FIRST_PERSON)
-    {
-        // Don't display whole camera and editing groups
-        addControlTableRows("control_table_contents_movement.xml");
-        addControlTableSeparator();
-        addControlTableRows("control_table_contents_media.xml");
-        addControlTableSeparator();
-        addControlTableRows("control_table_contents_game_control.xml");
-    }
-    else if (mEditingMode == LLKeyConflictHandler::MODE_FLYCAM)
-    {
-        // Flycam has its own dedicated set of actions; camera/editing/media
-        // groups don't apply to it.
-        addControlTableRows("control_table_contents_flycam.xml");
-    }
-    // MODE_THIRD_PERSON; MODE_EDIT_AVATAR; MODE_SITTING
-    else if (mEditingMode < LLKeyConflictHandler::MODE_SAVED_SETTINGS)
-    {
-        // In case of 'sitting' mode, movements still apply due to vehicles
-        // but walk_to is not supported and will be hidden by addControlTableRows
-        addControlTableRows("control_table_contents_movement.xml");
-        addControlTableSeparator();
-
-        addControlTableRows("control_table_contents_camera.xml");
-        addControlTableSeparator();
-
-        addControlTableRows("control_table_contents_editing.xml");
-        addControlTableSeparator();
-
-        addControlTableRows("control_table_contents_media.xml");
-        addControlTableSeparator();
-
-        addControlTableRows("control_table_contents_game_control.xml");
-    }
-    else
-    {
-        LL_WARNS("Preferences") << "Unimplemented mode" << LL_ENDL;
-    }
-
-    // explicit update to make sure table is ready for llsearchableui
-    pControlsTable->updateColumns();
-
-    // Searchable columns were removed and readded, mark searchables for an update
-    // Note: at the moment tables/lists lack proper llsearchableui support
-    LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-    if (instance)
-    {
-        instance->updateSearchableItems();
-    }
-    mTablePopulated = true;
-}
-
-void LLPanelPreferenceControls::updateTable()
-{
-    mEditingControl.clear();
-    std::vector<LLScrollListItem*> list = pControlsTable->getAllData();
-    for (S32 i = 0; i < list.size(); ++i)
-    {
-        std::string control = list[i]->getValue();
-        if (!control.empty())
-        {
-            LLScrollListCell* cell = NULL;
-
-            S32 num_columns = pControlsTable->getNumColumns();
-            for (S32 col = 1; col < num_columns; col++)
-            {
-                cell = list[i]->getColumn(col);
-                cell->setValue(mConflictHandler[mEditingMode].getControlString(control, col - 1));
-            }
-        }
-    }
-    pControlsTable->deselectAllItems();
-}
-
-void LLPanelPreferenceControls::apply()
-{
-    for (U32 i = 0; i < LLKeyConflictHandler::MODE_COUNT - 1; ++i)
-    {
-        if (mConflictHandler[i].hasUnsavedChanges())
-        {
-            mConflictHandler[i].saveToSettings();
-        }
-    }
-}
-
-void LLPanelPreferenceControls::cancel(const std::vector<std::string> settings_to_skip)
-{
-    for (U32 i = 0; i < LLKeyConflictHandler::MODE_COUNT - 1; ++i)
-    {
-        if (mConflictHandler[i].hasUnsavedChanges())
-        {
-            mConflictHandler[i].clear();
-            if (mEditingMode == i)
-            {
-                // cancel() can be called either when preferences floater closes
-                // or when child floater closes (like advanced graphical settings)
-                // in which case we need to clear and repopulate table
-                regenerateControls();
-            }
-        }
-    }
-}
-
-void LLPanelPreferenceControls::saveSettings()
-{
-    for (U32 i = 0; i < LLKeyConflictHandler::MODE_COUNT - 1; ++i)
-    {
-        if (mConflictHandler[i].hasUnsavedChanges())
-        {
-            mConflictHandler[i].saveToSettings();
-            mConflictHandler[i].clear();
-        }
-    }
-
-    S32 mode = pKeyModeBox->getValue().asInteger();
-    if (mConflictHandler[mode].empty() || pControlsTable->isEmpty())
-    {
-        regenerateControls();
-    }
-}
-
-void LLPanelPreferenceControls::resetDirtyChilds()
-{
-    regenerateControls();
-}
-
-void LLPanelPreferenceControls::onListCommit()
-{
-    LLScrollListItem* item = pControlsTable->getFirstSelected();
-    if (item == NULL)
-    {
-        return;
-    }
-
-    std::string control = item->getValue();
-
-    if (control.empty())
-    {
-        pControlsTable->deselectAllItems();
-        return;
-    }
-
-    if (!mConflictHandler[mEditingMode].canAssignControl(control))
-    {
-        pControlsTable->deselectAllItems();
-        return;
-    }
-
-    S32 cell_ind = item->getSelectedCell();
-    if (cell_ind <= 0)
-    {
-        pControlsTable->deselectAllItems();
-        return;
-    }
-
-    // List does not tell us what cell was clicked, so we have to figure it out manually, but
-    // fresh mouse coordinates are not yet accessible during onCommit() and there are other issues,
-    // so we cheat: remember item user clicked at, trigger 'key dialog' on hover that comes next,
-    // use coordinates from hover to calculate cell
-
-    LLScrollListCell* cell = item->getColumn(cell_ind);
-    if (cell)
-    {
-        LLSetKeyBindDialog* dialog = LLFloaterReg::getTypedInstance<LLSetKeyBindDialog>("keybind_dialog", LLSD());
-        if (dialog)
-        {
-            mEditingControl = control;
-            mEditingColumn = cell_ind;
-            dialog->setParent(this, pControlsTable, DEFAULT_KEY_FILTER);
-
-            LLFloater* root_floater = gFloaterView->getParentFloater(this);
-            if (root_floater)
-                root_floater->addDependentFloater(dialog);
-            dialog->openFloater();
-            dialog->setFocus(true);
-        }
-    }
-    else
-    {
-        pControlsTable->deselectAllItems();
-    }
-}
-
-void LLPanelPreferenceControls::onModeCommit()
-{
-    mEditingMode = pKeyModeBox->getValue().asInteger();
-    if (mConflictHandler[mEditingMode].empty())
-    {
-        // opening for first time
-        mConflictHandler[mEditingMode].loadFromSettings((LLKeyConflictHandler::ESourceMode)mEditingMode);
-    }
-    populateControlTable();
-}
-
-void LLPanelPreferenceControls::onRestoreDefaultsBtn()
-{
-    LLNotificationsUtil::add("PreferenceControlsDefaults", LLSD(), LLSD(), boost::bind(&LLPanelPreferenceControls::onRestoreDefaultsResponse, this, _1, _2));
-}
-
-void LLPanelPreferenceControls::onRestoreDefaultsResponse(const LLSD& notification, const LLSD& response)
-{
-    S32 option = LLNotificationsUtil::getSelectedOption(notification, response);
-    switch(option)
-    {
-    case 0: // All
-        for (U32 i = 0; i < LLKeyConflictHandler::MODE_COUNT - 1; ++i)
-        {
-            mConflictHandler[i].resetToDefaults();
-            // Apply changes to viewer as 'temporary'
-            mConflictHandler[i].saveToSettings(true);
-
-            // notify comboboxes in move&view about potential change
-            LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-            if (instance)
-            {
-                instance->updateClickActionViews();
-            }
-        }
-
-        updateTable();
-        break;
-    case 1: // Current
-        mConflictHandler[mEditingMode].resetToDefaults();
-        // Apply changes to viewer as 'temporary'
-        mConflictHandler[mEditingMode].saveToSettings(true);
-
-        if (mEditingMode == LLKeyConflictHandler::MODE_THIRD_PERSON)
-        {
-            // notify comboboxes in move&view about potential change
-            LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-            if (instance)
-            {
-                instance->updateClickActionViews();
-            }
-        }
-
-        updateTable();
-        break;
-    case 2: // Cancel
-    default:
-        //exit;
-        break;
-    }
-}
-
-// Bypass to let Move & view read values without need to create own key binding handler
-// Assumes third person view
-// Might be better idea to just move whole mConflictHandler into LLFloaterPreference
-bool LLPanelPreferenceControls::canKeyBindHandle(const std::string &control, EMouseClickType click, KEY key, MASK mask)
-{
-    S32 mode = LLKeyConflictHandler::MODE_THIRD_PERSON;
-    if (mConflictHandler[mode].empty())
-    {
-        // opening for first time
-        mConflictHandler[mode].loadFromSettings(LLKeyConflictHandler::MODE_THIRD_PERSON);
-    }
-
-    return mConflictHandler[mode].canHandleControl(control, click, key, mask);
-}
-
-// Bypass to let Move & view modify values without need to create own key binding handler
-// Assumes third person view
-// Might be better idea to just move whole mConflictHandler into LLFloaterPreference
-void LLPanelPreferenceControls::setKeyBind(const std::string &control, EMouseClickType click, KEY key, MASK mask, bool set)
-{
-    S32 mode = LLKeyConflictHandler::MODE_THIRD_PERSON;
-    if (mConflictHandler[mode].empty())
-    {
-        // opening for first time
-        mConflictHandler[mode].loadFromSettings(LLKeyConflictHandler::MODE_THIRD_PERSON);
-    }
-
-    if (!mConflictHandler[mode].canAssignControl(mEditingControl))
-    {
-        return;
-    }
-
-    bool already_recorded = mConflictHandler[mode].canHandleControl(control, click, key, mask);
-    if (set)
-    {
-        if (already_recorded)
-        {
-            // nothing to do
-            return;
-        }
-
-        // find free spot to add data, if no free spot, assign to first
-        S32 index = 0;
-        for (S32 i = 0; i < 3; i++)
-        {
-            if (mConflictHandler[mode].getControl(control, i).isEmpty())
-            {
-                index = i;
-                break;
-            }
-        }
-        // At the moment 'ignore_mask' mask is mostly ignored, a placeholder
-        // Todo: implement it since it's preferable for things like teleport to match
-        // mask exactly but for things like running to ignore additional masks
-        // Ideally this needs representation in keybindings UI
-        bool ignore_mask = true;
-        mConflictHandler[mode].registerControl(control, index, click, key, mask, ignore_mask);
-    }
-    else if (!set)
-    {
-        if (!already_recorded)
-        {
-            // nothing to do
-            return;
-        }
-
-        // find specific control and reset it
-        for (S32 i = 0; i < 3; i++)
-        {
-            LLKeyData data = mConflictHandler[mode].getControl(control, i);
-            if (data.mMouse == click && data.mKey == key && data.mMask == mask)
-            {
-                mConflictHandler[mode].clearControl(control, i);
-            }
-        }
-    }
-}
-
-void LLPanelPreferenceControls::updateAndApply()
-{
-    S32 mode = LLKeyConflictHandler::MODE_THIRD_PERSON;
-    mConflictHandler[mode].saveToSettings(true);
-    updateTable();
-}
-
-// from LLSetKeybindDialog's interface
-bool LLPanelPreferenceControls::onSetKeyBind(EMouseClickType click, KEY key, MASK mask, bool all_modes)
-{
-    if (!mConflictHandler[mEditingMode].canAssignControl(mEditingControl))
-    {
-        return true;
-    }
-
-    if ( mEditingColumn > 0)
-    {
-        if (all_modes)
-        {
-            for (U32 i = 0; i < LLKeyConflictHandler::MODE_COUNT - 1; ++i)
-            {
-                if (mConflictHandler[i].empty())
-                {
-                    mConflictHandler[i].loadFromSettings((LLKeyConflictHandler::ESourceMode)i);
-                }
-                mConflictHandler[i].registerControl(mEditingControl, mEditingColumn - 1, click, key, mask, true);
-                // Apply changes to viewer as 'temporary'
-                mConflictHandler[i].saveToSettings(true);
-            }
-        }
-        else
-        {
-            mConflictHandler[mEditingMode].registerControl(mEditingControl, mEditingColumn - 1, click, key, mask, true);
-            // Apply changes to viewer as 'temporary'
-            mConflictHandler[mEditingMode].saveToSettings(true);
-        }
-    }
-
-    updateTable();
-
-    if ((mEditingMode == LLKeyConflictHandler::MODE_THIRD_PERSON || all_modes)
-        && (mEditingControl == "walk_to"
-            || mEditingControl == "teleport_to"
-            || click == CLICK_LEFT
-            || click == CLICK_DOUBLELEFT))
-    {
-        // notify comboboxes in move&view about potential change
-        LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-        if (instance)
-        {
-            instance->updateClickActionViews();
-        }
-    }
-
-    return true;
-}
-
-void LLPanelPreferenceControls::onDefaultKeyBind(bool all_modes)
-{
-    if (!mConflictHandler[mEditingMode].canAssignControl(mEditingControl))
-    {
-        return;
-    }
-
-    if (mEditingColumn > 0)
-    {
-        if (all_modes)
-        {
-            for (U32 i = 0; i < LLKeyConflictHandler::MODE_COUNT - 1; ++i)
-            {
-                if (mConflictHandler[i].empty())
-                {
-                    mConflictHandler[i].loadFromSettings((LLKeyConflictHandler::ESourceMode)i);
-                }
-                mConflictHandler[i].resetToDefault(mEditingControl, mEditingColumn - 1);
-                // Apply changes to viewer as 'temporary'
-                mConflictHandler[i].saveToSettings(true);
-            }
-        }
-        else
-        {
-            mConflictHandler[mEditingMode].resetToDefault(mEditingControl, mEditingColumn - 1);
-            // Apply changes to viewer as 'temporary'
-            mConflictHandler[mEditingMode].saveToSettings(true);
-        }
-    }
-
-    updateTable();
-
-    if (mEditingMode == LLKeyConflictHandler::MODE_THIRD_PERSON || all_modes)
-    {
-        // notify comboboxes in move&view about potential change
-        LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-        if (instance)
-        {
-            instance->updateClickActionViews();
-        }
-    }
-}
-
-void LLPanelPreferenceControls::onCancelKeyBind()
-{
-    pControlsTable->deselectAllItems();
 }
 
 //------------------------LLFloaterPreferenceProxy--------------------------------
@@ -3643,43 +1471,6 @@ void LLFloaterPreferenceProxy::onChangeSocksSettings()
     }
 }
 
-void LLFloaterPreference::onUpdateFilterTerm(bool force)
-{
-    LLWString seachValue = utf8str_to_wstring( mFilterEdit->getValue() );
-    LLWStringUtil::toLower( seachValue );
-
-    if( !mSearchData || (mSearchData->mLastFilter == seachValue && !force))
-        return;
-
-    if (mSearchDataDirty)
-    {
-        // Data exists, but is obsolete, regenerate
-        collectSearchableItems();
-    }
-
-    mSearchData->mLastFilter = seachValue;
-
-    if( !mSearchData->mRootTab )
-        return;
-
-    mSearchData->mRootTab->hightlightAndHide( seachValue );
-    filterIgnorableNotifications();
-
-    if (LLTabContainer* pRoot = getChild<LLTabContainer>("pref core"))
-        pRoot->selectFirstTab();
-}
-
-void LLFloaterPreference::filterIgnorableNotifications()
-{
-    bool visible = mEnabledPopups->highlightMatchingItems(mFilterEdit->getValue());
-    visible |= mDisabledPopups->highlightMatchingItems(mFilterEdit->getValue());
-
-    if (visible)
-    {
-        getChildRef<LLTabContainer>("pref core").setTabVisibility( getChild<LLPanel>("msgs"), true );
-    }
-}
-
 void collectChildren( LLView const *aView, ll::prefs::PanelDataPtr aParentPanel, ll::prefs::TabContainerDataPtr aParentTabContainer )
 {
     if( !aView )
@@ -3748,45 +1539,3 @@ void collectChildren( LLView const *aView, ll::prefs::PanelDataPtr aParentPanel,
     }
 }
 
-void LLFloaterPreference::collectSearchableItems()
-{
-    mSearchData.reset( nullptr );
-    LLTabContainer *pRoot = getChild< LLTabContainer >( "pref core" );
-    if( mFilterEdit && pRoot )
-    {
-        mSearchData = std::make_unique<ll::prefs::SearchData>();
-
-        ll::prefs::TabContainerDataPtr pRootTabcontainer = ll::prefs::TabContainerDataPtr( new ll::prefs::TabContainerData );
-        pRootTabcontainer->mTabContainer = pRoot;
-        pRootTabcontainer->mLabel = pRoot->getLabel();
-        mSearchData->mRootTab = pRootTabcontainer;
-
-        collectChildren( this, ll::prefs::PanelDataPtr(), pRootTabcontainer );
-    }
-    mSearchDataDirty = false;
-}
-
-void LLFloaterPreference::saveIgnoredNotifications()
-{
-    for (LLNotifications::TemplateMap::const_iterator iter = LLNotifications::instance().templatesBegin();
-            iter != LLNotifications::instance().templatesEnd();
-            ++iter)
-    {
-        LLNotificationTemplatePtr templatep = iter->second;
-        LLNotificationFormPtr formp = templatep->mForm;
-
-        LLNotificationForm::EIgnoreType ignore = formp->getIgnoreType();
-        if (ignore <= LLNotificationForm::IGNORE_NO)
-            continue;
-
-        mIgnorableNotifs[templatep->mName] = !formp->getIgnored();
-    }
-}
-
-void LLFloaterPreference::restoreIgnoredNotifications()
-{
-    for (std::map<std::string, bool>::iterator it = mIgnorableNotifs.begin(); it != mIgnorableNotifs.end(); ++it)
-    {
-        LLUI::getInstance()->mSettingGroups["ignores"]->setBOOL(it->first, it->second);
-    }
-}

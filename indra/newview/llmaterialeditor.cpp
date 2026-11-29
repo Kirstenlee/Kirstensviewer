@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvcreator.h"
 
 #include "llmaterialeditor.h"
 
@@ -622,6 +623,7 @@ bool LLMaterialEditor::postBuild()
     // Disable/enable setCanApplyImmediately() based on
     // working from inventory, upload or editing inworld
 
+    kvcreator::dressMaterial(this, mIsOverride);
     return LLPreview::postBuild();
 }
 

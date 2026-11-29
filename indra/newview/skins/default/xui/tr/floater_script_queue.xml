@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="queue" title="İLERLEMEYİ SIFIRLA">
 	<floater.string name="Starting">
 		[COUNT] öğe için [START] başlatılıyor.
@@ -21,5 +21,5 @@
 	<floater.string name="LoadingObjInv">
 		Şu öğe için envanter yükleniyor: [OBJECT_NAME]
 	</floater.string>
-	<button label="Kapat" label_selected="Kapat" name="close"/>
-</floater>
+	<button label="Kapat" label_selected="Kapat" name="close" />
+<floater.string name="SkippingIncompatibleScript">"[SCRIPT_NAME]" komut dosyası atlanıyor ([TARGET] için yeniden derlenemiyor)</floater.string></floater>

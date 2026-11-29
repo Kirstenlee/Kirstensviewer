@@ -68,6 +68,7 @@ public:
     void    addMessage          (const LLChat& message,bool archive = true, const LLSD &args = LLSD());
 
     LLChatEntry* getChatBox() { return mInputEditor; }
+    void kvSend() override { onChatBoxCommit(); }   // [S24] the Send button of the new window
 
     std::string getCurrentChat();
     S32 getMessageArchiveLength() { return static_cast<S32>(mMessageArchive.size()); }

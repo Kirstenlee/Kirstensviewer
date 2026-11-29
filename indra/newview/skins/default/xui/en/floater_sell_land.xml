@@ -1,24 +1,32 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater
- legacy_header_height="18"
  can_minimize="false"
  can_resize="true" 
- height="535"
+ height="632"
  layout="topleft"
  name="sell land"
  help_topic="sell_land"
  single_instance="true"
  title="SELL LAND"
  width="313">
+    <kv_pick_view
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="0"
+     width="313"
+     height="632"
+     mouse_opaque="false"
+     name="deal_view" />
     <scroll_container
      color="DkGray2"
      follows="left|top|right|bottom"
-     height="520"
+     height="604"
      layout="topleft"
      name="profile_scroll"
      reserve_scroll_corner="true"
-     opaque="true"
-     top="15"
+     opaque="false"
+     top="28"
      width="313">
     <panel
             name="scroll_content_panel"
@@ -27,7 +35,17 @@
 	    top="0"
 	    left="0"
 	    width="293"
-	    height="615">
+	    height="600">
+
+    <kv_pick_view
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="0"
+     width="293"
+     height="600"
+     mouse_opaque="false"
+     name="deal_inner" />
     <texture_picker
      enabled="false"
      follows="top|left"

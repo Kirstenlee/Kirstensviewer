@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 #include "llviewermessage.h"
 
 // KRLV: inbound command intercept, see krlv/README.md
@@ -82,7 +83,7 @@
 #include "llmarketplacefunctions.h"
 #include "llnotifications.h"
 #include "llnotificationsutil.h"
-#include "llpanelgrouplandmoney.h"
+#include "kvgroup.h"
 #include "llpanelmaininventory.h"
 #include "llrecentpeople.h"
 #include "llscriptfloater.h"
@@ -121,8 +122,9 @@
 #include "llviewerdisplay.h"
 #include "llkeythrottle.h"
 #include "llgroupactions.h"
+#include "llgroupmgr.h"
 #include "llagentui.h"
-#include "llpanelblockedlist.h"
+#include "kvpeople.h"
 #include "llpanelplaceprofile.h"
 #include "llviewerregion.h"
 #include "llfloaterregionrestarting.h"
@@ -550,7 +552,7 @@ void process_places_reply(LLMessageSystem* msg, void** data)
     }
     else if(gAgent.isInGroup(query_id))
     {
-        LLPanelGroupLandMoney::processPlacesReply(msg, data);
+        LLFloaterKVGroup::processPlacesReply(msg, data);
     }
     else
     {
@@ -1319,7 +1321,7 @@ void open_inventory_offer(const uuid_vec_t& objects, const std::string& from_nam
                         LLInventoryCategory* parent_folder = gInventory.getCategory(item->getParentUUID());
                         if ("inventory_handler" == from_name)
                         {
-                            LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "landmark").with("id", item->getUUID()));
+                            LLFloaterKVPlaces::showProfile(LLSD().with("type", "landmark").with("id", item->getUUID()));
                         }
                         else if("group_offer" == from_name)
                         {
@@ -1328,7 +1330,7 @@ void open_inventory_offer(const uuid_vec_t& objects, const std::string& from_nam
                             LLSD args;
                             args["type"] = "landmark";
                             args["id"] = obj_id;
-                            LLFloaterSidePanelContainer::showPanel("places", args);
+                            LLFloaterKVPlaces::showProfile(args);
 
                             continue;
                         }
@@ -1471,7 +1473,7 @@ void inventory_offer_mute_callback(const LLUUID& blocked_id,
     LLMute mute(blocked_id, full_name, mute_type);
     if (LLMuteList::getInstance()->add(mute))
     {
-        LLPanelBlockedList::showPanelAndSelect(blocked_id);
+        LLFloaterKVPeople::showTab("blocked_panel", blocked_id);
     }
 
     // purge the message queue of any previously queued inventory offers from the same source.
@@ -2162,7 +2164,8 @@ void process_improved_im(LLMessageSystem *msg, void **user_data)
     msg->getUUIDFast(_PREHASH_MessageBlock, _PREHASH_RegionID, region_id);
     msg->getVector3Fast(_PREHASH_MessageBlock, _PREHASH_Position, position);
     msg->getBinaryDataFast(_PREHASH_MessageBlock, _PREHASH_BinaryBucket, binary_bucket, 0, 0, MTUBYTES);
-    binary_bucket_size = msg->getSizeFast(_PREHASH_MessageBlock, _PREHASH_BinaryBucket);
+    // [S24] getSize is the full field length (or a negative error); never exceed what was copied
+    binary_bucket_size = llclamp(msg->getSizeFast(_PREHASH_MessageBlock, _PREHASH_BinaryBucket), 0, (S32)MTUBYTES);
     EInstantMessage dialog = (EInstantMessage)d;
     LLHost sender = msg->getSender();
 
@@ -6532,7 +6535,7 @@ bool callback_script_dialog(const LLSD& notification, const LLSD& response)
         {
             // This call opens the sidebar, displays the block list, and highlights the newly blocked
             // object in the list so the user can see that their block click has taken effect.
-            LLPanelBlockedList::showPanelAndSelect(object_id);
+            LLFloaterKVPeople::showTab("blocked_panel", object_id);
         }
     }
 
@@ -6850,6 +6853,8 @@ void process_covenant_reply(LLMessageSystem* msg, void**)
     LLPanelEstateInfo::updateEstateOwnerName(owner_name);
     LLFloaterBuyLand::updateEstateOwnerName(owner_name);
 
+    LLFloaterKVPlaces::setEstateInfo(estate_name, estate_owner_id);
+
     LLPanelPlaceProfile* panel = LLFloaterSidePanelContainer::getPanel<LLPanelPlaceProfile>("places", "panel_place_profile");
     if (panel)
     {
@@ -6911,6 +6916,7 @@ void process_covenant_reply(LLMessageSystem* msg, void**)
         LLPanelEstateCovenant::updateCovenantText(covenant_text, covenant_id);
         LLPanelLandCovenant::updateCovenantText(covenant_text);
         LLFloaterBuyLand::updateCovenantText(covenant_text, covenant_id);
+        LLFloaterKVPlaces::setCovenant(covenant_text);
         if (panel)
         {
             panel->updateCovenantText(covenant_text);
@@ -6991,6 +6997,8 @@ void onCovenantLoadComplete(const LLUUID& asset_uuid,
     LLPanelLandCovenant::updateCovenantText(covenant_text);
     LLFloaterBuyLand::updateCovenantText(covenant_text, asset_uuid);
     }
+
+    LLFloaterKVPlaces::setCovenant(editorp ? editorp->getText() : covenant_text);
 
     if (LLPanelPlaceProfile* panel = LLFloaterSidePanelContainer::getPanel<LLPanelPlaceProfile>("places", "panel_place_profile"))
     {

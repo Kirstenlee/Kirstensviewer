@@ -28,6 +28,8 @@
 
 #include "llfloatercamera.h"
 
+#include "kvcamera.h"
+
 // Library includes
 #include "llfloaterreg.h"
 
@@ -47,206 +49,8 @@
 #include "llviewercamera.h"
 #include "llvoavatarself.h"
 
-static LLDefaultChildRegistry::Register<LLPanelCameraItem> r("panel_camera_item");
-
-const F32 NUDGE_TIME = 0.25f;       // in seconds
-const F32 ORBIT_NUDGE_RATE = 0.05f; // fraction of normal speed
-
-// constants
-#define ORBIT "cam_rotate_stick"
-#define PAN "cam_track_stick"
-#define ZOOM "zoom"
-#define CONTROLS "controls"
-
-// S24: vertical gap between the accordion selector row and
-// whichever accordion panel is expanded below it, matching
-// floater_camera.xml's own top_pad="6" on each of the 3 accordion panels.
-constexpr S32 ACCORDION_PANEL_GAP = 6;
-
 bool LLFloaterCamera::sFreeCamera = false;
 bool LLFloaterCamera::sAppearanceEditing = false;
-
-// Zoom the camera in and out
-class LLPanelCameraZoom
-:   public LLPanel
-{
-    LOG_CLASS(LLPanelCameraZoom);
-
-public:
-    struct Params : public LLInitParam::Block<Params, LLPanel::Params> {};
-
-    LLPanelCameraZoom() { onCreate(); }
-
-    /* virtual */ bool  postBuild();
-    /* virtual */ void  draw();
-
-protected:
-    LLPanelCameraZoom(const Params& p) { onCreate(); }
-
-    void    onCreate();
-    void    onZoomPlusHeldDown();
-    void    onZoomMinusHeldDown();
-    void    onSliderValueChanged();
-    void    onCameraTrack();
-    void    onCameraRotate();
-    F32     getOrbitRate(F32 time);
-
-private:
-    LLButton*   mPlusBtn { nullptr };
-    LLButton*   mMinusBtn{ nullptr };
-    LLSlider*   mSlider{ nullptr };
-
-    friend class LLUICtrlFactory;
-};
-
-LLPanelCameraItem::Params::Params()
-:   icon_over("icon_over"),
-    icon_selected("icon_selected"),
-    picture("picture"),
-    text("text"),
-    selected_picture("selected_picture"),
-    mousedown_callback("mousedown_callback")
-{
-}
-
-LLPanelCameraItem::LLPanelCameraItem(const LLPanelCameraItem::Params& p)
-:   LLPanel(p)
-{
-    LLIconCtrl::Params icon_params = p.picture;
-    mPicture = LLUICtrlFactory::create<LLIconCtrl>(icon_params);
-    addChild(mPicture);
-
-    icon_params = p.icon_over;
-    mIconOver = LLUICtrlFactory::create<LLIconCtrl>(icon_params);
-    addChild(mIconOver);
-
-    icon_params = p.icon_selected;
-    mIconSelected = LLUICtrlFactory::create<LLIconCtrl>(icon_params);
-    addChild(mIconSelected);
-
-    icon_params = p.selected_picture;
-    mPictureSelected = LLUICtrlFactory::create<LLIconCtrl>(icon_params);
-    addChild(mPictureSelected);
-
-    LLTextBox::Params text_params = p.text;
-    mText = LLUICtrlFactory::create<LLTextBox>(text_params);
-    addChild(mText);
-
-    if (p.mousedown_callback.isProvided())
-    {
-        setCommitCallback(initCommitCallback(p.mousedown_callback));
-    }
-}
-
-void set_view_visible(LLView* parent, const std::string& name, bool visible)
-{
-    parent->getChildView(name)->setVisible(visible);
-}
-
-bool LLPanelCameraItem::postBuild()
-{
-    setMouseEnterCallback(boost::bind(set_view_visible, this, "hovered_icon", true));
-    setMouseLeaveCallback(boost::bind(set_view_visible, this, "hovered_icon", false));
-    setMouseDownCallback(boost::bind(&LLPanelCameraItem::onAnyMouseClick, this));
-    setRightMouseDownCallback(boost::bind(&LLPanelCameraItem::onAnyMouseClick, this));
-    return true;
-}
-
-void LLPanelCameraItem::onAnyMouseClick()
-{
-    if (mCommitSignal) (*mCommitSignal)(this, LLSD());
-}
-
-void LLPanelCameraItem::setValue(const LLSD& value)
-{
-    if (!value.isMap()) return;;
-    if (!value.has("selected")) return;
-    getChildView("selected_icon")->setVisible( value["selected"]);
-    getChildView("picture")->setVisible( !value["selected"]);
-    getChildView("selected_picture")->setVisible( value["selected"]);
-}
-
-static LLPanelInjector<LLPanelCameraZoom> t_camera_zoom_panel("camera_zoom_panel");
-
-//-------------------------------------------------------------------------------
-// LLPanelCameraZoom
-//-------------------------------------------------------------------------------
-
-void LLPanelCameraZoom::onCreate()
-{
-    mCommitCallbackRegistrar.add("Zoom.minus", boost::bind(&LLPanelCameraZoom::onZoomMinusHeldDown, this));
-    mCommitCallbackRegistrar.add("Zoom.plus", boost::bind(&LLPanelCameraZoom::onZoomPlusHeldDown, this));
-    mCommitCallbackRegistrar.add("Slider.value_changed", boost::bind(&LLPanelCameraZoom::onSliderValueChanged, this));
-    mCommitCallbackRegistrar.add("Camera.track", boost::bind(&LLPanelCameraZoom::onCameraTrack, this));
-    mCommitCallbackRegistrar.add("Camera.rotate", boost::bind(&LLPanelCameraZoom::onCameraRotate, this));
-}
-
-bool LLPanelCameraZoom::postBuild()
-{
-    mPlusBtn  = getChild<LLButton>("zoom_plus_btn");
-    mMinusBtn = getChild<LLButton>("zoom_minus_btn");
-    mSlider   = getChild<LLSlider>("zoom_slider");
-    return LLPanel::postBuild();
-}
-
-void LLPanelCameraZoom::draw()
-{
-    mSlider->setValue(gAgentCamera.getCameraZoomFraction());
-    LLPanel::draw();
-}
-
-void LLPanelCameraZoom::onZoomPlusHeldDown()
-{
-    F32 time = mPlusBtn->getHeldDownTime();
-
-    // Camera zoom rate is progressive for smooth control
-    F32 rate = getOrbitRate(time);
-    gAgentCamera.unlockView();
-    gAgentCamera.setOrbitInKey(rate);
-    // Note: slider will update automatically in draw() from camera zoom fraction
-}
-
-void LLPanelCameraZoom::onZoomMinusHeldDown()
-{
-    F32 time = mMinusBtn->getHeldDownTime();
-
-    // Camera zoom rate is progressive for smooth control
-    F32 rate = getOrbitRate(time);
-    gAgentCamera.unlockView();
-    gAgentCamera.setOrbitOutKey(rate);
-    // Note: slider will update automatically in draw() from camera zoom fraction
-}
-
-void LLPanelCameraZoom::onCameraTrack()
-{
-    // EXP-202 when camera panning activated, remove the hint
-    LLFirstUse::viewPopup( false );
-}
-
-void LLPanelCameraZoom::onCameraRotate()
-{
-    // EXP-202 when camera rotation activated, remove the hint
-    LLFirstUse::viewPopup( false );
-}
-
-F32 LLPanelCameraZoom::getOrbitRate(F32 time)
-{
-    if( time < NUDGE_TIME )
-    {
-        F32 rate = ORBIT_NUDGE_RATE + time * (1 - ORBIT_NUDGE_RATE)/ NUDGE_TIME;
-        return rate;
-    }
-    else
-    {
-        return 1;
-    }
-}
-
-void  LLPanelCameraZoom::onSliderValueChanged()
-{
-    F32 zoom_level = mSlider->getValueF32();
-    gAgentCamera.setCameraZoomFraction(zoom_level);
-}
 
 void activate_camera_tool()
 {
@@ -388,71 +192,10 @@ void LLFloaterCamera::onDebugCameraToggled()
     }
 }
 
-// S24: the floater's own "normal" height now varies
-// (collapsed, or collapsed + whichever of the 3 accordion panels is
-// currently expanded) instead of being one fixed value, so this can't be
-// cached once the way the old tab-container design's mNormalHeight was -
-// recomputed fresh every time it's needed (updateAccordionPanel() and
-// showDebugInfo() below both depend on it).
+// S24: the height of the floater without the debug panels: the title bar and the view in its compact or opened layout
 S32 LLFloaterCamera::getContentHeight() const
 {
-    S32 height = mCollapsedHeight;
-    if (mAccordionPresetsPanel->getVisible())
-    {
-        height += mAccordionPresetsPanel->getRect().getHeight() + ACCORDION_PANEL_GAP;
-    }
-    else if (mAccordionGuidesPanel->getVisible())
-    {
-        height += mAccordionGuidesPanel->getRect().getHeight() + ACCORDION_PANEL_GAP;
-    }
-    else if (mAccordionRecorderPanel->getVisible())
-    {
-        height += mAccordionRecorderPanel->getRect().getHeight() + ACCORDION_PANEL_GAP;
-    }
-    return height;
-}
-
-// S24: the combo (WHICH panel) and the toggle button (shown or not) are
-// independent controls, both wired to this single reconciler - re-
-// picking a panel while already expanded swaps content without ever
-// closing it; toggling closed leaves the combo's selection untouched for
-// next time.
-void LLFloaterCamera::updateAccordionPanel()
-{
-    mAccordionPresetsPanel->setVisible(false);
-    mAccordionGuidesPanel->setVisible(false);
-    mAccordionRecorderPanel->setVisible(false);
-
-    if (mAccordionToggleBtn->getToggleState())
-    {
-        const std::string selection = mAccordionCombo->getValue().asString();
-        if (selection == "presets")
-        {
-            mAccordionPresetsPanel->setVisible(true);
-        }
-        else if (selection == "guides")
-        {
-            mAccordionGuidesPanel->setVisible(true);
-        }
-        else if (selection == "recorder")
-        {
-            mAccordionRecorderPanel->setVisible(true);
-        }
-    }
-
-    // S24: LLView::reshape() anchors at the BOTTOM edge and grows
-    // upward (mBottom stays put, mTop increases) - without this
-    // translate the title bar visibly jumps up the screen every time
-    // the accordion opens/closes. Same idiom LLMultiFloater uses for
-    // exactly this reason (llmultifloater.cpp).
-    const S32 old_height = getRect().getHeight();
-    reshape(getRect().getWidth(), getContentHeight());
-    translate(0, old_height - getRect().getHeight());
-
-    if (LLView::sDebugCamera)
-    {
-        showDebugInfo(true);
-    }
+    return 22 + (mView ? mView->desiredHeight() : 140);
 }
 
 void LLFloaterCamera::showDebugInfo(bool show)
@@ -478,10 +221,11 @@ void LLFloaterCamera::showDebugInfo(bool show)
     const S32 content_height = getContentHeight();
     const S32 old_height = getRect().getHeight();
 
+    const S32 width = mView ? mView->desiredWidth() : getRect().getWidth();
     if (show)
     {
         const S32 new_height = content_height + DEBUG_PANEL_MARGIN + (DEBUG_PANEL_HEIGHT * 2) + DEBUG_PANEL_MARGIN;
-        reshape(getRect().getWidth(), new_height);
+        reshape(width, new_height);
         translate(0, old_height - getRect().getHeight());
 
         S32 top = new_height - content_height - DEBUG_PANEL_MARGIN;
@@ -491,7 +235,7 @@ void LLFloaterCamera::showDebugInfo(bool show)
     }
     else
     {
-        reshape(getRect().getWidth(), content_height);
+        reshape(width, content_height);
         translate(0, old_height - getRect().getHeight());
     }
 
@@ -516,6 +260,16 @@ void LLFloaterCamera::draw()
 {
     // Note: updateRecorder is now called from main loop via updateCameraRecorder()
     // to ensure playback continues even when UI is hidden
+    // a minimised window keeps its bar: sizing it to the view would stretch the bar back out
+    if (mView && !isMinimized())
+    {
+        // S24: opening the tabs or closing them, or a rect the old floater saved, changes the size the view wants
+        const S32 want_h = getContentHeight() + (LLView::sDebugCamera ? 310 : 0);
+        if (getRect().getHeight() != want_h || getRect().getWidth() != mView->desiredWidth())
+        {
+            showDebugInfo(LLView::sDebugCamera);
+        }
+    }
     LLFloater::draw();
 }
 
@@ -532,7 +286,6 @@ void LLFloaterCamera::onLeavingMouseLook()
     LLFloaterCamera* floater_camera = LLFloaterCamera::findInstance();
     if (floater_camera)
     {
-        floater_camera->updateItemsSelection();
         if(floater_camera->inFreeCameraMode())
         {
             activate_camera_tool();
@@ -549,14 +302,10 @@ void LLFloaterCamera::onOpen(const LLSD& key)
 {
     LLFirstUse::viewPopup();
 
-    mZoom->onOpen(key);
-
     // Returns to previous mode, see EXT-2727(View tool should remember state).
     // In case floater was just hidden and it isn't reset the mode
     // just update state to current one. Else go to previous.
-    if ( !mClosed )
-        updateState();
-    else
+    if (mClosed)
         toPrevMode();
     mClosed = false;
 
@@ -598,14 +347,6 @@ LLFloaterCamera::LLFloaterCamera(const LLSD& val)
     mPlaybackIndex(0)
 {
     LLHints::getInstance()->registerHintTarget("view_popup", getHandle());
-    mCommitCallbackRegistrar.add("CameraPresets.ChangeView", boost::bind(&LLFloaterCamera::onClickCameraItem, _2));
-    mCommitCallbackRegistrar.add("CameraPresets.Save", boost::bind(&LLFloaterCamera::onSavePreset, this));
-    mCommitCallbackRegistrar.add("CameraPresets.ShowPresetsList", boost::bind(&LLFloaterReg::showInstance, "camera_presets", LLSD(), false));
-    mCommitCallbackRegistrar.add("CameraRecorder.Record", boost::bind(&LLFloaterCamera::onCameraRecord, this));
-    mCommitCallbackRegistrar.add("CameraRecorder.Stop", boost::bind(&LLFloaterCamera::onCameraStop, this));
-    mCommitCallbackRegistrar.add("CameraRecorder.Clear", boost::bind(&LLFloaterCamera::onCameraClear, this));
-    mCommitCallbackRegistrar.add("CameraRecorder.Play", boost::bind(&LLFloaterCamera::onCameraPlay, this));
-    mCommitCallbackRegistrar.add("CameraRecorder.Pause", boost::bind(&LLFloaterCamera::onCameraPause, this));
 }
 
 // virtual
@@ -613,47 +354,15 @@ bool LLFloaterCamera::postBuild()
 {
     updateTransparency(TT_ACTIVE); // force using active floater transparency (STORM-730)
 
-    mControls = getChild<LLPanel>("controls");
     mAgentCameraInfo = getChild<LLPanel>("agent_camera_info");
     mViewerCameraInfo = getChild<LLPanel>("viewer_camera_info");
-    mRotate = getChild<LLJoystickCameraRotate>(ORBIT);
-    mZoom = getChild<LLPanelCameraZoom>(ZOOM);
-    mTrack = getChild<LLJoystickCameraTrack>(PAN);
-    mPresetCombo = getChild<LLComboBox>("preset_combo");
-    mPreciseCtrls = getChild<LLTextBox>("precise_ctrs_label");
-
-    mPreciseCtrls->setShowCursorHand(false);
-    mPreciseCtrls->setSoundFlags(LLView::MOUSE_UP);
-    mPreciseCtrls->setClickedCallback(boost::bind(&LLFloaterReg::showInstance, "prefs_view_advanced", LLSD(), false));
-
-    mPresetCombo->setCommitCallback(boost::bind(&LLFloaterCamera::onCustomPresetSelected, this));
+    mView = getChild<KVCameraView>("camera_view");
     LLPresetsManager::getInstance()->setPresetListChangeCameraCallback(boost::bind(&LLFloaterCamera::populatePresetCombo, this));
-
-    // S24: compact accordion layout - see llfloatercamera.h's member comment.
-    // Captured before anything can be expanded, so this is always the
-    // true "nothing shown" height regardless of what XML declared it as.
-    mCollapsedHeight = getRect().getHeight();
-    mAccordionCombo = getChild<LLComboBox>("accordion_combo");
-    mAccordionToggleBtn = getChild<LLButton>("accordion_toggle_btn");
-    mAccordionPresetsPanel = getChild<LLPanel>("accordion_presets_panel");
-    mAccordionGuidesPanel = getChild<LLPanel>("accordion_guides_panel");
-    mAccordionRecorderPanel = getChild<LLPanel>("accordion_recorder_panel");
-    mAccordionCombo->setCommitCallback(boost::bind(&LLFloaterCamera::updateAccordionPanel, this));
-    mAccordionToggleBtn->setCommitCallback(boost::bind(&LLFloaterCamera::updateAccordionPanel, this));
-
-    // Camera Recorder UI
-    mRecorderStatusText = getChild<LLTextBox>("recorder_status_text");
-    mRecorderTimeText = getChild<LLTextBox>("recorder_time_text");
 
     // Ensure playback speed defaults to 1.0x (normal speed)
     if (gSavedSettings.getF32("CameraRecorderPlaybackSpeed") != 1.0f)
     {
         gSavedSettings.setF32("CameraRecorderPlaybackSpeed", 1.0f);
-    }
-    LLComboBox* speed_combo = getChild<LLComboBox>("playback_speed_combo");
-    if (speed_combo)
-    {
-        speed_combo->selectByValue(LLSD(1.0f));
     }
 
     update();
@@ -670,23 +379,6 @@ F32 LLFloaterCamera::getCurrentTransparency()
     static LLCachedControl<F32> camera_opacity(gSavedSettings, "CameraOpacity");
     static LLCachedControl<F32> active_floater_transparency(gSavedSettings, "ActiveFloaterTransparency");
     return llmin(camera_opacity(), active_floater_transparency());
-
-}
-
-void LLFloaterCamera::fillFlatlistFromPanel (LLFlatListView* list, LLPanel* panel)
-{
-    // copying child list and then iterating over a copy, because list itself
-    // is changed in process
-    const child_list_t child_list = *panel->getChildList();
-    child_list_t::const_reverse_iterator iter = child_list.rbegin();
-    child_list_t::const_reverse_iterator end = child_list.rend();
-    for ( ; iter != end; ++iter)
-    {
-        LLView* view = *iter;
-        LLPanel* item = dynamic_cast<LLPanel*>(view);
-        if (panel)
-            list->addItem(item);
-    }
 
 }
 
@@ -731,8 +423,6 @@ void LLFloaterCamera::setMode(ECameraControlMode mode)
         mPrevMode = mCurrMode;
         mCurrMode = mode;
     }
-
-    updateState();
 }
 
 void LLFloaterCamera::switchMode(ECameraControlMode mode)
@@ -758,39 +448,6 @@ void LLFloaterCamera::switchMode(ECameraControlMode mode)
     }
 }
 
-void LLFloaterCamera::updateState()
-{
-    updateItemsSelection();
-
-    if (CAMERA_CTRL_MODE_FREE_CAMERA == mCurrMode)
-    {
-        return;
-    }
-
-    //updating buttons
-    std::map<ECameraControlMode, LLButton*>::const_iterator iter = mMode2Button.begin();
-    for (; iter != mMode2Button.end(); ++iter)
-    {
-        iter->second->setToggleState(iter->first == mCurrMode);
-    }
-}
-
-void LLFloaterCamera::updateItemsSelection()
-{
-    ECameraPreset preset = (ECameraPreset) gSavedSettings.getU32("CameraPresetType");
-    LLSD argument;
-    argument["selected"] = (preset == CAMERA_PRESET_REAR_VIEW) && !sFreeCamera;
-    getChild<LLPanelCameraItem>("rear_view")->setValue(argument);
-    argument["selected"] = (preset == CAMERA_PRESET_GROUP_VIEW) && !sFreeCamera;
-    getChild<LLPanelCameraItem>("group_view")->setValue(argument);
-    argument["selected"] = (preset == CAMERA_PRESET_FRONT_VIEW) && !sFreeCamera;
-    getChild<LLPanelCameraItem>("front_view")->setValue(argument);
-    argument["selected"] = gAgentCamera.getCameraMode() == CAMERA_MODE_MOUSELOOK;
-    getChild<LLPanelCameraItem>("mouselook_view")->setValue(argument);
-    argument["selected"] = mCurrMode == CAMERA_CTRL_MODE_FREE_CAMERA;
-    getChild<LLPanelCameraItem>("object_view")->setValue(argument);
-}
-
 // static
 void LLFloaterCamera::onClickCameraItem(const LLSD& param)
 {
@@ -806,7 +463,6 @@ void LLFloaterCamera::onClickCameraItem(const LLSD& param)
         if (camera_floater)
         {
             camera_floater->switchMode(CAMERA_CTRL_MODE_FREE_CAMERA);
-            camera_floater->updateItemsSelection();
         }
     }
     else
@@ -863,46 +519,20 @@ void LLFloaterCamera::switchToPreset(const std::string& name)
     LLFloaterCamera* camera_floater = LLFloaterCamera::findInstance();
     if (camera_floater)
     {
-        camera_floater->updateItemsSelection();
         camera_floater->switchMode(CAMERA_CTRL_MODE_PRESETS);
     }
 }
 
+// the saved presets changed: the view loads the list itself the next time it draws
 void LLFloaterCamera::populatePresetCombo()
 {
-    LLPresetsManager::getInstance()->setPresetNamesInComboBox(PRESETS_CAMERA, mPresetCombo, EDefaultOptions::DEFAULT_HIDE);
-    std::string active_preset_name = gSavedSettings.getString("PresetCameraActive");
-    if (active_preset_name.empty())
+    if (gSavedSettings.getString("PresetCameraActive").empty())
     {
         gSavedSettings.setU32("CameraPresetType", CAMERA_PRESET_CUSTOM);
-        updateItemsSelection();
-        mPresetCombo->setLabel(getString("inactive_combo_text"));
     }
-    else if ((ECameraPreset)gSavedSettings.getU32("CameraPresetType") == CAMERA_PRESET_CUSTOM)
+    if (mView)
     {
-        mPresetCombo->selectByValue(active_preset_name);
-    }
-    else
-    {
-        mPresetCombo->setLabel(getString("inactive_combo_text"));
-    }
-    updateItemsSelection();
-}
-
-void LLFloaterCamera::onSavePreset()
-{
-    LLFloaterReg::hideInstance("delete_pref_preset", PRESETS_CAMERA);
-    LLFloaterReg::hideInstance("load_pref_preset", PRESETS_CAMERA);
-
-    LLFloaterReg::showInstance("save_camera_preset");
-}
-
-void LLFloaterCamera::onCustomPresetSelected()
-{
-    std::string selected_preset = mPresetCombo->getSelectedItemLabel();
-    if (getString("inactive_combo_text") != selected_preset)
-    {
-        switchToPreset(selected_preset);
+        mView->presetsChanged();
     }
 }
 
@@ -924,7 +554,6 @@ void LLFloaterCamera::onCameraRecord()
     gAgentCamera.unlockView();
     gAgentCamera.setFocusOnAvatar(false, false);
 
-    updateRecorderUI();
 }
 
 void LLFloaterCamera::onCameraStop()
@@ -937,7 +566,6 @@ void LLFloaterCamera::onCameraStop()
     mRecorderState = RECORDER_STOPPED;
     mPlaybackCurrentTime = 0.0f;
     gAgentCamera.setFocusOnAvatar(true, true);
-    updateRecorderUI();
 }
 
 void LLFloaterCamera::onCameraClear()
@@ -947,7 +575,6 @@ void LLFloaterCamera::onCameraClear()
     mRecordStartTime = 0.0f;
     mPlaybackStartTime = 0.0f;
     mPlaybackCurrentTime = 0.0f;
-    updateRecorderUI();
 }
 
 void LLFloaterCamera::onCameraPlay()
@@ -972,7 +599,6 @@ void LLFloaterCamera::onCameraPlay()
     gAgentCamera.setFocusOnAvatar(false, false);
     // Don't lock movement - avatar can walk independently (keyboard or double-click)
 
-    updateRecorderUI();
 }
 
 void LLFloaterCamera::onCameraPause()
@@ -980,8 +606,7 @@ void LLFloaterCamera::onCameraPause()
     if (mRecorderState == RECORDER_PLAYING)
     {
         mRecorderState = RECORDER_PAUSED;
-        updateRecorderUI();
-    }
+        }
 }
 
 void LLFloaterCamera::updateRecorder(F32 dt)
@@ -1081,67 +706,6 @@ void LLFloaterCamera::updateRecorder(F32 dt)
         }
     }
 
-    updateRecorderUI();
-}
-
-void LLFloaterCamera::updateRecorderUI()
-{
-    if (!mRecorderStatusText || !mRecorderTimeText)
-    {
-        return;
-    }
-
-    switch (mRecorderState)
-    {
-    case RECORDER_STOPPED:
-        mRecorderStatusText->setText(std::string("Ready"));
-        mRecorderStatusText->setColor(LLColor4::grey);
-        if (mCameraKeyframes.empty())
-        {
-            mRecorderTimeText->setText(std::string("0:00 / 0:00"));
-        }
-        else
-        {
-            F32 total = mCameraKeyframes.back().timestamp;
-            mRecorderTimeText->setText(std::string("0:00 / ") + formatTime(total));
-        }
-        break;
-
-    case RECORDER_RECORDING:
-        {
-            mRecorderStatusText->setText(std::string("Recording"));
-            mRecorderStatusText->setColor(LLColor4::red);
-            F32 elapsed = LLTimer::getElapsedSeconds() - mRecordStartTime;
-            F32 max_duration = gSavedSettings.getF32("CameraRecorderMaxDuration");
-            mRecorderTimeText->setText(formatTime(elapsed) + std::string(" / ") + formatTime(max_duration));
-        }
-        break;
-
-    case RECORDER_PLAYING:
-        {
-            mRecorderStatusText->setText(std::string("Playing"));
-            mRecorderStatusText->setColor(LLColor4::green);
-            F32 total = mCameraKeyframes.empty() ? 0.0f : mCameraKeyframes.back().timestamp;
-            mRecorderTimeText->setText(formatTime(mPlaybackCurrentTime) + std::string(" / ") + formatTime(total));
-        }
-        break;
-
-    case RECORDER_PAUSED:
-        {
-            mRecorderStatusText->setText(std::string("Paused"));
-            mRecorderStatusText->setColor(LLColor4::yellow);
-            F32 total = mCameraKeyframes.empty() ? 0.0f : mCameraKeyframes.back().timestamp;
-            mRecorderTimeText->setText(formatTime(mPlaybackCurrentTime) + std::string(" / ") + formatTime(total));
-        }
-        break;
-    }
-}
-
-std::string LLFloaterCamera::formatTime(F32 seconds)
-{
-    S32 minutes = (S32)(seconds / 60.0f);
-    S32 secs = (S32)seconds % 60;
-    return llformat("%d:%02d", minutes, secs);
 }
 
 LLVector3 LLFloaterCamera::interpolatePosition(const CameraKeyframe& k1, const CameraKeyframe& k2, F32 t)

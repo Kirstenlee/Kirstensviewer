@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Avatar Icon Menu">
-	<menu_item_call label="Profil" name="Show Profile"/>
-	<menu_item_call label="Send besked..." name="Send IM"/>
-	<menu_item_call label="Tilføj ven..." name="Add Friend"/>
-	<menu_item_call label="Fjern ven..." name="Remove Friend"/>
-</menu>
+	<menu_item_call label="Profil" name="Show Profile" />
+	<menu_item_call label="Send besked..." name="Send IM" />
+	<menu_item_call label="Tilføj ven..." name="Add Friend" />
+	<menu_item_call label="Fjern ven..." name="Remove Friend" />
+<menu_item_call name="Voice Call" label="Opkald" /><menu_item_call name="Zoom In" label="Zoom ind" /><menu_item_call name="Map" label="Kort" /><menu_item_call name="Share" label="Del" /><menu_item_call name="Pay" label="Betal" /><menu_item_call name="Report Abuse" label="Anmeld" /><menu_item_check name="Block Unblock" label="Blokér stemme" /><menu_item_check name="Mute Text" label="Blokér tekst" /><context_menu name="Moderator Options" label="Moderatorvalg"><menu_item_check name="AllowTextChat" label="Tillad tekstchat" /><menu_item_call name="ModerateVoiceMuteSelected" label="Slå lyden fra for denne deltager" /><menu_item_call name="ModerateVoiceUnMuteSelected" label="Slå lyden til for denne deltager" /></context_menu><menu_item_call name="Offer Teleport" label="Tilbyd teleport" /><menu_item_call name="Request Teleport" label="Anmod om teleport" /><menu_item_call name="Chat History" label="Chathistorik..." /><menu_item_call name="Invite Group" label="Invitér til gruppe..." /><menu_item_call name="BanMember" label="Bandlys medlem" /></menu>

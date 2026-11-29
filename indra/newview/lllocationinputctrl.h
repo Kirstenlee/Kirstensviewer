@@ -111,6 +111,9 @@ public:
 
     bool isNavMeshDirty() { return mIsNavMeshDirty; }
 
+	// [S24] rewrites the box when a location restriction comes or goes
+	void					refreshForRestriction() { if (!hasFocus()) { refresh(); } }
+
 private:
 
 	enum EParcelIcon

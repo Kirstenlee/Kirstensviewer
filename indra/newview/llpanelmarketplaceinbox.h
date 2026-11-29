@@ -56,6 +56,9 @@ public:
 
     LLInventoryPanel * setupInventoryPanel();
 
+    // S24: the rows of the received items draw in the S24 row style, at the Inventory row density
+    void applyKVRowStyle();
+
     void onClearSearch();
     void onFilterEdit(const std::string& search_string);
 
@@ -77,6 +80,9 @@ private:
     LLSaveFolderState*          mSavedFolderState;
     S32                 mLastItemCount;
     S32                 mLastFreshItemCount;
+    // [S24] getFreshItemCount() result, valid while the generation matches
+    mutable U32         mCachedFreshCount = 0;
+    mutable U32         mCachedFreshGeneration = 0;
 };
 
 

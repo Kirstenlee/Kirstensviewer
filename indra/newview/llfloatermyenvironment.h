@@ -47,6 +47,15 @@ public:
     virtual void                    refresh() override;
 
     virtual void                    onOpen(const LLSD& key) override;
+    // [S24] what the S24 window (kvenvironments.cpp) asks of the floater
+    bool canApply(const std::string& context);
+    bool canAction(const std::string& context);
+    void applyTo(const std::string& context) { onDoApply(context); }
+    void editSelected();
+    std::string selectedName();
+    void draw() override;
+    bool handleKeyHere(KEY key, MASK mask) override;
+    void setFocus(bool b) override;
 
 private:
     LLInventoryPanel *              mInventoryList;
@@ -64,8 +73,6 @@ private:
     void                            onDeleteSelected();
     void                            onDoCreate(const LLSD &data);
     void                            onDoApply(const std::string &context);
-    bool                            canAction(const std::string &context);
-    bool                            canApply(const std::string &context);
 
     void                            getSelectedIds(uuid_vec_t& ids) const;
     void                            refreshButtonStates();

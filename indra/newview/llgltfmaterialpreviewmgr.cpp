@@ -543,6 +543,7 @@ bool LLGLTFPreviewTexture::render()
     // Branches on RenderFSAAType like the main scene chain (dxpipeline.cpp's
     // renderFinalize()) rather than calling applyFXAA() unconditionally -
     // otherwise SMAA users get zero AA on this preview thumbnail.
+    DXRenderTarget* final_src = &screen;
     if (DXPipeline::RenderFSAAType == 1)
     {
         DXPipeline::applyFXAA(gPipeline, &gPipeline.mPostPingMap, &screen);
@@ -554,14 +555,12 @@ bool LLGLTFPreviewTexture::render()
     }
     else
     {
-        // RenderFSAAType == 0 (AA off): neither branch above runs, so the
-        // post-DoF result sitting in mPostPingMap would never reach `screen`,
-        // which the code below this point reads from unconditionally -
-        // screen would still hold the pre-DoF combineGlow() output instead.
-        // swapTargets() is a zero-cost reference swap (mPostPingMap is never
-        // read again after this block) - same pattern already used a few
-        // lines up for mExposureMap/mLastExposure.
-        screen.swapTargets(gPipeline.mPostPingMap);
+        // RenderFSAAType == 0 (AA off): neither branch above runs, so the post-DoF result is still in
+        // mPostPingMap rather than `screen`; the final draw reads it from there. S24: this used to swap the two
+        // targets, but screen is the preview-sized auxiliary target and mPostPingMap the shared world-sized post
+        // buffer - swapTargets() exchanges the sizes too, so after every preview the world's post chain kept
+        // running at the preview size (pixelated world until the screen buffers were reallocated).
+        final_src = &gPipeline.mPostPingMap;
     }
 
     // *HACK: Restore mExposureMap (it will be consumed by generateExposure next frame)
@@ -572,7 +571,7 @@ bool LLGLTFPreviewTexture::render()
     gDeferredPostNoDoFProgram.bind();
 
     // From LLPipeline::renderFinalize: "Whatever is last in the above post processing chain should _always_ be rendered directly here.  If not, expect problems."
-    gDeferredPostNoDoFProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, &screen);
+    gDeferredPostNoDoFProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, final_src);
     gDeferredPostNoDoFProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, mBoundTarget, true);
 
     {

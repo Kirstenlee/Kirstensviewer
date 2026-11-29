@@ -1029,7 +1029,7 @@ bool LLDir::setCacheDir(const std::string &path)
 	else
 	{
 		LLFile::mkdir(path);
-		std::string tempname = add(path, "temp");
+		std::string tempname = add(path, "s24_write_test.tmp"); // [S24] the folder may be the user's own: a name no user file has
 		LLFILE* file = LLFile::fopen(tempname,"wt");
 		if (file)
 		{

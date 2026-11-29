@@ -17,6 +17,15 @@
  width="240"
  height="40"
  >
+	<kv_chat_back
+	 follows="all"
+	 layout="topleft"
+	 left="0"
+	 top="0"
+	 width="240"
+	 height="40"
+	 mouse_opaque="false"
+	 name="complete_back" />
 	<emoji_complete
 	 name="emoji_complete_ctrl"
 	 follows="top|left"

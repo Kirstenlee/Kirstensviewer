@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="preview_conversation" title="会話：">
 	<floater.string name="Title">
 		会話：[NAME]
 	</floater.string>
-	<text name="page_label" value="ページ"/>
-</floater>
+	<text name="page_label" value="ページ" />
+<panel name="chat_service_loading"><text name="chat_service_loading_text" value="読み込み中…" /></panel></floater>

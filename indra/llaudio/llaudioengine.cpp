@@ -805,6 +805,9 @@ void LLAudioEngine::triggerSound(const LLUUID& audio_uuid, const LLUUID& owner_i
 	LLUUID source_id;
 	source_id.generate();
 
+	// [S24] an interface sound with a local file plays that instead
+	const LLUUID sound_id = type == AUDIO_TYPE_UI ? getLocalUISound(audio_uuid) : audio_uuid;
+
 	LLAudioSource* asp = new LLAudioSource(source_id, owner_id, gain, type);
 	addAudioSource(asp);
 	if (pos_global.isExactlyZero())
@@ -817,7 +820,7 @@ void LLAudioEngine::triggerSound(const LLUUID& audio_uuid, const LLUUID& owner_i
 		asp->setPositionGlobal(pos_global);
 	}
 	asp->updatePriority();
-	asp->play(audio_uuid);
+	asp->play(sound_id);
 }
 
 void LLAudioEngine::triggerSound(SoundData& soundData)
@@ -961,8 +964,45 @@ void LLAudioEngine::cleanupAudioSource(LLAudioSource* asp)
 	}
 }
 
+// [S24]
+void LLAudioEngine::setLocalUISounds(const std::map<LLUUID, std::string>& files)
+{
+	mUISoundSwap.clear();
+	for (const auto& entry : files)
+	{
+		LLUUID& id = mLocalSoundIds[entry.second];
+		if (id.isNull()) { id.generate(); }
+		mLocalSoundFiles[id] = entry.second;
+		mUISoundSwap[entry.first] = id;
+	}
+
+	// loaded now, so the first time each is heard is not late
+	for (const auto& swap : mUISoundSwap)
+	{
+		LLAudioData* data = getAudioData(swap.second);
+		if (data && !data->getBuffer()) { data->load(); }
+	}
+}
+
+LLUUID LLAudioEngine::getLocalUISound(const LLUUID& sound_id) const
+{
+	auto swap = mUISoundSwap.find(sound_id);
+	return swap != mUISoundSwap.end() ? swap->second : sound_id;
+}
+
+std::string LLAudioEngine::getLocalSoundFile(const LLUUID& id) const
+{
+	auto found = mLocalSoundFiles.find(id);
+	return found != mLocalSoundFiles.end() ? found->second : std::string();
+}
+
 bool LLAudioEngine::hasDecodedFile(const LLUUID& uuid)
 {
+	if (!getLocalSoundFile(uuid).empty())
+	{
+		return true;
+	}
+
 	std::string uuid_str;
 	uuid.toString(uuid_str);
 
@@ -1808,6 +1848,11 @@ bool LLAudioData::load()
 	std::string wav_path;
 	mID.toString(uuid_str);
 	wav_path = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, uuid_str) + ".dsf";
+	const std::string local_file = gAudiop->getLocalSoundFile(mID);     // [S24]
+	if (!local_file.empty())
+	{
+		wav_path = local_file;
+	}
 
 	mHasWAVLoadFailed = !mBufferp->loadWAV(wav_path);
 	if (mHasWAVLoadFailed)

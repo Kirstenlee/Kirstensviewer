@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="worldmap" title="MAPPA DEL MONDO">
 	<panel name="layout_panel_1">
 		<text name="events_label">
@@ -6,7 +6,7 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_2">
-		<button name="Show My Location" tool_tip="Centra la mappa sulla posizione del mio avatar"/>
+		<button name="Show My Location" tool_tip="Centra la mappa sulla posizione del mio avatar" />
 		<text name="me_label">
 			Io
 		</text>
@@ -25,7 +25,7 @@
 		<text name="by_owner_label">
 			da parte del proprietario
 		</text>
-		<button name="Go Home" tool_tip="Teleport a casa"/>
+		<button name="Go Home" tool_tip="Teleport a casa" />
 		<text name="Home_label">
 			Home
 		</text>
@@ -35,7 +35,7 @@
 		<text name="pg_label">
 			Generale
 		</text>
-		<check_box initial_value="true" name="events_mature_chk"/>
+		<check_box initial_value="true" name="events_mature_chk" />
 		<text name="events_mature_label">
 			Moderato
 		</text>
@@ -50,24 +50,24 @@
 	</panel>
 	<panel name="layout_panel_4">
 		<combo_box label="Amici online" name="friend combo" tool_tip="Mostra amici sulla mappa">
-			<combo_box.item label="I miei amici online" name="item1"/>
+			<combo_box.item label="I miei amici online" name="item1" />
 		</combo_box>
 		<combo_box label="I miei punti di riferimento" name="landmark combo" tool_tip="Punto di riferimento da mostrare sulla mappa">
-			<combo_box.item label="I miei punti di riferimento" name="item1"/>
+			<combo_box.item label="I miei punti di riferimento" name="item1" />
 		</combo_box>
-		<search_editor label="Regioni secondo il nome" name="location" tool_tip="Digita il nome di una regione"/>
-		<button label="Trova" name="DoSearch" tool_tip="Cerca la regione"/>
-		<button name="Clear" tool_tip="Elimina le linee di monitoraggio e reimposta la mappa"/>
+		<search_editor label="Regioni secondo il nome" name="location" tool_tip="Digita il nome di una regione" />
+		<button label="Trova" name="DoSearch" tool_tip="Cerca la regione" />
+		<button name="Clear" tool_tip="Elimina le linee di monitoraggio e reimposta la mappa" />
 		<text name="events_label">
 			Luogo:
 		</text>
-		<button label="Teleport" name="Teleport" tool_tip="Teleport al luogo selezionato"/>
-		<button label="Copia SLurl" name="copy_slurl" tool_tip="Copia la posizione attuale come un SLurl da usare nel Web."/>
-		<button label="Mostra la selezione" name="Show Destination" tool_tip="Centra la mappa sul luogo selezionato"/>
+		<button label="Teleport" name="Teleport" tool_tip="Teleport al luogo selezionato" />
+		<button label="Copia SLurl" name="copy_slurl" tool_tip="Copia la posizione attuale come un SLurl da usare nel Web." />
+		<button label="Mostra la selezione" name="Show Destination" tool_tip="Centra la mappa sul luogo selezionato" />
 	</panel>
 	<panel name="layout_panel_5">
 		<text name="zoom_label">
 			Ingrandisci
 		</text>
 	</panel>
-</floater>
+<layout_stack name="floater_map_stack"><layout_panel name="controls_lp"><panel name="layout_panel_2"><text name="person_label">Persona</text><button name="Go Home" tool_tip="Teleport a casa" /><text name="pg_label">Generale</text><text name="events_mature_label">Moderato</text><text name="events_adult_label">Adulti</text><button name="Show My Location" tool_tip="Centra la mappa sulla posizione del mio avatar" /><text name="me_label">Io</text><text name="infohub_label">Infohub</text><text name="land_sale_label">Terreno in vendita</text><text name="auction_label">asta di terreni</text><text name="by_owner_label">dal proprietario</text><text name="grid_coords_label">Mostra coordinate sulla mappa</text><text name="Home_label">Casa</text><text name="events_label">Eventi:</text></panel><panel name="layout_panel_7"><button name="copy_slurl" label="Copia SLurl" tool_tip="Copia la posizione attuale come SLurl da usare sul web." /><text name="events_label">Posizione:</text><button name="Teleport" label="Teleportati" tool_tip="Teletrasporto nel luogo selezionato" /><button name="Show Destination" label="Mostra selezione" tool_tip="Centra la mappa sul luogo selezionato" /></panel><panel name="layout_panel_1"><text name="events_label">Legenda</text></panel><panel name="layout_panel_3"><text name="find_on_map_label">Trova sulla mappa</text></panel><panel name="layout_panel_4"><combo_box name="friend combo" label="Amici online" tool_tip="Mostra amici sulla mappa"><combo_box.item name="item1" label="I miei amici online" /></combo_box><combo_box name="landmark combo" label="I miei landmark" tool_tip="Punto di riferimento da mostrare sulla mappa"><combo_box.item name="item1" label="I miei punti di riferimento" /></combo_box><search_editor name="location" label="Regioni per nome" tool_tip="Digita il nome di una regione" /><button name="DoSearch" label="Cerca" tool_tip="Cerca regione" /><button name="Clear" tool_tip="Cancella le linee di tracciamento e reimposta la mappa" /></panel><panel name="layout_panel_5"><text name="zoom_label">Zoom</text></panel></layout_panel><layout_panel name="map_lp"><panel name="expand_btn_panel" tool_tip="Nascondi controlli mappa"><icon name="expand_collapse_icon" tool_tip="Nascondi controlli mappa" /></panel></layout_panel></layout_stack><string name="UnnamedParcel">(Lotto senza nome)</string></floater>

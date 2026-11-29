@@ -94,7 +94,7 @@ void LLToolCamera::handleSelect()
     {
         gFloaterTools->setStatusText("camera");
         // in case we start from tools floater, we count any selection as valid
-        mValidSelection = gFloaterTools->getVisible();
+        mValidSelection = LLFloater::isVisible(gFloaterTools);
     }
 }
 
@@ -105,7 +105,7 @@ void LLToolCamera::handleDeselect()
 
     // Make sure that temporary selection won't pass anywhere except pie tool.
     MASK override_mask = gKeyboard ? gKeyboard->currentMask(true) : 0;
-    if (!mValidSelection && (override_mask != MASK_NONE || (gFloaterTools && gFloaterTools->getVisible())))
+    if (!mValidSelection && (override_mask != MASK_NONE || (gFloaterTools && LLFloater::isVisible(gFloaterTools))))
     {
         LLMenuGL::sMenuContainer->hideMenus();
         LLSelectMgr::getInstance()->validateSelection();

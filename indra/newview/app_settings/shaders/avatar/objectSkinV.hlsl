@@ -45,31 +45,23 @@ float4x4 getObjectSkinnedTransform()
     int i3 = int(index.z);
     int i4 = int(index.w);
 
-    float3x3 mat = (float3x3)matrixPalette[i1] * w.x;
-    mat += (float3x3)matrixPalette[i2] * w.y;
-    mat += (float3x3)matrixPalette[i3] * w.z;
-    mat += (float3x3)matrixPalette[i4] * w.w;
-
-    float3 trans = float3(matrixPalette[i1][0].w, matrixPalette[i1][1].w, matrixPalette[i1][2].w) * w.x;
-    trans += float3(matrixPalette[i2][0].w, matrixPalette[i2][1].w, matrixPalette[i2][2].w) * w.y;
-    trans += float3(matrixPalette[i3][0].w, matrixPalette[i3][1].w, matrixPalette[i3][2].w) * w.z;
-    trans += float3(matrixPalette[i4][0].w, matrixPalette[i4][1].w, matrixPalette[i4][2].w) * w.w;
+    // S24: blend whole palette rows once (same terms, same order as blending rotation and translation separately)
+    float3x4 m = matrixPalette[i1] * w.x;
+    m += matrixPalette[i2] * w.y;
+    m += matrixPalette[i3] * w.z;
+    m += matrixPalette[i4] * w.w;
 
     // HLSL's M[i] always indexes ROWS regardless of row_major/column_major
     // storage, unlike GLSL's mat4[i] (columns). Translation must therefore
     // be built as each row's 4th element (row 3 = identity), matching
     // avatarSkinV.hlsl's getSkinnedTransform().
     //
-    // Similarly, HLSL's (float3x3) truncation of matrixPalette[i1] keeps
-    // rows verbatim (no transpose), whereas GLSL's mat3() truncation-by-
-    // column effectively transposes the joint rotation. transpose(mat)
-    // below reproduces the value the row-vector-on-left convention expects.
-    float3x3 matT = transpose(mat);
-
+    // Similarly, GLSL's mat3() truncation-by-column effectively transposes the joint rotation, so the rotation
+    // columns of m become the rows of ret.
     float4x4 ret;
-    ret[0] = float4(matT[0], trans.x);
-    ret[1] = float4(matT[1], trans.y);
-    ret[2] = float4(matT[2], trans.z);
+    ret[0] = float4(m[0].x, m[1].x, m[2].x, m[0].w);
+    ret[1] = float4(m[0].y, m[1].y, m[2].y, m[1].w);
+    ret[2] = float4(m[0].z, m[1].z, m[2].z, m[2].w);
     ret[3] = float4(0.0, 0.0, 0.0, 1.0);
 
     return ret;

@@ -34,17 +34,13 @@
 // directly in the shader. -Cosmic,2023-02-24
 float2 khr_texture_transform(float2 texcoord, float2 scale, float rotation, float2 offset)
 {
-    float3x3 scale_mat = float3x3(scale.x, 0, 0, 0, scale.y, 0, 0, 0, 1);
-    float3x3 offset_mat = float3x3(1, 0, 0, 0, 1, 0, offset.x, offset.y, 1);
-    float3x3 rotation_mat = float3x3(
-        cos(rotation), -sin(rotation), 0,
-        sin(rotation),  cos(rotation), 0,
-                    0,              0, 1
-    );
-
-    float3x3 transform = mul(offset_mat, mul(rotation_mat, scale_mat));
-
-    return mul(transform, float3(texcoord, 1)).xy;
+    // S24: offset * rotation * scale written out. The GLSL original builds these with mat3() constructors, which
+    // fill column-major; HLSL's float3x3() fills row-major, so a literal port put the offset in the third row (where
+    // it only ever reaches z, i.e. no offset at all) and rotated the opposite way.
+    float s, c;
+    sincos(rotation, s, c);
+    float2 st = texcoord * scale;
+    return float2(c * st.x + s * st.y, c * st.y - s * st.x) + offset;
 }
 
 // A texture transform function for PBR materials applied to shape prims/Collada model prims
@@ -109,9 +105,10 @@ float4 tangent_space_transform(float4 vertex_tangent, float3 vertex_normal, floa
 
     // Apply inverse KHR_texture_transform (rotation and scale sign only)
     float khr_rotation = -khr_gltf_transform[0].z;
+    // S24: the GLSL mat2 columns (c,-s),(s,c) as HLSL rows
     float2x2 khr_rotation_mat = float2x2(
-        cos(khr_rotation), -sin(khr_rotation),
-        sin(khr_rotation),  cos(khr_rotation)
+        cos(khr_rotation),  sin(khr_rotation),
+       -sin(khr_rotation),  cos(khr_rotation)
     );
     weights = mul(khr_rotation_mat, weights);
     float2 khr_scale_sign = sign(khr_gltf_transform[0].xy);
@@ -158,9 +155,10 @@ float4 terrain_tangent_space_transform(float4 vertex_tangent, float3 vertex_norm
 
     // Apply inverse KHR_texture_transform (rotation and scale sign only)
     float khr_rotation = -khr_gltf_transform[0].z;
+    // S24: the GLSL mat2 columns (c,-s),(s,c) as HLSL rows
     float2x2 khr_rotation_mat = float2x2(
-        cos(khr_rotation), -sin(khr_rotation),
-        sin(khr_rotation),  cos(khr_rotation)
+        cos(khr_rotation),  sin(khr_rotation),
+       -sin(khr_rotation),  cos(khr_rotation)
     );
     weights = mul(khr_rotation_mat, weights);
     float2 khr_scale_sign = sign(khr_gltf_transform[0].xy);

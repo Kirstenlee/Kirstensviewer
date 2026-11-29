@@ -8,4 +8,4 @@
 	<menu_item_check label="Autocentrowanie" name="Auto Center" />
 	<menu_item_call label="Przestań śledzić" name="Stop Tracking" />
 	<menu_item_call label="Mapa świata" name="World Map" />
-</menu>
+<menu_item_call name="About Land" label="O działce" /><menu_item_check name="Zoom very close" label="Bardzo duże przybliżenie" /><menu_item_check name="Zoom close" label="Duże przybliżenie" /><menu_item_check name="Zoom medium" label="Średnie przybliżenie" /><menu_item_check name="Zoom far" label="Małe przybliżenie" /><menu_item_check name="North at top" label="Północ u góry" /><menu_item_check name="Camera at top" label="Kamera u góry" /><menu_item_check name="Show parcel boundaries" label="Pokaż granice działek" /><menu_item_check name="Auto-center map" label="Automatyczne centrowanie mapy" /><menu_item_call name="Re-center map" label="Wycentruj mapę ponownie" /><menu_item_call name="Stop tracking" label="Zatrzymaj śledzenie" /></menu>

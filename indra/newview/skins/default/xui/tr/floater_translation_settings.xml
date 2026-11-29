@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="floater_translation_settings" title="SOHBET ÇEVİRİSİ AYARLARI">
 	<string name="bing_api_key_not_verified">
 		Bing uygulama kimliği doğrulanmadı. Lütfen tekrar deneyin.
@@ -12,47 +12,47 @@
 	<string name="google_api_key_verified">
 		Google API anahtarı doğrulandı.
 	</string>
-	<check_box label="Sohbet ederken makine çevirisini etkinleştirin" name="translate_chat_checkbox"/>
+	<check_box label="Sohbet ederken makine çevirisini etkinleştirin" name="translate_chat_checkbox" />
 	<text name="translate_language_label">
 		Sohbeti şu dile çevir:
 	</text>
 	<combo_box name="translate_language_combo">
-		<combo_box.item label="Sistem Varsayılanı" name="System Default Language"/>
-		<combo_box.item label="İngilizce" name="English"/>
-		<combo_box.item label="Dansk (Danca)" name="Danish"/>
-		<combo_box.item label="Deutsch (Almanca)" name="German"/>
-		<combo_box.item label="Español (İspanyolca)" name="Spanish"/>
-		<combo_box.item label="Français (Fransızca)" name="French"/>
-		<combo_box.item label="Italiano (İtalyanca)" name="Italian"/>
-		<combo_box.item label="Magyar (Macarca)" name="Hungarian"/>
-		<combo_box.item label="Nederlands (Flemenkçe)" name="Dutch"/>
-		<combo_box.item label="Polski (Lehçe)" name="Polish"/>
-		<combo_box.item label="Português (Portekizce)" name="Portugese"/>
-		<combo_box.item label="Русский (Rusça)" name="Russian"/>
-		<combo_box.item label="Türkçe (Türkçe)" name="Turkish"/>
-		<combo_box.item label="Українська (Ukraynaca)" name="Ukrainian"/>
-		<combo_box.item label="中文 (正體) (Çince)" name="Chinese"/>
-		<combo_box.item label="日本語 (Japonca)" name="Japanese"/>
-		<combo_box.item label="한국어 (Korece)" name="Korean"/>
+		<combo_box.item label="Sistem Varsayılanı" name="System Default Language" />
+		<combo_box.item label="İngilizce" name="English" />
+		<combo_box.item label="Dansk (Danca)" name="Danish" />
+		<combo_box.item label="Deutsch (Almanca)" name="German" />
+		<combo_box.item label="Español (İspanyolca)" name="Spanish" />
+		<combo_box.item label="Français (Fransızca)" name="French" />
+		<combo_box.item label="Italiano (İtalyanca)" name="Italian" />
+		<combo_box.item label="Magyar (Macarca)" name="Hungarian" />
+		<combo_box.item label="Nederlands (Flemenkçe)" name="Dutch" />
+		<combo_box.item label="Polski (Lehçe)" name="Polish" />
+		<combo_box.item label="Português (Portekizce)" name="Portugese" />
+		<combo_box.item label="Русский (Rusça)" name="Russian" />
+		<combo_box.item label="Türkçe (Türkçe)" name="Turkish" />
+		<combo_box.item label="Українська (Ukraynaca)" name="Ukrainian" />
+		<combo_box.item label="中文 (正體) (Çince)" name="Chinese" />
+		<combo_box.item label="日本語 (Japonca)" name="Japanese" />
+		<combo_box.item label="한국어 (Korece)" name="Korean" />
 	</combo_box>
 	<text name="tip">
 		Çeviri hizmetini seçin:
 	</text>
 	<radio_group name="translation_service_rg">
-		<radio_item initial_value="bing" label="Bing Çevirmeni" name="bing"/>
-		<radio_item initial_value="google" label="Google Translate" name="google"/>
-	</radio_group>
+		<radio_item initial_value="bing" label="Bing Çevirmeni" name="bing" />
+		<radio_item initial_value="google" label="Google Translate" name="google" />
+	<radio_item name="azure" label="Azure Translator" /><radio_item name="deepl" label="DeepL Translator" /></radio_group>
 	<text name="bing_api_key_label">
 		Bing [http://www.bing.com/developers/createapp.aspx Uygulama Kimliği]:
 	</text>
-	<button label="Doğrula" name="verify_bing_api_key_btn"/>
+	<button label="Doğrula" name="verify_bing_api_key_btn" />
 	<text name="google_api_key_label">
 		Google [http://code.google.com/apis/language/translate/v2/getting_started.html#auth API anahtarı]:
 	</text>
-	<button label="Doğrula" name="verify_google_api_key_btn"/>
+	<button label="Doğrula" name="verify_google_api_key_btn" />
 	<text name="google_links_text">
 		[http://code.google.com/apis/language/translate/v2/pricing.html Fiyatlandırma] | [https://code.google.com/apis/console İstatistikler]
 	</text>
-	<button label="Tamam" name="ok_btn"/>
-	<button label="İptal" name="cancel_btn"/>
-</floater>
+	<button label="Tamam" name="ok_btn" />
+	<button label="İptal" name="cancel_btn" />
+<text name="azure_api_region_label">Bölge:</text><button name="verify_azure_api_key_btn" label="Doğrula" /><button name="verify_deepl_api_key_btn" label="Doğrula" /><string name="azure_api_key_not_verified">Azure hizmet tanımlayıcısı doğrulanmadı. Durum: [STATUS]. Lütfen ayarlarınızı denetleyip yeniden deneyin.</string><string name="deepl_api_key_not_verified">DeepL Auth Key anahtarı doğrulanmadı. Durum: [STATUS]. Lütfen anahtarınızı denetleyip yeniden deneyin.</string><string name="azure_api_key_verified">Azure hizmet tanımlayıcısı doğrulandı.</string><string name="deepl_api_key_verified">DeepL API anahtarı doğrulandı.</string><text name="azure_links_text">[https://learn.microsoft.com/en-us/azure/cognitive-services/translator/create-translator-resource Kurulum]</text><text name="azure_api_endoint_label">Uç nokta:</text><text name="azure_api_key_label">Azure Anahtarı:</text><text name="deepl_api_domain_label">Uç nokta:</text><combo_box name="deepl_api_domain_combo"><combo_box.item name="global" label="DeepL Free" /><combo_box.item name="api-apc" label="DeepL Pro" /></combo_box><text name="deepl_api_key_label">DeepL API anahtarı:</text><text name="deepl_links_text">[https://www.deepl.com/pro/select-country?cta=header-prices Fiyatlandırma]</text></floater>

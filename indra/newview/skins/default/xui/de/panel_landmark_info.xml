@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="landmark_info">
-	<string name="title_create_landmark" value="Landmarken erstellen"/>
-	<string name="title_edit_landmark" value="Landmarke bearbeiten"/>
-	<string name="title_landmark" value="Landmarke"/>
-	<string name="not_available" value="k.A."/>
-	<string name="unknown" value="(unbekannt)"/>
-	<string name="public" value="(öffentlich)"/>
+	<string name="title_create_landmark" value="Landmarken erstellen" />
+	<string name="title_edit_landmark" value="Landmarke bearbeiten" />
+	<string name="title_landmark" value="Landmarke" />
+	<string name="not_available" value="k.A." />
+	<string name="unknown" value="(unbekannt)" />
+	<string name="public" value="(öffentlich)" />
 	<string name="server_update_text">
 		Ohne Serverupdate sind keine Ortsinformationen verfügbar.
 	</string>
@@ -18,24 +18,24 @@
 	<string name="acquired_date">
 		[wkday,datetime,local] [mth,datetime,local] [day,datetime,local] [hour,datetime,local]:[min,datetime,local]:[second,datetime,local] [year,datetime,local]
 	</string>
-	<button name="back_btn" tool_tip="Hinten"/>
-	<text name="title" value="Ortsprofil"/>
+	<button name="back_btn" tool_tip="Hinten" />
+	<text name="title" value="Ortsprofil" />
 	<scroll_container name="place_scroll">
 		<panel name="scrolling_panel">
-			<text name="region_title" value="SampleRegion"/>
-			<text name="parcel_title" value="SampleParcel, Name Long (145, 228, 26)"/>
-			<expandable_text name="description" value="Du waltz die spritz"/>
-			<text name="maturity_value" value="unbekannt"/>
+			<text name="region_title" value="SampleRegion">Region: [REGIONAMEPOS]</text>
+			<text name="parcel_title" value="SampleParcel, Name Long (145, 228, 26)" />
+			<expandable_text name="description" value="Du waltz die spritz" />
+			<text name="maturity_value" value="unbekannt" />
 			<panel name="landmark_info_panel">
-				<text name="owner_label" value="Eigentümer:"/>
-				<text name="creator_label" value="Ersteller:"/>
-				<text name="created_label" value="Erstellt:"/>
-			</panel>
+				<text name="owner_label" value="Eigentümer:" />
+				<text name="creator_label" value="Ersteller:" />
+				<text name="created_label" value="Erstellt:" />
+			<text name="this_landmark">Diese Landmarke:</text></panel>
 			<panel name="landmark_edit_panel">
-				<text name="title_label" value="Titel:"/>
-				<text name="notes_label" value="Meine Notizen:"/>
-				<text name="folder_label" value="Landmarken-Position:"/>
-			</panel>
-		</panel>
+				<text name="title_label" value="Titel:" />
+				<text name="notes_label" value="Meine Notizen:" />
+				<text name="folder_label" value="Landmarken-Position:" />
+			<button name="edit_btn" label="Bearbeiten" tool_tip="Landmarkeninformationen bearbeiten" /></panel>
+		<text name="parcel_owner_label" value="Eigentümer:" /></panel>
 	</scroll_container>
 </panel>

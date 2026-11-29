@@ -35,7 +35,6 @@
 #include "llmediactrl.h"
 #include "llvoiceclient.h"
 
-// class LLPanelProfileClassifieds;
 // class LLTabContainer;
 
 // class LLPanelProfileSecondLife;
@@ -60,7 +59,6 @@ class LLTextBase;
 class LLMenuButton;
 class LLLineEditor;
 class LLTextEditor;
-class LLPanelProfileClassifieds;
 class LLPanelProfilePicks;
 class LLProfileImageCtrl;
 class LLViewerFetchedTexture;
@@ -377,11 +375,8 @@ public:
     bool isPickTabSelected();
     bool isNotesTabSelected();
     bool hasUnsavedChanges() override;
-    bool hasUnpublishedClassifieds();
     void commitUnsavedChanges() override;
 
-    void showClassified(const LLUUID& classified_id = LLUUID::null, bool edit = false);
-    void createClassified();
 
 private:
     void onTabChange();
@@ -389,7 +384,6 @@ private:
     LLPanelProfileSecondLife*   mPanelSecondlife;
     LLPanelProfileWeb*          mPanelWeb;
     LLPanelProfilePicks*        mPanelPicks;
-    LLPanelProfileClassifieds*  mPanelClassifieds;
     LLPanelProfileFirstLife*    mPanelFirstlife;
     LLPanelProfileNotes*        mPanelNotes;
     KVPanelProfileMetadata*     mPanelMetadata;

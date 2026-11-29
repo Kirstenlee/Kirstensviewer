@@ -413,9 +413,8 @@ void KRlvHandler::idle(void* userData)
     // viewer's own AOEngine::tick() "#Kirstens" pattern, which is
     // robust the same way by simply being called every frame. See
     // krlv/README.md's Shared Folders section.
-    // The hook may only request creation of the folder: the viewer creates it asynchronously.
-    // After a request that did not yet return an id, wait before asking again, so one folder
-    // is not created per frame. The wait is 30 seconds or until the folder is found.
+    // [S24] This is the only place the folder is created (KRLV enabled). Looking it up never
+    // creates it. Creation is asynchronous, so wait 30 seconds before asking again.
     if (!self->mSharedRootEnsured && LLTimer::getElapsedSeconds() >= self->mSharedRootRetryAt)
     {
         if (self->requestGetSharedRoot().notNull())
@@ -424,6 +423,7 @@ void KRlvHandler::idle(void* userData)
         }
         else
         {
+            self->requestCreateSharedRoot();
             self->mSharedRootRetryAt = LLTimer::getElapsedSeconds() + KRLV_SHARED_ROOT_RETRY_SECONDS;
         }
     }
@@ -703,6 +703,20 @@ std::vector<std::string> KRlvHandler::getProtectedDebugSettings() const
 
 void KRlvHandler::addRestriction(const std::string& behaviour, const LLUUID& sourceId, const std::string& option, bool isSecure)
 {
+    // [S24] New @notify subscriptions must be well formed and within the limits.
+    if (krlvIsNotifyKey(behaviour))
+    {
+        const auto held = mRestrictions.find(behaviour);
+        const bool isNew = held == mRestrictions.end()
+            || std::none_of(held->second.begin(), held->second.end(),
+                [&sourceId](const KRlvRestrictionEntry& entry) { return entry.sourceObjectId == sourceId; });
+        if (isNew && (!krlvIsValidNotifyKey(behaviour) || !krlvMakeRoomForNotify(mRestrictions, sourceId)))
+        {
+            LL_WARNS_ONCE("KRLV") << "@notify refused (malformed or over the limit) from " << sourceId << LL_ENDL;
+            return;
+        }
+    }
+
     auto& entries = mRestrictions[behaviour];
     for (KRlvRestrictionEntry& entry : entries)
     {
@@ -716,6 +730,7 @@ void KRlvHandler::addRestriction(const std::string& behaviour, const LLUUID& sou
             // "_sec" form, or vice versa, without first issuing =y) -
             // silently keeping the OLD value here would leave the wrong
             // exception rule in effect for this source.
+            entry.isRestored = false; // [S24] re-sent this session
             if (entry.isSecure != isSecure)
             {
                 entry.isSecure = isSecure;
@@ -1140,6 +1155,19 @@ void KRlvHandler::setGetSharedRootHook(KRlvGetSharedRootRequest hook)
 LLUUID KRlvHandler::requestGetSharedRoot() const
 {
     return mGetSharedRootHook ? mGetSharedRootHook() : LLUUID::null;
+}
+
+void KRlvHandler::setCreateSharedRootHook(KRlvCreateSharedRootRequest hook)
+{
+    mCreateSharedRootHook = std::move(hook);
+}
+
+void KRlvHandler::requestCreateSharedRoot() const
+{
+    if (mCreateSharedRootHook)
+    {
+        mCreateSharedRootHook();
+    }
 }
 
 void KRlvHandler::setListFolderHook(KRlvListFolderRequest hook)

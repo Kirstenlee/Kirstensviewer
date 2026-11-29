@@ -47,6 +47,9 @@ public:
     virtual ~LLScrollingPanelParam();
 
     void                draw() override;
+
+    // [S24] without the two preview pictures, and back again
+    void                applyCompact();
     void                setVisible(bool visible) override;
     void                updatePanel(bool allow_modify) override;
 
@@ -81,6 +84,13 @@ public:
 protected:
     LLTimer             mMouseDownTimer;    // timer for how long mouse has been held down on a hint.
     F32                 mLastHeldTime;
+
+    bool                mCompact = false;
+    S32                 mFullHeight = 0;
+    std::vector<std::pair<LLView*, LLRect>> mFullRects;
+    LLButton*           mResetBtn = nullptr;
+    void                resetToSaved();
+    void                markChanged();
 
     LLButton* mLessBtn;
     LLButton* mMoreBtn;

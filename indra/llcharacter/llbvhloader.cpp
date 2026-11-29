@@ -659,9 +659,15 @@ ELoadStatus LLBVHLoader::loadBVHFile(const char *buffer, char* error_text, S32 &
 		}
 		else if ( strstr(line.c_str(), "End Site") )
 		{
-			iter++; // {
-			iter++; //     OFFSET
-			iter++; // }
+			// [S24] skip {, OFFSET, } without running off a truncated file
+			for (S32 skip = 0; skip < 3; skip++)
+			{
+				if (iter == tokens.end())
+				{
+					return E_ST_EOF;
+				}
+				iter++;
+			}
 			S32 depth = 0;
 			for (S32 j = (S32)parent_joints.size() - 1; j >= 0; j--)
 			{
@@ -804,6 +810,13 @@ ELoadStatus LLBVHLoader::loadBVHFile(const char *buffer, char* error_text, S32 &
 			}
 		}
 
+		// [S24] the frame loader only handles 3 or 6 values per joint
+		if (joint->mNumChannels != 3 && joint->mNumChannels != 6)
+		{
+			strncpy(error_text, line.c_str(), 127);		/*Flawfinder: ignore*/
+			return E_ST_NO_CHANNELS;
+		}
+
 		//----------------------------------------------------------------
 		// get rotation order
 		//----------------------------------------------------------------
@@ -911,17 +924,42 @@ ELoadStatus LLBVHLoader::loadBVHFile(const char *buffer, char* error_text, S32 &
 		std::istringstream ss(line);
 		std::string token;
 		while (ss >> token) {
-			try {
-				F32 val = std::stof(token);  // Use std::stof (C++11 and up)
-				floats.push_back(val);
-			}
-			catch (const std::exception&) {
+			// [S24] whole token must parse; unlike stof, no throw on underflow
+			char* end = nullptr;
+			F32 val = std::strtof(token.c_str(), &end);
+			if (*end != '\0')
+			{
 				strncpy(error_text, line.c_str(), 127); /*Flawfinder: ignore*/
 				return E_ST_NO_POS;
 			}
+			floats.push_back(val);
 		}
 		// S24 BOOST replace .end
+
+		for (Joint* joint : mJoints)
+		{
+			joint->mKeys.push_back( Key() );
+			Key &key = joint->mKeys.back();
+
+			if ((S32)floats.size() < joint->mNumChannels)
+			{
+				strncpy(error_text, line.c_str(), 127);	/*Flawfinder: ignore*/
+				return E_ST_NO_POS;
+			}
+
+			// mNumChannels is 6 (pos + rot) or 3 (rot only), enforced by the hierarchy parse
+			if (joint->mNumChannels == 6)
+			{
+				key.mPos[0] = floats.front(); floats.pop_front();
+				key.mPos[1] = floats.front(); floats.pop_front();
+				key.mPos[2] = floats.front(); floats.pop_front();
+			}
+			key.mRot[ joint->mOrder[0]-'X' ] = floats.front(); floats.pop_front();
+			key.mRot[ joint->mOrder[1]-'X' ] = floats.front(); floats.pop_front();
+			key.mRot[ joint->mOrder[2]-'X' ] = floats.front(); floats.pop_front();
+		}
 	}
+
 	return E_ST_OK;
 }
 

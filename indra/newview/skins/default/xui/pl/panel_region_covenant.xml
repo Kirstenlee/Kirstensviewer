@@ -65,4 +65,4 @@ wszystkich działkach majątku.
 		Działka kupiona w tym Regionie nie może być
 łączona/dzielona.
 	</text>
-</panel>
+<text name="estate_name_text">teren główny</text><text name="region_section_lbl">Region</text><text name="region_maturity_text">Dla dorosłych</text></panel>

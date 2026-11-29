@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Contrato" name="Covenant">
 	<text name="estate_section_lbl">
 		Estado
@@ -6,9 +6,7 @@
 	<text name="estate_name_lbl">
 		Nombre:
 	</text>
-	<text name="estate_name_text">
-		mainland
-	</text>
+	<text name="estate_name_text">continente</text>
 	<text name="estate_owner_lbl">
 		Propietario:
 	</text>
@@ -21,11 +19,11 @@
 	<text name="covenant_timestamp_text">
 		Última modificación el miér. 31 de dic. de 1969, 16:00:00
 	</text>
-	<button label="?" name="covenant_help"/>
+	<button label="?" name="covenant_help" />
 	<text_editor bottom="-263" height="178" name="covenant_editor">
 		No se ha aportado un contrato para este estado.
 	</text_editor>
-	<button label="Cambiar" name="reset_covenant"/>
+	<button label="Cambiar" name="reset_covenant" />
 	<text name="covenant_help_text">
 		Los cambios en el contrato se mostrarán en todas las parcelas 
 del estado.
@@ -45,9 +43,7 @@ del estado.
 	<text name="region_landtype_lbl">
 		Tipo:
 	</text>
-	<text name="region_landtype_text">
-		Mainland / Homestead
-	</text>
+	<text name="region_landtype_text">Continente / Homestead</text>
 	<text name="region_maturity_lbl">
 		Calificación:
 	</text>

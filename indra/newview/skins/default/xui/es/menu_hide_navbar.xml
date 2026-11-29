@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="hide_navbar_menu">
-	<menu_item_check label="Mostrar la barra de navegación y de favoritos" name="ShowNavbarNavigationPanel"/>
-	<menu_item_check label="Mostrar la barra de favoritos" name="ShowNavbarFavoritesPanel"/>
-	<menu_item_check label="Mostrar mini-barra de ubicación" name="ShowMiniLocationPanel"/>
-</menu>
+	<menu_item_check label="Mostrar la barra de navegación y de favoritos" name="ShowNavbarNavigationPanel" />
+	<menu_item_check label="Mostrar la barra de favoritos" name="ShowNavbarFavoritesPanel" />
+<menu_item_check name="TopBarDocked" label="Barra acoplada" /><menu_item_check name="TopBarFloating" label="Barra de cristal flotante" /><menu_item_check name="TopBarPill" label="Píldora" /><menu_item_check name="TopBarFavorites" label="Mostrar favoritos en la barra" /><menu_item_check name="TopBarAnimate" label="Animación de la barra" /><menu name="TopBarColour" label="Color de la barra"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Ámbar" /><menu_item_check name="TopBarColourGreen" label="Verde" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Mono" /></menu></menu>

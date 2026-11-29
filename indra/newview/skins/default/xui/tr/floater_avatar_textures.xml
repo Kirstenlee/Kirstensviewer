@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="avatar_texture_debug" title="AVATAR DOKULARI">
 	<floater.string name="InvalidAvatar">
 		GEÇERSİZ AVATAR
@@ -13,38 +13,38 @@ Dokular
 				Birleşik
 Dokular
 			</text>
-			<button label="Kimlikleri Konsole Yığ" label_selected="Yığ" name="Dump"/>
+			<button label="Kimlikleri Konsole Yığ" label_selected="Yığ" name="Dump" />
 			<panel name="scroll_content_panel2">
-				<texture_picker label="Saç" name="hair-baked"/>
-				<texture_picker label="Saç" name="hair_grain"/>
-				<texture_picker label="Saç Alfası" name="hair_alpha"/>
-				<texture_picker label="Baş" name="head-baked"/>
-				<texture_picker label="Makyaj" name="head_bodypaint"/>
-				<texture_picker label="Baş Alfası" name="head_alpha"/>
-				<texture_picker label="Baş Dövmesi" name="head_tattoo"/>
-				<texture_picker label="Gözler" name="eyes-baked"/>
-				<texture_picker label="Göz" name="eyes_iris"/>
-				<texture_picker label="Göz Alfası" name="eyes_alpha"/>
-				<texture_picker label="Üst Gövde" name="upper-baked"/>
-				<texture_picker label="Üst GövdeBoya" name="upper_bodypaint"/>
-				<texture_picker label="Fanila" name="upper_undershirt"/>
-				<texture_picker label="Eldivenler" name="upper_gloves"/>
-				<texture_picker label="Gömlek" name="upper_shirt"/>
-				<texture_picker label="Üst Ceket" name="upper_jacket"/>
-				<texture_picker label="Yüksek Alfa" name="upper_alpha"/>
-				<texture_picker label="Üst Gövde Dövmesi" name="upper_tattoo"/>
-				<texture_picker label="Alt Gövde" name="lower-baked"/>
-				<texture_picker label="Alt GövdeBoya" name="lower_bodypaint"/>
-				<texture_picker label="Külot" name="lower_underpants"/>
-				<texture_picker label="Çoraplar" name="lower_socks"/>
-				<texture_picker label="Ayakkabılar" name="lower_shoes"/>
-				<texture_picker label="Pantolon" name="lower_pants"/>
-				<texture_picker label="Ceket" name="lower_jacket"/>
-				<texture_picker label="Düşük Alfa" name="lower_alpha"/>
-				<texture_picker label="Alt Gövde Dövmesi" name="lower_tattoo"/>
-				<texture_picker label="Etek" name="skirt-baked"/>
-				<texture_picker label="Etek" name="skirt"/>
-			</panel>
+				<texture_picker label="Saç" name="hair-baked" />
+				<texture_picker label="Saç" name="hair_grain" />
+				<texture_picker label="Saç Alfası" name="hair_alpha" />
+				<texture_picker label="Baş" name="head-baked" />
+				<texture_picker label="Makyaj" name="head_bodypaint" />
+				<texture_picker label="Baş Alfası" name="head_alpha" />
+				<texture_picker label="Baş Dövmesi" name="head_tattoo" />
+				<texture_picker label="Gözler" name="eyes-baked" />
+				<texture_picker label="Göz" name="eyes_iris" />
+				<texture_picker label="Göz Alfası" name="eyes_alpha" />
+				<texture_picker label="Üst Gövde" name="upper-baked" />
+				<texture_picker label="Üst GövdeBoya" name="upper_bodypaint" />
+				<texture_picker label="Fanila" name="upper_undershirt" />
+				<texture_picker label="Eldivenler" name="upper_gloves" />
+				<texture_picker label="Gömlek" name="upper_shirt" />
+				<texture_picker label="Üst Ceket" name="upper_jacket" />
+				<texture_picker label="Yüksek Alfa" name="upper_alpha" />
+				<texture_picker label="Üst Gövde Dövmesi" name="upper_tattoo" />
+				<texture_picker label="Alt Gövde" name="lower-baked" />
+				<texture_picker label="Alt GövdeBoya" name="lower_bodypaint" />
+				<texture_picker label="Külot" name="lower_underpants" />
+				<texture_picker label="Çoraplar" name="lower_socks" />
+				<texture_picker label="Ayakkabılar" name="lower_shoes" />
+				<texture_picker label="Pantolon" name="lower_pants" />
+				<texture_picker label="Ceket" name="lower_jacket" />
+				<texture_picker label="Düşük Alfa" name="lower_alpha" />
+				<texture_picker label="Alt Gövde Dövmesi" name="lower_tattoo" />
+				<texture_picker label="Etek" name="skirt-baked" />
+				<texture_picker label="Etek" name="skirt" />
+			<texture_picker name="hair_tattoo" label="Saç Dövmesi" /><texture_picker name="eyes_tattoo" label="Göz Dövmesi" /><texture_picker name="skirt_tattoo" label="Etek Dövmesi" /><texture_picker name="leftarm-baked" label="Sol Kol" /><texture_picker name="leftarm_tattoo" label="Sol Kol Dövmesi" /><texture_picker name="leftleg-baked" label="Sol Bacak" /><texture_picker name="leftleg_tattoo" label="Sol Bacak Dövmesi" /><texture_picker name="head_universal_tattoo" label="Baş Evr Dövme" /><texture_picker name="upper_universal_tattoo" label="Üst Evr Dövme" /><texture_picker name="lower_universal_tattoo" label="Alt Evr Dövme" /><texture_picker name="aux1-baked" label="AUX 1" /><texture_picker name="aux1_tattoo" label="AUX 1 Dövme" /><texture_picker name="aux2-baked" label="AUX 2" /><texture_picker name="aux2_tattoo" label="AUX 2 Dövme" /><texture_picker name="aux3-baked" label="AUX 3" /><texture_picker name="aux3_tattoo" label="AUX 3 Dövme" /></panel>
 		</panel>
 	</scroll_container>
 </floater>

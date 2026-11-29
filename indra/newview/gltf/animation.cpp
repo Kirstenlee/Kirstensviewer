@@ -54,6 +54,29 @@ bool Animation::prep(Asset& asset)
         mMinTime = mMaxTime = 0.f;
     }
 
+    // [S24] validate file-supplied indices once; apply() does not check them
+    auto check_channels = [&](auto& channels)
+    {
+        // target node is optional, such a channel is ignored
+        std::erase_if(channels, [](const Channel& channel) { return channel.mTarget.mNode == INVALID_INDEX; });
+
+        for (const Channel& channel : channels)
+        {
+            if (channel.mSampler < 0 || (size_t)channel.mSampler >= mSamplers.size()
+                || channel.mTarget.mNode < 0 || (size_t)channel.mTarget.mNode >= asset.mNodes.size())
+            {
+                LL_WARNS("GLTF") << "Invalid animation channel sampler or node index" << LL_ENDL;
+                return false;
+            }
+        }
+        return true;
+    };
+
+    if (!check_channels(mRotationChannels) || !check_channels(mTranslationChannels) || !check_channels(mScaleChannels))
+    {
+        return false;
+    }
+
     for (auto& channel : mRotationChannels)
     {
         if (!channel.prep(asset, mSamplers[channel.mSampler]))
@@ -122,16 +145,21 @@ void Animation::apply(Asset& asset, float time)
 
 bool Animation::Sampler::prep(Asset& asset)
 {
+    if (mInput < 0 || (size_t)mInput >= asset.mAccessors.size())
+    {
+        LL_WARNS("GLTF") << "Invalid animation input accessor index" << LL_ENDL;
+        return false;
+    }
     Accessor& accessor = asset.mAccessors[mInput];
+    if (accessor.mMin.empty() || accessor.mMax.empty())
+    {
+        LL_WARNS("GLTF") << "Animation input accessor lacks min/max" << LL_ENDL;
+        return false;
+    }
     mMinTime = (F32)accessor.mMin[0];
     mMaxTime = (F32)accessor.mMax[0];
 
-    mFrameTimes.resize(accessor.mCount);
-
-    LLStrider<F32> frame_times = mFrameTimes.data();
-    copy(asset, accessor, frame_times);
-
-    return true;
+    return copy(asset, accessor, mFrameTimes);
 }
 
 
@@ -241,11 +269,16 @@ void Animation::Sampler::getFrameInfo(Asset& asset, F32 time, U32& frameIndex, F
 
 bool Animation::RotationChannel::prep(Asset& asset, Animation::Sampler& sampler)
 {
+    if (sampler.mOutput < 0 || (size_t)sampler.mOutput >= asset.mAccessors.size())
+    {
+        LL_WARNS("GLTF") << "Invalid animation output accessor index" << LL_ENDL;
+        return false;
+    }
     Accessor& accessor = asset.mAccessors[sampler.mOutput];
 
-    copy(asset, accessor, mRotations);
-
-    return true;
+    // [S24] apply() reads element 0, and one element per frame time
+    return copy(asset, accessor, mRotations)
+        && !mRotations.empty() && mRotations.size() >= sampler.mFrameTimes.size();
 }
 
 void Animation::RotationChannel::apply(Asset& asset, Sampler& sampler, F32 time)
@@ -274,11 +307,16 @@ void Animation::RotationChannel::apply(Asset& asset, Sampler& sampler, F32 time)
 
 bool Animation::TranslationChannel::prep(Asset& asset, Animation::Sampler& sampler)
 {
+    if (sampler.mOutput < 0 || (size_t)sampler.mOutput >= asset.mAccessors.size())
+    {
+        LL_WARNS("GLTF") << "Invalid animation output accessor index" << LL_ENDL;
+        return false;
+    }
     Accessor& accessor = asset.mAccessors[sampler.mOutput];
 
-    copy(asset, accessor, mTranslations);
-
-    return true;
+    // [S24] apply() reads element 0, and one element per frame time
+    return copy(asset, accessor, mTranslations)
+        && !mTranslations.empty() && mTranslations.size() >= sampler.mFrameTimes.size();
 }
 
 void Animation::TranslationChannel::apply(Asset& asset, Sampler& sampler, F32 time)
@@ -308,11 +346,16 @@ void Animation::TranslationChannel::apply(Asset& asset, Sampler& sampler, F32 ti
 
 bool Animation::ScaleChannel::prep(Asset& asset, Animation::Sampler& sampler)
 {
+    if (sampler.mOutput < 0 || (size_t)sampler.mOutput >= asset.mAccessors.size())
+    {
+        LL_WARNS("GLTF") << "Invalid animation output accessor index" << LL_ENDL;
+        return false;
+    }
     Accessor& accessor = asset.mAccessors[sampler.mOutput];
 
-    copy(asset, accessor, mScales);
-
-    return true;
+    // [S24] apply() reads element 0, and one element per frame time
+    return copy(asset, accessor, mScales)
+        && !mScales.empty() && mScales.size() >= sampler.mFrameTimes.size();
 }
 
 void Animation::ScaleChannel::apply(Asset& asset, Sampler& sampler, F32 time)
@@ -451,10 +494,35 @@ void Skin::uploadMatrixPalette(Asset& asset)
 
 bool Skin::prep(Asset& asset)
 {
+    // [S24] joint node indices are file-supplied
+    for (S32 joint : mJoints)
+    {
+        if (joint < 0 || (size_t)joint >= asset.mNodes.size())
+        {
+            LL_WARNS("GLTF") << "Invalid skin joint node index" << LL_ENDL;
+            return false;
+        }
+    }
+
     if (mInverseBindMatrices != INVALID_INDEX)
     {
+        if (mInverseBindMatrices < 0 || (size_t)mInverseBindMatrices >= asset.mAccessors.size())
+        {
+            LL_WARNS("GLTF") << "Invalid inverse bind matrices accessor index" << LL_ENDL;
+            return false;
+        }
         Accessor& accessor = asset.mAccessors[mInverseBindMatrices];
-        copy(asset, accessor, mInverseBindMatricesData);
+        if (!copy(asset, accessor, mInverseBindMatricesData))
+        {
+            return false;
+        }
+    }
+
+    // [S24] uploadMatrixPalette() reads one matrix per joint, absent means identity.
+    // Not for the uploader, which tells absent matrices apart by the count.
+    if (asset.mLoadIntoVRAM && mInverseBindMatricesData.size() < mJoints.size())
+    {
+        mInverseBindMatricesData.resize(mJoints.size(), glm::identity<mat4>());
     }
 
     return true;

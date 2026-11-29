@@ -64,7 +64,7 @@
        name="nvp_stack"
        orientation="horizontal"
        top="0"
-       width="800">
+       width="770">
          <layout_panel
            follows="top|left"
            layout="topleft"
@@ -217,4 +217,15 @@
          </layout_panel>
      
      </layout_stack>
+  <!-- [S24] top bar options: style, favourites, colour -->
+  <button
+    follows="right|top"
+    height="23"
+    label="≡"
+    layout="topleft"
+    left="772"
+    top="5"
+    width="24"
+    name="kv_topbar_options"
+    tool_tip="Top bar options" />
 </panel>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy land" title="LAND KAUFEN">
 	<floater.string name="can_resell">
 		Verkauf möglich.
@@ -124,9 +124,7 @@ unterstützt [AMOUNT2] Objekte
 	<floater.string name="no_parcel_selected">
 		(keine Parzelle ausgewählt)
 	</floater.string>
-	<text name="region_name_label">
-		Region:
-	</text>
+	<text name="region_name_label">Region:</text>
 	<text name="region_name_text">
 		(unbekannt)
 	</text>
@@ -160,11 +158,11 @@ unterstützt [AMOUNT2] Objekte
 	<text name="covenant_text">
 		Sie müssen dem Grundbesitzvertrag zustimmen:
 	</text>
-	<text name="covenant_timestamp_text"/>
+	<text name="covenant_timestamp_text" />
 	<text_editor name="covenant_editor">
 		Wird geladen...
 	</text_editor>
-	<check_box label="Ich stimme dem obigen Vertrag zu." name="agree_covenant"/>
+	<check_box label="Ich stimme dem obigen Vertrag zu." name="agree_covenant" />
 	<text name="info_parcel_label">
 		Parzelle:
 	</text>
@@ -199,9 +197,9 @@ Objekte im Verkauf eingeschlossen
 		Landbesitz ist Premium-Mitgliedern vorbehalten.
 	</text>
 	<combo_box name="account_level">
-		<combo_box.item label="9,95 US$/Monat, monatliche Abrechnung" name="US$9.95/month,billedmonthly"/>
-		<combo_box.item label="7,50 US$/Monat, vierteljährliche Abrechnung" name="US$7.50/month,billedquarterly"/>
-		<combo_box.item label="6,00 US$/Monat, jährliche Abrechnung" name="US$6.00/month,billedannually"/>
+		<combo_box.item label="9,95 US$/Monat, monatliche Abrechnung" name="US$9.95/month,billedmonthly" />
+		<combo_box.item label="7,50 US$/Monat, vierteljährliche Abrechnung" name="US$7.50/month,billedquarterly" />
+		<combo_box.item label="6,00 US$/Monat, jährliche Abrechnung" name="US$6.00/month,billedannually" />
 	</combo_box>
 	<text name="land_use_action">
 		Erhöhen Sie Ihre monatlichen Landnutzungsgebühren auf 40 US$/month.
@@ -228,7 +226,7 @@ Diese Parzelle ist 512 m² gross.
 	<text name="currency_balance">
 		Sie haben 2.100 L$.
 	</text>
-	<check_box label="[AMOUNT] m² Beitrag von der Gruppe entfernen." name="remove_contribution"/>
-	<button label="Kaufen" name="buy_btn"/>
-	<button label="Abbrechen" name="cancel_btn"/>
+	<check_box label="[AMOUNT] m² Beitrag von der Gruppe entfernen." name="remove_contribution" />
+	<button label="Kaufen" name="buy_btn" />
+	<button label="Abbrechen" name="cancel_btn" />
 </floater>

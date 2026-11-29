@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="toolbox floater" short_title="BYGGE VÆRKTØJER" title="">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="toolbox floater" short_title="BYGGE VÆRKTØJER" title="S24 Byggeværktøjer">
 	<floater.string name="status_rotate">
 		Træk i de farvede bånd for at rotere objekt
 	</floater.string>
@@ -33,89 +33,87 @@
 	<floater.string name="grid_world_text">
 		Verden
 	</floater.string>
-	<floater.string name="grid_reference_text">
-		Reference
-	</floater.string>
+	<floater.string name="grid_reference_text">Reference</floater.string>
 	<floater.string name="grid_attachment_text">
 		Vedhæng
 	</floater.string>
-	<button label="" label_selected="" name="button focus" tool_tip="Fokus"/>
-	<button label="" label_selected="" name="button move" tool_tip="Flyt"/>
-	<button label="" label_selected="" name="button edit" tool_tip="Redigér"/>
-	<button label="" label_selected="" name="button create" tool_tip="Opret"/>
-	<button label="" label_selected="" name="button land" tool_tip="Land"/>
+	<button label="" label_selected="" name="button focus" tool_tip="Fokus" />
+	<button label="" label_selected="" name="button move" tool_tip="Flyt" />
+	<button label="" label_selected="" name="button edit" tool_tip="Redigér" />
+	<button label="" label_selected="" name="button create" tool_tip="Opret" />
+	<button label="" label_selected="" name="button land" tool_tip="Land" />
 	<text name="text status">
 		Træk for at flytte, shift+træk for at kopiere
 	</text>
 	<radio_group name="focus_radio_group">
-		<radio_item label="Zoom" name="radio zoom"/>
-		<radio_item label="Kredsløb (Ctrl)" name="radio orbit"/>
-		<radio_item label="Panorér (Ctrl+Shift)" name="radio pan"/>
+		<radio_item label="Zoom" name="radio zoom" />
+		<radio_item label="Kredsløb (Ctrl)" name="radio orbit" />
+		<radio_item label="Panorér (Ctrl+Shift)" name="radio pan" />
 	</radio_group>
 	<radio_group name="move_radio_group">
-		<radio_item label="Flyt" name="radio move"/>
-		<radio_item label="Løft (Ctrl)" name="radio lift"/>
-		<radio_item label="Spin (Ctrl+Shift)" name="radio spin"/>
+		<radio_item label="Flyt" name="radio move" />
+		<radio_item label="Løft (Ctrl)" name="radio lift" />
+		<radio_item label="Spin (Ctrl+Shift)" name="radio spin" />
 	</radio_group>
 	<radio_group name="edit_radio_group">
-		<radio_item label="Flyt" name="radio position"/>
-		<radio_item label="Rotér (Ctrl)" name="radio rotate"/>
-		<radio_item label="Stræk (Ctrl+Shift)" name="radio stretch"/>
-		<radio_item label="Vælg overflade" name="radio select face"/>
+		<radio_item label="Flyt" name="radio position" />
+		<radio_item label="Rotér (Ctrl)" name="radio rotate" />
+		<radio_item label="Stræk (Ctrl+Shift)" name="radio stretch" />
+		<radio_item label="Vælg overflade" name="radio select face" />
 	</radio_group>
-	<check_box label="Redigér lænkede" name="checkbox edit linked parts"/>
-	<button label="Sammenkæd" name="link_btn"/>
-	<button label="Adskil" name="unlink_btn"/>
+	<check_box label="Redigér lænkede" name="checkbox edit linked parts" />
+	<button label="Sammenkæd" name="link_btn" />
+	<button label="Adskil" name="unlink_btn" />
 	<text name="RenderingCost" tool_tip="Hvis beregnede rendering omkostninger for dette objekt">
 		þ: [COUNT]
 	</text>
-	<check_box label="" name="checkbox uniform"/>
+	<check_box label="Stræk begge sider" name="checkbox uniform" />
 	<text label="Stræk begge sider" name="checkbox uniform label">
 		Stræk begge sider
 	</text>
-	<check_box initial_value="true" label="Stræk teksturer" name="checkbox stretch textures"/>
-	<check_box initial_value="true" label="Benyt gitter" name="checkbox snap to grid"/>
+	<check_box initial_value="true" label="Stræk teksturer" name="checkbox stretch textures" />
+	<check_box initial_value="true" label="Benyt gitter" name="checkbox snap to grid" />
 	<combo_box name="combobox grid mode" tool_tip="Vælg hvilken type lineal der skal bruges til positionering af objekt">
-		<combo_box.item label="Verden" name="World"/>
-		<combo_box.item label="Lokalt" name="Local"/>
-		<combo_box.item label="Reference" name="Reference"/>
+		<combo_box.item label="Verden" name="World" />
+		<combo_box.item label="Lokalt" name="Local" />
+		<combo_box.item label="Reference" name="Reference" />
 	</combo_box>
-	<button bottom_delta="-15" height="18" label="Valg..." label_selected="Valg..." name="Options..." tool_tip="Se flere muligheder for gitter"/>
-	<button label="" label_selected="" name="ToolCube" tool_tip="Terning"/>
-	<button label="" label_selected="" name="ToolPrism" tool_tip="Prisme"/>
-	<button label="" label_selected="" name="ToolPyramid" tool_tip="Pyramide"/>
-	<button label="" label_selected="" name="ToolTetrahedron" tool_tip="Tetraed"/>
-	<button label="" label_selected="" name="ToolCylinder" tool_tip="Cylinder"/>
-	<button label="" label_selected="" name="ToolHemiCylinder" tool_tip="Hemicylinder"/>
-	<button label="" label_selected="" name="ToolCone" tool_tip="Kegle"/>
-	<button label="" label_selected="" name="ToolHemiCone" tool_tip="Hemikegle"/>
-	<button label="" label_selected="" name="ToolSphere" tool_tip="Sfære"/>
-	<button label="" label_selected="" name="ToolHemiSphere" tool_tip="Hemisfære"/>
-	<button label="" label_selected="" name="ToolTorus" tool_tip="Kuglering"/>
-	<button label="" label_selected="" name="ToolTube" tool_tip="Rør"/>
-	<button label="" label_selected="" name="ToolRing" tool_tip="Ring"/>
-	<button label="" label_selected="" name="ToolTree" tool_tip="Træ"/>
-	<button label="" label_selected="" name="ToolGrass" tool_tip="Græs"/>
-	<check_box label="Hold værktøjet valgt" name="checkbox sticky"/>
-	<check_box label="Kopier valgte" name="checkbox copy selection"/>
-	<check_box initial_value="true" label="Centreret kopi" name="checkbox copy centers"/>
-	<check_box label="Rotér kopi" name="checkbox copy rotates"/>
+	<button bottom_delta="-15" height="18" label="Valg..." label_selected="Valg..." name="Options..." tool_tip="Se flere muligheder for gitter" />
+	<button label="" label_selected="" name="ToolCube" tool_tip="Terning" />
+	<button label="" label_selected="" name="ToolPrism" tool_tip="Prisme" />
+	<button label="" label_selected="" name="ToolPyramid" tool_tip="Pyramide" />
+	<button label="" label_selected="" name="ToolTetrahedron" tool_tip="Tetraed" />
+	<button label="" label_selected="" name="ToolCylinder" tool_tip="Cylinder" />
+	<button label="" label_selected="" name="ToolHemiCylinder" tool_tip="Hemicylinder" />
+	<button label="" label_selected="" name="ToolCone" tool_tip="Kegle" />
+	<button label="" label_selected="" name="ToolHemiCone" tool_tip="Hemikegle" />
+	<button label="" label_selected="" name="ToolSphere" tool_tip="Sfære" />
+	<button label="" label_selected="" name="ToolHemiSphere" tool_tip="Hemisfære" />
+	<button label="" label_selected="" name="ToolTorus" tool_tip="Kuglering" />
+	<button label="" label_selected="" name="ToolTube" tool_tip="Rør" />
+	<button label="" label_selected="" name="ToolRing" tool_tip="Ring" />
+	<button label="" label_selected="" name="ToolTree" tool_tip="Træ" />
+	<button label="" label_selected="" name="ToolGrass" tool_tip="Græs" />
+	<check_box label="Hold værktøjet valgt" name="checkbox sticky" />
+	<check_box label="Kopier valgte" name="checkbox copy selection" />
+	<check_box initial_value="true" label="Centreret kopi" name="checkbox copy centers" />
+	<check_box label="Rotér kopi" name="checkbox copy rotates" />
 	<radio_group name="land_radio_group">
-		<radio_item label="Vælg" name="radio select land"/>
-		<radio_item label="Udflad" name="radio flatten"/>
-		<radio_item label="Hæv" name="radio raise"/>
-		<radio_item label="Sænk" name="radio lower"/>
-		<radio_item label="Udjævn" name="radio smooth"/>
-		<radio_item label="Gør ujævnt" name="radio noise"/>
-		<radio_item label="Tilbagefør" name="radio revert"/>
+		<radio_item label="Vælg" name="radio select land" />
+		<radio_item label="Udflad" name="radio flatten" />
+		<radio_item label="Hæv" name="radio raise" />
+		<radio_item label="Sænk" name="radio lower" />
+		<radio_item label="Udjævn" name="radio smooth" />
+		<radio_item label="Gør ujævnt" name="radio noise" />
+		<radio_item label="Tilbagefør" name="radio revert" />
 	</radio_group>
 	<text name="Dozer Size:">
 		Størrelse
 	</text>
 	<text name="Strength:">
-		Styrke:
+		Styrke
 	</text>
-	<button label="Apply" label_selected="Apply" name="button apply to selection" tool_tip="Ændre valgte land"/>
+	<button label="Anvend" label_selected="Anvend" name="button apply to selection" tool_tip="Ændr valgte land" />
 	<text name="obj_count">
 		Objekter: [COUNT]
 	</text>
@@ -139,9 +137,7 @@
 			<panel.string name="text deed continued">
 				Dedikér
 			</panel.string>
-			<panel.string name="text deed">
-				Deed
-			</panel.string>
+			<panel.string name="text deed">Dedikér</panel.string>
 			<panel.string name="text modify info 1">
 				Du kan ændre dette objekt
 			</panel.string>
@@ -187,29 +183,29 @@
 			<text name="Group:">
 				Gruppe:
 			</text>
-			<name_box initial_value="Henter..." name="Group Name Proxy"/>
-			<button label="Sæt..." label_selected="Sæt..." name="button set group" tool_tip="Vælg en gruppe der skal dele dette objekts rettigheder"/>
-			<check_box label="Del" name="checkbox share with group" tool_tip="Tillad alle medlemmer fra den valgte gruppe at dele dine &apos;redigere&apos; rettigheder for dette objekt. Du skal dedikere for åbne for rolle begrænsninger."/>
-			<button label="Dedikér" label_selected="Dedikér" name="button deed" tool_tip="Dedikering giver denne genstand væk med rettighederne for &apos;næste ejer&apos;. Gruppe-delte objekter kan dedikeres af gruppe-administrator."/>
+			<name_box initial_value="Henter..." name="Group Name Proxy" />
+			<button label="Sæt..." label_selected="Sæt..." name="button set group" tool_tip="Vælg en gruppe der skal dele dette objekts rettigheder" />
+			<check_box label="Del" name="checkbox share with group" tool_tip="Tillad alle medlemmer fra den valgte gruppe at dele dine 'redigere' rettigheder for dette objekt. Du skal dedikere for åbne for rolle begrænsninger." />
+			<button label="Dedikér" label_selected="Dedikér" name="button deed" tool_tip="Dedikering giver denne genstand væk med rettighederne for 'næste ejer'. Gruppe-delte objekter kan dedikeres af gruppe-administrator." />
 			<text name="label click action">
 				Klik for at:
 			</text>
-			<combo_box name="clickaction">
-				<combo_box.item label="Røre (Standard)" name="Touch/grab(default)"/>
-				<combo_box.item label="Sidde på objekt" name="Sitonobject"/>
-				<combo_box.item label="Købe objekt" name="Buyobject"/>
-				<combo_box.item label="Betale objekt" name="Payobject"/>
-				<combo_box.item label="Åbne" name="Open"/>
-				<combo_box.item label="Zoome" name="Zoom"/>
+			<combo_box name="clickaction" tool_tip="En klikhandling lader dig interagere med et objekt med et enkelt venstreklik. Hver klikhandling har en særlig markør, der viser, hvad den gør. Nogle klikhandlinger har krav for at virke. F.eks. kræver Berør og Betal scripts">
+				<combo_box.item label="Røre (Standard)" name="Touch/grab(default)" />
+				<combo_box.item label="Sidde på objekt" name="Sitonobject" />
+				<combo_box.item label="Købe objekt" name="Buyobject" />
+				<combo_box.item label="Betale objekt" name="Payobject" />
+				<combo_box.item label="Åbne" name="Open" />
+				<combo_box.item label="Zoome" name="Zoom" />
+			<combo_box.item name="None" label="Ingen" /><combo_box.item name="Ignoreobject" label="Ignorér objekt" /></combo_box>
+			<check_box label="Til salg:" name="checkbox for sale" tool_tip="Lader folk købe dette objekt, dets indhold eller en kopi af det i verden til den angivne pris." />
+			<combo_box name="sale type" tool_tip="Vælg, om køberen får en kopi, en kopi af indholdet eller selve genstanden.">
+				<combo_box.item label="Kopi" name="Copy" />
+				<combo_box.item label="Indhold" name="Contents" />
+				<combo_box.item label="Original" name="Original" />
 			</combo_box>
-			<check_box label="Til salg:" name="checkbox for sale"/>
-			<combo_box name="sale type">
-				<combo_box.item label="Kopi" name="Copy"/>
-				<combo_box.item label="Indhold" name="Contents"/>
-				<combo_box.item label="Original" name="Original"/>
-			</combo_box>
-			<spinner label="Pris: L$" name="Edit Cost"/>
-			<check_box label="Vis i søgning" name="search_check" tool_tip="Lad folk se dette objekt i søgeresultater"/>
+			<spinner label="Pris: L$" name="Edit Cost" tool_tip="Objektets pris." />
+			<check_box label="Vis i søgning" name="search_check" tool_tip="Lad folk se dette objekt i søgeresultater" />
 			<panel name="perms_build">
 				<text name="perm_modify">
 					Du kan redigere dette objekt
@@ -217,14 +213,14 @@
 				<text name="Anyone can:">
 					Enhver:
 				</text>
-				<check_box label="Flytte" name="checkbox allow everyone move"/>
-				<check_box label="Kopiere" name="checkbox allow everyone copy"/>
+				<check_box label="Flytte" name="checkbox allow everyone move" tool_tip="Alle kan flytte objektet." />
+				<check_box label="Kopiere" name="checkbox allow everyone copy" tool_tip="Alle kan tage en kopi af objektet. Objektet og alt dets indhold skal have rettighederne kopiér og overdrag." />
 				<text name="Next owner can:">
 					Næste ejer:
 				</text>
-				<check_box label="Redigére" name="checkbox next owner can modify"/>
-				<check_box label="Kopiére" name="checkbox next owner can copy"/>
-				<check_box label="Sælge/give væk" name="checkbox next owner can transfer" tool_tip="Næste ejer kan give væk eller sælge dette objekt"/>
+				<check_box label="Redigere" name="checkbox next owner can modify" tool_tip="Næste ejer kan redigere egenskaber som genstandens navn eller objektets skalering." />
+				<check_box label="Kopiere" name="checkbox next owner can copy" tool_tip="Næste ejer kan lave et ubegrænset antal kopier af dette objekt. Kopier bevarer oplysningerne om skaberen og kan aldrig have flere rettigheder end den genstand, der kopieres." />
+				<check_box label="Sælge/give væk" name="checkbox next owner can transfer" tool_tip="Næste ejer kan give væk eller sælge dette objekt" />
 				<text name="B:">
 					B:
 				</text>
@@ -244,45 +240,45 @@
 					F:
 				</text>
 			</panel>
-		</panel>
+		<kv_build_section name="kv_section_0" label="IDENTITET" /><kv_build_section name="kv_section_1" label="KLIK OG SALG" /><kv_build_section name="kv_section_2" label="RETTIGHEDER" /><kv_build_section name="kv_section_3" label="PATHFINDING" /><panel.string name="text modify info 5">Du kan ikke ændre dette objekt hen over en regionsgrænse</panel.string><panel.string name="text modify info 6">Du kan ikke ændre disse objekter hen over en regionsgrænse</panel.string><line_editor name="Object Name" tool_tip="Navnet er begrænset til 63 tegn. Længere prim-navne afkortes. Navne må kun bestå af tegn, der kan udskrives, fra tegnsættet ASCII-7 (ikke udvidet), undtagen den lodrette streg '|'." /><line_editor name="Object Description" tool_tip="Når folk har 'Vis tips på alle objekter' slået til i viewerens indstillinger, ser de objektets beskrivelse poppe op for hvert objekt under musemarkøren. Prim-beskrivelsen er begrænset til 127 bytes, og en længere tekst afkortes." /><panel name="pathfinding_attrs_panel"><text name="pathfinding_attributes_label">Pathfinding-egenskaber:</text></panel></panel>
 		<panel label="Objekt" name="Object">
-			<check_box label="Låst" name="checkbox locked" tool_tip="Forhindrer objektet i at blive flyttet eller slettet. Ofte brugbar under byggeri for at forhindre utilsigtet ændring."/>
-			<check_box label="Fysisk" name="Physical Checkbox Ctrl" tool_tip="Tillader objekter at blive skubbet og at være påvirkelig af tyngdekraften"/>
-			<check_box label="Temporær" name="Temporary Checkbox Ctrl" tool_tip="Medfører at objekt slettes 1 minut efter skabelse"/>
-			<check_box label="Uden masse" name="Phantom Checkbox Ctrl" tool_tip="Får objektet til ikke at kollidere med andre objekter eller personer"/>
-			<text name="label position">
+			<check_box label="Låst" name="checkbox locked" tool_tip="Forhindrer objektet i at blive flyttet eller slettet. Ofte brugbar under byggeri for at forhindre utilsigtet ændring." />
+			<check_box label="Fysisk" name="Physical Checkbox Ctrl" tool_tip="Tillader objekter at blive skubbet og at være påvirkelig af tyngdekraften" />
+			<check_box label="Temporær" name="Temporary Checkbox Ctrl" tool_tip="Medfører at objekt slettes 1 minut efter skabelse" />
+			<check_box label="Uden masse" name="Phantom Checkbox Ctrl" tool_tip="Får objektet til ikke at kollidere med andre objekter eller personer" />
+			<text name="label position" tool_tip="Position (meter)">
 				Position (meter)
 			</text>
-			<spinner label="X" name="Pos X"/>
-			<spinner label="Y" name="Pos Y"/>
-			<spinner label="Z" name="Pos Z"/>
-			<text name="label size">
+			<spinner label="X" name="Pos X" />
+			<spinner label="Y" name="Pos Y" />
+			<spinner label="Z" name="Pos Z" />
+			<text name="label size" tool_tip="Størrelse (meter)">
 				Størrelse (meter)
 			</text>
-			<spinner label="X" name="Scale X"/>
-			<spinner label="Y" name="Scale Y"/>
-			<spinner label="Z" name="Scale Z"/>
-			<text name="label rotation">
+			<spinner label="X" name="Scale X" />
+			<spinner label="Y" name="Scale Y" />
+			<spinner label="Z" name="Scale Z" />
+			<text name="label rotation" tool_tip="Rotation (grader)">
 				Rotation (grader)
 			</text>
-			<spinner label="X" name="Rot X"/>
-			<spinner label="Y" name="Rot Y"/>
-			<spinner label="Z" name="Rot Z"/>
+			<spinner label="X" name="Rot X" />
+			<spinner label="Y" name="Rot Y" />
+			<spinner label="Z" name="Rot Z" />
 			<combo_box name="comboBaseType">
-				<combo_box.item label="Terning" name="Box"/>
-				<combo_box.item label="Cylinder" name="Cylinder"/>
-				<combo_box.item label="Prisme" name="Prism"/>
-				<combo_box.item label="Spfære" name="Sphere"/>
-				<combo_box.item label="Kuglering" name="Torus"/>
-				<combo_box.item label="Rør" name="Tube"/>
-				<combo_box.item label="Ring" name="Ring"/>
-				<combo_box.item label="Sculpted" name="Sculpted"/>
+				<combo_box.item label="Terning" name="Box" />
+				<combo_box.item label="Cylinder" name="Cylinder" />
+				<combo_box.item label="Prisme" name="Prism" />
+				<combo_box.item label="Sfære" name="Sphere" />
+				<combo_box.item label="Kuglering" name="Torus" />
+				<combo_box.item label="Rør" name="Tube" />
+				<combo_box.item label="Ring" name="Ring" />
+				<combo_box.item label="Sculpted" name="Sculpted" />
 			</combo_box>
 			<text name="text cut">
 				Snit Z-akse (start/slut)
 			</text>
-			<spinner label="B" name="cut begin"/>
-			<spinner label="S" name="cut end"/>
+			<spinner label="B" name="cut begin" />
+			<spinner label="S" name="cut end" />
 			<text name="text hollow">
 				Hul
 			</text>
@@ -293,29 +289,29 @@
 				Form på hul
 			</text>
 			<combo_box name="hole">
-				<combo_box.item label="Standard" name="Default"/>
-				<combo_box.item label="Cirkel" name="Circle"/>
-				<combo_box.item label="Firkant" name="Square"/>
-				<combo_box.item label="Trekant" name="Triangle"/>
+				<combo_box.item label="Standard" name="Default" />
+				<combo_box.item label="Cirkel" name="Circle" />
+				<combo_box.item label="Firkant" name="Square" />
+				<combo_box.item label="Trekant" name="Triangle" />
 			</combo_box>
 			<text name="text twist">
 				Vrid (start/slut)
 			</text>
-			<spinner label="B" name="Twist Begin"/>
-			<spinner label="S" name="Twist End"/>
+			<spinner label="B" name="Twist Begin" />
+			<spinner label="S" name="Twist End" />
 			<text name="scale_taper">
 				Konus
 			</text>
 			<text name="scale_hole">
 				Hulstørrelse
 			</text>
-			<spinner label="X" name="Taper Scale X"/>
-			<spinner label="Y" name="Taper Scale Y"/>
+			<spinner label="X" name="Taper Scale X" />
+			<spinner label="Y" name="Taper Scale Y" />
 			<text name="text topshear">
 				Topforskydning
 			</text>
-			<spinner label="X" name="Shear X"/>
-			<spinner label="Y" name="Shear Y"/>
+			<spinner label="X" name="Shear X" />
+			<spinner label="Y" name="Shear Y" />
 			<text name="advanced_cut">
 				Snit - radial (start/slut)
 			</text>
@@ -325,41 +321,37 @@
 			<text name="advanced_slice">
 				Skive (start/slut)
 			</text>
-			<spinner label="B" name="Path Limit Begin"/>
-			<spinner label="S" name="Path Limit End"/>
+			<spinner label="B" name="Path Limit Begin" />
+			<spinner label="S" name="Path Limit End" />
 			<text name="text taper2">
 				Konus
 			</text>
-			<spinner label="X" name="Taper X"/>
-			<spinner label="Y" name="Taper Y"/>
-			<text name="text radius delta">
-				Radius
-			</text>
+			<spinner label="X" name="Taper X" />
+			<spinner label="Y" name="Taper Y" />
+			<text name="text radius delta">Radius</text>
 			<text name="text revolutions">
 				Omdrejninger
 			</text>
-			<texture_picker label="Sculpt tekstur" name="sculpt texture control" tool_tip="Klik her for at vælge billede"/>
-			<check_box label="Spejlet" name="sculpt mirror control" tool_tip="Spejler sculpted prim omkring X akse"/>
-			<check_box label="Vrangen ud" name="sculpt invert control" tool_tip="Vender &apos;vrangen ud&apos; på sculpted prim"/>
+			<texture_picker label="Sculpt tekstur" name="sculpt texture control" tool_tip="Klik her for at vælge billede" />
+			<check_box label="Spejlet" name="sculpt mirror control" tool_tip="Spejler sculpted prim omkring X akse" />
+			<check_box label="Vrangen ud" name="sculpt invert control" tool_tip="Vender 'vrangen ud' på sculpted prim" />
 			<text name="label sculpt type">
-				Sting type
+				Stingtype
 			</text>
 			<combo_box name="sculpt type control">
-				<combo_box.item label="(ingen)" name="None"/>
-				<combo_box.item label="Sfære" name="Sphere"/>
-				<combo_box.item label="Kuglering" name="Torus"/>
-				<combo_box.item label="Plan" name="Plane"/>
-				<combo_box.item label="Cylinder" name="Cylinder"/>
-				<combo_box.item label="Mesh" name="Mesh"/>
+				<combo_box.item label="(ingen)" name="None" />
+				<combo_box.item label="Sfære" name="Sphere" />
+				<combo_box.item label="Kuglering" name="Torus" />
+				<combo_box.item label="Plan" name="Plane" />
+				<combo_box.item label="Cylinder" name="Cylinder" />
+				<combo_box.item label="Mesh" name="Mesh" />
 			</combo_box>
-		</panel>
-		<panel label="Features" name="Features">
+		<kv_build_section name="kv_section_0" label="OBJEKT" /><kv_build_section name="kv_section_1" label="POSITION, STØRRELSE, ROTATION" /><kv_build_section name="kv_section_2" label="FORM" /><menu_button name="clipboard_pos_btn" tool_tip="Indstillinger for indsætning" /><menu_button name="clipboard_size_btn" tool_tip="Indstillinger for indsætning" /><menu_button name="clipboard_rot_btn" tool_tip="Indstillinger for indsætning" /><menu_button name="clipboard_obj_params_btn" tool_tip="Indstillinger for indsætning" /></panel>
+		<panel label="Egenskaber" name="Features">
 			<panel.string name="None">
 				Ingen
 			</panel.string>
-			<panel.string name="Prim">
-				Prim
-			</panel.string>
+			<panel.string name="Prim">Prim</panel.string>
 			<panel.string name="Convex Hull">
 				Konveks skrog
 			</panel.string>
@@ -369,42 +361,42 @@
 			<text name="edit_object">
 				Redigér objektets egenskaber:
 			</text>
-			<check_box label="Fleksibel/blød" name="Flexible1D Checkbox Ctrl" tool_tip="Tillader objektet at flekse omkring Z aksen (kun på klient siden)"/>
-			<spinner label="Blødhed" label_width="78" name="FlexNumSections" width="141"/>
-			<spinner label="Tyngdekraft" label_width="78" name="FlexGravity" width="141"/>
-			<spinner label="Træk" label_width="78" name="FlexFriction" width="141"/>
-			<spinner label="Vind" label_width="78" name="FlexWind" width="141"/>
-			<spinner label="Spændstighed" label_width="78" name="FlexTension" width="141"/>
-			<spinner label="Kraft X" label_width="78" name="FlexForceX" width="141"/>
-			<spinner label="Kraft Y" label_width="78" name="FlexForceY" width="141"/>
-			<spinner label="Kraft Z" label_width="78" name="FlexForceZ" width="141"/>
-			<check_box label="Lys" name="Light Checkbox Ctrl" tool_tip="Medfårer at objektet afgiver lys"/>
-			<color_swatch label="" name="colorswatch" tool_tip="Klik for at åbne farvevælger"/>
-			<texture_picker label="" name="light texture control" tool_tip="Klik for at vælge billede til projektion (har kun effekt hvis &apos;deferred rendering&apos; er aktiveret)"/>
-			<spinner label="Intensitet" name="Light Intensity"/>
-			<spinner label="Synsvidde" name="Light FOV"/>
-			<spinner label="Radius" name="Light Radius"/>
-			<spinner label="Fokus" name="Light Focus"/>
-			<spinner label="Udfasning" name="Light Falloff"/>
-			<spinner label="Omgivelser" name="Light Ambiance"/>
+			<check_box label="Fleksibel/blød" name="Flexible1D Checkbox Ctrl" tool_tip="Tillader objektet at flekse omkring Z aksen (kun på klient siden)" />
+			<spinner label="Blødhed" name="FlexNumSections" />
+			<spinner label="Tyngdekraft" name="FlexGravity" />
+			<spinner label="Træk" name="FlexFriction" />
+			<spinner label="Vind" name="FlexWind" />
+			<spinner label="Spændstighed" name="FlexTension" />
+			<spinner label="Kraft X" name="FlexForceX" />
+			<spinner label="Kraft Y" name="FlexForceY" />
+			<spinner label="Kraft Z" name="FlexForceZ" />
+			<check_box label="Lys" name="Light Checkbox Ctrl" tool_tip="Medfører at objektet afgiver lys" />
+			<color_swatch label="" name="colorswatch" tool_tip="Klik for at åbne farvevælger" />
+			<texture_picker label="" name="light texture control" tool_tip="Klik for at vælge billede til projektion (har kun effekt hvis 'deferred rendering' er aktiveret)" />
+			<spinner label="Intensitet" name="Light Intensity" />
+			<spinner label="Synsvidde" name="Light FOV" />
+			<spinner label="Radius" name="Light Radius" />
+			<spinner label="Fokus" name="Light Focus" />
+			<spinner label="Udfasning" name="Light Falloff" />
+			<spinner label="Omgivelser" name="Light Ambiance" />
 			<text name="label physicsshapetype">
 				Fysisk form type:
 			</text>
-			<combo_box name="Physics Shape Type Combo Ctrl" tool_tip="Vælg fysisk form type"/>
+			<combo_box name="Physics Shape Type Combo Ctrl" tool_tip="Vælg fysisk form type" />
 			<combo_box name="material">
-				<combo_box.item label="Sten" name="Stone"/>
-				<combo_box.item label="Metal" name="Metal"/>
-				<combo_box.item label="Glas" name="Glass"/>
-				<combo_box.item label="Træ" name="Wood"/>
-				<combo_box.item label="Kød" name="Flesh"/>
-				<combo_box.item label="Plastik" name="Plastic"/>
-				<combo_box.item label="Gummi" name="Rubber"/>
+				<combo_box.item label="Sten" name="Stone" />
+				<combo_box.item label="Metal" name="Metal" />
+				<combo_box.item label="Glas" name="Glass" />
+				<combo_box.item label="Træ" name="Wood" />
+				<combo_box.item label="Kød" name="Flesh" />
+				<combo_box.item label="Plastik" name="Plastic" />
+				<combo_box.item label="Gummi" name="Rubber" />
 			</combo_box>
-			<spinner label="Tyngde" name="Physics Gravity"/>
-			<spinner label="Friktion" name="Physics Friction"/>
-			<spinner label="Tæthed" name="Physics Density"/>
-			<spinner label="Restitution" name="Physics Restitution"/>
-		</panel>
+			<spinner label="Tyngde" name="Physics Gravity" />
+			<spinner label="Friktion" name="Physics Friction" />
+			<spinner label="Tæthed" name="Physics Density" />
+			<spinner label="Restitution" name="Physics Restitution" />
+		<combo_box name="Probe Volume Type" tool_tip="Vælg sondens indflydelsesvolumen"><combo_box.item name="Sphere" label="Sfære" /><combo_box.item name="Box" label="Boks" /></combo_box><kv_build_section name="kv_section_0" label="MESH" /><kv_build_section name="kv_section_1" label="LYS" /><kv_build_section name="kv_section_2" label="FLEKSIBEL" /><kv_build_section name="kv_section_3" label="REFLEKSIONSSONDE" /><kv_build_section name="kv_section_4" label="FYSIK OG MATERIALE" /><menu_button name="clipboard_features_params_btn" tool_tip="Indstillinger for indsætning" /><check_box name="Animated Mesh Checkbox Ctrl" label="Animeret mesh" tool_tip="Gør det muligt at animere riggede mesh-objekter uafhængigt" /><menu_button name="clipboard_light_params_btn" tool_tip="Indstillinger for indsætning" /><check_box name="Reflection Probe" label="Refleksionssonde" tool_tip="Justerer, hvordan objekter i dette volumen modtager refleksioner, når PBR er slået til" /><check_box name="Probe Dynamic" label="Dynamisk" tool_tip="Når dette er slået til, vises avatarer i refleksioner inden for sondens indflydelsesvolumen." /><text name="Probe Update Label">Sondeopdatering</text><combo_box name="Probe Update Type" tool_tip="Bestemmer, hvordan sonden opdateres.  Statisk opdaterer langsomst og uden avatarer.  Dynamisk opdaterer oftere, og avatarer er synlige i sonderne.  Spejl (omgivelser) gør sonden til en planprojiceret sonde i realtid, der kun reflekterer omgivelserne, men ikke beregner omgivende lys.  Spejl (alt) svarer til Spejl (omgivelser), men reflekterer også partikler og avatarer."><combo_box.item name="Static" label="Statisk" /><combo_box.item name="Dynamic" label="Dynamisk" /><combo_box.item name="Mirror" label="Spejl (omgivelser)" /><combo_box.item name="Dynamic Mirror" label="Spejl (alt)" /></combo_box><spinner name="Probe Ambiance" label="Omgivende lys" /><spinner name="Probe Near Clip" label="Nær klipning" /></panel>
 		<panel label="Tekstur" name="Texture">
 			<panel.string name="string repeats per meter">
 				Gentagelser pr. meter
@@ -412,80 +404,80 @@
 			<panel.string name="string repeats per face">
 				Gentagelser pr. overflade
 			</panel.string>
-			<texture_picker label="Tekstur" name="texture control" tool_tip="Klik for at vælge billede"/>
-			<color_swatch label="Farve" name="colorswatch" tool_tip="Klik for at åbne farvevælger"/>
+			<texture_picker label="Tekstur" name="texture control" tool_tip="Klik for at vælge billede" />
+			<color_swatch label="Farve" name="colorswatch" tool_tip="Klik for at åbne farvevælger" />
 			<text left="170" name="color trans" width="105">
 				Gennemsigtighed%
 			</text>
-			<spinner left="171" name="ColorTrans"/>
+			<spinner left="171" name="ColorTrans" />
 			<text left="170" name="glow label">
 				Glød
 			</text>
-			<spinner left="170" name="glow"/>
-			<check_box label="Selvlysende" left="170" name="checkbox fullbright"/>
+			<spinner left="170" name="glow" />
+			<check_box label="Selvlysende" left="170" name="checkbox fullbright" />
 			<text name="tex gen">
 				Afbildning
 			</text>
 			<combo_box name="combobox texgen">
-				<combo_box.item label="Standard" name="Default"/>
-				<combo_box.item label="Plan" name="Planar"/>
+				<combo_box.item label="Standard" name="Default" />
+				<combo_box.item label="Plan" name="Planar" />
 			</combo_box>
 			<text name="label shininess">
 				Blankhed
 			</text>
 			<combo_box name="combobox shininess">
-				<combo_box.item label="Ingen" name="None"/>
-				<combo_box.item label="Lav" name="Low"/>
-				<combo_box.item label="Mellem" name="Medium"/>
-				<combo_box.item label="Høj" name="High"/>
+				<combo_box.item label="Ingen" name="None" />
+				<combo_box.item label="Lav" name="Low" />
+				<combo_box.item label="Mellem" name="Medium" />
+				<combo_box.item label="Høj" name="High" />
 			</combo_box>
 			<text name="label bumpiness">
 				Struktur
 			</text>
 			<combo_box name="combobox bumpiness">
-				<combo_box.item label="Ingen" name="None"/>
-				<combo_box.item label="Lysintensitet" name="Brightness"/>
-				<combo_box.item label="Mørke" name="Darkness"/>
-				<combo_box.item label="Træårer" name="woodgrain"/>
-				<combo_box.item label="Bark" name="bark"/>
-				<combo_box.item label="Mursten" name="bricks"/>
-				<combo_box.item label="Tern" name="checker"/>
-				<combo_box.item label="Beton" name="concrete"/>
-				<combo_box.item label="Rustik flise" name="crustytile"/>
-				<combo_box.item label="Skåret sten" name="cutstone"/>
-				<combo_box.item label="Plader" name="discs"/>
-				<combo_box.item label="Grus" name="gravel"/>
-				<combo_box.item label="Petriskål" name="petridish"/>
-				<combo_box.item label="Udvendig beklædning" name="siding"/>
-				<combo_box.item label="Stenflise" name="stonetile"/>
-				<combo_box.item label="Puds" name="stucco"/>
-				<combo_box.item label="Rør" name="suction"/>
-				<combo_box.item label="Væv" name="weave"/>
+				<combo_box.item label="Ingen" name="None" />
+				<combo_box.item label="Lysintensitet" name="Brightness" />
+				<combo_box.item label="Mørke" name="Darkness" />
+				<combo_box.item label="Træårer" name="woodgrain" />
+				<combo_box.item label="Bark" name="bark" />
+				<combo_box.item label="Mursten" name="bricks" />
+				<combo_box.item label="Tern" name="checker" />
+				<combo_box.item label="Beton" name="concrete" />
+				<combo_box.item label="Rustik flise" name="crustytile" />
+				<combo_box.item label="Skåret sten" name="cutstone" />
+				<combo_box.item label="Plader" name="discs" />
+				<combo_box.item label="Grus" name="gravel" />
+				<combo_box.item label="Petriskål" name="petridish" />
+				<combo_box.item label="Udvendig beklædning" name="siding" />
+				<combo_box.item label="Stenflise" name="stonetile" />
+				<combo_box.item label="Puds" name="stucco" />
+				<combo_box.item label="Rør" name="suction" />
+				<combo_box.item label="Væv" name="weave" />
 			</combo_box>
-			<spinner label="Vandret (U)" name="TexScaleU"/>
-			<check_box label="Vend" name="checkbox flip s"/>
-			<spinner label="Lodret (V)" name="TexScaleV"/>
-			<check_box label="Vend" name="checkbox flip t"/>
-			<button label="Gem" label_selected="Gem" left_delta="62" name="button apply"/>
+			<spinner label="Vandret (U)" name="TexScaleU" />
+			<check_box label="Vend" name="checkbox flip s" />
+			<spinner label="Lodret (V)" name="TexScaleV" />
+			<check_box label="Vend" name="checkbox flip t" />
+			<button label="Gem" label_selected="Gem" left_delta="62" name="button apply" />
 			<text name="tex offset">
 				Tekstur offset
 			</text>
-			<spinner label="Vandret (U)" name="TexOffsetU"/>
-			<spinner label="Lodret (V)" name="TexOffsetV"/>
+			<spinner label="Vandret (U)" name="TexOffsetU" />
+			<spinner label="Lodret (V)" name="TexOffsetV" />
 			<panel name="Add_Media">
 				<text name="media_tex">
 					Media
 				</text>
-				<button name="add_media" tool_tip="Tilføj media"/>
-				<button name="delete_media" tool_tip="Slet denne media tekstur"/>
-				<button name="edit_media" tool_tip="Redigér dette media"/>
-				<button label="Flugt" label_selected="Flugt Media" name="button align" tool_tip="Flugt media tekstur (skal hentes først)"/>
+				<button name="add_media" tool_tip="Tilføj media" />
+				<button name="delete_media" tool_tip="Slet denne media tekstur" />
+				<button name="edit_media" tool_tip="Redigér dette media" />
+				<button label="Flugt" label_selected="Flugt Media" name="button align" tool_tip="Flugt media tekstur (skal hentes først)" />
 			</panel>
 		</panel>
 		<panel label="Indhold" name="Contents">
-			<button label="Nyt script" label_selected="Nyt script" name="button new script"/>
-			<button label="Rettigheder" name="button permissions"/>
-		</panel>
+			<button label="Nyt script" label_selected="Nyt script" name="button new script"><flyout_button.item name="new_lsl_script" label="Nyt LSL-script" /><flyout_button.item name="new_lua_script" label="Nyt Lua-script" /></button>
+			<button label="Rettigheder" name="button permissions" />
+		<button name="button new notecard" label="Ny note" /><kv_build_section name="kv_section_0" label="INDHOLD" /><button name="button publish" label="Udforsk i IDE" label_selected="Afslut IDE" /><filter_editor name="contents_filter" label="Skriv filtertekst" /></panel>
 	</tab_container>
 	<panel name="land info panel">
 		<text name="label_parcel_info">
@@ -497,17 +489,17 @@
 		<text name="label_area">
 			Areal: [AREA] m²
 		</text>
-		<button label="Om land" label_selected="Om land" name="button about land"/>
-		<check_box label="Vis ejere" name="checkbox show owners" tool_tip="Farver grunde afhængigt af ejerskab:   Grøn = Dit land  Turkis = Din gruppes land  Rød = Ejet af andre  Gul = Til salg  Lilla = På auktion  Grå = Offentligt ejet"/>
+		<button label="Om land" label_selected="Om land" name="button about land" />
+		<check_box label="Vis ejere" name="checkbox show owners" tool_tip="Farver grunde afhængigt af ejerskab:   Grøn = Dit land  Turkis = Din gruppes land  Rød = Ejet af andre  Gul = Til salg  Lilla = På auktion  Grå = Offentligt ejet" />
 		<text name="label_parcel_modify">
 			Redigere grund
 		</text>
-		<button label="Opdel" label_selected="Opdel" name="button subdivide land"/>
-		<button label="Saml" label_selected="Saml" name="button join land"/>
+		<button label="Opdel" label_selected="Opdel" name="button subdivide land" />
+		<button label="Saml" label_selected="Saml" name="button join land" />
 		<text name="label_parcel_trans">
 			Transaktioner - land
 		</text>
-		<button label="Køb land" label_selected="Køb land" name="button buy land"/>
-		<button label="Efterlad land" label_selected="Efterlad land" name="button abandon land"/>
-	</panel>
-</floater>
+		<button label="Køb land" label_selected="Køb land" name="button buy land" />
+		<button label="Efterlad land" label_selected="Efterlad land" name="button abandon land" />
+	<kv_build_section name="kv_section_0" label="OPLYSNINGER OM PARCEL" /><kv_build_section name="kv_section_1" label="ÆNDR PARCEL" /><kv_build_section name="kv_section_2" label="LANDHANDLER" /></panel>
+<floater.string name="status_selectcount">[OBJ_COUNT] objekter valgt, land impact [LAND_IMPACT] [secondlife:///app/openfloater/object_weights Flere oplysninger]</floater.string><floater.string name="status_remaining_capacity">Resterende kapacitet [LAND_CAPACITY].</floater.string><text name="Bulldozer:">Bulldozer:</text><text name="selection_empty">Intet valgt.</text><text name="selection_faces">Valgte flader: [FACES_STRING]</text></floater>

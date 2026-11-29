@@ -416,7 +416,7 @@
              name="checkbox for sale"
 			 top_pad="10"
 			 width="100"
-			 tool_tip="Lets people buy this object, its content or it copy inworld for specified price." />
+			 tool_tip="Lets people buy this object, its content or its copy inworld for specified price." />
 		<combo_box
 			 height="23"
 			 left_pad="0"

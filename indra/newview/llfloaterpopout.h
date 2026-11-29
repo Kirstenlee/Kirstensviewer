@@ -24,6 +24,11 @@ public:
     // file's own POPPABLE_FLOATER_NAMES registry.
     static void popOut(const std::string& name);
     static void popIn(const std::string& name);
+    static void popInFloater(const LLFloater* floater);    // [S24] if it is popped out, under whatever name
+    static bool isViewPoppedOut(const LLView* view);       // [S24] drawn in a desktop window, itself or any parent
+    static void popInInstancesOf(const std::string& floater_name);    // [S24] every popped-out copy of a registry name
+    static void popInForQuit();                            // [S24] all of them, before the floaters are closed on quit
+    static void raiseFloater(const LLFloater* floater);    // [S24] its desktop window to the front
     static bool isPoppedOut(const std::string& name);
 
     // No-arg overload: is ANYTHING currently popped out, regardless of
@@ -38,12 +43,20 @@ public:
     // touch actually belongs to one, instead of guessing.
     static bool isViewInAnyPoppedOutFloater(LLView* view);
 
+    // The popped-out floater under a screen point, with the point in its own local space; false when none is there.
+    // Used to carry an inventory drag between popped-out windows and from the main window into them.
+    static bool floaterAtScreenPoint(S32 screen_x, S32 screen_y, LLFloater*& floater, S32& local_x, S32& local_y);
+
     // Main-thread only, called once per frame near gatherInput()
     // (llappviewer.cpp) - wires/repositions each registered floater's own
     // popout button (regardless of popped-out state) and drains queued
     // host-window input for every currently popped-out instance,
     // dispatching it directly to that floater's LLView handlers.
     static void idle();
+
+    // [S24] a floater that is not in the registry (the pickers): give it the pop-out button, under a name made from
+    // base. It opens popped out when the floater that spawned it is popped out, beside that window.
+    static void adopt(LLFloater* floater, const std::string& base);
 
     // Main-thread only, called once per frame from render_ui()
     // (llviewerdisplay.cpp, after the main UI draw pass) - renders every

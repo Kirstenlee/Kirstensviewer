@@ -27,6 +27,8 @@
 
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
+#include "kvcreator.h"
 #include "llfloaterbulkpermission.h"
 #include "llfloaterperms.h" // for utilities
 #include "llagent.h"
@@ -91,6 +93,9 @@ bool LLFloaterBulkPermission::postBuild()
     }
 
     mQueueOutputList = getChild<LLScrollListCtrl>("queue output");
+    kvcreator::dress(this, "S24 " + kvtr("Content Permissions"), kvtr("CONTENT PERMISSIONS"));
+    kvcreator::addBoxes(this, { { "check_animation", "check_clothing", "check_texture", "check_materials", "check_none" },
+                               { "newperms", "AnyoneLabel", "next_owner_transfer" } });
     return true;
 }
 
@@ -266,8 +271,8 @@ bool LLFloaterBulkPermission::popNext()
         if(obj)
         {
             
-            LLUUID* id = new LLUUID(mID);
-            registerVOInventoryListener(obj,id);
+            // [S24] no user data: inventoryChanged() ignores it and nothing would free it
+            registerVOInventoryListener(obj, nullptr);
             requestVOInventory();
             rv = true;
         }

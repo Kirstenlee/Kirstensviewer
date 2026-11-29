@@ -68,6 +68,7 @@ public:
 	S32 getHeight() const { return mHeight[mCurImageIndex]; }
 	S32 getEncodedImageWidth() const;
 	S32 getEncodedImageHeight() const;
+	S32 getTextureUploadCost() const; // [S24] L$ price of saving the current picture as a texture
 	void estimateDataSize();
 	S32 getDataSize() const { return mDataSize; }
 	void setMaxImageSize(S32 size);
@@ -76,6 +77,8 @@ public:
 	LLSnapshotModel::ESnapshotType getSnapshotType() const { return mSnapshotType; }
 	LLSnapshotModel::ESnapshotFormat getSnapshotFormat() const { return mSnapshotFormat; }
 	bool getSnapshotUpToDate() const { return mSnapshotUpToDate; }
+	// S24: the pixels the Snapshot Studio reads (histogram, clipping, loupe): the picture that will be saved
+	LLImageRaw* getInspectRaw() const { return mPreviewImageEncoded.notNull() ? mPreviewImageEncoded.get() : mPreviewImage.get(); }
 	bool isSnapshotActive() { return mSnapshotActive; }
 	LLViewerTexture* getThumbnailImage() const { return mThumbnailImage; }
 	S32  getThumbnailWidth() const { return mThumbnailWidth; }

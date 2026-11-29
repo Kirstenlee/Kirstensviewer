@@ -219,6 +219,30 @@ A restriction is identified by a **behaviour key** and a **source object**.
 Where a spec states how simultaneous sources combine, the viewer follows it.
 For example, `@camzoommax` keeps the smallest value of all active sources.
 
+### `@notify` limits
+
+Each subscription is stored, saved to disk and answered with a chat message on
+every matching restriction change, so subscriptions are bounded.
+
+| Limit | Value |
+|---|---|
+| Subscriptions per object | 32 |
+| Subscriptions in total | 256 |
+| Channel | A non-zero 32-bit integer, negative allowed, written as digits only |
+| Word filter | Optional, at most 128 characters, no `;` |
+
+- The numbers are headroom estimates, not measurements. A scripted device
+  normally needs one subscription, or a few when plugins each register their own
+  channel or word filter. 32 allows for many plugins, 256 allows for eight such
+  objects at the maximum, and 128 characters is longer than any restriction name.
+- The same channel and word from the same object counts once.
+- A malformed or surplus subscription is ignored. `=rem` and `@clear` are not
+  limited.
+- The same rules apply when the saved restriction file is loaded.
+- At a limit, a subscription loaded from disk and not sent again this session is
+  dropped to make room, so entries left by earlier objects cannot block new ones.
+  At the per-object limit only that object's own entries are dropped.
+
 ### Restriction states in the Control floater
 
 | State | Colour | Meaning |
@@ -271,10 +295,11 @@ silently.
 Force commands pass through the same removal chokepoint as ordinary commands,
 so an active restriction is still honoured.
 
-**Shared Folders.** A `#RLV` folder is created in inventory on login and
-checked on each idle tick while KRLV is enabled. Folder locks use the folder's
-UUID. Force-wear and force-detach go through the already-gated appearance
-functions.
+**Shared Folders.** A `#RLV` folder is created in inventory if there is none,
+only from the idle tick and only while KRLV is enabled, with 30 seconds between
+attempts. Looking the folder up never creates it, so nothing is created while
+KRLV is disabled. Folder locks use the folder's UUID. Force-wear and
+force-detach go through the already-gated appearance functions.
 
 **Viewer Control.** `@setdebug_<setting>` and `@getdebug_<setting>` work on any
 `gSavedSettings` setting, with a denylist that cannot be changed through
@@ -517,6 +542,7 @@ Each row is a point where code outside `indra/krlv/` refers to KRLV. The
 
 | File | Function | Commands gated |
 |---|---|---|
+| `kvdebugconsole.cpp` | console commands | `@shownames`, `@shownearby`, `@showloc`, `@showinv`, `@camunlock`, `@tplm`, `@tploc`, `@tplocal`, `@fly`, `@sendchat`, `@setdebug`. Log lines shown in the console are not filtered. |
 | `llagent.cpp` | `canFly()` | `@fly` |
 | `llagent.cpp` | `setAlwaysRun()` | `@alwaysrun` |
 | `llviewerinput.cpp` | `agent_handle_doubletap_run()` | `@temprun` |
@@ -559,6 +585,7 @@ Each row is a point where code outside `indra/krlv/` refers to KRLV. The
 Floater-gated behaviours (`@showinv`, `@showworldmap`, `@showminimap`, and
 others) are polled every idle tick, not checked at each entry point. A
 restricted floater that is visible is closed through `setFloaterCloseHook`.
+A popped-out one is first brought back into the main window, then closed.
 
 ---
 

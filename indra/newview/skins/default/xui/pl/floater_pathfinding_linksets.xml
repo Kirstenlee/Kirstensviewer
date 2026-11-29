@@ -21,15 +21,9 @@
 	<floater.string name="messaging_not_enabled">
 		Ten region nie ma włączonego odnajdywania ścieżek.
 	</floater.string>
-	<floater.string name="linkset_terrain_name">
-		[Podłoże]
-	</floater.string>
-	<floater.string name="linkset_owner_loading">
-		[Ładowanie]
-	</floater.string>
-	<floater.string name="linkset_owner_unknown">
-		[Nieznane]
-	</floater.string>
+	<floater.string name="linkset_terrain_name">[Podłoże]</floater.string>
+	<floater.string name="linkset_owner_loading">[Ładowanie]</floater.string>
+	<floater.string name="linkset_owner_unknown">[Nieznane]</floater.string>
 	<floater.string name="linkset_owner_group">
 		[grupa]
 	</floater.string>
@@ -60,18 +54,10 @@
 	<floater.string name="linkset_use_dynamic_phantom">
 		Ruchomy widmowy
 	</floater.string>
-	<floater.string name="linkset_is_terrain">
-		[niemodyfikowalny]
-	</floater.string>
-	<floater.string name="linkset_is_restricted_state">
-		[ograniczony]
-	</floater.string>
-	<floater.string name="linkset_is_non_volume_state">
-		[wklęsły]
-	</floater.string>
-	<floater.string name="linkset_is_restricted_non_volume_state">
-		[ograniczony,wklęsły]
-	</floater.string>
+	<floater.string name="linkset_is_terrain">[niemodyfikowalny]</floater.string>
+	<floater.string name="linkset_is_restricted_state">[ograniczony]</floater.string>
+	<floater.string name="linkset_is_non_volume_state">[wklęsły]</floater.string>
+	<floater.string name="linkset_is_restricted_non_volume_state">[ograniczony,wklęsły]</floater.string>
 	<floater.string name="linkset_choose_use">
 		Zastosowanie zbioru...
 	</floater.string>
@@ -111,7 +97,7 @@
 		<button label="Odśwież listę" name="refresh_objects_list" />
 		<button label="Zaznacz wszystko" name="select_all_objects" />
 		<button label="Odznacz wszystko" name="select_none_objects" />
-	</panel>
+	<search_editor name="filter_by_name" label="Obiekty wg nazwy" /><search_editor name="filter_by_description" label="Obiekty wg opisu" /></panel>
 	<panel name="pathfinding_linksets_actions">
 		<text name="linksets_actions_label">
 			Akcje na zazn. zbiorach (jeśli zbiór jest usunięty ze świata jego atrybuty mogą być utracone):
@@ -144,5 +130,5 @@
 		<text name="suggested_use_d_label">
 			(Inna)
 		</text>
-	</panel>
+	<text name="suggested_use_a_label">(Humanoid)</text></panel>
 </floater>

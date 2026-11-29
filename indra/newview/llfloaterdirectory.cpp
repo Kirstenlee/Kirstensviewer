@@ -39,17 +39,13 @@
 #include "llscrollbar.h"
 #include "llviewercontrol.h"
 #include "llpanelavatar.h"
-#include "llpanelclassified.h"
-#include "llpanelgroup.h"
 #include "llpanelplaces.h"
 #include "llpanelprofile.h"
 
 LLFloaterDirectory::LLFloaterDirectory(const std::string& name)
 :   LLFloater(name),
     mPanelAvatarp(nullptr),
-    mPanelGroupp(nullptr),
     mPanelPlacep(nullptr),
-    mPanelClassifiedp(nullptr),
     mPanelEventp(nullptr)
 {
 }
@@ -79,12 +75,8 @@ bool LLFloaterDirectory::postBuild()
 
     mPanelAvatarp = findChild<LLPanelProfileSecondLife>("panel_profile_secondlife");
     mPanelAvatarp->setAllowEdit(false);
-    mPanelGroupp = findChild<LLPanelGroup>("panel_group_info_sidetray");
-    mPanelGroupp->hideBackBtn();
     mPanelPlacep = findChild<LLPanelPlaces>("panel_places");
     mPanelPlacep->hideBackBtn();
-    mPanelClassifiedp = findChild<LLPanelClassifiedInfo>("panel_classified_info");
-    mPanelClassifiedp->setBackgroundVisible(false);
     mPanelEventp = findChild<LLPanelEventInfo>("panel_event_info");
 
     return true;
@@ -93,8 +85,6 @@ bool LLFloaterDirectory::postBuild()
 void LLFloaterDirectory::hideAllDetailPanels()
 {
     if (mPanelAvatarp) mPanelAvatarp->setVisible(false);
-    if (mPanelGroupp) mPanelGroupp->setVisible(false);
     if (mPanelPlacep) mPanelPlacep->setVisible(false);
-    if (mPanelClassifiedp) mPanelClassifiedp->setVisible(false);
     if (mPanelEventp) mPanelEventp->setVisible(false);
 }

@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Outfit">
-	<menu_item_call label="穿上 － 取代目前裝扮" name="wear_replace"/>
-	<menu_item_call label="穿上 － 添加到目前裝扮" name="wear_add"/>
-	<menu_item_call label="脫下 － 由目前裝扮移除" name="take_off"/>
-	<menu_item_call label="編輯裝扮" name="edit"/>
-	<menu_item_call label="裝扮更名" name="rename"/>
-	<menu_item_call label="刪除裝扮" name="delete"/>
-</context_menu>
+	<menu_item_call label="穿上 － 取代目前裝扮" name="wear_replace" />
+	<menu_item_call label="穿上 － 添加到目前裝扮" name="wear_add" />
+	<menu_item_call label="脫下 － 由目前裝扮移除" name="take_off" />
+	<menu_item_call label="編輯裝扮" name="edit" />
+	<menu_item_call label="裝扮更名" name="rename" />
+	<menu_item_call label="刪除裝扮" name="delete" />
+<menu_item_call name="thumbnail" label="圖像..." /><menu_item_call name="favorites_add" label="加入我的最愛" /><menu_item_call name="favorites_remove" label="從我的最愛移除" /><menu_item_call name="save" label="儲存至此裝扮" /></context_menu>

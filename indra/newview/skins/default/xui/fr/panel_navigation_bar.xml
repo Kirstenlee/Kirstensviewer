@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="navigation_bar">
 	<layout_stack name="nvp_stack">
 		<layout_panel name="navigation_layout_panel">
 			<panel name="navigation_panel">
-				<pull_button name="back_btn" tool_tip="Revenir à l’emplacement précédent"/>
-				<pull_button name="forward_btn" tool_tip="Avancer d’un emplacement"/>
-				<button name="home_btn" tool_tip="Me téléporter jusqu’à mon domicile"/>
-				<location_input label="Endroit" name="location_combo"/>
+				<pull_button name="back_btn" tool_tip="Revenir à l’emplacement précédent" />
+				<pull_button name="forward_btn" tool_tip="Avancer d’un emplacement" />
+				<button name="home_btn" tool_tip="Me téléporter jusqu’à mon domicile" />
+				<location_input label="Endroit" name="location_combo" />
 			</panel>
 		</layout_panel>
 		<layout_panel name="favorites_layout_panel">
@@ -14,10 +14,10 @@
 				<label name="favorites_bar_label" tool_tip="Faites glisser des repères ici pour un accès rapide à vos endroits favoris dans Second Life.">
 					Barre des Favoris
 				</label>
-				<more_button name="&gt;&gt;" tool_tip="Afficher d&apos;avantage de Favoris">
+				<more_button name="&gt;&gt;" tool_tip="Afficher d'avantage de Favoris">
 					Plus ▼
 				</more_button>
 			</favorites_bar>
-		</layout_panel>
+		<button name="landmarks_btn" tool_tip="Mes repères" /></layout_panel>
 	</layout_stack>
-</panel>
+<button name="kv_topbar_options" tool_tip="Options de la barre supérieure" /></panel>

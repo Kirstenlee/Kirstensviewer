@@ -1726,6 +1726,23 @@ bool LLFolderView::getShowSelectionContext()
     return false;
 }
 
+void LLFolderView::setKVStyle(bool on, S32 row_height, const LLColor4& accent)
+{
+    const bool changed = (on != mKVStyle) || (row_height != mKVRowHeight);
+    mKVStyle = on;
+    mKVRowHeight = row_height;
+    if (mScrollContainer) { mScrollContainer->setKVStyle(on); }
+    mKVAccent = accent;
+    if (changed)
+    {
+        // row heights are applied in arrange; arrangeAll() makes every folder lay its rows out again, not only the root, so
+        // open folders do not keep the old spacing while closed ones take the new one
+        mForceArrange = true;
+        arrangeAll();
+        requestArrange();
+    }
+}
+
 void LLFolderView::setShowSingleSelection(bool show)
 {
     if (show != mShowSingleSelection)

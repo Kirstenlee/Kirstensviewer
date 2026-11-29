@@ -331,7 +331,19 @@ public:
 	// LLCachedControl lookups in one place rather than duplicating them across all 8 call-site
 	// files. Callers that get true back MUST call unbindUIEffectsShader() after their draw
 	// call(s).
-	static bool bindUIEffectsShader(F32 hue_shift_degrees);
+	// themed: the viewer's theme tint applies too (window, button and icon pictures)
+	static bool bindUIEffectsShader(F32 hue_shift_degrees, bool themed = false);
+	// [S24] set by the viewer's theme; amount 0 = off. Hues in turns.
+	struct ThemeTint
+	{
+		F32 amount = 0.f;
+		F32 hue = 0.f;
+		F32 colour = 1.f;      // 0 for a grey theme
+		F32 skinHue = 0.f;     // the hue the skin's pictures are painted in
+		F32 skinFull = 0.f;
+		F32 skinFade = 0.f;
+	};
+	static ThemeTint sThemeTint;
 	static void unbindUIEffectsShader();
 
 	//

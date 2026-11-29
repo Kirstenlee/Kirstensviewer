@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy currency" title="購買 L$">
 	<floater.string name="buy_currency">
 		購買 L$ [LINDENS]，所需花費約為 [LOCALAMOUNT]
@@ -57,9 +57,12 @@
 	<text name="purchase_warning_notenough">
 		你購買的林登幣不足， 請增加數額。
 	</text>
-	<button label="立即購買" name="buy_btn"/>
-	<button label="取消" name="cancel_btn"/>
+	<button label="立即購買" name="buy_btn" />
+	<button label="取消" name="cancel_btn" />
 	<floater.string name="info_cannot_buy">
 		無法購買
 	</floater.string>
-</floater>
+<layout_stack name="outer_stack"><layout_panel name="layout_panel_title"><text name="info_buying">購買 L$</text><text name="info_need_more">你需要更多 L$</text></layout_panel><layout_panel name="layout_panel_buttons"><button name="cancel_btn" label="取消" /><text name="contacting">正在聯絡 LindeX...</text><button name="buy_btn" label="立即購買 L$" /></layout_panel><layout_panel name="layout_panel_price"><text name="target_price_label">你需要</text></layout_panel><layout_panel name="layout_panel_balance"><text name="balance_label">你目前擁有</text></layout_panel><layout_panel name="layout_panel_required"><text name="required_label">你至少應購買</text></layout_panel><layout_panel name="layout_panel_action"><text name="currency_action">選擇購買金額</text><text name="currency_est">約 [LOCALAMOUNT]</text><text name="getting_data">估算中...</text><text name="total_label">你的新餘額將為</text></layout_panel><layout_panel name="layout_panel_msg"><text name="currency_links">[http://www.secondlife.com/my/account/payment_method_management.php 付款方式] | [http://www.secondlife.com/my/account/currency.php 貨幣]</text><text name="exchange_rate_note">重新輸入金額以查看最新匯率。</text><text name="purchase_warning_repurchase">
+收到 L$ 後，請再次
+嘗試購買。
+</text></layout_panel></layout_stack></floater>

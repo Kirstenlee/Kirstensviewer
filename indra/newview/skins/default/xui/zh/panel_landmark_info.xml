@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="landmark_info">
-	<string name="title_create_landmark" value="創造地標"/>
-	<string name="title_edit_landmark" value="編輯地標"/>
-	<string name="title_landmark" value="地標"/>
-	<string name="not_available" value="（不適用）"/>
-	<string name="unknown" value="（未知）"/>
-	<string name="public" value="（公開）"/>
+	<string name="title_create_landmark" value="創造地標" />
+	<string name="title_edit_landmark" value="編輯地標" />
+	<string name="title_landmark" value="地標" />
+	<string name="not_available" value="（不適用）" />
+	<string name="unknown" value="（未知）" />
+	<string name="public" value="（公開）" />
 	<string name="server_update_text">
 		地點資訊因無伺服器更新故無法提供。
 	</string>
@@ -18,24 +18,24 @@
 	<string name="acquired_date">
 		[wkday,datetime,local] [mth,datetime,local] [day,datetime,local] [hour,datetime,local]:[min,datetime,local]:[second,datetime,local] [year,datetime,local]
 	</string>
-	<button name="back_btn" tool_tip="返回"/>
-	<text name="title" value="地點檔案"/>
+	<button name="back_btn" tool_tip="返回" />
+	<text name="title" value="地點檔案" />
 	<scroll_container name="place_scroll">
 		<panel name="scrolling_panel">
-			<text name="region_title" value="SampleRegion"/>
-			<text name="parcel_title" value="SampleParcel, Name Long (145, 228, 26)"/>
-			<expandable_text name="description" value="Du waltz die spritz"/>
-			<text name="maturity_value" value="未知"/>
+			<text name="region_title" value="SampleRegion">地區：[REGIONAMEPOS]</text>
+			<text name="parcel_title" value="SampleParcel, Name Long (145, 228, 26)" />
+			<expandable_text name="description" value="Du waltz die spritz" />
+			<text name="maturity_value" value="未知" />
 			<panel name="landmark_info_panel">
-				<text name="owner_label" value="所有人："/>
-				<text name="creator_label" value="創造者："/>
-				<text name="created_label" value="創造於："/>
-			</panel>
+				<text name="owner_label" value="所有人：" />
+				<text name="creator_label" value="創造者：" />
+				<text name="created_label" value="創造於：" />
+			<text name="this_landmark">此地標：</text></panel>
 			<panel name="landmark_edit_panel">
-				<text name="title_label" value="標題："/>
-				<text name="notes_label" value="我的記事："/>
-				<text name="folder_label" value="地標位置："/>
-			</panel>
-		</panel>
+				<text name="title_label" value="標題：" />
+				<text name="notes_label" value="我的記事：" />
+				<text name="folder_label" value="地標位置：" />
+			<button name="edit_btn" label="編輯" tool_tip="編輯地標資訊" /></panel>
+		<text name="parcel_owner_label" value="所有人：" /></panel>
 	</scroll_container>
 </panel>

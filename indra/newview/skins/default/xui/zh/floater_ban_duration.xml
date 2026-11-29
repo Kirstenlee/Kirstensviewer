@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="ban_duration" title="封鎖時間長度">
+<floater name="ban_duration" title="禁入時間長度">
 	<text name="duration_textbox">
-		封鎖時間長度：
+		禁入時間長度：
 	</text>
 	<radio_group name="ban_duration_radio">
 		<radio_item label="永遠" name="always_radio">

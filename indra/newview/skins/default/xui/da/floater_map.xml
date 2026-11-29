@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="Map" title="">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Map" title="Minikort">
 	<floater.string name="ToolTipMsg">
 		[REGION](Dobbeltklik for at åbne kort, klik-og-træk for at panorere)
 	</floater.string>
@@ -33,4 +33,4 @@
 	<text label="NV" name="floater_map_northwest" text="NV">
 		NV
 	</text>
-</floater>
+<floater.string name="ParcelSalePriceMsg">Pris: L$[PRICE] (L$[PRICE_PER_SQM]/m²)</floater.string><floater.string name="ParcelNameMsg">[PARCEL_NAME]</floater.string><floater.string name="ParcelSaleAreaMsg">Areal: [AREA]m²</floater.string><floater.string name="ParcelOwnerMsg">Ejer: [PARCEL_OWNER]</floater.string><floater.string name="RegionNameMsg">Region: [REGION_NAME]</floater.string><floater.string name="ToolTipHintMsg">Dobbeltklik for at åbne kortet</floater.string><floater.string name="AltToolTipHintMsg">Dobbeltklik for at teleportere</floater.string></floater>

@@ -10,5 +10,5 @@
 			<icon name="media_secure_lock_flag" tool_tip="Bezpieczne przeglądanie (Secured Browsing)" />
 			<button tool_tip="Otwórz obecny URL w Twojej zewnętrznej przeglądarce internetowej" name="popexternal" />
 		</layout_panel>
-	</layout_stack>
+	<layout_panel name="debug_controls"><button name="web_test_home_page" tool_tip="Strona główna testów WWW" /></layout_panel></layout_stack>
 </floater>

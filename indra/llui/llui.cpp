@@ -510,13 +510,16 @@ void LLUI::setScaleFactor(const LLVector2& scale_factor)
 }
 
 //static
-bool LLUI::bindUIEffectsShader(F32 hue_shift_degrees)
+LLUI::ThemeTint LLUI::sThemeTint;
+
+bool LLUI::bindUIEffectsShader(F32 hue_shift_degrees, bool themed)
 {
     static LLCachedControl<F32> contrast(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIContrast", 1.f);
     static LLCachedControl<bool> grayscale(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIGrayscale", false);
     static LLCachedControl<F32> shine(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIShine", 0.f);
 
-    if (hue_shift_degrees == 0.f && contrast == 1.f && !grayscale && shine == 0.f)
+    const F32 tint = themed ? sThemeTint.amount : 0.f;
+    if (hue_shift_degrees == 0.f && contrast == 1.f && !grayscale && shine == 0.f && tint == 0.f)
     {
         return false;
     }
@@ -532,6 +535,22 @@ bool LLUI::bindUIEffectsShader(F32 hue_shift_degrees)
     gUIHueShiftProgram.uniform1f(sUiHueShiftTurns, shift_turns);
     gUIHueShiftProgram.uniform1f(sUiContrast, contrast);
     gUIHueShiftProgram.uniform1f(sUiGrayscale, grayscale ? 1.f : 0.f);
+
+    static LLStaticHashedString sUiTintAmount("uiTintAmount");
+    static LLStaticHashedString sUiTintHue("uiTintHue");
+    static LLStaticHashedString sUiTintColour("uiTintColour");
+    static LLStaticHashedString sUiSkinHue("uiSkinHue");
+    static LLStaticHashedString sUiSkinFull("uiSkinFull");
+    static LLStaticHashedString sUiSkinFade("uiSkinFade");
+    gUIHueShiftProgram.uniform1f(sUiTintAmount, tint);
+    if (tint > 0.f)
+    {
+        gUIHueShiftProgram.uniform1f(sUiTintHue, sThemeTint.hue);
+        gUIHueShiftProgram.uniform1f(sUiTintColour, sThemeTint.colour);
+        gUIHueShiftProgram.uniform1f(sUiSkinHue, sThemeTint.skinHue);
+        gUIHueShiftProgram.uniform1f(sUiSkinFull, sThemeTint.skinFull);
+        gUIHueShiftProgram.uniform1f(sUiSkinFade, sThemeTint.skinFade);
+    }
     gUIHueShiftProgram.uniform1f(sUiShine, shine);
 
     return true;

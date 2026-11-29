@@ -16,7 +16,7 @@
 		Аутентификация SOCKS:
 	</text>
 	<radio_group name="socks5_auth_type">
-		<radio_item label="Без аутентификации" name="Socks5NoAuth" tool_tip="Аутентификация на прокси-сервере SOCKS 5 не требуется." value="Нет"/>
+		<radio_item label="Без аутентификации" name="Socks5NoAuth" tool_tip="Аутентификация на прокси-сервере SOCKS 5 не требуется." value="None"/>
 		<radio_item label="Имя пользователя/пароль" name="Socks5UserPass" tool_tip="На прокси-сервере SOCKS 5 требуется аутентификация (имя пользователя и пароль)." value="UserPass"/>
 	</radio_group>
 	<text name="socks5_username_label">
@@ -31,9 +31,9 @@
 		Другой прокси-сервер HTTP-трафика:
 	</text>
 	<radio_group name="other_http_proxy_type">
-		<radio_item label="Не использовать прокси" name="OtherNoProxy" tool_tip="HTTP-трафик, не связанный с веб-сайтами, НЕ будет передаваться на прокси-сервер." value="Нет"/>
-		<radio_item label="Использовать HTTP-прокси" name="OtherHTTPProxy" tool_tip="HTTP-трафик, не связанный с веб-узлами, будет передаваться через настроенный веб-прокси." value="Веб"/>
-		<radio_item label="Использовать сервер SOCKS 5" name="OtherSocksProxy" tool_tip="HTTP-трафик, не связанный с веб-узлами, будет передаваться через настроенный сервер Socks 5." value="SOCKS"/>
+		<radio_item label="Не использовать прокси" name="OtherNoProxy" tool_tip="HTTP-трафик, не связанный с веб-сайтами, НЕ будет передаваться на прокси-сервер." value="None"/>
+		<radio_item label="Использовать HTTP-прокси" name="OtherHTTPProxy" tool_tip="HTTP-трафик, не связанный с веб-узлами, будет передаваться через настроенный веб-прокси." value="Web"/>
+		<radio_item label="Использовать сервер SOCKS 5" name="OtherSocksProxy" tool_tip="HTTP-трафик, не связанный с веб-узлами, будет передаваться через настроенный сервер Socks 5." value="Socks"/>
 	</radio_group>
 	<button label="ОК" label_selected="ОК" name="OK"/>
 	<button label="Отмена" label_selected="Отмена" name="Cancel"/>

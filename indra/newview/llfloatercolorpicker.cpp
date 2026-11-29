@@ -25,8 +25,16 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
 
 #include "llfloatercolorpicker.h"
+
+#include "DXRender2DUtils.h"
+#include "kvpickers.h"
+#include "kvscreenpick.h"
+#include "llfloaterpopout.h"
+#include "kvuidraw.h"
+#include "lltooltip.h"
 
 // Viewer project includes
 #include "lltoolmgr.h"
@@ -64,6 +72,11 @@
 #include <sstream>
 #include <iomanip>
 
+namespace
+{
+    const S32 CONTENT_H = 622;      // the height in floater_color_picker.xml
+}
+
 //////////////////////////////////////////////////////////////////////////////
 //
 // Class LLFloaterColorPicker
@@ -76,30 +89,29 @@ LLFloaterColorPicker::LLFloaterColorPicker (LLColorSwatchCtrl* swatch, bool show
       mMouseDownInLumRegion ( false ),
       mMouseDownInHueRegion ( false ),
       mMouseDownInSwatch    ( false ),
-      // *TODO: Specify this in XML
-      mRGBViewerImageLeft   ( 140 ),
-      mRGBViewerImageTop    ( 436 ),
+      // [S24] the drawn areas, to match floater_color_picker.xml (content 560 x CONTENT_H)
+      mRGBViewerImageLeft   ( 16 ),
+      mRGBViewerImageTop    ( CONTENT_H - 54 ),
       mRGBViewerImageWidth  ( 256 ),
       mRGBViewerImageHeight ( 256 ),
-      mLumRegionLeft        ( mRGBViewerImageLeft + mRGBViewerImageWidth + 16 ),
+      mLumRegionLeft        ( mRGBViewerImageLeft + mRGBViewerImageWidth + 14 ),
       mLumRegionTop         ( mRGBViewerImageTop ),
       mLumRegionWidth       ( 16 ),
       mLumRegionHeight      ( mRGBViewerImageHeight ),
       mLumMarkerSize        ( 6 ),
-      // *TODO: Specify this in XML
-      mSwatchRegionLeft     ( 12 ),
-      mSwatchRegionTop      ( 249 ),
-      mSwatchRegionWidth    ( 116 ),
-      mSwatchRegionHeight   ( 60 ),
+      // the "now" half of the was / now pair; it is also what is dragged onto the palette
+      mSwatchRegionLeft     ( 435 ),
+      mSwatchRegionTop      ( CONTENT_H - 54 ),
+      mSwatchRegionWidth    ( 109 ),
+      mSwatchRegionHeight   ( 56 ),
       mSwatchView           ( NULL ),
-      // *TODO: Specify this in XML
       numPaletteColumns     ( 16 ),
-      numPaletteRows        ( 4 ),
+      numPaletteRows        ( 9 ),
       highlightEntry        ( -1 ),
-      mPaletteRegionLeft    ( 11 ),
-      mPaletteRegionTop     ( 180 - 8 ),
-      mPaletteRegionWidth   ( mLumRegionLeft + mLumRegionWidth - 10 ),
-      mPaletteRegionHeight  ( 120 ),
+      mPaletteRegionLeft    ( 16 ),
+      mPaletteRegionTop     ( CONTENT_H - 396 ),
+      mPaletteRegionWidth   ( 528 ),
+      mPaletteRegionHeight  ( 9 * 20 + 2 * 5 ),
       mSwatch               ( swatch ),
       mActive               ( true ),
       mCanApplyImmediately  ( show_apply_immediate ),
@@ -153,10 +165,16 @@ void LLFloaterColorPicker::createUI ()
     gDX.getTexUnit(0)->bind(mRGBImage);
     mRGBImage->setAddressMode(LLTexUnit::TAM_CLAMP);
 
-    // create palette
-    for ( S32 each = 0; each < numPaletteColumns * numPaletteRows; ++each )
+    // [S24] places in screen order. The entry numbers keep anything already saved in the standard 64 where it was
+    std::vector<S32> entries;
+    for (S32 n = 1; n <= 32; ++n) { entries.push_back(n); }
+    for (S32 n = 65; n <= 128; ++n) { entries.push_back(n); }
+    for (S32 n = 33; n <= 64; ++n) { entries.push_back(n); }
+    for (S32 n = 129; n <= 144; ++n) { entries.push_back(n); }
+    for (S32 n : entries)
     {
-        mPalette.push_back(new LLColor4(LLUIColorTable::instance().getColor(llformat("ColorPaletteEntry%02d", each + 1), LLColor4::grey)));
+        mPaletteNames.push_back(llformat("ColorPaletteEntry%02d", n));
+        mPalette.push_back(new LLColor4(LLUIColorTable::instance().getColor(mPaletteNames.back(), LLColor4::grey)));
     }
 }
 
@@ -165,8 +183,12 @@ void LLFloaterColorPicker::createUI ()
 void LLFloaterColorPicker::showUI ()
 {
     openFloater(getKey());
-    setVisible ( true );
-    setFocus ( true );
+    // [S24] popped out, opening has brought its window forward: it must not show here as well
+    if (!isHostedElsewhere())
+    {
+        setVisible ( true );
+        setFocus ( true );
+    }
 
     // HACK: if system color picker is required - close the SL one we made and use default system dialog
     if ( gSavedSettings.getBOOL ( "UseDefaultColorPicker" ) )
@@ -246,8 +268,31 @@ bool LLFloaterColorPicker::postBuild()
         }
     });
 
-   mCopyColorAsCombo = getChild<LLComboBox>("copy_color_combobox");
-    mCopyColorAsCombo->setCommitCallback(boost::bind(&LLFloaterColorPicker::onCopyColor, this));
+    // [S24] the redrawn parts. The drop-down and the eye button are parked; chips stand for them
+    mCopyColorAsCombo = getChild<LLComboBox>("copy_color_combobox");
+    for (LLView* parked : { static_cast<LLView*>(mCopyColorAsCombo), static_cast<LLView*>(mPipetteBtn),
+                            findChild<LLView>("hash_text"), findChild<LLView>("Current color:"), findChild<LLView>("(Drag below to save.)") })
+    {
+        if (parked) { parked->setOrigin(-4000, parked->getRect().mBottom); }
+    }
+    setTitle(std::string("S24 Color Picker"));
+    mPickView = getChild<KVPickView>("pick_view");
+    mPickView->setTitleText("S24 COLOR PICKER");
+    mPickView->addChip(kvtr("EYEDROPPER"), 326, 222, 84, 22, [this]() { toggleScreenPick(); }, kvtr("Take any colour seen in the main view"),
+                       [this]() { return KVScreenPick::getInstance()->isPicking(this) ? 1 : 0; });
+    mPickView->addChip(kvtr("FACE TINT"), 414, 222, 72, 22, [this]() { onClickPipette(); }, kvtr("Take the colour tint set on an object's face"),
+                       [this]() { return mPipetteBtn->getToggleState() ? 1 : 0; });
+    mPickView->addChip(kvtr("PASTE"), 490, 222, 54, 22, [this]() { pasteColor(); }, kvtr("Read a colour from the clipboard: hex, RGB or an LSL vector"));
+    static const char* const kFormat[5] = { "LSL", "HEX", "RGB", "HSL", "CMYK" };
+    for (S32 i = 0; i < 5; ++i)
+    {
+        mPickView->addChip(kFormat[i], 16 + i * 62, 344, 56, 22, [this, i]() { copyColor(i + 1); },
+                           std::string("Copy the colour to the clipboard as ") + kFormat[i]);
+    }
+    mPickView->addFace(mSelectBtn, KVPickView::FACE_MONEY);
+    mPickView->addFace(mCancelBtn);
+    mPickView->addCheck(mApplyImmediateCheck);
+    LLFloaterPopoutManager::adopt(this, "color_picker");
 
     return true;
 }
@@ -478,6 +523,7 @@ void LLFloaterColorPicker::onImmediateCheck( LLUICtrl* ctrl, void* data)
 void LLFloaterColorPicker::onColorSelect( const LLColor4 &color )
 {
     selectCurRgb(color.mV[VRED], color.mV[VGREEN], color.mV[VBLUE]);
+    updateTextEntry();      // [S24] or the hex and number fields keep the old colour
 }
 
 void LLFloaterColorPicker::onMouseCaptureLost()
@@ -502,7 +548,10 @@ bool LLFloaterColorPicker::isColorChanged()
 void LLFloaterColorPicker::draw()
 {
     static LLCachedControl<F32> max_opacity(gSavedSettings, "PickerContextOpacity", 0.4f);
-    drawConeToOwner(mContextConeOpacity, max_opacity, mSwatch, mContextConeFadeTime, mContextConeInAlpha, mContextConeOutAlpha);
+    if (!isHostedElsewhere())
+    {
+        drawConeToOwner(mContextConeOpacity, max_opacity, mSwatch, mContextConeFadeTime, mContextConeInAlpha, mContextConeOutAlpha);
+    }
 
     mPipetteBtn->setToggleState(LLToolMgr::getInstance()->getCurrentTool() == LLToolPipette::getInstance());
     mApplyImmediateCheck->setEnabled(mActive && mCanApplyImmediately);
@@ -510,83 +559,94 @@ void LLFloaterColorPicker::draw()
 
     // base floater stuff
     LLFloater::draw ();
+    if (isMinimized()) { return; }
 
     const F32 alpha = getSwatchTransparency();
+    const LLRect field = fieldRect();
+    const LLRect lum = lumRect();
 
     // draw image for RGB area (not really RGB but you'll see what I mean...
-    dx_draw_image ( mRGBViewerImageLeft, mRGBViewerImageTop - mRGBViewerImageHeight, mRGBImage, LLColor4::white % alpha);
+    dx_draw_image ( field.mLeft, field.mBottom, mRGBImage, LLColor4::white % alpha);
 
-    // update 'cursor' into RGB Section
-    S32 xPos = ( S32 ) ( ( F32 )mRGBViewerImageWidth * getCurH () ) - 8;
-    S32 yPos = ( S32 ) ( ( F32 )mRGBViewerImageHeight * getCurS () ) - 8;
-    dx_line_2d ( mRGBViewerImageLeft + xPos,
-                 mRGBViewerImageTop - mRGBViewerImageHeight + yPos + 8,
-                 mRGBViewerImageLeft + xPos + 16,
-                 mRGBViewerImageTop - mRGBViewerImageHeight + yPos + 8,
-                 LLColor4 ( 0.0f, 0.0f, 0.0f, 1.0f ) );
-
-    dx_line_2d ( mRGBViewerImageLeft + xPos + 8,
-                 mRGBViewerImageTop - mRGBViewerImageHeight + yPos,
-                 mRGBViewerImageLeft + xPos + 8,
-                 mRGBViewerImageTop - mRGBViewerImageHeight + yPos + 16,
-                 LLColor4 ( 0.0f, 0.0f, 0.0f, 1.0f ) );
-
-    // create rgb area outline
-    dx_rect_2d ( mRGBViewerImageLeft,
-                 mRGBViewerImageTop - mRGBViewerImageHeight,
-                 mRGBViewerImageLeft + mRGBViewerImageWidth + 1,
-                 mRGBViewerImageTop,
-                 LLColor4 ( 0.0f, 0.0f, 0.0f, alpha ),
-                 false );
+    // the cursor in the RGB section, ringed twice so that it shows on any colour
+    const F32 cx = (F32)field.mLeft + (F32)mRGBViewerImageWidth * getCurH ();
+    const F32 cy = (F32)field.mBottom + (F32)mRGBViewerImageHeight * getCurS ();
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.color4fv(LLColor4::black.mV);
+    dx_circle_2d(cx, cy, 6.f, 20, false);
+    gDX.color4fv(LLColor4::white.mV);
+    dx_circle_2d(cx, cy, 7.f, 20, false);
+    dx_rect_2d ( field.mLeft, field.mBottom, field.mRight + 1, field.mTop, LLColor4 ( 0.0f, 0.0f, 0.0f, alpha ), false );
 
     // draw luminance slider
     for ( S32 y = 0; y < mLumRegionHeight; ++y )
     {
         F32 rValSlider, gValSlider, bValSlider;
         hslToRgb ( getCurH (), getCurS (), ( F32 )y / ( F32 )mLumRegionHeight, rValSlider, gValSlider, bValSlider );
-
-        dx_rect_2d( mLumRegionLeft,
-            mLumRegionTop - mLumRegionHeight + y,
-                mLumRegionLeft + mLumRegionWidth,
-                    mLumRegionTop - mLumRegionHeight + y - 1,
-                        LLColor4 ( rValSlider, gValSlider, bValSlider, alpha ) );
+        dx_rect_2d( lum.mLeft, lum.mBottom + y, lum.mRight, lum.mBottom + y - 1, LLColor4 ( rValSlider, gValSlider, bValSlider, alpha ) );
     }
+    const S32 markY = lum.mBottom + ( S32 ) ( mLumRegionHeight * getCurL () );
+    dx_triangle_2d ( lum.mRight, markY, lum.mRight + mLumMarkerSize, markY - mLumMarkerSize, lum.mRight + mLumMarkerSize, markY + mLumMarkerSize,
+                     LLColor4 ( 0.9f, 0.9f, 0.9f, 1.0f ), true );
+    dx_rect_2d ( lum.mLeft, lum.mBottom, lum.mRight + 1, lum.mTop, LLColor4 ( 0.0f, 0.0f, 0.0f, 1.0f ), false );
 
+    // was and now, side by side
+    const LLRect was = wasRect(), now = nowRect();
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    dx_rect_2d ( was, LLColor4 ( getOrigR (), getOrigG (), getOrigB (), alpha ), true );
+    const LLColor4 shown = mPreviewing ? mPreviewColor : LLColor4(getCurR(), getCurG(), getCurB(), 1.f);
+    dx_rect_2d ( now, shown % alpha, true );
+    dx_rect_2d ( was.mLeft, was.mTop, now.mRight, was.mBottom, LLColor4 ( 0.0f, 0.0f, 0.0f, 1.0f ), false );
 
-    // draw luninance marker
-    S32 startX = mLumRegionLeft + mLumRegionWidth;
-    S32 startY = mLumRegionTop - mLumRegionHeight + ( S32 ) ( mLumRegionHeight * getCurL () );
-    dx_triangle_2d ( startX, startY,
-            startX + mLumMarkerSize, startY - mLumMarkerSize,
-                startX + mLumMarkerSize, startY + mLumMarkerSize,
-                    LLColor4 ( 0.75f, 0.75f, 0.75f, 1.0f ), true );
-
-    // draw luminance slider outline
-    dx_rect_2d ( mLumRegionLeft,
-                 mLumRegionTop - mLumRegionHeight,
-                 mLumRegionLeft + mLumRegionWidth + 1,
-                 mLumRegionTop,
-                 LLColor4 ( 0.0f, 0.0f, 0.0f, 1.0f ),
-                 false );
-
-    // draw selected color swatch
-    dx_rect_2d ( mSwatchRegionLeft,
-                 mSwatchRegionTop - mSwatchRegionHeight,
-                 mSwatchRegionLeft + mSwatchRegionWidth,
-                 mSwatchRegionTop,
-                 LLColor4 ( getCurR (), getCurG (), getCurB (), alpha ),
-                 true );
-
-    // draw selected color swatch outline
-    dx_rect_2d ( mSwatchRegionLeft,
-                 mSwatchRegionTop - mSwatchRegionHeight,
-                 mSwatchRegionLeft + mSwatchRegionWidth + 1,
-                 mSwatchRegionTop,
-                 LLColor4 ( 0.0f, 0.0f, 0.0f, 1.0f ),
-                 false );
-
-    // color palette code is a little more involved so break it out into its' own method
     drawPalette ();
+
+    kvui::TextList text;
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    auto ink = [](F32 r, F32 g, F32 b) { return (0.299f * r + 0.587f * g + 0.114f * b) > 0.55f ? LLColor4::black : LLColor4::white; };
+    kvui::addText(text, "was", sm, (was.mLeft + was.mRight) / 2, was.mBottom + 10, ink(getOrigR(), getOrigG(), getOrigB()), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    kvui::addText(text, mPreviewing ? "click to take" : "now", sm, (now.mLeft + now.mRight) / 2, now.mBottom + 10,
+                  ink(shown.mV[VRED], shown.mV[VGREEN], shown.mV[VBLUE]), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    kvui::addText(text, "drag \"now\" onto a cell to save it", sm, 544, mPaletteRegionTop + 13, LLColor4(0.59f, 0.64f, 0.71f, 1.f), LLFontDX::RIGHT, LLFontDX::VCENTER);
+    kvui::flushText(text);
+}
+
+LLRect LLFloaterColorPicker::fieldRect() const
+{
+    return LLRect(mRGBViewerImageLeft, mRGBViewerImageTop, mRGBViewerImageLeft + mRGBViewerImageWidth, mRGBViewerImageTop - mRGBViewerImageHeight);
+}
+
+LLRect LLFloaterColorPicker::lumRect() const
+{
+    return LLRect(mLumRegionLeft, mLumRegionTop, mLumRegionLeft + mLumRegionWidth, mLumRegionTop - mLumRegionHeight);
+}
+
+LLRect LLFloaterColorPicker::nowRect() const
+{
+    return LLRect(mSwatchRegionLeft, mSwatchRegionTop, mSwatchRegionLeft + mSwatchRegionWidth, mSwatchRegionTop - mSwatchRegionHeight);
+}
+
+LLRect LLFloaterColorPicker::wasRect() const
+{
+    return LLRect(mSwatchRegionLeft - mSwatchRegionWidth, mSwatchRegionTop, mSwatchRegionLeft, mSwatchRegionTop - mSwatchRegionHeight);
+}
+
+// [S24] 16 across; a small gap sets the two preset groups and the spares apart
+LLRect LLFloaterColorPicker::paletteCell(S32 position) const
+{
+    const S32 column = position % numPaletteColumns, row = position / numPaletteColumns;
+    const S32 width = mPaletteRegionWidth / numPaletteColumns;
+    const S32 left = mPaletteRegionLeft + column * width;
+    const S32 top = mPaletteRegionTop - row * 20 - (row >= 2 ? 5 : 0) - (row >= 6 ? 5 : 0);
+    return LLRect(left + 1, top, left + width - 2, top - 17);
+}
+
+S32 LLFloaterColorPicker::paletteCellAt(S32 x, S32 y) const
+{
+    for (S32 i = 0; i < (S32)mPalette.size(); ++i)
+    {
+        if (paletteCell(i).pointInRect(x, y)) { return i; }
+    }
+    return -1;
 }
 
 //////////////////////////////////////////////////////////////////////////////
@@ -635,51 +695,22 @@ void LLFloaterColorPicker::selectCurHsl ( F32 curHIn, F32 curSIn, F32 curLIn )
 // draw color palette
 void LLFloaterColorPicker::drawPalette ()
 {
-    S32 curEntry = 0;
     const F32 alpha = getSwatchTransparency();
-
-    for ( S32 y = 0; y < numPaletteRows; ++y )
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    for (S32 i = 0; i < (S32)mPalette.size(); ++i)
     {
-        for ( S32 x = 0; x < numPaletteColumns; ++x )
-        {
-            // calculate position
-            S32 x1 = mPaletteRegionLeft + ( mPaletteRegionWidth * x ) / numPaletteColumns;
-            S32 y1 = mPaletteRegionTop - ( mPaletteRegionHeight * y ) / numPaletteRows;
-            S32 x2 = ( mPaletteRegionLeft + ( mPaletteRegionWidth * ( x + 1 ) ) / numPaletteColumns );
-            S32 y2 = ( mPaletteRegionTop - ( mPaletteRegionHeight * ( y + 1 ) ) / numPaletteRows );
-
-            // draw palette entry color
-            if ( mPalette [ curEntry ] )
-            {
-                dx_rect_2d ( x1 + 2, y1 - 2, x2 - 2, y2 + 2, *mPalette [ curEntry++ ] % alpha, true );
-                dx_rect_2d ( x1 + 1, y1 - 1, x2 - 1, y2 + 1, LLColor4 ( 0.0f, 0.0f, 0.0f, 1.0f ), false );
-            }
-        }
+        const LLRect cell = paletteCell(i);
+        dx_rect_2d ( cell, *mPalette[i] % alpha, true );
+        dx_rect_2d ( cell, i == highlightEntry ? getComplimentaryColor(*mPalette[i]) : LLColor4::black, false );
     }
-
-    // if there is something to highlight (mouse down in swatch & hovering over palette)
-    if ( highlightEntry >= 0 )
+    // the entry a dragged colour would replace
+    if (highlightEntry >= 0 && highlightEntry < (S32)mPalette.size())
     {
-        // extract row/column from palette index
-        S32 entryColumn = highlightEntry % numPaletteColumns;
-        S32 entryRow = highlightEntry / numPaletteColumns;
-
-        // calculate position of this entry
-        S32 x1 = mPaletteRegionLeft + ( mPaletteRegionWidth * entryColumn ) / numPaletteColumns;
-        S32 y1 = mPaletteRegionTop - ( mPaletteRegionHeight * entryRow ) / numPaletteRows;
-        S32 x2 = ( mPaletteRegionLeft + ( mPaletteRegionWidth * ( entryColumn + 1 ) ) / numPaletteColumns );
-        S32 y2 = ( mPaletteRegionTop - ( mPaletteRegionHeight * ( entryRow + 1 ) ) / numPaletteRows );
-
-        // center position of entry
-        S32 xCenter = x1 + ( x2 - x1 ) / 2;
-        S32 yCenter = y1 - ( y1 - y2 ) / 2;
-
-        // find a color that works well as a highlight color
-        LLColor4 hlColor ( getComplimentaryColor ( *mPalette [ highlightEntry ] ) );
-
-        // mark a cross for entry that is being hovered
-        dx_line_2d ( xCenter - 4, yCenter - 4, xCenter + 4, yCenter + 4, hlColor );
-        dx_line_2d ( xCenter + 4, yCenter - 4, xCenter - 4, yCenter + 4, hlColor );
+        const LLRect cell = paletteCell(highlightEntry);
+        const LLColor4 mark = getComplimentaryColor(*mPalette[highlightEntry]);
+        const S32 x = (cell.mLeft + cell.mRight) / 2, y = (cell.mTop + cell.mBottom) / 2;
+        dx_line_2d ( x - 4, y - 4, x + 4, y + 4, mark );
+        dx_line_2d ( x + 4, y - 4, x - 4, y + 4, mark );
     }
 }
 
@@ -869,96 +900,61 @@ bool LLFloaterColorPicker::handleMouseDown ( S32 x, S32 y, MASK mask )
 {
     // make it the frontmost
     gFloaterView->bringToFront(this);
+    if (isMinimized()) { return LLFloater::handleMouseDown ( x, y, mask ); }
 
-    // rect containing RGB area
-    LLRect rgbAreaRect ( mRGBViewerImageLeft,
-                         mRGBViewerImageTop,
-                         mRGBViewerImageLeft + mRGBViewerImageWidth,
-                         mRGBViewerImageTop - mRGBViewerImageHeight );
-
-    if ( rgbAreaRect.pointInRect ( x, y ) )
+    if ( fieldRect().pointInRect ( x, y ) )
     {
         gFocusMgr.setMouseCapture(this);
-        // mouse button down
         setMouseDownInHueRegion ( true );
-
-        // update all values based on initial click
         updateRgbHslFromPoint ( x, y );
-
-        // required by base class
+        updateTextEntry ();
         return true;
     }
 
-    // rect containing RGB area
-    LLRect lumAreaRect ( mLumRegionLeft,
-                         mLumRegionTop,
-                         mLumRegionLeft + mLumRegionWidth + mLumMarkerSize,
-                         mLumRegionTop - mLumRegionHeight );
-
-    if ( lumAreaRect.pointInRect ( x, y ) )
+    LLRect lum = lumRect();
+    lum.mRight += mLumMarkerSize;
+    if ( lum.pointInRect ( x, y ) )
     {
         gFocusMgr.setMouseCapture(this);
-        // mouse button down
         setMouseDownInLumRegion ( true );
-
-        // required by base class
+        updateRgbHslFromPoint ( llmin(x, mLumRegionLeft + mLumRegionWidth), y );
+        updateTextEntry ();
         return true;
     }
-
-    // rect containing swatch area
-    LLRect swatchRect ( mSwatchRegionLeft,
-                        mSwatchRegionTop,
-                        mSwatchRegionLeft + mSwatchRegionWidth,
-                        mSwatchRegionTop - mSwatchRegionHeight );
 
     setMouseDownInSwatch( false );
-    if ( swatchRect.pointInRect ( x, y ) )
+    if ( nowRect().pointInRect ( x, y ) )
     {
+        gFocusMgr.setMouseCapture(this);
         setMouseDownInSwatch( true );
-
         // required - dont drag windows here.
         return true;
     }
 
-    // rect containing palette area
-    LLRect paletteRect ( mPaletteRegionLeft,
-                         mPaletteRegionTop,
-                         mPaletteRegionLeft + mPaletteRegionWidth,
-                         mPaletteRegionTop - mPaletteRegionHeight );
+    // "was" puts the starting colour back
+    if ( wasRect().pointInRect ( x, y ) )
+    {
+        if (gFocusMgr.childHasKeyboardFocus(this)) { mSelectBtn->setFocus(true); }
+        selectCurRgb ( getOrigR (), getOrigG (), getOrigB () );
+        updateTextEntry ();
+        return true;
+    }
 
-    if ( paletteRect.pointInRect ( x, y ) )
+    const S32 cell = paletteCellAt(x, y);
+    if ( cell >= 0 )
     {
         // release keyboard focus so we can change text values
         if (gFocusMgr.childHasKeyboardFocus(this))
         {
             mSelectBtn->setFocus(true);
         }
-
-        // calculate which palette index we selected
-        S32 c = ( ( x - mPaletteRegionLeft ) * numPaletteColumns ) / mPaletteRegionWidth;
-        S32 r = ( ( y - ( mPaletteRegionTop - mPaletteRegionHeight ) ) * numPaletteRows ) / mPaletteRegionHeight;
-
-        U32 index = ( numPaletteRows - r - 1 ) * numPaletteColumns + c;
-
-        if ( index <= mPalette.size () )
-        {
-            LLColor4 selected = *mPalette [ index ];
-
-            selectCurRgb ( selected [ 0 ], selected [ 1 ], selected [ 2 ] );
-
-            if (mApplyImmediateCheck->get())
-            {
-                LLColorSwatchCtrl::onColorChanged ( getSwatch (), LLColorSwatchCtrl::COLOR_CHANGE );
-            }
-
-            updateTextEntry ();
-        }
-
+        const LLColor4 selected = *mPalette[cell];
+        selectCurRgb ( selected [ 0 ], selected [ 1 ], selected [ 2 ] );
+        updateTextEntry ();
         return true;
     }
 
     // dispatch to base class for the rest of things
-
     return LLFloater::handleMouseDown ( x, y, mask );
 }
 
@@ -967,36 +963,18 @@ bool LLFloaterColorPicker::handleMouseDown ( S32 x, S32 y, MASK mask )
 bool LLFloaterColorPicker::handleHover ( S32 x, S32 y, MASK mask )
 {
     // if we're the front most window
-    if ( isFrontmost () )
+    // [S24] a popped-out window is never "frontmost" in the main viewer
+    if ( isFrontmost () || isHostedElsewhere() )
     {
         // mouse was pressed within region
         if ( getMouseDownInHueRegion() || getMouseDownInLumRegion())
         {
-            S32 clamped_x, clamped_y;
-            if (getMouseDownInHueRegion())
-            {
-                clamped_x = llclamp(x, mRGBViewerImageLeft, mRGBViewerImageLeft + mRGBViewerImageWidth);
-                clamped_y = llclamp(y, mRGBViewerImageTop - mRGBViewerImageHeight, mRGBViewerImageTop);
-            }
-            else
-            {
-                clamped_x = llclamp(x, mLumRegionLeft, mLumRegionLeft + mLumRegionWidth);
-                clamped_y = llclamp(y, mLumRegionTop - mLumRegionHeight, mLumRegionTop);
-            }
-
+            const LLRect area = getMouseDownInHueRegion() ? fieldRect() : lumRect();
             // update the stored RGB/HSL values using the mouse position - returns true if RGB was updated
-            if ( updateRgbHslFromPoint ( clamped_x, clamped_y ) )
+            if ( updateRgbHslFromPoint ( llclamp(x, area.mLeft, area.mRight), llclamp(y, area.mBottom, area.mTop) ) )
             {
                 // update text entry fields
                 updateTextEntry ();
-
-                // RN: apparently changing color when dragging generates too much traffic and results in sporadic updates
-                //// commit changed color to swatch subject
-                //// REVIEW: this gets sent each time a color changes - is this okay ?
-                //if (mApplyImmediateCheck->get())
-                //{
-                //  LLColorSwatchCtrl::onColorChanged ( getSwatch () );
-                //}
             }
         }
 
@@ -1005,29 +983,43 @@ bool LLFloaterColorPicker::handleHover ( S32 x, S32 y, MASK mask )
         if ( mMouseDownInSwatch )
         {
             getWindow()->setCursor ( UI_CURSOR_ARROWDRAG );
-
-            // if cursor if over a palette entry
-            LLRect paletteRect ( mPaletteRegionLeft,
-                                mPaletteRegionTop,
-                                mPaletteRegionLeft + mPaletteRegionWidth,
-                                mPaletteRegionTop - mPaletteRegionHeight );
-
-            if ( paletteRect.pointInRect ( x, y ) )
-            {
-                // find row/column in palette
-                S32 xOffset = ( ( x - mPaletteRegionLeft ) * numPaletteColumns ) / mPaletteRegionWidth;
-                S32 yOffset = ( ( mPaletteRegionTop - y - 1 ) * numPaletteRows ) / mPaletteRegionHeight;
-
-                // calculate the entry 0..n-1 to highlight and set variable to next draw() picks it up
-                highlightEntry = xOffset + yOffset * numPaletteColumns;
-            }
-
+            highlightEntry = paletteCellAt(x, y);
             return true;
         }
     }
 
     // dispatch to base class for the rest of things
     return LLFloater::handleHover ( x, y, mask );
+}
+
+bool LLFloaterColorPicker::handleToolTip ( S32 x, S32 y, MASK mask )
+{
+    std::string tip;
+    LLRect area;
+    const S32 cell = paletteCellAt(x, y);
+    if (cell >= 0)
+    {
+        area = paletteCell(cell);
+        tip = "#" + rgbFloatToHex(mPalette[cell]->mV[VRED], mPalette[cell]->mV[VGREEN], mPalette[cell]->mV[VBLUE]);
+    }
+    else if (wasRect().pointInRect(x, y))
+    {
+        area = wasRect();
+        tip = "The colour you started with. Click to go back to it";
+    }
+    else if (nowRect().pointInRect(x, y))
+    {
+        area = nowRect();
+        tip = "The colour now. Drag it onto a cell below to save it";
+    }
+    if (tip.empty()) { return LLFloater::handleToolTip(x, y, mask); }
+    LLRect screen;
+    localRectToScreen(area, &screen);
+    LLToolTip::Params params;
+    params.message = tip;
+    params.sticky_rect = screen;
+    LLToolTipMgr::instance().show(params);
+    return true;
 }
 
 //////////////////////////////////////////////////////////////////////////////
@@ -1044,50 +1036,14 @@ bool LLFloaterColorPicker::handleMouseUp ( S32 x, S32 y, MASK mask )
         }
     }
 
-    // rect containing palette area
-    LLRect paletteRect ( mPaletteRegionLeft,
-                            mPaletteRegionTop,
-                            mPaletteRegionLeft + mPaletteRegionWidth,
-                            mPaletteRegionTop - mPaletteRegionHeight );
-
-    if ( paletteRect.pointInRect ( x, y ) )
+    const S32 cell = mMouseDownInSwatch ? paletteCellAt(x, y) : -1;
+    if (cell >= 0)
     {
-        if ( mMouseDownInSwatch )
-        {
-            S32 curEntry = 0;
-            for ( S32 row = 0; row < numPaletteRows; ++row )
-            {
-                for ( S32 column = 0; column < numPaletteColumns; ++column )
-                {
-                    S32 left = mPaletteRegionLeft + ( mPaletteRegionWidth * column ) / numPaletteColumns;
-                    S32 top = mPaletteRegionTop - ( mPaletteRegionHeight * row ) / numPaletteRows;
-                    S32 right = ( mPaletteRegionLeft + ( mPaletteRegionWidth * ( column + 1 ) ) / numPaletteColumns );
-                    S32 bottom = ( mPaletteRegionTop - ( mPaletteRegionHeight * ( row + 1 ) ) / numPaletteRows );
-
-                    // rect is flipped vertically when testing here
-                    LLRect dropRect ( left, top, right, bottom );
-
-                    if ( dropRect.pointInRect ( x, y ) )
-                    {
-                        if ( mPalette [ curEntry ] )
-                        {
-                            delete mPalette [ curEntry ];
-
-                            mPalette [ curEntry ] = new LLColor4 ( getCurR (), getCurG (), getCurB (), 1.0f );
-
-                            // save off color
-                            std::ostringstream codec;
-                            codec << "ColorPaletteEntry" << std::setfill ( '0' ) << std::setw ( 2 ) << curEntry + 1;
-                            const std::string s ( codec.str () );
-                            LLUIColorTable::instance().setColor(s, *mPalette [ curEntry ] );
-                        }
-                    }
-
-                    ++curEntry;
-                }
-            }
-        }
+        *mPalette[cell] = LLColor4 ( getCurR (), getCurG (), getCurB (), 1.0f );
+        // save off color
+        LLUIColorTable::instance().setColor(mPaletteNames[cell], *mPalette[cell]);
     }
+    highlightEntry = -1;
 
     // mouse button not down anymore
     setMouseDownInHueRegion ( false );
@@ -1168,18 +1124,68 @@ void LLFloaterColorPicker::setActive(bool active)
     mActive = active;
 }
 
+void LLFloaterColorPicker::toggleScreenPick()
+{
+    KVScreenPick* picker = KVScreenPick::getInstance();
+    if (picker->isPicking(this))
+    {
+        picker->cancel(this);
+        mPreviewing = false;
+        return;
+    }
+    if (gFocusMgr.childHasKeyboardFocus(this)) { mSelectBtn->setFocus(true); }
+    // cancelled before the window goes, in stopUsingPipette(), so "this" outlives the pick
+    picker->begin(this, [this](const LLColor4& color, KVScreenPick::State state)
+    {
+        mPreviewing = state == KVScreenPick::PREVIEW;
+        mPreviewColor = color;
+        if (state == KVScreenPick::TAKEN)
+        {
+            selectCurRgb(color.mV[VRED], color.mV[VGREEN], color.mV[VBLUE]);
+            updateTextEntry();
+        }
+    });
+}
+
 void LLFloaterColorPicker::stopUsingPipette()
 {
+    if (KVScreenPick::instanceExists()) { KVScreenPick::getInstance()->cancel(this); }
+    mPreviewing = false;
     if (LLToolMgr::getInstance()->getCurrentTool() == LLToolPipette::getInstance())
     {
         LLToolMgr::getInstance()->clearTransientTool();
     }
 }
 
-void LLFloaterColorPicker::onCopyColor()
+// [S24] hex, "r, g, b" (0-255) or an LSL vector "<r, g, b>" (0-1)
+void LLFloaterColorPicker::pasteColor()
 {
-    LLComboBox* combo = getChild<LLComboBox>("copy_color_combobox");
-    S32 combo_val = combo->getSelectedValue().asInteger();
+    LLWString wide;
+    if (!gViewerWindow->getWindow()->pasteTextFromClipboard(wide)) { return; }
+    std::string s = wstring_to_utf8str(wide);
+    LLStringUtil::trim(s);
+    if (s.empty() || s.size() > 64 || s.find('%') != std::string::npos) { return; }
+
+    F32 r = 0.f, g = 0.f, b = 0.f;
+    const bool vector = s.front() == '<';
+    if (vector || s.find(',') != std::string::npos)
+    {
+        for (char& ch : s) { if (ch == '<' || ch == '>' || ch == '(' || ch == ')' || ch == ',') { ch = ' '; } }
+        std::istringstream in(s);
+        if (!(in >> r >> g >> b)) { return; }
+        if (!vector) { r /= 255.f; g /= 255.f; b /= 255.f; }
+    }
+    else if (!isValidHexColor(s, r, g, b))
+    {
+        return;
+    }
+    if (gFocusMgr.childHasKeyboardFocus(this)) { mSelectBtn->setFocus(true); }
+    selectCurRgb(llclamp(r, 0.f, 1.f), llclamp(g, 0.f, 1.f), llclamp(b, 0.f, 1.f));
+    updateTextEntry();
+}
+
+void LLFloaterColorPicker::copyColor(S32 combo_val)
+{
 
     std::ostringstream to_copy;
 

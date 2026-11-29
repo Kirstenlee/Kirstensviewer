@@ -37,7 +37,7 @@
 		<button label="" name="avatarview_btn" tool_tip="Modos de cámara"/>
 	</panel>
 	<panel name="buttons_panel">
-		<button name="gear_btn" tool_tip="Ajustes predefinidos de Mi Camara"/>
+		<button name="gear_btn" tool_tip="Ajustes predefinidos de mi cámara"/>
 		<button name="save_preset_btn" label="Guardar ajuste predefinido como…"/>
 		<combo_box.item name="Use preset" label="Usar ajustes predefinidos"/>
 	</panel>

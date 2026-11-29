@@ -30,7 +30,7 @@
 #include "llfloater.h"
 
 
-class LLButton;
+class LLLineEditor;
 class LLToolBar;
 
 
@@ -49,14 +49,22 @@ public:
         EAcceptance* accept,
         std::string& tooltip_msg) override;
 
+    // [S24] the button groups, in the order they are shown
+    static const S32 kGroups = 5;
+    static const char* groupHeading(S32 group);
+    LLToolBar* groupBar(S32 group) const { return mBars[group]; }
+
 protected:
     void onBtnClearAll();
     void onBtnRestoreDefaults();
 
-    void onToolBarButtonEnter(LLView* button);
+    void onToolBarButtonEnter(LLToolBar* bar, LLView* button);
 
-public:
-    LLToolBar * mToolBar;
+private:
+    void fillBars();
+
+    LLToolBar* mBars[kGroups]{};
+    LLLineEditor* mFind{ nullptr };
 };
 
 #endif // LL_LLFLOATERTOYBOX_H

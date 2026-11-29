@@ -3,4 +3,4 @@
 	<menu_item_check label="Szukaj w koszu" name="search_trash" />
 	<menu_item_check label="Szukaj w Bibliotece" name="search_library" />
 	<menu_item_check label="Uwzględniaj linki" name="include_links" />
-</toggleable_menu>
+<menu_item_check name="search_outfits" label="Szukaj w folderach strojów" /></toggleable_menu>

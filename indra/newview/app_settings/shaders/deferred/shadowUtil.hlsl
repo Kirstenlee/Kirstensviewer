@@ -215,13 +215,17 @@ float sampleCubeShadow(float3 pos, float3 light_center, float2 pos_screen)
         face = (dir.z > 0) ? 4 : 5;
     }
 
+    // one flat chain, one variable, one return: with six early returns FXC raises X4000 on the
+    // function's own return value (a false alarm, but it filled the log on every shader compile)
     float4 spos = float4(pos, 1.0);
-    if (face == 0) return pcfPointShadow(pointShadowFace0, mul(point_shadow_matrix[0], spos), pos_screen);
-    if (face == 1) return pcfPointShadow(pointShadowFace1, mul(point_shadow_matrix[1], spos), pos_screen);
-    if (face == 2) return pcfPointShadow(pointShadowFace2, mul(point_shadow_matrix[2], spos), pos_screen);
-    if (face == 3) return pcfPointShadow(pointShadowFace3, mul(point_shadow_matrix[3], spos), pos_screen);
-    if (face == 4) return pcfPointShadow(pointShadowFace4, mul(point_shadow_matrix[4], spos), pos_screen);
-    return pcfPointShadow(pointShadowFace5, mul(point_shadow_matrix[5], spos), pos_screen);
+    float result;
+    if (face == 0) result = pcfPointShadow(pointShadowFace0, mul(point_shadow_matrix[0], spos), pos_screen);
+    else if (face == 1) result = pcfPointShadow(pointShadowFace1, mul(point_shadow_matrix[1], spos), pos_screen);
+    else if (face == 2) result = pcfPointShadow(pointShadowFace2, mul(point_shadow_matrix[2], spos), pos_screen);
+    else if (face == 3) result = pcfPointShadow(pointShadowFace3, mul(point_shadow_matrix[3], spos), pos_screen);
+    else if (face == 4) result = pcfPointShadow(pointShadowFace4, mul(point_shadow_matrix[4], spos), pos_screen);
+    else result = pcfPointShadow(pointShadowFace5, mul(point_shadow_matrix[5], spos), pos_screen);
+    return result;
 #else
     return 1.0;
 #endif

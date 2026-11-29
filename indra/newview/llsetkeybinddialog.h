@@ -78,14 +78,34 @@ public:
 
     static bool isRecording() { return sRecordKeys; }
 
+    // S24: what the window shows, and the ways its controls act
+    void setEditing(const std::string& action, const std::string& context, const std::string& current);
+    const std::string& getAction() const { return mAction; }
+    const std::string& getContext() const { return mContext; }
+    const std::string& getCurrent() const { return mCurrent; }
+    const std::string& getWarning() const { return mWarning; }
+    const std::string& getAllowedText() const { return mAllowed; }
+    MASK getHeldMask() const { return mHeldMask; }
+    bool applyAll() const { return mApplyAll; }
+    void setApplyAll(bool all) { mApplyAll = all; }
+    bool waitingForDoubleClick() const { return mPendingMouseClick != CLICK_NONE; }
+    void clearBinding() { onBlank(this); }
+    void useDefault() { onDefault(this); }
+    void cancelDialog() { onCancel(this); }
+
     class Updater;
 
 private:
     bool recordAndHandleKey(KEY key, MASK mask, bool down);
     void setKeyBind(EMouseClickType click, KEY key, MASK mask, bool all_modes);
     LLKeyBindResponderInterface *pParent;
-    LLCheckBoxCtrl *pCheckBox;
-    LLTextBase *pDescription;
+    bool mApplyAll = false;
+    std::string mWarning;
+    std::string mAction;
+    std::string mContext;
+    std::string mCurrent;
+    std::string mAllowed;
+    MASK mHeldMask = 0;
 
     U32 mKeyFilterMask;
     Updater *pUpdater;

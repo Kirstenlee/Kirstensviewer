@@ -25,6 +25,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
+#include "kvcreator.h"
 
 #include "llfloaterreg.h"
 #include "llfloatermediasettings.h"
@@ -121,6 +123,11 @@ bool LLFloaterMediaSettings::postBuild()
 
     sInstance = this;
 
+    kvcreator::dress(this, "S24 " + kvtr("Media Settings"), kvtr("MEDIA SETTINGS"));
+    kvcreator::addBoxes(this, { { "home_label", "preview_label", "current_url_reset_btn" },
+                               { "auto_loop", "auto_scale", "width_pixels" },
+                               { "whitelist_enable", "home_url_fails_whitelist" },
+                               { "controls_label", "perms_anyone_control" } });
     return true;
 }
 

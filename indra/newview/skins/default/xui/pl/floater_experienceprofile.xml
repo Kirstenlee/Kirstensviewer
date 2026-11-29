@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="experience_profile" title="Profil przygody">
 	<floater.string name="empty_slurl">
 		(brak)
@@ -59,7 +59,7 @@
 					<text name="edit_ContentRating">
 						Treści:
 					</text>
-					<icons_combo_box tool_tip="Zwiększenie poziomu limitu klasyfikacji treści dla przygody zresetuje zezwolenia wszystkim rezydentom, którzy zezwolili na nią." name="edit_ContentRatingText">
+					<icons_combo_box tool_tip="Zwiększenie poziomu limitu klasyfikacji treści dla przygody zresetuje zezwolenia wszystkim rezydentom, którzy zezwolili na nią." name="edit_ContentRatingText" label="Umiarkowane">
 						<icons_combo_box.item label="Adult (dla dorosłych)" name="Adult" />
 						<icons_combo_box.item label="Moderate (umiarkowane)" name="Mature" />
 						<icons_combo_box.item label="General (dla wszystkich)" name="PG" />

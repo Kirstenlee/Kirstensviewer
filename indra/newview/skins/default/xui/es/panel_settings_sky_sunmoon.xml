@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Sol y Luna" name="panel_settings_sky_hbodies">
 	<layout_stack>
 		<layout_panel name="sun_layout">
-			<check_box label="Mostrar baliza" name="sunbeacon"/>
+			<check_box label="Mostrar baliza" name="sunbeacon" />
 		</layout_panel>
 		<layout_panel>
 			<layout_stack>
 				<layout_panel name="moon_layout">
-					<check_box label="Mostrar baliza" name="moonbeacon"/>
+					<check_box label="Mostrar baliza" name="moonbeacon" />
 				</layout_panel>
 			</layout_stack>
 		</layout_panel>
 	</layout_stack>
-</panel>
+<layout_stack name="main_ls"><layout_panel name="sun_layout"><text name="position_label">Posición:</text><check_box name="sunbeacon" label="Baliza" /><text name="sun_stars_label">Sol y estrellas</text><text name="image_label">Imagen:</text><text name="scale_label">Escala:</text><text name="color_label">Color:</text><text name="sun_azimuth_label">Acimut:</text><text name="sun_elevation_label">Elevación:</text><text name="glow_focus_label">Enfoque del resplandor:</text><text name="glow_size_label">Tamaño del resplandor:</text><text name="star_brightness_label">Brillo de las estrellas:</text></layout_panel><layout_panel name="moon_layout"><text name="moon_label">Luna</text><text name="position_label">Posición:</text><check_box name="moonbeacon" label="Baliza" /><text name="moon_image_label">Imagen:</text><text name="scale_label">Escala:</text><text name="moon_azimuth_label">Acimut:</text><text name="moon_elevation_label">Elevación:</text><text name="brightness_label">Brillo:</text></layout_panel></layout_stack></panel>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="item properties" title="Профиль объекта">
 	<panel.string name="loading_experience">
 		(загрузка)
@@ -27,19 +27,19 @@
 	<panel.string name="origin_inworld">
 		(в мире)
 	</panel.string>
-	<text name="title" value="Профиль объекта"/>
-	<text name="origin" value="(инвентарь)"/>
+	<text name="title" value="Профиль объекта" />
+	<text name="origin" value="(инвентарь)" />
 	<scroll_container name="item_profile_scroll">
 		<panel label="" name="item_profile">
 			<text name="LabelItemNameTitle">
 				Название:
 			</text>
-			<line_editor name="LabelItemName" tool_tip="Название ограничено 63 символами. Более длинные имена примитива сокращаются. Имена могут состоять только из печатаемых символов, содержащихся в ASCII-7 (нерасширенном) наборе символов, за исключением вертикальной черты/линии &quot;|&quot;."/>
+			<line_editor name="LabelItemName" tool_tip="Название ограничено 63 символами. Более длинные имена примитива сокращаются. Имена могут состоять только из печатаемых символов, содержащихся в ASCII-7 (нерасширенном) наборе символов, за исключением вертикальной черты/линии &quot;|&quot;." />
 			<text name="LabelItemDescTitle">
 				Описание:
 			</text>
-			<line_editor name="LabelItemDescSingleLine" tool_tip="Когда в настройках окна просмотра выбрано &apos;Всплывающие подсказки на всех объектах&apos;, у игроков появляется всплывающее окошко с описанием объекта при наведении мыши на любой объект. Описание примитива ограничивается 127 байтами и строка со значением, превышающим этот размер, усекается."/>
-			<text_editor name="LabelItemDescMultiLine" tool_tip="Когда в настройках окна просмотра выбрано &apos;Всплывающие подсказки на всех объектах&apos;, у игроков появляется всплывающее окошко с описанием объекта при наведении мыши на любой объект. Описание примитива ограничивается 127 байтами и строка со значением, превышающим этот размер, усекается."/>
+			<line_editor name="LabelItemDescSingleLine" tool_tip="Когда в настройках окна просмотра выбрано 'Всплывающие подсказки на всех объектах', у игроков появляется всплывающее окошко с описанием объекта при наведении мыши на любой объект. Описание примитива ограничивается 127 байтами и строка со значением, превышающим этот размер, усекается." />
+			<text_editor name="LabelItemDescMultiLine" tool_tip="Когда в настройках окна просмотра выбрано 'Всплывающие подсказки на всех объектах', у игроков появляется всплывающее окошко с описанием объекта при наведении мыши на любой объект. Описание примитива ограничивается 127 байтами и строка со значением, превышающим этот размер, усекается." />
 			<text name="LabelCreatorTitle">
 				Создатель:
 			</text>
@@ -56,34 +56,34 @@
 				<text name="perm_modify">
 					Вы можете:
 				</text>
-				<check_box label="Изменять" name="CheckOwnerModify"/>
-				<check_box label="Копировать" name="CheckOwnerCopy"/>
-				<check_box label="Передать" name="CheckOwnerTransfer"/>
+				<check_box label="Изменять" name="CheckOwnerModify" />
+				<check_box label="Копировать" name="CheckOwnerCopy" />
+				<check_box label="Передать" name="CheckOwnerTransfer" />
 				<text name="AnyoneLabel">
 					Все:
 				</text>
-				<check_box label="Копировать" name="CheckEveryoneCopy" tool_tip="Копию объекта может взять любой желающий. Объект и все его содержимое должны копироваться и передаваться."/>
+				<check_box label="Копировать" name="CheckEveryoneCopy" tool_tip="Копию объекта может взять любой желающий. Объект и все его содержимое должны копироваться и передаваться." />
 				<text name="GroupLabel">
 					Группа:
 				</text>
-				<check_box label="Поделиться" name="CheckShareWithGroup" tool_tip="Позволить всем участникам выбранной группы получить установленные вам права на этот объект. Для включения ролевых ограничений необходимо произвести сделку."/>
+				<check_box label="Поделиться" name="CheckShareWithGroup" tool_tip="Позволить всем участникам выбранной группы получить установленные вам права на этот объект. Для включения ролевых ограничений необходимо произвести сделку." />
 				<text name="NextOwnerLabel">
 					Следующий владелец:
 				</text>
-				<check_box label="Изменять" name="CheckNextOwnerModify" tool_tip="Следующий владелец может отредактировать свойства, такие как имя отдельного предмета или масштаб этого объекта."/>
-				<check_box label="Копировать" name="CheckNextOwnerCopy" tool_tip="Следующий владелец может сделать неограниченное количество копий этого объекта. Копии содержат информацию о создателе и никогда не могут быть более разрешительными, чем копируемый предмет."/>
-				<check_box label="Передать" name="CheckNextOwnerTransfer" tool_tip="Следующий владелец может отдать или перепродать этот объект."/>
+				<check_box label="Изменять" name="CheckNextOwnerModify" tool_tip="Следующий владелец может отредактировать свойства, такие как имя отдельного предмета или масштаб этого объекта." />
+				<check_box label="Копировать" name="CheckNextOwnerCopy" tool_tip="Следующий владелец может сделать неограниченное количество копий этого объекта. Копии содержат информацию о создателе и никогда не могут быть более разрешительными, чем копируемый предмет." />
+				<check_box label="Передать" name="CheckNextOwnerTransfer" tool_tip="Следующий владелец может отдать или перепродать этот объект." />
 			</panel>
-			<check_box label="Для продажи" name="CheckPurchase" tool_tip="Позволяет игрокам покупать этот объект, его содержимое или копировать его в игровом мире по указанной цене."/>
+			<check_box label="Для продажи" name="CheckPurchase" tool_tip="Позволяет игрокам покупать этот объект, его содержимое или копировать его в игровом мире по указанной цене." />
 			<combo_box name="ComboBoxSaleType" tool_tip="Выберите, получит ли покупатель копию, копию содержимого или сам предмет.">
-				<combo_box.item label="Копировать" name="Copy"/>
-				<combo_box.item label="Содержимое" name="Contents"/>
-				<combo_box.item label="Оригинал" name="Original"/>
+				<combo_box.item label="Копировать" name="Copy" />
+				<combo_box.item label="Содержимое" name="Contents" />
+				<combo_box.item label="Оригинал" name="Original" />
 			</combo_box>
-			<spinner label="Цена: L$" name="Edit Cost" tool_tip="Стоимость объекта."/>
+			<spinner label="Цена: L$" name="Edit Cost" tool_tip="Стоимость объекта." />
 		</panel>
 	</scroll_container>
 	<panel name="button_panel">
-		<button label="Отмена" name="cancel_btn"/>
+		<button label="Отмена" name="cancel_btn" />
 	</panel>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="layout_item_name"><line_editor name="LabelItemName" tool_tip="Название ограничено 63 символами. Более длинные имена примитива сокращаются. Имена могут состоять только из печатаемых символов, содержащихся в ASCII-7 (нерасширенном) наборе символов, за исключением вертикальной черты/линии &quot;|&quot;." /></layout_panel><layout_panel name="layout_item_details"><text name="LabelOwnerTitle">Владелец:</text><text name="LabelCreatorTitle">Создатель:</text><text name="LabelAcquiredTitle">Получено:</text><button name="change_thumbnail_btn" label="Картинка..." /></layout_panel><layout_panel name="layout_item_description"><text name="LabelItemDescTitle">Описание:</text><line_editor name="LabelItemDescSingleLine" tool_tip="Если в настройках клиента включены «Подсказки для всех объектов», люди увидят всплывающее описание любого объекта под курсором мыши. Описание прима ограничено 127 байтами. Более длинная строка будет обрезана." /><text_editor name="LabelItemDescMultiLine" tool_tip="Если в настройках клиента включены «Подсказки для всех объектов», люди увидят всплывающее описание любого объекта под курсором мыши. Описание прима ограничено 127 байтами. Более длинная строка будет обрезана." /><text name="LabelItemExperienceTitle">Приключение:</text></layout_panel><layout_panel name="layout_item_permissions_sale"><text name="perm_modify">Разрешения</text><text name="you_perm_modify">Вы можете:</text><check_box name="CheckOwnerModify" label="Изменять" /><check_box name="CheckOwnerCopy" label="Копировать" /><check_box name="CheckOwnerTransfer" label="Передать" /><text name="AnyoneLabel">Все:</text><check_box name="CheckEveryoneCopy" label="Копировать" tool_tip="Любой может взять копию объекта. Объект и все его содержимое должны допускать копирование и передачу." /><text name="GroupLabel">Группа:</text><check_box name="CheckShareWithGroup" label="Поделиться" tool_tip="Позволить всем участникам выбранной группы получить установленные вам права на этот объект. Для включения ролевых ограничений необходимо произвести сделку." /><text name="NextOwnerLabel">Следующий владелец:</text><check_box name="CheckNextOwnerModify" label="Изменять" tool_tip="Следующий владелец может отредактировать свойства, такие как имя отдельного предмета или масштаб этого объекта." /><check_box name="CheckNextOwnerCopy" label="Копировать" tool_tip="Следующий владелец может сделать неограниченное количество копий этого объекта. Копии содержат информацию о создателе и никогда не могут быть более разрешительными, чем копируемый предмет." /><check_box name="CheckNextOwnerTransfer" label="Передать" tool_tip="Следующий владелец может отдать или перепродать этот объект." /><check_box name="CheckPurchase" label="Продается" tool_tip="Позволяет другим купить этот объект, его содержимое или копию в игровом мире по указанной цене." /><combo_box name="ComboBoxSaleType" tool_tip="Выберите, получит ли покупатель копию, копию содержимого или сам предмет."><combo_box.item name="Copy" label="Копировать" /><combo_box.item name="Contents" label="Содержимое" /><combo_box.item name="Original" label="Оригинал" /></combo_box><spinner name="Edit Cost" label="Цена: L$" tool_tip="Стоимость объекта." /></layout_panel></layout_stack></panel>

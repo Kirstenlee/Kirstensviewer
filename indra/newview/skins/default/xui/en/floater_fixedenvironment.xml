@@ -55,7 +55,7 @@
                     font="SansSerif"
                     top_delta="-2"
                     name="btn_load"
-                    tool_tip="Load a settings from inventory" 
+                    tool_tip="Load settings from inventory" 
                     width="96" />
             <button
                     height="23"

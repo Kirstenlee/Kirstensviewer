@@ -4,10 +4,10 @@
 		<columns label="Edytowanie" name="lst_action" />
 	</rows>
 	<rows name="edit_avatar_spin_ccw">
-		<columns name="lst_action" tool_tip="Obrót kamery wokół awatara w kierunku przeciwnym do ruchu wskazówek zegara." value="Obrót kamery w prawo" />
+		<columns name="lst_action" tool_tip="Obrót kamery wokół awatara w kierunku przeciwnym do ruchu wskazówek zegara." value="Przeciwnie do wsk. zegara" />
 	</rows>
 	<rows name="edit_avatar_spin_cw">
-		<columns name="lst_action" tool_tip="Obrót kamery wokół awatara zgodnie z ruchem wskazówek zegara." value="Obrót kamery w lewo" />
+		<columns name="lst_action" tool_tip="Obrót kamery wokół awatara zgodnie z ruchem wskazówek zegara." value="Zgodnie ze wsk. zegara" />
 	</rows>
 	<rows name="edit_avatar_spin_over">
 		<columns name="lst_action" tool_tip="Obrót kamery ponad awatarem" value="Obrót kamery w górę" />

@@ -32,6 +32,7 @@
 
 #include "llfloater.h"
 #include <string>
+#include <vector>
 
 class LLTextBox;
 
@@ -43,6 +44,50 @@ public:
 
     bool postBuild() override;
     void onOpen(const LLSD& key) override;
+
+    // [S24] keyboard: digits, the four operators, '.', '=' / Enter, '%', 'c' (clear) and Backspace
+    bool handleUnicodeCharHere(llwchar uni_char) override;
+    bool handleKeyHere(KEY key, MASK mask) override;
+
+    // [S24] the keypad, driven by the custom-drawn view and the keyboard. Ids: "0".."9", ".", "ac", "del", "+", "-",
+    // "*", "/", "=", "pct", "rate", "lind", "pi", "neg", "rnd", "sq", "sqrt", "disp".
+    void pressKey(const std::string& id);
+
+    // [S24] what the view draws
+    const std::string& vfdText() const { return mVfdString; }
+    const std::string& noteText() const { return mNote; }
+    std::string exprLine() const;
+    char pendingOp() const { return mPendingOp; }
+    S32 vfdColorIndex() const { return mVfdColorIndex; }
+    static LLColor4 vfdColor(S32 index);
+
+    // [S24] a key to draw lit for a moment (set by the keyboard path as well as by clicks)
+    // [S24] grows or shrinks the window downward by dh pixels (the top edge stays put); used when the tape or the
+    // compact layout is switched so the keypad keeps its size
+    void resizeBy(S32 dh);
+
+    void flashKey(const std::string& id);
+    bool isKeyFlashing(const std::string& id) const;
+
+    // [S24] session tape of finished calculations; clicking a line brings its result back as the entry
+    struct TapeLine
+    {
+        std::string expr;
+        std::string result;
+        F64 value = 0.0;
+    };
+    const std::vector<TapeLine>& tape() const { return mTape; }
+    void useTapeLine(size_t index);
+    void clearTape();
+
+    // [S24] unit conversions applied to the number on the display. The L$ pair follows the live rate.
+    static U32 convCount();
+    static void convLabels(U32 index, bool reverse, std::string& from, std::string& to);
+    void convert(U32 index, bool reverse);
+
+    // [S24] the L$ per US$ rate shown on the display, and whether this session has fetched it from the feed
+    static F32 rateUsd();
+    static bool rateIsLive();
 
 private:
     // Fetches the public, unauthenticated SL "exchange_rate" data feed once
@@ -114,7 +159,14 @@ private:
     void refreshDisplay();
     void setVFD(const std::string& text);
 
-    LLTextBox* mVfdText = nullptr;
+    std::string mVfdString = "0";   // what the result line shows
+    std::string mNote;              // one line under it: what the last function or conversion did
+    std::string mLastExpr;          // the finished expression, shown above the result until the next entry
+    std::vector<TapeLine> mTape;
+    std::string mFlashId;
+    F64 mFlashUntil = 0.0;
+
+    void pushTape(const std::string& expr, F64 value);
 
     // Classic "last operator wins" four-function logic (no operator
     // precedence) - matches how a real pocket calculator behaves, not a

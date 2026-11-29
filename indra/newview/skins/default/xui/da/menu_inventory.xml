@@ -1,86 +1,86 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="Del" name="Share"/>
-	<menu_item_call label="Køb" name="Task Buy"/>
-	<menu_item_call label="åben" name="Task Open"/>
-	<menu_item_call label="Afspil" name="Task Play"/>
-	<menu_item_call label="Egenskaber" name="Task Properties"/>
-	<menu_item_call label="Omdøb" name="Task Rename"/>
-	<menu_item_call label="Slet" name="Task Remove"/>
-	<menu_item_call label="Tøm papirkurv" name="Empty Trash"/>
-	<menu_item_call label="Tøm &apos;Lost and found&apos;" name="Empty Lost And Found"/>
-	<menu_item_call label="Ny mappe" name="New Folder"/>
-	<menu_item_call label="Nyt script" name="New Script"/>
-	<menu_item_call label="Ny note" name="New Note"/>
-	<menu_item_call label="Ny bevægelse" name="New Gesture"/>
+	<menu_item_call label="Del" name="Share" />
+	<menu_item_call label="Køb" name="Task Buy" />
+	<menu_item_call label="åben" name="Task Open" />
+	<menu_item_call label="Afspil" name="Task Play" />
+	<menu_item_call label="Egenskaber" name="Task Properties" />
+	<menu_item_call label="Omdøb" name="Task Rename" />
+	<menu_item_call label="Slet" name="Task Remove" />
+	<menu_item_call label="Tøm papirkurv" name="Empty Trash" />
+	<menu_item_call label="Tøm 'Lost and found'" name="Empty Lost And Found" />
+	<menu_item_call label="Ny mappe" name="New Folder" />
+	<menu_item_call label="Nyt script" name="New Script" />
+	<menu_item_call label="Ny note" name="New Note" />
+	<menu_item_call label="Ny bevægelse" name="New Gesture" />
 	<menu label="Nyt tøj" name="New Clothes">
-		<menu_item_call label="Ny trøje" name="New Shirt"/>
-		<menu_item_call label="Nye bukser" name="New Pants"/>
-		<menu_item_call label="Nye sko" name="New Shoes"/>
-		<menu_item_call label="Nye strømper" name="New Socks"/>
-		<menu_item_call label="Ny jakke" name="New Jacket"/>
-		<menu_item_call label="Ny nederdel" name="New Skirt"/>
-		<menu_item_call label="Nye handsker" name="New Gloves"/>
-		<menu_item_call label="Ny undertrøje" name="New Undershirt"/>
-		<menu_item_call label="Nye underbukser" name="New Underpants"/>
-		<menu_item_call label="Nyt alpha lag" name="New Alpha Mask"/>
-		<menu_item_call label="Ny tatovering" name="New Tattoo"/>
-		<menu_item_call label="Ny fysik" name="New Physics"/>
+		<menu_item_call label="Ny trøje" name="New Shirt" />
+		<menu_item_call label="Nye bukser" name="New Pants" />
+		<menu_item_call label="Nye sko" name="New Shoes" />
+		<menu_item_call label="Nye strømper" name="New Socks" />
+		<menu_item_call label="Ny jakke" name="New Jacket" />
+		<menu_item_call label="Ny nederdel" name="New Skirt" />
+		<menu_item_call label="Nye handsker" name="New Gloves" />
+		<menu_item_call label="Ny undertrøje" name="New Undershirt" />
+		<menu_item_call label="Nye underbukser" name="New Underpants" />
+		<menu_item_call label="Nyt alpha lag" name="New Alpha Mask" />
+		<menu_item_call label="Ny tatovering" name="New Tattoo" />
+		<menu_item_call label="Ny fysik" name="New Physics" />
 	</menu>
 	<menu label="Nye kropsdele" name="New Body Parts">
-		<menu_item_call label="Ny figur" name="New Shape"/>
-		<menu_item_call label="Nyt hud" name="New Skin"/>
-		<menu_item_call label="Nyt hår" name="New Hair"/>
-		<menu_item_call label="Nye øjne" name="New Eyes"/>
+		<menu_item_call label="Ny figur" name="New Shape" />
+		<menu_item_call label="Nyt hud" name="New Skin" />
+		<menu_item_call label="Nyt hår" name="New Hair" />
+		<menu_item_call label="Nye øjne" name="New Eyes" />
 	</menu>
 	<menu label="Ændre type" name="Change Type">
-		<menu_item_call label="Standard" name="Default"/>
-		<menu_item_call label="Handsker" name="Gloves"/>
-		<menu_item_call label="Jakke" name="Jacket"/>
-		<menu_item_call label="Bukser" name="Pants"/>
-		<menu_item_call label="Kropsbygning" name="Shape"/>
-		<menu_item_call label="Sko" name="Shoes"/>
-		<menu_item_call label="Trøje" name="Shirt"/>
-		<menu_item_call label="Nederdel" name="Skirt"/>
-		<menu_item_call label="Underbukser" name="Underpants"/>
-		<menu_item_call label="Undertrøje" name="Undershirt"/>
+		<menu_item_call label="Standard" name="Default" />
+		<menu_item_call label="Handsker" name="Gloves" />
+		<menu_item_call label="Jakke" name="Jacket" />
+		<menu_item_call label="Bukser" name="Pants" />
+		<menu_item_call label="Kropsbygning" name="Shape" />
+		<menu_item_call label="Sko" name="Shoes" />
+		<menu_item_call label="Trøje" name="Shirt" />
+		<menu_item_call label="Nederdel" name="Skirt" />
+		<menu_item_call label="Underbukser" name="Underpants" />
+		<menu_item_call label="Undertrøje" name="Undershirt" />
 	</menu>
-	<menu_item_call label="Teleport" name="Landmark Open"/>
-	<menu_item_call label="åben" name="Animation Open"/>
-	<menu_item_call label="åben" name="Sound Open"/>
-	<menu_item_call label="Erstat påklædning" name="Replace Outfit"/>
-	<menu_item_call label="Tilføj til påklædning" name="Add To Outfit"/>
-	<menu_item_call label="Slet ting" name="Purge Item"/>
-	<menu_item_call label="Genskab ting" name="Restore Item"/>
-	<menu_item_call label="åben" name="Open"/>
-	<menu_item_call label="Åben original" name="Open Original"/>
-	<menu_item_call label="Egenskaber" name="Properties"/>
-	<menu_item_call label="Omdøb" name="Rename"/>
-	<menu_item_call label="Kopiér asset UUID" name="Copy Asset UUID"/>
-	<menu_item_call label="Kopiér" name="Copy"/>
-	<menu_item_call label="Indsæt" name="Paste"/>
-	<menu_item_call label="Sæt ind som link" name="Paste As Link"/>
-	<menu_item_call label="Slet" name="Remove Link"/>
-	<menu_item_call label="Slet" name="Delete"/>
-	<menu_item_call label="Slet systemfolder" name="Delete System Folder"/>
-	<menu_item_call label="start konference chat" name="Conference Chat Folder"/>
-	<menu_item_call label="Afspil" name="Sound Play"/>
-	<menu_item_call label="Om landemærke" name="About Landmark"/>
-	<menu_item_call label="Afspil i verden" name="Animation Play"/>
-	<menu_item_call label="Afspil lokalt" name="Animation Audition"/>
-	<menu_item_call label="Send privat besked (IM)" name="Send Instant Message"/>
-	<menu_item_call label="Tilbyd teleport..." name="Offer Teleport..."/>
-	<menu_item_call label="start konference Chat" name="Conference Chat"/>
-	<menu_item_call label="Aktivér" name="Activate"/>
-	<menu_item_call label="Deaktivér" name="Deactivate"/>
-	<menu_item_call label="Gem som" name="Save As"/>
-	<menu_item_call label="Tag af dig selv" name="Detach From Yourself"/>
-	<menu_item_call label="Tag på" name="Wearable And Object Wear"/>
-	<menu label="Vedhæft" name="Attach To"/>
-	<menu label="Vedhæft til HUD" name="Attach To HUD"/>
+	<menu_item_call label="Teleport" name="Landmark Open" />
+	<menu_item_call label="åben" name="Animation Open" />
+	<menu_item_call label="åben" name="Sound Open" />
+	<menu_item_call label="Erstat påklædning" name="Replace Outfit" />
+	<menu_item_call label="Tilføj til påklædning" name="Add To Outfit" />
+	<menu_item_call label="Slet ting" name="Purge Item" />
+	<menu_item_call label="Genskab ting" name="Restore Item" />
+	<menu_item_call label="åben" name="Open" />
+	<menu_item_call label="Åben original" name="Open Original" />
+	<menu_item_call label="Egenskaber" name="Properties" />
+	<menu_item_call label="Omdøb" name="Rename" />
+	<menu_item_call label="Kopiér asset UUID" name="Copy Asset UUID" />
+	<menu_item_call label="Kopiér" name="Copy" />
+	<menu_item_call label="Indsæt" name="Paste" />
+	<menu_item_call label="Sæt ind som link" name="Paste As Link" />
+	<menu_item_call label="Slet" name="Remove Link" />
+	<menu_item_call label="Slet" name="Delete" />
+	<menu_item_call label="Slet systemfolder" name="Delete System Folder" />
+	<menu_item_call label="start konference chat" name="Conference Chat Folder" />
+	<menu_item_call label="Afspil" name="Sound Play" />
+	<menu_item_call label="Om landemærke" name="About Landmark" />
+	<menu_item_call label="Afspil i verden" name="Animation Play" />
+	<menu_item_call label="Afspil lokalt" name="Animation Audition" />
+	<menu_item_call label="Send privat besked (IM)" name="Send Instant Message" />
+	<menu_item_call label="Tilbyd teleport..." name="Offer Teleport..." />
+	<menu_item_call label="start konference Chat" name="Conference Chat" />
+	<menu_item_call label="Aktivér" name="Activate" />
+	<menu_item_call label="Deaktivér" name="Deactivate" />
+	<menu_item_call label="Gem som" name="Save As" />
+	<menu_item_call label="Tag af dig selv" name="Detach From Yourself" />
+	<menu_item_call label="Tag på" name="Wearable And Object Wear" />
+	<menu label="Vedhæft" name="Attach To" />
+	<menu label="Vedhæft til HUD" name="Attach To HUD" />
 	<menu_item_call label="Berør" name="Attachment Touch" />
-	<menu_item_call label="Redigér" name="Wearable Edit"/>
-	<menu_item_call label="Tilføj" name="Wearable Add"/>
-	<menu_item_call label="Tag af" name="Take Off"/>
-	<menu_item_call label="--ingen valg--" name="--no options--"/>
-</menu>
+	<menu_item_call label="Redigér" name="Wearable Edit" />
+	<menu_item_call label="Tilføj" name="Wearable Add" />
+	<menu_item_call label="Tag af" name="Take Off" />
+	<menu_item_call label="--ingen valg--" name="--no options--" />
+<menu_item_call name="Marketplace Activate" label="Aktivér" /><menu_item_call name="Marketplace Deactivate" label="Deaktivér" /><menu_item_call name="New Listing Folder" label="Ny mappe" /><menu_item_call name="New Outfit Folder" label="Ny mappe" /><menu_item_call name="Find Original" label="Find original" /><menu_item_call name="Copy UUID" label="Kopiér UUID" /><menu_item_call name="open_in_current_window" label="Åbn" /><menu_item_call name="Cut" label="Klip" /><menu_item_call name="url_copy" label="Kopiér SLurl" /><menu_item_call name="show_on_map" label="Vis på kort" /><menu_item_call name="PlayGesture" label="Afspil" /><menu name="create_new" label="Opret ny"><menu_item_call name="New Folder" label="Ny mappe" /><menu_item_call name="New Script" label="Nyt script" /><menu_item_call name="New Note" label="Ny note" /><menu_item_call name="New Gesture" label="Ny bevægelse" /><menu name="New Clothes" label="Nyt tøj"><menu_item_call name="New Shirt" label="Ny trøje" /><menu_item_call name="New Pants" label="Nye bukser" /><menu_item_call name="New Shoes" label="Nye sko" /><menu_item_call name="New Socks" label="Nye strømper" /><menu_item_call name="New Jacket" label="Ny jakke" /><menu_item_call name="New Skirt" label="Ny nederdel" /><menu_item_call name="New Gloves" label="Nye handsker" /><menu_item_call name="New Undershirt" label="Ny undertrøje" /><menu_item_call name="New Underpants" label="Nye underbukser" /><menu_item_call name="New Tattoo" label="Ny tatovering" /><menu_item_call name="New Physics" label="Ny fysik" /><menu_item_call name="New Alpha Mask" label="Ny alfamaske" /><menu_item_call name="New Universal" label="Ny universal" /></menu><menu name="New Body Parts" label="Nye kropsdele"><menu_item_call name="New Shape" label="Ny kropsbygning" /><menu_item_call name="New Skin" label="Ny hud" /><menu_item_call name="New Hair" label="Nyt hår" /><menu_item_call name="New Eyes" label="Nye øjne" /></menu><menu_item_call name="New Material" label="Nyt materiale" /><menu name="New Settings" label="Nye indstillinger"><menu_item_call name="New Sky" label="Ny himmel" /><menu_item_call name="New Water" label="Nyt vand" /><menu_item_call name="New Day Cycle" label="Ny dagcyklus" /></menu></menu><menu name="upload_options" label="Upload til denne mappe"><menu_item_call name="Upload Sound" label="Lyd (L$[COST])..." /><menu_item_call name="Upload Image" label="Billede..." /><menu_item_call name="Upload Animation" label="Animation (L$[COST])..." /><menu_item_call name="Upload Model" label="Model..." /><menu_item_call name="Upload Material" label="Materiale..." /><menu_item_call name="Bulk Upload Files" label="Flere filer..." /><menu_item_call name="Bulk Upload Folder" label="Mappe..." /></menu><menu_item_call name="Marketplace Create Listing" label="Opret opslag" /><menu_item_call name="Marketplace Associate Listing" label="Tilknyt opslag" /><menu_item_call name="Marketplace Get Listing" label="Hent (opdatér) opslag" /><menu_item_call name="Marketplace Check Listing" label="Kontrollér for fejl" /><menu_item_call name="Marketplace Edit Listing" label="Redigér opslag" /><menu_item_call name="Marketplace List" label="Sæt til salg" /><menu_item_call name="Marketplace Unlist" label="Fjern fra salg" /><menu_item_call name="New Outfit" label="Nyt sæt" /><menu_item_call name="Remove From Outfit" label="Tag mappens genstande af" /><menu_item_call name="Copy outfit list to clipboard" label="Kopiér liste over sæt til udklipsholder" /><menu_item_call name="thumbnail" label="Billede..." /><menu_item_call name="Show in Main Panel" label="Vis i hovedpanelet" /><menu_item_call name="open_in_new_window" label="Åbn i nyt vindue" /><menu_item_call name="Replace Links" label="Erstat links" /><menu_item_call name="Request Teleport..." label="Anmod om teleport..." /><menu_item_call name="Save Selected As" label="Gem valgte som" /><menu_item_call name="Settings Apply Local" label="Anvend kun på mig selv" /><menu_item_call name="Settings Apply Parcel" label="Anvend på parcel" /><menu_item_call name="New folder from selected" label="Opret mappe af valgte" /><menu_item_call name="Ungroup folder items" label="Opløs mappens gruppering" /><menu_item_call name="Add to Favorites" label="Føj til favoritter" /><menu_item_call name="Remove from Favorites" label="Fjern fra favoritter" /><menu name="upload_def" label="Brug som standard til"><menu_item_check name="Image uploads" label="Upload af billeder" /><menu_item_check name="Sound uploads" label="Upload af lyde" /><menu_item_check name="Animation uploads" label="Upload af animationer" /><menu_item_check name="Model uploads" label="Upload af modeller" /><menu_item_check name="PBR uploads" label="Upload af PBR-materialer" /></menu><menu_item_call name="Marketplace Copy" label="Kopiér til Marketplace-opslag" /><menu_item_call name="Marketplace Move" label="Flyt til Marketplace-opslag" /></menu>

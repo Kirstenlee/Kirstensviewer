@@ -24,18 +24,21 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
 
 #include "kvblackjack.h"
 
+#include "DXRender2DUtils.h"
+#include "kvgamedraw.h"
 #include "llagent.h"
 #include "llaudioengine.h"
-#include "llbutton.h"
 #include "lldir.h"
-#include "lliconctrl.h"
-#include "lllineeditor.h"
+#include "llfocusmgr.h"
+#include "llfontdx.h"
+#include "lllocalcliprect.h"
 #include "llrand.h"
 #include "llsdserialize.h"
-#include "lltextbox.h"
+#include "lltimer.h"
 #include "llviewercontrol.h"
 
 namespace
@@ -49,30 +52,7 @@ namespace
         return gDirUtilp->getExpandedFilename(LL_PATH_USER_SETTINGS, "kv_blackjack_best.xml");
     }
 
-    // S24: card face/back textures live in newview/skins/default/textures/cards/
-    // and are deliberately NOT registered in textures.xml - that file's own
-    // header comment confirms an unregistered image can be referenced directly
-    // by its path relative to the textures directory, which is all 53 of these
-    // need (no atlas, no preload tuning; this floater is opened rarely and the
-    // images are tiny).
-    const char* kCardBack = "cards/Back.png";
-
     const F32 SOUND_GAIN = 1.0f;
-}
-
-std::string KVFloaterBlackjack::Card::iconName() const
-{
-    static const char* const kRanks[] =
-    {
-        "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"
-    };
-    static const char* const kSuits[] = { "S", "H", "D", "C" };
-
-    std::string name = "cards/";
-    name += kRanks[rank];
-    name += kSuits[suit];
-    name += ".png";
-    return name;
 }
 
 KVFloaterBlackjack::KVFloaterBlackjack(const LLSD& key)
@@ -86,47 +66,8 @@ KVFloaterBlackjack::~KVFloaterBlackjack()
 
 bool KVFloaterBlackjack::postBuild()
 {
-    mBankrollText = getChild<LLTextBox>("bankroll_text");
-    mBetText = getChild<LLTextBox>("bet_text");
-    mStatusText = getChild<LLTextBox>("status_text");
-    mPlayerValueText = getChild<LLTextBox>("player_value_text");
-    mDealerValueText = getChild<LLTextBox>("dealer_value_text");
-    mBestScoreText = getChild<LLTextBox>("best_score_text");
-
-    mBetUpBtn = getChild<LLButton>("bet_up_btn");
-    mBetUpBtn->setClickedCallback(boost::bind(&KVFloaterBlackjack::onBetUp, this));
-
-    mBetDownBtn = getChild<LLButton>("bet_down_btn");
-    mBetDownBtn->setClickedCallback(boost::bind(&KVFloaterBlackjack::onBetDown, this));
-
-    mDealBtn = getChild<LLButton>("deal_btn");
-    mDealBtn->setClickedCallback(boost::bind(&KVFloaterBlackjack::onDealClicked, this));
-
-    mHitBtn = getChild<LLButton>("hit_btn");
-    mHitBtn->setClickedCallback(boost::bind(&KVFloaterBlackjack::onHitClicked, this));
-
-    mStandBtn = getChild<LLButton>("stand_btn");
-    mStandBtn->setClickedCallback(boost::bind(&KVFloaterBlackjack::onStandClicked, this));
-
-    mDoubleBtn = getChild<LLButton>("double_btn");
-    mDoubleBtn->setClickedCallback(boost::bind(&KVFloaterBlackjack::onDoubleClicked, this));
-
-    mCashOutBtn = getChild<LLButton>("cashout_btn");
-    mCashOutBtn->setClickedCallback(boost::bind(&KVFloaterBlackjack::onCashOutClicked, this));
-
-    for (S32 i = 0; i < MAX_SLOTS; ++i)
-    {
-        mDealerSlots[i] = getChild<LLIconCtrl>(llformat("dealer_slot_%d", i));
-        mPlayerSlots[i] = getChild<LLIconCtrl>(llformat("player_slot_%d", i));
-        mDealerSlots[i]->setVisible(false);
-        mPlayerSlots[i]->setVisible(false);
-    }
-
     loadBestScore();
-    updateBankrollAndBetText();
-    setStatus("Press Deal to start a hand.");
-    updateButtonStates();
-
+    setStatus(kvtr("Press Deal to start a hand."));
     return LLFloater::postBuild();
 }
 
@@ -210,7 +151,6 @@ void KVFloaterBlackjack::onBetUp()
         return;
     }
     mBet = llclamp(mBet + 5, 5, mBankroll);
-    updateBankrollAndBetText();
 }
 
 void KVFloaterBlackjack::onBetDown()
@@ -220,7 +160,6 @@ void KVFloaterBlackjack::onBetDown()
         return;
     }
     mBet = llclamp(mBet - 5, 5, mBankroll);
-    updateBankrollAndBetText();
 }
 
 void KVFloaterBlackjack::onDealClicked()
@@ -258,27 +197,23 @@ void KVFloaterBlackjack::dealInitial()
     {
         // Naturals resolve immediately, no hit/stand offered.
         mStage = Stage::DealerTurn;
-        renderHands(false);
         if (player_bj && dealer_bj)
         {
-            settleHand("Push - both blackjack.", mHandBet, nullptr);
+            settleHand(kvtr("Push - both blackjack."), mHandBet, nullptr);
         }
         else if (player_bj)
         {
             S32 payout = mHandBet + (mHandBet * 3) / 2; // stake back + 3:2
-            settleHand(llformat("Blackjack! You win %d.", (mHandBet * 3) / 2), payout, "UISndMoneyChangeUp");
+            settleHand(kvtrf("Blackjack! You win [AMOUNT].", { { "[AMOUNT]", llformat("%d", (mHandBet * 3) / 2) } }), payout, "UISndMoneyChangeUp");
         }
         else
         {
-            settleHand("Dealer has blackjack. You lose.", 0, "UISndInvalidOp");
+            settleHand(kvtr("Dealer has blackjack. You lose."), 0, "UISndInvalidOp");
         }
         return;
     }
 
-    updateBankrollAndBetText();
-    setStatus("Your move: hit, stand, or double.");
-    renderHands(true);
-    updateButtonStates();
+    setStatus(kvtr("Your move: hit, stand, or double."));
 }
 
 void KVFloaterBlackjack::onHitClicked()
@@ -293,14 +228,11 @@ void KVFloaterBlackjack::onHitClicked()
     if (isBust(mPlayerHand))
     {
         mStage = Stage::DealerTurn;
-        renderHands(false);
-        settleHand("Bust! You lose.", 0, "UISndInvalidOp");
+        settleHand(kvtr("Bust! You lose."), 0, "UISndInvalidOp");
         return;
     }
 
-    renderHands(true);
-    setStatus("Your move: hit, stand, or double.");
-    updateButtonStates();
+    setStatus(kvtr("Your move: hit, stand, or double."));
 }
 
 void KVFloaterBlackjack::onStandClicked()
@@ -315,7 +247,7 @@ void KVFloaterBlackjack::onStandClicked()
 
 void KVFloaterBlackjack::onDoubleClicked()
 {
-    // Only ever enabled (see updateButtonStates()) on exactly two cards
+    // Only ever enabled (see the table's button states) on exactly two cards
     // with enough bankroll to cover the extra stake.
     if (mStage != Stage::PlayerTurn || mPlayerHand.size() != 2 || mBankroll < mHandBet)
     {
@@ -331,8 +263,7 @@ void KVFloaterBlackjack::onDoubleClicked()
     if (isBust(mPlayerHand))
     {
         mStage = Stage::DealerTurn;
-        renderHands(false);
-        settleHand("Bust on double! You lose.", 0, "UISndInvalidOp");
+        settleHand(kvtr("Bust on double! You lose."), 0, "UISndInvalidOp");
         return;
     }
 
@@ -350,48 +281,43 @@ void KVFloaterBlackjack::onCashOutClicked()
         return;
     }
     noteBankrollForBestScore();
-    setStatus(llformat("Cashed out at %d. New stake: 500.", mBankroll));
+    setStatus(kvtrf("Cashed out at [AMOUNT]. New stake: 500.", { { "[AMOUNT]", llformat("%d", mBankroll) } }));
     mBankroll = 500;
     mBet = llmin(mBet, mBankroll);
     playSound("UISndMoneyChangeUp");
-    updateBankrollAndBetText();
-    updateButtonStates();
 }
 
 void KVFloaterBlackjack::resolveDealerAndSettle()
 {
-    // S24: no reveal-delay timer here - the earlier console-text design
-    // used a tick-based pause for drama, but this is a real floater with
-    // real card art; the dealer's hand resolves in one call and the player
-    // sees the final table immediately. Nothing about the result depends
-    // on wall-clock time, so there is nothing to desync by not animating it.
+    // S24: no reveal-delay timer here: the dealer's hand resolves in one
+    // call and the player sees the final table immediately. Nothing about the
+    // result depends on wall-clock time, so there is nothing to desync by not
+    // animating it.
     while (handValue(mDealerHand) < 17)
     {
         mDealerHand.push_back(drawCard());
     }
-
-    renderHands(false);
 
     S32 player_total = handValue(mPlayerHand);
     S32 dealer_total = handValue(mDealerHand);
 
     if (dealer_total > 21)
     {
-        settleHand(llformat("Dealer busts with %d. You win %d.", dealer_total, mHandBet),
+        settleHand(kvtrf("Dealer busts with [TOTAL]. You win [AMOUNT].", { { "[TOTAL]", llformat("%d", dealer_total) }, { "[AMOUNT]", llformat("%d", mHandBet) } }),
                    mHandBet * 2, "UISndMoneyChangeUp");
     }
     else if (dealer_total > player_total)
     {
-        settleHand(llformat("Dealer wins, %d to %d.", dealer_total, player_total), 0, "UISndMoneyChangeDown");
+        settleHand(kvtrf("Dealer wins, [DEALER] to [YOU].", { { "[DEALER]", llformat("%d", dealer_total) }, { "[YOU]", llformat("%d", player_total) } }), 0, "UISndMoneyChangeDown");
     }
     else if (player_total > dealer_total)
     {
-        settleHand(llformat("You win, %d to %d.", player_total, dealer_total),
+        settleHand(kvtrf("You win, [YOU] to [DEALER].", { { "[YOU]", llformat("%d", player_total) }, { "[DEALER]", llformat("%d", dealer_total) } }),
                    mHandBet * 2, "UISndMoneyChangeUp");
     }
     else
     {
-        settleHand(llformat("Push at %d.", player_total), mHandBet, nullptr);
+        settleHand(kvtrf("Push at [TOTAL].", { { "[TOTAL]", llformat("%d", player_total) } }), mHandBet, nullptr);
     }
 }
 
@@ -407,10 +333,8 @@ void KVFloaterBlackjack::settleHand(const std::string& resultText, S32 bankrollD
     {
         playSound(sound);
     }
-    setStatus(resultText + "  (Deal for another hand.)");
+    setStatus(kvtrf("[RESULT]  (Deal for another hand.)", { { "[RESULT]", resultText } }));
     checkBroke();
-    updateBankrollAndBetText();
-    updateButtonStates();
 }
 
 void KVFloaterBlackjack::checkBroke()
@@ -418,7 +342,7 @@ void KVFloaterBlackjack::checkBroke()
     if (mBankroll <= 0)
     {
         mBankroll = 500;
-        setStatus("Broke! Bankroll reset to 500.");
+        setStatus(kvtr("Broke! Bankroll reset to 500."));
     }
 }
 
@@ -469,80 +393,6 @@ void KVFloaterBlackjack::saveBestScore()
     LLSDSerialize::toXML(root, out);
 }
 
-void KVFloaterBlackjack::renderHands(bool hideDealerHole)
-{
-    renderRow(mDealerHand, mDealerSlots, hideDealerHole);
-    renderRow(mPlayerHand, mPlayerSlots, false);
-
-    if (mDealerValueText)
-    {
-        mDealerValueText->setText(hideDealerHole
-            ? LLStringExplicit(llformat("Dealer shows %d", llmin(mDealerHand.empty() ? 0 : mDealerHand[0].rank, 10)))
-            : LLStringExplicit(llformat("Dealer: %d", handValue(mDealerHand))));
-    }
-    if (mPlayerValueText)
-    {
-        mPlayerValueText->setText(LLStringExplicit(llformat("You: %d", handValue(mPlayerHand))));
-    }
-}
-
-void KVFloaterBlackjack::renderRow(const std::vector<Card>& hand, LLIconCtrl* const* slots, bool hideLast)
-{
-    for (S32 i = 0; i < MAX_SLOTS; ++i)
-    {
-        if (!slots[i])
-        {
-            continue;
-        }
-        if (i >= (S32)hand.size())
-        {
-            slots[i]->setVisible(false);
-            continue;
-        }
-        bool hide_this_one = hideLast && (i == (S32)hand.size() - 1);
-        slots[i]->setValue(LLSD(hide_this_one ? std::string(kCardBack) : hand[i].iconName()));
-        slots[i]->setVisible(true);
-    }
-}
-
-void KVFloaterBlackjack::updateBankrollAndBetText()
-{
-    if (mBankrollText)
-    {
-        mBankrollText->setText(LLStringExplicit(llformat("Bankroll: %d", mBankroll)));
-    }
-    if (mBetText)
-    {
-        mBetText->setText(LLStringExplicit(llformat("Bet: %d", mBet)));
-    }
-    if (mBestScoreText)
-    {
-        mBestScoreText->setText(LLStringExplicit(llformat("Best: %d", mBestScore)));
-    }
-}
-
-void KVFloaterBlackjack::updateButtonStates()
-{
-    bool betting = (mStage == Stage::Betting);
-    bool playing = (mStage == Stage::PlayerTurn);
-
-    if (mDealBtn) mDealBtn->setEnabled(betting && mBankroll > 0);
-    if (mBetUpBtn) mBetUpBtn->setEnabled(betting);
-    if (mBetDownBtn) mBetDownBtn->setEnabled(betting);
-    if (mCashOutBtn) mCashOutBtn->setEnabled(betting);
-    if (mHitBtn) mHitBtn->setEnabled(playing);
-    if (mStandBtn) mStandBtn->setEnabled(playing);
-    if (mDoubleBtn) mDoubleBtn->setEnabled(playing && mPlayerHand.size() == 2 && mBankroll >= mHandBet);
-}
-
-void KVFloaterBlackjack::setStatus(const std::string& text)
-{
-    if (mStatusText)
-    {
-        mStatusText->setText(LLStringExplicit(text));
-    }
-}
-
 void KVFloaterBlackjack::playSound(const char* settingsName)
 {
     if (!gAudiop)
@@ -554,4 +404,223 @@ void KVFloaterBlackjack::playSound(const char* settingsName)
     {
         gAudiop->triggerSound(sound_id, gAgent.getID(), SOUND_GAIN, LLAudioEngine::AUDIO_TYPE_UI);
     }
+}
+
+// +--------------------------------------------------------------------------+
+// | THE TABLE                                                                |
+// |                                                                          |
+// | One view draws the whole window: the readouts, the terminal status line, |
+// | the baize with both hands and the buttons. The floater above holds the   |
+// | game; this only reads it and sends the clicks back.                      |
+// +--------------------------------------------------------------------------+
+
+namespace
+{
+    enum Act { A_DEAL = 1, A_HIT, A_STAND, A_DOUBLE, A_CASH, A_BETUP, A_BETDOWN, A_DISP };
+
+    struct Hit
+    {
+        LLRect rect;
+        S32 act = 0;
+    };
+}
+
+class KVBlackjackView : public LLView
+{
+public:
+    struct Params : public LLInitParam::Block<Params, LLView::Params>
+    {
+        Params() {}
+    };
+
+    void draw() override;
+    bool handleMouseDown(S32 x, S32 y, MASK mask) override;
+    bool handleMouseUp(S32 x, S32 y, MASK mask) override;
+    bool handleHover(S32 x, S32 y, MASK mask) override;
+    void onMouseLeave(S32 x, S32 y, MASK mask) override;
+
+protected:
+    friend class LLUICtrlFactory;
+    KVBlackjackView(const Params& p) : LLView(p) {}
+
+private:
+    bool over(const LLRect& r) const { return mInside && r.pointInRect(mMouseX, mMouseY); }
+    bool lit(const LLRect& r) const { return over(r) && LLTimer::getElapsedSeconds() - mPressAt < (mPressed ? 2.0 : 0.18); }
+    // a button: drawn in its state, and clickable only when enabled
+    void button(const LLRect& r, const std::string& label, bool enabled, S32 act);
+    // a number that glows, for the hand totals
+    void glowNumber(const std::string& value, S32 x, S32 y);
+    void drawHand(const std::vector<KVFloaterBlackjack::Card>& hand, const LLRect& baize, S32 top_offset, bool hide_last);
+
+    kvui::TextList mText;
+    LLColor4 mA, mB;
+    std::vector<Hit> mHits;
+    S32 mMouseX = -1;
+    S32 mMouseY = -1;
+    bool mInside = false;
+    bool mPressed = false;
+    F64 mPressAt = -10.0;
+};
+
+static LLDefaultChildRegistry::Register<KVBlackjackView> r("kv_blackjack_view");
+
+void KVBlackjackView::button(const LLRect& r, const std::string& label, bool enabled, S32 act)
+{
+    kvgame::drawCutButton(mText, r, label, mA, enabled, enabled && over(r), enabled && lit(r));
+    if (enabled)
+    {
+        Hit h;
+        h.rect = r;
+        h.act = act;
+        mHits.push_back(h);
+    }
+}
+
+void KVBlackjackView::glowNumber(const std::string& value, S32 x, S32 y)
+{
+    LLFontDX* huge = LLFontDX::getFontSansSerifHuge();
+    kvui::addText(mText, value, huge, x - 1, y, kvui::withAlpha(mA, 0.25f), LLFontDX::RIGHT, LLFontDX::TOP);
+    kvui::addText(mText, value, huge, x + 1, y, kvui::withAlpha(mA, 0.25f), LLFontDX::RIGHT, LLFontDX::TOP);
+    kvui::addText(mText, value, huge, x, y, mA, LLFontDX::RIGHT, LLFontDX::TOP);
+}
+
+// one hand in a row of 60 x 88 cards, 64 pixels apart; the last card of the dealer's hand shows its back while the hand is played
+void KVBlackjackView::drawHand(const std::vector<KVFloaterBlackjack::Card>& hand, const LLRect& baize, S32 top_offset, bool hide_last)
+{
+    const S32 shown = std::min((S32)hand.size(), (S32)KVFloaterBlackjack::MAX_SLOTS);
+    for (S32 i = 0; i < shown; ++i)
+    {
+        const S32 x = baize.mLeft + 14 + i * 64;
+        const LLRect r(x, baize.mTop - top_offset, x + 60, baize.mTop - top_offset - 88);
+        // the skin's card pictures, as the old table used
+        if (hide_last && i == (S32)hand.size() - 1) { kvgame::drawCardBackImage(r); }
+        else { kvgame::drawCardImage(r, hand[i].rank, hand[i].suit, false, false); }
+    }
+}
+
+void KVBlackjackView::draw()
+{
+    KVFloaterBlackjack* game = getParentByType<KVFloaterBlackjack>();
+    if (!game)
+    {
+        LLView::draw();
+        return;
+    }
+    kvgame::accents(mA, mB);
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    const LLRect rect = getLocalRect();
+    const S32 W = rect.getWidth();
+    const S32 H = rect.getHeight();
+    mHits.clear();
+
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    kvui::softBackdrop(rect, kvgame::kInk, mA, mB);
+    LLLocalClipRect clip(rect);
+
+    const bool betting = game->mStage == KVFloaterBlackjack::Stage::Betting;
+    const bool playing = game->mStage == KVFloaterBlackjack::Stage::PlayerTurn;
+
+    // the readouts and the cash out button
+    const S32 hud_top = H - 8;
+    // tall enough for the label and a readable value: two small lines and the padding
+    const S32 led_h = std::max(38, 2 * sm->getLineHeight() + 10);
+    kvgame::drawLed(mText, LLRect(12, hud_top, 12 + 118, hud_top - led_h), kvui::fitText(sm, kvtr("BANKROLL"), 118 - 14), llformat("%d", game->mBankroll), mA);
+    kvgame::drawLed(mText, LLRect(136, hud_top, 136 + 84, hud_top - led_h), kvui::fitText(sm, kvtr("BET"), 84 - 14), llformat("%d", game->mBet), mA);
+    kvgame::drawLed(mText, LLRect(226, hud_top, 226 + 96, hud_top - led_h), kvui::fitText(sm, kvtr("BEST"), 96 - 14), llformat("%d", game->mBestScore), mA);
+    button(LLRect(W - 12 - 86, hud_top - 7, W - 12, hud_top - 7 - 24), kvtr("Cash out"), betting, A_CASH);
+
+    // the terminal line, with the DISP chip at its right end
+    {
+        const std::string disp = kvgame::dispLabel();
+        const S32 cw = sm->getWidth(disp) + 20;
+        const S32 line_top = H - 46;
+        const LLRect chip(W - 12 - cw, line_top, W - 12, line_top - 20);
+        button(chip, disp, true, A_DISP);
+        kvgame::drawTerminal(mText, LLRect(12, line_top, chip.mLeft - 8, line_top - 20), game->mStatus, mA);
+    }
+
+    // the baize with the dealer's hand and yours
+    const LLRect baize(12, H - 68, 12 + 536, H - 68 - 252);
+    kvgame::drawBaize(baize, mA);
+    kvgame::drawBrackets(baize, mA);
+    kvui::addText(mText, kvtr("DEALER"), sm, baize.mLeft + 14, baize.mTop - 6, kvgame::kMute);
+    kvui::addText(mText, kvtr("YOU"), sm, baize.mLeft + 14, baize.mTop - 128, kvgame::kMute);
+    const bool hide_hole = playing;
+    drawHand(game->mDealerHand, baize, 24, hide_hole);
+    drawHand(game->mPlayerHand, baize, 146, false);
+    if (!game->mDealerHand.empty()) { glowNumber(hide_hole ? std::string("?") : llformat("%d", game->handValue(game->mDealerHand)), baize.mRight - 16, baize.mTop - 6); }
+    if (!game->mPlayerHand.empty()) { glowNumber(llformat("%d", game->handValue(game->mPlayerHand)), baize.mRight - 16, baize.mTop - 128); }
+
+    // the buttons under the table: Deal, Hit, Stand and Double together, and the bet steps at the right
+    const S32 row_top = baize.mBottom - 14;
+    const S32 bh = 26;
+    const bool can_double = playing && game->mPlayerHand.size() == 2 && game->mBankroll >= game->mHandBet;
+    {
+        const S32 widths[4] = { 70, 60, 60, 64 };
+        const S32 total = widths[0] + widths[1] + widths[2] + widths[3] + 3 * 8;
+        S32 x = (W - total) / 2;
+        button(LLRect(x, row_top, x + widths[0], row_top - bh), kvtr("Deal", "blackjack"), betting && game->mBankroll > 0, A_DEAL);
+        x += widths[0] + 8;
+        button(LLRect(x, row_top, x + widths[1], row_top - bh), kvtr("Hit", "blackjack"), playing, A_HIT);
+        x += widths[1] + 8;
+        button(LLRect(x, row_top, x + widths[2], row_top - bh), kvtr("Stand", "blackjack"), playing, A_STAND);
+        x += widths[2] + 8;
+        button(LLRect(x, row_top, x + widths[3], row_top - bh), kvtr("Double", "blackjack"), can_double, A_DOUBLE);
+    }
+    {
+        kvui::addText(mText, kvtr("BET"), sm, W - 12 - 30 - 6 - 30 - 8, row_top - bh / 2, kvgame::kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        button(LLRect(W - 12 - 30 - 6 - 30, row_top, W - 12 - 30 - 6, row_top - bh), "-", betting, A_BETDOWN);
+        button(LLRect(W - 12 - 30, row_top, W - 12, row_top - bh), "+", betting, A_BETUP);
+    }
+
+    kvui::flushText(mText);
+    LLView::draw();
+}
+
+bool KVBlackjackView::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    mPressed = true;
+    mPressAt = LLTimer::getElapsedSeconds();
+    mMouseX = x;
+    mMouseY = y;
+    KVFloaterBlackjack* game = getParentByType<KVFloaterBlackjack>();
+    for (auto it = mHits.rbegin(); it != mHits.rend(); ++it)
+    {
+        if (!it->rect.pointInRect(x, y)) { continue; }
+        if (!game) { return true; }
+        switch (it->act)
+        {
+        case A_DEAL: game->onDealClicked(); break;
+        case A_HIT: game->onHitClicked(); break;
+        case A_STAND: game->onStandClicked(); break;
+        case A_DOUBLE: game->onDoubleClicked(); break;
+        case A_CASH: game->onCashOutClicked(); break;
+        case A_BETUP: game->onBetUp(); break;
+        case A_BETDOWN: game->onBetDown(); break;
+        case A_DISP: kvgame::cycleTheme(); break;
+        default: break;
+        }
+        return true;
+    }
+    return LLView::handleMouseDown(x, y, mask);
+}
+
+bool KVBlackjackView::handleMouseUp(S32 x, S32 y, MASK mask)
+{
+    mPressed = false;
+    return LLView::handleMouseUp(x, y, mask);
+}
+
+bool KVBlackjackView::handleHover(S32 x, S32 y, MASK mask)
+{
+    mMouseX = x;
+    mMouseY = y;
+    mInside = true;
+    return true;
+}
+
+void KVBlackjackView::onMouseLeave(S32 x, S32 y, MASK mask)
+{
+    mInside = false;
+    LLView::onMouseLeave(x, y, mask);
 }

@@ -27,6 +27,8 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llscrollingpanelparam.h"
+#include "llviewercontrol.h"
+#include "DXRender2DUtils.h"
 #include "llviewerjointmesh.h"
 #include "llviewervisualparam.h"
 #include "llwearable.h"
@@ -87,8 +89,59 @@ LLScrollingPanelParam::LLScrollingPanelParam( const LLPanel::Params& panel_param
     mMoreBtn->setHeldDownCallback(LLScrollingPanelParam::onHintMaxHeldDown, this);
     mMoreBtn->setHeldDownDelay(PARAM_STEP_TIME_THRESHOLD);
 
+    mResetBtn = getChild<LLButton>("reset");
+    mResetBtn->setClickedCallback([this](LLUICtrl*, const LLSD&) { resetToSaved(); });
+    mFullHeight = getRect().getHeight();
+    for (LLView* child : *getChildList()) { mFullRects.emplace_back(child, child->getRect()); }
+
     setVisible(false);
     setBorderVisible( false );
+    applyCompact();
+}
+
+// [S24] the slider and its reset stay; the pictures, their buttons and captions go
+void LLScrollingPanelParam::applyCompact()
+{
+    const bool compact = gSavedSettings.getBOOL("KVAppearanceCompact");
+    if (compact == mCompact) { return; }
+    mCompact = compact;
+    LLView* slider = findChild<LLView>("param slider");
+    reshape(getRect().getWidth(), compact ? 26 : mFullHeight);
+    for (const auto& entry : mFullRects)
+    {
+        LLView* child = entry.first;
+        LLRect rect = entry.second;
+        const bool kept = child == slider || child == mResetBtn;
+        if (compact && kept) { rect.translate(0, 5 - rect.mBottom); }
+        child->setShape(rect);
+        if (!kept) { child->setVisible(!compact); }
+    }
+    if (mHintMin) { mHintMin->setAllowsUpdates(!compact && getVisible()); }
+    if (mHintMax) { mHintMax->setAllowsUpdates(!compact && getVisible()); }
+}
+
+void LLScrollingPanelParam::resetToSaved()
+{
+    F32 saved = 0.f;
+    if (!mWearable || !mAllowModify || !mWearable->getSavedVisualParamWeight(mParam->getID(), saved)) { return; }
+    mWearable->setVisualParamWeight(mParam->getID(), saved);
+    mWearable->writeToAvatar(gAgentAvatarp);
+    gAgentAvatarp->updateVisualParams();
+    updatePanel(mAllowModify);
+}
+
+// [S24] a slider moved from its saved value gets an amber edge and a button to put it back
+void LLScrollingPanelParam::markChanged()
+{
+    F32 saved = 0.f;
+    const bool changed = mWearable->getSavedVisualParamWeight(mParam->getID(), saved)
+        && fabsf(mWearable->getVisualParamWeight(mParam->getID()) - saved) > 0.001f;
+    mResetBtn->setVisible(changed && mAllowModify);
+    if (changed)
+    {
+        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        dx_rect_2d(0, mCompact ? 22 : 18, 4, 3, LLColor4(1.f, 0.706f, 0.329f, 1.f), true);
+    }
 }
 
 LLScrollingPanelParam::~LLScrollingPanelParam()
@@ -103,8 +156,11 @@ void LLScrollingPanelParam::updatePanel(bool allow_modify)
     }
     LLScrollingPanelParamBase::updatePanel(allow_modify);
 
-    mHintMin->requestUpdate( sUpdateDelayFrames++ );
-    mHintMax->requestUpdate( sUpdateDelayFrames++ );
+    if (!mCompact)
+    {
+        mHintMin->requestUpdate( sUpdateDelayFrames++ );
+        mHintMax->requestUpdate( sUpdateDelayFrames++ );
+    }
     mLessBtn->setEnabled(mAllowModify);
     mMoreBtn->setEnabled(mAllowModify);
 }
@@ -115,9 +171,9 @@ void LLScrollingPanelParam::setVisible( bool visible )
     {
         LLPanel::setVisible( visible );
         if (mHintMin)
-            mHintMin->setAllowsUpdates( visible );
+            mHintMin->setAllowsUpdates( visible && !mCompact );
         if (mHintMax)
-            mHintMax->setAllowsUpdates( visible );
+            mHintMax->setAllowsUpdates( visible && !mCompact );
 
         if( visible )
         {
@@ -133,6 +189,13 @@ void LLScrollingPanelParam::draw()
 {
     if( !mWearable )
     {
+        return;
+    }
+
+    markChanged();
+    if (mCompact)
+    {
+        LLPanel::draw();
         return;
     }
 

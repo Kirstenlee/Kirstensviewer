@@ -6,4 +6,4 @@
 		<texture_picker label="Tatuaż: dolny tułów" name="Lower Tattoo" tool_tip="Kliknij by wybrać grafikę" />
 		<color_swatch label="Kolor" name="Color/Tint" tool_tip="Kliknij aby wybrać kolor" />
 	</panel>
-</panel>
+<scroll_container name="avatar_tattoo_scroll"><panel name="avatar_tattoo_color_panel"><texture_picker name="Head Tattoo" label="Tatuaż głowy" tool_tip="Kliknij aby wybrać teksturę" /><texture_picker name="Upper Tattoo" label="Górny tatuaż" tool_tip="Kliknij aby wybrać teksturę" /><texture_picker name="Lower Tattoo" label="Dolny tatuaż" tool_tip="Kliknij aby wybrać teksturę" /><color_swatch name="Color/Tint" label="Kolor" tool_tip="Kliknij aby wybrać kolor" /></panel></scroll_container></panel>

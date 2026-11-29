@@ -1041,4 +1041,10 @@
   <color
     name="ChatSelfMentionHighlight"
     value="0.85 0.75 0.40 0.5" />
+
+	<!-- [S24] not a colour: the hue this skin's pictures are painted in (red), how near to it counts fully (green) and
+	     where it stops counting (blue), as fractions of the colour wheel. The theme tints only these (lluihueshift.cpp) -->
+	<color
+		name="KVSkinArtHue"
+		value="0.7361 0.0500 0.0778 1" />
 </colors>

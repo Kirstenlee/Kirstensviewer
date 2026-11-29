@@ -27,12 +27,14 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfloatermarketplace.h"
+#include "kvwebframe.h"
 #include "llviewercontrol.h"
 #include "lluictrlfactory.h"
 
 LLFloaterMarketplace::LLFloaterMarketplace(const LLSD& key)
     : LLFloaterWebContent(key)
 {
+    mShowPageTitle = false;     // [S24] the window keeps its own name
 }
 
 LLFloaterMarketplace::~LLFloaterMarketplace()
@@ -71,6 +73,7 @@ bool LLFloaterMarketplace::postBuild()
         return false;
 
     mWebBrowser->setErrorPageURL(gSavedSettings.getString("GenericErrorPageURL"));
+    if (KVWebFrameView* frame = findChild<KVWebFrameView>("web_frame")) { frame->watch(mWebBrowser, nullptr); }
     std::string url = gSavedSettings.getString("MarketplaceURL");
     // Convert string_view constant to std::string for navigateTo() which expects std::string
     mWebBrowser->navigateTo(url, std::string{HTTP_CONTENT_TEXT_HTML});

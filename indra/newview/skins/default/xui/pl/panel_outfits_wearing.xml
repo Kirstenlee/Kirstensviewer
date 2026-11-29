@@ -3,4 +3,4 @@
 	<panel name="bottom_panel">
 		<menu_button name="options_gear_btn" tool_tip="Pokaż dodatkowe opcje" />
 	</panel>
-</panel>
+<accordion name="wearables_accordion"><accordion_tab name="tab_wearables" title="Ubrania" /><accordion_tab name="tab_temp_attachments" title="Dodatki tymczasowe" /></accordion><panel.string name="no_attachments">Brak założonych dodatków.</panel.string></panel>

@@ -353,6 +353,11 @@ void LLMirrorProbes::generateRadiance(LLReflectionMap* probe)
             gHeroRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
             gHeroRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_STRENGTH, mHeroProbeStrength);
 
+            // S24: radianceGenF blends toward the previous slot content unless fadeWeight >= 1; hero probes replace
+            // instantly, and an unset uniform reads 0 (which would keep the old content forever)
+            static LLStaticHashedString sFadeWeight("fadeWeight");
+            gHeroRadianceGenProgram.uniform1f(sFadeWeight, 1.f);
+
             U32 res = mCapture.getMips()[0].getWidth();
 
             // The /4 is deliberate, not a porting bug: reflectionProbeF.hlsl's

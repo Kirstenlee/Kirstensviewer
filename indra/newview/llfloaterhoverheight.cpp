@@ -26,8 +26,11 @@
 */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
 
 #include "llfloaterhoverheight.h"
+#include "llcheckboxctrl.h"
+#include "kvpickers.h"
 #include "llsliderctrl.h"
 #include "llviewercontrol.h"
 #include "llsdserialize.h"
@@ -58,6 +61,12 @@ void LLFloaterHoverHeight::syncFromPreferenceSetting(void *user_data, bool updat
 
 bool LLFloaterHoverHeight::postBuild()
 {
+    // [S24] the drawn ground
+    setTitle(std::string("S24 Hover Height"));
+    KVPickView* ground = getChild<KVPickView>("hover_view");
+    ground->setTitleText(kvtr("HOVER HEIGHT"));
+    ground->addCheck(getChild<LLCheckBoxCtrl>("BindCameraCheck"));
+
     LLSliderCtrl* sldrCtrl = getChild<LLSliderCtrl>("HoverHeightSlider");
     sldrCtrl->setMinValue(MIN_HOVER_Z);
     sldrCtrl->setMaxValue(MAX_HOVER_Z);
@@ -70,7 +79,7 @@ bool LLFloaterHoverHeight::postBuild()
     // Update slider on future pref changes.
     if (gSavedPerAccountSettings.getControl("AvatarHoverOffsetZ"))
     {
-        gSavedPerAccountSettings.getControl("AvatarHoverOffsetZ")->getCommitSignal()->connect(boost::bind(&syncFromPreferenceSetting, this, false));
+        mSettingSlot = gSavedPerAccountSettings.getControl("AvatarHoverOffsetZ")->getCommitSignal()->connect(boost::bind(&syncFromPreferenceSetting, this, false));
     }
     else
     {

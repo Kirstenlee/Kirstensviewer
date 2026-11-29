@@ -4,7 +4,7 @@
  layout="topleft"
  name="krlv_control"
  save_rect="true"
- title="KRLV CONTROL"
+ title="KRLV Control"
  width="620">
 
   <!-- Always-visible warning. Not behind the PIN: anyone who opens this floater
@@ -45,7 +45,8 @@
      text_color="White"
      top_pad="6"
      width="580"
-     word_wrap="true">
+     word_wrap="true"
+         allow_scroll="true">
       KRLV (RLVa) lets scripts in world restrict this viewer and your avatar: what you can say, see, hear, read, teleport to, and where you can walk, fly or sit. Restrictions can hide the viewer's own controls and can be hard to remove. Enable this only if you understand these consequences and you are the adult responsible for this account and machine.
     </text>
   </panel>
@@ -62,6 +63,7 @@
    width="600"
    visible="false">
     <text
+         name="h_locked"
      type="string"
      length="1"
      follows="left|top"
@@ -83,7 +85,11 @@
      max_length_bytes="32"
      name="pin_entry"
      top_pad="10"
-     width="220" />
+     width="220"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
     <button
      follows="left|top"
      height="23"
@@ -136,6 +142,7 @@
          top="16"
          width="460" />
         <text
+         name="control_note"
          type="string"
          length="1"
          follows="left|top"
@@ -146,7 +153,8 @@
          top_pad="12"
          width="570"
          word_wrap="true"
-         text_color="LtGray">
+         text_color="LtGray"
+         allow_scroll="true">
           Enabling KRLV does not restrict you by itself: restrictions only apply when an object in world issues them. Disabling stops all restrictions at once.
         </text>
         <text
@@ -161,7 +169,8 @@
          top_pad="12"
          width="570"
          word_wrap="true"
-         text_color="LtGray">
+         text_color="LtGray"
+         allow_scroll="true">
           About KRLV: a clean-room implementation of the RLV/RLVa restriction API for Kirstens S24. Objects in world can restrict this viewer and your avatar only after you enable KRLV and accept the warning on this floater. Your owners are told when the safeword is used, when the owner list or a protected state file changes or goes missing, and when protected settings are changed. Your safeword clears every restriction at once. Written from the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnett.
         </text>
         <text
@@ -170,14 +179,13 @@
          length="1"
          follows="left|top"
          font="SansSerifSmall"
-         height="120"
+         height="150"
          layout="topleft"
          left="14"
          top_pad="10"
          width="570"
          word_wrap="true"
          text_color="White">
-          Status: loading...
         </text>
       </panel>
 
@@ -191,6 +199,7 @@
        top="20"
        width="600">
         <text
+         name="h_cmdlog"
          type="string"
          length="1"
          follows="left|top"
@@ -212,7 +221,9 @@
          top="36"
          width="570"
          background_visible="true"
-         draw_stripes="true">
+         draw_stripes="true"
+         draw_heading="true"
+         heading_height="20">
           <column name="time" label="Time" width="70" />
           <column name="source" label="Source" width="240" />
           <column name="command" label="Command" width="150" />
@@ -238,6 +249,7 @@
          width="280" />
 
         <text
+         name="h_autoreply"
          type="string"
          length="1"
          follows="left|top"
@@ -251,6 +263,7 @@
           Auto-replies when a restriction drops a message
         </text>
         <text
+         name="im_reply_label"
          type="string"
          length="1"
          follows="left|top"
@@ -272,8 +285,13 @@
          max_length_bytes="240"
          name="auto_reply_im"
          top="304"
-         width="570" />
+         width="570"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <text
+         name="chat_reply_label"
          type="string"
          length="1"
          follows="left|top"
@@ -295,8 +313,13 @@
          max_length_bytes="240"
          name="auto_reply_chat"
          top="352"
-         width="570" />
+         width="570"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <text
+         name="cooldown_label"
          type="string"
          length="1"
          follows="left|top"
@@ -336,6 +359,7 @@
        top="20"
        width="600">
         <text
+         name="h_restr"
          type="string"
          length="1"
          follows="left|top"
@@ -364,10 +388,15 @@
          max_length_bytes="40"
          name="restr_search"
          top="34"
-         width="300" />
+         width="300"
+         label="Search commands"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <scroll_list
          follows="left|top"
-         height="230"
+         height="260"
          layout="topleft"
          left="14"
          name="restr_list"
@@ -375,11 +404,13 @@
          width="570"
          background_visible="true"
          draw_stripes="true"
-         multi_select="true">
-          <column name="command" label="Command" width="170" />
-          <column name="category" label="Category" width="250" />
-          <column name="state" label="State" width="80" />
-          <column name="lock" label="Lock" width="60" />
+         multi_select="true"
+         draw_heading="true"
+         heading_height="20">
+          <column name="command" label="Command" width="165" />
+          <column name="category" label="Category" dynamicwidth="true" />
+          <column name="state" label="State" width="105" />
+          <column name="lock" label="Lock" width="75" />
         </scroll_list>
         <button
          follows="left|top"
@@ -388,7 +419,7 @@
          layout="topleft"
          left="14"
          name="restr_set_red"
-         top="306"
+         top="356"
          width="200" />
         <button
          follows="left|top"
@@ -397,7 +428,7 @@
          layout="topleft"
          left="222"
          name="restr_set_green"
-         top="306"
+         top="356"
          width="200" />
         <button
          follows="left|top"
@@ -406,7 +437,7 @@
          layout="topleft"
          left="430"
          name="restr_apply"
-         top="306"
+         top="356"
          width="140" />
         <text
          name="restr_summary"
@@ -414,13 +445,14 @@
          length="1"
          follows="left|top"
          font="SansSerifSmall"
-         height="40"
+         height="30"
          layout="topleft"
          left="14"
-         top="340"
+         top="386"
          width="570"
          text_color="LtGray"
-         word_wrap="true">
+         word_wrap="true"
+         allow_scroll="true">
           Select rows, choose a state, then Apply. Pending changes are marked with an asterisk. Owners are told when changes are applied.
         </text>
       </panel>
@@ -436,6 +468,7 @@
        top="20"
        width="600">
         <text
+         name="h_objects"
          type="string"
          length="1"
          follows="left|top"
@@ -449,6 +482,7 @@
           Object lists (which objects KRLV listens to)
         </text>
         <text
+         name="objects_note"
          type="string"
          length="1"
          follows="left|top"
@@ -459,7 +493,8 @@
          top="32"
          width="570"
          word_wrap="true"
-         text_color="LtGray">
+         text_color="LtGray"
+         allow_scroll="true">
           Open (default): every object is heard except blacklisted ones. Closed: only whitelisted objects are heard. An entry matches one object and its owner together.
         </text>
         <check_box
@@ -491,6 +526,7 @@
          width="140" />
 
         <text
+         name="h_white"
          type="string"
          length="1"
          follows="left|top"
@@ -527,6 +563,7 @@
          width="260" />
 
         <text
+         name="h_black"
          type="string"
          length="1"
          follows="left|top"
@@ -575,6 +612,7 @@
        top="20"
        width="600">
         <text
+         name="h_owners"
          type="string"
          length="1"
          follows="left|top"
@@ -588,6 +626,7 @@
           Owners (notified by IM)
         </text>
         <text
+         name="h_notify"
          type="string"
          length="1"
          follows="left|top"
@@ -596,7 +635,7 @@
          layout="topleft"
          left="330"
          top="10"
-         width="160"
+         width="260"
          text_color="White">
           Notify this owner about:
         </text>
@@ -622,7 +661,7 @@
          left="330"
          name="notify_settings"
          top="32"
-         width="160" />
+         width="260" />
         <check_box
          follows="left|top"
          height="18"
@@ -631,7 +670,7 @@
          left="330"
          name="notify_tamper"
          top="58"
-         width="160" />
+         width="260" />
         <check_box
          follows="left|top"
          height="18"
@@ -640,7 +679,7 @@
          left="330"
          name="notify_timestamp"
          top="84"
-         width="160" />
+         width="260" />
         <check_box
          follows="left|top"
          height="18"
@@ -649,8 +688,9 @@
          left="330"
          name="notify_ownerchanges"
          top="110"
-         width="160" />
+         width="260" />
         <text
+         name="owner_name_label"
          type="string"
          length="1"
          follows="left|top"
@@ -659,7 +699,7 @@
          layout="topleft"
          left="14"
          top="164"
-         width="44"
+         width="46"
          text_color="LtGray">
           Name:
         </text>
@@ -671,8 +711,13 @@
          max_length_bytes="64"
          name="owner_name"
          top="160"
-         width="150" />
+         width="150"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <text
+         name="owner_uuid_label"
          type="string"
          length="1"
          follows="left|top"
@@ -693,7 +738,11 @@
          max_length_bytes="36"
          name="owner_uuid"
          top="160"
-         width="224" />
+         width="224"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <button
          follows="left|top"
          height="23"
@@ -731,6 +780,7 @@
          top="226"
          width="116" />
         <text
+         name="owner_note"
          type="string"
          length="1"
          follows="left|top"
@@ -741,10 +791,12 @@
          top="258"
          width="570"
          text_color="DrYellow"
-         word_wrap="true">
+         word_wrap="true"
+         allow_scroll="true">
           Update owner saves the name and notice choices and IMs every owner who gets owner-list notices. Removing an owner IMs that owner straight away. Test IM checks the route to the selected owner.
         </text>
         <text
+         name="h_flood"
          type="string"
          length="1"
          follows="left|top"
@@ -771,6 +823,7 @@
          top="310"
          width="90" />
         <text
+         name="flood_note"
          type="string"
          length="1"
          follows="left|top"
@@ -781,7 +834,8 @@
          top="336"
          width="570"
          text_color="LtGray"
-         word_wrap="true">
+         word_wrap="true"
+         allow_scroll="true">
           Repeats of the same kind of notice inside this window are held back and summarised in the next one sent, so an owner is never flooded.
         </text>
       </panel>
@@ -797,6 +851,7 @@
        top="20"
        width="600">
         <text
+         name="h_safeword"
          type="string"
          length="1"
          follows="left|top"
@@ -810,6 +865,7 @@
           Safeword (your emergency exit)
         </text>
         <text
+         name="safeword_intro"
          type="string"
          length="1"
          follows="left|top"
@@ -820,7 +876,8 @@
          top_pad="6"
          width="570"
          word_wrap="true"
-         text_color="LtGray">
+         text_color="LtGray"
+         allow_scroll="true">
           Choose three words. Type them in order, with single spaces, in any chat or IM and every KRLV restriction is cleared, KRLV is turned off, and your owners are told. Your message still goes out. Capitals and punctuation do not matter. You can use it even while your owners cannot.
         </text>
         <text
@@ -838,6 +895,7 @@
           Safeword: not set
         </text>
         <text
+         name="safeword_new_label"
          type="string"
          length="1"
          follows="left|top"
@@ -859,8 +917,13 @@
          max_length_bytes="64"
          name="safeword_new"
          top_pad="4"
-         width="260" />
+         width="260"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <text
+         name="safeword_confirm_label"
          type="string"
          length="1"
          follows="left|top"
@@ -882,7 +945,11 @@
          max_length_bytes="64"
          name="safeword_confirm"
          top_pad="4"
-         width="260" />
+         width="260"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <button
          follows="left|top"
          height="23"
@@ -893,6 +960,7 @@
          top_pad="12"
          width="140" />
         <text
+         name="safeword_note"
          type="string"
          length="1"
          follows="left|top"
@@ -903,7 +971,8 @@
          top_pad="14"
          width="570"
          text_color="DrYellow"
-         word_wrap="true">
+         word_wrap="true"
+         allow_scroll="true">
           Setting a new safeword replaces the old one at once. Keep it somewhere you will remember under pressure, and do not share it with anyone who should not be able to switch KRLV off.
         </text>
       </panel>
@@ -918,6 +987,7 @@
        top="20"
        width="600">
         <text
+         name="h_pin"
          type="string"
          length="1"
          follows="left|top"
@@ -931,6 +1001,7 @@
           PIN (required on every open once set)
         </text>
         <text
+         name="pin_new_label"
          type="string"
          length="1"
          follows="left|top"
@@ -952,8 +1023,13 @@
          max_length_bytes="32"
          name="pin_new"
          top_pad="4"
-         width="220" />
+         width="220"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <text
+         name="pin_confirm_label"
          type="string"
          length="1"
          follows="left|top"
@@ -975,7 +1051,11 @@
          max_length_bytes="32"
          name="pin_confirm"
          top_pad="4"
-         width="220" />
+         width="220"
+         use_bg_color="true"
+         bg_color="0.027 0.047 0.082 1"
+         text_color="White"
+         cursor_color="White" />
         <button
          follows="left|top"
          height="23"
@@ -987,6 +1067,7 @@
          width="160" />
 
         <text
+         name="h_relock"
          type="string"
          length="1"
          follows="left|top"
@@ -1000,6 +1081,7 @@
           Re-lock after minimising
         </text>
         <text
+         name="lock_note"
          type="string"
          length="1"
          follows="left|top"
@@ -1009,7 +1091,9 @@
          left="14"
          top_pad="6"
          width="570"
-         text_color="LtGray">
+         text_color="LtGray"
+         allow_scroll="true"
+         word_wrap="true">
           Seconds minimised before the PIN is required again (0 = never). Closing always re-locks.
         </text>
         <spinner
@@ -1038,7 +1122,8 @@
          top_pad="8"
          visible="false"
          width="570"
-         word_wrap="true">
+         word_wrap="true"
+         allow_scroll="true">
           WARNING: 0 means the floater never re-locks while minimised. Anyone at this machine can then use KRLV Control without the PIN until it is closed.
         </text>
       </panel>

@@ -338,7 +338,15 @@ void LLToolMgr::toggleBuildMode(const LLSD& sdname)
 {
     const std::string& param = sdname.asString();
 
-    LLFloaterReg::toggleInstanceOrBringToFront("build");
+    LLFloater* build = LLFloaterReg::findInstance("build");
+    if (build && build->isHostedElsewhere())
+    {
+        build->closeFloater();
+    }
+    else
+    {
+        LLFloaterReg::toggleInstanceOrBringToFront("build");
+    }
     if (param == "build" && !canEdit())
     {
         return;

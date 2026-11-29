@@ -41,6 +41,8 @@ public:
     bool postBuild() override;
     void onClose(bool app_quitting) override;
     void draw() override;
+    // [S24] the description takes the keyboard only when it is clicked
+    void setFocus(bool b) override;
     void refreshFromItem() override;
 
     void cleanup(); // cleanup 'playing' state
@@ -50,8 +52,8 @@ public:
 protected:
 
     LLUUID  mItemID; // Not an item id, but a playing asset id
-    bool    mDidStart;
-    LLTextBox* pAdvancedStatsTextBox;
+    bool    mDidStart = false;
+    LLTextBox* pAdvancedStatsTextBox = nullptr;
 };
 
 #endif  // LL_LLPREVIEWANIM_H

@@ -23,4 +23,4 @@
 	</text>
 	<button label="Kup" label_selected="Kup" name="buy_btn" />
 	<button label="Anuluj" label_selected="Anuluj" name="cancel_btn" />
-</floater>
+<floater.string name="multiple_selected">Zaznaczono wiele</floater.string><text name="buy_name_text">[NAME]?</text></floater>

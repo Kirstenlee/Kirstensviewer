@@ -10,4 +10,4 @@
 	<check_box tool_tip="Włącz media strumieniowe" name="enable_media" />
 	<slider label="Głos" name="Voice Volume" />
 	<check_box tool_tip="Włącz rozmowy głosowe" name="enable_voice_check" />
-</panel>
+<slider name="Media Volume" label="Media" /></panel>

@@ -5,7 +5,7 @@
 			<layout_stack name="vertical_centering1">
 				<layout_panel name="panel4">
 					<layout_stack name="vertical_centering2">
-					</layout_stack>
+					<layout_panel name="panel_tech_status"><text name="tech_status_header">STAN SYSTEMU</text><text name="tech_startup_timer">URUCHAMIANIE: 0.0s</text><text_editor name="tech_status_text">⚙ Inicjowanie...</text_editor></layout_panel></layout_stack>
 				</layout_panel>
 			</layout_stack>
 		</layout_panel>

@@ -91,6 +91,9 @@ public:
     F32     getSelectionWidth() const   { return F32(mEastNorth.mdV[VX] - mWestSouth.mdV[VX]); }
     F32     getSelectionHeight() const  { return F32(mEastNorth.mdV[VY] - mWestSouth.mdV[VY]); }
     bool    getSelection(LLVector3d &min, LLVector3d &max) { min = mWestSouth; max = mEastNorth; return !selectionEmpty();}
+    // [S24] the middle of what was asked for (the reply replaces the corners above), and whether it has been answered
+    const LLVector3d& getRequestPoint() const { return mRequestPoint; }
+    bool    selectionDataArrived() const;
     LLViewerRegion* getSelectionRegion();
     F32     getDwelling() const { return mSelectedDwell;}
 
@@ -340,6 +343,7 @@ private:
     LLParcelSelectionHandle     mFloatingParcelSelection;
     S32                         mRequestResult;     // result of last parcel request
     LLVector3d                  mWestSouth;
+    LLVector3d                  mRequestPoint;
     LLVector3d                  mEastNorth;
     F32                         mSelectedDwell;
 

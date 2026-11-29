@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="CONFIGURAR ALTURA DEL AVATAR">
-	<slider label="Altura" name="HoverHeightSlider"/>
-</floater>
+	<slider label="Altura" name="HoverHeightSlider" />
+<check_box name="BindCameraCheck" label="Fijar vista de cámara" /></floater>

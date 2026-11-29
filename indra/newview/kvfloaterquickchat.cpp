@@ -26,6 +26,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "kvfloaterquickchat.h"
+#include "kvchat.h"
 #include "lllineeditor.h"
 #include "llfocusmgr.h"
 #include "llagent.h"
@@ -67,7 +68,8 @@ bool KVFloaterQuickChat::postBuild()
     if (mInputEditor)
     {
         mInputEditor->setKeystrokeCallback(&KVFloaterQuickChat::onInputEditorKeystroke, this);
-        mInputEditor->setCommitCallback(boost::bind(&KVFloaterQuickChat::sendChat, this, CHAT_TYPE_NORMAL));
+        // [S24] as loudly as the buttons beside it say (the same choice as the conversations window)
+        mInputEditor->setCommitCallback([this](LLUICtrl*, const LLSD&) { sendChat(kvchat::sayMode()); });
         mInputEditor->setCommitOnFocusLost(false);
         mInputEditor->setRevertOnEsc(false);
         mInputEditor->setIgnoreTab(true);
@@ -87,11 +89,11 @@ bool KVFloaterQuickChat::postBuild()
     // Lock the height - floater should only resize horizontally
     // Height: 8px top grab strip (no title bar, but see floater_kv_quick_chat.xml's comment -
     // this is a real drag-handle hit area, not decorative) + controls (23px) + 5px bottom padding
-    setResizeLimits(200, QUICK_CHAT_HEIGHT);  // min_width=200, min_height=36 (same as XML)
+    setResizeLimits(kvchat::enabled() ? 380 : 200, quickHeight());  // min_width=200, min_height=36 (same as XML)
 
     // Prevent vertical resizing by making min and max height the same
     LLRect rect = getRect();
-    rect.mTop = rect.mBottom + QUICK_CHAT_HEIGHT;  // Force height to exactly QUICK_CHAT_HEIGHT
+    rect.mTop = rect.mBottom + quickHeight();  // Force height to exactly quickHeight()
     setRect(rect);
     setCanResize(true);  // Allow horizontal resize only
 
@@ -176,7 +178,7 @@ LLDockControl::DocAt KVFloaterQuickChat::getDockControlPos(const std::string& to
 void KVFloaterQuickChat::reshape(S32 width, S32 height, bool called_from_parent)
 {
     // Always force height to fixed value - only allow horizontal resizing
-    LLFloater::reshape(width, QUICK_CHAT_HEIGHT, called_from_parent);
+    LLFloater::reshape(width, quickHeight(), called_from_parent);
 }
 
 bool KVFloaterQuickChat::handleKeyHere(KEY key, MASK mask)
@@ -434,4 +436,19 @@ void KVFloaterQuickChat::onInputEditorKeystroke(LLLineEditor* caller, void* user
             gAgent.stopTyping();
         }
     }
+}
+
+S32 KVFloaterQuickChat::quickHeight()
+{
+    return kvchat::enabled() ? 52 : 36;
+}
+
+bool KVFloaterQuickChat::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    // taking hold of the top bar lets go of the toolbar at once: docked, only a firm up or down pull would
+    if (kvchat::enabled() && y >= getRect().getHeight() - 18 && isDocked())
+    {
+        setDocked(false, false);
+    }
+    return LLDockableFloater::handleMouseDown(x, y, mask);
 }

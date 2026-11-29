@@ -34,6 +34,9 @@
 
 #include "llfloaterworldmap.h"
 
+#include "kvworldmap.h"
+#include "llfloaterpopout.h"
+
 #include "llagent.h"
 #include "llagentcamera.h"
 #include "llbutton.h"
@@ -574,14 +577,27 @@ void LLFloaterWorldMap::reloadIcons(void*)
 // virtual
 bool LLFloaterWorldMap::handleHover(S32 x, S32 y, MASK mask)
 {
+    // S24 Map: the tools over the map follow the pointer
+    if (KVWorldMapView* kv = findChild<KVWorldMapView>("worldmap_view")) { kv->overlayHover(x, y); }
     bool handled;
     handled = LLFloater::handleHover(x, y, mask);
     return handled;
 }
 
+// S24 Map: the tools drawn over the map are asked first, because the map covers them
+bool LLFloaterWorldMap::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    if (KVWorldMapView* kv = findChild<KVWorldMapView>("worldmap_view"))
+    {
+        if (kv->overlayMouseDown(x, y)) { return true; }
+    }
+    return LLFloater::handleMouseDown(x, y, mask);
+}
+
 bool LLFloaterWorldMap::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
-    if (!isMinimized() && isFrontmost())
+    // S24 : a popped-out window is hidden here, so it is never the frontmost floater of this one
+    if (!isMinimized() && (isFrontmost() || LLFloaterPopoutManager::isPoppedOut("world_map")))
     {
         S32 map_x = x - mMapView->getRect().mLeft;
         S32 map_y = y - mMapView->getRect().mBottom;
@@ -688,6 +704,9 @@ void LLFloaterWorldMap::draw()
     mEventsAdultCheck->setEnabled(enable);
 
     LLFloater::draw();
+
+    // S24 Map: the tools over the map, drawn after the map itself
+    if (KVWorldMapView* kv = findChild<KVWorldMapView>("worldmap_view")) { kv->drawOverlay(); }
 }
 
 

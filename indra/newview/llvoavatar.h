@@ -140,8 +140,7 @@ public:
     // S24: idleUpdate() split for Task #283 Phase 2 (avatar parallelization) - see
     // LLViewerObjectList::update()'s avatar dispatch (llviewerobjectlist.cpp). Only the bare
     // updateCharacter() call between these two is safe to run on a worker thread - the
-    // preamble has a confirmed unsynchronized shared-counter race (LLPerfStats::tunedAvatars++/--
-    // inside updateTooSlow()), and idleUpdateRest() reaches idleUpdateMisc()'s
+    // preamble has a confirmed unsynchronized shared-counter race (updateTooSlow()), and idleUpdateRest() reaches idleUpdateMisc()'s
     // updateRiggingInfo(), a confirmed cross-object race with attachment volumes (the crash
     // that reverted the original whole-idleUpdate() dispatch attempt). Neither hazard is fixed
     // here - both are simply kept serial, same as every other avatar's idleUpdate() call, by
@@ -343,10 +342,8 @@ public:
     F32             getGPURenderTime();
 
     // get the total GPU render time in ms of all avatars that have been benched
-    static F32      getTotalGPURenderTime();
 
     // get the max GPU render time in ms of all avatars that have been benched
-    static F32      getMaxGPURenderTime();
 
     // get the average GPU render time in ms of all avatars that have been benched
     static F32      getAverageGPURenderTime();
@@ -374,7 +371,6 @@ public:
 
     void            idleUpdateBelowWater();
 
-    static void updateNearbyAvatarCount();
 
     LLVector3 idleCalcNameTagPosition(const LLVector3 &root_pos_last);
 
@@ -400,8 +396,6 @@ public:
 
     static LLPointer<LLViewerTexture>  sCloudTexture;
 
-    static std::vector<LLUUID> sAVsIgnoringARTLimit;
-    static S32 sAvatarsNearby;
 
     //--------------------------------------------------------------------
     // Region state
@@ -470,7 +464,6 @@ private:
     bool            mTooSlow{false};
     bool            mTooSlowWithoutShadows{false};
 
-    bool            mTuned{false};
 
 private:
     LLViewerStats::PhaseMap mPhases;

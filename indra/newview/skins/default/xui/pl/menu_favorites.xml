@@ -7,4 +7,4 @@
 	<menu_item_call label="Kopiuj" name="Landmark Copy" />
 	<menu_item_call label="Wklej" name="Landmark Paste" />
 	<menu_item_call label="Usuń" name="Delete" />
-</menu>
+<menu_item_call name="create_pick" label="Utwórz Miejsce" /><menu_item_call name="rename" label="Zmień nazwę" /><menu_item_call name="Move to Landmarks" label="Przenieś do Landmarków" /></menu>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy land" title="KØB LAND">
 	<floater.string name="can_resell">
 		Kan videresælges.
@@ -102,10 +102,10 @@ kan indeholde [AMOUNT2] objekter
 		objekter ikke inkluderet
 	</floater.string>
 	<floater.string name="info_price_string">
-		L$ [PRICE]
+L$ [PRICE]
 (L$ [PRICE_PER_SQM]/m²)
 [SOLD_WITH_OBJECTS]
-	</floater.string>
+</floater.string>
 	<floater.string name="insufficient_land_credits">
 		Gruppen [GROUP] skal bruge nok tildelt jord brugs 
 kredit for at dække dette parcel før købet vil blive 
@@ -126,21 +126,15 @@ gennemført.
 	<floater.string name="no_parcel_selected">
 		(intet parcel er valgt)
 	</floater.string>
-	<text name="region_name_label">
-		Region:
-	</text>
+	<text name="region_name_label">Region:</text>
 	<text name="region_name_text">
 		(ukendt)
 	</text>
-	<text name="region_type_label">
-		Type:
-	</text>
+	<text name="region_type_label">Type:</text>
 	<text name="region_type_text">
 		(ukendt)
 	</text>
-	<text name="estate_name_label">
-		Estate:
-	</text>
+	<text name="estate_name_label">Estate:</text>
 	<text name="estate_name_text">
 		(ukendt)
 	</text>
@@ -162,14 +156,12 @@ gennemført.
 	<text name="covenant_text">
 		Du skal acceptere Estate reglerne:
 	</text>
-	<text left="470" name="covenant_timestamp_text"/>
+	<text left="470" name="covenant_timestamp_text" />
 	<text_editor name="covenant_editor">
 		Indlæser...
 	</text_editor>
-	<check_box label="Jeg acceptere betingelserne der er beskrevet." name="agree_covenant"/>
-	<text name="info_parcel_label">
-		Parcel:
-	</text>
+	<check_box label="Jeg acceptere betingelserne der er beskrevet." name="agree_covenant" />
+	<text name="info_parcel_label">Parcel:</text>
 	<text left_delta="62" name="info_parcel">
 		Scotopteryx 138,204
 	</text>
@@ -193,7 +185,7 @@ solgt med objekter
 	<text name="error_message">
 		Noget er ikke rigtigt.
 	</text>
-	<button label="Go to website" name="error_web"/>
+	<button label="Go to website" name="error_web" />
 	<text name="account_action">
 		Opgrader dig til premium medlemsskab.
 	</text>
@@ -201,9 +193,9 @@ solgt med objekter
 		Kun premium medlemmer kan eje land.
 	</text>
 	<combo_box name="account_level">
-		<combo_box.item label="US$9.95 pr. måned, faktureret månedligt" name="US$9.95/month,billedmonthly"/>
-		<combo_box.item label="US$7.50 pr. måned, faktureret kvartalsvist" name="US$7.50/month,billedquarterly"/>
-		<combo_box.item label="US$6.00 pr. måned, faktureret årligt" name="US$6.00/month,billedannually"/>
+		<combo_box.item label="US$9.95 pr. måned, faktureret månedligt" name="US$9.95/month,billedmonthly" />
+		<combo_box.item label="US$7.50 pr. måned, faktureret kvartalsvist" name="US$7.50/month,billedquarterly" />
+		<combo_box.item label="US$6.00 pr. måned, faktureret årligt" name="US$6.00/month,billedannually" />
 	</combo_box>
 	<text name="land_use_action">
 		Forøg dine månedlige arealanvendelse gebyrer til US $ 40/måned.
@@ -230,7 +222,7 @@ Denne parcel er på 512 m².
 	<text name="currency_balance">
 		Du har L$2,100.
 	</text>
-	<check_box label="Fjern [AMOUNT] m² af bidrag fra gruppe." name="remove_contribution"/>
-	<button label="Køb" name="buy_btn"/>
-	<button label="Annullér" name="cancel_btn"/>
+	<check_box label="Fjern [AMOUNT] m² af bidrag fra gruppe." name="remove_contribution" />
+	<button label="Køb" name="buy_btn" />
+	<button label="Annullér" name="cancel_btn" />
 </floater>

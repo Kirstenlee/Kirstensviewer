@@ -3,4 +3,4 @@
 	<floater.string name="loading_text">
 		Ładowanie...
 	</floater.string>
-</floater>
+<line_editor name="guide_search" label="Szukaj w przewodniku" /></floater>

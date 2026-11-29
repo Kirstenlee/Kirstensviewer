@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="Model Preview" title="MODELİ KARŞIYA YÜKLE">
-	<string name="status_idle"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Model Preview" title="Model yükle">
+	<string name="status_idle" />
 	<string name="status_parse_error">
 		Hata: Tarih ayrıştırma sorunu - ayrıntılar için günlüğe bakın.
 	</string>
@@ -17,7 +17,7 @@
 		Örgüler Oluşturuluyor...
 	</string>
 	<string name="status_vertex_number_overflow">
-		Hata: Köşe numarası 65534&apos;ten fazla, işlem durduruldu!
+		Hata: Köşe numarası 65534'ten fazla, işlem durduruldu!
 	</string>
 	<string name="bad_element">
 		Hata: Öğe geçersiz
@@ -82,75 +82,75 @@
 				Bu modelin temsil ettiği...
 			</text>
 			<combo_box name="model_category_combo">
-				<combo_item label="Birini Seçin..." name="Choose one"/>
-				<combo_item label="Avatar şekli" name="Avatar shape"/>
-				<combo_item label="Avatar aksesuarı" name="Avatar attachment"/>
-				<combo_item label="Hareket eden nesne (araç, hayvan)" name="Moving object (vehicle, animal)"/>
-				<combo_item label="Bina Bileşeni" name="Building Component"/>
-				<combo_item label="Büyük, hareketsiz, vs." name="Large, non moving etc"/>
-				<combo_item label="Daha küçük, hareketsiz, vs." name="Smaller, non-moving etc"/>
-				<combo_item label="Bunlardan herhangi biri değil" name="Not really any of these"/>
+				<combo_item label="Birini Seçin..." name="Choose one" />
+				<combo_item label="Avatar şekli" name="Avatar shape" />
+				<combo_item label="Avatar aksesuarı" name="Avatar attachment" />
+				<combo_item label="Hareket eden nesne (araç, hayvan)" name="Moving object (vehicle, animal)" />
+				<combo_item label="Bina Bileşeni" name="Building Component" />
+				<combo_item label="Büyük, hareketsiz, vs." name="Large, non moving etc" />
+				<combo_item label="Daha küçük, hareketsiz, vs." name="Smaller, non-moving etc" />
+				<combo_item label="Bunlardan herhangi biri değil" name="Not really any of these" />
 			</combo_box>
 		</panel>
 		<tab_container name="import_tab">
 			<panel label="Ayrıntı Seviyesi" name="lod_panel" title="Ayrıntı Seviyesi">
-				<text initial_value="Kaynak" name="source" value="Kaynak"/>
-				<text initial_value="Üçgenler" name="triangles" value="Üçgenler"/>
-				<text initial_value="Köşeler" name="vertices" value="Köşeler"/>
-				<text initial_value="Yüksek" name="high_label" value="Yüksek"/>
+				<text initial_value="Kaynak" name="source" value="Kaynak" />
+				<text initial_value="Üçgenler" name="triangles" value="Üçgenler" />
+				<text initial_value="Köşeler" name="vertices" value="Köşeler" />
+				<text initial_value="Yüksek" name="high_label" value="Yüksek" />
 				<combo_box name="lod_source_high">
-					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle"/>
-					<item label="Oluştur" name="Generate" value="Oluştur"/>
-				</combo_box>
-				<button label="Gözat..." name="lod_browse_high"/>
+					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle" />
+					<item label="Oluştur" name="Generate" value="Oluştur" />
+				<item name="MeshOpt Auto" label="Otomatik Üret" /><item name="MeshOptCombine" label="Hassas Üret" /><item name="MeshOptSloppy" label="Kaba Üret" /></combo_box>
+				<button label="Gözat..." name="lod_browse_high" />
 				<combo_box name="lod_mode_high">
-					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti"/>
-					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği"/>
+					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti" />
+					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği" />
 				</combo_box>
-				<text initial_value="0" name="high_triangles" value="0"/>
-				<text initial_value="0" name="high_vertices" value="0"/>
-				<text initial_value="Orta" name="medium_label" value="Orta"/>
+				<text initial_value="0" name="high_triangles" value="0" />
+				<text initial_value="0" name="high_vertices" value="0" />
+				<text initial_value="Orta" name="medium_label" value="Orta" />
 				<combo_box name="lod_source_medium">
-					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle"/>
-					<item label="Oluştur" name="Generate" value="Oluştur"/>
-					<item label="Yukarıdaki ayrıntı seviyesini kullan" name="Use LoD above" value="Yukarıdaki ayrıntı seviyesini kullan"/>
-				</combo_box>
-				<button label="Gözat..." name="lod_browse_medium"/>
+					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle" />
+					<item label="Oluştur" name="Generate" value="Oluştur" />
+					<item label="Yukarıdaki ayrıntı seviyesini kullan" name="Use LoD above" value="Yukarıdaki ayrıntı seviyesini kullan" />
+				<item name="MeshOpt Auto" label="Otomatik Üret" /><item name="MeshOptCombine" label="Hassas Üret" /><item name="MeshOptSloppy" label="Kaba Üret" /></combo_box>
+				<button label="Gözat..." name="lod_browse_medium" />
 				<combo_box name="lod_mode_medium">
-					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti"/>
-					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği"/>
+					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti" />
+					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği" />
 				</combo_box>
-				<text initial_value="0" name="medium_triangles" value="0"/>
-				<text initial_value="0" name="medium_vertices" value="0"/>
-				<text initial_value="Düşük" name="low_label" value="Düşük"/>
+				<text initial_value="0" name="medium_triangles" value="0" />
+				<text initial_value="0" name="medium_vertices" value="0" />
+				<text initial_value="Düşük" name="low_label" value="Düşük" />
 				<combo_box name="lod_source_low">
-					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle"/>
-					<item label="Oluştur" name="Generate" value="Oluştur"/>
-					<item label="Yukarıdaki ayrıntı seviyesini kullan" name="Use LoD above" value="Yukarıdaki ayrıntı seviyesini kullan"/>
-				</combo_box>
-				<button label="Gözat..." name="lod_browse_low"/>
+					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle" />
+					<item label="Oluştur" name="Generate" value="Oluştur" />
+					<item label="Yukarıdaki ayrıntı seviyesini kullan" name="Use LoD above" value="Yukarıdaki ayrıntı seviyesini kullan" />
+				<item name="MeshOpt Auto" label="Otomatik Üret" /><item name="MeshOptCombine" label="Hassas Üret" /><item name="MeshOptSloppy" label="Kaba Üret" /></combo_box>
+				<button label="Gözat..." name="lod_browse_low" />
 				<combo_box name="lod_mode_low">
-					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti"/>
-					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği"/>
+					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti" />
+					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği" />
 				</combo_box>
-				<text initial_value="0" name="low_triangles" value="0"/>
-				<text initial_value="0" name="low_vertices" value="0"/>
-				<text initial_value="En Düşük" name="lowest_label" value="En Düşük"/>
+				<text initial_value="0" name="low_triangles" value="0" />
+				<text initial_value="0" name="low_vertices" value="0" />
+				<text initial_value="En Düşük" name="lowest_label" value="En Düşük" />
 				<combo_box name="lod_source_lowest">
-					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle"/>
-					<item label="Oluştur" name="Generate" value="Oluştur"/>
-					<item label="Yukarıdaki ayrıntı seviyesini kullan" name="Use LoD above" value="Yukarıdaki ayrıntı seviyesini kullan"/>
-				</combo_box>
-				<button label="Gözat..." name="lod_browse_lowest"/>
+					<item label="Dosyadan yükle" name="Load from file" value="Dosyadan yükle" />
+					<item label="Oluştur" name="Generate" value="Oluştur" />
+					<item label="Yukarıdaki ayrıntı seviyesini kullan" name="Use LoD above" value="Yukarıdaki ayrıntı seviyesini kullan" />
+				<item name="MeshOpt Auto" label="Otomatik Üret" /><item name="MeshOptCombine" label="Hassas Üret" /><item name="MeshOptSloppy" label="Kaba Üret" /></combo_box>
+				<button label="Gözat..." name="lod_browse_lowest" />
 				<combo_box name="lod_mode_lowest">
-					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti"/>
-					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği"/>
+					<item label="Üçgen Limiti" name="Triangle Limit" value="Üçgen Limiti" />
+					<item label="Hata Eşiği" name="Error Threshold" value="Hata Eşiği" />
 				</combo_box>
-				<text initial_value="0" name="lowest_triangles" value="0"/>
-				<text initial_value="0" name="lowest_vertices" value="0"/>
-				<check_box label="Normalleri Oluştur" name="gen_normals"/>
-				<text initial_value="Kıvrım Açısı:" name="crease_label" value="Kıvrım Açısı:"/>
-				<spinner name="crease_angle" value="75"/>
+				<text initial_value="0" name="lowest_triangles" value="0" />
+				<text initial_value="0" name="lowest_vertices" value="0" />
+				<check_box label="Normalleri Oluştur" name="gen_normals" />
+				<text initial_value="Kıvrım Açısı:" name="crease_label" value="Kıvrım Açısı:" />
+				<spinner name="crease_angle" value="75" />
 			</panel>
 			<panel label="Fizik" name="physics_panel">
 				<panel name="physics geometry">
@@ -176,8 +176,8 @@
 						<combo_item name="load_from_file">
 							Dosyadan
 						</combo_item>
-					</combo_box>
-					<button label="Gözat..." name="physics_browse"/>
+					<combo_item name="physics_bounding_box">Sınırlayıcı Kutu</combo_item></combo_box>
+					<button label="Gözat..." name="physics_browse" />
 				</panel>
 				<panel name="physics analysis">
 					<text name="method_label">
@@ -192,9 +192,9 @@
 					<text name="smooth_method_label">
 						Düzeltme:
 					</text>
-					<check_box label="Delikleri Kapat" name="Close Holes (Slow)"/>
-					<button label="Çözümle" name="Decompose"/>
-					<button label="İptal" name="decompose_cancel"/>
+					<check_box label="Delikleri Kapat" name="Close Holes (Slow)" />
+					<button label="Çözümle" name="Decompose" />
+					<button label="İptal" name="decompose_cancel" />
 				</panel>
 				<panel name="physics simplification">
 					<text name="second_step_label">
@@ -212,9 +212,9 @@
 					<text name="Retain%_label">
 						Koru:
 					</text>
-					<combo_box name="Combine Quality" value="1"/>
-					<button label="Basitleştir" name="Simplify"/>
-					<button label="İptal" name="simplify_cancel"/>
+					<combo_box name="Combine Quality" value="1" />
+					<button label="Basitleştir" name="Simplify" />
+					<button label="İptal" name="simplify_cancel" />
 				</panel>
 				<panel name="physics info">
 					<text name="results_text">
@@ -230,36 +230,36 @@
 						Gövdeler: [HULLS]
 					</text>
 				</panel>
-			</panel>
+			<panel name="physics analysis havok"><text name="analysis_method_label">Yöntem:</text><text name="quality_label">Kalite:</text><button name="decompose_cancel" label="İptal" /><text name="method_label">Adım 2: Gövdelere dönüştür (isteğe bağlı)</text><text name="smooth_method_label">Yumuşatma:</text><check_box name="Close Holes (Slow)" label="Delikleri Kapat" /><button name="Decompose" label="Analiz Et" /></panel><panel name="physics analysis vhacd"><button name="analyze_cancel" label="İptal" /><text name="method_label">Adım 2: Gövdelere dönüştür (isteğe bağlı)</text><text name="analysis_method_label">Doldurma Modu:</text><text name="resolution_label">Çözünürlük:</text><text name="hulls_label">Örgü Başına Gövde:</text><text name="smooth_method_label">Gövde başına köşe:</text><text name="tolerance_label">Hata toleransı:</text><button name="Analyze" label="Analiz Et" /></panel></panel>
 			<panel label="Karşıya yükleme seçenekleri" name="modifiers_panel">
 				<text name="scale_label">
 					Ölçek (1=ölçekleme yok):
 				</text>
-				<spinner name="import_scale" value="1.0"/>
+				<spinner name="import_scale" value="1.0" />
 				<text name="dimensions_label">
 					Boyutlar:
 				</text>
 				<text name="import_dimensions">
 					[X] X [Y] X [Z]
 				</text>
-				<check_box label="Dokuları dahil et" name="upload_textures"/>
+				<check_box label="Dokuları dahil et" name="upload_textures" />
 				<text name="include_label">
 					Sadece avatar modelleri için:
 				</text>
-				<check_box label="Dış katman ağırlığını dahil et" name="upload_skin"/>
-				<check_box label="Eklem konumlarını dahil et" name="upload_joints"/>
-				<check_box label="Eklem konumu tanımlandıysa ölçeği kilitle" name="lock_scale_if_joint_position"/>
+				<check_box label="Dış katman ağırlığını dahil et" name="upload_skin" />
+				<check_box label="Eklem konumlarını dahil et" name="upload_joints" />
+				<check_box label="Eklem konumu tanımlandıysa ölçeği kilitle" name="lock_scale_if_joint_position" />
 				<text name="pelvis_offset_label">
 					Z kayması (avatarı kaldırmak veya indirmek için):
 				</text>
-				<spinner name="pelvis_offset" value="0.0"/>
+				<spinner name="pelvis_offset" value="0.0" />
 			</panel>
-		</tab_container>
+		<panel name="rigging_panel" label="Geçersiz Kılmalar" title="İskelet Bağlama"><check_box name="upload_skin" label="Dış kaplama ağırlığını dahil et" /><check_box name="upload_joints" label="Eklem konumlarını dahil et" /><check_box name="lock_scale_if_joint_position" label="Eklem konumu tanımlıysa ölçeği kilitle" /><text name="pelvis_offset_label">Z kayması (avatarı yükselt veya alçalt):</text><text name="skin_too_many_joints">Çok fazla kaplanmış eklem</text><text name="skin_unknown_joint">Modelde bilinmeyen eklem(ler) var</text><text name="joints_descr">Eklemler:</text><text name="conflicts_description">[JOINTS_COUNT] eklemde [CONFLICTS] çakışma</text><text name="pos_overrides_descr">'[JOINT]' eklemi için konum geçersiz kılmaları:</text><scroll_list name="pos_overrides_list"><scroll_list.columns name="model_name" label="Model" /></scroll_list></panel><panel name="logs_panel" label="Günlük" title="Günlük"><check_box name="verbose_logging" label="Ayrıntılı günlüğü aç (çok yavaş olabilir)" /></panel></tab_container>
 		<panel name="weights_and_warning_panel">
-			<button label="Ağırlıkları ve ücreti hesapla" name="calculate_btn" tool_tip="Ağırlıkları ve ücreti hesapla"/>
-			<button label="İptal" name="cancel_btn"/>
-			<button label="Karşıya Yükle" name="ok_btn" tool_tip="Simülatöre karşıya yükle"/>
-			<button label="Ayarları temizle ve formu sıfırla" name="reset_btn"/>
+			<button label="Ağırlıkları ve ücreti hesapla" name="calculate_btn" tool_tip="Ağırlıkları ve ücreti hesapla" />
+			<button label="İptal" name="cancel_btn" />
+			<button label="Karşıya Yükle" name="ok_btn" tool_tip="Simülatöre karşıya yükle" />
+			<button label="Ayarları temizle ve formu sıfırla" name="reset_btn" />
 			<text name="upload_fee">
 				Karşıya yükleme ücreti: L$ [FEE]
 			</text>
@@ -281,10 +281,28 @@
 			<text name="warning_message">
 				Örgü modellerini karşıya yüklemeye hakkınız yok. Nasıl onaylanacağınızı [[VURL] öğrenin].
 			</text>
-			<text name="status">
-				[STATUS]
-			</text>
-		</panel>
+			<text name="status">[STATUS]</text>
+		<panel name="price_breakdown_panel"><text name="price_breakdown_labels">
+İndirme:
+Fizik:
+Örnekler:
+Dokular:
+Model:
+</text><text name="price_breakdown">
+[STREAMING]
+[PHYSICS]
+[INSTANCES]
+[TEXTURES]
+[MODEL]
+</text></panel><panel name="physics_costs_panel">--&gt;<text name="physics_breakdown_labels">
+Temel Gövde:
+Örgü:
+Analizli:
+</text><text name="physics_breakdown">
+[PCH]
+[PM]
+[PHU]
+</text></panel></panel>
 	</panel>
 	<text name="lod_label">
 		Önizleme:
@@ -307,13 +325,13 @@
 		<text name="label_display">
 			Ekran...
 		</text>
-		<check_box label="Kenarlar" name="show_edges"/>
-		<check_box label="Fizik" name="show_physics"/>
-		<check_box label="Dokular" name="show_textures"/>
-		<check_box label="Dış katman ağırlıkları" name="show_skin_weight"/>
-		<check_box label="Eklemler" name="show_joint_positions"/>
+		<check_box label="Kenarlar" name="show_edges" />
+		<check_box label="Fizik" name="show_physics" />
+		<check_box label="Dokular" name="show_textures" />
+		<check_box label="Dış katman ağırlıkları" name="show_skin_weight" />
+		<check_box label="Eklemler" name="show_joint_positions" />
 		<text name="physics_explode_label">
 			Önizleme Yayılımı:
 		</text>
-	</panel>
-</floater>
+	<check_box name="show_joint_overrides" label="Eklem geçersiz kılmaları" /></panel>
+<string name="phys_status_degenerate_triangles">Fizik örgüsü çok yoğun veya bozuk üçgenler içeriyor. Çözmek için Analiz Et/Basitleştir'i kullanın.</string><string name="ModelTextureScaling">Bu modeldeki bir veya daha fazla doku, izin verilen sınırlara sığacak şekilde ölçeklendi.</string><string name="TooManyJoint">Çok fazla eklem olduğu için dış kaplama devre dışı: [JOINTS], en fazla: [MAX]</string><string name="UnrecognizedJoint">Tanınmayan eklem adına iskelet bağlanmış: [NAME]</string><string name="UnknownJoints">[COUNT] bilinmeyen eklem yüzünden dış kaplama devre dışı</string><string name="ModelLoaded">[MODEL_NAME] modeli yüklendi</string><string name="InvBindCountMismatch">Bağlama matrisi sayısı eklem sayısıyla uyuşmuyor</string><string name="IncompleteTC">Doku koordinatı verileri eksik.</string><string name="PositionNaN">DAE modelinden konum verisi yüklenirken NaN bulundu, geçersiz model.</string><string name="NormalsNaN">DAE modelinden normaller yüklenirken NaN bulundu, geçersiz model.</string><string name="NegativeScaleTrans">Negatif ölçek algılandı, desteklenmeyen dönüşüm. domInstance_geometry: [LABEL]</string><string name="NegativeScaleNormTrans">Negatif ölçek algılandı, desteklenmeyen normalleştirme sonrası dönüşüm. domInstance_geometry: [LABEL]</string><string name="CantResolveGeometryUrl">Geometri URL'si çözümlenemiyor.</string><string name="ParsingErrorBadElement">Hatalı öğe</string><string name="ParsingErrorCantParseScene">Sahne ayrıştırılamadı</string><string name="ParsingErrorCorrupt">Dae hatası - genellikle dosyanın bozuk olduğunu gösterir.</string><string name="ParsingErrorNoController">Denetleyici doğrulanamadı</string><string name="ParsingErrorNoDoc">İç belge bulunamıyor</string><string name="ParsingErrorNoRoot">Belgenin kökü yok</string><string name="ParsingErrorNoScene">Belgede visual_scene yok</string><string name="ParsingErrorPositionInvalidModel">Konum verisi olmayan örgü işlenemiyor. Geçersiz model.</string><string name="UnknownException">[FILENAME] işlenirken içe aktarıcı çöktü. Bununla karşılaşırsanız ve dosya geçerliyse lütfen sorunu Second Life Destek ekibine bildirin. Özel durum: [EXCEPTION].</string><string name="NoScenesFound">GLTF dosyasında tanımlı sahne yok</string><string name="InvalidMeshReference">[NODE_NAME] düğümü geçersiz [MESH_INDEX] örgüsüne başvuruyor (toplam örgü: [TOTAL_MESHES])</string><string name="InvalidGeometryNonTriangulated">[MESH_NAME] örgüsü, [PRIMITIVE_INDEX] primitifi: [INDEX_COUNT] indisli geçersiz geometri (üçgenlenmiş olmalı)</string><string name="EmptyVertexArray">[MESH_NAME] örgüsü, [PRIMITIVE_INDEX] primitifi: Köşe dizisi boş</string><string name="ErrorIndexLimit">65.534 köşe sınırı nedeniyle [MESH_NAME] örgüsü işlenemiyor. Köşe sayısı: [VERTEX_COUNT]</string><string name="TextureFound">[MATERIAL_NAME] materyali için doku bulundu: [TEXTURE_NAME]</string><string name="IgnoredExtension">Model desteklenmeyen uzantı kullanıyor: [EXT], ilgili materyal özellikleri yok sayılıyor</string><string name="UnsupportedExtension">Model yüklenemiyor, desteklenmeyen uzantı: [EXT]</string><string name="FailedToCreateTempFile">Gömülü [TEXTURE_TYPE] dokusu [TEXTURE_INDEX] için geçici dosya oluşturulamadı: [TEMP_FILE]</string><string name="SkinJointsOverLimit">[SKIN_INDEX] dış kaplaması [JOINT_COUNT] uyumlu eklem tanımlıyor, en fazla: [MAX]. Kullanılmayan eklemler model bazında çıkarılacak.</string><string name="SkinUsupportedJoints">[SKIN_INDEX] dış kaplaması [JOINT_COUNT] eklem tanımlıyor, ancak yalnızca [LEGAL_COUNT] tanesi tanındı ve uyumlu</string><string name="SkinUnusedJoints">[SKIN_INDEX] dış kaplaması [JOINT_COUNT] uyumlu eklem tanımlıyor, bunlardan yalnızca [USED_COUNT] tanesi kullanıldı</string><string name="ModelTooManyJoints">[MODEL_NAME] modeli [JOINT_COUNT] eklem kullanıyor, en fazla: [MAX], yükleme başarısız olabilir</string><string name="ModelSplitPrimitive">[MODEL_NAME] primitifinde çok fazla köşe var, [FACE_COUNT] yüze bölündü</string><string name="ModelTooManySubmodels">[MODEL_NAME] modeli [SUBMODEL_COUNT] üretilmiş örgü parçası içeriyor, parçalar [SUBMODEL_LIMIT] sayısına kırpıldı</string><string name="ParsingErrorMissingBuffer">Arabellek eksik veya boş [BUFFER_NAME].</string><string name="ParsingErrorMissingBufferBin">Arabellek eksik veya boş. [BUFFER_URI] dosyasının var olup olmadığını denetleyin.</string><string name="ParsingErrorException">Ayrıştırıcı [FILENAME] dosyasını işleyemedi; dosya bozuk, eksik veya okumaya karşı korumalı olabilir. Özel durum: [EXCEPTION].</string></floater>

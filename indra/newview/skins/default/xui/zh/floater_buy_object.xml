@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="contents" title="購買物件副本">
 	<floater.string name="title_buy_text">
 		購買
@@ -24,6 +24,6 @@
 	<text name="buy_name_text">
 		[NAME]？
 	</text>
-	<button label="購買" label_selected="購買" name="buy_btn"/>
-	<button label="取消" label_selected="取消" name="cancel_btn"/>
-</floater>
+	<button label="購買" label_selected="購買" name="buy_btn" />
+	<button label="取消" label_selected="取消" name="cancel_btn" />
+<floater.string name="multiple_selected">多重選取</floater.string></floater>

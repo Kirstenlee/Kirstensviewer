@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="Işınla" name="Teleport To Landmark"/>
-	<menu_item_call label="Yer İmini Görüntüle/Düzenle" name="Landmark Open"/>
-	<menu_item_call label="SLurl&apos;i Kopyala" name="Copy slurl"/>
-	<menu_item_call label="Haritada Göster" name="Show On Map"/>
-	<menu_item_call label="Kopyala" name="Landmark Copy"/>
-	<menu_item_call label="Yapıştır" name="Landmark Paste"/>
-	<menu_item_call label="Sil" name="Delete"/>
-</menu>
+	<menu_item_call label="Işınla" name="Teleport To Landmark" />
+	<menu_item_call label="Yer İmini Görüntüle/Düzenle" name="Landmark Open" />
+	<menu_item_call label="SLurl'i Kopyala" name="Copy slurl" />
+	<menu_item_call label="Haritada Göster" name="Show On Map" />
+	<menu_item_call label="Kopyala" name="Landmark Copy" />
+	<menu_item_call label="Yapıştır" name="Landmark Paste" />
+	<menu_item_call label="Sil" name="Delete" />
+<menu_item_call name="create_pick" label="Seçme Oluştur" /><menu_item_call name="rename" label="Yeniden Adlandır" /><menu_item_call name="Move to Landmarks" label="Yer İmlerine taşı" /></menu>

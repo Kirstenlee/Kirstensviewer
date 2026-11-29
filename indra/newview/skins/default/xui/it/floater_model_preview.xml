@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="Model Preview" title="CARICAMENTO MODELLO">
-	<string name="status_idle"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Model Preview" title="Carica modello">
+	<string name="status_idle" />
 	<string name="status_parse_error">
 		Errore: Errore elaborazione Dae - vedere il registro per informazioni dettagliate.
 	</string>
@@ -82,75 +82,75 @@
 				Questo modello rappresenta...
 			</text>
 			<combo_box name="model_category_combo">
-				<combo_item label="Seleziona uno..." name="Choose one"/>
-				<combo_item label="Forma avatar" name="Avatar shape"/>
-				<combo_item label="Elemento collegato all&apos;avatar" name="Avatar attachment"/>
-				<combo_item label="Oggetto mobile (veicolo, animale)" name="Moving object (vehicle, animal)"/>
-				<combo_item label="Componente edificio" name="Building Component"/>
-				<combo_item label="Grande, immobile, ecc." name="Large, non moving etc"/>
-				<combo_item label="Piccolo, immobile, ecc." name="Smaller, non-moving etc"/>
-				<combo_item label="Nessuno di questi" name="Not really any of these"/>
+				<combo_item label="Seleziona uno..." name="Choose one" />
+				<combo_item label="Forma avatar" name="Avatar shape" />
+				<combo_item label="Elemento collegato all'avatar" name="Avatar attachment" />
+				<combo_item label="Oggetto mobile (veicolo, animale)" name="Moving object (vehicle, animal)" />
+				<combo_item label="Componente edificio" name="Building Component" />
+				<combo_item label="Grande, immobile, ecc." name="Large, non moving etc" />
+				<combo_item label="Piccolo, immobile, ecc." name="Smaller, non-moving etc" />
+				<combo_item label="Nessuno di questi" name="Not really any of these" />
 			</combo_box>
 		</panel>
 		<tab_container name="import_tab">
 			<panel label="Livello di dettaglio" name="lod_panel" title="Livello di dettaglio">
-				<text initial_value="Fonte" name="source" value="Fonte"/>
-				<text initial_value="Triangoli" name="triangles" value="Triangoli"/>
-				<text initial_value="Vertici" name="vertices" value="Vertici"/>
-				<text initial_value="Alto" name="high_label" value="Alto"/>
+				<text initial_value="Fonte" name="source" value="Fonte" />
+				<text initial_value="Triangoli" name="triangles" value="Triangoli" />
+				<text initial_value="Vertici" name="vertices" value="Vertici" />
+				<text initial_value="Alto" name="high_label" value="Alto" />
 				<combo_box name="lod_source_high">
-					<item label="Carica da file" name="Load from file" value="Carica da file"/>
-					<item label="Genera" name="Generate" value="Genera"/>
-				</combo_box>
-				<button label="Sfoglia..." name="lod_browse_high"/>
+					<item label="Carica da file" name="Load from file" value="Carica da file" />
+					<item label="Genera" name="Generate" value="Genera" />
+				<item name="MeshOpt Auto" label="Genera automatico" /><item name="MeshOptCombine" label="Genera preciso" /><item name="MeshOptSloppy" label="Genera approssimato" /></combo_box>
+				<button label="Sfoglia..." name="lod_browse_high" />
 				<combo_box name="lod_mode_high">
-					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli"/>
-					<item label="Limite errori" name="Error Threshold" value="Limite errori"/>
+					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli" />
+					<item label="Limite errori" name="Error Threshold" value="Limite errori" />
 				</combo_box>
-				<text initial_value="0" name="high_triangles" value="0"/>
-				<text initial_value="0" name="high_vertices" value="0"/>
-				<text initial_value="Medio" name="medium_label" value="Medio"/>
+				<text initial_value="0" name="high_triangles" value="0" />
+				<text initial_value="0" name="high_vertices" value="0" />
+				<text initial_value="Medio" name="medium_label" value="Medio" />
 				<combo_box name="lod_source_medium">
-					<item label="Carica da file" name="Load from file" value="Carica da file"/>
-					<item label="Genera" name="Generate" value="Genera"/>
-					<item label="Usa livello di dettaglio indicato in precedenza" name="Use LoD above" value="Usa livello di dettaglio indicato in precedenza"/>
-				</combo_box>
-				<button label="Sfoglia..." name="lod_browse_medium"/>
+					<item label="Carica da file" name="Load from file" value="Carica da file" />
+					<item label="Genera" name="Generate" value="Genera" />
+					<item label="Usa livello di dettaglio indicato in precedenza" name="Use LoD above" value="Usa livello di dettaglio indicato in precedenza" />
+				<item name="MeshOpt Auto" label="Genera automatico" /><item name="MeshOptCombine" label="Genera preciso" /><item name="MeshOptSloppy" label="Genera approssimato" /></combo_box>
+				<button label="Sfoglia..." name="lod_browse_medium" />
 				<combo_box name="lod_mode_medium">
-					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli"/>
-					<item label="Limite errori" name="Error Threshold" value="Limite errori"/>
+					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli" />
+					<item label="Limite errori" name="Error Threshold" value="Limite errori" />
 				</combo_box>
-				<text initial_value="0" name="medium_triangles" value="0"/>
-				<text initial_value="0" name="medium_vertices" value="0"/>
-				<text initial_value="Basso" name="low_label" value="Basso"/>
+				<text initial_value="0" name="medium_triangles" value="0" />
+				<text initial_value="0" name="medium_vertices" value="0" />
+				<text initial_value="Basso" name="low_label" value="Basso" />
 				<combo_box name="lod_source_low">
-					<item label="Carica da file" name="Load from file" value="Carica da file"/>
-					<item label="Genera" name="Generate" value="Genera"/>
-					<item label="Usa livello di dettaglio indicato in precedenza" name="Use LoD above" value="Usa livello di dettaglio indicato in precedenza"/>
-				</combo_box>
-				<button label="Sfoglia..." name="lod_browse_low"/>
+					<item label="Carica da file" name="Load from file" value="Carica da file" />
+					<item label="Genera" name="Generate" value="Genera" />
+					<item label="Usa livello di dettaglio indicato in precedenza" name="Use LoD above" value="Usa livello di dettaglio indicato in precedenza" />
+				<item name="MeshOpt Auto" label="Genera automatico" /><item name="MeshOptCombine" label="Genera preciso" /><item name="MeshOptSloppy" label="Genera approssimato" /></combo_box>
+				<button label="Sfoglia..." name="lod_browse_low" />
 				<combo_box name="lod_mode_low">
-					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli"/>
-					<item label="Limite errori" name="Error Threshold" value="Limite errori"/>
+					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli" />
+					<item label="Limite errori" name="Error Threshold" value="Limite errori" />
 				</combo_box>
-				<text initial_value="0" name="low_triangles" value="0"/>
-				<text initial_value="0" name="low_vertices" value="0"/>
-				<text initial_value="Bassissimo" name="lowest_label" value="Bassissimo"/>
+				<text initial_value="0" name="low_triangles" value="0" />
+				<text initial_value="0" name="low_vertices" value="0" />
+				<text initial_value="Bassissimo" name="lowest_label" value="Bassissimo" />
 				<combo_box name="lod_source_lowest">
-					<item label="Carica da file" name="Load from file" value="Carica da file"/>
-					<item label="Genera" name="Generate" value="Genera"/>
-					<item label="Usa livello di dettaglio indicato in precedenza" name="Use LoD above" value="Usa livello di dettaglio indicato in precedenza"/>
-				</combo_box>
-				<button label="Sfoglia..." name="lod_browse_lowest"/>
+					<item label="Carica da file" name="Load from file" value="Carica da file" />
+					<item label="Genera" name="Generate" value="Genera" />
+					<item label="Usa livello di dettaglio indicato in precedenza" name="Use LoD above" value="Usa livello di dettaglio indicato in precedenza" />
+				<item name="MeshOpt Auto" label="Genera automatico" /><item name="MeshOptCombine" label="Genera preciso" /><item name="MeshOptSloppy" label="Genera approssimato" /></combo_box>
+				<button label="Sfoglia..." name="lod_browse_lowest" />
 				<combo_box name="lod_mode_lowest">
-					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli"/>
-					<item label="Limite errori" name="Error Threshold" value="Limite errori"/>
+					<item label="Limite triangoli" name="Triangle Limit" value="Limite triangoli" />
+					<item label="Limite errori" name="Error Threshold" value="Limite errori" />
 				</combo_box>
-				<text initial_value="0" name="lowest_triangles" value="0"/>
-				<text initial_value="0" name="lowest_vertices" value="0"/>
-				<check_box label="Genera normali" name="gen_normals"/>
-				<text initial_value="Angolo piega:" name="crease_label" value="Angolo piega:"/>
-				<spinner name="crease_angle" value="75"/>
+				<text initial_value="0" name="lowest_triangles" value="0" />
+				<text initial_value="0" name="lowest_vertices" value="0" />
+				<check_box label="Genera normali" name="gen_normals" />
+				<text initial_value="Angolo piega:" name="crease_label" value="Angolo piega:" />
+				<spinner name="crease_angle" value="75" />
 			</panel>
 			<panel label="Fisica" name="physics_panel">
 				<panel name="physics geometry">
@@ -176,8 +176,8 @@
 						<combo_item name="load_from_file">
 							Da file
 						</combo_item>
-					</combo_box>
-					<button label="Sfoglia..." name="physics_browse"/>
+					<combo_item name="physics_bounding_box">Riquadro di delimitazione</combo_item></combo_box>
+					<button label="Sfoglia..." name="physics_browse" />
 				</panel>
 				<panel name="physics analysis">
 					<text name="method_label">
@@ -192,9 +192,9 @@
 					<text name="smooth_method_label">
 						Liscia:
 					</text>
-					<check_box label="Chiudi fori" name="Close Holes (Slow)"/>
-					<button label="Analizza" name="Decompose"/>
-					<button label="Annulla" name="decompose_cancel"/>
+					<check_box label="Chiudi fori" name="Close Holes (Slow)" />
+					<button label="Analizza" name="Decompose" />
+					<button label="Annulla" name="decompose_cancel" />
 				</panel>
 				<panel name="physics simplification">
 					<text name="second_step_label">
@@ -212,9 +212,9 @@
 					<text name="Retain%_label">
 						Mantieni:
 					</text>
-					<combo_box name="Combine Quality" value="1"/>
-					<button label="Semplifica" name="Simplify"/>
-					<button label="Annulla" name="simplify_cancel"/>
+					<combo_box name="Combine Quality" value="1" />
+					<button label="Semplifica" name="Simplify" />
+					<button label="Annulla" name="simplify_cancel" />
 				</panel>
 				<panel name="physics info">
 					<text name="results_text">
@@ -230,61 +230,67 @@
 						Scafi: [HULLS]
 					</text>
 				</panel>
-			</panel>
+			<panel name="physics analysis havok"><text name="analysis_method_label">Metodo:</text><text name="quality_label">Qualità:</text><button name="decompose_cancel" label="Annulla" /><text name="method_label">Passaggio 2: converti in hull (facoltativo)</text><text name="smooth_method_label">Leviga:</text><check_box name="Close Holes (Slow)" label="Chiudi fori" /><button name="Decompose" label="Analizza" /></panel><panel name="physics analysis vhacd"><button name="analyze_cancel" label="Annulla" /><text name="method_label">Passaggio 2: converti in hull (facoltativo)</text><text name="analysis_method_label">Modo riempim.:</text><text name="resolution_label">Risoluzione:</text><text name="hulls_label">Hull per mesh:</text><text name="smooth_method_label">Vertici per hull:</text><text name="tolerance_label">Tolleranza errore:</text><button name="Analyze" label="Analizza" /></panel></panel>
 			<panel label="Carica opzioni" name="modifiers_panel">
 				<text name="scale_label">
 					Scala (1=nessuna scala):
 				</text>
-				<spinner name="import_scale" value="1.0"/>
+				<spinner name="import_scale" value="1.0" />
 				<text name="dimensions_label">
 					Dimensioni:
 				</text>
 				<text name="import_dimensions">
 					[X] X [Y] X [Z]
 				</text>
-				<check_box label="Includi texture" name="upload_textures"/>
+				<check_box label="Includi texture" name="upload_textures" />
 				<text name="include_label">
 					Solo per modelli avatar:
 				</text>
-				<check_box label="Includi peso pelle" name="upload_skin"/>
-				<check_box label="Includi posizioni giunti" name="upload_joints"/>
-				<check_box label="Blocca scala se è definita la posizione dei giunti" name="lock_scale_if_joint_position"/>
+				<check_box label="Includi peso pelle" name="upload_skin" />
+				<check_box label="Includi posizioni giunti" name="upload_joints" />
+				<check_box label="Blocca scala se è definita la posizione dei giunti" name="lock_scale_if_joint_position" />
 				<text name="pelvis_offset_label">
-					Spostamento Z (sposta l&apos;avatar in alto o in basso):
+					Spostamento Z (sposta l'avatar in alto o in basso):
 				</text>
-				<spinner name="pelvis_offset" value="0.0"/>
+				<spinner name="pelvis_offset" value="0.0" />
 			</panel>
-		</tab_container>
+		<panel name="rigging_panel" label="Sostituzioni"><check_box name="upload_skin" label="Includi i pesi della skin" /><check_box name="upload_joints" label="Includi le posizioni dei giunti" /><check_box name="lock_scale_if_joint_position" label="Blocca la scala se è definita la posizione dei giunti" /><text name="pelvis_offset_label">Scostamento Z (alza o abbassa l'avatar):</text><text name="skin_too_many_joints">Troppi giunti con skin</text><text name="skin_unknown_joint">Il modello ha giunti sconosciuti</text><text name="joints_descr">Giunti:</text><text name="conflicts_description">[CONFLICTS] conflitti in [JOINTS_COUNT] giunti</text><text name="pos_overrides_descr">Posizioni sostitutive per il giunto '[JOINT]':</text><scroll_list name="pos_overrides_list"><scroll_list.columns name="model_name" label="Modello" /></scroll_list></panel><panel name="logs_panel" label="Registro" title="Registro"><check_box name="verbose_logging" label="Attiva registro dettagliato (molto lento)" /></panel></tab_container>
 		<panel name="weights_and_warning_panel">
-			<button label="Calcolare pesi e tariffa" name="calculate_btn" tool_tip="Calcolare pesi e tariffa"/>
-			<button label="Annulla" name="cancel_btn"/>
-			<button label="Carica" name="ok_btn" tool_tip="Carica al simulatore"/>
-			<button label="Annulla impostazioni e ripristina modulo" name="reset_btn"/>
+			<button label="Calcolare pesi e tariffa" name="calculate_btn" tool_tip="Calcolare pesi e tariffa" />
+			<button label="Annulla" name="cancel_btn" />
+			<button label="Carica" name="ok_btn" tool_tip="Carica al simulatore" />
+			<button label="Annulla impostazioni e ripristina modulo" name="reset_btn" />
 			<text name="upload_fee">
 				Costo caricamento: L$ [FEE]
 			</text>
 			<text name="prim_weight">
 				Impatto sul terreno: [EQ]
 			</text>
-			<text name="download_weight">
-				Download: [ST]
-			</text>
+			<text name="download_weight">Download: [ST]</text>
 			<text name="physics_weight">
 				Fisica: [PH]
 			</text>
-			<text name="server_weight">
-				Server: [SIM]
-			</text>
+			<text name="server_weight">Server: [SIM]</text>
 			<text name="warning_title">
 				NOTA:
 			</text>
 			<text name="warning_message">
-				Non hai l&apos;autorizzazione per caricare i modelli di reticolo. [[VURL] Scopri come] ottenere la certificazione.
+				Non hai l'autorizzazione per caricare i modelli di reticolo. [[VURL] Scopri come] ottenere la certificazione.
 			</text>
 			<text name="status">
 				[STATUS]
 			</text>
-		</panel>
+		<panel name="price_breakdown_panel"><text name="price_breakdown_labels">
+Download:
+Fisica:
+Istanze:
+Texture:
+Modello:
+</text></panel><panel name="physics_costs_panel">--&gt;<text name="physics_breakdown_labels">
+Hull di base:
+Mesh:
+Analizzata:
+</text></panel></panel>
 	</panel>
 	<text name="lod_label">
 		Anteprima:
@@ -307,13 +313,13 @@
 		<text name="label_display">
 			Visualizzazione...
 		</text>
-		<check_box label="Bordi" name="show_edges"/>
-		<check_box label="Fisica" name="show_physics"/>
-		<check_box label="Texture" name="show_textures"/>
-		<check_box label="Pesi pelle" name="show_skin_weight"/>
-		<check_box label="Giunti" name="show_joint_positions"/>
+		<check_box label="Bordi" name="show_edges" />
+		<check_box label="Fisica" name="show_physics" />
+		<check_box label="Texture" name="show_textures" />
+		<check_box label="Pesi pelle" name="show_skin_weight" />
+		<check_box label="Giunti" name="show_joint_positions" />
 		<text name="physics_explode_label">
 			Anteprima spaziatura:
 		</text>
-	</panel>
-</floater>
+	<check_box name="show_joint_overrides" label="Posizioni giunti" /></panel>
+<string name="phys_status_degenerate_triangles">La mesh fisica è troppo densa o contiene triangoli degeneri. Usa Analizza/Semplifica per risolvere.</string><string name="ModelTextureScaling">Una o più texture di questo modello sono state ridimensionate per rientrare nei limiti consentiti.</string><string name="TooManyJoint">Skinning disattivato per troppi giunti: [JOINTS], massimo: [MAX]</string><string name="UnrecognizedJoint">Rigging su un nome di giunto non riconosciuto [NAME]</string><string name="UnknownJoints">Skinning disattivato per [COUNT] giunti sconosciuti</string><string name="ModelLoaded">Modello [MODEL_NAME] caricato</string><string name="InvBindCountMismatch">Il numero di matrici di bind non corrisponde al numero di giunti</string><string name="IncompleteTC">I dati delle coordinate texture non sono completi.</string><string name="PositionNaN">Trovato NaN durante il caricamento dei dati di posizione dal modello DAE, modello non valido.</string><string name="NormalsNaN">Trovato NaN durante il caricamento delle normali dal modello DAE, modello non valido.</string><string name="NegativeScaleTrans">Rilevata scala negativa, trasformazione non supportata. domInstance_geometry: [LABEL]</string><string name="NegativeScaleNormTrans">Rilevata scala negativa, trasformazione post-normalizzazione non supportata. domInstance_geometry: [LABEL]</string><string name="CantResolveGeometryUrl">Impossibile risolvere l'URL della geometria.</string><string name="ParsingErrorBadElement">Elemento errato</string><string name="ParsingErrorCantParseScene">Impossibile analizzare la scena</string><string name="ParsingErrorCorrupt">Errore nel dae: di solito indica un file danneggiato.</string><string name="ParsingErrorNoController">Impossibile verificare il controller</string><string name="ParsingErrorNoDoc">Impossibile trovare il documento interno</string><string name="ParsingErrorNoRoot">Il documento non ha una radice</string><string name="ParsingErrorNoScene">Il documento non ha visual_scene</string><string name="ParsingErrorPositionInvalidModel">Impossibile elaborare la mesh senza dati di posizione. Modello non valido.</string><string name="UnknownException">L'importazione si è arrestata durante l'elaborazione di [FILENAME]; se succede e il file è valido, segnala il problema all'assistenza di Second Life. Eccezione: [EXCEPTION].</string><string name="NoScenesFound">Nessuna scena definita nel file GLTF</string><string name="InvalidMeshReference">Il nodo [NODE_NAME] fa riferimento a una mesh non valida [MESH_INDEX] (mesh totali: [TOTAL_MESHES])</string><string name="InvalidGeometryNonTriangulated">Mesh [MESH_NAME] primitiva [PRIMITIVE_INDEX]: geometria non valida con [INDEX_COUNT] indici (deve essere triangolata)</string><string name="EmptyVertexArray">Mesh [MESH_NAME] primitiva [PRIMITIVE_INDEX]: array di vertici vuoto</string><string name="ErrorIndexLimit">Impossibile elaborare la mesh [MESH_NAME] per il limite di 65.534 vertici. Numero di vertici: [VERTEX_COUNT]</string><string name="TextureFound">Trovata texture: [TEXTURE_NAME] per il materiale: [MATERIAL_NAME]</string><string name="IgnoredExtension">Il modello usa un'estensione non supportata: [EXT], le relative proprietà del materiale sono ignorate</string><string name="UnsupportedExtension">Impossibile caricare il modello, estensione non supportata: [EXT]</string><string name="FailedToCreateTempFile">Impossibile creare il file temporaneo per la texture [TEXTURE_TYPE] incorporata [TEXTURE_INDEX]: [TEMP_FILE]</string><string name="SkinJointsOverLimit">La skin [SKIN_INDEX] definisce [JOINT_COUNT] giunti compatibili, il massimo è: [MAX]. I giunti inutilizzati saranno rimossi per ogni modello.</string><string name="SkinUsupportedJoints">La skin [SKIN_INDEX] definisce [JOINT_COUNT] giunti, ma solo [LEGAL_COUNT] sono stati riconosciuti e sono compatibili</string><string name="SkinUnusedJoints">La skin [SKIN_INDEX] definisce [JOINT_COUNT] giunti compatibili, di cui solo [USED_COUNT] sono stati usati</string><string name="ModelTooManyJoints">Il modello [MODEL_NAME] usa [JOINT_COUNT], massimo: [MAX], il caricamento potrebbe non riuscire</string><string name="ModelSplitPrimitive">Troppi vertici nella primitiva [MODEL_NAME], è stata divisa in [FACE_COUNT] facce</string><string name="ModelTooManySubmodels">Il modello [MODEL_NAME] contiene [SUBMODEL_COUNT] parti di mesh generate, le parti sono state ridotte a [SUBMODEL_LIMIT]</string><string name="ParsingErrorMissingBuffer">Buffer mancante o vuoto [BUFFER_NAME].</string><string name="ParsingErrorMissingBufferBin">Buffer mancante o vuoto. Verifica la presenza del file [BUFFER_URI].</string><string name="ParsingErrorException">Il parser non è riuscito a elaborare [FILENAME], il file potrebbe essere danneggiato, incompleto o protetto dalla lettura. Eccezione: [EXCEPTION].</string></floater>

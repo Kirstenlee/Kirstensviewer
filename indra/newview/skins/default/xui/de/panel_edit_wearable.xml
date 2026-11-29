@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Tragbar" name="panel_edit_wearable">
 	<string name="edit_shape_title">
 		Form bearbeiten
@@ -96,31 +96,29 @@
 	<string name="tattoo_desc_text">
 		Tätowierung:
 	</string>
-	<string name="universal_desc_text">
-		Universal:
-	</string>
+	<string name="universal_desc_text">Universal:</string>
 	<string name="physics_desc_text">
 		Physik:
 	</string>
-	<labeled_back_button label="Speichern" name="back_btn" tool_tip="Zurück zu Outfit bearbeiten"/>
-	<text name="edit_wearable_title" value="Form bearbeiten"/>
+	<labeled_back_button label="Speichern" name="back_btn" tool_tip="Zurück zu Outfit bearbeiten" />
+	<text name="edit_wearable_title" value="Form bearbeiten" />
 	<panel label="Hemd" name="wearable_type_panel">
-		<text name="description_text" value="Form:"/>
+		<text name="description_text" value="Form:" />
 		<radio_group name="sex_radio">
-			<radio_item label="" name="sex_male" tool_tip="Männlich" value="1"/>
-			<radio_item label="" name="sex_female" tool_tip="Weiblich" value="0"/>
+			<radio_item label="" name="sex_male" tool_tip="Männlich" value="1" />
+			<radio_item label="" name="sex_female" tool_tip="Weiblich" value="0" />
 		</radio_group>
-		<icon name="male_icon" tool_tip="Männlich"/>
-		<icon name="female_icon" tool_tip="Weiblich"/>
+		<icon name="male_icon" tool_tip="Männlich" />
+		<icon name="female_icon" tool_tip="Weiblich" />
 	</panel>
 	<panel name="button_panel">
 		<layout_stack name="button_panel_ls">
 			<layout_panel name="save_as_btn_lp">
-				<button label="Speichern unter" name="save_as_button"/>
+				<button label="Speichern unter" name="save_as_button" />
 			</layout_panel>
 			<layout_panel name="revert_btn_lp">
-				<button label="Änderungen rückgängig machen" name="revert_button"/>
+				<button label="Änderungen rückgängig machen" name="revert_button" />
 			</layout_panel>
 		</layout_stack>
 	</panel>
-</panel>
+<filter_editor name="slider_find" label="Regler suchen: Nase, Lippe..." /><button name="pictures_btn" label="Bilder" tool_tip="Jeden Regler mit seinen zwei Vorschaubildern zeigen" /><button name="compact_btn" label="Kompakt" tool_tip="Nur Regler, viel mehr auf einmal" /></panel>

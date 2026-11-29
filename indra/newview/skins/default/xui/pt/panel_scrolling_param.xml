@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="LLScrollingPanelParam">
 	<text name="Loading...">
 		Carregando...
@@ -6,5 +6,5 @@
 	<text name="Loading...2">
 		Carregando...
 	</text>
-	<slider label="[DESC]" name="param slider"/>
-</panel>
+	<slider label="[DESC]" name="param slider" />
+<button name="reset" label="Zerar" tool_tip="Voltar este controle ao valor salvo" /></panel>

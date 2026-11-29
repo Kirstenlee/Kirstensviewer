@@ -49,6 +49,9 @@ public:
 };
 typedef std::map<std::string, LLJointOverrideData> joint_override_data_map_t;
 
+class KVPickView;
+class LLColor4;
+
 class LLFloaterModelPreview : public LLFloaterModelUploadBase
 {
 public:
@@ -155,6 +158,16 @@ protected:
 
     void onLODParamCommit(S32 lod, bool enforce_tri_limit);
     void draw3dPreview();
+
+    // S24 look: dressing over the controls, nothing more
+    void dressWindow();
+    void drawDressing(const LLColor4& accent);
+    KVPickView* mGround = nullptr;           // a child of this floater
+    std::vector<LLHandle<LLView>> mCards;
+    std::vector<LLHandle<LLView>> mTiles;
+    LLHandle<LLView> mPreviewPlace;
+    LLHandle<LLView> mWarningTitle;
+    LLHandle<LLView> mWarningText;
 
     static void     onExplodeCommit(LLUICtrl*, void*);
 

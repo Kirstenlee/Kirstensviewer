@@ -11,4 +11,4 @@
 	</text>
 	<text name="notes_label" value="Notatki" />
 	<button label="Anuluj" name="cancel_btn" />
-</floater>
+<button name="ok_btn" label="Gotowe" /></floater>

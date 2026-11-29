@@ -54,6 +54,7 @@
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
 #include <cstdio>
+#include <future>
 #include "llfloater.h"   // KRLV: LLFloater::closeFloater() for the floater-close hook below
 #include "llfloaterimcontainer.h"
 #include "llimprocessing.h"
@@ -73,7 +74,6 @@
 #include "llurlfloaterdispatchhandler.h"
 #include "llviewerjoystick.h"
 #include "llgamecontrol.h"
-#include "llpanelpreferencegamecontrol.h"
 #include "llcalc.h"
 #include "llchatservicehistory.h"
 #include "llconversationlog.h"
@@ -96,6 +96,7 @@
 #include "llviewerhelp.h"
 #include "lluicolortable.h"
 #include "lluihueshift.h"
+#include "kvtheme.h"
 #include "llurldispatcher.h"
 #include "llurlhistory.h"
 #include "llrender.h"
@@ -121,15 +122,14 @@
 #include "llprogressview.h"
 #include "llvocache.h"
 #include "lldiskcache.h"
+#include "kvblackbox.h"
 #include "kvramcache.h"
 #include "llvopartgroup.h"
 #include "llweb.h"
 #include "llvoicewebrtc.h"
 #include "llspellcheck.h"
-#include "llscenemonitor.h"
 #include "llavatarrenderinfoaccountant.h"
 #include "lllocalbitmaps.h"
-#include "llperfstats.h"
 #include "llgltfmateriallist.h"
 
 // Linden library includes
@@ -447,9 +447,6 @@ void sendGameControlData()
 
 	LLGameControl::updateResendPeriod();
 	gAgent.sendMessage();
-
-	// Mirror the just-sent channel values into the preferences "Data Output" tab.
-	LLPanelPreferenceGameControl::updateDataOutput();
 }
 
 void init_default_trans_args()
@@ -628,6 +625,7 @@ static void settings_to_globals()
 	// sShaderCacheEnabled comment. Must run before DXPipeline::init(gPipeline)'s shader
 	// compilation, same timing requirement as sDebugLayerEnabled above.
 	DXShader::sShaderCacheEnabled = gSavedSettings.getBOOL("RenderDXShaderCacheEnabled");
+	DXShader::sAuditEnabled = gSavedSettings.getBOOL("DXShaderAudit");
 	DXSampler::setMaxAnisotropy(gSavedSettings.getS32("RenderAnisotropicLevel"));
 	// S24: AMD AGS device-creation extension params - read by DXDevice.cpp's
 	// own-device-creation branch and llwindowwin32.cpp's
@@ -726,6 +724,15 @@ bool LLAppViewer::sendURLToOtherInstance(const std::string& url)
 	return false;
 }
 
+// [S24] DXVK start-up handshake: "dxvk_starting" exists from just before window/device creation until
+// frames have been presented. Finding it at launch means that start failed, crashed or hung.
+static std::string dxvk_file(const char* name)
+{
+	return gDirUtilp->add(gDirUtilp->add(gDirUtilp->getExecutableDir(), "dxvk"), name);
+}
+
+static S32 sDXVKFramesToConfirm = 0; // [S24] non-zero only while this DXVK start is unconfirmed
+
 //----------------------------------------------------------------------------
 // LLAppViewer definition
 
@@ -758,6 +765,8 @@ LLAppViewer::LLAppViewer()
 	mSavePerAccountSettings(false),		// don't save settings on logout unless login succeeded.
 	mQuitRequested(false),
 	mClosingFloaters(false),
+	mFactoryResetArmed(false),
+	mShutdownConsolePending(false),
 	mLogoutRequestSent(false),
 	mAgentRegionLastAlive(false),
 	mRandomizeFramerate(LLCachedControl<bool>(gSavedSettings, "Randomize Framerate", false)),
@@ -792,6 +801,13 @@ LLAppViewer::LLAppViewer()
 	// OK to write stuff to logs now, we've now crash reported if necessary
 	//
 
+	// [S24] must precede the first D3D11/DXGI call, which is when the dxvkproxy reads its marker
+	if (!mSecondInstance && LLFile::isfile(dxvk_file("dxvk_starting")) && LLFile::isfile(dxvk_file("dxvk_enabled")))
+	{
+		LL_WARNS("InitInfo") << "DXVK start-up did not complete last time, reverting to native Direct3D 11" << LL_ENDL;
+		LLFile::remove(dxvk_file("dxvk_enabled"));
+	}
+
 	LLLoginInstance::instance().setPlatformInfo(gPlatform, LLOSInfo::instance().getOSVersionString(), LLOSInfo::instance().getOSStringSimple());
 
 	// Under some circumstances we want to read the static_debug_info.log file
@@ -814,6 +830,8 @@ public:
 		return LLTrans::getString(xml_desc);
 	}
 };
+
+static std::shared_future<std::string>& driverVersionFuture();
 
 bool LLAppViewer::init()
 {
@@ -1031,6 +1049,32 @@ bool LLAppViewer::init()
 	// Initialize event recorder
 	LLViewerEventRecorder::createInstance();
 
+	// [S24] DXVK handshake, see dxvk_file()
+	if (!mSecondInstance)
+	{
+		if (LLFile::isfile(dxvk_file("dxvk_starting")))
+		{
+			gSavedSettings.setBOOL("RenderUseDXVK", false);
+			// keep the flag while the marker could not be removed, so the next launch retries
+			if (!LLFile::isfile(dxvk_file("dxvk_enabled")))
+			{
+				LLFile::remove(dxvk_file("dxvk_starting"));
+			}
+		}
+		else if (LLFile::isfile(dxvk_file("dxvk_enabled")))
+		{
+			llofstream flag(dxvk_file("dxvk_starting").c_str());
+			if (flag.is_open())
+			{
+				sDXVKFramesToConfirm = 10;
+			}
+			else
+			{
+				LL_WARNS("InitInfo") << "Cannot write DXVK start-up flag, no automatic fallback" << LL_ENDL;
+			}
+		}
+	}
+
 	//
 	// Initialize the window
 	//
@@ -1173,7 +1217,7 @@ bool LLAppViewer::init()
 				}
 			}
 		},
-		[]() { LLPanelPreferenceGameControl::updateDeviceList(); });
+		[]() {});
 
 	try
 	{
@@ -1249,6 +1293,9 @@ bool LLAppViewer::init()
 	{
 		gDirUtilp->deleteDirAndContents(gDirUtilp->getDumpLogsDirPath());
 	}
+
+	// S24 : starts the graphics driver lookup in the background
+	driverVersionFuture();
 
 	return true;
 }
@@ -1366,14 +1413,6 @@ bool LLAppViewer::doFrame()
 
 	LL_RECORD_BLOCK_TIME(FTM_FRAME);
 
-	// --- Frame-level tuning / setup ---
-	if (LLPerfStats::tunables.userAutoTuneEnabled &&
-		LLPerfStats::tunables.tuningFlag != LLPerfStats::Tunables::Nothing)
-	{
-		LLPerfStats::tunables.applyUpdates();
-	}
-
-	LLPerfStats::RecordSceneTime frame_timer(LLPerfStats::StatType_t::RENDER_FRAME);
 
 	if (!LLWorld::instanceExists())
 	{
@@ -1385,7 +1424,6 @@ bool LLAppViewer::doFrame()
 
 	// --- Per-frame stats / trace housekeeping ---
 	{
-		LLPerfStats::RecordSceneTime idle_timer(LLPerfStats::StatType_t::RENDER_IDLE);
 
 		if (LLFloaterReg::instanceVisible("block_timers"))
 		{
@@ -1393,13 +1431,16 @@ bool LLAppViewer::doFrame()
 		}
 
 		LLTrace::get_frame_recording().nextPeriod();
+		if (KVBlackbox::active())
+		{
+			KVBlackbox::onFrame();
+		}
 		LLTrace::BlockTimer::logStats();
 		LLTrace::get_thread_recorder()->pullFromChildren();
 	}
 
 	// --- Input / events / coroutines ---
 	{
-		LLPerfStats::RecordSceneTime idle_timer(LLPerfStats::StatType_t::RENDER_IDLE);
 
 		// S24 : scheduling toggles from the KV Tweaks Scheduling card, applied live
 		{
@@ -1417,8 +1458,9 @@ bool LLAppViewer::doFrame()
 		// S24 : wait for a free present-queue slot before sampling input, so the frame is built against the freshest
 		// input and the render-ahead stays at two frames. Never while hidden/minimised/unfocused, where no
 		// frames are being presented at the display rate.
+		static LLCachedControl<bool> waitable_swap_chain(gSavedSettings, "RenderWaitableSwapChain"); // [S24]
 		if (gViewerWindow
-			&& gSavedSettings.getBOOL("RenderWaitableSwapChain")
+			&& waitable_swap_chain
 			&& gViewerWindow->getActive()
 			&& gViewerWindow->getWindow()->getVisible()
 			&& !gViewerWindow->getWindow()->getMinimized())
@@ -1457,7 +1499,8 @@ bool LLAppViewer::doFrame()
 		LLCoros::instance().rethrow();
 	}
 
-	if (gSavedSettings.getBOOL("KVRAMCacheEnabled") && KVRAMCache::instanceExists())
+	static LLCachedControl<bool> ram_cache_enabled(gSavedSettings, "KVRAMCacheEnabled"); // [S24]
+	if (ram_cache_enabled && KVRAMCache::instanceExists())
 	{
 		KVRAMCache::getInstance()->updateFrame(gFrameIntervalSeconds.value());
 	}
@@ -1473,7 +1516,6 @@ bool LLAppViewer::doFrame()
 			&& (gHeadlessClient || !gViewerWindow->getShowProgress())
 			&& !gFocusMgr.focusLocked())
 		{
-			LLPerfStats::RecordSceneTime idle_timer(LLPerfStats::StatType_t::RENDER_IDLE);
 			joystick->scanJoystick();
 			gKeyboard->scanKeyboard();
 			gViewerInput.scanMouse();
@@ -1481,7 +1523,6 @@ bool LLAppViewer::doFrame()
 
 		// --- Simulation / idle ---
 		{
-			LLPerfStats::RecordSceneTime idle_timer(LLPerfStats::StatType_t::RENDER_IDLE);
 			idle();
 		}
 
@@ -1507,7 +1548,6 @@ bool LLAppViewer::doFrame()
 		// --- Render scene ---
 		if (LLApp::isExiting() || gHeadlessClient || !gViewerWindow)
 		{
-			LLPerfStats::StatsRecorder::endFrame();
 			return !LLApp::isRunning();
 		}
 
@@ -1515,8 +1555,17 @@ bool LLAppViewer::doFrame()
 
 		display();
 
+		// [S24] DXVK handshake: count only frames that can have presented (same tests as display_startup())
+		if (sDXVKFramesToConfirm > 0
+			&& gViewerWindow->getActive()
+			&& gViewerWindow->getWindow()->getVisible()
+			&& !gViewerWindow->getWindow()->getMinimized()
+			&& --sDXVKFramesToConfirm == 0)
 		{
-			LLPerfStats::RecordSceneTime idle_timer(LLPerfStats::StatType_t::RENDER_IDLE);
+			LLFile::remove(dxvk_file("dxvk_starting"));
+		}
+
+		{
 			gPipeline.mSphereProbes.update();
 			LLFloaterSnapshot::update();
 			LLFloaterSimpleSnapshot::update();
@@ -1564,7 +1613,6 @@ bool LLAppViewer::doFrame()
 					llclamp((S32)s_background_yield_time, 0, 1000);
 				if (milliseconds_to_sleep > 0)
 				{
-					LLPerfStats::RecordSceneTime sleep_timer(LLPerfStats::StatType_t::RENDER_SLEEP);
 					ms_sleep(milliseconds_to_sleep);
 					LLAppViewer::getTextureCache()->pause();
 				}
@@ -1629,7 +1677,6 @@ bool LLAppViewer::doFrame()
 		LL_INFOS() << "Exiting main_loop" << LL_ENDL;
 	}
 
-	LLPerfStats::StatsRecorder::endFrame();
 	return !LLApp::isRunning();
 }
 
@@ -1686,17 +1733,6 @@ bool LLAppViewer::cleanup()
 
 	// workaround for DEV-35406 crash on shutdown
 	LLEventPumps::instance().reset(true);
-
-	//dump scene loading monitor results
-	if (LLSceneMonitor::instanceExists())
-	{
-		if (!isSecondInstance())
-		{
-			std::string dump_path = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "scene_monitor_results.csv");
-			LLSceneMonitor::instance().dumpToFile(dump_path);
-		}
-		LLSceneMonitor::deleteSingleton();
-	}
 
 	LLLeap::instance_snapshot().deleteAll();
 
@@ -1914,7 +1950,7 @@ bool LLAppViewer::cleanup()
 	if (mPurgeCacheOnExit)
 	{
 		LL_INFOS() << "Purging all cache files on exit" << LL_ENDL;
-		gDirUtilp->deleteFilesInDir(gDirUtilp->getExpandedFilename(LL_PATH_CACHE, ""), "*.*");
+		removeCacheFiles("*.*");
 	}
 
 	writeDebugInfo();
@@ -1993,7 +2029,7 @@ bool LLAppViewer::cleanup()
 		LL_INFOS() << "ViewerWindow deleted" << LL_ENDL;
 	}
 
-	// S24: Ares console already shown at userQuit(); no LLSplashScreen during shutdown.
+	// S24: Ares console already up for a user quit; no LLSplashScreen during shutdown.
 
 	LL_INFOS() << "Cleaning up Keyboard & Joystick" << LL_ENDL;
 
@@ -2071,9 +2107,8 @@ bool LLAppViewer::cleanup()
 
 	LL_INFOS() << "Misc Cleanup" << LL_ENDL;
 
-	// S24: Check factory reset flag BEFORE settings cleanup
-	static LLCachedControl<bool> factory_reset(gSavedSettings, "PerformFactoryResetOnExit", false);
-	bool doFactoryReset = factory_reset;
+	// [S24] set only by a confirmed factory reset quit
+	bool doFactoryReset = mFactoryResetArmed;
 	// S24: shader purge flag also read BEFORE settings cleanup - the control table is
 	// wiped a few lines down (gSavedSettings.cleanup()), and a control constructed after
 	// that point always gets its default value, never the user's actual setting.
@@ -2542,7 +2577,7 @@ bool LLAppViewer::initThreads()
 		enable_threads && true,
 		app_metrics_qa_mode);
 
-	// general task background thread (LLPerfStats, etc)
+	// general task background thread
 	LLAppViewer::instance()->initGeneralThread();
 
 	// S24: dedicated CPU-only work pool - see initDXPool() for rationale.
@@ -2578,6 +2613,8 @@ bool LLAppViewer::initThreads()
 	KRlvHandler::instance().setFloaterCloseHook([](const std::string& name) -> bool
 	{
 		// S24 : keyed floaters (previews) never match findInstance()'s default key
+		// [S24] a popped-out floater counts as hidden: bring it back first so it is closed too
+		LLFloaterPopoutManager::popInInstancesOf(name);
 		return LLFloaterReg::closeVisibleInstances(name);
 	});
 
@@ -3014,23 +3051,19 @@ bool LLAppViewer::initThreads()
 	// primitives, rather than one hook per command like every other
 	// category - see krlv/README.md's Shared Folders section.
 	//
-	// Finds (or creates) the top-level "#RLV" folder, mirroring this
-	// viewer's own AOEngine::tick() "#Kirstens" pattern exactly
-	// (aoengine.cpp) - not re-found synchronously after creation, same
-	// as that precedent; a caller simply sees it on the next chat command
-	// once inventory has synced.
+	// [S24] The top-level "#RLV" folder. Looking it up must never create it: folder
+	// lock checks run many times over, with KRLV off too, and each create before the
+	// folder arrived made another one. Only the enabled idle tick asks for creation.
 	KRlvHandler::instance().setGetSharedRootHook([]() -> LLUUID
 	{
-		if (!gInventory.isInventoryUsable())
-		{
-			return LLUUID::null;
-		}
-		const LLUUID folderId = gInventory.findCategoryByName(KRLV_SHARED_ROOT_FOLDER);
-		if (folderId.isNull())
+		return gInventory.isInventoryUsable() ? gInventory.findCategoryByName(KRLV_SHARED_ROOT_FOLDER) : LLUUID::null;
+	});
+	KRlvHandler::instance().setCreateSharedRootHook([]()
+	{
+		if (gInventory.isInventoryUsable() && gInventory.findCategoryByName(KRLV_SHARED_ROOT_FOLDER).isNull())
 		{
 			gInventory.createNewCategory(gInventory.getRootFolderID(), LLFolderType::FT_NONE, KRLV_SHARED_ROOT_FOLDER);
 		}
-		return folderId;
 	});
 
 	// One level of a folder's children (categories AND items).
@@ -3940,6 +3973,7 @@ bool LLAppViewer::initConfiguration()
 	// S24: must run after loadColorSettings() - snapshots the skin-authored color table before
 	// applying any saved RenderUIHueShift* values, see lluihueshift.h.
 	LLUIHueShift::init();
+	kvtheme::enable();
 
 	// Let anyone else who cares know that we've populated our settings
 	// variables.
@@ -4179,7 +4213,7 @@ static std::string get_webview2_runtime_version()
 			DWORD type = 0;
 			const LONG result = RegQueryValueExW(key, L"pv", nullptr, &type, reinterpret_cast<LPBYTE>(buf), &size);
 			RegCloseKey(key);
-			if (result == ERROR_SUCCESS && type == REG_SZ && buf[0])
+			if (result == ERROR_SUCCESS && type == REG_SZ && buf[0] && wcscmp(buf, L"0.0.0.0") != 0)
 			{
 				std::string out;
 				for (const wchar_t* c = buf; *c; ++c) out += (char)*c; // version strings are ASCII
@@ -4188,6 +4222,87 @@ static std::string get_webview2_runtime_version()
 		}
 	}
 	return "not installed";
+}
+
+// [S24] The plugin's loader also honours an administrator's runtime folder override (environment or policy,
+// matched against the plugin host exe), so that counts as present even without an installed runtime.
+static bool is_webview2_runtime_available()
+{
+	if (get_webview2_runtime_version() != "not installed"
+		|| GetEnvironmentVariableW(L"WEBVIEW2_BROWSER_EXECUTABLE_FOLDER", nullptr, 0) > 1)
+	{
+		return true;
+	}
+	static const wchar_t* kPolicyKey = L"SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\BrowserExecutableFolder";
+	const HKEY roots[] = { HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER };
+	const wchar_t* names[] = { L"SLPlugin.exe", L"*" };
+	for (HKEY root : roots)
+	{
+		for (const wchar_t* name : names)
+		{
+			if (RegGetValueW(root, kPolicyKey, name, RRF_RT_REG_SZ, nullptr, nullptr, nullptr) == ERROR_SUCCESS)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+bool s24_use_webview2()
+{
+	if (!gSavedSettings.getBOOL("MediaUseWebView2"))
+	{
+		return false;
+	}
+	// looked up once; the stored setting is left alone
+	static const bool sAvailable = []()
+	{
+		const bool available = is_webview2_runtime_available();
+		if (!available)
+		{
+			LL_WARNS("Media") << "WebView2 runtime not found, using the CEF media plugin" << LL_ENDL;
+		}
+		return available;
+	}();
+	return sAvailable;
+}
+
+// S24 : the graphics driver version comes from WMI (slow, a few hundred ms) and cannot change while the viewer runs;
+// it is looked up once on a worker thread, started at the end of init(), with the slower DxDiag provider as the fallback.
+static std::shared_future<std::string>& driverVersionFuture()
+{
+	static std::shared_future<std::string> sFuture = std::async(std::launch::async, []() -> std::string
+	{
+		std::string drvinfo;
+		if (gDXDeviceInfo.mIsIntel)
+		{
+			drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_INTEL);
+		}
+		else if (gDXDeviceInfo.mIsNVIDIA)
+		{
+			drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_NVIDIA);
+		}
+		else if (gDXDeviceInfo.mIsAMD)
+		{
+			drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_AMD);
+		}
+		if (drvinfo.empty())
+		{
+			drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_ANY);
+		}
+		if (drvinfo.empty())
+		{
+			LL_WARNS("DriverVersion") << "Cannot get driver version from getDriverVersionWMI" << LL_ENDL;
+			LLSD driver_info = gDXHardware.getDisplayInfo();
+			if (driver_info.has("DriverVersion"))
+			{
+				drvinfo = driver_info["DriverVersion"].asString();
+			}
+		}
+		return drvinfo;
+	}).share();
+	return sFuture;
 }
 
 LLSD LLAppViewer::getViewerInfo() const
@@ -4253,40 +4368,11 @@ LLSD LLAppViewer::getViewerInfo() const
 	info["GRAPHICS_CARD_VENDOR"] = gDXDeviceInfo.mGLVendor;
 	info["GRAPHICS_CARD"] = gDXDeviceInfo.mGLRenderer;
 
-	std::string drvinfo;
-
-	if (gDXDeviceInfo.mIsIntel)
-	{
-		drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_INTEL);
-	}
-	else if (gDXDeviceInfo.mIsNVIDIA)
-	{
-		drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_NVIDIA);
-	}
-	else if (gDXDeviceInfo.mIsAMD)
-	{
-		drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_AMD);
-	}
-
-	if (drvinfo.empty())
-	{
-		// Generic/substitute windows driver? Unknown vendor?
-		LL_WARNS("DriverVersion") << "Vendor based driver search failed, searching for any driver" << LL_ENDL;
-		drvinfo = gDXHardware.getDriverVersionWMI(LLDXHardware::GPU_ANY);
-	}
-
+	// S24: found once, in the background from startup, so opening About does not run the slow WMI query
+	const std::string drvinfo = driverVersionFuture().get();
 	if (!drvinfo.empty())
 	{
 		info["GRAPHICS_DRIVER_VERSION"] = drvinfo;
-	}
-	else
-	{
-		LL_WARNS("DriverVersion") << "Cannot get driver version from getDriverVersionWMI" << LL_ENDL;
-		LLSD driver_info = gDXHardware.getDisplayInfo();
-		if (driver_info.has("DriverVersion"))
-		{
-			info["GRAPHICS_DRIVER_VERSION"] = driver_info["DriverVersion"];
-		}
 	}
 
 	// S24: mGLVersionString is a real driver-reported string under GL and a
@@ -4335,7 +4421,7 @@ LLSD LLAppViewer::getViewerInfo() const
 	}
 
 	std::ostringstream cef_ver_codec;
-	if (gSavedSettings.getBOOL("MediaUseWebView2"))
+	if (s24_use_webview2())
 	{
 		// S24 : the web engine is the Windows-maintained WebView2 runtime, not CEF/Dullahan
 		cef_ver_codec << "WebView2 Runtime: " << get_webview2_runtime_version();
@@ -4368,6 +4454,10 @@ LLSD LLAppViewer::getViewerInfo() const
 	}
 
 	info["LIBCEF_VERSION"] = cef_ver_codec.str();
+	// [S24] the engine actually in use, as one line for the About window
+	info["WEB_ENGINE"] = s24_use_webview2()
+		? "WebView2 " + get_webview2_runtime_version()
+		: llformat("CEF (Chromium %d.%d.%d.%d)", CHROME_VERSION_MAJOR, CHROME_VERSION_MINOR, CHROME_VERSION_BUILD, CHROME_VERSION_PATCH);
 
 	std::ostringstream vlc_ver_codec;
 	vlc_ver_codec << LIBVLC_VERSION_MAJOR;
@@ -4534,9 +4624,70 @@ void LLAppViewer::cleanupSavedSettings()
 	}
 }
 
+// [S24] The cache can be any folder the user picked (a drive root, Documents), so outside the default folder
+// only files named the way the viewer names its own cache files are deleted from the top level.
+static bool is_default_cache_location()
+{
+	return gDirUtilp->getCacheDir() == gDirUtilp->getCacheDir(true);
+}
+
+static bool is_viewer_cache_file(const std::string& name)
+{
+	std::string rest = name;
+	for (const char* prefix : { "mute_", "inventory_", "syntax_" })
+	{
+		if (LLStringUtil::startsWith(name, prefix))
+		{
+			rest = name.substr(strlen(prefix));
+			break;
+		}
+	}
+	const size_t uuid_len = UUID_STR_LENGTH - 1;
+	if (rest.size() >= uuid_len && LLUUID::validate(rest.substr(0, uuid_len)))
+	{
+		// assets, sounds, notecards, wearables, mute lists, task inventory, syntax files, inventory caches
+		const std::string ext = rest.substr(uuid_len);
+		return ext.empty() || ext == ".dsf" || ext == ".tmp" || ext == ".wbl" || ext == ".cached_mute"
+			|| ext == ".bodypart" || ext == ".clothing" || ext == ".notecard" || ext == ".lsltext" || ext == ".gesture"
+			|| ext == ".animatn" || ext == ".landmark"
+			|| (ext[0] == '.' && (LLStringUtil::endsWith(ext, ".inv.llsd") || LLStringUtil::endsWith(ext, ".inv.llsd.gz")));
+	}
+	auto named = [&name](const char* start, const char* end)
+	{
+		return LLStringUtil::startsWith(name, start) && LLStringUtil::endsWith(name, end);
+	};
+	return name == "experience_cache.xml" || name == "avatar_icons_cache.txt" || name == "kvramcache.bin"
+		|| name == "kvbench_tmp.dat" || name == "texture.entries" || name == "texture.cache"
+		|| named("avatar_name_cache", ".xml") || named("name.", ".cache") || named("texture_list_", ".xml");
+}
+
+static void delete_cache_top_level_files(const std::string& mask)
+{
+	const std::string cache_dir = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, "");
+	if (is_default_cache_location())
+	{
+		gDirUtilp->deleteFilesInDir(cache_dir, mask);
+		return;
+	}
+	std::vector<std::string> owned;
+	std::string name;
+	LLDirIterator iter(cache_dir, mask);
+	while (iter.next(name))
+	{
+		if (is_viewer_cache_file(name) && !LLFile::isdir(gDirUtilp->add(cache_dir, name)))
+		{
+			owned.push_back(name);
+		}
+	}
+	for (const std::string& file : owned)
+	{
+		LLFile::remove(gDirUtilp->add(cache_dir, file));
+	}
+}
+
 void LLAppViewer::removeCacheFiles(const std::string& file_mask)
 {
-	gDirUtilp->deleteFilesInDir(gDirUtilp->getExpandedFilename(LL_PATH_CACHE, ""), file_mask);
+	delete_cache_top_level_files(file_mask);
 }
 
 void LLAppViewer::writeSystemInfo()
@@ -4984,8 +5135,20 @@ void LLAppViewer::removeDumpDir()
 	}
 }
 
+// [S24] only from points past which abortQuit() cannot stop the quit: the console has no close button
+void LLAppViewer::showPendingShutdownConsole()
+{
+	if (mShutdownConsolePending)
+	{
+		mShutdownConsolePending = false;
+		LL_WARNS() << "S24: launching Ares console..." << LL_ENDL;
+		AresWin32::ShowAresShutdownDialog();
+	}
+}
+
 void LLAppViewer::forceQuit()
 {
+	showPendingShutdownConsole(); // [S24]
 	LLApp::setQuitting();
 }
 
@@ -5064,6 +5227,7 @@ void LLAppViewer::requestQuit()
 	if (gFloaterView)
 	{
 		// application is quitting
+		LLFloaterPopoutManager::popInForQuit(); // [S24]
 		gFloaterView->closeAllChildren(true);
 		mClosingFloaters = true;
 	}
@@ -5090,9 +5254,14 @@ static bool finish_quit(const LLSD& notification, const LLSD& response)
 
 	if (option == 0)
 	{
-		LL_WARNS() << "S24: User confirmed quit - launching Ares console..." << LL_ENDL;
-		AresWin32::ShowAresShutdownDialog();
-		LL_WARNS() << "S24: Ares console launched, proceeding with quit..." << LL_ENDL;
+		LL_WARNS() << "S24: User confirmed quit" << LL_ENDL;
+		LLAppViewer::instance()->armShutdownConsole();
+
+		// [S24] before requestQuit(), so an abort during it still disarms
+		if (notification["payload"]["factory_reset"].asBoolean())
+		{
+			LLAppViewer::instance()->armFactoryReset();
+		}
 
 		LLAppViewer::instance()->requestQuit();
 	}
@@ -5100,7 +5269,7 @@ static bool finish_quit(const LLSD& notification, const LLSD& response)
 }
 static LLNotificationFunctorRegistration finish_quit_reg("ConfirmQuit", finish_quit);
 
-void LLAppViewer::userQuit()
+void LLAppViewer::userQuit(bool factory_reset)
 {
 	LL_WARNS() << "User requested quit" << LL_ENDL;
 
@@ -5117,15 +5286,20 @@ void LLAppViewer::userQuit()
 		|| !gViewerWindow->getProgressView()
 		|| gViewerWindow->getProgressView()->getVisible())
 	{
-		LL_WARNS() << "S24: Direct quit - launching Ares console..." << LL_ENDL;
-		AresWin32::ShowAresShutdownDialog();
+		LL_WARNS() << "S24: Direct quit" << LL_ENDL;
+		armShutdownConsole();
 
+		if (factory_reset)
+		{
+			armFactoryReset();
+		}
 		requestQuit();
 	}
 	else
 	{
-		// S24: Ares console shows after the user confirms, in finish_quit().
-		LLNotificationsUtil::add("ConfirmQuit");
+		// S24: Ares console is armed after the user confirms, in finish_quit().
+		// [S24] the reset request travels with this prompt; declining it arms nothing
+		LLNotificationsUtil::add("ConfirmQuit", LLSD(), LLSD().with("factory_reset", factory_reset));
 	}
 }
 
@@ -5155,6 +5329,8 @@ void LLAppViewer::abortQuit()
 	LL_INFOS() << "abortQuit()" << LL_ENDL;
 	mQuitRequested = false;
 	mClosingFloaters = false;
+	mFactoryResetArmed = false; // [S24]
+	mShutdownConsolePending = false; // [S24]
 }
 
 void LLAppViewer::migrateCacheDirectory()
@@ -5308,7 +5484,17 @@ bool LLAppViewer::initCache()
 			LL_INFOS("AppCache") << "Cache location changed, cache needs purging" << LL_ENDL;
 			gDirUtilp->setCacheDir(gSavedSettings.getString("CacheLocation"));
 			purgeCache(); // purge old cache
-			gDirUtilp->deleteDirAndContents(gDirUtilp->getExpandedFilename(LL_PATH_CACHE, cache_dir_name));
+			const std::string old_disk_cache = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, cache_dir_name);
+			if (is_default_cache_location())
+			{
+				gDirUtilp->deleteDirAndContents(old_disk_cache);
+			}
+			else if (LLFile::isdir(old_disk_cache))
+			{
+				// [S24] a chosen folder's "cache" subfolder may be the user's own: only LLDiskCache's files go
+				gDirUtilp->deleteFilesInDir(old_disk_cache, "24_cache_*");
+				LLFile::rmdir(old_disk_cache, 1);
+			}
 			gSavedSettings.setString("CacheLocation", new_cache_location);
 			gSavedSettings.setString("CacheLocationTopFolder", gDirUtilp->getBaseFileName(new_cache_location));
 		}
@@ -5354,7 +5540,8 @@ bool LLAppViewer::initCache()
 			gSavedSettings.setS32("DiskCacheVersion", LLAppViewer::getDiskCacheVersion());
 		}
 
-		if (remove_vfs_files)
+		// [S24] matches on part of a name, so never in a user-chosen folder
+		if (remove_vfs_files && is_default_cache_location())
 		{
 			LLDiskCache::getInstance()->removeOldVFSFiles();
 		}
@@ -5444,7 +5631,7 @@ void LLAppViewer::purgeCache()
 	LLVOCache::getInstance()->removeCache(LL_PATH_CACHE);
 	LLViewerShaderMgr::instance()->clearShaderCache();
 	purgeCefStaleCaches();
-	gDirUtilp->deleteFilesInDir(gDirUtilp->getExpandedFilename(LL_PATH_CACHE, ""), "*");
+	removeCacheFiles("*");
 }
 
 //purge cache immediately, do not wait until the next login.
@@ -5729,7 +5916,6 @@ void LLAppViewer::idle()
 	LLFrameTimer::updateFrameTime();     // global frame clock
 	LLFrameTimer::updateFrameCount();    // increments global frame index
 	LLEventTimer::updateClass();         // drives event timers
-	LLPerfStats::updateClass();          // perf counters
 
 	// NOTE: LLApp::stepFrame() would do some of this, but LLRunner is unused.
 	// Keeping explicit calls avoids hidden behaviour changes.
@@ -5784,7 +5970,8 @@ void LLAppViewer::idle()
 	static F32 sLastMainWorkTimeRaw = -1.f;
 
 	// Fetch current setting
-	F32 mainWorkTimeRaw = gSavedSettings.getF32("MainWorkTime");
+	static LLCachedControl<F32> main_work_time(gSavedSettings, "MainWorkTime"); // [S24]
+	F32 mainWorkTimeRaw = main_work_time;
 
 	// Update cached timeslice only if the setting changed
 	if (mainWorkTimeRaw != sLastMainWorkTimeRaw)
@@ -5863,7 +6050,8 @@ void LLAppViewer::idle()
 		// Update simulator agent state
 		//
 
-		if (gSavedSettings.getBOOL("RotateRight"))
+		static LLCachedControl<bool> rotate_right(gSavedSettings, "RotateRight"); // [S24]
+		if (rotate_right)
 		{
 			gAgent.moveYaw(-1.f);
 		}
@@ -5892,35 +6080,26 @@ void LLAppViewer::idle()
 			LLGameControl::setMouseCursorButtons(gViewerWindow->getLeftMouseDown(), gViewerWindow->getRightMouseDown());
 		}
 
-		if (LLPanelPreferenceGameControl::isWaitingForInputChannel())
+		// Recompute canonical controller state and send it when it changed, but
+		// only if the region advertises "GameControlEnabled".  While unsupported
+		// the resend deadline is left alone, so the first frame after the feature
+		// appears sends immediately.
+		if (LLGameControl::computeFinalStateAndCheckForChanges())
 		{
-			// the preferences panel is capturing the next controller input to bind
-			LLPanelPreferenceGameControl::applyGameControlInput();
+			LLViewerRegion* regionp = gAgent.getRegion();
+			if (regionp && regionp->gameControlEnabled())
+			{
+				sendGameControlData();
+			}
 		}
-		else
+		if (LLGameControl::willControlAvatar() || LLGameControl::willControlFlycam())
 		{
-			// Recompute canonical controller state and send it when it changed, but
-			// only if the region advertises "GameControlEnabled".  While unsupported
-			// the resend deadline is left alone, so the first frame after the feature
-			// appears sends immediately.
-			if (LLGameControl::computeFinalStateAndCheckForChanges())
-			{
-				LLViewerRegion* regionp = gAgent.getRegion();
-				if (regionp && regionp->gameControlEnabled())
-				{
-					sendGameControlData();
-				}
-			}
-			if (LLGameControl::willControlAvatar() || LLGameControl::willControlFlycam())
-			{
-				LLGameControl::AgentActions game_control_actions = LLGameControl::computeAgentActions();
-				gAgent.applyExternalActions(game_control_actions);
-			}
+			LLGameControl::AgentActions game_control_actions = LLGameControl::computeAgentActions();
+			gAgent.applyExternalActions(game_control_actions);
 		}
 
 		// S24 : a simulated button held when the controller stops driving the agent is released
-		if (LLPanelPreferenceGameControl::isWaitingForInputChannel()
-			|| !(LLGameControl::willControlAvatar() || LLGameControl::willControlFlycam()))
+		if (!(LLGameControl::willControlAvatar() || LLGameControl::willControlFlycam()))
 		{
 			gAgent.releaseSimulatedMouseButtons();
 		}
@@ -6319,6 +6498,7 @@ void LLAppViewer::idleShutdown()
 	{
 		if (!mClosingFloaters)
 		{
+			LLFloaterPopoutManager::popInForQuit(); // [S24]
 			gFloaterView->closeAllChildren(true);
 			mClosingFloaters = true;
 			return;
@@ -6384,6 +6564,7 @@ void LLAppViewer::idleShutdown()
 			return;
 		}
 
+		showPendingShutdownConsole(); // [S24] floaters resolved, logout cannot be taken back
 		sendLogoutRequest();
 
 		// Wait for a LogoutReply message

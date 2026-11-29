@@ -758,6 +758,21 @@ bool LLGLTFLoader::populateModelFromMesh(LLModel* pModel, const std::string& bas
 
 	S32 skinIdx = nodeno.mSkin;
 
+	// [S24] reject file-supplied skin data that would be read out of range
+	auto bad_skin = [&](const char* reason)
+	{
+		LL_WARNS("GLTF_IMPORT") << "Mesh '" << mesh.mName << "': " << reason << LL_ENDL;
+		LLSD args;
+		args["Message"] = "ParsingErrorBadElement";
+		mWarningsArray.append(args);
+		return false;
+	};
+
+	if (skinIdx >= 0 && (size_t)skinIdx >= mGLTFAsset.mSkins.size())
+	{
+		return bad_skin("invalid skin index");
+	}
+
     // Convert non-skinned vertices to SL axes; keep the hierarchy in the scene transform.
     // This preserves local axes (#6618) and the object's rotation/scale/position (#5431).
     // Skinned meshes: coord rotation + hierarchy are baked into vertex positions because
@@ -840,6 +855,12 @@ bool LLGLTFLoader::populateModelFromMesh(LLModel* pModel, const std::string& bas
 			return false; // Skip this primitive
 		}
 
+		// [S24] a skinned mesh needs JOINTS_0 and WEIGHTS_0 on every primitive
+		if (skinIdx >= 0 && (prim.mJoints.size() < prim.getVertexCount() || prim.mWeights.size() < prim.getVertexCount()))
+		{
+			return bad_skin("skinned primitive lacks joints or weights");
+		}
+
         for (U32 i = 0; i < prim.getVertexCount(); i++)
         {
             GLTFVertex vert;
@@ -888,6 +909,15 @@ bool LLGLTFLoader::populateModelFromMesh(LLModel* pModel, const std::string& bas
 				{
 					vert.joints = glm::zero<glm::u16vec4>();
 					vert.weights = glm::zero<glm::vec4>();
+				}
+
+				// [S24] only weighted joints are looked up, unweighted ones may hold any index
+				for (S32 k = 0; k < 4; ++k)
+				{
+					if (vert.weights[k] > 0.f && (size_t)vert.joints[k] >= gltf_joint_index_use.size())
+					{
+						return bad_skin("joint index out of range");
+					}
 				}
 			}
 			vertices.push_back(vert);
@@ -945,26 +975,26 @@ bool LLGLTFLoader::populateModelFromMesh(LLModel* pModel, const std::string& bas
 				// don't reindex them yet, more indexes will be removed
 				// Also drop joints that have no weight. GLTF stores 4 per vertex, so there might be
 				// 'empty' ones
-				if (gltf_joint_index_use[vertices[i].joints.x] >= 0
-					&& vertices[i].weights.x > 0.f)
+				if (vertices[i].weights.x > 0.f
+					&& gltf_joint_index_use[vertices[i].joints.x] >= 0)
 				{
 					weight_list.push_back(LLModel::JointWeight(vertices[i].joints.x, vertices[i].weights.x));
 					gltf_joint_index_use[vertices[i].joints.x]++;
 				}
-				if (gltf_joint_index_use[vertices[i].joints.y] >= 0
-					&& vertices[i].weights.y > 0.f)
+				if (vertices[i].weights.y > 0.f
+					&& gltf_joint_index_use[vertices[i].joints.y] >= 0)
 				{
 					weight_list.push_back(LLModel::JointWeight(vertices[i].joints.y, vertices[i].weights.y));
 					gltf_joint_index_use[vertices[i].joints.y]++;
 				}
-				if (gltf_joint_index_use[vertices[i].joints.z] >= 0
-					&& vertices[i].weights.z > 0.f)
+				if (vertices[i].weights.z > 0.f
+					&& gltf_joint_index_use[vertices[i].joints.z] >= 0)
 				{
 					weight_list.push_back(LLModel::JointWeight(vertices[i].joints.z, vertices[i].weights.z));
 					gltf_joint_index_use[vertices[i].joints.z]++;
 				}
-				if (gltf_joint_index_use[vertices[i].joints.w] >= 0
-					&& vertices[i].weights.w > 0.f)
+				if (vertices[i].weights.w > 0.f
+					&& gltf_joint_index_use[vertices[i].joints.w] >= 0)
 				{
 					weight_list.push_back(LLModel::JointWeight(vertices[i].joints.w, vertices[i].weights.w));
 					gltf_joint_index_use[vertices[i].joints.w]++;
@@ -1752,6 +1782,12 @@ glm::mat4 LLGLTFLoader::computeGltfToViewerSkeletonTransform(const joints_data_m
 
 bool LLGLTFLoader::checkForXYrotation(const LL::GLTF::Skin& gltf_skin, S32 joint_idx, S32 bind_indx)
 {
+	// [S24] inverse bind matrices are optional and may be short: no rotation evidence
+	if (bind_indx < 0 || (size_t)bind_indx >= gltf_skin.mInverseBindMatricesData.size())
+	{
+		return false;
+	}
+
 	glm::mat4 gltf_joint_rest = buildGltfRestMatrix(joint_idx, gltf_skin);
 	glm::mat4 test_mat = glm::inverse(gltf_joint_rest) * gltf_skin.mInverseBindMatricesData[bind_indx];
 	// Normally for shoulders it should be something close to
@@ -1871,14 +1907,16 @@ std::string LLGLTFLoader::extractTextureToTempFile(S32 textureIndex, const std::
 	// Handle embedded textures
 	if (image.mBufferView >= 0)
 	{
-		if (image.mBufferView < mGLTFAsset.mBufferViews.size())
+		if (static_cast<S64>(image.mBufferView) < static_cast<S64>(mGLTFAsset.mBufferViews.size()))
 		{
 			const LL::GLTF::BufferView& buffer_view = mGLTFAsset.mBufferViews[image.mBufferView];
-			if (buffer_view.mBuffer < mGLTFAsset.mBuffers.size())
+			if (buffer_view.mBuffer >= 0 && static_cast<S64>(buffer_view.mBuffer) < static_cast<S64>(mGLTFAsset.mBuffers.size()))
 			{
 				const LL::GLTF::Buffer& buffer = mGLTFAsset.mBuffers[buffer_view.mBuffer];
 
-				if (buffer_view.mByteOffset + buffer_view.mByteLength <= buffer.mData.size())
+				// [S24] file-supplied range: reject negatives, sum in 64 bits
+				if (buffer_view.mByteOffset >= 0 && buffer_view.mByteLength >= 0 &&
+					static_cast<S64>(buffer_view.mByteOffset) + static_cast<S64>(buffer_view.mByteLength) <= static_cast<S64>(buffer.mData.size()))
 				{
 					// Extract image data
 					const U8* data_ptr = &buffer.mData[buffer_view.mByteOffset];

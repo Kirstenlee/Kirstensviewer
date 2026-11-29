@@ -1,122 +1,121 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="prefs_graphics_advanced" title="進階顯像偏好設定">
 	<text name="GeneralText">
 		一般
 	</text>
-	<slider label="描繪距離：" name="DrawDistance"/>
+	<slider label="描繪距離：" name="DrawDistance" />
 	<text name="DrawDistanceMeterText2">
 		公尺
 	</text>
-	<slider label="最大粒子效果數量：" name="MaxParticleCount"/>
-	<slider label="後處理品質：" name="RenderPostProcess"/>
+	<slider label="最大粒子效果數量：" name="MaxParticleCount" />
+	<slider label="後處理品質：" name="RenderPostProcess" />
 	<text name="PostProcessText">
 		低
 	</text>
 	<text name="AvatarText">
 		化身
 	</text>
-	<slider label="最大複雜度：" name="IndirectMaxComplexity" tool_tip="控制在何時機下讓複雜化身呈像為「JellyDoll」"/>
+	<slider label="最大複雜度：" name="IndirectMaxComplexity" tool_tip="控制在何時機下讓複雜化身呈像為「JellyDoll」" />
 	<text name="IndirectMaxComplexityText">
 		0
 	</text>
-	<slider label="非假冒化身數目上限：" name="IndirectMaxNonImpostors"/>
+	<slider label="非假冒化身數目上限：" name="IndirectMaxNonImpostors" />
 	<text name="IndirectMaxNonImpostorsText">
 		0
 	</text>
-	<slider label="細節：" name="AvatarMeshDetail"/>
+	<slider label="細節：" name="AvatarMeshDetail" />
 	<text name="AvatarMeshDetailText">
 		低
 	</text>
-	<slider label="身體物理：" name="AvatarPhysicsDetail"/>
+	<slider label="身體物理：" name="AvatarPhysicsDetail" />
 	<text name="AvatarPhysicsDetailText">
 		低
 	</text>
 	<text name="HardwareText">
 		硬體
 	</text>
-	<slider label="材質記憶體（MB）：" name="GraphicsCardTextureMemory" tool_tip="配置給材質使用的記憶體量。 預設為顯像卡記憶體。 降低此值可以提升效能，但材質也會變模糊。"/>
-	<slider label="霧距離比率：" name="fog"/>
-	<slider label="伽瑪值：" name="gamma"/>
+	<slider label="材質記憶體（MB）：" name="GraphicsCardTextureMemory" tool_tip="配置給材質使用的記憶體量。 預設為顯像卡記憶體。 降低此值可以提升效能，但材質也會變模糊。" />
+	<slider label="霧距離比率：" name="fog" />
+	<slider label="伽瑪值：" name="gamma" />
 	<text name="(brightness, lower is brighter)">
 		（0 = 預設亮度；值越小 = 亮度越高）
 	</text>
-	<slider label="各向異性過濾:" name="ani"/>
-	<check_box initial_value="true" label="啟用 OpenGL 頂點緩衝物件(VBO)" name="vbo" tool_tip="在較新硬體上啟用，可提升效能。  但是，較舊硬體的 VBO 實作不佳，若啟用可能導致當機。"/>
-	<check_box initial_value="true" label="啟用材質壓縮（須重新啟動）" name="texture compression" tool_tip="在影片記憶體中壓縮材質，讓高解析度材質可以載入，但色彩品質稍差。"/>
-	<check_box initial_value="true" label="啟用HiDPI顯示支援（須重新啟動）" name="use HiDPI" tool_tip="啓用OpenGL高解析度繪圖。"/>
+	<slider label="各向異性過濾:" name="ani" tool_tip="0 會停用各向異性過濾。數值越高，斜角觀看越清晰，但耗用更多 GPU 時間" />
+	<check_box initial_value="true" label="啟用 OpenGL 頂點緩衝物件(VBO)" name="vbo" tool_tip="在較新硬體上啟用，可提升效能。  但是，較舊硬體的 VBO 實作不佳，若啟用可能導致當機。" />
+	<check_box initial_value="true" label="啟用材質壓縮（須重新啟動）" name="texture compression" tool_tip="在影片記憶體中壓縮材質，讓高解析度材質可以載入，但色彩品質稍差。" />
 	<text name="antialiasing label">
 		消除鋸齒：
 	</text>
 	<combo_box label="消除鋸齒" name="fsaa">
-		<combo_box.item label="已停用" name="FSAADisabled"/>
-		<combo_box.item label="2x" name="2x"/>
-		<combo_box.item label="4x" name="4x"/>
-		<combo_box.item label="8x" name="8x"/>
-		<combo_box.item label="16x" name="16x"/>
-	</combo_box>
+		<combo_box.item label="已停用" name="FSAADisabled" />
+		<combo_box.item label="2x" name="2x" />
+		<combo_box.item label="4x" name="4x" />
+		<combo_box.item label="8x" name="8x" />
+		<combo_box.item label="16x" name="16x" />
+	<combo_box.item name="FXAA" label="FXAA" /><combo_box.item name="SMAA" label="SMAA" /></combo_box>
 	<text name="antialiasing restart">
 		（須重新啟動）
 	</text>
 	<text name="MeshText">
 		網面
 	</text>
-	<slider label="地形網面細節：" name="TerrainMeshDetail"/>
+	<slider label="地形網面細節：" name="TerrainMeshDetail" />
 	<text name="TerrainMeshDetailText">
 		低
 	</text>
-	<slider label="樹木：" name="TreeMeshDetail"/>
+	<slider label="樹木：" name="TreeMeshDetail" />
 	<text name="TreeMeshDetailText">
 		低
 	</text>
-	<slider label="物件：" name="ObjectMeshDetail"/>
+	<slider label="物件：" name="ObjectMeshDetail" />
 	<text name="ObjectMeshDetailText">
 		低
 	</text>
-	<slider label="彈性幾何元件：" name="FlexibleMeshDetail"/>
+	<slider label="彈性幾何元件：" name="FlexibleMeshDetail" />
 	<text name="FlexibleMeshDetailText">
 		低
 	</text>
 	<text name="ShadersText">
 		著色器
 	</text>
-	<check_box initial_value="true" label="清澈透明的水" name="TransparentWater"/>
-	<check_box initial_value="true" label="凹凸映射與光澤效果" name="BumpShiny"/>
-	<check_box initial_value="true" label="本地光線" name="LocalLights"/>
-	<slider label="地形細節：" name="TerrainDetail"/>
+	<check_box initial_value="true" label="清澈透明的水" name="TransparentWater" />
+	<check_box initial_value="true" label="凹凸映射與光澤效果" name="BumpShiny" />
+	<check_box initial_value="true" label="本地光線" name="LocalLights" />
+	<slider label="地形細節：" name="TerrainDetail" />
 	<text name="TerrainDetailText">
 		低
 	</text>
-	<check_box initial_value="true" label="硬體化身換膚" name="AvatarVertexProgram"/>
-	<check_box initial_value="true" label="化身衣服" name="AvatarCloth"/>
+	<check_box initial_value="true" label="硬體化身換膚" name="AvatarVertexProgram" />
+	<check_box initial_value="true" label="化身衣服" name="AvatarCloth" />
 	<text name="ReflectionsText">
 		水文反射：
 	</text>
 	<combo_box name="Reflections">
-		<combo_box.item label="最小" name="0"/>
-		<combo_box.item label="地形與樹木" name="1"/>
-		<combo_box.item label="全部靜態物件" name="2"/>
-		<combo_box.item label="全部化身與物件" name="3"/>
-		<combo_box.item label="一切" name="4"/>
+		<combo_box.item label="最小" name="0" />
+		<combo_box.item label="地形與樹木" name="1" />
+		<combo_box.item label="全部靜態物件" name="2" />
+		<combo_box.item label="全部化身與物件" name="3" />
+		<combo_box.item label="一切" name="4" />
 	</combo_box>
-	<check_box initial_value="true" label="大氣著色" name="WindLightUseAtmosShaders"/>
-	<slider label="天空：" name="SkyMeshDetail"/>
+	<check_box initial_value="true" label="大氣著色" name="WindLightUseAtmosShaders" />
+	<slider label="天空：" name="SkyMeshDetail" />
 	<text name="SkyMeshDetailText">
 		低
 	</text>
-	<check_box initial_value="true" label="進階照明模型" name="UseLightShaders"/>
-	<check_box initial_value="true" label="環境光遮蔽" name="UseSSAO"/>
-	<check_box initial_value="true" label="景深" name="UseDoF"/>
+	<check_box initial_value="true" label="進階照明模型" name="UseLightShaders" />
+	<check_box initial_value="true" label="環境光遮蔽" name="UseSSAO" />
+	<check_box initial_value="true" label="景深" name="UseDoF" />
 	<text name="RenderShadowDetailText">
 		陰影：
 	</text>
 	<combo_box name="ShadowDetail">
-		<combo_box.item label="無" name="0"/>
-		<combo_box.item label="日 / 月" name="1"/>
-		<combo_box.item label="日 / 月 + 投影物" name="2"/>
+		<combo_box.item label="無" name="0" />
+		<combo_box.item label="日 / 月" name="1" />
+		<combo_box.item label="日 / 月 + 投影物" name="2" />
 	</combo_box>
-	<button label="重設為我們建議的設定" name="Defaults"/>
-	<button label="確定" label_selected="確定" name="OK"/>
-	<button label="取消" label_selected="取消" name="Cancel"/>
-	<check_box label="RenderAvatarMaxComplexity" name="RenderAvatarMaxComplexity"/>
-	<check_box label="RenderAvatarMaxNonImpostors" name="RenderAvatarMaxNonImpostors"/>
-</floater>
+	<button label="重設為我們建議的設定" name="Defaults" />
+	<button label="確定" label_selected="確定" name="OK" />
+	<button label="取消" label_selected="取消" name="Cancel" />
+	<check_box label="RenderAvatarMaxComplexity" name="RenderAvatarMaxComplexity" />
+	<check_box label="RenderAvatarMaxNonImpostors" name="RenderAvatarMaxNonImpostors" />
+<combo_box name="fsaa quality" label="消除鋸齒"><combo_box.item name="Low" label="低" /><combo_box.item name="Medium" label="中" /><combo_box.item name="High" label="高" /><combo_box.item name="Ultra" label="極高" /></combo_box><combo_box name="HeroProbeUpdateRate"><combo_box.item name="6" label="低" /><combo_box.item name="3" label="中" /><combo_box.item name="1" label="高" /><combo_box.item name="0" label="極高" /></combo_box><slider name="MaxLights" label="附近光源上限：" /><text name="MaxTextureResolutionLabel">LOD 最大解析度：</text><combo_box name="MaxTextureResolution" tool_tip="「細節層次」材質的最大解析度" /><check_box name="vsync" label="啟用垂直同步" tool_tip="將畫格率與顯示器更新率同步，讓畫面流暢。" /><text name="AvatarComplexityModeLabel">化身顯示方式：</text><combo_box name="AvatarComplexityMode"><combo_box.item name="0" label="依複雜度限制" /><combo_box.item name="1" label="一律顯示朋友" /><combo_box.item name="2" label="僅顯示朋友" /></combo_box><text name="antialiasing quality label">消除鋸齒品質：</text><check_box name="VintageMode" label="HDR 與自發光" /><check_box name="ScreenSpaceReflections" label="螢幕空間反射" /><text name="ReflectionDetailText">更新模式：</text><combo_box name="ReflectionDetail"><combo_box.item name="-1" label="一次" /><combo_box.item name="0" label="靜態" /><combo_box.item name="1" label="靜態與動態" /><combo_box.item name="2" label="即時" /></combo_box><text name="ReflectionProbeText">反射內容：</text><combo_box name="ReflectionLevel"><combo_box.item name="0" label="天空與雲" /><combo_box.item name="1" label="+ 地形" /><combo_box.item name="2" label="+ 水面" /><combo_box.item name="3" label="全部內容" /></combo_box><text name="ReflectionProbeCount">立方體欄位：</text><combo_box name="ProbeCount" label="立方體欄位："><combo_box.item name="1" label="1（僅天空）" /></combo_box><check_box name="BoxProbes" label="方形探針" /><slider name="RenderExposure" label="曝光：" /><check_box name="Mirrors" label="鏡子" /><text name="MirrorResolutionText">鏡面解析度：</text><text name="HeroProbeUpdateText">鏡面更新頻率：</text><slider name="RenderCASSharpnessSlider" label="銳化（CAS）：" tool_tip="呈像比例 100% 時的銳化。低於 100% 時呈灰色 - 請改用「S24 Engine」中的「銳化（FSR，低於 100% 比例）」。" /><text name="TonemapTypeText">色調映射器：</text><combo_box name="TonemapType"><combo_box.item name="0" label="Khronos Neutral" /><combo_box.item name="1" label="ACES" /><combo_box.item name="2" label="Hable (Uncharted 2)" /><combo_box.item name="3" label="Uchimura" /><combo_box.item name="4" label="ACES（快速）" /><combo_box.item name="5" label="AgX" /></combo_box><slider name="TonemapMix" label="色調映射混合：" tool_tip="線性色彩與色調映射色彩之間的混合" /></floater>

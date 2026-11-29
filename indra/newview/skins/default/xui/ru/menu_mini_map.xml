@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="Близко" name="Zoom Close"/>
-	<menu_item_call label="Средне" name="Zoom Medium"/>
-	<menu_item_call label="Далеко" name="Zoom Far"/>
-	<menu_item_call label="Сбросить увеличение" name="Zoom Default"/>
-	<menu_item_check label="Вращать карту" name="Rotate Map"/>
-	<menu_item_check label="Автоцентрирование" name="Auto Center"/>
-	<menu_item_call label="Остановить слежение" name="Stop Tracking"/>
-	<menu_item_call label="Карта мира" name="World Map"/>
-</menu>
+	<menu_item_call label="Близко" name="Zoom Close" />
+	<menu_item_call label="Средне" name="Zoom Medium" />
+	<menu_item_call label="Далеко" name="Zoom Far" />
+	<menu_item_call label="Сбросить увеличение" name="Zoom Default" />
+	<menu_item_check label="Вращать карту" name="Rotate Map" />
+	<menu_item_check label="Автоцентрирование" name="Auto Center" />
+	<menu_item_call label="Остановить слежение" name="Stop Tracking" />
+	<menu_item_call label="Карта мира" name="World Map" />
+<menu_item_call name="About Land" label="О земле" /><menu_item_check name="Zoom very close" label="Очень крупный масштаб" /><menu_item_check name="Zoom close" label="Крупный масштаб" /><menu_item_check name="Zoom medium" label="Средний масштаб" /><menu_item_check name="Zoom far" label="Мелкий масштаб" /><menu_item_check name="North at top" label="Север вверху" /><menu_item_check name="Camera at top" label="Направление камеры вверху" /><menu_item_check name="Show parcel boundaries" label="Показывать границы участков" /><menu_item_check name="Auto-center map" label="Автоцентрирование карты" /><menu_item_call name="Re-center map" label="Центрировать карту" /><menu_item_call name="Stop tracking" label="Прекратить отслеживание" /></menu>

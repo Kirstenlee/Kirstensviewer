@@ -7,4 +7,4 @@
 	<button label="Załaduj na Twitter" name="send_to_twitter_btn" />
 	<button label="Załaduj na Flickr" name="send_to_flickr_btn" />
 	<button label="Wyślij przez e-mail" name="save_to_email_btn" />
-</panel>
+<text name="fee_hint_lbl">Opłata zależy od poziomu Twojej subskrypcji. Wyższe poziomy płacą mniej.</text></panel>

@@ -413,6 +413,10 @@ public:
     virtual     void        setReadOnlyColor(const LLUIColor& c);
     /*virtual*/ void        onVisibilityChange(bool new_visibility) override;
     void                    setBgReadOnlyColor(const LLUIColor& c) { mReadOnlyBgColor = c; }
+    // [S24] the notecard window colours its editor
+    void                    setBgWriteableColor(const LLUIColor& c) { mWriteableBgColor = c; }
+    void                    setBgFocusColor(const LLUIColor& c) { mFocusBgColor = c; }
+    void                    setCursorColor(const LLUIColor& c) { mCursorColor = c; }
 
     /*virtual*/ void        setValue(const LLSD& value) override;
     /*virtual*/ LLTextViewModel* getViewModel() const override;

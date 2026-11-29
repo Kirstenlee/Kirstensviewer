@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Nuvole" name="panel_settings_sky_clouds">
 	<layout_stack>
 		<layout_panel>
-			<slider label="X" name="cloud_density_x"/>
-			<slider label="Y" name="cloud_density_y"/>
-			<slider label="D" name="cloud_density_d"/>
-			<slider label="X" name="cloud_detail_x"/>
-			<slider label="Y" name="cloud_detail_y"/>
-			<slider label="D" name="cloud_detail_d"/>
+			<slider label="X" name="cloud_density_x" />
+			<slider label="Y" name="cloud_density_y" />
+			<slider label="D" name="cloud_density_d" />
+			<slider label="X" name="cloud_detail_x" />
+			<slider label="Y" name="cloud_detail_y" />
+			<slider label="D" name="cloud_detail_d" />
 		</layout_panel>
 	</layout_stack>
-</panel>
+<layout_stack name="main_ls"><layout_panel name="left_lp"><text name="cloud_color_label">Colore nuvole:</text><text name="cloud_coverage_label">Copertura nuvole:</text><text name="cloud_scale_label">Scala nuvole:</text><text name="cloud_variance_label">Varianza nuvole:</text><text name="cloud_scroll_label">Scorrimento nuvole:</text><text name="cloud_image_label">Immagine nuvole:</text></layout_panel><layout_panel name="right_lp"><text name="cloud_density_label">Densità nuvole:</text><text name="cloud_detail_label">Dettaglio nuvole:</text></layout_panel></layout_stack></panel>

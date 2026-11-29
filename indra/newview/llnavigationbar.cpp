@@ -25,8 +25,10 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 
 #include "llnavigationbar.h"
+#include "kvtopbar.h"
 
 #include "v2math.h"
 
@@ -42,7 +44,6 @@
 #include "lllandmarkactions.h"
 #include "lllocationhistory.h"
 #include "lllocationinputctrl.h"
-#include "llpaneltopinfobar.h"
 #include "llteleporthistory.h"
 #include "llresizebar.h"
 #include "llsearchcombobox.h"
@@ -328,6 +329,17 @@ bool LLNavigationBar::postBuild()
 
     mNavigationPanel = getChild<LLLayoutPanel>("navigation_layout_panel");
     mFavoritePanel = getChild<LLLayoutPanel>("favorites_layout_panel");
+    // [S24] the bar draws its own ground, and its options are one visible click away
+    for (const char* name : { "bg_icon", "bg_icon_no_fav_bevel", "bg_icon_no_nav_bevel", "separator_image" })
+    {
+        if (LLView* art = findChild<LLView>(name)) { art->setVisible(false); }
+    }
+    setBackgroundVisible(false);
+    if (LLButton* options = findChild<LLButton>("kv_topbar_options"))
+    {
+        options->setCommitCallback([](LLUICtrl* ctrl, const LLSD&) { show_navbar_context_menu(ctrl, 0, 0); });
+    }
+
     mNavigationPanel->getResizeBar()->setResizeListener(boost::bind(&LLNavigationBar::onNavbarResized, this));
     mFavoritePanel->getResizeBar()->setResizeListener(boost::bind(&LLNavigationBar::onNavbarResized, this));
 
@@ -340,7 +352,7 @@ void LLNavigationBar::setVisible(bool visible)
     if (getParent())
     {
         //to avoid some mysterious bugs like EXT-3352, at least try to log an incorrect parent to ping  about a problem.
-        if(getParent()->getName() != "nav_bar_container")
+        if(getParent()->getName() != "nav_bar_container" && getParent()->getName() != "nav_float_holder")
         {
             LL_WARNS("LLNavigationBar")<<"NavigationBar has an unknown name of the parent: "<<getParent()->getName()<< LL_ENDL;
         }
@@ -350,14 +362,11 @@ void LLNavigationBar::setVisible(bool visible)
 
 void LLNavigationBar::draw()
 {
-    if (isBackgroundVisible())
-    {
-        static LLUIColor color_drop_shadow = LLUIColorTable::instance().getColor("ColorDropShadow");
-        dx_drop_shadow(0, getRect().getHeight(), getRect().getWidth(), 0,
-                           color_drop_shadow, DROP_SHADOW_FLOATER);
-    }
-
+    // [S24] docked or floating over the world: our ground under the controls, our lines over them
+    LLViewDrawContext context(kvtopbar::alpha(this));
+    kvtopbar::drawUnder(this);
     LLPanel::draw();
+    kvtopbar::drawOver(this);
 }
 
 bool LLNavigationBar::handleRightMouseDown(S32 x, S32 y, MASK mask)
@@ -406,8 +415,7 @@ void LLNavigationBar::onHomeButtonClicked()
 
 void LLNavigationBar::onLandmarksButtonClicked()
 {
-    LLFloaterReg::toggleInstanceOrBringToFront("places");
-    LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "open_landmark_tab"));
+    LLFloaterKVPlaces::toggleTab(0);
 }
 
 void LLNavigationBar::onTeleportHistoryMenuItemClicked(const LLSD& userdata)
@@ -696,7 +704,6 @@ void LLNavigationBar::onNavigationButtonHeldUp(LLButton* nav_button)
 void LLNavigationBar::handleLoginComplete()
 {
     LLTeleportHistory::getInstance()->handleLoginComplete();
-    LLPanelTopInfoBar::instance().handleLoginComplete();
     mCmbLocation->handleLoginComplete();
     resizeLayoutPanel();
 }

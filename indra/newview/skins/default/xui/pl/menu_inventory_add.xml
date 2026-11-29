@@ -6,7 +6,7 @@
 		<menu_item_call label="Animację (L$[COST])..." name="Upload Animation" />
 		<menu_item_call label="Model meszowy..." name="Upload Model" />
 		<menu_item_call label="Zbiór wielu plików ([COST]L$ za plik)..." name="Bulk Upload" />
-	</menu>
+	<menu_item_call name="Upload Material" label="Materiał..." /><menu_item_call name="Bulk Upload Files" label="Wiele plików..." /><menu_item_call name="Bulk Upload Folder" label="Folder..." /></menu>
 	<menu_item_call label="Nowy folder" name="New Folder" />
 	<menu_item_call label="Nowy skrypt" name="New Script" />
 	<menu_item_call label="Nowa nota" name="New Note" />
@@ -24,11 +24,11 @@
 		<menu_item_call label="Nowa warstwa alpha" name="New Alpha" />
 		<menu_item_call label="Nowy tatuaż" name="New Tattoo" />
 		<menu_item_call label="Nowa fizyka" name="New Physics" />
-	</menu>
+	<menu_item_call name="New Universal" label="Nowa warstwa uniwersalna" /></menu>
 	<menu label="Nowa część ciała" name="New Body Parts">
 		<menu_item_call label="Nowy kształt" name="New Shape" />
 		<menu_item_call label="Nowa skórka" name="New Skin" />
 		<menu_item_call label="Nowe włosy" name="New Hair" />
 		<menu_item_call label="Nowe oczy" name="New Eyes" />
 	</menu>
-</menu>
+<menu name="New Settings" label="Nowe ustawienia"><menu_item_call name="New Sky" label="Nowe niebo" /><menu_item_call name="New Water" label="Nowa woda" /><menu_item_call name="New Day Cycle" label="Nowy cykl dnia" /></menu><menu_item_call name="New Material" label="Nowy materiał" /><menu_item_call name="Shop" label="Zakupy..." /></menu>

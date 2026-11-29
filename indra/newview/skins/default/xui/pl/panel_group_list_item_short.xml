@@ -5,4 +5,4 @@
 	<button name="visibility_show_btn" tool_tip="Pokaż grupę w moim profilu" />
 	<button name="info_btn" tool_tip="Więcej informacji" />
 	<button name="profile_btn" tool_tip="Pokaż profil" />
-</panel>
+<button name="notices_btn" tool_tip="Ogłoszenia grupowe" /></panel>

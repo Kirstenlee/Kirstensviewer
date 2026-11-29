@@ -117,4 +117,4 @@
 			</layout_panel>
 		</layout_stack>
 	</panel>
-</panel>
+<string name="edit_universal_title">Edycja warstwy uniwersalnej</string><string name="universal_desc_text">Uniwersalne:</string><filter_editor name="slider_find" label="Znajdź suwak: nos, usta..." /><button name="pictures_btn" label="Obrazki" tool_tip="Pokazuj przy każdym suwaku dwa obrazki podglądu" /><button name="compact_btn" label="Zwarty" tool_tip="Same suwaki, o wiele więcej naraz" /></panel>

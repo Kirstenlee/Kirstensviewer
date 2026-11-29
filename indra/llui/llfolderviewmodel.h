@@ -40,6 +40,18 @@ enum EInventorySortGroup
     SG_ITEM
 };
 
+// [S24] Drawn row icon kinds for the S24 inventory rows; KV_ICON_LINK_FLAG marks a link
+enum EKVIconKind
+{
+    KV_ICON_NONE = -1,
+    KV_ICON_FOLDER = 0, KV_ICON_TRASH, KV_ICON_FAVORITES, KV_ICON_LOSTFOUND, KV_ICON_OUTFIT,
+    KV_ICON_TEXTURE, KV_ICON_SOUND, KV_ICON_ANIMATION, KV_ICON_GESTURE, KV_ICON_NOTECARD,
+    KV_ICON_OBJECT, KV_ICON_SCRIPT, KV_ICON_CLOTHING, KV_ICON_BODYPART, KV_ICON_LANDMARK,
+    KV_ICON_CALLINGCARD, KV_ICON_SETTINGS, KV_ICON_MATERIAL, KV_ICON_MESH, KV_ICON_OTHER,
+    KV_ICON_COUNT,
+    KV_ICON_LINK_FLAG = 0x100
+};
+
 class LLFontDX;
 class LLInventoryModel;
 class LLMenuGL;
@@ -154,6 +166,12 @@ public:
     virtual LLPointer<LLUIImage> getIcon() const = 0;
     virtual LLPointer<LLUIImage> getIconOpen() const { return getIcon(); }
     virtual LLPointer<LLUIImage> getIconOverlay() const { return NULL; }
+    // S24 row style: kind (EKVIconKind, optionally | KV_ICON_LINK_FLAG), creation time (0 = none), Library membership
+    virtual S32 getKVIconKind() const { return KV_ICON_NONE; }
+    virtual time_t getKVDate() const { return 0; }
+    virtual bool isKVLibrary() const { return false; }
+    // [S24] a short status word shown at the right of the row in the S24 style, with its colour; empty for none
+    virtual std::string getKVTag(LLColor4& color) const { return std::string(); }
 
     virtual LLFontDX::StyleFlags getLabelStyle() const = 0;
     virtual std::string getLabelSuffix() const = 0;

@@ -126,8 +126,7 @@
 #include "llmutelist.h"
 #include "llavatarpropertiesprocessor.h"
 #include "llpaneldirbrowser.h"
-#include "llpanelgrouplandmoney.h"
-#include "llpanelgroupnotices.h"
+#include "kvgroup.h"
 #include "llparcel.h"
 #include "llpreview.h"
 #include "llpreviewscript.h"
@@ -169,6 +168,7 @@
 #include "llviewerparcelmgr.h"
 #include "llviewerregion.h"
 #include "llviewerstats.h"
+#include "kvblackbox.h"
 #include "llviewerstatsrecorder.h"
 #include "llviewerthrottle.h"
 #include "llviewerwindow.h"
@@ -208,7 +208,6 @@
 #include "llstacktrace.h"
 
 #include "threadpool.h"
-#include "llperfstats.h"
 
 #if LL_WINDOWS
 #include "lldxhardware.h"
@@ -1646,8 +1645,6 @@ bool idle_startup()
 			LLViewerParcelAskPlay::getInstance()->loadSettings();
 		}
 
-		gAgent.addRegionChangedCallback(boost::bind(&LLPerfStats::StatsRecorder::clearStats));
-
 		// register null callbacks for audio until the audio system is initialized
 		gMessageSystem->setHandlerFuncFast(_PREHASH_SoundTrigger, null_message_callback, NULL);
 		gMessageSystem->setHandlerFuncFast(_PREHASH_AttachedSound, null_message_callback, NULL);
@@ -2224,7 +2221,7 @@ bool idle_startup()
 
 		LLFloaterReg::showInitialVisibleInstances();
 
-		LLFloaterGridStatus::getInstance()->startGridStatusTimer();
+		LLFloaterGridStatus::startGridStatusTimer();
 
 		do_startup_frame();
 
@@ -2533,6 +2530,7 @@ bool idle_startup()
 		// LLUserAuth::getInstance()->reset();
 
 		LLStartUp::setStartupState(STATE_STARTED);
+		KVBlackbox::markEvent("login");
 		// KRLV: account is ready, so the per-account state files can be checked.
 		KRlvHandler::instance().onLoggedIn();
 		do_startup_frame();
@@ -2583,8 +2581,6 @@ bool idle_startup()
 			"");
 
 		LLUIUsage::instance().clear();
-
-		LLPerfStats::StatsRecorder::setAutotuneInit();
 
         // Display Avatar Welcome Pack the first time a user logs in
         // (or clears their settings....)
@@ -2964,11 +2960,11 @@ void register_viewer_callbacks(LLMessageSystem* msg)
 	msg->setHandlerFuncFast(_PREHASH_GrantGodlikePowers, process_grant_godlike_powers);
 
 	msg->setHandlerFuncFast(_PREHASH_GroupAccountSummaryReply,
-		LLPanelGroupLandMoney::processGroupAccountSummaryReply);
+		LLFloaterKVGroup::processAccountSummaryReply);
 	msg->setHandlerFuncFast(_PREHASH_GroupAccountDetailsReply,
-		LLPanelGroupLandMoney::processGroupAccountDetailsReply);
+		LLFloaterKVGroup::processAccountDetailsReply);
 	msg->setHandlerFuncFast(_PREHASH_GroupAccountTransactionsReply,
-		LLPanelGroupLandMoney::processGroupAccountTransactionsReply);
+		LLFloaterKVGroup::processAccountTransactionsReply);
 
 	msg->setHandlerFuncFast(_PREHASH_UserInfoReply,
 		process_user_info_reply);
@@ -2992,7 +2988,7 @@ void register_viewer_callbacks(LLMessageSystem* msg)
 		LLGroupMgr::processGroupTitlesReply);
 	// Special handler as this message is sometimes used for group land.
 	msg->setHandlerFunc("PlacesReply", process_places_reply);
-	msg->setHandlerFunc("GroupNoticesListReply", LLPanelGroupNotices::processGroupNoticesListReply);
+	msg->setHandlerFunc("GroupNoticesListReply", LLFloaterKVGroup::processNoticesListReply);
 
 	msg->setHandlerFunc("AvatarPickerReply", LLFloaterAvatarPicker::processAvatarPickerReply);
 
@@ -3754,9 +3750,6 @@ bool process_login_success_response()
 	text = response["agent_id"].asString();
 	if (!text.empty()) gAgentID.set(text);
 	gDebugInfo["AgentID"] = text;
-
-	LLPerfStats::StatsRecorder::setEnabled(gSavedSettings.getBOOL("PerfStatsCaptureEnabled"));
-	LLPerfStats::StatsRecorder::setFocusAv(gAgentID);
 
 	// Agent id needed for parcel info request in LLUrlEntryParcel
 	// to resolve parcel name.

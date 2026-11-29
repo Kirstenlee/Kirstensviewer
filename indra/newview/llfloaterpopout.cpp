@@ -10,9 +10,15 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvchat.h"
+#include "kvscriptedit.h"
+#include "kvnotepreview.h"
 
 #include "llfloaterpopout.h"
 
+#include "llappviewer.h"
+#include "llviewerwindow.h"
+#include "llwindow.h"
 #include "llbutton.h"
 #include "lleditmenuhandler.h"
 #include "llfloater.h"
@@ -31,12 +37,21 @@
 #include "lltextbox.h"
 #include "llui.h"
 #include "lluictrlfactory.h"
+#include "kvitemprops.h"
+#include "llfloatermarketplacelistings.h"
+#include "llpreviewanim.h"
+#include "llpreviewsound.h"
+#include "llpreviewtexture.h"
+#include "lltooldraganddrop.h"
 #include "llthreadsafequeue.h"
 
 #include "DXUIBatch.h"
 #include "DXCompositionSurface.h"
+#include "DXDevice.h"
+#include <atomic>
 #include <map>
 #include <memory>
+#include <set>
 #include <thread>
 #include <future>
 #include <vector>
@@ -68,7 +83,57 @@ namespace
     // while chat renders in its own separate window instead. Chat should
     // always ride along with whatever currently hosts it (im_container
     // normally), never be independently poppable on its own.
-    const char* const POPPABLE_FLOATER_NAMES[] = { "sl_about", "im_container" };
+    const char* const POPPABLE_FLOATER_NAMES[] = { "sl_about", "im_container", "kv_stats", "kv_calculator", "kv_worldclock", "music_player", "kvram_cache_stats", "prefs_kvtweaks", "help_browser", "kv_preferences", "kv_profile", "kv_classified", "kv_people", "kv_group", "camera", "mini_map", "kv_places", "kv_solitaire", "kv_blackjack", "kv_reversi", "kv_minesweeper", "animation_overrider", "inventory", "world_map", "marketplace_listings", "marketplace_validation", "associate_listing", "moveview", "grid_status", "destinations", "gestures", "my_environments", "build", "about_land", "appearance", "object_weights", "live_material_editor", "search", "marketplace", "debug_console" };
+
+    // [S24] windows that can have several copies are named "<floater>/<key>" here; the first copy has no key
+    std::string instanceName(const std::string& base, const LLSD& key)
+    {
+        return key.isDefined() ? base + "/" + key.asString() : base;
+    }
+
+    // copies whose key cannot be rebuilt from a name (a window keyed by a map): the idle pass remembers them here
+    std::map<std::string, LLHandle<LLFloater>> sKnownCopies;
+    void closeAdoptedOf(const LLFloater* parent);     // [S24] defined with the other adopted-window helpers
+
+    // [S24] which S24 body a preview or item properties window holds, searched once per window: the XUI builds it before
+    // the window is listed in LLFloaterReg and nothing adds it later. A handle key never matches a newer window.
+    enum class WindowBody { Script, Note, Item, Other };
+    std::map<LLHandle<LLFloater>, WindowBody> sWindowBodies;
+
+    WindowBody windowBody(LLFloater* floater)
+    {
+        const LLHandle<LLFloater> handle = floater->getHandle();
+        auto known = sWindowBodies.find(handle);
+        if (known != sWindowBodies.end())
+        {
+            return known->second;
+        }
+        const WindowBody body = floater->findChild<KVScriptView>("script_view") ? WindowBody::Script
+            : floater->findChild<KVNoteView>("note_view") ? WindowBody::Note
+            : floater->findChild<KVItemView>("item_view") ? WindowBody::Item : WindowBody::Other;
+        sWindowBodies.emplace(handle, body);
+        return body;
+    }
+
+    LLFloater* resolveInstance(const std::string& name, bool show)
+    {
+        auto known = sKnownCopies.find(name);
+        if (known != sKnownCopies.end() && known->second.get())
+        {
+            return known->second.get();
+        }
+        const size_t slash = name.find('/');
+        if (slash == std::string::npos)
+        {
+            return show ? LLFloaterReg::showInstance(name) : LLFloaterReg::findInstance(name);
+        }
+        const std::string base = name.substr(0, slash);
+        // a copy is keyed by a number (further Inventory windows) or by an item id (previews)
+        const std::string tail = name.substr(slash + 1);
+        LLUUID item_id;
+        const LLSD key = LLUUID::validate(tail) ? LLSD(LLUUID(tail)) : LLSD(std::atoi(tail.c_str()));
+        return show ? LLFloaterReg::showInstance(base, key) : LLFloaterReg::findInstance(base, key);
+    }
 
     const wchar_t* const HOST_WINDOW_CLASS = L"S24FloaterPopoutHost";
 
@@ -85,6 +150,7 @@ namespace
     // responding to any interaction". PostMessage() never blocks the caller
     // regardless of the target thread's state.
     constexpr UINT WM_POPOUT_RESIZE = WM_APP + 1; // wParam=width, lParam=height
+    constexpr UINT WM_POPOUT_MOVE = WM_APP + 3;   // [S24] wParam=x, lParam=y, screen coordinates
     constexpr UINT WM_POPOUT_SHOW = WM_APP + 2;   // show+foreground (see popIn(): hiding is a full WM_CLOSE teardown, not this)
 
     enum class DragMode { None, Moving, Resizing };
@@ -96,6 +162,7 @@ namespace
         S32 y = 0;
         MASK mask = MASK_NONE;
         S32 clicks = 0;
+        DWORD time = 0;     // message time in ms, for double-click detection
     };
 
     struct PopoutKeyEvent
@@ -149,13 +216,19 @@ namespace
         // Consumer: LLFloaterPopoutManager::idle() on the main render
         // thread.
         LLThreadSafeQueue<PopoutMouseEvent> inputQueue;
+        // the last left Down, to tell a double-click (this window class has no CS_DBLCLKS)
+        DWORD lastDownTime = 0;
+        S32 lastDownX = -100;
+        S32 lastDownY = -100;
         LLThreadSafeQueue<PopoutKeyEvent> keyQueue;
 
         // Non-blocking drag/resize state - this instance's host thread
         // only, never touched from the main thread. See hostWindowProc()'s
         // own comment for why this replaced the OS's modal WM_NCLBUTTONDOWN
         // loop.
-        DragMode dragMode = DragMode::None;
+        // Written by the host thread, read by the main thread (idle(), renderPoppedOut(), ensureHostWindow()).
+        // Atomic so a finished resize is seen as "flag set, then drag over" in that order, never the reverse.
+        std::atomic<DragMode> dragMode{DragMode::None};
         UINT resizeEdge = 0;
         POINT dragStartCursorScreen = {};
         RECT dragStartWindowRect = {};
@@ -173,7 +246,7 @@ namespace
         // floater->reshape(resizedWidth, resizedHeight, true) - the
         // normal LLView reshape path, which propagates to children
         // exactly the way a real window resize would.
-        bool resizeJustCompleted = false;
+        std::atomic<bool> resizeJustCompleted{false};
         S32 resizedWidth = 0;
         S32 resizedHeight = 0;
 
@@ -213,6 +286,7 @@ namespace
         // specifically so the host thread never has to dereference
         // LLFloater* at all.
         S32 headerHeightCache = 0;
+        S32 buttonZoneCache = 0;     // width, from the right edge, of the title buttons actually showing
         bool floaterResizableCache = false;
 
         // This framework's own replacement for LLTextEditor's real
@@ -221,6 +295,11 @@ namespace
         // popped-out floater, so at most one is ever open per instance.
         LLPanel* contextMenuPanel = nullptr;
         bool contextMenuPendingDestroy = false;
+
+        // submenus of that menu, one panel per level (index 0 is level 1); a branch row asks for one and idle() builds it
+        std::vector<LLPanel*> contextSubPanels;
+        LLMenuGL* pendingSubMenu = nullptr;
+        S32 pendingSubX = 0, pendingSubY = 0, pendingSubLevel = 0;
 
         // Same idea, same deferred-destroy discipline, for
         // LLGestureAutocompleteHelper's own real LLFloaterGestureAutocomplete-
@@ -254,8 +333,10 @@ namespace
     // out - the button has to work the moment the floater exists, docked
     // or not (see ensurePopoutButtonWired()'s own comment), independent of
     // any single PopoutInstance's lifetime.
-    std::map<std::string, void*> sWiredButtonPtrs;
-    std::map<std::string, void*> sCloseCallbackWiredFor;
+    // S24 : handles, not raw pointers: a floater that is closed and built again can get its button at the very address the old one had,
+    // and a pointer compare then took the new button for one that was already wired, so its click did nothing
+    std::map<std::string, LLHandle<LLView>> sWiredButtons;
+    std::map<std::string, LLHandle<LLFloater>> sCloseCallbackWiredFor;
 
     // A real, explicit, always-visible popout button - NOT a reuse of
     // LLFloater's own BUTTON_TEAR_OFF slot. That reuse
@@ -397,6 +478,30 @@ namespace
         }
     }
 
+    // [S24] pop-out crashes on DXVK. Asked of the live device, so it covers our proxy and Proton alike: only DXVK's
+    // D3D11 device answers its Vulkan interop interface (IDXGIVkInteropDevice)
+    bool runningOnDXVK()
+    {
+        static const GUID IID_DXVK_INTEROP_DEVICE =
+            { 0xe2ef5fa5, 0xdc21, 0x4af7, { 0x90, 0xc4, 0xf6, 0x7e, 0xf6, 0xa0, 0x93, 0x23 } };
+        static int sOnDXVK = -1;    // unknown until there is a device
+        ID3D11Device* device = gDXDevice.getDevice();
+        if (sOnDXVK < 0 && device)
+        {
+            IUnknown* interop = nullptr;
+            sOnDXVK = SUCCEEDED(device->QueryInterface(IID_DXVK_INTEROP_DEVICE, reinterpret_cast<void**>(&interop))) ? 1 : 0;
+            if (interop)
+            {
+                interop->Release();
+            }
+            if (sOnDXVK == 1)
+            {
+                LL_WARNS("Popout") << "Running on DXVK, floater pop-out is disabled" << LL_ENDL;
+            }
+        }
+        return sOnDXVK == 1;
+    }
+
     // Called every frame (from idle(), below), for every registered
     // floater that currently exists, regardless of popped-out state -
     // wiring the button as soon as the floater exists, not only from
@@ -416,7 +521,8 @@ namespace
     // without needing to know which is actually true.
     void ensurePopoutButtonWired(LLFloater* floater, const std::string& name)
     {
-        if (!floater)
+        // [S24] on DXVK no button is made, so none is offered
+        if (!floater || runningOnDXVK())
         {
             return;
         }
@@ -438,8 +544,8 @@ namespace
             }
         }
 
-        void*& wired = sWiredButtonPtrs[name];
-        if (btn == wired)
+        LLHandle<LLView>& wired = sWiredButtons[name];
+        if (wired.get() == static_cast<LLView*>(btn))
         {
             return;
         }
@@ -456,7 +562,7 @@ namespace
             }
         });
         updatePopoutButtonToolTip(floater, false);
-        wired = btn;
+        wired = btn->getHandle();
     }
 
     // Real LLMenuGL context menus (LLTextEditor::showContextMenu() etc)
@@ -486,8 +592,20 @@ namespace
     // which is the standard LL pattern (confirmed for both About's text
     // editor and chat's LLChatEntry/LLChatHistory, both real LLTextEditor
     // instances).
+    // keeps the first `keep` submenu levels and deletes the deeper ones
+    void trimPopoutSubMenus(PopoutInstance& inst, size_t keep)
+    {
+        while (inst.contextSubPanels.size() > keep)
+        {
+            delete inst.contextSubPanels.back();
+            inst.contextSubPanels.pop_back();
+        }
+    }
+
     void destroyPopoutContextMenu(PopoutInstance& inst)
     {
+        trimPopoutSubMenus(inst, 0);
+        inst.pendingSubMenu = nullptr;
         if (inst.contextMenuPanel)
         {
             delete inst.contextMenuPanel; // LLView's dtor detaches from its parent.
@@ -648,10 +766,9 @@ namespace
     // owner (e.g. LLChatHistoryHeader's mPopupMenuHandleAvatar/Object)
     // across repeated right-clicks, and hideMenus() (called by the
     // caller right after this) only hides, never destroys them.
-    void showPopoutMenuFromLLMenuGL(PopoutInstance& inst, LLFloater* floater, LLMenuGL* menu, S32 x, S32 y)
+    // level 0 is the menu itself, level 1 and up are submenus opened from a branch row
+    void buildPopoutMenuLevel(PopoutInstance& inst, LLFloater* floater, LLMenuGL* menu, S32 x, S32 y, S32 level)
     {
-        destroyPopoutContextMenu(inst);
-
         if (!floater || !menu)
         {
             return;
@@ -704,7 +821,7 @@ namespace
         bool checkable = false;
         for (LLMenuItemGL* item : visible_items)
         {
-            item_w = llmax(item_w, item->getRect().getWidth());
+            item_w = llmax(item_w, llmax(item->getRect().getWidth(), (S32)item->getNominalWidth()));
             item_h = llmax(item_h, (S32)item->getNominalHeight());
             if (dynamic_cast<LLMenuItemCheckGL*>(item))
             {
@@ -732,13 +849,36 @@ namespace
         panel_p.background_opaque(true);
         panel_p.bg_opaque_color(LLColor4(0.05f, 0.05f, 0.05f, 1.f));
         panel_p.has_border(true);
-        inst.contextMenuPanel = LLUICtrlFactory::create<LLPanel>(panel_p);
-        floater->addChild(inst.contextMenuPanel);
+        LLPanel* level_panel = LLUICtrlFactory::create<LLPanel>(panel_p);
+        floater->addChild(level_panel);
+        if (level == 0)
+        {
+            inst.contextMenuPanel = level_panel;
+        }
+        else
+        {
+            inst.contextSubPanels.push_back(level_panel);
+        }
 
         for (S32 i = 0; i < count; ++i)
         {
             LLMenuItemGL* item = visible_items[i];
             std::string label = item->getLabel();
+
+            // a branch row opens its submenu beside the row instead of committing
+            LLMenuGL* sub_menu = nullptr;
+            if (LLContextMenuBranch* cbranch = dynamic_cast<LLContextMenuBranch*>(item))
+            {
+                sub_menu = cbranch->getBranch();
+            }
+            else if (LLMenuItemBranchGL* bbranch = dynamic_cast<LLMenuItemBranchGL*>(item))
+            {
+                sub_menu = bbranch->getBranch();
+            }
+            if (sub_menu)
+            {
+                label += "  >";
+            }
 
             // LLMenuItemCheckGL::getValue() (public) re-runs the item's
             // own on_check callback right here, same as the real menu
@@ -773,19 +913,41 @@ namespace
             btn->setEnabled(item->getEnabled());
 
             PopoutInstance* inst_ptr = &inst;
-            btn->setClickedCallback([item, inst_ptr](LLUICtrl*, const LLSD&)
+            if (sub_menu)
             {
-                if (item->getEnabled())
+                // built later by idle(), not inside this click
+                const S32 sub_x = left + item_w;
+                const S32 sub_y = top - i * item_h;
+                btn->setClickedCallback([sub_menu, sub_x, sub_y, level, inst_ptr](LLUICtrl*, const LLSD&)
                 {
-                    item->onCommit();
-                }
-                // See showPopoutEditMenu()'s own click-callback comment
-                // for why the panel's destruction must be deferred to
-                // idle(), never done directly from here.
-                inst_ptr->contextMenuPendingDestroy = true;
-            });
-            inst.contextMenuPanel->addChild(btn);
+                    inst_ptr->pendingSubMenu = sub_menu;
+                    inst_ptr->pendingSubX = sub_x;
+                    inst_ptr->pendingSubY = sub_y;
+                    inst_ptr->pendingSubLevel = level + 1;
+                });
+            }
+            else
+            {
+                btn->setClickedCallback([item, inst_ptr](LLUICtrl*, const LLSD&)
+                {
+                    if (item->getEnabled())
+                    {
+                        item->onCommit();
+                    }
+                    // See showPopoutEditMenu()'s own click-callback comment
+                    // for why the panel's destruction must be deferred to
+                    // idle(), never done directly from here.
+                    inst_ptr->contextMenuPendingDestroy = true;
+                });
+            }
+            level_panel->addChild(btn);
         }
+    }
+
+    void showPopoutMenuFromLLMenuGL(PopoutInstance& inst, LLFloater* floater, LLMenuGL* menu, S32 x, S32 y)
+    {
+        destroyPopoutContextMenu(inst);
+        buildPopoutMenuLevel(inst, floater, menu, x, y, 0);
     }
 
     void destroyPopoutGestureHelper(PopoutInstance& inst)
@@ -1168,7 +1330,8 @@ namespace
                 // same gate internally (see its own comment).
                 UINT ht = hitTestResizeEdge(inst->floaterResizableCache, x, raw_y, client_w, client_h);
 
-                const S32 button_zone = llmin(HEADER_BUTTON_ZONE_WIDTH, client_w / 2);
+                // as wide as the buttons that are there: a fixed strip left a dead stretch of title bar beside them
+                const S32 button_zone = inst->buttonZoneCache > 0 ? inst->buttonZoneCache : llmin(HEADER_BUTTON_ZONE_WIDTH, client_w / 2);
                 const bool in_drag_zone = fy >= client_h - inst->headerHeightCache && x < client_w - button_zone;
 
                 if (ht != 0 || in_drag_zone)
@@ -1204,6 +1367,7 @@ namespace
                      : PopoutMouseEvent::Move;
             ev.x = x;
             ev.y = fy;
+            ev.time = (DWORD)GetMessageTime();
             // tryPush(), NOT pushFront()/push() - LLThreadSafeQueue defaults
             // to a BOUNDED capacity (1024) and push() BLOCKS the caller once
             // full. This runs on this instance's own host thread, inside
@@ -1347,6 +1511,10 @@ namespace
 
         case WM_POPOUT_RESIZE:
             SetWindowPos(hwnd, NULL, 0, 0, (int)wParam, (int)lParam, SWP_NOMOVE | SWP_NOZORDER);
+            return 0;
+
+        case WM_POPOUT_MOVE:
+            SetWindowPos(hwnd, NULL, (int)wParam, (int)lParam, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
             return 0;
 
         case WM_POPOUT_SHOW:
@@ -1558,6 +1726,7 @@ namespace
 
         if (LLFloater* floater = inst.poppedFloaterHandle.get())
         {
+            floater->setHostedElsewhere(false);
             floater->setVisible(true);
             updatePopoutButtonToolTip(floater, false);
         }
@@ -1566,11 +1735,36 @@ namespace
 
         return sInstances.erase(it);
     }
+
+    // Main thread only. Applies a resize the host thread finished: reshapes the floater to the new size and forces a
+    // few clean redraws. Called from idle() and again at the top of renderPoppedOut(), whichever sees the flag first
+    // consumes it - a drag can end between those two points in a frame, and without the second call the render saw
+    // "drag over, floater still at its old size" and snapped the window back to the old size for a frame.
+    void applyCompletedResize(PopoutInstance& inst)
+    {
+        if (!inst.resizeJustCompleted.exchange(false))
+        {
+            return;
+        }
+        if (LLFloater* floater = inst.poppedFloaterHandle.get())
+        {
+            floater->reshape(inst.resizedWidth, inst.resizedHeight, true);
+        }
+        // See forceFullRedrawFrames's own comment on PopoutInstance.
+        inst.forceFullRedrawFrames = 3;
+    }
 }
 
 void LLFloaterPopoutManager::popOut(const std::string& name)
 {
-    if (isPoppedOut(name))
+    // [S24] the one gate for every way out; before the floater is opened or any window made
+    if (runningOnDXVK())
+    {
+        return;
+    }
+
+    // [S24] a pending quit only waits for floaters in the main window
+    if (isPoppedOut(name) || LLAppViewer::instance()->quitRequested())
     {
         return;
     }
@@ -1581,7 +1775,7 @@ void LLFloaterPopoutManager::popOut(const std::string& name)
     // here on every popOut() after the first close, until something else
     // happened to reopen it first. showInstance() builds+opens it fresh if
     // needed, identical to the user manually reopening it via a menu first.
-    LLFloater* floater = LLFloaterReg::showInstance(name);
+    LLFloater* floater = resolveInstance(name, true);
     if (!floater)
     {
         return;
@@ -1642,11 +1836,11 @@ void LLFloaterPopoutManager::popOut(const std::string& name)
         return;
     }
 
-    void*& close_wired_for = sCloseCallbackWiredFor[name];
-    if (close_wired_for != (void*)floater)
+    LLHandle<LLFloater>& close_wired_for = sCloseCallbackWiredFor[name];
+    if (close_wired_for.get() != floater)
     {
         floater->setCloseCallback([name](LLUICtrl*, const LLSD&) { LLFloaterPopoutManager::onFloaterClosed(name); });
-        close_wired_for = (void*)floater;
+        close_wired_for = floater->getHandle();
     }
 
     // Defensive/idempotent - idle() already wires this every frame as
@@ -1657,9 +1851,14 @@ void LLFloaterPopoutManager::popOut(const std::string& name)
     inst.poppedFloaterHandle = floater->getHandle();
     inst.poppedOut = true;
     updatePopoutButtonToolTip(floater, true);
+    closeAdoptedOf(floater);
     // Removes it from the main window's draw walk AND hit-test tree in one
     // step (LLView::drawChildren()/hit-testing both already gate on
     // getVisible()) - no second LLFloaterView, no custom skip-logic needed.
+    // Inventory builds and arranges its lists only while it counts as visible
+    // the marketplace windows too: their folder list is an inventory list
+    floater->setHostedElsewhere(name.compare(0, 9, "inventory") == 0 || name == "build" || name == "about_land" || name == "appearance" || name == "object_weights" || name == "live_material_editor"
+        || name.compare(0, 14, "preview_script") == 0 || name.compare(0, 16, "preview_notecard") == 0 || name.compare(0, 15, "material_editor") == 0 || name.compare(0, 7, "impanel") == 0 || name == "nearby_chat" || name == "im_container" || name.compare(0, 3, "kv#") == 0 || name == "destinations" || name == "search" || name == "marketplace" || name == "debug_console" || name == "my_environments" || name == "marketplace_listings" || name == "marketplace_validation" || name == "associate_listing");
     floater->setVisible(false);
 
     // Forces one real layout pass on the floater's own children right
@@ -1742,6 +1941,127 @@ void LLFloaterPopoutManager::popOut(const std::string& name)
     PostMessage(inst.hostWindow, WM_POPOUT_SHOW, 0, 0);
 }
 
+namespace
+{
+    std::map<std::string, LLHandle<LLFloater>> sAdopted;
+    std::set<std::string> sAdoptedNew;      // not yet seen by idle()
+
+    // the pickers belong to a spot in the window that opened them, so they close when it moves
+    void closeAdoptedOf(const LLFloater* parent)
+    {
+        std::vector<LLFloater*> closing;
+        for (const auto& kv : sAdopted)
+        {
+            LLFloater* child = kv.second.get();
+            if (child && child->getDependee() == parent) { closing.push_back(child); }
+        }
+        for (LLFloater* child : closing) { child->closeFloater(); }
+    }
+
+    // [S24] beside the parent's window, on whichever side has room on its monitor
+    void placeBeside(HWND child, HWND parent, S32 width, S32 height)
+    {
+        RECT pr{};
+        if (!child || !parent || !GetWindowRect(parent, &pr)) { return; }
+        MONITORINFO mi{};
+        mi.cbSize = sizeof(mi);
+        if (!GetMonitorInfo(MonitorFromWindow(parent, MONITOR_DEFAULTTONEAREST), &mi)) { return; }
+        S32 x = pr.right + 4;
+        if (x + width > mi.rcWork.right) { x = pr.left - width - 4; }
+        x = llclamp(x, (S32)mi.rcWork.left, llmax((S32)mi.rcWork.left, (S32)mi.rcWork.right - width));
+        const S32 y = llclamp((S32)pr.top, (S32)mi.rcWork.top, llmax((S32)mi.rcWork.top, (S32)mi.rcWork.bottom - height));
+        PostMessage(child, WM_POPOUT_MOVE, (WPARAM)x, (LPARAM)y);
+    }
+}
+
+void LLFloaterPopoutManager::adopt(LLFloater* floater, const std::string& base)
+{
+    if (!floater) { return; }
+    static U32 sNext = 0;
+    const std::string name = "kv#" + base + std::to_string(++sNext);
+    sAdopted[name] = floater->getHandle();
+    sAdoptedNew.insert(name);
+}
+
+void LLFloaterPopoutManager::popInFloater(const LLFloater* floater)
+{
+    for (const auto& kv : sInstances)
+    {
+        if (floater && kv.second->poppedOut && kv.second->poppedFloaterHandle.get() == floater)
+        {
+            popIn(kv.first);
+            return;
+        }
+    }
+}
+
+// [S24] matched on the floater's own instance name, so keyed copies are caught whatever their pop-out name.
+// Runs every frame while a floater gate holds: no work unless something matches. popIn() erases no entries.
+void LLFloaterPopoutManager::popInInstancesOf(const std::string& floater_name)
+{
+    for (const auto& kv : sInstances)
+    {
+        LLFloater* floater = kv.second->poppedOut ? kv.second->poppedFloaterHandle.get() : nullptr;
+        if (floater && floater->getInstanceName() == floater_name)
+        {
+            popIn(kv.first);
+        }
+    }
+}
+
+// [S24] allChildrenClosed() ignores hidden floaters, so a popped-out save prompt would not hold up the quit
+void LLFloaterPopoutManager::popInForQuit()
+{
+    std::vector<std::string> names;    // popIn() can close adopted windows: not while walking sInstances
+    for (const auto& kv : sInstances)
+    {
+        if (kv.second->poppedOut) { names.push_back(kv.first); }
+    }
+    if (names.empty())
+    {
+        return;
+    }
+    // before popIn() shows them: popped-out windows must not be saved as open for the next session
+    LLFloater::setQuitRequested();
+    for (const std::string& name : names)
+    {
+        popIn(name);
+    }
+    // any save prompt is now in the main window
+    if (gViewerWindow && gViewerWindow->getWindow()->getMinimized())
+    {
+        gViewerWindow->getWindow()->restore();
+    }
+}
+
+// [S24] such a view must not warp or hide the cursor: that works in the main window's coordinates
+bool LLFloaterPopoutManager::isViewPoppedOut(const LLView* view)
+{
+    for (; view; view = view->getParent())
+    {
+        for (const auto& kv : sInstances)
+        {
+            if (kv.second->poppedOut && kv.second->poppedFloaterHandle.get() == view)
+            {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+void LLFloaterPopoutManager::raiseFloater(const LLFloater* floater)
+{
+    for (const auto& kv : sInstances)
+    {
+        if (floater && kv.second->poppedOut && kv.second->hostWindow && kv.second->poppedFloaterHandle.get() == floater)
+        {
+            PostMessage(kv.second->hostWindow, WM_POPOUT_SHOW, 0, 0);
+            return;
+        }
+    }
+}
+
 void LLFloaterPopoutManager::popIn(const std::string& name)
 {
     auto it = sInstances.find(name);
@@ -1759,7 +2079,11 @@ void LLFloaterPopoutManager::popIn(const std::string& name)
 
     if (LLFloater* floater = inst.poppedFloaterHandle.get())
     {
+        closeAdoptedOf(floater);
+        floater->setHostedElsewhere(false);
         floater->setVisible(true);
+        // a size or place taken on while popped out can leave the window off the screen here: bring all of it back
+        if (gFloaterView) { gFloaterView->adjustToFitScreen(floater, false); }
         updatePopoutButtonToolTip(floater, false);
     }
     inst.poppedFloaterHandle.markDead();
@@ -1820,6 +2144,35 @@ bool LLFloaterPopoutManager::isViewInAnyPoppedOutFloater(LLView* view)
     return false;
 }
 
+bool LLFloaterPopoutManager::floaterAtScreenPoint(S32 screen_x, S32 screen_y, LLFloater*& floater, S32& local_x, S32& local_y)
+{
+    POINT pt = { screen_x, screen_y };
+    HWND under = WindowFromPoint(pt);
+    if (!under)
+    {
+        return false;
+    }
+    for (const auto& kv : sInstances)
+    {
+        const PopoutInstance& inst = *kv.second;
+        if (!inst.poppedOut || inst.hostWindow != under)
+        {
+            continue;
+        }
+        LLFloater* found = inst.poppedFloaterHandle.get();
+        RECT r;
+        if (!found || !ScreenToClient(under, &pt) || !GetClientRect(under, &r))
+        {
+            return false;
+        }
+        floater = found;
+        local_x = pt.x;
+        local_y = flipY(pt.y, r.bottom - r.top);
+        return true;
+    }
+    return false;
+}
+
 void LLFloaterPopoutManager::onFloaterClosed(const std::string& name)
 {
     auto it = sInstances.find(name);
@@ -1842,6 +2195,7 @@ void LLFloaterPopoutManager::onFloaterClosed(const std::string& name)
     // reason, a dead handle is still caught there.
     if (LLFloater* floater = inst.poppedFloaterHandle.get())
     {
+        floater->setHostedElsewhere(false);
         updatePopoutButtonToolTip(floater, false);
     }
     inst.poppedFloaterHandle.markDead();
@@ -1882,6 +2236,26 @@ void LLFloaterPopoutManager::shutdown()
 
 void LLFloaterPopoutManager::idle()
 {
+    // [S24] opening a floater that is popped out (a toolbar button, a menu) brings its window forward; it never shows the
+    // same floater a second time in the main window
+    if (!LLFloater::sPopoutOpenFilter)
+    {
+        LLFloater::sPopoutOpenFilter = [](LLFloater* floater)
+        {
+            for (const auto& kv : sInstances)
+            {
+                const PopoutInstance& inst = *kv.second;
+                if (inst.poppedOut && inst.hostWindow && inst.poppedFloaterHandle.get() == floater)
+                {
+                    ShowWindow(inst.hostWindow, IsIconic(inst.hostWindow) ? SW_RESTORE : SW_SHOWNA);
+                    BringWindowToTop(inst.hostWindow);
+                    return true;
+                }
+            }
+            return false;
+        };
+    }
+
     // Called every frame, unconditionally, for every REGISTERED floater
     // that currently exists - see ensurePopoutButtonWired()'s own comment
     // for why this can't skip itself once wired (a getChild() lookup +
@@ -1895,6 +2269,194 @@ void LLFloaterPopoutManager::idle()
         {
             ensurePopoutButtonWired(floater, name);
             repositionPopoutButton(floater);
+        }
+    }
+
+    // [S24] further Inventory windows: each gets the button, and a new one opens popped out when the first is
+    {
+        static std::set<std::string> sSeenCopies;
+        std::set<std::string> live;
+        const bool first_out = isPoppedOut("inventory");
+        for (LLFloater* copy : LLFloaterReg::getFloaterList("inventory"))
+        {
+            if (!copy || copy->getKey().isUndefined())
+            {
+                continue;
+            }
+            const std::string name = instanceName("inventory", copy->getKey());
+            live.insert(name);
+            ensurePopoutButtonWired(copy, name);
+            repositionPopoutButton(copy);
+            if (sSeenCopies.insert(name).second && first_out && !isPoppedOut(name))
+            {
+                popOut(name);
+            }
+        }
+        // previews are keyed by their item id: each gets its own button
+        // (every preview type shares the "preview" group, so the list is that group's and is told apart by type)
+        {
+            for (LLFloater* copy : LLFloaterReg::getFloaterList("preview"))
+            {
+                const LLSD& key = copy ? copy->getKey() : LLSD();
+                const char* base = dynamic_cast<LLPreviewSound*>(copy) ? "preview_sound" : (dynamic_cast<LLPreviewAnim*>(copy) ? "preview_anim" : (dynamic_cast<LLPreviewTexture*>(copy) ? "preview_texture" : nullptr));
+                if (!base || key.isUndefined() || key.isMap() || copy->getHost())
+                {
+                    continue;
+                }
+                const std::string name = instanceName(base, key);
+                live.insert(name);
+                ensurePopoutButtonWired(copy, name);
+                repositionPopoutButton(copy);
+                // a preview opened while Inventory is popped out opens popped out too
+                if (sSeenCopies.insert(name).second && first_out && !isPoppedOut(name))
+                {
+                    popOut(name);
+                }
+            }
+        }
+        // item properties windows are keyed by a map of ids; each is remembered by handle under a name made from them
+        for (LLFloater* copy : LLFloaterReg::getFloaterList("item_properties"))
+        {
+            const LLSD& key = copy ? copy->getKey() : LLSD();
+            if (!dynamic_cast<LLFloaterItemProperties*>(copy) || windowBody(copy) != WindowBody::Item || !key.isMap() || copy->getHost())
+            {
+                continue;
+            }
+            std::string name = "item_properties/" + key["id"].asString();
+            if (key.has("object")) { name += "@" + key["object"].asString(); }
+            live.insert(name);
+            sKnownCopies[name] = copy->getHandle();
+            ensurePopoutButtonWired(copy, name);
+            repositionPopoutButton(copy);
+            if (sSeenCopies.insert(name).second && first_out && !isPoppedOut(name))
+            {
+                popOut(name);
+            }
+        }
+        // [S24] the creator windows: script and notecard editors and the material editors. One opened while Build or
+        // Inventory is popped out opens popped out too. Known by handle: their keys are ids, maps or file names.
+        {
+            LLFloater* build = LLFloaterReg::findInstance("build");
+            const bool build_out = build && build->isHostedElsewhere();
+            auto offer = [&](LLFloater* copy, const std::string& name)
+            {
+                live.insert(name);
+                sKnownCopies[name] = copy->getHandle();
+                ensurePopoutButtonWired(copy, name);
+                repositionPopoutButton(copy);
+                if (copy->getVisible() || copy->isHostedElsewhere())
+                {
+                    if (sSeenCopies.insert(name).second && (first_out || build_out) && !isPoppedOut(name))
+                    {
+                        popOut(name);
+                    }
+                }
+            };
+            for (LLFloater* copy : LLFloaterReg::getFloaterList("preview"))
+            {
+                if (!copy || copy->getHost()) { continue; }
+                const WindowBody body = windowBody(copy);
+                const bool script = body == WindowBody::Script;
+                if (!script && body != WindowBody::Note) { continue; }
+                const LLSD& key = copy->getKey();
+                const std::string id = key.isMap() ? key["itemid"].asString() + "@" + key["taskid"].asString() : key.asString();
+                offer(copy, std::string(script ? "preview_script/" : "preview_notecard/") + id);
+            }
+            for (LLFloater* copy : LLFloaterReg::getFloaterList("material_editor"))
+            {
+                const LLSD& key = copy ? copy->getKey() : LLSD();
+                if (!copy || copy->getHost() || key.isUndefined()) { continue; }
+                offer(copy, "material_editor/" + (key.isMap() ? key["filename"].asString() : key.asString()));
+            }
+            // the single windows: follow Build out as they are opened
+            static std::set<std::string> sShown;
+            for (const char* single : { "object_weights", "live_material_editor" })
+            {
+                LLFloater* floater = LLFloaterReg::findInstance(single);
+                if (!floater || !(floater->getVisible() || floater->isHostedElsewhere()))
+                {
+                    sShown.erase(single);
+                }
+                else if (sShown.insert(single).second && build_out && !isPoppedOut(single))
+                {
+                    popOut(single);
+                }
+            }
+        }
+        // [S24] a conversation torn off into its own window can have its own desktop window too
+        if (kvchat::enabled())
+        {
+            const bool chats_out = isPoppedOut("im_container");
+            auto offer = [&](LLFloater* copy, const std::string& name)
+            {
+                if (!copy) { return; }
+                if (copy->getHost())
+                {
+                    // back in the main window: no button of its own there
+                    if (LLButton* button = findOwnButton(copy, POPOUT_BUTTON_NAME)) { button->setVisible(false); }
+                    return;
+                }
+                if (!(copy->getVisible() || copy->isHostedElsewhere())) { return; }
+                live.insert(name);
+                sKnownCopies[name] = copy->getHandle();
+                ensurePopoutButtonWired(copy, name);
+                repositionPopoutButton(copy);
+                if (LLButton* button = findOwnButton(copy, POPOUT_BUTTON_NAME)) { button->setVisible(true); }
+                if (sSeenCopies.insert(name).second && chats_out && !isPoppedOut(name))
+                {
+                    popOut(name);
+                }
+            };
+            offer(LLFloaterReg::findInstance("nearby_chat"), "nearby_chat");
+            for (LLFloater* copy : LLFloaterReg::getFloaterList("impanel"))
+            {
+                offer(copy, "impanel/" + (copy ? copy->getKey().asString() : std::string()));
+            }
+        }
+        for (auto it = sSeenCopies.begin(); it != sSeenCopies.end(); )
+        {
+            it = live.count(*it) ? std::next(it) : sSeenCopies.erase(it);
+        }
+        for (auto it = sKnownCopies.begin(); it != sKnownCopies.end(); )
+        {
+            it = (live.count(it->first) || it->first.compare(0, 3, "kv#") == 0) ? std::next(it) : sKnownCopies.erase(it);
+        }
+        for (auto it = sWindowBodies.begin(); it != sWindowBodies.end(); )
+        {
+            it = it->first.isDead() ? sWindowBodies.erase(it) : std::next(it);
+        }
+    }
+
+    for (auto it = sAdopted.begin(); it != sAdopted.end(); )
+    {
+        const std::string name = it->first;
+        LLFloater* floater = it->second.get();
+        if (!floater)
+        {
+            sKnownCopies.erase(name);
+            sAdoptedNew.erase(name);
+            it = sAdopted.erase(it);
+            continue;
+        }
+        ++it;
+        sKnownCopies[name] = floater->getHandle();
+        ensurePopoutButtonWired(floater, name);
+        repositionPopoutButton(floater);
+        if (sAdoptedNew.erase(name))
+        {
+            const LLFloater* parent = floater->getDependee();
+            HWND parent_window = NULL;
+            for (const auto& kv : sInstances)
+            {
+                if (parent && kv.second->poppedOut && kv.second->poppedFloaterHandle.get() == parent) { parent_window = kv.second->hostWindow; }
+            }
+            if (parent_window)
+            {
+                const LLRect rect = floater->getRect();
+                popOut(name);
+                auto mine = sInstances.find(name);
+                if (mine != sInstances.end()) { placeBeside(mine->second->hostWindow, parent_window, rect.getWidth(), rect.getHeight()); }
+            }
         }
     }
 
@@ -1930,16 +2492,7 @@ void LLFloaterPopoutManager::idle()
         // the floater's rect (and therefore its own LLLayoutStack
         // children's reflow) is already correct by the time anything
         // reads it this frame.
-        if (inst.resizeJustCompleted)
-        {
-            inst.resizeJustCompleted = false;
-            if (LLFloater* floater = inst.poppedFloaterHandle.get())
-            {
-                floater->reshape(inst.resizedWidth, inst.resizedHeight, true);
-            }
-            // See forceFullRedrawFrames's own comment on PopoutInstance.
-            inst.forceFullRedrawFrames = 3;
-        }
+        applyCompletedResize(inst);
 
         PopoutMouseEvent ev;
         while (inst.inputQueue.tryPop(ev))
@@ -1963,10 +2516,17 @@ void LLFloaterPopoutManager::idle()
             // hiding it but still letting the same click reach whatever's
             // actually there once it's gone.
             if (inst.contextMenuPanel &&
-                (ev.type == PopoutMouseEvent::Down || ev.type == PopoutMouseEvent::RightDown) &&
-                !inst.contextMenuPanel->getRect().pointInRect(ev.x, ev.y))
+                (ev.type == PopoutMouseEvent::Down || ev.type == PopoutMouseEvent::RightDown))
             {
-                destroyPopoutContextMenu(inst);
+                bool inside = inst.contextMenuPanel->getRect().pointInRect(ev.x, ev.y);
+                for (LLPanel* sub : inst.contextSubPanels)
+                {
+                    inside = inside || sub->getRect().pointInRect(ev.x, ev.y);
+                }
+                if (!inside)
+                {
+                    destroyPopoutContextMenu(inst);
+                }
             }
 
             // Same idea for the gesture-autocomplete substitute - only on
@@ -1977,6 +2537,23 @@ void LLFloaterPopoutManager::idle()
                 !inst.gestureHelperPanel->getRect().pointInRect(ev.x, ev.y))
             {
                 destroyPopoutGestureHelper(inst);
+            }
+
+            // [S24] an inventory drag that began in this window: hover and the release go to the drag tool, with this floater as the drop target
+            if (ev.type == PopoutMouseEvent::Move || ev.type == PopoutMouseEvent::Up)
+            {
+                LLToolDragAndDrop* dnd = LLToolDragAndDrop::getInstance();
+                if (dnd && dnd->hasMouseCapture())
+                {
+                    // the mouse is captured by this window; the drop target is whichever popped-out window is under the cursor
+                    POINT cur;
+                    GetCursorPos(&cur);
+                    LLFloater* target_floater = nullptr;
+                    S32 tx = 0, ty = 0;
+                    floaterAtScreenPoint(cur.x, cur.y, target_floater, tx, ty);
+                    dnd->dragInHost(target_floater, tx, ty, ev.mask, ev.type == PopoutMouseEvent::Up);
+                    continue;
+                }
             }
 
             // Mirrors LLViewerWindow's own top-level dispatch: a widget
@@ -2034,7 +2611,18 @@ void LLFloaterPopoutManager::idle()
             {
             case PopoutMouseEvent::Down:
             {
-                target->handleMouseDown(x, y, ev.mask);
+                // A second Down close in time and place is a double-click, as LLViewerWindow::handleAnyMouseClick()
+                // sees it: the view gets handleDoubleClick() and only falls back to a plain Down if it declines.
+                const bool is_double = (ev.time - inst.lastDownTime) <= GetDoubleClickTime()
+                    && abs(ev.x - inst.lastDownX) <= GetSystemMetrics(SM_CXDOUBLECLK) / 2
+                    && abs(ev.y - inst.lastDownY) <= GetSystemMetrics(SM_CYDOUBLECLK) / 2;
+                inst.lastDownTime = is_double ? 0 : ev.time;
+                inst.lastDownX = ev.x;
+                inst.lastDownY = ev.y;
+                if (!is_double || !target->handleDoubleClick(x, y, ev.mask))
+                {
+                    target->handleMouseDown(x, y, ev.mask);
+                }
                 // LLMenuButton::handleMouseDown() (llmenubutton.cpp) -
                 // e.g. "sort_btn"/"view_options_btn"/"gear_btn"
                 // (menu_participant_view.xml/menu_im_session_showmodes.xml/
@@ -2111,6 +2699,29 @@ void LLFloaterPopoutManager::idle()
                 inst.lastHoverView = hovered ? hovered->getHandle() : LLHandle<LLView>();
 
                 target->handleHover(x, y, ev.mask);
+
+                // [S24] menu rows light only while the pointer is on them
+                if (inst.contextMenuPanel)
+                {
+                    auto sync_rows = [&](LLPanel* panel)
+                    {
+                        const S32 px = ev.x - panel->getRect().mLeft;
+                        const S32 py = ev.y - panel->getRect().mBottom;
+                        const bool in_panel = panel->getLocalRect().pointInRect(px, py);
+                        for (LLView* child : *panel->getChildList())
+                        {
+                            if (LLButton* row = dynamic_cast<LLButton*>(child))
+                            {
+                                row->setHighlight(in_panel && row->getRect().pointInRect(px, py));
+                            }
+                        }
+                    };
+                    sync_rows(inst.contextMenuPanel);
+                    for (LLPanel* sub : inst.contextSubPanels)
+                    {
+                        sync_rows(sub);
+                    }
+                }
                 break;
             }
             case PopoutMouseEvent::Wheel:
@@ -2167,6 +2778,16 @@ void LLFloaterPopoutManager::idle()
         {
             destroyPopoutContextMenu(inst);
         }
+        else if (inst.pendingSubMenu)
+        {
+            LLMenuGL* sub = inst.pendingSubMenu;
+            inst.pendingSubMenu = nullptr;
+            trimPopoutSubMenus(inst, (size_t)llmax(inst.pendingSubLevel - 1, 0));
+            if (LLFloater* floater = inst.poppedFloaterHandle.get())
+            {
+                buildPopoutMenuLevel(inst, floater, sub, inst.pendingSubX, inst.pendingSubY, inst.pendingSubLevel);
+            }
+        }
 
         if (inst.gestureHelperPendingDestroy)
         {
@@ -2218,6 +2839,7 @@ void LLFloaterPopoutManager::idle()
                     LLView* edit_view = edit ? dynamic_cast<LLView*>(edit) : nullptr;
                     if (edit_view && isDescendantOfFloater(floater, edit_view))
                     {
+                        bool handled = true;
                         switch (kev.vk)
                         {
                         case 'C': if (edit->canCopy()) edit->copy(); break;
@@ -2226,9 +2848,9 @@ void LLFloaterPopoutManager::idle()
                         case 'A': if (edit->canSelectAll()) edit->selectAll(); break;
                         case 'Z': if (edit->canUndo()) edit->undo(); break;
                         case 'Y': if (edit->canRedo()) edit->redo(); break;
-                        default: break;
+                        default: handled = false; break;
                         }
-                        break;
+                        if (handled) { break; }
                     }
                 }
 
@@ -2284,6 +2906,11 @@ void LLFloaterPopoutManager::renderPoppedOut()
             continue;
         }
 
+        // Read BEFORE the completed-resize check: if the drag ends in between, the flag is then already visible
+        // here (the host sets it before leaving Resizing), so the floater is reshaped to the new size this frame.
+        const DragMode drag_mode = inst.dragMode;
+        applyCompletedResize(inst);
+
         // While a resize gesture is actively in progress, the FLOATER's
         // own rect is deliberately still stale (see resizeJustCompleted's
         // own comment: floater->reshape() is deferred to drag-end, on
@@ -2301,20 +2928,27 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // vanish/go stale once the real window grew far enough past
         // them. Tracking the real window's live size here instead
         // means the offscreen target/composition surface now genuinely
-        // keep pace with the drag in real time; the floater's OWN content
-        // still only reflows once the drag ends and reshape() finally
-        // runs (unchanged, still deliberate), so the visible result while
-        // actively dragging OUTWARD is the existing content anchored in
-        // one corner with a plain black margin (this file's own fixed
-        // offscreen clear color) filling in the newly-exposed area -
-        // consistent and well-defined, never a stale/mismatched surface.
+        // keep pace with the drag in real time, and the floater itself is
+        // reshaped to the same live size below so its edge-anchored
+        // controls follow the window edge for the whole gesture.
         S32 w, h;
-        if (inst.dragMode == DragMode::Resizing && inst.hostWindow)
+        if (drag_mode == DragMode::Resizing && inst.hostWindow)
         {
             RECT live_rect;
             GetClientRect(inst.hostWindow, &live_rect);
             w = llmax((S32)(live_rect.right - live_rect.left), 1);
             h = llmax((S32)(live_rect.bottom - live_rect.top), 1);
+
+            // Reflow the floater to the live size every frame of the drag, the way a docked floater does: its title
+            // buttons, resize handle and layout stacks are anchored to its right/top edge, so a floater left at its
+            // pre-drag size draws them off-window (shrinking) or stranded mid-window (growing) until the drag ends.
+            // The window itself is not touched here - ensureHostWindow() skips its size sync while dragging.
+            const LLRect& floater_rect = floater->getRect();
+            if (floater_rect.getWidth() != w || floater_rect.getHeight() != h)
+            {
+                floater->reshape(w, h, true);
+                repositionPopoutButton(floater);
+            }
         }
         else
         {
@@ -2329,6 +2963,17 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // itself is never touched by dragging and needs no sync back to
         // the window.
         inst.headerHeightCache = floater->getHeaderHeight();
+        {
+            S32 left = floater->getRect().getWidth();
+            for (const char* name : TITLE_BUTTON_NAMES)
+            {
+                const LLButton* title_btn = findOwnButton(floater, name);
+                if (title_btn && title_btn->getVisible()) { left = llmin(left, title_btn->getRect().mLeft); }
+            }
+            const LLButton* pop_btn = findOwnButton(floater, POPOUT_BUTTON_NAME);
+            if (pop_btn && pop_btn->getVisible()) { left = llmin(left, pop_btn->getRect().mLeft); }
+            inst.buttonZoneCache = left < floater->getRect().getWidth() ? floater->getRect().getWidth() - left + 2 : 0;
+        }
         inst.floaterResizableCache = floater->isResizable();
 
         // The actual HWND's client size must track the floater's current
@@ -2432,7 +3077,30 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // that, reintroducing a milder version of the same "renders
         // wrong against whatever we clear to" problem this round fixed.
         LLViewDrawContext chrome_alpha_ctx(1.f);
+        // without this, title buttons, the resize handle and anything else reaching past the main window's edge at
+        // the floater's old position there would be left out of the popped-out window
+        const bool prev_offscreen = LLView::sDrawOffscreen;
+        LLView::sDrawOffscreen = true;
         floater->draw();
+        LLView::sDrawOffscreen = prev_offscreen;
+
+        // The composition surface is premultiplied-alpha and the desktop shows through wherever its alpha is below 1.
+        // Standard alpha blending also blends the alpha channel (a*a + dst*(1-a)), so every translucent fill over the
+        // opaque backing - graph washes, faint grid lines, soft halos - leaves a partly transparent pixel and whatever
+        // is behind the window bleeds through. Write alpha = 1 across the whole target as a last, alpha-only step.
+        gDXUIBatch.flushPending();
+        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.setSceneBlendType(LLRender::BT_REPLACE);
+        gDX.setColorWriteMask(false, false, false, true);
+        // immediate mode, not dx_rect_2d(): that goes through the UI batch, which draws with its own blend and write
+        // mask and would paint the whole window opaque white instead of touching alpha only
+        gDX.begin(LLRender::TRIANGLES);
+        gDX.color4f(1.f, 1.f, 1.f, 1.f);
+        gDX.vertex2f(0.f, 0.f); gDX.vertex2f((F32)w, 0.f); gDX.vertex2f((F32)w, (F32)h);
+        gDX.vertex2f(0.f, 0.f); gDX.vertex2f((F32)w, (F32)h); gDX.vertex2f(0.f, (F32)h);
+        gDX.end();
+        gDX.setColorWriteMask(true, true, true, true);
+        gDX.setSceneBlendType(LLRender::BT_ALPHA);
 
         gUIProgram.unbind();
 

@@ -41,7 +41,7 @@
        name="item3"
        value="1280 x 720" />
       <combo_box.item
-       label="1280 x 800 (5:8 WXGA)"
+       label="1280 x 800 (8:5 WXGA)"
        name="item4"
        value="1280 x 800" />
       <combo_box.item

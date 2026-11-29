@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="perms default" title="VARSAYILAN OLUŞTURMA İZİNLERİ">
 	<panel label="Varsayılan İzinler" name="default permissions">
 		<text name="label_1">
@@ -40,8 +40,8 @@
 		<text name="label_13" tool_tip="Ortam ayarları oluşturulduğunda varsayılan izinleri ayarla">
 			Ayarlar
 		</text>
-		<check_box name="env_settings_c" value="true"/>
-	</panel>
-	<button label="Tamam" label_selected="Tamam" name="ok"/>
-	<button label="İptal" label_selected="İptal" name="cancel"/>
+		<check_box name="env_settings_c" value="true" />
+	<text name="label_14" tool_tip="GLTF Materyalleri oluşturulurken uygulanacak varsayılan izinleri ayarlar">Materyaller</text></panel>
+	<button label="Tamam" label_selected="Tamam" name="ok" />
+	<button label="İptal" label_selected="İptal" name="cancel" />
 </floater>

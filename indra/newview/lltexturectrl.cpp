@@ -29,6 +29,11 @@
 
 #include "lltexturectrl.h"
 
+#include "DXRender2DUtils.h"
+#include "kvpickers.h"
+#include "llfloaterpopout.h"
+#include "lltooltip.h"
+
 #include "llrender.h"
 #include "llagent.h"
 #include "llviewertexturelist.h"
@@ -538,6 +543,7 @@ void LLFloaterTexturePicker::onOpen(const LLSD& key)
 
 void LLFloaterTexturePicker::onClose(bool app_quitting)
 {
+    if (!app_quitting) { rememberRecent(); }
     if (mOwner && mOnFloaterCloseCallback)
     {
         mOnFloaterCloseCallback();
@@ -553,12 +559,6 @@ bool LLFloaterTexturePicker::postBuild()
 {
     LLFloater::postBuild();
 
-    if (!mLabel.empty())
-    {
-        std::string pick = getString("pick title");
-
-        setTitle(pick + mLabel);
-    }
     mTentativeLabel = getChild<LLTextBox>("Multiple");
 
     mResolutionLabel = getChild<LLTextBox>("size_lbl");
@@ -665,14 +665,225 @@ bool LLFloaterTexturePicker::postBuild()
     getChild<LLComboBox>("l_bake_use_texture_combo_box")->setCommitCallback(onBakeTextureSelect, this);
 
     setBakeTextureEnabled(mInventoryPickType != PICK_MATERIAL);
+    setupPickView();
     return true;
+}
+
+// +--------------------------------------------------------------------------+
+// | S24: the drawn ground, source buttons and the strip of recent textures   |
+// +--------------------------------------------------------------------------+
+
+namespace
+{
+    const S32 RECENT_COUNT = 8;
+    const char* const RECENT_SETTING = "KVRecentTextures";
+}
+
+void LLFloaterTexturePicker::setupPickView()
+{
+    mPickView = getChild<KVPickView>("pick_view");
+    mRecentSection = findChild<LLView>("section_recent");
+    if (mModeSelector) { mModeSelector->setOrigin(-4000, mModeSelector->getRect().mBottom); }
+
+    static const char* const kMode[3] = { "inventory", "local", "bake" };
+    static const char* const kLabel[3] = { "Inventory", "Local", "Bake" };
+    static const S32 kLeft[3] = { 260, 344, 428 };
+    for (S32 i = 0; i < 3; ++i)
+    {
+        mPickView->addChip(kLabel[i], kLeft[i], 54, 80, 22, [this, i]() { chooseMode(i); }, std::string("Pick from: ") + kMode[i],
+                           [this, i]() -> S32
+                           {
+                               if (mModeSelector->getValue().asInteger() == i) { return 1; }
+                               return (i == 1 && !mLocalTextureEnabled) || (i == 2 && !mBakeTextureEnabled) ? 2 : 0;
+                           });
+    }
+    for (const char* name : { "Default", "Blank", "None", "l_add_btn", "l_rem_btn", "l_upl_btn", "Cancel" })
+    {
+        mPickView->addFace(getChild<LLButton>(name));
+    }
+    mPickView->addFace(mSelectBtn, KVPickView::FACE_MONEY);
+    mPickView->addCheck(getChild<LLCheckBoxCtrl>("apply_immediate_check"));
+    showPickTitle(mLabel.empty() ? getString(mInventoryPickType == PICK_MATERIAL ? "pick_material" : "pick_texture")
+                                 : getString("pick title") + " " + mLabel);
+    loadRecent();
+    LLFloaterPopoutManager::adopt(this, "texture_picker");
+}
+
+void LLFloaterTexturePicker::showPickTitle(const std::string& title)
+{
+    setTitle(std::string(mInventoryPickType == PICK_MATERIAL ? "S24 Material Picker" : "S24 Texture Picker"));
+    if (mPickView)
+    {
+        std::string heading = title;
+        LLStringUtil::toUpper(heading);
+        mPickView->setTitleText(heading);
+    }
+}
+
+void LLFloaterTexturePicker::chooseMode(S32 mode)
+{
+    if (mModeSelector->selectByValue(mode)) { changeMode(); }
+}
+
+// an item still held, out of the trash, that this opening of the picker would have listed: its permissions must cover
+// the same mask the inventory list is filtered by, so a remembered texture gets round nothing
+LLViewerInventoryItem* LLFloaterTexturePicker::recentItem(const LLUUID& asset_id) const
+{
+    LLViewerInventoryItem* item = findInvItem(asset_id, false);
+    if (!item || item->getType() != LLAssetType::AT_TEXTURE) { return nullptr; }
+    const LLPermissions& perms = item->getPermissions();
+    PermissionMask held = 0;
+    if (perms.allowCopyBy(gAgent.getID(), gAgent.getGroupID())) { held |= PERM_COPY; }
+    if (perms.allowModifyBy(gAgent.getID(), gAgent.getGroupID())) { held |= PERM_MODIFY; }
+    if (perms.allowOperationBy(PERM_TRANSFER, gAgent.getID())) { held |= PERM_TRANSFER; }
+    const PermissionMask needed = mImmediateFilterPermMask & (PERM_COPY | PERM_MODIFY | PERM_TRANSFER);
+    if ((held & needed) != needed) { return nullptr; }
+    const LLUUID trash = gInventory.findCategoryUUIDForType(LLFolderType::FT_TRASH);
+    return gInventory.isObjectDescendentOf(item->getUUID(), trash) ? nullptr : item;
+}
+
+// looked up once on opening: each look-up walks the inventory
+void LLFloaterTexturePicker::loadRecent()
+{
+    mRecent.clear();
+    const LLSD stored = gSavedPerAccountSettings.getLLSD(RECENT_SETTING);
+    for (LLSD::array_const_iterator it = stored.beginArray(); it != stored.endArray() && (S32)mRecent.size() < RECENT_COUNT; ++it)
+    {
+        if (recentItem(it->asUUID())) { mRecent.push_back(it->asUUID()); }
+    }
+}
+
+void LLFloaterTexturePicker::rememberRecent()
+{
+    if (!mModeSelector || mModeSelector->getValue().asInteger() != PICKER_INVENTORY) { return; }
+    // nothing was changed, or Cancel put the starting texture back
+    if (mImageAssetID.isNull() || mImageAssetID == mOriginalImageAssetID) { return; }
+    const bool usable = recentItem(mImageAssetID) != nullptr;
+    if (!usable) { return; }
+    const LLSD stored = gSavedPerAccountSettings.getLLSD(RECENT_SETTING);
+    LLSD next = LLSD::emptyArray();
+    next.append(mImageAssetID);
+    for (LLSD::array_const_iterator it = stored.beginArray(); it != stored.endArray() && next.size() < RECENT_COUNT; ++it)
+    {
+        if (it->asUUID() != mImageAssetID) { next.append(*it); }
+    }
+    gSavedPerAccountSettings.setLLSD(RECENT_SETTING, next);
+}
+
+LLRect LLFloaterTexturePicker::recentCell(S32 index) const
+{
+    if (!mRecentSection) { return LLRect(); }
+    const LLRect area = mRecentSection->getRect();
+    const S32 width = (area.getWidth() - 12) / RECENT_COUNT;
+    const S32 left = area.mLeft + 8 + index * width;
+    return LLRect(left, area.mTop - 22, left + width - 4, area.mBottom + 6);
+}
+
+void LLFloaterTexturePicker::drawRecent()
+{
+    if (mInventoryPickType == PICK_MATERIAL) { return; }
+    const F32 alpha = getTransparencyType() == TT_ACTIVE ? 1.0f : getCurrentTransparency();
+    for (S32 i = 0; i < RECENT_COUNT; ++i)
+    {
+        const LLRect cell = recentCell(i);
+        if (i < (S32)mRecent.size())
+        {
+            LLPointer<LLViewerFetchedTexture> texture = LLViewerTextureManager::getFetchedTexture(mRecent[i]);
+            if (texture.notNull())
+            {
+                texture->addTextureStats((F32)(cell.getWidth() * cell.getHeight()));
+                if (texture->getComponents() == 4) { dx_rect_2d_checkerboard(cell, alpha); }
+                dx_draw_scaled_image(cell.mLeft, cell.mBottom, cell.getWidth(), cell.getHeight(), texture, UI_VERTEX_COLOR % alpha);
+            }
+        }
+        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        dx_rect_2d(cell, LLColor4(1.f, 1.f, 1.f, i < (S32)mRecent.size() ? 0.3f : 0.1f), false);
+    }
+}
+
+S32 LLFloaterTexturePicker::recentAt(S32 x, S32 y) const
+{
+    if (mInventoryPickType == PICK_MATERIAL || isMinimized()) { return -1; }
+    for (S32 i = 0; i < (S32)mRecent.size(); ++i)
+    {
+        if (recentCell(i).pointInRect(x, y)) { return i; }
+    }
+    return -1;
+}
+
+bool LLFloaterTexturePicker::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    const S32 index = recentAt(x, y);
+    if (index >= 0)
+    {
+        const LLUUID asset_id = mRecent[index];
+        if (const LLViewerInventoryItem* item = recentItem(asset_id))
+        {
+            chooseMode(PICKER_INVENTORY);
+            mNoCopyTextureSelected = !item->getPermissions().allowCopyBy(gAgent.getID());
+            setCanApply(true, true);
+            setImageID(asset_id);
+            commitIfImmediateSet();
+        }
+        else
+        {
+            mRecent.erase(mRecent.begin() + index);
+        }
+        return true;
+    }
+    return LLFloater::handleMouseDown(x, y, mask);
+}
+
+// a double click on a texture in the list chooses it and closes, as OK would
+bool LLFloaterTexturePicker::handleDoubleClick(S32 x, S32 y, MASK mask)
+{
+    if (!isMinimized() && mInventoryPanel && mInventoryPanel->getVisible() && mSelectBtn->getEnabled()
+        && mInventoryPanel->getRect().pointInRect(x, y))
+    {
+        LLFolderView* root = mInventoryPanel->getRootFolder();
+        LLFolderViewItem* item = root ? root->getCurSelectedItem() : nullptr;
+        if (item && !dynamic_cast<LLFolderViewFolder*>(item))
+        {
+            S32 screen_x = 0, screen_y = 0;
+            localPointToScreen(x, y, &screen_x, &screen_y);
+            if (item->calcScreenRect().pointInRect(screen_x, screen_y))
+            {
+                onBtnSelect(this);
+                return true;
+            }
+        }
+    }
+    return LLFloater::handleDoubleClick(x, y, mask);
+}
+
+bool LLFloaterTexturePicker::handleToolTip(S32 x, S32 y, MASK mask)
+{
+    const S32 index = recentAt(x, y);
+    if (index >= 0)
+    {
+        if (LLViewerInventoryItem* item = recentItem(mRecent[index]))
+        {
+            LLRect screen;
+            localRectToScreen(recentCell(index), &screen);
+            LLToolTip::Params params;
+            params.message = item->getName();
+            params.sticky_rect = screen;
+            LLToolTipMgr::instance().show(params);
+            return true;
+        }
+    }
+    return LLFloater::handleToolTip(x, y, mask);
 }
 
 // virtual
 void LLFloaterTexturePicker::draw()
 {
     static LLCachedControl<F32> max_opacity(gSavedSettings, "PickerContextOpacity", 0.4f);
-    drawConeToOwner(mContextConeOpacity, max_opacity, mOwner);
+    // [S24] the line back to the swatch is drawn in main window coordinates
+    if (!isHostedElsewhere())
+    {
+        drawConeToOwner(mContextConeOpacity, max_opacity, mOwner);
+    }
 
     // This is going to spam mOnUpdateImageStatsCallback,
     // either move elsewhere or fix to cause update once per image
@@ -754,6 +965,8 @@ void LLFloaterTexturePicker::draw()
         {
             return;
         }
+
+        drawRecent();
 
         // Border
         LLRect border = mPreviewWidget->getRect();
@@ -1566,17 +1779,11 @@ void LLFloaterTexturePicker::setInventoryPickType(EPickInventoryType type)
 
     if (!mLabel.empty())
     {
-        std::string pick = getString("pick title");
-
-        setTitle(pick + mLabel);
-    }
-    else if(mInventoryPickType == PICK_MATERIAL)
-    {
-        setTitle(getString("pick_material"));
+        showPickTitle(getString("pick title") + " " + mLabel);
     }
     else
     {
-        setTitle(getString("pick_texture"));
+        showPickTitle(getString(mInventoryPickType == PICK_MATERIAL ? "pick_material" : "pick_texture"));
     }
 
     // refresh selection

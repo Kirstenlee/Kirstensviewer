@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Auswahlen" name="panel_picks">
-	<string name="no_picks" value="Keine Auswahl"/>
+	<string name="no_picks" value="Keine Auswahl" />
 	<text name="Tell everyone about your favorite places in Second Life.">
 		Erzählen Sie von Ihren Lieblingsorten in Second Life.
 	</text>
-	<button label="Neu..." name="new_btn"/>
-	<button label="Löschen..." name="delete_btn"/>
+	<button label="Neu..." name="new_btn" />
+	<button label="Löschen..." name="delete_btn" />
 	<text name="picks_panel_text">
 		Laden...
 	</text>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="main_body"><text name="picks_panel_text">Laden...</text></layout_panel><layout_panel name="buttons_header"><text name="header_text">Erzählen Sie allen von Ihren Lieblingsorten in Second Life.</text><button name="new_btn" label="Neu..." tool_tip="Neue Auswahl am aktuellen Standort erstellen" /><button name="delete_btn" label="Lösch..." tool_tip="Gewählten Auswahleintrag löschen" /></layout_panel></layout_stack></panel>

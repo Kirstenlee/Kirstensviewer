@@ -24,6 +24,32 @@
          top="0"
          width="310">
      </text>
+     <slider
+         can_edit_text="true"
+         decimal_digits="3"
+         follows="top|left|right"
+         height="15"
+         increment="0.001"
+         initial_value="0.0"
+         label="Hover"
+         label_width="40"
+         layout="topleft"
+         left="10"
+         name="shape_hover"
+         top="16"
+         tool_tip="Hover height: raise or lower your avatar"
+         width="215" />
+     <check_box
+         control_name="HoverHeightAffectsCamera"
+         follows="top|right"
+         height="15"
+         label="Bind camera"
+         layout="topleft"
+         left="231"
+         name="shape_hover_camera"
+         top="16"
+         tool_tip="The camera follows the hover height"
+         width="92" />
      <panel
          border="false"
          bg_alpha_color="DkGray2"
@@ -31,7 +57,7 @@
          background_visible="true"
          background_opaque="true"
          follows="all"
-         height="388"
+         height="369"
          label="Shirt"
          layout="topleft"
 		 left="10"
@@ -41,7 +67,7 @@
 	 <accordion
         layout="topleft"
 		follows="all"
-		height ="388"
+		height ="369"
 		left="0"
 		name="wearable_accordion"
 		top="0"

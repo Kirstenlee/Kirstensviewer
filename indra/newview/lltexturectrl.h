@@ -330,6 +330,9 @@ public:
         std::string& tooltip_msg);
     /*virtual*/ void    draw();
     /*virtual*/ bool    handleKeyHere(KEY key, MASK mask);
+    /*virtual*/ bool    handleMouseDown(S32 x, S32 y, MASK mask);
+    /*virtual*/ bool    handleDoubleClick(S32 x, S32 y, MASK mask);
+    /*virtual*/ bool    handleToolTip(S32 x, S32 y, MASK mask);
 
     // LLFloater overrides
     /*virtual*/ bool    postBuild();
@@ -445,6 +448,21 @@ private:
     bool mCanApply;
     bool mCanPreview;
     bool mPreviewSettingChanged;
+
+    // [S24] the redrawn ground, and the strip of textures picked before
+    void setupPickView();
+    void showPickTitle(const std::string& title);
+    void chooseMode(S32 mode);
+    LLViewerInventoryItem* recentItem(const LLUUID& asset_id) const;
+    void loadRecent();
+    void rememberRecent();
+    void drawRecent();
+    S32 recentAt(S32 x, S32 y) const;
+    LLRect recentCell(S32 index) const;
+
+    class KVPickView* mPickView = nullptr;
+    LLView* mRecentSection = nullptr;
+    std::vector<LLUUID> mRecent;
     bool mLimitsSet;
     S32 mMaxDim;
     S32 mMinDim;

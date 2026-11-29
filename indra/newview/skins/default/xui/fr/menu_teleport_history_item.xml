@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <toggleable_menu name="Teleport History Item Menu">
-	<menu_item_call label="Téléporter" name="Teleport"/>
-	<menu_item_call label="Plus d&apos;informations" name="More Information"/>
-	<menu_item_call label="Copier la SLurl" name="CopyToClipboard"/>
-</toggleable_menu>
+	<menu_item_call label="Téléporter" name="Teleport" />
+	<menu_item_call label="Plus d'informations" name="More Information" />
+	<menu_item_call label="Copier la SLurl" name="CopyToClipboard" />
+<menu_item_call name="show_on_map" label="Carte" /><menu_item_call name="remove_from_history" label="Retirer de l'historique" /></toggleable_menu>

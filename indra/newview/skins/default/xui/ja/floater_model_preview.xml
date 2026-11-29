@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="Model Preview" title="モデルウィザード">
-	<string name="status_idle"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Model Preview" title="モデルのアップロード">
+	<string name="status_idle" />
 	<string name="status_parse_error">
 		エラー：Dae に問題が見つかりました - 詳細についてはログをご参照ください。
 	</string>
@@ -82,75 +82,75 @@
 				このモデルは…
 			</text>
 			<combo_box name="model_category_combo">
-				<combo_item label="1つを選択…" name="Choose one"/>
-				<combo_item label="アバターの形" name="Avatar shape"/>
-				<combo_item label="アバターの装着物" name="Avatar attachment"/>
-				<combo_item label="動くオブジェクト（車、動物）" name="Moving object (vehicle, animal)"/>
-				<combo_item label="制作用コンポーネント" name="Building Component"/>
-				<combo_item label="大型、不動、等" name="Large, non moving etc"/>
-				<combo_item label="やや小型、不動、等" name="Smaller, non-moving etc"/>
-				<combo_item label="いずれにも該当しない" name="Not really any of these"/>
+				<combo_item label="1つを選択…" name="Choose one" />
+				<combo_item label="アバターの形" name="Avatar shape" />
+				<combo_item label="アバターの装着物" name="Avatar attachment" />
+				<combo_item label="動くオブジェクト（車、動物）" name="Moving object (vehicle, animal)" />
+				<combo_item label="制作用コンポーネント" name="Building Component" />
+				<combo_item label="大型、不動、等" name="Large, non moving etc" />
+				<combo_item label="やや小型、不動、等" name="Smaller, non-moving etc" />
+				<combo_item label="いずれにも該当しない" name="Not really any of these" />
 			</combo_box>
 		</panel>
 		<tab_container name="import_tab">
 			<panel label="描画詳細度" name="lod_panel" title="描画詳細度">
-				<text initial_value="データ源" name="source" value="データ源"/>
-				<text initial_value="三角形" name="triangles" value="三角形"/>
-				<text initial_value="頂点" name="vertices" value="頂点"/>
-				<text initial_value="高" name="high_label" value="高"/>
+				<text initial_value="データ源" name="source" value="データ源" />
+				<text initial_value="三角形" name="triangles" value="三角形" />
+				<text initial_value="頂点" name="vertices" value="頂点" />
+				<text initial_value="高" name="high_label" value="高" />
 				<combo_box name="lod_source_high">
-					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む"/>
-					<item label="生成" name="Generate" value="生成"/>
-				</combo_box>
-				<button label="参照" name="lod_browse_high"/>
+					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む" />
+					<item label="生成" name="Generate" value="生成" />
+				<item name="MeshOpt Auto" label="自動生成" /><item name="MeshOptCombine" label="高精度生成" /><item name="MeshOptSloppy" label="簡易生成" /></combo_box>
+				<button label="参照" name="lod_browse_high" />
 				<combo_box name="lod_mode_high">
-					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数"/>
-					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値"/>
+					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数" />
+					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値" />
 				</combo_box>
-				<text initial_value="0" name="high_triangles" value="0"/>
-				<text initial_value="0" name="high_vertices" value="0"/>
-				<text initial_value="中" name="medium_label" value="中"/>
+				<text initial_value="0" name="high_triangles" value="0" />
+				<text initial_value="0" name="high_vertices" value="0" />
+				<text initial_value="中" name="medium_label" value="中" />
 				<combo_box name="lod_source_medium">
-					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む"/>
-					<item label="生成" name="Generate" value="生成"/>
-					<item label="上記の LoD を使用" name="Use LoD above" value="上記の LoD を使用"/>
-				</combo_box>
-				<button label="参照" name="lod_browse_medium"/>
+					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む" />
+					<item label="生成" name="Generate" value="生成" />
+					<item label="上記の LoD を使用" name="Use LoD above" value="上記の LoD を使用" />
+				<item name="MeshOpt Auto" label="自動生成" /><item name="MeshOptCombine" label="高精度生成" /><item name="MeshOptSloppy" label="簡易生成" /></combo_box>
+				<button label="参照" name="lod_browse_medium" />
 				<combo_box name="lod_mode_medium">
-					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数"/>
-					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値"/>
+					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数" />
+					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値" />
 				</combo_box>
-				<text initial_value="0" name="medium_triangles" value="0"/>
-				<text initial_value="0" name="medium_vertices" value="0"/>
-				<text initial_value="低" name="low_label" value="低"/>
+				<text initial_value="0" name="medium_triangles" value="0" />
+				<text initial_value="0" name="medium_vertices" value="0" />
+				<text initial_value="低" name="low_label" value="低" />
 				<combo_box name="lod_source_low">
-					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む"/>
-					<item label="生成" name="Generate" value="生成"/>
-					<item label="上記の LoD を使用" name="Use LoD above" value="上記の LoD を使用"/>
-				</combo_box>
-				<button label="参照" name="lod_browse_low"/>
+					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む" />
+					<item label="生成" name="Generate" value="生成" />
+					<item label="上記の LoD を使用" name="Use LoD above" value="上記の LoD を使用" />
+				<item name="MeshOpt Auto" label="自動生成" /><item name="MeshOptCombine" label="高精度生成" /><item name="MeshOptSloppy" label="簡易生成" /></combo_box>
+				<button label="参照" name="lod_browse_low" />
 				<combo_box name="lod_mode_low">
-					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数"/>
-					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値"/>
+					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数" />
+					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値" />
 				</combo_box>
-				<text initial_value="0" name="low_triangles" value="0"/>
-				<text initial_value="0" name="low_vertices" value="0"/>
-				<text initial_value="最低" name="lowest_label" value="最低"/>
+				<text initial_value="0" name="low_triangles" value="0" />
+				<text initial_value="0" name="low_vertices" value="0" />
+				<text initial_value="最低" name="lowest_label" value="最低" />
 				<combo_box name="lod_source_lowest">
-					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む"/>
-					<item label="生成" name="Generate" value="生成"/>
-					<item label="上記の LoD を使用" name="Use LoD above" value="上記の LoD を使用"/>
-				</combo_box>
-				<button label="参照" name="lod_browse_lowest"/>
+					<item label="ファイルから読み込む" name="Load from file" value="ファイルから読み込む" />
+					<item label="生成" name="Generate" value="生成" />
+					<item label="上記の LoD を使用" name="Use LoD above" value="上記の LoD を使用" />
+				<item name="MeshOpt Auto" label="自動生成" /><item name="MeshOptCombine" label="高精度生成" /><item name="MeshOptSloppy" label="簡易生成" /></combo_box>
+				<button label="参照" name="lod_browse_lowest" />
 				<combo_box name="lod_mode_lowest">
-					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数"/>
-					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値"/>
+					<item label="三角形の限度数" name="Triangle Limit" value="三角形の限度数" />
+					<item label="エラーしきい値" name="Error Threshold" value="エラーしきい値" />
 				</combo_box>
-				<text initial_value="0" name="lowest_triangles" value="0"/>
-				<text initial_value="0" name="lowest_vertices" value="0"/>
-				<check_box label="ノーマルの作成" name="gen_normals"/>
-				<text initial_value="折れ角度：" name="crease_label" value="折れ角度："/>
-				<spinner name="crease_angle" value="75"/>
+				<text initial_value="0" name="lowest_triangles" value="0" />
+				<text initial_value="0" name="lowest_vertices" value="0" />
+				<check_box label="ノーマルの作成" name="gen_normals" />
+				<text initial_value="折れ角度：" name="crease_label" value="折れ角度：" />
+				<spinner name="crease_angle" value="75" />
 			</panel>
 			<panel label="物理効果" name="physics_panel">
 				<panel name="physics geometry">
@@ -176,8 +176,8 @@
 						<combo_item name="load_from_file">
 							ファイルから
 						</combo_item>
-					</combo_box>
-					<button label="参照" name="physics_browse"/>
+					<combo_item name="physics_bounding_box">バウンディングボックス</combo_item></combo_box>
+					<button label="参照" name="physics_browse" />
 				</panel>
 				<panel name="physics analysis">
 					<text name="method_label">
@@ -192,9 +192,9 @@
 					<text name="smooth_method_label">
 						滑らかさ：
 					</text>
-					<check_box label="穴を閉じる" name="Close Holes (Slow)"/>
-					<button label="分析" name="Decompose"/>
-					<button label="キャンセル" name="decompose_cancel"/>
+					<check_box label="穴を閉じる" name="Close Holes (Slow)" />
+					<button label="分析" name="Decompose" />
+					<button label="キャンセル" name="decompose_cancel" />
 				</panel>
 				<panel name="physics simplification">
 					<text name="second_step_label">
@@ -212,9 +212,9 @@
 					<text name="Retain%_label">
 						維持率：
 					</text>
-					<combo_box name="Combine Quality" value="1"/>
-					<button label="簡素化" name="Simplify"/>
-					<button label="キャンセル" name="simplify_cancel"/>
+					<combo_box name="Combine Quality" value="1" />
+					<button label="簡素化" name="Simplify" />
+					<button label="キャンセル" name="simplify_cancel" />
 				</panel>
 				<panel name="physics info">
 					<text name="results_text">
@@ -230,36 +230,36 @@
 						外殻構造：[HULLS]
 					</text>
 				</panel>
-			</panel>
+			<panel name="physics analysis havok"><text name="analysis_method_label">方法：</text><text name="quality_label">品質：</text><button name="decompose_cancel" label="キャンセル" /><text name="method_label">ステップ2：ハルに変換（任意）</text><text name="smooth_method_label">スムージング：</text><check_box name="Close Holes (Slow)" label="穴を閉じる" /><button name="Decompose" label="分析" /></panel><panel name="physics analysis vhacd"><button name="analyze_cancel" label="キャンセル" /><text name="method_label">ステップ2：ハルに変換（任意）</text><text name="analysis_method_label">塗りつぶしモード：</text><text name="resolution_label">解像度：</text><text name="hulls_label">メッシュあたりのハル数：</text><text name="smooth_method_label">ハルあたりの頂点数：</text><text name="tolerance_label">許容誤差：</text><button name="Analyze" label="分析" /></panel></panel>
 			<panel label="アップロードのオプション" name="modifiers_panel">
 				<text name="scale_label">
 					スケール（1＝増減なし）：
 				</text>
-				<spinner name="import_scale" value="1.0"/>
+				<spinner name="import_scale" value="1.0" />
 				<text name="dimensions_label">
 					サイズ：
 				</text>
 				<text name="import_dimensions">
 					[X]✕[Y]✕[Z]
 				</text>
-				<check_box label="テクスチャを含む" name="upload_textures"/>
+				<check_box label="テクスチャを含む" name="upload_textures" />
 				<text name="include_label">
 					アバターモデル専用：
 				</text>
-				<check_box label="スキンの重さを含む" name="upload_skin"/>
-				<check_box label="ジョイント位置を含む" name="upload_joints"/>
-				<check_box label="ジョイント位置が定義されている場合、スケールをロック" name="lock_scale_if_joint_position"/>
+				<check_box label="スキンの重さを含む" name="upload_skin" />
+				<check_box label="ジョイント位置を含む" name="upload_joints" />
+				<check_box label="ジョイント位置が定義されている場合、スケールをロック" name="lock_scale_if_joint_position" />
 				<text name="pelvis_offset_label">
 					Zオフセット（アバターを上下調整）：
 				</text>
-				<spinner name="pelvis_offset" value="0.0"/>
+				<spinner name="pelvis_offset" value="0.0" />
 			</panel>
-		</tab_container>
+		<panel name="rigging_panel" label="オーバーライド" title="リギング"><check_box name="upload_skin" label="スキンウェイトを含める" /><check_box name="upload_joints" label="ジョイント位置を含める" /><check_box name="lock_scale_if_joint_position" label="ジョイント位置の定義時はスケールを固定" /><text name="pelvis_offset_label">Zオフセット（アバターを上下）：</text><text name="skin_too_many_joints">スキン付きジョイントが多すぎます</text><text name="skin_unknown_joint">モデルに不明なジョイントがあります</text><text name="joints_descr">ジョイント：</text><text name="conflicts_description">[JOINTS_COUNT]個のジョイントに[CONFLICTS]件の競合</text><text name="pos_overrides_descr">ジョイント「[JOINT]」の位置オーバーライド：</text><scroll_list name="pos_overrides_list"><scroll_list.columns name="model_name" label="モデル" /></scroll_list></panel><panel name="logs_panel" label="ログ" title="ログ"><check_box name="verbose_logging" label="詳細ログを有効化（非常に遅くなる場合あり）" /></panel></tab_container>
 		<panel name="weights_and_warning_panel">
-			<button label="ウェイトと料金の計算" name="calculate_btn" tool_tip="ウェイトと料金の計算"/>
-			<button label="キャンセル" name="cancel_btn"/>
-			<button label="アップロード" name="ok_btn" tool_tip="シミュレーターにアップロード"/>
-			<button label="設定をクリアしてフォームをリセット" name="reset_btn"/>
+			<button label="ウェイトと料金の計算" name="calculate_btn" tool_tip="ウェイトと料金の計算" />
+			<button label="キャンセル" name="cancel_btn" />
+			<button label="アップロード" name="ok_btn" tool_tip="シミュレーターにアップロード" />
+			<button label="設定をクリアしてフォームをリセット" name="reset_btn" />
 			<text name="upload_fee">
 				アップロード料金：L$ [FEE]
 			</text>
@@ -281,10 +281,28 @@
 			<text name="warning_message">
 				メッシュモデルをアップロードする権利がありません。権利の取得方法については[[VURL]]こちらを参照してください。
 			</text>
-			<text name="status">
-				[STATUS]
-			</text>
-		</panel>
+			<text name="status">[STATUS]</text>
+		<panel name="price_breakdown_panel"><text name="price_breakdown_labels">
+ダウンロード：
+物理：
+インスタンス：
+テクスチャ：
+モデル：
+</text><text name="price_breakdown">
+[STREAMING]
+[PHYSICS]
+[INSTANCES]
+[TEXTURES]
+[MODEL]
+</text></panel><panel name="physics_costs_panel">--&gt;<text name="physics_breakdown_labels">
+ベースハル：
+メッシュ：
+分析済み：
+</text><text name="physics_breakdown">
+[PCH]
+[PM]
+[PHU]
+</text></panel></panel>
 	</panel>
 	<text name="lod_label">
 		プレビュー：
@@ -307,13 +325,13 @@
 		<text name="label_display">
 			外観…
 		</text>
-		<check_box label="輪部" name="show_edges"/>
-		<check_box label="物理効果" name="show_physics"/>
-		<check_box label="テクスチャ" name="show_textures"/>
-		<check_box label="スキンの重さ" name="show_skin_weight"/>
-		<check_box label="ジョイント位置" name="show_joint_positions"/>
+		<check_box label="輪部" name="show_edges" />
+		<check_box label="物理効果" name="show_physics" />
+		<check_box label="テクスチャ" name="show_textures" />
+		<check_box label="スキンの重さ" name="show_skin_weight" />
+		<check_box label="ジョイント位置" name="show_joint_positions" />
 		<text name="physics_explode_label">
 			プレビュースプレッド：
 		</text>
-	</panel>
-</floater>
+	<check_box name="show_joint_overrides" label="ジョイント位置上書き" /></panel>
+<string name="phys_status_degenerate_triangles">物理メッシュが密すぎるか、縮退三角形が含まれています。「分析」／「簡略化」で解決してください。</string><string name="ModelTextureScaling">このモデルの1つ以上のテクスチャは、許可された上限内に収まるようにサイズ調整されました。</string><string name="TooManyJoint">ジョイントが多すぎるためスキニングを無効にしました：[JOINTS]、最大：[MAX]</string><string name="UnrecognizedJoint">認識できないジョイント名 [NAME] にリグ付けされています</string><string name="UnknownJoints">不明なジョイントが[COUNT]個あるため、スキニングを無効にしました</string><string name="ModelLoaded">モデル [MODEL_NAME] を読み込みました</string><string name="InvBindCountMismatch">バインド行列の数がジョイント数と一致しません</string><string name="IncompleteTC">テクスチャ座標データが不完全です。</string><string name="PositionNaN">DAEモデルから位置データを読み込み中にNaNが見つかりました。無効なモデルです。</string><string name="NormalsNaN">DAEモデルから法線を読み込み中にNaNが見つかりました。無効なモデルです。</string><string name="NegativeScaleTrans">負のスケールを検出しました。サポートされていない変換です。domInstance_geometry: [LABEL]</string><string name="NegativeScaleNormTrans">負のスケールを検出しました。サポートされていない正規化後の変換です。domInstance_geometry: [LABEL]</string><string name="CantResolveGeometryUrl">ジオメトリのURLを解決できません。</string><string name="ParsingErrorBadElement">不正な要素</string><string name="ParsingErrorCantParseScene">シーンを解析できませんでした</string><string name="ParsingErrorCorrupt">daeのエラー：通常はファイルの破損を示します。</string><string name="ParsingErrorNoController">コントローラーを検証できませんでした</string><string name="ParsingErrorNoDoc">内部ドキュメントが見つかりません</string><string name="ParsingErrorNoRoot">ドキュメントにルートがありません</string><string name="ParsingErrorNoScene">ドキュメントにvisual_sceneがありません</string><string name="ParsingErrorPositionInvalidModel">位置データのないメッシュは処理できません。無効なモデルです。</string><string name="UnknownException">[FILENAME] の処理中にインポーターがクラッシュしました。ファイルが正しいのにこの問題が起きる場合は、Second Lifeサポートに報告してください。例外：[EXCEPTION]。</string><string name="NoScenesFound">GLTFファイルにシーンが定義されていません</string><string name="InvalidMeshReference">ノード [NODE_NAME] が無効なメッシュ [MESH_INDEX] を参照しています（メッシュ総数：[TOTAL_MESHES]）</string><string name="InvalidGeometryNonTriangulated">メッシュ [MESH_NAME] プリミティブ [PRIMITIVE_INDEX]：インデックス数 [INDEX_COUNT] の無効なジオメトリです（三角形化が必要です）</string><string name="EmptyVertexArray">メッシュ [MESH_NAME] プリミティブ [PRIMITIVE_INDEX]：頂点配列が空です</string><string name="ErrorIndexLimit">頂点数の上限65,534を超えるため、メッシュ [MESH_NAME] を処理できません。頂点数：[VERTEX_COUNT]</string><string name="TextureFound">マテリアル [MATERIAL_NAME] のテクスチャ [TEXTURE_NAME] が見つかりました</string><string name="IgnoredExtension">モデルがサポートされていない拡張機能を使用しています：[EXT]。関連するマテリアルのプロパティは無視されます</string><string name="UnsupportedExtension">サポートされていない拡張機能のため、モデルを読み込めません：[EXT]</string><string name="FailedToCreateTempFile">埋め込み[TEXTURE_TYPE]テクスチャ [TEXTURE_INDEX] の一時ファイルを作成できませんでした：[TEMP_FILE]</string><string name="SkinJointsOverLimit">スキン [SKIN_INDEX] は互換性のあるジョイントを[JOINT_COUNT]個定義していますが、最大は[MAX]個です。未使用のジョイントはモデルごとに削除されます。</string><string name="SkinUsupportedJoints">スキン [SKIN_INDEX] はジョイントを[JOINT_COUNT]個定義していますが、認識され互換性があるのは[LEGAL_COUNT]個のみです</string><string name="SkinUnusedJoints">スキン [SKIN_INDEX] は互換性のあるジョイントを[JOINT_COUNT]個定義していますが、使用されたのは[USED_COUNT]個のみです</string><string name="ModelTooManyJoints">モデル [MODEL_NAME] は[JOINT_COUNT]個のジョイントを使用しています（最大：[MAX]）。アップロードに失敗する可能性があります</string><string name="ModelSplitPrimitive">プリミティブ [MODEL_NAME] の頂点が多すぎるため、[FACE_COUNT]個の面に分割しました</string><string name="ModelTooManySubmodels">モデル [MODEL_NAME] には生成されたメッシュパーツが[SUBMODEL_COUNT]個あったため、[SUBMODEL_LIMIT]個に切り詰めました</string><string name="ParsingErrorMissingBuffer">バッファがないか空です [BUFFER_NAME]。</string><string name="ParsingErrorMissingBufferBin">バッファがないか空です。[BUFFER_URI] ファイルがあるか確認してください。</string><string name="ParsingErrorException">パーサーが [FILENAME] を処理できませんでした。ファイルが破損している、不完全である、または読み取りが保護されている可能性があります。例外：[EXCEPTION]。</string></floater>

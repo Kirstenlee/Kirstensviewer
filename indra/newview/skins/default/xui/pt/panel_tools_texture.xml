@@ -1,72 +1,72 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Textura" name="Texture">
 	<text name="color label">
 		Cor
 	</text>
-	<color_swatch label="" name="colorswatch" tool_tip="Selecionar a cor"/>
+	<color_swatch label="" name="colorswatch" tool_tip="Selecionar a cor" />
 	<text name="color trans">
 		% de transparência
 	</text>
 	<text name="glow label">
 		Brilho
 	</text>
-	<check_box label="Completamente luminoso" name="checkbox fullbright"/>
+	<check_box label="Completamente luminoso" name="checkbox fullbright" />
 	<combo_box name="combobox matmedia">
-		<combo_box.item label="Materiais" name="Materials"/>
-		<combo_box.item label="Mídia" name="Media"/>
-	</combo_box>
+		<combo_box.item label="Materiais" name="Materials" />
+		<combo_box.item label="Mídia" name="Media" />
+	<combo_box.item name="PBR" label="PBR metálico/rugosidade" /></combo_box>
 	<radio_group name="radio_material_type">
-		<radio_item label="Textura (difusa)" name="Texture (diffuse)" value="0"/>
-		<radio_item label="Relevo (normal)" name="Bumpiness (normal)" value="1"/>
-		<radio_item label="Brilho (especular)" name="Shininess (specular)" value="2"/>
+		<radio_item label="Textura (difusa)" name="Texture (diffuse)" value="0" />
+		<radio_item label="Relevo (normal)" name="Bumpiness (normal)" value="1" />
+		<radio_item label="Brilho (especular)" name="Shininess (specular)" value="2" />
 	</radio_group>
-	<check_box initial_value="false" label="Repetir bloqueio" name="checkbox_sync_settings" tool_tip="Ajustar os mapas repetidos simultaneamente"/>
-	<texture_picker label="Textura" name="texture control" tool_tip="Selecionar imagem"/>
+	<check_box initial_value="false" label="Repetir bloqueio" name="checkbox_sync_settings" tool_tip="Ajustar os mapas repetidos simultaneamente" />
+	<texture_picker label="Textura" name="texture control" tool_tip="Selecionar imagem" />
 	<text name="label alphamode">
 		Modo alpha
 	</text>
 	<combo_box name="combobox alphamode">
-		<combo_box.item label="Nenhum" name="None"/>
-		<combo_box.item label="Mistura alpha" name="Alpha blending"/>
-		<combo_box.item label="Máscara alpha" name="Alpha masking"/>
-		<combo_box.item label="Máscara emissiva" name="Emissive mask"/>
+		<combo_box.item label="Nenhum" name="None" />
+		<combo_box.item label="Mistura alpha" name="Alpha blending" />
+		<combo_box.item label="Máscara alpha" name="Alpha masking" />
+		<combo_box.item label="Máscara emissiva" name="Emissive mask" />
 	</combo_box>
 	<text name="label maskcutoff">
 		Corte da máscara
 	</text>
-	<texture_picker label="Textura" name="bumpytexture control" tool_tip="Selecionar imagem"/>
+	<texture_picker label="Textura" name="bumpytexture control" tool_tip="Selecionar imagem" />
 	<text name="label bumpiness">
 		Relevo
 	</text>
 	<combo_box name="combobox bumpiness">
-		<combo_box.item label="Nenhum" name="None"/>
-		<combo_box.item label="Luminosidade" name="Brightness"/>
-		<combo_box.item label="Escuridão" name="Darkness"/>
-		<combo_box.item label="grão de madeira" name="woodgrain"/>
-		<combo_box.item label="casca de árvore" name="bark"/>
-		<combo_box.item label="tijolos" name="bricks"/>
-		<combo_box.item label="quadriculado" name="checker"/>
-		<combo_box.item label="concreto" name="concrete"/>
-		<combo_box.item label="ladrilho ríspido" name="crustytile"/>
-		<combo_box.item label="pedra talhada" name="cutstone"/>
-		<combo_box.item label="discos" name="discs"/>
-		<combo_box.item label="cascalho" name="gravel"/>
-		<combo_box.item label="placa de petri" name="petridish"/>
-		<combo_box.item label="desvio" name="siding"/>
-		<combo_box.item label="ladrilho de pedra" name="stonetile"/>
-		<combo_box.item label="estuque" name="stucco"/>
-		<combo_box.item label="sucção" name="suction"/>
-		<combo_box.item label="tecelagem" name="weave"/>
+		<combo_box.item label="Nenhum" name="None" />
+		<combo_box.item label="Luminosidade" name="Brightness" />
+		<combo_box.item label="Escuridão" name="Darkness" />
+		<combo_box.item label="grão de madeira" name="woodgrain" />
+		<combo_box.item label="casca de árvore" name="bark" />
+		<combo_box.item label="tijolos" name="bricks" />
+		<combo_box.item label="quadriculado" name="checker" />
+		<combo_box.item label="concreto" name="concrete" />
+		<combo_box.item label="ladrilho ríspido" name="crustytile" />
+		<combo_box.item label="pedra talhada" name="cutstone" />
+		<combo_box.item label="discos" name="discs" />
+		<combo_box.item label="cascalho" name="gravel" />
+		<combo_box.item label="placa de petri" name="petridish" />
+		<combo_box.item label="desvio" name="siding" />
+		<combo_box.item label="ladrilho de pedra" name="stonetile" />
+		<combo_box.item label="estuque" name="stucco" />
+		<combo_box.item label="sucção" name="suction" />
+		<combo_box.item label="tecelagem" name="weave" />
 	</combo_box>
-	<texture_picker label="Textura" name="shinytexture control" tool_tip="Selecionar imagem"/>
+	<texture_picker label="Textura" name="shinytexture control" tool_tip="Selecionar imagem" />
 	<text name="label shininess">
 		Brilho
 	</text>
 	<combo_box name="combobox shininess">
-		<combo_box.item label="Nenhum" name="None"/>
-		<combo_box.item label="Baixo" name="Low"/>
-		<combo_box.item label="Médio" name="Medium"/>
-		<combo_box.item label="Alto" name="High"/>
+		<combo_box.item label="Nenhum" name="None" />
+		<combo_box.item label="Baixo" name="Low" />
+		<combo_box.item label="Médio" name="Medium" />
+		<combo_box.item label="Alto" name="High" />
 	</combo_box>
 	<text name="label glossiness">
 		Acetinação
@@ -77,36 +77,36 @@
 	<text name="label shinycolor">
 		Cor
 	</text>
-	<color_swatch label="" name="shinycolorswatch" tool_tip="Selecionar a cor"/>
+	<color_swatch label="" name="shinycolorswatch" tool_tip="Selecionar a cor" />
 	<text name="media_info">
 		A URL da mídia escolhida, caso haja, é inserida aqui
 	</text>
-	<button label="Selecionar..." name="add_media" tool_tip="Adicionar mídia"/>
-	<button label="Remover" name="delete_media" tool_tip="Excluir esta textura de mídia"/>
-	<button label="Alinhar" label_selected="Alinhar mídia" name="button align" tool_tip="Alinhar texturas de mídia (após carregar mídia)"/>
+	<button label="Selecionar..." name="add_media" tool_tip="Adicionar mídia" />
+	<button label="Remover" name="delete_media" tool_tip="Excluir esta textura de mídia" />
+	<button label="Alinhar" label_selected="Alinhar mídia" name="button align" tool_tip="Alinhar texturas de mídia (após carregar mídia)" />
 	<text name="tex gen">
 		Mapeamento
 	</text>
 	<combo_box name="combobox texgen">
-		<combo_box.item label="Padrão" name="Default"/>
-		<combo_box.item label="Planar" name="Planar"/>
+		<combo_box.item label="Padrão" name="Default" />
+		<combo_box.item label="Planar" name="Planar" />
 	</combo_box>
-	<spinner label="Escala horizontal" name="TexScaleU"/>
-	<spinner label="Escala vertical" name="TexScaleV"/>
-	<spinner label="Repetições por metro" name="rptctrl"/>
-	<spinner label="Graus de rotação" name="TexRot"/>
-	<spinner label="Offset horizontal" name="TexOffsetU"/>
-	<spinner label="Offset vertical" name="TexOffsetV"/>
-	<spinner label="Escala horizontal" name="bumpyScaleU"/>
-	<spinner label="Escala vertical" name="bumpyScaleV"/>
-	<spinner label="Graus de rotação" name="bumpyRot"/>
-	<spinner label="Offset horizontal" name="bumpyOffsetU"/>
-	<spinner label="Offset vertical" name="bumpyOffsetV"/>
-	<spinner label="Escala horizontal" name="shinyScaleU"/>
-	<spinner label="Escala vertical" name="shinyScaleV"/>
-	<spinner label="Graus de rotação" name="shinyRot"/>
-	<spinner label="Offset horizontal" name="shinyOffsetU"/>
-	<spinner label="Offset vertical" name="shinyOffsetV"/>
-	<check_box initial_value="false" label="Alinhar planos planares" name="checkbox planar align" tool_tip="Alinhar texturas de todos os planos selecionados com o plano selecionado por último. Requer mapeamento de textura planar."/>
-	<button label="Alinhar" label_selected="Alinhar camadas de textura atual" name="button align textures" tool_tip="Alinhar camadas de textura atual"/>
-</panel>
+	<spinner label="Escala horizontal" name="TexScaleU" />
+	<spinner label="Escala vertical" name="TexScaleV" />
+	<spinner label="Repetições por metro" name="rptctrl" />
+	<spinner label="Graus de rotação" name="TexRot" />
+	<spinner label="Offset horizontal" name="TexOffsetU" />
+	<spinner label="Offset vertical" name="TexOffsetV" />
+	<spinner label="Escala horizontal" name="bumpyScaleU" />
+	<spinner label="Escala vertical" name="bumpyScaleV" />
+	<spinner label="Graus de rotação" name="bumpyRot" />
+	<spinner label="Offset horizontal" name="bumpyOffsetU" />
+	<spinner label="Offset vertical" name="bumpyOffsetV" />
+	<spinner label="Escala horizontal" name="shinyScaleU" />
+	<spinner label="Escala vertical" name="shinyScaleV" />
+	<spinner label="Graus de rotação" name="shinyRot" />
+	<spinner label="Offset horizontal" name="shinyOffsetU" />
+	<spinner label="Offset vertical" name="shinyOffsetV" />
+	<check_box initial_value="false" label="Alinhar planos planares" name="checkbox planar align" tool_tip="Alinhar texturas de todos os planos selecionados com o plano selecionado por último. Requer mapeamento de textura planar." />
+	<button label="Alinhar" label_selected="Alinhar camadas de textura atual" name="button align textures" tool_tip="Alinhar camadas de textura atual" />
+<text name="material_permissions_loading_label">Carregando conteúdo...</text><spinner name="gltfRptctrl" label="Repetições/metro" /><kv_build_section name="kv_section_0" label="COR E SUPERFÍCIE" /><kv_build_section name="kv_section_1" label="MATERIAL" /><kv_build_section name="kv_section_2" label="MAPEAMENTO" /><panel.string name="paste_error_face_selection_mismatch">Quando várias faces são copiadas, o objeto de destino precisa ter o mesmo número de faces selecionadas.</panel.string><panel.string name="paste_error_object_face_count_mismatch">Quando todas as faces de um objeto são copiadas, o objeto de destino precisa ter o mesmo número de faces.</panel.string><panel.string name="paste_error_inventory_not_found">Uma ou mais texturas não foram encontradas no inventário.</panel.string><panel.string name="paste_options">Opções de colagem</panel.string><menu_button name="clipboard_color_params_btn" tool_tip="Opções de colagem" /><check_box name="checkbox_hide_water" label="Ocultar água" /><text name="label_matmedia">Material</text><radio_group name="radio_pbr_type"><radio_item name="Complete material" label="Material completo" /><radio_item name="Base color" label="Cor base" /><radio_item name="Metallic/roughness" label="Metal./rugosidade" /><radio_item name="Emissive" label="Emissivo" /><radio_item name="Normal" label="Normal" /></radio_group><menu_button name="clipboard_texture_params_btn" tool_tip="Opções de colagem" /><texture_picker name="pbr_control" label="Material" tool_tip="Clique para escolher um material PBR" /><button name="pbr_from_inventory" label="Escolher do inventário" /><button name="edit_selected_pbr" label="Editar selecionado" /><button name="save_selected_pbr" label="Salvar no inventário" /><spinner name="gltfTextureScaleU" label="Escala u" /><spinner name="gltfTextureScaleV" label="Escala v" /><spinner name="gltfTextureRotation" label="Rotação" /><spinner name="gltfTextureOffsetU" label="Deslocamento u" /><spinner name="gltfTextureOffsetV" label="Deslocamento v" /></panel>

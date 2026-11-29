@@ -1,11 +1,9 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Vertrag" name="Covenant">
 	<text name="estate_section_lbl">
 		Grundbesitz
 	</text>
-	<text name="estate_name_lbl">
-		Name:
-	</text>
+	<text name="estate_name_lbl">Name:</text>
 	<text name="estate_name_text">
 		Mainland
 	</text>
@@ -21,11 +19,11 @@
 	<text name="covenant_timestamp_text" width="320">
 		Letzte Änderung am Mittwoch, den 31. Dez. 1969, 16:00:00
 	</text>
-	<button label="?" name="covenant_help"/>
+	<button label="?" name="covenant_help" />
 	<text_editor bottom="-247" height="162" name="covenant_editor">
 		Für diesen Grundbesitz fehlt der Vertrag.
 	</text_editor>
-	<button label="Zurücksetzen" name="reset_covenant"/>
+	<button label="Zurücksetzen" name="reset_covenant" />
 	<text name="covenant_help_text">
 		Änderungen am Vertrag werden für alle Parzellen auf dem 
 Grundbesitz übernommen.
@@ -33,27 +31,19 @@ Grundbesitz übernommen.
 	<text bottom_delta="-36" name="covenant_instructions">
 		Ziehen Sie eine Notizkarte an diese Stelle, um den Vertrag für diesen Grundbesitz zu ändern.
 	</text>
-	<text bottom_delta="-36" name="region_section_lbl">
-		Region
-	</text>
-	<text name="region_name_lbl">
-		Name:
-	</text>
+	<text bottom_delta="-36" name="region_section_lbl">Region</text>
+	<text name="region_name_lbl">Name:</text>
 	<text name="region_name_text">
 		Erica
 	</text>
 	<text name="region_landtype_lbl">
 		Typ:
 	</text>
-	<text name="region_landtype_text">
-		Mainland / Homestead
-	</text>
+	<text name="region_landtype_text">Mainland/Homestead</text>
 	<text name="region_maturity_lbl">
 		Einstufung:
 	</text>
-	<text name="region_maturity_text">
-		Adult
-	</text>
+	<text name="region_maturity_text">Adult</text>
 	<text name="resellable_lbl">
 		Wiederverkauf:
 	</text>

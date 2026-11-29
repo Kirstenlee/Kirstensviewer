@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="SCHWEBEHÖHE FESTLEGEN">
-	<slider label="Höhe" name="HoverHeightSlider"/>
-</floater>
+	<slider label="Höhe" name="HoverHeightSlider" />
+<check_box name="BindCameraCheck" label="Kameraansicht binden" /></floater>

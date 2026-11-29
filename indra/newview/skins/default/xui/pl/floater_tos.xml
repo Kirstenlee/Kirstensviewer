@@ -11,4 +11,4 @@
 	<text name="tos_heading">
 		Proszę dokładnie przeczytać Warunki korzystania z Usług (Terms of Service) i Politykę Prywatności (Privacy Policy). Musisz je zaakceptować, aby kontynuować logowanie.
 	</text>
-</floater>
+<text name="external_tos_required">Zanim przejdziesz dalej, musisz wejść na https://my.secondlife.com i zalogować się, aby zaakceptować Warunki korzystania z usługi. Dziękujemy!</text></floater>

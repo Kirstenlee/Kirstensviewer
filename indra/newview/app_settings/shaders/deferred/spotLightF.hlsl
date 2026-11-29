@@ -295,7 +295,7 @@ float4 main(PSInput IN) : SV_Target
                         float fres = fres_base2 * fres_base2 * fres_base*0.4+0.5;
                         float gtdenom = 2 * nh;
                         float gt = max(0, min(gtdenom * nv / vh, gtdenom * nl / vh));
-                        float scol = fres*lightFunc.Sample(lightFuncSampler, float2(nh, gloss)).r*gt/(nh*nl);
+                        float scol = fres*lightFunc.SampleLevel(lightFuncSampler, float2(nh, gloss), 0).r*gt/(nh*nl);
                         lobe = scol * specularColor;
                     }
                     float3 diffuse_term = dlit * diffPunc * nl;
@@ -379,7 +379,7 @@ float4 main(PSInput IN) : SV_Target
 
             if (nh > 0.0)
             {
-                float scol = fres*lightFunc.Sample(lightFuncSampler, float2(nh, spec_gloss)).r*gt/(nh*nl);
+                float scol = fres*lightFunc.SampleLevel(lightFuncSampler, float2(nh, spec_gloss), 0).r*gt/(nh*nl);
                 float3 speccol = spec_lit*scol*spec.rgb*shadow;
                 speccol = clamp(speccol, float3(0, 0, 0), float3(1, 1, 1));
                 final_color += speccol;

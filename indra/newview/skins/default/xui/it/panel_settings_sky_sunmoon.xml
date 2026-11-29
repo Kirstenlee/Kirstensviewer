@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Sole e Luna" name="panel_settings_sky_hbodies">
 	<layout_stack>
 		<layout_panel name="sun_layout">
-			<check_box label="Mostra marcatore" name="sunbeacon"/>
+			<check_box label="Mostra marcatore" name="sunbeacon" />
 		</layout_panel>
 		<layout_panel>
 			<layout_stack>
 				<layout_panel name="moon_layout">
-					<check_box label="Mostra marcatore" name="moonbeacon"/>
+					<check_box label="Mostra marcatore" name="moonbeacon" />
 				</layout_panel>
 			</layout_stack>
 		</layout_panel>
 	</layout_stack>
-</panel>
+<layout_stack name="main_ls"><layout_panel name="sun_layout"><text name="position_label">Posizione:</text><check_box name="sunbeacon" label="Mostra faro" /><text name="sun_stars_label">Sole e stelle</text><text name="image_label">Immagine:</text><text name="scale_label">Scala:</text><text name="color_label">Colore:</text><text name="sun_azimuth_label">Azimut:</text><text name="sun_elevation_label">Elevazione:</text><text name="glow_focus_label">Fuoco bagliore:</text><text name="glow_size_label">Dim. bagliore:</text><text name="star_brightness_label">Luminosità stelle:</text></layout_panel><layout_panel name="moon_layout"><text name="moon_label">Luna</text><text name="position_label">Posizione:</text><check_box name="moonbeacon" label="Mostra faro" /><text name="moon_image_label">Immagine:</text><text name="scale_label">Scala:</text><text name="moon_azimuth_label">Azimut:</text><text name="moon_elevation_label">Elevazione:</text><text name="brightness_label">Luminosità:</text></layout_panel></layout_stack></panel>

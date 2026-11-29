@@ -98,6 +98,7 @@ public:
     void reloadMessages(bool clean_messages = false);
     static void onSendMsg(LLUICtrl*, void*);
     void sendMsgFromInputEditor();
+    void kvSend() override;     // [S24] the Send button of the new window
     void sendMsg(const std::string& msg);
 
     // callback for LLIMModel on new messages

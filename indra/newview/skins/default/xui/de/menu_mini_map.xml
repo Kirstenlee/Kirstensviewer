@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="Zoom Nah" name="Zoom Close"/>
-	<menu_item_call label="Zoom Mittel" name="Zoom Medium"/>
-	<menu_item_call label="Zoom Weit" name="Zoom Far"/>
-	<menu_item_call label="Zoom-Standard" name="Zoom Default"/>
-	<menu_item_check label="Karte drehen" name="Rotate Map"/>
-	<menu_item_check label="Automatisch zentrieren" name="Auto Center"/>
-	<menu_item_call label="Verfolgung abschalten" name="Stop Tracking"/>
-	<menu_item_call label="Weltkarte" name="World Map"/>
-</menu>
+	<menu_item_call label="Zoom Nah" name="Zoom Close" />
+	<menu_item_call label="Zoom Mittel" name="Zoom Medium" />
+	<menu_item_call label="Zoom Weit" name="Zoom Far" />
+	<menu_item_call label="Zoom-Standard" name="Zoom Default" />
+	<menu_item_check label="Karte drehen" name="Rotate Map" />
+	<menu_item_check label="Automatisch zentrieren" name="Auto Center" />
+	<menu_item_call label="Verfolgung abschalten" name="Stop Tracking" />
+	<menu_item_call label="Weltkarte" name="World Map" />
+<menu_item_call name="About Land" label="Land-Info" /><menu_item_check name="Zoom very close" label="Zoom Sehr nah" /><menu_item_check name="Zoom close" label="Zoom Nah" /><menu_item_check name="Zoom medium" label="Zoom Mittel" /><menu_item_check name="Zoom far" label="Zoom Weit" /><menu_item_check name="North at top" label="Norden oben" /><menu_item_check name="Camera at top" label="Kamerarichtung oben" /><menu_item_check name="Show parcel boundaries" label="Parzellengrenzen anzeigen" /><menu_item_check name="Auto-center map" label="Karte automatisch zentrieren" /><menu_item_call name="Re-center map" label="Karte neu zentrieren" /><menu_item_call name="Stop tracking" label="Verfolgung abschalten" /></menu>

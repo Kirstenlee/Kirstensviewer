@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Wasser" name="panel_settings_water">
 	<layout_stack name="water_stack1">
 		<layout_panel>
@@ -9,11 +9,11 @@
 		<layout_panel>
 			<layout_stack name="water_stack2">
 				<layout_panel>
-					<slider label="X:" name="water_normal_scale_x"/>
-					<slider label="Y:" name="water_normal_scale_y"/>
-					<slider label="Z:" name="water_normal_scale_z"/>
+					<slider label="X:" name="water_normal_scale_x" />
+					<slider label="Y:" name="water_normal_scale_y" />
+					<slider label="Z:" name="water_normal_scale_z" />
 				</layout_panel>
 			</layout_stack>
 		</layout_panel>
-	</layout_stack>
+	<layout_panel name="lp_bottom"><layout_stack name="water_stack2"><layout_panel name="lp_left"><text name="normal_map_label">Normal-Map</text><text name="large_wave_speed_label">Tempo große Wellen</text><text name="small_wave_speed_label">Tempo kleine Wellen</text><text name="reflection_wavelet_scale_label">Skalierung Reflexionswellen</text></layout_panel><layout_panel name="lp_right"><text name="refraction_and_blur_label">Brechung und Unschärfe:</text><text name="refraction_scale_above_label">Brechungsskalierung (oben)</text><text name="refraction_scale_below_label">Brechungsskalierung (unten)</text><text name="blur_multiplier_label">Unschärfemultiplikator</text></layout_panel></layout_stack></layout_panel><layout_panel name="lp_top"><text name="water_fog_label">Wassernebel:</text><text name="color_label">Farbe:</text><text name="density_exponent_label">Dichteexponent:</text><text name="underwater_modifier_label">Unterwassermodifikator:</text><text name="FresnelScaleText">Fresnel-Skalierung:</text><text name="FresnelOffsetText">Fresnel-Versatz:</text></layout_panel></layout_stack>
 </panel>

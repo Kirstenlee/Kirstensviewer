@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="ColorPicker" title="FARBAUSWAHL">
 	<text name="r_val_text">
 		Rot:
@@ -18,14 +18,14 @@
 	<text name="l_val_text">
 		Hell.:
 	</text>
-	<check_box label="Sofort übernehmen" name="apply_immediate"/>
-	<button label="" label_selected="" name="color_pipette"/>
-	<button label="Abbrechen" label_selected="Abbrechen" name="cancel_btn"/>
-	<button label="OK" label_selected="OK" name="select_btn"/>
+	<check_box label="Sofort übernehmen" name="apply_immediate" />
+	<button label="" label_selected="" name="color_pipette" />
+	<button label="Abbrechen" label_selected="Abbrechen" name="cancel_btn" />
+	<button label="OK" label_selected="OK" name="select_btn" />
 	<text name="Current color:">
 		Aktuelle Farbe:
 	</text>
 	<text name="(Drag below to save.)">
 		(Nach unten ziehen)
 	</text>
-</floater>
+<kv_build_section name="section_0" label="FARBTON UND SÄTTIGUNG" /><kv_build_section name="section_1" label="FARBE" /><kv_build_section name="section_2" label="KOPIEREN ALS" /><kv_build_section name="section_3" label="FARBEN: 96 VORGABEN, 48 FREI" /><text name="hex_text">Hex:</text><combo_box name="copy_color_combobox"><combo_box.item name="copy_as" label="Kopieren als..." /><combo_box.item name="lsl_color" label="LSL" /><combo_box.item name="hex_color" label="HEX" /><combo_box.item name="rgb_color" label="RGB" /><combo_box.item name="hsl_color" label="HSL" /><combo_box.item name="cmyk_color" label="CMYK" /></combo_box></floater>

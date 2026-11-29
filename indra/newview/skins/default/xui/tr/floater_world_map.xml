@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="worldmap" title="DÜNYA HARİTASI">
 	<panel name="layout_panel_1">
 		<text name="events_label">
@@ -6,7 +6,7 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_2">
-		<button name="Show My Location" tool_tip="Haritanın merkezi avatarımın konumu olsun"/>
+		<button name="Show My Location" tool_tip="Haritanın merkezi avatarımın konumu olsun" />
 		<text name="me_label">
 			Ben
 		</text>
@@ -25,7 +25,7 @@
 		<text name="by_owner_label">
 			sahibi tarafından
 		</text>
-		<button name="Go Home" tool_tip="Ana konumuma ışınla"/>
+		<button name="Go Home" tool_tip="Ana konumuma ışınla" />
 		<text name="Home_label">
 			Ana konum
 		</text>
@@ -35,7 +35,7 @@
 		<text name="pg_label">
 			Genel
 		</text>
-		<check_box initial_value="true" name="events_mature_chk"/>
+		<check_box initial_value="true" name="events_mature_chk" />
 		<text name="events_mature_label">
 			Orta
 		</text>
@@ -50,24 +50,24 @@
 	</panel>
 	<panel name="layout_panel_4">
 		<combo_box label="Çevrimiçi Arkadaşlar" name="friend combo" tool_tip="Haritada arkadaşlar gösterilsin">
-			<combo_box.item label="Çevrimiçi Arkadaşlarım" name="item1"/>
+			<combo_box.item label="Çevrimiçi Arkadaşlarım" name="item1" />
 		</combo_box>
 		<combo_box label="Yer İmlerim" name="landmark combo" tool_tip="Haritada gösterilecek yer imi">
-			<combo_box.item label="Yer İmlerim" name="item1"/>
+			<combo_box.item label="Yer İmlerim" name="item1" />
 		</combo_box>
-		<search_editor label="Adlarına Göre Bölgeler" name="location" tool_tip="Bir bölgenin adını yazın"/>
-		<button label="Bul" name="DoSearch" tool_tip="Bölge ara"/>
-		<button name="Clear" tool_tip="Takip çizgilerini temizle ve haritayı sıfırla"/>
+		<search_editor label="Adlarına Göre Bölgeler" name="location" tool_tip="Bir bölgenin adını yazın" />
+		<button label="Bul" name="DoSearch" tool_tip="Bölge ara" />
+		<button name="Clear" tool_tip="Takip çizgilerini temizle ve haritayı sıfırla" />
 		<text name="events_label">
 			Konum:
 		</text>
-		<button label="Işınla" name="Teleport" tool_tip="Seçilen konuma ışınla"/>
-		<button label="SLurl&apos;i Kopyala" name="copy_slurl" tool_tip="Mevcut konumu, web üzerinde kullanılması için SLurl olarak kopyalar."/>
-		<button label="Seçimi Göster" name="Show Destination" tool_tip="Haritanın merkezi seçilen konum olsun"/>
+		<button label="Işınla" name="Teleport" tool_tip="Seçilen konuma ışınla" />
+		<button label="SLurl'i Kopyala" name="copy_slurl" tool_tip="Mevcut konumu, web üzerinde kullanılması için SLurl olarak kopyalar." />
+		<button label="Seçimi Göster" name="Show Destination" tool_tip="Haritanın merkezi seçilen konum olsun" />
 	</panel>
 	<panel name="layout_panel_5">
 		<text name="zoom_label">
 			Yakınlaştır
 		</text>
 	</panel>
-</floater>
+<layout_stack name="floater_map_stack"><layout_panel name="controls_lp"><panel name="layout_panel_2"><text name="person_label">Kişi</text><button name="Go Home" tool_tip="Ana konumuma ışınla" /><text name="pg_label">Genel</text><text name="events_mature_label">Orta</text><text name="events_adult_label">Yetişkin</text><button name="Show My Location" tool_tip="Haritayı avatarımın konumuna ortala" /><text name="me_label">Ben</text><text name="infohub_label">Bilgi merkezi</text><text name="land_sale_label">Satılık Arazi</text><text name="auction_label">arazi açık artırması</text><text name="by_owner_label">sahibinden</text><text name="grid_coords_label">Grid harita koordinatlarını göster</text><text name="Home_label">Ev</text><text name="events_label">Etkinlikler:</text></panel><panel name="layout_panel_7"><button name="Teleport" label="Işınla" tool_tip="Seçili konuma ışınlan" /><button name="copy_slurl" label="SLurl'i Kopyala" tool_tip="Geçerli konumu web'de kullanmak için SLurl olarak kopyalar." /><text name="events_label">Konum:</text><button name="Show Destination" label="Seçimi Göster" tool_tip="Haritayı seçili konuma ortala" /></panel><panel name="layout_panel_5"><text name="zoom_label">Yakınlaştır</text></panel><panel name="layout_panel_1"><text name="events_label">Açıklamalar</text></panel><panel name="layout_panel_3"><text name="find_on_map_label">Haritada Bul</text></panel><panel name="layout_panel_4"><combo_box name="friend combo" label="Çevrimiçi Arkadaşlar" tool_tip="Arkadaşları haritada göster"><combo_box.item name="item1" label="Çevrimiçi Arkadaşlarım" /></combo_box><combo_box name="landmark combo" label="Yer İmlerim" tool_tip="Haritada gösterilecek yer imi"><combo_box.item name="item1" label="Yer İmlerim" /></combo_box><search_editor name="location" label="Ada göre Bölgeler" tool_tip="Bir bölge adı yazın" /><button name="DoSearch" label="Bul" tool_tip="Bölge ara" /><button name="Clear" tool_tip="İzleme çizgilerini temizle ve haritayı sıfırla" /></panel></layout_panel><layout_panel name="map_lp"><panel name="expand_btn_panel" tool_tip="Harita denetimlerini gizle"><icon name="expand_collapse_icon" tool_tip="Harita denetimlerini gizle" /></panel></layout_panel></layout_stack><string name="UnnamedParcel">(Adsız Parsel)</string></floater>

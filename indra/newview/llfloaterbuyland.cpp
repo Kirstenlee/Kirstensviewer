@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfloaterbuyland.h"
+#include "kvdeal.h"
 
 // viewer includes
 #include "llagent.h"
@@ -191,6 +192,9 @@ public:
     virtual bool postBuild();
 
     void startBuyPreConfirm();
+    // [S24] answered "yes" to our own box: go on only if it is still the purchase it described
+    void confirmUnasked(const LLSD& described);
+    LLSD describePurchase();
     void startBuyPostConfirm(const std::string& password);
 
     void onClickBuy();
@@ -912,6 +916,7 @@ bool LLFloaterBuyLandUI::postBuild()
     getChild<LLUICtrl>("cancel_btn")->setCommitCallback( boost::bind(&LLFloaterBuyLandUI::onClickCancel, this));
     getChild<LLUICtrl>("error_web")->setCommitCallback( boost::bind(&LLFloaterBuyLandUI::onClickErrorWeb, this));
 
+    kvdeal::dressBuy(this);
     center();
 
     return true;
@@ -1316,10 +1321,55 @@ void LLFloaterBuyLandUI::startBuyPreConfirm()
     action += getString("pay_to_for_land", string_args);
 
 
+    // [S24] the server decides how to confirm; when it asks for nothing, one press would buy, so ask here instead
+    if (mSiteConfirm != "click" && mSiteConfirm != "password")
+    {
+        LLSD args;
+        args["ACTION"] = action;
+        const LLHandle<LLFloater> handle = getHandle();
+        LLNotificationsUtil::add("ConfirmLandBuy", args, describePurchase(), [handle](const LLSD& notification, const LLSD& response)
+        {
+            if (LLNotificationsUtil::getSelectedOption(notification, response) != 0) { return false; }
+            // nothing if the window has gone
+            LLFloaterBuyLandUI* self = static_cast<LLFloaterBuyLandUI*>(handle.get());
+            if (self && self->isInVisibleChain()) { self->confirmUnasked(notification["payload"]); }
+            return false;
+        });
+        return;
+    }
+
     LLConfirmationManager::confirm(mSiteConfirm,
         action,
         *this,
         &LLFloaterBuyLandUI::startBuyPostConfirm);
+}
+
+LLSD LLFloaterBuyLandUI::describePurchase()
+{
+    LLSD described;
+    const LLParcel* parcel = mParcel.notNull() ? mParcel->getParcel() : nullptr;
+    described["local_id"] = parcel ? parcel->getLocalID() : -1;
+    described["price"] = mParcelPrice;
+    described["buying_lindens"] = mCurrency.getAmount();
+    described["upgrade"] = (bool)(mSiteMembershipUpgrade || mSiteLandUseUpgrade);
+    return described;
+}
+
+void LLFloaterBuyLandUI::confirmUnasked(const LLSD& described)
+{
+    const LLSD now = describePurchase();
+    const bool same = now["local_id"].asInteger() == described["local_id"].asInteger()
+        && now["price"].asInteger() == described["price"].asInteger()
+        && now["buying_lindens"].asInteger() == described["buying_lindens"].asInteger()
+        && now["upgrade"].asBoolean() == described["upgrade"].asBoolean();
+    if (same && getChildView("buy_btn")->getEnabled())
+    {
+        startBuyPostConfirm(std::string());
+    }
+    else
+    {
+        LLNotificationsUtil::add("ConfirmLandBuyChanged");
+    }
 }
 
 void LLFloaterBuyLandUI::startBuyPostConfirm(const std::string& password)

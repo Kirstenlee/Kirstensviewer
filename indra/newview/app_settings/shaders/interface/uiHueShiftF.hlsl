@@ -64,6 +64,15 @@ uniform float uiContrast;  // 1.0 = neutral, <1.0 = lower contrast, >1.0 = highe
 uniform float uiGrayscale; // 0.0/1.0
 uniform float uiShine;     // 0.0 = off, 1.0 = strongest diagonal sheen highlight
 
+// [S24] theme tint: pixels of the skin's own hue take the theme's hue and keep their brightness. Pixels of any other
+// hue, and greys, are left as they are. All hues in turns.
+uniform float uiTintAmount;    // 0 = off, 1 = fully the theme's
+uniform float uiTintHue;       // the theme's hue
+uniform float uiTintColour;    // 0 = the theme is grey, 1 = coloured
+uniform float uiSkinHue;       // the hue the skin's pictures are painted in
+uniform float uiSkinFull;      // this near to it counts fully
+uniform float uiSkinFade;      // and no longer at all beyond this
+
 // S24: standard scalar RGB<->HSL conversion, written plainly (no SIMD/vectorized cleverness) -
 // see llmath/v3color.cpp's own hueToRgb() fix earlier this session for why: an over-engineered
 // AVX implementation of this exact same math produced genuinely out-of-range results for some
@@ -131,6 +140,24 @@ float4 main(PSInput IN) : SV_Target
 {
     float4 base = IN.varying.vertex_color * diffuseMap.Sample(diffuseMapSampler, IN.varying.vary_texcoord0.xy);
     float3 rgb = base.rgb;
+
+    // [S24] theme tint first, so the sliders below act on what the theme made
+    if (uiTintAmount > 0.0)
+    {
+        float3 hsl = rgbToHsl(rgb);
+        float away = abs(frac(hsl.x - uiSkinHue + 0.5) - 0.5);
+        float weight = (1.0 - smoothstep(uiSkinFull, uiSkinFade, away)) * smoothstep(0.04, 0.12, hsl.y);
+        if (weight > 0.0)
+        {
+            float3 tinted = hslToRgb(float3(uiTintHue, hsl.y * uiTintColour, hsl.z));
+            // keep the brightness the eye saw: yellow and blue of one HSL lightness look nothing alike
+            const float3 luma = float3(0.2126, 0.7152, 0.0722);
+            float was = dot(rgb, luma);
+            float now = dot(tinted, luma);
+            tinted = now > was ? tinted * (was / max(now, 1e-4)) : lerp(tinted, float3(1.0, 1.0, 1.0), (was - now) / max(1.0 - now, 1e-4));
+            rgb = lerp(rgb, tinted, weight * uiTintAmount);
+        }
+    }
 
     if (uiHueShiftTurns != 0.0)
     {

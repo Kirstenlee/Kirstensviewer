@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Attachment Pie">
-	<menu_item_call label="Tocca" name="Attachment Object Touch"/>
-	<menu_item_call label="Modifica" name="Edit..."/>
-	<menu_item_call label="Stacca" name="Detach"/>
-	<menu_item_call label="Siedi" name="Sit Down Here"/>
-	<menu_item_call label="Alzati" name="Stand Up"/>
-	<menu_item_call label="Il mio aspetto" name="Change Outfit"/>
-	<menu_item_call label="Modifica il mio vestiario" name="Edit Outfit"/>
-	<menu_item_call label="Modifica la figura corporea" name="Edit My Shape"/>
-	<menu_item_call label="Altezza di volo" name="Hover Height"/>
-	<menu_item_call label="Ripristina scheletro" name="Reset Skeleton"/>
-	<menu_item_call label="Ripristina scheletro e animazioni" name="Reset Skeleton And Animations"/>
-	<menu_item_call label="I miei amici..." name="Friends..."/>
-	<menu_item_call label="I miei gruppi" name="Groups..."/>
-	<menu_item_call label="Il mio profilo" name="Profile..."/>
-	<menu_item_call label="Debug delle texture" name="Debug..."/>
-	<menu_item_call label="Dump XML" name="Dump XML"/>
-	<menu_item_call label="Lascia" name="Drop"/>
-	<menu_item_call label="Blocca proprietario particella" name="Mute Particle"/>
-</context_menu>
+	<menu_item_call label="Tocca" name="Attachment Object Touch" />
+	<menu_item_call label="Modifica" name="Edit..." />
+	<menu_item_call label="Stacca" name="Detach" />
+	<menu_item_call label="Siedi" name="Sit Down Here" />
+	<menu_item_call label="Alzati" name="Stand Up" />
+	<menu_item_call label="Il mio aspetto" name="Change Outfit" />
+	<menu_item_call label="Modifica il mio vestiario" name="Edit Outfit" />
+	<menu_item_call label="Modifica la figura corporea" name="Edit My Shape" />
+	<menu_item_call label="Altezza di volo" name="Hover Height" />
+	<menu_item_call label="Ripristina scheletro" name="Reset Skeleton" />
+	<menu_item_call label="Ripristina scheletro e animazioni" name="Reset Skeleton And Animations" />
+	<menu_item_call label="I miei amici..." name="Friends..." />
+	<menu_item_call label="I miei gruppi" name="Groups..." />
+	<menu_item_call label="Il mio profilo" name="Profile..." />
+	<menu_item_call label="Debug delle texture" name="Debug..." />
+	<menu_item_call label="Dump XML" name="Dump XML" />
+	<menu_item_call label="Lascia" name="Drop" />
+	<menu_item_call label="Blocca proprietario particella" name="Mute Particle" />
+<context_menu name="Take Off &gt;" label="Togli"><context_menu name="Clothes &gt;" label="Abiti"><menu_item_call name="Shirt" label="Camicia" /><menu_item_call name="Pants" label="Pantaloni" /><menu_item_call name="Skirt" label="Gonna" /><menu_item_call name="Shoes" label="Scarpe" /><menu_item_call name="Socks" label="Calzini" /><menu_item_call name="Jacket" label="Giacca" /><menu_item_call name="Gloves" label="Guanti" /><menu_item_call name="Self Undershirt" label="Maglietta intima" /><menu_item_call name="Self Underpants" label="Slip" /><menu_item_call name="Self Tattoo" label="Tatuaggio" /><menu_item_call name="Self Physics" label="Fisica" /><menu_item_call name="All Clothes" label="Tutti gli abiti" /><menu_item_call name="Self Alpha" label="Alpha (Trasparenza)" /></context_menu><context_menu name="Detach Self" label="Stacca" /><menu_item_call name="Detach All" label="Stacca tutto" /><context_menu name="Detach Self HUD" label="HUD" /></context_menu><menu_item_call name="EditGLTFMaterial" label="Modifica materiale PBR" /><menu_item_call name="Show original" label="Mostra nell'inventario" /><menu_item_call name="Add to favorites" label="Aggiungi ai preferiti" /><menu_item_call name="Remove from favorites" label="Rimuovi dai preferiti" /><menu_item_call name="NowWearing" label="Indossati ora..." /><menu_item_call name="Edit Shape" label="Figura corporea..." /><menu_item_call name="Sit stand" label="Siedi / alzati" /><menu_item_call name="Fly land" label="Vola / atterra" /><menu_item_call name="Stop Animating My Avatar" label="Ferma le animazioni" /></context_menu>

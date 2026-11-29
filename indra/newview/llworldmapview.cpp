@@ -28,12 +28,18 @@
 
 #include "llworldmapview.h"
 
+#include "kvmapfx.h"
+#include "llworld.h"
+#include "llviewerregion.h"
+#include "kvuidraw.h"
+
 #include "indra_constants.h"
 #include "llui.h"
 #include "llmath.h"     // clampf()
 #include "llregionhandle.h"
 #include "lleventflags.h"
 #include "llfloaterreg.h"
+#include "llfloaterpopout.h"
 #include "llrender.h"
 #include "lltooltip.h"
 
@@ -410,6 +416,14 @@ void LLWorldMapView::draw()
     // Draw the image tiles
     drawMipmap(width, height);
 
+    // S24 Map: the effects belong to the S24 map window
+    const bool kv_map_on = gSavedSettings.getBOOL("KVWorldMap");
+    LLColor4 kv_accent;
+    {
+        LLColor4 other;
+        kvui::themeColors(llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kvui::kThemeCount - 1), kv_accent, other);
+    }
+
     // Draw per sim overlayed information (names, mature, offline...)
     static LLCachedControl<bool> show_for_sale(gSavedSettings, "MapShowLandForSale");
     LLWorldMap::sim_info_map_t::const_iterator end = LLWorldMap::instance().getRegionMap().end();
@@ -509,6 +523,32 @@ void LLWorldMapView::draw()
             info->dropImagePriority();
         }
 
+        // S24 Map: relief, contours and water depth over the picture of a region near you, its maturity border and the glow of its people
+        if (kv_map_on && !info->isDown())
+        {
+            if (mMapScale >= 120.f && gSavedSettings.getBOOL("KVMapRelief") | gSavedSettings.getBOOL("KVMapContours") | gSavedSettings.getBOOL("KVMapWater"))
+            {
+                if (LLViewerRegion* near_region = LLWorld::getInstance()->getRegionFromHandle(handle))
+                {
+                    KVMapFx::drawRelief(near_region, left, bottom, right, top, kv_accent);
+                }
+            }
+            if (gSavedSettings.getBOOL("KVMapHeat") && level <= DRAW_SIMINFO_THRESHOLD)
+            {
+                const S32 agents = info->getAgentCount();
+                if (agents > 0)
+                {
+                    KVMapFx::drawGlow((left + right) * 0.5f, (bottom + top) * 0.5f, mMapScale * llclamp(0.25f + (F32)agents / 30.f, 0.25f, 0.9f), llclamp(0.25f + (F32)agents / 40.f, 0.25f, 0.7f), kv_accent);
+                }
+            }
+            if (gSavedSettings.getBOOL("KVMapBorders"))
+            {
+                const LLColor4 edge = info->isAdult() ? LLColor4(1.f, 0.42f, 0.506f, 0.6f) : (info->isPG() ? LLColor4(0.24f, 0.86f, 0.59f, 0.55f) : LLColor4(1.f, 0.706f, 0.329f, 0.6f));
+                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                dx_rect_2d(LLRect((S32)left, (S32)top, (S32)right, (S32)bottom), edge, false);
+            }
+        }
+
         // Draw the region name in the lower left corner
         if (mMapScale >= DRAW_TEXT_THRESHOLD)
         {
@@ -546,6 +586,14 @@ void LLWorldMapView::draw()
                 print(grid_name, 3, 2, true);
             }
         }
+    }
+
+    // S24 Map: the buildings of the objects near you stand up from the map
+    if (kv_map_on && mMapScale >= 250.f)
+    {
+        const LLVector3d centre = viewPosToGlobal(width / 2, height / 2);
+        KVMapFx::drawBuildings([this](const LLVector3d& global) { return globalPosToView(global); }, centre, mMapRatio, width, height,
+            gSavedSettings.getF32("KVMapLift"), kv_accent);
     }
 
     static LLCachedControl<bool> show_infohubs(gSavedSettings, "MapShowInfohubs");
@@ -632,6 +680,16 @@ void LLWorldMapView::draw()
         }
     }
 
+
+    // S24 Map: a compass ring and scan lines over the map, under its compass letters
+    if (kv_map_on)
+    {
+        if (gSavedSettings.getBOOL("KVMapCompass"))
+        {
+            KVMapFx::drawCompass(half_width, half_height, 0.42f * (F32)std::min(width, height), kv_accent);
+        }
+        KVMapFx::drawScreenFx(width, height);
+    }
 
     // turn off the scissor
     DXStateDisable no_scissor(DX_SCISSOR_TEST);
@@ -1648,7 +1706,10 @@ bool LLWorldMapView::handleMouseUp( S32 x, S32 y, MASK mask )
             LLRect clip_rect = getRect();
             clip_rect.stretch(-8);
             clip_rect.clipPointToRect(mMouseDownX, mMouseDownY, local_x, local_y);
-            LLUI::getInstance()->setMousePositionLocal(this, local_x, local_y);
+            if (!LLFloaterPopoutManager::isViewPoppedOut(this))
+            {
+                LLUI::getInstance()->setMousePositionLocal(this, local_x, local_y);
+            }
 
             // finish the pan
             mPanning = false;
@@ -1710,6 +1771,18 @@ bool LLWorldMapView::handleHover( S32 x, S32 y, MASK mask )
     {
         if (mPanning || llabs(x - mMouseDownX) > 1 || llabs(y - mMouseDownY) > 1)
         {
+            // [S24] popped out: pan by the pointer's travel from the press, cursor left alone
+            if (LLFloaterPopoutManager::isViewPoppedOut(this))
+            {
+                mPanning = true;
+                mPanX = (F32)(mMouseDownPanX + x - mMouseDownX);
+                mPanY = (F32)(mMouseDownPanY + y - mMouseDownY);
+                mTargetPanX = mPanX;
+                mTargetPanY = mPanY;
+                gViewerWindow->setCursor(UI_CURSOR_CROSS );
+                return true;
+            }
+
             // just started panning, so hide cursor
             if (!mPanning)
             {
@@ -1794,7 +1867,7 @@ bool LLWorldMapView::handleDoubleClick( S32 x, S32 y, MASK mask )
         case MAP_ITEM_CLASSIFIED:
             {
                 LLFloaterReg::hideInstance("world_map");
-                LLFloaterReg::showInstance("search", LLSD().with("category", "classifieds").with("query", id));
+                LLFloaterReg::showInstance("search", LLSD().with("category", "classified").with("query", id));
                 break;
             }
         default:

@@ -54,6 +54,7 @@
 #include "DXShader.h"
 #include "workqueue.h"
 #include <condition_variable>
+#include <unordered_set>
 #include <mutex>
 
 static LLStaticHashedString sTexture0("texture0");
@@ -97,6 +98,8 @@ LLHLSLShader    gHeroRadianceGenProgram;
 LLHLSLShader    gIrradianceGenProgram;
 LLHLSLShader    gEquirectProjectProgram;
 LLHLSLShader    gFlipXProgram;
+LLHLSLShader    gLoginBackdropSkyProgram;
+LLHLSLShader    gLoginBackdropProgram;
 LLHLSLShader    gGlowCombineFXAAProgram;
 LLHLSLShader    gTwoTextureCompareProgram;
 LLHLSLShader    gOneTextureFilterProgram;
@@ -222,10 +225,9 @@ LLHLSLShader            gSMAAEdgeDetectProgram[4];
 LLHLSLShader            gSMAABlendWeightsProgram[4];
 LLHLSLShader            gSMAANeighborhoodBlendProgram[4];
 LLHLSLShader            gCASProgram;
-LLHLSLShader            gCASLegacyGammaProgram;
 LLHLSLShader            gFSR1RcasProgram;
-LLHLSLShader            gFSR1RcasLegacyGammaProgram;
 LLHLSLShader            gFSR1EasuProgram;
+LLHLSLShader            gKVEffectProgram[KVFX_COUNT];
 LLHLSLShader            gDeferredPostNoDoFProgram;
 LLHLSLShader            gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
 LLHLSLShader            gDeferredPostNoDoFNoiseProgram;
@@ -245,7 +247,6 @@ LLHLSLShader            gDeferredSkinnedFullbrightShinyProgram;
 LLHLSLShader            gDeferredSkinnedFullbrightProgram;
 LLHLSLShader            gDeferredSkinnedFullbrightAlphaMaskProgram;
 LLHLSLShader            gDeferredSkinnedFullbrightAlphaMaskAlphaProgram;
-LLHLSLShader            gNormalMapGenProgram;
 LLHLSLShader            gDeferredGenBrdfLutProgram;
 LLHLSLShader            gDeferredGenBrdfLutFallbackProgram;
 LLHLSLShader            gDeferredBufferVisualProgram;
@@ -471,8 +472,6 @@ void LLViewerShaderMgr::finalizeShaderList()
     mShaderList.push_back(&gNoPostTonemapGammaCorrectProgram);
     mShaderList.push_back(&gDeferredPostTonemapLegacyGammaCorrectProgram);
     mShaderList.push_back(&gNoPostTonemapLegacyGammaCorrectProgram);
-    mShaderList.push_back(&gCASLegacyGammaProgram);
-    mShaderList.push_back(&gFSR1RcasLegacyGammaProgram);
     mShaderList.push_back(&gDeferredPostGammaCorrectProgram); // for gamma
     mShaderList.push_back(&gLegacyPostGammaCorrectProgram);
     mShaderList.push_back(&gDeferredDiffuseProgram);
@@ -1248,10 +1247,12 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             gSMAANeighborhoodBlendProgram[i].unload();
         }
         gCASProgram.unload();
-        gCASLegacyGammaProgram.unload();
         gFSR1RcasProgram.unload();
-        gFSR1RcasLegacyGammaProgram.unload();
         gFSR1EasuProgram.unload();
+        for (int i = 0; i < KVFX_COUNT; ++i)
+        {
+            gKVEffectProgram[i].unload();
+        }
         gEnvironmentMapProgram.unload();
         gDeferredWLSkyProgram.unload();
         gDeferredWLCloudProgram.unload();
@@ -1270,7 +1271,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
         gDeferredHighlightProgram.unload();
 
-        gNormalMapGenProgram.unload();
         gDeferredGenBrdfLutProgram.unload();
         gDeferredGenBrdfLutFallbackProgram.unload();
         gDeferredBufferVisualProgram.unload();
@@ -1387,7 +1387,14 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     int material_prefetch_pending = 0;
     std::mutex material_prefetch_mutex;
     std::condition_variable material_prefetch_cv;
-    auto material_prefetch_queue = DXShader::sShaderCacheEnabled ? LL::WorkQueue::getInstance("DXPool") : nullptr;
+    // S24: audit mode bypasses the bytecode cache, so a warm-up compile would only be thrown away and repeated
+    auto material_prefetch_queue = (DXShader::sShaderCacheEnabled && !DXShader::sAuditEnabled) ? LL::WorkQueue::getInstance("DXPool") : nullptr;
+
+    // S24: a permutation whose final source matches one already queued (Material N and Skinned Material N+16 pixel
+    // sources are byte-identical) is not queued again; two workers would otherwise compile the same text at once.
+    // Warm-up only: the real createShader() loop below still builds every program, so a hash collision costs nothing.
+    std::unordered_set<size_t> prefetched_vs;
+    std::unordered_set<size_t> prefetched_ps;
 
     for (U32 i = 0; i < LLMaterial::SHADER_COUNT*2; ++i)
     {
@@ -1470,7 +1477,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                 std::string vs_source = gDeferredMaterialProgram[i].mDXVertexSource;
                 std::string ps_source = gDeferredMaterialProgram[i].mDXPixelSource;
 
-                if (!vs_source.empty())
+                if (!vs_source.empty() && prefetched_vs.insert(std::hash<std::string>{}(vs_source)).second)
                 {
                     {
                         std::lock_guard<std::mutex> lk(material_prefetch_mutex);
@@ -1493,7 +1500,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                     }
                 }
 
-                if (!ps_source.empty())
+                if (!ps_source.empty() && prefetched_ps.insert(std::hash<std::string>{}(ps_source)).second)
                 {
                     {
                         std::lock_guard<std::mutex> lk(material_prefetch_mutex);
@@ -2999,27 +3006,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
     if (success)
     {
-        gCASLegacyGammaProgram.mName = "Contrast Adaptive Sharpening Legacy Gamma Shader";
-        gCASLegacyGammaProgram.mFeatures.hasSrgb = true;
-        gCASLegacyGammaProgram.mShaderFiles.clear();
-        gCASLegacyGammaProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gCASLegacyGammaProgram.mShaderFiles.push_back(make_pair("deferred/CASF.hlsl", GL_FRAGMENT_SHADER));
-        gCASLegacyGammaProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gCASLegacyGammaProgram.clearPermutations();
-        gCASLegacyGammaProgram.addPermutation("GAMMA_CORRECT", "1");
-        gCASLegacyGammaProgram.addPermutation("LEGACY_GAMMA", "1");
-        success = gCASLegacyGammaProgram.createShader();
-        // llassert(success);
-        if (!success)
-        {
-            LL_WARNS() << "Failed to create shader '" << gCASProgram.mName << "', disabling!" << LL_ENDL;
-            // continue as if this shader never happened
-            success = true;
-        }
-    }
-
-    if (success)
-    {
         gFSR1RcasProgram.mName = "FSR1 RCAS Sharpening Shader";
         gFSR1RcasProgram.mFeatures.hasSrgb = true;
         gFSR1RcasProgram.mShaderFiles.clear();
@@ -3027,27 +3013,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gFSR1RcasProgram.mShaderFiles.push_back(make_pair("deferred/RCASF.hlsl", GL_FRAGMENT_SHADER));
         gFSR1RcasProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gFSR1RcasProgram.createShader();
-        // llassert(success);
-        if (!success)
-        {
-            LL_WARNS() << "Failed to create shader '" << gFSR1RcasProgram.mName << "', disabling!" << LL_ENDL;
-            // continue as if this shader never happened
-            success = true;
-        }
-    }
-
-    if (success)
-    {
-        gFSR1RcasLegacyGammaProgram.mName = "FSR1 RCAS Sharpening Legacy Gamma Shader";
-        gFSR1RcasLegacyGammaProgram.mFeatures.hasSrgb = true;
-        gFSR1RcasLegacyGammaProgram.mShaderFiles.clear();
-        gFSR1RcasLegacyGammaProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gFSR1RcasLegacyGammaProgram.mShaderFiles.push_back(make_pair("deferred/RCASF.hlsl", GL_FRAGMENT_SHADER));
-        gFSR1RcasLegacyGammaProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gFSR1RcasLegacyGammaProgram.clearPermutations();
-        gFSR1RcasLegacyGammaProgram.addPermutation("GAMMA_CORRECT", "1");
-        gFSR1RcasLegacyGammaProgram.addPermutation("LEGACY_GAMMA", "1");
-        success = gFSR1RcasLegacyGammaProgram.createShader();
         // llassert(success);
         if (!success)
         {
@@ -3074,6 +3039,50 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             LL_WARNS() << "Failed to create shader '" << gFSR1EasuProgram.mName << "', disabling!" << LL_ENDL;
             // continue as if this shader never happened
             success = true;
+        }
+    }
+
+    if (success)
+    {
+        // KV Effects. Each is a self-contained pixel pass with no deferred helpers; edge glow is one file built three
+        // times (KV_EDGE_STAGE). If any of these fails to build, KVEffectsGPU::ready() is false and the frame is handled
+        // by the OpenCL chain instead.
+        struct KVEffectDef
+        {
+            const char* name;
+            const char* file;
+            const char* edge_stage; // KV_EDGE_STAGE for the edge glow passes, else null
+        };
+        static const KVEffectDef defs[KVFX_COUNT] =
+        {
+            { "KV Effect Desaturate Shader",  "deferred/kvEffectDesaturateF.hlsl", nullptr },
+            { "KV Effect Invert Shader",      "deferred/kvEffectInvertF.hlsl",     nullptr },
+            { "KV Effect RGB Control Shader", "deferred/kvEffectRgbControlF.hlsl", nullptr },
+            { "KV Effect Cel Shade Shader",   "deferred/kvEffectCelShadeF.hlsl",   nullptr },
+            { "KV Effect Vignette Shader",    "deferred/kvEffectVignetteF.hlsl",   nullptr },
+            { "KV Effect Night Vision Shader","deferred/kvEffectNightVisionF.hlsl",nullptr },
+            { "KV Effect Edge Map Shader",    "deferred/kvEffectEdgeGlowF.hlsl",   "0" },
+            { "KV Effect Edge Blur Shader",   "deferred/kvEffectEdgeGlowF.hlsl",   "1" },
+            { "KV Effect Edge Glow Shader",   "deferred/kvEffectEdgeGlowF.hlsl",   "2" },
+            { "KV Effect Motion Blur Shader", "deferred/kvEffectMotionBlurF.hlsl", nullptr },
+        };
+        for (int i = 0; i < KVFX_COUNT; ++i)
+        {
+            LLHLSLShader& program = gKVEffectProgram[i];
+            program.mName = defs[i].name;
+            program.mShaderFiles.clear();
+            program.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
+            program.mShaderFiles.push_back(make_pair(defs[i].file, GL_FRAGMENT_SHADER));
+            program.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
+            program.clearPermutations();
+            if (defs[i].edge_stage)
+            {
+                program.addPermutation("KV_EDGE_STAGE", defs[i].edge_stage);
+            }
+            if (!program.createShader())
+            {
+                LL_WARNS() << "Failed to create shader '" << program.mName << "', the OpenCL effect chain will be used" << LL_ENDL;
+            }
         }
     }
 
@@ -3342,17 +3351,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
         success = gDeferredGalacticBandProgram.createShader();
         llassert(success);
-    }
-
-    if (success)
-    {
-        gNormalMapGenProgram.mName = "Normal Map Generation Program";
-        gNormalMapGenProgram.mShaderFiles.clear();
-        gNormalMapGenProgram.mShaderFiles.push_back(make_pair("deferred/normgenV.glsl", GL_VERTEX_SHADER));
-        gNormalMapGenProgram.mShaderFiles.push_back(make_pair("deferred/normgenF.glsl", GL_FRAGMENT_SHADER));
-        gNormalMapGenProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gNormalMapGenProgram.mShaderGroup = LLHLSLShader::SG_SKY;
-        success = gNormalMapGenProgram.createShader();
     }
 
     if (success)
@@ -4005,6 +4003,29 @@ bool LLViewerShaderMgr::loadShadersInterface()
         gFlipXProgram.mShaderFiles.push_back(make_pair("interface/flipXF.glsl", GL_FRAGMENT_SHADER));
         gFlipXProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gFlipXProgram.createShader();
+    }
+
+    if (success)
+    {
+        // [S24] login backdrop (kvloginbackdrop.cpp). Not part of the 'success' chain: if either fails to build,
+        // KVLoginBackdrop::draw() returns false and the login panel keeps its plain ground.
+        gLoginBackdropSkyProgram.mName = "Login Backdrop Sky Shader";
+        gLoginBackdropSkyProgram.mShaderFiles.clear();
+        gLoginBackdropSkyProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
+        gLoginBackdropSkyProgram.mShaderFiles.push_back(make_pair("interface/loginBackdropSkyF.hlsl", GL_FRAGMENT_SHADER));
+        gLoginBackdropSkyProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
+        bool backdrop_ok = gLoginBackdropSkyProgram.createShader();
+
+        gLoginBackdropProgram.mName = "Login Backdrop Shader";
+        gLoginBackdropProgram.mShaderFiles.clear();
+        gLoginBackdropProgram.mShaderFiles.push_back(make_pair("interface/uiV.glsl", GL_VERTEX_SHADER));
+        gLoginBackdropProgram.mShaderFiles.push_back(make_pair("interface/loginBackdropF.hlsl", GL_FRAGMENT_SHADER));
+        gLoginBackdropProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
+        backdrop_ok = gLoginBackdropProgram.createShader() && backdrop_ok;
+        if (!backdrop_ok)
+        {
+            LL_WARNS() << "Failed to create the login backdrop shaders, the login panel keeps its plain ground" << LL_ENDL;
+        }
     }
 
     if( !success )

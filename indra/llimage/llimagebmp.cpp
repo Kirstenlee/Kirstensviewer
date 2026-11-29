@@ -117,6 +117,13 @@ bool LLImageBMP::updateData()
 	// 4 bytes: reserved (always 0)
 	// 4 bytes: bitmap offset (starting position of image data in bytes)
 	const S32 FILE_HEADER_SIZE = 14;
+	// [S24] The file header must be in the file before it is read
+	if (getDataSize() < FILE_HEADER_SIZE)
+	{
+		setLastError("Invalid or truncated BMP pixel data.");
+		return false;
+	}
+
 	if ((mdata[0] != 'B') || (mdata[1] != 'M'))
     {
 		if ((mdata[0] != 'B') || (mdata[1] != 'A'))
@@ -142,6 +149,13 @@ bool LLImageBMP::updateData()
 	const S32 BITMAP_HEADER_SIZE = 40;
 	LLBMPHeader header;
 	llassert( sizeof( header ) == BITMAP_HEADER_SIZE );
+
+	// [S24] Likewise the info header
+	if (getDataSize() < FILE_HEADER_SIZE + BITMAP_HEADER_SIZE)
+	{
+		setLastError("Invalid or truncated BMP pixel data.");
+		return false;
+	}
 
 	memcpy(	/* Flawfinder: ignore */
 		(void*)&header,
@@ -236,6 +250,13 @@ bool LLImageBMP::updateData()
 		return false;
 	}
 
+	// [S24] Image dimensions are held as U16; larger values truncate and undersize the decode buffer
+	if( width > U16_MAX || height > U16_MAX )
+	{
+		setLastError("Invalid or truncated BMP pixel data.");
+		return false;
+	}
+
 	setSize(width, height, components);
 	
 	switch( header.mCompression )
@@ -280,6 +301,12 @@ bool LLImageBMP::updateData()
 
 		
 		extension_size = 4 * 3;
+		// [S24] The bit masks must be in the file
+		if (getDataSize() < FILE_HEADER_SIZE + BITMAP_HEADER_SIZE + extension_size)
+		{
+			setLastError("Invalid or truncated BMP pixel data.");
+			return false;
+		}
 		memcpy( mBitfieldMask, mdata + FILE_HEADER_SIZE + BITMAP_HEADER_SIZE, extension_size);	/* Flawfinder: ignore */
 	}
 	else
@@ -289,6 +316,12 @@ bool LLImageBMP::updateData()
 		extension_size = sizeof( win_95_extension );
 
 		llassert( sizeof( win_95_extension ) + BITMAP_HEADER_SIZE == 108 );
+		// [S24] The V4/V5 extension must be in the file
+		if (getDataSize() < FILE_HEADER_SIZE + BITMAP_HEADER_SIZE + extension_size)
+		{
+			setLastError("Invalid or truncated BMP pixel data.");
+			return false;
+		}
 		memcpy( &win_95_extension, mdata + FILE_HEADER_SIZE + BITMAP_HEADER_SIZE, sizeof( win_95_extension ) );	/* Flawfinder: ignore */
 
 		if( 3 == header.mCompression )
@@ -299,6 +332,17 @@ bool LLImageBMP::updateData()
 		// Color correction ignored for now
 	}
 	
+	// [S24] Pixels must start after the headers read above and every padded row must be in the file.
+	// Declared file and image sizes are ignored. Divides rather than multiplies to avoid overflow.
+	const S32 min_offset = FILE_HEADER_SIZE + BITMAP_HEADER_SIZE + extension_size;
+	const S64 row_stride = ((S64)width * (mBitsPerPixel / 8) + 3) & ~(S64)3;
+	if( width < 1 || height < 1
+		|| mBitmapOffset < min_offset || mBitmapOffset > getDataSize()
+		|| height > (getDataSize() - mBitmapOffset) / row_stride )
+	{
+		setLastError("Invalid or truncated BMP pixel data.");
+		return false;
+	}
 
 	////////////////////////////////////////////////////////////////////
 	// Part 4: Color Palette (optional)
@@ -312,15 +356,31 @@ bool LLImageBMP::updateData()
 			mColorPaletteColors = (1 << header.mBitsPerPixel);
 		}
 		else
+		if( header.mNumColors > 0 )
 		{
-			mColorPaletteColors = header.mNumColors;
+			// [S24] 8 bit indices cannot address more than 256 entries
+			mColorPaletteColors = llmin(header.mNumColors, 256);
+		}
+		else
+		{
+			setLastError("Invalid or truncated BMP pixel data.");
+			return false;
 		}
 	}
 	color_palette_size = mColorPaletteColors * 4;
 
 	if( 0 != mColorPaletteColors )
 	{
-		mColorPalette = new(std::nothrow) U8[color_palette_size];
+		// [S24] The declared palette must be in the file
+		const S32 palette_offset = FILE_HEADER_SIZE + BITMAP_HEADER_SIZE + extension_size;
+		if( color_palette_size > getDataSize() - palette_offset )
+		{
+			setLastError("Invalid or truncated BMP pixel data.");
+			return false;
+		}
+
+		// [S24] Always 256 entries, zero filled, so any pixel index is in range
+		mColorPalette = new(std::nothrow) U8[256 * 4]();
 		if (!mColorPalette)
 		{
             LLError::LLUserWarningMsg::showOutOfMemory();

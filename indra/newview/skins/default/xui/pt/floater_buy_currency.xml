@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy currency" title="Comprar L$">
 	<floater.string name="buy_currency">
 		Compre L$ [LINDENS] por aprox. [LOCALAMOUNT]
@@ -57,9 +57,12 @@
 	<text name="purchase_warning_notenough">
 		O valor da transação não é suficiente.  Aumente o volume da compra.
 	</text>
-	<button label="Comprar já!" name="buy_btn"/>
-	<button label="Fechar" name="cancel_btn"/>
+	<button label="Comprar já!" name="buy_btn" />
+	<button label="Fechar" name="cancel_btn" />
 	<floater.string name="info_cannot_buy">
 		Transação incompleta
 	</floater.string>
-</floater>
+<layout_stack name="outer_stack"><layout_panel name="layout_panel_title"><text name="info_buying">Comprar L$</text><text name="info_need_more">Você precisa de mais L$</text></layout_panel><layout_panel name="layout_panel_buttons"><button name="cancel_btn" label="Cancelar" /><text name="contacting">Contatando o LindeX...</text><button name="buy_btn" label="Comprar L$" /></layout_panel><layout_panel name="layout_panel_price"><text name="target_price_label">Você precisa de</text></layout_panel><layout_panel name="layout_panel_balance"><text name="balance_label">Você tem agora</text></layout_panel><layout_panel name="layout_panel_required"><text name="required_label">Você deve comprar pelo menos</text></layout_panel><layout_panel name="layout_panel_action"><text name="currency_action">Escolha a quantia a comprar</text><text name="currency_est">Aprox. [LOCALAMOUNT]</text><text name="getting_data">Calculando...</text><text name="total_label">Seu novo saldo será</text></layout_panel><layout_panel name="layout_panel_msg"><text name="currency_links">[http://www.secondlife.com/my/account/payment_method_management.php forma de pagamento] | [http://www.secondlife.com/my/account/currency.php moeda]</text><text name="exchange_rate_note">Digite a quantia novamente para ver a taxa de câmbio mais recente.</text><text name="purchase_warning_repurchase">
+Depois de receber seus L$, tente fazer a
+compra novamente.
+</text></layout_panel></layout_stack></floater>

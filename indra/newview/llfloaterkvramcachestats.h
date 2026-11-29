@@ -12,33 +12,20 @@
 
 #include "llfloater.h"
 
-class LLProgressBar;
-class LLTextBox;
-
+// S24: the RAM cache statistics window. A shell around one custom-drawn view (KVRamStatsView, in the .cpp) that reads
+// the cache directly and draws the dials, meters, tiles and the two-minute trend; the floater itself only places and
+// resizes the window.
 class LLFloaterKVRAMCacheStats : public LLFloater
 {
 public:
     LLFloaterKVRAMCacheStats(const LLSD& key);
-    virtual ~LLFloaterKVRAMCacheStats();
+    ~LLFloaterKVRAMCacheStats() override;
 
     bool postBuild() override;
-    void draw() override;
+    void onOpen(const LLSD& key) override;
 
-private:
-    void updateStats();
-
-    // UI elements - streamlined to 3 essential bars
-    LLProgressBar* mRAMUsageBar;     // RAM usage (MB / budget)
-    LLProgressBar* mHitRateBar;      // Cache hit rate (%)
-    LLProgressBar* mPressureBar;     // Eviction pressure gauge (0-2x multiplier)
-
-    LLTextBox* mRAMUsageText;
-    LLTextBox* mTextureCountText;
-    LLTextBox* mHitRateText;
-    LLTextBox* mPressureText;
-
-    F32 mUpdateTimer;
-    static const F32 UPDATE_INTERVAL;
+    // grows or shrinks the window downward by dh pixels, its top edge staying put (used when compact mode is switched)
+    void resizeBy(S32 dh);
 };
 
 #endif // LL_LLFLOATERKVRAMCACHESTATS_H

@@ -24,48 +24,41 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
 
 #include "kvsolitaire.h"
 
+#include "kvgamedraw.h"
 #include "llagent.h"
 #include "llaudioengine.h"
-#include "llbutton.h"
 #include "lldir.h"
+#include "llfontdx.h"
+#include "lllocalcliprect.h"
 #include "llrand.h"
 #include "llsdserialize.h"
-#include "lltextbox.h"
 #include "llviewercontrol.h"
 
 namespace
 {
     std::string solitaireStatsPath()
     {
-        // S24: global to the viewer install, not per-SL-account - same
+        // global to the viewer install, not per-SL-account - same
         // reasoning as KV Blackjack's best-score file and KV Reversi's
         // win/loss/draw record.
         return gDirUtilp->getExpandedFilename(LL_PATH_USER_SETTINGS, "kv_solitaire_stats.xml");
     }
 
-    const char* kCardBack = "cards/Back.png";
     const F32 SOUND_GAIN = 1.0f;
-    const LLColor4 kHighlight(1.0f, 0.95f, 0.55f, 1.0f); // soft gold - "this is selected"
-}
 
-const F32 KVFloaterSolitaire::kDoubleClickSeconds = 0.4f;
-
-std::string KVFloaterSolitaire::Card::iconName() const
-{
-    static const char* const kRanks[] =
-    {
-        "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"
-    };
-    static const char* const kSuits[] = { "S", "H", "D", "C" };
-
-    std::string name = "cards/";
-    name += kRanks[rank];
-    name += kSuits[suit];
-    name += ".png";
-    return name;
+    // The window is 550 x 714: the view fills it below the 22 pixel title bar. Everything below is in view
+    // coordinates measured from the view's top edge.
+    const S32 kCardW = 60;
+    const S32 kCardH = 88;
+    const S32 kFanStep = 19;
+    const S32 kBaizeLeft = 11;
+    const S32 kBaizeTop = 62;
+    const S32 kBaizeW = 528;
+    const S32 kBaizeH = 558;
 }
 
 KVFloaterSolitaire::KVFloaterSolitaire(const LLSD& key)
@@ -79,42 +72,6 @@ KVFloaterSolitaire::~KVFloaterSolitaire()
 
 bool KVFloaterSolitaire::postBuild()
 {
-    mStatusText = getChild<LLTextBox>("status_text");
-    mStatsText = getChild<LLTextBox>("stats_text");
-
-    mNewGameBtn = getChild<LLButton>("new_game_btn");
-    mNewGameBtn->setClickedCallback(boost::bind(&KVFloaterSolitaire::onNewGameClicked, this));
-
-    mStockBtn = getChild<LLButton>("stock_btn");
-    mStockBtn->setClickedCallback(boost::bind(&KVFloaterSolitaire::onStockClicked, this));
-
-    mWasteBtn = getChild<LLButton>("waste_btn");
-    mWasteBtn->setClickedCallback(boost::bind(&KVFloaterSolitaire::onWasteClicked, this));
-
-    for (S32 s = 0; s < 4; ++s)
-    {
-        mFoundationBtn[s] = getChild<LLButton>(llformat("foundation_%d", s));
-        mFoundationBtn[s]->setClickedCallback(boost::bind(&KVFloaterSolitaire::onFoundationClicked, this, s));
-    }
-
-    for (S32 col = 0; col < NUM_COLS; ++col)
-    {
-        for (S32 row = 0; row < MAX_COL_SLOTS; ++row)
-        {
-            LLButton* btn = getChild<LLButton>(llformat("tab_%d_%d", col, row));
-            mTableauSlots[col][row] = btn;
-            // S24: each slot is bound with its OWN row baked in. Sibling
-            // button rectangles overlap heavily in the fan (each is a full
-            // card-height rect offset by only the reveal amount from the
-            // next), so in any overlapping region the LATER row's button -
-            // the one actually drawn on top there - wins the click, which
-            // always matches what the player visually sees. That lets a
-            // click on any exposed card correctly report its own row, not
-            // just the column's absolute top.
-            btn->setClickedCallback(boost::bind(&KVFloaterSolitaire::onTableauClicked, this, col, row));
-        }
-    }
-
     loadStats();
     newGame();
 
@@ -185,10 +142,13 @@ void KVFloaterSolitaire::newGame()
     mSelectedCol = -1;
     mGameOver = false;
     mProgressMadeThisPass = true; // fresh deal - don't flag "no progress" on the very first recycle
+    mMoves = 0;
+    mFinalSeconds = 0;
+    mGameTimer.reset();
     ++mGamesPlayed;
 
     renderAll();
-    setStatus("New deal. Click a card to select it, or click Stock to draw.");
+    setStatus(kvtr("New deal. Click a card to select it, or click Stock to draw."));
 }
 
 void KVFloaterSolitaire::onNewGameClicked()
@@ -214,6 +174,7 @@ void KVFloaterSolitaire::onStockClicked()
             c.faceUp = true;
             mWaste.push_back(c);
         }
+        ++mMoves;
         playSound("UISndClick");
         renderAll();
         return;
@@ -239,6 +200,7 @@ void KVFloaterSolitaire::onStockClicked()
         }
         mWaste.clear();
         mProgressMadeThisPass = false;
+        ++mMoves;
         playSound("UISndClick");
         renderAll();
         return;
@@ -253,7 +215,7 @@ void KVFloaterSolitaire::onStockClicked()
 bool KVFloaterSolitaire::isDoubleClick(S32 kind, S32 col, S32 row)
 {
     bool is_double = (kind == mLastClickKind && col == mLastClickCol && row == mLastClickRow
-                       && mClickTimer.getElapsedTimeF32() < kDoubleClickSeconds);
+                       && mClickTimer.getElapsedTimeF32() < (F32)GetDoubleClickTime() / 1000.f);
     mLastClickKind = kind;
     mLastClickCol = col;
     mLastClickRow = row;
@@ -536,6 +498,7 @@ void KVFloaterSolitaire::exposeNewTableauTop(S32 col)
 void KVFloaterSolitaire::onSuccessfulMove()
 {
     mProgressMadeThisPass = true;
+    ++mMoves;
     playSound("UISndClick");
 
     if (foundationCardCount() == 52)
@@ -609,6 +572,7 @@ S32 KVFloaterSolitaire::foundationCardCount() const
 
 void KVFloaterSolitaire::endGame(bool won)
 {
+    mFinalSeconds = elapsedSeconds();
     mGameOver = true;
     S32 score = currentScore();
     S32 count = foundationCardCount();
@@ -617,13 +581,13 @@ void KVFloaterSolitaire::endGame(bool won)
     {
         ++mGamesWon;
         playSound("UISndMoneyChangeUp");
-        setStatus(llformat("You win! All 52 cards home. Score: %d  (New Game to play again.)", score));
+        setStatus(kvtrf("You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)", { { "[SCORE]", llformat("%d", score) } }));
     }
     else
     {
         playSound("UISndInvalidOp");
-        setStatus(llformat("No moves left. %d/52 cards home (%d%%). Score: %d  (New Game to play again.)",
-            count, count * 100 / 52, score));
+        setStatus(kvtrf("No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)",
+            { { "[COUNT]", llformat("%d", count) }, { "[PERCENT]", llformat("%d%%", count * 100 / 52) }, { "[SCORE]", llformat("%d", score) } }));
     }
 
     if (score > mBestScore)
@@ -638,89 +602,27 @@ void KVFloaterSolitaire::endGame(bool won)
 
 void KVFloaterSolitaire::renderAll()
 {
-    renderStockAndWaste();
-    renderFoundations();
-    for (S32 col = 0; col < NUM_COLS; ++col)
-    {
-        renderTableau(col);
-    }
     updateStatus();
-}
-
-void KVFloaterSolitaire::renderStockAndWaste()
-{
-    if (mStockBtn)
-    {
-        mStockBtn->setImageOverlay(mStock.empty() ? std::string() : std::string(kCardBack));
-    }
-    if (mWasteBtn)
-    {
-        mWasteBtn->setImageOverlay(mWaste.empty() ? std::string() : mWaste.back().iconName());
-        mWasteBtn->setColor(mSelectedType == SourceType::Waste ? kHighlight : LLColor4::white);
-    }
-}
-
-void KVFloaterSolitaire::renderFoundations()
-{
-    for (S32 s = 0; s < 4; ++s)
-    {
-        if (!mFoundationBtn[s]) continue;
-        mFoundationBtn[s]->setImageOverlay(mFoundation[s].empty() ? std::string() : mFoundation[s].back().iconName());
-    }
-}
-
-void KVFloaterSolitaire::renderTableau(S32 col)
-{
-    S32 count = (S32)mTableau[col].size();
-    for (S32 row = 0; row < MAX_COL_SLOTS; ++row)
-    {
-        LLButton* btn = mTableauSlots[col][row];
-        if (!btn) continue;
-
-        if (row >= count)
-        {
-            // S24: row 0 stays visible even when the column is empty, as a
-            // bare empty-slot placeholder - otherwise there is no clickable
-            // target left to drop a King (or a King-headed stack) onto once
-            // a column empties out.
-            btn->setVisible(row == 0);
-            if (row == 0)
-            {
-                btn->setImageOverlay(std::string());
-                btn->setColor(LLColor4::white);
-            }
-            continue;
-        }
-        btn->setVisible(true);
-        const Card& c = mTableau[col][row];
-        btn->setImageOverlay(c.faceUp ? c.iconName() : std::string(kCardBack));
-
-        bool highlight = (mSelectedType == SourceType::Tableau && mSelectedCol == col && row >= mSelectedRow);
-        btn->setColor(highlight ? kHighlight : LLColor4::white);
-    }
 }
 
 void KVFloaterSolitaire::updateStatus()
 {
-    if (mStatsText)
-    {
-        mStatsText->setText(LLStringExplicit(llformat("Score: %d   Best: %d   Played: %d   Won: %d",
-            currentScore(), mBestScore, mGamesPlayed, mGamesWon)));
-    }
-    if (mStatusText && !mGameOver)
+    if (!mGameOver)
     {
         setStatus(mSelectedType != SourceType::None
-            ? "Card selected - click a column or foundation to move it (or click it again to deselect)."
-            : "Click a card to select it, or Stock to draw 3 (recycles when empty).");
+            ? kvtr("Card selected - click a column or foundation to move it (or click it again to deselect).")
+            : kvtr("Click a card to select it, or Stock to draw 3 (recycles when empty)."));
     }
 }
 
 void KVFloaterSolitaire::setStatus(const std::string& text)
 {
-    if (mStatusText)
-    {
-        mStatusText->setText(LLStringExplicit(text));
-    }
+    mStatus = text;
+}
+
+S32 KVFloaterSolitaire::elapsedSeconds() const
+{
+    return mGameOver ? mFinalSeconds : (S32)mGameTimer.getElapsedTimeF32();
 }
 
 void KVFloaterSolitaire::playSound(const char* settingsName)
@@ -774,4 +676,297 @@ void KVFloaterSolitaire::saveStats()
         return;
     }
     LLSDSerialize::toXML(root, out);
+}
+
+// +--------------------------------------------------------------------------+
+// | THE VIEW                                                                 |
+// |                                                                          |
+// | The whole window below the title bar: the readouts, the terminal line,   |
+// | the baize with the stock, the waste, the four foundations and seven      |
+// | columns, and the statistics. Every click goes to the floater's own       |
+// | handlers, so the rules are the ones the game always had.                 |
+// +--------------------------------------------------------------------------+
+
+class KVSolitaireView : public LLView
+{
+public:
+    struct Params : public LLInitParam::Block<Params, LLView::Params>
+    {
+        Params() {}
+    };
+
+    void draw() override;
+    bool handleMouseDown(S32 x, S32 y, MASK mask) override;
+    bool handleDoubleClick(S32 x, S32 y, MASK mask) override;
+    bool handleMouseUp(S32 x, S32 y, MASK mask) override;
+    bool handleHover(S32 x, S32 y, MASK mask) override;
+    void onMouseLeave(S32 x, S32 y, MASK mask) override;
+
+protected:
+    friend class LLUICtrlFactory;
+    KVSolitaireView(const Params& p) : LLView(p) {}
+
+private:
+    enum HitKind { H_STOCK, H_WASTE, H_FOUNDATION, H_TABLEAU, H_NEW, H_DISP };
+
+    struct Hit
+    {
+        LLRect rect;
+        S32 kind = 0;
+        S32 a = 0;
+        S32 b = 0;
+    };
+
+    bool over(const LLRect& r) const { return mInside && r.pointInRect(mMouseX, mMouseY); }
+    bool hovered(S32 kind, S32 a, S32 b) const { return mHoverKind == kind && mHoverA == a && mHoverB == b; }
+    void addHit(const LLRect& r, S32 kind, S32 a = 0, S32 b = 0);
+    void drawHud(KVFloaterSolitaire* g);
+    void drawTable(KVFloaterSolitaire* g);
+    void drawBottom(KVFloaterSolitaire* g);
+
+    kvui::TextList mText;
+    LLColor4 mA, mB;
+    S32 mW = 0;
+    S32 mH = 0;
+    std::vector<Hit> mHits;
+    S32 mMouseX = -1;
+    S32 mMouseY = -1;
+    bool mInside = false;
+    bool mPressed = false;
+    S32 mHoverKind = -1;
+    S32 mHoverA = 0;
+    S32 mHoverB = 0;
+};
+
+static LLDefaultChildRegistry::Register<KVSolitaireView> r("kv_solitaire_view");
+
+void KVSolitaireView::addHit(const LLRect& r, S32 kind, S32 a, S32 b)
+{
+    Hit h;
+    h.rect = r;
+    h.kind = kind;
+    h.a = a;
+    h.b = b;
+    mHits.push_back(h);
+}
+
+// a rectangle from the view's top edge down
+static LLRect fromTop(S32 viewHeight, S32 x, S32 top, S32 w, S32 h)
+{
+    return LLRect(x, viewHeight - top, x + w, viewHeight - top - h);
+}
+
+void KVSolitaireView::drawHud(KVFloaterSolitaire* g)
+{
+    const S32 right = kBaizeLeft + kBaizeW;
+    const S32 led_w = 112;
+    const S32 led_h = 36;
+    const S32 led_top = 4;
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    kvgame::drawLed(mText, fromTop(mH, kBaizeLeft, led_top, led_w, led_h), kvui::fitText(sm, kvtr("SCORE"), led_w - 14), llformat("%04d", g->currentScore()), mA);
+    kvgame::drawLed(mText, fromTop(mH, kBaizeLeft + led_w + 6, led_top, led_w, led_h), kvui::fitText(sm, kvtr("MOVES"), led_w - 14), llformat("%03d", g->mMoves), mA);
+    const S32 secs = g->elapsedSeconds();
+    kvgame::drawLed(mText, fromTop(mH, kBaizeLeft + 2 * (led_w + 6), led_top, led_w, led_h), kvui::fitText(sm, kvtr("TIME"), led_w - 14), llformat("%d:%02d", secs / 60, secs % 60), mA, g->mGameOver);
+
+    // New game on top and the DISP chip directly under it, aligned right
+    const LLRect new_r = fromTop(mH, right - 112, led_top, 112, 17);
+    kvgame::drawCutButton(mText, new_r, kvtr("New game"), mA, true, over(new_r), over(new_r) && mPressed);
+    addHit(new_r, H_NEW);
+    const LLRect chip_r = fromTop(mH, right - 112, led_top + 19, 112, 17);
+    kvgame::drawCutButton(mText, chip_r, kvgame::dispLabel(), mA, true, over(chip_r), over(chip_r) && mPressed);
+    addHit(chip_r, H_DISP);
+
+    // the terminal line, under the readouts
+    kvgame::drawTerminal(mText, fromTop(mH, kBaizeLeft, 44, kBaizeW, 17), g->mStatus, mA);
+}
+
+void KVSolitaireView::drawTable(KVFloaterSolitaire* g)
+{
+    const LLRect bz = fromTop(mH, kBaizeLeft, kBaizeTop, kBaizeW, kBaizeH);
+    kvgame::drawBaize(bz, mA);
+    kvgame::drawBrackets(bz, mA);
+
+    auto card_rect = [&](S32 x, S32 y) { return LLRect(bz.mLeft + x, bz.mTop - y, bz.mLeft + x + kCardW, bz.mTop - y - kCardH); };
+    // the skin's own card pictures: opaque, so drawing them in order is all the layering they need
+    auto face = [&](const LLRect& r, const KVFloaterSolitaire::Card& c, bool selected, bool hover)
+    {
+        kvgame::drawCardImage(r, c.rank, c.suit, selected, hover);
+    };
+    auto back = [&](const LLRect& r, bool hover)
+    {
+        kvgame::drawCardBackImage(r);
+        if (hover) { gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE); dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.8f), false); }
+    };
+
+    // the stock
+    {
+        const LLRect r = card_rect(8, 8);
+        const bool hover = hovered(H_STOCK, 0, 0);
+        if (g->mStock.empty()) { kvgame::drawCardSlotImage(r, hover); }
+        else { back(r, hover); }
+        addHit(r, H_STOCK);
+    }
+
+    // the waste: the last three cards fanned, the top one playable
+    {
+        const LLRect slot = card_rect(85, 8);
+        kvgame::drawCardSlotImage(slot, false);
+        addHit(slot, H_WASTE);
+        const S32 n = (S32)g->mWaste.size();
+        const S32 shown = std::min(n, 3);
+        for (S32 i = 0; i < shown; ++i)
+        {
+            const bool top = i == shown - 1;
+            const LLRect r = card_rect(85 + 12 * i, 8);
+            face(r, g->mWaste[n - shown + i], top && g->mSelectedType == KVFloaterSolitaire::SourceType::Waste, top && hovered(H_WASTE, 0, 0));
+            if (top) { addHit(r, H_WASTE); }
+        }
+    }
+
+    // the foundations, one for each suit
+    for (S32 s = 0; s < 4; ++s)
+    {
+        const LLRect r = card_rect(193 + 65 * s, 8);
+        const bool hover = hovered(H_FOUNDATION, s, 0);
+        if (g->mFoundation[s].empty())
+        {
+            kvgame::drawCardSlotImage(r, hover);
+            kvgame::drawSuit(s, (F32)(r.mLeft + r.mRight) / 2.f, (F32)(r.mTop + r.mBottom) / 2.f, (F32)kCardW * 0.2f, kvui::withAlpha(mA, 0.25f));
+        }
+        else { face(r, g->mFoundation[s].back(), false, hover); }
+        addHit(r, H_FOUNDATION, s);
+    }
+
+    // the seven columns, each fanned down by 19 pixels a card
+    for (S32 col = 0; col < KVFloaterSolitaire::NUM_COLS; ++col)
+    {
+        const std::vector<KVFloaterSolitaire::Card>& column = g->mTableau[col];
+        const S32 x = 8 + 72 * col;
+        if (column.empty())
+        {
+            // an empty column stays a target: a King can start it
+            const LLRect r = card_rect(x, 120);
+            kvgame::drawCardSlotImage(r, hovered(H_TABLEAU, col, 0));
+            addHit(r, H_TABLEAU, col, 0);
+            continue;
+        }
+        for (S32 row = 0; row < (S32)column.size(); ++row)
+        {
+            const LLRect r = card_rect(x, 120 + kFanStep * row);
+            const KVFloaterSolitaire::Card& c = column[row];
+            const bool selected = g->mSelectedType == KVFloaterSolitaire::SourceType::Tableau && g->mSelectedCol == col && row >= g->mSelectedRow;
+            const bool hover = hovered(H_TABLEAU, col, row);
+            if (c.faceUp) { face(r, c, selected, hover); }
+            else { back(r, hover); }
+            addHit(r, H_TABLEAU, col, row);
+        }
+    }
+}
+
+// the statistics and the controls hint under the baize
+void KVSolitaireView::drawBottom(KVFloaterSolitaire* g)
+{
+    const S32 top = kBaizeTop + kBaizeH + 8;
+    const S32 led_w = 112;
+    const S32 led_h = 34;
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    kvgame::drawLed(mText, fromTop(mH, kBaizeLeft, top, led_w, led_h), kvui::fitText(sm, kvtr("BEST"), led_w - 14), llformat("%04d", g->mBestScore), mA);
+    kvgame::drawLed(mText, fromTop(mH, kBaizeLeft + led_w + 6, top, led_w, led_h), kvui::fitText(sm, kvtr("PLAYED"), led_w - 14), llformat("%03d", g->mGamesPlayed), mA);
+    kvgame::drawLed(mText, fromTop(mH, kBaizeLeft + 2 * (led_w + 6), top, led_w, led_h), kvui::fitText(sm, kvtr("WON"), led_w - 14), llformat("%03d", g->mGamesWon), mA);
+
+    LLFontDX* mono = LLFontDX::getFontMonospace();
+    const S32 y = mH - (top + led_h + 18);
+    kvui::addText(mText, kvui::fitText(mono, kvtr("CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3"), kBaizeW), mono, kBaizeLeft + 2, y, kvui::withAlpha(mA, 0.7f), LLFontDX::LEFT, LLFontDX::VCENTER);
+}
+
+void KVSolitaireView::draw()
+{
+    kvgame::accents(mA, mB);
+    const LLRect rect = getLocalRect();
+    mW = rect.getWidth();
+    mH = rect.getHeight();
+
+    // what the pointer is over, from the cards drawn the last time (the later a card was drawn, the higher it is)
+    mHoverKind = -1;
+    if (mInside)
+    {
+        for (auto it = mHits.rbegin(); it != mHits.rend(); ++it)
+        {
+            if (it->rect.pointInRect(mMouseX, mMouseY))
+            {
+                mHoverKind = it->kind;
+                mHoverA = it->a;
+                mHoverB = it->b;
+                break;
+            }
+        }
+    }
+    mHits.clear();
+
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    kvui::softBackdrop(rect, kvgame::kInk, mA, mB);
+    LLLocalClipRect clip(rect);
+
+    KVFloaterSolitaire* g = getParentByType<KVFloaterSolitaire>();
+    if (g)
+    {
+        drawHud(g);
+        kvui::flushText(mText);
+        drawTable(g);
+        drawBottom(g);
+        kvui::flushText(mText);
+    }
+    LLView::draw();
+}
+
+bool KVSolitaireView::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    mPressed = true;
+    mMouseX = x;
+    mMouseY = y;
+    KVFloaterSolitaire* g = getParentByType<KVFloaterSolitaire>();
+    if (!g) { return true; }
+    for (auto it = mHits.rbegin(); it != mHits.rend(); ++it)
+    {
+        if (!it->rect.pointInRect(x, y)) { continue; }
+        const Hit h = *it;
+        switch (h.kind)
+        {
+        case H_STOCK: g->onStockClicked(); break;
+        case H_WASTE: g->onWasteClicked(); break;
+        case H_FOUNDATION: g->onFoundationClicked(h.a); break;
+        case H_TABLEAU: g->onTableauClicked(h.a, h.b); break;
+        case H_NEW: g->onNewGameClicked(); break;
+        case H_DISP: kvgame::cycleTheme(); break;
+        default: break;
+        }
+        return true;
+    }
+    return LLView::handleMouseDown(x, y, mask);
+}
+
+// the second press of a double click arrives as a double click in the main window: it is one more press
+bool KVSolitaireView::handleDoubleClick(S32 x, S32 y, MASK mask)
+{
+    return handleMouseDown(x, y, mask);
+}
+
+bool KVSolitaireView::handleMouseUp(S32 x, S32 y, MASK mask)
+{
+    mPressed = false;
+    return LLView::handleMouseUp(x, y, mask);
+}
+
+bool KVSolitaireView::handleHover(S32 x, S32 y, MASK mask)
+{
+    mMouseX = x;
+    mMouseY = y;
+    mInside = true;
+    return true;
+}
+
+void KVSolitaireView::onMouseLeave(S32 x, S32 y, MASK mask)
+{
+    mInside = false;
+    LLView::onMouseLeave(x, y, mask);
 }

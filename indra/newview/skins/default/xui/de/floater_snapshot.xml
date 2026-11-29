@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Snapshot" title="SCHNAPPSCHUSS">
 	<floater.string name="unknown">
 		unbekannt
@@ -48,30 +48,26 @@
 	<string name="local_failed_str">
 		Fehler beim Speichern auf dem Computer.
 	</string>
-	<button label="AKTUALISIEREN" name="new_snapshot_btn"/>
+	<button label="AKTUALISIEREN" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
 		<text name="layer_type_label">
 			Aufnehmen:
 		</text>
 		<combo_box label="Bildebenen" name="layer_types">
-			<combo_box.item label="Farben" name="Colors"/>
-			<combo_box.item label="Tiefe" name="Depth"/>
+			<combo_box.item label="Farben" name="Colors" />
+			<combo_box.item label="Tiefe" name="Depth" />
 		</combo_box>
-		<check_box label="Benutzeroberfläche" name="ui_check"/>
-		<check_box label="HUDs" name="hud_check"/>
-		<check_box label="Standbild (Vollbild)" name="freeze_frame_check"/>
-		<check_box label="Automatisch aktualisieren" name="auto_snapshot_check"/>
-		<text name="filter_list_label">
-			Filter:
-		</text>
+		<check_box label="Benutzeroberfläche" name="ui_check" />
+		<check_box label="HUDs" name="hud_check" />
+		<check_box label="Standbild (Vollbild)" name="freeze_frame_check" />
+		<check_box label="Automatisch aktualisieren" name="auto_snapshot_check" />
+		<text name="filter_list_label">Filter:</text>
 		<combo_box label="Filter" name="filters_combobox" tool_tip="Bildfilter">
-			<combo_box.item label="Kein Filter" name="NoFilter"/>
+			<combo_box.item label="Kein Filter" name="NoFilter" />
 		</combo_box>
-	</panel>
+	<check_box name="guide_center_check" label="Mitte" tool_tip="Fadenkreuz in der Mitte" /><check_box name="balance_check" label="L$-Stand" /><check_box name="no_post_check" label="Ohne Nachbearbeitung" /><text name="guides_label">Hilfslinien:</text><check_box name="guide_thirds_check" label="Drittel" tool_tip="Drittel-Regel-Raster" /><check_box name="guide_golden_check" label="Goldener S." tool_tip="Raster nach goldenem Schnitt (phi)" /><check_box name="guide_diagonals_check" label="Diagonalen" tool_tip="Diagonale Linien von Ecke zu Ecke" /><check_box name="guide_safe_169_check" label="Sicher 16:9" tool_tip="Rahmen des sicheren Bereichs 16:9" /><check_box name="guide_safe_43_check" label="Sicher 4:3" tool_tip="Rahmen des sicheren Bereichs 4:3" /><check_box name="guide_safe_11_check" label="Sicher 1:1" tool_tip="Rahmen des sicheren Bereichs 1:1 (quadratisch)" /><slider name="guide_opacity_slider" label="Deckkraft" /></panel>
 	<text name="image_res_text">
 		[WIDTH] px (Breite) x [HEIGHT] px (Höhe)
 	</text>
-	<text name="file_size_label">
-		[SIZE] KB
-	</text>
-</floater>
+	<text name="file_size_label">[SIZE] KB</text>
+<panel name="succeeded_panel" /><panel name="failed_panel" /><text name="360_label">360°-Foto machen</text></floater>

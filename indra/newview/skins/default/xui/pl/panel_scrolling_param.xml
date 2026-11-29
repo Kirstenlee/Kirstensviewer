@@ -6,4 +6,4 @@
 	<text name="Loading...2">
 		Ładowanie...
 	</text>
-</panel>
+<button name="reset" label="Reset" tool_tip="Przywróć temu suwakowi zapisaną wartość" /></panel>

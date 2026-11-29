@@ -38,6 +38,7 @@ class LLButton;
 class LLLineEditor;
 class LLCheckBoxCtrl;
 class LLComboBox;
+class KVPickView;
 
 //////////////////////////////////////////////////////////////////////////////
 // floater class
@@ -54,6 +55,7 @@ class LLFloaterColorPicker
         virtual bool handleMouseDown ( S32 x, S32 y, MASK mask );
         virtual bool handleMouseUp ( S32 x, S32 y, MASK mask );
         virtual bool handleHover ( S32 x, S32 y, MASK mask );
+        virtual bool handleToolTip ( S32 x, S32 y, MASK mask );
         virtual void onMouseCaptureLost();
         virtual F32  getSwatchTransparency();
 
@@ -135,6 +137,16 @@ class LLFloaterColorPicker
         // draws color selection palette
         void drawPalette ();
 
+        // [S24] a palette cell by its place on screen, and the cell under a point (-1: none)
+        LLRect paletteCell ( S32 position ) const;
+        S32 paletteCellAt ( S32 x, S32 y ) const;
+        LLRect fieldRect () const;
+        LLRect lumRect () const;
+        LLRect nowRect () const;
+        LLRect wasRect () const;
+        void pasteColor ();
+        void copyColor ( S32 format );
+
         // find a complimentary color to the one passed in that can be used to highlight
         const LLColor4& getComplimentaryColor ( const LLColor4& backgroundColor );
 
@@ -173,6 +185,12 @@ class LLFloaterColorPicker
         const S32 numPaletteColumns;
         const S32 numPaletteRows;
         std::vector < LLColor4* > mPalette;
+        std::vector < std::string > mPaletteNames;      // [S24] the colour table entry behind each place
+        KVPickView* mPickView = nullptr;
+        // [S24] the colour under the pointer while the eyedropper is out
+        LLColor4 mPreviewColor;
+        bool mPreviewing = false;
+        void toggleScreenPick();
         S32 highlightEntry;
         const S32 mPaletteRegionLeft;
         const S32 mPaletteRegionTop;
@@ -198,7 +216,6 @@ class LLFloaterColorPicker
         LLButton* mPipetteBtn;
 
         LLComboBox* mCopyColorAsCombo;
-        void onCopyColor();
 
         F32       mContextConeOpacity;
         F32       mContextConeInAlpha;

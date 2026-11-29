@@ -29,7 +29,7 @@
 #include "llinspectremoteobject.h"
 #include "llinspect.h"
 #include "llmutelist.h"
-#include "llpanelblockedlist.h"
+#include "kvpeople.h"
 #include "llslurl.h"
 #include "lltrans.h"
 #include "llui.h"
@@ -125,7 +125,7 @@ void LLInspectRemoteObject::onClickBlock()
 {
     LLMute mute(mObjectID, mName, LLMute::OBJECT);
     LLMuteList::getInstance()->add(mute);
-    LLPanelBlockedList::showPanelAndSelect(mute.mID);
+    LLFloaterKVPeople::showTab("blocked_panel", mute.mID);
     closeFloater();
 }
 

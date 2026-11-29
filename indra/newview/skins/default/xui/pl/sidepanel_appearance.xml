@@ -6,7 +6,7 @@
 	<string name="Changing outfits" value="Zmiana stroju" />
 	<panel name="panel_currentlook">
 		<button name="edit_outfit_btn" tool_tip="Edytuj ten strój" />
-	</panel>
+	<text name="currentlook_status">(Stan)</text></panel>
 	<filter_editor label="Filtruj stroje" name="Filter" />
 	<button label="Nowy strój" name="newlook_btn" />
-</panel>
+<layout_stack name="top_menu_panel"><layout_panel name="filter_panel"><filter_editor name="Filter" label="Filtruj stroje" /></layout_panel><layout_panel name="options_gear_btn_panel"><menu_button name="options_gear_btn" tool_tip="Pokaż dodatkowe opcje" /></layout_panel><layout_panel name="options_sort_btn_panel"><menu_button name="sorting_menu_btn" tool_tip="Pokaż opcje sortowania" /></layout_panel><layout_panel name="trash_btn_panel"><dnd_button name="trash_btn" tool_tip="Usuń wybrany strój" /></layout_panel></layout_stack></panel>

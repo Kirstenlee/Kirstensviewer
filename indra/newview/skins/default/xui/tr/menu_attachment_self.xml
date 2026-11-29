@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Attachment Pie">
-	<menu_item_call label="Dokun" name="Attachment Object Touch"/>
-	<menu_item_call label="Düzenle" name="Edit..."/>
-	<menu_item_call label="Ayır" name="Detach"/>
-	<menu_item_call label="Otur" name="Sit Down Here"/>
-	<menu_item_call label="Kalk" name="Stand Up"/>
-	<menu_item_call label="Görünümüm" name="Change Outfit"/>
-	<menu_item_call label="Dış Görünümümü Düzenle" name="Edit Outfit"/>
-	<menu_item_call label="Şeklimi Düzenle" name="Edit My Shape"/>
-	<menu_item_call label="Konum Yüksekliği" name="Hover Height"/>
-	<menu_item_call label="İskeleti Sıfırla" name="Reset Skeleton"/>
-	<menu_item_call label="İskeleti ve Animasyonları Sıfırla" name="Reset Skeleton And Animations"/>
-	<menu_item_call label="Arkadaşlarım" name="Friends..."/>
-	<menu_item_call label="Gruplarım" name="Groups..."/>
-	<menu_item_call label="Profilim" name="Profile..."/>
-	<menu_item_call label="Dokularda Hata Ayıkla" name="Debug..."/>
-	<menu_item_call label="XML Dökümünü Al" name="Dump XML"/>
-	<menu_item_call label="Bırak" name="Drop"/>
-	<menu_item_call label="Parçacık Sahibini Engelle" name="Mute Particle"/>
-</context_menu>
+	<menu_item_call label="Dokun" name="Attachment Object Touch" />
+	<menu_item_call label="Düzenle" name="Edit..." />
+	<menu_item_call label="Ayır" name="Detach" />
+	<menu_item_call label="Otur" name="Sit Down Here" />
+	<menu_item_call label="Kalk" name="Stand Up" />
+	<menu_item_call label="Görünümüm" name="Change Outfit" />
+	<menu_item_call label="Dış Görünümümü Düzenle" name="Edit Outfit" />
+	<menu_item_call label="Şeklimi Düzenle" name="Edit My Shape" />
+	<menu_item_call label="Konum Yüksekliği" name="Hover Height" />
+	<menu_item_call label="İskeleti Sıfırla" name="Reset Skeleton" />
+	<menu_item_call label="İskeleti ve Animasyonları Sıfırla" name="Reset Skeleton And Animations" />
+	<menu_item_call label="Arkadaşlarım" name="Friends..." />
+	<menu_item_call label="Gruplarım" name="Groups..." />
+	<menu_item_call label="Profilim" name="Profile..." />
+	<menu_item_call label="Dokularda Hata Ayıkla" name="Debug..." />
+	<menu_item_call label="XML Dökümünü Al" name="Dump XML" />
+	<menu_item_call label="Bırak" name="Drop" />
+	<menu_item_call label="Parçacık Sahibini Engelle" name="Mute Particle" />
+<context_menu name="Take Off &gt;" label="Çıkar"><context_menu name="Clothes &gt;" label="Giysiler"><menu_item_call name="Shirt" label="Gömlek" /><menu_item_call name="Pants" label="Pantolon" /><menu_item_call name="Skirt" label="Etek" /><menu_item_call name="Shoes" label="Ayakkabılar" /><menu_item_call name="Socks" label="Çoraplar" /><menu_item_call name="Jacket" label="Ceket" /><menu_item_call name="Gloves" label="Eldivenler" /><menu_item_call name="Self Undershirt" label="Fanila" /><menu_item_call name="Self Underpants" label="Külot" /><menu_item_call name="Self Tattoo" label="Dövme" /><menu_item_call name="Self Physics" label="Fizik" /><menu_item_call name="Self Alpha" label="Alfa" /><menu_item_call name="All Clothes" label="Tüm Giysiler" /></context_menu><context_menu name="Detach Self HUD" label="BÜG" /><context_menu name="Detach Self" label="Ayır" /><menu_item_call name="Detach All" label="Tümünü Ayır" /></context_menu><menu_item_call name="EditGLTFMaterial" label="PBR materyalini düzenle" /><menu_item_call name="Show original" label="Envanterde göster" /><menu_item_call name="Add to favorites" label="Favorilere ekle" /><menu_item_call name="Remove from favorites" label="Favorilerden kaldır" /><menu_item_call name="NowWearing" label="Şu an giyilenler..." /><menu_item_call name="Edit Shape" label="Şekil..." /><menu_item_call name="Sit stand" label="Otur / kalk" /><menu_item_call name="Fly land" label="Uç / in" /><menu_item_call name="Stop Animating My Avatar" label="Animasyonları durdur" /></context_menu>

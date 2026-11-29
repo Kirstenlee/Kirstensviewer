@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Map" title="ミニマップ">
 	<floater.string name="ToolTipMsg">
 		[REGION]（ダブルクリックでマップを表示。Shift＋ドラッグで水平・垂直移動）
@@ -33,4 +33,4 @@
 	<text label="北西" name="floater_map_northwest" text="北西">
 		北西
 	</text>
-</floater>
+<floater.string name="ParcelSalePriceMsg">価格：L$ [PRICE]（L$ [PRICE_PER_SQM]／㎡）</floater.string><floater.string name="ParcelNameMsg">[PARCEL_NAME]</floater.string><floater.string name="ParcelSaleAreaMsg">面積：[AREA]m²</floater.string><floater.string name="ParcelOwnerMsg">所有者：[PARCEL_OWNER]</floater.string><floater.string name="RegionNameMsg">リージョン：[REGION_NAME]</floater.string><floater.string name="ToolTipHintMsg">ダブルクリックでマップを開く</floater.string><floater.string name="AltToolTipHintMsg">ダブルクリックでテレポート</floater.string></floater>

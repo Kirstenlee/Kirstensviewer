@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="精選地點" name="panel_picks">
-	<string name="no_picks" value="無精選地點"/>
+	<string name="no_picks" value="無精選地點" />
 	<text name="Tell everyone about your favorite places in Second Life.">
 		告訴大家你在Second Life中最愛的去處。
 	</text>
-	<button label="新增…" name="new_btn"/>
-	<button label="刪除…" name="delete_btn"/>
+	<button label="新增…" name="new_btn" />
+	<button label="刪除…" name="delete_btn" />
 	<text name="picks_panel_text">
 		載入中…
 	</text>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="main_body"><text name="picks_panel_text">載入中...</text></layout_panel><layout_panel name="buttons_header"><text name="header_text">告訴大家你在 Second Life 中最喜歡的地方。</text><button name="new_btn" label="新增..." tool_tip="在目前位置建立新的精選地點" /><button name="delete_btn" label="刪除..." tool_tip="刪除目前所選的精選" /></layout_panel></layout_stack></panel>

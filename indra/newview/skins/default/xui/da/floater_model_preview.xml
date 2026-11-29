@@ -1,65 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="Model Preview" title="Upload Model">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Model Preview" title="Upload model">
 	<string name="status_idle">
 		Idle
 	</string>
-	<string name="status_reading_file">
-		Loading...
-	</string>
-	<string name="status_generating_meshes">
-		Generating Meshes...
-	</string>
-	<string name="status_vertex_number_overflow">
-		Error: Vertex number is more than 65534, aborted!
-	</string>
-	<string name="high">
-		High
-	</string>
-	<string name="medium">
-		Medium
-	</string>
-	<string name="low">
-		Low
-	</string>
-	<string name="lowest">
-		Lowest
-	</string>
-	<string name="mesh_status_good">
-		Ship it!
-	</string>
+	<string name="status_reading_file">Henter...</string>
+	<string name="status_generating_meshes">Genererer meshes...</string>
+	<string name="status_vertex_number_overflow">Fejl: Antallet af vertices er over 65534, afbrudt!</string>
+	<string name="high">Høj</string>
+	<string name="medium">Mellem</string>
+	<string name="low">Lav</string>
+	<string name="lowest">Lavest</string>
+	<string name="mesh_status_good">Klar til afsendelse!</string>
 	<string name="mesh_status_na">
 		N/A
 	</string>
-	<string name="mesh_status_none">
-		None
-	</string>
-	<string name="mesh_status_submesh_mismatch">
-		Levels of detail have a different number of textureable faces.
-	</string>
-	<string name="mesh_status_mesh_mismatch">
-		Levels of detail have a different number of mesh instances.
-	</string>
-	<string name="mesh_status_too_many_vertices">
-		Level of detail has too many vertices.
-	</string>
-	<string name="mesh_status_missing_lod">
-		Missing required level of detail.
-	</string>
-	<string name="layer_all">
-		All
-	</string>
-	<string name="decomposing">
-		Analyzing...
-	</string>
-	<string name="simplifying">
-		Simplifying...
-	</string>
+	<string name="mesh_status_none">Ingen</string>
+	<string name="mesh_status_submesh_mismatch">Detaljeniveauerne har forskelligt antal flader, der kan få tekstur.</string>
+	<string name="mesh_status_mesh_mismatch">Detaljeniveauerne har forskelligt antal mesh-instanser.</string>
+	<string name="mesh_status_too_many_vertices">Detaljeniveauet har for mange vertices.</string>
+	<string name="mesh_status_missing_lod">Et påkrævet detaljeniveau mangler.</string>
+	<string name="layer_all">Alle</string>
+	<string name="decomposing">Analyserer...</string>
+	<string name="simplifying">Forenkler...</string>
 	<text name="name_label">
 		Name:
 	</text>
-	<text name="lod_label">
-		Preview:
-	</text>
+	<text name="lod_label">Visning:</text>
 	<combo_box name="preview_lod_combo" tool_tip="LOD to view in preview render">
 		<combo_item name="high">
 			Level of Detail: High
@@ -88,35 +54,35 @@
 	<text name="status">
 		[STATUS]
 	</text>
-	<button label="Defaults" name="reset_btn" tool_tip="Reset to defaults"/>
-	<button label="Upload" name="ok_btn" tool_tip="Upload to simulator"/>
-	<button label="Cancel" name="cancel_btn"/>
+	<button label="Defaults" name="reset_btn" tool_tip="Reset to defaults" />
+	<button label="Upload" name="ok_btn" tool_tip="Upload to simulator" />
+	<button label="Cancel" name="cancel_btn" />
 	<tab_container name="import_tab">
 		<panel label="Level of Detail" name="lod_panel">
 			<text name="lod_table_header">
 				Select Level of Detail:
 			</text>
-			<text name="high_label" value="High"/>
-			<text name="high_triangles" value="0"/>
-			<text name="high_vertices" value="0"/>
-			<text name="medium_label" value="Medium"/>
-			<text name="medium_triangles" value="0"/>
-			<text name="medium_vertices" value="0"/>
-			<text name="low_label" value="Low"/>
-			<text name="low_triangles" value="0"/>
-			<text name="low_vertices" value="0"/>
-			<text name="lowest_label" value="Lowest"/>
-			<text name="lowest_triangles" value="0"/>
-			<text name="lowest_vertices" value="0"/>
+			<text name="high_label" value="High" />
+			<text name="high_triangles" value="0" />
+			<text name="high_vertices" value="0" />
+			<text name="medium_label" value="Medium" />
+			<text name="medium_triangles" value="0" />
+			<text name="medium_vertices" value="0" />
+			<text name="low_label" value="Low" />
+			<text name="low_triangles" value="0" />
+			<text name="low_vertices" value="0" />
+			<text name="lowest_label" value="Lowest" />
+			<text name="lowest_triangles" value="0" />
+			<text name="lowest_vertices" value="0" />
 			<text name="lod_table_footer">
 				Level of Detail: [DETAIL]
 			</text>
 			<radio_group name="lod_file_or_limit" value="lod_from_file">
-				<radio_item label="Load from file" name="lod_from_file"/>
-				<radio_item label="Auto generate" name="lod_auto_generate"/>
-				<radio_item label="None" name="lod_none"/>
+				<radio_item label="Load from file" name="lod_from_file" />
+				<radio_item label="Auto generate" name="lod_auto_generate" />
+				<radio_item label="None" name="lod_none" />
 			</radio_group>
-			<button label="Browse..." name="lod_browse"/>
+			<button label="Browse..." name="lod_browse" />
 			<combo_box name="lod_mode">
 				<combo_item name="triangle_limit">
 					Triangle Limit
@@ -167,13 +133,13 @@
 			<text name="crease_label">
 				Crease Angle:
 			</text>
-			<spinner name="crease_angle" value="75"/>
+			<spinner name="crease_angle" value="75" />
 		</panel>
 		<panel label="Physics" name="physics_panel">
 			<panel name="physics geometry">
 				<radio_group name="physics_load_radio" value="physics_load_from_file">
-					<radio_item label="File:" name="physics_load_from_file"/>
-					<radio_item label="Use Level of Detail:" name="physics_use_lod"/>
+					<radio_item label="File:" name="physics_load_from_file" />
+					<radio_item label="Use Level of Detail:" name="physics_use_lod" />
 				</radio_group>
 				<combo_box name="physics_lod_combo" tool_tip="LOD to use for physics shape">
 					<combo_item name="physics_lowest">
@@ -189,23 +155,23 @@
 						High
 					</combo_item>
 				</combo_box>
-				<button label="Browse..." name="physics_browse"/>
+				<button label="Browse..." name="physics_browse" />
 			</panel>
 			<panel name="physics analysis">
-				<slider label="Smooth:" name="Smooth"/>
-				<check_box label="Close Holes (slow)" name="Close Holes (Slow)"/>
-				<button label="Analyze" name="Decompose"/>
-				<button label="Cancel" name="decompose_cancel"/>
+				<slider label="Smooth:" name="Smooth" />
+				<check_box label="Close Holes (slow)" name="Close Holes (Slow)" />
+				<button label="Analyze" name="Decompose" />
+				<button label="Cancel" name="decompose_cancel" />
 			</panel>
 			<panel name="physics simplification">
-				<slider label="Passes:" name="Combine Quality"/>
-				<slider label="Detail Scale:" name="Detail Scale"/>
-				<slider label="Retain:" name="Retain%"/>
-				<button label="Simplify" name="Simplify"/>
-				<button label="Cancel" name="simplify_cancel"/>
+				<slider label="Passes:" name="Combine Quality" />
+				<slider label="Detail Scale:" name="Detail Scale" />
+				<slider label="Retain:" name="Retain%" />
+				<button label="Simplify" name="Simplify" />
+				<button label="Cancel" name="simplify_cancel" />
 			</panel>
 			<panel name="physics info">
-				<slider label="Preview Spread:" name="physics_explode"/>
+				<slider label="Preview Spread:" name="physics_explode" />
 				<text name="physics_triangles">
 					Triangles: [TRIANGLES]
 				</text>
@@ -218,14 +184,34 @@
 			</panel>
 		</panel>
 		<panel label="Modifiers" name="modifiers_panel">
-			<spinner name="import_scale" value="1.0"/>
+			<spinner name="import_scale" value="1.0" />
 			<text name="import_dimensions">
 				[X] x [Y] x [Z] m
 			</text>
-			<check_box label="Textures" name="upload_textures"/>
-			<check_box label="Skin weight" name="upload_skin"/>
-			<check_box label="Joint positions" name="upload_joints"/>
-			<spinner name="pelvis_offset" value="0.0"/>
+			<check_box label="Textures" name="upload_textures" />
+			<check_box label="Skin weight" name="upload_skin" />
+			<check_box label="Joint positions" name="upload_joints" />
+			<spinner name="pelvis_offset" value="0.0" />
 		</panel>
 	</tab_container>
-</floater>
+<panel name="left_panel"><tab_container name="import_tab"><panel name="lod_panel" label="Detaljeniveau" title="Detaljeniveau"><text name="high_label" value="Høj" /><text name="low_label" value="Lav" /><text name="source" value="Kilde" /><text name="triangles" value="Trekanter" /><text name="vertices" value="Vertices" /><combo_box name="lod_source_high"><item name="Load from file" label="Indlæs fra fil" /><item name="MeshOpt Auto" label="Generér auto" /><item name="MeshOptCombine" label="Generér præcist" /><item name="MeshOptSloppy" label="Generér groft" /></combo_box><button name="lod_browse_high" label="Vælg..." /><combo_box name="lod_mode_high"><item name="Triangle Limit" label="Trekantgrænse" /><item name="Error Threshold" label="Fejltærskel" /></combo_box><text name="medium_label" value="Mellem" /><combo_box name="lod_source_medium"><item name="Load from file" label="Indlæs fra fil" /><item name="MeshOpt Auto" label="Generér auto" /><item name="MeshOptCombine" label="Generér præcist" /><item name="MeshOptSloppy" label="Generér groft" /><item name="Use LoD above" label="Brug LoD ovenfor" /></combo_box><button name="lod_browse_medium" label="Vælg..." /><combo_box name="lod_mode_medium"><item name="Triangle Limit" label="Trekantgrænse" /><item name="Error Threshold" label="Fejltærskel" /></combo_box><combo_box name="lod_source_low"><item name="Load from file" label="Indlæs fra fil" /><item name="MeshOpt Auto" label="Generér auto" /><item name="MeshOptCombine" label="Generér præcist" /><item name="MeshOptSloppy" label="Generér groft" /><item name="Use LoD above" label="Brug LoD ovenfor" /></combo_box><button name="lod_browse_low" label="Vælg..." /><combo_box name="lod_mode_low"><item name="Triangle Limit" label="Trekantgrænse" /><item name="Error Threshold" label="Fejltærskel" /></combo_box><text name="lowest_label" value="Lavest" /><combo_box name="lod_source_lowest"><item name="Load from file" label="Indlæs fra fil" /><item name="MeshOpt Auto" label="Generér auto" /><item name="MeshOptCombine" label="Generér præcist" /><item name="MeshOptSloppy" label="Generér groft" /><item name="Use LoD above" label="Brug LoD ovenfor" /></combo_box><button name="lod_browse_lowest" label="Vælg..." /><combo_box name="lod_mode_lowest"><item name="Triangle Limit" label="Trekantgrænse" /><item name="Error Threshold" label="Fejltærskel" /></combo_box><check_box name="gen_normals" label="Generér normaler" /><text name="crease_label" value="Foldvinkel:" /></panel><panel name="physics_panel" label="Fysik"><panel name="physics geometry"><combo_box name="physics_lod_combo" tool_tip="LOD, der bruges til fysikformen"><combo_item name="physics_high">Høj</combo_item><combo_item name="physics_low">Lav</combo_item><combo_item name="choose_one">Vælg...</combo_item><combo_item name="physics_medium">Mellem</combo_item><combo_item name="physics_lowest">Lavest</combo_item><combo_item name="physics_bounding_box">Afgrænsningsboks</combo_item><combo_item name="load_from_file">Fra fil</combo_item></combo_box><text name="first_step_name">Trin 1: Vælg en fysikmodel :</text><button name="physics_browse" label="Vælg..." /></panel><panel name="physics analysis havok"><button name="decompose_cancel" label="Annullér" /><text name="method_label">Trin 2: Konvertér til hylstre (valgfrit)</text><text name="analysis_method_label">Metode:</text><text name="quality_label">Kvalitet:</text><text name="smooth_method_label">Udglat:</text><check_box name="Close Holes (Slow)" label="Luk huller" /><button name="Decompose" label="Analysér" /></panel><panel name="physics analysis vhacd"><button name="analyze_cancel" label="Annullér" /><text name="method_label">Trin 2: Konvertér til hylstre (valgfrit)</text><text name="analysis_method_label">Udfyldning:</text><text name="resolution_label">Opløsning:</text><text name="hulls_label">Hylstre pr. mesh:</text><text name="smooth_method_label">Vertices pr. hylster:</text><text name="tolerance_label">Fejltolerance:</text><button name="Analyze" label="Analysér" /></panel><panel name="physics simplification"><button name="simplify_cancel" label="Annullér" /><text name="second_step_label">Trin 3: Forenkl</text><text name="simp_method_header">Metode:</text><text name="pass_method_header">Gennemløb:</text><text name="Detail Scale label">Detaljeskala:</text><text name="Retain%_label">Behold:</text><button name="Simplify" label="Forenkl" /></panel><panel name="physics info"><text name="results_text">Resultater:</text><text name="physics_triangles">Trekanter: [TRIANGLES],</text><text name="physics_points">Vertices: [POINTS],</text><text name="physics_hulls">Hylstre: [HULLS]</text></panel></panel><panel name="modifiers_panel" label="Uploadindstillinger"><text name="scale_label">Skala (1=ingen skalering):</text><text name="dimensions_label">Dimensioner:</text><check_box name="upload_textures" label="Medtag teksturer" /></panel><panel name="rigging_panel" label="Tilsidesættelser" title="Rigging"><check_box name="upload_skin" label="Medtag skin-vægte" /><check_box name="upload_joints" label="Medtag ledpositioner" /><check_box name="lock_scale_if_joint_position" label="Lås skalaen, hvis ledposition er defineret" /><text name="pelvis_offset_label">Z-forskydning (hæv eller sænk avataren):</text><text name="skin_too_many_joints">For mange skinnede led</text><text name="skin_unknown_joint">Modellen har et eller flere ukendte led</text><text name="joints_descr">Led:</text><text name="conflicts_description">[CONFLICTS] konflikter i [JOINTS_COUNT] led</text><text name="pos_overrides_descr">Positionstilsidesættelser for leddet '[JOINT]':</text><scroll_list name="pos_overrides_list"><scroll_list.columns name="model_name" label="Model" /></scroll_list></panel><panel name="logs_panel" label="Log" title="Log"><check_box name="verbose_logging" label="Detaljeret log (kan være meget langsom)" /></panel></tab_container><panel name="weights_and_warning_panel"><button name="cancel_btn" label="Annullér" /><button name="calculate_btn" label="Beregn vægt og gebyr" tool_tip="Beregn vægt og gebyr" /><button name="ok_btn" label="Upload" tool_tip="Upload til simulatoren" /><button name="reset_btn" label="Ryd indstillinger og nulstil formular" /><text name="upload_fee">Uploadgebyr: L$ [FEE]</text><text name="prim_weight">Landpåvirkning: [EQ]</text><text name="download_weight">Download: [ST]</text><text name="physics_weight">Fysik: [PH]</text><text name="server_weight">Server: [SIM]</text><panel name="price_breakdown_panel"><text name="price_breakdown_labels">
+Download:
+Fysik:
+Instanser:
+Teksturer:
+Model:
+</text><text name="price_breakdown">
+[STREAMING]
+[PHYSICS]
+[INSTANCES]
+[TEXTURES]
+[MODEL]
+</text></panel><panel name="physics_costs_panel">--&gt;<text name="physics_breakdown_labels">
+Grundhylster:
+Mesh:
+Analyseret:
+</text><text name="physics_breakdown">
+[PCH]
+[PM]
+[PHU]
+</text></panel><text name="warning_title">BEMÆRK:</text><text name="warning_message">Du har ikke rettigheder til at uploade mesh-modeller. [[VURL] Find ud af hvordan] du bliver certificeret.</text><text name="status">[STATUS]</text></panel><panel name="model_name_representation_panel"><text name="name_label">Modelnavn:</text></panel></panel><panel name="right_panel"><combo_box name="preview_lod_combo" tool_tip="LOD, der vises i forhåndsvisningen"><combo_item name="high">Høj</combo_item><combo_item name="low">Lav</combo_item><combo_item name="medium">Mellem</combo_item><combo_item name="lowest">Lavest</combo_item></combo_box><check_box name="show_physics" label="Fysik" /><check_box name="show_textures" label="Teksturer" /><text name="label_display">Vis...</text><check_box name="show_edges" label="Kanter" /><check_box name="show_skin_weight" label="Skin-vægte" /><check_box name="show_joint_overrides" label="Ledpositioner tilsidesat" /><check_box name="show_joint_positions" label="Led" /><text name="physics_explode_label">Adskil i visning:</text></panel><string name="status_parse_error">Fejl: Problem med at fortolke modellen - se loggen for detaljer.</string><string name="status_bind_shape_orientation">Advarsel: bind shape-matricen har ikke standardorienteringen med X fremad.</string><string name="status_material_mismatch">Fejl: Modellens materialer er ikke en delmængde af referencemodellens.</string><string name="bad_element">Fejl: elementet er ugyldigt</string><string name="mesh_status_invalid_material_list">LOD-materialerne er ikke en delmængde af referencemodellens.</string><string name="phys_status_vertex_limit_exceeded">Nogle fysikhylstre overskrider grænsen for vertices.</string><string name="phys_status_degenerate_triangles">Fysik-meshet er for tæt eller indeholder degenererede trekanter. Brug Analysér/Forenkl til at løse det.</string><string name="tbd">Ikke fastlagt</string><string name="ModelTextureScaling">En eller flere teksturer i modellen blev skaleret, så de holder sig inden for de tilladte grænser.</string><string name="TooManyJoint">Skinning deaktiveret på grund af for mange led: [JOINTS], maksimum: [MAX]</string><string name="UnrecognizedJoint">Rigget til et ukendt lednavn [NAME]</string><string name="UnknownJoints">Skinning deaktiveret på grund af [COUNT] ukendte led</string><string name="ModelLoaded">Modellen [MODEL_NAME] er indlæst</string><string name="InvBindCountMismatch">Antallet af bind-matricer passer ikke til antallet af led</string><string name="IncompleteTC">Data for teksturkoordinater er ikke komplette.</string><string name="PositionNaN">Fandt NaN under indlæsning af positionsdata fra DAE-modellen, ugyldig model.</string><string name="NormalsNaN">Fandt NaN under indlæsning af normaler fra DAE-modellen, ugyldig model.</string><string name="NegativeScaleTrans">Negativ skalering registreret, transformationen understøttes ikke. domInstance_geometry: [LABEL]</string><string name="NegativeScaleNormTrans">Negativ skalering registreret, transformationen efter normalisering understøttes ikke. domInstance_geometry: [LABEL]</string><string name="CantResolveGeometryUrl">Kan ikke finde frem til geometriens URL.</string><string name="ParsingErrorBadElement">Ugyldigt element</string><string name="ParsingErrorCantParseScene">Scenen kunne ikke fortolkes</string><string name="ParsingErrorCorrupt">Fejl i dae - tyder normalt på en beskadiget fil.</string><string name="ParsingErrorNoController">Kunne ikke verificere controlleren</string><string name="ParsingErrorNoDoc">Kan ikke finde det interne dokument</string><string name="ParsingErrorNoRoot">Dokumentet har ingen rod</string><string name="ParsingErrorNoScene">Dokumentet har ingen visual_scene</string><string name="ParsingErrorPositionInvalidModel">Kan ikke behandle mesh uden positionsdata. Ugyldig model.</string><string name="UnknownException">Importprogrammet gik ned under behandling af [FILENAME]. Hvis du oplever dette, og filen er gyldig, bedes du rapportere problemet til Second Life Support. Undtagelse: [EXCEPTION].</string><string name="NoScenesFound">Ingen scener er defineret i GLTF-filen</string><string name="InvalidMeshReference">Noden [NODE_NAME] henviser til et ugyldigt mesh [MESH_INDEX] (meshes i alt: [TOTAL_MESHES])</string><string name="InvalidGeometryNonTriangulated">Mesh [MESH_NAME] primitiv [PRIMITIVE_INDEX]: Ugyldig geometri med [INDEX_COUNT] indekser (skal være trianguleret)</string><string name="EmptyVertexArray">Mesh [MESH_NAME] primitiv [PRIMITIVE_INDEX]: Tomt vertex-array</string><string name="ErrorIndexLimit">Kan ikke behandle mesh [MESH_NAME] på grund af grænsen på 65.534 vertices. Antal vertices: [VERTEX_COUNT]</string><string name="TextureFound">Fandt teksturen: [TEXTURE_NAME] til materialet: [MATERIAL_NAME]</string><string name="IgnoredExtension">Modellen bruger en ikke-understøttet udvidelse: [EXT], de tilhørende materialeegenskaber ignoreres</string><string name="UnsupportedExtension">Kan ikke indlæse modellen, ikke-understøttet udvidelse: [EXT]</string><string name="FailedToCreateTempFile">Kunne ikke oprette midlertidig fil til den indlejrede [TEXTURE_TYPE]-tekstur [TEXTURE_INDEX]: [TEMP_FILE]</string><string name="SkinJointsOverLimit">Skin [SKIN_INDEX] definerer [JOINT_COUNT] kompatible led, maksimum er: [MAX]. Ubrugte led fjernes for hver model.</string><string name="SkinUsupportedJoints">Skin [SKIN_INDEX] definerer [JOINT_COUNT] led, men kun [LEGAL_COUNT] blev genkendt og er kompatible</string><string name="SkinUnusedJoints">Skin [SKIN_INDEX] definerer [JOINT_COUNT] kompatible led, hvoraf kun [USED_COUNT] blev brugt</string><string name="ModelTooManyJoints">Modellen [MODEL_NAME] bruger [JOINT_COUNT], maksimum: [MAX], upload kan mislykkes</string><string name="ModelSplitPrimitive">For mange vertices i primitiven [MODEL_NAME], den blev delt op i [FACE_COUNT] flader</string><string name="ModelTooManySubmodels">Modellen [MODEL_NAME] indeholder [SUBMODEL_COUNT] genererede mesh-dele, antallet blev skåret ned til [SUBMODEL_LIMIT]</string><string name="ParsingErrorMissingBuffer">Bufferen mangler eller er tom [BUFFER_NAME].</string><string name="ParsingErrorMissingBufferBin">Bufferen mangler eller er tom. Kontrollér, at filen [BUFFER_URI] findes.</string><string name="ParsingErrorException">Fortolkeren kunne ikke behandle [FILENAME]. Filen kan være beskadiget, ufuldstændig eller beskyttet mod læsning. Undtagelse: [EXCEPTION].</string></floater>

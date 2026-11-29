@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Map" title="MİNİ-HARİTA">
 	<floater.string name="ToolTipMsg">
 		[REGION](Haritayı açmak için çift tıkla, yatay hareket için shift çek)
@@ -33,4 +33,4 @@
 	<text label="KB" name="floater_map_northwest">
 		KB
 	</text>
-</floater>
+<floater.string name="ParcelSalePriceMsg">Fiyat: L$[PRICE] (L$[PRICE_PER_SQM]/m²)</floater.string><floater.string name="ParcelSaleAreaMsg">Alan: [AREA]m²</floater.string><floater.string name="ParcelOwnerMsg">Sahibi: [PARCEL_OWNER]</floater.string><floater.string name="RegionNameMsg">Bölge: [REGION_NAME]</floater.string><floater.string name="ToolTipHintMsg">Haritayı açmak için çift tıklayın</floater.string><floater.string name="AltToolTipHintMsg">Işınlanmak için çift tıklayın</floater.string></floater>

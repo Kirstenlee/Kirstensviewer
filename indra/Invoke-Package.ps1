@@ -240,10 +240,10 @@ if (Test-Path "build-vc145\newview\$configPath\app_settings\*.msg") {
     Copy-Item -Path "build-vc145\newview\$configPath\app_settings\*.msg" -Destination 'S24-Packaged\app_settings' -Force
 }
 
-# Copy generated XML files EXCEPT settings.xml and settings_files.xml (always use source versions from Stage 2)
+# Copy generated XML files EXCEPT the settings files (always use source versions from Stage 2)
 if (Test-Path "build-vc145\newview\$configPath\app_settings\*.xml") {
-    Write-Host "  Copying generated XML files (excluding settings.xml and settings_files.xml - using source versions)..." -ForegroundColor Cyan
-    Get-ChildItem "build-vc145\newview\$configPath\app_settings\*.xml" -Exclude 'settings.xml','settings_files.xml' | 
+    Write-Host "  Copying generated XML files (excluding the settings files - using source versions)..." -ForegroundColor Cyan
+    Get-ChildItem "build-vc145\newview\$configPath\app_settings\*.xml" -Exclude 'settings.xml','settings_files.xml','settings_per_account.xml' | 
         ForEach-Object { Copy-Item $_.FullName -Destination 'S24-Packaged\app_settings' -Force }
 }
 

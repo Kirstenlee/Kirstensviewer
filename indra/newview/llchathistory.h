@@ -35,6 +35,10 @@
 class LLChatHistory : public LLUICtrl
 {
 	public:
+        // [S24] select the next place the text occurs, and add a line of our own between messages
+        void kvFind(const std::string& text);
+        void kvAddMarker(const std::string& text);
+
 		struct Params : public LLInitParam::Block<Params, LLTextEditor::Params>
 		{
 			//Message header filename

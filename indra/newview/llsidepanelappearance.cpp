@@ -242,6 +242,12 @@ void LLSidepanelAppearance::updateToVisibility(const LLSD &new_visibility)
     }
     else
     {
+        // [S24] popped out is not closed: the camera stays on the avatar
+        const LLFloater* floater = gFloaterView->getParentFloater(this);
+        if (floater && floater->isHostedElsewhere())
+        {
+            return;
+        }
         if (gAgentCamera.cameraCustomizeAvatar() && gSavedSettings.getBOOL("AppearanceCameraMovement"))
         {
             gAgentCamera.changeCameraToDefault();

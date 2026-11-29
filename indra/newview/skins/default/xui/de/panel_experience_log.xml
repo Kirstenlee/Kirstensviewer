@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<panel label="EVENTS">
-	<string name="no_events" value="Keine Events."/>
-	<string name="loading" value="Laden..."/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel label="EVENTS" name="panel_experience_log">
+	<string name="no_events" value="Keine Events." />
+	<string name="loading" value="Laden..." />
 	<layout_stack>
 		<layout_panel>
 			<scroll_list name="experience_log_list">
-				<columns label="Zeit" name="time"/>
-				<columns label="Event" name="event"/>
-				<columns label="Erlebnis" name="experience_name"/>
-				<columns label="Objekt" name="object_name"/>
+				<columns label="Zeit" name="time" />
+				<columns label="Event" name="event" />
+				<columns label="Erlebnis" name="experience_name" />
+				<columns label="Objekt" name="object_name" />
 			</scroll_list>
-			<button label="Benachrichtigen" name="btn_notify"/>
-			<button label="Profil" name="btn_profile_xp"/>
-			<button label="Melden" name="btn_report_xp"/>
+			<button label="Benachrichtigen" name="btn_notify" />
+			<button label="Profil" name="btn_profile_xp" />
+			<button label="Melden" name="btn_report_xp" />
 		</layout_panel>
 		<layout_panel name="button_panel">
-			<check_box label="Alle Events benachrichtigen   Tage" name="notify_all"/>
-			<button label="Entfernen" name="btn_clear"/>
-			<button label="&lt;" name="btn_prev"/>
-			<button label="&gt;" name="btn_next"/>
+			<check_box label="Alle Events benachrichtigen   Tage" name="notify_all" />
+			<button label="Entfernen" name="btn_clear" />
+			<button label="&lt;" name="btn_prev" />
+			<button label="&gt;" name="btn_next" />
 		</layout_panel>
 	</layout_stack>
-</panel>
+<layout_stack name="ls1"><layout_panel name="list panel"><scroll_list name="experience_log_list"><columns name="time" label="Zeit" /><columns name="experience_name" label="Erlebnis" /><columns name="object_name" label="Objekt" /><columns name="event" label="Event" /></scroll_list><button name="btn_profile_xp" label="Profil" /><button name="btn_report_xp" label="Melden" /><button name="btn_notify" label="Benachrichtigen" /></layout_panel><layout_panel name="button_panel"><button name="btn_clear" label="Löschen" /><check_box name="notify_all" label="Alle Events   Tage" /></layout_panel></layout_stack></panel>

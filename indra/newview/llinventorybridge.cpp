@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 #include "llinventorybridge.h"
 
 // external projects
@@ -345,6 +346,62 @@ bool LLInvFVBridge::isLink() const
 bool LLInvFVBridge::isLibraryItem() const
 {
     return gInventory.isObjectDescendentOf(getUUID(),gInventory.getLibraryRootFolderID());
+}
+
+// [S24] Row style of the S24 inventory: icon kind, date and Library membership
+S32 LLInvFVBridge::getKVIconKind() const
+{
+    S32 kind = KV_ICON_OTHER;
+    switch (getInventoryType())
+    {
+    case LLInventoryType::IT_CATEGORY:
+    case LLInventoryType::IT_ROOT_CATEGORY:
+        switch (getPreferredType())
+        {
+        case LLFolderType::FT_TRASH:            kind = KV_ICON_TRASH; break;
+        case LLFolderType::FT_FAVORITE:         kind = KV_ICON_FAVORITES; break;
+        case LLFolderType::FT_LOST_AND_FOUND:   kind = KV_ICON_LOSTFOUND; break;
+        case LLFolderType::FT_OUTFIT:
+        case LLFolderType::FT_MY_OUTFITS:
+        case LLFolderType::FT_CURRENT_OUTFIT:   kind = KV_ICON_OUTFIT; break;
+        default:                                kind = KV_ICON_FOLDER; break;
+        }
+        break;
+    case LLInventoryType::IT_TEXTURE:
+    case LLInventoryType::IT_SNAPSHOT:      kind = KV_ICON_TEXTURE; break;
+    case LLInventoryType::IT_SOUND:         kind = KV_ICON_SOUND; break;
+    case LLInventoryType::IT_ANIMATION:     kind = KV_ICON_ANIMATION; break;
+    case LLInventoryType::IT_GESTURE:       kind = KV_ICON_GESTURE; break;
+    case LLInventoryType::IT_NOTECARD:      kind = KV_ICON_NOTECARD; break;
+    case LLInventoryType::IT_OBJECT:
+    case LLInventoryType::IT_ATTACHMENT:    kind = KV_ICON_OBJECT; break;
+    case LLInventoryType::IT_LSL:           kind = KV_ICON_SCRIPT; break;
+    case LLInventoryType::IT_LANDMARK:      kind = KV_ICON_LANDMARK; break;
+    case LLInventoryType::IT_CALLINGCARD:   kind = KV_ICON_CALLINGCARD; break;
+    case LLInventoryType::IT_SETTINGS:      kind = KV_ICON_SETTINGS; break;
+    case LLInventoryType::IT_MATERIAL:      kind = KV_ICON_MATERIAL; break;
+    case LLInventoryType::IT_MESH:          kind = KV_ICON_MESH; break;
+    case LLInventoryType::IT_WEARABLE:
+        kind = (LLWearableType::getInstance()->getAssetType(getWearableType()) == LLAssetType::AT_BODYPART) ? KV_ICON_BODYPART : KV_ICON_CLOTHING;
+        break;
+    default:
+        break;
+    }
+    if (isLink())
+    {
+        kind |= KV_ICON_LINK_FLAG;
+    }
+    return kind;
+}
+
+time_t LLInvFVBridge::getKVDate() const
+{
+    const LLInventoryType::EType type = getInventoryType();
+    if (type == LLInventoryType::IT_CATEGORY || type == LLInventoryType::IT_ROOT_CATEGORY)
+    {
+        return 0;
+    }
+    return getCreationDate();
 }
 
 /*virtual*/
@@ -5511,6 +5568,27 @@ std::string LLMarketplaceFolderBridge::getLabelSuffix() const
     return LLInvFVBridge::getLabelSuffix() + suffix;
 }
 
+std::string LLMarketplaceFolderBridge::getKVTag(LLColor4& color) const
+{
+    // only the listing folders themselves, directly under the marketplace root
+    if (!LLMarketplaceData::instance().isSLMDataFetched() || depth_nesting_in_marketplace(mUUID) != 1)
+    {
+        return std::string();
+    }
+    if (!LLMarketplaceData::instance().isListed(mUUID))
+    {
+        color = LLColor4(0.59f, 0.64f, 0.71f, 1.f);
+        return "Not linked";
+    }
+    if (LLMarketplaceData::instance().getActivationState(mUUID))
+    {
+        color = LLColor4(0.239f, 0.863f, 0.592f, 1.f);
+        return "Listed";
+    }
+    color = LLColor4(1.f, 0.706f, 0.329f, 1.f);
+    return "Unlisted";
+}
+
 LLFontDX::StyleFlags LLMarketplaceFolderBridge::getLabelStyle() const
 {
     return (LLMarketplaceData::instance().getActivationState(getUUID()) ? LLFontDX::BOLD : LLFontDX::NORMAL);
@@ -6528,7 +6606,7 @@ void LLLandmarkBridge::performAction(LLInventoryModel* model, std::string action
             key["type"] = "landmark";
             key["id"] = item->getUUID();
 
-            LLFloaterSidePanelContainer::showPanel("places", key);
+            LLFloaterKVPlaces::showProfile(key);
         }
     }
     else

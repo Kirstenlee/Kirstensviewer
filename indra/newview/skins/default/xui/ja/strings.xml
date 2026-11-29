@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <strings>
 	<string name="SECOND_LIFE">
 		Second Life
@@ -434,7 +434,7 @@ support@secondlife.com にお問い合わせください。
 	<string name="TooltipTooManyWearables">
 		[AMOUNT]個以上のアイテムを含むフォルダを装着できません。「詳細設定」＞「デバッグ設定を表示」＞「WearFolderLimit」でこの制限を変更できます。
 	</string>
-	<string name="TooltipPrice" value="L$ [AMOUNT]："/>
+	<string name="TooltipPrice" value="L$ [AMOUNT]：" />
 	<string name="TooltipSLIcon">
 		これは、SecondLife.com または LindenLab.com の公式ドメイン上のページにリンクします。
 	</string>
@@ -540,7 +540,7 @@ support@secondlife.com にお問い合わせください。
 	<string name="TooltipSLAPP">
 		クリックして secondlife:// コマンドを出します。
 	</string>
-	<string name="CurrentURL" value="現在のURL：[CurrentURL]"/>
+	<string name="CurrentURL" value="現在のURL：[CurrentURL]" />
 	<string name="TooltipEmail">
 		クリックして電子メールを作成します。
 	</string>
@@ -1015,9 +1015,7 @@ support@secondlife.com にお問い合わせください。
 	<string name="worldmap_results_none_found">
 		何も見つかりませんでした。
 	</string>
-	<string name="Ok">
-		OK
-	</string>
+	<string name="Ok">ＯＫ</string>
 	<string name="Premature end of file">
 		不完全なファイル
 	</string>
@@ -1123,15 +1121,9 @@ support@secondlife.com にお問い合わせください。
 	<string name="UnknownScriptPermission">
 		（不明）！
 	</string>
-	<string name="SIM_ACCESS_PG">
-		General
-	</string>
-	<string name="SIM_ACCESS_MATURE">
-		Moderate
-	</string>
-	<string name="SIM_ACCESS_ADULT">
-		Adult
-	</string>
+	<string name="SIM_ACCESS_PG">全般</string>
+	<string name="SIM_ACCESS_MATURE">中程度</string>
+	<string name="SIM_ACCESS_ADULT">アダルト</string>
 	<string name="SIM_ACCESS_DOWN">
 		オフライン
 	</string>
@@ -2991,9 +2983,7 @@ For AI Character: Get the closest navigable point to the point provided.
 	<string name="next">
 		次へ
 	</string>
-	<string name="ok">
-		OK
-	</string>
+	<string name="ok">ＯＫ</string>
 	<string name="GroupNotifyGroupNotice">
 		グループ通知
 	</string>
@@ -3105,14 +3095,14 @@ For AI Character: Get the closest navigable point to the point provided.
 	<string name="InventoryOutboxNotMerchantTitle">
 		マーケットプレイスでは誰でもアイテムを売ることができます。
 	</string>
-	<string name="InventoryOutboxNotMerchantTooltip"/>
+	<string name="InventoryOutboxNotMerchantTooltip" />
 	<string name="InventoryOutboxNotMerchant">
 		販売者になりたい方は、[[MARKETPLACE_CREATE_STORE_URL] マーケットプレイスストアを作成]する必要があります。
 	</string>
 	<string name="InventoryOutboxNoItemsTitle">
 		アウトボックスは空です。
 	</string>
-	<string name="InventoryOutboxNoItemsTooltip"/>
+	<string name="InventoryOutboxNoItemsTooltip" />
 	<string name="InventoryOutboxNoItems">
 		[[MARKETPLACE_DASHBOARD_URL] マーケットプレイス]に販売するアイテムを一覧するには、フォルダをこのエリアにドラッグし、「マーケットプレイスに送信」をクリックします。
 	</string>
@@ -3230,50 +3220,50 @@ For AI Character: Get the closest navigable point to the point provided.
 	<string name="Unconstrained">
 		アンコンストレインド（制約なし）
 	</string>
-	<string name="no_transfer" value=" （再販・譲渡不可）"/>
-	<string name="no_modify" value=" （編集不可）"/>
-	<string name="no_copy" value=" （コピー不可）"/>
-	<string name="worn" value=" （着用中）"/>
-	<string name="link" value=" （リンク）"/>
-	<string name="broken_link" value=" （壊れたリンク）"/>
+	<string name="no_transfer" value=" （再販・譲渡不可）" />
+	<string name="no_modify" value=" （編集不可）" />
+	<string name="no_copy" value=" （コピー不可）" />
+	<string name="worn" value=" （着用中）" />
+	<string name="link" value=" （リンク）" />
+	<string name="broken_link" value=" （壊れたリンク）" />
 	<string name="LoadingContents">
 		コンテンツをロード中です…
 	</string>
 	<string name="NoContents">
 		コンテンツなし
 	</string>
-	<string name="WornOnAttachmentPoint" value=" （[ATTACHMENT_POINT]に装着中）"/>
-	<string name="AttachmentErrorMessage" value="([ATTACHMENT_ERROR])"/>
-	<string name="ActiveGesture" value="[GESLABEL]（アクティブ）"/>
+	<string name="WornOnAttachmentPoint" value=" （[ATTACHMENT_POINT]に装着中）" />
+	<string name="AttachmentErrorMessage" value="([ATTACHMENT_ERROR])" />
+	<string name="ActiveGesture" value="[GESLABEL]（アクティブ）" />
 	<string name="PermYes">
 		はい
 	</string>
 	<string name="PermNo">
 		いいえ
 	</string>
-	<string name="Chat Message" value="チャット："/>
-	<string name="Sound" value=" サウンド："/>
-	<string name="Wait" value=" --- 待機：:"/>
-	<string name="AnimFlagStop" value=" アニメーションを停止："/>
-	<string name="AnimFlagStart" value=" アニメーションを開始："/>
-	<string name="Wave" value=" 手を振る"/>
-	<string name="GestureActionNone" value="なし"/>
-	<string name="HelloAvatar" value=" やあ、アバター！"/>
-	<string name="ViewAllGestures" value="すべて表示 &gt;&gt;"/>
-	<string name="GetMoreGestures" value="ショッピング &gt;&gt;"/>
-	<string name="Animations" value="アニメーション、"/>
-	<string name="Calling Cards" value="コーリングカード、"/>
-	<string name="Clothing" value="服装、"/>
-	<string name="Gestures" value="ジェスチャー、"/>
-	<string name="Landmarks" value="ランドマーク、"/>
-	<string name="Notecards" value="ノートカード、"/>
-	<string name="Objects" value="オブジェクト、"/>
-	<string name="Scripts" value="スクリプト、"/>
-	<string name="Sounds" value="サウンド、"/>
-	<string name="Textures" value="テクスチャ、"/>
-	<string name="Snapshots" value="スナップショット、"/>
-	<string name="No Filters" value="いいえ"/>
-	<string name="Since Logoff" value="–ログオフ以来"/>
+	<string name="Chat Message" value="チャット：" />
+	<string name="Sound" value=" サウンド：" />
+	<string name="Wait" value=" --- 待機：:" />
+	<string name="AnimFlagStop" value=" アニメーションを停止：" />
+	<string name="AnimFlagStart" value=" アニメーションを開始：" />
+	<string name="Wave" value=" 手を振る" />
+	<string name="GestureActionNone" value="なし" />
+	<string name="HelloAvatar" value=" やあ、アバター！" />
+	<string name="ViewAllGestures" value="すべて表示 &gt;&gt;" />
+	<string name="GetMoreGestures" value="ショッピング &gt;&gt;" />
+	<string name="Animations" value="アニメーション、" />
+	<string name="Calling Cards" value="コーリングカード、" />
+	<string name="Clothing" value="服装、" />
+	<string name="Gestures" value="ジェスチャー、" />
+	<string name="Landmarks" value="ランドマーク、" />
+	<string name="Notecards" value="ノートカード、" />
+	<string name="Objects" value="オブジェクト、" />
+	<string name="Scripts" value="スクリプト、" />
+	<string name="Sounds" value="サウンド、" />
+	<string name="Textures" value="テクスチャ、" />
+	<string name="Snapshots" value="スナップショット、" />
+	<string name="No Filters" value="いいえ" />
+	<string name="Since Logoff" value="–ログオフ以来" />
 	<string name="InvFolder My Inventory">
 		インベントリ
 	</string>
@@ -3790,17 +3780,17 @@ For AI Character: Get the closest navigable point to the point provided.
 	<string name="GroupsNone">
 		なし
 	</string>
-	<string name="Group" value="（グループ）"/>
+	<string name="Group" value="（グループ）" />
 	<string name="Unknown">
 		（不明）
 	</string>
-	<string name="SummaryForTheWeek" value="今週のまとめ。開始日は"/>
-	<string name="NextStipendDay" value="です。次回のお小遣い支給日："/>
+	<string name="SummaryForTheWeek" value="今週のまとめ。開始日は" />
+	<string name="NextStipendDay" value="です。次回のお小遣い支給日：" />
 	<string name="GroupPlanningDate">
 		[year,datetime,utc]年[mthnum,datetime,utc]月[day,datetime,utc]日
 	</string>
-	<string name="GroupIndividualShare" value="グループ 個人の割り当て"/>
-	<string name="GroupColumn" value="グループの設定"/>
+	<string name="GroupIndividualShare" value="グループ 個人の割り当て" />
+	<string name="GroupColumn" value="グループの設定" />
 	<string name="Balance">
 		残高
 	</string>
@@ -4113,9 +4103,9 @@ For AI Character: Get the closest navigable point to the point provided.
 	<string name="RegionNoCovenantOtherOwner">
 		この不動産には約款がありません。この不動産上の土地は不動産所有者により販売され、Linden Labは販売しません。販売に関するお問い合わせは、不動産所有者までお願い致します。
 	</string>
-	<string name="covenant_last_modified" value="最終更新日："/>
-	<string name="none_text" value="（なし）"/>
-	<string name="never_text" value="（無）"/>
+	<string name="covenant_last_modified" value="最終更新日：" />
+	<string name="none_text" value="（なし）" />
+	<string name="never_text" value="（無）" />
 	<string name="GroupOwned">
 		グループ所有
 	</string>
@@ -4673,9 +4663,7 @@ www.secondlife.com から最新バージョンをダウンロードしてくだ�
 	<string name="Brow Size">
 		眉毛上の隆起
 	</string>
-	<string name="Bug Eyes">
-		Bug Eyes
-	</string>
+	<string name="Bug Eyes">出目</string>
 	<string name="Bugged Eyes">
 		突き出た目
 	</string>
@@ -6623,8 +6611,8 @@ www.secondlife.com から最新バージョンをダウンロードしてくだ�
 	<string name="outfit_photo_verify_dimensions_error">
 		画像の寸法を確認できません。画像サイズがピッカーに表示されるまでお待ちください。
 	</string>
-	<string name="sentences_separator" value=" "/>
-	<string name="words_separator" value="、"/>
+	<string name="sentences_separator" value=" " />
+	<string name="words_separator" value="、" />
 	<string name="server_is_down">
 		大変申し訳ございませんが、予期しない問題が発生しました。サービスに関する既知の問題については、 https://status.secondlifegrid.net/?lang=ja-JP をご覧ください。
 問題が引き続き発生する場合は、お使いのネットワークやファイヤーウォールの設定を調べてください。
@@ -6704,9 +6692,7 @@ www.secondlife.com から最新バージョンをダウンロードしてくだ�
 	<string name="Premium_PlusMembership">
 		プレミアムプラス
 	</string>
-	<string name="InternalMembership">
-		Internal
-	</string>
+	<string name="InternalMembership">内部</string>
 	<string name="MembershipUpgradeText">
 		メンバーシッププランの変更…
 	</string>
@@ -6786,9 +6772,7 @@ www.secondlife.com から最新バージョンをダウンロードしてくだ�
 	<string name="Down">
 		↓
 	</string>
-	<string name="Home">
-		Home
-	</string>
+	<string name="Home">ホーム</string>
 	<string name="End">
 		End
 	</string>
@@ -7341,9 +7325,7 @@ www.secondlife.com から最新バージョンをダウンロードしてくだ�
 	<string name="TeleportMaturityExceeded">
 		住人はこのリージョン（地域）を訪問できません。
 	</string>
-	<string name="UserDictionary">
-		[User]
-	</string>
+	<string name="UserDictionary">[ユーザー]</string>
 	<string name="experience_tools_experience">
 		体験
 	</string>
@@ -7492,4 +7474,31 @@ www.secondlife.com のウェブサイトに接続できるかご確認くださ�
 このエラーが継続的に起こる場合は、Secondlife.com のサポートセクションから問題を報告してください。
 [https://community.secondlife.com/knowledgebase/%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%8A%E3%83%AC%E3%83%83%E3%82%B8%E3%83%99%E3%83%BC%E3%82%B9/%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%82%A8%E3%83%A9%E3%83%BC-r1283/ ナレッジベース]
 	</string>
-</strings>
+<string name="InvFolder Settings">設定</string><string name="Command_HowTo_Label">ガイドブック</string><string name="sky">空</string><string name="water">水面</string><string name="AgniGridLabelShort">Agni（本番）</string><string name="AditiGridLabelShort">Aditi（ベータ）</string><string name="LogoutFailedAgentNotInRegion">
+エージェントがリージョン内にいません。
+1分ほどしてから、もう一度ログインしてください。
+</string><string name="LoginFailedAuthenticationMFARequired">
+ログインを続けるには、多要素認証アプリの新しいトークンを入力してください。
+何かの間違いだと思われる場合は、support@secondlife.com にお問い合わせください
+</string><string name="Antique">アンティーク</string><string name="Badtrip">バッドトリップ</string><string name="Blownhighlights">白飛び</string><string name="Softfocus">ソフトフォーカス</string><string name="Brighten">明るく</string><string name="Cartoon">漫画調</string><string name="Darken">暗く</string><string name="Edges">輪郭の発光</string><string name="Focus">中央フォーカス</string><string name="Heatwave">陽炎</string><string name="Julesverne">ジュール・ヴェルヌ</string><string name="Lightleak">光漏れ</string><string name="Linearize">リニア化</string><string name="Negative">ネガ</string><string name="Overcast">曇天</string><string name="Posterize">ポスタリゼーション</string><string name="Rotatecolors180">色相シフト</string><string name="Sharpen">シャープ</string><string name="Thematrix">マトリックス</string><string name="ReorderClothingTooltip">ドラッグするか矢印を使うと、レイヤーを並べ替えられます</string><string name="TooltipOutfitNotInInventory">「My outfits」に入れられるのは、自分のインベントリにあるアイテムとアウトフィットだけです</string><string name="TooltipCantCreateOutfit">「My outfits」内では使用できないアイテムが含まれています</string><string name="TooltipCantMoveOutfitIntoOutfit">アウトフィットを別のアウトフィットの中に移動することはできません</string><string name="TooltipTextureRestrictedDrop">
+コピーと再販・プレゼントの権限に
+制限がないテクスチャのみ
+使用できます。
+</string><string name="ServerUnavailable">サービスは利用できません。</string><string name="render material">マテリアル</string><string name="ScriptTakeMoneyCaution">オブジェクト「&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;」が、あなたのリンデンドル（L$）アカウントへの完全なアクセスを求めています。許可すると、このオブジェクトはいつでもアカウントから資金を引き出すことや、全額を引き出すことができ、以後も追加の警告なしに継続して行えます。</string><string name="PrivilegedLandAccessCaution">オブジェクト「&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;」が、あなたの土地への特権アクセスを求めています。許可すると、追加の警告なしにあなたの土地を販売する可能性があります。</string><string name="ManageEstateSilently">不動産を通知なしで管理する</string><string name="ChangeYourDefaultAnimations">デフォルトのアニメーションを変更する</string><string name="PrivilegedLandAccess">あなたに代わって土地を販売する。</string><string name="UseGameControlInputs">ゲームパッドの入力を使用する。</string><string name="Linden Homes / Full Region">Lindenホーム / フルリージョン</string><string name="Validator_InvalidNumericString">無効な数値文字列です: 「[STR]」</string><string name="Validator_ShouldNotBeMinus">先頭の文字が無効です: 「[CH]」（マイナス記号は使えません）</string><string name="Validator_ShouldNotBeMinusOrZero">先頭の文字が無効です: 「[CH]」（マイナス記号とゼロは使えません）</string><string name="Validator_ShouldBeDigit">[NR]文字目が無効です: 「[CH]」（数字のみ使用できます）</string><string name="Validator_ShouldBeDigitOrDot">[NR]文字目が無効です: 「[CH]」（数字または小数点のみ使用できます）</string><string name="Validator_ShouldBeDigitOrAlpha">[NR]文字目が無効です: 「[CH]」（数字または英数字のASCII文字のみ使用できます）</string><string name="Validator_ShouldBeDigitOrAlphaOrSpace">[NR]文字目が無効です: 「[CH]」（数字、英数字のASCII文字、スペースのみ使用できます）</string><string name="Validator_ShouldBeDigitOrAlphaOrPunct">[NR]文字目が無効です: 「[CH]」（数字、英数字のASCII文字、句読点のみ使用できます）</string><string name="Validator_ShouldBeDigitOrAlphaOrPunctNotSpace">無効な文字（[NR]文字目）：'[CH]'（数字、ASCII英数字、または空白以外の記号のみ使用できます）</string><string name="Validator_ShouldBeDigitNotSpace">無効な文字（[NR]文字目）：'[CH]'（数字のみ使用でき、空白は使用できません）</string><string name="Validator_ShouldBeASCII">無効な文字（[NR]文字目）：'[CH]'（ASCII文字のみ使用できます）</string><string name="Validator_ShouldBeNewLineOrASCIINoPipe">[NR]文字目の文字[CH]は、印刷可能なASCII文字（パイプ記号を除く）または改行である必要があります</string><string name="InventoryNoMatchingFavorites">お気に入りに登録したアイテムはありません。</string><string name="MarketplaceNoListing">まだ出品リストはありません。</string><string name="InventorySingleFolderEmpty">フォルダは空です。</string><string name="InventorySingleFolderNoMatches">一致するものはありません。</string><string name="InventoryNoMaterial">インベントリにこのマテリアルのコピーがありません</string><string name="InventoryMarketplaceConnectionError">
+マーケットプレイスのリストに接続できませんでした。
+このメッセージが引き続き表示される場合は、http://support.secondlife.com からSecond Lifeサポートにお問い合わせください
+</string><string name="InventoryMarketplaceConnectionErrorReason">
+マーケットプレイスのリストに接続できませんでした。理由：[REASON]
+このメッセージが引き続き表示される場合は、http://support.secondlife.com からSecond Lifeサポートにお問い合わせください
+</string><string name="InvFolder Material">マテリアル</string><string name="InvFolder Materials">マテリアル</string><string name="AlreadyInGroup">すでにこのグループに参加しています</string><string name="RegionInfoEstateManagers">不動産マネージャー：（[ESTATEMANAGERS]人、最大[MAXMANAGERS]人）</string><string name="GroupMoneyStartDate">[year,datetime,utc]年[mth,datetime,utc]月[day,datetime,utc]日（[weekday,datetime,utc]）以降の取引</string><string name="MBDeviceLost">グラフィックデバイスが失われました（ドライバーのクラッシュと回復、GPUドライバーの更新、またはGPUの取り外しが原因です）。Kirstens S24を終了する必要があります。ビューワを再起動してください。</string><string name="MBOutOfMemoryTitle">メモリ不足</string><string name="MBOutOfMemoryErr">
+[APP_NAME]のメモリ要求が失敗しました。アプリケーションは続行できないため、終了します。
+
+コンピューターのRAMが少ない場合は、Second Lifeを実行する前に負荷の大きいアプリケーションを終了するか、ページファイルを割り当てるか、描画距離などのグラフィック設定を下げてください。
+</string><string name="MBMissingFile">
+[APP_NAME]は必要なファイルの一部にアクセスできないか、見つけられないため、終了します。
+
+https://secondlife.com/support/downloads/ からビューワを再インストールしてください。再インストール後も問題が解決しない場合は、https://support.secondlife.com にお問い合わせください。
+</string><string name="teleport_preamble_compact_chat">現在の場所：</string><string name="New Material">新しいマテリアル</string><string name="texture_load_area_error">[PIXELS]ピクセルを超える画像は読み込めません</string><string name="texture_load_format_error">画像の形式が正しくありません。</string><string name="texture_load_empty_file">ファイルが空です。</string><string name="Command_KVQuickChat_Label">Qチャット</string><string name="Command_AO_Tooltip">ビューワのAOを設定します</string><string name="Command_HowTo_Tooltip">よく使う操作の方法</string><string name="Command_Performance_Tooltip">S24 Tune-Up：フレームレートを確認し、何の負荷が最も高いかを調べます</string><string name="Command_KVQuickChat_Tooltip">Qチャット - ワールド内で没入感を損なわずにチャットできるコンパクトなチャットバー</string><string name="Material Texture Name Header">このマテリアルに含まれるテクスチャ：</string><string name="material_selection_title">マテリアルの選択</string><string name="material_selection_text">マテリアルを選択：</string><string name="material_batch_import_text">--- すべて一括アップロード ---</string><string name="day">デイサイクル</string><string name="GameControlFlycamOn">ゲームコントローラーのフライカメラ：オン</string><string name="GameControlFlycamOff">ゲームコントローラーのフライカメラ：オフ</string><string name="GameControlFlycamBlockedRlv">カメラ制限が有効な間は、フライカメラを使用できません</string><string name="CombatSettingsNoUrl">このリージョンは現在、戦闘設定の変更を受け付けられません</string><string name="LoginFailed">
+"システムの問題により、ログイン処理が完了しませんでした。数分後にもう一度お試しください。
+何かの間違いだと思われる場合は、https://support.secondlife.com でサポートにお問い合わせください"
+</string></strings>

@@ -19,15 +19,48 @@
              function="CheckControl"
              parameter="ShowNavbarNavigationPanel" />
     </menu_item_check>
-    <menu_item_check
-         label="Show Mini-Location Bar"
-         layout="topleft"
-         name="ShowMiniLocationPanel">
-           <on_click
-             function="ToggleControl"
-             parameter="ShowMiniLocationPanel" />
-             <on_check
-             function="CheckControl"
-             parameter="ShowMiniLocationPanel" />
+    <menu_item_separator />
+    <menu_item_check label="Docked bar" name="TopBarDocked">
+        <on_click function="KVTopBar.Set" parameter="style:0" />
+        <on_check function="KVTopBar.Is" parameter="style:0" />
     </menu_item_check>
+    <menu_item_check label="Floating glass bar" name="TopBarFloating">
+        <on_click function="KVTopBar.Set" parameter="style:1" />
+        <on_check function="KVTopBar.Is" parameter="style:1" />
+    </menu_item_check>
+    <menu_item_check label="Pill" name="TopBarPill">
+        <on_click function="KVTopBar.Set" parameter="style:2" />
+        <on_check function="KVTopBar.Is" parameter="style:2" />
+    </menu_item_check>
+    <menu_item_separator />
+    <menu_item_check label="Show favorites on the bar" name="TopBarFavorites">
+        <on_click function="ToggleControl" parameter="ShowNavbarFavoritesPanel" />
+        <on_check function="CheckControl" parameter="ShowNavbarFavoritesPanel" />
+    </menu_item_check>
+    <menu_item_check label="Bar animation" name="TopBarAnimate">
+        <on_click function="ToggleControl" parameter="KVToolbarAnimate" />
+        <on_check function="CheckControl" parameter="KVToolbarAnimate" />
+    </menu_item_check>
+    <menu label="Bar color" name="TopBarColour">
+        <menu_item_check label="Auto" name="TopBarColourAuto">
+            <on_click function="KVTopBar.Set" parameter="colour:0" />
+            <on_check function="KVTopBar.Is" parameter="colour:0" />
+        </menu_item_check>
+        <menu_item_check label="Amber" name="TopBarColourAmber">
+            <on_click function="KVTopBar.Set" parameter="colour:1" />
+            <on_check function="KVTopBar.Is" parameter="colour:1" />
+        </menu_item_check>
+        <menu_item_check label="Green" name="TopBarColourGreen">
+            <on_click function="KVTopBar.Set" parameter="colour:2" />
+            <on_check function="KVTopBar.Is" parameter="colour:2" />
+        </menu_item_check>
+        <menu_item_check label="Magenta" name="TopBarColourMagenta">
+            <on_click function="KVTopBar.Set" parameter="colour:3" />
+            <on_check function="KVTopBar.Is" parameter="colour:3" />
+        </menu_item_check>
+        <menu_item_check label="Mono" name="TopBarColourMono">
+            <on_click function="KVTopBar.Set" parameter="colour:4" />
+            <on_check function="KVTopBar.Is" parameter="colour:4" />
+        </menu_item_check>
+    </menu>
 </menu>

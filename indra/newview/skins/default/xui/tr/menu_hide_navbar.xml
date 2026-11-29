@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="hide_navbar_menu">
-	<menu_item_check label="Gezinme ve Favoriler Çubuğunu Göster" name="ShowNavbarNavigationPanel"/>
-	<menu_item_check label="Favoriler Çubuğunu Göster" name="ShowNavbarFavoritesPanel"/>
-	<menu_item_check label="Mini Konum Çubuğunu Göster" name="ShowMiniLocationPanel"/>
-</menu>
+	<menu_item_check label="Gezinme ve Favoriler Çubuğunu Göster" name="ShowNavbarNavigationPanel" />
+	<menu_item_check label="Favoriler Çubuğunu Göster" name="ShowNavbarFavoritesPanel" />
+<menu_item_check name="TopBarDocked" label="Sabit çubuk" /><menu_item_check name="TopBarFloating" label="Yüzen cam çubuk" /><menu_item_check name="TopBarPill" label="Hap" /><menu_item_check name="TopBarFavorites" label="Favorileri çubukta göster" /><menu_item_check name="TopBarAnimate" label="Çubuk animasyonu" /><menu name="TopBarColour" label="Çubuk rengi"><menu_item_check name="TopBarColourAuto" label="Otomatik" /><menu_item_check name="TopBarColourAmber" label="Kehribar" /><menu_item_check name="TopBarColourGreen" label="Yeşil" /><menu_item_check name="TopBarColourMagenta" label="Macenta" /><menu_item_check name="TopBarColourMono" label="Tek renk" /></menu></menu>

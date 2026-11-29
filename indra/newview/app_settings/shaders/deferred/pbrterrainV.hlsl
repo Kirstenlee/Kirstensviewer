@@ -22,10 +22,14 @@
  * SOFTWARE.
  */
 
-#define TERRAIN_PBR_DETAIL_EMISSIVE 0
-#define TERRAIN_PBR_DETAIL_OCCLUSION -1
-#define TERRAIN_PBR_DETAIL_NORMAL -2
-#define TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS -3
+// fxc evaluates #if in unsigned arithmetic, so a negative level compares wrong (0 >= -2 is false); the levels are
+// biased by 4 here so every comparison stays non-negative. TERRAIN_PBR_DETAIL itself (0 .. -4) is still the value the
+// shader manager injects.
+#define TERRAIN_PBR_DETAIL_LEVEL (TERRAIN_PBR_DETAIL + 4)
+#define TERRAIN_PBR_DETAIL_EMISSIVE 4
+#define TERRAIN_PBR_DETAIL_OCCLUSION 3
+#define TERRAIN_PBR_DETAIL_NORMAL 2
+#define TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS 1
 
 #define TERRAIN_PAINT_TYPE_HEIGHTMAP_WITH_NOISE 0
 #define TERRAIN_PAINT_TYPE_PBR_PAINTMAP 1
@@ -68,7 +72,7 @@ struct VSOutput
 #if TERRAIN_PLANAR_TEXTURE_SAMPLE_COUNT == 3
     float3 vary_vertex_normal : TEXCOORD2; // Used by pbrterrainUtilF.hlsl
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
     float3 vary_tangents[4] : TEXCOORD3;
     nointerpolation float vary_signs[4] : TEXCOORD7;
 #endif
@@ -101,7 +105,7 @@ VSOutput main(VSInput IN)
 #endif
     float3 t = mul(normal_matrix, IN.tangent.xyz);
 
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
     {
         float4 ttt[2];
         float4 transformed_tangent;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="item properties" title="Perfil del elemento">
 	<panel.string name="loading_experience">
 		(cargando)
@@ -27,19 +27,19 @@
 	<panel.string name="origin_inworld">
 		(En el mundo)
 	</panel.string>
-	<text name="title" value="Perfil del elemento"/>
-	<text name="origin" value="(Inventario)"/>
+	<text name="title" value="Perfil del elemento" />
+	<text name="origin" value="(Inventario)" />
 	<scroll_container name="item_profile_scroll">
 		<panel label="" name="item_profile">
 			<text name="LabelItemNameTitle">
 				Nombre:
 			</text>
-			<line_editor name="LabelItemName" tool_tip="El nombre está limitado a 63 caracteres. Los nombres de prim más largos deberán abreviarse. Los nombres solo pueden tener caracteres imprimibles que formen parte del código de caracteres ASCII-7 (no extendido), exceptuando la barra vertical «|»."/>
+			<line_editor name="LabelItemName" tool_tip="El nombre está limitado a 63 caracteres. Los nombres de prim más largos deberán abreviarse. Los nombres solo pueden tener caracteres imprimibles que formen parte del código de caracteres ASCII-7 (no extendido), exceptuando la barra vertical «|»." />
 			<text name="LabelItemDescTitle">
 				Descripción:
 			</text>
-			<line_editor name="LabelItemDescSingleLine" tool_tip="Cuando la opción «Mostrar Consejos al pasar el cursor en Todos los objetos» en los parámetros del visor esté seleccionada, cada vez que coloques el cursor del mouse sobre un objeto aparecerá su descripción. La descripción del prim está limitada a 127 bytes, cualquier string más larga quedará recortada."/>
-			<text_editor name="LabelItemDescMultiLine" tool_tip="Cuando la opción «Mostrar Consejos al pasar el cursor en Todos los objetos» en los parámetros del visor esté seleccionada, cada vez que coloques el cursor del mouse sobre un objeto aparecerá su descripción. La descripción del prim está limitada a 127 bytes, cualquier string más larga quedará recortada."/>
+			<line_editor name="LabelItemDescSingleLine" tool_tip="Cuando la opción «Mostrar Consejos al pasar el cursor en Todos los objetos» en los parámetros del visor esté seleccionada, cada vez que coloques el cursor del mouse sobre un objeto aparecerá su descripción. La descripción del prim está limitada a 127 bytes, cualquier string más larga quedará recortada." />
+			<text_editor name="LabelItemDescMultiLine" tool_tip="Cuando la opción «Mostrar Consejos al pasar el cursor en Todos los objetos» en los parámetros del visor esté seleccionada, cada vez que coloques el cursor del mouse sobre un objeto aparecerá su descripción. La descripción del prim está limitada a 127 bytes, cualquier string más larga quedará recortada." />
 			<text name="LabelCreatorTitle">
 				Creador:
 			</text>
@@ -56,34 +56,34 @@
 				<text name="perm_modify">
 					Tú puedes:
 				</text>
-				<check_box label="Modificar" name="CheckOwnerModify"/>
-				<check_box label="Copiar" name="CheckOwnerCopy"/>
-				<check_box label="Transferir" name="CheckOwnerTransfer"/>
+				<check_box label="Modificar" name="CheckOwnerModify" />
+				<check_box label="Copiar" name="CheckOwnerCopy" />
+				<check_box label="Transferir" name="CheckOwnerTransfer" />
 				<text name="AnyoneLabel">
 					Cualquiera:
 				</text>
-				<check_box label="Copiar" name="CheckEveryoneCopy" tool_tip="Todos pueden tomar una copia del objeto. El objeto y todos sus contenidos deben tener un permiso para copiar y transferir."/>
+				<check_box label="Copiar" name="CheckEveryoneCopy" tool_tip="Todos pueden tomar una copia del objeto. El objeto y todos sus contenidos deben tener un permiso para copiar y transferir." />
 				<text name="GroupLabel">
 					Grupo:
 				</text>
-				<check_box label="Compartir" name="CheckShareWithGroup" tool_tip="Permite que todos los miembros del grupo compartan tus permisos de modificación de este objeto. Debes transferirlo para activar las restricciones según los roles."/>
+				<check_box label="Compartir" name="CheckShareWithGroup" tool_tip="Permite que todos los miembros del grupo compartan tus permisos de modificación de este objeto. Debes transferirlo para activar las restricciones según los roles." />
 				<text name="NextOwnerLabel">
 					Próximo propietario:
 				</text>
-				<check_box label="Modificar" name="CheckNextOwnerModify" tool_tip="El próximo propietario puede editar ciertas propiedades como el nombre o la escala del objeto."/>
-				<check_box label="Copiar" name="CheckNextOwnerCopy" tool_tip="El próximo propietario puede realizar copias ilimitadas de este objeto. Las copias mantienen la información del creador y nunca pueden ser más permisivas que el objeto que se está copiando."/>
-				<check_box label="Transferir" name="CheckNextOwnerTransfer" tool_tip="El próximo propietario puede dar o revender este objeto."/>
+				<check_box label="Modificar" name="CheckNextOwnerModify" tool_tip="El próximo propietario puede editar ciertas propiedades como el nombre o la escala del objeto." />
+				<check_box label="Copiar" name="CheckNextOwnerCopy" tool_tip="El próximo propietario puede realizar copias ilimitadas de este objeto. Las copias mantienen la información del creador y nunca pueden ser más permisivas que el objeto que se está copiando." />
+				<check_box label="Transferir" name="CheckNextOwnerTransfer" tool_tip="El próximo propietario puede dar o revender este objeto." />
 			</panel>
-			<check_box label="En venta" name="CheckPurchase" tool_tip="Permite a las personas comprar este objeto, su contenido o su copia en el mundo virtual al precio indicado."/>
+			<check_box label="En venta" name="CheckPurchase" tool_tip="Permite a las personas comprar este objeto, su contenido o su copia en el mundo virtual al precio indicado." />
 			<combo_box name="ComboBoxSaleType" tool_tip="Selecciona si el comprador recibirá una copia, una copia del contenido o el objeto propiamente dicho.">
-				<combo_box.item label="Copiar" name="Copy"/>
-				<combo_box.item label="Contenidos" name="Contents"/>
-				<combo_box.item label="Original" name="Original"/>
+				<combo_box.item label="Copiar" name="Copy" />
+				<combo_box.item label="Contenidos" name="Contents" />
+				<combo_box.item label="Original" name="Original" />
 			</combo_box>
-			<spinner label="Precio: L$" name="Edit Cost" tool_tip="Precio del objeto."/>
+			<spinner label="Precio: L$" name="Edit Cost" tool_tip="Precio del objeto." />
 		</panel>
 	</scroll_container>
 	<panel name="button_panel">
-		<button label="Cancelar" name="cancel_btn"/>
+		<button label="Cancelar" name="cancel_btn" />
 	</panel>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="layout_item_name"><line_editor name="LabelItemName" tool_tip="El nombre está limitado a 63 caracteres. Los nombres de prim más largos deberán abreviarse. Los nombres solo pueden tener caracteres imprimibles que formen parte del código de caracteres ASCII-7 (no extendido), exceptuando la barra vertical «|»." /></layout_panel><layout_panel name="layout_item_details"><text name="LabelOwnerTitle">Propietario:</text><text name="LabelCreatorTitle">Creador:</text><text name="LabelAcquiredTitle">Adquirido:</text><button name="change_thumbnail_btn" label="Imagen..." /></layout_panel><layout_panel name="layout_item_description"><text name="LabelItemDescTitle">Descripción:</text><line_editor name="LabelItemDescSingleLine" tool_tip="Cuando alguien tiene activado en los ajustes del visor 'Ayudas emergentes en todos los objetos', ve la descripción emergente de cualquier objeto bajo el cursor. La descripción del prim está limitada a 127 bytes. Todo texto más largo se truncará." /><text_editor name="LabelItemDescMultiLine" tool_tip="Cuando alguien tiene activado en los ajustes del visor 'Ayudas emergentes en todos los objetos', ve la descripción emergente de cualquier objeto bajo el cursor. La descripción del prim está limitada a 127 bytes. Todo texto más largo se truncará." /><text name="LabelItemExperienceTitle">Experiencia:</text></layout_panel><layout_panel name="layout_item_permissions_sale"><text name="perm_modify">Permisos</text><text name="you_perm_modify">Puedes:</text><check_box name="CheckOwnerModify" label="Modificar" /><check_box name="CheckOwnerCopy" label="Copiar" /><check_box name="CheckOwnerTransfer" label="Transferir" /><text name="AnyoneLabel">Cualquiera:</text><check_box name="CheckEveryoneCopy" label="Copiar" tool_tip="Cualquiera puede tomar una copia del objeto. El objeto y todo su contenido deben tener permisos de copia y transferencia." /><text name="GroupLabel">Grupo:</text><check_box name="CheckShareWithGroup" label="Compartir" tool_tip="Permite que todos los miembros del grupo compartan tus permisos de modificación de este objeto. Debes transferirlo para activar las restricciones según los roles." /><text name="NextOwnerLabel">Próximo propietario:</text><check_box name="CheckNextOwnerModify" label="Modificar" tool_tip="El próximo propietario puede editar ciertas propiedades como el nombre o la escala del objeto." /><check_box name="CheckNextOwnerCopy" label="Copiar" tool_tip="El próximo propietario puede realizar copias ilimitadas de este objeto. Las copias mantienen la información del creador y nunca pueden ser más permisivas que el objeto que se está copiando." /><check_box name="CheckNextOwnerTransfer" label="Transferir" tool_tip="El próximo propietario puede dar o revender este objeto." /><check_box name="CheckPurchase" label="En venta" tool_tip="Permite a las personas comprar este objeto, su contenido o su copia en el mundo virtual al precio indicado." /><combo_box name="ComboBoxSaleType" tool_tip="Selecciona si el comprador recibirá una copia, una copia del contenido o el objeto propiamente dicho."><combo_box.item name="Copy" label="Copiar" /><combo_box.item name="Contents" label="Contenidos" /><combo_box.item name="Original" label="Original" /></combo_box><spinner name="Edit Cost" label="Precio: L$" tool_tip="Precio del objeto." /></layout_panel></layout_stack></panel>

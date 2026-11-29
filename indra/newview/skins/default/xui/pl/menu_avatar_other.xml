@@ -17,4 +17,4 @@
 	<menu_item_check name="Always use impostor" label="Zawsze upraszczaj" />
 	<menu_item_check name="Never use impostor" label="Nigdy nie upraszczaj" />
 	<menu_item_call label="Blokuj właściciela cząsteczek" name="Mute Particle" />
-</context_menu>
+<context_menu name="Render Avatar" label="Wyświetlaj tego awatara"><menu_item_check name="AlwaysRenderFully" label="Zawsze renderuj" /><menu_item_check name="DoNotRender" label="Nigdy nie renderuj" /><menu_item_call name="RenderNormally" label="Usuń z wyjątków" /><menu_item_call name="RenderExceptions" label="Wyjątki..." /></context_menu><menu_item_call name="Reset Skeleton" label="Zresetuj szkielet" /><menu_item_call name="Reset Skeleton And Animations" label="Zresetuj szkielet i animacje" /></context_menu>

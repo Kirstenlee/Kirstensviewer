@@ -1557,6 +1557,7 @@ void LLSphereProbes::setUniforms()
     static LLCachedControl<F32> probe_blur_spread(gSavedSettings, "RenderReflectionProbeBlurSpread", 0.0f);
     static LLCachedControl<bool> probe_auto_parallax(gSavedSettings, "RenderReflectionAutoParallax", true);
     static LLCachedControl<F32> probe_ambient_mult(gSavedSettings, "RenderReflectionProbeAmbientMultiplier", 1.0f);
+    static LLCachedControl<F32> master_ambient(gSavedSettings, "RenderReflectionMasterCubeAmbient", 0.25f);
     // Blends this probe's detail-mip sample toward its own top mip (max_probe_lod, the fully
     // GGX-convolved whole-hemisphere average - see tapRefMap()) at a tunable 0-1 weight. Unlike
     // probe_saturation/probe_contrast, this equalizes per-face brightness/color toward the room's own
@@ -1589,6 +1590,7 @@ void LLSphereProbes::setUniforms()
     static LLStaticHashedString sProbeAutoParallax("probe_auto_parallax");
     static LLStaticHashedString sProbeAmbientMultiplier("probe_ambient_multiplier");
     static LLStaticHashedString sProbeEqualize("probe_equalize");
+    static LLStaticHashedString sMasterAmbientShare("master_ambient_share");
     static LLStaticHashedString sProbeOpacity("probe_opacity");
     static LLStaticHashedString sGateGlossReject("reflection_gate_gloss_reject");
     static LLStaticHashedString sGateGlossAccept("reflection_gate_gloss_accept");
@@ -1605,6 +1607,8 @@ void LLSphereProbes::setUniforms()
     LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeAutoParallax, probe_auto_parallax ? 1.f : 0.f);
     LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeAmbientMultiplier, probe_ambient_mult);
     LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeEqualize, probe_equalize);
+    // only the nearby cube and the sky are sampled while it is in use; otherwise the ambient is left alone
+    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sMasterAmbientShare, masterIsExclusive() ? llclamp((F32)master_ambient, 0.f, 1.f) : 1.f);
     LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeOpacity, probe_opacity);
     LLHLSLShader::sCurBoundShaderPtr->uniform1f(sGateGlossReject, gate_gloss_reject);
     LLHLSLShader::sCurBoundShaderPtr->uniform1f(sGateGlossAccept, gate_gloss_accept);

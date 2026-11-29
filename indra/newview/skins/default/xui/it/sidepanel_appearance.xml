@@ -1,15 +1,15 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Vestiario" name="appearance panel">
-	<string name="No Outfit" value="Nessun vestiario"/>
-	<string name="Unsaved Changes" value="Modifiche non salvate"/>
-	<string name="Now Wearing" value="Abbigliamento attuale..."/>
-	<string name="Changing outfits" value="Cambio vestiti"/>
+	<string name="No Outfit" value="Nessun vestiario" />
+	<string name="Unsaved Changes" value="Modifiche non salvate" />
+	<string name="Now Wearing" value="Abbigliamento attuale..." />
+	<string name="Changing outfits" value="Cambio vestiti" />
 	<panel name="panel_currentlook">
-		<button label="M" name="editappearance_btn"/>
-		<button label="A" name="openoutfit_btn"/>
+		<button label="M" name="editappearance_btn" />
+		<button label="A" name="openoutfit_btn" />
 		<text name="currentlook_status">(Stato)</text>
-		<button label="" name="edit_outfit_btn" tool_tip="Modifica questo vestiario"/>
-		<text name="currentlook_name">&quot;I miei abiti&quot; con un nome davvero lungo come MOOSE</text>
+		<button label="" name="edit_outfit_btn" tool_tip="Modifica questo vestiario" />
+		<text name="currentlook_name">"I miei abiti" con un nome davvero lungo come MOOSE</text>
 	</panel>
-	<filter_editor label="Filtri per il vestiario" name="Filter"/>
-</panel>
+	<filter_editor label="Filtri per il vestiario" name="Filter" />
+<layout_stack name="top_menu_panel"><layout_panel name="filter_panel"><filter_editor name="Filter" label="Filtra outfit" /></layout_panel><layout_panel name="options_gear_btn_panel"><menu_button name="options_gear_btn" tool_tip="Mostra altre opzioni" /></layout_panel><layout_panel name="options_sort_btn_panel"><menu_button name="sorting_menu_btn" tool_tip="Mostra opzioni di ordinamento" /></layout_panel><layout_panel name="trash_btn_panel"><dnd_button name="trash_btn" tool_tip="Elimina l'outfit selezionato" /></layout_panel></layout_stack></panel>

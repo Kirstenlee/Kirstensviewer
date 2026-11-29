@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="main_panel">
 	<panel.string name="sender_resident_text">
 		Wysłał/a: "[SENDER_RESIDENT]"
@@ -42,8 +42,8 @@
 							<panel name="main_info_panel_expanded">
 								<panel name="button_panel">
 									<button name="join_btn" label="Dołącz" />
-									<button name="decline_btn" label="Anuluj"/>
-								</panel>
+									<button name="decline_btn" label="Anuluj" />
+								<button name="info_btn" label="Info" /></panel>
 							</panel>
 						</layout_panel>
 					</layout_stack>

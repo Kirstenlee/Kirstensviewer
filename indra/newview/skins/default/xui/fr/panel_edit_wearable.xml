@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Portable" name="panel_edit_wearable">
 	<string name="edit_shape_title">
 		Modification de la silhouette
@@ -46,7 +46,7 @@
 		Modification du tatouage
 	</string>
 	<string name="edit_universal_title">
-		Modifier l&apos;universel
+		Modifier l'universel
 	</string>
 	<string name="edit_physics_title">
 		Modification des propriétés physiques
@@ -102,25 +102,25 @@
 	<string name="physics_desc_text">
 		Propriétés physiques :
 	</string>
-	<labeled_back_button label="Enregistrer" name="back_btn" tool_tip="Revenir à Modifier la tenue"/>
-	<text name="edit_wearable_title" value="Modification de la silhouette"/>
+	<labeled_back_button label="Enregistrer" name="back_btn" tool_tip="Revenir à Modifier la tenue" />
+	<text name="edit_wearable_title" value="Modification de la silhouette" />
 	<panel label="Chemise" name="wearable_type_panel">
-		<text name="description_text" value="Silhouette :"/>
+		<text name="description_text" value="Silhouette :" />
 		<radio_group name="sex_radio">
-			<radio_item label="" name="sex_male" tool_tip="Homme" value="1"/>
-			<radio_item label="" name="sex_female" tool_tip="Femme" value="0"/>
+			<radio_item label="" name="sex_male" tool_tip="Homme" value="1" />
+			<radio_item label="" name="sex_female" tool_tip="Femme" value="0" />
 		</radio_group>
-		<icon name="male_icon" tool_tip="Homme"/>
-		<icon name="female_icon" tool_tip="Femme"/>
+		<icon name="male_icon" tool_tip="Homme" />
+		<icon name="female_icon" tool_tip="Femme" />
 	</panel>
 	<panel name="button_panel">
 		<layout_stack name="button_panel_ls">
 			<layout_panel name="save_as_btn_lp">
-				<button label="Enregistrer sous" name="save_as_button"/>
+				<button label="Enregistrer sous" name="save_as_button" />
 			</layout_panel>
 			<layout_panel name="revert_btn_lp">
-				<button label="Annuler" name="revert_button"/>
+				<button label="Annuler" name="revert_button" />
 			</layout_panel>
 		</layout_stack>
 	</panel>
-</panel>
+<filter_editor name="slider_find" label="Chercher un curseur : nez, lèvres..." /><button name="pictures_btn" label="Images" tool_tip="Afficher chaque curseur avec ses deux images d'aperçu" /><button name="compact_btn" label="Compact" tool_tip="Curseurs seuls, beaucoup plus à la fois" /></panel>

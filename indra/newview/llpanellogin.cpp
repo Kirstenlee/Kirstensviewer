@@ -27,6 +27,9 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llpanellogin.h"
+#include "kvloginbackdrop.h"
+#include "kvloginlive.h"
+#include "kvuidraw.h"
 #include "lllayoutstack.h"
 
 #include "indra_constants.h"        // for key and mask constants
@@ -219,7 +222,13 @@ LLPanelLogin::LLPanelLogin(const LLRect &rect,
     }
 
         buildFromFile( "panel_login.xml");
+    // [S24] looked up once, before the first layout
+    cacheControls();
     reshape(rect.getWidth(), rect.getHeight());
+
+    KVLoginBackdrop::attach();
+    KVLoginLive::attach();
+    KVLoginMusic::attach();
 
     LLLineEditor* password_edit(getChild<LLLineEditor>("password_edit"));
     password_edit->setKeystrokeCallback(onPassKey, this);
@@ -311,6 +320,7 @@ LLPanelLogin::LLPanelLogin(const LLRect &rect,
     std::string channel = LLVersionInfo::instance().getChannel();
     std::string version = stringize(LLVersionInfo::instance().getShortVersion(), " (",
                                     LLVersionInfo::instance().getBuild(), ')');
+    mVersionText = version;
 
     LLTextBox* forgot_password_text = getChild<LLTextBox>("forgot_password_text");
     forgot_password_text->setClickedCallback(onClickForgotPassword, NULL);
@@ -334,6 +344,9 @@ LLPanelLogin::LLPanelLogin(const LLRect &rect,
     getChild<LLCheckBoxCtrl>("remember_password")->setCommitCallback(boost::bind(&LLPanelLogin::onRememberPasswordCheck, this));
 
     mAlertListener = LLNotifications::instance().getChannel("Alerts")->connectChanged([this](const LLSD& notify){ return onUpdateNotification(notify); });
+
+    // [S24] the grid selector and the links are settled now
+    layoutCard();
 }
 
 void LLPanelLogin::addFavoritesToStartLocation()
@@ -442,6 +455,13 @@ void LLPanelLogin::addFavoritesToStartLocation()
 LLPanelLogin::~LLPanelLogin()
 {
     LLPanelLogin::sInstance = NULL;
+
+    // [S24] stops the backdrop and frees its target
+    KVLoginBackdrop::detach();
+    // [S24] no more live information is asked for
+    KVLoginLive::detach();
+    // [S24] the music fades out and is freed on its own
+    KVLoginMusic::detach();
 
     // Controls having keyboard focus by default
     // must reset it on destroy. (EXT-2748)
@@ -939,6 +959,11 @@ void LLPanelLogin::loadLoginPage()
 
     gViewerWindow->setMenuBackgroundColor(false, !LLGridManager::getInstance()->isInProductionGrid());
 
+    // [S24] the web frame's header names the grid whose page it shows
+    sInstance->mWebTitle = LLGridManager::getInstance()->getGridLabel();
+    // [S24] the live figures are the main grid's and are shown for no other
+    KVLoginLive::setGrid(LLGridManager::getInstance()->getGrid());
+
     if (sInstance->mWebBrowser)
     {
         if (sInstance->mWebBrowser->getCurrentNavUrl() != login_uri.asString())
@@ -1429,8 +1454,620 @@ void LLPanelLogin::collapseGridPanel(bool collapse)
     mLoginStack->updateLayout();
 }
 
+// +--------------------------------------------------------------------------+
+// | [S24] SIGN-IN CARD                                                       |
+// |                                                                          |
+// | The card, the field and button grounds and the web frame are drawn here, |
+// | under the XUI controls, which keep their names, callbacks and tab order  |
+// | and are only placed. Two forms: a tall card beside the web page, and a   |
+// | two-column card for short panels. Sizes are in UI units, so the whole    |
+// | layout follows the UI scale.                                             |
+// +--------------------------------------------------------------------------+
+
+namespace
+{
+    const kvtheme::Themed kCardGlass(0.043f, 0.071f, 0.110f, 1.f);
+    const LLColor4 kCardText(0.91f, 0.93f, 0.97f, 1.f);
+    const LLColor4 kCardDim(0.58f, 0.64f, 0.72f, 1.f);
+    const LLColor4 kCardEdge(0.59f, 0.71f, 0.90f, 1.f);
+    constexpr F32 kCardAlpha = 0.70f;       // enough of the sky shows through, and the words stay readable over it
+
+    constexpr S32 kGap = 18;                // between the card and the web frame: the width of middle_gutter
+    constexpr S32 kFieldH = 28;
+    constexpr S32 kCheckH = 24;
+    constexpr S32 kLoginH = 36;
+    constexpr S32 kSignH = 30;
+    constexpr S32 kGridGap = 12;            // above the grid selector's label
+    constexpr S32 kPadTall = 24;            // the tall card
+    constexpr S32 kBrandTall = 44;
+    constexpr S32 kPadWide = 20;            // the two-column card
+    constexpr S32 kBrandWide = 36;
+    constexpr S32 kWebMinW = 240;           // a narrower web frame is not shown
+    constexpr S32 kWebMaxW = 960;           // on wide screens the card and the web frame are centred, not stretched
+    constexpr S32 kBlockMaxH = 720;
+    constexpr S32 kNoticesMinW = 560;       // the notices panel is not shown under a narrower block
+    constexpr S32 kMusicSize = 14;          // the music switch; with its 4 above it stays inside the smaller padding (20)
+
+    // the music switch: a speaker, with two waves when on and a cross when off
+    void cardSpeaker(const LLRect& r, bool on, const LLColor4& color)
+    {
+        const F32 L = (F32)r.mLeft;
+        const F32 cy = (F32)(r.mTop + r.mBottom) * 0.5f;
+        const F32 s = (F32)r.getWidth();
+        gDX.begin(LLRender::TRIANGLES);
+        gDX.color4fv(color.mV);
+        // the box and the cone
+        gDX.vertex2f(L + s * 0.05f, cy + s * 0.16f); gDX.vertex2f(L + s * 0.05f, cy - s * 0.16f); gDX.vertex2f(L + s * 0.28f, cy - s * 0.16f);
+        gDX.vertex2f(L + s * 0.05f, cy + s * 0.16f); gDX.vertex2f(L + s * 0.28f, cy - s * 0.16f); gDX.vertex2f(L + s * 0.28f, cy + s * 0.16f);
+        gDX.vertex2f(L + s * 0.28f, cy + s * 0.16f); gDX.vertex2f(L + s * 0.28f, cy - s * 0.16f); gDX.vertex2f(L + s * 0.52f, cy - s * 0.42f);
+        gDX.vertex2f(L + s * 0.28f, cy + s * 0.16f); gDX.vertex2f(L + s * 0.52f, cy - s * 0.42f); gDX.vertex2f(L + s * 0.52f, cy + s * 0.42f);
+        gDX.end();
+
+        std::vector<LLVector2> line;
+        if (on)
+        {
+            for (const F32 radius : { 0.22f, 0.40f })
+            {
+                line.clear();
+                for (int i = -4; i <= 4; ++i)
+                {
+                    const F32 a = 0.17f * (F32)i;
+                    line.push_back(LLVector2(L + s * 0.52f + std::cos(a) * s * radius, cy + std::sin(a) * s * radius));
+                }
+                kvui::ribbon(line, 0.75f, color);
+            }
+        }
+        else
+        {
+            line.push_back(LLVector2(L + s * 0.64f, cy + s * 0.22f));
+            line.push_back(LLVector2(L + s * 0.98f, cy - s * 0.22f));
+            kvui::ribbon(line, 0.75f, color);
+            line.clear();
+            line.push_back(LLVector2(L + s * 0.64f, cy - s * 0.22f));
+            line.push_back(LLVector2(L + s * 0.98f, cy + s * 0.22f));
+            kvui::ribbon(line, 0.75f, color);
+        }
+    }
+
+    void cardField(const LLRect& r, bool focus, bool hover, const LLColor4& accent)
+    {
+        dx_rect_2d(r, LLColor4(0.f, 0.f, 0.f, 0.38f), true);
+        dx_rect_2d(r, focus ? kvui::withAlpha(accent, 0.95f) : kvui::withAlpha(kCardEdge, hover ? 0.45f : 0.22f), false);
+    }
+
+    // the mark of a drop-down list at the right of a field
+    void cardChevron(const LLRect& r, const LLColor4& color)
+    {
+        const F32 cx = (F32)r.mRight - 14.f;
+        const F32 cy = (F32)(r.mTop + r.mBottom) * 0.5f;
+        gDX.begin(LLRender::TRIANGLES);
+        gDX.color4fv(color.mV);
+        gDX.vertex2f(cx - 4.f, cy + 2.f);
+        gDX.vertex2f(cx, cy - 3.f);
+        gDX.vertex2f(cx + 4.f, cy + 2.f);
+        gDX.end();
+    }
+
+    void cardFocusRing(const LLRect& r, S32 cut)
+    {
+        kvui::outlineChamfer(LLRect(r.mLeft - 2, r.mTop + 2, r.mRight + 2, r.mBottom - 2), cut, LLColor4(1.f, 1.f, 1.f, 0.80f));
+    }
+}
+
+// [S24] every control the layout places or the drawing reads, looked up once
+void LLPanelLogin::cacheControls()
+{
+    mMainStack = getChild<LLLayoutStack>("main_stack");
+    mUIStack = getChild<LLLayoutStack>("ui_stack");
+    mLoginStack = getChild<LLLayoutStack>("login_stack");
+    mCenterStage = getChild<LLLayoutPanel>("center_stage");
+    mUIContainer = getChild<LLLayoutPanel>("ui_container");
+    mMiddleGutter = getChild<LLLayoutPanel>("middle_gutter");
+    mWebContainer = getChild<LLLayoutPanel>("web_container");
+    mGridPanel = getChild<LLLayoutPanel>("grid_panel");
+    mLoginPanel = getChild<LLLayoutPanel>("login_panel");
+    mUsernameCombo = getChild<LLComboBox>("username_combo");
+    mPasswordEdit = getChild<LLLineEditor>("password_edit");
+    mRememberName = getChild<LLCheckBoxCtrl>("remember_name");
+    mRememberPassword = getChild<LLCheckBoxCtrl>("remember_password");
+    mLocationText = getChild<LLTextBox>("location_text");
+    mLocationCombo = getChild<LLComboBox>("start_location_combo");
+    mGridText = getChild<LLTextBox>("grid_text");
+    mServerCombo = getChild<LLComboBox>("server_combo");
+    mForgotText = getChild<LLTextBox>("forgot_password_text");
+    mLoginBtn = getChild<LLButton>("connect_btn");
+    mSignBtn = getChild<LLButton>("sign_btn");
+    mWebBrowser = getChild<LLMediaCtrl>("login_html");
+
+    // the username and password fields' own labels move from inside the fields to above them
+    if (LLLineEditor* entry = mUsernameCombo->findChild<LLLineEditor>("Combo Text Entry"))
+    {
+        mUserLabel = entry->getLabel();
+        entry->setLabel(LLStringExplicit(std::string()));
+    }
+    mPassLabel = mPasswordEdit->getLabel();
+    mPasswordEdit->setLabel(LLStringExplicit(std::string()));
+
+    mLocationText->setColor(kCardDim);
+    mGridText->setColor(kCardDim);
+
+    mControlsCached = true;
+}
+
+// [S24] a view's rectangle in this panel's coordinates
+LLRect LLPanelLogin::panelRect(const LLView* view) const
+{
+    LLRect r;
+    view->localRectToOtherView(view->getLocalRect(), &r, this);
+    return r;
+}
+
+void LLPanelLogin::reshape(S32 width, S32 height, bool called_from_parent)
+{
+    LLPanel::reshape(width, height, called_from_parent);
+    layoutCard();
+}
+
+// [S24] sizes the card and the web frame for the panel as it is now and places every control. Runs when the panel is
+// reshaped (window size, UI scale) and when the grid selector or the help link appears or goes: never per frame.
+void LLPanelLogin::layoutCard()
+{
+    if (!mControlsCached || mInLayout)
+    {
+        return;
+    }
+    const S32 W = getRect().getWidth();
+    const S32 H = getRect().getHeight();
+    if (W <= 0 || H <= 0)
+    {
+        return;
+    }
+    mInLayout = true;
+
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    LLFontDX* med = LLFontDX::getFontSansSerifMedium();
+    const S32 lh = llmax(sm->getLineHeight(), 10);
+    const S32 label_h = lh + 5;                     // a label and the space under it
+    const S32 block = label_h + kFieldH;            // a label and its field
+    const S32 check = 3 + kCheckH;                  // a check box under a field
+    const S32 help_h = llmax(med->getLineHeight(), 12) + 2;
+    const S32 grid_h = kGridGap + block;
+
+    const bool grid = !mGridPanel->isCollapsed();
+    const bool help = mForgotText->getVisible();
+    mGridShown = grid;
+    mHelpShown = help;
+
+    // the widest words set the column: translations run longer than the English
+    S32 words_w = llmax(med->getWidth(mRememberName->getLabel()), med->getWidth(mRememberPassword->getLabel())) + 32;
+    words_w = llmax(words_w, med->getWidth(mForgotText->getText()) + 8);
+
+    // tall card: everything in one column, the help link and Create account at its foot
+    const S32 fw_tall = llclamp(words_w, 252, 340);
+    const S32 cw_tall = fw_tall + 2 * kPadTall;
+    const S32 foot_tall = (help ? help_h + 10 : 0) + kSignH;
+    const S32 login_tall = 20 + kLoginH + 16 + foot_tall;
+    const S32 tall_h = kPadTall + kBrandTall + 18 + block + check + 10 + block + check + 12 + block
+                     + (grid ? grid_h : 0) + login_tall + kPadTall;
+
+    // two-column card: name and password on the left; start location, grid and the buttons on the right
+    const S32 fw_wide = llclamp(words_w, 220, 300);
+    const S32 cw_wide = 2 * fw_wide + 3 * kPadWide;
+    const S32 login_wide = 14 + kLoginH + 8 + (help ? help_h + 6 : 0) + kSignH;
+    const S32 left_h = block + check + 8 + block + check;
+    const S32 right_h = block + (grid ? grid_h : 0) + login_wide;
+    const S32 wide_h = kPadWide + kBrandWide + 12 + llmax(left_h, right_h) + kPadWide;
+
+    // the tall card when it fits with the strip under it, the two-column card when the panel is short; the strip's
+    // room is the first thing given up, the margin the last
+    S32 margin = llclamp(llmin(W, H) / 36, 12, 32);
+    const S32 strip_h = 2 * lh + 26;
+    // no room is kept for a strip that has nothing to show (switched off, another grid)
+    const S32 live = KVLoginLive::level();
+    mLiveLevel = live;
+    auto fits = [&](S32 w, S32 h, bool with_strip)
+    {
+        return W >= w + 2 * margin && H >= h + 2 * margin + (with_strip && live > 0 ? kGap + strip_h : 0);
+    };
+    bool wide = false;
+    bool strip = true;
+    if (fits(cw_tall, tall_h, true))
+    {
+    }
+    else if (fits(cw_wide, wide_h, true))
+    {
+        wide = true;
+    }
+    else if (fits(cw_tall, tall_h, false))
+    {
+        strip = false;
+    }
+    else if (fits(cw_wide, wide_h, false))
+    {
+        wide = true;
+        strip = false;
+    }
+    else
+    {
+        // smaller than either card: whichever loses least
+        strip = false;
+        margin = 4;
+        wide = W >= cw_wide + 2 * margin && H < tall_h + 2 * margin;
+    }
+    strip = strip && live > 0;
+
+    const S32 cw = wide ? cw_wide : cw_tall;
+    const S32 fw = wide ? fw_wide : fw_tall;
+    const S32 natural_h = wide ? wide_h : tall_h;
+    const S32 web_room = W - 2 * margin - cw - kGap;
+    const bool web = web_room >= kWebMinW;
+    const S32 web_w = web ? llmin(web_room, kWebMaxW) : 0;
+    const S32 block_w = cw + (web ? kGap + web_w : 0);
+
+    // the grid notices go under the strip only where the block is already as tall as it gets and the panel still has
+    // height to spare for three rows or more: large displays, never a laptop
+    const S32 notice_head_h = lh + 14;
+    const S32 notice_row_h = lh + 10;
+    S32 notice_rows = 0;
+    if (strip && live >= 2 && block_w >= kNoticesMinW)
+    {
+        const S32 spare = H - 2 * margin - (kGap + strip_h) - llmax(natural_h, kBlockMaxH) - kGap - notice_head_h - 6;
+        if (spare >= 3 * notice_row_h)
+        {
+            notice_rows = llmin(5, spare / notice_row_h);
+        }
+    }
+    const S32 notices_h = notice_rows > 0 ? notice_head_h + notice_rows * notice_row_h + 6 : 0;
+    const S32 below = strip ? kGap + strip_h + (notice_rows > 0 ? kGap + notices_h : 0) : 0;
+    const S32 block_h = llclamp(H - 2 * margin - below, natural_h, llmax(natural_h, kBlockMaxH));
+    const S32 top = llmin(H - margin, (H + block_h + below) / 2);
+    const S32 bottom = top - block_h;
+    mWebShown = web;
+
+    // the stacks centre the block and set the columns; rows are placed below
+    if (mMiddleGutter->getVisible() != web)
+    {
+        mMiddleGutter->setVisible(web);
+    }
+    if (mWebContainer->getVisible() != web)
+    {
+        mWebContainer->setVisible(web);
+    }
+    mCenterStage->reshape(block_w, mCenterStage->getRect().getHeight());
+    mMainStack->updateLayout();
+    mUIContainer->reshape(cw, mUIContainer->getRect().getHeight());
+    if (web)
+    {
+        mWebContainer->reshape(web_w, mWebContainer->getRect().getHeight());
+    }
+    mUIStack->updateLayout();
+
+    // the card's column in this panel's coordinates
+    S32 ox = 0;
+    S32 oy = 0;
+    mUIContainer->localPointToOtherView(0, 0, &ox, &oy, this);
+    auto place = [&](LLView* view, LLRect r)
+    {
+        r.translate(-ox, -oy);
+        view->setShape(r);
+    };
+
+    mCardRect = LLRect(ox, top, ox + cw, bottom);
+    // the music switch sits in the card's top-right corner, inside the padding above the wordmark in both forms
+    mMusicRect = LLRect(ox + cw - 6 - kMusicSize, top - 4, ox + cw - 6, top - 4 - kMusicSize);
+
+    S32 stack_left = 0;
+    S32 stack_top = 0;
+    S32 login_h = 0;
+    if (!wide)
+    {
+        const S32 x = ox + kPadTall;
+        S32 y = top - kPadTall;
+        mBrandRect = LLRect(x, y, x + fw, y - kBrandTall);
+        y -= kBrandTall + 18;
+        mUserLabelRect = LLRect(x, y, x + fw, y - lh);
+        place(mUsernameCombo, LLRect(x, y - label_h, x + fw, y - block));
+        y -= block;
+        place(mRememberName, LLRect(x, y - 3, x + fw, y - check));
+        y -= check + 10;
+        mPassLabelRect = LLRect(x, y, x + fw, y - lh);
+        place(mPasswordEdit, LLRect(x, y - label_h, x + fw, y - block));
+        y -= block;
+        place(mRememberPassword, LLRect(x, y - 3, x + fw, y - check));
+        y -= check + 12;
+        place(mLocationText, LLRect(x, y, x + fw, y - lh - 2));
+        place(mLocationCombo, LLRect(x, y - label_h, x + fw, y - block));
+        y -= block;
+        stack_left = x;
+        stack_top = y;
+        // whatever height the card has to spare goes between Log in and the foot
+        login_h = llmax(login_tall, y - (grid ? grid_h : 0) - (bottom + kPadTall));
+    }
+    else
+    {
+        const S32 x = ox + kPadWide;
+        const S32 x2 = x + fw + kPadWide;
+        S32 y = top - (block_h - wide_h) / 2 - kPadWide;
+        mBrandRect = LLRect(x, y, ox + cw - kPadWide, y - kBrandWide);
+        y -= kBrandWide + 12;
+        S32 yl = y;
+        mUserLabelRect = LLRect(x, yl, x + fw, yl - lh);
+        place(mUsernameCombo, LLRect(x, yl - label_h, x + fw, yl - block));
+        yl -= block;
+        place(mRememberName, LLRect(x, yl - 3, x + fw, yl - check));
+        yl -= check + 8;
+        mPassLabelRect = LLRect(x, yl, x + fw, yl - lh);
+        place(mPasswordEdit, LLRect(x, yl - label_h, x + fw, yl - block));
+        yl -= block;
+        place(mRememberPassword, LLRect(x, yl - 3, x + fw, yl - check));
+        place(mLocationText, LLRect(x2, y, x2 + fw, y - lh - 2));
+        place(mLocationCombo, LLRect(x2, y - label_h, x2 + fw, y - block));
+        stack_left = x2;
+        stack_top = y - block;
+        login_h = login_wide;
+    }
+
+    // the grid selector and the buttons stay in their own stack, which closes the grid's row when it is hidden
+    const S32 foot_gap = wide ? 6 : 10;
+    place(mLoginStack, LLRect(stack_left, stack_top, stack_left + fw, stack_top - (grid ? grid_h : 0) - login_h));
+    mGridPanel->reshape(fw, grid_h);
+    mLoginPanel->reshape(fw, login_h);
+    mLoginStack->updateLayout();
+    mGridText->setShape(LLRect(0, grid_h - kGridGap, fw, grid_h - kGridGap - lh - 2));
+    mServerCombo->setShape(LLRect(0, kFieldH, fw, 0));
+    const S32 login_top = login_h - (wide ? 14 : 20);
+    mLoginBtn->setShape(LLRect(0, login_top, fw, login_top - kLoginH));
+    // the link is only as wide as its words, so that only they take the click
+    const S32 help_w = llmin(fw, med->getWidth(mForgotText->getText()) + 16);
+    mForgotText->setShape(LLRect((fw - help_w) / 2, kSignH + foot_gap + help_h, (fw + help_w) / 2, kSignH + foot_gap));
+    mSignBtn->setShape(LLRect(0, kSignH, fw, 0));
+
+    // the web page in its frame, under a header
+    if (web)
+    {
+        S32 wx = 0;
+        S32 wy = 0;
+        mWebContainer->localPointToOtherView(0, 0, &wx, &wy, this);
+        mWebFrame = LLRect(wx, top, wx + web_w, bottom);
+        mWebHeaderH = lh + 14;
+        LLRect page(mWebFrame.mLeft + 1, mWebFrame.mTop - mWebHeaderH, mWebFrame.mRight - 1, mWebFrame.mBottom + 1);
+        page.translate(-wx, -wy);
+        // only when it changed: a reshape resizes the page's texture
+        if (mWebBrowser->getRect() != page)
+        {
+            mWebBrowser->setShape(page);
+        }
+    }
+    else
+    {
+        mWebFrame = LLRect();
+    }
+
+    // the live strip goes under the card and the web frame and is as wide as both; the grid notices under that
+    mStripRect = strip ? LLRect(ox, bottom - kGap, ox + block_w, bottom - kGap - strip_h) : LLRect();
+    mNoticeRows = notice_rows;
+    mNoticesRect = notice_rows > 0 ? LLRect(ox, mStripRect.mBottom - kGap, ox + block_w, mStripRect.mBottom - kGap - notices_h) : LLRect();
+
+    // the drawing follows where the controls really are
+    mUserField = panelRect(mUsernameCombo);
+    mPassField = panelRect(mPasswordEdit);
+    mLocationField = panelRect(mLocationCombo);
+    mServerField = panelRect(mServerCombo);
+    mRememberNameRect = panelRect(mRememberName);
+    mRememberPasswordRect = panelRect(mRememberPassword);
+    mLoginRect = panelRect(mLoginBtn);
+    mSignRect = panelRect(mSignBtn);
+    mInLayout = false;
+}
+
+// [S24] the glass under the controls: the card with the wordmark and the field labels, the grounds of the fields and
+// the two buttons with their hover, pressed and focus states, and the frame of the web page
+void LLPanelLogin::drawCard()
+{
+    LLColor4 a;
+    LLColor4 b;
+    kvui::themeColors(0, a, b, true);
+    const LLColor4 white(1.f, 1.f, 1.f, 1.f);
+    const LLColor4 glass = kvui::withAlpha(kCardGlass.get(), kCardAlpha);
+    const LLColor4 edge = kvui::withAlpha(kCardEdge, 0.22f);
+
+    S32 mx = 0;
+    S32 my = 0;
+    LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
+    auto over = [&](const LLRect& r) { return r.pointInRect(mx, my); };
+
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    kvui::TextList text;
+
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+
+    // the card: glass, a soft wash of the two accents in opposite corners, an edge and a line of the accents on top
+    {
+        const LLRect& c = mCardRect;
+        const F32 L = (F32)c.mLeft, R = (F32)c.mRight, T = (F32)c.mTop, B = (F32)c.mBottom;
+        dx_rect_2d(c, glass, true);
+        gDX.begin(LLRender::TRIANGLES);
+        gDX.color4f(a.mV[0], a.mV[1], a.mV[2], 0.14f); gDX.vertex2f(L, T);
+        gDX.color4f(a.mV[0], a.mV[1], a.mV[2], 0.f); gDX.vertex2f(L + (R - L) * 0.8f, T);
+        gDX.color4f(a.mV[0], a.mV[1], a.mV[2], 0.f); gDX.vertex2f(L, T - (T - B) * 0.45f);
+        gDX.color4f(b.mV[0], b.mV[1], b.mV[2], 0.12f); gDX.vertex2f(R, B);
+        gDX.color4f(b.mV[0], b.mV[1], b.mV[2], 0.f); gDX.vertex2f(R - (R - L) * 0.8f, B);
+        gDX.color4f(b.mV[0], b.mV[1], b.mV[2], 0.f); gDX.vertex2f(R, B + (T - B) * 0.45f);
+        gDX.end();
+        dx_rect_2d(c, edge, false);
+        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.color4fv(a.mV); gDX.vertex2f(L, T); gDX.vertex2f(L, T - 2.f);
+        gDX.color4fv(b.mV); gDX.vertex2f(R, T); gDX.vertex2f(R, T - 2.f);
+        gDX.end();
+    }
+
+    // the music switch, only when there is audio to switch
+    if (KVLoginMusic::available())
+    {
+        static LLCachedControl<bool> music(gSavedSettings, "LoginMusic", true);
+        const bool hover = over(musicHitRect());
+        cardSpeaker(mMusicRect, music, hover ? kCardText : kvui::withAlpha(kCardDim, music ? 0.85f : 0.55f));
+    }
+
+    // the wordmark: the mark, the name and the version
+    {
+        const S32 h = mBrandRect.getHeight();
+        const LLRect mark(mBrandRect.mLeft, mBrandRect.mTop, mBrandRect.mLeft + h, mBrandRect.mBottom);
+        kvui::fillChamfer(mark, 8, kvui::withAlpha(a, 0.40f), kvui::withAlpha(b, 0.20f));
+        kvui::outlineChamfer(mark, 8, kvui::withAlpha(a, 0.75f));
+        kvui::addText(text, "S24", bold, (mark.mLeft + mark.mRight) / 2, (mark.mTop + mark.mBottom) / 2, white, LLFontDX::HCENTER, LLFontDX::VCENTER);
+
+        LLFontDX* name_font = h >= kBrandTall ? LLFontDX::getFontSansSerifHuge() : LLFontDX::getFontSansSerifBig();
+        const S32 nx = mark.mRight + 12;
+        const S32 room = mBrandRect.mRight - nx;
+        const S32 name_h = name_font->getLineHeight();
+        const S32 lh = sm->getLineHeight();
+        const std::string name = kvui::fitText(name_font, "Kirstens S24", room);
+        if (name_h + lh <= h + 4)
+        {
+            const S32 ty = mBrandRect.mTop - (h - name_h - lh) / 2;
+            kvui::addText(text, name, name_font, nx, ty, kCardText);
+            kvui::addText(text, kvui::fitText(sm, mVersionText, room), sm, nx, ty - name_h, kCardDim);
+        }
+        else
+        {
+            kvui::addText(text, name, name_font, nx, (mBrandRect.mTop + mBrandRect.mBottom) / 2, kCardText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        }
+    }
+
+    // the labels over the username and password fields
+    kvui::addText(text, kvui::fitText(sm, mUserLabel, mUserLabelRect.getWidth()), sm, mUserLabelRect.mLeft, mUserLabelRect.mTop, kCardDim);
+    kvui::addText(text, kvui::fitText(sm, mPassLabel, mPassLabelRect.getWidth()), sm, mPassLabelRect.mLeft, mPassLabelRect.mTop, kCardDim);
+
+    // the fields; the lists get their mark
+    cardField(mUserField, gFocusMgr.childHasKeyboardFocus(mUsernameCombo), over(mUserField), a);
+    cardChevron(mUserField, kCardDim);
+    cardField(mPassField, gFocusMgr.childHasKeyboardFocus(mPasswordEdit), over(mPassField), a);
+    cardField(mLocationField, gFocusMgr.childHasKeyboardFocus(mLocationCombo), over(mLocationField), a);
+    cardChevron(mLocationField, kCardDim);
+    if (mServerCombo->getVisible())
+    {
+        cardField(mServerField, gFocusMgr.childHasKeyboardFocus(mServerCombo), over(mServerField), a);
+        cardChevron(mServerField, kCardDim);
+    }
+
+    // a check box with the keyboard focus is outlined
+    if (gFocusMgr.childHasKeyboardFocus(mRememberName))
+    {
+        dx_rect_2d(mRememberNameRect, kvui::withAlpha(a, 0.80f), false);
+    }
+    if (gFocusMgr.childHasKeyboardFocus(mRememberPassword))
+    {
+        dx_rect_2d(mRememberPasswordRect, kvui::withAlpha(a, 0.80f), false);
+    }
+
+    // Log in: the accent, solid
+    {
+        const bool enabled = mLoginBtn->getEnabled();
+        const bool hover = enabled && over(mLoginRect);
+        const bool down = hover && mLoginBtn->hasMouseCapture();
+        LLColor4 top = a;
+        LLColor4 foot = kvui::mix(a, b, 0.45f);
+        if (!enabled)
+        {
+            top = foot = kvui::withAlpha(kvui::mix(kCardGlass.get(), a, 0.22f), 0.85f);
+        }
+        else if (down)
+        {
+            top = kvui::mix(top, LLColor4(0.f, 0.f, 0.f, 1.f), 0.18f);
+            foot = kvui::mix(foot, LLColor4(0.f, 0.f, 0.f, 1.f), 0.18f);
+        }
+        else if (hover)
+        {
+            top = kvui::mix(top, white, 0.14f);
+            foot = kvui::mix(foot, white, 0.14f);
+        }
+        kvui::fillChamfer(mLoginRect, 6, top, foot);
+        if (mLoginBtn->hasFocus())
+        {
+            cardFocusRing(mLoginRect, 7);
+        }
+
+        // the label is dark on a light accent and white on a dark one
+        const LLColor4 mid = kvui::mix(a, b, 0.22f);
+        const S32 dark = (0.299f * mid.mV[0] + 0.587f * mid.mV[1] + 0.114f * mid.mV[2]) > 0.55f ? 1 : 0;
+        if (dark != mLoginLabelDark)
+        {
+            mLoginLabelDark = dark;
+            mLoginBtn->setUnselectedLabelColor(dark ? LLColor4(0.05f, 0.04f, 0.12f, 1.f) : white);
+        }
+    }
+
+    // Create account: the accent as an outline
+    if (mSignBtn->getVisible())
+    {
+        const bool hover = mSignBtn->getEnabled() && over(mSignRect);
+        const LLColor4 fill = kvui::withAlpha(a, hover ? 0.24f : 0.10f);
+        kvui::fillChamfer(mSignRect, 6, fill, fill);
+        kvui::outlineChamfer(mSignRect, 6, kvui::withAlpha(a, hover ? 0.90f : 0.55f));
+        if (mSignBtn->hasFocus())
+        {
+            cardFocusRing(mSignRect, 7);
+        }
+    }
+
+    // the web page's frame and its header
+    if (mWebShown)
+    {
+        const LLRect& f = mWebFrame;
+        dx_rect_2d(f, glass, true);
+        dx_line_2d(f.mLeft, f.mTop - mWebHeaderH, f.mRight, f.mTop - mWebHeaderH, edge);
+        dx_rect_2d(f, edge, false);
+        kvui::fillCircle((F32)f.mLeft + 16.f, (F32)f.mTop - (F32)mWebHeaderH * 0.5f, 3.f, a);
+        kvui::addText(text, kvui::fitText(sm, mWebTitle, f.getWidth() - 40), sm, f.mLeft + 26, f.mTop - mWebHeaderH / 2, kCardDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+    }
+
+    kvui::flushText(text);
+}
+
+// [S24] the strip and the notices lie outside the card and the web frame, where no control is
+bool LLPanelLogin::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    if (KVLoginLive::handleClick(x, y))
+    {
+        return true;
+    }
+    // [S24] the music switch; the setting is saved with the others
+    if (KVLoginMusic::available() && musicHitRect().pointInRect(x, y))
+    {
+        gSavedSettings.setBOOL("LoginMusic", !gSavedSettings.getBOOL("LoginMusic"));
+        return true;
+    }
+    return LLPanel::handleMouseDown(x, y, mask);
+}
+
 void LLPanelLogin::draw()
 {
+    const S32 width = getRect().getWidth();
+    const S32 height = getRect().getHeight();
+
+    // [S24] the backdrop is this panel's ground; on any frame it cannot be drawn the ground is plain black, as it was
+    if (!KVLoginBackdrop::draw(width, height))
+    {
+        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        dx_rect_2d(0, height, width, 0, LLColor4(0.f, 0.f, 0.f, 1.f), true);
+    }
+
+    // [S24] the grid selector or the help link came or went (preferences, a change of grid), or the live strip did
+    KVLoginLive::update();
+    if (mGridShown != !mGridPanel->isCollapsed() || mHelpShown != mForgotText->getVisible() || mLiveLevel != KVLoginLive::level())
+    {
+        layoutCard();
+    }
+    drawCard();
+    {
+        S32 mx = 0;
+        S32 my = 0;
+        LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
+        KVLoginLive::draw(mStripRect, mNoticesRect, mNoticeRows, mx, my);
+    }
+
     LLPanel::draw();
 
     // Workaround for the black screen issue (see #5607)

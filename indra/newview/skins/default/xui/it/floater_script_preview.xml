@@ -1,9 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="preview lsl text" title="SCRIPT: SCRIPT DI ROTAZIONE">
-	<floater.string name="Title">
-		SCRIPT: [NAME]
-	</floater.string>
+	<floater.string name="Title">SCRIPT: [NAME]</floater.string>
 	<text name="desc txt">
 		Descrizione:
 	</text>
-</floater>
+<text name="path_txt">Percorso del file</text></floater>

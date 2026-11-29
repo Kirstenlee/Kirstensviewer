@@ -69,6 +69,7 @@ set(dxrender_RESOURCES
     resources/DXUIBatch.cpp
     resources/DXReadback.cpp
     resources/DXRender2DUtils.cpp
+    resources/DXGpuTimer.cpp
     resources/DXQuery.cpp
     resources/DXOcclusionQuery.cpp
 )
@@ -129,6 +130,7 @@ set(dxrender_HEADER_FILES
     resources/DXUIBatch.h
     resources/DXReadback.h
     resources/DXRender2DUtils.h
+    resources/DXGpuTimer.h
     resources/DXQuery.h
     resources/DXOcclusionQuery.h
 

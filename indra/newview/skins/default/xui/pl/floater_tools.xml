@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="toolbox floater" short_title="NARZĘDZIA BUDOWANIA">
+<floater name="toolbox floater" short_title="NARZĘDZIA BUDOWANIA" title="Narzędzia budowania S24">
 	<floater.string name="grid_screen_text">
 		Widok
 	</floater.string>
@@ -190,16 +190,16 @@
 			<text name="label click action">
 				Akcja po kliku:
 			</text>
-			<combo_box name="clickaction">
+			<combo_box name="clickaction" tool_tip="Akcja po kliknięciu pozwala działać na obiekt jednym lewym kliknięciem. Każda akcja ma specjalny kursor wskazujący, co robi. Niektóre akcje mają wymagania. Na przykład Dotknij i Zapłać wymagają skryptów">
 				<combo_box.item label="Dotknij (domyślne)" name="Touch/grab(default)" />
 				<combo_box.item label="Usiądź na obiekcie" name="Sitonobject" />
 				<combo_box.item label="Kup obiekt" name="Buyobject" />
 				<combo_box.item label="Zapłać obiektowi" name="Payobject" />
 				<combo_box.item label="Otwórz" name="Open" />
 				<combo_box.item label="Przybliż" name="Zoom" />
-			</combo_box>
-			<check_box label="Na sprzedaż:" name="checkbox for sale" />
-			<combo_box name="sale type">
+			<combo_box.item name="None" label="Brak" /><combo_box.item name="Ignoreobject" label="Ignoruj obiekt" /></combo_box>
+			<check_box label="Na sprzedaż:" name="checkbox for sale" tool_tip="Pozwala innym kupić w świecie ten obiekt, jego zawartość lub jego kopię za podaną cenę." />
+			<combo_box name="sale type" tool_tip="Wybierz, czy kupujący otrzyma kopię, kopię zawartości czy sam przedmiot.">
 				<combo_box.item name="Copy" label="Kopia" />
 				<combo_box.item name="Contents" label="Zawartość" />
 				<combo_box.item name="Original" label="Oryginał" />
@@ -212,13 +212,13 @@
 				<text name="Anyone can:">
 					Każdy może:
 				</text>
-				<check_box label="Przesuwać" name="checkbox allow everyone move" />
-				<check_box label="Kopiować" name="checkbox allow everyone copy" />
+				<check_box label="Przesuwać" name="checkbox allow everyone move" tool_tip="Każdy może przesuwać obiekt." />
+				<check_box label="Kopiować" name="checkbox allow everyone copy" tool_tip="Każdy może wziąć kopię obiektu. Obiekt i cała jego zawartość muszą mieć prawo kopiowania i transferu." />
 				<text name="Next owner can:">
 					Następny właściciel może:
 				</text>
-				<check_box label="Zmieniać" name="checkbox next owner can modify" />
-				<check_box label="Kopiować" name="checkbox next owner can copy" />
+				<check_box label="Zmieniać" name="checkbox next owner can modify" tool_tip="Następny właściciel może edytować właściwości, takie jak nazwa przedmiotu czy skala tego obiektu." />
+				<check_box label="Kopiować" name="checkbox next owner can copy" tool_tip="Następny właściciel może tworzyć nieograniczoną liczbę kopii tego obiektu. Kopie zachowują informacje o twórcy i nigdy nie mogą mieć szerszych praw niż kopiowany przedmiot." />
 				<check_box label="Transferować" name="checkbox next owner can transfer" tool_tip="Następny właściciel może oddawać lub sprzedawać ten obiekt" />
 			</panel>
 			<panel name="pathfinding_attrs_panel">
@@ -226,19 +226,19 @@
 					Atrybuty odnajd. ścieżek:
 				</text>
 			</panel>
-		</panel>
+		<kv_build_section name="kv_section_0" label="TOŻSAMOŚĆ" /><kv_build_section name="kv_section_1" label="KLIKNIĘCIE I SPRZEDAŻ" /><kv_build_section name="kv_section_2" label="PRAWA" /><kv_build_section name="kv_section_3" label="ODNAJDYWANIE ŚCIEŻEK" /><line_editor name="Object Name" tool_tip="Nazwa jest ograniczona do 63 znaków. Dłuższe nazwy primów są skracane. Nazwy mogą zawierać tylko drukowalne znaki z zestawu ASCII-7 (nierozszerzonego), z wyjątkiem pionowej kreski '|'." /><line_editor name="Object Description" tool_tip="Gdy ktoś ma w ustawieniach przeglądarki zaznaczone „Hover Tips on All Objects”, zobaczy opis obiektu po najechaniu na niego myszą. Opis prima jest ograniczony do 127 bajtów, każdy dłuższy tekst zostanie obcięty." /><spinner name="Edit Cost" tool_tip="Cena obiektu." /></panel>
 		<panel label="Obiekt" name="Object">
 			<check_box label="Zablokowany" name="checkbox locked" tool_tip="Chroni obiekt przed przesunięciem lub usunięciem. Bardzo pomocne w czasie budowania, aby uniknąć niezamierzonych edycji." />
 			<check_box label="Fizyczny" name="Physical Checkbox Ctrl" tool_tip="Pozwala na popychanie obiektu i oddziaływanie na niego grawitacji." />
 			<check_box label="Tymczasowy" name="Temporary Checkbox Ctrl" tool_tip="Umożliwia usunięcie obiektu po 1 minucie od jego stworzenia." />
 			<check_box label="Widmowy" name="Phantom Checkbox Ctrl" tool_tip="Obiekt nie koliduje z awatarami i innymi obiektami, przenikają one przez niego." />
-			<text name="label position">
+			<text name="label position" tool_tip="Pozycja (metry)">
 				Pozycja (metry)
 			</text>
-			<text name="label size">
+			<text name="label size" tool_tip="Rozmiar (metry)">
 				Rozmiar (metry)
 			</text>
-			<text name="label rotation">
+			<text name="label rotation" tool_tip="Obrót (stopnie)">
 				Obrót (stopnie)
 			</text>
 			<combo_box name="comboBaseType">
@@ -249,7 +249,7 @@
 				<combo_box.item label="Rura" name="Tube" />
 				<combo_box.item label="Pierścień" name="Ring" />
 				<combo_box.item label="Skulpt" name="Sculpted" />
-			</combo_box>
+			<combo_box.item name="Torus" label="Torus" /></combo_box>
 			<text name="text cut">
 				Wykrój (początek/koniec)
 			</text>
@@ -314,8 +314,8 @@
 				<combo_box.item label="Kula" name="Sphere" />
 				<combo_box.item label="Płaszczyzna / Żadne" name="Plane" />
 				<combo_box.item label="Walec" name="Cylinder" />
-			  </combo_box>
-		</panel>
+			  <combo_box.item name="Torus" label="Torus" /></combo_box>
+		<kv_build_section name="kv_section_0" label="OBIEKT" /><kv_build_section name="kv_section_1" label="POZYCJA, ROZMIAR, OBRÓT" /><kv_build_section name="kv_section_2" label="KSZTAŁT" /><menu_button name="clipboard_pos_btn" tool_tip="Opcje wklejania" /><menu_button name="clipboard_size_btn" tool_tip="Opcje wklejania" /><menu_button name="clipboard_rot_btn" tool_tip="Opcje wklejania" /><menu_button name="clipboard_obj_params_btn" tool_tip="Opcje wklejania" /></panel>
 		<panel label="Cechy" name="Features">
 			<panel.string name="None">
 				Żaden
@@ -361,17 +361,17 @@
 				<combo_box.item label="Ciało" name="Flesh" />
 				<combo_box.item label="Plastik" name="Plastic" />
 				<combo_box.item label="Guma" name="Rubber" />
-			</combo_box>
+			<combo_box.item name="Metal" label="Metal" /></combo_box>
 			<spinner label="Grawitacja" name="Physics Gravity" />
 			<spinner label="Tarcie" name="Physics Friction" />
 			<spinner label="Gęstość w 100 kg/m^3" name="Physics Density" />
 			<spinner label="Odbijanie" name="Physics Restitution" />
-		</panel>
+		<combo_box name="Probe Volume Type" tool_tip="Wybierz kształt obszaru wpływu sondy"><combo_box.item name="Sphere" label="Kula" /><combo_box.item name="Box" label="Klocek" /></combo_box><kv_build_section name="kv_section_0" label="SIATKA" /><kv_build_section name="kv_section_1" label="ŚWIATŁO" /><kv_build_section name="kv_section_2" label="ELASTYCZNOŚĆ" /><kv_build_section name="kv_section_3" label="SONDA ODBIĆ" /><kv_build_section name="kv_section_4" label="FIZYKA I MATERIAŁ" /><menu_button name="clipboard_features_params_btn" tool_tip="Opcje wklejania" /><check_box name="Animated Mesh Checkbox Ctrl" label="Animowana siatka" tool_tip="Pozwala niezależnie animować obiekty siatkowe z riggingiem" /><menu_button name="clipboard_light_params_btn" tool_tip="Opcje wklejania" /><check_box name="Reflection Probe" label="Sonda odbić" tool_tip="Reguluje, jak obiekty w tej objętości otrzymują odbicia, gdy włączone jest PBR" /><check_box name="Probe Dynamic" label="Dynamiczna" tool_tip="Po włączeniu awatary pojawiają się w odbiciach w obszarze wpływu tej sondy." /><text name="Probe Update Label">Aktualizacja sondy</text><combo_box name="Probe Update Type" tool_tip="Określa sposób aktualizacji sondy.  Statyczna aktualizuje się najwolniej i bez awatarów.  Dynamiczna aktualizuje się częściej, a awatary są widoczne w sondach.  Lustro (otoczenie) zmienia sondę w płaską sondę projekcyjną czasu rzeczywistego, która odbija tylko otoczenie, ale nie oblicza światła otoczenia.  Lustro (wszystko) działa jak Lustro (otoczenie), ale odbija też cząsteczki i awatary."><combo_box.item name="Static" label="Statyczna" /><combo_box.item name="Dynamic" label="Dynamiczna" /><combo_box.item name="Mirror" label="Lustro (otoczenie)" /><combo_box.item name="Dynamic Mirror" label="Lustro (wszystko)" /></combo_box><spinner name="Probe Ambiance" label="Światło otoczenia" /><spinner name="Probe Near Clip" label="Bliskie obcięcie" /></panel>
 		<panel label="Tekstura" name="Texture" />
 		<panel label="Zawart." name="Contents">
-			<button label="Nowy skrypt" label_selected="Nowy skrypt" name="button new script" />
+			<button label="Nowy skrypt" label_selected="Nowy skrypt" name="button new script"><flyout_button.item name="new_lsl_script" label="Nowy skrypt LSL" /><flyout_button.item name="new_lua_script" label="Nowy skrypt Lua" /></button>
 			<button label="Prawa" name="button permissions" />
-		</panel>
+		<button name="button new notecard" label="Nowa nota" /><kv_build_section name="kv_section_0" label="ZAWARTOŚĆ" /><button name="button publish" label="Otwórz w IDE" label_selected="Zakończ w IDE" /><filter_editor name="contents_filter" label="Wpisz tekst filtra" /></panel>
 	</tab_container>
 	<panel name="land info panel">
 		<text name="label_parcel_info">
@@ -395,5 +395,5 @@
 		</text>
 		<button label="Kup działkę" label_selected="Kup działkę" name="button buy land" />
 		<button label="Porzuć działkę" label_selected="Porzuć działkę" name="button abandon land" />
-	</panel>
-</floater>
+	<kv_build_section name="kv_section_0" label="INFORMACJE O DZIAŁCE" /><kv_build_section name="kv_section_1" label="MODYFIKACJA DZIAŁKI" /><kv_build_section name="kv_section_2" label="TRANSAKCJE TERENU" /></panel>
+<button name="ToolTorus" tool_tip="Torus" /><text name="selection_faces">Wybrane ściany: [FACES_STRING]</text></floater>

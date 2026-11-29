@@ -26,10 +26,16 @@
 
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
+#include "llfloaterpopout.h"
+#include "kvpickers.h"
+#include "kvchat.h"
+#include "kvchatlog.h"
 
 #include "llfloaterimsession.h"
 #include "llfloaterimcontainer.h"
 
+#include "llfloaterkvprefs.h"
 #include "llfloaterreg.h"
 #include "lllayoutstack.h"
 #include "llfloaterimnearbychat.h"
@@ -293,6 +299,20 @@ bool LLFloaterIMContainer::postBuild()
         mConversationsPane->handleReshape(conversations_panel_rect, true);
     }
 
+    // [S24] the new window: its title line, and a list wide enough to read the first time
+    if (kvchat::enabled())
+    {
+        if (KVPickView* ground = findChild<KVPickView>("chat_ground"))
+        {
+            ground->setTitleText("S24 " + kvtr("CONVERSATIONS"));
+        }
+        if (!gSavedPerAccountSettings.getBOOL("KVChatSized") && !mConversationsPane->isCollapsed())
+        {
+            gSavedPerAccountSettings.setS32("ConversationsListPaneWidth", 230);
+            mConversationsPane->setTargetDim(230);
+        }
+    }
+
     // Init the sort order now that the root had been created
     setSortOrder(LLConversationSort(gSavedSettings.getU32("ConversationSortOrder")));
 
@@ -326,8 +346,22 @@ bool LLFloaterIMContainer::postBuild()
 void LLFloaterIMContainer::onOpen(const LLSD& key)
 {
     LLMultiFloater::onOpen(key);
+    // [S24] a saved size from the small classic window would crush the new one: give it room, once
+    if (kvchat::enabled() && !gSavedPerAccountSettings.getBOOL("KVChatSized") && !getHost())
+    {
+        gSavedPerAccountSettings.setBOOL("KVChatSized", true);
+        const LLRect rect = getRect();
+        reshape(llmax(rect.getWidth(), 760), llmax(rect.getHeight(), 480));
+        if (gFloaterView) { gFloaterView->adjustToFitScreen(this, false); }
+    }
     reSelectConversation();
     assignResizeLimits();
+    // [S24] never narrower than the new layout needs
+    if (kvchat::enabled() && !getHost() && getRect().getWidth() < getMinWidth())
+    {
+        reshape(getMinWidth(), getRect().getHeight());
+        if (gFloaterView) { gFloaterView->adjustToFitScreen(this, false); }
+    }
 
     LLFloaterIMSessionTab* session_floater = LLFloaterIMSessionTab::getConversation(mSelectedSession);
     session_floater->onOpen(key);
@@ -493,7 +527,8 @@ void LLFloaterIMContainer::idle(void* user_data)
 
     self->idleProcessEvents();
 
-    if (!self->getVisible() || self->isMinimized())
+    // [S24] popped out is still on view: its lists must keep updating
+    if (!(self->getVisible() || self->isHostedElsewhere()) || self->isMinimized())
     {
         return;
     }
@@ -807,6 +842,9 @@ void LLFloaterIMContainer::setMinimized(bool b)
 
 void LLFloaterIMContainer::setVisible(bool visible)
 {
+    // [S24] never a second showing here while this is in its own desktop window
+    if (visible && isHostedElsewhere()) { return; }
+
     LLFloaterIMNearbyChat* nearby_chat;
     if (visible)
     {
@@ -842,7 +880,8 @@ void LLFloaterIMContainer::setVisible(bool visible)
         LLFloaterIMSessionTab::addToHost(LLUUID());
     }
 
-    if (!LLFloater::isQuitRequested())
+    // [S24] being popped out hides this window here, not the conversations that have their own
+    if (!LLFloater::isQuitRequested() && !(!visible && LLFloaterPopoutManager::isPoppedOut("im_container")))
     {
         // We need to show/hide all the associated conversations that have been torn off
         // (and therefore, are not longer managed by the multifloater),
@@ -921,6 +960,8 @@ bool LLFloaterIMContainer::isConversationsPaneCollapsed()
 
 void LLFloaterIMContainer::collapseMessagesPane(bool collapse)
 {
+    // [S24] the new window has one collapse only, the list: the conversation always shows
+    if (kvchat::enabled() && collapse) { return; }
     if (mMessagesPane->isCollapsed() == collapse)
     {
         return;
@@ -991,7 +1032,13 @@ void LLFloaterIMContainer::collapseConversationsPane(bool collapse, bool save_is
     S32 delta_width = gSavedPerAccountSettings.getS32("ConversationsListPaneWidth")
         - mConversationsPane->getMinDim() - mConversationsStack->getPanelSpacing() + 1;
 
-    reshapeFloaterAndSetResizeLimits(collapse, delta_width);
+    // [S24] in the new window the room goes to (or comes from) the conversation
+    if (kvchat::enabled())
+    {
+        assignResizeLimits();
+        if (!getHost() && getRect().getWidth() < getMinWidth()) { reshape(getMinWidth(), getRect().getHeight()); }
+    }
+    else { reshapeFloaterAndSetResizeLimits(collapse, delta_width); }
 
     for (conversations_widgets_map::iterator widget_it = mConversationsWidgets.begin();
             widget_it != mConversationsWidgets.end(); ++widget_it)
@@ -1105,19 +1152,11 @@ void LLFloaterIMContainer::onCustomAction(const LLSD& userdata)
     }
     if ("chat_preferences" == command)
     {
-        LLFloaterPreference * floater_prefp = LLFloaterReg::showTypedInstance<LLFloaterPreference>("preferences");
-        if (floater_prefp)
-        {
-            floater_prefp->selectChatPanel();
-        }
+        LLFloaterKVPrefs::openGroup("chat");
     }
     if ("privacy_preferences" == command)
     {
-        LLFloaterPreference * floater_prefp = LLFloaterReg::showTypedInstance<LLFloaterPreference>("preferences");
-        if (floater_prefp)
-        {
-            floater_prefp->selectPrivacyPanel();
-        }
+        LLFloaterKVPrefs::openGroup("privacy");
     }
     if ("Translating.Toggle" == command)
     {
@@ -1788,6 +1827,8 @@ void LLFloaterIMContainer::selectNextConversationByID(const LLUUID& uuid)
 // Synchronous select the conversation item and the conversation floater
 bool LLFloaterIMContainer::selectConversationPair(const LLUUID& session_id, bool select_widget, bool focus_floater/*=true*/, bool force_select_widget/*=false*/)
 {
+    // [S24] choosing a conversation leaves the log
+    if (mKvLog) { kvShowLog(false); }
     bool handled = true;
     LLFloaterIMSessionTab* session_floater = LLFloaterIMSessionTab::findConversation(session_id);
 
@@ -2512,6 +2553,20 @@ bool LLFloaterIMContainer::selectAdjacentConversation(bool focus_selected)
 
 bool LLFloaterIMContainer::selectNextorPreviousConversation(bool select_next, bool focus_selected)
 {
+    // [S24] follow the order the new list shows
+    if (kvchat::enabled())
+    {
+        KVChatRail* rail = findChild<KVChatRail>("kv_chat_rail");
+        if (rail && rail->order().size() > 1)
+        {
+            const std::vector<LLUUID>& order = rail->order();
+            auto at = std::find(order.begin(), order.end(), getSelectedSession());
+            const size_t count = order.size();
+            const size_t index = at == order.end() ? 0 : (size_t)(at - order.begin());
+            selectConversationPair(order[(index + (select_next ? 1 : count - 1)) % count], true, focus_selected);
+            return true;
+        }
+    }
     if (mConversationsWidgets.size() > 1)
     {
         LLFolderViewItem* new_selection = NULL;
@@ -2645,7 +2700,12 @@ void LLFloaterIMContainer::closeFloater(bool app_quitting/* = false*/)
         {
             // Otherwise, close current conversation
             LLFloaterIMSessionTab* active_conversation = LLFloaterIMSessionTab::getConversation(session_id);
-            if (active_conversation)
+            // [S24] one with its own window is not what is in front here: close this window instead
+            if (active_conversation && !active_conversation->getHost() && kvchat::enabled())
+            {
+                onClickCloseBtn();
+            }
+            else if (active_conversation)
             {
                 active_conversation->closeFloater();
             }
@@ -2660,3 +2720,109 @@ void LLFloaterIMContainer::handleReshape(const LLRect& rect, bool by_user)
 }
 
 // EOF
+
+// [S24] the classic right-click menu of a conversation, opened where the new list was clicked
+void LLFloaterIMContainer::kvShowMenu(const LLUUID& session_id, LLView* from, S32 x, S32 y)
+{
+    auto found = mConversationsWidgets.find(session_id);
+    if (found == mConversationsWidgets.end() || !LLMenuGL::sMenuContainer) { return; }
+    if (!found->second->isSelected())
+    {
+        selectConversationPair(session_id, true, false, true);
+        mConversationsRoot->setSelection(found->second, false, false);
+    }
+    kvPopMenu(from, x, y);
+}
+
+bool LLFloaterIMContainer::kvSelectParticipants(const LLUUID& session_id, const uuid_vec_t& ids)
+{
+    LLConversationViewSession* session_view =
+        dynamic_cast<LLConversationViewSession*>(get_ptr_in_map(mConversationsWidgets, session_id));
+    LLFloaterIMSessionTab* floater = LLFloaterIMSessionTab::findConversation(session_id);
+    if (!session_view) { return false; }
+
+    // a closed group in a list may drop its selection
+    session_view->setOpen(true);
+    setSelectedSession(session_id);
+    const bool moderator_nearby = session_id.isNull() && LLNearbyVoiceModeration::getInstance()->isNearbyChatModerator();
+
+    bool any = false;
+    bool any_own = false;
+    for (const LLUUID& id : ids)
+    {
+        LLConversationViewParticipant* participant = session_view->findParticipant(id);
+        if (!participant) { continue; }
+        if (!any) { mConversationsRoot->setSelection(participant, false, false); }
+        else { mConversationsRoot->changeSelection(participant, true); }
+        any = true;
+
+        // a conversation in its own window answers from its own list
+        if (floater)
+        {
+            if (LLFolderViewItem* own = get_ptr_in_map(floater->mConversationsWidgets, id))
+            {
+                if (!any_own) { floater->mConversationsRoot->setSelection(own, false, false); }
+                else { floater->mConversationsRoot->changeSelection(own, true); }
+                any_own = true;
+            }
+        }
+    }
+    if (!any) { return false; }
+
+    // the moderator entries of the menu, normally set while the conversation itself is selected
+    const bool group_moderator = session_id.notNull() && isGroupModerator();
+    const bool can_ban = session_id.notNull() && haveAbilityToBan();
+    for (const LLUUID& id : ids)
+    {
+        if (LLConversationViewParticipant* participant = session_view->findParticipant(id))
+        {
+            if (LLConversationItemParticipant* model = dynamic_cast<LLConversationItemParticipant*>(participant->getViewModelItem()))
+            {
+                model->setModeratorOptionsVisible(moderator_nearby || group_moderator);
+                model->setGroupBanVisible(can_ban && id != gAgentID);
+            }
+        }
+    }
+    return true;
+}
+
+void LLFloaterIMContainer::kvPopMenu(LLView* from, S32 x, S32 y)
+{
+    if (!LLMenuGL::sMenuContainer) { return; }
+
+    mCommitCallbackRegistrar.pushScope();
+    mEnableCallbackRegistrar.pushScope();
+    LLMenuGL* menu = static_cast<LLMenuGL*>(mKvMenu.get());
+    if (!menu)
+    {
+        menu = LLUICtrlFactory::getInstance()->createFromFile<LLMenuGL>("menu_conversation.xml", LLMenuGL::sMenuContainer,
+                                                                      LLMenuHolderGL::child_registry_t::instance());
+        if (menu)
+        {
+            menu->setBackgroundColor(LLUIColorTable::instance().getColor("MenuPopupBgColor"));
+            mKvMenu = menu->getHandle();
+        }
+    }
+    if (menu)
+    {
+        mConversationsRoot->kvUpdateMenuOptions(menu);
+        menu->updateParent(LLMenuGL::sMenuContainer);
+        LLMenuGL::showPopup(from, menu, x, y);
+    }
+    mEnableCallbackRegistrar.popScope();
+    mCommitCallbackRegistrar.popScope();
+}
+
+// [S24] the conversation area shows either the open conversations or the saved ones
+void LLFloaterIMContainer::kvShowLog(bool show)
+{
+    if (mKvLog == show) { return; }
+    mKvLog = show;
+    if (LLView* panel = findChild<LLView>("kv_log_panel")) { panel->setVisible(show); }
+    if (mTabContainer) { mTabContainer->setVisible(!show); }
+    if (KVChatLog* log = findChild<KVChatLog>("kv_log_view"))
+    {
+        if (show) { log->refresh(); }
+        else { log->close(); }
+    }
+}

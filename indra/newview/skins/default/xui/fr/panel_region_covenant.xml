@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Règlement" name="Covenant">
 	<text name="estate_section_lbl">
 		Domaine
@@ -21,11 +21,11 @@
 	<text name="covenant_timestamp_text" width="350">
 		Dernière modification le mercredi 31 décembre 1969 16:00:00
 	</text>
-	<button label="?" name="covenant_help"/>
+	<button label="?" name="covenant_help" />
 	<text_editor bottom="-263" height="178" name="covenant_editor">
-		Il n&apos;y a aucun règlement pour ce domaine.
+		Il n'y a aucun règlement pour ce domaine.
 	</text_editor>
-	<button label="Réinitialiser" name="reset_covenant"/>
+	<button label="Réinitialiser" name="reset_covenant" />
 	<text name="covenant_help_text">
 		Les changements apportés au règlement apparaîtront sur
 toutes les parcelles du domaine.
@@ -51,9 +51,7 @@ toutes les parcelles du domaine.
 	<text name="region_maturity_lbl">
 		Catégorie :
 	</text>
-	<text name="region_maturity_text">
-		Adult
-	</text>
+	<text name="region_maturity_text">Adulte</text>
 	<text name="resellable_lbl">
 		Revendre :
 	</text>

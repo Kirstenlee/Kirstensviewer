@@ -954,6 +954,11 @@ S32 LLSnapshotLivePreview::getEncodedImageWidth() const
 	S32 width = getWidth();
 	if (getSnapshotType() == LLSnapshotModel::SNAPSHOT_TEXTURE)
 	{
+		// [S24] as saveTexture(): from the captured picture, which can be smaller than requested (interface shown)
+		if (getSnapshotUpToDate() && mPreviewImage.notNull() && !mPreviewImage->isBufferInvalid())
+		{
+			width = mPreviewImage->getWidth();
+		}
 		width = LLImageRaw::biasedDimToPowerOfTwo(width, MAX_TEXTURE_SIZE);
 	}
 	return width;
@@ -963,9 +968,26 @@ S32 LLSnapshotLivePreview::getEncodedImageHeight() const
 	S32 height = getHeight();
 	if (getSnapshotType() == LLSnapshotModel::SNAPSHOT_TEXTURE)
 	{
+		if (getSnapshotUpToDate() && mPreviewImage.notNull() && !mPreviewImage->isBufferInvalid())
+		{
+			height = mPreviewImage->getHeight();
+		}
 		height = LLImageRaw::biasedDimToPowerOfTwo(height, MAX_TEXTURE_SIZE);
 	}
 	return height;
+}
+
+// [S24] priced from the captured picture, as saveTexture() is; it can be smaller than the requested size (interface shown)
+S32 LLSnapshotLivePreview::getTextureUploadCost() const
+{
+	S32 width = getEncodedImageWidth();
+	S32 height = getEncodedImageHeight();
+	if (getSnapshotUpToDate() && mPreviewImage.notNull() && !mPreviewImage->isBufferInvalid())
+	{
+		width = LLImageRaw::biasedDimToPowerOfTwo(mPreviewImage->getWidth(), MAX_TEXTURE_SIZE);
+		height = LLImageRaw::biasedDimToPowerOfTwo(mPreviewImage->getHeight(), MAX_TEXTURE_SIZE);
+	}
+	return LLAgentBenefitsMgr::current().getTextureUploadCost(width, height);
 }
 
 LLPointer<LLImageRaw> LLSnapshotLivePreview::getEncodedImage()

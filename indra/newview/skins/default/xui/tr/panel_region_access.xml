@@ -39,19 +39,19 @@
 			<button label="Ekle..." name="add_allowed_group_btn"/>
 			<button label="Kaldır..." name="remove_allowed_group_btn"/>
 		</panel>
-		<panel label="ENGELLENEN" name="banned_panel">
+		<panel label="YASAKLI" name="banned_panel">
 			<panel label="top_panel" name="banned_search_panel">
-				<filter_editor label="Engellenen aracıları ara" name="banned_search_input"/>
+				<filter_editor label="Yasaklı aracıları ara" name="banned_search_input"/>
 				<button label="Kopyala" name="copy_banned_list_btn"/>
 			</panel>
 			<text name="ban_resident_label">
-				Her zaman engellenen:
+				Her zaman yasaklı:
 			</text>
 			<name_list name="banned_avatar_name_list">
 				<columns label="Ad" name="name"/>
 				<columns label="Son oturum açma tarihi" name="last_login_date"/>
-				<columns label="Engellenme tarihi" name="ban_date"/>
-				<columns label="Engelleyen" name="bannedby"/>
+				<columns label="Yasaklanma tarihi" name="ban_date"/>
+				<columns label="Yasaklayan" name="bannedby"/>
 			</name_list>
 			<button label="Ekle..." name="add_banned_avatar_btn"/>
 			<button label="Kaldır..." name="remove_banned_avatar_btn"/>

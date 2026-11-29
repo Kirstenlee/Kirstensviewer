@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Костюмы" name="appearance panel">
-	<string name="No Outfit" value="Нет костюма"/>
-	<string name="Unsaved Changes" value="Не сохраненные изменения"/>
-	<string name="Now Wearing" value="Сейчас надето..."/>
-	<string name="Changing outfits" value="Смена костюмов"/>
+	<string name="No Outfit" value="Нет костюма" />
+	<string name="Unsaved Changes" value="Не сохраненные изменения" />
+	<string name="Now Wearing" value="Сейчас надето..." />
+	<string name="Changing outfits" value="Смена костюмов" />
 	<panel name="panel_currentlook">
-		<button label="E" name="editappearance_btn"/>
-		<button label="O" name="openoutfit_btn"/>
+		<button label="E" name="editappearance_btn" />
+		<button label="O" name="openoutfit_btn" />
 		<text name="currentlook_status">
 			(Статус)
 		</text>
 		<text name="currentlook_name">
 			Мой костюм с очень длинным названием, например, ЛОСОСЬ
 		</text>
-		<button label="" name="edit_outfit_btn" tool_tip="Изменить костюм"/>
+		<button label="" name="edit_outfit_btn" tool_tip="Изменить костюм" />
 	</panel>
-	<filter_editor label="Фильтр для костюмов" name="Filter"/>
-</panel>
+	<filter_editor label="Фильтр для костюмов" name="Filter" />
+<layout_stack name="top_menu_panel"><layout_panel name="filter_panel"><filter_editor name="Filter" label="Фильтр костюмов" /></layout_panel><layout_panel name="options_gear_btn_panel"><menu_button name="options_gear_btn" tool_tip="Показать дополнительные параметры" /></layout_panel><layout_panel name="options_sort_btn_panel"><menu_button name="sorting_menu_btn" tool_tip="Показать параметры сортировки" /></layout_panel><layout_panel name="trash_btn_panel"><dnd_button name="trash_btn" tool_tip="Удалить выбранный костюм" /></layout_panel></layout_stack></panel>

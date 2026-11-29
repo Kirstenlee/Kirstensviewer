@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="floater_test_text_editor">
 	<text_editor name="test_text_editor" tool_tip="テキストエディタ">
 		テキストエディタ
@@ -9,4 +9,6 @@
 	<text_editor name="numeric_text_editor" tool_tip="数値のみ入力可能なテキストエディタ">
 		これは数字ではないテキストなので、表示されるべきではありません。
 	</text_editor>
-</floater>
+<text_editor name="test_text_editor1" tool_tip="テキストエディタ">
+    This contains long text and should scroll horizontally to the right
+  </text_editor></floater>

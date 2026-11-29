@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<panel name="General">
+<panel name="General" label="Region">
 	<text name="region_text">
 		brak danych
 	</text>
@@ -33,4 +33,4 @@
 	<button label="Teleportuj do Startu wszystkich Rezydentów" name="kick_all_btn" />
 	<button label="Wyślij wiadomość do Regionu" name="im_btn" />
 	<button label="Obsługa teleportera" name="manage_telehub_btn" />
-</panel>
+<text name="estate_id_lbl">ID Majątku:</text><text name="region_text_lbl">Region:</text><text name="grid_position_lbl">Pozycja na gridzie:</text><icons_combo_box name="access_combo" label="Umiarkowane"><icons_combo_box.item name="Adult" label="Dla dorosłych" /><icons_combo_box.item name="Mature" label="Umiarkowane" /><icons_combo_box.item name="PG" label="Ogólne" /></icons_combo_box><button name="manage_restart_btn" label="Harmonogram restartów..." /><text name="combat_status_text">Walka jest wyłączona</text><button name="combat_settings_btn" label="Ustawienia walki..." /><string name="combat_enabled_text">Walka jest włączona</string><string name="combat_disabled_text">Walka jest wyłączona</string></panel>

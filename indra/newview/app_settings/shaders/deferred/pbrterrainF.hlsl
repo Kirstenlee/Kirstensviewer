@@ -24,10 +24,14 @@
 
 /*[EXTRA_CODE_HERE]*/
 
-#define TERRAIN_PBR_DETAIL_EMISSIVE 0
-#define TERRAIN_PBR_DETAIL_OCCLUSION -1
-#define TERRAIN_PBR_DETAIL_NORMAL -2
-#define TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS -3
+// fxc evaluates #if in unsigned arithmetic, so a negative level compares wrong (0 >= -2 is false); the levels are
+// biased by 4 here so every comparison stays non-negative. TERRAIN_PBR_DETAIL itself (0 .. -4) is still the value the
+// shader manager injects.
+#define TERRAIN_PBR_DETAIL_LEVEL (TERRAIN_PBR_DETAIL + 4)
+#define TERRAIN_PBR_DETAIL_EMISSIVE 4
+#define TERRAIN_PBR_DETAIL_OCCLUSION 3
+#define TERRAIN_PBR_DETAIL_NORMAL 2
+#define TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS 1
 
 #define TERRAIN_PAINT_TYPE_HEIGHTMAP_WITH_NOISE 0
 #define TERRAIN_PAINT_TYPE_PBR_PAINTMAP 1
@@ -84,15 +88,15 @@ TerrainMix get_terrain_usage_from_weight3(float3 weight3);
 struct PBRMix
 {
     float4 col;       // RGB color with alpha, linear space
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
     float3 orm;       // Occlusion, roughness, metallic
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
     float2 rm;        // Roughness, metallic
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
     float3 vNt;       // Unpacked normal texture sample, vector
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
     float3 emissive;  // RGB emissive color, linear space
 #endif
 };
@@ -118,7 +122,7 @@ Texture2D detail_2_base_color : register(t3);
 SamplerState detail_2_base_colorSampler : register(s3);
 Texture2D detail_3_base_color : register(t4);
 SamplerState detail_3_base_colorSampler : register(s4);
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
 Texture2D detail_0_normal : register(t5);
 SamplerState detail_0_normalSampler : register(s5);
 Texture2D detail_1_normal : register(t6);
@@ -128,7 +132,7 @@ SamplerState detail_2_normalSampler : register(s7);
 Texture2D detail_3_normal : register(t8);
 SamplerState detail_3_normalSampler : register(s8);
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
 Texture2D detail_0_metallic_roughness : register(t9);
 SamplerState detail_0_metallic_roughnessSampler : register(s9);
 Texture2D detail_1_metallic_roughness : register(t10);
@@ -138,7 +142,7 @@ SamplerState detail_2_metallic_roughnessSampler : register(s11);
 Texture2D detail_3_metallic_roughness : register(t12);
 SamplerState detail_3_metallic_roughnessSampler : register(s12);
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
 Texture2D detail_0_emissive : register(t13);
 SamplerState detail_0_emissiveSampler : register(s13);
 Texture2D detail_1_emissive : register(t14);
@@ -153,11 +157,11 @@ Texture2D detail_3_emissive : register(t16);
 #endif
 
 uniform float4 baseColorFactors[4]; // See also vertex_color in pbropaqueV.hlsl
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
 uniform float4 metallicFactors;
 uniform float4 roughnessFactors;
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
 uniform float3 emissiveColors[4];
 #endif
 uniform float4 minimum_alphas; // PBR alphaMode: MASK, See: mAlphaCutoff, setAlphaCutoff()
@@ -171,7 +175,7 @@ struct PSInput
 #if TERRAIN_PLANAR_TEXTURE_SAMPLE_COUNT == 3
     float3 vary_vertex_normal : TEXCOORD2;
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
     float3 vary_tangents[4] : TEXCOORD3;
     nointerpolation float vary_signs[4] : TEXCOORD7;
 #endif
@@ -213,30 +217,30 @@ PBRMix terrain_sample_and_multiply_pbr(
     , float3 vary_vertex_normal
 #endif
     , Texture2D tex_col, SamplerState tex_colSampler
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
     , Texture2D tex_orm, SamplerState tex_ormSampler
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
     , Texture2D tex_vNt, SamplerState tex_vNtSampler
 #if TERRAIN_PLANAR_TEXTURE_SAMPLE_COUNT == 3
     , float tangent_sign
 #endif
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
     , Texture2D tex_emissive, SamplerState tex_emissiveSampler
 #endif
     , float4 factor_col
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
     , float3 factor_orm
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
     , float2 factor_rm
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
     , float3 factor_emissive
 #endif
     );
 
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
 // from mikktspace.com
 float3 mikktspace(float3 vNt, float3 vT, float sign_, float3 vary_normal, bool isFrontFace)
 {
@@ -274,7 +278,7 @@ PSOutput main(PSInput IN)
     tm = get_terrain_usage_from_weight3(paint_map.Sample(paint_mapSampler, IN.vary_texcoord).xyz);
 #endif
 
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
     // RGB = Occlusion, Roughness, Metal
     // default values, see LLViewerTexture::sDefaultPBRORMImagep
     //   occlusion 1.0
@@ -285,7 +289,7 @@ PSOutput main(PSInput IN)
     orm_factors[1] = float3(1.0, roughnessFactors.y, metallicFactors.y);
     orm_factors[2] = float3(1.0, roughnessFactors.z, metallicFactors.z);
     orm_factors[3] = float3(1.0, roughnessFactors.w, metallicFactors.w);
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
     float2 rm_factors[4];
     rm_factors[0] = float2(roughnessFactors.x, metallicFactors.x);
     rm_factors[1] = float2(roughnessFactors.y, metallicFactors.y);
@@ -314,29 +318,29 @@ PSOutput main(PSInput IN)
             , IN.vary_vertex_normal
 #endif
             , detail_0_base_color, detail_0_base_colorSampler
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , detail_0_metallic_roughness, detail_0_metallic_roughnessSampler
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
             , detail_0_normal, detail_0_normalSampler
 #if TERRAIN_PLANAR_TEXTURE_SAMPLE_COUNT == 3
             , IN.vary_signs[0]
 #endif
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , detail_0_emissive, detail_0_emissiveSampler
 #endif
             , baseColorFactors[0]
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
             , orm_factors[0]
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , rm_factors[0]
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , emissiveColors[0]
 #endif
         );
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
         mix2.vNt = mikktspace(mix2.vNt, IN.vary_tangents[0], IN.vary_signs[0], IN.vary_normal, IN.isFrontFace);
 #endif
         pbr_mix = mix_pbr(pbr_mix, mix2, tm.weight.x);
@@ -362,29 +366,29 @@ PSOutput main(PSInput IN)
             , IN.vary_vertex_normal
 #endif
             , detail_1_base_color, detail_1_base_colorSampler
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , detail_1_metallic_roughness, detail_1_metallic_roughnessSampler
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
             , detail_1_normal, detail_1_normalSampler
 #if TERRAIN_PLANAR_TEXTURE_SAMPLE_COUNT == 3
             , IN.vary_signs[1]
 #endif
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , detail_1_emissive, detail_1_emissiveSampler
 #endif
             , baseColorFactors[1]
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
             , orm_factors[1]
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , rm_factors[1]
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , emissiveColors[1]
 #endif
         );
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
         mix2.vNt = mikktspace(mix2.vNt, IN.vary_tangents[1], IN.vary_signs[1], IN.vary_normal, IN.isFrontFace);
 #endif
         pbr_mix = mix_pbr(pbr_mix, mix2, tm.weight.y);
@@ -410,29 +414,29 @@ PSOutput main(PSInput IN)
             , IN.vary_vertex_normal
 #endif
             , detail_2_base_color, detail_2_base_colorSampler
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , detail_2_metallic_roughness, detail_2_metallic_roughnessSampler
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
             , detail_2_normal, detail_2_normalSampler
 #if TERRAIN_PLANAR_TEXTURE_SAMPLE_COUNT == 3
             , IN.vary_signs[2]
 #endif
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , detail_2_emissive, detail_2_emissiveSampler
 #endif
             , baseColorFactors[2]
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
             , orm_factors[2]
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , rm_factors[2]
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , emissiveColors[2]
 #endif
         );
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
         mix2.vNt = mikktspace(mix2.vNt, IN.vary_tangents[2], IN.vary_signs[2], IN.vary_normal, IN.isFrontFace);
 #endif
         pbr_mix = mix_pbr(pbr_mix, mix2, tm.weight.z);
@@ -458,29 +462,29 @@ PSOutput main(PSInput IN)
             , IN.vary_vertex_normal
 #endif
             , detail_3_base_color, detail_3_base_colorSampler
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , detail_3_metallic_roughness, detail_3_metallic_roughnessSampler
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
             , detail_3_normal, detail_3_normalSampler
 #if TERRAIN_PLANAR_TEXTURE_SAMPLE_COUNT == 3
             , IN.vary_signs[3]
 #endif
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , detail_3_emissive, detail_2_emissiveSampler
 #endif
             , baseColorFactors[3]
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
             , orm_factors[3]
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             , rm_factors[3]
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
             , emissiveColors[3]
 #endif
         );
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
         mix2.vNt = mikktspace(mix2.vNt, IN.vary_tangents[3], IN.vary_signs[3], IN.vary_normal, IN.isFrontFace);
 #endif
         pbr_mix = mix_pbr(pbr_mix, mix2, tm.weight.w);
@@ -496,7 +500,7 @@ PSOutput main(PSInput IN)
     }
     float base_color_factor_alpha = terrain_mix(tm, float4(baseColorFactors[0].z, baseColorFactors[1].z, baseColorFactors[2].z, baseColorFactors[3].z));
 
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_NORMAL)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_NORMAL)
     float3 tnorm = normalize(pbr_mix.vNt);
 #else
     float3 tnorm = IN.vary_normal;
@@ -504,14 +508,14 @@ PSOutput main(PSInput IN)
     tnorm *= IN.isFrontFace ? 1.0 : -1.0;
 
 
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_EMISSIVE)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_EMISSIVE)
 #define mix_emissive pbr_mix.emissive
 #else
 #define mix_emissive float3(0, 0, 0)
 #endif
-#if (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_OCCLUSION)
+#if (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_OCCLUSION)
 #define mix_orm pbr_mix.orm
-#elif (TERRAIN_PBR_DETAIL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
+#elif (TERRAIN_PBR_DETAIL_LEVEL >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
 #define mix_orm float3(1.0, pbr_mix.rm.x, pbr_mix.rm.y)
 #else
 // Matte plastic potato terrain

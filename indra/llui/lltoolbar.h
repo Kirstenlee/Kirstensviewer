@@ -235,6 +235,9 @@ public:
 	void setHandleDragCallback(tool_handledrag_callback_t cb) { mHandleDragItemCallback = cb; }
 	void setHandleDropCallback(tool_handledrop_callback_t cb) { mHandleDropCallback     = cb; }
 	bool isReadOnly() const { return mReadOnly; }
+	// [S24] the buttons as laid out, and a draw offset that slides the bar toward its edge (hidden: not drawn or clicked)
+	const std::list<LLToolBarButton*>& getButtons() const { return mButtons; }
+	void setSlide(S32 dx, S32 dy, bool hidden) { mSlideX = dx; mSlideY = dy; mSlideHidden = hidden; }
 	LLCenterLayoutPanel * getCenterLayoutPanel() const { return mCenterPanel; } 
 
 	LLToolBarButton* createButton(const LLCommandId& id);
@@ -317,6 +320,9 @@ private:
 
 	bool							mNeedsLayout;
 	bool							mModified;
+	S32								mSlideX{ 0 };
+	S32								mSlideY{ 0 };
+	bool							mSlideHidden{ false };
 
 	button_signal_t*				mButtonAddSignal;
 	button_signal_t*				mButtonEnterSignal;

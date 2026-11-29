@@ -58,6 +58,9 @@ static LLDefaultChildRegistry::Register<LLInboxFolderViewItem> r3("inbox_folder_
 // LLInboxInventoryPanel Implementation
 //
 
+// starts at 1 so that a cache holding 0 is stale
+U32 LLInboxInventoryPanel::sFreshGeneration = 1;
+
 LLInboxInventoryPanel::LLInboxInventoryPanel(const LLInboxInventoryPanel::Params& p)
 :   LLInventoryPanel(p)
 {
@@ -158,6 +161,17 @@ LLInboxFolderViewFolder::LLInboxFolderViewFolder(const Params& p)
     initBadgeParams(p.new_badge());
 }
 
+LLInboxFolderViewFolder::~LLInboxFolderViewFolder()
+{
+    ++LLInboxInventoryPanel::sFreshGeneration;
+}
+
+void LLInboxFolderViewFolder::addToFolder(LLFolderViewFolder* folder)
+{
+    LLFolderViewFolder::addToFolder(folder);
+    ++LLInboxInventoryPanel::sFreshGeneration;
+}
+
 void LLInboxFolderViewFolder::addItem(LLFolderViewItem* item)
 {
     LLFolderViewFolder::addItem(item);
@@ -239,11 +253,14 @@ void LLInboxFolderViewFolder::computeFreshness()
     {
         LLInboxNewItemsStorage::getInstance()->addFreshItem(view_model->getUUID());
     }
+
+    ++LLInboxInventoryPanel::sFreshGeneration;
 }
 
 void LLInboxFolderViewFolder::deFreshify()
 {
     mFresh = false;
+    ++LLInboxInventoryPanel::sFreshGeneration;
 
     gSavedPerAccountSettings.setU32("LastInventoryInboxActivity", (U32)time_corrected());
     LLInboxNewItemsStorage::getInstance()->removeItem(static_cast<LLFolderViewModelItemInventory*>(getViewModelItem())->getUUID());
@@ -261,9 +278,15 @@ LLInboxFolderViewItem::LLInboxFolderViewItem(const Params& p)
     initBadgeParams(p.new_badge());
 }
 
+LLInboxFolderViewItem::~LLInboxFolderViewItem()
+{
+    ++LLInboxInventoryPanel::sFreshGeneration;
+}
+
 void LLInboxFolderViewItem::addToFolder(LLFolderViewFolder* folder)
 {
     LLFolderViewItem::addToFolder(folder);
+    ++LLInboxInventoryPanel::sFreshGeneration;
 
     // Compute freshness if our parent is the root folder for the inbox
     if (mParentFolder == mRoot)
@@ -318,11 +341,14 @@ void LLInboxFolderViewItem::computeFreshness()
     {
         mFresh = true;
     }
+
+    ++LLInboxInventoryPanel::sFreshGeneration;
 }
 
 void LLInboxFolderViewItem::deFreshify()
 {
     mFresh = false;
+    ++LLInboxInventoryPanel::sFreshGeneration;
 
     gSavedPerAccountSettings.setU32("LastInventoryInboxActivity", (U32)time_corrected());
 }

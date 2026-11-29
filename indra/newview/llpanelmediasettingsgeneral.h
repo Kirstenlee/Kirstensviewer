@@ -95,6 +95,9 @@ private:
     LLTextBox* mCurrentURL;
     LLMediaCtrl* mPreviewMedia;
     LLTextBox* mFailWhiteListText;
+    // [S24] looked up once for draw()
+    LLView* mCurrentUrlLabel;
+    LLView* mCurrentUrlResetBtn;
 };
 
 #endif  // LL_LLPANELMEDIAMEDIASETTINGSGENERAL_H

@@ -26,6 +26,10 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "lllineeditor.h"
+#include "llfloaterpopout.h"
+#include "kvpickers.h"
+#include "kvchat.h"
 
 #include "llfloaterimsessiontab.h"
 
@@ -149,6 +153,9 @@ LLFloaterIMSessionTab* LLFloaterIMSessionTab::getConversation(const LLUUID& uuid
 // virtual
 void LLFloaterIMSessionTab::setVisible(bool visible)
 {
+    // [S24] never a second showing here of a conversation that is in its own desktop window
+    if (visible && isHostedElsewhere()) { return; }
+
     if (visible && !mHasVisibleBeenInitialized)
     {
         mHasVisibleBeenInitialized = true;
@@ -163,7 +170,7 @@ void LLFloaterIMSessionTab::setVisible(bool visible)
         {
             onCollapseToLine(this);
         }
-        mInputButtonPanel->setVisible(isTornOff());
+        mInputButtonPanel->setVisible(isTornOff() && !kvchat::enabled());
     }
 
     super::setVisible(visible);
@@ -385,6 +392,11 @@ bool LLFloaterIMSessionTab::postBuild()
 
     assignResizeLimits();
 
+    if (kvchat::enabled())
+    {
+        kvPostBuild();
+    }
+
     return result;
 }
 
@@ -396,6 +408,10 @@ LLParticipantList* LLFloaterIMSessionTab::getParticipantList()
 // virtual
 void LLFloaterIMSessionTab::draw()
 {
+    // [S24] being drawn is being looked at
+    mKvUnread = 0;
+    mKvMentioned = false;
+
     if (mRefreshTimer->hasExpired())
     {
         LLParticipantList* item = getParticipantList();
@@ -997,10 +1013,11 @@ void LLFloaterIMSessionTab::updateHeaderAndToolbar()
     hideOrShowTitle();
 
     // Participant list should be visible only in torn off floaters.
+    // [S24] the new window shows the people beside the conversation, inside the main window too
     bool is_participant_list_visible =
-            !is_not_torn_off
+            (!is_not_torn_off || kvchat::enabled())
             && mIsParticipantListExpanded
-            && !mIsP2PChat;
+            && (!mIsP2PChat || kvchat::enabled());    // one-to-one shows the person's card
 
     mParticipantListAndHistoryStack->collapsePanel(mParticipantListPanel, !is_participant_list_visible);
     mParticipantListPanel->setVisible(is_participant_list_visible);
@@ -1147,6 +1164,7 @@ void LLFloaterIMSessionTab::onSlide(LLFloaterIMSessionTab* self)
 
 void LLFloaterIMSessionTab::onCollapseToLine(LLFloaterIMSessionTab* self)
 {
+    if (kvchat::enabled()) { return; }
     LLFloaterIMContainer* host_floater = dynamic_cast<LLFloaterIMContainer*>(self->getHost());
     if (!host_floater)
     {
@@ -1219,7 +1237,7 @@ void LLFloaterIMSessionTab::onOpen(const LLSD& key)
         host_floater->collapseMessagesPane(false);
     }
 
-    mInputButtonPanel->setVisible(isTornOff());
+    mInputButtonPanel->setVisible(isTornOff() && !kvchat::enabled());
 
     setFocus(true);
 }
@@ -1227,6 +1245,8 @@ void LLFloaterIMSessionTab::onOpen(const LLSD& key)
 
 void LLFloaterIMSessionTab::onTearOffClicked()
 {
+    // [S24] a conversation in its own desktop window comes back before it can go back into the main one
+    LLFloaterPopoutManager::popInFloater(this);
     restoreFloater();
     setFollows(isTornOff()? FOLLOWS_ALL : FOLLOWS_NONE);
     mSaveRect = isTornOff();
@@ -1245,7 +1265,7 @@ void LLFloaterIMSessionTab::onTearOffClicked()
         container->selectConversation(mSessionID);
 
     }
-    mInputButtonPanel->setVisible(isTornOff());
+    mInputButtonPanel->setVisible(isTornOff() && !kvchat::enabled());
 
     refreshConversation();
     updateGearBtn();
@@ -1447,4 +1467,82 @@ void LLFloaterIMSessionTab::onClickCloseBtn(bool app_quitting)
     {
         closeFloater();
     }
+}
+
+// [S24] the parts of the new window that only exist in its layout
+void LLFloaterIMSessionTab::kvPostBuild()
+{
+    // the classic participant list stays as the unseen holder of the model's widgets
+    if (mScroller) { mScroller->setVisible(false); }
+
+    // collapsing to one line has no place here; a saved collapsed state opens out
+    mInputButtonPanel->setVisible(false);
+    setMessagePaneExpanded(true);
+    if (LLView* panel = findChild<LLView>("kv_say_panel"))
+    {
+        panel->setVisible(mIsNearbyChat);
+    }
+    if (KVPickView* ground = findChild<KVPickView>("kv_find_ground"))
+    {
+        ground->setPlain(true);
+        if (LLButton* next = findChild<LLButton>("kv_find_next"))
+        {
+            ground->addFace(next, KVPickView::FACE_PLAIN);
+            next->setCommitCallback([this](LLUICtrl*, const LLSD&) { kvFindNext(); });
+        }
+        if (LLButton* close = findChild<LLButton>("kv_find_close"))
+        {
+            ground->addFace(close, KVPickView::FACE_PLAIN);
+            close->setCommitCallback([this](LLUICtrl*, const LLSD&) { kvToggleFind(); });
+        }
+    }
+    if (LLLineEditor* box = findChild<LLLineEditor>("kv_find_box"))
+    {
+        box->setCommitCallback([this](LLUICtrl*, const LLSD&) { kvFindNext(); });
+    }
+}
+
+bool LLFloaterIMSessionTab::kvFindShown() const
+{
+    // [S24] asked every frame by the drawn header: no name search each time
+    if (!mKvFindPanel.get())
+    {
+        if (LLView* found = findChild<LLView>("kv_find_panel")) { mKvFindPanel = found->getHandle(); }
+    }
+    const LLView* panel = mKvFindPanel.get();
+    return panel && panel->getVisible();
+}
+
+void LLFloaterIMSessionTab::kvToggleFind()
+{
+    if (LLView* panel = findChild<LLView>("kv_find_panel"))
+    {
+        panel->setVisible(!panel->getVisible());
+        if (panel->getVisible())
+        {
+            if (LLLineEditor* box = findChild<LLLineEditor>("kv_find_box")) { box->setFocus(true); }
+        }
+        else if (mInputEditor)
+        {
+            mInputEditor->setFocus(true);
+        }
+    }
+}
+
+// searches the messages that are loaded, not the saved history files
+void LLFloaterIMSessionTab::kvFindNext()
+{
+    const LLLineEditor* box = findChild<LLLineEditor>("kv_find_box");
+    if (box && mChatHistory && !box->getText().empty())
+    {
+        mChatHistory->kvFind(box->getText());
+    }
+}
+
+void LLFloaterIMSessionTab::kvTogglePeople()
+{
+    mIsParticipantListExpanded = !mIsParticipantListExpanded;
+    gSavedSettings.setBOOL("IMShowControlPanel", mIsParticipantListExpanded);
+    refreshConversation();
+    assignResizeLimits();
 }

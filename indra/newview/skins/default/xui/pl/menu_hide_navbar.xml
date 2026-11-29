@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="hide_navbar_menu">
 	<menu_item_check label="Pokaż pasek nawigacji i ulubionych" name="ShowNavbarNavigationPanel" />
-	<menu_item_check label="Pokaż pasek mini-lokalizacji" name="ShowMiniLocationPanel" />
-</menu>
+<menu_item_check name="TopBarDocked" label="Pasek zadokowany" /><menu_item_check name="TopBarFloating" label="Pływający szklany pasek" /><menu_item_check name="TopBarPill" label="Pigułka" /><menu_item_check name="TopBarFavorites" label="Pokaż ulubione na pasku" /><menu_item_check name="TopBarAnimate" label="Animacja paska" /><menu name="TopBarColour" label="Kolor paska"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Bursztynowy" /><menu_item_check name="TopBarColourGreen" label="Zielony" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Monochromatyczny" /></menu></menu>

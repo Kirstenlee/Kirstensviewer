@@ -30,6 +30,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
+#include "kvcreator.h"
 
 #include "llfloateropenobject.h"
 
@@ -71,6 +73,7 @@ bool LLFloaterOpenObject::postBuild()
     mPanelInventoryObject = getChild<LLPanelObjectInventory>("object_contents");
 
     refresh();
+    kvcreator::dress(this, "S24 " + kvtr("Object Contents"), kvtr("OBJECT CONTENTS"));
     return true;
 }
 

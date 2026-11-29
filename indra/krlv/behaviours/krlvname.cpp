@@ -176,15 +176,19 @@ namespace KRlv
 
     bool isHovertextHidden(const LLUUID& sourceObjectId, bool isHudAttachment)
     {
-        if (gKRlv.isRestricted("showhovertextall"))
+        // [S24] called for every hover text each frame: these names are too long to avoid a heap copy
+        static const std::string all_hidden("showhovertextall");
+        static const std::string hud_hidden("showhovertexthud");
+        static const std::string world_hidden("showhovertextworld");
+        if (gKRlv.isRestricted(all_hidden))
         {
             return true;
         }
-        if (isHudAttachment && gKRlv.isRestricted("showhovertexthud"))
+        if (isHudAttachment && gKRlv.isRestricted(hud_hidden))
         {
             return true;
         }
-        if (!isHudAttachment && gKRlv.isRestricted("showhovertextworld"))
+        if (!isHudAttachment && gKRlv.isRestricted(world_hidden))
         {
             return true;
         }

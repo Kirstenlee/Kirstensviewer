@@ -62,6 +62,7 @@ const F32 MAX_INTERPOLATE_DISTANCE_SQUARED = 10.f * 10.f;
 const F32 OBJECT_DAMPING_TIME_CONSTANT = 0.06f;
 
 extern bool gShiftFrame;
+extern bool gCubeSnapshot;
 
 static LLTrace::BlockTimerStatHandle FTM_UPDATE_XFORM("Update Transform", "Render");
 static LLTrace::BlockTimerStatHandle FTM_UPDATE_SPATIAL_EXTENTS("Update Spatial Extents", "Render");
@@ -1577,9 +1578,19 @@ void LLSpatialBridge::setVisible(LLCamera& camera_in, std::vector<LLDrawable*>* 
 		}
 		else
 		{
-			LLCamera trans_camera = transformCamera(camera_in);
-			LLOctreeMarkNotCulled culler(&trans_camera);
-			culler.traverse(mOctree);
+			// [S24] markNotCulled() reads the camera only for the world camera outside cube snapshots
+			// (DXPipeline::markNotCulled, keep the two conditions the same): otherwise skip the copy.
+			if (LLViewerCamera::sCurCameraID == LLViewerCamera::CAMERA_WORLD && !gCubeSnapshot)
+			{
+				LLCamera trans_camera = transformCamera(camera_in);
+				LLOctreeMarkNotCulled culler(&trans_camera);
+				culler.traverse(mOctree);
+			}
+			else
+			{
+				LLOctreeMarkNotCulled culler(&camera_in);
+				culler.traverse(mOctree);
+			}
 		}
 	}
 }

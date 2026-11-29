@@ -26,11 +26,11 @@ Konto: [ACCTTYPE]
 				<combo_box.item name="Hide" label="Ukryj" />
 				<combo_box.item name="Show" label="Pokaż" />
 			</combo_box>
-		</layout_panel>
+		<combo_box name="hide_age" tool_tip="Pozwól innym widzieć Twój wiek w SL"><combo_box.item name="Show" label="Data urodzenia + wiek SL" /><combo_box.item name="Hide" label="Tylko miesiąc i dzień" /></combo_box></layout_panel>
 		<layout_panel name="menu_panel">
 			<menu_button label="Akcje" name="agent_actions_menu" />
 		</layout_panel>
-	</layout_stack>
+	<layout_panel name="online_layout"><text name="online_text" value="Dostępny/a" /></layout_panel><layout_panel name="offline_layout"><text name="offline_text" value="Niedostępny/a" /></layout_panel></layout_stack>
 	<layout_stack name="main_stack">
 		<layout_panel name="display_name_panel">
 			<line_editor name="display_name" value="(ładowanie...)" />

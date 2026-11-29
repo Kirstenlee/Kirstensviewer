@@ -39,6 +39,7 @@
 #include "linden_common.h"
 
 #include "llmenugl.h"
+#include "llkvtheme.h"
 
 #include "llgl.h"
 #include "llmath.h"
@@ -487,9 +488,19 @@ void LLMenuItemGL::draw( void )
     // let disabled items be highlighted, just don't draw them as such
     if( getEnabled() && getHighlight() && !mBriefItem)
     {
-        gDX.color4fv( mHighlightBackground.get().mV );
+        if (ll_kv_style_on())
+        {
+            // S24: an accent wash and a bar on the left edge
+            const LLColor4 accent = ll_kv_accent();
+            dx_rect_2d(LLRect(0, getRect().getHeight(), getRect().getWidth(), 0), LLColor4(accent.mV[0], accent.mV[1], accent.mV[2], 0.22f), true);
+            dx_rect_2d(LLRect(0, getRect().getHeight(), 2, 0), accent, true);
+        }
+        else
+        {
+            gDX.color4fv( mHighlightBackground.get().mV );
 
-        dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0 );
+            dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0 );
+        }
     }
 
     LLColor4 color;
@@ -599,9 +610,14 @@ U32 LLMenuItemSeparatorGL::getNominalHeight( void ) const
 
 void LLMenuItemSeparatorGL::draw( void )
 {
-    gDX.color4fv( mDisabledColor.get().mV );
     const S32 y = getRect().getHeight() / 2;
     const S32 PAD = 6;
+    if (ll_kv_style_on())
+    {
+        dx_line_2d(PAD, y, getRect().getWidth() - PAD, y, LLColor4(1.f, 1.f, 1.f, 0.14f));
+        return;
+    }
+    gDX.color4fv( mDisabledColor.get().mV );
     dx_line_2d( PAD, y, getRect().getWidth() - PAD, y );
 }
 
@@ -3247,7 +3263,17 @@ void LLMenuGL::draw( void )
 
     if( mBgVisible )
     {
-        dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0, mBackgroundColor.get() );
+        if (ll_kv_style_on() && !dynamic_cast<LLMenuBarGL*>(this))
+        {
+            // S24: dark glass with a thin accent edge; the menu bar itself keeps its own look
+            const LLColor4 accent = ll_kv_accent();
+            dx_rect_2d(LLRect(0, getRect().getHeight(), getRect().getWidth(), 0), LLColor4(0.027f, 0.047f, 0.082f, 0.96f), true);
+            dx_rect_2d(LLRect(0, getRect().getHeight(), getRect().getWidth(), 0), LLColor4(accent.mV[0], accent.mV[1], accent.mV[2], 0.45f), false);
+        }
+        else
+        {
+            dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0, mBackgroundColor.get() );
+        }
     }
     LLView::draw();
 }

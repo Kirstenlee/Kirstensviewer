@@ -334,52 +334,90 @@ bool Primitive::prep(Asset& asset)
     // For our engine, though, it's better to rearrange the buffers at load time into a layout that's more consistent.
     // The GLTF native approach undoubtedly works well if you can count on VAOs, but VAOs perform much worse with our scenes.
 
+    // [S24] mode comes straight from the file; createOctree() errors out on unknown values
+    if (mMode > Mode::TRIANGLE_FAN)
+    {
+        LL_WARNS("GLTF") << "Unsupported primitive mode: " << (S32)mMode << LL_ENDL;
+        return false;
+    }
+
     // load vertex data
     for (auto& it : mAttributes)
     {
         const std::string& attribName = it.first;
+        if (it.second < 0 || (size_t)it.second >= asset.mAccessors.size())
+        {
+            LL_WARNS("GLTF") << "Invalid attribute accessor index" << LL_ENDL;
+            return false;
+        }
         Accessor& accessor = asset.mAccessors[it.second];
+        bool ok = true;
 
         // load vertex data
         if (attribName == "POSITION")
         {
-            copy(asset, accessor, mPositions);
+            ok = copy(asset, accessor, mPositions);
         }
         else if (attribName == "NORMAL")
         {
-            copy(asset, accessor, mNormals);
+            ok = copy(asset, accessor, mNormals);
         }
         else if (attribName == "TANGENT")
         {
-            copy(asset, accessor, mTangents);
+            ok = copy(asset, accessor, mTangents);
         }
         else if (attribName == "COLOR_0")
         {
-            copy(asset, accessor, mColors);
+            ok = copy(asset, accessor, mColors);
         }
         else if (attribName == "TEXCOORD_0")
         {
-            copy(asset, accessor, mTexCoords0);
+            ok = copy(asset, accessor, mTexCoords0);
         }
         else if (attribName == "TEXCOORD_1")
         {
-            copy(asset, accessor, mTexCoords1);
+            ok = copy(asset, accessor, mTexCoords1);
         }
         else if (attribName == "JOINTS_0")
         {
-            copy(asset, accessor, mJoints);
+            ok = copy(asset, accessor, mJoints);
         }
         else if (attribName == "WEIGHTS_0")
         {
-            copy(asset, accessor, mWeights);
+            ok = copy(asset, accessor, mWeights);
         }
+
+        if (!ok)
+        {
+            return false;
+        }
+    }
+
+    // [S24] all attributes are subscripted by vertex, so none may be shorter than POSITION
+    const size_t num_positions = mPositions.size();
+    auto too_short = [num_positions](size_t size) { return size != 0 && size < num_positions; };
+    if (too_short(mNormals.size()) || too_short(mTangents.size()) || too_short(mColors.size())
+        || too_short(mTexCoords0.size()) || too_short(mTexCoords1.size())
+        || too_short(mWeights.size()) || too_short(mJoints.size())
+        || (!mWeights.empty() && mJoints.empty()))
+    {
+        LL_WARNS("GLTF") << "Vertex attribute count mismatch" << LL_ENDL;
+        return false;
     }
 
     // copy index buffer
     if (mIndices != INVALID_INDEX)
     {
+        if (mIndices < 0 || (size_t)mIndices >= asset.mAccessors.size())
+        {
+            LL_WARNS("GLTF") << "Invalid index accessor index" << LL_ENDL;
+            return false;
+        }
         Accessor& accessor = asset.mAccessors[mIndices];
-        copy(asset, accessor, mIndexArray);
+        if (!copy(asset, accessor, mIndexArray))
+        {
+            return false;
+        }
 
         for (auto& idx : mIndexArray)
         {

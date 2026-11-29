@@ -58,4 +58,7 @@
 	</text>
 	<button label="Zgłoś nadużycie" label_selected="Zgłoś nadużycie" name="send_btn" />
 	<button label="Anuluj" label_selected="Anuluj" name="cancel_btn" />
-</floater>
+<floater.string name="chat_report_format">
+Czas: [MSG_TIME]
+Tekst: [MSG_DESCRIPTION]
+</floater.string><text name="sim_title">Region:</text><text name="sim_field">Nazwa regionu</text></floater>

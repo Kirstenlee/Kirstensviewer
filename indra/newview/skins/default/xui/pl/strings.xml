@@ -431,7 +431,7 @@ Jeśli myślisz, że to błąd skontaktuj się z support@secondlife.com
 	<string name="TooltipTooManyWearables">
 		Nie możesz założyć folderu, który zawiera więcej niż [AMOUNT] przedmiotów. Możesz zmienić ten limit w Zaawansowane &gt; Pokaż ustawienia debugowania &gt; WearFolderLimit.
 	</string>
-	<string name="TooltipPrice" value="[AMOUNT]L$: "/>
+	<string name="TooltipPrice" value="[AMOUNT]L$: " />
 	<string name="TooltipSLIcon">
 		Link do strony znajdującej się w oficjalnej domenie SecondLife.com lub LindenLab.com.
 	</string>
@@ -543,7 +543,7 @@ Jeśli myślisz, że to błąd skontaktuj się z support@secondlife.com
 	<string name="TooltipSLAPP">
 		Kliknij aby uruchomić komendę secondlife://
 	</string>
-	<string name="CurrentURL" value=" Obecny URL: [CurrentURL]"/>
+	<string name="CurrentURL" value=" Obecny URL: [CurrentURL]" />
 	<string name="TooltipEmail">
 		Kliknij aby utworzyć wiadomość e-mail
 	</string>
@@ -1583,49 +1583,49 @@ Jeśli ciągle otrzymujesz tą wiadomość, to skontaktuj się z pomocą technic
 	<string name="Unconstrained">
 		Swobodny
 	</string>
-	<string name="no_transfer" value=" (bez transferowania)"/>
-	<string name="no_modify" value=" (bez modyfikowania)"/>
-	<string name="no_copy" value=" (bez kopiowania)"/>
-	<string name="worn" value=" (założone)"/>
-	<string name="broken_link" value=" (zepsuty_link)"/>
+	<string name="no_transfer" value=" (bez transferowania)" />
+	<string name="no_modify" value=" (bez modyfikowania)" />
+	<string name="no_copy" value=" (bez kopiowania)" />
+	<string name="worn" value=" (założone)" />
+	<string name="broken_link" value=" (zepsuty_link)" />
 	<string name="LoadingContents">
 		Ładowanie zawartości...
 	</string>
 	<string name="NoContents">
 		Brak zawartości
 	</string>
-	<string name="WornOnAttachmentPoint" value=" (założone na [ATTACHMENT_POINT])"/>
-	<string name="ActiveGesture" value="[GESLABEL] (aktywny)"/>
+	<string name="WornOnAttachmentPoint" value=" (założone na [ATTACHMENT_POINT])" />
+	<string name="ActiveGesture" value="[GESLABEL] (aktywny)" />
 	<string name="PermYes">
 		Tak
 	</string>
 	<string name="PermNo">
 		Nie
 	</string>
-	<string name="Chat Message" value=" Czat: "/>
-	<string name="Sound" value=" Dźwięk: "/>
-	<string name="Wait" value=" --- Czekaj: "/>
-	<string name="AnimFlagStop" value=" Zatrzymaj animację:"/>
-	<string name="AnimFlagStart" value=" Rozpocznij animację:"/>
-	<string name="Wave" value=" Wave"/>
-	<string name="GestureActionNone" value="Brak"/>
-	<string name="HelloAvatar" value=" Witaj, Awatarze!"/>
-	<string name="ViewAllGestures" value="Zobacz wszystkie &gt;&gt;"/>
-	<string name="GetMoreGestures" value="Więcej gestów &gt;&gt;"/>
-	<string name="Animations" value=" Animacje,"/>
-	<string name="Calling Cards" value=" Wizytówki,"/>
-	<string name="Clothing" value=" Ubrania,"/>
-	<string name="Gestures" value=" Gesty,"/>
-	<string name="Landmarks" value=" Landmarki,"/>
-	<string name="Notecards" value=" Noty,"/>
-	<string name="Objects" value=" Obiekty,"/>
-	<string name="Scripts" value=" Skrypty,"/>
-	<string name="Sounds" value=" Dźwięki,"/>
-	<string name="Textures" value=" Tekstury,"/>
-	<string name="Settings" value=" Otoczenia,"/>
-	<string name="Snapshots" value=" Zdjęcia,"/>
-	<string name="No Filters" value="Nie "/>
-	<string name="Since Logoff" value=" - od wylogowania"/>
+	<string name="Chat Message" value=" Czat: " />
+	<string name="Sound" value=" Dźwięk: " />
+	<string name="Wait" value=" --- Czekaj: " />
+	<string name="AnimFlagStop" value=" Zatrzymaj animację:" />
+	<string name="AnimFlagStart" value=" Rozpocznij animację:" />
+	<string name="Wave" value=" Wave" />
+	<string name="GestureActionNone" value="Brak" />
+	<string name="HelloAvatar" value=" Witaj, Awatarze!" />
+	<string name="ViewAllGestures" value="Zobacz wszystkie &gt;&gt;" />
+	<string name="GetMoreGestures" value="Więcej gestów &gt;&gt;" />
+	<string name="Animations" value=" Animacje," />
+	<string name="Calling Cards" value=" Wizytówki," />
+	<string name="Clothing" value=" Ubrania," />
+	<string name="Gestures" value=" Gesty," />
+	<string name="Landmarks" value=" Landmarki," />
+	<string name="Notecards" value=" Noty," />
+	<string name="Objects" value=" Obiekty," />
+	<string name="Scripts" value=" Skrypty," />
+	<string name="Sounds" value=" Dźwięki," />
+	<string name="Textures" value=" Tekstury," />
+	<string name="Settings" value=" Otoczenia," />
+	<string name="Snapshots" value=" Zdjęcia," />
+	<string name="No Filters" value="Nie " />
+	<string name="Since Logoff" value=" - od wylogowania" />
 	<string name="InvFolder My Inventory">
 		Moja Szafa
 	</string>
@@ -2133,17 +2133,17 @@ Jeśli ciągle otrzymujesz tą wiadomość, to skontaktuj się z pomocą technic
 	<string name="GroupsNone">
 		brak
 	</string>
-	<string name="Group" value=" (grupa)"/>
+	<string name="Group" value=" (grupa)" />
 	<string name="Unknown">
 		(nieznane)
 	</string>
-	<string name="SummaryForTheWeek" value="Podsumowanie dla tego tygodnia, począwszy od "/>
-	<string name="NextStipendDay" value="Następna wypłata będzie w "/>
+	<string name="SummaryForTheWeek" value="Podsumowanie dla tego tygodnia, począwszy od " />
+	<string name="NextStipendDay" value="Następna wypłata będzie w " />
 	<string name="GroupPlanningDate">
 		[day,datetime,utc].[mthnum,datetime,utc].[year,datetime,utc]
 	</string>
-	<string name="GroupIndividualShare" value="                      Grupa       Udziały Indywidualne"/>
-	<string name="GroupColumn" value="                      Grupa"/>
+	<string name="GroupIndividualShare" value="                      Grupa       Udziały Indywidualne" />
+	<string name="GroupColumn" value="                      Grupa" />
 	<string name="Balance">
 		Stan
 	</string>
@@ -2456,9 +2456,9 @@ Jeśli ciągle otrzymujesz tą wiadomość, to skontaktuj się z pomocą technic
 	<string name="RegionNoCovenantOtherOwner">
 		Brak umowy dla tego majątku. Działka w tym majątku została sprzedana przez właściciela majątku. Skontaktuj się z właścicielem majątku w celu uzyskania szczegółów sprzedaży.
 	</string>
-	<string name="covenant_last_modified" value="Ostatnia modyfikacja: "/>
-	<string name="none_text" value=" (brak) "/>
-	<string name="never_text" value=" (nigdy) "/>
+	<string name="covenant_last_modified" value="Ostatnia modyfikacja: " />
+	<string name="none_text" value=" (brak) " />
+	<string name="never_text" value=" (nigdy) " />
 	<string name="GroupOwned">
 		Własność grupy
 	</string>
@@ -3695,9 +3695,7 @@ Jeżeli nadal otrzymujesz ten komunikat, skontaktuj się z [SUPPORT_SITE].
 	<string name="Mouth Position">
 		Pozycja ust
 	</string>
-	<string name="Mowhawk">
-		Mowhawk
-	</string>
+	<string name="Mowhawk">Irokez</string>
 	<string name="Muscular">
 		Umięśnienie
 	</string>
@@ -5181,9 +5179,7 @@ Spróbuj załączyć ścieżkę do edytora w cytowaniu.
 	<string name="TeleportMaturityExceeded">
 		Rezydent nie może odwiedzić tego regionu.
 	</string>
-	<string name="UserDictionary">
-		[Użytkownika]
-	</string>
+	<string name="UserDictionary">[Użytkownika]</string>
 	<string name="experience_tools_experience">
 		Przygoda
 	</string>
@@ -5337,4 +5333,16 @@ do sekcji wsparcia witryny SecondLife.com i zgłoś problem.
 
 [https://community.secondlife.com/knowledgebase/english/error-messages-r520/#Section__3 Knowledge Base]
 	</string>
-</strings>
+<string name="SLappAgentIM">Wiadomość IM</string><string name="InvFolder Settings">Ustawienia</string><string name="Left">Lewo</string><string name="Right">Prawo</string><string name="Up">W górę</string><string name="Down">W dół</string><string name="Command_HowTo_Label">Samouczek</string><string name="sky">Niebo</string><string name="water">Woda</string><string name="AgniGridLabelShort">Agni (produkcyjny)</string><string name="Antique">Antyk</string><string name="Badtrip">Zły trip</string><string name="Blownhighlights">Prześwietlenia</string><string name="Softfocus">Miękka ostrość</string><string name="Brighten">Rozjaśnienie</string><string name="Cartoon">Kreskówka</string><string name="Darken">Przyciemnienie</string><string name="Edges">Świecące krawędzie</string><string name="Focus">Ostrość w środku</string><string name="Heatwave">Fala upału</string><string name="Julesverne">Juliusz Verne</string><string name="Lightleak">Prześwit światła</string><string name="Linearize">Linearyzacja</string><string name="Negative">Negatyw</string><string name="Overcast">Pochmurno</string><string name="Posterize">Posteryzacja</string><string name="Rotatecolors180">Przesunięcie kolorów</string><string name="Sharpen">Wyostrzenie</string><string name="Thematrix">Matrix</string><string name="ReorderClothingTooltip">Przeciągnij, aby zmienić kolejność warstw, lub użyj strzałek</string><string name="TooltipCantMoveOutfitIntoOutfit">Nie można przenieść stroju do innego stroju</string><string name="TooltipTextureRestrictedDrop">
+Dozwolone są tylko tekstury
+z nieograniczonymi prawami
+kopiowania i transferu.
+</string><string name="ServerUnavailable">Usługa niedostępna.</string><string name="render material">materiał</string><string name="Ok">OK</string><string name="ScriptTakeMoneyCaution">Obiekt '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' chce pełnego dostępu do Twojego konta Lindenów (L$). Jeśli zezwolisz na dostęp, będzie mógł w dowolnym momencie pobierać pieniądze z Twojego konta lub całkowicie je opróżnić, i to na stałe, bez żadnych dodatkowych ostrzeżeń.</string><string name="PrivilegedLandAccessCaution">Obiekt '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' chce uprzywilejowanego dostępu do Twojej działki. Jeśli zezwolisz na dostęp, może sprzedać Twoją działkę bez żadnych dodatkowych ostrzeżeń.</string><string name="PrivilegedLandAccess">Sprzedawać działkę w Twoim imieniu.</string><string name="UseGameControlInputs">Korzystać z wejść gamepada.</string><string name="SIM_ACCESS_PG">Ogólne</string><string name="SIM_ACCESS_MATURE">Umiarkowane</string><string name="SIM_ACCESS_ADULT">Dla dorosłych</string><string name="Linden Homes / Full Region">Linden Homes / Pełny region</string><string name="Validator_InvalidNumericString">Nieprawidłowy ciąg liczbowy: "[STR]"</string><string name="Validator_ShouldNotBeMinus">Nieprawidłowy znak początkowy: '[CH]' (nie może to być minus)</string><string name="Validator_ShouldNotBeMinusOrZero">Nieprawidłowy znak początkowy: '[CH]' (nie może to być minus ani zero)</string><string name="Validator_ShouldBeDigit">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko cyfry)</string><string name="Validator_ShouldBeDigitOrDot">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko cyfry lub kropka dziesiętna)</string><string name="Validator_ShouldBeDigitOrAlpha">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko cyfry lub alfanumeryczne znaki ASCII)</string><string name="Validator_ShouldBeDigitOrAlphaOrSpace">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko cyfry, alfanumeryczne znaki ASCII lub spacja)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunct">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko cyfry, alfanumeryczne znaki ASCII lub znaki interpunkcyjne)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunctNotSpace">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko cyfry, alfanumeryczne znaki ASCII lub znaki interpunkcyjne, bez spacji)</string><string name="Validator_ShouldBeDigitNotSpace">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko cyfry, bez spacji)</string><string name="Validator_ShouldBeASCII">Nieprawidłowy znak [NR]: '[CH]' (dozwolone są tylko znaki ASCII)</string><string name="Validator_ShouldBeNewLineOrASCIINoPipe">Znak [CH] na pozycji [NR] powinien być drukowalnym znakiem ASCII (z wyjątkiem pionowej kreski) lub znakiem nowego wiersza</string><string name="alpha">Maska alpha</string><string name="ok">OK</string><string name="InventoryNoMatchingFavorites">Nie masz żadnych przedmiotów oznaczonych jako ulubione.</string><string name="InventorySingleFolderEmpty">Folder jest pusty.</string><string name="InventorySingleFolderNoMatches">Brak wyników.</string><string name="InventoryNoMaterial">Nie masz kopii tego materiału w swojej Szafie</string><string name="InvFolder Material">Materiały</string><string name="InvFolder Materials">Materiały</string><string name="GroupMoneyStartDate">Transakcje od [weekday,datetime,utc], [day,datetime,utc] [mth,datetime,utc] [year,datetime,utc]</string><string name="MBDeviceLost">Utracono urządzenie graficzne (awaria lub przywrócenie sterownika, aktualizacja sterownika GPU albo odłączenie GPU). Kirstens S24 musi zostać zamknięty - uruchom przeglądarkę ponownie.</string><string name="MBOutOfMemoryTitle">Brak pamięci</string><string name="MBOutOfMemoryErr">
+Żądanie pamięci przez [APP_NAME] nie powiodło się. Aplikacja nie może działać dalej i zostanie zamknięta.
+
+Jeśli w komputerze jest mało pamięci RAM, przed uruchomieniem Second Life zamknij wymagające programy, przydziel plik stronicowania lub obniż ustawienia grafiki, np. zasięg widzenia.
+</string><string name="MBMissingFile">
+[APP_NAME] nie może uzyskać dostępu do niektórych potrzebnych plików lub ich znaleźć i zostanie zamknięty.
+
+Zainstaluj przeglądarkę ponownie z  https://secondlife.com/support/downloads/ i skontaktuj się z https://support.secondlife.com, jeśli problem będzie się powtarzał po ponownej instalacji.
+</string><string name="New Material">Nowy materiał</string><string name="New Daycycle">Nowy cykl dnia</string><string name="texture_load_area_error">Nie można wczytać obrazów większych niż [PIXELS] pikseli</string><string name="texture_load_format_error">Nieprawidłowy format obrazu.</string><string name="texture_load_empty_file">Plik jest pusty.</string><string name="Command_KVQuickChat_Label">Szybki czat</string><string name="Command_AO_Tooltip">Skonfiguruj AO przeglądarki</string><string name="Command_HowTo_Tooltip">Jak wykonać typowe czynności</string><string name="Command_Performance_Tooltip">S24 Tune-Up: sprawdź liczbę klatek na sekundę i zobacz, co kosztuje najwięcej</string><string name="Command_KVQuickChat_Tooltip">Szybki czat - kompaktowy pasek czatu do wciągających rozmów w świecie</string><string name="Material Texture Name Header">Tekstury w tym materiale:</string><string name="material_selection_title">Wybór materiału</string><string name="material_selection_text">Wybierz materiał:</string><string name="material_batch_import_text">--- Prześlij wszystkie hurtowo ---</string><string name="day">Cykl dnia</string><string name="GameControlFlycamOn">Flycam kontrolera gier włączony</string><string name="GameControlFlycamOff">Flycam kontrolera gier wyłączony</string><string name="GameControlFlycamBlockedRlv">Flycam jest niedostępny, gdy działają ograniczenia kamery</string><string name="CombatSettingsNoUrl">Ten region nie może teraz przyjąć zmian ustawień walki</string></strings>

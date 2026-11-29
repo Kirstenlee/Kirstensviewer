@@ -222,13 +222,12 @@ const std::string LLDiskCache::getCacheInfo()
 {
     std::ostringstream cache_info;
 
+    // S24 : the configured size only; counting the files in the cache folder took long enough to delay the About window
     F32 max_in_mb = (F32)mMaxSizeBytes / (1024.0f * 1024.0f);
-    F32 percent_used = ((F32)dirFileSize(sCacheDir) / (F32)mMaxSizeBytes) * 100.0f;
 
     cache_info << std::fixed;
     cache_info << std::setprecision(1);
-    cache_info << "Max size " << max_in_mb << " MB ";
-    cache_info << "(" << percent_used << "% used)";
+    cache_info << "Max size " << max_in_mb << " MB";
 
     return cache_info.str();
 }

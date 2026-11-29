@@ -1404,7 +1404,8 @@ U8* LLMeshRepoThread::getDiskCacheBuffer(S32 size)
                 LLAppViewer::instance()->outOfMemorySoftQuit();
             } // else ignore failures for anomalously large data
         }
-        mDiskCacheBufferSize = size;
+        // [S24] zero after a failed allocation so the next call allocates again
+        mDiskCacheBufferSize = mDiskCacheBuffer ? size : 0;
     }
     else
     {

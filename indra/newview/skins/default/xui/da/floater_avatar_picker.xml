@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="avatarpicker" title="VÆLG BEBOER">
 	<floater.string name="not_found">
-		&apos;[TEXT]&apos; ikke fundet
+		'[TEXT]' ikke fundet
 	</floater.string>
 	<floater.string name="no_one_near">
 		Ingen i nærheden
@@ -23,10 +23,10 @@
 			<text name="InstructSearchResidentName">
 				Indtast en del af beboerens navn:
 			</text>
-			<button label="Find" label_selected="Find" name="Find"/>
+			<button label="Find" label_selected="Find" name="Find" />
 			<scroll_list name="SearchResults">
-				<columns label="Navn" name="name"/>
-				<columns label="Brugernavn" name="username"/>
+				<columns label="Navn" name="name" />
+				<columns label="Brugernavn" name="username" />
 			</scroll_list>
 		</panel>
 		<panel label="Venner" name="FriendsPanel">
@@ -38,17 +38,17 @@
 			<text name="InstructSelectResident">
 				Vælg en person nær:
 			</text>
-			<slider label="Område" name="near_me_range"/>
+			<slider label="Område" name="near_me_range" />
 			<text name="meters">
 				meter
 			</text>
-			<button label="Gentegn liste" label_selected="Gentegn liste" name="Refresh"/>
+			<button label="Gentegn liste" label_selected="Gentegn liste" name="Refresh" />
 			<scroll_list name="NearMe">
-				<columns label="Navn" name="name"/>
-				<columns label="Brugernavn" name="username"/>
+				<columns label="Navn" name="name" />
+				<columns label="Brugernavn" name="username" />
 			</scroll_list>
 		</panel>
 	</tab_container>
-	<button label="OK" label_selected="OK" name="ok_btn"/>
-	<button label="Annullér" label_selected="Annullér" name="cancel_btn"/>
-</floater>
+	<button label="OK" label_selected="OK" name="ok_btn" />
+	<button label="Annullér" label_selected="Annullér" name="cancel_btn" />
+<floater.string name="not_found_text">Beboeren blev ikke fundet.</floater.string></floater>

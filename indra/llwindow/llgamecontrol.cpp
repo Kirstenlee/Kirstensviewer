@@ -613,6 +613,9 @@ namespace
     // its values are expected to agree with connected device
     std::map<std::string, std::string> g_deviceOptions;
 
+    // [S24] bumped by every change to the settings, device options or device list
+    U32 g_settingsRevision = 0;
+
     LLGameControl::LoadSettingsFn s_loadSettings;
     LLGameControl::SaveSettingsFn s_saveSettings;
     std::function<void()> s_updateUI;
@@ -708,7 +711,7 @@ namespace
 
     // Build the default global per-mode mapping structure.  Layout:
     //   { <Mode> : { "Axes": {action:input...}, "Buttons": {action:input...} } }
-    // Action keys match the combo-box labels in panel_preferences_game_control.xml;
+    // Action keys match the action names of the Game Controller page in S24 Preferences;
     // input values match the axis_input_selector / button_input_selector values.
     LLSD buildDefaultModeMappings()
     {
@@ -1357,6 +1360,7 @@ void LLGameControllerManager::addController(SDL_JoystickID id, const std::string
     }
 
     mDevices.emplace_back(id, guid, name).loadOptionsFromString(getDeviceOptionsString(guid));
+    ++g_settingsRevision;
 }
 
 void LLGameControllerManager::recordSessionDevice(const std::string& guid, const std::string& name,
@@ -1405,6 +1409,7 @@ void LLGameControllerManager::removeController(SDL_JoystickID id)
         {
             return device.getJoystickID() == id;
         });
+    ++g_settingsRevision;
 }
 
 const LLGameControl::Device* LLGameControllerManager::getLastActiveDevice() const
@@ -3142,6 +3147,7 @@ void LLGameControllerManager::setMouseCursorButtons(bool left_down, bool right_d
 void LLGameControllerManager::clear()
 {
     mDevices.clear();
+    ++g_settingsRevision;
 }
 
 void onJoystickDeviceAdded(const SDL_Event& event)
@@ -3659,6 +3665,7 @@ void LLGameControl::setSendToServer(bool enable)
     // the rest of that map (mode mappings, device config) when settings are saved.
     ensureGameControlSettings();
     g_gameControlSettings[GC_SENDTOSERVER] = g_sendToServer;
+    ++g_settingsRevision;
 }
 
 // static
@@ -3759,6 +3766,7 @@ void LLGameControl::setGameControlSettings(const LLSD& settings)
     ensureGameControlSettings();
     // Mappings may have changed: refresh the runtime action lookup immediately.
     g_manager.rebuildActionLookup(true);
+    ++g_settingsRevision;
 }
 
 // static
@@ -3783,6 +3791,7 @@ void LLGameControl::setModeMapping(const std::string& mode, const std::string& k
     // Take effect immediately (e.g. panel "reset to defaults"), without waiting
     // for OK: refresh the runtime action lookup for the active mode.
     g_manager.rebuildActionLookup(true);
+    ++g_settingsRevision;
 }
 
 // static
@@ -3794,6 +3803,7 @@ void LLGameControl::updateModeMapping(const std::string& mode, const std::string
     // Take effect immediately (live panel edit), without waiting for OK: refresh
     // the runtime action lookup for the active mode.
     g_manager.rebuildActionLookup(true);
+    ++g_settingsRevision;
 }
 
 // static
@@ -3811,6 +3821,7 @@ void LLGameControl::setAxisInvert(const std::string& mode, const std::string& ac
     // Take effect immediately (live panel edit), without waiting for OK: refresh
     // the runtime action lookup for the active mode.
     g_manager.rebuildActionLookup(true);
+    ++g_settingsRevision;
 }
 
 // static
@@ -3834,6 +3845,7 @@ void LLGameControl::setModeEnabled(const std::string& mode, bool enabled)
     g_gameControlSettings[GC_MODEMAPPINGS][mode][GC_ENABLED] = enabled;
     // The runtime gates (willControlAvatar/willControlFlycam/getFlycamInputs) read
     // this flag live each frame, so no action-lookup rebuild is needed here.
+    ++g_settingsRevision;
 }
 
 // static
@@ -3853,6 +3865,7 @@ void LLGameControl::setFlycamRollAllowed(bool allowed)
     g_gameControlSettings[GC_MODEMAPPINGS][GC_MODE_FLYCAM][GC_ALLOW_ROLL] = allowed;
     // The runtime reads this flag live each frame (LLAgentCamera::updateFlycam()),
     // so no action-lookup rebuild is needed here.
+    ++g_settingsRevision;
 }
 
 // static
@@ -3876,6 +3889,7 @@ void LLGameControl::setSpeedFactor(const std::string& mode, F32 speed_factor)
     g_gameControlSettings[GC_MODEMAPPINGS][mode][GC_SPEED_FACTOR] = speed_factor;
     // The runtime reads this value live each frame (LLAgentCamera::updateFlycam(),
     // LLAgent::applyExternalActions()), so no action-lookup rebuild is needed here.
+    ++g_settingsRevision;
 }
 
 // static
@@ -3895,6 +3909,7 @@ void LLGameControl::setFlycamCrosshairEnabled(bool enabled)
     g_gameControlSettings[GC_MODEMAPPINGS][GC_MODE_FLYCAM][GC_SHOW_CROSSHAIR] = enabled;
     // The runtime reads this flag live each frame (LLViewerWindow::draw()),
     // so no action-lookup rebuild is needed here.
+    ++g_settingsRevision;
 }
 
 // static
@@ -3915,6 +3930,7 @@ void LLGameControl::setFlycamHideCursorEnabled(bool enabled)
     // The runtime reads this flag live each frame
     // (LLAgent::updateFlycamCursorVisibility()), so no action-lookup rebuild is
     // needed here.
+    ++g_settingsRevision;
 }
 
 // static
@@ -3930,6 +3946,7 @@ void LLGameControl::setDeviceConfig(const std::string& guid, const std::string& 
 {
     ensureDeviceEntry(guid);
     g_gameControlSettings[GC_DEVICES][guid][GC_CONFIG] = config;
+    ++g_settingsRevision;
 }
 
 
@@ -4312,6 +4329,7 @@ void LLGameControl::initByDefault()
     g_gameControlSettings = buildDefaultGameControlSettings();
     g_manager.resetDeviceOptionsToDefaults();
     g_deviceOptions.clear();
+    ++g_settingsRevision;
 }
 
 // static
@@ -4374,6 +4392,13 @@ void LLGameControl::applySettingsFromLLSD(const LLSD& settings)
     // ModeMappings may have changed (e.g. live edits in the preferences panel);
     // force the runtime action lookup to rebuild for the active mode.
     g_manager.rebuildActionLookup(true);
+    ++g_settingsRevision;
+}
+
+// static
+U32 LLGameControl::getSettingsRevision()
+{
+    return g_settingsRevision;
 }
 
 // static
@@ -4392,6 +4417,7 @@ void LLGameControl::saveToSettings()
 void LLGameControl::setDeviceOptions(const std::string& guid, const Options& options)
 {
     g_manager.setDeviceOptions(guid, options);
+    ++g_settingsRevision;
 }
 
 static bool mapLocalStringToTypeAndIndex(const std::string control, LLGameControl::InputChannel::Type& cType, U8& cIndex)

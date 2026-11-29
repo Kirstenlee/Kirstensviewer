@@ -25,8 +25,11 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
 
 #include "llfloatersnapshot.h"
+
+#include "kvsnapshot.h"
 
 #include "llfloaterreg.h"
 #include "llimagefiltersmanager.h"
@@ -360,7 +363,8 @@ void LLFloaterSnapshot::Impl::updateControls(LLFloaterSnapshotBase* floater)
 	default:
 		break;
 	}
-	setAspectRatioCheckboxValue(floater, !floater->impl->mAspectRatioCheckOff && gSavedSettings.getBOOL("KeepAspectForSnapshot"));
+	// [S24] never ticked for textures, which do not use it
+	setAspectRatioCheckboxValue(floater, shot_type != LLSnapshotModel::SNAPSHOT_TEXTURE && !floater->impl->mAspectRatioCheckOff && gSavedSettings.getBOOL("KeepAspectForSnapshot"));
 
 	if (previewp)
 	{
@@ -549,6 +553,11 @@ void LLFloaterSnapshotBase::ImplBase::onCommitFreezeFrame(LLUICtrl* ctrl, void* 
 		previewp->prepareFreezeFrame();
 	}
 
+	if (LLFloaterSnapshot* studio = dynamic_cast<LLFloaterSnapshot*>(view))
+	{
+		studio->kvSyncParent();
+	}
+
 	view->impl->updateLayout(view);
 }
 
@@ -567,7 +576,7 @@ void LLFloaterSnapshot::Impl::checkAspectRatio(LLFloaterSnapshotBase* view, S32 
 
 	if (0 == index) // current window size
 	{
-		enable_cb = false;
+		enable_cb = true; // [S24] the checkbox keeps showing the user's choice
 		keep_aspect = true;
 	}
 	else if (-1 == index) // custom
@@ -884,14 +893,8 @@ void LLFloaterSnapshot::Impl::applyCustomResolution(LLFloaterSnapshotBase* view,
 			comboSetCustom(view, "texture_size_combo");
 			comboSetCustom(view, "local_size_combo");
 
-			// S24: Set mKeepAspectRatio based on whether snapshot aspect differs from window.
-			// When aspects differ, force mKeepAspectRatio=false to show crop overlay.
-			// Also update the KeepAspectForSnapshot setting to sync checkbox state.
-			F32 snapshot_aspect = (F32)w / (F32)h;
-			F32 window_aspect = (F32)gViewerWindow->getWindowWidthRaw() / (F32)gViewerWindow->getWindowHeightRaw();
-			bool keep_aspect = (fabsf(snapshot_aspect - window_aspect) <= 0.01f);
-			previewp->mKeepAspectRatio = keep_aspect;
-			gSavedSettings.setBOOL("KeepAspectForSnapshot", keep_aspect);
+			// [S24] follow the user's keep-proportions choice, never rewrite it; textures never use it
+			previewp->mKeepAspectRatio = getActiveSnapshotType(view) != LLSnapshotModel::SNAPSHOT_TEXTURE && gSavedSettings.getBOOL("KeepAspectForSnapshot");
 
 			LL_DEBUGS() << "applied custom resolution, updating thumbnail" << LL_ENDL;
 			previewp->updateSnapshot(true, true, 1.0f);
@@ -1019,8 +1022,12 @@ bool LLFloaterSnapshot::postBuild()
 	parent_view->addChild(gSnapshotFloaterView);
 
 	//move snapshot floater to special purpose snapshotfloaterview
-	gFloaterView->removeChild(this);
-	gSnapshotFloaterView->addChild(this);
+	// S24: the Studio stays in the ordinary floater view so other windows can come in front of it; kvSyncParent() moves it
+	if (!findChild<LLView>("snapshot_view"))
+	{
+		gFloaterView->removeChild(this);
+		gSnapshotFloaterView->addChild(this);
+	}
 
 	// Pre-select "Current Window" resolution.
 	getChild<LLComboBox>("profile_size_combo")->selectNthItem(0);
@@ -1031,10 +1038,13 @@ bool LLFloaterSnapshot::postBuild()
 
 	impl->mPreviewHandle = previewp->getHandle();
 	previewp->setContainer(this);
+	// S24: the Snapshot Studio always shows the picture
+	if (findChild<LLView>("snapshot_view")) { gSavedSettings.setBOOL("AdvanceSnapshot", true); }
 	impl->updateControls(this);
 	impl->setAdvanced(gSavedSettings.getBOOL("AdvanceSnapshot"));
 	impl->updateLayout(this);
 	applySnapshotFixedLayout(this, gSavedSettings.getBOOL("AdvanceSnapshot"));
+	kvSyncParent();
 
 	// S24: wire inspector toggle and apply initial state.
 	if (LLButton* inspector_btn = findChild<LLButton>("inspector_toggle_btn"))
@@ -1117,6 +1127,12 @@ void LLFloaterSnapshotBase::draw()
 			// drawn here for the normal in-floater preview).
 			previewp->drawGuides(offset_x, offset_y, thumbnail_w, thumbnail_h);
 
+			// S24 Snapshot Studio: clipping marks and the loupe, over the picture
+			if (KVSnapshotView* studio = findChild<KVSnapshotView>("snapshot_view"))
+			{
+				studio->drawOverlay();
+			}
+
 			gDX.pushUIMatrix();
 			LLUI::translate((F32)thumbnail_rect.mLeft, (F32)thumbnail_rect.mBottom);
 			mThumbnailPlaceholder->draw();
@@ -1139,6 +1155,7 @@ void LLFloaterSnapshot::onOpen(const LLSD& key)
 	focusFirstItem(false);
 	gSnapshotFloaterView->setEnabled(true);
 	gSnapshotFloaterView->setVisible(true);
+	kvSyncParent();
 	gSnapshotFloaterView->adjustToFitScreen(this, false);
 
 	impl->updateControls(this);
@@ -1156,6 +1173,12 @@ void LLFloaterSnapshot::onOpen(const LLSD& key)
 static void applySnapshotFixedLayout(LLFloaterSnapshot* self, bool advanced)
 {
 	if (!self || self->isMinimized()) return;
+	// [S24] the Snapshot Studio sizes itself to the room on screen
+	if (KVSnapshotView* studio = self->findChild<KVSnapshotView>("snapshot_view"))
+	{
+		studio->fitFloater(true);
+		return;
+	}
 
 	constexpr S32 BASE_W = 1064;
 	constexpr S32 MAX_W = 1600;
@@ -1189,6 +1212,18 @@ void LLFloaterSnapshot::on360Snapshot()
 	closeFloater();
 }
 
+void LLFloaterSnapshot::kvSyncParent()
+{
+	if (!findChild<LLView>("snapshot_view")) { return; }
+	const bool freeze = mFreezeFrameCheck && mFreezeFrameCheck->getValue().asBoolean();
+	LLView* want = freeze ? static_cast<LLView*>(gSnapshotFloaterView) : static_cast<LLView*>(gFloaterView);
+	LLView* cur = getParent();
+	if (!want || cur == want) { return; }
+	if (cur) { cur->removeChild(this); }
+	want->addChild(this);
+	if (!freeze && gFloaterView) { gFloaterView->bringToFront(this); }
+}
+
 void LLFloaterSnapshot::onExtendFloater()
 {
 	impl->setAdvanced(gSavedSettings.getBOOL("AdvanceSnapshot"));
@@ -1203,6 +1238,8 @@ void LLFloaterSnapshot::onExtendFloater()
 static void applyInspectorLayout(LLFloaterSnapshot* self, bool open)
 {
 	if (!self) return;
+	// S24: the Snapshot Studio has no inspector column
+	if (self->findChild<LLView>("snapshot_view")) return;
 	// S24: inspector is always permanently visible in advanced mode.
 	const bool advanced = gSavedSettings.getBOOL("AdvanceSnapshot");
 	const bool effective_open = advanced; // always open when advanced, ignore toggle
@@ -1519,6 +1556,14 @@ void LLFloaterSnapshot::onPresetClicked(const std::string& preset_name)
 
 	// Update spinners if visible; always route through applyCustomResolution.
 	Impl* simpl = (Impl*)impl;
+
+	// [S24] a preset of another shape can only be had with keep-proportions off (textures never use it)
+	const F32 window_aspect = (F32)gViewerWindow->getWindowWidthRaw() / (F32)gViewerWindow->getWindowHeightRaw();
+	if (simpl->getActiveSnapshotType(this) != LLSnapshotModel::SNAPSHOT_TEXTURE && fabsf((F32)w / (F32)h - window_aspect) > 0.01f)
+	{
+		gSavedSettings.setBOOL("KeepAspectForSnapshot", false);
+	}
+
 	LLSpinCtrl* w_spin = simpl->getWidthSpinner(this);
 	LLSpinCtrl* h_spin = simpl->getHeightSpinner(this);
 	if (w_spin) w_spin->forceSetValue(w);
@@ -1601,8 +1646,8 @@ void LLFloaterSnapshot::updateInterpStatus()
 {
 	if (LLTextBox* tb = findChild<LLTextBox>("interp_status"))
 	{
-		std::string s = std::string("A: ") + (mInterpHasA ? "set" : "not set")
-			+ "    B: " + (mInterpHasB ? "set" : "not set");
+		const std::string s = kvtrf("A: [FIRST]    B: [SECOND]", { { "[FIRST]", mInterpHasA ? kvtr("set", "camera point") : kvtr("not set") },
+			{ "[SECOND]", mInterpHasB ? kvtr("set", "camera point") : kvtr("not set") } });
 		tb->setText(s);
 	}
 }
@@ -1631,7 +1676,9 @@ void LLFloaterSnapshot::onInterpTick()
 {
 	if (!mInterpActive) return;
 
-	std::string ease = gSavedSettings.getString("SnapshotInterpEase");
+	// the setting is the index of the curve, not its name
+	static const char* const ease_names[4] = { "linear", "ease_in", "ease_out", "ease_in_out" };
+	std::string ease = ease_names[llclamp(gSavedSettings.getS32("SnapshotInterpEase"), 0, 3)];
 	F32 raw = (F32)mInterpCurStep / (F32)(mInterpTotalSteps - 1);
 	F32 t = s_ease(raw, ease);
 

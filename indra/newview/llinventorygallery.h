@@ -171,6 +171,10 @@ public:
     void setSortOrder(U32 order, bool update = false);
     U32 getSortOrder() { return mSortOrder; };
 
+    // S24 Inventory window: tiles draw the S24 frame
+    void setKVStyle(bool on) { mKVStyle = on; if (mScrollPanel) { mScrollPanel->setKVStyle(on); } }
+    bool isKVStyle() const { return mKVStyle; }
+
     void claimEditHandler();
     void resetEditHandler();
     static bool isItemCopyable(const LLUUID & item_id);
@@ -270,6 +274,7 @@ private:
     std::string mFilterSubString;
     LLInventoryFilter* mFilter;
     U32 mSortOrder;
+    bool mKVStyle = false;
 
     typedef std::map<LLUUID, LLInventoryGalleryItem*> gallery_item_map_t;
     gallery_item_map_t mItemMap;
@@ -369,6 +374,7 @@ private:
     bool     mIsLink;
     S32      mCutGeneration;
     bool     mSelectedForCut;
+    S8       mKVLibrary = -1;     // S24: -1 unknown, 0 no, 1 Library item
 
     std::string mAssetIDStr;
     std::string mDesc;

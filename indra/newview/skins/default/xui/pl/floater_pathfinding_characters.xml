@@ -15,12 +15,8 @@
 	<floater.string name="messaging_not_enabled">
 		Ten region nie ma włączonego odnajdywania ścieżek.
 	</floater.string>
-	<floater.string name="character_owner_loading">
-		[Ładowanie]
-	</floater.string>
-	<floater.string name="character_owner_unknown">
-		[Nieznane]
-	</floater.string>
+	<floater.string name="character_owner_loading">[Ładowanie]</floater.string>
+	<floater.string name="character_owner_unknown">[Nieznane]</floater.string>
 	<floater.string name="character_owner_group">
 		[grupa]
 	</floater.string>
@@ -30,7 +26,7 @@
 			<scroll_list.columns label="Opis" name="description" />
 			<scroll_list.columns label="Właściciel" name="owner" />
 			<scroll_list.columns label="Wysokość" name="altitude" />
-		</scroll_list>
+		<scroll_list.columns name="cpu_time" label="CPU" /></scroll_list>
 		<text name="messaging_status">
 			Postacie:
 		</text>

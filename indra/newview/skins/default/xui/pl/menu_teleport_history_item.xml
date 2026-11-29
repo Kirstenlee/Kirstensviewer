@@ -3,4 +3,4 @@
 	<menu_item_call label="Teleportuj" name="Teleport" />
 	<menu_item_call label="Więcej szczegółów" name="More Information" />
 	<menu_item_call label="Kopiuj SLurl do schowka" name="CopyToClipboard" />
-</toggleable_menu>
+<menu_item_call name="show_on_map" label="Mapa" /><menu_item_call name="remove_from_history" label="Usuń z historii" /></toggleable_menu>

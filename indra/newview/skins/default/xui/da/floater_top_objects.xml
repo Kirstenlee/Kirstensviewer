@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="top_objects" title="Top objekter">
 	<floater.string name="top_scripts_title">
 		Mest krævende scripts
@@ -28,29 +28,29 @@
 		Henter...
 	</text>
 	<scroll_list name="objects_list">
-		<scroll_list.columns label="Point" name="score"/>
-		<scroll_list.columns label="Navn" name="name"/>
-		<scroll_list.columns label="Ejer" name="owner"/>
-		<scroll_list.columns label="Lokation" name="location"/>
-		<scroll_list.columns label="Tid" name="time"/>
-		<scroll_list.columns label="Mono tid" name="mono_time"/>
-		<scroll_list.columns label="URL&apos;er" name="URLs"/>
-	</scroll_list>
+		<scroll_list.columns label="Point" name="score" />
+		<scroll_list.columns label="Navn" name="name" />
+		<scroll_list.columns label="Ejer" name="owner" />
+		<scroll_list.columns label="Lokation" name="location" />
+		<scroll_list.columns label="Tid" name="time" />
+		<scroll_list.columns label="Mono tid" name="mono_time" />
+		<scroll_list.columns label="URL'er" name="URLs" />
+	<scroll_list.columns name="parcel" label="Parcel" /><scroll_list.columns name="memory" label="Hukommelse (KB)" /></scroll_list>
 	<text name="id_text">
 		Objekt ID:
 	</text>
-	<button label="Vis pejlelys" name="show_beacon_btn"/>
+	<button label="Vis pejlelys" name="show_beacon_btn" />
 	<text name="obj_name_text">
 		Objekt navn:
 	</text>
-	<button label="Filter" name="filter_object_btn"/>
+	<button label="Filter" name="filter_object_btn" />
 	<text name="owner_name_text">
 		Ejer:
 	</text>
-	<button label="Filter" name="filter_owner_btn"/>
-	<button label="Genopfrisk" name="refresh_btn"/>
-	<button label="Returnér valgte" name="return_selected_btn"/>
-	<button label="Returnér alle" name="return_all_btn"/>
-	<button label="Afbryd valgte" name="disable_selected_btn"/>
-	<button label="Afbryd alle" name="disable_all_btn"/>
-</floater>
+	<button label="Filter" name="filter_owner_btn" />
+	<button label="Genopfrisk" name="refresh_btn" />
+	<button label="Returnér valgte" name="return_selected_btn" />
+	<button label="Returnér alle" name="return_all_btn" />
+	<button label="Afbryd valgte" name="disable_selected_btn" />
+	<button label="Afbryd alle" name="disable_all_btn" />
+<floater.string name="URLs">URL'er</floater.string><floater.string name="memory">Hukommelse (KB)</floater.string><text name="parcel_name_text">Parcel:</text><button name="filter_parcel_btn" label="Filtrér" /><button name="teleport_btn" label="Teleportér til valgte" /></floater>

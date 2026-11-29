@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<floater name="Delete Pref Preset" title="BEVORZ. VOREINST. LöSCHEN">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="delete_pref_preset" title="BEVORZ. VOREINST. LöSCHEN">
 	<string name="title_graphic">
 		Grafikvoreinstellung löschen
 	</string>
@@ -9,6 +9,6 @@
 	<text name="Preset">
 		Voreinstellung auswählen
 	</text>
-	<button label="Löschen" name="delete"/>
-	<button label="Abbrechen" name="cancel"/>
+	<button label="Löschen" name="delete" />
+	<button label="Abbrechen" name="cancel" />
 </floater>

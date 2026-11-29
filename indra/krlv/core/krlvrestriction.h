@@ -36,6 +36,7 @@
 #ifndef KRLV_KRLVRESTRICTION_H
 #define KRLV_KRLVRESTRICTION_H
 
+#include <charconv>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -66,6 +67,9 @@ struct KRlvRestrictionEntry
     // call site (the overwhelming majority, which have no "_sec" variant
     // at all) is unaffected.
     bool isSecure = false;
+
+    // [S24] Loaded from disk and not re-sent since. Not persisted.
+    bool isRestored = false;
 };
 
 // KRLV: the whole active-restriction table. Keyed by behaviour name
@@ -77,5 +81,96 @@ struct KRlvRestrictionEntry
 // refinement - the storage SHAPE (reference-counted, per-source) is the
 // part that has to be right from day one.
 using KRlvRestrictionTable = std::unordered_map<std::string, std::vector<KRlvRestrictionEntry>>;
+
+// [S24] @notify subscription limits; see krlv/README.md.
+constexpr size_t KRLV_NOTIFY_MAX_PER_OBJECT = 32;
+constexpr size_t KRLV_NOTIFY_MAX_TOTAL = 256;
+constexpr size_t KRLV_NOTIFY_MAX_WORD = 128;
+
+// [S24] Subscriptions are keys "notify:<channel>[;word]".
+inline bool krlvIsNotifyKey(const std::string& key)
+{
+    return key.rfind("notify:", 0) == 0;
+}
+
+// [S24] Channel is a non-zero S32; the word is bounded and holds no ';'.
+inline bool krlvIsValidNotifyKey(const std::string& key)
+{
+    if (!krlvIsNotifyKey(key))
+    {
+        return false;
+    }
+    const char* const end = key.data() + key.size();
+    S32 channel = 0;
+    const auto [next, error] = std::from_chars(key.data() + 7, end, channel); // 7 = "notify:"
+    if (error != std::errc() || channel == 0)
+    {
+        return false;
+    }
+    if (next == end)
+    {
+        return true;
+    }
+    const size_t wordStart = static_cast<size_t>(next - key.data()) + 1;
+    return *next == ';' && key.size() - wordStart <= KRLV_NOTIFY_MAX_WORD
+        && key.find(';', wordStart) == std::string::npos;
+}
+
+// [S24] Subscriptions held by `sourceId` and by all objects.
+inline void krlvCountNotify(const KRlvRestrictionTable& table, const LLUUID& sourceId, size_t& fromSource, size_t& total)
+{
+    fromSource = 0;
+    total = 0;
+    for (const auto& [key, entries] : table)
+    {
+        if (!krlvIsNotifyKey(key))
+        {
+            continue;
+        }
+        total += entries.size();
+        for (const KRlvRestrictionEntry& entry : entries)
+        {
+            if (entry.sourceObjectId == sourceId)
+            {
+                ++fromSource;
+            }
+        }
+    }
+}
+
+// [S24] False if `sourceId` cannot add a subscription. At a limit, a restored one is dropped
+// to make room, so entries left by objects that no longer exist cannot fill the table.
+inline bool krlvMakeRoomForNotify(KRlvRestrictionTable& table, const LLUUID& sourceId)
+{
+    size_t fromSource = 0;
+    size_t total = 0;
+    krlvCountNotify(table, sourceId, fromSource, total);
+    const bool sourceFull = fromSource >= KRLV_NOTIFY_MAX_PER_OBJECT;
+    if (!sourceFull && total < KRLV_NOTIFY_MAX_TOTAL)
+    {
+        return true;
+    }
+    for (auto it = table.begin(); it != table.end(); ++it)
+    {
+        if (!krlvIsNotifyKey(it->first))
+        {
+            continue;
+        }
+        auto& entries = it->second;
+        for (auto entryIt = entries.begin(); entryIt != entries.end(); ++entryIt)
+        {
+            if (entryIt->isRestored && (!sourceFull || entryIt->sourceObjectId == sourceId))
+            {
+                entries.erase(entryIt);
+                if (entries.empty())
+                {
+                    table.erase(it);
+                }
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 #endif // KRLV_KRLVRESTRICTION_H

@@ -39,6 +39,7 @@
 #include "lltimer.h"
 #include <memory>
 #include <string>
+#include <vector>
 
 class LLPanel;
 
@@ -88,19 +89,73 @@ private:
 class KVFloaterBench : public LLFloater
 {
 public:
+    enum Test { TEST_MATH, TEST_RAM, TEST_DISK, TEST_GFX, TEST_COUNT };
+
+    // one finished (or in-progress) run
+    struct Run
+    {
+        S64 when = 0;                       // seconds since 1970
+        F64 value[TEST_COUNT] = {};         // ops/s, GB/s, MB/s, fps
+        F64 diskWrite = 0.0;
+        F64 diskRead = 0.0;
+        S32 kmarks = 0;
+        bool vsync = false;                 // VSync was on, so the graphics test could not run faster than the display
+        std::string system;                 // short description of the machine it ran on
+    };
+
+    struct SystemRow
+    {
+        std::string label;
+        std::string value;
+    };
+
     KVFloaterBench(const LLSD& key);
     ~KVFloaterBench();
 
     bool postBuild() override;
+    void onOpen(const LLSD& key) override;
     void draw() override;
     void onClose(bool app_quitting) override;
 
+    // ---- what the view draws -------------------------------------------------
+    bool running() const { return mRunning; }
+    // -1 idle, 0 math, 1 RAM, 2 disk, 3 graphics, 4 done
+    S32 stage() const { return mStage; }
+    // 0 to 1 within the current stage, from the stage's known length
+    F32 stageProgress() const;
+    // true once that test has produced its value in the current run
+    bool haveResult(S32 test) const;
+    const Run& current() const { return mCurrent; }
+    // Kmarks so far: the sub-scores of the tests that have finished
+    F64 currentKmarks() const;
+    const std::vector<Run>& history() const { return mHistory; }
+    const std::vector<SystemRow>& system() const { return mSystem; }
+    std::string statusText() const;
+
+    static const char* testName(S32 test);
+    static const char* testUnit(S32 test);
+    // the reference rig's value for a test, and a value's score out of 250 (250 = matches the reference rig)
+    static F64 reference(S32 test);
+    static F64 subScore(S32 test, F64 value);
+
+    // ---- what the view does --------------------------------------------------
+    void startRun();
+    void stopRun();
+    void clearHistory();
+    void copyResult();
+    // where the view wants the graphics test's quad batch (floater coordinates)
+    void setStressRect(const LLRect& rect) { mStressRect = rect; }
+    // grows or shrinks the window downward by dh pixels, its top edge staying put
+    void resizeBy(S32 dh);
+
 private:
-    void onRunClicked();
     void startGraphicsTest();
-    void finishAndScore();
-    void setStatus(const std::string& text);
-    void resetDisplay();
+    void finishRun();
+    void updateStage();
+    void collectSystemInfo();
+    void saveHistory();
+    void loadHistory();
+    std::string resultLine(const Run& run) const;
 
     // S24: the graphics sub-test draws a heavy batch of overlapping quads
     // every frame for a fixed duration and counts frames - the simplest
@@ -115,18 +170,14 @@ private:
 
     std::unique_ptr<KVBenchThread> mWorkerThread;
     bool mRunning = false;
-
-    LLTextBox* mStatusText = nullptr;
-    LLTextBox* mScoreText = nullptr;
-    LLTextBox* mCompareText = nullptr;
-    LLTextBox* mDetailText = nullptr;
-    LLTextBox* mDetailText2 = nullptr;
-    LLButton* mRunBtn = nullptr;
-
-    // S24: the graphics sub-test draws its quad batch into this panel's
-    // rect every frame while active - drawn directly in draw() (dx_rect_2d),
-    // not as XUI children.
-    LLPanel* mGfxPanel = nullptr;
+    S32 mStage = -1;
+    LLTimer mStageTimer;
+    bool mHave[TEST_COUNT] = {};
+    Run mCurrent;
+    std::vector<Run> mHistory;
+    std::vector<SystemRow> mSystem;
+    std::string mSystemShort;
+    LLRect mStressRect;
 };
 
 #endif // LL_KVBENCH_H

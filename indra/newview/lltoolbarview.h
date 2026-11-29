@@ -98,6 +98,8 @@ public:
     LLView* getBottomToolbar() { return mBottomToolbarPanel; }
     LLToolBar* getToolbar(LLToolBarEnums::EToolBarLocation toolbar) { return mToolbars[toolbar]; }
     bool isModified() const;
+    // [S24] writes the user's toolbar file (button display mode changes)
+    void persist() { saveToolbars(); }
 
 protected:
     friend class LLUICtrlFactory;

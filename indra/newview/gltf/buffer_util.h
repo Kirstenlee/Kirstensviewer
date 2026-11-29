@@ -45,53 +45,55 @@ namespace LL
 
         using string_view = boost::json::string_view;
 
+        // [S24] the unspecialized templates return false: unsupported source/destination combination
+
         // copy one Scalar from src to dst
         template<class S, class T>
-        inline void copyScalar(S* src, T& dst)
+        inline bool copyScalar(S* src, T& dst)
         {
-            LL_ERRS() << "TODO: implement " << LL_FUNCSIG << LL_ENDL;
+            return false;
         }
 
         // copy one vec2 from src to dst
         template<class S, class T>
-        inline void copyVec2(S* src, T& dst)
+        inline bool copyVec2(S* src, T& dst)
         {
-            LL_ERRS() << "TODO: implement " << LL_FUNCSIG << LL_ENDL;
+            return false;
         }
 
         // copy one vec3 from src to dst
         template<class S, class T>
-        inline void copyVec3(S* src, T& dst)
+        inline bool copyVec3(S* src, T& dst)
         {
-            LL_ERRS() << "TODO: implement " << LL_FUNCSIG << LL_ENDL;
+            return false;
         }
 
         // copy one vec4 from src to dst
         template<class S, class T>
-        inline void copyVec4(S* src, T& dst)
+        inline bool copyVec4(S* src, T& dst)
         {
-            LL_ERRS() << "TODO: implement " << LL_FUNCSIG << LL_ENDL;
+            return false;
         }
 
         // copy one mat2 from src to dst
         template<class S, class T>
-        inline void copyMat2(S* src, T& dst)
+        inline bool copyMat2(S* src, T& dst)
         {
-            LL_ERRS() << "TODO: implement " << LL_FUNCSIG << LL_ENDL;
+            return false;
         }
 
         // copy one mat3 from src to dst
         template<class S, class T>
-        inline void copyMat3(S* src, T& dst)
+        inline bool copyMat3(S* src, T& dst)
         {
-            LL_ERRS() << "TODO: implement " << LL_FUNCSIG << LL_ENDL;
+            return false;
         }
 
         // copy one mat4 from src to dst
         template<class S, class T>
-        inline void copyMat4(S* src, T& dst)
+        inline bool copyMat4(S* src, T& dst)
         {
-            LL_ERRS() << "TODO: implement " << LL_FUNCSIG << LL_ENDL;
+            return false;
         }
 
         //=========================================================================================================
@@ -99,378 +101,511 @@ namespace LL
         //=========================================================================================================
 
         template<>
-        inline void copyScalar<F32, F32>(F32* src, F32& dst)
+        inline bool copyScalar<F32, F32>(F32* src, F32& dst)
         {
             dst = *src;
+            return true;
         }
 
         template<>
-        inline void copyScalar<U32, U32>(U32* src, U32& dst)
+        inline bool copyScalar<U32, U32>(U32* src, U32& dst)
         {
             dst = *src;
+            return true;
         }
 
         template<>
-        inline void copyScalar<U32, U16>(U32* src, U16& dst)
+        inline bool copyScalar<U32, U16>(U32* src, U16& dst)
         {
             dst = *src;
+            return true;
         }
 
         template<>
-        inline void copyScalar<U16, U16>(U16* src, U16& dst)
+        inline bool copyScalar<U16, U16>(U16* src, U16& dst)
         {
             dst = *src;
+            return true;
         }
 
         template<>
-        inline void copyScalar<U16, U32>(U16* src, U32& dst)
+        inline bool copyScalar<U16, U32>(U16* src, U32& dst)
         {
             dst = *src;
+            return true;
         }
 
         template<>
-        inline void copyScalar<U8, U16>(U8* src, U16& dst)
+        inline bool copyScalar<U8, U16>(U8* src, U16& dst)
         {
             dst = *src;
+            return true;
         }
 
         template<>
-        inline void copyScalar<U8, U32>(U8* src, U32& dst)
+        inline bool copyScalar<U8, U32>(U8* src, U32& dst)
         {
             dst = *src;
+            return true;
         }
 
         template<>
-        inline void copyScalar<U32, LLVector4a>(U32* src, LLVector4a& dst)
+        inline bool copyScalar<U32, LLVector4a>(U32* src, LLVector4a& dst)
         {
             dst.set((F32)*src, 0.f, 0.f, 0.f);
+            return true;
         }
 
         template<>
-        inline void copyScalar<U16, LLVector4a>(U16* src, LLVector4a& dst)
+        inline bool copyScalar<U16, LLVector4a>(U16* src, LLVector4a& dst)
         {
             dst.set((F32)*src, 0.f, 0.f, 0.f);
+            return true;
         }
 
         template<>
-        inline void copyScalar<U8, LLVector4a>(U8* src, LLVector4a& dst)
+        inline bool copyScalar<U8, LLVector4a>(U8* src, LLVector4a& dst)
         {
             dst.set((F32)*src, 0.f, 0.f, 0.f);
+            return true;
         }
 
         template<>
-        inline void copyScalar<U32, LLVector2>(U32* src, LLVector2& dst)
+        inline bool copyScalar<U32, LLVector2>(U32* src, LLVector2& dst)
         {
             dst.set((F32)*src, 0.f);
+            return true;
         }
 
         template<>
-        inline void copyScalar<U16, LLVector2>(U16* src, LLVector2& dst)
+        inline bool copyScalar<U16, LLVector2>(U16* src, LLVector2& dst)
         {
             dst.set((F32)*src, 0.f);
+            return true;
         }
 
         template<>
-        inline void copyScalar<U8, LLVector2>(U8* src, LLVector2& dst)
+        inline bool copyScalar<U8, LLVector2>(U8* src, LLVector2& dst)
         {
             dst.set((F32)*src, 0.f);
+            return true;
         }
 
         template<>
-        inline void copyVec2<F32, LLVector2>(F32* src, LLVector2& dst)
+        inline bool copyVec2<F32, LLVector2>(F32* src, LLVector2& dst)
         {
             dst.set(src[0], src[1]);
+            return true;
         }
 
         template<>
-        inline void copyVec3<F32, LLVector2>(F32* src, LLVector2& dst)
+        inline bool copyVec3<F32, LLVector2>(F32* src, LLVector2& dst)
         {
             dst.set(src[0], src[1]);
+            return true;
         }
 
         template<>
-        inline void copyVec3<F32, vec3>(F32* src, vec3& dst)
+        inline bool copyVec3<F32, vec3>(F32* src, vec3& dst)
         {
             dst = vec3(src[0], src[1], src[2]);
+            return true;
         }
 
         template<>
-        inline void copyVec3<F32, LLVector4a>(F32* src, LLVector4a& dst)
+        inline bool copyVec3<F32, LLVector4a>(F32* src, LLVector4a& dst)
         {
             dst.load3(src);
+            return true;
         }
 
         template<>
-        inline void copyVec3<F32, LLColor4U>(F32* src, LLColor4U& dst)
+        inline bool copyVec3<F32, LLColor4U>(F32* src, LLColor4U& dst)
         {
             dst.set((U8)(src[0] * 255.f), (U8)(src[1] * 255.f), (U8)(src[2] * 255.f), 255);
+            return true;
         }
 
         template<>
-        inline void copyVec3<U16, LLColor4U>(U16* src, LLColor4U& dst)
+        inline bool copyVec3<U16, LLColor4U>(U16* src, LLColor4U& dst)
         {
             dst.set((U8)(src[0]), (U8)(src[1]), (U8)(src[2]), 255);
+            return true;
         }
 
         template<>
-        inline void copyVec4<U8, LLColor4U>(U8* src, LLColor4U& dst)
+        inline bool copyVec4<U8, LLColor4U>(U8* src, LLColor4U& dst)
         {
             dst.set(src[0], src[1], src[2], src[3]);
+            return true;
         }
 
         template<>
-        inline void copyVec4<U16, U64>(U16* src, U64& dst)
+        inline bool copyVec4<U16, U64>(U16* src, U64& dst)
         {
             U16* data = (U16*)&dst;
             data[0] = src[0];
             data[1] = src[1];
             data[2] = src[2];
             data[3] = src[3];
+            return true;
         }
 
         template<>
-        inline void copyVec4<U8, U64>(U8* src, U64& dst)
+        inline bool copyVec4<U8, U64>(U8* src, U64& dst)
         {
             U8* data = (U8*)&dst;
             data[0] = src[0];
             data[1] = src[1];
             data[2] = src[2];
             data[3] = src[3];
+            return true;
         }
 
         template<>
-        inline void copyVec4<U16, LLColor4U>(U16* src, LLColor4U& dst)
+        inline bool copyVec4<U16, LLColor4U>(U16* src, LLColor4U& dst)
         {
             dst.set((U8)(src[0]), (U8)(src[1]), (U8)(src[2]), ((U8)src[3]));
+            return true;
         }
 
         template<>
-        inline void copyVec4<F32, LLColor4U>(F32* src, LLColor4U& dst)
+        inline bool copyVec4<F32, LLColor4U>(F32* src, LLColor4U& dst)
         {
             dst.set((U8)(src[0]*255.f), (U8)(src[1]*255.f), (U8)(src[2]*255.f), (U8)(src[3]*255.f));
+            return true;
         }
 
         template<>
-        inline void copyVec4<F32, LLVector4a>(F32* src, LLVector4a& dst)
+        inline bool copyVec4<F32, LLVector4a>(F32* src, LLVector4a& dst)
         {
             dst.loadua(src);
+            return true;
         }
 
         template<>
-        inline void copyVec4<U32, LLVector4a>(U32* src, LLVector4a& dst)
+        inline bool copyVec4<U32, LLVector4a>(U32* src, LLVector4a& dst)
         {
             dst.set((F32)src[0], (F32)src[1], (F32)src[2], (F32)src[3]);
+            return true;
         }
 
         template<>
-        inline void copyVec4<U16, LLVector4a>(U16* src, LLVector4a& dst)
+        inline bool copyVec4<U16, LLVector4a>(U16* src, LLVector4a& dst)
         {
             dst.set(src[0], src[1], src[2], src[3]);
+            return true;
         }
 
         template<>
-        inline void copyVec4<U8, LLVector4a>(U8* src, LLVector4a& dst)
+        inline bool copyVec4<U8, LLVector4a>(U8* src, LLVector4a& dst)
         {
             dst.set(src[0], src[1], src[2], src[3]);
+            return true;
         }
 
         template<>
-        inline void copyVec4<F32, quat>(F32* src, quat& dst)
+        inline bool copyVec4<F32, quat>(F32* src, quat& dst)
         {
             dst.x = src[0];
             dst.y = src[1];
             dst.z = src[2];
             dst.w = src[3];
+            return true;
         }
 
         template<>
-        inline void copyMat4<F32, mat4>(F32* src, mat4& dst)
+        inline bool copyMat4<F32, mat4>(F32* src, mat4& dst)
         {
             dst = glm::make_mat4(src);
+            return true;
         }
 
         //=========================================================================================================
 
         // copy from src to dst, stride is the number of bytes between each element in src, count is number of elements to copy
         template<class S, class T>
-        inline void copyScalar(S* src, LLStrider<T> dst, S32 stride, S32 count)
+        inline bool copyScalar(S* src, LLStrider<T> dst, S32 stride, S32 count)
         {
             for (S32 i = 0; i < count; ++i)
             {
-                copyScalar(src, *dst);
+                if (!copyScalar(src, *dst))
+                {
+                    return false;
+                }
                 dst++;
                 src = (S*)((U8*)src + stride);
             }
+            return true;
         }
 
         // copy from src to dst, stride is the number of bytes between each element in src, count is number of elements to copy
         template<class S, class T>
-        inline void copyVec2(S* src, LLStrider<T> dst, S32 stride, S32 count)
+        inline bool copyVec2(S* src, LLStrider<T> dst, S32 stride, S32 count)
         {
             for (S32 i = 0; i < count; ++i)
             {
-                copyVec2(src, *dst);
+                if (!copyVec2(src, *dst))
+                {
+                    return false;
+                }
                 dst++;
                 src = (S*)((U8*)src + stride);
             }
+            return true;
         }
 
         // copy from src to dst, stride is the number of bytes between each element in src, count is number of elements to copy
         template<class S, class T>
-        inline void copyVec3(S* src, LLStrider<T> dst, S32 stride, S32 count)
+        inline bool copyVec3(S* src, LLStrider<T> dst, S32 stride, S32 count)
         {
             for (S32 i = 0; i < count; ++i)
             {
-                copyVec3(src, *dst);
+                if (!copyVec3(src, *dst))
+                {
+                    return false;
+                }
                 dst++;
                 src = (S*)((U8*)src + stride);
             }
+            return true;
         }
 
         // copy from src to dst, stride is the number of bytes between each element in src, count is number of elements to copy
         template<class S, class T>
-        inline void copyVec4(S* src, LLStrider<T> dst, S32 stride, S32 count)
+        inline bool copyVec4(S* src, LLStrider<T> dst, S32 stride, S32 count)
         {
             for (S32 i = 0; i < count; ++i)
             {
-                copyVec4(src, *dst);
+                if (!copyVec4(src, *dst))
+                {
+                    return false;
+                }
                 dst++;
                 src = (S*)((U8*)src + stride);
             }
+            return true;
         }
 
         // copy from src to dst, stride is the number of bytes between each element in src, count is number of elements to copy
         template<class S, class T>
-        inline void copyMat2(S* src, LLStrider<T> dst, S32 stride, S32 count)
+        inline bool copyMat2(S* src, LLStrider<T> dst, S32 stride, S32 count)
         {
             for (S32 i = 0; i < count; ++i)
             {
-                copyMat2(src, *dst);
+                if (!copyMat2(src, *dst))
+                {
+                    return false;
+                }
                 dst++;
                 src = (S*)((U8*)src + stride);
             }
+            return true;
         }
 
         // copy from src to dst, stride is the number of bytes between each element in src, count is number of elements to copy
         template<class S, class T>
-        inline void copyMat3(S* src, LLStrider<T> dst, S32 stride, S32 count)
+        inline bool copyMat3(S* src, LLStrider<T> dst, S32 stride, S32 count)
         {
             for (S32 i = 0; i < count; ++i)
             {
-                copyMat3(src, *dst);
+                if (!copyMat3(src, *dst))
+                {
+                    return false;
+                }
                 dst++;
                 src = (S*)((U8*)src + stride);
             }
+            return true;
         }
 
         // copy from src to dst, stride is the number of bytes between each element in src, count is number of elements to copy
         template<class S, class T>
-        inline void copyMat4(S* src, LLStrider<T> dst, S32 stride, S32 count)
+        inline bool copyMat4(S* src, LLStrider<T> dst, S32 stride, S32 count)
         {
             for (S32 i = 0; i < count; ++i)
             {
-                copyMat4(src, *dst);
+                if (!copyMat4(src, *dst))
+                {
+                    return false;
+                }
                 dst++;
                 src = (S*)((U8*)src + stride);
             }
+            return true;
         }
 
         template<class S, class T>
-        inline void copy(Asset& asset, Accessor& accessor, const S* src, LLStrider<T>& dst, S32 byteStride)
+        inline bool copy(Asset& asset, Accessor& accessor, const S* src, LLStrider<T>& dst, S32 byteStride)
         {
+            bool ok = false;
             if (accessor.mType == Accessor::Type::SCALAR)
             {
                 S32 stride = byteStride == 0 ? sizeof(S) * 1 : byteStride;
-                copyScalar((S*)src, dst, stride, accessor.mCount);
+                ok = copyScalar((S*)src, dst, stride, accessor.mCount);
             }
             else if (accessor.mType == Accessor::Type::VEC2)
             {
                 S32 stride = byteStride == 0 ? sizeof(S) * 2 : byteStride;
-                copyVec2((S*)src, dst, stride, accessor.mCount);
+                ok = copyVec2((S*)src, dst, stride, accessor.mCount);
             }
             else if (accessor.mType == Accessor::Type::VEC3)
             {
                 S32 stride = byteStride == 0 ? sizeof(S) * 3 : byteStride;
-                copyVec3((S*)src, dst, stride, accessor.mCount);
+                ok = copyVec3((S*)src, dst, stride, accessor.mCount);
             }
             else if (accessor.mType == Accessor::Type::VEC4)
             {
                 S32 stride = byteStride == 0 ? sizeof(S) * 4 : byteStride;
-                copyVec4((S*)src, dst, stride, accessor.mCount);
+                ok = copyVec4((S*)src, dst, stride, accessor.mCount);
             }
             else if (accessor.mType == Accessor::Type::MAT2)
             {
                 S32 stride = byteStride == 0 ? sizeof(S) * 4 : byteStride;
-                copyMat2((S*)src, dst, stride, accessor.mCount);
+                ok = copyMat2((S*)src, dst, stride, accessor.mCount);
             }
             else if (accessor.mType == Accessor::Type::MAT3)
             {
                 S32 stride = byteStride == 0 ? sizeof(S) * 9 : byteStride;
-                copyMat3((S*)src, dst, stride, accessor.mCount);
+                ok = copyMat3((S*)src, dst, stride, accessor.mCount);
             }
             else if (accessor.mType == Accessor::Type::MAT4)
             {
                 S32 stride = byteStride == 0 ? sizeof(S) * 16 : byteStride;
-                copyMat4((S*)src, dst, stride, accessor.mCount);
+                ok = copyMat4((S*)src, dst, stride, accessor.mCount);
             }
-            else
+
+            if (!ok)
             {
-                LL_ERRS("GLTF") << "Unsupported accessor type " << (S32)accessor.mType << LL_ENDL;
+                LL_WARNS("GLTF") << "Unsupported accessor type " << (S32)accessor.mType
+                    << " with component type " << (S32)accessor.mComponentType << LL_ENDL;
             }
+            return ok;
+        }
+
+        // [S24] true if every element the accessor describes lies inside its buffer
+        inline bool checkAccessor(const Asset& asset, const Accessor& accessor)
+        {
+            // no bufferView means all zeros; nothing bounds that count, so cap it
+            constexpr S32 MAX_UNBACKED_COUNT = 1 << 22;
+
+            U64 component_size = 0;
+            switch (accessor.mComponentType)
+            {
+            case Accessor::ComponentType::BYTE:
+            case Accessor::ComponentType::UNSIGNED_BYTE:
+                component_size = 1;
+                break;
+            case Accessor::ComponentType::SHORT:
+            case Accessor::ComponentType::UNSIGNED_SHORT:
+                component_size = 2;
+                break;
+            case Accessor::ComponentType::UNSIGNED_INT:
+            case Accessor::ComponentType::FLOAT:
+                component_size = 4;
+                break;
+            }
+
+            if (component_size == 0 || accessor.mCount < 0 || accessor.mByteOffset < 0)
+            {
+                return false;
+            }
+
+            if (accessor.mBufferView == INVALID_INDEX)
+            {
+                return accessor.mCount <= MAX_UNBACKED_COUNT;
+            }
+
+            if (accessor.mBufferView < 0 || (size_t)accessor.mBufferView >= asset.mBufferViews.size())
+            {
+                return false;
+            }
+
+            const BufferView& view = asset.mBufferViews[accessor.mBufferView];
+            if (view.mBuffer < 0 || (size_t)view.mBuffer >= asset.mBuffers.size()
+                || view.mByteOffset < 0 || view.mByteStride < 0)
+            {
+                return false;
+            }
+
+            // indexed by Accessor::Type
+            constexpr U64 COMPONENTS[] = { 1, 2, 3, 4, 4, 9, 16 };
+            const U64 element_size = component_size * COMPONENTS[(U32)accessor.mType];
+            const U64 stride = view.mByteStride == 0 ? element_size : (U64)view.mByteStride;
+
+            U64 end = (U64)view.mByteOffset + (U64)accessor.mByteOffset;
+            if (accessor.mCount > 0)
+            { // the last element need not be followed by a full stride
+                end += (U64)(accessor.mCount - 1) * stride + element_size;
+            }
+
+            return end <= (U64)asset.mBuffers[view.mBuffer].mData.size();
         }
 
         // copy data from accessor to strider
+        // [S24] returns false, writing nothing, if the accessor is invalid or unsupported
         template<class T>
-        inline void copy(Asset& asset, Accessor& accessor, LLStrider<T>& dst)
+        inline bool copy(Asset& asset, Accessor& accessor, LLStrider<T>& dst)
         {
-            if (accessor.mBufferView == INVALID_INDEX
-                || accessor.mBufferView >= asset.mBufferViews.size())
+            if (!checkAccessor(asset, accessor))
             {
-                LL_WARNS("GLTF") << "Invalid buffer" << LL_ENDL;
-                return;
+                LL_WARNS("GLTF") << "Invalid accessor" << LL_ENDL;
+                return false;
             }
+
+            if (accessor.mBufferView == INVALID_INDEX)
+            {
+                for (S32 i = 0; i < accessor.mCount; ++i)
+                {
+                    memset((void*)&*dst, 0, sizeof(T));
+                    dst++;
+                }
+                return true;
+            }
+
             const BufferView& bufferView = asset.mBufferViews[accessor.mBufferView];
-            if (bufferView.mBuffer >= asset.mBuffers.size())
-            {
-                LL_WARNS("GLTF") << "Invalid buffer view" << LL_ENDL;
-                return;
-            }
             const Buffer& buffer = asset.mBuffers[bufferView.mBuffer];
             const U8* src = buffer.mData.data() + bufferView.mByteOffset + accessor.mByteOffset;
 
             switch (accessor.mComponentType)
             {
             case Accessor::ComponentType::FLOAT:
-                copy(asset, accessor, (const F32*)src, dst, bufferView.mByteStride);
-                break;
+                return copy(asset, accessor, (const F32*)src, dst, bufferView.mByteStride);
             case Accessor::ComponentType::UNSIGNED_INT:
-                copy(asset, accessor, (const U32*)src, dst, bufferView.mByteStride);
-                break;
+                return copy(asset, accessor, (const U32*)src, dst, bufferView.mByteStride);
             case Accessor::ComponentType::SHORT:
-                copy(asset, accessor, (const S16*)src, dst, bufferView.mByteStride);
-                break;
+                return copy(asset, accessor, (const S16*)src, dst, bufferView.mByteStride);
             case Accessor::ComponentType::UNSIGNED_SHORT:
-                copy(asset, accessor, (const U16*)src, dst, bufferView.mByteStride);
-                break;
+                return copy(asset, accessor, (const U16*)src, dst, bufferView.mByteStride);
             case Accessor::ComponentType::BYTE:
-                copy(asset, accessor, (const S8*)src, dst, bufferView.mByteStride);
-                break;
+                return copy(asset, accessor, (const S8*)src, dst, bufferView.mByteStride);
             case Accessor::ComponentType::UNSIGNED_BYTE:
-                copy(asset, accessor, (const U8*)src, dst, bufferView.mByteStride);
-                break;
+                return copy(asset, accessor, (const U8*)src, dst, bufferView.mByteStride);
             default:
-                LL_ERRS("GLTF") << "Invalid component type" << LL_ENDL;
-                break;
+                LL_WARNS("GLTF") << "Invalid component type" << LL_ENDL;
+                return false;
             }
         }
 
         // copy data from accessor to vector
+        // [S24] returns false and leaves dst empty if the accessor is invalid or unsupported
         template<class T>
-        inline void copy(Asset& asset, Accessor& accessor, std::vector<T>& dst)
+        inline bool copy(Asset& asset, Accessor& accessor, std::vector<T>& dst)
         {
+            if (!checkAccessor(asset, accessor))
+            { // check before sizing dst from an untrusted count
+                LL_WARNS("GLTF") << "Invalid accessor" << LL_ENDL;
+                dst.clear();
+                return false;
+            }
             dst.resize(accessor.mCount);
             LLStrider<T> strider = dst.data();
-            copy(asset, accessor, strider);
+            if (!copy(asset, accessor, strider))
+            {
+                dst.clear();
+                return false;
+            }
+            return true;
         }
 
 

@@ -1,8 +1,8 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="login_progress_panel">
-	<layout_stack name="vertical_centering"/>
-	<layout_panel name="panel4"/>
-	<layout_panel name="center"/>
+	<layout_stack name="vertical_centering" />
+	<layout_panel name="panel4" />
+	<layout_panel name="center" />
 	<layout_stack name="horizontal_centering">
-	</layout_stack>
+	<layout_panel name="center"><layout_stack name="vertical_centering1"><layout_panel name="panel4"><layout_stack name="vertical_centering2"><layout_panel name="panel_tech_status"><text name="tech_status_header">ÉTAT DU SYSTÈME</text><text name="tech_startup_timer">DÉMARRAGE : 0.0s</text><text_editor name="tech_status_text">⚙ Initialisation...</text_editor></layout_panel></layout_stack></layout_panel></layout_stack></layout_panel></layout_stack>
 </panel>

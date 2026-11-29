@@ -10,4 +10,4 @@
 		* Blokuje jedynie tekst obiektu, nie dźwięk
 	</text>
 	<button label="Anuluj" name="Cancel" />
-</floater>
+<button name="OK" label="Gotowe" /></floater>

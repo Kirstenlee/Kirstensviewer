@@ -24,6 +24,7 @@
  * $/LicenseInfo$
  */
 #include "llviewerprecompiledheaders.h"
+#include "kvcreator.h"
 
 #include "llfloaterobjectweights.h"
 
@@ -141,6 +142,7 @@ bool LLFloaterObjectWeights::postBuild()
     mLowLodTris = getChild<LLTextBox>("low_lod_tris");
     mLowestLodTris = getChild<LLTextBox>("lowest_lod_tris");
 
+    kvcreator::dressWeights(this);
     return true;
 }
 

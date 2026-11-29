@@ -29,7 +29,6 @@
 
 #include "llchiclet.h"
 #include "lllayoutstack.h"
-#include "llpaneltopinfobar.h"
 #include "llsyswellwindow.h"
 #include "llfloaternotificationstabbed.h"
 
@@ -52,8 +51,6 @@ bool LLChicletBar::postBuild()
 
     showWellButton("notification_well", !LLFloaterNotificationsTabbed::getInstance()->isWindowEmpty());
 
-    LLPanelTopInfoBar::instance().setResizeCallback(boost::bind(&LLChicletBar::fitWithTopInfoBar, this));
-    LLPanelTopInfoBar::instance().setVisibleCallback(boost::bind(&LLChicletBar::fitWithTopInfoBar, this));
 
     return true;
 }
@@ -206,32 +203,3 @@ S32 LLChicletBar::getChicletPanelShrinkHeadroom() const
     return shrink_headroom;
 }
 
-void LLChicletBar::fitWithTopInfoBar()
-{
-    LLPanelTopInfoBar& top_info_bar = LLPanelTopInfoBar::instance();
-
-    LLRect rect = getRect();
-    S32 width = rect.getWidth();
-
-    if (top_info_bar.getVisible())
-    {
-        S32 delta = top_info_bar.calcScreenRect().mRight - calcScreenRect().mLeft;
-        if (delta < 0 && rect.mLeft < llabs(delta))
-            delta = -rect.mLeft;
-        rect.setLeftTopAndSize(rect.mLeft + delta, rect.mTop, rect.getWidth(), rect.getHeight());
-        width = rect.getWidth() - delta;
-    }
-    else
-    {
-        LLView* parent = getParent();
-        if (parent)
-        {
-            LLRect parent_rect = parent->getRect();
-            rect.setLeftTopAndSize(0, rect.mTop, rect.getWidth(), rect.getHeight());
-            width = parent_rect.getWidth();
-        }
-    }
-
-    setRect(rect);
-    LLPanel::reshape(width, rect.getHeight(), false);
-}

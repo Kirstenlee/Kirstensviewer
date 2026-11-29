@@ -8,4 +8,4 @@
 	<text name="loading_label">
 		Ładuję...
 	</text>
-</floater>
+<button name="ok_btn" label="Gotowe" /></floater>

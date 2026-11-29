@@ -68,8 +68,8 @@
   </button>
   <button
     name="open_autofps_btn"
-    label="Auto-FPS settings"
-    tool_tip = "Bring up auto-adjust settings"
+    label="S24 Tune-Up"
+    tool_tip = "Open S24 Tune-Up"
     top_pad="5"
     left="15"
     height="20"

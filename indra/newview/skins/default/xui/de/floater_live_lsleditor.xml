@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="script ed float" title="SKRIPT: NEUES SKRIPT">
 	<floater.string name="not_allowed">
-		Dieses Skript kann nicht angezeigt oder bearbeitet werden, da als Berechtigung „kein kopieren&quot; oder „keine Änderungen&quot; festgelegt wurde. Um ein Skript anzuzeigen oder zu bearbeiten, benötigen Sie diese Berechtigungen.
+		Dieses Skript kann nicht angezeigt oder bearbeitet werden, da als Berechtigung „kein kopieren" oder „keine Änderungen" festgelegt wurde. Um ein Skript anzuzeigen oder zu bearbeiten, benötigen Sie diese Berechtigungen.
 	</floater.string>
 	<floater.string name="script_running">
 		Läuft
@@ -24,9 +24,9 @@
 	<floater.string name="loading">
 		Laden...
 	</floater.string>
-	<button label="Zurücksetzen" label_selected="Zurücksetzen" name="Reset"/>
-	<check_box initial_value="true" label="Läuft" name="running"/>
-	<check_box initial_value="true" label="Mono" name="mono"/>
-	<check_box label="Erlebnis verwenden:" name="enable_xp"/>
-	<button label="&gt;" name="view_profile"/>
-</floater>
+	<button label="Zurücksetzen" label_selected="Zurücksetzen" name="Reset" />
+	<check_box initial_value="true" label="Läuft" name="running" />
+	<check_box initial_value="true" label="Mono" name="mono" />
+	<check_box label="Erlebnis verwenden:" name="enable_xp" />
+	<button label="&gt;" name="view_profile" />
+<text name="obj_name">Objektname</text></floater>

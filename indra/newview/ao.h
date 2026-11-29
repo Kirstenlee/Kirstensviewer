@@ -32,19 +32,16 @@
 #include "lltransientdockablefloater.h"
 #include "aoset.h"
 
-class LLButton;
-class LLComboBox;
-class LLCheckBoxCtrl;
-class LLScrollListCtrl;
-class LLScrollListItem;
-class LLSpinCtrl;
-class LLTextBox;
+class KVAOView;
 
+// The Animation Overrider window. The window holds the sets and the state being edited and does what the old controls did
+// through the engine; the one custom-drawn view (KVAOView in ao.cpp) draws them and sends the clicks back.
 class FloaterAO
 	: public LLTransientDockableFloater,
 	public LLEventTimer
 {
 	friend class LLFloaterReg;
+	friend class KVAOView;
 
 private:
 	FloaterAO(const LLSD& key);
@@ -54,111 +51,67 @@ public:
 	bool postBuild() override;
 	void onOpen(const LLSD& key) override;
 	void onClose(bool app_quitting) override;
+	void draw() override;
+	// a window that comes to the front does not hand the keyboard back to the rename box it had last
+	void setFocus(bool b) override;
+
 	void updateList();
-	void updateScrollListData();
-	void updateSetParameters();
 	void updateAnimationList();
 
 	bool handleDragAndDrop(S32 x, S32 y, MASK mask, bool drop, EDragAndDropType cargo_type, void* cargo_data,
 		EAcceptance* accept, std::string& tooltip_msg) override;
 
 protected:
-	LLScrollListItem* addAnimation(const std::string& name);
-
-	void onSelectSet();
-	void onSelectSetSmall();
-	void onRenameSet();
-	void onSelectState();
-	void onChangeAnimationSelection();
+	void onSelectSetByName(const std::string& name, bool activate);
+	void onSelectState(S32 state_index);
+	void onRenameSet(const std::string& new_name);
 	void onClickReload();
 	void onClickAdd();
 	void onClickRemove();
 	void onClickActivate();
 	void onCheckDefault();
-	void onCheckOverrideSits();
-	void onCheckOverrideSitsSmall();
-	void onCheckSmart();
-	void onCheckDisableStands();
+	void onCheckOverrideSits(bool on);
+	void onCheckSmart(bool on);
+	void onCheckDisableStands(bool on);
 	void onClickMoveUp();
 	void onClickMoveDown();
 	void onClickTrash();
-	void onCheckCycle();
-	void onCheckRandomize();
-	void onChangeCycleTime();
+	void onCheckCycle(bool on);
+	void onCheckRandomize(bool on);
+	void onChangeCycleTime(F32 seconds);
 	void onClickPrevious();
 	void onClickNext();
-
 	void onClickMore();
 	void onClickLess();
-
 	// <AS:Chanayane> Double click on animation in AO
 	void onDoubleClick();
 	// </AS:Chanayane>
-
 	void onAnimationChanged(const LLUUID& animation);
-
 	void reloading(bool reload);
-
-	void updateSmart();
-	void updateCycleParameters();
-
 	void enableSetControls(bool enable);
 	void enableStateControls(bool enable);
-
 	bool newSetCallback(const LLSD& notification, const LLSD& response);
 	bool removeSetCallback(const LLSD& notification, const LLSD& response);
-
 	bool tick() override;
 
 	std::vector<AOSet*> mSetList;
 	AOSet* mSelectedSet;
 	AOSet::AOState* mSelectedState;
+	// the name is kept apart from the pointer: a reload replaces the sets, and the name finds the set again
+	std::string mSetName;
+	S32 mStateIndex;
+	S32 mSelectedRow;
+	LLUUID mPlayingId;
 
-	LLPanel* mReloadCoverPanel;
-
-	// Full interface
-
-	LLPanel* mMainInterfacePanel;
-
-	LLComboBox* mSetSelector;
-	LLButton* mActivateSetButton;
-	LLButton* mAddButton;
-	LLButton* mRemoveButton;
-	LLCheckBoxCtrl* mDefaultCheckBox;
-	LLCheckBoxCtrl* mOverrideSitsCheckBox;
-	LLCheckBoxCtrl* mSmartCheckBox;
-	LLCheckBoxCtrl* mDisableMouselookCheckBox;
-
-	LLComboBox* mStateSelector;
-	LLScrollListCtrl* mAnimationList;
-	LLScrollListItem* mCurrentBoldItem;
-	LLButton* mMoveUpButton;
-	LLButton* mMoveDownButton;
-	LLButton* mTrashButton;
-	LLCheckBoxCtrl* mCycleCheckBox;
-	LLCheckBoxCtrl* mRandomizeCheckBox;
-	LLTextBox* mCycleTimeTextLabel;
-	LLSpinCtrl* mCycleTimeSpinner;
-
-	LLButton* mReloadButton;
-
-	LLButton* mPreviousButton;
-	LLButton* mNextButton;
-	LLButton* mLessButton;
-
-	// Small interface
-
-	LLPanel* mSmallInterfacePanel;
-
-	LLComboBox* mSetSelectorSmall;
-	LLButton* mMoreButton;
-	LLButton* mPreviousButtonSmall;
-	LLButton* mNextButtonSmall;
-	LLCheckBoxCtrl* mOverrideSitsCheckBoxSmall;
-
+	bool mReloading;
+	bool mSetControlsEnabled;
+	bool mStateControlsEnabled;
 	bool mCanDragAndDrop;
 	bool mImportRunning;
 	bool mMore;
+	F64 mDropHotUntil;
+
+	KVAOView* mView;
 };
 
 #endif // AO_H

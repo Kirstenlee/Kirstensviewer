@@ -33,6 +33,8 @@
 #include "llemojidictionary.h"
 #include "llemojihelper.h"
 #include "llfloaterreg.h"
+#include "kvchat.h"
+#include "lluictrlfactory.h"
 #include "llkeyboard.h"
 #include "llscrollcontainer.h"
 #include "llscrollingpanellist.h"
@@ -316,6 +318,19 @@ bool LLFloaterEmojiPicker::postBuild()
     mPreview->setVisible(false);
     addChild(mPreview);
 
+    // [S24] our ground behind the picker's parts (which fill the window below its title bar)
+    setTitle(std::string("S24 Emoji"));
+    KVEmojiGround::Params ground_params;
+    ground_params.name("emoji_ground");
+    ground_params.rect(LLRect(0, mGroups->getRect().mTop, getRect().getWidth(), 0));
+    ground_params.follows.flags(FOLLOWS_ALL);
+    ground_params.mouse_opaque(false);
+    KVEmojiGround* ground = LLUICtrlFactory::create<KVEmojiGround>(ground_params, this);
+    sendChildToBack(ground);
+    LLColor4 badge = KVEmojiGround::accent();
+    mBadge->setBackgroundColor(badge);
+    mBadge->setTransparentColor(badge);
+
     return LLFloater::postBuild();
 }
 
@@ -570,6 +585,11 @@ void LLFloaterEmojiPicker::createGroupButton(LLButton::Params& params, const LLR
     button->setTabStop(false);
     button->setLabel(LLUIString(LLWString(1, emoji)));
     button->setUseFontColor(false);
+    // [S24] just the emoji: the badge under it shows which is chosen
+    button->setImageColor(LLColor4::transparent);
+    button->setDisabledImageColor(LLColor4::transparent);
+    button->setHoverGlowStrength(0.f);
+    button->setDrawFocusBorder(false);
 
     mGroupButtons.push_back(button);
     mGroups->addChild(button);
@@ -673,7 +693,9 @@ void LLFloaterEmojiPicker::fillEmojis(bool fromResize)
     LLPanel::Params icon_params;
     LLRect icon_rect(0, icon_size, icon_size, 0);
 
-    static LLUIColor bg_color = LLUIColorTable::instance().getColor("MenuItemHighlightBgColor", LLColor4(0.75f, 0.75f, 0.75f, 1.0f));
+    // [S24] the one under the pointer lights in the window colour
+    LLColor4 bg_color = KVEmojiGround::accent();
+    bg_color.mV[VALPHA] = 0.35f;
 
     if (!mSelectedGroupIndex)
     {

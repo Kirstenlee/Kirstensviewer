@@ -26,6 +26,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfloatersellland.h"
+#include "kvdeal.h"
 
 #include "llavatarnamecache.h"
 #include "llfloateravatarpicker.h"
@@ -167,6 +168,7 @@ void LLFloaterSellLandUI::SelectionObserver::changed()
 
 bool LLFloaterSellLandUI::postBuild()
 {
+    kvdeal::dressSell(this);
     childSetCommitCallback("sell_to", onChangeValue, this);
     childSetCommitCallback("price", onChangeValue, this);
     getChild<LLLineEditor>("price")->setPrevalidate(LLTextValidate::validateNonNegativeS32);

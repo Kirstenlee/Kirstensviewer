@@ -427,6 +427,13 @@ Initialization with the Marketplace failed because of a system or network error.
 
     <notification
      icon="notifytip.tga"
+     name="KVBlackboxHitch"
+     type="notifytip">
+KVblackbox: frame [FRAME] took [MS] ms - [VERDICT]
+    </notification>
+
+    <notification
+     icon="notifytip.tga"
      name="InvalidKeystroke"
      type="notifytip">
 There was an invalid keystroke entered.
@@ -718,17 +725,6 @@ Do you want to revoke modify rights for the selected Residents?
      yestext="Yes"/>
   </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="GroupNameLengthWarning"
-   type="alertmodal">
-A group name must be between [MIN_LEN] and [MAX_LEN] characters.
-    <tag>group</tag>
-    <tag>fail</tag>
-    <usetemplate
-       name="okbutton"
-       yestext="OK"/>
-  </notification>
   
   <notification
    icon="alertmodal.tga"
@@ -791,7 +787,7 @@ Are you sure you want to continue?
    icon="alertmodal.tga"
    name="AssignDangerousActionWarning"
    type="alertmodal">
-You are about to add the Ability &apos;[ACTION_NAME]&apos; to the Role &apos;[ROLE_NAME]&apos;.
+You are about to add the Ability &apos;[ACTION_NAME]&apos; from the Role &apos;[ROLE_NAME]&apos;.
 
  *WARNING*
  Any Member in a Role with this Ability can assign themselves -- and any other member -- to Roles that have more powers than they  currently have, potentially elevating themselves to near-Owner power. Be sure you know what you&apos;re doing before assigning this Ability.
@@ -807,7 +803,7 @@ Add this Ability to &apos;[ROLE_NAME]&apos;?
    icon="alertmodal.tga"
    name="AssignDangerousAbilityWarning"
    type="alertmodal">
-You are about to add the Ability &apos;[ACTION_NAME]&apos; to the Role &apos;[ROLE_NAME]&apos;.
+You are about to add the Ability &apos;[ACTION_NAME]&apos; from the Role &apos;[ROLE_NAME]&apos;.
 
  *WARNING*
  Any Member in a Role with this Ability can assign themselves -- and any other member -- all Abilities, elevating themselves to near-Owner power.
@@ -823,7 +819,7 @@ Add this Ability to &apos;[ROLE_NAME]&apos;?
     icon="alertmodal.tga"
     name="AssignBanAbilityWarning"
     type="alertmodal">
-You are about to add the Ability &apos;[ACTION_NAME]&apos; to the Role &apos;[ROLE_NAME]&apos;.
+You are about to add the Ability &apos;[ACTION_NAME]&apos; from the Role &apos;[ROLE_NAME]&apos;.
 
  *WARNING*
 Any Member in a Role with this Ability will also be granted the Abilities &apos;[ACTION_NAME_2]&apos; and &apos;[ACTION_NAME_3]&apos;
@@ -836,7 +832,7 @@ Any Member in a Role with this Ability will also be granted the Abilities &apos;
   icon="alertmodal.tga"
   name="RemoveBanAbilityWarning"
   type="alertmodal">
-You are removing the Ability &apos;[ACTION_NAME]&apos; to the Role &apos;[ROLE_NAME]&apos;.
+You are removing the Ability &apos;[ACTION_NAME]&apos; from the Role &apos;[ROLE_NAME]&apos;.
 
  *WARNING*
 Removing this ability will NOT remove the Abilities &apos;[ACTION_NAME_2]&apos; and &apos;[ACTION_NAME_3]&apos;.
@@ -962,21 +958,6 @@ You do not have enough L$ to join this group.
     <tag>funds</tag>
   </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="CreateGroupCost"
-   type="alertmodal">
-Creating this group will cost L$[COST].
-Groups need more than one member, or they are deleted forever.
-Please invite members within 48 hours.
-    <tag>group</tag>
-    <tag>funds</tag>
-    <usetemplate
-     canceltext="Cancel"
-     name="okcancelbuttons"
-     notext="Cancel"
-     yestext="Create group for L$[COST]"/>
-  </notification>
 
   <notification
    icon="alertmodal.tga"
@@ -1512,28 +1493,7 @@ Save changes to classified [NAME]?
      yestext="Save"/>
   </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="ClassifiedInsufficientFunds"
-   type="alertmodal">
-Insufficient funds to create classified.
-    <tag>fail</tag>
-    <usetemplate
-     name="okbutton"
-     yestext="OK"/>
-  </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="ProfileDeleteClassified"
-   type="alertmodal">
-Delete classified &lt;nolink&gt;[CLASSIFIED]&lt;/nolink&gt;?
-    <tag>confirm</tag>
-    <usetemplate
-     name="okcancelbuttons"
-     notext="Cancel"
-     yestext="OK"/>
-  </notification>
 
   <notification
    icon="alertmodal.tga"
@@ -1547,17 +1507,6 @@ Delete pick &lt;nolink&gt;[PICK]&lt;/nolink&gt;?
      yestext="OK"/>
   </notification>
 
-  <notification
-   icon="alert.tga"
-   name="ProfileUnpublishedClassified"
-   type="alertmodal">
-    You have unpublished classifieds. They will be lost if you close the window.
-    <tag>confirm</tag>
-    <usetemplate
-     name="okcancelbuttons"
-     notext="Cancel"
-     yestext="OK"/>
-  </notification>
 
   <notification
    icon="alert.tga"
@@ -1927,18 +1876,6 @@ Graphics Quality can be raised in Preferences &gt; Graphics.
   <tag>fail</tag>
   </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="AutoFPSConfirmDisable"
-   type="alertmodal">
-Changing this setting will disable automatic adjustment and turn off 'Automatic settings'.
-Are you sure you want to continue?
-    <tag>confirm</tag>
-    <usetemplate
-     name="okcancelbuttons"
-     notext="Cancel"
-     yestext="Continue"/>
-  </notification>
   <notification
    icon="alertmodal.tga"
    name="AdvancedLightingConfirm"
@@ -2442,7 +2379,7 @@ File might be too big, try reducing resolution or try again later.
    type="alertmodal">
 Unable to open file.
 
-Viewer run out of memory while opening file. File might be too big.
+The viewer ran out of memory while opening file. File might be too big.
   <tag>fail</tag>
   </notification>
 
@@ -2562,7 +2499,7 @@ Select an owner in the list first.
    icon="alert.tga"
    name="KRLVControlPinRequired"
    type="alert">
-Enter your PIN in the PIN box at the bottom of the Communicate tab. The PIN used to unlock the floater is not kept here.
+Enter your PIN in the PIN box at the bottom of the Communicate tab. The PIN used to unlock the window is not kept here.
     <tag>fail</tag>
   </notification>
 
@@ -3087,6 +3024,73 @@ Release this land?
 
   <notification
    icon="alertmodal.tga"
+   name="ConfirmLandBuy"
+   type="alertmodal">
+You are about to buy land. This will:
+
+[ACTION]
+
+Go ahead?
+    <tag>confirm</tag>
+    <form name="form">
+      <button
+       index="0"
+       name="OK"
+       text="Buy"/>
+      <button
+       default="true"
+       index="1"
+       name="Cancel"
+       text="Cancel"/>
+    </form>
+  </notification>
+
+  <notification
+   icon="alertmodal.tga"
+   name="ConfirmLandBuyChanged"
+   type="alertmodal">
+Nothing was bought: the parcel or the price changed while you were deciding. Check the window and try again.
+    <tag>fail</tag>
+    <usetemplate
+     name="okbutton"
+     yestext="OK"/>
+  </notification>
+
+  <notification
+   icon="alertmodal.tga"
+   name="ReclaimLandWarning"
+   type="alertmodal">
+You are about to RECLAIM the parcel "[PARCEL]" ([AREA] m²).
+It is owned by [OWNER]. Reclaiming takes it away from them at once.
+
+Reclaim this parcel?
+    <tag>confirm</tag>
+    <form name="form">
+      <button
+       index="0"
+       name="OK"
+       text="Reclaim Land"/>
+      <button
+       default="true"
+       index="1"
+       name="Cancel"
+       text="Cancel"/>
+    </form>
+  </notification>
+
+  <notification
+   icon="alertmodal.tga"
+   name="ReclaimLandChanged"
+   type="alertmodal">
+Nothing was reclaimed: a different parcel is now selected.
+    <tag>fail</tag>
+    <usetemplate
+     name="okbutton"
+     yestext="OK"/>
+  </notification>
+
+  <notification
+   icon="alertmodal.tga"
    name="CannotDivideLandNothingSelected"
    type="alertmodal">
 Unable to divide land:
@@ -3362,7 +3366,7 @@ Would you be my friend?
 
   <notification
    icon="alertmodal.tga"
-   label="Rename Auto-Replace List"
+   label="Remove Auto-Replace List"
    name="RemoveAutoReplaceList"
    type="alertmodal">
 '[LIST_NAME]' contains [MAP_SIZE] entries.
@@ -3662,23 +3666,7 @@ on ALL LAND in this region?
      yestext="OK"/>
   </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="BlankClassifiedName"
-   type="alertmodal">
-You must specify a name for your classified.
-  <tag>fail</tag>
-  </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="MinClassifiedPrice"
-   type="alertmodal">
-Price to pay for listing must be at least L$[MIN_PRICE].
-
-Please enter a higher price.
-  <tag>fail</tag>
-  </notification>
 
   <notification
    icon="alertmodal.tga"
@@ -4027,7 +4015,7 @@ If this is your first time using [SECOND_LIFE], you will need to create an accou
    name="LoginCantRemoveUsername"
    type="alertmodal">
     <tag>fail</tag>
-Already remembered user can be forgotten from Me &gt; Preferences &gt; Advanced &gt; Remembered Usernames.
+A remembered user can be forgotten from Me &gt; Preferences &gt; Advanced &gt; Remembered Usernames.
   </notification>
 
   <notification
@@ -4428,7 +4416,7 @@ You can only have [MAX_GROUPS] Allowed Groups.
     <usetemplate
      name="okcancelbuttons"
      notext="Cancel"
-     yestext="Bake"/>
+     yestext="OK"/>
   </notification>
 
   <notification
@@ -4529,12 +4517,6 @@ You have unsaved changes.
      yestext="Discard"/>
   </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="ClassifiedMustBeAlphanumeric"
-   type="alertmodal">
-The name of your classified must start with a letter from A to Z or a number.  No punctuation is allowed.
-  </notification>
 
   <notification
    icon="alertmodal.tga"
@@ -5318,7 +5300,7 @@ Proceed?
    type="alert">
 You are about to change the access list for a Linden owned estate (mainland, teen grid, orientation, etc.).
 
-This is DANGEROUS and should only be done to invoke the hack allowing objects/L$ to be transfered in/out of a grid.
+This is DANGEROUS and should only be done to invoke the hack allowing objects/L$ to be transferred in/out of a grid.
 It will change thousands of regions and make the spaceserver hiccup.
     <tag>confirm</tag>
     <usetemplate
@@ -6465,7 +6447,7 @@ Go to your [http://secondlife.com/account/ Dashboard] to see your account histor
 When you add a person to an existing conversation, a new conversation will be created.  All participants will receive new conversation notifications.
     <tag>confirm</tag>
     <usetemplate
-     ignoretext="Confirm adding chat paticipants"
+     ignoretext="Confirm adding chat participants"
      name="okcancelignore"
      notext="Cancel"
      yestext="Ok"/>
@@ -9509,7 +9491,7 @@ See SecondLife.log for details
     name="MeshUploadPermError"
     icon="alert.tga"
     type="alert">
-    Error while requesting mesh upload permissons.
+    Error while requesting mesh upload permissions.
   </notification>
   
   <notification
@@ -11076,7 +11058,7 @@ You cannot copy your selection because you do not have permission to copy the ob
    name="NoTransNoSelCopy"
    type="notify">
    <tag>fail</tag>
-You cannot copy your selection because the object &lt;nolink&gt;'[OBJ_NAME]'&lt;/nolink&gt; is not transferrable.
+You cannot copy your selection because the object &lt;nolink&gt;'[OBJ_NAME]'&lt;/nolink&gt; is not transferable.
   </notification>
 
   <notification
@@ -11084,7 +11066,7 @@ You cannot copy your selection because the object &lt;nolink&gt;'[OBJ_NAME]'&lt;
    name="NoTransNoCopy"
    type="notify">
    <tag>fail</tag>
-You cannot copy your selection because the object &lt;nolink&gt;'[OBJ_NAME]'&lt;/nolink&gt; is not transferrable.
+You cannot copy your selection because the object &lt;nolink&gt;'[OBJ_NAME]'&lt;/nolink&gt; is not transferable.
   </notification>
 
   <notification
@@ -11495,7 +11477,7 @@ You may not alter the shape of a mesh object
    name="FullRegionCantEnter"
    type="notify">
    <tag>fail</tag>
-You can't enter this region because \nthe region is full.
+You can't enter this region because the region is full.
   </notification>
 
   <notification
@@ -12136,7 +12118,7 @@ You are not the authorized buyer for this parcel.
    name="CantBuyParcelAwaitingPurchaseAuth"
    type="notify">
    <tag>fail</tag>
-You cannot purchase this parcel because it is already awaiting purchase aut
+You cannot purchase this parcel because it is already awaiting purchase authorization.
   </notification>
 
   <notification
@@ -12301,7 +12283,7 @@ Unable to buy pass right now.  Try again later.
    name="CantCreateObjectParcelFull"
    type="notify">
    <tag>fail</tag>
-Can't create object because \nthe parcel is full.
+Can't create object because the parcel is full.
   </notification>
 
   <notification
@@ -12357,7 +12339,7 @@ The system is unable to process your request.
    name="AddPrimitiveFailure"
    type="notify">
    <tag>fail</tag>
-Insufficient funds to create primitve.
+Insufficient funds to create primitive.
   </notification>
 
   <notification
@@ -12644,7 +12626,7 @@ Your system has [TOTAL_MEM]MB of memory, which might not be enough to run viewer
    name="AddPaymentMethod"
    type="alertmodal">
 On the following page, choose a L$ amount
-and click a place Order button. You will be
+and click the Place Order button. You will be
 able to add a payment method at checkout.
     <tag>confirm</tag>
     <form name="form">
@@ -12826,7 +12808,7 @@ Are you sure you want to continue?
    name="NoEditFromLibrary"
    persist="true"
    type="alertmodal">
-You may not edit settings directly from the libary.  
+You may not edit settings directly from the library.  
 Please copy to your own inventory and try again.
   <tag>fail</tag>
   </notification>
@@ -12964,19 +12946,6 @@ If you want others to see this object, remove it and re-attach it to an avatar a
         yestext="OK"/>
   </notification>
 
-  <notification
-   icon="alertmodal.tga"
-   name="EnableAutoFPSWarning"
-   type="alertmodal">
-You are about to enable AutoFPS. All unsaved graphics settings will be lost.
-
-Would you like to save them first?
-      <tag>confirm</tag>
-      <usetemplate
-       name="okcancelbuttons"
-       notext="No"
-       yestext="Yes"/>
-  </notification>
 
   <notification
    icon="alertmodal.tga"
@@ -13148,7 +13117,7 @@ are wearing now.
    icon="notify.tga"
    name="ImageUploadResized"
    type="alertmodal">
-      The texture you are uploading has been resized from [ORIGINAL_WIDTH]x[ORIGINAL_HEIGHT] to [NEW_WIDTH]x[NEW_HEIGHT] in order to to fit the maximum size of [MAX_WIDTH]x[MAX_HEIGHT] pixels.
+      The texture you are uploading has been resized from [ORIGINAL_WIDTH]x[ORIGINAL_HEIGHT] to [NEW_WIDTH]x[NEW_HEIGHT] in order to fit the maximum size of [MAX_WIDTH]x[MAX_HEIGHT] pixels.
       <usetemplate
           ignoretext="Image Upload Resized"
           name="okignore"
@@ -13312,7 +13281,7 @@ The passive texture buffer has been cleared. Performance will normalize as the c
    icon="alertmodal.tga"
    name="S24PurgeCEFCacheConfirm"
    type="alertmodal">
-This will delete the entire CEF (browser) cache directory immediately.
+This will delete all saved browser data immediately.
 
 While safe to do in-world, a relog is highly recommended for clean cache recreation.
 
@@ -13328,9 +13297,9 @@ Continue?
    icon="notify.tga"
    name="S24CEFCachePurged"
    type="notify">
-✓ CEF (browser) cache purged successfully!
+✓ Browser data purged successfully!
 
-All browser cache files have been deleted. Media plugins will rebuild cache as needed.
+All saved browser data has been deleted. Media plugins will rebuild it as needed.
 
 ⚠ Relog recommended for best results.
   </notification>

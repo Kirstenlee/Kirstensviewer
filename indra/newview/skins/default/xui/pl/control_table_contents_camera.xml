@@ -46,10 +46,10 @@
 		<columns name="lst_action" value="Oddal kamerę" />
 	</rows>
 	<rows name="spin_around_ccw">
-		<columns name="lst_action" tool_tip="Obrót kamery w kierunku przeciwnym do ruchu wskazówek zegara." value="Obrót kamery w prawo" />
+		<columns name="lst_action" tool_tip="Obrót kamery w kierunku przeciwnym do ruchu wskazówek zegara." value="Przeciwnie do wsk. zegara" />
 	</rows>
 	<rows name="spin_around_cw">
-		<columns name="lst_action" tool_tip="Obrót kamery zgodnie z ruchem wskazówek zegara." value="Obrót kamery w lewo" />
+		<columns name="lst_action" tool_tip="Obrót kamery zgodnie z ruchem wskazówek zegara." value="Zgodnie ze wsk. zegara" />
 	</rows>
 	<rows name="move_forward_sitting">
 		<columns name="lst_action" value="Kamera w przód siedząc" />
@@ -64,9 +64,9 @@
 		<columns name="lst_action" value="Obrót kamery w dół siedząc" />
 	</rows>
 	<rows name="spin_around_ccw_sitting">
-		<columns name="lst_action" tool_tip="Obrót kamery w kierunku przeciwnym do ruchu wskazówek zegara - siedząc." value="Obrót kamery w prawo siedząc" />
+		<columns name="lst_action" tool_tip="Obrót kamery w kierunku przeciwnym do ruchu wskazówek zegara - siedząc." value="Przeciwnie do wsk. zegara siedząc" />
 	</rows>
 	<rows name="spin_around_cw_sitting">
-		<columns name="lst_action" tool_tip="Obrót kamery zgodnie z ruchem wskazówek zegara - siedząc." value="Obrót kamery w lewo siedząc" />
+		<columns name="lst_action" tool_tip="Obrót kamery zgodnie z ruchem wskazówek zegara - siedząc." value="Zgodnie ze wsk. zegara siedząc" />
 	</rows>
 </contents>

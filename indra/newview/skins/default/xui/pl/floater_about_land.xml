@@ -116,12 +116,12 @@
 			</text>
 			<button label="Kup działkę" label_selected="Kup działkę" name="Buy Land..." />
 			<button label="Sprzedaż przez Lindenów" name="Linden Sale..." tool_tip="Działka musi mieć Właściciela, zawartość oraz nie może być wystawiona na Aukcję." />
-			<button label="Skrypty" name="Scripts..."/>
+			<button label="Skrypty" name="Scripts..." />
 			<button label="Kup dla Grupy" name="Buy For Group..." />
 			<button label="Kup Przepustkę" name="Buy Pass..." tool_tip="Przepustka udostępnia tymczasowy wstęp na działkę." />
 			<button label="Porzuć działkę" name="Abandon Land..." />
 			<button label="Odzyskaj działkę" name="Reclaim Land..." />
-		</panel>
+		<text name="ContentRatingText">Dla dorosłych</text></panel>
 		<panel label="UMOWA" name="land_covenant_panel">
 			<panel.string name="can_resell">
 				Działka zakupiona w tym Regionie może być odsprzedana.
@@ -173,7 +173,7 @@
 				Działka zakupiona w tym Regionie nie może być
 łączona/dzielona.
 			</text>
-		</panel>
+		<text name="region_section_lbl">Region:</text><text name="region_maturity_text">Dla dorosłych</text></panel>
 		<panel label="OBIEKTY" name="land_objects_panel">
 			<panel.string name="objects_available_text">
 				[COUNT] z [MAX] ([AVAILABLE] jest dostępnych)
@@ -285,7 +285,7 @@ Jedynie większe działki mogą być umieszczone w bazie wyszukiwarki.
 			<check_box label="Grupa" name="check group scripts" tool_tip="Gdy ta opcja jest włączona, to osoby będące w grupie przypisanej do Twojej działki mogą na niej uruchamiać skrypty, włączając w to te z dodatków." />
 			<check_box label="Bezpieczna (brak uszkodzeń)" name="check safe" tool_tip="Wybrana - działka jest bezpieczna - uszkodzenia w walce są zablokowane. Nie jest wybrana - uszkodzenia w walce są włączone." />
 			<check_box label="Popychanie niedozwolone" name="PushRestrictCheck" tool_tip="Nie pozwalaj skryptom na popychanie. Wybranie tej opcji może być przydatne do ograniczenia zakłóceń spokoju na Twojej działce." />
-			<check_box label="Wyświetlaj w wyszukiwarce (30L$/tyg.)" name="ShowDirectoryCheck" tool_tip="Udostępnij ukazywanie się nazwy działki w wyszukiwarce"/>
+			<check_box label="Wyświetlaj w wyszukiwarce (30L$/tyg.)" name="ShowDirectoryCheck" tool_tip="Udostępnij ukazywanie się nazwy działki w wyszukiwarce" />
 			<combo_box name="land category">
 				<combo_box.item label="Każda kategoria" name="item0" />
 				<combo_box.item label="Lokalizacja Lindenów" name="item1" />
@@ -301,7 +301,7 @@ Jedynie większe działki mogą być umieszczone w bazie wyszukiwarki.
 				<combo_box.item label="Wynajem" name="item13" />
 				<combo_box.item label="Inna" name="item12" />
 			</combo_box>
-			<check_box label="Treść Moderate" name="MatureCheck"/>
+			<check_box label="Treść Moderate" name="MatureCheck" />
 			<text name="Snapshot:">
 				Zdjęcie:
 			</text>
@@ -324,7 +324,7 @@ Jedynie większe działki mogą być umieszczone w bazie wyszukiwarki.
 				<combo_box.item label="Gdziekolwiek" name="Anywhere" />
 			</combo_box>
 		</panel>
-		<panel name="land_media_panel">
+		<panel name="land_media_panel" label="MEDIA">
 			<text name="with media:">
 				Typ mediów:
 			</text>
@@ -378,7 +378,7 @@ Jedynie większe działki mogą być umieszczone w bazie wyszukiwarki.
 			<check_box label="Rozmowy włączone (ustawione przez Majątek)" name="parcel_enable_voice_channel_is_estate_disabled" />
 			<check_box label="Ogranicz komunikację głosową do obszaru tej działki" name="parcel_enable_voice_channel_local" />
 			<check_box label="Ogranicz MOAP do obecnej działki" name="obscure_moap" tool_tip="Media na primach znajdujących się poza tą działką nie powinny odtwarzać się automatycznie dla rezydentów będących na niej - i odwrotnie." />
-		</panel>
+		<text name="media">Media:</text></panel>
 		<panel label="DOSTĘP" name="land_access_panel">
 			<panel.string name="access_estate_defined">
 				(Zdefiniowane przez Majątek)
@@ -405,9 +405,9 @@ Jedynie większe działki mogą być umieszczone w bazie wyszukiwarki.
 					<text label="Zawsze zezwalaj" name="AllowedText">
 						Zawsze zezwalaj ([COUNT]/[MAX])
 					</text>
-					<name_list name="AccessList" tool_tip="([LISTED] na liście, [MAX] maksimum)"/>
-					<button label="Dodaj" name="add_allowed"/>
-					<button label="Usuń" label_selected="Usuń" name="remove_allowed"/>
+					<name_list name="AccessList" tool_tip="([LISTED] na liście, [MAX] maksimum)" />
+					<button label="Dodaj" name="add_allowed" />
+					<button label="Usuń" label_selected="Usuń" name="remove_allowed" />
 				</layout_panel>
 				<layout_panel name="Banned_layout_panel">
 					<text label="Banuj" name="BanCheck">
@@ -417,12 +417,12 @@ Jedynie większe działki mogą być umieszczone w bazie wyszukiwarki.
 						<columns label="Imię" name="name" />
 						<columns label="Czas" name="duration" />
 					</name_list>
-					<button label="Dodaj" name="add_banned"/>
-					<button label="Usuń" label_selected="Usuń" name="remove_banned"/>
+					<button label="Dodaj" name="add_banned" />
+					<button label="Usuń" label_selected="Usuń" name="remove_banned" />
 				</layout_panel>
 			</layout_stack>
 		</panel>
-		<panel label="PRZYGODY" name="land_experiences_panel"/>
+		<panel label="PRZYGODY" name="land_experiences_panel" />
 		<panel label="OTOCZENIE" name="land_environment_panel" />
 	</tab_container>
 </floater>

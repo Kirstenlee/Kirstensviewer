@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy land" title="KUP DZIAŁKĘ">
 	<floater.string name="can_resell">
 		Może być odsprzedana.
@@ -213,4 +213,8 @@ Działka ta zawiera 512 m² ziemi.
 	<check_box label="Usuń [AMOUNT] m² z kontrybucji w grupie." name="remove_contribution" />
 	<button label="Zakup" name="buy_btn" />
 	<button label="Anuluj" name="cancel_btn" />
-</floater>
+<floater.string name="info_price_string">
+L$ [PRICE]
+(L$ [PRICE_PER_SQM]/m²)
+[SOLD_WITH_OBJECTS]
+</floater.string><text name="region_name_label">Region:</text></floater>

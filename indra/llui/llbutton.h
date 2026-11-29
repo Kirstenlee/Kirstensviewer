@@ -246,6 +246,8 @@ public:
 
     void            autoResize();   // resize with label of current btn state
     void            resize(const LLUIString& label); // resize with label input
+    // [S24] for a button whose art is cleared and drawn elsewhere
+    void setDrawFocusBorder(bool draw) { mDrawFocusBorder = draw; }
     void            setLabel(const std::string& label);
     void            setLabel(const LLUIString& label);
     void            setLabel( const LLStringExplicit& label);

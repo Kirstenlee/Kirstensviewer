@@ -39,19 +39,19 @@
 			<button label="Ajouter..." name="add_allowed_group_btn"/>
 			<button label="Supprimer" name="remove_allowed_group_btn"/>
 		</panel>
-		<panel label="INTERDIT" name="banned_panel">
+		<panel label="BANNIS" name="banned_panel">
 			<panel label="top_panel" name="banned_search_panel">
-				<filter_editor label="Rechercher des agents interdits" name="banned_search_input"/>
+				<filter_editor label="Rechercher des agents bannis" name="banned_search_input"/>
 				<button label="Copier" name="copy_banned_list_btn"/>
 			</panel>
 			<text name="ban_resident_label">
-				Toujours interdit :
+				Toujours bannis :
 			</text>
 			<name_list name="banned_avatar_name_list">
 				<columns label="Nom" name="name"/>
 				<columns label="Date de la dernière connexion" name="last_login_date"/>
-				<columns label="Date d&apos;interdiction" name="ban_date"/>
-				<columns label="Interdit par" name="bannedby"/>
+				<columns label="Date du bannissement" name="ban_date"/>
+				<columns label="Banni par" name="bannedby"/>
 			</name_list>
 			<button label="Ajouter..." name="add_banned_avatar_btn"/>
 			<button label="Supprimer..." name="remove_banned_avatar_btn"/>

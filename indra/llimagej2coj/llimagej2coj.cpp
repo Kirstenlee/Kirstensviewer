@@ -533,6 +533,21 @@ public:
             *channels = image->numcomps;
         }
 
+        // [S24] reject sizes LLImageRaw cannot hold: U16 dimensions, and the byte
+        // limit in LLImageBase::allocateData (its S32 size product can wrap).
+        if (image->numcomps)
+        {
+            constexpr U64 MAX_RAW_BYTES = U64(MAX_IMAGE_AREA) * 16;
+            const U32 w = image->comps[0].w; // full resolution until opj_decode
+            const U32 h = image->comps[0].h;
+            oversize = w > U16_MAX || h > U16_MAX || U64(w) * h * llmin(image->numcomps, 4u) > MAX_RAW_BYTES;
+            if (oversize)
+            {
+                LL_WARNS("Texture") << "Rejecting J2C image, unsupported size " << w << "x" << h << LL_ENDL;
+                return false;
+            }
+        }
+
         OPJ_BOOL decoded = opj_decode(decoder, stream, image);
 
         // count was zero.  The latter is just a sanity check before we
@@ -550,7 +565,10 @@ public:
 
     opj_image_t* getImage() { return image; }
 
+    bool isOversize() const { return oversize; }
+
 private:
+    bool                      oversize = false;
     opj_dparameters_t         parameters;
     opj_image_t*              image = nullptr;
     opj_codec_t*              decoder = nullptr;
@@ -914,6 +932,13 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
     S32 max_bytes = (base.getMaxBytes() ? base.getMaxBytes() : data_size);
     bool decoded = decoder.decode(base.getData(), max_bytes, &image_channels, base.mDiscardLevel);
 
+    // [S24] hard failure: decodeChannels() drops the raw data and returns false
+    if (decoder.isOversize())
+    {
+        base.decodeFailed();
+        return true;
+    }
+
     // set correct channel count early so failed decodes don't miss it...
     S32 channels = (S32)image_channels - first_channel;
     channels = llmin(channels, max_channel_count);
@@ -960,6 +985,18 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
     // do size the texture to the mem we'll acrually use...
     U32 width = image->comps[0].w;
     U32 height = image->comps[0].h;
+
+    // [S24] the copy below reads every channel with comps[0]'s size and stride
+    for (S32 comp = first_channel; comp < first_channel + channels; comp++)
+    {
+        const opj_image_comp_t& c = image->comps[comp];
+        if (c.w != width || c.h != height || c.factor != f || !c.data)
+        {
+            LL_WARNS_ONCE("Texture") << "Rejecting J2C image, mismatched or missing channel data" << LL_ENDL;
+            base.decodeFailed();
+            return true;
+        }
+    }
 
     raw_image.resize(U16(width), U16(height), S8(channels));
 

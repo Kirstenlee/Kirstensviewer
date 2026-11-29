@@ -36,4 +36,4 @@
 		<radio_item label="Użyj proxy SOCKS 5" name="OtherSocksProxy" tool_tip="Ruch HTTP niepowiązany ze stronami internetowymi będzie przesyłany przez proxy Socks 5." />
 	</radio_group>
 	<button label="Anuluj" label_selected="Anuluj" name="Cancel" />
-</floater>
+<button name="OK" label="Gotowe" label_selected="Gotowe" /></floater>

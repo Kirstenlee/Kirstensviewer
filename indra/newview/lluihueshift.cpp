@@ -27,6 +27,7 @@
 
 #include "lluihueshift.h"
 
+#include "llui.h"
 #include "lluicolortable.h"
 #include "llviewercontrol.h"
 #include "v3color.h"
@@ -85,12 +86,24 @@ namespace
         "RenderUIShine",
     };
 
+    // [S24] the theme, saved with a profile. A profile from before the theme has none of these: loading it turns the
+    // theme off, which gives back exactly the look it was saved with.
+    const char* kThemeSettings[] = {
+        "KVThemePreset", "KVThemeAccent", "KVThemeSecond", "KVThemeGround", "KVThemeMatchDesktop",
+        "KVThemeEffect", "KVThemeSpeed", "KVThemeStrength", "KVThemeEffectGround", "KVThemeClassic", "KVThemeClassicStrength",
+    };
+
     // S24: snapshot of every UI color's ORIGINAL (skin-authored, resolved) value, captured once at
     // init() before any shift is ever applied - every applyCategory() call recomputes from this,
     // never from the table's current (possibly already-shifted) state, so repeated slider nudges
     // never compound/drift, and resetting a slider to 0 exactly restores the skin's own color.
     std::unordered_map<std::string, LLColor4> sOriginalColors;
     bool sInitialized = false;
+    // [S24] the theme's tint (see setTheme), and the hue the skin is painted in with how near counts
+    Tint sTint;
+    F32 sSkinHue = 0.57f;
+    F32 sSkinFull = 0.06f;
+    F32 sSkinFade = 0.095f;
 
     bool starts_with(const std::string& name, const char* prefix)
     {
@@ -150,7 +163,36 @@ namespace
         return CAT_MISC;
     }
 
-    void applyCategory(Category cat, F32 shift_turns)
+    bool followsTheme(const std::string& name, Category cat)
+    {
+        return cat == CAT_FLOATERS || cat == CAT_MENUS || cat == CAT_CONTROLS || starts_with(name, "Emphasis");
+    }
+
+    // the same rule the picture shader uses: only the skin's own hue changes, and its brightness stays
+    void tintToTheme(LLColor3& rgb)
+    {
+        if (sTint.amount <= 0.f) { return; }
+        F32 h, s, l;
+        rgb.calcHSL(&h, &s, &l);
+        const F32 away = fabsf(fmodf(h - sSkinHue + 1.5f, 1.f) - 0.5f);
+        const F32 near_hue = 1.f - llclamp((away - sSkinFull) / llmax(sSkinFade - sSkinFull, 0.001f), 0.f, 1.f);
+        const F32 weight = near_hue * llclamp((s - 0.04f) / 0.08f, 0.f, 1.f);
+        if (weight <= 0.f) { return; }
+
+        LLColor3 tinted;
+        tinted.setHSL(sTint.hue, s * sTint.colour, l);
+        auto luma = [](const LLColor3& c) { return 0.2126f * c.mV[0] + 0.7152f * c.mV[1] + 0.0722f * c.mV[2]; };
+        const F32 was = luma(rgb);
+        const F32 now = luma(tinted);
+        for (int i = 0; i < 3; ++i)
+        {
+            const F32 matched = now > was ? tinted.mV[i] * (was / llmax(now, 0.0001f))
+                                          : tinted.mV[i] + (1.f - tinted.mV[i]) * ((was - now) / llmax(1.f - now, 0.0001f));
+            rgb.mV[i] += (matched - rgb.mV[i]) * weight * sTint.amount;
+        }
+    }
+
+    void applyColor(const std::string& name, const LLColor4& orig, Category cat, F32 shift_turns)
     {
         // S24: many real UI colors in a dark/minimalist skin are pure grays (zero saturation) -
         // hue rotation alone is a mathematical no-op on those (there's no hue to rotate), which is
@@ -174,36 +216,40 @@ namespace
         static const F32 kMaxLightnessInject = 0.15f;
         F32 lightness_range = kMaxLightnessInject * llmin(fabsf(shift_turns) / 0.5f, 1.0f);
 
+        LLColor3 rgb(orig.mV[VRED], orig.mV[VGREEN], orig.mV[VBLUE]);
+        if (followsTheme(name, cat)) { tintToTheme(rgb); }
+        F32 h, s, l;
+        rgb.calcHSL(&h, &s, &l);
+
+        h = fmodf(h + shift_turns, 1.0f);
+        if (h < 0.0f)
+        {
+            h += 1.0f;
+        }
+        s = llmax(s, injected_saturation);
+        if (l < lightness_range)
+        {
+            l = lightness_range;
+        }
+        else if (l > 1.0f - lightness_range)
+        {
+            l = 1.0f - lightness_range;
+        }
+
+        rgb.setHSL(h, s, l);
+
+        LLColor4 new_color(rgb.mV[0], rgb.mV[1], rgb.mV[2], orig.mV[VALPHA]);
+        LLUIColorTable::instance().setTransientColor(name, new_color);
+    }
+
+    void applyCategory(Category cat, F32 shift_turns)
+    {
         for (const auto& [name, orig] : sOriginalColors)
         {
-            if (categorize(name) != cat)
+            if (categorize(name) == cat)
             {
-                continue;
+                applyColor(name, orig, cat, shift_turns);
             }
-
-            LLColor3 rgb(orig.mV[VRED], orig.mV[VGREEN], orig.mV[VBLUE]);
-            F32 h, s, l;
-            rgb.calcHSL(&h, &s, &l);
-
-            h = fmodf(h + shift_turns, 1.0f);
-            if (h < 0.0f)
-            {
-                h += 1.0f;
-            }
-            s = llmax(s, injected_saturation);
-            if (l < lightness_range)
-            {
-                l = lightness_range;
-            }
-            else if (l > 1.0f - lightness_range)
-            {
-                l = 1.0f - lightness_range;
-            }
-
-            rgb.setHSL(h, s, l);
-
-            LLColor4 new_color(rgb.mV[0], rgb.mV[1], rgb.mV[2], orig.mV[VALPHA]);
-            LLUIColorTable::instance().setTransientColor(name, new_color);
         }
     }
 
@@ -230,6 +276,30 @@ namespace
         if (LLFile::isfile(shipped_path))
         {
             LLFile::copy(shipped_path, user_path);
+        }
+    }
+
+    LLSD loadProfilesFile();
+    bool writeProfilesFile(const LLSD& data);
+
+    // [S24] the ready-made hue profiles were tuned for the old way of recolouring and no longer match anything. One
+    // saved again since the theme arrived carries theme settings, and is the user's own: it stays.
+    void removeOutdatedProfiles()
+    {
+        LLSD data = loadProfilesFile();
+        bool changed = false;
+        for (const char* name : { "CyberDeck ( Midnight Base )", "Malachite", "Royale ( LindenX Base )", "S19 Classic",
+                                  "Stealth ( Universal )", "Vista Pro" })
+        {
+            if (data.has(name) && !data[name].has("KVThemePreset"))
+            {
+                data.erase(name);
+                changed = true;
+            }
+        }
+        if (changed)
+        {
+            writeProfilesFile(data);
         }
     }
 
@@ -261,6 +331,42 @@ namespace
         return true;
     }
 } // namespace
+
+void setTheme(const Tint& tint)
+{
+    if (!sInitialized || (tint.amount == sTint.amount && tint.hue == sTint.hue && tint.colour == sTint.colour))
+    {
+        return;
+    }
+    sTint = tint;
+    LLUI::sThemeTint = { tint.amount, tint.hue, tint.colour, sSkinHue, sSkinFull, sSkinFade };
+
+    // only the colours the theme reaches are worked out again, from the skin's own
+    F32 turns[CAT_COUNT] = {};
+    for (const auto& cs : kCategorySettings)
+    {
+        turns[cs.cat] = gSavedSettings.getF32(cs.setting_name) / 360.0f;
+    }
+    for (const auto& [name, orig] : sOriginalColors)
+    {
+        const Category cat = categorize(name);
+        if (followsTheme(name, cat))
+        {
+            applyColor(name, orig, cat, turns[cat]);
+        }
+    }
+}
+
+bool originalColor(const std::string& name, LLColor4& color)
+{
+    const auto found = sOriginalColors.find(name);
+    if (found == sOriginalColors.end())
+    {
+        return false;
+    }
+    color = found->second;
+    return true;
+}
 
 void applyAll()
 {
@@ -303,6 +409,15 @@ void init()
     }
     sInitialized = true;
 
+    // red: the hue, green: how near counts fully, blue: where it stops counting (all as fractions of the colour wheel)
+    const auto art = sOriginalColors.find("KVSkinArtHue");
+    if (art != sOriginalColors.end())
+    {
+        sSkinHue = art->second.mV[VRED];
+        sSkinFull = art->second.mV[VGREEN];
+        sSkinFade = art->second.mV[VBLUE];
+    }
+
     for (const auto& cs : kCategorySettings)
     {
         LLControlVariable* control = gSavedSettings.getControl(cs.setting_name);
@@ -326,6 +441,7 @@ void init()
     }
 
     seedDefaultProfilesIfMissing();
+    removeOutdatedProfiles();
 }
 
 std::vector<std::string> getProfileNames()
@@ -363,6 +479,14 @@ bool saveProfile(const std::string& name)
         }
     }
 
+    for (const char* setting_name : kThemeSettings)
+    {
+        if (LLControlVariable* control = gSavedSettings.getControl(setting_name))
+        {
+            profile[setting_name] = control->getValue();
+        }
+    }
+
     LLSD data = loadProfilesFile();
     data[name] = profile;
     return writeProfilesFile(data);
@@ -392,6 +516,21 @@ bool loadProfile(const std::string& name)
             if (control)
             {
                 control->setValue(profile[setting_name]);
+            }
+        }
+    }
+    const bool themed = profile.has("KVThemePreset");
+    for (const char* setting_name : kThemeSettings)
+    {
+        if (LLControlVariable* control = gSavedSettings.getControl(setting_name))
+        {
+            if (themed && profile.has(setting_name))
+            {
+                control->setValue(profile[setting_name]);
+            }
+            else if (!themed)
+            {
+                control->resetToDefault(true);
             }
         }
     }

@@ -4,7 +4,7 @@
 		<scroll_list.columns label="Działka" name="name" />
 		<scroll_list.columns label="Typ" name="type" />
 		<scroll_list.columns label="Obszar" name="area" />
-	</scroll_list>
+	<scroll_list.columns name="location" label="Region" /></scroll_list>
 	<button label="Teleportuj" label_selected="Teleportuj" name="Teleport" tool_tip="Teleportuj się do centrum tej działki." />
 	<button label="Mapa" label_selected="Mapa" name="Show on Map" tool_tip="Pokaż to miejsce na mapie świata." />
 	<text name="contrib_label">

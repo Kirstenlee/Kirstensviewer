@@ -46,6 +46,7 @@ public:
     ~LLFloaterChangeItemThumbnail();
 
     bool postBuild() override;
+    void draw() override;
     void onOpen(const LLSD& key) override;
     void onFocusReceived() override;
     void onMouseEnter(S32 x, S32 y, MASK mask) override;

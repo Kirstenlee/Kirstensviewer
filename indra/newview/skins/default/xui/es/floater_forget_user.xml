@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="groups" title="NOMBRES DE USUARIOS GUARDADOS"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="NOMBRES DE USUARIOS GUARDADOS"><button name="forget" label="Olvidar" label_selected="Olvidar" /><check_box name="delete_data" label="Borrar también datos locales del usuario" tool_tip="Borra archivos locales: historial de chat, foto de la última sesión, cookies del navegador, historial de teleportes, ajustes de las barras de herramientas, etc. Algunos archivos locales se comparten entre grids." /></floater>

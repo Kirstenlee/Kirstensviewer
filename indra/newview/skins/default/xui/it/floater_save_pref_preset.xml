@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<floater name="Save Pref Preset" title="SALVA VALORE PREDEFINITO PREFERENZA">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="save_pref_preset" title="SALVA VALORE PREDEFINITO PREFERENZA">
 	<string name="title_graphic">
 		Salva valore predefinito grafica
 	</string>
@@ -9,6 +9,6 @@
 	<text name="Preset">
 		Digita un nome per il valore predefinito o selezionane uno esistente.
 	</text>
-	<button label="Salva" name="save"/>
-	<button label="Annulla" name="cancel"/>
+	<button label="Salva" name="save" />
+	<button label="Annulla" name="cancel" />
 </floater>

@@ -96,6 +96,14 @@ public:
     void                addVisualParam(LLVisualParam *param);
     void                setVisualParamWeight(S32 index, F32 value);
     F32                 getVisualParamWeight(S32 index) const;
+    // [S24] the value as last saved; false for one never saved
+    bool                getSavedVisualParamWeight(S32 index, F32& weight) const
+    {
+        auto it = mSavedVisualParamMap.find(index);
+        if (it == mSavedVisualParamMap.end()) { return false; }
+        weight = it->second;
+        return true;
+    }
     LLVisualParam*      getVisualParam(S32 index) const;
     void                getVisualParams(visual_param_vec_t &list);
     void                animateParams(F32 delta);

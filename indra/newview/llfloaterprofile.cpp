@@ -84,12 +84,7 @@ void LLFloaterProfile::onClickCloseBtn(bool app_quitting)
 {
     if (!app_quitting)
     {
-        if (mPanelProfile->hasUnpublishedClassifieds())
-        {
-            LLNotificationsUtil::add("ProfileUnpublishedClassified", LLSD(), LLSD(),
-                boost::bind(&LLFloaterProfile::onUnsavedChangesCallback, this, _1, _2, false));
-        }
-        else if (mPanelProfile->hasUnsavedChanges())
+        if (mPanelProfile->hasUnsavedChanges())
         {
             LLNotificationsUtil::add("ProfileUnsavedChanges", LLSD(), LLSD(),
                 boost::bind(&LLFloaterProfile::onUnsavedChangesCallback, this, _1, _2, true));
@@ -163,16 +158,6 @@ void LLFloaterProfile::refreshName()
     {
         panel->refreshName();
     }
-}
-
-void LLFloaterProfile::showClassified(const LLUUID& classified_id, bool edit)
-{
-    mPanelProfile->showClassified(classified_id, edit);
-}
-
-void LLFloaterProfile::createClassified()
-{
-    mPanelProfile->createClassified();
 }
 
 void LLFloaterProfile::onAvatarNameCache(const LLUUID& agent_id, const LLAvatarName& av_name)

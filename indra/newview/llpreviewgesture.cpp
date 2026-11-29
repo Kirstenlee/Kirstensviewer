@@ -32,6 +32,7 @@
 #include "llanimationstates.h"
 #include "llappviewer.h"
 #include "llcheckboxctrl.h"
+#include "kvgestureedit.h"
 #include "llcombobox.h"
 #include "lldatapacker.h"
 #include "lldelayedgestureerror.h"
@@ -132,6 +133,43 @@ LLPreviewGesture* LLPreviewGesture::show(const LLUUID& item_id, const LLUUID& ob
 
 void LLPreviewGesture::draw()
 {
+    // [S24] the S24 window is as big as its view wants, or fills a tab of a multi preview
+    if (KVGestureView* view = findChild<KVGestureView>("gesture_view"))
+    {
+        // [S24] a minimised window keeps its bar: sizing it to the view would stretch the bar back out
+        if (!getHost() && !isMinimized())
+        {
+            // [S24] sized for the room between the toolbars: full when it fits, else wide and low, and wholly on screen.
+            // The size depends on that room alone, so doing this every frame settles at once.
+            LLFloaterView* floaters = dynamic_cast<LLFloaterView*>(getParent());
+            const LLRect room = floaters ? floaters->getSnapRect() : LLRect();
+            if (room.getWidth() > 0 && room.getHeight() > 22)
+            {
+                S32 want_w = 0;
+                S32 want_h = 0;
+                view->desiredSize(room.getWidth(), room.getHeight() - 22, want_w, want_h);
+                want_h += 22;
+                if (getRect().getHeight() != want_h || getRect().getWidth() != want_w)
+                {
+                    LLRect shape;
+                    shape.setLeftTopAndSize(getRect().mLeft, getRect().mTop, want_w, want_h);
+                    setShape(shape);
+                    floaters->adjustToFitScreen(this, false, true);
+                }
+            }
+        }
+        fitBodyView(view);
+        // [S24] a tab too low for the full layout and too narrow for the wide one: widen the multi preview, once, if the screen has the room
+        LLMultiFloater* host = getHost();
+        LLFloaterView* host_parent = host && !host->isMinimized() ? dynamic_cast<LLFloaterView*>(host->getParent()) : nullptr;
+        if (host_parent)
+        {
+            if (const S32 wider = view->widerTab(host_parent->getSnapRect().getWidth()))
+            {
+                host->growToFit(wider, 0);
+            }
+        }
+    }
     // Skip LLPreview::draw() to avoid description update
     LLFloater::draw();
 }

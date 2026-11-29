@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="ban_duration" title="Engelleme süresi">
+<floater name="ban_duration" title="Yasaklama süresi">
 	<text name="duration_textbox">
-		Engelleme süresi:
+		Yasaklama süresi:
 	</text>
 	<radio_group name="ban_duration_radio">
 		<radio_item label="Her zaman" name="always_radio">

@@ -107,7 +107,9 @@ public:
 	void forceQuit(); // Puts the viewer into 'shutting down without error' mode.
 	void fastQuit(S32 error_code = 0); // Shuts down the viewer immediately after sending a logout message
 	void requestQuit(); // Request a quit. A kinder, gentler quit.
-	void userQuit(); // The users asks to quit. Confirm, then requestQuit()
+	void userQuit(bool factory_reset = false); // The users asks to quit. Confirm, then requestQuit()
+	void armFactoryReset() { mFactoryResetArmed = true; } // [S24] only for a confirmed quit; abortQuit() disarms
+	void armShutdownConsole() { mShutdownConsolePending = true; } // [S24] shown once the quit cannot be cancelled
     void earlyExit(const std::string& name, 
 				   const LLSD& substitutions = LLSD()); // Display an error dialog and forcibly quit.
 	void earlyExitNoNotify(); // Do not display error dialog then forcibly quit.
@@ -353,6 +355,9 @@ private:
 
 	bool mQuitRequested;				// User wants to quit, may have modified documents open.
     bool mClosingFloaters;
+	bool mFactoryResetArmed;			// [S24] this session only, never persisted
+	bool mShutdownConsolePending;		// [S24] Ares console wanted, not yet shown
+	void showPendingShutdownConsole();
 	bool mLogoutRequestSent;			// Disconnect message sent to simulator, no longer safe to send messages to the sim.
 	struct SettingsFiles* mSettingsLocationList;
 
@@ -422,5 +427,8 @@ extern LLVector3 gRelativeWindVec;
 extern bool gDoDisconnect;
 
 extern bool gSimulateMemLeak;
+
+// [S24] True when web media should use the WebView2 plugin (setting on and a runtime present), otherwise CEF.
+bool s24_use_webview2();
 
 #endif // LL_LLAPPVIEWER_H

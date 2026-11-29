@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="panel_experience_search" label="Wyszukiwanie">
 	<string name="not_found">
-		Nie znaleziono: &apos;[TEXT]&apos;
+		Nie znaleziono: '[TEXT]'
 	</string>
 	<string name="no_results">
 		Brak wyników
@@ -16,7 +16,7 @@
 		<text name="lbl name part">
 			Wpisz fragment nazwy:
 		</text>
-		<button label="Szukaj" name="find"/>
+		<button label="Szukaj" name="find" />
 		<text name="lbl max content rating">
 			Maksymalna klasyfikacja:
 		</text>
@@ -31,5 +31,5 @@
 		</scroll_list>
 		<button label="Anuluj" name="cancel_btn" />
 		<button label="Pokaż profil" name="profile_btn" />
-	</panel>
+	<button name="ok_btn" label="Gotowe" label_selected="Gotowe" /></panel>
 </panel>

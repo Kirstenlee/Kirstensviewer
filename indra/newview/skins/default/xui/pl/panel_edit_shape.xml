@@ -22,4 +22,4 @@
 			<accordion_tab name="shape_legs_tab" title="Nogi" />
 		</accordion>
 	</panel>
-</panel>
+<slider name="shape_hover" label="Unieś" tool_tip="Wysokość unoszenia: podnosi lub obniża awatara" /><check_box name="shape_hover_camera" label="Wiąż kamerę" tool_tip="Kamera podąża za wysokością unoszenia" /></panel>

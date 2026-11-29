@@ -13,9 +13,9 @@
 	<menu_item_check label="Metni Engelle" name="MuteText"/>
 	<context_menu label="Moderatör Seçenekleri" name="Moderator Options">
 		<menu_item_check label="Metin sohbetine izin ver" name="AllowTextChat"/>
-		<menu_item_call label="Bu katılımcıyı engelle" name="ModerateVoiceMuteSelected"/>
-		<menu_item_call label="Bu katılımcının engellemesini kaldır" name="ModerateVoiceUnMuteSelected"/>
-		<menu_item_call label="Herkesi engelle" name="ModerateVoiceMute"/>
-		<menu_item_call label="Herkesin engellemesini kaldır" name="ModerateVoiceUnmute"/>
+		<menu_item_call label="Bu katılımcıyı sessize al" name="ModerateVoiceMuteSelected"/>
+		<menu_item_call label="Bu katılımcının sesini aç" name="ModerateVoiceUnMuteSelected"/>
+		<menu_item_call label="Herkesi sessize al" name="ModerateVoiceMute"/>
+		<menu_item_call label="Herkesin sesini aç" name="ModerateVoiceUnmute"/>
 	</context_menu>
 </context_menu>

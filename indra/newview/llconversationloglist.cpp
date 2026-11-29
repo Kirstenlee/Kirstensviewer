@@ -301,19 +301,11 @@ void LLConversationLogList::rebuildList()
     }
 }
 
-void LLConversationLogList::onCustomAction(const LLSD& userdata)
+void LLConversationLogList::kvAct(const LLConversation& conversation, const std::string& command_name)
 {
-    const LLConversation * selected_conversationp = getSelectedConversation();
-
-    if (NULL == selected_conversationp)
-    {
-        return;
-    }
-
-    const std::string command_name = userdata.asString();
-    const LLUUID& selected_conversation_participant_id = selected_conversationp->getParticipantID();
-    const LLUUID& selected_conversation_session_id = selected_conversationp->getSessionID();
-    LLIMModel::LLIMSession::SType stype = getSelectedSessionType();
+    const LLUUID& selected_conversation_participant_id = conversation.getParticipantID();
+    const LLUUID& selected_conversation_session_id = conversation.getSessionID();
+    LLIMModel::LLIMSession::SType stype = conversation.getConversationType();
 
     if ("im" == command_name)
     {
@@ -414,19 +406,18 @@ void LLConversationLogList::onCustomAction(const LLSD& userdata)
     }
 }
 
-bool LLConversationLogList::isActionEnabled(const LLSD& userdata)
+void LLConversationLogList::onCustomAction(const LLSD& userdata)
 {
-    const LLConversation * selected_conversationp = getSelectedConversation();
-
-    if (NULL == selected_conversationp || numSelected() > 1)
+    if (const LLConversation* selected = getSelectedConversation())
     {
-        return false;
+        kvAct(*selected, userdata.asString());
     }
+}
 
-    const std::string command_name = userdata.asString();
-
-    LLIMModel::LLIMSession::SType stype = getSelectedSessionType();
-    const LLUUID& selected_id = selected_conversationp->getParticipantID();
+bool LLConversationLogList::kvEnabled(const LLConversation& conversation, const std::string& command_name)
+{
+    LLIMModel::LLIMSession::SType stype = conversation.getConversationType();
+    const LLUUID& selected_id = conversation.getParticipantID();
 
     bool is_p2p   = LLIMModel::LLIMSession::P2P_SESSION == stype;
     bool is_group = LLIMModel::LLIMSession::GROUP_SESSION == stype;
@@ -467,6 +458,12 @@ bool LLConversationLogList::isActionEnabled(const LLSD& userdata)
     }
 
     return false;
+}
+
+bool LLConversationLogList::isActionEnabled(const LLSD& userdata)
+{
+    const LLConversation* selected = getSelectedConversation();
+    return selected && numSelected() <= 1 && kvEnabled(*selected, userdata.asString());
 }
 
 bool LLConversationLogList::isActionChecked(const LLSD& userdata)

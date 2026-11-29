@@ -80,7 +80,6 @@ private:
      * function adjusts Chiclet bar width to prevent overlapping with Mini-Location bar
      * EXP-1463
      */
-    void fitWithTopInfoBar();
 
 protected:
     LLChicletPanel*     mChicletPanel;

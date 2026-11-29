@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="mute by name" title="BLOCCA OGGETTO IN BASE AL NOME">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="block by name" title="BLOCCA OGGETTO IN BASE AL NOME">
 	<text name="message">
 		Blocca un oggetto:
 	</text>
 	<line_editor name="object_name">
-		Nome dell&apos;oggetto
+		Nome dell'oggetto
 	</line_editor>
 	<text name="note">
-		* Blocca solo il testo dell&apos;oggetto, non i suoni
+		* Blocca solo il testo dell'oggetto, non i suoni
 	</text>
-	<button label="OK" name="OK"/>
-	<button label="Annulla" name="Cancel"/>
+	<button label="OK" name="OK" />
+	<button label="Annulla" name="Cancel" />
 </floater>

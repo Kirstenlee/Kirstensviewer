@@ -53,4 +53,7 @@
 	<floater.string name="info_cannot_buy">
 		Nie można kupić
 	</floater.string>
-</floater>
+<layout_stack name="outer_stack"><layout_panel name="layout_panel_title"><text name="info_buying">Kup L$</text><text name="info_need_more">Potrzebujesz więcej L$</text></layout_panel><layout_panel name="layout_panel_price"><text name="target_price">[AMT] L$</text><text name="target_price_label">Potrzebujesz</text></layout_panel><layout_panel name="layout_panel_balance"><text name="balance_amount">[AMT] L$</text><text name="balance_label">Masz teraz</text></layout_panel><layout_panel name="layout_panel_required"><text name="required_amount">[AMT] L$</text><text name="required_label">Musisz kupić co najmniej</text></layout_panel><layout_panel name="layout_panel_action"><text name="total_amount">[AMT] L$</text><text name="currency_action">Wybierz kwotę zakupu</text><text name="currency_est">Ok. [LOCALAMOUNT]</text><text name="getting_data">Szacowanie...</text><text name="total_label">Twoje nowe saldo wyniesie</text></layout_panel><layout_panel name="layout_panel_buttons"><button name="cancel_btn" label="Anuluj" /><text name="contacting">Łączenie z LindeX...</text><button name="buy_btn" label="Kup L$ teraz" /></layout_panel><layout_panel name="layout_panel_msg"><text name="currency_links">[http://www.secondlife.com/my/account/payment_method_management.php metoda płatności] | [http://www.secondlife.com/my/account/currency.php waluta]</text><text name="exchange_rate_note">Wpisz kwotę ponownie, aby zobaczyć aktualny kurs.</text><text name="purchase_warning_repurchase">
+Po otrzymaniu L$ spróbuj
+dokonać zakupu ponownie.
+</text></layout_panel></layout_stack></floater>

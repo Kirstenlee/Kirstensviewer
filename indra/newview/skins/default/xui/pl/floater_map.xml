@@ -9,4 +9,4 @@
 	<floater.string name="mini_map_caption">
 		Minimapa
 	</floater.string>
-</floater>
+<floater.string name="ParcelSalePriceMsg">Cena: [PRICE]L$ ([PRICE_PER_SQM]L$/m²).</floater.string><floater.string name="ParcelSaleAreaMsg">Powierzchnia: [AREA]m²</floater.string><floater.string name="ParcelOwnerMsg">Właściciel: [PARCEL_OWNER]</floater.string><floater.string name="RegionNameMsg">Region: [REGION_NAME]</floater.string><floater.string name="ToolTipHintMsg">Dwuklik otwiera mapę</floater.string><floater.string name="AltToolTipHintMsg">Dwuklik teleportuje</floater.string></floater>

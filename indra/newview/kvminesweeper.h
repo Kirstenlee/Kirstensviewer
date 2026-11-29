@@ -4,9 +4,8 @@
  * system fired from the S24 console ("minesweeper" / "mines"). Small/Medium/
  * Large board sizes x Easy/Medium/Hard mine density, first-click-safe mine
  * placement, flood-fill reveal, flag toggling, best-time-per-combination
- * persisted across sessions. Unlike the card games in this series, the cell
- * grid is built entirely at runtime (not pre-declared in XUI) since the
- * board shape changes with the chosen size - see rebuildGrid().
+ * persisted across sessions. The window is one custom-drawn view
+ * (KVMinesweeperView in kvminesweeper.cpp) and is resized to the board.
  *
  * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
  *
@@ -38,12 +37,12 @@
 #include <map>
 #include <string>
 
-class LLButton;
-class LLTextBox;
-class LLPanel;
+class KVMinesweeperView;
 
 class KVFloaterMinesweeper : public LLFloater
 {
+    friend class KVMinesweeperView;
+
 public:
     KVFloaterMinesweeper(const LLSD& key);
     ~KVFloaterMinesweeper();
@@ -64,14 +63,9 @@ private:
         S32 adjacent = 0;
     };
 
-    // S24: (re)builds the whole cell grid from scratch for the CURRENTLY
-    // selected mSize/mDifficulty - destroys every existing cell button
-    // (grid_panel->deleteAllChildren()) and creates fresh ones sized to the
-    // new board, then resizes the floater itself to fit (top-left corner
-    // kept fixed on screen - see the .cpp for why setRect() is used
-    // directly instead of reshape()). This is the one method that makes
-    // the three board sizes possible without pre-declaring a fixed max-size
-    // grid of mostly-hidden XUI buttons like the card games do.
+    // (re)builds the cell grid for the CURRENTLY selected mSize/mDifficulty and
+    // resizes the floater to fit (top-left corner kept fixed on screen - see the
+    // .cpp). The board is drawn by the view, so nothing is created per cell.
     void newGame();
     void rebuildGrid();
     void placeMines(S32 safeRow, S32 safeCol); // lazy - called on the first reveal, excludes that cell
@@ -88,13 +82,9 @@ private:
     void onDifficultyClicked(); // cycles the PENDING difficulty selection - same
     void onNewGameClicked();
 
-    void renderCell(S32 row, S32 col);
-    void renderAll();
-    void updateMinesRemainingText();
-    void updateTimerText();
-    void updateBestText();
     void setStatus(const std::string& text);
     void playSound(const char* settingsName);
+    std::string bestLabel() const;
 
     void loadBestTimes();
     void saveBestTimes();
@@ -115,26 +105,19 @@ private:
     S32 mMineCount = 10;
     S32 mFlagCount = 0;
     S32 mRevealedCount = 0;
-    S32 mExplodedIdx = -1; // which mine (flat index) ended the game, for the red-tint cell
+    S32 mExplodedIdx = -1; // which mine (flat index) ended the game, for the red cell
 
     bool mMinesPlaced = false; // mines are placed lazily, excluding whichever cell is clicked first
     bool mGameOver = true;
     bool mTiming = false;
     F32 mElapsedSeconds = 0.0f;
 
-    std::vector<Cell> mGrid;              // flat, row*mCols+col
-    std::vector<LLButton*> mCellButtons;  // flat, parallel to mGrid - rebuilt every rebuildGrid()
+    std::vector<Cell> mGrid;   // flat, row*mCols+col
 
     std::map<std::string, F32> mBestTimes; // key = "<size>_<difficulty>", seconds, absent = no best yet
 
-    LLPanel* mGridPanel = nullptr;
-    LLTextBox* mStatusText = nullptr;
-    LLTextBox* mMinesText = nullptr;
-    LLTextBox* mTimerText = nullptr;
-    LLTextBox* mBestText = nullptr;
-    LLButton* mSizeBtn = nullptr;
-    LLButton* mDifficultyBtn = nullptr;
-    LLButton* mNewGameBtn = nullptr;
+    std::string mStatus;
+    KVMinesweeperView* mView = nullptr;
 };
 
 #endif // LL_KVMINESWEEPER_H

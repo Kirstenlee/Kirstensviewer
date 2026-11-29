@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="queue" title="RÉINITIALISER LES PROGRÈS">
 	<floater.string name="Starting">
 		Lancement de [START] sur [COUNT] objets.
@@ -21,5 +21,5 @@
 	<floater.string name="LoadingObjInv">
 		Chargement de l’inventaire pour : [OBJECT_NAME]
 	</floater.string>
-	<button label="Fermer" label_selected="Fermer" name="close"/>
-</floater>
+	<button label="Fermer" label_selected="Fermer" name="close" />
+<floater.string name="SkippingIncompatibleScript">Script « [SCRIPT_NAME] » ignoré (recompilation en [TARGET] impossible)</floater.string></floater>

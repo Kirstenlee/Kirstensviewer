@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="notification" title="CONSOLE DI NOTIFICA"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="notification" title="CONSOLE DI NOTIFICA"><text_editor name="payload">Attendi...</text_editor><combo_box name="response" label="Risposta" /></floater>

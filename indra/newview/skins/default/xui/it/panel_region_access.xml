@@ -39,19 +39,19 @@
 			<button label="Aggiungi..." name="add_allowed_group_btn"/>
 			<button label="Rimuovi..." name="remove_allowed_group_btn"/>
 		</panel>
-		<panel label="ESPULSI" name="banned_panel">
+		<panel label="BANDITI" name="banned_panel">
 			<panel label="top_panel" name="banned_search_panel">
-				<filter_editor label="Cerca agenti espulsi" name="banned_search_input"/>
+				<filter_editor label="Cerca agenti banditi" name="banned_search_input"/>
 				<button label="Copia" name="copy_banned_list_btn"/>
 			</panel>
 			<text name="ban_resident_label">
-				Sempre espulsi:
+				Sempre banditi:
 			</text>
 			<name_list name="banned_avatar_name_list">
 				<columns label="Nome" name="name"/>
 				<columns label="Ultima data di accesso" name="last_login_date"/>
-				<columns label="Data espulsione" name="ban_date"/>
-				<columns label="Espulso da" name="bannedby"/>
+				<columns label="Data del bando" name="ban_date"/>
+				<columns label="Bandito da" name="bannedby"/>
 			</name_list>
 			<button label="Aggiungi..." name="add_banned_avatar_btn"/>
 			<button label="Rimuovi..." name="remove_banned_avatar_btn"/>

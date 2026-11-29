@@ -9,7 +9,7 @@
 	</combo_box>
 	<spinner label="Szer. x Wys." name="local_snapshot_width" />
 	<check_box label="Zachowaj proporcje" name="local_keep_aspect_check" />
-	<combo_box name="local_format_combo">
+	<combo_box name="local_format_combo" label="Format">
 		<combo_box.item label="PNG (bezstratny)" name="PNG" />
 		<combo_box.item label="BMP (bezstratny)" name="BMP" />
 	</combo_box>
@@ -19,4 +19,4 @@
 		<flyout_button.item label="Zapisz" name="save_item" />
 		<flyout_button.item label="Zapisz jako..." name="saveas_item" />
 	</flyout_button>
-</panel>
+<text name="local_format_label">Format:</text></panel>

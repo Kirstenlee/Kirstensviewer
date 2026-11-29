@@ -2,4 +2,4 @@
 <floater name="media_settings" title="USTAWIENIA MEDIÓW">
 	<button label="Anuluj" label_selected="Anuluj" name="Cancel" />
 	<button label="Zastosuj" label_selected="Zastosuj" name="Apply" />
-</floater>
+<button name="OK" label="Gotowe" label_selected="Gotowe" /></floater>

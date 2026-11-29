@@ -2921,14 +2921,47 @@ void LLInventoryGalleryItem::draw()
     {
         LLPanel::draw();
 
-        // Draw border
-        static LLUIColor menu_highlighted_color = LLUIColorTable::instance().getColor("MenuItemHighlightBgColor", LLColor4::white);;
-        static LLUIColor text_fg_tentative_color = LLUIColorTable::instance().getColor("TextFgTentativeColor", LLColor4::white);;
-        const LLColor4& border_color = mSelected ? menu_highlighted_color : text_fg_tentative_color;
-        LLRect border = mThumbnailCtrl->getRect();
-        border.mRight = border.mRight + 1;
-        border.mTop = border.mTop + 1;
-        dx_rect_2d(border, border_color, false);
+        if (mGallery && mGallery->isKVStyle())
+        {
+            // S24 frame: chamfered top left corner, accent when selected, violet for Library items
+            if (mKVLibrary < 0)
+            {
+                mKVLibrary = gInventory.isObjectDescendentOf(mUUID, gInventory.getLibraryRootFolderID()) ? 1 : 0;
+                if (mKVLibrary == 1)
+                {
+                    mNameText->setReadOnlyColor(LLColor4(0.804f, 0.737f, 1.f, 1.f));
+                }
+            }
+            LLColor4 col = (mKVLibrary == 1) ? LLColor4(0.717f, 0.608f, 1.f, 1.f) : LLColor4(0.6f, 0.65f, 0.73f, 0.55f);
+            if (mSelected)
+            {
+                col = (mKVLibrary == 1) ? col : LLColor4(0.353f, 0.82f, 1.f, 1.f);
+            }
+            LLRect r = mThumbnailCtrl->getRect();
+            r.mRight += 1;
+            r.mTop += 1;
+            const S32 c = 8;
+            for (S32 i = 0; i < (mSelected ? 2 : 1); ++i)
+            {
+                const S32 l = r.mLeft - i, b = r.mBottom - i, rt = r.mRight + i, t = r.mTop + i;
+                dx_line_2d(l, b, rt, b, col);
+                dx_line_2d(rt, b, rt, t, col);
+                dx_line_2d(rt, t, l + c, t, col);
+                dx_line_2d(l + c, t, l, t - c, col);
+                dx_line_2d(l, t - c, l, b, col);
+            }
+        }
+        else
+        {
+            // Draw border
+            static LLUIColor menu_highlighted_color = LLUIColorTable::instance().getColor("MenuItemHighlightBgColor", LLColor4::white);;
+            static LLUIColor text_fg_tentative_color = LLUIColorTable::instance().getColor("TextFgTentativeColor", LLColor4::white);;
+            const LLColor4& border_color = mSelected ? menu_highlighted_color : text_fg_tentative_color;
+            LLRect border = mThumbnailCtrl->getRect();
+            border.mRight = border.mRight + 1;
+            border.mTop = border.mTop + 1;
+            dx_rect_2d(border, border_color, false);
+        }
     }
 }
 
@@ -3245,6 +3278,7 @@ bool LLInventoryGallery::baseHandleDragAndDrop(LLUUID dest_id, bool drop,
         case DAD_GESTURE:
         case DAD_MESH:
         case DAD_SETTINGS:
+        case DAD_MATERIAL:
             accepted = dragItemIntoFolder(dest_id, inv_item, drop, tooltip_msg, true);
             if (accepted && drop)
             {

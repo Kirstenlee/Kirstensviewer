@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="avatarpicker" title="WYBIERZ REZYDENTA">
 	<floater.string name="not_found">
-		&apos;[TEXT]&apos; nie zostało odnalezione
+		'[TEXT]' nie zostało odnalezione
 	</floater.string>
 	<floater.string name="no_one_near">
 		Nikogo w pobliżu
@@ -49,4 +49,4 @@
 		</panel>
 	</tab_container>
 	<button label="Anuluj" label_selected="Anuluj" name="cancel_btn" />
-</floater>
+<floater.string name="not_found_text">Nie znaleziono Rezydenta.</floater.string><button name="ok_btn" label="Gotowe" label_selected="Gotowe" /></floater>

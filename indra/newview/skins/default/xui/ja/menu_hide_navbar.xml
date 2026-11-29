@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="hide_navbar_menu">
-	<menu_item_check label="ナビゲーションバーとお気に入りバーを表示" name="ShowNavbarNavigationPanel"/>
-	<menu_item_check label="「場所」のミニフィールドを表示" name="ShowMiniLocationPanel"/>
-</menu>
+	<menu_item_check label="ナビゲーションバーとお気に入りバーを表示" name="ShowNavbarNavigationPanel" />
+<menu_item_check name="TopBarDocked" label="固定バー" /><menu_item_check name="TopBarFloating" label="フローティングガラスバー" /><menu_item_check name="TopBarPill" label="ピル型" /><menu_item_check name="TopBarFavorites" label="バーにお気に入りを表示" /><menu_item_check name="TopBarAnimate" label="バーのアニメーション" /><menu name="TopBarColour" label="バーの色"><menu_item_check name="TopBarColourAuto" label="自動" /><menu_item_check name="TopBarColourAmber" label="アンバー" /><menu_item_check name="TopBarColourGreen" label="緑" /><menu_item_check name="TopBarColourMagenta" label="マゼンタ" /><menu_item_check name="TopBarColourMono" label="モノクロ" /></menu></menu>

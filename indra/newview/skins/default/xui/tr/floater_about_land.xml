@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="floaterland" title="ARAZİ HAKKINDA">
 	<floater.string name="maturity_icon_general">
-		&quot;Parcel_PG_Dark&quot;
+		"Parcel_PG_Dark"
 	</floater.string>
 	<floater.string name="maturity_icon_moderate">
-		&quot;Parcel_M_Dark&quot;
+		"Parcel_M_Dark"
 	</floater.string>
 	<floater.string name="maturity_icon_adult">
-		&quot;Parcel_R_Dark&quot;
+		"Parcel_R_Dark"
 	</floater.string>
 	<floater.string name="Hours">
 		[HOURS] sa
@@ -98,10 +98,10 @@
 			<text name="Group:">
 				Grup:
 			</text>
-			<button label="Ayarla" name="Set..."/>
-			<check_box label="Gruba Devretmeye İzin Ver" name="check deed" tool_tip="Bir gurup görevlisi bu araziyi gruba devredebilir, bu nedenle grubun arazi tahsisiyle desteklenecektir."/>
-			<button label="Devret" name="Deed..." tool_tip="Sadece eğer seçilen grupta bir görevliyseniz arazi devredebilirsiniz."/>
-			<check_box label="Sahip Devirle Katkıda Bulunur" name="check contrib" tool_tip="Arazi gruba devredildiği zaman önceki sahip bunu desteklemek için yeterli miktarda arazi tahsisiyle katkıda bulunur."/>
+			<button label="Ayarla" name="Set..." />
+			<check_box label="Gruba Devretmeye İzin Ver" name="check deed" tool_tip="Bir gurup görevlisi bu araziyi gruba devredebilir, bu nedenle grubun arazi tahsisiyle desteklenecektir." />
+			<button label="Devret" name="Deed..." tool_tip="Sadece eğer seçilen grupta bir görevliyseniz arazi devredebilirsiniz." />
+			<check_box label="Sahip Devirle Katkıda Bulunur" name="check contrib" tool_tip="Arazi gruba devredildiği zaman önceki sahip bunu desteklemek için yeterli miktarda arazi tahsisiyle katkıda bulunur." />
 			<text name="For Sale:">
 				Satılık:
 			</text>
@@ -111,7 +111,7 @@
 			<text name="For Sale: Price L$[PRICE].">
 				Fiyat: L$[PRICE] (L$[PRICE_PER_SQM]/m²)
 			</text>
-			<button label="Araziyi Sat" name="Sell Land..."/>
+			<button label="Araziyi Sat" name="Sell Land..." />
 			<text name="For sale to">
 				Şu Alıcıya Satılık: [BUYER]
 			</text>
@@ -121,7 +121,7 @@
 			<text name="Selling with no objects in parcel.">
 				Nesneler satışa dahil değildir
 			</text>
-			<button label="Arazi Satışını İptal Et" label_selected="Arazi Satışını İptal Et" name="Cancel Land Sale"/>
+			<button label="Arazi Satışını İptal Et" label_selected="Arazi Satışını İptal Et" name="Cancel Land Sale" />
 			<text name="Claimed:">
 				Alındı:
 			</text>
@@ -140,13 +140,13 @@
 			<text name="DwellText">
 				Yükleniyor...
 			</text>
-			<button label="Arazi Satın Al" name="Buy Land..."/>
-			<button label="Linden Satışı" name="Linden Sale..." tool_tip="Arazinin sahip olunması, içeriğinin ayarlanması ve ihaleye çıkmamış olması gerekir"/>
-			<button label="Komut Dosyası Bilgileri" name="Scripts..."/>
-			<button label="Grup İçin Satın Al" name="Buy For Group..."/>
-			<button label="Geçiş Hakkı Satın Al" name="Buy Pass..." tool_tip="Geçiş hakkı bu araziye geçici erişiminizi sağlar."/>
-			<button label="Araziyi Terket" name="Abandon Land..."/>
-			<button label="Araziyi Geri Kazan" name="Reclaim Land..."/>
+			<button label="Arazi Satın Al" name="Buy Land..." />
+			<button label="Linden Satışı" name="Linden Sale..." tool_tip="Arazinin sahip olunması, içeriğinin ayarlanması ve ihaleye çıkmamış olması gerekir" />
+			<button label="Komut Dosyası Bilgileri" name="Scripts..." />
+			<button label="Grup İçin Satın Al" name="Buy For Group..." />
+			<button label="Geçiş Hakkı Satın Al" name="Buy Pass..." tool_tip="Geçiş hakkı bu araziye geçici erişiminizi sağlar." />
+			<button label="Araziyi Terket" name="Abandon Land..." />
+			<button label="Araziyi Geri Kazan" name="Reclaim Land..." />
 		</panel>
 		<panel label="SÖZLEŞME" name="land_covenant_panel">
 			<panel.string name="can_resell">
@@ -244,24 +244,24 @@
 			<text name="owner_objects_text">
 				[COUNT]
 			</text>
-			<button label="Göster" label_selected="Göster" name="ShowOwner"/>
-			<button label="İade Et" name="ReturnOwner..." tool_tip="Nesneleri sahiplerine iade et."/>
+			<button label="Göster" label_selected="Göster" name="ShowOwner" />
+			<button label="İade Et" name="ReturnOwner..." tool_tip="Nesneleri sahiplerine iade et." />
 			<text name="Set to group:">
 				Gruba ayarı:
 			</text>
 			<text name="group_objects_text">
 				[COUNT]
 			</text>
-			<button label="Göster" label_selected="Göster" name="ShowGroup"/>
-			<button label="İade Et" name="ReturnGroup..." tool_tip="Nesneleri sahiplerine iade et."/>
+			<button label="Göster" label_selected="Göster" name="ShowGroup" />
+			<button label="İade Et" name="ReturnGroup..." tool_tip="Nesneleri sahiplerine iade et." />
 			<text name="Owned by others:">
 				Başkalarının mülkiyetinde:
 			</text>
 			<text name="other_objects_text">
 				[COUNT]
 			</text>
-			<button label="Göster" label_selected="Göster" name="ShowOther"/>
-			<button label="İade Et" name="ReturnOther..." tool_tip="Nesneleri sahiplerine iade et."/>
+			<button label="Göster" label_selected="Göster" name="ShowOther" />
+			<button label="İade Et" name="ReturnOther..." tool_tip="Nesneleri sahiplerine iade et." />
 			<text name="Selected / sat upon:">
 				Seçilen / üzerine oturulan:
 			</text>
@@ -274,13 +274,13 @@
 			<text name="Object Owners:">
 				Nesne Sahipleri:
 			</text>
-			<button name="Refresh List" tool_tip="Nesne Listesini Yenile"/>
-			<button label="Nesneleri İade Et" name="Return objects..."/>
+			<button name="Refresh List" tool_tip="Nesne Listesini Yenile" />
+			<button label="Nesneleri İade Et" name="Return objects..." />
 			<name_list name="owner list">
-				<name_list.columns label="Tür" name="type"/>
-				<name_list.columns label="Ad" name="name"/>
-				<name_list.columns label="Sayım" name="count"/>
-				<name_list.columns label="En son" name="mostrecent"/>
+				<name_list.columns label="Tür" name="type" />
+				<name_list.columns label="Ad" name="name" />
+				<name_list.columns label="Sayım" name="count" />
+				<name_list.columns label="En son" name="mostrecent" />
 			</name_list>
 		</panel>
 		<panel label="SEÇENEKLER" name="land_options_panel">
@@ -321,117 +321,117 @@ Sadece büyük parseller aramada görünür.
 			<text name="allow_label0">
 				Uçma:
 			</text>
-			<check_box label="Herkes" name="check fly" tool_tip="İşaretliyse Sakinler arazinizden uçabilir. İşaretli değilse, sadece arazinize ve arazinizin üzerinde uçabilir."/>
+			<check_box label="Herkes" name="check fly" tool_tip="İşaretliyse Sakinler arazinizden uçabilir. İşaretli değilse, sadece arazinize ve arazinizin üzerinde uçabilir." />
 			<text name="allow_label2">
 				İnşa Et:
 			</text>
-			<check_box label="Herkes" name="edit objects check" tool_tip="İşaretlendiğinde, Sakinler arazinizde nesneler oluşturabilir ve nesneleri canlandırabilir."/>
-			<check_box label="Grup" name="edit group objects check" tool_tip="İşaretlendiğinde, parsel grubu üyeleri arazinizde nesneler oluşturabilir ve nesneleri canlandırabilir."/>
+			<check_box label="Herkes" name="edit objects check" tool_tip="İşaretlendiğinde, Sakinler arazinizde nesneler oluşturabilir ve nesneleri canlandırabilir." />
+			<check_box label="Grup" name="edit group objects check" tool_tip="İşaretlendiğinde, parsel grubu üyeleri arazinizde nesneler oluşturabilir ve nesneleri canlandırabilir." />
 			<text name="allow_label3">
 				Nesne Girişi:
 			</text>
-			<check_box label="Herkes" name="all object entry check" tool_tip="İşaretlendiğinde, Sakinler mevcut nesneleri diğer parsellerden bu parsele taşıyabilir."/>
-			<check_box label="Grup" name="group object entry check" tool_tip="İşaretlendiğinde, parsel grubu üyeleri mevcut nesneleri diğer parsellerden bu parsele taşıyabilir."/>
+			<check_box label="Herkes" name="all object entry check" tool_tip="İşaretlendiğinde, Sakinler mevcut nesneleri diğer parsellerden bu parsele taşıyabilir." />
+			<check_box label="Grup" name="group object entry check" tool_tip="İşaretlendiğinde, parsel grubu üyeleri mevcut nesneleri diğer parsellerden bu parsele taşıyabilir." />
 			<text name="allow_label4">
 				Komut Dosyalarını Çalıştır:
 			</text>
-			<check_box label="Herkes" name="check other scripts" tool_tip="İşaretlendiğinde, Sakinler parselinizde aksesuarlar dahil olmak üzere komut dosyalarını çalıştırabilir."/>
-			<check_box label="Grup" name="check group scripts" tool_tip="İşaretlendiğinde, parsel grubu üyeleri parselinizde aksesuarlar dahil olmak üzere komut dosyalarını çalıştırabilir."/>
-			<check_box label="Güvenli (hasar yok)" name="check safe" tool_tip="İşaretliyse, araziyi Güvenli moda getirerek hasar çarpışmasını etkinsizleştirir İşaretli değilse hasar çarpışması etkinleşir."/>
-			<check_box label="İtme Yok" name="PushRestrictCheck" tool_tip="Komut dosyalarının itmesini önler Bu seçeneğin işaretlenmesi arazinizdeki bozucu davranışları önlemeye yardımcı olabilir."/>
-			<check_box label="Konumu Arama sonuçlarında göster (L$30/hafta)" name="ShowDirectoryCheck" tool_tip="Arama sonuçlarında bu parsel görünsün"/>
+			<check_box label="Herkes" name="check other scripts" tool_tip="İşaretlendiğinde, Sakinler parselinizde aksesuarlar dahil olmak üzere komut dosyalarını çalıştırabilir." />
+			<check_box label="Grup" name="check group scripts" tool_tip="İşaretlendiğinde, parsel grubu üyeleri parselinizde aksesuarlar dahil olmak üzere komut dosyalarını çalıştırabilir." />
+			<check_box label="Güvenli (hasar yok)" name="check safe" tool_tip="İşaretliyse, araziyi Güvenli moda getirerek hasar çarpışmasını etkinsizleştirir İşaretli değilse hasar çarpışması etkinleşir." />
+			<check_box label="İtme Yok" name="PushRestrictCheck" tool_tip="Komut dosyalarının itmesini önler Bu seçeneğin işaretlenmesi arazinizdeki bozucu davranışları önlemeye yardımcı olabilir." />
+			<check_box label="Konumu Arama sonuçlarında göster (L$30/hafta)" name="ShowDirectoryCheck" tool_tip="Arama sonuçlarında bu parsel görünsün" />
 			<combo_box name="land category">
-				<combo_box.item label="Herh. Bir Kategori" name="item0"/>
-				<combo_box.item label="Linden Konumu" name="item1"/>
-				<combo_box.item label="Sanat ve Kültür" name="item3"/>
-				<combo_box.item label="İş" name="item4"/>
-				<combo_box.item label="Eğitim" name="item5"/>
-				<combo_box.item label="Oyun" name="item6"/>
-				<combo_box.item label="Uğrak Mekan" name="item7"/>
-				<combo_box.item label="Yeni Gelenlere Yardım Sunan" name="item8"/>
-				<combo_box.item label="Park ve Doğa" name="item9"/>
-				<combo_box.item label="Yerleşim" name="item10"/>
-				<combo_box.item label="Alışveriş" name="item11"/>
-				<combo_box.item label="Kiralık" name="item13"/>
-				<combo_box.item label="Diğer" name="item12"/>
+				<combo_box.item label="Herh. Bir Kategori" name="item0" />
+				<combo_box.item label="Linden Konumu" name="item1" />
+				<combo_box.item label="Sanat ve Kültür" name="item3" />
+				<combo_box.item label="İş" name="item4" />
+				<combo_box.item label="Eğitim" name="item5" />
+				<combo_box.item label="Oyun" name="item6" />
+				<combo_box.item label="Uğrak Mekan" name="item7" />
+				<combo_box.item label="Yeni Gelenlere Yardım Sunan" name="item8" />
+				<combo_box.item label="Park ve Doğa" name="item9" />
+				<combo_box.item label="Yerleşim" name="item10" />
+				<combo_box.item label="Alışveriş" name="item11" />
+				<combo_box.item label="Kiralık" name="item13" />
+				<combo_box.item label="Diğer" name="item12" />
 			</combo_box>
-			<check_box label="Orta Seviyede İçerik" name="MatureCheck" tool_tip=" "/>
+			<check_box label="Orta Seviyede İçerik" name="MatureCheck" tool_tip=" " />
 			<text name="Snapshot:">
 				Anlık Görüntü:
 			</text>
-			<texture_picker name="snapshot_ctrl" tool_tip="Bir resim seçmek için tıklayın"/>
+			<texture_picker name="snapshot_ctrl" tool_tip="Bir resim seçmek için tıklayın" />
 			<text name="allow_see_label" top="170">
 				Diğer parsellerdeki avatarlar bu parseldeki avatarları görebilir ve onlarla sohbet edebilir
 			</text>
-			<check_box label="Avatarları Gör" name="SeeAvatarsCheck" top="170" tool_tip="Diğer parsellerdeki avatarların bu parseldeki avatarları görmesine ve onlarla sohbet etmesine, sizin de onları görüp, onlarla sohbet etmenize imkan tanır."/>
+			<check_box label="Avatarları Gör" name="SeeAvatarsCheck" top="170" tool_tip="Diğer parsellerdeki avatarların bu parseldeki avatarları görmesine ve onlarla sohbet etmesine, sizin de onları görüp, onlarla sohbet etmenize imkan tanır." />
 			<text name="landing_point">
 				İniş Noktası: [LANDING]
 			</text>
-			<button label="Ayarla" label_selected="Ayarla" name="Set" tool_tip="İniş noktasını konukların geldiği yere ayarla. avatarınızın konumunu bu parselin içine ayarlar."/>
-			<button label="Temizle" label_selected="Temizle" name="Clear" tool_tip="İniş noktasını temizle"/>
+			<button label="Ayarla" label_selected="Ayarla" name="Set" tool_tip="İniş noktasını konukların geldiği yere ayarla. avatarınızın konumunu bu parselin içine ayarlar." />
+			<button label="Temizle" label_selected="Temizle" name="Clear" tool_tip="İniş noktasını temizle" />
 			<text name="Teleport Routing: ">
 				Işınlama Rotası:
 			</text>
 			<combo_box name="landing type" tool_tip="Işınlama Rotası -- arazinize ışınlamaları nasıl kullanacağınızı seçin">
-				<combo_box.item label="Engellenmiş" name="Blocked"/>
-				<combo_box.item label="İniş Noktası" name="LandingPoint"/>
-				<combo_box.item label="Herhangi bir yere" name="Anywhere"/>
+				<combo_box.item label="Engellenmiş" name="Blocked" />
+				<combo_box.item label="İniş Noktası" name="LandingPoint" />
+				<combo_box.item label="Herhangi bir yere" name="Anywhere" />
 			</combo_box>
 		</panel>
 		<panel label="ORTAM" name="land_media_panel">
 			<text name="with media:">
 				Tür:
 			</text>
-			<combo_box name="media type" tool_tip="URL&apos;nin bir film, web sayfası, ya da başka bir ortam olup olmadığını belirtin"/>
+			<combo_box name="media type" tool_tip="URL'nin bir film, web sayfası, ya da başka bir ortam olup olmadığını belirtin" />
 			<text name="at URL:">
 				Ana Sayfa:
 			</text>
-			<button label="Ayarla" name="set_media_url"/>
+			<button label="Ayarla" name="set_media_url" />
 			<text name="Description:">
 				Açıklama:
 			</text>
-			<line_editor name="url_description" tool_tip="Yazılar oyna/yükle düğmesinin yanında gösterilir"/>
+			<line_editor name="url_description" tool_tip="Yazılar oyna/yükle düğmesinin yanında gösterilir" />
 			<text name="Media texture:">
 				Doku Değiştir:
 			</text>
-			<texture_picker name="media texture" tool_tip="Bir resim seçmek için tıklayın"/>
+			<texture_picker name="media texture" tool_tip="Bir resim seçmek için tıklayın" />
 			<text name="replace_texture_help">
 				Bu dokuyu kullanan nesneler, oynat okuna bastıktan sonra filmi veya web sayfasını gösterecektir.  Farklı bir doku seçmek için pul resmi seçin.
 			</text>
-			<check_box label="Otomatik ölçekle" name="media_auto_scale" tool_tip="Bu seçeneğin işaretlenmesi bu parselin içeriğini otomatik olarak ölçeklendirecektir. Biraz yavaş ve görsel açıdan kalitesi biraz düşük olabilir, ancak başka doku ölçekleme veya ayarlama gerekmeyecektir."/>
+			<check_box label="Otomatik ölçekle" name="media_auto_scale" tool_tip="Bu seçeneğin işaretlenmesi bu parselin içeriğini otomatik olarak ölçeklendirecektir. Biraz yavaş ve görsel açıdan kalitesi biraz düşük olabilir, ancak başka doku ölçekleme veya ayarlama gerekmeyecektir." />
 			<text name="media_size" tool_tip="Web ortamını oluşturmak için boyutlandır, varsayılan için 0 bırak.">
 				Büyüklük:
 			</text>
-			<spinner name="media_size_width" tool_tip="Web ortamını oluşturmak için boyutlandır, varsayılan için 0 bırak."/>
-			<spinner name="media_size_height" tool_tip="Web ortamını oluşturmak için boyutlandır, varsayılan için 0 bırak."/>
+			<spinner name="media_size_width" tool_tip="Web ortamını oluşturmak için boyutlandır, varsayılan için 0 bırak." />
+			<spinner name="media_size_height" tool_tip="Web ortamını oluşturmak için boyutlandır, varsayılan için 0 bırak." />
 			<text name="pixels">
 				piksel
 			</text>
 			<text name="Options:">
 				Seçenklr.:
 			</text>
-			<check_box label="Döngü" name="media_loop" tool_tip="Ortamı döngüsel olarak oynat.  Ortamın oynatılması bittiğinde baştan tekrar başlayacaktır."/>
+			<check_box label="Döngü" name="media_loop" tool_tip="Ortamı döngüsel olarak oynat.  Ortamın oynatılması bittiğinde baştan tekrar başlayacaktır." />
 		</panel>
 		<panel label="SES" name="land_audio_panel">
 			<text name="MusicURL:">
-				Müzik URL&apos;si:
+				Müzik URL'si:
 			</text>
 			<text name="Sound:">
 				Ses:
 			</text>
-			<check_box label="Mimik ve nesne seslerini bu parselle sınırla" name="check sound local"/>
+			<check_box label="Mimik ve nesne seslerini bu parselle sınırla" name="check sound local" />
 			<text name="Avatar Sounds:">
 				Avatar Sesleri:
 			</text>
-			<check_box label="Herkes" name="all av sound check"/>
-			<check_box label="Grup" name="group av sound check"/>
+			<check_box label="Herkes" name="all av sound check" />
+			<check_box label="Grup" name="group av sound check" />
 			<text name="Voice settings:">
 				Sesli:
 			</text>
-			<check_box label="Sesi Etkinleştir" name="parcel_enable_voice_channel"/>
-			<check_box label="Sesi Etkinleştir (Gayrimenkul tarafından belirlenir)" name="parcel_enable_voice_channel_is_estate_disabled"/>
-			<check_box label="Sesi bu parselle sınırla" name="parcel_enable_voice_channel_local"/>
-		</panel>
+			<check_box label="Sesi Etkinleştir" name="parcel_enable_voice_channel" />
+			<check_box label="Sesi Etkinleştir (Gayrimenkul tarafından belirlenir)" name="parcel_enable_voice_channel_is_estate_disabled" />
+			<check_box label="Sesi bu parselle sınırla" name="parcel_enable_voice_channel_local" />
+		<text name="media">Medya:</text><check_box name="obscure_moap" label="MOAP'ı bu parselle sınırla" tool_tip="Parselin dışındaki bir prim üzerinde bulunan medya, bu parselin içindeki bir avatar için otomatik oynatılmamalıdır; tersi de geçerlidir." /></panel>
 		<panel label="ERİŞİM" name="land_access_panel">
 			<panel.string name="access_estate_defined">
 				(Gayrimenkul tarafından tanımlanır)
@@ -439,17 +439,17 @@ Sadece büyük parseller aramada görünür.
 			<panel.string name="estate_override">
 				Bu seçeneklerden biri veya daha fazlası gayrimenkul düzeyinde ayarlanır
 			</panel.string>
-			<check_box label="Herkes ziyaret edebilir (Bunun işaretinin kaldırılması yasaklama çizgileri oluşturacaktır)" name="public_access"/>
-			<check_box label="18 yaşından büyük olmalıdır [ESTATE_AGE_LIMIT]" name="limit_age_verified" tool_tip="Sakinlerin bu parsele erişebilmesi için 18 veya üzeri bir yaşta olmaları gerekir. Daha fazla bilgi için [SUPPORT_SITE] adresini ziyaret edin."/>
-			<check_box label="Dosyadaki ödeme bilgisine sahip olmalıdır [ESTATE_PAYMENT_LIMIT]" name="limit_payment" tool_tip="Sakinlerin bu parsele erişebilmesi için ödeme bilgilerinin kayıtlı olması gerekir.  Daha fazla bilgi için [SUPPORT_SITE] adresini ziyaret edin."/>
-			<check_box label="[GROUP] grubuna kısıtlama olmadan izin ver" name="GroupCheck" tool_tip="Genel sekmesinde grup ayarla."/>
-			<check_box label="Geçiş haklr. şuna sat:" name="PassCheck" tool_tip="Bu parsele geçici erişim verir"/>
+			<check_box label="Herkes ziyaret edebilir (Bunun işaretinin kaldırılması yasaklama çizgileri oluşturacaktır)" name="public_access" />
+			<check_box label="18 yaşından büyük olmalıdır [ESTATE_AGE_LIMIT]" name="limit_age_verified" tool_tip="Sakinlerin bu parsele erişebilmesi için 18 veya üzeri bir yaşta olmaları gerekir. Daha fazla bilgi için [SUPPORT_SITE] adresini ziyaret edin." />
+			<check_box label="Dosyadaki ödeme bilgisine sahip olmalıdır [ESTATE_PAYMENT_LIMIT]" name="limit_payment" tool_tip="Sakinlerin bu parsele erişebilmesi için ödeme bilgilerinin kayıtlı olması gerekir.  Daha fazla bilgi için [SUPPORT_SITE] adresini ziyaret edin." />
+			<check_box label="[GROUP] grubuna kısıtlama olmadan izin ver" name="GroupCheck" tool_tip="Genel sekmesinde grup ayarla." />
+			<check_box label="Geçiş haklr. şuna sat:" name="PassCheck" tool_tip="Bu parsele geçici erişim verir" />
 			<combo_box name="pass_combo">
-				<combo_box.item label="Herkes" name="Anyone"/>
-				<combo_box.item label="Grup" name="Group"/>
+				<combo_box.item label="Herkes" name="Anyone" />
+				<combo_box.item label="Grup" name="Group" />
 			</combo_box>
-			<spinner label="L$ olarak Fiyat:" name="PriceSpin"/>
-			<spinner label="Erişim saatleri:" name="HoursSpin"/>
+			<spinner label="L$ olarak Fiyat:" name="PriceSpin" />
+			<spinner label="Erişim saatleri:" name="HoursSpin" />
 			<text name="OwnerLimited">
 				(Gayrimenkul sahibi, bu seçimleri kısıtlamış olabilir)
 			</text>
@@ -457,23 +457,25 @@ Sadece büyük parseller aramada görünür.
 				<text label="Her Zaman İzin Ver" name="AllowedText">
 					Her zaman izin verilen ([COUNT], maks. [MAX])
 				</text>
-				<name_list name="AccessList" tool_tip="([LISTED] listeli, [MAX] maksimum)"/>
-				<button label="Ekle" name="add_allowed"/>
-				<button label="Kaldır" label_selected="Kaldır" name="remove_allowed"/>
+				<name_list name="AccessList" tool_tip="([LISTED] listeli, [MAX] maksimum)" />
+				<button label="Ekle" name="add_allowed" />
+				<button label="Kaldır" label_selected="Kaldır" name="remove_allowed" />
 			</panel>
 			<panel name="Banned_layout_panel">
 				<text label="Yasakla" name="BanCheck">
-					Engellenen ([COUNT], maks. [MAX])
+					Yasaklı ([COUNT], maks. [MAX])
 				</text>
 				<name_list name="BannedList" tool_tip="([LISTED] listeli, [MAX] maksimum)">
-					<columns label="Ad" name="name"/>
-					<columns label="Süre" name="duration"/>
+					<columns label="Ad" name="name" />
+					<columns label="Süre" name="duration" />
 				</name_list>
-				<button label="Ekle" name="add_banned"/>
-				<button label="Kaldır" label_selected="Kaldır" name="remove_banned"/>
+				<button label="Ekle" name="add_banned" />
+				<button label="Kaldır" label_selected="Kaldır" name="remove_banned" />
 			</panel>
-		</panel>
-		<panel label="DENEYİMLER" name="land_experiences_panel"/>
-		<panel label="ORTAM" name="land_environment_panel"/>
+		<layout_stack name="access_stack"><layout_panel name="Allowed_layout_panel"><button name="add_allowed" label="Ekle" /><button name="remove_allowed" label="Kaldır" label_selected="Kaldır" /><text name="AllowedText" label="Her Zaman İzin Ver">Her zaman izinli ([COUNT], en fazla [MAX])</text><name_list name="AccessList" tool_tip="([LISTED] listede, en fazla [MAX])" /></layout_panel><layout_panel name="Banned_layout_panel"><text name="BanCheck" label="Yasakla">
+                Yasaklı ([COUNT], maks. [MAX])
+            </text><name_list name="BannedList" tool_tip="([LISTED] listede, en fazla [MAX])"><columns name="name" label="Ad" /><columns name="duration" label="Süre" /></name_list><button name="add_banned" label="Ekle" /><button name="remove_banned" label="Kaldır" label_selected="Kaldır" /></layout_panel></layout_stack></panel>
+		<panel label="DENEYİMLER" name="land_experiences_panel" />
+		<panel label="ORTAM" name="land_environment_panel" />
 	</tab_container>
 </floater>

@@ -1,8 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<!--
-  Not can_close / no title to avoid window chrome
-  Single instance - only have one at a time, recycle it each spawn
--->
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="inspect_object">
 	<string name="Creator">
 		От [CREATOR]
@@ -11,9 +7,7 @@
 		От [CREATOR]
 Владелец [OWNER]
 	</string>
-	<string name="Price">
-		L$[AMOUNT]
-	</string>
+	<string name="Price">L$[AMOUNT]</string>
 	<string name="PriceFree">
 		Бесплатно!
 	</string>
@@ -30,15 +24,15 @@
 	<text name="price_text">
 		L$30,000
 	</text>
-	<icon name="secure_browsing" tool_tip="Безопасный просмотр"/>
+	<icon name="secure_browsing" tool_tip="Безопасный просмотр" />
 	<text name="object_media_url">
 		http://www.superdupertest.com
 	</text>
-	<button label="Купить" name="buy_btn"/>
-	<button label="Заплатить" name="pay_btn"/>
-	<button label="Взять копию" name="take_free_copy_btn"/>
-	<button label="Коснуться" name="touch_btn"/>
-	<button label="Сесть" name="sit_btn"/>
-	<button label="Открыто" name="open_btn"/>
-	<button label="Больше" name="more_info_btn"/>
+	<button label="Купить" name="buy_btn" />
+	<button label="Заплатить" name="pay_btn" />
+	<button label="Взять копию" name="take_free_copy_btn" />
+	<button label="Коснуться" name="touch_btn" />
+	<button label="Сесть" name="sit_btn" />
+	<button label="Открыто" name="open_btn" />
+	<button label="Больше" name="more_info_btn" />
 </floater>

@@ -6,15 +6,77 @@
 #include "hbxxh.h"
 #include "lluuid.h"
 #include <algorithm>
+#include <chrono>
 #include <d3dcompiler.h>
+#include <d3d11shader.h>
 #include <fstream>
 #include <regex>
 #include <vector>
 
 bool DXShader::sShaderCacheEnabled = false;
+bool DXShader::sAuditEnabled = false;
+std::atomic<uint32_t> DXShader::sCompileCount{ 0 };
+std::atomic<uint64_t> DXShader::sCompileMicros{ 0 };
 
 namespace
 {
+    // [S24] audit mode only: dumps the final source and appends one CSV row of compile time and the compiled
+    // shader's statistics (D3D reflection), so shaders can be compared on real numbers
+    void auditRecord(const std::string& source, const std::string& debugName, const char* target, ID3DBlob* blob,
+        double compile_ms, size_t warnings_total, size_t warnings_logged)
+    {
+        static U32 sIndex = 0;
+        static bool sHeaderWritten = false;
+
+        const std::string dir = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "shader_audit");
+        LLFile::mkdir(dir);
+
+        std::string sanitized = debugName;
+        for (auto& c : sanitized)
+        {
+            if (!isalnum((unsigned char)c)) c = '_';
+        }
+        char prefix[16];
+        snprintf(prefix, sizeof(prefix), "%04u_", ++sIndex);
+        const std::string file = std::string(prefix) + sanitized + "_" + target + ".hlsl";
+        {
+            std::ofstream out(gDirUtilp->add(dir, file).c_str());
+            if (out)
+            {
+                out << source;
+            }
+        }
+
+        D3D11_SHADER_DESC d = {};
+        ID3D11ShaderReflection* refl = nullptr;
+        if (SUCCEEDED(D3DReflect(blob->GetBufferPointer(), blob->GetBufferSize(), IID_ID3D11ShaderReflection, (void**)&refl)) && refl)
+        {
+            refl->GetDesc(&d);
+            refl->Release();
+        }
+
+        const std::string csv_path = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "shader_audit.csv");
+        std::ofstream csv(csv_path.c_str(), sHeaderWritten ? std::ios::app : std::ios::trunc);
+        if (csv)
+        {
+            if (!sHeaderWritten)
+            {
+                csv << "file,name,target,source_bytes,compile_ms,instructions,temp_regs,float_ops,int_ops,uint_ops,"
+                       "tex_normal,tex_load,tex_comp,tex_bias,tex_grad,static_flow,dynamic_flow,array_ops,macro_ops,"
+                       "warnings_total,warnings_logged\n";
+                sHeaderWritten = true;
+            }
+            std::string name = debugName;
+            std::replace(name.begin(), name.end(), ',', ';');
+            csv << file << "," << name << "," << target << "," << source.size() << "," << compile_ms << ","
+                << d.InstructionCount << "," << d.TempRegisterCount << "," << d.FloatInstructionCount << ","
+                << d.IntInstructionCount << "," << d.UintInstructionCount << "," << d.TextureNormalInstructions << ","
+                << d.TextureLoadInstructions << "," << d.TextureCompInstructions << "," << d.TextureBiasInstructions << ","
+                << d.TextureGradientInstructions << "," << d.StaticFlowControlCount << "," << d.DynamicFlowControlCount << ","
+                << d.ArrayInstructionCount << "," << d.MacroInstructionCount << "," << warnings_total << "," << warnings_logged << "\n";
+        }
+    }
+
     bool compileHLSL(const std::string& source, const std::string& debugName, const char* entry_point, const char* target, ID3DBlob** out_blob)
     {
         ID3DBlob* error_blob = nullptr;
@@ -27,6 +89,7 @@ namespace
         flags |= D3DCOMPILE_OPTIMIZATION_LEVEL3;
 #endif
 
+        const auto compile_start = std::chrono::steady_clock::now();
         HRESULT hr = D3DCompile(
             source.c_str(), source.size(),
             debugName.c_str(),
@@ -34,6 +97,9 @@ namespace
             entry_point, target,
             flags, 0,
             out_blob, &error_blob);
+        DXShader::sCompileMicros.fetch_add((uint64_t)std::chrono::duration_cast<std::chrono::microseconds>(
+            std::chrono::steady_clock::now() - compile_start).count(), std::memory_order_relaxed);
+        DXShader::sCompileCount.fetch_add(1, std::memory_order_relaxed);
 
         if (FAILED(hr))
         {
@@ -68,6 +134,8 @@ namespace
             return false;
         }
 
+        size_t warnings_total = 0;
+        size_t warnings_logged = 0;
         if (error_blob)
         {
             // S24: X3557 ("loop only executes for N iteration(s), forcing loop to
@@ -80,6 +148,10 @@ namespace
             // effect on compilation itself.
             std::string warnings = (const char*)error_blob->GetBufferPointer();
             error_blob->Release();
+            for (size_t p = warnings.find("warning"); p != std::string::npos; p = warnings.find("warning", p + 7))
+            {
+                ++warnings_total;
+            }
 
             std::string filtered;
             size_t line_start = 0;
@@ -95,6 +167,10 @@ namespace
                 line_start = line_end + 1;
             }
 
+            for (size_t p = filtered.find("warning"); p != std::string::npos; p = filtered.find("warning", p + 7))
+            {
+                ++warnings_logged;
+            }
             if (!filtered.empty())
             {
                 // Non-fatal warnings only - compile still succeeded. Untagged
@@ -120,6 +196,11 @@ namespace
             }
         }
 
+        if (DXShader::sAuditEnabled)
+        {
+            const double compile_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - compile_start).count();
+            auditRecord(source, debugName, target, *out_blob, compile_ms, warnings_total, warnings_logged);
+        }
         return true;
     }
 
@@ -217,6 +298,10 @@ namespace
 
 bool DXShader::isCacheEligible(const std::string& debugName)
 {
+    if (sAuditEnabled)
+    {
+        return false; // the audit needs every shader to really compile
+    }
     if (!sShaderCacheEnabled)
     {
         return false;
@@ -382,6 +467,12 @@ void DXShader::reflectConstants(const void* bytecode, size_t size)
             D3D11_SHADER_VARIABLE_DESC var_desc = {};
             if (var && SUCCEEDED(var->GetDesc(&var_desc)))
             {
+                // S24: a variable the compiled shader never reads cannot affect output; leaving it out of the map
+                // makes its setters no-ops, so changing it no longer marks the whole buffer dirty for a re-upload
+                if (!(var_desc.uFlags & D3D_SVF_USED))
+                {
+                    continue;
+                }
                 mConstants[var_desc.Name] = { var_desc.StartOffset, var_desc.Size };
             }
         }

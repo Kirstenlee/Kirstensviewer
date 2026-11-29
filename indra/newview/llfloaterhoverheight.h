@@ -47,6 +47,8 @@ public:
 
     /*virtual*/ void onClose(bool app_quitting);
     boost::signals2::connection mRegionChangedSlot;
+    // [S24] let go with the window: the setting outlives it, and is now written from the shape editor too
+    boost::signals2::scoped_connection mSettingSlot;
 };
 
 #endif

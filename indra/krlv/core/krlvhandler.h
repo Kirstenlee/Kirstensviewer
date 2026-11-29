@@ -270,10 +270,12 @@ struct KRlvInvEntry
 // is pure krlv-internal string/tree work once it has these primitives to
 // call. See krlv/behaviours/krlvsharedfolders.cpp and krlv/README.md.
 
-// Finds (or creates, mirroring S24's own AOEngine::tick() "#Kirstens"
-// pattern) the top-level "#RLV" folder. LLUUID::null if inventory isn't
-// usable yet.
+// Finds the top-level "#RLV" folder, never creating it. LLUUID::null if there
+// is none or inventory isn't usable yet.
 using KRlvGetSharedRootRequest = std::function<LLUUID()>;
+
+// [S24] Asks for the "#RLV" folder to be created. Creation is asynchronous.
+using KRlvCreateSharedRootRequest = std::function<void()>;
 
 // One level of a folder's direct children (categories AND items).
 using KRlvListFolderRequest = std::function<std::vector<KRlvInvEntry>(const LLUUID& folderId)>;
@@ -712,6 +714,8 @@ public:
     // Shared Folders hook family above.
     void setGetSharedRootHook(KRlvGetSharedRootRequest hook);
     LLUUID requestGetSharedRoot() const;
+    void setCreateSharedRootHook(KRlvCreateSharedRootRequest hook);
+    void requestCreateSharedRoot() const;
     void setListFolderHook(KRlvListFolderRequest hook);
     std::vector<KRlvInvEntry> requestListFolder(const LLUUID& folderId) const;
     void setGetParentHook(KRlvGetParentRequest hook);
@@ -807,6 +811,7 @@ private:
     KRlvForceSetGroupRequest mForceSetGroupHook;
     KRlvGetGroupNameRequest mGetGroupNameHook;
     KRlvGetSharedRootRequest mGetSharedRootHook;
+    KRlvCreateSharedRootRequest mCreateSharedRootHook;
     KRlvListFolderRequest mListFolderHook;
     KRlvGetParentRequest mGetParentHook;
     KRlvResolveWornRequest mResolveWornHook;

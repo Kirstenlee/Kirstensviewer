@@ -54,6 +54,17 @@ class LLFloaterIMContainer
     , public LLIMSessionObserver
 {
 public:
+    // [S24] the drawn conversation list reads and presses what the classic list holds
+    friend class KVChatRail;
+    friend class KVChatPeople;
+    // picks these participants of that conversation, for the actions and menu that work on the selection
+    bool kvSelectParticipants(const LLUUID& session_id, const uuid_vec_t& ids);
+    void kvPopMenu(LLView* from, S32 x, S32 y);
+    // the log and saved history, shown where the conversation is
+    void kvShowLog(bool show);
+    bool kvLogShown() const { return mKvLog; }
+    void kvShowMenu(const LLUUID& session_id, LLView* from, S32 x, S32 y);
+
     LLFloaterIMContainer(const LLSD& seed, const Params& params = getDefaultParams());
     virtual ~LLFloaterIMContainer();
 
@@ -232,6 +243,8 @@ private:
     conversations_widgets_map mConversationsWidgets;
     LLConversationViewModel mConversationViewModel;
     LLFolderView* mConversationsRoot;
+    LLHandle<LLView> mKvMenu;
+    bool mKvLog = false;
     LLEventStream mConversationsEventStream;
 
     typedef std::map<LLUUID, std::deque<LLSD> > conversations_items_deque;

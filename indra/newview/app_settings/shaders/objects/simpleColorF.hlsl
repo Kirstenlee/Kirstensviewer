@@ -36,12 +36,7 @@ struct PSInput
 
 float4 main(PSInput IN) : SV_Target
 {
-    // Inline branchless water clipping
-    if (waterSign != 0.0 &&
-        step(0.0, -waterSign * (dot(IN.vertex_position.xyz, waterPlane.xyz) + waterPlane.w)) > 0.5)
-    {
-        discard;
-    }
-
+    // S24: the port's water clip tested clip-space xyz against the eye-space waterPlane; canonical simpleColorF
+    // never applies one (waterClip() is defined but not called), so none is applied here.
     return IN.vertex_color;
 }

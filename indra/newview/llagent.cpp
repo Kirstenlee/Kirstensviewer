@@ -64,9 +64,7 @@
 #include "llnavigationbar.h" // to show/hide navigation bar when changing mouse look state
 #include "llfloaterimnearbychat.h"
 #include "llnotificationsutil.h"
-#include "llpaneltopinfobar.h"
 #include "llparcel.h"
-#include "llperfstats.h"
 #include "llrendersphere.h"
 #include "llscriptruntimeperms.h"
 #include "llsdutil.h"
@@ -92,6 +90,7 @@
 #include "llviewerparcelmgr.h"
 #include "llviewerregion.h"
 #include "llviewerstats.h"
+#include "kvblackbox.h"
 #include "llviewerwindow.h"
 #include "llvoavatarself.h"
 #include "llwindow.h"
@@ -1176,6 +1175,7 @@ void LLAgent::setRegion(LLViewerRegion *regionp)
     llassert(regionp);
     if (mRegionp != regionp)
     {
+        KVBlackbox::markEvent("region change");
 
         LL_INFOS("AgentLocation","Teleport") << "Moving agent into region: handle " << regionp->getHandle()
                                              << " id " << regionp->getRegionID()
@@ -2464,12 +2464,6 @@ void LLAgent::endAnimationUpdateUI()
         LLNavigationBar::getInstance()->setVisible(true && gSavedSettings.getBOOL("ShowNavbarNavigationPanel"));
         gStatusBar->setVisibleForMouselook(true);
 
-        static LLCachedControl<bool> show_mini_location_panel(gSavedSettings, "ShowMiniLocationPanel");
-        if (show_mini_location_panel)
-        {
-            LLPanelTopInfoBar::getInstance()->setVisible(true);
-        }
-
         LLChicletBar::getInstance()->setVisible(true);
 
         LLPanelStandStopFlying::getInstance()->setVisible(true);
@@ -2587,8 +2581,6 @@ void LLAgent::endAnimationUpdateUI()
         gMenuBarView->setVisible(false);
         LLNavigationBar::getInstance()->setVisible(false);
         gStatusBar->setVisibleForMouselook(false);
-
-        LLPanelTopInfoBar::getInstance()->setVisible(false);
 
         LLChicletBar::getInstance()->setVisible(false);
 
@@ -4344,7 +4336,6 @@ void LLAgent::handleTeleportFinished()
     {
         LLEnvironment::instance().setSharedEnvironment();
     }
-    LLPerfStats::tunables.autoTuneTimeout = true;
 }
 
 void LLAgent::handleTeleportFailed()
@@ -4376,7 +4367,6 @@ void LLAgent::handleTeleportFailed()
 
     mTPNeedsNeabyChatSeparator = false;
 
-    LLPerfStats::tunables.autoTuneTimeout = true;
 }
 
 /*static*/
@@ -4755,6 +4745,7 @@ void LLAgent::setTeleportState(ETeleportState state)
 
         // Let the interested parties know we've teleported.
         LLViewerParcelMgr::getInstance()->onTeleportFinished(false, getPositionGlobal());
+        KVBlackbox::markEvent("teleport");
             break;
 
         default:

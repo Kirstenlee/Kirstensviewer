@@ -221,8 +221,12 @@ public:
 
     bool postBuild();
     virtual void onOpen(const LLSD& key);
+    void draw() override;
 
 private:
+    // [S24] found once in postBuild(); the classic and task windows have no item view
+    LLHandle<LLView> mItemView;
+    LLHandle<LLView> mSidePanel;
 };
 
 class LLMultiItemProperties : public LLMultiFloater

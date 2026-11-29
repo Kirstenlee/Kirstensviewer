@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="settings_debug" title="PARAMÈTRES DE DÉBOGAGE">
 	<combo_box name="boolean_combo">
-		<combo_box.item label="VRAI" name="TRUE"/>
-		<combo_box.item label="FAUX" name="FALSE"/>
+		<combo_box.item label="VRAI" name="TRUE" />
+		<combo_box.item label="FAUX" name="FALSE" />
 	</combo_box>
-	<color_swatch label="Couleur" name="val_color_swatch" width="50"/>
-	<spinner label="x" name="val_spinner_1"/>
-	<spinner label="x" name="val_spinner_2"/>
-	<spinner label="x" name="val_spinner_3"/>
-	<spinner label="x" name="val_spinner_4"/>
-	<button label="Paramètres par défaut" name="default_btn"/>
-</floater>
+	<color_swatch label="Couleur" name="val_color_swatch" width="50" />
+	<spinner label="x" name="val_spinner_1" />
+	<spinner label="x" name="val_spinner_2" />
+	<spinner label="x" name="val_spinner_3" />
+	<spinner label="x" name="val_spinner_4" />
+	<button label="Paramètres par défaut" name="default_btn" />
+<filter_editor name="filter_input" label="Saisir ici le texte de la recherche" /><scroll_list name="setting_list"><scroll_list.columns name="setting" label="Paramètre" /></scroll_list><text name="setting_name_txt">Nom du paramètre de débogage</text><check_box name="hide_default" label="Afficher les paramètres modifiés seuls" /></floater>

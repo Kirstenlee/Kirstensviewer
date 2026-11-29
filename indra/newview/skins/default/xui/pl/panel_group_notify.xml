@@ -4,4 +4,4 @@
 		<text name="title" value="Nadawca / Grupa" />
 	</panel>
 	<text name="attachment" value="Załącznik" />
-</panel>
+<button name="btn_ok" label="Gotowe" /></panel>

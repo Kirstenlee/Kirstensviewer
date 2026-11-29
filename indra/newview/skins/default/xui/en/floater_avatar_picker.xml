@@ -9,7 +9,7 @@
  min_width="400"
  name="avatarpicker"
  help_topic="avatarpicker"
- title="CHOOSE RESIDENT"
+ title="Choose Resident"
  width="500">
     <floater.string
      name="not_found">
@@ -37,6 +37,16 @@
       set of buttons. -->
     <string name="Select">Select</string>
     <string name="Close">Close</string>
+    <!-- S24 : the ground, first so that it draws behind everything -->
+    <kv_picker_ground
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="19"
+     width="500"
+     height="331"
+     mouse_opaque="false"
+     name="picker_ground" />
     <tab_container
      follows="all"
      height="300"
@@ -56,6 +66,8 @@
          top="150"
          width="132">
             <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
              type="string"
              length="1"
              follows="left|top"
@@ -68,6 +80,11 @@
                 Type part of a person&apos;s name:
             </text>
             <line_editor
+     use_bg_color="true"
+     bg_color="0.05 0.075 0.12 1"
+     text_color="0.91 0.93 0.97 1"
+     cursor_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.59 0.64 0.71 1"
 	     bevel_style="none"
 	     border_style="line"
 	     border.border_thickness="0"
@@ -88,6 +105,12 @@
              name="Find"
              width="45" />
           <scroll_list
+     bg_writeable_color="0.05 0.075 0.12 1"
+     bg_readonly_color="0.05 0.075 0.12 1"
+     bg_stripe_color="0.05 0.075 0.12 1"
+     bg_selected_color="0.21 0.72 0.88 0.28"
+     fg_unselected_color="0.91 0.93 0.97 1"
+     fg_selected_color="0.91 0.93 0.97 1"
             draw_heading="true" 
            follows="all"
            height="98"
@@ -116,6 +139,8 @@
          top="150"
          width="132">
             <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
              type="string"
              length="1"
              follows="left|top"
@@ -140,6 +165,12 @@
               function="Refresh.FriendList"/>
             </button>
             <scroll_list
+     bg_writeable_color="0.05 0.075 0.12 1"
+     bg_readonly_color="0.05 0.075 0.12 1"
+     bg_stripe_color="0.05 0.075 0.12 1"
+     bg_selected_color="0.21 0.72 0.88 0.28"
+     fg_unselected_color="0.91 0.93 0.97 1"
+     fg_selected_color="0.91 0.93 0.97 1"
              follows="all"
              height="120"
              layout="topleft"
@@ -160,6 +191,8 @@
          top="150"
          width="132">
             <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
              type="string"
              length="1"
              follows="left|top"
@@ -187,6 +220,8 @@
              top_pad="0"
              width="160" />
             <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
              type="string"
              length="1"
              follows="left|top"
@@ -206,6 +241,12 @@
              name="Refresh"
              image_overlay="Refresh_Off" />
           <scroll_list
+     bg_writeable_color="0.05 0.075 0.12 1"
+     bg_readonly_color="0.05 0.075 0.12 1"
+     bg_stripe_color="0.05 0.075 0.12 1"
+     bg_selected_color="0.21 0.72 0.88 0.28"
+     fg_unselected_color="0.91 0.93 0.97 1"
+     fg_selected_color="0.91 0.93 0.97 1"
              draw_heading="true"
              follows="all"
              height="100"

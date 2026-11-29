@@ -12,7 +12,7 @@
 	<combo_box name="mode_selection">
 		<combo_box.item label="Szafa" name="inventory" />
 		<combo_box.item label="Lokalna" name="local" />
-	</combo_box>
+	<combo_box.item name="bake" label="Bake" /></combo_box>
 	<button label="Domyślna" label_selected="Domyślna" name="Default" />
 	<button label="Pusta" label_selected="Pusta" name="Blank" />
 	<button label="Przezrocz." label_selected="Przezrocz." name="None" />
@@ -27,4 +27,4 @@
 	</scroll_list>
 	<button label="Anuluj" label_selected="Anuluj" name="Cancel" />
 	<check_box label="Podgląd" name="apply_immediate_check" />
-</floater>
+<kv_build_section name="section_recent" label="OSTATNIE" /><combo_box name="l_bake_use_texture_combo_box" tool_tip="Wybierz teksturę bake"><combo_box.item name="None" label="Brak" /></combo_box><kv_build_section name="section_preview" label="PODGLĄD" /><kv_build_section name="section_source" label="ŹRÓDŁO" /><floater.string name="pick_material">WYBIERZ: MATERIAŁ</floater.string><floater.string name="pick_texture">WYBIERZ: TEKSTURĘ</floater.string><text name="over_limit_lbl">Wybrana tekstura ma [TEXDIM]. Obraz w Szafie musi być kwadratowy, nie mniejszy niż [MINTEXDIM].</text><button name="Select" label="Gotowe" label_selected="Gotowe" /></floater>

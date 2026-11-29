@@ -1941,7 +1941,7 @@ LLPluginClassMedia* LLViewerMediaImpl::newSourceFromMediaType(std::string media_
 	LLPluginClassMedia* media_source = NULL;
 
 	// S24 : engine switch - the browser impl can be the WebView2 plugin instead of CEF
-	const bool use_webview2 = gSavedSettings.getBOOL("MediaUseWebView2");
+	const bool use_webview2 = s24_use_webview2(); // [S24] falls back to CEF without a runtime
 	if (use_webview2 && plugin_basename == "media_plugin_cef")
 	{
 		plugin_basename = "media_plugin_webview2";

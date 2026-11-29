@@ -31,7 +31,8 @@
 #include "lluuid.h"
 #include "v3dmath.h"
 
-class LLTextEditor;
+class KVConsoleText;
+class LLColor4;
 class LLLineEditor;
 
 class KVDebugConsole : public LLFloater
@@ -51,6 +52,7 @@ public:
     void processListCommand();
     void processUuidCommand(const std::string& uuid_str);
     void processScanCommand(const std::string& args);
+    void processBlackboxCommand(const std::string& args);
     void performScanDisplay(F64 max_range);  // S24: Helper for delayed scan after name cache primed
     void processLookatCommand(const std::string& args);
     void processFindCommand(const std::string& args);
@@ -78,36 +80,27 @@ public:
     F64 parseTerm(const std::string& expr, size_t& pos);
     F64 parseFactor(const std::string& expr, size_t& pos);
 
-    static void addLogLine(const std::string& message);
-    static void addLogLineWarning(const std::string& message);  // Inverse video: black on yellow
-    static void addLogLineError(const std::string& message);    // Inverse video: white on red
+    // the header buttons (KVConsoleFrame)
+    bool isPaused() const { return mPaused; }
+    void clearOutput();
+    void copyOutput();
+    void setAccent(const LLColor4& accent);
 
-    // S24: Console command feedback helpers using inverse video highlighting
-    // The console uses a monospace read-only text editor which works best with background
-    // highlighting (inverse video) rather than text color changes. This is classic terminal style.
-    // To add new highlight styles, use LLStyle::Params with:
-    //   - color + readonly_color: text color (must set BOTH for read-only editors)
-    //   - highlight_bg_color: background color
-    //   - draw_highlight_bg: must be true to enable
-    void printSuccess(const std::string& message);   // Black on green - successful operations
-    void printError(const std::string& message);     // White on red - failed operations
-    void printWarning(const std::string& message);   // Black on yellow - warnings
-    void printInfo(const std::string& message);      // Black on cyan - helpful guidance
-    void printNormal(const std::string& message);    // White on black - standard output
+    // S24: output of a known kind; other text is coloured by how each line begins (KVConsoleText)
+    void printSuccess(const std::string& message);
+    void printError(const std::string& message);
+    void printWarning(const std::string& message);
+    void printInfo(const std::string& message);
+    void printNormal(const std::string& message);
 
 private:
-    void trimBuffer();
+    void printQueuedLog();
 
-    LLTextEditor* mOutput;
+    KVConsoleText* mOutput;
     bool mPaused;
-    S32 mLineCount;
 
     static KVDebugConsole* sInstance;
     static LLError::RecorderPtr sRecorder;
-
-    // S24: Buffer limits to prevent memory bloat
-    static const S32 MAX_LINES = 10000;      // Keep last 10k lines
-    static const S32 TRIM_TO_LINES = 7500;   // Trim down to 7.5k when limit hit
 
     // S24: Delayed scan state (server name cache priming)
     struct PendingScan

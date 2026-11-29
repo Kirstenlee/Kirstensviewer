@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Attachment Pie">
-	<menu_item_call label="Berør" name="Attachment Object Touch"/>
-	<menu_item_call label="Redigér" name="Edit..."/>
-	<menu_item_call label="Tag af" name="Detach"/>
-	<menu_item_call label="Sid ned" name="Sit Down Here"/>
-	<menu_item_call label="Stå op" name="Stand Up"/>
-	<menu_item_call label="Udseende" name="Change Outfit"/>
-	<menu_item_call label="Redigér mit sæt" name="Edit Outfit"/>
-	<menu_item_call label="Redigér min figur" name="Edit My Shape"/>
-	<menu_item_call label="Venner" name="Friends..."/>
-	<menu_item_call label="Grupper" name="Groups..."/>
-	<menu_item_call label="Profil" name="Profile..."/>
-	<menu_item_call label="Debug teksturer" name="Debug..."/>
-	<menu_item_call label="Smid" name="Drop"/>
-</context_menu>
+	<menu_item_call label="Berør" name="Attachment Object Touch" />
+	<menu_item_call label="Redigér" name="Edit..." />
+	<menu_item_call label="Tag af" name="Detach" />
+	<menu_item_call label="Sid ned" name="Sit Down Here" />
+	<menu_item_call label="Stå op" name="Stand Up" />
+	<menu_item_call label="Udseende" name="Change Outfit" />
+	<menu_item_call label="Redigér mit sæt" name="Edit Outfit" />
+	<menu_item_call label="Redigér min figur" name="Edit My Shape" />
+	<menu_item_call label="Venner" name="Friends..." />
+	<menu_item_call label="Grupper" name="Groups..." />
+	<menu_item_call label="Profil" name="Profile..." />
+	<menu_item_call label="Debug teksturer" name="Debug..." />
+	<menu_item_call label="Smid" name="Drop" />
+<context_menu name="Take Off &gt;" label="Tag af"><context_menu name="Clothes &gt;" label="Tøj"><menu_item_call name="Shirt" label="Trøje" /><menu_item_call name="Pants" label="Bukser" /><menu_item_call name="Skirt" label="Nederdel" /><menu_item_call name="Shoes" label="Sko" /><menu_item_call name="Socks" label="Strømper" /><menu_item_call name="Jacket" label="Jakke" /><menu_item_call name="Gloves" label="Handsker" /><menu_item_call name="Self Undershirt" label="Undertrøje" /><menu_item_call name="Self Underpants" label="Underbukser" /><menu_item_call name="Self Tattoo" label="Tatovering" /><menu_item_call name="Self Physics" label="Fysik" /><menu_item_call name="All Clothes" label="Alt tøj" /><menu_item_call name="Self Alpha" label="Alfa" /></context_menu><context_menu name="Detach Self" label="Tag af" /><menu_item_call name="Detach All" label="Tag alt af" /><context_menu name="Detach Self HUD" label="HUD" /></context_menu><menu_item_call name="EditGLTFMaterial" label="Redigér PBR-materiale" /><menu_item_call name="Show original" label="Vis i beholdning" /><menu_item_call name="Add to favorites" label="Føj til favoritter" /><menu_item_call name="Remove from favorites" label="Fjern fra favoritter" /><menu_item_call name="NowWearing" label="Har på nu..." /><menu_item_call name="Hover Height" label="Svævehøjde..." /><menu_item_call name="Edit Shape" label="Figur..." /><menu_item_call name="Sit stand" label="Sæt dig / rejs dig" /><menu_item_call name="Fly land" label="Flyv / land" /><menu_item_call name="Stop Animating My Avatar" label="Stop animationer" /><menu_item_call name="Reset Skeleton" label="Nulstil skelet" /><menu_item_call name="Reset Skeleton And Animations" label="Nulstil skelet og animationer" /><menu_item_call name="Dump XML" label="Dump XML" /><menu_item_call name="Mute Particle" label="Blokér partikelejer" /></context_menu>

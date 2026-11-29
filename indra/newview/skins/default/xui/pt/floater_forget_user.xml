@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="groups" title="NOMES DE USUÁRIOS SALVOS"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="NOMES DE USUÁRIOS SALVOS"><button name="forget" label="Esquecer" label_selected="Esquecer" /><check_box name="delete_data" label="Também excluir dados locais do usuário" tool_tip="Exclui arquivos locais: histórico de bate-papo, captura de tela da última sessão, cookies do navegador, histórico de teletransportes, configurações da barra de ferramentas etc. Alguns arquivos locais são compartilhados entre grids." /></floater>

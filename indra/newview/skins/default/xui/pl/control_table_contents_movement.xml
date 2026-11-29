@@ -4,7 +4,7 @@
 		<columns label="Ruch" name="lst_action" />
 	</rows>
 	<rows name="walk_to">
-		<columns name="lst_action" tool_tip="Podejdź do miejsca, której wskazuje kursor myszy." value="Podejdź do" />
+		<columns name="lst_action" tool_tip="Podejdź do miejsca, które wskazuje kursor myszy." value="Podejdź do" />
 	</rows>
 	<rows name="teleport_to">
 		<columns name="lst_action" tool_tip="Teleportuj się do miejsca, które wskazuje kursor myszy - nie wszystkie lokalizacje pozwalają na bezpośrednią teleportację, więc zamiast tego możesz zostać teleportowana/y w pobliże celu." value="Teleportuj do" />
@@ -57,4 +57,4 @@
 	<rows name="stop_moving">
 		<columns name="lst_action" value="Wstrzymaj ruch" />
 	</rows>
-</contents>
+<rows name="toggle_flycam"><columns name="lst_action" tool_tip="Włącza lub wyłącza flycam" /></rows><rows name="freeze_position"><columns name="lst_action" tool_tip="Blokuje pozycję awatara (po stronie serwera, uniemożliwia ruch)" /></rows><rows name="freeze_animation"><columns name="lst_action" tool_tip="Zamraża wszystkie animacje (tylko wizualnie u Ciebie, do zdjęć i machinimy)" /></rows></contents>

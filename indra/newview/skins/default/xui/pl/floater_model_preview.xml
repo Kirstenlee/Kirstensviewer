@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="Model Preview" title="ŁADOWANIE MODELU">
+<floater name="Model Preview" title="Ładowanie modelu">
 	<string name="status_parse_error">
 		Błąd: Problem z parsowaniem Dae, zobacz log.
 	</string>
@@ -91,7 +91,7 @@
 				<combo_box name="lod_source_high">
 					<item name="Load from file" label="Ładuj z pliku" />
 					<item name="Generate" label="Generuj" />
-				</combo_box>
+				<item name="MeshOpt Auto" label="Generuj auto" /><item name="MeshOptCombine" label="Generuj dokładnie" /><item name="MeshOptSloppy" label="Generuj zgrubnie" /></combo_box>
 				<button label="Przeglądaj" name="lod_browse_high" />
 				<combo_box name="lod_mode_high">
 					<item name="Triangle Limit" label="Limit trójkątów" />
@@ -102,7 +102,7 @@
 					<item name="Load from file" label="Ładuj z pliku" />
 					<item name="Generate" label="Generuj" />
 					<item name="Use LoD above" label="Użyj poziomu detali (LoD) powyżej" />
-				</combo_box>
+				<item name="MeshOpt Auto" label="Generuj auto" /><item name="MeshOptCombine" label="Generuj dokładnie" /><item name="MeshOptSloppy" label="Generuj zgrubnie" /></combo_box>
 				<button label="Przeglądaj" name="lod_browse_medium" />
 				<combo_box name="lod_mode_medium">
 					<item name="Triangle Limit" label="Limit trójkątów" />
@@ -113,7 +113,7 @@
 					<item name="Load from file" label="Ładuj z pliku" />
 					<item name="Generate" label="Generuj" />
 					<item name="Use LoD above" label="Użyj poziomu detali (LoD) powyżej" />
-				</combo_box>
+				<item name="MeshOpt Auto" label="Generuj auto" /><item name="MeshOptCombine" label="Generuj dokładnie" /><item name="MeshOptSloppy" label="Generuj zgrubnie" /></combo_box>
 				<button label="Przeglądaj" name="lod_browse_low" />
 				<combo_box name="lod_mode_low">
 					<item name="Triangle Limit" label="Limit trójkątów" />
@@ -124,7 +124,7 @@
 					<item name="Load from file" label="Ładuj z pliku" />
 					<item name="Generate" label="Generuj" />
 					<item name="Use LoD above" label="Użyj poziomu detali (LoD) powyżej" />
-				</combo_box>
+				<item name="MeshOpt Auto" label="Generuj auto" /><item name="MeshOptCombine" label="Generuj dokładnie" /><item name="MeshOptSloppy" label="Generuj zgrubnie" /></combo_box>
 				<button label="Przeglądaj" name="lod_browse_lowest" />
 				<combo_box name="lod_mode_lowest">
 					<item name="Triangle Limit" label="Limit trójkątów" />
@@ -145,7 +145,7 @@
 						<combo_item name="physics_low">Niski</combo_item>
 						<combo_item name="physics_lowest">Najniższy</combo_item>
 						<combo_item name="load_from_file">Z pliku</combo_item>
-					</combo_box>
+					<combo_item name="physics_bounding_box">Prostopadłościan otaczający</combo_item></combo_box>
 					<button name="physics_browse" label="Przeglądaj" />
 					<check_box name="physics_optimize" label="Optymalizuj" />
 					<check_box name="physics_use_hull" label="Użyj powłoki wypukłej" />
@@ -200,7 +200,7 @@
 						Powłoki: [HULLS]
 					</text>
 				</panel>
-			</panel>
+			<panel name="physics analysis havok"><text name="analysis_method_label">Metoda:</text><text name="quality_label">Jakość:</text><button name="decompose_cancel" label="Anuluj" /><text name="method_label">Krok 2: konwersja na bryły (opcjonalnie)</text><text name="smooth_method_label">Wygładź:</text><check_box name="Close Holes (Slow)" label="Zamknij otwory" /><button name="Decompose" label="Analizuj" /></panel><panel name="physics analysis vhacd"><button name="analyze_cancel" label="Anuluj" /><text name="method_label">Krok 2: konwersja na bryły (opcjonalnie)</text><text name="analysis_method_label">Tryb wypełniania:</text><text name="resolution_label">Rozdzielczość:</text><text name="hulls_label">Brył na siatkę:</text><text name="smooth_method_label">Wierzchołków na bryłę:</text><text name="tolerance_label">Tolerancja błędu:</text><button name="Analyze" label="Analizuj" /></panel></panel>
 			<panel label="Opcje ładowania" name="modifiers_panel">
 				<text name="scale_label">
 					Skala (1=bez skali):
@@ -218,7 +218,7 @@
 					Przesunięcie Z (podnieś/obniż awatara):
 				</text>
 			</panel>
-		</tab_container>
+		<panel name="rigging_panel" label="Nadpisania" title="Rigging"><check_box name="upload_skin" label="Uwzględnij wagi skóry" /><check_box name="upload_joints" label="Uwzględnij pozycje stawów" /><check_box name="lock_scale_if_joint_position" label="Zablokuj skalę, gdy określono pozycję stawu" /><text name="pelvis_offset_label">Przesunięcie Z (podnosi lub obniża awatara):</text><text name="skin_too_many_joints">Zbyt wiele stawów ze skinningiem</text><text name="skin_unknown_joint">Model ma nieznane stawy</text><text name="joints_descr">Stawy:</text><text name="conflicts_description">[CONFLICTS] konfliktów, liczba stawów: [JOINTS_COUNT]</text><text name="pos_overrides_descr">Nadpisania pozycji dla stawu „[JOINT]”:</text><scroll_list name="pos_overrides_list"><scroll_list.columns name="model_name" label="Model" /></scroll_list></panel><panel name="logs_panel" label="Log" title="Log"><check_box name="verbose_logging" label="Szczegółowy log (może być bardzo wolne)" /></panel></tab_container>
 		<panel name="weights_and_warning_panel">
 			<button label="Przelicz wagi i opłatę" name="calculate_btn" tool_tip="Przelicz wagi i opłatę" />
 			<button label="Anuluj" name="cancel_btn" />
@@ -245,7 +245,17 @@
 			<text name="warning_message">
 				Nie masz uprawnień do ładowania modeli meszowych. [[VURL] Zobacz jak] uzyskać certyfikat.
 			</text>
-		</panel>
+		<panel name="price_breakdown_panel"><text name="price_breakdown_labels">
+Pobieranie:
+Fizyka:
+Instancje:
+Tekstury:
+Model:
+</text></panel><panel name="physics_costs_panel">--&gt;<text name="physics_breakdown_labels">
+Bryła bazowa:
+Siatka:
+Analizowane:
+</text></panel></panel>
 	</panel>
 	<text name="lod_label">
 		Podgląd:
@@ -260,13 +270,13 @@
 		<text name="label_display">
 			Pokaż...
 		</text>
-		<check_box label="Krawędzie" name="show_edges"/>
-		<check_box label="Fizykę" name="show_physics"/>
-		<check_box label="Tekstury" name="show_textures"/>
-		<check_box label="Wagę skórki" name="show_skin_weight"/>
-		<check_box label="Stawy/przeguby" name="show_joint_positions"/>
+		<check_box label="Krawędzie" name="show_edges" />
+		<check_box label="Fizykę" name="show_physics" />
+		<check_box label="Tekstury" name="show_textures" />
+		<check_box label="Wagę skórki" name="show_skin_weight" />
+		<check_box label="Stawy/przeguby" name="show_joint_positions" />
 		<text name="physics_explode_label">
 			Rozpiętość podglądu:
 		</text>
-	</panel>
-</floater>
+	<check_box name="show_joint_overrides" label="Nadpisane pozycje stawów" /></panel>
+<string name="status_bind_shape_orientation">Ostrzeżenie: macierz bind shape nie ma standardowej orientacji X do przodu.</string><string name="phys_status_vertex_limit_exceeded">Niektóre bryły fizyczne przekraczają limit wierzchołków.</string><string name="phys_status_degenerate_triangles">Siatka fizyki jest zbyt gęsta lub zawiera zdegenerowane trójkąty. Użyj Analizuj/Uprość, aby to rozwiązać.</string><string name="tbd">Do ustalenia</string><string name="ModelTextureScaling">Co najmniej jedna tekstura w tym modelu została przeskalowana, aby zmieścić się w dozwolonych limitach.</string><string name="TooManyJoint">Skinning wyłączony z powodu zbyt wielu stawów: [JOINTS], maksimum: [MAX]</string><string name="UnrecognizedJoint">Rigging do nierozpoznanej nazwy stawu [NAME]</string><string name="UnknownJoints">Skinning wyłączony z powodu nieznanych stawów: [COUNT]</string><string name="ModelLoaded">Wczytano model [MODEL_NAME]</string><string name="InvBindCountMismatch">Liczba macierzy bind nie zgadza się z liczbą stawów</string><string name="IncompleteTC">Dane współrzędnych tekstury są niekompletne.</string><string name="PositionNaN">Znaleziono NaN podczas wczytywania danych pozycji z modelu DAE, model jest nieprawidłowy.</string><string name="NormalsNaN">Znaleziono NaN podczas wczytywania normalnych z modelu DAE, model jest nieprawidłowy.</string><string name="NegativeScaleTrans">Wykryto ujemną skalę, nieobsługiwane przekształcenie. domInstance_geometry: [LABEL]</string><string name="NegativeScaleNormTrans">Wykryto ujemną skalę, nieobsługiwane przekształcenie po normalizacji. domInstance_geometry: [LABEL]</string><string name="CantResolveGeometryUrl">Nie można rozwiązać adresu URL geometrii.</string><string name="ParsingErrorBadElement">Błędny element</string><string name="ParsingErrorCantParseScene">Nie można przetworzyć sceny</string><string name="ParsingErrorCorrupt">Błąd pliku dae - zwykle oznacza uszkodzony plik.</string><string name="ParsingErrorNoController">Nie można zweryfikować kontrolera</string><string name="ParsingErrorNoDoc">Nie można znaleźć wewnętrznego dokumentu</string><string name="ParsingErrorNoRoot">Dokument nie ma elementu głównego</string><string name="ParsingErrorNoScene">Dokument nie ma visual_scene</string><string name="ParsingErrorPositionInvalidModel">Nie można przetworzyć siatki bez danych pozycji. Nieprawidłowy model.</string><string name="UnknownException">Importer uległ awarii podczas przetwarzania [FILENAME]. Jeśli tak się stanie, a plik jest poprawny, zgłoś problem do pomocy technicznej Second Life. Wyjątek: [EXCEPTION].</string><string name="NoScenesFound">W pliku GLTF nie zdefiniowano scen</string><string name="InvalidMeshReference">Węzeł [NODE_NAME] odwołuje się do nieprawidłowej siatki [MESH_INDEX] (łącznie siatek: [TOTAL_MESHES])</string><string name="InvalidGeometryNonTriangulated">Siatka [MESH_NAME], prymityw [PRIMITIVE_INDEX]: nieprawidłowa geometria z liczbą indeksów [INDEX_COUNT] (musi być striangulowana)</string><string name="EmptyVertexArray">Siatka [MESH_NAME], prymityw [PRIMITIVE_INDEX]: pusta tablica wierzchołków</string><string name="ErrorIndexLimit">Nie można przetworzyć siatki [MESH_NAME] z powodu limitu 65,534 wierzchołków. Liczba wierzchołków: [VERTEX_COUNT]</string><string name="TextureFound">Znaleziono teksturę: [TEXTURE_NAME] dla materiału: [MATERIAL_NAME]</string><string name="IgnoredExtension">Model używa nieobsługiwanego rozszerzenia: [EXT], powiązane właściwości materiału są ignorowane</string><string name="UnsupportedExtension">Nie można wczytać modelu, nieobsługiwane rozszerzenie: [EXT]</string><string name="FailedToCreateTempFile">Nie udało się utworzyć pliku tymczasowego dla osadzonej tekstury [TEXTURE_TYPE] [TEXTURE_INDEX]: [TEMP_FILE]</string><string name="SkinJointsOverLimit">Skin [SKIN_INDEX] definiuje zgodne stawy w liczbie [JOINT_COUNT], maksimum to: [MAX]. Nieużywane stawy będą usuwane osobno dla każdego modelu.</string><string name="SkinUsupportedJoints">Skin [SKIN_INDEX] definiuje stawy w liczbie [JOINT_COUNT], ale tylko [LEGAL_COUNT] rozpoznano jako zgodne</string><string name="SkinUnusedJoints">Skin [SKIN_INDEX] definiuje zgodne stawy w liczbie [JOINT_COUNT], z czego użyto tylko [USED_COUNT]</string><string name="ModelTooManyJoints">Model [MODEL_NAME] używa stawów: [JOINT_COUNT], maksimum: [MAX], ładowanie może się nie udać</string><string name="ModelSplitPrimitive">Zbyt wiele wierzchołków w prymitywie [MODEL_NAME], podzielono go na ściany: [FACE_COUNT]</string><string name="ModelTooManySubmodels">Model [MODEL_NAME] zawiera wygenerowane części siatki: [SUBMODEL_COUNT], przycięto je do [SUBMODEL_LIMIT]</string><string name="ParsingErrorMissingBuffer">Brak bufora lub bufor jest pusty [BUFFER_NAME].</string><string name="ParsingErrorMissingBufferBin">Brak bufora lub bufor jest pusty. Sprawdź, czy istnieje plik [BUFFER_URI].</string><string name="ParsingErrorException">Parser nie zdołał przetworzyć [FILENAME], plik może być uszkodzony, niekompletny lub chroniony przed odczytem. Wyjątek: [EXCEPTION].</string></floater>

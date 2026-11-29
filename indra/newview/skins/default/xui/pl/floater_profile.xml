@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="avatarinfo" title="Profil">
 	<panel name="panel_profile_view">
 		<tab_container name="panel_profile_tabs">
@@ -8,6 +8,6 @@
 			<panel name="panel_profile_classifieds" label="REKLAMY" />
 			<panel name="panel_profile_firstlife" label="WIĘCEJ" />
 			<panel name="panel_profile_notes" label="NOTATKI" />
-		</tab_container>
+		<panel name="panel_profile_metadata" label="DANE" /></tab_container>
 	</panel>
 </floater>

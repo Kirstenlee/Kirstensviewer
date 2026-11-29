@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="settings_debug" title="DEBUG-EINSTELLUNGEN">
 	<combo_box name="boolean_combo">
-		<combo_box.item label="WAHR" name="TRUE"/>
-		<combo_box.item label="FALSCH" name="FALSE"/>
+		<combo_box.item label="WAHR" name="TRUE" />
+		<combo_box.item label="FALSCH" name="FALSE" />
 	</combo_box>
-	<color_swatch label="Farbe" name="val_color_swatch"/>
-	<spinner label="x" name="val_spinner_1"/>
-	<spinner label="x" name="val_spinner_2"/>
-	<spinner label="x" name="val_spinner_3"/>
-	<spinner label="x" name="val_spinner_4"/>
-	<button label="Standard wiederherstellen" name="default_btn" width="170"/>
-</floater>
+	<color_swatch label="Farbe" name="val_color_swatch" />
+	<spinner label="x" name="val_spinner_1" />
+	<spinner label="x" name="val_spinner_2" />
+	<spinner label="x" name="val_spinner_3" />
+	<spinner label="x" name="val_spinner_4" />
+	<button label="Standard wiederherstellen" name="default_btn" width="170" />
+<filter_editor name="filter_input" label="Suchtext eingeben" /><scroll_list name="setting_list"><scroll_list.columns name="setting" label="Einstellung" /></scroll_list><text name="setting_name_txt">Name der Debug-Einstellung</text><check_box name="hide_default" label="Nur geänderte Einstellungen zeigen" /></floater>

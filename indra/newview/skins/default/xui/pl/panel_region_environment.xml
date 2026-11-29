@@ -30,4 +30,4 @@
 	</panel>
 	<button label="Zastosuj" name="apply_btn" />
 	<button label="Anuluj" name="cancel_btn" />
-</panel>
+<string name="str_empty">(puste)</string><string name="str_label_use_default">Użyj ustawień domyślnych</string><string name="str_label_use_region">Użyj ustawień regionu</string><string name="str_altitude_desription">Niebo [INDEX]([ALTITUDE]m)</string><string name="str_no_parcel">Nie wybrano działki. Ustawienia otoczenia są wyłączone.</string><string name="str_cross_region">Ustawienia otoczenia nie są dostępne przez granice regionów.</string><string name="str_legacy">Ustawienia otoczenia nie są dostępne w tym regionie.</string><string name="str_disallowed">Zarządca Majątku nie pozwala zmieniać otoczenia działek w tym regionie.</string><string name="str_too_small">Działka musi mieć co najmniej 128 metrów kwadratowych, aby obsługiwać otoczenie.</string><string name="str_region_env">(otoczenie regionu)</string></panel>

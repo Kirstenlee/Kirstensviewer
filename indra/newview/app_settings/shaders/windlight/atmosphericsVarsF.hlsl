@@ -33,8 +33,10 @@
 // stage must populate them from its own PSInput's matching fields at the
 // top of main(); none currently do (documented gap), so these read as
 // zero-initialized until that wiring exists.
-static float3 vary_AdditiveColor;
-static float3 vary_AtmosAttenuation;
+// S24: neutral defaults (no haze added, full transmittance) so a pixel shader that calls atmosLighting() without
+// wiring VS varyings keeps its colour instead of multiplying it by zero.
+static float3 vary_AdditiveColor = float3(0.0, 0.0, 0.0);
+static float3 vary_AtmosAttenuation = float3(1.0, 1.0, 1.0);
 
 float3 getSunlitColor()
 {

@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "llfloaterpopout.h"
 
 #include "llpreviewscript.h"
 
@@ -316,6 +317,11 @@ void LLFloaterScriptSearch::show(LLScriptEdCore* editor_core)
     }
 
     sInstance->openFloater();
+    // [S24] beside the editor when that is popped out, not left behind in the main window
+    if (sInstance && sInstance->getDependee() && sInstance->getDependee()->isHostedElsewhere() && !sInstance->isHostedElsewhere())
+    {
+        LLFloaterPopoutManager::adopt(sInstance, "script_search");
+    }
 }
 
 LLFloaterScriptSearch::~LLFloaterScriptSearch()
@@ -470,7 +476,8 @@ LLScriptEdCore::LLScriptEdCore(
     setFollowsAll();
     setBorderVisible(false);
 
-    setXMLFilename("panel_script_ed.xml");
+    // [S24] the S24 body of the script windows is one custom-drawn view over the same controls
+    setXMLFilename(gSavedSettings.getBOOL("KVInventoryNew") ? "panel_script_ed_kv.xml" : "panel_script_ed.xml");
     llassert_always(mContainer != NULL);
 }
 

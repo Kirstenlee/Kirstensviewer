@@ -59,6 +59,7 @@
 #include "llvieweraudio.h"
 #include "llviewermenu.h"
 
+#include "llfloaterkvprefs.h"
 #include "llfloaterreg.h"
 #include "llfloaterpreference.h" // for the gear icon
 #include "lltabcontainer.h"
@@ -963,19 +964,8 @@ bool LLPanelNearByMedia::shouldShow(LLViewerMediaImpl* impl)
 
 void LLPanelNearByMedia::onAdvancedButtonClick()
 {
-    // bring up the prefs floater
-    LLFloaterPreference* prefsfloater = dynamic_cast<LLFloaterPreference*>(LLFloaterReg::showInstance("preferences"));
-    if (prefsfloater)
-    {
-        // grab the 'audio' panel from the preferences floater and
-        // bring it the front!
-        LLTabContainer* tabcontainer = prefsfloater->getChild<LLTabContainer>("pref core");
-        LLPanel* audiopanel = prefsfloater->getChild<LLPanel>("audio");
-        if (tabcontainer && audiopanel)
-        {
-            tabcontainer->selectTabPanel(audiopanel);
-        }
-    }
+    // S24 : the Sound and Voice group of S24 Preferences
+    LLFloaterKVPrefs::openGroup("audio");
 }
 
 void LLPanelNearByMedia::onMoreLess()

@@ -6,9 +6,19 @@
  layout="topleft"
  name="associate listing"
  help_topic="associate_listing"
- title="ASSOCIATE LISTING"
+ title="Associate Listing"
  width="375">
-    <text
+    <!-- S24 : the ground, first so that it draws behind everything -->
+  <kv_market_ground
+    follows="all"
+    layout="topleft"
+    left="0"
+    top="19"
+    width="375"
+    height="91"
+    mouse_opaque="false"
+    name="market_ground" />
+  <text
      type="string"
      length="1"
      follows="top|left"
@@ -17,7 +27,9 @@
      layout="topleft"
      left="10"
      top="25"
-     name="message">
+     name="message"
+ text_color="0.91 0.93 0.97 1"
+ text_readonly_color="0.91 0.93 0.97 1">
         Listing ID:
     </text>
     <!--listing_id is a positive S32-->
@@ -31,7 +43,11 @@
      left_delta="0"
      name="listing_id"
      top_pad="5"
-     width="350">
+     width="350"
+ use_bg_color="true"
+ bg_color="0.05 0.075 0.12 1"
+ text_color="0.91 0.93 0.97 1"
+ cursor_color="0.91 0.93 0.97 1">
         Type ID here
     </line_editor>
     <button

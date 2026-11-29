@@ -28,6 +28,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llviewercontrol.h"
+#include "kvblackbox.h"
 
 // Library includes
 #include "llwindow.h"   // getGamma()
@@ -75,11 +76,9 @@
 #include "llfloatertools.h"
 #include "llpaneloutfitsinventory.h"
 #include "llpanellogin.h"
-#include "llpaneltopinfobar.h"
 #include "llspellcheck.h"
 #include "llslurl.h"
 #include "llstartup.h"
-#include "llperfstats.h"
 #include "llcolorswatch.h" // For beam color picker callbacks
 
 #include <filesystem>
@@ -266,6 +265,7 @@ static bool handleWindowResized(const LLSD& newvalue)
 
 static bool handleReleaseGLBufferChanged(const LLSD& newvalue)
 {
+    KVBlackbox::markEvent("graphics setting");
     if (gPipeline.isInit())
     {
         DXPipeline::releaseDXBuffers(gPipeline);
@@ -330,16 +330,9 @@ static bool handleAnisotropicLevelChanged(const LLSD& newvalue)
 
 static bool handleVSyncChanged(const LLSD& newvalue)
 {
-    LLPerfStats::tunables.vsyncEnabled = newvalue.asBoolean();
     if (gViewerWindow && gViewerWindow->getWindow())
     {
         gViewerWindow->getWindow()->toggleVSync(newvalue.asBoolean());
-
-        if (newvalue.asBoolean())
-        {
-            U32 current_target = gSavedSettings.getU32("TargetFPS");
-            gSavedSettings.setU32("TargetFPS", std::min((U32)gViewerWindow->getWindow()->getRefreshRate(), current_target));
-        }
     }
 
     return true;
@@ -437,6 +430,13 @@ static bool handleConsoleMaxLinesChanged(const LLSD& newvalue)
         gConsole->setMaxLines(newvalue.asInteger());
     }
     return true;
+}
+
+// [S24] the new set is heard at once
+static void handleUISoundThemeChanged(const LLSD& newvalue)
+{
+    kv_apply_ui_sound_theme();
+    make_ui_sound("UISndNewIncomingIMSession");
 }
 
 static void handleAudioVolumeChanged(const LLSD& newvalue)
@@ -572,6 +572,12 @@ static bool handleHeroProbeResolutionChanged(const LLSD &newvalue)
 static void syncRenderUpscaleActive()
 {
     gSavedSettings.setBOOL("RenderUpscaleActive", gSavedSettings.getF32("RenderScalePercent") < 100.f);
+}
+
+static bool handleKVBlackboxEnabledChanged(const LLSD& newvalue)
+{
+    KVBlackbox::setEnabled(newvalue.asBoolean());
+    return true;
 }
 
 static bool handleRenderScalePercentChanged(const LLSD&)
@@ -780,18 +786,7 @@ bool toggle_show_navigation_panel(const LLSD& newvalue)
     bool value = newvalue.asBoolean();
 
     LLNavigationBar::getInstance()->setVisible(value);
-    gSavedSettings.setBOOL("ShowMiniLocationPanel", !value);
     gViewerWindow->reshapeStatusBarContainer();
-    return true;
-}
-
-bool toggle_show_mini_location_panel(const LLSD& newvalue)
-{
-    bool value = newvalue.asBoolean();
-
-    LLPanelTopInfoBar::getInstance()->setVisible(value);
-    gSavedSettings.setBOOL("ShowNavbarNavigationPanel", !value);
-
     return true;
 }
 
@@ -799,82 +794,6 @@ bool toggle_show_object_render_cost(const LLSD& newvalue)
 {
     LLFloaterTools::sShowObjectCost = newvalue.asBoolean();
     return true;
-}
-
-void handleTargetFPSChanged(const LLSD& newValue)
-{
-    const auto targetFPS = gSavedSettings.getU32("TargetFPS");
-
-    U32 frame_rate_limit = gViewerWindow->getWindow()->getRefreshRate();
-    if(LLPerfStats::tunables.vsyncEnabled && (targetFPS > frame_rate_limit))
-    {
-        gSavedSettings.setU32("TargetFPS", std::min(frame_rate_limit, targetFPS));
-    }
-    else
-    {
-        LLPerfStats::tunables.userTargetFPS = targetFPS;
-    }
-}
-
-void handleAutoTuneLockChanged(const LLSD& newValue)
-{
-    const auto newval = gSavedSettings.getBOOL("AutoTuneLock");
-    LLPerfStats::tunables.userAutoTuneLock = newval;
-
-    gSavedSettings.setBOOL("AutoTuneFPS", newval);
-}
-
-void handleAutoTuneFPSChanged(const LLSD& newValue)
-{
-    const auto newval = gSavedSettings.getBOOL("AutoTuneFPS");
-    LLPerfStats::tunables.userAutoTuneEnabled = newval;
-    if(newval && LLPerfStats::renderAvatarMaxART_ns == 0) // If we've enabled autotune we override "unlimited" to max
-    {
-        gSavedSettings.setF32("RenderAvatarMaxART", (F32)log10(LLPerfStats::ART_UNLIMITED_NANOS-1000));//triggers callback to update static var
-    }
-}
-
-void handleRenderAvatarMaxARTChanged(const LLSD& newValue)
-{
-    LLPerfStats::tunables.updateRenderCostLimitFromSettings();
-}
-
-void handleUserTargetDrawDistanceChanged(const LLSD& newValue)
-{
-    const auto newval = gSavedSettings.getF32("AutoTuneRenderFarClipTarget");
-    LLPerfStats::tunables.userTargetDrawDistance = newval;
-}
-
-void handleUserMinDrawDistanceChanged(const LLSD &newValue)
-{
-    const auto newval = gSavedSettings.getF32("AutoTuneRenderFarClipMin");
-    LLPerfStats::tunables.userMinDrawDistance = newval;
-}
-
-void handlePerformanceStatsEnabledChanged(const LLSD& newValue)
-{
-    const auto newval = gSavedSettings.getBOOL("PerfStatsCaptureEnabled");
-    LLPerfStats::StatsRecorder::setEnabled(newval);
-}
-void handleUserImpostorByDistEnabledChanged(const LLSD& newValue)
-{
-    bool auto_tune_newval = false;
-    S32 mode = gSavedSettings.getS32("RenderAvatarComplexityMode");
-    if (mode != LLVOAvatar::AV_RENDER_ONLY_SHOW_FRIENDS)
-    {
-        auto_tune_newval = gSavedSettings.getBOOL("AutoTuneImpostorByDistEnabled");
-    }
-    LLPerfStats::tunables.userImpostorDistanceTuningEnabled = auto_tune_newval;
-}
-void handleUserImpostorDistanceChanged(const LLSD& newValue)
-{
-    const auto newval = gSavedSettings.getF32("AutoTuneImpostorFarAwayDistance");
-    LLPerfStats::tunables.userImpostorDistance = newval;
-}
-void handleFPSTuningStrategyChanged(const LLSD& newValue)
-{
-    const auto newval = gSavedSettings.getU32("TuningFPSStrategy");
-    LLPerfStats::tunables.userFPSTuningStrategy = newval;
 }
 
 void handleLocalTerrainChanged(const LLSD& newValue)
@@ -973,7 +892,6 @@ void settings_setup_listeners()
     setting_setup_signal_listener(gSavedSettings, "RenderGlowNoise", handleSetShaderChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderGammaFull", handleSetShaderChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderVolumeLODFactor", handleVolumeLODChanged);
-    setting_setup_signal_listener(gSavedSettings, "RenderAvatarComplexityMode", handleUserImpostorByDistEnabledChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderAvatarLODFactor", handleAvatarLODChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderAvatarPhysicsLODFactor", handleAvatarPhysicsLODChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderTerrainLODFactor", handleTerrainLODChanged);
@@ -987,6 +905,8 @@ void settings_setup_listeners()
     setting_setup_signal_listener(gSavedSettings, "RenderDeferredNoise", handleReleaseGLBufferChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderScalePercent", handleRenderScalePercentChanged);
     syncRenderUpscaleActive();
+    setting_setup_signal_listener(gSavedSettings, "KVBlackboxEnabled", handleKVBlackboxEnabledChanged);
+    KVBlackbox::setEnabled(gSavedSettings.getBOOL("KVBlackboxEnabled"));
     setting_setup_signal_listener(gSavedSettings, "RenderUseDXVK", handleRenderUseDXVKChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderReflectionProbeLevel", handleReflectionProbeDetailChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderReflectionProbeDetail", handleReflectionProbeDetailChanged);
@@ -1025,6 +945,7 @@ void settings_setup_listeners()
     setting_setup_signal_listener(gSavedSettings, "AudioLevelMaster", handleAudioVolumeChanged);
     setting_setup_signal_listener(gSavedSettings, "AudioLevelSFX", handleAudioVolumeChanged);
     setting_setup_signal_listener(gSavedSettings, "AudioLevelUI", handleAudioVolumeChanged);
+    setting_setup_signal_listener(gSavedSettings, "KVUISoundTheme", handleUISoundThemeChanged);
     setting_setup_signal_listener(gSavedSettings, "AudioLevelAmbient", handleAudioVolumeChanged);
     setting_setup_signal_listener(gSavedSettings, "AudioLevelMusic", handleAudioVolumeChanged);
     setting_setup_signal_listener(gSavedSettings, "AudioLevelMedia", handleAudioVolumeChanged);
@@ -1103,7 +1024,6 @@ void settings_setup_listeners()
     setting_setup_signal_listener(gSavedSettings, "AgentPause", toggle_agent_pause);
     setting_setup_signal_listener(gSavedSettings, "FreezeAnimation", toggle_freeze_animation);
     setting_setup_signal_listener(gSavedSettings, "ShowNavbarNavigationPanel", toggle_show_navigation_panel);
-    setting_setup_signal_listener(gSavedSettings, "ShowMiniLocationPanel", toggle_show_mini_location_panel);
     setting_setup_signal_listener(gSavedSettings, "ShowObjectRenderingCost", toggle_show_object_render_cost);
     setting_setup_signal_listener(gSavedSettings, "ForceShowGrid", handleForceShowGrid);
     setting_setup_signal_listener(gSavedSettings, "RenderTransparentWater", handleRenderTransparentWaterChanged);
@@ -1113,16 +1033,6 @@ void settings_setup_listeners()
     setting_setup_signal_listener(gSavedSettings, "DebugAvatarJoints", handleDebugAvatarJointsChanged);
     setting_setup_signal_listener(gSavedSettings, "DebugQualityPerformance", handleDebugQualityPerformanceChanged);
 
-    setting_setup_signal_listener(gSavedSettings, "TargetFPS", handleTargetFPSChanged);
-    setting_setup_signal_listener(gSavedSettings, "AutoTuneFPS", handleAutoTuneFPSChanged);
-    setting_setup_signal_listener(gSavedSettings, "AutoTuneLock", handleAutoTuneLockChanged);
-    setting_setup_signal_listener(gSavedSettings, "RenderAvatarMaxART", handleRenderAvatarMaxARTChanged);
-    setting_setup_signal_listener(gSavedSettings, "PerfStatsCaptureEnabled", handlePerformanceStatsEnabledChanged);
-    setting_setup_signal_listener(gSavedSettings, "AutoTuneRenderFarClipTarget", handleUserTargetDrawDistanceChanged);
-    setting_setup_signal_listener(gSavedSettings, "AutoTuneRenderFarClipMin", handleUserMinDrawDistanceChanged);
-    setting_setup_signal_listener(gSavedSettings, "AutoTuneImpostorFarAwayDistance", handleUserImpostorDistanceChanged);
-    setting_setup_signal_listener(gSavedSettings, "AutoTuneImpostorByDistEnabled", handleUserImpostorByDistEnabledChanged);
-    setting_setup_signal_listener(gSavedSettings, "TuningFPSStrategy", handleFPSTuningStrategyChanged);
     {
         setting_setup_signal_listener(gSavedSettings, "LocalTerrainPaintEnabled", handleLocalTerrainChanged);
         const char* transform_suffixes[] = {

@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <strings>
 	<string name="SECOND_LIFE">
 		Second Life
@@ -483,7 +483,7 @@ Prova ad accedere nuovamente tra un minuto.
 	<string name="TooltipTooManyWearables">
 		Non puoi indossare una cartella che contiene più di [AMOUNT] elementi. Per modificare questo limite, accedi ad Avanzate &gt; Mostra impostazioni di debug &gt; WearFolderLimit.
 	</string>
-	<string name="TooltipPrice" value="L$ [AMOUNT]:"/>
+	<string name="TooltipPrice" value="L$ [AMOUNT]:" />
 	<string name="TooltipSLIcon">
 		Questo link porta a una pagina nel dominio ufficiale SecondLife.com o LindenLab.com.
 	</string>
@@ -589,7 +589,7 @@ Prova ad accedere nuovamente tra un minuto.
 	<string name="TooltipSLAPP">
 		Clicca per avviare il comando secondlife://
 	</string>
-	<string name="CurrentURL" value="URL attuale: [CurrentURL]"/>
+	<string name="CurrentURL" value="URL attuale: [CurrentURL]" />
 	<string name="TooltipEmail">
 		Fai clic per comporre un'email
 	</string>
@@ -774,9 +774,7 @@ http://secondlife.com/support per risolvere il problema.
 	<string name="lsl bytecode">
 		bytecode LSL
 	</string>
-	<string name="tga texture">
-		tga texture
-	</string>
+	<string name="tga texture">texture tga</string>
 	<string name="body part">
 		parte del corpo
 	</string>
@@ -829,7 +827,7 @@ http://secondlife.com/support per risolvere il problema.
 		Non disturbare
 	</string>
 	<string name="AvatarMuted">
-		Mutato
+		Bloccato
 	</string>
 	<string name="anim_express_afraid">
 		Dispiaciuto
@@ -888,9 +886,7 @@ http://secondlife.com/support per risolvere il problema.
 	<string name="anim_dance7">
 		Ballo 7
 	</string>
-	<string name="anim_dance8">
-		Dance 8
-	</string>
+	<string name="anim_dance8">Ballo 8</string>
 	<string name="anim_express_disdain">
 		Sdegno
 	</string>
@@ -1038,9 +1034,7 @@ http://secondlife.com/support per risolvere il problema.
 	<string name="anim_yes_head">
 		Si
 	</string>
-	<string name="multiple_textures">
-		Multiple
-	</string>
+	<string name="multiple_textures">Multipli</string>
 	<string name="use_texture">
 		Usa texture
 	</string>
@@ -1152,7 +1146,7 @@ http://secondlife.com/support per risolvere il problema.
 	<string name="AgentNameSubst">
 		(Tu)
 	</string>
-	<string name="JoinAnExperience"/>
+	<string name="JoinAnExperience" />
 	<string name="SilentlyManageEstateAccess">
 		Omette gli avvisi durante la gestione degli elenchi di accesso alle proprietà immobiliari
 	</string>
@@ -1525,14 +1519,14 @@ http://secondlife.com/support per risolvere il problema.
 	<string name="InventoryOutboxNotMerchantTitle">
 		Chiunque può vendere oggetti nel Marketplace.
 	</string>
-	<string name="InventoryOutboxNotMerchantTooltip"/>
+	<string name="InventoryOutboxNotMerchantTooltip" />
 	<string name="InventoryOutboxNotMerchant">
 		Per diventare un venditore, devi [[MARKETPLACE_CREATE_STORE_URL] creare un negozio nel Marketplace].
 	</string>
 	<string name="InventoryOutboxNoItemsTitle">
 		La tua casella in uscita è vuota.
 	</string>
-	<string name="InventoryOutboxNoItemsTooltip"/>
+	<string name="InventoryOutboxNoItemsTooltip" />
 	<string name="InventoryOutboxNoItems">
 		Trascina le cartelle in questa area e clicca su "Invia a Marketplace" per metterle in vendita su [[MARKETPLACE_DASHBOARD_URL] Marketplace].
 	</string>
@@ -1621,9 +1615,7 @@ Se continui a ricevere questo messaggio, contatta l'assistenza Second Life su ht
 	<string name="Marketplace Error Unsellable Item">
 		Questo articolo non può essere venduto nel Marketplace.
 	</string>
-	<string name="MarketplaceNoID">
-		no Mkt ID
-	</string>
+	<string name="MarketplaceNoID">nessun ID Mkt</string>
 	<string name="MarketplaceLive">
 		in elenco
 	</string>
@@ -1651,44 +1643,44 @@ Se continui a ricevere questo messaggio, contatta l'assistenza Second Life su ht
 	<string name="Unconstrained">
 		Senza limitazioni
 	</string>
-	<string name="no_transfer" value="(nessun trasferimento)"/>
-	<string name="no_modify" value="(nessuna modifica)"/>
-	<string name="no_copy" value="(nessuna copia)"/>
-	<string name="worn" value="(indossato)"/>
-	<string name="link" value="(link)"/>
-	<string name="broken_link" value="(broken_link)&quot;"/>
+	<string name="no_transfer" value="(nessun trasferimento)" />
+	<string name="no_modify" value="(nessuna modifica)" />
+	<string name="no_copy" value="(nessuna copia)" />
+	<string name="worn" value="(indossato)" />
+	<string name="link" value="(link)" />
+	<string name="broken_link" value="(broken_link)&quot;" />
 	<string name="LoadingContents">
 		Caricamento del contenuto...
 	</string>
 	<string name="NoContents">
 		Nessun contenuto
 	</string>
-	<string name="WornOnAttachmentPoint" value="(indossato su [ATTACHMENT_POINT])"/>
-	<string name="AttachmentErrorMessage" value="([ATTACHMENT_ERROR])"/>
-	<string name="ActiveGesture" value="[GESLABEL] (attivo)"/>
-	<string name="Chat Message" value="Chat:"/>
-	<string name="Sound" value="Suono :"/>
-	<string name="Wait" value="--- Attendi :"/>
-	<string name="AnimFlagStop" value="Ferma l'animazione :"/>
-	<string name="AnimFlagStart" value="Inizia l'animazione :"/>
-	<string name="Wave" value="Saluta con la mano"/>
-	<string name="GestureActionNone" value="Nessuna"/>
-	<string name="HelloAvatar" value="Ciao, avatar!"/>
-	<string name="ViewAllGestures" value="Visualizza tutto &gt;&gt;"/>
-	<string name="GetMoreGestures" value="Altre &gt;&gt;"/>
-	<string name="Animations" value="Animazioni,"/>
-	<string name="Calling Cards" value="Biglietti da visita,"/>
-	<string name="Clothing" value="Vestiti,"/>
-	<string name="Gestures" value="Gesture,"/>
-	<string name="Landmarks" value="Punti di riferimento,"/>
-	<string name="Notecards" value="Biglietti,"/>
-	<string name="Objects" value="Oggetti,"/>
-	<string name="Scripts" value="Script,"/>
-	<string name="Sounds" value="Suoni,"/>
-	<string name="Textures" value="Texture,"/>
-	<string name="Snapshots" value="Fotografie,"/>
-	<string name="No Filters" value="No"/>
-	<string name="Since Logoff" value="- Dall'uscita"/>
+	<string name="WornOnAttachmentPoint" value="(indossato su [ATTACHMENT_POINT])" />
+	<string name="AttachmentErrorMessage" value="([ATTACHMENT_ERROR])" />
+	<string name="ActiveGesture" value="[GESLABEL] (attivo)" />
+	<string name="Chat Message" value="Chat:" />
+	<string name="Sound" value="Suono :" />
+	<string name="Wait" value="--- Attendi :" />
+	<string name="AnimFlagStop" value="Ferma l'animazione :" />
+	<string name="AnimFlagStart" value="Inizia l'animazione :" />
+	<string name="Wave" value="Saluta con la mano" />
+	<string name="GestureActionNone" value="Nessuna" />
+	<string name="HelloAvatar" value="Ciao, avatar!" />
+	<string name="ViewAllGestures" value="Visualizza tutto &gt;&gt;" />
+	<string name="GetMoreGestures" value="Altre &gt;&gt;" />
+	<string name="Animations" value="Animazioni," />
+	<string name="Calling Cards" value="Biglietti da visita," />
+	<string name="Clothing" value="Vestiti," />
+	<string name="Gestures" value="Gesture," />
+	<string name="Landmarks" value="Punti di riferimento," />
+	<string name="Notecards" value="Biglietti," />
+	<string name="Objects" value="Oggetti," />
+	<string name="Scripts" value="Script," />
+	<string name="Sounds" value="Suoni," />
+	<string name="Textures" value="Texture," />
+	<string name="Snapshots" value="Fotografie," />
+	<string name="No Filters" value="No" />
+	<string name="Since Logoff" value="- Dall'uscita" />
 	<string name="InvFolder My Inventory">
 		Il mio inventario
 	</string>
@@ -2205,17 +2197,17 @@ Se continui a ricevere questo messaggio, contatta l'assistenza Second Life su ht
 	<string name="GroupsNone">
 		nessuno
 	</string>
-	<string name="Group" value="(gruppo)"/>
+	<string name="Group" value="(gruppo)" />
 	<string name="Unknown">
 		(Sconosciuto)
 	</string>
-	<string name="SummaryForTheWeek" value="Riassunto della settimana, partendo dal "/>
-	<string name="NextStipendDay" value=". Il prossimo giorno di stipendio è "/>
+	<string name="SummaryForTheWeek" value="Riassunto della settimana, partendo dal " />
+	<string name="NextStipendDay" value=". Il prossimo giorno di stipendio è " />
 	<string name="GroupPlanningDate">
 		[mthnum,datetime,utc]/[day,datetime,utc]/[year,datetime,utc]
 	</string>
-	<string name="GroupIndividualShare" value="Gruppo       Dividendi individuali"/>
-	<string name="GroupColumn" value="Gruppo"/>
+	<string name="GroupIndividualShare" value="Gruppo       Dividendi individuali" />
+	<string name="GroupColumn" value="Gruppo" />
 	<string name="Balance">
 		Saldo
 	</string>
@@ -2262,13 +2254,13 @@ Se continui a ricevere questo messaggio, contatta l'assistenza Second Life su ht
 		Gruppi sempre consentiti: ([ALLOWEDGROUPS], max [MAXACCESS])
 	</string>
 	<string name="RegionInfoBannedResidents">
-		Sempre esclusi: ([BANNEDAGENTS], max [MAXBANNED])
+		Sempre banditi: ([BANNEDAGENTS], max [MAXBANNED])
 	</string>
 	<string name="RegionInfoListTypeAllowedAgents">
 		Sempre consentiti:
 	</string>
 	<string name="RegionInfoListTypeBannedAgents">
-		Sempre esclusi:
+		Sempre banditi
 	</string>
 	<string name="RegionInfoAllEstates">
 		tutte le proprietà immobiliari
@@ -2522,9 +2514,9 @@ Se continui a ricevere questo messaggio, contatta l'assistenza Second Life su ht
 	<string name="RegionNoCovenantOtherOwner">
 		Non esiste alcun regolamento per questa proprietà. Il terreno di questa proprietà è messo in vendita dal proprietario, non dalla Linden Lab.  Contatta il proprietario del terreno per i dettagli della vendita.
 	</string>
-	<string name="covenant_last_modified" value="Ultima modifica: "/>
-	<string name="none_text" value="(nessuno)"/>
-	<string name="never_text" value="(mai)"/>
+	<string name="covenant_last_modified" value="Ultima modifica: " />
+	<string name="none_text" value="(nessuno)" />
+	<string name="never_text" value="(mai)" />
 	<string name="GroupOwned">
 		Di proprietà di un gruppo
 	</string>
@@ -2555,9 +2547,7 @@ Se continui a ricevere questo messaggio, contatta l'assistenza Second Life su ht
 	<string name="EnvironmentNormalMap">
 		Mappa normale
 	</string>
-	<string name="EnvironmentTransparent">
-		Transparent
-	</string>
+	<string name="EnvironmentTransparent">Trasparente</string>
 	<string name="ClassifiedClicksTxt">
 		Clicca: [TELEPORT] teleport, [MAP] mappa, [PROFILE] profilo
 	</string>
@@ -2775,9 +2765,7 @@ Tipi conosciuti .wav, .tga, .bmp, .jpg, .jpeg, or .bvh
 	<string name="Linden Location">
 		Luogo dei Linden
 	</string>
-	<string name="Adult">
-		Adult
-	</string>
+	<string name="Adult">Adulti</string>
 	<string name="Arts&amp;Culture">
 		Arte &amp; Cultura
 	</string>
@@ -3647,9 +3635,7 @@ Se il messaggio persiste, contatta [SUPPORT_SITE].
 	<string name="Lip Width">
 		Larghezza labbra
 	</string>
-	<string name="Lipgloss">
-		Lipgloss
-	</string>
+	<string name="Lipgloss">Lucidalabbra</string>
 	<string name="Lipstick">
 		Rossetto
 	</string>
@@ -4967,7 +4953,7 @@ Segnala abuso
 	<string name="outfit_photo_verify_dimensions_error">
 		Impossibile verificare le dimensioni della foto. Attendi che le dimensioni siano visualizzate nel selettore.
 	</string>
-	<string name="words_separator" value=","/>
+	<string name="words_separator" value="," />
 	<string name="server_is_down">
 		Nonostante i nostri tentativi, si è verificato un errore imprevisto.
 
@@ -4999,7 +4985,7 @@ Consulta la pagina http://status.secondlifegrid.net per determinare se il proble
 		US$ [AMOUNT]
 	</string>
 	<string name="Group Ban">
-		Espulsione di gruppo
+		Bando dal gruppo
 	</string>
 	<string name="Membership">
 		Abbonamento
@@ -5099,9 +5085,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 	<string name="Backsp">
 		Backsp
 	</string>
-	<string name="Shift">
-		Shift
-	</string>
+	<string name="Shift">Maiusc</string>
 	<string name="Ctrl">
 		Ctrl
 	</string>
@@ -5462,9 +5446,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 	<string name="Command_Marketplace_Label">
 		Mercato
 	</string>
-	<string name="Command_MarketplaceListings_Label">
-		Marketplace
-	</string>
+	<string name="Command_MarketplaceListings_Label">Mercato</string>
 	<string name="Command_MiniMap_Label">
 		Mini mappa
 	</string>
@@ -5651,9 +5633,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 	<string name="Pathfinding_Object_Attr_Character">
 		Personaggio
 	</string>
-	<string name="Pathfinding_Object_Attr_MultiSelect">
-		(Multiple)
-	</string>
+	<string name="Pathfinding_Object_Attr_MultiSelect">(Multipli)</string>
 	<string name="snapshot_quality_very_low">
 		Molto basso
 	</string>
@@ -5672,9 +5652,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 	<string name="TeleportMaturityExceeded">
 		Il Residente non può visitare questa regione.
 	</string>
-	<string name="UserDictionary">
-		[User]
-	</string>
+	<string name="UserDictionary">[Utente]</string>
 	<string name="experience_tools_experience">
 		Esperienza
 	</string>
@@ -5694,7 +5672,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 		CONSENTITO
 	</string>
 	<string name="Blocked_Experiences_Tab">
-		BLOCCATO
+		BLOCCATE
 	</string>
 	<string name="Contrib_Experiences_Tab">
 		FORNITORE
@@ -5756,9 +5734,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 	<string name="ExperiencePermissionShort10">
 		Controllo videocamera
 	</string>
-	<string name="ExperiencePermissionShort11">
-		Teleport
-	</string>
+	<string name="ExperiencePermissionShort11">Teletrasporto</string>
 	<string name="ExperiencePermissionShort12">
 		Autorizzazione
 	</string>
@@ -5825,4 +5801,28 @@ Assistenza nel sito SecondLife.com e segnala il problema.
 
 [https://community.secondlife.com/knowledgebase/english/error-messages-r520/#Section__3 Base conoscenze]
 	</string>
-</strings>
+<string name="PermYes">Sì</string><string name="InvFolder Settings">Impostazioni</string><string name="MuteAvatar">Blocca</string><string name="UnmuteObject">Sblocca</string><string name="UnmuteAvatar">Sblocca</string><string name="LocationCtrlForSaleTooltip">Acquista questo terreno</string><string name="Left">Sinistra</string><string name="Right">Destra</string><string name="Up">Su</string><string name="Down">Giù</string><string name="Command_HowTo_Label">Istruzioni</string><string name="sky">Cielo</string><string name="water">Acqua</string><string name="CertInvalid">Impossibile caricare il certificato. Contatta l'amministratore della griglia.</string><string name="CertAllocationFailure">Impossibile allocare la memoria openssl per il certificato.</string><string name="AgniGridLabelShort">Agni (produzione)</string><string name="LoginFailed">
+"La procedura di accesso non è stata completata per problemi di sistema. Riprova tra qualche minuto.
+Se ritieni che si tratti di un errore, contatta l'assistenza su https://support.secondlife.com"
+</string><string name="PacificTime">Ora del Pacifico</string><string name="LoginFailedAuthenticationMFARequired">
+Per continuare l'accesso, inserisci un nuovo codice dalla tua app di autenticazione a più fattori.
+Se ritieni che si tratti di un errore, contatta support@secondlife.com
+</string><string name="Antique">Antico</string><string name="Badtrip">Brutto trip</string><string name="Blownhighlights">Alte luci bruciate</string><string name="Softfocus">Sfocatura morbida</string><string name="Brighten">Schiarisci</string><string name="Cartoon">Cartone animato</string><string name="Darken">Scurisci</string><string name="Edges">Bordi luminosi</string><string name="Focus">Messa a fuoco centrale</string><string name="Heatwave">Ondata di calore</string><string name="Lightleak">Infiltrazione di luce</string><string name="Linearize">Linearizza</string><string name="Negative">Negativo</string><string name="Overcast">Cielo coperto</string><string name="Posterize">Posterizza</string><string name="Rotatecolors180">Variazione colore</string><string name="Sharpen">Nitidezza</string><string name="ReorderClothingTooltip">Trascina per riordinare gli strati, oppure usa le frecce</string><string name="TooltipOutfitNotInInventory">Puoi mettere in "Il mio vestiario" solo articoli o vestiari del tuo inventario personale</string><string name="TooltipCantCreateOutfit">Uno o più articoli non possono essere usati in "Il mio vestiario"</string><string name="TooltipCantMoveOutfitIntoOutfit">Impossibile spostare un vestiario in un altro vestiario</string><string name="TooltipTextureRestrictedDrop">
+Sono consentite solo texture
+con permessi di copia e trasferimento
+senza restrizioni.
+</string><string name="ServerUnavailable">Servizio non disponibile.</string><string name="AvatarNameMultiple">(multipli)</string><string name="render material">materiale</string><string name="ScriptTakeMoneyCaution">L'oggetto '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' chiede l'accesso totale al tuo conto in dollari Linden. Se consenti l'accesso, potrà prelevare fondi dal tuo conto in qualsiasi momento, o svuotarlo completamente, in modo continuativo e senza ulteriori avvisi.</string><string name="PrivilegedLandAccessCaution">L'oggetto '&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' chiede un accesso privilegiato al tuo terreno. Se consenti l'accesso, potrà vendere il tuo terreno senza ulteriori avvisi.</string><string name="ManageEstateSilently">Gestire le tue proprietà immobiliari senza notifiche</string><string name="ChangeYourDefaultAnimations">Cambiare le tue animazioni predefinite</string><string name="PrivilegedLandAccess">Vendere terreni per tuo conto.</string><string name="UseGameControlInputs">Usare gli input del gamepad.</string><string name="NotConnected">Non connesso</string><string name="Linden Homes / Full Region">Linden Homes / Regione intera</string><string name="Validator_InvalidNumericString">Stringa numerica non valida: "[STR]"</string><string name="Validator_ShouldNotBeMinus">Carattere iniziale non valido: '[CH]' (non deve essere un segno meno)</string><string name="Validator_ShouldNotBeMinusOrZero">Carattere iniziale non valido: '[CH]' (non deve essere né un segno meno né uno zero)</string><string name="Validator_ShouldBeDigit">Carattere [NR] non valido: '[CH]' (deve essere solo una cifra)</string><string name="Validator_ShouldBeDigitOrDot">Carattere [NR] non valido: '[CH]' (deve essere solo una cifra o un punto decimale)</string><string name="Validator_ShouldBeDigitOrAlpha">Carattere [NR] non valido: '[CH]' (deve essere solo una cifra o un carattere ASCII alfanumerico)</string><string name="Validator_ShouldBeDigitOrAlphaOrSpace">Carattere [NR] non valido: '[CH]' (deve essere solo una cifra, un carattere ASCII alfanumerico o uno spazio)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunct">Carattere [NR] non valido: '[CH]' (deve essere solo una cifra, un carattere ASCII alfanumerico o un segno di punteggiatura)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunctNotSpace">Carattere [NR] non valido: '[CH]' (deve essere solo una cifra, un carattere ASCII alfanumerico o un segno di punteggiatura, senza spazi)</string><string name="Validator_ShouldBeDigitNotSpace">Carattere [NR] non valido: '[CH]' (deve essere solo una cifra, senza spazi)</string><string name="Validator_ShouldBeASCII">Carattere [NR] non valido: '[CH]' (deve essere solo un carattere ASCII)</string><string name="Validator_ShouldBeNewLineOrASCIINoPipe">Il carattere [CH] in posizione [NR] deve essere ASCII stampabile (esclusa la barra verticale) o un'interruzione di riga</string><string name="InventoryNoMatchingFavorites">Non hai contrassegnato nessun articolo come preferito.</string><string name="MarketplaceNoListing">Non hai ancora nessun annuncio.</string><string name="InventorySingleFolderEmpty">La cartella è vuota.</string><string name="InventorySingleFolderNoMatches">Nessun risultato.</string><string name="InventoryNoMaterial">Non hai una copia di questo materiale nel tuo inventario</string><string name="InventoryMarketplaceConnectionError">
+Connessione agli annunci di Marketplace non riuscita.
+Se continui a ricevere questo messaggio, contatta l'assistenza di Second Life su http://support.secondlife.com
+</string><string name="InventoryMarketplaceConnectionErrorReason">
+Connessione agli annunci di Marketplace non riuscita. Motivo: [REASON]
+Se continui a ricevere questo messaggio, contatta l'assistenza di Second Life su http://support.secondlife.com
+</string><string name="InvFolder Material">Materiali</string><string name="InvFolder Materials">Materiali</string><string name="AlreadyInGroup">Fai già parte di questo gruppo</string><string name="RegionInfoEstateManagers">Manager della proprietà immobiliare: ([ESTATEMANAGERS], max [MAXMANAGERS])</string><string name="GroupMoneyStartDate">Transazioni dal [weekday,datetime,utc] [mth,datetime,utc] [day,datetime,utc], [year,datetime,utc]</string><string name="MBDeviceLost">Il dispositivo grafico è andato perso (arresto o ripristino del driver, aggiornamento del driver della GPU o scollegamento di una GPU). Kirstens S24 deve chiudersi: riavvia il viewer.</string><string name="MBOutOfMemoryTitle">Memoria esaurita</string><string name="MBOutOfMemoryErr">
+La richiesta di memoria di [APP_NAME] non è riuscita. L'applicazione non può continuare e sarà chiusa.
+
+Se la RAM del computer è poca, chiudi le applicazioni pesanti prima di avviare Second Life, assegna un file di paging o riduci le impostazioni grafiche, come la distanza di disegno.
+</string><string name="MBMissingFile">
+[APP_NAME] non è riuscito ad accedere ad alcuni file necessari o a trovarli e sarà chiuso.
+
+Reinstalla il viewer da  https://secondlife.com/support/downloads/ e contatta https://support.secondlife.com se il problema persiste dopo la reinstallazione.
+</string><string name="LocationCtrlVoiceTooltip">Voce non disponibile qui</string><string name="LocationCtrlFlyTooltip">Volo non consentito</string><string name="LocationCtrlPushTooltip">Spinte non consentite</string><string name="LocationCtrlBuildTooltip">Costruzione/rilascio di oggetti non consentito</string><string name="LocationCtrlScriptsTooltip">Script non consentiti</string><string name="LocationCtrlDamageTooltip">Salute</string><string name="answering-im">Connessione in corso...</string><string name="share_alert">Trascina qui gli articoli dall'inventario</string><string name="teleport_preamble_compact_chat">Ora sei a</string><string name="New Material">Nuovo materiale</string><string name="texture_load_area_error">Impossibile caricare immagini più grandi di [PIXELS] pixel</string><string name="texture_load_format_error">Formato immagine errato.</string><string name="texture_load_empty_file">Il file è vuoto.</string><string name="InternalMembership">Interno</string><string name="MembershipUpgradeText">Cambia piano di abbonamento...</string><string name="MembershipPremiumText">Il mio abbonamento Premium</string><string name="Command_AO_Tooltip">Configura l'AO del viewer</string><string name="Command_HowTo_Tooltip">Come eseguire le operazioni più comuni</string><string name="Command_Performance_Tooltip">S24 Tune-Up: controlla la frequenza dei fotogrammi e scopri cosa pesa di più</string><string name="Command_KVQuickChat_Tooltip">Q Chat - Barra di chat compatta per chiacchierare nel mondo in modo immersivo</string><string name="Material Texture Name Header">Texture presenti in questo materiale:</string><string name="material_selection_title">Selezione del materiale</string><string name="material_selection_text">Seleziona materiale:</string><string name="material_batch_import_text">--- Carica tutto in blocco ---</string><string name="Mav_Details_MAV_BLOCK_MISSING">Dati mancanti. Assicurati che il LOD alto sia presente e valido. Imposta il modello fisico se non è impostato.</string><string name="day">Ciclo giorno</string><string name="GameControlFlycamOn">Flycam del controller di gioco attivata</string><string name="GameControlFlycamOff">Flycam del controller di gioco disattivata</string><string name="GameControlFlycamBlockedRlv">La flycam non è disponibile mentre sono attive restrizioni sulla fotocamera</string><string name="CombatSettingsNoUrl">Al momento questa regione non può accettare modifiche alle impostazioni di combattimento</string></strings>

@@ -267,6 +267,8 @@ public:
     S32 getLastTabGroup() const                 { return mLastTabGroup; }
 
     bool        isInVisibleChain() const;
+    void        setHostedElsewhere(bool hosted) { mHostedElsewhere = hosted; }
+    bool        isHostedElsewhere() const { return mHostedElsewhere; }
     bool        isInEnabledChain() const;
 
     void        setFocusRoot(bool b)            { mIsFocusRoot = b; }
@@ -590,6 +592,7 @@ private:
 
 	// location in pixels, relative to surrounding structure, bottom,left=0,0
     bool        mVisible;
+    bool        mHostedElsewhere = false;   // [S24] hidden here because a pop-out window draws it: still counts as visible
 	LLRect		mRect;
 	LLRect		mBoundingRect;
 	
@@ -688,6 +691,9 @@ public:
 	static S32 sLastLeftXML;
 	static S32 sLastBottomXML;
     static bool sForceReshape;
+    // [S24] true while a popped-out window is drawn into its own surface: its position in the main window then says
+    // nothing about what is on screen, so no child may be skipped for lying outside the main window
+    static bool sDrawOffscreen;
 };
 
 namespace LLInitParam

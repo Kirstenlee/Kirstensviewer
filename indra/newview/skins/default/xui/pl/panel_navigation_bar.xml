@@ -14,10 +14,10 @@
 				<label name="favorites_bar_label" tool_tip="Przeciągnij swoje landmarki tutaj by szybko dostać się do swoich ulubionych miejsc w Second Life!">
 					Pasek Ulubionych
 				</label>
-				<more_button name=">>" tool_tip="Pokaż więcej Moich Ulubionych">
-					Więcej &#9660;
+				<more_button name="&gt;&gt;" tool_tip="Pokaż więcej Moich Ulubionych">
+					Więcej ▼
 				</more_button>
 			</favorites_bar>
-		</layout_panel>
+		<button name="landmarks_btn" tool_tip="Moje landmarki" /></layout_panel>
 	</layout_stack>
-</panel>
+<button name="kv_topbar_options" tool_tip="Opcje górnego paska" /></panel>

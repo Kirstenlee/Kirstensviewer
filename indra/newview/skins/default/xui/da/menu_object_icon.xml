@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Object Icon Menu">
-	<menu_item_call label="Objekt Profil..." name="Object Profile"/>
-	<menu_item_call label="Blokér..." name="Block"/>
-</menu>
+	<menu_item_call label="Objekt Profil..." name="Object Profile" />
+	<menu_item_call label="Blokér..." name="Block" />
+<menu_item_call name="Unblock" label="Fjern blokering" /><menu_item_call name="zoom_in" label="Zoom ind" /><menu_item_call name="show_on_map" label="Vis på kort" /><menu_item_call name="teleport_to_object" label="Teleportér til objektets placering" /><menu_item_call name="Report Abuse" label="Anmeld misbrug..." /></menu>

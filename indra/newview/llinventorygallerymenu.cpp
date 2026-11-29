@@ -24,6 +24,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 
 #include "llinventorygallery.h"
 #include "llinventorygallerymenu.h"
@@ -365,7 +366,7 @@ void LLInventoryGalleryContextMenu::doToSelected(const LLSD& userdata)
         LLSD key;
         key["type"] = "landmark";
         key["id"] = mUUIDs.front();
-        LLFloaterSidePanelContainer::showPanel("places", key);
+        LLFloaterKVPlaces::showProfile(key);
     }
     else if ("show_on_map" == action)
     {

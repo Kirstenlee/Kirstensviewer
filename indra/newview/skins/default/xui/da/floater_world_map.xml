@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="worldmap" title="VERDENSKORT">
 	<panel name="layout_panel_1">
 		<text name="events_label">
@@ -6,7 +6,7 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_2">
-		<button name="Show My Location" tool_tip="Centrer kortet på din avatars lokation"/>
+		<button name="Show My Location" tool_tip="Centrer kortet på din avatars lokation" />
 		<text name="me_label">
 			Mig
 		</text>
@@ -25,7 +25,7 @@
 		<text name="by_owner_label">
 			efter ejer
 		</text>
-		<button name="Go Home" tool_tip="Teleportér til min hjemmelokation"/>
+		<button name="Go Home" tool_tip="Teleportér til min hjemmelokation" />
 		<text name="Home_label">
 			Hjem
 		</text>
@@ -35,7 +35,7 @@
 		<text name="pg_label">
 			Generelt
 		</text>
-		<check_box initial_value="true" name="events_mature_chk"/>
+		<check_box initial_value="true" name="events_mature_chk" />
 		<text name="events_mature_label">
 			Moderat
 		</text>
@@ -50,24 +50,24 @@
 	</panel>
 	<panel name="layout_panel_4">
 		<combo_box label="Venner online" name="friend combo" tool_tip="Vis venner på kortet">
-			<combo_box.item label="Mine venner som er online" name="item1"/>
+			<combo_box.item label="Mine venner som er online" name="item1" />
 		</combo_box>
 		<combo_box label="Mine landemærker" name="landmark combo" tool_tip="Landemærke der skal vises på kort">
-			<combo_box.item label="Mine landemærker" name="item1"/>
+			<combo_box.item label="Mine landemærker" name="item1" />
 		</combo_box>
-		<search_editor label="Regioner efter navn" name="location" tool_tip="Indtast navn på en region"/>
-		<button label="Find" name="DoSearch" tool_tip="Led efter region"/>
-		<button name="Clear" tool_tip="Fjern søgelinier og nulstil kort"/>
+		<search_editor label="Regioner efter navn" name="location" tool_tip="Indtast navn på en region" />
+		<button label="Find" name="DoSearch" tool_tip="Led efter region" />
+		<button name="Clear" tool_tip="Fjern søgelinier og nulstil kort" />
 		<text name="events_label">
 			Lokation:
 		</text>
-		<button label="Teleport" name="Teleport" tool_tip="Teleportér til valgte sted"/>
-		<button label="Kopiér SLurl" name="copy_slurl" tool_tip="Kopierer nuværende lokation som SLurl der kan sendes på web."/>
-		<button label="Vis valgte" name="Show Destination" tool_tip="Centrér kortet på valgte lokation"/>
+		<button label="Teleport" name="Teleport" tool_tip="Teleportér til valgte sted" />
+		<button label="Kopiér SLurl" name="copy_slurl" tool_tip="Kopierer nuværende lokation som SLurl der kan sendes på web." />
+		<button label="Vis valgte" name="Show Destination" tool_tip="Centrér kortet på valgte lokation" />
 	</panel>
 	<panel name="layout_panel_5">
 		<text name="zoom_label">
 			Zoom
 		</text>
 	</panel>
-</floater>
+<layout_stack name="floater_map_stack"><layout_panel name="controls_lp"><panel name="layout_panel_2"><text name="Home_label">Hjem</text><text name="pg_label">Generelt</text><text name="events_mature_label">Moderat</text><text name="events_adult_label">Voksent</text><button name="Show My Location" tool_tip="Centrér kortet på min avatars placering" /><text name="me_label">Mig</text><text name="person_label">Person</text><text name="infohub_label">Infohub</text><text name="land_sale_label">Land til salg</text><text name="auction_label">landauktion</text><text name="by_owner_label">af ejer</text><text name="grid_coords_label">Vis gridkoordinater på kortet</text><button name="Go Home" tool_tip="Teleportér til mit hjem" /><text name="events_label">Begivenheder:</text></panel><panel name="layout_panel_7"><button name="Teleport" label="Teleportér" tool_tip="Teleportér til den valgte placering" /><button name="copy_slurl" label="Kopiér SLurl" tool_tip="Kopierer den aktuelle placering som SLurl til brug på nettet." /><text name="events_label">Placering:</text><button name="Show Destination" label="Vis det valgte" tool_tip="Centrér kortet på den valgte placering" /></panel><panel name="layout_panel_5"><text name="zoom_label">Zoom</text></panel><panel name="layout_panel_1"><text name="events_label">Forklaring</text></panel><panel name="layout_panel_3"><text name="find_on_map_label">Find på kortet</text></panel><panel name="layout_panel_4"><combo_box name="friend combo" label="Venner online" tool_tip="Vis venner på kortet"><combo_box.item name="item1" label="Mine venner online" /></combo_box><combo_box name="landmark combo" label="Mine landemærker" tool_tip="Landemærke, der skal vises på kortet"><combo_box.item name="item1" label="Mine landemærker" /></combo_box><search_editor name="location" label="Regioner efter navn" tool_tip="Skriv navnet på en region" /><button name="DoSearch" label="Find" tool_tip="Søg efter region" /><button name="Clear" tool_tip="Ryd sporingslinjer og nulstil kortet" /></panel></layout_panel><layout_panel name="map_lp"><panel name="expand_btn_panel" tool_tip="Skjul kortknapper"><icon name="expand_collapse_icon" tool_tip="Skjul kortknapper" /></panel></layout_panel></layout_stack><string name="UnnamedParcel">(Unavngiven parcel)</string></floater>

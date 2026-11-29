@@ -19,7 +19,7 @@
 					<stat_bar name="texture_cache_read_latency" label="Opóźnienie odczytu cache" />
 					<stat_bar name="numimagesstat" label="Suma" />
 					<stat_bar name="numrawimagesstat" label="Suma surowych" />
-				</stat_view>
+				<stat_bar name="texture_decode_latency" label="Opóźnienie dekodowania cache" /><stat_bar name="texture_write_latency" label="Opóźnienie zapisu cache" /><stat_bar name="texture_fetch_latency" label="Opóźnienie pobierania z cache" /><stat_bar name="texture_fetch_time" label="Czas pobierania z cache" /></stat_view>
 				<stat_view name="network" label="Sieć">
 					<stat_bar name="packetsinstat" label="Pakiety wchodzące" unit_label="/sek" />
 					<stat_bar name="packetsoutstat" label="Pakiety wychodzące" unit_label="/sek" />

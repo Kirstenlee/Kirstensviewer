@@ -43,6 +43,10 @@ class LLConversationLogList: public LLFlatListViewEx, public LLConversationLogOb
 {
     LOG_CLASS(LLConversationLogList);
 public:
+    // [S24] the same actions and rules for the list inside the Conversations window
+    static void kvAct(const class LLConversation& conversation, const std::string& command_name);
+    static bool kvEnabled(const class LLConversation& conversation, const std::string& command_name);
+
 
     typedef enum e_sort_oder{
         E_SORT_BY_NAME = 0,

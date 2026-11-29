@@ -16,7 +16,7 @@
 		<menu_item_call label="Nowa warstwa alpha" name="New Alpha" />
 		<menu_item_call label="Nowa fizyka" name="New Physics" />
 		<menu_item_call label="Nowy tatuaż" name="New Tattoo" />
-	</menu>
+	<menu_item_call name="New Universal" label="Nowa warstwa uniwersalna" /></menu>
 	<menu label="Nowe części ciała" name="New Body Parts">
 		<menu_item_call label="Nowy kształt" name="New Shape" />
 		<menu_item_call label="Nowa skórka" name="New Skin" />
@@ -27,4 +27,4 @@
 	<menu_item_call label="Zwiń wszystkie foldery" name="collapse" />
 	<menu_item_call label="Zmień nazwę stroju" name="rename" />
 	<menu_item_call label="Usuń strój" name="delete_outfit" />
-</toggleable_menu>
+<menu_item_call name="thumbnail" label="Obraz..." /><menu_item_call name="favorites_add" label="Dodaj do ulubionych strojów" /><menu_item_call name="favorites_remove" label="Usuń z ulubionych strojów" /><menu_item_call name="save" label="Zapisz w tym stroju" /><menu_item_check name="inventory_settings" label="Ustawienia Szafy..." /></toggleable_menu>

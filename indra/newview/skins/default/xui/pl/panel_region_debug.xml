@@ -29,4 +29,4 @@
 	<button label="Szczytowe skrypty" name="top_scripts_btn" tool_tip="Lista obiektów najdłużej wykonujących skrypty" />
 	<button label="Anuluj restart" name="cancel_restart_btn" tool_tip="Anuluj restart regionu" />
 	<button label="Debugowanie regionu" name="region_debug_console_btn" tool_tip="Otwórz konsolę debugowania regionu" />
-</panel>
+<text name="region_text_lbl">Region:</text></panel>

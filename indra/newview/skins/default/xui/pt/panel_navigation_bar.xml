@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="navigation_bar">
 	<layout_stack name="nvp_stack">
 		<layout_panel name="navigation_layout_panel">
 			<panel name="navigation_panel">
-				<pull_button name="back_btn" tool_tip="Voltar para região anterior"/>
-				<pull_button name="forward_btn" tool_tip="Avançar uma região"/>
-				<button name="home_btn" tool_tip="Teletransportar para meu início"/>
-				<location_input label="Onde" name="location_combo"/>
+				<pull_button name="back_btn" tool_tip="Voltar para região anterior" />
+				<pull_button name="forward_btn" tool_tip="Avançar uma região" />
+				<button name="home_btn" tool_tip="Teletransportar para meu início" />
+				<location_input label="Onde" name="location_combo" />
 			</panel>
 		</layout_panel>
 		<layout_panel name="favorites_layout_panel">
@@ -18,6 +18,6 @@
 					Mais ▼
 				</more_button>
 			</favorites_bar>
-		</layout_panel>
+		<button name="landmarks_btn" tool_tip="Meus landmarks" /></layout_panel>
 	</layout_stack>
-</panel>
+<button name="kv_topbar_options" tool_tip="Opções da barra superior" /></panel>

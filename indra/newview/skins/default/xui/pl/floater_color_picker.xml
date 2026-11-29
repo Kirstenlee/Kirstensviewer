@@ -26,4 +26,4 @@
 	<text name="(Drag below to save.)">
 		(Przeciągnij by zapisać)
 	</text>
-</floater>
+<kv_build_section name="section_0" label="BARWA I NASYCENIE" /><kv_build_section name="section_1" label="KOLOR" /><kv_build_section name="section_2" label="KOPIUJ JAKO" /><kv_build_section name="section_3" label="KOLORY: 96 GOTOWYCH, 48 WOLNYCH" /><text name="hex_text">Hex:</text><combo_box name="copy_color_combobox"><combo_box.item name="copy_as" label="Kopiuj jako..." /></combo_box><button name="select_btn" label="Gotowe" label_selected="Gotowe" /></floater>

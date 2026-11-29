@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="preview_anim">
 	<floater.string name="Title">
 		Animation : [NAME]
@@ -6,6 +6,13 @@
 	<text name="desc txt">
 		Description :
 	</text>
-	<button label="Exécuter dans SL" label_selected="Arrêter" name="Inworld" tool_tip="Lire cette animation de façon à ce que les autres la voient dans Second Life."/>
-	<button label="Exécuter localement" label_selected="Arrêter" name="Locally" tool_tip="Lire cette animation de façon à ce que vous soyez la seule personne à la voir."/>
-</floater>
+	<button label="Exécuter dans SL" label_selected="Arrêter" name="Inworld" tool_tip="Lire cette animation de façon à ce que les autres la voient dans Second Life." />
+	<button label="Exécuter localement" label_selected="Arrêter" name="Locally" tool_tip="Lire cette animation de façon à ce que vous soyez la seule personne à la voir." />
+<text name="adv_trigger">Avancé</text><text name="desc inworld">Les autres peuvent voir</text><text name="desc local">Vous seul pouvez voir</text><text name="AdvancedStats">
+Priorité : [PRIORITY]
+Durée : [DURATION] s
+Entrée progressive : [EASE_IN] s
+Sortie progressive : [EASE_OUT] s
+Boucle : [IS_LOOP]
+Articulations : [NUM_JOINTS]
+</text></floater>

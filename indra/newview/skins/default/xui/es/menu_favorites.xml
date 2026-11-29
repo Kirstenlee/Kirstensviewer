@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="Teleportar" name="Teleport To Landmark"/>
-	<menu_item_call label="Ver/Editar el hito" name="Landmark Open"/>
-	<menu_item_call label="Copiar la SLurl" name="Copy slurl"/>
-	<menu_item_call label="Mostrar en el mapa" name="Show On Map"/>
-	<menu_item_call label="Copiar" name="Landmark Copy"/>
-	<menu_item_call label="Pegar" name="Landmark Paste"/>
-	<menu_item_call label="Borrar" name="Delete"/>
-</menu>
+	<menu_item_call label="Teleportar" name="Teleport To Landmark" />
+	<menu_item_call label="Ver/Editar el hito" name="Landmark Open" />
+	<menu_item_call label="Copiar la SLurl" name="Copy slurl" />
+	<menu_item_call label="Mostrar en el mapa" name="Show On Map" />
+	<menu_item_call label="Copiar" name="Landmark Copy" />
+	<menu_item_call label="Pegar" name="Landmark Paste" />
+	<menu_item_call label="Borrar" name="Delete" />
+<menu_item_call name="create_pick" label="Crear un Destacado" /><menu_item_call name="rename" label="Renombrar" /><menu_item_call name="Move to Landmarks" label="Mover a Hitos" /></menu>

@@ -3792,7 +3792,8 @@ bool LLWindowWin32::pasteTextFromClipboard(LLWString& dst)
 				WCHAR* utf16str = (WCHAR*)GlobalLock(h_data);
 				if (utf16str)
 				{
-                    dst = ll_convert<LLWString>(std::wstring(utf16str));
+                    // [S24] another process owns the data: don't read past the allocation for a NUL
+                    dst = ll_convert<LLWString>(std::wstring(utf16str, wcsnlen(utf16str, GlobalSize(h_data) / sizeof(WCHAR))));
 					LLWStringUtil::removeWindowsCR(dst);
 					GlobalUnlock(h_data);
 					success = true;

@@ -25,6 +25,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
+#include "kvcreator.h"
 
 #include "llfloaterreg.h"
 #include "llfloatermediasettings.h"
@@ -60,6 +62,7 @@ bool LLFloaterWhiteListEntry::postBuild()
 
     setDefaultBtn("ok_btn");
 
+    kvcreator::dress(this, "S24 " + kvtr("Allowed Address"), kvtr("ALLOWED ADDRESS"));
     return true;
 }
 

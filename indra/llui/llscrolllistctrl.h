@@ -254,6 +254,7 @@ public:
     S32             getItemIndex( const LLUUID& item_id ) const;
 
     void            setCommentText( const std::string& comment_text);
+    std::string     getCommentText() const; // [S24] the text shown while the list is empty
     LLScrollListItem* addSeparator(EAddPosition pos);
 
     // "Simple" interface: use this when you're creating a list that contains only unique strings, only

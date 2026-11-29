@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Terræn" name="Terrain">
-	<text name="region_text_lbl">
-		Region:
-	</text>
+	<text name="region_text_lbl">Region:</text>
 	<text name="region_text">
 		ukendt
 	</text>
@@ -13,18 +11,15 @@
 	<spinner label="Max sænkning af land" name="terrain_lower_spin" />
 	<button label="?" name="terrain_lower_help" />
 	<check_box label="Benyt solopsætning fra estate" name="use_estate_sun_check" />
-	<button label="?" name="use_estate_sun_help" left="430"/>
+	<button label="?" name="use_estate_sun_help" left="430" />
 	<check_box label="Fast sol-position" name="fixed_sun_check" />
-	<button label="?" name="fixed_sun_help" left="430"/>
+	<button label="?" name="fixed_sun_help" left="430" />
 	<slider label="Fase" name="sun_hour_slider" />
 	<button label="Gem" name="apply_btn" />
-	<button label="Download RAW terræn fil..." name="download_raw_btn"
-	     tool_tip="Kun tilgængelig for ejer af estate - ikke for administratorer" />
+	<button label="Download RAW terræn fil..." name="download_raw_btn" tool_tip="Kun tilgængelig for ejer af estate - ikke for administratorer" />
 	<button label="?" name="download_raw_help" />
-	<button label="Upload RAW terræn fil..." name="upload_raw_btn"
-	     tool_tip="Kun tilgængelig for ejer af estate - ikke for administratorer" />
+	<button label="Upload RAW terræn fil..." name="upload_raw_btn" tool_tip="Kun tilgængelig for ejer af estate - ikke for administratorer" />
 	<button label="?" name="upload_raw_help" />
-	<button label="Gem terræn" name="bake_terrain_btn"
-	     tool_tip="Lav det nuværende terræn som base for begrænsning af fremtidige hævninger og sænkninger af terræn" />
+	<button label="Gem terræn" name="bake_terrain_btn" tool_tip="Lav det nuværende terræn som base for begrænsning af fremtidige hævninger og sænkninger af terræn" />
 	<button label="?" name="bake_terrain_help" />
-</panel>
+<spinner name="height_start_spin_1" label="Lav" /><spinner name="height_start_spin_3" label="Lav" /><spinner name="height_range_spin_1" label="Høj" /><spinner name="height_range_spin_3" label="Høj" /><spinner name="height_start_spin_0" label="Lav" /><spinner name="height_start_spin_2" label="Lav" /><spinner name="height_range_spin_0" label="Høj" /><spinner name="height_range_spin_2" label="Høj" /><text name="detail_texture_text">Terrænteksturer</text><text name="detail_material_text">Terrænmaterialer</text><check_box name="terrain_material_type" label="PBR Metallisk ruhed" tool_tip="Hvis markeret, bruges PBR-materialer med metallisk ruhed til terrænet. Ellers bruges teksturer." /><text name="height_text_lbl">1 (lav)</text><text name="height_text_lbl4">4 (høj)</text><text name="height_text_lbl5">Højdeintervaller for teksturer</text><text name="height_text_lbl5_material">Højdeintervaller for materialer</text><text name="height_text_lbl10">Disse værdier angiver blandingsintervallet for teksturerne ovenfor.</text><text name="height_text_lbl10_material">Disse værdier angiver blandingsintervallet for materialerne ovenfor.</text><text name="height_text_lbl11">Målt i meter er den LAVE værdi den STØRSTE højde for tekstur nr. 1, og den HØJE værdi er den MINDSTE højde for tekstur nr. 4.</text><text name="height_text_lbl11_material">Målt i meter er den LAVE værdi den STØRSTE højde for materiale nr. 1, og den HØJE værdi er den MINDSTE højde for materiale nr. 4.</text><text name="height_text_lbl6">Nordvest</text><text name="height_text_lbl7">Nordøst</text><text name="height_text_lbl8">Sydvest</text><text name="height_text_lbl9">Sydøst</text></panel>

@@ -37,6 +37,14 @@ public:
     static void playSound( void* userdata );
     static void auditionSound( void* userdata );
 
+    // [S24] what the two play buttons of the new window do
+    void playWorld();
+    void playLocal();
+
+    void draw() override;
+    // [S24] the description takes the keyboard only when it is clicked
+    void setFocus(bool b) override;
+
 protected:
     bool postBuild() override;
 };

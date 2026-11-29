@@ -1,6 +1,7 @@
 #include "DXDevice.h"
 #include "DXStateCache.h"
 #include "DXQuery.h"
+#include "DXGpuTimer.h"
 #include "DXReadback.h"
 #include "llerror.h"
 #include <dxgi.h>
@@ -196,6 +197,7 @@ void DXDevice::shutdown()
     // S24 : release the cached rasterizer/blend/depth-stencil states while the device is still alive
     DXStateCache::clear();
     DXQuery::clearPool();
+    DXGpuTimer::releaseAll();
     DXReadback::clearCache();
 
     if (mCreatedViaAgs && sAgsContext && mDevice)

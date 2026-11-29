@@ -1,481 +1,479 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu_bar name="Main Menu">
 	<menu label="Ben" name="Me">
-		<menu_item_call label="Profil..." name="Profile"/>
-		<menu_item_call label="Görünüm..." name="ChangeOutfit"/>
-		<menu_item_call label="Bir avatar seçin..." name="Avatar Picker"/>
-		<menu_item_check label="Envanter..." name="Inventory"/>
-		<menu_item_call label="Yeni Envanter Penceresi" name="NewInventoryWindow"/>
-		<menu_item_call label="Yerler..." name="Places"/>
-		<menu_item_call label="Favoriler..." name="Picks"/>
-		<menu_item_call label="Deneyimler..." name="Experiences"/>
-		<menu_item_call label="Komut Dosyalarım..." name="MyScripts"/>
-		<menu_item_call label="Kamera Denetimleri..." name="Camera Controls"/>
+		<menu_item_call label="Profil..." name="Profile" />
+		<menu_item_call label="Görünüm..." name="ChangeOutfit" />
+		<menu_item_call label="Bir avatar seçin..." name="Avatar Picker" />
+		<menu_item_check label="Envanter..." name="Inventory" />
+		<menu_item_call label="Yeni Envanter Penceresi" name="NewInventoryWindow" />
+		<menu_item_call label="Yerler..." name="Places" />
+		<menu_item_call label="Favoriler..." name="Picks" />
+		<menu_item_call label="Deneyimler..." name="Experiences" />
+		<menu_item_call label="Komut Dosyalarım..." name="MyScripts" />
+		<menu_item_call label="Kamera Denetimleri..." name="Camera Controls" />
 		<menu label="Hareket" name="Movement">
-			<menu_item_call label="Otur" name="Sit Down Here"/>
-			<menu_item_call label="Kalk" name="Stand up"/>
-			<menu_item_check label="Uç" name="Fly"/>
-			<menu_item_check label="Daima Koş" name="Always Run"/>
-			<menu_item_call label="Beni Anime Etmeyi Durdur" name="Stop Animating My Avatar"/>
-			<menu_item_call label="Yürü / koş / uç..." name="WalkRunFly"/>
+			<menu_item_call label="Otur" name="Sit Down Here" />
+			<menu_item_call label="Kalk" name="Stand up" />
+			<menu_item_check label="Uç" name="Fly" />
+			<menu_item_check label="Daima Koş" name="Always Run" />
+			<menu_item_call label="Beni Anime Etmeyi Durdur" name="Stop Animating My Avatar" />
+			<menu_item_call label="Yürü / koş / uç..." name="WalkRunFly" />
 		</menu>
 		<menu label="Durum" name="Status">
-			<menu_item_check label="Uzakta" name="Away"/>
-			<menu_item_check label="Rahatsız Etme" name="Do Not Disturb"/>
+			<menu_item_check label="Uzakta" name="Away" />
+			<menu_item_check label="Rahatsız Etme" name="Do Not Disturb" />
 		</menu>
-		<menu_item_call label="L$ Satın Al..." name="Buy and Sell L$"/>
-		<menu_item_call label="Pazaryeri ilanları..." name="MarketplaceListings"/>
-		<menu_item_call label="Hesap kontrol paneli..." name="Manage My Account"/>
-		<menu_item_call label="Tercihler..." name="Preferences"/>
-		<menu_item_call label="Araç çubuğu düğmeleri..." name="Toolbars"/>
-		<menu_item_call label="Tüm denetimleri sakla" name="Hide UI"/>
-		<menu_item_check label="BÜG Aksesuarlarını Göster" name="Show HUD Attachments"/>
-		<menu_item_call label="[APP_NAME]&apos;den Çık" name="Quit"/>
-	</menu>
+		<menu_item_call label="L$ Satın Al..." name="Buy and Sell L$" />
+		<menu_item_call label="Pazaryeri ilanları..." name="MarketplaceListings" />
+		<menu_item_call label="Hesap kontrol paneli..." name="Manage My Account" />
+		<menu_item_call label="Tercihler..." name="Preferences" />
+		<menu_item_call label="Araç çubuğu düğmeleri..." name="Toolbars" />
+		<menu_item_call label="Tüm denetimleri sakla" name="Hide UI" />
+		<menu_item_check label="BÜG Aksesuarlarını Göster" name="Show HUD Attachments" />
+		<menu_item_call label="[APP_NAME]'den Çık" name="Quit" />
+	<menu_item_check name="Away" label="Uzakta" /><menu_item_check name="Do Not Disturb" label="Rahatsız Etme" /><menu_item_call name="Visited Places" label="Ziyaret edilen yerler..." /><menu_item_call name="Notifications" label="Bildirimler..." /><menu_item_call name="S24 Engine" label="S24 Engine..." /><menu_item_call name="KRLV Control" label="KRLV Denetimi..." /></menu>
 	<menu label="İletişim Kur" name="Communicate">
-		<menu_item_check label="Sohbetler..." name="Conversations"/>
-		<menu_item_check label="Yakındaki Sohbet..." name="Nearby Chat"/>
-		<menu_item_check label="Konuş" name="Speak"/>
-		<menu_item_check label="Sohbet Günlüğü..." name="Conversation Log..."/>
-		<menu_item_call label="Facebook..." name="Facebook"/>
-		<menu_item_call label="Twitter..." name="Twitter"/>
-		<menu_item_call label="Flickr..." name="Flickr"/>
-		<menu_item_check label="Mimikler..." name="Gestures"/>
-		<menu_item_check label="Arkadaşlar" name="My Friends"/>
-		<menu_item_check label="Gruplar" name="My Groups"/>
-		<menu_item_check label="Yakındaki kişiler" name="Active Speakers"/>
-		<menu_item_check label="Engelleme Listesi" name="Block List"/>
-		<menu_item_check label="Rahatsız Etme" name="Do Not Disturb"/>
+		<menu_item_check label="Sohbetler..." name="Conversations" />
+		<menu_item_check label="Yakındaki Sohbet..." name="Nearby Chat" />
+		<menu_item_check label="Konuş" name="Speak" />
+		<menu_item_check label="Sohbet Günlüğü..." name="Conversation Log..." />
+		<menu_item_call label="Facebook..." name="Facebook" />
+		<menu_item_call label="Twitter..." name="Twitter" />
+		<menu_item_call label="Flickr..." name="Flickr" />
+		<menu_item_check label="Mimikler..." name="Gestures" />
+		<menu_item_check label="Arkadaşlar" name="My Friends" />
+		<menu_item_check label="Gruplar" name="My Groups" />
+		<menu_item_check label="Yakındaki kişiler" name="Active Speakers" />
+		<menu_item_check label="Engelleme Listesi" name="Block List" />
+		<menu_item_check label="Rahatsız Etme" name="Do Not Disturb" />
 	</menu>
 	<menu label="Dünya" name="World">
-		<menu_item_call label="Bu Yeri Yer İmlerine Ekle" name="Create Landmark Here"/>
-		<menu_item_call label="Hedef Konumlar..." name="Destinations"/>
-		<menu_item_check label="Dünya haritası" name="World Map"/>
-		<menu_item_check label="Mini-harita" name="Mini-Map"/>
-		<menu_item_call label="Etkinlikler" name="Events"/>
-		<menu_item_check label="Ara..." name="Search"/>
-		<menu_item_call label="Ana konuma ışınlan" name="Teleport Home"/>
-		<menu_item_call label="Ana konumu burası olarak seç" name="Set Home to Here"/>
-		<menu_item_call label="Anlık Görüntü" name="Take Snapshot"/>
-		<menu_item_call label="Profili yerleştir" name="Place Profile"/>
-		<menu_item_call label="Arazi hakkında" name="About Land"/>
-		<menu_item_call label="Bölge / Gayrimenkul" name="RegionEstate"/>
-		<menu_item_call label="Sahip olduğum arazi parçaları..." name="My Land"/>
-		<menu_item_call label="Bu araziyi satın al" name="Buy Land"/>
+		<menu_item_call label="Bu Yeri Yer İmlerine Ekle" name="Create Landmark Here" />
+		<menu_item_call label="Hedef Konumlar..." name="Destinations" />
+		<menu_item_check label="Dünya haritası" name="World Map" />
+		<menu_item_check label="Mini-harita" name="Mini-Map" />
+		<menu_item_call label="Etkinlikler" name="Events" />
+		<menu_item_check label="Ara..." name="Search" />
+		<menu_item_call label="Ana konuma ışınlan" name="Teleport Home" />
+		<menu_item_call label="Ana konumu burası olarak seç" name="Set Home to Here" />
+		<menu_item_call label="Anlık Görüntü" name="Take Snapshot" />
+		<menu_item_call label="Profili yerleştir" name="Place Profile" />
+		<menu_item_call label="Arazi hakkında" name="About Land" />
+		<menu_item_call label="Bölge / Gayrimenkul" name="RegionEstate" />
+		<menu_item_call label="Sahip olduğum arazi parçaları..." name="My Land" />
+		<menu_item_call label="Bu araziyi satın al" name="Buy Land" />
 		<menu label="Göster" name="LandShow">
-			<menu_item_check label="Yasaklama Çizgileri" name="Ban Lines"/>
-			<menu_item_check label="İşaretler" name="beacons"/>
-			<menu_item_check label="Mülkiyet Çizgileri" name="Property Lines"/>
-			<menu_item_check label="Arazi Sahipleri" name="Land Owners"/>
-			<menu_item_check label="Koordinatlar" name="Coordinates"/>
-			<menu_item_check label="Parsel Özellikleri" name="Parcel Properties"/>
-			<menu_item_check label="Gelişmiş Menü" name="Show Advanced Menu"/>
-		</menu>
+			<menu_item_check label="Yasaklama Çizgileri" name="Ban Lines" />
+			<menu_item_check label="İşaretler" name="beacons" />
+			<menu_item_check label="Mülkiyet Çizgileri" name="Property Lines" />
+			<menu_item_check label="Arazi Sahipleri" name="Land Owners" />
+			<menu_item_check label="Koordinatlar" name="Coordinates" />
+			<menu_item_check label="Parsel Özellikleri" name="Parcel Properties" />
+			<menu_item_check label="Gelişmiş Menü" name="Show Advanced Menu" />
+		<menu_item_check name="Hide Ban Lines" label="Yasak Çizgilerini Gizle" /><menu_item_check name="Show Ban Lines On Collision" label="Çarpışmada Yasak Çizgilerini Göster" /><menu_item_check name="Show Ban Lines On Proximity" label="Yaklaşınca Yasak Çizgilerini Göster" /></menu>
 		<menu label="Ortam" name="Environment">
-			<menu_item_check label="Gün doğumu" name="Sunrise"/>
-			<menu_item_check label="Öğle" name="Noon"/>
-			<menu_item_check label="Gün batımı" name="Sunset"/>
-			<menu_item_check label="Gece yarısı" name="Midnight"/>
-			<menu_item_check label="Ortak Ortam Kullan" name="Use Shared Environment"/>
-			<menu_item_call label="Ortamlarım..." name="my_environs"/>
-			<menu_item_call label="Kişisel Aydınlatma..." name="adjustment_tool"/>
-			<menu_item_check label="Bulutları Duraklat" name="pause_clouds"/>
-		</menu>
-	</menu>
+			<menu_item_check label="Gün doğumu" name="Sunrise" />
+			<menu_item_check label="Öğle" name="Noon" />
+			<menu_item_check label="Gün batımı" name="Sunset" />
+			<menu_item_check label="Gece yarısı" name="Midnight" />
+			<menu_item_check label="Ortak Ortam Kullan" name="Use Shared Environment" />
+			<menu_item_call label="Ortamlarım..." name="my_environs" />
+			<menu_item_call label="Kişisel Aydınlatma..." name="adjustment_tool" />
+			<menu_item_check label="Bulutları Duraklat" name="pause_clouds" />
+		<menu_item_check name="legacy noon" label="Öğle Vakti (Eski)" /><menu_item_check name="Switch to Shared after teleport" label="Işınlanınca Paylaşılan ortama geç" /></menu>
+	<menu name="Zoom menu" label="Yakınlaştırma düzeyi"><menu_item_call name="Zoom Default" label="Varsayılan" /><menu_item_call name="Zoom In" label="Yakınlaştır" /><menu_item_call name="Zoom Out" label="Uzaklaştır" /></menu><menu_item_call name="LegacySearch" label="Eski Arama..." /><menu_item_call name="Capture 360" label="360 anlık görüntü" /><menu_item_call name="Linden Home" label="Linden Evim..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Sesi kapat/aç" /><menu name="TopBarMenu" label="Üst Çubuk"><menu_item_check name="TopBarShow" label="Gezinme ve Favoriler Çubuğunu Göster" /><menu_item_check name="TopBarDocked" label="Sabit çubuk" /><menu_item_check name="TopBarFloating" label="Yüzen cam çubuk" /><menu_item_check name="TopBarPill" label="Hap" /><menu_item_check name="TopBarFavorites" label="Favorileri çubukta göster" /><menu_item_check name="TopBarAnimate" label="Çubuk animasyonu" /><menu name="TopBarColour" label="Çubuk rengi"><menu_item_check name="TopBarColourAuto" label="Otomatik" /><menu_item_check name="TopBarColourAmber" label="Kehribar" /><menu_item_check name="TopBarColourGreen" label="Yeşil" /><menu_item_check name="TopBarColourMagenta" label="Macenta" /><menu_item_check name="TopBarColourMono" label="Tek renk" /></menu></menu></menu>
 	<menu label="İnşa Et" name="BuildTools">
-		<menu_item_check label="İnşa Et" name="Show Build Tools"/>
+		<menu_item_check label="İnşa Et" name="Show Build Tools" />
 		<menu label="İnşa Et Aracını Seç" name="Select Tool">
-			<menu_item_call label="Odaklanma Aracı" name="Focus"/>
-			<menu_item_call label="Hareket Ettirme Aracı" name="Move"/>
-			<menu_item_call label="Düzenleme Aracı" name="Edit"/>
-			<menu_item_call label="Oluşturma Aracı" name="Create"/>
-			<menu_item_call label="Arazi Aracı" name="Land"/>
+			<menu_item_call label="Odaklanma Aracı" name="Focus" />
+			<menu_item_call label="Hareket Ettirme Aracı" name="Move" />
+			<menu_item_call label="Düzenleme Aracı" name="Edit" />
+			<menu_item_call label="Oluşturma Aracı" name="Create" />
+			<menu_item_call label="Arazi Aracı" name="Land" />
 		</menu>
-		<menu_item_call label="Bağla" name="Link"/>
-		<menu_item_call label="Bağlnty. Kopar" name="Unlink"/>
-		<menu_item_check label="Bağlantılı Parçaları Düzenle" name="Edit Linked Parts"/>
+		<menu_item_call label="Bağla" name="Link" />
+		<menu_item_call label="Bağlnty. Kopar" name="Unlink" />
+		<menu_item_check label="Bağlantılı Parçaları Düzenle" name="Edit Linked Parts" />
 		<menu label="Öğeleri Seçin" name="Select Elements">
-			<menu_item_call label="Sonraki Parçayı veya Yüzü Seçin" name="Select Next Part or Face"/>
-			<menu_item_call label="Önceki Parçayı veya Yüzü Seçin" name="Select Previous Part or Face"/>
-			<menu_item_call label="Sonraki Parçayı veya Yüzü Dahil Et" name="Include Next Part or Face"/>
-			<menu_item_call label="Önceki Parçayı veya Yüzü Dahil Et" name="Include Previous Part or Face"/>
+			<menu_item_call label="Sonraki Parçayı veya Yüzü Seçin" name="Select Next Part or Face" />
+			<menu_item_call label="Önceki Parçayı veya Yüzü Seçin" name="Select Previous Part or Face" />
+			<menu_item_call label="Sonraki Parçayı veya Yüzü Dahil Et" name="Include Next Part or Face" />
+			<menu_item_call label="Önceki Parçayı veya Yüzü Dahil Et" name="Include Previous Part or Face" />
 		</menu>
-		<menu_item_call label="Bölge Nesneleri" name="pathfinding_linkset_menu_item"/>
-		<menu_item_call label="Seçime Odaklan" name="Focus on Selection"/>
-		<menu_item_call label="Seçimi Yakınlaştır" name="Zoom to Selection"/>
+		<menu_item_call label="Bölge Nesneleri" name="pathfinding_linkset_menu_item" />
+		<menu_item_call label="Seçime Odaklan" name="Focus on Selection" />
+		<menu_item_call label="Seçimi Yakınlaştır" name="Zoom to Selection" />
 		<menu label="Nesne" name="Object">
-			<menu_item_call label="Satın Al" name="Menu Object Buy"/>
-			<menu_item_call label="Al" name="Menu Object Take"/>
-			<menu_item_call label="Kopya Al" name="Take Copy"/>
-			<menu_item_call label="Nesne İçeriklerine Geri Kaydet" name="Save Object Back to Object Contents"/>
-			<menu_item_call label="Nesneyi İade Et" name="Return Object back to Owner"/>
-			<menu_item_call label="Çoğalt" name="DuplicateObject"/>
+			<menu_item_call label="Satın Al" name="Menu Object Buy" />
+			<menu_item_call label="Al" name="Menu Object Take" />
+			<menu_item_call label="Kopya Al" name="Take Copy" />
+			<menu_item_call label="Nesne İçeriklerine Geri Kaydet" name="Save Object Back to Object Contents" />
+			<menu_item_call label="Nesneyi İade Et" name="Return Object back to Owner" />
+			<menu_item_call label="Çoğalt" name="DuplicateObject" />
 		</menu>
 		<menu label="Komut Dosyaları" name="Scripts">
-			<menu_item_check label="Komut dosyası uyarıları/hataları..." name="Script debug"/>
-			<menu_item_call label="Komut Dosyalarını Tekrar Derle (Mono)" name="Mono"/>
-			<menu_item_call label="Komut Dosyalarını Tekrar Derle (LSL)" name="LSL"/>
-			<menu_item_call label="Komut Dosyalarını Sıfırla" name="Reset Scripts"/>
-			<menu_item_call label="Komut Dosyalarını Çalışıyor Olarak Ayarla" name="Set Scripts to Running"/>
-			<menu_item_call label="Komut Dosyalarını Çalışmıyor Olarak Ayarla" name="Set Scripts to Not Running"/>
-		</menu>
+			<menu_item_check label="Komut dosyası uyarıları/hataları..." name="Script debug" />
+			<menu_item_call label="Komut Dosyalarını Tekrar Derle (Mono)" name="Mono" />
+			<menu_item_call label="Komut Dosyalarını Tekrar Derle (LSL)" name="LSL" />
+			<menu_item_call label="Komut Dosyalarını Sıfırla" name="Reset Scripts" />
+			<menu_item_call label="Komut Dosyalarını Çalışıyor Olarak Ayarla" name="Set Scripts to Running" />
+			<menu_item_call label="Komut Dosyalarını Çalışmıyor Olarak Ayarla" name="Set Scripts to Not Running" />
+		<menu_item_call name="Lua" label="Lua Komut Dosyalarını Yeniden Derle" /><menu_item_call name="LSL on Luau" label="LSL Komut Dosyalarını Yeniden Derle (Luau üzerinde LSL)" /><menu_item_check name="Script Editor Server" label="Komut Dosyası Düzenleyici Sunucusu" /></menu>
 		<menu label="Yol bulma" name="Pathfinding">
-			<menu_item_call label="Bölge Nesneleri" name="pathfinding_linksets_menu_item"/>
-			<menu_item_call label="Karakterler..." name="pathfinding_characters_menu_item"/>
-			<menu_item_call label="Görüntüleme / test..." name="pathfinding_console_menu_item"/>
-			<menu_item_call label="Bölgeyi tekrar kaydet" name="pathfinding_rebake_navmesh_item"/>
+			<menu_item_call label="Bölge Nesneleri" name="pathfinding_linksets_menu_item" />
+			<menu_item_call label="Karakterler..." name="pathfinding_characters_menu_item" />
+			<menu_item_call label="Görüntüleme / test..." name="pathfinding_console_menu_item" />
+			<menu_item_call label="Bölgeyi tekrar kaydet" name="pathfinding_rebake_navmesh_item" />
 		</menu>
 		<menu label="Seçenklr." name="Options">
-			<menu_item_check label="Gelişmiş İzinleri Göster" name="DebugPermissions"/>
-			<menu_item_check label="Sadece Nesnelerimi Seç" name="Select Only My Objects"/>
-			<menu_item_check label="Sadece Hareket Ettirilebilir Nesneleri Seç" name="Select Only Movable Objects"/>
-			<menu_item_check label="Çevreleyerek Seç" name="Select By Surrounding"/>
-			<menu_item_check label="Seçim Ana Hatlarını Göster" name="Show Selection Outlines"/>
-			<menu_item_check label="Gizli Seçimi Göster" name="Show Hidden Selection"/>
-			<menu_item_check label="Seçim İçin Işık Yarı Çapını Göster" name="Show Light Radius for Selection"/>
-			<menu_item_check label="Seçim Işınını Göster" name="Show Selection Beam"/>
-			<menu_item_check label="Ağa Uydur" name="Snap to Grid"/>
-			<menu_item_call label="XY Nesnesini Ağa Uydur" name="Snap Object XY to Grid"/>
-			<menu_item_call label="Ağ İçin Seçimi Kullan" name="Use Selection for Grid"/>
-			<menu_item_call label="Ağ Seçenekleri..." name="Grid Options"/>
-			<menu_item_call label="Varsayılan İzinleri Ayarla..." name="Set default permissions"/>
-		</menu>
+			<menu_item_check label="Gelişmiş İzinleri Göster" name="DebugPermissions" />
+			<menu_item_check label="Sadece Nesnelerimi Seç" name="Select Only My Objects" />
+			<menu_item_check label="Sadece Hareket Ettirilebilir Nesneleri Seç" name="Select Only Movable Objects" />
+			<menu_item_check label="Çevreleyerek Seç" name="Select By Surrounding" />
+			<menu_item_check label="Seçim Ana Hatlarını Göster" name="Show Selection Outlines" />
+			<menu_item_check label="Gizli Seçimi Göster" name="Show Hidden Selection" />
+			<menu_item_check label="Seçim İçin Işık Yarı Çapını Göster" name="Show Light Radius for Selection" />
+			<menu_item_check label="Seçim Işınını Göster" name="Show Selection Beam" />
+			<menu_item_check label="Ağa Uydur" name="Snap to Grid" />
+			<menu_item_call label="XY Nesnesini Ağa Uydur" name="Snap Object XY to Grid" />
+			<menu_item_call label="Ağ İçin Seçimi Kullan" name="Use Selection for Grid" />
+			<menu_item_call label="Ağ Seçenekleri..." name="Grid Options" />
+			<menu_item_call label="Varsayılan İzinleri Ayarla..." name="Set default permissions" />
+		<menu name="Selection level of detail" label="Seçim ayrıntı düzeyi"><menu_item_check name="Default lod setting" label="Varsayılan" /><menu_item_check name="High lod setting" label="Yüksek" /><menu_item_check name="Medium lod setting" label="Orta" /><menu_item_check name="Low lod setting" label="Düşük" /><menu_item_check name="Lowest lod setting" label="En Düşük" /></menu><menu_item_check name="Select Invisible Objects" label="Görünmez Nesneleri Seç" /><menu_item_check name="Select Reflection Probes" label="Yansıma Sondalarını Seç" /><menu_item_check name="Show Reflection Probe Volumes" label="Yansıma Sondası Hacimlerini Göster" /><menu_item_check name="Highlight Transparent" label="Saydamları Vurgula" /><menu_item_check name="Highlight Transparent Probes" label="Saydam Sondaları Vurgula" /><menu_item_check name="No Post" label="Son İşleme Yok" /></menu>
 		<menu label="Karşıya Yükle" name="Upload">
-			<menu_item_call label="Görüntü (L$[COST])..." name="Upload Image"/>
-			<menu_item_call label="Ses (L$[COST])..." name="Upload Sound"/>
-			<menu_item_call label="Animasyon (L$[COST])..." name="Upload Animation"/>
-			<menu_item_call label="Model..." name="Upload Model"/>
-			<menu_item_call label="Toplu (dosya başına L$[COST])..." name="Bulk Upload"/>
-		</menu>
-		<menu_item_call label="Geri Al" name="Undo"/>
-		<menu_item_call label="Yinele" name="Redo"/>
+			<menu_item_call label="Görüntü (L$[COST])..." name="Upload Image" />
+			<menu_item_call label="Ses (L$[COST])..." name="Upload Sound" />
+			<menu_item_call label="Animasyon (L$[COST])..." name="Upload Animation" />
+			<menu_item_call label="Model..." name="Upload Model" />
+			<menu_item_call label="Toplu (dosya başına L$[COST])..." name="Bulk Upload" />
+		<menu_item_call name="Upload Material" label="Materyal..." /><menu_item_call name="Bulk Upload Files" label="Birden çok dosya..." /><menu_item_call name="Bulk Upload Folder" label="Klasör..." /></menu>
+		<menu_item_call label="Geri Al" name="Undo" />
+		<menu_item_call label="Yinele" name="Redo" />
 	</menu>
 	<menu label="Yardım" name="Help">
-		<menu_item_call label="Nasıl yapılır..." name="How To"/>
-		<menu_item_call label="Hızlı Başlangıç" name="Quickstart"/>
-		<menu_item_call label="Bilgi Bankası" name="Knowledge Base"/>
-		<menu_item_call label="Wiki" name="Wiki"/>
-		<menu_item_call label="Topluluk Forumları" name="Community Forums"/>
-		<menu_item_call label="Destek portalı" name="Support portal"/>
-		<menu_item_call label="[SECOND_LIFE] Haberleri" name="Second Life News"/>
-		<menu_item_call label="[SECOND_LIFE] Blogları" name="Second Life Blogs"/>
-		<menu_item_call label="Kötüye Kullanımı Bildir" name="Report Abuse"/>
-		<menu_item_call label="Hata Bildir" name="Report Bug"/>
-		<menu_item_call label="Toslamalar, İtmeler ve Vurmalar" name="Bumps, Pushes &amp;amp; Hits"/>
-		<menu_item_call label="[APP_NAME] Hakkında" name="About Second Life"/>
-	</menu>
+		<menu_item_call label="Nasıl yapılır..." name="How To" />
+		<menu_item_call label="Hızlı Başlangıç" name="Quickstart" />
+		<menu_item_call label="Bilgi Bankası" name="Knowledge Base" />
+		<menu_item_call label="Wiki" name="Wiki" />
+		<menu_item_call label="Topluluk Forumları" name="Community Forums" />
+		<menu_item_call label="Destek portalı" name="Support portal" />
+		<menu_item_call label="[SECOND_LIFE] Haberleri" name="Second Life News" />
+		<menu_item_call label="[SECOND_LIFE] Blogları" name="Second Life Blogs" />
+		<menu_item_call label="Kötüye Kullanımı Bildir" name="Report Abuse" />
+		<menu_item_call label="Hata Bildir" name="Report Bug" />
+		<menu_item_call label="Toslamalar, İtmeler ve Vurmalar" name="Bumps, Pushes &amp;amp; Hits" />
+		<menu_item_call label="[APP_NAME] Hakkında" name="About Second Life" />
+	<menu_item_call name="S24 Engine Guide" label="S24 Engine Kılavuzu" /></menu>
 	<menu label="Gelişmiş" name="Advanced">
-		<menu_item_call label="Dokuları Tekrar Kaydet" name="Rebake Texture"/>
-		<menu_item_call label="KA Büyüklüğünü Varsayılana Ayarla" name="Set UI Size to Default"/>
-		<menu_item_call label="Pencere Büyüklüğünü Ayarla..." name="Set Window Size..."/>
-		<menu_item_check label="Seçim Mesafesini Sınırla" name="Limit Select Distance"/>
-		<menu_item_check label="Kamera Kısıtlarını Devredışı Bırak" name="Disable Camera Distance"/>
-		<menu_item_check label="Yüksek Çöz. Anlık Görüntü" name="HighResSnapshot"/>
-		<menu_item_check label="Sessiz ve Animasyonsuz Anlık Görüntüleri Diske Kaydet" name="QuietSnapshotsToDisk"/>
+		<menu_item_call label="Dokuları Tekrar Kaydet" name="Rebake Texture" />
+		<menu_item_call label="KA Büyüklüğünü Varsayılana Ayarla" name="Set UI Size to Default" />
+		<menu_item_call label="Pencere Büyüklüğünü Ayarla..." name="Set Window Size..." />
+		<menu_item_check label="Seçim Mesafesini Sınırla" name="Limit Select Distance" />
+		<menu_item_check label="Kamera Kısıtlarını Devredışı Bırak" name="Disable Camera Distance" />
+		<menu_item_check label="Yüksek Çöz. Anlık Görüntü" name="HighResSnapshot" />
+		<menu_item_check label="Sessiz ve Animasyonsuz Anlık Görüntüleri Diske Kaydet" name="QuietSnapshotsToDisk" />
 		<menu label="Performans Araçları" name="Performance Tools">
-			<menu_item_call label="Gecikme Ölçer" name="Lag Meter"/>
-			<menu_item_check label="İstatistik Çubuğu" name="Statistics Bar"/>
-			<menu_item_call label="Sahne Yükleme İstatistikleri" name="Scene Load Statistics"/>
-			<menu_item_check label="Avatarın karmaşıklık bilgisini göster" name="Avatar Draw Info"/>
-		</menu>
+			<menu_item_call label="Sahne Yükleme İstatistikleri" name="Scene Load Statistics" />
+			<menu_item_check label="Avatarın karmaşıklık bilgisini göster" name="Avatar Draw Info" />
+		<menu_item_check name="Toggle NetStats" label="NetStats'ı Aç/Kapat" /><menu_item_check name="KVStatistics" label="İstatistikler" /><menu_item_check name="KVRAM Cache Statistics" label="RAM Önbelleği İstatistikleri" /><menu_item_check name="KVblackbox Frame Recorder" label="Blackbox" /></menu>
 		<menu label="Vurgulama ve Görünürlük" name="Highlighting and Visibility">
-			<menu_item_check label="Yanıp Sönen İşaret" name="Cheesy Beacon"/>
-			<menu_item_check label="Parçacıkları Gizle" name="Hide Particles"/>
-			<menu_item_check label="Seçilenleri Gizle" name="Hide Selected"/>
-			<menu_item_check label="Saydamı Vurgula" name="Highlight Transparent"/>
-			<menu_item_check label="Fare Üzerinden Görünüm Artı İşaretini Göster" name="ShowCrosshairs"/>
-		</menu>
+			<menu_item_check label="Yanıp Sönen İşaret" name="Cheesy Beacon" />
+			<menu_item_check label="Parçacıkları Gizle" name="Hide Particles" />
+			<menu_item_check label="Seçilenleri Gizle" name="Hide Selected" />
+			<menu_item_check label="Saydamı Vurgula" name="Highlight Transparent" />
+			<menu_item_check label="Fare Üzerinden Görünüm Artı İşaretini Göster" name="ShowCrosshairs" />
+		<menu name="Hover Tips" label="Üzerine Gelme İpuçları"><menu_item_check name="Show Tips" label="İpuçlarını Göster" /></menu></menu>
 		<menu label="İşleme Türleri" name="Rendering Types">
-			<menu_item_check label="Basit" name="Rendering Type Simple"/>
-			<menu_item_check label="Alfa" name="Rendering Type Alpha"/>
-			<menu_item_check label="Ağaç" name="Rendering Type Tree"/>
-			<menu_item_check label="Avatarlar" name="Rendering Type Character"/>
-			<menu_item_check label="Yüzey Yaması" name="Rendering Type Surface Patch"/>
-			<menu_item_check label="Gökyüzü" name="Rendering Type Sky"/>
-			<menu_item_check label="Su" name="Rendering Type Water"/>
-			<menu_item_check label="Toprak" name="Rendering Type Ground"/>
-			<menu_item_check label="Hacim" name="Rendering Type Volume"/>
-			<menu_item_check label="Çimen" name="Rendering Type Grass"/>
-			<menu_item_check label="Bulutlar" name="Rendering Type Clouds"/>
-			<menu_item_check label="Parçacıklar" name="Rendering Type Particles"/>
-			<menu_item_check label="Tümsek" name="Rendering Type Bump"/>
-		</menu>
+			<menu_item_check label="Basit" name="Rendering Type Simple" />
+			<menu_item_check label="Alfa" name="Rendering Type Alpha" />
+			<menu_item_check label="Ağaç" name="Rendering Type Tree" />
+			<menu_item_check label="Avatarlar" name="Rendering Type Character" />
+			<menu_item_check label="Yüzey Yaması" name="Rendering Type Surface Patch" />
+			<menu_item_check label="Gökyüzü" name="Rendering Type Sky" />
+			<menu_item_check label="Su" name="Rendering Type Water" />
+			<menu_item_check label="Toprak" name="Rendering Type Ground" />
+			<menu_item_check label="Hacim" name="Rendering Type Volume" />
+			<menu_item_check label="Çimen" name="Rendering Type Grass" />
+			<menu_item_check label="Bulutlar" name="Rendering Type Clouds" />
+			<menu_item_check label="Parçacıklar" name="Rendering Type Particles" />
+			<menu_item_check label="Tümsek" name="Rendering Type Bump" />
+		<menu_item_check name="Rendering Type Glow" label="Parıltı" /><menu_item_check name="Rendering Type Materials" label="Materyaller" /><menu_item_check name="Rendering Type Alpha Mask" label="Alfa Maskesi" /><menu_item_check name="Rendering Type Fullbright Alpha Mask" label="Tam Parlak Alfa Maskesi" /><menu_item_check name="Rendering Type Fullbright" label="Tam Parlak" /><menu_item_check name="Rendering Type Control Avatar" label="Animesh'ler" /></menu>
 		<menu label="İşleme Özellikleri" name="Rendering Features">
-			<menu_item_check label="KA" name="ToggleUI"/>
-			<menu_item_check label="Seçili" name="Selected"/>
-			<menu_item_check label="Vurgulanmış" name="Highlighted"/>
-			<menu_item_check label="Dinamik Dokular" name="Dynamic Textures"/>
-			<menu_item_check label="Ayak Hizası Gölgeleri" name="Foot Shadows"/>
-			<menu_item_check label="Pus" name="Fog"/>
-			<menu_item_check label="FRInfo Testi" name="Test FRInfo"/>
-			<menu_item_check label="Esnek Nesneler" name="Flexible Objects"/>
+			<menu_item_check label="KA" name="ToggleUI" />
+			<menu_item_check label="Seçili" name="Selected" />
+			<menu_item_check label="Vurgulanmış" name="Highlighted" />
+			<menu_item_check label="Dinamik Dokular" name="Dynamic Textures" />
+			<menu_item_check label="Ayak Hizası Gölgeleri" name="Foot Shadows" />
+			<menu_item_check label="Pus" name="Fog" />
+			<menu_item_check label="FRInfo Testi" name="Test FRInfo" />
+			<menu_item_check label="Esnek Nesneler" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="İş Parçacığı Okuma Eklentisini Kullan" name="Use Plugin Read Thread"/>
-		<menu_item_call label="Grup Ön Belleğini Temizle" name="ClearGroupCache"/>
-		<menu_item_check label="Fare Düzleştirme" name="Mouse Smoothing"/>
-		<menu_item_call label="Bırakma Anahtarları" name="Release Keys"/>
+		<menu_item_check label="İş Parçacığı Okuma Eklentisini Kullan" name="Use Plugin Read Thread" />
+		<menu_item_call label="Grup Ön Belleğini Temizle" name="ClearGroupCache" />
+		<menu_item_check label="Fare Düzleştirme" name="Mouse Smoothing" />
+		<menu_item_call label="Bırakma Anahtarları" name="Release Keys" />
 		<menu label="Kısa Yollar" name="Shortcuts">
-			<menu_item_check label="Gelişmiş Menüyü Göster - eski kısayol" name="Show Advanced Menu - legacy shortcut"/>
-			<menu_item_call label="Pencereyi Kapat" name="Close Window"/>
-			<menu_item_call label="Tüm Pencereleri Kapat" name="Close All Windows"/>
-			<menu_item_call label="Diske Anlık Görüntü" name="Snapshot to Disk"/>
-			<menu_item_call label="Fare Üzerinden Görünüm" name="Mouselook"/>
-			<menu_item_check label="Oyun Çubuğu Flycam" name="Joystick Flycam"/>
-			<menu_item_call label="Görünümü Sıfırla" name="Reset View"/>
-			<menu_item_call label="Son Sohbet Edene Bak" name="Look at Last Chatter"/>
-			<menu_item_call label="Yakınlaştır" name="Zoom In"/>
-			<menu_item_call label="Varsayılan Yakınlaştırma" name="Zoom Default"/>
-			<menu_item_call label="Uzaklaştırma" name="Zoom Out"/>
+			<menu_item_check label="Gelişmiş Menüyü Göster - eski kısayol" name="Show Advanced Menu - legacy shortcut" />
+			<menu_item_call label="Pencereyi Kapat" name="Close Window" />
+			<menu_item_call label="Tüm Pencereleri Kapat" name="Close All Windows" />
+			<menu_item_call label="Diske Anlık Görüntü" name="Snapshot to Disk" />
+			<menu_item_call label="Fare Üzerinden Görünüm" name="Mouselook" />
+			<menu_item_check label="Oyun Çubuğu Flycam" name="Joystick Flycam" />
+			<menu_item_call label="Görünümü Sıfırla" name="Reset View" />
+			<menu_item_call label="Son Sohbet Edene Bak" name="Look at Last Chatter" />
+			<menu_item_call label="Yakınlaştır" name="Zoom In" />
+			<menu_item_call label="Varsayılan Yakınlaştırma" name="Zoom Default" />
+			<menu_item_call label="Uzaklaştırma" name="Zoom Out" />
 		</menu>
-		<menu_item_call label="Hata Ayıklama Ayarlarını Göster" name="Debug Settings"/>
-		<menu_item_check label="Geliştirme Menüsünü Göster" name="Debug Mode"/>
+		<menu_item_call label="Hata Ayıklama Ayarlarını Göster" name="Debug Settings" />
+		<menu_item_check label="Geliştirme Menüsünü Göster" name="Debug Mode" />
 	</menu>
 	<menu label="Geliştir" name="Develop">
 		<menu label="Konsollar" name="Consoles">
-			<menu_item_check label="Doku Konsolu" name="Texture Console"/>
-			<menu_item_check label="Hata Ayıklama Konsolu" name="Debug Console"/>
-			<menu_item_call label="Bildirimler Konsolu" name="Notifications"/>
-			<menu_item_check label="Bölge Hata Ayıklama Konsolu" name="Region Debug Console"/>
-			<menu_item_check label="Hızlı Zamanlayıcılar" name="Fast Timers"/>
-			<menu_item_check label="Bellek" name="Memory"/>
-			<menu_item_check label="Sahne İstatistikleri" name="Scene Statistics"/>
-			<menu_item_call label="Doku Alınması Hata Ayıklama Konsolu" name="Texture Fetch Debug Console"/>
-			<menu_item_call label="Hata Ayıklama Konsoluna giden Bölge Bilgisi" name="Region Info to Debug Console"/>
-			<menu_item_call label="Hata Ayıklama Konsoluna giden Grup Bilgisi" name="Group Info to Debug Console"/>
-			<menu_item_call label="Hata Ayıklama Konsoluna giden Özellikler Bilgisi" name="Capabilities Info to Debug Console"/>
-			<menu_item_check label="Kamera" name="Camera"/>
-			<menu_item_check label="Rüzgar" name="Wind"/>
-			<menu_item_check label="Görünüm Alanı" name="FOV"/>
-			<menu_item_check label="Rozet" name="Badge"/>
-		</menu>
+			<menu_item_check label="Doku Konsolu" name="Texture Console" />
+			<menu_item_check label="Hata Ayıklama Konsolu" name="Debug Console" />
+			<menu_item_call label="Bildirimler Konsolu" name="Notifications" />
+			<menu_item_check label="Bölge Hata Ayıklama Konsolu" name="Region Debug Console" />
+			<menu_item_check label="Hızlı Zamanlayıcılar" name="Fast Timers" />
+			<menu_item_check label="Bellek" name="Memory" />
+			<menu_item_check label="Sahne İstatistikleri" name="Scene Statistics" />
+			<menu_item_call label="Doku Alınması Hata Ayıklama Konsolu" name="Texture Fetch Debug Console" />
+			<menu_item_call label="Hata Ayıklama Konsoluna giden Bölge Bilgisi" name="Region Info to Debug Console" />
+			<menu_item_call label="Hata Ayıklama Konsoluna giden Grup Bilgisi" name="Group Info to Debug Console" />
+			<menu_item_call label="Hata Ayıklama Konsoluna giden Özellikler Bilgisi" name="Capabilities Info to Debug Console" />
+			<menu_item_check label="Kamera" name="Camera" />
+			<menu_item_check label="Rüzgar" name="Wind" />
+			<menu_item_check label="Görünüm Alanı" name="FOV" />
+			<menu_item_check label="Rozet" name="Badge" />
+		<menu_item_call name="Region Info to S24 Console" label="Bölge Bilgisini S24 Konsoluna Yaz" /><menu_item_call name="Group Info to S24 Console" label="Grup Bilgisini S24 Konsoluna Yaz" /><menu_item_call name="Capabilities Info to S24 Console" label="Yetenek Bilgisini S24 Konsoluna Yaz" /></menu>
 		<menu label="Bilgiyi Göster" name="Display Info">
-			<menu_item_check label="Zamanı Göster" name="Show Time"/>
-			<menu_item_check label="Karşıya Yükleme Maliyetini Göster" name="Show Upload Cost"/>
-			<menu_item_check label="İşleme Bilgisini Göster" name="Show Render Info"/>
-			<menu_item_check label="Doku Bilgisini Göster" name="Show Texture Info"/>
-			<menu_item_check label="Matrisleri Göster" name="Show Matrices"/>
-			<menu_item_check label="İmlecin Altındaki Rengi Göster" name="Show Color Under Cursor"/>
-			<menu_item_check label="Belleği Göster" name="Show Memory"/>
-			<menu_item_check label="Nesneler İçin Güncelleştirmeleri Göster" name="Show Updates"/>
-		</menu>
+			<menu_item_check label="Zamanı Göster" name="Show Time" />
+			<menu_item_check label="Karşıya Yükleme Maliyetini Göster" name="Show Upload Cost" />
+			<menu_item_check label="İşleme Bilgisini Göster" name="Show Render Info" />
+			<menu_item_check label="Doku Bilgisini Göster" name="Show Texture Info" />
+			<menu_item_check label="Matrisleri Göster" name="Show Matrices" />
+			<menu_item_check label="İmlecin Altındaki Rengi Göster" name="Show Color Under Cursor" />
+			<menu_item_check label="Belleği Göster" name="Show Memory" />
+			<menu_item_check label="Nesneler İçin Güncelleştirmeleri Göster" name="Show Updates" />
+		<menu_item_check name="Show Avatar Render Info" label="Avatar İşleme Bilgisini Göster" /><menu_item_check name="Show Game Controller State" label="Oyun Kumandası Durumunu Göster" /><menu_item_check name="Show FPS Counter" label="FPS Sayacını Göster" /></menu>
 		<menu label="Bir Hatayı Zorla" name="Force Errors">
-			<menu_item_call label="Kesme Noktasını Zorla" name="Force Breakpoint"/>
-			<menu_item_call label="LLError ve Çökme Zorla" name="Force LLError And Crash"/>
-			<menu_item_call label="Hatalı Bellek Erişimini Zorla" name="Force Bad Memory Access"/>
-			<menu_item_call label="Sonsuz Döngüyü Zorla" name="Force Infinite Loop"/>
-			<menu_item_call label="Sürücü Çökmesini Zorla" name="Force Driver Carsh"/>
-			<menu_item_call label="Yazılım Özel Durumunu Zorla" name="Force Software Exception"/>
-			<menu_item_call label="Görüntüleyici Bağlantısının Kesilmesini Zorla" name="Force Disconnect Viewer"/>
-			<menu_item_call label="Bir Bellek Sızıntısı Benzetimini Gerçekleştir" name="Memory Leaking Simulation"/>
-		</menu>
+			<menu_item_call label="Kesme Noktasını Zorla" name="Force Breakpoint" />
+			<menu_item_call label="LLError ve Çökme Zorla" name="Force LLError And Crash" />
+			<menu_item_call label="Hatalı Bellek Erişimini Zorla" name="Force Bad Memory Access" />
+			<menu_item_call label="Sonsuz Döngüyü Zorla" name="Force Infinite Loop" />
+			<menu_item_call label="Sürücü Çökmesini Zorla" name="Force Driver Carsh" />
+			<menu_item_call label="Yazılım Özel Durumunu Zorla" name="Force Software Exception" />
+			<menu_item_call label="Görüntüleyici Bağlantısının Kesilmesini Zorla" name="Force Disconnect Viewer" />
+			<menu_item_call label="Bir Bellek Sızıntısı Benzetimini Gerçekleştir" name="Memory Leaking Simulation" />
+		<menu_item_call name="Force LLError Message And Crash" label="LLError İletisi ve Çökme Zorla" /><menu_item_call name="Force Bad Memory Access in Coroutine" label="Eşyordamda Hatalı Bellek Erişimi Zorla" /><menu_item_call name="Force Software Exception in a Coroutine" label="Eşyordamda Yazılım Özel Durumu Zorla" /><menu_item_call name="Force OS Exception" label="İşletim Sistemi Özel Durumu Zorla" /><menu_item_call name="Force a Crash in a Coroutine" label="Eşyordamda Çökme Zorla" /><menu_item_call name="Force a Crash in a Coroprocedure" label="Eşyordam Yordamında Çökme Zorla" /><menu_item_call name="Force a Crash in a Work Queue" label="İş Kuyruğunda Çökme Zorla" /><menu_item_call name="Force an LLError Crash in a Thread" label="İş Parçacığında LLError Çökmesi Zorla" /><menu_item_call name="Force an Exception Crash in a Thread" label="İş Parçacığında Özel Durum Çökmesi Zorla" /></menu>
 		<menu label="İşleme Testleri" name="Render Tests">
-			<menu_item_check label="Kamera Kayması" name="Camera Offset"/>
-			<menu_item_check label="Çerçeve Hızını Rastgele Seç" name="Randomize Framerate"/>
-			<menu_item_check label="Düzenli Yavaş Çerçeve" name="Periodic Slow Frame"/>
-			<menu_item_check label="Çerçeve Testi" name="Frame Test"/>
-			<menu_item_call label="Çerçeve Profili..." name="Frame Profile"/>
-			<menu_item_call label="Değerlendirme" name="Benchmark"/>
-		</menu>
+			<menu_item_check label="Kamera Kayması" name="Camera Offset" />
+			<menu_item_check label="Çerçeve Hızını Rastgele Seç" name="Randomize Framerate" />
+			<menu_item_check label="Düzenli Yavaş Çerçeve" name="Periodic Slow Frame" />
+			<menu_item_check label="Çerçeve Testi" name="Frame Test" />
+			<menu_item_call label="Çerçeve Profili..." name="Frame Profile" />
+			<menu_item_call label="Değerlendirme" name="Benchmark" />
+		<menu_item_call name="HDRI Preview" label="HDRI Önizlemesi" /></menu>
 		<menu label="Meta Verileri İşle" name="Render Metadata">
-			<menu_item_check label="Sınırlama Kutuları" name="Bounding Boxes"/>
-			<menu_item_check label="Normaller" name="Normals"/>
-			<menu_item_check label="Gölgeleme Ağacı" name="Octree"/>
-			<menu_item_check label="Gölge Kesik Koni" name="Shadow Frusta"/>
-			<menu_item_check label="Fizik Şekilleri" name="Physics Shapes"/>
-			<menu_item_check label="Gölgeleme" name="Occlusion"/>
-			<menu_item_check label="Toplu İşleri İşle" name="Render Batches"/>
-			<menu_item_check label="Güncelleştirme Türü" name="Update Type"/>
-			<menu_item_check label="Doku Animasyonu" name="Texture Anim"/>
-			<menu_item_check label="Doku Önceliği" name="Texture Priority"/>
-			<menu_item_check label="Doku Alanı" name="Texture Area"/>
-			<menu_item_check label="Yüz Alanı" name="Face Area"/>
-			<menu_item_check label="Ayrıntı Seviyesi Bilgisi" name="LOD Info"/>
-			<menu_item_check label="Üçgen Sayısı" name="Triangle Count"/>
-			<menu_item_check label="İnşa Kuyruğu" name="Build Queue"/>
-			<menu_item_check label="Işıklar" name="Lights"/>
-			<menu_item_check label="Parçacıklar" name="Particles"/>
-			<menu_item_check label="Çarpışma İskeleti" name="Collision Skeleton"/>
-			<menu_item_check label="Eklemler" name="Joints"/>
-			<menu_item_check label="Işın Yayını" name="Raycast"/>
-			<menu_item_check label="Rüzgar Vektörleri" name="Wind Vectors"/>
-			<menu_item_check label="Şekillendir" name="Sculpt"/>
+			<menu_item_check label="Sınırlama Kutuları" name="Bounding Boxes" />
+			<menu_item_check label="Normaller" name="Normals" />
+			<menu_item_check label="Gölgeleme Ağacı" name="Octree" />
+			<menu_item_check label="Gölge Kesik Koni" name="Shadow Frusta" />
+			<menu_item_check label="Fizik Şekilleri" name="Physics Shapes" />
+			<menu_item_check label="Gölgeleme" name="Occlusion" />
+			<menu_item_check label="Toplu İşleri İşle" name="Render Batches" />
+			<menu_item_check label="Güncelleştirme Türü" name="Update Type" />
+			<menu_item_check label="Doku Animasyonu" name="Texture Anim" />
+			<menu_item_check label="Doku Önceliği" name="Texture Priority" />
+			<menu_item_check label="Doku Alanı" name="Texture Area" />
+			<menu_item_check label="Yüz Alanı" name="Face Area" />
+			<menu_item_check label="Ayrıntı Seviyesi Bilgisi" name="LOD Info" />
+			<menu_item_check label="Üçgen Sayısı" name="Triangle Count" />
+			<menu_item_check label="İnşa Kuyruğu" name="Build Queue" />
+			<menu_item_check label="Işıklar" name="Lights" />
+			<menu_item_check label="Parçacıklar" name="Particles" />
+			<menu_item_check label="Çarpışma İskeleti" name="Collision Skeleton" />
+			<menu_item_check label="Eklemler" name="Joints" />
+			<menu_item_check label="Işın Yayını" name="Raycast" />
+			<menu_item_check label="Rüzgar Vektörleri" name="Wind Vectors" />
+			<menu_item_check label="Şekillendir" name="Sculpt" />
 			<menu label="Doku Yoğunluğu" name="Texture Density">
-				<menu_item_check label="Yok" name="None"/>
-				<menu_item_check label="Mevcut" name="Current"/>
-				<menu_item_check label="Arzulanan" name="Desired"/>
-				<menu_item_check label="Tam" name="Full"/>
+				<menu_item_check label="Yok" name="None" />
+				<menu_item_check label="Mevcut" name="Current" />
+				<menu_item_check label="Arzulanan" name="Desired" />
+				<menu_item_check label="Tam" name="Full" />
 			</menu>
-		</menu>
+		<menu_item_check name="GLTF Nodes" label="GLTF Düğümleri" /><menu_item_check name="Reflection Probes" label="Yansıma Sondaları" /><menu_item_check name="Probe Updates" label="Sonda Güncellemeleri" /></menu>
 		<menu label="İşleme" name="Rendering">
-			<menu_item_check label="Eksenler" name="Axes"/>
-			<menu_item_check label="Tanjant Temeli" name="Tangent Basis"/>
-			<menu_item_call label="Seçilen Doku Bilgi Temeli" name="Selected Texture Info Basis"/>
-			<menu_item_call label="Seçilen Malzeme Bilgisi" name="Selected Material Info"/>
-			<menu_item_check label="Telkafes" name="Wireframe"/>
-			<menu_item_check label="Görünen Nesneler İçin Gölgeleme" name="Object-Object Occlusion"/>
-			<menu_item_check label="Gelişmiş Aydınlatma Modeli" name="Advanced Lighting Model"/>
-			<menu_item_check label="Güneş/Ay/Projektörlerden Gelen Gölgeler" name="Shadows from Sun/Moon/Projectors"/>
-			<menu_item_check label="SSAO ve Gölge Yumuşatma" name="SSAO and Shadow Smoothing"/>
-			<menu_item_check label="GL Hata Ayıklama" name="Debug GL"/>
-			<menu_item_check label="Ardışık Hata Ayıklama" name="Debug Pipeline"/>
-			<menu_item_check label="Otomatik Alfa Maskeleri (ertelenmiş)" name="Automatic Alpha Masks (deferred)"/>
-			<menu_item_check label="Otomatik Alfa Maskeleri (ertelenmemiş)" name="Automatic Alpha Masks (non-deferred)"/>
-			<menu_item_check label="Animasyon Dokuları" name="Animation Textures"/>
-			<menu_item_check label="Dokuları Devre Dışı Bırak" name="Disable Textures"/>
-			<menu_item_check label="Ortamı Devre Dışı Bırak" name="Disable Ambient"/>
-			<menu_item_check label="Güneş Işığını Devre Dışı Bırak" name="Disable Sunlight"/>
-			<menu_item_check label="Yerel Işıkları Devre Dışı Bırak" name="Disable Local Lights"/>
-			<menu_item_check label="Tam Çöz. Dokular" name="Rull Res Textures"/>
-			<menu_item_check label="Eklenmiş Işıkları İşle" name="Render Attached Lights"/>
-			<menu_item_check label="Eklenmiş Parçacıkları İşle" name="Render Attached Particles"/>
-			<menu_item_check label="Parıldayan Nesneler Üzerine Gel" name="Hover Glow Objects"/>
-			<menu_item_call label="Önbelleği Hemen Temizle" name="Cache Clear"/>
-		</menu>
+			<menu_item_check label="Eksenler" name="Axes" />
+			<menu_item_check label="Tanjant Temeli" name="Tangent Basis" />
+			<menu_item_call label="Seçilen Doku Bilgi Temeli" name="Selected Texture Info Basis" />
+			<menu_item_call label="Seçilen Malzeme Bilgisi" name="Selected Material Info" />
+			<menu_item_check label="Telkafes" name="Wireframe" />
+			<menu_item_check label="Görünen Nesneler İçin Gölgeleme" name="Object-Object Occlusion" />
+			<menu_item_check label="Gelişmiş Aydınlatma Modeli" name="Advanced Lighting Model" />
+			<menu_item_check label="Güneş/Ay/Projektörlerden Gelen Gölgeler" name="Shadows from Sun/Moon/Projectors" />
+			<menu_item_check label="SSAO ve Gölge Yumuşatma" name="SSAO and Shadow Smoothing" />
+			<menu_item_check label="GL Hata Ayıklama" name="Debug GL" />
+			<menu_item_check label="Ardışık Hata Ayıklama" name="Debug Pipeline" />
+			<menu_item_check label="Otomatik Alfa Maskeleri (ertelenmiş)" name="Automatic Alpha Masks (deferred)" />
+			<menu_item_check label="Otomatik Alfa Maskeleri (ertelenmemiş)" name="Automatic Alpha Masks (non-deferred)" />
+			<menu_item_check label="Animasyon Dokuları" name="Animation Textures" />
+			<menu_item_check label="Dokuları Devre Dışı Bırak" name="Disable Textures" />
+			<menu_item_check label="Ortamı Devre Dışı Bırak" name="Disable Ambient" />
+			<menu_item_check label="Güneş Işığını Devre Dışı Bırak" name="Disable Sunlight" />
+			<menu_item_check label="Yerel Işıkları Devre Dışı Bırak" name="Disable Local Lights" />
+			<menu_item_check label="Tam Çöz. Dokular" name="Rull Res Textures" />
+			<menu_item_check label="Eklenmiş Işıkları İşle" name="Render Attached Lights" />
+			<menu_item_check label="Eklenmiş Parçacıkları İşle" name="Render Attached Particles" />
+			<menu_item_check label="Parıldayan Nesneler Üzerine Gel" name="Hover Glow Objects" />
+			<menu_item_call label="Önbelleği Hemen Temizle" name="Cache Clear" />
+		<menu_item_call name="Reload Vertex Shader" label="Gölgelendiricileri Yeniden Oluştur" /><menu_item_check name="Render Avatar Cloth" label="Avatar Kumaşını İşle" /><menu_item_check name="Collect Font Vertex Buffers" label="Yazı Tipi Köşe Arabelleklerini Topla" /><menu_item_check name="Collect UI Image Vertex Buffers" label="Arayüz Görseli Köşe Arabelleklerini Topla" /><menu_item_call name="Shader Cache Clear" label="Gölgelendirici Önbelleğini Temizle" /><menu_item_call name="Bake BRDF LUT" label="BRDF LUT Hazırla" /></menu>
 		<menu label="Ağ" name="Network">
-			<menu_item_check label="Aracıyı Durdur" name="AgentPause"/>
-			<menu_item_call label="İleti Günlüğünü Etkinleştir" name="Enable Message Log"/>
-			<menu_item_call label="İleti Günlüğünü Devre Dışı Bırak" name="Disable Message Log"/>
-			<menu_item_check label="Nesnelerin Hızını İnterpole Edin" name="Velocity Interpolate Objects"/>
-			<menu_item_check label="Nesne Konumlarını Ping İle İnterpole Edin" name="Ping Interpolate Object Positions"/>
-			<menu_item_call label="Paket Bırakın" name="Drop a Packet"/>
+			<menu_item_check label="Aracıyı Duraklat" name="AgentPause" />
+			<menu_item_call label="İleti Günlüğünü Etkinleştir" name="Enable Message Log" />
+			<menu_item_call label="İleti Günlüğünü Devre Dışı Bırak" name="Disable Message Log" />
+			<menu_item_check label="Nesnelerin Hızını İnterpole Edin" name="Velocity Interpolate Objects" />
+			<menu_item_check label="Nesne Konumlarını Ping İle İnterpole Edin" name="Ping Interpolate Object Positions" />
+			<menu_item_call label="Paket Bırakın" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="Komut Dosyalı Kameranın Dökümünü Al" name="Dump Scripted Camera"/>
+		<menu_item_call label="Komut Dosyalı Kameranın Dökümünü Al" name="Dump Scripted Camera" />
 		<menu label="Kaydedici" name="Recorder">
-			<menu_item_call label="Oynatmayı Başlat" name="Start Playback"/>
-			<menu_item_call label="Oynatmayı Durdur" name="Stop Playback"/>
-			<menu_item_check label="Döngü Oynatma" name="Loop Playback"/>
-			<menu_item_call label="Kaydı Başlat" name="Start Record"/>
-			<menu_item_call label="Kaydı Durdur" name="Stop Record"/>
-		</menu>
+			<menu_item_call label="Oynatmayı Başlat" name="Start Playback" />
+			<menu_item_call label="Oynatmayı Durdur" name="Stop Playback" />
+			<menu_item_check label="Döngü Oynatma" name="Loop Playback" />
+			<menu_item_call label="Kaydı Başlat" name="Start Record" />
+			<menu_item_call label="Kaydı Durdur" name="Stop Record" />
+		<menu_item_call name="Start event recording" label="Olay kaydını başlat" /><menu_item_call name="Stop event recording" label="Olay kaydını durdur" /><menu_item_call name="Playback event recording" label="Olay kaydını oynat" /></menu>
 		<menu label="Dünya" name="DevelopWorld">
-			<menu_item_check label="Sim Güneşi Geçersiz Kıl" name="Sim Sun Override"/>
-			<menu_item_check label="Sabit Hava Durumu" name="Fixed Weather"/>
-			<menu_item_call label="Bölge Nesne Önbelleğinin Dökümünü Al" name="Dump Region Object Cache"/>
-		</menu>
+			<menu_item_check label="Sim Güneşi Geçersiz Kıl" name="Sim Sun Override" />
+			<menu_item_check label="Sabit Hava Durumu" name="Fixed Weather" />
+			<menu_item_call label="Bölge Nesne Önbelleğinin Dökümünü Al" name="Dump Region Object Cache" />
+		<menu_item_check name="Stats Recorder File" label="İstatistikleri Dosyaya Kaydet" /><menu_item_check name="Interest List: 360 Mode" label="İlgi Listeleri 360 Modu" /><menu_item_call name="Reset Interest Lists" label="İlgi Listelerini Sıfırla" /></menu>
 		<menu label="KA" name="UI">
-			<menu_item_call label="Ortam Tarayıcı" name="Media Browser"/>
-			<menu_item_call label="SelectMgr&apos;i Dökümünü Al" name="Dump SelectMgr"/>
-			<menu_item_call label="Envanterin Dökümünü Al" name="Dump Inventory"/>
-			<menu_item_call label="Zamanlayıcıların Dökümünü Al" name="Dump Timers"/>
-			<menu_item_call label="Odaklayıcı Tutucunun Dökümünü Al" name="Dump Focus Holder"/>
-			<menu_item_call label="Seçilen Nesne Bilgisini Yazdır" name="Print Selected Object Info"/>
-			<menu_item_call label="Aracı Bilgisini Yazdır" name="Print Agent Info"/>
-			<menu_item_check label="SelectMgr İçin Hata Ayıklama" name="Debug SelectMgr"/>
-			<menu_item_check label="Tıklamalar İçin Hata Ayıklama" name="Debug Clicks"/>
-			<menu_item_check label="Görünümler için Hata Ayıklama" name="Debug Views"/>
-			<menu_item_check label="Ad Araç İpuçları İçin Hata Ayıklama" name="Debug Name Tooltips"/>
-			<menu_item_check label="Fare Etkinlikleri İçin Hata Ayıklama" name="Debug Mouse Events"/>
-			<menu_item_check label="Anahtarlar İçin Hata Ayıklama" name="Debug Keys"/>
-			<menu_item_check label="WindowProc İçin Hata Ayıklama" name="Debug WindowProc"/>
-		</menu>
+			<menu_item_call label="Ortam Tarayıcı" name="Media Browser" />
+			<menu_item_call label="SelectMgr'i Dökümünü Al" name="Dump SelectMgr" />
+			<menu_item_call label="Envanterin Dökümünü Al" name="Dump Inventory" />
+			<menu_item_call label="Zamanlayıcıların Dökümünü Al" name="Dump Timers" />
+			<menu_item_call label="Odaklayıcı Tutucunun Dökümünü Al" name="Dump Focus Holder" />
+			<menu_item_call label="Seçilen Nesne Bilgisini Yazdır" name="Print Selected Object Info" />
+			<menu_item_call label="Aracı Bilgisini Yazdır" name="Print Agent Info" />
+			<menu_item_check label="SelectMgr İçin Hata Ayıklama" name="Debug SelectMgr" />
+			<menu_item_check label="Tıklamalar İçin Hata Ayıklama" name="Debug Clicks" />
+			<menu_item_check label="Görünümler için Hata Ayıklama" name="Debug Views" />
+			<menu_item_check label="Ad Araç İpuçları İçin Hata Ayıklama" name="Debug Name Tooltips" />
+			<menu_item_check label="Fare Etkinlikleri İçin Hata Ayıklama" name="Debug Mouse Events" />
+			<menu_item_check label="Anahtarlar İçin Hata Ayıklama" name="Debug Keys" />
+			<menu_item_check label="WindowProc İçin Hata Ayıklama" name="Debug WindowProc" />
+		<menu_item_call name="Inventory Thumbnails Helper" label="Envanter Küçük Resim Yardımcısı" /><menu_item_call name="Dump Fonts" label="Yazı Tiplerini Dök" /><menu_item_call name="Dump Font Textures" label="Yazı Tipi Dokularını Dök" /><menu_item_check name="Debug Unicode" label="Unicode Hata Ayıklama" /><menu_item_check name="Debug Camera Controls" label="Kamera Denetimlerinde Hata Ayıklama" /></menu>
 		<menu label="XUI" name="XUI">
-			<menu_item_call label="Renk Ayarlarını Tekrar Yükle" name="Reload Color Settings"/>
-			<menu_item_call label="Fon Testini Göster" name="Show Font Test"/>
-			<menu_item_check label="XUI Adlarını Göster" name="Show XUI Names"/>
-			<menu_item_call label="Test Amaçlı Aİ&apos;ler Gönder" name="Send Test IMs"/>
-			<menu_item_call label="Ad Önbelleklerini Temizle" name="Flush Names Caches"/>
-		</menu>
+			<menu_item_call label="Renk Ayarlarını Tekrar Yükle" name="Reload Color Settings" />
+			<menu_item_call label="Fon Testini Göster" name="Show Font Test" />
+			<menu_item_check label="XUI Adlarını Göster" name="Show XUI Names" />
+			<menu_item_call label="Test Amaçlı Aİ'ler Gönder" name="Send Test IMs" />
+			<menu_item_call label="Ad Önbelleklerini Temizle" name="Flush Names Caches" />
+		<menu_item_call name="Color Settings" label="Renk ayarlarını göster" /><menu_item_call name="Show SLapps Test" label="SLapps Testini Göster" /></menu>
 		<menu label="Avatar" name="Character">
 			<menu label="Kaydedilmiş Dokuyu Al" name="Grab Baked Texture">
-				<menu_item_call label="İris" name="Grab Iris"/>
-				<menu_item_call label="Baş" name="Grab Head"/>
-				<menu_item_call label="Üst Gövde" name="Grab Upper Body"/>
-				<menu_item_call label="Alt Gövde" name="Grab Lower Body"/>
-				<menu_item_call label="Etek" name="Grab Skirt"/>
+				<menu_item_call label="İris" name="Grab Iris" />
+				<menu_item_call label="Baş" name="Grab Head" />
+				<menu_item_call label="Üst Gövde" name="Grab Upper Body" />
+				<menu_item_call label="Alt Gövde" name="Grab Lower Body" />
+				<menu_item_call label="Etek" name="Grab Skirt" />
 			</menu>
 			<menu label="Karakter Testleri" name="Character Tests">
-				<menu_item_call label="XML&apos;de Görünüm" name="Appearance To XML"/>
-				<menu_item_call label="Karakter Geometrisini Aç/Kapa" name="Toggle Character Geometry"/>
-				<menu_item_call label="Test Erkeği" name="Test Male"/>
-				<menu_item_call label="Test Dişisi" name="Test Female"/>
-				<menu_item_check label="Avatar Seçimine İzin Ver" name="Allow Select Avatar"/>
-			</menu>
+				<menu_item_call label="XML'de Görünüm" name="Appearance To XML" />
+				<menu_item_call label="Karakter Geometrisini Aç/Kapa" name="Toggle Character Geometry" />
+				<menu_item_call label="Test Erkeği" name="Test Male" />
+				<menu_item_call label="Test Dişisi" name="Test Female" />
+				<menu_item_check label="Avatar Seçimine İzin Ver" name="Allow Select Avatar" />
+			<menu_item_check name="Disable Look At Animation" label="Bakış Animasyonunu Devre Dışı Bırak" /><menu_item_check name="Render Only Friends" label="Yalnızca Arkadaşları İşle" /></menu>
 			<menu label="Animasyon Hızı" name="Animation Speed">
-				<menu_item_call label="Tüm Animasyonlar %10 Daha Hızlı" name="All Animations 10 Faster"/>
-				<menu_item_call label="Tüm Animasyonlar %10 Daha Yavaş" name="All Animations 10 Slower"/>
-				<menu_item_call label="Tüm Animasyon Hızlarını Sıfırla" name="Reset All Animation Speed"/>
-				<menu_item_check label="Yavaş Hareket Animasyonları" name="Slow Motion Animations"/>
+				<menu_item_call label="Tüm Animasyonlar %10 Daha Hızlı" name="All Animations 10 Faster" />
+				<menu_item_call label="Tüm Animasyonlar %10 Daha Yavaş" name="All Animations 10 Slower" />
+				<menu_item_call label="Tüm Animasyon Hızlarını Sıfırla" name="Reset All Animation Speed" />
+				<menu_item_check label="Yavaş Hareket Animasyonları" name="Slow Motion Animations" />
 			</menu>
-			<menu_item_call label="Parametreleri Varsayılana Zorla" name="Force Params to Default"/>
-			<menu_item_check label="Animasyon Bilgisi" name="Animation Info"/>
-			<menu_item_check label="Şuraya Bak&apos;ı Göster" name="Show Look At"/>
-			<menu_item_check label="Şuraya İşaret Et&apos;i Göster" name="Show Point At"/>
-			<menu_item_check label="Eklem Güncelleştirmeleri İçin Hata Ayıklama" name="Debug Joint Updates"/>
-			<menu_item_check label="Ayrıntı Seviyesi Bilgisini Devre Dışı Bırak" name="Disable LOD"/>
-			<menu_item_check label="Debug Character Vis" name="Debug Character Vis"/>
-			<menu_item_check label="Çarpışma İskeletini Göster" name="Show Collision Skeleton"/>
-			<menu_item_check label="Kemikleri Göster" name="Show Bones"/>
-			<menu_item_check label="Aracı Hedefini Göster" name="Display Agent Target"/>
-			<menu_item_check label="Düşük Grafik Özellikli Avatar Kapsamını Göster" name="Show Impostor Extents"/>
-			<menu_item_call label="Aksesuarların Dökümünü Al" name="Dump Attachments"/>
-			<menu_item_call label="Avatar Dokuları İçin Hata Ayıklama" name="Debug Avatar Textures"/>
-			<menu_item_call label="Yerel Dokuların Dökümünü Al" name="Dump Local Textures"/>
-		</menu>
-		<menu_item_check label="HTTP Dokuları" name="HTTP Textures"/>
-		<menu_item_call label="Görüntüleri Sıkıştır" name="Compress Images"/>
-		<menu_item_call label="Visual Leak Detector&apos;ı Etkinleştir" name="Enable Visual Leak Detector"/>
-		<menu_item_check label="Mini Döküm Dosyası Hata Ayıklama Çıktısı" name="Output Debug Minidump"/>
-		<menu_item_check label="Sonraki Çalışmada Konsol Penceresi" name="Console Window"/>
+			<menu_item_call label="Parametreleri Varsayılana Zorla" name="Force Params to Default" />
+			<menu_item_check label="Animasyon Bilgisi" name="Animation Info" />
+			<menu_item_check label="Şuraya Bak'ı Göster" name="Show Look At" />
+			<menu_item_check label="Şuraya İşaret Et'i Göster" name="Show Point At" />
+			<menu_item_check label="Eklem Güncelleştirmeleri İçin Hata Ayıklama" name="Debug Joint Updates" />
+			<menu_item_check label="Ayrıntı Seviyesi Bilgisini Devre Dışı Bırak" name="Disable LOD" />
+			<menu_item_check label="Debug Character Vis" name="Debug Character Vis" />
+			<menu_item_check label="Çarpışma İskeletini Göster" name="Show Collision Skeleton" />
+			<menu_item_check label="Kemikleri Göster" name="Show Bones" />
+			<menu_item_check label="Aracı Hedefini Göster" name="Display Agent Target" />
+			<menu_item_check label="Düşük Grafik Özellikli Avatar Kapsamını Göster" name="Show Impostor Extents" />
+			<menu_item_call label="Aksesuarların Dökümünü Al" name="Dump Attachments" />
+			<menu_item_call label="Avatar Dokuları İçin Hata Ayıklama" name="Debug Avatar Textures" />
+			<menu_item_call label="Yerel Dokuların Dökümünü Al" name="Dump Local Textures" />
+		<menu_item_check name="Debug Character Rez State" label="Karakter Oluşma Durumunda Hata Ayıkla" /></menu>
+		<menu_item_check label="HTTP Dokuları" name="HTTP Textures" />
+		<menu_item_call label="Görüntüleri Sıkıştır" name="Compress Images" />
+		<menu_item_call label="Visual Leak Detector'ı Etkinleştir" name="Enable Visual Leak Detector" />
+		<menu_item_check label="Mini Döküm Dosyası Hata Ayıklama Çıktısı" name="Output Debug Minidump" />
+		<menu_item_check label="Sonraki Çalışmada Konsol Penceresi" name="Console Window" />
 		<menu label="Günlük Tutma Seviyesini Seç" name="Set Logging Level">
-			<menu_item_check label="Hata ayıkla" name="Debug"/>
-			<menu_item_check label="Bilgi" name="Info"/>
-			<menu_item_check label="Uyarı" name="Warning"/>
-			<menu_item_check label="Hata" name="Error"/>
-			<menu_item_check label="Hiçbiri" name="None"/>
+			<menu_item_check label="Hata ayıkla" name="Debug" />
+			<menu_item_check label="Bilgi" name="Info" />
+			<menu_item_check label="Uyarı" name="Warning" />
+			<menu_item_check label="Hata" name="Error" />
+			<menu_item_check label="Hiçbiri" name="None" />
 		</menu>
-		<menu_item_call label="Yönetici Durumu Talep Et" name="Request Admin Options"/>
-		<menu_item_call label="Yönetici Durumundan Ayrıl" name="Leave Admin Options"/>
-		<menu_item_check label="Yönetici Menüsünü Göster" name="View Admin Options"/>
-	</menu>
+		<menu_item_call label="Yönetici Durumu Talep Et" name="Request Admin Options" />
+		<menu_item_call label="Yönetici Durumundan Ayrıl" name="Leave Admin Options" />
+		<menu_item_check label="Yönetici Menüsünü Göster" name="View Admin Options" />
+	<menu name="GLTF"><menu_item_call name="Save As..." label="Farklı Kaydet..." /><menu_item_call name="Edit..." label="Düzenle..." /><menu_item_call name="Open..." label="Aç..." /><menu_item_call name="Upload..." label="Yükle..." /></menu><menu name="DevelopTerrain" label="Yüzey"><menu_item_call name="Rebuild Terrain" label="Araziyi Yeniden Oluştur" /><menu_item_call name="Create Local Paintmap" label="Yerel Boya Haritası Oluştur" /><menu_item_call name="Delete Local Paintmap" label="Yerel Boya Haritasını Sil" /></menu><menu name="Video" label="Video" /><menu name="Cache" label="Önbellek"><menu_item_call name="Purge Disk Cache" label="Disk Önbelleğini Temizle" /></menu><menu_item_call name="Compress File Test" label="Dosya Sıkıştırma Testi" /></menu>
 	<menu label="Yönetici" name="Admin">
 		<menu label="Nesne" name="AdminObject">
-			<menu_item_call label="Kopya Al" name="Admin Take Copy"/>
-			<menu_item_call label="Zorunlu Olarak Mülkiyetime Geçir" name="Force Owner To Me"/>
-			<menu_item_call label="Sahibin İzinlerini Zorunlu Kıl" name="Force Owner Permissive"/>
-			<menu_item_call label="Sil" name="Delete"/>
-			<menu_item_call label="Kilitle" name="Lock"/>
-			<menu_item_call label="Varlık Kimliklerini Al" name="Get Assets IDs"/>
+			<menu_item_call label="Kopya Al" name="Admin Take Copy" />
+			<menu_item_call label="Zorunlu Olarak Mülkiyetime Geçir" name="Force Owner To Me" />
+			<menu_item_call label="Sahibin İzinlerini Zorunlu Kıl" name="Force Owner Permissive" />
+			<menu_item_call label="Sil" name="Delete" />
+			<menu_item_call label="Kilitle" name="Lock" />
+			<menu_item_call label="Varlık Kimliklerini Al" name="Get Assets IDs" />
 		</menu>
 		<menu label="Parsel" name="Parcel">
-			<menu_item_call label="Mülkiyetime Geçir" name="Owner To Me"/>
-			<menu_item_call label="Linden İçeriğine Ayarla" name="Set to Linden Content"/>
-			<menu_item_call label="Kamu Arazisi Üzerinde Hak Talep Et" name="Claim Public Land"/>
+			<menu_item_call label="Mülkiyetime Geçir" name="Owner To Me" />
+			<menu_item_call label="Linden İçeriğine Ayarla" name="Set to Linden Content" />
+			<menu_item_call label="Kamu Arazisi Üzerinde Hak Talep Et" name="Claim Public Land" />
 		</menu>
 		<menu label="Bölge" name="Region">
-			<menu_item_call label="Geçici Varlık Verilerinin Dökümünü Al" name="Dump Temp Asset Data"/>
-			<menu_item_call label="Bölge Durumunu Kaydet" name="Save Region State"/>
+			<menu_item_call label="Geçici Varlık Verilerinin Dökümünü Al" name="Dump Temp Asset Data" />
+			<menu_item_call label="Bölge Durumunu Kaydet" name="Save Region State" />
 		</menu>
-		<menu_item_call label="Yönetici Araçları" name="God Tools"/>
+		<menu_item_call label="Yönetici Araçları" name="God Tools" />
 	</menu>
 	<menu label="Yönetici" name="Deprecated">
-		<menu label="Nesneyi Ekle" name="Attach Object"/>
-		<menu label="Nesneyi Ayır" name="Detach Object"/>
+		<menu label="Nesneyi Ekle" name="Attach Object" />
+		<menu label="Nesneyi Ayır" name="Detach Object" />
 		<menu label="Giysiyi Çıkar" name="Take Off Clothing">
-			<menu_item_call label="Gömlek" name="Shirt"/>
-			<menu_item_call label="Pantolon" name="Pants"/>
-			<menu_item_call label="Ayakkabılar" name="Shoes"/>
-			<menu_item_call label="Çoraplar" name="Socks"/>
-			<menu_item_call label="Ceket" name="Jacket"/>
-			<menu_item_call label="Eldivenler" name="Gloves"/>
-			<menu_item_call label="Fanila" name="Menu Undershirt"/>
-			<menu_item_call label="Külot" name="Menu Underpants"/>
-			<menu_item_call label="Etek" name="Skirt"/>
-			<menu_item_call label="Alfa" name="Alpha"/>
-			<menu_item_call label="Dövme" name="Tattoo"/>
-			<menu_item_call label="Evrensel" name="Universal"/>
-			<menu_item_call label="Fizik" name="Physics"/>
-			<menu_item_call label="Tüm Giysiler" name="All Clothes"/>
+			<menu_item_call label="Gömlek" name="Shirt" />
+			<menu_item_call label="Pantolon" name="Pants" />
+			<menu_item_call label="Ayakkabılar" name="Shoes" />
+			<menu_item_call label="Çoraplar" name="Socks" />
+			<menu_item_call label="Ceket" name="Jacket" />
+			<menu_item_call label="Eldivenler" name="Gloves" />
+			<menu_item_call label="Fanila" name="Menu Undershirt" />
+			<menu_item_call label="Külot" name="Menu Underpants" />
+			<menu_item_call label="Etek" name="Skirt" />
+			<menu_item_call label="Alfa" name="Alpha" />
+			<menu_item_call label="Dövme" name="Tattoo" />
+			<menu_item_call label="Evrensel" name="Universal" />
+			<menu_item_call label="Fizik" name="Physics" />
+			<menu_item_call label="Tüm Giysiler" name="All Clothes" />
 		</menu>
 		<menu label="Yardım" name="DeprecatedHelp">
-			<menu_item_call label="Resmi Linden Blog&apos;u" name="Official Linden Blog"/>
-			<menu_item_call label="Komut Dosyası Portalı" name="Scripting Portal"/>
+			<menu_item_call label="Resmi Linden Blog'u" name="Official Linden Blog" />
+			<menu_item_call label="Komut Dosyası Portalı" name="Scripting Portal" />
 			<menu label="Hata Raporlama" name="Bug Reporting">
-				<menu_item_call label="Kamuya Açık Sorun İzleyicisi" name="Public Issue Tracker"/>
-				<menu_item_call label="Kamuya Açık Sorun İzleyicisi Yardımı" name="Publc Issue Tracker Help"/>
-				<menu_item_call label="Hata Raporlama 101" name="Bug Reporing 101"/>
-				<menu_item_call label="Güvenlik Sorunları" name="Security Issues"/>
-				<menu_item_call label="Soru ve Yanıt Wiki Sayfası" name="QA Wiki"/>
+				<menu_item_call label="Kamuya Açık Sorun İzleyicisi" name="Public Issue Tracker" />
+				<menu_item_call label="Kamuya Açık Sorun İzleyicisi Yardımı" name="Publc Issue Tracker Help" />
+				<menu_item_call label="Hata Raporlama 101" name="Bug Reporing 101" />
+				<menu_item_call label="Güvenlik Sorunları" name="Security Issues" />
+				<menu_item_call label="Soru ve Yanıt Wiki Sayfası" name="QA Wiki" />
 			</menu>
 		</menu>
 	</menu>
-</menu_bar>
+<menu name="Avatar" label="Avatar"><menu_item_call name="Hover Height" label="Konum Yüksekliği..." /><menu_item_call name="Edit Outfit" label="Dış Görünüm Parçalarını Düzenle..." /><menu name="Take Off &gt;" label="Çıkar"><menu name="Clothes &gt;" label="Giysiler"><menu_item_call name="Shirt" label="Gömlek" /><menu_item_call name="Pants" label="Pantolon" /><menu_item_call name="Skirt" label="Etek" /><menu_item_call name="Shoes" label="Ayakkabılar" /><menu_item_call name="Socks" label="Çoraplar" /><menu_item_call name="Jacket" label="Ceket" /><menu_item_call name="Gloves" label="Eldivenler" /><menu_item_call name="Self Undershirt" label="Fanila" /><menu_item_call name="Self Underpants" label="Külot" /><menu_item_call name="Self Tattoo" label="Dövme" /><menu_item_call name="Self Physics" label="Fizik" /><menu_item_call name="Self Alpha" label="Alfa" /><menu_item_call name="All Clothes" label="Tüm Giysiler" /></menu><menu name="Avatar Detach HUD" label="BÜG" /><menu name="Avatar Detach" label="Ayır" /><menu_item_call name="Detach All" label="Tümünü Ayır" /></menu><menu_item_check name="Gestures" label="Mimikler..." /><menu_item_call name="Reset Skeleton" label="İskeleti Sıfırla" /><menu_item_call name="Reset Skeleton And Animations" label="İskeleti ve Animasyonları Sıfırla" /><menu_item_call name="NowWearing" label="Şu an giyilenler..." /><menu_item_call name="ChangeOutfit" label="Dış görünümlerim..." /><menu_item_call name="Edit My Shape" label="Şekli düzenle..." /><menu_item_call name="Remove Selected Attachments" label="Seçili aksesuarları kaldır" /><menu_item_call name="Avatar Welcome Pack" label="Avatar Hoş Geldin Paketi..." /><menu_item_call name="Sit stand" label="Otur / kalk" /><menu_item_call name="Fly land" label="Uç / in" /><menu_item_call name="Stop Animating My Avatar" label="Animasyonları durdur" /><menu_item_check name="WalkRunFly" label="Yürü / koş / uç..." /><menu_item_check name="Always Run" label="Her zaman koş" /><menu_item_call name="MyScripts" label="Aksesuar komut dosyaları..." /><menu_item_call name="Help with avatars" label="Avatarlarla ilgili yardım..." /></menu><menu name="Film" label="Film"><menu_item_check name="Enable avatar selection beam" label="Seçim Işınını Göster" /><menu_item_check name="Render Attached Lights" label="Eklenmiş Işıkları İşle" /><menu name="Shader Toggles" label="Gölgelendirici Seçenekleri"><menu_item_check name="Enable transparent water" label="Saydam Su" /><menu_item_check name="Enable PBR textures" label="PBR arazi" /><menu_item_check name="Enable enhanced lighting and shadowcasting" label="SSAO İşle" /><menu_item_check name="Atmospheric in deferred" label="Ertelenmiş Atmosfer İşle" /><menu_item_check name="Render Screen Space Relections" label="Ekran Alanı Yansımaları" /><menu_item_check name="DOF in deferred, blurring of fore/background" label="Alan Derinliği İşle" /></menu><menu name="Recorder" label="Ajan Kaydedici"><menu_item_call name="Start Playback" label="Oynatmayı Başlat" /><menu_item_call name="Stop Playback" label="Oynatmayı Durdur" /><menu_item_check name="Loop Playback" label="Döngüde Oynat" /><menu_item_call name="Start Record" label="Kaydı Başlat" /><menu_item_call name="Stop Record" label="Kaydı Durdur" /></menu><menu_item_check name="Show User Interface" label="Kullanıcı Arayüzünü Göster" /><menu_item_check name="Show HUDs On Screen" label="Ekranda HUD'ları Göster" /><menu_item_check name="Enable typing anim for avatar" label="Yazma Animasyonunu Oynat" /><menu_item_check name="Enable babble loop anim" label="Dudak Senkronu Animasyonu" /><menu_item_check name="Freeze Position" label="Konumu dondur" /><menu_item_check name="Freeze Animation" label="Animasyonu dondur" /><menu_item_check name="3D joystick autolevel" label="SpaceNavigator Otomatik Dengeleme" /><menu_item_check name="3D joystick moves own avatar" label="SpaceNavigator Avatarı Hareket Ettirir" /><menu_item_check name="Game Controller Flycam" label="Oyun Kumandası Serbest Kamerası" /><menu_item_call name="SpaceNavigator Settings Window" label="SpaceNavigator Ayarları Penceresi" /><menu_item_check name="Disable script say particles" label="Komut Sohbeti Parçacıkları Yok" /><menu_item_check name="Hide All Particles" label="Tüm Parçacıkları Gizle" /><menu_item_check name="Render dynamic LOD for distant objects" label="Dinamik LOD Açık" /><menu_item_check name="Object-object occlusion on water in S24" label="Su Titremesi Nesne Örtme" /><menu_item_check name="Metadata Lights" label="Meta Veri Işıkları" /><menu name="Audio Mutes" label="Ses Susturmaları"><menu_item_check name="Mute ambient sounds" label="Ortam Sesini Sustur" /><menu_item_check name="Mute media sound" label="Medyayı Sustur" /><menu_item_check name="Mute music sound" label="Müziği Sustur" /><menu_item_check name="Mute sound effects" label="Ses Efektlerini Sustur" /><menu_item_check name="Mute user interface sounds" label="Arayüz Seslerini Sustur" /><menu_item_check name="Mute voice sounds" label="Sesli Sohbeti Sustur" /><menu_item_check name="Enable collision sounds" label="Çarpışma Seslerini Etkinleştir" /></menu></menu><menu name="Extras" label="Ekstralar"><menu_item_call name="Music Player" label="Medya Oynatıcı..." /><menu_item_check name="S24 Console" label="S24 Konsolu" /><menu_item_call name="KV Blackjack" label="Blackjack..." /><menu_item_call name="KV Reversi" label="Reversi..." /><menu_item_call name="KV Solitaire" label="Solitaire..." /><menu_item_call name="KV Minesweeper" label="Mayın Tarlası..." /><menu_item_call name="KV World Clock" label="Dünya Saati..." /><menu_item_call name="KV Calculator" label="Hesap Makinesi..." /><menu_item_call name="KV Bench" label="Performans Testi..." /></menu></menu_bar>

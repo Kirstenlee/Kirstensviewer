@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <strings>
 	<string name="SECOND_LIFE">
 		Second Life
@@ -55,7 +55,7 @@ Grafik Kartı: [GRAPHICS_CARD]
 		Windows Grafik Sürücüsü Sürümü: [GRAPHICS_DRIVER_VERSION]
 	</string>
 	<string name="AboutOGL">
-		OpenGL Sürümü: [OPENGL_VERSION]
+		Grafik API'si: [OPENGL_VERSION]
 	</string>
 	<string name="AboutSettings">
 		Pencere boyutu: [WINDOW_WIDTH]x[WINDOW_HEIGHT]
@@ -424,9 +424,7 @@ Lütfen bir dakika içerisinde tekrar oturum açmayı deneyin.
 	<string name="Spotlight">
 		Spot Işıkları
 	</string>
-	<string name="Video">
-		Video
-	</string>
+	<string name="Video">Video</string>
 	<string name="Autocontrast">
 		Otomatik Kontrast
 	</string>
@@ -487,7 +485,7 @@ Lütfen bir dakika içerisinde tekrar oturum açmayı deneyin.
 	<string name="TooltipTooManyWearables">
 		[AMOUNT] öğeden fazlasını içeren bir klasörü kullanamazsınız.  Bu limiti Gelişmiş &gt; Hata Ayıklama Ayarlarını Göster &gt; KullanılabilirKlasörLimiti öğesinden değiştirebilirsiniz.
 	</string>
-	<string name="TooltipPrice" value="L$[AMOUNT]:"/>
+	<string name="TooltipPrice" value="L$[AMOUNT]:" />
 	<string name="TooltipSLIcon">
 		Bu bağlantı, resmi SecondLife.com ya da LindenLab.com etki alanındaki bir sayfaya gider.
 	</string>
@@ -593,7 +591,7 @@ Lütfen bir dakika içerisinde tekrar oturum açmayı deneyin.
 	<string name="TooltipSLAPP">
 		secondlife:// komutunu çalıştırmak için tıklayın
 	</string>
-	<string name="CurrentURL" value="Geçerli URL: [CurrentURL]"/>
+	<string name="CurrentURL" value="Geçerli URL: [CurrentURL]" />
 	<string name="TooltipEmail">
 		Bir e-posta oluşturmak için tıklayın
 	</string>
@@ -1159,7 +1157,7 @@ http://secondlife.com/support adresini ziyaret edin.
 	<string name="AgentNameSubst">
 		(Siz)
 	</string>
-	<string name="JoinAnExperience"/>
+	<string name="JoinAnExperience" />
 	<string name="SilentlyManageEstateAccess">
 		Gayri menkul erişim listelerini yönetirken uyarıları bastır
 	</string>
@@ -1532,14 +1530,14 @@ http://secondlife.com/support adresini ziyaret edin.
 	<string name="InventoryOutboxNotMerchantTitle">
 		Pazaryerinde herkes öğe satabilir.
 	</string>
-	<string name="InventoryOutboxNotMerchantTooltip"/>
+	<string name="InventoryOutboxNotMerchantTooltip" />
 	<string name="InventoryOutboxNotMerchant">
 		Eğer bir satıcı olmak istiyorsanız, [Pazaryerinde [MARKETPLACE_CREATE_STORE_URL] bir mağaza açmanız gerekir].
 	</string>
 	<string name="InventoryOutboxNoItemsTitle">
 		Giden kutunuz boş.
 	</string>
-	<string name="InventoryOutboxNoItemsTooltip"/>
+	<string name="InventoryOutboxNoItemsTooltip" />
 	<string name="InventoryOutboxNoItems">
 		Bu alana klasörleri sürükleyin ve bunları [[MARKETPLACE_DASHBOARD_URL] Pazaryerinde] satılık olarak duyurmak için "Pazaryerine Gönder" üzerine tıklayın.
 	</string>
@@ -1628,9 +1626,7 @@ Bu mesaj size gelmeye devam ederse lütfen http://support.secondlife.com adresin
 	<string name="Marketplace Error Unsellable Item">
 		Bu öğe Pazaryerinde satılamaz.
 	</string>
-	<string name="MarketplaceNoID">
-		no Mkt ID
-	</string>
+	<string name="MarketplaceNoID">Pazaryeri kimliği yok</string>
 	<string name="MarketplaceLive">
 		listelenmiş
 	</string>
@@ -1658,50 +1654,50 @@ Bu mesaj size gelmeye devam ederse lütfen http://support.secondlife.com adresin
 	<string name="Unconstrained">
 		Serbest
 	</string>
-	<string name="no_transfer" value="(aktarım yok)"/>
-	<string name="no_modify" value="(değiştirme yok)"/>
-	<string name="no_copy" value="(kopya yok)"/>
-	<string name="worn" value="(giyilmiş)"/>
-	<string name="link" value="(bağlantı)"/>
-	<string name="broken_link" value="(broken_link)"/>
+	<string name="no_transfer" value="(aktarım yok)" />
+	<string name="no_modify" value="(değiştirme yok)" />
+	<string name="no_copy" value="(kopya yok)" />
+	<string name="worn" value="(giyilmiş)" />
+	<string name="link" value="(bağlantı)" />
+	<string name="broken_link" value="(broken_link)" />
 	<string name="LoadingContents">
 		İçerik yükleniyor...
 	</string>
 	<string name="NoContents">
 		İçerik yok
 	</string>
-	<string name="WornOnAttachmentPoint" value="([ATTACHMENT_POINT] üzerinde giyilmiş)"/>
-	<string name="AttachmentErrorMessage" value="([ATTACHMENT_ERROR])"/>
-	<string name="ActiveGesture" value="[GESLABEL] (etkin)"/>
+	<string name="WornOnAttachmentPoint" value="([ATTACHMENT_POINT] üzerinde giyilmiş)" />
+	<string name="AttachmentErrorMessage" value="([ATTACHMENT_ERROR])" />
+	<string name="ActiveGesture" value="[GESLABEL] (etkin)" />
 	<string name="PermYes">
 		Evet
 	</string>
 	<string name="PermNo">
 		Hayır
 	</string>
-	<string name="Chat Message" value="Sohbet:"/>
-	<string name="Sound" value="Ses:"/>
-	<string name="Wait" value="--- Bekleyin:"/>
-	<string name="AnimFlagStop" value="Animasyonu Durdur:"/>
-	<string name="AnimFlagStart" value="Animasyonu Başlat:"/>
-	<string name="Wave" value="El Sallama"/>
-	<string name="GestureActionNone" value="Hiçbiri"/>
-	<string name="HelloAvatar" value="Merhaba avatar!"/>
-	<string name="ViewAllGestures" value="Tümünü Göster &gt;&gt;"/>
-	<string name="GetMoreGestures" value="İlave Al &gt;&gt;"/>
-	<string name="Animations" value="Animasyonlar,"/>
-	<string name="Calling Cards" value="Arama Kartları,"/>
-	<string name="Clothing" value="Giysiler,"/>
-	<string name="Gestures" value="Mimikler,"/>
-	<string name="Landmarks" value="Yer İmleri,"/>
-	<string name="Notecards" value="Not Kartları,"/>
-	<string name="Objects" value="Nesneler,"/>
-	<string name="Scripts" value="Komut Dosyaları,"/>
-	<string name="Sounds" value="Sesler,"/>
-	<string name="Textures" value="Dokular,"/>
-	<string name="Snapshots" value="Anlık Görüntüler,"/>
-	<string name="No Filters" value="Hayır"/>
-	<string name="Since Logoff" value="- Oturum Kapandıktan Beri"/>
+	<string name="Chat Message" value="Sohbet:" />
+	<string name="Sound" value="Ses:" />
+	<string name="Wait" value="--- Bekleyin:" />
+	<string name="AnimFlagStop" value="Animasyonu Durdur:" />
+	<string name="AnimFlagStart" value="Animasyonu Başlat:" />
+	<string name="Wave" value="El Sallama" />
+	<string name="GestureActionNone" value="Hiçbiri" />
+	<string name="HelloAvatar" value="Merhaba avatar!" />
+	<string name="ViewAllGestures" value="Tümünü Göster &gt;&gt;" />
+	<string name="GetMoreGestures" value="İlave Al &gt;&gt;" />
+	<string name="Animations" value="Animasyonlar," />
+	<string name="Calling Cards" value="Arama Kartları," />
+	<string name="Clothing" value="Giysiler," />
+	<string name="Gestures" value="Mimikler," />
+	<string name="Landmarks" value="Yer İmleri," />
+	<string name="Notecards" value="Not Kartları," />
+	<string name="Objects" value="Nesneler," />
+	<string name="Scripts" value="Komut Dosyaları," />
+	<string name="Sounds" value="Sesler," />
+	<string name="Textures" value="Dokular," />
+	<string name="Snapshots" value="Anlık Görüntüler," />
+	<string name="No Filters" value="Hayır" />
+	<string name="Since Logoff" value="- Oturum Kapandıktan Beri" />
 	<string name="InvFolder My Inventory">
 		Envanterim
 	</string>
@@ -2218,17 +2214,17 @@ Bu mesaj size gelmeye devam ederse lütfen http://support.secondlife.com adresin
 	<string name="GroupsNone">
 		hiçbiri
 	</string>
-	<string name="Group" value="(grup)"/>
+	<string name="Group" value="(grup)" />
 	<string name="Unknown">
 		(Bilinmiyor)
 	</string>
-	<string name="SummaryForTheWeek" value="Bu haftanın özeti, şu tarihten itibaren:"/>
-	<string name="NextStipendDay" value="Sonraki ödeme günü şudur:"/>
+	<string name="SummaryForTheWeek" value="Bu haftanın özeti, şu tarihten itibaren:" />
+	<string name="NextStipendDay" value="Sonraki ödeme günü şudur:" />
 	<string name="GroupPlanningDate">
 		[mthnum,datetime,utc]/[day,datetime,utc]/[year,datetime,utc]
 	</string>
-	<string name="GroupIndividualShare" value="Grup       Bireysel Pay"/>
-	<string name="GroupColumn" value="Grup"/>
+	<string name="GroupIndividualShare" value="Grup       Bireysel Pay" />
+	<string name="GroupColumn" value="Grup" />
 	<string name="Balance">
 		Bakiye
 	</string>
@@ -2275,13 +2271,13 @@ Bu mesaj size gelmeye devam ederse lütfen http://support.secondlife.com adresin
 		Her zaman izin verilen gruplar: ([ALLOWEDGROUPS], maks [MAXACCESS])
 	</string>
 	<string name="RegionInfoBannedResidents">
-		Her zaman engellenen: ([BANNEDAGENTS], maks [MAXBANNED])
+		Her zaman yasaklı: ([BANNEDAGENTS], maks [MAXBANNED])
 	</string>
 	<string name="RegionInfoListTypeAllowedAgents">
 		Her zaman izin verilen
 	</string>
 	<string name="RegionInfoListTypeBannedAgents">
-		Her zaman engellenen
+		Her zaman yasaklı
 	</string>
 	<string name="RegionInfoAllEstates">
 		tüm gayrimenkuller
@@ -2541,9 +2537,9 @@ Bu mesaj size gelmeye devam ederse lütfen http://support.secondlife.com adresin
 	<string name="RegionNoCovenantOtherOwner">
 		Bu Gayrimenkul için Sözleşmesi yok. Bu gayrimenkul üzerindeki arazi Linden Lab. değil, Gayrimenkul sahibi tarafından satılmaktadır.  Satış ayrıntılarını öğrenmek için lütfen Gayrimenkul Sahibiyle bağlantıya geçin.
 	</string>
-	<string name="covenant_last_modified" value="Son Değiştirildiği Tarih:"/>
-	<string name="none_text" value="(hiçbiri)"/>
-	<string name="never_text" value="(asla)"/>
+	<string name="covenant_last_modified" value="Son Değiştirildiği Tarih:" />
+	<string name="none_text" value="(hiçbiri)" />
+	<string name="never_text" value="(asla)" />
 	<string name="GroupOwned">
 		Sahibi Olunan Grup
 	</string>
@@ -2876,7 +2872,7 @@ Bu mesaj size gelmeye devam ederse lütfen http://support.secondlife.com adresin
 		Birden Çok Ortam
 	</string>
 	<string name="Play Media">
-		Ortamı Oynat/Durdur
+		Medyayı oynat/duraklat
 	</string>
 	<string name="IntelDriverPage">
 		http://www.intel.com/p/en_US/support/detect/graphics
@@ -5047,7 +5043,7 @@ Daha fazla bilgi için: https://second.life/scripted-agents.
 	<string name="outfit_photo_verify_dimensions_error">
 		Fotoğraf boyutları doğrulanamıyor. Fotoğraf boyutu seçicide görüntülenene kadar lütfen bekleyin
 	</string>
-	<string name="words_separator" value=","/>
+	<string name="words_separator" value="," />
 	<string name="server_is_down">
 		Tüm çabalarımıza rağmen beklenmeyen bir hata meydana geldi.
 
@@ -5758,9 +5754,7 @@ Düzenleyici yolunu çift tırnakla çevrelemeyi deneyin.
 	<string name="TeleportMaturityExceeded">
 		Sakin bu bölgeyi ziyaret edemez.
 	</string>
-	<string name="UserDictionary">
-		[User]
-	</string>
+	<string name="UserDictionary">[Kullanıcı]</string>
 	<string name="experience_tools_experience">
 		Deneyim
 	</string>
@@ -5911,4 +5905,28 @@ gidin ve sorunu bildirin.
 
 [https://community.secondlife.com/knowledgebase/english/error-messages-r520/#Section__3 Bilgi Bankası]
 	</string>
-</strings>
+<string name="InvFolder Settings">Ayarlar</string><string name="Command_HowTo_Label">Kılavuz</string><string name="sky">Gökyüzü</string><string name="water">Su</string><string name="CertInvalid">Sertifika yüklenemedi. Lütfen Ağ yöneticinizle iletişime geçin.</string><string name="CertAllocationFailure">Sertifika için openssl belleği ayrılamadı.</string><string name="AgniGridLabelShort">Agni (ana ağ)</string><string name="AditiGridLabelShort">Aditi (beta)</string><string name="LoginFailed">
+"Sistem sorunları nedeniyle oturum açma işlemi tamamlanamadı. Birkaç dakika sonra tekrar deneyin.
+Bunun bir hata olduğunu düşünüyorsanız https://support.secondlife.com adresinden Destek ile iletişime geçin"
+</string><string name="PacificTime">Pasifik Saati</string><string name="LoginFailedAuthenticationMFARequired">
+Oturum açmaya devam etmek için çok faktörlü kimlik doğrulama uygulamanızdan yeni bir kod girin.
+Bunun bir hata olduğunu düşünüyorsanız lütfen support@secondlife.com ile iletişime geçin
+</string><string name="Antique">Antika</string><string name="Badtrip">Kötü Yolculuk</string><string name="Blownhighlights">Patlak Parlaklık</string><string name="Softfocus">Yumuşak Odak</string><string name="Brighten">Aydınlat</string><string name="Cartoon">Çizgi Film</string><string name="Darken">Karart</string><string name="Edges">Parlayan Kenarlar</string><string name="Focus">Merkez Odağı</string><string name="Heatwave">Sıcak Dalgası</string><string name="Julesverne">Jules Verne</string><string name="Lightleak">Işık Sızıntısı</string><string name="Linearize">Doğrusallaştır</string><string name="Negative">Negatif</string><string name="Overcast">Kapalı Hava</string><string name="Posterize">Posterleştir</string><string name="Rotatecolors180">Renk Kaydırma</string><string name="Sharpen">Keskinleştir</string><string name="Thematrix">Matrix</string><string name="ReorderClothingTooltip">Katmanları yeniden sıralamak için sürükleyin veya okları kullanın</string><string name="TooltipOutfitNotInInventory">"Dış görünümlerim"e yalnızca kişisel envanterinizdeki öğeleri veya dış görünümleri koyabilirsiniz</string><string name="TooltipCantCreateOutfit">Bir veya daha fazla öğe "Dış görünümlerim" içinde kullanılamaz</string><string name="TooltipCantMoveOutfitIntoOutfit">Bir dış görünüm başka bir dış görünümün içine taşınamaz</string><string name="TooltipTextureRestrictedDrop">
+Yalnızca kopyalama ve aktarma izinleri
+kısıtlanmamış dokulara
+izin verilir.
+</string><string name="ServerUnavailable">Hizmet kullanılamıyor.</string><string name="render material">materyal</string><string name="ScriptTakeMoneyCaution">'&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' nesnesi Linden Doları hesabınıza tam erişim istiyor. Erişime izin verirseniz herhangi bir zamanda, başka bir uyarı olmaksızın ve sürekli olarak hesabınızdan para çekebilir veya hesabınızı tamamen boşaltabilir.</string><string name="PrivilegedLandAccessCaution">'&lt;nolink&gt;[OBJECTNAME]&lt;/nolink&gt;' nesnesi arazinize ayrıcalıklı erişim istiyor. Erişime izin verirseniz başka bir uyarı olmaksızın arazinizi satabilir.</string><string name="ManageEstateSilently">Gayrimenkullerinizi sessizce yönetmek</string><string name="ChangeYourDefaultAnimations">Varsayılan animasyonlarınızı değiştirmek</string><string name="PrivilegedLandAccess">Sizin adınıza arazi satmak.</string><string name="UseGameControlInputs">Oyun kumandası girişlerini kullanmak.</string><string name="Linden Homes / Full Region">Linden Evleri / Tam Bölge</string><string name="Validator_InvalidNumericString">Geçersiz sayısal dize: "[STR]"</string><string name="Validator_ShouldNotBeMinus">Geçersiz ilk karakter: '[CH]' (eksi olmamalı)</string><string name="Validator_ShouldNotBeMinusOrZero">Geçersiz ilk karakter: '[CH]' (eksi veya sıfır olmamalı)</string><string name="Validator_ShouldBeDigit">Geçersiz karakter [NR]: '[CH]' (yalnızca rakam olmalı)</string><string name="Validator_ShouldBeDigitOrDot">Geçersiz karakter [NR]: '[CH]' (yalnızca rakam veya ondalık ayırıcı nokta olmalı)</string><string name="Validator_ShouldBeDigitOrAlpha">Geçersiz karakter [NR]: '[CH]' (yalnızca rakam veya alfasayısal ASCII karakteri olmalı)</string><string name="Validator_ShouldBeDigitOrAlphaOrSpace">Geçersiz karakter [NR]: '[CH]' (yalnızca rakam, alfasayısal ASCII karakteri veya boşluk olmalı)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunct">Geçersiz karakter [NR]: '[CH]' (yalnızca rakam, alfasayısal ASCII karakteri veya noktalama işareti olmalı)</string><string name="Validator_ShouldBeDigitOrAlphaOrPunctNotSpace">Geçersiz karakter [NR]: '[CH]' (yalnızca rakam, alfasayısal ASCII karakteri veya noktalama işareti olmalı, boşluk olmamalı)</string><string name="Validator_ShouldBeDigitNotSpace">Geçersiz karakter [NR]: '[CH]' (yalnızca rakam olmalı, boşluk olmamalı)</string><string name="Validator_ShouldBeASCII">Geçersiz karakter [NR]: '[CH]' (yalnızca ASCII karakteri olmalı)</string><string name="Validator_ShouldBeNewLineOrASCIINoPipe">[NR] konumundaki [CH] karakteri yazdırılabilir ASCII (dikey çizgi hariç) veya yeni satır olmalı</string><string name="InventoryNoMatchingFavorites">Henüz hiçbir öğeyi favori olarak işaretlemediniz.</string><string name="MarketplaceNoListing">Henüz ilanınız yok.</string><string name="InventorySingleFolderEmpty">Klasör boş.</string><string name="InventorySingleFolderNoMatches">Eşleşme yok.</string><string name="InventoryNoMaterial">Envanterinizde bu materyalin bir kopyası yok</string><string name="InventoryMarketplaceConnectionError">
+Pazaryeri İlanları bağlanamadı.
+Bu iletiyi almaya devam ederseniz yardım için lütfen http://support.secondlife.com adresinden Second Life desteği ile iletişime geçin
+</string><string name="InventoryMarketplaceConnectionErrorReason">
+Pazaryeri İlanları bağlanamadı. Nedeni: [REASON]
+Bu iletiyi almaya devam ederseniz yardım için lütfen http://support.secondlife.com adresinden Second Life desteği ile iletişime geçin
+</string><string name="InvFolder Material">Materyaller</string><string name="InvFolder Materials">Materyaller</string><string name="AlreadyInGroup">Zaten bu gruptasınız</string><string name="RegionInfoEstateManagers">Gayrimenkul Yöneticileri: ([ESTATEMANAGERS], en fazla [MAXMANAGERS])</string><string name="GroupMoneyStartDate">[weekday,datetime,utc] [mth,datetime,utc] [day,datetime,utc], [year,datetime,utc] tarihinden itibaren yapılan işlemler</string><string name="MBDeviceLost">Grafik aygıtı kayboldu (sürücü çökmesi/kurtarması, GPU sürücüsü güncellemesi veya bir GPU'nun çıkarılması). Kirstens S24'ün kapanması gerekiyor; lütfen görüntüleyiciyi yeniden başlatın.</string><string name="MBOutOfMemoryTitle">Bellek Yetersiz</string><string name="MBOutOfMemoryErr">
+[APP_NAME] uygulamasının bellek isteği başarısız oldu. Uygulama devam edemiyor ve kapatılacak.
+
+Bilgisayarınızın RAM'i düşükse Second Life'ı çalıştırmadan önce ağır uygulamalardan çıkın, bir sayfa dosyası ayırın veya çizim mesafesi gibi grafik ayarlarını düşürün.
+</string><string name="MBMissingFile">
+[APP_NAME] ihtiyaç duyduğu bazı dosyalara erişemedi veya bunları bulamadı ve kapatılacak.
+
+Lütfen görüntüleyiciyi https://secondlife.com/support/downloads/ adresinden yeniden yükleyin ve sorun yeniden yüklemeden sonra da sürerse https://support.secondlife.com ile iletişime geçin.
+</string><string name="teleport_preamble_compact_chat">Şu anda şuradasınız:</string><string name="New Material">Yeni Materyal</string><string name="texture_load_area_error">[PIXELS] pikselden büyük görseller yüklenemez</string><string name="texture_load_format_error">Yanlış görsel biçimi.</string><string name="texture_load_empty_file">Dosya boş.</string><string name="MembershipUpgradeText">Üyelik planını değiştir...</string><string name="MembershipPremiumText">Premium üyeliğim</string><string name="Double LMB">Çift LMB</string><string name="Command_KVQuickChat_Label">Hızlı Sohbet</string><string name="Command_AO_Tooltip">Görüntüleyici AO'sunu yapılandır</string><string name="Command_HowTo_Tooltip">Sık yapılan işlemler nasıl yapılır</string><string name="Command_Performance_Tooltip">S24 Tune-Up: kare hızınızı kontrol edin ve en çok neyin yük bindirdiğini görün</string><string name="Command_KVQuickChat_Tooltip">Hızlı Sohbet - Dünyada kendinizi kaptırarak sohbet etmek için kompakt sohbet çubuğu</string><string name="Material Texture Name Header">Bu materyalde bulunan dokular:</string><string name="material_selection_title">Materyal seçimi</string><string name="material_selection_text">Materyal seçin:</string><string name="material_batch_import_text">--- Tümünü Toplu Yükle ---</string><string name="Mav_Details_MAV_BLOCK_MISSING">Eksik veri. Yüksek LOD'un mevcut ve geçerli olduğundan emin olun. Ayarlanmadıysa fizik modelini ayarlayın.</string><string name="day">Gün Döngüsü</string><string name="GameControlFlycamOn">Oyun kumandası serbest kamerası açık</string><string name="GameControlFlycamOff">Oyun kumandası serbest kamerası kapalı</string><string name="GameControlFlycamBlockedRlv">Kamera kısıtlamaları etkinken serbest kamera kullanılamaz</string><string name="CombatSettingsNoUrl">Bu bölge şu anda savaş ayarı değişikliklerini kabul edemiyor</string></strings>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="contents" title="オブジェクトのコピーを購入">
 	<floater.string name="title_buy_text">
 		購入
@@ -24,6 +24,6 @@
 	<text name="buy_name_text">
 		[NAME]？
 	</text>
-	<button label="購入" label_selected="購入" name="buy_btn"/>
-	<button label="キャンセル" label_selected="キャンセル" name="cancel_btn"/>
-</floater>
+	<button label="購入" label_selected="購入" name="buy_btn" />
+	<button label="キャンセル" label_selected="キャンセル" name="cancel_btn" />
+<floater.string name="multiple_selected">複数選択</floater.string></floater>

@@ -27,6 +27,7 @@
 #ifndef LL_LLVIEWEROBJECTLIST_H
 #define LL_LLVIEWEROBJECTLIST_H
 
+#include <functional>
 #include <unordered_set>
 #include <map>
 #include <set>
@@ -113,6 +114,8 @@ public:
     bool hasMapObjectInRegion(LLViewerRegion* regionp) ;
     void clearAllMapObjectsInRegion(LLViewerRegion* regionp) ;
     void renderObjectsForMap(LLNetMap &netmap);
+    // S24 Map: the objects the map knows about, for its extruded buildings
+    void forEachMapObject(const std::function<void(LLViewerObject*)>& fn) { for (LLViewerObject* objectp : mMapObjects) { fn(objectp); } }
     void renderObjectBounds(const LLVector3 &center);
 
     void addDebugBeacon(const LLVector3 &pos_agent, const std::string &string,

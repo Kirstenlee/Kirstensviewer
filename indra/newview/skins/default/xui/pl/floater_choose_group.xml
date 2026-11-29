@@ -4,4 +4,4 @@
 		Wybierz grupę:
 	</text>
 	<button label="Anuluj" label_selected="Anuluj" name="Cancel" />
-</floater>
+<button name="OK" label="Gotowe" label_selected="Gotowe" /></floater>

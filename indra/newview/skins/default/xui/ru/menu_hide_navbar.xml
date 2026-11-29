@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="hide_navbar_menu">
-	<menu_item_check label="Показать панель навигации и избранного" name="ShowNavbarNavigationPanel"/>
-	<menu_item_check label="Показать панель избранного" name="ShowNavbarFavoritesPanel"/>
-	<menu_item_check label="Показать мини-панель местоположения" name="ShowMiniLocationPanel"/>
-</menu>
+	<menu_item_check label="Показать панель навигации и избранного" name="ShowNavbarNavigationPanel" />
+	<menu_item_check label="Показать панель избранного" name="ShowNavbarFavoritesPanel" />
+<menu_item_check name="TopBarDocked" label="Закреплённая панель" /><menu_item_check name="TopBarFloating" label="Плавающая стеклянная панель" /><menu_item_check name="TopBarPill" label="Капсула" /><menu_item_check name="TopBarFavorites" label="Показывать избранное на панели" /><menu_item_check name="TopBarAnimate" label="Анимация панели" /><menu name="TopBarColour" label="Цвет панели"><menu_item_check name="TopBarColourAuto" label="Авто" /><menu_item_check name="TopBarColourAmber" label="Янтарный" /><menu_item_check name="TopBarColourGreen" label="Зелёный" /><menu_item_check name="TopBarColourMagenta" label="Пурпурный" /><menu_item_check name="TopBarColourMono" label="Монохром" /></menu></menu>

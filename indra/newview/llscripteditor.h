@@ -56,6 +56,10 @@ public:
     bool    getIsLuauLanguage() { return mLuauLanguage; }
     void    setLuauLanguage(bool luau_language) { mLuauLanguage = luau_language; }
 
+    // [S24] the line numbers can be turned on and off while the window is open
+    bool getShowLineNumbers() const { return mShowLineNumbers; }
+    void setShowLineNumbers(bool show);
+
     static std::string getScriptFontSize();
     LLFontDX* getScriptFont();
     void onFontSizeChange();

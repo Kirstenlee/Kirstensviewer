@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="object properties" title="Objekt profil">
 	<panel.string name="text deed continued">
 		Dedikér
@@ -36,8 +36,8 @@
 	<panel.string name="Sale Mixed">
 		Blandet salg
 	</panel.string>
-	<text name="title" value="Objekt profil"/>
-	<text name="where" value="(I Second Life)"/>
+	<text name="title" value="Objekt profil" />
+	<text name="where" value="(I Second Life)" />
 	<panel label="" name="properties_panel">
 		<text name="Name:">
 			Navn:
@@ -54,19 +54,19 @@
 		<text name="Group_label">
 			Gruppe:
 		</text>
-		<button name="button set group" tool_tip="Vælg en gruppe for at dele dette objekts rettigheder"/>
-		<name_box initial_value="Henter..." name="Group Name Proxy"/>
-		<button label="Dedikér" label_selected="Dedikér" name="button deed" tool_tip="Dedikering giver denne genstand væk med den næste ejers rettigheder. Gruppe delte objekter kan dedikeres af en gruppe administrator."/>
+		<button name="button set group" tool_tip="Vælg en gruppe for at dele dette objekts rettigheder" />
+		<name_box initial_value="Henter..." name="Group Name Proxy" />
+		<button label="Dedikér" label_selected="Dedikér" name="button deed" tool_tip="Dedikering giver denne genstand væk med den næste ejers rettigheder. Gruppe delte objekter kan dedikeres af en gruppe administrator." />
 		<text name="label click action">
 			Klik for at:
 		</text>
-		<combo_box name="clickaction">
-			<combo_box.item label="Berøre (standard)" name="Touch/grab(default)"/>
-			<combo_box.item label="Sidde på objekt" name="Sitonobject"/>
-			<combo_box.item label="Købe objekt" name="Buyobject"/>
-			<combo_box.item label="Betale objekt" name="Payobject"/>
-			<combo_box.item label="Åbne" name="Open"/>
-		</combo_box>
+		<combo_box name="clickaction" tool_tip="En klikhandling lader dig interagere med et objekt med et enkelt venstreklik. Hver klikhandling har en særlig markør, der viser, hvad den gør. Nogle klikhandlinger har krav for at virke. F.eks. kræver Berør og Betal scripts">
+			<combo_box.item label="Berøre (standard)" name="Touch/grab(default)" />
+			<combo_box.item label="Sidde på objekt" name="Sitonobject" />
+			<combo_box.item label="Købe objekt" name="Buyobject" />
+			<combo_box.item label="Betale objekt" name="Payobject" />
+			<combo_box.item label="Åbne" name="Open" />
+		<combo_box.item name="Zoom" label="Zoom" /><combo_box.item name="None" label="Ingen" /><combo_box.item name="Ignoreobject" label="Ignorér objekt" /></combo_box>
 		<panel name="perms_inv">
 			<text name="perm_modify">
 				Du kan redigere dette objekt
@@ -74,27 +74,27 @@
 			<text name="Anyone can:">
 				Enhver:
 			</text>
-			<check_box label="Kopiere" name="checkbox allow everyone copy"/>
-			<check_box label="Flytte" name="checkbox allow everyone move"/>
+			<check_box label="Kopiere" name="checkbox allow everyone copy" tool_tip="Alle kan tage en kopi af objektet. Objektet og alt dets indhold skal have rettighederne kopiér og overdrag." />
+			<check_box label="Flytte" name="checkbox allow everyone move" tool_tip="Alle kan flytte objektet." />
 			<text name="GroupLabel">
 				Gruppe:
 			</text>
-			<check_box label="Dele" name="checkbox share with group" tool_tip="Tillad alle gruppemedlemmer i den valgte gruppe at dele dine redigeringsrettigheder for dette objekt. Du skal dedikere for at aktivere rollebegrænsninger"/>
+			<check_box label="Dele" name="checkbox share with group" tool_tip="Tillad alle gruppemedlemmer i den valgte gruppe at dele dine redigeringsrettigheder for dette objekt. Du skal dedikere for at aktivere rollebegrænsninger" />
 			<text name="NextOwnerLabel">
 				Næste ejer:
 			</text>
-			<check_box label="Redigere" name="checkbox next owner can modify"/>
-			<check_box label="Kopiere" name="checkbox next owner can copy"/>
-			<check_box label="Overføre" name="checkbox next owner can transfer" tool_tip="Næste ejer kan give væk eller sælge dette objekt"/>
+			<check_box label="Redigere" name="checkbox next owner can modify" tool_tip="Næste ejer kan redigere egenskaber som genstandens navn eller objektets skalering." />
+			<check_box label="Kopiere" name="checkbox next owner can copy" tool_tip="Næste ejer kan lave et ubegrænset antal kopier af dette objekt. Kopier bevarer oplysningerne om skaberen og kan aldrig have flere rettigheder end den genstand, der kopieres." />
+			<check_box label="Overføre" name="checkbox next owner can transfer" tool_tip="Næste ejer kan give væk eller sælge dette objekt" />
 		</panel>
-		<check_box label="Til salg" name="checkbox for sale"/>
-		<combo_box name="sale type">
-			<combo_box.item label="Kopi" name="Copy"/>
-			<combo_box.item label="Indhold" name="Contents"/>
-			<combo_box.item label="Original" name="Original"/>
+		<check_box label="Til salg" name="checkbox for sale" tool_tip="Lader folk købe dette objekt, dets indhold eller en kopi af det i verden til den angivne pris." />
+		<combo_box name="sale type" tool_tip="Vælg, om køberen får en kopi, en kopi af indholdet eller selve genstanden.">
+			<combo_box.item label="Kopi" name="Copy" />
+			<combo_box.item label="Indhold" name="Contents" />
+			<combo_box.item label="Original" name="Original" />
 		</combo_box>
-		<spinner label="Pris: L$" name="Edit Cost"/>
-		<check_box label="Vis i søgning" name="search_check" tool_tip="Lad personer se dette objekt i søgeresultater"/>
+		<spinner label="Pris: L$" name="Edit Cost" tool_tip="Objektets pris." />
+		<check_box label="Vis i søgning" name="search_check" tool_tip="Lad personer se dette objekt i søgeresultater" />
 		<text name="B:">
 			S:
 		</text>
@@ -113,11 +113,11 @@
 		<text name="F:">
 			F:
 		</text>
-	</panel>
+	<line_editor name="Object Name" tool_tip="Navnet er begrænset til 63 tegn. Længere prim-navne afkortes. Navne må kun bestå af tegn, der kan udskrives, fra tegnsættet ASCII-7 (ikke udvidet), undtagen den lodrette streg '|'." /><line_editor name="Object Description" tool_tip="Når folk har 'Vis tips på alle objekter' slået til i viewerens indstillinger, ser de objektets beskrivelse poppe op for hvert objekt under musemarkøren. Prim-beskrivelsen er begrænset til 127 bytes, og en længere tekst afkortes." /><text name="pathfinding_attributes_label">Pathfinding-egenskaber:</text></panel>
 	<panel name="button_panel">
-		<button label="Åben" name="open_btn"/>
-		<button label="Betal" name="pay_btn"/>
-		<button label="Køb" name="buy_btn"/>
-		<button label="Detaljer" name="details_btn"/>
+		<button label="Åben" name="open_btn" tool_tip="Åbn for at se objektets indhold." />
+		<button label="Betal" name="pay_btn" tool_tip="Åbn betalingsvinduet. Objektet skal have et betalingsscript, for at det virker." />
+		<button label="Køb" name="buy_btn" tool_tip="Åbn købsvinduet. Kræver, at objektet er sat til salg." />
+		<button label="Detaljer" name="details_btn" tool_tip="Åbn vinduet Undersøg objekt." />
 	</panel>
-</panel>
+<panel.string name="text modify info 5">Du kan ikke ændre dette objekt hen over en regionsgrænse</panel.string><panel.string name="text modify info 6">Du kan ikke ændre disse objekter hen over en regionsgrænse</panel.string></panel>

@@ -9,4 +9,4 @@
 	<button label="" label_selected="" name="less" />
 	<button label="" label_selected="" name="more" />
 	<slider label="[DESC]" name="param slider" />
-</panel>
+<button name="reset" label="Réinit." tool_tip="Rétablir la valeur enregistrée de ce curseur" /></panel>

@@ -38,11 +38,13 @@
 #include <vector>
 #include <string>
 
-class LLPanel;
-class LLTextBox;
-class LLButton;
-struct _SYSTEMTIME;
-
+// +--------------------------------------------------------------------------+
+// | KVFloaterWorldClock - SL Time and a set of real-world zones               |
+// |                                                                          |
+// | The floater owns the zone list and asks Windows for each zone's time     |
+// | (daylight saving included); the look, the meeting planner and the input   |
+// | are in the custom-drawn view in kvworldclock.cpp.                        |
+// +--------------------------------------------------------------------------+
 class KVFloaterWorldClock : public LLFloater
 {
 public:
@@ -50,40 +52,46 @@ public:
     ~KVFloaterWorldClock();
 
     bool postBuild() override;
-    void draw() override;
+    void onOpen(const LLSD& key) override;
 
-private:
     struct ClockZone
     {
         std::string label;      // city/region shown on the tile
         std::wstring tzKeyName; // Windows registry time zone key, e.g. L"Tokyo Standard Time"
-        LLColor4 accent;        // tint applied to the shared tile_bg.png gloss panel
-        bool featured = false;  // SL Time - gets a brighter gold border instead of the dark neutral one
+        bool featured = false;  // SL Time: shown large at the top
     };
 
-    struct ClockTile
+    // [S24] one zone's time at a moment
+    struct ZoneTime
     {
-        LLButton* bg = nullptr;     // non-interactive, tinted tile_bg.png
-        LLTextBox* cityText = nullptr;
-        LLTextBox* timeText = nullptr;
-        LLTextBox* dateText = nullptr;
-        LLTextBox* glyphText = nullptr; // sun/moon day-night glyph, Emoji font
+        bool ok = false;        // false when this OS does not know the zone: show "--:--"
+        S32 year = 0, month = 0, day = 0, dow = 0, hour = 0, minute = 0, second = 0;
+        S32 utcOffsetMin = 0;   // local minus UTC, daylight saving included
+        bool dst = false;       // daylight saving in effect
     };
 
-    void buildZones();
-    void buildTiles();
-    void updateClocks();
+    const std::vector<ClockZone>& zones() const { return mZones; }
+    const ZoneTime& zoneTime(size_t index) const { return mTimes[index]; }
+    const ZoneTime& pcTime() const { return mPcTime; }
 
-    // S24: fills outLocal with the current local time for tzKeyName via the
-    // Windows tz database (handles DST automatically for the current date).
-    // Returns false if the key name isn't recognised by this OS, in which
-    // case the caller falls back to showing "--:--:--" rather than a wrong time.
-    bool getLocalTimeFor(const std::wstring& tzKeyName, _SYSTEMTIME& outLocal) const;
+    // the window height that shows every block at this width in the full or the compact layout, so the window can
+    // open without cutting any off and follow the compact switch
+    S32 idealHeight(S32 width, bool compact) const;
+
+    // grows or shrinks the window downward by dh pixels, its top edge staying put
+    void resizeBy(S32 dh);
+
+    // [S24] recomputes every zone's time for "now" plus planMin minutes (the meeting planner shifts all of them
+    // together). Cheap enough to call once a second and whenever the plan changes.
+    void refresh(S32 planMin);
+
+private:
+    void buildZones();
+    bool zoneTimeFor(const std::wstring& tzKeyName, S32 planMin, ZoneTime& out) const;
 
     std::vector<ClockZone> mZones;
-    std::vector<ClockTile> mTiles;
-    LLPanel* mGridPanel = nullptr;
-    F32 mUpdateAccum = 0.f; // seconds since the last digit refresh - redrawn once/sec, not every frame
+    std::vector<ZoneTime> mTimes;
+    ZoneTime mPcTime;
 };
 
 #endif // LL_KVWORLDCLOCK_H

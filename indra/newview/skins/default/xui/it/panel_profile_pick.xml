@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="panel_pick_info">
 	<panel.string name="location_notice">
 		(si aggiornerà dopo il salvataggio)
@@ -6,8 +6,8 @@
 	<line_editor name="pick_location">
 		Caricamento in corso...
 	</line_editor>
-	<button label="Teletrasporto" name="teleport_btn"/>
-	<button label="Mostra sulla mappa" name="show_on_map_btn"/>
-	<button label="Imposta Luogo" name="set_to_curr_location_btn" tool_tip="Imposta come Luogo Attuale"/>
-	<button label="Salva Luogo preferito" name="save_changes_btn"/>
-</panel>
+	<button label="Teletrasporto" name="teleport_btn" />
+	<button label="Mostra sulla mappa" name="show_on_map_btn" />
+	<button label="Imposta Luogo" name="set_to_curr_location_btn" tool_tip="Imposta come Luogo Attuale" />
+	<button label="Salva Luogo preferito" name="save_changes_btn" />
+<layout_stack name="main_pick_stack"><layout_panel name="main_pick_lp"><text name="title_label">Titolo:</text><text name="description_label">Descrizione:</text><line_editor name="pick_location">Attendi...</line_editor><text name="location_label">Posizione:</text></layout_panel><layout_panel name="util_buttons_lp"><layout_stack name="util_buttons_stack"><layout_panel name="map_btn_lp"><button name="show_on_map_btn" label="Mostra mappa" /></layout_panel><layout_panel name="tp_btn_lp"><button name="teleport_btn" label="Teleportati" /></layout_panel><layout_panel name="set_to_curr_location_btn_lp"><button name="set_to_curr_location_btn" label="Imposta luogo" tool_tip="Imposta sulla posizione attuale" /></layout_panel></layout_stack></layout_panel><layout_panel name="save_changes_lp"><layout_stack name="save_changes_stack"><layout_panel name="create_btn_lp"><button name="create_changes_btn" label="Crea preferito" /></layout_panel><layout_panel name="cancel_btn_lp"><button name="cancel_changes_btn" label="Annulla" /></layout_panel><layout_panel name="save_btn_lp"><button name="save_changes_btn" label="Salva preferito" /></layout_panel></layout_stack></layout_panel></layout_stack></panel>

@@ -48,6 +48,6 @@
 			</text>
 			<button label="Wystaw ziemię na sprzedaż" name="sell_btn" />
 			<button label="Anuluj" name="cancel_btn" />
-		</panel>
+		<text name="info_parcel">NAZWA DZIAŁKI</text></panel>
 	</scroll_container>
 </floater>

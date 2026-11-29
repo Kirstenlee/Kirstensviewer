@@ -28,6 +28,7 @@
 
 #include "llpreviewnotecard.h"
 
+#include "kvnotepreview.h"
 #include "llinventory.h"
 
 #include "llagent.h"
@@ -149,6 +150,8 @@ void LLPreviewNotecard::draw()
 
     mSaveBtn->setEnabled(changed && getEnabled());
 
+    // [S24] the body view fills the window: under the title bar alone, edge to edge in a tab of a multi preview
+    fitBodyView(findChild<KVNoteView>("note_view"));
     LLPreview::draw();
 }
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="ColorPicker" title="SELECTOR DE COLOR">
 	<text name="r_val_text">
 		Rojo:
@@ -18,13 +18,13 @@
 	<text name="l_val_text">
 		Lumin.:
 	</text>
-	<check_box label="Aplicarlo ahora" name="apply_immediate"/>
-	<button label="Cancelar" label_selected="Cancelar" name="cancel_btn"/>
-	<button label="OK" label_selected="OK" name="select_btn"/>
+	<check_box label="Aplicarlo ahora" name="apply_immediate" />
+	<button label="Cancelar" label_selected="Cancelar" name="cancel_btn" />
+	<button label="OK" label_selected="OK" name="select_btn" />
 	<text name="Current color:">
 		Color actual:
 	</text>
 	<text name="(Drag below to save.)">
 		(arrástralo abajo para guardarlo)
 	</text>
-</floater>
+<kv_build_section name="section_0" label="TONO Y SATURACIÓN" /><kv_build_section name="section_1" label="COLOR" /><kv_build_section name="section_2" label="COPIAR COMO" /><kv_build_section name="section_3" label="COLORES: 96 PREDEFINIDOS, 48 LIBRES" /><text name="hex_text">Hex:</text><combo_box name="copy_color_combobox"><combo_box.item name="copy_as" label="Copiar como..." /><combo_box.item name="lsl_color" label="LSL" /><combo_box.item name="hex_color" label="HEX" /><combo_box.item name="rgb_color" label="RGB" /><combo_box.item name="hsl_color" label="HSL" /><combo_box.item name="cmyk_color" label="CMYK" /></combo_box></floater>

@@ -30,7 +30,6 @@
 #include "llfloater.h"
 
 class LLNetMap;
-class LLTextBox;
 
 //
 // Classes
@@ -44,23 +43,9 @@ public:
 
     bool    postBuild() override;
     bool    handleDoubleClick( S32 x, S32 y, MASK mask ) override;
-    void    reshape(S32 width, S32 height, bool called_from_parent = true) override;
     void    draw() override;
 
 private:
-    void setDirectionPos( LLTextBox* text_box, F32 rotation );
-    void updateMinorDirections();
-
-    LLTextBox*      mTextBoxEast;
-    LLTextBox*      mTextBoxNorth;
-    LLTextBox*      mTextBoxWest;
-    LLTextBox*      mTextBoxSouth;
-
-    LLTextBox*      mTextBoxSouthEast;
-    LLTextBox*      mTextBoxNorthEast;
-    LLTextBox*      mTextBoxNorthWest;
-    LLTextBox*      mTextBoxSouthWest;
-
     LLNetMap*       mMap;
 };
 

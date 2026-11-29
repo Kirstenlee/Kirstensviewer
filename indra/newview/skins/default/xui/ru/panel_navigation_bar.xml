@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="navigation_bar">
 	<layout_stack name="nvp_stack">
 		<layout_panel name="navigation_layout_panel">
 			<panel name="navigation_panel">
-				<pull_button name="back_btn" tool_tip="Вернуться в предыдущее место"/>
-				<pull_button name="forward_btn" tool_tip="Перейти в следующее место"/>
-				<button name="home_btn" tool_tip="Телепортация домой"/>
-				<location_input label="Место" name="location_combo"/>
+				<pull_button name="back_btn" tool_tip="Вернуться в предыдущее место" />
+				<pull_button name="forward_btn" tool_tip="Перейти в следующее место" />
+				<button name="home_btn" tool_tip="Телепортация домой" />
+				<location_input label="Место" name="location_combo" />
 			</panel>
 		</layout_panel>
 		<layout_panel name="favorites_layout_panel">
@@ -18,6 +18,6 @@
 					Больше ▼
 				</more_button>
 			</favorites_bar>
-		</layout_panel>
+		<button name="landmarks_btn" tool_tip="Мои закладки" /></layout_panel>
 	</layout_stack>
-</panel>
+<button name="kv_topbar_options" tool_tip="Настройки верхней панели" /></panel>

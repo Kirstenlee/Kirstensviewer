@@ -110,32 +110,12 @@
     <panel
      top="70"
      follows="bottom|right|top"
-     height="482"
-     left="345"
-     visible="false"
-     name="panel_group_info_sidetray"
-     class="panel_group_info_sidetray"
-     filename="panel_group_info_sidetray.xml"
-     width="425" />
-    <panel
-     top="70"
-     follows="bottom|right|top"
      height="484"
      left="345"
      visible="false"
      name="panel_places"
      class="panel_places"
      filename="panel_places.xml"
-     width="425" />
-    <panel
-     top="70"
-     follows="bottom|right|top"
-     height="481"
-     left="345"
-     visible="false"
-     name="panel_classified_info"
-     class="panel_classified_info"
-     filename="panel_classified_info.xml"
      width="425" />
     <panel
      top="70"

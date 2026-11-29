@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="ColorPicker" title="RENK SEÇİCİ">
 	<text name="r_val_text">
 		Kırmızı:
@@ -12,19 +12,17 @@
 	<text name="h_val_text">
 		Ton:
 	</text>
-	<text name="s_val_text">
-		Sat:
-	</text>
+	<text name="s_val_text">Doy:</text>
 	<text name="l_val_text">
 		Par:
 	</text>
-	<check_box label="Şimdi uygula" name="apply_immediate"/>
-	<button label="Tamam" label_selected="Tamam" name="select_btn"/>
-	<button label="İptal" label_selected="İptal" name="cancel_btn"/>
+	<check_box label="Şimdi uygula" name="apply_immediate" />
+	<button label="Tamam" label_selected="Tamam" name="select_btn" />
+	<button label="İptal" label_selected="İptal" name="cancel_btn" />
 	<text name="Current color:">
 		Geçerli renk:
 	</text>
 	<text name="(Drag below to save.)">
 		(Kaydetmek için aşağıya sürükleyin)
 	</text>
-</floater>
+<kv_build_section name="section_0" label="TON VE DOYGUNLUK" /><kv_build_section name="section_1" label="RENK" /><kv_build_section name="section_2" label="FARKLI KOPYALA" /><kv_build_section name="section_3" label="RENKLER: 96 HAZIR, 48 BOŞ" /><text name="hex_text">Hex:</text><combo_box name="copy_color_combobox"><combo_box.item name="copy_as" label="Farklı kopyala..." /><combo_box.item name="lsl_color" label="LSL" /><combo_box.item name="hex_color" label="HEX" /><combo_box.item name="rgb_color" label="RGB" /><combo_box.item name="hsl_color" label="HSL" /><combo_box.item name="cmyk_color" label="CMYK" /></combo_box></floater>

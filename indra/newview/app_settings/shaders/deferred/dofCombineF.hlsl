@@ -84,10 +84,11 @@ float4 main(PSInput IN) : SV_Target
 
         float2 flipped_fragcoord = float2(IN.vary_fragcoord.x, 1.0 - IN.vary_fragcoord.y);
         float4 col;
-        col = lightMap.Sample(lightMapSampler, flipped_fragcoord+float2(sc,-sc)/screen_res);
-        col += lightMap.Sample(lightMapSampler, flipped_fragcoord+float2(-sc,-sc)/screen_res);
-        col += lightMap.Sample(lightMapSampler, flipped_fragcoord+float2(sc,sc)/screen_res);
-        col += lightMap.Sample(lightMapSampler, flipped_fragcoord+float2(-sc,sc)/screen_res);
+        // S24: SampleLevel - these sit in a per-pixel branch, where implicit derivatives are undefined (one-mip map)
+        col = lightMap.SampleLevel(lightMapSampler, flipped_fragcoord+float2(sc,-sc)/screen_res, 0);
+        col += lightMap.SampleLevel(lightMapSampler, flipped_fragcoord+float2(-sc,-sc)/screen_res, 0);
+        col += lightMap.SampleLevel(lightMapSampler, flipped_fragcoord+float2(sc,sc)/screen_res, 0);
+        col += lightMap.SampleLevel(lightMapSampler, flipped_fragcoord+float2(-sc,sc)/screen_res, 0);
 
         diff = lerp(diff, col*0.25, a);
     }

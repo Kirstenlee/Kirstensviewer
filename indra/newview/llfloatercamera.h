@@ -32,11 +32,8 @@
 #include "lltextbox.h"
 #include "llflatlistview.h"
 
-class LLJoystickCameraRotate;
-class LLJoystickCameraTrack;
 class LLFloaterReg;
-class LLPanelCameraZoom;
-class LLComboBox;
+class KVCameraView;
 
 enum ECameraControlMode
 {
@@ -48,6 +45,7 @@ enum ECameraControlMode
 class LLFloaterCamera : public LLFloater
 {
     friend class LLFloaterReg;
+    friend class KVCameraView;
 
 public:
     /* whether in free camera mode */
@@ -82,14 +80,7 @@ public:
     virtual void onClose(bool app_quitting);
     virtual void draw();
 
-    void onSavePreset();
-    void onCustomPresetSelected();
-
     void populatePresetCombo();
-
-    LLJoystickCameraRotate* mRotate { nullptr };
-    LLPanelCameraZoom* mZoom { nullptr };
-    LLJoystickCameraTrack* mTrack { nullptr };
 
 private:
 
@@ -103,8 +94,6 @@ private:
 
     F32 getCurrentTransparency();
 
-    void onViewButtonClick(const LLSD& user_data);
-
     ECameraControlMode determineMode();
 
     /* resets to the previous mode */
@@ -115,15 +104,6 @@ private:
 
     /* sets a new mode preserving previous one and updates ui*/
     void setMode(ECameraControlMode mode);
-
-    /* updates the state (UI) according to the current mode */
-    void updateState();
-
-    /* update camera modes items selection and camera preset items selection according to the currently selected preset */
-    void updateItemsSelection();
-
-    // fills flatlist with items from given panel
-    void fillFlatlistFromPanel (LLFlatListView* list, LLPanel* panel);
 
     void handleAvatarEditingAppearance(bool editing);
 
@@ -136,35 +116,13 @@ private:
     bool mClosed;
     ECameraControlMode mPrevMode;
     ECameraControlMode mCurrMode;
-    std::map<ECameraControlMode, LLButton*> mMode2Button;
 
-    LLPanel* mControls { nullptr };
     LLPanel* mViewerCameraInfo { nullptr };
     LLPanel* mAgentCameraInfo { nullptr };
-    LLComboBox* mPresetCombo { nullptr };
-    LLTextBox* mPreciseCtrls { nullptr };
 
-    // S24: compact camera floater redesign - Presets/Composition Guides/
-    // Camera Recorder share one accordion slot below the jogs instead of
-    // 3 separate always-full-size tabs. mAccordionCombo picks WHICH of
-    // the 3 panels below would show; mAccordionToggleBtn picks whether
-    // it's shown at all - independent, so switching panels never also
-    // collapses. updateAccordionPanel() is the single place that
-    // reconciles both into "what's visible right now" and reshapes the
-    // floater to fit. getContentHeight() is the floater height for
-    // whatever's visible right now (collapsed, or collapsed + whichever
-    // panel is expanded) - showDebugInfo() also depends on this being
-    // accurate, since it positions the debug panels relative to it.
-    LLComboBox* mAccordionCombo { nullptr };
-    LLButton* mAccordionToggleBtn { nullptr };
-    LLPanel* mAccordionPresetsPanel { nullptr };
-    LLPanel* mAccordionGuidesPanel { nullptr };
-    LLPanel* mAccordionRecorderPanel { nullptr };
-    // The floater's XML-declared, nothing-expanded height - captured once
-    // in postBuild(), before anything can possibly be expanded yet.
-    S32 mCollapsedHeight { 0 };
-
-    void updateAccordionPanel();
+    // S24: the whole body is one custom-drawn view (kvcamera.cpp). The floater is as wide as the view wants and as tall as the
+    // view's compact or opened layout, plus the two debug panels when they are on; draw() keeps it so.
+    KVCameraView* mView { nullptr };
     S32 getContentHeight() const;
 
     // Camera Recorder
@@ -190,8 +148,6 @@ private:
     F32 mPlaybackStartTime;
     F32 mPlaybackCurrentTime;
     size_t mPlaybackIndex;
-    LLTextBox* mRecorderStatusText { nullptr };
-    LLTextBox* mRecorderTimeText { nullptr };
 
     void onCameraRecord();
     void onCameraStop();
@@ -199,48 +155,9 @@ private:
     void onCameraPlay();
     void onCameraPause();
     void updateRecorder(F32 dt);
-    void updateRecorderUI();
-    std::string formatTime(F32 seconds);
     LLVector3 interpolatePosition(const CameraKeyframe& k1, const CameraKeyframe& k2, F32 t);
     LLQuaternion interpolateRotation(const CameraKeyframe& k1, const CameraKeyframe& k2, F32 t);
     F32 smoothstep(F32 t);
-};
-
-/**
- * Class used to represent widgets from panel_camera_item.xml-
- * panels that contain pictures and text. Pictures are different
- * for selected and unselected state (this state is nor stored- icons
- * are changed in setValue()). This class doesn't implement selection logic-
- * it's items are used inside of flatlist.
- */
-class LLPanelCameraItem
-    : public LLPanel
-{
-public:
-    struct Params : public LLInitParam::Block<Params, LLPanel::Params>
-    {
-        Optional<LLIconCtrl::Params> icon_over;
-        Optional<LLIconCtrl::Params> icon_selected;
-        Optional<LLIconCtrl::Params> picture;
-        Optional<LLIconCtrl::Params> selected_picture;
-
-        Optional<LLTextBox::Params> text;
-        Optional<CommitCallbackParam> mousedown_callback;
-        Params();
-    };
-    /*virtual*/ bool postBuild();
-    /** setting on/off background icon to indicate selected state */
-    /*virtual*/ void setValue(const LLSD& value);
-    // sends commit signal
-    void onAnyMouseClick();
-protected:
-    friend class LLUICtrlFactory;
-    LLPanelCameraItem(const Params&);
-    LLIconCtrl* mIconOver;
-    LLIconCtrl* mIconSelected;
-    LLIconCtrl* mPicture;
-    LLIconCtrl* mPictureSelected;
-    LLTextBox* mText;
 };
 
 #endif

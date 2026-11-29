@@ -110,10 +110,22 @@ LLInventoryPanel * LLPanelMarketplaceInbox::setupInventoryPanel()
     // Set up the note to display when the inbox is empty
     mInventoryPanel->getFilter().setEmptyLookupMessage("InventoryInboxNoItems");
 
+    applyKVRowStyle();
+
     // Hide the placeholder text
     inbox_inventory_placeholder->setVisible(false);
 
     return mInventoryPanel;
+}
+
+void LLPanelMarketplaceInbox::applyKVRowStyle()
+{
+    if (!gSavedSettings.getBOOL("KVInventoryNew") || !mInventoryPanel) { return; }
+    static const S32 kRowHeights[3] = { 20, 26, 32 };
+    if (LLFolderView* root = mInventoryPanel->getRootFolder())
+    {
+        root->setKVStyle(true, kRowHeights[llclamp(gSavedSettings.getS32("KVInventoryRowDensity"), 0, 2)], LLColor4(1.f, 0.706f, 0.329f, 1.f));
+    }
 }
 
 void LLPanelMarketplaceInbox::onFocusReceived()
@@ -149,6 +161,12 @@ U32 LLPanelMarketplaceInbox::getFreshItemCount() const
 
         if (inbox_folder)
         {
+            // [S24] called every frame: only walk the inbox again after a change
+            if (mCachedFreshGeneration == LLInboxInventoryPanel::sFreshGeneration)
+            {
+                return mCachedFreshCount;
+            }
+
             LLFolderViewFolder::folders_t::const_iterator folders_it = inbox_folder->getFoldersBegin();
             LLFolderViewFolder::folders_t::const_iterator folders_end = inbox_folder->getFoldersEnd();
 
@@ -176,6 +194,9 @@ U32 LLPanelMarketplaceInbox::getFreshItemCount() const
                     fresh_item_count++;
         }
     }
+
+            mCachedFreshCount = fresh_item_count;
+            mCachedFreshGeneration = LLInboxInventoryPanel::sFreshGeneration;
         }
     }
 

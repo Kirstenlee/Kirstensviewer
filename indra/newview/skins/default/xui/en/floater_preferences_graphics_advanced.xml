@@ -392,18 +392,6 @@
     tool_tip="Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental."
     width="315" />
 
-  <check_box
-    control_name="RenderHiDPI"
-    height="16"
-    initial_value="true"
-    label="Enable support for HiDPI displays (requires restart)"
-    layout="topleft"
-    left="30"
-    top_delta="16"
-    name="use HiDPI"
-    tool_tip="Enable OpenGL for High-Resolution Drawing."
-    width="315" />
-
   <text
     type="string"
     length="1"
@@ -1050,12 +1038,12 @@
   </combo_box>
   <!-- End of mirror settings -->
   <!-- Sharpening Settings (CAS only - AMD FSR1 scale/sharpening lives in
-       the S24 Engine Tweaks "AMD FidelityFX Super Resolution (FSR)" card,
+       the S24 Engine "AMD FidelityFX Super Resolution (FSR)" card,
        a clear split between standard and advanced/kvtweaks settings) -->
   <slider
     control_name="RenderCASSharpness"
     disabled_control="RenderUpscaleActive"
-    tool_tip="Sharpening (CAS) at native resolution. Greyed out while Render Scale is below 100% - the FSR Sharpening slider in S24 Engine Tweaks is used instead."
+    tool_tip="Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead."
     decimal_digits="1"
     follows="left|top"
     height="16"

@@ -51,6 +51,9 @@ class LLAccordionCtrlTab : public LLUICtrl
 // Interface
 public:
 
+	// [S24] draws a header in place of the skin art (header, selected, hovered); false leaves it to the skin
+	static bool (*sHeaderPainter)(LLView*, bool, bool);
+
 	struct Params 
 	 : public LLInitParam::Block<Params, LLUICtrl::Params>
 	{

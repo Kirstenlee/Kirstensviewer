@@ -16,6 +16,6 @@
 		</layout_panel>
 		<layout_panel name="pnl_ok_cancel">
 			<button label="Anuluj" label_selected="Anuluj" name="btn_cancel" />
-		</layout_panel>
+		<button name="btn_select" label="Gotowe" label_selected="Gotowe" /></layout_panel>
 	</layout_stack>
 </floater>

@@ -56,7 +56,7 @@ namespace
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftControls", 0.f);
         F32 degrees = hue_shift_degrees;
 
-        if (!LLUI::bindUIEffectsShader(degrees))
+        if (!LLUI::bindUIEffectsShader(degrees, true))
         {
             image->draw(rect, color);
             return;

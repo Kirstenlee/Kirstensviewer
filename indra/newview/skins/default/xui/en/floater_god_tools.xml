@@ -98,7 +98,7 @@
              layout="topleft"
              left_delta="0"
              name="check fixed sun"
-             tool_tip="Fix the sun position (like in Region/Estate &gt; Terrain"
+             tool_tip="Fix the sun position (like in Region/Estate &gt; Terrain)"
              top_pad="4"
              width="180">
 			       <check_box.commit_callback
@@ -652,7 +652,7 @@
              layout="topleft"
              left_delta="0"
              name="Scripts digest"
-             tool_tip="Gets a list of all scripts and number of occurences of each"
+             tool_tip="Gets a list of all scripts and number of occurrences of each"
              top_pad="5"
              width="130" >
 				<button.commit_callback

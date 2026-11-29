@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="ScriptChiclet Menu">
-	<menu_item_call label="Chiudi" name="Close"/>
-</menu>
+	<menu_item_call label="Chiudi" name="Close" />
+<menu_item_call name="Close All" label="Chiudi tutte le finestre di dialogo" /></menu>

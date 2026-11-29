@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Object Icon Menu">
-	<menu_item_call label="Profil de l&apos;objet..." name="Object Profile"/>
-	<menu_item_call label="Ignorer..." name="Block"/>
-	<menu_item_call label="Ne plus ignorer" name="Unblock"/>
-	<menu_item_call label="Voir sur la carte" name="show_on_map"/>
-	<menu_item_call label="Me téléporter à l’emplacement de l&apos;objet" name="teleport_to_object"/>
-</menu>
+	<menu_item_call label="Profil de l'objet..." name="Object Profile" />
+	<menu_item_call label="Bloquer..." name="Block" />
+	<menu_item_call label="Débloquer" name="Unblock" />
+	<menu_item_call label="Voir sur la carte" name="show_on_map" />
+	<menu_item_call label="Me téléporter à l’emplacement de l'objet" name="teleport_to_object" />
+<menu_item_call name="zoom_in" label="Zoomer en avant" /><menu_item_call name="Report Abuse" label="Signaler une infraction..." /></menu>

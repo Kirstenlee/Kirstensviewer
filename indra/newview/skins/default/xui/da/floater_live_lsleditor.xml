@@ -1,15 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="script ed float" title="SCRIPT: NYT SCRIPT">
 	<floater.string name="not_allowed">
-		Du kan ikke se eller redigere dette script, da det er sat til &quot;no copy&quot; eller &quot;no modify&quot;. Du skal have disse tilladelser for at kunne se eller redigere et script.
+		Du kan ikke se eller redigere dette script, da det er sat til "no copy" eller "no modify". Du skal have disse tilladelser for at kunne se eller redigere et script.
 	</floater.string>
 	<floater.string name="script_running">
 		Kører
 	</floater.string>
-	<floater.string name="Title">
-		SCRIPT: [NAME]
-	</floater.string>
-	<button label="Nulstil" label_selected="Reset" name="Reset"/>
-	<check_box initial_value="true" label="Kører" name="running"/>
-	<check_box initial_value="true" label="Mono" name="mono"/>
-</floater>
+	<floater.string name="Title">SCRIPT: [NAME]</floater.string>
+	<button label="Nulstil" label_selected="Reset" name="Reset" />
+	<check_box initial_value="true" label="Kører" name="running" />
+	<check_box initial_value="true" label="Mono" name="mono" />
+<floater.string name="loading">Henter...</floater.string><floater.string name="experience_enabled">Fjern markeringen for at fjerne den aktuelle oplevelse</floater.string><floater.string name="no_experiences">Du har ikke tilladelse til nogen oplevelser</floater.string><floater.string name="add_experiences">Vælg for at tilføje en oplevelse</floater.string><floater.string name="show_experience_profile">Klik for at se oplevelsesprofilen</floater.string><text name="obj_name">Objektnavn</text><check_box name="enable_xp" label="Brug oplevelse:" /></floater>

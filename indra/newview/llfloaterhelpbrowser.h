@@ -1,6 +1,6 @@
 /** 
  * @file llfloaterhelpbrowser.h
- * @brief HTML Help floater - uses embedded web browser control
+ * @brief S24 Engine Guide floater
  *
  * $LicenseInfo:firstyear=2006&license=viewerlgpl$
  * Second Life Viewer Source Code
@@ -28,38 +28,26 @@
 #define LL_LLFLOATERHELPBROWSER_H
 
 #include "llfloater.h"
-#include "llmediactrl.h"
 
+class LLLineEditor;
 
-class LLMediaCtrl;
-
-class LLFloaterHelpBrowser : 
-	public LLFloater, 
-	public LLViewerMediaObserver
+// The guide is one custom-drawn view (KVGuideView in llfloaterhelpbrowser.cpp); this floater owns its search box.
+class LLFloaterHelpBrowser : public LLFloater
 {
- public:
-	LLFloaterHelpBrowser(const LLSD& key);
+public:
+    LLFloaterHelpBrowser(const LLSD& key);
 
-    /*virtual*/ bool postBuild();
-	/*virtual*/ void onClose(bool app_quitting);
-	/*virtual*/ void onOpen(const LLSD& key);
+    bool postBuild() override;
+    void onClose(bool app_quitting) override;
+    void onOpen(const LLSD& key) override;
 
-	// inherited from LLViewerMediaObserver
-	/*virtual*/ void handleMediaEvent(LLPluginClassMedia* self, EMediaEvent event);
+    LLLineEditor* searchEditor() const { return mSearch; }
 
-	void openMedia(const std::string& media_url);
-	
- private:
-	void buildURLHistory();
-	void setCurrentURL(const std::string& url);
+    // opens the guide on a page: 0 is Home, 1 the first group of the Engine window
+    void showPage(S32 page);
 
-	static void onClickClose(void* user_data);
-	static void onClickOpenWebBrowser(void* user_data);
-
- private:
-	LLMediaCtrl* mBrowser;
-	std::string mCurrentURL;
+private:
+    LLLineEditor* mSearch = nullptr;
 };
 
 #endif  // LL_LLFLOATERHELPBROWSER_H
-

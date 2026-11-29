@@ -28,6 +28,7 @@
 
 #include "llfloaterreg.h"
 #include "llfloatersidepanelcontainer.h"
+#include "kvappearance.h"
 #include "llnotificationsutil.h"
 #include "llpaneleditwearable.h"
 
@@ -56,6 +57,11 @@ LLFloaterSidePanelContainer::~LLFloaterSidePanelContainer()
 bool LLFloaterSidePanelContainer::postBuild()
 {
     mMainPanel = getChild<LLPanel>(sMainPanelName);
+    // [S24] the Inventory windows share this class; only appearance is restyled here
+    if (getName() == "floater_my_appearance")
+    {
+        kvappearance::dress(this);
+    }
     return true;
 }
 
@@ -148,7 +154,7 @@ LLFloater* LLFloaterSidePanelContainer::getTopmostInventoryFloater()
     {
         LLFloater* inventory_floater = (*iter);
 
-        if (inventory_floater && inventory_floater->getVisible())
+        if (inventory_floater && inventory_floater->isInVisibleChain())
         {
             S32 z_order = gFloaterView->getZOrder(inventory_floater);
             if (z_order < z_min)
@@ -167,7 +173,7 @@ LLPanel* LLFloaterSidePanelContainer::openChildPanel(std::string_view panel_name
     if (!view)
         return NULL;
 
-    if (!getVisible())
+    if (!isInVisibleChain())
     {
         openFloater();
     }

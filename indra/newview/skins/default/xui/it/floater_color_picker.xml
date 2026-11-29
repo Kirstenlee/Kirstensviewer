@@ -1,37 +1,37 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="ColorPicker" title="SELETTORE DI COLORE">
 	<text name="r_val_text">
 		Rosso:
 	</text>
-	<spinner left="84" name="rspin" width="47"/>
+	<spinner name="rspin" />
 	<text name="g_val_text">
 		Verde:
 	</text>
-	<spinner left="84" name="gspin" width="47"/>
+	<spinner name="gspin" />
 	<text name="b_val_text">
 		Blu:
 	</text>
-	<spinner left="84" name="bspin" width="47"/>
+	<spinner name="bspin" />
 	<text name="h_val_text">
 		Tonalità:
 	</text>
-	<spinner left="84" name="hspin" width="47"/>
+	<spinner name="hspin" />
 	<text name="s_val_text">
 		Saturazione:
 	</text>
-	<spinner left="84" name="sspin" width="47"/>
+	<spinner name="sspin" />
 	<text name="l_val_text">
 		Luminosità:
 	</text>
-	<spinner left="84" name="lspin" width="47"/>
-	<check_box label="Applica adesso" name="apply_immediate"/>
-	<button left_delta="150" name="color_pipette"/>
-	<button label="Annulla" label_selected="Annulla" left_delta="55" name="cancel_btn"/>
-	<button label="OK" label_selected="OK" name="select_btn"/>
+	<spinner name="lspin" />
+	<check_box label="Applica adesso" name="apply_immediate" />
+	<button name="color_pipette" />
+	<button label="Annulla" label_selected="Annulla" name="cancel_btn" />
+	<button label="OK" label_selected="OK" name="select_btn" />
 	<text name="Current color:">
 		Colore attuale:
 	</text>
 	<text name="(Drag below to save.)">
 		(Trascina sotto per salvare)
 	</text>
-</floater>
+<kv_build_section name="section_0" label="TONALITÀ E SATURAZIONE" /><kv_build_section name="section_1" label="COLORE" /><kv_build_section name="section_2" label="COPIA COME" /><kv_build_section name="section_3" label="COLORI: 96 PREDEFINITI, 48 LIBERI" /><combo_box name="copy_color_combobox"><combo_box.item name="copy_as" label="Copia come..." /></combo_box></floater>

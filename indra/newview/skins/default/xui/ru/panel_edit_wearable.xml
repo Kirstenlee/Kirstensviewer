@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Можно надеть" name="panel_edit_wearable">
 	<string name="edit_shape_title">
 		Изменение фигуры
@@ -102,25 +102,25 @@
 	<string name="physics_desc_text">
 		Физика:
 	</string>
-	<labeled_back_button label="Сохранить" name="back_btn" tool_tip="Вернуться к изменению костюма"/>
-	<text name="edit_wearable_title" value="Изменение фигуры"/>
+	<labeled_back_button label="Сохранить" name="back_btn" tool_tip="Вернуться к изменению костюма" />
+	<text name="edit_wearable_title" value="Изменение фигуры" />
 	<panel label="Рубашка" name="wearable_type_panel">
-		<text name="description_text" value="Фигура:"/>
+		<text name="description_text" value="Фигура:" />
 		<radio_group name="sex_radio">
-			<radio_item label="" name="sex_male" tool_tip="Мужчина" value="1"/>
-			<radio_item label="" name="sex_female" tool_tip="Женщина" value="0"/>
+			<radio_item label="" name="sex_male" tool_tip="Мужчина" value="1" />
+			<radio_item label="" name="sex_female" tool_tip="Женщина" value="0" />
 		</radio_group>
-		<icon name="male_icon" tool_tip="Мужчина"/>
-		<icon name="female_icon" tool_tip="Женщина"/>
+		<icon name="male_icon" tool_tip="Мужчина" />
+		<icon name="female_icon" tool_tip="Женщина" />
 	</panel>
 	<panel name="button_panel">
 		<layout_stack name="button_panel_ls">
 			<layout_panel name="save_as_btn_lp">
-				<button label="Сохранить как" name="save_as_button"/>
+				<button label="Сохранить как" name="save_as_button" />
 			</layout_panel>
 			<layout_panel name="revert_btn_lp">
-				<button label="Отменить изменения" name="revert_button"/>
+				<button label="Отменить изменения" name="revert_button" />
 			</layout_panel>
 		</layout_stack>
 	</panel>
-</panel>
+<filter_editor name="slider_find" label="Найти ползунок: нос, губы..." /><button name="pictures_btn" label="Картинки" tool_tip="Показывать у каждого ползунка две картинки-примера" /><button name="compact_btn" label="Компактно" tool_tip="Только ползунки, гораздо больше сразу" /></panel>

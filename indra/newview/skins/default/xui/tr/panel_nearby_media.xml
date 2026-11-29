@@ -53,10 +53,10 @@
 					<button name="pause_btn" tool_tip="Seçilen ortamı duraklat"/>
 				</layout_panel>
 				<layout_panel name="volume_slider_ctrl">
-					<slider_bar initial_value="0.5" name="volume_slider" tool_tip="Seçilen ortamı için ses düzeyi"/>
+					<slider_bar initial_value="0.5" name="volume_slider" tool_tip="Seçilen ortamın ses düzeyi"/>
 				</layout_panel>
 				<layout_panel name="mute">
-					<button name="mute_btn" tool_tip="Seçilen ortamda ses sustur"/>
+					<button name="mute_btn" tool_tip="Seçilen ortamın sesini sustur"/>
 				</layout_panel>
 				<layout_panel name="zoom">
 					<button name="zoom_btn" tool_tip="Seçilen ortama yakınlaştır"/>

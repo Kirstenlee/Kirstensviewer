@@ -27,12 +27,20 @@
 
 #include "llfloaterkrlvcontrol.h"
 
+#include "DXRender2DUtils.h"
+#include "kvcreator.h"
+#include "kvlang.h"
+#include "kvpickers.h"
+#include "kvuidraw.h"
+#include "lltextbox.h"
+
 #include "llagent.h"
 #include "llcheckboxctrl.h"
 #include "llfloaterreg.h"
 #include "llnotificationsutil.h"
 #include "lllineeditor.h"
 #include "llpanel.h"
+#include "llscrolllistcell.h"
 #include "llscrolllistctrl.h"
 #include "llscrolllistitem.h"
 #include "llcontrol.h"
@@ -249,7 +257,7 @@ bool LLFloaterKRLVControl::postBuild()
 	mRestrSearch = getChild<LLLineEditor>("restr_search");
 	mRestrList = getChild<LLScrollListCtrl>("restr_list");
 	mRestrSummary = getChild<LLUICtrl>("restr_summary");
-	mRestrCategory->add("All categories");
+	mRestrCategory->add(kvtr("All categories"));
 	{
 		size_t count = 0;
 		const KRLVCatalogEntry* catalog = krlvCatalog(count);
@@ -272,6 +280,7 @@ bool LLFloaterKRLVControl::postBuild()
 	populateCommands();
 	updateSafewordStatus();
 	updateLockTimeoutWarning();
+	dressWindow();
 
 	return true;
 }
@@ -633,39 +642,198 @@ void LLFloaterKRLVControl::onOwnerSelected()
 
 void LLFloaterKRLVControl::updateStatusPanel()
 {
-	LLUICtrl* status = findChild<LLUICtrl>("status_text");
-	if (!status)
+	const std::string tamper = KRlv::tamperChecksActive()
+		? kvtr("ACTIVE")
+		: kvtr("not started (waiting for login)");
+	const std::string signing = KRlv::hasHmacSha256Hook()
+		? kvtr("HMAC-SHA256, per-install key")
+		: kvtr("legacy (HMAC not available)");
+
+	// drawn by drawDressing(), in the room status_text holds
+	mStatusRows = {
+		{ kvtr("KRLV version"), KRlv::krlvVersionText() },
+		{ kvtr("RLV API version"), KRlv::rlvApiVersionText() },
+		{ kvtr("Specification"), "wiki.secondlife.com/wiki/LSL_Protocol/RestrainedLoveAPI" },
+		{ kvtr("Tamper protection"), tamper },
+		{ kvtr("Last state check"), KRlv::tamperLastCheckText() },
+		{ kvtr("Timestamp checks"), kvtr("tolerance 5 minutes, must persist 60 seconds") },
+		{ kvtr("Owners notified by IM"), std::to_string(mOwners.size()) },
+		{ kvtr("Safeword"), KRlv::hasSafeword() ? kvtr("set", "safeword") : kvtr("not set", "safeword") },
+		{ kvtr("State file signing"), signing } };
+}
+
+// ---- the S24 look -------------------------------------------------------------
+
+void LLFloaterKRLVControl::dressWindow()
+{
+	std::string heading = kvtr("KRLV Control");
+	LLWString wide = utf8str_to_wstring(heading);
+	LLWStringUtil::toUpper(wide);
+	heading = "S24 " + wstring_to_utf8str(wide);
+
+	mGround = kvcreator::dress(this, std::string(), heading);
+	if (!mGround)
 	{
 		return;
 	}
+	mGround->setSwitches(true);
 
-	const std::string tamper = KRlv::tamperChecksActive()
-		? std::string("ACTIVE")
-		: std::string("not started (waiting for login)");
-	const std::string signing = KRlv::hasHmacSha256Hook()
-		? std::string("HMAC-SHA256, per-install key")
-		: std::string("legacy (HMAC not available)");
+	// the switches are wider than the tick boxes: the labels move along
+	for (const char* name : { "krlv_enable_check", "object_closed_check", "object_closed_confirm",
+	                          "notify_settings", "notify_tamper", "notify_timestamp", "notify_ownerchanges" })
+	{
+		if (LLCheckBoxCtrl* check = findChild<LLCheckBoxCtrl>(name))
+		{
+			for (LLView* child : *check->getChildList())
+			{
+				if (LLTextBox* label = dynamic_cast<LLTextBox*>(child))
+				{
+					label->translate(24, 0);
+				}
+			}
+		}
+	}
 
-	std::string text;
-	text += "KRLV version: " + KRlv::krlvVersionText() + "\n";
-	text += "RLV API version: " + KRlv::rlvApiVersionText()
-		+ " - spec: wiki.secondlife.com/wiki/LSL_Protocol/RestrainedLoveAPI\n";
-	text += "Tamper protection: " + tamper + "\n";
-	text += "Last state check: " + KRlv::tamperLastCheckText() + "\n";
-	text += "Timestamp checks: tolerance 5 minutes; a problem must persist 60 seconds to be reported\n";
-	text += "Owners notified by IM: " + std::to_string(mOwners.size()) + "\n";
-	text += "Safeword: " + std::string(KRlv::hasSafeword() ? "set" : "not set") + "\n";
-	text += "State file signing: " + signing;
-	status->setValue(LLSD(text));
+	// found once, used every frame
+	for (const char* name : { "h_locked", "h_cmdlog", "h_autoreply", "h_restr", "h_objects", "h_white", "h_black",
+	                          "h_owners", "h_notify", "h_flood", "h_safeword", "h_pin", "h_relock" })
+	{
+		if (LLView* view = findChild<LLView>(name))
+		{
+			mHeadings.push_back(view->getHandle());
+		}
+	}
+	for (const char* name : { "pin_entry", "pin_new", "pin_confirm", "restr_search", "owner_name", "owner_uuid",
+	                          "safeword_new", "safeword_confirm", "auto_reply_im", "auto_reply_chat" })
+	{
+		if (LLView* view = findChild<LLView>(name))
+		{
+			mFields.push_back(view->getHandle());
+		}
+	}
+	if (LLView* banner = findChild<LLView>("warning_banner"))
+	{
+		mBanner = banner->getHandle();
+	}
+	if (LLUICtrl* status = findChild<LLUICtrl>("status_text"))
+	{
+		status->setValue(LLSD(std::string()));
+		mStatusPlace = status->getHandle();
+	}
+
+	kvcreator::addBoxes(this, {
+		{ "h_locked", "pin_entry" },
+		{ "krlv_enable_check", "control_note" }, { "about_box" }, { "status_text" },
+		{ "h_cmdlog", "cmd_white_btn" }, { "h_autoreply", "auto_reply_cooldown" },
+		{ "h_restr", "restr_summary" },
+		{ "h_objects", "object_mode_apply" }, { "h_white", "object_white_remove" }, { "h_black", "object_black_remove" },
+		{ "h_owners", "owner_note" }, { "h_flood", "flood_note" },
+		{ "h_safeword", "safeword_note" },
+		{ "h_pin", "pin_set_btn" }, { "h_relock", "lock_timeout_warning" } },
+		[this](const LLColor4& accent) { drawDressing(accent); });
+}
+
+void LLFloaterKRLVControl::drawDressing(const LLColor4& accent)
+{
+	using namespace kvui;
+	const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
+	const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
+	const LLColor4 kWarn(1.f, 0.784f, 0.341f, 1.f);
+	const LLColor4 kBad(1.f, 0.36f, 0.42f, 1.f);
+	LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+	LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+	TextList text;
+
+	// where a control sits on the ground, or nothing while its page is hidden
+	auto placeOf = [this](const LLHandle<LLView>& handle, LLRect& out)
+	{
+		const LLView* view = handle.get();
+		const LLView* up = view;
+		while (up && up != this && up->getVisible()) { up = up->getParent(); }
+		if (!view || up != this) { return false; }
+		view->localRectToOtherView(view->getLocalRect(), &out, mGround);
+		return true;
+	};
+
+	// headings follow the window colours; their text is rebuilt on a change, so not the moving effect colour
+	LLColor4 steady, steady2;
+	themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), steady, steady2, true);
+	const LLColor4U colour(steady);
+	const U32 packed = colour.asRGBA();
+	if (packed != mHeadingColour)
+	{
+		mHeadingColour = packed;
+		for (const LLHandle<LLView>& handle : mHeadings)
+		{
+			if (LLTextBox* box = static_cast<LLTextBox*>(handle.get()))
+			{
+				box->setColor(LLUIColor(steady));
+				box->setReadOnlyColor(LLUIColor(steady));
+				box->setText(box->getText());
+			}
+		}
+	}
+
+	// the warning: always on show, locked or not
+	LLRect rc;
+	if (placeOf(mBanner, rc))
+	{
+		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		dx_rect_2d(rc, withAlpha(kBad, 0.12f), true);
+		dx_rect_2d(LLRect(rc.mLeft, rc.mTop, rc.mLeft + 4, rc.mBottom), kBad, true);
+	}
+
+	// whether KRLV is on, beside the heading
+	{
+		const bool on = KRlvHandler::instance().isEnabled();
+		const std::string& label = on ? kvtr("KRLV ON") : kvtr("KRLV OFF");
+		LLWString wide = utf8str_to_wstring(kvtr("KRLV Control"));
+		LLWStringUtil::toUpper(wide);
+		const S32 left = 8 + bold->getWidth("S24 " + wstring_to_utf8str(wide)) + 14;
+		const S32 mid = mGround->getRect().getHeight() - 14;
+		const LLRect pill(left, mid + 9, left + sm->getWidth(label) + 18, mid - 9);
+		const LLColor4 tone = on ? kWarn : kDim;
+		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		dx_rect_2d(pill, withAlpha(tone, 0.14f), true);
+		dx_rect_2d(pill, tone, false);
+		addText(text, label, sm, (pill.mLeft + pill.mRight) / 2, mid, tone, LLFontDX::HCENTER, LLFontDX::VCENTER);
+	}
+
+	// an edge round each entry field
+	for (const LLHandle<LLView>& handle : mFields)
+	{
+		LLRect edge;
+		if (placeOf(handle, edge))
+		{
+			edge.stretch(1);
+			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+			dx_rect_2d(edge, withAlpha(accent, 0.55f), false);
+		}
+	}
+
+	// the status list, two columns
+	if (!mStatusRows.empty() && placeOf(mStatusPlace, rc))
+	{
+		const S32 step = rc.getHeight() / (S32)mStatusRows.size();
+		const S32 column = 170;
+		S32 y = rc.mTop - step / 2;
+		for (const auto& [label, value] : mStatusRows)
+		{
+			addText(text, fitText(sm, label, column - 8), sm, rc.mLeft, y, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+			addText(text, fitText(sm, value, rc.getWidth() - column), sm, rc.mLeft + column, y, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+			y -= step;
+		}
+	}
+	flushText(text);
 }
 
 void LLFloaterKRLVControl::updateSafewordStatus()
 {
 	if (mSafewordStatus)
 	{
-		mSafewordStatus->setValue(KRlv::hasSafeword()
-			? LLSD("Safeword: set. Change it below if needed.")
-			: LLSD("Safeword: not set. Set one now."));
+		mSafewordStatus->setValue(LLSD(KRlv::hasSafeword()
+			? kvtr("Safeword: set. Change it below if needed.")
+			: kvtr("Safeword: not set. Set one now.")));
 	}
 }
 
@@ -825,7 +993,7 @@ void LLFloaterKRLVControl::populateCommands()
 	{
 		const std::string behaviour = catalog[i].behaviour;
 		const std::string category = catalog[i].category;
-		if (category_filter != "All categories" && category != category_filter)
+		if (mRestrCategory->getCurrentIndex() > 0 && category != category_filter)
 		{
 			continue;
 		}
@@ -847,18 +1015,18 @@ void LLFloaterKRLVControl::populateCommands()
 		LLColor4 state_colour;
 		if (shown == 1)
 		{
-			state_text = "DISABLED";
-			state_colour = LLColor4(0.2f, 0.8f, 0.3f, 1.f);      // green: off
+			state_text = kvtr("DISABLED", "command state");
+			state_colour = LLColor4(0.37f, 0.88f, 0.54f, 1.f);   // green: off
 		}
 		else if (shown == 2)
 		{
-			state_text = "SCRIPT";
-			state_colour = LLColor4(1.f, 0.85f, 0.2f, 1.f);      // yellow: set by a script
+			state_text = kvtr("SCRIPT", "command state");
+			state_colour = LLColor4(1.f, 0.784f, 0.341f, 1.f);   // yellow: set by a script
 		}
 		else
 		{
-			state_text = "ACTIVE";
-			state_colour = LLColor4(0.9f, 0.2f, 0.2f, 1.f);      // red: available
+			state_text = kvtr("ACTIVE", "command state");
+			state_colour = LLColor4(1.f, 0.42f, 0.48f, 1.f);     // red: available
 		}
 		if (pending != mPendingCommands.end())
 		{
@@ -871,13 +1039,25 @@ void LLFloaterKRLVControl::populateCommands()
 		row["columns"][1]["column"] = "category";
 		row["columns"][1]["value"] = category;
 		row["columns"][2]["column"] = "state";
-		row["columns"][2]["value"] = state_text;
-		row["columns"][2]["font_color"] = state_colour.getValue();
+		// plain font: the list's default is the emoji one, which may draw the dot in its own white
+		row["columns"][2]["font"]["name"] = "SANSSERIF_SMALL";
+		row["columns"][2]["value"] = "\xE2\x97\x8F  " + state_text;
 		row["columns"][3]["column"] = "lock";
 		// Text marker: the scroll list sizes rows to a cell's full image, which would stretch
 		// the table, so the lock is shown as text.
-		row["columns"][3]["value"] = locked ? std::string("LOCKED") : std::string();
-		mRestrList->addElement(row);
+		row["columns"][3]["value"] = locked ? kvtr("LOCKED", "command state") : std::string();
+		// coloured on the cells themselves: a colour passed in the row data does not reach them
+		if (LLScrollListItem* item = mRestrList->addElement(row))
+		{
+			if (LLScrollListCell* cell = item->getColumn(2))
+			{
+				cell->setColor(state_colour);
+			}
+			if (LLScrollListCell* cell = item->getColumn(3))
+			{
+				cell->setColor(LLColor4(1.f, 0.784f, 0.341f, 1.f));
+			}
+		}
 	}
 }
 
@@ -910,7 +1090,7 @@ void LLFloaterKRLVControl::onCommandsApply()
 {
 	if (mPendingCommands.empty())
 	{
-		mRestrSummary->setValue(LLSD("No changes to apply."));
+		mRestrSummary->setValue(LLSD(kvtr("No changes to apply.")));
 		return;
 	}
 
@@ -942,7 +1122,7 @@ void LLFloaterKRLVControl::onCommandsApply()
 	mPendingCommands.clear();
 	populateCommands();
 
-	mRestrSummary->setValue(LLSD("Applied " + std::to_string(applied) + " change(s)."));
+	mRestrSummary->setValue(LLSD(kvtrf("Applied [COUNT] change(s).", { { "[COUNT]", std::to_string(applied) } })));
 	KRlv::sendOwnerNotice(KRlv::KRlvNoticeKind::Settings,
 		"KRLV Control: command states changed by the wearer: " + changed);
 }

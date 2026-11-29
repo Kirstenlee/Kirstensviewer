@@ -9,7 +9,7 @@
 	<tab_container name="appearance_tabs">
 		<panel name="outfitslist_tab" label="MOJE STROJE" />
 		<panel label="ZAŁOŻONE" name="cof_tab" />
-	</tab_container>
+	<panel name="outfit_gallery_tab" label="GALERIA STROJÓW" /></tab_container>
 	<panel name="bottom_panel">
 		<layout_stack name="bottom_panel_ls">	
 			<layout_panel name="save_btn_lp">
@@ -18,6 +18,6 @@
 			<layout_panel name="wear_btn_lp">
 				<button label="Załóż" name="wear_btn" />
 			</layout_panel>
-		</layout_stack>
+		<layout_panel name="save_as_btn_lp"><button name="save_as_btn" label="Zapisz jako..." /></layout_panel></layout_stack>
 	</panel>
 </panel>

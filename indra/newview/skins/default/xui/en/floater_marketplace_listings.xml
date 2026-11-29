@@ -1,31 +1,41 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <floater
-  title="MARKETPLACE LISTINGS"
+  title="S24 Marketplace Listings"
   name="floater_marketplace_listings"
   help_topic="floater_marketplace_listings"
   positioning="cascading"
-  width="333"
-  height="445"
-  min_width="200"
-  min_height="300"
+  width="480"
+  height="660"
+  min_width="340"
+  min_height="360"
   can_close="true"
   can_resize="true"
   save_rect="true"
   save_visibility="false"
   reuse_instance="true">
+  <!-- S24 : the ground, first so that it draws behind everything -->
+  <kv_market_ground
+    follows="all"
+    layout="topleft"
+    left="0"
+    top="19"
+    width="480"
+    height="641"
+    mouse_opaque="false"
+    name="market_ground" />
   <panel
     name="marketplace_listings_panel"
     follows="all"
     layout="topleft"
     left="0"
-    top="0"
-    height="440"
-    width="333">
+    top="54"
+    height="601"
+    width="480">
     <panel
       follows="all"
       left="10"
-      height="440"
-      width="313"
+      height="575"
+      width="460"
       top="0"
       bg_opaque_color="InventoryBackgroundColor">
       <panel
@@ -34,8 +44,8 @@
         layout="topleft"
         top="0"
         left="0"
-        width="313"
-        height="440"
+        width="460"
+        height="575"
         bg_opaque_color="InventoryBackgroundColor">
         <text
           name="marketplace_listings_inventory_placeholder_title"
@@ -44,11 +54,12 @@
           layout="topleft"
           top="10"
           left="0"
-          width="313"
+          width="460"
           height="25"
           wrap="true"
           halign="center"
-          font="SansSerifBold">
+          font="SansSerifBold"
+ text_color="0.91 0.93 0.97 1">
             Loading...
         </text>
         <text
@@ -58,10 +69,11 @@
           layout="topleft"
           top="35"
           left="0"
-          width="313"
+          width="460"
           height="130"
           wrap="true"
-          halign="left" />
+          halign="center" 
+ text_color="0.91 0.93 0.97 1"/>
       </panel>
       <panel
         name="panel_marketplace_listing"
@@ -75,8 +87,9 @@
       follows="bottom|left|right"
       layout="topleft"
       left="10"
-      width="313"
-      height="20">
+      width="460"
+      height="20"
+ top="580">
       <text
         name="marketplace_status"
         type="string"
@@ -84,17 +97,18 @@
         layout="topleft"
         top="0"
         left="5"
-        width="150"
+        width="300"
         height="20"
         wrap="true"
         halign="left"
         valign="center"
-        font="SansSerif"/>
+        font="SansSerif"
+ text_color="0.59 0.64 0.71 1"/>
     </panel>
-    <layout_stack name="initialization_progress_indicator" orientation="vertical" left="0" height="440" top="0" width="333" follows="all" visible="false">
+    <layout_stack name="initialization_progress_indicator" orientation="vertical" left="0" height="575" top="0" width="480" follows="all" visible="false">
       <layout_panel />
       <layout_panel height="24" auto_resize="false">
-        <layout_stack orientation="horizontal" left="0" height="24" top="0" width="333" follows="all">
+        <layout_stack orientation="horizontal" left="0" height="24" top="0" width="480" follows="all">
           <layout_panel width="0" />
           <layout_panel width="24" auto_resize="false">
             <loading_indicator

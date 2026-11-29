@@ -28,6 +28,8 @@
 
 #include "llmoveview.h"
 
+#include "kvmove.h"
+
 // Library includes
 #include "indra_constants.h"
 #include "llparcel.h"
@@ -149,6 +151,13 @@ bool LLFloaterMove::postBuild()
 // virtual
 void LLFloaterMove::setVisible(bool visible)
 {
+    // S24 : the S24 window has its own Stand and Stop Flying buttons, so the on-screen panel stays where it is
+    if (findChild<KVMoveView>("walkrunfly_view"))
+    {
+        if (visible && !getVisible()) { LLFirstUse::notMoving(false); }
+        LLFloater::setVisible(visible);
+        return;
+    }
     // Do nothing with Stand/Stop Flying panel in excessive calls of this method.
     if (getVisible() == visible)
     {
@@ -440,7 +449,11 @@ void LLFloaterMove::setModeTitle(const EMovementMode mode)
         llassert(false);
         break;
     }
-    setTitle(title);
+    // S24 : the S24 window keeps its own title; the mode shows on its buttons
+    if (!findChild<KVMoveView>("walkrunfly_view"))
+    {
+        setTitle(title);
+    }
 }
 
 //static
@@ -473,6 +486,18 @@ void LLFloaterMove::enableInstance()
             instance->showModeButtons(isAgentAvatarValid() && !gAgentAvatarp->isSitting());
         }
     }
+}
+
+// S24 : every release reaches here, also from a popped-out window and from outside the button that was pressed
+bool LLFloaterMove::handleMouseUp(S32 x, S32 y, MASK mask)
+{
+    if (KVMoveView* view = findChild<KVMoveView>("walkrunfly_view")) { view->releaseHeld(); }
+    return LLFloater::handleMouseUp(x, y, mask);
+}
+
+void LLFloaterMove::onClose(bool app_quitting)
+{
+    if (KVMoveView* view = findChild<KVMoveView>("walkrunfly_view")) { view->stopAll(); }
 }
 
 void LLFloaterMove::onOpen(const LLSD& key)

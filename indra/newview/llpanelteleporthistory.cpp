@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 
 #include "llfloaterreg.h"
 #include "llmenubutton.h"
@@ -289,7 +290,7 @@ void LLTeleportHistoryFlatItem::showPlaceInfoPanel(S32 index)
     params["id"] = index;
     params["type"] = "teleport_history";
 
-    LLFloaterSidePanelContainer::showPanel("places", params);
+    LLFloaterKVPlaces::showProfile(params);
 }
 
 void LLTeleportHistoryFlatItem::onProfileBtnClick()

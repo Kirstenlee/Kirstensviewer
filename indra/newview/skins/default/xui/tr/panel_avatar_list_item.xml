@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="avatar_list_item">
 	<string name="FormatSeconds">
 		[COUNT]sn
@@ -21,12 +21,12 @@
 	<string name="FormatYears">
 		[COUNT]yl
 	</string>
-	<text name="avatar_name" value="(yükleniyor)"/>
-	<text name="last_interaction" value="0sn"/>
-	<icon name="permission_edit_theirs_icon" tool_tip="Bu arkadaşınızın nesnelerini düzenleyebilirsiniz"/>
-	<icon name="permission_edit_mine_icon" tool_tip="Bu arkadaşınız nesnelerinizi düzenleyebilir, silebilir veya alabilir"/>
-	<icon name="permission_map_icon" tool_tip="Bu arkadaşınız haritada sizi bulabilir"/>
-	<icon name="permission_online_icon" tool_tip="Bu arkadaşınız çevrimiçi olduğunuzda sizi görebilir"/>
-	<button name="info_btn" tool_tip="Ek bilgi"/>
-	<button name="profile_btn" tool_tip="Profili göster"/>
-</panel>
+	<text name="avatar_name" value="(yükleniyor)" />
+	<text name="last_interaction" value="0sn" />
+	<icon name="permission_edit_theirs_icon" tool_tip="Bu arkadaşınızın nesnelerini düzenleyebilirsiniz" />
+	<icon name="permission_edit_mine_icon" tool_tip="Bu arkadaşınız nesnelerinizi düzenleyebilir, silebilir veya alabilir" />
+	<icon name="permission_map_icon" tool_tip="Bu arkadaşınız haritada sizi bulabilir" />
+	<icon name="permission_online_icon" tool_tip="Bu arkadaşınız çevrimiçi olduğunuzda sizi görebilir" />
+	<button name="info_btn" tool_tip="Ek bilgi" />
+	<button name="profile_btn" tool_tip="Profili göster" />
+<output_monitor name="speaking_indicator" tool_tip="Ses düzeyi" /></panel>

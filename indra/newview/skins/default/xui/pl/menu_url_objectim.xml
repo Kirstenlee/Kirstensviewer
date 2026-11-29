@@ -6,4 +6,4 @@
 	<menu_item_call label="Teleportuj do miejsca obiektu" name="teleport_to_object" />
 	<menu_item_call label="Kopiuj nazwę obiektu do schowka" name="url_copy_label" />
 	<menu_item_call label="Kopiuj SLurl do schowka" name="url_copy" />
-</context_menu>
+<menu_item_call name="unblock_object" label="Odblokuj" /><menu_item_call name="zoom_in" label="Przybliż" /><menu_item_call name="Report Abuse" label="Zgłoś nadużycie..." /></context_menu>

@@ -710,6 +710,15 @@ std::unique_ptr<LLMsgData> LLTemplateMessageReader::decodeDataOwned(const U8* bu
                     }
                     decode_pos += data_size;
 
+                    // [S24] declared length past the packet end: empty field, rest of packet consumed
+                    // (tsize is non-zero only if the prefix fitted, so the difference is not negative)
+                    if (tsize > (U32)(mReceiveSize - decode_pos))
+                    {
+                        logRanOffEndOfPacket(sender, decode_pos, (S32)tsize);
+                        tsize = 0;
+                        decode_pos = mReceiveSize;
+                    }
+
                     if (U8* dest = tsize ? msg_data->arenaAlloc(tsize) : NULL)
                     {
                         cur_data_block->addDataInto(dest, mvci.getName(), &buffer[decode_pos], tsize, mvci.getType());

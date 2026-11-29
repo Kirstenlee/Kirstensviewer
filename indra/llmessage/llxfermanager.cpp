@@ -580,7 +580,22 @@ void LLXferManager::processReceiveData (LLMessageSystem *mesgsys, void ** /*user
 
     if (xferp->mPacketNum == 0) // first packet has size encoded as additional S32 at beginning of data
     {
-        ntohmemcpy(&xfer_size,fdata_buf,MVT_S32,sizeof(S32));
+        // [S24] short first packet or negative declared size: fail the transfer
+        xfer_size = -1;
+        if (fdata_size >= (S32)sizeof(S32))
+        {
+            ntohmemcpy(&xfer_size,fdata_buf,MVT_S32,sizeof(S32));
+        }
+        if (xfer_size < 0)
+        {
+            LL_WARNS("Xfer") << "Bad first packet (" << fdata_size << " bytes, xfer size " << xfer_size
+                << ") from " << mesgsys->getSender() << " for " << xferp->getFileName() << LL_ENDL;
+            xferp->abort(LL_ERR_EOF);   // sets result, tells sender
+            xferp->processEOF();        // runs callback
+            removeXfer(xferp,mReceiveList);
+            startPendingDownloads();
+            return;
+        }
 
 // do any necessary things on first packet ie. allocate memory
         xferp->setXferSize(xfer_size);

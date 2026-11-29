@@ -16,4 +16,4 @@
 	</panel>
 	<text name="TimeText" tool_tip="Obecny czas (Pacyficzny)" />
 	<button name="media_toggle_btn" tool_tip="Odtwórz/Zatrzymaj wszystkie media (Muzyka, Wideo, WWW)" />
-</panel>
+<panel name="menu_search_panel"><search_editor name="search_menu_edit" label="Szukaj w menu" tool_tip="Wpisz szukane hasło. Pokażą się wyniki częściowych dopasowań tekstu w menu." /></panel></panel>

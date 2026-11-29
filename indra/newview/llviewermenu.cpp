@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpeople.h"
 #include "dxdrawpoolalpha.h"
 
 #ifdef INCLUDE_VLD
@@ -32,6 +33,7 @@
 #endif
 
 #include "llviewermenu.h"
+#include "kvplaces.h"
 
 // linden library includes
 #include "llavatarnamecache.h"  // IDEVO (I Are Not Men!)
@@ -96,7 +98,6 @@
 #include "llinventorydefines.h"
 #include "llinventoryfunctions.h"
 #include "llpanellogin.h"
-#include "llpanelblockedlist.h"
 #include "llpanelmaininventory.h"
 #include "llmarketplacefunctions.h"
 #include "llmaterialeditor.h"
@@ -3599,7 +3600,7 @@ class LLObjectMute : public view_listener_t
         else
         {
             LLMuteList::getInstance()->add(mute);
-            LLPanelBlockedList::showPanelAndSelect(mute.mID);
+            LLFloaterKVPeople::showTab("blocked_panel", mute.mID);
         }
 
         return true;
@@ -4165,14 +4166,7 @@ class LLCheckPanelPeopleTab : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
         {
-            std::string panel_name = userdata.asString();
-
-            LLPanel *panel = LLFloaterSidePanelContainer::getPanel("people", panel_name);
-            if(panel && panel->isInVisibleChain())
-            {
-                return true;
-            }
-            return false;
+            return LLFloaterKVPeople::isTabShown(userdata.asString());
         }
 };
 // Toggle one of "People" panel tabs in side tray.
@@ -4180,40 +4174,18 @@ class LLTogglePanelPeopleTab : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
     {
-        std::string panel_name = userdata.asString();
-
-        LLSD param;
-        param["people_panel_tab_name"] = panel_name;
+        const std::string panel_name = userdata.asString();
 
         if (   panel_name == "friends_panel"
             || panel_name == "groups_panel"
             || panel_name == "nearby_panel"
+            || panel_name == "recent_panel"
             || panel_name == "blocked_panel")
         {
-            return togglePeoplePanel(panel_name, param);
+            LLFloaterKVPeople::toggleTab(panel_name);
+            return true;
         }
-        else
-        {
-            return false;
-        }
-    }
-
-    static bool togglePeoplePanel(const std::string& panel_name, const LLSD& param)
-    {
-        LLPanel *panel = LLFloaterSidePanelContainer::getPanel("people", panel_name);
-        if(!panel)
-            return false;
-
-        if (panel->isInVisibleChain())
-        {
-            LLFloaterReg::hideInstance("people");
-        }
-        else
-        {
-            LLFloaterSidePanelContainer::showPanel("people", "panel_people", param) ;
-        }
-
-        return true;
+        return false;
     }
 };
 
@@ -5050,7 +5022,7 @@ void handle_link_objects()
 {
     if (LLSelectMgr::getInstance()->getSelection()->isEmpty())
     {
-        LLFloaterReg::toggleInstanceOrBringToFront("places");
+        LLFloaterKVPlaces::toggleTab(0);
     }
     else
     {
@@ -5062,16 +5034,7 @@ void handle_unlink_objects()
 {
     if (LLSelectMgr::getInstance()->getSelection()->isEmpty())
     {
-        LLPanel* visited_panel = LLFloaterSidePanelContainer::getPanel("places", "Teleport History");
-        if (visited_panel && visited_panel->isInVisibleChain())
-        {
-            LLFloaterReg::hideInstance("places");
-        }
-        else
-        {
-            LLFloaterReg::toggleInstanceOrBringToFront("places");
-            LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "open_teleport_history_tab"));
-        }
+        LLFloaterKVPlaces::toggleTab(1);
     }
     else
     {
@@ -6521,7 +6484,7 @@ class LLWorldPlaceProfile : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
     {
-        LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "agent"));
+        LLFloaterKVPlaces::showProfile(LLSD().with("type", "agent"));
 
         return true;
     }
@@ -7285,7 +7248,7 @@ class LLMuteParticle : public view_listener_t
             else
             {
                 LLMuteList::getInstance()->add(mute);
-                LLPanelBlockedList::showPanelAndSelect(mute.mID);
+                LLFloaterKVPeople::showTab("blocked_panel", mute.mID);
             }
         }
 
@@ -9806,31 +9769,6 @@ void show_navbar_context_menu(LLView* ctrl, S32 x, S32 y)
     show_navbar_context_menu->buildDrawLabels();
     show_navbar_context_menu->updateParent(LLMenuGL::sMenuContainer);
     LLMenuGL::showPopup(ctrl, show_navbar_context_menu, x, y);
-}
-
-void show_topinfobar_context_menu(LLView* ctrl, S32 x, S32 y)
-{
-    static LLMenuGL* show_topbarinfo_context_menu = LLUICtrlFactory::getInstance()->createFromFile<LLMenuGL>("menu_topinfobar.xml",
-            gMenuHolder, LLViewerMenuHolderGL::child_registry_t::instance());
-
-    LLMenuItemGL* landmark_item = show_topbarinfo_context_menu->getChild<LLMenuItemGL>("Landmark");
-    if (!LLLandmarkActions::landmarkAlreadyExists())
-    {
-        landmark_item->setLabel(LLTrans::getString("AddLandmarkNavBarMenu"));
-    }
-    else
-    {
-        landmark_item->setLabel(LLTrans::getString("EditLandmarkNavBarMenu"));
-    }
-
-    if(gMenuHolder->hasVisibleMenu())
-    {
-        gMenuHolder->hideMenus();
-    }
-
-    show_topbarinfo_context_menu->buildDrawLabels();
-    show_topbarinfo_context_menu->updateParent(LLMenuGL::sMenuContainer);
-    LLMenuGL::showPopup(ctrl, show_topbarinfo_context_menu, x, y);
 }
 
 static void register_agent_ui_callbacks()

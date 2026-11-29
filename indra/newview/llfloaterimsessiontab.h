@@ -50,6 +50,16 @@ class LLFloaterIMSessionTab
     using super = LLTransientDockableFloater;
 
 public:
+    // [S24] the drawn header and list read and press what this window holds
+    friend class KVChatHead;
+    friend class KVChatRail;
+    friend class KVChatPeople;
+    friend class LLFloaterIMContainer;
+    virtual void kvSend() {}
+    void kvTogglePeople();
+    void kvToggleFind();
+    bool kvFindShown() const;
+
     LOG_CLASS(LLFloaterIMSessionTab);
 
     LLFloaterIMSessionTab(const LLSD& session_id);
@@ -196,6 +206,14 @@ protected:
     LLScrollContainer* mScroller;
 
     LLChatHistory* mChatHistory;
+    // [S24]
+    void kvPostBuild();
+    void kvFindNext();
+    mutable LLHandle<LLView> mKvFindPanel;  // [S24] for kvFindShown
+    bool mKvMissed = false;     // messages arrived while this was not on screen
+    S32 mKvUnread = 0;          // Nearby chat only: the message model keeps no count for it
+    bool mKvMentioned = false;
+
     LLChatEntry* mInputEditor;
     LLLayoutPanel* mChatLayoutPanel;
     LLLayoutStack* mInputPanels;

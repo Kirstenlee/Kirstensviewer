@@ -26,8 +26,14 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "kvdebugconsole.h"
+#include "kvblackbox.h"
+#include "kvconsoleview.h"
+#include "llclipboard.h"
 
-#include "krlvhandler.h" // KRLV_TOUCHPOINT: "krlv" console command, see krlv/README.md
+#include "krlvhandler.h" // KRLV_TOUCHPOINT: "krlv" console command and the restriction checks, see krlv/README.md
+#include "krlvname.h"     // KRLV_TOUCHPOINT: @shownames / @shownearby
+#include "krlvnotice.h"   // KRLV_TOUCHPOINT: owners are told of a refused @setdebug edit
+#include "krlvteleport.h" // KRLV_TOUCHPOINT: @tplocal
 #include "llfloaterreg.h" // "blackjack"/"21" console command launches kv_blackjack
 #include "lllineeditor.h"
 #include "lltexteditor.h"
@@ -38,6 +44,8 @@
 
 #include <algorithm>  // std::sort for avatar distance sorting
 #include <sstream>    // std::istringstream for argument parsing
+#include <deque>
+#include <mutex>
 
 #include "lluuid.h"
 #include "llagent.h"
@@ -71,6 +79,41 @@
 #include "llcallingcard.h"
 #include "llmutelist.h"
 #include "llstringtable.h"
+
+namespace
+{
+    // log lines arrive on whichever thread logged them; only the window's own draw may touch the text
+    std::mutex sLogMutex;
+    std::deque<std::pair<LLError::ELevel, std::string>> sLogQueue;
+    const size_t LOG_QUEUE_MAX = 5000;
+
+    void queueLogLine(LLError::ELevel level, const std::string& message)
+    {
+        std::lock_guard<std::mutex> lock(sLogMutex);
+        if (sLogQueue.size() >= LOG_QUEUE_MAX) { sLogQueue.pop_front(); }
+        sLogQueue.emplace_back(level, message);
+    }
+}
+
+// KRLV_TOUCHPOINT: the console's commands answer to the same restrictions as the rest of the viewer
+namespace
+{
+    // @shownames (with its exceptions) or @shownearby: this person's name and ID are not to be shown, or searched by
+    bool hiddenPerson(const LLUUID& id)
+    {
+        return id != gAgentID && (KRlv::isNameCensored(id) || KRlv::isNearbyNameHidden());
+    }
+
+    std::string personLabel(const LLUUID& id, const std::string& name)
+    {
+        return hiddenPerson(id) ? std::string("(name hidden)") : name;
+    }
+
+    // @showloc: no region or parcel names, no coordinates
+    bool locationHidden() { return gKRlv.isRestricted("showloc"); }
+
+    const char* const RESTRICTED_BY = "\xE2\x9C\x97 Restricted by KRLV: ";
+}
 
 // S24: Custom recorder that feeds the debug console floater
 class RecordToDebugConsole : public LLError::Recorder
@@ -113,20 +156,7 @@ public:
         }
         // WARN/ERROR pass through immediately (no throttling)
 
-        // S24: Use subtle text separators to highlight warnings/errors
-        // Plain text separators preserve copy/paste functionality while making severity stand out
-        if (level == LLError::LEVEL_WARN)
-        {
-            KVDebugConsole::addLogLineWarning(message);
-        }
-        else if (level == LLError::LEVEL_ERROR)
-        {
-            KVDebugConsole::addLogLineError(message);
-        }
-        else
-        {
-            KVDebugConsole::addLogLine(message);
-        }
+        queueLogLine(level, message);
     }
 };
 
@@ -135,11 +165,8 @@ LLError::RecorderPtr KVDebugConsole::sRecorder;
 KVDebugConsole::BeaconTarget KVDebugConsole::sBeaconTarget;
 KVDebugConsole::ShutdownTimer KVDebugConsole::sShutdownTimer;
 
-const S32 KVDebugConsole::MAX_LINES;
-const S32 KVDebugConsole::TRIM_TO_LINES;
-
 KVDebugConsole::KVDebugConsole(LLSD const & key)
-: LLFloater(key), mOutput(NULL), mPaused(false), mLineCount(0)
+: LLFloater(key), mOutput(NULL), mPaused(false)
 {
     sInstance = this;
     mPendingScan.active = false;
@@ -154,7 +181,7 @@ KVDebugConsole::~KVDebugConsole()
 
 bool KVDebugConsole::postBuild()
 {
-    mOutput = getChild<LLTextEditor>("debug_console_output");
+    mOutput = getChild<KVConsoleText>("debug_console_output");
 
     // Enable text selection and context menu for copy/paste
     if (mOutput)
@@ -170,8 +197,6 @@ bool KVDebugConsole::postBuild()
         input->setCommitOnFocusLost(false);
     }
 
-    childSetAction("pause_btn", boost::bind(&KVDebugConsole::onClickPause, this));
-
     return true;
 }
 
@@ -183,11 +208,9 @@ void KVDebugConsole::onOpen(const LLSD& key)
             "S24 VOS [Version 24]\n"
             "(c) 1970-2026 Kirstenlee Cinquetti. All rights reserved.\n"
             "\n"
-            "System initialized.\n"
-            "> ",
+            "System initialized.\n",
             false
         );
-        mLineCount += 5;
     }
 
     if (!sRecorder)
@@ -205,6 +228,11 @@ void KVDebugConsole::onClose(bool app_quitting)
         LLError::removeRecorder(sRecorder);
         sRecorder.reset();
     }
+    {
+        // anything still waiting belongs to this window, not to the next one
+        std::lock_guard<std::mutex> lock(sLogMutex);
+        sLogQueue.clear();
+    }
 
     clearBeacon();
 
@@ -213,6 +241,8 @@ void KVDebugConsole::onClose(bool app_quitting)
 
 void KVDebugConsole::draw()
 {
+    printQueuedLog();
+
     // Update beacon position (tracks moving avatars)
     updateBeacon();
 
@@ -234,132 +264,74 @@ void KVDebugConsole::draw()
     LLFloater::draw();
 }
 
-void KVDebugConsole::addLogLine(const std::string& message)
+void KVDebugConsole::printQueuedLog()
 {
-    if (sInstance && sInstance->mOutput && !sInstance->mPaused)
+    std::deque<std::pair<LLError::ELevel, std::string>> lines;
     {
-        // S24: Bounds check - prevent unlimited buffer growth
-        if (sInstance->mLineCount >= MAX_LINES)
-        {
-            sInstance->trimBuffer();
-        }
-
-        // S24: Normal white-on-black text for standard log messages (DEBUG/INFO)
-        // No style params = uses default text_color from XML (White)
-        if (!message.empty() && message.back() != '\n')
-        {
-            sInstance->mOutput->appendText(message + "\n", false);
-        }
-        else
-        {
-            sInstance->mOutput->appendText(message, false);
-        }
-
-        sInstance->mLineCount++;
+        std::lock_guard<std::mutex> lock(sLogMutex);
+        lines.swap(sLogQueue);
     }
-}
+    // while paused, log lines are let go (what you type still prints)
+    if (!mOutput || mPaused) { return; }
 
-void KVDebugConsole::addLogLineWarning(const std::string& message)
-{
-    if (sInstance && sInstance->mOutput && !sInstance->mPaused)
+    for (const auto& [level, message] : lines)
     {
-        // S24: Bounds check - prevent unlimited buffer growth
-        if (sInstance->mLineCount >= MAX_LINES)
-        {
-            sInstance->trimBuffer();
-        }
-
-        // S24: Subtle dashed separator for warnings - easy to spot but doesn't break copy/paste
-        sInstance->mOutput->appendText("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n", false);
-        sInstance->mLineCount++;
-
-        if (!message.empty() && message.back() != '\n')
-        {
-            sInstance->mOutput->appendText("WARNING: " + message + "\n", false);
-        }
-        else
-        {
-            sInstance->mOutput->appendText("WARNING: " + message, false);
-        }
-        sInstance->mLineCount++;
-
-        sInstance->mOutput->appendText("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n", false);
-        sInstance->mLineCount++;
-    }
-}
-
-void KVDebugConsole::addLogLineError(const std::string& message)
-{
-    if (sInstance && sInstance->mOutput && !sInstance->mPaused)
-    {
-        // S24: Bounds check - prevent unlimited buffer growth
-        if (sInstance->mLineCount >= MAX_LINES)
-        {
-            sInstance->trimBuffer();
-        }
-
-        // S24: Subtle dashed separator for errors - slightly different pattern for distinction
-        sInstance->mOutput->appendText("= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =\n", false);
-        sInstance->mLineCount++;
-
-        if (!message.empty() && message.back() != '\n')
-        {
-            sInstance->mOutput->appendText("ERROR: " + message + "\n", false);
-        }
-        else
-        {
-            sInstance->mOutput->appendText("ERROR: " + message, false);
-        }
-        sInstance->mLineCount++;
-
-        sInstance->mOutput->appendText("= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =\n", false);
-        sInstance->mLineCount++;
+        std::string line = level == LLError::LEVEL_WARN ? "WARNING: " + message
+                         : level == LLError::LEVEL_ERROR ? "ERROR: " + message
+                         : message;
+        if (line.empty() || line.back() != '\n') { line += '\n'; }
+        mOutput->write(level == LLError::LEVEL_WARN ? KVConsoleText::K_WARN
+                       : level == LLError::LEVEL_ERROR ? KVConsoleText::K_BAD
+                       : KVConsoleText::K_LOG, line);
     }
 }
 
 void KVDebugConsole::printSuccess(const std::string& message)
 {
-    if (mOutput)
-    {
-        mOutput->appendText(message, false);
-        mLineCount++;
-    }
+    if (mOutput) { mOutput->write(KVConsoleText::K_GOOD, message); }
 }
 
 void KVDebugConsole::printError(const std::string& message)
 {
-    if (mOutput)
-    {
-        mOutput->appendText(message, false);
-        mLineCount++;
-    }
+    if (mOutput) { mOutput->write(KVConsoleText::K_BAD, message); }
 }
 
 void KVDebugConsole::printWarning(const std::string& message)
 {
-    if (mOutput)
-    {
-        mOutput->appendText(message, false);
-        mLineCount++;
-    }
+    if (mOutput) { mOutput->write(KVConsoleText::K_WARN, message); }
 }
 
 void KVDebugConsole::printInfo(const std::string& message)
 {
-    if (mOutput)
-    {
-        mOutput->appendText(message, false);
-        mLineCount++;
-    }
+    if (mOutput) { mOutput->write(KVConsoleText::K_NORMAL, message); }
 }
 
 void KVDebugConsole::printNormal(const std::string& message)
 {
-    if (mOutput)
+    if (mOutput) { mOutput->write(KVConsoleText::K_NORMAL, message); }
+}
+
+void KVDebugConsole::clearOutput()
+{
+    if (mOutput) { mOutput->clear(); }
+}
+
+// the selection if there is one, else everything
+void KVDebugConsole::copyOutput()
+{
+    if (!mOutput) { return; }
+    if (mOutput->canCopy())
     {
-        mOutput->appendText(message, false);
-        mLineCount++;
+        mOutput->copy();
+        return;
     }
+    const LLWString all = mOutput->getWText();
+    LLClipboard::instance().copyToClipboard(all, 0, static_cast<S32>(all.size()));
+}
+
+void KVDebugConsole::setAccent(const LLColor4& accent)
+{
+    if (mOutput) { mOutput->setAccent(accent); }
 }
 
 // S24: Update persistent beacon - called each frame to track moving targets
@@ -368,6 +340,21 @@ void KVDebugConsole::updateBeacon()
     if (!sBeaconTarget.active)
     {
         return; // No active beacon
+    }
+
+    // KRLV_TOUCHPOINT: a beacon already on a person when a restriction arrives
+    if (sBeaconTarget.uuid.notNull())
+    {
+        LLViewerObject* target = gObjectList.findObject(sBeaconTarget.uuid);
+        if (!target || target->isAvatar())
+        {
+            if (KRlv::isNearbyNameHidden())
+            {
+                clearBeacon();
+                return;
+            }
+            sBeaconTarget.name = personLabel(sBeaconTarget.uuid, sBeaconTarget.name);
+        }
     }
 
     // If we have a UUID, try to update position from LLWorld (for moving avatars)
@@ -435,54 +422,9 @@ void KVDebugConsole::clearBeacon()
     // Note: No need to clean up effect, we're using addDebugBeacon now which auto-clears
 }
 
-void KVDebugConsole::trimBuffer()
-{
-    if (!mOutput)
-    {
-        return;
-    }
-
-    // S24: Trim buffer by removing oldest lines from the top
-    // Calculate how many lines to remove
-    S32 lines_to_remove = mLineCount - TRIM_TO_LINES;
-
-    if (lines_to_remove > 0)
-    {
-        std::string text = mOutput->getText();
-
-        // Find the Nth newline to know where to cut
-        size_t pos = 0;
-        for (S32 i = 0; i < lines_to_remove && pos != std::string::npos; ++i)
-        {
-            pos = text.find('\n', pos);
-            if (pos != std::string::npos)
-            {
-                pos++; // Move past the newline
-            }
-        }
-
-        if (pos != std::string::npos && pos < text.length())
-        {
-            // Keep only the text after the cut point
-            std::string new_text = text.substr(pos);
-            mOutput->setText(new_text);
-            mLineCount = TRIM_TO_LINES;
-
-            // Scroll to bottom
-            mOutput->setCursorPos(mOutput->getLength());
-        }
-    }
-}
-
 void KVDebugConsole::onClickPause()
 {
     mPaused = !mPaused;
-
-    LLButton* pause_btn = findChild<LLButton>("pause_btn");
-    if (pause_btn)
-    {
-        pause_btn->setLabel(mPaused ? "Resume" : "Pause");
-    }
 }
 
 void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
@@ -494,7 +436,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
     {
         // Echo the command to console
         mOutput->appendText("> " + command + "\n", false);
-        mLineCount++;
 
         // S24: Parse command and arguments
         // Commands are space-delimited: "command arg1 arg2 arg3..."
@@ -532,7 +473,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
         {
             // Clear console output buffer
             mOutput->clear();
-            mLineCount = 0;
         }
         else if (cmd == "exit" || cmd == "quit")
         {
@@ -555,7 +495,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: uuid <uuid>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -567,19 +506,29 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             // Scan for nearby avatars (radar functionality)
             processScanCommand(args);
         }
+        else if (cmd == "blackbox")
+        {
+            processBlackboxCommand(args);
+        }
         else if (cmd == "say")
         {
             // Send message in normal chat
             if (args.empty())
             {
                 mOutput->appendText("Usage: say <text>\n", false);
-                mLineCount++;
             }
             else
             {
                 LLFloaterIMNearbyChat::sendChatFromViewer(args, CHAT_TYPE_NORMAL, true);
-                mOutput->appendText(llformat("✓ Said: %s\n", args.c_str()), false);
-                mLineCount++;
+                // KRLV_TOUCHPOINT: @sendchat is enforced by the send above
+                if (gKRlv.isRestricted("sendchat"))
+                {
+                    printWarning("⚠ Your chat is restricted by KRLV: it may not have been sent as typed.\n");
+                }
+                else
+                {
+                    mOutput->appendText(llformat("✓ Said: %s\n", args.c_str()), false);
+                }
             }
         }
         else if (cmd == "shout")
@@ -588,13 +537,19 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: shout <text>\n", false);
-                mLineCount++;
             }
             else
             {
                 LLFloaterIMNearbyChat::sendChatFromViewer(args, CHAT_TYPE_SHOUT, true);
-                mOutput->appendText(llformat("✓ Shouted: %s\n", args.c_str()), false);
-                mLineCount++;
+                // KRLV_TOUCHPOINT: @sendchat is enforced by the send above
+                if (gKRlv.isRestricted("sendchat"))
+                {
+                    printWarning("⚠ Your chat is restricted by KRLV: it may not have been sent as typed.\n");
+                }
+                else
+                {
+                    mOutput->appendText(llformat("✓ Shouted: %s\n", args.c_str()), false);
+                }
             }
         }
         else if (cmd == "lookat")
@@ -603,7 +558,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: lookat <name|uuid>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -616,7 +570,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: find <name|uuid>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -629,7 +582,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: tp <home|back|uuid|name>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -661,7 +613,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
                 "\n",
                 false
             );
-            mLineCount += 8;
         }
         else if (cmd == "version" || cmd == "ver")
         {
@@ -675,7 +626,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             {
                 mOutput->appendText("Usage: whois <name|uuid>\n", false);
                 mOutput->appendText("  Displays avatar profile information\n", false);
-                mLineCount += 2;
             }
             else
             {
@@ -688,7 +638,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: get <setting_name> or get *wildcard*\n", false);
-                mLineCount++;
             }
             else
             {
@@ -701,7 +650,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: set <setting_name> <value>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -714,7 +662,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: open <list|floater_name> or open close <name> or open toggle <name>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -727,7 +674,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: shutdown <now|seconds>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -745,7 +691,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             {
                 mOutput->appendText(args + "\n", false);
             }
-            mLineCount++;
         }
         else if (cmd == "calc")
         {
@@ -754,7 +699,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             {
                 mOutput->appendText("Usage: calc <expression>\n", false);
                 mOutput->appendText("  Supports: + - * / % ( )\n", false);
-                mLineCount += 2;
             }
             else
             {
@@ -782,7 +726,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             if (args.empty())
             {
                 mOutput->appendText("Usage: web <url>\n", false);
-                mLineCount++;
             }
             else
             {
@@ -800,7 +743,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             // a real card table, not console text. The console is just the launcher.
             LLFloaterReg::showInstance("kv_blackjack");
             mOutput->appendText("Dealing you into the KV Blackjack table...\n", false);
-            mLineCount++;
         }
         else if (cmd == "reversi" || cmd == "othello")
         {
@@ -808,7 +750,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             // same "console is just the launcher" pattern as blackjack.
             LLFloaterReg::showInstance("kv_reversi");
             mOutput->appendText("Setting up the KV Reversi board...\n", false);
-            mLineCount++;
         }
         else if (cmd == "solitaire" || cmd == "klondike")
         {
@@ -816,7 +757,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             // reuses the same card textures as blackjack, same launcher pattern.
             LLFloaterReg::showInstance("kv_solitaire");
             mOutput->appendText("Dealing a new game of KV Solitaire...\n", false);
-            mLineCount++;
         }
         else if (cmd == "minesweeper" || cmd == "mines")
         {
@@ -825,7 +765,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             // pattern as the rest of the series.
             LLFloaterReg::showInstance("kv_minesweeper");
             mOutput->appendText("Clearing the KV Minesweeper field...\n", false);
-            mLineCount++;
         }
         else if (cmd == "worldclock" || cmd == "clock")
         {
@@ -834,7 +773,6 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             // cities, same "console is just the launcher" pattern.
             LLFloaterReg::showInstance("kv_worldclock");
             mOutput->appendText("Opening KV World Clock...\n", false);
-            mLineCount++;
         }
         else if (cmd == "bench" || cmd == "benchmark")
         {
@@ -843,14 +781,12 @@ void KVDebugConsole::onInput(LLUICtrl* ctrl, const LLSD& param)
             // just the launcher" pattern.
             LLFloaterReg::showInstance("kv_bench");
             mOutput->appendText("Opening KV Bench...\n", false);
-            mLineCount++;
         }
         else
         {
             // Unknown command - provide helpful error message
             mOutput->appendText("'" + cmd + "' is not recognized as an internal or external command.\n", false);
             mOutput->appendText("Type 'list' to see available commands or 'help <command>' for details.\n", false);
-            mLineCount += 2;
         }
 
         // Clear input line for next command
@@ -891,7 +827,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
             "information about all console features and advanced usage.\n",
             false
         );
-        mLineCount += 23;
     }
     else
     {
@@ -921,7 +856,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  CLS                   Same (case-insensitive)\n",
                 false
             );
-            mLineCount += 17;
         }
         else if (cmd == "exit" || cmd == "quit")
         {
@@ -946,7 +880,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  QUIT                  Same (case-insensitive)\n",
                 false
             );
-            mLineCount += 18;
         }
         else if (cmd == "uuid")
         {
@@ -977,7 +910,34 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  uuid 12345678-1234-1234-1234-123456789abc   Lookup any UUID\n",
                 false
             );
-            mLineCount += 24;
+        }
+        else if (cmd == "blackbox")
+        {
+            mOutput->appendText(
+                "╔═══════════════════════════════════════════════════════════════════════╗\n"
+                "║  BLACKBOX                                                             ║\n"
+                "╚═══════════════════════════════════════════════════════════════════════╝\n"
+                "\n"
+                "Frame flight recorder - answers \"why did it just stutter?\" after the fact.\n"
+                "\n"
+                "SYNTAX:\n"
+                "  blackbox on        Start recording (the KVBlackboxEnabled setting)\n"
+                "  blackbox off       Stop recording and free the buffers\n"
+                "  blackbox status    State, median frame time and the latest hitches\n"
+                "  blackbox list      The CPU phase timers being recorded\n"
+                "  blackbox events    Teleports, region/outfit/graphics changes and how long each took to settle\n"
+                "  blackbox dump      Write the frame ring and hitch list to CSV files\n"
+                "                     in the logs folder (written on a worker thread)\n"
+                "  blackbox clear     Forget recorded frames and hitches\n"
+                "\n"
+                "DESCRIPTION:\n"
+                "  While on, every frame stores its wall time, CPU time and the CPU split\n"
+                "  across the Frame timer's child phases (about 70 s of history). A frame\n"
+                "  longer than max(KVBlackboxHitchFloorMs, KVBlackboxHitchMultiplier x the\n"
+                "  rolling median) is a hitch: a snapshot with a one-line cause is kept.\n"
+                "  Costs one bool test per frame when off.\n",
+                false
+            );
         }
         else if (cmd == "scan")
         {
@@ -1024,7 +984,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  uuid - Get detailed information about an avatar UUID\n",
                 false
             );
-            mLineCount += 44;
         }
         else if (cmd == "get")
         {
@@ -1067,7 +1026,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  set - Modify setting values\n",
                 false
             );
-            mLineCount += 39;
         }
         else if (cmd == "set")
         {
@@ -1111,7 +1069,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  get - Retrieve setting values\n",
                 false
             );
-            mLineCount += 41;
         }
         else if (cmd == "help")
         {
@@ -1135,7 +1092,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  list - Show all available commands\n",
                 false
             );
-            mLineCount += 18;
         }
         else if (cmd == "list")
         {
@@ -1160,7 +1116,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  help - Show detailed help for specific commands\n",
                 false
             );
-            mLineCount += 19;
         }
         else if (cmd == "open")
         {
@@ -1236,7 +1191,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  list - Show all console commands\n",
                 false
             );
-            mLineCount += 48;
         }
         else if (cmd == "shutdown")
         {
@@ -1291,7 +1245,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  exit - Close the S24 Console only (does not quit viewer)\n",
                 false
             );
-            mLineCount += 50;
         }
         else if (cmd == "echo")
         {
@@ -1318,7 +1271,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  cls - Clear console output\n",
                 false
             );
-            mLineCount += 23;
         }
         else if (cmd == "calc")
         {
@@ -1361,7 +1313,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  set - Use calc results to set debug settings\n",
                 false
             );
-            mLineCount += 44;
         }
         else if (cmd == "time")
         {
@@ -1386,7 +1337,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  uptime - Show viewer runtime duration\n",
                 false
             );
-            mLineCount += 21;
         }
         else if (cmd == "uptime")
         {
@@ -1416,7 +1366,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  time - Show current SL and local time\n",
                 false
             );
-            mLineCount += 27;
         }
         else if (cmd == "version" || cmd == "ver")
         {
@@ -1447,7 +1396,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  ver                         Same (short alias)\n",
                 false
             );
-            mLineCount += 30;
         }
         else if (cmd == "whois")
         {
@@ -1482,7 +1430,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  - Data comes from viewer cache (must have seen avatar recently)\n",
                 false
             );
-            mLineCount += 33;
         }
         else if (cmd == "motd")
         {
@@ -1517,7 +1464,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  - Some grids may not provide a MOTD\n",
                 false
             );
-            mLineCount += 36;
         }
         else if (cmd == "web")
         {
@@ -1559,7 +1505,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  - URLs are validated before opening\n",
                 false
             );
-            mLineCount += 42;
         }
         else if (cmd == "top")
         {
@@ -1619,7 +1564,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  4. Delete or optimize the object\n",
                 false
             );
-            mLineCount += 62;
         }
         else if (cmd == "blackjack" || cmd == "21")
         {
@@ -1645,7 +1589,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  21                  Same thing\n",
                 false
             );
-            mLineCount += 19;
         }
         else if (cmd == "reversi" || cmd == "othello")
         {
@@ -1673,7 +1616,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  othello             Same thing\n",
                 false
             );
-            mLineCount += 21;
         }
         else if (cmd == "solitaire" || cmd == "klondike")
         {
@@ -1703,7 +1645,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  klondike            Same thing\n",
                 false
             );
-            mLineCount += 24;
         }
         else if (cmd == "minesweeper" || cmd == "mines")
         {
@@ -1731,7 +1672,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  mines               Same thing\n",
                 false
             );
-            mLineCount += 21;
         }
         else if (cmd == "worldclock" || cmd == "clock")
         {
@@ -1758,7 +1698,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  clock               Same thing\n",
                 false
             );
-            mLineCount += 19;
         }
         else if (cmd == "bench" || cmd == "benchmark")
         {
@@ -1786,7 +1725,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "  benchmark           Same thing\n",
                 false
             );
-            mLineCount += 22;
         }
         else
         {
@@ -1797,7 +1735,6 @@ void KVDebugConsole::processHelpCommand(const std::string& topic)
                 "Type 'help <command>' for detailed help on a specific command.\n",
                 topic.c_str()
             ), false);
-            mLineCount += 4;
         }
     }
 }
@@ -1826,6 +1763,8 @@ void KVDebugConsole::processListCommand()
         "                      (partial name matching, case-insensitive)\n"
         "  find <name|uuid>    Select and beacon an object/avatar (shows beacon)\n"
         "                      (great for finding transparent or hard to see items)\n"
+        "  blackbox <cmd>      Frame flight recorder - captures hitches with a cause\n"
+        "                      (on, off, status, list, dump, clear)\n"
         "  tp <dest>           Teleport to location (home/back/cam/uuid/avatar name)\n"
         "                      (use positions from scan/lookat for coordinates)\n"
         "  fly [height]        Toggle flight or fly to height (fly 1000, fly down)\n"
@@ -1921,7 +1860,6 @@ void KVDebugConsole::processListCommand()
         "Refer to S24 Command Reference documentation for comprehensive guide.\n",
         false
     );
-    mLineCount += 58;
 }
 
 // S24: UUID lookup command - identify what a UUID represents
@@ -1931,7 +1869,6 @@ void KVDebugConsole::processUuidCommand(const std::string& uuid_str)
     if (!id.set(uuid_str, false)) // false = don't generate warning on parse failure
     {
         mOutput->appendText("✗ Invalid UUID format\n", false);
-        mLineCount++;
         return;
     }
 
@@ -1962,7 +1899,7 @@ void KVDebugConsole::processUuidCommand(const std::string& uuid_str)
         if (obj && obj->isAvatar())
         {
             LLVOAvatar* avatar = (LLVOAvatar*)obj;
-            std::string av_name = avatar->getFullname();
+            std::string av_name = personLabel(id, avatar->getFullname()); // KRLV_TOUCHPOINT
             LLVector3d av_pos = avatar->getPositionGlobal();
             LLVector3d my_pos = gAgent.getPositionGlobal();
             F64 distance = dist_vec(av_pos, my_pos);
@@ -1979,6 +1916,11 @@ void KVDebugConsole::processUuidCommand(const std::string& uuid_str)
         LLAvatarName av_name;
         if (LLAvatarNameCache::get(id, &av_name))
         {
+            if (hiddenPerson(id)) // KRLV_TOUCHPOINT
+            {
+                printError(std::string(RESTRICTED_BY) + "names are hidden.\n");
+                return;
+            }
             result = llformat("✓ AVATAR: \"%s\"\n  Username: %s\n  (not currently in scene)\n", 
                 av_name.getDisplayName().c_str(),
                 av_name.getUserName().c_str());
@@ -2048,7 +1990,8 @@ void KVDebugConsole::processUuidCommand(const std::string& uuid_str)
         LLViewerInventoryItem* item = gInventory.getItem(id);
         if (item)
         {
-            std::string item_name = item->getName();
+            // KRLV_TOUCHPOINT: @showinv
+            std::string item_name = gKRlv.isRestricted("showinv") ? std::string("(hidden)") : item->getName();
             std::string type_name = LLInventoryType::lookupHumanReadable(item->getInventoryType());
 
             result = llformat("✓ INVENTORY ITEM: \"%s\"\n  Type: %s\n", 
@@ -2075,11 +2018,53 @@ void KVDebugConsole::processUuidCommand(const std::string& uuid_str)
     }
 
     mOutput->appendText(result, false);
-    mLineCount++;
 }
 
 // S24: Scan command - radar functionality for nearby avatars
 // Lists all avatars currently rendered in the scene with distance and UUID
+void KVDebugConsole::processBlackboxCommand(const std::string& args)
+{
+    std::string sub = args;
+    LLStringUtil::trim(sub);
+    LLStringUtil::toLower(sub);
+
+    if (sub == "on")
+    {
+        gSavedSettings.setBOOL("KVBlackboxEnabled", true);
+        printSuccess("Blackbox recording ON (hitch floor and multiplier: KVBlackboxHitchFloorMs / KVBlackboxHitchMultiplier).\n");
+    }
+    else if (sub == "off")
+    {
+        gSavedSettings.setBOOL("KVBlackboxEnabled", false);
+        printSuccess("Blackbox recording OFF - buffers freed.\n");
+    }
+    else if (sub == "status" || sub.empty())
+    {
+        printNormal(KVBlackbox::status());
+    }
+    else if (sub == "list")
+    {
+        printNormal(KVBlackbox::phaseList());
+    }
+    else if (sub == "events")
+    {
+        printNormal(KVBlackbox::events());
+    }
+    else if (sub == "dump")
+    {
+        printNormal(KVBlackbox::dump());
+    }
+    else if (sub == "clear")
+    {
+        KVBlackbox::clear();
+        printSuccess("Blackbox frames and hitches cleared.\n");
+    }
+    else
+    {
+        printError("Usage: blackbox on|off|status|list|events|dump|clear\n");
+    }
+}
+
 void KVDebugConsole::processScanCommand(const std::string& args)
 {
     // S24: Parse optional range argument (defaults to unlimited)
@@ -2091,7 +2076,6 @@ void KVDebugConsole::processScanCommand(const std::string& args)
         if (max_range < 0.0)
         {
             mOutput->appendText("✗ Invalid range. Use positive number or omit for unlimited.\n", false);
-            mLineCount++;
             return;
         }
     }
@@ -2099,7 +2083,6 @@ void KVDebugConsole::processScanCommand(const std::string& args)
     // S24: Server name cache foible - first scan primes UUID->name cache, second scan shows names
     // Solution: Do silent pre-scan, wait 1 sec for server name resolution, then display results
     mOutput->appendText("Scanning avatars...\n", false);
-    mLineCount++;
 
     // S24: Silent pre-scan to prime the name cache
     uuid_vec_t priming_ids;
@@ -2127,6 +2110,13 @@ void KVDebugConsole::processScanCommand(const std::string& args)
 // S24: Helper - performs the actual scan and displays results (after name cache primed)
 void KVDebugConsole::performScanDisplay(F64 max_range)
 {
+    // KRLV_TOUCHPOINT: @shownearby - no list of who is around
+    if (KRlv::isNearbyNameHidden())
+    {
+        printError(std::string(RESTRICTED_BY) + "you may not see who is nearby.\n");
+        return;
+    }
+
     // S24: Collect all avatars currently in scene using the proper LLWorld API
     // This is the same method used by minimap and nearby people floater
     uuid_vec_t avatar_ids;
@@ -2173,7 +2163,6 @@ void KVDebugConsole::performScanDisplay(F64 max_range)
         {
             mOutput->appendText("No avatars currently in scene (you may be alone)\n", false);
         }
-        mLineCount++;
     }
     else
     {
@@ -2198,7 +2187,6 @@ void KVDebugConsole::performScanDisplay(F64 max_range)
             );
         }
         mOutput->appendText(header, false);
-        mLineCount += 3;
 
         // Column headers
         mOutput->appendText(
@@ -2207,7 +2195,6 @@ void KVDebugConsole::performScanDisplay(F64 max_range)
             "--------  --------------------------------  ------------------------------------\n",
             false
         );
-        mLineCount += 3;
 
         // S24: Display each avatar with formatting
         // Format: Distance (right-aligned), Name (left-aligned, truncated), UUID
@@ -2236,15 +2223,22 @@ void KVDebugConsole::performScanDisplay(F64 max_range)
                 display_name = display_name.substr(0, 29) + "...";
             }
 
+            // KRLV_TOUCHPOINT: @shownames - neither the name nor the ID that would give it
+            std::string shown_id = av_info.id.asString();
+            if (hiddenPerson(av_info.id))
+            {
+                display_name = "(name hidden)";
+                shown_id = "(hidden)";
+            }
+
             // Format line with proper alignment
             std::string line = llformat("%6.1fm  %-32s  %s\n",
                 av_info.distance,
                 display_name.c_str(),
-                av_info.id.asString().c_str()
+                shown_id.c_str()
             );
 
             mOutput->appendText(line, false);
-            mLineCount++;
             displayed_count++;
         }
 
@@ -2253,20 +2247,25 @@ void KVDebugConsole::performScanDisplay(F64 max_range)
             llformat("\nTotal: %d avatar(s)\n", (int)avatars.size()),
             false
         );
-        mLineCount += 2;
     }
 }
 
 // S24: Lookat command - focus camera on avatar or object
 void KVDebugConsole::processLookatCommand(const std::string& args)
 {
+    // KRLV_TOUCHPOINT: @camunlock
+    if (gKRlv.isRestricted("camunlock"))
+    {
+        printError(std::string(RESTRICTED_BY) + "the camera is locked.\n");
+        return;
+    }
+
     std::string search = args;
     LLStringUtil::trim(search);
 
     if (search.empty())
     {
         mOutput->appendText("Usage: lookat <name|uuid>\n", false);
-        mLineCount++;
         return;
     }
 
@@ -2286,7 +2285,7 @@ void KVDebugConsole::processLookatCommand(const std::string& args)
             if (target_obj->isAvatar())
             {
                 LLVOAvatar* avatar = (LLVOAvatar*)target_obj;
-                target_name = avatar->getFullname();
+                target_name = personLabel(avatar->getID(), avatar->getFullname());
             }
             else
             {
@@ -2310,6 +2309,7 @@ void KVDebugConsole::processLookatCommand(const std::string& args)
             {
                 LLVOAvatar* avatar = (LLVOAvatar*)obj;
                 if (avatar->isSelf()) continue;
+                if (hiddenPerson(avatar->getID())) continue; // KRLV_TOUCHPOINT
 
                 std::string av_name = avatar->getFullname();
                 std::string av_name_lower = av_name;
@@ -2331,7 +2331,6 @@ void KVDebugConsole::processLookatCommand(const std::string& args)
     {
         mOutput->appendText(llformat("✗ Could not find '%s' in scene\n", search.c_str()), false);
         mOutput->appendText("  Tip: Target must be within draw distance or use UUID\n", false);
-        mLineCount += 2;
         return;
     }
 
@@ -2360,7 +2359,6 @@ void KVDebugConsole::processLookatCommand(const std::string& args)
         mOutput->appendText("  Solutions:\n", false);
         mOutput->appendText(llformat("    • set RenderFarClip %.0f (increase draw distance)\n", original_distance + 50.0), false);
         mOutput->appendText(llformat("    • tp %s (teleport closer first)\n", target_name.c_str()), false);
-        mLineCount += 6;
         return;
     }
 
@@ -2405,13 +2403,11 @@ void KVDebugConsole::processLookatCommand(const std::string& args)
         mOutput->appendText(llformat("  Distance: %.1fm (camera cannot reach)\n", original_distance), false);
         mOutput->appendText("  Solution: Use 'tp' to get closer:\n", false);
         mOutput->appendText(llformat("    tp %s\n", target_id.asString().c_str()), false);
-        mLineCount += 4;
     }
     else
     {
         mOutput->appendText(llformat("✓ Camera focused on: %s\n", target_name.c_str()), false);
         mOutput->appendText(llformat("  Distance: %.1fm → %.1fm (zoomed)\n", original_distance, zoom_distance), false);
-        mLineCount += 2;
     }
 }
 
@@ -2424,7 +2420,6 @@ void KVDebugConsole::processFindCommand(const std::string& args)
     if (search.empty())
     {
         mOutput->appendText("Usage: find <name|uuid> or 'find clear' to remove beacon\n", false);
-        mLineCount++;
         return;
     }
 
@@ -2437,12 +2432,10 @@ void KVDebugConsole::processFindCommand(const std::string& args)
         {
             clearBeacon();
             mOutput->appendText("✓ Beacon cleared\n", false);
-            mLineCount++;
         }
         else
         {
             mOutput->appendText("No active beacon to clear\n", false);
-            mLineCount++;
         }
         return;
     }
@@ -2463,7 +2456,7 @@ void KVDebugConsole::processFindCommand(const std::string& args)
             if (target_obj->isAvatar())
             {
                 LLVOAvatar* avatar = (LLVOAvatar*)target_obj;
-                target_name = avatar->getFullname();
+                target_name = personLabel(avatar->getID(), avatar->getFullname());
             }
             else
             {
@@ -2485,6 +2478,7 @@ void KVDebugConsole::processFindCommand(const std::string& args)
             {
                 LLVOAvatar* avatar = (LLVOAvatar*)obj;
                 if (avatar->isSelf()) continue;
+                if (hiddenPerson(avatar->getID())) continue; // KRLV_TOUCHPOINT
 
                 std::string av_name = avatar->getFullname();
                 std::string av_name_lower = av_name;
@@ -2499,6 +2493,13 @@ void KVDebugConsole::processFindCommand(const std::string& args)
                 }
             }
         }
+    }
+
+    // KRLV_TOUCHPOINT: @shownearby - no pointing people out
+    if (KRlv::isNearbyNameHidden() && (!target_obj || target_obj->isAvatar()))
+    {
+        printError(std::string(RESTRICTED_BY) + "you may not locate people.\n");
+        return;
     }
 
     if (!target_obj)
@@ -2534,6 +2535,7 @@ void KVDebugConsole::processFindCommand(const std::string& args)
                     {
                         target_name = "[" + target_id.asString().substr(0, 8) + "...]";
                     }
+                    target_name = personLabel(target_id, target_name); // KRLV_TOUCHPOINT
                     break;
                 }
             }
@@ -2543,7 +2545,6 @@ void KVDebugConsole::processFindCommand(const std::string& args)
         {
             mOutput->appendText(llformat("✗ Could not find '%s' in scene or world\n", search.c_str()), false);
             mOutput->appendText("  Tip: Use UUID for avatars, or they may be offline/out of range\n", false);
-            mLineCount += 2;
             return;
         }
 
@@ -2566,7 +2567,6 @@ void KVDebugConsole::processFindCommand(const std::string& args)
         mOutput->appendText(llformat("  Distance: %.1fm\n", distance), false);
         mOutput->appendText("  Note: Magenta beacon pillar visible (like sound/light beacons)\n", false);
         mOutput->appendText("  Type 'find clear' to remove beacon\n", false);
-        mLineCount += 5;
         return;
     }
 
@@ -2611,7 +2611,6 @@ void KVDebugConsole::processFindCommand(const std::string& args)
     }
 
     mOutput->appendText("  Type 'find clear' to remove beacon\n", false);
-    mLineCount += 5;
 }
 
 // S24: TP command - teleport to home/back/uuid/avatar
@@ -2624,16 +2623,23 @@ void KVDebugConsole::processTpCommand(const std::string& args)
     if (dest.empty())
     {
         mOutput->appendText("Usage: tp <home|back|cam|uuid|name>\n", false);
-        mLineCount++;
         return;
     }
 
     // Handle special destinations
+    // KRLV_TOUCHPOINT: @tplm / @tploc - the agent refuses these too; this says so
+    const bool to_home = dest == "home";
+    const bool to_back = dest == "back" || dest == "last";
+    if (to_home ? gKRlv.isRestricted("tplm") : (gKRlv.isRestricted("tploc") || (to_back && gKRlv.isRestricted("tplm"))))
+    {
+        printError(std::string(RESTRICTED_BY) + "that teleport is not allowed.\n");
+        return;
+    }
+
     if (dest == "home")
     {
         gAgent.teleportHome();
         mOutput->appendText("✓ Teleporting home...\n", false);
-        mLineCount++;
         return;
     }
     else if (dest == "back" || dest == "last")
@@ -2642,13 +2648,11 @@ void KVDebugConsole::processTpCommand(const std::string& args)
         if (hist->isEmpty())
         {
             mOutput->appendText("✗ No teleport history available\n", false);
-            mLineCount++;
             return;
         }
 
         hist->goBack();
         mOutput->appendText("✓ Teleporting to previous location...\n", false);
-        mLineCount++;
         return;
     }
     else if (dest == "cam" || dest == "camera")
@@ -2658,13 +2662,22 @@ void KVDebugConsole::processTpCommand(const std::string& args)
         LLVector3d my_pos = gAgent.getPositionGlobal();
         F64 distance = dist_vec(camera_pos, my_pos);
 
+        F32 max_local = 0.f; // KRLV_TOUCHPOINT: @tplocal
+        if (KRlv::getLocalTeleportDistanceLimit(max_local) && distance > max_local)
+        {
+            printError(std::string(RESTRICTED_BY) + "that is further than you may teleport.\n");
+            return;
+        }
+
         gAgent.teleportViaLocation(camera_pos);
 
         mOutput->appendText("✓ Teleporting to camera position...\n", false);
-        mOutput->appendText(llformat("  Coordinates: %.1f, %.1f, %.1f\n", 
-                                     camera_pos.mdV[VX], camera_pos.mdV[VY], camera_pos.mdV[VZ]), false);
+        if (!locationHidden()) // KRLV_TOUCHPOINT: @showloc
+        {
+            mOutput->appendText(llformat("  Coordinates: %.1f, %.1f, %.1f\n",
+                                         camera_pos.mdV[VX], camera_pos.mdV[VY], camera_pos.mdV[VZ]), false);
+        }
         mOutput->appendText(llformat("  Distance: %.1fm\n", distance), false);
-        mLineCount += 3;
         return;
     }
 
@@ -2686,7 +2699,7 @@ void KVDebugConsole::processTpCommand(const std::string& args)
             if (target_obj->isAvatar())
             {
                 LLVOAvatar* avatar = (LLVOAvatar*)target_obj;
-                target_name = avatar->getFullname();
+                target_name = personLabel(avatar->getID(), avatar->getFullname());
             }
             else
             {
@@ -2707,6 +2720,7 @@ void KVDebugConsole::processTpCommand(const std::string& args)
             {
                 LLVOAvatar* avatar = (LLVOAvatar*)obj;
                 if (avatar->isSelf()) continue;
+                if (hiddenPerson(avatar->getID())) continue; // KRLV_TOUCHPOINT
 
                 std::string av_name = avatar->getFullname();
                 std::string av_name_lower = av_name;
@@ -2728,7 +2742,6 @@ void KVDebugConsole::processTpCommand(const std::string& args)
     {
         mOutput->appendText(llformat("✗ Could not find '%s' in scene\n", dest.c_str()), false);
         mOutput->appendText("  Tip: Use 'home', 'back', avatar name, or UUID\n", false);
-        mLineCount += 2;
         return;
     }
 
@@ -2736,14 +2749,23 @@ void KVDebugConsole::processTpCommand(const std::string& args)
     LLVector3d my_pos = gAgent.getPositionGlobal();
     F64 distance = dist_vec(target_pos, my_pos);
 
+    F32 max_local = 0.f; // KRLV_TOUCHPOINT: @tplocal
+    if (KRlv::getLocalTeleportDistanceLimit(max_local) && distance > max_local)
+    {
+        printError(std::string(RESTRICTED_BY) + "that is further than you may teleport.\n");
+        return;
+    }
+
     // Teleport to the target location
     gAgent.teleportViaLocation(target_pos);
 
     mOutput->appendText(llformat("✓ Teleporting to: %s\n", target_name.c_str()), false);
-    mOutput->appendText(llformat("  Coordinates: %.1f, %.1f, %.1f\n", 
-                                 target_pos.mdV[VX], target_pos.mdV[VY], target_pos.mdV[VZ]), false);
+    if (!locationHidden()) // KRLV_TOUCHPOINT: @showloc
+    {
+        mOutput->appendText(llformat("  Coordinates: %.1f, %.1f, %.1f\n",
+                                     target_pos.mdV[VX], target_pos.mdV[VY], target_pos.mdV[VZ]), false);
+    }
     mOutput->appendText(llformat("  Distance: %.1fm\n", distance), false);
-    mLineCount += 3;
 }
 
 // S24: Fly command - flight mode control and vertical positioning
@@ -2752,6 +2774,13 @@ void KVDebugConsole::processFlyCommand(const std::string& args)
     std::string param = args;
     LLStringUtil::trim(param);
     LLStringUtil::toLower(param);
+
+    // KRLV_TOUCHPOINT: @fly - turning flight off stays possible
+    if (gKRlv.isRestricted("fly") && !(param.empty() && gAgent.getFlying()))
+    {
+        printError(std::string(RESTRICTED_BY) + "you may not fly.\n");
+        return;
+    }
 
     // No argument - toggle flight mode
     if (param.empty())
@@ -2820,7 +2849,6 @@ void KVDebugConsole::processFlyCommand(const std::string& args)
                               use_fast_mode ? " [TURBO]" : ""));
         mOutput->appendText(llformat("  Target altitude: %.1fm\n", target_pos.mdV[VZ]), false);
         mOutput->appendText(llformat("  Descent: %.1fm\n", descent), false);
-        mLineCount += 3;
         return;
     }
 
@@ -2853,7 +2881,6 @@ void KVDebugConsole::processFlyCommand(const std::string& args)
         mOutput->appendText("  fly 1000 --fast        Fly to z=1000m with turbo\n", false);
         mOutput->appendText("  fly 50                 Fly to altitude z=50m\n", false);
         mOutput->appendText("  fly down               Land at ground level\n", false);
-        mLineCount += 11;
         return;
     }
 
@@ -2880,7 +2907,6 @@ void KVDebugConsole::processFlyCommand(const std::string& args)
                               target_pos.mdV[VZ], ground_height));
         mOutput->appendText("  Adjusting to ground level + 0.5m for safety\n", false);
         target_pos.mdV[VZ] = ground_height + 0.5;
-        mLineCount += 2;
     }
 
     // Uses LLAgent::startAutoPilotGlobal() rather than teleport (hits parcel
@@ -2892,7 +2918,6 @@ void KVDebugConsole::processFlyCommand(const std::string& args)
     {
         gAgent.setFlying(true);
         printInfo("  Enabling flight mode...\n");
-        mLineCount++;
     }
 
     // AGENT_CONTROL_FAST_* flags don't affect autopilot speed. Autopilot's
@@ -2920,7 +2945,6 @@ void KVDebugConsole::processFlyCommand(const std::string& args)
     mOutput->appendText(llformat("  Target altitude:  %.1fm\n", target_pos.mdV[VZ]), false);
     F64 vertical_change = target_pos.mdV[VZ] - current_pos.mdV[VZ];
     mOutput->appendText(llformat("  Vertical change:  %+.1fm\n", vertical_change), false);
-    mLineCount += 4;
 }
 
 // KRLV_TOUCHPOINT: thin passthrough into indra/krlv - see krlv/README.md.
@@ -2973,12 +2997,10 @@ void KVDebugConsole::processGetCommand(const std::string& args)
         if (collector.matches.empty())
         {
             mOutput->appendText(llformat("✗ No settings found matching '%s'\n", search.c_str()), false);
-            mLineCount++;
         }
         else
         {
             mOutput->appendText(llformat("Found %d setting(s) matching '%s':\n", collector.matches.size(), search.c_str()), false);
-            mLineCount++;
 
             // Limit output to first 50 matches to prevent spam
             S32 display_count = llmin((S32)collector.matches.size(), 50);
@@ -3028,14 +3050,12 @@ void KVDebugConsole::processGetCommand(const std::string& args)
 
                     mOutput->appendText(llformat("  [%s] %s = %s\n", 
                         type_str.c_str(), collector.matches[i].c_str(), value_str.c_str()), false);
-                    mLineCount++;
                 }
             }
 
             if (collector.matches.size() > 50)
             {
                 mOutput->appendText(llformat("  ... and %d more (output limited)\n", collector.matches.size() - 50), false);
-                mLineCount++;
             }
         }
     }
@@ -3047,7 +3067,6 @@ void KVDebugConsole::processGetCommand(const std::string& args)
         if (!control)
         {
             mOutput->appendText(llformat("✗ Setting '%s' not found\n", search.c_str()), false);
-            mLineCount++;
             return;
         }
 
@@ -3105,7 +3124,6 @@ void KVDebugConsole::processGetCommand(const std::string& args)
         }
 
         mOutput->appendText(output, false);
-        mLineCount += (comment.empty() ? 3 : 4);
     }
 }
 
@@ -3118,7 +3136,6 @@ void KVDebugConsole::processSetCommand(const std::string& args)
     if (space_pos == std::string::npos)
     {
         mOutput->appendText("✗ Usage: set <setting_name> <value>\n", false);
-        mLineCount++;
         return;
     }
 
@@ -3132,7 +3149,6 @@ void KVDebugConsole::processSetCommand(const std::string& args)
     if (value_str.empty())
     {
         mOutput->appendText("✗ No value specified\n", false);
-        mLineCount++;
         return;
     }
 
@@ -3141,7 +3157,15 @@ void KVDebugConsole::processSetCommand(const std::string& args)
     if (!control)
     {
         mOutput->appendText(llformat("✗ Setting '%s' not found\n", setting_name.c_str()), false);
-        mLineCount++;
+        return;
+    }
+
+    // KRLV_TOUCHPOINT: @setdebug=n, as in the Debug Settings window
+    if (gKRlv.isRestricted("setdebug") && gKRlv.isDebugSettingProtected(control->getName()))
+    {
+        KRlv::sendOwnerNotice(KRlv::KRlvNoticeKind::Settings,
+            "KRLV: an edit to protected setting " + std::string(control->getName()) + " was refused.");
+        printError(std::string(RESTRICTED_BY) + "that setting is protected.\n");
         return;
     }
 
@@ -3266,13 +3290,11 @@ void KVDebugConsole::processSetCommand(const std::string& args)
 
         mOutput->appendText(llformat("✓ '%s' changed: %s → %s\n", 
             setting_name.c_str(), old_value.c_str(), new_value.c_str()), false);
-        mLineCount++;
     }
     else
     {
         mOutput->appendText(llformat("✗ Failed to set '%s': %s\n", 
             setting_name.c_str(), error_msg.c_str()), false);
-        mLineCount++;
     }
 }
 
@@ -3331,7 +3353,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             {"inspect", "Inspect Object"},
             {"inventory", "Inventory"},
             {"joystick", "Joystick Configuration"},
-            {"lag_meter", "Lag Meter"},
             {"land_holdings", "My Land"},
             {"map", "Mini Map"},
             {"marketplace_listings", "Marketplace Listings"},
@@ -3346,7 +3367,7 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             {"pathfinding_characters", "Pathfinding Characters"},
             {"pathfinding_console", "Pathfinding Console"},
             {"pathfinding_linksets", "Pathfinding Linksets"},
-            {"people", "People"},
+            {"kv_people", "People"},
             {"performance", "Performance"},
             {"places", "Places"},
             {"preferences", "Preferences"},
@@ -3362,7 +3383,7 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             {"search", "Search"},
             {"settings_debug", "Advanced Settings"},
             {"snapshot", "Snapshot"},
-            {"stats", "Statistics Bar"},
+            {"kv_stats", "Statistics"},
             {"top_objects", "Top Colliders/Scripts"},
             {"voice_controls", "Voice Controls"},
             {"voice_effect", "Voice Morph"},
@@ -3385,7 +3406,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             "COMMON FLOATERS:\n",
             false
         );
-        mLineCount += 10;
 
         for (const auto& floater : common_floaters)
         {
@@ -3397,7 +3417,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
                 status.c_str(), 
                 floater.first.c_str(), 
                 floater.second.c_str()), false);
-            mLineCount++;
         }
 
         mOutput->appendText(
@@ -3412,7 +3431,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             "      Floater names are case-sensitive.\n",
             false
         );
-        mLineCount += 9;
         return;
     }
 
@@ -3422,7 +3440,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         if (floater_name.empty())
         {
             mOutput->appendText("✗ Usage: open close <floater_name>\n", false);
-            mLineCount++;
             return;
         }
 
@@ -3430,7 +3447,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         {
             mOutput->appendText(llformat("✗ Floater '%s' is not registered\n", floater_name.c_str()), false);
             mOutput->appendText("  Use 'open list' to see available floaters\n", false);
-            mLineCount += 2;
             return;
         }
 
@@ -3443,7 +3459,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         {
             mOutput->appendText(llformat("✗ Could not close floater: %s (may not be open)\n", floater_name.c_str()), false);
         }
-        mLineCount++;
         return;
     }
 
@@ -3453,7 +3468,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         if (floater_name.empty())
         {
             mOutput->appendText("✗ Usage: open toggle <floater_name>\n", false);
-            mLineCount++;
             return;
         }
 
@@ -3461,14 +3475,12 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         {
             mOutput->appendText(llformat("✗ Floater '%s' is not registered\n", floater_name.c_str()), false);
             mOutput->appendText("  Use 'open list' to see available floaters\n", false);
-            mLineCount += 2;
             return;
         }
 
         bool visible = LLFloaterReg::toggleInstance(floater_name);
         std::string state = visible ? "opened" : "closed";
         mOutput->appendText(llformat("✓ Toggled floater: %s (%s)\n", floater_name.c_str(), state.c_str()), false);
-        mLineCount++;
         return;
     }
 
@@ -3479,7 +3491,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
     {
         mOutput->appendText("✗ Usage: open <floater_name>\n", false);
         mOutput->appendText("  Type 'open list' to see available floaters\n", false);
-        mLineCount += 2;
         return;
     }
 
@@ -3487,7 +3498,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
     {
         mOutput->appendText(llformat("✗ Floater '%s' is not registered\n", floater_name.c_str()), false);
         mOutput->appendText("  Use 'open list' to see available floaters\n", false);
-        mLineCount += 2;
         return;
     }
 
@@ -3517,22 +3527,19 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         // IM session needs a session ID - can't open without context
         mOutput->appendText("✗ 'impanel' requires an active IM session\n", false);
         mOutput->appendText("  Use the IM interface to start conversations\n", false);
-        mLineCount += 2;
         return;
     }
     else if (floater_name == "incoming_call" || floater_name == "outgoing_call")
     {
         // Voice call floaters need active call context
         mOutput->appendText(llformat("✗ '%s' requires an active voice call\n", floater_name.c_str()), false);
-        mLineCount++;
         return;
     }
-    else if (floater_name == "event" || floater_name == "classified")
+    else if (floater_name == "event")
     {
-        // Event/classified needs specific event/classified ID
-        mOutput->appendText(llformat("✗ '%s' requires a specific event/classified ID\n", floater_name.c_str()), false);
-        mOutput->appendText("  Browse events/classifieds through Search instead\n", false);
-        mLineCount += 2;
+        // Event needs a specific event ID
+        mOutput->appendText(llformat("✗ '%s' requires a specific event ID\n", floater_name.c_str()), false);
+        mOutput->appendText("  Browse events through Search instead\n", false);
         return;
     }
     else if (floater_name == "experience_profile")
@@ -3540,7 +3547,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         // Experience profile needs an experience key
         mOutput->appendText("✗ 'experience_profile' requires a specific experience ID\n", false);
         mOutput->appendText("  Browse experiences through Search instead\n", false);
-        mLineCount += 2;
         return;
     }
     else if (floater_name == "group_picker" || floater_name == "avatar_picker")
@@ -3548,7 +3554,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         // Picker dialogs need callback context
         mOutput->appendText(llformat("✗ '%s' is a selection dialog that requires callback context\n", floater_name.c_str()), false);
         mOutput->appendText("  These are used by other UI elements, not standalone\n", false);
-        mLineCount += 2;
         return;
     }
     else if (floater_name == "item_properties" || floater_name == "task_properties")
@@ -3556,7 +3561,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         // Properties dialogs need an item/object ID
         mOutput->appendText(llformat("✗ '%s' requires a specific inventory item or object\n", floater_name.c_str()), false);
         mOutput->appendText("  Right-click items in inventory to view properties\n", false);
-        mLineCount += 2;
         return;
     }
     else if (floater_name.find("preview_") == 0)
@@ -3564,7 +3568,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         // Preview floaters need asset IDs
         mOutput->appendText(llformat("✗ '%s' requires a specific asset to preview\n", floater_name.c_str()), false);
         mOutput->appendText("  Double-click items in inventory to preview them\n", false);
-        mLineCount += 2;
         return;
     }
     else if (floater_name.find("upload_") == 0)
@@ -3572,7 +3575,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         // Upload floaters need file context
         mOutput->appendText(llformat("✗ '%s' requires a file to upload\n", floater_name.c_str()), false);
         mOutput->appendText("  Use Build > Upload menu instead\n", false);
-        mLineCount += 2;
         return;
     }
     else if (floater_name == "inspect" || floater_name == "openobject")
@@ -3580,7 +3582,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         // Inspect/open needs selected object
         mOutput->appendText(llformat("✗ '%s' requires an object selection\n", floater_name.c_str()), false);
         mOutput->appendText("  Select an object first, then use this floater\n", false);
-        mLineCount += 2;
         return;
     }
 
@@ -3593,9 +3594,7 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
     {
         mOutput->appendText(llformat("✗ Failed to open floater: %s\n", floater_name.c_str()), false);
         mOutput->appendText("  Floater may require specific state or permissions\n", false);
-        mLineCount++;
     }
-    mLineCount++;
 }
 
 // S24: Shutdown command - clean viewer exit without prompts
@@ -3612,12 +3611,10 @@ void KVDebugConsole::processShutdownCommand(const std::string& args)
         {
             sShutdownTimer.active = false;
             mOutput->appendText("✓ Shutdown timer cancelled\n", false);
-            mLineCount++;
         }
         else
         {
             mOutput->appendText("✗ No shutdown timer is active\n", false);
-            mLineCount++;
         }
         return;
     }
@@ -3627,7 +3624,6 @@ void KVDebugConsole::processShutdownCommand(const std::string& args)
         // requestQuit() (not forceQuit()) so logout/metrics still happen;
         // bypasses userQuit()'s confirmation dialog.
         mOutput->appendText("✓ Shutting down viewer now...\n", false);
-        mLineCount++;
 
         LLAppViewer::instance()->requestQuit();
         return;
@@ -3642,7 +3638,6 @@ void KVDebugConsole::processShutdownCommand(const std::string& args)
         mOutput->appendText("  Example: shutdown 30      (quit in 30 seconds)\n", false);
         mOutput->appendText("           shutdown now     (quit immediately)\n", false);
         mOutput->appendText("           shutdown cancel  (abort scheduled shutdown)\n", false);
-        mLineCount += 4;
         return;
     }
 
@@ -3653,7 +3648,6 @@ void KVDebugConsole::processShutdownCommand(const std::string& args)
 
     mOutput->appendText(llformat("✓ Shutdown scheduled in %.1f seconds\n", seconds), false);
     mOutput->appendText("  Type 'shutdown cancel' to abort\n", false);
-    mLineCount += 2;
 }
 
 // S24: Check shutdown timer - called each frame
@@ -3672,7 +3666,6 @@ void KVDebugConsole::checkShutdownTimer()
         if (sInstance && sInstance->mOutput)
         {
             sInstance->mOutput->appendText("✓ Shutdown timer expired - exiting viewer...\n", false);
-            sInstance->mLineCount++;
         }
 
         sShutdownTimer.active = false;
@@ -3688,7 +3681,6 @@ void KVDebugConsole::checkShutdownTimer()
         if (sInstance && sInstance->mOutput)
         {
             sInstance->mOutput->appendText("⚠ Viewer will shut down in 10 seconds\n", false);
-            sInstance->mLineCount++;
         }
     }
     else if (remaining <= 5.0f && last_warning_time > 5.0f)
@@ -3696,7 +3688,6 @@ void KVDebugConsole::checkShutdownTimer()
         if (sInstance && sInstance->mOutput)
         {
             sInstance->mOutput->appendText("⚠ Viewer will shut down in 5 seconds\n", false);
-            sInstance->mLineCount++;
         }
     }
     else if (remaining <= 3.0f && last_warning_time > 3.0f)
@@ -3704,7 +3695,6 @@ void KVDebugConsole::checkShutdownTimer()
         if (sInstance && sInstance->mOutput)
         {
             sInstance->mOutput->appendText("⚠ Viewer will shut down in 3 seconds\n", false);
-            sInstance->mLineCount++;
         }
     }
 
@@ -3720,7 +3710,6 @@ void KVDebugConsole::processCalcCommand(const std::string& expression)
     if (expr.empty())
     {
         mOutput->appendText("✗ Empty expression\n", false);
-        mLineCount++;
         return;
     }
 
@@ -3736,17 +3725,14 @@ void KVDebugConsole::processCalcCommand(const std::string& expression)
         {
             mOutput->appendText(llformat("✗ Unexpected character at position %d: '%c'\n", 
                 (int)pos, expr[pos]), false);
-            mLineCount++;
             return;
         }
 
         mOutput->appendText(llformat("= %.6f\n", result), false);
-        mLineCount++;
     }
     catch (const std::exception& e)
     {
         mOutput->appendText(llformat("✗ Calculation error: %s\n", e.what()), false);
-        mLineCount++;
     }
 }
 
@@ -3888,7 +3874,6 @@ void KVDebugConsole::processTimeCommand()
 
     mOutput->appendText(llformat("SL Time:    %s\n", sl_buffer), false);
     mOutput->appendText(llformat("Local Time: %s\n", local_buffer), false);
-    mLineCount += 2;
 }
 
 // S24: Uptime command - show how long the viewer has been running
@@ -3925,7 +3910,6 @@ void KVDebugConsole::processUptimeCommand()
         uptime_str = llformat("%d second%s", seconds, (seconds == 1) ? "" : "s");
 
     mOutput->appendText(llformat("✓ Viewer uptime: %s\n", uptime_str.c_str()), false);
-    mLineCount++;
 }
 
 // S24: Version command - display viewer version and build information
@@ -3969,7 +3953,6 @@ void KVDebugConsole::processVersionCommand()
     mOutput->appendText(llformat("Platform:       %s\n", platform_info.c_str()), false);
     mOutput->appendText("\n", false);
 
-    mLineCount += 12;
 }
 
 // S24: MOTD command - display message of the day from login
@@ -3988,7 +3971,6 @@ void KVDebugConsole::processMotdCommand()
     {
         printWarning("No message of the day available.\n");
         printInfo("MOTD is captured at login and may not be available if viewer was not restarted.\n\n");
-        mLineCount += 7;
     }
     else
     {
@@ -4021,15 +4003,11 @@ void KVDebugConsole::processMotdCommand()
         // If URL found, display it separately
         if (!url_found.empty())
         {
-            LLStyle::Params style;
-            style.color = LLColor4::cyan;
             mOutput->appendText("URL: ", false);
-            mOutput->appendText(url_found + "\n\n", false, style);
-            mLineCount += 7;
+            mOutput->write(KVConsoleText::K_COMMAND, url_found + "\n\n");
         }
         else
         {
-            mLineCount += 6;
         }
     }
 }
@@ -4060,7 +4038,6 @@ void KVDebugConsole::processWebCommand(const std::string& url)
     {
         printError(llformat("✗ Invalid URL protocol: %s\n", url_to_open.c_str()));
         printWarning("Supported protocols: http://, https://, ftp://\n\n");
-        mLineCount += 3;
         return;
     }
 
@@ -4069,7 +4046,6 @@ void KVDebugConsole::processWebCommand(const std::string& url)
 
     printSuccess(llformat("✓ Opening URL: %s\n", url_to_open.c_str()));
     printInfo("URL opened in browser (respects Preferences > Web browser setting)\n\n");
-    mLineCount += 3;
 }
 
 // S24: Top command - display ranked objects by various metrics
@@ -4111,15 +4087,13 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         mOutput->appendText("  -n, --limit N    Show top N results (default: 10, max: 50)\n\n", false);
 
         printInfo("EXAMPLES:\n");
-        LLStyle::Params example_style;
-        example_style.color = LLColor4::cyan;
-        mOutput->appendText("  top scripts -p -s\n", false, example_style);
+        mOutput->write(KVConsoleText::K_COMMAND, "  top scripts -p -s\n");
         mOutput->appendText("    → Your scripted objects in your parcel\n\n", false);
-        mOutput->appendText("  top cost -r --limit 20\n", false, example_style);
+        mOutput->write(KVConsoleText::K_COMMAND, "  top cost -r --limit 20\n");
         mOutput->appendText("    → Top 20 highest-cost objects in region\n\n", false);
-        mOutput->appendText("  top physics -p -g\n", false, example_style);
+        mOutput->write(KVConsoleText::K_COMMAND, "  top physics -p -g\n");
         mOutput->appendText("    → Group-owned objects by physics cost in parcel\n\n", false);
-        mOutput->appendText("  top scripts -o aaaabbbb-1234-5678-90ab-cdef12345678\n", false, example_style);
+        mOutput->write(KVConsoleText::K_COMMAND, "  top scripts -o aaaabbbb-1234-5678-90ab-cdef12345678\n");
         mOutput->appendText("    → All scripted objects owned by specific UUID\n\n", false);
 
         printInfo("NOTES:\n");
@@ -4127,7 +4101,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         mOutput->appendText("  • Use 'find <uuid>' to locate/beacon any listed object\n", false);
         mOutput->appendText("  • Attachments are always excluded\n\n", false);
 
-        mLineCount += 38;
         return;
     }
 
@@ -4182,7 +4155,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
                 if (i + 1 >= tokens.size())
                 {
                     printError("✗ -o/--owner requires a UUID argument\n\n");
-                    mLineCount += 2;
                     return;
                 }
                 ++i;
@@ -4190,7 +4162,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
                 if (filter_owner.isNull())
                 {
                     printError(llformat("✗ Invalid UUID: %s\n\n", tokens[i].c_str()));
-                    mLineCount += 2;
                     return;
                 }
             }
@@ -4200,7 +4171,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
                 if (i + 1 >= tokens.size())
                 {
                     printError("✗ -n/--limit requires a number argument\n\n");
-                    mLineCount += 2;
                     return;
                 }
                 ++i;
@@ -4208,7 +4178,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
                 if (limit < 1 || limit > 50)
                 {
                     printError("✗ Limit must be between 1 and 50\n\n");
-                    mLineCount += 2;
                     return;
                 }
             }
@@ -4216,7 +4185,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
             {
                 printError(llformat("✗ Unknown flag: %s\n", arg.c_str()));
                 printInfo("Use 'top --help' for usage information\n\n");
-                mLineCount += 3;
                 return;
             }
         }
@@ -4268,7 +4236,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
     {
         printError(llformat("✗ Unknown sort mode: %s\n", mode.c_str()));
         printInfo("Use 'top --help' for usage information\n\n");
-        mLineCount += 3;
         return;
     }
 
@@ -4282,7 +4249,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         if (!current_region)
         {
             printError("✗ Could not determine current region\n\n");
-            mLineCount += 2;
             return;
         }
     }
@@ -4293,7 +4259,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         if (!current_region)
         {
             printError("✗ Could not determine current region\n\n");
-            mLineCount += 2;
             return;
         }
 
@@ -4301,7 +4266,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         if (!current_parcel)
         {
             printError("✗ Could not determine current parcel\n\n");
-            mLineCount += 2;
             return;
         }
     }
@@ -4436,7 +4400,7 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         llformat("║  TOP OBJECTS - %-55s ║\n", mode_name.c_str()),
         false
     );
-    if (parcel_only && current_parcel)
+    if (parcel_only && current_parcel && !locationHidden()) // KRLV_TOUCHPOINT: @showloc
     {
         std::string parcel_name = LLViewerParcelMgr::getInstance()->getAgentParcelName();
         if (parcel_name.length() > 55)
@@ -4448,7 +4412,7 @@ void KVDebugConsole::processTopCommand(const std::string& args)
             false
         );
     }
-    else if (region_only && current_region)
+    else if (region_only && current_region && !locationHidden())
     {
         std::string region_name = current_region->getName();
         if (region_name.length() > 55)
@@ -4469,7 +4433,6 @@ void KVDebugConsole::processTopCommand(const std::string& args)
     {
         printWarning("No objects found matching criteria.\n");
         printInfo("Note: Objects must have cost data calculated by server.\n\n");
-        mLineCount += (parcel_only || region_only) ? 7 : 6;
         return;
     }
 
@@ -4519,13 +4482,9 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         F32 distance = (F32)dist_vec(my_pos, m.global_pos);
 
         // Rank number
-        LLStyle::Params rank_style;
-        rank_style.color = LLColor4::cyan;
-        mOutput->appendText(llformat("%2d. ", i + 1), false, rank_style);
+        mOutput->write(KVConsoleText::K_COMMAND, llformat("%2d. ", i + 1));
 
         // Metric value
-        LLStyle::Params value_style;
-        value_style.color = (i < 3) ? LLColor4::yellow : LLColor4::white;  // Highlight top 3
 
         std::string value_str;
         switch (sort_mode)
@@ -4547,7 +4506,7 @@ void KVDebugConsole::processTopCommand(const std::string& args)
                 break;
         }
 
-        mOutput->appendText(llformat("%-22s", value_str.c_str()), false, value_style);
+        mOutput->write((i < 3) ? KVConsoleText::K_WARN : KVConsoleText::K_NORMAL, llformat("%-22s", value_str.c_str()));
 
         // Distance
         mOutput->appendText(llformat(" @ %6.1fm", distance), false);
@@ -4555,22 +4514,17 @@ void KVDebugConsole::processTopCommand(const std::string& args)
         // Script tag
         if (m.is_scripted)
         {
-            LLStyle::Params script_style;
-            script_style.color = LLColor4::green;
-            mOutput->appendText(" [SCRIPT]", false, script_style);
+            mOutput->write(KVConsoleText::K_GOOD, " [SCRIPT]");
         }
 
         mOutput->appendText("\n", false);
 
         // UUID on second line (indented, grey)
-        LLStyle::Params uuid_style;
-        uuid_style.color = LLColor4::grey;
-        mOutput->appendText(llformat("     %s\n", m.id.asString().c_str()), false, uuid_style);
+        mOutput->write(KVConsoleText::K_LOG, llformat("     %s\n", m.id.asString().c_str()));
     }
 
     mOutput->appendText("\n", false);
     printInfo("TIP: Use 'find <uuid>' to locate/beacon any object\n\n");
-    mLineCount += ((parcel_only || region_only) ? 8 : 7) + (count * 2) + 2;
 }
 
 // S24: Whois command - look up avatar profile information
@@ -4581,6 +4535,11 @@ void KVDebugConsole::processWhoisCommand(const std::string& args)
     // Try to parse as UUID first
     if (avatar_id.set(args, false))  // false = don't generate warning on parse failure
     {
+        if (hiddenPerson(avatar_id)) // KRLV_TOUCHPOINT
+        {
+            printError(std::string(RESTRICTED_BY) + "names are hidden.\n");
+            return;
+        }
         // UUID provided - request profile data
         requestAvatarProfile(avatar_id);
     }
@@ -4601,7 +4560,7 @@ void KVDebugConsole::processWhoisCommand(const std::string& args)
         for (size_t i = 0; i < avatar_ids.size(); ++i)
         {
             LLAvatarName av_name;
-            if (LLAvatarNameCache::get(avatar_ids[i], &av_name))
+            if (!hiddenPerson(avatar_ids[i]) && LLAvatarNameCache::get(avatar_ids[i], &av_name)) // KRLV_TOUCHPOINT
             {
                 std::string display_name = av_name.getDisplayName();
                 std::string username = av_name.getUserName();
@@ -4689,8 +4648,8 @@ void KVDebugConsole::requestAvatarProfile(const LLUUID& avatar_id)
     // Location & Distance
     if (distance >= 0.0f)
     {
-        mOutput->appendText(llformat("Distance:       %.1fm | Region: %s\n", 
-            distance, region_name.c_str()), false);
+        mOutput->appendText(llformat("Distance:       %.1fm | Region: %s\n",
+            distance, locationHidden() ? "(hidden)" : region_name.c_str()), false); // KRLV_TOUCHPOINT: @showloc
     }
     else
     {
@@ -4753,7 +4712,7 @@ void KVDebugConsole::requestAvatarProfile(const LLUUID& avatar_id)
                 LLAvatarData* avatar_data = static_cast<LLAvatarData*>(data);
                 if (avatar_data->avatar_id == mAvatarId)
                 {
-                    KVDebugConsole* console = LLFloaterReg::findTypedInstance<KVDebugConsole>("kvdebugconsole");
+                    KVDebugConsole* console = LLFloaterReg::findTypedInstance<KVDebugConsole>("debug_console");
                     if (console && console->mOutput)
                     {
                         // Account Type
@@ -4772,6 +4731,7 @@ void KVDebugConsole::requestAvatarProfile(const LLUUID& avatar_id)
                             {
                                 partner_name = partner_av_name.getDisplayName();
                             }
+                            partner_name = personLabel(avatar_data->partner_id, partner_name); // KRLV_TOUCHPOINT
                             console->mOutput->appendText(llformat("Partner:        %s\n", 
                                 partner_name.c_str()), false);
                         }
@@ -4792,7 +4752,6 @@ void KVDebugConsole::requestAvatarProfile(const LLUUID& avatar_id)
                                 age_years, remaining_days, born_year, born_month, born_day), false);
                         }
 
-                        console->mLineCount += 3;
                     }
 
                     // Remove ourselves after processing
@@ -4814,6 +4773,5 @@ void KVDebugConsole::requestAvatarProfile(const LLUUID& avatar_id)
         printWarning("⚠ Name data not cached - avatar may be out of range");
     }
 
-    mLineCount += 12;  // Base lines, profile data adds more via callback
 }
 

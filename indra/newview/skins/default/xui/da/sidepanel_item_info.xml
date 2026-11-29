@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="item properties" title="Profil for genstand">
 	<panel.string name="unknown">
 		(ukendt)
@@ -24,8 +24,8 @@
 	<panel.string name="origin_inworld">
 		(I Second Life)
 	</panel.string>
-	<text name="title" value="Profil for genstand"/>
-	<text name="origin" value="(Beholdning)"/>
+	<text name="title" value="Profil for genstand" />
+	<text name="origin" value="(Beholdning)" />
 	<scroll_container name="item_profile_scroll">
 		<panel label="" name="item_profile">
 			<text name="LabelItemNameTitle">
@@ -47,33 +47,33 @@
 				<text name="perm_modify">
 					Du kan:
 				</text>
-				<check_box label="Redigere" name="CheckOwnerModify"/>
-				<check_box label="Kopi" name="CheckOwnerCopy"/>
-				<check_box label="Overføre" name="CheckOwnerTransfer"/>
+				<check_box label="Redigere" name="CheckOwnerModify" />
+				<check_box label="Kopi" name="CheckOwnerCopy" />
+				<check_box label="Overføre" name="CheckOwnerTransfer" />
 				<text name="AnyoneLabel">
 					Enhver:
 				</text>
-				<check_box label="Kopi" name="CheckEveryoneCopy"/>
+				<check_box label="Kopi" name="CheckEveryoneCopy" />
 				<text name="GroupLabel">
 					Gruppe:
 				</text>
-				<check_box label="Del" name="CheckShareWithGroup" tool_tip="Tillader alle medlermmer af valgte gruppe at dele dine redigeringsrettigheder for dette objekt. Du skal vælge dedikere for at tildele rollerettigheder."/>
+				<check_box label="Del" name="CheckShareWithGroup" tool_tip="Tillader alle medlermmer af valgte gruppe at dele dine redigeringsrettigheder for dette objekt. Du skal vælge dedikere for at tildele rollerettigheder." />
 				<text name="NextOwnerLabel">
 					Næste ejer:
 				</text>
-				<check_box label="Redigér" name="CheckNextOwnerModify"/>
-				<check_box label="Kopiere" name="CheckNextOwnerCopy"/>
-				<check_box label="Overfør" name="CheckNextOwnerTransfer" tool_tip="Næste ejer kan give dette objekt væk"/>
+				<check_box label="Redigér" name="CheckNextOwnerModify" />
+				<check_box label="Kopiere" name="CheckNextOwnerCopy" />
+				<check_box label="Overfør" name="CheckNextOwnerTransfer" tool_tip="Næste ejer kan give dette objekt væk" />
 			</panel>
-			<check_box label="Til salg" name="CheckPurchase"/>
+			<check_box label="Til salg" name="CheckPurchase" />
 			<combo_box name="combobox sale copy">
-				<combo_box.item label="Kopi" name="Copy"/>
-				<combo_box.item label="Original" name="Original"/>
+				<combo_box.item label="Kopi" name="Copy" />
+				<combo_box.item label="Original" name="Original" />
 			</combo_box>
-			<spinner label="Pris: L$" name="Edit Cost"/>
+			<spinner label="Pris: L$" name="Edit Cost" />
 		</panel>
 	</scroll_container>
 	<panel name="button_panel">
-		<button label="Annullér" name="cancel_btn"/>
+		<button label="Annullér" name="cancel_btn" />
 	</panel>
-</panel>
+<panel.string name="loading_experience">(henter)</panel.string><layout_stack name="main_stack"><layout_panel name="layout_item_details"><text name="LabelOwnerTitle">Ejer:</text><text name="LabelCreatorTitle">Skaber:</text><text name="LabelAcquiredTitle">Erhvervet:</text><button name="change_thumbnail_btn" label="Billede..." /></layout_panel><layout_panel name="layout_item_description"><text name="LabelItemDescTitle">Beskrivelse:</text><line_editor name="LabelItemDescSingleLine" tool_tip="Når folk har 'Vis tips på alle objekter' slået til i viewerens indstillinger, ser de objektets beskrivelse poppe op for hvert objekt under musemarkøren. Prim-beskrivelsen er begrænset til 127 bytes. En længere tekst afkortes." /><text_editor name="LabelItemDescMultiLine" tool_tip="Når folk har 'Vis tips på alle objekter' slået til i viewerens indstillinger, ser de objektets beskrivelse poppe op for hvert objekt under musemarkøren. Prim-beskrivelsen er begrænset til 127 bytes. En længere tekst afkortes." /><text name="LabelItemExperienceTitle">Oplevelse:</text></layout_panel><layout_panel name="layout_item_permissions_sale"><text name="perm_modify">Rettigheder</text><text name="you_perm_modify">Du kan:</text><check_box name="CheckOwnerModify" label="Redigere" /><check_box name="CheckOwnerTransfer" label="Overfør" /><text name="AnyoneLabel">Enhver:</text><text name="GroupLabel">Gruppe:</text><check_box name="CheckShareWithGroup" label="Del" tool_tip="Tillad alle medlemmer af den valgte gruppe at dele dine redigeringsrettigheder for dette objekt. Du skal dedikere for at aktivere rollebegrænsninger." /><text name="NextOwnerLabel">Næste ejer:</text><check_box name="CheckNextOwnerModify" label="Redigere" tool_tip="Næste ejer kan redigere egenskaber som genstandens navn eller objektets skalering." /><check_box name="CheckNextOwnerTransfer" label="Overfør" tool_tip="Næste ejer kan give dette objekt væk eller sælge det." /><check_box name="CheckPurchase" label="Til salg" tool_tip="Lader folk købe dette objekt, dets indhold eller en kopi af det i verden til den angivne pris." /><combo_box name="ComboBoxSaleType" tool_tip="Vælg, om køberen får en kopi, en kopi af indholdet eller selve genstanden."><combo_box.item name="Contents" label="Indhold" /><combo_box.item name="Copy" label="Kopi" /><combo_box.item name="Original" label="Original" /></combo_box><spinner name="Edit Cost" label="Pris: L$" tool_tip="Objektets pris." /><check_box name="CheckOwnerCopy" label="Kopiér" /><check_box name="CheckEveryoneCopy" label="Kopiér" tool_tip="Alle kan tage en kopi af objektet. Objektet og alt dets indhold skal have rettighederne kopiér og overdrag." /><check_box name="CheckNextOwnerCopy" label="Kopiér" tool_tip="Næste ejer kan lave et ubegrænset antal kopier af dette objekt. Kopier bevarer oplysningerne om skaberen og kan aldrig have flere rettigheder end den genstand, der kopieres." /></layout_panel><layout_panel name="layout_item_name"><line_editor name="LabelItemName" tool_tip="Navnet er begrænset til 63 tegn. Længere prim-navne afkortes. Navne må kun bestå af tegn, der kan udskrives, fra tegnsættet ASCII-7 (ikke udvidet), undtagen den lodrette streg '|'." /></layout_panel></layout_stack><panel.string name="unknown_multiple">(ukendt / flere)</panel.string></panel>

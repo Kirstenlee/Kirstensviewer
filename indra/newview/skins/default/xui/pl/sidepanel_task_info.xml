@@ -66,14 +66,14 @@
 		<text name="label click action">
 			Po kliku:
 		</text>
-		<combo_box name="clickaction">
+		<combo_box name="clickaction" tool_tip="Akcja po kliknięciu pozwala działać na obiekt jednym lewym kliknięciem. Każda akcja ma specjalny kursor wskazujący, co robi. Niektóre akcje mają wymagania. Na przykład Dotknij i Zapłać wymagają skryptów">
 			<combo_box.item label="Dotknij (domyślne)" name="Touch/grab(default)" />
 			<combo_box.item label="Usiądź na obiekcie" name="Sitonobject" />
 			<combo_box.item label="Kup obiekt" name="Buyobject" />
 			<combo_box.item label="Zapłać obiektowi" name="Payobject" />
 			<combo_box.item label="Otwórz" name="Open" />
 			<combo_box.item label="Przybliż" name="Zoom" />
-		</combo_box>
+		<combo_box.item name="None" label="Brak" /><combo_box.item name="Ignoreobject" label="Ignoruj obiekt" /></combo_box>
 		<panel name="perms_inv">
 			<text name="perm_modify">
 				Możesz modyfikować ten obiekt
@@ -81,8 +81,8 @@
 			<text name="Anyone can:">
 				Każdy:
 			</text>
-			<check_box label="Kopiowanie" name="checkbox allow everyone copy" />
-			<check_box label="Przesuwanie" name="checkbox allow everyone move" />
+			<check_box label="Kopiowanie" name="checkbox allow everyone copy" tool_tip="Każdy może wziąć kopię obiektu. Obiekt i cała jego zawartość muszą mieć prawo kopiowania i transferu." />
+			<check_box label="Przesuwanie" name="checkbox allow everyone move" tool_tip="Każdy może przesuwać obiekt." />
 			<text name="GroupLabel">
 				Grupa:
 			</text>
@@ -90,26 +90,26 @@
 			<text name="NextOwnerLabel">
 				Nast. właściciel:
 			</text>
-			<check_box label="Modyfikacja" name="checkbox next owner can modify" />
-			<check_box label="Kopiowanie" name="checkbox next owner can copy" />
+			<check_box label="Modyfikacja" name="checkbox next owner can modify" tool_tip="Następny właściciel może edytować właściwości, takie jak nazwa przedmiotu czy skala tego obiektu." />
+			<check_box label="Kopiowanie" name="checkbox next owner can copy" tool_tip="Następny właściciel może tworzyć nieograniczoną liczbę kopii tego obiektu. Kopie zachowują informacje o twórcy i nigdy nie mogą mieć szerszych praw niż kopiowany przedmiot." />
 			<check_box label="Transferowanie" name="checkbox next owner can transfer" tool_tip="Następny właściciel może sprzedać lub oddać ten obiekt" />
 		</panel>
-		<check_box label="Na sprzedaż" name="checkbox for sale" />
-		<combo_box name="sale type">
+		<check_box label="Na sprzedaż" name="checkbox for sale" tool_tip="Pozwala innym kupić w świecie ten obiekt, jego zawartość lub jego kopię za podaną cenę." />
+		<combo_box name="sale type" tool_tip="Wybierz, czy kupujący otrzyma kopię, kopię zawartości czy sam przedmiot.">
 			<combo_box.item name="Copy" label="Kopia" />
 			<combo_box.item name="Contents" label="Zawartość" />
 			<combo_box.item name="Original" label="Oryginał" />
 		</combo_box>
-		<spinner name="Edit Cost" label="Cena: L$" />
+		<spinner name="Edit Cost" label="Cena: L$" tool_tip="Cena obiektu." />
 		<check_box label="Pokaż w wyszukiwarce" name="search_check" tool_tip="Udostępnij widzialność tego obiektu w wyszukiwarce" />
 		<text name="pathfinding_attributes_label">
 			Atrybuty odnajd. ścieżek:
 		</text>
-	</panel>
+	<line_editor name="Object Name" tool_tip="Nazwa jest ograniczona do 63 znaków. Dłuższe nazwy primów są skracane. Nazwy mogą zawierać tylko drukowalne znaki z zestawu ASCII-7 (nierozszerzonego), z wyjątkiem pionowej kreski '|'." /><line_editor name="Object Description" tool_tip="Gdy ktoś ma w ustawieniach przeglądarki zaznaczone „Hover Tips on All Objects”, zobaczy opis obiektu po najechaniu na niego myszą. Opis prima jest ograniczony do 127 bajtów, każdy dłuższy tekst zostanie obcięty." /></panel>
 	<panel name="button_panel">
-		<button label="Otwórz" name="open_btn" />
-		<button label="Zapłać" name="pay_btn" />
-		<button label="Kup" name="buy_btn" />
-		<button label="Szczegóły" name="details_btn" />
+		<button label="Otwórz" name="open_btn" tool_tip="Otwórz, aby zobaczyć zawartość obiektu." />
+		<button label="Zapłać" name="pay_btn" tool_tip="Otwórz okno płatności. Obiekt musi mieć skrypt płatności, aby to działało." />
+		<button label="Kup" name="buy_btn" tool_tip="Otwórz okno zakupu. Obiekt musi być wystawiony na sprzedaż." />
+		<button label="Szczegóły" name="details_btn" tool_tip="Otwórz okno inspekcji obiektu." />
 	</panel>
 </panel>

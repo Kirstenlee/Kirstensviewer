@@ -30,108 +30,243 @@
 
 #include "llcallbacklist.h"
 #include "llcorehttputil.h"
+#include "llfloaterpopout.h"
 #include "llfloaterreg.h"
 #include "llhttpconstants.h"
-#include "llmediactrl.h"
-#include "llsdserialize.h"
 #include "lltoolbarview.h"
 #include "llviewercontrol.h"
 #include "llxmltree.h"
 
+KVGridStatusData LLFloaterGridStatus::sData;
 std::map<std::string, std::string> LLFloaterGridStatus::sItemsMap;
-const std::string DEFAULT_GRID_STATUS_URL = "http://status.secondlifegrid.net/";
+bool LLFloaterGridStatus::sIsFirstUpdate = true;
 
-LLFloaterGridStatus::LLFloaterGridStatus(const Params& key) :
-    LLFloaterWebContent(key),
-    mIsFirstUpdate(true)
+namespace
 {
+    const char* const SUMMARY_URL = "https://status.secondlifegrid.net/api/v2/summary.json";
+
+    // [S24] the viewer's ordinary certificate handling: a failed check shows nothing, never an unchecked answer
+    LLSD fetch(const std::string& url, bool raw, bool& ok)
+    {
+        LLCore::HttpRequest::policy_t policy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
+        LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t adapter = std::make_shared<LLCoreHttpUtil::HttpCoroutineAdapter>("KVGridStatus", policy);
+        LLCore::HttpRequest::ptr_t request = std::make_shared<LLCore::HttpRequest>();
+        LLCore::HttpOptions::ptr_t options = std::make_shared<LLCore::HttpOptions>();
+        LLCore::HttpHeaders::ptr_t headers = std::make_shared<LLCore::HttpHeaders>();
+        options->setFollowRedirects(true);
+        const LLSD result = raw ? adapter->getRawAndSuspend(request, url, options, headers)
+                                : adapter->getJsonAndSuspend(request, url, options, headers);
+        ok = (bool)LLCoreHttpUtil::HttpCoroutineAdapter::getStatusFromLLSD(result[LLCoreHttpUtil::HttpCoroutineAdapter::HTTP_RESULTS]);
+        return result;
+    }
+
+    // "2026-11-25T13:54:15.920-08:00" shown as the site wrote it, which is Second Life time
+    std::string stamp(const std::string& iso)
+    {
+        static const char* const kMonth[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+        if (iso.size() < 16) { return iso; }
+        const S32 month = atoi(iso.substr(5, 2).c_str());
+        const S32 day = atoi(iso.substr(8, 2).c_str());
+        if (month < 1 || month > 12) { return iso; }
+        return llformat("%d %s ", day, kMonth[month - 1]) + iso.substr(11, 5) + " SLT";
+    }
+
+    // the feed's little pieces of HTML as plain words
+    std::string plain(const std::string& html)
+    {
+        std::string out;
+        bool tag = false;
+        for (char c : html)
+        {
+            if (c == '<') { tag = true; }
+            else if (c == '>') { tag = false; }
+            else if (!tag) { out += (c == '\n' || c == '\r' || c == '\t') ? ' ' : c; }
+        }
+        static const char* const kEntities[][2] = { { "&nbsp;", " " }, { "&quot;", "\"" }, { "&#39;", "'" }, { "&lt;", "<" }, { "&gt;", ">" }, { "&amp;", "&" } };
+        for (const auto& e : kEntities) { LLStringUtil::replaceString(out, e[0], e[1]); }
+        LLStringUtil::trim(out);
+        return out;
+    }
+
+    std::string between(const std::string& s, const std::string& open, const std::string& close, size_t& from)
+    {
+        const size_t a = s.find(open, from);
+        if (a == std::string::npos) { return std::string(); }
+        const size_t b = s.find(close, a + open.size());
+        if (b == std::string::npos) { return std::string(); }
+        from = b + close.size();
+        return s.substr(a + open.size(), b - a - open.size());
+    }
+
+    // one notice's content: a paragraph per step, "<small>time</small><br><strong>State</strong> - words"
+    std::vector<KVGridStatusData::Step> steps(const std::string& content)
+    {
+        std::vector<KVGridStatusData::Step> out;
+        size_t at = 0;
+        while (out.size() < 20)
+        {
+            const std::string para = between(content, "<p>", "</p>", at);
+            if (para.empty()) { break; }
+            size_t in = 0;
+            KVGridStatusData::Step step;
+            step.when = plain(between(para, "<small>", "</small>", in));
+            LLStringUtil::replaceString(step.when, " PST", " SLT");
+            LLStringUtil::replaceString(step.when, " PDT", " SLT");
+            step.state = plain(between(para, "<strong>", "</strong>", in));
+            std::string words = plain(para.substr(in));
+            if (words.size() > 2 && words.compare(0, 2, "- ") == 0) { words = words.substr(2); }
+            step.text = words;
+            if (!step.state.empty()) { out.push_back(step); }
+        }
+        return out;
+    }
 }
 
-bool LLFloaterGridStatus::postBuild()
+LLFloaterGridStatus::LLFloaterGridStatus(const LLSD& key)
+    : LLFloater(key)
 {
-    LLFloaterWebContent::postBuild();
-    mWebBrowser->addObserver(this);
-
-    return true;
 }
 
 void LLFloaterGridStatus::onOpen(const LLSD& key)
 {
-    Params p(key);
-    p.trusted_content = true;
-    p.allow_address_entry = false;
-
-    LLFloaterWebContent::onOpen(p);
-    applyPreferredRect();
-    if (mWebBrowser)
-    {
-        // Convert string_view constant to std::string for navigateTo()
-        mWebBrowser->navigateTo(DEFAULT_GRID_STATUS_URL, std::string{HTTP_CONTENT_TEXT_HTML});
-    }
+    mRefreshTimer.reset();
+    refresh();
 }
 
+void LLFloaterGridStatus::draw()
+{
+    // an open window keeps itself current
+    const F32 delay = llmax(30.f, gSavedSettings.getF32("GridStatusUpdateDelay"));
+    if (mRefreshTimer.getElapsedTimeF32() > delay)
+    {
+        mRefreshTimer.reset();
+        refresh();
+    }
+    LLFloater::draw();
+}
+
+bool LLFloaterGridStatus::handleScrollWheel(S32 x, S32 y, S32 clicks)
+{
+    LLFloater::handleScrollWheel(x, y, clicks);
+    return true;
+}
+
+// static
+void LLFloaterGridStatus::refresh()
+{
+    LLCoros::instance().launch("LLFloaterGridStatus::getSummaryCoro", &LLFloaterGridStatus::getSummaryCoro);
+    LLCoros::instance().launch("LLFloaterGridStatus::getGridStatusRSSCoro", &LLFloaterGridStatus::getGridStatusRSSCoro);
+}
+
+// static
 void LLFloaterGridStatus::startGridStatusTimer()
 {
     checkGridStatusRSS();
     doPeriodically(boost::bind(&LLFloaterGridStatus::checkGridStatusRSS), gSavedSettings.getF32("GridStatusUpdateDelay"));
 }
 
+// static
 bool LLFloaterGridStatus::checkGridStatusRSS()
 {
-    if(gToolBarView->hasCommand(LLCommandId("gridstatus")))
+    if (gToolBarView->hasCommand(LLCommandId("gridstatus")))
     {
-        LLCoros::instance().launch("LLFloaterGridStatus::getGridStatusRSSCoro",
-                boost::bind(&LLFloaterGridStatus::getGridStatusRSSCoro));
+        LLCoros::instance().launch("LLFloaterGridStatus::getGridStatusRSSCoro", &LLFloaterGridStatus::getGridStatusRSSCoro);
     }
     return false;
 }
 
+// static
+void LLFloaterGridStatus::getSummaryCoro()
+{
+    bool ok = false;
+    const LLSD result = fetch(SUMMARY_URL, false, ok);
+    if (!ok || !result.has("components"))
+    {
+        sData.summaryFailed = true;
+        ++sData.revision;
+        return;
+    }
+    sData.summaryFailed = false;
+    sData.haveSummary = true;
+    sData.indicator = result["status"]["indicator"].asString();
+    sData.description = result["status"]["description"].asString();
+    sData.updated = stamp(result["page"]["updated_at"].asString());
+
+    // components that are groups first, then each service into its group
+    const LLSD& components = result["components"];
+    std::vector<KVGridStatusData::Group> groups;
+    std::map<std::string, size_t> index;
+    for (LLSD::array_const_iterator it = components.beginArray(); it != components.endArray(); ++it)
+    {
+        if (!(*it)["group"].asBoolean()) { continue; }
+        index[(*it)["id"].asString()] = groups.size();
+        KVGridStatusData::Group g;
+        g.name = (*it)["name"].asString();
+        groups.push_back(g);
+    }
+    KVGridStatusData::Group other;
+    other.name = "Other services";
+    for (LLSD::array_const_iterator it = components.beginArray(); it != components.endArray(); ++it)
+    {
+        if ((*it)["group"].asBoolean()) { continue; }
+        KVGridStatusData::Service service;
+        service.name = (*it)["name"].asString();
+        service.state = (*it)["status"].asString();
+        auto found = index.find((*it)["group_id"].asString());
+        if (found != index.end()) { groups[found->second].services.push_back(service); }
+        else { other.services.push_back(service); }
+    }
+    if (!other.services.empty()) { groups.push_back(other); }
+    sData.groups = groups;
+
+    sData.events.clear();
+    for (const char* kind : { "incidents", "scheduled_maintenances" })
+    {
+        const LLSD& list = result[kind];
+        for (LLSD::array_const_iterator it = list.beginArray(); it != list.endArray(); ++it)
+        {
+            KVGridStatusData::Event e;
+            e.name = (*it)["name"].asString();
+            e.state = (*it)["status"].asString();
+            const std::string when = (*it).has("scheduled_for") ? (*it)["scheduled_for"].asString() : (*it)["created_at"].asString();
+            e.when = stamp(when);
+            e.text = plain((*it)["incident_updates"][0]["body"].asString());
+            sData.events.push_back(e);
+        }
+    }
+    ++sData.revision;
+}
+
+// static
 void LLFloaterGridStatus::getGridStatusRSSCoro()
 {
+    bool ok = false;
+    const LLSD result = fetch(gSavedSettings.getString("GridStatusRSS"), true, ok);
 
-    LLCore::HttpRequest::policy_t httpPolicy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
-    LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t
-    httpAdapter = std::make_shared<LLCoreHttpUtil::HttpCoroutineAdapter>("getGridStatusRSSCoro", httpPolicy);
-    LLCore::HttpRequest::ptr_t httpRequest = std::make_shared<LLCore::HttpRequest>();
-    LLCore::HttpOptions::ptr_t httpOpts = std::make_shared<LLCore::HttpOptions>();
-    LLCore::HttpHeaders::ptr_t httpHeaders = std::make_shared<LLCore::HttpHeaders>();
-
-    httpOpts->setSSLVerifyPeer(false); // We want this data even if SSL fails
-    
-    // Convert string_view constants to std::string for HttpHeaders::append()
-    httpHeaders->append(std::string{HTTP_OUT_HEADER_CONTENT_TYPE}, std::string{HTTP_CONTENT_TEXT_XML});
-    
-    std::string url = gSavedSettings.getString("GridStatusRSS");
-
-    LLSD result = httpAdapter->getRawAndSuspend(httpRequest, url, httpOpts, httpHeaders);
-    LLSD httpResults = result[LLCoreHttpUtil::HttpCoroutineAdapter::HTTP_RESULTS];
-    LLCore::HttpStatus status = LLCoreHttpUtil::HttpCoroutineAdapter::getStatusFromLLSD(httpResults);
-    if (!status)
+    const std::string fullpath = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "grid_status_rss.xml");
+    if (ok && !gSavedSettings.getBOOL("TestGridStatusRSSFromFile"))
     {
+        const LLSD::Binary& raw = result[LLCoreHttpUtil::HttpCoroutineAdapter::HTTP_RESULTS_RAW].asBinary();
+        llofstream out(fullpath.c_str(), std::ios::trunc);
+        if (out.is_open())
+        {
+            out << std::string(raw.begin(), raw.end());
+            out.close();
+        }
+    }
+
+    LLXmlTree tree;
+    if ((!ok && !gSavedSettings.getBOOL("TestGridStatusRSSFromFile")) || !tree.parseFile(fullpath) || !tree.getRoot())
+    {
+        sData.noticesFailed = true;
+        ++sData.revision;
         return;
     }
 
-    const LLSD::Binary &rawBody = result[LLCoreHttpUtil::HttpCoroutineAdapter::HTTP_RESULTS_RAW].asBinary();
-    std::string body(rawBody.begin(), rawBody.end());
-
-    std::string fullpath = gDirUtilp->getExpandedFilename(LL_PATH_LOGS,"grid_status_rss.xml");
-    if(!gSavedSettings.getBOOL("TestGridStatusRSSFromFile"))
-    {
-        llofstream custom_file_out(fullpath.c_str(), std::ios::trunc);
-        if (custom_file_out.is_open())
-        {
-            custom_file_out << body;
-            custom_file_out.close();
-        }
-    }
-    LLXmlTree grid_status_xml;
-    if (!grid_status_xml.parseFile(fullpath))
-    {
-        return ;
-    }
     bool new_entries = false;
-    LLXmlTreeNode* rootp = grid_status_xml.getRoot();
-    for (LLXmlTreeNode* item = rootp->getChildByName( "entry" ); item; item = rootp->getNextNamedChild())
+    std::vector<KVGridStatusData::Notice> notices;
+    LLXmlTreeNode* root = tree.getRoot();
+    for (LLXmlTreeNode* item = root->getChildByName("entry"); item; item = root->getNextNamedChild())
     {
         LLXmlTreeNode* id_node = item->getChildByName("id");
         LLXmlTreeNode* updated_node = item->getChildByName("updated");
@@ -139,51 +274,31 @@ void LLFloaterGridStatus::getGridStatusRSSCoro()
         {
             continue;
         }
-        std::string guid = id_node->getContents();
-        std::string date = updated_node->getContents();
-        if(sItemsMap.find( guid ) == sItemsMap.end())
-        {
-            new_entries = true;
-        }
-        else
-        {
-            if(sItemsMap[guid] != date)
-            {
-                new_entries = true;
-            }
-        }
+        const std::string guid = id_node->getContents();
+        const std::string date = updated_node->getContents();
+        auto known = sItemsMap.find(guid);
+        if (known == sItemsMap.end() || known->second != date) { new_entries = true; }
         sItemsMap[guid] = date;
+
+        if (notices.size() < 15)
+        {
+            KVGridStatusData::Notice notice;
+            LLXmlTreeNode* title = item->getChildByName("title");
+            LLXmlTreeNode* content = item->getChildByName("content");
+            notice.title = title ? plain(title->getContents()) : std::string();
+            notice.date = stamp(date);
+            if (content) { notice.steps = steps(content->getContents()); }
+            notices.push_back(notice);
+        }
     }
-    if(new_entries && !getInstance()->isFirstUpdate())
+    sData.notices = notices;
+    sData.haveNotices = true;
+    sData.noticesFailed = false;
+    ++sData.revision;
+
+    if (new_entries && !sIsFirstUpdate)
     {
         gToolBarView->flashCommand(LLCommandId("gridstatus"), true);
     }
-    getInstance()->setFirstUpdate(false);
-}
-
-// virtual
-void LLFloaterGridStatus::handleReshape(const LLRect& new_rect, bool by_user)
-{
-    if (by_user && !isMinimized())
-    {
-        gSavedSettings.setRect("GridStatusFloaterRect", new_rect);
-    }
-
-    LLFloaterWebContent::handleReshape(new_rect, by_user);
-}
-
-void LLFloaterGridStatus::applyPreferredRect()
-{
-    const LLRect preferred_rect = gSavedSettings.getRect("GridStatusFloaterRect");
-
-    LLRect new_rect = getRect();
-    new_rect.setLeftTopAndSize(
-        new_rect.mLeft, new_rect.mTop,
-        preferred_rect.getWidth(), preferred_rect.getHeight());
-    setShape(new_rect);
-}
-
-LLFloaterGridStatus* LLFloaterGridStatus::getInstance()
-{
-    return LLFloaterReg::getTypedInstance<LLFloaterGridStatus>("grid_status");
+    sIsFirstUpdate = false;
 }

@@ -1002,7 +1002,8 @@ void LLTextureCache::purgeCache(ELLPath location, bool remove_dir)
         //remove the legacy cache if exists
         std::string texture_dir = mTexturesDirName ;
         mTexturesDirName = gDirUtilp->getExpandedFilename(location, old_textures_dirname);
-        if(LLFile::isdir(mTexturesDirName))
+        // [S24] only in the default cache folder: a user-chosen folder can hold the user's own "textures" folder
+        if (gDirUtilp->getCacheDir() == gDirUtilp->getCacheDir(true) && LLFile::isdir(mTexturesDirName))
         {
             std::string file_name = gDirUtilp->getExpandedFilename(location, entries_filename);
             // mHeaderAPRFilePoolp because we are under header mutex, and can be in main thread

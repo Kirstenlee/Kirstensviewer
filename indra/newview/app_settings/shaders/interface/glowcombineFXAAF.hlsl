@@ -42,5 +42,5 @@ float4 main(PSInput IN) : SV_Target
     // GL-vs-D3D11 texture-origin flip, same fix as glowcombineF.hlsl.
     float3 col = diffuseRect.Sample(diffuseRectSampler, float2(IN.vary_tc.x, 1.0 - IN.vary_tc.y)).rgb;
 
-    return float4(col.rgb, dot(col.rgb, float3(0.299, 0.587, 0.144)));
+    return float4(col.rgb, dot(col.rgb, float3(0.299, 0.587, 0.114)));
 }

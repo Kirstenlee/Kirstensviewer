@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="事物" name="main inventory panel">
 	<panel.string name="ItemcountFetching">
 		正在擷取[ITEM_COUNT]個物項及[CATEGORY_COUNT]個資料夾… [FILTER]
@@ -15,22 +15,22 @@
 	</text>
     <layout_stack name="top_stack">
         <layout_panel name="filter_layout_panel">
-            <combo_box name="search_type">
-                <item label="名稱" name="Name" value="search_by_name"/>
-                <item label="創造者" name="Creator" value="search_by_creator"/>
-                <item label="描述" name="Description" value="search_by_description"/>
-                <item label="UUID" name="UUID" value="search_by_UUID"/>
+            <combo_box name="search_type" tool_tip="搜尋依據">
+                <item label="名稱" name="Name" value="search_by_name" />
+                <item label="創造者" name="Creator" value="search_by_creator" />
+                <item label="描述" name="Description" value="search_by_description" />
+                <item label="UUID" name="UUID" value="search_by_UUID" />
             </combo_box>
-            <filter_editor label="輸入搜尋文字" name="inventory search editor"/>
-            <menu_button name="options_gear_btn" tool_tip="顯示額外選項"/>
-            <button name="add_btn" tool_tip="添加新物品"/>
-        </layout_panel>
-    </layout_stack>
+            <filter_editor label="輸入搜尋文字" name="inventory search editor" />
+            <menu_button name="options_gear_btn" tool_tip="顯示額外選項" />
+            <button name="add_btn" tool_tip="添加新物品" />
+        <menu_button name="options_visibility_btn" tool_tip="搜尋顯示選項" /><menu_button name="view_btn" tool_tip="檢視與排序選項" /><button name="view_mode_btn" tool_tip="切換檢視" /></layout_panel>
+    <layout_panel name="nav_buttons"><button name="back_btn" tool_tip="返回" /><button name="forward_btn" tool_tip="向前" /><button name="up_btn" tool_tip="往上一層" /></layout_panel></layout_stack>
     <panel name="default_inventory_panel">
         <tab_container name="inventory filter tabs">
-            <inventory_panel label="我的收納區" name="All Items"/>
-            <recent_inventory_panel label="最近" name="Recent Items"/>
-            <inventory_panel label="已穿戴" name="Worn Items"/>
-        </tab_container>
+            <inventory_panel label="我的收納區" name="All Items" />
+            <recent_inventory_panel label="最近" name="Recent Items" />
+            <inventory_panel label="已穿戴" name="Worn Items" />
+        <favorites_inventory_panel name="Favorites" label="最愛" /></tab_container>
     </panel>
 </panel>

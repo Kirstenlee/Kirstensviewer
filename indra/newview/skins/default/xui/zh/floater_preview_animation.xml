@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="preview_anim">
 	<floater.string name="Title">
 		動作：[NAME]
@@ -6,6 +6,13 @@
 	<text name="desc txt">
 		描述：
 	</text>
-	<button label="在虛擬世界播放" label_selected="停止" name="Inworld" tool_tip="播放此動作讓他人看見"/>
-	<button label="在本地播放" label_selected="停止" name="Locally" tool_tip="播放此動作，只給自己看"/>
-</floater>
+	<button label="在虛擬世界播放" label_selected="停止" name="Inworld" tool_tip="播放此動作讓他人看見" />
+	<button label="在本地播放" label_selected="停止" name="Locally" tool_tip="播放此動作，只給自己看" />
+<text name="adv_trigger">進階</text><text name="desc inworld">其他人也能看到</text><text name="desc local">只有你能看到</text><text name="AdvancedStats">
+優先順序：[PRIORITY]
+持續時間：[DURATION] 秒
+漸入：[EASE_IN] 秒
+漸出：[EASE_OUT] 秒
+循環：[IS_LOOP]
+關節數：[NUM_JOINTS]
+</text></floater>

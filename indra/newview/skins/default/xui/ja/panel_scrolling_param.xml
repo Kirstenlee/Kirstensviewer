@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="LLScrollingPanelParam">
 	<text name="Loading...">
 		読み込んでいます…
@@ -6,7 +6,7 @@
 	<text name="Loading...2">
 		読み込んでいます…
 	</text>
-	<button label="" label_selected="" name="less"/>
-	<button label="" label_selected="" name="more"/>
-	<slider label="[DESC]" name="param slider"/>
-</panel>
+	<button label="" label_selected="" name="less" />
+	<button label="" label_selected="" name="more" />
+	<slider label="[DESC]" name="param slider" />
+<button name="reset" label="初期化" tool_tip="このスライダーを保存された値に戻します" /></panel>

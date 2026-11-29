@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="preview notecard" title="NOTE:">
 	<floater.string name="no_object">
 		Kunne ikke finde objekt som indeholder denne note.
@@ -15,6 +15,6 @@
 	<text_editor name="Notecard Editor">
 		Indlæser...
 	</text_editor>
-	<button label="Gem" label_selected="Gem" name="Save"/>
-	<button label="Slet" label_selected="Slet" name="Delete"/>
-</floater>
+	<button label="Gem" label_selected="Gem" name="Save" />
+	<button label="Slet" label_selected="Slet" name="Delete" />
+<button name="Edit" label="Redigér..." label_selected="Redigér" /></floater>

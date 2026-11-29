@@ -3,6 +3,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <atomic>
 #include <cstdint>
 
 // Compiles + owns one program's D3D11 vertex/pixel shader pair. Unlike GL,
@@ -46,6 +47,16 @@ public:
     // isCacheEligible()'s comment in the .cpp for why blanket coverage is
     // safe.
     static bool sShaderCacheEnabled;
+
+    // Dev-only shader audit (DXShaderAudit setting): bypasses the bytecode cache and, for every compile, writes the
+    // final source to logs/shader_audit/ and a row of compile time and compiled-shader statistics to
+    // logs/shader_audit.csv. Off by default; read once at startup before shaders compile.
+    static bool sAuditEnabled;
+
+    // Compiles done and microseconds spent inside D3DCompile since launch; any thread may add. KVblackbox reads the
+    // per-frame difference so a frame that compiled a shader can say so.
+    static std::atomic<uint32_t> sCompileCount;
+    static std::atomic<uint64_t> sCompileMicros;
 
     // Returns sShaderCacheEnabled - kept as its own function (rather than a
     // bare `if (sShaderCacheEnabled)` at each call site) so a future

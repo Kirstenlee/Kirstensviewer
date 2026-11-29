@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpeople.h"
 
 #include "llchathistory.h"
 
@@ -172,8 +173,7 @@ public:
         {
             LLMuteList::getInstance()->add(LLMute(getAvatarId(), mFrom, LLMute::OBJECT));
 
-            LLFloaterSidePanelContainer::showPanel("people", "panel_people",
-                LLSD().with("people_panel_tab_name", "blocked_panel").with("blocked_to_select", getAvatarId()));
+            LLFloaterKVPeople::showTab("blocked_panel", getAvatarId());
         }
         else if (level == "report_abuse")
         {
@@ -1611,4 +1611,21 @@ void LLChatHistory::draw()
     }
 
     LLUICtrl::draw();
+}
+
+void LLChatHistory::kvFind(const std::string& text)
+{
+    if (mEditor) { mEditor->selectNext(text, true, true); }
+}
+
+void LLChatHistory::kvAddMarker(const std::string& text)
+{
+    if (!mEditor) { return; }
+    LLStyle::Params style;
+    const LLColor4 amber(1.f, 0.706f, 0.329f, 1.f);
+    style.color(amber);
+    style.readonly_color(amber);
+    mEditor->appendText(text, !mEditor->getText().empty(), style);
+    // the next message gets its name again
+    mLastFromName.clear();
 }

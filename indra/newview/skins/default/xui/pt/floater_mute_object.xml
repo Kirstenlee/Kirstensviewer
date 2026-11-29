@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="mute by name" title="BLOQUEAR OBJETO POR NOME">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="block by name" title="BLOQUEAR OBJETO POR NOME">
 	<text name="message">
 		Bloquear o objeto:
 	</text>
@@ -9,6 +9,6 @@
 	<text name="note">
 		* Bloquear apenas texto do objeto, não sons
 	</text>
-	<button label="OK" name="OK"/>
-	<button label="Cancelar" name="Cancel"/>
+	<button label="OK" name="OK" />
+	<button label="Cancelar" name="Cancel" />
 </floater>

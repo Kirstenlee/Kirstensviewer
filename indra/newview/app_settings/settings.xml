@@ -2,6 +2,17 @@
 <llsd xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:noNamespaceSchemaLocation="llsd.xsd">
 <map>
+    <key>KVAppearanceCompact</key>
+    <map>
+      <key>Comment</key>
+      <string>Appearance sliders without their preview pictures</string>
+      <key>Persist</key>
+      <integer>1</integer>
+      <key>Type</key>
+      <string>Boolean</string>
+      <key>Value</key>
+      <integer>0</integer>
+    </map>
   <key>AFKTimeout</key>
   <map>
     <key>Comment</key>
@@ -518,72 +529,6 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>0</integer>
-  </map>
-  <key>AutoTuneFPS</key>
-  <map>
-    <key>Comment</key>
-    <string>Allow the viewer to adjust your settings to achieve target FPS</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>AutoTuneImpostorByDistEnabled</key>
-  <map>
-    <key>Comment</key>
-    <string>Enable/disable using MaxNonImpostor to limit avatar rendering by distance.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>AutoTuneImpostorFarAwayDistance</key>
-  <map>
-    <key>Comment</key>
-    <string>Avatars beyond this range will automatically be optimized</string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>64.0</real>
-  </map>
-  <key>AutoTuneLock</key>
-  <map>
-    <key>Comment</key>
-    <string>When enabled the viewer will dynamically change settings until auto tune is explicitly turned off.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>AutoTuneRenderFarClipMin</key>
-  <map>
-    <key>Comment</key>
-    <string>The lowest draw distance that auto tune is allowed to use</string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>32.0</real>
-  </map>
-  <key>AutoTuneRenderFarClipTarget</key>
-  <map>
-    <key>Comment</key>
-    <string>The draw distance that auto tune will try to achieve</string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>256.0</real>
   </map>
   <key>AutomaticFly</key>
   <map>
@@ -3518,17 +3463,6 @@
     <key>Value</key>
     <string>W</string>
   </map>
-  <key>FloaterStatisticsRect</key>
-  <map>
-    <key>Comment</key>
-    <string>Rectangle for chat history</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Rect</string>
-    <key>Value</key>
-    <array><real>0</real><real>400</real><real>250</real><real>0</real></array>
-  </map>
   <key>FlycamAbsolute</key>
   <map>
     <key>Comment</key>
@@ -4111,17 +4045,6 @@
     <string>F32</string>
     <key>Value</key>
     <real>0.5</real>
-  </map>
-  <key>GridStatusFloaterRect</key>
-  <map>
-    <key>Comment</key>
-    <string>Web profile floater dimensions</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Rect</string>
-    <key>Value</key>
-    <array><real>0</real><real>520</real><real>625</real><real>0</real></array>
   </map>
   <key>GridStatusRSS</key>
   <map>
@@ -5289,6 +5212,688 @@
     <key>Value</key>
     <real>0.79</real>
   </map>
+  <key>KVMediaTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Media Player: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVMediaCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Media Player: show only the now-playing card and the transport.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVMediaClosedMask</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Media Player: bit mask of collapsed sections (1 Playlist, 2 Equalizer).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>U32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVMediaShuffle</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Media Player: play the playlist in random order.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVMediaRepeat</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Media Player: 0 stop after the last track, 1 repeat the playlist, 2 repeat the current track.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVMediaLayoutV2</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Media Player: set once the window has been opened at the redesigned default size (the old player saved a fixed rect).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVAboutSection</key>
+  <map>
+    <key>Comment</key>
+    <string>About window: the section open under the buttons (-1 none, 0 This installation, 1 Program signature, 2 Licences).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>-1</integer>
+  </map>
+  <key>KVAboutTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>About window: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVTweaksGroup</key>
+  <map>
+    <key>Comment</key>
+    <string>Tweaks window: the group shown (0 Performance, 1 Rendering, 2 Reflections, 3 Environment, 4 Audio, 5 Interface, 6 Experimental, 7 Maintenance).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVTweaksExpert</key>
+  <map>
+    <key>Comment</key>
+    <string>Tweaks window: show the advanced debug and fine-tuning settings.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVTweaksCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>Tweaks window: one line per number setting, with the notes left out.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVTweaksTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>Tweaks window: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVGuidePage</key>
+  <map>
+    <key>Comment</key>
+    <string>Engine Guide: the page shown (0 Home, 1 to 8 the groups of the Engine window, then Console, Troubleshooting, More Settings).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVGuideTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>Engine Guide: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVPrefsGroup</key>
+  <map>
+    <key>Comment</key>
+    <string>Preferences window: the group shown (0 General, 1 Graphics, 2 Sound and Voice, 3 Chat, 4 Camera and Controls, 5 Appearance, 6 Privacy, 7 S24 Effects).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVScriptLineNumbers</key>
+  <map>
+    <key>Comment</key>
+    <string>Show the line numbers in the Script window.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVScriptTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>Colour scheme of the code in the Script window: 0 PowerShell, 1 Solarized Dark, 2 Dracula, 3 Monokai, 4 One Dark, 5 Nord, 6 Gruvbox Dark, 7 VS Code Dark+.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>7</integer>
+  </map>
+  <key>KVNotecardStyle</key>
+  <map>
+    <key>Comment</key>
+    <string>Colours of the text in the Notecard window: 0 Solarized Dark, 1 Dracula, 2 Nord.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVUISoundTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 interface sounds: 0 the standard grid sounds, 1 Pure, 2 Pure Deep (files in app_settings/ui_sounds)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVWindowGlass</key>
+  <map>
+    <key>Comment</key>
+    <string>How opaque the S24 ground laid over a window's skin texture is at 100% window opacity (the active and inactive Window opacity settings multiply it). 1 is solid, lower lets the skin texture and the world show through.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.62</real>
+  </map>
+  <key>KVWorldMap</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: the redesigned World Map window and its map effects (restart to apply the window). Off shows the classic World Map.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapRelief</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: shaded relief from the terrain of the regions around you, lit by the sun.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapContours</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: contour lines from the terrain heights.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapWater</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: water depth shading.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapHill</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: strength of the shaded relief, 0 to 1.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.8</real>
+  </map>
+  <key>KVMapContourStep</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: metres between contour lines.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>5</real>
+  </map>
+  <key>KVMapBuildings</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: objects near you drawn as extruded buildings.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapBuildingScale</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: how much the buildings are exaggerated in height.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1</real>
+  </map>
+  <key>KVMapLift</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: how far a building rises up the screen for its height, 0 draws footprints only.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.7</real>
+  </map>
+  <key>KVMapShadows</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: sun shadows of the buildings.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapGlow</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: accent glow on the edges of the buildings.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapSunFollow</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: light the map from the sun of the world instead of the fixed direction below.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapSunAz</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: fixed sun direction in degrees from north, used when the map does not follow the world sun.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>135</real>
+  </map>
+  <key>KVMapSunEl</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: fixed sun height in degrees, used when the map does not follow the world sun.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>38</real>
+  </map>
+  <key>KVMapBorders</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: a border round each region in its maturity colour.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapHeat</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: a glow on regions with people in them.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapBuildingOpacity</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: how solid the buildings are, 0 to 1. Lower shows more of the land picture through them.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.5</real>
+  </map>
+  <key>KVMapCompass</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: a compass ring round the middle of the map.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVMapFx</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Map: scan lines and a vignette over the map.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVDestinationStartPage</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Destinations: the guide page Home goes to; empty for the guide's own front page.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string />
+  </map>
+  <key>KVMoveToggle</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Walk / Run / Fly window: direction buttons toggle (press to start, press again to stop) instead of moving only while held.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVSnapshotStudio</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 Snapshot Studio: the redesigned Snapshot window (restart to apply). Off shows the classic window.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVInventoryNew</key>
+  <map>
+    <key>Comment</key>
+    <string>Open Inventory in the S24 Inventory window. Off opens the classic Inventory window. Takes effect after a restart.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVInventoryRowDensity</key>
+  <map>
+    <key>Comment</key>
+    <string>Row height of the S24 Inventory lists: 0 Compact, 1 Normal, 2 Roomy.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVProfileNew</key>
+  <map>
+    <key>Comment</key>
+    <string>Open profiles in the S24 Profile window (many people in one window, with tabs). Off opens the classic profile window.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVPrefsCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>Preferences window: one line per number setting.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVPrefsTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>Preferences window: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVBenchTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Bench: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVBenchCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Bench: show only the score, the run button and the four result tiles.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVBenchClosedMask</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Bench: bit mask of collapsed sections (1 History, 2 This computer). Default 2 = This computer collapsed.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>U32</string>
+    <key>Value</key>
+    <integer>2</integer>
+  </map>
+  <key>KVBenchLayoutV2</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Bench: set once the window has been opened at the redesigned default size (the old window saved a fixed rect).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVClock24h</key>
+  <map>
+    <key>Comment</key>
+    <string>KV World Clock: show times on the 24-hour clock (off for 12-hour with AM/PM).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVClockSeconds</key>
+  <map>
+    <key>Comment</key>
+    <string>KV World Clock: show seconds.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>KVClockCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>KV World Clock: one row per zone instead of tiles.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVClockTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>KV World Clock: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVClockLayoutV3</key>
+  <map>
+    <key>Comment</key>
+    <string>KV World Clock: set once the window has been grown to the height its contents need (the first redesign opened too short).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVClockLayoutV2</key>
+  <map>
+    <key>Comment</key>
+    <string>KV World Clock: set once the window has been opened at the redesigned default size (the old clock saved a fixed rect).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVCameraExpanded</key>
+  <map>
+    <key>Comment</key>
+    <string>Camera Controls: show the tabs (lens, presets, guides, recorder) under the dial and pad.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVCameraTab</key>
+  <map>
+    <key>Comment</key>
+    <string>Camera Controls: the open tab (0 lens, 1 presets, 2 guides, 3 recorder).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVCalcLayoutV2</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Calculator: set once the window has been opened at the redesigned default size (the old calculator saved a smaller fixed rect).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVCalcTapeOpen</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Calculator: show the tape of finished calculations and conversions under the keypad.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVCalcCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>KV Calculator: hide the conversion row and the two function rows for a smaller window.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
   <key>KVRAMCacheDebugLogging</key>
   <map>
     <key>Comment</key>
@@ -5432,6 +6037,83 @@
     <key>Value</key>
     <real>10.0</real>
   </map>
+  <key>KVStatsWindowSec</key>
+  <map>
+    <key>Comment</key>
+    <string>KVStatistics: seconds of history each graph shows (30, 120 or 600).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>120</integer>
+  </map>
+  <key>KVStatsCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>KVStatistics: one line per statistic instead of tiles with graphs.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVStatsClosedMask</key>
+  <map>
+    <key>Comment</key>
+    <string>KVStatistics: bit mask of collapsed sections (1 Basic, 2 Render, 4 Texture, 8 Network, 16 Simulator, 32 Memory). Default 56 = Network, Simulator and Memory collapsed.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>U32</string>
+    <key>Value</key>
+    <integer>56</integer>
+  </map>
+  <key>KVBlackboxEnabled</key>
+  <map>
+    <key>Comment</key>
+    <string>KVblackbox frame flight recorder: records every frame's wall time and CPU phase split into a ring and captures a snapshot with a one-line cause whenever a frame hitches. Console: blackbox on|off|status|list|dump|clear. Off by default; costs one bool test per frame when off.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVBlackboxHitchFloorMs</key>
+  <map>
+    <key>Comment</key>
+    <string>KVblackbox: a frame is a hitch only if it also exceeds this many milliseconds, so ordinary variation at high frame rates is ignored.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>33.0</real>
+  </map>
+  <key>KVBlackboxHitchMultiplier</key>
+  <map>
+    <key>Comment</key>
+    <string>KVblackbox: a frame is a hitch only if it is longer than this multiple of the rolling median frame time.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>3.0</real>
+  </map>
+  <key>KVBlackboxHitchToast</key>
+  <map>
+    <key>Comment</key>
+    <string>KVblackbox: show a short toast with the verdict when a hitch is captured (at most one every 10 seconds). Only while recording.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
   <key>KVRAMCacheSoftThreshold</key>
   <map>
     <key>Comment</key>
@@ -5442,6 +6124,50 @@
     <string>F32</string>
     <key>Value</key>
     <real>0.75</real>
+  </map>
+  <key>KVRAMStatsTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>RAM Cache Statistics: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVRAMStatsCompact</key>
+  <map>
+    <key>Comment</key>
+    <string>RAM Cache Statistics: show only the RAM and hit rate meters and three readouts.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>KVRAMStatsTrend</key>
+  <map>
+    <key>Comment</key>
+    <string>RAM Cache Statistics: which series the two-minute trend shows (0 RAM, 1 hit rate, 2 inflow).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVRAMStatsLayoutV2</key>
+  <map>
+    <key>Comment</key>
+    <string>RAM Cache Statistics: set once the window has been opened at the redesigned default size (the old window saved a fixed rect).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
   </map>
   <key>KVRAMCacheStatsUpdateInterval</key>
   <map>
@@ -5498,17 +6224,6 @@
     <key>Value</key>
     <integer>0</integer>
   </map>
-  <key>KeepAutoTuneLock</key>
-  <map>
-    <key>Comment</key>
-    <string>When enabled the AutoTuneLock will be maintainted all following sessions.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>U32</string>
-    <key>Value</key>
-    <integer>1</integer>
-  </map>
   <key>LSLFindCaseInsensitivity</key>
   <map>
     <key>Comment</key>
@@ -5517,6 +6232,226 @@
     <integer>1</integer>
     <key>Type</key>
     <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVTopBarStyle</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 top bar: 0 docked above the world, 1 floating glass over it, 2 pill that opens on hover</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVToolbarAnimate</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar: animate the glow, tray and sleeping bars</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVToolbarRelabelBottom</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar: the bottom bar had labels before it was set to icons</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVToolbarRelabelLeft</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar: the left bar had labels before it was set to icons</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVToolbarRelabelRight</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar: the right bar had labels before it was set to icons</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVToolbarStyleBottom</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar style of the bottom bar: 0 glow on hover, 1 sleep and rise, 2 icons with floating names</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVToolbarStyleLeft</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar style of the left bar: 0 glow on hover, 1 sleep and rise, 2 icons with floating names</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVToolbarStyleRight</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar style of the right bar: 0 glow on hover, 1 sleep and rise, 2 icons with floating names</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVThemePreset</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: 0 match the skin, 1-6 the built-in themes, 7 custom colours</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVThemeAccent</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 custom theme: accent colour</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Color4</string>
+    <key>Value</key>
+    <array><real>0.3725</real><real>0.8157</real><real>0.9098</real><real>1.0</real></array>
+  </map>
+  <key>KVThemeSecond</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 custom theme: second accent colour</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Color4</string>
+    <key>Value</key>
+    <array><real>0.5412</real><real>0.5490</real><real>1.0000</real><real>1.0</real></array>
+  </map>
+  <key>KVThemeGround</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 custom theme: window ground colour</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Color4</string>
+    <key>Value</key>
+    <array><real>0.0431</real><real>0.0667</real><real>0.1137</real><real>1.0</real></array>
+  </map>
+  <key>KVThemeClassic</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: older windows, buttons and menus take the theme's hue</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVThemeClassicStrength</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: how far older windows are tinted, 0 to 100</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>100</integer>
+  </map>
+  <key>KVThemeMatchDesktop</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: take the accent colours from the Windows accent colour</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVThemeEffect</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme effect: 0 none, 1 colour cycle, 2 breathe, 3 drift</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVThemeSpeed</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme effect speed, 1 to 10</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>4</integer>
+  </map>
+  <key>KVThemeStrength</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme effect strength, 1 to 10</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>5</integer>
+  </map>
+  <key>KVThemeEffectGround</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme effect also tints the window grounds</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVToolbarTheme</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 toolbar colour scheme (DISP)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
     <key>Value</key>
     <integer>0</integer>
   </map>
@@ -5541,17 +6476,6 @@
     <string>String</string>
     <key>Value</key>
     <string>https://wiki.secondlife.com/wiki/[LSL_STRING]</string>
-  </map>
-  <key>LagMeterShrunk</key>
-  <map>
-    <key>Comment</key>
-    <string>Last large/small state for lag meter</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
   </map>
   <key>LandBrushForce</key>
   <map>
@@ -6268,6 +7192,17 @@
     <key>Value</key>
     <integer>0</integer>
   </map>
+  <key>LoginBackdrop</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 - Draw the animated night-sky backdrop behind the login panel. Off = the plain black login screen.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
   <key>LoginContentVersion</key>
   <map>
     <key>Comment</key>
@@ -6279,6 +7214,17 @@
     <key>Value</key>
     <string>2</string>
   </map>
+  <key>LoginLiveInfo</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 - Show live information on the login screen (residents in world, L$ rate, sign-ups, grid status, Second Life time). Off = nothing is shown and no request for it is made.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
   <key>LoginLocation</key>
   <map>
     <key>Comment</key>
@@ -6289,6 +7235,17 @@
     <string>String</string>
     <key>Value</key>
     <string>last</string>
+  </map>
+  <key>LoginMusic</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 - Play the quiet ambient loop while the login panel is shown, at the music volume. Off = a silent login screen.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
   </map>
   <key>LoginPage</key>
   <map>
@@ -7478,6 +8435,72 @@
     <key>Value</key>
     <real>256.0</real>
   </map>
+  <key>MiniMapRangeRings</key>
+  <map>
+    <key>Comment</key>
+    <string>Whether or not to show range rings around you on the MiniMap.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>MiniMapTilt</key>
+  <map>
+    <key>Comment</key>
+    <string>How far the MiniMap is tilted, in degrees: 0 is the flat map, up to 60. At 54.7 the map is true isometric: turned a quarter, with every square keeping its shape. A tilted map shows how high each avatar is as a pin.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>54.7356</real>
+  </map>
+  <key>MiniMapCone</key>
+  <map>
+    <key>Comment</key>
+    <string>Whether or not the MiniMap shows the cone of what your camera sees.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>MiniMapSweep</key>
+  <map>
+    <key>Comment</key>
+    <string>Whether or not the MiniMap shows a radar sweep that makes each avatar pulse as it passes.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
+  </map>
+  <key>MiniMapNames</key>
+  <map>
+    <key>Comment</key>
+    <string>Whether or not the MiniMap shows the names of the people near you.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
+  <key>MiniMapTint</key>
+  <map>
+    <key>Comment</key>
+    <string>Whether or not the MiniMap takes the S24 colour scheme (tinted land, accent friend dots, accent parcel lines).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>1</boolean>
+  </map>
   <key>MiniMapRotate</key>
   <map>
     <key>Comment</key>
@@ -8512,28 +9535,6 @@
     <key>Value</key>
     <integer>1</integer>
   </map>
-  <key>OpenDebugStatPathfinding</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Pathfinding performance stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>OpenDebugStatPhysicsDetails</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Physics Details performance stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>OpenDebugStatRender</key>
   <map>
     <key>Comment</key>
@@ -8549,72 +9550,6 @@
   <map>
     <key>Comment</key>
     <string>Expand Simulator performance stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>1</integer>
-  </map>
-  <key>OpenDebugStatSimTime</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Simulator Time performance stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>OpenDebugStatSimTimeDetails</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Simulator Time Details performance stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>OpenDebugStatTexture</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Texture performance stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>OpenDebugStatVoice</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Voice (WebRTC) stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>1</integer>
-  </map>
-  <key>OpenDebugStatVoiceIncoming</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Incoming audio (Voice) stats display</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>1</integer>
-  </map>
-  <key>OpenDebugStatVoiceOutgoing</key>
-  <map>
-    <key>Comment</key>
-    <string>Expand Outgoing audio (Voice) stats display</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -9007,23 +9942,12 @@
     <key>Value</key>
     <string />
   </map>
-  <key>PerfStatsCaptureEnabled</key>
-  <map>
-    <key>Comment</key>
-    <string>Enable/disable render time data to support autotune.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>1</integer>
-  </map>
   <key>PerformFactoryResetOnExit</key>
   <map>
     <key>Comment</key>
-    <string>S24: Perform complete factory reset on viewer exit - delete ALL cache and settings (Ares sentinel operation)</string>
+    <string>S24: Retired, not read. Not persisted, so a value saved by an earlier build is discarded.</string>
     <key>Persist</key>
-    <integer>1</integer>
+    <integer>0</integer>
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
@@ -10363,7 +11287,7 @@
   <key>RenderCASSharpness</key>
   <map>
     <key>Comment</key>
-    <string>Level of sharpening to apply via Contrast Adaptive Sharpening (0.0(off) - 1.0). Applies only at Render Scale 100%; below that the FSR Sharpening slider is used instead.</string>
+    <string>Level of sharpening to apply via Contrast Adaptive Sharpening (0.0(off) - 1.0). Applies only at Render Scale 100%; below that Sharpening (FSR) in S24 Engine is used instead.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -10579,6 +11503,17 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>1</integer>
+  </map>
+  <key>DXShaderAudit</key>
+  <map>
+    <key>Comment</key>
+    <string>DEV ONLY - shader audit. While on, the shader bytecode cache is bypassed and every shader compile writes its final source to logs/shader_audit/ and a row of compile time and compiled-shader statistics (instructions, registers, texture and flow-control ops, warnings) to logs/shader_audit.csv. Makes startup slower. Read once at launch: set it, restart, let the viewer load, then turn it off again.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <boolean>0</boolean>
   </map>
   <key>RenderDebugNormalScale</key>
   <map>
@@ -10913,7 +11848,7 @@
   <key>RenderFSR1Sharpness</key>
   <map>
     <key>Comment</key>
-    <string>Level of sharpening to apply via AMD FSR1 RCAS (0.0(off) - 1.0). Applies only while Render Scale is below 100% (after the EASU upscale); at 100% the CAS slider in Advanced Graphics is used instead.</string>
+    <string>Level of sharpening to apply via AMD FSR1 RCAS (0.0(off) - 1.0). Applies only while Render Scale is below 100% (after the EASU upscale); at 100% Sharpening (CAS) in Preferences is used instead.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -11294,17 +12229,6 @@
     <string>S32</string>
     <key>Value</key>
     <integer>2</integer>
-  </map>
-  <key>RenderHiDPI</key>
-  <map>
-    <key>Comment</key>
-    <string>Enable support for HiDPI displays, like Retina (macOS ONLY, requires restart)</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
   </map>
   <key>RenderHiddenSelections</key>
   <map>
@@ -11954,6 +12878,17 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>1</integer>
+  </map>
+  <key>RenderReflectionMasterCubeAmbient</key>
+  <map>
+    <key>Comment</key>
+    <string>Share of the ambient light supplied by the cube around the avatar: 0 all from the sky, 1 all from the cube</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.25</real>
   </map>
   <key>RenderReflectionMasterCubeRadius</key>
   <map>
@@ -13880,39 +14815,6 @@
     <key>Value</key>
     <real>400.0</real>
   </map>
-  <key>SceneLoadingMonitorEnabled</key>
-  <map>
-    <key>Comment</key>
-    <string>Enabled scene loading monitor if set</string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>SceneLoadingMonitorPixelDiffThreshold</key>
-  <map>
-    <key>Comment</key>
-    <string>Amount of pixels changed required to consider the scene as still loading (square root of fraction of pixels on screen)</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.02</real>
-  </map>
-  <key>SceneLoadingMonitorSampleTime</key>
-  <map>
-    <key>Comment</key>
-    <string>Time between screen samples when monitor scene load (seconds)</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.25</real>
-  </map>
   <key>ScriptDialogLimitations</key>
   <map>
     <key>Comment</key>
@@ -14572,7 +15474,7 @@
   <key>ShowMiniLocationPanel</key>
   <map>
     <key>Comment</key>
-    <string>Show/hide mini-location panel</string>
+    <string>Retired. Read once at start so that anyone who used the mini location bar gets the top bar pill</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -14840,17 +15742,6 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>0</integer>
-  </map>
-  <key>ShowTunedART</key>
-  <map>
-    <key>Comment</key>
-    <string>Show the current render time not the pre-tuning render time in the avatar display.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>1</integer>
   </map>
   <key>ShowTutorial</key>
   <map>
@@ -15710,17 +16601,6 @@
     <key>Value</key>
     <integer>0</integer>
   </map>
-  <key>TargetFPS</key>
-  <map>
-    <key>Comment</key>
-    <string>Desired minimum FPS</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>U32</string>
-    <key>Value</key>
-    <integer>15</integer>
-  </map>
   <key>TeleportArrivalDelay</key>
   <map>
     <key>Comment</key>
@@ -15922,7 +16802,7 @@
   <key>TextureFetchConcurrency</key>
   <map>
     <key>Comment</key>
-    <string>Maximum number of HTTP connections used for texture fetches (0=auto-scale based on CPU, range 1-64, default 16)</string>
+    <string>Maximum number of HTTP connections used for texture fetches (0 = automatic, which is 64; range 1-64)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -16264,17 +17144,6 @@
     <string>String</string>
     <key>Value</key>
     <string>azure</string>
-  </map>
-  <key>TuningFPSStrategy</key>
-  <map>
-    <key>Comment</key>
-    <string>Strategy to use when tuning FPS. 0=Tune avatar rendering only, 1=Tune both avatar and global scene settings, 2=Tune only global scene.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>U32</string>
-    <key>Value</key>
-    <integer>1</integer>
   </map>
   <key>TutorialURL</key>
   <map>
@@ -18580,5 +19449,16 @@
     <key>Value</key>
     <integer>178</integer>
   </map>
+    <key>KVChatNew</key>
+    <map>
+      <key>Comment</key>
+      <string>S24 Conversations window (0 = classic; needs a restart)</string>
+      <key>Persist</key>
+      <integer>1</integer>
+      <key>Type</key>
+      <string>Boolean</string>
+      <key>Value</key>
+      <integer>1</integer>
+    </map>
 </map>
 </llsd>

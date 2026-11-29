@@ -1,16 +1,16 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="edit_skin_panel">
 	<panel name="avatar_skin_color_panel">
-		<texture_picker label="Hoved tatoveringer" name="Head Tattoos" tool_tip="Klik for at vælge et bilede"/>
-		<texture_picker label="Øvre tatoveringer" name="Upper Tattoos" tool_tip="Klik for at vælge et bilede"/>
-		<texture_picker label="Nedre tatoveringer" name="Lower Tattoos" tool_tip="Klik for at vælge et bilede"/>
-	</panel>
+		<texture_picker label="Hoved tatoveringer" name="Head Tattoos" tool_tip="Klik for at vælge et bilede" />
+		<texture_picker label="Øvre tatoveringer" name="Upper Tattoos" tool_tip="Klik for at vælge et bilede" />
+		<texture_picker label="Nedre tatoveringer" name="Lower Tattoos" tool_tip="Klik for at vælge et bilede" />
+	<texture_picker name="Head" label="Hoved" tool_tip="Klik for at vælge et billede" /><texture_picker name="Upper Body" tool_tip="Klik for at vælge et billede" label="Overkrop" /><texture_picker name="Lower Body" tool_tip="Klik for at vælge et billede" label="Underkrop" /></panel>
 	<panel name="accordion_panel">
 		<accordion name="wearable_accordion">
-			<accordion_tab name="skin_color_tab" title="Hudfarve"/>
-			<accordion_tab name="skin_face_tab" title="Ansigtsdetaljer"/>
-			<accordion_tab name="skin_makeup_tab" title="Makeup"/>
-			<accordion_tab name="skin_body_tab" title="Kropsdetaljer"/>
+			<accordion_tab name="skin_color_tab" title="Hudfarve" />
+			<accordion_tab name="skin_face_tab" title="Ansigtsdetaljer" />
+			<accordion_tab name="skin_makeup_tab" title="Makeup" />
+			<accordion_tab name="skin_body_tab" title="Kropsdetaljer" />
 		</accordion>
 	</panel>
 </panel>

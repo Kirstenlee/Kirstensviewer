@@ -37,6 +37,7 @@
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
 #include "lltabcontainer.h"
+#include "llfloaterkvprefs.h"
 #include "llfloaterreg.h"
 #include "llfloaterpreference.h"
 #include "llsliderctrl.h"
@@ -65,20 +66,8 @@ void LLPanelVolumePulldown::onAdvancedButtonClick(const LLSD& user_data)
     // close the global volume minicontrol, we're bringing up the big one
     setVisible(false);
 
-    // bring up the prefs floater
-    LLFloaterPreference* prefsfloater = dynamic_cast<LLFloaterPreference*>
-        (LLFloaterReg::showInstance("preferences"));
-    if (prefsfloater)
-    {
-        // grab the 'audio' panel from the preferences floater and
-        // bring it the front!
-        LLTabContainer* tabcontainer = prefsfloater->getChild<LLTabContainer>("pref core");
-        LLPanel* audiopanel = prefsfloater->getChild<LLPanel>("audio");
-        if (tabcontainer && audiopanel)
-        {
-            tabcontainer->selectTabPanel(audiopanel);
-        }
-    }
+    // S24 : the Sound and Voice group of S24 Preferences
+    LLFloaterKVPrefs::openGroup("audio");
 }
 
 void LLPanelVolumePulldown::setControlFalse(const LLSD& user_data)

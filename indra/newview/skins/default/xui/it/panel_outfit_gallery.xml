@@ -1,11 +1,7 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="Outfit Gallery">
 	<panel name="bottom_panel">
-		<menu_button name="options_gear_btn" tool_tip="
-Mostra opzioni aggiuntive
-"/>
-		<button name="trash_btn" tool_tip="
-Cancella l'outfit selezionato
-"/>
+		<menu_button name="options_gear_btn" tool_tip=" Mostra opzioni aggiuntive " />
+		<button name="trash_btn" tool_tip=" Cancella l'outfit selezionato " />
 	</panel>
-</panel>
+<text name="no_outfits_txt">Ricerca...</text><string name="outfit_photo_string">Foto dell'outfit "[OUTFIT_NAME]"</string><string name="no_outfits_msg">Non hai ancora nessun outfit. Prova [secondlife:///app/search/all/ Cerca]</string><string name="no_matched_outfits_msg">Nessun elemento corrispondente.</string></panel>

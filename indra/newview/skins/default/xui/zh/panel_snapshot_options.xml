@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="panel_snapshot_options">
-	<button label="儲存到硬碟" name="save_to_computer_btn"/>
-	<button label="儲存到收納區" name="save_to_inventory_btn"/>
-	<button label="分享至檔案訊息發佈" name="save_to_profile_btn"/>
-	<button label="分享到臉書" name="send_to_facebook_btn"/>
-	<button label="分享到推特" name="send_to_twitter_btn"/>
-	<button label="分享到Flickr" name="send_to_flickr_btn"/>
-	<button label="用電郵傳送" name="save_to_email_btn"/>
-</panel>
+	<button label="儲存到硬碟" name="save_to_computer_btn" />
+	<button label="儲存到收納區" name="save_to_inventory_btn" />
+	<button label="分享至檔案訊息發佈" name="save_to_profile_btn" />
+	<button label="分享到臉書" name="send_to_facebook_btn" />
+	<button label="分享到推特" name="send_to_twitter_btn" />
+	<button label="分享到Flickr" name="send_to_flickr_btn" />
+	<button label="用電郵傳送" name="save_to_email_btn" />
+<text name="fee_hint_lbl">費用依你的訂閱等級而定。等級越高，收費越低。</text></panel>

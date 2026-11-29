@@ -4,7 +4,7 @@
 		Ładowanie...
 	</panel.string>
 	<panel.string name="can_not_view">
-		Nie możesz zobaczyć ani edytować tego skryptu, ponieważ ustawiono dla niego &quot;brak kopiowania&quot; lub &quot;brak modyfikacji&quot;. Aby zobaczyć lub edytować skrypt, potrzebujesz tych uprawnień.
+		Nie możesz zobaczyć ani edytować tego skryptu, ponieważ ustawiono dla niego "brak kopiowania" lub "brak modyfikacji". Aby zobaczyć lub edytować skrypt, potrzebujesz tych uprawnień.
 	</panel.string>
 	<panel.string name="public_objects_can_not_run">
 		Publiczne obiekty nie mogą uruchamiać skryptów
@@ -48,4 +48,4 @@
 	<combo_box label="Wstaw..." name="Insert..." />
 	<button label="Zapisz" label_selected="Zapisz" name="Save_btn" />
 	<button label="Edytuj..." name="Edit_btn" />
-</panel>
+<combo_box name="compile_target"><combo_box.item name="compile_target_mono" label="LSL na Mono (zalecane)" /><combo_box.item name="compile_target_lsl2" label="LSL starszego typu" /><combo_box.item name="compile_target_lsl_luau" label="LSL na Luau" /><combo_box.item name="compile_target_luau" label="Lua" /></combo_box><text name="compile_target_label">Kompilator:</text></panel>

@@ -22,4 +22,4 @@
 		<button label="Zapłać" label_selected="Zapłać" name="pay btn" />
 		<button label="Anuluj" label_selected="Anuluj" name="cancel btn" />
 	</panel>
-</floater>
+<text name="payment_message_label">Opis (opcjonalnie):</text></floater>

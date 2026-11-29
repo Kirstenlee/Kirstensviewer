@@ -89,7 +89,7 @@ VSOutput main(VSInput IN)
     float d = length(oEyeVec.xy);
     float ld = min(d, 2560.0);
 
-    pos.xy = eyeVec.xy + oEyeVec.xy / d * ld;
+    pos.xy = eyeVec.xy + oEyeVec.xy * (ld / max(d, 1e-4)); // S24: no 0/0 when directly above or below the vertex
     OUT.view.xyz = oEyeVec;
 
     d = clamp(ld / 1536.0 - 0.5, 0.0, 1.0);

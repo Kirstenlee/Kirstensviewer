@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="worldmap" title="世界地圖">
 	<panel name="layout_panel_1">
 		<text name="events_label">
@@ -6,7 +6,7 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_2">
-		<button name="Show My Location" tool_tip="以我的化身所在位置居中地圖"/>
+		<button name="Show My Location" tool_tip="以我的化身所在位置居中地圖" />
 		<text name="me_label">
 			我自己
 		</text>
@@ -25,7 +25,7 @@
 		<text name="by_owner_label">
 			依所有人
 		</text>
-		<button name="Go Home" tool_tip="瞬間返回我的家"/>
+		<button name="Go Home" tool_tip="瞬間返回我的家" />
 		<text name="Home_label">
 			我的家
 		</text>
@@ -35,7 +35,7 @@
 		<text name="pg_label">
 			一般普級
 		</text>
-		<check_box initial_value="true" name="events_mature_chk"/>
+		<check_box initial_value="true" name="events_mature_chk" />
 		<text name="events_mature_label">
 			適度成人
 		</text>
@@ -50,24 +50,24 @@
 	</panel>
 	<panel name="layout_panel_4">
 		<combo_box label="線上的朋友" name="friend combo" tool_tip="顯示朋友在地圖上">
-			<combo_box.item label="我線上的朋友" name="item1"/>
+			<combo_box.item label="我線上的朋友" name="item1" />
 		</combo_box>
 		<combo_box label="我的地標" name="landmark combo" tool_tip="將地標位置顯示在地圖上">
-			<combo_box.item label="我的地標" name="item1"/>
+			<combo_box.item label="我的地標" name="item1" />
 		</combo_box>
-		<search_editor label="地區依名稱" name="location" tool_tip="輸入一個地區的名稱"/>
-		<button label="尋找" name="DoSearch" tool_tip="搜尋地區"/>
-		<button name="Clear" tool_tip="清楚追蹤線並重設地圖"/>
+		<search_editor label="地區依名稱" name="location" tool_tip="輸入一個地區的名稱" />
+		<button label="尋找" name="DoSearch" tool_tip="搜尋地區" />
+		<button name="Clear" tool_tip="清楚追蹤線並重設地圖" />
 		<text name="events_label">
 			位置：
 		</text>
-		<button label="瞬間傳送" name="Teleport" tool_tip="瞬間傳送到所選的位置"/>
-		<button label="覆製 SLurl" name="copy_slurl" tool_tip="將目前位置複製為可在網路上使用的 SLurl。"/>
-		<button label="顯示選擇" name="Show Destination" tool_tip="將所選位置移到地圖中央"/>
+		<button label="瞬間傳送" name="Teleport" tool_tip="瞬間傳送到所選的位置" />
+		<button label="覆製 SLurl" name="copy_slurl" tool_tip="將目前位置複製為可在網路上使用的 SLurl。" />
+		<button label="顯示選擇" name="Show Destination" tool_tip="將所選位置移到地圖中央" />
 	</panel>
 	<panel name="layout_panel_5">
 		<text name="zoom_label">
 			縮放
 		</text>
 	</panel>
-</floater>
+<layout_stack name="floater_map_stack"><layout_panel name="controls_lp"><panel name="layout_panel_2"><text name="person_label">人</text><button name="Go Home" tool_tip="瞬間返回我的家" /><text name="Home_label">我的家</text><text name="pg_label">一般</text><text name="events_mature_label">適度成人</text><text name="events_adult_label">完全成人</text><button name="Show My Location" tool_tip="將地圖中心移到我化身的位置" /><text name="me_label">我</text><text name="infohub_label">資訊中心</text><text name="land_sale_label">土地出售</text><text name="auction_label">土地拍賣</text><text name="by_owner_label">地主自售</text><text name="grid_coords_label">顯示網格地圖座標</text><text name="events_label">活動：</text></panel><panel name="layout_panel_7"><button name="Teleport" label="瞬間傳送" tool_tip="瞬間傳送到所選位置" /><button name="copy_slurl" label="複製 SLurl" tool_tip="將目前位置複製為 SLurl 以供網頁使用。" /><text name="events_label">位置：</text><button name="Show Destination" label="顯示所選項目" tool_tip="將地圖中心移到所選位置" /></panel><panel name="layout_panel_5"><text name="zoom_label">縮放</text></panel><panel name="layout_panel_1"><text name="events_label">圖例</text></panel><panel name="layout_panel_3"><text name="find_on_map_label">在地圖上尋找</text></panel><panel name="layout_panel_4"><combo_box name="friend combo" label="線上朋友" tool_tip="在地圖上顯示朋友"><combo_box.item name="item1" label="我的線上朋友" /></combo_box><combo_box name="landmark combo" label="我的地標" tool_tip="要在地圖上顯示的地標"><combo_box.item name="item1" label="我的地標" /></combo_box><search_editor name="location" label="依名稱搜尋地區" tool_tip="輸入地區名稱" /><button name="DoSearch" label="尋找" tool_tip="搜尋地區" /><button name="Clear" tool_tip="清除追蹤線並重設地圖" /></panel></layout_panel><layout_panel name="map_lp"><panel name="expand_btn_panel" tool_tip="隱藏地圖控制項"><icon name="expand_collapse_icon" tool_tip="隱藏地圖控制項" /></panel></layout_panel></layout_stack><string name="UnnamedParcel">（未命名地段）</string></floater>

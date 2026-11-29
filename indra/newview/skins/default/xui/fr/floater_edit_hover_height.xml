@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="HoverHeight" title="DÉFINIR LA HAUTEUR DE SUSTENTATION">
-	<slider label="Hauteur" name="HoverHeightSlider"/>
-</floater>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="HoverHeight" title="S24 Hauteur de survol">
+	<slider label="Hauteur" name="HoverHeightSlider" />
+<check_box name="BindCameraCheck" label="Lier la vue de la caméra" /></floater>

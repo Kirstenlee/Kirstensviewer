@@ -46,4 +46,4 @@
 	<button label="Usuń..." name="remove_banned_avatar_btn" />
 	<button label="Wyślij wiadomość do Majątku..." name="message_estate_btn" />
 	<button label="Wyrzuć Rezydenta z Majątku..." name="kick_user_from_estate_btn" />
-</panel>
+<radio_group name="externally_visible_radio"><radio_item name="estate_restricted_access" label="Tylko Rezydenci i grupy z karty Dostęp" /><radio_item name="estate_public_access" label="Każdy może odwiedzać" /></radio_group><check_box name="limit_bots" label="Nie może być agentem skryptowym" tool_tip="Aby mieć dostęp do tego Majątku, Rezydenci nie mogą być agentami skryptowymi (botami).  Więcej informacji: [SUPPORT_SITE]." /><check_box name="parcel_access_override" label="Właściciele działek mogą zaostrzyć" /></panel>

@@ -28,8 +28,8 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfloateravatarwelcomepack.h"
+#include "kvwelcomepack.h"
 #include "llmediactrl.h"
-#include "lluictrlfactory.h"
 #include "llviewercontrol.h"
 #include "llweb.h"
 
@@ -42,6 +42,7 @@ LLFloaterAvatarWelcomePack::~LLFloaterAvatarWelcomePack()
 {
     if (mAvatarPicker)
     {
+        mAvatarPicker->remObserver(this);
         mAvatarPicker->navigateStop();
         mAvatarPicker->clearCache();          //images are reloading each time already
         mAvatarPicker->unloadMediaSource();
@@ -54,11 +55,49 @@ bool LLFloaterAvatarWelcomePack::postBuild()
     if (mAvatarPicker)
     {
         mAvatarPicker->clearCache();
-        mAvatarPicker->setErrorPageURL(gSavedSettings.getString("GenericErrorPageURL"));
-        std::string url = gSavedSettings.getString("AvatarWelcomePack");
-        url = LLWeb::expandURLSubstitutions(url, LLSD());
-        mAvatarPicker->navigateTo(url, std::string{HTTP_CONTENT_TEXT_HTML});
+        // S24 : the window shows its own "did not load" state, so no error page is asked for
+        mAvatarPicker->addObserver(this);
+        loadPage();
     }
 
     return true;
+}
+
+void LLFloaterAvatarWelcomePack::loadPage()
+{
+    if (!mAvatarPicker) { return; }
+    if (KVWelcomeView* view = findChild<KVWelcomeView>("welcome_view")) { view->setState(KVWelcomeView::LOADING); }
+    mAvatarPicker->setVisible(true);
+    mLoadTimer.reset();
+    std::string url = gSavedSettings.getString("AvatarWelcomePack");
+    url = LLWeb::expandURLSubstitutions(url, LLSD());
+    mAvatarPicker->navigateTo(url, std::string{HTTP_CONTENT_TEXT_HTML});
+}
+
+void LLFloaterAvatarWelcomePack::handleMediaEvent(LLPluginClassMedia* self, EMediaEvent event)
+{
+    KVWelcomeView* view = findChild<KVWelcomeView>("welcome_view");
+    if (!view) { return; }
+    switch (event)
+    {
+    case MEDIA_EVENT_NAVIGATE_COMPLETE:
+        if (view->state() == KVWelcomeView::LOADING) { view->setState(KVWelcomeView::READY); }
+        break;
+    case MEDIA_EVENT_NAVIGATE_ERROR_PAGE:
+    case MEDIA_EVENT_PLUGIN_FAILED:
+    case MEDIA_EVENT_PLUGIN_FAILED_LAUNCH:
+        view->setState(KVWelcomeView::FAILED);
+        break;
+    default:
+        break;
+    }
+}
+
+void LLFloaterAvatarWelcomePack::draw()
+{
+    KVWelcomeView* view = findChild<KVWelcomeView>("welcome_view");
+    // never leave the cover over a page that gave no word of finishing
+    if (view && view->state() == KVWelcomeView::LOADING && mLoadTimer.getElapsedTimeF32() > 30.f) { view->setState(KVWelcomeView::READY); }
+    LLFloater::draw();
+    if (view) { view->drawOverlay(); }
 }

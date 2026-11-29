@@ -36,6 +36,7 @@ class LLFloaterInventorySettings
 
 public:
     bool postBuild() override;
+    void draw() override;
 
 private:
     LLFloaterInventorySettings(const LLSD& key);

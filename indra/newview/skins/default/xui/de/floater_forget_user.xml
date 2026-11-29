@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="groups" title="GESPEICHERTE BENUTZERNAMEN"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="GESPEICHERTE BENUTZERNAMEN"><button name="forget" label="Vergessen" label_selected="Vergessen" /><check_box name="delete_data" label="Auch lokale Daten dieses Nutzers löschen" tool_tip="Löscht lokale Dateien: Chatprotokoll, Screenshot der letzten Sitzung, Browser-Cookies, Teleportverlauf, Symbolleisteneinstellungen usw. Einige lokale Dateien werden von mehreren Grids gemeinsam genutzt." /></floater>

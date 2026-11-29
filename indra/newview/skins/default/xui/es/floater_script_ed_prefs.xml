@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="floater_script_colors" title="COLORES DE SCRIPT">
 	<text name="color_pickers_label">
 		Elige los colores que desees:
@@ -6,9 +6,7 @@
 	<text name="text_label">
 		Texto
 	</text>
-	<text name="cursor_label">
-		Cursor
-	</text>
+	<text name="cursor_label">Cursor</text>
 	<text name="background_label">
 		Fondo
 	</text>
@@ -40,7 +38,7 @@ default
     state_entry()
     {
         // Comment
-        string greeting = &quot;Hola&quot;;
+        string greeting = "Hola";
         llSay(PUBLIC_CHANNEL, greeting);
     }
 }

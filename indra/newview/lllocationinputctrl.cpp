@@ -25,9 +25,11 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 
 // file includes
 #include "lllocationinputctrl.h"
+#include "krlvhandler.h"        // KRLV_TOUCHPOINT: @showloc, see krlv/README.md
 
 // common includes
 #include "llbutton.h"
@@ -633,7 +635,7 @@ void LLLocationInputCtrl::reshape(S32 width, S32 height, bool called_from_parent
 
 void LLLocationInputCtrl::onInfoButtonClicked()
 {
-	LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "agent"));
+	LLFloaterKVPlaces::showProfile(LLSD().with("type", "agent"));
 }
 
 void LLLocationInputCtrl::onForSaleButtonClicked()
@@ -651,7 +653,7 @@ void LLLocationInputCtrl::onAddLandmarkButtonClicked()
 		key["type"] = "landmark";
 		key["id"] = landmark->getUUID();
 
-		LLFloaterSidePanelContainer::showPanel("places", key);
+		LLFloaterKVPlaces::showProfile(key);
 	}
 	else
 	{
@@ -789,6 +791,11 @@ void LLLocationInputCtrl::refreshLocation()
 			: LLAgentUI::LOCATION_FORMAT_NO_COORDS);
 
 	if (!LLAgentUI::buildLocationString(location_name, format)) 
+	{
+		location_name = "???";
+	}
+	// KRLV_TOUCHPOINT: @showloc hides the parcel/region name here, see krlv/README.md
+	if (gKRlv.isRestricted("showloc"))
 	{
 		location_name = "???";
 	}
@@ -1104,6 +1111,10 @@ void LLLocationInputCtrl::changeLocationPresentation()
 	if (!mTextEntry)
 		return;
 
+	// KRLV_TOUCHPOINT: @showloc - a click must not turn the box into the address of this place
+	if (gKRlv.isRestricted("showloc"))
+		return;
+
 	//change location presentation only if user does not select/paste anything and 
 	//human-readable region name is being displayed
 	if(!mTextEntry->hasSelection() && mTextEntry->getText() == mHumanReadableLocation)
@@ -1143,7 +1154,7 @@ void LLLocationInputCtrl::onLocationContextMenuItemClicked(const LLSD& userdata)
 		}
 		else
 		{
-			LLFloaterSidePanelContainer::showPanel("places", LLSD().with("type", "landmark").with("id",landmark->getUUID()));
+			LLFloaterKVPlaces::showProfile(LLSD().with("type", "landmark").with("id",landmark->getUUID()));
 
 		}
 	}

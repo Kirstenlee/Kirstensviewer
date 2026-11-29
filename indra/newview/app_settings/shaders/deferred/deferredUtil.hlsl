@@ -133,9 +133,10 @@ float4 decodeNormal(float4 norm);
 
 float3 clampHDRRange(float3 color)
 {
-    color = lerp(color, float3(1, 1, 1), isinf(color));
-    color = lerp(color, float3(0, 0, 0), isnan(color));
-    return clamp(color, float3(0, 0, 0), float3(11.2, 11.2, 11.2));
+    // S24: a real select (lerp by a bool is arithmetic and turns +inf into NaN); NaN falls to 0 because
+    // D3D max() returns the non-NaN operand
+    color = isinf(color) ? float3(1, 1, 1) : color;
+    return min(max(color, float3(0, 0, 0)), float3(11.2, 11.2, 11.2));
 }
 
 float calcLegacyDistanceAttenuation(float distance, float falloff)
@@ -370,7 +371,10 @@ void pbrIbl(float3 diffuseColor,
             out float3 diffuseOut,
             out float3 specularOut)
 {
-    float2 brdf = BRDF(clamp(nv, 0, 1), 1.0 - perceptualRough);
+    // S24: the BRDF LUT is rendered under D3D's top-down texture origin, so row 0 holds roughness 0 (checked against an
+    // independent integral of the same BRDF). The GL original sampled 1.0 - roughness because GL's origin is the
+    // other way up; here that read the mirrored row. The LUT asset and both generators are unchanged.
+    float2 brdf = BRDF(clamp(nv, 0, 1), perceptualRough);
     float3 diffuseLight = irradiance;
     float3 specularLight = radiance;
 

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="worldmap" title="КАРТА МИРА">
 	<panel name="layout_panel_1">
 		<text name="events_label">
@@ -6,7 +6,7 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_2">
-		<button name="Show My Location" tool_tip="Центрировать карту на позиции моего аватара"/>
+		<button name="Show My Location" tool_tip="Центрировать карту на позиции моего аватара" />
 		<text name="me_label">
 			Я
 		</text>
@@ -25,7 +25,7 @@
 		<text name="by_owner_label">
 			владельцем
 		</text>
-		<button name="Go Home" tool_tip="Телепортация домой"/>
+		<button name="Go Home" tool_tip="Телепортация домой" />
 		<text name="Home_label">
 			Дом
 		</text>
@@ -35,7 +35,7 @@
 		<text name="pg_label">
 			Общие
 		</text>
-		<check_box initial_value="true" name="events_mature_chk"/>
+		<check_box initial_value="true" name="events_mature_chk" />
 		<text name="events_mature_label">
 			Умеренные
 		</text>
@@ -50,24 +50,24 @@
 	</panel>
 	<panel name="layout_panel_4">
 		<combo_box label="Друзья онлайн" name="friend combo" tool_tip="Показать друзей на карте">
-			<combo_box.item label="Мои друзья онлайн" name="item1"/>
+			<combo_box.item label="Мои друзья онлайн" name="item1" />
 		</combo_box>
 		<combo_box label="Мои закладки" name="landmark combo" tool_tip="Показать на карте мои закладки">
-			<combo_box.item label="Мои закладки" name="item1"/>
+			<combo_box.item label="Мои закладки" name="item1" />
 		</combo_box>
-		<search_editor label="Название региона" name="location" tool_tip="Введите название региона"/>
-		<button label="Поиск" name="DoSearch" tool_tip="Поиск региона"/>
-		<button name="Clear" tool_tip="Очистить отслеживание и сбросить карту до стандартного вида"/>
+		<search_editor label="Название региона" name="location" tool_tip="Введите название региона" />
+		<button label="Поиск" name="DoSearch" tool_tip="Поиск региона" />
+		<button name="Clear" tool_tip="Очистить отслеживание и сбросить карту до стандартного вида" />
 		<text name="events_label">
 			Место:
 		</text>
-		<button label="Телепортация" name="Teleport" tool_tip="Телепортация в выбранное место"/>
-		<button label="Копировать URL SL" name="copy_slurl" tool_tip="Копировать текущее место в виде URL-адреса SL для использования в интернете."/>
-		<button label="Показать выбранное" name="Show Destination" tool_tip="Центрировать карту на выбранном месте"/>
+		<button label="Телепортация" name="Teleport" tool_tip="Телепортация в выбранное место" />
+		<button label="Копировать URL SL" name="copy_slurl" tool_tip="Копировать текущее место в виде URL-адреса SL для использования в интернете." />
+		<button label="Показать выбранное" name="Show Destination" tool_tip="Центрировать карту на выбранном месте" />
 	</panel>
 	<panel name="layout_panel_5">
 		<text name="zoom_label">
 			Увеличение
 		</text>
 	</panel>
-</floater>
+<layout_stack name="floater_map_stack"><layout_panel name="controls_lp"><panel name="layout_panel_2"><text name="person_label">Человек</text><button name="Go Home" tool_tip="Телепортация домой" /><text name="Home_label">Дом</text><text name="pg_label">Общий</text><text name="events_mature_label">Умеренный</text><text name="events_adult_label">Взрослый</text><button name="Show My Location" tool_tip="Центрировать карту на моем аватаре" /><text name="me_label">Я</text><text name="infohub_label">Инфохаб</text><text name="land_sale_label">Продажа земли</text><text name="auction_label">аукцион земли</text><text name="by_owner_label">от владельца</text><text name="grid_coords_label">Показывать координаты на карте грида</text><text name="events_label">События:</text></panel><panel name="layout_panel_7"><button name="Teleport" label="Телепорт" tool_tip="Телепортироваться в выбранное место" /><button name="copy_slurl" label="Копир. SLurl" tool_tip="Копирует текущее место как SLurl для использования в вебе." /><text name="events_label">Место:</text><button name="Show Destination" label="Показать выбранное" tool_tip="Центрировать карту на выбранном месте" /></panel><panel name="layout_panel_5"><text name="zoom_label">Масштаб</text></panel><panel name="layout_panel_1"><text name="events_label">Легенда</text></panel><panel name="layout_panel_3"><text name="find_on_map_label">Найти на карте</text></panel><panel name="layout_panel_4"><combo_box name="friend combo" label="Друзья в сети" tool_tip="Показать друзей на карте"><combo_box.item name="item1" label="Мои друзья в сети" /></combo_box><combo_box name="landmark combo" label="Мои закладки" tool_tip="Закладка для показа на карте"><combo_box.item name="item1" label="Мои закладки" /></combo_box><search_editor name="location" label="Регионы по названию" tool_tip="Введите название региона" /><button name="DoSearch" label="Найти" tool_tip="Искать регион" /><button name="Clear" tool_tip="Убрать линии слежения и сбросить карту" /></panel></layout_panel><layout_panel name="map_lp"><panel name="expand_btn_panel" tool_tip="Скрыть элементы карты"><icon name="expand_collapse_icon" tool_tip="Скрыть элементы карты" /></panel></layout_panel></layout_stack><string name="UnnamedParcel">(Участок без названия)</string></floater>

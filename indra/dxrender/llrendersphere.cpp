@@ -107,8 +107,10 @@ void LLRenderSphere::renderDX()
     }
 
 
-    if (LLHLSLShader::sCurBoundShaderPtr->mAttributeMask & LLVertexBuffer::MAP_VERTEX)
-    { // shader expects vertex positions in vertex buffer, use fast path if only vertex data is needed
+    // S24: == not &: every shader reads positions, so a bit test sent shaders that also need texcoords or colours down a
+    // position-only buffer (input layout failure); only a shader that wants positions alone may take the fast path
+    if (LLHLSLShader::sCurBoundShaderPtr->mAttributeMask == LLVertexBuffer::MAP_VERTEX)
+    { // shader expects only vertex positions, use fast path
         mVertexBuffer->setBuffer();
         mVertexBuffer->drawRange(LLRender::TRIANGLES, 0, mVertexBuffer->getNumVerts(), mVertexBuffer->getNumIndices(), 0);
     }

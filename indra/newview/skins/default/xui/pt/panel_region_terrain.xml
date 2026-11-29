@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Terreno" name="Terrain">
 	<text name="region_text_lbl">
 		Região:
@@ -6,11 +6,9 @@
 	<text name="region_text">
 		nenhum
 	</text>
-	<spinner label="Altura da água" name="water_height_spin"/>
-	<spinner label="Limite do aumento do 
-terreno" name="terrain_raise_spin"/>
-	<spinner bottom_delta="-34" label="Limite mais baixo do 
-terreno" name="terrain_lower_spin"/>
+	<spinner label="Altura da água" name="water_height_spin" />
+	<spinner label="Limite do aumento do  terreno" name="terrain_raise_spin" />
+	<spinner bottom_delta="-34" label="Limite mais baixo do  terreno" name="terrain_lower_spin" />
 	<text name="detail_texture_text">
     Texturas de terreno
   </text>
@@ -41,22 +39,22 @@ terreno" name="terrain_lower_spin"/>
 	<text name="height_text_lbl7">
 		Nordeste
 	</text>
-	<spinner label="Baixo" name="height_start_spin_1"/>
-	<spinner label="Baixo" name="height_start_spin_3"/>
-	<spinner label="Alto" name="height_range_spin_1"/>
-	<spinner label="Alto" name="height_range_spin_3"/>
+	<spinner label="Baixo" name="height_start_spin_1" />
+	<spinner label="Baixo" name="height_start_spin_3" />
+	<spinner label="Alto" name="height_range_spin_1" />
+	<spinner label="Alto" name="height_range_spin_3" />
 	<text name="height_text_lbl8">
 		Sudoeste
 	</text>
 	<text name="height_text_lbl9">
 		Sudeste
 	</text>
-	<spinner label="Baixo" name="height_start_spin_0"/>
-	<spinner label="Baixo" name="height_start_spin_2"/>
-	<spinner label="Alto" name="height_range_spin_0"/>
-	<spinner label="Alto" name="height_range_spin_2"/>
-	<button label="Download de terreno RAW..." name="download_raw_btn" tool_tip="Não disponível aos gerentes, somente aos proprietários."/>
-	<button label="Upload de terreno RAW..." name="upload_raw_btn" tool_tip="Não disponível aos gerentes, somente aos proprietários."/>
-	<button label="Nivelar o terreno" name="bake_terrain_btn" tool_tip="Ajustar terreno atual como o ponto médio para os limites de aumento/decréscimo" width="170"/>
-	<button label="Aplicar" name="apply_btn"/>
-</panel>
+	<spinner label="Baixo" name="height_start_spin_0" />
+	<spinner label="Baixo" name="height_start_spin_2" />
+	<spinner label="Alto" name="height_range_spin_0" />
+	<spinner label="Alto" name="height_range_spin_2" />
+	<button label="Download de terreno RAW..." name="download_raw_btn" tool_tip="Não disponível aos gerentes, somente aos proprietários." />
+	<button label="Upload de terreno RAW..." name="upload_raw_btn" tool_tip="Não disponível aos gerentes, somente aos proprietários." />
+	<button label="Fixar terreno" name="bake_terrain_btn" tool_tip="Ajustar terreno atual como o ponto médio para os limites de aumento/decréscimo" width="170" />
+	<button label="Aplicar" name="apply_btn" />
+<text name="detail_material_text">Materiais do terreno</text><check_box name="terrain_material_type" label="PBR metálico/rugosidade" tool_tip="Se marcado, usa materiais PBR metálico/rugosidade no terreno. Caso contrário, usa texturas." /><text name="height_text_lbl5_material">Faixas de elevação dos materiais</text><text name="height_text_lbl10_material">Estes valores representam a faixa de mistura dos materiais acima.</text><text name="height_text_lbl11_material">Medido em metros, o valor BAIXO é a altura MÁXIMA do Material nº 1 e o valor ALTO é a altura MÍNIMA do Material nº 4.</text></panel>

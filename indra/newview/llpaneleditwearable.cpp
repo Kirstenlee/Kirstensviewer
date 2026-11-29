@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llpaneleditwearable.h"
+#include "llfiltereditor.h"
 #include "llpanel.h"
 #include "llviewerwearable.h"
 #include "lluictrl.h"
@@ -725,6 +726,24 @@ bool LLPanelEditWearable::postBuild()
 
         mNameEditor = getChild<LLLineEditor>("description");
 
+        // [S24] the find line takes the top of the editors' space
+        mSubpanels = getChild<LLView>("edit_subpanel_container");
+        mFindEditor = getChild<LLFilterEditor>("slider_find");
+        mFindEditor->setCommitCallback([this](LLUICtrl*, const LLSD& value) { applyFind(value.asString()); });
+        mCompactBtn = getChild<LLButton>("compact_btn");
+        mCompactBtn->setClickedCallback([this](LLUICtrl*, const LLSD&) { setCompact(true); });
+        mPicturesBtn = getChild<LLButton>("pictures_btn");
+        mPicturesBtn->setClickedCallback([this](LLUICtrl*, const LLSD&) { setCompact(false); });
+        mCompactBtn->setToggleState(gSavedSettings.getBOOL("KVAppearanceCompact"));
+        mPicturesBtn->setToggleState(!gSavedSettings.getBOOL("KVAppearanceCompact"));
+        mFindScroll = getChild<LLView>("find_scroll");
+        mFindList = getChild<LLScrollingPanelList>("find_list");
+        {
+                LLRect space = mSubpanels->getRect();
+                space.mTop -= 27;
+                mSubpanels->setShape(space);
+        }
+
         mPanelTitle = getChild<LLTextBox>("edit_wearable_title");
         mDescTitle = getChild<LLTextBox>("description_text");
 
@@ -748,6 +767,7 @@ bool LLPanelEditWearable::postBuild()
         // because currently they are the only ones whose 'wearable_accordion' has
         // multiple accordion tabs (see EXT-8164 for details).
         setWearablePanelVisibilityChangeCallback(mPanelShape);
+        setupHover();
         setWearablePanelVisibilityChangeCallback(mPanelSkin);
         setWearablePanelVisibilityChangeCallback(mPanelEyes);
         setWearablePanelVisibilityChangeCallback(mPanelHair);
@@ -869,9 +889,102 @@ bool LLPanelEditWearable::isDirty() const
 
 
 //virtual
+// [S24] each section header says how many of its sliders differ from what is saved
+void LLPanelEditWearable::updateChangedCounts()
+{
+        const F64 now = LLTimer::getElapsedSeconds().value();
+        if (!mWearablePtr || now - mCountedAt < 0.3)
+        {
+                return;
+        }
+        mCountedAt = now;
+        const LLEditWearableDictionary::WearableEntry* entry = LLEditWearableDictionary::getInstance()->getWearable(mWearablePtr->getType());
+        if (!entry)
+        {
+                return;
+        }
+        std::map<LLAccordionCtrlTab*, S32> counts;
+        for (U8 index = 0; index < (U8)entry->mSubparts.size(); ++index)
+        {
+                const LLEditWearableDictionary::SubpartEntry* subpart = LLEditWearableDictionary::getInstance()->getSubpart(entry->mSubparts[index]);
+                if (!subpart)
+                {
+                        continue;
+                }
+                auto tab = mAccordionTabs.find(subpart->mAccordionTab);
+                auto list = mParamPanels.find(subpart->mParamList);
+                if (tab == mAccordionTabs.end() || list == mParamPanels.end())
+                {
+                        continue;
+                }
+                S32& changed = counts[tab->second];
+                for (LLScrollingPanel* panel : list->second->getPanelList())
+                {
+                        const LLScrollingPanelParamBase* row = dynamic_cast<const LLScrollingPanelParamBase*>(panel);
+                        F32 saved = 0.f;
+                        if (row && row->mParam && mWearablePtr->getSavedVisualParamWeight(row->mParam->getID(), saved)
+                                && fabsf(mWearablePtr->getVisualParamWeight(row->mParam->getID()) - saved) > 0.001f)
+                        {
+                                ++changed;
+                        }
+                }
+        }
+        for (const auto& item : counts)
+        {
+                LLAccordionCtrlTab* tab = item.first;
+                // the plain title is kept from the first time it is seen
+                auto known = mTabTitles.find(tab);
+                if (known == mTabTitles.end())
+                {
+                        known = mTabTitles.emplace(tab, tab->getTitle()).first;
+                }
+                const std::string title = item.second ? known->second + llformat("  -  %d changed", item.second) : known->second;
+                if (tab->getTitle() != title)
+                {
+                        tab->setTitle(title);
+                }
+        }
+}
+
+// [S24] moving previews at once; letting go (or typing a value) saves, and the saved setting is what the viewer applies
+void LLPanelEditWearable::setupHover()
+{
+        mHoverSlider = mPanelShape ? mPanelShape->findChild<LLSliderCtrl>("shape_hover") : nullptr;
+        LLControlVariable* control = gSavedPerAccountSettings.getControl("AvatarHoverOffsetZ").get();
+        if (!mHoverSlider || !control)
+        {
+                return;
+        }
+        mHoverSlider->setMinValue(MIN_HOVER_Z);
+        mHoverSlider->setMaxValue(MAX_HOVER_Z);
+        mHoverSlider->setValue(gSavedPerAccountSettings.getF32("AvatarHoverOffsetZ"));
+        const auto save = [this](LLUICtrl*, const LLSD&)
+        {
+                gSavedPerAccountSettings.setF32("AvatarHoverOffsetZ", mHoverSlider->getValueF32());
+        };
+        mHoverSlider->setSliderMouseUpCallback(save);
+        mHoverSlider->setSliderEditorCommitCallback(save);
+        mHoverSlider->setCommitCallback([this](LLUICtrl*, const LLSD&)
+        {
+                if (isAgentAvatarValid())
+                {
+                        gAgentAvatarp->setHoverOffset(LLVector3(0.f, 0.f, llclamp(mHoverSlider->getValueF32(), MIN_HOVER_Z, MAX_HOVER_Z)), false);
+                }
+        });
+        mHoverSlot = control->getCommitSignal()->connect([this](LLControlVariable*, const LLSD& value, const LLSD&)
+        {
+                mHoverSlider->setValue(value);
+        });
+}
+
 void LLPanelEditWearable::draw()
 {
         updateVerbs();
+        updateChangedCounts();
+        if (mHoverSlider)
+        {
+                mHoverSlider->setEnabled(gAgent.getRegion() && gAgent.getRegion()->avatarHoverHeightEnabled());
+        }
         if (getWearable() && getWearable()->getType() == LLWearableType::WT_SHAPE)
         {
                 //updating avatar height
@@ -898,6 +1011,12 @@ void LLPanelEditWearable::setVisible(bool visible)
 
 void LLPanelEditWearable::setWearable(LLViewerWearable *wearable, bool disable_camera_switch)
 {
+        // [S24] a search belongs to the item it was made on
+        if (mFindEditor)
+        {
+                mFindEditor->setText(LLStringUtil::null);
+                applyFind(std::string());
+        }
         showWearable(mWearablePtr, false, disable_camera_switch);
         mWearablePtr = wearable;
         showWearable(mWearablePtr, true, disable_camera_switch);
@@ -1433,6 +1552,108 @@ void LLPanelEditWearable::updateScrollingPanelUI()
 
                         panel_list->updatePanels(true);
                 }
+                if (mFindList && mFindScroll->getVisible())
+                {
+                        mFindList->updatePanels(true);
+                }
+        }
+}
+
+// [S24] the matching sliders of every section, in one list over the sections
+void LLPanelEditWearable::applyFind(const std::string& text)
+{
+        std::string wanted = text;
+        LLStringUtil::trim(wanted);
+        LLStringUtil::toLower(wanted);
+        mFindList->clearPanels();
+        const bool searching = !wanted.empty() && mWearablePtr && isAgentAvatarValid();
+        mSubpanels->setVisible(!searching);
+        mFindScroll->setVisible(searching);
+        if (!searching)
+        {
+                return;
+        }
+        const LLWearableType::EType type = mWearablePtr->getType();
+        const LLEditWearableDictionary::WearableEntry* entry = LLEditWearableDictionary::getInstance()->getWearable(type);
+        if (!entry)
+        {
+                return;
+        }
+        LLScrollingPanelParam::sUpdateDelayFrames = 0;
+        for (U8 index = 0; index < (U8)entry->mSubparts.size(); ++index)
+        {
+                const LLEditWearableDictionary::SubpartEntry* subpart = LLEditWearableDictionary::getInstance()->getSubpart(entry->mSubparts[index]);
+                if (!subpart || subpart->mEditGroup.empty() || !(gAgentAvatarp->getSex() & subpart->mSex))
+                {
+                        continue;
+                }
+                value_map_t sorted_params;
+                getSortedParams(sorted_params, subpart->mEditGroup);
+                value_map_t matches;
+                for (const auto& item : sorted_params)
+                {
+                        std::string name = item.second->getDisplayName();
+                        LLStringUtil::toLower(name);
+                        if (name.find(wanted) != std::string::npos)
+                        {
+                                matches.insert(item);
+                        }
+                }
+                LLJoint* jointp = gAgentAvatarp->getJoint(subpart->mTargetJoint);
+                if (!jointp)
+                {
+                        jointp = gAgentAvatarp->getJoint("mHead");
+                }
+                for (const auto& item : matches)
+                {
+                        LLPanel::Params p;
+                        p.name("LLScrollingPanelParam");
+                        if (type == LLWearableType::WT_PHYSICS)
+                        {
+                                mFindList->addPanel(new LLScrollingPanelParamBase(p, NULL, item.second, true, getWearable(), jointp));
+                        }
+                        else
+                        {
+                                mFindList->addPanel(new LLScrollingPanelParam(p, NULL, item.second, true, getWearable(), jointp));
+                        }
+                }
+        }
+        mFindList->updatePanels(true);
+}
+
+void LLPanelEditWearable::setCompact(bool compact)
+{
+        // a pair: the one in use stays lit, even when pressed again
+        mCompactBtn->setToggleState(compact);
+        mPicturesBtn->setToggleState(!compact);
+        if (compact == (bool)gSavedSettings.getBOOL("KVAppearanceCompact"))
+        {
+                return;
+        }
+        gSavedSettings.setBOOL("KVAppearanceCompact", compact);
+        std::vector<LLScrollingPanelList*> lists{ mFindList };
+        for (const auto& item : mParamPanels)
+        {
+                lists.push_back(item.second);
+        }
+        for (LLScrollingPanelList* list : lists)
+        {
+                if (!list)
+                {
+                        continue;
+                }
+                for (LLScrollingPanel* panel : list->getPanelList())
+                {
+                        if (LLScrollingPanelParam* param = dynamic_cast<LLScrollingPanelParam*>(panel))
+                        {
+                                param->applyCompact();
+                        }
+                }
+                list->rearrange();
+        }
+        if (!compact)
+        {
+                updateScrollingPanelUI();       // the pictures were not kept up to date while hidden
         }
 }
 

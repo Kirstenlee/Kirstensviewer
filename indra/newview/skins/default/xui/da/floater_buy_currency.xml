@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy currency" title="KØB L$">
 	<floater.string name="buy_currency">
 		Køb L$ [LINDENS] for ca. [LOCALAMOUNT]
@@ -58,9 +58,12 @@ objektet.
 	<text name="purchase_warning_notenough">
 		Du køber ikke nok L$. Forøg venligst beløbet.
 	</text>
-	<button label="Køb nu" name="buy_btn"/>
-	<button label="Annullér" name="cancel_btn"/>
+	<button label="Køb nu" name="buy_btn" />
+	<button label="Annullér" name="cancel_btn" />
   <floater.string name="info_cannot_buy">
 		Kan ikke købe
 	</floater.string>
-</floater>
+<layout_stack name="outer_stack"><layout_panel name="layout_panel_title"><text name="info_buying">Køb L$</text><text name="info_need_more">Du har brug for flere L$</text></layout_panel><layout_panel name="layout_panel_buttons"><button name="cancel_btn" label="Annullér" /><text name="contacting">Kontakter LindeX...</text><button name="buy_btn" label="Køb L$ nu" /></layout_panel><layout_panel name="layout_panel_price"><text name="target_price_label">Du skal bruge</text><text name="target_price">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_balance"><text name="balance_label">Du har nu</text><text name="balance_amount">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_required"><text name="required_label">Du bør mindst købe</text><text name="required_amount">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_action"><text name="currency_action">Vælg det beløb, du vil købe</text><text name="currency_est">Ca. [LOCALAMOUNT]</text><text name="getting_data">Beregner...</text><text name="total_label">Din nye saldo bliver</text><text name="total_amount">L$ [AMT]</text></layout_panel><layout_panel name="layout_panel_msg"><text name="currency_links">[http://www.secondlife.com/my/account/payment_method_management.php betalingsmetode] | [http://www.secondlife.com/my/account/currency.php valuta]</text><text name="exchange_rate_note">Indtast beløbet igen for at se den seneste vekselkurs.</text><text name="purchase_warning_repurchase">
+Når du har modtaget dine L$, skal du prøve
+dit køb igen.
+</text></layout_panel></layout_stack></floater>

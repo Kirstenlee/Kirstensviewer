@@ -7,4 +7,4 @@
 	</text>
 	<button label="Uwolnij" name="release_btn" />
 	<button label="Zamknij" name="close_btn" />
-</floater>
+<button name="start_btn" label="Start" /><button name="stop_btn" label="Zatrzymaj" /></floater>

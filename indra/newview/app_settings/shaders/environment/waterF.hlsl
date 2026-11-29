@@ -319,9 +319,12 @@ float4 main(PSInput IN) : SV_Target
         distort2 = distort;
     }
 
-    float4 fb = (probe_capture > 0.5)
-        ? applyWaterFogViewLinear(viewVec * 2048.0, float4(1.0, 1.0, 1.0, 1.0))
-        : screenTex.Sample(screenTexSampler, float2(distort2.x, 1.0 - distort2.y));
+    // S24: the fog is only evaluated for probe capture; a ternary would run it for every pixel
+    float4 fb = screenTex.Sample(screenTexSampler, float2(distort2.x, 1.0 - distort2.y));
+    if (probe_capture > 0.5)
+    {
+        fb = applyWaterFogViewLinear(viewVec * 2048.0, float4(1.0, 1.0, 1.0, 1.0));
+    }
 
 #else
     float4 fb = applyWaterFogViewLinear(viewVec * 2048.0, float4(1.0, 1.0, 1.0, 1.0));
@@ -405,7 +408,23 @@ float4 main(PSInput IN) : SV_Target
     // across the whole visible surface, giving an actual controllable gradient.
     static const float kWaterHorizonFadeAngle = 0.45;
     float3 clamped_additive = min(additive, float3(0.6, 0.6, 0.6)) * waterHorizonFadeIntensity;
-    float3 hazed = atmosFragLighting(color.rgb, clamped_additive, atten);
+    // S24: the intensity is applied before an sRGB-to-linear curve that climbs steeply above 1, so the
+    // haze light gets a soft ceiling: unchanged up to the knee, then eased in. kWaterHazeWhiten picks between
+    // keeping the hue (0, darker) and letting each channel climb on its own, washing towards white (1)
+    static const float kWaterHazeKnee = 0.7;
+    static const float kWaterHazeCeiling = 0.97;
+    static const float kWaterHazeWhiten = 0.5;
+    float3 haze_light = atmosFragLighting(float3(0, 0, 0), clamped_additive, atten);
+    float haze_room = kWaterHazeCeiling - kWaterHazeKnee;
+    float haze_peak = max(haze_light.r, max(haze_light.g, haze_light.b));
+    float3 haze_hued = haze_light;
+    if (haze_peak > kWaterHazeKnee)
+    {
+        haze_hued *= (kWaterHazeKnee + haze_room * (1.0 - exp(-(haze_peak - kWaterHazeKnee) / haze_room))) / haze_peak;
+    }
+    float3 haze_washed = min(haze_light, kWaterHazeKnee + haze_room * (1.0 - exp(-max(haze_light - kWaterHazeKnee, 0.0) / haze_room)));
+    haze_light = lerp(haze_hued, haze_washed, kWaterHazeWhiten);
+    float3 hazed = color.rgb * atten.r + haze_light;
     float horizonFade = saturate(1.0 - vdu / kWaterHorizonFadeAngle);
     color.rgb = lerp(color.rgb, hazed, horizonFade);
 

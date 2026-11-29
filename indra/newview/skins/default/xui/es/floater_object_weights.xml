@@ -1,28 +1,28 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="object_weights" title="AVANZADAS">
-	<floater.string name="nothing_selected" value="--"/>
-	<text name="selected_text" value="SELECCIONADOS"/>
-	<text name="objects" value="--"/>
-	<text name="objects_label" value="Objetos"/>
-	<text name="prims" value="--"/>
-	<text name="prims_label" value="Primitivas"/>
-	<text name="weights_of_selected_text" value="PESOS DE SELECCIONADOS"/>
-	<text name="download" value="--"/>
-	<text name="download_label" value="Descargar"/>
-	<text name="physics" value="--"/>
-	<text name="physics_label" value="Física"/>
-	<text name="server" value="--"/>
-	<text name="server_label" value="Servidor"/>
-	<text name="display" value="--"/>
-	<text name="display_label" value="Mostrar"/>
-	<text name="land_impacts_text" value="IMPACTOS EN EL TERRENO"/>
-	<text name="selected" value="--"/>
-	<text name="selected_label" value="Seleccionados"/>
-	<text name="rezzed_on_land" value="--"/>
-	<text name="rezzed_on_land_label" value="Colocados en el terreno"/>
-	<text name="remaining_capacity" value="--"/>
-	<text name="remaining_capacity_label" value="Capacidad restante"/>
-	<text name="total_capacity" value="--"/>
-	<text name="total_capacity_label" value="Capacidad total"/>
-	<text name="help_SLURL" value="[secondlife:///app/help/object_weights ¿Qué es todo esto?...]"/>
-</floater>
+	<floater.string name="nothing_selected" value="--" />
+	<text name="selected_text" value="SELECCIONADOS" />
+	<text name="objects" value="--" />
+	<text name="objects_label" value="Objetos" />
+	<text name="prims" value="--" />
+	<text name="prims_label" value="Primitivas" />
+	<text name="weights_of_selected_text" value="PESOS DE SELECCIONADOS" />
+	<text name="download" value="--" />
+	<text name="download_label" value="Descargar" />
+	<text name="physics" value="--" />
+	<text name="physics_label" value="Física" />
+	<text name="server" value="--" />
+	<text name="server_label" value="Servidor" />
+	<text name="display" value="--" />
+	<text name="display_label" value="Mostrar" />
+	<text name="land_impacts_text" value="IMPACTOS EN EL TERRENO" />
+	<text name="selected" value="--" />
+	<text name="selected_label" value="Seleccionados" />
+	<text name="rezzed_on_land" value="--" />
+	<text name="rezzed_on_land_label" value="Colocados en el terreno" />
+	<text name="remaining_capacity" value="--" />
+	<text name="remaining_capacity_label" value="Capacidad restante" />
+	<text name="total_capacity" value="--" />
+	<text name="total_capacity_label" value="Capacidad total" />
+	<text name="help_SLURL" value="[secondlife:///app/help/object_weights ¿Qué es todo esto?...]" />
+<text name="high_lod_tris_label" value="Alto" /><text name="medium_lod_tris_label" value="Medio" /><text name="low_lod_tris_label" value="Bajo" /><text name="lowest_lod_tris_label" value="Mínimo" /><text name="rendering_info_text" value="DATOS DE RENDERIZADO" /><text name="lod_level_label" value="LOD (nivel detalle)" /><text name="triangles_shown_label" value="Triángulos mostrados" /><text name="pixel_area_label" value="Área en píxeles" /><text name="lod_triangles_text" value="TRIÁNGULOS DEL LOD" /></floater>

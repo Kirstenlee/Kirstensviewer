@@ -1208,6 +1208,11 @@ void LLScrollListCtrl::setCommentText(const std::string& comment_text)
     mCommentText->setValue(comment_text);
 }
 
+std::string LLScrollListCtrl::getCommentText() const
+{
+    return mCommentText ? mCommentText->getText() : std::string();
+}
+
 LLScrollListItem* LLScrollListCtrl::addSeparator(EAddPosition pos)
 {
     LLScrollListItem::Params separator_params;

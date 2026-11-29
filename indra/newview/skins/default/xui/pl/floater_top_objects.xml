@@ -60,4 +60,4 @@
 	<button label="Zwróć wszystko" name="return_all_btn" />
 	<button label="Dezakt. wybrane" name="disable_selected_btn" />
 	<button label="Dezakt. wszystko" name="disable_all_btn" />
-</floater>
+<button name="teleport_btn" label="Teleportuj do wybranego" /></floater>

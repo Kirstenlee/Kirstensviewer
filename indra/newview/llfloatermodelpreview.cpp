@@ -65,6 +65,11 @@
 #include "llviewertexteditor.h"
 #include "llviewernetwork.h"
 #include "llmaterialeditor.h"
+#include "DXRender2DUtils.h"
+#include "kvcreator.h"
+#include "kvlang.h"
+#include "kvpickers.h"
+#include "kvuidraw.h"
 
 
 //static
@@ -291,7 +296,126 @@ bool LLFloaterModelPreview::postBuild()
         mCalculateBtn->setEnabled(false);
     }
 
+    // last: making room for the header moves things, and reshape() needs the preview to exist
+    dressWindow();
+
     return true;
+}
+
+// ---- the S24 look -------------------------------------------------------------
+
+void LLFloaterModelPreview::dressWindow()
+{
+    LLWString wide = utf8str_to_wstring(kvtr("Upload Model"));
+    LLWStringUtil::toUpper(wide);
+    mGround = kvcreator::dress(this, std::string(), "S24 " + wstring_to_utf8str(wide));
+    if (!mGround)
+    {
+        return;
+    }
+    // the preview moved with everything else
+    mPreviewRect = getChild<LLView>("preview_panel")->getRect();
+
+    // found once, used every frame
+    auto handleOf = [this](const char* name)
+    {
+        LLView* view = findChild<LLView>(name);
+        return view ? view->getHandle() : LLHandle<LLView>();
+    };
+    for (const char* name : { "model_name_representation_panel", "import_tab", "weights_and_warning_panel", "right_panel" })
+    {
+        mCards.push_back(handleOf(name));
+    }
+    for (const char* name : { "upload_fee", "prim_weight", "download_weight", "physics_weight", "server_weight" })
+    {
+        mTiles.push_back(handleOf(name));
+    }
+    mPreviewPlace = handleOf("preview_panel");
+    mWarningTitle = handleOf("warning_title");
+    mWarningText = handleOf("warning_message");
+    mGround->setUnderlay([this](const LLColor4& accent) { drawDressing(accent); });
+}
+
+void LLFloaterModelPreview::drawDressing(const LLColor4& accent)
+{
+    using namespace kvui;
+    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
+    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
+    const LLColor4 kWarn(1.f, 0.784f, 0.341f, 1.f);
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    LLFontDX* big = LLFontDX::getFontSansSerifBold();
+    TextList text;
+
+    auto placeOf = [this](const LLHandle<LLView>& handle, LLRect& out)
+    {
+        const LLView* view = handle.get();
+        const LLView* up = view;
+        while (up && up != this && up->getVisible()) { up = up->getParent(); }
+        if (!view || up != this) { return false; }
+        view->localRectToOtherView(view->getLocalRect(), &out, mGround);
+        return true;
+    };
+    auto box = [](const LLRect& rc, const LLColor4& fill, const LLColor4& edge)
+    {
+        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, fill, true);
+        dx_rect_2d(rc, edge, false);
+    };
+
+    LLRect rc;
+    for (const LLHandle<LLView>& handle : mCards)
+    {
+        if (placeOf(handle, rc)) { box(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), LLColor4(1.f, 1.f, 1.f, 0.13f)); }
+    }
+    if (placeOf(mPreviewPlace, rc))
+    {
+        box(rc, LLColor4(0.f, 0.f, 0.f, 0.35f), withAlpha(accent, 0.6f));
+    }
+
+    // the fee and the weights: each tile shows exactly what its (unseen) box says, split at the colon
+    for (size_t i = 0; i < mTiles.size(); ++i)
+    {
+        const LLTextBox* source = static_cast<const LLTextBox*>(mTiles[i].get());
+        if (!source) { continue; }
+        // placed even when the code has hidden the box: an empty tile keeps the row steady
+        source->localRectToOtherView(source->getLocalRect(), &rc, mGround);
+        const bool fee = i == 0;
+        box(rc, LLColor4(0.f, 0.f, 0.f, 0.45f), fee ? accent : LLColor4(1.f, 1.f, 1.f, 0.13f));
+        if (!source->getVisible()) { continue; }
+
+        std::string words = source->getText();
+        LLStringUtil::trim(words);
+        std::string label = words, value;
+        size_t at = words.find(':');
+        size_t skip = 1;
+        if (at == std::string::npos)
+        {
+            at = words.find("\xEF\xBC\x9A");     // the full-width colon
+            skip = 3;
+        }
+        if (at != std::string::npos)
+        {
+            label = words.substr(0, at);
+            value = words.substr(at + skip);
+            LLStringUtil::trim(label);
+            LLStringUtil::trim(value);
+        }
+        addText(text, fitText(sm, label, rc.getWidth() - 10), sm, rc.mLeft + 6, rc.mTop - 8, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(big, value, rc.getWidth() - 10), big, rc.mLeft + 6, rc.mBottom + 8, fee ? accent : kText,
+                LLFontDX::LEFT, LLFontDX::VCENTER);
+    }
+
+    // a warning gets an amber bar
+    LLRect title, message;
+    if (placeOf(mWarningTitle, title) && placeOf(mWarningText, message))
+    {
+        title.unionWith(message);
+        title.mLeft -= 4;
+        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        dx_rect_2d(title, withAlpha(kWarn, 0.10f), true);
+        dx_rect_2d(LLRect(title.mLeft, title.mTop, title.mLeft + 3, title.mBottom), kWarn, true);
+    }
+    flushText(text);
 }
 
 //-----------------------------------------------------------------------------

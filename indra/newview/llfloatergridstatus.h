@@ -27,45 +27,62 @@
 #ifndef LL_LLFLOATERGRIDSTATUS_H
 #define LL_LLFLOATERGRIDSTATUS_H
 
-#include "llfloaterwebcontent.h"
-#include "llviewermediaobserver.h"
+#include "llfloater.h"
+#include "llframetimer.h"
 
+#include <map>
 #include <string>
+#include <vector>
 
-class LLMediaCtrl;
+// [S24] what the status site said, kept for the window (kvgridstatus.cpp) to draw; filled on the main thread
+struct KVGridStatusData
+{
+    struct Step { std::string when; std::string state; std::string text; };
+    struct Notice { std::string title; std::string date; std::vector<Step> steps; };
+    struct Service { std::string name; std::string state; };
+    struct Group { std::string name; std::vector<Service> services; };
+    struct Event { std::string name; std::string state; std::string when; std::string text; };
 
+    std::string indicator;          // none, minor, major, critical, maintenance
+    std::string description;
+    std::string updated;            // the status page's own time, Second Life time
+    std::vector<Group> groups;
+    std::vector<Event> events;      // open incidents and planned maintenance
+    std::vector<Notice> notices;    // the history feed, newest first
+    bool haveSummary = false;
+    bool haveNotices = false;
+    bool summaryFailed = false;
+    bool noticesFailed = false;
+    U32 revision = 0;
+};
 
-class LLFloaterGridStatus :
-    public LLFloaterWebContent
+// [S24] The Grid Status window: no web page, the status site's own data drawn by KVGridStatusView.
+// The toolbar button still flashes when a notice is new or has changed.
+class LLFloaterGridStatus : public LLFloater
 {
 public:
-    typedef LLSDParamAdapter<_Params> Params;
+    LLFloaterGridStatus(const LLSD& key);
 
-    LLFloaterGridStatus(const Params& key);
+    void onOpen(const LLSD& key) override;
+    void draw() override;
+    bool handleScrollWheel(S32 x, S32 y, S32 clicks) override;
 
-    /*virtual*/ void onOpen(const LLSD& key);
-    /*virtual*/ void handleReshape(const LLRect& new_rect, bool by_user = false);
-
+    // the toolbar flash check, every GridStatusUpdateDelay seconds
     static bool checkGridStatusRSS();
-    static void getGridStatusRSSCoro();
-
-    void startGridStatusTimer();
-    bool isFirstUpdate() { return mIsFirstUpdate; }
-    void setFirstUpdate(bool first_update) { mIsFirstUpdate = first_update; }
-
-    static LLFloaterGridStatus* getInstance();
-
+    static void startGridStatusTimer();
+    // fetch the services and the notices now
+    static void refresh();
+    static const KVGridStatusData& data() { return sData; }
 
 private:
-    /*virtual*/ bool postBuild();
+    static void getGridStatusRSSCoro();
+    static void getSummaryCoro();
 
-    void applyPreferredRect();
-
+    static KVGridStatusData sData;
     static std::map<std::string, std::string> sItemsMap;
+    static bool sIsFirstUpdate;
 
-    LLFrameTimer    mGridStatusTimer;
-    bool            mIsFirstUpdate;
+    LLFrameTimer mRefreshTimer;
 };
 
 #endif  // LL_LLFLOATERGRIDSTATUS_H
-

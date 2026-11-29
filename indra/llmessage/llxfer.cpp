@@ -140,6 +140,11 @@ S32 LLXfer::receiveData (char *datap, S32 data_size)
 {
     S32 retval = 0;
 
+    if (data_size < 0)
+    {   // [S24] would reach memcpy as a huge size_t
+        return (-1);
+    }
+
     if (((S32) mBufferLength + data_size) > getMaxBufferSize())
     {   // Write existing data to disk if it's larger than the buffer size
         retval = flush();

@@ -6,4 +6,4 @@
 	<check_box name="map_check" label="Znajdować mnie na mapie" />
 	<check_box name="objects_check" label="Edytować, usuwać lub zabierać moje obiekty" />
 	<button name="perms_btn_cancel" label="Anuluj" />
-</floater>
+<button name="perms_btn_ok" label="Gotowe" /></floater>

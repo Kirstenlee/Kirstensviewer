@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="modal container" title="">
 	<floater.string name="real_url">
 		http://secondlife.com/app/tos/
@@ -6,12 +6,12 @@
 	<floater.string name="loading_url">
 		data:text/html,%3Chtml%3E%3Chead%3E%3C/head%3E%3Cbody text=%22000000%22%3E%3Ch2%3E Henter %3Ca%20target%3D%22_external%22%20href%3D%22http%3A//secondlife.com/app/tos/%22%3ETerms%20of%20Service%3C/a%3E...%3C/h2%3E %3C/body%3E %3C/html%3E
 	</floater.string>
-	<button label="Fortsæt" label_selected="Fortsæt" name="Continue"/>
-	<button label="Annullér" label_selected="Annullér" name="Cancel"/>
+	<button label="Fortsæt" label_selected="Fortsæt" name="Continue" />
+	<button label="Annullér" label_selected="Annullér" name="Cancel" />
   <text name="agree_list">
-	  Jeg er enig med &quot;Terms of Service and Privacy Policy&quot;
+	  Jeg er enig med "Terms of Service and Privacy Policy"
   </text>
 	<text name="tos_heading">
-		Læs venligst følgende &quot;Terms of Service and Privacy Policy&quot; grundigt. For at fortsætte med at logge på [SECOND_LIFE], skal du acceptere aftale.
+		Læs venligst følgende "Terms of Service and Privacy Policy" grundigt. For at fortsætte med at logge på [SECOND_LIFE], skal du acceptere aftale.
 	</text>
-</floater>
+<text name="external_tos_required">Du skal gå til https://my.secondlife.com og logge på for at acceptere servicevilkårene, før du kan fortsætte. Tak!</text></floater>

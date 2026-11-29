@@ -358,8 +358,41 @@ void LLViewerAudio::onTeleportFinished(const LLVector3d& pos, const bool& local)
 	mWasPlaying = false;
 }
 
+// [S24] 0 keeps the grid's interface sounds; 1 and 2 play ours from app_settings/ui_sounds. A sound whose setting
+// has been changed keeps the user's own choice, and a missing file leaves the grid's in place.
+void kv_apply_ui_sound_theme()
+{
+    if (!gAudiop) { return; }
+
+    static const char* const kNames[] = {
+        "Click", "ClickRelease", "WindowOpen", "WindowClose", "InvalidOp",
+        "BadKeystroke", "Alert", "NewIncomingIMSession", "StartIM", "ChatMention",
+        "ChatPing", "MoneyChangeUp", "MoneyChangeDown", "TeleportOut", "ObjectCreate",
+        "ObjectDelete", "ObjectRezIn", "Restart", "Typing" };
+    static const char* const kFolders[] = { "pure", "deep" };
+    std::map<LLUUID, std::string> files;
+    const S32 theme = gSavedSettings.getS32("KVUISoundTheme");
+    if (theme >= 1 && theme <= (S32)LL_ARRAY_SIZE(kFolders))
+    {
+        const std::string folder = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "ui_sounds", kFolders[theme - 1]);
+        for (const char* name : kNames)
+        {
+            LLControlVariable* control = gSavedSettings.getControl(std::string("UISnd") + name);
+            if (!control || !control->isDefault()) { continue; }
+            const LLUUID sound(control->getValue().asString());
+            const std::string file = gDirUtilp->add(folder, std::string(name) + ".wav");
+            // press and release share one id: the first listed (the press) wins
+            if (sound.notNull() && gDirUtilp->fileExists(file)) { files.emplace(sound, file); }
+        }
+        if (files.empty()) { LL_WARNS("Audio") << "No interface sounds found in " << folder << LL_ENDL; }
+    }
+    gAudiop->setLocalUISounds(files);
+}
+
 void init_audio() 
 {
+    kv_apply_ui_sound_theme();
+
 	if (!gAudiop) 
 	{
 		LL_WARNS() << "Failed to create an appropriate Audio Engine" << LL_ENDL;

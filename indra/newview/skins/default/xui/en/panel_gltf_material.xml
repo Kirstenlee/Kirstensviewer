@@ -6,8 +6,8 @@
  name="panel_gltf_material"
  top="0"
  left="0"
- height="768"
- width="257">
+ height="402"
+ width="532">
   <check_box
     follows="left|top"
     layout="topleft"
@@ -20,14 +20,12 @@
   <panel
     border="true"
     follows="left|top"
-    width="256"
+    width="264"
     height="196"
     layout="topleft"
     left="1"
     mouse_opaque="false"
-    name="base_color_texture_pnl"
-    top_pad="5"
-         >
+    name="base_color_texture_pnl" top="26">
     <text
       type="string"
       font.style="BOLD"
@@ -175,13 +173,12 @@
   <panel
     border="true"
     follows="left|top"
-    width="256"
-    height="175"
+    width="264"
+    height="196"
     layout="topleft"
-    left="1"
+    left="267"
     mouse_opaque="false"
-    name="metallic_texture_pnl"
-    top_pad="5">
+    name="metallic_texture_pnl" top="26">
     <text
       type="string"
       font.style="BOLD"
@@ -273,13 +270,12 @@
   <panel
     border="true"
     follows="left|top"
-    width="256"
+    width="264"
     height="175"
     layout="topleft"
     left="1"
     mouse_opaque="false"
-    name="emissive_texture_pnl"
-    top_pad="5">
+    name="emissive_texture_pnl" top="226">
     <text
       type="string"
       font.style="BOLD"
@@ -343,13 +339,12 @@
   <panel
     border="true"
     follows="left|top"
-    width="256"
+    width="264"
     height="175"
     layout="topleft"
-    left="1"
+    left="267"
     mouse_opaque="false"
-    top_pad="5"
-    name="normal_texture_pnl">
+    name="normal_texture_pnl" top="226">
     <text
       type="string"
       font.style="BOLD"

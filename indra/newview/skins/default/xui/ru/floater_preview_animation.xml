@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="preview_anim">
 	<floater.string name="Title">
 		Анимация: [NAME]
@@ -6,6 +6,13 @@
 	<text name="desc txt">
 		Описание:
 	</text>
-	<button label="Проиграть для всех" label_selected="Стоп" name="Inworld" tool_tip="Проигрывание этой анимации могут видеть другие участники"/>
-	<button label="Проиграть для себя" label_selected="Стоп" name="Locally" tool_tip="Проигрывание этой анимации можете видеть только вы"/>
-</floater>
+	<button label="Проиграть для всех" label_selected="Стоп" name="Inworld" tool_tip="Проигрывание этой анимации могут видеть другие участники" />
+	<button label="Проиграть для себя" label_selected="Стоп" name="Locally" tool_tip="Проигрывание этой анимации можете видеть только вы" />
+<text name="adv_trigger">Дополнительно</text><text name="desc inworld">Видно другим</text><text name="desc local">Видно только вам</text><text name="AdvancedStats">
+Приоритет: [PRIORITY]
+Длительность: [DURATION] с
+Плавный вход: [EASE_IN] с
+Плавный выход: [EASE_OUT] с
+Цикл: [IS_LOOP]
+Суставы: [NUM_JOINTS]
+</text></floater>

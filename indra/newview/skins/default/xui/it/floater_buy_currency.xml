@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="buy currency" title="ACQUISTA L$">
 	<floater.string name="buy_currency">
 		acquistare [LINDENS] L$ per circa [LOCALAMOUNT]
@@ -49,18 +49,21 @@
 		[http://www.secondlife.com/my/account/payment_method_management.php metodo di pagamento] | [http://www.secondlife.com/my/account/currency.php valuta]
 	</text>
 	<text name="exchange_rate_note">
-		Riscrivi l&apos;importo per vedere l&apos;ultimo tasso al cambio.
+		Riscrivi l'importo per vedere l'ultimo tasso al cambio.
 	</text>
 	<text name="purchase_warning_repurchase">
 		La conferma di questo acquisto compra solo L$, non 
-l&apos;oggetto.
+l'oggetto.
 	</text>
 	<text bottom_delta="16" name="purchase_warning_notenough">
-		Non stai acquistando abbastanza L$. Aumenta l&apos;importo.
+		Non stai acquistando abbastanza L$. Aumenta l'importo.
 	</text>
-	<button label="Acquista" name="buy_btn"/>
-	<button label="Annulla" name="cancel_btn"/>
+	<button label="Acquista" name="buy_btn" />
+	<button label="Annulla" name="cancel_btn" />
 	<floater.string name="info_cannot_buy" left="160" font="SansSerifBig">
 		Non in grado di acquistare
 	</floater.string>
-</floater>
+<layout_stack name="outer_stack"><layout_panel name="layout_panel_title"><text name="info_buying">Acquista L$</text><text name="info_need_more">Ti servono più L$</text></layout_panel><layout_panel name="layout_panel_buttons"><button name="cancel_btn" label="Annulla" /><text name="contacting">Sto contattando il LindeX...</text><button name="buy_btn" label="Compra L$" /></layout_panel><layout_panel name="layout_panel_price"><text name="target_price_label">Ti servono</text></layout_panel><layout_panel name="layout_panel_balance"><text name="balance_label">Ora hai</text></layout_panel><layout_panel name="layout_panel_required"><text name="required_label">Dovresti acquistare almeno</text></layout_panel><layout_panel name="layout_panel_action"><text name="currency_action">Scegli l'importo da acquistare</text><text name="currency_est">Circa [LOCALAMOUNT]</text><text name="getting_data">Stima in corso...</text><text name="total_label">Il tuo nuovo saldo sarà</text></layout_panel><layout_panel name="layout_panel_msg"><text name="currency_links">[http://www.secondlife.com/my/account/payment_method_management.php metodo di pagamento] | [http://www.secondlife.com/my/account/currency.php valuta]</text><text name="exchange_rate_note">Reinserisci l'importo per vedere il tasso di cambio più recente.</text><text name="purchase_warning_repurchase">
+Dopo aver ricevuto i tuoi L$, dovresti
+ritentare l'acquisto.
+</text></layout_panel></layout_stack></floater>

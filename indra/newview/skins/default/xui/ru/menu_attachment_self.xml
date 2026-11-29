@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <context_menu name="Attachment Pie">
-	<menu_item_call label="Коснуться" name="Attachment Object Touch"/>
-	<menu_item_call label="Изменить" name="Edit..."/>
-	<menu_item_call label="Отсоединить" name="Detach"/>
-	<menu_item_call label="Сесть" name="Sit Down Here"/>
-	<menu_item_call label="Встать" name="Stand Up"/>
-	<menu_item_call label="Мой внешний вид" name="Change Outfit"/>
-	<menu_item_call label="Изменить костюм" name="Edit Outfit"/>
-	<menu_item_call label="Изменить фигуру" name="Edit My Shape"/>
-	<menu_item_call label="Высота парения" name="Hover Height"/>
-	<menu_item_call label="Сброс скелета" name="Reset Skeleton"/>
-	<menu_item_call label="Восстановить скелет и анимации" name="Reset Skeleton And Animations"/>
-	<menu_item_call label="Мои друзья" name="Friends..."/>
-	<menu_item_call label="Мои группы" name="Groups..."/>
-	<menu_item_call label="Мой профиль" name="Profile..."/>
-	<menu_item_call label="Отладка текстур" name="Debug..."/>
-	<menu_item_call label="Вывод XML" name="Dump XML"/>
-	<menu_item_call label="Бросить" name="Drop"/>
-	<menu_item_call label="Блокировать владельца участка" name="Mute Particle"/>
-</context_menu>
+	<menu_item_call label="Коснуться" name="Attachment Object Touch" />
+	<menu_item_call label="Изменить" name="Edit..." />
+	<menu_item_call label="Отсоединить" name="Detach" />
+	<menu_item_call label="Сесть" name="Sit Down Here" />
+	<menu_item_call label="Встать" name="Stand Up" />
+	<menu_item_call label="Мой внешний вид" name="Change Outfit" />
+	<menu_item_call label="Изменить костюм" name="Edit Outfit" />
+	<menu_item_call label="Изменить фигуру" name="Edit My Shape" />
+	<menu_item_call label="Высота парения" name="Hover Height" />
+	<menu_item_call label="Сброс скелета" name="Reset Skeleton" />
+	<menu_item_call label="Восстановить скелет и анимации" name="Reset Skeleton And Animations" />
+	<menu_item_call label="Мои друзья" name="Friends..." />
+	<menu_item_call label="Мои группы" name="Groups..." />
+	<menu_item_call label="Мой профиль" name="Profile..." />
+	<menu_item_call label="Отладка текстур" name="Debug..." />
+	<menu_item_call label="Вывод XML" name="Dump XML" />
+	<menu_item_call label="Бросить" name="Drop" />
+	<menu_item_call label="Блокировать владельца участка" name="Mute Particle" />
+<context_menu name="Take Off &gt;" label="Снять"><context_menu name="Clothes &gt;" label="одежду"><menu_item_call name="Shirt" label="рубашку" /><menu_item_call name="Pants" label="брюки" /><menu_item_call name="Skirt" label="юбку" /><menu_item_call name="Shoes" label="обувь" /><menu_item_call name="Socks" label="носки" /><menu_item_call name="Jacket" label="пиджак" /><menu_item_call name="Gloves" label="перчатки" /><menu_item_call name="Self Undershirt" label="майку" /><menu_item_call name="Self Underpants" label="трусы" /><menu_item_call name="Self Tattoo" label="тату" /><menu_item_call name="Self Physics" label="физические данные" /><menu_item_call name="Self Alpha" label="Альфа" /><menu_item_call name="All Clothes" label="всю одежду" /></context_menu><context_menu name="Detach Self" label="Отсоединить" /><menu_item_call name="Detach All" label="Отсоединить все" /></context_menu><menu_item_call name="EditGLTFMaterial" label="Изменить PBR-материал" /><menu_item_call name="Show original" label="Показать в инвентаре" /><menu_item_call name="Add to favorites" label="Добавить в Избранное" /><menu_item_call name="Remove from favorites" label="Удалить из Избранного" /><menu_item_call name="NowWearing" label="Что надето..." /><menu_item_call name="Edit Shape" label="Фигура..." /><menu_item_call name="Sit stand" label="Сесть / встать" /><menu_item_call name="Fly land" label="Лететь / приземлиться" /><menu_item_call name="Stop Animating My Avatar" label="Остановить анимации" /></context_menu>

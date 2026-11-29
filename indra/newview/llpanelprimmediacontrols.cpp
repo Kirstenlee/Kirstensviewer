@@ -294,7 +294,7 @@ void LLPanelPrimMediaControls::updateShape()
     LLViewerMediaImpl* media_impl = getTargetMediaImpl();
     LLViewerObject* objectp = getTargetObject();
 
-    if(!media_impl || (gFloaterTools && gFloaterTools->getVisible()))
+    if(!media_impl || (gFloaterTools && LLFloater::isVisible(gFloaterTools)))
     {
         setVisible(false);
         return;

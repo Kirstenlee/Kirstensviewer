@@ -4,4 +4,4 @@
 		Rozmowa: [NAME]
 	</floater.string>
 	<text name="page_label" value="Str." />
-</floater>
+<panel name="chat_service_loading"><text name="chat_service_loading_text" value="Ładowanie..." /></panel></floater>

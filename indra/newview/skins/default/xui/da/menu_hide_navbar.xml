@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="hide_navbar_menu">
-	<menu_item_check label="Vis navigationsbjælke" name="ShowNavbarNavigationPanel"/>
-	<menu_item_check label="Vis favoritbjælke" name="ShowNavbarFavoritesPanel"/>
-	<menu_item_check label="Vis min lokation bjælke" name="ShowMiniLocationPanel"/>
-</menu>
+	<menu_item_check label="Vis navigationsbjælke" name="ShowNavbarNavigationPanel" />
+	<menu_item_check label="Vis favoritbjælke" name="ShowNavbarFavoritesPanel" />
+<menu_item_check name="TopBarDocked" label="Fastgjort bjælke" /><menu_item_check name="TopBarFloating" label="Svævende glasbjælke" /><menu_item_check name="TopBarPill" label="Pille" /><menu_item_check name="TopBarFavorites" label="Vis favoritter på bjælken" /><menu_item_check name="TopBarAnimate" label="Bjælkeanimation" /><menu name="TopBarColour" label="Bjælkefarve"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Ravgul" /><menu_item_check name="TopBarColourGreen" label="Grøn" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Monokrom" /></menu></menu>

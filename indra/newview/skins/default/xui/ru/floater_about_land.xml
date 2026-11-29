@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="floaterland" title="О ЗЕМЛЕ">
 	<floater.string name="maturity_icon_general">
-		&quot;Parcel_PG_Dark&quot;
+		"Parcel_PG_Dark"
 	</floater.string>
 	<floater.string name="maturity_icon_moderate">
-		&quot;Parcel_M_Dark&quot;
+		"Parcel_M_Dark"
 	</floater.string>
 	<floater.string name="maturity_icon_adult">
-		&quot;Parcel_R_Dark&quot;
+		"Parcel_R_Dark"
 	</floater.string>
 	<floater.string name="Hours">
 		\[HOURS] ч
@@ -98,10 +98,10 @@
 			<text name="Group:">
 				Группа:
 			</text>
-			<button label="Задать" name="Set..."/>
-			<check_box label="Разрешить передачу земли группе" name="check deed" tool_tip="Должностное лицо группы может передать эту землю группе с учетом существующего взноса."/>
-			<button label="Сделка" name="Deed..." tool_tip="Вы можете передать землю только если вы являетесь должностным лицом выбранной группы."/>
-			<check_box label="Владелец делает взносы при передаче" name="check contrib" tool_tip="Когда земля передается группе, бывший владелец делает взнос, достаточный для поддержки земли."/>
+			<button label="Задать" name="Set..." />
+			<check_box label="Разрешить передачу земли группе" name="check deed" tool_tip="Должностное лицо группы может передать эту землю группе с учетом существующего взноса." />
+			<button label="Сделка" name="Deed..." tool_tip="Вы можете передать землю только если вы являетесь должностным лицом выбранной группы." />
+			<check_box label="Владелец делает взносы при передаче" name="check contrib" tool_tip="Когда земля передается группе, бывший владелец делает взнос, достаточный для поддержки земли." />
 			<text name="For Sale:">
 				Для продажи:
 			</text>
@@ -111,7 +111,7 @@
 			<text name="For Sale: Price L$[PRICE].">
 				Цена: L$[PRICE] (L$[PRICE_PER_SQM]/м²)
 			</text>
-			<button label="Продать землю" name="Sell Land..."/>
+			<button label="Продать землю" name="Sell Land..." />
 			<text name="For sale to">
 				Продажа для: [BUYER]
 			</text>
@@ -121,7 +121,7 @@
 			<text name="Selling with no objects in parcel.">
 				Объекты не продаются вместе с землей
 			</text>
-			<button label="Отменить продажу земли" label_selected="Отменить продажу земли" name="Cancel Land Sale"/>
+			<button label="Отменить продажу земли" label_selected="Отменить продажу земли" name="Cancel Land Sale" />
 			<text name="Claimed:">
 				Собственность с:
 			</text>
@@ -140,13 +140,13 @@
 			<text name="DwellText">
 				Загрузка...
 			</text>
-			<button label="Купить землю" name="Buy Land..."/>
-			<button label="Продать для Linden" name="Linden Sale..." tool_tip="Земля должна быть в собственности, иметь заданное содержимое и не быть выставленной на аукцион,"/>
-			<button label="Информация о скриптах" name="Scripts..."/>
-			<button label="Купить для группы" name="Buy For Group..."/>
-			<button label="Купить пропуск" name="Buy Pass..." tool_tip="Пропуск дает вам временный доступ на эту землю."/>
-			<button label="Отказаться от земли" name="Abandon Land..."/>
-			<button label="Присвоить землю" name="Reclaim Land..."/>
+			<button label="Купить землю" name="Buy Land..." />
+			<button label="Продать для Linden" name="Linden Sale..." tool_tip="Земля должна быть в собственности, иметь заданное содержимое и не быть выставленной на аукцион," />
+			<button label="Информация о скриптах" name="Scripts..." />
+			<button label="Купить для группы" name="Buy For Group..." />
+			<button label="Купить пропуск" name="Buy Pass..." tool_tip="Пропуск дает вам временный доступ на эту землю." />
+			<button label="Отказаться от земли" name="Abandon Land..." />
+			<button label="Присвоить землю" name="Reclaim Land..." />
 		</panel>
 		<panel label="СОГЛАШЕНИЕ" name="land_covenant_panel">
 			<panel.string name="can_resell">
@@ -244,24 +244,24 @@
 			<text name="owner_objects_text">
 				[COUNT]
 			</text>
-			<button label="Показать" label_selected="Показать" name="ShowOwner"/>
-			<button label="Возврат" name="ReturnOwner..." tool_tip="Вернуть объекты их владельцам."/>
+			<button label="Показать" label_selected="Показать" name="ShowOwner" />
+			<button label="Возврат" name="ReturnOwner..." tool_tip="Вернуть объекты их владельцам." />
 			<text name="Set to group:">
 				Установлено группой:
 			</text>
 			<text name="group_objects_text">
 				[COUNT]
 			</text>
-			<button label="Показать" label_selected="Показать" name="ShowGroup"/>
-			<button label="Возврат" name="ReturnGroup..." tool_tip="Вернуть объекты их владельцам."/>
+			<button label="Показать" label_selected="Показать" name="ShowGroup" />
+			<button label="Возврат" name="ReturnGroup..." tool_tip="Вернуть объекты их владельцам." />
 			<text name="Owned by others:">
 				Собственность других:
 			</text>
 			<text name="other_objects_text">
 				[COUNT]
 			</text>
-			<button label="Показать" label_selected="Показать" name="ShowOther"/>
-			<button label="Возврат" name="ReturnOther..." tool_tip="Вернуть объекты их владельцам."/>
+			<button label="Показать" label_selected="Показать" name="ShowOther" />
+			<button label="Возврат" name="ReturnOther..." tool_tip="Вернуть объекты их владельцам." />
 			<text name="Selected / sat upon:">
 				Выбрано / транспорт:
 			</text>
@@ -274,13 +274,13 @@
 			<text name="Object Owners:">
 				Владельцы объектов:
 			</text>
-			<button name="Refresh List" tool_tip="Обновить список объектов"/>
-			<button label="Вернуть объекты" name="Return objects..."/>
+			<button name="Refresh List" tool_tip="Обновить список объектов" />
+			<button label="Вернуть объекты" name="Return objects..." />
 			<name_list name="owner list">
-				<name_list.columns label="Тип" name="type"/>
-				<name_list.columns label="Название" name="name"/>
-				<name_list.columns label="Кол-во" name="count"/>
-				<name_list.columns label="Последний объект" name="mostrecent"/>
+				<name_list.columns label="Тип" name="type" />
+				<name_list.columns label="Название" name="name" />
+				<name_list.columns label="Кол-во" name="count" />
+				<name_list.columns label="Последний объект" name="mostrecent" />
 			</name_list>
 		</panel>
 		<panel label="НАСТРОЙКИ" name="land_options_panel">
@@ -321,96 +321,96 @@
 			<text name="allow_label0">
 				Полет:
 			</text>
-			<check_box label="Все" name="check fly" tool_tip="Если отмечено, жители смогут летать над вашей землей. Если не отметить, они смогут только прилетать и пролетать мимо земли."/>
+			<check_box label="Все" name="check fly" tool_tip="Если отмечено, жители смогут летать над вашей землей. Если не отметить, они смогут только прилетать и пролетать мимо земли." />
 			<text name="allow_label2">
 				Строительство:
 			</text>
-			<check_box label="Все" name="edit objects check" tool_tip="Если установлен флажок, жители могут создавать и выкладывать объекты на вашей земле."/>
-			<check_box label="Группа" name="edit group objects check" tool_tip="Если установлен флажок, то жители могут создавать и выкладывать объекты на вашей земле."/>
+			<check_box label="Все" name="edit objects check" tool_tip="Если установлен флажок, жители могут создавать и выкладывать объекты на вашей земле." />
+			<check_box label="Группа" name="edit group objects check" tool_tip="Если установлен флажок, то жители могут создавать и выкладывать объекты на вашей земле." />
 			<text name="allow_label3">
 				Проникновение объектов:
 			</text>
-			<check_box label="Все" name="all object entry check" tool_tip="Если установлен флажок, то жители могут перемещать существующие объекты из других участков на этот участок."/>
-			<check_box label="Группа" name="group object entry check" tool_tip="Если установлен флажок, то члены группы участка могут перемещать существующие объекты из других участков на этот участок."/>
+			<check_box label="Все" name="all object entry check" tool_tip="Если установлен флажок, то жители могут перемещать существующие объекты из других участков на этот участок." />
+			<check_box label="Группа" name="group object entry check" tool_tip="Если установлен флажок, то члены группы участка могут перемещать существующие объекты из других участков на этот участок." />
 			<text name="allow_label4">
 				Запускать скрипты:
 			</text>
-			<check_box label="Все" name="check other scripts" tool_tip="Если установлен флажок, то жители могут выполнять скрипты на вашем участке, включая приложения."/>
-			<check_box label="Группа" name="check group scripts" tool_tip="Если установлен флажок, то члены группы могут выполнять скрипты на вашем участке, включая приложения."/>
-			<check_box label="Безопасно (нет повреждений)" name="check safe" tool_tip="Если отмечено, то земля считается безопасной, отключены боевые повреждения. Если не отмечено, то боевые повреждения включены."/>
-			<check_box label="Не толкать" name="PushRestrictCheck" left_pad="44" tool_tip="Запрещает скриптам функцию толкания. Этот параметр может оказаться полезным для предотвращения нежелательного поведения на вашей земле."/>
-			<check_box label="Показать место в поиске (L$30/неделя)" name="ShowDirectoryCheck" tool_tip="Позволить людям видеть участок в результатах поиска"/>
+			<check_box label="Все" name="check other scripts" tool_tip="Если установлен флажок, то жители могут выполнять скрипты на вашем участке, включая приложения." />
+			<check_box label="Группа" name="check group scripts" tool_tip="Если установлен флажок, то члены группы могут выполнять скрипты на вашем участке, включая приложения." />
+			<check_box label="Безопасно (нет повреждений)" name="check safe" tool_tip="Если отмечено, то земля считается безопасной, отключены боевые повреждения. Если не отмечено, то боевые повреждения включены." />
+			<check_box label="Не толкать" name="PushRestrictCheck" left_pad="44" tool_tip="Запрещает скриптам функцию толкания. Этот параметр может оказаться полезным для предотвращения нежелательного поведения на вашей земле." />
+			<check_box label="Показать место в поиске (L$30/неделя)" name="ShowDirectoryCheck" tool_tip="Позволить людям видеть участок в результатах поиска" />
 			<combo_box name="land category">
-				<combo_box.item label="Любая категория" name="item0"/>
-				<combo_box.item label="Место Linden" name="item1"/>
-				<combo_box.item label="Искусство и культура" name="item3"/>
-				<combo_box.item label="Бизнес" name="item4"/>
-				<combo_box.item label="Образование" name="item5"/>
-				<combo_box.item label="Игры" name="item6"/>
-				<combo_box.item label="Места встреч" name="item7"/>
-				<combo_box.item label="Для новичков" name="item8"/>
-				<combo_box.item label="Парки и природа" name="item9"/>
-				<combo_box.item label="Проживание" name="item10"/>
-				<combo_box.item label="Покупки" name="item11"/>
-				<combo_box.item label="Аренда" name="item13"/>
-				<combo_box.item label="Другое" name="item12"/>
+				<combo_box.item label="Любая категория" name="item0" />
+				<combo_box.item label="Место Linden" name="item1" />
+				<combo_box.item label="Искусство и культура" name="item3" />
+				<combo_box.item label="Бизнес" name="item4" />
+				<combo_box.item label="Образование" name="item5" />
+				<combo_box.item label="Игры" name="item6" />
+				<combo_box.item label="Места встреч" name="item7" />
+				<combo_box.item label="Для новичков" name="item8" />
+				<combo_box.item label="Парки и природа" name="item9" />
+				<combo_box.item label="Проживание" name="item10" />
+				<combo_box.item label="Покупки" name="item11" />
+				<combo_box.item label="Аренда" name="item13" />
+				<combo_box.item label="Другое" name="item12" />
 			</combo_box>
-			<check_box label="Умеренный контент" name="MatureCheck" tool_tip=" "/>
+			<check_box label="Умеренный контент" name="MatureCheck" tool_tip=" " />
 			<text name="Snapshot:">
 				Снимок:
 			</text>
-			<texture_picker name="snapshot_ctrl" tool_tip="Щелкните для выбора изображения"/>
+			<texture_picker name="snapshot_ctrl" tool_tip="Щелкните для выбора изображения" />
 			<text name="allow_see_label" left="283">
 				Аватары с других участков могут видеть аватары на этом участке и общаться с ними
 			</text>
-			<check_box label="Видны аватары" left="262" name="SeeAvatarsCheck" tool_tip="Аватары с других участков смогут видеть аватары на этом участке и общаться с ними в чате, а вы также сможете видеть их и общаться с ними."/>
+			<check_box label="Видны аватары" left="262" name="SeeAvatarsCheck" tool_tip="Аватары с других участков смогут видеть аватары на этом участке и общаться с ними в чате, а вы также сможете видеть их и общаться с ними." />
 			<text name="landing_point" width="225">
 				В точку телепортации: [LANDING]
 			</text>
-			<button label="Задать" label_selected="Задать" name="Set" tool_tip="Установить точку телепортации, в которую будут прибывать посетители, Ставится в месте вашего аватара на этом участке."/>
-			<button label="Чисто" label_selected="Чисто" name="Clear" tool_tip="Удалить данные о точке телепортации"/>
+			<button label="Задать" label_selected="Задать" name="Set" tool_tip="Установить точку телепортации, в которую будут прибывать посетители, Ставится в месте вашего аватара на этом участке." />
+			<button label="Чисто" label_selected="Чисто" name="Clear" tool_tip="Удалить данные о точке телепортации" />
 			<text name="Teleport Routing: ">
 				Вариант телепортации:
 			</text>
 			<combo_box name="landing type" width="150" tool_tip="Вариант телепортации – выберите, каким образом будет производиться телепортация на вашу землю">
-				<combo_box.item label="В черном списке" name="Blocked"/>
-				<combo_box.item label="В точку телепортации" name="LandingPoint"/>
-				<combo_box.item label="В любое место" name="Anywhere"/>
+				<combo_box.item label="В черном списке" name="Blocked" />
+				<combo_box.item label="В точку телепортации" name="LandingPoint" />
+				<combo_box.item label="В любое место" name="Anywhere" />
 			</combo_box>
 		</panel>
 		<panel label="МЕДИА" name="land_media_panel">
 			<text name="with media:">
 				Тип:
 			</text>
-			<combo_box name="media type" tool_tip="Укажите, чем является ссылка – видео, веб-страница или другое медиа"/>
+			<combo_box name="media type" tool_tip="Укажите, чем является ссылка – видео, веб-страница или другое медиа" />
 			<text name="at URL:">
 				Дом. страница:
 			</text>
-			<button label="Задать" name="set_media_url"/>
+			<button label="Задать" name="set_media_url" />
 			<text name="Description:">
 				Описание:
 			</text>
-			<line_editor name="url_description" tool_tip="Текст, показываемый рядом с кнопкой проигрывания/загрузки"/>
+			<line_editor name="url_description" tool_tip="Текст, показываемый рядом с кнопкой проигрывания/загрузки" />
 			<text name="Media texture:">
 				Замена текстуры:
 			</text>
-			<texture_picker name="media texture" tool_tip="Щелкните для выбора изображения"/>
+			<texture_picker name="media texture" tool_tip="Щелкните для выбора изображения" />
 			<text name="replace_texture_help">
 				Объект, использующий эту текстуру, будет показывать видео или веб-страницу после нажатия  кнопки проигрывания.  Щелкните на миниатюре для выбора другой текстуры.
 			</text>
-			<check_box label="Автомасштабирование" name="media_auto_scale" tool_tip="В результате установки этого флажка контент для этого участка автоматически масштабируется. Это происходит немного медленнее и в более низком качестве изображения, но не требуется масштабирование и выравнивание текстуры."/>
+			<check_box label="Автомасштабирование" name="media_auto_scale" tool_tip="В результате установки этого флажка контент для этого участка автоматически масштабируется. Это происходит немного медленнее и в более низком качестве изображения, но не требуется масштабирование и выравнивание текстуры." />
 			<text name="media_size" tool_tip="Размер отображения веб-медиа, по умолчанию – 0.">
 				Размер:
 			</text>
-			<spinner name="media_size_width" tool_tip="Размер отображения веб-медиа, по умолчанию – 0."/>
-			<spinner name="media_size_height" tool_tip="Размер отображения веб-медиа, по умолчанию – 0."/>
+			<spinner name="media_size_width" tool_tip="Размер отображения веб-медиа, по умолчанию – 0." />
+			<spinner name="media_size_height" tool_tip="Размер отображения веб-медиа, по умолчанию – 0." />
 			<text name="pixels">
 				пикс.
 			</text>
 			<text name="Options:">
 				Опции:
 			</text>
-			<check_box label="Цикл" name="media_loop" tool_tip="Проигрывать медиа в цикле.  По завершении проигрывания медиа оно запустится с начала."/>
+			<check_box label="Цикл" name="media_loop" tool_tip="Проигрывать медиа в цикле.  По завершении проигрывания медиа оно запустится с начала." />
 		</panel>
 		<panel label="ЗВУК" name="land_audio_panel">
 			<text name="MusicURL:">
@@ -419,19 +419,19 @@
 			<text name="Sound:">
 				Звук:
 			</text>
-			<check_box label="Запретить звуки от жестов и объектов на этом участке" name="check sound local"/>
+			<check_box label="Запретить звуки от жестов и объектов на этом участке" name="check sound local" />
 			<text name="Avatar Sounds:">
 				Звуки аватара:
 			</text>
-			<check_box label="Все" name="all av sound check"/>
-			<check_box label="Группа" name="group av sound check"/>
+			<check_box label="Все" name="all av sound check" />
+			<check_box label="Группа" name="group av sound check" />
 			<text name="Voice settings:">
 				Голос:
 			</text>
-			<check_box label="Включить голос" name="parcel_enable_voice_channel"/>
-			<check_box label="Разрешить голосовое общение (установлено на землевладении)" name="parcel_enable_voice_channel_is_estate_disabled"/>
-			<check_box label="Запретить голосовое общение на этом участке" name="parcel_enable_voice_channel_local"/>
-		</panel>
+			<check_box label="Включить голос" name="parcel_enable_voice_channel" />
+			<check_box label="Разрешить голосовое общение (установлено на землевладении)" name="parcel_enable_voice_channel_is_estate_disabled" />
+			<check_box label="Запретить голосовое общение на этом участке" name="parcel_enable_voice_channel_local" />
+		<text name="media">Медиа:</text><check_box name="obscure_moap" label="Ограничить MOAP этим участком" tool_tip="Медиа на приме за пределами участка не должно автоматически воспроизводиться для жителя на этом участке, и наоборот." /></panel>
 		<panel label="ДОСТУП" name="land_access_panel">
 			<panel.string name="access_estate_defined">
 				(Определено на землевладении)
@@ -439,17 +439,17 @@
 			<panel.string name="estate_override">
 				Часть этих параметров установлена на уровне землевладения
 			</panel.string>
-			<check_box label="Доступ открыт для всех" tool_tip="При снятия выделения будет создана запись в строке запрета" name="public_access"/>
-			<check_box label="Должен быть 18 и старше [ESTATE_AGE_LIMIT]" name="limit_age_verified" tool_tip="Доступ к этому участку имеют только жители 18 лет и старше. Более подробная информация находится здесь: [SUPPORT_SITE]."/>
-			<check_box label="Информация о платежах должна быть в файле [ESTATE_PAYMENT_LIMIT]" name="limit_payment" tool_tip="Для доступа к этому участку у жителя должна быть зарегистрирована информация об оплате.  Более подробная информация находится здесь: [SUPPORT_SITE]."/>
-			<check_box label="Разрешить группе [GROUP] без всяких ограничений" name="GroupCheck" tool_tip="Группа устанавливается на основной вкладке."/>
-			<check_box label="Продать доступ:" name="PassCheck" tool_tip="Разрешить временный доступ к участку."/>
+			<check_box label="Доступ открыт для всех" tool_tip="При снятия выделения будет создана запись в строке запрета" name="public_access" />
+			<check_box label="Должен быть 18 и старше [ESTATE_AGE_LIMIT]" name="limit_age_verified" tool_tip="Доступ к этому участку имеют только жители 18 лет и старше. Более подробная информация находится здесь: [SUPPORT_SITE]." />
+			<check_box label="Информация о платежах должна быть в файле [ESTATE_PAYMENT_LIMIT]" name="limit_payment" tool_tip="Для доступа к этому участку у жителя должна быть зарегистрирована информация об оплате.  Более подробная информация находится здесь: [SUPPORT_SITE]." />
+			<check_box label="Разрешить группе [GROUP] без всяких ограничений" name="GroupCheck" tool_tip="Группа устанавливается на основной вкладке." />
+			<check_box label="Продать доступ:" name="PassCheck" tool_tip="Разрешить временный доступ к участку." />
 			<combo_box name="pass_combo">
-				<combo_box.item label="Все" name="Anyone"/>
-				<combo_box.item label="Группа" name="Group"/>
+				<combo_box.item label="Все" name="Anyone" />
+				<combo_box.item label="Группа" name="Group" />
 			</combo_box>
-			<spinner label="Цена в L$:" name="PriceSpin"/>
-			<spinner label="Часы доступа:" name="HoursSpin"/>
+			<spinner label="Цена в L$:" name="PriceSpin" />
+			<spinner label="Часы доступа:" name="HoursSpin" />
 			<text name="OwnerLimited">
 				(Владелец собственности может ограничить этот выбор)
 			</text>
@@ -457,23 +457,25 @@
 				<text label="Всегда разрешено" name="AllowedText">
 					Всегда разрешено ([COUNT], макс. [MAX])
 				</text>
-				<name_list name="AccessList" tool_tip="([LISTED] в списке, [MAX] максимум)"/>
-				<button label="Добавить" name="add_allowed"/>
-				<button label="Удалить" label_selected="Удалить" name="remove_allowed"/>
+				<name_list name="AccessList" tool_tip="([LISTED] в списке, [MAX] максимум)" />
+				<button label="Добавить" name="add_allowed" />
+				<button label="Удалить" label_selected="Удалить" name="remove_allowed" />
 			</panel>
 			<panel name="Banned_layout_panel">
 				<text label="Бан" name="BanCheck">
 					Заблокировано ([COUNT], макс. [MAX])
 				</text>
 				<name_list name="BannedList" tool_tip="([LISTED] в списке, [MAX] максимум)">
-					<columns label="Имя" name="name"/>
-					<columns label="Продолжительность" name="duration"/>
+					<columns label="Имя" name="name" />
+					<columns label="Продолжительность" name="duration" />
 				</name_list>
-				<button label="Добавить" name="add_banned"/>
-				<button label="Удалить" label_selected="Удалить" name="remove_banned"/>
+				<button label="Добавить" name="add_banned" />
+				<button label="Удалить" label_selected="Удалить" name="remove_banned" />
 			</panel>
-		</panel>
-		<panel label="ПРИКЛЮЧЕНИЯ" name="land_experiences_panel"/>
-		<panel label="ОКРУЖАЮЩАЯ СРЕДА" name="land_environment_panel"/>
+		<layout_stack name="access_stack"><layout_panel name="Allowed_layout_panel"><button name="add_allowed" label="Добавить" /><button name="remove_allowed" label="Удалить" label_selected="Удалить" /><text name="AllowedText" label="Всегда разрешать">Всегда разрешено ([COUNT], макс. [MAX])</text><name_list name="AccessList" tool_tip="(в списке: [LISTED], макс. [MAX])" /></layout_panel><layout_panel name="Banned_layout_panel"><text name="BanCheck" label="Бан">
+                Заблокировано ([COUNT], макс. [MAX])
+            </text><name_list name="BannedList" tool_tip="(в списке: [LISTED], макс. [MAX])"><columns name="name" label="Имя" /><columns name="duration" label="Срок" /></name_list><button name="add_banned" label="Добавить" /><button name="remove_banned" label="Удалить" label_selected="Удалить" /></layout_panel></layout_stack></panel>
+		<panel label="ПРИКЛЮЧЕНИЯ" name="land_experiences_panel" />
+		<panel label="ОКРУЖАЮЩАЯ СРЕДА" name="land_environment_panel" />
 	</tab_container>
 </floater>

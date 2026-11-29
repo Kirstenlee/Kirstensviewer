@@ -908,10 +908,14 @@ void LLInventoryPanel::idle(void* user_data)
     // S24: panels flagged mAlwaysBuildFullSpeed skip the hidden-chain throttle.
     bool in_visible_chain = panel->isInVisibleChain() || panel->mAlwaysBuildFullSpeed;
 
+    // S24 : the build time is normally counted from the start of the whole idle pass. The marketplace window holds four
+    // lists, and by that clock those after the first had no time left on any frame and stayed empty: each counts from now.
+    const F64 pass_start = panel->mParams.use_marketplace_folders ? (F64)LLTimer::getTotalSeconds() : (F64)gIdleCallbacks.getStartTime();
+
     if (!panel->mBuildRootQueue.empty())
     {
         const F64 max_time = in_visible_chain ? 0.006f : 0.001f; // 6 ms
-        panel->mBuildViewsEndTime = gIdleCallbacks.getStartTime() + max_time;
+        panel->mBuildViewsEndTime = pass_start + max_time;
 
         while (LLTimer::getTotalSeconds() < panel->mBuildViewsEndTime
             && !panel->mBuildRootQueue.empty())
@@ -924,7 +928,7 @@ void LLInventoryPanel::idle(void* user_data)
     else if (!panel->mBuildViewsQueue.empty())
     {
         const F64 max_time = in_visible_chain ? 0.006f : 0.001f; // 6 ms
-        panel->mBuildViewsEndTime = gIdleCallbacks.getStartTime() + max_time;
+        panel->mBuildViewsEndTime = pass_start + max_time;
 
         // things added last are closer to root thus of higher priority
         std::deque<LLUUID> priority_list;
@@ -1002,7 +1006,7 @@ void LLInventoryPanel::initializeViews(F64 max_time)
 
     mViewsInitialized = VIEWS_BUILDING;
 
-    F64 start_time = gIdleCallbacks.isInCallFunctions() ? (F64)gIdleCallbacks.getStartTime() : (F64)LLTimer::getTotalSeconds();
+    F64 start_time = gIdleCallbacks.isInCallFunctions() && !mParams.use_marketplace_folders ? (F64)gIdleCallbacks.getStartTime() : (F64)LLTimer::getTotalSeconds();
     mBuildViewsEndTime = start_time + max_time;
 
     // init everything
@@ -1968,7 +1972,8 @@ LLInventoryPanel* LLInventoryPanel::getActiveInventoryPanel(bool auto_open)
         LLFloaterSidePanelContainer* inventory_floater = dynamic_cast<LLFloaterSidePanelContainer*>(*iter);
         inventory_panel = inventory_floater->findChild<LLSidepanelInventory>("main_panel");
 
-        if (inventory_floater && inventory_panel && inventory_floater->getVisible())
+        // [S24] a popped-out window is hidden here but is still the one in use
+        if (inventory_floater && inventory_panel && inventory_floater->isInVisibleChain())
         {
             S32 z_order = gFloaterView->getZOrder(inventory_floater);
             if (z_order < z_min)
@@ -2015,7 +2020,7 @@ void LLInventoryPanel::openInventoryPanelAndSetSelection(bool auto_open, const L
     if (!auto_open)
     {
         LLFloater* inventory_floater = LLFloaterSidePanelContainer::getTopmostInventoryFloater();
-        if (inventory_floater && inventory_floater->getVisible())
+        if (inventory_floater && inventory_floater->isInVisibleChain())
         {
             LLSidepanelInventory *inventory_panel = inventory_floater->findChild<LLSidepanelInventory>("main_panel");
             LLPanelMainInventory* main_panel = inventory_panel->getMainInventoryPanel();
@@ -2031,11 +2036,27 @@ void LLInventoryPanel::openInventoryPanelAndSetSelection(bool auto_open, const L
     if (use_main_panel)
     {
         LLPanelMainInventory* main_inventory = sidepanel_inventory->getMainInventoryPanel();
+        // [S24] the main lists hide the Marketplace Listings folder: such an entry is shown in the folder view instead
+        const LLInventoryObject* market_obj = gInventory.getObject(obj_id);
+        if (main_inventory && !main_inventory->isSingleFolderMode() && market_obj
+            && gInventory.isObjectDescendentOf(obj_id, gInventory.getMarketplaceListingsUUID()))
+        {
+            main_inventory->initSingleFolderRoot(market_obj->getParentUUID());
+            main_inventory->toggleViewMode();
+        }
         if (main_inventory && main_inventory->isSingleFolderMode())
         {
             const LLInventoryObject *obj = gInventory.getObject(obj_id);
             if (obj)
             {
+                // [S24] this branch returns before the window is opened further down, so it opens it itself
+                if (auto_open)
+                {
+                    if (LLFloater* floater_inventory = LLFloaterReg::showInstance("inventory"))
+                    {
+                        floater_inventory->setFocus(true);
+                    }
+                }
                 LL_DEBUGS("Inventory") << "Opening main inventory panel for item" << obj_id << LL_ENDL;
                 main_inventory->setSingleFolderViewRoot(obj->getParentUUID(), false);
                 main_inventory->setGallerySelection(obj_id);

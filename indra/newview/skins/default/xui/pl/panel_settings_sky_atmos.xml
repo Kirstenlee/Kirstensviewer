@@ -44,8 +44,8 @@
 					<text name="maximum_altitude_label">
 						Maksymalna wys.:
 					</text>
-				</layout_panel>
+				<text name="scene_gamma_label">Jasność:</text><slider name="probe_ambiance" tool_tip="Natężenie oświetlenia pośredniego pochodzącego z otoczenia. Przy zerowej skali HDR działa jako Jasność" /></layout_panel>
 			</layout_stack>
 		</layout_panel>
 	</layout_stack>
-</panel>
+<string name="brightness_string">Jasność:</string><string name="hdr_string">Skala HDR:</string><string name="hdr_tooltip">Natężenie efektów oświetlenia, takich jak realistycznie jasne niebo i dynamiczna ekspozycja. 1.0 to wartość domyślna, 0 wyłącza, a wartości od 0 do 1 mieszają światło otoczenia z HDR.</string></panel>

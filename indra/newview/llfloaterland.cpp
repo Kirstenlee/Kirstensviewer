@@ -31,6 +31,10 @@
 
 #include "llfloaterland.h"
 
+#include "kvland.h"
+#include "krlvhandler.h"
+#include "kvlandtabs.h"
+
 #include "llavatarnamecache.h"
 #include "llfocusmgr.h"
 #include "llnotificationsutil.h"
@@ -286,6 +290,9 @@ void LLFloaterLand::onOpen(const LLSD& key)
     // Refresh even if not over a region so we don't get an
     // uninitialized dialog. The dialog is 0-region aware.
     refresh();
+
+    // [S24] the parcel it was opened on gets a tab
+    if (KVLandTabs* plots = findChild<KVLandTabs>("land_tabs")) { plots->opened(); }
 }
 
 void LLFloaterLand::onVisibilityChanged(const LLSD& visible)
@@ -330,6 +337,9 @@ bool LLFloaterLand::postBuild()
     {
         tab->selectTab(sLastTab);
     }
+
+    // [S24] the new look, drawn behind the controls where they already are
+    kvland::dress(this, tab);
 
     return true;
 }
@@ -1002,7 +1012,45 @@ void LLPanelLandGeneral::onClickRelease(void*)
 void LLPanelLandGeneral::onClickReclaim(void*)
 {
     LL_DEBUGS() << "LLPanelLandGeneral::onClickReclaim()" << LL_ENDL;
-    LLViewerParcelMgr::getInstance()->reclaimParcel();
+    // [S24] reclaiming takes someone's land at once, so it asks first, naming the parcel and its owner
+    LLViewerParcelMgr* mgr = LLViewerParcelMgr::getInstance();
+    LLParcel* parcel = mgr->getParcelSelection()->getParcel();
+    LLViewerRegion* region = mgr->getSelectionRegion();
+    if (!parcel || !region || !mgr->selectionDataArrived() || parcel->getOwnerID().isNull()
+        || parcel->getOwnerID() == gAgent.getID() || region->getOwner() != gAgent.getID())
+    {
+        return;
+    }
+    LLSD args;
+    // KRLV_TOUCHPOINT: @showloc and @shownames, see krlv/README.md
+    args["PARCEL"] = gKRlv.isRestricted("showloc") ? std::string("(location hidden)") : parcel->getName();
+    args["OWNER"] = gKRlv.isRestricted("shownames") ? std::string("(name hidden)")
+        : LLSLURL(parcel->getIsGroupOwned() ? "group" : "agent", parcel->getIsGroupOwned() ? parcel->getGroupID() : parcel->getOwnerID(),
+                  parcel->getIsGroupOwned() ? "inspect" : "completename").getSLURLString();
+    args["AREA"] = llformat("%d", parcel->getArea());
+    // what the box described, to be checked when it is answered
+    LLSD payload;
+    payload["local_id"] = parcel->getLocalID();
+    payload["region"] = region->getRegionID();
+    LLNotificationsUtil::add("ReclaimLandWarning", args, payload, [](const LLSD& notification, const LLSD& response)
+    {
+        if (LLNotificationsUtil::getSelectedOption(notification, response) != 0) { return false; }
+        LLViewerParcelMgr* mgr = LLViewerParcelMgr::getInstance();
+        LLParcel* now = mgr->getParcelSelection()->getParcel();
+        LLViewerRegion* where = mgr->getSelectionRegion();
+        // reclaimParcel() acts on the selection: only go on if that is still the parcel asked about
+        if (now && where && !mgr->selectionEmpty() && mgr->selectionDataArrived()
+            && now->getLocalID() == notification["payload"]["local_id"].asInteger()
+            && where->getRegionID() == notification["payload"]["region"].asUUID())
+        {
+            mgr->reclaimParcel();
+        }
+        else
+        {
+            LLNotificationsUtil::add("ReclaimLandChanged");
+        }
+        return false;
+    });
 }
 
 // static

@@ -1,14 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="script ed float" title="SCRIPT: SCRIPT NUEVO">
 	<floater.string name="not_allowed">
-		No puedes ver ni editar este script. Ha sido configurado como &quot;no copiable&quot; o &quot;no modificable&quot;. Necesitas estos permisos para ver o editar un script.
+		No puedes ver ni editar este script. Ha sido configurado como "no copiable" o "no modificable". Necesitas estos permisos para ver o editar un script.
 	</floater.string>
 	<floater.string name="script_running">
 		Ejecutándose
 	</floater.string>
-	<floater.string name="Title">
-		SCRIPT: [NAME]
-	</floater.string>
+	<floater.string name="Title">SCRIPT: [NAME]</floater.string>
 	<floater.string name="experience_enabled">
 		Anular la selección para quitar la experiencia actual
 	</floater.string>
@@ -24,9 +22,9 @@
 	<floater.string name="loading">
 		Cargando...
 	</floater.string>
-	<button label="Reiniciar" label_selected="Reiniciar" name="Reset"/>
-	<check_box initial_value="true" label="Ejecutándose" left="4" name="running"/>
-	<check_box initial_value="true" label="Mono" left="106" name="mono"/>
-	<check_box label="Usar experiencia(s):" name="enable_xp"/>
-	<button label="&gt;" name="view_profile"/>
-</floater>
+	<button label="Reiniciar" label_selected="Reiniciar" name="Reset" />
+	<check_box initial_value="true" label="Ejecutándose" left="4" name="running" />
+	<check_box initial_value="true" label="Mono" left="106" name="mono" />
+	<check_box label="Usar experiencia(s):" name="enable_xp" />
+	<button label="&gt;" name="view_profile" />
+<text name="obj_name">Nombre del objeto</text></floater>

@@ -16,4 +16,4 @@
 		Wyłączanie
 	</floater.string>
 	<button label="Zamknij" label_selected="Zamknij" name="close" />
-</floater>
+<floater.string name="Timeout">Przekroczono czas: [OBJECT_NAME]</floater.string><floater.string name="LoadingObjInv">Wczytywanie zawartości: [OBJECT_NAME]</floater.string><floater.string name="SkippingIncompatibleScript">Pomijanie skryptu „[SCRIPT_NAME]” (nie można przekompilować na [TARGET])</floater.string></floater>

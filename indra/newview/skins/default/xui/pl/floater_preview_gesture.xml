@@ -27,10 +27,10 @@
 	<text name="trigger_label">
 		Włącznik:
 	</text>
-	<text name="replace_text" tool_tip="Zmień włączającą frazę na inną. Na przykład zmiana &apos;witam&apos; na &apos;cześć&apos; zmieni czat &apos;Chciałem powiedzieć witam&apos; na &apos;Chciałem powiedzieć cześć&apos; i pokaże animację/gest!">
+	<text name="replace_text" tool_tip="Zmień włączającą frazę na inną. Na przykład zmiana 'witam' na 'cześć' zmieni czat 'Chciałem powiedzieć witam' na 'Chciałem powiedzieć cześć' i pokaże animację/gest!">
 		Zamień na:
 	</text>
-	<line_editor name="replace_editor" tool_tip="Zmień włączającą frazę na inną. Na przykład zmiana &apos;witam&apos; na &apos;cześć&apos; zmieni czat &apos;Chciałem powiedzieć witam&apos; na &apos;Chciałem powiedzieć cześć&apos; i pokaże animację/gest!" />
+	<line_editor name="replace_editor" tool_tip="Zmień włączającą frazę na inną. Na przykład zmiana 'witam' na 'cześć' zmieni czat 'Chciałem powiedzieć witam' na 'Chciałem powiedzieć cześć' i pokaże animację/gest!" />
 	<text name="key_label">
 		Skrót:
 	</text>
@@ -63,4 +63,4 @@
 	<check_box label="Aktywny" name="active_check" tool_tip="Aktywne gesty można włączać używając przypisanej frazy w czacie albo używając przypisanego klawisza skrótowego. W przypaku konfliktu przypisań gesty zazwyczaj nie będą działać." />
 	<button label="Podgląd" name="preview_btn" />
 	<button label="Zapisz" name="save_btn" />
-</floater>
+<floater.string name="stop_txt">Zatrzymaj</floater.string><radio_group name="animation_trigger_type"><radio_item name="start" label="Start" /><radio_item name="stop" label="Stop" /></radio_group><check_box name="wait_key_release_check" label="aż puścisz klawisz" /></floater>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Map" title="MINI MAPPA">
 	<floater.string name="ToolTipMsg">
 		[REGION](Fai doppio clic per aprire la Mappa, premi il tasto Maiusc e trascina per la panoramica)
@@ -33,4 +33,4 @@
 	<text label="NO" name="floater_map_northwest" text="NO">
 		NO
 	</text>
-</floater>
+<floater.string name="ParcelSalePriceMsg">Prezzo: [PRICE]L$ ([PRICE_PER_SQM]L$/m²).</floater.string><floater.string name="ParcelSaleAreaMsg">Area: [AREA]m²</floater.string><floater.string name="ParcelOwnerMsg">Proprietario: [PARCEL_OWNER]</floater.string><floater.string name="RegionNameMsg">Regione: [REGION_NAME]</floater.string><floater.string name="ToolTipHintMsg">Doppio clic per aprire la mappa</floater.string><floater.string name="AltToolTipHintMsg">Doppio clic per teletrasportarti</floater.string></floater>

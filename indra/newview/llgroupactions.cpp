@@ -26,6 +26,9 @@
 
 
 #include "llviewerprecompiledheaders.h"
+#include "kvgroup.h"
+#include "kvgroupcreate.h"
+#include "kvpeople.h"
 
 #include "llgroupactions.h"
 
@@ -110,9 +113,7 @@ public:
         {
             if (tokens[1].asString() == "show")
             {
-                LLSD params;
-                params["people_panel_tab_name"] = "groups_panel";
-                LLFloaterSidePanelContainer::showPanel("people", "panel_people", params);
+                LLFloaterKVPeople::showTab("groups_panel");
                 return true;
             }
             return false;
@@ -400,16 +401,6 @@ void LLGroupActions::activate(const LLUUID& group_id)
     gAgent.sendReliableMessage();
 }
 
-static bool isGroupUIVisible()
-{
-    static LLPanel* panel = 0;
-    if(!panel)
-        panel = LLFloaterSidePanelContainer::getPanel("people", "panel_group_info_sidetray");
-    if(!panel)
-        return false;
-    return panel->isInVisibleChain();
-}
-
 // static
 void LLGroupActions::inspect(const LLUUID& group_id)
 {
@@ -422,72 +413,29 @@ void LLGroupActions::show(const LLUUID &group_id, bool expand_notices_tab)
     if (group_id.isNull())
         return;
 
-    LLSD params;
-    params["group_id"] = group_id;
-    params["open_tab_name"] = "panel_group_info_sidetray";
-    if (expand_notices_tab)
-    {
-        params["action"] = "show_notices";
-    }
-
-    LLFloaterSidePanelContainer::showPanel("people", "panel_group_info_sidetray", params);
-    LLFloater *floater = LLFloaterReg::getTypedInstance<LLFloaterSidePanelContainer>("people");
-    if (!floater->isFrontmost())
-    {
-        floater->setVisibleAndFrontmost(true, params);
-    }
+    LLFloaterKVGroup::showGroup(group_id, expand_notices_tab ? 2 : 0);
 }
 
 void LLGroupActions::refresh_notices()
 {
-    if(!isGroupUIVisible())
-        return;
-
-    LLSD params;
-    params["group_id"] = LLUUID::null;
-    params["open_tab_name"] = "panel_group_info_sidetray";
-    params["action"] = "refresh_notices";
-
-    LLFloaterSidePanelContainer::showPanel("people", "panel_group_info_sidetray", params);
+    LLFloaterKVGroup::refreshNotices(LLUUID::null);
 }
 
 //static
 void LLGroupActions::refresh(const LLUUID& group_id)
 {
-    if(!isGroupUIVisible())
-        return;
-
-    LLSD params;
-    params["group_id"] = group_id;
-    params["open_tab_name"] = "panel_group_info_sidetray";
-    params["action"] = "refresh";
-
-    LLFloaterSidePanelContainer::showPanel("people", "panel_group_info_sidetray", params);
+    LLFloaterKVGroup::refresh(group_id);
 }
 
 //static
 void LLGroupActions::createGroup()
 {
-    LLSD params;
-    params["group_id"] = LLUUID::null;
-    params["open_tab_name"] = "panel_group_creation_sidetray";
-    params["action"] = "create";
-
-    LLFloaterSidePanelContainer::showPanel("people", "panel_group_creation_sidetray", params);
-
+    LLFloaterKVGroupCreate::show();
 }
 //static
 void LLGroupActions::closeGroup(const LLUUID& group_id)
 {
-    if(!isGroupUIVisible())
-        return;
-
-    LLSD params;
-    params["group_id"] = group_id;
-    params["open_tab_name"] = "panel_group_info_sidetray";
-    params["action"] = "close";
-
-    LLFloaterSidePanelContainer::showPanel("people", "panel_group_info_sidetray", params);
+    LLFloaterKVGroup::closeGroup(group_id);
 }
 
 

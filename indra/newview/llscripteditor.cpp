@@ -241,6 +241,19 @@ void LLScriptEditor::drawSelectionBackground()
     }
 }
 
+void LLScriptEditor::setShowLineNumbers(bool show)
+{
+    if (show == mShowLineNumbers)
+    {
+        return;
+    }
+    mShowLineNumbers = show;
+    // the number column is part of the left padding of the text
+    mHPad += show ? UI_TEXTEDITOR_LINE_NUMBER_MARGIN : -UI_TEXTEDITOR_LINE_NUMBER_MARGIN;
+    updateRects();
+    needsReflow();
+}
+
 std::string LLScriptEditor::getScriptFontSize()
 {
     static LLCachedControl<std::string> size_name(gSavedSettings, "LSLFontSizeName", "Monospace");

@@ -70,14 +70,6 @@ U32 wpo2(U32 i)
 	return 31 - _lzcnt_u32(i);   // S24: MSVC x86 intrinsic
 }
 
-struct CompareMappedRegion
-{
-	bool operator()(const LLVertexBuffer::MappedRegion& lhs, const LLVertexBuffer::MappedRegion& rhs)
-	{
-		return lhs.mStart < rhs.mStart;
-	}
-};
-
 //============================================================================
 // S24: the legacy GL VBO-name pool (LLVBOPool/LLAppleVBOPool/LLDefaultVBOPool,
 // gen_buffer()/delete_buffers(), sVBOPool) removed outright - genuinely dead
@@ -736,22 +728,6 @@ bool LLVertexBuffer::allocateBuffer(U32 nverts, U32 nindices)
 
 //----------------------------------------------------------------------------
 
-// if no gap between region and given range exists, expand region to cover given range and return true
-// otherwise return false
-bool expand_region(LLVertexBuffer::MappedRegion& region, U32 start, U32 end)
-{
-	if (end < region.mStart ||
-		start > region.mEnd)
-	{ //gap exists, do not merge
-		return false;
-	}
-
-	region.mStart = llmin(region.mStart, start);
-	region.mEnd = llmax(region.mEnd, end);
-
-	return true;
-}
-
 // Map for data access
 U8* LLVertexBuffer::mapVertexBuffer(LLVertexBuffer::AttributeType type, U32 index, S32 count)
 {
@@ -767,21 +743,10 @@ U8* LLVertexBuffer::mapVertexBuffer(LLVertexBuffer::AttributeType type, U32 inde
 		U32 start = mOffsets[type] + sTypeSize[type] * index;
 		U32 end = start + sTypeSize[type] * count - 1;
 
-		bool flagged = false;
-		// flag region as mapped
-		for (U32 i = 0; i < mMappedVertexRegions.size(); ++i)
+		// [S24] _unmapBuffer() uploads the whole buffer and only asks whether this is empty:
+		// one entry is enough. Keeping one per face made each map scan every earlier one.
+		if (mMappedVertexRegions.empty())
 		{
-			MappedRegion& region = mMappedVertexRegions[i];
-			if (expand_region(region, start, end))
-			{
-				flagged = true;
-				break;
-			}
-		}
-
-		if (!flagged)
-		{
-			//didn't expand an existing region, make a new one
 			mMappedVertexRegions.push_back({ start, end });
 		}
 	}
@@ -802,21 +767,10 @@ U8* LLVertexBuffer::mapIndexBuffer(U32 index, S32 count)
 		U32 start = sizeof(U16) * index;
 		U32 end = start + sizeof(U16) * count - 1;
 
-		bool flagged = false;
-		// flag region as mapped
-		for (U32 i = 0; i < mMappedIndexRegions.size(); ++i)
+		// [S24] _unmapBuffer() uploads the whole buffer and only asks whether this is empty:
+		// one entry is enough. Keeping one per face made each map scan every earlier one.
+		if (mMappedIndexRegions.empty())
 		{
-			MappedRegion& region = mMappedIndexRegions[i];
-			if (expand_region(region, start, end))
-			{
-				flagged = true;
-				break;
-			}
-		}
-
-		if (!flagged)
-		{
-			//didn't expand an existing region, make a new one
 			mMappedIndexRegions.push_back({ start, end });
 		}
 	}

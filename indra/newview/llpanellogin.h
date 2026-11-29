@@ -32,6 +32,11 @@
 #include "llmediactrl.h"    // LLMediaCtrlObserver
 
 class LLLineEditor;
+class LLCheckBoxCtrl;
+class LLComboBox;
+class LLLayoutPanel;
+class LLLayoutStack;
+class LLTextBox;
 class LLUIImage;
 class LLPanelLoginListener;
 class LLSLURL;
@@ -49,6 +54,10 @@ public:
     ~LLPanelLogin();
 
     void draw();
+    // [S24] lays the card and the web panel out again for the new size
+    /*virtual*/ void reshape(S32 width, S32 height, bool called_from_parent = true);
+    // [S24] the grid status and the notices under the card open the Grid Status window
+    /*virtual*/ bool handleMouseDown(S32 x, S32 y, MASK mask);
 
     virtual void setFocus( bool b );
 
@@ -144,6 +153,67 @@ private:
     LLLayoutStack* mLoginStack;
 
     LLMediaCtrl* mWebBrowser;
+
+    // [S24] the drawn sign-in card and web frame. The XUI controls are the real ones: they are looked up once, placed by
+    // layoutCard() whenever the panel's size or what it shows changes, and drawCard() paints the glass under them.
+    void cacheControls();
+    void layoutCard();
+    void drawCard();
+    LLRect panelRect(const LLView* view) const;
+    // the music switch with a little room around it to click
+    LLRect musicHitRect() const { return LLRect(mMusicRect.mLeft - 3, mMusicRect.mTop + 3, mMusicRect.mRight + 3, mMusicRect.mBottom - 3); }
+
+    bool mControlsCached { false };
+    bool mInLayout { false };       // placing a control must not start another layout
+    LLLayoutStack* mMainStack { nullptr };
+    LLLayoutStack* mUIStack { nullptr };
+    LLLayoutPanel* mCenterStage { nullptr };
+    LLLayoutPanel* mUIContainer { nullptr };
+    LLLayoutPanel* mMiddleGutter { nullptr };
+    LLLayoutPanel* mWebContainer { nullptr };
+    LLLayoutPanel* mLoginPanel { nullptr };
+    LLComboBox* mUsernameCombo { nullptr };
+    LLLineEditor* mPasswordEdit { nullptr };
+    LLCheckBoxCtrl* mRememberName { nullptr };
+    LLCheckBoxCtrl* mRememberPassword { nullptr };
+    LLTextBox* mLocationText { nullptr };
+    LLComboBox* mLocationCombo { nullptr };
+    LLTextBox* mGridText { nullptr };
+    LLComboBox* mServerCombo { nullptr };
+    LLTextBox* mForgotText { nullptr };
+    LLButton* mSignBtn { nullptr };
+
+    // what the last layout was made for
+    bool mGridShown { false };
+    bool mHelpShown { false };
+    bool mWebShown { false };
+    S32 mLoginLabelDark { -1 };     // -1 until the Log in label's colour has been chosen
+
+    // in this panel's coordinates
+    LLRect mCardRect;
+    LLRect mBrandRect;
+    LLRect mMusicRect;              // the login music switch (KVLoginMusic), in the card's top-right corner
+    LLRect mWebFrame;
+    LLRect mStripRect;              // under the card and the web frame for the live strip (KVLoginLive); empty when there is no room or nothing to show
+    LLRect mNoticesRect;            // under the strip for the grid notices; empty unless the panel has height to spare
+    S32 mNoticeRows { 0 };
+    S32 mLiveLevel { -1 };          // KVLoginLive::level() the last layout was made for
+    LLRect mUserLabelRect;
+    LLRect mPassLabelRect;
+    LLRect mUserField;
+    LLRect mPassField;
+    LLRect mLocationField;
+    LLRect mServerField;
+    LLRect mRememberNameRect;
+    LLRect mRememberPasswordRect;
+    LLRect mLoginRect;
+    LLRect mSignRect;
+    S32 mWebHeaderH { 0 };
+
+    std::string mUserLabel;         // the fields' own (translated) labels, drawn above them
+    std::string mPassLabel;
+    std::string mWebTitle;          // the grid whose page is in the web frame
+    std::string mVersionText;
 };
 
 #endif

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="texture picker" title="VÆLG: TEKSTUR">
 	<string name="choose_picture">
 		Klik for at vælge et billede
@@ -9,16 +9,16 @@
 	<text name="unknown">
 		Størrelse: [DIMENSIONS]
 	</text>
-	<button label="Standard" label_selected="Standard" name="Default"/>
-	<button label="Ingen" label_selected="Ingen" name="None"/>
-	<button label="Blank" label_selected="Blank" name="Blank"/>
-	<check_box label="Vis mapper" name="show_folders_check"/>
-	<search_editor label="Filtrér teksturer" name="inventory search editor"/>
-	<check_box label="Benyt ny" name="apply_immediate_check"/>
-	<button label="" label_selected="" name="Pipette"/>
-	<button label="Annullér" label_selected="Annullér" name="Cancel"/>
-	<button label="OK" label_selected="OK" name="Select"/>
+	<button label="Standard" label_selected="Standard" name="Default" />
+	<button label="Ingen" label_selected="Ingen" name="None" />
+	<button label="Blank" label_selected="Blank" name="Blank" />
+	<check_box label="Vis mapper" name="show_folders_check" />
+	<search_editor label="Filtrér teksturer" name="inventory search editor" />
+	<check_box label="Benyt ny" name="apply_immediate_check" />
+	<button label="" label_selected="" name="Pipette" />
+	<button label="Annullér" label_selected="Annullér" name="Cancel" />
+	<button label="OK" label_selected="OK" name="Select" />
 	<string name="pick title">
 		Vælg:
 	</string>
-</floater>
+<kv_build_section name="section_recent" label="Seneste" /><combo_box name="mode_selection"><combo_box.item name="inventory" label="Beholdning" /><combo_box.item name="local" label="Lokalt" /><combo_box.item name="bake" label="Bake" /></combo_box><button name="l_add_btn" label="Tilføj" label_selected="Tilføj" /><button name="l_rem_btn" label="Fjern" label_selected="Fjern" /><scroll_list name="l_name_list"><column name="unit_name" label="Navn" /></scroll_list><combo_box name="l_bake_use_texture_combo_box" tool_tip="Vælg bake-teksturen"><combo_box.item name="None" label="Ingen" /></combo_box><kv_build_section name="section_preview" label="EKSEMPEL" /><kv_build_section name="section_source" label="KILDE" /><floater.string name="pick_material">VÆLG: MATERIALE</floater.string><floater.string name="pick_texture">VÆLG: TEKSTUR</floater.string><text name="size_lbl">[DIMENSIONS]</text><text name="over_limit_lbl">Den valgte tekstur er [TEXDIM]. Billedet fra beholdningen skal være kvadratisk og mindst [MINTEXDIM].</text><text name="preview_disabled" value="Eksempel slået fra" /><button name="l_upl_btn" label="Send" label_selected="Send" /></floater>

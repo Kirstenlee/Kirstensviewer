@@ -1,481 +1,479 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu_bar name="Main Menu">
 	<menu label="我自己" name="Me">
-		<menu_item_call label="檔案..." name="Profile"/>
-		<menu_item_call label="外觀…" name="ChangeOutfit"/>
-		<menu_item_call label="選擇一個化身…" name="Avatar Picker"/>
-		<menu_item_check label="收納區…" name="Inventory"/>
-		<menu_item_call label="新收納區視窗" name="NewInventoryWindow"/>
-		<menu_item_call label="地點…" name="Places"/>
-		<menu_item_call label="精選地點…" name="Picks"/>
-		<menu_item_call label="體驗…" name="Experiences"/>
-		<menu_item_call label="我的腳本…" name="MyScripts"/>
-		<menu_item_call label="攝影機控制…" name="Camera Controls"/>
+		<menu_item_call label="檔案..." name="Profile" />
+		<menu_item_call label="外觀…" name="ChangeOutfit" />
+		<menu_item_call label="選擇一個化身…" name="Avatar Picker" />
+		<menu_item_check label="收納區…" name="Inventory" />
+		<menu_item_call label="新收納區視窗" name="NewInventoryWindow" />
+		<menu_item_call label="地點…" name="Places" />
+		<menu_item_call label="精選地點…" name="Picks" />
+		<menu_item_call label="體驗…" name="Experiences" />
+		<menu_item_call label="我的腳本…" name="MyScripts" />
+		<menu_item_call label="攝影機控制…" name="Camera Controls" />
 		<menu label="動作" name="Movement">
-			<menu_item_call label="坐下" name="Sit Down Here"/>
-			<menu_item_call label="起立" name="Stand up"/>
-			<menu_item_check label="飛行" name="Fly"/>
-			<menu_item_check label="以跑代步" name="Always Run"/>
-			<menu_item_call label="停止我身上的動作" name="Stop Animating My Avatar"/>
-			<menu_item_call label="行走 / 跑步 / 飛行…" name="WalkRunFly"/>
+			<menu_item_call label="坐下" name="Sit Down Here" />
+			<menu_item_call label="起立" name="Stand up" />
+			<menu_item_check label="飛行" name="Fly" />
+			<menu_item_check label="以跑代步" name="Always Run" />
+			<menu_item_call label="停止我身上的動作" name="Stop Animating My Avatar" />
+			<menu_item_call label="行走 / 跑步 / 飛行…" name="WalkRunFly" />
 		</menu>
 		<menu label="狀態" name="Status">
-			<menu_item_check label="離開" name="Away"/>
-			<menu_item_check label="請勿打擾" name="Do Not Disturb"/>
+			<menu_item_check label="離開" name="Away" />
+			<menu_item_check label="請勿打擾" name="Do Not Disturb" />
 		</menu>
-		<menu_item_call label="購買 L$…" name="Buy and Sell L$"/>
-		<menu_item_call label="Marketplace 刊登…" name="MarketplaceListings"/>
-		<menu_item_call label="帳戶主控臺…" name="Manage My Account"/>
-		<menu_item_call label="偏好設定…" name="Preferences"/>
-		<menu_item_call label="工具列按鈕…" name="Toolbars"/>
-		<menu_item_call label="隱藏所有控制" name="Hide UI"/>
-		<menu_item_check label="顯示 HUD 附件" name="Show HUD Attachments"/>
-		<menu_item_call label="退出 [APP_NAME]" name="Quit"/>
-	</menu>
+		<menu_item_call label="購買 L$…" name="Buy and Sell L$" />
+		<menu_item_call label="Marketplace 刊登…" name="MarketplaceListings" />
+		<menu_item_call label="帳戶主控臺…" name="Manage My Account" />
+		<menu_item_call label="偏好設定…" name="Preferences" />
+		<menu_item_call label="工具列按鈕…" name="Toolbars" />
+		<menu_item_call label="隱藏所有控制" name="Hide UI" />
+		<menu_item_check label="顯示 HUD 附件" name="Show HUD Attachments" />
+		<menu_item_call label="退出 [APP_NAME]" name="Quit" />
+	<menu_item_check name="Away" label="離開" /><menu_item_check name="Do Not Disturb" label="請勿打擾" /><menu_item_call name="Visited Places" label="到訪過的地點..." /><menu_item_call name="Notifications" label="通知..." /><menu_item_call name="S24 Engine" label="S24 Engine..." /><menu_item_call name="KRLV Control" label="KRLV 控制..." /></menu>
 	<menu label="溝通" name="Communicate">
-		<menu_item_check label="交談……" name="Conversations"/>
-		<menu_item_check label="附近的聊天……" name="Nearby Chat"/>
-		<menu_item_check label="說話" name="Speak"/>
-		<menu_item_check label="交談記錄…" name="Conversation Log..."/>
-		<menu_item_call label="臉書…" name="Facebook"/>
-		<menu_item_call label="推特…" name="Twitter"/>
-		<menu_item_call label="Flickr…" name="Flickr"/>
-		<menu_item_check label="姿勢…" name="Gestures"/>
-		<menu_item_check label="朋友" name="My Friends"/>
-		<menu_item_check label="群組" name="My Groups"/>
-		<menu_item_check label="附近的人群" name="Active Speakers"/>
-		<menu_item_check label="封鎖清單" name="Block List"/>
-		<menu_item_check label="請勿打擾" name="Do Not Disturb"/>
+		<menu_item_check label="交談……" name="Conversations" />
+		<menu_item_check label="附近的聊天……" name="Nearby Chat" />
+		<menu_item_check label="說話" name="Speak" />
+		<menu_item_check label="交談記錄…" name="Conversation Log..." />
+		<menu_item_call label="臉書…" name="Facebook" />
+		<menu_item_call label="推特…" name="Twitter" />
+		<menu_item_call label="Flickr…" name="Flickr" />
+		<menu_item_check label="姿勢…" name="Gestures" />
+		<menu_item_check label="朋友" name="My Friends" />
+		<menu_item_check label="群組" name="My Groups" />
+		<menu_item_check label="附近的人群" name="Active Speakers" />
+		<menu_item_check label="封鎖清單" name="Block List" />
+		<menu_item_check label="請勿打擾" name="Do Not Disturb" />
 	</menu>
 	<menu label="世界" name="World">
-		<menu_item_call label="將此處記為地標" name="Create Landmark Here"/>
-		<menu_item_call label="目的地…" name="Destinations"/>
-		<menu_item_check label="世界地圖" name="World Map"/>
-		<menu_item_check label="迷你地圖" name="Mini-Map"/>
-		<menu_item_call label="活動" name="Events"/>
-		<menu_item_check label="搜尋…" name="Search"/>
-		<menu_item_call label="瞬間傳送回家" name="Teleport Home"/>
-		<menu_item_call label="把這裡設為我的家" name="Set Home to Here"/>
-		<menu_item_call label="快照" name="Take Snapshot"/>
-		<menu_item_call label="地點小檔案" name="Place Profile"/>
-		<menu_item_call label="土地資料" name="About Land"/>
-		<menu_item_call label="地區/領地" name="RegionEstate"/>
-		<menu_item_call label="我所擁有的土地…" name="My Land"/>
-		<menu_item_call label="購買這塊土地" name="Buy Land"/>
+		<menu_item_call label="將此處記為地標" name="Create Landmark Here" />
+		<menu_item_call label="目的地…" name="Destinations" />
+		<menu_item_check label="世界地圖" name="World Map" />
+		<menu_item_check label="迷你地圖" name="Mini-Map" />
+		<menu_item_call label="活動" name="Events" />
+		<menu_item_check label="搜尋…" name="Search" />
+		<menu_item_call label="瞬間傳送回家" name="Teleport Home" />
+		<menu_item_call label="把這裡設為我的家" name="Set Home to Here" />
+		<menu_item_call label="快照" name="Take Snapshot" />
+		<menu_item_call label="地點小檔案" name="Place Profile" />
+		<menu_item_call label="土地資料" name="About Land" />
+		<menu_item_call label="地區/領地" name="RegionEstate" />
+		<menu_item_call label="我所擁有的土地…" name="My Land" />
+		<menu_item_call label="購買這塊土地" name="Buy Land" />
 		<menu label="顯示" name="LandShow">
-			<menu_item_check label="禁越線" name="Ban Lines"/>
-			<menu_item_check label="指標" name="beacons"/>
-			<menu_item_check label="地產邊界" name="Property Lines"/>
-			<menu_item_check label="地主" name="Land Owners"/>
-			<menu_item_check label="座標" name="Coordinates"/>
-			<menu_item_check label="地段屬性" name="Parcel Properties"/>
-			<menu_item_check label="進階選單" name="Show Advanced Menu"/>
-		</menu>
+			<menu_item_check label="禁越線" name="Ban Lines" />
+			<menu_item_check label="指標" name="beacons" />
+			<menu_item_check label="地產邊界" name="Property Lines" />
+			<menu_item_check label="地主" name="Land Owners" />
+			<menu_item_check label="座標" name="Coordinates" />
+			<menu_item_check label="地段屬性" name="Parcel Properties" />
+			<menu_item_check label="進階選單" name="Show Advanced Menu" />
+		<menu_item_check name="Hide Ban Lines" label="隱藏禁入線" /><menu_item_check name="Show Ban Lines On Collision" label="碰撞時顯示禁入線" /><menu_item_check name="Show Ban Lines On Proximity" label="靠近時顯示禁入線" /></menu>
 		<menu label="環境" name="Environment">
-			<menu_item_check label="日出" name="Sunrise"/>
-			<menu_item_check label="中午" name="Noon"/>
-			<menu_item_check label="日落" name="Sunset"/>
-			<menu_item_check label="午夜" name="Midnight"/>
-			<menu_item_check label="使用共享環境" name="Use Shared Environment"/>
-			<menu_item_call label="我的環境…" name="my_environs"/>
-			<menu_item_call label="個人照明⋯" name="adjustment_tool"/>
-			<menu_item_check label="暫停雲彩" name="pause_clouds"/>
-		</menu>
-	</menu>
+			<menu_item_check label="日出" name="Sunrise" />
+			<menu_item_check label="中午" name="Noon" />
+			<menu_item_check label="日落" name="Sunset" />
+			<menu_item_check label="午夜" name="Midnight" />
+			<menu_item_check label="使用共享環境" name="Use Shared Environment" />
+			<menu_item_call label="我的環境…" name="my_environs" />
+			<menu_item_call label="個人照明⋯" name="adjustment_tool" />
+			<menu_item_check label="暫停雲彩" name="pause_clouds" />
+		<menu_item_check name="legacy noon" label="正午（傳統）" /><menu_item_check name="Switch to Shared after teleport" label="瞬間傳送後切換為共享環境" /></menu>
+	<menu name="Zoom menu" label="縮放層級"><menu_item_call name="Zoom Default" label="預設" /><menu_item_call name="Zoom In" label="放大" /><menu_item_call name="Zoom Out" label="縮小" /></menu><menu_item_call name="LegacySearch" label="傳統搜尋..." /><menu_item_call name="Capture 360" label="360 快照" /><menu_item_call name="Linden Home" label="我的 Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="靜音/取消靜音" /><menu name="TopBarMenu" label="頂端列"><menu_item_check name="TopBarShow" label="顯示導覽列和我的最愛" /><menu_item_check name="TopBarDocked" label="固定列" /><menu_item_check name="TopBarFloating" label="浮動玻璃列" /><menu_item_check name="TopBarPill" label="膠囊" /><menu_item_check name="TopBarFavorites" label="在列上顯示我的最愛" /><menu_item_check name="TopBarAnimate" label="列動畫" /><menu name="TopBarColour" label="列顏色"><menu_item_check name="TopBarColourAuto" label="自動" /><menu_item_check name="TopBarColourAmber" label="琥珀色" /><menu_item_check name="TopBarColourGreen" label="綠色" /><menu_item_check name="TopBarColourMagenta" label="洋紅色" /><menu_item_check name="TopBarColourMono" label="單色" /></menu></menu></menu>
 	<menu label="建造" name="BuildTools">
-		<menu_item_check label="建造" name="Show Build Tools"/>
+		<menu_item_check label="建造" name="Show Build Tools" />
 		<menu label="選擇建造工具" name="Select Tool">
-			<menu_item_call label="聚焦工具" name="Focus"/>
-			<menu_item_call label="移動工具" name="Move"/>
-			<menu_item_call label="編輯工具" name="Edit"/>
-			<menu_item_call label="創造工具" name="Create"/>
-			<menu_item_call label="土地工具" name="Land"/>
+			<menu_item_call label="聚焦工具" name="Focus" />
+			<menu_item_call label="移動工具" name="Move" />
+			<menu_item_call label="編輯工具" name="Edit" />
+			<menu_item_call label="創造工具" name="Create" />
+			<menu_item_call label="土地工具" name="Land" />
 		</menu>
-		<menu_item_call label="聯結" name="Link"/>
-		<menu_item_call label="取消聯結" name="Unlink"/>
-		<menu_item_check label="編輯聯結部位" name="Edit Linked Parts"/>
+		<menu_item_call label="聯結" name="Link" />
+		<menu_item_call label="取消聯結" name="Unlink" />
+		<menu_item_check label="編輯聯結部位" name="Edit Linked Parts" />
 		<menu label="選擇元素" name="Select Elements">
-			<menu_item_call label="選擇下一部位或臉" name="Select Next Part or Face"/>
-			<menu_item_call label="選擇上一部位或臉" name="Select Previous Part or Face"/>
-			<menu_item_call label="包括下一部位或臉" name="Include Next Part or Face"/>
-			<menu_item_call label="包括上一部位或臉" name="Include Previous Part or Face"/>
+			<menu_item_call label="選擇下一部位或面" name="Select Next Part or Face" />
+			<menu_item_call label="選擇上一部位或面" name="Select Previous Part or Face" />
+			<menu_item_call label="包括下一部位或面" name="Include Next Part or Face" />
+			<menu_item_call label="包括上一部位或面" name="Include Previous Part or Face" />
 		</menu>
-		<menu_item_call label="地區物件" name="pathfinding_linkset_menu_item"/>
-		<menu_item_call label="聚焦於所選部位" name="Focus on Selection"/>
-		<menu_item_call label="縮放至所選部位" name="Zoom to Selection"/>
+		<menu_item_call label="地區物件" name="pathfinding_linkset_menu_item" />
+		<menu_item_call label="聚焦於所選部位" name="Focus on Selection" />
+		<menu_item_call label="縮放至所選部位" name="Zoom to Selection" />
 		<menu label="物件" name="Object">
-			<menu_item_call label="購買" name="Menu Object Buy"/>
-			<menu_item_call label="取得" name="Menu Object Take"/>
-			<menu_item_call label="取得副本" name="Take Copy"/>
-			<menu_item_call label="回存到物件內容" name="Save Object Back to Object Contents"/>
-			<menu_item_call label="退回物件" name="Return Object back to Owner"/>
-			<menu_item_call label="複製" name="DuplicateObject"/>
+			<menu_item_call label="購買" name="Menu Object Buy" />
+			<menu_item_call label="取得" name="Menu Object Take" />
+			<menu_item_call label="取得副本" name="Take Copy" />
+			<menu_item_call label="回存到物件內容" name="Save Object Back to Object Contents" />
+			<menu_item_call label="退回物件" name="Return Object back to Owner" />
+			<menu_item_call label="複製" name="DuplicateObject" />
 		</menu>
 		<menu label="腳本" name="Scripts">
-			<menu_item_check label="腳本警告/錯誤…" name="Script debug"/>
-			<menu_item_call label="重新編譯腳本（Mono）" name="Mono"/>
-			<menu_item_call label="重新編譯腳本（LSL）" name="LSL"/>
-			<menu_item_call label="重設腳本" name="Reset Scripts"/>
-			<menu_item_call label="設定腳本為執行中" name="Set Scripts to Running"/>
-			<menu_item_call label="設定腳本為非執行中" name="Set Scripts to Not Running"/>
-		</menu>
+			<menu_item_check label="腳本警告/錯誤…" name="Script debug" />
+			<menu_item_call label="重新編譯腳本（Mono）" name="Mono" />
+			<menu_item_call label="重新編譯腳本（LSL）" name="LSL" />
+			<menu_item_call label="重設腳本" name="Reset Scripts" />
+			<menu_item_call label="設定腳本為執行中" name="Set Scripts to Running" />
+			<menu_item_call label="設定腳本為非執行中" name="Set Scripts to Not Running" />
+		<menu_item_call name="Lua" label="重新編譯 Lua 腳本" /><menu_item_call name="LSL on Luau" label="重新編譯 LSL 腳本（LSL on Luau）" /><menu_item_check name="Script Editor Server" label="腳本編輯器伺服器" /></menu>
 		<menu label="尋徑" name="Pathfinding">
-			<menu_item_call label="地區物件" name="pathfinding_linksets_menu_item"/>
-			<menu_item_call label="角色…" name="pathfinding_characters_menu_item"/>
-			<menu_item_call label="察看 / 測試…" name="pathfinding_console_menu_item"/>
-			<menu_item_call label="重新產出地區" name="pathfinding_rebake_navmesh_item"/>
+			<menu_item_call label="地區物件" name="pathfinding_linksets_menu_item" />
+			<menu_item_call label="角色…" name="pathfinding_characters_menu_item" />
+			<menu_item_call label="察看 / 測試…" name="pathfinding_console_menu_item" />
+			<menu_item_call label="重新產出地區" name="pathfinding_rebake_navmesh_item" />
 		</menu>
 		<menu label="選項" name="Options">
-			<menu_item_check label="顯示進階權限" name="DebugPermissions"/>
-			<menu_item_check label="只選取我的物件" name="Select Only My Objects"/>
-			<menu_item_check label="只選取可移動的物件" name="Select Only Movable Objects"/>
-			<menu_item_check label="環繞選取" name="Select By Surrounding"/>
-			<menu_item_check label="顯示選取輪廓線" name="Show Selection Outlines"/>
-			<menu_item_check label="顯示隱藏的選取" name="Show Hidden Selection"/>
-			<menu_item_check label="顯示選擇的 Light 半徑" name="Show Light Radius for Selection"/>
-			<menu_item_check label="顯示選擇導引線" name="Show Selection Beam"/>
-			<menu_item_check label="貼齊格線" name="Snap to Grid"/>
-			<menu_item_call label="貼齊物件 XY 軸到格線" name="Snap Object XY to Grid"/>
-			<menu_item_call label="以所選擇作為格線" name="Use Selection for Grid"/>
-			<menu_item_call label="格線選項…" name="Grid Options"/>
-			<menu_item_call label="設定預設權限…" name="Set default permissions"/>
-		</menu>
+			<menu_item_check label="顯示進階權限" name="DebugPermissions" />
+			<menu_item_check label="只選取我的物件" name="Select Only My Objects" />
+			<menu_item_check label="只選取可移動的物件" name="Select Only Movable Objects" />
+			<menu_item_check label="環繞選取" name="Select By Surrounding" />
+			<menu_item_check label="顯示選取輪廓線" name="Show Selection Outlines" />
+			<menu_item_check label="顯示隱藏的選取" name="Show Hidden Selection" />
+			<menu_item_check label="顯示所選燈光半徑" name="Show Light Radius for Selection" />
+			<menu_item_check label="顯示選擇導引線" name="Show Selection Beam" />
+			<menu_item_check label="貼齊格線" name="Snap to Grid" />
+			<menu_item_call label="貼齊物件 XY 軸到格線" name="Snap Object XY to Grid" />
+			<menu_item_call label="以所選擇作為格線" name="Use Selection for Grid" />
+			<menu_item_call label="格線選項…" name="Grid Options" />
+			<menu_item_call label="設定預設權限…" name="Set default permissions" />
+		<menu name="Selection level of detail" label="選取物的細節層次"><menu_item_check name="Default lod setting" label="預設" /><menu_item_check name="High lod setting" label="高" /><menu_item_check name="Medium lod setting" label="中" /><menu_item_check name="Low lod setting" label="低" /><menu_item_check name="Lowest lod setting" label="最低" /></menu><menu_item_check name="Select Invisible Objects" label="選取隱形物件" /><menu_item_check name="Select Reflection Probes" label="選取反射探針" /><menu_item_check name="Show Reflection Probe Volumes" label="顯示反射探針體積" /><menu_item_check name="Highlight Transparent" label="突顯透明物" /><menu_item_check name="Highlight Transparent Probes" label="突顯透明探針" /><menu_item_check name="No Post" label="不使用後製處理" /></menu>
 		<menu label="上傳" name="Upload">
-			<menu_item_call label="圖像（L$[COST]）..." name="Upload Image"/>
-			<menu_item_call label="聲音（L$[COST]）..." name="Upload Sound"/>
-			<menu_item_call label="動作（L$[COST]）..." name="Upload Animation"/>
-			<menu_item_call label="模型…" name="Upload Model"/>
-			<menu_item_call label="批量（每檔案 L$[COST] ）..." name="Bulk Upload"/>
-		</menu>
-		<menu_item_call label="復原" name="Undo"/>
-		<menu_item_call label="重做" name="Redo"/>
+			<menu_item_call label="圖像..." name="Upload Image" />
+			<menu_item_call label="聲音（L$[COST]）..." name="Upload Sound" />
+			<menu_item_call label="動作（L$[COST]）..." name="Upload Animation" />
+			<menu_item_call label="模型…" name="Upload Model" />
+			<menu_item_call label="批量（每檔案 L$[COST] ）..." name="Bulk Upload" />
+		<menu_item_call name="Upload Material" label="材料..." /><menu_item_call name="Bulk Upload Files" label="多個檔案..." /><menu_item_call name="Bulk Upload Folder" label="資料夾..." /></menu>
+		<menu_item_call label="復原" name="Undo" />
+		<menu_item_call label="重做" name="Redo" />
 	</menu>
 	<menu label="幫助" name="Help">
-		<menu_item_call label="簡易教學…" name="How To"/>
-		<menu_item_call label="快速上手" name="Quickstart"/>
-		<menu_item_call label="知識庫" name="Knowledge Base"/>
-		<menu_item_call label="維基" name="Wiki"/>
-		<menu_item_call label="社群論壇" name="Community Forums"/>
-		<menu_item_call label="支援入口" name="Support portal"/>
-		<menu_item_call label="[SECOND_LIFE] 最新消息" name="Second Life News"/>
-		<menu_item_call label="[SECOND_LIFE] 部落格" name="Second Life Blogs"/>
-		<menu_item_call label="違規舉報" name="Report Abuse"/>
-		<menu_item_call label="回報臭蟲" name="Report Bug"/>
-		<menu_item_call label="碰撞、推擠與打擊" name="Bumps, Pushes &amp;amp; Hits"/>
-		<menu_item_call label="關於 [APP_NAME]" name="About Second Life"/>
-	</menu>
+		<menu_item_call label="簡易教學…" name="How To" />
+		<menu_item_call label="快速上手" name="Quickstart" />
+		<menu_item_call label="知識庫" name="Knowledge Base" />
+		<menu_item_call label="維基" name="Wiki" />
+		<menu_item_call label="社群論壇" name="Community Forums" />
+		<menu_item_call label="支援入口" name="Support portal" />
+		<menu_item_call label="[SECOND_LIFE] 最新消息" name="Second Life News" />
+		<menu_item_call label="[SECOND_LIFE] 部落格" name="Second Life Blogs" />
+		<menu_item_call label="違規舉報" name="Report Abuse" />
+		<menu_item_call label="回報臭蟲" name="Report Bug" />
+		<menu_item_call label="碰撞、推擠與打擊" name="Bumps, Pushes &amp;amp; Hits" />
+		<menu_item_call label="關於 [APP_NAME]" name="About Second Life" />
+	<menu_item_call name="S24 Engine Guide" label="S24 Engine 指南" /></menu>
 	<menu label="進階" name="Advanced">
-		<menu_item_call label="重新產出材質" name="Rebake Texture"/>
-		<menu_item_call label="以預設值設定使用者界面大小" name="Set UI Size to Default"/>
-		<menu_item_call label="設定視窗大小..." name="Set Window Size..."/>
-		<menu_item_check label="限制選擇距離" name="Limit Select Distance"/>
-		<menu_item_check label="取消鏡頭限制" name="Disable Camera Distance"/>
-		<menu_item_check label="高解析度快照" name="HighResSnapshot"/>
-		<menu_item_check label="靜音拍攝快照到硬碟" name="QuietSnapshotsToDisk"/>
+		<menu_item_call label="重新產出材質" name="Rebake Texture" />
+		<menu_item_call label="以預設值設定使用者界面大小" name="Set UI Size to Default" />
+		<menu_item_call label="設定視窗大小..." name="Set Window Size..." />
+		<menu_item_check label="限制選擇距離" name="Limit Select Distance" />
+		<menu_item_check label="取消鏡頭限制" name="Disable Camera Distance" />
+		<menu_item_check label="高解析度快照" name="HighResSnapshot" />
+		<menu_item_check label="靜音拍攝快照到硬碟" name="QuietSnapshotsToDisk" />
 		<menu label="效能工具" name="Performance Tools">
-			<menu_item_call label="Lag 測量器" name="Lag Meter"/>
-			<menu_item_check label="統計列" name="Statistics Bar"/>
-			<menu_item_call label="場景負載統計資料" name="Scene Load Statistics"/>
-			<menu_item_check label="顯示化身複雜度資訊" name="Avatar Draw Info"/>
-		</menu>
+			<menu_item_call label="場景負載統計資料" name="Scene Load Statistics" />
+			<menu_item_check label="顯示化身複雜度資訊" name="Avatar Draw Info" />
+		<menu_item_check name="Toggle NetStats" label="切換 NetStats" /><menu_item_check name="KVStatistics" label="統計資料" /><menu_item_check name="KVRAM Cache Statistics" label="RAM 快取統計" /><menu_item_check name="KVblackbox Frame Recorder" label="Blackbox" /></menu>
 		<menu label="高亮顯示與可見度" name="Highlighting and Visibility">
-			<menu_item_check label="Cheesy 指標" name="Cheesy Beacon"/>
-			<menu_item_check label="隱藏粒子效果" name="Hide Particles"/>
-			<menu_item_check label="隱藏所選擇的" name="Hide Selected"/>
-			<menu_item_check label="高亮顯示透明物件" name="Highlight Transparent"/>
-			<menu_item_check label="顯示第一人稱視角準星" name="ShowCrosshairs"/>
-		</menu>
+			<menu_item_check label="Cheesy 指標" name="Cheesy Beacon" />
+			<menu_item_check label="隱藏粒子效果" name="Hide Particles" />
+			<menu_item_check label="隱藏所選擇的" name="Hide Selected" />
+			<menu_item_check label="高亮顯示透明物件" name="Highlight Transparent" />
+			<menu_item_check label="顯示第一人稱視角準星" name="ShowCrosshairs" />
+		<menu name="Hover Tips" label="懸停提示"><menu_item_check name="Show Tips" label="顯示提示" /></menu></menu>
 		<menu label="呈像類型" name="Rendering Types">
-			<menu_item_check label="簡單" name="Rendering Type Simple"/>
-			<menu_item_check label="半透明" name="Rendering Type Alpha"/>
-			<menu_item_check label="樹木" name="Rendering Type Tree"/>
-			<menu_item_check label="化身" name="Rendering Type Character"/>
-			<menu_item_check label="表面修補" name="Rendering Type Surface Patch"/>
-			<menu_item_check label="天空" name="Rendering Type Sky"/>
-			<menu_item_check label="水文" name="Rendering Type Water"/>
-			<menu_item_check label="地面" name="Rendering Type Ground"/>
-			<menu_item_check label="體積" name="Rendering Type Volume"/>
-			<menu_item_check label="草地" name="Rendering Type Grass"/>
-			<menu_item_check label="雲彩" name="Rendering Type Clouds"/>
-			<menu_item_check label="粒子效果" name="Rendering Type Particles"/>
-			<menu_item_check label="碰撞" name="Rendering Type Bump"/>
-		</menu>
+			<menu_item_check label="簡單" name="Rendering Type Simple" />
+			<menu_item_check label="半透明" name="Rendering Type Alpha" />
+			<menu_item_check label="樹木" name="Rendering Type Tree" />
+			<menu_item_check label="化身" name="Rendering Type Character" />
+			<menu_item_check label="地表區塊" name="Rendering Type Surface Patch" />
+			<menu_item_check label="天空" name="Rendering Type Sky" />
+			<menu_item_check label="水面" name="Rendering Type Water" />
+			<menu_item_check label="地面" name="Rendering Type Ground" />
+			<menu_item_check label="體積" name="Rendering Type Volume" />
+			<menu_item_check label="草地" name="Rendering Type Grass" />
+			<menu_item_check label="雲彩" name="Rendering Type Clouds" />
+			<menu_item_check label="粒子效果" name="Rendering Type Particles" />
+			<menu_item_check label="凹凸" name="Rendering Type Bump" />
+		<menu_item_check name="Rendering Type Glow" label="光暈" /><menu_item_check name="Rendering Type Materials" label="材料" /><menu_item_check name="Rendering Type Alpha Mask" label="半透明遮罩" /><menu_item_check name="Rendering Type Fullbright Alpha Mask" label="全亮半透明遮罩" /><menu_item_check name="Rendering Type Fullbright" label="全亮" /><menu_item_check name="Rendering Type Control Avatar" label="Animesh 物件" /><menu_item_check name="Rendering Type PBR" label="PBR" /></menu>
 		<menu label="呈像功能" name="Rendering Features">
-			<menu_item_check label="使用者界面" name="ToggleUI"/>
-			<menu_item_check label="選擇" name="Selected"/>
-			<menu_item_check label="高亮顯示" name="Highlighted"/>
-			<menu_item_check label="動態材質" name="Dynamic Textures"/>
-			<menu_item_check label="腳步陰影" name="Foot Shadows"/>
-			<menu_item_check label="霧氣" name="Fog"/>
-			<menu_item_check label="測試 FRInfo" name="Test FRInfo"/>
-			<menu_item_check label="彈性物件" name="Flexible Objects"/>
+			<menu_item_check label="使用者界面" name="ToggleUI" />
+			<menu_item_check label="選擇" name="Selected" />
+			<menu_item_check label="高亮顯示" name="Highlighted" />
+			<menu_item_check label="動態材質" name="Dynamic Textures" />
+			<menu_item_check label="腳步陰影" name="Foot Shadows" />
+			<menu_item_check label="霧氣" name="Fog" />
+			<menu_item_check label="測試 FRInfo" name="Test FRInfo" />
+			<menu_item_check label="彈性物件" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="使用外卦讀取緒" name="Use Plugin Read Thread"/>
-		<menu_item_call label="清除群組快取資料" name="ClearGroupCache"/>
-		<menu_item_check label="滑鼠平滑移動" name="Mouse Smoothing"/>
-		<menu_item_call label="釋出按鍵" name="Release Keys"/>
+		<menu_item_check label="使用外掛讀取執行緒" name="Use Plugin Read Thread" />
+		<menu_item_call label="清除群組快取資料" name="ClearGroupCache" />
+		<menu_item_check label="滑鼠平滑移動" name="Mouse Smoothing" />
+		<menu_item_call label="釋出按鍵" name="Release Keys" />
 		<menu label="快速鍵" name="Shortcuts">
-			<menu_item_check label="顯示進階選單 － 舊版捷徑" name="Show Advanced Menu - legacy shortcut"/>
-			<menu_item_call label="關閉視窗" name="Close Window"/>
-			<menu_item_call label="關閉全部視窗" name="Close All Windows"/>
-			<menu_item_call label="拍攝快照到硬碟" name="Snapshot to Disk"/>
-			<menu_item_call label="第一人稱視角" name="Mouselook"/>
-			<menu_item_check label="搖桿移動攝影機" name="Joystick Flycam"/>
-			<menu_item_call label="重設視角" name="Reset View"/>
-			<menu_item_call label="注視上一位聊天者" name="Look at Last Chatter"/>
-			<menu_item_call label="放大" name="Zoom In"/>
-			<menu_item_call label="縮放恢復預設" name="Zoom Default"/>
-			<menu_item_call label="縮小" name="Zoom Out"/>
+			<menu_item_check label="顯示進階選單 － 舊版捷徑" name="Show Advanced Menu - legacy shortcut" />
+			<menu_item_call label="關閉視窗" name="Close Window" />
+			<menu_item_call label="關閉全部視窗" name="Close All Windows" />
+			<menu_item_call label="拍攝快照到硬碟" name="Snapshot to Disk" />
+			<menu_item_call label="第一人稱視角" name="Mouselook" />
+			<menu_item_check label="搖桿移動攝影機" name="Joystick Flycam" />
+			<menu_item_call label="重設視角" name="Reset View" />
+			<menu_item_call label="注視上一位聊天者" name="Look at Last Chatter" />
+			<menu_item_call label="放大" name="Zoom In" />
+			<menu_item_call label="縮放恢復預設" name="Zoom Default" />
+			<menu_item_call label="縮小" name="Zoom Out" />
 		</menu>
-		<menu_item_call label="顯示除錯設定" name="Debug Settings"/>
-		<menu_item_check label="顯示開發選單" name="Debug Mode"/>
+		<menu_item_call label="顯示除錯設定" name="Debug Settings" />
+		<menu_item_check label="顯示開發選單" name="Debug Mode" />
 	</menu>
 	<menu label="開發" name="Develop">
 		<menu label="控制台" name="Consoles">
-			<menu_item_check label="材質控制台" name="Texture Console"/>
-			<menu_item_check label="除錯控制台" name="Debug Console"/>
-			<menu_item_call label="通知控制台" name="Notifications"/>
-			<menu_item_check label="地區除錯控制台" name="Region Debug Console"/>
-			<menu_item_check label="快速碼錶" name="Fast Timers"/>
-			<menu_item_check label="記憶體" name="Memory"/>
-			<menu_item_check label="場景統計資料" name="Scene Statistics"/>
-			<menu_item_call label="材質擷取除錯控制台" name="Texture Fetch Debug Console"/>
-			<menu_item_call label="地區資訊傳至除錯控制台" name="Region Info to Debug Console"/>
-			<menu_item_call label="群組資訊至除錯控制台" name="Group Info to Debug Console"/>
-			<menu_item_call label="性能資訊傳至除錯控制台" name="Capabilities Info to Debug Console"/>
-			<menu_item_check label="攝影機" name="Camera"/>
-			<menu_item_check label="風力" name="Wind"/>
-			<menu_item_check label="視角" name="FOV"/>
-			<menu_item_check label="勛章" name="Badge"/>
-		</menu>
+			<menu_item_check label="材質控制台" name="Texture Console" />
+			<menu_item_check label="除錯控制台" name="Debug Console" />
+			<menu_item_call label="通知控制台" name="Notifications" />
+			<menu_item_check label="地區除錯控制台" name="Region Debug Console" />
+			<menu_item_check label="快速碼錶" name="Fast Timers" />
+			<menu_item_check label="記憶體" name="Memory" />
+			<menu_item_check label="場景統計資料" name="Scene Statistics" />
+			<menu_item_call label="材質擷取除錯控制台" name="Texture Fetch Debug Console" />
+			<menu_item_call label="地區資訊傳至除錯控制台" name="Region Info to Debug Console" />
+			<menu_item_call label="群組資訊至除錯控制台" name="Group Info to Debug Console" />
+			<menu_item_call label="性能資訊傳至除錯控制台" name="Capabilities Info to Debug Console" />
+			<menu_item_check label="攝影機" name="Camera" />
+			<menu_item_check label="風力" name="Wind" />
+			<menu_item_check label="視角" name="FOV" />
+			<menu_item_check label="勛章" name="Badge" />
+		<menu_item_call name="Region Info to S24 Console" label="地區資訊輸出至 S24 主控台" /><menu_item_call name="Group Info to S24 Console" label="群組資訊輸出至 S24 主控台" /><menu_item_call name="Capabilities Info to S24 Console" label="Capabilities 資訊輸出至 S24 主控台" /></menu>
 		<menu label="顯示資訊" name="Display Info">
-			<menu_item_check label="顯示時間" name="Show Time"/>
-			<menu_item_check label="顯示上傳費用" name="Show Upload Cost"/>
-			<menu_item_check label="顯示呈像資訊" name="Show Render Info"/>
-			<menu_item_check label="顯示材質資訊" name="Show Texture Info"/>
-			<menu_item_check label="顯示矩陣" name="Show Matrices"/>
-			<menu_item_check label="游標下顯示顏色" name="Show Color Under Cursor"/>
-			<menu_item_check label="顯示記憶體" name="Show Memory"/>
-			<menu_item_check label="顯示更新到物件" name="Show Updates"/>
-		</menu>
+			<menu_item_check label="顯示時間" name="Show Time" />
+			<menu_item_check label="顯示上傳費用" name="Show Upload Cost" />
+			<menu_item_check label="顯示呈像資訊" name="Show Render Info" />
+			<menu_item_check label="顯示材質資訊" name="Show Texture Info" />
+			<menu_item_check label="顯示矩陣" name="Show Matrices" />
+			<menu_item_check label="游標下顯示顏色" name="Show Color Under Cursor" />
+			<menu_item_check label="顯示記憶體" name="Show Memory" />
+			<menu_item_check label="顯示更新到物件" name="Show Updates" />
+		<menu_item_check name="Show Avatar Render Info" label="顯示化身呈像資訊" /><menu_item_check name="Show Game Controller State" label="顯示遊戲控制器狀態" /><menu_item_check name="Show FPS Counter" label="顯示 FPS 計數器" /></menu>
 		<menu label="強制錯誤" name="Force Errors">
-			<menu_item_call label="強制中斷點" name="Force Breakpoint"/>
-			<menu_item_call label="強制腳本錯誤並崩潰" name="Force LLError And Crash"/>
-			<menu_item_call label="強制不良的記憶體存取" name="Force Bad Memory Access"/>
-			<menu_item_call label="強制無限迴圈" name="Force Infinite Loop"/>
-			<menu_item_call label="強制驅動程式崩潰" name="Force Driver Carsh"/>
-			<menu_item_call label="強制軟體例外異常" name="Force Software Exception"/>
-			<menu_item_call label="強制瀏覽器斷線" name="Force Disconnect Viewer"/>
-			<menu_item_call label="模擬記憶體不足" name="Memory Leaking Simulation"/>
-		</menu>
+			<menu_item_call label="強制中斷點" name="Force Breakpoint" />
+			<menu_item_call label="強制 LLError 並崩潰" name="Force LLError And Crash" />
+			<menu_item_call label="強制不良的記憶體存取" name="Force Bad Memory Access" />
+			<menu_item_call label="強制無限迴圈" name="Force Infinite Loop" />
+			<menu_item_call label="強制驅動程式崩潰" name="Force Driver Carsh" />
+			<menu_item_call label="強制軟體例外異常" name="Force Software Exception" />
+			<menu_item_call label="強制瀏覽器斷線" name="Force Disconnect Viewer" />
+			<menu_item_call label="模擬記憶體洩漏" name="Memory Leaking Simulation" />
+		<menu_item_call name="Force LLError Message And Crash" label="強制 LLError 訊息並當機" /><menu_item_call name="Force Bad Memory Access in Coroutine" label="在協同程序中強制錯誤記憶體存取" /><menu_item_call name="Force Software Exception in a Coroutine" label="在協同程序中強制軟體例外" /><menu_item_call name="Force OS Exception" label="強制作業系統例外" /><menu_item_call name="Force a Crash in a Coroutine" label="在協同程序中強制當機" /><menu_item_call name="Force a Crash in a Coroprocedure" label="在協同處理程序中強制當機" /><menu_item_call name="Force a Crash in a Work Queue" label="在工作佇列中強制當機" /><menu_item_call name="Force an LLError Crash in a Thread" label="在執行緒中強制 LLError 當機" /><menu_item_call name="Force an Exception Crash in a Thread" label="在執行緒中強制例外當機" /></menu>
 		<menu label="呈像測試" name="Render Tests">
-			<menu_item_check label="攝影機位移" name="Camera Offset"/>
-			<menu_item_check label="隨機變動幀率" name="Randomize Framerate"/>
-			<menu_item_check label="定期出現慢幀率" name="Periodic Slow Frame"/>
-			<menu_item_check label="畫面測試" name="Frame Test"/>
-			<menu_item_call label="幀特性" name="Frame Profile"/>
-			<menu_item_call label="標竿測試" name="Benchmark"/>
-		</menu>
+			<menu_item_check label="攝影機位移" name="Camera Offset" />
+			<menu_item_check label="隨機變動幀率" name="Randomize Framerate" />
+			<menu_item_check label="定期出現慢幀率" name="Periodic Slow Frame" />
+			<menu_item_check label="畫面測試" name="Frame Test" />
+			<menu_item_call label="幀特性" name="Frame Profile" />
+			<menu_item_call label="標竿測試" name="Benchmark" />
+		<menu_item_call name="HDRI Preview" label="HDRI 預覽" /></menu>
 		<menu label="呈像的元資料" name="Render Metadata">
-			<menu_item_check label="外框箱" name="Bounding Boxes"/>
-			<menu_item_check label="法線" name="Normals"/>
-			<menu_item_check label="八叉樹" name="Octree"/>
-			<menu_item_check label="陰影平截頭體" name="Shadow Frusta"/>
-			<menu_item_check label="物理形狀" name="Physics Shapes"/>
-			<menu_item_check label="遮蔽" name="Occlusion"/>
-			<menu_item_check label="呈像批次" name="Render Batches"/>
-			<menu_item_check label="更新類型" name="Update Type"/>
-			<menu_item_check label="材質動畫" name="Texture Anim"/>
-			<menu_item_check label="材質優先序" name="Texture Priority"/>
-			<menu_item_check label="材質區域" name="Texture Area"/>
-			<menu_item_check label="臉區域" name="Face Area"/>
-			<menu_item_check label="細節層次資訊" name="LOD Info"/>
-			<menu_item_check label="三角數量" name="Triangle Count"/>
-			<menu_item_check label="建製佇列" name="Build Queue"/>
-			<menu_item_check label="燈光" name="Lights"/>
-			<menu_item_check label="粒子效果" name="Particles"/>
-			<menu_item_check label="碰撞骨架" name="Collision Skeleton"/>
-			<menu_item_check label="接點" name="Joints"/>
-			<menu_item_check label="光線投射" name="Raycast"/>
-			<menu_item_check label="風力向量" name="Wind Vectors"/>
-			<menu_item_check label="雕刻" name="Sculpt"/>
+			<menu_item_check label="外框箱" name="Bounding Boxes" />
+			<menu_item_check label="法線" name="Normals" />
+			<menu_item_check label="八叉樹" name="Octree" />
+			<menu_item_check label="陰影平截頭體" name="Shadow Frusta" />
+			<menu_item_check label="物理形狀" name="Physics Shapes" />
+			<menu_item_check label="遮蔽" name="Occlusion" />
+			<menu_item_check label="呈像批次" name="Render Batches" />
+			<menu_item_check label="更新類型" name="Update Type" />
+			<menu_item_check label="材質動畫" name="Texture Anim" />
+			<menu_item_check label="材質優先序" name="Texture Priority" />
+			<menu_item_check label="材質區域" name="Texture Area" />
+			<menu_item_check label="面區域" name="Face Area" />
+			<menu_item_check label="細節層次資訊" name="LOD Info" />
+			<menu_item_check label="三角數量" name="Triangle Count" />
+			<menu_item_check label="建製佇列" name="Build Queue" />
+			<menu_item_check label="燈光" name="Lights" />
+			<menu_item_check label="粒子效果" name="Particles" />
+			<menu_item_check label="碰撞骨架" name="Collision Skeleton" />
+			<menu_item_check label="接點" name="Joints" />
+			<menu_item_check label="光線投射" name="Raycast" />
+			<menu_item_check label="風力向量" name="Wind Vectors" />
+			<menu_item_check label="雕刻" name="Sculpt" />
 			<menu label="材質密度" name="Texture Density">
-				<menu_item_check label="無" name="None"/>
-				<menu_item_check label="目前" name="Current"/>
-				<menu_item_check label="理想" name="Desired"/>
-				<menu_item_check label="完全" name="Full"/>
+				<menu_item_check label="無" name="None" />
+				<menu_item_check label="目前" name="Current" />
+				<menu_item_check label="理想" name="Desired" />
+				<menu_item_check label="完全" name="Full" />
 			</menu>
-		</menu>
+		<menu_item_check name="GLTF Nodes" label="GLTF 節點" /><menu_item_check name="Reflection Probes" label="反射探針" /><menu_item_check name="Probe Updates" label="探針更新" /></menu>
 		<menu label="呈像" name="Rendering">
-			<menu_item_check label="軸" name="Axes"/>
-			<menu_item_check label="切線基礎" name="Tangent Basis"/>
-			<menu_item_call label="已選取材質資訊基礎" name="Selected Texture Info Basis"/>
-			<menu_item_call label="所選材料資訊" name="Selected Material Info"/>
-			<menu_item_check label="線框" name="Wireframe"/>
-			<menu_item_check label="物件導向的遮蔽" name="Object-Object Occlusion"/>
-			<menu_item_check label="進階照明模型" name="Advanced Lighting Model"/>
-			<menu_item_check label="來自日/月/投影物的陰影" name="Shadows from Sun/Moon/Projectors"/>
-			<menu_item_check label="屏幕空間環境光遮蔽和陰影平滑技術" name="SSAO and Shadow Smoothing"/>
-			<menu_item_check label="GL 除錯" name="Debug GL"/>
-			<menu_item_check label="管線除錯" name="Debug Pipeline"/>
-			<menu_item_check label="自動半透明遮罩（遞延）" name="Automatic Alpha Masks (deferred)"/>
-			<menu_item_check label="自動半透明遮罩（非遞延）" name="Automatic Alpha Masks (non-deferred)"/>
-			<menu_item_check label="動作材質" name="Animation Textures"/>
-			<menu_item_check label="關閉材質" name="Disable Textures"/>
-			<menu_item_check label="停用環境光" name="Disable Ambient"/>
-			<menu_item_check label="停用日光" name="Disable Sunlight"/>
-			<menu_item_check label="停用本地光線" name="Disable Local Lights"/>
-			<menu_item_check label="全解析度材質" name="Rull Res Textures"/>
-			<menu_item_check label="使附著燈光呈像" name="Render Attached Lights"/>
-			<menu_item_check label="使附著例子效果呈像" name="Render Attached Particles"/>
-			<menu_item_check label="停懸發光物件" name="Hover Glow Objects"/>
-			<menu_item_call label="立即清除快取" name="Cache Clear"/>
-		</menu>
+			<menu_item_check label="軸" name="Axes" />
+			<menu_item_check label="切線基礎" name="Tangent Basis" />
+			<menu_item_call label="已選取材質資訊基礎" name="Selected Texture Info Basis" />
+			<menu_item_call label="所選材料資訊" name="Selected Material Info" />
+			<menu_item_check label="線框" name="Wireframe" />
+			<menu_item_check label="物件導向的遮蔽" name="Object-Object Occlusion" />
+			<menu_item_check label="進階照明模型" name="Advanced Lighting Model" />
+			<menu_item_check label="來自日/月/投影物的陰影" name="Shadows from Sun/Moon/Projectors" />
+			<menu_item_check label="屏幕空間環境光遮蔽和陰影平滑技術" name="SSAO and Shadow Smoothing" />
+			<menu_item_check label="GL 除錯" name="Debug GL" />
+			<menu_item_check label="管線除錯" name="Debug Pipeline" />
+			<menu_item_check label="自動半透明遮罩（遞延）" name="Automatic Alpha Masks (deferred)" />
+			<menu_item_check label="自動半透明遮罩（非遞延）" name="Automatic Alpha Masks (non-deferred)" />
+			<menu_item_check label="動作材質" name="Animation Textures" />
+			<menu_item_check label="關閉材質" name="Disable Textures" />
+			<menu_item_check label="停用環境光" name="Disable Ambient" />
+			<menu_item_check label="停用日光" name="Disable Sunlight" />
+			<menu_item_check label="停用本地光線" name="Disable Local Lights" />
+			<menu_item_check label="全解析度材質" name="Rull Res Textures" />
+			<menu_item_check label="使附著燈光呈像" name="Render Attached Lights" />
+			<menu_item_check label="使附著粒子效果呈像" name="Render Attached Particles" />
+			<menu_item_check label="停懸發光物件" name="Hover Glow Objects" />
+			<menu_item_call label="立即清除快取" name="Cache Clear" />
+		<menu_item_call name="Reload Vertex Shader" label="重建著色器" /><menu_item_check name="Render Avatar Cloth" label="呈像化身布料" /><menu_item_check name="Collect Font Vertex Buffers" label="收集字型頂點緩衝區" /><menu_item_check name="Collect UI Image Vertex Buffers" label="收集介面圖像頂點緩衝區" /><menu_item_call name="Shader Cache Clear" label="清除著色器快取" /><menu_item_call name="Bake BRDF LUT" label="烘焙 BRDF LUT" /></menu>
 		<menu label="網路" name="Network">
-			<menu_item_check label="暫停用戶" name="AgentPause"/>
-			<menu_item_call label="啟用訊息記錄" name="Enable Message Log"/>
-			<menu_item_call label="停用訊息記錄" name="Disable Message Log"/>
-			<menu_item_check label="速度內插物件" name="Velocity Interpolate Objects"/>
-			<menu_item_check label="探詢內插物件位置" name="Ping Interpolate Object Positions"/>
-			<menu_item_call label="丟出一個封包" name="Drop a Packet"/>
+			<menu_item_check label="暫停用戶" name="AgentPause" />
+			<menu_item_call label="啟用訊息記錄" name="Enable Message Log" />
+			<menu_item_call label="停用訊息記錄" name="Disable Message Log" />
+			<menu_item_check label="速度內插物件" name="Velocity Interpolate Objects" />
+			<menu_item_check label="探詢內插物件位置" name="Ping Interpolate Object Positions" />
+			<menu_item_call label="丟出一個封包" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="傾印腳本控制的攝影機" name="Dump Scripted Camera"/>
+		<menu_item_call label="傾印腳本控制的攝影機" name="Dump Scripted Camera" />
 		<menu label="錄製器" name="Recorder">
-			<menu_item_call label="開始播放" name="Start Playback"/>
-			<menu_item_call label="停止播放" name="Stop Playback"/>
-			<menu_item_check label="循環播放" name="Loop Playback"/>
-			<menu_item_call label="開始錄製" name="Start Record"/>
-			<menu_item_call label="停止錄製" name="Stop Record"/>
-		</menu>
+			<menu_item_call label="開始播放" name="Start Playback" />
+			<menu_item_call label="停止播放" name="Stop Playback" />
+			<menu_item_check label="循環播放" name="Loop Playback" />
+			<menu_item_call label="開始錄製" name="Start Record" />
+			<menu_item_call label="停止錄製" name="Stop Record" />
+		<menu_item_call name="Start event recording" label="開始事件錄製" /><menu_item_call name="Stop event recording" label="停止事件錄製" /><menu_item_call name="Playback event recording" label="重播事件錄製" /></menu>
 		<menu label="世界" name="DevelopWorld">
-			<menu_item_check label="模擬器太陽設定覆蓋" name="Sim Sun Override"/>
-			<menu_item_check label="固定天氣" name="Fixed Weather"/>
-			<menu_item_call label="傾印地區物件快取" name="Dump Region Object Cache"/>
-		</menu>
+			<menu_item_check label="模擬器太陽設定覆蓋" name="Sim Sun Override" />
+			<menu_item_check label="固定天氣" name="Fixed Weather" />
+			<menu_item_call label="傾印地區物件快取" name="Dump Region Object Cache" />
+		<menu_item_check name="Stats Recorder File" label="將統計資料記錄到檔案" /><menu_item_check name="Interest List: 360 Mode" label="興趣清單 360 模式" /><menu_item_call name="Reset Interest Lists" label="重設興趣清單" /></menu>
 		<menu label="使用者界面" name="UI">
-			<menu_item_call label="媒體瀏覽器" name="Media Browser"/>
-			<menu_item_call label="傾印 SelectMgr" name="Dump SelectMgr"/>
-			<menu_item_call label="傾印收納區" name="Dump Inventory"/>
-			<menu_item_call label="傾印碼錶" name="Dump Timers"/>
-			<menu_item_call label="傾印焦點容器" name="Dump Focus Holder"/>
-			<menu_item_call label="列印所選物件資訊" name="Print Selected Object Info"/>
-			<menu_item_call label="列印用戶資訊" name="Print Agent Info"/>
-			<menu_item_check label="除錯 SelectMgr" name="Debug SelectMgr"/>
-			<menu_item_check label="除錯點按動作" name="Debug Clicks"/>
-			<menu_item_check label="視角除錯" name="Debug Views"/>
-			<menu_item_check label="除錯名稱訊息提示" name="Debug Name Tooltips"/>
-			<menu_item_check label="滑鼠事件除錯" name="Debug Mouse Events"/>
-			<menu_item_check label="按鍵除錯" name="Debug Keys"/>
-			<menu_item_check label="除錯 WindowProc" name="Debug WindowProc"/>
-		</menu>
+			<menu_item_call label="媒體瀏覽器" name="Media Browser" />
+			<menu_item_call label="傾印 SelectMgr" name="Dump SelectMgr" />
+			<menu_item_call label="傾印收納區" name="Dump Inventory" />
+			<menu_item_call label="傾印碼錶" name="Dump Timers" />
+			<menu_item_call label="傾印焦點容器" name="Dump Focus Holder" />
+			<menu_item_call label="列印所選物件資訊" name="Print Selected Object Info" />
+			<menu_item_call label="列印用戶資訊" name="Print Agent Info" />
+			<menu_item_check label="除錯 SelectMgr" name="Debug SelectMgr" />
+			<menu_item_check label="除錯點按動作" name="Debug Clicks" />
+			<menu_item_check label="視角除錯" name="Debug Views" />
+			<menu_item_check label="除錯名稱訊息提示" name="Debug Name Tooltips" />
+			<menu_item_check label="滑鼠事件除錯" name="Debug Mouse Events" />
+			<menu_item_check label="按鍵除錯" name="Debug Keys" />
+			<menu_item_check label="除錯 WindowProc" name="Debug WindowProc" />
+		<menu_item_call name="Inventory Thumbnails Helper" label="收納區縮圖助手" /><menu_item_call name="Dump Fonts" label="傾印字型" /><menu_item_call name="Dump Font Textures" label="傾印字型材質" /><menu_item_check name="Debug Unicode" label="Unicode 除錯" /><menu_item_check name="Debug Camera Controls" label="攝影機控制除錯" /></menu>
 		<menu label="XUI" name="XUI">
-			<menu_item_call label="重新載入顏色設定" name="Reload Color Settings"/>
-			<menu_item_call label="顯示字型測試" name="Show Font Test"/>
-			<menu_item_check label="顯示 XUI 名稱" name="Show XUI Names"/>
-			<menu_item_call label="送出測試 IMs" name="Send Test IMs"/>
-			<menu_item_call label="沖洗名稱快取資料" name="Flush Names Caches"/>
-		</menu>
+			<menu_item_call label="重新載入顏色設定" name="Reload Color Settings" />
+			<menu_item_call label="顯示字型測試" name="Show Font Test" />
+			<menu_item_check label="顯示 XUI 名稱" name="Show XUI Names" />
+			<menu_item_call label="送出測試 IMs" name="Send Test IMs" />
+			<menu_item_call label="沖洗名稱快取資料" name="Flush Names Caches" />
+		<menu_item_call name="Color Settings" label="顯示顏色設定" /><menu_item_call name="Show SLapps Test" label="顯示 SLapps 測試" /></menu>
 		<menu label="化身" name="Character">
 			<menu label="抓取已產出材質" name="Grab Baked Texture">
-				<menu_item_call label="虹膜" name="Grab Iris"/>
-				<menu_item_call label="頭部" name="Grab Head"/>
-				<menu_item_call label="上半身" name="Grab Upper Body"/>
-				<menu_item_call label="下半身" name="Grab Lower Body"/>
-				<menu_item_call label="裙子" name="Grab Skirt"/>
+				<menu_item_call label="虹膜" name="Grab Iris" />
+				<menu_item_call label="頭部" name="Grab Head" />
+				<menu_item_call label="上半身" name="Grab Upper Body" />
+				<menu_item_call label="下半身" name="Grab Lower Body" />
+				<menu_item_call label="裙子" name="Grab Skirt" />
 			</menu>
-			<menu label="字元測試" name="Character Tests">
-				<menu_item_call label="將外觀轉成 XML" name="Appearance To XML"/>
-				<menu_item_call label="切換字元幾何特性" name="Toggle Character Geometry"/>
-				<menu_item_call label="男性測試" name="Test Male"/>
-				<menu_item_call label="女性測試" name="Test Female"/>
-				<menu_item_check label="允許選擇化身" name="Allow Select Avatar"/>
-			</menu>
+			<menu label="化身測試" name="Character Tests">
+				<menu_item_call label="將外觀轉成 XML" name="Appearance To XML" />
+				<menu_item_call label="切換化身幾何形狀" name="Toggle Character Geometry" />
+				<menu_item_call label="男性測試" name="Test Male" />
+				<menu_item_call label="女性測試" name="Test Female" />
+				<menu_item_check label="允許選擇化身" name="Allow Select Avatar" />
+			<menu_item_check name="Disable Look At Animation" label="停用注視動作" /><menu_item_check name="Render Only Friends" label="僅呈像朋友" /></menu>
 			<menu label="動作速度" name="Animation Speed">
-				<menu_item_call label="所有動作加快 10%" name="All Animations 10 Faster"/>
-				<menu_item_call label="所有動作放慢 10%" name="All Animations 10 Slower"/>
-				<menu_item_call label="將所有動作恢復原速" name="Reset All Animation Speed"/>
-				<menu_item_check label="慢動作" name="Slow Motion Animations"/>
+				<menu_item_call label="所有動作加快 10%" name="All Animations 10 Faster" />
+				<menu_item_call label="所有動作放慢 10%" name="All Animations 10 Slower" />
+				<menu_item_call label="將所有動作恢復原速" name="Reset All Animation Speed" />
+				<menu_item_check label="慢動作" name="Slow Motion Animations" />
 			</menu>
-			<menu_item_call label="強制參數為預設值" name="Force Params to Default"/>
-			<menu_item_check label="動作資訊" name="Animation Info"/>
-			<menu_item_check label="顯示注視在" name="Show Look At"/>
-			<menu_item_check label="顯示指向在" name="Show Point At"/>
-			<menu_item_check label="除錯旋軸的更新" name="Debug Joint Updates"/>
-			<menu_item_check label="停用細節層次" name="Disable LOD"/>
-			<menu_item_check label="除錯字元可見性" name="Debug Character Vis"/>
-			<menu_item_check label="顯示碰撞骨架" name="Show Collision Skeleton"/>
-			<menu_item_check label="顯示骨頭" name="Show Bones"/>
-			<menu_item_check label="顯示用戶目標" name="Display Agent Target"/>
-			<menu_item_check label="顯示假冒者的範圍" name="Show Impostor Extents"/>
-			<menu_item_call label="傾印附件" name="Dump Attachments"/>
-			<menu_item_call label="除錯化身材質" name="Debug Avatar Textures"/>
-			<menu_item_call label="傾印本地材質" name="Dump Local Textures"/>
-		</menu>
-		<menu_item_check label="HTTP 材質" name="HTTP Textures"/>
-		<menu_item_call label="壓縮圖像" name="Compress Images"/>
-		<menu_item_call label="啟用記憶體洩漏視覺偵測器" name="Enable Visual Leak Detector"/>
-		<menu_item_check label="輸出除錯小型傾印" name="Output Debug Minidump"/>
-		<menu_item_check label="下次執行時顯示控制台視窗" name="Console Window"/>
+			<menu_item_call label="強制參數為預設值" name="Force Params to Default" />
+			<menu_item_check label="動作資訊" name="Animation Info" />
+			<menu_item_check label="顯示注視在" name="Show Look At" />
+			<menu_item_check label="顯示指向在" name="Show Point At" />
+			<menu_item_check label="除錯旋軸的更新" name="Debug Joint Updates" />
+			<menu_item_check label="停用細節層次" name="Disable LOD" />
+			<menu_item_check label="除錯化身可見性" name="Debug Character Vis" />
+			<menu_item_check label="顯示碰撞骨架" name="Show Collision Skeleton" />
+			<menu_item_check label="顯示骨頭" name="Show Bones" />
+			<menu_item_check label="顯示用戶目標" name="Display Agent Target" />
+			<menu_item_check label="顯示假冒者的範圍" name="Show Impostor Extents" />
+			<menu_item_call label="傾印附件" name="Dump Attachments" />
+			<menu_item_call label="除錯化身材質" name="Debug Avatar Textures" />
+			<menu_item_call label="傾印本地材質" name="Dump Local Textures" />
+		<menu_item_check name="Debug Character Rez State" label="角色載入狀態除錯" /></menu>
+		<menu_item_check label="HTTP 材質" name="HTTP Textures" />
+		<menu_item_call label="壓縮圖像" name="Compress Images" />
+		<menu_item_call label="啟用記憶體洩漏視覺偵測器" name="Enable Visual Leak Detector" />
+		<menu_item_check label="輸出除錯小型傾印" name="Output Debug Minidump" />
+		<menu_item_check label="下次執行時顯示控制台視窗" name="Console Window" />
 		<menu label="設定記錄細節" name="Set Logging Level">
-			<menu_item_check label="除錯" name="Debug"/>
-			<menu_item_check label="資訊" name="Info"/>
-			<menu_item_check label="警告" name="Warning"/>
-			<menu_item_check label="錯誤" name="Error"/>
-			<menu_item_check label="無" name="None"/>
+			<menu_item_check label="除錯" name="Debug" />
+			<menu_item_check label="資訊" name="Info" />
+			<menu_item_check label="警告" name="Warning" />
+			<menu_item_check label="錯誤" name="Error" />
+			<menu_item_check label="無" name="None" />
 		</menu>
-		<menu_item_call label="要求管理員狀態" name="Request Admin Options"/>
-		<menu_item_call label="離開管理員狀態" name="Leave Admin Options"/>
-		<menu_item_check label="顯示管理員選單" name="View Admin Options"/>
-	</menu>
+		<menu_item_call label="要求管理員狀態" name="Request Admin Options" />
+		<menu_item_call label="離開管理員狀態" name="Leave Admin Options" />
+		<menu_item_check label="顯示管理員選單" name="View Admin Options" />
+	<menu name="GLTF" label="GLTF"><menu_item_call name="Save As..." label="另存..." /><menu_item_call name="Edit..." label="編輯…" /><menu_item_call name="Open..." label="開啟..." /><menu_item_call name="Upload..." label="上傳..." /></menu><menu name="Video" label="影片" /><menu name="DevelopTerrain" label="地形"><menu_item_call name="Rebuild Terrain" label="重建地形" /><menu_item_call name="Create Local Paintmap" label="建立本地繪製貼圖" /><menu_item_call name="Delete Local Paintmap" label="刪除本地繪製貼圖" /></menu><menu name="Cache" label="快取"><menu_item_call name="Purge Disk Cache" label="清除磁碟快取" /></menu><menu_item_call name="Compress File Test" label="檔案壓縮測試" /></menu>
 	<menu label="管理員" name="Admin">
 		<menu label="物件" name="AdminObject">
-			<menu_item_call label="取得副本" name="Admin Take Copy"/>
-			<menu_item_call label="將所有人強設為我自己" name="Force Owner To Me"/>
-			<menu_item_call label="強設為「准許所有人」" name="Force Owner Permissive"/>
-			<menu_item_call label="刪除" name="Delete"/>
-			<menu_item_call label="鎖定" name="Lock"/>
-			<menu_item_call label="取得資產 ID" name="Get Assets IDs"/>
+			<menu_item_call label="取得副本" name="Admin Take Copy" />
+			<menu_item_call label="將所有人強設為我自己" name="Force Owner To Me" />
+			<menu_item_call label="強設為「准許所有人」" name="Force Owner Permissive" />
+			<menu_item_call label="刪除" name="Delete" />
+			<menu_item_call label="鎖定" name="Lock" />
+			<menu_item_call label="取得資產 ID" name="Get Assets IDs" />
 		</menu>
 		<menu label="地段" name="Parcel">
-			<menu_item_call label="將所有人強設為我自己" name="Owner To Me"/>
-			<menu_item_call label="設為 Linden 內容" name="Set to Linden Content"/>
-			<menu_item_call label="收取公共地" name="Claim Public Land"/>
+			<menu_item_call label="將所有人強設為我自己" name="Owner To Me" />
+			<menu_item_call label="設為 Linden 內容" name="Set to Linden Content" />
+			<menu_item_call label="收取公共地" name="Claim Public Land" />
 		</menu>
 		<menu label="地區" name="Region">
-			<menu_item_call label="傾印暫用資產資料" name="Dump Temp Asset Data"/>
-			<menu_item_call label="儲存區域狀態" name="Save Region State"/>
+			<menu_item_call label="傾印暫用資產資料" name="Dump Temp Asset Data" />
+			<menu_item_call label="儲存區域狀態" name="Save Region State" />
 		</menu>
-		<menu_item_call label="神之工具" name="God Tools"/>
+		<menu_item_call label="神之工具" name="God Tools" />
 	</menu>
 	<menu label="管理員" name="Deprecated">
-		<menu label="附著物件" name="Attach Object"/>
-		<menu label="卸去物件" name="Detach Object"/>
+		<menu label="附著物件" name="Attach Object" />
+		<menu label="卸去物件" name="Detach Object" />
 		<menu label="脫下服裝" name="Take Off Clothing">
-			<menu_item_call label="襯衫" name="Shirt"/>
-			<menu_item_call label="褲子" name="Pants"/>
-			<menu_item_call label="鞋子" name="Shoes"/>
-			<menu_item_call label="襪子" name="Socks"/>
-			<menu_item_call label="夾克" name="Jacket"/>
-			<menu_item_call label="手套" name="Gloves"/>
-			<menu_item_call label="內衣" name="Menu Undershirt"/>
-			<menu_item_call label="內褲" name="Menu Underpants"/>
-			<menu_item_call label="裙子" name="Skirt"/>
-			<menu_item_call label="半透明" name="Alpha"/>
-			<menu_item_call label="刺青" name="Tattoo"/>
-			<menu_item_call label="通用值" name="Universal"/>
-			<menu_item_call label="身體物理" name="Physics"/>
-			<menu_item_call label="全部衣服" name="All Clothes"/>
+			<menu_item_call label="襯衫" name="Shirt" />
+			<menu_item_call label="褲子" name="Pants" />
+			<menu_item_call label="鞋子" name="Shoes" />
+			<menu_item_call label="襪子" name="Socks" />
+			<menu_item_call label="夾克" name="Jacket" />
+			<menu_item_call label="手套" name="Gloves" />
+			<menu_item_call label="內衣" name="Menu Undershirt" />
+			<menu_item_call label="內褲" name="Menu Underpants" />
+			<menu_item_call label="裙子" name="Skirt" />
+			<menu_item_call label="半透明" name="Alpha" />
+			<menu_item_call label="刺青" name="Tattoo" />
+			<menu_item_call label="通用值" name="Universal" />
+			<menu_item_call label="身體物理" name="Physics" />
+			<menu_item_call label="全部衣服" name="All Clothes" />
 		</menu>
 		<menu label="幫助" name="DeprecatedHelp">
-			<menu_item_call label="林登官方部落格" name="Official Linden Blog"/>
-			<menu_item_call label="腳本門戶" name="Scripting Portal"/>
+			<menu_item_call label="林登官方部落格" name="Official Linden Blog" />
+			<menu_item_call label="腳本門戶" name="Scripting Portal" />
 			<menu label="臭蟲回報" name="Bug Reporting">
-				<menu_item_call label="大眾問題反應追蹤處" name="Public Issue Tracker"/>
-				<menu_item_call label="大眾問題反應追蹤處幫助" name="Publc Issue Tracker Help"/>
-				<menu_item_call label="臭蟲回報 101" name="Bug Reporing 101"/>
-				<menu_item_call label="安全問題" name="Security Issues"/>
-				<menu_item_call label="品管維基" name="QA Wiki"/>
+				<menu_item_call label="大眾問題反應追蹤處" name="Public Issue Tracker" />
+				<menu_item_call label="大眾問題反應追蹤處幫助" name="Publc Issue Tracker Help" />
+				<menu_item_call label="臭蟲回報 101" name="Bug Reporing 101" />
+				<menu_item_call label="安全問題" name="Security Issues" />
+				<menu_item_call label="品管維基" name="QA Wiki" />
 			</menu>
 		</menu>
 	</menu>
-</menu_bar>
+<menu name="Avatar" label="化身"><menu_item_call name="Hover Height" label="懸浮高度" /><menu_item_call name="Edit Outfit" label="編輯我的裝扮" /><menu name="Take Off &gt;" label="脫下"><menu name="Clothes &gt;" label="衣服"><menu_item_call name="Shirt" label="襯衫" /><menu_item_call name="Pants" label="褲子" /><menu_item_call name="Skirt" label="裙子" /><menu_item_call name="Shoes" label="鞋子" /><menu_item_call name="Socks" label="襪子" /><menu_item_call name="Jacket" label="夾克" /><menu_item_call name="Gloves" label="手套" /><menu_item_call name="Self Undershirt" label="內衣" /><menu_item_call name="Self Underpants" label="內褲" /><menu_item_call name="Self Tattoo" label="刺青" /><menu_item_call name="Self Physics" label="身體物理" /><menu_item_call name="Self Alpha" label="半透明" /><menu_item_call name="All Clothes" label="全部衣服" /></menu><menu name="Avatar Detach HUD" label="擡頭顯示" /><menu name="Avatar Detach" label="卸下" /><menu_item_call name="Detach All" label="全部卸下" /></menu><menu_item_check name="Gestures" label="姿勢…" /><menu_item_call name="Reset Skeleton" label="重設骨架" /><menu_item_call name="Reset Skeleton And Animations" label="重設骨架和動作" /><menu_item_call name="NowWearing" label="目前穿戴..." /><menu_item_call name="ChangeOutfit" label="我的裝扮..." /><menu_item_call name="Edit My Shape" label="編輯體形..." /><menu_item_call name="Remove Selected Attachments" label="卸下所選附件" /><menu_item_call name="Avatar Welcome Pack" label="化身歡迎包..." /><menu_item_call name="Sit stand" label="坐下 / 起立" /><menu_item_call name="Fly land" label="飛行 / 降落" /><menu_item_call name="Stop Animating My Avatar" label="停止動作" /><menu_item_check name="WalkRunFly" label="走 / 跑 / 飛..." /><menu_item_check name="Always Run" label="以跑代步" /><menu_item_call name="MyScripts" label="附件腳本..." /><menu_item_call name="Help with avatars" label="化身使用說明..." /></menu><menu name="Film" label="拍攝"><menu_item_check name="Enable avatar selection beam" label="顯示選擇導引線" /><menu_item_check name="Render Attached Lights" label="使附著燈光呈像" /><menu name="Shader Toggles" label="著色器開關"><menu_item_check name="Enable transparent water" label="清澈透明的水" /><menu_item_check name="Enable PBR textures" label="PBR 地形" /><menu_item_check name="Enable enhanced lighting and shadowcasting" label="呈像 SSAO" /><menu_item_check name="Atmospheric in deferred" label="呈像遞延大氣效果" /><menu_item_check name="Render Screen Space Relections" label="螢幕空間反射" /><menu_item_check name="DOF in deferred, blurring of fore/background" label="呈像景深" /></menu><menu name="Recorder" label="化身錄製器"><menu_item_call name="Start Playback" label="開始播放" /><menu_item_call name="Stop Playback" label="停止播放" /><menu_item_check name="Loop Playback" label="循環播放" /><menu_item_call name="Start Record" label="開始錄製" /><menu_item_call name="Stop Record" label="停止錄製" /></menu><menu_item_check name="Show User Interface" label="顯示使用者介面" /><menu_item_check name="Show HUDs On Screen" label="在畫面上顯示 HUD" /><menu_item_check name="Enable typing anim for avatar" label="播放打字動作" /><menu_item_check name="Enable babble loop anim" label="嘴型同步動作" /><menu_item_check name="Freeze Position" label="凍結位置" /><menu_item_check name="Freeze Animation" label="凍結動作" /><menu_item_check name="3D joystick autolevel" label="SpaceNavigator 自動水平" /><menu_item_check name="3D joystick moves own avatar" label="SpaceNavigator 移動化身" /><menu_item_check name="Game Controller Flycam" label="遊戲控制器移動攝影機" /><menu_item_call name="SpaceNavigator Settings Window" label="SpaceNavigator 設定視窗" /><menu_item_check name="Disable script say particles" label="關閉腳本聊天粒子" /><menu_item_check name="Hide All Particles" label="隱藏所有粒子" /><menu_item_check name="Render dynamic LOD for distant objects" label="啟用動態 LOD" /><menu_item_check name="Object-object occlusion on water in S24" label="水面閃爍：物件間遮蔽" /><menu_item_check name="Metadata Lights" label="中繼資料光源" /><menu name="Audio Mutes" label="音訊靜音"><menu_item_check name="Mute ambient sounds" label="環境音靜音" /><menu_item_check name="Mute media sound" label="媒體靜音" /><menu_item_check name="Mute music sound" label="音樂靜音" /><menu_item_check name="Mute sound effects" label="音效靜音" /><menu_item_check name="Mute user interface sounds" label="介面音效靜音" /><menu_item_check name="Mute voice sounds" label="語音靜音" /><menu_item_check name="Enable collision sounds" label="啟用碰撞音效" /></menu></menu><menu name="Extras" label="其他功能"><menu_item_call name="Music Player" label="媒體播放器..." /><menu_item_check name="S24 Console" label="S24 主控台" /><menu_item_call name="KV Blackjack" label="二十一點..." /><menu_item_call name="KV Reversi" label="黑白棋..." /><menu_item_call name="KV Solitaire" label="接龍..." /><menu_item_call name="KV Minesweeper" label="踩地雷..." /><menu_item_call name="KV World Clock" label="世界時鐘..." /><menu_item_call name="KV Calculator" label="計算機..." /><menu_item_call name="KV Bench" label="效能評測..." /></menu></menu_bar>

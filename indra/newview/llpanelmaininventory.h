@@ -110,6 +110,14 @@ public:
 
     void toggleFindOptions();
 
+    // S24 Inventory chrome (kvinventory.cpp): the tab strip, the search mode and the type chips drive the controls above
+    S32 getKVTab() const;                 // 0 All Items, 1 Recent, 2 Worn, 3 Favorites; -1 in a single folder window
+    void selectKVTab(S32 tab);
+    S32 getKVSearchType();                // 0 name, 1 description, 2 creator, 3 UUID
+    void cycleKVSearchType();
+    U64 getKVTypeMask();
+    void setKVTypeMask(U64 mask);         // all bits set shows every type
+
     void resetFilters();
     void resetAllItemsFilters();
 
@@ -222,6 +230,8 @@ private:
     LLPanel* mCombinationViewPanel;
 
     bool mSingleFolderMode;
+    bool mKVWindow = false;           // the S24 Inventory window: its item lists draw in the S24 row style
+    void applyKVRowStyle();
     EViewModeType mViewMode;
 
     LLInventorySingleFolderPanel* mCombinationInventoryPanel;

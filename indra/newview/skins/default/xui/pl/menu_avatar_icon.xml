@@ -15,4 +15,4 @@
 	<menu_item_call label="Zapłać" name="Pay" />
 	<menu_item_check label="Blokuj głos" name="Block Unblock" />
 	<menu_item_check label="Blokuj tekst" name="Mute Text" />
-</menu>
+<menu_item_call name="Report Abuse" label="Zgłoś nadużycie" /><context_menu name="Moderator Options" label="Opcje moderatora"><menu_item_check name="AllowTextChat" label="Zezwól na czat tekstowy" /><menu_item_call name="ModerateVoiceMuteSelected" label="Wycisz tego rozmówcę" /><menu_item_call name="ModerateVoiceUnMuteSelected" label="Cofnij wyciszenie tego uczestnika" /></context_menu><menu_item_call name="BanMember" label="Zbanuj" /></menu>

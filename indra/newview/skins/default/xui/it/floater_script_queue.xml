@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="queue" title="AZZERA AVANZAMENTO">
 	<floater.string name="Starting">
 		Avvio di [START] di [COUNT] oggetti.
@@ -15,11 +15,9 @@
 	<floater.string name="NotRunning">
 		Non in esecuzione
 	</floater.string>
-	<floater.string name="Timeout">
-		Timeout: [OBJECT_NAME]
-	</floater.string>
+	<floater.string name="Timeout">Tempo scaduto: [OBJECT_NAME]</floater.string>
 	<floater.string name="LoadingObjInv">
 		Caricamento inventario per: [OBJECT_NAME]
 	</floater.string>
-	<button label="Chiudi" label_selected="Chiudi" name="close"/>
-</floater>
+	<button label="Chiudi" label_selected="Chiudi" name="close" />
+<floater.string name="SkippingIncompatibleScript">Script "[SCRIPT_NAME]" saltato (impossibile ricompilarlo in [TARGET])</floater.string></floater>

@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="presets_pulldown">
 	<text name="Graphic Presets">
 		Valori predefiniti grafica
 	</text>
-	<button label="Apri preferenze grafica" name="open_prefs_btn" tool_tip="Accedi alle preferenze della grafica"/>
-</panel>
+	<button label="Apri preferenze grafica" name="open_prefs_btn" tool_tip="Accedi alle preferenze della grafica" />
+<button name="open_autofps_btn" label="S24 Tune-Up" tool_tip="Apri S24 Tune-Up" /></panel>

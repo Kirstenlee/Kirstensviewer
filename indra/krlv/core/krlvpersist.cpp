@@ -242,6 +242,7 @@ namespace KRlv
         }
 
         const LLSD& entries = root["restrictions"];
+        S32 dropped = 0;
         for (LLSD::array_const_iterator it = entries.beginArray(); it != entries.endArray(); ++it)
         {
             const LLSD& row = *it;
@@ -249,7 +250,35 @@ namespace KRlv
             entry.sourceObjectId = row["source"].asUUID();
             entry.option = row["option"].asString();
             entry.isSecure = row["secure"].asBoolean(); // undefined -> false
-            table[row["behaviour"].asString()].push_back(entry);
+            entry.isRestored = true;
+            const std::string behaviour = row["behaviour"].asString();
+
+            // [S24] Saved @notify subscriptions: same format and limits, no duplicates.
+            if (krlvIsNotifyKey(behaviour))
+            {
+                size_t fromSource = 0;
+                size_t total = 0;
+                krlvCountNotify(table, entry.sourceObjectId, fromSource, total);
+                bool refused = !krlvIsValidNotifyKey(behaviour)
+                    || fromSource >= KRLV_NOTIFY_MAX_PER_OBJECT || total >= KRLV_NOTIFY_MAX_TOTAL;
+                if (const auto held = table.find(behaviour); !refused && held != table.end())
+                {
+                    for (const KRlvRestrictionEntry& other : held->second)
+                    {
+                        refused = refused || other.sourceObjectId == entry.sourceObjectId;
+                    }
+                }
+                if (refused)
+                {
+                    ++dropped;
+                    continue;
+                }
+            }
+            table[behaviour].push_back(entry);
+        }
+        if (dropped > 0)
+        {
+            LL_WARNS("KRLV") << "Dropped " << dropped << " saved @notify subscription(s): malformed, duplicate or over the limit." << LL_ENDL;
         }
 
         LL_DEBUGS("KRLV") << "Loaded " << entries.size() << " persisted restriction(s) from " << path << LL_ENDL;

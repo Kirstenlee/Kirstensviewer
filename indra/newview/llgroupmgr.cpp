@@ -30,6 +30,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvgroupcreate.h"
 
 #include "llgroupmgr.h"
 
@@ -43,7 +44,6 @@
 #include "lltransactiontypes.h"
 #include "llstatusbar.h"
 #include "llviewerwindow.h"
-#include "llpanelgroupcreate.h"
 #include "llgroupactions.h"
 #include "llnotificationsutil.h"
 #include "lluictrlfactory.h"
@@ -1537,7 +1537,7 @@ void LLGroupMgr::processCreateGroupReply(LLMessageSystem* msg, void ** data)
                 gAgent.mGroups.push_back(gd);
             }
 
-            LLPanelGroupCreate::refreshCreatedGroup(group_id);
+            LLFloaterKVGroupCreate::created(group_id);
             //FIXME
             //LLFloaterGroupInfo::closeCreateGroup();
             //LLFloaterGroupInfo::showFromUUID(group_id,"roles_tab");
@@ -1545,9 +1545,13 @@ void LLGroupMgr::processCreateGroupReply(LLMessageSystem* msg, void ** data)
         else
         {
             // *TODO: Translate
-            LLSD args;
-            args["MESSAGE"] = message;
-            LLNotificationsUtil::add("UnableToCreateGroup", args);
+            // the Create Group window shows the reason itself; a pop-up is only the fallback
+            if (!LLFloaterKVGroupCreate::failed(message))
+            {
+                LLSD args;
+                args["MESSAGE"] = message;
+                LLNotificationsUtil::add("UnableToCreateGroup", args);
+            }
         }
     });
 }

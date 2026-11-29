@@ -43,6 +43,9 @@ class LLVisualParamHint;
 class LLViewerJointMesh;
 class LLAccordionCtrlTab;
 class LLJoint;
+class LLFilterEditor;
+class LLSliderCtrl;
+class LLScrollingPanelList;
 class LLLineEditor;
 class LLRadioGroup;
 class LLIconCtrl;
@@ -85,6 +88,24 @@ private:
 
     void                showWearable(LLViewerWearable* wearable, bool show, bool disable_camera_switch = false);
     void                updateScrollingPanelUI();
+
+    // [S24] sliders by name from every section, and the compact rows
+    void                applyFind(const std::string& text);
+    void                setCompact(bool compact);
+    LLFilterEditor*     mFindEditor = nullptr;
+    LLButton*           mCompactBtn = nullptr;
+    LLButton*           mPicturesBtn = nullptr;
+    // "N changed" on the section headers
+    void                updateChangedCounts();
+    std::map<LLAccordionCtrlTab*, std::string> mTabTitles;
+    F64                 mCountedAt = 0.0;
+    // hover height beside the shape: the same saved setting as the small Hover Height window
+    void                setupHover();
+    LLSliderCtrl*       mHoverSlider = nullptr;
+    boost::signals2::scoped_connection mHoverSlot;
+    LLView*             mFindScroll = nullptr;
+    LLScrollingPanelList* mFindList = nullptr;
+    LLView*             mSubpanels = nullptr;
     LLPanel*            getPanel(LLWearableType::EType type);
     void                getSortedParams(value_map_t &sorted_params, const std::string &edit_group);
     void                buildParamList(LLScrollingPanelList *panel_list, value_map_t &sorted_params, LLAccordionCtrlTab *tab, LLJoint* jointp);

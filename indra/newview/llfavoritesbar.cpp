@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 #include "llfavoritesbar.h"
 
 #include "llfloaterreg.h"
@@ -1278,7 +1279,7 @@ void LLFavoritesBarCtrl::addOpenLandmarksMenuItem(LLToggleableMenu* menu)
     item_params.label(translated ? label_transl: label_untrans);
     LLSD key;
     key["type"] = "open_landmark_tab";
-    item_params.on_click.function(boost::bind(&LLFloaterSidePanelContainer::showPanel, "places", key));
+    item_params.on_click.function(boost::bind(&LLFloaterKVPlaces::showProfile, key));
     LLMenuItemCallGL* menu_item = LLUICtrlFactory::create<LLMenuItemCallGL>(item_params);
 
     fitLabelWidth(menu_item);
@@ -1436,7 +1437,7 @@ void LLFavoritesBarCtrl::doToSelected(const LLSD& userdata)
         key["type"] = "landmark";
         key["id"] = mSelectedItemID;
 
-        LLFloaterSidePanelContainer::showPanel("places", key);
+        LLFloaterKVPlaces::showProfile(key);
     }
     else if (action == "copy_slurl")
     {
@@ -1483,7 +1484,7 @@ void LLFavoritesBarCtrl::doToSelected(const LLSD& userdata)
         LLSD args;
         args["type"] = "create_pick";
         args["item_id"] = item->getUUID();
-        LLFloaterSidePanelContainer::showPanel("places", args);
+        LLFloaterKVPlaces::showProfile(args);
     }
     else if (action == "cut")
     {

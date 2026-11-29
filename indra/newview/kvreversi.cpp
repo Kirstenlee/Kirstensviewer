@@ -27,14 +27,14 @@
 
 #include "kvreversi.h"
 
+#include "kvgamedraw.h"
 #include "llagent.h"
 #include "llappviewer.h" // gFrameIntervalSeconds
 #include "llaudioengine.h"
-#include "llbutton.h"
 #include "lldir.h"
+#include "lllocalcliprect.h"
 #include "llrand.h"
 #include "llsdserialize.h"
-#include "lltextbox.h"
 #include "lltimer.h"
 #include "llviewercontrol.h"
 
@@ -54,13 +54,12 @@ namespace
         {  1, -1 }, {  1, 0 }, {  1, 1 }
     };
 
-    const char* kBlackDisc = "reversi/black_disc.png";
-    const char* kWhiteDisc = "reversi/white_disc.png";
-
     const F32 SOUND_GAIN = 1.0f;
     const F32 kFlipStepSeconds = 0.08f; // cascade speed - cheap but visibly staggered
     const F32 kAiThinkMinSeconds = 0.5f;
     const F32 kAiThinkMaxExtraSeconds = 0.4f; // total think time: 0.5-0.9s
+    const F32 kFlipAnimSeconds = 0.30f;       // one disc turning over
+    const F32 kPlaceAnimSeconds = 0.18f;      // the disc a move puts down growing in
 }
 
 KVFloaterReversi::KVFloaterReversi(const LLSD& key)
@@ -74,33 +73,7 @@ KVFloaterReversi::~KVFloaterReversi()
 
 bool KVFloaterReversi::postBuild()
 {
-    mStatusText = getChild<LLTextBox>("status_text");
-    mScoreText = getChild<LLTextBox>("score_text");
-    mStatsText = getChild<LLTextBox>("stats_text");
-
-    mNewGameBtn = getChild<LLButton>("new_game_btn");
-    mNewGameBtn->setClickedCallback(boost::bind(&KVFloaterReversi::onNewGameClicked, this));
-
-    mDifficultyBtn = getChild<LLButton>("difficulty_btn");
-    mDifficultyBtn->setClickedCallback(boost::bind(&KVFloaterReversi::onDifficultyClicked, this));
-
-    mResetScoresBtn = getChild<LLButton>("reset_scores_btn");
-    mResetScoresBtn->setClickedCallback(boost::bind(&KVFloaterReversi::onResetScoresClicked, this));
-
-    for (S32 r = 0; r < N; ++r)
-    {
-        for (S32 c = 0; c < N; ++c)
-        {
-            LLButton* btn = getChild<LLButton>(llformat("cell_%d_%d", r, c));
-            mCells[r][c] = btn;
-            // S24: bound by value, not by reference - r/c are loop locals,
-            // long gone by the time a click ever fires.
-            btn->setClickedCallback(boost::bind(&KVFloaterReversi::onCellClicked, this, r, c));
-        }
-    }
-
     loadStats();
-    updateStatsText();
     newGame();
 
     return LLFloater::postBuild();
@@ -117,6 +90,17 @@ void KVFloaterReversi::onClose(bool app_quitting)
 
 void KVFloaterReversi::draw()
 {
+    for (S32 r = 0; r < N; ++r)
+    {
+        for (S32 c = 0; c < N; ++c)
+        {
+            if (mFlipT[r][c] > 0.0f)
+            {
+                mFlipT[r][c] = llmax(0.0f, mFlipT[r][c] - (F32)gFrameIntervalSeconds.value());
+            }
+        }
+    }
+
     if (mAnimPhase == AnimPhase::Flipping)
     {
         mFlipStepRemaining -= gFrameIntervalSeconds;
@@ -126,8 +110,9 @@ void KVFloaterReversi::draw()
             {
                 Cell cell = mFlipQueue.front();
                 mFlipQueue.erase(mFlipQueue.begin());
+                mFlipFrom[cell.first][cell.second] = mBoard[cell.first][cell.second];
+                mFlipT[cell.first][cell.second] = kFlipAnimSeconds;
                 mBoard[cell.first][cell.second] = mMoverColor;
-                renderCell(cell.first, cell.second);
                 playTickSound();
                 mFlipStepRemaining = kFlipStepSeconds;
             }
@@ -158,6 +143,8 @@ void KVFloaterReversi::newGame()
         for (S32 c = 0; c < N; ++c)
         {
             mBoard[r][c] = EMPTY;
+            mFlipFrom[r][c] = EMPTY;
+            mFlipT[r][c] = 0.0f;
         }
     }
     // Standard Othello starting position.
@@ -176,8 +163,8 @@ void KVFloaterReversi::newGame()
     mAnimPhase = AnimPhase::None;
     mFlipQueue.clear();
     mAiThinking = false;
+    mPlayerLegalMoves.clear();
 
-    renderBoard();
     updateStatusAndScore();
 
     std::string you_are = llformat("You are playing %s.", colorName(mHumanColor).c_str());
@@ -337,16 +324,12 @@ void KVFloaterReversi::startMoveAnimation(S32 r, S32 c, S32 player)
     std::vector<Cell> flips = getFlips(r, c, player);
 
     mBoard[r][c] = player;
-    renderCell(r, c); // the anchor disc itself appears instantly, no cascade
+    mFlipFrom[r][c] = EMPTY; // the anchor disc itself appears at once and grows in, no cascade
+    mFlipT[r][c] = kPlaceAnimSeconds;
     playTickSound();
 
     mMoverColor = player;
     mFlipQueue = flips;
-
-    // Hints are only ever shown on the human's own turn (see renderBoard()),
-    // and a move just happened, so clear them immediately rather than
-    // waiting for the next full render.
-    renderBoard();
 
     if (mFlipQueue.empty())
     {
@@ -411,14 +394,12 @@ void KVFloaterReversi::playerTurnBegin()
 
     if (mPlayerLegalMoves.empty() && ai_moves.empty())
     {
-        renderBoard();
         checkForGameEnd();
         return;
     }
 
     if (mPlayerLegalMoves.empty())
     {
-        renderBoard();
         setStatus(colorName(mHumanColor) + " (you) has no legal moves - passing.");
         mCurrentPlayer = aiColor();
         beginAiThinking();
@@ -426,7 +407,6 @@ void KVFloaterReversi::playerTurnBegin()
     }
 
     mCurrentPlayer = mHumanColor;
-    renderBoard();
     updateStatusAndScore();
 }
 
@@ -457,7 +437,6 @@ void KVFloaterReversi::checkForGameEnd()
     }
 
     setStatus(result + "  (New Game to play again.)");
-    updateStatsText();
     saveStats();
 
     if (sound)
@@ -480,7 +459,6 @@ void KVFloaterReversi::onResetScoresClicked()
     mWins = 0;
     mLosses = 0;
     mDraws = 0;
-    updateStatsText();
     saveStats();
 }
 
@@ -495,99 +473,19 @@ void KVFloaterReversi::onDifficultyClicked()
         case Difficulty::Medium: mDifficulty = Difficulty::Hard;   break;
         case Difficulty::Hard:   mDifficulty = Difficulty::Easy;   break;
     }
-    if (mDifficultyBtn)
-    {
-        const char* label = (mDifficulty == Difficulty::Easy) ? "Difficulty: Easy"
-                           : (mDifficulty == Difficulty::Medium) ? "Difficulty: Medium"
-                           : "Difficulty: Hard";
-        mDifficultyBtn->setLabel(LLStringExplicit(label));
-    }
-}
-
-void KVFloaterReversi::renderCell(S32 r, S32 c)
-{
-    LLButton* btn = mCells[r][c];
-    if (!btn) return;
-
-    if (mBoard[r][c] == BLACK)
-    {
-        btn->setImageOverlay(kBlackDisc);
-    }
-    else if (mBoard[r][c] == WHITE)
-    {
-        btn->setImageOverlay(kWhiteDisc);
-    }
-    else
-    {
-        btn->setImageOverlay(std::string());
-    }
-}
-
-void KVFloaterReversi::renderBoard()
-{
-    for (S32 r = 0; r < N; ++r)
-    {
-        for (S32 c = 0; c < N; ++c)
-        {
-            renderCell(r, c);
-        }
-    }
-
-    // Legal-move highlight: only meaningful on the human's own turn, and
-    // never mid-animation or mid-AI-think - a lighter tint on the plain
-    // green cell image, reset everywhere else.
-    bool show_hints = !mGameOver && mAnimPhase == AnimPhase::None && !mAiThinking && mCurrentPlayer == mHumanColor;
-    for (S32 r = 0; r < N; ++r)
-    {
-        for (S32 c = 0; c < N; ++c)
-        {
-            LLButton* btn = mCells[r][c];
-            if (!btn) continue;
-            btn->setColor(LLColor4::white);
-        }
-    }
-    if (show_hints)
-    {
-        for (const Cell& mv : mPlayerLegalMoves)
-        {
-            LLButton* btn = mCells[mv.first][mv.second];
-            if (btn)
-            {
-                btn->setColor(LLColor4(0.65f, 1.0f, 0.65f, 1.0f));
-            }
-        }
-    }
 }
 
 void KVFloaterReversi::updateStatusAndScore()
 {
-    if (mScoreText)
-    {
-        mScoreText->setText(LLStringExplicit(llformat("%s (you): %d   %s: %d",
-            colorName(mHumanColor).c_str(), countDiscs(mHumanColor),
-            colorName(aiColor()).c_str(), countDiscs(aiColor()))));
-    }
-    if (mStatusText && !mGameOver)
+    if (!mGameOver)
     {
         setStatus(mCurrentPlayer == mHumanColor ? "Your move." : (colorName(aiColor()) + " is thinking..."));
     }
 }
 
-void KVFloaterReversi::updateStatsText()
-{
-    if (mStatsText)
-    {
-        mStatsText->setText(LLStringExplicit(
-            llformat("Wins: %d   Losses: %d   Draws: %d", mWins, mLosses, mDraws)));
-    }
-}
-
 void KVFloaterReversi::setStatus(const std::string& text)
 {
-    if (mStatusText)
-    {
-        mStatusText->setText(LLStringExplicit(text));
-    }
+    mStatusLine = text;
 }
 
 void KVFloaterReversi::playTickSound()
@@ -646,4 +544,242 @@ void KVFloaterReversi::saveStats()
         return;
     }
     LLSDSerialize::toXML(root, out);
+}
+
+// +--------------------------------------------------------------------------+
+// | THE VIEW                                                                 |
+// |                                                                          |
+// | The whole window: the two disc counts and the difficulty, the terminal   |
+// | line, the 8 x 8 board on the baize and the bottom row. It reads the game |
+// | from the floater and sends the clicks back to it.                        |
+// +--------------------------------------------------------------------------+
+
+class KVReversiView : public LLView
+{
+public:
+    struct Params : public LLInitParam::Block<Params, LLView::Params>
+    {
+        Params() {}
+    };
+
+    void draw() override;
+    bool handleMouseDown(S32 x, S32 y, MASK mask) override;
+    bool handleMouseUp(S32 x, S32 y, MASK mask) override;
+    bool handleHover(S32 x, S32 y, MASK mask) override;
+    void onMouseLeave(S32 x, S32 y, MASK mask) override;
+
+protected:
+    friend class LLUICtrlFactory;
+    KVReversiView(const Params& p) : LLView(p) {}
+
+private:
+    enum HitKind { H_CELL, H_NEW, H_DIFF, H_RESET, H_THEME };
+    struct Hit
+    {
+        LLRect rect;
+        S32 kind = 0;
+        S32 a = 0;
+    };
+
+    KVFloaterReversi* game();
+    LLRect box(S32 x, S32 y_from_top, S32 w, S32 h) const { return LLRect(x, mH - y_from_top, x + w, mH - y_from_top - h); }
+    bool over(const LLRect& r) const { return mInside && r.pointInRect(mMouseX, mMouseY); }
+    void addHit(const LLRect& r, S32 kind, S32 a = 0)
+    {
+        Hit h;
+        h.rect = r;
+        h.kind = kind;
+        h.a = a;
+        mHits.push_back(h);
+    }
+    void cutButton(const LLRect& r, const std::string& label, S32 kind);
+    void drawDisc(F32 cx, F32 cy, S32 color, F32 sx, F32 sy);
+
+    kvgame::TextList mText;
+    std::vector<Hit> mHits;
+    LLColor4 mA, mB;
+    S32 mW = 0;
+    S32 mH = 0;
+    S32 mMouseX = -1;
+    S32 mMouseY = -1;
+    bool mInside = false;
+    bool mPressed = false;
+};
+
+static LLDefaultChildRegistry::Register<KVReversiView> sRegisterReversiView("kv_reversi_view");
+
+KVFloaterReversi* KVReversiView::game()
+{
+    return dynamic_cast<KVFloaterReversi*>(getParentByType<LLFloater>());
+}
+
+void KVReversiView::cutButton(const LLRect& r, const std::string& label, S32 kind)
+{
+    const bool hov = over(r);
+    kvgame::drawCutButton(mText, r, label, mA, true, hov, hov && mPressed);
+    addHit(r, kind);
+}
+
+// a disc from the skin textures, 36 x 36 centred in its cell as the old buttons showed it; sx and sy squeeze it through a turn
+void KVReversiView::drawDisc(F32 cx, F32 cy, S32 color, F32 sx, F32 sy)
+{
+    LLUIImagePtr img = kvgame::uiImage(color == 2 ? "reversi/white_disc.png" : "reversi/black_disc.png");
+    if (img.isNull()) { return; }
+    const S32 w = llmax(1, (S32)(36.f * sx));
+    const S32 h = llmax(1, (S32)(36.f * sy));
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    img->draw((S32)cx - w / 2, (S32)cy - h / 2, w, h);
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+}
+
+void KVReversiView::draw()
+{
+    kvgame::accents(mA, mB);
+    const LLRect rect = getLocalRect();
+    mW = rect.getWidth();
+    mH = rect.getHeight();
+    mHits.clear();
+
+    KVFloaterReversi* g = game();
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    kvui::softBackdrop(rect, kvgame::kInk, mA, mB);
+    LLLocalClipRect clip(rect);
+    if (!g)
+    {
+        LLView::draw();
+        return;
+    }
+
+    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    const S32 human = g->mHumanColor;
+
+    // the counts, and the difficulty at the right
+    {
+        const S32 black = g->countDiscs(KVFloaterReversi::BLACK);
+        const S32 white = g->countDiscs(KVFloaterReversi::WHITE);
+        kvgame::drawLed(mText, box(11, 8, 104, 40), llformat("BLACK %s", human == KVFloaterReversi::BLACK ? "(YOU)" : "(AI)"), llformat("%02d", black), mA);
+        kvgame::drawLed(mText, box(121, 8, 104, 40), llformat("WHITE %s", human == KVFloaterReversi::WHITE ? "(YOU)" : "(AI)"), llformat("%02d", white), mA);
+        const char* diff = g->mDifficulty == KVFloaterReversi::Difficulty::Easy ? "Easy" : (g->mDifficulty == KVFloaterReversi::Difficulty::Medium ? "Medium" : "Hard");
+        cutButton(box(mW - 11 - 128, 15, 128, 24), std::string("Difficulty: ") + diff, H_DIFF);
+    }
+
+    // the terminal line, with the DISP chip at its right end
+    {
+        const std::string label = kvgame::dispLabel();
+        const S32 cw = sm->getWidth(label) + 22;
+        const LLRect chip = box(mW - 11 - cw, 52, cw, 20);
+        std::string line = g->mStatusLine;
+        LLStringUtil::toUpper(line);
+        kvgame::drawTerminal(mText, box(11, 52, mW - 22 - cw - 8, 20), line, mA);
+        cutButton(chip, label, H_THEME);
+    }
+
+    // the baize and the board
+    const LLRect baize = box(22, 78, 376, 376);
+    kvgame::drawBaize(baize, mA);
+    kvgame::drawBrackets(baize, mA);
+    const bool hints = !g->mGameOver && g->mAnimPhase == KVFloaterReversi::AnimPhase::None && !g->mAiThinking && g->mCurrentPlayer == g->mHumanColor;
+    for (S32 r = 0; r < KVFloaterReversi::N; ++r)
+    {
+        for (S32 c = 0; c < KVFloaterReversi::N; ++c)
+        {
+            const LLRect cell(baize.mLeft + 12 + c * 44, baize.mTop - 12 - r * 44, baize.mLeft + 12 + c * 44 + 44, baize.mTop - 12 - r * 44 - 44);
+            const bool hov = over(cell);
+            bool legal = false;
+            if (hints)
+            {
+                for (const KVFloaterReversi::Cell& mv : g->mPlayerLegalMoves) { if (mv.first == r && mv.second == c) { legal = true; break; } }
+            }
+            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            if (hov) { dx_rect_2d(cell, kvui::withAlpha(mA, legal ? 0.22f : 0.10f), true); }
+            dx_rect_2d(cell, kvui::withAlpha(mA, hov ? 0.65f : 0.30f), false);
+            const F32 cx = (F32)(cell.mLeft + cell.mRight) / 2.f;
+            const F32 cy = (F32)(cell.mTop + cell.mBottom) / 2.f;
+            const S32 now = g->mBoard[r][c];
+            if (now != KVFloaterReversi::EMPTY)
+            {
+                S32 shown = now;
+                F32 sx = 1.f;
+                F32 sy = 1.f;
+                const F32 t = g->mFlipT[r][c];
+                if (t > 0.f)
+                {
+                    const bool placing = g->mFlipFrom[r][c] == KVFloaterReversi::EMPTY;
+                    const F32 dur = placing ? kPlaceAnimSeconds : kFlipAnimSeconds;
+                    const F32 p = llclamp(1.f - t / dur, 0.f, 1.f);
+                    if (placing) { sx = 0.25f + 0.75f * p; sy = sx; }
+                    else
+                    {
+                        sx = fabsf(cosf(F_PI * p));
+                        shown = p < 0.5f ? g->mFlipFrom[r][c] : now;
+                    }
+                }
+                drawDisc(cx, cy, shown, sx, sy);
+            }
+            else if (legal)
+            {
+                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                kvui::fillCircle(cx, cy, 9.f, kvui::withAlpha(mA, 0.20f), 20);
+                kvui::fillCircle(cx, cy, 5.f, kvui::withAlpha(mA, 0.90f), 16);
+            }
+            addHit(cell, H_CELL, r * KVFloaterReversi::N + c);
+        }
+    }
+
+    // the bottom row: New game, Reset scores and the record
+    {
+        const S32 y = 464;
+        cutButton(box(22, y + 6, 96, 26), "New game", H_NEW);
+        cutButton(box(124, y + 6, 104, 26), "Reset scores", H_RESET);
+        kvgame::drawLed(mText, box(mW - 22 - 150, y, 150, 40), "RECORD  W / L / D", llformat("%d/%d/%d", g->mWins, g->mLosses, g->mDraws), mA);
+    }
+
+    kvgame::flushText(mText);
+    LLView::draw();
+}
+
+bool KVReversiView::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    mPressed = true;
+    mMouseX = x;
+    mMouseY = y;
+    KVFloaterReversi* g = game();
+    for (auto it = mHits.rbegin(); it != mHits.rend(); ++it)
+    {
+        if (!it->rect.pointInRect(x, y)) { continue; }
+        const Hit h = *it;
+        if (!g) { return true; }
+        switch (h.kind)
+        {
+        case H_CELL: g->onCellClicked(h.a / KVFloaterReversi::N, h.a % KVFloaterReversi::N); break;
+        case H_NEW: g->onNewGameClicked(); break;
+        case H_DIFF: g->onDifficultyClicked(); break;
+        case H_RESET: g->onResetScoresClicked(); break;
+        case H_THEME: kvgame::cycleTheme(); break;
+        default: break;
+        }
+        return true;
+    }
+    return LLView::handleMouseDown(x, y, mask);
+}
+
+bool KVReversiView::handleMouseUp(S32 x, S32 y, MASK mask)
+{
+    mPressed = false;
+    return LLView::handleMouseUp(x, y, mask);
+}
+
+bool KVReversiView::handleHover(S32 x, S32 y, MASK mask)
+{
+    mMouseX = x;
+    mMouseY = y;
+    mInside = true;
+    return true;
+}
+
+void KVReversiView::onMouseLeave(S32 x, S32 y, MASK mask)
+{
+    mInside = false;
+    mPressed = false;
+    LLView::onMouseLeave(x, y, mask);
 }

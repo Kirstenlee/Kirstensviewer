@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Profil" name="panel_profile">
 	<string name="status_online">
 		Zurzeit online
@@ -16,9 +16,9 @@
 	<string name="partner_edit_link_url">
 		http://www.secondlife.com/account/partners.php?lang=de
 	</string>
-	<string name="my_account_link_url" value="http://secondlife.com/account"/>
-	<string name="no_partner_text" value="Keine"/>
-	<string name="no_group_text" value="Keine"/>
+	<string name="my_account_link_url" value="http://secondlife.com/account" />
+	<string name="no_partner_text" value="Keine" />
+	<string name="no_group_text" value="Keine" />
 	<string name="RegisterDateFormat">
 		[REG_DATE]
 	</string>
@@ -28,31 +28,31 @@
 	<string name="display_name_text_args">
 		[DISPLAY_NAME]
 	</string>
-	<string name="FSDev" value="Entwickler"/>
-	<string name="FSSupp" value="Support"/>
-	<string name="FSQualityAssurance" value="Fehlersuche"/>
-	<string name="FSGW" value="Gateway"/>
-	<text name="name_label" value="Name:"/>
-	<button label="Name:" name="set_name" tool_tip="Anzeigenamen festlegen"/>
+	<string name="FSDev" value="Entwickler" />
+	<string name="FSSupp" value="Support" />
+	<string name="FSQualityAssurance" value="Fehlersuche" />
+	<string name="FSGW" value="Gateway" />
+	<text name="name_label" value="Name:" />
+	<button label="Name:" name="set_name" tool_tip="Anzeigenamen festlegen" />
 	<panel name="name_holder">
-		<text_editor name="complete_name" value="(wird geladen...)"/>
+		<text_editor name="complete_name" value="(wird geladen...)" />
 	</panel>
 	<layout_stack name="imagepositioner">
 		<layout_panel name="label_stack">
-			<text name="status" value="Status unbekannt"/>
-			<text name="label" value="Second Life-Geburtsdatum:"/>
-			<text name="label2" value="Konto:"/>
-			<text name="partner_label" value="Partner:"/>
+			<text name="status" value="Status unbekannt" />
+			<text name="label" value="Second Life-Geburtsdatum:" />
+			<text name="label2" value="Konto:" />
+			<text name="partner_label" value="Partner:" />
 		</layout_panel>
 	</layout_stack>
-	<text name="Groups:" value="Gruppen:"/>
-	<button label="+" label_selected="+" name="group_invite" tool_tip="In Gruppe einladen"/>
+	<text name="Groups:" value="Gruppen:" />
+	<button label="+" label_selected="+" name="group_invite" tool_tip="In Gruppe einladen" />
 	<layout_stack name="aboutpositioner">
 		<layout_panel name="about_stack">
-			<text name="About:" value="Info:"/>
+			<text name="About:" value="Info:" />
 		</layout_panel>
 		<layout_panel name="give_stack">
-			<text name="Give item:" value="Objekt geben:"/>
+			<text name="Give item:" value="Objekt geben:" />
 			<text name="Give inventory" tool_tip="Legen Sie hier Inventarobjekte ab, um Sie dieser Person zu geben.">
 				Inventarobjekt hier ablegen.
 			</text>
@@ -60,18 +60,18 @@
 	</layout_stack>
 	<layout_stack name="buttonstack">
 		<layout_panel name="left_buttonstack">
-			<button label="Auf Karte anzeigen" label_selected="Auf Karte anzeigen" name="show_on_map_btn" tool_tip="Einwohner auf Karte lokalisieren"/>
-			<button label="Bezahlen" label_selected="Bezahlen" name="pay" tool_tip="Geld an den Einwohner zahlen"/>
+			<button label="Auf Karte anzeigen" label_selected="Auf Karte anzeigen" name="show_on_map_btn" tool_tip="Einwohner auf Karte lokalisieren" />
+			<button label="Bezahlen" label_selected="Bezahlen" name="pay" tool_tip="Geld an den Einwohner zahlen" />
 		</layout_panel>
 		<layout_panel name="middle_buttonstack">
-			<button label="Teleportation anbieten" label_selected="Teleportation anbieten" name="teleport" tool_tip="Dem Einwohner eine Teleportation anbieten"/>
-			<button label="Instant Message" label_selected="Instant Message" name="im" tool_tip="Instant Message-Sitzung öffnen"/>
+			<button label="Teleportation anbieten" label_selected="Teleportation anbieten" name="teleport" tool_tip="Dem Einwohner eine Teleportation anbieten" />
+			<button label="Instant Message" label_selected="Instant Message" name="im" tool_tip="Instant Message-Sitzung öffnen" />
 		</layout_panel>
 		<layout_panel name="right_buttonstack">
-			<button label="Freund hinzufügen" label_selected="Freund hinzufügen" name="add_friend" tool_tip="Dem Einwohner die Freundschaft anbieten"/>
-			<button label="Blockieren" name="block" tool_tip="Diesen Einwohner blockieren"/>
-			<button label="Blockierung aufheben" name="unblock" tool_tip="Diesen Einwohner nicht mehr blockieren"/>
+			<button label="Freund hinzufügen" label_selected="Freund hinzufügen" name="add_friend" tool_tip="Dem Einwohner die Freundschaft anbieten" />
+			<button label="Blockieren" name="block" tool_tip="Diesen Einwohner blockieren" />
+			<button label="Blockierung aufheben" name="unblock" tool_tip="Diesen Einwohner nicht mehr blockieren" />
 		</layout_panel>
 	</layout_stack>
-	<check_box label="In Suche anzeigen" name="show_in_search_checkbox"/>
-</panel>
+	<check_box label="In Suche anzeigen" name="show_in_search_checkbox" />
+<layout_stack name="image_stack"><layout_panel name="menu_panel"><menu_button name="agent_actions_menu" label="Aktionen" /></layout_panel><layout_panel name="partner_layout" /><layout_panel name="friend_layout" /><layout_panel name="online_layout" /><layout_panel name="offline_layout" /><layout_panel name="account_layout"><text name="account_info" value="Konto: (wird geladen...)" /></layout_panel><layout_panel name="settings_panel"><combo_box name="show_in_search" tool_tip="Anderen erlauben, Sie in Suchergebnissen zu sehen"><combo_box.item name="Show" label="In Suche anzeigen" /><combo_box.item name="Hide" label="Nicht in Suche anzeigen" /></combo_box><combo_box name="hide_age" tool_tip="Anderen erlauben, Ihr SL-Alter zu sehen"><combo_box.item name="Show" label="Geburtsdatum + SL-Alter zeigen" /><combo_box.item name="Hide" label="Nur Monat + Tag zeigen" /></combo_box></layout_panel></layout_stack><layout_stack name="main_stack"><layout_panel name="about_buttons_panel"><button name="save_description_changes" label="Speichern" /><button name="discard_description_changes" label="Verwerfen" /></layout_panel><layout_panel name="display_name_panel"><icon name="can_see_online" tool_tip="Freund kann meinen Onlinestatus sehen" /><icon name="cant_see_online" tool_tip="Freund kann meinen Onlinestatus nicht sehen" /><icon name="can_see_on_map" tool_tip="Freund kann mich auf der Karte sehen" /><icon name="cant_see_on_map" tool_tip="Freund kann mich nicht auf der Karte sehen" /><icon name="can_edit_objects" tool_tip="Freund kann meine Objekte bearbeiten" /><icon name="cant_edit_objects" tool_tip="Freund kann meine Objekte nicht bearbeiten" /></layout_panel><layout_panel name="groups_panel"><text name="group_label" value="Gruppenmitgliedschaften" /></layout_panel></layout_stack></panel>

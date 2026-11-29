@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="panel_login">
 	<panel.string name="forgot_password_url">
 		http://secondlife.com/account/request.php
@@ -8,21 +8,21 @@
 	</panel.string>
 	<layout_stack name="ui_stack">
 		<layout_panel name="ui_container">
-			<combo_box label="使用者名稱" name="username_combo" tool_tip="使用者名稱是你註冊時所挑選的，例如 bobsmith12 或 Steller Sunshine"/>
-			<line_editor label="密碼" name="password_edit"/>
+			<combo_box label="使用者名稱" name="username_combo" tool_tip="使用者名稱是你註冊時所挑選的，例如 bobsmith12 或 Steller Sunshine" />
+			<line_editor label="密碼" name="password_edit" />
 			<combo_box label="我的最愛" name="start_location_combo">
-				<combo_box.item label="我上一次位置" name="MyLastLocation"/>
-				<combo_box.item label="我的家" name="MyHome"/>
+				<combo_box.item label="我上一次位置" name="MyLastLocation" />
+				<combo_box.item label="我的家" name="MyHome" />
 			</combo_box>
-			<button label="登入" name="connect_btn"/>
-			<check_box label="記得我" name="remember_check"/>
+			<button label="登入" name="connect_btn" />
+			<check_box label="記得我" name="remember_check" />
 			<text name="forgot_password_text">
 				忘記密碼
 			</text>
-			<combo_box label="選擇模擬世界" name="server_combo"/>
+			<combo_box label="選擇模擬世界" name="server_combo" />
 			<text name="sign_up_text">
 				註冊
 			</text>
 		</layout_panel>
 	</layout_stack>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="center_stage"><layout_stack name="ui_stack"><layout_panel name="ui_container"><combo_box name="username_combo" label="使用者名稱" tool_tip="你註冊時選擇的使用者名稱，例如 bobsmith12 或 Steller Sunshine" /><line_editor name="password_edit" label="密碼" /><layout_stack name="login_stack"><layout_panel name="grid_panel"><text name="grid_text">網格</text><combo_box name="server_combo" label="選擇網格" /></layout_panel><layout_panel name="login_panel"><button name="connect_btn" label="登入" /><text name="forgot_password_text">登入遇到問題？</text><button name="sign_btn" label="建立帳戶" /></layout_panel></layout_stack><check_box name="remember_name" label="記住使用者名稱" tool_tip="已記住的使用者可從「我 &gt; 偏好設定 &gt; 進階 &gt; 已記住的使用者名稱」中忘記。" /><check_box name="remember_password" label="記住密碼" /><text name="location_text">起始位置</text><combo_box name="start_location_combo" label="我最愛的地點"><combo_box.item name="MyLastLocation" label="我上次的位置" /><combo_box.item name="MyHome" label="我的家" /></combo_box></layout_panel></layout_stack></layout_panel></layout_stack></panel>

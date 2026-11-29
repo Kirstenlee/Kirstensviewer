@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llpreviewanim.h"
+#include "kvanimpreview.h"
 #include "llbutton.h"
 #include "llresmgr.h"
 #include "llinventory.h"
@@ -54,13 +55,17 @@ bool LLPreviewAnim::postBuild()
 {
     childSetCommitCallback("desc", LLPreview::onText, this);
     getChild<LLLineEditor>("desc")->setPrevalidate(&LLTextValidate::validateASCIIPrintableNoPipe);
-    getChild<LLTextBox>("adv_trigger")->setClickedCallback(boost::bind(&LLPreviewAnim::showAdvanced, this));
-    pAdvancedStatsTextBox = getChild<LLTextBox>("AdvancedStats");
+    // [S24] the new window shows the numbers itself, with no Advanced box
+    if (LLTextBox* trigger = findChild<LLTextBox>("adv_trigger"))
+    {
+        trigger->setClickedCallback(boost::bind(&LLPreviewAnim::showAdvanced, this));
+        pAdvancedStatsTextBox = getChild<LLTextBox>("AdvancedStats");
 
-    // Assume that advanced stats start visible (for XUI preview tool's purposes)
-    pAdvancedStatsTextBox->setVisible(false);
-    LLRect rect = getRect();
-    reshape(rect.getWidth(), rect.getHeight() - pAdvancedStatsTextBox->getRect().getHeight() - ADVANCED_VPAD, false);
+        // Assume that advanced stats start visible (for XUI preview tool's purposes)
+        pAdvancedStatsTextBox->setVisible(false);
+        LLRect rect = getRect();
+        reshape(rect.getWidth(), rect.getHeight() - pAdvancedStatsTextBox->getRect().getHeight() - ADVANCED_VPAD, false);
+    }
 
     return LLPreview::postBuild();
 }
@@ -135,8 +140,32 @@ void LLPreviewAnim::play(const LLSD& param)
 }
 
 // virtual
+// [S24] a window coming to the front does not hand the keyboard back to the description box it had last
+void LLPreviewAnim::setFocus(bool b)
+{
+    if (b && !hasFocus()) { gFocusMgr.clearLastFocusForGroup(this); }
+    LLPreview::setFocus(b);
+}
+
 void LLPreviewAnim::draw()
 {
+    // [S24] the window is as big as its view wants; a preview shown inside a tabbed host keeps the host's size
+    if (KVAnimView* view = findChild<KVAnimView>("anim_view"))
+    {
+        // [S24] a minimised window keeps its bar: sizing it to the view would stretch the bar back out
+        if (!getHost() && !isMinimized())
+        {
+            const S32 want_h = 22 + view->desiredHeight();
+            const S32 want_w = view->desiredWidth();
+            if (getRect().getHeight() != want_h || getRect().getWidth() != want_w)
+            {
+                const S32 old_height = getRect().getHeight();
+                reshape(want_w, want_h);
+                translate(0, old_height - getRect().getHeight());
+            }
+        }
+    }
+    fitBodyView(findChild<KVAnimView>("anim_view"));
     LLPreview::draw();
     if (!this->mItemID.isNull())
     {
@@ -200,6 +229,10 @@ void LLPreviewAnim::onClose(bool app_quitting)
 
 void LLPreviewAnim::showAdvanced()
 {
+    if (!pAdvancedStatsTextBox)
+    {
+        return;
+    }
     bool was_visible =  pAdvancedStatsTextBox->getVisible();
 
     if (was_visible)

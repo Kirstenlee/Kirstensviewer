@@ -673,6 +673,9 @@ public:
     static LLSD getSettingsAsLLSD();
     static void applySettingsFromLLSD(const LLSD& settings);
 
+    // [S24] moves on whenever what getSettingsAsLLSD() reports may have changed
+    static U32 getSettingsRevision();
+
     // GameControl settings, stored under the single "GameControl" setting key:
     //   ModeMappings/<Mode>/Axes|Buttons  -- GLOBAL action -> canonical-input maps
     //   Devices/<guid>/Config             -- per-device serialized hardware options

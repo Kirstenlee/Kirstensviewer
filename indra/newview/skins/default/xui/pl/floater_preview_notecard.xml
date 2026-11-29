@@ -17,4 +17,4 @@
 	</text_editor>
 	<button label="Zapisz" label_selected="Zapisz" name="Save" />
 	<button label="Usuń" label_selected="Usuń" name="Delete" />
-</floater>
+<button name="Edit" label="Edytuj..." label_selected="Edytuj" /></floater>

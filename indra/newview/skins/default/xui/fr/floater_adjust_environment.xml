@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="env_adjust_snapshot" title="Éclairage personnel">
 	<layout_stack name="outer_stack">
 		<layout_panel name="env_controls">
 			<layout_stack name="settings_stack">
 				<layout_panel>
-					<button label="Réinitialiser" name="btn_reset" tool_tip="Fermer et réinitialiser vers l&apos;environnement partagé"/>
+					<button label="Réinitialiser" name="btn_reset" tool_tip="Fermer et réinitialiser vers l'environnement partagé" />
 					<text name="cloud_map_label">
 						Image du nuage :
 					</text>
@@ -13,12 +13,12 @@
 					<text name="label">
 						Soleil :
 					</text>
-					<check_box label="Afficher la balise" name="sunbeacon"/>
+					<check_box label="Afficher la balise" name="sunbeacon" />
 				</layout_panel>
 				<layout_panel>
-					<check_box label="Afficher la balise" name="moonbeacon"/>
+					<check_box label="Afficher la balise" name="moonbeacon" />
 				</layout_panel>
-			</layout_stack>
+			<layout_panel name="lp_1"><text name="ambient_lbl">Ambiant</text><button name="btn_reset" label="Réinit." tool_tip="Fermer et rétablir l'environnement partagé" /><text name="blue_horizon_lbl">Horizon bleu</text><text name="blue_density_lbl">Densité du bleu</text><text name="sun_color_lbl">Couleur du soleil</text><text name="cloud_color_lbl">Couleur des nuages</text><text name="cloud_map_label">Image des nuages</text><text name="water_map_label">Image de l'eau</text></layout_panel><layout_panel name="lp_3"><check_box name="sunbeacon" label="Afficher balise" /><text name="label">Soleil :</text><text name="sun_azimuth_label">Azimut :</text><text name="sun_elevation_label">Élévation :</text><text name="scale_label">Échelle :</text><text name="glow_focus_label">Concentration du halo :</text><text name="glow_size_label">Taille du halo :</text><text name="star_brightness_label">Éclat des étoiles :</text></layout_panel><layout_panel name="lp_4"><check_box name="moonbeacon" label="Afficher balise" /><text name="label">Lune :</text><text name="moon_azimuth_label">Azimut :</text><text name="moon_elevation_label">Élévation :</text></layout_panel><layout_panel name="lp_2"><text name="haze_horizon_label">Brume à l'horizon :</text><text name="haze_density_label">Densité de la brume :</text><text name="cloud_coverage_label">Couverture nuageuse :</text><text name="cloud_scale_label">Échelle des nuages :</text><text name="probe_ambiance_label">Ambiance des sondes de réflexion :</text><slider name="probe_ambiance" tool_tip="Intensité de l'éclairage indirect issu de l'environnement. À zéro, Échelle HDR devient Luminosité" /><text name="scene_gamma_label">Luminosité :</text></layout_panel></layout_stack>
 		</layout_panel>
 	</layout_stack>
-</floater>
+<string name="hdr_string">Échelle HDR :</string><string name="brightness_string">Luminosité :</string><string name="hdr_tooltip">Intensité des effets d'éclairage tels que des ciels lumineux réalistes et l'exposition dynamique. 1.0 est la valeur par défaut, 0 désactive, les valeurs entre 0 et 1 mélangent la lumière ambiante et le HDR.</string></floater>

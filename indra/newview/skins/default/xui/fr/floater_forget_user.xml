@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="groups" title="NOMS D'UTILISATEUR MÉMORISÉS"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="NOMS D'UTILISATEUR MÉMORISÉS"><button name="forget" label="Oublier" label_selected="Oublier" /><check_box name="delete_data" label="Supprimer aussi les données locales" tool_tip="Supprime les fichiers locaux : historique du chat, capture de la dernière session, cookies du navigateur, historique des téléportations, paramètres des barres d'outils, etc. Certains fichiers locaux sont partagés entre les grilles." /></floater>

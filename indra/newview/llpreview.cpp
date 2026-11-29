@@ -233,9 +233,29 @@ void LLPreview::refreshFromItem()
         LLUIString title = getString("Title", args);
         setTitle(title.getString());
     }
+    // [S24] a tab of a multi preview, and a minimized window, are labelled with the item's name
+    setShortTitle(item->getName());
     getChild<LLUICtrl>("desc")->setValue(item->getDescription());
 
     getChildView("desc")->setEnabled(canModify(mObjectUUID, item));
+}
+
+void LLPreview::fitBodyView(LLView* view)
+{
+    if (!view || isMinimized())
+    {
+        return;
+    }
+    LLRect body = getLocalRect();
+    if (!getHost())
+    {
+        // under the floater's own title bar
+        body.mTop -= 22;
+    }
+    if (!(view->getRect() == body))
+    {
+        view->setShape(body);
+    }
 }
 
 // static

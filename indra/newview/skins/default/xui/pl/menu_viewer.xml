@@ -29,7 +29,7 @@
 		<menu_item_call label="Ukryj interfejs" name="Hide UI" />
 		<menu_item_check label="Pokaż dodatki HUD" name="Show HUD Attachments" />
 		<menu_item_call label="Wyłącz [APP_NAME]" name="Quit" />
-	</menu>
+	<menu_item_check name="Away" label="Z dala od klawiatury" /><menu_item_check name="Do Not Disturb" label="Zajęty lub Niedostępny" /><menu_item_call name="Visited Places" label="Odwiedzone miejsca..." /><menu_item_call name="Experiences" label="Doświadczenia..." /><menu_item_call name="Notifications" label="Powiadomienia..." /><menu_item_call name="MarketplaceListings" label="Oferty na Marketplace..." /><menu_item_call name="S24 Engine" label="S24 Engine..." /><menu_item_call name="KRLV Control" label="Sterowanie KRLV..." /></menu>
 	<menu label="Komunikacja" name="Communicate">
 		<menu_item_check label="Rozmowy..." name="Conversations" />
 		<menu_item_check label="Czat lokalny..." name="Nearby Chat" />
@@ -53,7 +53,7 @@
 		<menu_item_call label="Zrób zdjęcie" name="Take Snapshot" />
 		<menu_item_call label="Profil miejsca" name="Place Profile" />
 		<menu_item_call label="O działce" name="About Land" />
-		<menu_item_call label="Region/Majątek" name="RegionEstate"/>
+		<menu_item_call label="Region/Majątek" name="RegionEstate" />
 		<menu_item_call label="Moje działki..." name="My Land" />
 		<menu_item_call label="Kup działkę" name="Buy Land" />
 		<menu label="Pokaż więcej" name="LandShow">
@@ -64,7 +64,7 @@
 			<menu_item_check label="Współrzędne" name="Coordinates" />
 			<menu_item_check label="Zezwolenia działek" name="Parcel Properties" />
 			<menu_item_check label="Menu Zaawansowane" name="Show Advanced Menu" />
-		</menu>
+		<menu_item_check name="Hide Ban Lines" label="Ukryj linie zakazu" /><menu_item_check name="Show Ban Lines On Collision" label="Linie zakazu przy kolizji" /><menu_item_check name="Show Ban Lines On Proximity" label="Linie zakazu w pobliżu" /></menu>
 		<menu_item_check label="Pokaż pasek nawigacyjny" name="ShowNavbarNavigationPanel" />
 		<menu_item_check label="Pokaż pasek ulubionych" name="ShowNavbarFavoritesPanel" />
 		<menu label="Słońce" name="Sun">
@@ -89,7 +89,7 @@
 				<menu_item_call label="Edytuj Ustawienie..." name="edit_day_preset" />
 			</menu>
 		</menu>
-	</menu>
+	<menu_item_call name="Events" label="Wydarzenia" /><menu name="Zoom menu" label="Poziom przybliżenia"><menu_item_call name="Zoom In" label="Przybliż" /><menu_item_call name="Zoom Out" label="Oddal" /><menu_item_call name="Zoom Default" label="Domyślny" /></menu><menu name="Environment" label="Otoczenie"><menu_item_check name="Sunrise" label="Wschód słońca" /><menu_item_check name="Noon" label="Południe" /><menu_item_check name="legacy noon" label="Południe (dawne)" /><menu_item_check name="Sunset" label="Zachód słońca" /><menu_item_check name="Midnight" label="Północ" /><menu_item_check name="Use Shared Environment" label="Użyj otoczenia współdzielonego" /><menu_item_check name="Switch to Shared after teleport" label="Po teleportacji przełącz na współdzielone" /><menu_item_call name="my_environs" label="Moje otoczenia..." /><menu_item_call name="adjustment_tool" label="Oświetlenie osobiste..." /><menu_item_check name="pause_clouds" label="Wstrzymaj chmury" /></menu><menu_item_call name="LegacySearch" label="Dawna wyszukiwarka..." /><menu_item_call name="Capture 360" label="Zdjęcie 360" /><menu_item_call name="Linden Home" label="Mój Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Wycisz/włącz dźwięk" /><menu name="TopBarMenu" label="Górny pasek"><menu_item_check name="TopBarShow" label="Pokaż pasek nawigacji i ulubionych" /><menu_item_check name="TopBarDocked" label="Pasek zadokowany" /><menu_item_check name="TopBarFloating" label="Pływający szklany pasek" /><menu_item_check name="TopBarPill" label="Pigułka" /><menu_item_check name="TopBarFavorites" label="Pokaż ulubione na pasku" /><menu_item_check name="TopBarAnimate" label="Animacja paska" /><menu name="TopBarColour" label="Kolor paska"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Bursztynowy" /><menu_item_check name="TopBarColourGreen" label="Zielony" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Monochromatyczny" /></menu></menu></menu>
 	<menu label="Buduj" name="BuildTools">
 		<menu_item_check label="Pokaż narzędzia budowania" name="Show Build Tools" />
 		<menu label="Wybierz narzędzie budowania" name="Select Tool">
@@ -117,14 +117,14 @@
 			<menu_item_call label="Weź kopię" name="Take Copy" />
 			<menu_item_call label="Zapisz do zawartości obiektu" name="Save Object Back to Object Contents" />
 			<menu_item_call label="Zwróć obiekt" name="Return Object back to Owner" />
-		</menu>
+		<menu_item_call name="DuplicateObject" label="Powiel" /></menu>
 		<menu label="Skrypty" name="Scripts">
 			<menu_item_call label="Zrekompiluj skrypty (Mono)" name="Mono" />
 			<menu_item_call label="Zrekompiluj skrypty (LSL)" name="LSL" />
 			<menu_item_call label="Reset skryptów" name="Reset Scripts" />
 			<menu_item_call label="Przestaw skrypty na stan Włączony" name="Set Scripts to Running" />
 			<menu_item_call label="Przestaw skrypty na stan Wyłączony" name="Set Scripts to Not Running" />
-		</menu>
+		<menu_item_check name="Script debug" label="Ostrzeżenia/błędy skryptów..." /><menu_item_call name="Lua" label="Zrekompiluj skrypty Lua" /><menu_item_call name="LSL on Luau" label="Zrekompiluj skrypty LSL (LSL na Luau)" /><menu_item_check name="Script Editor Server" label="Serwer edytora skryptów" /></menu>
 		<menu label="Odnajdywanie ścieżek" name="Pathfinding">
 			<menu_item_call label="Zbiory części (linków)..." name="pathfinding_linksets_menu_item" />
 			<menu_item_call label="Postacie..." name="pathfinding_characters_menu_item" />
@@ -145,17 +145,17 @@
 			<menu_item_call label="Wybierz zaznaczenie siatki" name="Use Selection for Grid" />
 			<menu_item_call label="Opcje siatki..." name="Grid Options" />
 			<menu_item_call label="Ustaw domyślne uprawnienia ładowania..." name="Set default permissions" />
-		</menu>
+		<menu name="Selection level of detail" label="Poziom szczegółowości zaznaczenia"><menu_item_check name="High lod setting" label="Wys." /><menu_item_check name="Medium lod setting" label="Średni" /><menu_item_check name="Low lod setting" label="Niski" /><menu_item_check name="Lowest lod setting" label="Najniższy" /><menu_item_check name="Default lod setting" label="Domyślny" /></menu><menu_item_check name="Select Invisible Objects" label="Wybieraj niewidzialne obiekty" /><menu_item_check name="Select Reflection Probes" label="Wybieraj sondy odbić" /><menu_item_check name="Show Reflection Probe Volumes" label="Pokaż objętości sond odbić" /><menu_item_check name="Highlight Transparent" label="Podświetl przezroczyste" /><menu_item_check name="Highlight Transparent Probes" label="Podświetl przezroczyste sondy" /><menu_item_check name="No Post" label="Bez przetwarzania końcowego" /></menu>
 		<menu label="Załaduj" name="Upload">
 			<menu_item_call label="Teksturę ([COST]L$)..." name="Upload Image" />
 			<menu_item_call label="Dźwięk ([COST]L$)..." name="Upload Sound" />
 			<menu_item_call label="Animację ([COST]L$)..." name="Upload Animation" />
 			<menu_item_call label="Model meszowy..." name="Upload Model" />
 			<menu_item_call label="Zbiór wielu plików..." name="Bulk Upload" />
-		</menu>
+		<menu_item_call name="Upload Material" label="Materiał..." /><menu_item_call name="Bulk Upload Files" label="Wiele plików..." /><menu_item_call name="Bulk Upload Folder" label="Folder..." /></menu>
 		<menu_item_call label="Cofnij" name="Undo" />
 		<menu_item_call label="Ponów" name="Redo" />	  
-	</menu>
+	<menu name="Select Elements" label="Wybierz elementy"><menu_item_call name="Select Next Part or Face" label="Wybierz następną część lub ściankę" /><menu_item_call name="Select Previous Part or Face" label="Wybierz poprzednią część lub ściankę" /><menu_item_call name="Include Next Part or Face" label="Uwzględnij następną część lub ściankę" /><menu_item_call name="Include Previous Part or Face" label="Uwzględnij poprzednią część lub ściankę" /></menu></menu>
 	<menu label="Pomoc" name="Help">
 		<menu_item_call label="Podstawowe zagadnienia..." name="How To" />
 		<menu_item_call label="Szybki start" name="Quickstart" />
@@ -170,7 +170,7 @@
 		<menu_item_call label="Zgłoś błędy klienta" name="Report Bug" />
 		<menu_item_call label="Zderzenia, popchnięcia i uderzenia" name="Bumps, Pushes &amp;amp; Hits" />
 		<menu_item_call label="Informacje o [APP_NAME]" name="About Second Life" />
-	</menu>
+	<menu_item_call name="S24 Engine Guide" label="Przewodnik po S24 Engine" /></menu>
 	<menu label="Zaawansowane" name="Advanced">
 		<menu_item_call label="Odśwież tekstury (rebake)" name="Rebake Texture" />
 		<menu_item_call label="Domyślne ustawienia rozmiaru interfejsu" name="Set UI Size to Default" />
@@ -180,11 +180,9 @@
 		<menu_item_check label="Zdjęcie wysokiej jakości" name="HighResSnapshot" />
 		<menu_item_check label="Wykonuj zdjęcia bez efektu dźwiękowego i animacji" name="QuietSnapshotsToDisk" />
 		<menu label="Narzędzia wydajności" name="Performance Tools">
-			<menu_item_call label="Miernik lagów" name="Lag Meter" />
-			<menu_item_check label="Statystyki ogólne" name="Statistics Bar" />
 			<menu_item_call label="Statystyki obciążenia sceny" name="Scene Load Statistics" />
 			<menu_item_check label="Pokaż wartość renderowania awatara" name="Avatar Rendering Cost" />
-		</menu>
+		<menu_item_check name="Toggle NetStats" label="Przełącz NetStats" /><menu_item_check name="KVStatistics" label="Statystyki" /><menu_item_check name="KVRAM Cache Statistics" label="Statystyki pamięci podręcznej RAM" /><menu_item_check name="KVblackbox Frame Recorder" label="Czarna skrzynka" /><menu_item_check name="Avatar Draw Info" label="Pokazuj złożoność awatarów" /></menu>
 		<menu label="Podświetlanie i widoczność" name="Highlighting and Visibility">
 			<menu_item_check label="Efekt emiterów" name="Cheesy Beacon" />
 			<menu_item_check label="Ukryj cząsteczki" name="Hide Particles" />
@@ -211,7 +209,7 @@
 			<menu_item_check label="Chmury" name="Rendering Type Clouds" />
 			<menu_item_check label="Cząsteczki" name="Rendering Type Particles" />
 			<menu_item_check label="Mapping wypukłości i połysk" name="Rendering Type Bump" />
-		</menu>
+		<menu_item_check name="Rendering Type Glow" label="Blask" /><menu_item_check name="Rendering Type Materials" label="Materiały" /><menu_item_check name="Rendering Type Alpha Mask" label="Maska alpha" /><menu_item_check name="Rendering Type Fullbright Alpha Mask" label="Maska alpha pełnej jasności" /><menu_item_check name="Rendering Type Fullbright" label="Pełna jasność" /><menu_item_check name="Rendering Type Control Avatar" label="Animesh" /><menu_item_check name="Rendering Type PBR" label="PBR" /></menu>
 		<menu label="Opcje renderowania" name="Rendering Features">
 			<menu_item_check label="Interfejs użytkownika" name="ToggleUI" />
 			<menu_item_check label="Zaznaczone" name="Selected" />
@@ -258,7 +256,7 @@
 			<menu_item_check label="Wiatr" name="Wind" />
 			<menu_item_check label="Pole widzenia" name="FOV" />
 			<menu_item_check label="Hipcie" name="Badge" />
-		</menu>
+		<menu_item_call name="Region Info to S24 Console" label="Informacje o regionie do konsoli S24" /><menu_item_call name="Group Info to S24 Console" label="Informacje o grupie do konsoli S24" /><menu_item_call name="Capabilities Info to S24 Console" label="Informacje o capabilities do konsoli S24" /></menu>
 		<menu label="Pokaż informacje" name="Display Info">
 			<menu_item_check label="Pokaż czas" name="Show Time" />
 			<menu_item_check label="Pokazuj koszt transakcji ładowania pliku" name="Show Upload Cost" />
@@ -270,7 +268,7 @@
 			<menu_item_check label="Pokaż pamięć" name="Show Memory" />
 			<menu_item_check label="Pokaż informacje o pamięci prywatnej" name="Show Private Mem Info" />
 			<menu_item_check label="Pokaż aktualizacje obiektów" name="Show Updates" />
-		</menu>
+		<menu_item_check name="Show Game Controller State" label="Pokaż stan kontrolera gier" /><menu_item_check name="Show FPS Counter" label="Pokaż licznik FPS" /></menu>
 		<menu label="Wymuś błąd" name="Force Errors">
 			<menu_item_call label="Wymuś pułapkę w programie (breakpoint)" name="Force Breakpoint" />
 			<menu_item_call label="Wymuś błąd LLError i spowoduj awarię" name="Force LLError And Crash" />
@@ -280,7 +278,7 @@
 			<menu_item_call label="Wymuś wyjątek programu" name="Force Software Exception" />
 			<menu_item_call label="Wymuś rozłączenie Przeglądarki" name="Force Disconnect Viewer" />
 			<menu_item_call label="Symulacja wycieku pamięci" name="Memory Leaking Simulation" />
-		</menu>
+		<menu_item_call name="Force LLError Message And Crash" label="Wymuś LLError z komunikatem i awarię" /><menu_item_call name="Force Bad Memory Access in Coroutine" label="Wymuś błędny dostęp do pamięci w korutynie" /><menu_item_call name="Force Software Exception in a Coroutine" label="Wymuś wyjątek programowy w korutynie" /><menu_item_call name="Force OS Exception" label="Wymuś wyjątek systemu operacyjnego" /><menu_item_call name="Force a Crash in a Coroutine" label="Wymuś awarię w korutynie" /><menu_item_call name="Force a Crash in a Coroprocedure" label="Wymuś awarię w koprocedurze" /><menu_item_call name="Force a Crash in a Work Queue" label="Wymuś awarię w kolejce zadań" /><menu_item_call name="Force an LLError Crash in a Thread" label="Wymuś awarię LLError w wątku" /><menu_item_call name="Force an Exception Crash in a Thread" label="Wymuś awarię z wyjątkiem w wątku" /></menu>
 		<menu label="Testy renderowania" name="Render Tests">
 			<menu_item_check label="Kamera poza zasiegiem" name="Camera Offset" />
 			<menu_item_check label="Losowa ilość klatek" name="Randomize Framerate" />
@@ -288,7 +286,7 @@
 			<menu_item_check label="Test klatek obrazu" name="Frame Test" />
 			<menu_item_call label="Profil klatek obrazu" name="Frame Profile" />
 			<menu_item_call label="Testowanie (benchmark)" name="Benchmark" />
-		</menu>
+		<menu_item_call name="HDRI Preview" label="Podgląd HDRI" /></menu>
 		<menu label="Renderowanie metadanych" name="Render Metadata">
 			<menu_item_check label="Bryły brzegowe (Bounding Boxes)" name="Bounding Boxes" />
 			<menu_item_check label="Wektory normalne" name="Normals" />
@@ -319,7 +317,7 @@
 				<menu_item_check label="Pożądana" name="Desired" />
 				<menu_item_check label="Pełna" name="Full" />
 			</menu>
-		</menu>
+		<menu_item_check name="GLTF Nodes" label="Węzły GLTF" /><menu_item_check name="Triangle Count" label="Liczba trójkątów" /><menu_item_check name="Reflection Probes" label="Sondy odbić" /><menu_item_check name="Probe Updates" label="Aktualizacje sond" /></menu>
 		<menu label="Renderowanie" name="Rendering">
 			<menu_item_check label="Osie" name="Axes" />
 			<menu_item_check label="Podstawy stycznych" name="Tangent Basis" />
@@ -341,7 +339,7 @@
 			<menu_item_check label="Renderowanie przyłączonych cząsteczek" name="Render Attached Particles" />
 			<menu_item_check label="Wyświetlaj obiekty odblaskowe" name="Hover Glow Objects" />
 			<menu_item_call label="Wyczyść natychmiast pamięć podręczną" name="Cache Clear" />
-		</menu>
+		<menu_item_call name="Reload Vertex Shader" label="Przebuduj shadery" /><menu_item_check name="Render Avatar Cloth" label="Renderuj tkaninę awatara" /><menu_item_check name="Collect Font Vertex Buffers" label="Zbieraj bufory wierzchołków czcionek" /><menu_item_check name="Collect UI Image Vertex Buffers" label="Zbieraj bufory wierzchołków obrazów UI" /><menu_item_call name="Shader Cache Clear" label="Wyczyść pamięć podręczną shaderów" /><menu_item_call name="Bake BRDF LUT" label="Wypal BRDF LUT" /></menu>
 		<menu label="Sieć" name="Network">
 			<menu_item_check label="Zatrzymaj awatara" name="AgentPause" />
 			<menu_item_call label="Włącz logowanie wiadomości" name="Enable Message Log" />
@@ -365,7 +363,7 @@
 			<menu_item_check label="Domyślne ustawienia środowiska Regionu" name="Sim Sun Override" />
 			<menu_item_check label="Ustalona pogoda" name="Fixed Weather" />
 			<menu_item_call label="Zrzut buforu pamięci obiektów regionu" name="Dump Region Object Cache" />
-		</menu>
+		<menu_item_check name="Stats Recorder File" label="Zapisuj statystyki do pliku" /><menu_item_check name="Interest List: 360 Mode" label="Listy zainteresowań w trybie 360" /><menu_item_call name="Reset Interest Lists" label="Zresetuj listy zainteresowań" /></menu>
 		<menu label="Interfejs" name="UI">
 			<menu_item_check label="Nowy pasek dolny" name="New Bottom Bar" />
 			<menu_item_call label="Test przeglądarki mediów" name="Web Browser Test" />
@@ -384,14 +382,14 @@
 			<menu_item_check label="Debuguj zdarzenia myszy" name="Debug Mouse Events" />
 			<menu_item_check label="Debuguj klawisze" name="Debug Keys" />
 			<menu_item_check label="Debuguj procesy okien" name="Debug WindowProc" />
-		</menu>
+		<menu_item_call name="Media Browser" label="Przeglądarka mediów" /><menu_item_call name="Inventory Thumbnails Helper" label="Pomocnik miniatur Szafy" /><menu_item_call name="Dump Fonts" label="Zrzuć czcionki" /><menu_item_call name="Dump Font Textures" label="Zrzuć tekstury czcionek" /><menu_item_check name="Debug Unicode" label="Debuguj Unicode" /><menu_item_check name="Debug Camera Controls" label="Debuguj sterowanie kamerą" /></menu>
 		<menu label="XUI/XML" name="XUI">
 			<menu_item_call label="Przeładuj ustawienia koloru" name="Reload Color Settings" />
 			<menu_item_call label="Pokaż test czcionki" name="Show Font Test" />
 			<menu_item_check label="Pokaż nazwy XUI" name="Show XUI Names" />
 			<menu_item_call label="Wyślij wiadomość (IM) testową" name="Send Test IMs" />
 			<menu_item_call label="Wyczyść bufor pamięci nazw" name="Flush Names Caches" />
-		</menu>
+		<menu_item_call name="Color Settings" label="Pokaż ustawienia kolorów" /><menu_item_call name="Show SLapps Test" label="Pokaż test SLapps" /></menu>
 		<menu label="Awatar" name="Character">
 			<menu label="Zrzuć prerenderowaną (bakowaną) teksturę" name="Grab Baked Texture">
 				<menu_item_call label="Tęczówka oka" name="Grab Iris" />
@@ -406,7 +404,7 @@
 				<menu_item_call label="Testowy mężczyzna" name="Test Male" />
 				<menu_item_call label="Testowa kobieta" name="Test Female" />
 				<menu_item_check label="Pozwól na zaznaczanie awatarów" name="Allow Select Avatar" />
-			</menu>
+			<menu_item_check name="Disable Look At Animation" label="Wyłącz animację spojrzenia" /><menu_item_check name="Render Only Friends" label="Renderuj tylko znajomych" /></menu>
 			<menu label="Szybkość animacji" name="Animation Speed">
 				<menu_item_call label="Wszystkie animacje 10% szybciej" name="All Animations 10 Faster" />
 				<menu_item_call label="Wszystkie animacje 10% wolniej" name="All Animations 10 Slower" />
@@ -426,7 +424,7 @@
 			<menu_item_call label="Zrzut przyłączonych dodatków" name="Dump Attachments" />
 			<menu_item_call label="Debugowanie tekstur awatara" name="Debug Avatar Textures" shortcut="" />
 			<menu_item_call label="Zrzut lokalnych tekstur" name="Dump Local Textures" />
-		</menu>
+		<menu_item_check name="Debug Character Rez State" label="Debuguj stan rezzowania postaci" /><menu_item_check name="Show Bones" label="Pokaż kości" /><menu_item_check name="Show Impostor Extents" label="Pokaż zasięg impostorów" /></menu>
 		<menu_item_check label="Tekstury przez HTTP" name="HTTP Textures" />
 		<menu_item_call label="Kompresuj obrazki" name="Compress Images" />
 		<menu_item_call label="Włącz wizualny detektor wycieków pamięci" name="Enable Visual Leak Detector" />
@@ -442,7 +440,7 @@
 		<menu_item_call label="Zażądaj statusu administratora" name="Request Admin Options" />
 		<menu_item_call label="Porzuć status administratora" name="Leave Admin Options" />
 		<menu_item_check label="Pokaż menu administratora" name="View Admin Options" />
-	</menu>
+	<menu name="GLTF" label="GLTF"><menu_item_call name="Save As..." label="Zapisz jako..." /><menu_item_call name="Edit..." label="Edytuj..." /><menu_item_call name="Open..." label="Otwórz..." /><menu_item_call name="Upload..." label="Załaduj..." /></menu><menu name="Video" label="Wideo" /><menu name="DevelopTerrain" label="Teren"><menu_item_call name="Rebuild Terrain" label="Przebuduj teren" /><menu_item_call name="Create Local Paintmap" label="Utwórz lokalną mapę malowania" /><menu_item_call name="Delete Local Paintmap" label="Usuń lokalną mapę malowania" /></menu><menu name="Cache" label="Pamięć podręczna"><menu_item_call name="Purge Disk Cache" label="Opróżnij pamięć podręczną na dysku" /></menu><menu_item_call name="Compress File Test" label="Test kompresji pliku" /></menu>
 	<menu label="Administrator" name="Admin">
 		<menu label="Obiekt" name="AdminObject">
 			<menu_item_call label="Weź kopię" name="Admin Take Copy" />
@@ -457,13 +455,13 @@
 			<menu_item_call label="Ustaw na własność Lindenów" name="Set to Linden Content" />
 			<menu_item_call label="Zażądaj działki publicznej" name="Claim Public Land" />
 		</menu>
-		<menu name="Region">
+		<menu name="Region" label="Region">
 			<menu_item_call label="Zrzuć tymczasowe informacje zasobów danych (assetów)" name="Dump Temp Asset Data" />
 			<menu_item_call label="Zachowaj ustawienie Regionu" name="Save Region State" />
 		</menu>
 		<menu_item_call label="Boskie narzędzia" name="God Tools" />
 	</menu>
-	<menu name="Deprecated">
+	<menu name="Deprecated" label="Administrator">
 		<menu label="Przyłącz obiekt" name="Attach Object" />
 		<menu label="Odłącz obiekt" name="Detach Object" />
 		<menu label="Zdejmij ubrania" name="Take Off Clothing">
@@ -479,7 +477,7 @@
 			<menu_item_call label="Tatuaż" name="Tattoo" />
 			<menu_item_call label="Fizyka" name="Physics" />
 			<menu_item_call label="Wszystkie ubrania" name="All Clothes" />
-		</menu>
+		<menu_item_call name="Universal" label="Warstwa uniwersalna" /><menu_item_call name="Alpha" label="Warstwę alpha" /></menu>
 		<menu label="Pomoc" name="DeprecatedHelp">
 			<menu_item_call label="Oficjalny blog Lindenów" name="Official Linden Blog" />
 			<menu_item_call label="Portal dla skrypterów" name="Scripting Portal" />
@@ -492,4 +490,4 @@
 			</menu>
 		</menu>
 	</menu>
-</menu_bar>
+<menu name="Avatar" label="Awatar"><menu_item_call name="Hover Height" label="Uniesienie..." /><menu_item_call name="Edit Outfit" label="Edytuj mój strój" /><menu name="Take Off &gt;" label="Zdejmij"><menu name="Clothes &gt;" label="Ubrania"><menu_item_call name="Shirt" label="Koszula" /><menu_item_call name="Pants" label="Spodnie" /><menu_item_call name="Skirt" label="Spódnica" /><menu_item_call name="Shoes" label="Buty" /><menu_item_call name="Socks" label="Skarpetki" /><menu_item_call name="Jacket" label="Kurtka" /><menu_item_call name="Gloves" label="Rękawiczki" /><menu_item_call name="Self Undershirt" label="Podkoszulek" /><menu_item_call name="Self Underpants" label="Bielizna" /><menu_item_call name="Self Tattoo" label="Tatuaż" /><menu_item_call name="Self Physics" label="Fizyka" /><menu_item_call name="All Clothes" label="Wszystko" /><menu_item_call name="Self Alpha" label="Warstwę alpha" /></menu><menu name="Avatar Detach" label="Odłącz" /><menu_item_call name="Detach All" label="Odłącz wszystko" /><menu name="Avatar Detach HUD" label="HUD" /></menu><menu_item_check name="Gestures" label="Gesty..." /><menu_item_call name="NowWearing" label="Mam na sobie..." /><menu_item_call name="ChangeOutfit" label="Moje stroje..." /><menu_item_call name="Edit My Shape" label="Edytuj kształt..." /><menu_item_call name="Remove Selected Attachments" label="Usuń wybrane dodatki" /><menu_item_call name="Avatar Welcome Pack" label="Pakiet powitalny awatara..." /><menu_item_call name="Sit stand" label="Usiądź / wstań" /><menu_item_call name="Fly land" label="Leć / wyląduj" /><menu_item_call name="Stop Animating My Avatar" label="Zatrzymaj animacje" /><menu_item_check name="WalkRunFly" label="Chodzenie / bieganie / latanie..." /><menu_item_check name="Always Run" label="Zawsze biegnij" /><menu_item_call name="Reset Skeleton" label="Zresetuj szkielet" /><menu_item_call name="Reset Skeleton And Animations" label="Zresetuj szkielet i animacje" /><menu_item_call name="MyScripts" label="Skrypty dodatków..." /><menu_item_call name="Help with avatars" label="Pomoc o awatarach..." /></menu><menu name="Film" label="Film"><menu_item_check name="Enable avatar selection beam" label="Pokaż promień selekcji" /><menu_item_check name="Render Attached Lights" label="Renderuj przyłączone światła" /><menu name="Shader Toggles" label="Przełączniki shaderów"><menu_item_check name="Enable transparent water" label="Przezroczysta woda" /><menu_item_check name="Enable PBR textures" label="Teren PBR" /><menu_item_check name="Enable enhanced lighting and shadowcasting" label="Renderuj SSAO" /><menu_item_check name="Atmospheric in deferred" label="Renderuj atmosferę deferred" /><menu_item_check name="Render Screen Space Relections" label="Odbicia w przestrzeni ekranu" /><menu_item_check name="DOF in deferred, blurring of fore/background" label="Renderuj głębię ostrości" /></menu><menu name="Recorder" label="Rejestrator agenta"><menu_item_call name="Start Playback" label="Rozpocznij odtwarzanie" /><menu_item_call name="Stop Playback" label="Zatrzymaj odtwarzanie" /><menu_item_check name="Loop Playback" label="Odtwarzanie w pętli" /><menu_item_call name="Start Record" label="Rozpocznij nagrywanie" /><menu_item_call name="Stop Record" label="Zatrzymaj nagrywanie" /></menu><menu_item_check name="Show User Interface" label="Pokaż interfejs użytkownika" /><menu_item_check name="Show HUDs On Screen" label="Pokaż HUD-y na ekranie" /><menu_item_check name="Enable typing anim for avatar" label="Odtwarzaj animację pisania" /><menu_item_check name="Enable babble loop anim" label="Animacja ruchu ust" /><menu_item_check name="Freeze Position" label="Zamroź pozycję" /><menu_item_check name="Freeze Animation" label="Zamroź animacje" /><menu_item_check name="3D joystick autolevel" label="Autopoziomowanie SpaceNavigator" /><menu_item_check name="3D joystick moves own avatar" label="SpaceNavigator porusza awatarem" /><menu_item_check name="Game Controller Flycam" label="Kamera swobodna z kontrolera gier" /><menu_item_call name="SpaceNavigator Settings Window" label="Okno ustawień SpaceNavigator" /><menu_item_check name="Disable script say particles" label="Bez cząsteczek czatu skryptów" /><menu_item_check name="Hide All Particles" label="Ukryj wszystkie cząsteczki" /><menu_item_check name="Render dynamic LOD for distant objects" label="Dynamiczny LOD wł." /><menu_item_check name="Object-object occlusion on water in S24" label="Migotanie wody: okluzja obiektów" /><menu_item_check name="Metadata Lights" label="Światła z metadanych" /><menu name="Audio Mutes" label="Wyciszenia dźwięku"><menu_item_check name="Mute ambient sounds" label="Wycisz otoczenie" /><menu_item_check name="Mute media sound" label="Wycisz media" /><menu_item_check name="Mute music sound" label="Wycisz muzykę" /><menu_item_check name="Mute sound effects" label="Wycisz efekty dźwiękowe" /><menu_item_check name="Mute user interface sounds" label="Wycisz interfejs" /><menu_item_check name="Mute voice sounds" label="Wycisz głos" /><menu_item_check name="Enable collision sounds" label="Włącz dźwięki kolizji" /></menu></menu><menu name="Extras" label="Dodatki"><menu_item_call name="Music Player" label="Odtwarzacz mediów..." /><menu_item_check name="S24 Console" label="Konsola S24" /><menu_item_call name="KV Blackjack" label="Blackjack..." /><menu_item_call name="KV Reversi" label="Reversi..." /><menu_item_call name="KV Solitaire" label="Pasjans..." /><menu_item_call name="KV Minesweeper" label="Saper..." /><menu_item_call name="KV World Clock" label="Zegar światowy..." /><menu_item_call name="KV Calculator" label="Kalkulator..." /><menu_item_call name="KV Bench" label="Test wydajności..." /></menu></menu_bar>

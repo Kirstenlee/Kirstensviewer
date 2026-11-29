@@ -58,7 +58,6 @@
 #include "pipeline.h"
 #include "dxpipeline.h"
 #include "llappviewer.h"        // for do_disconnect()
-#include "llscenemonitor.h"
 #include <deque>
 #include <queue>
 #include <map>
@@ -137,8 +136,6 @@ void LLWorld::resetClass()
 
     //make all visible drawbles invisible.
     LLDrawable::incrementVisible();
-
-    LLSceneMonitor::deleteSingleton();
 }
 
 

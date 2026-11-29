@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="script ed float" title="SCRIPT : NOUVEAU SCRIPT">
 	<floater.string name="not_allowed">
 		Ce script ne peut pas être visualisé ou modifié, car il est défini comme « non copiable » ou « non modifiable ». Pour visualiser ou modifier un script, vous devez avoir ces permissions.
@@ -24,9 +24,9 @@
 	<floater.string name="loading">
 		Chargement...
 	</floater.string>
-	<button label="Réinitialiser" label_selected="Réinitialiser" name="Reset"/>
-	<check_box initial_value="true" label="Exécution en cours" name="running"/>
-	<check_box initial_value="true" label="Mono" name="mono"/>
-	<check_box label="Utiliser la ou les expériences :" name="enable_xp"/>
-	<button label="&gt;" name="view_profile"/>
-</floater>
+	<button label="Réinitialiser" label_selected="Réinitialiser" name="Reset" />
+	<check_box initial_value="true" label="Exécution en cours" name="running" />
+	<check_box initial_value="true" label="Mono" name="mono" />
+	<check_box label="Utiliser la ou les expériences :" name="enable_xp" />
+	<button label="&gt;" name="view_profile" />
+<text name="obj_name">Nom de l'objet</text></floater>

@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="script ed float" title="KOMUT DOSYASI: YENİ KOMUT DOSYASI">
 	<floater.string name="not_allowed">
-		Bu komut dosyasını görüntüleyemez veya düzenleyemezsiniz, çünkü &quot;kopyalanamaz&quot; veya &quot;değiştirilemez&quot; olarak ayarlanmıştır. Bir komut dosyasını görüntülemek veya düzenlemek için bu izinlere ihtiyacınız var.
+		Bu komut dosyasını görüntüleyemez veya düzenleyemezsiniz, çünkü "kopyalanamaz" veya "değiştirilemez" olarak ayarlanmıştır. Bir komut dosyasını görüntülemek veya düzenlemek için bu izinlere ihtiyacınız var.
 	</floater.string>
 	<floater.string name="script_running">
 		Çalışıyor
@@ -24,9 +24,9 @@
 	<floater.string name="loading">
 		Yükleniyor...
 	</floater.string>
-	<button label="Sıfırla" label_selected="Sıfırla" name="Reset"/>
-	<check_box initial_value="true" label="Çalışıyor" name="running"/>
-	<check_box initial_value="true" label="Mono" name="mono"/>
-	<check_box label="Deneyimi Kullanın:" name="enable_xp"/>
-	<button label="&gt;" name="view_profile"/>
-</floater>
+	<button label="Sıfırla" label_selected="Sıfırla" name="Reset" />
+	<check_box initial_value="true" label="Çalışıyor" name="running" />
+	<check_box initial_value="true" label="Mono" name="mono" />
+	<check_box label="Deneyimi Kullanın:" name="enable_xp" />
+	<button label="&gt;" name="view_profile" />
+<text name="obj_name">Nesne adı</text></floater>

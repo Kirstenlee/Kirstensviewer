@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Snapshot" title="ISTANTANEA">
 	<floater.string name="unknown">
 		sconosciuto
@@ -13,7 +13,7 @@
 		Caricamento post
 	</string>
 	<string name="inventory_progress_str">
-		Salva nell&apos;inventario
+		Salva nell'inventario
 	</string>
 	<string name="local_progress_str">
 		Salvataggio sul computer in corso
@@ -28,7 +28,7 @@
 		E-mail inviata.
 	</string>
 	<string name="inventory_succeeded_str">
-		Salvato nell&apos;inventario.
+		Salvato nell'inventario.
 	</string>
 	<string name="local_succeeded_str">
 		Salvato sul computer.
@@ -43,35 +43,35 @@
 		Invio e-mail non riuscito.
 	</string>
 	<string name="inventory_failed_str">
-		Non salvato nell&apos;inventario.
+		Non salvato nell'inventario.
 	</string>
 	<string name="local_failed_str">
 		Non salvato sul computer.
 	</string>
-	<button label="AGGIORNA" name="new_snapshot_btn"/>
+	<button label="AGGIORNA" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
 		<text name="layer_type_label">
 			Cattura:
 		</text>
-		<combo_box label="Layer dell&apos;immagine" name="layer_types">
-			<combo_box.item label="Colori" name="Colors"/>
-			<combo_box.item label="Profondità" name="Depth"/>
+		<combo_box label="Layer dell'immagine" name="layer_types">
+			<combo_box.item label="Colori" name="Colors" />
+			<combo_box.item label="Profondità" name="Depth" />
 		</combo_box>
-		<check_box label="Interfaccia" name="ui_check"/>
-		<check_box label="HUD" name="hud_check"/>
-		<check_box label="Congela il frame (tutto schermo)" name="freeze_frame_check"/>
-		<check_box label="Aggiornamento automatico" name="auto_snapshot_check"/>
+		<check_box label="Interfaccia" name="ui_check" />
+		<check_box label="HUD" name="hud_check" />
+		<check_box label="Congela il frame (tutto schermo)" name="freeze_frame_check" />
+		<check_box label="Aggiornamento automatico" name="auto_snapshot_check" />
 		<text name="filter_list_label">
 			Filtro:
 		</text>
 		<combo_box name="filters_combobox" tool_tip="Filtri immagini">
-			<combo_box.item label="Nessun filtro" name="NoFilter"/>
+			<combo_box.item label="Nessun filtro" name="NoFilter" />
 		</combo_box>
-	</panel>
+	<check_box name="guide_center_check" label="Centro" tool_tip="Mirino centrale" /><check_box name="balance_check" label="Saldo L$" /><check_box name="no_post_check" label="Senza post-elaborazione" /><text name="guides_label">Guide:</text><check_box name="guide_thirds_check" label="Terzi" tool_tip="Griglia della regola dei terzi" /><check_box name="guide_golden_check" label="Aurea" tool_tip="Griglia della sezione aurea (phi)" /><check_box name="guide_diagonals_check" label="Diagonali" tool_tip="Linee diagonali da angolo ad angolo" /><check_box name="guide_safe_169_check" label="16:9 sicuro" tool_tip="Cornice dell'area sicura 16:9" /><check_box name="guide_safe_43_check" label="4:3 sicuro" tool_tip="Cornice dell'area sicura 4:3" /><check_box name="guide_safe_11_check" label="1:1 sicuro" tool_tip="Cornice dell'area sicura 1:1 (quadrata)" /><slider name="guide_opacity_slider" label="Opacità" /></panel>
 	<text name="image_res_text">
 		[WIDTH] px (larghezza) x [HEIGHT] px (altezza)
 	</text>
 	<text name="file_size_label">
 		[SIZE] KB
 	</text>
-</floater>
+<panel name="succeeded_panel" /><panel name="failed_panel" /><text name="360_label">Scatta un'istantanea a 360°</text></floater>

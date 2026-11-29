@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 #include "llpanelmaininventory.h"
 
+#include "kvinventoryfinder.h"
 #include "llagent.h"
 #include "llagentbenefits.h"
 #include "llagentcamera.h"
@@ -120,6 +121,7 @@ private:
     LLCheckBoxCtrl* mCheckSinceLogoff{ nullptr };
 
     LLRadioGroup* mRadioDateSearchDirection{ nullptr };
+    LLHandle<LLView> mFinderView;   // [S24] only the S24 XML has it
 };
 
 ///----------------------------------------------------------------------------
@@ -336,7 +338,38 @@ bool LLPanelMainInventory::postBuild()
     // Trigger callback for focus received so we can deselect items in inbox/outbox
     LLFocusableElement::setFocusReceivedCallback(boost::bind(&LLPanelMainInventory::onFocusReceived, this));
 
+    mKVWindow = (findChild<LLView>("kv_inventory_chrome", false) != nullptr);
+
     return true;
+}
+
+// S24: the tab colour is the selection colour of that tab's list; re-applied every frame because the single folder list
+// rebuilds its folder view when the folder changes
+void LLPanelMainInventory::applyKVRowStyle()
+{
+    static const S32 kRowHeights[3] = { 20, 26, 32 };
+    const S32 height = kRowHeights[llclamp(gSavedSettings.getS32("KVInventoryRowDensity"), 0, 2)];
+    auto set = [height](LLInventoryPanel* panel, U32 rgb)
+    {
+        LLFolderView* root = panel ? panel->getRootFolder() : nullptr;
+        if (root)
+        {
+            root->setKVStyle(true, height, LLColor4(((rgb >> 16) & 0xFF) / 255.f, ((rgb >> 8) & 0xFF) / 255.f, (rgb & 0xFF) / 255.f, 1.f));
+        }
+    };
+    set(mAllItemsPanel, 0x5AD1FF);
+    set(mRecentPanel, 0xFF6AC8);
+    set(mWornItemsPanel, 0x3DDC97);
+    set(mFavoritesPanel, 0xFFB454);
+    set(mCombinationInventoryPanel, 0x5AD1FF);
+    if (mInboxPanel)
+    {
+        mInboxPanel->applyKVRowStyle();
+    }
+    if (mCombinationGalleryPanel)
+    {
+        mCombinationGalleryPanel->setKVStyle(true);
+    }
 }
 
 // Destroys the object
@@ -985,6 +1018,10 @@ void LLPanelMainInventory::setFocusOnFilterEditor()
 // virtual
 void LLPanelMainInventory::draw()
 {
+    if (mKVWindow)
+    {
+        applyKVRowStyle();
+    }
     if (mActivePanel && mFilterEditor)
     {
         mFilterEditor->setText(mFilterSubString);
@@ -1180,7 +1217,8 @@ LLFloaterInventoryFinder::LLFloaterInventoryFinder(LLPanelMainInventory* invento
     mPanelMainInventory(inventory_view),
     mFilter(&inventory_view->getPanel()->getFilter())
 {
-    buildFromFile("floater_inventory_view_finder.xml");
+    // [S24] the S24 Filters window is one custom-drawn view over the same controls
+    buildFromFile(gSavedSettings.getBOOL("KVInventoryNew") ? "floater_inventory_view_finder_kv.xml" : "floater_inventory_view_finder.xml");
     updateElementsFromFilter();
 }
 
@@ -1191,6 +1229,15 @@ bool LLFloaterInventoryFinder::postBuild()
 
     childSetAction("All", [this](LLUICtrl*, const LLSD&) { selectAllTypes(); });
     childSetAction("None", [this](LLUICtrl*, const LLSD&) { selectNoTypes(); });
+    // [S24] the S24 window's Reset: the same as the Reset Filters entry, then the controls follow the filter
+    if (LLButton* reset = findChild<LLButton>("KVReset"))
+    {
+        reset->setCommitCallback([this](LLUICtrl*, const LLSD&)
+        {
+            mPanelMainInventory->resetFilters();
+            updateElementsFromFilter();
+        });
+    }
 
     mSpinSinceHours = getChild<LLSpinCtrl>("spin_hours_ago");
     mSpinSinceHours->setCommitCallback([this](LLUICtrl*, const LLSD&) { onTimeAgo(); });
@@ -1222,6 +1269,9 @@ bool LLFloaterInventoryFinder::postBuild()
     mRadioDateSearchDirection = getChild<LLRadioGroup>("date_search_direction");
 
     childSetAction("Close", [this](LLUICtrl*, const LLSD&) { onCloseBtn(); });
+
+    // [S24] looked up once: the XML is built once, so a classic window never gains one
+    if (KVFinderView* view = findChild<KVFinderView>("finder_view")) { mFinderView = static_cast<LLView*>(view)->getHandle(); }
 
     updateElementsFromFilter();
 
@@ -1310,6 +1360,21 @@ void LLFloaterInventoryFinder::updateElementsFromFilter()
 
 void LLFloaterInventoryFinder::draw()
 {
+    // [S24] the S24 window is as big as its view wants
+    // a minimised window keeps its bar: sizing it to the view would stretch the bar back out
+    KVFinderView* view = static_cast<KVFinderView*>(mFinderView.get());
+    if (view && !isMinimized())
+    {
+        const S32 want_h = 22 + view->desiredHeight();
+        const S32 want_w = view->desiredWidth();
+        if (getRect().getHeight() != want_h || getRect().getWidth() != want_w)
+        {
+            const S32 old_height = getRect().getHeight();
+            reshape(want_w, want_h);
+            translate(0, old_height - getRect().getHeight());
+        }
+    }
+
     U64 filter = 0xffffffffffffffffULL;
     bool filtered_by_all_types = true;
 
@@ -2731,6 +2796,74 @@ LLInventoryFilter& LLPanelMainInventory::getCurrentFilter()
     else
     {
         return mActivePanel->getFilter();
+    }
+}
+
+S32 LLPanelMainInventory::getKVTab() const
+{
+    if (mSingleFolderMode) { return -1; }
+    const LLPanel* p = mFilterTabs->getCurrentPanel();
+    if (p == mAllItemsPanel) { return 0; }
+    if (p == mRecentPanel) { return 1; }
+    if (p == mWornItemsPanel) { return 2; }
+    if (p == mFavoritesPanel) { return 3; }
+    return -1;
+}
+
+void LLPanelMainInventory::selectKVTab(S32 tab)
+{
+    if (mSingleFolderMode) { return; }
+    LLPanel* p = tab == 0 ? (LLPanel*)mAllItemsPanel : tab == 1 ? (LLPanel*)mRecentPanel
+        : tab == 2 ? (LLPanel*)mWornItemsPanel : tab == 3 ? (LLPanel*)mFavoritesPanel : nullptr;
+    if (p) { mFilterTabs->selectTabPanel(p); }
+}
+
+S32 LLPanelMainInventory::getKVSearchType()
+{
+    LLInventoryFilter::ESearchType t = (mSingleFolderMode && (isGalleryViewMode() || isCombinationViewMode()))
+        ? mCombinationGalleryPanel->getSearchType() : getActivePanel()->getSearchType();
+    switch (t)
+    {
+    case LLInventoryFilter::SEARCHTYPE_DESCRIPTION: return 1;
+    case LLInventoryFilter::SEARCHTYPE_CREATOR: return 2;
+    case LLInventoryFilter::SEARCHTYPE_UUID: return 3;
+    default: return 0;
+    }
+}
+
+void LLPanelMainInventory::cycleKVSearchType()
+{
+    static const LLInventoryFilter::ESearchType kOrder[4] = { LLInventoryFilter::SEARCHTYPE_NAME,
+        LLInventoryFilter::SEARCHTYPE_DESCRIPTION, LLInventoryFilter::SEARCHTYPE_CREATOR, LLInventoryFilter::SEARCHTYPE_UUID };
+    setSearchType(kOrder[(getKVSearchType() + 1) % 4]);
+    updateSearchTypeCombo();
+}
+
+U64 LLPanelMainInventory::getKVTypeMask()
+{
+    return getCurrentFilter().getFilterObjectTypes();
+}
+
+void LLPanelMainInventory::setKVTypeMask(U64 mask)
+{
+    // same rules as the filter window: folders are left out of a narrowed filter unless it is a date filter
+    const bool all_types = (mask == 0xffffffffffffffffULL);
+    if (!all_types && !(getPanel()->getFilter().getFilterTypes() & LLInventoryFilter::FILTERTYPE_DATE))
+    {
+        mask &= ~(1ULL << LLInventoryType::IT_CATEGORY);
+    }
+    const bool gallery_only = mSingleFolderMode && isGalleryViewMode();
+    if (gallery_only || (mSingleFolderMode && isCombinationViewMode()))
+    {
+        mCombinationGalleryPanel->getFilter().setFilterObjectTypes(mask);
+    }
+    if (!gallery_only)
+    {
+        getPanel()->setFilterTypes(mask);
+    }
+    if (LLFloaterInventoryFinder* finder = getFinder())
+    {
+        finder->updateElementsFromFilter();
     }
 }
 

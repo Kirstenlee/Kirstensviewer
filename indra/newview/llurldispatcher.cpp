@@ -24,6 +24,7 @@
  * $/LicenseInfo$
  */
 #include "llviewerprecompiledheaders.h"
+#include "kvplaces.h"
 
 #include "llurldispatcher.h"
 
@@ -278,7 +279,7 @@ void LLURLDispatcherImpl::regionHandleCallback(U64 region_handle, const LLSLURL&
         key["y"] = global_pos.mdV[VY];
         key["z"] = global_pos.mdV[VZ];
 
-        LLFloaterSidePanelContainer::showPanel("places", key);
+        LLFloaterKVPlaces::showProfile(key);
     }
 }
 

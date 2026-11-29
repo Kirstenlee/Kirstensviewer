@@ -29,6 +29,8 @@
 #include "llfloatertools.h"
 
 #include "llfontdx.h"
+#include "kvbuild.h"
+#include "kvscreenpick.h"
 #include "llcoord.h"
 //#include "llgl.h"
 
@@ -314,6 +316,11 @@ bool    LLFloaterTools::postBuild()
 
     sShowObjectCost = gSavedSettings.getBOOL("ShowObjectRenderingCost");
 
+    // [S24] the redrawn frame places the tabs and land page, so this comes after both exist
+    mBuildView = getChild<KVBuildView>("build_view");
+    mBuildView->arrange(this);
+    setTitle(std::string("S24 Build Tools"));
+
     return true;
 }
 
@@ -576,6 +583,20 @@ void LLFloaterTools::draw()
 
     //  mCheckSelectIndividual->set(gSavedSettings.getBOOL("EditLinkedParts"));
     LLFloater::draw();
+    if (mBuildView) { mBuildView->drawOverlay(); }
+}
+
+// [S24] the Select list lies over the tabs, so it is offered the mouse before they are
+bool LLFloaterTools::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    if (mBuildView && !isMinimized() && mBuildView->overlayMouseDown(x, y)) { return true; }
+    return LLFloater::handleMouseDown(x, y, mask);
+}
+
+bool LLFloaterTools::handleHover(S32 x, S32 y, MASK mask)
+{
+    if (mBuildView) { mBuildView->overlayHover(x, y); }
+    return LLFloater::handleHover(x, y, mask);
 }
 
 void LLFloaterTools::dirty()
@@ -679,7 +700,8 @@ void LLFloaterTools::updatePopup(LLCoordYUp center, MASK mask)
                         tool == LLToolCompScale::getInstance() ||
                         tool == LLToolFace::getInstance() ||
                         tool == LLToolIndividual::getInstance() ||
-                        tool == LLToolPipette::getInstance();
+                        tool == LLToolPipette::getInstance() ||
+                        tool == KVScreenPick::getInstance();
 
     mBtnEdit    ->setToggleState( edit_visible );
     mRadioGroupEdit->setVisible( edit_visible );
@@ -893,6 +915,7 @@ void LLFloaterTools::onOpen(const LLSD& key)
 // virtual
 void LLFloaterTools::onClose(bool app_quitting)
 {
+    if (mBuildView) { mBuildView->closeOverlay(); }
     mTab->setVisible(false);
 
     LLViewerJoystick::getInstance()->moveAvatar(false);

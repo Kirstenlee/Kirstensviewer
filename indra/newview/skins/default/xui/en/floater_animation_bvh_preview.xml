@@ -462,7 +462,7 @@ Maximum animation length is [MAX_LENGTH] seconds.
      left="10"
      max_val="10"
      name="ease_in_time"
-     tool_tip="Amount of time (in seconds) over which animations blends in"
+     tool_tip="Amount of time (in seconds) over which animations blend in"
      top_pad="10"
      width="210" />
     <spinner
@@ -476,7 +476,7 @@ Maximum animation length is [MAX_LENGTH] seconds.
      top_pad="0"
      max_val="10"
      name="ease_out_time"
-     tool_tip="Amount of time (in seconds) over which animations blends out"
+     tool_tip="Amount of time (in seconds) over which animations blend out"
      width="210" />
     <button
      follows="top|right"

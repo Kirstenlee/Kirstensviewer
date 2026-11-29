@@ -407,20 +407,21 @@ void LLFloaterBvhPreview::draw()
 
         gDX.getTexUnit(0)->bind(mAnimPreview);
 
+        // [S24] V flipped: dynamic textures land mirrored (see LLViewerDynamicTexture::preRender)
         gDX.begin(LLRender::TRIANGLES);
         {
-            gDX.texCoord2f(0.f, 1.f);
-            gDX.vertex2i(PREVIEW_HPAD, PREVIEW_TEXTURE_HEIGHT + PREVIEW_VPAD);
             gDX.texCoord2f(0.f, 0.f);
+            gDX.vertex2i(PREVIEW_HPAD, PREVIEW_TEXTURE_HEIGHT + PREVIEW_VPAD);
+            gDX.texCoord2f(0.f, 1.f);
             gDX.vertex2i(PREVIEW_HPAD, PREVIEW_HPAD + PREF_BUTTON_HEIGHT + PREVIEW_HPAD);
-            gDX.texCoord2f(1.f, 0.f);
+            gDX.texCoord2f(1.f, 1.f);
             gDX.vertex2i(r.getWidth() - PREVIEW_HPAD, PREVIEW_HPAD + PREF_BUTTON_HEIGHT + PREVIEW_HPAD);
 
-            gDX.texCoord2f(0.f, 1.f);
+            gDX.texCoord2f(0.f, 0.f);
             gDX.vertex2i(PREVIEW_HPAD, PREVIEW_TEXTURE_HEIGHT + PREVIEW_VPAD);
-            gDX.texCoord2f(1.f, 0.f);
-            gDX.vertex2i(r.getWidth() - PREVIEW_HPAD, PREVIEW_HPAD + PREF_BUTTON_HEIGHT + PREVIEW_HPAD);
             gDX.texCoord2f(1.f, 1.f);
+            gDX.vertex2i(r.getWidth() - PREVIEW_HPAD, PREVIEW_HPAD + PREF_BUTTON_HEIGHT + PREVIEW_HPAD);
+            gDX.texCoord2f(1.f, 0.f);
             gDX.vertex2i(r.getWidth() - PREVIEW_HPAD, PREVIEW_TEXTURE_HEIGHT + PREVIEW_VPAD);
         }
         gDX.end();

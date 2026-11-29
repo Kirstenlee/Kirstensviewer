@@ -36,6 +36,7 @@
 #include "lluuid.h"
 #include "llframetimer.h"
 //#include "llnotificationsutil.h"
+#include <functional>
 #include <set>
 #include <boost/signals2.hpp>
 
@@ -274,6 +275,8 @@ public:
     void            addDependentFloater(LLHandle<LLFloater> dependent_handle, bool reposition = true, bool resize = false);
     LLFloater*      getDependee() { return (LLFloater*)mDependeeHandle.get(); }
     void            removeDependentFloater(LLFloater* dependent);
+    // [S24] shuts every floater opened from this one
+    void            closeDependentFloaters();
     void            fitWithDependentsOnScreen(const LLRect& left, const LLRect& bottom, const LLRect& right, const LLRect& constraint, S32 min_overlap_pixels);
     bool            isMinimized() const             { return mMinimized; }
     /// isShown() differs from getVisible() in that isShown() also considers
@@ -307,6 +310,14 @@ public:
     S32             getMinWidth() const{ return mMinWidth; }
     S32             getMinHeight() const{ return mMinHeight; }
     S32             getHeaderHeight() const { return mHeaderHeight; }
+
+    // S24 glass: a floater whose body is drawn by an S24 view draws only its title bar itself, and the body is see-through
+    // by the Window opacity settings (active and inactive) times KVWindowGlass. The S24 views mark their floater while they draw.
+    void            setKVGlass(bool on) { mKVGlass = on; }
+    bool            isKVGlass() const { return mKVGlass; }
+    // the alpha the S24 views draw their ground with while a glass floater draws its children (1 otherwise)
+    static F32      sKVGlassAlpha;
+    static LLFloater* sDrawingFloater;
 
     virtual bool    handleMouseDown(S32 x, S32 y, MASK mask);
     virtual bool    handleMouseUp(S32 x, S32 y, MASK mask);
@@ -366,6 +377,7 @@ public:
 	static void		closeFrontmostFloater();
 
     static bool     isQuitRequested() { return sQuitting; }
+    static void     setQuitRequested() { sQuitting = true; } // [S24] stops visibility being saved from here on
 
 //	LLNotification::Params contextualNotification(const std::string& name) 
 //	{ 
@@ -379,6 +391,8 @@ public:
 	static void     onClickDock(LLFloater* floater);
 	static void		onClickHelp(LLFloater* floater);
 
+	// [S24] asked first when a floater is opened; true means the floater lives in a pop-out window and must not be shown here
+	static std::function<bool(LLFloater*)> sPopoutOpenFilter;
 	static void		setFloaterHost(LLMultiFloater* hostp) {sHostp = hostp; }
 	static LLMultiFloater* getFloaterHost() {return sHostp; }
 
@@ -514,6 +528,7 @@ private:
     S32             mMinWidth;
     S32             mMinHeight;
     S32             mHeaderHeight;      // height in pixels of header for title, drag bar
+    bool            mKVGlass = false;
     S32             mLegacyHeaderHeight;// HACK see initFloaterXML()
 
     bool            mMinimized;

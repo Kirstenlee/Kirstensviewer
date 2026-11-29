@@ -25,6 +25,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvchat.h"
+#include "llchathistory.h"
 
 #include "llfloaterimsession.h"
 
@@ -186,6 +188,10 @@ void LLFloaterIMSession::newIMCallback(const LLSD& data)
         if (floater && floater->isInVisibleChain())
         {
             floater->updateMessages();
+        }
+        else if (floater && data["from_id"].asUUID() != gAgentID)
+        {
+            floater->mKvMissed = true;
         }
     }
 }
@@ -744,8 +750,9 @@ bool LLFloaterIMSession::getVisible()
         else
         {
         // getVisible() returns true when Tabbed IM window is minimized.
+            // [S24] or popped out, which is still on view
             visible = is_active && !im_container->isMinimized()
-                        && im_container->getVisible();
+                        && (im_container->getVisible() || im_container->isHostedElsewhere());
         }
     }
     else
@@ -832,6 +839,13 @@ void LLFloaterIMSession::updateMessages()
     // we shouldn't reset unread message counters if IM floater doesn't have focus
     LLIMModel::instance().getMessages(
             mSessionID, messages, mLastMessageIndex + 1, hasFocus());
+
+    // [S24] a line where reading stopped, ahead of what arrived unseen (not before the first thing ever shown)
+    if (kvchat::enabled() && mKvMissed && !messages.empty() && mLastMessageIndex >= 0 && mChatHistory)
+    {
+        mChatHistory->kvAddMarker("----------  NEW SINCE YOU LAST LOOKED  ----------");
+    }
+    mKvMissed = mKvMissed && messages.empty();
 
     if (messages.size())
     {
@@ -1373,4 +1387,10 @@ void LLFloaterIMSession::onIMChicletCreated( const LLUUID& session_id )
 boost::signals2::connection LLFloaterIMSession::setIMFloaterShowedCallback(const floater_showed_signal_t::slot_type& cb)
 {
     return LLFloaterIMSession::sIMFloaterShowedSignal.connect(cb);
+}
+
+void LLFloaterIMSession::kvSend()
+{
+    sendMsgFromInputEditor();
+    setTyping(false);
 }

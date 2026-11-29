@@ -125,6 +125,8 @@ public:
 	void				onLineDownBtnPressed(const LLSD& data);
 
 	S32					getThickness() const { return mThickness; }
+	// S24: thin track, accent thumb, drawn arrows; the arrow buttons stay and work
+	void				setKVStyle(bool on);
 	void				setThickness(S32 thickness);
 
 private:
@@ -162,6 +164,7 @@ private:
 
 	S32					mThickness;
 
+    bool                mKVStyle = false;
     LLButton*           mLineUpBtn = nullptr;
     LLButton*           mLineDownBtn = nullptr;
 };

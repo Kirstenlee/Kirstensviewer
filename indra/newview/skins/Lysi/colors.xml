@@ -1050,4 +1050,10 @@
   <color
     name="MentionFlashBgColor"
     value="1 0.8 0 0.5" />
+
+	<!-- [S24] not a colour: the hue this skin's pictures are painted in (red), how near to it counts fully (green) and
+	     where it stops counting (blue), as fractions of the colour wheel. The theme tints only these (lluihueshift.cpp) -->
+	<color
+		name="KVSkinArtHue"
+		value="0.1528 0.0278 0.0500 1" />
 </colors>

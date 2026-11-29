@@ -15,12 +15,12 @@
             <filter_editor label="Filtruj Szafę" name="inventory search editor" />
             <menu_button tool_tip="Pokaż dodatkowe opcje" name="options_gear_btn" />
             <button name="add_btn" tool_tip="Dodaj nowy obiekt" />
-        </layout_panel>
-    </layout_stack>
+        <combo_box name="search_type" tool_tip="Szukaj wg"><item name="Name" label="Nazwa" /><item name="Description" label="Opis" /><item name="Creator" label="Twórca" /><item name="UUID" label="UUID" /></combo_box><menu_button name="options_visibility_btn" tool_tip="Opcje widoczności wyszukiwania" /><menu_button name="view_btn" tool_tip="Opcje widoku i sortowania" /><button name="view_mode_btn" tool_tip="Przełącz widok" /></layout_panel>
+    <layout_panel name="nav_buttons"><button name="back_btn" tool_tip="Wstecz" /><button name="forward_btn" tool_tip="Do przodu" /><button name="up_btn" tool_tip="Poziom wyżej" /></layout_panel></layout_stack>
     <panel name="default_inventory_panel">
         <tab_container name="inventory filter tabs">
             <inventory_panel label="MOJA SZAFA" name="All Items" />
             <recent_inventory_panel label="OSTATNIE" name="Recent Items" />
-        </tab_container>
+        <inventory_panel name="Worn Items" label="ZAŁOŻONE" /><favorites_inventory_panel name="Favorites" label="ULUBIONE" /></tab_container>
     </panel>
-</panel>
+<panel.string name="ItemcountUnknown">Pobrano przedmiotów: [ITEM_COUNT], folderów: [CATEGORY_COUNT] [FILTER]</panel.string></panel>

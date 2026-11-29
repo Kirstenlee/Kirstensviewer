@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="worldmap" title="MAPA-MÚNDI">
 	<panel name="layout_panel_1">
 		<text name="events_label">
@@ -6,19 +6,19 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_2">
-		<button font="SansSerifSmall" label="Mostra minha localização" label_selected="Mostra minha localização" left_delta="91" name="Show My Location" tool_tip="Centrar o mapa na localização do meu avatar"/>
+		<button font="SansSerifSmall" label="Mostra minha localização" label_selected="Mostra minha localização" left_delta="91" name="Show My Location" tool_tip="Centrar o mapa na localização do meu avatar" />
 		<text name="me_label">
 			Eu
 		</text>
-		<check_box label="Residente" name="people_chk"/>
+		<check_box label="Residente" name="people_chk" />
 		<text name="person_label">
 			Pessoa
 		</text>
-		<check_box label="Infohub" name="infohub_chk"/>
+		<check_box label="Infohub" name="infohub_chk" />
 		<text name="infohub_label">
 			Infohub
 		</text>
-		<check_box label="Terra à Venda" name="land_for_sale_chk"/>
+		<check_box label="Terra à Venda" name="land_for_sale_chk" />
 		<text name="land_sale_label">
 			Terreno à venda
 		</text>
@@ -28,22 +28,22 @@
 		<text name="by_owner_label">
 			pelo dono
 		</text>
-		<button label="Voltar ao meu início" label_selected="Voltar ao meu início" name="Go Home" tool_tip="Teletransportar para meu início"/>
+		<button label="Voltar ao meu início" label_selected="Voltar ao meu início" name="Go Home" tool_tip="Teletransportar para meu início" />
 		<text name="Home_label">
 			Início
 		</text>
 		<text name="events_label">
 			Eventos:
 		</text>
-		<check_box label="PG" name="event_chk"/>
+		<check_box label="PG" name="event_chk" />
 		<text name="pg_label">
 			Geral
 		</text>
-		<check_box initial_value="true" label="Mature" name="events_mature_chk"/>
+		<check_box initial_value="true" label="Mature" name="events_mature_chk" />
 		<text name="events_mature_label">
 			Moderado
 		</text>
-		<check_box label="Adult" name="events_adult_chk"/>
+		<check_box label="Adult" name="events_adult_chk" />
 		<text name="events_adult_label">
 			Adulto
 		</text>
@@ -55,20 +55,20 @@
 	</panel>
 	<panel name="layout_panel_4">
 		<combo_box label="Amigos online" name="friend combo" tool_tip="Mostrar amigos no mapa">
-			<combo_box.item label="Amigos conectados" name="item1"/>
+			<combo_box.item label="Amigos conectados" name="item1" />
 		</combo_box>
 		<combo_box label="Meus marcos" name="landmark combo" tool_tip="Mostrar marco no mapa">
-			<combo_box.item label="Meus marcos" name="item1"/>
+			<combo_box.item label="Meus marcos" name="item1" />
 		</combo_box>
-		<search_editor label="Regiões por nome" name="location" tool_tip="Digite o nome da região"/>
-		<button label="Buscar" name="DoSearch" tool_tip="Buscar região"/>
-		<button name="Clear" tool_tip="Limpar linhas e redefinir mapa"/>
+		<search_editor label="Regiões por nome" name="location" tool_tip="Digite o nome da região" />
+		<button label="Buscar" name="DoSearch" tool_tip="Buscar região" />
+		<button name="Clear" tool_tip="Limpar linhas e redefinir mapa" />
 		<text name="events_label">
 			Local:
 		</text>
-		<button font="SansSerifSmall" label="Teletransportar" label_selected="Teletransporte" name="Teleport" tool_tip="Teletransportar para o lugar selecionado"/>
-		<button font="SansSerifSmall" label="Copiar SLurl" name="copy_slurl" tool_tip="Copia a localização atual como um SLurl para usar na web."/>
-		<button font="SansSerifSmall" label="Mostrar seleção" label_selected="Mostrar Destino" left_delta="91" name="Show Destination" tool_tip="Centrar mapa no local selecionado" width="135"/>
+		<button font="SansSerifSmall" label="Teletransportar" label_selected="Teletransporte" name="Teleport" tool_tip="Teletransportar para o lugar selecionado" />
+		<button font="SansSerifSmall" label="Copiar SLurl" name="copy_slurl" tool_tip="Copia a localização atual como um SLurl para usar na web." />
+		<button font="SansSerifSmall" label="Mostrar seleção" label_selected="Mostrar Destino" left_delta="91" name="Show Destination" tool_tip="Centrar mapa no local selecionado" width="135" />
 	</panel>
 	<panel name="layout_panel_5">
 		<text name="zoom_label">
@@ -76,6 +76,6 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_6">
-		<slider label="Zoom" name="zoom slider"/>
+		<slider label="Zoom" name="zoom slider" />
 	</panel>
-</floater>
+<layout_stack name="floater_map_stack"><layout_panel name="controls_lp"><panel name="layout_panel_2"><text name="person_label">Pessoa</text><button name="Go Home" tool_tip="Teletransportar para meu início" /><text name="Home_label">Início</text><text name="pg_label">Geral</text><text name="events_mature_label">Moderado</text><text name="events_adult_label">Adulto</text><button name="Show My Location" tool_tip="Centralizar o mapa no local do meu avatar" /><text name="me_label">Eu</text><text name="infohub_label">Infohub</text><text name="land_sale_label">Terreno à venda</text><text name="auction_label">leilão de terreno</text><text name="by_owner_label">pelo dono</text><text name="grid_coords_label">Mostrar coordenadas do mapa do grid</text><text name="events_label">Eventos:</text></panel><panel name="layout_panel_7"><button name="Teleport" label="Teletransportar" tool_tip="Teletransportar para o local selecionado" /><button name="copy_slurl" label="Copiar SLurl" tool_tip="Copia o local atual como SLurl para usar na web." /><text name="events_label">Localização:</text><button name="Show Destination" label="Mostrar seleção" tool_tip="Centralizar o mapa no local selecionado" /></panel><panel name="layout_panel_1"><text name="events_label">Legenda</text></panel><panel name="layout_panel_3"><text name="find_on_map_label">Buscar no mapa</text></panel><panel name="layout_panel_4"><combo_box name="friend combo" label="Amigos conectados" tool_tip="Mostrar amigos no mapa"><combo_box.item name="item1" label="Meus amigos conectados" /></combo_box><combo_box name="landmark combo" label="Meus landmarks" tool_tip="Landmark a mostrar no mapa"><combo_box.item name="item1" label="Meus landmarks" /></combo_box><search_editor name="location" label="Regiões por nome" tool_tip="Digite o nome de uma região" /><button name="DoSearch" label="Buscar" tool_tip="Buscar região" /><button name="Clear" tool_tip="Limpar linhas de rastreamento e redefinir o mapa" /></panel><panel name="layout_panel_5"><text name="zoom_label">Zoom</text></panel></layout_panel><layout_panel name="map_lp"><panel name="expand_btn_panel" tool_tip="Ocultar controles do mapa"><icon name="expand_collapse_icon" tool_tip="Ocultar controles do mapa" /></panel></layout_panel></layout_stack><string name="UnnamedParcel">(Lote sem nome)</string></floater>

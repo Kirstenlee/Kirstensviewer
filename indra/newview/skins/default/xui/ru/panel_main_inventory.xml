@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Вещи" name="main inventory panel">
 	<panel.string name="ItemcountFetching">
 		Выборка [ITEM_COUNT] предметов и [CATEGORY_COUNT] папок ... [FILTER]
@@ -15,22 +15,22 @@
 	</text>
     <layout_stack name="top_stack">
         <layout_panel name="filter_layout_panel">
-            <combo_box name="search_type">
-                <item label="Название" name="Name" value="search_by_name"/>
-                <item label="Создатель" name="Creator" value="search_by_creator"/>
-                <item label="Описание" name="Description" value="search_by_description"/>
-                <item label="УУИд" name="UUID" value="search_by_UUID"/>
+            <combo_box name="search_type" tool_tip="Искать по">
+                <item label="Название" name="Name" value="search_by_name" />
+                <item label="Создатель" name="Creator" value="search_by_creator" />
+                <item label="Описание" name="Description" value="search_by_description" />
+                <item label="УУИд" name="UUID" value="search_by_UUID" />
             </combo_box>
-            <filter_editor label="Введите текст поиска" name="inventory search editor"/>
-            <menu_button name="options_gear_btn" tool_tip="Показать дополнительные параметры"/>
-            <button name="add_btn" tool_tip="Добавить новую вещь"/>
-        </layout_panel>
-    </layout_stack>
+            <filter_editor label="Введите текст поиска" name="inventory search editor" />
+            <menu_button name="options_gear_btn" tool_tip="Показать дополнительные параметры" />
+            <button name="add_btn" tool_tip="Добавить новую вещь" />
+        <menu_button name="options_visibility_btn" tool_tip="Параметры видимости поиска" /><menu_button name="view_btn" tool_tip="Параметры вида и сортировки" /><button name="view_mode_btn" tool_tip="Переключить вид" /></layout_panel>
+    <layout_panel name="nav_buttons"><button name="back_btn" tool_tip="Назад" /><button name="forward_btn" tool_tip="Вперед" /><button name="up_btn" tool_tip="На уровень выше" /></layout_panel></layout_stack>
     <panel name="default_inventory_panel">
         <tab_container name="inventory filter tabs">
-            <inventory_panel label="МОЙ ИНВЕНТАРЬ" name="All Items"/>
-            <recent_inventory_panel label="НЕДАВНИЕ" name="Recent Items"/>
-            <inventory_panel label="НОСИМОЕ" name="Worn Items"/>
-        </tab_container>
+            <inventory_panel label="МОЙ ИНВЕНТАРЬ" name="All Items" />
+            <recent_inventory_panel label="НЕДАВНИЕ" name="Recent Items" />
+            <inventory_panel label="НОСИМОЕ" name="Worn Items" />
+        <favorites_inventory_panel name="Favorites" label="ИЗБРАННОЕ" /></tab_container>
     </panel>
 </panel>

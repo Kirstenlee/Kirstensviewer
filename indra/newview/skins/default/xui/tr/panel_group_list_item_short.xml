@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="group_list_item">
-	<text name="group_name" value="Bilinmiyor"/>
-	<button name="info_btn" tool_tip="Ek bilgi"/>
-	<button name="profile_btn" tool_tip="Profili görüntüle"/>
-</panel>
+	<text name="group_name" value="Bilinmiyor" />
+	<button name="info_btn" tool_tip="Ek bilgi" />
+	<button name="profile_btn" tool_tip="Profili görüntüle" />
+<button name="notices_btn" tool_tip="Grup Bildirimleri" /><button name="visibility_hide_btn" tool_tip="Grubu profilimde gizle" /><button name="visibility_show_btn" tool_tip="Grubu profilimde göster" /></panel>

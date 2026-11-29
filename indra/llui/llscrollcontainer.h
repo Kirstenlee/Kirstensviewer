@@ -101,6 +101,7 @@ public:
     void            goToTop();
     void            goToBottom();
     bool            isAtTop() const { return mScrollbar[VERTICAL]->isAtBeginning(); }
+    void            setKVStyle(bool on) { mScrollbar[VERTICAL]->setKVStyle(on); mScrollbar[HORIZONTAL]->setKVStyle(on); }
     bool            isAtBottom() const { return mScrollbar[VERTICAL]->isAtEnd(); }
     S32             getDocPosVertical() const { return mScrollbar[VERTICAL]->getDocPos(); }
     S32             getDocPosHorizontal() const { return mScrollbar[HORIZONTAL]->getDocPos(); }

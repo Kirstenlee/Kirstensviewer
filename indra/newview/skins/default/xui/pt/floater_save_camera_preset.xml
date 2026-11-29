@@ -1,7 +1,7 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="save_camera_preset" title="Salvar Predefinição de Câmera">
 	<radio_group name="radio_save_preset">
-		<radio_item name="replace_preset" label="Substituir uma predefinição"/>
-		<radio_item name="new_preset" label="Salvar como nova predefinição"/>
+		<radio_item name="replace_preset" label="Substituir uma predefinição" />
+		<radio_item name="new_preset" label="Salvar como nova predefinição" />
 	</radio_group>
-</floater>
+<string name="btn_label_save">Salvar</string><string name="btn_label_replace">Substituir</string><button name="save" label="Salvar" /><button name="cancel" label="Cancelar" /></floater>

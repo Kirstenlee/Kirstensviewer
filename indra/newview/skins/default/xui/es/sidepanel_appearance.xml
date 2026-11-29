@@ -1,15 +1,15 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Vestuarios" name="appearance panel">
-	<string name="No Outfit" value="No hay vestuario"/>
-	<string name="Unsaved Changes" value="Cambios sin guardar"/>
-	<string name="Now Wearing" value="Llevas puesto..."/>
-	<string name="Changing outfits" value="Cambiar de vestuario"/>
+	<string name="No Outfit" value="No hay vestuario" />
+	<string name="Unsaved Changes" value="Cambios sin guardar" />
+	<string name="Now Wearing" value="Llevas puesto..." />
+	<string name="Changing outfits" value="Cambiar de vestuario" />
 	<panel name="panel_currentlook">
-		<button label="F" name="editappearance_btn"/>
-		<button label="O" name="openoutfit_btn"/>
+		<button label="F" name="editappearance_btn" />
+		<button label="O" name="openoutfit_btn" />
 		<text name="currentlook_status">(Estado)</text>
-		<button label="" name="edit_outfit_btn" tool_tip="Editar este vestuario"/>
+		<button label="" name="edit_outfit_btn" tool_tip="Editar este vestuario" />
 		<text name="currentlook_name">MiAtuendo Con Un Nombre Muy Largo como ALCE</text>
 	</panel>
-	<filter_editor label="Filtrar los vestuarios" name="Filter"/>
-</panel>
+	<filter_editor label="Filtrar los vestuarios" name="Filter" />
+<layout_stack name="top_menu_panel"><layout_panel name="filter_panel"><filter_editor name="Filter" label="Filtrar vestuarios" /></layout_panel><layout_panel name="options_gear_btn_panel"><menu_button name="options_gear_btn" tool_tip="Mostrar más opciones" /></layout_panel><layout_panel name="options_sort_btn_panel"><menu_button name="sorting_menu_btn" tool_tip="Mostrar opciones de orden" /></layout_panel><layout_panel name="trash_btn_panel"><dnd_button name="trash_btn" tool_tip="Borrar el vestuario seleccionado" /></layout_panel></layout_stack></panel>

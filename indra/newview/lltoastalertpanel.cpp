@@ -34,6 +34,7 @@
 #include "llfontdx.h"
 #include "lltextbox.h"
 #include "llbutton.h"
+#include "llcheckboxctrl.h"
 #include "llkeyboard.h"
 #include "llfocusmgr.h"
 #include "lliconctrl.h"
@@ -45,6 +46,9 @@
 #include "lltransientfloatermgr.h"
 #include "llviewercontrol.h" // for gSavedSettings
 #include "llweb.h"
+
+#include "DXRender2DUtils.h"
+#include "kvuidraw.h"
 
 #include <boost/algorithm/string.hpp>
 
@@ -59,6 +63,85 @@ const F32 DEFAULT_BUTTON_DELAY = 0.5f;
 static const S32 VPAD = 16;
 static const S32 HPAD = 25;
 static const S32 BTN_HPAD = 8;
+
+// [S24] the S24 look of the small dialogs: the icon plate, the cut corners, the colours that follow DISP
+static const S32 ICON_SIZE = 30;
+static const S32 ICON_GAP = 12;
+static const S32 FRAME_RADIUS = 8;
+static const S32 PLATE_RADIUS = 6;
+static const S32 BTN_RADIUS = 4;
+static const LLColor4 kAlertBase(0.020f, 0.027f, 0.039f, 1.f);
+static const LLColor4 kAlertText(0.91f, 0.93f, 0.97f, 1.f);
+static const LLColor4 kAlertMute(0.37f, 0.42f, 0.49f, 1.f);
+
+// the corner points of a rounded rectangle, counter-clockwise from the bottom left
+static void alertRoundedPoints(const LLRect& r, S32 radius, std::vector<LLVector2>& pts, F32 inset = 0.f)
+{
+    const F32 rad = std::max(1.f, (F32)std::min(radius, std::min(r.getWidth(), r.getHeight()) / 2) - inset);
+    const int steps = 12;
+    // centre of each corner arc and the angle it starts at; an outline is drawn half a pixel inside the rectangle so that
+    // it covers exactly one row or column of pixels on every side
+    const F32 left = (F32)r.mLeft + inset, right = (F32)r.mRight - inset;
+    const F32 bottom = (F32)r.mBottom + inset, top = (F32)r.mTop - inset;
+    const F32 cx[4] = { left + rad, right - rad, right - rad, left + rad };
+    const F32 cy[4] = { bottom + rad, bottom + rad, top - rad, top - rad };
+    const F32 start[4] = { 180.f, 270.f, 0.f, 90.f };
+    pts.clear();
+    for (int c = 0; c < 4; ++c)
+    {
+        for (int i = 0; i <= steps; ++i)
+        {
+            const F32 ang = (start[c] + 90.f * (F32)i / (F32)steps) * 0.0174533f;
+            pts.push_back(LLVector2(cx[c] + rad * std::cos(ang), cy[c] + rad * std::sin(ang)));
+        }
+    }
+}
+
+// a rounded rectangle filled from one colour at the top to another at the bottom
+static void alertRoundedFill(const LLRect& r, S32 radius, const LLColor4& top, const LLColor4& bottom)
+{
+    std::vector<LLVector2> pts;
+    alertRoundedPoints(r, radius, pts);
+    const F32 h = (F32)std::max(1, r.getHeight());
+    auto colour = [&](F32 y) { return kvui::mix(bottom, top, std::clamp(((y - (F32)r.mBottom) / h), 0.f, 1.f)); };
+    const F32 cy = ((F32)r.mTop + (F32)r.mBottom) * 0.5f;
+    const F32 cx = ((F32)r.mLeft + (F32)r.mRight) * 0.5f;
+    gDX.begin(LLRender::TRIANGLES);
+    for (size_t i = 0; i < pts.size(); ++i)
+    {
+        const LLVector2& p0 = pts[i];
+        const LLVector2& p1 = pts[(i + 1) % pts.size()];
+        gDX.color4fv(colour(cy).mV);
+        gDX.vertex2f(cx, cy);
+        gDX.color4fv(colour(p0.mV[1]).mV);
+        gDX.vertex2f(p0.mV[0], p0.mV[1]);
+        gDX.color4fv(colour(p1.mV[1]).mV);
+        gDX.vertex2f(p1.mV[0], p1.mV[1]);
+    }
+    gDX.end();
+}
+
+static void alertRoundedOutline(const LLRect& r, S32 radius, const LLColor4& colour)
+{
+    std::vector<LLVector2> pts;
+    alertRoundedPoints(r, radius, pts, 0.5f);
+    gDX.begin(LLRender::LINE_STRIP);
+    gDX.color4fv(colour.mV);
+    for (size_t i = 0; i <= pts.size(); ++i)
+    {
+        const LLVector2& p = pts[i % pts.size()];
+        gDX.vertex2f(p.mV[0], p.mV[1]);
+    }
+    gDX.end();
+}
+
+// the button text: small, bold and upper case, the way the S24 buttons read
+static std::string alertButtonText(const std::string& label)
+{
+    std::string upper = label;
+    LLStringUtil::toUpper(upper);
+    return upper;
+}
 
 LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal)
       : LLCheckBoxToastPanel(notification),
@@ -168,9 +251,10 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
     S32 sp = font->getWidth(std::string("OO"));
     S32 btn_total_width = 0;
     S32 default_size_btns = 0;
+    const LLFontDX* button_font = LLFontDX::getFontSansSerifSmallBold();
     for (size_t i = 0; i < num_options; i++)
     {
-        S32 w = S32(font->getWidth( options[i].second ) + 0.99f) + sp + 2 * LLBUTTON_H_PAD;
+        S32 w = S32(button_font->getWidth( alertButtonText(options[i].second) ) + 0.99f) + sp + 2 * LLBUTTON_H_PAD;
         if (mButtonData[i].mWidth > w)
         {
             btn_total_width += mButtonData[i].mWidth;
@@ -228,8 +312,9 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
         llmin(max_allowed_msg_height,pixel_height + 2 * msg_box->getVPad())  ) ;
 
     const LLRect& text_rect = msg_box->getRect();
-    S32 dialog_width = llmax( btn_total_width, text_rect.getWidth() ) + 2 * HPAD;
-    S32 dialog_height = text_rect.getHeight() + 3 * VPAD + BTN_HEIGHT;
+    // every dialog carries an icon plate in front of its message
+    S32 dialog_width = llmax( btn_total_width, text_rect.getWidth() + ICON_SIZE + ICON_GAP ) + 2 * HPAD;
+    S32 dialog_height = llmax(text_rect.getHeight(), ICON_SIZE) + 3 * VPAD + BTN_HEIGHT;
 
     if (hasTitleBar())
     {
@@ -243,11 +328,8 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
         dialog_width = llmax(dialog_width, (S32)(font->getWidth( edit_text_contents ) + 0.99f));
     }
 
-    if (mCaution)
-    {
-        // Make room for the caution icon.
-        dialog_width += 32 + HPAD;
-    }
+    // the plate shows what kind of question this is
+    mGlyph = mCaution ? "!" : (!edit_text_name.empty() ? "?" : (num_options > 1 ? "?" : "i"));
 
     LLToastPanel::reshape( dialog_width, dialog_height, false );
 
@@ -258,19 +340,14 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
         msg_y -= LINE_HEIGHT; // room for title
     }
 
-    static LLUIColor alert_caution_text_color = LLUIColorTable::instance().getColor("AlertCautionTextColor");
-    if (mCaution)
-    {
-        LLIconCtrl* icon = LLUICtrlFactory::getInstance()->createFromFile<LLIconCtrl>("alert_icon.xml", this, LLPanel::child_registry_t::instance());
-        if(icon)
-        {
-            icon->setRect(LLRect(msg_x, msg_y, msg_x+32, msg_y-32));
-            LLToastPanel::addChild(icon);
-        }
-
-        msg_x += 32 + HPAD;
-        msg_box->setColor( alert_caution_text_color );
-    }
+    // the icon plate is drawn in draw(); the message sits beside it, in the light text colour of the S24 windows. A message
+    // shorter than the plate is centred against it, a taller one hangs from the top beside it. The plate is kept as a
+    // distance from the top, because a tick box added below makes the dialog taller afterwards.
+    const S32 area_height = llmax(text_rect.getHeight(), ICON_SIZE);
+    mIconFromTop = (LLToastPanel::getRect().getHeight() - msg_y) + (area_height - ICON_SIZE) / 2;
+    msg_y -= (area_height - text_rect.getHeight()) / 2;
+    msg_x += ICON_SIZE + ICON_GAP;
+    msg_box->setColor( kAlertText );
 
     LLRect rect;
     rect.setLeftTopAndSize( msg_x, msg_y, text_rect.getWidth(), text_rect.getHeight() );
@@ -289,7 +366,7 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
 
         if (mLineEditor)
         {
-            LLRect leditor_rect = LLRect( HPAD, y+EDITOR_HEIGHT, dialog_width-HPAD, y);
+            LLRect leditor_rect = LLRect( HPAD + ICON_SIZE + ICON_GAP, y+EDITOR_HEIGHT, dialog_width-HPAD, y);
             mLineEditor->setName(edit_text_name);
             mLineEditor->reshape(leditor_rect.getWidth(), leditor_rect.getHeight());
             mLineEditor->setRect(leditor_rect);
@@ -356,13 +433,29 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
     {
         LLRect button_rect;
 
-        LLButton* btn = LLUICtrlFactory::getInstance()->createFromFile<LLButton>("alert_button.xml", this, LLPanel::child_registry_t::instance());
+        // [S24] the buttons are made here, not from a file: clear plates over the shape the panel draws, with the label on top
+        LLButton::Params bp;
+        bp.name(options[i].first);
+        bp.rect(button_rect.setOriginAndSize( button_left, VPAD, (mButtonData[i].mWidth == 0) ? button_width : mButtonData[i].mWidth, BTN_HEIGHT ));
+        bp.label(alertButtonText(options[i].second));
+        bp.font(LLFontDX::getFontSansSerifSmallBold());
+        bp.follows.flags(FOLLOWS_BOTTOM);
+        bp.is_toggle(false);
+        bp.use_ellipses(false);
+        bp.commit_on_return(true);
+        bp.label_shadow(false);
+        // no skin glow or focus border on top of the plates the dialog draws: their colours follow DISP, those do not
+        bp.hover_glow_amount(0.f);
+        bp.draw_focus_border(false);
+        bp.image_color(LLColor4::transparent);
+        bp.image_color_disabled(LLColor4::transparent);
+        bp.label_color(kAlertText);
+        bp.label_color_selected(kAlertText);
+        bp.label_color_disabled(kAlertMute);
+        bp.label_color_disabled_selected(kAlertMute);
+        LLButton* btn = LLUICtrlFactory::create<LLButton>(bp);
         if(btn)
         {
-            btn->setName(options[i].first);
-            btn->setRect(button_rect.setOriginAndSize( button_left, VPAD, (mButtonData[i].mWidth == 0) ? button_width : mButtonData[i].mWidth, BTN_HEIGHT ));
-            btn->setLabel(options[i].second);
-            btn->setFont(font);
 
             btn->setClickedCallback(boost::bind(&LLToastAlertPanel::onButtonPressed, this, _2, i));
 
@@ -379,6 +472,28 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
     }
 
     setCheckBoxes(HPAD, VPAD);
+    if (mCheck)
+    {
+        // the tick box lines up with the message, not with the icon plate
+        LLRect check_rect = mCheck->getRect();
+        check_rect.mLeft = HPAD + ICON_SIZE + ICON_GAP;
+        check_rect.mRight = llmax(check_rect.mRight, check_rect.mLeft + 40);
+        mCheck->setRect(check_rect);
+
+        // its own button (a skin picture, a glow and a focus border) draws nothing: the dialog draws the box, and a click
+        // must not take keyboard focus, which is what drew the blue block
+        for (LLView* child : *mCheck->getChildList())
+        {
+            if (LLButton* check_button = dynamic_cast<LLButton*>(child))
+            {
+                check_button->setImageColor(LLColor4::transparent);
+                check_button->setDisabledImageColor(LLColor4::transparent);
+                check_button->setHoverGlowStrength(0.f);
+                check_button->setFlashColor(LLColor4::transparent);
+                check_button->setIsChrome(true);
+            }
+        }
+    }
 
     // *TODO: check necessity of this code
     //gFloaterView->adjustToFitScreen(this, false);
@@ -504,7 +619,120 @@ void LLToastAlertPanel::draw()
     dx_drop_shadow( 0, LLToastPanel::getRect().getHeight(), LLToastPanel::getRect().getWidth(), 0,
         shadow_color, DROP_SHADOW_FLOATER);
 
+    drawS24Frame();
+
     LLToastPanel::draw();
+
+    // over the real check box, so nothing of its own picture can show through or appear when it is pressed
+    drawS24Check();
+}
+
+// [S24] the tick box: the real check box keeps the logic and the label; this draws its box, on top of everything
+void LLToastAlertPanel::drawS24Check()
+{
+    using namespace kvui;
+    if (!mCheck || !mCheck->getVisible())
+    {
+        return;
+    }
+    LLColor4 a, b;
+    if (mCaution)
+    {
+        a = LLColor4(1.f, 0.706f, 0.329f, 1.f);
+    }
+    else
+    {
+        themeColors(llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
+    }
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    const LLRect cr = mCheck->getRect();
+    const S32 line = mCheck->getFont()->getLineHeight();
+    const S32 size = 16;
+    // centred on the middle of the first line of the label, found from the label's own box
+    S32 centre = cr.mTop - line / 2 - 1;
+    for (LLView* child : *mCheck->getChildList())
+    {
+        if (LLTextBox* label = dynamic_cast<LLTextBox*>(child))
+        {
+            centre = cr.mBottom + label->getRect().mTop - label->getFont()->getLineHeight() / 2;
+            break;
+        }
+    }
+    const S32 top = centre + size / 2;
+    const LLRect box(cr.mLeft + 1, top, cr.mLeft + 1 + size, top - size);
+    const bool on = mCheck->getValue().asBoolean();
+    // a solid dark base first, then the state on it: a bright double edge on a light field when off, the accent with a white
+    // tick when on
+    alertRoundedFill(box, 3, kvtheme::themed(LLColor4(0.03f, 0.05f, 0.08f, 1.f)), kvtheme::themed(LLColor4(0.03f, 0.05f, 0.08f, 1.f)));
+    const LLColor4 edge = on ? a : kAlertText;
+    alertRoundedFill(box, 3, on ? withAlpha(a, 0.80f) : LLColor4(1.f, 1.f, 1.f, 0.16f), on ? withAlpha(a, 0.60f) : LLColor4(1.f, 1.f, 1.f, 0.08f));
+    alertRoundedOutline(box, 3, withAlpha(edge, 1.f));
+    if (on)
+    {
+        const LLColor4 tick(1.f, 1.f, 1.f, 1.f);
+        for (int d = 0; d < 2; ++d)
+        {
+            dx_line_2d(box.mLeft + 3, box.mBottom + 8 - d, box.mLeft + 6, box.mBottom + 5 - d, tick);
+            dx_line_2d(box.mLeft + 6, box.mBottom + 5 - d, box.mRight - 3, box.mTop - 4 - d, tick);
+        }
+    }
+}
+
+// [S24] the About window's background in the DISP colours, cut corners, the icon plate and the shapes of the buttons; the
+// buttons themselves and the text are the real controls, drawn over this
+void LLToastAlertPanel::drawS24Frame()
+{
+    using namespace kvui;
+    LLColor4 a, b;
+    if (mCaution)
+    {
+        // a warning keeps its own colours whatever DISP says, so it cannot be taken for a notice
+        a = LLColor4(1.f, 0.706f, 0.329f, 1.f);
+        b = LLColor4(1.f, 0.42f, 0.506f, 1.f);
+    }
+    else
+    {
+        themeColors(llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
+    }
+
+    // rounded corners all round, like the dialog frames around it
+    const LLRect rect = LLToastPanel::getLocalRect();
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    // glass: the ink is see-through, so the viewer shows faintly behind, like the tabs and cards of the other windows
+    alertRoundedFill(rect, FRAME_RADIUS, withAlpha(mix(kAlertBase, a, 0.10f), 0.80f), withAlpha(mix(kAlertBase, b, 0.08f), 0.86f));
+    // one outline, one pixel wide all the way round (no second line along the top)
+    alertRoundedOutline(rect, FRAME_RADIUS, withAlpha(a, 0.75f));
+
+    // the icon plate, centred on the message
+    const S32 plate_top = LLToastPanel::getRect().getHeight() - mIconFromTop;
+    const LLRect plate(HPAD, plate_top, HPAD + ICON_SIZE, plate_top - ICON_SIZE);
+    alertRoundedFill(plate, PLATE_RADIUS, withAlpha(a, 0.24f), withAlpha(a, 0.10f));
+    alertRoundedOutline(plate, PLATE_RADIUS, withAlpha(a, 0.70f));
+    LLFontDX::getFontSansSerifBig()->renderUTF8(mGlyph, 0, (plate.mLeft + plate.mRight) / 2, (plate.mTop + plate.mBottom) / 2 - 1,
+        a, LLFontDX::HCENTER, LLFontDX::VCENTER);
+
+    // the buttons: a plate under each with a clear edge, brighter for the default one, the one the pointer is on and a
+    // pressed one
+    S32 mx = -1, my = -1;
+    LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
+    // the glyph above was text, which leaves the font picture bound: plain shapes need it cleared or they do not show
+    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    for (const ButtonData& data : mButtonData)
+    {
+        LLButton* btn = data.mButton;
+        if (!btn || !btn->getVisible()) { continue; }
+        const LLRect r = btn->getRect();
+        const bool enabled = btn->getEnabled();
+        const bool hover = enabled && r.pointInRect(mx, my);
+        const bool down = hover && btn->hasMouseCapture();
+        const bool is_default = enabled && btn->hasFocus();
+        // a glass plate in the DISP colour, like the chips of the other windows: clear tint, stronger when it is the default,
+        // under the pointer or pressed
+        const F32 fill = down ? 0.55f : (hover ? 0.30f : (is_default ? 0.24f : 0.12f));
+        alertRoundedFill(r, BTN_RADIUS, withAlpha(a, fill), withAlpha(a, fill * 0.55f));
+        // a firm one-pixel outline: the edge that keeps the plate sharp
+        alertRoundedOutline(r, BTN_RADIUS, withAlpha(a, !enabled ? 0.25f : (hover || is_default ? 1.f : 0.80f)));
+    }
 }
 
 void LLToastAlertPanel::setEditTextArgs(const LLSD& edit_args)

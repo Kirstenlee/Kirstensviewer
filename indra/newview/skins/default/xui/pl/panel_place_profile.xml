@@ -54,16 +54,16 @@
 						<text name="damage_label" value="Uszkodzenia:" />
 						<text name="see_avatars_label" value="Inne awatary:" />
 						<button label="O działce" name="about_land_btn" />
-					</panel>
+					<text name="rating_value" value="nieznany" /><text name="voice_value" value="Wł." /><text name="fly_value" value="Wł." /><text name="push_value" value="Wył." /><text name="build_value" value="Wł." /><text name="scripts_value" value="Wł." /><text name="damage_value" value="Wył." /><text name="see_avatars_value" value="Wył." /></panel>
 				</accordion_tab>
-				<accordion_tab name="region_information_tab">
+				<accordion_tab name="region_information_tab" title="Region">
 					<panel name="region_information_panel">
 						<text name="region_type_label" value="Typ:" />
 						<text name="region_rating_label" value="Rodzaj:" />
 						<text name="region_owner_label" value="Właściciel:" />
 						<text name="region_group_label" value="Grupa:" />
 						<button label="Region/Majątek" name="region_info_btn" />
-					</panel>
+					<text name="region_name_label" value="Region:" /><text name="region_rating" value="Dla dorosłych" /></panel>
 				</accordion_tab>
 				<accordion_tab name="estate_information_tab" title="Majątek">
 					<panel name="estate_information_panel">
@@ -87,6 +87,6 @@
 					</panel>
 				</accordion_tab>
 			</accordion>
-		</panel>
+		<text name="region_title">Region: [REGIONAMEPOS]</text></panel>
 	</scroll_container>
 </panel>

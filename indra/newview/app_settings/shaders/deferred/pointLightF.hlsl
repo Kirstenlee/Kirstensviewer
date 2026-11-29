@@ -207,7 +207,7 @@ float4 main(PSInput IN) : SV_Target
             float gt = max(0, min(gtdenom * nv / vh, gtdenom * nl / vh));
             if (nh > 0.0)
             {
-                float scol = fres * lightFunc.Sample(lightFuncSampler, float2(nh, spec.a)).r * gt / (nh * nl);
+                float scol = fres * lightFunc.SampleLevel(lightFuncSampler, float2(nh, spec.a), 0).r * gt / (nh * nl);
                 final_color += lit * scol * color.rgb * spec.rgb;
             }
         }

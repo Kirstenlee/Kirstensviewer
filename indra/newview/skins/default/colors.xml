@@ -360,6 +360,198 @@
 		name="ColorPaletteEntry32"
 		reference="White" />
 	<color
+		name="ColorPaletteEntry65"
+		value="0.000 0.000 0.000 1" />
+	<color
+		name="ColorPaletteEntry66"
+		value="0.067 0.067 0.067 1" />
+	<color
+		name="ColorPaletteEntry67"
+		value="0.133 0.133 0.133 1" />
+	<color
+		name="ColorPaletteEntry68"
+		value="0.200 0.200 0.200 1" />
+	<color
+		name="ColorPaletteEntry69"
+		value="0.267 0.267 0.267 1" />
+	<color
+		name="ColorPaletteEntry70"
+		value="0.333 0.333 0.333 1" />
+	<color
+		name="ColorPaletteEntry71"
+		value="0.400 0.400 0.400 1" />
+	<color
+		name="ColorPaletteEntry72"
+		value="0.467 0.467 0.467 1" />
+	<color
+		name="ColorPaletteEntry73"
+		value="0.533 0.533 0.533 1" />
+	<color
+		name="ColorPaletteEntry74"
+		value="0.600 0.600 0.600 1" />
+	<color
+		name="ColorPaletteEntry75"
+		value="0.667 0.667 0.667 1" />
+	<color
+		name="ColorPaletteEntry76"
+		value="0.733 0.733 0.733 1" />
+	<color
+		name="ColorPaletteEntry77"
+		value="0.800 0.800 0.800 1" />
+	<color
+		name="ColorPaletteEntry78"
+		value="0.867 0.867 0.867 1" />
+	<color
+		name="ColorPaletteEntry79"
+		value="0.933 0.933 0.933 1" />
+	<color
+		name="ColorPaletteEntry80"
+		value="1.000 1.000 1.000 1" />
+	<color
+		name="ColorPaletteEntry81"
+		value="1.000 0.890 0.816 1" />
+	<color
+		name="ColorPaletteEntry82"
+		value="0.969 0.796 0.690 1" />
+	<color
+		name="ColorPaletteEntry83"
+		value="0.918 0.690 0.557 1" />
+	<color
+		name="ColorPaletteEntry84"
+		value="0.839 0.584 0.447 1" />
+	<color
+		name="ColorPaletteEntry85"
+		value="0.741 0.482 0.341 1" />
+	<color
+		name="ColorPaletteEntry86"
+		value="0.612 0.376 0.247 1" />
+	<color
+		name="ColorPaletteEntry87"
+		value="0.451 0.271 0.173 1" />
+	<color
+		name="ColorPaletteEntry88"
+		value="0.290 0.173 0.114 1" />
+	<color
+		name="ColorPaletteEntry89"
+		value="0.961 0.890 0.702 1" />
+	<color
+		name="ColorPaletteEntry90"
+		value="0.851 0.694 0.400 1" />
+	<color
+		name="ColorPaletteEntry91"
+		value="0.659 0.455 0.184 1" />
+	<color
+		name="ColorPaletteEntry92"
+		value="0.478 0.290 0.129 1" />
+	<color
+		name="ColorPaletteEntry93"
+		value="0.549 0.231 0.133 1" />
+	<color
+		name="ColorPaletteEntry94"
+		value="0.306 0.165 0.094 1" />
+	<color
+		name="ColorPaletteEntry95"
+		value="0.169 0.106 0.078 1" />
+	<color
+		name="ColorPaletteEntry96"
+		value="0.725 0.647 0.545 1" />
+	<color
+		name="ColorPaletteEntry97"
+		value="1.000 0.000 0.000 1" />
+	<color
+		name="ColorPaletteEntry98"
+		value="1.000 0.375 0.000 1" />
+	<color
+		name="ColorPaletteEntry99"
+		value="1.000 0.750 0.000 1" />
+	<color
+		name="ColorPaletteEntry100"
+		value="0.875 1.000 0.000 1" />
+	<color
+		name="ColorPaletteEntry101"
+		value="0.500 1.000 0.000 1" />
+	<color
+		name="ColorPaletteEntry102"
+		value="0.125 1.000 0.000 1" />
+	<color
+		name="ColorPaletteEntry103"
+		value="0.000 1.000 0.250 1" />
+	<color
+		name="ColorPaletteEntry104"
+		value="0.000 1.000 0.625 1" />
+	<color
+		name="ColorPaletteEntry105"
+		value="0.000 1.000 1.000 1" />
+	<color
+		name="ColorPaletteEntry106"
+		value="0.000 0.625 1.000 1" />
+	<color
+		name="ColorPaletteEntry107"
+		value="0.000 0.250 1.000 1" />
+	<color
+		name="ColorPaletteEntry108"
+		value="0.125 0.000 1.000 1" />
+	<color
+		name="ColorPaletteEntry109"
+		value="0.500 0.000 1.000 1" />
+	<color
+		name="ColorPaletteEntry110"
+		value="0.875 0.000 1.000 1" />
+	<color
+		name="ColorPaletteEntry111"
+		value="1.000 0.000 0.750 1" />
+	<color
+		name="ColorPaletteEntry112"
+		value="1.000 0.000 0.375 1" />
+	<color
+		name="ColorPaletteEntry113"
+		value="0.955 0.685 0.685 1" />
+	<color
+		name="ColorPaletteEntry114"
+		value="0.955 0.786 0.685 1" />
+	<color
+		name="ColorPaletteEntry115"
+		value="0.955 0.887 0.685 1" />
+	<color
+		name="ColorPaletteEntry116"
+		value="0.921 0.955 0.685 1" />
+	<color
+		name="ColorPaletteEntry117"
+		value="0.820 0.955 0.685 1" />
+	<color
+		name="ColorPaletteEntry118"
+		value="0.719 0.955 0.685 1" />
+	<color
+		name="ColorPaletteEntry119"
+		value="0.685 0.955 0.753 1" />
+	<color
+		name="ColorPaletteEntry120"
+		value="0.685 0.955 0.854 1" />
+	<color
+		name="ColorPaletteEntry121"
+		value="0.685 0.955 0.955 1" />
+	<color
+		name="ColorPaletteEntry122"
+		value="0.685 0.854 0.955 1" />
+	<color
+		name="ColorPaletteEntry123"
+		value="0.685 0.752 0.955 1" />
+	<color
+		name="ColorPaletteEntry124"
+		value="0.719 0.685 0.955 1" />
+	<color
+		name="ColorPaletteEntry125"
+		value="0.820 0.685 0.955 1" />
+	<color
+		name="ColorPaletteEntry126"
+		value="0.921 0.685 0.955 1" />
+	<color
+		name="ColorPaletteEntry127"
+		value="0.955 0.685 0.887 1" />
+	<color
+		name="ColorPaletteEntry128"
+		value="0.955 0.685 0.786 1" />
+	<color
 		name="ComboListBgColor"
 		reference="Black" />
 	<color
@@ -1070,4 +1262,15 @@
 	<color
 		name="MentionFlashBgColor"
 		value="1 0.8 0 0.5" />
+
+	<!-- [S24] the ground of the drawn windows, top bar and toolbars on the Match Skin theme (kvtheme.cpp) -->
+	<color
+		name="KVSkinGround"
+		value="0.0431 0.0667 0.1137 1" />
+
+	<!-- [S24] not a colour: the hue this skin's pictures are painted in (red), how near to it counts fully (green) and
+	     where it stops counting (blue), as fractions of the colour wheel. The theme tints only these (lluihueshift.cpp) -->
+	<color
+		name="KVSkinArtHue"
+		value="0.5778 0.0611 0.0944 1" />
 </colors>

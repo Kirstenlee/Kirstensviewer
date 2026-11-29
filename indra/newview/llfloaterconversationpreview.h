@@ -53,6 +53,15 @@ public:
     // Fence outstanding loads and clear the visible history after account deletion.
     void invalidateHistory();
 
+    // [S24] used unseen by the Conversations window: the same loading and privacy rules, shown in the history given
+    void kvBegin(LLChatHistory* target);
+    void kvEnd();
+    void kvPump();
+    bool kvLoading() const;
+    S32 kvPage() const { return mCurrentPage; }
+    S32 kvPageCount() const;
+    void kvGoTo(S32 page);
+
 private:
     // Non-P2P previews retain the legacy loader, while P2P previews use the shared
     // stitched loader and resident snapshot stream.
@@ -61,6 +70,7 @@ private:
 
     LLSpinCtrl*     mPageSpinner;
     LLChatHistory*  mChatHistory;
+    LLChatHistory*  mKvOwnHistory = nullptr;    // [S24]
     LLUUID          mSessionID;
     LLUUID          mParticipantID;
     int             mCurrentPage;

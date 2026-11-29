@@ -69,8 +69,7 @@
 #include "lllogchat.h"
 #include "llmutelist.h"
 #include "llnotificationsutil.h"
-#include "llpanelblockedlist.h"
-#include "llpanelprofileclassifieds.h"
+#include "kvpeople.h"
 #include "llpanelprofilepicks.h"
 #include "kvpanelprofilemetadata.h"
 #include "lltrans.h"
@@ -93,7 +92,6 @@ static LLPanelInjector<LLPanelProfile>          t_panel_profile("panel_profile")
 static const std::string PANEL_SECONDLIFE   = "panel_profile_secondlife";
 static const std::string PANEL_WEB          = "panel_profile_web";
 static const std::string PANEL_PICKS        = "panel_profile_picks";
-static const std::string PANEL_CLASSIFIEDS  = "panel_profile_classifieds";
 static const std::string PANEL_FIRSTLIFE    = "panel_profile_firstlife";
 static const std::string PANEL_NOTES        = "panel_profile_notes";
 static const std::string PANEL_METADATA     = "panel_profile_metadata";
@@ -437,7 +435,7 @@ public:
                 const std::string object_name = LLURI::unescape(params[2].asString());
                 LLMute mute(avatar_id, object_name, LLMute::OBJECT);
                 LLMuteList::getInstance()->add(mute);
-                LLPanelBlockedList::showPanelAndSelect(mute.mID);
+                LLFloaterKVPeople::showTab("blocked_panel", mute.mID);
             }
             return true;
         }
@@ -2445,7 +2443,6 @@ void LLPanelProfile::onOpen(const LLSD& key)
     mPanelSecondlife    = findChild<LLPanelProfileSecondLife>(PANEL_SECONDLIFE);
     mPanelWeb           = findChild<LLPanelProfileWeb>(PANEL_WEB);
     mPanelPicks         = findChild<LLPanelProfilePicks>(PANEL_PICKS);
-    mPanelClassifieds   = findChild<LLPanelProfileClassifieds>(PANEL_CLASSIFIEDS);
     mPanelFirstlife     = findChild<LLPanelProfileFirstLife>(PANEL_FIRSTLIFE);
     mPanelNotes         = findChild<LLPanelProfileNotes>(PANEL_NOTES);
     mPanelMetadata      = findChild<KVPanelProfileMetadata>(PANEL_METADATA);
@@ -2453,7 +2450,6 @@ void LLPanelProfile::onOpen(const LLSD& key)
     mPanelSecondlife->onOpen(avatar_id);
     mPanelWeb->onOpen(avatar_id);
     mPanelPicks->onOpen(avatar_id);
-    mPanelClassifieds->onOpen(avatar_id);
     mPanelFirstlife->onOpen(avatar_id);
     mPanelNotes->onOpen(avatar_id);
     if (mPanelMetadata)
@@ -2521,37 +2517,16 @@ bool LLPanelProfile::hasUnsavedChanges()
 {
     return mPanelSecondlife->hasUnsavedChanges()
         || mPanelPicks->hasUnsavedChanges()
-        || mPanelClassifieds->hasUnsavedChanges()
         || mPanelFirstlife->hasUnsavedChanges()
         || mPanelNotes->hasUnsavedChanges();
-}
-
-bool LLPanelProfile::hasUnpublishedClassifieds()
-{
-    return mPanelClassifieds->hasNewClassifieds();
 }
 
 void LLPanelProfile::commitUnsavedChanges()
 {
     mPanelSecondlife->commitUnsavedChanges();
     mPanelPicks->commitUnsavedChanges();
-    mPanelClassifieds->commitUnsavedChanges();
     mPanelFirstlife->commitUnsavedChanges();
     mPanelNotes->commitUnsavedChanges();
 }
 
-void LLPanelProfile::showClassified(const LLUUID& classified_id, bool edit)
-{
-    if (classified_id.notNull())
-    {
-        mPanelClassifieds->selectClassified(classified_id, edit);
-    }
-    mTabContainer->selectTabPanel(mPanelClassifieds);
-}
-
-void LLPanelProfile::createClassified()
-{
-    mPanelClassifieds->createClassified();
-    mTabContainer->selectTabPanel(mPanelClassifieds);
-}
 

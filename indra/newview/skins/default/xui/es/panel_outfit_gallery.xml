@@ -1,7 +1,7 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="Outfit Gallery">
 	<panel name="bottom_panel">
-		<menu_button name="options_gear_btn" tool_tip="Mostrar opciones adicionales"/>
-		<button name="trash_btn" tool_tip="Borrar atuendo seleccionado"/>
+		<menu_button name="options_gear_btn" tool_tip="Mostrar opciones adicionales" />
+		<button name="trash_btn" tool_tip="Borrar atuendo seleccionado" />
 	</panel>
-</panel>
+<text name="no_outfits_txt">Buscando...</text><string name="outfit_photo_string">Foto del vestuario "[OUTFIT_NAME]"</string><string name="no_outfits_msg">Aún no tienes vestuarios. Prueba la [secondlife:///app/search/all/ Búsqueda]</string><string name="no_matched_outfits_msg">No hay elementos que coincidan.</string></panel>

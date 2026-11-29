@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="worldmap" title="CARTE DU MONDE">
 	<panel name="layout_panel_1">
 		<text name="events_label">
@@ -6,7 +6,7 @@
 		</text>
 	</panel>
 	<panel name="layout_panel_2">
-		<button name="Show My Location" tool_tip="Centrer la carte sur l’emplacement de mon avatar"/>
+		<button name="Show My Location" tool_tip="Centrer la carte sur l’emplacement de mon avatar" />
 		<text name="me_label">
 			Moi
 		</text>
@@ -25,7 +25,7 @@
 		<text name="by_owner_label">
 			propriétaire
 		</text>
-		<button name="Go Home" tool_tip="Me téléporter jusqu’à mon domicile"/>
+		<button name="Go Home" tool_tip="Me téléporter jusqu’à mon domicile" />
 		<text name="Home_label">
 			Domicile
 		</text>
@@ -35,7 +35,7 @@
 		<text name="pg_label">
 			Général
 		</text>
-		<check_box initial_value="true" name="events_mature_chk"/>
+		<check_box initial_value="true" name="events_mature_chk" />
 		<text name="events_mature_label">
 			Modéré
 		</text>
@@ -50,24 +50,24 @@
 	</panel>
 	<panel name="layout_panel_4">
 		<combo_box label="Amis connectés" name="friend combo" tool_tip="Afficher les amis sur la carte">
-			<combo_box.item label="Mes amis connectés" name="item1"/>
+			<combo_box.item label="Mes amis connectés" name="item1" />
 		</combo_box>
 		<combo_box label="Mes repères" name="landmark combo" tool_tip="Repère à afficher sur la carte">
-			<combo_box.item label="Mes repères" name="item1"/>
+			<combo_box.item label="Mes repères" name="item1" />
 		</combo_box>
-		<search_editor label="Régions par nom" name="location" tool_tip="Tapez le nom d&apos;une région"/>
-		<button label="Trouver" name="DoSearch" tool_tip="Rechercher une région"/>
-		<button name="Clear" tool_tip="Effacer les lignes de suivi et réinitialiser la carte"/>
+		<search_editor label="Régions par nom" name="location" tool_tip="Tapez le nom d'une région" />
+		<button label="Trouver" name="DoSearch" tool_tip="Rechercher une région" />
+		<button name="Clear" tool_tip="Effacer les lignes de suivi et réinitialiser la carte" />
 		<text name="events_label">
 			Endroit :
 		</text>
-		<button label="Téléporter" name="Teleport" tool_tip="Me téléporter à l&apos;emplacement sélectionné"/>
-		<button label="Copier la SLurl" name="copy_slurl" tool_tip="Copie l’emplacement actuel sous la forme d’une SLurl à utiliser sur le Web."/>
-		<button label="Afficher la sélection" name="Show Destination" tool_tip="Centrer la carte sur l&apos;emplacement sélectionné"/>
+		<button label="Téléporter" name="Teleport" tool_tip="Me téléporter à l'emplacement sélectionné" />
+		<button label="Copier la SLurl" name="copy_slurl" tool_tip="Copie l’emplacement actuel sous la forme d’une SLurl à utiliser sur le Web." />
+		<button label="Afficher la sélection" name="Show Destination" tool_tip="Centrer la carte sur l'emplacement sélectionné" />
 	</panel>
 	<panel name="layout_panel_5">
 		<text name="zoom_label">
 			Zoomer
 		</text>
 	</panel>
-</floater>
+<layout_stack name="floater_map_stack"><layout_panel name="controls_lp"><panel name="layout_panel_2"><text name="person_label">Personne</text><button name="Go Home" tool_tip="Me téléporter jusqu’à mon domicile" /><text name="Home_label">Domicile</text><text name="pg_label">Général</text><text name="events_mature_label">Modéré</text><text name="events_adult_label">Adulte</text><button name="Show My Location" tool_tip="Centrer la carte sur la position de mon avatar" /><text name="me_label">Moi</text><text name="infohub_label">Infohub</text><text name="land_sale_label">Terrain à vendre</text><text name="auction_label">terrain aux enchères</text><text name="by_owner_label">par le proprio</text><text name="grid_coords_label">Afficher les coordonnées de la grille</text><text name="events_label">Évènements :</text></panel><panel name="layout_panel_7"><button name="Teleport" label="Téléporter" tool_tip="Me téléporter au lieu sélectionné" /><button name="copy_slurl" label="Copier la SLurl" tool_tip="Copie le lieu actuel sous forme de SLurl à utiliser sur le Web." /><text name="events_label">Endroit :</text><button name="Show Destination" label="Afficher la sélection" tool_tip="Centrer la carte sur le lieu sélectionné" /></panel><panel name="layout_panel_5"><text name="zoom_label">Zoom</text></panel><panel name="layout_panel_1"><text name="events_label">Légende</text></panel><panel name="layout_panel_3"><text name="find_on_map_label">Chercher sur la carte</text></panel><panel name="layout_panel_4"><combo_box name="friend combo" label="Amis en ligne" tool_tip="Afficher les amis sur la carte"><combo_box.item name="item1" label="Mes amis en ligne" /></combo_box><combo_box name="landmark combo" label="Mes repères" tool_tip="Repère à afficher sur la carte"><combo_box.item name="item1" label="Mes repères" /></combo_box><search_editor name="location" label="Régions par nom" tool_tip="Saisissez le nom d'une région" /><button name="DoSearch" label="Chercher" tool_tip="Rechercher la région" /><button name="Clear" tool_tip="Effacer le tracé et réinitialiser la carte" /></panel></layout_panel><layout_panel name="map_lp"><panel name="expand_btn_panel" tool_tip="Masquer les commandes de la carte"><icon name="expand_collapse_icon" tool_tip="Masquer les commandes de la carte" /></panel></layout_panel></layout_stack><string name="UnnamedParcel">(Parcelle sans nom)</string></floater>

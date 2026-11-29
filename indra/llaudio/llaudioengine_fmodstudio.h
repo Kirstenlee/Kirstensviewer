@@ -68,6 +68,11 @@ public:
 	void cleanupEqualizer();
 	void updateEqualizer(bool enabled, F32 low_gain, F32 mid_gain, F32 high_gain);
 
+	// [S24] see LLAudioEngine
+	/*virtual*/ bool startLocalLoop(const std::string& filename);
+	/*virtual*/ void setLocalLoopGain(F32 gain);
+	/*virtual*/ void stopLocalLoop();
+
 	typedef F32 MIXBUFFERFORMAT;
 
 	FMOD::System *getSystem()				const {return mSystem;}
@@ -84,6 +89,8 @@ protected:
 	FMOD_DSP_DESCRIPTION *mWindDSPDesc;
 	FMOD::DSP *mWindDSP;
 	FMOD::DSP *mEQDSP; // S24 - 3-band equalizer
+	FMOD::Sound *mLoopSound { nullptr };		// [S24] the local loop, streamed from its file
+	FMOD::Channel *mLoopChannel { nullptr };
 	FMOD::System *mSystem;
 	bool mEnableProfiler;
 

@@ -154,6 +154,20 @@ public:
 
 	bool preloadSound(const LLUUID& id);
 
+	// [S24] interface sounds shipped with the viewer: server sound id -> local .wav file. Only sounds played as
+	// AUDIO_TYPE_UI are swapped, so the same id played in-world is still the server's. Empty goes back to those.
+	void setLocalUISounds(const std::map<LLUUID, std::string>& files);
+	std::string getLocalSoundFile(const LLUUID& id) const;
+	// the id a sound's local file plays under, or the id itself when it has none
+	LLUUID getLocalUISound(const LLUUID& sound_id) const;
+
+	// [S24] one looping 2D file outside the sound sources (the login screen's music). It is heard while the engine is
+	// muted for start-up, at exactly the gain set, so the caller applies master volume and mutes. Engines without it
+	// stay silent.
+	virtual bool startLocalLoop(const std::string& filename) { return false; }
+	virtual void setLocalLoopGain(F32 gain) {}
+	virtual void stopLocalLoop() {}
+
 	void addAudioSource(LLAudioSource* asp);
 	void cleanupAudioSource(LLAudioSource* asp);
 
@@ -258,6 +272,10 @@ protected:
 	LLFrameTimer mWindUpdateTimer;
 
 private:
+	std::map<LLUUID, LLUUID> mUISoundSwap;			// server sound id -> the id its local file plays under
+	std::map<LLUUID, std::string> mLocalSoundFiles;	// that id -> the file
+	std::map<std::string, LLUUID> mLocalSoundIds;		// each file keeps one id for the session
+
 	void setDefaults();
 	LLStreamingAudioInterface* mStreamingAudioImpl;
 };

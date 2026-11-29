@@ -72,7 +72,9 @@ LLPanelMediaSettingsGeneral::LLPanelMediaSettingsGeneral() :
     mHomeURL( NULL ),
     mCurrentURL( NULL ),
     mParent( NULL ),
-    mMediaEditable(false)
+    mMediaEditable(false),
+    mCurrentUrlLabel( NULL ),
+    mCurrentUrlResetBtn( NULL )
 {
     // build dialog from XML
     buildFromFile( "panel_media_settings_general.xml");
@@ -94,6 +96,8 @@ bool LLPanelMediaSettingsGeneral::postBuild()
     mWidthPixels = getChild< LLSpinCtrl >( LLMediaEntry::WIDTH_PIXELS_KEY );
     mPreviewMedia = getChild<LLMediaCtrl>("preview_media");
     mFailWhiteListText = getChild<LLTextBox>( "home_fails_whitelist_label" );
+    mCurrentUrlLabel = getChildView("current_url_label");
+    mCurrentUrlResetBtn = getChildView("current_url_reset_btn");
 
     // watch commit action for HOME URL
     childSetCommitCallback( LLMediaEntry::HOME_URL_KEY, onCommitHomeURL, this);
@@ -123,13 +127,13 @@ void LLPanelMediaSettingsGeneral::draw()
     // enable/disable pixel values image entry based on auto scale checkbox
     if (!mAutoScale->getValue().asBoolean())
     {
-        getChildView( LLMediaEntry::WIDTH_PIXELS_KEY )->setEnabled( true );
-        getChildView( LLMediaEntry::HEIGHT_PIXELS_KEY )->setEnabled( true );
+        mWidthPixels->setEnabled( true );
+        mHeightPixels->setEnabled( true );
     }
     else
     {
-        getChildView( LLMediaEntry::WIDTH_PIXELS_KEY )->setEnabled( false );
-        getChildView( LLMediaEntry::HEIGHT_PIXELS_KEY )->setEnabled( false );
+        mWidthPixels->setEnabled( false );
+        mHeightPixels->setEnabled( false );
     };
 
     // enable/disable UI based on type of media
@@ -148,17 +152,17 @@ void LLPanelMediaSettingsGeneral::draw()
             // because the information from plugins arrives assynchronously
             if (media_plugin->pluginSupportsMediaTime())
             {
-                getChildView( LLMediaEntry::CURRENT_URL_KEY )->setEnabled( false );
+                mCurrentURL->setEnabled( false );
                 reset_button_is_active = false;
-                getChildView("current_url_label")->setEnabled(false );
-                getChildView( LLMediaEntry::AUTO_LOOP_KEY )->setEnabled( true );
+                mCurrentUrlLabel->setEnabled(false );
+                mAutoLoop->setEnabled( true );
             }
             else
             {
-                getChildView( LLMediaEntry::CURRENT_URL_KEY )->setEnabled( true );
+                mCurrentURL->setEnabled( true );
                 reset_button_is_active = true;
-                getChildView("current_url_label")->setEnabled(true );
-                getChildView( LLMediaEntry::AUTO_LOOP_KEY )->setEnabled( false );
+                mCurrentUrlLabel->setEnabled(true );
+                mAutoLoop->setEnabled( false );
             };
         };
     };
@@ -175,18 +179,18 @@ void LLPanelMediaSettingsGeneral::draw()
         // user has perms to press reset button and it is active
         if ( user_can_press_reset )
         {
-            getChildView("current_url_reset_btn")->setEnabled(true );
+            mCurrentUrlResetBtn->setEnabled(true );
         }
         // user does not has perms to press reset button and it is active
         else
         {
-            getChildView("current_url_reset_btn")->setEnabled(false );
+            mCurrentUrlResetBtn->setEnabled(false );
         };
     }
     else
     // reset button is inactive so we just slam it to off - other states don't matter
     {
-        getChildView("current_url_reset_btn")->setEnabled(false );
+        mCurrentUrlResetBtn->setEnabled(false );
     };
 }
 

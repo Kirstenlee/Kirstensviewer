@@ -681,7 +681,9 @@ U8* LLImageBase::allocateData(S32 size)
 
     if (size < 0)
     {
-        size = mWidth * mHeight * mComponents;
+        // [S24] 64-bit product: an S32 one can wrap to a small positive size
+        const S64 bytes = S64(mWidth) * mHeight * mComponents;
+        size = (bytes > 0 && bytes <= S32_MAX) ? S32(bytes) : 0;
         if (size <= 0)
         {
             LL_WARNS() << llformat("LLImageBase::allocateData called with bad dimensions: %dx%dx%d",mWidth,mHeight,(S32)mComponents) << LL_ENDL;

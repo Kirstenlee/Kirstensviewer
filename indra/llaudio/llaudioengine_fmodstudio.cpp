@@ -197,6 +197,7 @@ void LLAudioEngine_FMODSTUDIO::allocateListener(void)
 void LLAudioEngine_FMODSTUDIO::shutdown()
 {
     stopInternetStream();
+    stopLocalLoop();
     cleanupEqualizer(); // S24 - Clean up equalizer before shutdown
     LLAudioEngine::shutdown();
 
@@ -425,7 +426,8 @@ void LLAudioEngine_FMODSTUDIO::setInternalGain(F32 gain)
     if (!Check_FMOD_Error(mSystem->getMasterChannelGroup(&master_group), "FMOD::System::getMasterChannelGroup")
         && master_group)
     {
-        master_group->setVolume(gain);
+        // [S24] the local loop sets its own level, so the master group stays open while it plays
+        master_group->setVolume(mLoopChannel ? 1.f : gain);
     }
 
     LLStreamingAudioInterface *saimpl = getStreamingAudioImpl();
@@ -435,6 +437,67 @@ void LLAudioEngine_FMODSTUDIO::setInternalGain(F32 gain)
         // master volume change.
         saimpl->setGain(saimpl->getGain());
     }
+}
+
+//-----------------------------------------------------------------------
+// [S24] streamed: opening reads the file's header, nothing is decoded ahead, and the stream loops without a gap. It
+// starts silent; the caller raises the gain.
+bool LLAudioEngine_FMODSTUDIO::startLocalLoop(const std::string& filename)
+{
+    stopLocalLoop();
+    if (!mInited || !mSystem || filename.empty() || !gDirUtilp->fileExists(filename))
+    {
+        return false;
+    }
+
+    if (Check_FMOD_Error(mSystem->createSound(filename.c_str(), FMOD_2D | FMOD_CREATESTREAM | FMOD_LOOP_NORMAL, nullptr, &mLoopSound), "FMOD::System::createSound"))
+    {
+        mLoopSound = nullptr;
+        return false;
+    }
+    if (Check_FMOD_Error(mSystem->playSound(mLoopSound, nullptr, true, &mLoopChannel), "FMOD::System::playSound"))
+    {
+        mLoopChannel = nullptr;
+        stopLocalLoop();
+        return false;
+    }
+    // 0 is the highest priority: no sound can take its voice
+    mLoopChannel->setPriority(0);
+    mLoopChannel->setVolume(0.f);
+    mLoopChannel->setPaused(false);
+    setInternalGain(mInternalGain);
+    return true;
+}
+
+// [S24] once a frame while the loop is held; nothing else updates the system before the world is up
+void LLAudioEngine_FMODSTUDIO::setLocalLoopGain(F32 gain)
+{
+    if (!mLoopChannel)
+    {
+        return;
+    }
+    mLoopChannel->setVolume(llclamp(gain, 0.f, 1.f));
+    mSystem->update();
+}
+
+// [S24] stops the loop and frees its stream; the master group goes back to the engine's own gain
+void LLAudioEngine_FMODSTUDIO::stopLocalLoop()
+{
+    if (!mLoopChannel && !mLoopSound)
+    {
+        return;
+    }
+    if (mLoopChannel)
+    {
+        mLoopChannel->stop();
+        mLoopChannel = nullptr;
+    }
+    if (mLoopSound)
+    {
+        mLoopSound->release();
+        mLoopSound = nullptr;
+    }
+    setInternalGain(mInternalGain);
 }
 
 //

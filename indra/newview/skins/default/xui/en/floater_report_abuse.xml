@@ -5,7 +5,7 @@
  layout="topleft"
  name="floater_report_abuse"
  help_topic="floater_report_abuse"
- title="REPORT ABUSE"
+ title="Report Abuse"
  width="333">
     <floater.string
      name="Screenshot">
@@ -16,6 +16,16 @@
 Time: [MSG_TIME]
 Text: [MSG_DESCRIPTION]
     </floater.string>
+    <!-- S24 : the ground, first so that it draws behind everything -->
+    <kv_report_ground
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="19"
+     width="333"
+     height="561"
+     mouse_opaque="false"
+     name="report_ground" />
     <texture_picker
      allow_no_texture="true"
      default_image_name="None"
@@ -27,6 +37,8 @@ Text: [MSG_DESCRIPTION]
      top="20"
      width="220" />
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -41,6 +53,8 @@ Text: [MSG_DESCRIPTION]
         Reporter:
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -55,6 +69,8 @@ Text: [MSG_DESCRIPTION]
         Loremipsum Dolorsitamut Longnamez
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -69,6 +85,8 @@ Text: [MSG_DESCRIPTION]
         Region:
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -82,6 +100,8 @@ Text: [MSG_DESCRIPTION]
         Region Name
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -96,6 +116,8 @@ Text: [MSG_DESCRIPTION]
         Position:
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -108,6 +130,8 @@ Text: [MSG_DESCRIPTION]
         {128.1, 128.1, 15.4}
     </text>
  <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -129,6 +153,8 @@ Text: [MSG_DESCRIPTION]
      top_pad="0"
      width="32" />
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -143,6 +169,8 @@ Text: [MSG_DESCRIPTION]
         Object:
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -158,6 +186,8 @@ Text: [MSG_DESCRIPTION]
         Consetetur Sadipscing
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -172,6 +202,8 @@ Text: [MSG_DESCRIPTION]
         Owner:
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -256,6 +288,8 @@ Text: [MSG_DESCRIPTION]
          value="67" />       
     </combo_box>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -270,6 +304,11 @@ Text: [MSG_DESCRIPTION]
         Abuser name:
     </text>
     <line_editor
+     use_bg_color="true"
+     bg_color="0.05 0.075 0.12 1"
+     text_color="0.91 0.93 0.97 1"
+     cursor_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.59 0.64 0.71 1"
      border_style="line"
      border_thickness="1"
      follows="left|top"
@@ -288,17 +327,9 @@ Text: [MSG_DESCRIPTION]
      tool_tip="Select the name of the abuser from a list"
      top_delta="0"
      width="100" />
-<!--    <check_box
-     height="23"
-     label="Don&apos;t know abuser&apos;s name"
-     layout="topleft"
-     left="10"
-     name="omit_abuser_name"
-     tool_tip="Check this if you are unable to provide the abuser&apos;s name"
-     top_pad="2"
-     visible="false"
-     width="250" />-->
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -313,6 +344,11 @@ Text: [MSG_DESCRIPTION]
         Location of Abuse:
     </text>
     <line_editor
+     use_bg_color="true"
+     bg_color="0.05 0.075 0.12 1"
+     text_color="0.91 0.93 0.97 1"
+     cursor_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.59 0.64 0.71 1"
      border_style="line"
      border_thickness="1"
      follows="left|top"
@@ -324,6 +360,8 @@ Text: [MSG_DESCRIPTION]
      top_pad="0"
      width="313" />
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -338,6 +376,11 @@ Text: [MSG_DESCRIPTION]
         Summary:
     </text>
     <line_editor
+     use_bg_color="true"
+     bg_color="0.05 0.075 0.12 1"
+     text_color="0.91 0.93 0.97 1"
+     cursor_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.59 0.64 0.71 1"
      border_style="line"
      border_thickness="1"
      follows="left|top"
@@ -349,6 +392,8 @@ Text: [MSG_DESCRIPTION]
      top_pad="0"
      width="313" />
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -363,6 +408,8 @@ Text: [MSG_DESCRIPTION]
         Details:
     </text>
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"
@@ -375,6 +422,11 @@ Text: [MSG_DESCRIPTION]
         Please be as specific as possible
     </text>
     <text_editor
+     bg_writeable_color="0.05 0.075 0.12 1"
+     bg_focus_color="0.05 0.075 0.12 1"
+     bg_readonly_color="0.05 0.075 0.12 1"
+     text_color="0.91 0.93 0.97 1"
+     cursor_color="0.91 0.93 0.97 1"
      follows="left|top"
      height="75"
      layout="topleft"
@@ -385,6 +437,8 @@ Text: [MSG_DESCRIPTION]
      width="313"
      word_wrap="true" />
     <text
+     text_color="0.91 0.93 0.97 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      type="string"
      length="1"
      follows="left|top"

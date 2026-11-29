@@ -1,122 +1,119 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="prefs_graphics_advanced" title="PRÉFÉRENCES GRAPHIQUES AVANCÉES">
 	<text name="GeneralText">
 		Général
 	</text>
-	<slider label="Limite d’affichage :" name="DrawDistance"/>
+	<slider label="Limite d’affichage :" name="DrawDistance" />
 	<text name="DrawDistanceMeterText2">
 		m
 	</text>
-	<slider label="Nb max. de particules :" name="MaxParticleCount"/>
-	<slider label="Qualité post-traitement :" name="RenderPostProcess"/>
+	<slider label="Nb max. de particules :" name="MaxParticleCount" />
+	<slider label="Qualité post-traitement :" name="RenderPostProcess" />
 	<text name="PostProcessText">
 		Faible
 	</text>
-	<text name="AvatarText">
-		Avatar
-	</text>
-	<slider label="Complexité max. :" name="IndirectMaxComplexity" tool_tip="Contrôle à quel moment un avatar complexe est représenté comme un « JellyDoll »"/>
+	<text name="AvatarText">Avatar</text>
+	<slider label="Complexité max. :" name="IndirectMaxComplexity" tool_tip="Contrôle à quel moment un avatar complexe est représenté comme un « JellyDoll »" />
 	<text name="IndirectMaxComplexityText">
 		0
 	</text>
-	<slider label="Avatars max. non éloignés en 2D :" name="IndirectMaxNonImpostors"/>
+	<slider label="Nb max. d’avatars animés :" name="IndirectMaxNonImpostors" />
 	<text name="IndirectMaxNonImpostorsText">
 		0
 	</text>
-	<slider label="Détail :" name="AvatarMeshDetail"/>
+	<slider label="Détail :" name="AvatarMeshDetail" />
 	<text name="AvatarMeshDetailText">
 		Faible
 	</text>
-	<slider label="Propriétés physiques :" name="AvatarPhysicsDetail"/>
+	<slider label="Propriétés physiques :" name="AvatarPhysicsDetail" />
 	<text name="AvatarPhysicsDetailText">
 		Faible
 	</text>
 	<text name="HardwareText">
 		Matériel
 	</text>
-	<slider label="Mémoire textures (Mo) :" name="GraphicsCardTextureMemory" tool_tip="Quantité de mémoire à affecter aux textures. Utilise la mémoire de la carte vidéo par défaut. Si vous réduisez ce paramètre, cela peut améliorer les performances, mais les textures risquent d’être floues."/>
-	<slider label="Indice du brouillard :" name="fog"/>
-	<slider label="Gamma :" name="gamma"/>
+	<slider label="Mémoire textures (Mo) :" name="GraphicsCardTextureMemory" tool_tip="Quantité de mémoire à affecter aux textures. Utilise la mémoire de la carte vidéo par défaut. Si vous réduisez ce paramètre, cela peut améliorer les performances, mais les textures risquent d’être floues." />
+	<slider label="Indice du brouillard :" name="fog" />
+	<slider label="Gamma :" name="gamma" />
 	<text name="(brightness, lower is brighter)">
 		(0 = défaut, valeur faible = plus lumineux)
 	</text>
-	<slider label="Filtre anisotrope:" name="ani"/>
-	<check_box initial_value="true" label="Activer OpenGL Vertex Buffer Objects" name="vbo" tool_tip="L’activation de cette option sur le matériel récent permet un gain de performance.  Cependant, les implémentations VBO pour le matériel plus ancien sont souvent médiocres et votre système risque de se planter quand cette option est activée."/>
-	<check_box initial_value="true" label="Activer la compression des textures (redémarrage requis)" name="texture compression" tool_tip="Comprime les textures en mémoire vidéo afin de permettre de charger des textures de résolution plus élevée au prix d’une certaine qualité de couleur."/>
-	<check_box initial_value="true" label="Activer le support pour l&apos;affichage en HiDPI (redémarrage requis)" name="use HiDPI" tool_tip="Activer OpenFL pour les dessins en haute résolution"/>
+	<slider label="Filtre anisotrope:" name="ani" tool_tip="0 désactive le filtrage anisotrope. Des valeurs plus élevées rendent plus net en vue oblique mais coûtent plus de temps GPU" />
+	
+	<check_box initial_value="true" label="Compression des textures (BC7)" name="texture compression" tool_tip="Compression de textures BC7 en temps réel sur le GPU : réduit l'usage de la VRAM d'environ 4:1 avec un impact minime sur le temps d'image. S'applique aux textures nouvellement chargées/redécodées, sans redémarrage. Expérimental." />
 	<text name="antialiasing label">
 		Anti-aliasing :
 	</text>
 	<combo_box label="Anti-aliasing" name="fsaa">
-		<combo_box.item label="Désactivé" name="FSAADisabled"/>
-		<combo_box.item label="2x" name="2x"/>
-		<combo_box.item label="4x" name="4x"/>
-		<combo_box.item label="8x" name="8x"/>
-		<combo_box.item label="16x" name="16x"/>
-	</combo_box>
+		<combo_box.item label="Désactivé" name="FSAADisabled" />
+		<combo_box.item label="2x" name="2x" />
+		<combo_box.item label="4x" name="4x" />
+		<combo_box.item label="8x" name="8x" />
+		<combo_box.item label="16x" name="16x" />
+	<combo_box.item name="FXAA" label="FXAA" /><combo_box.item name="SMAA" label="SMAA" /></combo_box>
 	<text name="antialiasing restart">
 		(redémarrage requis)
 	</text>
 	<text name="MeshText">
 		Maillage
 	</text>
-	<slider label="Détails des rendus des terrains :" name="TerrainMeshDetail"/>
+	<slider label="Détails des rendus des terrains :" name="TerrainMeshDetail" />
 	<text name="TerrainMeshDetailText">
 		Faible
 	</text>
-	<slider label="Arbres :" name="TreeMeshDetail"/>
+	<slider label="Arbres :" name="TreeMeshDetail" />
 	<text name="TreeMeshDetailText">
 		Faible
 	</text>
-	<slider label="Objets :" name="ObjectMeshDetail"/>
+	<slider label="Objets :" name="ObjectMeshDetail" />
 	<text name="ObjectMeshDetailText">
 		Faible
 	</text>
-	<slider label="Flexiprims :" name="FlexibleMeshDetail"/>
+	<slider label="Flexiprims :" name="FlexibleMeshDetail" />
 	<text name="FlexibleMeshDetailText">
 		Faible
 	</text>
 	<text name="ShadersText">
 		Effets
 	</text>
-	<check_box initial_value="true" label="Eau transparente" name="TransparentWater"/>
-	<check_box initial_value="true" label="Placage de relief et brillance" name="BumpShiny"/>
-	<check_box initial_value="true" label="Lumières locales" name="LocalLights"/>
-	<slider label="Rendu du terrain :" name="TerrainDetail"/>
+	<check_box initial_value="true" label="Eau transparente" name="TransparentWater" />
+	<check_box initial_value="true" label="Placage de relief et brillance" name="BumpShiny" />
+	<check_box initial_value="true" label="Lumières locales" name="LocalLights" />
+	<slider label="Rendu du terrain :" name="TerrainDetail" />
 	<text name="TerrainDetailText">
 		Faible
 	</text>
-	<check_box initial_value="true" label="Accélération du rendu des avatars" name="AvatarVertexProgram"/>
-	<check_box initial_value="true" label="Mouvement des habits" name="AvatarCloth"/>
+	<check_box initial_value="true" label="Accélération du rendu des avatars" name="AvatarVertexProgram" />
+	<check_box initial_value="true" label="Mouvement des habits" name="AvatarCloth" />
 	<text name="ReflectionsText">
 		Reflets dans l’eau :
 	</text>
 	<combo_box name="Reflections">
-		<combo_box.item label="Minimes" name="0"/>
-		<combo_box.item label="Terrain et arbres" name="1"/>
-		<combo_box.item label="Tous les objets statiques" name="2"/>
-		<combo_box.item label="Tous les objets et avatars" name="3"/>
-		<combo_box.item label="Tout" name="4"/>
+		<combo_box.item label="Minimes" name="0" />
+		<combo_box.item label="Terrain et arbres" name="1" />
+		<combo_box.item label="Tous les objets statiques" name="2" />
+		<combo_box.item label="Tous les objets et avatars" name="3" />
+		<combo_box.item label="Tout" name="4" />
 	</combo_box>
-	<check_box initial_value="true" label="Effets atmosphériques" name="WindLightUseAtmosShaders"/>
-	<slider label="Ciel :" name="SkyMeshDetail"/>
+	<check_box initial_value="true" label="Effets atmosphériques" name="WindLightUseAtmosShaders" />
+	<slider label="Ciel :" name="SkyMeshDetail" />
 	<text name="SkyMeshDetailText">
 		Faible
 	</text>
-	<check_box initial_value="true" label="Modèle d’éclairage avancé" name="UseLightShaders"/>
-	<check_box initial_value="true" label="Occlusion ambiante" name="UseSSAO"/>
-	<check_box initial_value="true" label="Profondeur de champ" name="UseDoF"/>
+	<check_box initial_value="true" label="Modèle d’éclairage avancé" name="UseLightShaders" />
+	<check_box initial_value="true" label="Occlusion ambiante" name="UseSSAO" />
+	<check_box initial_value="true" label="Profondeur de champ" name="UseDoF" />
 	<text name="RenderShadowDetailText">
 		Ombres :
 	</text>
 	<combo_box name="ShadowDetail">
-		<combo_box.item label="Aucun(e)" name="0"/>
-		<combo_box.item label="Soleil/Lune" name="1"/>
-		<combo_box.item label="Soleil/Lune + Projecteurs" name="2"/>
+		<combo_box.item label="Aucun(e)" name="0" />
+		<combo_box.item label="Soleil/Lune" name="1" />
+		<combo_box.item label="Soleil/Lune + Projecteurs" name="2" />
 	</combo_box>
-	<button label="Réinitialiser les paramètres recommandés" name="Defaults"/>
-	<button label="OK" label_selected="OK" name="OK"/>
-	<button label="Annuler" label_selected="Annuler" name="Cancel"/>
-	<check_box label="RenderAvatarMaxComplexity" name="RenderAvatarMaxComplexity"/>
-	<check_box label="RenderAvatarMaxNonImpostors" name="RenderAvatarMaxNonImpostors"/>
-</floater>
+	<button label="Réinitialiser les paramètres recommandés" name="Defaults" />
+	<button label="OK" label_selected="OK" name="OK" />
+	<button label="Annuler" label_selected="Annuler" name="Cancel" />
+	<check_box label="RenderAvatarMaxComplexity" name="RenderAvatarMaxComplexity" />
+	<check_box label="RenderAvatarMaxNonImpostors" name="RenderAvatarMaxNonImpostors" />
+<combo_box name="fsaa quality" label="Lissage"><combo_box.item name="Low" label="Faible" /><combo_box.item name="Medium" label="Moyen" /><combo_box.item name="High" label="Élevé" /><combo_box.item name="Ultra" label="Ultra" /></combo_box><combo_box name="HeroProbeUpdateRate"><combo_box.item name="6" label="Faible" /><combo_box.item name="3" label="Moyen" /><combo_box.item name="1" label="Élevé" /><combo_box.item name="0" label="Ultra" /></combo_box><slider name="MaxLights" label="Lumières proches max. :" /><text name="MaxTextureResolutionLabel">Résolution LOD maximale :</text><combo_box name="MaxTextureResolution" tool_tip="Résolution maximale des textures à « niveau de détail »" /><check_box name="vsync" label="Activer la VSync" tool_tip="Synchronise la fréquence d'images sur le taux de rafraîchissement de l'écran, ce qui donne des performances fluides." /><text name="AvatarComplexityModeLabel">Affichage des avatars :</text><combo_box name="AvatarComplexityMode"><combo_box.item name="0" label="Limiter par complexité" /><combo_box.item name="1" label="Toujours afficher les amis" /><combo_box.item name="2" label="Afficher les amis seuls" /></combo_box><text name="antialiasing quality label">Qualité de l'anticrénelage :</text><check_box name="VintageMode" label="HDR et émissif" /><check_box name="ScreenSpaceReflections" label="Réflexions en espace écran" /><text name="ReflectionDetailText">Mode d'actualisation :</text><combo_box name="ReflectionDetail"><combo_box.item name="-1" label="Une fois" /><combo_box.item name="0" label="Statique" /><combo_box.item name="1" label="Statique et dynamique" /><combo_box.item name="2" label="Temps réel" /></combo_box><text name="ReflectionProbeText">Contenu des réflexions :</text><combo_box name="ReflectionLevel"><combo_box.item name="0" label="Ciel et nuages" /><combo_box.item name="1" label="+ terrain" /><combo_box.item name="2" label="+ eau" /><combo_box.item name="3" label="Tout" /></combo_box><text name="ReflectionProbeCount">Emplacements de cubes :</text><combo_box name="ProbeCount" label="Cubes :"><combo_box.item name="1" label="1 (ciel seul)" /></combo_box><check_box name="BoxProbes" label="Sondes cubiques" /><slider name="RenderExposure" label="Exposition :" /><check_box name="Mirrors" label="Miroirs" /><text name="MirrorResolutionText">Résolution des miroirs :</text><text name="HeroProbeUpdateText">Actualisation des miroirs :</text><slider name="RenderCASSharpnessSlider" label="Netteté (CAS) :" tool_tip="Netteté à une échelle de rendu de 100 %. Grisé sous 100 % : utilisez alors Netteté (FSR, échelle &lt; 100 %) dans S24 Engine." /><text name="TonemapTypeText">Mappeur de tons :</text><combo_box name="TonemapType"><combo_box.item name="0" label="Khronos Neutral" /><combo_box.item name="1" label="ACES" /><combo_box.item name="2" label="Hable (Uncharted 2)" /><combo_box.item name="3" label="Uchimura" /><combo_box.item name="4" label="ACES (Fast)" /><combo_box.item name="5" label="AgX" /></combo_box><slider name="TonemapMix" label="Mixage du tone mapping :" tool_tip="Mélange entre couleurs linéaires et couleurs après mappage des tons" /></floater>

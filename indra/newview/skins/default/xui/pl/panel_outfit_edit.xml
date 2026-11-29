@@ -16,7 +16,7 @@
 	<panel name="header_panel">
 		<panel name="outfit_name_and_status">
 			<text name="status" value="Trwa edycja..." />
-		</panel>
+		<text name="curr_outfit_name" value="[Obecny strój]" /></panel>
 	</panel>
 	<layout_stack name="im_panels">
 		<layout_panel name="outfit_wearables_panel">
@@ -47,6 +47,6 @@
 			<layout_panel name="revert_btn_lp">
 				<button label="Cofnij zmiany" name="revert_btn" tool_tip="Przywróć ostatnią zapisaną wersję" />
 			</layout_panel>
-		</layout_stack>
+		<layout_panel name="save_as_btn_lp"><button name="save_as_btn" label="Zapisz jako..." /></layout_panel></layout_stack>
 	</panel>
 </panel>

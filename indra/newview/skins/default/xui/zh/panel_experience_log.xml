@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<panel label="EVENTS">
-	<string name="no_events" value="無活動。"/>
-	<string name="loading" value="載入中..."/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel label="EVENTS" name="panel_experience_log">
+	<string name="no_events" value="無活動。" />
+	<string name="loading" value="載入中..." />
 	<layout_stack>
 		<layout_panel>
 			<scroll_list name="experience_log_list">
-				<columns label="時間" name="time"/>
-				<columns label="活動" name="event"/>
-				<columns label="體驗" name="experience_name"/>
-				<columns label="物件" name="object_name"/>
+				<columns label="時間" name="time" />
+				<columns label="活動" name="event" />
+				<columns label="體驗" name="experience_name" />
+				<columns label="物件" name="object_name" />
 			</scroll_list>
-			<button label="通知" name="btn_notify"/>
-			<button label="簡覽" name="btn_profile_xp"/>
-			<button label="回報" name="btn_report_xp"/>
+			<button label="通知" name="btn_notify" />
+			<button label="簡覽" name="btn_profile_xp" />
+			<button label="回報" name="btn_report_xp" />
 		</layout_panel>
 		<layout_panel name="button_panel">
-			<check_box label="對所有活動作通知    天數" name="notify_all"/>
-			<button label="清除" name="btn_clear"/>
-			<button label="&lt;" name="btn_prev"/>
-			<button label="&gt;" name="btn_next"/>
+			<check_box label="對所有活動作通知    天數" name="notify_all" />
+			<button label="清除" name="btn_clear" />
+			<button label="&lt;" name="btn_prev" />
+			<button label="&gt;" name="btn_next" />
 		</layout_panel>
 	</layout_stack>
-</panel>
+<layout_stack name="ls1"><layout_panel name="list panel"><scroll_list name="experience_log_list"><columns name="time" label="時間" /><columns name="event" label="活動" /><columns name="experience_name" label="體驗" /><columns name="object_name" label="物件" /></scroll_list><button name="btn_profile_xp" label="簡覽" /><button name="btn_report_xp" label="舉報" /><button name="btn_notify" label="通知" /></layout_panel><layout_panel name="button_panel"><button name="btn_clear" label="清除" /><check_box name="notify_all" label="通知所有事件   天" /></layout_panel></layout_stack></panel>

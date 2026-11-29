@@ -27,6 +27,7 @@
 #include "linden_common.h"
 
 #include "llscrollbar.h"
+#include "llkvtheme.h"
 
 #include "llmath.h"
 #include "lltimer.h"
@@ -516,9 +517,64 @@ void LLScrollbar::reshape(S32 width, S32 height, bool called_from_parent)
 }
 
 
+void LLScrollbar::setKVStyle(bool on)
+{
+    mKVStyle = on;
+    if (!on) { return; }
+    for (LLButton* b : { mLineUpBtn, mLineDownBtn })
+    {
+        if (!b) { continue; }
+        b->setImageColor(LLColor4::transparent);
+        b->setDisabledImageColor(LLColor4::transparent);
+        b->setHoverGlowStrength(0.f);
+        b->setFlashColor(LLColor4::transparent);
+        b->setImageOverlay(std::string());
+    }
+}
+
 void LLScrollbar::draw()
 {
     if (!getRect().isValid()) return;
+
+    if (mKVStyle)
+    {
+        const LLColor4 accent = ll_kv_accent();
+        S32 mx = 0, my = 0;
+        LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
+        const bool other_captor = gFocusMgr.getMouseCapture() && gFocusMgr.getMouseCapture() != this;
+        const bool hot = getEnabled() && !other_captor && (hasMouseCapture() || mThumbRect.pointInRect(mx, my));
+        const S32 w = getRect().getWidth();
+        const S32 h = getRect().getHeight();
+        const bool vertical = (mOrientation == VERTICAL);
+        const S32 inset = 4;
+        // the rail
+        const LLRect rail = vertical ? LLRect(inset, h - mThickness, w - inset, mThickness) : LLRect(mThickness, h - inset, w - mThickness, inset);
+        dx_rect_2d(rail, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
+        // the thumb
+        if (getEnabled() && mThumbRect.getWidth() > 0 && mThumbRect.getHeight() > 0)
+        {
+            LLRect thumb = mThumbRect;
+            if (vertical) { thumb.mLeft += inset; thumb.mRight -= inset; }
+            else { thumb.mBottom += inset; thumb.mTop -= inset; }
+            dx_rect_2d(thumb, LLColor4(accent.mV[0], accent.mV[1], accent.mV[2], hot ? 0.85f : 0.45f), true);
+        }
+        // the arrows
+        const LLColor4 arrow(accent.mV[0], accent.mV[1], accent.mV[2], getEnabled() ? 0.7f : 0.25f);
+        const S32 t = mThickness;
+        const S32 m = t / 2;
+        if (vertical)
+        {
+            dx_triangle_2d(m - 3, h - m - 2, m + 3, h - m - 2, m, h - m + 2, arrow, true);
+            dx_triangle_2d(m - 3, m + 2, m + 3, m + 2, m, m - 2, arrow, true);
+        }
+        else
+        {
+            dx_triangle_2d(m + 2, h / 2 - 3, m + 2, h / 2 + 3, m - 2, h / 2, arrow, true);
+            dx_triangle_2d(w - m - 2, h / 2 - 3, w - m - 2, h / 2 + 3, w - m + 2, h / 2, arrow, true);
+        }
+        LLView::draw();
+        return;
+    }
 
     if(mBGVisible)
     {

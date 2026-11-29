@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Подборка" name="panel_picks">
-	<string name="no_picks" value="Нет подборки"/>
+	<string name="no_picks" value="Нет подборки" />
 	<text name="Tell everyone about your favorite places in Second Life.">
 		Сообщить всем о ваших избранных службах в Second Life.
 	</text>
-	<button label="Новый..." name="new_btn"/>
-	<button label="Удалить..." name="delete_btn"/>
+	<button label="Новый..." name="new_btn" />
+	<button label="Удалить..." name="delete_btn" />
 	<text name="picks_panel_text">
 		Загрузка...
 	</text>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="main_body"><text name="picks_panel_text">Загрузка...</text></layout_panel><layout_panel name="buttons_header"><text name="header_text">Расскажите всем о своих любимых местах в Second Life.</text><button name="new_btn" label="Новая..." tool_tip="Создать подборку в текущем месте" /><button name="delete_btn" label="Удал..." tool_tip="Удалить выбранную подборку" /></layout_panel></layout_stack></panel>

@@ -9,7 +9,7 @@
  min_height="128"
  min_width="128"
  name="Map"
- title="MINI-MAP"
+ title="Mini Map"
  help_topic="map"
  save_rect="true"
  save_visibility="true"
@@ -58,76 +58,4 @@
      width="200"
      height="200"
      top="0"/>
-    <text
-     type="string"
-     length="1"
-     label="N"
-     layout="topleft"
-     name="floater_map_north"
-     text_color="1 1 1 0.7">
-        N
-    </text>
-    <text
-     type="string"
-     length="1"
-     label="E"
-     layout="topleft"
-     name="floater_map_east"
-     text_color="1 1 1 0.7">
-        E
-    </text>
-    <text
-     type="string"
-     length="1"
-     label="W"
-     layout="topleft"
-     name="floater_map_west"
-     text_color="1 1 1 0.7">
-        W
-    </text>
-    <text
-     type="string"
-     length="1"
-     label="S"
-     layout="topleft"
-     name="floater_map_south"
-     text_color="1 1 1 0.7">
-        S
-    </text>
-    <text
-     type="string"
-     length="1"
-     label="SE"
-     layout="topleft"
-     name="floater_map_southeast"
-     text_color="1 1 1 0.7">
-        SE
-    </text>
-    <text
-     type="string"
-     length="1"
-     label="NE"
-     layout="topleft"
-     name="floater_map_northeast"
-     text_color="1 1 1 0.7">
-        NE
-    </text>
-    <text
-     type="string"
-     length="1"
-     label="SW"
-     layout="topleft"
-     name="floater_map_southwest"
-     text_color="1 1 1 0.7">
-        SW
-    </text>
-    <text
-     type="string"
-     length="1"
-     label="NW"
-     layout="topleft"
-     name="floater_map_northwest"
-     text_color="1 1 1 0.7">
-        NW
-    </text>
 </floater>

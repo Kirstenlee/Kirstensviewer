@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="preview_anim">
 	<floater.string name="Title">
 		アニメーション：[NAME]
@@ -6,6 +6,13 @@
 	<text name="desc txt">
 		説明：
 	</text>
-	<button label="インワールドで再生" label_selected="停止" name="Inworld" tool_tip="他人から見えるように再生します。"/>
-	<button label="ローカル再生" label_selected="停止" name="Locally" tool_tip="自分だけが見えるように再生します。"/>
-</floater>
+	<button label="インワールドで再生" label_selected="停止" name="Inworld" tool_tip="他人から見えるように再生します。" />
+	<button label="ローカル再生" label_selected="停止" name="Locally" tool_tip="自分だけが見えるように再生します。" />
+<text name="adv_trigger">詳細設定</text><text name="desc inworld">他の人にも表示</text><text name="desc local">自分にだけ表示</text><text name="AdvancedStats">
+優先度：[PRIORITY]
+長さ：[DURATION]秒
+イーズイン：[EASE_IN]秒
+イーズアウト：[EASE_OUT]秒
+ループ：[IS_LOOP]
+ジョイント：[NUM_JOINTS]
+</text></floater>

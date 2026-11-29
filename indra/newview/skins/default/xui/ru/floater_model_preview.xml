@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="Model Preview" title="ПЕРЕДАЧА МОДЕЛИ">
-	<string name="status_idle"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Model Preview" title="Передача модели">
+	<string name="status_idle" />
 	<string name="status_parse_error">
 		Ошибка. Проблема при анализе файла DAE – см. подробности в журнале.
 	</string>
@@ -82,75 +82,75 @@
 				Эта модель представляет...
 			</text>
 			<combo_box name="model_category_combo">
-				<combo_item label="Выберите вариант..." name="Choose one"/>
-				<combo_item label="Форма аватара" name="Avatar shape"/>
-				<combo_item label="Присоединение аватара" name="Avatar attachment"/>
-				<combo_item label="Подвижный объект (машина, животное)" name="Moving object (vehicle, animal)"/>
-				<combo_item label="Строительный компонент" name="Building Component"/>
-				<combo_item label="Большая, неподвижная и т.д." name="Large, non moving etc"/>
-				<combo_item label="Малая, неподвижная и т.д." name="Smaller, non-moving etc"/>
-				<combo_item label="Ни один из них" name="Not really any of these"/>
+				<combo_item label="Выберите вариант..." name="Choose one" />
+				<combo_item label="Форма аватара" name="Avatar shape" />
+				<combo_item label="Присоединение аватара" name="Avatar attachment" />
+				<combo_item label="Подвижный объект (машина, животное)" name="Moving object (vehicle, animal)" />
+				<combo_item label="Строительный компонент" name="Building Component" />
+				<combo_item label="Большая, неподвижная и т.д." name="Large, non moving etc" />
+				<combo_item label="Малая, неподвижная и т.д." name="Smaller, non-moving etc" />
+				<combo_item label="Ни один из них" name="Not really any of these" />
 			</combo_box>
 		</panel>
 		<tab_container name="import_tab">
 			<panel label="Уровень детализации" name="lod_panel" title="Уровень детализации">
-				<text initial_value="Источник" name="source" value="Источник"/>
-				<text initial_value="Треугольники" name="triangles" value="Треугольники"/>
-				<text initial_value="Вершины" name="vertices" value="Вершины"/>
-				<text initial_value="Высокий" name="high_label" value="Высокий"/>
+				<text initial_value="Источник" name="source" value="Источник" />
+				<text initial_value="Треугольники" name="triangles" value="Треугольники" />
+				<text initial_value="Вершины" name="vertices" value="Вершины" />
+				<text initial_value="Высокий" name="high_label" value="Высокий" />
 				<combo_box name="lod_source_high">
-					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла"/>
-					<item label="Создать" name="Generate" value="Создать"/>
-				</combo_box>
-				<button label="Обзор..." name="lod_browse_high"/>
+					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла" />
+					<item label="Создать" name="Generate" value="Создать" />
+				<item name="MeshOpt Auto" label="Создать: авто" /><item name="MeshOptCombine" label="Создать: точно" /><item name="MeshOptSloppy" label="Создать: грубо" /></combo_box>
+				<button label="Обзор..." name="lod_browse_high" />
 				<combo_box name="lod_mode_high">
-					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников"/>
-					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки"/>
+					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников" />
+					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки" />
 				</combo_box>
-				<text initial_value="0" name="high_triangles" value="0"/>
-				<text initial_value="0" name="high_vertices" value="0"/>
-				<text initial_value="Средний" name="medium_label" value="Средний"/>
+				<text initial_value="0" name="high_triangles" value="0" />
+				<text initial_value="0" name="high_vertices" value="0" />
+				<text initial_value="Средний" name="medium_label" value="Средний" />
 				<combo_box name="lod_source_medium">
-					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла"/>
-					<item label="Создать" name="Generate" value="Создать"/>
-					<item label="Использовать УД выше" name="Use LoD above" value="Использовать УД выше"/>
-				</combo_box>
-				<button label="Обзор..." name="lod_browse_medium"/>
+					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла" />
+					<item label="Создать" name="Generate" value="Создать" />
+					<item label="Использовать УД выше" name="Use LoD above" value="Использовать УД выше" />
+				<item name="MeshOpt Auto" label="Создать: авто" /><item name="MeshOptCombine" label="Создать: точно" /><item name="MeshOptSloppy" label="Создать: грубо" /></combo_box>
+				<button label="Обзор..." name="lod_browse_medium" />
 				<combo_box name="lod_mode_medium">
-					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников"/>
-					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки"/>
+					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников" />
+					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки" />
 				</combo_box>
-				<text initial_value="0" name="medium_triangles" value="0"/>
-				<text initial_value="0" name="medium_vertices" value="0"/>
-				<text initial_value="Низкий" name="low_label" value="Низкий"/>
+				<text initial_value="0" name="medium_triangles" value="0" />
+				<text initial_value="0" name="medium_vertices" value="0" />
+				<text initial_value="Низкий" name="low_label" value="Низкий" />
 				<combo_box name="lod_source_low">
-					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла"/>
-					<item label="Создать" name="Generate" value="Создать"/>
-					<item label="Использовать УД выше" name="Use LoD above" value="Использовать УД выше"/>
-				</combo_box>
-				<button label="Обзор..." name="lod_browse_low"/>
+					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла" />
+					<item label="Создать" name="Generate" value="Создать" />
+					<item label="Использовать УД выше" name="Use LoD above" value="Использовать УД выше" />
+				<item name="MeshOpt Auto" label="Создать: авто" /><item name="MeshOptCombine" label="Создать: точно" /><item name="MeshOptSloppy" label="Создать: грубо" /></combo_box>
+				<button label="Обзор..." name="lod_browse_low" />
 				<combo_box name="lod_mode_low">
-					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников"/>
-					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки"/>
+					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников" />
+					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки" />
 				</combo_box>
-				<text initial_value="0" name="low_triangles" value="0"/>
-				<text initial_value="0" name="low_vertices" value="0"/>
-				<text initial_value="Самый низкий" name="lowest_label" value="Самый низкий"/>
+				<text initial_value="0" name="low_triangles" value="0" />
+				<text initial_value="0" name="low_vertices" value="0" />
+				<text initial_value="Самый низкий" name="lowest_label" value="Самый низкий" />
 				<combo_box name="lod_source_lowest">
-					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла"/>
-					<item label="Создать" name="Generate" value="Создать"/>
-					<item label="Использовать УД выше" name="Use LoD above" value="Использовать УД выше"/>
-				</combo_box>
-				<button label="Обзор..." name="lod_browse_lowest"/>
+					<item label="Загрузка из файла" name="Load from file" value="Загрузка из файла" />
+					<item label="Создать" name="Generate" value="Создать" />
+					<item label="Использовать УД выше" name="Use LoD above" value="Использовать УД выше" />
+				<item name="MeshOpt Auto" label="Создать: авто" /><item name="MeshOptCombine" label="Создать: точно" /><item name="MeshOptSloppy" label="Создать: грубо" /></combo_box>
+				<button label="Обзор..." name="lod_browse_lowest" />
 				<combo_box name="lod_mode_lowest">
-					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников"/>
-					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки"/>
+					<item label="Предельное число треугольников" name="Triangle Limit" value="Предельное число треугольников" />
+					<item label="Порог ошибки" name="Error Threshold" value="Порог ошибки" />
 				</combo_box>
-				<text initial_value="0" name="lowest_triangles" value="0"/>
-				<text initial_value="0" name="lowest_vertices" value="0"/>
-				<check_box label="Генерировать нормали" name="gen_normals"/>
-				<text initial_value="Угол сгиба:" name="crease_label" value="Угол сгиба:"/>
-				<spinner name="crease_angle" value="75"/>
+				<text initial_value="0" name="lowest_triangles" value="0" />
+				<text initial_value="0" name="lowest_vertices" value="0" />
+				<check_box label="Генерировать нормали" name="gen_normals" />
+				<text initial_value="Угол сгиба:" name="crease_label" value="Угол сгиба:" />
+				<spinner name="crease_angle" value="75" />
 			</panel>
 			<panel label="Физика" name="physics_panel">
 				<panel name="physics geometry">
@@ -176,8 +176,8 @@
 						<combo_item name="load_from_file">
 							Из файла
 						</combo_item>
-					</combo_box>
-					<button label="Обзор..." name="physics_browse"/>
+					<combo_item name="physics_bounding_box">Ограничивающий бокс</combo_item></combo_box>
+					<button label="Обзор..." name="physics_browse" />
 				</panel>
 				<panel name="physics analysis">
 					<text name="method_label">
@@ -192,9 +192,9 @@
 					<text name="smooth_method_label">
 						Гладкость:
 					</text>
-					<check_box label="Закрыть отверстия" name="Close Holes (Slow)"/>
-					<button label="Анализ" name="Decompose"/>
-					<button label="Отмена" name="decompose_cancel"/>
+					<check_box label="Закрыть отверстия" name="Close Holes (Slow)" />
+					<button label="Анализ" name="Decompose" />
+					<button label="Отмена" name="decompose_cancel" />
 				</panel>
 				<panel name="physics simplification">
 					<text name="second_step_label">
@@ -212,9 +212,9 @@
 					<text name="Retain%_label">
 						Сохранять:
 					</text>
-					<combo_box name="Combine Quality" value="1"/>
-					<button label="Упрощение" name="Simplify"/>
-					<button label="Отмена" name="simplify_cancel"/>
+					<combo_box name="Combine Quality" value="1" />
+					<button label="Упрощение" name="Simplify" />
+					<button label="Отмена" name="simplify_cancel" />
 				</panel>
 				<panel name="physics info">
 					<text name="results_text">
@@ -230,36 +230,36 @@
 						Оболочек: [HULLS]
 					</text>
 				</panel>
-			</panel>
+			<panel name="physics analysis havok"><text name="analysis_method_label">Метод:</text><text name="quality_label">Качество:</text><button name="decompose_cancel" label="Отмена" /><text name="method_label">Шаг 2: преобразовать в оболочки (необязательно)</text><text name="smooth_method_label">Сглаживание:</text><check_box name="Close Holes (Slow)" label="Закрыть отверстия" /><button name="Decompose" label="Анализ" /></panel><panel name="physics analysis vhacd"><button name="analyze_cancel" label="Отмена" /><text name="method_label">Шаг 2: преобразовать в оболочки (необязательно)</text><text name="analysis_method_label">Режим заполнения:</text><text name="resolution_label">Разрешение:</text><text name="hulls_label">Оболочек на сетку:</text><text name="smooth_method_label">Вершин на оболочку:</text><text name="tolerance_label">Допуск ошибки:</text><button name="Analyze" label="Анализ" /></panel></panel>
 			<panel label="Параметры передачи" name="modifiers_panel">
 				<text name="scale_label">
 					Масштаб (1=не масштабировать):
 				</text>
-				<spinner name="import_scale" value="1.0"/>
+				<spinner name="import_scale" value="1.0" />
 				<text name="dimensions_label">
 					Размеры:
 				</text>
 				<text name="import_dimensions">
 					[X] X [Y] X [Z]
 				</text>
-				<check_box label="Включить текстуры" name="upload_textures"/>
+				<check_box label="Включить текстуры" name="upload_textures" />
 				<text name="include_label">
 					Только для моделей аватаров:
 				</text>
-				<check_box label="Включить вес кожи" name="upload_skin"/>
-				<check_box label="Включить положения суставов" name="upload_joints"/>
-				<check_box label="Фиксировать масштаб, если определено положение сустава" name="lock_scale_if_joint_position"/>
+				<check_box label="Включить вес кожи" name="upload_skin" />
+				<check_box label="Включить положения суставов" name="upload_joints" />
+				<check_box label="Фиксировать масштаб, если определено положение сустава" name="lock_scale_if_joint_position" />
 				<text name="pelvis_offset_label">
 					Смещение по Z (поднять или опустить аватар):
 				</text>
-				<spinner name="pelvis_offset" value="0.0"/>
+				<spinner name="pelvis_offset" value="0.0" />
 			</panel>
-		</tab_container>
+		<panel name="rigging_panel" label="Переопределения" title="Риггинг"><check_box name="upload_skin" label="Включить веса скиннинга" /><check_box name="upload_joints" label="Включить позиции суставов" /><check_box name="lock_scale_if_joint_position" label="Фиксировать масштаб, если задана позиция сустава" /><text name="pelvis_offset_label">Смещение по Z (поднять/опустить аватар):</text><text name="skin_too_many_joints">Слишком много суставов скиннинга</text><text name="skin_unknown_joint">В модели есть неизвестные суставы</text><text name="joints_descr">Суставы:</text><text name="conflicts_description">Конфликтов: [CONFLICTS], суставов: [JOINTS_COUNT]</text><text name="pos_overrides_descr">Переопределения позиции сустава «[JOINT]»:</text><scroll_list name="pos_overrides_list"><scroll_list.columns name="model_name" label="Модель" /></scroll_list></panel><panel name="logs_panel" label="Журнал" title="Журнал"><check_box name="verbose_logging" label="Подробный журнал (может сильно замедлить)" /></panel></tab_container>
 		<panel name="weights_and_warning_panel">
-			<button label="Рассчитать вес и плату" name="calculate_btn" tool_tip="Рассчитать вес и плату"/>
-			<button label="Отмена" name="cancel_btn"/>
-			<button label="Передать" name="ok_btn" tool_tip="Передать в симулятор"/>
-			<button label="Очистить настройки и сбросить форму" name="reset_btn"/>
+			<button label="Рассчитать вес и плату" name="calculate_btn" tool_tip="Рассчитать вес и плату" />
+			<button label="Отмена" name="cancel_btn" />
+			<button label="Передать" name="ok_btn" tool_tip="Передать в симулятор" />
+			<button label="Очистить настройки и сбросить форму" name="reset_btn" />
 			<text name="upload_fee">
 				Плата за передачу: L$ [FEE]
 			</text>
@@ -281,10 +281,28 @@
 			<text name="warning_message">
 				У вас нет прав на передачу сеточных моделей. [[VURL] Узнайте, как] получить их.
 			</text>
-			<text name="status">
-				[STATUS]
-			</text>
-		</panel>
+			<text name="status">[STATUS]</text>
+		<panel name="price_breakdown_panel"><text name="price_breakdown_labels">
+Загрузка:
+Физика:
+Копии:
+Текстуры:
+Модель:
+</text><text name="price_breakdown">
+[STREAMING]
+[PHYSICS]
+[INSTANCES]
+[TEXTURES]
+[MODEL]
+</text></panel><panel name="physics_costs_panel">--&gt;<text name="physics_breakdown_labels">
+Базовая оболочка:
+Сетка:
+Анализ:
+</text><text name="physics_breakdown">
+[PCH]
+[PM]
+[PHU]
+</text></panel></panel>
 	</panel>
 	<text name="lod_label">
 		Просмотр:
@@ -307,13 +325,13 @@
 		<text name="label_display">
 			Показать...
 		</text>
-		<check_box label="Ребра" name="show_edges"/>
-		<check_box label="Физика" name="show_physics"/>
-		<check_box label="Текстуры" name="show_textures"/>
-		<check_box label="Вес кожи" name="show_skin_weight"/>
-		<check_box label="Суставы" name="show_joint_positions"/>
+		<check_box label="Ребра" name="show_edges" />
+		<check_box label="Физика" name="show_physics" />
+		<check_box label="Текстуры" name="show_textures" />
+		<check_box label="Вес кожи" name="show_skin_weight" />
+		<check_box label="Суставы" name="show_joint_positions" />
 		<text name="physics_explode_label">
 			Просмотр разложения:
 		</text>
-	</panel>
-</floater>
+	<check_box name="show_joint_overrides" label="Позиции суставов" /></panel>
+<string name="phys_status_degenerate_triangles">Физическая сетка слишком плотная или содержит вырожденные треугольники. Исправьте с помощью «Анализ/Упростить».</string><string name="ModelTextureScaling">Одна или несколько текстур этой модели были уменьшены до допустимых пределов.</string><string name="TooManyJoint">Скиннинг отключен: слишком много суставов: [JOINTS], максимум: [MAX]</string><string name="UnrecognizedJoint">Риггинг на нераспознанное имя сустава [NAME]</string><string name="UnknownJoints">Скиннинг отключен из-за неизвестных суставов: [COUNT]</string><string name="ModelLoaded">Модель [MODEL_NAME] загружена</string><string name="InvBindCountMismatch">Число матриц привязки не совпадает с числом суставов</string><string name="IncompleteTC">Данные текстурных координат неполны.</string><string name="PositionNaN">Обнаружено NaN при загрузке позиций из DAE-модели, модель неверна.</string><string name="NormalsNaN">Обнаружено NaN при загрузке нормалей из DAE-модели, модель неверна.</string><string name="NegativeScaleTrans">Обнаружен отрицательный масштаб, преобразование не поддерживается. domInstance_geometry: [LABEL]</string><string name="NegativeScaleNormTrans">Обнаружен отрицательный масштаб, преобразование после нормализации не поддерживается. domInstance_geometry: [LABEL]</string><string name="CantResolveGeometryUrl">Не удалось разрешить URL геометрии.</string><string name="ParsingErrorBadElement">Неверный элемент</string><string name="ParsingErrorCantParseScene">Не удалось разобрать сцену</string><string name="ParsingErrorCorrupt">Ошибка dae — обычно означает поврежденный файл.</string><string name="ParsingErrorNoController">Не удалось проверить контроллер</string><string name="ParsingErrorNoDoc">Не найден внутренний документ</string><string name="ParsingErrorNoRoot">В документе нет корня</string><string name="ParsingErrorNoScene">В документе нет visual_scene</string><string name="ParsingErrorPositionInvalidModel">Невозможно обработать сетку без данных позиций. Неверная модель.</string><string name="UnknownException">Сбой импортера при обработке [FILENAME]. Если это произошло, а файл исправен, сообщите о проблеме в службу поддержки Second Life. Исключение: [EXCEPTION].</string><string name="NoScenesFound">В файле GLTF не определены сцены</string><string name="InvalidMeshReference">Узел [NODE_NAME] ссылается на неверную сетку [MESH_INDEX] (всего сеток: [TOTAL_MESHES])</string><string name="InvalidGeometryNonTriangulated">Сетка [MESH_NAME], примитив [PRIMITIVE_INDEX]: неверная геометрия, индексов: [INDEX_COUNT] (нужна триангуляция)</string><string name="EmptyVertexArray">Сетка [MESH_NAME], примитив [PRIMITIVE_INDEX]: пустой массив вершин</string><string name="ErrorIndexLimit">Невозможно обработать сетку [MESH_NAME] из-за предела в 65 534 вершины. Число вершин: [VERTEX_COUNT]</string><string name="TextureFound">Найдена текстура [TEXTURE_NAME] для материала [MATERIAL_NAME]</string><string name="IgnoredExtension">Модель использует неподдерживаемое расширение: [EXT], связанные свойства материала игнорируются</string><string name="UnsupportedExtension">Невозможно загрузить модель, неподдерживаемое расширение: [EXT]</string><string name="FailedToCreateTempFile">Не удалось создать временный файл для встроенной текстуры [TEXTURE_TYPE] [TEXTURE_INDEX]: [TEMP_FILE]</string><string name="SkinJointsOverLimit">Скин [SKIN_INDEX] определяет совместимых суставов: [JOINT_COUNT], максимум: [MAX]. Неиспользуемые суставы будут удалены в каждой модели.</string><string name="SkinUsupportedJoints">Скин [SKIN_INDEX] определяет суставов: [JOINT_COUNT], но распознаны и совместимы только [LEGAL_COUNT]</string><string name="SkinUnusedJoints">Скин [SKIN_INDEX] определяет совместимых суставов: [JOINT_COUNT], из них использованы только [USED_COUNT]</string><string name="ModelTooManyJoints">Модель [MODEL_NAME] использует [JOINT_COUNT], максимум: [MAX], загрузка может не удаться</string><string name="ModelSplitPrimitive">Слишком много вершин в примитиве [MODEL_NAME], он разделен на грани: [FACE_COUNT]</string><string name="ModelTooManySubmodels">Модель [MODEL_NAME] содержит созданных частей сетки: [SUBMODEL_COUNT], они урезаны до [SUBMODEL_LIMIT]</string><string name="ParsingErrorMissingBuffer">Буфер отсутствует или пуст [BUFFER_NAME].</string><string name="ParsingErrorMissingBufferBin">Буфер отсутствует или пуст. Проверьте наличие файла [BUFFER_URI].</string><string name="ParsingErrorException">Анализатору не удалось обработать [FILENAME], файл может быть поврежден, неполон или защищен от чтения. Исключение: [EXCEPTION].</string></floater>

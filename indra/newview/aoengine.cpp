@@ -1137,7 +1137,8 @@ const AOSet* AOEngine::getCurrentSet() const
 }
 const AOSet::AOState* AOEngine::getCurrentState() const
 {
-	return mCurrentSet->getStateByRemapID(mLastMotion);
+	// no set is active until the AO has loaded (the window can be drawn before that, at login)
+	return mCurrentSet ? mCurrentSet->getStateByRemapID(mLastMotion) : nullptr;
 }
 
 void AOEngine::updateSortOrder(AOSet::AOState* state)

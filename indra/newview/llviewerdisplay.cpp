@@ -25,8 +25,11 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvscreenpick.h"
+#include "kvloginbackdrop.h"
 
 #include "llviewerdisplay.h"
+#include "DXGpuTimer.h"
 
 #include "fsyspath.h"
 #include "hexdump.h"
@@ -56,9 +59,7 @@
 #include "llmachineid.h"
 #include "llmemory.h"
 #include "llparcel.h"
-#include "llperfstats.h"
 #include "llrender.h"
-#include "llscenemonitor.h"
 #include "llsdjson.h"
 #include "llselectmgr.h"
 #include "llsky.h"
@@ -189,6 +190,9 @@ void display_startup()
 	{
 		LL_DEBUGS("Window") << "First display_startup frame" << LL_ENDL;
 	}
+
+	// [S24] the login backdrop's off-screen sky, before any UI state is set up; a no-op without the login panel
+	KVLoginBackdrop::update();
 
 	DXUIDefault gls_ui;
 	DXPipeline::disableLights(gPipeline);
@@ -457,9 +461,11 @@ static void update_tp_display(bool minimized)
 void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 {
 
-	LLPerfStats::RecordSceneTime T(LLPerfStats::StatType_t::RENDER_DISPLAY); // render time capture - This is the main stat for overall rendering.
 
-	gSavedSettings.getBOOL("StereoMode") ? render_anaglyph() : render_normal();
+	DXGpuTimer::beginFrame();
+
+	static LLCachedControl<bool> stereo_mode(gSavedSettings, "StereoMode"); // [S24]
+	stereo_mode ? render_anaglyph() : render_normal();
 	S32 mode = gViewerWindow->getMaskMode();
 
 	if (gWindowResized)
@@ -836,6 +842,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 					// Shadow maps are shared between stereo eyes, generated once.
 						DXPipeline::generateSunShadow(gPipeline, *LLViewerCamera::getInstance());
 				}
+				DXGpuTimer::mark(DXGpuMarker::ShadowsDone);
 
 				LLVertexBuffer::unbind();
 
@@ -877,7 +884,6 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 			DXPipeline::rebuildPools(gPipeline);
 		}
 
-		LLSceneMonitor::getInstance()->fetchQueryResult();
 
 		DXPipeline::sUseOcclusion = occlusion;
 
@@ -940,6 +946,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 
 			gDX.setColorWriteMask(true, true);
 			DXPipeline::renderGeomDeferred(gPipeline, *LLViewerCamera::getInstance(), true);
+			DXGpuTimer::mark(DXGpuMarker::GBufferDone);
 		}
 
 		{
@@ -959,13 +966,9 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		{
 			DXPipeline::renderDeferredLighting(gPipeline);
 		}
+		DXGpuTimer::mark(DXGpuMarker::LightingDone);
 
 		DXPipeline::sUnderWaterRender = false;
-
-		{
-			//capture the frame buffer.
-			LLSceneMonitor::getInstance()->capture();
-		}
 
 		if (!for_snapshot)
 		{
@@ -1200,7 +1203,6 @@ void display_cube_face()
 
 void render_hud_attachments()
 {
-	LLPerfStats::RecordSceneTime T(LLPerfStats::StatType_t::RENDER_HUDS); // render time capture - Primary contributor to HUDs (though these end up in render batches)
 	gDX.matrixMode(LLRender::MM_PROJECTION);
 	gDX.pushMatrix();
 	gDX.matrixMode(LLRender::MM_MODELVIEW);
@@ -1407,7 +1409,6 @@ bool setup_hud_matrices(const LLRect& screen_region)
 
 void render_ui(F32 zoom_factor, int subfield)
 {
-	LLPerfStats::RecordSceneTime T(LLPerfStats::StatType_t::RENDER_UI); // render time capture - Primary UI stat can have HUD time overlap (TODO)
 	LL_RECORD_BLOCK_TIME(FTM_RENDER_UI);
 
 	glm::mat4 saved_view = get_current_modelview();
@@ -1434,17 +1435,9 @@ void render_ui(F32 zoom_factor, int subfield)
 		gDX.matrixMode(LLRender::MM_MODELVIEW);
 	}
 
-	if (LLSceneMonitor::getInstance()->needsUpdate())
-	{
-		gDX.pushMatrix();
-		gViewerWindow->setup2DRender();
-		LLSceneMonitor::getInstance()->compare();
-		gViewerWindow->setup3DRender();
-		gDX.popMatrix();
-	}
-
 	// apply gamma correction and post effects
 	DXPipeline::presentDeferredScreen(gPipeline);
+	DXGpuTimer::mark(DXGpuMarker::PostDone);
 
 	// presentDeferredScreen() above triggers presentFinal(), which in stereo mode captures this eye's
 	// frame into its own offscreen target (mStereoEyeL/R) instead of the back buffer. The LEFT
@@ -1472,6 +1465,12 @@ void render_ui(F32 zoom_factor, int subfield)
 		{
 			DXPipeline::presentStereoComposite(gPipeline);
 		}
+	}
+
+	// [S24] the eyedropper reads the finished scene before anything is drawn over it
+	if (!gSnapshot)
+	{
+		KVScreenPick::sample();
 	}
 
 	{
@@ -1541,7 +1540,7 @@ void render_ui(F32 zoom_factor, int subfield)
 
 void swap()
 {
-	LLPerfStats::RecordSceneTime T(LLPerfStats::StatType_t::RENDER_SWAP); // render time capture - Swap buffer time - can signify excessive data transfer to/from GPU
+	DXGpuTimer::endFrame();
 	if (gDisplaySwapBuffers)
 	{
 		gViewerWindow->getWindow()->swapBuffers();

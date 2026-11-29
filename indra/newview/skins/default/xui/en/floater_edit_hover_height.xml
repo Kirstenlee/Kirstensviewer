@@ -1,19 +1,27 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater
  positioning="cascading"
- legacy_header_height="225"
  can_minimize="true"
  can_close="true"
  can_resize="false"
- height="84"
- width="515"
+ height="90"
+ width="420"
  layout="topleft"
  name="HoverHeight"
  single_instance="true"
  help_topic="hover_height"
  save_rect="true"
  save_visibility="true"
- title="SET HOVER HEIGHT">
+ title="S24 Hover Height">
+  <kv_pick_view
+    follows="all"
+    layout="topleft"
+    left="0"
+    top="0"
+    width="420"
+    height="90"
+    mouse_opaque="false"
+    name="hover_view" />
       <slider
      enabled="false"
      decimal_digits="3"
@@ -24,20 +32,12 @@
      label="Height"
      label_width="60"
      left="10"
-     width="501"
+     width="400"
      layout="topleft"
      name="HoverHeightSlider"
-     top="35"
+     top="36"
      can_edit_text="true"
      >
     </slider>
-  <check_box
-     control_name="HoverHeightAffectsCamera"
-     follows="all"
-     height="15"
-     label="Bind Camera view"
-     layout="topleft"
-     name="BindCameraCheck"
-     top_pad="14"
-     width="237"/>
+  <check_box control_name="HoverHeightAffectsCamera" follows="left|top" height="15" label="Bind Camera view" layout="topleft" left="10" name="BindCameraCheck" top="62" width="237"/>
 </floater>

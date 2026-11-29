@@ -8,4 +8,4 @@
 	</combo_box>
 	<button label="Ustaw" name="set_btn" />
 	<button label="Anuluj" name="cancel_btn" />
-</floater>
+<text name="borderless_warning">Zmiana rozmiaru okna jest niedostępna w trybie bez ramek.</text></floater>

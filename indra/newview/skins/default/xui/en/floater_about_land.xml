@@ -8,9 +8,9 @@
  help_topic="floaterland"
  save_rect="true"
  title="ABOUT LAND"
- height="396"
+ height="480"
  width="634"
- min_height="420"
+ min_height="505"
  min_width="634">
     <floater.string
       name="maturity_icon_general">
@@ -52,17 +52,35 @@
      name="Always">
         Always
     </floater.string>
+    <kv_pick_view
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="0"
+     width="634"
+     height="480"
+     mouse_opaque="false"
+     name="land_view" />
+    <kv_land_tabs
+     follows="all"
+     layout="topleft"
+     left="0"
+     top="29"
+     width="634"
+     height="451"
+     mouse_opaque="false"
+     name="land_tabs" />
     <tab_container
      follows="all"
      halign="left"
-     height="386"
+     height="418"
      layout="topleft"
      left="0"
      name="landtab"
      tab_position="left"
      tab_width="140"
      tab_padding_right="3"
-     top="6"
+     top="56"
      width="633">
         <panel
          border="true"

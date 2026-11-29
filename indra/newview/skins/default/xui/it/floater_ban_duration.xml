@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<floater name="ban_duration" title="Durata espulsione">
+<floater name="ban_duration" title="Durata del bando">
 	<text name="duration_textbox">
-		Durata espulsione:
+		Durata del bando:
 	</text>
 	<radio_group name="ban_duration_radio">
 		<radio_item label="Sempre" name="always_radio">

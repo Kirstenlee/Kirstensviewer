@@ -235,6 +235,8 @@ public:
     F32  getSelectionFadeElapsedTime() const { return mMultiSelectionFadeTimer.getElapsedTimeF32(); }
     bool getUseEllipses() const { return mUseEllipses; }
     S32 getSelectedCount() const { return (S32)mSelectedItems.size(); }
+    // [S24] the same item rules for a menu opened by a view standing in for this one
+    void kvUpdateMenuOptions(LLMenuGL* menu) { updateMenuOptions(menu); }
 
     void    update();                       // needs to be called periodically (e.g. once per frame)
 
@@ -245,6 +247,12 @@ public:
     void setAutoSelectOverride(bool val) { mAutoSelectOverride = val; }
 
     bool showItemLinkOverlays() const { return mShowItemLinkOverlays; }
+
+    // S24 inventory row style: off by default so every other folder view draws as before. row_height 0 keeps the XUI height.
+    void setKVStyle(bool on, S32 row_height, const LLColor4& accent);
+    bool getKVStyle() const { return mKVStyle; }
+    S32 getKVRowHeight() const { return mKVRowHeight; }
+    const LLColor4& getKVAccent() const { return mKVAccent; }
 
     void setCallbackRegistrar(LLUICtrl::CommitCallbackRegistry::ScopedRegistrar* registrar) { mCallbackRegistrar = registrar; }
     void setEnableRegistrar(LLUICtrl::EnableCallbackRegistry::ScopedRegistrar* registrar) { mEnableRegistrar = registrar; }
@@ -341,6 +349,9 @@ protected:
      * NOTE: For now it's used only to cut LLFolderViewItem::mLabel text for Landmarks in Places Panel.
      */
     bool                            mUseEllipses; // See EXT-719
+    bool                            mKVStyle = false;
+    S32                             mKVRowHeight = 0;
+    LLColor4                        mKVAccent = LLColor4(0.35f, 0.82f, 1.f, 1.f);
 
     /**
      * Contains item under mouse pointer while dragging

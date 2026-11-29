@@ -38,6 +38,7 @@
 #include "llappearancemgr.h"
 #include "llavatarnamecache.h"
 #include "lldictionary.h"
+#include "llfloaterpopout.h"
 #include "llfloaterreg.h"
 #include "llfloatertools.h"
 #include "llgesturemgr.h"
@@ -472,8 +473,30 @@ void LLToolDragAndDrop::onMouseCaptureLost()
     mCustomMsg.clear();
 }
 
+// [S24] a drag that started in the main window and is now over a popped-out window
+bool LLToolDragAndDrop::redirectToPopout(MASK mask, bool drop)
+{
+    if (mHostView || !LLFloaterPopoutManager::isPoppedOut())
+    {
+        return false;
+    }
+    POINT cur;
+    LLFloater* floater = nullptr;
+    S32 lx = 0, ly = 0;
+    if (!GetCursorPos(&cur) || !LLFloaterPopoutManager::floaterAtScreenPoint(cur.x, cur.y, floater, lx, ly))
+    {
+        return false;
+    }
+    dragInHost(floater, lx, ly, mask, drop);
+    return true;
+}
+
 bool LLToolDragAndDrop::handleMouseUp( S32 x, S32 y, MASK mask )
 {
+    if (hasMouseCapture() && redirectToPopout(mask, true))
+    {
+        return true;
+    }
     if (hasMouseCapture())
     {
         EAcceptance acceptance = ACCEPT_NO;
@@ -555,6 +578,11 @@ ECursorType LLToolDragAndDrop::acceptanceToCursor( EAcceptance acceptance )
 
 bool LLToolDragAndDrop::handleHover( S32 x, S32 y, MASK mask )
 {
+    if (redirectToPopout(mask, false))
+    {
+        return true;
+    }
+
     EAcceptance acceptance = ACCEPT_NO;
     dragOrDrop( x, y, mask, false, &acceptance );
 
@@ -599,6 +627,33 @@ void LLToolDragAndDrop::handleDeselect()
     LLToolTipMgr::instance().blockToolTips();
 }
 
+void LLToolDragAndDrop::dragInHost(LLView* host, S32 x, S32 y, MASK mask, bool drop)
+{
+    if (!host)
+    {
+        // over nothing that can take a drop
+        if (drop)
+        {
+            endDrag();
+        }
+        else
+        {
+            gViewerWindow->getWindow()->setCursor(UI_CURSOR_NO);
+        }
+        return;
+    }
+    mHostView = host;
+    if (drop)
+    {
+        handleMouseUp(x, y, mask);
+    }
+    else
+    {
+        handleHover(x, y, mask);
+    }
+    mHostView = nullptr;
+}
+
 // protected
 void LLToolDragAndDrop::dragOrDrop( S32 x, S32 y, MASK mask, bool drop,
                                    EAcceptance* acceptance)
@@ -607,7 +662,7 @@ void LLToolDragAndDrop::dragOrDrop( S32 x, S32 y, MASK mask, bool drop,
 
     bool handled = false;
 
-    LLView* top_view = gFocusMgr.getTopCtrl();
+    LLView* top_view = mHostView ? mHostView : gFocusMgr.getTopCtrl();
     LLViewerInventoryItem* item;
     LLViewerInventoryCategory* cat;
 
@@ -629,8 +684,11 @@ void LLToolDragAndDrop::dragOrDrop( S32 x, S32 y, MASK mask, bool drop,
 
         for (mCurItemIndex = 0; mCurItemIndex < (S32)mCargoIDs.size(); mCurItemIndex++)
         {
-            S32 local_x, local_y;
-            top_view->screenPointToLocal( x, y, &local_x, &local_y );
+            S32 local_x = x, local_y = y;
+            if (!mHostView)
+            {
+                top_view->screenPointToLocal( x, y, &local_x, &local_y );
+            }
             EAcceptance item_acceptance = ACCEPT_NO;
 
             LLInventoryObject* cargo = locateInventory(item, cat);
@@ -670,9 +728,12 @@ void LLToolDragAndDrop::dragOrDrop( S32 x, S32 y, MASK mask, bool drop,
 
             for (mCurItemIndex = 0; mCurItemIndex < (S32)mCargoIDs.size(); mCurItemIndex++)
             {
-                S32 local_x, local_y;
+                S32 local_x = x, local_y = y;
                 EAcceptance item_acceptance;
-                top_view->screenPointToLocal( x, y, &local_x, &local_y );
+                if (!mHostView)
+                {
+                    top_view->screenPointToLocal( x, y, &local_x, &local_y );
+                }
 
                 LLInventoryObject* cargo = locateInventory(item, cat);
                 if (cargo)
@@ -697,6 +758,13 @@ void LLToolDragAndDrop::dragOrDrop( S32 x, S32 y, MASK mask, bool drop,
         {
             mLastAccept = (EAcceptance)*acceptance;
         }
+    }
+
+    if (!handled && mHostView)
+    {
+        // a popped-out window has no world or main window behind it to drop on
+        *acceptance = ACCEPT_NO;
+        return;
     }
 
     if (!handled)
@@ -1265,7 +1333,7 @@ void LLToolDragAndDrop::dropMaterial(LLViewerObject* hit_obj,
         // applying texture now without cancel, save to selection
         if (nodep
             && gFloaterTools
-            && gFloaterTools->getVisible()
+            && LLFloater::isVisible(gFloaterTools)
             && nodep->mSavedGLTFMaterialIds.size() > hit_face)
         {
             nodep->mSavedGLTFMaterialIds[hit_face] = hit_obj->getRenderMaterialID(hit_face);
@@ -1652,7 +1720,7 @@ void LLToolDragAndDrop::dropTexture(LLViewerObject* hit_obj,
         LLPanelFace* panel_face = gFloaterTools ? gFloaterTools->getPanelFace() : nullptr;
         if (nodep
             && panel_face
-            && gFloaterTools->getVisible()
+            && LLFloater::isVisible(gFloaterTools)
             && panel_face->getTextureDropChannel() == 0 /*texture*/
             && nodep->mSavedTextures.size() > hit_face)
         {
@@ -1709,7 +1777,7 @@ void LLToolDragAndDrop::dropTextureOneFace(LLViewerObject* hit_obj,
         {
             LLGLTFMaterial::TextureInfo drop_channel = LLGLTFMaterial::GLTF_TEXTURE_INFO_BASE_COLOR;
             LLPanelFace* panel_face = gFloaterTools ? gFloaterTools->getPanelFace() : nullptr;
-            if (panel_face && gFloaterTools->getVisible())
+            if (panel_face && LLFloater::isVisible(gFloaterTools))
             {
                 drop_channel = panel_face->getPBRDropChannel();
             }
@@ -1736,7 +1804,7 @@ void LLToolDragAndDrop::dropTextureOneFace(LLViewerObject* hit_obj,
 
     LLPanelFace* panel_face = gFloaterTools ? gFloaterTools->getPanelFace() : nullptr;
 
-    if (panel_face && gFloaterTools->getVisible())
+    if (panel_face && LLFloater::isVisible(gFloaterTools))
     {
         tex_channel = (tex_channel > -1) ? tex_channel : panel_face->getTextureDropChannel();
         switch (tex_channel)

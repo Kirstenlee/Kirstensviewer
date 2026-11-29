@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<floater name="Load Pref Preset" title="TERCİHLİ ÖN AYARI YÜKLE">
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="load_pref_preset" title="TERCİHLİ ÖN AYARI YÜKLE">
 	<string name="title_graphic">
 		Grafik Ön Ayarını Yükle
 	</string>
@@ -9,6 +9,6 @@
 	<text name="Preset">
 		Bir ön ayar seçin
 	</text>
-	<button label="Tamam" name="ok"/>
-	<button label="İptal" name="cancel"/>
+	<button label="Tamam" name="ok" />
+	<button label="İptal" name="cancel" />
 </floater>

@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="Yakına Zumla" name="Zoom Close"/>
-	<menu_item_call label="Orta Zumla" name="Zoom Medium"/>
-	<menu_item_call label="Uzağa Zumla" name="Zoom Far"/>
-	<menu_item_call label="Varsayılan Yakınlaştırma" name="Zoom Default"/>
-	<menu_item_check label="Haritayı Dönder" name="Rotate Map"/>
-	<menu_item_check label="Otomatik Ortala" name="Auto Center"/>
-	<menu_item_call label="İzlemeyi Durdur" name="Stop Tracking"/>
-	<menu_item_call label="Dünya Haritası" name="World Map"/>
-</menu>
+	<menu_item_call label="Yakına Zumla" name="Zoom Close" />
+	<menu_item_call label="Orta Zumla" name="Zoom Medium" />
+	<menu_item_call label="Uzağa Zumla" name="Zoom Far" />
+	<menu_item_call label="Varsayılan Yakınlaştırma" name="Zoom Default" />
+	<menu_item_check label="Haritayı Dönder" name="Rotate Map" />
+	<menu_item_check label="Otomatik Ortala" name="Auto Center" />
+	<menu_item_call label="İzlemeyi Durdur" name="Stop Tracking" />
+	<menu_item_call label="Dünya Haritası" name="World Map" />
+<menu_item_call name="About Land" label="Arazi Hakkında" /><menu_item_check name="Zoom very close" label="Çok yakın" /><menu_item_check name="Zoom close" label="Yakın" /><menu_item_check name="Zoom medium" label="Orta" /><menu_item_check name="Zoom far" label="Uzak" /><menu_item_check name="North at top" label="Kuzey üstte" /><menu_item_check name="Camera at top" label="Kamera üstte" /><menu_item_check name="Show parcel boundaries" label="Parsel sınırlarını göster" /><menu_item_check name="Auto-center map" label="Haritayı otomatik ortala" /><menu_item_call name="Re-center map" label="Haritayı yeniden ortala" /><menu_item_call name="Stop tracking" label="İzlemeyi durdur" /></menu>

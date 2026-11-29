@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="load_pref_preset" title="WCZYTAJ USTAWIENIE">
 	<string name="title_graphic">
 		Wczytaj ustawienie graficzne
@@ -10,4 +10,4 @@
 		Wybierz ustawienie
 	</text>
 	<button label="Anuluj" name="cancel" />
-</floater>
+<button name="ok" label="Gotowe" /></floater>

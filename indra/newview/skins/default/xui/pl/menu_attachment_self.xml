@@ -8,7 +8,7 @@
 	<menu_item_call label="Mój wygląd" name="Change Outfit" />
 	<menu_item_call label="Edytuj mój strój" name="Edit Outfit" />
 	<menu_item_call label="Edytuj mój kształt" name="Edit My Shape" />
-	<menu_item_call label="Uniesienie" name="Hover Height"/>
+	<menu_item_call label="Uniesienie" name="Hover Height" />
 	<menu_item_call label="Moi znajomi" name="Friends..." />
 	<menu_item_call label="Moje grupy" name="Groups..." />
 	<menu_item_call label="Mój profil" name="Profile..." />
@@ -16,4 +16,4 @@
 	<menu_item_call label="Zrzuć XML" name="Dump XML" />
 	<menu_item_call label="Upuść" name="Drop" />
 	<menu_item_call label="Blokuj właściciela cząsteczek" name="Mute Particle" />
-</context_menu>
+<context_menu name="Take Off &gt;" label="Zdejmij"><context_menu name="Clothes &gt;" label="Ubrania"><menu_item_call name="Shirt" label="Koszula" /><menu_item_call name="Pants" label="Spodnie" /><menu_item_call name="Skirt" label="Spódnica" /><menu_item_call name="Shoes" label="Buty" /><menu_item_call name="Socks" label="Skarpetki" /><menu_item_call name="Jacket" label="Kurtka" /><menu_item_call name="Gloves" label="Rękawiczki" /><menu_item_call name="Self Undershirt" label="Podkoszulek" /><menu_item_call name="Self Underpants" label="Bielizna" /><menu_item_call name="Self Tattoo" label="Tatuaż" /><menu_item_call name="Self Physics" label="Fizyka" /><menu_item_call name="All Clothes" label="Wszystko" /><menu_item_call name="Self Alpha" label="Maska alpha" /></context_menu><context_menu name="Detach Self" label="Odłącz" /><menu_item_call name="Detach All" label="Odłącz wszystko" /><context_menu name="Detach Self HUD" label="HUD" /></context_menu><menu_item_call name="EditGLTFMaterial" label="Edytuj materiał PBR" /><menu_item_call name="Show original" label="Pokaż w Szafie" /><menu_item_call name="Add to favorites" label="Dodaj do ulubionych" /><menu_item_call name="Remove from favorites" label="Usuń z ulubionych" /><menu_item_call name="NowWearing" label="Mam na sobie..." /><menu_item_call name="Edit Shape" label="Kształt..." /><menu_item_call name="Sit stand" label="Usiądź / wstań" /><menu_item_call name="Fly land" label="Leć / wyląduj" /><menu_item_call name="Stop Animating My Avatar" label="Zatrzymaj animacje" /><menu_item_call name="Reset Skeleton" label="Zresetuj szkielet" /><menu_item_call name="Reset Skeleton And Animations" label="Zresetuj szkielet i animacje" /></context_menu>

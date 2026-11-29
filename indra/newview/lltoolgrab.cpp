@@ -103,7 +103,7 @@ void LLToolGrabBase::handleSelect()
         // viewer can crash during startup if we don't check.
         gFloaterTools->setStatusText("grab");
         // in case we start from tools floater, we count any selection as valid
-        mValidSelection = gFloaterTools->getVisible();
+        mValidSelection = LLFloater::isVisible(gFloaterTools);
     }
     gGrabBtnVertical = false;
     gGrabBtnSpin = false;
@@ -118,7 +118,7 @@ void LLToolGrabBase::handleDeselect()
 
     // Make sure that temporary(invalid) selection won't pass anywhere except pie tool.
     MASK override_mask = gKeyboard ? gKeyboard->currentMask(true) : 0;
-    if (!mValidSelection && (override_mask != MASK_NONE || (gFloaterTools && gFloaterTools->getVisible())))
+    if (!mValidSelection && (override_mask != MASK_NONE || (gFloaterTools && LLFloater::isVisible(gFloaterTools))))
     {
         LLMenuGL::sMenuContainer->hideMenus();
         LLSelectMgr::getInstance()->validateSelection();

@@ -1,480 +1,478 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu_bar name="Main Menu">
 	<menu label="Я" name="Me">
-		<menu_item_call label="Профиль…" name="Profile"/>
-		<menu_item_call label="Внешность..." name="ChangeOutfit"/>
-		<menu_item_call label="Выберите аватар..." name="Avatar Picker"/>
-		<menu_item_check label="Инвентарь..." name="Inventory"/>
-		<menu_item_call label="Новое окно инвентаря" name="NewInventoryWindow"/>
-		<menu_item_call label="Места..." name="Places"/>
-		<menu_item_call label="Подборка..." name="Picks"/>
-		<menu_item_call label="Приключения..." name="Experiences"/>
-		<menu_item_call label="Мои скрипты..." name="MyScripts"/>
-		<menu_item_call label="Управление камерой..." name="Camera Controls"/>
+		<menu_item_call label="Профиль…" name="Profile" />
+		<menu_item_call label="Внешность..." name="ChangeOutfit" />
+		<menu_item_call label="Выберите аватар..." name="Avatar Picker" />
+		<menu_item_check label="Инвентарь..." name="Inventory" />
+		<menu_item_call label="Новое окно инвентаря" name="NewInventoryWindow" />
+		<menu_item_call label="Места..." name="Places" />
+		<menu_item_call label="Подборка..." name="Picks" />
+		<menu_item_call label="Приключения..." name="Experiences" />
+		<menu_item_call label="Мои скрипты..." name="MyScripts" />
+		<menu_item_call label="Управление камерой..." name="Camera Controls" />
 		<menu label="Движение" name="Movement">
-			<menu_item_call label="Сесть" name="Sit Down Here"/>
-			<menu_item_call label="Встать" name="Stand up"/>
-			<menu_item_check label="Полет" name="Fly"/>
-			<menu_item_check label="Всегда бегать" name="Always Run"/>
-			<menu_item_call label="Остановить анимацию" name="Stop Animating My Avatar"/>
-			<menu_item_call label="Ходьба / бег / полет..." name="WalkRunFly"/>
+			<menu_item_call label="Сесть" name="Sit Down Here" />
+			<menu_item_call label="Встать" name="Stand up" />
+			<menu_item_check label="Полет" name="Fly" />
+			<menu_item_check label="Всегда бегать" name="Always Run" />
+			<menu_item_call label="Остановить анимацию" name="Stop Animating My Avatar" />
+			<menu_item_call label="Ходьба / бег / полет..." name="WalkRunFly" />
 		</menu>
 		<menu label="Статус" name="Status">
-			<menu_item_check label="Нет на месте" name="Away"/>
-			<menu_item_check label="Не беспокоить" name="Do Not Disturb"/>
+			<menu_item_check label="Нет на месте" name="Away" />
+			<menu_item_check label="Не беспокоить" name="Do Not Disturb" />
 		</menu>
-		<menu_item_call label="Купить L$..." name="Buy and Sell L$"/>
-		<menu_item_call label="Списки товаров торгового центра..." name="MarketplaceListings"/>
-		<menu_item_call label="Информационная панель аккаунта..." name="Manage My Account"/>
-		<menu_item_call label="Настройки..." name="Preferences"/>
-		<menu_item_call label="Кнопки панели инструментов..." name="Toolbars"/>
-		<menu_item_call label="Скрыть все элементы управления" name="Hide UI"/>
-		<menu_item_check label="Показывать присоединения HUD" name="Show HUD Attachments"/>
-		<menu_item_call label="Выход из [APP_NAME]" name="Quit"/>
-	</menu>
+		<menu_item_call label="Купить L$..." name="Buy and Sell L$" />
+		<menu_item_call label="Списки товаров торгового центра..." name="MarketplaceListings" />
+		<menu_item_call label="Информационная панель аккаунта..." name="Manage My Account" />
+		<menu_item_call label="Настройки..." name="Preferences" />
+		<menu_item_call label="Кнопки панели инструментов..." name="Toolbars" />
+		<menu_item_call label="Скрыть все элементы управления" name="Hide UI" />
+		<menu_item_check label="Показывать присоединения HUD" name="Show HUD Attachments" />
+		<menu_item_call label="Выход из [APP_NAME]" name="Quit" />
+	<menu_item_check name="Away" label="Нет на месте" /><menu_item_check name="Do Not Disturb" label="Не беспокоить" /><menu_item_call name="Visited Places" label="Посещенные места..." /><menu_item_call name="Notifications" label="Уведомления..." /><menu_item_call name="S24 Engine" label="S24 Engine..." /><menu_item_call name="KRLV Control" label="Управление KRLV..." /></menu>
 	<menu label="Общение" name="Communicate">
-		<menu_item_check label="Разговоры..." name="Conversations"/>
-		<menu_item_check label="Локальный чат..." name="Nearby Chat"/>
-		<menu_item_check label="Говорить" name="Speak"/>
-		<menu_item_check label="Журнал разговора..." name="Conversation Log..."/>
-		<menu_item_call label="Facebook..." name="Facebook"/>
-		<menu_item_call label="Twitter..." name="Twitter"/>
-		<menu_item_call label="Flickr..." name="Flickr"/>
-		<menu_item_check label="Жесты..." name="Gestures"/>
-		<menu_item_check label="Друзья" name="My Friends"/>
-		<menu_item_check label="Группы" name="My Groups"/>
-		<menu_item_check label="Люди неподалеку" name="Active Speakers"/>
-		<menu_item_check label="Черный список" name="Block List"/>
-		<menu_item_check label="Не беспокоить" name="Do Not Disturb"/>
+		<menu_item_check label="Разговоры..." name="Conversations" />
+		<menu_item_check label="Локальный чат..." name="Nearby Chat" />
+		<menu_item_check label="Говорить" name="Speak" />
+		<menu_item_check label="Журнал разговора..." name="Conversation Log..." />
+		<menu_item_call label="Facebook..." name="Facebook" />
+		<menu_item_call label="Twitter..." name="Twitter" />
+		<menu_item_call label="Flickr..." name="Flickr" />
+		<menu_item_check label="Жесты..." name="Gestures" />
+		<menu_item_check label="Друзья" name="My Friends" />
+		<menu_item_check label="Группы" name="My Groups" />
+		<menu_item_check label="Люди неподалеку" name="Active Speakers" />
+		<menu_item_check label="Черный список" name="Block List" />
+		<menu_item_check label="Не беспокоить" name="Do Not Disturb" />
 	</menu>
 	<menu label="Мир" name="World">
-		<menu_item_call label="Добавить закладку на это место" name="Create Landmark Here"/>
-		<menu_item_call label="Пункты..." name="Destinations"/>
-		<menu_item_check label="Карта мира" name="World Map"/>
-		<menu_item_check label="Миникарта" name="Mini-Map"/>
-		<menu_item_call label="События" name="Events"/>
-		<menu_item_check label="Поиск..." name="Search"/>
-		<menu_item_call label="Телепортация домой" name="Teleport Home"/>
-		<menu_item_call label="Установить дом здесь" name="Set Home to Here"/>
-		<menu_item_call label="Снимок" name="Take Snapshot"/>
-		<menu_item_call label="Профиль места" name="Place Profile"/>
-		<menu_item_call label="О земле" name="About Land"/>
-		<menu_item_call label="Регион/землевладение" name="RegionEstate"/>
-		<menu_item_call label="Мои владения..." name="My Land"/>
-		<menu_item_call label="Купить эту землю" name="Buy Land"/>
+		<menu_item_call label="Добавить закладку на это место" name="Create Landmark Here" />
+		<menu_item_call label="Пункты..." name="Destinations" />
+		<menu_item_check label="Карта мира" name="World Map" />
+		<menu_item_check label="Миникарта" name="Mini-Map" />
+		<menu_item_call label="События" name="Events" />
+		<menu_item_check label="Поиск..." name="Search" />
+		<menu_item_call label="Телепортация домой" name="Teleport Home" />
+		<menu_item_call label="Установить дом здесь" name="Set Home to Here" />
+		<menu_item_call label="Снимок" name="Take Snapshot" />
+		<menu_item_call label="Профиль места" name="Place Profile" />
+		<menu_item_call label="О земле" name="About Land" />
+		<menu_item_call label="Регион/землевладение" name="RegionEstate" />
+		<menu_item_call label="Мои владения..." name="My Land" />
+		<menu_item_call label="Купить эту землю" name="Buy Land" />
 		<menu label="Показать" name="LandShow">
-			<menu_item_check label="Линии запрета" name="Ban Lines"/>
-			<menu_item_check label="Метки" name="beacons"/>
-			<menu_item_check label="Границы собственности" name="Property Lines"/>
-			<menu_item_check label="Владельцы земли" name="Land Owners"/>
-			<menu_item_check label="Координаты" name="Coordinates"/>
-			<menu_item_check label="Свойства участка" name="Parcel Properties"/>
-			<menu_item_check label="Меню «Дополнительно»" name="Show Advanced Menu"/>
-		</menu>
+			<menu_item_check label="Линии запрета" name="Ban Lines" />
+			<menu_item_check label="Метки" name="beacons" />
+			<menu_item_check label="Границы собственности" name="Property Lines" />
+			<menu_item_check label="Владельцы земли" name="Land Owners" />
+			<menu_item_check label="Координаты" name="Coordinates" />
+			<menu_item_check label="Свойства участка" name="Parcel Properties" />
+			<menu_item_check label="Меню «Дополнительно»" name="Show Advanced Menu" />
+		<menu_item_check name="Hide Ban Lines" label="Скрыть линии запрета" /><menu_item_check name="Show Ban Lines On Collision" label="Линии запрета при столкновении" /><menu_item_check name="Show Ban Lines On Proximity" label="Линии запрета при приближении" /></menu>
 		<menu label="Окружающая среда" name="Environment">
-			<menu_item_check label="Восход" name="Sunrise"/>
-			<menu_item_check label="Полдень" name="Noon"/>
-			<menu_item_check label="Закат" name="Sunset"/>
-			<menu_item_check label="Полночь" name="Midnight"/>
-			<menu_item_check label="Использование окружающей среды" name="Use Shared Environment"/>
-			<menu_item_call label="Моя среда…" name="my_environs"/>
-			<menu_item_call label="Личное освещение..." name="adjustment_tool"/>
-			<menu_item_check label="Приостановить движение облаков" name="pause_clouds"/>
-		</menu>
-	</menu>
+			<menu_item_check label="Восход" name="Sunrise" />
+			<menu_item_check label="Полдень" name="Noon" />
+			<menu_item_check label="Закат" name="Sunset" />
+			<menu_item_check label="Полночь" name="Midnight" />
+			<menu_item_check label="Использование окружающей среды" name="Use Shared Environment" />
+			<menu_item_call label="Моя среда…" name="my_environs" />
+			<menu_item_call label="Личное освещение..." name="adjustment_tool" />
+			<menu_item_check label="Приостановить движение облаков" name="pause_clouds" />
+		<menu_item_check name="legacy noon" label="Полдень (старый)" /><menu_item_check name="Switch to Shared after teleport" label="Общая среда после телепортации" /></menu>
+	<menu name="Zoom menu" label="Масштаб"><menu_item_call name="Zoom Default" label="По умолчанию" /><menu_item_call name="Zoom In" label="Приблизить" /><menu_item_call name="Zoom Out" label="Отдалить" /></menu><menu_item_call name="LegacySearch" label="Старый поиск..." /><menu_item_call name="Capture 360" label="Снимок 360°" /><menu_item_call name="Linden Home" label="Мой дом Linden..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Вкл./выкл. звук" /><menu name="TopBarMenu" label="Верхняя панель"><menu_item_check name="TopBarShow" label="Показать панель навигации и избранного" /><menu_item_check name="TopBarDocked" label="Закреплённая панель" /><menu_item_check name="TopBarFloating" label="Плавающая стеклянная панель" /><menu_item_check name="TopBarPill" label="Капсула" /><menu_item_check name="TopBarFavorites" label="Показывать избранное на панели" /><menu_item_check name="TopBarAnimate" label="Анимация панели" /><menu name="TopBarColour" label="Цвет панели"><menu_item_check name="TopBarColourAuto" label="Авто" /><menu_item_check name="TopBarColourAmber" label="Янтарный" /><menu_item_check name="TopBarColourGreen" label="Зелёный" /><menu_item_check name="TopBarColourMagenta" label="Пурпурный" /><menu_item_check name="TopBarColourMono" label="Монохром" /></menu></menu></menu>
 	<menu label="Строительство" name="BuildTools">
-		<menu_item_check label="Строительство" name="Show Build Tools"/>
+		<menu_item_check label="Строительство" name="Show Build Tools" />
 		<menu label="Выбрать инструменты" name="Select Tool">
-			<menu_item_call label="Фокус" name="Focus"/>
-			<menu_item_call label="Перемещение" name="Move"/>
-			<menu_item_call label="Редактирование" name="Edit"/>
-			<menu_item_call label="Создание" name="Create"/>
-			<menu_item_call label="Земля" name="Land"/>
+			<menu_item_call label="Фокус" name="Focus" />
+			<menu_item_call label="Перемещение" name="Move" />
+			<menu_item_call label="Редактирование" name="Edit" />
+			<menu_item_call label="Создание" name="Create" />
+			<menu_item_call label="Земля" name="Land" />
 		</menu>
-		<menu_item_call label="Объединить" name="Link"/>
-		<menu_item_call label="Разъединить" name="Unlink"/>
-		<menu_item_check label="Редактировать объединенные части" name="Edit Linked Parts"/>
+		<menu_item_call label="Объединить" name="Link" />
+		<menu_item_call label="Разъединить" name="Unlink" />
+		<menu_item_check label="Редактировать объединенные части" name="Edit Linked Parts" />
 		<menu label="Выберите элементы" name="Select Elements">
-			<menu_item_call label="Выбрать следующую часть или лицо" name="Select Next Part or Face"/>
-			<menu_item_call label="Выбрать предыдущую часть или лицо" name="Select Previous Part or Face"/>
-			<menu_item_call label="Включить следующую часть или лицо" name="Include Next Part or Face"/>
-			<menu_item_call label="Включить предыдущую часть или лицо" name="Include Previous Part or Face"/>
+			<menu_item_call label="Выбрать следующую часть или лицо" name="Select Next Part or Face" />
+			<menu_item_call label="Выбрать предыдущую часть или лицо" name="Select Previous Part or Face" />
+			<menu_item_call label="Включить следующую часть или лицо" name="Include Next Part or Face" />
+			<menu_item_call label="Включить предыдущую часть или лицо" name="Include Previous Part or Face" />
 		</menu>
-		<menu_item_call label="Объекты региона" name="pathfinding_linkset_menu_item"/>
-		<menu_item_call label="Фокус на выбранном" name="Focus on Selection"/>
-		<menu_item_call label="Приблизить к выбранному" name="Zoom to Selection"/>
+		<menu_item_call label="Объекты региона" name="pathfinding_linkset_menu_item" />
+		<menu_item_call label="Фокус на выбранном" name="Focus on Selection" />
+		<menu_item_call label="Приблизить к выбранному" name="Zoom to Selection" />
 		<menu label="Объект" name="Object">
-			<menu_item_call label="Купить" name="Menu Object Buy"/>
-			<menu_item_call label="Взять" name="Menu Object Take"/>
-			<menu_item_call label="Взять копию" name="Take Copy"/>
-			<menu_item_call label="Сохранить в контенте объектов" name="Save Object Back to Object Contents"/>
-			<menu_item_call label="Вернуть объект" name="Return Object back to Owner"/>
-			<menu_item_call label="Дублировать" name="DuplicateObject"/>
+			<menu_item_call label="Купить" name="Menu Object Buy" />
+			<menu_item_call label="Взять" name="Menu Object Take" />
+			<menu_item_call label="Взять копию" name="Take Copy" />
+			<menu_item_call label="Сохранить в контенте объектов" name="Save Object Back to Object Contents" />
+			<menu_item_call label="Вернуть объект" name="Return Object back to Owner" />
+			<menu_item_call label="Дублировать" name="DuplicateObject" />
 		</menu>
 		<menu label="Скрипты" name="Scripts">
-			<menu_item_check label="Предупреждения/ошибки скриптов..." name="Script debug"/>
-			<menu_item_call label="Перекомпилировать скрипты (Mono)" name="Mono"/>
-			<menu_item_call label="Перекомпилировать скрипты (LSL)" name="LSL"/>
-			<menu_item_call label="Сброс скриптов" name="Reset Scripts"/>
-			<menu_item_call label="Запустить скрипты" name="Set Scripts to Running"/>
-			<menu_item_call label="Остановить скрипты" name="Set Scripts to Not Running"/>
-		</menu>
+			<menu_item_check label="Предупреждения/ошибки скриптов..." name="Script debug" />
+			<menu_item_call label="Перекомпилировать скрипты (Mono)" name="Mono" />
+			<menu_item_call label="Перекомпилировать скрипты (LSL)" name="LSL" />
+			<menu_item_call label="Сброс скриптов" name="Reset Scripts" />
+			<menu_item_call label="Запустить скрипты" name="Set Scripts to Running" />
+			<menu_item_call label="Остановить скрипты" name="Set Scripts to Not Running" />
+		<menu_item_call name="Lua" label="Перекомпилировать скрипты Lua" /><menu_item_call name="LSL on Luau" label="Перекомпилировать скрипты LSL (LSL на Luau)" /><menu_item_check name="Script Editor Server" label="Сервер редактора скриптов" /></menu>
 		<menu label="Поиск пути" name="Pathfinding">
-			<menu_item_call label="Объекты региона" name="pathfinding_linksets_menu_item"/>
-			<menu_item_call label="Персонажи..." name="pathfinding_characters_menu_item"/>
-			<menu_item_call label="Просмотр/тестирование..." name="pathfinding_console_menu_item"/>
-		</menu>
+			<menu_item_call label="Объекты региона" name="pathfinding_linksets_menu_item" />
+			<menu_item_call label="Персонажи..." name="pathfinding_characters_menu_item" />
+			<menu_item_call label="Просмотр/тестирование..." name="pathfinding_console_menu_item" />
+		<menu_item_call name="pathfinding_rebake_navmesh_item" label="Перестроить регион" /></menu>
 		<menu label="Параметры" name="Options">
-			<menu_item_check label="Показать расширенные разрешения" name="DebugPermissions"/>
-			<menu_item_check label="Выбирать только мои объекты" name="Select Only My Objects"/>
-			<menu_item_check label="Выбирать только перемещаемые объекты" name="Select Only Movable Objects"/>
-			<menu_item_check label="Выбор близлежащих" name="Select By Surrounding"/>
-			<menu_item_check label="Выделять контуры выбранного" name="Show Selection Outlines"/>
-			<menu_item_check label="Показывать скрытые выбранные объекты" name="Show Hidden Selection"/>
-			<menu_item_check label="Показать радиус освещения для выбранных" name="Show Light Radius for Selection"/>
-			<menu_item_check label="Показать луч выбора" name="Show Selection Beam"/>
-			<menu_item_check label="Привязка к сетке" name="Snap to Grid"/>
-			<menu_item_call label="Сдвиг к ближайшему узлу XY сетки" name="Snap Object XY to Grid"/>
-			<menu_item_call label="Использовать выбранное для сетки" name="Use Selection for Grid"/>
-			<menu_item_call label="Параметры сетки..." name="Grid Options"/>
-			<menu_item_call label="Установить стандартные разрешения..." name="Set default permissions"/>
-		</menu>
+			<menu_item_check label="Показать расширенные разрешения" name="DebugPermissions" />
+			<menu_item_check label="Выбирать только мои объекты" name="Select Only My Objects" />
+			<menu_item_check label="Выбирать только перемещаемые объекты" name="Select Only Movable Objects" />
+			<menu_item_check label="Выбор близлежащих" name="Select By Surrounding" />
+			<menu_item_check label="Выделять контуры выбранного" name="Show Selection Outlines" />
+			<menu_item_check label="Показывать скрытые выбранные объекты" name="Show Hidden Selection" />
+			<menu_item_check label="Показать радиус освещения для выбранных" name="Show Light Radius for Selection" />
+			<menu_item_check label="Показать луч выбора" name="Show Selection Beam" />
+			<menu_item_check label="Привязка к сетке" name="Snap to Grid" />
+			<menu_item_call label="Сдвиг к ближайшему узлу XY сетки" name="Snap Object XY to Grid" />
+			<menu_item_call label="Использовать выбранное для сетки" name="Use Selection for Grid" />
+			<menu_item_call label="Параметры сетки..." name="Grid Options" />
+			<menu_item_call label="Установить стандартные разрешения..." name="Set default permissions" />
+		<menu name="Selection level of detail" label="Уровень детализации выбранного"><menu_item_check name="Default lod setting" label="По умолчанию" /><menu_item_check name="High lod setting" label="Высокий" /><menu_item_check name="Medium lod setting" label="Средний" /><menu_item_check name="Low lod setting" label="Низкий" /><menu_item_check name="Lowest lod setting" label="Самый низкий" /></menu><menu_item_check name="Select Invisible Objects" label="Выбирать невидимые объекты" /><menu_item_check name="Select Reflection Probes" label="Выбирать зонды отражений" /><menu_item_check name="Show Reflection Probe Volumes" label="Показывать объемы зондов отражений" /><menu_item_check name="Highlight Transparent" label="Подсветка прозрачного" /><menu_item_check name="Highlight Transparent Probes" label="Подсветка прозрачных зондов" /><menu_item_check name="No Post" label="Без постобработки" /></menu>
 		<menu label="Передача" name="Upload">
-			<menu_item_call label="Изображение (L$[COST])..." name="Upload Image"/>
-			<menu_item_call label="Звук (L$[COST])..." name="Upload Sound"/>
-			<menu_item_call label="Анимация (L$[COST])..." name="Upload Animation"/>
-			<menu_item_call label="Модель..." name="Upload Model"/>
-			<menu_item_call label="Все сразу (L$[COST] за файл)..." name="Bulk Upload"/>
-		</menu>
-		<menu_item_call label="Отменить" name="Undo"/>
-		<menu_item_call label="Вернуть" name="Redo"/>
+			<menu_item_call label="Изображение (L$[COST])..." name="Upload Image" />
+			<menu_item_call label="Звук (L$[COST])..." name="Upload Sound" />
+			<menu_item_call label="Анимация (L$[COST])..." name="Upload Animation" />
+			<menu_item_call label="Модель..." name="Upload Model" />
+			<menu_item_call label="Все сразу (L$[COST] за файл)..." name="Bulk Upload" />
+		<menu_item_call name="Upload Material" label="Материал..." /><menu_item_call name="Bulk Upload Files" label="Несколько файлов..." /><menu_item_call name="Bulk Upload Folder" label="Папка..." /></menu>
+		<menu_item_call label="Отменить" name="Undo" />
+		<menu_item_call label="Вернуть" name="Redo" />
 	</menu>
 	<menu label="Справка" name="Help">
-		<menu_item_call label="Инструкции..." name="How To"/>
-		<menu_item_call label="Краткое руководство" name="Quickstart"/>
-		<menu_item_call label="База знаний" name="Knowledge Base"/>
-		<menu_item_call label="Wiki" name="Wiki"/>
-		<menu_item_call label="Форумы сообщества" name="Community Forums"/>
-		<menu_item_call label="Портал поддержки" name="Support portal"/>
-		<menu_item_call label="Новости [SECOND_LIFE]" name="Second Life News"/>
-		<menu_item_call label="Блоги [SECOND_LIFE]" name="Second Life Blogs"/>
-		<menu_item_call label="Жалоба" name="Report Abuse"/>
-		<menu_item_call label="Сообщить об ошибке" name="Report Bug"/>
-		<menu_item_call label="Столкновения, толчки и удары" name="Bumps, Pushes &amp;amp; Hits"/>
-		<menu_item_call label="О [APP_NAME]" name="About Second Life"/>
-	</menu>
+		<menu_item_call label="Инструкции..." name="How To" />
+		<menu_item_call label="Краткое руководство" name="Quickstart" />
+		<menu_item_call label="База знаний" name="Knowledge Base" />
+		<menu_item_call label="Wiki" name="Wiki" />
+		<menu_item_call label="Форумы сообщества" name="Community Forums" />
+		<menu_item_call label="Портал поддержки" name="Support portal" />
+		<menu_item_call label="Новости [SECOND_LIFE]" name="Second Life News" />
+		<menu_item_call label="Блоги [SECOND_LIFE]" name="Second Life Blogs" />
+		<menu_item_call label="Жалоба" name="Report Abuse" />
+		<menu_item_call label="Сообщить об ошибке" name="Report Bug" />
+		<menu_item_call label="Столкновения, толчки и удары" name="Bumps, Pushes &amp;amp; Hits" />
+		<menu_item_call label="О [APP_NAME]" name="About Second Life" />
+	<menu_item_call name="S24 Engine Guide" label="Руководство по S24 Engine" /></menu>
 	<menu label="Дополнительно" name="Advanced">
-		<menu_item_call label="Обновить текстуры" name="Rebake Texture"/>
-		<menu_item_call label="Сбросить размер интерфейса" name="Set UI Size to Default"/>
-		<menu_item_call label="Задать размер окна..." name="Set Window Size..."/>
-		<menu_item_check label="Ограничение расстояния выбора" name="Limit Select Distance"/>
-		<menu_item_check label="Отключить ограничение камеры" name="Disable Camera Distance"/>
-		<menu_item_check label="Снимок высокого разрешения" name="HighResSnapshot"/>
-		<menu_item_check label="Тихое создание снимка" name="QuietSnapshotsToDisk"/>
+		<menu_item_call label="Обновить текстуры" name="Rebake Texture" />
+		<menu_item_call label="Сбросить размер интерфейса" name="Set UI Size to Default" />
+		<menu_item_call label="Задать размер окна..." name="Set Window Size..." />
+		<menu_item_check label="Ограничение расстояния выбора" name="Limit Select Distance" />
+		<menu_item_check label="Отключить ограничение камеры" name="Disable Camera Distance" />
+		<menu_item_check label="Снимок высокого разрешения" name="HighResSnapshot" />
+		<menu_item_check label="Тихое создание снимка" name="QuietSnapshotsToDisk" />
 		<menu label="Производительность" name="Performance Tools">
-			<menu_item_call label="Запаздывание" name="Lag Meter"/>
-			<menu_item_check label="Статистика" name="Statistics Bar"/>
-			<menu_item_call label="Статистика загрузки сцен" name="Scene Load Statistics"/>
-			<menu_item_check label="Показывать информацию о сложности аватара" name="Avatar Draw Info"/>
-		</menu>
+			<menu_item_call label="Статистика загрузки сцен" name="Scene Load Statistics" />
+			<menu_item_check label="Показывать информацию о сложности аватара" name="Avatar Draw Info" />
+		<menu_item_check name="Toggle NetStats" label="Статистика сети" /><menu_item_check name="KVStatistics" label="Статистика" /><menu_item_check name="KVRAM Cache Statistics" label="Статистика кэша в RAM" /><menu_item_check name="KVblackbox Frame Recorder" label="Бортовой самописец" /></menu>
 		<menu label="Подсветка и видимость" name="Highlighting and Visibility">
-			<menu_item_check label="Мигающий маяк" name="Cheesy Beacon"/>
-			<menu_item_check label="Скрыть частицы" name="Hide Particles"/>
-			<menu_item_check label="Скрыть выбранное" name="Hide Selected"/>
-			<menu_item_check label="Подсветка прозрачного" name="Highlight Transparent"/>
-			<menu_item_check label="Показывать прицел при обзоре мышью" name="ShowCrosshairs"/>
-		</menu>
+			<menu_item_check label="Мигающий маяк" name="Cheesy Beacon" />
+			<menu_item_check label="Скрыть частицы" name="Hide Particles" />
+			<menu_item_check label="Скрыть выбранное" name="Hide Selected" />
+			<menu_item_check label="Подсветка прозрачного" name="Highlight Transparent" />
+			<menu_item_check label="Показывать прицел при обзоре мышью" name="ShowCrosshairs" />
+		<menu name="Hover Tips" label="Всплывающие подсказки"><menu_item_check name="Show Tips" label="Показывать подсказки" /></menu></menu>
 		<menu label="Типы визуализации" name="Rendering Types">
-			<menu_item_check label="Простой" name="Rendering Type Simple"/>
-			<menu_item_check label="Альфа" name="Rendering Type Alpha"/>
-			<menu_item_check label="Дерево" name="Rendering Type Tree"/>
-			<menu_item_check label="Аватары" name="Rendering Type Character"/>
-			<menu_item_check label="Исправление поверхности" name="Rendering Type Surface Patch"/>
-			<menu_item_check label="Небо" name="Rendering Type Sky"/>
-			<menu_item_check label="Вода" name="Rendering Type Water"/>
-			<menu_item_check label="Земля" name="Rendering Type Ground"/>
-			<menu_item_check label="Объем" name="Rendering Type Volume"/>
-			<menu_item_check label="Трава" name="Rendering Type Grass"/>
-			<menu_item_check label="Облака" name="Rendering Type Clouds"/>
-			<menu_item_check label="Частицы" name="Rendering Type Particles"/>
-			<menu_item_check label="Рельефное" name="Rendering Type Bump"/>
-		</menu>
+			<menu_item_check label="Простой" name="Rendering Type Simple" />
+			<menu_item_check label="Альфа" name="Rendering Type Alpha" />
+			<menu_item_check label="Дерево" name="Rendering Type Tree" />
+			<menu_item_check label="Аватары" name="Rendering Type Character" />
+			<menu_item_check label="Исправление поверхности" name="Rendering Type Surface Patch" />
+			<menu_item_check label="Небо" name="Rendering Type Sky" />
+			<menu_item_check label="Вода" name="Rendering Type Water" />
+			<menu_item_check label="Земля" name="Rendering Type Ground" />
+			<menu_item_check label="Объем" name="Rendering Type Volume" />
+			<menu_item_check label="Трава" name="Rendering Type Grass" />
+			<menu_item_check label="Облака" name="Rendering Type Clouds" />
+			<menu_item_check label="Частицы" name="Rendering Type Particles" />
+			<menu_item_check label="Рельефное" name="Rendering Type Bump" />
+		<menu_item_check name="Rendering Type Glow" label="Свечение" /><menu_item_check name="Rendering Type Materials" label="Материалы" /><menu_item_check name="Rendering Type Alpha Mask" label="Альфа-маска" /><menu_item_check name="Rendering Type Fullbright Alpha Mask" label="Альфа-маска полной яркости" /><menu_item_check name="Rendering Type Fullbright" label="Полная яркость" /><menu_item_check name="Rendering Type Control Avatar" label="Анимеши" /><menu_item_check name="Rendering Type PBR" label="PBR" /></menu>
 		<menu label="Функции визуализации" name="Rendering Features">
-			<menu_item_check label="Интерфейс пользователя" name="ToggleUI"/>
-			<menu_item_check label="Выбрано" name="Selected"/>
-			<menu_item_check label="Выделено" name="Highlighted"/>
-			<menu_item_check label="Динамические текстуры" name="Dynamic Textures"/>
-			<menu_item_check label="Тени от ног" name="Foot Shadows"/>
-			<menu_item_check label="Туман" name="Fog"/>
-			<menu_item_check label="Проверить данные FR" name="Test FRInfo"/>
-			<menu_item_check label="Гибкие объекты" name="Flexible Objects"/>
+			<menu_item_check label="Интерфейс пользователя" name="ToggleUI" />
+			<menu_item_check label="Выбрано" name="Selected" />
+			<menu_item_check label="Выделено" name="Highlighted" />
+			<menu_item_check label="Динамические текстуры" name="Dynamic Textures" />
+			<menu_item_check label="Тени от ног" name="Foot Shadows" />
+			<menu_item_check label="Туман" name="Fog" />
+			<menu_item_check label="Проверить данные FR" name="Test FRInfo" />
+			<menu_item_check label="Гибкие объекты" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="Использовать поток для чтения подключаемых модулей" name="Use Plugin Read Thread"/>
-		<menu_item_call label="Очистить кэш группы" name="ClearGroupCache"/>
-		<menu_item_check label="Сглаживание мышью" name="Mouse Smoothing"/>
-		<menu_item_call label="Освободить клавиши" name="Release Keys"/>
+		<menu_item_check label="Использовать поток для чтения подключаемых модулей" name="Use Plugin Read Thread" />
+		<menu_item_call label="Очистить кэш группы" name="ClearGroupCache" />
+		<menu_item_check label="Сглаживание мышью" name="Mouse Smoothing" />
+		<menu_item_call label="Освободить клавиши" name="Release Keys" />
 		<menu label="Горячие клавиши" name="Shortcuts">
-			<menu_item_check label="Показать меню «Дополнительно» - старое сочетание клавиш" name="Show Advanced Menu - legacy shortcut"/>
-			<menu_item_call label="Закрыть окно" name="Close Window"/>
-			<menu_item_call label="Закрыть все окна" name="Close All Windows"/>
-			<menu_item_call label="Сохранить снимок на диске" name="Snapshot to Disk"/>
-			<menu_item_call label="Обзор мышью" name="Mouselook"/>
-			<menu_item_check label="Обзор джойстиком" name="Joystick Flycam"/>
-			<menu_item_call label="Сброс обзора" name="Reset View"/>
-			<menu_item_call label="Смотреть на последнего говорившего" name="Look at Last Chatter"/>
-			<menu_item_call label="Приблизить" name="Zoom In"/>
-			<menu_item_call label="Стандартный масштаб" name="Zoom Default"/>
-			<menu_item_call label="Отодвинуть" name="Zoom Out"/>
+			<menu_item_check label="Показать меню «Дополнительно» - старое сочетание клавиш" name="Show Advanced Menu - legacy shortcut" />
+			<menu_item_call label="Закрыть окно" name="Close Window" />
+			<menu_item_call label="Закрыть все окна" name="Close All Windows" />
+			<menu_item_call label="Сохранить снимок на диске" name="Snapshot to Disk" />
+			<menu_item_call label="Обзор мышью" name="Mouselook" />
+			<menu_item_check label="Обзор джойстиком" name="Joystick Flycam" />
+			<menu_item_call label="Сброс обзора" name="Reset View" />
+			<menu_item_call label="Смотреть на последнего говорившего" name="Look at Last Chatter" />
+			<menu_item_call label="Приблизить" name="Zoom In" />
+			<menu_item_call label="Стандартный масштаб" name="Zoom Default" />
+			<menu_item_call label="Отодвинуть" name="Zoom Out" />
 		</menu>
-		<menu_item_call label="Отладочные настройки" name="Debug Settings"/>
-		<menu_item_check label="Показать меню разработчика" name="Debug Mode"/>
+		<menu_item_call label="Отладочные настройки" name="Debug Settings" />
+		<menu_item_check label="Показать меню разработчика" name="Debug Mode" />
 	</menu>
 	<menu label="Разработка" name="Develop">
 		<menu label="Консоли" name="Consoles">
-			<menu_item_check label="Консоль текстур" name="Texture Console"/>
-			<menu_item_check label="Консоль отладки" name="Debug Console"/>
-			<menu_item_call label="Консоль уведомлений" name="Notifications"/>
-			<menu_item_check label="Консоль отладки региона" name="Region Debug Console"/>
-			<menu_item_check label="Оперативные таймеры" name="Fast Timers"/>
-			<menu_item_check label="Память" name="Memory"/>
-			<menu_item_check label="Статистика по сцене" name="Scene Statistics"/>
-			<menu_item_call label="Консоль отладки извлечения текстур" name="Texture Fetch Debug Console"/>
-			<menu_item_call label="Данные о регионе на консоль отладки" name="Region Info to Debug Console"/>
-			<menu_item_call label="Данны о группе на консоль отладки" name="Group Info to Debug Console"/>
-			<menu_item_call label="Данные о способностях на консоль отладки" name="Capabilities Info to Debug Console"/>
-			<menu_item_check label="Камера" name="Camera"/>
-			<menu_item_check label="Ветер" name="Wind"/>
-			<menu_item_check label="Угол обзора" name="FOV"/>
-			<menu_item_check label="Значок" name="Badge"/>
-		</menu>
+			<menu_item_check label="Консоль текстур" name="Texture Console" />
+			<menu_item_check label="Консоль отладки" name="Debug Console" />
+			<menu_item_call label="Консоль уведомлений" name="Notifications" />
+			<menu_item_check label="Консоль отладки региона" name="Region Debug Console" />
+			<menu_item_check label="Оперативные таймеры" name="Fast Timers" />
+			<menu_item_check label="Память" name="Memory" />
+			<menu_item_check label="Статистика по сцене" name="Scene Statistics" />
+			<menu_item_call label="Консоль отладки извлечения текстур" name="Texture Fetch Debug Console" />
+			<menu_item_call label="Данные о регионе на консоль отладки" name="Region Info to Debug Console" />
+			<menu_item_call label="Данны о группе на консоль отладки" name="Group Info to Debug Console" />
+			<menu_item_call label="Данные о способностях на консоль отладки" name="Capabilities Info to Debug Console" />
+			<menu_item_check label="Камера" name="Camera" />
+			<menu_item_check label="Ветер" name="Wind" />
+			<menu_item_check label="Угол обзора" name="FOV" />
+			<menu_item_check label="Значок" name="Badge" />
+		<menu_item_call name="Region Info to S24 Console" label="Данные о регионе в консоль S24" /><menu_item_call name="Group Info to S24 Console" label="Данные о группе в консоль S24" /><menu_item_call name="Capabilities Info to S24 Console" label="Данные о возможностях в консоль S24" /></menu>
 		<menu label="Показать данные" name="Display Info">
-			<menu_item_check label="Показать время" name="Show Time"/>
-			<menu_item_check label="Показывать цену передачи" name="Show Upload Cost"/>
-			<menu_item_check label="Показать данные по отрисовке" name="Show Render Info"/>
-			<menu_item_check label="Показать данные о текстурах" name="Show Texture Info"/>
-			<menu_item_check label="Показать матрицы" name="Show Matrices"/>
-			<menu_item_check label="Показать цвет под курсором" name="Show Color Under Cursor"/>
-			<menu_item_check label="Показать память" name="Show Memory"/>
-			<menu_item_check label="Показать изменения объектов" name="Show Updates"/>
-		</menu>
+			<menu_item_check label="Показать время" name="Show Time" />
+			<menu_item_check label="Показывать цену передачи" name="Show Upload Cost" />
+			<menu_item_check label="Показать данные по отрисовке" name="Show Render Info" />
+			<menu_item_check label="Показать данные о текстурах" name="Show Texture Info" />
+			<menu_item_check label="Показать матрицы" name="Show Matrices" />
+			<menu_item_check label="Показать цвет под курсором" name="Show Color Under Cursor" />
+			<menu_item_check label="Показать память" name="Show Memory" />
+			<menu_item_check label="Показать изменения объектов" name="Show Updates" />
+		<menu_item_check name="Show Avatar Render Info" label="Данные о рендеринге аватаров" /><menu_item_check name="Show Game Controller State" label="Состояние игрового контроллера" /><menu_item_check name="Show FPS Counter" label="Показывать счетчик FPS" /></menu>
 		<menu label="Принудительно вызвать ошибку" name="Force Errors">
-			<menu_item_call label="Принудительно перейти в точку останова" name="Force Breakpoint"/>
-			<menu_item_call label="Принудительно вызвать ошибку LL и сбой" name="Force LLError And Crash"/>
-			<menu_item_call label="Принудительный неправильный доступ к памяти" name="Force Bad Memory Access"/>
-			<menu_item_call label="Принудительное зацикливание" name="Force Infinite Loop"/>
-			<menu_item_call label="Принудительный сбой драйвера" name="Force Driver Carsh"/>
-			<menu_item_call label="Принудительное исключение" name="Force Software Exception"/>
-			<menu_item_call label="Принудительно отключить клиент" name="Force Disconnect Viewer"/>
-			<menu_item_call label="Имитировать утечку памяти" name="Memory Leaking Simulation"/>
-		</menu>
+			<menu_item_call label="Принудительно перейти в точку останова" name="Force Breakpoint" />
+			<menu_item_call label="Принудительно вызвать ошибку LL и сбой" name="Force LLError And Crash" />
+			<menu_item_call label="Принудительный неправильный доступ к памяти" name="Force Bad Memory Access" />
+			<menu_item_call label="Принудительное зацикливание" name="Force Infinite Loop" />
+			<menu_item_call label="Принудительный сбой драйвера" name="Force Driver Carsh" />
+			<menu_item_call label="Принудительное исключение" name="Force Software Exception" />
+			<menu_item_call label="Принудительно отключить клиент" name="Force Disconnect Viewer" />
+			<menu_item_call label="Имитировать утечку памяти" name="Memory Leaking Simulation" />
+		<menu_item_call name="Force LLError Message And Crash" label="Вызвать LLError с сообщением и сбой" /><menu_item_call name="Force Bad Memory Access in Coroutine" label="Неверный доступ к памяти в сопрограмме" /><menu_item_call name="Force Software Exception in a Coroutine" label="Программное исключение в сопрограмме" /><menu_item_call name="Force OS Exception" label="Вызвать исключение ОС" /><menu_item_call name="Force a Crash in a Coroutine" label="Вызвать сбой в сопрограмме" /><menu_item_call name="Force a Crash in a Coroprocedure" label="Вызвать сбой в сопроцедуре" /><menu_item_call name="Force a Crash in a Work Queue" label="Вызвать сбой в очереди задач" /><menu_item_call name="Force an LLError Crash in a Thread" label="Вызвать сбой LLError в потоке" /><menu_item_call name="Force an Exception Crash in a Thread" label="Вызвать сбой с исключением в потоке" /></menu>
 		<menu label="Тесты визуализации" name="Render Tests">
-			<menu_item_check label="Сдвиг камеры" name="Camera Offset"/>
-			<menu_item_check label="Случайная частота кадров" name="Randomize Framerate"/>
-			<menu_item_check label="Периодическое замедление кадров" name="Periodic Slow Frame"/>
-			<menu_item_check label="Тест кадров" name="Frame Test"/>
-			<menu_item_call label="Профиль кадра" name="Frame Profile"/>
-			<menu_item_call label="Тест" name="Benchmark"/>
-		</menu>
+			<menu_item_check label="Сдвиг камеры" name="Camera Offset" />
+			<menu_item_check label="Случайная частота кадров" name="Randomize Framerate" />
+			<menu_item_check label="Периодическое замедление кадров" name="Periodic Slow Frame" />
+			<menu_item_check label="Тест кадров" name="Frame Test" />
+			<menu_item_call label="Профиль кадра" name="Frame Profile" />
+			<menu_item_call label="Тест" name="Benchmark" />
+		<menu_item_call name="HDRI Preview" label="Просмотр HDRI" /></menu>
 		<menu label="Визуализировать метаданные" name="Render Metadata">
-			<menu_item_check label="Рамки" name="Bounding Boxes"/>
-			<menu_item_check label="Нормали" name="Normals"/>
-			<menu_item_check label="Октадерево" name="Octree"/>
-			<menu_item_check label="Тень от усеченной пирамиды" name="Shadow Frusta"/>
-			<menu_item_check label="Физические формы" name="Physics Shapes"/>
-			<menu_item_check label="Смыкание" name="Occlusion"/>
-			<menu_item_check label="Визуализация порциями" name="Render Batches"/>
-			<menu_item_check label="Тип обновления" name="Update Type"/>
-			<menu_item_check label="Анимация текстуры" name="Texture Anim"/>
-			<menu_item_check label="Приоритет текстуры" name="Texture Priority"/>
-			<menu_item_check label="Площадь текстуры" name="Texture Area"/>
-			<menu_item_check label="Площадь грани" name="Face Area"/>
-			<menu_item_check label="Данные об уровнях детализации" name="LOD Info"/>
-			<menu_item_check label="Количество треугольников" name="Triangle Count"/>
-			<menu_item_check label="Очередь построителя" name="Build Queue"/>
-			<menu_item_check label="Освещение" name="Lights"/>
-			<menu_item_check label="Частицы" name="Particles"/>
-			<menu_item_check label="Каркас столкновений" name="Collision Skeleton"/>
-			<menu_item_check label="Суставы" name="Joints"/>
-			<menu_item_check label="Лучи" name="Raycast"/>
-			<menu_item_check label="Направления ветра" name="Wind Vectors"/>
-			<menu_item_check label="Лепка" name="Sculpt"/>
+			<menu_item_check label="Рамки" name="Bounding Boxes" />
+			<menu_item_check label="Нормали" name="Normals" />
+			<menu_item_check label="Октадерево" name="Octree" />
+			<menu_item_check label="Тень от усеченной пирамиды" name="Shadow Frusta" />
+			<menu_item_check label="Физические формы" name="Physics Shapes" />
+			<menu_item_check label="Смыкание" name="Occlusion" />
+			<menu_item_check label="Визуализация порциями" name="Render Batches" />
+			<menu_item_check label="Тип обновления" name="Update Type" />
+			<menu_item_check label="Анимация текстуры" name="Texture Anim" />
+			<menu_item_check label="Приоритет текстуры" name="Texture Priority" />
+			<menu_item_check label="Площадь текстуры" name="Texture Area" />
+			<menu_item_check label="Площадь грани" name="Face Area" />
+			<menu_item_check label="Данные об уровнях детализации" name="LOD Info" />
+			<menu_item_check label="Количество треугольников" name="Triangle Count" />
+			<menu_item_check label="Очередь построителя" name="Build Queue" />
+			<menu_item_check label="Освещение" name="Lights" />
+			<menu_item_check label="Частицы" name="Particles" />
+			<menu_item_check label="Каркас столкновений" name="Collision Skeleton" />
+			<menu_item_check label="Суставы" name="Joints" />
+			<menu_item_check label="Лучи" name="Raycast" />
+			<menu_item_check label="Направления ветра" name="Wind Vectors" />
+			<menu_item_check label="Лепка" name="Sculpt" />
 			<menu label="Плотность текстуры" name="Texture Density">
-				<menu_item_check label="Нет" name="None"/>
-				<menu_item_check label="Текущая" name="Current"/>
-				<menu_item_check label="Желаемая" name="Desired"/>
-				<menu_item_check label="Полная" name="Full"/>
+				<menu_item_check label="Нет" name="None" />
+				<menu_item_check label="Текущая" name="Current" />
+				<menu_item_check label="Желаемая" name="Desired" />
+				<menu_item_check label="Полная" name="Full" />
 			</menu>
-		</menu>
+		<menu_item_check name="GLTF Nodes" label="Узлы GLTF" /><menu_item_check name="Reflection Probes" label="Зонды отражений" /><menu_item_check name="Probe Updates" label="Обновления зондов" /></menu>
 		<menu label="Визуализация" name="Rendering">
-			<menu_item_check label="Оси" name="Axes"/>
-			<menu_item_check label="Касательный базис" name="Tangent Basis"/>
-			<menu_item_call label="Выбранная текстура в основе" name="Selected Texture Info Basis"/>
-			<menu_item_call label="Сведения о выбранном материале" name="Selected Material Info"/>
-			<menu_item_check label="Каркас" name="Wireframe"/>
-			<menu_item_check label="Смыкание объектов" name="Object-Object Occlusion"/>
-			<menu_item_check label="Расширенная модель освещения" name="Advanced Lighting Model"/>
-			<menu_item_check label="Тени от солнца, луны и прожекторов" name="Shadows from Sun/Moon/Projectors"/>
-			<menu_item_check label="SSAO и сглаживание теней" name="SSAO and Shadow Smoothing"/>
-			<menu_item_check label="Отладка GL" name="Debug GL"/>
-			<menu_item_check label="Отладка конвейера" name="Debug Pipeline"/>
-			<menu_item_check label="Автоматические альфа-маски (отложенные)" name="Automatic Alpha Masks (deferred)"/>
-			<menu_item_check label="Автоматические альфа-маски (не отложенные)" name="Automatic Alpha Masks (non-deferred)"/>
-			<menu_item_check label="Текстуры анимаций" name="Animation Textures"/>
-			<menu_item_check label="Отключить текстуры" name="Disable Textures"/>
-			<menu_item_check label="Отключить окружающую среду" name="Disable Ambient"/>
-			<menu_item_check label="Отключить солнечный свет" name="Disable Sunlight"/>
-			<menu_item_check label="Отключить локальный свет" name="Disable Local Lights"/>
-			<menu_item_check label="Текстуры в полном разрешении" name="Rull Res Textures"/>
-			<menu_item_check label="Визуализация присоединенных источников света" name="Render Attached Lights"/>
-			<menu_item_check label="Визуализация присоединенных частиц" name="Render Attached Particles"/>
-			<menu_item_check label="Парящие светящиеся объекты" name="Hover Glow Objects"/>
-			<menu_item_call label="Немедленно очистить кэш" name="Cache Clear"/>
-		</menu>
+			<menu_item_check label="Оси" name="Axes" />
+			<menu_item_check label="Касательный базис" name="Tangent Basis" />
+			<menu_item_call label="Выбранная текстура в основе" name="Selected Texture Info Basis" />
+			<menu_item_call label="Сведения о выбранном материале" name="Selected Material Info" />
+			<menu_item_check label="Каркас" name="Wireframe" />
+			<menu_item_check label="Смыкание объектов" name="Object-Object Occlusion" />
+			<menu_item_check label="Расширенная модель освещения" name="Advanced Lighting Model" />
+			<menu_item_check label="Тени от солнца, луны и прожекторов" name="Shadows from Sun/Moon/Projectors" />
+			<menu_item_check label="SSAO и сглаживание теней" name="SSAO and Shadow Smoothing" />
+			<menu_item_check label="Отладка GL" name="Debug GL" />
+			<menu_item_check label="Отладка конвейера" name="Debug Pipeline" />
+			<menu_item_check label="Автоматические альфа-маски (отложенные)" name="Automatic Alpha Masks (deferred)" />
+			<menu_item_check label="Автоматические альфа-маски (не отложенные)" name="Automatic Alpha Masks (non-deferred)" />
+			<menu_item_check label="Текстуры анимаций" name="Animation Textures" />
+			<menu_item_check label="Отключить текстуры" name="Disable Textures" />
+			<menu_item_check label="Отключить окружающую среду" name="Disable Ambient" />
+			<menu_item_check label="Отключить солнечный свет" name="Disable Sunlight" />
+			<menu_item_check label="Отключить локальный свет" name="Disable Local Lights" />
+			<menu_item_check label="Текстуры в полном разрешении" name="Rull Res Textures" />
+			<menu_item_check label="Визуализация присоединенных источников света" name="Render Attached Lights" />
+			<menu_item_check label="Визуализация присоединенных частиц" name="Render Attached Particles" />
+			<menu_item_check label="Парящие светящиеся объекты" name="Hover Glow Objects" />
+			<menu_item_call label="Немедленно очистить кэш" name="Cache Clear" />
+		<menu_item_call name="Reload Vertex Shader" label="Перестроить шейдеры" /><menu_item_check name="Render Avatar Cloth" label="Визуализация ткани аватара" /><menu_item_check name="Collect Font Vertex Buffers" label="Собирать буферы вершин шрифтов" /><menu_item_check name="Collect UI Image Vertex Buffers" label="Собирать буферы вершин изображений интерфейса" /><menu_item_call name="Shader Cache Clear" label="Очистить кэш шейдеров" /><menu_item_call name="Bake BRDF LUT" label="Запечь BRDF LUT" /></menu>
 		<menu label="Сеть" name="Network">
-			<menu_item_check label="Приостановить клиент" name="AgentPause"/>
-			<menu_item_call label="Включить журнал сообщений" name="Enable Message Log"/>
-			<menu_item_call label="Отключить журнал сообщений" name="Disable Message Log"/>
-			<menu_item_check label="Скорость интерполяции объектов" name="Velocity Interpolate Objects"/>
-			<menu_item_check label="Прикрепить объекты для интерполяции" name="Ping Interpolate Object Positions"/>
-			<menu_item_call label="Опустить пакет" name="Drop a Packet"/>
+			<menu_item_check label="Приостановить клиент" name="AgentPause" />
+			<menu_item_call label="Включить журнал сообщений" name="Enable Message Log" />
+			<menu_item_call label="Отключить журнал сообщений" name="Disable Message Log" />
+			<menu_item_check label="Скорость интерполяции объектов" name="Velocity Interpolate Objects" />
+			<menu_item_check label="Прикрепить объекты для интерполяции" name="Ping Interpolate Object Positions" />
+			<menu_item_call label="Опустить пакет" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="Дамп камеры со скриптами" name="Dump Scripted Camera"/>
+		<menu_item_call label="Дамп камеры со скриптами" name="Dump Scripted Camera" />
 		<menu label="Диктофон" name="Recorder">
-			<menu_item_call label="Начать воспроизведение" name="Start Playback"/>
-			<menu_item_call label="Остановить воспроизведение" name="Stop Playback"/>
-			<menu_item_check label="Зациклить воспроизведение" name="Loop Playback"/>
-			<menu_item_call label="Начать запись" name="Start Record"/>
-			<menu_item_call label="Остановить запись" name="Stop Record"/>
-		</menu>
+			<menu_item_call label="Начать воспроизведение" name="Start Playback" />
+			<menu_item_call label="Остановить воспроизведение" name="Stop Playback" />
+			<menu_item_check label="Зациклить воспроизведение" name="Loop Playback" />
+			<menu_item_call label="Начать запись" name="Start Record" />
+			<menu_item_call label="Остановить запись" name="Stop Record" />
+		<menu_item_call name="Start event recording" label="Начать запись событий" /><menu_item_call name="Stop event recording" label="Остановить запись событий" /><menu_item_call name="Playback event recording" label="Воспроизвести запись событий" /></menu>
 		<menu label="Мир" name="DevelopWorld">
-			<menu_item_check label="Перекрытие солнца в симуляторе" name="Sim Sun Override"/>
-			<menu_item_check label="Неизменная погода" name="Fixed Weather"/>
-			<menu_item_call label="Вывод кэша региональных объектов" name="Dump Region Object Cache"/>
-		</menu>
+			<menu_item_check label="Перекрытие солнца в симуляторе" name="Sim Sun Override" />
+			<menu_item_check label="Неизменная погода" name="Fixed Weather" />
+			<menu_item_call label="Вывод кэша региональных объектов" name="Dump Region Object Cache" />
+		<menu_item_check name="Stats Recorder File" label="Записывать статистику в файл" /><menu_item_check name="Interest List: 360 Mode" label="Списки интересов: режим 360" /><menu_item_call name="Reset Interest Lists" label="Сбросить списки интересов" /></menu>
 		<menu label="Интерфейс пользователя" name="UI">
-			<menu_item_call label="Браузер для просмотра медиа" name="Media Browser"/>
-			<menu_item_call label="Вывод SelectMgr" name="Dump SelectMgr"/>
-			<menu_item_call label="Вывод инвентаря" name="Dump Inventory"/>
-			<menu_item_call label="Вывод таймеров" name="Dump Timers"/>
-			<menu_item_call label="Вывод средства фокусировки" name="Dump Focus Holder"/>
-			<menu_item_call label="Печать информации о выбранных объектах" name="Print Selected Object Info"/>
-			<menu_item_call label="Печать информации об агенте" name="Print Agent Info"/>
-			<menu_item_check label="Отладка SelectMgr" name="Debug SelectMgr"/>
-			<menu_item_check label="Отладка щелчков мышью" name="Debug Clicks"/>
-			<menu_item_check label="Отладка обзора" name="Debug Views"/>
-			<menu_item_check label="Отладка контекстных окон к названиям" name="Debug Name Tooltips"/>
-			<menu_item_check label="Отладка выполняемых с помощью мыши действий" name="Debug Mouse Events"/>
-			<menu_item_check label="Отладка клавиш" name="Debug Keys"/>
-			<menu_item_check label="Отладка WindowProc" name="Debug WindowProc"/>
-		</menu>
+			<menu_item_call label="Браузер для просмотра медиа" name="Media Browser" />
+			<menu_item_call label="Вывод SelectMgr" name="Dump SelectMgr" />
+			<menu_item_call label="Вывод инвентаря" name="Dump Inventory" />
+			<menu_item_call label="Вывод таймеров" name="Dump Timers" />
+			<menu_item_call label="Вывод средства фокусировки" name="Dump Focus Holder" />
+			<menu_item_call label="Печать информации о выбранных объектах" name="Print Selected Object Info" />
+			<menu_item_call label="Печать информации об агенте" name="Print Agent Info" />
+			<menu_item_check label="Отладка SelectMgr" name="Debug SelectMgr" />
+			<menu_item_check label="Отладка щелчков мышью" name="Debug Clicks" />
+			<menu_item_check label="Отладка обзора" name="Debug Views" />
+			<menu_item_check label="Отладка контекстных окон к названиям" name="Debug Name Tooltips" />
+			<menu_item_check label="Отладка выполняемых с помощью мыши действий" name="Debug Mouse Events" />
+			<menu_item_check label="Отладка клавиш" name="Debug Keys" />
+			<menu_item_check label="Отладка WindowProc" name="Debug WindowProc" />
+		<menu_item_call name="Inventory Thumbnails Helper" label="Помощник по миниатюрам инвентаря" /><menu_item_call name="Dump Fonts" label="Выгрузить шрифты" /><menu_item_call name="Dump Font Textures" label="Выгрузить текстуры шрифтов" /><menu_item_check name="Debug Unicode" label="Отладка Unicode" /><menu_item_check name="Debug Camera Controls" label="Отладка управления камерой" /></menu>
 		<menu label="XUI" name="XUI">
-			<menu_item_call label="Обновить настройки цветов" name="Reload Color Settings"/>
-			<menu_item_call label="Показать проверку шрифтов" name="Show Font Test"/>
-			<menu_item_check label="Показать имена XUI" name="Show XUI Names"/>
-			<menu_item_call label="Отправить тестовое сообщение" name="Send Test IMs"/>
-			<menu_item_call label="Очистить кэши имен" name="Flush Names Caches"/>
-		</menu>
+			<menu_item_call label="Обновить настройки цветов" name="Reload Color Settings" />
+			<menu_item_call label="Показать проверку шрифтов" name="Show Font Test" />
+			<menu_item_check label="Показать имена XUI" name="Show XUI Names" />
+			<menu_item_call label="Отправить тестовое сообщение" name="Send Test IMs" />
+			<menu_item_call label="Очистить кэши имен" name="Flush Names Caches" />
+		<menu_item_call name="Color Settings" label="Настройки цветов" /><menu_item_call name="Show SLapps Test" label="Показать тест SLapps" /></menu>
 		<menu label="Аватар" name="Character">
 			<menu label="Захват запеченных текстур" name="Grab Baked Texture">
-				<menu_item_call label="Радужка" name="Grab Iris"/>
-				<menu_item_call label="Голова" name="Grab Head"/>
-				<menu_item_call label="Верхняя часть тела" name="Grab Upper Body"/>
-				<menu_item_call label="Нижняя часть тела" name="Grab Lower Body"/>
-				<menu_item_call label="Юбка" name="Grab Skirt"/>
+				<menu_item_call label="Радужка" name="Grab Iris" />
+				<menu_item_call label="Голова" name="Grab Head" />
+				<menu_item_call label="Верхняя часть тела" name="Grab Upper Body" />
+				<menu_item_call label="Нижняя часть тела" name="Grab Lower Body" />
+				<menu_item_call label="Юбка" name="Grab Skirt" />
 			</menu>
 			<menu label="Проверка персонажа" name="Character Tests">
-				<menu_item_call label="Внешний вид в XML" name="Appearance To XML"/>
-				<menu_item_call label="Активировать геометрию персонажа" name="Toggle Character Geometry"/>
-				<menu_item_call label="Проверка мужчины" name="Test Male"/>
-				<menu_item_call label="Проверка женщины" name="Test Female"/>
-				<menu_item_check label="Разрешить выбор аватара" name="Allow Select Avatar"/>
-			</menu>
+				<menu_item_call label="Внешний вид в XML" name="Appearance To XML" />
+				<menu_item_call label="Активировать геометрию персонажа" name="Toggle Character Geometry" />
+				<menu_item_call label="Проверка мужчины" name="Test Male" />
+				<menu_item_call label="Проверка женщины" name="Test Female" />
+				<menu_item_check label="Разрешить выбор аватара" name="Allow Select Avatar" />
+			<menu_item_check name="Disable Look At Animation" label="Отключить анимацию взгляда" /><menu_item_check name="Render Only Friends" label="Визуализировать только друзей" /></menu>
 			<menu label="Скорость анимации" name="Animation Speed">
-				<menu_item_call label="Ускорить все анимации на 10%" name="All Animations 10 Faster"/>
-				<menu_item_call label="Замедлить все анимации на 10%" name="All Animations 10 Slower"/>
-				<menu_item_call label="Восстановить скорость анимаций" name="Reset All Animation Speed"/>
-				<menu_item_check label="Анимация медленных движений" name="Slow Motion Animations"/>
+				<menu_item_call label="Ускорить все анимации на 10%" name="All Animations 10 Faster" />
+				<menu_item_call label="Замедлить все анимации на 10%" name="All Animations 10 Slower" />
+				<menu_item_call label="Восстановить скорость анимаций" name="Reset All Animation Speed" />
+				<menu_item_check label="Анимация медленных движений" name="Slow Motion Animations" />
 			</menu>
-			<menu_item_call label="Скинуть параметры" name="Force Params to Default"/>
-			<menu_item_check label="Данные об анимации" name="Animation Info"/>
-			<menu_item_check label="Показать взгляд" name="Show Look At"/>
-			<menu_item_check label="Показать указание" name="Show Point At"/>
-			<menu_item_check label="Отладка обновленных движений суставов" name="Debug Joint Updates"/>
-			<menu_item_check label="Отключить детализацию" name="Disable LOD"/>
-			<menu_item_check label="Отладка видимости персонажа" name="Debug Character Vis"/>
-			<menu_item_check label="Показать скелет" name="Show Collision Skeleton"/>
-			<menu_item_check label="Показать кости" name="Show Bones"/>
-			<menu_item_check label="Отобразить действие агента" name="Display Agent Target"/>
-			<menu_item_check label="Показать пределы импостера" name="Show Impostor Extents"/>
-			<menu_item_call label="Вывод присоединений" name="Dump Attachments"/>
-			<menu_item_call label="Отладка текстур аватара" name="Debug Avatar Textures"/>
-			<menu_item_call label="Вывод локальных текстур" name="Dump Local Textures"/>
-		</menu>
-		<menu_item_check label="Текстуры HTTP" name="HTTP Textures"/>
-		<menu_item_call label="Сжатие изображений" name="Compress Images"/>
-		<menu_item_call label="Включить Visual Leak Detector" name="Enable Visual Leak Detector"/>
-		<menu_item_check label="Вывод минидампа при отладке" name="Output Debug Minidump"/>
-		<menu_item_check label="Окно консоли при следующем запуске" name="Console Window"/>
+			<menu_item_call label="Скинуть параметры" name="Force Params to Default" />
+			<menu_item_check label="Данные об анимации" name="Animation Info" />
+			<menu_item_check label="Показать взгляд" name="Show Look At" />
+			<menu_item_check label="Показать указание" name="Show Point At" />
+			<menu_item_check label="Отладка обновленных движений суставов" name="Debug Joint Updates" />
+			<menu_item_check label="Отключить детализацию" name="Disable LOD" />
+			<menu_item_check label="Отладка видимости персонажа" name="Debug Character Vis" />
+			<menu_item_check label="Показать скелет" name="Show Collision Skeleton" />
+			<menu_item_check label="Показать кости" name="Show Bones" />
+			<menu_item_check label="Отобразить действие агента" name="Display Agent Target" />
+			<menu_item_check label="Показать пределы импостера" name="Show Impostor Extents" />
+			<menu_item_call label="Вывод присоединений" name="Dump Attachments" />
+			<menu_item_call label="Отладка текстур аватара" name="Debug Avatar Textures" />
+			<menu_item_call label="Вывод локальных текстур" name="Dump Local Textures" />
+		<menu_item_check name="Debug Character Rez State" label="Отладка состояния прорисовки персонажей" /></menu>
+		<menu_item_check label="Текстуры HTTP" name="HTTP Textures" />
+		<menu_item_call label="Сжатие изображений" name="Compress Images" />
+		<menu_item_call label="Включить Visual Leak Detector" name="Enable Visual Leak Detector" />
+		<menu_item_check label="Вывод минидампа при отладке" name="Output Debug Minidump" />
+		<menu_item_check label="Окно консоли при следующем запуске" name="Console Window" />
 		<menu label="Уровень журнала" name="Set Logging Level">
-			<menu_item_check label="Отладка" name="Debug"/>
-			<menu_item_check label="Информация" name="Info"/>
-			<menu_item_check label="Предупреждение" name="Warning"/>
-			<menu_item_check label="Ошибка" name="Error"/>
-			<menu_item_check label="Нет" name="None"/>
+			<menu_item_check label="Отладка" name="Debug" />
+			<menu_item_check label="Информация" name="Info" />
+			<menu_item_check label="Предупреждение" name="Warning" />
+			<menu_item_check label="Ошибка" name="Error" />
+			<menu_item_check label="Нет" name="None" />
 		</menu>
-		<menu_item_call label="Запрос статуса администратора" name="Request Admin Options"/>
-		<menu_item_call label="Выход из статуса администратора" name="Leave Admin Options"/>
-		<menu_item_check label="Показать меню администратора" name="View Admin Options"/>
-	</menu>
+		<menu_item_call label="Запрос статуса администратора" name="Request Admin Options" />
+		<menu_item_call label="Выход из статуса администратора" name="Leave Admin Options" />
+		<menu_item_check label="Показать меню администратора" name="View Admin Options" />
+	<menu name="GLTF"><menu_item_call name="Save As..." label="Сохранить как..." /><menu_item_call name="Edit..." label="Изменить..." /><menu_item_call name="Open..." label="Открыть..." /><menu_item_call name="Upload..." label="Загрузить..." /></menu><menu name="Video" label="Видео" /><menu name="DevelopTerrain" label="Ландшафт"><menu_item_call name="Rebuild Terrain" label="Перестроить ландшафт" /><menu_item_call name="Create Local Paintmap" label="Создать локальную карту раскраски" /><menu_item_call name="Delete Local Paintmap" label="Удалить локальную карту раскраски" /></menu><menu name="Cache" label="Кэш"><menu_item_call name="Purge Disk Cache" label="Очистить дисковый кэш" /></menu><menu_item_call name="Compress File Test" label="Тест сжатия файла" /></menu>
 	<menu label="Администратор" name="Admin">
 		<menu label="Объект" name="AdminObject">
-			<menu_item_call label="Сделать копию" name="Admin Take Copy"/>
-			<menu_item_call label="Назначить меня владельцем" name="Force Owner To Me"/>
-			<menu_item_call label="Назначить полноправным владельцем" name="Force Owner Permissive"/>
-			<menu_item_call label="Удалить" name="Delete"/>
-			<menu_item_call label="На месте" name="Lock"/>
-			<menu_item_call label="Получить ID активов" name="Get Assets IDs"/>
+			<menu_item_call label="Сделать копию" name="Admin Take Copy" />
+			<menu_item_call label="Назначить меня владельцем" name="Force Owner To Me" />
+			<menu_item_call label="Назначить полноправным владельцем" name="Force Owner Permissive" />
+			<menu_item_call label="Удалить" name="Delete" />
+			<menu_item_call label="На месте" name="Lock" />
+			<menu_item_call label="Получить ID активов" name="Get Assets IDs" />
 		</menu>
 		<menu label="Участок" name="Parcel">
-			<menu_item_call label="Назначить себя владельцем" name="Owner To Me"/>
-			<menu_item_call label="Задать для контента Linden" name="Set to Linden Content"/>
-			<menu_item_call label="Претензия на публичную землю" name="Claim Public Land"/>
+			<menu_item_call label="Назначить себя владельцем" name="Owner To Me" />
+			<menu_item_call label="Задать для контента Linden" name="Set to Linden Content" />
+			<menu_item_call label="Претензия на публичную землю" name="Claim Public Land" />
 		</menu>
 		<menu label="Регион" name="Region">
-			<menu_item_call label="Вывод временных данных актива" name="Dump Temp Asset Data"/>
-			<menu_item_call label="Сохранить состояние региона" name="Save Region State"/>
+			<menu_item_call label="Вывод временных данных актива" name="Dump Temp Asset Data" />
+			<menu_item_call label="Сохранить состояние региона" name="Save Region State" />
 		</menu>
-		<menu_item_call label="Инструменты творца" name="God Tools"/>
+		<menu_item_call label="Инструменты творца" name="God Tools" />
 	</menu>
 	<menu label="Администратор" name="Deprecated">
-		<menu label="Присоединить объект" name="Attach Object"/>
-		<menu label="Отсоединить объект" name="Detach Object"/>
+		<menu label="Присоединить объект" name="Attach Object" />
+		<menu label="Отсоединить объект" name="Detach Object" />
 		<menu label="Снять одежду" name="Take Off Clothing">
-			<menu_item_call label="Рубашка" name="Shirt"/>
-			<menu_item_call label="Брюки" name="Pants"/>
-			<menu_item_call label="Обувь" name="Shoes"/>
-			<menu_item_call label="Носки" name="Socks"/>
-			<menu_item_call label="Пиджак" name="Jacket"/>
-			<menu_item_call label="Перчатки" name="Gloves"/>
-			<menu_item_call label="Майка" name="Menu Undershirt"/>
-			<menu_item_call label="Трусы" name="Menu Underpants"/>
-			<menu_item_call label="Юбка" name="Skirt"/>
-			<menu_item_call label="Альфа" name="Alpha"/>
-			<menu_item_call label="Тату" name="Tattoo"/>
-			<menu_item_call label="Универсальные" name="Universal"/>
-			<menu_item_call label="Физика" name="Physics"/>
-			<menu_item_call label="Вся одежда" name="All Clothes"/>
+			<menu_item_call label="Рубашка" name="Shirt" />
+			<menu_item_call label="Брюки" name="Pants" />
+			<menu_item_call label="Обувь" name="Shoes" />
+			<menu_item_call label="Носки" name="Socks" />
+			<menu_item_call label="Пиджак" name="Jacket" />
+			<menu_item_call label="Перчатки" name="Gloves" />
+			<menu_item_call label="Майка" name="Menu Undershirt" />
+			<menu_item_call label="Трусы" name="Menu Underpants" />
+			<menu_item_call label="Юбка" name="Skirt" />
+			<menu_item_call label="Альфа" name="Alpha" />
+			<menu_item_call label="Тату" name="Tattoo" />
+			<menu_item_call label="Универсальные" name="Universal" />
+			<menu_item_call label="Физика" name="Physics" />
+			<menu_item_call label="Вся одежда" name="All Clothes" />
 		</menu>
 		<menu label="Справка" name="DeprecatedHelp">
-			<menu_item_call label="Официальный блог Linden" name="Official Linden Blog"/>
-			<menu_item_call label="Портал скриптов" name="Scripting Portal"/>
+			<menu_item_call label="Официальный блог Linden" name="Official Linden Blog" />
+			<menu_item_call label="Портал скриптов" name="Scripting Portal" />
 			<menu label="Сообщение об ошибке" name="Bug Reporting">
-				<menu_item_call label="Общедоступное средство отслеживания проблем" name="Public Issue Tracker"/>
-				<menu_item_call label="Справка по общедоступному средству отслеживания проблем" name="Publc Issue Tracker Help"/>
-				<menu_item_call label="Сообщение об ошибке 101" name="Bug Reporing 101"/>
-				<menu_item_call label="Проблемы безопасности" name="Security Issues"/>
-				<menu_item_call label="QA Wiki" name="QA Wiki"/>
+				<menu_item_call label="Общедоступное средство отслеживания проблем" name="Public Issue Tracker" />
+				<menu_item_call label="Справка по общедоступному средству отслеживания проблем" name="Publc Issue Tracker Help" />
+				<menu_item_call label="Сообщение об ошибке 101" name="Bug Reporing 101" />
+				<menu_item_call label="Проблемы безопасности" name="Security Issues" />
+				<menu_item_call label="QA Wiki" name="QA Wiki" />
 			</menu>
 		</menu>
 	</menu>
-</menu_bar>
+<menu name="Avatar" label="Аватар"><menu_item_call name="Hover Height" label="Высота парения..." /><menu_item_call name="Edit Outfit" label="Изменить костюм" /><menu name="Take Off &gt;" label="Снять"><menu name="Clothes &gt;" label="одежду"><menu_item_call name="Shirt" label="рубашку" /><menu_item_call name="Pants" label="брюки" /><menu_item_call name="Skirt" label="юбку" /><menu_item_call name="Shoes" label="обувь" /><menu_item_call name="Socks" label="носки" /><menu_item_call name="Jacket" label="пиджак" /><menu_item_call name="Gloves" label="перчатки" /><menu_item_call name="Self Undershirt" label="майку" /><menu_item_call name="Self Underpants" label="трусы" /><menu_item_call name="Self Tattoo" label="тату" /><menu_item_call name="Self Physics" label="физические данные" /><menu_item_call name="Self Alpha" label="Альфа" /><menu_item_call name="All Clothes" label="всю одежду" /></menu><menu name="Avatar Detach" label="Отсоединить" /><menu_item_call name="Detach All" label="Отсоединить все" /></menu><menu_item_check name="Gestures" label="Жесты..." /><menu_item_call name="Reset Skeleton" label="Сброс скелета" /><menu_item_call name="Reset Skeleton And Animations" label="Восстановить скелет и анимации" /><menu_item_call name="NowWearing" label="Что надето..." /><menu_item_call name="ChangeOutfit" label="Мои костюмы..." /><menu_item_call name="Edit My Shape" label="Изменить фигуру..." /><menu_item_call name="Remove Selected Attachments" label="Отсоединить выбранные объекты" /><menu_item_call name="Avatar Welcome Pack" label="Набор новичка для аватара..." /><menu_item_call name="Sit stand" label="Сесть / встать" /><menu_item_call name="Fly land" label="Лететь / приземлиться" /><menu_item_call name="Stop Animating My Avatar" label="Остановить анимации" /><menu_item_check name="WalkRunFly" label="Ходьба / бег / полет..." /><menu_item_check name="Always Run" label="Всегда бегать" /><menu_item_call name="MyScripts" label="Скрипты присоединений..." /><menu_item_call name="Help with avatars" label="Помощь по аватарам..." /></menu><menu name="Film" label="Съемка"><menu_item_check name="Enable avatar selection beam" label="Показать луч выбора" /><menu_item_check name="Render Attached Lights" label="Визуализация присоединенных источников света" /><menu name="Shader Toggles" label="Переключатели шейдеров"><menu_item_check name="Enable transparent water" label="Прозрачность воды" /><menu_item_check name="Enable PBR textures" label="PBR-ландшафт" /><menu_item_check name="Enable enhanced lighting and shadowcasting" label="Визуализация SSAO" /><menu_item_check name="Atmospheric in deferred" label="Отложенный рендеринг атмосферы" /><menu_item_check name="Render Screen Space Relections" label="Экранные отражения" /><menu_item_check name="DOF in deferred, blurring of fore/background" label="Визуализация глубины резкости" /></menu><menu name="Recorder" label="Запись действий агента"><menu_item_call name="Start Playback" label="Начать воспроизведение" /><menu_item_call name="Stop Playback" label="Остановить воспроизведение" /><menu_item_check name="Loop Playback" label="Зациклить воспроизведение" /><menu_item_call name="Start Record" label="Начать запись" /><menu_item_call name="Stop Record" label="Остановить запись" /></menu><menu_item_check name="Show User Interface" label="Показывать интерфейс пользователя" /><menu_item_check name="Show HUDs On Screen" label="Показывать HUD на экране" /><menu_item_check name="Enable typing anim for avatar" label="Анимация набора текста" /><menu_item_check name="Enable babble loop anim" label="Анимация синхронизации губ" /><menu_item_check name="Freeze Position" label="Заморозить позицию" /><menu_item_check name="Freeze Animation" label="Заморозить анимацию" /><menu_item_check name="3D joystick autolevel" label="Автовыравнивание SpaceNavigator" /><menu_item_check name="3D joystick moves own avatar" label="SpaceNavigator двигает аватара" /><menu_item_check name="Game Controller Flycam" label="Свободная камера с геймпада" /><menu_item_call name="SpaceNavigator Settings Window" label="Окно настроек SpaceNavigator" /><menu_item_check name="Disable script say particles" label="Без частиц чата скриптов" /><menu_item_check name="Hide All Particles" label="Скрыть все частицы" /><menu_item_check name="Render dynamic LOD for distant objects" label="Динамический LOD вкл." /><menu_item_check name="Object-object occlusion on water in S24" label="Окклюзия объектов у воды (от мерцания)" /><menu_item_check name="Metadata Lights" label="Метаданные источников света" /><menu name="Audio Mutes" label="Отключение звуков"><menu_item_check name="Mute ambient sounds" label="Без звуков окружения" /><menu_item_check name="Mute media sound" label="Без звука медиа" /><menu_item_check name="Mute music sound" label="Без музыки" /><menu_item_check name="Mute sound effects" label="Без звуковых эффектов" /><menu_item_check name="Mute user interface sounds" label="Без звуков интерфейса" /><menu_item_check name="Mute voice sounds" label="Без звука голоса" /><menu_item_check name="Enable collision sounds" label="Включить звуки столкновений" /></menu></menu><menu name="Extras" label="Дополнения"><menu_item_call name="Music Player" label="Медиаплеер..." /><menu_item_check name="S24 Console" label="Консоль S24" /><menu_item_call name="KV Blackjack" label="Блэкджек..." /><menu_item_call name="KV Reversi" label="Реверси..." /><menu_item_call name="KV Solitaire" label="Пасьянс..." /><menu_item_call name="KV Minesweeper" label="Сапер..." /><menu_item_call name="KV World Clock" label="Мировые часы..." /><menu_item_call name="KV Calculator" label="Калькулятор..." /><menu_item_call name="KV Bench" label="Тест производительности..." /></menu></menu_bar>

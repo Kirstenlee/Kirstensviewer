@@ -88,24 +88,7 @@ float4 main(PSInput IN) : SV_Target
     float3  color = float3(0, 0, 0);
     float bloom = 0.0;
 
-    float3 sunlit;
-    float3 amblit;
-    float3 additive;
-    float3 atten;
-
-    calcAtmosphericVarsLinear(pos.xyz, norm.xyz, light_dir, sunlit, amblit, additive, atten);
-
-    // mask off atmospherics below water (when camera is under water)
-    bool do_atmospherics = false;
-
-    if (dot(float3(0, 0, 0), waterPlane.xyz) + waterPlane.w > 0.0 ||
-        dot(pos.xyz, waterPlane.xyz) + waterPlane.w > 0.0)
-    {
-        do_atmospherics = true;
-    }
-
-    float3  irradiance = float3(0, 0, 0);
-    float3  radiance  = float3(0, 0, 0);
+    float4 frag_color = float4(0, 0, 0, 0);
 
     // S24: reversed-Z under DX_RENDER - far is 0.0, near is 1.0 (see kGLtoDXDepthRemap, llrender.cpp).
     if (depth <= 0.0)
@@ -113,20 +96,36 @@ float4 main(PSInput IN) : SV_Target
         //should only be true of sky, clouds, sun/moon, and stars
         discard;
     }
-
-   float alpha = 0.0;
-
-    if (do_atmospherics)
-    {
-        alpha = atten.r;
-        color = srgb_to_linear(additive*2.0);
-        color *= sky_hdr_scale;
-    }
     else
     {
-        color = float3(0, 0, 0);
-        alpha = 1.0;
+        float3 sunlit;
+        float3 amblit;
+        float3 additive;
+        float3 atten;
+
+        calcAtmosphericVarsLinear(pos.xyz, norm.xyz, light_dir, sunlit, amblit, additive, atten);
+
+        // mask off atmospherics below water (when camera is under water)
+        bool do_atmospherics = false;
+
+        if (dot(float3(0, 0, 0), waterPlane.xyz) + waterPlane.w > 0.0 ||
+            dot(pos.xyz, waterPlane.xyz) + waterPlane.w > 0.0)
+        {
+            do_atmospherics = true;
+        }
+
+        float alpha = 1.0;
+
+        if (do_atmospherics)
+        {
+            alpha = atten.r;
+            color = srgb_to_linear(additive*2.0);
+            color *= sky_hdr_scale;
+        }
+
+        //output linear since local lights will be added
+        frag_color = max(float4(color.rgb, alpha), float4(0, 0, 0, 0));
     }
 
-    return max(float4(color.rgb, alpha), float4(0, 0, 0, 0)); //output linear since local lights will be added to this shader's results
+    return frag_color;
 }

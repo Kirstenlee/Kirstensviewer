@@ -38,6 +38,9 @@
 #include "llcheckboxctrl.h"
 #include "llviewerinventory.h"
 #include "llenvironment.h"
+#include "kvenvironments.h"
+#include "krlvhandler.h" // KRLV_TOUCHPOINT: @setenv
+#include "llfocusmgr.h"
 #include "llnotificationsutil.h"
 #include "llparcel.h"
 #include "lltrans.h"
@@ -52,8 +55,8 @@ namespace
     const std::string FLT_SEARCH("flt_search");
     const std::string PANEL_SETTINGS("pnl_settings");
     const std::string CHECK_SHOWFOLDERS("chk_showfolders");
-    const std::string BUTTON_NEWSETTINGS("btn_gear");
-    const std::string BUTTON_GEAR("btn_newsettings");
+    const std::string BUTTON_NEWSETTINGS("btn_newsettings");
+    const std::string BUTTON_GEAR("btn_gear");
     const std::string BUTTON_DELETE("btn_del");
 
 
@@ -282,6 +285,10 @@ void LLFloaterMyEnvironment::onDoCreate(const LLSD &data)
 
 void LLFloaterMyEnvironment::onDoApply(const std::string &context)
 {
+    // KRLV_TOUCHPOINT: @setenv=n - applying an environment from this window
+    if (gKRlv.isRestricted("setenv"))
+        return;
+
     uuid_vec_t selected;
     getSelectedIds(selected);
 
@@ -379,6 +386,10 @@ bool LLFloaterMyEnvironment::canAction(const std::string &context)
 
 bool LLFloaterMyEnvironment::canApply(const std::string &context)
 {
+    // KRLV_TOUCHPOINT: @setenv=n
+    if (gKRlv.isRestricted("setenv"))
+        return false;
+
     uuid_vec_t selected;
     getSelectedIds(selected);
 
@@ -399,6 +410,42 @@ bool LLFloaterMyEnvironment::canApply(const std::string &context)
     }
 
     return false;
+}
+
+void LLFloaterMyEnvironment::editSelected()
+{
+    if (mInventoryList) { mInventoryList->openSelected(); }
+}
+
+std::string LLFloaterMyEnvironment::selectedName()
+{
+    uuid_vec_t selected;
+    getSelectedIds(selected);
+    const LLInventoryItem* item = selected.size() == 1 ? gInventory.getItem(selected.front()) : nullptr;
+    return item ? item->getName() : std::string();
+}
+
+void LLFloaterMyEnvironment::draw()
+{
+    // the buttons follow permissions and restrictions, which change without the selection changing
+    refreshButtonStates();
+    LLFloater::draw();
+}
+
+bool LLFloaterMyEnvironment::handleKeyHere(KEY key, MASK mask)
+{
+    if (KVEnvironmentsView* view = findChild<KVEnvironmentsView>("environments_view"))
+    {
+        if (view->listKey(key, mask)) { return true; }
+    }
+    return LLFloater::handleKeyHere(key, mask);
+}
+
+// a window coming to the front does not hand the keyboard back to the filter box
+void LLFloaterMyEnvironment::setFocus(bool b)
+{
+    if (b && !hasFocus()) { gFocusMgr.clearLastFocusForGroup(this); }
+    LLFloater::setFocus(b);
 }
 
 bool can_delete(const LLUUID& id)

@@ -18,5 +18,5 @@
 		<check_box label="Źródeł dźwięku" name="sounds" />
 		<check_box label="Źródeł cząsteczek" name="particles" />
 		<check_box label="Źródeł mediów" name="moapbeacon" />
-	</panel>
+	<check_box name="sun" label="Słońce" /><check_box name="moon" label="Księżyc" /><text name="label_direction">Wskaż kierunek do:</text></panel>
 </floater>

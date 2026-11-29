@@ -2,7 +2,7 @@
  * @file kvreversi.h
  * @brief KV Reversi - standalone Othello/Reversi floater, self-contained game
  * system fired from the S24 console ("play reversi" / "reversi" / "othello").
- * Procedural board/disc textures (newview/skins/default/textures/reversi/),
+ * The whole window is one custom-drawn view (KVReversiView in kvreversi.cpp),
  * 3 AI difficulty levels, a randomly-assigned player colour each game, a fake
  * "thinking" delay and a cascading flip-reveal for some real interactivity,
  * win/loss/draw stats persisted across sessions.
@@ -36,11 +36,12 @@
 #include <utility>
 #include <string>
 
-class LLButton;
-class LLTextBox;
+class KVReversiView;
 
 class KVFloaterReversi : public LLFloater
 {
+    friend class KVReversiView;
+
 public:
     KVFloaterReversi(const LLSD& key);
     ~KVFloaterReversi();
@@ -88,10 +89,7 @@ private:
     void playerTurnBegin();
     void checkForGameEnd();
 
-    void renderBoard();
-    void renderCell(S32 r, S32 c);
     void updateStatusAndScore();
-    void updateStatsText();
     void setStatus(const std::string& text);
     void playTickSound();
     void playSound(const char* settingsName);
@@ -126,14 +124,11 @@ private:
     S32 mLosses = 0;
     S32 mDraws = 0;
 
-    LLTextBox* mStatusText = nullptr;
-    LLTextBox* mScoreText = nullptr;
-    LLTextBox* mStatsText = nullptr;
-    LLButton* mNewGameBtn = nullptr;
-    LLButton* mDifficultyBtn = nullptr;
-    LLButton* mResetScoresBtn = nullptr;
+    std::string mStatusLine;
 
-    LLButton* mCells[N][N] = {};
+    // the disc that was on a cell before it changed and the time its turn-over still has to run: the view draws the flip
+    S32 mFlipFrom[N][N] = {};
+    F32 mFlipT[N][N] = {};
 };
 
 #endif // LL_KVREVERSI_H

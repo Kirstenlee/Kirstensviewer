@@ -2,8 +2,8 @@
  * @file kvsolitaire.h
  * @brief KV Solitaire - standalone Klondike floater, self-contained game
  * system fired from the S24 console ("play solitaire" / "solitaire" /
- * "klondike"). Reuses the real card textures built for KV Blackjack
- * (newview/skins/default/textures/cards/) - no new card art. Classic 3-card
+ * "klondike"). One custom-drawn view (KVSolitaireView in kvsolitaire.cpp)
+ * draws the baize and the cards; the floater owns the game. Classic 3-card
  * draw, completion-based scoring, ends on a win or on a provable "no legal
  * move left" state.
  *
@@ -36,18 +36,15 @@
 #include <vector>
 #include <string>
 
-class LLButton;
-class LLTextBox;
+class KVSolitaireView;
 
-// S24: deliberate scope simplification from full Klondike, same "cheap but
-// honest" spirit as KV Reversi's non-search AI - only SINGLE cards move at
-// a time (the top card of the waste, or a tableau column's exposed top
-// card). Real Klondike lets you drag a whole descending/alternating run of
-// exposed cards together; implementing that needs sequence validation and
-// multi-card relocation, real added complexity for a console timewaster.
-// Single-card moves are still a fully playable, classic-feeling game.
+// The game: a stack of face-up cards moves as one run, a click picks a card up
+// and a click on a column or foundation puts it down, a double click on a top
+// card sends it to a foundation.
 class KVFloaterSolitaire : public LLFloater
 {
+    friend class KVSolitaireView;
+
 public:
     KVFloaterSolitaire(const LLSD& key);
     ~KVFloaterSolitaire();
@@ -57,13 +54,8 @@ public:
 
 private:
     static const S32 NUM_COLS = 7;
-    // S24: 19 is the real worst case for a single Klondike tableau column
-    // (the data model - mTableau[col] - has no cap at all; this is just how
-    // many on-screen slots are reserved). Previously capped at 13 as a
-    // space-saving compromise, which meant a column deep enough could run
-    // cards off the bottom of the floater with no slot to render into or
-    // click - still tracked correctly, just inaccessible. Reserving the
-    // true worst case here means that can no longer happen.
+    // 19 is the real worst case for a single Klondike tableau column; the
+    // fan step is sized so that many cards still fit inside the baize.
     static const S32 MAX_COL_SLOTS = 19;
 
     // rank 1=A .. 13=K, suit 0=S,1=H,2=D,3=C (same encoding as KV Blackjack's Card).
@@ -72,7 +64,6 @@ private:
         S32 rank = 0;
         S32 suit = 0;
         bool faceUp = false;
-        std::string iconName() const;
         bool isRed() const { return suit == 1 || suit == 2; }
     };
 
@@ -87,21 +78,16 @@ private:
     void onFoundationClicked(S32 suit);
     void onNewGameClicked();
 
-    // S24: LLButton has no dedicated double-click callback - its own
-    // handleDoubleClick() just re-fires a single click (confirmed in
-    // llbutton.cpp). Detected manually here instead: every click records
-    // (kind, col, row) and resets a timer; a second click on the SAME
-    // target within kDoubleClickSeconds counts as a double-click.
+    // The pop-out host forwards plain presses only, so a double click is two
+    // presses on the same target within the system's double-click time.
     bool isDoubleClick(S32 kind, S32 col, S32 row);
     void autoSendToFoundation(const Card& c, SourceType src, S32 srcCol);
 
     void selectWasteTop();
-    // S24: picks up a STACK, not just a single card - every card from `row`
-    // to the column's top, inclusive. Always legal to pick up: the face-up
-    // portion of any column is guaranteed to already be one valid
-    // descending/alternating run, because every card in it was only ever
-    // placed there after passing canPlaceOnTableau() in the first place -
-    // this file never needs to separately re-validate "is this a stack".
+    // Picks up a STACK, not just a single card - every card from `row` to the
+    // column's top, inclusive. The face-up portion of any column is already
+    // one valid descending/alternating run, because every card in it was only
+    // ever placed there after passing canPlaceOnTableau().
     void selectTableauStack(S32 col, S32 row);
     void clearSelection();
     void tryMoveSelectedToTableau(S32 destCol, S32 clickedRow);
@@ -111,19 +97,17 @@ private:
     bool canPlaceOnTableau(const Card& c, S32 col) const;
     bool canPlaceOnFoundation(const Card& c, S32 suit) const;
     void exposeNewTableauTop(S32 col); // flips the new top card face-up if needed, with a sound
-    void onSuccessfulMove();           // marks progress + re-renders + checks for a win
+    void onSuccessfulMove();           // marks progress, counts the move, checks for a win
     void checkForStuck();              // true "nothing at all can be done" - proactive, after every state change
 
     S32 foundationCardCount() const;
     S32 currentScore() const { return foundationCardCount() * 10; }
+    S32 elapsedSeconds() const;
     bool hasAnyLegalMove() const;
 
     void endGame(bool won);
 
-    void renderAll();
-    void renderStockAndWaste();
-    void renderFoundations();
-    void renderTableau(S32 col);
+    void renderAll();                  // the state changed: refreshes the status line (the view draws everything else)
     void updateStatus();
     void setStatus(const std::string& text);
     void playSound(const char* settingsName);
@@ -140,7 +124,6 @@ private:
     S32 mSelectedCol = -1; // tableau column index, only meaningful when mSelectedType == Tableau
     S32 mSelectedRow = -1; // first row of the held stack within mSelectedCol (through to the column's top)
 
-    static const F32 kDoubleClickSeconds; // defined in the .cpp
     LLTimer mClickTimer;
     S32 mLastClickKind = -1; // 0 = waste, 1 = tableau, -1 = none yet
     S32 mLastClickCol = -1;
@@ -149,18 +132,14 @@ private:
     bool mGameOver = true;
     bool mProgressMadeThisPass = false; // reset on each stock recycle; a recycle with no progress since the last one ends the game
 
+    S32 mMoves = 0;
+    LLTimer mGameTimer;
+    S32 mFinalSeconds = 0;
+    std::string mStatus;
+
     S32 mBestScore = 0;
     S32 mGamesPlayed = 0;
     S32 mGamesWon = 0;
-
-    LLTextBox* mStatusText = nullptr;
-    LLTextBox* mStatsText = nullptr;
-    LLButton* mNewGameBtn = nullptr;
-
-    LLButton* mStockBtn = nullptr;
-    LLButton* mWasteBtn = nullptr;
-    LLButton* mFoundationBtn[4] = {};
-    LLButton* mTableauSlots[NUM_COLS][MAX_COL_SLOTS] = {};
 };
 
 #endif // LL_KVSOLITAIRE_H

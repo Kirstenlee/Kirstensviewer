@@ -6,4 +6,4 @@
 	</radio_group>
 	<color_swatch name="val_color_swatch" label="Kolor" />
 	<button label="Domyślnie" name="default_btn" />
-</floater>
+<filter_editor name="filter_input" label="Wpisz szukany tekst" /><scroll_list name="setting_list"><scroll_list.columns name="setting" label="Ustawienie" /></scroll_list><text name="setting_name_txt">Nazwa ustawienia debugowania</text><check_box name="hide_default" label="Tylko zmienione ustawienia" /></floater>

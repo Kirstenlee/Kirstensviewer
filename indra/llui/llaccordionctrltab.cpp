@@ -196,6 +196,8 @@ void LLAccordionCtrlTab::LLAccordionCtrlTabHeader::setTitleColor(LLUIColor color
 	}
 }
 
+bool (*LLAccordionCtrlTab::sHeaderPainter)(LLView*, bool, bool) = nullptr;
+
 void LLAccordionCtrlTab::LLAccordionCtrlTabHeader::draw()
 {
 	S32 width = getRect().getWidth();
@@ -212,20 +214,23 @@ void LLAccordionCtrlTab::LLAccordionCtrlTabHeader::draw()
 	// Only show green "focus" background image if the accordion is open,
 	// because the user's mental model of focus is that it goes away after
 	// the accordion is closed.
-	if (getParent()->hasFocus() || mIsSelected
-		/*&& !(collapsible && !expanded)*/ // WHY??
-		)
+	if (!sHeaderPainter || !sHeaderPainter(this, getParent()->hasFocus() || mIsSelected, mNeedsHighlight))
 	{
-		mImageHeaderFocused->draw(0, 0, width, height);
-	}
-	else
-	{
-		mImageHeader->draw(0, 0, width, height);
-	}
-
-	if (mNeedsHighlight)
-	{
-		mImageHeaderOver->draw(0, 0, width, height);
+		if (getParent()->hasFocus() || mIsSelected
+			/*&& !(collapsible && !expanded)*/ // WHY??
+			)
+		{
+			mImageHeaderFocused->draw(0, 0, width, height);
+		}
+		else
+		{
+			mImageHeader->draw(0, 0, width, height);
+		}
+	
+		if (mNeedsHighlight)
+		{
+			mImageHeaderOver->draw(0, 0, width, height);
+		}
 	}
 
 	if (collapsible)
@@ -1065,7 +1070,7 @@ void LLAccordionCtrlTab::drawChild(const LLRect& root_rect, LLView* child)
 		LLRect screen_rect;
 		localRectToScreen(child->getRect(), &screen_rect);
 
-		if (root_rect.overlaps(screen_rect) && sDirtyRect.overlaps(screen_rect))
+		if (sDrawOffscreen || (root_rect.overlaps(screen_rect) && sDirtyRect.overlaps(screen_rect)))
 		{
 			gDX.matrixMode(LLRender::MM_MODELVIEW);
 			LLUI::pushMatrix();

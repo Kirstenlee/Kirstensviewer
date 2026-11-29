@@ -29,6 +29,8 @@
 #include <string>
 #include <vector>
 
+class LLColor4;
+
 // S24: recolors the whole viewer UI (floater chrome, menus, buttons/scrollbars/sliders, text/
 // chat/notifications, inventory/outfits, map/world overlays, script editor syntax highlighting,
 // everything else) by rotating each LLUIColorTable entry's hue independently per category, driven
@@ -49,6 +51,19 @@ namespace LLUIHueShift
     // this automatically on any RenderUIHueShift* change, so this is exposed mainly for KVTweaks'
     // "reset to default" path (which needs a fresh apply after resetToDefault() zeroes the values).
     void applyAll();
+
+    // [S24] the theme's tint for older windows: the floater, menu, control and emphasis colours of the skin's own hue
+    // take the theme's hue, by amount, keeping their brightness. Pictures get the same (LLUI::sThemeTint). Hues in
+    // turns; amount 0 = off. The sliders are not touched and act on top.
+    struct Tint
+    {
+        float amount = 0.f;
+        float hue = 0.f;
+        float colour = 1.f;     // 0 for a grey theme
+    };
+    void setTheme(const Tint& tint);
+    // a colour as the skin wrote it, before any shift
+    bool originalColor(const std::string& name, LLColor4& color);
 
     // S24: named save/load/delete for the 8 category slider values as a whole, so users can keep a
     // handful of favorite combinations rather than re-dialing sliders from scratch. Stored as a

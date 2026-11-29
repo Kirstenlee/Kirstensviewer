@@ -175,4 +175,4 @@ Doradzamy eksport plików BVH z Poser 4.
 	</text>
 	<button label="Prześlij ([AMOUNT]L$)" name="ok_btn" />
 	<button label="Anuluj" name="cancel_btn" />
-</floater>
+<floater.string name="E_ST_OK">OK</floater.string></floater>

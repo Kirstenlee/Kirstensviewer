@@ -811,6 +811,13 @@ void LLToolBar::draw()
         mButtonPanel->setMouseOpaque(true);
 	}
 
+	// [S24] a sleeping bar is neither drawn nor clickable
+	if (mSlideHidden)
+	{
+        mButtonPanel->setVisible(false);
+        mButtonPanel->setMouseOpaque(false);
+	}
+
 	// Update enable/disable state and highlight state for editable toolbars
 	if (!mReadOnly)
 	{
@@ -837,7 +844,7 @@ void LLToolBar::draw()
 	// rect may have shifted during layout
 	LLUI::popMatrix();
 	LLUI::pushMatrix();
-	LLUI::translate((F32)getRect().mLeft, (F32)getRect().mBottom);
+	LLUI::translate((F32)(getRect().mLeft + mSlideX), (F32)(getRect().mBottom + mSlideY));
 
 	// Position the caret
 	// Todo: This shouldn't be on draw, but, as example, on hover

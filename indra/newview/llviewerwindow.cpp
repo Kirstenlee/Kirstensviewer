@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 #include "dxdrawpoolalpha.h"
 #include "llviewerwindow.h"
+#include "kvtopbar.h"
 
 #include "DXContext.h"
 #include "DXSwapChain.h"
@@ -141,7 +142,6 @@
 #include "llmorphview.h"
 #include "llmoveview.h"
 #include "llnavigationbar.h"
-#include "llpaneltopinfobar.h"
 #include "llpopupview.h"
 #include "llpreviewtexture.h"
 #include "llprogressview.h"
@@ -2288,9 +2288,9 @@ void LLViewerWindow::initBase()
 	mPopupView = main_view->getChild<LLPopupView>("popup_holder");
 	mHintHolder = main_view->getChild<LLView>("hint_holder")->getHandle();
 	mLoginPanelHolder = main_view->getChild<LLView>("login_panel_holder")->getHandle();
+	kvtopbar::registerMenus();
 	mStatusBarContainer = main_view->getChild<LLPanel>("status_bar_container");
 	mNavBarContainer = mStatusBarContainer->getChild<LLView>("nav_bar_container");
-	mTopInfoContainer = main_view->getChild<LLPanel>("topinfo_bar_container");
 
 	// Create the toolbar view
 	// Get a pointer to the toolbar view holder
@@ -2429,6 +2429,17 @@ void LLViewerWindow::initWorldUI()
 		mNavBarContainer->setVisible(true);
 	}
 
+	// [S24] the mini location bar is retired: someone who had it instead of the navigation bar gets the pill
+	if (gSavedSettings.getBOOL("ShowMiniLocationPanel"))
+	{
+		gSavedSettings.setBOOL("ShowMiniLocationPanel", false);
+		if (!gSavedSettings.getBOOL("ShowNavbarNavigationPanel"))
+		{
+			gSavedSettings.setS32("KVTopBarStyle", kvtopbar::STYLE_PILL);
+			gSavedSettings.setBOOL("ShowNavbarNavigationPanel", true);
+		}
+	}
+
 	if (!gSavedSettings.getBOOL("ShowNavbarNavigationPanel"))
 	{
 		navbar->setVisible(false);
@@ -2436,18 +2447,6 @@ void LLViewerWindow::initWorldUI()
 	else
 	{
 		reshapeStatusBarContainer();
-	}
-
-	// Top Info bar
-	LLPanelTopInfoBar* topinfo_bar = LLPanelTopInfoBar::getInstance();
-	topinfo_bar->setShape(mTopInfoContainer->getLocalRect());
-
-	mTopInfoContainer->addChild(topinfo_bar);
-	mTopInfoContainer->setVisible(true);
-
-	if (!gSavedSettings.getBOOL("ShowMiniLocationPanel"))
-	{
-		topinfo_bar->setVisible(false);
 	}
 
 	if (gHUDView == NULL)
@@ -2801,7 +2800,11 @@ void LLViewerWindow::setNormalControlsVisible(bool visible)
 	{
 		// when it's time to show navigation bar we need to ensure that the user wants to see it
 		// i.e. ShowNavbarNavigationPanel option is true
-		mNavBarContainer->setVisible(visible && gSavedSettings.getBOOL("ShowNavbarNavigationPanel"));
+		mNavBarContainer->setVisible(visible && gSavedSettings.getBOOL("ShowNavbarNavigationPanel") && !kvtopbar::floating());
+		if (LLView* holder = getRootView()->findChild<LLView>("nav_float_holder"))
+		{
+			holder->setVisible(visible && gSavedSettings.getBOOL("ShowNavbarNavigationPanel") && kvtopbar::floating());
+		}
 	}
 }
 
@@ -4073,13 +4076,14 @@ void LLViewerWindow::updateUI()
 
 void LLViewerWindow::updateLayout()
 {
+	static LLCachedControl<bool> freeze_time(gSavedSettings, "FreezeTime"); // [S24]
 	LLTool* tool = LLToolMgr::getInstance()->getCurrentTool();
 	if (gFloaterTools != NULL
 		&& tool != NULL
 		&& tool != gToolNull
 		&& tool != LLToolCompInspect::getInstance()
 		&& tool != LLToolDragAndDrop::getInstance()
-		&& !gSavedSettings.getBOOL("FreezeTime"))
+		&& !freeze_time)
 	{
 		// Suppress the toolbox view if our source tool was the pie tool,
 		// and we've overridden to something else.
@@ -4087,7 +4091,6 @@ void LLViewerWindow::updateLayout()
 			(LLToolMgr::getInstance()->getBaseTool() == LLToolPie::getInstance()) &&
 			(LLToolMgr::getInstance()->getCurrentTool() != LLToolPie::getInstance());
 
-		LLMouseHandler* captor = gFocusMgr.getMouseCapture();
 		// With the null, inspect, or drag and drop tool, don't muck
 		// with visibility.
 
@@ -4095,11 +4098,10 @@ void LLViewerWindow::updateLayout()
 			|| (tool != LLToolPie::getInstance()                       // not default tool
 				&& tool != LLToolCompGun::getInstance()                 // not coming out of mouselook
 				&& !suppress_toolbox                                    // not override in third person
-				&& LLToolMgr::getInstance()->getCurrentToolset()->isShowFloaterTools()
-				&& (!captor || dynamic_cast<LLView*>(captor) != NULL)))                     // not dragging
+				&& LLToolMgr::getInstance()->getCurrentToolset()->isShowFloaterTools()))                                      // [S24] and it stays up while dragging
 		{
 			// Force floater tools to be visible (unless minimized)
-			if (!gFloaterTools->getVisible())
+			if (!LLFloater::isVisible(gFloaterTools))
 			{
 				gFloaterTools->openFloater();
 			}
@@ -4110,7 +4112,11 @@ void LLViewerWindow::updateLayout()
 		}
 		else
 		{
-			gFloaterTools->setVisible(false);
+			// [S24] a popped-out build window is the user's to close
+			if (!gFloaterTools->isHostedElsewhere())
+			{
+				gFloaterTools->setVisible(false);
+			}
 		}
 		//gMenuBarView->setItemVisible("BuildTools", gFloaterTools->getVisible());
 	}
@@ -6626,33 +6632,23 @@ LLRect LLViewerWindow::getChatConsoleRect()
 
 void LLViewerWindow::reshapeStatusBarContainer()
 {
-	S32 new_height = mStatusBarContainer->getRect().getHeight();
-	S32 new_width = mStatusBarContainer->getRect().getWidth();
-
-	if (gSavedSettings.getBOOL("ShowNavbarNavigationPanel"))
+	// [S24] the strip is the menu bar, plus the navigation bar only while that is docked. Set outright, not added to,
+	// so that it can be asked for any number of times; the 3D view is what is left below it.
+	const LLView* menu_holder = mStatusBarContainer->getChild<LLView>("menu_bar_holder");
+	const bool docked = gSavedSettings.getBOOL("ShowNavbarNavigationPanel") && !kvtopbar::floating();
+	const S32 new_height = menu_holder->getRect().getHeight() + (docked ? mNavBarContainer->getRect().getHeight() : 0);
+	const S32 new_width = mStatusBarContainer->getRect().getWidth();
+	if (new_height != mStatusBarContainer->getRect().getHeight())
 	{
-		// Navigation bar is outside visible area, expand status_bar_container to show it
-		new_height += mNavBarContainer->getRect().getHeight();
+		mStatusBarContainer->reshape(new_width, new_height, true);
 	}
-	else
-	{
-		// collapse status_bar_container
-		new_height -= mNavBarContainer->getRect().getHeight();
-	}
-	mStatusBarContainer->reshape(new_width, new_height, true);
 }
 
 void LLViewerWindow::resetStatusBarContainer()
 {
-	LLNavigationBar* navbar = LLNavigationBar::getInstance();
-	if (gSavedSettings.getBOOL("ShowNavbarNavigationPanel") || navbar->getVisible())
-	{
-		// was previously showing navigation bar
-		S32 new_height = mStatusBarContainer->getRect().getHeight();
-		S32 new_width = mStatusBarContainer->getRect().getWidth();
-		new_height -= mNavBarContainer->getRect().getHeight();
-		mStatusBarContainer->reshape(new_width, new_height, true);
-	}
+	// back to the menu bar alone
+	const LLView* menu_holder = mStatusBarContainer->getChild<LLView>("menu_bar_holder");
+	mStatusBarContainer->reshape(mStatusBarContainer->getRect().getWidth(), menu_holder->getRect().getHeight(), true);
 }
 //----------------------------------------------------------------------------
 
@@ -6676,7 +6672,6 @@ void LLViewerWindow::setUIVisibility(bool visible)
 	}
 
 	LLNavigationBar::getInstance()->setVisible(visible ? gSavedSettings.getBOOL("ShowNavbarNavigationPanel") : false);
-	LLPanelTopInfoBar::getInstance()->setVisible(visible ? gSavedSettings.getBOOL("ShowMiniLocationPanel") : false);
 	mStatusBarContainer->setVisible(visible);
 }
 

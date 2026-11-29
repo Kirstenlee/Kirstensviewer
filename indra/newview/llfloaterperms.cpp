@@ -26,6 +26,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
+#include "kvcreator.h"
 #include "llcheckboxctrl.h"
 #include "llfloaterperms.h"
 #include "llviewercontrol.h"
@@ -142,6 +144,8 @@ bool LLFloaterPermsDefault::postBuild()
 
     refresh();
 
+    kvcreator::dress(this, "S24 " + kvtr("Default Permissions"), kvtr("DEFAULT CREATION PERMISSIONS"));
+    kvcreator::addBoxes(this, { { "default permissions" } });
     return true;
 }
 

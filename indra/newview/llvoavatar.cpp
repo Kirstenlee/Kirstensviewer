@@ -114,12 +114,10 @@
 
 #include "lldebugmessagebox.h"
 #include "llsdutil.h"
-#include "llscenemonitor.h"
 #include "llsdserialize.h"
 #include "llrendersphere.h"
 #include "llskinningutil.h"
 
-#include "llperfstats.h"
 
 #include <boost/lexical_cast.hpp>
 
@@ -215,7 +213,6 @@ const F64 HUD_OVERSIZED_TEXTURE_DATA_SIZE = 1024 * 1024;
 const F32 MAX_TEXTURE_WAIT_TIME_SEC = 60;
 const F32 MAX_ATTACHMENT_WAIT_TIME_SEC = 60;
 
-const S32 MIN_NONTUNED_AVS = 5;
 
 enum ERenderName
 {
@@ -632,8 +629,6 @@ F32 LLVOAvatar::sUnbakedUpdateTime = 0.f;
 F32 LLVOAvatar::sGreyTime = 0.f;
 F32 LLVOAvatar::sGreyUpdateTime = 0.f;
 LLPointer<LLViewerTexture> LLVOAvatar::sCloudTexture = NULL;
-std::vector<LLUUID> LLVOAvatar::sAVsIgnoringARTLimit;
-S32 LLVOAvatar::sAvatarsNearby = 0;
 
 //-----------------------------------------------------------------------------
 // Helper functions
@@ -773,11 +768,6 @@ LLVOAvatar::LLVOAvatar(const LLUUID& id,
     mDebugExistenceTimer.reset();
     mLastAppearanceMessageTimer.reset();
 
-    if(LLSceneMonitor::getInstance()->isEnabled())
-    {
-        LLSceneMonitor::getInstance()->freezeAvatar((LLCharacter*)this);
-    }
-
     mVisuallyMuteSetting = LLVOAvatar::VisualMuteSettings(LLRenderMuteList::getInstance()->getSavedVisualMuteSetting(getID()));
 
     sInstances.push_back(this);
@@ -857,12 +847,6 @@ LLVOAvatar::~LLVOAvatar()
         debugAvatarRezTime("AvatarRezLeftNotification","left sometime after declouding");
     }
 
-    if(mTuned)
-    {
-        LLPerfStats::tunedAvatars--;
-        mTuned = false;
-    }
-    sAVsIgnoringARTLimit.erase(std::remove(sAVsIgnoringARTLimit.begin(), sAVsIgnoringARTLimit.end(), mID), sAVsIgnoringARTLimit.end());
 
 
     logPendingPhases();
@@ -2991,17 +2975,14 @@ void LLVOAvatar::idleUpdateMisc(bool detailed_update)
                 {
                     //override rigged attachments' octree spatial extents with this avatar's bounding box
                     bool rigged = false;
-                    if (bridge)
+                    // [S24] the extents are only used for rigged attachments: compute them only for those
+                    if (bridge && attached_object->mDrawable->isState(LLDrawable::RIGGED | LLDrawable::RIGGED_CHILD))
                     {
                         //transform avatar bounding box into attachment's coordinate frame
                         LLVector4a extents[2];
                         bridge->transformExtents(mDrawable->getSpatialExtents(), extents);
-
-                        if (attached_object->mDrawable->isState(LLDrawable::RIGGED | LLDrawable::RIGGED_CHILD))
-                        {
-                            rigged = true;
-                            override_bbox(attached_object->mDrawable, extents);
-                        }
+                        rigged = true;
+                        override_bbox(attached_object->mDrawable, extents);
                     }
 
                     // if selecting any attachments, update all of them as non-damped
@@ -6036,6 +6017,8 @@ bool LLVOAvatar::processSingleAnimationStateChange( const LLUUID& anim_id, bool 
                     {
                         static LLCachedControl<std::string> ui_snd_string(gSavedSettings, "UISndTyping");
                         LLUUID sound_id = LLUUID(ui_snd_string);
+                        // [S24] your own typing follows the interface sound theme; it stays in-world, at this position
+                        if (isSelf()) { sound_id = gAudiop->getLocalUISound(sound_id); }
                         gAudiop->triggerSound(sound_id, getID(), 1.0f, LLAudioEngine::AUDIO_TYPE_SFX, char_pos_global);
                     }
                 }
@@ -8641,21 +8624,10 @@ void LLVOAvatar::updateTooSlow()
     // mTooSlow - Is the avatar flagged as being slow (includes shadow time)
     // mTooSlowWithoutShadows - Is the avatar flagged as being slow even with shadows removed.
 
-    // get max render time in ms
-    F32 max_art_ms = (F32) (LLPerfStats::renderAvatarMaxART_ns / 1000000.0);
-
-    bool autotune = LLPerfStats::tunables.userAutoTuneEnabled && !mIsControlAvatar && !isSelf();
-
-    bool ignore_tune = false;
-    if (autotune && sAVsIgnoringARTLimit.size() > 0)
-    {
-        auto it = std::find(sAVsIgnoringARTLimit.begin(), sAVsIgnoringARTLimit.end(), mID);
-        if (it != sAVsIgnoringARTLimit.end())
-        {
-            S32 index = (S32)(it - sAVsIgnoringARTLimit.begin());
-            ignore_tune = (index < (MIN_NONTUNED_AVS - sAvatarsNearby + 1 + LLPerfStats::tunedAvatars));
-        }
-    }
+    // the optional render time limit in ms, 0 for none; the setting holds log10 of the microseconds
+    static LLCachedControl<F32> max_art_setting(gSavedSettings, "RenderAvatarMaxART");
+    static const F32 S24_ART_UNLIMITED = log10f(50000.f);
+    const F32 max_art_ms = max_art_setting < S24_ART_UNLIMITED ? powf(10.f, max_art_setting) / 1000.f : 0.f;
 
     // Hysteresis band around the ART cap: once mTooSlow trips, it must drop back below
     // TOO_SLOW_RELEASE_FACTOR * max_art_ms (not just max_art_ms again) before recovering, so it can't
@@ -8665,10 +8637,10 @@ void LLVOAvatar::updateTooSlow()
     const F32 art_cap_ms = mTooSlow ? (max_art_ms * S24_TOO_SLOW_RELEASE_FACTOR) : max_art_ms;
 
     bool exceeds_max_ART =
-        ((LLPerfStats::renderAvatarMaxART_ns > 0) &&
+        ((max_art_ms > 0.f) &&
             (mGPURenderTimeSmoothed >= art_cap_ms)); // NOTE: don't use getGPURenderTime accessor here to avoid "isTooSlow" feedback loop
 
-    if (exceeds_max_ART && !ignore_tune)
+    if (exceeds_max_ART)
     {
         mTooSlow = true;
 
@@ -8689,21 +8661,6 @@ void LLVOAvatar::updateTooSlow()
     {
         mTooSlow = false;
         mTooSlowWithoutShadows = false;
-
-        if (ignore_tune)
-        {
-            return;
-        }
-    }
-    if(mTooSlow && !mTuned)
-    {
-        LLPerfStats::tunedAvatars++; // increment the number of avatars that have been tweaked.
-        mTuned = true;
-    }
-    else if(!mTooSlow && mTuned)
-    {
-        LLPerfStats::tunedAvatars--;
-        mTuned = false;
     }
 }
 
@@ -10999,58 +10956,6 @@ void LLVOAvatar::idleUpdateRenderComplexity()
 
     // Render Complexity
     calculateUpdateRenderComplexity(); // Update mVisualComplexity if needed
-
-    bool autotune = LLPerfStats::tunables.userAutoTuneEnabled && !mIsControlAvatar && !isSelf();
-    if (autotune && !isDead())
-    {
-        F32 radius = sRenderDistance * sRenderDistance;
-
-        bool is_nearby = true;
-        if ((dist_vec_squared(getPositionGlobal(), gAgent.getPositionGlobal()) > radius) &&
-            (dist_vec_squared(getPositionGlobal(), gAgentCamera.getCameraPositionGlobal()) > radius))
-        {
-            is_nearby = false;
-        }
-
-        if (is_nearby && (sAVsIgnoringARTLimit.size() < MIN_NONTUNED_AVS))
-        {
-            if (std::count(sAVsIgnoringARTLimit.begin(), sAVsIgnoringARTLimit.end(), mID) == 0)
-            {
-                sAVsIgnoringARTLimit.push_back(mID);
-            }
-        }
-        else if (!is_nearby)
-        {
-            sAVsIgnoringARTLimit.erase(std::remove(sAVsIgnoringARTLimit.begin(), sAVsIgnoringARTLimit.end(), mID),
-                                       sAVsIgnoringARTLimit.end());
-        }
-        updateNearbyAvatarCount();
-    }
-}
-
-void LLVOAvatar::updateNearbyAvatarCount()
-{
-    static LLFrameTimer agent_update_timer;
-
-    if (agent_update_timer.getElapsedTimeF32() > 1.0f)
-    {
-        S32 avs_nearby = 0;
-        F32 radius = sRenderDistance * sRenderDistance;
-        for (LLCharacter* character : LLCharacter::sInstances)
-        {
-            LLVOAvatar* avatar = (LLVOAvatar*)character;
-            if (!avatar->isDead() && !avatar->isControlAvatar())
-            {
-                if ((dist_vec_squared(avatar->getPositionGlobal(), gAgent.getPositionGlobal()) <= radius) ||
-                    (dist_vec_squared(avatar->getPositionGlobal(), gAgentCamera.getCameraPositionGlobal()) <= radius))
-                {
-                    avs_nearby++;
-                }
-            }
-        }
-        sAvatarsNearby = avs_nearby;
-        agent_update_timer.reset();
-    }
 }
 
 void LLVOAvatar::idleUpdateDebugInfo()
@@ -11488,26 +11393,6 @@ void LLVOAvatar::processComplexityCostChange(const hud_complexity_list_t &hud_co
         LLAvatarRenderNotifier::getInstance()->setObjectComplexityList(object_complexity_list);
         // HUD complexity
         LLHUDRenderNotifier::getInstance()->updateNotificationHUD(hud_complexity_list);
-    }
-
-    //schedule an update to ART next frame if needed
-    if (LLPerfStats::tunables.userAutoTuneEnabled &&
-        LLPerfStats::tunables.userFPSTuningStrategy != LLPerfStats::TUNE_SCENE_ONLY &&
-        !isVisuallyMuted())
-    {
-        const LLUUID id = getID(); // <== use id to make sure this avatar didn't get deleted between frames
-        LL::WorkQueue::getInstance("mainloop")->post([id]()
-        {
-            LLViewerObject* obj = gObjectList.findObject(id);
-            if (obj
-                && !obj->isDead()
-                && obj->isAvatar()
-                && obj->mDrawable)
-            {
-                LLVOAvatar* avatar = (LLVOAvatar*)obj;
-                DXPipeline::profileAvatar(gPipeline, avatar);
-            }
-        });
     }
 }
 
@@ -12108,33 +11993,6 @@ void LLVOAvatar::readProfileQuery(S32 retries)
 F32 LLVOAvatar::getGPURenderTime()
 {
     return isVisuallyMuted() ? 0.f : mGPURenderTime;
-}
-
-// static
-F32 LLVOAvatar::getTotalGPURenderTime()
-{
-
-    F32 ret = 0.f;
-
-    for (LLCharacter* character : LLCharacter::sInstances)
-    {
-        ret += ((LLVOAvatar*)character)->getGPURenderTime();
-    }
-
-    return ret;
-}
-
-F32 LLVOAvatar::getMaxGPURenderTime()
-{
-
-    F32 ret = 0.f;
-
-    for (LLCharacter* character : LLCharacter::sInstances)
-    {
-        ret = llmax(((LLVOAvatar*)character)->getGPURenderTime(), ret);
-    }
-
-    return ret;
 }
 
 F32 LLVOAvatar::getAverageGPURenderTime()

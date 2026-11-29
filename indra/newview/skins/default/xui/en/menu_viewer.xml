@@ -139,7 +139,7 @@
          shortcut="control|P">
             <menu_item_call.on_click
              function="Floater.Toggle"
-             parameter="preferences" />
+             parameter="kv_preferences" />
         </menu_item_call>
         <menu_item_call
          label="S24 Engine..."
@@ -920,7 +920,7 @@
           </menu_item_check>
         </menu>
         <menu_item_check
-          label="Improve graphics speed..."
+          label="S24 Tune-Up..."
           name="Performance">
           <menu_item_check.on_click
            function="Floater.Toggle"
@@ -930,6 +930,56 @@
            parameter="performance" />
         </menu_item_check>
         <menu_item_separator/>
+    <menu create_jump_keys="true" label="Top Bar" name="TopBarMenu" tear_off="true">
+        <menu_item_check label="Show Navigation &amp; Favorites Bar" name="TopBarShow">
+            <on_click function="ToggleControl" parameter="ShowNavbarNavigationPanel" />
+            <on_check function="CheckControl" parameter="ShowNavbarNavigationPanel" />
+        </menu_item_check>
+        <menu_item_separator />
+        <menu_item_check label="Docked bar" name="TopBarDocked">
+            <on_click function="KVTopBar.Set" parameter="style:0" />
+            <on_check function="KVTopBar.Is" parameter="style:0" />
+        </menu_item_check>
+        <menu_item_check label="Floating glass bar" name="TopBarFloating">
+            <on_click function="KVTopBar.Set" parameter="style:1" />
+            <on_check function="KVTopBar.Is" parameter="style:1" />
+        </menu_item_check>
+        <menu_item_check label="Pill" name="TopBarPill">
+            <on_click function="KVTopBar.Set" parameter="style:2" />
+            <on_check function="KVTopBar.Is" parameter="style:2" />
+        </menu_item_check>
+        <menu_item_separator />
+        <menu_item_check label="Show favorites on the bar" name="TopBarFavorites">
+            <on_click function="ToggleControl" parameter="ShowNavbarFavoritesPanel" />
+            <on_check function="CheckControl" parameter="ShowNavbarFavoritesPanel" />
+        </menu_item_check>
+        <menu_item_check label="Bar animation" name="TopBarAnimate">
+            <on_click function="ToggleControl" parameter="KVToolbarAnimate" />
+            <on_check function="CheckControl" parameter="KVToolbarAnimate" />
+        </menu_item_check>
+        <menu label="Bar color" name="TopBarColour">
+            <menu_item_check label="Auto" name="TopBarColourAuto">
+                <on_click function="KVTopBar.Set" parameter="colour:0" />
+                <on_check function="KVTopBar.Is" parameter="colour:0" />
+            </menu_item_check>
+            <menu_item_check label="Amber" name="TopBarColourAmber">
+                <on_click function="KVTopBar.Set" parameter="colour:1" />
+                <on_check function="KVTopBar.Is" parameter="colour:1" />
+            </menu_item_check>
+            <menu_item_check label="Green" name="TopBarColourGreen">
+                <on_click function="KVTopBar.Set" parameter="colour:2" />
+                <on_check function="KVTopBar.Is" parameter="colour:2" />
+            </menu_item_check>
+            <menu_item_check label="Magenta" name="TopBarColourMagenta">
+                <on_click function="KVTopBar.Set" parameter="colour:3" />
+                <on_check function="KVTopBar.Is" parameter="colour:3" />
+            </menu_item_check>
+            <menu_item_check label="Mono" name="TopBarColourMono">
+                <on_click function="KVTopBar.Set" parameter="colour:4" />
+                <on_check function="KVTopBar.Is" parameter="colour:4" />
+            </menu_item_check>
+        </menu>
+    </menu>
     <!--    <menu_item_check
          label="Show Navigation Bar"
          name="ShowNavbarNavigationPanel">
@@ -2201,7 +2251,7 @@ function="World.EnvPreset"
              parameter="RenderDeferredSSAO" />
         </menu_item_check>     
          <menu_item_check
-         label="Render Defferred Atmospheric"
+         label="Render Deferred Atmospheric"
          name="Atmospheric in deferred">
             <menu_item_check.on_check
              function="CheckControl"
@@ -2381,28 +2431,28 @@ function="World.EnvPreset"
         </menu_item_check>
         <menu_item_separator/>
         <menu_item_call
-         label="KV Blackjack..."
+         label="Blackjack..."
          name="KV Blackjack">
             <menu_item_call.on_click
              function="Floater.Toggle"
              parameter="kv_blackjack" />
         </menu_item_call>
         <menu_item_call
-         label="KV Reversi..."
+         label="Reversi..."
          name="KV Reversi">
             <menu_item_call.on_click
              function="Floater.Toggle"
              parameter="kv_reversi" />
         </menu_item_call>
         <menu_item_call
-         label="KV Solitaire..."
+         label="Solitaire..."
          name="KV Solitaire">
             <menu_item_call.on_click
              function="Floater.Toggle"
              parameter="kv_solitaire" />
         </menu_item_call>
         <menu_item_call
-         label="KV Minesweeper..."
+         label="Minesweeper..."
          name="KV Minesweeper">
             <menu_item_call.on_click
              function="Floater.Toggle"
@@ -2410,21 +2460,21 @@ function="World.EnvPreset"
         </menu_item_call>
         <menu_item_separator/>
         <menu_item_call
-         label="KV World Clock..."
+         label="World Clock..."
          name="KV World Clock">
             <menu_item_call.on_click
              function="Floater.Toggle"
              parameter="kv_worldclock" />
         </menu_item_call>
         <menu_item_call
-         label="KV Calculator..."
+         label="Calculator..."
          name="KV Calculator">
             <menu_item_call.on_click
              function="Floater.Toggle"
              parameter="kv_calculator" />
         </menu_item_call>
         <menu_item_call
-         label="KV Bench..."
+         label="Benchmark..."
          name="KV Bench">
             <menu_item_call.on_click
              function="Floater.Toggle"
@@ -2512,13 +2562,6 @@ function="World.EnvPreset"
          label="Performance Tools"
          name="Performance Tools"
          tear_off="true">
-            <menu_item_call
-             label="Lag Meter"
-             name="Lag Meter">
-                <menu_item_call.on_click
-                 function="Floater.Show"
-                 parameter="lagmeter" />
-            </menu_item_call>
           <menu_item_check
              label="Toggle NetStats"
              name="Toggle NetStats"
@@ -2531,15 +2574,15 @@ function="World.EnvPreset"
              parameter="ShowNetStats" />
           </menu_item_check>
             <menu_item_check
-             label="Statistics Bar"
-             name="Statistics Bar"
+             label="Statistics"
+             name="KVStatistics"
              shortcut="control|shift|1">
                 <menu_item_check.on_check
                  function="Floater.Visible"
-                 parameter="stats" />
+                 parameter="kv_stats" />
                 <menu_item_check.on_click
                  function="Floater.Toggle"
-                 parameter="stats" />
+                 parameter="kv_stats" />
             </menu_item_check>
             <menu_item_call
              label="Scene Load Statistics"
@@ -2550,7 +2593,7 @@ function="World.EnvPreset"
                  parameter="scene_load_stats" />
             </menu_item_call>
             <menu_item_check
-             label="KVRAM Cache Statistics"
+             label="RAM Cache Statistics"
              name="KVRAM Cache Statistics">
                 <menu_item_check.on_check
                  function="Floater.Visible"
@@ -2558,6 +2601,16 @@ function="World.EnvPreset"
                 <menu_item_check.on_click
                  function="Floater.Toggle"
                  parameter="kvram_cache_stats" />
+            </menu_item_check>
+            <menu_item_check
+             label="Blackbox"
+             name="KVblackbox Frame Recorder">
+                <menu_item_check.on_check
+                 function="Floater.Visible"
+                 parameter="kv_blackbox" />
+                <menu_item_check.on_click
+                 function="Floater.Toggle"
+                 parameter="kv_blackbox" />
             </menu_item_check>
       <menu_item_check
         label="Show avatar complexity information"

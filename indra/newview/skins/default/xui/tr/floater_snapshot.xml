@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Snapshot" title="ANLIK GÖRÜNTÜ">
 	<floater.string name="unknown">
 		bilinmiyor
@@ -7,7 +7,7 @@
 		E-posta Gönderiliyor
 	</string>
 	<string name="facebook_progress_str">
-		Facebook&apos;ta yayınlanıyor
+		Facebook'ta yayınlanıyor
 	</string>
 	<string name="profile_progress_str">
 		Yayınlanıyor
@@ -48,30 +48,28 @@
 	<string name="local_failed_str">
 		Bilgisayara kaydedilemedi.
 	</string>
-	<button label="YENİLE" name="new_snapshot_btn"/>
+	<button label="YENİLE" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
 		<text name="layer_type_label">
 			Yakala:
 		</text>
 		<combo_box label="Görüntü Katmanları" name="layer_types">
-			<combo_box.item label="Renkler" name="Colors"/>
-			<combo_box.item label="Derinlik" name="Depth"/>
+			<combo_box.item label="Renkler" name="Colors" />
+			<combo_box.item label="Derinlik" name="Depth" />
 		</combo_box>
-		<check_box label="Arayüz" name="ui_check"/>
-		<check_box label="BÜG&apos;ler" name="hud_check"/>
-		<check_box label="Kare dondur (tam ekran)" name="freeze_frame_check"/>
-		<check_box label="Otomatik yenile" name="auto_snapshot_check"/>
+		<check_box label="Arayüz" name="ui_check" />
+		<check_box label="BÜG'ler" name="hud_check" />
+		<check_box label="Kare dondur (tam ekran)" name="freeze_frame_check" />
+		<check_box label="Otomatik yenile" name="auto_snapshot_check" />
 		<text name="filter_list_label">
 			Filtre:
 		</text>
 		<combo_box name="filters_combobox" tool_tip="Görüntü filtreleri">
-			<combo_box.item label="Filtre Yok" name="NoFilter"/>
+			<combo_box.item label="Filtre Yok" name="NoFilter" />
 		</combo_box>
-	</panel>
+	<check_box name="guide_center_check" label="Merkez" tool_tip="Merkez artı işareti" /><check_box name="balance_check" label="L$ Bakiye" /><check_box name="no_post_check" label="Son işleme yok" /><text name="guides_label">Kılavuzlar:</text><check_box name="guide_thirds_check" label="Üçte bir" tool_tip="Üçte bir kuralı ızgarası" /><check_box name="guide_golden_check" label="Altın" tool_tip="Altın oran (phi) ızgarası" /><check_box name="guide_diagonals_check" label="Köşegen" tool_tip="Köşeden köşeye köşegen çizgiler" /><check_box name="guide_safe_169_check" label="16:9 alan" tool_tip="16:9 güvenli alan çerçevesi" /><check_box name="guide_safe_43_check" label="4:3 alan" tool_tip="4:3 güvenli alan çerçevesi" /><check_box name="guide_safe_11_check" label="1:1 alan" tool_tip="1:1 (kare) güvenli alan çerçevesi" /><slider name="guide_opacity_slider" label="Opaklık" /></panel>
 	<text name="image_res_text">
 		[WIDTH] px (genişlik) x [HEIGHT] px (yükseklik)
 	</text>
-	<text name="file_size_label">
-		[SIZE] KB
-	</text>
-</floater>
+	<text name="file_size_label">[SIZE] KB</text>
+<text name="360_label">360 fotoğraf çek</text></floater>

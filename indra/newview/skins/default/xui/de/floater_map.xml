@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Map" title="MINIKARTE">
 	<floater.string name="ToolTipMsg">
 		[REGION](Doppelklicken, um Karte zu öffnen; Umschalt-Taste gedrückt halten und ziehen, um zu schwenken)
@@ -33,4 +33,4 @@
 	<text label="NW" name="floater_map_northwest" text="NW">
 		NW
 	</text>
-</floater>
+<floater.string name="ParcelSalePriceMsg">Preis: [PRICE] L$ ([PRICE_PER_SQM] L$/m²)</floater.string><floater.string name="ParcelSaleAreaMsg">Fläche: [AREA]m²</floater.string><floater.string name="ParcelOwnerMsg">Eigentümer: [PARCEL_OWNER]</floater.string><floater.string name="RegionNameMsg">Region: [REGION_NAME]</floater.string><floater.string name="ToolTipHintMsg">Doppelklick öffnet die Karte</floater.string><floater.string name="AltToolTipHintMsg">Doppelklick zum Teleportieren</floater.string></floater>

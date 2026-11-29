@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Map" title="МИНИКАРТА">
 	<floater.string name="ToolTipMsg">
 		[REGION](Двойной щелчок открывает карту, shift+перетягивание – обзор)
@@ -33,4 +33,4 @@
 	<text label="СЗ" name="floater_map_northwest">
 		СЗ
 	</text>
-</floater>
+<floater.string name="ParcelSalePriceMsg">Цена: L$[PRICE] (L$[PRICE_PER_SQM]/м²)</floater.string><floater.string name="ParcelNameMsg">[PARCEL_NAME]</floater.string><floater.string name="ParcelSaleAreaMsg">Площадь: [AREA] м²</floater.string><floater.string name="ParcelOwnerMsg">Владелец: [PARCEL_OWNER]</floater.string><floater.string name="RegionNameMsg">Регион: [REGION_NAME]</floater.string><floater.string name="ToolTipHintMsg">Двойной щелчок — открыть карту</floater.string><floater.string name="AltToolTipHintMsg">Двойной щелчок — телепорт</floater.string></floater>

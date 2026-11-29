@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="script panel">
 	<panel.string name="loading">
 		載入中...
@@ -20,32 +20,32 @@
 	</panel.string>
 	<menu_bar name="script_menu">
 		<menu label="檔案" name="File">
-			<menu_item_call label="儲存" name="Save"/>
-			<menu_item_call label="還原全部變更" name="Revert All Changes"/>
-			<menu_item_call label="從檔案載入…" name="LoadFromFile"/>
-			<menu_item_call label="存入檔案…" name="SaveToFile"/>
-			<menu_item_call label="顏色…" name="Colors"/>
+			<menu_item_call label="儲存" name="Save" />
+			<menu_item_call label="還原全部變更" name="Revert All Changes" />
+			<menu_item_call label="從檔案載入…" name="LoadFromFile" />
+			<menu_item_call label="存入檔案…" name="SaveToFile" />
+			<menu_item_call label="顏色…" name="Colors" />
 		</menu>
 		<menu label="編輯" name="Edit">
-			<menu_item_call label="復原" name="Undo"/>
-			<menu_item_call label="重做" name="Redo"/>
-			<menu_item_call label="剪下" name="Cut"/>
-			<menu_item_call label="恚庨" name="Copy"/>
-			<menu_item_call label="貼上" name="Paste"/>
-			<menu_item_call label="全選" name="Select All"/>
-			<menu_item_call label="取消選擇" name="Deselect"/>
-			<menu_item_call label="搜尋 / 取代..." name="Search / Replace..."/>
-			<menu_item_call label="前往某行數…" name="Go to line..."/>
+			<menu_item_call label="復原" name="Undo" />
+			<menu_item_call label="重做" name="Redo" />
+			<menu_item_call label="剪下" name="Cut" />
+			<menu_item_call label="複製" name="Copy" />
+			<menu_item_call label="貼上" name="Paste" />
+			<menu_item_call label="全選" name="Select All" />
+			<menu_item_call label="取消選擇" name="Deselect" />
+			<menu_item_call label="搜尋 / 取代..." name="Search / Replace..." />
+			<menu_item_call label="前往某行數…" name="Go to line..." />
 		</menu>
 		<menu label="幫助" name="Help">
-			<menu_item_call label="幫助..." name="Help..."/>
-			<menu_item_call label="關鍵字幫助..." name="Keyword Help..."/>
+			<menu_item_call label="幫助..." name="Help..." />
+			<menu_item_call label="關鍵字幫助..." name="Keyword Help..." />
 		</menu>
 	</menu_bar>
 	<script_editor name="Script Editor">
 		載入中...
 	</script_editor>
-	<combo_box label="插入..." name="Insert..."/>
-	<button label="儲存" label_selected="儲存" name="Save_btn"/>
-	<button label="編輯..." name="Edit_btn"/>
-</panel>
+	<combo_box label="插入..." name="Insert..." />
+	<button label="儲存" label_selected="儲存" name="Save_btn" />
+	<button label="編輯..." name="Edit_btn" />
+<combo_box name="compile_target"><combo_box.item name="compile_target_mono" label="Mono 上的 LSL（建議）" /><combo_box.item name="compile_target_lsl2" label="舊版 LSL" /><combo_box.item name="compile_target_lsl_luau" label="Luau 上的 LSL" /></combo_box><text name="compile_target_label">編譯器：</text></panel>

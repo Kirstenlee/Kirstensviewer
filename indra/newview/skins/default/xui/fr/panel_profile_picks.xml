@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Favoris" name="panel_picks">
-	<string name="no_picks" value="Pas de favoris"/>
+	<string name="no_picks" value="Pas de favoris" />
 	<text name="Tell everyone about your favorite places in Second Life.">
 		Faites connaître aux autres résidents vos endroits favoris dans Second Life.
 	</text>
-	<button label="Nouveau..." name="new_btn"/>
-	<button label="Supprimer..." name="delete_btn"/>
+	<button label="Nouveau..." name="new_btn" />
+	<button label="Supprimer..." name="delete_btn" />
 	<text name="picks_panel_text">
 		En cours de chargement...
 	</text>
-</panel>
+<layout_stack name="main_stack"><layout_panel name="main_body"><text name="picks_panel_text">Chargement</text></layout_panel><layout_panel name="buttons_header"><text name="header_text">Parlez à tous de vos lieux favoris dans Second Life.</text><button name="new_btn" label="Créer..." tool_tip="Créer un favori à l'endroit actuel" /><button name="delete_btn" label="Suppr...." tool_tip="Supprimer le favori sélectionné" /></layout_panel></layout_stack></panel>

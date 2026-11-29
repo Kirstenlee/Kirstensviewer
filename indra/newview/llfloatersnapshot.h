@@ -160,6 +160,8 @@ public:
 	static void update();
 
 	void onExtendFloater();
+	// S24 Snapshot Studio: an ordinary window in the floater view; it moves to the snapshot view, above everything, only while Freeze frame is on
+	void kvSyncParent();
 	void on360Snapshot();
 	void onToggleInspector();
 

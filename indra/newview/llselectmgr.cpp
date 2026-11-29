@@ -379,7 +379,7 @@ void LLSelectMgr::overrideAvatarUpdates()
         return;
     }
 
-    if (!gFloaterTools->getVisible() && getSelection()->isEmpty())
+    if (!LLFloater::isVisible(gFloaterTools) && getSelection()->isEmpty())
     {
         // when user switches selection, floater is invisible and selection is empty
         LLToolset *toolset = LLToolMgr::getInstance()->getCurrentToolset();
@@ -6494,7 +6494,7 @@ void LLSelectMgr::renderSilhouettes(bool for_hud)
         gDX.scalef(cur_zoom, cur_zoom, cur_zoom);
     }
 
-    bool wireframe_selection = (gFloaterTools && gFloaterTools->getVisible()) || LLSelectMgr::sRenderHiddenSelections;
+    bool wireframe_selection = (gFloaterTools && LLFloater::isVisible(gFloaterTools)) || LLSelectMgr::sRenderHiddenSelections;
     F32 fogCfx = (F32)llclamp((LLSelectMgr::getInstance()->getSelectionCenterGlobal() - gAgentCamera.getCameraPositionGlobal()).magVec() / (LLSelectMgr::getInstance()->getBBoxOfSelection().getExtentLocal().magVec() * 4), 0.0, 1.0);
 
     LLColor4 sParentColor = sSilhouetteParentColor;
@@ -6505,7 +6505,7 @@ void LLSelectMgr::renderSilhouettes(bool for_hud)
     // S24 : a selected media face (MOAP) selects only that face, see LLViewerMediaFocus::setFocusFace()
     auto isMediaSelectionOutsideBuildMode_f = [](LLSelectNode* node, LLViewerObject* objectp)
     {
-        if (gFloaterTools && gFloaterTools->getVisible())
+        if (gFloaterTools && LLFloater::isVisible(gFloaterTools))
         {
             return false;
         }
@@ -7247,7 +7247,7 @@ void LLSelectNode::renderOneSilhouette(const LLColor4 &color)
         F32 v_coord = 1.f - fmod(animationTime * LLSelectMgr::sHighlightVAnim, 1.f);
         F32 u_divisor = 1.f / ((F32)(mSilhouetteVertices.size() - 1));
 
-        if (LLSelectMgr::sRenderHiddenSelections) // && gFloaterTools && gFloaterTools->getVisible())
+        if (LLSelectMgr::sRenderHiddenSelections) // && gFloaterTools && LLFloater::isVisible(gFloaterTools))
         {
             gDX.flush();
             gDX.blendFunc(LLRender::BF_SOURCE_COLOR, LLRender::BF_ONE);

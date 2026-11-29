@@ -1,2 +1,2 @@
-<?xml version="1.0" ?>
-<floater name="floaterpreferencesviewadvanced" title="POSIZIONE DELLA TELECAMERA"/>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floaterpreferencesviewadvanced" title="POSIZIONE DELLA TELECAMERA"><text name="camera_offset_lbl">Scostamento telecamera:</text><text name="focus_offset_lbl">Scostamento fuoco:</text><text name="offset_scale_lbl">Scala scostamento telecamera:</text></floater>

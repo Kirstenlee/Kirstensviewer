@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="avatar_list_item">
 	<string name="FormatSeconds">
 		[COUNT] s
@@ -21,12 +21,12 @@
 	<string name="FormatYears">
 		[COUNT] a
 	</string>
-	<text name="avatar_name" value="(chargement)"/>
-	<text name="last_interaction" value="0s"/>
-	<icon name="permission_edit_theirs_icon" tool_tip="Vous pouvez modifier les objets de cet(te) ami(e)."/>
-	<icon name="permission_edit_mine_icon" tool_tip="Cet(te) ami(e) peut modifier, supprimer ou prendre vos objets."/>
-	<icon name="permission_map_icon" tool_tip="Cet(te) ami(e) peut vous localiser sur la carte."/>
-	<icon name="permission_online_icon" tool_tip="Cet(te) ami(e) peut voir lorsque vous êtes en ligne."/>
-	<button name="info_btn" tool_tip="En savoir plus"/>
-	<button name="profile_btn" tool_tip="Voir le profil"/>
-</panel>
+	<text name="avatar_name" value="(chargement)" />
+	<text name="last_interaction" value="0s" />
+	<icon name="permission_edit_theirs_icon" tool_tip="Vous pouvez modifier les objets de cet(te) ami(e)." />
+	<icon name="permission_edit_mine_icon" tool_tip="Cet(te) ami(e) peut modifier, supprimer ou prendre vos objets." />
+	<icon name="permission_map_icon" tool_tip="Cet(te) ami(e) peut vous localiser sur la carte." />
+	<icon name="permission_online_icon" tool_tip="Cet(te) ami(e) peut voir lorsque vous êtes en ligne." />
+	<button name="info_btn" tool_tip="En savoir plus" />
+	<button name="profile_btn" tool_tip="Voir le profil" />
+<output_monitor name="speaking_indicator" tool_tip="Volume de la voix" /></panel>

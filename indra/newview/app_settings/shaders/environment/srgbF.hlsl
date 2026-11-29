@@ -38,7 +38,7 @@ float3 srgb_to_linear(float3 cs)
     result.b = lte.b ? low_range.b : high_range.b;
     return result;
 #else
-    return lerp(high_range, low_range, lte);
+    return lte ? low_range : high_range;
 #endif
 }
 
@@ -56,7 +56,7 @@ float4 srgb_to_linear4(float4 cs)
     result.a = lte.a ? low_range.a : high_range.a;
     return result;
 #else
-    return lerp(high_range, low_range, lte);
+    return lte ? low_range : high_range;
 #endif
 }
 
@@ -73,7 +73,7 @@ float3 linear_to_srgb(float3 cl)
     result.b = lt.b ? low_range.b : high_range.b;
     return result;
 #else
-    return lerp(high_range, low_range, lt);
+    return lt ? low_range : high_range;
 #endif
 }
 

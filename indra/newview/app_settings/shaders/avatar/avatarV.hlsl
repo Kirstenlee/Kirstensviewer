@@ -40,9 +40,10 @@ struct VSInput
 
 struct VSOutput
 {
+    // S24: SV_Position first so the VS output registers match the PS input (lightAlphaMaskNonIndexedF.hlsl PSInput).
+    float4 position : SV_Position;
     float4 vertex_color : COLOR0;
     float2 vary_texcoord0 : TEXCOORD0;
-    float4 position : SV_Position;
 };
 
 VSOutput main(VSInput IN)

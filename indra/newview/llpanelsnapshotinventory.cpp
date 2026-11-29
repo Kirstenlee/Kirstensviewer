@@ -149,17 +149,13 @@ void LLPanelSnapshotInventory::updateUploadCost()
 
 S32 LLPanelSnapshotInventory::calculateUploadCost()
 {
-    S32 w = 0;
-    S32 h = 0;
-
     if (mSnapshotFloater)
 {
         if (LLSnapshotLivePreview* preview = mSnapshotFloater->getPreviewView())
         {
-            w = preview->getEncodedImageWidth();
-            h = preview->getEncodedImageHeight();
+            return preview->getTextureUploadCost();
         }
     }
 
-    return LLAgentBenefitsMgr::current().getTextureUploadCost(w, h);
+    return LLAgentBenefitsMgr::current().getTextureUploadCost();
 }

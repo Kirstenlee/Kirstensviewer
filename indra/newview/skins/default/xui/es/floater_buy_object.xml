@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="contents" title="COMPRAR UNA COPIA DEL OBJETO">
 	<floater.string name="title_buy_text">
 		Comprar
@@ -21,9 +21,7 @@
 	<text name="buy_text">
 		¿Comprar por [AMOUNT] L$ a:
 	</text>
-	<text name="buy_name_text">
-		[NAME]?
-	</text>
-	<button label="Comprar" label_selected="Comprar" name="buy_btn"/>
-	<button label="Cancelar" label_selected="Cancelar" name="cancel_btn"/>
-</floater>
+	<text name="buy_name_text">¿[NAME]?</text>
+	<button label="Comprar" label_selected="Comprar" name="buy_btn" />
+	<button label="Cancelar" label_selected="Cancelar" name="cancel_btn" />
+<floater.string name="multiple_selected">Selección múltiple</floater.string></floater>

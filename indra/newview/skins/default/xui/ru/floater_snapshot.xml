@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="Snapshot" title="СНИМОК">
 	<floater.string name="unknown">
 		неизвестно
@@ -48,30 +48,30 @@
 	<string name="local_failed_str">
 		Не удалось сохранить на компьютере.
 	</string>
-	<button label="ОБНОВИТЬ" name="new_snapshot_btn"/>
+	<button label="ОБНОВИТЬ" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
 		<text name="layer_type_label">
 			Захват:
 		</text>
 		<combo_box label="Слои изображения" name="layer_types">
-			<combo_box.item label="Цвета" name="Colors"/>
-			<combo_box.item label="Глубина" name="Depth"/>
+			<combo_box.item label="Цвета" name="Colors" />
+			<combo_box.item label="Глубина" name="Depth" />
 		</combo_box>
-		<check_box label="Интерфейс" name="ui_check"/>
-		<check_box label="Данные в игре" name="hud_check"/>
-		<check_box label="Стоп-кадр (полноэкранный)" name="freeze_frame_check"/>
-		<check_box label="Автообновление" name="auto_snapshot_check"/>
+		<check_box label="Интерфейс" name="ui_check" />
+		<check_box label="Данные в игре" name="hud_check" />
+		<check_box label="Стоп-кадр (полноэкранный)" name="freeze_frame_check" />
+		<check_box label="Автообновление" name="auto_snapshot_check" />
 		<text name="filter_list_label">
 			Фильтр:
 		</text>
 		<combo_box name="filters_combobox" tool_tip="Фильтры изображений">
-			<combo_box.item label="Без фильтра" name="NoFilter"/>
+			<combo_box.item label="Без фильтра" name="NoFilter" />
 		</combo_box>
-	</panel>
+	<check_box name="guide_center_check" label="Центр" tool_tip="Перекрестие по центру" /><check_box name="balance_check" label="Баланс L$" /><check_box name="no_post_check" label="Без постобработки" /><text name="guides_label">Направляющие:</text><check_box name="guide_thirds_check" label="Трети" tool_tip="Сетка по правилу третей" /><check_box name="guide_golden_check" label="Золотая" tool_tip="Сетка золотого сечения (фи)" /><check_box name="guide_diagonals_check" label="Диагонали" tool_tip="Диагональные линии от угла к углу" /><check_box name="guide_safe_169_check" label="Зона 16:9" tool_tip="Рамка безопасной зоны 16:9" /><check_box name="guide_safe_43_check" label="Зона 4:3" tool_tip="Рамка безопасной зоны 4:3" /><check_box name="guide_safe_11_check" label="Зона 1:1" tool_tip="Рамка безопасной зоны 1:1 (квадрат)" /><slider name="guide_opacity_slider" label="Непрозрачность" /></panel>
 	<text name="image_res_text">
 		[WIDTH] (ширина) x [HEIGHT] (высота) пикс.
 	</text>
 	<text name="file_size_label">
 		[SIZE] КБ
 	</text>
-</floater>
+<text name="360_label">Сделать снимок 360</text></floater>

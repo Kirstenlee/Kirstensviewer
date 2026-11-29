@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel label="Ting" name="Outfits">
 	<panel.string name="wear_outfit_tooltip">
 		Tag valgte sæt på
@@ -7,17 +7,17 @@
 		Bær valgte genstande
 	</panel.string>
 	<tab_container name="appearance_tabs">
-		<panel label="MINE SÆT" name="outfitslist_tab"/>
-		<panel label="HAR PÅ" name="cof_tab"/>
-	</tab_container>
+		<panel label="MINE SÆT" name="outfitslist_tab" />
+		<panel label="HAR PÅ" name="cof_tab" />
+	<panel name="outfit_gallery_tab" label="SÆTGALLERI" /></tab_container>
 	<panel name="bottom_panel">
 		<layout_stack name="bottom_panel_ls">
 			<layout_panel name="save_btn_lp">
-				<button label="Gem som" name="save_btn"/>
+				<button label="Gem som" name="save_btn" />
 			</layout_panel>
 			<layout_panel name="wear_btn_lp">
-				<button label="Tag på" name="wear_btn"/>
+				<button label="Tag på" name="wear_btn" />
 			</layout_panel>
-		</layout_stack>
+		<layout_panel name="save_as_btn_lp"><button name="save_as_btn" label="Gem som..." /></layout_panel></layout_stack>
 	</panel>
 </panel>

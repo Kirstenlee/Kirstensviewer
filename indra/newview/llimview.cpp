@@ -25,6 +25,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvlang.h"
+#include "kvpickers.h"
 
 #include "llimview.h"
 #include "llgroupchatmute.h"
@@ -1447,6 +1449,8 @@ void LLIMModel::LLIMSession::replaceHistoricalMessages(const chat_message_list_t
 {
     if (LLChatServiceHistory::replaceHistory(mMsgs, history, isP2P()))
     {
+        mKvMentionUnread = -1;  // [S24] rows can change without the size changing
+
         if (LLFloaterIMSession* floater = LLFloaterIMSession::findInstance(mSessionID))
         {
             floater->reloadMessages(false);
@@ -1461,6 +1465,7 @@ void LLIMModel::LLIMSession::clearForHistoryDeletion()
     mLastHistoryCacheDateTime.clear();
     mLastHistoryCacheMsgs.clear();
     mMsgs.clear();
+    mKvMentionUnread = -1;  // [S24]
     mNumUnread = 0;
     mParticipantUnreadMessageCount = 0;
     mHasOfflineMessage = false;
@@ -2681,6 +2686,18 @@ bool LLCallDialog::postBuild()
 {
     if (!LLDockableFloater::postBuild() || !gToolBarView)
         return false;
+
+    // [S24] the card of the new layouts: only they have this ground
+    if (KVPickView* ground = findChild<KVPickView>("call_view"))
+    {
+        const bool incoming = findChild<LLButton>("Accept") != nullptr;
+        ground->setTitleText("S24 " + (incoming ? kvtr("INCOMING CALL") : kvtr("CALL", "title")));
+        if (incoming) { setTitle("S24 " + kvtr("Incoming Call")); }
+        if (LLButton* button = findChild<LLButton>("Accept")) { ground->addFace(button, KVPickView::FACE_GO); }
+        if (LLButton* button = findChild<LLButton>("Reject")) { ground->addFace(button, KVPickView::FACE_STOP); }
+        if (LLButton* button = findChild<LLButton>("Cancel")) { ground->addFace(button, KVPickView::FACE_STOP); }
+        if (LLButton* button = findChild<LLButton>("Start IM")) { ground->addFace(button, KVPickView::FACE_PLAIN); }
+    }
 
     dockToToolbarButton("speak");
 
@@ -4574,7 +4591,7 @@ public:
                 name,
                 buffer,
                 IM_OFFLINE == offline,
-                std::string((char*)&bin_bucket[0]),
+                std::string(bin_bucket.begin(), std::find(bin_bucket.begin(), bin_bucket.end(), '\0')), // [S24] may be empty or unterminated
                 IM_SESSION_INVITE,
                 message_params["parent_estate_id"].asInteger(),
                 message_params["region_id"].asUUID(),

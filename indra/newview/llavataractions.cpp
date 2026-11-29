@@ -42,8 +42,10 @@
 #include "llconversationlog.h"
 #include "llfloateravatarpicker.h"  // for LLFloaterAvatarPicker
 #include "llfloaterconversationpreview.h"
-#include "llfloatergroupinvite.h"
+#include "kvgroup.h"
 #include "llfloatergroups.h"
+#include "kvclassified.h"
+#include "kvprofile.h"
 #include "llfloaterreg.h"
 #include "llfloaterpay.h"
 #include "llfloaterprofile.h"
@@ -331,18 +333,22 @@ void LLAvatarActions::showProfile(const LLUUID& avatar_id)
 {
 	if (avatar_id.notNull())
 	{
-		LLFloaterReg::showInstance("profile", LLSD().with("id", avatar_id));
+		// S24 : profiles open as tabs of one window; the classic window stays for editing and for the setting turned off
+		if (gSavedSettings.getBOOL("KVProfileNew")) { LLFloaterKVProfile::showFor(avatar_id); }
+		else { LLFloaterReg::showInstance("profile", LLSD().with("id", avatar_id)); }
 	}
 }
 
 bool LLAvatarActions::myProfileVisible()
 {
+    if (gSavedSettings.getBOOL("KVProfileNew")) { return LLFloaterKVProfile::isShowing(gAgentID); }
     LLFloater* floaterp = getProfileFloater(gAgentID);
     return floaterp && floaterp->isInVisibleChain();
 }
 
 bool LLAvatarActions::myPicksTabVisible()
 {
+    if (gSavedSettings.getBOOL("KVProfileNew")) { return LLFloaterKVProfile::isShowing(gAgentID, 2); }
     return myProfileVisible() && isPickTabSelected(gAgentID);
 }
 
@@ -351,6 +357,12 @@ void LLAvatarActions::showPicks(const LLUUID& avatar_id)
 {
 	if (avatar_id.notNull())
 	{
+		// S24 : the Picks tab of the S24 profile window
+		if (gSavedSettings.getBOOL("KVProfileNew"))
+		{
+			LLFloaterKVProfile::showPicks(avatar_id);
+			return;
+		}
 		LLFloaterProfile* profilefloater = dynamic_cast<LLFloaterProfile*>(LLFloaterReg::showInstance("profile", LLSD().with("id", avatar_id)));
 		if (profilefloater)
 		{
@@ -375,9 +387,10 @@ void LLAvatarActions::showPick(const LLUUID& avatar_id, const LLUUID& pick_id)
 // static
 void LLAvatarActions::createPick()
 {
-	LLFloaterProfile* profilefloater = dynamic_cast<LLFloaterProfile*>(LLFloaterReg::showInstance("profile", LLSD().with("id", gAgent.getID())));
+	const bool kv_profile = gSavedSettings.getBOOL("KVProfileNew");
+	LLFloaterProfile* profilefloater = kv_profile ? nullptr : dynamic_cast<LLFloaterProfile*>(LLFloaterReg::showInstance("profile", LLSD().with("id", gAgent.getID())));
 	LLViewerRegion* region = gAgent.getRegion();
-	if (profilefloater && region)
+	if ((profilefloater || kv_profile) && region)
 	{
 		LLPickData data;
 		data.pos_global = gAgent.getPositionGlobal();
@@ -396,7 +409,8 @@ void LLAvatarActions::createPick()
 			data.name = region->getName();
 		}
 
-		profilefloater->createPick(data);
+		if (kv_profile) { LLFloaterKVProfile::createPick(data); }
+		else { profilefloater->createPick(data); }
 	}
 }
 
@@ -419,35 +433,27 @@ void LLAvatarActions::showClassifieds(const LLUUID& avatar_id)
 {
 	if (avatar_id.notNull())
 	{
-		LLFloaterProfile* profilefloater = dynamic_cast<LLFloaterProfile*>(LLFloaterReg::showInstance("profile", LLSD().with("id", avatar_id)));
-		if (profilefloater)
-		{
-			profilefloater->showClassified();
-		}
+		LLFloaterKVClassified::showList(avatar_id);
 	}
 }
 
 // static
 void LLAvatarActions::showClassified(const LLUUID& avatar_id, const LLUUID& classified_id, bool edit)
 {
-	if (avatar_id.notNull())
+	if (avatar_id.notNull() && classified_id.notNull())
 	{
-		LLFloaterProfile* profilefloater = dynamic_cast<LLFloaterProfile*>(LLFloaterReg::showInstance("profile", LLSD().with("id", avatar_id)));
-		if (profilefloater)
-		{
-			profilefloater->showClassified(classified_id, edit);
-		}
+		LLFloaterKVClassified::showAd(avatar_id, classified_id, false, edit);
+	}
+	else if (avatar_id.notNull())
+	{
+		LLFloaterKVClassified::showList(avatar_id);
 	}
 }
 
 // static
 void LLAvatarActions::createClassified()
 {
-	LLFloaterProfile* profilefloater = dynamic_cast<LLFloaterProfile*>(LLFloaterReg::showInstance("profile", LLSD().with("id", gAgent.getID())));
-	if (profilefloater)
-	{
-		profilefloater->createClassified();
-	}
+	LLFloaterKVClassified::showNew();
 }
 
 //static
@@ -462,6 +468,11 @@ bool LLAvatarActions::profileVisible(const LLUUID& avatar_id)
 //static
 LLFloater* LLAvatarActions::getProfileFloater(const LLUUID& avatar_id)
 {
+	// S24 : there is one profile window, with a tab for each person
+	if (gSavedSettings.getBOOL("KVProfileNew"))
+	{
+		return LLFloaterKVProfile::floaterFor(avatar_id);
+	}
 	LLFloaterProfile* floater = LLFloaterReg::findTypedInstance<LLFloaterProfile>("profile", LLSD().with("id", avatar_id));
 	return floater;
 }
@@ -1335,7 +1346,7 @@ void LLAvatarActions::callback_invite_to_group(LLUUID group_id, LLUUID id)
 	uuid_vec_t agent_ids;
 	agent_ids.push_back(id);
 
-	LLFloaterGroupInvite::showForGroup(group_id, &agent_ids);
+	LLFloaterKVGroup::invite(group_id, agent_ids);
 }
 
 

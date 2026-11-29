@@ -57,6 +57,9 @@ public:
 	virtual ~LLFloaterGesture();
 
     virtual bool postBuild();
+    // [S24] the search box takes the keyboard only when clicked; up, down and return work the list
+    void setFocus(bool b) override;
+    bool handleKeyHere(KEY key, MASK mask) override;
 	virtual void done ();
 	void refreshAll();
 	/**

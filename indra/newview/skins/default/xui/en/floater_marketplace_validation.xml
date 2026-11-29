@@ -3,6 +3,7 @@
     title="Audit Marketplace Listings"
     name="floater_marketplace_validation"
     help_topic="floater_marketplace_validation"
+    single_instance="true"
     layout="topleft"
     positioning="cascading"
     legacy_header_height="18"
@@ -16,7 +17,17 @@
     save_rect="true"
     reuse_instance="true"
     save_visibility="false">
-    <button
+    <!-- S24 : the ground, first so that it draws behind everything -->
+  <kv_market_ground
+    follows="all"
+    layout="topleft"
+    left="0"
+    top="19"
+    width="600"
+    height="481"
+    mouse_opaque="false"
+    name="market_ground" />
+  <button
     name="OK"
     label="OK"
     label_selected="OK"
@@ -34,13 +45,15 @@
      max_length="65536"
      layout="topleft"
      follows="all"
-     bg_readonly_color="TextBgReadOnlyColor"
-     text_readonly_color="TextFgReadOnlyColor"
+     bg_readonly_color="0.05 0.075 0.12 1"
+     text_readonly_color="0.91 0.93 0.97 1"
      top="25"
      bottom="455"
      left="20"
      right="-20"
-     word_wrap="true">
+     word_wrap="true"
+ bg_writeable_color="0.05 0.075 0.12 1"
+ text_color="0.91 0.93 0.97 1">
         MARKETPLACE_VALIDATION_TEXT
     </text_editor>
 </floater>

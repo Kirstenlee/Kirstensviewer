@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="ズーム（近）" name="Zoom Close"/>
-	<menu_item_call label="ズーム（中）" name="Zoom Medium"/>
-	<menu_item_call label="ズーム（遠）" name="Zoom Far"/>
-	<menu_item_call label="ズーム（デフォルト）" name="Zoom Default"/>
-	<menu_item_check label="マップを回転" name="Rotate Map"/>
-	<menu_item_check label="中央へ自動移動" name="Auto Center"/>
-	<menu_item_call label="追跡をやめる" name="Stop Tracking"/>
-	<menu_item_call label="ワールドマップ" name="World Map"/>
-</menu>
+	<menu_item_call label="ズーム（近）" name="Zoom Close" />
+	<menu_item_call label="ズーム（中）" name="Zoom Medium" />
+	<menu_item_call label="ズーム（遠）" name="Zoom Far" />
+	<menu_item_call label="ズーム（デフォルト）" name="Zoom Default" />
+	<menu_item_check label="マップを回転" name="Rotate Map" />
+	<menu_item_check label="中央へ自動移動" name="Auto Center" />
+	<menu_item_call label="追跡をやめる" name="Stop Tracking" />
+	<menu_item_call label="ワールドマップ" name="World Map" />
+<menu_item_call name="About Land" label="土地情報" /><menu_item_check name="Zoom very close" label="最大まで拡大" /><menu_item_check name="Zoom close" label="ズーム（近）" /><menu_item_check name="Zoom medium" label="ズーム（中）" /><menu_item_check name="Zoom far" label="ズーム（遠）" /><menu_item_check name="North at top" label="北を上にする" /><menu_item_check name="Camera at top" label="カメラの向きを上にする" /><menu_item_check name="Show parcel boundaries" label="区画の境界線を表示" /><menu_item_check name="Auto-center map" label="マップを自動で中央に" /><menu_item_call name="Re-center map" label="マップを中央に戻す" /><menu_item_call name="Stop tracking" label="追跡をやめる" /></menu>

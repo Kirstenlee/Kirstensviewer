@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <panel name="edit_shape_panel">
 	<string name="meters">
 		Meter
@@ -9,18 +9,18 @@
 	<string name="height">
 		Højde:
 	</string>
-	<text name="avatar_height"/>
+	<text name="avatar_height" />
 	<panel label="Trøje" name="accordion_panel">
 		<accordion name="wearable_accordion">
-			<accordion_tab name="shape_body_tab" title="Krop"/>
-			<accordion_tab name="shape_head_tab" title="Hoved"/>
-			<accordion_tab name="shape_eyes_tab" title="Øjne"/>
-			<accordion_tab name="shape_ears_tab" title="Ører"/>
-			<accordion_tab name="shape_nose_tab" title="Næse"/>
-			<accordion_tab name="shape_mouth_tab" title="Mund"/>
-			<accordion_tab name="shape_chin_tab" title="Hage"/>
-			<accordion_tab name="shape_torso_tab" title="Overkrop"/>
-			<accordion_tab name="shape_legs_tab" title="Ben"/>
+			<accordion_tab name="shape_body_tab" title="Krop" />
+			<accordion_tab name="shape_head_tab" title="Hoved" />
+			<accordion_tab name="shape_eyes_tab" title="Øjne" />
+			<accordion_tab name="shape_ears_tab" title="Ører" />
+			<accordion_tab name="shape_nose_tab" title="Næse" />
+			<accordion_tab name="shape_mouth_tab" title="Mund" />
+			<accordion_tab name="shape_chin_tab" title="Hage" />
+			<accordion_tab name="shape_torso_tab" title="Overkrop" />
+			<accordion_tab name="shape_legs_tab" title="Ben" />
 		</accordion>
 	</panel>
-</panel>
+<slider name="shape_hover" label="Svæv" tool_tip="Svævehøjde: hæv eller sænk din avatar" /><check_box name="shape_hover_camera" label="Bind kamera" tool_tip="Kameraet følger svævehøjden" /></panel>

@@ -30,4 +30,4 @@
 		Gotowy...
 	</text>
 	<button name="btn_refresh" label="Odśwież" />
-</floater>
+<button name="btn_start" label="Start" /></floater>

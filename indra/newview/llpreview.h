@@ -94,6 +94,10 @@ public:
 
     void userResized() { mUserResized = true; };
 
+    // [S24] the body view of a new-style preview fills the window: under its own title bar when it stands alone, edge to
+    // edge when it sits in a tab of a multi preview (there the tab strip is the title)
+    void fitBodyView(LLView* view);
+
     virtual void loadAsset() { mAssetStatus = PREVIEW_ASSET_LOADED; }
     virtual EAssetStatus getAssetStatus() { return mAssetStatus;}
 

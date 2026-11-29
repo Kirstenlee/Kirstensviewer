@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="env_adjust_snapshot" title="個人照明">
 	<layout_stack name="outer_stack">
 		<layout_panel name="env_controls">
 			<layout_stack name="settings_stack">
 				<layout_panel>
-					<button label="重設" name="btn_reset" tool_tip="關閉並重設爲共享環境"/>
+					<button label="重設" name="btn_reset" tool_tip="關閉並重設爲共享環境" />
 					<text name="cloud_map_label">
 						雲彩圖像：
 					</text>
@@ -13,12 +13,12 @@
 					<text name="label">
 						太陽：
 					</text>
-					<check_box label="顯示指標" name="sunbeacon"/>
+					<check_box label="顯示指標" name="sunbeacon" />
 				</layout_panel>
 				<layout_panel>
-					<check_box label="顯示指標" name="moonbeacon"/>
+					<check_box label="顯示指標" name="moonbeacon" />
 				</layout_panel>
-			</layout_stack>
+			<layout_panel name="lp_1"><text name="ambient_lbl">環境</text><button name="btn_reset" label="重設" tool_tip="關閉並重設為共享環境" /><text name="blue_horizon_lbl">藍色地平線</text><text name="blue_density_lbl">藍色密度</text><text name="sun_color_lbl">太陽顏色</text><text name="cloud_color_lbl">雲的顏色</text><text name="cloud_map_label">雲的圖像</text><text name="water_map_label">水面圖像</text></layout_panel><layout_panel name="lp_3"><check_box name="sunbeacon" label="顯示指標" /><text name="label">太陽：</text><text name="sun_azimuth_label">方位角：</text><text name="sun_elevation_label">仰角：</text><text name="scale_label">比例：</text><text name="glow_focus_label">光暈焦點：</text><text name="glow_size_label">光暈大小：</text><text name="star_brightness_label">星星亮度：</text></layout_panel><layout_panel name="lp_4"><check_box name="moonbeacon" label="顯示指標" /><text name="label">月亮：</text><text name="moon_azimuth_label">方位角：</text><text name="moon_elevation_label">仰角：</text></layout_panel><layout_panel name="lp_2"><text name="haze_horizon_label">霧靄地平線：</text><text name="haze_density_label">霧靄密度：</text><text name="cloud_coverage_label">雲覆蓋量：</text><text name="cloud_scale_label">雲的比例：</text><text name="probe_ambiance_label">反射探針環境光：</text><slider name="probe_ambiance" tool_tip="基於環境的間接光照強度。HDR 比例為零時改為亮度" /><text name="scene_gamma_label">亮度：</text></layout_panel></layout_stack>
 		</layout_panel>
 	</layout_stack>
-</floater>
+<string name="hdr_string">HDR 比例：</string><string name="brightness_string">亮度：</string><string name="hdr_tooltip">光照效果的強度，例如逼真的明亮天空與動態曝光。1.0 為預設值，0 為關閉，介於 0 與 1 之間的值會混合環境光與 HDR。</string></floater>

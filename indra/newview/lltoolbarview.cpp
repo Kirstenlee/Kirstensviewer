@@ -28,6 +28,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "lltoolbarview.h"
+#include "kvtoolbar.h"
 
 #include "llappviewer.h"
 #include "llbutton.h"
@@ -600,7 +601,10 @@ void LLToolBarView::draw()
         }
     }
 
+    // [S24] the toolbar look goes under and over the skin's own buttons
+    kvtoolbar::drawUnder(this, mShowToolbars, isToolDragged());
     LLUICtrl::draw();
+    kvtoolbar::drawOver(this, mShowToolbars);
 }
 
 

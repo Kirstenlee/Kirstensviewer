@@ -51,6 +51,8 @@ class LLLandImpactsObserver;
 
 typedef LLSafeHandle<LLObjectSelection> LLObjectSelectionHandle;
 
+class KVBuildView;
+
 class LLFloaterTools
 : public LLFloater
 {
@@ -71,6 +73,8 @@ public:
     /*virtual*/ void onClose(bool app_quitting);
     /*virtual*/ void draw();
     /*virtual*/ void onFocusReceived();
+    /*virtual*/ bool handleMouseDown(S32 x, S32 y, MASK mask);
+    /*virtual*/ bool handleHover(S32 x, S32 y, MASK mask);
 
     // call this once per frame to handle visibility, rect location,
     // button highlights, etc.
@@ -184,6 +188,8 @@ public:
     LLTabContainer*         mTabLand;
 
     LLLandImpactsObserver*  mLandImpactsObserver;
+
+    KVBuildView*            mBuildView = nullptr;
 
     LLParcelSelectionHandle mParcelSelection;
     LLObjectSelectionHandle mObjectSelection;

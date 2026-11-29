@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <menu name="Popup">
-	<menu_item_call label="Zoom rapproché" name="Zoom Close"/>
-	<menu_item_call label="Zoom moyen" name="Zoom Medium"/>
-	<menu_item_call label="Zoom éloigné" name="Zoom Far"/>
-	<menu_item_call label="Zoom par défaut" name="Zoom Default"/>
-	<menu_item_check label="Faire pivoter la carte" name="Rotate Map"/>
-	<menu_item_check label="Centrage auto" name="Auto Center"/>
-	<menu_item_call label="Arrêter de suivre" name="Stop Tracking"/>
-	<menu_item_call label="Carte du monde" name="World Map"/>
-</menu>
+	<menu_item_call label="Zoom rapproché" name="Zoom Close" />
+	<menu_item_call label="Zoom moyen" name="Zoom Medium" />
+	<menu_item_call label="Zoom éloigné" name="Zoom Far" />
+	<menu_item_call label="Zoom par défaut" name="Zoom Default" />
+	<menu_item_check label="Faire pivoter la carte" name="Rotate Map" />
+	<menu_item_check label="Centrage auto" name="Auto Center" />
+	<menu_item_call label="Arrêter de suivre" name="Stop Tracking" />
+	<menu_item_call label="Carte du monde" name="World Map" />
+<menu_item_call name="About Land" label="À propos du terrain" /><menu_item_check name="Zoom very close" label="Zoom très rapproché" /><menu_item_check name="Zoom close" label="Zoom rapproché" /><menu_item_check name="Zoom medium" label="Zoom moyen" /><menu_item_check name="Zoom far" label="Zoom éloigné" /><menu_item_check name="North at top" label="Nord en haut" /><menu_item_check name="Camera at top" label="Caméra en haut" /><menu_item_check name="Show parcel boundaries" label="Afficher les limites des parcelles" /><menu_item_check name="Auto-center map" label="Centrer la carte automatiquement" /><menu_item_call name="Re-center map" label="Recentrer la carte" /><menu_item_call name="Stop tracking" label="Arrêter le suivi" /></menu>

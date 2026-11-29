@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="script ed float" title="СКРИПТ: СОЗДАТЬ СКРИПТ">
 	<floater.string name="not_allowed">
 		Вы не можете просматривать и изменять этот скрипт, поскольку для него выбрано «не копировать» или «не изменять». Для просмотра или изменения скрипта нужны эти права доступа.
@@ -24,9 +24,9 @@
 	<floater.string name="loading">
 		Загрузка...
 	</floater.string>
-	<button label="Сброс" label_selected="Сброс" name="Reset"/>
-	<check_box initial_value="true" label="Выполняется" name="running"/>
-	<check_box initial_value="true" label="Моно" name="mono"/>
-	<check_box label="Использовать приключение:" name="enable_xp"/>
-	<button label="&gt;" name="view_profile"/>
-</floater>
+	<button label="Сброс" label_selected="Сброс" name="Reset" />
+	<check_box initial_value="true" label="Выполняется" name="running" />
+	<check_box initial_value="true" label="Моно" name="mono" />
+	<check_box label="Использовать приключение:" name="enable_xp" />
+	<button label="&gt;" name="view_profile" />
+<text name="obj_name">Имя объекта</text></floater>

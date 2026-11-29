@@ -3,18 +3,18 @@
 	<text name="GeneralText">
 		Ogólne
 	</text>
-	<slider label="Pole widzenia:" name="DrawDistance" />
+	<slider label="Zasięg widzenia:" name="DrawDistance" />
 	<slider label="Maks. ilość cząsteczek:" name="MaxParticleCount" />
 	<slider label="Jakość post-procesu:" name="RenderPostProcess" />
 	<text name="PostProcessText">
 		Niska
 	</text>
-	<check_box label="Włącz VSync" name="vsync" tool_tip="Synchronizuje liczbę klatek na sekundę z częstotliwością odświeżania monitora, może skutkować zmniejszeniem widocznej płynności i opóźnieniami." />
+	<check_box label="Włącz VSync" name="vsync" tool_tip="Synchronizuje liczbę klatek na sekundę z częstotliwością odświeżania monitora, co zapewnia płynne działanie." />
 	<text name="AvatarText">
 		Awatar
 	</text>
-	<slider tool_tip="Kontroluje w jakim momencie awatar, który jest graficznie złożony zostanie zastąpiony przez mniej obciążającą komputer formę (tzw. JellyDoll)" label="Maks. szczegółowość awatarów:" name="IndirectMaxComplexity" />
-	<slider label="Maks. il. wyświetlanych awatarów:" name="IndirectMaxNonImpostors" />
+	<slider tool_tip="Określa, od jakiego poziomu złożoności wizualnej awatar jest rysowany jako JellyDoll." label="Maks. złożoność:" name="IndirectMaxComplexity" />
+	<slider label="Maks. liczba animowanych awatarów:" name="IndirectMaxNonImpostors" />
 	<slider label="Detale:" name="AvatarMeshDetail" />
 	<text name="AvatarMeshDetailText">
 		Mało
@@ -26,20 +26,19 @@
 	<text name="HardwareText">
 		Sprzętowe
 	</text>
-	<slider label="Bufor pamięci tekstur (MB):" name="GraphicsCardTextureMemory" tool_tip="Ilość pamięci przeznaczona na tekstury. Domyślnie jest to maksymalna wielkość pamięci karty graficznej, ale nie więcej niż 512 MB na systemach 32 bitowych lub 2048 MB na 64 bitowych. Zmniejszenie tej wartości może spowodować wzrost wydajności, ale tekstury będą bardziej rozmazane." />
+	<slider label="Bufor pamięci tekstur (MB):" name="GraphicsCardTextureMemory" />
 	<slider label="Stosunek odległości dla mgły:" name="fog" />
 	<text name="(brightness, lower is brighter)">
 		(0 = domyślna jasność, niżej = jaśniej)
 	</text>
-	<slider label="Filtrowanie anizotropowe:" name="ani" />
-	<check_box label="Włącz stratną kompresję tekstur (wymaga restartu)" name="texture compression" tool_tip="Kompresuje tekstury w pamięci wideo. Umożliwi to ładowanie tekstur w wyższej rozdzielczości / większej ich ilości, ale kosztem jakości obrazu." />
-	<check_box label="Włącz wsparcie dla ekranów HiDPI (wymaga restartu)" name="use HiDPI" tool_tip="Włącz funkcje OpenGL dla rysowania w wysokich rozdzielczościach." />
+	<slider label="Filtrowanie anizotropowe:" name="ani" tool_tip="0 wyłącza filtrowanie anizotropowe. Wyższe wartości dają ostrzejszy obraz pod ostrym kątem, ale zajmują więcej czasu GPU" />
+	<check_box label="Włącz kompresję BC7" name="texture compression" tool_tip="Kompresja tekstur BC7 przez GPU w czasie rzeczywistym - zmniejsza zużycie VRAM mniej więcej 4:1 przy minimalnym wpływie na czas klatki. Działa dla nowo wczytanych lub ponownie dekodowanych tekstur, bez restartu. Funkcja eksperymentalna." />
 	<text name="antialiasing label">
 		Antyaliasing:
 	</text>
 	<combo_box label="Antyaliasing" name="fsaa">
 		<combo_box.item label="Wyłączony" name="FSAADisabled" />
-	</combo_box>
+	<combo_box.item name="FXAA" label="FXAA" /><combo_box.item name="SMAA" label="SMAA" /></combo_box>
 	<text name="antialiasing restart">
 		(wymaga restartu)
 	</text>
@@ -100,8 +99,8 @@
 	<combo_box name="ShadowDetail">
 		<combo_box.item label="Brak" name="0" />
 		<combo_box.item label="Słońce/Księżyc" name="1" />
-		<combo_box.item label="Słońce/Księżyc + inne źródła" name="2" />
+		<combo_box.item label="Słońce/Księżyc + projektory" name="2" />
 	</combo_box>
-	<button label="Zresetuj wartości ustawień grafiki" name="Defaults" />
+	<button label="Przywróć zalecane ustawienia" name="Defaults" />
 	<button label="Anuluj" label_selected="Anuluj" name="Cancel" />
-</floater>
+<combo_box name="fsaa quality" label="Antyaliasing"><combo_box.item name="Low" label="Niski" /><combo_box.item name="Medium" label="Średni" /><combo_box.item name="High" label="Wys." /><combo_box.item name="Ultra" label="Ultra" /></combo_box><combo_box name="HeroProbeUpdateRate"><combo_box.item name="6" label="Niski" /><combo_box.item name="3" label="Średni" /><combo_box.item name="1" label="Wys." /><combo_box.item name="0" label="Ultra" /></combo_box><slider name="MaxLights" label="Maks. pobliskich świateł:" /><text name="MaxTextureResolutionLabel">Maks. rozdzielczość LOD:</text><combo_box name="MaxTextureResolution" tool_tip="Maks. rozdzielczość tekstur „level of detail”" /><text name="AvatarComplexityModeLabel">Wyświetlanie awatarów:</text><combo_box name="AvatarComplexityMode"><combo_box.item name="0" label="Limit wg złożoności" /><combo_box.item name="1" label="Zawsze pokazuj znajomych" /><combo_box.item name="2" label="Pokazuj tylko znajomych" /></combo_box><text name="antialiasing quality label">Jakość antyaliasingu:</text><check_box name="VintageMode" label="HDR i emisja" /><check_box name="ScreenSpaceReflections" label="Odbicia w przestrzeni ekranu" /><text name="ReflectionDetailText">Tryb aktualizacji:</text><combo_box name="ReflectionDetail"><combo_box.item name="-1" label="Raz" /><combo_box.item name="0" label="Statyczne" /><combo_box.item name="1" label="Statyczne i dynamiczne" /><combo_box.item name="2" label="Na żywo" /></combo_box><text name="ReflectionProbeText">Zawartość odbić:</text><combo_box name="ReflectionLevel"><combo_box.item name="0" label="Niebo i chmury" /><combo_box.item name="1" label="+ teren" /><combo_box.item name="2" label="+ woda" /><combo_box.item name="3" label="Wszystko" /></combo_box><text name="ReflectionProbeCount">Sloty sześcienne:</text><combo_box name="ProbeCount" label="Sloty sześcienne:"><combo_box.item name="1" label="1 (tylko niebo)" /></combo_box><check_box name="BoxProbes" label="Sondy pudełkowe" /><slider name="RenderExposure" label="Ekspozycja:" /><check_box name="Mirrors" label="Lustra" /><text name="MirrorResolutionText">Rozdzielczość luster:</text><text name="HeroProbeUpdateText">Odświeżanie luster:</text><slider name="RenderCASSharpnessSlider" label="Wyostrzanie (CAS):" tool_tip="Wyostrzanie przy Skali renderowania 100%. Poniżej 100% niedostępne - użyj wtedy opcji Wyostrzanie (FSR, poniżej 100%) w S24 Engine." /><text name="TonemapTypeText">Mapowanie tonów:</text><combo_box name="TonemapType"><combo_box.item name="0" label="Khronos Neutral" /><combo_box.item name="1" label="ACES" /><combo_box.item name="2" label="Hable (Uncharted 2)" /><combo_box.item name="3" label="Uchimura" /><combo_box.item name="4" label="ACES (Fast)" /><combo_box.item name="5" label="AgX" /></combo_box><slider name="TonemapMix" label="Udział mapowania:" tool_tip="Mieszanka kolorów liniowych i po mapowaniu tonów" /><button name="OK" label="Gotowe" label_selected="Gotowe" /></floater>

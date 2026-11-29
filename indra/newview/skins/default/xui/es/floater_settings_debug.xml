@@ -1,13 +1,13 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="settings_debug" title="CONFIGURACIONES DEL DEPURADOR">
 	<radio_group name="boolean_combo">
 		<radio_item label="VERDADERO" name="TRUE" />
 		<radio_item label="FALSO" name="FALSE" />
 	</radio_group>
-	<color_swatch label="Color" name="val_color_swatch"/>
-	<spinner label="x" name="val_spinner_1"/>
-	<spinner label="x" name="val_spinner_2"/>
-	<spinner label="x" name="val_spinner_3"/>
-	<spinner label="x" name="val_spinner_4"/>
-	<button label="Volver a las opciones por defecto" name="default_btn" width="210"/>
-</floater>
+	<color_swatch label="Color" name="val_color_swatch" />
+	<spinner label="x" name="val_spinner_1" />
+	<spinner label="x" name="val_spinner_2" />
+	<spinner label="x" name="val_spinner_3" />
+	<spinner label="x" name="val_spinner_4" />
+	<button label="Volver a las opciones por defecto" name="default_btn" width="210" />
+<filter_editor name="filter_input" label="Ingresar texto de búsqueda" /><scroll_list name="setting_list"><scroll_list.columns name="setting" label="Ajuste" /></scroll_list><text name="setting_name_txt">Nombre del ajuste de depuración</text><check_box name="hide_default" label="Mostrar solo los ajustes cambiados" /></floater>
