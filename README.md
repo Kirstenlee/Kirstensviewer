@@ -83,15 +83,11 @@ the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnet
 
 ## ⚠️ Known Issues
 
-- A graphics card below the minimum specification may hang while shaders are prepared.
-- Clicks do not pass through the transparent parts of a texture, and automatic alpha masking does not apply.
-- The highlight option in the Beacons window, and the overlay on faces chosen with Select Face, are not drawn.
-- Links that open `secondlife://` go to whichever viewer Windows has registered for them.
-- **DXVK is experimental** (intended for Proton and Steam Deck users). Window pop-out is unavailable while running on it.
-- The Snapshot window cannot be popped out.
+- **Shader compiling on graphics cards below the minimum specification:** such a card may take a very long time, or hang, while shaders are prepared. This is a limit of the hardware.
+  - *Mitigation:* S24 ships with its shaders already compiled, so a normal start does not have to build them. Settings outside that shipped set are compiled once on your computer and then cached.
+- **DXVK is experimental** (intended for Proton and Steam Deck users). It is off by default and needs a restart to switch. Window pop-out is unavailable while running on it.
 
 ---
-
 
 ## ⚖️ Legal & Compliance
 
