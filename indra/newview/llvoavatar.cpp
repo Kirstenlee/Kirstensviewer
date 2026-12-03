@@ -2156,6 +2156,29 @@ void LLVOAvatar::applyDefaultParams()
     }
 }
 
+// [S24] A baked texture that failed to download stays flagged missing until the simulator sends this avatar's
+// appearance again. Clear the flag so those bakes are fetched again, and ask the simulator for the appearance.
+void LLVOAvatar::requestAppearanceAgain()
+{
+    if (isSelf())
+    {
+        return;
+    }
+    for (U32 te = 0; te < getNumTEs(); te++)
+    {
+        if (!isIndexBakedTexture((ETextureIndex)te))
+        {
+            continue;
+        }
+        LLViewerFetchedTexture* imagep = LLViewerTextureManager::staticCastToFetchedTexture(getImage(te, 0), true);
+        if (imagep && imagep->isMissingAsset())
+        {
+            imagep->setIsMissingAsset(false);
+        }
+    }
+    LLAvatarPropertiesProcessor::getInstance()->sendAvatarTexturesRequest(getID());
+}
+
 //-----------------------------------------------------------------------------
 // resetSkeleton()
 //-----------------------------------------------------------------------------

@@ -1498,7 +1498,7 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
         static LLCachedControl<bool> tonemap_everywhere(gSavedSettings, "RenderTonemapEverywhere", true);
         static LLCachedControl<bool> buildNoPost(gSavedSettings, "RenderDisablePostProcessing", false);
         static LLCachedControl<F32> exposure_setting(gSavedSettings, "RenderExposure", 1.f);
-        static LLCachedControl<U32> tonemap_type_setting(gSavedSettings, "RenderTonemapType", 0U);
+        static LLCachedControl<U32> tonemap_type_setting(gSavedSettings, "RenderTonemapType", 4U);
         static LLCachedControl<bool> has_hdr_setting(gSavedSettings, "RenderHDREnabled", true);
         LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
 
@@ -1821,7 +1821,7 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
             // upscaling is active (RenderScalePercent < 100): presentFinal()'s EASU+RCAS chain, driven by the FSR
             // Sharpening slider, is then the final-polish stage, and sharpening the low-res source first would
             // compound into over-sharpening. The two sliders therefore never apply together.
-            static LLCachedControl<F32> cas_sharpness(gSavedSettings, "RenderCASSharpness", 0.4f);
+            static LLCachedControl<F32> cas_sharpness(gSavedSettings, "RenderCASSharpness", 0.7f);
             static LLCachedControl<F32> sharpen_render_scale_pct(gSavedSettings, "RenderScalePercent", 100.0f);
             if (sharpen_render_scale_pct() >= 100.0f && cas_sharpness() > 0.f)
             {
@@ -3056,7 +3056,7 @@ void DXPipeline::gammaCorrect(LLPipeline& pipeline, DXRenderTarget* src, DXRende
 // static
 void DXPipeline::applyCAS(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTarget* dst)
 {
-    static LLCachedControl<F32> cas_sharpness(gSavedSettings, "RenderCASSharpness", 0.4f);
+    static LLCachedControl<F32> cas_sharpness(gSavedSettings, "RenderCASSharpness", 0.7f);
     if (cas_sharpness == 0.0f || !gCASProgram.isComplete())
     {
         DXPipeline::copyRenderTarget(pipeline, src, dst);
@@ -4246,6 +4246,16 @@ void DXPipeline::bindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader
 
     // scene map, scene depth and SSR uniforms (see bindSSRUniforms)
     DXPipeline::bindSSRUniforms(pipeline, shader);
+
+    // [S24] environmentMapSampler (s9) filters the probe cube arrays. They sit on slots above 15, which have
+    // no sampler of their own, so s9 must be set here or it keeps whatever was bound there last.
+    if (bound)
+    {
+        ID3D11SamplerState* probe_sampler = DXSampler::getOrCreate(2, 3); // clamp, anisotropic
+        gDX.flush();
+        gDXDevice.getContext()->PSSetSamplers(9, 1, &probe_sampler);
+        gDX.getTexUnit(9)->syncDXBindState(nullptr, probe_sampler);
+    }
 
 }
 

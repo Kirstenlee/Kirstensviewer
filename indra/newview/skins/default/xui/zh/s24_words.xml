@@ -2435,7 +2435,7 @@
   <word en="Min Free RAM Threshold (MB)" to="可用 RAM 下限（MB）" />
   <word en="Frames Non-Visible Objects Cached" to="不可見物件快取畫格數" />
   <word en="Threaded Avatar Motion" to="多執行緒化身動作" />
-  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed." to="將一般（非自己、非 animesh）化身的動畫/動作混合分派到工作執行緒，而非主執行緒。預設關閉。無需重啟。" />
+  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed." to="將一般（非自己、非 animesh）化身的動畫/動作混合分派到工作執行緒，而非主執行緒。無需重啟。" />
   <word en="Enable KVRAM Cache" to="啟用 KVRAM 快取" />
   <word en="Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)" to="啟用 RAM 緩衝區暫存從 GPU 接收的材質資料（減少重新要求材質時的磁碟 I/O）" />
   <word en="RAM Budget (User Control)" to="RAM 預算（使用者控制）" />

@@ -532,7 +532,7 @@ void LLFloaterKRLVControl::onObjectModeApply()
 	{
 		notifyOwners(closed
 			? "KRLV Control: object mode set to closed - only whitelisted objects are heard."
-			: "KRLV Control: object mode set to open - only blacklisted objects are refused.");
+			: "KRLV Control: object mode set to open - the wearer's own, whitelisted and owners' objects are heard, blacklisted ones refused.");
 	}
 	refreshObjectLists(true);
 }

@@ -303,7 +303,6 @@
           <icon
             follows="top|left"
             height="16"
-            image_name="unknown"
             layout="topleft"
             left_pad="10"
             name="maturity_icon"

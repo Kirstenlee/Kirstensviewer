@@ -115,6 +115,7 @@ set(viewer_SOURCE_FILES
     gltf/llgltfloader.cpp
     groupchatlistener.cpp
     kvavatarinfocache.cpp
+    kvdpapi.cpp
     kveffectsgpu.cpp
     kvloginbackdrop.cpp
     kvloginlive.cpp
@@ -859,6 +860,7 @@ set(viewer_HEADER_FILES
     gltf/animation.h
     gltf/llgltfloader.h
     kvavatarinfocache.h
+    kvdpapi.h
     kveffectsgpu.h
     kvloginbackdrop.h
     kvloginlive.h

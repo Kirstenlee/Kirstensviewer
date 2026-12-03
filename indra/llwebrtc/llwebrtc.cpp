@@ -366,7 +366,7 @@ void LLWebRTCImpl::init()
     apm_config.gain_controller2.adaptive_digital.enabled = true; // auto-level speech
     apm_config.high_pass_filter.enabled                  = true;
     apm_config.noise_suppression.enabled                 = true;
-    apm_config.noise_suppression.level                   = webrtc::AudioProcessing::Config::NoiseSuppression::kVeryHigh;
+    apm_config.noise_suppression.level                   = webrtc::AudioProcessing::Config::NoiseSuppression::kModerate;
     apm_config.transient_suppression.enabled             = true;
     apm_config.pipeline.multi_channel_render             = true;
     apm_config.pipeline.multi_channel_capture            = true;

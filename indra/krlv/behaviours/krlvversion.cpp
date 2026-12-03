@@ -54,15 +54,23 @@ void send_chat_from_viewer(const std::string& utf8_out_text, EChatType type, S32
 namespace
 {
     constexpr int KRLV_VERSION_MAJOR = 1;
-    constexpr int KRLV_VERSION_MINOR = 2;
+    constexpr int KRLV_VERSION_MINOR = 3;
     constexpr int KRLV_VERSION_PATCH = 0;
+
+    // [S24] the RLV API implemented: what scripts ask for and compare against
+    constexpr int RLV_API_MAJOR = 2;
+    constexpr int RLV_API_MINOR = 9;
+    constexpr int RLV_API_PATCH = 29;
 
     std::string krlvVersionString()
     {
-        return "KRLV v" + std::to_string(KRLV_VERSION_MAJOR) + "."
+        // [S24] spec form "RestrainedLove viewer v... (SL ...)": the RLV API version; KRLV's own is a reference only
+        return "RestrainedLove viewer v" + std::to_string(RLV_API_MAJOR) + "."
+            + std::to_string(RLV_API_MINOR) + "."
+            + std::to_string(RLV_API_PATCH)
+            + " (SL KRLV " + std::to_string(KRLV_VERSION_MAJOR) + "."
             + std::to_string(KRLV_VERSION_MINOR) + "."
-            + std::to_string(KRLV_VERSION_PATCH)
-            + " (clean-room RestrainedLove API implementation, S24)";
+            + std::to_string(KRLV_VERSION_PATCH) + ")";
     }
 
     void replyOnChannel(const std::string& text, const std::string& channelParam)
@@ -90,13 +98,10 @@ namespace KRlv
 {
     std::string getVersionNumber()
     {
-        // A single incrementing integer, same shape scripts expect for a
-        // numeric >= comparison - the exact encoding is KRLV's own, there
-        // is no prior KRLV version number for any script to compare
-        // against yet.
-        return std::to_string(KRLV_VERSION_MAJOR * 1000000
-            + KRLV_VERSION_MINOR * 10000
-            + KRLV_VERSION_PATCH * 100);
+        // [S24] spec: the RLV API version, not the viewer's or KRLV's own; 2.9.29 is 2092900
+        return std::to_string(RLV_API_MAJOR * 1000000
+            + RLV_API_MINOR * 10000
+            + RLV_API_PATCH * 100);
     }
 
     std::string krlvVersionText()
@@ -108,8 +113,9 @@ namespace KRlv
 
     std::string rlvApiVersionText()
     {
-        // Latest RLV API version listed in the KRLV tracker.
-        return "2.9.29";
+        return std::to_string(RLV_API_MAJOR) + "."
+            + std::to_string(RLV_API_MINOR) + "."
+            + std::to_string(RLV_API_PATCH);
     }
 }
 

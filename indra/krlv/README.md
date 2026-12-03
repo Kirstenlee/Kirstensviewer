@@ -1,6 +1,6 @@
 # KRLV
 
-**Version 1.1.0** · RLVa API conformance target **2.9.29**
+**Version 1.3.0** · RLVa API conformance target **2.9.29**
 
 KRLV is the RLVa (Restrained Love Viewer – Advanced) command implementation
 for Kirstens S24. It parses `@`-commands from scripted objects, enforces the
@@ -141,10 +141,39 @@ self-registration.
 
 | Method | Purpose |
 |---|---|
-| `processInboundChat(message, sourceId, ownerId)` | Handles an object's chat command. Returns `true` when the line must not be shown. |
+| `processInboundChat(message, sourceId, ownerId, ownObject)` | Handles an object's chat command. `ownObject` is true for the resident's own objects (see Intake rule). Returns `true` when the line must not be shown. |
 | `processInboundIM(message, fromId)` | Handles the manual IM-only commands (`@version`, `@getblacklist`). |
 | `processSelfChatCommand(message, outReply)` | Handles the same manual commands typed into the resident's own chat. |
 | `requestSendIm(toId, message)` | Sends a silent IM through the registered send hook. |
+
+**Command line syntax.** One object chat line can carry several commands:
+`@cmd1[:option]=param,cmd2[:option]=param,...`. There is one `@`, at the start
+of the line. Repeating it on a later command (`@a=n,@b=n`) is an error, as the
+specification says, and that command is ignored. A command is
+a name of letters, digits and `_`, then `:`, `=` or the end of the piece; pieces
+are not trimmed. Commands run in the order given. Unknown, malformed or empty
+pieces are ignored and the rest still run. A line is treated as commands, and
+hidden from chat, only when it starts with `@` and has at least one well-formed
+command with a known name. Anything else (`Welcome, @everyone`,
+`@everyone, hello`) is shown as ordinary chat.
+
+**Intake rule.** The specification sends commands with `llOwnerSay`. A command
+line is obeyed only when the source object is one of:
+
+- the resident's own object: the line arrived as owner-say (`CHAT_TYPE_OWNER`,
+  which the region sends only to the object's owner), or the object's owner is
+  the resident;
+- an object on the object whitelist;
+- an object whose owner is on the nominated Owners list (Communicate tab). A
+  missing, unsigned or tampered owner file grants nothing, and a null owner
+  never matches.
+
+The object blacklist wins over all three. In Closed mode only whitelisted
+objects are obeyed, the resident's own included (see Object lists). A line from
+any other object is refused: logged in the command log with
+`refused: object not permitted`, not run, not shown in chat, and it sends no
+reply, notice or auto-reply. The resident can whitelist that object from the
+command log.
 
 ### Restrictions
 
@@ -284,6 +313,11 @@ implementation. A few have documented scope limits, listed in
 
 ### Notes on selected categories
 
+**Version replies.** `@version` and `@versionnew` reply
+`RestrainedLove viewer v2.9.29 (SL KRLV x.y.z)`: the RLV API version, with
+KRLV's own version as a reference. `@versionnum` replies the API version as a
+number, `2092900`.
+
 **Chat.** All outbound chat, emote and channel commands are enforced at one
 chokepoint in both the nearby-chat and quick-chat send paths. `@sendchat`
 implements the full filtering and redirect rule. `@recvchat`, `@recvemote` and
@@ -325,7 +359,8 @@ restriction, whatever category it belongs to.
 
 ### Owners
 
-Owners are trusted avatars who are told when restrictions change.
+Owners are trusted avatars who are told when restrictions change. Objects
+owned by an owner may also send commands (see Intake rule).
 
 - Owners are added, removed and changed in the Control floater's
   **Communicate** tab. No PIN is required for owner changes.
@@ -379,8 +414,8 @@ The object lists decide which source objects are heard.
 
 | Mode | Behaviour |
 |---|---|
-| **Open** (default) | Every object is heard, except those on the blacklist. |
-| **Closed** | Only objects on the whitelist are heard. |
+| **Open** (default) | The resident's own objects, whitelisted objects and objects owned by a nominated owner are heard, except those on the blacklist. Other objects are refused. |
+| **Closed** | Only objects on the whitelist are heard, the resident's own and nominated owners' objects included. |
 
 - An entry matches only when the **object UUID and the owner UUID both match**.
   A re-rezzed copy has a new object UUID and needs a new entry.
@@ -404,8 +439,8 @@ automatic reply.
 ### Command log
 
 The **Auto-reply** tab shows the last 10 commands: time, source object, command,
-and outcome (`received`, `refused: blacklisted`, `refused: object blacklisted`
-or `refused: object not whitelisted`).
+and outcome (`received`, `refused: blacklisted`, `refused: object blacklisted`,
+`refused: object not whitelisted` or `refused: object not permitted`).
 
 ### Protected settings
 
@@ -568,7 +603,7 @@ Each row is a point where code outside `indra/krlv/` refers to KRLV. The
 | `llappearancemgr.cpp` | `wearItemsOnAvatar()` | `@addoutfit`, `@sharedwear`, `@unsharedwear` |
 | `llappearancemgr.cpp` | `removeItemsFromAvatar()` | `@remoutfit`, `@sharedunwear`, `@unsharedunwear` |
 | `llappearancemgr.cpp` | `updateCOF()` | `@detach`, `@remattach`, `@remoutfit`, `@sharedunwear`, `@unsharedunwear` - outfit REPLACE computed the new COF purely from the target outfit with no per-item lock check at all (fixed: a locked item not part of the target outfit is now folded back into the new COF instead of being silently dropped and detached server-side) |
-| `llviewermessage.cpp` | `process_script_question()` | `@acceptpermission`, `@denypermission` |
+| `llviewermessage.cpp` | `process_script_question()` | `@acceptpermission`, `@denypermission` - a request that includes debit (money) permission is never auto-accepted and always goes to the normal dialog; `@denypermission` still auto-denies it |
 | `llvoavatar.cpp` | `idleUpdateNameTag()` | `@shownames`, `@shownametags` |
 | `lltoolpie.cpp` | `handleTooltipObject()` | `@shownames` tooltip |
 | `llnetmap.cpp` | `handleToolTipAgent()` | `@shownames`, `@shownearby` tooltip |
@@ -670,7 +705,7 @@ unnoticed defect.
 
 | Item | Value |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.3.0 |
 | RLVa API target | 2.9.29 |
 | Commands registered | 163 |
 | Categories | 17 |

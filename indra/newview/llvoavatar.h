@@ -493,6 +493,7 @@ public:
     void                resetVisualParams();
     void                applyDefaultParams();
     void                resetSkeleton(bool reset_animations);
+    void                requestAppearanceAgain(); // [S24] pie menu: fetch the baked textures again and have the sim resend the appearance
 
     LLVector3           mCurRootToHeadOffset;
     LLVector3           mTargetRootToHeadOffset;

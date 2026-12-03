@@ -495,7 +495,7 @@
          word_wrap="true"
          text_color="LtGray"
          allow_scroll="true">
-          Open (default): every object is heard except blacklisted ones. Closed: only whitelisted objects are heard. An entry matches one object and its owner together.
+          Open (default): your own, whitelisted and owners' objects are heard, never blacklisted ones. Closed: only whitelisted objects. An entry matches one object and its owner together.
         </text>
         <check_box
          follows="left|top"

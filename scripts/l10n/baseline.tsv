@@ -1386,7 +1386,7 @@ floater_krlv_control.xml	content_panel/krlv_tabs/objects_tab/object_mode_apply	l
 floater_krlv_control.xml	content_panel/krlv_tabs/objects_tab/object_white_list/object	label	Object
 floater_krlv_control.xml	content_panel/krlv_tabs/objects_tab/object_white_list/owner	label	Owner
 floater_krlv_control.xml	content_panel/krlv_tabs/objects_tab/object_white_remove	label	Remove selected from whitelist
-floater_krlv_control.xml	content_panel/krlv_tabs/objects_tab/objects_note	#text	Open (default): every object is heard except blacklisted ones. Closed: only whitelisted objects are heard. An entry matches one object and its owner together.
+floater_krlv_control.xml	content_panel/krlv_tabs/objects_tab/objects_note	#text	Open (default): your own, whitelisted and owners' objects are heard, never blacklisted ones. Closed: only whitelisted objects. An entry matches one object and its owner together.
 floater_krlv_control.xml	content_panel/krlv_tabs/restrictions_tab	label	Restrictions
 floater_krlv_control.xml	content_panel/krlv_tabs/restrictions_tab/h_restr	#text	Commands: ACTIVE = available, DISABLED = off (ignored), SCRIPT = set by a script
 floater_krlv_control.xml	content_panel/krlv_tabs/restrictions_tab/restr_apply	label	Apply changes
@@ -1571,19 +1571,6 @@ floater_maturity_dialog.xml	continue_btn	label	Allow content
 floater_maturity_dialog.xml	current_maturity_lbl	#text	Your current maturity preference doesn't include Adult content. Allowing it will update your preference.
 floater_maturity_dialog.xml	learn_more_lbl	#text	[https://lindenlab.freshdesk.com/support/solutions/articles/31000135220-i-can-t-access-adult-land-and-content- Learn more] about maturity ratings.
 floater_maturity_dialog.xml	location_rated_lbl	#text	The location you've chosen is rated Adult.
-floater_media_browser.xml		title	MEDIA BROWSER
-floater_media_browser.xml	home_page_url	#text	http://www.secondlife.com
-floater_media_browser.xml	stack1/external_controls/close	label	Close
-floater_media_browser.xml	stack1/external_controls/open_browser	label	Open in My Web Browser
-floater_media_browser.xml	stack1/nav_controls/back	label	Back
-floater_media_browser.xml	stack1/nav_controls/forward	label	Forward
-floater_media_browser.xml	stack1/nav_controls/go	label	Go
-floater_media_browser.xml	stack1/nav_controls/reload	label	Reload
-floater_media_browser.xml	stack1/parcel_owner_controls/assign	label	Send Current Page to Parcel
-floater_media_browser.xml	stack1/time_controls/rewind	label	rewind
-floater_media_browser.xml	stack1/time_controls/seek	label	forward
-floater_media_browser.xml	stack1/time_controls/stop	label	stop
-floater_media_browser.xml	support_page_url	#text	http://support.secondlife.com
 floater_media_settings.xml		title	MEDIA SETTINGS
 floater_media_settings.xml	Apply	label	Apply
 floater_media_settings.xml	Apply	label_selected	Apply
@@ -3420,6 +3407,7 @@ menu_avatar_other.xml	Render Avatar/AlwaysRenderFully	label	Always full detail
 menu_avatar_other.xml	Render Avatar/DoNotRender	label	Never full detail
 menu_avatar_other.xml	Render Avatar/RenderExceptions	label	Exceptions...
 menu_avatar_other.xml	Render Avatar/RenderNormally	label	Remove from exceptions
+menu_avatar_other.xml	Request Appearance	label	Re-request Appearance
 menu_avatar_other.xml	Reset Skeleton	label	Reset Skeleton
 menu_avatar_other.xml	Reset Skeleton And Animations	label	Reset Skeleton And Animations
 menu_avatar_other.xml	Send IM...	label	IM
@@ -3705,8 +3693,6 @@ menu_gltf.xml	rot_copy	label	Copy rotation
 menu_gltf.xml	rot_paste	label	Paste rotation
 menu_gltf.xml	size_copy	label	Copy scale
 menu_gltf.xml	size_paste	label	Paste scale
-menu_group_plus.xml	item_join	label	Join Group...
-menu_group_plus.xml	item_new	label	New Group...
 menu_hide_navbar.xml	ShowNavbarNavigationPanel	label	Show Navigation & Favorites Bar
 menu_hide_navbar.xml	TopBarAnimate	label	Bar animation
 menu_hide_navbar.xml	TopBarColour	label	Bar color
@@ -3736,14 +3722,6 @@ menu_im_session_showmodes.xml	IMShowNamesForP2PConv	label	Show names in one-to-o
 menu_im_session_showmodes.xml	IMShowTime	label	Show time
 menu_im_session_showmodes.xml	compact_view	label	Compact view
 menu_im_session_showmodes.xml	expanded_view	label	Expanded view
-menu_imchiclet_adhoc.xml	End Session	label	End Session
-menu_imchiclet_group.xml	Chat	label	Show Session
-menu_imchiclet_group.xml	End Session	label	End Session
-menu_imchiclet_group.xml	Show Profile	label	Group Info
-menu_imchiclet_p2p.xml	Add Friend	label	Add Friend
-menu_imchiclet_p2p.xml	End Session	label	End Session
-menu_imchiclet_p2p.xml	Send IM	label	Show Session
-menu_imchiclet_p2p.xml	Show Profile	label	View Profile
 menu_inspect_object_gear.xml	add	label	Add
 menu_inspect_object_gear.xml	block	label	Block
 menu_inspect_object_gear.xml	buy	label	Buy
@@ -4031,11 +4009,6 @@ menu_mini_map.xml	Zoom close	label	Zoom close
 menu_mini_map.xml	Zoom far	label	Zoom far
 menu_mini_map.xml	Zoom medium	label	Zoom medium
 menu_mini_map.xml	Zoom very close	label	Zoom very close
-menu_model_import_gear_default.xml	show_edges	label	Show edges
-menu_model_import_gear_default.xml	show_joint_positions	label	Show joint positions
-menu_model_import_gear_default.xml	show_physics	label	Show physics
-menu_model_import_gear_default.xml	show_skin_weight	label	Show skin weight
-menu_model_import_gear_default.xml	show_textures	label	Show textures
 menu_mute_particle.xml	Mute Particle	label	Block Particle Owner
 menu_navbar.xml	Copy	label	Copy
 menu_navbar.xml	Cut	label	Cut
@@ -4045,12 +4018,6 @@ menu_navbar.xml	Paste	label	Paste
 menu_navbar.xml	Select All	label	Select All
 menu_navbar.xml	Show Coordinates	label	Show Coordinates
 menu_navbar.xml	Show Parcel Properties	label	Show Parcel Properties
-menu_nearby_chat.xml	font_size	label	Font Size
-menu_nearby_chat.xml	muted_text	label	Show Blocked Text
-menu_nearby_chat.xml	nearby_people	label	Show Nearby People...
-menu_nearby_chat.xml	show_buddy_icons	label	Show Buddy Icons
-menu_nearby_chat.xml	show_icons_and_names	label	Show Icons and Names
-menu_nearby_chat.xml	show_names	label	Show Names
 menu_nearby_media.xml	copy_data	label	Copy Data
 menu_nearby_media.xml	copy_url	label	Copy Url
 menu_notification_well_button.xml	Close All	label	Close All
@@ -4140,23 +4107,6 @@ menu_outfit_tab.xml	take_off	label	Take off outfit items
 menu_outfit_tab.xml	thumbnail	label	Image...
 menu_outfit_tab.xml	wear_add	label	Add outfit items
 menu_outfit_tab.xml	wear_replace	label	Replace current outfit
-menu_participant_list.xml	Add Friend	label	Add Friend
-menu_participant_list.xml	Block/Unblock	label	Block Voice
-menu_participant_list.xml	Call	label	Call
-menu_participant_list.xml	IM	label	IM
-menu_participant_list.xml	Moderator Options	label	Moderator Options
-menu_participant_list.xml	Moderator Options/AllowTextChat	label	Allow text chat
-menu_participant_list.xml	Moderator Options/ModerateVoiceMute	label	Mute everyone
-menu_participant_list.xml	Moderator Options/ModerateVoiceMuteSelected	label	Mute this participant
-menu_participant_list.xml	Moderator Options/ModerateVoiceUnMuteSelected	label	Unmute this participant
-menu_participant_list.xml	Moderator Options/ModerateVoiceUnmute	label	Unmute everyone
-menu_participant_list.xml	MuteText	label	Block Text
-menu_participant_list.xml	Pay	label	Pay
-menu_participant_list.xml	Share	label	Share
-menu_participant_list.xml	SortByName	label	Sort by Name
-menu_participant_list.xml	SortByRecentSpeakers	label	Sort by Recent Speakers
-menu_participant_list.xml	View Icons	label	View People Icons
-menu_participant_list.xml	View Profile	label	View Profile
 menu_participant_view.xml	Conversation	label	Conversation log...
 menu_participant_view.xml	Translate_chat	label	Translate chat
 menu_participant_view.xml	Translation_settings	label	Translation settings...
@@ -4172,11 +4122,6 @@ menu_people_groups.xml	Call	label	Voice call
 menu_people_groups.xml	Chat	label	Chat
 menu_people_groups.xml	Leave	label	Leave
 menu_people_groups.xml	View Info	label	View Info
-menu_picks.xml	pick_delete	label	Delete
-menu_picks.xml	pick_edit	label	Edit Pick
-menu_picks.xml	pick_info	label	View Pick
-menu_picks.xml	pick_map	label	Show on map
-menu_picks.xml	pick_teleport	label	Teleport
 menu_place.xml	landmark	label	Make a Landmark
 menu_place.xml	pick	label	Create Pick
 menu_place_add_button.xml	add_folder	label	Create folder
@@ -4224,15 +4169,6 @@ menu_profile_other.xml	remove_friend	label	Remove Friend
 menu_profile_other.xml	request_teleport	label	Request Teleport
 menu_profile_other.xml	share	label	Share
 menu_profile_other.xml	voice_call	label	Voice call
-menu_profile_overflow.xml	block	label	Block
-menu_profile_overflow.xml	csr	label	CSR
-menu_profile_overflow.xml	freeze	label	Freeze
-menu_profile_overflow.xml	kick	label	Kick
-menu_profile_overflow.xml	pay	label	Pay
-menu_profile_overflow.xml	share	label	Share
-menu_profile_overflow.xml	show_on_map	label	Map
-menu_profile_overflow.xml	unblock	label	Unblock
-menu_profile_overflow.xml	unfreeze	label	Unfreeze
 menu_profile_self.xml	change_photo	label	Change Photo
 menu_profile_self.xml	copy_display_name	label	Copy Display Name
 menu_profile_self.xml	copy_id	label	Copy Agent Id
@@ -6694,6 +6630,8 @@ notifications.xml	LoginCantRemoveCurUsername	#text	Forgetting the logged-in user
 notifications.xml	LoginCantRemoveCurUsername/okcancelbuttons	notext	Cancel
 notifications.xml	LoginCantRemoveCurUsername/okcancelbuttons	yestext	Confirm and log out
 notifications.xml	LoginCantRemoveUsername	#text	A remembered user can be forgotten from Me > Preferences > Advanced > Remembered Usernames.
+notifications.xml	LoginDestinationReceived	#text	Your destination has been set on the login screen: [LOCATION] Press Log In when you are ready.
+notifications.xml	LoginDestinationReceived/okbutton	yestext	OK
 notifications.xml	LoginFailedNoNetwork	#text	Could not connect to the [SECOND_LIFE_GRID]. '[DIAGNOSTIC]' Make sure your Internet connection is working properly.
 notifications.xml	LoginFailedNoNetwork/okbutton	yestext	OK
 notifications.xml	LoginFailedToParse	#text	Viewer received malformed response from server. Please, make sure your Internet connection is working properly and try again later. If you feel this is in error, please contact Support.
@@ -8489,10 +8427,6 @@ panel_outfit_gallery.xml	outfit_photo_string	#text	Photo of "[OUTFIT_NAME]" outf
 panel_outfit_gallery_item.xml	text_bg_panel/outfit_name	#text	Summer hipster, Pierce Pierce Pierce Pierce
 panel_outfit_gallery_item.xml	text_bg_panel/outfit_worn_text	#text	(worn)
 panel_outfit_gallery_item.xml	worn_string	#text	(worn)
-panel_outfit_snapshot_inventory.xml	cancel_btn	label	Cancel
-panel_outfit_snapshot_inventory.xml	hint_lbl	#text	Uploading an image to your inventory costs L$[UPLOAD_COST]. Fee is based on your subscription level. Higher levels are charged lower fees.
-panel_outfit_snapshot_inventory.xml	save_btn	label	UPLOAD L$[UPLOAD_COST]
-panel_outfit_snapshot_inventory.xml	title	#text	Inventory
 panel_outfits_inventory.xml		label	Things
 panel_outfits_inventory.xml	appearance_tabs/cof_tab	label	WEARING
 panel_outfits_inventory.xml	appearance_tabs/outfit_gallery_tab	label	OUTFIT GALLERY
@@ -8502,11 +8436,6 @@ panel_outfits_inventory.xml	bottom_panel/bottom_panel_ls/save_btn_lp/save_btn	la
 panel_outfits_inventory.xml	bottom_panel/bottom_panel_ls/wear_btn_lp/wear_btn	label	Wear
 panel_outfits_inventory.xml	wear_items_tooltip	#text	Wear selected items
 panel_outfits_inventory.xml	wear_outfit_tooltip	#text	Wear selected outfit
-panel_outfits_inventory_gear_default.xml	delete	label	Delete Outfit
-panel_outfits_inventory_gear_default.xml	remove	label	Remove From Current Outfit
-panel_outfits_inventory_gear_default.xml	remove_link	label	Remove Link
-panel_outfits_inventory_gear_default.xml	rename	label	Rename
-panel_outfits_inventory_gear_default.xml	wear	label	Replace Current Outfit
 panel_outfits_wearing.xml	no_attachments	#text	No attachments worn.
 panel_outfits_wearing.xml	wearables_accordion/tab_temp_attachments	title	Temporary attachments
 panel_outfits_wearing.xml	wearables_accordion/tab_wearables	title	Wearables

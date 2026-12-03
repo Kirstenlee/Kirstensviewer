@@ -6915,4 +6915,12 @@ RAMキャッシュの設定は、ビューワの再起動後に有効になり�
 ログファイルで「ARES FACTORY RESET」のメッセージを確認してください。
 
 次回の起動は、まったく新しい初回起動の状態になります。
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+目的地をログイン画面に設定しました：
+
+[LOCATION]
+
+準備ができたらログインを押してください。
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

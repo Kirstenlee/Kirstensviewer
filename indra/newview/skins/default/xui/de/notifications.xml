@@ -3425,4 +3425,12 @@ Beim Herunterfahren wird der Ares-Sentinel:
 Suchen Sie in der Protokolldatei nach den Meldungen "ARES FACTORY RESET".
 
 Der nächste Start ist ein völlig sauberer Erststart.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Ihr Ziel wurde auf dem Anmeldebildschirm eingetragen:
+
+[LOCATION]
+
+Klicken Sie auf Anmelden, wenn Sie bereit sind.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

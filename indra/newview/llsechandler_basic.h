@@ -337,13 +337,15 @@ public:
 
 
 protected:
-    void _readProtectedData(unsigned char *unique_id, U32 id_len);
     void _readProtectedData();
+    void _recoverUnreadableStore();
     void _writeProtectedData();
     std::string _legacyLoadPassword();
 
     std::string mProtectedDataFilename;
     LLSD mProtectedDataMap;
+    bool mStoreUnreadable = false;   // [S24] the file on disk was not opened by any key
+    bool mNeedsResave = false;       // [S24] opened from an older format: save it again
     LLPointer<LLBasicCertificateStore> mStore;
 
     std::string mLegacyPasswordPath;

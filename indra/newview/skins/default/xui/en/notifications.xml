@@ -13371,5 +13371,19 @@ Check the log file for "ARES FACTORY RESET" messages.
 Next launch will be a completely clean first-run experience.
   </notification>
 
+  <notification
+   icon="alertmodal.tga"
+   name="LoginDestinationReceived"
+   type="alertmodal">
+Your destination has been set on the login screen:
+
+[LOCATION]
+
+Press Log In when you are ready.
+    <usetemplate
+     name="okbutton"
+     yestext="OK"/>
+  </notification>
+
 </notifications>
 

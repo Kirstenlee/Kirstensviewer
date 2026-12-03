@@ -48,8 +48,6 @@ uniform float mipLevel;
 uniform int u_width;
 uniform float max_probe_lod;
 uniform float probe_strength;
-uniform int destIdx;
-uniform float fadeWeight;
 
 
 // =============================================================================================================
@@ -222,18 +220,6 @@ float4 main(PSInput IN) : SV_Target
 
     float4 frag_color = max(prefilterEnvMap(N), float4(0, 0, 0, 0));
     frag_color.a *= probe_strength;
-
-    // S24: cross-fade into the live slice instead of a hard replace, so water/mirror
-    // reflections don't snap from fully-old to fully-new content in one frame every
-    // RenderDefaultProbeUpdatePeriod. Reads the OLD value straight from the same bound cube
-    // array at the destination slice - safe because this pass's real render target is the
-    // separate mCapture scratch RT (see updateProbeFace()), with the cube array only written
-    // afterward via CopySubresourceRegion, so no extra VRAM is needed to hold "old".
-    if (fadeWeight < 1.0)
-    {
-        float4 old_color = reflectionProbes.SampleLevel(reflectionProbesSampler, float4(N, (float)destIdx), mipLevel);
-        frag_color = lerp(old_color, frag_color, saturate(fadeWeight));
-    }
 
     return frag_color;
 }

@@ -3932,8 +3932,6 @@ function="World.EnvPreset"
             <menu_item_check.on_click
              function="Advanced.ClickRenderShadowOption"
              parameter="RenderShadowDetail" />
-            <menu_item_check.on_enable
-                 function="Advanced.EnableRenderDeferredOptions" />
           </menu_item_check>
           <menu_item_check
                    label="   SSAO and Shadow Smoothing"
@@ -3944,8 +3942,6 @@ function="World.EnvPreset"
             <menu_item_check.on_click
              function="ToggleControl"
              parameter="RenderDeferredSSAO" />
-            <menu_item_check.on_enable
-                 function="Advanced.EnableRenderDeferredOptions" />
           </menu_item_check>
           <menu_item_separator />
 

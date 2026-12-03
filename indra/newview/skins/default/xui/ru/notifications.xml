@@ -4769,4 +4769,12 @@ BRDF LUT запечена и записана в app_settings/luts/brdflut_512.b
 Ищите в файле журнала сообщения "ARES FACTORY RESET".
 
 Следующий запуск будет полностью чистым, как первый.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Пункт назначения задан на экране входа:
+
+[LOCATION]
+
+Нажмите «Войти», когда будете готовы.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

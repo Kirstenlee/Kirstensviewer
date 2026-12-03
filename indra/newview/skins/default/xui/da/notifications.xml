@@ -2912,4 +2912,12 @@ Parcelnavn: [ParcelName]
 </notification><notification name="ExperienceEventAttachment">
 Et vedhæng fik lov til at [EventType] af oplevelsen secondlife:///app/experience/[public_id]/profile.
 Ejer: secondlife:///app/agent/[OwnerID]/inspect
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Din destination er sat på loginskærmen:
+
+[LOCATION]
+
+Tryk på Log på, når du er klar.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

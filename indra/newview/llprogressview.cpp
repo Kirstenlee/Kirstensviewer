@@ -410,8 +410,17 @@ void LLProgressView::initStartTexture(S32 location_id, bool is_in_production)
         {
             // Fallback to old file, can be removed later
             // Home image only sets when user changes home, so it will take time for users to switch to pngs
-            temp_str += "screen_home.bmp";
-            image_codec = IMG_CODEC_BMP;
+            const std::string old_path = temp_str + "screen_home.bmp";
+            if (gDirUtilp->fileExists(old_path))
+            {
+                temp_str = old_path;
+                image_codec = IMG_CODEC_BMP;
+            }
+            else
+            {
+                // [S24] no home picture was ever saved: show the last screen rather than a black one
+                temp_str += LLStartUp::getScreenLastFilename();
+            }
         }
         else
         {
@@ -430,7 +439,12 @@ void LLProgressView::initStartTexture(S32 location_id, bool is_in_production)
     }
     else if (!start_image_frmted->load(temp_str))
     {
-        LL_WARNS("AppInit") << "Bitmap load failed" << LL_ENDL;
+        // [S24] a missing picture is normal (first login, nothing saved yet) and falls back to black: only a file that
+        // exists but cannot be read is worth a warning
+        if (gDirUtilp->fileExists(temp_str))
+        {
+            LL_WARNS("AppInit") << "Start screen picture could not be read: " << temp_str << LL_ENDL;
+        }
         gStartTexture = NULL;
     }
     else

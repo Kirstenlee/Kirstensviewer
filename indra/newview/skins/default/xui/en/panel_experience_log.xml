@@ -110,7 +110,6 @@
 
       <spinner
         top="5"
-        control_name="LogDays"
         decimal_digits="0"
         follows="left|top"
         height="23"

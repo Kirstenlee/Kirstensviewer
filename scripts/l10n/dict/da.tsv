@@ -903,7 +903,7 @@ VRAM Soft Pressure Fraction		Andel for blødt VRAM-pres
 Min Free RAM Threshold (MB)		Min. grænse for ledig RAM (MB)
 Frames Non-Visible Objects Cached		Frames, usynlige objekter caches
 Threaded Avatar Motion		Flertrådet avatarbevægelse
-Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Fordeler animations-/bevægelsesblanding for almindelige (ikke egen, ikke animesh) avatarer på arbejdstråde i stedet for hovedtråden. Slået fra som standard. Ingen genstart nødvendig.
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed.		Fordeler animations-/bevægelsesblanding for almindelige (ikke egen, ikke animesh) avatarer på arbejdstråde i stedet for hovedtråden. Ingen genstart nødvendig.
 Enable KVRAM Cache		Aktivér KVRAM-cache
 Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		Aktivér RAM-buffer til teksturdata modtaget fra GPU'en (færre disklæsninger, når teksturer anmodes igen)
 RAM Budget (User Control)		RAM-budget (brugerstyret)

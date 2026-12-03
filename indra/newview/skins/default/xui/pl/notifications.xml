@@ -4636,4 +4636,12 @@ Podczas zamykania strażnik Ares:
 Szukaj w pliku dziennika komunikatów "ARES FACTORY RESET".
 
 Następne uruchomienie będzie całkowicie czystym, pierwszym uruchomieniem.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Cel został ustawiony na ekranie logowania:
+
+[LOCATION]
+
+Naciśnij Zaloguj, gdy chcesz.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

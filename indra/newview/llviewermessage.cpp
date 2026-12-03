@@ -2479,8 +2479,11 @@ void process_chat_from_simulator(LLMessageSystem *msg, void **user_data)
         // A KRLV command is invisible to the user, same as every other
         // RLV-capable viewer: a fully handled line never reaches chat
         // history/bubbles below.
+        // [S24] llOwnerSay arrives as CHAT_TYPE_OWNER and only ever to the owner.
+        const bool krlv_own_object = chat.mChatType == CHAT_TYPE_OWNER
+            || (owner_id.notNull() && owner_id == gAgentID);
         if (chat.mSourceType == CHAT_SOURCE_OBJECT
-            && gKRlv.processInboundChat(mesg, from_id, owner_id))
+            && gKRlv.processInboundChat(mesg, from_id, owner_id, krlv_own_object))
         {
             return;
         }
@@ -5895,7 +5898,10 @@ void process_script_question(LLMessageSystem *msg, void **user_data)
             // own wording ("the dialog box doesn't even show up"). See
             // krlv/README.md's Attachments section.
             const KRlv::ScriptPermissionResponse krlvResponse = KRlv::getScriptPermissionAutoResponse();
-            if (krlvResponse != KRlv::ScriptPermissionResponse::None)
+            // [S24] Debit is never auto-accepted; the user must answer the dialog.
+            const bool asks_debit = (known_questions & SCRIPT_PERMISSIONS[SCRIPT_PERMISSION_DEBIT].permbit) != 0;
+            if (krlvResponse == KRlv::ScriptPermissionResponse::AutoDeny
+                || (krlvResponse == KRlv::ScriptPermissionResponse::AutoAccept && !asks_debit))
             {
                 LLNotifications::instance().forceResponse(
                     LLNotification::Params(notification).substitutions(args).payload(payload),

@@ -6711,6 +6711,19 @@ class LLAvatarResetSkeletonAndAnimations : public view_listener_t
     }
 };
 
+// [S24] re-request another avatar's appearance (avatar pie menu)
+class LLAvatarRequestAppearance : public view_listener_t
+{
+    bool handleEvent(const LLSD& userdata)
+    {
+        if (LLVOAvatar* avatar = find_avatar_from_object(LLSelectMgr::getInstance()->getSelection()->getPrimaryObject()))
+        {
+            avatar->requestAppearanceAgain();
+        }
+        return true;
+    }
+};
+
 class LLAvatarResetSelfSkeleton : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
@@ -10228,6 +10241,7 @@ void initialize_menus()
     view_listener_t::addMenu(new LLAvatarResetSkeleton(), "Avatar.ResetSkeleton");
     view_listener_t::addMenu(new LLAvatarEnableResetSkeleton(), "Avatar.EnableResetSkeleton");
     view_listener_t::addMenu(new LLAvatarResetSkeletonAndAnimations(), "Avatar.ResetSkeletonAndAnimations");
+    view_listener_t::addMenu(new LLAvatarRequestAppearance(), "Avatar.RequestAppearance");
     view_listener_t::addMenu(new LLAvatarResetSelfSkeleton(), "Avatar.ResetSelfSkeleton");
     view_listener_t::addMenu(new LLAvatarResetSelfSkeletonAndAnimations(), "Avatar.ResetSelfSkeletonAndAnimations");
 
@@ -10357,7 +10371,7 @@ void initialize_menus()
     view_listener_t::addMenu(new LLShowSidetrayPanel(), "ShowSidetrayPanel");
     view_listener_t::addMenu(new LLSidetrayPanelVisible(), "SidetrayPanelVisible");
     view_listener_t::addMenu(new LLSomethingSelected(), "SomethingSelected");
-    view_listener_t::addMenu(new LLSomethingSelectedNoHUD(), "SomethingSelectedNoHUD");
+    view_listener_t::addMenu(new LLSomethingSelectedNoHUD(), "Tools.SomethingSelectedNoHUD"); // [S24] the name the menus use
     view_listener_t::addMenu(new LLEditableSelected(), "EditableSelected");
     view_listener_t::addMenu(new LLEditableSelectedMono(), "EditableSelectedMono");
     view_listener_t::addMenu(new LLEditableSelectedLua(), "EditableSelectedLua");

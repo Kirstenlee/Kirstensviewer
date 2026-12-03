@@ -435,12 +435,13 @@ static const LLConstellationStar kBigDipperStars[] = {
     { 0.10f, 0.10f, 0.55f}, { 0.60f, 0.35f, 0.60f}, { 1.00f, 0.15f, 0.70f}
 };
 static const LLConstellationStar kOrionStars[] = {
+    // Northern-sky view (x is toward the viewer's left): the eastern side, Betelgeuse / Alnitak / Saiph, is on the left
     // shoulders: Betelgeuse (red supergiant), Bellatrix (blue-white giant)
-    {-0.50f, 0.80f, 0.03f}, { 0.50f, 0.75f, 0.80f},
-    // belt: Mintaka/Alnilam/Alnitak, all hot blue-white O/B stars
-    {-0.20f, 0.10f, 0.78f}, { 0.00f, 0.05f, 0.78f}, { 0.20f, 0.00f, 0.78f},
-    // feet: Saiph (blue-white B), Rigel (blue supergiant, brightest in Orion)
-    {-0.45f,-0.80f, 0.85f}, { 0.50f,-0.75f, 0.90f}
+    { 0.50f, 0.80f, 0.03f}, {-0.50f, 0.75f, 0.80f},
+    // belt: Alnitak (east end, lowest), Alnilam, Mintaka (west end), all hot blue-white O/B stars
+    { 0.20f, 0.00f, 0.78f}, { 0.00f, 0.05f, 0.78f}, {-0.20f, 0.10f, 0.78f},
+    // feet: Saiph (blue-white B, east), Rigel (blue supergiant, brightest in Orion, west)
+    { 0.45f,-0.80f, 0.85f}, {-0.50f,-0.75f, 0.90f}
 };
 static const LLConstellationStar kCassiopeiaStars[] = {
     // Shedar (orange K giant), Caph/Ruchbah (white F/A), Gamma Cas/Segin (blue-white B)
@@ -448,7 +449,8 @@ static const LLConstellationStar kCassiopeiaStars[] = {
 };
 static const LLConstellationStar kSouthernCrossStars[] = {
     // Gacrux (red giant, notable exception in an otherwise blue-white cross), Acrux/Mimosa/Delta Crucis (blue-white B)
-    { 0.00f, 1.00f, 0.08f}, { 0.00f,-1.00f, 0.80f}, {-0.70f,-0.10f, 0.85f}, { 0.60f, 0.20f, 0.75f}, { 0.05f, 0.05f, 0.50f}
+    // Mimosa is the east (left) arm and Delta Crucis the west (right) arm; x is toward the viewer's left
+    { 0.00f, 1.00f, 0.08f}, { 0.00f,-1.00f, 0.80f}, { 0.70f,-0.10f, 0.85f}, {-0.60f, 0.20f, 0.75f}, { 0.05f, 0.05f, 0.50f}
 };
 static const LLConstellationStar kScorpiusStars[] = {
     // Antares (red supergiant, the scorpion's "heart"), rest of the curving tail is hot blue-white

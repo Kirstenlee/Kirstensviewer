@@ -1105,7 +1105,7 @@ void LLViewerObjectList::update(LLAgent& agent)
 		// merged into one wave later once proven safe in real play. Only the bare
 		// updateCharacter() call runs on a worker - idleUpdatePreamble()/idleUpdateRest() both
 		// stay serial, on the main thread, exactly as scoped in llvoavatar.h's comment.
-		static LLCachedControl<bool> parallel_avatar_character(gSavedSettings, "RenderParallelAvatarCharacter", false);
+		static LLCachedControl<bool> parallel_avatar_character(gSavedSettings, "RenderParallelAvatarCharacter", true);
 		// U8, not bool - std::vector<bool> is bit-packed and has no .data()/contiguous
 		// bool* storage, which the chunked worker writes below need.
 		static std::vector<U8> avatar_detailed_update;

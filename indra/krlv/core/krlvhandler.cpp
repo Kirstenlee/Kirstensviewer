@@ -50,12 +50,36 @@
 #include "krlvbehaviours.h"
 #include "krlvpersist.h"
 #include "krlvintegrity.h"
+#include "krlvowners.h"
 #include "lltimer.h"
 
 namespace
 {
     // Wait between requests for the "#RLV" folder while it is not yet found.
     constexpr F64 KRLV_SHARED_ROOT_RETRY_SECONDS = 30.0;
+
+    // [S24] True when `ownerId` is on the signed owner list. A missing, unsigned or
+    // tampered file loads nothing, and a null owner (group-owned) never matches.
+    bool ownerIsNominated(const LLUUID& ownerId)
+    {
+        if (ownerId.isNull())
+        {
+            return false;
+        }
+        std::vector<KRlv::KRlvOwner> owners;
+        if (!KRlv::loadOwners(owners))
+        {
+            return false;
+        }
+        for (const KRlv::KRlvOwner& owner : owners)
+        {
+            if (LLUUID(owner.uuid) == ownerId)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 }
 
 extern LLControlGroup gSavedSettings;
@@ -234,32 +258,39 @@ bool KRlvHandler::isKnownCommandName(const std::string& behaviour) const
     return false;
 }
 
-bool KRlvHandler::processInboundChat(const std::string& message, const LLUUID& sourceId, const LLUUID& ownerId)
+bool KRlvHandler::processInboundChat(const std::string& message, const LLUUID& sourceId, const LLUUID& ownerId, bool ownObject)
 {
     if (!isEnabled())
     {
         return false;
     }
 
-    // A command line needs every comma-separated piece to be a command with a known name.
+    // [S24] A command line starts with '@' and has at least one well-formed piece with a
+    // known name. Only those pieces run; unknown or malformed pieces are ignored (spec).
     // Anything else (e.g. "Welcome, @everyone") is ordinary chat and is not handled here.
     std::vector<KRlvCommand> commands = KRlv::parseMessage(message);
+    commands.erase(std::remove_if(commands.begin(), commands.end(),
+        [this](const KRlvCommand& cmd) { return !isKnownCommandName(cmd.behaviour); }),
+        commands.end());
     if (commands.empty())
     {
         return false;
-    }
-    for (const KRlvCommand& cmd : commands)
-    {
-        if (!isKnownCommandName(cmd.behaviour))
-        {
-            return false;
-        }
     }
 
     // Object lists decide per source object, so one check covers the whole message.
     // Refused the same way as a blacklisted command: logged, then invisible in chat.
     std::string objectReason;
-    if (!KRlv::objectAllowed(mObjectLists, sourceId, ownerId, objectReason))
+    bool objectOk = KRlv::objectAllowed(mObjectLists, sourceId, ownerId, objectReason);
+    // [S24] Open mode: obeyed only from the user's own objects, whitelisted objects, or
+    // objects owned by a nominated owner. The owner file is read last, so only for strangers.
+    if (objectOk && mObjectLists.mode == KRlv::KRlvObjectMode::Open && !ownObject
+        && !KRlv::objectListed(mObjectLists.whitelist, sourceId, ownerId)
+        && !ownerIsNominated(ownerId))
+    {
+        objectOk = false;
+        objectReason = "refused: object not permitted";
+    }
+    if (!objectOk)
     {
         for (const KRlvCommand& cmd : commands)
         {

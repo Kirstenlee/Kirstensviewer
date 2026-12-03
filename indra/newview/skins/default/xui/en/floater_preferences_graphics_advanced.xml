@@ -86,9 +86,6 @@
     show_text="false"
     top_delta="16"
     width="300">
-    <slider.commit_callback
-      function="Pref.UpdateSliderText"
-      parameter="PostProcessText" />
   </slider>
   <text
     type="string"
@@ -299,9 +296,6 @@
     show_text="false"
     top_delta="16"
     width="300">
-    <slider.commit_callback
-      function="Pref.UpdateSliderText"
-      parameter="AvatarMeshDetailText" />
   </slider>
   <text
     type="string"
@@ -330,9 +324,6 @@
     show_text="false"
     top_delta="16"
     width="300">
-    <slider.commit_callback
-      function="Pref.UpdateSliderText"
-      parameter="AvatarPhysicsDetailText" />
   </slider>
   <text
     type="string"
@@ -495,9 +486,6 @@
     show_text="false"
     top_delta="16"
     width="300">
-    <slider.commit_callback
-      function="Pref.UpdateSliderText"
-      parameter="TerrainMeshDetailText" />
   </slider>
   <text
     type="string"
@@ -527,9 +515,6 @@
     show_text="false"
     top_delta="16"
     width="300">
-    <slider.commit_callback
-      function="Pref.UpdateSliderText"
-      parameter="TreeMeshDetailText" />
   </slider>
   <text
     type="string"
@@ -560,9 +545,6 @@
     show_text="false"
     top_delta="16"
     width="300">
-    <slider.commit_callback
-      function="Pref.UpdateSliderText"
-      parameter="ObjectMeshDetailText" />
   </slider>
   <text
     type="string"
@@ -590,9 +572,6 @@
     show_text="false"
     top_delta="16"
     width="300">
-    <slider.commit_callback
-   function="Pref.UpdateSliderText"
-      parameter="FlexibleMeshDetailText" />
   </slider>
   <text
     type="string"
@@ -671,9 +650,6 @@
     show_text="false"
     top_delta="22"
     width="260">
-    <slider.commit_callback
-      function="Pref.UpdateSliderText"
-      parameter="SkyMeshDetailText" />
   </slider>
   <text
     type="string"

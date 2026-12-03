@@ -224,7 +224,10 @@ bool Host::start(const Settings& s, Callbacks c)
         s_class = RegisterClassW(&wc);
     }
     // The control needs a parent HWND, but nothing is ever drawn to it and it is never shown.
-    m->hwnd = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"S24WebView2Host", L"", WS_POPUP, 0, 0, m->curW.load(), m->curH.load(),
+    // [S24] Far off-screen: the engine opens its own visible window over this one, and at 0,0 that window
+    // sat on the user's desktop and took its mouse clicks.
+    constexpr int kOffscreen = -32000;
+    m->hwnd = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"S24WebView2Host", L"", WS_POPUP, kOffscreen, kOffscreen, m->curW.load(), m->curH.load(),
                               nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
     if (!m->hwnd)
     {
@@ -241,7 +244,8 @@ void Host::Impl::createEnvironment()
 {
     auto options = Microsoft::WRL::Make<CoreWebView2EnvironmentOptions>();
     std::wstring args = L"--autoplay-policy=no-user-gesture-required --disable-background-timer-throttling "
-                        L"--disable-renderer-backgrounding --disable-backgrounding-occluded-windows";
+                        L"--disable-renderer-backgrounding --disable-backgrounding-occluded-windows "
+                        L"--disable-features=CalculateNativeWinOcclusion"; // [S24] the host is off-screen: it must not count as hidden
     if (settings.disableGpu) args += L" --disable-gpu";
     if (!settings.proxyHostPort.empty()) args += L" --proxy-server=" + ToWide(settings.proxyHostPort);
     options->put_AdditionalBrowserArguments(args.c_str());

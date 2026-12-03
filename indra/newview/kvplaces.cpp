@@ -388,7 +388,7 @@ public:
 
 protected:
     friend class LLUICtrlFactory;
-    KVPlacesView(const Params& p) : LLView(p) { mParcelObs.v = this; mSelObs.v = this; }
+    KVPlacesView(const Params& p) : LLView(p) { mParcelObs.v = this; }
 
 private:
     // ---- data ----
@@ -442,11 +442,6 @@ private:
         void processParcelInfo(const LLParcelData& d) override { if (v) { v->onParcelData(d); } }
         void setParcelID(const LLUUID& id) override { if (v) { v->onParcelId(id); } }
         void setErrorStatus(S32 status, const std::string&) override { if (v) { v->onParcelError(status); } }
-    };
-    struct SelObs : public LLParcelObserver
-    {
-        KVPlacesView* v = nullptr;
-        void changed() override {}
     };
     void beginProfile(S32 kind);
     void endProfileObservers();
@@ -528,7 +523,9 @@ private:
     std::string mEditNotes;
     LLUUID mEditFolder;
     std::vector<std::pair<LLUUID, std::string>> mFolderChoices;
-    bool mProfSelecting = false;
+    // [S24] the parcel the about-here page last asked the server about
+    LLUUID mHereRegion;
+    S32 mHereParcel = -1;
     F64 mCovenantAskedAt = -100.0;
     LLUUID mCovenantRegion;
     LLRect mNameRect;
@@ -536,7 +533,6 @@ private:
     bool mEditorsWanted = false;
     LLUUID mEditorsFor;
     ParcelObs mParcelObs;
-    SelObs mSelObs;
 
     TextList mText;
     LLColor4 mA, mB;
@@ -1706,13 +1702,8 @@ void KVPlacesView::endProfileObservers()
         if (LLRemoteParcelInfoProcessor::instanceExists()) { LLRemoteParcelInfoProcessor::getInstance()->removeObserver(mObservedParcel, &mParcelObs); }
         mObservedParcel.setNull();
     }
-    if (LLViewerParcelMgr::instanceExists())
-    {
-        LLViewerParcelMgr::getInstance()->removeObserver(&mSelObs);
-        // the land selection that was made to read the parcel's traffic goes away with the page
-        if (mProfSelecting && !LLViewerParcelMgr::getInstance()->selectionEmpty()) { LLViewerParcelMgr::getInstance()->deselectUnused(); }
-    }
-    mProfSelecting = false;
+    mHereRegion.setNull();
+    mHereParcel = -1;
 }
 
 // a fresh page: nothing of the last one is kept
@@ -1898,10 +1889,6 @@ void KVPlacesView::openProfile(const LLSD& params)
         beginProfile(PK_HERE);
         mProfPos = gAgent.getPositionGlobal();
         mProfHavePos = true;
-        // reading the parcel's traffic needs the land selected, as the classic window did
-        LLViewerParcelMgr::getInstance()->addObserver(&mSelObs);
-        LLViewerParcelMgr::getInstance()->selectParcelAt(mProfPos);
-        mProfSelecting = true;
         return;
     }
     if (type == "landmark")
@@ -2006,16 +1993,21 @@ bool KVPlacesView::buildHere(PD& d)
     d.owner = d.ownerPublic ? kvtr("Public") : ownerText(d.ownerId, d.ownerIsGroup);
     d.group = parcel->getGroupID().isNull() ? kvtr("(none)") : ownerText(parcel->getGroupID(), true);
     d.area = llformat("%d m2", parcel->getArea());
-    d.traffic = "...";
-    LLParcelSelectionHandle sel = vpm->getFloatingParcelSelection();
-    if (sel.notNull() && sel->getParcel() && vpm->getSelectionRegion() == region && sel->getParcel()->getLocalID() == parcel->getLocalID())
+    // [S24] traffic comes from a parcel info request: selecting the land would draw its boundary in the world
+    if (region->getRegionID() != mHereRegion || parcel->getLocalID() != mHereParcel)
     {
-        S32 area = 0, claim = 0, rent = 0;
-        bool for_sale = false;
-        F32 dwell = 0.f;
-        vpm->getDisplayInfo(&area, &claim, &rent, &for_sale, &dwell);
-        d.traffic = llformat("%.0f", dwell);
+        mHereRegion = region->getRegionID();
+        mHereParcel = parcel->getLocalID();
+        if (mObservedParcel.notNull())
+        {
+            LLRemoteParcelInfoProcessor::getInstance()->removeObserver(mObservedParcel, &mParcelObs);
+            mObservedParcel.setNull();
+        }
+        mProfParcelId.setNull();
+        mHaveRemote = false;
+        requestRegionParcel(mHereRegion, mProfPos);
     }
+    d.traffic = mHaveRemote ? llformat("%.0f", mRemote.dwell) : std::string("...");
     const S32 primitives = llmin(ll_round(parcel->getMaxPrimCapacity() * parcel->getParcelPrimBonus()), (S32)region->getMaxTasks());
     d.prims = kvtrf("[AVAILABLE] available, [ALLOCATED] allocated", { { "[AVAILABLE]", llformat("%d", primitives) }, { "[ALLOCATED]", llformat("%d", parcel->getPrimCount()) } });
     d.scripts = parcel->getAllowOtherScripts() ? kvtr("All residents") : (parcel->getAllowGroupScripts() ? kvtr("Group") : kvtr("Off"));

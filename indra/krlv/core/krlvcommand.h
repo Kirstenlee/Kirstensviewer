@@ -75,10 +75,10 @@ namespace KRlv
     // silently ignored, not an error reply).
     std::optional<KRlvCommand> parseCommand(std::string_view token);
 
-    // A chat message from an object can carry several "@a=y,@b=n" commands
-    // separated by commas. Returns every piece parsed, or an empty vector if
-    // ANY piece is not a command, so ordinary chat containing '@' is never
-    // mistaken for a command line.
+    // A chat message from an object can carry several commands separated by
+    // commas after one leading '@', "@a=y,b=n". Returns the well-formed pieces
+    // in order, skipping malformed or empty ones (a repeated '@' is malformed).
+    // Empty if the message does not start with '@'.
     std::vector<KRlvCommand> parseMessage(std::string_view message);
 }
 

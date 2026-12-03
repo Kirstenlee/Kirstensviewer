@@ -1935,6 +1935,11 @@ void LLViewerWindow::handleDataCopy(LLWindow* window, S32 data_type, void* data)
 	case SLURL_MESSAGE_TYPE:
 		// received URL
 		std::string url = (const char*)data;
+		if (LLPanelLogin::takeExternalLoginLocation(url))
+		{
+			mWindow->bringToFront();
+			break;
+		}
 		LLMediaCtrl* web = NULL;
 		const bool trusted_browser = false;
 		// don't treat slapps coming from external browsers as "clicks" as this would bypass throttling
@@ -4101,7 +4106,11 @@ void LLViewerWindow::updateLayout()
 				&& LLToolMgr::getInstance()->getCurrentToolset()->isShowFloaterTools()))                                      // [S24] and it stays up while dragging
 		{
 			// Force floater tools to be visible (unless minimized)
-			if (!LLFloater::isVisible(gFloaterTools))
+			// [S24] but never open it while a tool holds the mouse: a touch is a short grab. One
+			// already open stays up while dragging.
+			const LLMouseHandler* captor = gFocusMgr.getMouseCapture();
+			const bool tool_holds_mouse = captor && !dynamic_cast<const LLView*>(captor);
+			if (!LLFloater::isVisible(gFloaterTools) && !tool_holds_mouse)
 			{
 				gFloaterTools->openFloater();
 			}

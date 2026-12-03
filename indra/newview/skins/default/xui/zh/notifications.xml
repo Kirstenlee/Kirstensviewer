@@ -4740,4 +4740,12 @@ RAM 快取設定需重新啟動瀏覽器才會生效。
 請查看記錄檔中的 "ARES FACTORY RESET" 訊息。
 
 下次啟動將是完全乾淨的首次執行狀態。
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+目的地已設定在登入畫面上：
+
+[LOCATION]
+
+準備好後請按「登入」。
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

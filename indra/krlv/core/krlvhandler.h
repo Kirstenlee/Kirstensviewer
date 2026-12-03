@@ -391,7 +391,10 @@ public:
     // least in part) a KRLV command and should NOT be shown as ordinary
     // chat - matches RLVa's own "commands are invisible to the user"
     // behaviour.
-    bool processInboundChat(const std::string& message, const LLUUID& sourceId, const LLUUID& ownerId);
+    // [S24] `ownObject`: the line came from one of the user's own objects (owner-say).
+    // Otherwise, in open mode, only whitelisted objects and objects owned by a nominated
+    // owner are obeyed; other lines are refused and logged.
+    bool processInboundChat(const std::string& message, const LLUUID& sourceId, const LLUUID& ownerId, bool ownObject);
 
     // KRLV: a SMALL, separate family from the chat-form commands above -
     // the spec's own "manual" commands (@version, @getblacklist) that

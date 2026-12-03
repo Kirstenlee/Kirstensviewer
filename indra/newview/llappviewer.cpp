@@ -385,7 +385,8 @@ const std::string LOGOUT_MARKER_FILE_NAME("KirstensS24.logout_marker");
 static std::string gLaunchFileOnQuit;
 
 // Used on Win32 for other apps to identify our window (eg, win_setup)
-const char* const VIEWER_WINDOW_CLASSNAME = "Second Life";
+// [S24] must match LLAppViewerWin32::sWindowClass: a link given to a new copy is passed to the window of this class
+const char* const VIEWER_WINDOW_CLASSNAME = "Kirstens S24";
 
 //----------------------------------------------------------------------------
 

@@ -6,6 +6,7 @@
 #include "hbxxh.h"
 #include "lluuid.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <d3dcompiler.h>
 #include <d3d11shader.h>
@@ -255,7 +256,30 @@ namespace
         }
     }
 
-    // Tries the disk cache first (if eligible); returns the compiled/loaded
+    // [S24] The user's cache first, then the read-only set shipped in app_settings/shader_cache (D3DCompile output,
+    // which does not depend on the graphics hardware). Same file names: a shader whose text differs finds neither.
+    // The name does not cover compiler flags, so the shipped set is regenerated for every release.
+    bool loadCachedOrShippedBlob(const std::string& user_path, std::vector<uint8_t>& out)
+    {
+        if (loadCachedBlob(user_path, out) && !out.empty())
+        {
+            return true;
+        }
+        const std::string shipped = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "shader_cache", gDirUtilp->getBaseFileName(user_path));
+        if (loadCachedBlob(shipped, out) && !out.empty())
+        {
+            // one line per run: LL_WARNS_ONCE repeats at counts 10/50/100/..., a flood for a per-shader event
+            static std::atomic<bool> reported(false);
+            if (!reported.exchange(true))
+            {
+                LL_WARNS("ShaderCache") << "S24: using the shipped compiled shaders" << LL_ENDL;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    // Tries the disk caches first (if eligible); returns the compiled/loaded
     // blob, or nullptr on outright failure. *used_cache tells the caller
     // whether to fall back to a real compile if CreateVertexShader/
     // CreatePixelShader ends up rejecting this blob (a truncated file from a
@@ -269,7 +293,7 @@ namespace
         {
             *out_cache_path = dxShaderCachePath(source, target);
             std::vector<uint8_t> bytes;
-            if (loadCachedBlob(*out_cache_path, bytes) && !bytes.empty())
+            if (loadCachedOrShippedBlob(*out_cache_path, bytes))
             {
                 ID3DBlob* blob = nullptr;
                 if (SUCCEEDED(D3DCreateBlob(bytes.size(), &blob)))

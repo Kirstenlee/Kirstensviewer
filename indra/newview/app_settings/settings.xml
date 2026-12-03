@@ -1655,7 +1655,7 @@
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>4.0</real>
+    <real>9.0</real>
   </map>
   <key>CameraPreset</key>
   <map>
@@ -2691,7 +2691,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>DisableCrashLogger</key>
   <map>
@@ -4484,7 +4484,7 @@
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>0.95</real>
+    <real>0.80</real>
   </map>
   <key>IndirectMaxComplexity</key>
   <map>
@@ -10220,13 +10220,13 @@
   <key>PluginDisableGPU</key>
   <map>
     <key>Comment</key>
-    <string>S24 - disables CEF's GPU process for every CEF/Dullahan browser instance, dropping one subprocess per instance. Viewer web UI (profile/search/marketplace/help, media-on-a-prim web pages) is not GPU-compositing-dependent. On by default - takes effect for newly-created media instances.</string>
+    <string>S24 - disables CEF's GPU process for every CEF/Dullahan browser instance, dropping one subprocess per instance. Viewer web UI (profile/search/marketplace/help, media-on-a-prim web pages) is not GPU-compositing-dependent. Off by default - takes effect for newly-created media instances.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>1</integer>
+    <integer>0</integer>
   </map>
   <key>PluginInstancesCPULimit</key>
   <map>
@@ -10292,7 +10292,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>PoolSizeAIS</key>
   <map>
@@ -10721,7 +10721,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>QAModeEventHostPort</key>
   <map>
@@ -11293,7 +11293,7 @@
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>0.4</real>
+    <real>0.7</real>
   </map>
   <key>RenderCPUBasis</key>
   <map>
@@ -11414,7 +11414,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>RenderConstellationLines</key>
   <map>
@@ -11525,17 +11525,6 @@
     <string>F32</string>
     <key>Value</key>
     <real>0.1</real>
-  </map>
-  <key>RenderDefaultProbeFadeWeight</key>
-  <map>
-    <key>Comment</key>
-    <string>Fraction of the way the default/sky probe moves toward each new capture per update cycle - 1.0 snaps instantly, lower smooths out the pop as sky/clouds change (S24 Runtime Tweak)</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.35</real>
   </map>
   <key>RenderDefaultProbeUpdatePeriod</key>
   <map>
@@ -12558,7 +12547,7 @@
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>1.0</real>
+    <real>2.0</real>
   </map>
   <key>RenderNormalMapScale</key>
   <map>
@@ -12596,13 +12585,13 @@
   <key>RenderParallelAvatarCharacter</key>
   <map>
     <key>Comment</key>
-    <string>S24 (DX_RENDER): dispatch ordinary (non-self, non-control) avatars' updateCharacter() calls across the DXPool worker threads instead of the main thread, Task #283 Phase 2. Off by default - experimental.</string>
+    <string>S24 (DX_RENDER): dispatch ordinary (non-self, non-control) avatars' updateCharacter() calls across the DXPool worker threads instead of the main thread, Task #283 Phase 2.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>RenderParcelSelection</key>
   <map>
@@ -13003,13 +12992,13 @@
   <key>RenderReflectionProbeLevel</key>
   <map>
     <key>Comment</key>
-    <string>Reflection probes control.  0 - disable (one probe to rule them all), 1 - manual probes only, 2 - manual + terrain/water, 3 - Manual + Terrain/water + objects.  Default 2 (manual + terrain/water) is a fair middle ground for new users.</string>
+    <string>Reflection probes control.  0 - disable (one probe to rule them all), 1 - manual probes only, 2 - manual + terrain/water, 3 - Manual + Terrain/water + objects.  Default 0 is a safe starting point.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
     <string>S32</string>
     <key>Value</key>
-    <integer>2</integer>
+    <integer>0</integer>
   </map>
   <key>RenderReflectionProbeMaxLocalLightAmbiance</key>
   <map>
@@ -13559,7 +13548,7 @@
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>4.0</real>
+    <real>20.0</real>
   </map>
   <key>RenderShootingStars</key>
   <map>
@@ -13966,7 +13955,7 @@
     <key>Type</key>
     <string>U32</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>4</integer>
   </map>
   <key>RenderTrackerBeacon</key>
   <map>
@@ -14285,7 +14274,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>1</integer>
+    <integer>0</integer>
   </map>
   <key>RenderVolumeLODFactor</key>
   <map>
@@ -16978,7 +16967,7 @@
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>3000.0</real>
+    <real>10000.0</real>
   </map>
   <key>TipToastMessageLineCount</key>
   <map>
@@ -18188,7 +18177,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>UseAltKeyForMenus</key>
   <map>
@@ -18265,7 +18254,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>UseDefaultColorPicker</key>
   <map>
@@ -18870,7 +18859,7 @@
     <key>Type</key>
     <string>U32</string>
     <key>Value</key>
-    <integer>4</integer>
+    <integer>2</integer>
   </map>
   <key>VoiceOutputAudioDevice</key>
   <map>
@@ -19200,7 +19189,7 @@
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>0.40000000596</real>
+    <real>1.0</real>
   </map>
 <key>always_showable_floaters</key>
   <map>

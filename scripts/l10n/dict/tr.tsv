@@ -903,7 +903,7 @@ VRAM Soft Pressure Fraction		VRAM yumuşak baskı oranı
 Min Free RAM Threshold (MB)		En az boş RAM eşiği (MB)
 Frames Non-Visible Objects Cached		Görünmeyen nesnelerin önbellek karesi
 Threaded Avatar Motion		Çok iş parçacıklı avatar hareketi
-Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Sıradan (kendiniz ve animesh dışındaki) avatarların animasyon/hareket harmanlamasını ana iş parçacığı yerine işçi iş parçacıklarına dağıtır. Varsayılan olarak kapalı. Yeniden başlatma gerekmez.
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed.		Sıradan (kendiniz ve animesh dışındaki) avatarların animasyon/hareket harmanlamasını ana iş parçacığı yerine işçi iş parçacıklarına dağıtır. Yeniden başlatma gerekmez.
 Enable KVRAM Cache		KVRAM önbelleğini etkinleştir
 Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		GPU'dan alınan doku verisi için RAM arabelleği etkinleştirir (dokular yeniden istendiğinde disk G/Ç'yi azaltır)
 RAM Budget (User Control)		RAM bütçesi (kullanıcı denetimi)

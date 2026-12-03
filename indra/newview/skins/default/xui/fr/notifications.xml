@@ -3412,4 +3412,12 @@ Pendant la fermeture, la sentinelle Ares va :
 Recherchez les messages « ARES FACTORY RESET » dans le fichier journal.
 
 Le prochain lancement sera une première utilisation entièrement vierge.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Votre destination a été indiquée sur l’écran de connexion :
+
+[LOCATION]
+
+Cliquez sur Connexion quand vous êtes prêt.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

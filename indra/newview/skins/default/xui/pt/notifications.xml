@@ -3401,4 +3401,12 @@ Durante o encerramento, o sentinela Ares vai:
 Procure as mensagens "ARES FACTORY RESET" no arquivo de registro.
 
 A próxima execução será uma primeira utilização totalmente limpa.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Seu destino foi definido na tela de login:
+
+[LOCATION]
+
+Clique em Entrar quando quiser.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

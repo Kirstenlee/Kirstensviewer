@@ -4760,4 +4760,12 @@ Kapatma sırasında Ares nöbetçisi:
 "ARES FACTORY RESET" iletileri için günlük dosyasını kontrol edin.
 
 Bir sonraki açılış tamamen temiz bir ilk çalıştırma deneyimi olacak.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Hedefiniz giriş ekranında ayarlandı:
+
+[LOCATION]
+
+Hazır olduğunuzda Oturum Aç düğmesine basın.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

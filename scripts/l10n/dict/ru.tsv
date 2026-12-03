@@ -903,7 +903,7 @@ VRAM Soft Pressure Fraction		Доля мягкого давления на VRAM
 Min Free RAM Threshold (MB)		Мин. порог свободной RAM (MB)
 Frames Non-Visible Objects Cached		Кадров в кэше для невидимых объектов
 Threaded Avatar Motion		Многопоточное движение аватаров
-Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Распределяет расчет анимации и смешивания движений обычных аватаров (не вашего и не animesh) по рабочим потокам вместо главного. Выключено по умолчанию. Перезапуск не нужен.
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed.		Распределяет расчет анимации и смешивания движений обычных аватаров (не вашего и не animesh) по рабочим потокам вместо главного. Перезапуск не нужен.
 Enable KVRAM Cache		Включить кэш KVRAM
 Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		Включить буфер в RAM для данных текстур, полученных от GPU (меньше обращений к диску при повторных запросах)
 RAM Budget (User Control)		Объем RAM (задает пользователь)

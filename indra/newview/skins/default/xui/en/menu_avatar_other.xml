@@ -56,6 +56,13 @@
         function="Avatar.ResetSkeletonAndAnimations" />
   </menu_item_call>
 
+  <menu_item_call label="Re-request Appearance"
+       layout="topleft"
+       name="Request Appearance">
+       <menu_item_call.on_click
+        function="Avatar.RequestAppearance" />
+  </menu_item_call>
+
    <menu_item_separator />
    
      <menu_item_call

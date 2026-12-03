@@ -241,7 +241,7 @@ F32 LLViewerThrottle::getMaxBandwidthKbps()
     // the user setting is floored at 100 Kbps; MAX_BANDWIDTH is the file-scope cap
     constexpr F32 MIN_USER_BANDWIDTH = 100.0f;
 
-    static LLCachedControl<F32> bandwidth(gSavedSettings, "ThrottleBandwidthKBPS", 3000.0);
+    static LLCachedControl<F32> bandwidth(gSavedSettings, "ThrottleBandwidthKBPS", 10000.0);
     return llclamp(bandwidth(), MIN_USER_BANDWIDTH, MAX_BANDWIDTH);
 }
 

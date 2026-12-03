@@ -77,6 +77,8 @@ public:
     static bool areCredentialFieldsDirty();
     static void setLocation(const LLSLURL& slurl);
     static void autologinToLocation(const LLSLURL& slurl);
+    // [S24] outside link at the login screen: sets the destination only, never logs in
+    static bool takeExternalLoginLocation(const std::string& url);
 
     /// Call when preferences that control visibility may have changed
     static void updateLocationSelectorsVisibility();

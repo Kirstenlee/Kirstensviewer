@@ -635,7 +635,7 @@ void KVLoginLive::draw(const LLRect& strip, const LLRect& notices, S32 notice_ro
         return;
     }
 
-    static LLCachedControl<bool> h24(gSavedSettings, "Use24HourClock", false);
+    static LLCachedControl<bool> h24(gSavedSettings, "Use24HourClock", true);
     const F64 now = LLTimer::getElapsedSeconds();
     const bool fresh = sFeedGot > 0.0 && now - sFeedGot < STALE_SECONDS;
     Layout& l = sLayout;

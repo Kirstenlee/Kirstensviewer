@@ -1075,22 +1075,12 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
             gDXDevice.getContext()->RSSetViewports(1, &vp);
         }
         static LLStaticHashedString sSourceIdx("sourceIdx");
-        static LLStaticHashedString sDestIdx("destIdx");
-        static LLStaticHashedString sFadeWeight("fadeWeight");
-
-        // S24: cross-fade the default/master probe's periodic re-capture into its live slice
-        // instead of a hard replace - see radianceGenF.hlsl/irradianceGenF.hlsl. Every other
-        // probe keeps the old instant-replace behaviour (fadeWeight 1.0).
-        static LLCachedControl<F32> default_probe_fade_weight(gSavedSettings, "RenderDefaultProbeFadeWeight", 0.35f);
-        const F32 fade_weight = (probe == mDefaultProbe) ? llclamp((F32)default_probe_fade_weight, 0.f, 1.f) : 1.f;
 
         // S24: the generic (non-realtime) path writes its generated result to the PENDING slot,
         // not the probe's live slot - doProbeUpdate() bulk-copies pending->live atomically once
         // both this pass and the matching irradiance/radiance pass have fully finished, so a
         // sampler never sees a torn mix mid-capture (see LLProbeCubeStore's slot-layout comment).
-        // sDestIdx (below) stays probe->mCubeIndex unchanged either way - the generator shader's
-        // cross-fade still needs to read the real live content, only the C++-side copy
-        // DESTINATION moves. The realtime/master paths keep writing straight to the live slot,
+        // The realtime/master paths keep writing straight to the live slot,
         // unchanged - their own capture is already atomic or tracked separately.
         const U32 radiance_dest = mRealtimeUpdate ? (U32)probe->mCubeIndex : mCubes.radiancePendingIndex();
         const U32 irradiance_dest = mRealtimeUpdate ? (U32)probe->mCubeIndex : mCubes.irradiancePendingIndex();
@@ -1105,8 +1095,6 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
             S32 channel = gRadianceGenProgram.enableTexture(LLShaderMgr::REFLECTION_PROBES, LLTexUnit::TT_CUBE_MAP_ARRAY);
             bindRadiance(channel);
             gRadianceGenProgram.uniform1i(sSourceIdx, sourceIdx);
-            gRadianceGenProgram.uniform1i(sDestIdx, probe->mCubeIndex);
-            gRadianceGenProgram.uniform1f(sFadeWeight, fade_weight);
             gRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
             gRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_STRENGTH, 1.f);
 
@@ -1167,8 +1155,6 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
             bindRadiance(channel);
 
             gIrradianceGenProgram.uniform1i(sSourceIdx, sourceIdx);
-            gIrradianceGenProgram.uniform1i(sDestIdx, probe->mCubeIndex);
-            gIrradianceGenProgram.uniform1f(sFadeWeight, fade_weight);
             gIrradianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
             // Source face width for the sample LOD. Must match the scratch cube, not a fixed size.
             static LLStaticHashedString sIrrWidth("u_width");

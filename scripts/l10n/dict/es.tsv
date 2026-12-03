@@ -903,7 +903,7 @@ VRAM Soft Pressure Fraction		Fracción de presión suave de VRAM
 Min Free RAM Threshold (MB)		Umbral de RAM libre mínima (MB)
 Frames Non-Visible Objects Cached		Fotogramas en caché de objetos no visibles
 Threaded Avatar Motion		Movimiento multihilo
-Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Reparte la mezcla de animación/movimiento de los avatares corrientes (que no son el tuyo ni animesh) entre hilos de trabajo en vez del hilo principal. Desactivado por defecto. No requiere reiniciar.
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed.		Reparte la mezcla de animación/movimiento de los avatares corrientes (que no son el tuyo ni animesh) entre hilos de trabajo en vez del hilo principal. No requiere reiniciar.
 Enable KVRAM Cache		Activar caché KVRAM
 Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		Activa un búfer en RAM para los datos de textura recibidos de la GPU (reduce la E/S de disco al volver a pedir texturas)
 RAM Budget (User Control)		Presupuesto de RAM (usuario)

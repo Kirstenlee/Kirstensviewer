@@ -2435,7 +2435,7 @@
   <word en="Min Free RAM Threshold (MB)" to="Umbral de RAM libre mínima (MB)" />
   <word en="Frames Non-Visible Objects Cached" to="Fotogramas en caché de objetos no visibles" />
   <word en="Threaded Avatar Motion" to="Movimiento multihilo" />
-  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed." to="Reparte la mezcla de animación/movimiento de los avatares corrientes (que no son el tuyo ni animesh) entre hilos de trabajo en vez del hilo principal. Desactivado por defecto. No requiere reiniciar." />
+  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed." to="Reparte la mezcla de animación/movimiento de los avatares corrientes (que no son el tuyo ni animesh) entre hilos de trabajo en vez del hilo principal. No requiere reiniciar." />
   <word en="Enable KVRAM Cache" to="Activar caché KVRAM" />
   <word en="Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)" to="Activa un búfer en RAM para los datos de textura recibidos de la GPU (reduce la E/S de disco al volver a pedir texturas)" />
   <word en="RAM Budget (User Control)" to="Presupuesto de RAM (usuario)" />

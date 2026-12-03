@@ -106,12 +106,17 @@ namespace KRlv
 
     std::vector<KRlvCommand> parseMessage(std::string_view message)
     {
-        // Every comma-separated piece must be a command: '@', a name of [A-Za-z0-9_]
-        // (case-insensitive, so setting names such as setdebug_RenderDeferred work),
-        // then end of piece, ':' or '='. Pieces are not trimmed. One failing piece
-        // makes the whole message a non-command, so an empty result is returned.
+        // [S24] "@cmd1=n,cmd2=n", as the spec has it: one '@', at the start of the message. A
+        // well-formed piece is a name of [A-Za-z0-9_] (case-insensitive, so setting names such
+        // as setdebug_RenderDeferred work), then end of piece, ':' or '='. Pieces are not
+        // trimmed. Malformed or empty pieces, including a later one with its own '@' (an error
+        // in the spec), are skipped; the rest are returned in message order.
         std::vector<KRlvCommand> out;
-        size_t pos = 0;
+        if (message.empty() || message.front() != '@')
+        {
+            return out;
+        }
+        size_t pos = 1;
         while (true)
         {
             const size_t comma = message.find(',', pos);
@@ -119,25 +124,18 @@ namespace KRlv
                 ? message.substr(pos)
                 : message.substr(pos, comma - pos);
 
-            if (piece.size() < 2 || piece.front() != '@')
-            {
-                return {};
-            }
-            size_t nameEnd = 1;
+            size_t nameEnd = 0;
             while (nameEnd < piece.size() && isNameChar(piece[nameEnd]))
             {
                 ++nameEnd;
             }
-            if (nameEnd == 1 || (nameEnd < piece.size() && piece[nameEnd] != ':' && piece[nameEnd] != '='))
+            if (nameEnd > 0 && (nameEnd == piece.size() || piece[nameEnd] == ':' || piece[nameEnd] == '='))
             {
-                return {};
+                if (auto cmd = parseCommand(piece))
+                {
+                    out.push_back(std::move(*cmd));
+                }
             }
-            auto cmd = parseCommand(piece.substr(1));
-            if (!cmd)
-            {
-                return {};
-            }
-            out.push_back(std::move(*cmd));
 
             if (comma == std::string_view::npos)
             {

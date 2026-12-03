@@ -903,7 +903,7 @@ VRAM Soft Pressure Fraction		VRAMソフト圧迫の割合
 Min Free RAM Threshold (MB)		最小空きRAMしきい値 (MB)
 Frames Non-Visible Objects Cached		非表示オブジェクト保持フレーム数
 Threaded Avatar Motion		アバター動作のマルチスレッド化
-Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		通常の（自分以外、アニメッシュ以外の）アバターのアニメーション／モーション合成を、メインスレッドではなくワーカースレッドに分散します。既定はオフ。再起動は不要です。
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed.		通常の（自分以外、アニメッシュ以外の）アバターのアニメーション／モーション合成を、メインスレッドではなくワーカースレッドに分散します。再起動は不要です。
 Enable KVRAM Cache		KVRAMキャッシュを有効化
 Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		GPUから受け取ったテクスチャデータのRAMバッファを有効にします（テクスチャ再要求時のディスクI/Oを削減）
 RAM Budget (User Control)		RAM割当量（ユーザー指定）

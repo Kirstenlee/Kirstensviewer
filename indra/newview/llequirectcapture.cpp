@@ -169,8 +169,10 @@ namespace
             return false;
         }
 
-        const U32 origW = gPipeline.mRT->deferredScreen.getWidth();
-        const U32 origH = gPipeline.mRT->deferredScreen.getHeight();
+        // [S24] the native size, not the render-scaled one: allocateScreenBuffer() applies RenderScalePercent itself,
+        // so restoring the scaled size shrank the view again with every capture
+        const U32 origW = gPipeline.mRT->width;
+        const U32 origH = gPipeline.mRT->height;
 
         if (!DXPipeline::allocateScreenBuffer(gPipeline, faceRes, faceRes))
         {

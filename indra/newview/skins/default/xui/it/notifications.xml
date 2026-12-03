@@ -3407,4 +3407,12 @@ Durante l'arresto, la sentinella Ares:
 Cerca nel file di log i messaggi "ARES FACTORY RESET".
 
 Il prossimo avvio sarà un'esperienza di primo utilizzo completamente pulita.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+La destinazione è stata impostata nella schermata di accesso:
+
+[LOCATION]
+
+Premi Accedi quando vuoi.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

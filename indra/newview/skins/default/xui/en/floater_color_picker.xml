@@ -132,7 +132,6 @@
      name="color_pipette"
      />
     <combo_box follows="left|top" layout="topleft" left="0" top="0" width="84" height="20"
-     control_name="CopyColorDestination"
      name="copy_color_combobox"
      >
         <combo_box.item

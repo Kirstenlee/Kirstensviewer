@@ -53,6 +53,8 @@
 #include <iomanip>
 #include <time.h>
 #include "llmachineid.h"
+#include "kvdpapi.h"
+#include <sstream>
 
 
 static const std::string DEFAULT_CREDENTIAL_STORAGE = "credential";
@@ -110,6 +112,292 @@ static void s24_ensureLegacyOpenSSLProvider()
     static OSSL_PROVIDER* default_provider = OSSL_PROVIDER_load(NULL, "default");
     (void)legacy_provider;
     (void)default_provider;
+}
+
+// [S24] Saved-login store, how it is keyed and opened.
+//
+// New stores are protected with Windows DPAPI: bound to the Windows user, and independent of the hardware and of the
+// network setup. If DPAPI cannot be used, AES-256-GCM keyed from the full MachineGuid is the fallback, and the old
+// adapter-based id (which follows the network adapters and was the only key before) is still tried when reading, so a
+// store written by an earlier build keeps opening. A store that cannot be opened at all is kept, not overwritten.
+static const U8 PROTECTED_DATA_VERSION_DPAPI = 3;      // 1 is the AES-GCM file above
+static const char* const UNREADABLE_STORE_SUFFIX = ".unreadable";
+
+namespace
+{
+    struct S24KeyCandidate
+    {
+        const char* source;
+        std::vector<unsigned char> material;
+    };
+
+    // A short one-way tag of key material for the log: two logs can be compared without the id itself being shown.
+    std::string s24_fingerprint(const std::vector<unsigned char>& material)
+    {
+        unsigned char digest[EVP_MAX_MD_SIZE];
+        unsigned int digest_len = 0;
+        if (EVP_Digest(material.data(), material.size(), digest, &digest_len, EVP_sha256(), NULL) != 1 || digest_len < 4)
+        {
+            return "?";
+        }
+        char hex[9];
+        snprintf(hex, sizeof(hex), "%02x%02x%02x%02x", digest[0], digest[1], digest[2], digest[3]);
+        return hex;
+    }
+
+    void s24_addKeyCandidate(std::vector<S24KeyCandidate>& list, const char* source, const unsigned char* data, size_t len)
+    {
+        if (!data || len == 0)
+        {
+            return;
+        }
+        std::vector<unsigned char> material(data, data + len);
+        for (const S24KeyCandidate& existing : list)
+        {
+            if (existing.material == material)
+            {
+                return; // the same key under another name
+            }
+        }
+        list.push_back({ source, std::move(material) });
+    }
+
+    // The keys a store may have been written with. The first is the one new data is written with when DPAPI is not usable.
+    void s24_buildKeyCandidates(std::vector<S24KeyCandidate>& list)
+    {
+        std::vector<unsigned char> stable;
+        if (LLMachineID::getStableKeyMaterial(stable))
+        {
+            s24_addKeyCandidate(list, "machine-guid", stable.data(), stable.size());
+        }
+        unsigned char id[MAC_ADDRESS_BYTES];
+        if (LLMachineID::getUniqueID(id, sizeof(id)))
+        {
+            s24_addKeyCandidate(list, "adapter-id", id, sizeof(id));
+        }
+        if (LLMachineID::getGuidDigest(id, sizeof(id)))
+        {
+            s24_addKeyCandidate(list, "guid-digest", id, sizeof(id));
+        }
+        if (LLMachineID::getLegacyID(id, sizeof(id)))
+        {
+            s24_addKeyCandidate(list, "legacy-id", id, sizeof(id));
+        }
+    }
+
+    // The auth tag proves the key, so a wrong key is always refused and trying several is safe.
+    bool s24_gcmDecrypt(const std::string& raw, const std::vector<unsigned char>& material, std::string& plain)
+    {
+        const size_t header_size = sizeof(PROTECTED_DATA_MAGIC) + 1;
+        const size_t min_size = header_size + STORE_SALT_SIZE + GCM_NONCE_SIZE + GCM_TAG_SIZE;
+        if (raw.size() < min_size)
+        {
+            return false;
+        }
+
+        const U8* salt = (const U8*)raw.data() + header_size;
+        const U8* nonce = salt + STORE_SALT_SIZE;
+        const U8* ciphertext = nonce + GCM_NONCE_SIZE;
+        const size_t ciphertext_len = raw.size() - min_size;
+        const U8* tag = (const U8*)raw.data() + raw.size() - GCM_TAG_SIZE;
+
+        unsigned char key[AES_KEY_SIZE];
+        if (!s24_deriveProtectedDataKey(salt, STORE_SALT_SIZE, material.data(), (int)material.size(), key, AES_KEY_SIZE))
+        {
+            return false;
+        }
+
+        EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();
+        std::vector<U8> decrypted(ciphertext_len + 16);
+        int decrypted_length = 0;
+        bool ok = ctx != NULL
+            && EVP_DecryptInit_ex(ctx, EVP_aes_256_gcm(), NULL, NULL, NULL) == 1
+            && EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, GCM_NONCE_SIZE, NULL) == 1
+            && EVP_DecryptInit_ex(ctx, NULL, NULL, key, nonce) == 1
+            && (ciphertext_len == 0 || EVP_DecryptUpdate(ctx, decrypted.data(), &decrypted_length,
+                                                          ciphertext, (int)ciphertext_len) == 1)
+            && EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_TAG, GCM_TAG_SIZE, (void*)tag) == 1;
+        int final_length = 0;
+        U8 final_buf[16];
+        ok = ok && EVP_DecryptFinal_ex(ctx, final_buf, &final_length) == 1;
+        if (ctx)
+        {
+            EVP_CIPHER_CTX_free(ctx);
+        }
+        OPENSSL_cleanse(key, sizeof(key));
+        if (!ok)
+        {
+            return false;
+        }
+        plain.assign((const char*)decrypted.data(), (size_t)decrypted_length);
+        return true;
+    }
+
+    bool s24_gcmEncrypt(const std::string& plain, const std::vector<unsigned char>& material, std::string& out)
+    {
+        U8 salt[STORE_SALT_SIZE];
+        U8 nonce[GCM_NONCE_SIZE];
+        if (RAND_bytes(salt, STORE_SALT_SIZE) != 1 || RAND_bytes(nonce, GCM_NONCE_SIZE) != 1)
+        {
+            return false;
+        }
+        unsigned char key[AES_KEY_SIZE];
+        if (!s24_deriveProtectedDataKey(salt, STORE_SALT_SIZE, material.data(), (int)material.size(), key, AES_KEY_SIZE))
+        {
+            return false;
+        }
+
+        EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();
+        std::vector<U8> ciphertext(plain.size() + 16);
+        int length = 0;
+        int final_length = 0;
+        U8 tag[GCM_TAG_SIZE];
+        bool ok = ctx != NULL
+            && EVP_EncryptInit_ex(ctx, EVP_aes_256_gcm(), NULL, NULL, NULL) == 1
+            && EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, GCM_NONCE_SIZE, NULL) == 1
+            && EVP_EncryptInit_ex(ctx, NULL, NULL, key, nonce) == 1
+            && (plain.empty() || EVP_EncryptUpdate(ctx, ciphertext.data(), &length,
+                                                    (const U8*)plain.data(), (int)plain.size()) == 1)
+            && EVP_EncryptFinal_ex(ctx, ciphertext.data() + length, &final_length) == 1
+            && EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_GET_TAG, GCM_TAG_SIZE, tag) == 1;
+        if (ctx)
+        {
+            EVP_CIPHER_CTX_free(ctx);
+        }
+        OPENSSL_cleanse(key, sizeof(key));
+        if (!ok)
+        {
+            return false;
+        }
+
+        out.assign((const char*)PROTECTED_DATA_MAGIC, sizeof(PROTECTED_DATA_MAGIC));
+        out.push_back((char)PROTECTED_DATA_VERSION);
+        out.append((const char*)salt, STORE_SALT_SIZE);
+        out.append((const char*)nonce, GCM_NONCE_SIZE);
+        out.append((const char*)ciphertext.data(), (size_t)(length + final_length));
+        out.append((const char*)tag, GCM_TAG_SIZE);
+        return true;
+    }
+
+    // The pre-upgrade RC4 format. No tag: a wrong id shows only as XML that does not parse.
+    bool s24_rc4Decrypt(const std::string& raw, const unsigned char* id, size_t id_len, std::string& plain)
+    {
+        if (raw.size() < STORE_SALT_SIZE)
+        {
+            return false;
+        }
+        U8 salt[STORE_SALT_SIZE];
+        memcpy(salt, raw.data(), STORE_SALT_SIZE);
+        LLXORCipher cipher(id, (U32)id_len);
+        cipher.decrypt(salt, STORE_SALT_SIZE);
+
+        EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();
+        if (!ctx || EVP_DecryptInit(ctx, EVP_rc4(), salt, NULL) != 1)
+        {
+            if (ctx)
+            {
+                EVP_CIPHER_CTX_free(ctx);
+            }
+            return false;
+        }
+        const size_t legacy_len = raw.size() - STORE_SALT_SIZE;
+        plain.assign(legacy_len, '\0');
+        int decrypted_length = 0;
+        if (legacy_len > 0
+            && EVP_DecryptUpdate(ctx, (U8*)&plain[0], &decrypted_length,
+                                 (const U8*)raw.data() + STORE_SALT_SIZE, (int)legacy_len) != 1)
+        {
+            EVP_CIPHER_CTX_free(ctx);
+            return false;
+        }
+        plain.resize((size_t)decrypted_length);
+        EVP_CIPHER_CTX_free(ctx);
+        return true;
+    }
+
+    // Opens a store file's bytes with whichever key fits. Returns false if none does.
+    bool s24_openStore(const std::string& raw, const std::vector<S24KeyCandidate>& candidates, LLSD& data,
+                       std::string& source, std::string& format, unsigned long& dpapi_error)
+    {
+        LLPointer<LLSDParser> parser = new LLSDXMLParser();
+        auto parse = [&](const std::string& xml)
+        {
+            std::istringstream stream(xml);
+            LLSD parsed;
+            if (parser->parse(stream, parsed, LLSDSerialize::SIZE_UNLIMITED) == LLSDParser::PARSE_FAILURE)
+            {
+                return false;
+            }
+            data = parsed;
+            return true;
+        };
+
+        const size_t header_size = sizeof(PROTECTED_DATA_MAGIC) + 1;
+        const bool has_magic = raw.size() >= header_size
+            && memcmp(raw.data(), PROTECTED_DATA_MAGIC, sizeof(PROTECTED_DATA_MAGIC)) == 0;
+
+        if (has_magic)
+        {
+            const U8 version = (U8)raw[sizeof(PROTECTED_DATA_MAGIC)];
+            if (version == PROTECTED_DATA_VERSION_DPAPI)
+            {
+                format = "dpapi";
+                std::string plain;
+                if (KVDpapi::unprotect(raw.substr(header_size), plain, dpapi_error) && parse(plain))
+                {
+                    source = "dpapi";
+                    return true;
+                }
+                return false;
+            }
+            if (version == PROTECTED_DATA_VERSION)
+            {
+                format = "aes-gcm";
+                for (const S24KeyCandidate& candidate : candidates)
+                {
+                    std::string plain;
+                    if (s24_gcmDecrypt(raw, candidate.material, plain) && parse(plain))
+                    {
+                        source = candidate.source;
+                        return true;
+                    }
+                }
+                return false;
+            }
+            format = "unknown-version";
+            return false;
+        }
+
+        format = "legacy-rc4";
+        s24_ensureLegacyOpenSSLProvider();
+        for (const S24KeyCandidate& candidate : candidates)
+        {
+            if (candidate.material.size() != MAC_ADDRESS_BYTES)
+            {
+                continue; // that format only ever used the 6-byte ids
+            }
+            std::string plain;
+            if (s24_rc4Decrypt(raw, candidate.material.data(), candidate.material.size(), plain) && parse(plain))
+            {
+                source = candidate.source;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool s24_readWholeFile(const std::string& path, std::string& raw)
+    {
+        llifstream stream(path.c_str(), llifstream::binary);
+        if (stream.fail())
+        {
+            return false;
+        }
+        std::ostringstream buffer;
+        buffer << stream.rdbuf();
+        raw = buffer.str();
+        return true;
+    }
 }
 
 std::string cert_string_from_asn1_string(ASN1_STRING* value);
@@ -1359,271 +1647,200 @@ void LLSecAPIBasicHandler::init()
     }
     _readProtectedData(); // initialize mProtectedDataMap
                           // may throw LLProtectedDataException if saved datamap is not decryptable
+    _recoverUnreadableStore();
+    if (mNeedsResave)
+    {
+        mNeedsResave = false;
+        _writeProtectedData();
+    }
 }
 LLSecAPIBasicHandler::~LLSecAPIBasicHandler()
 {
     _writeProtectedData();
 }
 
-void LLSecAPIBasicHandler::_readProtectedData(unsigned char *unique_id, U32 id_len)
-{
-    // attempt to load the file into our map
-    LLPointer<LLSDParser> parser = new LLSDXMLParser();
-    llifstream protected_data_stream(mProtectedDataFilename.c_str(),
-                                    llifstream::binary);
-
-    if (!protected_data_stream.fail()) {
-        // S24: read the whole file - these credential stores are tiny (a few
-        // KB of LLSD XML at most), and the AES-256-GCM format needs its
-        // trailing auth tag available before decryption can be verified.
-        std::ostringstream raw_stream;
-        raw_stream << protected_data_stream.rdbuf();
-        std::string raw = raw_stream.str();
-
-        const size_t header_size = sizeof(PROTECTED_DATA_MAGIC) + 1;
-        if (raw.size() >= header_size
-            && memcmp(raw.data(), PROTECTED_DATA_MAGIC, sizeof(PROTECTED_DATA_MAGIC)) == 0
-            && (U8)raw[sizeof(PROTECTED_DATA_MAGIC)] == PROTECTED_DATA_VERSION)
-        {
-            const size_t min_size = header_size + STORE_SALT_SIZE + GCM_NONCE_SIZE + GCM_TAG_SIZE;
-            if (raw.size() < min_size)
-            {
-                LLTHROW(LLProtectedDataException("Config file too short."));
-            }
-
-            const U8* salt = (const U8*)raw.data() + header_size;
-            const U8* nonce = (const U8*)raw.data() + header_size + STORE_SALT_SIZE;
-            const U8* ciphertext = (const U8*)raw.data() + header_size + STORE_SALT_SIZE + GCM_NONCE_SIZE;
-            const size_t ciphertext_len = raw.size() - min_size;
-            const U8* tag = (const U8*)raw.data() + raw.size() - GCM_TAG_SIZE;
-
-            unsigned char key[AES_KEY_SIZE];
-            if (!s24_deriveProtectedDataKey(salt, STORE_SALT_SIZE, unique_id, id_len, key, AES_KEY_SIZE))
-            {
-                LLTHROW(LLProtectedDataException("Could not derive protected data store key."));
-            }
-
-            EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
-            std::vector<U8> decrypted(ciphertext_len);
-            int decrypted_length = 0;
-            bool ok = ctx != NULL
-                && EVP_DecryptInit_ex(ctx, EVP_aes_256_gcm(), NULL, NULL, NULL) == 1
-                && EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, GCM_NONCE_SIZE, NULL) == 1
-                && EVP_DecryptInit_ex(ctx, NULL, NULL, key, nonce) == 1
-                && (ciphertext_len == 0 || EVP_DecryptUpdate(ctx, decrypted.data(), &decrypted_length,
-                                                              ciphertext, (int)ciphertext_len) == 1)
-                && EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_TAG, GCM_TAG_SIZE, (void*)tag) == 1;
-
-            int final_length = 0;
-            U8 final_buf[16];
-            ok = ok && EVP_DecryptFinal_ex(ctx, final_buf, &final_length) == 1;
-
-            if (ctx)
-            {
-                EVP_CIPHER_CTX_free(ctx);
-            }
-
-            if (!ok)
-            {
-                LLTHROW(LLProtectedDataException("Config file cannot be decrypted."));
-            }
-
-            std::string decrypted_data((const char*)decrypted.data(), decrypted_length);
-            std::istringstream parse_stream(decrypted_data);
-            if (parser->parse(parse_stream, mProtectedDataMap,
-                              LLSDSerialize::SIZE_UNLIMITED) == LLSDParser::PARSE_FAILURE)
-            {
-                LLTHROW(LLProtectedDataException("Config file cannot be decrypted."));
-            }
-            return;
-        }
-
-        // S24: no (or unrecognized) magic header - fall back to the legacy
-        // RC4 format unchanged, so pre-upgrade bin_conf.dat files still load.
-        if (raw.size() < STORE_SALT_SIZE)
-        {
-            LLTHROW(LLProtectedDataException("Config file too short."));
-        }
-
-        U8 salt[STORE_SALT_SIZE];
-        memcpy(salt, raw.data(), STORE_SALT_SIZE);
-        LLXORCipher cipher(unique_id, id_len);
-        cipher.decrypt(salt, STORE_SALT_SIZE);
-
-        // S24: RC4 needs the legacy provider loaded (see function above) or
-        // EVP_DecryptInit fails silently and every byte below decrypts to
-        // garbage with no error raised - check it explicitly instead of
-        // trusting a parse failure to surface the real cause.
-        s24_ensureLegacyOpenSSLProvider();
-        EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
-        if (!ctx || EVP_DecryptInit(ctx, EVP_rc4(), salt, NULL) != 1)
-        {
-            if (ctx)
-            {
-                EVP_CIPHER_CTX_free(ctx);
-            }
-            LLTHROW(LLProtectedDataException("Could not initialize legacy RC4 cipher (legacy OpenSSL provider missing?)."));
-        }
-
-        const size_t legacy_len = raw.size() - STORE_SALT_SIZE;
-        std::string decrypted_data;
-        decrypted_data.resize(legacy_len);
-        int decrypted_length = 0;
-        if (legacy_len > 0)
-        {
-            if (EVP_DecryptUpdate(ctx, (U8*)decrypted_data.data(), &decrypted_length,
-                                  (const U8*)raw.data() + STORE_SALT_SIZE, (int)legacy_len) != 1)
-            {
-                EVP_CIPHER_CTX_free(ctx);
-                LLTHROW(LLProtectedDataException("Legacy RC4 decryption failed."));
-            }
-        }
-        decrypted_data.resize(decrypted_length);
-        // RC4 is a stream cipher, so we don't bother to EVP_DecryptFinal, as there is
-        // no block padding.
-        EVP_CIPHER_CTX_free(ctx);
-        std::istringstream parse_stream(decrypted_data);
-        if (parser->parse(parse_stream, mProtectedDataMap,
-                          LLSDSerialize::SIZE_UNLIMITED) == LLSDParser::PARSE_FAILURE)
-        {
-            LLTHROW(LLProtectedDataException("Config file cannot be decrypted."));
-        }
-    }
-}
-
 void LLSecAPIBasicHandler::_readProtectedData()
 {
-    unsigned char unique_id[MAC_ADDRESS_BYTES];
-    try
+    std::string raw;
+    if (!s24_readWholeFile(mProtectedDataFilename, raw) || raw.empty())
     {
-        // try default id
-        LLMachineID::getUniqueID(unique_id, sizeof(unique_id));
-        _readProtectedData(unique_id, sizeof(unique_id));
+        return; // no store yet, or an empty file: nothing to lose
     }
-    catch(LLProtectedDataException&)
+
+    std::vector<S24KeyCandidate> candidates;
+    s24_buildKeyCandidates(candidates);
+
+    LLSD data;
+    std::string source;
+    std::string format;
+    unsigned long dpapi_error = 0;
+    if (s24_openStore(raw, candidates, data, source, format, dpapi_error))
     {
-        // try with legacy id, it will return false if it is identical to getUniqueID
-        // or if it is not assigned/not in use
-        if (LLMachineID::getLegacyID(unique_id, sizeof(unique_id)))
+        mProtectedDataMap = data.isMap() ? data : LLSD::emptyMap();
+        if (format != "dpapi")
         {
-            _readProtectedData(unique_id, sizeof(unique_id));
+            // an earlier build's store: save it again under Windows data protection
+            mNeedsResave = true;
+            LL_WARNS("SECAPI") << "Saved logins opened from a " << format << " store (key " << source
+                               << "); saving them again under Windows data protection." << LL_ENDL;
         }
-        else
+        return;
+    }
+
+    // Nothing opened it. Rare, and the one case worth a line in the log: which keys were tried, as short one-way
+    // tags, so two logs from consecutive launches show whether the machine key changed between them.
+    mStoreUnreadable = true;
+    std::ostringstream tried;
+    for (const S24KeyCandidate& candidate : candidates)
+    {
+        tried << ' ' << candidate.source << '#' << s24_fingerprint(candidate.material);
+    }
+    LL_WARNS("SECAPI") << "Saved logins could not be opened: " << raw.size() << " bytes, format " << format;
+    if (format == "dpapi")
+    {
+        LL_CONT << ", Windows error " << dpapi_error;
+    }
+    LL_CONT << ", keys tried:" << tried.str() << ". The file is kept as " << mProtectedDataFilename
+            << UNREADABLE_STORE_SUFFIX << " when new logins are saved." << LL_ENDL;
+
+    LLTHROW(LLProtectedDataException("Config file cannot be decrypted."));
+}
+
+// A store set aside because no key opened it can still be wanted: the key may come back (a profile restored, Windows
+// data protection available again). Try it again at each start and, if it opens, add back what the new store lacks.
+void LLSecAPIBasicHandler::_recoverUnreadableStore()
+{
+    const std::string backup = mProtectedDataFilename + UNREADABLE_STORE_SUFFIX;
+    std::string raw;
+    if (LLFile::isfile(backup) == 0 || !s24_readWholeFile(backup, raw) || raw.empty())
+    {
+        return;
+    }
+
+    std::vector<S24KeyCandidate> candidates;
+    s24_buildKeyCandidates(candidates);
+    LLSD recovered;
+    std::string source;
+    std::string format;
+    unsigned long dpapi_error = 0;
+    if (!s24_openStore(raw, candidates, recovered, source, format, dpapi_error) || !recovered.isMap())
+    {
+        return; // still closed: keep it for a later start
+    }
+
+    for (LLSD::map_const_iterator type = recovered.beginMap(); type != recovered.endMap(); ++type)
+    {
+        if (!mProtectedDataMap.has(type->first) || !mProtectedDataMap[type->first].isMap())
         {
-            throw;
+            if (!mProtectedDataMap.has(type->first))
+            {
+                mProtectedDataMap[type->first] = type->second;
+            }
+            continue;
+        }
+        if (!type->second.isMap())
+        {
+            continue;
+        }
+        for (LLSD::map_const_iterator entry = type->second.beginMap(); entry != type->second.endMap(); ++entry)
+        {
+            if (!mProtectedDataMap[type->first].has(entry->first))
+            {
+                mProtectedDataMap[type->first][entry->first] = entry->second;
+            }
         }
     }
+
+    LL_WARNS("SECAPI") << "Saved logins restored from the store that could not be opened earlier (key " << source << ")." << LL_ENDL;
+    LLFile::remove(backup);
+    mNeedsResave = true;
 }
 
 void LLSecAPIBasicHandler::_writeProtectedData()
 {
-    std::ostringstream formatted_data_ostream;
-    U8 salt[STORE_SALT_SIZE];
-    U8 nonce[GCM_NONCE_SIZE];
-    U8 buffer[BUFFER_READ_SIZE];
-    U8 encrypted_buffer[BUFFER_READ_SIZE];
-
-
-    if(mProtectedDataMap.isUndefined())
+    if (mProtectedDataMap.isUndefined())
     {
         LLFile::remove(mProtectedDataFilename);
         return;
     }
-    // create a string with the formatted data.
-    LLSDSerialize::toXML(mProtectedDataMap, formatted_data_ostream);
-    std::istringstream formatted_data_istream(formatted_data_ostream.str());
-    // generate the per-file salt and nonce
-    RAND_bytes(salt, STORE_SALT_SIZE);
-    RAND_bytes(nonce, GCM_NONCE_SIZE);
 
+    // create a string with the formatted data.
+    std::ostringstream formatted_data_ostream;
+    LLSDSerialize::toXML(mProtectedDataMap, formatted_data_ostream);
+    const std::string formatted_data = formatted_data_ostream.str();
+
+    // Windows data protection first: bound to this user, not to the hardware or the network setup.
+    std::string file_bytes;
+    bool encrypted = false;
+    {
+        std::string blob;
+        unsigned long dpapi_error = 0;
+        if (KVDpapi::protect(formatted_data, blob, dpapi_error))
+        {
+            file_bytes.assign((const char*)PROTECTED_DATA_MAGIC, sizeof(PROTECTED_DATA_MAGIC));
+            file_bytes.push_back((char)PROTECTED_DATA_VERSION_DPAPI);
+            file_bytes += blob;
+            encrypted = true;
+        }
+        else
+        {
+            static bool warned = false;
+            if (!warned)
+            {
+                warned = true;
+                LL_WARNS("SECAPI") << "Windows data protection is not available (error " << dpapi_error
+                                   << "); saving logins with the machine key instead." << LL_ENDL;
+            }
+        }
+    }
+    if (!encrypted)
+    {
+        std::vector<S24KeyCandidate> candidates;
+        s24_buildKeyCandidates(candidates);
+        encrypted = !candidates.empty() && s24_gcmEncrypt(formatted_data, candidates.front().material, file_bytes);
+    }
+    if (!encrypted)
+    {
+        // never write the logins unencrypted
+        LL_WARNS("SECAPI") << "Saved logins could not be encrypted and were not written." << LL_ENDL;
+        return;
+    }
 
     // write to a temp file so we don't clobber the initial file if there is
     // an error.
     std::string tmp_filename = mProtectedDataFilename + ".tmp";
-
-    llofstream protected_data_stream(tmp_filename.c_str(),
-                                     std::ios_base::binary);
-    EVP_CIPHER_CTX *ctx = NULL;
     try
     {
-        unsigned char unique_id[MAC_ADDRESS_BYTES];
-        LLMachineID::getUniqueID(unique_id, sizeof(unique_id));
-
-        unsigned char key[AES_KEY_SIZE];
-        if (!s24_deriveProtectedDataKey(salt, STORE_SALT_SIZE, unique_id, sizeof(unique_id), key, AES_KEY_SIZE))
-        {
-            LLTHROW(LLProtectedDataException("Could not derive protected data store key."));
-        }
-
-        ctx = EVP_CIPHER_CTX_new();
-        if (!ctx
-            || EVP_EncryptInit_ex(ctx, EVP_aes_256_gcm(), NULL, NULL, NULL) != 1
-            || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN, GCM_NONCE_SIZE, NULL) != 1
-            || EVP_EncryptInit_ex(ctx, NULL, NULL, key, nonce) != 1)
-        {
-            LLTHROW(LLProtectedDataException("Could not initialize protected data store cipher."));
-        }
-
-        protected_data_stream.write((const char *)PROTECTED_DATA_MAGIC, sizeof(PROTECTED_DATA_MAGIC));
-        protected_data_stream.put((char)PROTECTED_DATA_VERSION);
-        protected_data_stream.write((const char *)salt, STORE_SALT_SIZE);
-        protected_data_stream.write((const char *)nonce, GCM_NONCE_SIZE);
-
-        while (formatted_data_istream.good())
-        {
-            formatted_data_istream.read((char *)buffer, BUFFER_READ_SIZE);
-            if(formatted_data_istream.gcount() == 0)
-            {
-                break;
-            }
-            int encrypted_length;
-            if (EVP_EncryptUpdate(ctx, encrypted_buffer, &encrypted_length,
-                          buffer, (int)formatted_data_istream.gcount()) != 1)
-            {
-                LLTHROW(LLProtectedDataException("Error encrypting protected data store."));
-            }
-            protected_data_stream.write((const char *)encrypted_buffer, encrypted_length);
-        }
-
-        int final_length = 0;
-        if (EVP_EncryptFinal_ex(ctx, encrypted_buffer, &final_length) != 1)
-        {
-            LLTHROW(LLProtectedDataException("Error finalizing protected data store."));
-        }
-        protected_data_stream.write((const char *)encrypted_buffer, final_length);
-
-        U8 tag[GCM_TAG_SIZE];
-        if (EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_GET_TAG, GCM_TAG_SIZE, tag) != 1)
-        {
-            LLTHROW(LLProtectedDataException("Error retrieving protected data store auth tag."));
-        }
-        protected_data_stream.write((const char *)tag, GCM_TAG_SIZE);
-
-        EVP_CIPHER_CTX_free(ctx);
-        ctx = NULL;
-
+        llofstream protected_data_stream(tmp_filename.c_str(), std::ios_base::binary);
+        protected_data_stream.write(file_bytes.data(), (std::streamsize)file_bytes.size());
         protected_data_stream.close();
+        if (protected_data_stream.fail())
+        {
+            LLTHROW(LLProtectedDataException("Error writing protected data store."));
+        }
     }
     catch (...)
     {
         LOG_UNHANDLED_EXCEPTION("LLProtectedDataException(Error writing Protected Data Store)");
         // it's good practice to clean up any secure information on error
-        // (even though this file isn't really secure.  Perhaps in the future
-        // it may be, however.
         LLFile::remove(tmp_filename);
-
-        if (ctx)
-        {
-            EVP_CIPHER_CTX_free(ctx);
-        }
-
-        // EXP-1825 crash in LLSecAPIBasicHandler::_writeProtectedData()
-        // Decided throwing an exception here was overkill until we figure out why this happens
-        //LLTHROW(LLProtectedDataException("Error writing Protected Data Store"));
+        return;
     }
 
     try
     {
+        // [S24] a store that no key opened is set aside once, not overwritten: the key may come back
+        if (mStoreUnreadable && LLFile::isfile(mProtectedDataFilename) != 0)
+        {
+            const std::string backup = mProtectedDataFilename + UNREADABLE_STORE_SUFFIX;
+            LLFile::remove(backup);
+            if (LLFile::rename(mProtectedDataFilename, backup) != 0)
+            {
+                LL_WARNS("SECAPI") << "The saved logins that could not be opened could not be set aside." << LL_ENDL;
+            }
+            mStoreUnreadable = false;
+        }
+
         // move the temporary file to the specified file location.
         if(((   (LLFile::isfile(mProtectedDataFilename) != 0)
              && (LLFile::remove(mProtectedDataFilename) != 0)))
@@ -1642,8 +1859,6 @@ void LLSecAPIBasicHandler::_writeProtectedData()
         LOG_UNHANDLED_EXCEPTION(STRINGIZE("renaming '" << tmp_filename << "' to '"
                                           << mProtectedDataFilename << "'"));
         // it's good practice to clean up any secure information on error
-        // (even though this file isn't really secure.  Perhaps in the future
-        // it may be, however).
         LLFile::remove(tmp_filename);
 
         //crash in LLSecAPIBasicHandler::_writeProtectedData()

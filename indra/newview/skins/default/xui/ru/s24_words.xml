@@ -2435,7 +2435,7 @@
   <word en="Min Free RAM Threshold (MB)" to="Мин. порог свободной RAM (MB)" />
   <word en="Frames Non-Visible Objects Cached" to="Кадров в кэше для невидимых объектов" />
   <word en="Threaded Avatar Motion" to="Многопоточное движение аватаров" />
-  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed." to="Распределяет расчет анимации и смешивания движений обычных аватаров (не вашего и не animesh) по рабочим потокам вместо главного. Выключено по умолчанию. Перезапуск не нужен." />
+  <word en="Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed." to="Распределяет расчет анимации и смешивания движений обычных аватаров (не вашего и не animesh) по рабочим потокам вместо главного. Перезапуск не нужен." />
   <word en="Enable KVRAM Cache" to="Включить кэш KVRAM" />
   <word en="Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)" to="Включить буфер в RAM для данных текстур, полученных от GPU (меньше обращений к диску при повторных запросах)" />
   <word en="RAM Budget (User Control)" to="Объем RAM (задает пользователь)" />

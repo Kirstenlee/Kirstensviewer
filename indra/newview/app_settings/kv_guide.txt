@@ -23,7 +23,7 @@ The settings pages are built from the Engine window itself, so the names, defaul
 - Each setting below has a Show in Engine button that opens the Engine window on it.
 - Everyday settings live in S24 Preferences (Me, Preferences, or Ctrl+P). The Preferences page in this guide explains its groups, the Keyboard and Game Controller pages, and how Done and Revert work.
 
-! These are expert controls. Changes can affect stability and performance. Reflection and water additions are opt-in and default to the standard viewer behaviour. Ground movement smoothing is off by default and flight smoothing is on.
+! These are expert controls. Changes can affect stability and performance. Most water additions are opt-in and default to the standard viewer behaviour. Ground movement smoothing is off by default and flight smoothing is on.
 
 [intro Water]
 == Presets
@@ -63,7 +63,7 @@ Default/min/max cores allocated for texture decode operations
 Real Windows process/thread scheduling tier, applied at launch. Eco enables EcoQoS power throttling (background-friendly); High disables throttling and boosts main-thread/process priority for best frame timing.
 
 [note RenderParallelAvatarCharacter]
-Dispatches other avatars' (not self, not animesh) animation/motion blending across worker threads instead of the main thread. No restart needed.
+Dispatches other avatars' (not self, not animesh) animation/motion blending across worker threads instead of the main thread. On by default: turn it off first if other avatars animate oddly. No restart needed.
 
 [note MainWorkTime]
 Main loop time budget per frame
@@ -284,8 +284,8 @@ Caps local light level while probes are captured - lower reduces light bleed int
 [note RenderReflectionProbeDrawDistance]
 How far each capture reaches - NOT the view draw distance
 
-[note RenderDefaultProbeUpdatePeriod RenderDefaultProbeFadeWeight]
-Seconds between sky/default probe refreshes (also drives ambient light), and how much of each refresh applies at once (1.0=snap instantly, lower smooths the pop as sky/clouds change)
+[note RenderDefaultProbeUpdatePeriod]
+Seconds between sky/default probe refreshes (also drives ambient light)
 
 [note RenderSSAOIrradianceScale RenderSSAOIrradianceMax]
 Strength and clamp of ambient occlusion applied to probe irradiance
@@ -339,7 +339,7 @@ S24 raised the cap from 10 Mbps to 50 Mbps for modern connections. Recommend 200
 Caps concurrent CEF/Dullahan instances used by viewer UI (profiles, search, marketplace, web/help browser, popout windows) - previously unbounded. The longest-idle hidden instance unloads first when over this limit; anything visible/focused is never evicted.
 
 [note PluginDisableGPU]
-Skips CEF's GPU process for every web-UI instance, dropping one subprocess per instance - viewer web UI doesn't need hardware compositing. Applies to newly-created instances.
+Off by default. Turning it on skips CEF's GPU process for every web-UI instance, dropping one subprocess per instance. Applies to newly-created instances.
 
 [note AudioEqualizerEnabled]
 AudioEqualizerLowGain / MidGain / HighGain
@@ -367,7 +367,7 @@ Glow particle size for the Hybrid style
 
 [other RenderWaitableSwapChain]
 Default: true
-With vsync on, waits for a free present-queue slot at the start of each
+With vsync on (it is off by default), waits for a free present-queue slot at the start of each
 frame so input is sampled right before rendering. Takes effect immediately.
 
 [other RenderReserveCoresForMainThread]
@@ -450,6 +450,18 @@ Clicking a key opens a small window that asks you to press the new one. It shows
 The viewer asks before some actions and tells you about others. This page lists every message that can be switched off, each with a switch. On means the viewer asks. Off means it stays quiet and uses the answer it remembered, which is shown in amber.
 - All, Shown and Hidden filter the list, and the search box narrows it further.
 - Show all and Hide all act on the messages that are listed.
+
+== Starting values worth knowing
+A new installation, or a factory reset, starts with these. Settings you have already saved are not changed.
+- General: 24-hour clock, and a maximum bandwidth of 10000 kbps.
+- Menus: the Advanced and Develop menus are shown.
+- Graphics: VSync off, BC7 texture compression on, the ACES (Fast) tone mapper at a mix of 0.7, and CAS sharpening 0.7 on High quality and above.
+- Reflections: content is Sky and clouds, with 128 cube slots at every quality level. Cube faces are 128 pixels, or 256 on High quality and above.
+- Camera: smoothing 9.0, zoom time 1.0 second, and camera constraints disabled.
+- Windows: inactive window opacity 0.80.
+- Voice: microphone noise suppression Moderate.
+
+> The reset arrow beside a changed setting puts it back to its starting value.
 
 == Voice devices
 Sound and Voice, Voice has the microphone and speaker lists. The level meter moves as you speak, and it only runs while the card is on screen. Turn voice chat on first if the card says it is off.
@@ -594,28 +606,18 @@ cmd: <command> --help
   e.g. top --help
 
 == Tips & Best Practices
-
-== Commands Are Case-Insensitive: Get, Get, Get All Work
-
-== Use / Arrow Keys To Recall Command History
-
-== Partial Name Matching: Lookat Foo Finds "Foo Resident"
-
-== Unlimited Range: Scan And Find Work Beyond Draw Distance
-
-== Beacon Persistence: Beacons Track Moving Avatars Automatically
-
-== Wildcard Search: Use * In Get Commands To Find Related Settings
+- Commands are case-insensitive: get, Get and GET all work
+- Use the arrow keys to recall command history
+- Partial name matching: lookat foo finds "Foo Resident"
+- Unlimited range: scan and find work beyond draw distance
+- Beacons follow moving avatars automatically
+- Use * in get commands to find related settings
 
 == Privacy & Safety
-
-== Help Examples Use Privacy-Safe Placeholders (Not Real Uuids)
-
-== Tpv Policy Compliant - Respects Ll'S Viewer Boundaries
-
-== No Remote Execution - All Commands Are Local To Your Viewer
-
-== No Automated Scanning - All Actions Require Explicit Commands
+- Examples use privacy-safe placeholders, not real UUIDs
+- Third Party Viewer Policy compliant
+- No remote execution: all commands are local to your viewer
+- No automated scanning: every action needs an explicit command
 
 [page Troubleshooting]
 
@@ -629,9 +631,9 @@ Symptom: Viewer runs slowly or has periodic frame drops
 Solutions:
 - Reduce RenderFarClip (draw distance) to 64-128m
 - Lower RenderVolumeLODFactor to 1.5 or 1.0
-- Disable Advanced Lighting in Preferences if GPU-limited
+- Lower the quality level in Preferences, Graphics
 - Check shadow resolution scale - lower if needed
-- Use Performance Test Mode to isolate GPU vs CPU bottlenecks
+- VSync is off by default: turn it on if you see tearing or the graphics card runs hot
 - Monitor texture memory - reduce if exceeding VRAM
 
 
@@ -642,8 +644,7 @@ Symptom: Water appears too bright, too dark, or wrong color
 Solutions:
 - Verify environment has proper water settings loaded
 - Disable the Colour tint in Environment, Water if it is on
-- Check Reflections: Reflection Probes must be enabled
-(Preferences → Graphics → Advanced)
+- Check the reflection settings in Preferences, Graphics
 - Purge Shaders: Water shader changes may require cache purge + restart
 - Reset Water Metallic to 1.0 and Roughness Override to 0.0
 
@@ -665,10 +666,8 @@ Solutions:
 Symptom: Legacy Linden trees and grass not visible
 
 Solutions:
-- Check render types: Advanced → Rendering → Types
+- Check render types: Advanced → Rendering Types
 - Verify TREE and GRASS render types are enabled
-- Disable Performance Test Mode if active
-- Ensure pool skip isn't hiding vegetation (should be protected)
 - Region must support legacy vegetation objects
 
 
@@ -677,10 +676,30 @@ Solutions:
 Symptom: Movement feels sluggish or unresponsive after enabling
 
 Solutions:
-- Reduce Acceleration Time from 0.2 to 0.1 seconds
-- Reduce Deceleration Time from 0.15 to 0.05 seconds
+- Shorten the Acceleration time
+- Shorten the Deceleration time
 - Disable feature if unnecessary - purely aesthetic
 - Find it in the Engine window under Interface, Movement
+
+
+== Avatars Stay Grey Or Undressed
+
+Symptom: Another avatar stays a cloud, grey or bare, usually in a busy region
+
+Solutions:
+- Give it a little time: busy regions can be slow to send appearance
+- Right-click the avatar and choose Re-request Appearance
+- For your own avatar, use Advanced → Rebake Textures
+- If it still does not fill in, the region has probably not sent the data
+
+
+== A Window Has Disappeared
+
+Symptom: A window does not appear when opened, often after using a second monitor
+
+Solutions:
+- Open it again: a window saved off the screen is brought back when it opens
+- If it was popped out, look for it on your other monitor
 
 
 == Settings Don't Persist
@@ -699,11 +718,10 @@ Solutions:
 Symptom: Viewer crashes or becomes unstable
 
 Recovery Steps:
-1. Start viewer with -noprobe flag (disables reflection probes)
-2. Open the Engine window, then press Reset all changed in the status bar
-3. Under Maintenance, purge the shader cache and the texture cache
-4. Restart normally
-5. Re-enable settings gradually to isolate problem
+1. Open the Engine window, then press Reset all changed in the status bar
+2. Under Maintenance, purge the shader cache and the texture cache
+3. Restart normally
+4. Re-enable settings gradually to isolate problem
 
 
 == Nuclear Option: Complete Reset
@@ -712,7 +730,7 @@ When all else fails - return to absolute default state:
 
 1. Engine window, Reset all changed (restores the Engine defaults)
 2. Maintenance, purge the shader, texture and RAM caches
-3. Preferences, Graphics, Reset to Defaults
+3. Preferences, Graphics, Reset to recommended
 4. Restart the viewer
 5. Verify the standard settings work before re-tweaking
 
@@ -723,7 +741,7 @@ Document before seeking help:
 - Turn on Changed only in the Engine window and screenshot the list of settings you have moved
 - Note GPU model, RAM, driver version
 - Try updating GPU drivers first (most common fix)
-- Check viewer log for errors (Help → Report Bug → View Log)
+- Check the viewer log for errors: it is in the logs folder under %APPDATA%\Kirstens S24
 
 Most rendering issues are GPU driver related!
 

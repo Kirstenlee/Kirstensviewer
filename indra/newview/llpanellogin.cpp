@@ -47,6 +47,7 @@
 #include "llfocusmgr.h"
 #include "lllineeditor.h"
 #include "llnotificationsutil.h"
+#include "llnotifications.h"
 #include "llsecapi.h"
 #include "llstartup.h"
 #include "lltextbox.h"
@@ -865,6 +866,45 @@ void LLPanelLogin::setLocation(const LLSLURL& slurl)
 {
     LL_DEBUGS("AppInit")<<"setting Location "<<slurl.asString()<<LL_ENDL;
     LLStartUp::setStartSLURL(slurl); // calls onUpdateStartSLURL, above
+}
+
+// [S24] A web page's "Log in to Visit" sends app/location_login. From outside, that command stays
+// blocked (it logs in by itself); at the login screen the destination alone is taken.
+bool LLPanelLogin::takeExternalLoginLocation(const std::string& url)
+{
+    const LLSLURL link(url);
+    if (!sInstance || LLStartUp::getStartupState() != STATE_LOGIN_WAIT
+        || link.getType() != LLSLURL::APP || link.getAppCmd() != "location_login")
+    {
+        return false;
+    }
+
+    const LLSD path = link.getAppPath();
+    if (path.size() < 1 || path.size() > 4)
+    {
+        return false;
+    }
+    const std::string region = LLURI::unescape(path[0].asString());
+    if (region.empty())
+    {
+        return false;
+    }
+
+    LLVector3 position(128.f, 128.f, 0.f);
+    for (S32 axis = 0; axis < 3 && axis + 1 < static_cast<S32>(path.size()); ++axis)
+    {
+        position.mV[axis] = static_cast<F32>(atof(path[axis + 1].asString().c_str()));
+    }
+
+    const LLSLURL destination(region, position);
+    LLStartUp::setStartSLURL(destination);
+
+    // one message at a time: a second press replaces the first
+    LLNotifications::instance().cancelByName("LoginDestinationReceived");
+    LLSD args;
+    args["LOCATION"] = destination.getLocationString();
+    LLNotificationsUtil::add("LoginDestinationReceived", args);
+    return true;
 }
 
 void LLPanelLogin::autologinToLocation(const LLSLURL& slurl)

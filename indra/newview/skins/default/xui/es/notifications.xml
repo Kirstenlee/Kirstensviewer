@@ -3411,4 +3411,12 @@ Durante el cierre, el centinela Ares:
 Busca los mensajes "ARES FACTORY RESET" en el archivo de registro.
 
 El próximo inicio será una experiencia completamente limpia, como la primera vez.
-</notification></notifications>
+</notification>	<notification name="LoginDestinationReceived">
+Su destino se ha fijado en la pantalla de inicio de sesión:
+
+[LOCATION]
+
+Pulse Iniciar sesión cuando quiera.
+		<usetemplate name="okbutton" yestext="OK" />
+	</notification>
+</notifications>

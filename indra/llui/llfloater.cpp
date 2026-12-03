@@ -402,7 +402,7 @@ void LLFloater::updateActiveFloaterTransparency()
 // static
 void LLFloater::updateInactiveFloaterTransparency()
 {
-    static LLCachedControl<F32> inactive_transparency(*LLUI::getInstance()->mSettingGroups["config"], "InactiveFloaterTransparency", 0.95f);
+    static LLCachedControl<F32> inactive_transparency(*LLUI::getInstance()->mSettingGroups["config"], "InactiveFloaterTransparency", 0.8f);
     sInactiveControlTransparency = inactive_transparency;
 }
 
@@ -721,6 +721,13 @@ void LLFloater::openFloater(const LLSD& key)
             floater_to_stack = LLFloaterReg::getLastFloaterCascading();
         }
         applyControlsAndPosition(floater_to_stack);
+        // [S24] a saved place off the screen (a pop-out, another monitor, a changed layout) must not hide the window for good
+        if (gFloaterView)
+        {
+            const LLRect before = getRect();
+            gFloaterView->adjustToFitScreen(this, false);
+            if (!(before == getRect())) { storeRectControl(); }
+        }
         setMinimized(false);
         setVisibleAndFrontmost(mAutoFocus && !getIsChrome());
     }

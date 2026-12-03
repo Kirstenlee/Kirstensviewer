@@ -41,6 +41,11 @@ unsigned char static_legacy_id[] = { 0,0,0,0,0,0 };
 bool static has_static_unique_id = false;
 bool static has_static_legacy_id = false;
 
+// [S24] the MachineGuid itself, kept apart from the unique id above, which follows the network adapters
+unsigned char static_guid_digest[] = { 0,0,0,0,0,0 };
+bool static has_guid_digest = false;
+std::vector<unsigned char> static_stable_key;
+
 
 // Derive a 6-byte digest from the wide-character MachineGuid string by XOR-folding
 // each character into the output buffer.  The MachineGuid is a stable per-machine
@@ -82,9 +87,19 @@ S32 LLMachineID::init()
             std::wstring guid(machineGuid);
             derive_digest(guid, static_unique_id, len);
             derive_digest(guid, static_legacy_id, len);
+            derive_digest(guid, static_guid_digest, len);
+            has_guid_digest = true;
+
+            // [S24] the whole GUID (128 bits) for keying stored data, not the 6-byte fold
+            const int utf8_len = WideCharToMultiByte(CP_UTF8, 0, guid.c_str(), (int)guid.size(), nullptr, 0, nullptr, nullptr);
+            if (utf8_len > 0)
+            {
+                static_stable_key.assign((size_t)utf8_len, 0);
+                WideCharToMultiByte(CP_UTF8, 0, guid.c_str(), (int)guid.size(),
+                                    reinterpret_cast<char*>(static_stable_key.data()), utf8_len, nullptr, nullptr);
+            }
 
             has_static_unique_id = true;
-            LL_DEBUGS("AppInit") << "Using MachineGuid as unique id" << LL_ENDL;
         }
         RegCloseKey(hKey);
     }
@@ -97,22 +112,16 @@ S32 LLMachineID::init()
         memcpy(static_legacy_id, static_unique_id, len);
         has_static_unique_id = true;
         has_static_legacy_id = false;
-        LL_DEBUGS("AppInit") << "Using MAC address as fallback unique id" << LL_ENDL;
         return ret_code;
     }
 
+    // [S24] Where NetBIOS reports an adapter, its MAC replaces the MachineGuid fold as the unique id. That is
+    // kept as it is because it is the login "mac" value and changing it would make the grid see a new machine.
+    // It follows the network setup, so it must never key stored data: see getStableKeyMaterial().
     unsigned char* staticPtr = reinterpret_cast<unsigned char*>(&static_unique_id[0]);
     ret_code = LLUUID::getNodeID(staticPtr);
     has_static_unique_id = true;
     has_static_legacy_id = false;
-
-    LL_INFOS("AppInit") << "UniqueID: 0x";
-    for (size_t i = 0; i < len; ++i)
-    {
-        unsigned byte = static_unique_id[i];
-        LL_CONT << std::hex << std::setw(2) << std::setfill('0') << byte;
-    }
-    LL_CONT << std::dec << std::setw(0) << std::setfill(' ') << LL_ENDL;
 
     return ret_code;
 }
@@ -134,6 +143,28 @@ S32 LLMachineID::getLegacyID(unsigned char* unique_id, size_t len)
     if (has_static_legacy_id)
     {
         memcpy(unique_id, &static_legacy_id, len);
+        return 1;
+    }
+    return 0;
+}
+
+
+bool LLMachineID::getStableKeyMaterial(std::vector<unsigned char>& material)
+{
+    if (static_stable_key.empty())
+    {
+        return false;
+    }
+    material = static_stable_key;
+    return true;
+}
+
+
+S32 LLMachineID::getGuidDigest(unsigned char* digest, size_t len)
+{
+    if (has_guid_digest && len >= sizeof(static_guid_digest))
+    {
+        memcpy(digest, static_guid_digest, sizeof(static_guid_digest));
         return 1;
     }
     return 0;

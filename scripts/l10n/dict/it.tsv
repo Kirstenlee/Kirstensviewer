@@ -903,7 +903,7 @@ VRAM Soft Pressure Fraction		Frazione pressione lieve VRAM
 Min Free RAM Threshold (MB)		Soglia min. RAM libera (MB)
 Frames Non-Visible Objects Cached		Frame in cache oggetti non visibili
 Threaded Avatar Motion		Movimento avatar multithread
-Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. Off by default. No restart needed.		Distribuisce il calcolo di animazioni e movimenti degli avatar ordinari (non il tuo, non animesh) su thread di lavoro anziché sul thread principale. Disattivato per impostazione predefinita. Non serve riavviare.
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed.		Distribuisce il calcolo di animazioni e movimenti degli avatar ordinari (non il tuo, non animesh) su thread di lavoro anziché sul thread principale. Non serve riavviare.
 Enable KVRAM Cache		Attiva cache KVRAM
 Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		Attiva il buffer RAM per i dati texture ricevuti dalla GPU (riduce l'I/O su disco quando le texture vengono richieste di nuovo)
 RAM Budget (User Control)		Budget RAM (scelta utente)
