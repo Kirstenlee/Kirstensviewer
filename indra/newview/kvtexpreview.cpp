@@ -27,7 +27,7 @@
 
 #include "kvtexpreview.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llagent.h"
@@ -35,7 +35,7 @@
 #include "llbutton.h"
 #include "llclipboard.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llinventory.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
@@ -64,12 +64,12 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     enum HitKind { H_THEME = 1, H_FIT, H_ONE, H_GRID, H_RATIO, H_KEEP, H_DISCARD, H_SAVE, H_COPYTOINV, H_COPYID, H_IMAGE };
 
@@ -169,7 +169,7 @@ KVTexView::~KVTexView()
 
 S32 KVTexView::minimumHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->fixedHeight(true) + mImpl->minImage();
 }
 
@@ -179,39 +179,48 @@ S32 KVTexView::minimumHeight()
 
 void KVTexView::Impl::button(const LLRect& rc, const std::string& title, const std::string& sub, S32 tone, bool enabled, S32 kind)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLColor4 tint = tone == 1 ? kGood : (tone == 2 ? kBad : colA);
     const bool hov = enabled && over(rc);
     const bool down = hov && lit(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : 0.16f), mix(kGlass, tint, hov ? 0.20f : 0.08f));
-    outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, tint, enabled, hov, down, false, tone != 0))
+    {
+        fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : 0.16f), mix(kGlass, tint, hov ? 0.20f : 0.08f));
+        outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+    }
     const S32 x = rc.mLeft + 10;
-    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (tone ? tint : kText) : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::BOTTOM);
+    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (tone ? tint : kText) : kMute, DXFont::LEFT, DXFont::TOP);
+    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, DXFont::LEFT, DXFont::BOTTOM);
     if (enabled) { addHit(rc, kind); }
 }
 
 void KVTexView::Impl::chip(const LLRect& rc, const std::string& label, bool filled, S32 kind, S32 a)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, colA, true, hov, false, filled, false))
+    {
+        dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : kvpalette::veil(0.16f), false);
+    }
+    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
     if (kind) { addHit(rc, kind, a); }
 }
 
 void KVTexView::Impl::tool(const LLRect& rc, const std::string& label, bool on, S32 kind)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, on ? withAlpha(colA, 0.25f) : kvtheme::themed(LLColor4(0.01f, 0.03f, 0.05f, 0.80f)), true);
-    dx_rect_2d(rc, on || hov ? withAlpha(colA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, colA, true, hov, false, on, false))
+    {
+        dx_rect_2d(rc, on ? withAlpha(colA, 0.25f) : kvtheme::themed(LLColor4(0.01f, 0.03f, 0.05f, 0.80f)), true);
+        dx_rect_2d(rc, on || hov ? withAlpha(colA, 0.9f) : kvpalette::veil(0.16f), false);
+    }
+    addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
     addHit(rc, kind);
 }
 
@@ -237,7 +246,7 @@ void KVTexView::Impl::syncBoxes(LLPreviewTexture* fl, bool controls, const LLRec
 // the image, scaled into the room (FIT) or at its real size (1:1) and panned; the checker behind it shows its alpha
 void KVTexView::Impl::drawImage(LLPreviewTexture* fl, LLViewerFetchedTexture* tex, bool dims_known, S32 iw, S32 ih)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     LLLocalClipRect clip(imageRect);
     if (grid) { dx_rect_2d_checkerboard(imageRect); }
     else { dx_rect_2d(imageRect, kvtheme::themed(LLColor4(0.02f, 0.04f, 0.07f, 1.f)), true); }
@@ -267,10 +276,10 @@ void KVTexView::Impl::drawImage(LLPreviewTexture* fl, LLViewerFetchedTexture* te
     const S32 ox = imageRect.mLeft + (aw - w) / 2 + (fit ? 0 : panX);
     const S32 oy = imageRect.mBottom + (ah - h) / 2 + (fit ? 0 : panY);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.diffuseColor3f(1.f, 1.f, 1.f);
     dx_draw_scaled_image(ox, oy, w, h, tex);
-    dx_rect_2d(LLRect(ox, oy + h, ox + w, oy), LLColor4(1.f, 1.f, 1.f, 0.18f), false);
+    dx_rect_2d(LLRect(ox, oy + h, ox + w, oy), kvpalette::veil(0.18f), false);
     fl->pumpImage(std::min(w, aw), std::min(h, ah));
 }
 
@@ -281,11 +290,11 @@ void KVTexView::Impl::drawImage(LLPreviewTexture* fl, LLViewerFetchedTexture* te
 void KVTexView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* big = LLFontDX::getFontSansSerif();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* big = DXFont::getFontSansSerif();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -306,7 +315,7 @@ void KVTexView::draw()
     const bool missing = tex && tex->isMissingAsset();
     const bool saving = fl->isLoadingFull();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -316,7 +325,7 @@ void KVTexView::draw()
     // ---- header: the S24 mark, the type chip, DISP ----
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("TEXTURE"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("TEXTURE")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         const S32 dw = sm->getWidth(disp) + 16;
         const LLRect dispRect(m.W - pad - dw, y - 2, m.W - pad, y - h + 2);
@@ -331,14 +340,14 @@ void KVTexView::draw()
     {
         const S32 h = m.headRow();
         const std::string name = it ? it->getName() : kvtr("Texture");
-        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         y -= h + 8;
     }
     // ---- description ----
     LLRect descRc;
     if (controls)
     {
-        addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, DXFont::LEFT, DXFont::TOP);
         y -= m.lh + 3;
         descRc = LLRect(pad, y, m.W - pad, y - m.fieldHeight());
         y -= m.fieldHeight() + 8;
@@ -353,26 +362,26 @@ void KVTexView::draw()
     // ---- loading: a dim veil, the words and the real download progress ----
     if (!missing && (!dims_known || saving))
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(m.imageRect, kvtheme::themed(LLColor4(0.01f, 0.03f, 0.05f, 0.72f)), true);
         const S32 cx = (m.imageRect.mLeft + m.imageRect.mRight) / 2;
         const S32 cy = (m.imageRect.mTop + m.imageRect.mBottom) / 2;
         const F32 prog = tex ? std::clamp(tex->getDownloadProgress(), 0.f, 1.f) : 0.f;
         const std::string what = saving ? kvtr("RECEIVING THE FULL IMAGE") : kvtr("RECEIVING");
-        addText(m.text, tex && prog > 0.f ? llformat("%s  %d%%", what.c_str(), (S32)(prog * 100.f)) : what, bold, cx, cy + 10, m.colA, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(m.text, tex && prog > 0.f ? llformat("%s  %d%%", what.c_str(), (S32)(prog * 100.f)) : what, bold, cx, cy + 10, m.colA, DXFont::HCENTER, DXFont::VCENTER);
         const S32 bw = std::max(60, m.imageRect.getWidth() * 6 / 10);
         const LLRect bar(cx - bw / 2, cy - 6, cx + bw / 2, cy - 12);
-        dx_rect_2d(bar, LLColor4(1.f, 1.f, 1.f, 0.06f), true);
+        dx_rect_2d(bar, kvpalette::veil(0.06f), true);
         dx_rect_2d(bar, withAlpha(m.colA, 0.45f), false);
         if (prog > 0.f) { dx_rect_2d(LLRect(bar.mLeft, bar.mTop, bar.mLeft + (S32)((F32)bw * prog), bar.mBottom), m.colA, true); }
     }
     if (missing)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(m.imageRect, LLColor4(0.06f, 0.02f, 0.03f, 0.85f), true);
-        dx_line_2d(m.imageRect.mLeft + 20, m.imageRect.mTop - 20, m.imageRect.mRight - 20, m.imageRect.mBottom + 20, withAlpha(kBad, 0.6f));
-        dx_line_2d(m.imageRect.mRight - 20, m.imageRect.mTop - 20, m.imageRect.mLeft + 20, m.imageRect.mBottom + 20, withAlpha(kBad, 0.6f));
-        addText(m.text, kvtr("ASSET MISSING"), bold, (m.imageRect.mLeft + m.imageRect.mRight) / 2, (m.imageRect.mTop + m.imageRect.mBottom) / 2, kBad, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        dx_line_2d(m.imageRect.mLeft + 20, m.imageRect.mTop - 20, m.imageRect.mRight - 20, m.imageRect.mBottom + 20, withAlpha(kvpalette::defaultTone(kvpalette::T_BAD, false), 0.6f));
+        dx_line_2d(m.imageRect.mRight - 20, m.imageRect.mTop - 20, m.imageRect.mLeft + 20, m.imageRect.mBottom + 20, withAlpha(kvpalette::defaultTone(kvpalette::T_BAD, false), 0.6f));
+        addText(m.text, kvtr("ASSET MISSING"), bold, (m.imageRect.mLeft + m.imageRect.mRight) / 2, (m.imageRect.mTop + m.imageRect.mBottom) / 2, kvpalette::defaultTone(kvpalette::T_BAD, false), DXFont::HCENTER, DXFont::VCENTER);
     }
 
     // ---- the tools in the corner of the image ----
@@ -402,25 +411,25 @@ void KVTexView::draw()
     // ---- under the image: size, ratio, format, detail ----
     {
         const S32 h = m.imgFootHeight();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(pad, y, m.W - pad, y, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(pad, y, m.W - pad, y, kvpalette::veil(0.10f));
         const S32 mid = y - h / 2;
         const std::string dim = dims_known ? llformat("%d x %d px", iw, ih) : std::string("-- x -- px");
-        addText(m.text, dim, sm, pad + 2, mid, dims_known ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, dim, sm, pad + 2, mid, dims_known ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
         S32 x = pad + 2 + sm->getWidth(dim) + 14;
         if (dims_known)
         {
             S32 a = iw, b = ih;
             while (b) { const S32 t = a % b; a = b; b = t; }
-            addText(m.text, llformat("%d:%d", iw / std::max(a, 1), ih / std::max(a, 1)), sm, x, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, llformat("%d:%d", iw / std::max(a, 1), ih / std::max(a, 1)), sm, x, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
             x += sm->getWidth("0000:0000") + 4;
             const S32 comps = tex->getComponents();
             const std::string kind = comps == 1 ? kvtr("GRAY") : (comps == 2 ? kvtr("GRAY + ALPHA") : std::string(comps == 3 ? "RGB" : "RGBA"));
-            addText(m.text, kind, sm, x, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, kind, sm, x, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
             const S32 level = tex->getDiscardLevel();
             const S32 maxlevel = std::max(tex->getMaxDiscardLevel(), 1);
             const bool full = level <= 0;
-            addText(m.text, full ? kvtr("full detail") : kvtrf("detail [LEVEL] of [COUNT]", { { "[LEVEL]", llformat("%d", std::max(1, maxlevel - level + 1)) }, { "[COUNT]", llformat("%d", maxlevel + 1) } }), sm, m.W - pad - 2, mid, full ? kGood : kWarn, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(m.text, full ? kvtr("full detail") : kvtrf("detail [LEVEL] of [COUNT]", { { "[LEVEL]", llformat("%d", std::max(1, maxlevel - level + 1)) }, { "[COUNT]", llformat("%d", maxlevel + 1) } }), sm, m.W - pad - 2, mid, full ? kGood : kWarn, DXFont::RIGHT, DXFont::VCENTER);
         }
         y -= h + 8;
     }
@@ -431,7 +440,7 @@ void KVTexView::draw()
     {
         const S32 h = m.ratioRow();
         const S32 mid = y - h / 2;
-        addText(m.text, kvtr("VIEW AS"), sm, pad, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvtr("VIEW AS"), sm, pad, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
         S32 x = pad + sm->getWidth(kvtr("VIEW AS")) + 8;
         const F32 cur = fl->getViewRatio();
         for (S32 i = 0; i < kRatioCount; ++i)
@@ -477,15 +486,15 @@ void KVTexView::draw()
     }
 
     // ---- the details ----
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_line_2d(pad, y + 5, m.W - pad, y + 5, LLColor4(1.f, 1.f, 1.f, 0.10f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_line_2d(pad, y + 5, m.W - pad, y + 5, kvpalette::veil(0.10f));
     {
         const S32 row = m.metaRow();
         auto line = [&](S32 yy, const std::string& key, const std::string& value, bool mono)
         {
             const S32 mid = yy - row / 2;
-            addText(m.text, fitText(sm, key, 58), sm, pad, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-            addText(m.text, fitText(sm, value, m.W - pad * 2 - 150), sm, pad + 62, mid, mono ? kDim : kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, fitText(sm, key, 58), sm, pad, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
+            addText(m.text, fitText(sm, value, m.W - pad * 2 - 150), sm, pad + 62, mid, mono ? kDim : kText, DXFont::LEFT, DXFont::VCENTER);
         };
         const LLUUID asset = it ? it->getAssetUUID() : LLUUID::null;
         line(y, kvtr("ASSET"), asset.notNull() ? asset.asString() : std::string("--"), true);
@@ -519,9 +528,9 @@ void KVTexView::draw()
             {
                 const S32 w = sm->getWidth(names[i]) + 12;
                 const LLRect pr(x, mid + m.lh / 2 + 2, x + w, mid - m.lh / 2 - 2);
-                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.12f) : LLColor4(1.f, 1.f, 1.f, 0.03f), true);
-                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.5f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-                addText(m.text, names[i], sm, (pr.mLeft + pr.mRight) / 2, mid, can[i] ? kGood : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.12f) : kvpalette::veil(0.03f), true);
+                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.5f) : kvpalette::veil(0.14f), false);
+                addText(m.text, names[i], sm, (pr.mLeft + pr.mRight) / 2, mid, can[i] ? kGood : kMute, DXFont::HCENTER, DXFont::VCENTER);
                 x += w + 4;
             }
         }
@@ -531,7 +540,7 @@ void KVTexView::draw()
     // ---- state line ----
     {
         const S32 h = m.footHeight();
-        dx_line_2d(0, y, m.W, y, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        dx_line_2d(0, y, m.W, y, kvpalette::veil(0.10f));
         std::string line;
         LLColor4 dot = kGood;
         if (missing) { line = kvtr("The asset is missing or has not arrived"); dot = kBad; }
@@ -543,7 +552,7 @@ void KVTexView::draw()
         else if (tex->getDiscardLevel() > 0) { line = kvtr("Showing a reduced detail level, the rest is still arriving"); dot = kWarn; }
         else { line = kvtr("Full image loaded"); }
         fillCircle(pad + 4.f, (F32)(y - h / 2), 3.5f, dot);
-        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, y - h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, y - h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -569,7 +578,7 @@ void KVTexView::Impl::press(const Hit& h)
     switch (h.kind)
     {
     case H_THEME:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_FIT: fit = true; panX = panY = 0; break;
     case H_ONE: fit = false; panX = panY = 0; break;

@@ -105,7 +105,7 @@
           height="15"
           left="15"
           name="name_label"
-          text_color="White"
+          text_color="UiTextBright"
           top="0"
           width="290">
           Model name:
@@ -835,7 +835,7 @@
                       layout="topleft"
                       left="0"
                       name="first_step_name"
-                      text_color="White"
+                      text_color="UiTextBright"
                       top_pad="0"
                       width="210"
                       valign="center">
@@ -901,7 +901,7 @@
                       layout="topleft"
                       left="0"
                       name="method_label"
-                      text_color="White"
+                      text_color="UiTextBright"
                       top_pad="0">
                       Step 2: Convert to hulls (optional)
                     </text>
@@ -997,7 +997,7 @@
                       layout="topleft"
                       left="0"
                       name="method_label"
-                      text_color="White"
+                      text_color="UiTextBright"
                       top_pad="0">
                       Step 2: Convert to hulls (optional)
                     </text>
@@ -1125,7 +1125,7 @@
                   width="589"
                   visible="false">
                     <text
-                      text_color="White"
+                      text_color="UiTextBright"
                       follows="left|top"
                       height="20"
                       left="0"
@@ -1238,7 +1238,7 @@
                       height="15"
                       layout="topleft"
                       left="0"
-                      text_color="White"
+                      text_color="UiTextBright"
                       top_pad="3"
                       name="results_text"
                       width="50">
@@ -1249,7 +1249,7 @@
                       height="15"
                       layout="topleft"
                       left_pad="0"
-                      text_color="White"
+                      text_color="UiTextBright"
                       top_delta="0"
                       name="physics_triangles"
                       width="90">
@@ -1262,7 +1262,7 @@
                       left_pad="0"
                       name="physics_points"
                       top_delta="0"
-                      text_color="White"
+                      text_color="UiTextBright"
                       width="85">
                       Vertices: [POINTS],
                     </text>
@@ -1273,7 +1273,7 @@
                       left_pad="0"
                       name="physics_hulls"
                       top_delta="0"
-                      text_color="White">
+                      text_color="UiTextBright">
                       Hulls: [HULLS]
                     </text>
                 </panel>
@@ -1323,7 +1323,7 @@
              height="16"
              left="20"
              name="scale_label"
-             text_color="White"
+             text_color="UiTextBright"
              top="15"
              width="140">
              Scale (1=no scaling):
@@ -1343,7 +1343,7 @@
              height="15"
              left_pad="20"
              name="dimensions_label"
-             text_color="White"
+             text_color="UiTextBright"
              width="90">
              Dimensions:
            </text>
@@ -1352,7 +1352,7 @@
              height="15"
              left_pad="0"
              name="import_dimensions"
-             text_color="White"
+             text_color="UiTextBright"
              width="140">
              [X] X [Y] X [Z]
            </text>
@@ -1361,7 +1361,7 @@
              follows="top|left"
              name="upload_textures"
              label="Include textures"
-             label_text.text_color="White"
+             label_text.text_color="UiTextBright"
              left="20"
              top_pad="20"/>
      </panel>
@@ -1383,7 +1383,7 @@
           follows="top|left"
           height="15"
           label="Include skin weight"
-          label_text.text_color="White"
+          label_text.text_color="UiTextBright"
           name="upload_skin"
           top="8"
           left="20"/>
@@ -1391,7 +1391,7 @@
           follows="top|left"
           height="15"
           label="Include joint positions"
-          label_text.text_color="White"
+          label_text.text_color="UiTextBright"
           name="upload_joints"
           left_delta="0"
           top_pad="7"/>
@@ -1399,7 +1399,7 @@
           follows="top|left"
           height="15"
           label="Lock scale if joint position defined"
-          label_text.text_color="White"
+          label_text.text_color="UiTextBright"
           name="lock_scale_if_joint_position"
           top_pad="7"/>
         <text
@@ -1408,7 +1408,7 @@
           layout="topleft"
           left="240"
           name="pelvis_offset_label"
-          text_color="White"
+          text_color="UiTextBright"
           top="8"
           width="200">
           Z offset (raise or lower avatar):
@@ -1573,7 +1573,7 @@
        <button
          follows="top|left"
          label="Calculate weights &amp; fee"
-         label_color="White"
+         label_color="UiTextBright"
          layout="topleft"
          left="3"
          name="calculate_btn"
@@ -1584,7 +1584,7 @@
        <button
          follows="top|left"
          label="Cancel"
-         label_color="White"
+         label_color="UiTextBright"
          layout="topleft"
          left_pad="6"
          name="cancel_btn"
@@ -1595,9 +1595,9 @@
          follows="top|left"
          label="Upload"
          layout="topleft"
-         label_color="White"
+         label_color="UiTextBright"
          left="35"
-         name="ok_btn"
+         name="ok_btn" role="caution"
          top="3"
          height="20"
          visible="false"
@@ -1606,9 +1606,9 @@
        <button
          follows="top|right"
          label="Clear settings &amp; reset form"
-         label_color="White"
+         label_color="UiTextBright"
          layout="topleft"
-         name="reset_btn"
+         name="reset_btn" role="caution"
          right="-5"
          top="3"
          height="20"
@@ -1813,13 +1813,13 @@ Analysed:
          left="6"
          name="warning_title"
          top_pad="2"
-         text_color="DrYellow"
+         text_color="UiWarning"
          visible="true"
          width="40">
          NOTE:
        </text>
        <text
-         text_color="White"
+         text_color="UiTextBright"
          height="20"
          layout="topleft"
          left_pad="1"
@@ -1832,7 +1832,7 @@ Analysed:
          You don't have rights to upload mesh models. [[VURL] Find out how] to get certified.
        </text> 
        <text
-         text_color="Yellow"
+         text_color="UiWarning"
          layout="topleft"
          top_pad="-2"
          left="6"
@@ -1847,7 +1847,7 @@ Analysed:
    layout="topleft"
    left="640"
    name="lod_label"
-   text_color="White"
+   text_color="UiTextBright"
    top="29"
    height="15"
    width="290">
@@ -1885,7 +1885,7 @@ Analysed:
     <text
       follows="top|left"
       layout="topleft"
-      text_color="White"
+      text_color="UiTextBright"
       top="5"
       left_pad="20"
       name="label_display"
@@ -1895,7 +1895,7 @@ Analysed:
     <check_box
       follows="top|left"
       label="Edges"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       left_delta="0"
       name="show_edges"
@@ -1904,7 +1904,7 @@ Analysed:
     <check_box
       follows="top|left"
       label="Physics"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       name="show_physics"
       top_pad="10">
@@ -1912,7 +1912,7 @@ Analysed:
     <check_box
       follows="top|left"
       label="Textures"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       name="show_textures"
       top_pad="10">
@@ -1920,7 +1920,7 @@ Analysed:
     <check_box
       follows="top|left"
       label="Skin weights"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       name="show_skin_weight"
       top_pad="10">
@@ -1928,7 +1928,7 @@ Analysed:
     <check_box
       follows="top|left"
       label="Joint position overrides"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       word_wrap="down"
       width="130"
       layout="topleft"
@@ -1938,7 +1938,7 @@ Analysed:
     <check_box
       follows="top|left"
       label="Joints"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       name="show_joint_positions"
       top_pad="21">

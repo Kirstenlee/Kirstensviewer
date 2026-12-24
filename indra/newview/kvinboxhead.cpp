@@ -27,12 +27,12 @@
 
 #include "kvinboxhead.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 #include "llbutton.h"
 #include "llfolderview.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lltextbox.h"
 #include "llinventorypanel.h"
 #include "lllocalcliprect.h"
@@ -54,9 +54,9 @@ namespace
     using namespace kvui;
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     // every fresh item and folder of the inbox is marked as seen
     void markAllSeen(LLPanel* panel)
@@ -105,18 +105,18 @@ void KVInboxHead::draw()
         fresh_text->setReadOnlyColor(LLColor4::transparent);
     }
 
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     LLColor4 a, b;
     themeColors(theme, a, b);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLRect rect = getLocalRect();
     const bool open = button->getToggleState();
     const bool hov = inside && rect.pointInRect(mouseX, mouseY);
     const U32 total = panel->getTotalItemCount();
     const U32 fresh = panel->getFreshItemCount();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
     LLLocalClipRect clip(rect);
     dx_rect_2d(rect, withAlpha(a, hov ? 0.18f : 0.09f), true);
@@ -124,10 +124,10 @@ void KVInboxHead::draw()
 
     const S32 mid = (rect.mTop + rect.mBottom) / 2;
     TextList text;
-    addText(text, open ? "v" : ">", bold, rect.mLeft + 12, mid, a, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, open ? "v" : ">", bold, rect.mLeft + 12, mid, a, DXFont::LEFT, DXFont::VCENTER);
     std::string title = kvtr("RECEIVED ITEMS");
     if (total > 0) { title += llformat("  (%u)", total); }
-    addText(text, title, bold, rect.mLeft + 28, mid, a, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, title, bold, rect.mLeft + 28, mid, a, DXFont::LEFT, DXFont::VCENTER);
 
     S32 right = rect.mRight - 10;
     mSeenRect = LLRect();
@@ -137,10 +137,13 @@ void KVInboxHead::draw()
         const S32 w = sm->getWidth(label) + 14;
         mSeenRect = LLRect(right - w, mid + sm->getLineHeight() / 2 + 3, right, mid - sm->getLineHeight() / 2 - 3);
         const bool h2 = inside && mSeenRect.pointInRect(mouseX, mouseY);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(mSeenRect, h2 ? withAlpha(a, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(mSeenRect, h2 ? withAlpha(a, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(text, label, sm, (mSeenRect.mLeft + mSeenRect.mRight) / 2, mid, h2 ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(mSeenRect, a, true, h2, false, false, false))
+        {
+            dx_rect_2d(mSeenRect, h2 ? withAlpha(a, 0.22f) : kvpalette::veil(0.05f), true);
+            dx_rect_2d(mSeenRect, h2 ? withAlpha(a, 0.85f) : kvpalette::veil(0.16f), false);
+        }
+        addText(text, label, sm, (mSeenRect.mLeft + mSeenRect.mRight) / 2, mid, h2 ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         right = mSeenRect.mLeft - 6;
     }
     if (fresh > 0)
@@ -148,10 +151,10 @@ void KVInboxHead::draw()
         const std::string label = kvtrf("[COUNT] NEW", { { "[COUNT]", llformat("%u", fresh) } });
         const S32 w = sm->getWidth(label) + 14;
         const LLRect nr(right - w, mid + sm->getLineHeight() / 2 + 3, right, mid - sm->getLineHeight() / 2 - 3);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(nr, withAlpha(kWarn, 0.14f), true);
         dx_rect_2d(nr, withAlpha(kWarn, 0.55f), false);
-        addText(text, label, sm, (nr.mLeft + nr.mRight) / 2, mid, kWarn, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, label, sm, (nr.mLeft + nr.mRight) / 2, mid, kWarn, DXFont::HCENTER, DXFont::VCENTER);
     }
     flushText(text);
 }

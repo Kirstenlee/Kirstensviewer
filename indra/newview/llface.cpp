@@ -40,15 +40,13 @@
 
 #include "dxdrawpoolavatar.h"
 #include "dxdrawpoolbump.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lllightconstants.h"
 #include "llsky.h"
 #include "llviewercamera.h"
 #include "llviewertexturelist.h"
 #include "llvopartgroup.h"
 #include "llvovolume.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewerregion.h"
 #include "llviewerwindow.h"
@@ -146,7 +144,7 @@ void LLFace::init(LLDrawable* drawablep, LLViewerObject* objp)
     //special value to indicate uninitialized position
     mIndicesIndex   = 0xFFFFFFFF;
 
-    for (U32 i = 0; i < LLRender::NUM_TEXTURE_CHANNELS; ++i)
+    for (U32 i = 0; i < DXRender::NUM_TEXTURE_CHANNELS; ++i)
     {
         mIndexInTex[i] = 0;
         mTexture[i] = NULL;
@@ -162,6 +160,8 @@ void LLFace::init(LLDrawable* drawablep, LLViewerObject* objp)
 
     mTextureMatrix = NULL;
     mDrawInfo = NULL;
+    mSortBatch = NULL;
+    mSortRecord = -1;
 
     mFaceColor = LLColor4(1,0,0,1);
 
@@ -176,12 +176,15 @@ void LLFace::init(LLDrawable* drawablep, LLViewerObject* objp)
 
 void LLFace::destroy()
 {
-    if (gDebugGL)
+    // S24 : must run first; the alpha pool dereferences the batch's face pointers until the batch is rebuilt
+    setSortBatch(NULL);
+
+    if (DXDevice::sDebugDX)
     {
         DXPipeline::checkReferences(gPipeline, this);
     }
 
-    for (U32 i = 0; i < LLRender::NUM_TEXTURE_CHANNELS; ++i)
+    for (U32 i = 0; i < DXRender::NUM_TEXTURE_CHANNELS; ++i)
     {
         if(mTexture[i].notNull())
         {
@@ -268,7 +271,7 @@ void LLFace::setPool(LLFacePool* new_pool, LLViewerTexture *texturep)
 
 void LLFace::setTexture(U32 ch, LLViewerTexture* tex)
 {
-    llassert(ch < LLRender::NUM_TEXTURE_CHANNELS);
+    llassert(ch < DXRender::NUM_TEXTURE_CHANNELS);
 
     if(mTexture[ch] == tex)
     {
@@ -295,22 +298,22 @@ void LLFace::setTexture(LLViewerTexture* tex)
 
 void LLFace::setDiffuseMap(LLViewerTexture* tex)
 {
-    setTexture(LLRender::DIFFUSE_MAP, tex);
+    setTexture(DXRender::DIFFUSE_MAP, tex);
 }
 
 void LLFace::setAlternateDiffuseMap(LLViewerTexture* tex)
 {
-    setTexture(LLRender::ALTERNATE_DIFFUSE_MAP, tex);
+    setTexture(DXRender::ALTERNATE_DIFFUSE_MAP, tex);
 }
 
 void LLFace::setNormalMap(LLViewerTexture* tex)
 {
-    setTexture(LLRender::NORMAL_MAP, tex);
+    setTexture(DXRender::NORMAL_MAP, tex);
 }
 
 void LLFace::setSpecularMap(LLViewerTexture* tex)
 {
-    setTexture(LLRender::SPECULAR_MAP, tex);
+    setTexture(DXRender::SPECULAR_MAP, tex);
 }
 
 void LLFace::dirtyTexture()
@@ -320,7 +323,7 @@ void LLFace::dirtyTexture()
 
     if (mVObjp.notNull() && mVObjp->getVolume())
     {
-        for (U32 ch = 0; ch < LLRender::NUM_TEXTURE_CHANNELS; ++ch)
+        for (U32 ch = 0; ch < DXRender::NUM_TEXTURE_CHANNELS; ++ch)
         {
             if (mTexture[ch].notNull() && mTexture[ch]->getComponents() == 4)
             { //dirty texture on an alpha object should be treated as an LoD update
@@ -341,7 +344,7 @@ void LLFace::dirtyTexture()
 
 void LLFace::switchTexture(U32 ch, LLViewerTexture* new_texture)
 {
-    llassert(ch < LLRender::NUM_TEXTURE_CHANNELS);
+    llassert(ch < DXRender::NUM_TEXTURE_CHANNELS);
 
     if(mTexture[ch] == new_texture)
     {
@@ -354,7 +357,7 @@ void LLFace::switchTexture(U32 ch, LLViewerTexture* new_texture)
         return;
     }
 
-    if (ch == LLRender::DIFFUSE_MAP)
+    if (ch == DXRender::DIFFUSE_MAP)
     {
         getViewerObject()->changeTEImage(mTEOffset, new_texture) ;
     }
@@ -470,11 +473,11 @@ U16 LLFace::getGeometry(LLStrider<LLVector3> &vertices, LLStrider<LLVector3> &no
     if (mVertexBuffer.notNull())
     {
         mVertexBuffer->getVertexStrider(vertices,   mGeomIndex, mGeomCount);
-        if (mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_NORMAL))
+        if (mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_NORMAL))
         {
             mVertexBuffer->getNormalStrider(normals,    mGeomIndex, mGeomCount);
         }
-        if (mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_TEXCOORD0))
+        if (mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_TEXCOORD0))
         {
             mVertexBuffer->getTexCoord0Strider(tex_coords, mGeomIndex, mGeomCount);
         }
@@ -540,7 +543,7 @@ void LLFace::renderSelected(LLViewerTexture *imagep, const LLColor4& color)
         {
             // cheaters sometimes prosper...
             //
-            LLVertexBuffer* vertex_buffer = mVertexBuffer.get();
+            DXVertexBuffer* vertex_buffer = mVertexBuffer.get();
             // To display selection markers (white squares with the rounded cross at the center)
             // on faces with GLTF textures we use a spectal vertex buffer with other transforms
             if (const LLTextureEntry* te = getTextureEntry())
@@ -554,7 +557,7 @@ void LLFace::renderSelected(LLViewerTexture *imagep, const LLColor4& color)
             if (vertex_buffer)
             {
                 vertex_buffer->setBuffer();
-                vertex_buffer->draw(LLRender::TRIANGLES, mIndicesCount, mIndicesIndex);
+                vertex_buffer->draw(DXRender::TRIANGLES, mIndicesCount, mIndicesIndex);
             }
         }
 
@@ -583,7 +586,7 @@ void renderFace(LLDrawable* drawable, LLFace *face)
         if (volume)
         {
             const LLVolumeFace& vol_face = volume->getVolumeFace(face->getTEOffset());
-            LLVertexBuffer::drawElements(LLRender::TRIANGLES, vol_face.mPositions, NULL, vol_face.mNumIndices, vol_face.mIndices);
+            DXVertexBuffer::drawElements(DXRender::TRIANGLES, vol_face.mPositions, NULL, vol_face.mNumIndices, vol_face.mIndices);
         }
     }
 }
@@ -592,7 +595,7 @@ void LLFace::renderOneWireframe(const LLColor4 &color, F32 fogCfx, bool wirefram
 {
     if (bRenderHiddenSelections)
     {
-        gDX.blendFunc(LLRender::BF_SOURCE_COLOR, LLRender::BF_ONE);
+        gDX.blendFunc(DXRender::BF_SOURCE_COLOR, DXRender::BF_ONE);
         DXDepthTest gls_depth(true, false, DX_GEQUAL);
         if (shader)
         {
@@ -610,14 +613,16 @@ void LLFace::renderOneWireframe(const LLColor4 &color, F32 fogCfx, bool wirefram
     }
 
     gDX.flush();
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
-    gDX.diffuseColor4f(color.mV[VRED] * 2, color.mV[VGREEN] * 2, color.mV[VBLUE] * 2, color.mV[VALPHA]);
+    // [S24] faint: every triangle edge shows here, 1 px being the thinnest a line goes
+    constexpr F32 EDGE_ALPHA = 0.3f;
+    gDX.diffuseColor4f(color.mV[VRED] * 2, color.mV[VGREEN] * 2, color.mV[VBLUE] * 2, EDGE_ALPHA);
 
     {
-        DXStateDisable depth(wireframe_selection ? 0 : DX_BLEND);
+        DXStateEnable blend(DX_BLEND);
 
-        DXStateEnable offset(GL_POLYGON_OFFSET_LINE);
+        DXStateEnable offset(DX_POLYGON_OFFSET_LINE);
         // D3D11 fill mode (wireframe vs solid) is a rasterizer-state CREATION-time field, not
         // per-draw like GL's glPolygonMode() - handled via DXStateCache::getRasterizerState()'s
         // wireframe_enabled param. No D3D11 line-width equivalent for wireframe edges (always
@@ -635,6 +640,42 @@ void LLFace::renderOneWireframe(const LLColor4 &color, F32 fogCfx, bool wirefram
             DXState::isEnabled(DX_CULL_FACE), DXState::isEnabled(DX_SCISSOR_TEST),
             DXState::isEnabled(DX_DEPTH_CLAMP), 0.f, 0.f, false);
         ctx->RSSetState(normal_rs);
+    }
+}
+
+// [S24] Move this face to a new alpha batch, removing it from the old one.
+void LLFace::setSortBatch(LLDrawInfo* batch, S32 record)
+{
+    if (mSortBatch == batch)
+    {
+        mSortRecord = -1; // a second record in the same batch, so release must search
+        return;
+    }
+    if (mSortBatch)
+    {
+        // records are nulled, never removed, so the other faces keep their indices
+        std::vector<DXDrawFace>& records = mSortBatch->mDXFaces;
+        if (mSortRecord >= 0 && mSortRecord < (S32)records.size() && records[mSortRecord].face == this)
+        {
+            records[mSortRecord].face = nullptr;
+        }
+        else
+        {
+            for (DXDrawFace& entry : records)
+            {
+                if (entry.face == this)
+                {
+                    entry.face = nullptr;
+                }
+            }
+        }
+        mSortBatch->unref();
+    }
+    mSortBatch = batch;
+    mSortRecord = record;
+    if (mSortBatch)
+    {
+        mSortBatch->ref();
     }
 }
 
@@ -934,7 +975,7 @@ void LLFace::getPlanarProjectedParams(LLQuaternion* face_rot, LLVector3* face_po
 
 // Returns the necessary texture transform to align this face's TE to align_to's TE
 bool LLFace::calcAlignedPlanarTE(const LLFace* align_to,  LLVector2* res_st_offset,
-                                 LLVector2* res_st_scale, F32* res_st_rot, LLRender::eTexIndex map) const
+                                 LLVector2* res_st_scale, F32* res_st_rot, DXRender::eTexIndex map) const
 {
     if (!align_to)
     {
@@ -959,22 +1000,22 @@ bool LLFace::calcAlignedPlanarTE(const LLFace* align_to,  LLVector2* res_st_offs
     F32 map_rot = 0.f, map_scaleS = 0.f, map_scaleT = 0.f, map_offsS = 0.f, map_offsT = 0.f;
 
     LLMaterial* mat = orig_tep->getMaterialParams();
-    if (!mat && map != LLRender::DIFFUSE_MAP)
+    if (!mat && map != DXRender::DIFFUSE_MAP)
     {
         LL_WARNS_ONCE("llface") << "Face is set to use specular or normal map but has no material, defaulting to diffuse" << LL_ENDL;
-        map = LLRender::DIFFUSE_MAP;
+        map = DXRender::DIFFUSE_MAP;
     }
 
     switch (map)
     {
-    case LLRender::DIFFUSE_MAP:
+    case DXRender::DIFFUSE_MAP:
         map_rot = orig_tep->getRotation();
         map_scaleS = orig_tep->mScaleS;
         map_scaleT = orig_tep->mScaleT;
         map_offsS = orig_tep->mOffsetS;
         map_offsT = orig_tep->mOffsetT;
         break;
-    case LLRender::NORMAL_MAP:
+    case DXRender::NORMAL_MAP:
         if (mat->getNormalID().isNull())
         {
             return false;
@@ -985,7 +1026,7 @@ bool LLFace::calcAlignedPlanarTE(const LLFace* align_to,  LLVector2* res_st_offs
         map_offsS = mat->getNormalOffsetX();
         map_offsT = mat->getNormalOffsetY();
         break;
-    case LLRender::SPECULAR_MAP:
+    case DXRender::SPECULAR_MAP:
         if (mat->getSpecularID().isNull())
         {
             return false;
@@ -1176,16 +1217,16 @@ bool LLFace::canRenderAsMask()
 
 //helper function for pushing primitives for transform shaders and cleaning up
 //uninitialized data on the tail, plus tracking number of expected primitives
-void push_for_transform(LLVertexBuffer* buff, U32 source_count, U32 dest_count)
+void push_for_transform(DXVertexBuffer* buff, U32 source_count, U32 dest_count)
 {
     if (source_count > 0 && dest_count >= source_count) //protect against possible U32 wrapping
     {
         //push source primitives
-        buff->drawArrays(LLRender::POINTS, 0, source_count);
+        buff->drawArrays(DXRender::POINTS, 0, source_count);
         U32 tail = dest_count-source_count;
         for (U32 i = 0; i < tail; ++i)
         { //copy last source primitive into each element in tail
-            buff->drawArrays(LLRender::POINTS, source_count-1, 1);
+            buff->drawArrays(DXRender::POINTS, source_count-1, 1);
         }
         gPipeline.mTransformFeedbackPrimitives += dest_count;
     }
@@ -1204,7 +1245,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
 
     if (face_index < 0 || face_index >= volume.getNumVolumeFaces())
     {
-        if (gDebugGL)
+        if (DXDevice::sDebugDX)
         {
             LL_WARNS() << "Face index is out of bounds!" << LL_ENDL;
             LL_WARNS() << "Attempt get volume face out of range!"
@@ -1230,7 +1271,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
     {
         if (num_indices + mIndicesIndex > mVertexBuffer->getNumIndices())
         {
-            if (gDebugGL)
+            if (DXDevice::sDebugDX)
             {
                 LL_WARNS() << "Index buffer overflow!" << LL_ENDL;
                 LL_WARNS() << "Indices Count: " << mIndicesCount
@@ -1246,7 +1287,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
 
         if (num_vertices + (U32)mGeomIndex > mVertexBuffer->getNumVerts())
         {
-            if (gDebugGL)
+            if (DXDevice::sDebugDX)
             {
                 LL_WARNS() << "Vertex buffer overflow!" << LL_ENDL;
                 llassert(no_debug_assert);
@@ -1268,7 +1309,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
         // Create a temporary vertex buffer to provide transforms for GLTF textures
         if (mVertexBufferGLTF.isNull())
         {
-            mVertexBufferGLTF = new LLVertexBuffer(mVertexBuffer->getTypeMask());
+            mVertexBufferGLTF = new DXVertexBuffer(mVertexBuffer->getTypeMask());
         }
 
         // Clone the existing vertex buffer into the temporary   one
@@ -1293,16 +1334,16 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
     {
         switch (DXPipeline::sRenderHighlightTextureChannel)
         {
-        case LLRender::BASECOLOR_MAP:
+        case DXRender::BASECOLOR_MAP:
             gltf_info_index = LLGLTFMaterial::GLTF_TEXTURE_INFO_BASE_COLOR;
             break;
-        case LLRender::METALLIC_ROUGHNESS_MAP:
+        case DXRender::METALLIC_ROUGHNESS_MAP:
             gltf_info_index = LLGLTFMaterial::GLTF_TEXTURE_INFO_METALLIC_ROUGHNESS;
             break;
-        case LLRender::GLTF_NORMAL_MAP:
+        case DXRender::GLTF_NORMAL_MAP:
             gltf_info_index = LLGLTFMaterial::GLTF_TEXTURE_INFO_NORMAL;
             break;
-        case LLRender::EMISSIVE_MAP:
+        case DXRender::EMISSIVE_MAP:
             gltf_info_index = LLGLTFMaterial::GLTF_TEXTURE_INFO_EMISSIVE;
             break;
         default:; // just to make clang happy
@@ -1334,11 +1375,11 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
 
     bool rebuild_pos = full_rebuild || mDrawablep->isState(LLDrawable::REBUILD_POSITION);
     bool rebuild_color = full_rebuild || mDrawablep->isState(LLDrawable::REBUILD_COLOR);
-    bool rebuild_emissive = rebuild_color && mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_EMISSIVE);
+    bool rebuild_emissive = rebuild_color && mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_EMISSIVE);
     bool rebuild_tcoord = full_rebuild || mDrawablep->isState(LLDrawable::REBUILD_TCOORD);
-    bool rebuild_normal = rebuild_pos && mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_NORMAL);
-    bool rebuild_tangent = rebuild_pos && mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_TANGENT);
-    bool rebuild_weights = rebuild_pos && mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_WEIGHT4);
+    bool rebuild_normal = rebuild_pos && mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_NORMAL);
+    bool rebuild_tangent = rebuild_pos && mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_TANGENT);
+    bool rebuild_weights = rebuild_pos && mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_WEIGHT4);
 
     const U8 bump_code = tep ? tep->getBumpmap() : 0;
 
@@ -1549,7 +1590,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
     {
         //if it's not fullbright and has no normals, bake sunlight based on face normal
         //bool bake_sunlight = !getTextureEntry()->getFullbright() &&
-        //  !mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_NORMAL);
+        //  !mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_NORMAL);
 
         if (rebuild_tcoord)
         {
@@ -1576,11 +1617,11 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
                     break;
                     case BE_BRIGHTNESS:
                     case BE_DARKNESS:
-                    if( mTexture[LLRender::DIFFUSE_MAP].notNull() && mTexture[LLRender::DIFFUSE_MAP]->hasGLTexture())
+                    if( mTexture[DXRender::DIFFUSE_MAP].notNull() && mTexture[DXRender::DIFFUSE_MAP]->hasGLTexture())
                     {
                         // Offset by approximately one texel
-                        S32 cur_discard = mTexture[LLRender::DIFFUSE_MAP]->getDiscardLevel();
-                        S32 max_size = llmax( mTexture[LLRender::DIFFUSE_MAP]->getWidth(), mTexture[LLRender::DIFFUSE_MAP]->getHeight() );
+                        S32 cur_discard = mTexture[DXRender::DIFFUSE_MAP]->getDiscardLevel();
+                        S32 max_size = llmax( mTexture[DXRender::DIFFUSE_MAP]->getWidth(), mTexture[DXRender::DIFFUSE_MAP]->getHeight() );
                         max_size <<= cur_discard;
                         const F32 ARTIFICIAL_OFFSET = 2.f;
                         offset_multiple = ARTIFICIAL_OFFSET / (F32)max_size;
@@ -1655,12 +1696,12 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
             LLVector4a scalea;
             scalea.load3(scale.mV);
 
-            bool do_bump = bump_code && mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_TEXCOORD1);
+            bool do_bump = bump_code && mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_TEXCOORD1);
 
             if ((mat || gltf_mat) && !do_bump)
             {
-                do_bump  = mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_TEXCOORD1)
-                         || mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_TEXCOORD2);
+                do_bump  = mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_TEXCOORD1)
+                         || mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_TEXCOORD2);
             }
 
             // For GLTF materials: Transforms will be applied later
@@ -1805,7 +1846,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
                             break;
                         case 1:
                             xform_channel = XFORM_BLINNPHONG_NORMAL;
-                            if (mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_TEXCOORD1))
+                            if (mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_TEXCOORD1))
                             {
                                 mVertexBuffer->getTexCoord1Strider(dst, mGeomIndex, mGeomCount);
                                 if (mat && !tex_anim)
@@ -1826,7 +1867,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
                             break;
                         case 2:
                             xform_channel = XFORM_BLINNPHONG_SPECULAR;
-                            if (mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_TEXCOORD2))
+                            if (mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_TEXCOORD2))
                             {
                                 mVertexBuffer->getTexCoord2Strider(dst, mGeomIndex, mGeomCount);
                                 if (mat && !tex_anim)
@@ -1980,7 +2021,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
             S32* vp = (S32*) &val;
             *vp = index;
 
-            llassert(index < LLHLSLShader::sIndexedTextureChannels);
+            llassert(index < DXShaderProgram::sIndexedTextureChannels);
 
             LLVector4Logical mask;
             mask.clear();
@@ -2056,7 +2097,7 @@ bool LLFace::getGeometryVolume(const LLVolume& volume,
             LLVector4a::memcpyNonAliased16(weights, (F32*) vf.mWeights, num_vertices*4*sizeof(F32));
         }
 
-        if (rebuild_color && mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_COLOR) )
+        if (rebuild_color && mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_COLOR) )
         {
             mVertexBuffer->getColorStrider(colors, mGeomIndex, mGeomCount);
 
@@ -2144,7 +2185,7 @@ void LLFace::renderIndexed()
     if (mVertexBuffer.notNull())
     {
         mVertexBuffer->setBuffer();
-        mVertexBuffer->drawRange(LLRender::TRIANGLES, getGeomIndex(), getGeomIndex() + getGeomCount()-1, getIndicesCount(), getIndicesStart());
+        mVertexBuffer->drawRange(DXRender::TRIANGLES, getGeomIndex(), getGeomIndex() + getGeomCount()-1, getIndicesCount(), getIndicesStart());
     }
 }
 
@@ -2155,9 +2196,9 @@ bool LLFace::hasMedia() const
     {
         return true ;
     }
-    if(mTexture[LLRender::DIFFUSE_MAP].notNull())
+    if(mTexture[DXRender::DIFFUSE_MAP].notNull())
     {
-        return mTexture[LLRender::DIFFUSE_MAP]->hasParcelMedia() ;  //if has a parcel media
+        return mTexture[DXRender::DIFFUSE_MAP]->hasParcelMedia() ;  //if has a parcel media
     }
 
     return false ; //no media.
@@ -2211,7 +2252,7 @@ F32 LLFace::getTextureVirtualSize()
     face_area = LLFace::adjustPixelArea(mImportanceToCamera, face_area) ;
     if(face_area > LLViewerTexture::sMinLargeImageSize) //if is large image, shrink face_area by considering the partial overlapping.
     {
-        if(mImportanceToCamera > LEAST_IMPORTANCE_FOR_LARGE_IMAGE && mTexture[LLRender::DIFFUSE_MAP].notNull() && mTexture[LLRender::DIFFUSE_MAP]->isLargeImage())
+        if(mImportanceToCamera > LEAST_IMPORTANCE_FOR_LARGE_IMAGE && mTexture[DXRender::DIFFUSE_MAP].notNull() && mTexture[DXRender::DIFFUSE_MAP]->isLargeImage())
         {
             face_area *= adjustPartialOverlapPixelArea(cos_angle_to_view_dir, radius );
         }
@@ -2565,12 +2606,12 @@ LLVector3 LLFace::getPositionAgent() const
 
 LLViewerTexture* LLFace::getTexture(U32 ch) const
 {
-    llassert(ch < LLRender::NUM_TEXTURE_CHANNELS);
+    llassert(ch < DXRender::NUM_TEXTURE_CHANNELS);
 
     return mTexture[ch] ;
 }
 
-void LLFace::setVertexBuffer(LLVertexBuffer* buffer)
+void LLFace::setVertexBuffer(DXVertexBuffer* buffer)
 {
     if (buffer)
     {

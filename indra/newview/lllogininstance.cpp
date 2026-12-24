@@ -506,9 +506,7 @@ void LLLoginInstance::handleLoginSuccess(const LLSD& event)
 
 void LLLoginInstance::handleDisconnect(const LLSD& event)
 {
-    // placeholder
-
-    LL_INFOS("LLLogin") << "LLLoginInstance::handleDisconnect placeholder " << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
 }
 
 void LLLoginInstance::handleIndeterminate(const LLSD& event)

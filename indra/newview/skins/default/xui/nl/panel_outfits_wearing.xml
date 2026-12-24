@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Wearing"><accordion name="wearables_accordion"><accordion_tab name="tab_wearables" title="Draagbare items" /><accordion_tab name="tab_temp_attachments" title="Tijdelijke bijlagen" /></accordion><panel.string name="no_attachments">Geen bijlagen gedragen.</panel.string></panel>

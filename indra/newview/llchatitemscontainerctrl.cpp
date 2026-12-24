@@ -47,9 +47,13 @@
 
 #include "llslurl.h"
 
-static constexpr S32 msg_left_offset = 10;
-static constexpr S32 msg_right_offset = 10;
-static constexpr S32 msg_height_pad = 5;
+static constexpr S32 msg_left_offset = 8;
+static constexpr S32 msg_right_offset = 14;
+static constexpr S32 msg_height_pad = 8;
+// [S24] the bubble has round ends: the icon sits in from them and a one line message gets room
+static constexpr S32 icon_left = 12;
+static constexpr S32 icon_top = 7;            // centres the 18 high icon on a one line bubble
+static constexpr S32 bubble_min_height = 32;
 
 //*******************************************************************************************************************
 // LLObjectHandler
@@ -157,7 +161,7 @@ void    LLFloaterIMNearbyChatToastPanel::reshape        (S32 width, S32 height, 
     LLRect msg_text_rect = msg_text->getRect();
     LLRect avatar_rect = icon->getRect();
 
-    avatar_rect.setLeftTopAndSize(2,height-2,avatar_rect.getWidth(),avatar_rect.getHeight());
+    avatar_rect.setLeftTopAndSize(icon_left,height-icon_top,avatar_rect.getWidth(),avatar_rect.getHeight());
     icon->setRect(avatar_rect);
 
 
@@ -186,13 +190,13 @@ void LLFloaterIMNearbyChatToastPanel::addMessage(LLSD& notification)
 
     S32 font_size = notification["font_size"].asInteger();
 
-    LLFontDX*       messageFont;
+    DXFont*       messageFont;
     switch(font_size)
     {
-        case 0: messageFont = LLFontDX::getFontSansSerifSmall(); break;
+        case 0: messageFont = DXFont::getFontSansSerifSmall(); break;
         default:
-        case 1: messageFont = LLFontDX::getFontSansSerif();     break;
-        case 2: messageFont = LLFontDX::getFontSansSerifBig();  break;
+        case 1: messageFont = DXFont::getFontSansSerif();     break;
+        case 2: messageFont = DXFont::getFontSansSerifBig();  break;
     }
 
     //append text
@@ -200,8 +204,8 @@ void LLFloaterIMNearbyChatToastPanel::addMessage(LLSD& notification)
         LLStyle::Params style_params;
         style_params.color(textColor);
         style_params.alpha(textAlpha);
-        std::string font_name = LLFontDX::nameFromFont(messageFont);
-        std::string font_style_size = LLFontDX::sizeFromFont(messageFont);
+        std::string font_name = DXFont::nameFromFont(messageFont);
+        std::string font_style_size = DXFont::sizeFromFont(messageFont);
         style_params.font.name(font_name);
         style_params.font.size(font_style_size);
 
@@ -243,13 +247,13 @@ void LLFloaterIMNearbyChatToastPanel::init(LLSD& notification)
 
     S32 font_size = notification["font_size"].asInteger();
 
-    LLFontDX*       messageFont;
+    DXFont*       messageFont;
     switch(font_size)
     {
-        case 0: messageFont = LLFontDX::getFontSansSerifSmall(); break;
+        case 0: messageFont = DXFont::getFontSansSerifSmall(); break;
         default:
-        case 1: messageFont = LLFontDX::getFontSansSerif();     break;
-        case 2: messageFont = LLFontDX::getFontSansSerifBig();  break;
+        case 1: messageFont = DXFont::getFontSansSerif();     break;
+        case 2: messageFont = DXFont::getFontSansSerifBig();  break;
     }
 
     mMsgText = getChild<LLChatMsgBox>("msg_text", false);
@@ -271,8 +275,8 @@ void LLFloaterIMNearbyChatToastPanel::init(LLSD& notification)
         {
             LLStyle::Params style_params_name;
             style_params_name.color = LLUIColorTable::instance().getColor("HTMLLinkColor");
-            style_params_name.font.name = LLFontDX::nameFromFont(messageFont);
-            style_params_name.font.size = LLFontDX::sizeFromFont(messageFont);
+            style_params_name.font.name = DXFont::nameFromFont(messageFont);
+            style_params_name.font.size = DXFont::sizeFromFont(messageFont);
 
             style_params_name.link_href = notification["sender_slurl"].asString();
             style_params_name.is_link = true;
@@ -318,8 +322,8 @@ void LLFloaterIMNearbyChatToastPanel::init(LLSD& notification)
         LLStyle::Params style_params;
         style_params.color(textColor);
         style_params.alpha(textAlpha);
-        std::string font_name = LLFontDX::nameFromFont(messageFont);
-        std::string font_style_size = LLFontDX::sizeFromFont(messageFont);
+        std::string font_name = DXFont::nameFromFont(messageFont);
+        std::string font_style_size = DXFont::sizeFromFont(messageFont);
         style_params.font.name(font_name);
         style_params.font.size(font_style_size);
 
@@ -348,15 +352,15 @@ void LLFloaterIMNearbyChatToastPanel::init(LLSD& notification)
 
 void    LLFloaterIMNearbyChatToastPanel::snapToMessageHeight    ()
 {
-    S32 new_height = llmax (mMsgText->getTextPixelHeight() + 2*mMsgText->getVPad() + 2*msg_height_pad, 25);
+    S32 new_height = llmax (mMsgText->getTextPixelHeight() + 2*mMsgText->getVPad() + 2*msg_height_pad, bubble_min_height);
 
     LLRect panel_rect = getRect();
 
     panel_rect.setLeftTopAndSize( panel_rect.mLeft, panel_rect.mTop, panel_rect.getWidth(), new_height);
 
-    reshape( getRect().getWidth(), getRect().getHeight(), 1);
-
+    // [S24] size first, then lay out: laid out against the old height, the icon and text sit off centre
     setRect(panel_rect);
+    reshape(panel_rect.getWidth(), panel_rect.getHeight(), 1);
 
 }
 

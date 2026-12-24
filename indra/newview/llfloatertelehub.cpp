@@ -30,7 +30,7 @@
 #include "llfloatertelehub.h"
 
 #include "message.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 
 #include "llagent.h"
 #include "llfloaterreg.h"

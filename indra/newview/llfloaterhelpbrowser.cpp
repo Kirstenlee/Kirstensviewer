@@ -25,10 +25,11 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llfloaterhelpbrowser.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvtweaksdata.h"
 #include "kvuidraw.h"
 #include "llappviewer.h"
@@ -37,7 +38,7 @@
 #include "llfloaterKVTweaks.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
 #include "lltimer.h"
@@ -110,11 +111,11 @@ namespace
     const kvtheme::Themed kBar(0.045f, 0.071f, 0.125f, 1.f);
     const kvtheme::Themed kRailBg(0.027f, 0.047f, 0.078f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.67f, 0.72f, 0.79f, 1.f);
-    const LLColor4 kMute(0.42f, 0.47f, 0.54f, 1.f);
-    const LLColor4 kGood(0.31f, 0.89f, 0.64f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     constexpr S32 kRailW = 170;
     constexpr S32 kPad = 18;
@@ -143,7 +144,7 @@ namespace
         return s.compare(0, strlen(p), p) == 0;
     }
 
-    std::vector<std::string> wrapText(const LLFontDX* font, const std::string& text, S32 max_w)
+    std::vector<std::string> wrapText(const DXFont* font, const std::string& text, S32 max_w)
     {
         std::vector<std::string> lines;
         std::string line;
@@ -621,10 +622,13 @@ void KVGuideView::addHit(const LLRect& r, S32 kind, S32 a, S32 b)
 
 void KVGuideView::chip(const LLRect& r, const std::string& label, bool hover, const LLColor4& tint)
 {
-    dx_rect_2d(r, hover ? withAlpha(tint, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-    dx_rect_2d(r, hover ? withAlpha(tint, 0.8f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
-        hover ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, tint, true, hover, false, false, false))
+    {
+        dx_rect_2d(r, hover ? withAlpha(tint, 0.22f) : kvpalette::veil(0.05f), true);
+        dx_rect_2d(r, hover ? withAlpha(tint, 0.8f) : kvpalette::veil(0.16f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
+        hover ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // wraps the block's text for a width once; the lines are reused until the width changes
@@ -632,7 +636,7 @@ void KVGuideView::prepare(Block& b, S32 width)
 {
     if (b.wrap_w == width) { return; }
     b.wrap_w = width;
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     b.wrapA.clear();
     b.wrapB.clear();
     b.wrapC.clear();
@@ -666,8 +670,8 @@ void KVGuideView::prepare(Block& b, S32 width)
 // the contents on the Home page: a card for each group, its sections as links
 S32 KVGuideView::contentsPaint(S32 x, S32 y, S32 w, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 cols = std::max(1, std::min(4, (w + 10) / 210));
     const S32 cw = (w - (cols - 1) * 10) / cols;
     S32 row_y = y;
@@ -687,7 +691,7 @@ S32 KVGuideView::contentsPaint(S32 x, S32 y, S32 w, bool paint)
         {
             const LLColor4 tint = fromRgb(gr.color);
             const LLRect r(cx, row_y, cx + cw, row_y - h);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillChamfer(r, 6, kvui::glassFill(mix(kGlass, tint, 0.09f)), kvui::glassFill(mix(kGlass, tint, 0.04f)));
             outlineChamfer(r, 6, withAlpha(tint, 0.28f));
             const LLRect title(cx, row_y, cx + cw, row_y - (mBh + 18));
@@ -720,8 +724,8 @@ S32 KVGuideView::contentsPaint(S32 x, S32 y, S32 w, bool paint)
 // one block, drawn or only measured. Returns its height, margin included.
 S32 KVGuideView::blockPaint(Block& b, S32 index, S32 x, S32 y, S32 w, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 lh = mLh + 2;
     prepare(b, w);
     switch (b.kind)
@@ -736,7 +740,7 @@ S32 KVGuideView::blockPaint(Block& b, S32 index, S32 x, S32 y, S32 w, bool paint
             LLStringUtil::toUpper(up);
             const S32 mid = y - 18 - mBh / 2;
             fillChamfer(LLRect(x + 2, mid + 5, x + 12, mid - 5), 3, col, withAlpha(col, 0.5f));
-            addText(mText, up, bold, x + 20, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, up, bold, x + 20, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             const S32 end = x + 20 + bold->getWidth(up) + 12;
             if (x + w > end) { dx_line_2d(end, mid, x + w, mid, withAlpha(col, 0.3f)); }
             mAnchors[b.text] = mContent.mTop + mScroll - y;
@@ -778,7 +782,7 @@ S32 KVGuideView::blockPaint(Block& b, S32 index, S32 x, S32 y, S32 w, bool paint
         {
             const LLColor4 tint = b.kind == B_WARN ? kWarn : mA;
             const LLRect r(x, y - 2, x + w, y - h + 4);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillChamfer(r, 5, withAlpha(tint, 0.10f), withAlpha(tint, 0.05f));
             outlineChamfer(r, 5, withAlpha(tint, 0.45f));
             S32 ty = y - 8;
@@ -798,7 +802,7 @@ S32 KVGuideView::blockPaint(Block& b, S32 index, S32 x, S32 y, S32 w, bool paint
         {
             const LLColor4 tint = fromRgb(b.color);
             const LLRect r(x, y, x + w, y - h);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillChamfer(r, 6, kvui::glassFill(mix(kGlass, tint, 0.08f)), kvui::glassFill(mix(kGlass, tint, 0.035f)));
             outlineChamfer(r, 6, withAlpha(tint, 0.24f));
             S32 ty = y - 8;
@@ -815,7 +819,7 @@ S32 KVGuideView::blockPaint(Block& b, S32 index, S32 x, S32 y, S32 w, bool paint
                 const LLRect ar(right - aw, y - 6, right, y - 6 - (mLh + 6));
                 dx_rect_2d(ar, withAlpha(LLColor4(1.f, 0.365f, 0.424f, 1.f), 0.10f), true);
                 dx_rect_2d(ar, withAlpha(LLColor4(1.f, 0.365f, 0.424f, 1.f), 0.5f), false);
-                addText(mText, "advanced", sm, (ar.mLeft + ar.mRight) / 2, (ar.mTop + ar.mBottom) / 2, LLColor4(1.f, 0.55f, 0.6f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(mText, "advanced", sm, (ar.mLeft + ar.mRight) / 2, (ar.mTop + ar.mBottom) / 2, LLColor4(1.f, 0.55f, 0.6f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
                 right = ar.mLeft - 8;
             }
             addText(mText, fitText(bold, b.text, right - (x + 14)), bold, x + 14, ty, kText);
@@ -874,7 +878,7 @@ S32 KVGuideView::blockPaint(Block& b, S32 index, S32 x, S32 y, S32 w, bool paint
         if (paint)
         {
             const LLRect r(x, y, x + w, y - h);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillChamfer(r, 6, kvui::glassFill(mix(kGlass, mA, 0.07f)), kvui::glassFill(mix(kGlass, mA, 0.03f)));
             outlineChamfer(r, 6, withAlpha(mA, 0.22f));
             S32 ty = y - 8;
@@ -916,15 +920,15 @@ void KVGuideView::draw()
         return;
     }
     if (!mBuilt) { build(); }
-    themeColors(std::clamp(gSavedSettings.getS32("KVGuideTheme"), 0, kThemeCount - 1), mA, mB);
+    themeColors(kvui::windowTheme(this), mA, mB);
     const S32 page_ix = std::clamp(gSavedSettings.getS32("KVGuidePage"), 0, (S32)mPages.size() - 1);
     mQuery = fl->searchEditor() ? fl->searchEditor()->getText() : std::string();
     std::string query = trim(mQuery);
     query = lower(query);
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     mLh = std::max(sm->getLineHeight(), 10);
-    mBh = LLFontDX::getFontSansSerifBold()->getLineHeight();
+    mBh = DXFont::getFontSansSerifBold()->getLineHeight();
     mToolbarH = mLh + 18;
 
     const LLRect rect = getLocalRect();
@@ -948,7 +952,7 @@ void KVGuideView::draw()
     }
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     {
@@ -975,7 +979,7 @@ void KVGuideView::draw()
                     if (!header)
                     {
                         header = true;
-                        LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+                        DXFont* bold = DXFont::getFontSansSerifBold();
                         const LLColor4 col = fromRgb(mPages[p].color);
                         y -= 6;
                         addText(mText, mPages[p].title, bold, x, y, mix(col, LLColor4(1.f, 1.f, 1.f, 1.f), 0.4f));
@@ -989,7 +993,7 @@ void KVGuideView::draw()
                     ++shown;
                 }
             }
-            if (!shown) { addText(mText, "Nothing in the guide matches the search.", LLFontDX::getFontSansSerifBig(), x + text_w / 2, y - 60, kMute, LLFontDX::HCENTER); y -= 100; }
+            if (!shown) { addText(mText, "Nothing in the guide matches the search.", DXFont::getFontSansSerifBig(), x + text_w / 2, y - 60, kMute, DXFont::HCENTER); y -= 100; }
         }
         else
         {
@@ -997,8 +1001,8 @@ void KVGuideView::draw()
             const LLColor4 col = fromRgb(page.group >= 0 ? page.color : 0x36D1FF);
             std::string title = page_ix == 0 ? std::string("S24 Engine Guide") : page.title;
             if (page.group >= 0) { title += " settings"; }
-            addText(mText, title, LLFontDX::getFontSansSerifHuge(), x, y, kText);
-            y -= LLFontDX::getFontSansSerifHuge()->getLineHeight() + 4;
+            addText(mText, title, DXFont::getFontSansSerifHuge(), x, y, kText);
+            y -= DXFont::getFontSansSerifHuge()->getLineHeight() + 4;
             dx_line_2d(x, y, x + text_w, y, withAlpha(col, 0.35f));
             y -= 12;
             for (size_t k = 0; k < page.blocks.size(); ++k)
@@ -1030,7 +1034,7 @@ void KVGuideView::draw()
 
     if (mContentH > mContent.getHeight())
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const S32 track_h = mContent.getHeight() - 8;
         const S32 thumb_h = std::max(24, track_h * mContent.getHeight() / mContentH);
         const S32 max_scroll = std::max(1, mContentH - mContent.getHeight());
@@ -1046,11 +1050,11 @@ void KVGuideView::draw()
 
 void KVGuideView::drawChrome(LLFloaterHelpBrowser* fl, S32 W, S32 H)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 page_ix = std::clamp(gSavedSettings.getS32("KVGuidePage"), 0, (S32)mPages.size() - 1);
     const bool searching = !trim(mQuery).empty();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // the rail of pages
     dx_rect_2d(LLRect(0, H - mToolbarH, kRailW, 0), kvui::glassFill(kRailBg), true);
@@ -1073,10 +1077,10 @@ void KVGuideView::drawChrome(LLFloaterHelpBrowser* fl, S32 W, S32 H)
         }
         else if (over(r))
         {
-            dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
+            dx_rect_2d(r, kvpalette::veil(0.05f), true);
         }
         fillChamfer(LLRect(14, mid + 4, 22, mid - 4), 2, withAlpha(col, active ? 1.f : 0.65f), withAlpha(col, 0.4f));
-        addText(mChromeText, mPages[p].title, sm, 32, mid, active || over(r) ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mChromeText, mPages[p].title, sm, 32, mid, active || over(r) ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
         addHit(r, H_PAGE, p);
         y -= bh + 3;
     }
@@ -1084,7 +1088,7 @@ void KVGuideView::drawChrome(LLFloaterHelpBrowser* fl, S32 W, S32 H)
     // the toolbar
     dx_rect_2d(LLRect(0, H, W, H - mToolbarH), kvui::glassFill(kBar), true);
     dx_line_2d(0, H - mToolbarH, W, H - mToolbarH, withAlpha(mA, 0.35f));
-    addText(mChromeText, "S24 Engine Guide", bold, 12, H - mToolbarH / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mChromeText, "S24 Engine Guide", bold, 12, H - mToolbarH / 2, kText, DXFont::LEFT, DXFont::VCENTER);
     S32 x = W - 12;
     auto button = [&](const std::string& label, S32 kind)
     {
@@ -1097,7 +1101,7 @@ void KVGuideView::drawChrome(LLFloaterHelpBrowser* fl, S32 W, S32 H)
     // chip() queues on mText; the toolbar's go on the chrome list instead
     TextList saved;
     saved.swap(mText);
-    button(std::string("DISP: ") + themeName(std::clamp(gSavedSettings.getS32("KVGuideTheme"), 0, kThemeCount - 1)), H_DISP);
+    button(std::string("DISP: ") + themeName(kvui::windowTheme(this)), H_DISP);
     button("Open Engine", H_OPEN_ENGINE);
     for (TextCmd& t : mText) { mChromeText.push_back(t); }
     mText.swap(saved);
@@ -1123,7 +1127,7 @@ void KVGuideView::drawChrome(LLFloaterHelpBrowser* fl, S32 W, S32 H)
         const LLRect tr(kRailW + 20, 34, kRailW + 20 + tw, 10);
         dx_rect_2d(tr, kBar, true);
         dx_rect_2d(tr, withAlpha(kGood, 0.7f), false);
-        addText(mChromeText, mToast, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, kGood, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mChromeText, mToast, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, kGood, DXFont::HCENTER, DXFont::VCENTER);
     }
     flushText(mChromeText);
 }
@@ -1177,7 +1181,7 @@ void KVGuideView::applyHit(const Hit& h, S32 x, S32 y)
         }
         break;
     }
-    case H_DISP: gSavedSettings.setS32("KVGuideTheme", (gSavedSettings.getS32("KVGuideTheme") + 1) % kThemeCount); break;
+    case H_DISP: kvui::nextWindowTheme(this); break;
     case H_OPEN_ENGINE: LLFloaterReg::showInstance("prefs_kvtweaks"); break;
     case H_SCROLL:
     {

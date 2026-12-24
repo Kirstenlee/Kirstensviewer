@@ -634,16 +634,7 @@ LLImageBase::~LLImageBase()
     deleteData(); // virtual
 }
 
-// virtual
-void LLImageBase::dump()
-{
-    LL_INFOS() << "LLImageBase mComponents " << mComponents
-        << " mData " << mData
-        << " mDataSize " << mDataSize
-        << " mWidth " << mWidth
-        << " mHeight " << mHeight
-        << LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 // virtual
 void LLImageBase::sanityCheck()
@@ -864,6 +855,7 @@ LLImageRaw::~LLImageRaw()
 // virtual
 U8* LLImageRaw::allocateData(S32 size)
 {
+    mGpuSource.reset();
     LLImageDataLock lock(this);
 
     U8* res = LLImageBase::allocateData(size);
@@ -873,6 +865,7 @@ U8* LLImageRaw::allocateData(S32 size)
 // virtual
 U8* LLImageRaw::reallocateData(S32 size)
 {
+    mGpuSource.reset();
     LLImageDataLock lock(this);
 
     U8* res = LLImageBase::reallocateData(size);
@@ -890,6 +883,7 @@ void LLImageRaw::releaseData()
 // virtual
 void LLImageRaw::deleteData()
 {
+    mGpuSource.reset();
     LLImageDataLock lock(this);
 
     LLImageBase::deleteData();
@@ -929,6 +923,7 @@ bool LLImageRaw::resize(U16 width, U16 height, S8 components)
 bool LLImageRaw::setSubImage(U32 x_pos, U32 y_pos, U32 width, U32 height,
                              const U8 *data, U32 stride, bool reverse_y)
 {
+    mGpuSource.reset();
     LLImageDataLock lock(this);
 
     if (!getData())
@@ -957,6 +952,7 @@ bool LLImageRaw::setSubImage(U32 x_pos, U32 y_pos, U32 width, U32 height,
 
 void LLImageRaw::clear(U8 r, U8 g, U8 b, U8 a)
 {
+    mGpuSource.reset();
     llassert( getComponents() <= 4 );
 
     LLImageDataLock lock(this);
@@ -1001,6 +997,7 @@ void LLImageRaw::clear(U8 r, U8 g, U8 b, U8 a)
 // Reverses the order of the rows in the image
 void LLImageRaw::verticalFlip()
 {
+    mGpuSource.reset();
     LLImageDataLock lock(this);
 
     S32 row_bytes = getWidth() * getComponents();
@@ -1081,6 +1078,7 @@ bool LLImageRaw::optimizeAwayAlpha()
 
 bool LLImageRaw::makeAlpha()
 {
+    mGpuSource.reset();
     if (getComponents() == 3)
     {
         U8* data = getData();
@@ -1336,6 +1334,7 @@ void LLImageRaw::copyUnscaledAlphaMask( const LLImageRaw* src, const LLColor4U& 
 // Fill the buffer with a constant color
 void LLImageRaw::fill( const LLColor4U& color )
 {
+    mGpuSource.reset();
     LLImageDataLock lock(this);
 
     if (isBufferInvalid())
@@ -1370,6 +1369,7 @@ void LLImageRaw::fill( const LLColor4U& color )
 
 void LLImageRaw::tint( const LLColor3& color )
 {
+    mGpuSource.reset();
     llassert( (3 == getComponents()) || (4 == getComponents()) );
     if (isBufferInvalid())
     {
@@ -1409,6 +1409,7 @@ LLPointer<LLImageRaw> LLImageRaw::duplicate()
 // Src and dst can be any size.  Src and dst can each have 3 or 4 components.
 void LLImageRaw::copy(const LLImageRaw* src)
 {
+    mGpuSource.reset();
     LLImageRaw* dst = this;  // Just for clarity.
 
     LLImageDataSharedLock lockIn(src);
@@ -1461,6 +1462,7 @@ void LLImageRaw::copy(const LLImageRaw* src)
 // Src and dst are same size.  Src and dst have same number of components.
 void LLImageRaw::copyUnscaled(const LLImageRaw* src)
 {
+    mGpuSource.reset();
     LLImageRaw* dst = this;  // Just for clarity.
 
     LLImageDataLock lock(this);
@@ -2213,17 +2215,7 @@ LLImageFormatted* LLImageFormatted::createFromExtension(const std::string& instr
 }
 //----------------------------------------------------------------------------
 
-// virtual
-void LLImageFormatted::dump()
-{
-    LLImageBase::dump();
-
-    LL_INFOS() << "LLImageFormatted"
-            << " mDecoding " << mDecoding
-            << " mCodec " << S32(mCodec)
-            << " mDecoded " << mDecoded
-            << LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 //----------------------------------------------------------------------------
 

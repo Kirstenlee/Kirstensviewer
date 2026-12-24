@@ -79,7 +79,7 @@
             layout="topleft"
             left_pad="10"
             name="title"
-            text_color="LtGray"
+            text_color="UiText"
             top="0"
             value="Edit outfit parts"
             use_ellipses="true"
@@ -88,7 +88,7 @@
     <!-- "HEADER WITH ICON, STATUS TEXT AND OUTFIT NAME" -->
     <panel
             background_visible="true"
-            bg_alpha_color="DkGray2"
+            bg_alpha_color="UiSurfaceAlt"
             bevel_style="none"
             follows="top|left|right"
             height="40"
@@ -123,7 +123,7 @@
                     height="13"
                     layout="topleft"
                     name="status"
-                    text_color="EmphasisColor"
+                    text_color="UiTextAccent"
                     top="2"
                     value="Now editing..."
                     use_ellipses="true"
@@ -135,7 +135,7 @@
                     layout="topleft"
                     name="curr_outfit_name"
                     parse_urls="false"
-                    text_color="LtGray"
+                    text_color="UiText"
                     top_pad="2"
                     value="[Current Outfit]"
                     use_ellipses="true"
@@ -266,7 +266,7 @@ It is calculated as border_size + 2*UIResizeBarOverlap
                 <layout_panel
                         auto_resize="false"
                         background_visible="true"
-                        bg_alpha_color="DkGray2"
+                        bg_alpha_color="UiSurfaceAlt"
                         height="30"
                         name="filter_panel"
                         width="311"
@@ -292,7 +292,7 @@ It is calculated as border_size + 2*UIResizeBarOverlap
 
 
         <layout_panel background_visible="false"
-                bg_alpha_color="DkGray2"
+                bg_alpha_color="UiSurfaceAlt"
                 auto_resize="true"
                 height="450"
                 min_height="80"

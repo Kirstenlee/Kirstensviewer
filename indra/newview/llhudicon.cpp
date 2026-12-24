@@ -28,8 +28,7 @@
 
 #include "llhudicon.h"
 
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llviewerobject.h"
 #include "lldrawable.h"
@@ -79,7 +78,6 @@ void LLHUDIcon::render()
 {
     DXUIDefault texture_state;
     DXDepthTest gls_depth(true);
-    //DXStateDisable gls_stencil(GL_STENCIL_TEST);
 
     if (mHidden)
         return;
@@ -152,7 +150,7 @@ void LLHUDIcon::render()
         gDX.getTexUnit(0)->bind(mImagep);
     }
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         gDX.texCoord2f(0.f, 1.f);
         gDX.vertex3fv(upper_left.mV);
@@ -174,7 +172,7 @@ void LLHUDIcon::render()
 void LLHUDIcon::setImage(LLViewerTexture* imagep)
 {
     mImagep = imagep;
-    mImagep->setAddressMode(LLTexUnit::TAM_CLAMP);
+    mImagep->setAddressMode(DXTexUnit::TAM_CLAMP);
 }
 
 void LLHUDIcon::setScale(F32 fraction_of_fov)

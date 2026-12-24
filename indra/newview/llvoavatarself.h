@@ -249,15 +249,6 @@ public:
     bool                canGrabBakedTexture(LLAvatarAppearanceDefines::EBakedTextureIndex baked_index) const;
 
 
-    //--------------------------------------------------------------------
-    // Scratch textures (used for compositing)
-    //--------------------------------------------------------------------
-public:
-    static void     deleteScratchTextures();
-private:
-    static S32Bytes sScratchTexBytes;
-    static std::map< DXenum, U32*> sScratchTexNames;
-
 /**                    Textures
  **                                                                            **
  *******************************************************************************/
@@ -346,7 +337,6 @@ private:
 public:
     static void     dumpTotalLocalTextureByteCount();
     void            dumpLocalTextures() const;
-    static void     dumpScratchTextureByteCount();
     void            dumpWearableInfo(LLAPRFile& outfile);
 
     //--------------------------------------------------------------------

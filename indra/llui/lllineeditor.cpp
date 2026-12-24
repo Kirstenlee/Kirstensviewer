@@ -33,8 +33,7 @@
 
 #include "lltexteditor.h"
 #include "llmath.h"
-#include "llfontdx.h"
-#include "llgl.h"
+#include "DXFont.h"
 #include "lltimer.h"
 
 #include "llcalc.h"
@@ -1781,7 +1780,7 @@ void LLLineEditor::drawBackground()
     else
     {
         bool has_focus = hasFocus();
-        LLUIImage* image;
+        DXUIImage* image;
         if (mReadOnly)
         {
             image = mBgImageDisabled;
@@ -1940,9 +1939,9 @@ void LLLineEditor::draw()
                 mText, mScrollHPos,
                 rendered_pixels_right, text_bottom,
                 text_color,
-                LLFontDX::LEFT, LLFontDX::BOTTOM,
+                DXFont::LEFT, DXFont::BOTTOM,
                 0,
-                LLFontDX::NO_SHADOW,
+                DXFont::NO_SHADOW,
                 select_left - mScrollHPos,
                 mTextRightEdge - ll_round(rendered_pixels_right),
                 &rendered_pixels_right);
@@ -1963,9 +1962,9 @@ void LLLineEditor::draw()
                 mText, mScrollHPos + rendered_text,
                 rendered_pixels_right, text_bottom,
                 tmp_color,
-                LLFontDX::LEFT, LLFontDX::BOTTOM,
+                DXFont::LEFT, DXFont::BOTTOM,
                 0,
-                LLFontDX::NO_SHADOW,
+                DXFont::NO_SHADOW,
                 select_right - mScrollHPos - rendered_text,
                 mTextRightEdge - ll_round(rendered_pixels_right),
                 &rendered_pixels_right);
@@ -1979,9 +1978,9 @@ void LLLineEditor::draw()
                 mText, mScrollHPos + rendered_text,
                 rendered_pixels_right, text_bottom,
                 text_color,
-                LLFontDX::LEFT, LLFontDX::BOTTOM,
+                DXFont::LEFT, DXFont::BOTTOM,
                 0,
-                LLFontDX::NO_SHADOW,
+                DXFont::NO_SHADOW,
                 S32_MAX,
                 mTextRightEdge - ll_round(rendered_pixels_right),
                 &rendered_pixels_right);
@@ -1994,9 +1993,9 @@ void LLLineEditor::draw()
             mText, mScrollHPos,
             rendered_pixels_right, text_bottom,
             text_color,
-            LLFontDX::LEFT, LLFontDX::BOTTOM,
+            DXFont::LEFT, DXFont::BOTTOM,
             0,
-            LLFontDX::NO_SHADOW,
+            DXFont::NO_SHADOW,
             S32_MAX,
             mTextRightEdge - ll_round(rendered_pixels_right),
             &rendered_pixels_right);
@@ -2128,9 +2127,9 @@ void LLLineEditor::draw()
                     LLColor4 tmp_color( 1.f - text_color.mV[0], 1.f - text_color.mV[1], 1.f - text_color.mV[2], alpha );
                     mGLFont->render(mText, getCursor(), (F32)(cursor_left + lineeditor_cursor_thickness / 2), text_bottom,
                         tmp_color,
-                        LLFontDX::LEFT, LLFontDX::BOTTOM,
+                        DXFont::LEFT, DXFont::BOTTOM,
                         0,
-                        LLFontDX::NO_SHADOW,
+                        DXFont::NO_SHADOW,
                         1);
                 }
 
@@ -2154,10 +2153,10 @@ void LLLineEditor::draw()
                             mLabel.getWString(), 0,
                             (F32)mTextLeftEdge, (F32)text_bottom,
                             label_color,
-                            LLFontDX::LEFT,
-                            LLFontDX::BOTTOM,
+                            DXFont::LEFT,
+                            DXFont::BOTTOM,
                             0,
-                            LLFontDX::NO_SHADOW,
+                            DXFont::NO_SHADOW,
                             S32_MAX,
                             mTextRightEdge - ll_round(rendered_pixels_right),
                             &rendered_pixels_right, false);
@@ -2180,10 +2179,10 @@ void LLLineEditor::draw()
                             mLabel.getWString(), 0,
                             (F32)mTextLeftEdge, (F32)text_bottom,
                             label_color,
-                            LLFontDX::LEFT,
-                            LLFontDX::BOTTOM,
+                            DXFont::LEFT,
+                            DXFont::BOTTOM,
                             0,
-                            LLFontDX::NO_SHADOW,
+                            DXFont::NO_SHADOW,
                             S32_MAX,
                             mTextRightEdge - ll_round(rendered_pixels_right),
                             &rendered_pixels_right);
@@ -2798,7 +2797,7 @@ void LLLineEditor::setContextMenu(LLContextMenu* new_context_menu)
     }
 }
 
-void LLLineEditor::setFont(const LLFontDX* font)
+void LLLineEditor::setFont(const DXFont* font)
 {
     mGLFont = font;
 }

@@ -65,7 +65,7 @@ private:
 	S32				mLastMouseScreenX;
 	S32				mLastMouseScreenY;
 	LLCoordYUp		mLastMouseDir;
-	LLPointer<LLUIImage>	mImage;
+	LLPointer<DXUIImage>	mImage;
 	S32				mMinWidth;
 	S32				mMinHeight;
 	const ECorner	mCorner;

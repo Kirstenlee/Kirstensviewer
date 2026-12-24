@@ -38,7 +38,7 @@
 #include "lltrace.h"
 #include "llfasttimer.h"
 #include "llviewercamera.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llsky.h"
 
 #include "llviewershadermgr.h"
@@ -828,6 +828,8 @@ const F32 LLEnvironment::SUN_DELTA_YAW(F_PI);   // 180deg
 
 const U32 LLEnvironment::DayInstance::NO_ANIMATE_SKY(0x01);
 const U32 LLEnvironment::DayInstance::NO_ANIMATE_WATER(0x02);
+const U32 LLEnvironment::DayInstance::FOLLOW_SKY(0x04);
+const U32 LLEnvironment::DayInstance::FOLLOW_WATER(0x08);
 
 std::string env_selection_to_string(LLEnvironment::EnvSelection_t sel)
 {
@@ -936,7 +938,8 @@ LLSettingsSky::ptr_t LLEnvironment::getCurrentSky() const
     {
         for (int idx = 0; idx < ENV_END; ++idx)
         {
-            if (mEnvironments[idx]->getSky())
+            // [S24] a slot can be empty.
+            if (mEnvironments[idx] && mEnvironments[idx]->getSky())
             {
                 psky = mEnvironments[idx]->getSky();
                 break;
@@ -954,7 +957,8 @@ LLSettingsWater::ptr_t LLEnvironment::getCurrentWater() const
     {
         for (int idx = 0; idx < ENV_END; ++idx)
         {
-            if (mEnvironments[idx]->getWater())
+            // [S24] a slot can be empty.
+            if (mEnvironments[idx] && mEnvironments[idx]->getWater())
             {
                 pwater = mEnvironments[idx]->getWater();
                 break;
@@ -1155,7 +1159,17 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, LLEnvironm
     {
         logEnvironment(env, fixed.first, env_version);
         reset_probes = environment->setSky(fixed.first);
+        environment->clearFlags(DayInstance::FOLLOW_SKY);
         environment->setFlags(DayInstance::NO_ANIMATE_SKY);
+    }
+    else if (!environment->getSky() && env == ENV_LOCAL)
+    {   // [S24] only the water was chosen: the sky stays live rather than being frozen as it is now
+        environment->setFlags(DayInstance::FOLLOW_SKY);
+        DayInstance::ptr_t below = getInstanceBelow(env);
+        if (below && below->getSky())
+        {
+            reset_probes = environment->setSky(below->getSky());
+        }
     }
     else if (!environment->getSky())
     {
@@ -1197,7 +1211,17 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, LLEnvironm
     {
         logEnvironment(env, fixed.second, env_version);
         environment->setWater(fixed.second);
+        environment->clearFlags(DayInstance::FOLLOW_WATER);
         environment->setFlags(DayInstance::NO_ANIMATE_WATER);
+    }
+    else if (!environment->getWater() && env == ENV_LOCAL)
+    {   // [S24] only the sky was chosen: the water stays live
+        environment->setFlags(DayInstance::FOLLOW_WATER);
+        DayInstance::ptr_t below = getInstanceBelow(env);
+        if (below && below->getWater())
+        {
+            environment->setWater(below->getWater());
+        }
     }
     else if (!environment->getWater())
     {
@@ -1495,6 +1519,20 @@ LLEnvironment::DayInstance::ptr_t LLEnvironment::getSharedEnvironmentInstance()
     return mEnvironments[ENV_DEFAULT];
 }
 
+// [S24] the first layer under the given one
+LLEnvironment::DayInstance::ptr_t LLEnvironment::getInstanceBelow(EnvSelection_t env)
+{
+    for (S32 idx = env + 1; idx < ENV_DEFAULT; ++idx)
+    {
+        if (mEnvironments[idx])
+        {
+            return mEnvironments[idx];
+        }
+    }
+
+    return mEnvironments[ENV_DEFAULT];
+}
+
 void LLEnvironment::updateEnvironment(LLSettingsBase::Seconds transition, bool forced)
 {
     DayInstance::ptr_t pinstance = getSelectedEnvironmentInstance();
@@ -1715,10 +1753,10 @@ void LLEnvironment::updateCloudScroll()
 }
 
 // static
-void LLEnvironment::updateGLVariablesForSettings(LLShaderUniforms* uniforms, const LLSettingsBase::ptr_t &psetting)
+void LLEnvironment::updateGLVariablesForSettings(DXShaderUniforms* uniforms, const LLSettingsBase::ptr_t &psetting)
 {
 
-    for (int i = 0; i < LLHLSLShader::SG_COUNT; ++i)
+    for (int i = 0; i < DXShaderProgram::SG_COUNT; ++i)
     {
         uniforms[i].clear();
     }
@@ -1728,12 +1766,12 @@ void LLEnvironment::updateGLVariablesForSettings(LLShaderUniforms* uniforms, con
     psetting->applySpecial(uniforms);
 }
 
-void LLEnvironment::updateShaderUniforms(LLHLSLShader* shader)
+void LLEnvironment::updateShaderUniforms(DXShaderProgram* shader)
 {
 
     // apply uniforms that should be applied to all shaders
-    mSkyUniforms[LLHLSLShader::SG_ANY].apply(shader);
-    mWaterUniforms[LLHLSLShader::SG_ANY].apply(shader);
+    mSkyUniforms[DXShaderProgram::SG_ANY].apply(shader);
+    mWaterUniforms[DXShaderProgram::SG_ANY].apply(shader);
 
     // apply uniforms specific to the given shader's shader group
     auto group = shader->mShaderGroup;
@@ -1746,6 +1784,12 @@ void LLEnvironment::updateSettingsUniforms()
     if (mCurrentEnvironment->getWater())
     {
         updateGLVariablesForSettings(mWaterUniforms, mCurrentEnvironment->getWater());
+        // [S24] A water not in use can change (the region day cycle keeps running under a
+        // local override) and writes the pool. Push the water in use last.
+        if (!LLApp::isExiting())
+        {
+            LLSettingsVOWater::pushToWorld(*mCurrentEnvironment->getWater());
+        }
     }
     else
     {
@@ -1754,6 +1798,11 @@ void LLEnvironment::updateSettingsUniforms()
     if (mCurrentEnvironment->getSky())
     {
         updateGLVariablesForSettings(mSkyUniforms, mCurrentEnvironment->getSky());
+        // [S24] Same for the sky: textures, sizes and bump direction of the sky in use.
+        if (!LLApp::isExiting())
+        {
+            LLSettingsVOSky::pushToWorld(*mCurrentEnvironment->getSky());
+        }
     }
     else
     {
@@ -2690,6 +2739,32 @@ bool LLEnvironment::DayInstance::applyTimeDelta(const LLSettingsBase::Seconds& d
         changed |= mBlenderSky->applyTimeDelta(delta);
     if (mBlenderWater)
         changed |= mBlenderWater->applyTimeDelta(delta);
+    // [S24] a followed half: keep the layer below running and show its current object
+    if (mAnimateFlags & (FOLLOW_SKY | FOLLOW_WATER))
+    {
+        ptr_t below = LLEnvironment::instance().getInstanceBelow(mEnv);
+        if (below && below.get() != this)
+        {
+            if (mAnimateFlags & FOLLOW_SKY)
+            {
+                if (below->getSkyTrack() != mSkyTrack)
+                    below->setSkyTrack(mSkyTrack);
+            }
+            changed |= below->applyTimeDelta(delta);
+            if ((mAnimateFlags & FOLLOW_SKY) && below->getSky() && mSky != below->getSky())
+            {
+                mSky = below->getSky();
+                mSky->mReplaced = true;
+                changed = true;
+            }
+            if ((mAnimateFlags & FOLLOW_WATER) && below->getWater() && mWater != below->getWater())
+            {
+                mWater = below->getWater();
+                mWater->mReplaced = true;
+                changed = true;
+            }
+        }
+    }
     return changed;
 }
 
@@ -2919,66 +2994,26 @@ void LLEnvironment::saveToSettings()
             LLSettingsDay::ptr_t day = environment->getDayCycle();
             if (day)
             {
-                const std::string name = day->getName();
-                const LLUUID asset_id = day->getAssetId();
-                if (asset_id.notNull())
-                {
-                    // just save the id
-                    env_data["day_id"] = asset_id;
-                    env_data["day_length"] = LLSD::Integer(environment->getDayLength());
-                    env_data["day_offset"] = LLSD::Integer(environment->getDayOffset());
-                    has_data = true;
-                }
-                else if (!name.empty() && name != LLSettingsBase::DEFAULT_SETTINGS_NAME)
-                {
-                    // This setting was created locally and was not saved
-                    // The only option is to save the whole thing
-                    env_data["day_llsd"] = day->getSettings();
-                    env_data["day_length"] = LLSD::Integer(environment->getDayLength());
-                    env_data["day_offset"] = LLSD::Integer(environment->getDayOffset());
-                    has_data = true;
-                }
+                // [S24] the values, so that edits survive
+                env_data["day_llsd"] = day->getSettings();
+                env_data["day_length"] = LLSD::Integer(environment->getDayLength());
+                env_data["day_offset"] = LLSD::Integer(environment->getDayOffset());
+                has_data = true;
             }
 
             LLSettingsSky::ptr_t sky = environment->getSky();
             if ((environment->getFlags() & DayInstance::NO_ANIMATE_SKY) && sky)
             {
-                const std::string name = sky->getName();
-                const LLUUID asset_id = sky->getAssetId();
-                if (asset_id.notNull())
-                {
-                    // just save the id
-                    env_data["sky_id"] = asset_id;
-                    has_data = true;
-                }
-                else if (!name.empty() && name != LLSettingsBase::DEFAULT_SETTINGS_NAME)
-                {
-                    // This setting was created locally and was not saved
-                    // The only option is to save the whole thing
-                    env_data["sky_llsd"] = sky->getSettings();
-                    has_data = true;
-                }
+                // [S24] always the values themselves: an edited copy keeps its original's asset id
+                env_data["sky_llsd"] = sky->cloneSettings();
                 has_data = true;
             }
 
             LLSettingsWater::ptr_t water = environment->getWater();
             if ((environment->getFlags() & DayInstance::NO_ANIMATE_WATER) && water)
             {
-                const std::string name = water->getName();
-                const LLUUID asset_id = water->getAssetId();
-                if (asset_id.notNull())
-                {
-                    // just save the id
-                    env_data["water_id"] = asset_id;
-                    has_data = true;
-                }
-                else if (!name.empty() && name != LLSettingsBase::DEFAULT_SETTINGS_NAME)
-                {
-                    // This setting was created locally and was not saved
-                    // The only option is to save the whole thing
-                    env_data["water_llsd"] = water->getSettings();
-                    has_data = true;
-                }
+                env_data["water_llsd"] = water->cloneSettings();    // [S24] as for the sky
+                has_data = true;
             }
 
             std::string user_filepath = user_dir + gDirUtilp->getDirDelimiter() + LOCAL_ENV_STORAGE_FILE;

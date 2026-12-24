@@ -94,216 +94,196 @@ float2 generateProjectedPosition(float3 pos)
     return uv;
 }
 
-static bool isBinarySearchEnabled = true;
-static bool isAdaptiveStepEnabled = true;
-static bool isExponentialStepEnabled = true;
-static bool debugDraw = false;
-
 uniform float iterationCount;
-uniform float rayStep;
+#ifndef LL_SSR_GLOSS_DECLARED
+#define LL_SSR_GLOSS_DECLARED
+uniform float ssrGlossThreshold;   // also declared by reflectionProbeF.hlsl, whichever comes first
+#endif
 uniform float distanceBias;
 uniform float depthRejectBias;
-uniform float glossySampleCount;
-uniform float adaptiveStepMultiplier;
-uniform float noiseSine;
 
-static float epsilon = 0.1;
-// Hard cap on ray march distance (world units, along marching position's Z).
-// Stops the ray before the far, coarsely-stepped zone where hits look
-// banded/distorted. Misses beyond this fall back to nothing rather than a
-// graceful cube fallback (cube contribution is zeroed for SSR-eligible
-// surfaces, see reflectionProbeF.hlsl's doProbeSample()).
-static float maxReflectionDepth = 6.0;
+// [S24] look and shape controls, packed (uploaded by DXPipeline::bindSSRUniforms from the RenderSSR* settings):
+//   a = reach (m), reach fade power, thickness, roughness blur
+//   b = brightness, saturation, highlight pop, unused
+//   c = edge hold, grazing hold, unused, valid flag (0 = never uploaded: use the shipped defaults below)
+uniform float4 ssr_shape_a;
+uniform float4 ssr_shape_b;
+uniform float4 ssr_shape_c;
+//   d = march blend step, march blend softness, dissolve gap fill, dissolve blur
+//   e = dissolve start step, dissolve range (steps), neighbour fill radius (pixels), unused (valid when ssr_shape_c.w > 0.5)
+uniform float4 ssr_shape_d;
+uniform float4 ssr_shape_e;
 
-// tc is the UNFLIPPED convention (matches ssrProject()'s return and
-// getPositionWithDepth()'s expectation) - Y-flip applied only at the
-// .Sample() call below, matching deferredUtil.hlsl's getDepth()/getNorm().
-float getLinearDepth(float2 tc)
+float4 ssrShapeA() { return ssr_shape_c.w > 0.5 ? ssr_shape_a : float4(30.0, 2.0, 8.0, 1.4); }
+float4 ssrShapeB() { return ssr_shape_c.w > 0.5 ? ssr_shape_b : float4(0.8, 1.2, 0.5, 0.0); }
+float2 ssrShapeC() { return ssr_shape_c.w > 0.5 ? ssr_shape_c.xy : float2(16.0, 5.5); }
+float4 ssrShapeD() { return ssr_shape_c.w > 0.5 ? ssr_shape_d : float4(15.0, 45.0, 1.0, 0.2); }
+float3 ssrShapeE() { return ssr_shape_c.w > 0.5 ? ssr_shape_e.xyz : float3(5.0, 20.0, 5.0); }
+// distance dissolve ramp: 0 before the start step, 1 a range later, smooth between
+float ssrDissolveRamp(float notch, float3 se) { float f = saturate((notch - se.x) / max(se.y, 1.0)); return f * f * (3.0 - 2.0 * f); }
+
+static const float selfPlaneTolerance = 0.02;
+// [S24] screen-space march: one pixel per step along the ray's screen line, two pixels after the first
+// kSSRFineSteps. iterationCount x kSSRPxPerIter bounds the samples.
+static const float kSSRPxPerIter = 4;
+static const float kSSRNear = 0.15;        // view-space distance where a ray heading at the camera is clipped
+static const int kSSRFineSteps = 48;
+
+// [S24] Walks the ray's screen line one pixel per sample (two after kSSRFineSteps). 1/w is affine along that line, so the
+// ray's view depth at every pixel is exact. A hit is the pixel whose scene depth lies inside the ray's depth interval over
+// that pixel, so a one-pixel object cannot be stepped over. Depth is read with Load (no filtering across silhouettes).
+bool traceScreenRay(float3 position, float3 reflection, out float4 hitColor, out float hitDepth, float depth, float3 normal, Texture2D textureFrame, SamplerState textureFrameSampler, float lobeTan, float hintDepth, float hintTol, out bool wentBehind)
 {
-    // SampleLevel (explicit LOD 0), not Sample: this runs inside
-    // traceScreenRay()'s [loop] whose trip count (iterationCount) is a
-    // runtime uniform, so Sample()'s implicit gradient computation would
-    // require full unroll and fail (X3570/X3511).
-    float depth = sceneDepth.SampleLevel(depthMapSampler, float2(tc.x, 1.0 - tc.y), 0).r;
+    wentBehind = false;
+    hitColor = float4(0, 0, 0, 0);
+    hitDepth = 0.0;
 
-    float4 pos = getPositionWithDepth(tc, depth);
+    const float4 shapeA = ssrShapeA();
+    const float maxReflectionDepth = shapeA.x;   // reach: ray length from the surface (m)
+    const float slopeK = shapeA.z;               // surface continuity limit, pixel footprints of depth change per pixel
 
-    return -pos.z;
-}
-
-bool traceScreenRay(float3 position, float3 reflection, out float4 hitColor, out float hitDepth, float depth, Texture2D textureFrame, SamplerState textureFrameSampler)
-{
-    // transform position and reflection into same coordinate frame as the sceneMap and sceneDepth
+    // into last frame's view space, where the depth copy and the lit scene copy live
     reflection += position;
     position = mul(inv_modelview_delta, float4(position, 1)).xyz;
     reflection = mul(inv_modelview_delta, float4(reflection, 1)).xyz;
     reflection -= position;
+    normal = normalize(mul(inv_modelview_delta, float4(normal, 0)).xyz);
 
-    depth = -position.z;
+    float originDepth = -position.z;
+    if (originDepth <= depthRejectBias)
+        return false;
 
-    float3 step = rayStep * reflection;
-    float3 marchingPosition = position + step;
-    float delta;
-    float depthFromScreen;
-    float2 screenPosition;
+    // ray extent from the depth travel cap, clipped at the near plane when heading at the camera
+    float rayLen = maxReflectionDepth;   // the ray is cut at the reach, whichever way it points
+    if (reflection.z > 0.0)
+        rayLen = min(rayLen, (originDepth - kSSRNear) / reflection.z);
+    if (rayLen <= 0.01)
+        return false;
+
+    float4 h0 = mul(last_projection_matrix, float4(position, 1));
+    float4 h1 = mul(last_projection_matrix, float4(position + reflection * rayLen, 1));
+    uint texW, texH;
+    sceneDepth.GetDimensions(texW, texH);
+    float2 res = float2(texW, texH);
+
+    float k0 = 1.0 / h0.w, k1 = 1.0 / h1.w;
+    float2 s0 = float2(h0.x * k0 * 0.5 + 0.5, 0.5 - h0.y * k0 * 0.5) * res;
+    float2 s1 = float2(h1.x * k1 * 0.5 + 0.5, 0.5 - h1.y * k1 * 0.5) * res;
+    float2 dS = s1 - s0;
+    float major = max(abs(dS.x), abs(dS.y));
+    if (major < 2.0)
+        return false;
+    float invMajor = 1.0 / major;
+    dS *= invMajor;
+    float dk = (k1 - k0) * invMajor;
+    float pixWorld = 2.0 / (res.y * last_projection_matrix[1][1]);   // world size of one pixel per metre of depth
+    int maxSteps = (int)(iterationCount * kSSRPxPerIter);
+
+    bool behind = false;
+    float prevZs = 0.0;
+    bool prevFront = false;
+    float hitP = 0.0;
+    float hitZs = 0.0;
+    float3 hitSp = 0.0;
     bool hit = false;
-    hitColor = float4(0, 0, 0, 0);
-    hitDepth = 0.0;
+    float hitNotch = 0.0;
+    float hitConf = 1.0;      // 1 for an exact crossing; a hit accepted only by the distance bias fades with how far behind it was
+    float hitSampP = -1.0;    // march position the colour is read at; < 0 = the hit pixel centre
+    float prevP = 0.0;
+    const float4 mb = ssrShapeD();
+    const float3 dissolveSE = ssrShapeE();
 
-    int i = 0;
-    if (depth > depthRejectBias)
+    [loop]
+    for (int i = 1; i <= maxSteps; i++)
     {
-        // [loop] forces a real dynamic loop: iterationCount is a runtime
-        // uniform, so trip count is never statically known and the compiler's
-        // default unroll attempt would fail (X3570/X3511).
-        [loop]
-        for (; i < (int)iterationCount && !hit; i++)
+        int st = i <= kSSRFineSteps ? 1 : 2;
+        float p = (float)(i <= kSSRFineSteps ? i : 2 * i - kSSRFineSteps);   // pixels travelled along the major axis
+        if (p > major)
+            break;
+        float2 s = s0 + dS * p;
+        int2 tx = int2(floor(s));
+        if (tx.x < 0 || tx.y < 0 || tx.x >= (int)texW || tx.y >= (int)texH)
+            break;
+        float k = k0 + dk * p;
+        float wa = 1.0 / max(k - 0.5 * dk * st, 1.0e-6);
+        float wb = 1.0 / max(k + 0.5 * dk * st, 1.0e-6);
+        float lo = min(wa, wb), hi = max(wa, wb);       // ray depth range over this pixel
+
+        float d = sceneDepth.Load(int3(tx, 0)).r;
+        float2 uv = (float2(tx) + 0.5) / res;
+        uv.y = 1.0 - uv.y;
+        float4 sp = getPositionWithDepth(uv, d);
+        float zs = -sp.z;
+
+        bool front = zs >= hi;
+        if (!front && dot(sp.xyz - position, normal) < selfPlaneTolerance)
+            front = true;                                // the origin's own surface cannot be reflected
+
+        if (front)
         {
-            if (abs(marchingPosition.z - position.z) > maxReflectionDepth)
-            {
-                hit = false;
-                break;
-            }
-            // marchingPosition lives in LAST-FRAME view space (transformed
-            // once, above), so it must be projected with last_projection_matrix,
-            // not the current frame's projection_matrix.
-            if (!ssrProject(marchingPosition, last_projection_matrix, screenPosition))
-            {
-                hit = false;
-                break;
-            }
-            if (screenPosition.x > 1 || screenPosition.x < 0 ||
-                screenPosition.y > 1 || screenPosition.y < 0)
-            {
-                hit = false;
-                break;
-            }
-            depthFromScreen = getLinearDepth(screenPosition);
-            delta = abs(marchingPosition.z) - depthFromScreen;
-
-            if (depth < depthFromScreen + epsilon && depth > depthFromScreen - epsilon)
-            {
-                break;
-            }
-
-            if (abs(delta) < distanceBias)
-            {
-                float4 color = float4(1, 1, 1, 1);
-                if (debugDraw)
-                    // sign() always returns int in HLSL, so `sign(delta) / 2`
-                    // would be integer division (always 0) - divide by 2.0
-                    // instead to force a real float divide.
-                    color = float4(0.5 + sign(delta) / 2.0, 0.3, 0.5 - sign(delta) / 2.0, 0);
-                // Y-flip applied here at the actual sample call; screenPosition
-                // itself stays unflipped (see ssrProject()'s comment).
-                hitColor = textureFrame.SampleLevel(textureFrameSampler, float2(screenPosition.x, 1.0 - screenPosition.y), 0) * color;
-                hitDepth = depthFromScreen;
-
-                // Distance-based confidence fade: fades hitColor toward black
-                // as travel distance approaches maxReflectionDepth instead of
-                // a hard cliff, so far/grazing-angle hits (least reliable for
-                // screen-space marching) de-weight gracefully toward the cube/
-                // probe fallback instead of showing full-confidence wrong color.
-                float travelDist = abs(marchingPosition.z - position.z);
-                float distanceFade = 1.0 - saturate(travelDist / maxReflectionDepth);
-                hitColor.rgb *= distanceFade * distanceFade;
-
-                hit = true;
-                break;
-            }
-            if (isBinarySearchEnabled && delta > 0)
-            {
-                break;
-            }
-            // Tracks whether this iteration just overshot the surface, to gate
-            // exponential growth below. Declared outside isAdaptiveStepEnabled
-            // so it stays in scope (0, never suppressing growth) when that's off.
-            float overshotSign = 0.0;
-
-            if (isAdaptiveStepEnabled)
-            {
-                float directionSign = sign(abs(marchingPosition.z) - depthFromScreen);
-                //this is sort of adapting step, should prevent lining reflection by doing sort of iterative converging
-                //some implementation doing it by binary search, but I found this idea more cheaty and way easier to implement
-                step = step * (1.0 - rayStep * max(directionSign, 0.0));
-                marchingPosition += step * (-directionSign);
-                overshotSign = directionSign;
-            }
-            else
-            {
-                marchingPosition += step;
-            }
-
-            // Gated on overshotSign<=0: once the march has overshot and entered
-            // convergence mode (adaptive branch shrinking the step), exponential
-            // growth must not run and undo that correction - it would re-accelerate
-            // past the true crossing instead of converging onto it.
-            if (isExponentialStepEnabled && overshotSign <= 0.0)
-            {
-                step *= adaptiveStepMultiplier;
-
-                // Step magnitude capped to a fraction of maxReflectionDepth:
-                // uncapped exponential growth can jump a huge fraction of the
-                // whole march budget in one step by later iterations, sending
-                // independent stochastic samples to wildly different surfaces.
-                float stepLen = length(step);
-                float maxStepLen = maxReflectionDepth * 0.15;
-                if (stepLen > maxStepLen)
-                {
-                    step *= maxStepLen / stepLen;
-                }
-            }
+            behind = false;
         }
-        if (isBinarySearchEnabled)
+        else if (zs >= lo)
         {
-            [loop]
-            for (; i < (int)iterationCount && !hit; i++)
-            {
-                step *= 0.5;
-                marchingPosition = marchingPosition - step * sign(delta);
-
-                // Same as the main loop above: project with last_projection_matrix.
-                if (!ssrProject(marchingPosition, last_projection_matrix, screenPosition))
-                {
-                    hit = false;
-                    break;
-                }
-                if (screenPosition.x > 1 || screenPosition.x < 0 ||
-                    screenPosition.y > 1 || screenPosition.y < 0)
-                {
-                    hit = false;
-                    break;
-                }
-                depthFromScreen = getLinearDepth(screenPosition);
-                delta = abs(marchingPosition.z) - depthFromScreen;
-
-                if (depth < depthFromScreen + epsilon && depth > depthFromScreen - epsilon)
-                {
-                    break;
-                }
-
-                if (abs(delta) < distanceBias && depthFromScreen != (depth - distanceBias))
-                {
-                    float4 color = float4(1, 1, 1, 1);
-                    if (debugDraw)
-                        // Same int-division sign() fix as the main loop above.
-                    color = float4(0.5 + sign(delta) / 2.0, 0.3, 0.5 - sign(delta) / 2.0, 0);
-                    // Same flip-at-sample fix as the main loop's hit above.
-                    hitColor = textureFrame.SampleLevel(textureFrameSampler, float2(screenPosition.x, 1.0 - screenPosition.y), 0) * color;
-                    hitDepth = depthFromScreen;
-
-                    // Same distance-based confidence fade as the coarse loop above.
-                    float travelDistRefined = abs(marchingPosition.z - position.z);
-                    float distanceFadeRefined = 1.0 - saturate(travelDistRefined / maxReflectionDepth);
-                    hitColor.rgb *= distanceFadeRefined * distanceFadeRefined;
-
-                    hit = true;
-                    break;
-                }
-            }
+            hit = true; hitP = p; hitZs = zs; hitSp = sp.xyz; hitNotch = (float)i / kSSRPxPerIter;            // the surface lies inside this pixel's ray interval: exact crossing
+            break;
         }
+        else if (!behind)
+        {
+            // the ray went behind a surface that was continuous with the last pixel: the crossing fell between two centres
+            float dz = abs(zs - prevZs);
+            // [S24] gap fill acts along the surface slope, not in raw depth: a continuous surface is accepted over a wider window and
+            // a longer run behind it (grazing planes such as seats and slats close up), while steep or isolated edges stay as thin as before
+            const float gapFill = 1.0 + 4.0 * mb.z * ssrDissolveRamp((float)i / kSSRPxPerIter, dissolveSE);
+            float continuity = (prevFront && dz < slopeK * gapFill * pixWorld * zs * (float)st) ? dz * gapFill : 0.0;
+            // hintDepth: surface depth a neighbour's reflection hit on, accepted here even past the normal tolerance (neighbour fill)
+            // a surface that runs on from the previous pixel, however grazing (a table top seen edge-on changes depth a lot per pixel);
+            // wires and rails jump by metres to what lies behind them and fail this
+            const bool runsOn = prevFront && dz < 64.0 * pixWorld * zs * (float)st;
+            if (lo - zs <= distanceBias + continuity || (hintDepth > 0.0 && runsOn && abs(zs - hintDepth) < hintTol))
+            {
+                // [S24] redraw at the crossing: the ray went behind this surface somewhere between the previous step and this one.
+                // Reading the colour at that point (not at the pixel the bias happened to accept) stops a biased hit smearing the
+                // same pixel along the ray path. A hit accepted by the bias alone, with no continuous surface under it, also fades
+                // with how far behind the surface the ray was.
+                if (prevFront && runsOn)
+                {
+                    float gapPrev = max(prevZs - 1.0 / max(k0 + dk * prevP, 1.0e-6), 0.0);
+                    float gapCur = max(1.0 / max(k0 + dk * p, 1.0e-6) - zs, 0.0);
+                    hitSampP = prevP + (p - prevP) * saturate(gapPrev / max(gapPrev + gapCur, 1.0e-6));
+                }
+                else if (continuity <= 0.0 && distanceBias > 1.0e-6)
+                {
+                    hitConf = 1.0 - smoothstep(0.5 * distanceBias, distanceBias, lo - zs);
+                }
+                hit = true; hitP = p; hitZs = zs; hitSp = sp.xyz; hitNotch = (float)i / kSSRPxPerIter;
+                break;
+            }
+            behind = true;
+            // only a surface continuous with its neighbour pixel counts: wires, rails and other thin objects jump in depth
+            // to what lies behind them, so their real gaps are never offered to the neighbour fill
+            if (runsOn)
+                wentBehind = true;
+        }
+        prevZs = zs;
+        prevFront = front;
+        prevP = p;
     }
 
+    if (hit)
+    {
+        float2 hs = hitSampP >= 0.0 ? s0 + dS * hitSampP : floor(s0 + dS * hitP) + 0.5;
+        // [S24] ray cone: the roughness lobe at the hit (lobeTan x distance travelled, in pixels) selects the mip, a deterministic
+        // filter instead of a per-pixel random ray. lobeTan 0 (mirror) stays at mip 0.
+        float footPx = lobeTan * length(hitSp - position) / max(pixWorld * hitZs, 1.0e-6);
+        hitColor = textureFrame.SampleLevel(textureFrameSampler, hs / res, log2(max(max(shapeA.w * footPx, mb.w * 0.25 * ssrDissolveRamp(hitNotch, dissolveSE) * hitP), 1.0)));
+        hitDepth = hitZs;
+        // reach fade: the further along the ray the hit is, the more the probe shows through (blend, not darkening)
+        float t = saturate(length(hitSp - position) / maxReflectionDepth);
+        hitConf *= 1.0 - pow(t, shapeA.y);
+        // march blend: hits found past the blend step fade toward the probe; alpha carries the weight to the caller
+        hitColor.a = hitConf * (mb.y > 0.001 ? 1.0 - smoothstep(mb.x - 0.5 * mb.y, mb.x + 0.5 * mb.y, hitNotch) : (hitNotch <= mb.x ? 1.0 : 0.0));
+    }
     return hit;
 }
 
@@ -455,12 +435,6 @@ float tapScreenSpaceReflection(int totalSamples, float2 tc, float3 viewPos, floa
     int hits = 0;
 
     float depth = -viewPos.z;
-    // startDepth stays fixed at this surface point's distance from the camera;
-    // `depth` below gets overwritten with each iteration's own hit depth
-    // (see the traceScreenRay() call further down), and startDepth is needed
-    // to measure how far a found reflection is FROM the surface for the
-    // progressive-blur jitter widening below.
-    float startDepth = depth;
 
     float3 rayDirection = normalize(reflect(viewPos, normalize(n)));
 
@@ -474,78 +448,84 @@ float tapScreenSpaceReflection(int totalSamples, float2 tc, float3 viewPos, floa
     // redundant with (and stricter than) reflectionProbeF.hlsl's exposed,
     // user-tunable ssrGlossThreshold, which every caller already clears.
     float2 screenpos = 1 - abs(tc * 2 - 1);
-    float vignette = sqrt(clamp((abs(screenpos.x) * abs(screenpos.y)) * 16, 0, 1));
-    vignette *= sqrt(clamp((dot(normalize(viewPos), n) * 0.5 + 0.5) * 5.5 - 0.8, 0, 1));
+    const float2 shapeC = ssrShapeC();
+    float vignette = sqrt(clamp((abs(screenpos.x) * abs(screenpos.y)) * shapeC.x, 0, 1));
+    // [S24] glancing-angle fade. The inherited term, (dot * 0.5 + 0.5) * k - 0.8, was zero for a surface seen face-on, so looking down
+    // at a floor cut SSR out in a round patch around the camera. facing is 1 face-on and 0 edge-on; only the glancing end fades.
+    float facing = abs(dot(normalize(viewPos), n));
+    vignette *= sqrt(saturate(facing * shapeC.y));
 
     float zFar = 128.0;
     vignette *= sqrt(clamp(1.0 + (viewPos.z / zFar), 0.0, 1.0));
 
     float4 hitpoint;
+    float hitBlend = 1.0;
+    const float4 shapeB = ssrShapeB();
 
     glossiness = 1 - glossiness;
 
-    // S24: was `max(glossySampleCount, glossySampleCount * glossiness * vignette)` - since
-    // glossiness/vignette are both clamped [0,1], the second term can never exceed the first,
-    // so that max() always just returned glossySampleCount unconditionally, silently disabling
-    // the intended adaptive scale-down (fewer samples for sharper/lower-confidence reflections,
-    // full budget for rough surfaces that need denoising and full-confidence pixels).
-    totalSamples = (int)(glossySampleCount * glossiness * vignette);
+    // [S24] one steady ray per pixel; the roughness lobe is a mip filter at the hit (see traceScreenRay), not a random direction
+    totalSamples = 1;
 
-    totalSamples = max(totalSamples, 1);
-    if (glossiness < 0.35)
+    // [S24] soft gate: legacy glossiness is a per-texel specular alpha, so a hard cut flipped SSR on and off pixel to pixel.
+    // Full strength from the gloss threshold (never below 0.70), fading out over the 0.15 of gloss beneath it.
+    const float gateHi = max(ssrGlossThreshold, 0.70);
+    float gate = smoothstep(gateHi - 0.15, gateHi, 1.0 - glossiness);
+    if (gate > 0.0)
     {
         if (vignette > 0)
         {
-            for (int i = 0; i < totalSamples; i++)
             {
-                float3 firstBasis = normalize(cross(getPoissonSample(i), rayDirection));
-                float3 secondBasis = normalize(cross(rayDirection, firstBasis));
-                // Two INDEPENDENT random sums, each centered by -1.0 so the
-                // sum-of-two-uniforms range [0,2) becomes [-1,1): gives a
-                // genuine symmetric 2D jitter around the true reflection
-                // direction. A single random(tc+i)*2-1-style splat (HLSL has
-                // no vec2(scalar)-broadcast constructor) would lock
-                // coeffs.x==coeffs.y, confining the jitter to one fixed
-                // diagonal instead of a real 2D spread.
-                float2 coeffs = float2(
-                    random(tc + float2(0, i)) + random(tc + float2(i, 0)),
-                    random(tc + float2(i, i)) + random(tc + float2(-i, -i))
-                ) - 1.0;
-                // Progressive blur: widens jitter spread for reflections that
-                // land far from the reflecting surface (using `depth`'s
-                // carry-over from the previous iteration's hit vs. the fixed
-                // startDepth), so multi-sample averaging softens "deep"
-                // reflections while close/shallow ones stay sharp.
-                float depthBlur = saturate(abs(depth - startDepth) / 14.0);
-                float3 reflectionDirectionRandomized = rayDirection + ((firstBasis * coeffs.x + secondBasis * coeffs.y) * glossiness * (1.0 + depthBlur * 0.3));
+                bool wentBehind;
+                bool hit = traceScreenRay(viewPos, rayDirection, hitpoint, depth, depth, n, source, sourceSampler, glossiness, 0.0, 0.0, wentBehind);
 
-                // `depth` is passed as BOTH the out hitDepth destination
-                // (4th arg) and the by-value depth input (5th arg) - legal
-                // since the by-value copy happens at call time, before the
-                // out-param writeback. `depth` progressively gets overwritten
-                // by each iteration's hit depth and feeds the NEXT iteration.
-                bool hit = traceScreenRay(viewPos, normalize(reflectionDirectionRandomized), hitpoint, depth, depth, source, sourceSampler);
+                // [S24] neighbour fill: a ray that passed behind a surface and found nothing asks a coplanar neighbour (above, below,
+                // left, right) what it hits. The neighbour only supplies the DEPTH of that surface; this pixel's own ray is then
+                // traced again accepting a surface at that depth, so the reflection lands in its own place and does not drift.
+                const float nbrR = ssrShapeE().z;
+                if (!hit && wentBehind && nbrR > 0.5)
+                {
+                    uint nw, nh;
+                    sceneDepth.GetDimensions(nw, nh);
+                    const float2 nbrOff[4] = { float2(0, 1), float2(0, -1), float2(1, 0), float2(-1, 0) };
+                    [unroll]
+                    for (int ni = 0; ni < 4; ni++)
+                    {
+                        float2 tcN = tc + nbrOff[ni] * nbrR / float2(nw, nh);
+                        if (hit || any(tcN < 0.0) || any(tcN > 1.0))
+                            continue;
+                        float3 posN = getPositionWithDepth(tcN, getDepth(tcN)).xyz;
+                        float3 nN = normalize(getNorm(tcN).xyz);
+                        if (dot(nN, n) > 0.98 && abs(dot(posN - viewPos, n)) < 0.02 + 0.004 * (-viewPos.z))
+                        {
+                            float4 hp;
+                            float hdN;
+                            bool wb;
+                            if (traceScreenRay(posN, normalize(reflect(posN, nN)), hp, hdN, -viewPos.z, nN, source, sourceSampler, glossiness, 0.0, 0.0, wb))
+                            {
+                                float4 own;
+                                float hdOwn;
+                                if (traceScreenRay(viewPos, rayDirection, own, hdOwn, -viewPos.z, n, source, sourceSampler, glossiness, hdN, (0.1 + 0.05 * nbrR) * (1.0 + 0.1 * hdN), wb))
+                                {
+                                    hit = true;
+                                    hitpoint = own;
+                                    hitpoint.a *= 0.85;
+                                }
+                            }
+                        }
+                    }
+                }
 
-                // Reject hits whose sampled color is near-black: the signature
-                // of the ray converging on an unpainted/invalid region of the
-                // copied scene rather than real geometry (a real dark/shadowed
-                // hit still has some non-zero variation).
                 if (hit && dot(hitpoint.rgb, float3(0.333, 0.334, 0.333)) < 0.0008)
                 {
                     hit = false;
                 }
 
+                hitBlend = hitpoint.a;
                 hitpoint.a = 0;
 
-                // Firefly clamp: with only glossySampleCount (default 4)
-                // independent stochastic samples per pixel and no temporal
-                // accumulation, one sample landing on a bright pixel (lamp,
-                // window) is a huge outlier once averaged over so few samples.
-                // Clamping each hit's luminance before accumulation caps how
-                // much one sample can dominate. 4.0 is a generous, HDR-appropriate,
-                // not physically-derived value.
                 float hitLuminance = dot(hitpoint.rgb, float3(0.2126, 0.7152, 0.0722));
-                if (hitLuminance > 4.0)
+                if (hitLuminance > 4.0)   // firefly guard: no single bright pixel may exceed this
                 {
                     hitpoint.rgb *= 4.0 / hitLuminance;
                 }
@@ -565,12 +545,12 @@ float tapScreenSpaceReflection(int totalSamples, float2 tc, float3 viewPos, floa
                 // lifts saturation slightly then overall brightness, since raw
                 // SSR hits otherwise look dark/desaturated.
                 float luminance = dot(collectedColor.rgb, float3(0.2126, 0.7152, 0.0722));
-                collectedColor.rgb = lerp(float3(luminance, luminance, luminance), collectedColor.rgb, 1.2) * 1.35;
+                collectedColor.rgb = lerp(float3(luminance, luminance, luminance), collectedColor.rgb, shapeB.y) * shapeB.x;
                 // Light-source boost: bright pixels (lamps, screens, windows)
                 // get an extra lift above the flat boost above via a smooth
                 // quadratic ramp, so they visibly pop in the reflection.
-                float highlight = saturate((luminance - 0.6) / 0.4);
-                collectedColor.rgb += collectedColor.rgb * highlight * highlight * 1.5;
+                float highlight = saturate((luminance - 0.25) / 0.5);
+                collectedColor.rgb += collectedColor.rgb * highlight * highlight * shapeB.z;
             }
             else
             {
@@ -578,11 +558,11 @@ float tapScreenSpaceReflection(int totalSamples, float2 tc, float3 viewPos, floa
             }
         }
     }
-    float hitAlpha = hits;
+    float hitAlpha = hits * hitBlend;
     hitAlpha /= totalSamples;
     // Final combined weight boosted 2x so a real hit reaches closer to a full
     // override of the cube probe. hitAlpha=0 on zero hits, so this only
     // strengthens a real hit, never manufactures one.
-    collectedColor.a = saturate(hitAlpha * vignette * 2.0);
+    collectedColor.a = saturate(hitAlpha * vignette * 2.0 * gate);
     return (float)hits;
 }

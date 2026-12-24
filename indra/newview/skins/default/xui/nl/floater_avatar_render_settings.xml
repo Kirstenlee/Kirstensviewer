@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_avatar_render_settings" title="UITZONDERINGEN AVATARWEERGAVE"><name_list name="render_settings_list"><name_list.columns name="name" label="Naam" /><name_list.columns name="setting" label="Volledig detail" /></name_list><panel name="add_subpanel"><menu_button name="plus_btn" label="Toevoegen..." tool_tip="Acties voor geselecteerde persoon" /></panel></floater>

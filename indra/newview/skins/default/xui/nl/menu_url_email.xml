@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Email Popup"><menu_item_call name="email_open_external" label="E-mail opstellen in externe client" /><menu_item_call name="email_copy" label="E-mailadres naar klembord kopiëren" /></context_menu>

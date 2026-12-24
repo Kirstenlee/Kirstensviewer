@@ -43,7 +43,7 @@
 #include "llviewercamera.h"
 #include "llvoavatarself.h"
 #include "llviewerwindow.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 
 LLMorphView *gMorphView = NULL;
 

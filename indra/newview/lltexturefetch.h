@@ -140,7 +140,6 @@ public:
     S32 getLastRawImage(const LLUUID& id, LLPointer<LLImageRaw>& raw, LLPointer<LLImageRaw>& aux);
 
     // Debug utility - generally not safe
-    void dump();
 
     // Threads:  T*
     S32 getNumRequests();

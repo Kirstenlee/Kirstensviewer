@@ -79,7 +79,7 @@
   <text
    name="multiple_lbl"
    font="SansSerifBig"
-   text_color="White"
+   text_color="UiTextBright"
    halign="center"
    valign="center"
    use_ellipses="true"

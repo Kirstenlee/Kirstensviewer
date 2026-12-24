@@ -32,9 +32,9 @@
 #include "llimagej2c.h"
 #include "llnotificationsutil.h"
 #include "llviewerregion.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llvoavatarself.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llviewercontrol.h"
 
 // runway consolidate
@@ -90,11 +90,7 @@ void LLViewerTexLayerSetBuffer::destroyGLTexture()
     LLViewerDynamicTexture::destroyGLTexture() ;
 }
 
-// static
-void LLViewerTexLayerSetBuffer::dumpTotalByteCount()
-{
-    LL_INFOS() << "Composite System GL Buffers: " << (LLViewerTexLayerSetBuffer::sGLByteCount/1024) << "KB" << LL_ENDL;
-}
+// [S24] dumpTotalByteCount() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLViewerTexLayerSetBuffer::requestUpdate()
 {

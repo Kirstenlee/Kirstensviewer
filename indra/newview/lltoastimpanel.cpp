@@ -57,9 +57,9 @@ LLToastIMPanel::LLToastIMPanel(LLToastIMPanel::Params &p) : LLToastPanel(p.notif
     mMessage->setContentTrusted(false);
 
     LLStyle::Params style_params;
-    LLFontDX* fontp = LLViewerChat::getChatFont();
-    std::string font_name = LLFontDX::nameFromFont(fontp);
-    std::string font_size = LLFontDX::sizeFromFont(fontp);
+    DXFont* fontp = LLViewerChat::getChatFont();
+    std::string font_name = DXFont::nameFromFont(fontp);
+    std::string font_size = DXFont::sizeFromFont(fontp);
     style_params.font.name(font_name);
     style_params.font.size(font_size);
 

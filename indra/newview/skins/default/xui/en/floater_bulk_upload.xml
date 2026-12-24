@@ -104,7 +104,7 @@
              label="Upload"
              layout="topleft"
              mouse_opaque="false"
-             name="upload_btn"
+             name="upload_btn" role="caution"
              top="1"
              left="84"
              width="120" />

@@ -37,7 +37,7 @@
 class LLJoint;
 class LLVOAvatar;
 class LLTextBox;
-class LLVertexBuffer;
+class DXVertexBuffer;
 class DAE;
 class daeElement;
 class domProfile_COMMON;
@@ -323,7 +323,7 @@ protected:
     LLLoadedCallbackEntry::source_callback_list_t mCallbackTextureList;
 
     //map of vertex buffers to models (one vertex buffer in vector per face in model
-    std::map<LLModel*, std::vector<LLPointer<LLVertexBuffer> > > mVertexBuffer[LLModel::NUM_LODS + 1];
+    std::map<LLModel*, std::vector<LLPointer<DXVertexBuffer> > > mVertexBuffer[LLModel::NUM_LODS + 1];
 
     details_signal_t mDetailsSignal;
     model_loaded_signal_t mModelLoadedSignal;

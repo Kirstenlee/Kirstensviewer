@@ -28,6 +28,7 @@
 
 #include "llaccordionctrltab.h"
 #include "llaccordionctrl.h"
+#include "kvshape.h"
 
 #include "lllocalcliprect.h"
 #include "llscrollbar.h"
@@ -90,16 +91,16 @@ private:
 	LLTextBox* mHeaderTextbox;
 
 	// Overlay images (arrows)
-	LLPointer<LLUIImage> mImageCollapsed;
-	LLPointer<LLUIImage> mImageExpanded;
-	LLPointer<LLUIImage> mImageCollapsedPressed;
-	LLPointer<LLUIImage> mImageExpandedPressed;
+	LLPointer<DXUIImage> mImageCollapsed;
+	LLPointer<DXUIImage> mImageExpanded;
+	LLPointer<DXUIImage> mImageCollapsedPressed;
+	LLPointer<DXUIImage> mImageExpandedPressed;
 
 	// Background images
-	LLPointer<LLUIImage> mImageHeader;
-	LLPointer<LLUIImage> mImageHeaderOver;
-	LLPointer<LLUIImage> mImageHeaderPressed;
-	LLPointer<LLUIImage> mImageHeaderFocused;
+	LLPointer<DXUIImage> mImageHeader;
+	LLPointer<DXUIImage> mImageHeaderOver;
+	LLPointer<DXUIImage> mImageHeaderPressed;
+	LLPointer<DXUIImage> mImageHeaderFocused;
 
 	// style saved when applying it in setTitleFontStyle
 	LLStyle::Params mStyleParams;
@@ -137,7 +138,7 @@ LLAccordionCtrlTab::LLAccordionCtrlTabHeader::LLAccordionCtrlTabHeader(
 	textboxParams.text_color(p.header_text_color());
 	textboxParams.follows.flags(FOLLOWS_NONE);
 	textboxParams.font( p.font() );
-	textboxParams.font_shadow(LLFontDX::NO_SHADOW);
+	textboxParams.font_shadow(DXFont::NO_SHADOW);
 	textboxParams.use_ellipses = true;
 	textboxParams.bg_visible = false;
 	textboxParams.mouse_opaque = false;
@@ -235,7 +236,7 @@ void LLAccordionCtrlTab::LLAccordionCtrlTabHeader::draw()
 
 	if (collapsible)
 	{
-		LLPointer<LLUIImage> overlay_image;
+		LLPointer<DXUIImage> overlay_image;
 		if (expanded)
 		{
 			overlay_image = mImageExpanded;
@@ -244,7 +245,17 @@ void LLAccordionCtrlTab::LLAccordionCtrlTabHeader::draw()
 		{
 			overlay_image = mImageCollapsed;
 		}
-		overlay_image->draw(HEADER_IMAGE_LEFT_OFFSET, (height - overlay_image->getHeight()) / 2);
+		// [S24] a chevron turned down when open
+		const S32 bottom = (height - overlay_image->getHeight()) / 2;
+		kvshape::Shape mark;
+		mark.plate = kvshape::PLATE_NONE;
+		mark.glyph = kvshape::GLYPH_CHEVRON;
+		mark.angle = expanded ? -90.f : 0.f;
+		if (!kvshape::draw(LLRect(HEADER_IMAGE_LEFT_OFFSET, bottom + overlay_image->getHeight(),
+								  HEADER_IMAGE_LEFT_OFFSET + overlay_image->getWidth(), bottom), mark))
+		{
+			overlay_image->draw(HEADER_IMAGE_LEFT_OFFSET, bottom);
+		}
 	}
 	
 	LLUICtrl::draw();
@@ -1072,7 +1083,7 @@ void LLAccordionCtrlTab::drawChild(const LLRect& root_rect, LLView* child)
 
 		if (sDrawOffscreen || (root_rect.overlaps(screen_rect) && sDirtyRect.overlaps(screen_rect)))
 		{
-			gDX.matrixMode(LLRender::MM_MODELVIEW);
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
 			LLUI::pushMatrix();
 			{
 				LLUI::translate((F32)child->getRect().mLeft, (F32)child->getRect().mBottom);

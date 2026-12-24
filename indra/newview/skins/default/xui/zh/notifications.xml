@@ -604,9 +604,6 @@
 	<notification name="ChangeDeferredDebugSetting">
 		這個除錯設定將在重新啟動 [APP_NAME] 後啟用。
 	</notification>
-	<notification name="ChangeSkin">
-		重新啟動 [APP_NAME] 後將顯現新的皮膚。
-	</notification>
 	<notification name="ChangeLanguage">
 		重新啟動 [APP_NAME] 後將換成新的語言。
 	</notification>
@@ -4489,10 +4486,9 @@ SHA1 指紋：[MD5_DIGEST]
 「[LIST_NAME]」包含 [MAP_SIZE] 個項目。
 
 你確定要刪除此清單嗎？
-<form name="form"><button name="DeleteList" text="刪除" /><button name="Cancel" text="取消" /></form></notification><notification name="SaveUIHueProfileAs" label="儲存介面色調設定檔">將目前的介面色調滑桿儲存為色彩設定檔：<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="RenameGesture" label="重新命名姿勢">新姿勢名稱：<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="RenameLandmark" label="重新命名地標">為 [NAME] 選擇新名稱<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="RenameItem" label="重新命名所選物項">
 為下列項目選擇新名稱：
 [NAME]
-<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="LoginCantRemoveCurUsername">要忘記目前登入的使用者，你必須先登出。<usetemplate name="okcancelbuttons" notext="取消" yestext="確認並登出" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /><button name="DeleteList" text="刪除" /></form></notification><notification name="LoginCantRemoveCurUsername">要忘記目前登入的使用者，你必須先登出。<usetemplate name="okcancelbuttons" notext="取消" yestext="確認並登出" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 我們無法順利連線。可能是你的網際網路連線或 [SECOND_LIFE_GRID] 發生問題。
 
 你可以檢查網際網路連線並於幾分鐘後再試，或按「幫助」前往 [SUPPORT_SITE]。
@@ -4748,4 +4744,7 @@ RAM 快取設定需重新啟動瀏覽器才會生效。
 準備好後請按「登入」。
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="重新命名姿勢">新的姿勢名稱：<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="RenameLandmark" label="重新命名地標">請為 [NAME] 選擇新名稱<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="RenameItem" label="重新命名所選物項">
+請為下列項目選擇新名稱：
+[NAME]
+<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification></notifications>

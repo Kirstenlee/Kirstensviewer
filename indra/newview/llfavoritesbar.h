@@ -44,7 +44,7 @@ class LLFavoritesBarCtrl : public LLUICtrl, public LLInventoryObserver
 public:
     struct Params : public LLInitParam::Block<Params, LLUICtrl::Params>
     {
-        Optional<LLUIImage*> image_drag_indication;
+        Optional<DXUIImage*> image_drag_indication;
         Optional<LLTextBox::Params> more_button;
         Optional<LLTextBox::Params> label;
         Params();
@@ -102,7 +102,7 @@ protected:
     LLHandle<LLView> mContextMenuHandle;
 
     LLUUID mFavoriteFolderId;
-    const LLFontDX *mFont;
+    const DXFont *mFont;
     S32 mFirstDropDownItem;
     S32 mDropDownItemsCount;
     bool mUpdateDropDownItems;
@@ -112,7 +112,7 @@ protected:
 
     LLUUID mSelectedItemID;
     LLFrameTimer mItemsChangedTimer;
-    LLUIImage* mImageDragIndication;
+    DXUIImage* mImageDragIndication;
 
 private:
     /*

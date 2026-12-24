@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Sort Outfit"><menu_item_check name="sort_favorites_to_top" label="Favorieten bovenaan zetten" /><menu_item_call name="expand" label="Alle mappen uitklappen" /><menu_item_call name="collapse" label="Alle mappen inklappen" /><menu_item_check name="show_entire_outfit_in_search" label="Hele outfit tonen bij zoeken" /></toggleable_menu>

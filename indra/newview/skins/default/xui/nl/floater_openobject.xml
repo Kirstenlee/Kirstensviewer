@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="objectcontents" title="INHOUD VAN OBJECT"><button name="cancel_button" label="Annuleer" label_selected="Annuleer" /><text name="object_name">[DESC]:</text><button name="copy_to_inventory_button" label="Alleen naar inventaris" label_selected="Naar inventaris" /></floater>

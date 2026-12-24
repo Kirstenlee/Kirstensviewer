@@ -27,14 +27,14 @@
 
 #include "kvchangeimage.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
 #include "llfloater.h"
 #include "llfolderviewitem.h"
 #include "llfolderviewmodel.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lliconctrl.h"
 #include "lllocalcliprect.h"
 #include "lltextbox.h"
@@ -59,10 +59,10 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kFrame(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     enum HitKind { H_DISP = 1, H_TILE };
 
@@ -148,7 +148,7 @@ S32 KVChangeImageView::desiredWidth()
 
 S32 KVChangeImageView::desiredHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->contentHeight();
 }
 
@@ -159,7 +159,7 @@ S32 KVChangeImageView::desiredHeight()
 // the line drawing of each action, centred on (cx, cy)
 void KVChangeImageView::Impl::glyph(S32 tile, F32 cx, F32 cy, const LLColor4& c)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     const S32 x = (S32)cx, y = (S32)cy;
     auto line = [&](S32 x1, S32 y1, S32 x2, S32 y2)
     {
@@ -202,10 +202,10 @@ void KVChangeImageView::Impl::glyph(S32 tile, F32 cx, F32 cy, const LLColor4& c)
 void KVChangeImageView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -219,7 +219,7 @@ void KVChangeImageView::draw()
     LLTextBox* multiple = m.find<LLTextBox>("multiple_lbl");
     if (!floater || !thumb) { return; }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -230,15 +230,18 @@ void KVChangeImageView::draw()
     // header: the S24 mark and DISP
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("CHANGE IMAGE"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("CHANGE IMAGE")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         const S32 dw = sm->getWidth(disp) + 16;
         const LLRect dr(m.W - pad - dw, y - 2, m.W - pad, y - h + 2);
         const bool hov = m.over(dr);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(m.text, disp, sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(dr, m.colA, true, hov, false, false, false))
+        {
+            dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.22f) : kvpalette::veil(0.05f), true);
+            dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.85f) : kvpalette::veil(0.16f), false);
+        }
+        addText(m.text, disp, sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         m.addHit(dr, H_DISP);
         y -= h + 10;
     }
@@ -248,9 +251,9 @@ void KVChangeImageView::draw()
     {
         const S32 h = m.whoH();
         const LLRect pr(pad, y, pad + cw, y - h);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(pr, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(pr, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(pr, kvpalette::veil(0.025f), true);
+        dx_rect_2d(pr, kvpalette::veil(0.10f), false);
         S32 x = pr.mLeft + 10;
         const S32 mid = (pr.mTop + pr.mBottom) / 2;
         if (icon)
@@ -266,9 +269,9 @@ void KVChangeImageView::draw()
         const bool folder = floater->getTitle() == floater->getString("title_folder_thumbnail");
         const std::string kind = !single ? kvtr("SEVERAL") : (folder ? kvtr("FOLDER") : kvtr("ITEM"));
         const S32 kw = sm->getWidth(kind);
-        addText(m.text, kind, sm, pr.mRight - 10, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(m.text, kind, sm, pr.mRight - 10, mid, kMute, DXFont::RIGHT, DXFont::VCENTER);
         const std::string nm = name ? name->getValue().asString() : std::string();
-        addText(m.text, fitText(bold, nm, pr.mRight - 10 - kw - 10 - x), bold, x, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(bold, nm, pr.mRight - 10 - kw - 10 - x), bold, x, mid, kText, DXFont::LEFT, DXFont::VCENTER);
         if (name && !single) { setToolTip(name->getToolTip()); }
         y -= h + 10;
     }
@@ -278,9 +281,9 @@ void KVChangeImageView::draw()
     {
         const S32 h = m.picH();
         const LLRect card(pad, y, pad + cw, y - h);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(card, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(card, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(card, kvpalette::veil(0.025f), true);
+        dx_rect_2d(card, kvpalette::veil(0.10f), false);
         const S32 left = (card.mLeft + card.mRight) / 2 - kPicture / 2;
         const LLRect fr(left, card.mTop - 11, left + kPicture, card.mTop - 11 - kPicture);
         dx_rect_2d(fr, kFrame, true);
@@ -297,10 +300,10 @@ void KVChangeImageView::draw()
         {
             const std::string head = several ? kvtr("MULTIPLE IMAGES") : kvtr("NO IMAGE YET");
             const std::string sub = several ? kvtr("Each item has its own") : kvtr("Drop a texture here, or pick an action below");
-            addText(m.text, fitText(bold, head, kPicture - 24), bold, (fr.mLeft + fr.mRight) / 2, (fr.mTop + fr.mBottom) / 2 + m.lh / 2 + 3, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
-            addText(m.text, fitText(sm, sub, kPicture - 24), sm, (fr.mLeft + fr.mRight) / 2, (fr.mTop + fr.mBottom) / 2 - m.lh / 2 - 3, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(m.text, fitText(bold, head, kPicture - 24), bold, (fr.mLeft + fr.mRight) / 2, (fr.mTop + fr.mBottom) / 2 + m.lh / 2 + 3, kDim, DXFont::HCENTER, DXFont::VCENTER);
+            addText(m.text, fitText(sm, sub, kPicture - 24), sm, (fr.mLeft + fr.mRight) / 2, (fr.mTop + fr.mBottom) / 2 - m.lh / 2 - 3, kMute, DXFont::HCENTER, DXFont::VCENTER);
         }
-        dx_rect_2d(fr, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
+        dx_rect_2d(fr, kvpalette::veil(0.14f), false);
         y -= h + 10;
     }
 
@@ -318,9 +321,9 @@ void KVChangeImageView::draw()
             const bool hov = enabled && m.over(tr);
             if (hov) { hovered = i; }
             const LLColor4 tint = i == 5 ? kBad : m.colA;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(tr, hov ? withAlpha(tint, 0.16f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.03f : 0.015f), true);
-            dx_rect_2d(tr, hov ? withAlpha(tint, 0.8f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.12f : 0.06f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(tr, hov ? withAlpha(tint, 0.16f) : kvpalette::veil(enabled ? 0.03f : 0.015f), true);
+            dx_rect_2d(tr, hov ? withAlpha(tint, 0.8f) : kvpalette::veil(enabled ? 0.12f : 0.06f), false);
             m.glyph(i, (F32)(tr.mLeft + tr.mRight) / 2.f, (F32)(tr.mTop + tr.mBottom) / 2.f, hov ? tint : (enabled ? kDim : withAlpha(kMute, 0.4f)));
             if (enabled) { m.addHit(tr, H_TILE, i); }
         }
@@ -331,9 +334,9 @@ void KVChangeImageView::draw()
     {
         const S32 h = m.hintH();
         const LLRect hr(pad, y, pad + cw, y - h);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(hr, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(hr, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(hr, kvpalette::veil(0.025f), true);
+        dx_rect_2d(hr, kvpalette::veil(0.10f), false);
         std::string label = kvtr("Hover an action to see what it does");
         bool lit = false;
         if (hovered >= 0 && floater->hasString(kTiles[hovered].label))
@@ -341,16 +344,16 @@ void KVChangeImageView::draw()
             label = floater->getString(kTiles[hovered].label);
             lit = true;
         }
-        addText(m.text, fitText(sm, label, cw - 12), sm, (hr.mLeft + hr.mRight) / 2, (hr.mTop + hr.mBottom) / 2, lit ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, label, cw - 12), sm, (hr.mLeft + hr.mRight) / 2, (hr.mTop + hr.mBottom) / 2, lit ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
 
     // state line
     {
         const S32 h = m.foot();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, h, m.W, h, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, h, m.W, h, kvpalette::veil(0.10f));
         fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, LLColor4(0.24f, 0.86f, 0.59f, 1.f));
-        addText(m.text, fitText(sm, kvtr("Drop a texture on the picture to use it"), m.W - pad * 2 - 14), sm, pad + 14, h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, kvtr("Drop a texture on the picture to use it"), m.W - pad * 2 - 14), sm, pad + 14, h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -365,7 +368,7 @@ void KVChangeImageView::Impl::press(const Hit& h)
 {
     if (h.kind == H_DISP)
     {
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
     }
     else if (h.kind == H_TILE)
     {

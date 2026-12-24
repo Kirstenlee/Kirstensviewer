@@ -29,7 +29,6 @@
 
 #include "llagent.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 #include "llagentaccess.h"
@@ -50,7 +49,7 @@
 #include "llfloatercamera.h"
 #include "llfloaterimcontainer.h"
 #include "llfloaterperms.h"
-#include "llfloaterpreference.h"
+#include "kvprefsactions.h"
 #include "llfloaterreg.h"
 #include "llfloatersnapshot.h"
 #include "llfloatertools.h"
@@ -65,7 +64,7 @@
 #include "llfloaterimnearbychat.h"
 #include "llnotificationsutil.h"
 #include "llparcel.h"
-#include "llrendersphere.h"
+#include "DXRenderSphere.h"
 #include "llscriptruntimeperms.h"
 #include "llsdutil.h"
 #include "llsky.h"
@@ -102,6 +101,7 @@
 
 #include "krlvhandler.h" // KRLV_TOUCHPOINT: @fly / @alwaysrun / @tplm / @tploc / @tplocal gates, see krlv/README.md
 #include "krlvteleport.h" // KRLV_TOUCHPOINT: @tplocal distance limit query
+#include "llappviewer.h"
 
 using namespace LLAvatarAppearanceDefines;
 
@@ -177,8 +177,7 @@ std::map<S32, std::string> LLTeleportRequest::sTeleportStatusName = { { kPending
 class LLTeleportRequestViaLandmark : public LLTeleportRequest
 {
 public:
-    LLTeleportRequestViaLandmark(const LLUUID &pLandmarkId, bool log = true);
-    virtual ~LLTeleportRequestViaLandmark();
+    LLTeleportRequestViaLandmark(const LLUUID &pLandmarkId);
 
     virtual void toOstream(std::ostream& os) const;
 
@@ -189,7 +188,6 @@ public:
 
 protected:
     inline const LLUUID &getLandmarkId() const {return mLandmarkId;};
-    bool mLogOnDestruction = true;
 
 private:
     LLUUID mLandmarkId;
@@ -199,7 +197,6 @@ class LLTeleportRequestViaLure : public LLTeleportRequestViaLandmark
 {
 public:
     LLTeleportRequestViaLure(const LLUUID &pLureId, bool pIsLureGodLike);
-    virtual ~LLTeleportRequestViaLure();
 
     virtual void toOstream(std::ostream& os) const;
 
@@ -218,7 +215,6 @@ class LLTeleportRequestViaLocation : public LLTeleportRequest
 {
 public:
     LLTeleportRequestViaLocation(const LLVector3d &pPosGlobal);
-    virtual ~LLTeleportRequestViaLocation();
 
     virtual void toOstream(std::ostream& os) const;
 
@@ -239,7 +235,6 @@ class LLTeleportRequestViaLocationLookAt : public LLTeleportRequestViaLocation
 {
 public:
     LLTeleportRequestViaLocationLookAt(const LLVector3d &pPosGlobal);
-    virtual ~LLTeleportRequestViaLocationLookAt();
 
     virtual void toOstream(std::ostream& os) const;
 
@@ -4964,7 +4959,7 @@ void LLAgent::requestAgentUserInfoCoro(std::string capurl)
 
     // TODO: This should probably be changed.  I'm not entirely comfortable
     // having LLAgent interact directly with the UI in this way.
-    LLFloaterPreference::updateUserInfo(dir_visibility);
+    kvact::updateUserInfo(dir_visibility);
     LLFloaterSnapshot::setAgentEmail(email);
 }
 
@@ -5166,11 +5161,11 @@ void LLAgent::renderAutoPilotTarget()
         F32 height_meters;
         LLVector3d target_global;
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
 
         // not textured
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         // lovely green
         gDX.color4f(0.f, 1.f, 1.f, 1.f);
@@ -5183,7 +5178,7 @@ void LLAgent::renderAutoPilotTarget()
 
         gDX.scalef(height_meters, height_meters, height_meters);
 
-        gSphere.render();
+        gDXRenderSphere.render();
 
         gDX.popMatrix();
     }
@@ -5709,26 +5704,14 @@ void LLTeleportRequest::toOstream(std::ostream& os) const
 //-----------------------------------------------------------------------------
 // LLTeleportRequestViaLandmark
 //-----------------------------------------------------------------------------
-LLTeleportRequestViaLandmark::LLTeleportRequestViaLandmark(const LLUUID &pLandmarkId, bool log)
+LLTeleportRequestViaLandmark::LLTeleportRequestViaLandmark(const LLUUID &pLandmarkId)
     : LLTeleportRequest()
     , mLandmarkId(pLandmarkId)
-    , mLogOnDestruction(true)
 {
-    if (log)
-    {
-        // Workaround to not log twice for LLTeleportRequestViaLure, besides this wouldn't have logged fully.
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLandmark created, " << *this << LL_ENDL;
-    }
+    // [S24] log-only code removed: LL_INFOS is compiled out.
 }
 
-LLTeleportRequestViaLandmark::~LLTeleportRequestViaLandmark()
-{
-    if (mLogOnDestruction)
-    {
-        // Workaround to not crash on toOstream for derived classes and to not log twice.
-    LL_INFOS("Teleport") << "~LLTeleportRequestViaLandmark, " << *this << LL_ENDL;
-    }
-}
+// [S24] ~LLTeleportRequestViaLandmark() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLTeleportRequestViaLandmark::toOstream(std::ostream& os) const
 {
@@ -5738,7 +5721,7 @@ void LLTeleportRequestViaLandmark::toOstream(std::ostream& os) const
 
 bool LLTeleportRequestViaLandmark::canRestartTeleport()
 {
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLandmark::canRestartTeleport? -> true, " << *this << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
     return true;
 }
 
@@ -5758,20 +5741,13 @@ void LLTeleportRequestViaLandmark::restartTeleport()
 //-----------------------------------------------------------------------------
 
 LLTeleportRequestViaLure::LLTeleportRequestViaLure(const LLUUID &pLureId, bool pIsLureGodLike)
-    : LLTeleportRequestViaLandmark(pLureId, false),
+    : LLTeleportRequestViaLandmark(pLureId),
     mIsLureGodLike(pIsLureGodLike)
 {
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLure created: " << *this << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
 }
 
-LLTeleportRequestViaLure::~LLTeleportRequestViaLure()
-{
-    if (mLogOnDestruction)
-    {
-        LL_INFOS("Teleport") << "~LLTeleportRequestViaLure: " << *this << LL_ENDL;
-        mLogOnDestruction = false;
-    }
-}
+// [S24] ~LLTeleportRequestViaLure() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLTeleportRequestViaLure::toOstream(std::ostream& os) const
 {
@@ -5793,7 +5769,6 @@ bool LLTeleportRequestViaLure::canRestartTeleport()
     //    8. User B's viewer then attempts to teleport via lure again
     //    9. This request will time-out on the viewer-side because User A's initial request has been removed from the "queue" in step 4
 
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLure::canRestartTeleport? -> false" << LL_ENDL;
     return false;
 }
 
@@ -5811,13 +5786,10 @@ LLTeleportRequestViaLocation::LLTeleportRequestViaLocation(const LLVector3d &pPo
     : LLTeleportRequest(),
     mPosGlobal(pPosGlobal)
 {
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLocation created" << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
 }
 
-LLTeleportRequestViaLocation::~LLTeleportRequestViaLocation()
-{
-    LL_INFOS("Teleport") << "~LLTeleportRequestViaLocation" << LL_ENDL;
-}
+// [S24] ~LLTeleportRequestViaLocation() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLTeleportRequestViaLocation::toOstream(std::ostream& os) const
 {
@@ -5827,7 +5799,7 @@ void LLTeleportRequestViaLocation::toOstream(std::ostream& os) const
 
 bool LLTeleportRequestViaLocation::canRestartTeleport()
 {
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLocation::canRestartTeleport -> true" << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
     return true;
 }
 
@@ -5850,13 +5822,10 @@ void LLTeleportRequestViaLocation::restartTeleport()
 LLTeleportRequestViaLocationLookAt::LLTeleportRequestViaLocationLookAt(const LLVector3d &pPosGlobal)
     : LLTeleportRequestViaLocation(pPosGlobal)
 {
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLocationLookAt created" << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
 }
 
-LLTeleportRequestViaLocationLookAt::~LLTeleportRequestViaLocationLookAt()
-{
-    LL_INFOS("Teleport") << "~LLTeleportRequestViaLocationLookAt" << LL_ENDL;
-}
+// [S24] ~LLTeleportRequestViaLocationLookAt() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLTeleportRequestViaLocationLookAt::toOstream(std::ostream& os) const
 {
@@ -5865,7 +5834,7 @@ void LLTeleportRequestViaLocationLookAt::toOstream(std::ostream& os) const
 
 bool LLTeleportRequestViaLocationLookAt::canRestartTeleport()
 {
-    LL_INFOS("Teleport") << "LLTeleportRequestViaLocationLookAt::canRestartTeleport -> true" << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
     return true;
 }
 

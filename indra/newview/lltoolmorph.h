@@ -94,7 +94,7 @@ protected:
     F32                     mLastParamWeight;
     LLJoint*                mCamTargetJoint;    // joint to target with preview camera
 
-    LLUIImagePtr mBackgroundp;
+    DXUIImagePtr mBackgroundp;
     boost::signals2::scoped_connection mBackgroundLoadedConnection;
 
     typedef std::set< LLVisualParamHint* > instance_list_t;

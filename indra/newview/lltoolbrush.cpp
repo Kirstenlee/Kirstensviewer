@@ -30,9 +30,8 @@
 #include "lltoolselectland.h"
 
 // library headers
-#include "llgl.h"
 #include "llnotificationsutil.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "message.h"
 
 #include "llagent.h"
@@ -53,7 +52,6 @@
 #include "llappviewer.h"
 #include "llparcel.h"
 #include "roles_constants.h"
-#include "llglheaders.h"
 
 const std::string REGION_BLOCKS_TERRAFORM_MSG = "This region does not allow terraforming.\n"
                 "You will need to buy land in another part of the world to terraform it.";
@@ -523,8 +521,8 @@ void LLToolBrushLand::render()
 void LLToolBrushLand::renderOverlay(LLSurface& land, const LLVector3& pos_region,
                                     const LLVector3& pos_world)
 {
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXDepthTest mDepthTest(true);
     gDX.pushMatrix();
     gDX.color4fv(OVERLAY_COLOR.mV);
@@ -536,7 +534,7 @@ void LLToolBrushLand::renderOverlay(LLSurface& land, const LLVector3& pos_region
     S32 radioAction = gSavedSettings.getS32("RadioLandBrushAction");
     F32 force = gSavedSettings.getF32("LandBrushForce"); // .1 to 100?
 
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     for(S32 di = -half_edge; di <= half_edge; di++)
     {
         if((i+di) < 0 || (i+di) >= (S32)land.mGridsPerEdge) continue;

@@ -29,13 +29,12 @@
 #include "llmultislider.h"
 #include "llui.h"
 
-#include "llgl.h"
 #include "llwindow.h"
 #include "llfocusmgr.h"
 #include "llkeyboard.h"         // for the MASK constants
 #include "llcontrol.h"
 #include "lluictrlfactory.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 #include <sstream>
 
@@ -674,7 +673,7 @@ void LLMultiSlider::draw()
     // Draw background and thumb.
 
     // drawing solids requires texturing be disabled
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     LLRect rect(mDragStartThumbRect);
 

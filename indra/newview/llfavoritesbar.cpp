@@ -413,7 +413,7 @@ LLFavoritesBarCtrl::Params::Params()
 
 LLFavoritesBarCtrl::LLFavoritesBarCtrl(const LLFavoritesBarCtrl::Params& p)
 :   LLUICtrl(p),
-    mFont(p.font.isProvided() ? p.font() : LLFontDX::getFontSansSerifSmall()),
+    mFont(p.font.isProvided() ? p.font() : DXFont::getFontSansSerifSmall()),
     mOverflowMenuHandle(),
     mContextMenuHandle(),
     mImageDragIndication(p.image_drag_indication),

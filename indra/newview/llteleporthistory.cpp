@@ -43,6 +43,7 @@
 #include "llviewerwindow.h"
 #include "llavatarname.h"
 #include "llavatarnamecache.h"
+#include "llappviewer.h"
 
 
 //////////////////////////////////////////////////////////////////////////////
@@ -83,14 +84,12 @@ void LLTeleportHistory::goToItem(int idx)
 	if (idx < 0 || idx >= (int)mItems.size())
 	{
 		LL_WARNS() << "Invalid teleport history index (" << idx << ") specified" << LL_ENDL;
-		dump();
 		return;
 	}
 	
 	if (idx == mCurrentItem)
 	{
 		LL_WARNS() << "Will not teleport to the same location." << LL_ENDL;
-		dump();
 		return;
 	}
 
@@ -188,7 +187,6 @@ void LLTeleportHistory::updateCurrentLocation(const LLVector3d& new_pos)
 		mItems[mCurrentItem].mRegionID = gAgent.getRegion()->getRegionID();
 	}
 
-	dump();
 	
 	if (!mGotInitialUpdate)
 		mGotInitialUpdate = true;
@@ -249,20 +247,4 @@ std::string LLTeleportHistory::getCurrentLocationTitle(bool full, const LLVector
 	return location_name;
 }
 
-void LLTeleportHistory::dump() const
-{
-
-	LL_INFOS() << "Teleport history dump (" << mItems.size() << " items):" << LL_ENDL;
-
-	
-	for (size_t i=0; i<mItems.size(); i++)
-	{
-		std::stringstream line;
-		line << ((i == mCurrentItem) ? " * " : "   ");
-		line << i << ": " << mItems[i].mTitle;
-		line << " REGION_ID: " << mItems[i].mRegionID;
-		line << ", pos: " << mItems[i].mGlobalPos;
-		LL_INFOS() << line.str() << LL_ENDL;
-	}
-
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.

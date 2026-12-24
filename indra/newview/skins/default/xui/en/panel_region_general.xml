@@ -289,7 +289,7 @@
      label="Teleport Home One Resident..."
      layout="topleft"
      left="10"
-     name="kick_btn"
+     name="kick_btn" role="danger"
      top_pad="10"
      width="250" />
     <button
@@ -298,7 +298,7 @@
      label="Teleport Home All Residents..."
      layout="topleft"
      left_delta="0"
-     name="kick_all_btn"
+     name="kick_all_btn" role="danger"
      top_pad="3"
      width="250" />
     <button

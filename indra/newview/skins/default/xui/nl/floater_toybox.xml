@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Toybox" title="Werkbalkknoppen"><button name="btn_clear_all" label="Balken leegmaken" label_selected="Balken leegmaken" /><button name="btn_restore_defaults" label="Standaard terug" label_selected="Standaard terug" /></floater>

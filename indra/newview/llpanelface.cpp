@@ -34,7 +34,7 @@
 #include "llerror.h"
 #include "llrect.h"
 #include "llstring.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 
 // project includes
 #include "llagent.h"
@@ -242,7 +242,7 @@ void getSelectedGLTFMaterialMaxRepeats(LLGLTFMaterial::TextureInfo channel, F32&
     identical = LLSelectMgr::getInstance()->getSelection()->getSelectedTEValue(&max_repeats_func, repeats);
 }
 
-BOOST_STATIC_ASSERT(MATTYPE_DIFFUSE == LLRender::DIFFUSE_MAP && MATTYPE_NORMAL == LLRender::NORMAL_MAP && MATTYPE_SPECULAR == LLRender::SPECULAR_MAP);
+BOOST_STATIC_ASSERT(MATTYPE_DIFFUSE == DXRender::DIFFUSE_MAP && MATTYPE_NORMAL == DXRender::NORMAL_MAP && MATTYPE_SPECULAR == DXRender::SPECULAR_MAP);
 
 //
 // "Use texture" label for normal/specular type comboboxes
@@ -250,7 +250,7 @@ BOOST_STATIC_ASSERT(MATTYPE_DIFFUSE == LLRender::DIFFUSE_MAP && MATTYPE_NORMAL =
 //
 std::string USE_TEXTURE;
 
-LLRender::eTexIndex LLPanelFace::getTextureChannelToEdit()
+DXRender::eTexIndex LLPanelFace::getTextureChannelToEdit()
 {
     S32 matmedia_selection = mComboMatMedia->getCurrentIndex();
     switch (matmedia_selection)
@@ -260,59 +260,59 @@ LLRender::eTexIndex LLPanelFace::getTextureChannelToEdit()
     case MATMEDIA_PBR:
         return getPBRTextureChannel();
     }
-    return (LLRender::eTexIndex)0;
+    return (DXRender::eTexIndex)0;
 }
 
-LLRender::eTexIndex LLPanelFace::getMatTextureChannel()
+DXRender::eTexIndex LLPanelFace::getMatTextureChannel()
 {
     // Radiogroup [ "Texture (diffuse)", "Bumpiness (normal)", "Shininess (specular)" ]
     S32 radio_group_index = mRadioMaterialType->getSelectedIndex();
     switch (radio_group_index)
     {
     case MATTYPE_DIFFUSE: // "Texture (diffuse)"
-        return LLRender::DIFFUSE_MAP;
+        return DXRender::DIFFUSE_MAP;
     case MATTYPE_NORMAL: // "Bumpiness (normal)"
         if (getCurrentNormalMap().notNull())
-            return LLRender::NORMAL_MAP;
+            return DXRender::NORMAL_MAP;
         break;
     case MATTYPE_SPECULAR: // "Shininess (specular)"
         if (getCurrentSpecularMap().notNull())
-            return LLRender::SPECULAR_MAP;
+            return DXRender::SPECULAR_MAP;
         break;
     }
     // The default value is used as a fallback if no required texture is chosen
-    return (LLRender::eTexIndex)0;
+    return (DXRender::eTexIndex)0;
 }
 
-LLRender::eTexIndex LLPanelFace::getPBRTextureChannel()
+DXRender::eTexIndex LLPanelFace::getPBRTextureChannel()
 {
     // Radiogroup [ "Complete material", "Base color", "Metallic/roughness", "Emissive", "Normal" ]
     S32 radio_group_index = mRadioPbrType->getSelectedIndex();
     switch (radio_group_index)
     {
     case PBRTYPE_RENDER_MATERIAL_ID: // "Complete material"
-        return LLRender::NUM_TEXTURE_CHANNELS;
+        return DXRender::NUM_TEXTURE_CHANNELS;
     case PBRTYPE_BASE_COLOR: // "Base color"
-        return LLRender::BASECOLOR_MAP;
+        return DXRender::BASECOLOR_MAP;
     case PBRTYPE_METALLIC_ROUGHNESS: // "Metallic/roughness"
-        return LLRender::METALLIC_ROUGHNESS_MAP;
+        return DXRender::METALLIC_ROUGHNESS_MAP;
     case PBRTYPE_EMISSIVE: // "Emissive"
-        return LLRender::EMISSIVE_MAP;
+        return DXRender::EMISSIVE_MAP;
     case PBRTYPE_NORMAL: // "Normal"
-        return LLRender::GLTF_NORMAL_MAP;
+        return DXRender::GLTF_NORMAL_MAP;
     }
     // The default value is used as a fallback
-    return LLRender::NUM_TEXTURE_CHANNELS;
+    return DXRender::NUM_TEXTURE_CHANNELS;
 }
 
-LLRender::eTexIndex LLPanelFace::getTextureDropChannel()
+DXRender::eTexIndex LLPanelFace::getTextureDropChannel()
 {
     if (mComboMatMedia->getCurrentIndex() == MATMEDIA_MATERIAL)
     {
         return getMatTextureChannel();
     }
 
-    return (LLRender::eTexIndex)0;
+    return (DXRender::eTexIndex)0;
 }
 
 LLGLTFMaterial::TextureInfo LLPanelFace::getPBRDropChannel()
@@ -1002,7 +1002,7 @@ private:
 
 struct LLPanelFaceSetAlignedConcreteTEFunctor : public LLSelectedTEFunctor
 {
-    LLPanelFaceSetAlignedConcreteTEFunctor(LLPanelFace* panel, LLFace* center_face, LLRender::eTexIndex map) :
+    LLPanelFaceSetAlignedConcreteTEFunctor(LLPanelFace* panel, LLFace* center_face, DXRender::eTexIndex map) :
         mPanel(panel),
         mChefFace(center_face),
         mMap(map)
@@ -1029,19 +1029,19 @@ struct LLPanelFaceSetAlignedConcreteTEFunctor : public LLSelectedTEFunctor
             {
                 switch (mMap)
                 {
-                case LLRender::DIFFUSE_MAP:
+                case DXRender::DIFFUSE_MAP:
                         object->setTEOffset(te, uv_offset.mV[VX], uv_offset.mV[VY]);
                         object->setTEScale(te, uv_scale.mV[VX], uv_scale.mV[VY]);
                         object->setTERotation(te, uv_rot);
                     break;
-                case LLRender::NORMAL_MAP:
+                case DXRender::NORMAL_MAP:
                         LLPanelFace::LLSelectedTEMaterial::setNormalRotation(mPanel, uv_rot, te, object->getID());
                         LLPanelFace::LLSelectedTEMaterial::setNormalOffsetX(mPanel, uv_offset.mV[VX], te, object->getID());
                         LLPanelFace::LLSelectedTEMaterial::setNormalOffsetY(mPanel, uv_offset.mV[VY], te, object->getID());
                         LLPanelFace::LLSelectedTEMaterial::setNormalRepeatX(mPanel, uv_scale.mV[VX], te, object->getID());
                         LLPanelFace::LLSelectedTEMaterial::setNormalRepeatY(mPanel, uv_scale.mV[VY], te, object->getID());
                     break;
-                case LLRender::SPECULAR_MAP:
+                case DXRender::SPECULAR_MAP:
                         LLPanelFace::LLSelectedTEMaterial::setSpecularRotation(mPanel, uv_rot, te, object->getID());
                         LLPanelFace::LLSelectedTEMaterial::setSpecularOffsetX(mPanel, uv_offset.mV[VX], te, object->getID());
                         LLPanelFace::LLSelectedTEMaterial::setSpecularOffsetY(mPanel, uv_offset.mV[VY], te, object->getID());
@@ -1059,7 +1059,7 @@ struct LLPanelFaceSetAlignedConcreteTEFunctor : public LLSelectedTEFunctor
 private:
     LLPanelFace* mPanel;
     LLFace* mChefFace;
-    LLRender::eTexIndex mMap;
+    DXRender::eTexIndex mMap;
 };
 
 // Functor that tests if a face is aligned to mCenterFace
@@ -1157,7 +1157,7 @@ void LLPanelFace::alignTextureLayer()
     bool identical_face = false;
     LLSelectedTE::getFace(last_face, identical_face);
 
-    LLPanelFaceSetAlignedConcreteTEFunctor setfunc(this, last_face, static_cast<LLRender::eTexIndex>(mRadioMaterialType->getSelectedIndex()));
+    LLPanelFaceSetAlignedConcreteTEFunctor setfunc(this, last_face, static_cast<DXRender::eTexIndex>(mRadioMaterialType->getSelectedIndex()));
     LLSelectMgr::getInstance()->getSelection()->applyToTEs(&setfunc);
 }
 
@@ -1824,7 +1824,7 @@ void LLPanelFace::updateUI(bool force_set_values /*false*/)
                 S32 material_selection = mComboMatMedia->getCurrentIndex();
                 F32 repeats = 1.0f;
 
-                LLRender::eTexIndex material_channel = LLRender::DIFFUSE_MAP;
+                DXRender::eTexIndex material_channel = DXRender::DIFFUSE_MAP;
                 if (material_selection != MATMEDIA_PBR)
                 {
                     repeats_spin_ctrl = mTexRepeat;
@@ -1852,7 +1852,7 @@ void LLPanelFace::updateUI(bool force_set_values /*false*/)
                 switch (material_channel)
                 {
                 default:
-                case LLRender::DIFFUSE_MAP:
+                case DXRender::DIFFUSE_MAP:
                     if (material_selection != MATMEDIA_PBR)
                     {
                         enabled = editable && !id.isNull();
@@ -1860,7 +1860,7 @@ void LLPanelFace::updateUI(bool force_set_values /*false*/)
                     identical_repeats = identical_diff_repeats;
                     repeats = repeats_diff;
                     break;
-                case LLRender::SPECULAR_MAP:
+                case DXRender::SPECULAR_MAP:
                     if (material_selection != MATMEDIA_PBR)
                     {
                         enabled = (editable && ((shiny == SHINY_TEXTURE) && !specmap_id.isNull()));
@@ -1868,7 +1868,7 @@ void LLPanelFace::updateUI(bool force_set_values /*false*/)
                     identical_repeats = identical_spec_repeats;
                     repeats = repeats_spec;
                     break;
-                case LLRender::NORMAL_MAP:
+                case DXRender::NORMAL_MAP:
                     if (material_selection != MATMEDIA_PBR)
                     {
                         enabled = (editable && ((bumpy == BUMPY_TEXTURE) && !normmap_id.isNull()));
@@ -1876,20 +1876,20 @@ void LLPanelFace::updateUI(bool force_set_values /*false*/)
                     identical_repeats = identical_norm_repeats;
                     repeats = repeats_norm;
                     break;
-                case LLRender::NUM_TEXTURE_CHANNELS:
-                case LLRender::BASECOLOR_MAP:
+                case DXRender::NUM_TEXTURE_CHANNELS:
+                case DXRender::BASECOLOR_MAP:
                     identical_repeats = identical_pbr_basecolor_repeats;
                     repeats = repeats_pbr_basecolor;
                     break;
-                case LLRender::METALLIC_ROUGHNESS_MAP:
+                case DXRender::METALLIC_ROUGHNESS_MAP:
                     identical_repeats = identical_pbr_metallic_roughness_repeats;
                     repeats = repeats_pbr_metallic_roughness;
                     break;
-                case LLRender::GLTF_NORMAL_MAP:
+                case DXRender::GLTF_NORMAL_MAP:
                     identical_repeats = identical_pbr_normal_repeats;
                     repeats = repeats_pbr_normal;
                     break;
-                case LLRender::EMISSIVE_MAP:
+                case DXRender::EMISSIVE_MAP:
                     identical_repeats = identical_pbr_emissive_repeats;
                     repeats = repeats_pbr_emissive;
                     break;

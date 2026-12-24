@@ -40,11 +40,11 @@ public:
                                           bool item_is_multi = false);
     static const std::string& getIconName(LLInventoryType::EIconName idx);
 
-    static LLPointer<class LLUIImage> getIcon(LLAssetType::EType asset_type,
+    static LLPointer<class DXUIImage> getIcon(LLAssetType::EType asset_type,
                                 LLInventoryType::EType inventory_type = LLInventoryType::IT_NONE,
                                 U32 misc_flag = 0, // different meanings depending on item type
                                 bool item_is_multi = false);
-    static LLPointer<class LLUIImage> getIcon(LLInventoryType::EIconName idx);
+    static LLPointer<class DXUIImage> getIcon(LLInventoryType::EIconName idx);
 
 protected:
     static LLInventoryType::EIconName assignWearableIcon(U32 misc_flag);

@@ -323,7 +323,8 @@ bool HttpPolicy::cancel(HttpHandle handle)
 			if ((*cur)->getHandle() == handle)
 			{
 				HttpOpRequest::ptr_t op(*cur);
-				c1.erase(cur);									// All iterators are now invalidated
+				c1.erase(cur);                                  // All iterators are now invalidated
+				state.mRetryQueue.rebuild();
 				op->cancel();
 				return true;
 			}

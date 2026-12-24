@@ -102,7 +102,7 @@
      name="adv_trigger"
      top_pad="7"
      width="100"
-     text_color="EmphasisColor">
+     text_color="UiTextAccent">
         Advanced
     </text>
     <text

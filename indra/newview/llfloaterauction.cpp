@@ -28,7 +28,6 @@
 #include "llviewerprecompiledheaders.h"
 #include "llfloaterauction.h"
 
-#include "llgl.h"
 #include "llimagej2c.h"
 #include "llimagetga.h"
 #include "llparcel.h"
@@ -51,7 +50,7 @@
 #include "llviewerdisplay.h"
 #include "llviewercontrol.h"
 #include "llui.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llsdutil.h"
 #include "llsdutil_math.h"
 #include "lltrans.h"
@@ -151,7 +150,7 @@ void LLFloaterAuction::draw()
         {
             LLRect rect = snapshot_icon->getRect();
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(rect, LLColor4(0.f, 0.f, 0.f, 1.f));
                 rect.stretch(-1);
             }
@@ -218,7 +217,7 @@ void LLFloaterAuction::onClickSnapshot(void* data)
 
         self->mImage = LLViewerTextureManager::getLocalTexture((LLImageRaw*)raw, false);
         gDX.getTexUnit(0)->bind(self->mImage);
-        self->mImage->setAddressMode(LLTexUnit::TAM_CLAMP);
+        self->mImage->setAddressMode(DXTexUnit::TAM_CLAMP);
     }
     else
     {
@@ -370,9 +369,7 @@ void LLFloaterAuction::doResetParcel()
         LL_INFOS() << "Sending parcel update to reset for auction via capability to: "
             << mParcelUpdateCapUrl << LL_ENDL;
 
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(mParcelUpdateCapUrl, body,
-            "Parcel reset for auction",
-            "Parcel not set for auction.");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(mParcelUpdateCapUrl, body);
 
         // Send a message to clear the object return time
         LLMessageSystem *msg = gMessageSystem;
@@ -502,9 +499,7 @@ void LLFloaterAuction::doSellToAnyone()
         LL_INFOS() << "Sending parcel update to sell to anyone for L$1 via capability to: "
             << mParcelUpdateCapUrl << LL_ENDL;
 
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(mParcelUpdateCapUrl, body,
-            "Parcel set as sell to everyone.",
-            "Parcel sell to everyone failed.");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(mParcelUpdateCapUrl, body);
 
         // clean up floater, and get out
         cleanupAndClose();

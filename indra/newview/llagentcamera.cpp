@@ -27,7 +27,6 @@
 #include "llviewerprecompiledheaders.h"
 #include "llagentcamera.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 #include "aoengine.h"           // ## S24 Animation Overrider

@@ -101,7 +101,6 @@ public:
     const LLWString&    getDelimiter() const    { return mDelimiter; }
 
 #ifdef _DEBUG
-    void        dump();
 #endif
 
 private:
@@ -200,7 +199,6 @@ public:
     group_color_map_t   mColorGroupMap;
 
 #ifdef _DEBUG
-    void        dump();
 #endif
 
 protected:

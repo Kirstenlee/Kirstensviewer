@@ -26,7 +26,7 @@
 
 Prøv at gemme billede som en 24 bit Targa fil (.tga).
 	</text>
-	<check_box label="Benyt komprimering uden tab" name="lossless_check"/>
+	<check_box label="Uden tab (128 x 128 eller mindre)" name="lossless_check"/>
 	<button label="Annullér" name="cancel_btn"/>
 	<button label="Upload (L$[AMOUNT])" name="ok_btn"/>
 </floater>

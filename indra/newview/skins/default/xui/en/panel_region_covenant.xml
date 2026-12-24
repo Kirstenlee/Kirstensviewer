@@ -123,7 +123,7 @@
      label="Reset"
      layout="topleft"
      left_delta="250"
-     name="reset_covenant"
+     name="reset_covenant" role="caution"
      top_pad="5"
      width="90" />
 

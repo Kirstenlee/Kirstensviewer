@@ -361,7 +361,7 @@ void LLSidepanelItemInfo::refreshFromItem(LLViewerInventoryItem* item)
     mLabelItemDescMultiLine->setVisible(!is_object);
     mLabelItemDescSingleLine->setVisible(is_object);
 
-    LLUIImagePtr icon_img = LLInventoryIcon::getIcon(item->getType(), item->getInventoryType(), item->getFlags(), false);
+    DXUIImagePtr icon_img = LLInventoryIcon::getIcon(item->getType(), item->getInventoryType(), item->getFlags(), false);
     mItemTypeIcon->setImage(icon_img);
 
     // Style for creator and owner links
@@ -370,9 +370,9 @@ void LLSidepanelItemInfo::refreshFromItem(LLViewerInventoryItem* item)
     style_params.color = link_color;
     style_params.readonly_color = link_color;
     style_params.is_link = true; // link will be added later
-    const LLFontDX* fontp = mLabelCreatorName->getFont();
-    style_params.font.name = LLFontDX::nameFromFont(fontp);
-    style_params.font.size = LLFontDX::sizeFromFont(fontp);
+    const DXFont* fontp = mLabelCreatorName->getFont();
+    style_params.font.name = DXFont::nameFromFont(fontp);
+    style_params.font.size = DXFont::sizeFromFont(fontp);
     style_params.font.style = "UNDERLINE";
 
     //////////////////

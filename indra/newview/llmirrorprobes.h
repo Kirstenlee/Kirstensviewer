@@ -41,9 +41,9 @@ struct HeroProbeData
 {
     LLMatrix4 heroBox;
     LLVector4 heroSphere;
-    GLint     heroShape;
-    GLint     heroMipCount;
-    GLint     heroProbeCount;
+    S32     heroShape;
+    S32     heroMipCount;
+    S32     heroProbeCount;
 };
 
 class alignas(16) LLMirrorProbes
@@ -126,7 +126,7 @@ private:
     LLProbeCubeStore mCubes;
 
     // vertex buffer for pushing verts to filter shaders
-    LLPointer<LLVertexBuffer> mVertexBuffer;
+    LLPointer<DXVertexBuffer> mVertexBuffer;
 
     LLPlane mCurrentClipPlane;
 

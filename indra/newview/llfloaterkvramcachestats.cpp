@@ -12,12 +12,12 @@
 
 #include "llfloaterkvramcachestats.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvramcache.h"
 #include "kvuidraw.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lltimer.h"
 #include "llui.h"
 #include "llview.h"
@@ -95,12 +95,12 @@ namespace
     const kvtheme::Themed kBg(0.020f, 0.027f, 0.039f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.060f, 0.085f, 1.f);
     const kvtheme::Themed kGlass(0.043f, 0.071f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
-    const LLColor4 kMute(0.38f, 0.43f, 0.50f, 1.f);
-    const LLColor4 kGood(0.31f, 0.89f, 0.64f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kCrit(1.f, 0.365f, 0.424f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kCrit = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4 kYellow(1.f, 0.784f, 0.341f, 1.f);
 
     constexpr S32 kPad = 10;
@@ -242,9 +242,12 @@ const Hit* KVRamStatsView::hitAt(S32 x, S32 y) const
 
 void KVRamStatsView::drawChip(const LLRect& r, const std::string& label, bool on, bool hover)
 {
-    dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover ? LLColor4(1.f, 1.f, 1.f, 0.10f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on ? withAlpha(mA, 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, true, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover ? kvpalette::veil(0.10f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on ? withAlpha(mA, 0.7f) : kvpalette::veil(0.14f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // [S24] reads the cache a few times a second and, once a second, adds a point to each trend
@@ -314,7 +317,7 @@ std::vector<std::string> KVRamStatsView::footTags() const
 // the tags flow onto as many lines as the width needs
 S32 KVRamStatsView::footLines(S32 inner) const
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 lines = 1;
     S32 x = 0;
     for (const std::string& t : footTags())
@@ -382,16 +385,16 @@ namespace
 // [S24] the eviction pressure dial: 0 to 2x, green below 1x, amber to 1.5x, red above, with a needle and the value
 void KVRamStatsView::drawDial(const LLRect& box)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const F32 cx = (F32)(box.mLeft + box.mRight) * 0.5f;
     const F32 cy = (F32)box.mBottom + 50.f;
     const F32 R = 46.f;
     const F32 f = std::clamp(mS.pressure / 2.f, 0.f, 1.f);
     const LLColor4 col = pressureColor(mS.pressure);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    ribbon(dialArc(cx, cy, R, 0.f, 1.f), 4.5f, LLColor4(1.f, 1.f, 1.f, 0.08f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    ribbon(dialArc(cx, cy, R, 0.f, 1.f), 4.5f, kvpalette::veil(0.08f));
     ribbon(dialArc(cx, cy, R, 0.f, 0.5f), 4.5f, withAlpha(kGood, 0.35f));
     ribbon(dialArc(cx, cy, R, 0.5f, 0.75f), 4.5f, withAlpha(kWarn, 0.35f));
     ribbon(dialArc(cx, cy, R, 0.75f, 1.f), 4.5f, withAlpha(kCrit, 0.35f));
@@ -406,7 +409,7 @@ void KVRamStatsView::drawDial(const LLRect& box)
     {
         const F32 a = dialAngle((F32)k / 4.f);
         dx_line_2d((S32)(cx + std::cos(a) * (R - 8.f)), (S32)(cy + std::sin(a) * (R - 8.f)),
-            (S32)(cx + std::cos(a) * (R - 14.f)), (S32)(cy + std::sin(a) * (R - 14.f)), LLColor4(1.f, 1.f, 1.f, 0.35f));
+            (S32)(cx + std::cos(a) * (R - 14.f)), (S32)(cy + std::sin(a) * (R - 14.f)), kvpalette::veil(0.35f));
     }
 
     // needle and hub
@@ -414,30 +417,30 @@ void KVRamStatsView::drawDial(const LLRect& box)
     std::vector<LLVector2> needle;
     needle.push_back(LLVector2(cx, cy));
     needle.push_back(LLVector2(cx + std::cos(na) * (R - 4.f), cy + std::sin(na) * (R - 4.f)));
-    ribbon(needle, 1.3f, LLColor4(1.f, 1.f, 1.f, 1.f));
-    fillCircle(cx, cy, 4.f, LLColor4(1.f, 1.f, 1.f, 1.f));
+    ribbon(needle, 1.3f, kvpalette::veil(1.f));
+    fillCircle(cx, cy, 4.f, kvpalette::veil(1.f));
 
     // scale labels outside the arc
     const char* const labels[] = { "0", "1x", "2x" };
     for (S32 i = 0; i < 3; ++i)
     {
         const F32 a = dialAngle((F32)i / 2.f);
-        addText(mText, labels[i], sm, (S32)(cx + std::cos(a) * (R + 10.f)), (S32)(cy + std::sin(a) * (R + 10.f)), kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, labels[i], sm, (S32)(cx + std::cos(a) * (R + 10.f)), (S32)(cy + std::sin(a) * (R + 10.f)), kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
-    addText(mText, llformat("%.1fx", mS.pressure), big, (S32)cx, (S32)cy - 8, col, LLFontDX::HCENTER);
-    addText(mText, kvtr("EVICTION PRESSURE"), sm, (S32)cx, box.mBottom + mLh + 2, kMute, LLFontDX::HCENTER);
+    addText(mText, llformat("%.1fx", mS.pressure), big, (S32)cx, (S32)cy - 8, col, DXFont::HCENTER);
+    addText(mText, kvtr("EVICTION PRESSURE"), sm, (S32)cx, box.mBottom + mLh + 2, kMute, DXFont::HCENTER);
 }
 
 // [S24] a label with its value, then a segmented bar. thresholds marks the 50% and 85% lines on the RAM meter.
 void KVRamStatsView::drawMeter(const char* label, const std::string& value, const std::string& note, F32 fill, bool good_high, const LLRect& r, bool thresholds)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 w = r.getWidth();
     addText(mText, label, sm, r.mLeft, r.mTop - (mBigH - mLh), kDim);
     const S32 vx = r.mLeft + sm->getWidth(label) + 8;
     addText(mText, value, big, vx, r.mTop, kText);
-    addText(mText, fitText(sm, note, r.mRight - (vx + big->getWidth(value) + 8)), sm, r.mRight, r.mTop - (mBigH - mLh), kMute, LLFontDX::RIGHT);
+    addText(mText, fitText(sm, note, r.mRight - (vx + big->getWidth(value) + 8)), sm, r.mRight, r.mTop - (mBigH - mLh), kMute, DXFont::RIGHT);
 
     const S32 segs = std::clamp(w / 11, 12, 32);
     const S32 seg_w = std::max(3, (w - (segs - 1) * 2) / segs);
@@ -449,7 +452,7 @@ void KVRamStatsView::drawMeter(const char* label, const std::string& value, cons
         const LLColor4 c = good_high ? hitColor(f) : fillColor(f, mA);
         const S32 x0 = r.mLeft + i * (seg_w + 2);
         if (on) { dx_rect_2d(LLRect(x0 - 1, top + 1, x0 + seg_w + 1, top - 13), withAlpha(c, 0.18f), true); }
-        dx_rect_2d(LLRect(x0, top, x0 + seg_w, top - 12), on ? c : LLColor4(1.f, 1.f, 1.f, 0.08f), true);
+        dx_rect_2d(LLRect(x0, top, x0 + seg_w, top - 12), on ? c : kvpalette::veil(0.08f), true);
     }
     if (thresholds)
     {
@@ -457,7 +460,7 @@ void KVRamStatsView::drawMeter(const char* label, const std::string& value, cons
         for (F32 t : { 0.5f, 0.85f })
         {
             const S32 tx = r.mLeft + (S32)(t * (F32)total);
-            dx_rect_2d(LLRect(tx, top + 3, tx + 1, top - 15), LLColor4(1.f, 1.f, 1.f, 0.55f), true);
+            dx_rect_2d(LLRect(tx, top + 3, tx + 1, top - 15), kvpalette::veil(0.55f), true);
         }
     }
 }
@@ -465,7 +468,7 @@ void KVRamStatsView::drawMeter(const char* label, const std::string& value, cons
 S32 KVRamStatsView::drawVitals(S32 y, S32 width, bool compact, const Layout& L)
 {
     const LLRect box(kPad, y, width - kPad, y - L.vitals_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kvui::glassFill(kGlass), true);
     dx_rect_2d(box, withAlpha(mA, 0.28f), false);
 
@@ -496,8 +499,8 @@ S32 KVRamStatsView::drawVitals(S32 y, S32 width, bool compact, const Layout& L)
 // compact mode: the pressure, the textures in RAM and the inflow, side by side
 S32 KVRamStatsView::drawMini(S32 y, S32 width, const Layout& L)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 avail = width - 2 * kPad;
     const S32 w = (avail - 2 * kGap) / 3;
     const std::string labels[3] = { kvtr("PRESSURE"), kvtr("TEXTURES"), kvtr("INFLOW") };
@@ -517,8 +520,8 @@ S32 KVRamStatsView::drawMini(S32 y, S32 width, const Layout& L)
 
 S32 KVRamStatsView::drawTiles(S32 y, S32 width, const Layout& L)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 avail = width - 2 * kPad;
     const S32 cols = L.tile_cols;
     const S32 tw = (avail - (cols - 1) * 6) / cols;
@@ -542,7 +545,7 @@ S32 KVRamStatsView::drawTiles(S32 y, S32 width, const Layout& L)
 // [S24] the last two minutes of the chosen series as the same smooth curve the statistics window uses
 S32 KVRamStatsView::drawTrend(S32 y, S32 width, const Layout& L)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     static LLCachedControl<S32> series_pref(gSavedSettings, "KVRAMStatsTrend", 0);
     const S32 sel = std::clamp((S32)series_pref, 0, (S32)SERIES_COUNT - 1);
     const S32 x0 = kPad;
@@ -581,8 +584,8 @@ S32 KVRamStatsView::drawTrend(S32 y, S32 width, const Layout& L)
         const F32 step = (F32)g.getWidth() / (F32)kHistory;
         auto Y = [&](F32 v) { return (F32)g.mBottom + pad + std::clamp(v, 0.f, hi) / hi * (F32)(g.getHeight() - 2 * (S32)pad); };
 
-        gDX.begin(LLRender::LINES);
-        gDX.color4f(1.f, 1.f, 1.f, 0.06f);
+        gDX.begin(DXRender::LINES);
+        gDX.color4fv(kvpalette::veil(0.06f).mV);
         for (S32 i = 1; i < 4; ++i)
         {
             const F32 gy = (F32)g.mBottom + g.getHeight() * i / 4.f;
@@ -602,7 +605,7 @@ S32 KVRamStatsView::drawTrend(S32 y, S32 width, const Layout& L)
         const F32 avg = (F32)(sum / n);
         densify(pts, dense, 2);
 
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         for (const LLVector2& p : dense)
         {
             gDX.color4f(mB.mV[0], mB.mV[1], mB.mV[2], 0.34f);
@@ -612,8 +615,8 @@ S32 KVRamStatsView::drawTrend(S32 y, S32 width, const Layout& L)
         }
         gDX.end();
 
-        gDX.begin(LLRender::LINES);
-        gDX.color4f(1.f, 1.f, 1.f, 0.30f);
+        gDX.begin(DXRender::LINES);
+        gDX.color4fv(kvpalette::veil(0.30f).mV);
         for (F32 x = (F32)g.mLeft; x < (F32)g.mRight - 4.f; x += 8.f) { gDX.vertex2f(x, Y(avg)); gDX.vertex2f(x + 4.f, Y(avg)); }
         gDX.color4f(mA.mV[0], mA.mV[1], mA.mV[2], 0.40f);
         gDX.vertex2f((F32)g.mLeft, Y(peak)); gDX.vertex2f((F32)g.mRight, Y(peak));
@@ -622,8 +625,8 @@ S32 KVRamStatsView::drawTrend(S32 y, S32 width, const Layout& L)
         ribbon(dense, 2.8f, withAlpha(mB, 0.22f));
         ribbon(dense, 0.9f, mA);
         const LLVector2& e = pts.back();
-        gDX.begin(LLRender::TRIANGLES);
-        gDX.color4f(1.f, 1.f, 1.f, 0.9f);
+        gDX.begin(DXRender::TRIANGLES);
+        gDX.color4fv(kvpalette::veil(0.9f).mV);
         gDX.vertex2f((F32)g.mRight, e.mV[1]); gDX.vertex2f((F32)g.mRight - 7.f, e.mV[1] + 4.f); gDX.vertex2f((F32)g.mRight - 7.f, e.mV[1] - 4.f);
         gDX.end();
 
@@ -631,26 +634,26 @@ S32 KVRamStatsView::drawTrend(S32 y, S32 width, const Layout& L)
         if (mMouseInside && g.pointInRect(mMouseX, mMouseY))
         {
             const S32 idx = std::clamp(n - 1 - (S32)std::lround(((F32)g.mRight - (F32)mMouseX) / step), 0, n - 1);
-            dx_rect_2d(LLRect((S32)pts[idx].mV[0], g.mTop, (S32)pts[idx].mV[0] + 1, g.mBottom), LLColor4(1.f, 1.f, 1.f, 0.55f), true);
+            dx_rect_2d(LLRect((S32)pts[idx].mV[0], g.mTop, (S32)pts[idx].mV[0] + 1, g.mBottom), kvpalette::veil(0.55f), true);
             const std::string tip = (sel == SERIES_INFLOW ? llformat("%.1f MB/s", data[idx]) : llformat("%.0f%%", data[idx])) + "   " + kvtrf("[SECONDS]s ago", { { "[SECONDS]", llformat("%d", n - 1 - idx) } });
             const S32 tw = sm->getWidth(tip) + 12;
             const S32 tx = std::clamp((S32)pts[idx].mV[0] - tw / 2, g.mLeft + 2, g.mRight - tw - 2);
             const LLRect tr(tx, g.mTop - 4, tx + tw, g.mTop - 4 - (mLh + 4));
             dx_rect_2d(tr, kvtheme::themed(LLColor4(0.02f, 0.035f, 0.06f, 0.95f)), true);
-            dx_rect_2d(tr, LLColor4(1.f, 1.f, 1.f, 0.22f), false);
-            addText(mText, tip, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            dx_rect_2d(tr, kvpalette::veil(0.22f), false);
+            addText(mText, tip, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
         }
     }
     else
     {
-        addText(mText, kvtr("collecting"), sm, (g.mLeft + g.mRight) / 2, (g.mTop + g.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, kvtr("collecting"), sm, (g.mLeft + g.mRight) / 2, (g.mTop + g.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
     return y - graph_h - kGap;
 }
 
 S32 KVRamStatsView::drawFoot(S32 y, S32 width, const Layout& L)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 inner = width - 2 * kPad;
     S32 x = kPad;
     S32 ty = y;
@@ -660,8 +663,8 @@ S32 KVRamStatsView::drawFoot(S32 y, S32 width, const Layout& L)
         if (x > kPad && x - kPad + w > inner) { x = kPad; ty -= mLh + 8 + 6; }
         const LLRect r(x, ty, x + w, ty - (mLh + 8));
         dx_rect_2d(r, withAlpha(mA, 0.06f), true);
-        dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.12f), false);
-        addText(mText, t, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        dx_rect_2d(r, kvpalette::veil(0.12f), false);
+        addText(mText, t, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kDim, DXFont::HCENTER, DXFont::VCENTER);
         x += w + 6;
     }
     return y - L.foot_h - kGap;
@@ -680,16 +683,15 @@ void KVRamStatsView::draw()
         return;
     }
 
-    static LLCachedControl<S32> theme_pref(gSavedSettings, "KVRAMStatsTheme", 0);
     static LLCachedControl<bool> compact_pref(gSavedSettings, "KVRAMStatsCompact", false);
     const bool compact = compact_pref;
-    themeColors(std::clamp((S32)theme_pref, 0, kThemeCount - 1), mA, mB);
+    themeColors(kvui::windowTheme(this), mA, mB);
     refresh();
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
-    mBigH = LLFontDX::getFontSansSerifBig()->getLineHeight();
+    mBigH = DXFont::getFontSansSerifBig()->getLineHeight();
     mToolbarH = mLh + 12;
 
     const LLRect rect = getLocalRect();
@@ -700,7 +702,7 @@ void KVRamStatsView::draw()
     mGraph = LLRect();
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     const Layout L = computeLayout(W, compact);
@@ -711,8 +713,8 @@ void KVRamStatsView::draw()
         const LLRect box(kPad, y, W - kPad, y - 70);
         dx_rect_2d(box, kvui::glassFill(kGlass), true);
         dx_rect_2d(box, withAlpha(mA, 0.28f), false);
-        addText(mText, kvtr("The RAM cache is switched off"), LLFontDX::getFontSansSerifBig(), (box.mLeft + box.mRight) / 2, y - 22, kDim, LLFontDX::HCENTER);
-        addText(mText, kvtrf("Turn it on with the [SETTING] setting", { { "[SETTING]", "KVRAMCacheEnabled" } }), sm, (box.mLeft + box.mRight) / 2, y - 22 - mBigH - 4, kMute, LLFontDX::HCENTER);
+        addText(mText, kvtr("The RAM cache is switched off"), DXFont::getFontSansSerifBig(), (box.mLeft + box.mRight) / 2, y - 22, kDim, DXFont::HCENTER);
+        addText(mText, kvtrf("Turn it on with the [SETTING] setting", { { "[SETTING]", "KVRAMCacheEnabled" } }), sm, (box.mLeft + box.mRight) / 2, y - 22 - mBigH - 4, kMute, DXFont::HCENTER);
         y -= 70 + kGap;
     }
     else
@@ -739,17 +741,17 @@ void KVRamStatsView::draw()
     // toolbar on top
     {
         const LLRect bar(0, H, W, H - mToolbarH);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(bar, kvui::glassFill(kBar), true);
         dx_line_2d(0, H - mToolbarH, W, H - mToolbarH, withAlpha(mA, 0.35f));
-        const std::string theme_label = std::string("DISP: ") + themeName(std::clamp((S32)theme_pref, 0, kThemeCount - 1));
+        const std::string theme_label = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const std::string compact_label = kvtr("Compact");
         const S32 tw = sm->getWidth(theme_label) + 16;
         const S32 cw = sm->getWidth(compact_label) + 16;
-        const std::string title = "S24 " + kvtr("RAM Cache Statistics");
+        const std::string title = kvui::headTitle("S24 " + kvtr("RAM Cache Statistics"));
         if (bold->getWidth(title) + 2 * kPad + tw + cw + 2 * kPad + 10 <= W)
         {
-            addText(mText, title, bold, kPad, H - mToolbarH / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, title, bold, kPad, H - mToolbarH / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         }
         S32 x = W - kPad;
         auto button = [&](const std::string& label, S32 w, HitKind kind, bool on)
@@ -781,7 +783,7 @@ bool KVRamStatsView::handleMouseDown(S32 x, S32 y, MASK mask)
     switch (h->kind)
     {
     case HIT_THEME:
-        gSavedSettings.setS32("KVRAMStatsTheme", (gSavedSettings.getS32("KVRAMStatsTheme") + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     case HIT_COMPACT:
     {

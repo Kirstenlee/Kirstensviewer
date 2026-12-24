@@ -77,7 +77,7 @@ public:
         Mandatory<LLNotificationPtr>    notification;
         Optional<TargetParams>          target_params;
         Optional<S32>                   distance;
-        Optional<LLUIImage*>            left_arrow,
+        Optional<DXUIImage*>            left_arrow,
                                         up_arrow,
                                         right_arrow,
                                         down_arrow,
@@ -128,7 +128,7 @@ private:
     std::string         mTarget;
     EPopupDirection     mDirection;
     S32                 mDistance;
-    LLUIImagePtr        mArrowLeft,
+    DXUIImagePtr        mArrowLeft,
                         mArrowUp,
                         mArrowRight,
                         mArrowDown,
@@ -217,7 +217,7 @@ void LLHintPopup::draw()
 
     if (hint_icon)
     {
-        LLUIImagePtr hint_image = hint_icon->getImage();
+        DXUIImagePtr hint_image = hint_icon->getImage();
         S32 image_height = hint_image.isNull() ? 0 : hint_image->getHeight();
         S32 image_width = hint_image.isNull() ? 0 : hint_image->getWidth();
 
@@ -265,7 +265,7 @@ void LLHintPopup::draw()
                 LLRect my_local_rect = getLocalRect();
                 LLRect my_rect;
                 LLRect arrow_rect;
-                LLUIImagePtr arrow_imagep;
+                DXUIImagePtr arrow_imagep;
 
                 switch(mDirection)
                 {

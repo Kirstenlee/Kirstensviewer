@@ -22,6 +22,31 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from lldrawpoolmaterials.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2002&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2013, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #include "llviewerprecompiledheaders.h"
@@ -29,12 +54,11 @@
 #include "dxdrawpoolmaterials.h"
 
 #include "llviewershadermgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llspatialpartition.h"
-#include "llhlslshader.h"
-#include "llshadermgr.h"
+#include "DXShaderProgram.h"
+#include "DXShaderLibrary.h"
 
 LLDrawPoolMaterials::LLDrawPoolMaterials()
 :  LLRenderPass(LLDrawPool::POOL_MATERIALS)
@@ -158,14 +182,14 @@ void LLDrawPoolMaterials::renderDeferred(S32 pass)
 void DXDrawPoolMaterials::renderDeferred(LLDrawPoolMaterials& pool, S32 pass)
 {
     (void)pool; // unused - mShader is private to LLDrawPoolMaterials; the shader is reached via
-                // LLHLSLShader::sCurBoundShaderPtr instead (already bound by beginDeferredPass()'s
+                // DXShaderProgram::sCurBoundShaderPtr instead (already bound by beginDeferredPass()'s
                 // DXPipeline::bindDeferredShader() call, which calls shader.bind() at its own top -
                 // same "use whatever's currently bound" pattern already established for DXUIBatch/
                 // LLSelectNode::renderOneSilhouette()).
 
     // beginDeferredPass() (lldrawpoolmaterials.cpp) unconditionally selects
     // mShader's rigged variant and binds it before this runs (pass>=12 on both
-    // backends), so LLHLSLShader::sCurBoundShaderPtr is already the correct
+    // backends), so DXShaderProgram::sCurBoundShaderPtr is already the correct
     // rigged variant here - no extra shader lookup needed.
     const bool rigged = pass >= 12;
     const U32 type = materialsPassType(pass);
@@ -180,16 +204,16 @@ void DXDrawPoolMaterials::renderDeferred(LLDrawPoolMaterials& pool, S32 pass)
     // (2) DX_RENDER's uniformNf() doesn't cache last-set values, so the per-batch
     // change-tracking below exists only to avoid redundant driver calls, not for
     // correctness.
-    LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
     if (!shader)
     {
         LL_WARNS_ONCE("DXDrawPool") << "DXDrawPoolMaterials::renderDeferred() with no bound shader - dropping batch." << LL_ENDL;
         return;
     }
 
-    S32 diffuseChannel = shader->enableTexture(LLShaderMgr::DIFFUSE_MAP);
-    S32 specChannel = shader->enableTexture(LLShaderMgr::SPECULAR_MAP);
-    S32 normChannel = shader->enableTexture(LLShaderMgr::BUMP_MAP);
+    S32 diffuseChannel = shader->enableTexture(DXShaderLibrary::DIFFUSE_MAP);
+    S32 specChannel = shader->enableTexture(DXShaderLibrary::SPECULAR_MAP);
+    S32 normChannel = shader->enableTexture(DXShaderLibrary::BUMP_MAP);
 
     DXTextureBase* lastDiffuse = nullptr;
     DXTextureBase* lastSpecMap = nullptr;
@@ -213,26 +237,26 @@ void DXDrawPoolMaterials::renderDeferred(LLDrawPoolMaterials& pool, S32 pass)
         if (params.mSpecColor != lastSpecular)
         {
             lastSpecular = params.mSpecColor;
-            shader->uniform4fv(LLShaderMgr::SPECULAR_COLOR, 1, lastSpecular.mV);
+            shader->uniform4fv(DXShaderLibrary::SPECULAR_COLOR, 1, lastSpecular.mV);
         }
 
         if (lastIntensity != params.mEnvIntensity)
         {
             lastIntensity = params.mEnvIntensity;
-            shader->uniform1f(LLShaderMgr::ENVIRONMENT_INTENSITY, lastIntensity);
+            shader->uniform1f(DXShaderLibrary::ENVIRONMENT_INTENSITY, lastIntensity);
         }
 
         if (lastMinimumAlpha != params.mAlphaMaskCutoff)
         {
             lastMinimumAlpha = params.mAlphaMaskCutoff;
-            shader->uniform1f(LLShaderMgr::MINIMUM_ALPHA, lastMinimumAlpha);
+            shader->uniform1f(DXShaderLibrary::MINIMUM_ALPHA, lastMinimumAlpha);
         }
 
         F32 fullbright = params.mFullbright ? 1.f : 0.f;
         if (lastFullbright != fullbright)
         {
             lastFullbright = fullbright;
-            shader->uniform1f(LLShaderMgr::EMISSIVE_BRIGHTNESS, lastFullbright);
+            shader->uniform1f(DXShaderLibrary::EMISSIVE_BRIGHTNESS, lastFullbright);
         }
 
         if (normChannel > -1 && params.mNormalMap != lastNormalMap)
@@ -258,7 +282,7 @@ void DXDrawPoolMaterials::renderDeferred(LLDrawPoolMaterials& pool, S32 pass)
             }
             else
             {
-                gDX.getTexUnit(diffuseChannel)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(diffuseChannel)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
         }
 
@@ -276,20 +300,20 @@ void DXDrawPoolMaterials::renderDeferred(LLDrawPoolMaterials& pool, S32 pass)
         if (params.mTextureMatrix)
         {
             gDX.getTexUnit(0)->activate();
-            gDX.matrixMode(LLRender::MM_TEXTURE);
+            gDX.matrixMode(DXRender::MM_TEXTURE);
             gDX.loadMatrix((F32*)params.mTextureMatrix->mMatrix);
             gPipeline.mTextureMatrixOps++;
             tex_setup = true;
         }
 
         params.mVertexBuffer->setBuffer();
-        params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+        params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
 
         if (tex_setup)
         {
             gDX.getTexUnit(0)->activate();
             gDX.loadIdentity();
-            gDX.matrixMode(LLRender::MM_MODELVIEW);
+            gDX.matrixMode(DXRender::MM_MODELVIEW);
         }
     }
 }

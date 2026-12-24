@@ -34,14 +34,18 @@
 #include "llimagetga.h"
 #include "lldir.h"
 #include "lltexlayerparams.h"
-#include "lltexturemanagerbridge.h"
+#include "DXTextureBase.h"
 #include "lllocaltextureobject.h"
 #include "../llui/llui.h"
 #include "llwearable.h"
 #include "llwearabledata.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
+#include "DXReadback.h"
+#include "DXRenderTarget.h"
 #include "llviewervisualparam.h"
 #include "llfasttimer.h"
+#include "DXState.h"
+#include "DXStateScopes.h"
 
 //#include "../tools/imdebug/imdebug.h"
 
@@ -103,22 +107,22 @@ LLTexLayerSetBuffer::~LLTexLayerSetBuffer()
 
 void LLTexLayerSetBuffer::pushProjection() const
 {
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
     gDX.loadIdentity();
     gDX.ortho(0.0f, (F32)getCompositeWidth(), 0.0f, (F32)getCompositeHeight(), -1.0f, 1.0f);
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.loadIdentity();
 }
 
 void LLTexLayerSetBuffer::popProjection() const
 {
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.popMatrix();
 }
 
@@ -145,7 +149,7 @@ bool LLTexLayerSetBuffer::renderTexLayerSet(DXRenderTarget* bound_target)
     gAlphaMaskProgram.bind();
     gAlphaMaskProgram.setMinimumAlpha(0.004f);
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
     // Composite the color data
     DXUIDefault gls_ui;
@@ -157,11 +161,11 @@ bool LLTexLayerSetBuffer::renderTexLayerSet(DXRenderTarget* bound_target)
 
     gAlphaMaskProgram.unbind();
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
     // reset GL state
     gDX.setColorWriteMask(true, true);
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
     return success;
 }
@@ -379,7 +383,7 @@ bool LLTexLayerSet::render( S32 x, S32 y, S32 width, S32 height, DXRenderTarget*
         // clear buffer area to ensure we don't pick up UI elements
         gDX.flush();
         gAlphaMaskProgram.setMinimumAlpha(0.0f);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.color4f( 0.f, 0.f, 0.f, 1.f );
 
         dx_rect_2d_simple_immediate( width, height );
@@ -406,14 +410,14 @@ bool LLTexLayerSet::render( S32 x, S32 y, S32 width, S32 height, DXRenderTarget*
     {
         gDX.flush();
 
-        gDX.setSceneBlendType(LLRender::BT_REPLACE);
+        gDX.setSceneBlendType(DXRender::BT_REPLACE);
         gAlphaMaskProgram.setMinimumAlpha(0.f);
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.color4f( 0.f, 0.f, 0.f, 0.f );
 
         dx_rect_2d_simple_immediate( width, height );
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
         gDX.flush();
         gAlphaMaskProgram.setMinimumAlpha(0.004f);
@@ -473,7 +477,7 @@ void LLTexLayerSet::renderAlphaMaskTextures(S32 x, S32 y, S32 width, S32 height,
     const LLTexLayerSetInfo *info = getInfo();
 
     gDX.setColorWriteMask(false, true);
-    gDX.setSceneBlendType(LLRender::BT_REPLACE);
+    gDX.setSceneBlendType(DXRender::BT_REPLACE);
 
     // (Optionally) replace alpha with a single component image from a tga file.
     if (!info->mStaticAlphaFileName.empty())
@@ -495,7 +499,7 @@ void LLTexLayerSet::renderAlphaMaskTextures(S32 x, S32 y, S32 width, S32 height,
         // Set the alpha channel to one (clean up after previous blending)
         gDX.flush();
         gAlphaMaskProgram.setMinimumAlpha(0.f);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.color4f( 0.f, 0.f, 0.f, 1.f );
 
         dx_rect_2d_simple_immediate( width, height );
@@ -508,7 +512,7 @@ void LLTexLayerSet::renderAlphaMaskTextures(S32 x, S32 y, S32 width, S32 height,
     // will still have an effect even if mClearAlpha is set or the alpha component was replaced
     if (mMaskLayerList.size() > 0)
     {
-        gDX.setSceneBlendType(LLRender::BT_MULT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_MULT_ALPHA);
         for (LLTexLayerInterface* layer : mMaskLayerList)
         {
             gDX.flush();
@@ -518,10 +522,10 @@ void LLTexLayerSet::renderAlphaMaskTextures(S32 x, S32 y, S32 width, S32 height,
 
     }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     gDX.setColorWriteMask(true, true);
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
 }
 
 void LLTexLayerSet::applyMorphMask(const U8* tex_data, S32 width, S32 height, S32 num_components)
@@ -1046,7 +1050,7 @@ bool LLTexLayer::render(S32 x, S32 y, S32 width, S32 height, DXRenderTarget* bou
         renderMorphMasks(x, y, width, height, net_color, bound_target, force_render);
         alpha_mask_specified = true;
         gDX.flush();
-        gDX.blendFunc(LLRender::BF_DEST_ALPHA, LLRender::BF_ONE_MINUS_DEST_ALPHA);
+        gDX.blendFunc(DXRender::BF_DEST_ALPHA, DXRender::BF_ONE_MINUS_DEST_ALPHA);
     }
 
     gDX.color4fv( net_color.mV);
@@ -1054,7 +1058,7 @@ bool LLTexLayer::render(S32 x, S32 y, S32 width, S32 height, DXRenderTarget* bou
     if( getInfo()->mWriteAllChannels )
     {
         gDX.flush();
-        gDX.setSceneBlendType(LLRender::BT_REPLACE);
+        gDX.setSceneBlendType(DXRender::BT_REPLACE);
     }
 
     if ((getInfo()->mLocalTexture != -1) && !getInfo()->mUseLocalTextureAlphaOnly)
@@ -1083,18 +1087,18 @@ bool LLTexLayer::render(S32 x, S32 y, S32 width, S32 height, DXRenderTarget* bou
                 gAlphaMaskProgram.setMinimumAlpha(0.f);
             }
 
-            LLTexUnit::eTextureAddressMode old_mode = tex->getAddressMode();
+            DXTexUnit::eTextureAddressMode old_mode = tex->getAddressMode();
 
-            // S24: LLTexUnit::setTextureAddressMode() is a no-op under DX_RENDER - the real
+            // S24: DXTexUnit::setTextureAddressMode() is a no-op under DX_RENDER - the real
             // sampler state is read from the texture object at bind time, so it is set
             // there BEFORE the bind, or the clamp never reaches the draw.
-            tex->setAddressMode(LLTexUnit::TAM_CLAMP);
+            tex->setAddressMode(DXTexUnit::TAM_CLAMP);
             gDX.getTexUnit(0)->bind(tex, true);
 
             dx_rect_2d_simple_tex_immediate(width, height);
 
             tex->setAddressMode(old_mode);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             if (no_alpha_test)
             {
                 gAlphaMaskProgram.setMinimumAlpha(0.004f);
@@ -1116,7 +1120,7 @@ bool LLTexLayer::render(S32 x, S32 y, S32 width, S32 height, DXRenderTarget* bou
             {
                 gDX.getTexUnit(0)->bind(tex, true);
                 dx_rect_2d_simple_tex_immediate( width, height );
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             }
             else
             {
@@ -1132,7 +1136,7 @@ bool LLTexLayer::render(S32 x, S32 y, S32 width, S32 height, DXRenderTarget* bou
     {
         gAlphaMaskProgram.setMinimumAlpha(0.000f);
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.color4fv( net_color.mV );
         dx_rect_2d_simple_immediate( width, height );
         gAlphaMaskProgram.setMinimumAlpha(0.004f);
@@ -1142,7 +1146,7 @@ bool LLTexLayer::render(S32 x, S32 y, S32 width, S32 height, DXRenderTarget* bou
     {
         // Restore standard blend func value
         gDX.flush();
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
     }
 
     if( !success )
@@ -1229,7 +1233,7 @@ bool LLTexLayer::blendAlphaTexture(S32 x, S32 y, S32 width, S32 height)
             gAlphaMaskProgram.setMinimumAlpha(0.f);
             gDX.getTexUnit(0)->bind(tex, true);
             dx_rect_2d_simple_tex_immediate( width, height );
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             gAlphaMaskProgram.setMinimumAlpha(0.004f);
         }
         else
@@ -1247,7 +1251,7 @@ bool LLTexLayer::blendAlphaTexture(S32 x, S32 y, S32 width, S32 height)
                 gAlphaMaskProgram.setMinimumAlpha(0.f);
                 gDX.getTexUnit(0)->bind(tex);
                 dx_rect_2d_simple_tex_immediate( width, height );
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 gAlphaMaskProgram.setMinimumAlpha(0.004f);
             }
         }
@@ -1279,11 +1283,11 @@ void LLTexLayer::renderMorphMasks(S32 x, S32 y, S32 width, S32 height, const LLC
     // Note: if the first param is a mulitply, multiply against the current buffer's alpha
     if( !first_param || !first_param->getMultiplyBlend() )
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         // Clear the alpha
         gDX.flush();
-        gDX.setSceneBlendType(LLRender::BT_REPLACE);
+        gDX.setSceneBlendType(DXRender::BT_REPLACE);
 
         gDX.color4f( 0.f, 0.f, 0.f, 0.f );
         dx_rect_2d_simple_immediate( width, height );
@@ -1303,7 +1307,7 @@ void LLTexLayer::renderMorphMasks(S32 x, S32 y, S32 width, S32 height, const LLC
 
     // Approximates a min() function
     gDX.flush();
-    gDX.setSceneBlendType(LLRender::BT_MULT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_MULT_ALPHA);
 
     // Accumulate the alpha component of the texture
     if( getInfo()->mLocalTexture != -1 )
@@ -1311,18 +1315,18 @@ void LLTexLayer::renderMorphMasks(S32 x, S32 y, S32 width, S32 height, const LLC
         DXTextureBase* tex = mLocalTextureObject->getImage();
         if( tex && (tex->getComponents() == 4) )
         {
-            LLTexUnit::eTextureAddressMode old_mode = tex->getAddressMode();
+            DXTexUnit::eTextureAddressMode old_mode = tex->getAddressMode();
 
-            // S24: LLTexUnit::setTextureAddressMode() is a no-op under DX_RENDER - the real
+            // S24: DXTexUnit::setTextureAddressMode() is a no-op under DX_RENDER - the real
             // sampler state is read from the texture object at bind time, so it is set
             // there BEFORE the bind, or the clamp never reaches the draw.
-            tex->setAddressMode(LLTexUnit::TAM_CLAMP);
+            tex->setAddressMode(DXTexUnit::TAM_CLAMP);
             gDX.getTexUnit(0)->bind(tex, true);
 
             dx_rect_2d_simple_tex_immediate( width, height );
 
             tex->setAddressMode(old_mode);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         }
     }
 
@@ -1335,7 +1339,7 @@ void LLTexLayer::renderMorphMasks(S32 x, S32 y, S32 width, S32 height, const LLC
             {
                 gDX.getTexUnit(0)->bind(tex, true);
                 dx_rect_2d_simple_tex_immediate( width, height );
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             }
             else
             {
@@ -1349,7 +1353,7 @@ void LLTexLayer::renderMorphMasks(S32 x, S32 y, S32 width, S32 height, const LLC
     // Note: we're still using gDX.blendFunc( GL_DST_ALPHA, GL_ZERO );
     if ( !is_approx_equal(layer_color.mV[VALPHA], 1.f) )
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.color4fv(layer_color.mV);
         dx_rect_2d_simple_immediate( width, height );
     }
@@ -1414,69 +1418,42 @@ void LLTexLayer::renderMorphMasks(S32 x, S32 y, S32 width, S32 height, const LLC
                 return;
             }
 
-            bool skip_readback = LLRender::sNsightDebugSupport; // nSight doesn't support use of glReadPixels
+            bool skip_readback = DXRender::sNsightDebugSupport; // nSight doesn't support use of glReadPixels
 
             if (!skip_readback)
             {
-                if (gDXDeviceInfo.mIsIntel)
-                { // work-around for broken intel drivers which cannot do glReadPixels on an RGBA FBO
-                  // returning only the alpha portion without locking up downstream
-                    U8* temp = (U8*)ll_aligned_malloc_32(mem_size << 2); // allocate same size, but RGBA
-                    if (!temp)
+                // [S24] The alpha channel of the bound render target is read back with DXReadback. D3D11 rows run
+                // top-down, so they are flipped into the bottom-up order glReadPixels used to deliver.
+                bool read_ok = false;
+                ID3D11Texture2D* src_tex = bound_target ? bound_target->getColorTexture(0) : nullptr;
+                if (src_tex)
+                {
+                    D3D11_TEXTURE2D_DESC src_desc = {};
+                    src_tex->GetDesc(&src_desc);
+                    const int dx_y = (int)src_desc.Height - y - height;
+                    if (x >= 0 && dx_y >= 0 && (UINT)(x + width) <= src_desc.Width && (UINT)(dx_y + height) <= src_desc.Height)
                     {
-                        ll_aligned_free_32(alpha_data);
-                        LLError::LLUserWarningMsg::showOutOfMemory();
-                        LL_ERRS() << "Failed to allocate temporary memory for morph texture readback: " << (S32)(mem_size << 2) << LL_ENDL;
-                        return;
-                    }
-
-                    if (bound_target)
-                    {
-                        gDX.getTexUnit(0)->bind(bound_target);
-                    }
-                    else
-                    {
-                        gDX.getTexUnit(0)->bindManual(LLTexUnit::TT_TEXTURE, 0);
-                    }
-
-                    glGetTexImage(LLTexUnit::getInternalType(LLTexUnit::TT_TEXTURE), 0, GL_RGBA, GL_UNSIGNED_BYTE, temp);
-                    DXenum error = glGetError();
-                    if (error != GL_NO_ERROR)
-                    {
-                        LL_INFOS("Morph") << "GL Error while reading back morph texture. Error code: " << error << LL_ENDL;
-                    }
-                    else
-                    {
-                    U8* alpha_cursor = alpha_data;
-                    U8* pixel        = temp;
-                    for (int i = 0; i < pixels; i++)
-                    {
-                        *alpha_cursor++ = pixel[3];
-                        pixel += 4;
+                        std::vector<U8> rgba((size_t)width * height * 4);
+                        if (DXReadback::readPixels(src_tex, x, dx_y, width, height, 4, rgba.data()))
+                        {
+                            for (S32 row = 0; row < height; ++row)
+                            {
+                                const U8* src_row = rgba.data() + (size_t)(height - 1 - row) * width * 4;
+                                U8* dst_row = alpha_data + (size_t)row * row_size;
+                                for (S32 col = 0; col < width; ++col)
+                                {
+                                    dst_row[col] = src_row[col * 4 + 3];
+                                }
+                            }
+                            read_ok = true;
                         }
                     }
-
-                    gDX.getTexUnit(0)->disable();
-
-                    ll_aligned_free_32(temp);
                 }
-                else
-                { // platforms with working drivers...
-                    // We just want GL_ALPHA, but that isn't supported in OGL core profile 4.
-                    static const size_t TEMP_BYTES_PER_PIXEL = 4;
-                    U8* temp_data = (U8*)ll_aligned_malloc_32(mem_size * TEMP_BYTES_PER_PIXEL);
-                    if (!temp_data)
-                    {
-                        ll_aligned_free_32(alpha_data);
-                        LLError::LLUserWarningMsg::showOutOfMemory();
-                        LL_ERRS() << "Failed to allocate temporary memory for morph texture: " << (S32)(mem_size * TEMP_BYTES_PER_PIXEL) << LL_ENDL;
-                        return;
-                    }
-                    glReadPixels(x, y, width, height, GL_RGBA, GL_UNSIGNED_BYTE, temp_data);
-                    for (size_t pixel = 0; pixel < pixels; pixel++) {
-                        alpha_data[pixel] = temp_data[(pixel * TEMP_BYTES_PER_PIXEL) + 3];
-                    }
-                    ll_aligned_free_32(temp_data);
+                if (!read_ok)
+                {
+                    LL_WARNS("Morph") << "Morph mask readback failed for " << getName() << LL_ENDL;
+                    ll_aligned_free_32(alpha_data);
+                    return;
                 }
             }
             else
@@ -1807,12 +1784,7 @@ LLTexLayerStaticImageList::~LLTexLayerStaticImageList()
     deleteCachedImages();
 }
 
-void LLTexLayerStaticImageList::dumpByteCount() const
-{
-        LL_INFOS() << "Avatar Static Textures " <<
-        "KB GL:" << (mGLBytes / 1024) <<
-        "KB TGA:" << (mTGABytes / 1024) << "KB" << LL_ENDL;
-}
+// [S24] dumpByteCount() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLTexLayerStaticImageList::deleteCachedImages()
 {
@@ -1878,8 +1850,8 @@ DXTextureBase* LLTexLayerStaticImageList::getTexture(const std::string& file_nam
     }
     else
     {
-        llassert(gTextureManagerBridgep);
-        tex = gTextureManagerBridgep->getLocalTexture( false );
+        llassert(gDXTextureProvider);
+        tex = gDXTextureProvider->getLocalTexture( false );
         LLPointer<LLImageRaw> image_raw = new LLImageRaw;
         if( loadImageRaw( file_name, image_raw ) )
         {
@@ -1895,13 +1867,13 @@ DXTextureBase* LLTexLayerStaticImageList::getTexture(const std::string& file_nam
 
                 image_raw->copyUnscaledAlphaMask(alpha_image_raw, LLColor4U::black);
             }
-            if (!tex->createGLTexture(0, image_raw, 0, true, DXTextureBase::LOCAL))
+            if (!tex->createGLTexture(0, image_raw, 0, true))
             {
                 LL_WARNS() << "Failed to create GL texture for image: " << file_name << LL_ENDL;
             }
 
             gDX.getTexUnit(0)->bind(tex);
-            tex->setAddressMode(LLTexUnit::TAM_CLAMP);
+            tex->setAddressMode(DXTexUnit::TAM_CLAMP);
 
             mStaticImageList [ namekey ] = tex;
             mGLBytes += (S32)tex->getWidth() * tex->getHeight() * tex->getComponents();

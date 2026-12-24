@@ -27,12 +27,11 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llreflectionmap.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewerwindow.h"
 #include "llviewerregion.h"
 #include "llworld.h"
-#include "llshadermgr.h"
+#include "DXShaderLibrary.h"
 
 #include "DXOcclusionQuery.h"
 
@@ -43,8 +42,8 @@ extern U32 get_box_fan_indices(LLCamera* camera, const LLVector4a& center);
 // D3D11 has no TRIANGLE_FAN topology (see llvieweroctree.cpp's dx_get_occlusion_box_vb()), so this
 // probe's occlusion proxy-box draw uses the same triangle-list VB LLOcclusionCullingGroup uses, not
 // gPipeline.mCubeVB directly.
-class LLVertexBuffer;
-extern LLVertexBuffer* dx_get_occlusion_box_vb();
+class DXVertexBuffer;
+extern DXVertexBuffer* dx_get_occlusion_box_vb();
 extern U32 get_box_triangle_offset(LLCamera* camera, const LLVector4a& center);
 
 LLReflectionMap::LLReflectionMap()
@@ -534,7 +533,7 @@ bool LLReflectionMap::isRelevant() const
 
 void LLReflectionMap::doOcclusion(const LLVector4a& eye)
 {
-    if (LLHLSLShader::sProfileEnabled)
+    if (DXShaderProgram::sProfileEnabled)
     {
         return;
     }
@@ -574,7 +573,7 @@ void LLReflectionMap::doOcclusion(const LLVector4a& eye)
         // Non-blocking: read the previous query only when its result is ready, never stall on the GPU.
         if (DXOcclusionQuery::isResultAvailable(mOcclusionQuery))
         {
-            GLuint samples_passed = (GLuint)llmin(DXOcclusionQuery::getResult(mOcclusionQuery), (unsigned long long)0xFFFFFFFFu);
+            U32 samples_passed = (U32)llmin(DXOcclusionQuery::getResult(mOcclusionQuery), (unsigned long long)0xFFFFFFFFu);
             mOccluded = (samples_passed == 0);
             should_query = true;
         }
@@ -587,10 +586,10 @@ void LLReflectionMap::doOcclusion(const LLVector4a& eye)
 
     DXOcclusionQuery::beginQuery(mOcclusionQuery);
 
-    LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
     if (shader)
     {
-        shader->uniform3fv(LLShaderMgr::BOX_CENTER, 1, mOrigin.getF32ptr());
+        shader->uniform3fv(DXShaderLibrary::BOX_CENTER, 1, mOrigin.getF32ptr());
         // mRadius is an isotropic diagonal half-length - correct for parallax-correction/weight math
         // but wrong as an occlusion-query proxy size for a box probe (draws a cube far larger than the
         // room in its shorter axis). mBoxExtent holds the real per-axis half-extent instead (see its
@@ -599,11 +598,11 @@ void LLReflectionMap::doOcclusion(const LLVector4a& eye)
         // LLOcclusionCullingGroup already uses for spatial-partition
         // occlusion (llvieweroctree.cpp - real per-axis bounds, never a
         // collapsed radius).
-        shader->uniform3f(LLShaderMgr::BOX_SIZE, mBoxExtent.getF32ptr()[0], mBoxExtent.getF32ptr()[1], mBoxExtent.getF32ptr()[2]);
+        shader->uniform3f(DXShaderLibrary::BOX_SIZE, mBoxExtent.getF32ptr()[0], mBoxExtent.getF32ptr()[1], mBoxExtent.getF32ptr()[2]);
 
         dx_get_occlusion_box_vb()->setBuffer();
         dx_get_occlusion_box_vb()->drawArrays(
-            LLRender::TRIANGLES,
+            DXRender::TRIANGLES,
             get_box_triangle_offset(LLViewerCamera::getInstance(), mOrigin),
             18);
     }

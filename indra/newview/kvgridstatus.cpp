@@ -28,10 +28,10 @@
 #include "kvgridstatus.h"
 #include "kvlang.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llfloatergridstatus.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llviewercontrol.h"
 #include "llweb.h"
@@ -46,17 +46,16 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kOk(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kOk = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4 kInfo(0.416f, 0.659f, 1.f, 1.f);
 
     const char* const STATUS_PAGE = "https://status.secondlifegrid.net/";
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 
     struct Kind { const char* word; LLColor4 color; S32 rank; };
     Kind kindOf(const std::string& state)
@@ -77,7 +76,7 @@ namespace
         return kInfo;
     }
 
-    std::vector<std::string> wrap(const LLFontDX* font, const std::string& text, S32 width)
+    std::vector<std::string> wrap(const DXFont* font, const std::string& text, S32 width)
     {
         return kvui::wrapUtf8(font, text, width);
     }
@@ -87,10 +86,10 @@ void KVGridStatusView::draw()
 {
     const KVGridStatusData& data = LLFloaterGridStatus::data();
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
@@ -110,27 +109,30 @@ void KVGridStatusView::draw()
     };
     auto box = [&](const LLRect& rc, const LLColor4& fill, const LLColor4& edge)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
         dx_rect_2d(rc, edge, false);
     };
     auto chip = [&](const LLRect& rc, const std::string& label, bool on, Action a, S32 index)
     {
         const bool hov = over(rc);
-        box(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)),
-            on || hov ? withAlpha(accent, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f));
-        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        if (!kvui::plate(rc, accent, true, hov, false, on))
+        {
+            box(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)),
+                on || hov ? withAlpha(accent, 0.85f) : kvpalette::veil(0.16f));
+        }
+        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         hit(rc, a, index, std::string());
     };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
 
     S32 y = H - pad;
     {
         const S32 h = lh + 12;
-        addText(text, "S24 " + kvtr("GRID STATUS"), bold, pad, y - h / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        addText(text, kvui::headTitle("S24 " + kvtr("GRID STATUS")), bold, pad, y - h / 2, accent, DXFont::LEFT, DXFont::VCENTER);
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 w = sm->getWidth(disp) + 18;
         chip(LLRect(W - pad - w, y, W - pad, y - h), disp, false, A_DISP, 0);
         y -= h + 8;
@@ -163,12 +165,12 @@ void KVGridStatusView::draw()
         const LLRect rc(pad, y, W - pad, y - h);
         box(rc, mix(kGlass, c, 0.14f), c);
         const F32 cx = (F32)rc.mLeft + 26.f, cy = (F32)(rc.mTop + rc.mBottom) / 2.f;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillCircle(cx, cy, 15.f, c, 24);
         fillCircle(cx, cy, 13.f, mix(kGlass, c, 0.14f), 24);
-        addText(text, mark, bold, (S32)cx, (S32)cy, c, LLFontDX::HCENTER, LLFontDX::VCENTER);
-        addText(text, fitText(big, head, rc.getWidth() - 62), big, rc.mLeft + 52, rc.mTop - 8, kText, LLFontDX::LEFT, LLFontDX::TOP);
-        addText(text, fitText(sm, sub, rc.getWidth() - 62), sm, rc.mLeft + 52, rc.mTop - 10 - big_h, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, mark, bold, (S32)cx, (S32)cy, c, DXFont::HCENTER, DXFont::VCENTER);
+        addText(text, fitText(big, head, rc.getWidth() - 62), big, rc.mLeft + 52, rc.mTop - 8, kText, DXFont::LEFT, DXFont::TOP);
+        addText(text, fitText(sm, sub, rc.getWidth() - 62), sm, rc.mLeft + 52, rc.mTop - 10 - big_h, kDim, DXFont::LEFT, DXFont::TOP);
         y -= h + 8;
     }
     // tabs and refresh
@@ -211,8 +213,8 @@ void KVGridStatusView::draw()
         };
         auto arrow = [&](F32 x, F32 mid, bool open)
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.begin(DXRender::TRIANGLES);
             gDX.color4fv(kDim.mV);
             if (open) { gDX.vertex2f(x - 4.f, mid + 2.f); gDX.vertex2f(x + 4.f, mid + 2.f); gDX.vertex2f(x, mid - 3.f); }
             else { gDX.vertex2f(x - 2.f, mid + 4.f); gDX.vertex2f(x + 3.f, mid); gDX.vertex2f(x - 2.f, mid - 4.f); }
@@ -225,12 +227,12 @@ void KVGridStatusView::draw()
             const S32 h = lh + 4 + (S32)lines.size() * (lh + 2) + 8;
             if (onScreen(cy, h))
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(LLRect(left + 14, cy, left + 16, cy - h + 6), c, true);
-                addText(text, title, bold, left + 24, cy, c, LLFontDX::LEFT, LLFontDX::TOP);
-                addText(text, when, sm, left + 32 + bold->getWidth(title), cy, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+                addText(text, title, bold, left + 24, cy, c, DXFont::LEFT, DXFont::TOP);
+                addText(text, when, sm, left + 32 + bold->getWidth(title), cy, kMute, DXFont::LEFT, DXFont::TOP);
                 S32 ly = cy - lh - 4;
-                for (const std::string& l : lines) { addText(text, l, sm, left + 24, ly, kDim, LLFontDX::LEFT, LLFontDX::TOP); ly -= lh + 2; }
+                for (const std::string& l : lines) { addText(text, l, sm, left + 24, ly, kDim, DXFont::LEFT, DXFont::TOP); ly -= lh + 2; }
             }
             cy -= h;
         };
@@ -245,10 +247,10 @@ void KVGridStatusView::draw()
                 const S32 th = (S32)title.size() * (lh + 2) + 12;
                 if (onScreen(cy, th))
                 {
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                     dx_rect_2d(LLRect(left, cy, right, cy - th + 4), withAlpha(kInfo, 0.12f), true);
                     S32 ly = cy - 4;
-                    for (const std::string& l : title) { addText(text, l, bold, left + 10, ly, kText, LLFontDX::LEFT, LLFontDX::TOP); ly -= lh + 2; }
+                    for (const std::string& l : title) { addText(text, l, bold, left + 10, ly, kText, DXFont::LEFT, DXFont::TOP); ly -= lh + 2; }
                 }
                 cy -= th;
                 block(state, e.when, e.text, kInfo);
@@ -280,14 +282,14 @@ void KVGridStatusView::draw()
                 if (onScreen(cy, row))
                 {
                     const S32 mid = (head.mTop + head.mBottom) / 2;
-                    box(head, LLColor4(1.f, 1.f, 1.f, over(head) ? 0.06f : 0.03f), LLColor4(1.f, 1.f, 1.f, 0.12f));
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                    box(head, kvpalette::veil(over(head) ? 0.06f : 0.03f), kvpalette::veil(0.12f));
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                     fillCircle(left + 12.f, (F32)mid, 4.f, c, 12);
-                    addText(text, g.name, bold, left + 24, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                    addText(text, g.name, bold, left + 24, mid, kText, DXFont::LEFT, DXFont::VCENTER);
                     const std::string total = llformat("%d", (S32)g.services.size());
                     const std::string count = bad ? kvtrf("[BAD] of [COUNT] affected", { { "[BAD]", llformat("%d", bad) }, { "[COUNT]", total } })
                         : (g.services.size() == 1 ? kvtr("1 working") : kvtrf("[COUNT] working", { { "[COUNT]", total } }));
-                    addText(text, count, sm, right - 24, mid, bad ? c : kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                    addText(text, count, sm, right - 24, mid, bad ? c : kDim, DXFont::RIGHT, DXFont::VCENTER);
                     arrow(right - 12.f, (F32)mid, open);
                     clickable(head, key);
                 }
@@ -305,17 +307,17 @@ void KVGridStatusView::draw()
                         if (onScreen(cy, h))
                         {
                             const S32 mid = cy - h / 2;
-                            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                             fillCircle(left + 28.f, (F32)mid, 3.f, k.color, 10);
-                            addText(text, fitText(sm, s.name, right - left - 140), sm, left + 40, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-                            addText(text, kvtr(k.word), sm, right - 10, mid, k.color, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                            addText(text, fitText(sm, s.name, right - left - 140), sm, left + 40, mid, kText, DXFont::LEFT, DXFont::VCENTER);
+                            addText(text, kvtr(k.word), sm, right - 10, mid, k.color, DXFont::RIGHT, DXFont::VCENTER);
                         }
                         cy -= h;
                     }
                 }
                 cy -= 6;
             }
-            if (data.groups.empty()) { addText(text, data.summaryFailed ? kvtr("No service list.") : kvtr("Loading..."), sm, left + 10, cy - 10, kMute, LLFontDX::LEFT, LLFontDX::TOP); }
+            if (data.groups.empty()) { addText(text, data.summaryFailed ? kvtr("No service list.") : kvtr("Loading..."), sm, left + 10, cy - 10, kMute, DXFont::LEFT, DXFont::TOP); }
         }
         else
         {
@@ -334,15 +336,15 @@ void KVGridStatusView::draw()
                 const LLRect head(left, cy, right, cy - h);
                 if (onScreen(cy, h))
                 {
-                    box(head, LLColor4(1.f, 1.f, 1.f, over(head) ? 0.06f : 0.03f), LLColor4(1.f, 1.f, 1.f, 0.12f));
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                    box(head, kvpalette::veil(over(head) ? 0.06f : 0.03f), kvpalette::veil(0.12f));
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                     fillCircle(left + 12.f, (F32)(cy - 6 - lh / 2), 4.f, c, 12);
                     S32 ly = cy - 6;
-                    for (const std::string& l : title) { addText(text, l, bold, left + 24, ly, kText, LLFontDX::LEFT, LLFontDX::TOP); ly -= lh + 2; }
-                    addText(text, n.date, sm, left + 24, ly, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+                    for (const std::string& l : title) { addText(text, l, bold, left + 24, ly, kText, DXFont::LEFT, DXFont::TOP); ly -= lh + 2; }
+                    addText(text, n.date, sm, left + 24, ly, kDim, DXFont::LEFT, DXFont::TOP);
                     const LLRect tr(right - 26 - tag_w, cy - 6, right - 26, cy - 8 - lh);
                     box(tr, withAlpha(c, 0.10f), c);
-                    addText(text, tag, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, c, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                    addText(text, tag, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, c, DXFont::HCENTER, DXFont::VCENTER);
                     arrow(right - 12.f, (F32)(cy - h / 2), open);
                     clickable(head, key);
                 }
@@ -354,7 +356,7 @@ void KVGridStatusView::draw()
                 }
                 cy -= 6;
             }
-            if (data.notices.empty()) { addText(text, data.noticesFailed ? kvtr("The notices could not be read.") : (data.haveNotices ? kvtr("No notices.") : kvtr("Loading...")), sm, left + 10, cy - 10, kMute, LLFontDX::LEFT, LLFontDX::TOP); }
+            if (data.notices.empty()) { addText(text, data.noticesFailed ? kvtr("The notices could not be read.") : (data.haveNotices ? kvtr("No notices.") : kvtr("Loading...")), sm, left + 10, cy - 10, kMute, DXFont::LEFT, DXFont::TOP); }
         }
         mContent = start - cy;
         flushText(text);
@@ -364,18 +366,18 @@ void KVGridStatusView::draw()
     {
         const S32 h = std::max(20, area.getHeight() * mPage / mContent);
         const S32 top = area.mTop - (area.getHeight() - h) * mScroll / std::max(1, mContent - mPage);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(area.mRight + 3, top, area.mRight + 6, top - h), withAlpha(accent, 0.6f), true);
     }
 
     // the footer
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, foot, W, foot, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, foot, W, foot, kvpalette::veil(0.10f));
         const S32 w = sm->getWidth(kvtr("OPEN STATUS PAGE")) + 18;
         chip(LLRect(W - pad - w, foot - 4, W - pad, 4), kvtr("OPEN STATUS PAGE"), false, A_PAGE, 0);
         std::string line = data.updated.empty() ? std::string("status.secondlifegrid.net") : kvtrf("Status page updated [WHEN]", { { "[WHEN]", data.updated } });
-        addText(text, fitText(sm, line, W - pad * 3 - w), sm, pad, foot / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, line, W - pad * 3 - w), sm, pad, foot / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
         flushText(text);
     }
 }
@@ -387,7 +389,7 @@ bool KVGridStatusView::handleMouseDown(S32 x, S32 y, MASK mask)
         if (!h.rect.pointInRect(x, y)) { continue; }
         switch (h.action)
         {
-        case A_DISP: gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount); break;
+        case A_DISP: kvui::nextWindowTheme(this); break;
         case A_TAB: mTab = h.index; mScroll = 0; break;
         case A_REFRESH: LLFloaterGridStatus::refresh(); break;
         case A_PAGE: LLWeb::loadURLExternal(STATUS_PAGE); break;

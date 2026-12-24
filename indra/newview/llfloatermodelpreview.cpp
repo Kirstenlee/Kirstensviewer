@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llmodelloader.h"
 #include "llmodelpreview.h"
@@ -50,7 +51,7 @@
 #include "lltoolmgr.h"
 #include "llui.h"
 #include "llviewerwindow.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llviewercontrol.h"
 #include "llviewermenufile.h" //LLFilePickerThread
 #include "llstring.h"
@@ -65,7 +66,7 @@
 #include "llviewertexteditor.h"
 #include "llviewernetwork.h"
 #include "llmaterialeditor.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvcreator.h"
 #include "kvlang.h"
 #include "kvpickers.h"
@@ -339,11 +340,11 @@ void LLFloaterModelPreview::dressWindow()
 void LLFloaterModelPreview::drawDressing(const LLColor4& accent)
 {
     using namespace kvui;
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kWarn(1.f, 0.784f, 0.341f, 1.f);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBold();
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBold();
     TextList text;
 
     auto placeOf = [this](const LLHandle<LLView>& handle, LLRect& out)
@@ -357,7 +358,7 @@ void LLFloaterModelPreview::drawDressing(const LLColor4& accent)
     };
     auto box = [](const LLRect& rc, const LLColor4& fill, const LLColor4& edge)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
         dx_rect_2d(rc, edge, false);
     };
@@ -365,7 +366,7 @@ void LLFloaterModelPreview::drawDressing(const LLColor4& accent)
     LLRect rc;
     for (const LLHandle<LLView>& handle : mCards)
     {
-        if (placeOf(handle, rc)) { box(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), LLColor4(1.f, 1.f, 1.f, 0.13f)); }
+        if (placeOf(handle, rc)) { box(rc, kvpalette::veil(0.025f), kvpalette::veil(0.13f)); }
     }
     if (placeOf(mPreviewPlace, rc))
     {
@@ -380,7 +381,7 @@ void LLFloaterModelPreview::drawDressing(const LLColor4& accent)
         // placed even when the code has hidden the box: an empty tile keeps the row steady
         source->localRectToOtherView(source->getLocalRect(), &rc, mGround);
         const bool fee = i == 0;
-        box(rc, LLColor4(0.f, 0.f, 0.f, 0.45f), fee ? accent : LLColor4(1.f, 1.f, 1.f, 0.13f));
+        box(rc, LLColor4(0.f, 0.f, 0.f, 0.45f), fee ? accent : kvpalette::veil(0.13f));
         if (!source->getVisible()) { continue; }
 
         std::string words = source->getText();
@@ -400,9 +401,9 @@ void LLFloaterModelPreview::drawDressing(const LLColor4& accent)
             LLStringUtil::trim(label);
             LLStringUtil::trim(value);
         }
-        addText(text, fitText(sm, label, rc.getWidth() - 10), sm, rc.mLeft + 6, rc.mTop - 8, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, label, rc.getWidth() - 10), sm, rc.mLeft + 6, rc.mTop - 8, kDim, DXFont::LEFT, DXFont::VCENTER);
         addText(text, fitText(big, value, rc.getWidth() - 10), big, rc.mLeft + 6, rc.mBottom + 8, fee ? accent : kText,
-                LLFontDX::LEFT, LLFontDX::VCENTER);
+                DXFont::LEFT, DXFont::VCENTER);
     }
 
     // a warning gets an amber bar
@@ -411,7 +412,7 @@ void LLFloaterModelPreview::drawDressing(const LLColor4& accent)
     {
         title.unionWith(message);
         title.mLeft -= 4;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(title, withAlpha(kWarn, 0.10f), true);
         dx_rect_2d(LLRect(title.mLeft, title.mTop, title.mLeft + 3, title.mBottom), kWarn, true);
     }
@@ -700,9 +701,9 @@ void populate_list_with_overrides(LLScrollListCtrl *listp, const LLJointOverride
 
     S32 count = 0;
     LLScrollListCell::Params cell_params;
-    cell_params.font = LLFontDX::getFontSansSerif();
+    cell_params.font = DXFont::getFontSansSerif();
     // Start out right justifying numeric displays
-    cell_params.font_halign = LLFontDX::HCENTER;
+    cell_params.font_halign = DXFont::HCENTER;
 
     std::map<std::string, LLVector3>::const_iterator map_iter = data.mPosOverrides.begin();
     std::map<std::string, LLVector3>::const_iterator map_end = data.mPosOverrides.end();
@@ -915,7 +916,7 @@ void LLFloaterModelPreview::draw3dPreview()
 
     gDX.getTexUnit(0)->bind(mModelPreview);
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         gDX.texCoord2f(0.f, 1.f);
         gDX.vertex2i(mPreviewRect.mLeft+1, mPreviewRect.mTop-1);
@@ -933,7 +934,7 @@ void LLFloaterModelPreview::draw3dPreview()
     }
     gDX.end();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 }
 
 //-----------------------------------------------------------------------------
@@ -1711,7 +1712,7 @@ void LLFloaterModelPreview::updateAvatarTab(bool highlight_overrides)
             item_params.value(listName);
 
             LLScrollListCell::Params cell_params;
-            cell_params.font = LLFontDX::getFontSansSerif();
+            cell_params.font = DXFont::getFontSansSerif();
             cell_params.value = listName;
             if (joint_alias_map.find(listName) == joint_alias_map.end())
             {

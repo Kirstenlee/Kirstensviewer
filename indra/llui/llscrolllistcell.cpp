@@ -30,9 +30,9 @@
 #include "llscrolllistcell.h"
 
 #include "llcheckboxctrl.h"
-#include "llfontvertexbuffer.h"
-#include "llrender.h" // gDX
-#include "llui.h"   // LLUIImage
+#include "DXFontVertexBuffer.h"
+#include "DXRender.h" // gDX
+#include "llui.h"   // DXUIImage
 #include "lluictrlfactory.h"
 
 //static
@@ -122,7 +122,7 @@ void LLScrollListIcon::setValue(const LLSD& value)
     {
         // don't use default image specified by LLUUID::null, use no image in that case
         LLUUID image_id = value.asUUID();
-        mIcon = image_id.notNull() ? LLUI::getUIImageByID(image_id) : LLUIImagePtr(NULL);
+        mIcon = image_id.notNull() ? LLUI::getUIImageByID(image_id) : DXUIImagePtr(NULL);
     }
     else
     {
@@ -184,13 +184,13 @@ void LLScrollListIcon::draw(const LLColor4& color, const LLColor4& highlight_col
         } // else will draw full icon even if cell is smaller
         switch(mAlignment)
         {
-        case LLFontDX::LEFT:
+        case DXFont::LEFT:
             mIcon->draw(0, 0, draw_width, draw_height, mColor);
             break;
-        case LLFontDX::RIGHT:
+        case DXFont::RIGHT:
             mIcon->draw(getWidth() - draw_width, 0, draw_width, draw_height, mColor);
             break;
-        case LLFontDX::HCENTER:
+        case DXFont::HCENTER:
             mIcon->draw((getWidth() - draw_width) / 2, 0, draw_width, draw_height, mColor);
             break;
         default:
@@ -381,13 +381,13 @@ void LLScrollListText::setText(const LLStringExplicit& text)
 
 void LLScrollListText::setFontStyle(const U8 font_style)
 {
-    LLFontDescriptor new_desc(mFont->getFontDesc());
+    DXFontDescriptor new_desc(mFont->getFontDesc());
     new_desc.setStyle(font_style);
-    mFont = LLFontDX::getFont(new_desc);
+    mFont = DXFont::getFont(new_desc);
     mFontBuffer.reset();
 }
 
-void LLScrollListText::setAlignment(LLFontDX::HAlign align)
+void LLScrollListText::setAlignment(DXFont::HAlign align)
 {
     mFontAlignment = align;
     mFontBuffer.reset();
@@ -436,13 +436,13 @@ void LLScrollListText::draw(const LLColor4& color, const LLColor4& highlight_col
         S32 left = 0;
         switch(mFontAlignment)
         {
-        case LLFontDX::LEFT:
+        case DXFont::LEFT:
             left = mFont->getWidth(mText.getWString().c_str(), 1, mHighlightOffset);
             break;
-        case LLFontDX::RIGHT:
+        case DXFont::RIGHT:
             left = getWidth() - mFont->getWidth(mText.getWString().c_str(), mHighlightOffset, S32_MAX);
             break;
-        case LLFontDX::HCENTER:
+        case DXFont::HCENTER:
             left = (getWidth() - mFont->getWidth(mText.getWString().c_str())) / 2;
             break;
         }
@@ -459,13 +459,13 @@ void LLScrollListText::draw(const LLColor4& color, const LLColor4& highlight_col
     F32 start_x = 0.f;
     switch(mFontAlignment)
     {
-    case LLFontDX::LEFT:
+    case DXFont::LEFT:
         start_x = 1.f;
         break;
-    case LLFontDX::RIGHT:
+    case DXFont::RIGHT:
         start_x = (F32)getWidth();
         break;
-    case LLFontDX::HCENTER:
+    case DXFont::HCENTER:
         start_x = (F32)getWidth() * 0.5f;
         break;
     }
@@ -474,9 +474,9 @@ void LLScrollListText::draw(const LLColor4& color, const LLColor4& highlight_col
                        start_x, 0.f,
                        display_color,
                        mFontAlignment,
-                       LLFontDX::BOTTOM,
+                       DXFont::BOTTOM,
                        0,
-                       LLFontDX::NO_SHADOW,
+                       DXFont::NO_SHADOW,
                        string_chars,
                        getTextWidth(),
                        &right_x,
@@ -511,14 +511,14 @@ LLScrollListCheck::LLScrollListCheck(const LLScrollListCell::Params& p)
         S32 left = 0;
         switch (p.font_halign)
         {
-        case LLFontDX::RIGHT:
+        case DXFont::RIGHT:
             // mirror the left inset on the right so the box sits box_inset px in
             left = std::max(0, p.width - box_footprint - box_inset);
             break;
-        case LLFontDX::HCENTER:
+        case DXFont::HCENTER:
             left = std::max(0, (p.width - box_footprint) / 2);
             break;
-        case LLFontDX::LEFT:
+        case DXFont::LEFT:
         default:
             left = 0;
             break;
@@ -550,7 +550,7 @@ void LLScrollListCheck::draw(const LLColor4& color, const LLColor4& highlight_co
     // LLView::drawChild(), which does this for normal children).  Without this,
     // the horizontal offset computed in the constructor (for font_halign) has no
     // visible effect: the checkbox always renders flush with the cell's origin.
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     LLUI::pushMatrix();
     {
         LLUI::translate((F32)mCheckBox->getRect().mLeft, (F32)mCheckBox->getRect().mBottom);
@@ -643,7 +643,7 @@ void LLScrollListIconText::setValue(const LLSD& value)
     {
         // don't use default image specified by LLUUID::null, use no image in that case
         LLUUID image_id = value.asUUID();
-        mIcon = image_id.notNull() ? LLUI::getUIImageByID(image_id) : LLUIImagePtr(NULL);
+        mIcon = image_id.notNull() ? LLUI::getUIImageByID(image_id) : DXUIImagePtr(NULL);
     }
     else
     {
@@ -691,13 +691,13 @@ void LLScrollListIconText::draw(const LLColor4& color, const LLColor4& highlight
         S32 left = 0;
         switch (mFontAlignment)
         {
-        case LLFontDX::LEFT:
+        case DXFont::LEFT:
             left = mFont->getWidth(mText.getWString().c_str(), icon_space + 1, mHighlightOffset);
             break;
-        case LLFontDX::RIGHT:
+        case DXFont::RIGHT:
             left = getWidth() - mFont->getWidth(mText.getWString().c_str(), mHighlightOffset, S32_MAX) - icon_space;
             break;
-        case LLFontDX::HCENTER:
+        case DXFont::HCENTER:
             left = (getWidth() - mFont->getWidth(mText.getWString().c_str()) - icon_space) / 2;
             break;
         }
@@ -715,15 +715,15 @@ void LLScrollListIconText::draw(const LLColor4& color, const LLColor4& highlight
     S32 start_icon_x = 0;
     switch (mFontAlignment)
     {
-    case LLFontDX::LEFT:
+    case DXFont::LEFT:
         start_text_x = icon_space + 1.f;
         start_icon_x = 1;
         break;
-    case LLFontDX::RIGHT:
+    case DXFont::RIGHT:
         start_text_x = (F32)getWidth();
         start_icon_x = getWidth() - mFont->getWidth(mText.getWString().c_str()) - icon_space;
         break;
-    case LLFontDX::HCENTER:
+    case DXFont::HCENTER:
         F32 center = (F32)getWidth()* 0.5f;
         start_text_x = center + ((F32)icon_space * 0.5f);
         start_icon_x = (S32)(center - (((F32)icon_space + mFont->getWidth(mText.getWString().c_str())) * 0.5f));
@@ -735,9 +735,9 @@ void LLScrollListIconText::draw(const LLColor4& color, const LLColor4& highlight
         start_text_x, 0.f,
         display_color,
         mFontAlignment,
-        LLFontDX::BOTTOM,
+        DXFont::BOTTOM,
         0,
-        LLFontDX::NO_SHADOW,
+        DXFont::NO_SHADOW,
         string_chars,
         getTextWidth(),
         &right_x,

@@ -1241,8 +1241,7 @@ bool LLFloaterIMSession::inviteToSession(const uuid_vec_t& ids)
             data["method"] = "invite";
             data["session-id"] = mSessionID;
 
-            LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, data,
-                "Session invite sent", "Session invite failed");
+            LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, data);
         }
         else
         {

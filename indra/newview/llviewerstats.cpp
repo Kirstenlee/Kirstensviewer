@@ -33,14 +33,13 @@
 
 #include "message.h"
 #include "llfloaterreg.h"
-#include "llimagedx.h"
+#include "DXImage.h"
 #include "llmemory.h"
 #include "lltimer.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 
 #include "llappviewer.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "lltexturefetch.h"
 #include "llviewerobjectlist.h"
@@ -70,7 +69,6 @@
 #include "llinventorymodel.h"
 #include "lluiusage.h"
 #include "lltranslate.h"
-#include "llglheaders.h"
 
 // "Minimal Vulkan" to get max API Version
 
@@ -686,8 +684,8 @@ void send_viewer_stats(bool include_preferences)
     system["ram_avail_mb"] = (S32Megabytes)(LLMemory::getAvailableMemKB()).value();
     system["ram_allocated_mb"] = (S32Megabytes)(LLMemory::getAllocatedMemKB()).value();
     static constexpr F64 BYTES_TO_MB = 1024.0 * 1024.0;
-    F64 texture_bytes_alloc = LLImageDX::getTextureBytesAllocated() / BYTES_TO_MB;
-    F64 vertex_bytes_alloc = LLVertexBuffer::getBytesAllocated() / BYTES_TO_MB;
+    F64 texture_bytes_alloc = DXImage::getTextureBytesAllocated() / BYTES_TO_MB;
+    F64 vertex_bytes_alloc = DXVertexBuffer::getBytesAllocated() / BYTES_TO_MB;
     system["gpu_vram_tracked_mb"] = (F32)(texture_bytes_alloc + vertex_bytes_alloc);
 
     gDXDeviceInfo.asLLSD(system["gl"]);
@@ -801,8 +799,7 @@ void send_viewer_stats(bool include_preferences)
 
     LLViewerStats::getInstance()->addToMessage(body);
 
-    LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body,
-        "Statistics posted to sim", "Failed to post statistics to sim");
+    LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body);
     LLViewerStats::instance().getRecording().resume();
 }
 

@@ -211,19 +211,7 @@ bool LLMultiGesture::deserialize(LLDataPacker& dp)
     return true;
 }
 
-void LLMultiGesture::dump()
-{
-	    LL_INFOS() << "key " << S32(mKey) << " mask " << U32(mMask) 
-		<< " trigger " << mTrigger
-		<< " replace " << mReplaceText
-		<< LL_ENDL;
-	U32 i;
-	for (i = 0; i < mSteps.size(); ++i)
-	{
-		LLGestureStep* step = mSteps[i];
-		step->dump();
-	}
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 //---------------------------------------------------------------------------
 // LLGestureStepAnimation
@@ -302,13 +290,7 @@ std::vector<std::string> LLGestureStepAnimation::getLabel() const
 	return strings;
 }
 
-void LLGestureStepAnimation::dump()
-{
-	   LL_INFOS() << "step animation " << mAnimName
-		<< " id " << mAnimAssetID
-		<< " flags " << mFlags
-		<< LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 //---------------------------------------------------------------------------
 // LLGestureStepSound
@@ -364,13 +346,7 @@ std::vector<std::string> LLGestureStepSound::getLabel() const
 	return strings;
 }
 
-void LLGestureStepSound::dump()
-{
-	    LL_INFOS() << "step sound " << mSoundName
-		<< " id " << mSoundAssetID
-		<< " flags " << mFlags
-		<< LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 
 //---------------------------------------------------------------------------
@@ -420,12 +396,7 @@ std::vector<std::string> LLGestureStepChat::getLabel() const
 	return strings;
 }
 
-void LLGestureStepChat::dump()
-{
-	    LL_INFOS() << "step chat " << mChatText
-		<< " flags " << mFlags
-		<< LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 
 //---------------------------------------------------------------------------
@@ -493,9 +464,4 @@ std::vector<std::string> LLGestureStepWait::getLabel() const
 }
 
 
-void LLGestureStepWait::dump()
-{
-	    LL_INFOS() << "step wait " << mWaitSeconds
-		<< " flags " << mFlags
-		<< LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.

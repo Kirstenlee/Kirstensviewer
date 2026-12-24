@@ -26,11 +26,11 @@
 #include "llviewerprecompiledheaders.h"
 #include "kvlang.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvprefspage.h"
 #include "kvuidraw.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llnotifications.h"
 #include "llnotificationtemplate.h"
@@ -56,10 +56,10 @@ namespace
     const kvtheme::Themed kBg(0.024f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.071f, 0.125f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     constexpr S32 kPad = 14;
     const U32 kPageColor = 0x4FE3A4;
@@ -276,16 +276,19 @@ void KVPopupsView::onVisibilityChange(bool new_visibility)
 
 void KVPopupsView::chip(const LLRect& r, const std::string& label, bool on, bool hover)
 {
-    dx_rect_2d(r, on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on || hover ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, true, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on || hover ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVPopupsView::draw()
 {
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    themeColors(kvui::windowTheme(this), mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
     mBh = bold->getLineHeight();
     if (!mHaveOpen) { snapshot(); }
@@ -295,7 +298,7 @@ void KVPopupsView::draw()
     const S32 W = rect.getWidth();
     const S32 H = rect.getHeight();
     mHits.clear();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     // the toolbar: the title and count, then the filters and the two bulk buttons
@@ -319,7 +322,7 @@ void KVPopupsView::draw()
         S32 y = list_rect.mTop + mScroll - 8;
         if (vis.empty())
         {
-            addText(mText, mEntries.empty() ? kvtr("No pop-up messages can be switched off.") : kvtr("Nothing matches."), sm, W / 2, list_rect.mTop - 30, kMute, LLFontDX::HCENTER);
+            addText(mText, mEntries.empty() ? kvtr("No pop-up messages can be switched off.") : kvtr("Nothing matches."), sm, W / 2, list_rect.mTop - 30, kMute, DXFont::HCENTER);
         }
         for (S32 i : vis)
         {
@@ -331,13 +334,13 @@ void KVPopupsView::draw()
             LLRect hr = r;
             hr.mTop = std::min(hr.mTop, list_rect.mTop);
             hr.mBottom = std::max(hr.mBottom, list_rect.mBottom);
-            if (over(hr)) { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.04f), true); }
-            dx_line_2d(r.mLeft, r.mBottom, r.mRight, r.mBottom, LLColor4(1.f, 1.f, 1.f, 0.045f));
+            if (over(hr)) { dx_rect_2d(r, kvpalette::veil(0.04f), true); }
+            dx_line_2d(r.mLeft, r.mBottom, r.mRight, r.mBottom, kvpalette::veil(0.045f));
             const bool two = !e.shown && !e.answer.empty();
             const S32 mid = (r.mTop + r.mBottom) / 2;
             const S32 text_y = two ? r.mTop - 7 - mLh / 2 : mid;
-            addText(mText, fitText(sm, e.message, r.getWidth() - 70), sm, r.mLeft + 8, text_y, e.shown ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-            if (two) { addText(mText, fitText(sm, e.answer, r.getWidth() - 70), sm, r.mLeft + 8, text_y - mLh - 2, kWarn, LLFontDX::LEFT, LLFontDX::VCENTER); }
+            addText(mText, fitText(sm, e.message, r.getWidth() - 70), sm, r.mLeft + 8, text_y, e.shown ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
+            if (two) { addText(mText, fitText(sm, e.answer, r.getWidth() - 70), sm, r.mLeft + 8, text_y - mLh - 2, kWarn, DXFont::LEFT, DXFont::VCENTER); }
             drawSwitch(r.mRight - 8, mid, e.shown, kGlass, mA);
             addHit(hr, H_ROW, i);
         }
@@ -350,7 +353,7 @@ void KVPopupsView::draw()
         dx_rect_2d(bar, kBar, true);
         dx_line_2d(0, H - bar_h, W, H - bar_h, withAlpha(fromRgb(kPageColor), 0.35f));
         addText(mText, kvtr("Pop-up messages"), bold, kPad, H - 10, mix(kText, fromRgb(kPageColor), 0.45f));
-        addText(mText, llformat("%d of %d shown", shown_total, (S32)mEntries.size()), sm, W - kPad, H - 10, kMute, LLFontDX::RIGHT);
+        addText(mText, llformat("%d of %d shown", shown_total, (S32)mEntries.size()), sm, W - kPad, H - 10, kMute, DXFont::RIGHT);
         const S32 cy = H - 10 - mBh - 8;
         S32 x = kPad;
         static const char* const kFilterNames[3] = { KVTR_NOOP("All"), KVTR_NOOP("Shown"), KVTR_NOOP("Hidden") };
@@ -383,7 +386,7 @@ void KVPopupsView::draw()
         const S32 max_scroll = std::max(1, mContentH - mListH);
         const S32 thumb_top = list_rect.mTop - 4 - (track_h - thumb_h) * mScroll / max_scroll;
         mTrack = LLRect(W - 9, list_rect.mTop - 4, W - 1, 4);
-        dx_rect_2d(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), withAlpha(mA, over(mTrack) || mDragging ? 0.8f : 0.5f), true);
+        kvui::scrollThumb(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), mA, over(mTrack) || mDragging);
         addHit(mTrack, H_SCROLL);
     }
     LLView::draw();

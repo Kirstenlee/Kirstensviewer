@@ -130,7 +130,6 @@ class LLXferManager
     virtual void setHardLimitOutgoingXfersPerCircuit(S32 max_num);
     virtual void setMaxIncomingXfers(S32 max_num);
     virtual void updateHostStatus();
-    virtual void printHostStatus();
 
 // general utility routines
     virtual void registerCallbacks(LLMessageSystem *mesgsys);

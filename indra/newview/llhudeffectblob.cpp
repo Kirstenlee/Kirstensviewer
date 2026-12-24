@@ -66,7 +66,7 @@ void LLHUDEffectBlob::render()
 
 	LLViewerCamera::instance().getPixelVectors(pos_agent, pixel_up, pixel_right);
 
-	LLGLSPipelineAlpha gls_pipeline_alpha;
+	DXPipelineAlphaState gls_pipeline_alpha;
 	gDX.getTexUnit(0)->bind(mImage->getImage());
 
 	LLColor4U color = mColor;
@@ -78,7 +78,7 @@ void LLHUDEffectBlob::render()
         LLVector3 u_scale = pixel_right * (F32)mPixelSize;
         LLVector3 v_scale = pixel_up * (F32)mPixelSize;
 
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         {
             gDX.texCoord2f(0.f, 1.f);
             gDX.vertex3fv((v_scale - u_scale).mV);

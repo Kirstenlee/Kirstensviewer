@@ -300,7 +300,6 @@ public:
 
     inline void freeBuffer();
     inline void assignBuffer(char* bufferp, S32 size);
-    void        dump();
 
 protected:
     void writeIndentedName(const char *name);

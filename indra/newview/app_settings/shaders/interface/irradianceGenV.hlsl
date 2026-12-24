@@ -48,8 +48,8 @@ VSOutput main(VSInput IN)
     // disabled for this pass so 0.0 is otherwise arbitrary.
     OUT.position = float4(IN.position.xy, 0.0, 1.0);
 
-    // The quad's [-1,1] position is the texel's (x, y) on the face. The
-    // negative-height viewport at the C++ call sites supplies the row flip.
+    // The quad's [-1,1] position is the texel's (x, y) on the face.
+    // cubeFaceGenDir() applies the row flip (RenderCubeConvFlipY).
     OUT.vary_dir = cubeFaceGenDir(cubeFace, IN.position.x, IN.position.y);
 
     return OUT;

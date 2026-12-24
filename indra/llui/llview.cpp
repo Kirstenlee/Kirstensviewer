@@ -37,7 +37,7 @@
  // Boost.Bind placeholders for C++20 compatibility
 using namespace boost::placeholders;
 
-#include "llrender.h"
+#include "DXRender.h"
 #include "llevent.h"
 #include "llfocusmgr.h"
 #include "llrect.h"
@@ -67,9 +67,7 @@ bool	LLView::sDebugCamera = false;
 bool	LLView::sIsRectDirty = false;
 LLRect	LLView::sDirtyRect;
 bool	LLView::sDebugRectsShowNames = true;
-bool	LLView::sDebugKeys = false;
-bool	LLView::sDebugMouseHandling = false;
-std::string LLView::sMouseHandlerMessage;
+// [S24] Debug Keys / Debug Mouse Events tracing removed: it only fed LL_INFOS.
 bool    LLView::sForceReshape = false;
 bool    LLView::sDrawOffscreen = false;
 std::set<LLView*> LLView::sPreviewHighlightedElements;
@@ -724,14 +722,6 @@ bool LLView::visibleEnabledAndContains(S32 local_x, S32 local_y)
 		&& getEnabled();
 }
 
-// This is NOT event recording related
-void LLView::logMouseEvent()
-{
-	if (sDebugMouseHandling)
-	{
-		sMouseHandlerMessage = std::string("/") + mName + sMouseHandlerMessage;
-	}
-}
 
 template <typename METHOD, typename CHARTYPE>
 LLView* LLView::childrenHandleCharEvent(std::string_view desc, const METHOD& method,
@@ -743,10 +733,6 @@ LLView* LLView::childrenHandleCharEvent(std::string_view desc, const METHOD& met
 		{
             if ((viewp->*method)(c, mask, true))
 			{
-				if (LLView::sDebugKeys)
-				{
-					LL_INFOS() << desc << " handled by " << viewp->getName() << LL_ENDL;
-				}
 				return viewp;
 			}
 		}
@@ -776,10 +762,7 @@ LLView* LLView::childrenHandleMouseEvent(const METHOD& method, S32 x, S32 y, XDA
 
 			LLViewerEventRecorder::instance().updateMouseEventInfo(x,y,-55,-55,getPathname()); 
 
-			// This is NOT event recording related
-			viewp->logMouseEvent();
-
-			return viewp;
+						return viewp;
 		}
 	}
 	return NULL;
@@ -801,8 +784,6 @@ LLView* LLView::childrenHandleToolTip(S32 x, S32 y, MASK mask)
 		if (viewp->handleToolTip(local_x, local_y, mask) 
 			|| viewp->blockMouseEvent(local_x, local_y))
 		{
-			// This is NOT event recording related
-			viewp->logMouseEvent();
 			return viewp;
 		}
 	}
@@ -860,8 +841,6 @@ LLView* LLView::childrenHandleHover(S32 x, S32 y, MASK mask)
 		if (viewp->handleHover(local_x, local_y, mask)
 			|| viewp->blockMouseEvent(local_x, local_y))
 		{
-			// This is NOT event recording related
-			viewp->logMouseEvent();
 			return viewp;
 		}
 	}
@@ -922,7 +901,7 @@ const std::string LLView::getToolTip() const
             const std::string& name = getName();
             std::string tooltip = llformat("Name: \"%s\"", name.c_str());
 
-            if (const LLFontDX* font = getFont())
+            if (const DXFont* font = getFont())
             {
                 tooltip += llformat("\nFont: %s (%s)",
                     font->getFontDesc().getName().c_str(),
@@ -1064,10 +1043,6 @@ bool LLView::handleUnicodeChar(llwchar uni_char, bool called_from_parent)
 		if (!handled)
 		{
 			handled = handleUnicodeCharHere(uni_char);
-			if (handled && LLView::sDebugKeys)
-			{
-                LL_INFOS() << "Unicode key " << wchar_utf8_preview(uni_char) << " is handled by " << getName() << LL_ENDL;
-			}
 		}
 	}
 
@@ -1318,7 +1293,7 @@ void LLView::drawDebugRect()
 	LLUI::pushMatrix();
 	{
 		// drawing solids requires texturing be disabled
-		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
 		if (getUseBoundingRect())
 		{
@@ -1348,7 +1323,7 @@ void LLView::drawDebugRect()
 
 		gDX.color4fv( border_color.mV );
 
-		gDX.begin(LLRender::LINES);
+		gDX.begin(DXRender::LINES);
 			gDX.vertex2i(0, debug_rect.getHeight() - 1);
 			gDX.vertex2i(0, 0);
 
@@ -1387,8 +1362,8 @@ void LLView::drawDebugRect()
 
 			std::string debug_text = llformat("%s (%d x %d)", getName().c_str(),
 										debug_rect.getWidth(), debug_rect.getHeight());
-			LLFontDX::getFontSansSerifSmall()->renderUTF8(debug_text, 0, (F32)x, (F32)y, border_color,
-					LLFontDX::HCENTER, LLFontDX::BASELINE, LLFontDX::NORMAL, LLFontDX::NO_SHADOW);
+			DXFont::getFontSansSerifSmall()->renderUTF8(debug_text, 0, (F32)x, (F32)y, border_color,
+					DXFont::HCENTER, DXFont::BASELINE, DXFont::NORMAL, DXFont::NO_SHADOW);
 		}
 	}
 	LLUI::popMatrix();
@@ -1403,7 +1378,7 @@ void LLView::drawChild(LLView* childp, S32 x_offset, S32 y_offset, bool force_dr
 		if ((childp->getVisible() && childp->getRect().isValid()) 
 			|| force_draw)
 		{
-			gDX.matrixMode(LLRender::MM_MODELVIEW);
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
 			LLUI::pushMatrix();
 			{
 				LLUI::translate((F32)childp->getRect().mLeft + x_offset, (F32)childp->getRect().mBottom + y_offset);
@@ -2427,15 +2402,15 @@ void LLView::parseFollowsFlags(const LLView::Params& params)
 
 
 // static
-//LLFontDX::HAlign LLView::selectFontHAlign(LLXMLNodePtr node)
+//DXFont::HAlign LLView::selectFontHAlign(LLXMLNodePtr node)
 //{
-//	LLFontDX::HAlign gl_hfont_align = LLFontDX::LEFT;
+//	DXFont::HAlign gl_hfont_align = DXFont::LEFT;
 //
 //	if (node->hasAttribute("halign"))
 //	{
 //		std::string horizontal_align_name;
 //		node->getAttributeString("halign", horizontal_align_name);
-//		gl_hfont_align = LLFontDX::hAlignFromName(horizontal_align_name);
+//		gl_hfont_align = DXFont::hAlignFromName(horizontal_align_name);
 //	}
 //	return gl_hfont_align;
 //}

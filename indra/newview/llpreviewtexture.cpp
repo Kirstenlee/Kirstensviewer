@@ -219,7 +219,7 @@ void LLPreviewTexture::draw()
     if (!isMinimized())
     {
         DXUIDefault gls_ui;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         const LLRect& border = mClientRect;
         LLRect interior = mClientRect;
@@ -259,12 +259,12 @@ void LLPreviewTexture::draw()
 
             if( mLoadingFullImage )
             {
-                LLFontDX::getFontSansSerif()->renderUTF8(LLTrans::getString("Receiving"), 0,
+                DXFont::getFontSansSerif()->renderUTF8(LLTrans::getString("Receiving"), 0,
                     interior.mLeft + 4,
                     interior.mBottom + 4,
-                    LLColor4::white, LLFontDX::LEFT, LLFontDX::BOTTOM,
-                    LLFontDX::NORMAL,
-                    LLFontDX::DROP_SHADOW);
+                    LLColor4::white, DXFont::LEFT, DXFont::BOTTOM,
+                    DXFont::NORMAL,
+                    DXFont::DROP_SHADOW);
 
                 F32 data_progress = mImage->getDownloadProgress() ;
 
@@ -296,12 +296,12 @@ void LLPreviewTexture::draw()
             else
             if( !mSavedFileTimer.hasExpired() )
             {
-                LLFontDX::getFontSansSerif()->renderUTF8(LLTrans::getString("FileSaved"), 0,
+                DXFont::getFontSansSerif()->renderUTF8(LLTrans::getString("FileSaved"), 0,
                     interior.mLeft + 4,
                     interior.mBottom + 4,
-                    LLColor4::white, LLFontDX::LEFT, LLFontDX::BOTTOM,
-                    LLFontDX::NORMAL,
-                    LLFontDX::DROP_SHADOW);
+                    LLColor4::white, DXFont::LEFT, DXFont::BOTTOM,
+                    DXFont::NORMAL,
+                    DXFont::DROP_SHADOW);
             }
         }
     }

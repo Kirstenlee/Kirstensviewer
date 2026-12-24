@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_stand_stop_flying"><button name="stand_btn" label="Opstaan" tool_tip="Klik hier om op te staan." /><button name="stop_fly_btn" label="Stop vliegen" tool_tip="Stoppen met vliegen" /></panel>

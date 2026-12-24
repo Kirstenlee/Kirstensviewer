@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gestures" label="Plaatsen" title="S24 Gebaren"><floater.string name="loading">Laden...</floater.string><floater.string name="playing">(Speelt)</floater.string><floater.string name="copy_name">Kopie van [COPY_NAME]</floater.string><menu_button name="gear_btn" tool_tip="Meer opties" /></floater>

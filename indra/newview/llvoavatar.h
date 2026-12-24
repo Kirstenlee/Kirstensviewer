@@ -314,7 +314,7 @@ public:
     static void     invalidateNameTag(const LLUUID& agent_id);
     // force all name tags to rebuild, useful when display names turned on/off
     static void     invalidateNameTags();
-    void            addNameTagLine(const std::string& line, const LLColor4& color, S32 style, const LLFontDX* font, const bool use_ellipses = false);
+    void            addNameTagLine(const std::string& line, const LLColor4& color, S32 style, const DXFont* font, const bool use_ellipses = false);
     void            idleUpdateRenderComplexity();
     void            idleUpdateDebugInfo();
     void            accountRenderComplexityForObject(LLViewerObject *attached_object,
@@ -572,7 +572,6 @@ public:
     virtual void renderJoints();
     static void deleteCachedImages(bool clearAll=true);
     static void destroyDX();
-    static void restoreDX();
     S32         mSpecialRenderMode; // special lighting
 
 private:
@@ -594,7 +593,7 @@ private:
 
     // S24: D3D11 has no single "elapsed time" query - a disjoint query (frequency + validity)
     // brackets a pair of plain timestamp queries instead (timestamps only support End(), never
-    // Begin()). Mirrors LLHLSLShader's own mDXProfileQueries (llrender/llhlslshader.h/.cpp)
+    // Begin()). Mirrors DXShaderProgram's own mDXProfileQueries (shaders/DXShaderProgram.h/.cpp)
     // exactly, but as this avatar's OWN instance rather than reusing gDebugProgram's shared one:
     // this profile can stay pending across several frames (see readProfileQuery()'s retry loop),
     // and gDebugProgram is also used for the separate, synchronous per-attachment profiling path

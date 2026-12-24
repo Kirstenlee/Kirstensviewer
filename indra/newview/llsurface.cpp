@@ -41,7 +41,6 @@
 #include "llviewertexture.h"
 #include "llsurfacepatch.h"
 #include "llvowater.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewerregion.h"
 #include "dxdrawpoolterrain.h"

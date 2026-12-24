@@ -64,7 +64,7 @@
                     valign="top"
                     top_pad="40"
                     name="txt_environment_disabled"
-                    text_color="white">
+                    text_color="UiTextBright">
                 ...
             </text>
         </layout_panel>
@@ -99,7 +99,7 @@
                             <text follows="top|left"
                                     font="SansSerif"
                                     halign="left"
-                                    text_color="white"
+                                    text_color="UiTextBright"
                                     left="5"
                                     top="2">Select Environment</text>
                             <button
@@ -110,7 +110,7 @@
                                     height="23"
                                     label="[USEDEFAULT]"
                                     width="120"
-                                    name="btn_usedefault"/>
+                                    name="btn_usedefault" role="caution"/>
                             <button
                                     follows="top|left"
                                     top_pad="5"
@@ -148,7 +148,7 @@
                                     font="SansSerif"
                                     follows="top|left|right"
                                     halign="left"
-                                    text_color="white"
+                                    text_color="UiTextBright"
                                     left="5"
                                     top="2">Day Settings</text>
                             <text
@@ -382,7 +382,7 @@
                     <text follows="top|left"
                                 font="SansSerif"
                                 halign="left"
-                                text_color="white"
+                                text_color="UiTextBright"
                                 left="5"
                                 top="2">Sky Altitudes</text>
                     <!-- Divider icons also should be under slider to not interfer with clicks-->
@@ -563,7 +563,7 @@
                             right="-10"
                             top_pad="4"
                             tool_tip="Reset to default altitudes"
-                            name="btn_rst_altitudes" />
+                            name="btn_rst_altitudes" role="caution" />
                 </layout_panel>
             </layout_stack>        
         </layout_panel>
@@ -594,7 +594,7 @@
                     <text follows="top|left"
                             font="SansSerif"
                             halign="left"
-                            text_color="white"
+                            text_color="UiTextBright"
                             top="2">Current Environment</text>
                     <radio_group
                             height="90"
@@ -671,7 +671,7 @@
                             font="SansSerif"
                             follows="top|left|right"
                             halign="left"
-                            text_color="white"
+                            text_color="UiTextBright"
                             top="2">Day Settings</text>
                     <text
                             type="string"
@@ -769,7 +769,7 @@
                 <text follows="top|left"
                         font="SansSerif"
                         halign="left"
-                        text_color="white"
+                        text_color="UiTextBright"
                         top="2">Sky Altitudes</text>
                 <multi_slider
                         decimal_digits="0"

@@ -26,6 +26,7 @@
  */
  
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 #include <iostream>
 #include <fstream>
 
@@ -47,22 +48,21 @@
 #include "llviewerregion.h"
 #include "llversioninfo.h"
 #include "llweb.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvprogramcheck.h"
 #include "kvuidraw.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
 #include "lltimer.h"
 #include "llui.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "llview.h"
 #include "llviewerwindow.h"
 
 // Linden library includes
 #include "llaudioengine.h"
 #include "llbutton.h"
-#include "llglheaders.h"
 #include "llfloater.h"
 #include "llfloaterreg.h"
 #include "llimagej2c.h"
@@ -462,12 +462,12 @@ namespace
     const kvtheme::Themed kBg(0.020f, 0.027f, 0.039f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.060f, 0.085f, 1.f);
     const kvtheme::Themed kGlass(0.043f, 0.071f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
-    const LLColor4 kMute(0.38f, 0.43f, 0.50f, 1.f);
-    const LLColor4 kGood(0.31f, 0.89f, 0.64f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kCrit(1.f, 0.365f, 0.424f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kCrit = kvpalette::tone(kvpalette::T_BAD);
 
     constexpr S32 kPad = 10;
     constexpr S32 kGap = 8;
@@ -511,7 +511,7 @@ namespace
     };
 
     // a paragraph wrapped to a width in pixels
-    std::vector<std::string> wrapText(const LLFontDX* font, const std::string& text, S32 max_w)
+    std::vector<std::string> wrapText(const DXFont* font, const std::string& text, S32 max_w)
     {
         std::vector<std::string> lines;
         std::string line;
@@ -594,7 +594,7 @@ namespace
     AboutMetrics aboutMetrics(S32 width)
     {
         AboutMetrics m;
-        m.lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+        m.lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
         m.toolbar_h = m.lh + 12;
         m.inner = width - 2 * kPad - 32;
         m.vers_cols = m.inner >= 400 ? 4 : 2;
@@ -686,9 +686,12 @@ const Hit* KVAboutView::hitAt(S32 x, S32 y) const
 
 void KVAboutView::drawChip(const LLRect& r, const std::string& label, bool on, bool hover)
 {
-    dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover ? withAlpha(mA, 0.20f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on || hover ? withAlpha(mA, 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, true, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover ? withAlpha(mA, 0.20f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on || hover ? withAlpha(mA, 0.7f) : kvpalette::veil(0.14f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // shows a text field at area when that is fully inside clip, else hides it
@@ -715,16 +718,16 @@ void KVAboutView::placeEditor(LLLineEditor* editor, const LLRect& area, const LL
 // along the bottom the links to the project page and the copyright. It is always the same size and in the same place.
 S32 KVAboutView::drawHero(LLFloaterAbout& about, S32 y, S32 width, const AboutMetrics& M)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* huge = LLFontDX::getFontSansSerifHuge();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* huge = DXFont::getFontSansSerifHuge();
     const S32 lh = mLh;
 
     const LLRect box(kPad, y, width - kPad, y - M.hero_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kvui::glassFill(kGlass), true);
     // a soft wash of the two accent colours in opposite corners
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     gDX.color4f(mA.mV[0], mA.mV[1], mA.mV[2], 0.16f); gDX.vertex2f((F32)box.mLeft, (F32)box.mTop);
     gDX.color4f(mA.mV[0], mA.mV[1], mA.mV[2], 0.f); gDX.vertex2f((F32)box.mLeft + box.getWidth() * 0.6f, (F32)box.mTop);
     gDX.color4f(mA.mV[0], mA.mV[1], mA.mV[2], 0.f); gDX.vertex2f((F32)box.mLeft, (F32)box.mTop - M.hero_h * 0.7f);
@@ -744,12 +747,12 @@ S32 KVAboutView::drawHero(LLFloaterAbout& about, S32 y, S32 width, const AboutMe
         fillChamfer(LLRect(mark.mLeft - 3, mark.mTop + 3, mark.mRight + 3, mark.mBottom - 3), 12, withAlpha(mA, 0.10f), withAlpha(mA, 0.10f));
         fillChamfer(mark, 10, withAlpha(mA, 0.40f), withAlpha(mB, 0.20f));
         outlineChamfer(mark, 10, withAlpha(mA, 0.75f));
-        addText(mText, "S24", bold, (mark.mLeft + mark.mRight) / 2, (mark.mTop + mark.mBottom) / 2, LLColor4(1.f, 1.f, 1.f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, "S24", bold, (mark.mLeft + mark.mRight) / 2, (mark.mTop + mark.mBottom) / 2, LLColor4(1.f, 1.f, 1.f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
 
         const LLVersionInfo& version = LLVersionInfo::instance();
         const S32 nx = mark.mRight + 16;
         addText(mText, fitText(huge, "Kirstens S24", x1 - nx), huge, nx, ty - 2, kText);
-        const std::string code = std::string("S24(8)  \xC2\xB7  ") + version.getCodename();
+        const std::string code = std::string("S24(9)  \xC2\xB7  ") + version.getCodename();
         addText(mText, fitText(sm, code, x1 - nx), sm, nx, ty - 2 - mHugeH - 2, mA);
     }
     ty -= 56 + 12;
@@ -780,7 +783,7 @@ S32 KVAboutView::drawHero(LLFloaterAbout& about, S32 y, S32 width, const AboutMe
 
         const F64 elapsed = (F64)LLTimer::getElapsedSeconds() - about.openedAt();
         const F32 reveal = (F32)std::clamp((elapsed - 0.25) / 2.0, 0.0, 1.0);
-        LLUIImage* sig = LLUI::getUIImage("kv_signature.png");
+        DXUIImage* sig = LLUI::getUIImage("kv_signature.png");
         const S32 slot_w = x1 - (x0 + sm->getWidth("brought to you by Kirstenlee") + 20);
         if (sig && sig->getWidth() > 0 && sig->getHeight() > 0)
         {
@@ -796,11 +799,11 @@ S32 KVAboutView::drawHero(LLFloaterAbout& about, S32 y, S32 width, const AboutMe
             sig->draw(sx + 1, sy, sw, sh, withAlpha(mA, 0.30f));
             sig->draw(sx, sy - 1, sw, sh, withAlpha(mA, 0.30f));
             sig->draw(sx, sy + 1, sw, sh, withAlpha(mA, 0.30f));
-            sig->draw(sx, sy, sw, sh, LLColor4(1.f, 1.f, 1.f, 1.f));
+            sig->draw(sx, sy, sw, sh, kvpalette::light() ? kvpalette::tone(kvpalette::T_TEXT) : LLColor4(1.f, 1.f, 1.f, 1.f));
         }
         else
         {
-            addText(mText, "KLCinquetti", huge, x1, ty - M.by_h / 2 - mHugeH / 2, kText, LLFontDX::RIGHT);
+            addText(mText, "KLCinquetti", huge, x1, ty - M.by_h / 2 - mHugeH / 2, kText, DXFont::RIGHT);
         }
         ty -= M.by_h + 4;
 
@@ -808,7 +811,7 @@ S32 KVAboutView::drawHero(LLFloaterAbout& about, S32 y, S32 width, const AboutMe
         const S32 lw = (S32)((F32)(x1 - x0) * reveal);
         if (lw > 1)
         {
-            gDX.begin(LLRender::TRIANGLE_STRIP);
+            gDX.begin(DXRender::TRIANGLE_STRIP);
             gDX.color4f(mA.mV[0], mA.mV[1], mA.mV[2], 0.f); gDX.vertex2f((F32)x0, (F32)ty); gDX.vertex2f((F32)x0, (F32)ty - 2.f);
             gDX.color4fv(mA.mV); gDX.vertex2f((F32)x0 + lw * 0.3f, (F32)ty); gDX.vertex2f((F32)x0 + lw * 0.3f, (F32)ty - 2.f);
             gDX.color4fv(mB.mV); gDX.vertex2f((F32)x0 + lw * 0.8f, (F32)ty); gDX.vertex2f((F32)x0 + lw * 0.8f, (F32)ty - 2.f);
@@ -835,7 +838,7 @@ S32 KVAboutView::drawHero(LLFloaterAbout& about, S32 y, S32 width, const AboutMe
             x += w + 6;
         }
         const std::string copyright = "\xC2\xA9 2008\xE2\x80\x93" "2026 Kirstenlee Cinquetti";
-        addText(mText, fitText(sm, copyright, x1 - (x + 8)), sm, x1, ty - M.links_h / 2, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, copyright, x1 - (x + 8)), sm, x1, ty - M.links_h / 2, kDim, DXFont::RIGHT, DXFont::VCENTER);
     }
     return y - M.hero_h - kGap;
 }
@@ -847,7 +850,7 @@ S32 KVAboutView::drawHero(LLFloaterAbout& about, S32 y, S32 width, const AboutMe
 // [S24] one button for each section; the open one is lit and joined to the panel under it
 void KVAboutView::drawTabs(S32 y, S32 width, const AboutMetrics& M, S32 active)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 avail = width - 2 * kPad;
     const S32 w = (avail - (kSectionCount - 1) * 6) / kSectionCount;
     for (S32 i = 0; i < kSectionCount; ++i)
@@ -858,7 +861,7 @@ void KVAboutView::drawTabs(S32 y, S32 width, const AboutMetrics& M, S32 active)
         const bool hover = over(r);
         fillChamfer(r, 4, withAlpha(on ? mA : kDim, on ? 0.30f : (hover ? 0.24f : 0.14f)), withAlpha(on ? mA : kDim, on ? 0.10f : 0.05f));
         outlineChamfer(r, 4, withAlpha(on ? mA : kDim, on ? 0.9f : (hover ? 0.6f : 0.30f)));
-        addText(mText, fitText(sm, kSectionNames[i], w - 30), sm, r.mLeft + 12, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, kSectionNames[i], w - 30), sm, r.mLeft + 12, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
         // a small arrow: down when closed, up when open
         const S32 ax = r.mRight - 14;
         const S32 ay = (r.mTop + r.mBottom) / 2;
@@ -875,8 +878,8 @@ void KVAboutView::drawTabs(S32 y, S32 width, const AboutMetrics& M, S32 active)
 // the panel under the buttons: a fixed rectangle, with the chosen section inside it
 void KVAboutView::drawPanel(LLFloaterAbout& about, const LLRect& panel, S32 active)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(panel, kvui::glassFill(kGlass), true);
     dx_rect_2d(panel, withAlpha(mA, active >= 0 ? 0.30f : 0.16f), false);
     mPanelArea = panel;
@@ -891,7 +894,7 @@ void KVAboutView::drawPanel(LLFloaterAbout& about, const LLRect& panel, S32 acti
     {
         mPanelContentH = 0;
         placeEditor(about.licenceFilter(), LLRect(), LLRect());
-        addText(mText, "Choose a section above", sm, (panel.mLeft + panel.mRight) / 2, (panel.mTop + panel.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, "Choose a section above", sm, (panel.mLeft + panel.mRight) / 2, (panel.mTop + panel.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
         return;
     }
 
@@ -924,7 +927,7 @@ void KVAboutView::drawPanel(LLFloaterAbout& about, const LLRect& panel, S32 acti
 // [S24] this installation: the viewer's own information as a grid, and a button that copies all of it
 S32 KVAboutView::drawInstallation(LLFloaterAbout& about, const LLRect& panel, S32 scroll)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     // the copy button is pinned in a strip at the bottom of the panel; only what is above it scrolls and is clipped
     const S32 fh = mLh + 22;
     const LLRect clip_rect(panel.mLeft + 1, panel.mTop - 1, panel.mRight - 1, panel.mBottom + fh + 1);
@@ -961,7 +964,7 @@ S32 KVAboutView::drawInstallation(LLFloaterAbout& about, const LLRect& panel, S3
 
     // the strip at the bottom: a rule, the copy button and a note when it has copied
     const S32 rule_y = panel.mBottom + fh;
-    dx_line_2d(panel.mLeft + 1, rule_y, panel.mRight - 1, rule_y, LLColor4(1.f, 1.f, 1.f, 0.08f));
+    dx_line_2d(panel.mLeft + 1, rule_y, panel.mRight - 1, rule_y, kvpalette::veil(0.08f));
     const S32 h = mLh + 10;
     const std::string label = "Copy system information";
     const S32 w = sm->getWidth(label) + 24;
@@ -973,7 +976,7 @@ S32 KVAboutView::drawInstallation(LLFloaterAbout& about, const LLRect& panel, S3
     mHits.push_back(hit);
     if ((F64)LLTimer::getElapsedSeconds() < mToastUntil && mToast != "Hash copied")
     {
-        addText(mText, mToast, sm, panel.mRight - 14, copy.mTop - h / 2, kGood, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, mToast, sm, panel.mRight - 14, copy.mTop - h / 2, kGood, DXFont::RIGHT, DXFont::VCENTER);
     }
     return content;
 }
@@ -981,8 +984,8 @@ S32 KVAboutView::drawInstallation(LLFloaterAbout& about, const LLRect& panel, S3
 // [S24] the program's digital signature: the badge, the certificate's details, and the SHA-256 with its progress bar
 S32 KVAboutView::drawSignature(LLFloaterAbout& about, const LLRect& panel, S32 scroll)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     // the copy button is pinned in a strip at the bottom of the panel; only what is above it scrolls and is clipped
     const S32 fh = mLh + 22;
     const LLRect clip_rect(panel.mLeft + 1, panel.mTop - 1, panel.mRight - 1, panel.mBottom + fh + 1);
@@ -1037,7 +1040,7 @@ S32 KVAboutView::drawSignature(LLFloaterAbout& about, const LLRect& panel, S32 s
         dx_rect_2d(b, withAlpha(badge_color, 0.10f), true);
         dx_rect_2d(b, withAlpha(badge_color, 0.7f), false);
         fillCircle((F32)b.mLeft + 11.f, (F32)(b.mTop + b.mBottom) * 0.5f, 3.5f, badge_color);
-        addText(mPanelText, badge, bold, b.mLeft + 21, (b.mTop + b.mBottom) / 2, badge_color, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mPanelText, badge, bold, b.mLeft + 21, (b.mTop + b.mBottom) / 2, badge_color, DXFont::LEFT, DXFont::VCENTER);
     }
     ty -= mLh + 8 + 8;
 
@@ -1058,7 +1061,7 @@ S32 KVAboutView::drawSignature(LLFloaterAbout& about, const LLRect& panel, S32 s
     const S32 hash_lines = 2;
     const LLRect hash_box(x0, ty, x1, ty - (hash_lines * mLh + 12));
     dx_rect_2d(hash_box, kvtheme::themed(LLColor4(0.02f, 0.035f, 0.06f, 0.75f)), true);
-    dx_rect_2d(hash_box, LLColor4(1.f, 1.f, 1.f, 0.08f), false);
+    dx_rect_2d(hash_box, kvpalette::veil(0.08f), false);
     if (!p.sha256.empty())
     {
         std::string grouped;
@@ -1077,11 +1080,11 @@ S32 KVAboutView::drawSignature(LLFloaterAbout& about, const LLRect& panel, S32 s
     }
     ty -= hash_lines * mLh + 12 + 6;
     const LLRect bar(x0, ty, x1, ty - 3);
-    dx_rect_2d(bar, LLColor4(1.f, 1.f, 1.f, 0.08f), true);
+    dx_rect_2d(bar, kvpalette::veil(0.08f), true);
     if (p.hashProgress > 0.f)
     {
         const S32 fw = std::max(1, (S32)(p.hashProgress * (F32)bar.getWidth()));
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(mA.mV); gDX.vertex2f((F32)bar.mLeft, (F32)bar.mTop); gDX.vertex2f((F32)bar.mLeft, (F32)bar.mBottom);
         gDX.color4fv(mB.mV); gDX.vertex2f((F32)(bar.mLeft + fw), (F32)bar.mTop); gDX.vertex2f((F32)(bar.mLeft + fw), (F32)bar.mBottom);
         gDX.end();
@@ -1093,7 +1096,7 @@ S32 KVAboutView::drawSignature(LLFloaterAbout& about, const LLRect& panel, S32 s
 
     // the strip at the bottom: a rule, the copy button and a note when it has copied
     const S32 rule_y = panel.mBottom + fh;
-    dx_line_2d(panel.mLeft + 1, rule_y, panel.mRight - 1, rule_y, LLColor4(1.f, 1.f, 1.f, 0.08f));
+    dx_line_2d(panel.mLeft + 1, rule_y, panel.mRight - 1, rule_y, kvpalette::veil(0.08f));
     const S32 h = mLh + 10;
     const std::string label = "Copy hash";
     const S32 w = sm->getWidth(label) + 24;
@@ -1108,7 +1111,7 @@ S32 KVAboutView::drawSignature(LLFloaterAbout& about, const LLRect& panel, S32 s
     }
     if ((F64)LLTimer::getElapsedSeconds() < mToastUntil && mToast == "Hash copied")
     {
-        addText(mText, mToast, sm, x1, copy.mTop - h / 2, kGood, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, mToast, sm, x1, copy.mTop - h / 2, kGood, DXFont::RIGHT, DXFont::VCENTER);
     }
     return content;
 }
@@ -1117,8 +1120,8 @@ S32 KVAboutView::drawSignature(LLFloaterAbout& about, const LLRect& panel, S32 s
 // scrolls under them
 S32 KVAboutView::drawLicences(LLFloaterAbout& about, const LLRect& panel, S32 scroll)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 x0 = panel.mLeft + 14;
     const S32 x1 = panel.mRight - 14;
 
@@ -1161,10 +1164,10 @@ S32 KVAboutView::drawLicences(LLFloaterAbout& about, const LLRect& panel, S32 sc
     mPanelScroll[2] = std::clamp(mPanelScroll[2], 0, std::max(0, content - visible));
     {
         LLLocalClipRect list_clip(list);
-        dx_line_2d(list.mLeft, list.mTop, list.mRight, list.mTop, LLColor4(1.f, 1.f, 1.f, 0.08f));
+        dx_line_2d(list.mLeft, list.mTop, list.mRight, list.mTop, kvpalette::veil(0.08f));
         if (shown.empty())
         {
-            addText(mPanelText, "No component matches the filter", sm, (list.mLeft + list.mRight) / 2, list.mTop - 16, kMute, LLFontDX::HCENTER);
+            addText(mPanelText, "No component matches the filter", sm, (list.mLeft + list.mRight) / 2, list.mTop - 16, kMute, DXFont::HCENTER);
         }
         S32 ry = list.mTop + mPanelScroll[2];
         for (const LicenceRow* r : shown)
@@ -1172,14 +1175,14 @@ S32 KVAboutView::drawLicences(LLFloaterAbout& about, const LLRect& panel, S32 sc
             const LLRect row(list.mLeft, ry, list.mRight, ry - row_h);
             ry -= row_h;
             if (row.mTop < list.mBottom || row.mBottom > list.mTop) { continue; }
-            dx_line_2d(row.mLeft, row.mBottom, row.mRight, row.mBottom, LLColor4(1.f, 1.f, 1.f, 0.06f));
+            dx_line_2d(row.mLeft, row.mBottom, row.mRight, row.mBottom, kvpalette::veil(0.06f));
             const S32 tag_w = sm->getWidth(r->tag) + 14;
             addText(mPanelText, r->name, bold, row.mLeft + 13, row.mTop - 5, kText);
             addText(mPanelText, fitText(sm, r->notice, row.getWidth() - 26 - tag_w - 8), sm, row.mLeft + 13, row.mTop - 5 - mLh - 1, kMute);
             const LLRect tag(row.mRight - 14 - tag_w, row.mTop - 6, row.mRight - 14, row.mTop - 6 - (mLh + 4));
             dx_rect_2d(tag, withAlpha(mB, 0.10f), true);
             dx_rect_2d(tag, withAlpha(mB, 0.5f), false);
-            addText(mPanelText, r->tag, sm, (tag.mLeft + tag.mRight) / 2, (tag.mTop + tag.mBottom) / 2, mB, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(mPanelText, r->tag, sm, (tag.mLeft + tag.mRight) / 2, (tag.mTop + tag.mBottom) / 2, mB, DXFont::HCENTER, DXFont::VCENTER);
         }
         flushText(mPanelText);
     }
@@ -1196,7 +1199,7 @@ S32 KVAboutView::drawLicences(LLFloaterAbout& about, const LLRect& panel, S32 sc
 
 void KVAboutView::drawFoot(S32 y, S32 width, const AboutMetrics& M)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 x1 = width - kPad;
     const std::string link = "sourceforge.net/projects/kirstensviewers";
     const S32 lw = sm->getWidth(link) + 22;
@@ -1207,7 +1210,7 @@ void KVAboutView::drawFoot(S32 y, S32 width, const AboutMetrics& M)
     hit.kind = HIT_LINK;
     hit.arg = 0;
     mHits.push_back(hit);
-    addText(mText, fitText(sm, "Free and open source software", r.mLeft - kPad - 12), sm, kPad + 2, y - M.foot_h / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, "Free and open source software", r.mLeft - kPad - 12), sm, kPad + 2, y - M.foot_h / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
 }
 
 // +--------------------------------------------------------------------------+
@@ -1223,18 +1226,17 @@ void KVAboutView::draw()
         return;
     }
 
-    static LLCachedControl<S32> theme_pref(gSavedSettings, "KVAboutTheme", 0);
     static LLCachedControl<S32> section_pref(gSavedSettings, "KVAboutSection", -1);
-    const S32 theme_ix = std::clamp((S32)theme_pref, 0, kThemeCount - 1);
+    const S32 theme_ix = kvui::windowTheme(this);
     const S32 active = std::clamp((S32)section_pref, -1, kSectionCount - 1);
     themeColors(theme_ix, mA, mB);
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const AboutMetrics M = aboutMetrics(getLocalRect().getWidth());
     mLh = M.lh;
-    mBigH = LLFontDX::getFontSansSerifBig()->getLineHeight();
-    mHugeH = LLFontDX::getFontSansSerifHuge()->getLineHeight();
+    mBigH = DXFont::getFontSansSerifBig()->getLineHeight();
+    mHugeH = DXFont::getFontSansSerifHuge()->getLineHeight();
     mToolbarH = M.toolbar_h;
 
     const LLRect rect = getLocalRect();
@@ -1244,7 +1246,7 @@ void KVAboutView::draw()
     mHits.clear();
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     // everything is placed from the top, at fixed sizes: nothing here scrolls except inside the panel
@@ -1274,12 +1276,12 @@ void KVAboutView::draw()
     // toolbar on top
     {
         const LLRect bar(0, H, W, H - M.toolbar_h);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(bar, kvui::glassFill(kBar), true);
         dx_line_2d(0, H - M.toolbar_h, W, H - M.toolbar_h, withAlpha(mA, 0.35f));
         const std::string theme_label = std::string("DISP: ") + themeName(theme_ix);
         const S32 tw = sm->getWidth(theme_label) + 16;
-        addText(mText, "S24 About", bold, kPad, H - M.toolbar_h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, "S24 About", bold, kPad, H - M.toolbar_h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         const LLRect r(W - kPad - tw, H - 5, W - kPad, H - M.toolbar_h + 5);
         drawChip(r, theme_label, false, over(r));
         Hit hit;
@@ -1304,7 +1306,7 @@ bool KVAboutView::handleMouseDown(S32 x, S32 y, MASK mask)
     switch (h->kind)
     {
     case HIT_THEME:
-        gSavedSettings.setS32("KVAboutTheme", (gSavedSettings.getS32("KVAboutTheme") + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     case HIT_TAB:
         // the button of the open section closes it

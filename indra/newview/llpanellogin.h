@@ -37,7 +37,7 @@ class LLComboBox;
 class LLLayoutPanel;
 class LLLayoutStack;
 class LLTextBox;
-class LLUIImage;
+class DXUIImage;
 class LLPanelLoginListener;
 class LLSLURL;
 class LLCredential;

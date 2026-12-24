@@ -244,7 +244,7 @@ bool LLNameListCtrl::handleToolTip(S32 x, S32 y, MASK mask)
                 localRectToScreen(cell_rect, &sticky_rect);
 
                 // Spawn at right side of cell
-                LLPointer<LLUIImage> icon = LLUI::getUIImage(mHoverIconName);
+                LLPointer<DXUIImage> icon = LLUI::getUIImage(mHoverIconName);
                 S32 screenX = sticky_rect.mRight - info_icon_size;
                 S32 screenY = sticky_rect.mTop - (sticky_rect.getHeight() - icon->getHeight()) / 2;
                 LLCoordYUp pos(screenX, screenY);

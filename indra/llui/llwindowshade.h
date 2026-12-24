@@ -29,7 +29,7 @@
 
 #include "lluictrl.h"
 #include "llnotifications.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 class LLLayoutPanel;
 class LLTextBox;
@@ -39,7 +39,7 @@ class LLWindowShade : public LLUICtrl
 public:
 	struct Params : public LLInitParam::Block<Params, LLUICtrl::Params>
 	{
-		Optional<LLUIImage*>			bg_image;
+		Optional<DXUIImage*>			bg_image;
 		Optional<LLUIColor>				text_color,
 										shade_color;
 		Optional<bool>					modal,
@@ -54,7 +54,7 @@ public:
 	
 	bool isShown() const;
 
-	void setBackgroundImage(LLUIImage* image);
+	void setBackgroundImage(DXUIImage* image);
 	void setTextColor(LLColor4 color);
 	void setCanClose(bool can_close);
 

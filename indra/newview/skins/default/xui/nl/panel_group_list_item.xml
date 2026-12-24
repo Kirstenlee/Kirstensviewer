@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="group_list_item"><text name="group_name" value="Onbekend" /><button name="notices_btn" tool_tip="Groepsberichten" /><button name="info_btn" tool_tip="Meer info" /><button name="profile_btn" tool_tip="Profiel bekijken" /></panel>

@@ -41,7 +41,7 @@
 #include "llcombobox.h"
 #include "lldrawable.h"
 #include "dxdrawpoolavatar.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llface.h"
 #include "llfocusmgr.h"
 #include "llfilesystem.h"
@@ -55,7 +55,6 @@
 #include "llviewerwindow.h"
 #include "llviewerobjectlist.h"
 #include "llvoavatar.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "lluictrlfactory.h"
 #include "llviewermenufile.h"   // upload_new_resource()
@@ -72,8 +71,8 @@
 const S32 PREVIEW_BORDER_WIDTH = 2;
 const S32 PREVIEW_RESIZE_HANDLE_SIZE = S32(RESIZE_HANDLE_WIDTH * OO_SQRT2) + PREVIEW_BORDER_WIDTH;
 const S32 PREVIEW_HPAD = PREVIEW_RESIZE_HANDLE_SIZE;
-const S32 PREVIEW_VPAD = -24 + 35;  // yuk, hard coded
-const S32 PREF_BUTTON_HEIGHT = 16 + 7 + 16 + 35;
+const S32 PREVIEW_VPAD = -24 + 35 + 30;  // yuk, hard coded; [S24] +30 with the taller window
+const S32 PREF_BUTTON_HEIGHT = 16 + 7 + 16 + 35 + 30;
 const S32 PREVIEW_TEXTURE_HEIGHT = 320;
 
 //-----------------------------------------------------------------------------
@@ -335,7 +334,7 @@ void LLFloaterImagePreview::draw()
 
             if(mImagep.notNull())
             {
-                // mImagep is a real LLViewerTexture (has an LLImageDX/
+                // mImagep is a real LLViewerTexture (has an DXImage/
                 // DXTexture behind it) - use the DX-aware bind(DXTextureBase*)
                 // chokepoint instead of bindManual().
                 gDX.getTexUnit(0)->bind(mImagep);
@@ -347,9 +346,9 @@ void LLFloaterImagePreview::draw()
                 gDX.getTexUnit(0)->unbind(mImagep->getTarget()) ;
                 gDX.getTexUnit(0)->bind(mImagep);
 
-                gDX.getTexUnit(0)->setTextureFilteringOption(LLTexUnit::TFO_BILINEAR);
+                gDX.getTexUnit(0)->setTextureFilteringOption(DXTexUnit::TFO_BILINEAR);
 
-                gDX.getTexUnit(0)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+                gDX.getTexUnit(0)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
                 if (mAvatarPreview)
                 {
                     mAvatarPreview->setTexture(mImagep->getTexName());
@@ -358,7 +357,7 @@ void LLFloaterImagePreview::draw()
             }
 
             gDX.color3f(1.f, 1.f, 1.f);
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             {
                 gDX.texCoord2f(mPreviewImageRect.mLeft, mPreviewImageRect.mTop);
                 gDX.vertex2i(PREVIEW_HPAD, PREVIEW_TEXTURE_HEIGHT + PREVIEW_VPAD);
@@ -376,7 +375,7 @@ void LLFloaterImagePreview::draw()
             }
             gDX.end();
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         }
         else
@@ -394,7 +393,7 @@ void LLFloaterImagePreview::draw()
                     gDX.getTexUnit(0)->bind(mAvatarPreview);
                 }
 
-                gDX.begin(LLRender::TRIANGLES);
+                gDX.begin(DXRender::TRIANGLES);
                 {
                     gDX.texCoord2f(0.f, 1.f);
                     gDX.vertex2i(PREVIEW_HPAD, PREVIEW_TEXTURE_HEIGHT + PREVIEW_VPAD);
@@ -412,7 +411,7 @@ void LLFloaterImagePreview::draw()
                 }
                 gDX.end();
 
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             }
         }
     }
@@ -789,12 +788,12 @@ bool LLImagePreviewAvatar::render()
     gDX.pushUIMatrix();
     gDX.loadUIIdentity();
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
     gDX.loadIdentity();
     gDX.ortho(0.0f, (F32)mFullWidth, 0.0f, (F32)mFullHeight, -1.0f, 1.0f);
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.loadIdentity();
 
@@ -806,10 +805,10 @@ bool LLImagePreviewAvatar::render()
 
     dx_rect_2d_simple( mFullWidth, mFullHeight );
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.popMatrix();
 
     gDX.flush();
@@ -829,7 +828,7 @@ bool LLImagePreviewAvatar::render()
     LLViewerCamera::getInstance()->setView(LLViewerCamera::getInstance()->getDefaultFOV() / mCameraZoom);
     LLViewerCamera::getInstance()->setPerspective(false, mOrigin.mX, mOrigin.mY, mFullWidth, mFullHeight, false);
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
     avatarp->updateLOD();
 
     if (avatarp->mDrawable.notNull())
@@ -935,7 +934,7 @@ void LLImagePreviewSculpted::setPreviewTarget(LLImageRaw* imagep, F32 distance)
     U32 num_indices = vf.mNumIndices;
     U32 num_vertices = vf.mNumVertices;
 
-    mVertexBuffer = new LLVertexBuffer(LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_NORMAL | LLVertexBuffer::MAP_TEXCOORD0);
+    mVertexBuffer = new DXVertexBuffer(DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_NORMAL | DXVertexBuffer::MAP_TEXCOORD0);
     if (!mVertexBuffer->allocateBuffer(num_vertices, num_indices))
     {
         LL_WARNS() << "Failed to allocate Vertex Buffer for image preview to"
@@ -992,12 +991,12 @@ bool LLImagePreviewSculpted::render()
     DXStateEnable cull(DX_CULL_FACE);
     DXDepthTest depth(true);
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
     gDX.loadIdentity();
     gDX.ortho(0.0f, (F32)mFullWidth, 0.0f, (F32)mFullHeight, -1.0f, 1.0f);
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.loadIdentity();
 
@@ -1007,10 +1006,10 @@ bool LLImagePreviewSculpted::render()
 
     dx_rect_2d_simple( mFullWidth, mFullHeight );
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.popMatrix();
 
     if (mBoundTarget)
@@ -1049,7 +1048,7 @@ bool LLImagePreviewSculpted::render()
     gDX.diffuseColor3f(BRIGHTNESS, BRIGHTNESS, BRIGHTNESS);
 
     mVertexBuffer->setBuffer();
-    mVertexBuffer->draw(LLRender::TRIANGLES, num_indices, 0);
+    mVertexBuffer->draw(DXRender::TRIANGLES, num_indices, 0);
 
     gDX.popMatrix();
 

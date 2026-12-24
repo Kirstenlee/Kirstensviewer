@@ -293,7 +293,6 @@ public:
     static void processParcelAccessListReply(LLMessageSystem *msg, void **user);
     static void processParcelDwellReply(LLMessageSystem *msg, void **user);
 
-    void dump();
 
     // Whether or not the collision border around the parcel is there because
     // the agent is banned or not in the allowed group

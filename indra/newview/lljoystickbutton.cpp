@@ -31,7 +31,7 @@
 // Library includes
 #include "llcoord.h"
 #include "indra_constants.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 // Project includes
 #include "llui.h"
@@ -43,7 +43,6 @@
 #include "llviewerwindow.h"
 #include "llmoveview.h"
 
-#include "llglheaders.h"
 
 static LLDefaultChildRegistry::Register<LLJoystickAgentSlide> r1("joystick_slide");
 static LLDefaultChildRegistry::Register<LLJoystickAgentTurn> r2("joystick_turn");
@@ -590,7 +589,7 @@ void LLJoystickCameraRotate::draw()
     DXUIDefault gls_ui;
 
     getImageUnselected()->draw( 0, 0 );
-    LLPointer<LLUIImage> image = getImageSelected();
+    LLPointer<DXUIImage> image = getImageSelected();
 
     if (mInCenter)
     {
@@ -621,7 +620,7 @@ void LLJoystickCameraRotate::draw()
 }
 
 // Draws image rotated by multiples of 90 degrees
-void LLJoystickCameraRotate::drawRotatedImage( LLPointer<LLUIImage> image, S32 rotations )
+void LLJoystickCameraRotate::drawRotatedImage( LLPointer<DXUIImage> image, S32 rotations )
 {
     S32 width = image->getWidth();
     S32 height = image->getHeight();
@@ -646,7 +645,7 @@ void LLJoystickCameraRotate::drawRotatedImage( LLPointer<LLUIImage> image, S32 r
 
     gDX.color4fv(UI_VERTEX_COLOR.mV);
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         gDX.texCoord2fv( uv[ (rotations + 0) % 4]);
         gDX.vertex2i(width, height );
@@ -872,7 +871,7 @@ void LLJoystickQuaternion::draw()
     DXUIDefault gls_ui;
 
     getImageUnselected()->draw(0, 0);
-    LLPointer<LLUIImage> image = getImageSelected();
+    LLPointer<DXUIImage> image = getImageSelected();
 
     if (mInTop)
     {
@@ -920,7 +919,7 @@ void LLJoystickQuaternion::updateSlop()
     mHorizSlopFar = 32;
 }
 
-void LLJoystickQuaternion::drawRotatedImage(LLPointer<LLUIImage> image, S32 rotations)
+void LLJoystickQuaternion::drawRotatedImage(LLPointer<DXUIImage> image, S32 rotations)
 {
     S32 width = image->getWidth();
     S32 height = image->getHeight();
@@ -942,7 +941,7 @@ void LLJoystickQuaternion::drawRotatedImage(LLPointer<LLUIImage> image, S32 rota
 
     gDX.color4fv(UI_VERTEX_COLOR.mV);
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         gDX.texCoord2fv(uv[(rotations + 0) % 4]);
         gDX.vertex2i(width, height);

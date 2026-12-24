@@ -158,7 +158,7 @@ void LLThumbnailCtrl::draw()
         && !mTexturep->isFullyLoaded())
     {
         U32 v_offset = 25;
-        LLFontDX* font = LLFontDX::getFontSansSerif();
+        DXFont* font = DXFont::getFontSansSerif();
 
         // Don't show as loaded if the texture is almost fully loaded (i.e. discard1) unless god
         if ((mTexturep->getDiscardLevel() > 1) || gAgent.isGodlike())
@@ -169,9 +169,9 @@ void LLThumbnailCtrl::draw()
                 (draw_rect.mLeft+3),
                 (draw_rect.mTop-v_offset),
                 LLColor4::white,
-                LLFontDX::LEFT,
-                LLFontDX::BASELINE,
-                LLFontDX::DROP_SHADOW);
+                DXFont::LEFT,
+                DXFont::BASELINE,
+                DXFont::DROP_SHADOW);
         }
     }
 

@@ -30,7 +30,7 @@
 #include "llerror.h"
 #include "llview.h"
 #include "llfloater.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 /**
  * Provides services for docking of specified floater.
@@ -53,7 +53,7 @@ public:
 
 	LOG_CLASS(LLDockControl);
 	LLDockControl(LLView* dockWidget, LLFloater* dockableFloater,
-            const LLUIImagePtr& dockTongue, DocAt dockAt, get_allowed_rect_callback_t get_rect_callback = nullptr);
+            const DXUIImagePtr& dockTongue, DocAt dockAt, get_allowed_rect_callback_t get_rect_callback = nullptr);
 	virtual ~LLDockControl();
 
 public:
@@ -89,7 +89,7 @@ private:
 	LLRect mRootRect;
 	LLRect mFloaterRect;
 	LLFloater* mDockableFloater;
-	LLUIImagePtr mDockTongue;
+	DXUIImagePtr mDockTongue;
 	S32 mDockTongueX;
 	S32 mDockTongueY;
 };

@@ -324,7 +324,7 @@ void LLHUDObject::renderAll()
         }
     }
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
     gUIProgram.unbind();
 }
 

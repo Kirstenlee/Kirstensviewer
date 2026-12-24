@@ -294,9 +294,9 @@
          label_ref="Command_Environments_Label"
          tooltip_ref="Command_Environments_Tooltip"
          execute_function="Floater.ToggleOrBringToFront"
-         execute_parameters="my_environments"
+         execute_parameters="kv_environment"
          is_running_function="Floater.IsOpen"
-         is_running_parameters="my_environments"
+         is_running_parameters="kv_environment"
            />
   <command name="performance"
          available_in_toybox="true"

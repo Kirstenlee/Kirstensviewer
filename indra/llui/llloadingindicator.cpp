@@ -33,7 +33,8 @@
 
 // Project includes
 #include "lluictrlfactory.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
+#include "kvshape.h"
 
 // registered in llui.cpp to avoid being left out by MS linker
 //static LLDefaultChildRegistry::Register<LLLoadingIndicator> r("loading_indicator");
@@ -51,7 +52,7 @@ LLLoadingIndicator::LLLoadingIndicator(const Params& p)
 
 void LLLoadingIndicator::initFromParams(const Params& p)
 {
-	for (LLUIImage* image : p.images().image)
+	for (DXUIImage* image : p.images().image)
 	{
 		mImages.push_back(image);
 	}
@@ -75,7 +76,26 @@ void LLLoadingIndicator::draw()
 		start();
 	}
 
-	LLUIImagePtr cur_image = mImages.empty() ? LLUIImagePtr(NULL) : mImages[mCurImageIdx];
+	DXUIImagePtr cur_image = mImages.empty() ? DXUIImagePtr(NULL) : mImages[mCurImageIdx];
+
+	// [S24] the stock frames become one turning arc, a revolution in the time the frames took
+	if (cur_image.notNull() && cur_image->getName().compare(0, 9, "Progress_") == 0)
+	{
+		static LLTimer turning;
+		const S32 side = llmin(getRect().getWidth(), getRect().getHeight());
+		kvshape::Shape arc;
+		arc.plate = kvshape::PLATE_NONE;
+		arc.glyph = kvshape::GLYPH_ARC;
+		arc.angle = -360.f * (F32)fmod(turning.getElapsedTimeF64() * mImagesPerSec, 1.0);
+		arc.lit = 0.6f;
+		arc.alpha = getDrawContext().mAlpha;
+		LLRect square;
+		square.setCenterAndSize(getLocalRect().getCenterX(), getLocalRect().getCenterY(), side, side);
+		if (kvshape::draw(square, arc))
+		{
+			cur_image = NULL;
+		}
+	}
 
 	// Draw current image.
 	if( cur_image.notNull() )

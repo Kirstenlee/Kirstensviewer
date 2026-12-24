@@ -191,7 +191,7 @@ public:
     void saveColors();
     void saveShinyColors();
     void saveTextures(const uuid_vec_t& textures);
-    void saveTextureScaleRatios(LLRender::eTexIndex index_to_query);
+    void saveTextureScaleRatios(DXRender::eTexIndex index_to_query);
 
     // GLTF materials are applied to objects by ids,
     // overrides get applied on top of materials resulting in
@@ -462,7 +462,6 @@ public:
     LLCachedControl<bool>                   mHideSelectedObjects;
     LLCachedControl<bool>                   mRenderHighlightSelections;
     LLCachedControl<bool>                   mAllowSelectAvatar;
-    LLCachedControl<bool>                   mDebugSelectMgr;
 
 public:
     LLSelectMgr();
@@ -933,7 +932,7 @@ private:
     EGridMode               mGridMode;
 
     bool                    mTEMode;            // render te
-    LLRender::eTexIndex mTextureChannel; // diff, norm, or spec, depending on UI editing mode
+    DXRender::eTexIndex mTextureChannel; // diff, norm, or spec, depending on UI editing mode
     LLVector3d              mSelectionCenterGlobal;
     LLBBox                  mSelectionBBox;
 

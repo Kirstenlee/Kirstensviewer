@@ -186,7 +186,7 @@
      layout="topleft"
      left_pad="10"
      name="title"
-     text_color="LtGray"
+     text_color="UiText"
      top="2"
      use_ellipses="true"
      value="Place Profile"
@@ -202,7 +202,7 @@
      top_pad="9"
      width="324">
         <panel
-         bg_alpha_color="Black_50"
+         bg_alpha_color="UiBackdropSoft"
          follows="left|top|right|bottom"
          height="597"
          layout="topleft"
@@ -284,7 +284,7 @@
              top_pad="5"
              width="290"
              name="parcel_title"
-             text_color="white"
+             text_color="UiTextBright"
              use_ellipses="true"
              value="SampleParcel" />
             <text
@@ -296,7 +296,7 @@
              top_pad="5"
              width="285"
              name="region_title"
-             text_color="White"
+             text_color="UiTextBright"
              use_ellipses="true">
               Region: [REGIONAMEPOS]
             </text>
@@ -306,7 +306,7 @@
              layout="topleft"
              left="10"
              name="owner_label"
-             text_color="White"
+             text_color="UiTextBright"
              top_pad="2"
              value="Owner:"
              width="80" />
@@ -811,8 +811,8 @@
                          value="Covenant:"
                          width="277" />
                         <text_editor
-                         bg_focus_color="Black_50"
-                         bg_readonly_color="Black_50"
+                         bg_focus_color="UiBackdropSoft"
+                         bg_readonly_color="UiBackdropSoft"
                          follows="left|top|right"
                          height="90"
                          layout="topleft"
@@ -952,8 +952,8 @@
                          value="Subdivide/Join ability:"
                          width="277" />
                         <text_editor
-                         bg_focus_color="Black_50"
-                         bg_readonly_color="Black_50"
+                         bg_focus_color="UiBackdropSoft"
+                         bg_readonly_color="UiBackdropSoft"
                          follows="left|top|right"
                          height="45"
                          layout="topleft"
@@ -974,8 +974,8 @@
                          value="ReSale ability:"
                          width="277" />
                         <text_editor
-                         bg_focus_color="Black_50"
-                         bg_readonly_color="Black_50"
+                         bg_focus_color="UiBackdropSoft"
+                         bg_readonly_color="UiBackdropSoft"
                          follows="left|top|right"
                          height="45"
                          layout="topleft"

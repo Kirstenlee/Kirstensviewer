@@ -37,7 +37,7 @@
 //
 // Classes
 //
-class LLFontDX;
+class DXFont;
 class LLLineEditor;
 class LLSlider;
 
@@ -153,7 +153,7 @@ private:
     void            reportInvalidData();
 
 private:
-    const LLFontDX* mFont;
+    const DXFont* mFont;
     bool            mShowText;
     bool            mCanEditText;
 

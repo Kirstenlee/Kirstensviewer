@@ -61,7 +61,7 @@ public:
     void setShowLineNumbers(bool show);
 
     static std::string getScriptFontSize();
-    LLFontDX* getScriptFont();
+    DXFont* getScriptFont();
     void onFontSizeChange();
 
   protected:

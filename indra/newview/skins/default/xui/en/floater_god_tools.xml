@@ -183,7 +183,7 @@
              label_selected="Bake Terrain"
              layout="topleft"
              left="12"
-             name="Bake Terrain"
+             name="Bake Terrain" role="caution"
              tool_tip="Save the current terrain as default"
              top_pad="32"
              width="110">
@@ -196,7 +196,7 @@
              label="Revert Terrain"
              label_selected="Revert Terrain"
              layout="topleft"
-             name="Revert Terrain"
+             name="Revert Terrain" role="caution"
              tool_tip="Replace the current terrain with default"
              top_pad="10"
              width="110">
@@ -581,7 +581,7 @@
              label_selected="Delete Target&apos;s Scripted Objects On Others Land"
              layout="topleft"
              left="8"
-             name="Delete Target&apos;s Scripted Objects On Others Land"
+             name="Delete Target&apos;s Scripted Objects On Others Land" role="danger"
              tool_tip="Delete all scripted objects owned by the target on land not owned by the target. (no copy) objects will be returned."
              top="126"
              width="380">
@@ -595,7 +595,7 @@
              label_selected="Delete Target&apos;s Scripted Objects On *Any* Land"
              layout="topleft"
              left_delta="0"
-             name="Delete Target&apos;s Scripted Objects On *Any* Land"
+             name="Delete Target&apos;s Scripted Objects On *Any* Land" role="danger"
              tool_tip="Delete all scripted objects owned by the target in this region. (no copy) objects will be returned."
              top_pad="28"
              width="380">
@@ -609,7 +609,7 @@
              label_selected="Delete *ALL* Of Target&apos;s Objects"
              layout="topleft"
              left_delta="0"
-             name="Delete *ALL* Of Target&apos;s Objects"
+             name="Delete *ALL* Of Target&apos;s Objects" role="danger"
              tool_tip="Delete all objects owned by the target in this region. (no copy) objects will be returned."
              top_pad="28"
              width="380">

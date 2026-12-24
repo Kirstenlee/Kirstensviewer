@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Url Popup"><menu_item_call name="show_on_map" label="Toon op kaart" /><menu_item_call name="url_copy" label="SLurl naar klembord kopiëren" /><menu_item_call name="teleport_to_location" label="Teleporteren naar locatie" /></context_menu>

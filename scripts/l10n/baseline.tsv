@@ -32,7 +32,6 @@ floater_360capture.xml	save_to_disk_button	label	Save to Disk
 floater_360capture.xml	show_avatars_check	label	Show other avatars
 floater_360capture.xml	show_avatars_check	tool_tip	Include other residents' avatars in the capture. Your own avatar is always excluded (point-blank at the poles otherwise).
 floater_360capture.xml	take_snapshot_button	label	Take Snapshot
-floater_aaa.xml		title	TEST FLOATER
 floater_about.xml		title	About Kirstens S24
 floater_about.xml	licence_filter	label	Filter third-party components
 floater_about_land.xml		title	ABOUT LAND
@@ -293,39 +292,6 @@ floater_about_land.xml	landtab/land_options_panel/snapshot_ctrl	tool_tip	Click t
 floater_about_land.xml	maturity_icon_adult	#text	"Parcel_R_Dark"
 floater_about_land.xml	maturity_icon_general	#text	"Parcel_PG_Dark"
 floater_about_land.xml	maturity_icon_moderate	#text	"Parcel_M_Dark"
-floater_activeim.xml		title	ACTIVE IM
-floater_adjust_environment.xml		title	Personal Lighting
-floater_adjust_environment.xml	brightness_string	#text	Brightness:
-floater_adjust_environment.xml	hdr_string	#text	HDR Scale:
-floater_adjust_environment.xml	hdr_tooltip	#text	Intensity of lighting effects such as realistically bright skies and dynamic exposure. 1.0 is the default, 0 is off, values between 0 and 1 are mixing Ambient with HDR.
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/ambient_lbl	#text	Ambient
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/blue_density_lbl	#text	Blue Density
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/blue_horizon_lbl	#text	Blue Horizon
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/btn_reset	label	Reset
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/btn_reset	tool_tip	Close and reset to Shared Environment
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/cloud_color_lbl	#text	Cloud Color
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/cloud_map_label	#text	Cloud Image
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/sun_color_lbl	#text	Sun Color
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_1/water_map_label	#text	Water Image
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_2/cloud_coverage_label	#text	Cloud Coverage:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_2/cloud_scale_label	#text	Cloud Scale:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_2/haze_density_label	#text	Haze Density:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_2/haze_horizon_label	#text	Haze Horizon:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_2/probe_ambiance	tool_tip	Intensity of environment based indirect lighting. At zero HDR scale becomes Brightness
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_2/probe_ambiance_label	#text	Reflection Probe Ambiance:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_2/scene_gamma_label	#text	Brightness:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/glow_focus_label	#text	Glow Focus:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/glow_size_label	#text	Glow Size:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/label	#text	Sun:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/scale_label	#text	Scale:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/star_brightness_label	#text	Star Brightness:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/sun_azimuth_label	#text	Azimuth:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/sun_elevation_label	#text	Elevation:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_3/sunbeacon	label	Show Beacon
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_4/label	#text	Moon:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_4/moon_azimuth_label	#text	Azimuth:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_4/moon_elevation_label	#text	Elevation:
-floater_adjust_environment.xml	outer_stack/env_controls/settings_stack/lp_4/moonbeacon	label	Show Beacon
 floater_animation_anim_preview.xml		title	ANIMATION.ANIM
 floater_animation_anim_preview.xml	cancel_btn	label	Cancel
 floater_animation_anim_preview.xml	cancel_btn	label_selected	Cancel
@@ -581,7 +547,6 @@ floater_beacons.xml	beacons_panel/scripted	label	Scripted
 floater_beacons.xml	beacons_panel/sounds	label	Sound sources
 floater_beacons.xml	beacons_panel/sun	label	Sun
 floater_beacons.xml	beacons_panel/touch_only	label	Touch only
-floater_big_preview.xml		title	PREVIEW
 floater_build_options.xml		title	GRID OPTIONS
 floater_build_options.xml	GridDrawSize	label	Extents (meters)
 floater_build_options.xml	GridResolution	label	Units (meters)
@@ -766,7 +731,6 @@ floater_buy_object.xml	no_modify_text	#text	(no modify)
 floater_buy_object.xml	no_transfer_text	#text	(no transfer)
 floater_buy_object.xml	title_buy_copy_text	#text	Buy a copy of
 floater_buy_object.xml	title_buy_text	#text	Buy
-floater_cache_stats.xml		title	Texture Cache Stats
 floater_camera.xml		title	Camera Controls
 floater_camera_presets.xml		title	MY CAMERA PRESETS
 floater_change_item_thumbnail.xml		title	CHANGE ITEM IMAGE
@@ -890,46 +854,6 @@ floater_display_name.xml	reset_btn	tool_tip	Use Username as a Display Name
 floater_display_name.xml	save_btn	label	Save
 floater_display_name.xml	save_btn	tool_tip	Save your new Display Name
 floater_display_name.xml	set_name_label	#text	New Display Name:
-floater_edit_ext_day_cycle.xml		title	Edit Day Cycle
-floater_edit_ext_day_cycle.xml	commit_parcel	#text	Apply To Parcel
-floater_edit_ext_day_cycle.xml	commit_region	#text	Apply To Region
-floater_edit_ext_day_cycle.xml	hint_edit	#text	To edit your day cycle, adjust the controls below and click "Save".
-floater_edit_ext_day_cycle.xml	hint_new	#text	Name your day cycle, adjust the controls to create it, and click "Save".
-floater_edit_ext_day_cycle.xml	outer_stack/buttons/cancel_btn	label	Cancel
-floater_edit_ext_day_cycle.xml	outer_stack/buttons/save_btn	label	Save
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/frame_edit_controls/icn_lock_edit	#text	Select a key frame from the timeline above to edit settings.
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/frame_settings_sky/sky_tabs/atmosphere_panel	label	Atmosphere & Lighting
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/frame_settings_sky/sky_tabs/clouds_panel	label	Clouds
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/frame_settings_sky/sky_tabs/moon_panel	label	Sun & Moon
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/frame_settings_water/water_tabs/water_panel	label	Water
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/current_time	value	[PRCNT]% [DSC]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p0	value	0% [DSC]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p1	value	25% [DSC]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p2	value	50% [DSC]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p3	value	75% [DSC]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/p4	value	100% [DSC]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/frames_lp/add_frame	label	Add [FRAME]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/frames_lp/btn_load_frame	label	Load [FRAME]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/frames_lp/delete_frame	label	Delete [FRAME]
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/track_options_lp/clear_track	label	Clear Track
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/track_options_lp/copy_track	label	Clone Track From
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/track_options_lp/load_track	label	Load Track From
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/track_progress_lp/progress_control/skip_back/skip_back_btn	tool_tip	Step back
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline/track_options_ls/track_progress_lp/progress_control/skip_forward/skip_forward_btn	tool_tip	Step forward
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline_layers/sky1_track	label	Ground Level
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline_layers/sky2_track	label	Sky 2
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline_layers/sky3_track	label	Sky 3
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline_layers/sky4_track	label	Sky 4
-floater_edit_ext_day_cycle.xml	outer_stack/content/content_stack/timeline_track_selection/timeline_layers/water_track	label	Water
-floater_edit_ext_day_cycle.xml	outer_stack/name_and_import/btn_import	label	Import
-floater_edit_ext_day_cycle.xml	outer_stack/name_and_import/btn_import	tool_tip	Import legacy settings from disk.
-floater_edit_ext_day_cycle.xml	outer_stack/name_and_import/label	#text	Day Cycle Name:
-floater_edit_ext_day_cycle.xml	sky_label	#text	Sky
-floater_edit_ext_day_cycle.xml	sky_track_label	#text	Sky [ALT]
-floater_edit_ext_day_cycle.xml	time_label	#text	([HH]:[MM])
-floater_edit_ext_day_cycle.xml	title_edit	#text	Edit Day Cycle
-floater_edit_ext_day_cycle.xml	title_new	#text	Create a New Day Cycle
-floater_edit_ext_day_cycle.xml	water_label	#text	Water
 floater_edit_hover_height.xml		title	S24 Hover Height
 floater_edit_hover_height.xml	BindCameraCheck	label	Bind Camera view
 floater_edit_hover_height.xml	HoverHeightSlider	label	Height
@@ -985,17 +909,6 @@ floater_fast_timers.xml	time_scale_combo/100ms	label	100ms
 floater_fast_timers.xml	time_scale_combo/2x Average	label	2x Average
 floater_fast_timers.xml	time_scale_combo/Max	label	Max
 floater_fast_timers.xml	time_scale_combo/Recent Max	label	Recent Max
-floater_fixedenvironment.xml		title	Fixed Environment
-floater_fixedenvironment.xml	edit_sky	#text	Edit Sky:
-floater_fixedenvironment.xml	edit_water	#text	Edit Water:
-floater_fixedenvironment.xml	floater_stack/button_panel/button_bar_ls/revert_btn_lp/btn_cancel	label	Cancel
-floater_fixedenvironment.xml	floater_stack/button_panel/button_bar_ls/revert_btn_lp/btn_cancel	tool_tip	Revert to last saved version
-floater_fixedenvironment.xml	floater_stack/button_panel/button_bar_ls/save_btn_lp/btn_commit	label	Save
-floater_fixedenvironment.xml	floater_stack/info_panel/btn_import	label	Import
-floater_fixedenvironment.xml	floater_stack/info_panel/btn_import	tool_tip	Import legacy settings from disk.
-floater_fixedenvironment.xml	floater_stack/info_panel/btn_load	label	Load
-floater_fixedenvironment.xml	floater_stack/info_panel/btn_load	tool_tip	Load settings from inventory
-floater_fixedenvironment.xml	floater_stack/info_panel/info_panel_label	#text	Name:
 floater_forget_user.xml		title	REMEMBERED USERNAMES
 floater_forget_user.xml	delete_data	label	Also delete local data for this username
 floater_forget_user.xml	delete_data	tool_tip	Deletes local files: chat history, last session screenshot, browser cookies, teleport history, toolbar settings, etc. Some of the local files are shared between grids.
@@ -1181,19 +1094,10 @@ floater_image_preview.xml	clothing_type_combo/MaleUpperBody	label	Male Upper Bod
 floater_image_preview.xml	clothing_type_combo/SculptedPrim	label	Sculpted Prim
 floater_image_preview.xml	clothing_type_combo/Skirt	label	Skirt
 floater_image_preview.xml	description_label	#text	Description:
-floater_image_preview.xml	lossless_check	label	Use lossless compression
+floater_image_preview.xml	lossless_check	label	Lossless (128 x 128 or smaller)
 floater_image_preview.xml	name_label	#text	Name:
 floater_image_preview.xml	ok_btn	label	Upload (L$[AMOUNT])
 floater_image_preview.xml	preview_label	#text	Preview image as:
-floater_import_collada.xml		title	Import Scene
-floater_import_collada.xml	cancel	label	Cancel
-floater_import_collada.xml	mesh count	#text	Meshes: [COUNT]
-floater_import_collada.xml	ok	label	OK
-floater_import_collada.xml	status	#text	Status: [STATUS]
-floater_import_collada.xml	status_creating	#text	Creating object [NAME]
-floater_import_collada.xml	status_idle	#text	Idle
-floater_import_collada.xml	status_uploading	#text	Uploading [NAME]
-floater_import_collada.xml	texture count	#text	Textures: [COUNT]
 floater_incoming_call.xml	Accept	label	Answer
 floater_incoming_call.xml	Accept	label_selected	Answer
 floater_incoming_call.xml	Reject	label	Ignore
@@ -1444,6 +1348,8 @@ floater_kv_blackbox.xml	toast_check	tool_tip	Show a short popup with the verdict
 floater_kv_blackjack.xml		title	Blackjack
 floater_kv_calculator.xml		title	Calculator
 floater_kv_classified.xml		title	Classified
+floater_kv_environment.xml		title	S24 Environment
+floater_kv_environment.xml	env_search	label	Search
 floater_kv_group.xml		title	Group
 floater_kv_group_create.xml		title	Create Group
 floater_kv_minesweeper.xml		title	Minesweeper
@@ -1463,6 +1369,7 @@ floater_kv_quick_chat_kv.xml	emoji_picker_btn	tool_tip	Insert emoji
 floater_kv_reversi.xml		title	Reversi
 floater_kv_solitaire.xml		title	Solitaire
 floater_kv_stats.xml		title	Statistics
+floater_kv_theme_studio.xml		title	Theme Studio
 floater_kv_worldclock.xml		title	World Clock
 floater_kvram_cache_stats.xml		title	RAM Cache Statistics
 floater_land_holdings.xml		title	MY LAND
@@ -1588,10 +1495,6 @@ floater_mem_leaking.xml	release_btn	label	Release
 floater_mem_leaking.xml	start_btn	label	Start
 floater_mem_leaking.xml	stop_btn	label	Stop
 floater_mem_leaking.xml	total_leaked_label	#text	Current leaked memory: [SIZE] KB
-floater_mfa.xml		title	MFA Token Requred
-floater_mfa.xml	cancel_btn	label	Cancel
-floater_mfa.xml	continue_btn	label	Continue
-floater_mfa.xml	token_prompt_text	#text	token prompt
 floater_model_preview.xml		title	Upload Model
 floater_model_preview.xml	CantResolveGeometryUrl	#text	Unable to resolve geometry URL.
 floater_model_preview.xml	EmptyVertexArray	#text	Mesh [MESH_NAME] primitive [PRIMITIVE_INDEX]: Empty vertex array
@@ -1819,11 +1722,6 @@ floater_mute_object.xml	note	#text	* Only blocks object text, not sounds
 floater_mute_object.xml	object_name	#text	Object name
 floater_my_appearance.xml		title	S24 Appearance
 floater_my_appearance.xml	main_panel	label	Edit Appearance
-floater_my_environments_kv.xml		label	Places
-floater_my_environments_kv.xml		title	S24 My Environments
-floater_my_environments_kv.xml	btn_gear	tool_tip	More options
-floater_my_environments_kv.xml	btn_newsettings	tool_tip	Make new setting
-floater_my_environments_kv.xml	flt_search	label	Filter Environments
 floater_my_inventory.xml		title	INVENTORY
 floater_my_inventory_kv.xml		title	Inventory
 floater_my_scripts.xml		title	ATTACHMENT SCRIPTS
@@ -1881,13 +1779,6 @@ floater_openobject.xml	cancel_button	label_selected	Cancel
 floater_openobject.xml	copy_to_inventory_button	label	Only copy to inventory
 floater_openobject.xml	copy_to_inventory_button	label_selected	Copy to inventory
 floater_openobject.xml	object_name	#text	[DESC]:
-floater_outfit_save_as.xml		title	SAVE OUTFIT
-floater_outfit_save_as.xml	Cancel	label	Cancel
-floater_outfit_save_as.xml	Cancel	label_selected	Cancel
-floater_outfit_save_as.xml	Save	label	Save
-floater_outfit_save_as.xml	Save	label_selected	Save
-floater_outfit_save_as.xml	Save item as:	#text	Save what I'm wearing as a new Outfit:
-floater_outfit_save_as.xml	name ed	#text	[DESC] (new)
 floater_outgoing_call.xml		title	CALLING
 floater_outgoing_call.xml	Cancel	label	Cancel
 floater_outgoing_call.xml	Cancel	label_selected	Cancel
@@ -2132,120 +2023,8 @@ floater_perms_default.xml	default permissions/label_9	#text	Scripts
 floater_perms_default.xml	default permissions/label_9	tool_tip	Set default permissions for when Scripts are created
 floater_perms_default.xml	ok	label	OK
 floater_perms_default.xml	ok	label_selected	OK
-floater_pick_track.xml		title	PICK: TRACK
-floater_pick_track.xml	adjuster/pnl_desc/select_description	#text	Select source sky:
-floater_pick_track.xml	adjuster/pnl_ok_cancel/btn_cancel	label	Cancel
-floater_pick_track.xml	adjuster/pnl_ok_cancel/btn_cancel	label_selected	Cancel
-floater_pick_track.xml	adjuster/pnl_ok_cancel/btn_select	label	OK
-floater_pick_track.xml	adjuster/pnl_ok_cancel/btn_select	label_selected	OK
-floater_pick_track.xml	adjuster/pnl_traks/track_selection/radio_sky1	label	Ground
-floater_pick_track.xml	adjuster/pnl_traks/track_selection/radio_sky2	label	Sky2 [ALT]
-floater_pick_track.xml	adjuster/pnl_traks/track_selection/radio_sky3	label	Sky3 [ALT]
-floater_pick_track.xml	adjuster/pnl_traks/track_selection/radio_sky4	label	Sky4 [ALT]
 floater_places.xml		title	PLACES
 floater_places.xml	main_panel	label	Places
-floater_preferences.xml		title	Preferences
-floater_preferences_graphics_advanced.xml		title	ADVANCED GRAPHICS PREFERENCES
-floater_preferences_graphics_advanced.xml	AvatarComplexityMode/0	label	Limit by complexity
-floater_preferences_graphics_advanced.xml	AvatarComplexityMode/1	label	Always show friends
-floater_preferences_graphics_advanced.xml	AvatarComplexityMode/2	label	Only show friends
-floater_preferences_graphics_advanced.xml	AvatarComplexityModeLabel	#text	Avatar display:
-floater_preferences_graphics_advanced.xml	AvatarMeshDetail	label	Detail:
-floater_preferences_graphics_advanced.xml	AvatarMeshDetailText	#text	Low
-floater_preferences_graphics_advanced.xml	AvatarPhysicsDetail	label	Physics:
-floater_preferences_graphics_advanced.xml	AvatarPhysicsDetailText	#text	Low
-floater_preferences_graphics_advanced.xml	AvatarText	#text	Avatar
-floater_preferences_graphics_advanced.xml	BoxProbes	label	Box Probes
-floater_preferences_graphics_advanced.xml	Cancel	label	Cancel
-floater_preferences_graphics_advanced.xml	Cancel	label_selected	Cancel
-floater_preferences_graphics_advanced.xml	Defaults	label	Reset to recommended settings
-floater_preferences_graphics_advanced.xml	DrawDistance	label	Draw distance:
-floater_preferences_graphics_advanced.xml	FlexibleMeshDetail	label	Flexiprims:
-floater_preferences_graphics_advanced.xml	FlexibleMeshDetailText	#text	Low
-floater_preferences_graphics_advanced.xml	GeneralText	#text	General
-floater_preferences_graphics_advanced.xml	HardwareText	#text	Hardware
-floater_preferences_graphics_advanced.xml	HeroProbeUpdateRate/0	label	Ultra
-floater_preferences_graphics_advanced.xml	HeroProbeUpdateRate/1	label	High
-floater_preferences_graphics_advanced.xml	HeroProbeUpdateRate/3	label	Medium
-floater_preferences_graphics_advanced.xml	HeroProbeUpdateRate/6	label	Low
-floater_preferences_graphics_advanced.xml	HeroProbeUpdateText	#text	Mirror Update Rate:
-floater_preferences_graphics_advanced.xml	IndirectMaxComplexity	label	Maximum complexity:
-floater_preferences_graphics_advanced.xml	IndirectMaxComplexity	tool_tip	Controls at what point a visually complex avatar is drawn as a JellyDoll
-floater_preferences_graphics_advanced.xml	IndirectMaxNonImpostors	label	Max. # animated avatars:
-floater_preferences_graphics_advanced.xml	MaxLights	label	Max. nearby lights:
-floater_preferences_graphics_advanced.xml	MaxParticleCount	label	Max. particle count:
-floater_preferences_graphics_advanced.xml	MaxTextureResolution	tool_tip	Maximum resolution for 'level of detail' textures
-floater_preferences_graphics_advanced.xml	MaxTextureResolutionLabel	#text	Maximum LOD resolution:
-floater_preferences_graphics_advanced.xml	MeshText	#text	Mesh
-floater_preferences_graphics_advanced.xml	MirrorResolutionText	#text	Mirror Resolution:
-floater_preferences_graphics_advanced.xml	Mirrors	label	Mirrors
-floater_preferences_graphics_advanced.xml	OK	label	OK
-floater_preferences_graphics_advanced.xml	OK	label_selected	OK
-floater_preferences_graphics_advanced.xml	ObjectMeshDetail	label	Objects:
-floater_preferences_graphics_advanced.xml	ObjectMeshDetailText	#text	Low
-floater_preferences_graphics_advanced.xml	PostProcessText	#text	Low
-floater_preferences_graphics_advanced.xml	ProbeCount	label	Cube slots:
-floater_preferences_graphics_advanced.xml	ProbeCount/1	label	1 (sky only)
-floater_preferences_graphics_advanced.xml	ReflectionDetail/-1	label	Once
-floater_preferences_graphics_advanced.xml	ReflectionDetail/0	label	Static
-floater_preferences_graphics_advanced.xml	ReflectionDetail/1	label	Static and dynamic
-floater_preferences_graphics_advanced.xml	ReflectionDetail/2	label	Realtime
-floater_preferences_graphics_advanced.xml	ReflectionDetailText	#text	Update mode:
-floater_preferences_graphics_advanced.xml	ReflectionLevel/0	label	Sky and clouds
-floater_preferences_graphics_advanced.xml	ReflectionLevel/1	label	+ terrain
-floater_preferences_graphics_advanced.xml	ReflectionLevel/2	label	+ water
-floater_preferences_graphics_advanced.xml	ReflectionLevel/3	label	Everything
-floater_preferences_graphics_advanced.xml	ReflectionProbeCount	#text	Cube slots:
-floater_preferences_graphics_advanced.xml	ReflectionProbeText	#text	Reflection content:
-floater_preferences_graphics_advanced.xml	RenderAvatarMaxComplexity	label	RenderAvatarMaxComplexity
-floater_preferences_graphics_advanced.xml	RenderAvatarMaxNonImpostors	label	RenderAvatarMaxNonImpostors
-floater_preferences_graphics_advanced.xml	RenderCASSharpnessSlider	label	Sharpening (CAS):
-floater_preferences_graphics_advanced.xml	RenderCASSharpnessSlider	tool_tip	Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.
-floater_preferences_graphics_advanced.xml	RenderExposure	label	Exposure:
-floater_preferences_graphics_advanced.xml	RenderPostProcess	label	Post process quality:
-floater_preferences_graphics_advanced.xml	RenderShadowDetailText	#text	Shadows:
-floater_preferences_graphics_advanced.xml	ScreenSpaceReflections	label	Screen Space Reflections
-floater_preferences_graphics_advanced.xml	ShadersText	#text	Shaders
-floater_preferences_graphics_advanced.xml	ShadowDetail/0	label	None
-floater_preferences_graphics_advanced.xml	ShadowDetail/1	label	Sun/Moon
-floater_preferences_graphics_advanced.xml	ShadowDetail/2	label	Sun/Moon + Projectors
-floater_preferences_graphics_advanced.xml	SkyMeshDetail	label	Sky:
-floater_preferences_graphics_advanced.xml	SkyMeshDetailText	#text	Low
-floater_preferences_graphics_advanced.xml	TerrainMeshDetail	label	Terrain Mesh Detail:
-floater_preferences_graphics_advanced.xml	TerrainMeshDetailText	#text	Low
-floater_preferences_graphics_advanced.xml	TonemapMix	label	Tone Mapping Mix:
-floater_preferences_graphics_advanced.xml	TonemapMix	tool_tip	Mix between linear and tone mapped colors
-floater_preferences_graphics_advanced.xml	TonemapType/0	label	Khronos Neutral
-floater_preferences_graphics_advanced.xml	TonemapType/1	label	ACES
-floater_preferences_graphics_advanced.xml	TonemapType/2	label	Hable (Uncharted 2)
-floater_preferences_graphics_advanced.xml	TonemapType/3	label	Uchimura
-floater_preferences_graphics_advanced.xml	TonemapType/4	label	ACES (Fast)
-floater_preferences_graphics_advanced.xml	TonemapType/5	label	AgX
-floater_preferences_graphics_advanced.xml	TonemapTypeText	#text	Tone Mapper:
-floater_preferences_graphics_advanced.xml	TransparentWater	label	Transparent Water
-floater_preferences_graphics_advanced.xml	TreeMeshDetail	label	Trees:
-floater_preferences_graphics_advanced.xml	TreeMeshDetailText	#text	Low
-floater_preferences_graphics_advanced.xml	UseDoF	label	Depth of Field
-floater_preferences_graphics_advanced.xml	UseSSAO	label	Screen Space Ambient Occlusion
-floater_preferences_graphics_advanced.xml	VintageMode	label	HDR and Emissive
-floater_preferences_graphics_advanced.xml	ani	label	Anisotropic Filtering:
-floater_preferences_graphics_advanced.xml	ani	tool_tip	0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time
-floater_preferences_graphics_advanced.xml	antialiasing label	#text	Antialiasing:
-floater_preferences_graphics_advanced.xml	antialiasing quality label	#text	Antialiasing Quality:
-floater_preferences_graphics_advanced.xml	antialiasing restart	#text	(requires restart)
-floater_preferences_graphics_advanced.xml	fsaa	label	Antialiasing
-floater_preferences_graphics_advanced.xml	fsaa quality	label	Antialiasing
-floater_preferences_graphics_advanced.xml	fsaa quality/High	label	High
-floater_preferences_graphics_advanced.xml	fsaa quality/Low	label	Low
-floater_preferences_graphics_advanced.xml	fsaa quality/Medium	label	Medium
-floater_preferences_graphics_advanced.xml	fsaa quality/Ultra	label	Ultra
-floater_preferences_graphics_advanced.xml	fsaa/FSAADisabled	label	Disabled
-floater_preferences_graphics_advanced.xml	fsaa/FXAA	label	FXAA
-floater_preferences_graphics_advanced.xml	fsaa/SMAA	label	SMAA
-floater_preferences_graphics_advanced.xml	texture compression	label	Enable BC7 Compression
-floater_preferences_graphics_advanced.xml	texture compression	tool_tip	Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.
-floater_preferences_graphics_advanced.xml	vsync	label	Enable VSync
-floater_preferences_graphics_advanced.xml	vsync	tool_tip	Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.
 floater_preferences_kvtweaks.xml		title	Engine
 floater_preferences_kvtweaks.xml	tweaks_search	label	Search all settings
 floater_preferences_proxy.xml		title	Proxy Settings
@@ -2383,11 +2162,6 @@ floater_preview_texture_kv.xml	Title	#text	Texture Preview: [NAME]
 floater_preview_trash.xml		title	TRASH
 floater_preview_trash.xml	button_panel_ls/empty_btn_lp/empty_btn	label	Empty Trash
 floater_preview_trash.xml	button_panel_ls/share_btn_lp/cancel_btn	label	Cancel
-floater_price_for_listing.xml		title	PUBLISH CLASSIFIED AD
-floater_price_for_listing.xml	cancel_btn	label	Cancel
-floater_price_for_listing.xml	explanation_text	#text	Your classified ad will run for one week from the day it is published. Your ad's position in the classified listings is determined by how much you choose to pay. The highest paid ads go to the top of the list, and appear higher in searches.
-floater_price_for_listing.xml	price_text	#text	Price for Ad:
-floater_price_for_listing.xml	set_price_btn	label	OK
 floater_profile.xml		title	Profile
 floater_profile.xml	panel_profile_view/panel_profile_tabs/panel_profile_firstlife	label	REAL LIFE
 floater_profile.xml	panel_profile_view/panel_profile_tabs/panel_profile_metadata	label	DATA
@@ -2604,13 +2378,6 @@ floater_sell_land.xml	profile_scroll/scroll_content_panel/sell_to_label	#text	2.
 floater_sell_land.xml	profile_scroll/scroll_content_panel/sell_to_select_agent	label	Select
 floater_sell_land.xml	profile_scroll/scroll_content_panel/sell_to_text	#text	Choose whether to sell to anyone or a particular buyer.
 floater_sell_land.xml	profile_scroll/scroll_content_panel/show_objects	label	Show Objects
-floater_settings_color.xml		title	COLOR SETTINGS
-floater_settings_color.xml	alpha_spinner	label	Alpha
-floater_settings_color.xml	color_name_txt	#text	Color name
-floater_settings_color.xml	default_btn	label	Reset to default
-floater_settings_color.xml	filter_input	label	Enter search text
-floater_settings_color.xml	hide_default	label	Show changed colors only
-floater_settings_color.xml	setting_list/color	label	Color
 floater_settings_debug.xml		title	DEBUG SETTINGS
 floater_settings_debug.xml	boolean_combo/FALSE	label	FALSE
 floater_settings_debug.xml	boolean_combo/TRUE	label	TRUE
@@ -3949,7 +3716,6 @@ menu_landmark.xml	copy	label	Copy SLurl
 menu_landmark.xml	delete	label	Delete
 menu_landmark.xml	pick	label	Create Pick
 menu_login.xml	Debug	label	Debug
-menu_login.xml	Debug/Color Settings	label	Show Color settings
 menu_login.xml	Debug/Critical	label	Show Critical Message
 menu_login.xml	Debug/Debug Settings	label	Show Debug Settings
 menu_login.xml	Debug/Fonts	label	Fonts
@@ -3966,7 +3732,6 @@ menu_login.xml	Debug/Set Logging Level/Warning	label	Warning
 menu_login.xml	Debug/Set Window Size...	label	Set Window Size...
 menu_login.xml	Debug/Show Notifications Console	label	Show Notifications Console
 menu_login.xml	Debug/TOS	label	Show TOS
-menu_login.xml	Debug/UI Preview Tool	label	XUI Preview Tool
 menu_login.xml	Debug/UI Tests	label	UI Tests
 menu_login.xml	File/Close Window	label	Close Window
 menu_login.xml	File/Preferences...	label	Preferences...
@@ -4179,27 +3944,8 @@ menu_profile_self.xml	remove_photo	label	Remove Photo
 menu_profile_self.xml	upload_photo	label	Upload Photo
 menu_save_outfit.xml	save_as_new_outfit	label	Save As
 menu_save_outfit.xml	save_outfit	label	Save
-menu_save_settings.xml	apply_local	label	Apply Only To Myself
-menu_save_settings.xml	apply_parcel	label	Apply To Parcel
-menu_save_settings.xml	apply_region	label	Apply To Region
-menu_save_settings.xml	commit_changes	label	Commit
-menu_save_settings.xml	save_as_new_settings	label	Save As
-menu_save_settings.xml	save_settings	label	Save
 menu_script_chiclet.xml	Close	label	Close
 menu_script_chiclet.xml	Close All	label	Close All Dialogs
-menu_settings_add.xml	New Day Cycle	label	New Day Cycle
-menu_settings_add.xml	New Sky	label	New Sky
-menu_settings_add.xml	New Water	label	New Water
-menu_settings_gear.xml	Settings Apply Local	label	Apply Only To Myself
-menu_settings_gear.xml	Settings Apply Parcel	label	Apply To Parcel
-menu_settings_gear.xml	Settings Apply Region	label	Apply To Region
-menu_settings_gear.xml	copy_settings	label	Copy
-menu_settings_gear.xml	copy_uuid	label	Copy UUID
-menu_settings_gear.xml	edit_settings	label	Edit
-menu_settings_gear.xml	paste_settings	label	Paste
-menu_slurl.xml	about_url	label	About URL
-menu_slurl.xml	show_on_map	label	Map
-menu_slurl.xml	teleport_to_url	label	Teleport to URL
 menu_teleport_history_gear.xml	Collapse all folders	label	Collapse all folders
 menu_teleport_history_gear.xml	Expand all folders	label	Expand all folders
 menu_teleport_history_item.xml	CopyToClipboard	label	Copy SLurl
@@ -4225,8 +3971,6 @@ menu_toolbars.xml	Choose Buttons	label	Toolbar buttons...
 menu_toolbars.xml	Remove button	label	Remove this button
 menu_toolbars.xml	icons_only	label	Icons only
 menu_toolbars.xml	icons_with_text	label	Icons and labels
-menu_upgrade_settings.xml	upgrade_all	label	Upgrade All
-menu_upgrade_settings.xml	upgrade_current	label	Upgrade
 menu_url_agent.xml	add_friend	label	Add Friend...
 menu_url_agent.xml	remove_friend	label	Remove Friend...
 menu_url_agent.xml	report_abuse	label	Report Abuse
@@ -4525,7 +4269,6 @@ menu_viewer.xml	Develop/Character/Debug Joint Updates	label	Debug Joint Updates
 menu_viewer.xml	Develop/Character/Disable LOD	label	Disable LOD
 menu_viewer.xml	Develop/Character/Display Agent Target	label	Display Agent Target
 menu_viewer.xml	Develop/Character/Dump Attachments	label	Dump Attachments
-menu_viewer.xml	Develop/Character/Dump Local Textures	label	Dump Local Textures
 menu_viewer.xml	Develop/Character/Force Params to Default	label	Force Params to Default
 menu_viewer.xml	Develop/Character/Grab Baked Texture	label	Grab Baked Texture
 menu_viewer.xml	Develop/Character/Grab Baked Texture/Grab Head	label	Head
@@ -4559,7 +4302,6 @@ menu_viewer.xml	Develop/DevelopTerrain/Create Local Paintmap	label	Create Local 
 menu_viewer.xml	Develop/DevelopTerrain/Delete Local Paintmap	label	Delete Local Paintmap
 menu_viewer.xml	Develop/DevelopTerrain/Rebuild Terrain	label	Rebuild Terrain
 menu_viewer.xml	Develop/DevelopWorld	label	World
-menu_viewer.xml	Develop/DevelopWorld/Dump Region Object Cache	label	Dump Region Object Cache
 menu_viewer.xml	Develop/DevelopWorld/Interest List: 360 Mode	label	Interest Lists 360 Mode
 menu_viewer.xml	Develop/DevelopWorld/Reset Interest Lists	label	Reset Interest Lists
 menu_viewer.xml	Develop/DevelopWorld/Stats Recorder File	label	Record Stats to File
@@ -4574,7 +4316,6 @@ menu_viewer.xml	Develop/Display Info/Show Render Info	label	Show Render Info
 menu_viewer.xml	Develop/Display Info/Show Texture Info	label	Show Texture Info
 menu_viewer.xml	Develop/Display Info/Show Time	label	Show Time
 menu_viewer.xml	Develop/Display Info/Show Updates	label	Show Updates to Objects
-menu_viewer.xml	Develop/Dump Scripted Camera	label	Dump Scripted Camera
 menu_viewer.xml	Develop/Force Errors	label	Force an Error
 menu_viewer.xml	Develop/Force Errors/Force Bad Memory Access	label	Force Bad Memory Access
 menu_viewer.xml	Develop/Force Errors/Force Bad Memory Access in Coroutine	label	Force Bad Memory Access in Coroutine
@@ -4601,9 +4342,7 @@ menu_viewer.xml	Develop/GLTF/Upload...	label	Upload...
 menu_viewer.xml	Develop/Leave Admin Options	label	Leave Admin Status
 menu_viewer.xml	Develop/Network	label	Network
 menu_viewer.xml	Develop/Network/AgentPause	label	Pause Agent
-menu_viewer.xml	Develop/Network/Disable Message Log	label	Disable Message Log
 menu_viewer.xml	Develop/Network/Drop a Packet	label	Drop a Packet
-menu_viewer.xml	Develop/Network/Enable Message Log	label	Enable Message Log
 menu_viewer.xml	Develop/Network/Ping Interpolate Object Positions	label	Ping Interpolate Object Positions
 menu_viewer.xml	Develop/Network/Velocity Interpolate Objects	label	Velocity Interpolate Objects
 menu_viewer.xml	Develop/Recorder	label	Recorder
@@ -4660,7 +4399,6 @@ menu_viewer.xml	Develop/Rendering/Axes	label	Coordinate Axes
 menu_viewer.xml	Develop/Rendering/Bake BRDF LUT	label	Bake BRDF LUT
 menu_viewer.xml	Develop/Rendering/Cache Clear	label	Clear Cache Immediately
 menu_viewer.xml	Develop/Rendering/Collect Font Vertex Buffers	label	Collect Font Vertex Buffers
-menu_viewer.xml	Develop/Rendering/Collect UI Image Vertex Buffers	label	Collect UI Image Vertex Buffers
 menu_viewer.xml	Develop/Rendering/Disable Textures	label	Disable Textures
 menu_viewer.xml	Develop/Rendering/Object-Object Occlusion	label	Object-Object Occlusion
 menu_viewer.xml	Develop/Rendering/Reload Vertex Shader	label	Rebuild Shaders
@@ -4683,14 +4421,9 @@ menu_viewer.xml	Develop/Set Logging Level/None	label	None
 menu_viewer.xml	Develop/Set Logging Level/Warning	label	Warning
 menu_viewer.xml	Develop/UI	label	UI
 menu_viewer.xml	Develop/UI/Debug Camera Controls	label	Debug Camera Controls
-menu_viewer.xml	Develop/UI/Debug Clicks	label	Debug Clicks
-menu_viewer.xml	Develop/UI/Debug Keys	label	Debug Keys
-menu_viewer.xml	Develop/UI/Debug Mouse Events	label	Debug Mouse Events
 menu_viewer.xml	Develop/UI/Debug Name Tooltips	label	Debug Name Tooltips
-menu_viewer.xml	Develop/UI/Debug SelectMgr	label	Debug SelectMgr
 menu_viewer.xml	Develop/UI/Debug Unicode	label	Debug Unicode
 menu_viewer.xml	Develop/UI/Debug Views	label	Debug Views
-menu_viewer.xml	Develop/UI/Debug WindowProc	label	Debug WindowProc
 menu_viewer.xml	Develop/UI/Dump Focus Holder	label	Dump Focus Holder
 menu_viewer.xml	Develop/UI/Dump Font Textures	label	Dump Font Textures
 menu_viewer.xml	Develop/UI/Dump Fonts	label	Dump Fonts
@@ -4704,7 +4437,6 @@ menu_viewer.xml	Develop/UI/Print Selected Object Info	label	Print Selected Objec
 menu_viewer.xml	Develop/Video	label	Video
 menu_viewer.xml	Develop/View Admin Options	label	Show Admin Menu
 menu_viewer.xml	Develop/XUI	label	XUI
-menu_viewer.xml	Develop/XUI/Color Settings	label	Show Color settings
 menu_viewer.xml	Develop/XUI/Flush Names Caches	label	Flush Names Caches
 menu_viewer.xml	Develop/XUI/Reload Color Settings	label	Reload Color Settings
 menu_viewer.xml	Develop/XUI/Send Test IMs	label	Send Test IMs
@@ -4806,9 +4538,8 @@ menu_viewer.xml	World/Environment/Sunrise	label	Sunrise
 menu_viewer.xml	World/Environment/Sunset	label	Sunset
 menu_viewer.xml	World/Environment/Switch to Shared after teleport	label	Switch to Shared after teleport
 menu_viewer.xml	World/Environment/Use Shared Environment	label	Use Shared Environment
-menu_viewer.xml	World/Environment/adjustment_tool	label	Personal Lighting...
+menu_viewer.xml	World/Environment/kv_environment	label	Environment...
 menu_viewer.xml	World/Environment/legacy noon	label	Midday (Legacy)
-menu_viewer.xml	World/Environment/my_environs	label	My Environments...
 menu_viewer.xml	World/Environment/pause_clouds	label	Pause Clouds
 menu_viewer.xml	World/Events	label	Events
 menu_viewer.xml	World/LandShow	label	Show
@@ -5101,7 +4832,6 @@ menu_viewer_icons.xml	Develop/Character/Debug Joint Updates	label	Debug Joint Up
 menu_viewer_icons.xml	Develop/Character/Disable LOD	label	Disable LOD
 menu_viewer_icons.xml	Develop/Character/Display Agent Target	label	Display Agent Target
 menu_viewer_icons.xml	Develop/Character/Dump Attachments	label	Dump Attachments
-menu_viewer_icons.xml	Develop/Character/Dump Local Textures	label	Dump Local Textures
 menu_viewer_icons.xml	Develop/Character/Force Params to Default	label	Force Params to Default
 menu_viewer_icons.xml	Develop/Character/Grab Baked Texture	label	Grab Baked Texture
 menu_viewer_icons.xml	Develop/Character/Grab Baked Texture/Grab Head	label	Head
@@ -5135,7 +4865,6 @@ menu_viewer_icons.xml	Develop/DevelopTerrain/Create Local Paintmap	label	Create 
 menu_viewer_icons.xml	Develop/DevelopTerrain/Delete Local Paintmap	label	Delete Local Paintmap
 menu_viewer_icons.xml	Develop/DevelopTerrain/Rebuild Terrain	label	Rebuild Terrain
 menu_viewer_icons.xml	Develop/DevelopWorld	label	World
-menu_viewer_icons.xml	Develop/DevelopWorld/Dump Region Object Cache	label	Dump Region Object Cache
 menu_viewer_icons.xml	Develop/DevelopWorld/Interest List: 360 Mode	label	Interest Lists 360 Mode
 menu_viewer_icons.xml	Develop/DevelopWorld/Reset Interest Lists	label	Reset Interest Lists
 menu_viewer_icons.xml	Develop/DevelopWorld/Stats Recorder File	label	Record Stats to File
@@ -5150,7 +4879,6 @@ menu_viewer_icons.xml	Develop/Display Info/Show Render Info	label	Show Render In
 menu_viewer_icons.xml	Develop/Display Info/Show Texture Info	label	Show Texture Info
 menu_viewer_icons.xml	Develop/Display Info/Show Time	label	Show Time
 menu_viewer_icons.xml	Develop/Display Info/Show Updates	label	Show Updates to Objects
-menu_viewer_icons.xml	Develop/Dump Scripted Camera	label	Dump Scripted Camera
 menu_viewer_icons.xml	Develop/Force Errors	label	Force an Error
 menu_viewer_icons.xml	Develop/Force Errors/Force Bad Memory Access	label	Force Bad Memory Access
 menu_viewer_icons.xml	Develop/Force Errors/Force Bad Memory Access in Coroutine	label	Force Bad Memory Access in Coroutine
@@ -5175,9 +4903,7 @@ menu_viewer_icons.xml	Develop/GLTF/Upload...	label	Upload...
 menu_viewer_icons.xml	Develop/Leave Admin Options	label	Leave Admin Status
 menu_viewer_icons.xml	Develop/Network	label	Network
 menu_viewer_icons.xml	Develop/Network/AgentPause	label	Pause Agent
-menu_viewer_icons.xml	Develop/Network/Disable Message Log	label	Disable Message Log
 menu_viewer_icons.xml	Develop/Network/Drop a Packet	label	Drop a Packet
-menu_viewer_icons.xml	Develop/Network/Enable Message Log	label	Enable Message Log
 menu_viewer_icons.xml	Develop/Network/Ping Interpolate Object Positions	label	Ping Interpolate Object Positions
 menu_viewer_icons.xml	Develop/Network/Velocity Interpolate Objects	label	Velocity Interpolate Objects
 menu_viewer_icons.xml	Develop/Recorder	label	Recorder
@@ -5234,7 +4960,6 @@ menu_viewer_icons.xml	Develop/Rendering/Axes	label	Coordinate Axes
 menu_viewer_icons.xml	Develop/Rendering/Bake BRDF LUT	label	Bake BRDF LUT
 menu_viewer_icons.xml	Develop/Rendering/Cache Clear	label	Clear Cache Immediately
 menu_viewer_icons.xml	Develop/Rendering/Collect Font Vertex Buffers	label	Collect Font Vertex Buffers
-menu_viewer_icons.xml	Develop/Rendering/Collect UI Image Vertex Buffers	label	Collect UI Image Vertex Buffers
 menu_viewer_icons.xml	Develop/Rendering/Disable Textures	label	Disable Textures
 menu_viewer_icons.xml	Develop/Rendering/Object-Object Occlusion	label	Object-Object Occlusion
 menu_viewer_icons.xml	Develop/Rendering/Reload Vertex Shader	label	Rebuild Shaders
@@ -5257,14 +4982,9 @@ menu_viewer_icons.xml	Develop/Set Logging Level/None	label	None
 menu_viewer_icons.xml	Develop/Set Logging Level/Warning	label	Warning
 menu_viewer_icons.xml	Develop/UI	label	UI
 menu_viewer_icons.xml	Develop/UI/Debug Camera Controls	label	Debug Camera Controls
-menu_viewer_icons.xml	Develop/UI/Debug Clicks	label	Debug Clicks
-menu_viewer_icons.xml	Develop/UI/Debug Keys	label	Debug Keys
-menu_viewer_icons.xml	Develop/UI/Debug Mouse Events	label	Debug Mouse Events
 menu_viewer_icons.xml	Develop/UI/Debug Name Tooltips	label	Debug Name Tooltips
-menu_viewer_icons.xml	Develop/UI/Debug SelectMgr	label	Debug SelectMgr
 menu_viewer_icons.xml	Develop/UI/Debug Unicode	label	Debug Unicode
 menu_viewer_icons.xml	Develop/UI/Debug Views	label	Debug Views
-menu_viewer_icons.xml	Develop/UI/Debug WindowProc	label	Debug WindowProc
 menu_viewer_icons.xml	Develop/UI/Dump Focus Holder	label	Dump Focus Holder
 menu_viewer_icons.xml	Develop/UI/Dump Font Textures	label	Dump Font Textures
 menu_viewer_icons.xml	Develop/UI/Dump Fonts	label	Dump Fonts
@@ -5278,7 +4998,6 @@ menu_viewer_icons.xml	Develop/UI/Print Selected Object Info	label	Print Selected
 menu_viewer_icons.xml	Develop/Video	label	Video
 menu_viewer_icons.xml	Develop/View Admin Options	label	Show Admin Menu
 menu_viewer_icons.xml	Develop/XUI	label	XUI
-menu_viewer_icons.xml	Develop/XUI/Color Settings	label	Show Color settings
 menu_viewer_icons.xml	Develop/XUI/Flush Names Caches	label	Flush Names Caches
 menu_viewer_icons.xml	Develop/XUI/Reload Color Settings	label	Reload Color Settings
 menu_viewer_icons.xml	Develop/XUI/Send Test IMs	label	Send Test IMs
@@ -5380,9 +5099,8 @@ menu_viewer_icons.xml	World/Environment/Sunrise	label	🌅 Sunrise
 menu_viewer_icons.xml	World/Environment/Sunset	label	🌆 Sunset
 menu_viewer_icons.xml	World/Environment/Switch to Shared after teleport	label	Switch to Shared after teleport
 menu_viewer_icons.xml	World/Environment/Use Shared Environment	label	Use Shared Environment
-menu_viewer_icons.xml	World/Environment/adjustment_tool	label	Personal Lighting...
+menu_viewer_icons.xml	World/Environment/kv_environment	label	Environment...
 menu_viewer_icons.xml	World/Environment/legacy noon	label	Midday (Legacy)
-menu_viewer_icons.xml	World/Environment/my_environs	label	My Environments...
 menu_viewer_icons.xml	World/Environment/pause_clouds	label	Pause Clouds
 menu_viewer_icons.xml	World/Events	label	📅 Events
 menu_viewer_icons.xml	World/LandShow	label	👓 Show
@@ -5452,6 +5170,48 @@ menu_wearing_tab.xml	favorites_remove	label	Remove from favorites
 menu_wearing_tab.xml	show_original	label	Show Original
 menu_wearing_tab.xml	take_off	label	Take Off
 menu_wearing_tab.xml	touch_attach	label	Touch
+menu_window_frame.xml	for_all	label	Use This Look For All Windows
+menu_window_frame.xml	menu_blur	label	Frosted Blur
+menu_window_frame.xml	menu_blur/blur_off	label	Off
+menu_window_frame.xml	menu_blur/blur_on	label	On
+menu_window_frame.xml	menu_corner	label	Corners
+menu_window_frame.xml	menu_corner/corner_chamfer	label	Chamfer
+menu_window_frame.xml	menu_corner/corner_round	label	Rounded
+menu_window_frame.xml	menu_corner/corner_square	label	Square
+menu_window_frame.xml	menu_design	label	Window Design
+menu_window_frame.xml	menu_design/design_classic	label	Classic
+menu_window_frame.xml	menu_design/design_cut	label	Cut Deck
+menu_window_frame.xml	menu_design/design_default	label	Use The Default
+menu_window_frame.xml	menu_design/design_frameless	label	Frameless
+menu_window_frame.xml	menu_design/design_glass	label	Glass Slate
+menu_window_frame.xml	menu_focus	label	Focus Highlight
+menu_window_frame.xml	menu_focus/focus_all	label	Line And Shadow
+menu_window_frame.xml	menu_focus/focus_glow	label	Glow
+menu_window_frame.xml	menu_focus/focus_line	label	Top Line
+menu_window_frame.xml	menu_focus/focus_none	label	None
+menu_window_frame.xml	menu_focus/focus_outline	label	Outline
+menu_window_frame.xml	menu_header	label	Title Strip
+menu_window_frame.xml	menu_header/header_bar	label	Strip
+menu_window_frame.xml	menu_header/header_plain	label	Plain
+menu_window_frame.xml	menu_opacity	label	See-Through
+menu_window_frame.xml	menu_opacity/opacity_clear	label	Clear Glass
+menu_window_frame.xml	menu_opacity/opacity_follow	label	Follow Opacity Settings
+menu_window_frame.xml	menu_opacity/opacity_glass	label	Light Glass
+menu_window_frame.xml	menu_opacity/opacity_solid	label	Solid
+menu_window_frame.xml	menu_outline	label	Outline
+menu_window_frame.xml	menu_outline/outline_accent	label	Accent
+menu_window_frame.xml	menu_outline/outline_gradient	label	Gradient
+menu_window_frame.xml	menu_outline/outline_hair	label	Hairline
+menu_window_frame.xml	menu_outline/outline_none	label	None
+menu_window_frame.xml	menu_shadow	label	Drop Shadow
+menu_window_frame.xml	menu_shadow/shadow_hard	label	Hard
+menu_window_frame.xml	menu_shadow/shadow_off	label	Off
+menu_window_frame.xml	menu_shadow/shadow_soft	label	Soft
+menu_window_frame.xml	menu_title	label	Title Bar
+menu_window_frame.xml	menu_title/title_merged	label	Merged
+menu_window_frame.xml	menu_title/title_none	label	None
+menu_window_frame.xml	menu_title/title_separate	label	Separate
+menu_window_frame.xml	reset	label	Reset This Window
 mime_types_linux.xml	application/javascript/application/javascript_label	#text	Javascript
 mime_types_linux.xml	application/ogg/application/ogg_label	#text	Ogg Audio/Video
 mime_types_linux.xml	application/pdf/application/pdf_label	#text	PDF Document
@@ -5868,7 +5628,6 @@ notifications.xml	ChangeObjectBonusFactor/okcancelignore	notext	Cancel
 notifications.xml	ChangeObjectBonusFactor/okcancelignore	yestext	OK
 notifications.xml	ChangeProxySettings	#text	Proxy settings take effect after you restart [APP_NAME].
 notifications.xml	ChangeProxySettings/okbutton	yestext	OK
-notifications.xml	ChangeSkin	#text	The new skin will appear after you restart [APP_NAME].
 notifications.xml	ChatHistoryIsBusyAlert	#text	Chat history file is busy with previous operation. Please try again in a few minutes or choose chat with another person.
 notifications.xml	ChatHistoryIsBusyAlert/okbutton	yestext	OK
 notifications.xml	ChatServiceHistoryDeleteFailed	#text	Some local history could not be deleted safely. History remains hidden until Delete Transcripts succeeds.
@@ -7288,10 +7047,6 @@ notifications.xml	SaveSettingAs	#text	Save current environmental settings as:
 notifications.xml	SaveSettingAs	label	Save Environmental Settings
 notifications.xml	SaveSettingAs/form/Cancel	text	Cancel
 notifications.xml	SaveSettingAs/form/OK	text	OK
-notifications.xml	SaveUIHueProfileAs	#text	Save current UI hue sliders as a color profile:
-notifications.xml	SaveUIHueProfileAs	label	Save UI Hue Profile
-notifications.xml	SaveUIHueProfileAs/form/Cancel	text	Cancel
-notifications.xml	SaveUIHueProfileAs/form/OK	text	OK
 notifications.xml	SaveWearableAs	#text	Save item to my inventory as:
 notifications.xml	SaveWearableAs	label	Save Wearable
 notifications.xml	SaveWearableAs/form/Cancel	text	Cancel
@@ -7685,45 +7440,6 @@ notifications.xml	skipnexttimesessiononly	#text	Don't show me this again (for cu
 notifications.xml	timeout_tport	#text	Sorry, but system was unable to complete the teleport connection. Try again in a moment.
 notifications.xml	too_many_uploads_tport	#text	The asset queue in this region is currently clogged so your teleport request will not be able to succeed in a timely manner. Please try again in a few minutes or go to a less busy area.
 panel_active_object_row.xml	object_name	#text	Unnamed Object
-panel_ao.xml	animation_overrider_panel/UseAO	label	Use the AO!
-panel_ao.xml	animation_overrider_panel/UseAO	tool_tip	Turns on the system.
-panel_ao.xml	animation_overrider_panel/UseAOStands	label	Use AO Stands
-panel_ao.xml	animation_overrider_panel/UseAOStands	tool_tip	Toggle usage of stands. (reload AO) to see change inworld.
-panel_ao.xml	animation_overrider_panel/ao_activate	tool_tip	Activate this animation set now.
-panel_ao.xml	animation_overrider_panel/ao_add	tool_tip	Create a new animation set.
-panel_ao.xml	animation_overrider_panel/ao_animation_move_trash_panel/ao_move_down	tool_tip	Move the selected animation down in the list.
-panel_ao.xml	animation_overrider_panel/ao_animation_move_trash_panel/ao_move_up	tool_tip	Move the selected animation up in the list.
-panel_ao.xml	animation_overrider_panel/ao_animation_move_trash_panel/ao_trash	tool_tip	Remove the selected animation from the list.
-panel_ao.xml	animation_overrider_panel/ao_cycle	label	Cycle
-panel_ao.xml	animation_overrider_panel/ao_cycle	tool_tip	Play a different animation from the list every time the animation state is called.
-panel_ao.xml	animation_overrider_panel/ao_cycle_time	tool_tip	Time before switching to the next animation in the list. Set this to 0 to disable automatic animation cycling.
-panel_ao.xml	animation_overrider_panel/ao_cycle_time_seconds_label	value	Cycle time (seconds):
-panel_ao.xml	animation_overrider_panel/ao_default	label	Default
-panel_ao.xml	animation_overrider_panel/ao_default	tool_tip	Make this animation set the default set that plays when you log in.
-panel_ao.xml	animation_overrider_panel/ao_disable_stands_in_mouselook	label	Disable Stands in Mouselook
-panel_ao.xml	animation_overrider_panel/ao_disable_stands_in_mouselook	tool_tip	If you need to preserve your custom stand animation in mouselook, check this box.
-panel_ao.xml	animation_overrider_panel/ao_less	tool_tip	Show small Animation Overrider interface.
-panel_ao.xml	animation_overrider_panel/ao_randomize	label	Randomize order
-panel_ao.xml	animation_overrider_panel/ao_randomize	tool_tip	Randomize order of animations in cycle mode.
-panel_ao.xml	animation_overrider_panel/ao_reload	label	Reload
-panel_ao.xml	animation_overrider_panel/ao_reload	tool_tip	Reload animation overrider configuration.
-panel_ao.xml	animation_overrider_panel/ao_remove	tool_tip	Remove this animation set.
-panel_ao.xml	animation_overrider_panel/ao_set_selection_combo	tool_tip	Select animation set to edit.
-panel_ao.xml	animation_overrider_panel/ao_sit_override	label	Override Sits
-panel_ao.xml	animation_overrider_panel/ao_sit_override	tool_tip	Check this if you want sit animation overrides.
-panel_ao.xml	animation_overrider_panel/ao_smart	label	Be smart
-panel_ao.xml	animation_overrider_panel/ao_smart	tool_tip	Smart mode tries to determine if the sit override would clash with the object's own animation and disables the overrider temporarily.
-panel_ao.xml	animation_overrider_panel/ao_state_selection_combo	tool_tip	Select animation state to edit.
-panel_ao.xml	animation_overrider_panel/next_previous_buttons_stack/next_previous_buttons_stack_left/ao_previous	tool_tip	Switch to previous animation of the current state.
-panel_ao.xml	animation_overrider_panel/next_previous_buttons_stack/next_previous_buttons_stack_right/ao_next	tool_tip	Switch to next animation of the current state.
-panel_ao.xml	animation_overrider_panel_small/ao_more	tool_tip	Show full interface for configuration.
-panel_ao.xml	animation_overrider_panel_small/ao_next_small	tool_tip	Switch to next animation of the current state.
-panel_ao.xml	animation_overrider_panel_small/ao_previous_small	tool_tip	Switch to previous animation of the current state.
-panel_ao.xml	animation_overrider_panel_small/ao_set_selection_combo_small	tool_tip	Select animation set to edit.
-panel_ao.xml	animation_overrider_panel_small/ao_sit_override_small	label	Sits
-panel_ao.xml	animation_overrider_panel_small/ao_sit_override_small	tool_tip	Check this if you want sit animation overrides.
-panel_ao.xml	ao_reload_cover/ao_reload_text_panel/reload_label	#text	Reloading Config
-panel_ao.xml	ao_reload_cover/ao_reload_text_panel/wait_label	#text	Please Wait
 panel_avatar_list_item.xml	FormatDays	#text	[COUNT]d
 panel_avatar_list_item.xml	FormatHours	#text	[COUNT]h
 panel_avatar_list_item.xml	FormatMinutes	#text	[COUNT]m
@@ -7739,21 +7455,12 @@ panel_avatar_list_item.xml	permission_map_icon	tool_tip	This friend can locate y
 panel_avatar_list_item.xml	permission_online_icon	tool_tip	This friend can see when you're online
 panel_avatar_list_item.xml	profile_btn	tool_tip	View profile
 panel_avatar_list_item.xml	speaking_indicator	tool_tip	Voice volume
-panel_avatar_tag.xml	msg_caption/sender_tag_name	#text	Angela Tester
-panel_avatar_tag.xml	msg_text	#text	The quick brown fox jumps over the lazy dog.
-panel_body_parts_list_item.xml	btn_edit_panel/btn_edit	tool_tip	Edit this shape
-panel_body_parts_list_item.xml	btn_lock	tool_tip	You don't have permission to edit
-panel_bodyparts_list_button_bar.xml	switch_btn	label	Switch
 panel_camera_preset_item.xml	delete_btn	tool_tip	Delete preset
 panel_camera_preset_item.xml	preset_name	value	Default
 panel_camera_preset_item.xml	reset_btn	tool_tip	Reset preset to default
 panel_chat_header.xml		label	im_header
 panel_chat_header_kv.xml		label	im_header
 panel_chiclet_bar.xml	toolbar_stack/notification_well_panel/notification_well/Unread	tool_tip	Notifications
-panel_clothing_list_button_bar.xml	add_btn	label	Add +
-panel_clothing_list_item.xml	btn_delete	tool_tip	Remove from outfit
-panel_clothing_list_item.xml	btn_edit_panel/btn_edit	tool_tip	Edit this wearable
-panel_clothing_list_item.xml	btn_lock	tool_tip	You don't have permission to edit
 panel_cof_wearables.xml	cof_wearables_accordion/tab_attachments	title	Attachments
 panel_cof_wearables.xml	cof_wearables_accordion/tab_body_parts	title	Body Parts
 panel_cof_wearables.xml	cof_wearables_accordion/tab_clothing	title	Clothing
@@ -7761,7 +7468,6 @@ panel_conversation_list_item.xml	conversation_item_stack/conversation_title_pane
 panel_conversation_log_list_item.xml	delete_btn	tool_tip	Remove this entry
 panel_conversation_log_list_item.xml	unread_ims_icon	tool_tip	Messages arrived while you were logged out
 panel_conversation_log_list_item.xml	voice_session_icon	tool_tip	Included a voice conversation
-panel_deletable_wearable_list_item.xml	btn_delete	tool_tip	Remove from outfit
 panel_dir_classified.xml		label	Classifieds
 panel_dir_classified.xml	Category/AnyCategory	label	Any Category
 panel_dir_classified.xml	Category/Employment	label	Employment
@@ -7881,7 +7587,6 @@ panel_dir_web.xml		label	Web
 panel_dir_web.xml	back_btn	tool_tip	Navigate back
 panel_dir_web.xml	forward_btn	tool_tip	Navigate forward
 panel_dir_web.xml	home_btn	tool_tip	Search page
-panel_dummy_clothing_list_item.xml	btn_add_panel/btn_add	tool_tip	Add more items of this type
 panel_edit_alpha.xml	avatar_alpha_color_panel_scroll/avatar_alpha_color_panel/Eye Alpha	label	Eye Alpha
 panel_edit_alpha.xml	avatar_alpha_color_panel_scroll/avatar_alpha_color_panel/Eye Alpha	tool_tip	Click to choose a picture
 panel_edit_alpha.xml	avatar_alpha_color_panel_scroll/avatar_alpha_color_panel/Hair Alpha	label	Hair Alpha
@@ -8089,19 +7794,6 @@ panel_event_info.xml	none	#text	none
 panel_event_info.xml	notify	#text	Notify
 panel_event_info.xml	notify_btn	label	Notify
 panel_event_info.xml	teleport_btn	label	Teleport
-panel_experience_info.xml	title	value	Experience Profile
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/details panel/ContentRating	#text	Rating:
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/details panel/ContentRatingText	#text	Adult
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/details panel/Owner	#text	Owner:
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/details panel/OwnerText	#text	Kyle
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/details panel/edit_btn	label	Edit
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/location panel/Location	#text	Location:
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/location panel/LocationTextText	#text	someplace
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/location panel/map_btn	label	Map
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/location panel/teleport_btn	label	Teleport
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/marketplace panel/Location	#text	Marketplace store:
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/marketplace panel/LocationTextText	#text	someplace
-panel_experience_info.xml	xp_scroll/scrolling_panel/ls1/title panel/experience_title	value	Kyle's Superhero RPG
 panel_experience_list_editor.xml	btn_add	label	Add...
 panel_experience_list_editor.xml	btn_profile	label	Profile...
 panel_experience_list_editor.xml	btn_remove	label	Remove
@@ -8336,40 +8028,9 @@ panel_navigation_bar.xml	nvp_stack/navigation_layout_panel/navigation_panel/back
 panel_navigation_bar.xml	nvp_stack/navigation_layout_panel/navigation_panel/forward_btn	tool_tip	Go forward one location
 panel_navigation_bar.xml	nvp_stack/navigation_layout_panel/navigation_panel/home_btn	tool_tip	Teleport to my home location
 panel_navigation_bar.xml	nvp_stack/navigation_layout_panel/navigation_panel/location_combo	label	Location
-panel_nearby_chat_bar.xml	chat_box	label	Click here to chat.
-panel_nearby_chat_bar.xml	chat_box	tool_tip	Press Enter to say, Ctrl+Enter to shout
-panel_nearby_chat_bar.xml	show_nearby_chat	tool_tip	Shows/hides nearby chat log
 panel_nearby_media.xml	empty_item_text	#text	<empty>
-panel_nearby_media.xml	media_item_count_format	#text	(%ld media items)
-panel_nearby_media.xml	minimized_controls/all_nearby_media_disable_btn	label	Stop All
-panel_nearby_media.xml	minimized_controls/all_nearby_media_disable_btn	tool_tip	Turn all nearby media off
-panel_nearby_media.xml	minimized_controls/all_nearby_media_enable_btn	label	Start All
-panel_nearby_media.xml	minimized_controls/all_nearby_media_enable_btn	tool_tip	Turn all nearby media on
-panel_nearby_media.xml	minimized_controls/more_btn	label	More >>
-panel_nearby_media.xml	minimized_controls/more_btn	label_selected	<< Less
-panel_nearby_media.xml	minimized_controls/more_btn	tool_tip	Advanced Controls
-panel_nearby_media.xml	minimized_controls/open_prefs_btn	tool_tip	Bring up media prefs
-panel_nearby_media.xml	nearby_media_panel/media_controls_panel/media_controls/mute/mute_btn	tool_tip	Mute audio on selected media
-panel_nearby_media.xml	nearby_media_panel/media_controls_panel/media_controls/pause/pause_btn	tool_tip	Pause selected media
-panel_nearby_media.xml	nearby_media_panel/media_controls_panel/media_controls/play/play_btn	tool_tip	Play selected media
-panel_nearby_media.xml	nearby_media_panel/media_controls_panel/media_controls/stop/stop_btn	tool_tip	Stop selected media
-panel_nearby_media.xml	nearby_media_panel/media_controls_panel/media_controls/unzoom/unzoom_btn	tool_tip	Zoom back from selected media
-panel_nearby_media.xml	nearby_media_panel/media_controls_panel/media_controls/volume_slider_ctrl/volume_slider	tool_tip	Audio volume for selected media
-panel_nearby_media.xml	nearby_media_panel/media_controls_panel/media_controls/zoom/zoom_btn	tool_tip	Zoom into selected media
-panel_nearby_media.xml	nearby_media_panel/media_list/media_class	label	Class
-panel_nearby_media.xml	nearby_media_panel/media_list/media_debug	label	Debug
-panel_nearby_media.xml	nearby_media_panel/media_list/media_name	label	Name
-panel_nearby_media.xml	nearby_media_panel/media_list/media_proximity	label	Proximity
-panel_nearby_media.xml	nearby_media_panel/media_list/media_visibility	label	Visible
-panel_nearby_media.xml	nearby_media_panel/nearby_media_title	#text	Nearby Media
-panel_nearby_media.xml	nearby_media_panel/show_combo/All	label	All
-panel_nearby_media.xml	nearby_media_panel/show_combo/OnOthers	label	On other Avatars
-panel_nearby_media.xml	nearby_media_panel/show_combo/OutsideParcel	label	Outside this Parcel
-panel_nearby_media.xml	nearby_media_panel/show_combo/WithinParcel	label	In this Parcel
-panel_nearby_media.xml	nearby_media_panel/show_text	#text	Show:
 panel_nearby_media.xml	parcel_audio_name	#text	Parcel Streaming Audio
 panel_nearby_media.xml	parcel_media_name	#text	Parcel Streaming Media
-panel_nearby_media.xml	playing_suffix	#text	(playing)
 panel_notification.xml	control_panel	label	control_panel
 panel_notification.xml	info_panel	label	info_panel
 panel_notification_list_item.xml	group_fee_text	#text	Fee: [GROUP_FEE]
@@ -8524,14 +8185,6 @@ panel_postcard_settings.xml	postcard_size_combo	label	Resolution
 panel_postcard_settings.xml	postcard_size_combo/CurrentWindow	label	Current Window
 panel_postcard_settings.xml	postcard_size_combo/Custom	label	Custom
 panel_postcard_settings.xml	postcard_snapshot_width	label	Width x Height
-panel_presets_camera_pulldown.xml	Camera Presets	#text	Camera Presets
-panel_presets_camera_pulldown.xml	open_prefs_btn	label	Open Camera floater
-panel_presets_camera_pulldown.xml	open_prefs_btn	tool_tip	Bring up Camera floater
-panel_presets_pulldown.xml	Graphic Presets	#text	Graphic Presets
-panel_presets_pulldown.xml	open_autofps_btn	label	S24 Tune-Up
-panel_presets_pulldown.xml	open_autofps_btn	tool_tip	Open S24 Tune-Up
-panel_presets_pulldown.xml	open_prefs_btn	label	Graphics Preferences
-panel_presets_pulldown.xml	open_prefs_btn	tool_tip	Bring up graphics prefs
 panel_prim_media_controls.xml	control_background_image_name	#text	Inspector_Background
 panel_prim_media_controls.xml	media_controls/back/back_btn	tool_tip	Navigate back
 panel_prim_media_controls.xml	media_controls/close/close_btn	tool_tip	Zoom Back
@@ -8864,15 +8517,6 @@ panel_script_ed_kv.xml	compile_target/compile_target_mono	label	LSL on Mono (rec
 panel_script_ed_kv.xml	loading	#text	Loading...
 panel_script_ed_kv.xml	public_objects_can_not_run	#text	Public Objects cannot run scripts
 panel_script_ed_kv.xml	script_running	#text	Running
-panel_script_experience.xml		title	EXPERIENCE
-panel_script_experience.xml	Expand Experience	label	Experience
-panel_script_experience.xml	No Experiences	#text	You are not a contributor to any experiences.
-panel_script_experience.xml	enable_xp	label	Uses Experience
-panel_script_experience.xml	xp_details/xp_choose_panel/Experiences...	label	Choose Experience...
-panel_script_experience.xml	xp_details/xp_layout_panel/lbl_associate	#text	Associate with:
-panel_script_experience.xml	xp_details/xp_layout_panel/lbl_associated	#text	Associated with:
-panel_script_experience.xml	xp_details/xp_layout_panel/lbl_contribute	#text	You can contribute:
-panel_script_experience.xml	xp_details/xp_layout_panel/lbl_script	#text	Script:
 panel_script_limits_my_avatar.xml		label	MY AVATAR
 panel_script_limits_my_avatar.xml	loading_text	#text	Loading...
 panel_script_limits_my_avatar.xml	refresh_list_btn	label	Refresh List
@@ -8901,69 +8545,6 @@ panel_scrolling_param.xml	param slider	label	[DESC]
 panel_scrolling_param.xml	reset	label	Reset
 panel_scrolling_param.xml	reset	tool_tip	Put this slider back to its saved value
 panel_scrolling_param_base.xml	param slider	label	[DESC]
-panel_settings_sky_atmos.xml		label	Atmosphere & Lighting
-panel_settings_sky_atmos.xml	brightness_string	#text	Brightness:
-panel_settings_sky_atmos.xml	hdr_string	#text	HDR Scale:
-panel_settings_sky_atmos.xml	hdr_tooltip	#text	Intensity of lighting effects such as realistically bright skies and dynamic exposure. 1.0 is the default, 0 is off, values between 0 and 1 are mixing Ambient with HDR.
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/left_lp/droplet_radius_label	#text	Droplet Radius:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/left_lp/haze_density_label	#text	Haze Density:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/left_lp/haze_horizon_label	#text	Haze Horizon:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/left_lp/ice_level_label	#text	Ice Level:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/left_lp/moisture_level_label	#text	Moisture Level:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/right_lp/density_multiplier_label	#text	Density Multiplier:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/right_lp/distance_multiplier_label	#text	Distance Multiplier:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/right_lp/maximum_altitude_label	#text	Maximum Altitude:
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/right_lp/probe_ambiance	tool_tip	Intensity of environment based indirect lighting. At zero HDR scale becomes Brightness
-panel_settings_sky_atmos.xml	main_ls/bottom_lp/atmosphere1/right_lp/scene_gamma_label	#text	Brightness:
-panel_settings_sky_atmos.xml	main_ls/top_lp/ambient_color_label	#text	Ambient Color:
-panel_settings_sky_atmos.xml	main_ls/top_lp/blue_density_label	#text	Blue Density:
-panel_settings_sky_atmos.xml	main_ls/top_lp/blue_horizon_label	#text	Blue Horizon:
-panel_settings_sky_clouds.xml		label	Clouds
-panel_settings_sky_clouds.xml	main_ls/left_lp/cloud_color_label	#text	Cloud Color:
-panel_settings_sky_clouds.xml	main_ls/left_lp/cloud_coverage_label	#text	Cloud Coverage:
-panel_settings_sky_clouds.xml	main_ls/left_lp/cloud_image_label	#text	Cloud Image:
-panel_settings_sky_clouds.xml	main_ls/left_lp/cloud_scale_label	#text	Cloud Scale:
-panel_settings_sky_clouds.xml	main_ls/left_lp/cloud_scroll_label	#text	Cloud Scroll:
-panel_settings_sky_clouds.xml	main_ls/left_lp/cloud_variance_label	#text	Cloud Variance:
-panel_settings_sky_clouds.xml	main_ls/right_lp/cloud_density_label	#text	Cloud Density:
-panel_settings_sky_clouds.xml	main_ls/right_lp/cloud_detail_label	#text	Cloud Detail:
-panel_settings_sky_density.xml		label	Density
-panel_settings_sky_density.xml	main_ls/lp_1/rayleigh_constant	label	Rayleigh Constant Term:
-panel_settings_sky_density.xml	main_ls/lp_1/rayleigh_exponential	label	Rayleigh Exponential Term:
-panel_settings_sky_density.xml	main_ls/lp_1/rayleigh_exponential_scale	label	Rayleigh Exponential Scale:
-panel_settings_sky_density.xml	main_ls/lp_1/rayleigh_linear	label	Rayleigh Linear Term:
-panel_settings_sky_density.xml	main_ls/lp_1/rayleigh_max_altitude	label	Rayleigh Max Altitude:
-panel_settings_sky_density.xml	main_ls/lp_2/mie_aniso_factor	label	Mie Aniso Factor:
-panel_settings_sky_density.xml	main_ls/lp_2/mie_constant	label	Mie Constant Term:
-panel_settings_sky_density.xml	main_ls/lp_2/mie_exponential	label	Mie Exponential Term:
-panel_settings_sky_density.xml	main_ls/lp_2/mie_exponential_scale	label	Mie Exponential Scale:
-panel_settings_sky_density.xml	main_ls/lp_2/mie_linear	label	Mie Linear Term:
-panel_settings_sky_density.xml	main_ls/lp_2/mie_max_altitude	label	Mie Max Altitude:
-panel_settings_sky_density.xml	main_ls/lp_3/absorption_constant	label	Absorption Constant Term:
-panel_settings_sky_density.xml	main_ls/lp_3/absorption_exponential	label	Absorption Exponential Term:
-panel_settings_sky_density.xml	main_ls/lp_3/absorption_exponential_scale	label	Absorption Exponential Scale:
-panel_settings_sky_density.xml	main_ls/lp_3/absorption_linear	label	Absorption Linear Term:
-panel_settings_sky_density.xml	main_ls/lp_3/absorption_max_altitude	label	Absorption Max Altitude:
-panel_settings_sky_sunmoon.xml		label	Sun & Moon
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/brightness_label	#text	Brightness:
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/moon_azimuth_label	#text	Azimuth:
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/moon_elevation_label	#text	Elevation:
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/moon_image_label	#text	Image:
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/moon_label	#text	Moon
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/moonbeacon	label	Show Beacon
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/position_label	#text	Position:
-panel_settings_sky_sunmoon.xml	main_ls/moon_layout/scale_label	#text	Scale:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/color_label	#text	Color:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/glow_focus_label	#text	Glow Focus:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/glow_size_label	#text	Glow Size:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/image_label	#text	Image:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/position_label	#text	Position:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/scale_label	#text	Scale:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/star_brightness_label	#text	Star Brightness:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/sun_azimuth_label	#text	Azimuth:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/sun_elevation_label	#text	Elevation:
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/sun_stars_label	#text	Sun & Stars
-panel_settings_sky_sunmoon.xml	main_ls/sun_layout/sunbeacon	label	Show Beacon
 panel_settings_terrain_elevation.xml		label	Elevation
 panel_settings_terrain_elevation.xml	bake_terrain_btn	label	Bake Terrain
 panel_settings_terrain_elevation.xml	bake_terrain_btn	tool_tip	Set current terrain as mid-point for raise/lower limits
@@ -9018,25 +8599,6 @@ panel_settings_terrain_transform.xml	terrain3OffsetV	label	Offset v
 panel_settings_terrain_transform.xml	terrain3Rotation	label	Rotation
 panel_settings_terrain_transform.xml	terrain3ScaleU	label	Scale u
 panel_settings_terrain_transform.xml	terrain3ScaleV	label	Scale v
-panel_settings_water.xml		label	Water
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_left/large_wave_speed_label	#text	Large Wave Speed
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_left/normal_map_label	#text	Normal Map
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_left/reflection_wavelet_scale_label	#text	Reflection Wavelet Scale
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_left/small_wave_speed_label	#text	Small Wave Speed
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_right/blur_multiplier_label	#text	Blur Multiplier
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_right/refraction_and_blur_label	#text	Refraction And Blur:
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_right/refraction_scale_above_label	#text	Refraction Scale (Above)
-panel_settings_water.xml	water_stack1/lp_bottom/water_stack2/lp_right/refraction_scale_below_label	#text	Refraction Scale (Below)
-panel_settings_water.xml	water_stack1/lp_top/FresnelOffsetText	#text	Fresnel Offset:
-panel_settings_water.xml	water_stack1/lp_top/FresnelScaleText	#text	Fresnel Scale:
-panel_settings_water.xml	water_stack1/lp_top/color_label	#text	Color:
-panel_settings_water.xml	water_stack1/lp_top/density_exponent_label	#text	Density Exponent:
-panel_settings_water.xml	water_stack1/lp_top/underwater_modifier_label	#text	Underwater Modifier:
-panel_settings_water.xml	water_stack1/lp_top/water_fog_label	#text	Water Fog:
-panel_side_tray_tab_caption.xml	dock	tool_tip	Dock
-panel_side_tray_tab_caption.xml	show_help	tool_tip	Show Help
-panel_side_tray_tab_caption.xml	sidetray_tab_title	value	Side Panel
-panel_side_tray_tab_caption.xml	undock	tool_tip	Undock
 panel_snapshot_burst.xml	burst_bracket_check	label	Exposure Bracket
 panel_snapshot_burst.xml	burst_count_spinner	label	Shots
 panel_snapshot_burst.xml	burst_ev_spinner	label	EV step
@@ -9137,7 +8699,6 @@ panel_status_bar.xml	packet_loss_tooltip	#text	Packet Loss
 panel_status_bar.xml	time	#text	[hour, datetime, slt]:[min, datetime, slt] [timezone,datetime, slt]
 panel_status_bar.xml	timeTooltip	#text	[weekday, datetime, slt], [day, datetime, slt] [month, datetime, slt] [year, datetime, slt]
 panel_status_bar.xml	time_ampm	#text	[hour12, datetime, slt]:[min, datetime, slt] [ampm, datetime, slt] [timezone,datetime, slt]
-panel_sys_well_item.xml	title	#text	Beware the trout. BEWARE! THE! TROUT!
 panel_teleport_history.xml	history_accordion/1_month_and_older	title	1 month and older
 panel_teleport_history.xml	history_accordion/2_days_ago	title	2 days ago
 panel_teleport_history.xml	history_accordion/3_days_ago	title	3 days ago
@@ -9262,17 +8823,6 @@ panel_tools_texture.xml	shinytexture control	tool_tip	Click to choose a picture
 panel_tools_texture.xml	tex gen	#text	Mapping
 panel_tools_texture.xml	texture control	label	Texture
 panel_tools_texture.xml	texture control	tool_tip	Click to choose a picture
-panel_volume_pulldown.xml	Media Volume	label	Media
-panel_volume_pulldown.xml	Music Volume	label	Music
-panel_volume_pulldown.xml	SFX Volume	label	Sounds
-panel_volume_pulldown.xml	System Volume	label	All
-panel_volume_pulldown.xml	UI Volume	label	Buttons
-panel_volume_pulldown.xml	Voice Volume	label	Voice
-panel_volume_pulldown.xml	Wind Volume	label	Ambient
-panel_volume_pulldown.xml	enable_media	tool_tip	Enable Streaming Media
-panel_volume_pulldown.xml	enable_music	tool_tip	Enable Streaming Music
-panel_volume_pulldown.xml	enable_voice_check	tool_tip	Enable Voice Chat
-panel_volume_pulldown.xml	gesture_audio_play_btn	tool_tip	Enable sounds from gestures
 panel_world_map.xml	InvalidLocation	#text	Invalid Location
 panel_world_map.xml	Loading	#text	Loading...
 panel_world_map.xml	floater_map_northeast	#text	NE
@@ -9791,8 +9341,8 @@ strings.xml	Command_Conversations_Label	#text	Conversations
 strings.xml	Command_Conversations_Tooltip	#text	Converse with everyone
 strings.xml	Command_Destinations_Label	#text	Destinations
 strings.xml	Command_Destinations_Tooltip	#text	Destinations of interest
-strings.xml	Command_Environments_Label	#text	My Environments
-strings.xml	Command_Environments_Tooltip	#text	My Environments
+strings.xml	Command_Environments_Label	#text	Environment
+strings.xml	Command_Environments_Tooltip	#text	Environment
 strings.xml	Command_Gestures_Label	#text	Gestures
 strings.xml	Command_Gestures_Tooltip	#text	Gestures for your avatar
 strings.xml	Command_Grid_Status_Label	#text	Grid status

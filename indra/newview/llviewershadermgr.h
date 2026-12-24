@@ -27,12 +27,12 @@
 #ifndef LL_VIEWER_SHADER_MGR_H
 #define LL_VIEWER_SHADER_MGR_H
 
-#include "llshadermgr.h"
+#include "DXShaderLibrary.h"
 #include "llmaterial.h"
 
 #define LL_DEFERRED_MULTI_LIGHT_COUNT 16
 
-class LLViewerShaderMgr : public LLShaderMgr
+class LLViewerShaderMgr : public DXShaderLibrary
 {
 public:
 	static bool sInitialized;
@@ -105,7 +105,7 @@ public:
 		friend bool operator == (shader_iter const& a, shader_iter const& b);
 		friend bool operator != (shader_iter const& a, shader_iter const& b);
 
-		typedef std::vector<LLHLSLShader*>::const_iterator base_iter_t;
+		typedef std::vector<DXShaderProgram*>::const_iterator base_iter_t;
 	public:
 		shader_iter()
 		{
@@ -115,12 +115,12 @@ public:
 		{
 		}
 
-		LLHLSLShader& operator * () const
+		DXShaderProgram& operator * () const
 		{
 			return **mIter;
 		}
 
-		LLHLSLShader* operator -> () const
+		DXShaderProgram* operator -> () const
 		{
 			return *mIter;
 		}
@@ -145,13 +145,13 @@ public:
 
 	/* virtual */ std::string getShaderDirPrefix(void);
 
-	/* virtual */ void updateShaderUniforms(LLHLSLShader* shader);
+	/* virtual */ void updateShaderUniforms(DXShaderProgram* shader);
 
 	static void purgeShaderCache();
 
 private:
 	// the list of shaders we need to propagate parameters to.
-	std::vector<LLHLSLShader*> mShaderList;
+	std::vector<DXShaderProgram*> mShaderList;
 
 	// Flag to indicate shader reload is pending
 	bool mDeferredShaderReloadPending = false;
@@ -170,123 +170,122 @@ inline bool operator != (LLViewerShaderMgr::shader_iter const& a, LLViewerShader
 extern LLVector4            gShinyOrigin;
 
 //utility shaders
-extern LLHLSLShader         gOcclusionProgram;
-extern LLHLSLShader         gOcclusionCubeProgram;
-extern LLHLSLShader         gGlowCombineProgram;
-extern LLHLSLShader         gReflectionMipProgram;
-extern LLHLSLShader         gSSRProgram;
-extern LLHLSLShader         gSSRResolveProgram;
-extern LLHLSLShader         gGaussianProgram;
-extern LLHLSLShader         gRadianceGenProgram;
-extern LLHLSLShader         gHeroRadianceGenProgram;
-extern LLHLSLShader         gIrradianceGenProgram;
+extern DXShaderProgram         gOcclusionProgram;
+extern DXShaderProgram         gOcclusionCubeProgram;
+extern DXShaderProgram         gGlowCombineProgram;
+extern DXShaderProgram         gReflectionMipProgram;
+extern DXShaderProgram         gSSRProgram;
+extern DXShaderProgram         gSSRResolveProgram;
+extern DXShaderProgram         gGaussianProgram;
+extern DXShaderProgram         gRadianceGenProgram;
+extern DXShaderProgram         gHeroRadianceGenProgram;
+extern DXShaderProgram         gIrradianceGenProgram;
 // S24 : cube-to-equirectangular projection (360 capture).
-extern LLHLSLShader         gEquirectProjectProgram;
+extern DXShaderProgram         gEquirectProjectProgram;
 // S24 : un-mirrors one captured cube face before storage - see flipXF.hlsl.
-extern LLHLSLShader         gFlipXProgram;
+extern DXShaderProgram         gFlipXProgram;
 // [S24] login backdrop (kvloginbackdrop.cpp): the reduced-size sky, and the pass that paints it on the login panel.
 // Optional: neither failing to build counts as a shader failure.
-extern LLHLSLShader         gLoginBackdropSkyProgram;
-extern LLHLSLShader         gLoginBackdropProgram;
-extern LLHLSLShader         gGlowCombineFXAAProgram;
-extern LLHLSLShader         gDebugProgram;
+extern DXShaderProgram         gLoginBackdropProgram;
+extern DXShaderProgram         gGlowCombineFXAAProgram;
+extern DXShaderProgram         gDebugProgram;
 enum NormalDebugShaderVariant : S32
 {
 	NORMAL_DEBUG_SHADER_DEFAULT,
 	NORMAL_DEBUG_SHADER_WITH_TANGENTS,
 	NORMAL_DEBUG_SHADER_COUNT
 };
-extern LLHLSLShader         gNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
-extern LLHLSLShader         gSkinnedNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
-extern LLHLSLShader         gClipProgram;
-extern LLHLSLShader         gBenchmarkProgram;
-extern LLHLSLShader         gReflectionProbeDisplayProgram;
-extern LLHLSLShader         gCopyProgram;
-extern LLHLSLShader         gCopyDepthProgram;
-extern LLHLSLShader         gPBRTerrainBakeProgram;
-extern LLHLSLShader         gDrawColorProgram;
+extern DXShaderProgram         gNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
+extern DXShaderProgram         gSkinnedNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
+extern DXShaderProgram         gClipProgram;
+extern DXShaderProgram         gBenchmarkProgram;
+extern DXShaderProgram         gReflectionProbeDisplayProgram;
+extern DXShaderProgram         gCopyProgram;
+extern DXShaderProgram         gCopyDepthProgram;
+extern DXShaderProgram         gPBRTerrainBakeProgram;
+extern DXShaderProgram         gDrawColorProgram;
 
 //output tex0[tc0] - tex1[tc1]
-extern LLHLSLShader         gTwoTextureCompareProgram;
+extern DXShaderProgram         gTwoTextureCompareProgram;
 //discard some fragments based on user-set color tolerance
-extern LLHLSLShader         gOneTextureFilterProgram;
+extern DXShaderProgram         gOneTextureFilterProgram;
 
 //object shaders
-extern LLHLSLShader     gObjectPreviewProgram;
-extern LLHLSLShader        gPhysicsPreviewProgram;
-extern LLHLSLShader     gObjectBumpProgram;
-extern LLHLSLShader        gSkinnedObjectBumpProgram;
-extern LLHLSLShader     gObjectAlphaMaskNoColorProgram;
+extern DXShaderProgram     gObjectPreviewProgram;
+extern DXShaderProgram        gPhysicsPreviewProgram;
+extern DXShaderProgram     gObjectBumpProgram;
+extern DXShaderProgram        gSkinnedObjectBumpProgram;
+extern DXShaderProgram     gObjectAlphaMaskNoColorProgram;
 
 //environment shaders
-extern LLHLSLShader         gWaterProgram;
-extern LLHLSLShader         gUnderWaterProgram;
-extern LLHLSLShader         gGlowProgram;
-extern LLHLSLShader         gGlowExtractProgram;
+extern DXShaderProgram         gWaterProgram;
+extern DXShaderProgram         gUnderWaterProgram;
+extern DXShaderProgram         gGlowProgram;
+extern DXShaderProgram         gGlowExtractProgram;
 
 //interface shaders
-extern LLHLSLShader         gHighlightProgram;
-extern LLHLSLShader         gHighlightNormalProgram;
-extern LLHLSLShader         gHighlightSpecularProgram;
+extern DXShaderProgram         gHighlightProgram;
+extern DXShaderProgram         gHighlightNormalProgram;
+extern DXShaderProgram         gHighlightSpecularProgram;
 
-extern LLHLSLShader         gDeferredHighlightProgram;
+extern DXShaderProgram         gDeferredHighlightProgram;
 
-extern LLHLSLShader         gPathfindingProgram;
-extern LLHLSLShader         gPathfindingNoNormalsProgram;
+extern DXShaderProgram         gPathfindingProgram;
+extern DXShaderProgram         gPathfindingNoNormalsProgram;
 
 // avatar shader handles
-extern LLHLSLShader         gAvatarProgram;
-extern LLHLSLShader         gImpostorProgram;
+extern DXShaderProgram         gAvatarProgram;
+extern DXShaderProgram         gImpostorProgram;
 
 // Post Process Shaders
-extern LLHLSLShader         gPostScreenSpaceReflectionProgram;
+extern DXShaderProgram         gPostScreenSpaceReflectionProgram;
 
 // Deferred rendering shaders
-extern LLHLSLShader         gDeferredImpostorProgram;
+extern DXShaderProgram         gDeferredImpostorProgram;
 // Jelly-doll "ghost" impostor: alpha-blended, rim-glowing silhouette drawn post-deferred
 // instead of into the opaque G-buffer. See LLDrawPoolAvatar::renderJellyDollGhosts().
-extern LLHLSLShader         gDeferredJellyGhostProgram;
-extern LLHLSLShader         gDeferredDiffuseProgram;
-extern LLHLSLShader         gDeferredDiffuseAlphaMaskProgram;
-extern LLHLSLShader         gDeferredNonIndexedDiffuseAlphaMaskProgram;
-extern LLHLSLShader         gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram;
-extern LLHLSLShader         gDeferredNonIndexedDiffuseProgram;
-extern LLHLSLShader         gDeferredBumpProgram;
-extern LLHLSLShader         gDeferredTerrainProgram;
-extern LLHLSLShader         gDeferredTreeProgram;
-extern LLHLSLShader         gDeferredTreeShadowProgram;
-extern LLHLSLShader         gDeferredLightProgram;
-extern LLHLSLShader         gDeferredMultiLightProgram[LL_DEFERRED_MULTI_LIGHT_COUNT];
-extern LLHLSLShader         gDeferredSpotLightProgram;
-extern LLHLSLShader         gDeferredAlphaProjectorProgram;
+extern DXShaderProgram         gDeferredJellyGhostProgram;
+extern DXShaderProgram         gDeferredDiffuseProgram;
+extern DXShaderProgram         gDeferredDiffuseAlphaMaskProgram;
+extern DXShaderProgram         gDeferredNonIndexedDiffuseAlphaMaskProgram;
+extern DXShaderProgram         gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram;
+extern DXShaderProgram         gDeferredNonIndexedDiffuseProgram;
+extern DXShaderProgram         gDeferredBumpProgram;
+extern DXShaderProgram         gDeferredTerrainProgram;
+extern DXShaderProgram         gDeferredTreeProgram;
+extern DXShaderProgram         gDeferredTreeShadowProgram;
+extern DXShaderProgram         gDeferredLightProgram;
+extern DXShaderProgram         gDeferredMultiLightProgram[LL_DEFERRED_MULTI_LIGHT_COUNT];
+extern DXShaderProgram         gDeferredSpotLightProgram;
+extern DXShaderProgram         gDeferredAlphaProjectorProgram;
 
 // Compiles the alpha projector program on first call. Returns false if it is unavailable.
 bool loadAlphaProjectorShader();
-extern LLHLSLShader         gDeferredMultiSpotLightProgram;
-extern LLHLSLShader         gDeferredSunProgram;
-extern LLHLSLShader         gDeferredSunProbeProgram;
-extern LLHLSLShader         gHazeProgram;
-extern LLHLSLShader         gHazeWaterProgram;
-extern LLHLSLShader         gDeferredBlurLightProgram;
-extern LLHLSLShader         gDeferredTemporalResolveSSAOProgram;
-extern LLHLSLShader         gDeferredAvatarProgram;
-extern LLHLSLShader         gDeferredSoftenProgram;
-extern LLHLSLShader         gDeferredShadowProgram;
-extern LLHLSLShader         gDeferredShadowCubeProgram;
-extern LLHLSLShader         gDeferredShadowAlphaMaskProgram;
-extern LLHLSLShader         gDeferredShadowGLTFAlphaMaskProgram;
-extern LLHLSLShader         gDeferredShadowGLTFAlphaBlendProgram;
-extern LLHLSLShader         gDeferredShadowFullbrightAlphaMaskProgram;
-extern LLHLSLShader         gDeferredPostProgram;
-extern LLHLSLShader         gDeferredCoFProgram;
-extern LLHLSLShader         gDeferredDoFCombineProgram;
-extern LLHLSLShader         gFXAAProgram[4];
-extern LLHLSLShader         gSMAAEdgeDetectProgram[4];
-extern LLHLSLShader         gSMAABlendWeightsProgram[4];
-extern LLHLSLShader         gSMAANeighborhoodBlendProgram[4];
-extern LLHLSLShader         gCASProgram;
-extern LLHLSLShader         gFSR1RcasProgram;
-extern LLHLSLShader         gFSR1EasuProgram;
+extern DXShaderProgram         gDeferredMultiSpotLightProgram;
+extern DXShaderProgram         gDeferredSunProgram;
+extern DXShaderProgram         gDeferredSunProbeProgram;
+extern DXShaderProgram         gHazeProgram;
+extern DXShaderProgram         gHazeWaterProgram;
+extern DXShaderProgram         gDeferredBlurLightProgram;
+extern DXShaderProgram         gDeferredTemporalResolveSSAOProgram;
+extern DXShaderProgram         gDeferredAvatarProgram;
+extern DXShaderProgram         gDeferredSoftenProgram;
+extern DXShaderProgram         gDeferredShadowProgram;
+extern DXShaderProgram         gDeferredShadowCubeProgram;
+extern DXShaderProgram         gDeferredShadowAlphaMaskProgram;
+extern DXShaderProgram         gDeferredShadowGLTFAlphaMaskProgram;
+extern DXShaderProgram         gDeferredShadowGLTFAlphaBlendProgram;
+extern DXShaderProgram         gDeferredShadowFullbrightAlphaMaskProgram;
+extern DXShaderProgram         gDeferredPostProgram;
+extern DXShaderProgram         gDeferredCoFProgram;
+extern DXShaderProgram         gDeferredDoFCombineProgram;
+extern DXShaderProgram         gFXAAProgram[4];
+extern DXShaderProgram         gSMAAEdgeDetectProgram[4];
+extern DXShaderProgram         gSMAABlendWeightsProgram[4];
+extern DXShaderProgram         gSMAANeighborhoodBlendProgram[4];
+extern DXShaderProgram         gCASProgram;
+extern DXShaderProgram         gFSR1RcasProgram;
+extern DXShaderProgram         gFSR1EasuProgram;
 
 // KV Effects: each effect as an in-engine pixel pass (see kveffectsgpu.cpp); edge glow takes three
 enum KVEffectProgram
@@ -303,79 +302,79 @@ enum KVEffectProgram
     KVFX_MOTION_BLUR,
     KVFX_COUNT
 };
-extern LLHLSLShader         gKVEffectProgram[KVFX_COUNT];
-extern LLHLSLShader         gDeferredPostNoDoFProgram;
-extern LLHLSLShader         gDeferredPostNoDoFNoiseProgram;
-extern LLHLSLShader         gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
+extern DXShaderProgram         gKVEffectProgram[KVFX_COUNT];
+extern DXShaderProgram         gDeferredPostNoDoFProgram;
+extern DXShaderProgram         gDeferredPostNoDoFNoiseProgram;
+extern DXShaderProgram         gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
 
 // Final stereo composite; see stereoAnaglyphF.hlsl.
-extern LLHLSLShader         gStereoAnaglyphProgram;
-extern LLHLSLShader         gDeferredPostGammaCorrectProgram;
+extern DXShaderProgram         gStereoAnaglyphProgram;
+extern DXShaderProgram         gDeferredPostGammaCorrectProgram;
 // Separable Catmull-Rom bicubic resize: one program, bound twice (horizontal then vertical)
 // via LLGPUResize::resize() (newview/llgpuresize.h); see resizeBicubic.hlsl.
-extern LLHLSLShader         gResizeBicubicProgram;
-extern LLHLSLShader         gLegacyPostGammaCorrectProgram;
-extern LLHLSLShader         gDeferredPostTonemapProgram;
-extern LLHLSLShader         gNoPostTonemapProgram;
-extern LLHLSLShader         gDeferredPostTonemapGammaCorrectProgram;
-extern LLHLSLShader         gNoPostTonemapGammaCorrectProgram;
-extern LLHLSLShader         gDeferredPostTonemapLegacyGammaCorrectProgram;
-extern LLHLSLShader         gNoPostTonemapLegacyGammaCorrectProgram;
-extern LLHLSLShader         gExposureProgram;
-extern LLHLSLShader         gExposureProgramNoFade;
-extern LLHLSLShader         gLuminanceProgram;
-extern LLHLSLShader         gDeferredAvatarShadowProgram;
-extern LLHLSLShader         gDeferredAvatarAlphaShadowProgram;
-extern LLHLSLShader         gDeferredAvatarAlphaMaskShadowProgram;
-extern LLHLSLShader         gDeferredAlphaProgram;
-extern LLHLSLShader         gHUDAlphaProgram;
-extern LLHLSLShader         gDeferredAlphaImpostorProgram;
-extern LLHLSLShader         gDeferredFullbrightProgram;
-extern LLHLSLShader         gHUDFullbrightProgram;
-extern LLHLSLShader         gDeferredFullbrightAlphaMaskProgram;
-extern LLHLSLShader         gHUDFullbrightAlphaMaskProgram;
-extern LLHLSLShader         gDeferredFullbrightAlphaMaskAlphaProgram;
-extern LLHLSLShader         gHUDFullbrightAlphaMaskAlphaProgram;
-extern LLHLSLShader         gDeferredEmissiveProgram;
-extern LLHLSLShader         gDeferredAvatarEyesProgram;
-extern LLHLSLShader         gDeferredAvatarAlphaProgram;
-extern LLHLSLShader         gEnvironmentMapProgram;
-extern LLHLSLShader         gDeferredWLSkyProgram;
-extern LLHLSLShader         gDeferredWLCloudProgram;
-extern LLHLSLShader         gDeferredWLSunProgram;
-extern LLHLSLShader         gDeferredWLMoonProgram;
-extern LLHLSLShader         gDeferredStarProgram;
-extern LLHLSLShader         gDeferredStarShootingProgram;
+extern DXShaderProgram         gResizeBicubicProgram;
+extern DXShaderProgram         gLegacyPostGammaCorrectProgram;
+extern DXShaderProgram         gDeferredPostTonemapProgram;
+extern DXShaderProgram         gNoPostTonemapProgram;
+extern DXShaderProgram         gDeferredPostTonemapGammaCorrectProgram;
+extern DXShaderProgram         gNoPostTonemapGammaCorrectProgram;
+extern DXShaderProgram         gDeferredPostTonemapLegacyGammaCorrectProgram;
+extern DXShaderProgram         gNoPostTonemapLegacyGammaCorrectProgram;
+extern DXShaderProgram         gExposureProgram;
+extern DXShaderProgram         gExposureProgramNoFade;
+extern DXShaderProgram         gLuminanceProgram;
+extern DXShaderProgram         gDeferredAvatarShadowProgram;
+extern DXShaderProgram         gDeferredAvatarAlphaShadowProgram;
+extern DXShaderProgram         gDeferredAvatarAlphaMaskShadowProgram;
+extern DXShaderProgram         gDeferredAlphaProgram;
+extern DXShaderProgram         gHUDAlphaProgram;
+extern DXShaderProgram         gDeferredAlphaImpostorProgram;
+extern DXShaderProgram         gDeferredFullbrightProgram;
+extern DXShaderProgram         gHUDFullbrightProgram;
+extern DXShaderProgram         gDeferredFullbrightAlphaMaskProgram;
+extern DXShaderProgram         gHUDFullbrightAlphaMaskProgram;
+extern DXShaderProgram         gDeferredFullbrightAlphaMaskAlphaProgram;
+extern DXShaderProgram         gHUDFullbrightAlphaMaskAlphaProgram;
+extern DXShaderProgram         gDeferredEmissiveProgram;
+extern DXShaderProgram         gDeferredAvatarEyesProgram;
+extern DXShaderProgram         gDeferredAvatarAlphaProgram;
+extern DXShaderProgram         gEnvironmentMapProgram;
+extern DXShaderProgram         gDeferredWLSkyProgram;
+extern DXShaderProgram         gDeferredWLCloudProgram;
+extern DXShaderProgram         gDeferredWLSunProgram;
+extern DXShaderProgram         gDeferredWLMoonProgram;
+extern DXShaderProgram         gDeferredStarProgram;
+extern DXShaderProgram         gDeferredStarShootingProgram;
 // Minimal flat-vertex-color line shader for sky-dome-distance immediate-mode geometry
 // (constellation connector lines, dxLineWidth()-based) - see skyLineV.hlsl's comment for why this
 // can't just reuse gUIProgram (no far-clip pin, silently clips sky-dome-distance geometry away).
-extern LLHLSLShader         gDeferredSkyLineProgram;
+extern DXShaderProgram         gDeferredSkyLineProgram;
 // Procedural galactic-dust band (RenderStarDustIntensity) - a real noise-based cloudy lane rendered
 // on the existing sky-dome mesh, replacing the earlier photo-overlay attempt (pole/horizon warping,
 // see git history) and the original sprite-scatter dust patches (read as dots/streaks, not a haze) -
 // see galacticBandV.hlsl's comment.
-extern LLHLSLShader         gDeferredGalacticBandProgram;
-extern LLHLSLShader         gDeferredFullbrightShinyProgram;
-extern LLHLSLShader         gHUDFullbrightShinyProgram;
-extern LLHLSLShader         gDeferredGenBrdfLutProgram;
+extern DXShaderProgram         gDeferredGalacticBandProgram;
+extern DXShaderProgram         gDeferredFullbrightShinyProgram;
+extern DXShaderProgram         gHUDFullbrightShinyProgram;
+extern DXShaderProgram         gDeferredGenBrdfLutProgram;
 // S24: loop-free analytic fallback for gDeferredGenBrdfLutProgram - see
 // LLPipeline::createLUTBuffers()'s comment. Compiled eagerly (cheap, no
 // driver-compile pathology); gDeferredGenBrdfLutProgram itself is NOT -
 // see LLPipeline::bakeBrdfLut().
-extern LLHLSLShader         gDeferredGenBrdfLutFallbackProgram;
-extern LLHLSLShader         gDeferredBufferVisualProgram;
+extern DXShaderProgram         gDeferredGenBrdfLutFallbackProgram;
+extern DXShaderProgram         gDeferredBufferVisualProgram;
 
 // Deferred materials shaders
-extern LLHLSLShader         gDeferredMaterialProgram[LLMaterial::SHADER_COUNT * 2];
+extern DXShaderProgram         gDeferredMaterialProgram[LLMaterial::SHADER_COUNT * 2];
 
-extern LLHLSLShader         gHUDPBROpaqueProgram;
-extern LLHLSLShader         gPBRGlowProgram;
-extern LLHLSLShader         gDeferredPBROpaqueProgram;
-extern LLHLSLShader         gDeferredPBRAlphaProgram;
-extern LLHLSLShader         gHUDPBRAlphaProgram;
+extern DXShaderProgram         gHUDPBROpaqueProgram;
+extern DXShaderProgram         gPBRGlowProgram;
+extern DXShaderProgram         gDeferredPBROpaqueProgram;
+extern DXShaderProgram         gDeferredPBRAlphaProgram;
+extern DXShaderProgram         gHUDPBRAlphaProgram;
 
 // GLTF shaders
-extern LLHLSLShader         gGLTFPBRMetallicRoughnessProgram;
+extern DXShaderProgram         gGLTFPBRMetallicRoughnessProgram;
 
 // Encodes detail level for dropping textures, in accordance with the GLTF spec where possible
 // 0 is highest detail, -1 drops emissive, etc
@@ -399,5 +398,5 @@ enum TerrainPaintType : U32
 	TERRAIN_PAINT_TYPE_PBR_PAINTMAP = 1,
 	TERRAIN_PAINT_TYPE_COUNT = 2,
 };
-extern LLHLSLShader         gDeferredPBRTerrainProgram[TERRAIN_PAINT_TYPE_COUNT];
+extern DXShaderProgram         gDeferredPBRTerrainProgram[TERRAIN_PAINT_TYPE_COUNT];
 #endif

@@ -32,7 +32,7 @@
 // linden library includes
 #include "llclickaction.h"
 #include "llerror.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llflexibleobject.h"
 #include "llmaterialtable.h"
 #include "llpermissionsflags.h"
@@ -69,7 +69,6 @@
 #include "llviewerwindow.h"
 #include "llvovolume.h"
 #include "llworld.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llnotificationsutil.h"

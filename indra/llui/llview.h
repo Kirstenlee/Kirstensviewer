@@ -33,7 +33,7 @@
 
 #include "stdtypes.h"
 #include "llcoord.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llhandle.h"
 #include "llmortician.h"
 #include "llmousehandler.h"
@@ -245,7 +245,7 @@ public:
     static F32 getTooltipTimeout();
     virtual const std::string getToolTip() const;
     virtual const std::string& getText() const { return LLStringUtil::null; }
-    virtual const LLFontDX* getFont() const { return nullptr; }
+    virtual const DXFont* getFont() const { return nullptr; }
 
 	void		sendChildToFront(LLView* child);
 	void		sendChildToBack(LLView* child);
@@ -493,7 +493,7 @@ public:
 	//////////////////////////////////////////////
 	// statics
 	//////////////////////////////////////////////
-	//static LLFontDX::HAlign selectFontHAlign(LLXMLNodePtr node);
+	//static DXFont::HAlign selectFontHAlign(LLXMLNodePtr node);
 	
 	// focuses the item in the list after the currently-focused item, wrapping if necessary
     static  bool focusNext(LLView::child_list_t & result);
@@ -544,7 +544,6 @@ protected:
 	void			drawChildren();
 	bool			visibleAndContains(S32 local_x, S32 local_Y);
 	bool			visibleEnabledAndContains(S32 local_x, S32 local_y);
-	void			logMouseEvent();
 
 	LLView*	childrenHandleKey(KEY key, MASK mask);
 	LLView*	childrenHandleKeyUp(KEY key, MASK mask);
@@ -680,9 +679,6 @@ public:
 	// off is useful to make the rectangles themselves easier to see.
 	static bool sDebugRectsShowNames;
 
-	static bool sDebugKeys;
-	static bool sDebugMouseHandling;
-	static std::string sMouseHandlerMessage;
 	static S32	sSelectID;
 	static std::set<LLView*> sPreviewHighlightedElements;	// DEV-16869
     static bool sHighlightingDiffs;                         // DEV-16869

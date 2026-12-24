@@ -273,7 +273,7 @@ public:
 
     void update();
     bool preMediaTexUpdate(LLViewerMediaTexture*& media_tex, U8*& data, S32& data_width, S32& data_height, S32& x_pos, S32& y_pos, S32& width, S32& height);
-    void doMediaTexUpdate(LLViewerMediaTexture* media_tex, U8* data, S32 data_width, S32 data_height, bool sync);
+    void doMediaTexUpdate(LLViewerMediaTexture* media_tex, U8* data, S32 data_width, S32 data_height);
     void updateImagesMediaStreams();
     LLUUID getMediaTextureID() const;
 
@@ -293,8 +293,6 @@ public:
     void setDisabled(bool disabled, bool forcePlayOnEnable = false);
     bool isMediaDisabled() const { return mIsDisabled; };
 
-    void setInNearbyMediaList(bool in_list) { mInNearbyMediaList = in_list; }
-    bool getInNearbyMediaList() { return mInNearbyMediaList; }
 
     // returns true if this instance should not be loaded (disabled, muted object, crashed, etc.)
     bool isForcedUnloaded() const;
@@ -514,7 +512,6 @@ private:
     F64 mProximityCamera;
     bool mMediaAutoPlay;
     std::string mMediaEntryURL;
-    bool mInNearbyMediaList;    // used by LLPanelNearbyMedia::refreshList() for performance reasons
     bool mCachedForcedUnloaded = false; // see refreshForcedUnloadedCache()/getCachedForcedUnloaded()
     bool mClearCache;
     LLColor4 mBackgroundColor;
@@ -538,8 +535,6 @@ private:
 
 private:
     LLViewerMediaTexture *updateMediaImage();
-    LL::WorkQueue::weak_t mMainQueue;
-    LL::WorkQueue::weak_t mTexUpdateQueue;
 
 };
 

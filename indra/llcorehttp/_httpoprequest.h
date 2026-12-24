@@ -104,47 +104,47 @@ public:
 	///
 	/// Threading:  called by application thread
 	///
-	HttpStatus setupGet(HttpRequest::policy_t policy_id,
+	void setupGet(HttpRequest::policy_t policy_id,
 						const std::string & url,
 						const HttpOptions::ptr_t & options,
 						const HttpHeaders::ptr_t & headers);
 	
-	HttpStatus setupGetByteRange(HttpRequest::policy_t policy_id,
+	void setupGetByteRange(HttpRequest::policy_t policy_id,
 								 const std::string & url,
 								 size_t offset,
 								 size_t len,
                                  const HttpOptions::ptr_t & options,
 								 const HttpHeaders::ptr_t & headers);
 	
-	HttpStatus setupPost(HttpRequest::policy_t policy_id,
+	void setupPost(HttpRequest::policy_t policy_id,
 						 const std::string & url,
 						 BufferArray * body,
                          const HttpOptions::ptr_t & options,
 						 const HttpHeaders::ptr_t & headers);
 	
-	HttpStatus setupPut(HttpRequest::policy_t policy_id,
+	void setupPut(HttpRequest::policy_t policy_id,
 						const std::string & url,
 						BufferArray * body,
                         const HttpOptions::ptr_t & options,
 						const HttpHeaders::ptr_t & headers);
 
-    HttpStatus setupDelete(HttpRequest::policy_t policy_id,
+    void setupDelete(HttpRequest::policy_t policy_id,
                         const std::string & url,
                         const HttpOptions::ptr_t & options,
                         const HttpHeaders::ptr_t & headers);
 
-    HttpStatus setupPatch(HttpRequest::policy_t policy_id,
+    void setupPatch(HttpRequest::policy_t policy_id,
                         const std::string & url,
                         BufferArray * body,
                         const HttpOptions::ptr_t & options,
                         const HttpHeaders::ptr_t & headers);
 
-    HttpStatus setupCopy(HttpRequest::policy_t policy_id,
+    void setupCopy(HttpRequest::policy_t policy_id,
                         const std::string & url,
                         const HttpOptions::ptr_t & options,
                         const HttpHeaders::ptr_t & headers);
 
-    HttpStatus setupMove(HttpRequest::policy_t policy_id,
+    void setupMove(HttpRequest::policy_t policy_id,
                         const std::string & url,
                         const HttpOptions::ptr_t & options,
                         const HttpHeaders::ptr_t & headers);
@@ -217,7 +217,11 @@ public:
 	size_t				mReplyFullLength;
 	HttpHeaders::ptr_t	mReplyHeaders;
 	std::string			mReplyConType;
-	int					mReplyRetryAfter;
+	int                 mReplyRetryAfter;
+	// Transfer figures, captured on the worker before the curl handle is returned to the cache
+	F64                 mSizeDownload;
+	F64                 mTotalTime;
+	F64                 mSpeedDownload;
 
 	// Policy data
 	int					mPolicyRetries;

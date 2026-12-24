@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Event" label="Evenement" title="EVENEMENTDETAILS"><floater.string name="done_text">Gereed</floater.string><floater.string name="loading_text">Laden...</floater.string></floater>

@@ -31,8 +31,7 @@
 #include "llavatarappearancedefines.h"
 #include "llviewerobject.h"
 #include "llselectmgr.h"
-#include "llshadermgr.h"
-#include "pipeline.h"
+#include "DXShaderLibrary.h"
 #include "dxpipeline.h"
 
 //static
@@ -72,7 +71,7 @@ void LLFetchedGLTFMaterial::bind(LLViewerTexture* media_tex)
     // mAlphaCutoff is only valid for LLGLTFMaterial::ALPHA_MODE_MASK
     F32 min_alpha = -1.0;
 
-    LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
 
     // S24 : a locally composited avatar bake takes the place of the fetched texture
     auto render_texture = [this](S32 index, LLViewerTexture* fetched) -> LLViewerTexture*
@@ -92,68 +91,68 @@ void LLFetchedGLTFMaterial::bind(LLViewerTexture* media_tex)
         {
             min_alpha = mAlphaCutoff;
         }
-        shader->uniform1f(LLShaderMgr::MINIMUM_ALPHA, min_alpha);
+        shader->uniform1f(DXShaderLibrary::MINIMUM_ALPHA, min_alpha);
     }
 
     if (baseColorTex != nullptr)
     {
-        shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, baseColorTex);
+        shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, baseColorTex);
     }
     else
     {
-        shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, LLViewerFetchedTexture::sWhiteImagep);
+        shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, LLViewerFetchedTexture::sWhiteImagep);
     }
 
     F32 base_color_packed[8];
     mTextureTransform[GLTF_TEXTURE_INFO_BASE_COLOR].getPacked(base_color_packed);
-    shader->uniform4fv(LLShaderMgr::TEXTURE_BASE_COLOR_TRANSFORM, 2, (F32*)base_color_packed);
+    shader->uniform4fv(DXShaderLibrary::TEXTURE_BASE_COLOR_TRANSFORM, 2, (F32*)base_color_packed);
 
     if (!DXPipeline::sShadowRender)
     {
         if (normalTex != nullptr && normalTex->getDiscardLevel() <= 4)
         {
-            shader->bindTexture(LLShaderMgr::BUMP_MAP, normalTex);
+            shader->bindTexture(DXShaderLibrary::BUMP_MAP, normalTex);
         }
         else
         {
-            shader->bindTexture(LLShaderMgr::BUMP_MAP, LLViewerFetchedTexture::sFlatNormalImagep);
+            shader->bindTexture(DXShaderLibrary::BUMP_MAP, LLViewerFetchedTexture::sFlatNormalImagep);
         }
 
         if (metallicRoughnessTex != nullptr)
         {
-            shader->bindTexture(LLShaderMgr::SPECULAR_MAP, metallicRoughnessTex); // PBR linear packed Occlusion, Roughness, Metal.
+            shader->bindTexture(DXShaderLibrary::SPECULAR_MAP, metallicRoughnessTex); // PBR linear packed Occlusion, Roughness, Metal.
         }
         else
         {
-            shader->bindTexture(LLShaderMgr::SPECULAR_MAP, LLViewerFetchedTexture::sWhiteImagep);
+            shader->bindTexture(DXShaderLibrary::SPECULAR_MAP, LLViewerFetchedTexture::sWhiteImagep);
         }
 
         if (emissiveTex != nullptr)
         {
-            shader->bindTexture(LLShaderMgr::EMISSIVE_MAP, emissiveTex);  // PBR sRGB Emissive
+            shader->bindTexture(DXShaderLibrary::EMISSIVE_MAP, emissiveTex);  // PBR sRGB Emissive
         }
         else
         {
-            shader->bindTexture(LLShaderMgr::EMISSIVE_MAP, LLViewerFetchedTexture::sWhiteImagep);
+            shader->bindTexture(DXShaderLibrary::EMISSIVE_MAP, LLViewerFetchedTexture::sWhiteImagep);
         }
 
         // NOTE: base color factor is baked into vertex stream
 
-        shader->uniform1f(LLShaderMgr::ROUGHNESS_FACTOR, mRoughnessFactor);
-        shader->uniform1f(LLShaderMgr::METALLIC_FACTOR, mMetallicFactor);
-        shader->uniform3fv(LLShaderMgr::EMISSIVE_COLOR, 1, mEmissiveColor.mV);
+        shader->uniform1f(DXShaderLibrary::ROUGHNESS_FACTOR, mRoughnessFactor);
+        shader->uniform1f(DXShaderLibrary::METALLIC_FACTOR, mMetallicFactor);
+        shader->uniform3fv(DXShaderLibrary::EMISSIVE_COLOR, 1, mEmissiveColor.mV);
 
         F32 normal_packed[8];
         mTextureTransform[GLTF_TEXTURE_INFO_NORMAL].getPacked(normal_packed);
-        shader->uniform4fv(LLShaderMgr::TEXTURE_NORMAL_TRANSFORM, 2, (F32*)normal_packed);
+        shader->uniform4fv(DXShaderLibrary::TEXTURE_NORMAL_TRANSFORM, 2, (F32*)normal_packed);
 
         F32 metallic_roughness_packed[8];
         mTextureTransform[GLTF_TEXTURE_INFO_METALLIC_ROUGHNESS].getPacked(metallic_roughness_packed);
-        shader->uniform4fv(LLShaderMgr::TEXTURE_METALLIC_ROUGHNESS_TRANSFORM, 2, (F32*)metallic_roughness_packed);
+        shader->uniform4fv(DXShaderLibrary::TEXTURE_METALLIC_ROUGHNESS_TRANSFORM, 2, (F32*)metallic_roughness_packed);
 
         F32 emissive_packed[8];
         mTextureTransform[GLTF_TEXTURE_INFO_EMISSIVE].getPacked(emissive_packed);
-        shader->uniform4fv(LLShaderMgr::TEXTURE_EMISSIVE_TRANSFORM, 2, (F32*)emissive_packed);
+        shader->uniform4fv(DXShaderLibrary::TEXTURE_EMISSIVE_TRANSFORM, 2, (F32*)emissive_packed);
     }
 }
 

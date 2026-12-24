@@ -38,7 +38,6 @@
 #include "llvopartgroup.h"
 #include "llworld.h"
 #include "llmutelist.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "llvoavatarself.h"

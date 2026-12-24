@@ -36,19 +36,17 @@
 #include "llagentcamera.h"
 #include "lldrawable.h"
 #include "llface.h"
-#include "llglheaders.h"
 #include "llsky.h"
 #include "llviewercamera.h"
 #include "llviewertexturelist.h"
 #include "llviewerobjectlist.h"
 #include "llviewerregion.h"
 #include "llworld.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "v3colorutil.h"
 
 #include "llsettingssky.h"
 #include "llenvironment.h"
-#include "dxdrawpoolwater.h"
 
 class LLFastLn
 {
@@ -176,8 +174,7 @@ F32 const LLHaze::sAirScaAvg = LLHaze::sAirScaIntense / 3.f;
 
 LLAtmospherics::LLAtmospherics()
 :   mCloudDensity(0.2f),
-    mWind(0.f),
-    mWorldScale(1.f)
+    mWind(0.f)
 {
     /// WL PARAMS
     mInitialized = false;
@@ -185,7 +182,6 @@ LLAtmospherics::LLAtmospherics()
     mNightColorShift = gSavedSettings.getColor3("SkyNightColorShift");
     mFogColor.mV[VRED] = mFogColor.mV[VGREEN] = mFogColor.mV[VBLUE] = 0.5f;
     mFogColor.mV[VALPHA] = 0.0f;
-    mFogRatio = 1.2f;
     mHazeConcentration = 0.f;
     mInterpVal = 0.f;
 }
@@ -202,7 +198,7 @@ void LLAtmospherics::init()
     mInitialized = true;
 }
 
-// This cubemap is used as "environmentMap" in indra/newview/app_settings/shaders/deferred/softenLightF.glsl
+// This cubemap is used as "environmentMap" in indra/newview/app_settings/shaders/deferred/softenLightF.hlsl
 LLColor4 LLAtmospherics::calcSkyColorInDir(const LLSettingsSky::ptr_t &psky, AtmosphericsVars& vars, const LLVector3 &dir, bool isShiny, bool low_end)
 {
     const F32 sky_saturation = 0.25f;
@@ -258,8 +254,8 @@ LLColor4 LLAtmospherics::calcSkyColorInDir(const LLSettingsSky::ptr_t &psky, Atm
 }
 
 // NOTE: Keep these in sync!
-//       indra\newview\app_settings\shaders\deferred\skyV.glsl
-//       indra\newview\app_settings\shaders\deferred\cloudsV.glsl
+//       indra\newview\app_settings\shaders\deferred\skyV.hlsl
+//       indra\newview\app_settings\shaders\deferred\cloudsV.hlsl
 //       indra\newview\lllegacyatmospherics.cpp
 void LLAtmospherics::calcSkyColorWLVert(const LLSettingsSky::ptr_t &psky, LLVector3 & Pn, AtmosphericsVars& vars)
 {
@@ -377,7 +373,7 @@ void LLAtmospherics::calcSkyColorWLVert(const LLSettingsSky::ptr_t &psky, LLVect
 */
 }
 
-void LLAtmospherics::updateFog(const F32 distance, const LLVector3& tosun_in)
+void LLAtmospherics::updateFog(const LLVector3& tosun_in)
 {
     LLVector3 tosun = tosun_in;
 
@@ -388,18 +384,9 @@ void LLAtmospherics::updateFog(const F32 distance, const LLVector3& tosun_in)
 
     LLColor4 target_fog(0.f, 0.2f, 0.5f, 0.f);
 
-    const F32 water_height = gAgent.getRegion() ? gAgent.getRegion()->getWaterHeight() : 0.f;
-    // LLWorld::getInstance()->getWaterHeight();
-    F32 camera_height = gAgentCamera.getCameraPositionAgent().mV[2];
-
-    F32 near_clip_height = LLViewerCamera::getInstance()->getAtAxis().mV[VZ] * LLViewerCamera::getInstance()->getNear();
-    camera_height += near_clip_height;
-
-    F32 fog_distance = 0.f;
     LLColor3 res_color[3];
 
     LLColor3 sky_fog_color = LLColor3::white;
-    LLColor3 render_fog_color = LLColor3::white;
 
     const F32 tosun_z = tosun.mV[VZ];
     tosun.mV[VZ] = 0.f;
@@ -469,37 +456,9 @@ void LLAtmospherics::updateFog(const F32 distance, const LLVector3& tosun_in)
 
     color_gamma_correct(sky_fog_color);
 
-    render_fog_color = sky_fog_color;
-
-    fog_distance = mFogRatio * distance;
-
-    if (camera_height > water_height)
-    {
-        LLColor4 fog(render_fog_color);
-        mGLFogCol = fog;
-    }
-    else
-    {
-        LLSettingsWater::ptr_t pwater = LLEnvironment::instance().getCurrentWater();
-        F32 depth = water_height - camera_height;
-        LLColor4 water_fog_color(pwater->getWaterFogColor());
-
-        // adjust the color based on depth.  We're doing linear approximations
-        float depth_scale = gSavedSettings.getF32("WaterGLFogDepthScale");
-        float depth_modifier = 1.0f - llmin(llmax(depth / depth_scale, 0.01f),
-            gSavedSettings.getF32("WaterGLFogDepthFloor"));
-
-        LLColor4 fogCol = water_fog_color * depth_modifier;
-        fogCol.setAlpha(1);
-
-        // set the gl fog color
-        mGLFogCol = fogCol;
-    }
-
+    // [S24] Only the fog colour is used; the legacy fog distance and underwater tint had no readers.
     mFogColor = sky_fog_color;
     mFogColor.setAlpha(1);
-
-    LLDrawPoolWater::sWaterFogEnd = fog_distance*2.2f;
 
 }
 

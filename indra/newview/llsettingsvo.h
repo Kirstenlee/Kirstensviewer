@@ -39,7 +39,7 @@
 #include <boost/signals2.hpp>
 
 class LLInventoryItem;
-class LLHLSLShader;
+class DXShaderProgram;
 
 //=========================================================================
 class LLSettingsVOBase : public LLSettingsBase
@@ -100,6 +100,9 @@ public:
 
     static LLSD     convertToLegacy(const ptr_t &, bool isAdvanced);
 
+    // [S24] Sends this sky's directions, textures and sizes to the world sky object.
+    static void     pushToWorld(const LLSettingsSky& sky);
+
     bool isAdvanced() const { return  m_isAdvanced; }
 
 protected:
@@ -134,6 +137,9 @@ public:
     static ptr_t buildFromLegacyPresetFile(const std::string &name, const std::string &path, LLSD &messages);
 
     static LLSD     convertToLegacy(const ptr_t &);
+
+    // [S24] Sends this water's textures to the water draw pool.
+    static void     pushToWorld(const LLSettingsWater& water);
 
 protected:
     LLSettingsVOWater();

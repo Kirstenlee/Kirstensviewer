@@ -41,7 +41,7 @@
 #include "v4color.h"
 #include "lldepthstack.h"
 #include "lleditmenuhandler.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llscrollcontainer.h"
 
 class LLFolderViewModelInterface;
@@ -261,7 +261,6 @@ public:
 
     LLPanel* getParentPanel() const { return mParentPanel.get(); }
     // DEBUG only
-    void dumpSelectionInformation();
 
     virtual S32 notify(const LLSD& info) ;
 

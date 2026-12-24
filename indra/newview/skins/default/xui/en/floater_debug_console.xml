@@ -42,7 +42,7 @@
     read_only="true"
     bg_visible="false"
     border_visible="false"
-    text_color="White"
+    text_color="UiTextBright"
     cursor_color="White"
     allow_html="false"
     parse_highlights="true" />
@@ -61,7 +61,7 @@
     border.border_thickness="0"
     use_bg_color="true"
     bg_color="Transparent"
-    text_color="White"
+    text_color="UiTextBright"
     cursor_color="White"
     draw_focus_border="false" />
 </floater>

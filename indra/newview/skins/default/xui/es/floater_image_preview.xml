@@ -28,7 +28,7 @@ imagen como:
 Pruebe a guardar la imagen como Targa (.tga)
 de 24 bites.
 	</text>
-	<check_box label="Usar compresión sin pérdida" name="lossless_check"/>
+	<check_box label="Sin pérdida (128 x 128 o menor)" name="lossless_check"/>
 	<button label="Cancelar" name="cancel_btn"/>
 	<button label="Subir ([AMOUNT]L$)" name="ok_btn"/>
 </floater>

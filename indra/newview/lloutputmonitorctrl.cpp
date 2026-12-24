@@ -159,7 +159,7 @@ void LLOutputMonitorCtrl::draw()
         }
     }
 
-    LLPointer<LLUIImage> icon;
+    LLPointer<DXUIImage> icon;
     if (getIsMuted())
     {
         icon = mImageMute;

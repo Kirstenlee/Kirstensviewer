@@ -81,7 +81,7 @@
             </text>
             <line_editor
      use_bg_color="true"
-     bg_color="0.05 0.075 0.12 1"
+     bg_color="UiFieldBg"
      text_color="0.91 0.93 0.97 1"
      cursor_color="0.91 0.93 0.97 1"
      text_readonly_color="0.59 0.64 0.71 1"
@@ -105,9 +105,9 @@
              name="Find"
              width="45" />
           <scroll_list
-     bg_writeable_color="0.05 0.075 0.12 1"
-     bg_readonly_color="0.05 0.075 0.12 1"
-     bg_stripe_color="0.05 0.075 0.12 1"
+     bg_writeable_color="UiFieldBg"
+     bg_readonly_color="UiFieldBg"
+     bg_stripe_color="UiFieldBg"
      bg_selected_color="0.21 0.72 0.88 0.28"
      fg_unselected_color="0.91 0.93 0.97 1"
      fg_selected_color="0.91 0.93 0.97 1"
@@ -165,9 +165,9 @@
               function="Refresh.FriendList"/>
             </button>
             <scroll_list
-     bg_writeable_color="0.05 0.075 0.12 1"
-     bg_readonly_color="0.05 0.075 0.12 1"
-     bg_stripe_color="0.05 0.075 0.12 1"
+     bg_writeable_color="UiFieldBg"
+     bg_readonly_color="UiFieldBg"
+     bg_stripe_color="UiFieldBg"
      bg_selected_color="0.21 0.72 0.88 0.28"
      fg_unselected_color="0.91 0.93 0.97 1"
      fg_selected_color="0.91 0.93 0.97 1"
@@ -241,9 +241,9 @@
              name="Refresh"
              image_overlay="Refresh_Off" />
           <scroll_list
-     bg_writeable_color="0.05 0.075 0.12 1"
-     bg_readonly_color="0.05 0.075 0.12 1"
-     bg_stripe_color="0.05 0.075 0.12 1"
+     bg_writeable_color="UiFieldBg"
+     bg_readonly_color="UiFieldBg"
+     bg_stripe_color="UiFieldBg"
      bg_selected_color="0.21 0.72 0.88 0.28"
      fg_unselected_color="0.91 0.93 0.97 1"
      fg_selected_color="0.91 0.93 0.97 1"

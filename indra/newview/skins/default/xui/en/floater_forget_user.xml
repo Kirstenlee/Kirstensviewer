@@ -24,7 +24,7 @@
      label_selected="Forget"
      layout="topleft"
      left_delta="90"
-     name="forget"
+     name="forget" role="caution"
      top_pad="8"
      width="80" />
     <check_box

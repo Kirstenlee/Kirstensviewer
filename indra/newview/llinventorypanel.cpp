@@ -1935,12 +1935,7 @@ bool LLInventoryPanel::getSinceLogoff()
 }
 
 // DEBUG ONLY
-// static
-void LLInventoryPanel::dumpSelectionInformation(void* user_data)
-{
-    LLInventoryPanel* iv = (LLInventoryPanel*)user_data;
-    iv->mFolderRoot.get()->dumpSelectionInformation();
-}
+// [S24] dumpSelectionInformation() removed: it only fed LL_INFOS, which is compiled out.
 
 bool is_inventorysp_active()
 {

@@ -65,6 +65,8 @@ public:
     /*virtual*/ void draw();
 
     /*virtual*/ bool handleRightMouseDown(S32 x, S32 y, MASK mask);
+    /*virtual*/ bool handleMouseDown(S32 x, S32 y, MASK mask);
+    /*virtual*/ bool handleHover(S32 x, S32 y, MASK mask);
     /*virtual*/ bool postBuild();
 
     // MANIPULATORS
@@ -81,6 +83,7 @@ public:
     void setLandCommitted(S32 committed);
 
     void        refresh();
+    void        tintWhiteIcons();
     void setVisibleForMouselook(bool visible);
         // some elements should hide in mouselook
 
@@ -125,6 +128,22 @@ private:
     void updateBalancePanelPosition();
 
 private:
+    // [S24] island top bar: the plates behind the menus and each group of controls
+    std::vector<LLRect> islandRects();
+    bool            onIsland(S32 x, S32 y);
+    void            updateIslandLayout();
+    S32             mIslandStyle = 0;      // 0 while the classic bar shows
+    struct IslandShift { LLView* view; S32 dx; S32 dy; S32 trim_top; S32 trim_bottom; };
+    std::vector<IslandShift> mIslandShifts;    // what was moved, to move it back
+    void            styleIslandControls(bool islands);
+    // narrow windows: the search box becomes an icon, then the menu bar gives up emoji and menus
+    void            updateNarrowLayout();
+    void            setSearchIcon(bool icon, bool open);
+    bool            mSearchIcon = false;     // collapsed to the magnifier for want of room
+    bool            mSearchOpen = false;     // and opened from it
+    S32             mSearchWidth = 0;
+    std::vector<LLView*> mIslandViews;     // looked up once: draw() must not search by name
+
     LLTextBox   *mTextTime;
 
     LLStatGraph *mSGBandwidth;

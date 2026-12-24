@@ -27,15 +27,16 @@
 
 #include "kvloginlive.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
+#include "kvpalette.h"
 #include "kvuidraw.h"
 #include "llapp.h"
 #include "llcorehttputil.h"
 #include "llcoros.h"
 #include "llfloatergridstatus.h"
 #include "llfloaterreg.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llformat.h"
 #include "llresmgr.h"
 #include "llstartup.h"
@@ -351,13 +352,14 @@ namespace
 
     const kvtheme::Themed kGlass(0.043f, 0.071f, 0.110f, 1.f);     // the sign-in card's glass
     constexpr F32 kGlassAlpha = 0.70f;
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
     const LLColor4 kEdge(0.59f, 0.71f, 0.90f, 1.f);
-    const LLColor4 kOk(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
-    const LLColor4 kInfo(0.416f, 0.659f, 1.f, 1.f);
+    const LLColor4& kOk = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
+    // [S24] a pale blue reads on a dark card only
+    LLColor4 infoColor() { return kvpalette::light() ? LLColor4(0.f, 0.30f, 0.64f, 1.f) : LLColor4(0.416f, 0.659f, 1.f, 1.f); }
 
     constexpr S32 kPad = 18;            // inside the strip, left and right
     constexpr S32 kCellGap = 30;        // between two figures
@@ -449,7 +451,7 @@ namespace
         if (state == "Completed" || state == "Resolved") { return kOk; }
         if (state == "Scheduled") { return kDim; }
         if (state == "Investigating" || state == "Identified") { return kWarn; }
-        return kInfo;
+        return infoColor();
     }
 
     // [S24] chooses what the strip shows and where, and the rows of the notices panel
@@ -472,15 +474,15 @@ namespace
         l.statusHit = LLRect();
         for (Cell& c : l.cells) { c = Cell(); }
 
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-        LLFontDX* med = LLFontDX::getFontSansSerifMedium();
-        LLFontDX* big = LLFontDX::getFontSansSerifBig();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
+        DXFont* med = DXFont::getFontSansSerifMedium();
+        DXFont* big = DXFont::getFontSansSerifBig();
         const bool full = lvl >= 2;
         // the latest answer only: a failed one shows nothing
         const bool status_ok = full && data.haveSummary && !data.summaryFailed;
         const bool notices_ok = full && data.haveNotices && !data.noticesFailed && !data.notices.empty();
 
-        auto set = [&](S32 index, const std::string& label, const std::string& value, LLFontDX* font)
+        auto set = [&](S32 index, const std::string& label, const std::string& value, DXFont* font)
         {
             Cell& c = l.cells[index];
             c.label = label;
@@ -507,7 +509,7 @@ namespace
             if (!words.empty())
             {
                 set(C_STATUS, kvtr("GRID STATUS"), words, med);
-                l.statusColor = data.indicator == "none" ? kOk : (data.indicator == "maintenance" ? kInfo : (data.indicator == "minor" ? kWarn : kBad));
+                l.statusColor = data.indicator == "none" ? kOk : (data.indicator == "maintenance" ? infoColor() : (data.indicator == "minor" ? kWarn : kBad));
             }
         }
 
@@ -592,7 +594,7 @@ namespace
                     std::string state = oneLine(e.state);
                     LLStringUtil::replaceChar(state, '_', ' ');
                     if (!state.empty() && state[0] >= 'a' && state[0] <= 'z') { state[0] = (char)(state[0] - 'a' + 'A'); }
-                    add(oneLine(e.when), oneLine(e.name), state, kInfo);
+                    add(oneLine(e.when), oneLine(e.name), state, infoColor());
                 }
             }
             if (notices_ok)
@@ -654,9 +656,9 @@ void KVLoginLive::draw(const LLRect& strip, const LLRect& notices, S32 notice_ro
     themeColors(0, a, b, true);
     const LLColor4 glass = withAlpha(kGlass.get(), kGlassAlpha);
     const LLColor4 edge = withAlpha(kEdge, 0.22f);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* med = LLFontDX::getFontSansSerifMedium();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* med = DXFont::getFontSansSerifMedium();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = llmax(sm->getLineHeight(), 10);
 
     if (l.any)
@@ -665,7 +667,7 @@ void KVLoginLive::draw(const LLRect& strip, const LLRect& notices, S32 notice_ro
         const S32 value_y = label_y - lh - 3 - big->getLineHeight() / 2;
         const Cell& status = l.cells[C_STATUS];
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(strip, glass, true);
         if (status.shown && l.statusHit.pointInRect(mouse_x, mouse_y))
         {
@@ -682,8 +684,8 @@ void KVLoginLive::draw(const LLRect& strip, const LLRect& notices, S32 notice_ro
             const Cell& c = l.cells[i];
             if (!c.shown) { continue; }
             const bool is_status = i == C_STATUS;
-            sm->renderUTF8(c.label, 0, c.x + (is_status ? kDot : 0), label_y, kDim, LLFontDX::LEFT, LLFontDX::TOP);
-            (is_status ? med : big)->renderUTF8(c.value, 0, c.x, value_y, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            sm->renderUTF8(c.label, 0, c.x + (is_status ? kDot : 0), label_y, kDim, DXFont::LEFT, DXFont::TOP);
+            (is_status ? med : big)->renderUTF8(c.value, 0, c.x, value_y, kText, DXFont::LEFT, DXFont::VCENTER);
         }
     }
 
@@ -694,20 +696,20 @@ void KVLoginLive::draw(const LLRect& strip, const LLRect& notices, S32 notice_ro
         const S32 row_h = (n.getHeight() - head_h - 6) / notice_rows;
         const bool hover = n.pointInRect(mouse_x, mouse_y);
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(n, glass, true);
         dx_line_2d(n.mLeft, n.mTop - head_h, n.mRight, n.mTop - head_h, edge);
         dx_rect_2d(n, hover ? withAlpha(a, 0.60f) : edge, false);
         fillCircle((F32)n.mLeft + 16.f, (F32)n.mTop - (F32)head_h * 0.5f, 3.f, a);
 
-        sm->renderUTF8(l.noticesTitle, 0, n.mLeft + 26, n.mTop - head_h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        sm->renderUTF8(l.noticesTitle, 0, n.mLeft + 26, n.mTop - head_h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
         S32 y = n.mTop - head_h - 3;
         for (const NoticeRow& row : l.list)
         {
             const S32 mid = y - row_h / 2;
-            sm->renderUTF8(row.date, 0, n.mLeft + kPad, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-            med->renderUTF8(row.title, 0, n.mLeft + kPad + l.dateWidth + 14, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-            sm->renderUTF8(row.state, 0, n.mRight - kPad, mid, row.color, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            sm->renderUTF8(row.date, 0, n.mLeft + kPad, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
+            med->renderUTF8(row.title, 0, n.mLeft + kPad + l.dateWidth + 14, mid, kText, DXFont::LEFT, DXFont::VCENTER);
+            sm->renderUTF8(row.state, 0, n.mRight - kPad, mid, row.color, DXFont::RIGHT, DXFont::VCENTER);
             y -= row_h;
         }
     }

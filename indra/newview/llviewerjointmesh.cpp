@@ -30,7 +30,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfasttimer.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llapr.h"
 #include "llbox.h"
@@ -39,7 +39,6 @@
 #include "dxdrawpoolbump.h"
 #include "lldynamictexture.h"
 #include "llface.h"
-#include "llglheaders.h"
 #include "llviewertexlayer.h"
 #include "llviewercamera.h"
 #include "llviewercontrol.h"
@@ -47,7 +46,6 @@
 #include "llviewerjointmesh.h"
 #include "llvoavatar.h"
 #include "llsky.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llmath.h"
@@ -173,9 +171,9 @@ void LLViewerJointMesh::uploadJointMatrices()
             memcpy(mat+offset*4, vector, sizeof(F32)*4);
         }
     }
-    if (LLHLSLShader::sCurBoundShaderPtr)
+    if (DXShaderProgram::sCurBoundShaderPtr)
     {
-        LLHLSLShader::sCurBoundShaderPtr->uniform4fv(LLViewerShaderMgr::AVATAR_MATRIX, 45, mat);
+        DXShaderProgram::sCurBoundShaderPtr->uniform4fv(LLViewerShaderMgr::AVATAR_MATRIX, 45, mat);
     }
 }
 
@@ -206,7 +204,7 @@ U32 LLViewerJointMesh::drawShape( F32 pixelArea, bool first_pass, bool is_dummy)
         !mFace->getVertexBuffer() ||
         mMesh->getNumFaces() == 0 ||
         mMesh->mFaceVertexCount == 0 ||
-        LLHLSLShader::sCurBoundShaderPtr == NULL)
+        DXShaderProgram::sCurBoundShaderPtr == NULL)
     {
         return 0;
     }
@@ -225,8 +223,6 @@ U32 LLViewerJointMesh::drawShape( F32 pixelArea, bool first_pass, bool is_dummy)
         gDX.diffuseColor4fv(mColor.mV);
 
 
-    LLGLSSpecular specular(LLColor4(1.f,1.f,1.f,1.f), 0.f);
-
     //----------------------------------------------------------------
     // setup current texture
     //----------------------------------------------------------------
@@ -235,7 +231,7 @@ U32 LLViewerJointMesh::drawShape( F32 pixelArea, bool first_pass, bool is_dummy)
     LLViewerTexLayerSet *layerset = dynamic_cast<LLViewerTexLayerSet*>(mLayerSet);
     if (mTestImageName)
     {
-        gDX.getTexUnit(diffuse_channel)->bindManual(LLTexUnit::TT_TEXTURE, mTestImageName);
+        gDX.getTexUnit(diffuse_channel)->bindManual(DXTexUnit::TT_TEXTURE, mTestImageName);
 
         if (mIsTransparent)
         {
@@ -271,7 +267,7 @@ U32 LLViewerJointMesh::drawShape( F32 pixelArea, bool first_pass, bool is_dummy)
     U32 count = mMesh->mFaceIndexCount;
     U32 offset = mMesh->mFaceIndexOffset;
 
-    LLVertexBuffer* buff = mFace->getVertexBuffer();
+    DXVertexBuffer* buff = mFace->getVertexBuffer();
 
     if (mMesh->hasWeights())
     {
@@ -281,7 +277,7 @@ U32 LLViewerJointMesh::drawShape( F32 pixelArea, bool first_pass, bool is_dummy)
         }
 
         buff->setBuffer();
-        buff->drawRange(LLRender::TRIANGLES, start, end, count, offset);
+        buff->drawRange(DXRender::TRIANGLES, start, end, count, offset);
     }
     else
     {
@@ -289,7 +285,7 @@ U32 LLViewerJointMesh::drawShape( F32 pixelArea, bool first_pass, bool is_dummy)
         LLMatrix4 jointToWorld = getWorldMatrix();
         gDX.multMatrix((F32*)jointToWorld.mMatrix);
         buff->setBuffer();
-        buff->drawRange(LLRender::TRIANGLES, start, end, count, offset);
+        buff->drawRange(DXRender::TRIANGLES, start, end, count, offset);
         gDX.popMatrix();
     }
     DXPipeline::addTrianglesDrawn(gPipeline, count);
@@ -422,12 +418,6 @@ void LLViewerJointMesh::updateJointGeometry()
 {
 }
 
-void LLViewerJointMesh::dump()
-{
-    if (mValid)
-    {
-        LL_INFOS() << "Usable LOD " << mName << LL_ENDL;
-    }
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 // End

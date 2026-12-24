@@ -32,8 +32,7 @@
 #include "llviewertexturelist.h"
 
 #include "llagent.h"
-#include "llgl.h" // fot gathering stats from GL
-#include "llimagedx.h"
+#include "DXImage.h"
 #include "llimagebmp.h"
 #include "llimagej2c.h"
 #include "llimagetga.h"
@@ -58,7 +57,6 @@
 #include "llviewernetwork.h"
 #include "llviewerregion.h"
 #include "llviewerstats.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llappviewer.h"
 #include "llxuiparser.h"
@@ -76,7 +74,7 @@ S32 LLViewerTextureList::sNumImages = 0;
 
 LLViewerTextureList gTextureList;
 
-extern LLHLSLShader gCopyProgram;
+extern DXShaderProgram gCopyProgram;
 
 ETexListType get_element_type(S32 priority)
 {
@@ -125,8 +123,7 @@ void LLViewerTextureList::doPreloadImages()
 
     // Set the "white" image
     LLViewerFetchedTexture::sWhiteImagep = LLViewerTextureManager::getFetchedTextureFromFile("white.tga", FTT_LOCAL_FILE, MIPMAP_NO, LLViewerFetchedTexture::BOOST_UI);
-    LLTexUnit::sWhiteTexture = LLViewerFetchedTexture::sWhiteImagep->getTexName();
-    LLUIImageList* image_list = LLUIImageList::getInstance();
+LLUIImageList* image_list = LLUIImageList::getInstance();
 
     // Set default particle texture
     LLViewerFetchedTexture::sDefaultParticleImagep = LLViewerTextureManager::getFetchedTextureFromFile("pixiesmall.j2c");
@@ -158,40 +155,40 @@ void LLViewerTextureList::doPreloadImages()
     LLViewerFetchedTexture* image = LLViewerTextureManager::getFetchedTextureFromFile("silhouette.j2c", FTT_LOCAL_FILE, MIPMAP_YES, LLViewerFetchedTexture::BOOST_UI);
     if (image)
     {
-        image->setAddressMode(LLTexUnit::TAM_WRAP);
+        image->setAddressMode(DXTexUnit::TAM_WRAP);
         mImagePreloads.insert(image);
     }
     image = LLViewerTextureManager::getFetchedTextureFromFile("world/NoEntryLines.png", FTT_LOCAL_FILE, MIPMAP_YES, LLViewerFetchedTexture::BOOST_UI);
     if (image)
     {
-        image->setAddressMode(LLTexUnit::TAM_WRAP);
+        image->setAddressMode(DXTexUnit::TAM_WRAP);
         mImagePreloads.insert(image);
     }
     image = LLViewerTextureManager::getFetchedTextureFromFile("world/NoEntryPassLines.png", FTT_LOCAL_FILE, MIPMAP_YES, LLViewerFetchedTexture::BOOST_UI);
     if (image)
     {
-        image->setAddressMode(LLTexUnit::TAM_WRAP);
+        image->setAddressMode(DXTexUnit::TAM_WRAP);
         mImagePreloads.insert(image);
     }
     image = LLViewerTextureManager::getFetchedTextureFromFile("transparent.j2c", FTT_LOCAL_FILE, MIPMAP_YES, LLViewerFetchedTexture::BOOST_UI, LLViewerTexture::FETCHED_TEXTURE,
         DXPixelFormat::Auto, IMG_TRANSPARENT);
     if (image)
     {
-        image->setAddressMode(LLTexUnit::TAM_WRAP);
+        image->setAddressMode(DXTexUnit::TAM_WRAP);
         mImagePreloads.insert(image);
     }
     image = LLViewerTextureManager::getFetchedTextureFromFile("alpha_gradient.tga", FTT_LOCAL_FILE, MIPMAP_YES, LLViewerFetchedTexture::BOOST_UI, LLViewerTexture::FETCHED_TEXTURE,
         DXPixelFormat::Alpha8, IMG_ALPHA_GRAD);
     if (image)
     {
-        image->setAddressMode(LLTexUnit::TAM_CLAMP);
+        image->setAddressMode(DXTexUnit::TAM_CLAMP);
         mImagePreloads.insert(image);
     }
     image = LLViewerTextureManager::getFetchedTextureFromFile("alpha_gradient_2d.j2c", FTT_LOCAL_FILE, MIPMAP_YES, LLViewerFetchedTexture::BOOST_UI, LLViewerTexture::FETCHED_TEXTURE,
         DXPixelFormat::Alpha8, IMG_ALPHA_GRAD_2D);
     if (image)
     {
-        image->setAddressMode(LLTexUnit::TAM_CLAMP);
+        image->setAddressMode(DXTexUnit::TAM_CLAMP);
         mImagePreloads.insert(image);
     }
 }
@@ -225,7 +222,7 @@ void LLViewerTextureList::doPrefetchImages()
         imagep = LLViewerTextureManager::getFetchedTexture(DEFAULT_WATER_NORMAL, FTT_DEFAULT, MIPMAP_YES, LLViewerFetchedTexture::BOOST_UI);
         if (imagep)
         {
-            imagep->setAddressMode(LLTexUnit::TAM_WRAP);
+            imagep->setAddressMode(DXTexUnit::TAM_WRAP);
             mImagePreloads.insert(imagep);
         }
     }
@@ -366,26 +363,11 @@ void LLViewerTextureList::shutdown()
     mInitialized = false ; //prevent loading textures again.
 }
 
-void LLViewerTextureList::dump()
-{
-    LL_INFOS() << "LLViewerTextureList::dump()" << LL_ENDL;
-    for (image_list_t::iterator it = mImageList.begin(); it != mImageList.end(); ++it)
-    {
-        LLViewerFetchedTexture* image = *it;
-
-        LL_INFOS() << "priority " << image->getMaxVirtualSize()
-        << " boost " << image->getBoostLevel()
-        << " size " << image->getWidth() << "x" << image->getHeight()
-        << " discard " << image->getDiscardLevel()
-        << " desired " << image->getDesiredDiscardLevel()
-        << " http://asset.siva.lindenlab.com/" << image->getID() << ".texture"
-        << LL_ENDL;
-    }
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLViewerTextureList::destroyDX()
 {
-    LLImageDX::destroyDX();
+    DXImage::destroyDX();
 }
 
 /* Vertical tab container button image IDs
@@ -888,9 +870,9 @@ void LLViewerTextureList::updateImages(F32 max_time)
     remaining_time = llmax(remaining_time, min_time);
 
     //handle results from decode threads
-    // LLImageDX::initClass() disables LLImageDXThread - DXTexture::create()/updateSubImage() use
-    // the D3D11 immediate context, not thread-safe against the main render thread - so every
-    // texture create happens synchronously here on the main thread. The shared
+    // DXTexture::create()/updateSubImage() use the D3D11 immediate context, not thread-safe
+    // against the main render thread - so every texture create happens synchronously here on
+    // the main thread. The shared
     // RenderTextureUpdateBudgetMS (tuned for a worker-thread world) isn't enough on its own
     // during any texture-heavy moment - give this phase its own real floor.
     static LLCachedControl<F32> dx_create_texture_budget_ms(gSavedSettings, "RenderDXCreateTextureBudgetMS", 16.f);
@@ -1037,7 +1019,7 @@ void LLViewerTextureList::updateImageDecodePriority(LLViewerFetchedTexture* imag
         };
         S32 priority_channel = 1; // default to diffuse
 
-        for (U32 channel = 0; channel < LLRender::NUM_TEXTURE_CHANNELS; ++channel)
+        for (U32 channel = 0; channel < DXRender::NUM_TEXTURE_CHANNELS; ++channel)
         {
             U32 num_faces = imagep->getNumFaces(channel);
             face_count += num_faces;
@@ -1119,9 +1101,9 @@ void LLViewerTextureList::updateImageDecodePriority(LLViewerFetchedTexture* imag
     }
 
     // Update spotlight priorities for each volume using this texture.
-    for (S32 vi = 0; vi < imagep->getNumVolumes(LLRender::LIGHT_TEX); ++vi)
+    for (S32 vi = 0; vi < imagep->getNumVolumes(DXRender::LIGHT_TEX); ++vi)
     {
-        LLVOVolume* volume = (*imagep->getVolumeList(LLRender::LIGHT_TEX))[vi];
+        LLVOVolume* volume = (*imagep->getVolumeList(DXRender::LIGHT_TEX))[vi];
         volume->updateSpotLightPriority();
     }
 
@@ -1175,7 +1157,7 @@ void LLViewerTextureList::runVRAMBudgetAllocation()
 {
     // Optimized for per-pass cost since this walks the full texture list twice a second: virtual
     // calls deferred behind cheap field checks, the running budget total folded into the same walk,
-    // and the eviction-candidate struct caches its LLImageDX* so the cut loop below never re-derives it.
+    // and the eviction-candidate struct caches its DXImage* so the cut loop below never re-derives it.
     //
     // A triggered cut aims for a SOFT target (sVRAMAllocatorSoftTargetMegabytes) rather than landing
     // exactly on the hard budget line, so a pass leaves headroom instead of guaranteeing the next
@@ -1189,8 +1171,9 @@ void LLViewerTextureList::runVRAMBudgetAllocation()
     struct Candidate
     {
         LLViewerLODTexture* tex;
-        LLImageDX* img;
+        DXImage* img;
         S32 natural_discard;
+        S32 cut_limit;
         S64 current_bytes;
         S64 natural_bytes;
     };
@@ -1228,22 +1211,30 @@ void LLViewerTextureList::runVRAMBudgetAllocation()
 
         // A DXImageThread worker may be mid-createGLTexture() for this texture, writing
         // mWidth/mHeight/mSourceFormat/mCurrentDiscardLevel/mTexName with no synchronization
-        // (DXTexture::mMutex only covers mTexture/mSRV, not LLImageDX's bookkeeping).
+        // (DXTexture::mMutex only covers mTexture/mSRV, not DXImage's bookkeeping).
         // isCreateTexturePending() is the atomic signal for this window - skip rather than read fields
         // that may be torn mid-write; re-evaluated next pass once creation completes. Root cause of a
         // real CTD under RenderDXMultiThreadedTextures - do not remove this check.
         if (imagep->isCreateTexturePending()) continue;
 
-        LLImageDX* img = imagep->getGLTexture();
+        DXImage* img = imagep->getGLTexture();
         if (!img || !img->getHasGLTexture()) continue;
 
         LLViewerLODTexture* lod_tex = static_cast<LLViewerLODTexture*>(imagep);
-        const S32 natural = lod_tex->computeNaturalDiscardLevel();
-        const S64 current_bytes = img->getMipBytes(img->getDiscardLevel());
+        const S32 current = (S32)img->getDiscardLevel();
+        S32 natural = lod_tex->computeNaturalDiscardLevel();
+        S32 cut_limit = img->getMaxDiscardLevel();
+        if (img->isGpuResourceCompressed())
+        {
+            // S24 : BC7 cannot be scaled down; it can only be stopped from growing
+            natural = llmin(natural, current);
+            cut_limit = current;
+        }
+        const S64 current_bytes = img->getMipBytes(current);
         const S64 natural_bytes = img->getMipBytes(natural);
 
         total_desired_bytes += (natural_bytes - current_bytes);
-        candidates.push_back({lod_tex, img, natural, current_bytes, natural_bytes});
+        candidates.push_back({lod_tex, img, natural, cut_limit, current_bytes, natural_bytes});
     }
 
     const S64 budget_bytes = (S64)(LLViewerTexture::sVRAMAllocatorBudgetMegabytes * 1024.0 * 1024.0);
@@ -1275,7 +1266,7 @@ void LLViewerTextureList::runVRAMBudgetAllocation()
         if (over <= 0) break;
 
         S32 level = c.natural_discard;
-        const S32 max_discard = c.img->getMaxDiscardLevel();
+        const S32 max_discard = c.cut_limit;
         S64 bytes_at_level = c.natural_bytes;
         while (over > 0 && level < max_discard)
         {
@@ -1294,6 +1285,7 @@ void LLViewerTextureList::runVRAMBudgetAllocation()
 
     LLViewerTexture::sVRAMAllocatorLastCutCount = cut_count;
     LLViewerTexture::sVRAMAllocatorCandidateCount = (U32)candidates.size();
+
 }
 
 F32 LLViewerTextureList::updateImagesCreateTextures(F32 max_time)
@@ -1382,7 +1374,7 @@ F32 LLViewerTextureList::updateImagesCreateTextures(F32 max_time)
             // entirely: gradient/blend-weight data is exactly what's most vulnerable to lossy block
             // compression, and these textures are small anyway.
             LLImageRaw* raw = imagep->getRawImage();
-            LLImageDX* glTex = imagep->getGLTexture();
+            DXImage* glTex = imagep->getGLTexture();
             if (raw && raw->getData() && glTex
                 && imagep->getBoostLevel() != DXTextureBase::BOOST_BUMP
                 && glTex->getSourceFormat() != DXPixelFormat::Alpha8
@@ -1425,8 +1417,16 @@ F32 LLViewerTextureList::updateImagesCreateTextures(F32 max_time)
                 // itself, so the repack no longer runs on this (main) thread
                 if (!alpha_sensitive && comps >= 1 && comps <= 4)
                 {
-                    std::vector<uint8_t> raw_bytes(src, src + texel_count * (size_t)comps);
-                    DXBC7UploadManager::requestUpgradeFromRaw(glTex, std::move(raw_bytes), comps, raw->getWidth(), raw->getHeight());
+                    // S24 : pixels that came from the GPU decoder are compressed straight from GPU memory, no CPU copy
+                    if (DXBC7UploadManager::wouldAcceptGpu(raw->getGpuSource(), raw->getWidth(), raw->getHeight()))
+                    {
+                        DXBC7UploadManager::requestUpgradeFromGpu(glTex, raw->getGpuSource(), raw->getWidth(), raw->getHeight());
+                    }
+                    else
+                    {
+                        std::vector<uint8_t> raw_bytes(src, src + texel_count * (size_t)comps);
+                        DXBC7UploadManager::requestUpgradeFromRaw(glTex, std::move(raw_bytes), comps, raw->getWidth(), raw->getHeight());
+                    }
                 }
             }
         }
@@ -1484,8 +1484,8 @@ F32 LLViewerTextureList::updateImagesCreateTextures(F32 max_time)
             std::sort(mDownScaleQueue.begin(), mDownScaleQueue.end(),
                 [](const LLPointer<LLViewerFetchedTexture>& a, const LLPointer<LLViewerFetchedTexture>& b)
                 {
-                    LLImageDX* img_a = a->getGLTexture();
-                    LLImageDX* img_b = b->getGLTexture();
+                    DXImage* img_a = a->getGLTexture();
+                    DXImage* img_b = b->getGLTexture();
                     const S64 bytes_a = img_a ? img_a->getMipBytes() : 0;
                     const S64 bytes_b = img_b ? img_b->getMipBytes() : 0;
                     return bytes_a > bytes_b;
@@ -1500,7 +1500,7 @@ F32 LLViewerTextureList::updateImagesCreateTextures(F32 max_time)
             LLViewerFetchedTexture* image = mDownScaleQueue.front();
             llassert(image->mDownScalePending);
 
-            LLImageDX* img = image->getGLTexture();
+            DXImage* img = image->getGLTexture();
             if (img && img->getHasGLTexture())
             {
                 img->scaleDown(image->getDesiredDiscardLevel());
@@ -1739,7 +1739,6 @@ void LLViewerTextureList::decodeAllImages(F32 max_time)
         imagep->updateFetch();
     }
 
-    auto main_queue = LLImageDXThread::sEnabledTextures ? LL::WorkQueue::getInstance("mainloop") : NULL;
     size_t fetch_pending = 0;
 
     if (enable_timing)
@@ -1750,12 +1749,6 @@ void LLViewerTextureList::decodeAllImages(F32 max_time)
         LLAppViewer::instance()->getTextureCache()->update(1);
         LLAppViewer::instance()->getImageDecodeThread()->update(1);
         fetch_pending = LLAppViewer::instance()->getTextureFetch()->update(1);
-
-        if (main_queue)
-        {
-            main_queue->runFor(std::chrono::milliseconds(1));
-            fetch_pending += main_queue->size();
-        }
 
         if (fetch_pending == 0 || (enable_timing && timer.getElapsedTimeF32() > max_time))
         {
@@ -1990,12 +1983,11 @@ void LLViewerTextureList::processImageNotInDatabase(LLMessageSystem *msg,void **
 // guaranteed.
 void LLUIImageList::cleanUp()
 {
-    LLUIImage::cleanupClass();
     mUIImages.clear();
     mUITextureList.clear() ;
 }
 
-LLUIImagePtr LLUIImageList::getUIImageByID(const LLUUID& image_id, S32 priority)
+DXUIImagePtr LLUIImageList::getUIImageByID(const LLUUID& image_id, S32 priority)
 {
     // use id as image name
     std::string image_name = image_id.asString();
@@ -2013,7 +2005,7 @@ LLUIImagePtr LLUIImageList::getUIImageByID(const LLUUID& image_id, S32 priority)
     return loadUIImageByID(image_id, use_mips, scale_rect, clip_rect, (LLViewerTexture::EBoostLevel)priority);
 }
 
-LLUIImagePtr LLUIImageList::getUIImage(const std::string& image_name, S32 priority)
+DXUIImagePtr LLUIImageList::getUIImage(const std::string& image_name, S32 priority)
 {
     // look for existing image
     uuid_ui_image_map_t::iterator found_it = mUIImages.find(image_name);
@@ -2028,9 +2020,9 @@ LLUIImagePtr LLUIImageList::getUIImage(const std::string& image_name, S32 priori
     return loadUIImageByName(image_name, image_name, use_mips, scale_rect, clip_rect, (LLViewerTexture::EBoostLevel)priority);
 }
 
-LLUIImagePtr LLUIImageList::loadUIImageByName(const std::string& name, const std::string& filename,
+DXUIImagePtr LLUIImageList::loadUIImageByName(const std::string& name, const std::string& filename,
                                               bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect, LLViewerTexture::EBoostLevel boost_priority,
-                                              LLUIImage::EScaleStyle scale_style)
+                                              DXUIImage::EScaleStyle scale_style)
 {
     if (boost_priority == DXTextureBase::BOOST_NONE)
     {
@@ -2040,9 +2032,9 @@ LLUIImagePtr LLUIImageList::loadUIImageByName(const std::string& name, const std
     return loadUIImage(imagep, name, use_mips, scale_rect, clip_rect, scale_style);
 }
 
-LLUIImagePtr LLUIImageList::loadUIImageByID(const LLUUID& id,
+DXUIImagePtr LLUIImageList::loadUIImageByID(const LLUUID& id,
                                             bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect, LLViewerTexture::EBoostLevel boost_priority,
-                                            LLUIImage::EScaleStyle scale_style)
+                                            DXUIImage::EScaleStyle scale_style)
 {
     if (boost_priority == DXTextureBase::BOOST_NONE)
     {
@@ -2052,17 +2044,17 @@ LLUIImagePtr LLUIImageList::loadUIImageByID(const LLUUID& id,
     return loadUIImage(imagep, id.asString(), use_mips, scale_rect, clip_rect, scale_style);
 }
 
-LLUIImagePtr LLUIImageList::loadUIImage(LLViewerFetchedTexture* imagep, const std::string& name, bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect,
-                                        LLUIImage::EScaleStyle scale_style)
+DXUIImagePtr LLUIImageList::loadUIImage(LLViewerFetchedTexture* imagep, const std::string& name, bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect,
+                                        DXUIImage::EScaleStyle scale_style)
 {
     if (!imagep) return NULL;
 
-    imagep->setAddressMode(LLTexUnit::TAM_CLAMP);
+    imagep->setAddressMode(DXTexUnit::TAM_CLAMP);
 
     //don't compress UI images
     imagep->getGLTexture()->setAllowCompression(false);
 
-    LLUIImagePtr new_imagep = new LLUIImage(name, imagep);
+    DXUIImagePtr new_imagep = new DXUIImage(name, imagep);
     new_imagep->setScaleStyle(scale_style);
 
     if (imagep->getBoostLevel() != DXTextureBase::BOOST_ICON
@@ -2091,7 +2083,7 @@ LLUIImagePtr LLUIImageList::loadUIImage(LLViewerFetchedTexture* imagep, const st
     return new_imagep;
 }
 
-LLUIImagePtr LLUIImageList::preloadUIImage(const std::string& name, const std::string& filename, bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect, LLUIImage::EScaleStyle scale_style)
+DXUIImagePtr LLUIImageList::preloadUIImage(const std::string& name, const std::string& filename, bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect, DXUIImage::EScaleStyle scale_style)
 {
     // look for existing image
     uuid_ui_image_map_t::iterator found_it = mUIImages.find(name);
@@ -2126,7 +2118,7 @@ void LLUIImageList::onUIImageLoaded( bool success, LLViewerFetchedTexture *src_v
     uuid_ui_image_map_t::iterator found_it = instance->mUIImages.find(ui_image_name);
     if (found_it != instance->mUIImages.end())
     {
-        LLUIImagePtr imagep = found_it->second;
+        DXUIImagePtr imagep = found_it->second;
 
         // for images grabbed from local files, apply clipping rectangle to restore original dimensions
         // from power-of-2 gl image
@@ -2164,12 +2156,12 @@ void LLUIImageList::onUIImageLoaded( bool success, LLViewerFetchedTexture *src_v
 namespace LLInitParam
 {
     template<>
-    struct TypeValues<LLUIImage::EScaleStyle> : public TypeValuesHelper<LLUIImage::EScaleStyle>
+    struct TypeValues<DXUIImage::EScaleStyle> : public TypeValuesHelper<DXUIImage::EScaleStyle>
     {
         static void declareValues()
         {
-            declare("scale_inner",  LLUIImage::SCALE_INNER);
-            declare("scale_outer",  LLUIImage::SCALE_OUTER);
+            declare("scale_inner",  DXUIImage::SCALE_INNER);
+            declare("scale_outer",  DXUIImage::SCALE_OUTER);
         }
     };
 }
@@ -2182,7 +2174,7 @@ struct UIImageDeclaration : public LLInitParam::Block<UIImageDeclaration>
     Optional<LLRect>            scale;
     Optional<LLRect>            clip;
     Optional<bool>              use_mips;
-    Optional<LLUIImage::EScaleStyle> scale_type;
+    Optional<DXUIImage::EScaleStyle> scale_type;
 
     UIImageDeclaration()
     :   name("name"),
@@ -2191,7 +2183,7 @@ struct UIImageDeclaration : public LLInitParam::Block<UIImageDeclaration>
         scale("scale"),
         clip("clip"),
         use_mips("use_mips", false),
-        scale_type("scale_type", LLUIImage::SCALE_INNER)
+        scale_type("scale_type", DXUIImage::SCALE_INNER)
     {}
 };
 

@@ -177,8 +177,13 @@ void HttpService::term()
 
 HttpRequest::policy_t HttpService::createPolicyClass()
 {
-	mLastPolicy = mPolicy->createPolicyClass();
-	return mLastPolicy;
+	const HttpRequest::policy_t created = mPolicy->createPolicyClass();
+	// a failed creation must not become mLastPolicy: startThread uses mLastPolicy + 1, which would wrap to 0
+	if (created != HttpRequest::INVALID_POLICY_ID)
+	{
+		mLastPolicy = created;
+	}
+	return created;
 }
 
 

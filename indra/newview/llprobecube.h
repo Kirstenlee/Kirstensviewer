@@ -27,7 +27,7 @@
 
 #include "DXCubeArrayTexture.h"
 
-class LLHLSLShader;
+class DXShaderProgram;
 
 // Storage for probe cubes. It owns the D3D11 arrays and nothing else: no scheduling,
 // no placement, no uniforms. Slot layout:
@@ -94,7 +94,7 @@ public:
 
     // Uploads the live orientation controls (RenderCubeConv*) to a generator program.
     // Call after binding the program, for radiance, irradiance and mirror generation.
-    static void setGeneratorConvention(LLHLSLShader& shader);
+    static void setGeneratorConvention(DXShaderProgram& shader);
 
 private:
     DXCubeArrayTexture mRadiance;

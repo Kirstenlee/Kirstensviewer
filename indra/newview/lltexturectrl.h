@@ -117,7 +117,7 @@ public:
                                                         // only on DnD or when OK is pressed in the picker
         Optional<S32>           label_width;
         Optional<LLUIColor>     border_color;
-        Optional<LLUIImage*>    fallback_image;
+        Optional<DXUIImage*>    fallback_image;
 
         Optional<LLTextBox::Params> multiselect_text,
                                     caption_text;
@@ -274,7 +274,7 @@ private:
     LLUUID                      mDefaultImageAssetID;
     LLUUID                      mBlankImageAssetID;
     LLUUID                      mLocalTrackingID;
-    LLUIImagePtr                mFallbackImage;
+    DXUIImagePtr                mFallbackImage;
     std::string                 mDefaultImageName;
     LLHandle<LLFloater>         mFloaterHandle;
     LLTextBox*                  mTentativeLabel;
@@ -318,7 +318,7 @@ public:
         PermissionMask immediate_filter_perm_mask,
         PermissionMask dnd_filter_perm_mask,
         bool can_apply_immediately,
-        LLUIImagePtr fallback_image_name,
+        DXUIImagePtr fallback_image_name,
         EPickInventoryType pick_type);
 
     virtual ~LLFloaterTexturePicker();
@@ -408,7 +408,7 @@ protected:
     LLView*             mOwner;
 
     LLUUID              mImageAssetID; // Currently selected texture
-    LLUIImagePtr        mFallbackImage; // What to show if currently selected texture is null.
+    DXUIImagePtr        mFallbackImage; // What to show if currently selected texture is null.
     LLUUID              mDefaultImageAssetID;
     LLUUID              mBlankImageAssetID;
     bool                mAllowNoTexture;

@@ -27,11 +27,11 @@
 
 #include "kvmarket.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 #include "llbutton.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llfolderview.h"
 #include "llinventorymodel.h"
 #include "llinventorypanel.h"
@@ -50,9 +50,8 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 }
 
 KVMarketGround::KVMarketGround(const Params& p)
@@ -76,12 +75,12 @@ void KVMarketGround::draw()
     LLView* floater = getParent();
     if (!floater) { return; }
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     TextList text;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(getLocalRect(), kBg, accent, accent2);
 
     auto place = [&](const LLView* v)
@@ -103,9 +102,12 @@ void KVMarketGround::draw()
         const LLRect rc = place(b);
         const bool enabled = b->getEnabled();
         const bool lit = enabled && (rc.pointInRect(mx, my) || b->getToggleState());
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        fillChamfer(rc, 5, mix(kGlass, accent, lit ? 0.34f : (enabled ? 0.16f : 0.05f)), mix(kGlass, accent, lit ? 0.22f : (enabled ? 0.08f : 0.02f)));
-        outlineChamfer(rc, 5, withAlpha(accent, enabled ? (lit ? 1.f : 0.55f) : 0.2f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, accent, enabled, lit, false, false, false))
+        {
+            fillChamfer(rc, 5, mix(kGlass, accent, lit ? 0.34f : (enabled ? 0.16f : 0.05f)), mix(kGlass, accent, lit ? 0.22f : (enabled ? 0.08f : 0.02f)));
+            outlineChamfer(rc, 5, withAlpha(accent, enabled ? (lit ? 1.f : 0.55f) : 0.2f));
+        }
     };
 
     // the header of the listings window
@@ -114,15 +116,18 @@ void KVMarketGround::draw()
     {
         const S32 top = getRect().getHeight() - 5;
         const S32 h = 26;
-        addText(text, "S24 " + kvtr("MARKETPLACE"), bold, 12, top - h / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        addText(text, kvui::headTitle("S24 " + kvtr("MARKETPLACE")), bold, 12, top - h / 2, accent, DXFont::LEFT, DXFont::VCENTER);
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 w = sm->getWidth(disp) + 18;
         mThemeChip = LLRect(getRect().getWidth() - 10 - w, top - 2, getRect().getWidth() - 10, top - h + 2);
         const bool hov = mThemeChip.pointInRect(mx, my);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(mThemeChip, hov ? withAlpha(accent, 0.20f) : LLColor4(0.f, 0.f, 0.f, 0.35f), true);
-        dx_rect_2d(mThemeChip, hov ? withAlpha(accent, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(text, disp, sm, (mThemeChip.mLeft + mThemeChip.mRight) / 2, (mThemeChip.mTop + mThemeChip.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(mThemeChip, accent, true, hov, false, false, false))
+        {
+            dx_rect_2d(mThemeChip, hov ? withAlpha(accent, 0.20f) : LLColor4(0.f, 0.f, 0.f, 0.35f), true);
+            dx_rect_2d(mThemeChip, hov ? withAlpha(accent, 0.85f) : kvpalette::veil(0.16f), false);
+        }
+        addText(text, disp, sm, (mThemeChip.mLeft + mThemeChip.mRight) / 2, (mThemeChip.mTop + mThemeChip.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
     }
 
     for (const char* name : { "sort_btn", "add_btn", "audit_btn", "OK", "Cancel" })
@@ -177,9 +182,9 @@ void KVMarketGround::draw()
             {
                 LLRect rc = place(list);
                 rc.stretch(1);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(rc, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 0.85f)), true);
-                dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+                dx_rect_2d(rc, kvpalette::veil(0.16f), false);
             }
         }
     }
@@ -218,12 +223,12 @@ void KVMarketGround::draw()
         if (status)
         {
             const LLRect rc = place(status);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_line_2d(0, rc.mTop + 2, getRect().getWidth(), rc.mTop + 2, LLColor4(1.f, 1.f, 1.f, 0.10f));
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_line_2d(0, rc.mTop + 2, getRect().getWidth(), rc.mTop + 2, kvpalette::veil(0.10f));
             const LLUICtrl* line = dynamic_cast<const LLUICtrl*>(said);
             if (!line || line->getValue().asString().empty())
             {
-                addText(text, mCount, sm, rc.mLeft + 5, (rc.mTop + rc.mBottom) / 2, LLColor4(0.59f, 0.64f, 0.71f, 1.f), LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(text, mCount, sm, rc.mLeft + 5, (rc.mTop + rc.mBottom) / 2, kvpalette::tone(kvpalette::T_DIM), DXFont::LEFT, DXFont::VCENTER);
             }
         }
     }
@@ -235,8 +240,8 @@ void KVMarketGround::draw()
         {
             LLRect rc = place(v);
             rc.stretch(1);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.18f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(rc, kvpalette::veil(0.18f), false);
         }
     }
 
@@ -244,7 +249,7 @@ void KVMarketGround::draw()
     if (drop && drop->isInVisibleChain())
     {
         const LLRect rc = place(drop);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, withAlpha(accent, 0.09f), true);
         // a dashed edge: a place to drop things
         const LLColor4 edge = withAlpha(accent, 0.8f);
@@ -267,7 +272,7 @@ bool KVMarketGround::handleMouseDown(S32 x, S32 y, MASK mask)
 {
     if (mThemeChip.notEmpty() && mThemeChip.pointInRect(x, y))
     {
-        gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         return true;
     }
     return false;

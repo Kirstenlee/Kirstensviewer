@@ -12,7 +12,7 @@
 
 #include "lldxlinewidth.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 #include "llviewercamera.h"
 
 void dxLineWidth(const LLVector3& start, const LLVector3& end,

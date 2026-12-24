@@ -27,6 +27,7 @@
 
 #include "kvtopbar.h"
 #include "kvuidraw.h"
+#include "kvbuttonpaint.h"
 
 #include "krlvhandler.h"        // KRLV_TOUCHPOINT: @showloc, see krlv/README.md
 #include "llagent.h"
@@ -42,7 +43,7 @@
 #include "llstatusbar.h"
 #include "lltooldraganddrop.h"
 #include "llui.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "llviewercontrol.h"
 #include "llviewerparcelmgr.h"
 #include "llviewerregion.h"
@@ -298,7 +299,7 @@ void KVTopBarView::drawPill()
     const std::string rating = region ? region->getSimAccessString() : std::string();
 
     // what the land stops, and health where there is damage
-    std::vector<LLUIImagePtr> marks;
+    std::vector<DXUIImagePtr> marks;
     std::string health;
     LLParcel* parcel = parcels->getAgentParcel();
     if (region && parcel && gSavedSettings.getBOOL("NavBarShowParcelProperties"))
@@ -306,7 +307,7 @@ void KVTopBarView::drawPill()
         auto mark = [&marks](bool show, const char* name)
         {
             if (!show) { return; }
-            LLUIImagePtr image = LLUI::getUIImage(name);
+            DXUIImagePtr image = LLUI::getUIImage(name);
             if (image.notNull()) { marks.push_back(image); }
         };
         if (parcels->allowAgentDamage(region, parcel) && gStatusBar) { health = llformat("%d%%", (S32)gStatusBar->getHealth()); }
@@ -319,40 +320,50 @@ void KVTopBarView::drawPill()
         mark(!parcel->getSeeAVs(), "Parcel_SeeAVsOff_Light");
     }
 
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* thin = LLFontDX::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* thin = DXFont::getFontSansSerifSmall();
     const S32 icon = 16;
     const S32 rating_w = rating.empty() ? 0 : thin->getWidth(rating) + 10;
     const S32 text_w = std::min(bold->getWidth(here), 400);
     const S32 health_w = health.empty() ? 0 : bold->getWidth(health) + 6;
     const S32 marks_w = marks.empty() ? 0 : 8 + (S32)marks.size() * (icon + 2);
-    setPillRect(14 + rating_w + (rating_w ? 8 : 0) + text_w + marks_w + health_w + 14, 24);
+    setPillRect(22 + rating_w + (rating_w ? 8 : 0) + text_w + marks_w + health_w + 22, 24);
 
     LLColor4 a, b;
     themeColors(std::clamp(gSavedSettings.getS32("KVToolbarTheme"), 0, kThemeCount - 1), a, b);
     const LLRect r = mPill;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(r, 6, kvtheme::themed(LLColor4(0.045f, 0.065f, 0.115f, 0.82f)), kvtheme::themed(LLColor4(0.03f, 0.045f, 0.085f, 0.88f)));
-    dx_rect_2d(LLRect(r.mLeft + 6, r.mBottom + 2, r.mRight - 6, r.mBottom), a, true);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    const LLColor4 glass_top = kvtheme::themed(LLColor4(0.045f, 0.065f, 0.115f, 0.82f));
+    const LLColor4 glass_bottom = kvtheme::themed(LLColor4(0.03f, 0.045f, 0.085f, 0.88f));
+    const S32 shape = kvbutton::style();
+    if (shape != kvbutton::STYLE_CLASSIC)
+    {
+        kvbutton::tray(r, shape, glass_top, glass_bottom, a, withAlpha(a, 0.25f));
+    }
+    else
+    {
+        fillChamfer(r, 6, glass_top, glass_bottom);
+        dx_rect_2d(LLRect(r.mLeft + 6, r.mBottom + 2, r.mRight - 6, r.mBottom), a, true);
+    }
     TextList text;
-    S32 x = r.mLeft + 14;
+    S32 x = r.mLeft + 22;
     if (rating_w)
     {
         const LLRect tag(x, r.mTop - 5, x + rating_w, r.mBottom + 5);
         dx_rect_2d(tag, withAlpha(a, 0.24f), true);
-        addText(text, rating, thin, tag.getCenterX(), tag.getCenterY(), LLColor4(0.86f, 0.97f, 1.f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, rating, thin, tag.getCenterX(), tag.getCenterY(), kvpalette::tone(kvpalette::T_TEXT), DXFont::HCENTER, DXFont::VCENTER);
         x += rating_w + 8;
     }
-    addText(text, fitText(bold, here, text_w), bold, x, r.getCenterY(), LLColor4(0.93f, 0.95f, 1.f, 1.f), LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, fitText(bold, here, text_w), bold, x, r.getCenterY(), kvpalette::tone(kvpalette::T_TEXT), DXFont::LEFT, DXFont::VCENTER);
     x += text_w + (marks.empty() ? 0 : 8);
-    for (const LLUIImagePtr& image : marks)
+    for (const DXUIImagePtr& image : marks)
     {
         image->draw(x, r.getCenterY() - icon / 2, icon, icon);
         x += icon + 2;
     }
     if (health_w)
     {
-        addText(text, health, bold, x + 4, r.getCenterY(), LLColor4(1.f, 0.55f, 0.5f, 1.f), LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, health, bold, x + 4, r.getCenterY(), kvpalette::light() ? kvpalette::tone(kvpalette::T_BAD) : LLColor4(1.f, 0.55f, 0.5f, 1.f), DXFont::LEFT, DXFont::VCENTER);
     }
     flushText(text);
 }
@@ -387,8 +398,15 @@ void kvtopbar::drawUnder(LLView* bar)
     LLColor4 a, b;
     themeColors(std::clamp(gSavedSettings.getS32("KVToolbarTheme"), 0, kThemeCount - 1), a, b);
     const LLRect r = bar->getLocalRect();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    if (floating())
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (floating() && kvbutton::style() != kvbutton::STYLE_CLASSIC)
+    {
+        // [S24] same ends as the buttons, set a little outside the bar so its end controls stay clear
+        const LLRect wide(r.mLeft - 12, r.mTop, r.mRight + 12, r.mBottom);
+        kvbutton::tray(wide, kvbutton::style(), kvtheme::themed(LLColor4(0.050f, 0.075f, 0.135f, 0.76f)),
+                       kvtheme::themed(LLColor4(0.030f, 0.048f, 0.092f, 0.82f)), a, withAlpha(a, 0.25f));
+    }
+    else if (floating())
     {
         fillChamfer(r, 10, kvtheme::themed(LLColor4(0.050f, 0.075f, 0.135f, 0.76f)), kvtheme::themed(LLColor4(0.030f, 0.048f, 0.092f, 0.82f)));
         dx_rect_2d(LLRect(r.mLeft + 10, r.mTop, r.mRight - 10, r.mTop - 1), a, true);
@@ -411,9 +429,26 @@ namespace
         if (!control->getLocalRect().pointInRect(x, y)) { return; }
         LLRect r;
         control->localRectToOtherView(control->getLocalRect(), &r, bar);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(r.mLeft + 1, r.mBottom, r.mRight - 1, r.mBottom - 2), a, true);
         dx_rect_2d(LLRect(r.mLeft + 1, r.mBottom - 2, r.mRight - 1, r.mBottom - 3), withAlpha(b, 0.45f), true);
+    }
+}
+
+void kvtopbar::drawIsland(const LLRect& rect)
+{
+    LLColor4 a, b;
+    themeColors(std::clamp(gSavedSettings.getS32("KVToolbarTheme"), 0, kThemeCount - 1), a, b);
+    const LLColor4 top = kvtheme::themed(LLColor4(0.045f, 0.065f, 0.115f, 0.78f));
+    const LLColor4 bottom = kvtheme::themed(LLColor4(0.03f, 0.045f, 0.085f, 0.84f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (kvbutton::style() != kvbutton::STYLE_CLASSIC)
+    {
+        kvbutton::tray(rect, kvbutton::style(), top, bottom, a, withAlpha(a, 0.25f));    // [S24] lit along the top, as the navigation pill
+    }
+    else
+    {
+        fillChamfer(rect, 6, top, bottom);
     }
 }
 
@@ -446,7 +481,7 @@ void kvtopbar::drawOver(LLView* bar)
         LLUI::getInstance()->getMousePositionLocal(location, &x, &y);
         LLView* focus = dynamic_cast<LLView*>(gFocusMgr.getKeyboardFocus());
         const bool used = location->getLocalRect().pointInRect(x, y) || (focus && focus->hasAncestor(location));
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const LLColor4 edge = withAlpha(a, used ? 0.9f : 0.28f);
         dx_rect_2d(LLRect(r.mLeft - 1, r.mTop + 1, r.mRight + 1, r.mTop), edge, true);
         dx_rect_2d(LLRect(r.mLeft - 1, r.mBottom, r.mRight + 1, r.mBottom - 1), edge, true);

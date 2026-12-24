@@ -40,7 +40,7 @@
      max_length_bytes="63"
      name="title_editor"
      prevalidator="ascii"
-     text_readonly_color="white"
+     text_readonly_color="UiTextBright"
      top_pad="5"
      width="290" />
     <text
@@ -79,14 +79,14 @@
      value="My notes"
      width="290" />
     <text_editor
-     bg_readonly_color="DkGray0"
+     bg_readonly_color="UiSurface"
      follows="all"
      height="75"
      layout="topleft"
      max_length="127"
      name="notes_editor"
      spellcheck="true"
-     text_readonly_color="white"
+     text_readonly_color="UiTextBright"
      prevalidator="ascii_with_newline_no_pipe"
      commit_on_focus_lost="true"
      top_pad="5"

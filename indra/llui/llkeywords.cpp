@@ -983,46 +983,8 @@ void LLKeywords::insertSegment(std::vector<LLTextSegmentPtr>& seg_list, LLTextSe
 }
 
 #ifdef _DEBUG
-void LLKeywords::dump()
-{
-    LL_INFOS() << "LLKeywords" << LL_ENDL;
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
-
-    LL_INFOS() << "LLKeywords::sWordTokenMap" << LL_ENDL;
-    word_token_map_t::iterator word_token_iter = mWordTokenMap.begin();
-    while( word_token_iter != mWordTokenMap.end() )
-    {
-        LLKeywordToken* word_token = word_token_iter->second;
-        word_token->dump();
-        ++word_token_iter;
-    }
-
-    LL_INFOS() << "LLKeywords::sLineTokenList" << LL_ENDL;
-    for (token_list_t::iterator iter = mLineTokenList.begin();
-         iter != mLineTokenList.end(); ++iter)
-    {
-        LLKeywordToken* line_token = *iter;
-        line_token->dump();
-    }
-
-
-    LL_INFOS() << "LLKeywords::sDelimiterTokenList" << LL_ENDL;
-    for (token_list_t::iterator iter = mDelimiterTokenList.begin();
-         iter != mDelimiterTokenList.end(); ++iter)
-    {
-        LLKeywordToken* delimiter_token = *iter;
-        delimiter_token->dump();
-    }
-}
-
-void LLKeywordToken::dump()
-{
-    LL_INFOS() << "[" <<
-        mColor.mV[VRED] << ", " <<
-        mColor.mV[VGREEN] << ", " <<
-        mColor.mV[VBLUE] << "] [" <<
-        wstring_to_utf8str(mToken) << "]" <<
-        LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 #endif  // DEBUG

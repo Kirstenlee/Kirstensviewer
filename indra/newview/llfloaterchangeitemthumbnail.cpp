@@ -401,7 +401,7 @@ bool LLIsOutfitTextureType::operator()(LLInventoryCategory* cat, LLInventoryItem
 
 void LLFloaterChangeItemThumbnail::refreshFromObject(LLInventoryObject* obj)
 {
-    LLUIImagePtr icon_img;
+    DXUIImagePtr icon_img;
     LLUUID thumbnail_id = obj->getThumbnailUUID();
 
     LLViewerInventoryItem* item = dynamic_cast<LLViewerInventoryItem*>(obj);

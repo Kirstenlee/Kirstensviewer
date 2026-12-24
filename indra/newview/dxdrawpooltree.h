@@ -34,10 +34,10 @@ class LLDrawPoolTree : public LLFacePool
 public:
     enum
     {
-        VERTEX_DATA_MASK =  LLVertexBuffer::MAP_VERTEX |
-                            LLVertexBuffer::MAP_NORMAL |
-                            LLVertexBuffer::MAP_COLOR  |
-                            LLVertexBuffer::MAP_TEXCOORD0
+        VERTEX_DATA_MASK =  DXVertexBuffer::MAP_VERTEX |
+                            DXVertexBuffer::MAP_NORMAL |
+                            DXVertexBuffer::MAP_COLOR  |
+                            DXVertexBuffer::MAP_TEXCOORD0
     };
 
     virtual U32 getVertexDataMask() { return VERTEX_DATA_MASK; }

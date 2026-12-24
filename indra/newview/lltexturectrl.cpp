@@ -29,12 +29,12 @@
 
 #include "lltexturectrl.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvpickers.h"
 #include "llfloaterpopout.h"
 #include "lltooltip.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 #include "llagent.h"
 #include "llviewertexturelist.h"
 #include "llselectmgr.h"
@@ -71,7 +71,6 @@
 #include "llviewerwindow.h"
 #include "llviewerobject.h"
 #include "llviewercontrol.h"
-#include "llglheaders.h"
 #include "lluictrlfactory.h"
 #include "lltrans.h"
 
@@ -160,7 +159,7 @@ LLFloaterTexturePicker::LLFloaterTexturePicker(
     PermissionMask immediate_filter_perm_mask,
     PermissionMask dnd_filter_perm_mask,
     bool can_apply_immediately,
-    LLUIImagePtr fallback_image,
+    DXUIImagePtr fallback_image,
     EPickInventoryType pick_type)
 :   LLFloater(LLSD()),
     mOwner( owner ),
@@ -796,7 +795,7 @@ void LLFloaterTexturePicker::drawRecent()
                 dx_draw_scaled_image(cell.mLeft, cell.mBottom, cell.getWidth(), cell.getHeight(), texture, UI_VERTEX_COLOR % alpha);
             }
         }
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(cell, LLColor4(1.f, 1.f, 1.f, i < (S32)mRecent.size() ? 0.3f : 0.1f), false);
     }
 }
@@ -1980,7 +1979,7 @@ LLTextureCtrl::LLTextureCtrl(const LLTextureCtrl::Params& p)
     S32 image_top = getRect().getHeight();
     S32 image_bottom = BTN_HEIGHT_SMALL;
     S32 image_middle = (image_top + image_bottom) / 2;
-    S32 line_height = LLFontDX::getFontSansSerifSmall()->getLineHeight();
+    S32 line_height = DXFont::getFontSansSerifSmall()->getLineHeight();
 
     LLTextBox::Params tentative_label_p(p.multiselect_text);
     tentative_label_p.name("Multiple");
@@ -1993,7 +1992,7 @@ LLTextureCtrl::LLTextureCtrl(const LLTextureCtrl::Params& p)
     style_params.color = LLColor4::white;
 
     mTentativeLabel->setText(LLTrans::getString("multiple_textures"), style_params);
-    mTentativeLabel->setHAlign(LLFontDX::HCENTER);
+    mTentativeLabel->setHAlign(DXFont::HCENTER);
     addChild( mTentativeLabel );
 
     LLRect border_rect = getLocalRect();
@@ -2387,7 +2386,7 @@ void LLTextureCtrl::setAllowLocalTexture(bool b)
 
 void    LLTextureCtrl::setImageAssetName(const std::string& name)
 {
-    LLPointer<LLUIImage> imagep = LLUI::getUIImage(name);
+    LLPointer<DXUIImage> imagep = LLUI::getUIImage(name);
     if(imagep)
     {
         LLViewerFetchedTexture* pTexture = dynamic_cast<LLViewerFetchedTexture*>(imagep->getImage().get());
@@ -2610,7 +2609,7 @@ void LLTextureCtrl::draw()
         mShowLoadingPlaceholder)
     {
         U32 v_offset = 25;
-        LLFontDX* font = LLFontDX::getFontSansSerif();
+        DXFont* font = DXFont::getFontSansSerif();
 
         // Don't show as loaded if the texture is almost fully loaded (i.e. discard1) unless god
         if ((mTexturep->getDiscardLevel() > 1) || gAgent.isGodlike())
@@ -2621,32 +2620,32 @@ void LLTextureCtrl::draw()
                 (interior.mLeft+3),
                 (interior.mTop-v_offset),
                 LLColor4::white,
-                LLFontDX::LEFT,
-                LLFontDX::BASELINE,
-                LLFontDX::DROP_SHADOW);
+                DXFont::LEFT,
+                DXFont::BASELINE,
+                DXFont::DROP_SHADOW);
         }
 
         // Optionally show more detailed information.
         if (gSavedSettings.getBOOL("DebugAvatarRezTime"))
         {
-            LLFontDX* font = LLFontDX::getFontSansSerif();
+            DXFont* font = DXFont::getFontSansSerif();
             std::string tdesc;
             // Show what % the texture has loaded (0 to 100%, 100 is highest), and what level of detail (5 to 0, 0 is best).
 
             v_offset += 12;
             tdesc = llformat("  PK  : %d%%", U32(mTexturep->getDownloadProgress()*100.0));
             font->renderUTF8(tdesc, 0, interior.mLeft+3, interior.mTop-v_offset,
-                             LLColor4::white, LLFontDX::LEFT, LLFontDX::BASELINE, LLFontDX::DROP_SHADOW);
+                             LLColor4::white, DXFont::LEFT, DXFont::BASELINE, DXFont::DROP_SHADOW);
 
             v_offset += 12;
             tdesc = llformat("  LVL: %d", mTexturep->getDiscardLevel());
             font->renderUTF8(tdesc, 0, interior.mLeft+3, interior.mTop-v_offset,
-                             LLColor4::white, LLFontDX::LEFT, LLFontDX::BASELINE, LLFontDX::DROP_SHADOW);
+                             LLColor4::white, DXFont::LEFT, DXFont::BASELINE, DXFont::DROP_SHADOW);
 
             v_offset += 12;
             tdesc = llformat("  ID  : %s...", (mImageAssetID.asString().substr(0,7)).c_str());
             font->renderUTF8(tdesc, 0, interior.mLeft+3, interior.mTop-v_offset,
-                             LLColor4::white, LLFontDX::LEFT, LLFontDX::BASELINE, LLFontDX::DROP_SHADOW);
+                             LLColor4::white, DXFont::LEFT, DXFont::BASELINE, DXFont::DROP_SHADOW);
         }
     }
 

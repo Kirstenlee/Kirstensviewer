@@ -62,7 +62,7 @@
      layout="topleft"
      left="10"
      name="buy_text"
-     text_color="White"
+     text_color="UiTextBright"
      top="220"
      use_ellipses="true" 
      width="260">
@@ -83,7 +83,7 @@
      label_selected="Buy"
      layout="topleft"
      left="65"
-     name="buy_btn"
+     name="buy_btn" role="caution"
      top_pad="5"
      width="100" />
     <button

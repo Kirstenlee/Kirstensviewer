@@ -31,7 +31,6 @@
 //----------------------------------------------------------------------
 #include "llviewerprecompiledheaders.h"
 #include "llviewercontrol.h"
-#include "llglheaders.h"
 #include "llsphere.h"
 #include "llvoicevisualizer.h"
 #include "llviewercamera.h"
@@ -39,12 +38,12 @@
 #include "llviewertexture.h"
 #include "llviewertexturelist.h"
 #include "llvoiceclient.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llagent.h"
 #include "llviewerwindow.h"
 #include "llvieweroctree.h"
-#include "llhlslshader.h"
-#include "llshadermgr.h"
+#include "DXShaderProgram.h"
+#include "DXShaderLibrary.h"
 #include "llcriticaldamp.h"
 #include "DXOcclusionQuery.h"
 
@@ -137,7 +136,7 @@ LLVoiceVisualizer::LLVoiceVisualizer( const U8 type )
         mSoundSymbol.mWaveExpansion         [i] = 1.0f;
     }
 
-    mSoundSymbol.mTexture[0]->setFilteringOption(LLTexUnit::TFO_ANISOTROPIC);
+    mSoundSymbol.mTexture[0]->setFilteringOption(DXTexUnit::TFO_ANISOTROPIC);
 
     // The first instance loads the initial state from prefs.
     if (!sPrefsInitialized)
@@ -357,7 +356,7 @@ void LLVoiceVisualizer::render()
         //---------------------------------------------------------------
         // some gl state
         //---------------------------------------------------------------
-        LLGLSPipelineAlpha alpha_blend;
+        DXPipelineAlphaState alpha_blend;
         // Do not real depth-test here: by the time LLHUDObject::renderAll() (this function's caller)
         // runs, the real 3D scene's depth buffer is gone - only the swap chain's own depth buffer
         // remains (built for ordering among this pass's own 3D-in-UI-space content, not world
@@ -365,7 +364,6 @@ void LLVoiceVisualizer::render()
         // (DXDepthTest(false, false)) like every other HUD-space element (nametags, selection
         // beam) instead of overriding it.
         DXDepthTest depth(false, false);
-        //DXStateDisable gls_stencil(GL_STENCIL_TEST);
 
         // render_hud_attachments()'s (llviewerdisplay.cpp) second-per-frame renderGeomPostDeferred()
         // call leaves the D3D11 viewport in its pass's full/chrome-inclusive state; nothing resets it
@@ -395,13 +393,13 @@ void LLVoiceVisualizer::render()
         //-------------------------------------------------------------
         gDX.color4fv( LLColor4( 1.0f, 1.0f, 1.0f, DOT_OPACITY * mOcclusionFadeAlpha ).mV );
 
-        gDX.begin( LLRender::TRIANGLE_STRIP );
+        gDX.begin( DXRender::TRIANGLE_STRIP );
             gDX.texCoord2i( 0,  0   ); gDX.vertex3fv( bottomLeft.mV );
             gDX.texCoord2i( 1,  0   ); gDX.vertex3fv( bottomRight.mV );
             gDX.texCoord2i( 0,  1   ); gDX.vertex3fv( topLeft.mV );
         gDX.end();
 
-        gDX.begin( LLRender::TRIANGLE_STRIP );
+        gDX.begin( DXRender::TRIANGLE_STRIP );
             gDX.texCoord2i( 1,  0   ); gDX.vertex3fv( bottomRight.mV );
             gDX.texCoord2i( 1,  1   ); gDX.vertex3fv( topRight.mV );
             gDX.texCoord2i( 0,  1   ); gDX.vertex3fv( topLeft.mV );
@@ -519,13 +517,13 @@ void LLVoiceVisualizer::render()
                 //---------------------------------------------------
                 // now, render the mofo
                 //---------------------------------------------------
-                gDX.begin( LLRender::TRIANGLE_STRIP );
+                gDX.begin( DXRender::TRIANGLE_STRIP );
                     gDX.texCoord2i( 0, 0 ); gDX.vertex3fv( bottomLeft.mV );
                     gDX.texCoord2i( 1, 0 ); gDX.vertex3fv( bottomRight.mV );
                     gDX.texCoord2i( 0, 1 ); gDX.vertex3fv( topLeft.mV );
                 gDX.end();
 
-                gDX.begin( LLRender::TRIANGLE_STRIP );
+                gDX.begin( DXRender::TRIANGLE_STRIP );
                     gDX.texCoord2i( 1, 0 ); gDX.vertex3fv( bottomRight.mV );
                     gDX.texCoord2i( 1, 1 ); gDX.vertex3fv( topRight.mV );
                     gDX.texCoord2i( 0, 1 ); gDX.vertex3fv( topLeft.mV );
@@ -559,7 +557,7 @@ void LLVoiceVisualizer::issueOcclusionQuery()
         return;
     }
 
-    LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
     if (!shader)
     {
         return;
@@ -577,8 +575,8 @@ void LLVoiceVisualizer::issueOcclusionQuery()
     LLVector3 probe_position = gAgent.getPosAgentFromGlobal(mPositionGlobal) + WORLD_UPWARD_DIRECTION * HEIGHT_ABOVE_HEAD;
 
     static const F32 OCCLUSION_BOX_HALF_SIZE = 0.25f;
-    shader->uniform3fv(LLShaderMgr::BOX_CENTER, 1, probe_position.mV);
-    shader->uniform3f(LLShaderMgr::BOX_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE);
+    shader->uniform3fv(DXShaderLibrary::BOX_CENTER, 1, probe_position.mV);
+    shader->uniform3f(DXShaderLibrary::BOX_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE);
 
     LLCamera* camera = LLViewerCamera::getInstance();
     LLVector4a center;
@@ -587,7 +585,7 @@ void LLVoiceVisualizer::issueOcclusionQuery()
 
     dx_get_occlusion_box_vb()->setBuffer();
     DXOcclusionQuery::beginQuery(mOcclusionQuery);
-    dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, offset, 18);
+    dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, offset, 18);
     DXOcclusionQuery::endQuery(mOcclusionQuery);
 
     mOcclusionQueryPending = true;

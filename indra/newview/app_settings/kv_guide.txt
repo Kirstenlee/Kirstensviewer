@@ -33,12 +33,12 @@ Save, load and delete named water profiles with the preset chips. A preset holds
 ! If any of these tweaks appear to do nothing: Maintenance, Purge Shader Cache, then restart.
 
 [intro Colours]
-== Colour profiles
-Save the current hue shifts as a named profile, or load or delete a saved one. Changes apply live, with no separate apply step.
+== Theme Studio
+Colours, window design, effects and hue shifts are set in Theme Studio. Open Theme Studio takes you there.
 
 [intro Experimental]
 == Beam colour
-The selection beam's colour is set under Preferences, Colors, My Effects. It is not an Engine setting.
+The selection beam's colour is set under Preferences, Appearance, Colours. It is not an Engine setting.
 
 [intro Maintenance]
 Reset all changed in the status bar puts every setting back to its default. It takes effect at once, with no restart and no confirmation.
@@ -116,13 +116,43 @@ intensity, and edge-glow width
 [note RenderGodrayIntensity]
 Real raymarched sun light-shaft strength, 0=off
 
-[note RenderScreenSpaceReflectionGlossySamples AdaptiveStepMultiplier GlossThreshold]
-minimum glossiness before SSR engages (separate from the Materials section's probe gloss gate, which affects probes, not SSR)
+[note RenderScreenSpaceReflectionGlossThreshold]
+glossiness at which SSR reaches full strength (never below 0.70), fading out over the 0.15 beneath it (separate from the Materials section's probe gloss gate, which affects probes, not SSR)
 
-[note RenderScreenSpaceReflectionDepthRejectBias RenderSSRMissFill]
-shows through where SSR misses (0=none, 1=full probe)
+[note RenderScreenSpaceReflectionDepthRejectBias]
+rays starting closer to the camera than this (metres) are skipped
 
-[note RenderWaterSSRIterations RenderWaterSSRRayStep]
+[note RenderSSRMissFill]
+probe reflection that shows through where SSR misses (0=none, 1=full probe)
+
+[note RenderSSRReach RenderSSRReachFade]
+how far a reflection ray travels (metres) before the probe takes over, and the curve of the blend toward the probe near that limit
+
+[note RenderSSRThickness]
+slope allowance for continuous surfaces; raise to close gaps on slanted surfaces, lower if edges smear
+
+[note RenderSSRRoughnessBlur]
+blur multiplier for rough surfaces only; mirrors stay sharp (0 = every reflection sharp)
+
+[note RenderSSREdgeHold RenderSSRGrazingHold]
+how long reflections stay solid towards the screen edge and at glancing angles (higher = fade later)
+
+[note RenderSSRMarchBlend RenderSSRMarchSoftness]
+march step where reflection hits start to fade out (128 = never) and the width of that fade in steps (0 = hard cut)
+
+[note RenderSSRDissolveStart RenderSSRDissolveRange RenderSSRDissolveGap RenderSSRDissolveBlur]
+distance dissolve of far reflections: the march step where it starts, the steps it takes to reach full strength, how much further behind the ray a continuous surface is accepted, and how much it blurs (gap and blur 0 = off)
+
+[note RenderSSRNeighbourFill]
+pixel distance of the neighbour asked what it hits where a ray misses behind a flat surface, then the ray is retried, filling banding gaps (0 = off)
+
+[note RenderSSRBrightness RenderSSRSaturation]
+brightness boost and colour saturation of reflection hits (saturation 1 = colour unchanged before the boost)
+
+[note RenderSSRHighlightPop]
+extra lift for bright lights in reflections
+
+[note RenderWaterSSRIterations]
 (0 iterations disables water SSR)
 
 [note TextureFetchConcurrency]
@@ -315,19 +345,13 @@ Only used while the checkbox above is on - lower exponent=wider highlight, lower
 specular lobe instead of GGX when enabled
 
 [note RenderAlphaSortMode]
-0=batch order (faces draw in build order), 1=per face (sorted by distance, farthest first). Near-opaque faces write depth in both modes.
+0=batch order (faces draw in build order), 1=per face (sorted by distance, farthest first). See RenderAlphaDepthWriteThreshold for faces that write depth.
 
 [note RenderAlphaFaceSortDistance RenderAlphaSortExtentFactor RenderAlphaDepthWriteThreshold]
-Per-face sort distance, depth extent factor, and the alpha threshold above which a face writes depth (1.01=off)
+Per-face sort distance, depth extent factor, and the alpha threshold above which a face writes depth (1.01=off, the default; lower values punch holes in foliage and hair and last only until you log out)
 
 [note RenderAlphaProjectorCount RenderAlphaProjectors]
 Max alpha-affecting projector lights, and whether projected lights light transparent surfaces at all (fading with their alpha)
-
-[note RenderUIGrayscale RenderUIContrast RenderUIShine]
-Desaturate the whole system independent of hue; contrast (<1.0 flatter, >1.0 punchier); a fixed diagonal glass-sheen overlay (0=off)
-
-[note RenderUIHueShiftFloaters Menus Controls Text Inventory Map Script Misc]
-Rotates each UI color category's hue independently. Floaters=window chrome/panels/notification toasts, Menus=menu bar/pie menu, Controls= buttons/icons/sliders/scrollbars, Text=chat/nametags/tooltips, Inventory=inventory/folders/outfits, Map=minimap/beacons/pathfinding, Script=script editor, Misc=login screen/everything else. 0=skin default; pure white/gray/black is unaffected (no hue at zero saturation)
 
 [note SmoothFlightFastThreshold SmoothFlightMinThreshold]
 Fast-movement trigger threshold (lower=more responsive), and the dead zone before any movement starts (higher=more damping of initial boost)
@@ -418,7 +442,7 @@ If you close the window with its close button instead, the changes stay for this
 - Sound and Voice: the mixer, media and 3D sound, and voice chat with its microphone and devices.
 - Chat: how chat looks, notifications and alert sounds, who can reach you, and your conversation logs.
 - Camera and Controls: the camera, mouselook, movement, and your keyboard, mouse and game controller.
-- Appearance: the skin, interface size, window options and chat colours.
+- Appearance: the theme, interface size and chat colours. Open Theme Studio is here too.
 - Privacy: calls, online status and search, look-at and selection effects, and your lists and history.
 - S24 Effects: depth of field, anaglyph 3D and the visual effects, with a door to the S24 Engine.
 
@@ -451,6 +475,20 @@ The viewer asks before some actions and tells you about others. This page lists 
 - All, Shown and Hidden filter the list, and the search box narrows it further.
 - Show all and Hide all act on the messages that are listed.
 
+== Themes
+Pick a ready-made theme under Appearance. It changes colours, window shapes and effects at once, and Revert puts the old look back.
+
+Open Theme Studio to make your own.
+- Themes: apply, save, import and export theme files.
+- Windows: light or dark, the main colours and the text colours.
+- All colours: the chat colours first, then every colour, with the interface elements at the top of the list.
+- Shape: window design, opacity, buttons, menus, bars and hue shifts.
+- Effects: colour cycle, breathe and drift.
+
+Changes show at once. Closing without Apply puts the old look back.
+
+> Chat colours you pick in Preferences stay until you choose another theme that sets them.
+
 == Starting values worth knowing
 A new installation, or a factory reset, starts with these. Settings you have already saved are not changed.
 - General: 24-hour clock, and a maximum bandwidth of 10000 kbps.
@@ -473,7 +511,6 @@ Under Privacy, two switches go to the grid when you press Done: only friends and
 Preferences opens on the login screen. Settings that belong to an account are hidden, and actions that need one, such as graphics presets, the block list and default creation permissions, say they are available once you are logged in.
 
 == Good to know
-- A new skin needs a restart. A notice appears after Done.
 - A graphics preset saves every graphics setting, including the ones in the Advanced Graphics window, and loading it puts them all back.
 - Moving the cache folder takes effect at the next start. Clearing the cache, the web history, the log or the transcripts asks first.
 - A changed interface size applies when you press Done.

@@ -30,13 +30,17 @@
 #include "llfloaterkvprefs.h"
 #include "llfloaterKVTweaks.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
+#include "kvprefsactions.h"
 #include "kvprefsdata.h"
+#include "kvstudio.h"
+#include "kvthemefile.h"
 #include "kvprefspage.h"
 #include "kvuidraw.h"
 #include "llagent.h"
 #include "llavatarpropertiesprocessor.h"
 #include "llcolorswatch.h"
+#include "llcommandhandler.h"
 #include "llconversationlog.h"
 #include "lldir.h"
 #include "llfile.h"
@@ -47,12 +51,11 @@
 #include "llpresetsmanager.h"
 #include "lltrans.h"
 #include "llfloaterpopout.h"
-#include "llfloaterpreference.h"
 #include "llfloaterreg.h"
 #include "llfloatersidepanelcontainer.h"
 #include "llfocusmgr.h"
 #include "llfoldertype.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llinventoryfunctions.h"
 #include "llinventorymodel.h"
 #include "lllineeditor.h"
@@ -158,13 +161,8 @@ void LLFloaterKVPrefs::openGroup(const std::string& name)
 void LLFloaterKVPrefs::saveAll(bool app_quitting)
 {
     // a new log folder takes the transcripts with it, and the online status goes to the grid
-    if (LLFloaterPreference* prefs = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences"))
-    {
-        prefs->applyLogPathChange();
-        prefs->applyAccountInfo();
-        // [S24] its restart notice is modal and would hold up a quit
-        if (!app_quitting) { prefs->applySkinChange(); }
-    }
+    kvact::applyLogPathChange();
+    kvact::applyAccountInfo();
     // a new interface scale takes effect, as it did on OK in the classic window
     if (gViewerWindow) { gViewerWindow->requestResolutionUpdate(); }
     LLUIColorTable::instance().saveUserSettings();
@@ -191,12 +189,12 @@ namespace
     const kvtheme::Themed kBar(0.045f, 0.071f, 0.125f, 1.f);
     const kvtheme::Themed kRailBg(0.027f, 0.047f, 0.078f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.31f, 0.89f, 0.64f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kCrit(1.f, 0.365f, 0.424f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kCrit = kvpalette::tone(kvpalette::T_BAD);
 
     constexpr S32 kRailW = 172;
     constexpr S32 kPad = 12;
@@ -344,13 +342,11 @@ private:
     bool choiceEnabled(S32 i, S32 k) const;
     S32 currentChoice(S32 i) const;
     std::string choiceText(S32 i) const;
-    LLFloaterPreference* classic() const;
 
     // ---- drawing pieces ----
     void chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint, TextList& text, bool idle_tint = false);
     void resetIcon(S32 cx, S32 cy, bool hover);
     void drawTrack(const LLRect& hit, S32 cy, F64 frac, F64 dfrac, bool on);
-    void drawSwitch(S32 right, S32 midY, bool state, bool on);
     void addHit(const LLRect& r, S32 kind, S32 a = 0, S32 b = 0);
     bool over(const LLRect& r) const { return mMouseInside && r.pointInRect(mMouseX, mMouseY); }
     LLColor4 dimmed(const LLColor4& c, bool on) const { return on ? c : withAlpha(c, c.mV[3] * 0.4f); }
@@ -407,7 +403,10 @@ private:
     std::vector<S32> mCardGroup;
     std::vector<S32> mGroupMod;
     std::vector<S32> mSectionMod;
-    std::vector<std::pair<std::string, std::string>> mSkins;
+    std::vector<std::string> mThemes;
+    LLSD mThemeBefore;      // the look before the first theme picked here, for Revert
+    std::string mThemeShown;
+    U32 mThemeRevision = 0;
     // the voice devices the voice client reported (label, value), and whether the microphone test is running
     std::vector<std::pair<std::string, std::string>> mInDevices;
     std::vector<std::pair<std::string, std::string>> mOutDevices;
@@ -461,34 +460,19 @@ static LLDefaultChildRegistry::Register<KVPrefsView> r("kv_prefs_view");
 // | THE SETTINGS                                                             |
 // +--------------------------------------------------------------------------+
 
-LLFloaterPreference* KVPrefsView::classic() const
-{
-    return LLFloaterReg::getTypedInstance<LLFloaterPreference>("preferences");
-}
-
 void KVPrefsView::bind()
 {
+    // [S24] themes can be saved, imported or deleted while this window is open
+    if (mThemeRevision != kvthemefile::revision())
+    {
+        mThemeRevision = kvthemefile::revision();
+        mThemes.clear();
+        for (const kvthemefile::Entry& e : kvthemefile::list()) { mThemes.push_back(e.name); }
+    }
     if (mBound) { return; }
     mBound = true;
 
-    // the installed skins, for the skin choice
-    {
-        const std::string registry = gDirUtilp->getExpandedFilename(LL_PATH_SKINS, "skin_registry.xml");
-        LLXMLNodePtr root;
-        if (LLXMLNode::parseFile(registry, root, NULL) && root->hasName("skin_registry"))
-        {
-            for (LLXMLNode* node = root->getFirstChild(); node != NULL; node = node->getNextSibling())
-            {
-                std::string folder, name;
-                if (!node->hasName("skin")) { continue; }
-                node->getAttributeString("folder", folder);
-                node->getAttributeString("name", name);
-                if (folder.empty() || name.empty()) { continue; }
-                if (LLFile::isdir(gDirUtilp->add(gDirUtilp->getExpandedFilename(LL_PATH_SKINS, ""), folder))) { mSkins.push_back({ name, folder }); }
-            }
-            std::sort(mSkins.begin(), mSkins.end());
-        }
-    }
+    mThemeShown = kvthemefile::currentName();
 
     mItems.assign(kp::kItemCount, ItemState());
     mCardSection.assign(kp::kCardCount, 0);
@@ -582,6 +566,7 @@ void KVPrefsView::write(S32 i, const LLSD& v, bool user)
     if (it.store == kp::S_COLOR)
     {
         LLUIColorTable::instance().setColor(it.key, LLColor4(v));
+        if (kvthemefile::isColourSet(it.key)) { kvthemefile::setColour(it.key, LLColor4(v)); }
         return;
     }
     LLControlVariable* c = mItems[i].ctl;
@@ -592,7 +577,7 @@ void KVPrefsView::write(S32 i, const LLSD& v, bool user)
         const S32 level = (S32)std::lround(numberOf(v));
         if (level != (S32)std::lround(numberOf(c->getValue())))
         {
-            if (LLFloaterPreference* prefs = classic()) { prefs->onChangeQuality(LLSD((F64)level)); }
+            kvact::setQualityLevel((U32)level);
         }
         return;
     }
@@ -609,11 +594,8 @@ void KVPrefsView::revertItem(S32 i)
 void KVPrefsView::revertAll()
 {
     if (LLFloaterKVPrefs* fl = getParentByType<LLFloaterKVPrefs>()) { fl->cancelPages(); }
-    if (LLFloaterPreference* prefs = classic())
-    {
-        prefs->cancelLogPathChange();
-        prefs->cancelAccountInfo();
-    }
+    kvact::cancelLogPathChange();
+    kvact::cancelAccountInfo();
     for (S32 i : mUnique)
     {
         if (isMod(i) && !strcmp(kp::kItems[i].key, "RenderQualityPerformance")) { revertItem(i); }
@@ -622,6 +604,11 @@ void KVPrefsView::revertAll()
     {
         if (isMod(i)) { revertItem(i); }
     }
+    if (mThemeBefore.isMap())
+    {
+        kvthemefile::apply(mThemeBefore);
+        mThemeBefore = LLSD();
+    }
     toast(kvtr("Back to what you opened with"));
 }
 
@@ -629,9 +616,25 @@ void KVPrefsView::revertAll()
 void KVPrefsView::afterChange(S32 i, bool user)
 {
     const std::string key = kp::kItems[i].key;
-    if (key == "PreferredMaturity")
+    if (key == "KVThemeName")
     {
-        if (LLFloaterPreference* prefs = classic()) { prefs->onChangeMaturity(); }
+        if (!user) { return; }
+        if (!mThemeBefore.isMap()) { mThemeBefore = kvthemefile::capture(mThemeShown, false); }
+        const std::string wanted = gSavedSettings.getString("KVThemeName");
+        std::string error;
+        for (const kvthemefile::Entry& e : kvthemefile::list())
+        {
+            if (e.name == wanted && !kvthemefile::applyFile(e.path, error)) { toast(error); }
+            if (e.name == wanted) { break; }
+        }
+        if (KVFloaterThemeStudio* studio = LLFloaterReg::findTypedInstance<KVFloaterThemeStudio>("kv_theme_studio"))
+        {
+            if (studio->getVisible()) { studio->keep(); }     // or closing it would undo this choice
+        }
+    }
+    else if (key == "PreferredMaturity")
+    {
+        kvact::onChangeMaturity();
     }
     else if (key == "VoiceInputAudioDevice")
     {
@@ -649,11 +652,11 @@ void KVPrefsView::afterChange(S32 i, bool user)
     }
     else if (key == "IndirectMaxComplexity")
     {
-        if (LLFloaterPreference* prefs = classic()) { prefs->updateMaxComplexity(); }
+        kvact::updateMaxComplexity();
     }
     else if (key == "IndirectMaxNonImpostors")
     {
-        if (LLFloaterPreference* prefs = classic()) { prefs->updateMaxNonImpostors(); }
+        kvact::updateMaxNonImpostors();
     }
     else if (user && key == "ConnectionPortEnabled")
     {
@@ -725,7 +728,7 @@ void KVPrefsView::runAction(S32 i)
         }
         break;
     case kp::A_HWDEFAULTS:
-        if (LLFloaterPreference* prefs = classic()) { prefs->setHardwareDefaults(); }
+        kvact::setHardwareDefaults();
         break;
     case kp::A_AUTOADJUST:
         if (LLStartUp::getStartupState() < STATE_STARTED) { toast(kvtr("Available once you are logged in")); break; }
@@ -743,25 +746,25 @@ void KVPrefsView::runAction(S32 i)
         LLFloaterKVPeople::showTab("blocked_panel");
         break;
     case kp::A_CLEARCACHE:
-        if (LLFloaterPreference* prefs = classic()) { prefs->onClickClearCache(); }
+        kvact::clearCache();
         break;
     case kp::A_MOVECACHE:
-        if (LLFloaterPreference* prefs = classic()) { prefs->onClickSetCache(); }
+        kvact::pickCacheFolder();
         break;
     case kp::A_RESETCACHE:
-        if (LLFloaterPreference* prefs = classic()) { prefs->onClickResetCache(); }
+        kvact::resetCacheFolder();
         break;
     case kp::A_CLEARWEB:
-        if (LLFloaterPreference* prefs = classic()) { prefs->onClickBrowserClearCache(); }
+        kvact::clearBrowserCache();
         break;
     case kp::A_LOGFOLDER:
-        if (LLFloaterPreference* prefs = classic()) { prefs->onClickLogPath(); }
+        kvact::pickLogFolder();
         break;
     case kp::A_CLEARLOG:
         LLConversationLog::instance().onClearLog();
         break;
     case kp::A_DELTRANSCRIPTS:
-        if (LLFloaterPreference* prefs = classic()) { prefs->onDeleteTranscripts(); }
+        kvact::deleteTranscripts();
         break;
     default:
         break;
@@ -773,7 +776,8 @@ S32 KVPrefsView::choiceCountOf(S32 i) const
     const kp::Item& it = kp::kItems[i];
     if (it.flags & kp::kFlagInDevices) { return (S32)mInDevices.size(); }
     if (it.flags & kp::kFlagOutDevices) { return (S32)mOutDevices.size(); }
-    return (it.flags & kp::kFlagSkins) ? (S32)mSkins.size() : it.choiceCount;
+    if (it.flags & kp::kFlagThemes) { return (S32)mThemes.size(); }
+    return it.choiceCount;
 }
 
 std::string KVPrefsView::choiceLabelAt(S32 i, S32 k) const
@@ -781,7 +785,8 @@ std::string KVPrefsView::choiceLabelAt(S32 i, S32 k) const
     const kp::Item& it = kp::kItems[i];
     if (it.flags & kp::kFlagInDevices) { return mInDevices[k].first; }
     if (it.flags & kp::kFlagOutDevices) { return mOutDevices[k].first; }
-    return (it.flags & kp::kFlagSkins) ? mSkins[k].first : std::string(kvtr(kp::kChoices[it.choiceFirst + k].label));
+    if (it.flags & kp::kFlagThemes) { return mThemes[k]; }
+    return std::string(kvtr(kp::kChoices[it.choiceFirst + k].label));
 }
 
 std::string KVPrefsView::choiceValueAt(S32 i, S32 k) const
@@ -789,7 +794,8 @@ std::string KVPrefsView::choiceValueAt(S32 i, S32 k) const
     const kp::Item& it = kp::kItems[i];
     if (it.flags & kp::kFlagInDevices) { return mInDevices[k].second; }
     if (it.flags & kp::kFlagOutDevices) { return mOutDevices[k].second; }
-    return (it.flags & kp::kFlagSkins) ? mSkins[k].second : std::string(kp::kChoices[it.choiceFirst + k].value);
+    if (it.flags & kp::kFlagThemes) { return mThemes[k]; }
+    return std::string(kp::kChoices[it.choiceFirst + k].value);
 }
 
 // content a choice stands for can be out of reach for the account (Moderate and Adult)
@@ -816,6 +822,7 @@ std::string KVPrefsView::choiceText(S32 i) const
 {
     const S32 k = currentChoice(i);
     if (k < 0 && (kp::kItems[i].flags & (kp::kFlagInDevices | kp::kFlagOutDevices))) { return kvtr("Not loaded yet"); }
+    if (k < 0 && (kp::kItems[i].flags & kp::kFlagThemes)) { return kvtr("Custom"); }
     return k >= 0 ? choiceLabelAt(i, k) : std::string("?");
 }
 
@@ -837,10 +844,13 @@ void KVPrefsView::addHit(const LLRect& r, S32 kind, S32 a, S32 b)
 // idle_tint keeps the tint on the border and text while the chip is off, for a button that should always stand out
 void KVPrefsView::chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint, TextList& text, bool idle_tint)
 {
-    dx_rect_2d(r, on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.22f) : (idle_tint ? withAlpha(tint, 0.08f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-    dx_rect_2d(r, on || hover ? withAlpha(tint, 0.85f) : (idle_tint ? withAlpha(tint, 0.55f) : LLColor4(1.f, 1.f, 1.f, 0.14f)), false);
-    addText(text, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
-        on || hover ? kText : (idle_tint ? mix(tint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.35f) : kDim), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, tint, true, hover, false, on, idle_tint))
+    {
+        dx_rect_2d(r, on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.22f) : (idle_tint ? withAlpha(tint, 0.08f) : kvpalette::veil(0.05f))), true);
+        dx_rect_2d(r, on || hover ? withAlpha(tint, 0.85f) : (idle_tint ? withAlpha(tint, 0.55f) : kvpalette::veil(0.14f)), false);
+    }
+    addText(text, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
+        on || hover ? kText : (idle_tint ? mix(tint, kvpalette::veil(1.f), 0.35f) : kDim), DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // a small counter-clockwise arrow: "back to what it was"
@@ -873,12 +883,12 @@ void KVPrefsView::drawTrack(const LLRect& hit, S32 cy, F64 frac, F64 dfrac, bool
     const S32 L = hit.mLeft + 5;
     const S32 Rr = hit.mRight - 5;
     const S32 kx = L + (S32)(frac * (F64)(Rr - L));
-    dx_rect_2d(LLRect(L, cy + 1, Rr, cy - 2), dimmed(LLColor4(1.f, 1.f, 1.f, 0.12f), on), true);
+    dx_rect_2d(LLRect(L, cy + 1, Rr, cy - 2), dimmed(kvpalette::veil(0.12f), on), true);
     if (kx > L)
     {
         const LLColor4 a = dimmed(mA, on);
         const LLColor4 b = dimmed(mB, on);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(a.mV); gDX.vertex2f((F32)L, (F32)cy + 1.f); gDX.vertex2f((F32)L, (F32)cy - 2.f);
         gDX.color4fv(b.mV); gDX.vertex2f((F32)kx, (F32)cy + 1.f); gDX.vertex2f((F32)kx, (F32)cy - 2.f);
         gDX.end();
@@ -886,52 +896,14 @@ void KVPrefsView::drawTrack(const LLRect& hit, S32 cy, F64 frac, F64 dfrac, bool
     const S32 dx = L + (S32)(dfrac * (F64)(Rr - L));
     dx_line_2d(dx, cy - 5, dx, cy - 8, dimmed(kMute, on));
     const LLRect knob(kx - 5, cy + 5, kx + 5, cy - 5);
-    fillChamfer(knob, 3, dimmed(LLColor4(1.f, 1.f, 1.f, 1.f), on), dimmed(LLColor4(0.78f, 0.84f, 0.92f, 1.f), on));
-    outlineChamfer(knob, 3, dimmed(withAlpha(mA, 0.9f), on));
-}
-
-// a smooth disc: the shared fillCircle is coarse for something this small
-static void fillDisc(F32 cx, F32 cy, F32 radius, const LLColor4& color)
-{
-    constexpr int kSegments = 32;
-    gDX.begin(LLRender::TRIANGLES);
-    gDX.color4fv(color.mV);
-    for (int i = 0; i < kSegments; ++i)
-    {
-        const F32 a0 = 6.2831853f * (F32)i / (F32)kSegments;
-        const F32 a1 = 6.2831853f * (F32)(i + 1) / (F32)kSegments;
-        gDX.vertex2f(cx, cy);
-        gDX.vertex2f(cx + std::cos(a0) * radius, cy + std::sin(a0) * radius);
-        gDX.vertex2f(cx + std::cos(a1) * radius, cy + std::sin(a1) * radius);
-    }
-    gDX.end();
-}
-
-// opaque track, so the end caps and the bar do not blend where they overlap; a rim and a shadow keep it crisp
-void KVPrefsView::drawSwitch(S32 right, S32 midY, bool state, bool on)
-{
-    const S32 w = 34;
-    const S32 L = right - w;
-    const S32 r = 8;
-    const LLColor4 track = on ? (state ? mix(kGlass, mA, 0.80f) : mix(kGlass, LLColor4(1.f, 1.f, 1.f, 1.f), 0.17f))
-                              : (state ? mix(kGlass, mA, 0.32f) : mix(kGlass, LLColor4(1.f, 1.f, 1.f, 1.f), 0.08f));
-    const LLColor4 rim = state ? mix(track, LLColor4(1.f, 1.f, 1.f, 1.f), 0.35f) : mix(track, LLColor4(1.f, 1.f, 1.f, 1.f), 0.22f);
-    fillDisc((F32)L + r, (F32)midY, (F32)r + 1.f, rim);
-    fillDisc((F32)right - r, (F32)midY, (F32)r + 1.f, rim);
-    dx_rect_2d(LLRect(L + r, midY + r + 1, right - r, midY - r - 1), rim, true);
-    fillDisc((F32)L + r, (F32)midY, (F32)r, track);
-    fillDisc((F32)right - r, (F32)midY, (F32)r, track);
-    dx_rect_2d(LLRect(L + r, midY + r, right - r, midY - r), track, true);
-    const F32 kx = state ? (F32)right - r : (F32)L + r;
-    fillDisc(kx, (F32)midY - 0.5f, 6.6f, withAlpha(LLColor4(0.f, 0.f, 0.f, 1.f), on ? 0.35f : 0.2f));
-    fillDisc(kx, (F32)midY, 5.8f, on ? (state ? LLColor4(1.f, 1.f, 1.f, 1.f) : LLColor4(0.80f, 0.85f, 0.92f, 1.f)) : LLColor4(0.55f, 0.6f, 0.68f, 1.f));
+    kvui::sliderKnob(knob, mA, on);
 }
 
 // +--------------------------------------------------------------------------+
 // | ROWS                                                                     |
 // +--------------------------------------------------------------------------+
 
-static std::vector<std::string> wrapWords(const LLFontDX* font, const std::string& text, S32 max_w)
+static std::vector<std::string> wrapWords(const DXFont* font, const std::string& text, S32 max_w)
 {
     return kvui::wrapUtf8(font, text, max_w);
 }
@@ -958,7 +930,7 @@ S32 KVPrefsView::rowRange(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact
     const S32 h = compact ? lh + 8 : lh + 26;
     if (!paint) { return h; }
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool on = usable(i);
     const bool mod = isMod(i);
     const F64 v = num(i);
@@ -987,11 +959,11 @@ S32 KVPrefsView::rowRange(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact
         label_right = icon_x - 12;
     }
     addHit(LLRect(x0, y, label_right, y - lh - 8), H_TIP, i);
-    addText(mText, fitText(sm, kvtr(it.label), label_right - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, kvtr(it.label), label_right - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), DXFont::LEFT, DXFont::VCENTER);
     if (mEditItem != i)
     {
-        dx_rect_2d(pill, over(pill) && on ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.06f), true);
-        addText(mText, llformat("%.*f", (S32)it.decimals, v), sm, pill.mRight - 6, midY, dimmed(mod ? kWarn : kText, on), LLFontDX::RIGHT, LLFontDX::VCENTER);
+        dx_rect_2d(pill, over(pill) && on ? withAlpha(mA, 0.22f) : kvpalette::veil(0.06f), true);
+        addText(mText, llformat("%.*f", (S32)it.decimals, v), sm, pill.mRight - 6, midY, dimmed(mod ? kWarn : kText, on), DXFont::RIGHT, DXFont::VCENTER);
     }
     drawTrack(track, cy, frac, dfrac, on);
     if (on)
@@ -1007,7 +979,7 @@ S32 KVPrefsView::rowCheck(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact
 {
     const S32 h = compact ? mLh + 6 : mLh + 10;
     if (!paint) { return h; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool on = usable(i);
     const S32 midY = y - h / 2;
     const bool state = num(i) > 0.5;
@@ -1015,9 +987,9 @@ S32 KVPrefsView::rowCheck(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact
     const LLRect row(x0, y, x1, y - h);
     addHit(row, H_TIP, i);
     if (on) { addHit(row, H_TOGGLE, i); }
-    if (over(row) && on) { dx_rect_2d(LLRect(x0, y - 1, x1, y - h + 1), LLColor4(1.f, 1.f, 1.f, 0.035f), true); }
-    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), icon_x - 12 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), LLFontDX::LEFT, LLFontDX::VCENTER);
-    drawSwitch(x1, midY, state, on);
+    if (over(row) && on) { dx_rect_2d(LLRect(x0, y - 1, x1, y - h + 1), kvpalette::veil(0.035f), true); }
+    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), icon_x - 12 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), DXFont::LEFT, DXFont::VCENTER);
+    kvui::drawSwitch(x1, midY, state, kGlass, mA, on);
     marks(i, x0, midY, icon_x);
     return h;
 }
@@ -1026,17 +998,17 @@ S32 KVPrefsView::rowSelect(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compac
 {
     const S32 h = compact ? mLh + 6 : mLh + 10;
     if (!paint) { return h; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool on = usable(i);
     const S32 midY = y - h / 2;
     const S32 bw = std::min(190, (x1 - x0) * 11 / 20);
     const LLRect box(x1 - bw, midY + (mLh + 6) / 2, x1, midY - (mLh + 6) / 2);
     const S32 icon_x = box.mLeft - 12;
     addHit(LLRect(x0, y, icon_x - 8, y - h), H_TIP, i);
-    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), icon_x - 12 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), LLFontDX::LEFT, LLFontDX::VCENTER);
-    dx_rect_2d(box, over(box) && on ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.07f), true);
-    dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, fitText(sm, choiceText(i), bw - 26), sm, box.mLeft + 8, midY, dimmed(kText, on), LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), icon_x - 12 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), DXFont::LEFT, DXFont::VCENTER);
+    dx_rect_2d(box, over(box) && on ? withAlpha(mA, 0.22f) : kvpalette::veil(0.07f), true);
+    dx_rect_2d(box, kvpalette::veil(0.14f), false);
+    addText(mText, fitText(sm, choiceText(i), bw - 26), sm, box.mLeft + 8, midY, dimmed(kText, on), DXFont::LEFT, DXFont::VCENTER);
     dx_triangle_2d(box.mRight - 15, midY + 2, box.mRight - 7, midY + 2, box.mRight - 11, midY - 3, dimmed(kDim, on), true);
     if (on) { addHit(box, H_SELECT, i); }
     marks(i, x0, midY, icon_x);
@@ -1046,7 +1018,7 @@ S32 KVPrefsView::rowSelect(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compac
 // a few choices side by side; they sit on the label's line when there is room, otherwise under it
 S32 KVPrefsView::rowSeg(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 n = choiceCountOf(i);
     S32 seg_w = 0;
     for (S32 k = 0; k < n; ++k) { seg_w += sm->getWidth(choiceLabelAt(i, k)) + 18; }
@@ -1064,7 +1036,7 @@ S32 KVPrefsView::rowSeg(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact)
     const S32 sy = inline_seg ? midY : midY - (mLh + 8);
     const S32 icon_x = inline_seg ? sx0 - 14 : x1 - 10;
     addHit(LLRect(x0, y, inline_seg ? icon_x - 8 : x1, y - line_h), H_TIP, i);
-    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), icon_x - 12 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), icon_x - 12 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), DXFont::LEFT, DXFont::VCENTER);
     const S32 now = currentChoice(i);
     S32 sx = sx0;
     S32 sy_k = sy;
@@ -1075,10 +1047,13 @@ S32 KVPrefsView::rowSeg(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact)
         const LLRect r(sx, sy_k + seg_h / 2, sx + w, sy_k - seg_h / 2);
         const bool ok = on && choiceEnabled(i, k);
         const bool sel = k == now;
-        dx_rect_2d(r, sel ? dimmed(withAlpha(mA, 0.32f), ok) : (over(r) && ok ? withAlpha(mA, 0.18f) : dimmed(LLColor4(1.f, 1.f, 1.f, 0.05f), ok)), true);
-        dx_rect_2d(r, sel ? dimmed(withAlpha(mA, 0.85f), ok) : dimmed(LLColor4(1.f, 1.f, 1.f, 0.16f), ok), false);
-        if (stacked) { addText(mText, fitText(sm, label, w - 16), sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, dimmed(sel || over(r) ? kText : kDim, ok), LLFontDX::LEFT, LLFontDX::VCENTER); }
-        else { addText(mText, label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, dimmed(sel || over(r) ? kText : kDim, ok), LLFontDX::HCENTER, LLFontDX::VCENTER); }
+        if (!kvui::plate(r, mA, ok, over(r), false, sel, false))
+        {
+            dx_rect_2d(r, sel ? dimmed(withAlpha(mA, 0.32f), ok) : (over(r) && ok ? withAlpha(mA, 0.18f) : dimmed(kvpalette::veil(0.05f), ok)), true);
+            dx_rect_2d(r, sel ? dimmed(withAlpha(mA, 0.85f), ok) : dimmed(kvpalette::veil(0.16f), ok), false);
+        }
+        if (stacked) { addText(mText, fitText(sm, label, w - 16), sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, dimmed(sel || over(r) ? kText : kDim, ok), DXFont::LEFT, DXFont::VCENTER); }
+        else { addText(mText, label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, dimmed(sel || over(r) ? kText : kDim, ok), DXFont::HCENTER, DXFont::VCENTER); }
         if (ok) { addHit(r, H_SEG, i, k); }
         if (stacked) { sy_k -= seg_h + 2; }
         else { sx += w; }
@@ -1093,20 +1068,20 @@ S32 KVPrefsView::rowText(S32 i, S32 x0, S32 x1, S32 y, bool paint, bool compact)
     const kp::Item& it = kp::kItems[i];
     const S32 h = mLh + 8 + mLh + 12;
     if (!paint) { return h; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool on = usable(i);
     const bool readonly = (it.flags & kp::kFlagReadOnly) != 0;
     const S32 midY = y - (mLh + 8) / 2;
     const LLRect box(x0 + 14, y - (mLh + 8), x1, y - (mLh + 8) - (mLh + 8));
     addHit(LLRect(x0, y, x1 - 24, y - mLh - 8), H_TIP, i);
-    addText(mText, fitText(sm, kvtr(it.label), x1 - 24 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), LLFontDX::LEFT, LLFontDX::VCENTER);
-    dx_rect_2d(box, readonly ? LLColor4(1.f, 1.f, 1.f, 0.03f) : (over(box) && on ? withAlpha(mA, 0.16f) : LLColor4(1.f, 1.f, 1.f, 0.06f)), true);
-    dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.12f), false);
+    addText(mText, fitText(sm, kvtr(it.label), x1 - 24 - (x0 + 14)), sm, x0 + 14, midY, dimmed(kText, on), DXFont::LEFT, DXFont::VCENTER);
+    dx_rect_2d(box, readonly ? kvpalette::veil(0.03f) : (over(box) && on ? withAlpha(mA, 0.16f) : kvpalette::veil(0.06f)), true);
+    dx_rect_2d(box, kvpalette::veil(0.12f), false);
     if (mEditItem != i)
     {
         // the cache location is shown in full, as the classic window did
         const std::string shown = !strcmp(it.key, "CacheLocationTopFolder") ? gDirUtilp->getExpandedFilename(LL_PATH_CACHE, "") : cur(i).asString();
-        addText(mText, fitText(sm, shown, box.getWidth() - 14), sm, box.mLeft + 7, (box.mTop + box.mBottom) / 2, dimmed(readonly ? kDim : kText, on), LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, shown, box.getWidth() - 14), sm, box.mLeft + 7, (box.mTop + box.mBottom) / 2, dimmed(readonly ? kDim : kText, on), DXFont::LEFT, DXFont::VCENTER);
     }
     if (on && !readonly) { addHit(box, H_TEXT, i); }
     marks(i, x0, midY, x1 - 10);
@@ -1118,17 +1093,17 @@ S32 KVPrefsView::rowColor(S32 i, S32 x0, S32 x1, S32 y, bool paint)
 {
     const S32 h = mLh + 8;
     if (!paint) { return h; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 midY = y - h / 2;
     const LLRect sw(x0 + 14, midY + 8, x0 + 40, midY - 8);
     const LLRect row(x0, y, x1, y - h);
     addHit(row, H_TIP, i);
     addHit(row, H_COLOR, i);
-    if (over(row)) { dx_rect_2d(LLRect(x0, y - 1, x1, y - h + 1), LLColor4(1.f, 1.f, 1.f, 0.035f), true); }
+    if (over(row)) { dx_rect_2d(LLRect(x0, y - 1, x1, y - h + 1), kvpalette::veil(0.035f), true); }
     const LLColor4 c(cur(i));
     dx_rect_2d(sw, LLColor4(c.mV[0], c.mV[1], c.mV[2], 1.f), true);
-    dx_rect_2d(sw, LLColor4(1.f, 1.f, 1.f, 0.35f), false);
-    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), x1 - 26 - (x0 + 50)), sm, x0 + 50, midY, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    dx_rect_2d(sw, kvpalette::veil(0.35f), false);
+    addText(mText, fitText(sm, kvtr(kp::kItems[i].label), x1 - 26 - (x0 + 50)), sm, x0 + 50, midY, kText, DXFont::LEFT, DXFont::VCENTER);
     marks(i, x0, midY, x1 - 10);
     return h;
 }
@@ -1136,7 +1111,7 @@ S32 KVPrefsView::rowColor(S32 i, S32 x0, S32 x1, S32 y, bool paint)
 // buttons flow left to right and wrap at the card's edge
 S32 KVPrefsView::flowActions(const std::vector<S32>& acts, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 ch = mLh + 10;
     S32 x = x0;
     S32 ty = y - 4;
@@ -1186,7 +1161,7 @@ S32 KVPrefsView::rowList(const std::vector<S32>& items, S32 x0, S32 x1, S32 y, b
     {
         if (kp::kItems[i].kind == kp::K_ACTION) { acts.push_back(i); continue; }
         const S32 h = rowItem(i, x0, x1, ty, paint, compact);
-        if (paint) { dx_line_2d(x0, ty - h, x1, ty - h, LLColor4(1.f, 1.f, 1.f, 0.045f)); }
+        if (paint) { dx_line_2d(x0, ty - h, x1, ty - h, kvpalette::veil(0.045f)); }
         ty -= h;
     }
     if (!acts.empty()) { ty -= flowActions(acts, x0, x1, ty, paint); }
@@ -1203,25 +1178,24 @@ S32 KVPrefsView::drawFader(S32 i, S32 cx, S32 top, S32 h, bool on, bool paint)
     const kp::Item& it = kp::kItems[i];
     const S32 total = h + mLh + 4;
     if (!paint) { return total; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const F64 v = num(i);
     const F64 span = std::max(1e-9, (F64)itemMax(it) - (F64)itemMin(it));
     const F64 frac = std::clamp((v - itemMin(it)) / span, 0.0, 1.0);
     const S32 vy = top - h + (S32)((F64)h * frac);
-    dx_rect_2d(LLRect(cx - 2, top, cx + 2, top - h), dimmed(LLColor4(1.f, 1.f, 1.f, 0.12f), on), true);
+    dx_rect_2d(LLRect(cx - 2, top, cx + 2, top - h), dimmed(kvpalette::veil(0.12f), on), true);
     if (frac > 0.0)
     {
         const LLColor4 a = dimmed(mA, on);
         const LLColor4 b = dimmed(mB, on);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(b.mV); gDX.vertex2f((F32)cx - 2.f, (F32)vy); gDX.vertex2f((F32)cx + 2.f, (F32)vy);
         gDX.color4fv(a.mV); gDX.vertex2f((F32)cx - 2.f, (F32)(top - h)); gDX.vertex2f((F32)cx + 2.f, (F32)(top - h));
         gDX.end();
     }
     const LLRect knob(cx - 9, vy + 4, cx + 9, vy - 4);
-    fillChamfer(knob, 2, dimmed(LLColor4(1.f, 1.f, 1.f, 1.f), on), dimmed(LLColor4(0.78f, 0.84f, 0.92f, 1.f), on));
-    outlineChamfer(knob, 2, dimmed(withAlpha(mA, 0.9f), on));
-    addText(mText, llformat("%.0f%%", v * 100.0), sm, cx, top - h - 4, dimmed(isMod(i) ? kWarn : kDim, on), LLFontDX::HCENTER);
+    kvui::sliderKnob(knob, mA, on);
+    addText(mText, llformat("%.0f%%", v * 100.0), sm, cx, top - h - 4, dimmed(isMod(i) ? kWarn : kDim, on), DXFont::HCENTER);
     if (on)
     {
         addHit(LLRect(cx - 11, top + 4, cx + 11, top - h - 4), H_VBAND, i);
@@ -1233,8 +1207,8 @@ S32 KVPrefsView::drawFader(S32 i, S32 cx, S32 top, S32 h, bool on, bool paint)
 // the quality level: a slider that says what it does, with the preset buttons above it
 S32 KVPrefsView::widgetQuality(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 first = c.firstItem;
     std::vector<S32> acts;
     for (S32 k = 1; k < c.itemCount; ++k) { acts.push_back(first + k); }
@@ -1245,8 +1219,8 @@ S32 KVPrefsView::widgetQuality(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pa
     const S32 midY = ty - (mLh + 8) / 2;
     if (paint)
     {
-        addText(mText, kvtr(kp::kItems[first].label), sm, x0 + 14, midY, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(mText, kvtr(kQualityNames[q]), bold, x1 - 6, midY, isMod(first) ? kWarn : mix(mA, LLColor4(1.f, 1.f, 1.f, 1.f), 0.35f), LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, kvtr(kp::kItems[first].label), sm, x0 + 14, midY, kText, DXFont::LEFT, DXFont::VCENTER);
+        addText(mText, kvtr(kQualityNames[q]), bold, x1 - 6, midY, isMod(first) ? kWarn : mix(mA, kvpalette::veil(1.f), 0.35f), DXFont::RIGHT, DXFont::VCENTER);
     }
     ty -= mLh + 8;
     const S32 cy = ty - 9;
@@ -1264,9 +1238,9 @@ S32 KVPrefsView::widgetQuality(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pa
     ty -= 18;
     if (paint)
     {
-        addText(mText, kvtr("Fastest"), sm, track.mLeft + 5, ty, kMute, LLFontDX::LEFT);
-        addText(mText, kvtr("Balanced"), sm, (track.mLeft + track.mRight) / 2, ty, kMute, LLFontDX::HCENTER);
-        addText(mText, kvtr("Best"), sm, track.mRight - 5, ty, kMute, LLFontDX::RIGHT);
+        addText(mText, kvtr("Fastest"), sm, track.mLeft + 5, ty, kMute, DXFont::LEFT);
+        addText(mText, kvtr("Balanced"), sm, (track.mLeft + track.mRight) / 2, ty, kMute, DXFont::HCENTER);
+        addText(mText, kvtr("Best"), sm, track.mRight - 5, ty, kMute, DXFont::RIGHT);
     }
     ty -= mLh + 4;
     if (paint)
@@ -1283,7 +1257,7 @@ S32 KVPrefsView::widgetQuality(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pa
 // the volume mixer: a fader and a mute button for each of seven channels, and the on switches for music, media and voice
 S32 KVPrefsView::widgetMixer(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 first = c.firstItem;
     const S32 cw = std::max(1, (x1 - x0) / 7);
     S32 ty = y;
@@ -1294,7 +1268,7 @@ S32 KVPrefsView::widgetMixer(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pain
         const S32 mute_i = first + 7 + s;
         const bool muted = num(mute_i) > 0.5;
         S32 yy = ty;
-        if (paint) { addText(mText, fitText(sm, kvtr(kp::kItems[first + s].label), cw - 4), sm, cx, yy - 2, muted ? kMute : kDim, LLFontDX::HCENTER); }
+        if (paint) { addText(mText, fitText(sm, kvtr(kp::kItems[first + s].label), cw - 4), sm, cx, yy - 2, muted ? kMute : kDim, DXFont::HCENTER); }
         yy -= mLh + 8;
         yy -= drawFader(first + s, cx, yy, 96, !muted, paint) + 6;
         if (paint)
@@ -1311,8 +1285,8 @@ S32 KVPrefsView::widgetMixer(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pain
             {
                 const bool state = num(en_i) > 0.5;
                 const LLRect er(cx - 19, yy + 2, cx + 19, yy - 18);
-                if (over(er)) { dx_rect_2d(er, LLColor4(1.f, 1.f, 1.f, 0.035f), true); }
-                drawSwitch(cx + 17, yy - 8, state, true);
+                if (over(er)) { dx_rect_2d(er, kvpalette::veil(0.035f), true); }
+                kvui::drawSwitch(cx + 17, yy - 8, state, kGlass, mA, true);
                 addHit(er, H_TOGGLE, en_i);
             }
             yy -= 22;
@@ -1329,7 +1303,7 @@ S32 KVPrefsView::widgetMixer(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pain
 // the chat notification grid: how each kind of message tells you, and whether it also makes a sound
 S32 KVPrefsView::widgetMatrix(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     static const char* const kNames[6] = { KVTR_NOOP("Friend IMs"), KVTR_NOOP("Non-friend IMs"), KVTR_NOOP("Conference IMs"), KVTR_NOOP("Group chat"), KVTR_NOOP("Nearby chat"), KVTR_NOOP("Object IMs") };
     const S32 first = c.firstItem;
     const S32 row_h = mLh + 12;
@@ -1339,7 +1313,7 @@ S32 KVPrefsView::widgetMatrix(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pai
     if (paint)
     {
         addText(mText, kvtr("TELL ME WITH"), sm, sel_x0, ty - 2, kMute);
-        addText(mText, kvtr("SOUND"), sm, x1 - 2, ty - 2, kMute, LLFontDX::RIGHT);
+        addText(mText, kvtr("SOUND"), sm, x1 - 2, ty - 2, kMute, DXFont::RIGHT);
     }
     ty -= mLh + 8;
     for (S32 r = 0; r < 6; ++r)
@@ -1351,14 +1325,14 @@ S32 KVPrefsView::widgetMatrix(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pai
         {
             const bool mod = isMod(sel_i) || isMod(snd_i);
             if (mod) { fillCircle((F32)x0 + 3.f, (F32)midY, 2.8f, kWarn); }
-            addText(mText, kvtr(kNames[r]), sm, x0 + 14, midY, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, kvtr(kNames[r]), sm, x0 + 14, midY, kText, DXFont::LEFT, DXFont::VCENTER);
             const LLRect box(sel_x0, midY + (mLh + 6) / 2, sel_x1, midY - (mLh + 6) / 2);
-            dx_rect_2d(box, over(box) ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.07f), true);
-            dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-            addText(mText, fitText(sm, choiceText(sel_i), box.getWidth() - 26), sm, box.mLeft + 8, midY, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            dx_rect_2d(box, over(box) ? withAlpha(mA, 0.22f) : kvpalette::veil(0.07f), true);
+            dx_rect_2d(box, kvpalette::veil(0.14f), false);
+            addText(mText, fitText(sm, choiceText(sel_i), box.getWidth() - 26), sm, box.mLeft + 8, midY, kText, DXFont::LEFT, DXFont::VCENTER);
             dx_triangle_2d(box.mRight - 15, midY + 2, box.mRight - 7, midY + 2, box.mRight - 11, midY - 3, kDim, true);
             addHit(box, H_SELECT, sel_i);
-            drawSwitch(x1, midY, num(snd_i) > 0.5, true);
+            kvui::drawSwitch(x1, midY, num(snd_i) > 0.5, kGlass, mA, true);
             addHit(LLRect(x1 - 38, midY + 10, x1 + 2, midY - 10), H_TOGGLE, snd_i);
         }
         ty -= row_h;
@@ -1369,7 +1343,7 @@ S32 KVPrefsView::widgetMatrix(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pai
 // an effect: its name with a switch, and its settings, which show only while it is on
 S32 KVPrefsView::widgetFx(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 first = c.firstItem;
     const S32 h = mLh + 14;
     const bool state = num(first) > 0.5;
@@ -1380,8 +1354,8 @@ S32 KVPrefsView::widgetFx(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
         const LLRect row(x0, y, x1, y - h);
         addHit(row, H_TOGGLE, first);
         addHit(row, H_TIP, first);
-        addText(mText, fitText(bold, kvtr(c.title), x1 - 70 - (x0 + 14)), bold, x0 + 14, midY, state ? mix(mTint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f) : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-        drawSwitch(x1, midY, state, true);
+        addText(mText, fitText(bold, kvtr(c.title), x1 - 70 - (x0 + 14)), bold, x0 + 14, midY, state ? mix(mTint, kvpalette::veil(1.f), 0.45f) : kDim, DXFont::LEFT, DXFont::VCENTER);
+        kvui::drawSwitch(x1, midY, state, kGlass, mA, true);
         marks(first, x0, midY, x1 - 32 - 14);
     }
     ty -= h;
@@ -1401,7 +1375,7 @@ S32 KVPrefsView::widgetFx(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 // a short text and buttons that lead to another part of the viewer
 S32 KVPrefsView::widgetBridge(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 ty = y;
     const std::vector<std::string> lines = wrapWords(sm, kvtr(c.text), x1 - x0 - 6);
     for (const std::string& l : lines)
@@ -1452,7 +1426,7 @@ void KVPrefsView::stopTuning()
 // the two device lists and the microphone level as rows, then the live level and what the test is doing
 S32 KVPrefsView::widgetVoiceDev(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     LLVoiceClient* vc = LLVoiceClient::getInstance();
     const bool voice_on = gSavedSettings.getBOOL("EnableVoiceChat");
     if (paint && vc)
@@ -1472,7 +1446,7 @@ S32 KVPrefsView::widgetVoiceDev(const kp::Card& c, S32 x0, S32 x1, S32 y, bool p
     for (S32 k = 0; k < c.itemCount; ++k)
     {
         const S32 h = rowItem(c.firstItem + k, x0, x1, ty, paint, mCompact);
-        if (paint) { dx_line_2d(x0, ty - h, x1, ty - h, LLColor4(1.f, 1.f, 1.f, 0.045f)); }
+        if (paint) { dx_line_2d(x0, ty - h, x1, ty - h, kvpalette::veil(0.045f)); }
         ty -= h;
     }
     ty -= 6;
@@ -1490,14 +1464,14 @@ S32 KVPrefsView::widgetVoiceDev(const kp::Card& c, S32 x0, S32 x1, S32 y, bool p
         {
             const LLColor4 on = k > 20 ? kCrit : (k > 15 ? kWarn : kGood);
             const LLRect r(mx0 + k * (seg_w + gap), ty, mx0 + k * (seg_w + gap) + seg_w, ty - seg_h);
-            dx_rect_2d(r, k < lit ? on : LLColor4(1.f, 1.f, 1.f, 0.08f), true);
+            dx_rect_2d(r, k < lit ? on : kvpalette::veil(0.08f), true);
         }
     }
     ty -= seg_h + 6;
     if (paint)
     {
         const std::string state = !voice_on ? kvtr("Voice chat is off") : (mVoiceTuning && vc && vc->inTuningMode() ? "Listening. Speak to see the level move." : "Waiting for the microphone...");
-        addText(mText, state, sm, x0 + 14, ty - mLh / 2, !voice_on ? kMute : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, state, sm, x0 + 14, ty - mLh / 2, !voice_on ? kMute : kDim, DXFont::LEFT, DXFont::VCENTER);
         if (!voice_on)
         {
             const std::string label = kvtr("Turn on voice chat");
@@ -1514,16 +1488,15 @@ S32 KVPrefsView::widgetVoiceDev(const kp::Card& c, S32 x0, S32 x1, S32 y, bool p
 // what a click and a double click on the ground do: they are key bindings, shown here as two plain choices
 S32 KVPrefsView::widgetClicks(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     static const struct { const char* label; S32 count; const char* choices[3]; } kRows[2] =
     {
         { "Click on the ground", 2, { "Nothing", "Walk to", "" } },
         { "Double click on the ground", 3, { "Nothing", "Walk to", "Teleport to" } }
     };
-    LLFloaterPreference* prefs = classic();
-    if (paint && prefs && LLTimer::getElapsedSeconds() - mClickReadAt > 0.5)
+    if (paint && LLTimer::getElapsedSeconds() - mClickReadAt > 0.5)
     {
-        prefs->getClickActions(mClickAction[0], mClickAction[1]);
+        kvact::getClickActions(mClickAction[0], mClickAction[1]);
         mClickReadAt = LLTimer::getElapsedSeconds();
     }
     const S32 row_h = 2 * mLh + 18;
@@ -1532,7 +1505,7 @@ S32 KVPrefsView::widgetClicks(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pai
     {
         if (paint)
         {
-            addText(mText, kvtr(kRows[k].label), sm, x0 + 14, ty - 4 - mLh / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, kvtr(kRows[k].label), sm, x0 + 14, ty - 4 - mLh / 2, kText, DXFont::LEFT, DXFont::VCENTER);
             S32 sx = x0 + 14;
             const S32 cy = ty - 8 - mLh - (mLh + 6) / 2;
             for (S32 v = 0; v < kRows[k].count; ++v)
@@ -1540,18 +1513,21 @@ S32 KVPrefsView::widgetClicks(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pai
                 const S32 w = sm->getWidth(kRows[k].choices[v]) + 22;
                 const LLRect r(sx, cy + (mLh + 6) / 2, sx + w, cy - (mLh + 6) / 2);
                 const bool sel = mClickAction[k] == v;
-                dx_rect_2d(r, sel ? withAlpha(mA, 0.32f) : (over(r) ? withAlpha(mA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-                dx_rect_2d(r, sel ? withAlpha(mA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-                addText(mText, kRows[k].choices[v], sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, sel || over(r) ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                if (!kvui::plate(r, mA, true, over(r), false, sel, false))
+                {
+                    dx_rect_2d(r, sel ? withAlpha(mA, 0.32f) : (over(r) ? withAlpha(mA, 0.18f) : kvpalette::veil(0.05f)), true);
+                    dx_rect_2d(r, sel ? withAlpha(mA, 0.85f) : kvpalette::veil(0.16f), false);
+                }
+                addText(mText, kRows[k].choices[v], sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, sel || over(r) ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
                 addHit(r, H_CLICK, k, v);
                 sx += w;
             }
-            dx_line_2d(x0, ty - row_h, x1, ty - row_h, LLColor4(1.f, 1.f, 1.f, 0.045f));
+            dx_line_2d(x0, ty - row_h, x1, ty - row_h, kvpalette::veil(0.045f));
         }
         ty -= row_h;
     }
     ty -= 2;
-    if (paint) { addText(mText, kvtr("These are key bindings. The Keyboard page shows them all."), sm, x0 + 14, ty - mLh / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER); }
+    if (paint) { addText(mText, kvtr("These are key bindings. The Keyboard page shows them all."), sm, x0 + 14, ty - mLh / 2, kMute, DXFont::LEFT, DXFont::VCENTER); }
     ty -= mLh + 6;
     return y - ty;
 }
@@ -1559,8 +1535,7 @@ S32 KVPrefsView::widgetClicks(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pai
 // the account's online status and search visibility: two switches that the grid is told about on Done
 S32 KVPrefsView::widgetAccount(const kp::Card& c, S32 x0, S32 x1, S32 y, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFloaterPreference* prefs = classic();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool started = LLStartUp::getStartupState() >= STATE_STARTED;
     static const struct { const char* label; const char* hint; } kRows[2] =
     {
@@ -1568,22 +1543,22 @@ S32 KVPrefsView::widgetAccount(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pa
         { "Show my profile in search results", "People can find you in Search" }
     };
     const S32 row_h = 2 * mLh + 14;
-    const bool editable[2] = { prefs && started && prefs->hideOnlineEditable(), prefs && started && prefs->searchEditable() };
+    const bool editable[2] = { started && kvact::hideOnlineEditable(), started && kvact::searchEditable() };
     S32 ty = y;
     for (S32 k = 0; k < 2; ++k)
     {
         if (paint)
         {
             const bool ok = editable[k];
-            const bool state = prefs && (k == 0 ? prefs->hideOnlineStatus() : prefs->allowSearchPublish());
+            const bool state = k == 0 ? kvact::hideOnlineStatus() : kvact::allowSearchPublish();
             const LLRect row(x0, ty, x1, ty - row_h);
             const S32 mid = ty - row_h / 2;
-            if (ok && over(row)) { dx_rect_2d(LLRect(x0, ty - 1, x1, ty - row_h + 1), LLColor4(1.f, 1.f, 1.f, 0.035f), true); }
-            addText(mText, fitText(sm, kvtr(kRows[k].label), x1 - x0 - 80), sm, x0 + 14, ty - 7 - mLh / 2, dimmed(kText, ok), LLFontDX::LEFT, LLFontDX::VCENTER);
-            addText(mText, fitText(sm, kRows[k].hint, x1 - x0 - 80), sm, x0 + 14, ty - 9 - mLh - mLh / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            if (ok && over(row)) { dx_rect_2d(LLRect(x0, ty - 1, x1, ty - row_h + 1), kvpalette::veil(0.035f), true); }
+            addText(mText, fitText(sm, kvtr(kRows[k].label), x1 - x0 - 80), sm, x0 + 14, ty - 7 - mLh / 2, dimmed(kText, ok), DXFont::LEFT, DXFont::VCENTER);
+            addText(mText, fitText(sm, kRows[k].hint, x1 - x0 - 80), sm, x0 + 14, ty - 9 - mLh - mLh / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
             kvui::drawSwitch(x1 - 10, mid, state, kBar, dimmed(mA, ok));
             if (ok) { addHit(row, H_ACCT, k); }
-            dx_line_2d(x0, ty - row_h, x1, ty - row_h, LLColor4(1.f, 1.f, 1.f, 0.045f));
+            dx_line_2d(x0, ty - row_h, x1, ty - row_h, kvpalette::veil(0.045f));
         }
         ty -= row_h;
     }
@@ -1591,7 +1566,7 @@ S32 KVPrefsView::widgetAccount(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pa
     if (paint)
     {
         const std::string state = !started ? kvtr("Available once you are logged in.") : ((editable[0] && editable[1]) ? kvtr("Up to date with your account.") : kvtr("Waiting for your account details..."));
-        addText(mText, state, sm, x0 + 14, ty - mLh / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, state, sm, x0 + 14, ty - mLh / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
     }
     ty -= mLh + 8;
     return y - ty;
@@ -1605,7 +1580,7 @@ S32 KVPrefsView::widgetFolders(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pa
         { KVTR_NOOP("Images"), LLFolderType::FT_TEXTURE }, { KVTR_NOOP("Sounds"), LLFolderType::FT_SOUND }, { KVTR_NOOP("Animations"), LLFolderType::FT_ANIMATION },
         { KVTR_NOOP("Models"), LLFolderType::FT_OBJECT }, { KVTR_NOOP("PBR materials"), LLFolderType::FT_MATERIAL }
     };
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool ready = gInventory.isInventoryUsable();
     const S32 row_h = mLh + 10;
     const S32 label_w = 110;
@@ -1615,12 +1590,12 @@ S32 KVPrefsView::widgetFolders(const kp::Card& c, S32 x0, S32 x1, S32 y, bool pa
         if (paint)
         {
             const S32 mid = ty - row_h / 2;
-            addText(mText, fitText(sm, kvtr(f.label), label_w - 6), sm, x0 + 14, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, fitText(sm, kvtr(f.label), label_w - 6), sm, x0 + 14, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
             const LLRect box(x0 + 14 + label_w, ty - 2, x1, ty - row_h + 2);
-            dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.03f), true);
-            dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.12f), false);
+            dx_rect_2d(box, kvpalette::veil(0.03f), true);
+            dx_rect_2d(box, kvpalette::veil(0.12f), false);
             const std::string path = ready ? get_category_path(gInventory.findUserDefinedCategoryUUIDForType(f.type)) : std::string("Shown once you are logged in");
-            addText(mText, fitText(sm, path, box.getWidth() - 14), sm, box.mLeft + 7, mid, ready ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, fitText(sm, path, box.getWidth() - 14), sm, box.mLeft + 7, mid, ready ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
         }
         ty -= row_h;
     }
@@ -1680,12 +1655,12 @@ S32 KVPrefsView::drawCard(S32 ci, const std::vector<S32>& items, S32 x, S32 y, S
     const S32 h = 8 + title_h + body_h + 6;
     if (!paint) { return h; }
     const LLRect r(x, y, x + w, y - h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     fillChamfer(r, 6, kvui::glassFill(mix(kGlass, mTint, 0.09f)), kvui::glassFill(mix(kGlass, mTint, 0.04f)));
     outlineChamfer(r, 6, withAlpha(mTint, 0.26f));
     if (title_h > 0)
     {
-        addText(mText, fitText(LLFontDX::getFontSansSerifBold(), kvtr(c.title), w - 2 * kPad), LLFontDX::getFontSansSerifBold(), x0, y - 8, mix(mTint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
+        addText(mText, fitText(DXFont::getFontSansSerifBold(), kvtr(c.title), w - 2 * kPad), DXFont::getFontSansSerifBold(), x0, y - 8, mix(mTint, kvpalette::veil(1.f), 0.45f));
     }
     cardBody(c, items, x0, x1, y - 8 - title_h, true);
     return h;
@@ -1694,29 +1669,29 @@ S32 KVPrefsView::drawCard(S32 ci, const std::vector<S32>& items, S32 x, S32 y, S
 // the section's heading: its mark, name, how many settings it holds and how many are changed
 S32 KVPrefsView::sectionHeader(const std::string& title, const LLColor4& col, S32 changed, S32 total, S32 section, const std::string& tag, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 h = mBh + 14;
     const S32 mid = y - h / 2;
     std::string up = title;
     LLStringUtil::toUpper(up);
     fillChamfer(LLRect(x + 2, mid + 5, x + 12, mid - 5), 3, col, withAlpha(col, 0.5f));
-    addText(mText, up, bold, x + 20, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, up, bold, x + 20, mid, kText, DXFont::LEFT, DXFont::VCENTER);
     S32 right = x + w;
     if (!tag.empty())
     {
-        addText(mText, tag, sm, right, mid, mix(col, LLColor4(1.f, 1.f, 1.f, 1.f), 0.4f), LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, tag, sm, right, mid, mix(col, kvpalette::veil(1.f), 0.4f), DXFont::RIGHT, DXFont::VCENTER);
         right -= sm->getWidth(tag) + 10;
     }
     if (total > 0)
     {
-        addText(mText, llformat("%d", total), sm, right, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, llformat("%d", total), sm, right, mid, kMute, DXFont::RIGHT, DXFont::VCENTER);
         right -= sm->getWidth(llformat("%d", total)) + 12;
     }
     if (changed > 0)
     {
         const std::string label = kvtrf("[COUNT] changed", { { "[COUNT]", llformat("%d", changed) } });
-        addText(mText, label, sm, right, mid, kWarn, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, label, sm, right, mid, kWarn, DXFont::RIGHT, DXFont::VCENTER);
         right -= sm->getWidth(label) + 12;
     }
     const S32 title_end = x + 20 + bold->getWidth(up) + 12;
@@ -1811,7 +1786,7 @@ S32 KVPrefsView::drawResults(S32 x, S32 y, S32 w)
     const S32 top = y;
     if (by_card.empty())
     {
-        addText(mText, mChangedOnly && q.empty() ? kvtr("Nothing has changed since you opened Preferences.") : kvtr("No preference matches the search."), LLFontDX::getFontSansSerifBig(), x + w / 2, y - 60, kMute, LLFontDX::HCENTER);
+        addText(mText, mChangedOnly && q.empty() ? kvtr("Nothing has changed since you opened Preferences.") : kvtr("No preference matches the search."), DXFont::getFontSansSerifBig(), x + w / 2, y - 60, kMute, DXFont::HCENTER);
         return 90;
     }
     for (auto& entry : by_card)
@@ -1826,7 +1801,7 @@ S32 KVPrefsView::drawResults(S32 x, S32 y, S32 w)
         if (y > mContent.mBottom && y - h < mContent.mTop)
         {
             const LLRect r(x, y, x + w, y - h);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillChamfer(r, 6, kvui::glassFill(mix(kGlass, mTint, 0.09f)), kvui::glassFill(mix(kGlass, mTint, 0.04f)));
             outlineChamfer(r, 6, withAlpha(mTint, 0.26f));
             rowList(entry.second, x + kPad, x + w - kPad, y - 6, true, mCompact);
@@ -1855,15 +1830,15 @@ void KVPrefsView::draw()
         fl->valueEditor()->setCommitCallback(boost::bind(&KVPrefsView::commitValue, this));
     }
 
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
+    themeColors(kvui::windowTheme(this), mA, mB);
     mCompact = gSavedSettings.getBOOL("KVPrefsCompact");
     mGroup = std::clamp(gSavedSettings.getS32("KVPrefsGroup"), 0, kp::kGroupCount + kPageCount - 1);
     const bool on_page = mGroup >= kp::kGroupCount;
     mQuery = fl->searchEditor() ? fl->searchEditor()->getText() : std::string();
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     mLh = std::max(sm->getLineHeight(), 10);
-    mBh = LLFontDX::getFontSansSerifBold()->getLineHeight();
+    mBh = DXFont::getFontSansSerifBold()->getLineHeight();
     mToolbarH = mLh + 18;
     mStatusH = mLh + 14;
 
@@ -1896,7 +1871,7 @@ void KVPrefsView::draw()
     if (mEditItem >= 0 && fl->valueEditor() && !fl->valueEditor()->getVisible()) { mEditItem = -1; }
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     if (!on_page)
@@ -1958,13 +1933,13 @@ void KVPrefsView::draw()
 
     if (!on_page && mContentH > mContent.getHeight())
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const S32 track_h = mContent.getHeight() - 8;
         const S32 thumb_h = std::max(24, track_h * mContent.getHeight() / mContentH);
         const S32 max_scroll = std::max(1, mContentH - mContent.getHeight());
         const S32 thumb_top = mContent.mTop - 4 - (track_h - thumb_h) * mScroll / max_scroll;
         const LLRect track(W - 9, mContent.mTop - 4, W - 1, mContent.mBottom + 4);
-        dx_rect_2d(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), withAlpha(mA, over(track) || mDragKind == D_SCROLL ? 0.8f : 0.5f), true);
+        kvui::scrollThumb(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), mA, over(track) || mDragKind == D_SCROLL);
         addHit(track, H_SCROLL);
     }
 
@@ -1976,12 +1951,12 @@ void KVPrefsView::draw()
 
 void KVPrefsView::drawChrome(LLFloaterKVPrefs* fl, S32 W, S32 H)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     std::string trimmed = mQuery;
     LLStringUtil::trim(trimmed);
     const bool results = (!trimmed.empty() || mChangedOnly) && mGroup < kp::kGroupCount;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // the rail of groups
     dx_rect_2d(LLRect(0, H - mToolbarH, kRailW, mStatusH), kvui::glassFill(kRailBg), true);
@@ -2001,11 +1976,11 @@ void KVPrefsView::drawChrome(LLFloaterKVPrefs* fl, S32 W, S32 H)
         }
         else if (over(r))
         {
-            dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
+            dx_rect_2d(r, kvpalette::veil(0.05f), true);
         }
         fillChamfer(LLRect(14, mid + 4, 22, mid - 4), 2, withAlpha(col, active ? 1.f : 0.65f), withAlpha(col, 0.4f));
-        addText(mChromeText, kvtr(kp::kGroups[g].title), sm, 32, mid, active || over(r) ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-        if (mGroupMod[g] > 0) { addText(mChromeText, llformat("%d", mGroupMod[g]), sm, kRailW - 14, mid, kWarn, LLFontDX::RIGHT, LLFontDX::VCENTER); }
+        addText(mChromeText, kvtr(kp::kGroups[g].title), sm, 32, mid, active || over(r) ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
+        if (mGroupMod[g] > 0) { addText(mChromeText, llformat("%d", mGroupMod[g]), sm, kRailW - 14, mid, kWarn, DXFont::RIGHT, DXFont::VCENTER); }
         addHit(r, H_GROUP, g);
         y -= bh + 3;
     }
@@ -2035,12 +2010,12 @@ void KVPrefsView::drawChrome(LLFloaterKVPrefs* fl, S32 W, S32 H)
             }
             else if (over(r))
             {
-                dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
+                dx_rect_2d(r, kvpalette::veil(0.05f), true);
             }
             fillChamfer(LLRect(14, mid + 4, 22, mid - 4), 2, withAlpha(col, active ? 1.f : 0.65f), withAlpha(col, 0.4f));
-            addText(mChromeText, kvtr(kPageNames[p]), sm, 32, mid, active || over(r) ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mChromeText, kvtr(kPageNames[p]), sm, 32, mid, active || over(r) ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
             const S32 n = mPageMod[p];
-            if (n > 0) { addText(mChromeText, llformat("%d", n), sm, kRailW - 14, mid, kWarn, LLFontDX::RIGHT, LLFontDX::VCENTER); }
+            if (n > 0) { addText(mChromeText, llformat("%d", n), sm, kRailW - 14, mid, kWarn, DXFont::RIGHT, DXFont::VCENTER); }
             addHit(r, H_GROUP, g);
             y -= bh + 3;
         }
@@ -2049,7 +2024,7 @@ void KVPrefsView::drawChrome(LLFloaterKVPrefs* fl, S32 W, S32 H)
     // the toolbar
     dx_rect_2d(LLRect(0, H, W, H - mToolbarH), kvui::glassFill(kBar), true);
     dx_line_2d(0, H - mToolbarH, W, H - mToolbarH, withAlpha(mA, 0.35f));
-    addText(mChromeText, "S24 " + kvtr("Preferences"), bold, kPad, H - mToolbarH / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mChromeText, kvui::headTitle("S24 " + kvtr("Preferences")), bold, kPad, H - mToolbarH / 2, kText, DXFont::LEFT, DXFont::VCENTER);
     S32 x = W - kPad;
     auto button = [&](const std::string& label, S32 kind, bool on)
     {
@@ -2059,10 +2034,10 @@ void KVPrefsView::drawChrome(LLFloaterKVPrefs* fl, S32 W, S32 H)
         addHit(r, kind);
         x -= w + 5;
     };
-    button(std::string("DISP: ") + themeName(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1)), H_DISP, false);
+    button(std::string("DISP: ") + themeName(kvui::windowTheme(this)), H_DISP, false);
     button(kvtr("Compact"), H_COMPACT, mCompact);
     button(mModTotal > 0 ? kvtrf("Changed ([COUNT])", { { "[COUNT]", llformat("%d", mModTotal) } }) : kvtr("Changed"), H_CHANGED, mChangedOnly);
-    const S32 title_end = kPad + bold->getWidth("S24 " + kvtr("Preferences")) + 14;
+    const S32 title_end = kPad + bold->getWidth(kvui::headTitle("S24 " + kvtr("Preferences"))) + 14;
     if (LLLineEditor* search = fl->searchEditor())
     {
         LLRect sr(title_end, H - 5, x - 6, H - mToolbarH + 5);
@@ -2116,7 +2091,7 @@ void KVPrefsView::drawChrome(LLFloaterKVPrefs* fl, S32 W, S32 H)
     {
         note = kvtr("No changes since you opened Preferences.");
     }
-    addText(mChromeText, fitText(sm, note, right - kPad), sm, kPad, smid, note_color, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mChromeText, fitText(sm, note, right - kPad), sm, kPad, smid, note_color, DXFont::LEFT, DXFont::VCENTER);
     flushText(mChromeText);
 }
 
@@ -2124,7 +2099,7 @@ void KVPrefsView::drawChrome(LLFloaterKVPrefs* fl, S32 W, S32 H)
 void KVPrefsView::drawPopup()
 {
     if (mPopItem < 0) { return; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 n = choiceCountOf(mPopItem);
     S32 w = mPopRect.getWidth();
     for (S32 k = 0; k < n; ++k) { w = std::max(w, sm->getWidth(choiceLabelAt(mPopItem, k)) + 30); }
@@ -2133,7 +2108,7 @@ void KVPrefsView::drawPopup()
     S32 top = mPopRect.mBottom - 1;
     if (top - h < mStatusH) { top = mPopRect.mTop + h + 1; }
     const LLRect box(mPopRect.mRight - w, top, mPopRect.mRight, top - h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kBar, true);
     dx_rect_2d(box, withAlpha(mA, 0.65f), false);
     const S32 current = currentChoice(mPopItem);
@@ -2144,7 +2119,7 @@ void KVPrefsView::drawPopup()
         const bool cur_k = k == current;
         if (ok && over(r)) { dx_rect_2d(r, withAlpha(mA, 0.28f), true); }
         else if (cur_k) { dx_rect_2d(r, withAlpha(mA, 0.14f), true); }
-        addText(mPopText, choiceLabelAt(mPopItem, k), sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, dimmed(cur_k || (ok && over(r)) ? kText : kDim, ok), LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mPopText, choiceLabelAt(mPopItem, k), sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, dimmed(cur_k || (ok && over(r)) ? kText : kDim, ok), DXFont::LEFT, DXFont::VCENTER);
         if (ok)
         {
             Hit hit;
@@ -2251,7 +2226,7 @@ void KVPrefsView::applyHit(const Hit& h, S32 x, S32 y)
         mScroll = 0;
         break;
     case H_COMPACT: gSavedSettings.setBOOL("KVPrefsCompact", !mCompact); break;
-    case H_DISP: gSavedSettings.setS32("KVPrefsTheme", (gSavedSettings.getS32("KVPrefsTheme") + 1) % kThemeCount); break;
+    case H_DISP: kvui::nextWindowTheme(this); break;
     case H_REVERT: revertAll(); break;
     case H_DONE:
         if (fl) { fl->closeFloater(); }     // [S24] onClose() keeps the changes
@@ -2300,22 +2275,18 @@ void KVPrefsView::applyHit(const Hit& h, S32 x, S32 y)
     case H_ACTION: runAction(h.a); break;
     case H_VOICEON: gSavedSettings.setBOOL("EnableVoiceChat", true); break;
     case H_CLICK:
-        if (LLFloaterPreference* prefs = classic())
         {
             S32 want[2] = { mClickAction[0], mClickAction[1] };
             want[h.a] = h.b;
-            prefs->setClickActions(want[0], want[1]);
+            kvact::setClickActions(want[0], want[1]);
             mClickAction[0] = want[0];
             mClickAction[1] = want[1];
             mClickReadAt = LLTimer::getElapsedSeconds();
         }
         break;
     case H_ACCT:
-        if (LLFloaterPreference* prefs = classic())
-        {
-            if (h.a == 0) { prefs->setHideOnlineStatus(!prefs->hideOnlineStatus()); }
-            else { prefs->setAllowSearchPublish(!prefs->allowSearchPublish()); }
-        }
+        if (h.a == 0) { kvact::setHideOnlineStatus(!kvact::hideOnlineStatus()); }
+        else { kvact::setAllowSearchPublish(!kvact::allowSearchPublish()); }
         break;
     default:
         break;
@@ -2436,7 +2407,8 @@ void LLFloaterKVPrefs::onOpen(const LLSD& key)
 {
     LLFloater::onOpen(key);
     mApplyPending = true;
-    LLFloaterReg::getTypedInstance<LLFloaterPreference>("preferences");
+    // the two avatar limit sliders are not saved: fill them from the saved limits, before the snapshots Cancel restores
+    kvact::refreshGraphics();
     if (KVPrefsView* view = findChild<KVPrefsView>("prefs_view")) { view->snapshot(); }
     for (S32 i = 0; i < kPageCount; ++i) { if (KVPrefsPage* p = page(i)) { p->snapshot(); } }
     // make sure there is a default preference file, and let the login screen follow the settings while this is open
@@ -2445,9 +2417,37 @@ void LLFloaterKVPrefs::onOpen(const LLSD& key)
     LLPanelLogin::setAlwaysRefresh(true);
     if (LLStartUp::getStartupState() == STATE_STARTED)
     {
-        // the online status and the search visibility come from the grid; the classic window asked for them on opening
-        gAgent.sendAgentUserInfoRequest();
-        LLAvatarPropertiesProcessor::getInstance()->sendAvatarLegacyPropertiesRequest(gAgent.getID());
+        // the online status and the search visibility come from the grid
+        kvact::requestAccountInfo();
     }
     if (key.isString()) { showGroup(key.asString()); }
+}
+
+// +--------------------------------------------------------------------------+
+// | LINKS - secondlife:///app/keybinding and /app/gamecontroller             |
+// +--------------------------------------------------------------------------+
+namespace
+{
+    // [S24] a link that opens S24 Preferences at one page
+    class KVPrefsPageLink : public LLCommandHandler
+    {
+    public:
+        KVPrefsPageLink(const char* command, S32 group) : LLCommandHandler(command, UNTRUSTED_CLICK_ONLY), mGroup(group) {}
+
+        bool handle(const LLSD& params, const LLSD& query_map, const std::string& grid, LLMediaCtrl* web) override
+        {
+            if (params.size() < 1) { return false; }
+            if (LLFloaterKVPrefs* kvprefs = dynamic_cast<LLFloaterKVPrefs*>(LLFloaterReg::showInstance("kv_preferences")))
+            {
+                kvprefs->showGroup(mGroup);
+            }
+            return true;
+        }
+
+    private:
+        S32 mGroup;
+    };
+
+    KVPrefsPageLink sKeybindingLink("keybinding", 8);
+    KVPrefsPageLink sGameControllerLink("gamecontroller", 9);
 }

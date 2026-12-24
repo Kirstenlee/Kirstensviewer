@@ -22,6 +22,31 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from lldrawpoolalpha.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2002&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #include "llviewerprecompiledheaders.h"
@@ -31,14 +56,13 @@
 #include "llviewershadermgr.h"
 #include "llviewercontrol.h"
 #include "llfasttimer.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llface.h"
 #include "llviewercamera.h"
 #include "lllightconstants.h"
 #include <algorithm>
 #include <unordered_set>
 #include <utility>
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llviewerregion.h"
@@ -58,17 +82,17 @@ namespace
     // members - file-static here since this render path isn't reentrant
     // (single-threaded main render loop, same assumption the GL source
     // makes about its own instance members being reused call to call).
-    LLHLSLShader* target_shader = nullptr;
-    LLHLSLShader* simple_shader = nullptr;
-    LLHLSLShader* fullbright_shader = nullptr;
-    LLHLSLShader* emissive_shader = nullptr;
-    LLHLSLShader* pbr_emissive_shader = nullptr;
-    LLHLSLShader* pbr_shader = nullptr;
+    DXShaderProgram* target_shader = nullptr;
+    DXShaderProgram* simple_shader = nullptr;
+    DXShaderProgram* fullbright_shader = nullptr;
+    DXShaderProgram* emissive_shader = nullptr;
+    DXShaderProgram* pbr_emissive_shader = nullptr;
+    DXShaderProgram* pbr_shader = nullptr;
 
-    LLRender::eBlendFactor mColorSFactor = LLRender::BF_UNDEF;
-    LLRender::eBlendFactor mColorDFactor = LLRender::BF_UNDEF;
-    LLRender::eBlendFactor mAlphaSFactor = LLRender::BF_UNDEF;
-    LLRender::eBlendFactor mAlphaDFactor = LLRender::BF_UNDEF;
+    DXRender::eBlendFactor mColorSFactor = DXRender::BF_UNDEF;
+    DXRender::eBlendFactor mColorDFactor = DXRender::BF_UNDEF;
+    DXRender::eBlendFactor mAlphaSFactor = DXRender::BF_UNDEF;
+    DXRender::eBlendFactor mAlphaDFactor = DXRender::BF_UNDEF;
 
     const F32 MINIMUM_ALPHA = 0.004f; // ~ 1/255
     const F32 MINIMUM_IMPOSTOR_ALPHA = 0.1f;
@@ -83,7 +107,7 @@ namespace
         ATTACHMENT_ONLY   // skip everything except avatar-attachment content
     };
 
-    void prepare_alpha_shader(LLHLSLShader* shader, bool deferredEnvironment, F32 water_sign)
+    void prepare_alpha_shader(DXShaderProgram* shader, bool deferredEnvironment, F32 water_sign)
     {
         static LLCachedControl<F32> displayGamma(gSavedSettings, "RenderDeferredDisplayGamma");
         F32 gamma = displayGamma;
@@ -96,18 +120,18 @@ namespace
         }
 
         shader->bind();
-        shader->uniform1f(LLShaderMgr::DISPLAY_GAMMA, (gamma > 0.1f) ? 1.0f / gamma : (1.0f / 2.2f));
+        shader->uniform1f(DXShaderLibrary::DISPLAY_GAMMA, (gamma > 0.1f) ? 1.0f / gamma : (1.0f / 2.2f));
 
         if (DXPipeline::sRenderingHUDs)
         {
             LLVector4 near_clip(0, 0, -1, 0);
             shader->uniform1f(waterSign, 1.f);
-            shader->uniform4fv(LLShaderMgr::WATER_WATERPLANE, 1, near_clip.mV);
+            shader->uniform4fv(DXShaderLibrary::WATER_WATERPLANE, 1, near_clip.mV);
         }
         else
         {
             shader->uniform1f(waterSign, water_sign);
-            shader->uniform4fv(LLShaderMgr::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
+            shader->uniform4fv(DXShaderLibrary::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
         }
 
         if (DXPipeline::sImpostorRender)
@@ -129,8 +153,8 @@ namespace
     // t0, whenever the shader also attaches deferredUtil.hlsl (isDeferred ||
     // hasReflectionProbes - true for every alpha shader here), to avoid
     // colliding with its t0-t3 G-buffer/depth samplers. Must match
-    // llshadermgr.cpp's kIndexedTexRegisterBase formula exactly.
-    S32 indexedTexRegisterBase(LLHLSLShader* shader)
+    // DXShaderLibrary.cpp's kIndexedTexRegisterBase formula exactly.
+    S32 indexedTexRegisterBase(DXShaderProgram* shader)
     {
         return (shader && (shader->mFeatures.isDeferred || shader->mFeatures.hasReflectionProbes)) ? 5 : 0;
     }
@@ -145,31 +169,31 @@ namespace
             {
                 tex_setup = true;
                 gDX.getTexUnit(0)->activate();
-                gDX.matrixMode(LLRender::MM_TEXTURE);
+                gDX.matrixMode(DXRender::MM_TEXTURE);
                 gDX.loadMatrix((F32*)draw->mTextureMatrix->mMatrix);
                 gPipeline.mTextureMatrixOps++;
             }
         }
         else
         {
-            LLHLSLShader* current_shader = LLHLSLShader::sCurBoundShaderPtr;
+            DXShaderProgram* current_shader = DXShaderProgram::sCurBoundShaderPtr;
 
             if (!DXPipeline::sRenderingHUDs && use_material && current_shader)
             {
                 if (draw->mNormalMap)
                 {
-                    current_shader->bindTexture(LLShaderMgr::BUMP_MAP, draw->mNormalMap);
+                    current_shader->bindTexture(DXShaderLibrary::BUMP_MAP, draw->mNormalMap);
                 }
 
                 if (draw->mSpecularMap)
                 {
-                    current_shader->bindTexture(LLShaderMgr::SPECULAR_MAP, draw->mSpecularMap);
+                    current_shader->bindTexture(DXShaderLibrary::SPECULAR_MAP, draw->mSpecularMap);
                 }
             }
             else if (current_shader == simple_shader || current_shader == simple_shader->mRiggedVariant)
             {
-                current_shader->bindTexture(LLShaderMgr::BUMP_MAP, LLViewerFetchedTexture::sFlatNormalImagep);
-                current_shader->bindTexture(LLShaderMgr::SPECULAR_MAP, LLViewerFetchedTexture::sWhiteImagep);
+                current_shader->bindTexture(DXShaderLibrary::BUMP_MAP, LLViewerFetchedTexture::sFlatNormalImagep);
+                current_shader->bindTexture(DXShaderLibrary::SPECULAR_MAP, LLViewerFetchedTexture::sWhiteImagep);
             }
 
             const S32 indexed_base = indexedTexRegisterBase(current_shader);
@@ -187,7 +211,7 @@ namespace
                         // Must explicitly unbind here on null - this channel may still
                         // hold a stale bind from an earlier draw call (e.g. terrain's
                         // detail_0-3/alpha_ramp) in the same frame.
-                        gDX.getTexUnit(indexed_base + i)->unbindFast(LLTexUnit::TT_TEXTURE);
+                        gDX.getTexUnit(indexed_base + i)->unbindFast(DXTexUnit::TT_TEXTURE);
                     }
                 }
             }
@@ -197,7 +221,7 @@ namespace
                 {
                     if (use_material)
                     {
-                        current_shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, draw->mTexture);
+                        current_shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, draw->mTexture);
                     }
                     else
                     {
@@ -208,14 +232,14 @@ namespace
                     {
                         tex_setup = true;
                         gDX.getTexUnit(0)->activate();
-                        gDX.matrixMode(LLRender::MM_TEXTURE);
+                        gDX.matrixMode(DXRender::MM_TEXTURE);
                         gDX.loadMatrix((F32*)draw->mTextureMatrix->mMatrix);
                         gPipeline.mTextureMatrixOps++;
                     }
                 }
                 else
                 {
-                    gDX.getTexUnit(indexed_base)->unbindFast(LLTexUnit::TT_TEXTURE);
+                    gDX.getTexUnit(indexed_base)->unbindFast(DXTexUnit::TT_TEXTURE);
                 }
             }
         }
@@ -228,9 +252,9 @@ namespace
         if (tex_setup)
         {
             gDX.getTexUnit(0)->activate();
-            gDX.matrixMode(LLRender::MM_TEXTURE);
+            gDX.matrixMode(DXRender::MM_TEXTURE);
             gDX.loadIdentity();
-            gDX.matrixMode(LLRender::MM_MODELVIEW);
+            gDX.matrixMode(DXRender::MM_MODELVIEW);
         }
     }
 
@@ -240,15 +264,15 @@ namespace
         // whatever the last alpha batch needed. Each batch's glow must be drawn with its own matrix, or it only
         // lands in the right place when that batch happened to be drawn last (draw order follows the camera).
         LLRenderPass::applyModelMatrix(*draw);
-        LLHLSLShader::sCurBoundShaderPtr->uniform1f(LLShaderMgr::EMISSIVE_BRIGHTNESS, 1.f);
+        DXShaderProgram::sCurBoundShaderPtr->uniform1f(DXShaderLibrary::EMISSIVE_BRIGHTNESS, 1.f);
         draw->mVertexBuffer->setBuffer();
-        draw->mVertexBuffer->drawRange(LLRender::TRIANGLES, draw->mStart, draw->mEnd, draw->mCount, draw->mOffset);
+        draw->mVertexBuffer->drawRange(DXRender::TRIANGLES, draw->mStart, draw->mEnd, draw->mCount, draw->mOffset);
     }
 
     void renderEmissives(std::vector<LLDrawInfo*>& emissives)
     {
         emissive_shader->bind();
-        emissive_shader->uniform1f(LLShaderMgr::EMISSIVE_BRIGHTNESS, 1.f);
+        emissive_shader->uniform1f(DXShaderLibrary::EMISSIVE_BRIGHTNESS, 1.f);
 
         for (LLDrawInfo* draw : emissives)
         {
@@ -269,16 +293,16 @@ namespace
             DXStateDisable cull_face(draw->mGLTFMaterial->mDoubleSided ? DX_CULL_FACE : 0);
             draw->mGLTFMaterial->bind(draw->mTexture);
             draw->mVertexBuffer->setBuffer();
-            draw->mVertexBuffer->drawRange(LLRender::TRIANGLES, draw->mStart, draw->mEnd, draw->mCount, draw->mOffset);
+            draw->mVertexBuffer->drawRange(DXRender::TRIANGLES, draw->mStart, draw->mEnd, draw->mCount, draw->mOffset);
         }
     }
 
     void renderRiggedEmissives(std::vector<LLDrawInfo*>& emissives)
     {
         DXDepthTest depth(true, false); // disable depth writes since "emissive" is additive so sorting doesn't matter
-        LLHLSLShader* shader = emissive_shader->mRiggedVariant;
+        DXShaderProgram* shader = emissive_shader->mRiggedVariant;
         shader->bind();
-        shader->uniform1f(LLShaderMgr::EMISSIVE_BRIGHTNESS, 1.f);
+        shader->uniform1f(DXShaderLibrary::EMISSIVE_BRIGHTNESS, 1.f);
 
         const LLVOAvatar* lastAvatar = nullptr;
         U64 lastMeshId = 0;
@@ -315,7 +339,7 @@ namespace
             DXStateDisable cull_face(draw->mGLTFMaterial->mDoubleSided ? DX_CULL_FACE : 0);
             draw->mGLTFMaterial->bind(draw->mTexture);
             draw->mVertexBuffer->setBuffer();
-            draw->mVertexBuffer->drawRange(LLRender::TRIANGLES, draw->mStart, draw->mEnd, draw->mCount, draw->mOffset);
+            draw->mVertexBuffer->drawRange(DXRender::TRIANGLES, draw->mStart, draw->mEnd, draw->mCount, draw->mOffset);
         }
     }
 
@@ -355,7 +379,7 @@ namespace
                         gDX.diffuseColor4f(1, 0, 0, 1);
                         LLRenderPass::applyModelMatrix(params);
                         params.mVertexBuffer->setBuffer();
-                        params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+                        params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
                     }
                 }
             }
@@ -406,7 +430,7 @@ namespace
             gDX.diffuseColor4f(0, 1, 0, 1);
             pool.pushRiggedBatches(LLRenderPass::PASS_INVISIBLE_RIGGED, false);
 
-            LLHLSLShader::sCurBoundShaderPtr->unbind();
+            DXShaderProgram::sCurBoundShaderPtr->unbind();
         }
     }
 
@@ -421,7 +445,7 @@ struct AlphaDrawCarry
     bool light_enabled = true;
     const LLVOAvatar* lastAvatar = nullptr;
     U64 lastMeshId = 0;
-    const LLHLSLShader* lastAvatarShader = nullptr;
+    const DXShaderProgram* lastAvatarShader = nullptr;
     bool skipLastSkin = false;
     LLVector4 lastSpecColor = LLVector4(-1.f, -1.f, -1.f, -1.f);
     F32 lastEnvIntensity = -1.f;
@@ -449,13 +473,28 @@ struct AlphaDrawCarry
         bool cull_off = false;
     };
 
+    // An agent-space point in the space the face's centre and extents are stored in: bridge-local for
+    // active drawables (attachments, flexi, moving objects), agent space otherwise. HUDs are left as is.
+    LLVector3 toFaceSpace(const LLFace* face, const LLVector3& point)
+    {
+        const LLDrawable* drawable = face->getDrawable();
+        if (!drawable || !drawable->isActive() || DXPipeline::sRenderingHUDs)
+        {
+            return point;
+        }
+        // the render matrix is rotation and translation only
+        const LLMatrix4& m = face->getRenderMatrix();
+        const LLVector3 d = point - LLVector3(m.mMatrix[VW]);
+        return LLVector3(d * LLVector3(m.mMatrix[VX]), d * LLVector3(m.mMatrix[VY]), d * LLVector3(m.mMatrix[VZ]));
+    }
+
     // Radial distance from the eye to the nearest point of a face's box. Unlike a view-axis depth it
     // does not change when the camera turns, so the order cannot flip just from looking around.
     F32 faceDistance(const LLFace* face, const LLVector3& origin, F32 extent_factor)
     {
         LLVector4a box;
         box.setSub(face->mExtents[1], face->mExtents[0]);
-        LLVector3 d = face->mCenterLocal - origin;
+        LLVector3 d = face->mCenterLocal - toFaceSpace(face, origin);
         F32 len = d.length();
         if (len < 1e-4f)
         {
@@ -464,6 +503,93 @@ struct AlphaDrawCarry
         LLVector3 dn = d * (1.f / len);
         F32 reach = box[0] * std::fabs(dn.mV[0]) + box[1] * std::fabs(dn.mV[1]) + box[2] * std::fabs(dn.mV[2]);
         return len - extent_factor * reach;
+    }
+
+    // True if the face may be drawn after the particle batch: the face is between the eye and every
+    // particle of the batch, or the two cannot overlap on screen.
+    bool faceMayFollow(const LLFace* face, const LLDrawInfo& batch, const LLVector3& origin)
+    {
+        const LLVector3 centre = (batch.mParticleMin + batch.mParticleMax) * 0.5f;
+        LLVector3 half = (batch.mParticleMax - batch.mParticleMin) * 0.5f;
+        const F32 radius = half.length();
+        const LLVector3 eye = toFaceSpace(face, origin);
+        const LLVector3 part = toFaceSpace(face, centre);
+        if (face->getDrawable()->isActive())
+        {
+            half.set(radius, radius, radius); // the box is in a rotated frame here
+        }
+
+        // a plane across one of the face box's axes with eye and face on one side, particles on the other
+        const F32* face_min = face->mExtents[0].getF32ptr();
+        const F32* face_max = face->mExtents[1].getF32ptr();
+        for (S32 i = 0; i < 3; ++i)
+        {
+            const F32 lo = part.mV[i] - half.mV[i];
+            const F32 hi = part.mV[i] + half.mV[i];
+            if ((lo >= face_max[i] && lo > eye.mV[i]) || (hi <= face_min[i] && hi < eye.mV[i]))
+            {
+                return true;
+            }
+        }
+
+        // bounding spheres that do not touch on screen
+        const LLVector3 to_face = face->mCenterLocal - eye;
+        const LLVector3 to_part = part - eye;
+        LLVector4a box;
+        box.setSub(face->mExtents[1], face->mExtents[0]);
+        const F32 face_radius = box.getLength3().getF32() * 0.5f;
+        const F32 face_dist = to_face.length();
+        const F32 part_dist = to_part.length();
+        if (face_dist <= face_radius || part_dist <= radius)
+        {
+            return false;
+        }
+        const F32 sa = face_radius / face_dist;
+        const F32 sb = radius / part_dist;
+        const F32 cos_touch = sqrtf(1.f - sa * sa) * sqrtf(1.f - sb * sb) - sa * sb;
+        return (to_face * to_part) / (face_dist * part_dist) < cos_touch;
+    }
+
+    bool entryMayFollow(const AlphaEntry& e, const LLDrawInfo& batch, const LLVector3& origin)
+    {
+        if (e.face)
+        {
+            return e.face->face && faceMayFollow(e.face->face, batch, origin);
+        }
+        for (const DXDrawFace& f : e.batch->mDXFaces)
+        {
+            if (!f.face || !faceMayFollow(f.face, batch, origin))
+            {
+                return false;
+            }
+        }
+        return !e.batch->mDXFaces.empty();
+    }
+
+    // Particle batches draw after the faces, except that a run of faces at the near end of the order
+    // which may follow them is drawn after them. Particle batches keep their order among themselves.
+    void placeParticleBatches(std::vector<AlphaEntry>& entries, const std::vector<AlphaEntry>& particles, const LLVector3& origin)
+    {
+        if (particles.empty())
+        {
+            return;
+        }
+        static std::vector<AlphaEntry> merged;
+        merged.clear();
+        size_t done = 0;
+        for (const AlphaEntry& particle : particles)
+        {
+            size_t at = entries.size();
+            while (at > done && entryMayFollow(entries[at - 1], *particle.batch, origin))
+            {
+                --at;
+            }
+            merged.insert(merged.end(), entries.begin() + done, entries.begin() + at);
+            merged.push_back(particle);
+            done = at;
+        }
+        merged.insert(merged.end(), entries.begin() + done, entries.end());
+        entries.swap(merged);
     }
 
     // Adds a batch's draw entries. A batch with any face near the camera gets one entry per face;
@@ -546,7 +672,7 @@ struct AlphaDrawCarry
     // Emissive batches are queued once per frame, in the order they are first seen.
     void queueAlphaEmissive(DXAlphaDrawPool& pool, LLDrawInfo& params, AlphaDrawCarry& c, std::unordered_set<LLDrawInfo*>& seen)
     {
-        if (pool.getType() == LLDrawPool::POOL_ALPHA_PRE_WATER || !params.mVertexBuffer->hasDataType(LLVertexBuffer::TYPE_EMISSIVE))
+        if (pool.getType() == LLDrawPool::POOL_ALPHA_PRE_WATER || !params.mVertexBuffer->hasDataType(DXVertexBuffer::TYPE_EMISSIVE))
         {
             return;
         }
@@ -601,7 +727,7 @@ struct AlphaDrawCarry
                 target_shader = target_shader->mRiggedVariant;
             }
 
-            if (LLHLSLShader::sCurBoundShaderPtr != target_shader)
+            if (DXShaderProgram::sCurBoundShaderPtr != target_shader)
             {
                 DXPipeline::bindDeferredShaderFast(gPipeline, *target_shader);
             }
@@ -653,13 +779,13 @@ struct AlphaDrawCarry
                 target_shader = target_shader->mRiggedVariant;
             }
 
-            if (LLHLSLShader::sCurBoundShaderPtr != target_shader)
+            if (DXShaderProgram::sCurBoundShaderPtr != target_shader)
             {
                 DXPipeline::bindDeferredShaderFast(gPipeline, *target_shader);
 
                 if (params.mFullbright)
                 {
-                    S32 channel = target_shader->enableTexture(LLShaderMgr::EXPOSURE_MAP);
+                    S32 channel = target_shader->enableTexture(DXShaderLibrary::EXPOSURE_MAP);
                     if (channel > -1)
                     {
                         gDX.getTexUnit(channel)->bind(&gPipeline.mExposureMap);
@@ -685,22 +811,22 @@ struct AlphaDrawCarry
                 brightness = params.mFullbright ? 1.f : 0.f;
             }
 
-            if (LLHLSLShader::sCurBoundShaderPtr)
+            if (DXShaderProgram::sCurBoundShaderPtr)
             {
                 if (spec_color != c.lastSpecColor)
                 {
                     c.lastSpecColor = spec_color;
-                    LLHLSLShader::sCurBoundShaderPtr->uniform4f(LLShaderMgr::SPECULAR_COLOR, spec_color.mV[VRED], spec_color.mV[VGREEN], spec_color.mV[VBLUE], spec_color.mV[VALPHA]);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform4f(DXShaderLibrary::SPECULAR_COLOR, spec_color.mV[VRED], spec_color.mV[VGREEN], spec_color.mV[VBLUE], spec_color.mV[VALPHA]);
                 }
                 if (env_intensity != c.lastEnvIntensity)
                 {
                     c.lastEnvIntensity = env_intensity;
-                    LLHLSLShader::sCurBoundShaderPtr->uniform1f(LLShaderMgr::ENVIRONMENT_INTENSITY, env_intensity);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform1f(DXShaderLibrary::ENVIRONMENT_INTENSITY, env_intensity);
                 }
                 if (brightness != c.lastBrightness)
                 {
                     c.lastBrightness = brightness;
-                    LLHLSLShader::sCurBoundShaderPtr->uniform1f(LLShaderMgr::EMISSIVE_BRIGHTNESS, brightness);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform1f(DXShaderLibrary::EMISSIVE_BRIGHTNESS, brightness);
                 }
             }
         }
@@ -722,14 +848,14 @@ struct AlphaDrawCarry
     {
         DXStateDisable cull(e.disable_cull || prep.cull_off ? DX_CULL_FACE : 0);
 
-        gDX.blendFunc((LLRender::eBlendFactor)params.mBlendFuncSrc, (LLRender::eBlendFactor)params.mBlendFuncDst, mAlphaSFactor, mAlphaDFactor);
+        gDX.blendFunc((DXRender::eBlendFactor)params.mBlendFuncSrc, (DXRender::eBlendFactor)params.mBlendFuncDst, mAlphaSFactor, mAlphaDFactor);
 
         bool reset_minimum_alpha = false;
         if (!DXPipeline::sImpostorRender &&
-            params.mBlendFuncDst != LLRender::BF_SOURCE_ALPHA &&
-            params.mBlendFuncSrc != LLRender::BF_SOURCE_ALPHA)
+            params.mBlendFuncDst != DXRender::BF_SOURCE_ALPHA &&
+            params.mBlendFuncSrc != DXRender::BF_SOURCE_ALPHA)
         {
-            LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(0.f);
+            DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(0.f);
             reset_minimum_alpha = true;
         }
 
@@ -744,11 +870,11 @@ struct AlphaDrawCarry
             params.mVertexBuffer->setBuffer();
             if (e.face)
             {
-                params.mVertexBuffer->drawRange(LLRender::TRIANGLES, e.face->vertStart, e.face->vertEnd, e.face->indexCount, e.face->indexOffset);
+                params.mVertexBuffer->drawRange(DXRender::TRIANGLES, e.face->vertStart, e.face->vertEnd, e.face->indexCount, e.face->indexOffset);
             }
             else
             {
-                params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+                params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
             }
         };
         if (e.depth_write)
@@ -763,15 +889,15 @@ struct AlphaDrawCarry
 
         if (reset_minimum_alpha)
         {
-            LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(MINIMUM_ALPHA);
+            DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(MINIMUM_ALPHA);
         }
 
         if (prep.tex_setup)
         {
             gDX.getTexUnit(0)->activate();
-            gDX.matrixMode(LLRender::MM_TEXTURE);
+            gDX.matrixMode(DXRender::MM_TEXTURE);
             gDX.loadIdentity();
-            gDX.matrixMode(LLRender::MM_MODELVIEW);
+            gDX.matrixMode(DXRender::MM_MODELVIEW);
         }
     }
 
@@ -792,7 +918,7 @@ struct AlphaDrawCarry
         static LLCachedControl<S32> max_projectors(gSavedSettings, "RenderAlphaProjectorCount", 2);
         static std::vector<LLDrawable*> held;
 
-        LLHLSLShader& shader = gDeferredAlphaProjectorProgram;
+        DXShaderProgram& shader = gDeferredAlphaProjectorProgram;
         glm::mat4 modelview = get_current_modelview();
         LLViewerCamera* camera = LLViewerCamera::getInstance();
         const F32 deferred_light_falloff = 0.5f;
@@ -902,15 +1028,15 @@ struct AlphaDrawCarry
 
             DXPipeline::bindDeferredShaderFast(gPipeline, shader);
             DXPipeline::setupSpotLight(gPipeline, shader, drawablep);
-            shader.uniform3fv(LLShaderMgr::LIGHT_CENTER, 1, view_center);
-            shader.uniform1f(LLShaderMgr::LIGHT_SIZE, size);
-            shader.uniform3fv(LLShaderMgr::DIFFUSE_COLOR, 1, col.mV);
-            shader.uniform1f(LLShaderMgr::LIGHT_FALLOFF, volume->getLightFalloff(deferred_light_falloff));
+            shader.uniform3fv(DXShaderLibrary::LIGHT_CENTER, 1, view_center);
+            shader.uniform1f(DXShaderLibrary::LIGHT_SIZE, size);
+            shader.uniform3fv(DXShaderLibrary::DIFFUSE_COLOR, 1, col.mV);
+            shader.uniform1f(DXShaderLibrary::LIGHT_FALLOFF, volume->getLightFalloff(deferred_light_falloff));
 
-            shader.enableTexture(LLShaderMgr::DIFFUSE_MAP);
+            shader.enableTexture(DXShaderLibrary::DIFFUSE_MAP);
             DXDepthTest depth(true, false);
             DXStateEnable blend(DX_BLEND);
-            gDX.blendFunc(LLRender::BF_ONE, LLRender::BF_ONE, LLRender::BF_ONE, LLRender::BF_ONE);
+            gDX.blendFunc(DXRender::BF_ONE, DXRender::BF_ONE, DXRender::BF_ONE, DXRender::BF_ONE);
 
             for (const AlphaEntry& e : entries)
             {
@@ -938,25 +1064,25 @@ struct AlphaDrawCarry
                 shader.uniform1f(sObjectAlpha, alpha);
                 if (batch->mTexture.notNull())
                 {
-                    shader.bindTexture(LLShaderMgr::DIFFUSE_MAP, batch->mTexture);
+                    shader.bindTexture(DXShaderLibrary::DIFFUSE_MAP, batch->mTexture);
                 }
 
                 batch->mVertexBuffer->setBuffer();
                 if (e.face)
                 {
-                    batch->mVertexBuffer->drawRange(LLRender::TRIANGLES, e.face->vertStart, e.face->vertEnd, e.face->indexCount, e.face->indexOffset);
+                    batch->mVertexBuffer->drawRange(DXRender::TRIANGLES, e.face->vertStart, e.face->vertEnd, e.face->indexCount, e.face->indexOffset);
                 }
                 else
                 {
-                    batch->mVertexBuffer->drawRange(LLRender::TRIANGLES, batch->mStart, batch->mEnd, batch->mCount, batch->mOffset);
+                    batch->mVertexBuffer->drawRange(DXRender::TRIANGLES, batch->mStart, batch->mEnd, batch->mCount, batch->mOffset);
                 }
             }
 
-            shader.disableTexture(LLShaderMgr::DIFFUSE_MAP);
+            shader.disableTexture(DXShaderLibrary::DIFFUSE_MAP);
             DXPipeline::unbindDeferredShader(gPipeline, shader);
         }
 
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
     }
 
     // Draws every alpha batch of one pass in one back-to-front order across all visible groups.
@@ -990,9 +1116,12 @@ struct AlphaDrawCarry
         static LLCachedControl<S32> sort_mode(gSavedSettings, "RenderAlphaSortMode", 1);
         static LLCachedControl<F32> near_distance(gSavedSettings, "RenderAlphaFaceSortDistance", 24.f);
         static LLCachedControl<F32> extent_factor(gSavedSettings, "RenderAlphaSortExtentFactor", 0.5f);
-        static LLCachedControl<F32> depth_write_alpha(gSavedSettings, "RenderAlphaDepthWriteThreshold", 0.98f);
+        static LLCachedControl<F32> depth_write_alpha(gSavedSettings, "RenderAlphaDepthWriteThreshold", 1.01f);
         static LLCachedControl<F32> sort_stickiness(gSavedSettings, "RenderAlphaSortStickiness", 0.25f);
-        const S32 effective_sort_mode = rigged ? 0 : sort_mode;
+        // S24 : a cube snapshot (mirror/hero probes) renders at the top of display(), before this frame's geometry update, from draw
+        // infos built last frame. Their face pointers can name faces whose objects were removed since, and the per-face sort reads
+        // the face and its drawable, so a snapshot draws the batches unsorted and never touches them.
+        const S32 effective_sort_mode = (rigged || gCubeSnapshot) ? 0 : sort_mode;
 
         LLViewerCamera* camera = LLViewerCamera::getInstance();
         LLVector3 origin = camera->getOrigin();
@@ -1075,6 +1204,25 @@ struct AlphaDrawCarry
             };
             static std::vector<SortKey> keys;
             static std::vector<AlphaEntry> sorted;
+            // particle batches have no per-face depth; they are placed after the faces are sorted
+            static std::vector<AlphaEntry> particles;
+            particles.clear();
+            if (!DXPipeline::sRenderingHUDs)
+            {
+                size_t kept = 0;
+                for (size_t i = 0; i < entries.size(); ++i)
+                {
+                    if (entries[i].batch->mHasParticleBounds)
+                    {
+                        particles.push_back(entries[i]);
+                    }
+                    else
+                    {
+                        entries[kept++] = entries[i];
+                    }
+                }
+                entries.resize(kept);
+            }
             keys.resize(entries.size());
             for (U32 i = 0; i < (U32)entries.size(); ++i)
             {
@@ -1090,6 +1238,7 @@ struct AlphaDrawCarry
                 sorted[i] = entries[keys[i].index];
             }
             entries.swap(sorted);
+            placeParticleBatches(entries, particles, origin);
         }
 
         // Draw. Setup is redone when the batch changes; consecutive entries of one batch reuse it.
@@ -1121,10 +1270,10 @@ struct AlphaDrawCarry
 
             // install glow-accumulating blend mode - see dxdrawpoolalpha.h class comment for the
             // separate-alpha-factor documented gap this call runs into.
-            gDX.blendFunc(LLRender::BF_ZERO, LLRender::BF_ONE, LLRender::BF_ONE, LLRender::BF_ONE);
+            gDX.blendFunc(DXRender::BF_ZERO, DXRender::BF_ONE, DXRender::BF_ONE, DXRender::BF_ONE);
 
             bool rebind = false;
-            LLHLSLShader* lastShader = LLHLSLShader::sCurBoundShaderPtr;
+            DXShaderProgram* lastShader = DXShaderProgram::sCurBoundShaderPtr;
             if (!c.emissives.empty())
             {
                 c.light_enabled = true;
@@ -1158,9 +1307,9 @@ struct AlphaDrawCarry
             }
         }
 
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
-        LLVertexBuffer::unbind();
+        DXVertexBuffer::unbind();
 
         if (!c.light_enabled)
         {
@@ -1172,7 +1321,7 @@ struct AlphaDrawCarry
     {
         DXPipeline::enableLightsDynamic(gPipeline);
 
-        LLGLSPipelineAlpha gls_pipeline_alpha;
+        DXPipelineAlphaState gls_pipeline_alpha;
         gDX.setColorWriteMask(true, true);
 
         bool write_depth = rigged
@@ -1182,10 +1331,10 @@ struct AlphaDrawCarry
 
         DXDepthTest depth(true, write_depth);
 
-        mColorSFactor = LLRender::BF_SOURCE_ALPHA;
-        mColorDFactor = LLRender::BF_ONE_MINUS_SOURCE_ALPHA;
-        mAlphaSFactor = LLRender::BF_ZERO;
-        mAlphaDFactor = LLRender::BF_ONE_MINUS_SOURCE_ALPHA;
+        mColorSFactor = DXRender::BF_SOURCE_ALPHA;
+        mColorDFactor = DXRender::BF_ONE_MINUS_SOURCE_ALPHA;
+        mAlphaSFactor = DXRender::BF_ZERO;
+        mAlphaDFactor = DXRender::BF_ONE_MINUS_SOURCE_ALPHA;
         gDX.blendFunc(mColorSFactor, mColorDFactor, mAlphaSFactor, mAlphaDFactor);
 
         if (rigged && pool.getType() == LLDrawPool::POOL_ALPHA_POST_WATER)
@@ -1196,7 +1345,7 @@ struct AlphaDrawCarry
             LL::GLTFSceneManager::instance().render(false, true, true);
         }
 
-        renderAlpha(pool, pool.getVertexDataMask() | LLVertexBuffer::MAP_TEXTURE_INDEX | LLVertexBuffer::MAP_TANGENT | LLVertexBuffer::MAP_TEXCOORD1 | LLVertexBuffer::MAP_TEXCOORD2, false, rigged, filter);
+        renderAlpha(pool, pool.getVertexDataMask() | DXVertexBuffer::MAP_TEXTURE_INDEX | DXVertexBuffer::MAP_TANGENT | DXVertexBuffer::MAP_TEXCOORD1 | DXVertexBuffer::MAP_TEXCOORD2, false, rigged, filter);
 
         gDX.setColorWriteMask(true, false);
 
@@ -1252,7 +1401,7 @@ void DXDrawPoolAlpha::renderPostDeferred(DXAlphaDrawPool& pool, S32 pass)
 
     prepare_alpha_shader(simple_shader, true, water_sign);
 
-    LLHLSLShader* materialShader = gDeferredMaterialProgram;
+    DXShaderProgram* materialShader = gDeferredMaterialProgram;
     // S24 : the first SHADER_COUNT entries are the non-skinned shaders and each one's mRiggedVariant is the skinned
     // entry SHADER_COUNT later, which prepare_alpha_shader() prepares itself; looping over all 32 prepared the
     // skinned half a second time
@@ -1283,7 +1432,7 @@ void DXDrawPoolAlpha::renderPostDeferred(DXAlphaDrawPool& pool, S32 pass)
         DXPipeline::bindReflectionProbes(gPipeline, *pbr_shader);
     }
 
-    LLHLSLShader::unbind();
+    DXShaderProgram::unbind();
 
     if (DXPipeline::sRenderingHUDs)
     {
@@ -1319,7 +1468,7 @@ void DXDrawPoolAlpha::renderPostDeferred(DXAlphaDrawPool& pool, S32 pass)
 
         gDX.setColorWriteMask(false, false);
 
-        renderAlpha(pool, pool.getVertexDataMask() | LLVertexBuffer::MAP_TEXTURE_INDEX | LLVertexBuffer::MAP_TANGENT | LLVertexBuffer::MAP_TEXCOORD1 | LLVertexBuffer::MAP_TEXCOORD2,
+        renderAlpha(pool, pool.getVertexDataMask() | DXVertexBuffer::MAP_TEXTURE_INDEX | DXVertexBuffer::MAP_TANGENT | DXVertexBuffer::MAP_TEXCOORD1 | DXVertexBuffer::MAP_TEXCOORD2,
             true, false);
 
         gDX.setColorWriteMask(true, false);

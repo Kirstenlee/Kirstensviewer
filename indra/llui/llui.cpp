@@ -35,10 +35,9 @@
 #include "v2math.h"
 #include "m3math.h"
 #include "v4color.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llrect.h"
 #include "lldir.h"
-#include "llgl.h"
 #include "llsd.h"
 
 // Project includes
@@ -166,7 +165,7 @@ LLUI::LLUI(const settings_map_t& settings,
 		LL_ERRS() << "Failure to initialize configuration groups" << LL_ENDL;
 	}
 
-	LLFontDX::sShadowColor = LLUIColorTable::instance().getColor("ColorDropShadow");
+	DXFont::sShadowColor = LLUIColorTable::instance().getColor("ColorDropShadow");
 
 	LLUICtrl::CommitCallbackRegistry::Registrar& reg = LLUICtrl::CommitCallbackRegistry::defaultRegistrar();
 
@@ -500,13 +499,13 @@ const LLView* LLUI::resolvePath(const LLView* context, const std::string& path)
 //static
 LLVector2& LLUI::getScaleFactor()
 {
-	return LLRender::sUIGLScaleFactor;
+	return DXRender::sUIGLScaleFactor;
 }
 
 //static
 void LLUI::setScaleFactor(const LLVector2& scale_factor)
 {
-	LLRender::sUIGLScaleFactor = scale_factor;
+	DXRender::sUIGLScaleFactor = scale_factor;
 }
 
 //static
@@ -599,13 +598,13 @@ namespace LLInitParam
 		control.set("", make_block_authoritative);
 	}
 
-	bool ParamCompare<const LLFontDX*, false>::equals(const LLFontDX* a, const LLFontDX* b)
+	bool ParamCompare<const DXFont*, false>::equals(const DXFont* a, const DXFont* b)
 	{
 		return !(a->getFontDesc() < b->getFontDesc())
 			&& !(b->getFontDesc() < a->getFontDesc());
 	}
 
-	ParamValue<const LLFontDX*>::ParamValue(const LLFontDX* fontp)
+	ParamValue<const DXFont*>::ParamValue(const DXFont* fontp)
 		: super_t(fontp),
 		name("name"),
 		size("size"),
@@ -613,15 +612,15 @@ namespace LLInitParam
 	{
 		if (!fontp)
 		{
-			updateValue(LLFontDX::getFontDefault());
+			updateValue(DXFont::getFontDefault());
 		}
 		addSynonym(name, "");
 		updateBlockFromValue(false);
 	}
 
-	void ParamValue<const LLFontDX*>::updateValueFromBlock()
+	void ParamValue<const DXFont*>::updateValueFromBlock()
 	{
-		const LLFontDX* res_fontp = LLFontDX::getFontByName(name);
+		const DXFont* res_fontp = DXFont::getFontByName(name);
 		if (res_fontp)
 		{
 			updateValue(res_fontp);
@@ -629,26 +628,26 @@ namespace LLInitParam
 		}
 
 		U8 fontstyle = 0;
-		fontstyle = LLFontDX::getStyleFromString(style());
-		LLFontDescriptor desc(name(), size(), fontstyle);
-		const LLFontDX* fontp = LLFontDX::getFont(desc);
+		fontstyle = DXFont::getStyleFromString(style());
+		DXFontDescriptor desc(name(), size(), fontstyle);
+		const DXFont* fontp = DXFont::getFont(desc);
 		if (fontp)
 		{
 			updateValue(fontp);
 		}
 		else
 		{
-			updateValue(LLFontDX::getFontDefault());
+			updateValue(DXFont::getFontDefault());
 		}
 	}
 
-	void ParamValue<const LLFontDX*>::updateBlockFromValue(bool make_block_authoritative)
+	void ParamValue<const DXFont*>::updateBlockFromValue(bool make_block_authoritative)
 	{
 		if (getValue())
 		{
-			name.set(LLFontDX::nameFromFont(getValue()), make_block_authoritative);
-			size.set(LLFontDX::sizeFromFont(getValue()), make_block_authoritative);
-			style.set(LLFontDX::getStringFromStyle(getValue()->getFontDesc().getStyle()), make_block_authoritative);
+			name.set(DXFont::nameFromFont(getValue()), make_block_authoritative);
+			size.set(DXFont::sizeFromFont(getValue()), make_block_authoritative);
+			style.set(DXFont::getStringFromStyle(getValue()->getFontDesc().getStyle()), make_block_authoritative);
 		}
 	}
 
@@ -764,25 +763,25 @@ namespace LLInitParam
 		y.set(getValue().mY, make_block_authoritative);
 	}
 
-	void TypeValues<LLFontDX::HAlign>::declareValues()
+	void TypeValues<DXFont::HAlign>::declareValues()
 	{
-		declare("left", LLFontDX::LEFT);
-		declare("right", LLFontDX::RIGHT);
-		declare("center", LLFontDX::HCENTER);
+		declare("left", DXFont::LEFT);
+		declare("right", DXFont::RIGHT);
+		declare("center", DXFont::HCENTER);
 	}
 
-	void TypeValues<LLFontDX::VAlign>::declareValues()
+	void TypeValues<DXFont::VAlign>::declareValues()
 	{
-		declare("top", LLFontDX::TOP);
-		declare("center", LLFontDX::VCENTER);
-		declare("baseline", LLFontDX::BASELINE);
-		declare("bottom", LLFontDX::BOTTOM);
+		declare("top", DXFont::TOP);
+		declare("center", DXFont::VCENTER);
+		declare("baseline", DXFont::BASELINE);
+		declare("bottom", DXFont::BOTTOM);
 	}
 
-	void TypeValues<LLFontDX::ShadowType>::declareValues()
+	void TypeValues<DXFont::ShadowType>::declareValues()
 	{
-		declare("none", LLFontDX::NO_SHADOW);
-		declare("hard", LLFontDX::DROP_SHADOW);
-		declare("soft", LLFontDX::DROP_SHADOW_SOFT);
+		declare("none", DXFont::NO_SHADOW);
+		declare("hard", DXFont::DROP_SHADOW);
+		declare("soft", DXFont::DROP_SHADOW_SOFT);
 	}
 }

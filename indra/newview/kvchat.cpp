@@ -29,7 +29,7 @@
 #include "kvchat.h"
 #include "kvchatlog.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "krlvhandler.h"
 #include "llagent.h"
@@ -46,7 +46,7 @@
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
 #include "llfolderview.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llimview.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
@@ -72,13 +72,13 @@ namespace
 {
     using namespace kvui;
 
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.40f, 0.45f, 0.52f, 1.f);
-    const LLColor4 kAmber(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kLive(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kInk(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kLine(1.f, 1.f, 1.f, 0.12f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kAmber = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kLive = kvpalette::tone(kvpalette::T_GOOD);
+    const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
+    const LLColor4& kInk = kvpalette::tone(kvpalette::T_INK);
 
     const S32 ROW_H = 34;
     const S32 SECTION_H = 18;
@@ -86,22 +86,22 @@ namespace
 
     EChatType sSayMode = CHAT_TYPE_NORMAL;
 
-    LLColor4 accentColor()
+    LLColor4 accentColor(const LLView* view)
     {
         LLColor4 accent, accent2;
-        themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), accent, accent2);
+        themeColors(kvui::windowTheme(view), accent, accent2);
         return accent;
     }
 
     void box(const LLRect& rc, const LLColor4& fill)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
     }
 
     void edge(const LLRect& rc, const LLColor4& colour)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, colour, false);
     }
 
@@ -112,7 +112,7 @@ namespace
             LLColor4(0.16f, 0.36f, 0.42f, 1.f), LLColor4(0.30f, 0.18f, 0.42f, 1.f), LLColor4(0.42f, 0.16f, 0.28f, 1.f),
             LLColor4(0.42f, 0.28f, 0.14f, 1.f), LLColor4(0.24f, 0.40f, 0.16f, 1.f), LLColor4(0.16f, 0.40f, 0.28f, 1.f),
             LLColor4(0.16f, 0.26f, 0.44f, 1.f), LLColor4(0.38f, 0.36f, 0.14f, 1.f) };
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillCircle(x, y, radius, kHues[id.mData[0] & 7], 24);
 
         const LLWString wide = utf8str_to_wstring(name);
@@ -128,8 +128,9 @@ namespace
             }
             start = false;
         }
-        addText(text, wstring_to_utf8str(initials), LLFontDX::getFontSansSerifSmallBold(), (S32)x, (S32)y, kText,
-                LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, wstring_to_utf8str(initials), DXFont::getFontSansSerifSmallBold(), (S32)x, (S32)y,
+                kvpalette::light() ? kvpalette::defaultTone(kvpalette::T_TEXT, false) : kText,
+                DXFont::HCENTER, DXFont::VCENTER);
     }
 
     // one line of a message for the list
@@ -214,11 +215,14 @@ namespace
     void chip(TextList& text, const LLRect& rc, const std::string& label, const LLColor4& accent, bool lit, bool hovered,
               bool enabled = true)
     {
-        box(rc, lit ? withAlpha(accent, 0.28f) : (hovered && enabled ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)));
-        edge(rc, lit || (hovered && enabled) ? withAlpha(accent, 0.9f) : kLine);
-        LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+        if (!kvui::plate(rc, accent, enabled, hovered, false, lit))
+        {
+            box(rc, lit ? withAlpha(accent, 0.28f) : (hovered && enabled ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)));
+            edge(rc, lit || (hovered && enabled) ? withAlpha(accent, 0.9f) : kvpalette::veil(0.12f));
+        }
+        DXFont* font = DXFont::getFontSansSerifSmall();
         addText(text, fitText(font, label, rc.getWidth() - 4), font, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2,
-                enabled ? (lit || hovered ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                enabled ? (lit || hovered ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
 }
 
@@ -332,9 +336,9 @@ void KVChatRail::draw()
     LLFloaterIMContainer* im = container();
     if (!im) { return; }
 
-    const LLColor4 accent = accentColor();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    const LLColor4 accent = accentColor(this);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     fillParent();
     // a narrowed pane keeps its old size and lies under the conversation, so ask rather than measure
     const bool narrowed = im->mConversationsPane->isCollapsed();
@@ -352,7 +356,7 @@ void KVChatRail::draw()
     std::string wanted = filter && !slim ? filter->getText() : std::string();
     LLStringUtil::toLower(wanted);
 
-    box(LLRect(width - 1, height, width, 0), kLine);
+    box(LLRect(width - 1, height, width, 0), kvpalette::veil(0.12f));
 
     auto button = [&](const LLRect& rc, const std::string& label, bool lit, const std::string& tip, std::function<void()> press)
     {
@@ -436,7 +440,7 @@ void KVChatRail::draw()
                 section = entry.section;
                 static const char* const kTitles[4] = { KVTR_NOOP("PINNED"), KVTR_NOOP("HERE"), KVTR_NOOP("GROUPS AND CONFERENCES"),
                                                     KVTR_NOOP("PEOPLE") };
-                addText(text, kvtr(kTitles[section]), bold, 8, y - SECTION_H / 2 - 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(text, kvtr(kTitles[section]), bold, 8, y - SECTION_H / 2 - 2, kMute, DXFont::LEFT, DXFont::VCENTER);
                 y -= SECTION_H;
             }
             const LLRect rc(0, y, width - 1, y - ROW_H);
@@ -461,7 +465,7 @@ void KVChatRail::draw()
                 box(rc, withAlpha(accent, 0.16f));
                 box(LLRect(rc.mLeft, rc.mTop, rc.mLeft + 2, rc.mBottom), accent);
             }
-            else if (hovered) { box(rc, LLColor4(1.f, 1.f, 1.f, 0.04f)); }
+            else if (hovered) { box(rc, kvpalette::veil(0.04f)); }
 
             const F32 cx = slim ? (F32)width / 2.f : 20.f;
             const F32 cy = (F32)(rc.mTop + rc.mBottom) / 2.f;
@@ -472,8 +476,8 @@ void KVChatRail::draw()
                 const LLUUID other = session->mOtherParticipantID;
                 if (LLAvatarTracker::instance().isBuddy(other))
                 {
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                    fillCircle(cx + 9.f, cy - 9.f, 5.f, kInk, 14);
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                    fillCircle(cx + 9.f, cy - 9.f, 5.f, kBg, 14);
                     fillCircle(cx + 9.f, cy - 9.f, 3.5f, LLAvatarTracker::instance().isBuddyOnline(other) ? kLive : kMute, 14);
                 }
             }
@@ -537,7 +541,7 @@ void KVChatRail::draw()
                                           : LLRect(right - w, (S32)cy + 8, right, (S32)cy - 8);
                 box(badge, mentioned ? kAmber : accent);
                 addText(text, count, bold, (badge.mLeft + badge.mRight) / 2, (badge.mTop + badge.mBottom) / 2, kInk,
-                        LLFontDX::HCENTER, LLFontDX::VCENTER);
+                        DXFont::HCENTER, DXFont::VCENTER);
                 right -= w + 4;
             }
             LLRect pin;
@@ -554,7 +558,7 @@ void KVChatRail::draw()
                 }
                 if (floater && !floater->getHost())
                 {
-                    addText(text, kvtr("OWN WINDOW"), sm, right, (S32)cy - 7, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                    addText(text, kvtr("OWN WINDOW"), sm, right, (S32)cy - 7, kMute, DXFont::RIGHT, DXFont::VCENTER);
                     right -= sm->getWidth(kvtr("OWN WINDOW")) + 4;
                 }
                 if (entry.id.notNull() && hovered)
@@ -564,8 +568,8 @@ void KVChatRail::draw()
                     pin = LLRect(right - w, (S32)cy + 15, right, (S32)cy + 1);
                     right -= w + 4;
                 }
-                addText(text, fitText(bold, entry.name, right - 40), bold, 39, (S32)cy + 7, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-                addText(text, fitText(sm, under, right - 40), sm, 39, (S32)cy - 7, under_colour, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(text, fitText(bold, entry.name, right - 40), bold, 39, (S32)cy + 7, kText, DXFont::LEFT, DXFont::VCENTER);
+                addText(text, fitText(sm, under, right - 40), sm, 39, (S32)cy - 7, under_colour, DXFont::LEFT, DXFont::VCENTER);
             }
             const LLUUID id = entry.id;
             if (pin.getWidth() > 0)
@@ -580,7 +584,7 @@ void KVChatRail::draw()
     mContent = list_top + mScroll - y;
 
     // foot: start one, talk, and the sort, preference and translation menu
-    box(LLRect(0, list_bottom, width - 1, list_bottom - 1), kLine);
+    box(LLRect(0, list_bottom, width - 1, list_bottom - 1), kvpalette::veil(0.12f));
     auto add = [im]() { im->onAddButtonClicked(); };
     const S32 menu_left = slim ? 6 : std::max(6, width - 36);
     auto menu = [this, im, menu_left]() { popMenu(this, im->getChildView("sort_btn"), menu_left, 30, true); };
@@ -741,9 +745,9 @@ void KVChatHead::draw()
     LLFloaterIMSessionTab* floater = tab();
     if (!floater) { return; }
 
-    const LLColor4 accent = accentColor();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    const LLColor4 accent = accentColor(this);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 width = getRect().getWidth(), height = getRect().getHeight();
     TextList text;
 
@@ -768,7 +772,7 @@ void KVChatHead::draw()
     }
 
     disc(text, 18.f, (F32)height - 16.f, 12.f, id, name);
-    box(LLRect(0, 1, width, 0), kLine);
+    box(LLRect(0, 1, width, 0), kvpalette::veil(0.12f));
 
     // the actions, from the right, wrapping up beside the name when the window is narrow;
     // each reads and presses the classic button it stands for
@@ -856,8 +860,8 @@ void KVChatHead::draw()
         }
     }
 
-    addText(text, fitText(bold, name, name_room - 36), bold, 36, height - 10, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-    addText(text, fitText(sm, under, name_room - 36), sm, 36, height - 24, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, fitText(bold, name, name_room - 36), bold, 36, height - 10, kText, DXFont::LEFT, DXFont::VCENTER);
+    addText(text, fitText(sm, under, name_room - 36), sm, 36, height - 24, kMute, DXFont::LEFT, DXFont::VCENTER);
 
     flushText(text);
     LLView::draw();
@@ -871,7 +875,7 @@ void KVChatBar::draw()
 {
     mHits.clear();
     fillParent();
-    const LLColor4 accent = accentColor();
+    const LLColor4 accent = accentColor(this);
     const S32 width = getRect().getWidth();
     TextList text;
 
@@ -882,7 +886,7 @@ void KVChatBar::draw()
         static const char* const kTips[3] = { KVTR_NOOP("Enter whispers (also Shift+Enter)"), KVTR_NOOP("Enter says"),
                                               KVTR_NOOP("Enter shouts (also Ctrl+Enter)") };
         // each as wide as its word needs, the spare shared out
-        LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+        DXFont* font = DXFont::getFontSansSerifSmall();
         S32 words[3];
         S32 total = 0;
         for (S32 i = 0; i < 3; ++i)
@@ -950,9 +954,9 @@ void KVChatBack::draw()
     if (floater && !floater->getHost())
     {
         LLColor4 accent, accent2;
-        themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), accent, accent2);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        softBackdrop(getLocalRect(), kInk, accent, accent2);
+        themeColors(kvui::windowTheme(this), accent, accent2);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        softBackdrop(getLocalRect(), kBg, accent, accent2);
         if (getName() == "complete_back") { edge(getLocalRect(), withAlpha(accent, 0.8f)); }
         // quick chat has no title bar: give it something to take hold of
         if (getName() == "quick_back")
@@ -972,40 +976,40 @@ void KVChatBack::draw()
                 }
             }
             TextList text;
-            addText(text, "S24 " + kvtr("QUICK CHAT"), LLFontDX::getFontSansSerifSmallBold(), 8, bar.mTop - 9, kText, LLFontDX::LEFT,
-                    LLFontDX::VCENTER);
-            addText(text, kvtr("Esc closes"), LLFontDX::getFontSansSerifSmall(), bar.mRight - 8, bar.mTop - 9, kDim, LLFontDX::RIGHT,
-                    LLFontDX::VCENTER);
+            addText(text, kvui::headTitle("S24 " + kvtr("QUICK CHAT")), DXFont::getFontSansSerifSmallBold(), 8, bar.mTop - 9, kText, DXFont::LEFT,
+                    DXFont::VCENTER);
+            addText(text, kvtr("Esc closes"), DXFont::getFontSansSerifSmall(), bar.mRight - 8, bar.mTop - 9, kDim, DXFont::RIGHT,
+                    DXFont::VCENTER);
             flushText(text);
         }
     }
     LLView::draw();
 }
 
-LLColor4 KVEmojiGround::accent()
+LLColor4 KVEmojiGround::accent(const LLView* view)
 {
-    return accentColor();
+    return accentColor(view);
 }
 
 // sits under everything below the title bar; the group strip is 25 high at the top, the preview line at the bottom
 void KVEmojiGround::draw()
 {
     LLColor4 accent, accent2;
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), accent, accent2);
+    themeColors(kvui::windowTheme(this), accent, accent2);
     const LLRect rect = getLocalRect();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    softBackdrop(rect, kInk, accent, accent2);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    softBackdrop(rect, kBg, accent, accent2);
     box(LLRect(0, rect.mTop - 25, rect.mRight, rect.mTop - 26), withAlpha(accent, 0.35f));
-    box(LLRect(4, 44, rect.mRight - 4, 4), LLColor4(1.f, 1.f, 1.f, 0.035f));
-    edge(LLRect(4, 44, rect.mRight - 4, 4), kLine);
+    box(LLRect(4, 44, rect.mRight - 4, 4), kvpalette::veil(0.035f));
+    edge(LLRect(4, 44, rect.mRight - 4, 4), kvpalette::veil(0.12f));
     LLView::draw();
 }
 
 void KVChatRail::drawLog(LLFloaterIMContainer* im, S32 width, S32 height, bool slim, const std::string& wanted)
 {
-    const LLColor4 accent = accentColor();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    const LLColor4 accent = accentColor(this);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     TextList text;
 
     if (mLog.empty() || mLogAge.getElapsedTimeF32() > 1.f)
@@ -1048,7 +1052,7 @@ void KVChatRail::drawLog(LLFloaterIMContainer* im, S32 width, S32 height, bool s
                 box(rc, withAlpha(accent, 0.16f));
                 box(LLRect(rc.mLeft, rc.mTop, rc.mLeft + 2, rc.mBottom), accent);
             }
-            else if (over(hit)) { box(rc, LLColor4(1.f, 1.f, 1.f, 0.04f)); }
+            else if (over(hit)) { box(rc, kvpalette::veil(0.04f)); }
 
             const F32 cy = (F32)(rc.mTop + rc.mBottom) / 2.f;
             disc(text, slim ? (F32)width / 2.f : 20.f, cy, 13.f, entry.session_id, entry.name);
@@ -1059,16 +1063,16 @@ void KVChatRail::drawLog(LLFloaterIMContainer* im, S32 width, S32 height, bool s
             }
             std::string under = entry.when.empty() ? entry.kind : entry.when + "  -  " + entry.kind;
             if (entry.offline) { under += "  -  " + kvtr("offline message"); }
-            addText(text, fitText(bold, entry.name, width - 46), bold, 39, (S32)cy + 7, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(bold, entry.name, width - 46), bold, 39, (S32)cy + 7, kText, DXFont::LEFT, DXFont::VCENTER);
             addText(text, fitText(sm, under, width - 46), sm, 39, (S32)cy - 7, entry.offline ? kAmber : kMute,
-                    LLFontDX::LEFT, LLFontDX::VCENTER);
+                    DXFont::LEFT, DXFont::VCENTER);
         }
         flushText(text);
     }
     mLogContent = list_top + mLogScroll - y;
 
     // foot: the order, and the log's own window
-    box(LLRect(0, list_bottom, width - 1, list_bottom - 1), kLine);
+    box(LLRect(0, list_bottom, width - 1, list_bottom - 1), kvpalette::veil(0.12f));
     const bool by_name = gSavedSettings.getU32("CallLogSortOrder") == 0;
     auto button = [&](const LLRect& rc, const std::string& label, const std::string& tip, std::function<void()> press)
     {

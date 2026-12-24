@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="notifications_console" title="MELDINGENCONSOLE"><button name="add_notification" label="Erbij" /><combo_box name="notification_types" label="Selecteer type melding" /></floater>

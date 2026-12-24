@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<panel name="animation_overrider_outer_panel"><panel name="animation_overrider_panel"><check_box name="ao_default" label="Padrão" /><button name="ao_reload" label="Recarregar" /></panel></panel>

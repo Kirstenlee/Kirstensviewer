@@ -26,6 +26,7 @@
  */
 
 #include "linden_common.h"
+#include "kvpalette.h"
 
 #include "llscrolllistcolumn.h"
 
@@ -82,7 +83,7 @@ void LLScrollColumnHeader::draw()
     bool is_ascending = mColumn->mParentCtrl->getSortAscending();
     if (draw_arrow)
     {
-        setImageOverlay(is_ascending ? "up_arrow.tga" : "down_arrow.tga", LLFontDX::RIGHT, LLColor4::white);
+        setImageOverlay(is_ascending ? "up_arrow.tga" : "down_arrow.tga", DXFont::RIGHT, kvpalette::veil(1.f));
     }
     else
     {

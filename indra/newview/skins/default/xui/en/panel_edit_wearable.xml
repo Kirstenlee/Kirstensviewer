@@ -221,7 +221,7 @@
      layout="topleft"
      left_pad="8"
      name="edit_wearable_title"
-     text_color="White"
+     text_color="UiTextBright"
      top="3"
      value="Editing Shape"
      use_ellipses="true"
@@ -229,8 +229,8 @@
     <panel
      background_opaque="true"
      background_visible="true"
-     bg_alpha_color="DkGray2"
-     bg_opaque_color="DkGray2"
+     bg_alpha_color="UiSurfaceAlt"
+     bg_opaque_color="UiSurfaceAlt"
      border="false"
      follows="top|left|right"
      height="60"
@@ -247,7 +247,7 @@
          layout="topleft"
          left="10"
          name="description_text"
-         text_color="White"
+         text_color="UiTextBright"
          top="10"
          value="Shape:"
          width="150" />

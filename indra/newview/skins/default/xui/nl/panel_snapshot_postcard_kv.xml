@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_postcard"><text_editor name="msg_form">Typ hier je bericht.</text_editor><string name="default_subject">Ansichtkaart van [SECOND_LIFE].</string><string name="default_message">Kijk hier eens!</string><string name="upload_message">Verzenden...</string></panel>

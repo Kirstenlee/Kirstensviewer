@@ -26,13 +26,10 @@
 
 #include "llviewerprecompiledheaders.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "dxdrawpoolbump.h"
 #include "llface.h"
 #include "llflexibleobject.h"
-#include "llglheaders.h"
-#include "llrendersphere.h"
 #include "llviewerobject.h"
 #include "llagent.h"
 #include "llsky.h"

@@ -27,12 +27,12 @@
 
 #include "kvanimpreview.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llinventory.h"
 #include "llkeyframemotion.h"
 #include "lllineeditor.h"
@@ -62,11 +62,11 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     enum HitKind { H_LOCAL = 1, H_WORLD, H_THEME };
 
@@ -168,7 +168,7 @@ S32 KVAnimView::desiredWidth()
 
 S32 KVAnimView::desiredHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->contentHeight();
 }
 
@@ -204,52 +204,58 @@ MotionInfo KVAnimView::Impl::motion(const LLInventoryItem* it)
 
 void KVAnimView::Impl::button(const LLRect& rc, const std::string& title, const std::string& sub, bool world, bool live, bool enabled, S32 kind)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLColor4 tint = world ? kWarn : colA;
     const bool hov = enabled && over(rc);
     const bool down = hov && lit(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : (live ? 0.26f : 0.16f)), mix(kGlass, tint, hov ? 0.20f : 0.08f));
-    outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov || live ? 1.f : 0.55f) : 0.2f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, tint, enabled, hov, down, live, world))
+    {
+        fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : (live ? 0.26f : 0.16f)), mix(kGlass, tint, hov ? 0.20f : 0.08f));
+        outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov || live ? 1.f : 0.55f) : 0.2f));
+    }
     const S32 x = rc.mLeft + 10;
-    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (world ? kWarn : kText) : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::BOTTOM);
+    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (world ? kWarn : kText) : kMute, DXFont::LEFT, DXFont::TOP);
+    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, DXFont::LEFT, DXFont::BOTTOM);
     if (enabled) { addHit(rc, kind); }
 }
 
 void KVAnimView::Impl::chip(const LLRect& rc, const std::string& label, bool filled)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, colA, true, hov, false, filled, false))
+    {
+        dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : kvpalette::veil(0.16f), false);
+    }
+    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVAnimView::Impl::tile(const LLRect& rc, const std::string& key, const std::string& value, const std::string& unit, const LLColor4& color)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerif();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
-    addText(text, fitText(sm, key, rc.getWidth() - 12), sm, rc.mLeft + 8, rc.mTop - 5, kMute, LLFontDX::LEFT, LLFontDX::TOP);
-    addText(text, value, big, rc.mLeft + 8, rc.mBottom + 5, color, LLFontDX::LEFT, LLFontDX::BOTTOM);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerif();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(rc, kvpalette::veil(0.025f), true);
+    dx_rect_2d(rc, kvpalette::veil(0.10f), false);
+    addText(text, fitText(sm, key, rc.getWidth() - 12), sm, rc.mLeft + 8, rc.mTop - 5, kMute, DXFont::LEFT, DXFont::TOP);
+    addText(text, value, big, rc.mLeft + 8, rc.mBottom + 5, color, DXFont::LEFT, DXFont::BOTTOM);
     if (!unit.empty())
     {
-        addText(text, unit, sm, rc.mLeft + 8 + big->getWidth(value) + 3, rc.mBottom + 6, kDim, LLFontDX::LEFT, LLFontDX::BOTTOM);
+        addText(text, unit, sm, rc.mLeft + 8 + big->getWidth(value) + 3, rc.mBottom + 6, kDim, DXFont::LEFT, DXFont::BOTTOM);
     }
 }
 
 // ease in, hold and ease out, drawn from the motion's own numbers, with a playhead while it plays
 void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rc, kvtheme::themed(LLColor4(0.008f, 0.020f, 0.035f, 1.f)), true);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+    dx_rect_2d(rc, kvpalette::veil(0.10f), false);
 
     const S32 padX = 14;
     const S32 left = rc.mLeft + padX, right = rc.mRight - padX;
@@ -260,7 +266,7 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
     for (int i = 0; i <= 4; ++i)
     {
         const S32 gy = bottom + span_y * i / 4;
-        dx_line_2d(left, gy, right, gy, LLColor4(1.f, 1.f, 1.f, 0.05f));
+        dx_line_2d(left, gy, right, gy, kvpalette::veil(0.05f));
     }
 
     const bool world = mode == 2;
@@ -268,12 +274,12 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
     const LLColor4 acc = world ? kWarn : colA;
 
     std::string state = !mi.ready ? kvtr("LOADING MOTION") : (active ? (started ? (world ? kvtr("PLAYING - WORLD") : kvtr("PLAYING - LOCAL")) : kvtr("STARTING")) : kvtr("READY"));
-    addText(text, state, sm, rc.mLeft + 8, rc.mTop - 6, active && mi.ready ? acc : kMute, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(text, state, sm, rc.mLeft + 8, rc.mTop - 6, active && mi.ready ? acc : kMute, DXFont::LEFT, DXFont::TOP);
 
     if (!mi.ready)
     {
         // a dashed baseline while the motion is fetched
-        for (S32 x = left; x < right; x += 12) { dx_line_2d(x, bottom, std::min(x + 6, right), bottom, LLColor4(1.f, 1.f, 1.f, 0.18f)); }
+        for (S32 x = left; x < right; x += 12) { dx_line_2d(x, bottom, std::min(x + 6, right), bottom, kvpalette::veil(0.18f)); }
         return;
     }
 
@@ -300,7 +306,7 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
             for (S32 i = 0; i <= count; ++i)
             {
                 const S32 x = left + (S32)((F32)span_x * (F32)i * minor / mi.duration);
-                dx_line_2d(x, bottom, x, bottom - 2, LLColor4(1.f, 1.f, 1.f, 0.18f));
+                dx_line_2d(x, bottom, x, bottom - 2, kvpalette::veil(0.18f));
             }
         }
         const S32 count = (S32)(mi.duration / step + 1e-3f);
@@ -308,13 +314,13 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
         {
             const F32 t = (F32)i * step;
             const S32 x = left + (S32)((F32)span_x * t / mi.duration);
-            dx_line_2d(x, bottom, x, bottom - 4, LLColor4(1.f, 1.f, 1.f, 0.35f));
+            dx_line_2d(x, bottom, x, bottom - 4, kvpalette::veil(0.35f));
             std::string label;
             if (minutes) { label = llformat("%d:%02d", (S32)t / 60, (S32)t % 60); }
             else if (step < 0.5f) { label = llformat("%.2fs", t); }
             else if (step < 1.f) { label = llformat("%.1fs", t); }
             else { label = llformat("%.0fs", t); }
-            addText(text, label, sm, x, bottom - 6, kMute, LLFontDX::HCENTER, LLFontDX::TOP);
+            addText(text, label, sm, x, bottom - 6, kMute, DXFont::HCENTER, DXFont::TOP);
         }
     }
 
@@ -327,8 +333,8 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
         return std::clamp(e, 0.f, 1.f);
     };
     const int N = 72;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    gDX.begin(LLRender::TRIANGLE_STRIP);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    gDX.begin(DXRender::TRIANGLE_STRIP);
     for (int i = 0; i <= N; ++i)
     {
         const F32 t = mi.duration * (F32)i / (F32)N;
@@ -340,7 +346,7 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
         gDX.vertex2f(x, (F32)bottom);
     }
     gDX.end();
-    gDX.begin(LLRender::LINE_STRIP);
+    gDX.begin(DXRender::LINE_STRIP);
     gDX.color4fv(withAlpha(acc, 0.95f).mV);
     for (int i = 0; i <= N; ++i)
     {
@@ -352,10 +358,10 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
     // IN, HOLD and OUT, only when each part is wide enough to carry its name
     const S32 xi = left + (S32)((F32)span_x * mi.easeIn / mi.duration);
     const S32 xo = right - (S32)((F32)span_x * mi.easeOut / mi.duration);
-    if (xi - left > sm->getWidth(kvtr("IN", "ease")) + 8) { addText(text, kvtr("IN", "ease"), sm, left + 4, top, kDim, LLFontDX::LEFT, LLFontDX::TOP); }
-    if (xo - xi > sm->getWidth(kvtr("HOLD", "ease")) + 12) { addText(text, kvtr("HOLD", "ease"), sm, (xi + xo) / 2, top, kDim, LLFontDX::HCENTER, LLFontDX::TOP); }
-    if (right - xo > sm->getWidth(kvtr("OUT", "ease")) + 8) { addText(text, kvtr("OUT", "ease"), sm, right - 4, top, kDim, LLFontDX::RIGHT, LLFontDX::TOP); }
-    if (mi.loop) { addText(text, kvtr("LOOP"), sm, rc.mRight - 8, rc.mTop - 6, acc, LLFontDX::RIGHT, LLFontDX::TOP); }
+    if (xi - left > sm->getWidth(kvtr("IN", "ease")) + 8) { addText(text, kvtr("IN", "ease"), sm, left + 4, top, kDim, DXFont::LEFT, DXFont::TOP); }
+    if (xo - xi > sm->getWidth(kvtr("HOLD", "ease")) + 12) { addText(text, kvtr("HOLD", "ease"), sm, (xi + xo) / 2, top, kDim, DXFont::HCENTER, DXFont::TOP); }
+    if (right - xo > sm->getWidth(kvtr("OUT", "ease")) + 8) { addText(text, kvtr("OUT", "ease"), sm, right - 4, top, kDim, DXFont::RIGHT, DXFont::TOP); }
+    if (mi.loop) { addText(text, kvtr("LOOP"), sm, rc.mRight - 8, rc.mTop - 6, acc, DXFont::RIGHT, DXFont::TOP); }
 
     if (active && started)
     {
@@ -363,15 +369,15 @@ void KVAnimView::Impl::drawTimeline(const LLRect& rc, const MotionInfo& mi)
         if (mi.loop) { el = std::fmod(el, mi.duration); }
         el = std::min(el, mi.duration);
         const S32 px = left + (S32)((F32)span_x * el / mi.duration);
-        dx_line_2d(px, top + 6, px, bottom, LLColor4(1.f, 1.f, 1.f, 0.95f));
-        dx_line_2d(px + 1, top + 6, px + 1, bottom, LLColor4(1.f, 1.f, 1.f, 0.6f));
-        gDX.begin(LLRender::TRIANGLES);
-        gDX.color4f(1.f, 1.f, 1.f, 1.f);
+        dx_line_2d(px, top + 6, px, bottom, kvpalette::veil(0.95f));
+        dx_line_2d(px + 1, top + 6, px + 1, bottom, kvpalette::veil(0.6f));
+        gDX.begin(DXRender::TRIANGLES);
+        gDX.color4fv(kvpalette::veil(1.f).mV);
         gDX.vertex2f((F32)px - 4.f, (F32)top + 8.f);
         gDX.vertex2f((F32)px + 5.f, (F32)top + 8.f);
         gDX.vertex2f((F32)px + 0.5f, (F32)top + 1.f);
         gDX.end();
-        addText(text, llformat("%.2f / %.2f s", el, mi.duration), sm, rc.mRight - (mi.loop ? std::max(48, sm->getWidth(kvtr("LOOP")) + 18) : 8), rc.mTop - 6, kText, LLFontDX::RIGHT, LLFontDX::TOP);
+        addText(text, llformat("%.2f / %.2f s", el, mi.duration), sm, rc.mRight - (mi.loop ? std::max(48, sm->getWidth(kvtr("LOOP")) + 18) : 8), rc.mTop - 6, kText, DXFont::RIGHT, DXFont::TOP);
     }
 }
 
@@ -394,11 +400,11 @@ void KVAnimView::Impl::syncDescription(S32 top, S32 left, S32 right)
 void KVAnimView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* big = LLFontDX::getFontSansSerif();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* big = DXFont::getFontSansSerif();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -429,7 +435,7 @@ void KVAnimView::draw()
     const bool can_world = inworld && inworld->getEnabled() && mi.ready;
     const bool can_local = locally && locally->getEnabled() && mi.ready;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -439,7 +445,7 @@ void KVAnimView::draw()
     // ---- header: the S24 mark, the type chip, DISP ----
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("ANIMATION"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("ANIMATION")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         const S32 dw = sm->getWidth(disp) + 16;
         const LLRect dispRect(m.W - pad - dw, y - 2, m.W - pad, y - h + 2);
@@ -455,11 +461,11 @@ void KVAnimView::draw()
     {
         const S32 h = m.headRow();
         const std::string name = it ? it->getName() : kvtr("Animation");
-        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         y -= h + 8;
     }
     // ---- description ----
-    addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, DXFont::LEFT, DXFont::TOP);
     y -= m.lh + 3;
     m.syncDescription(y, pad, m.W - pad);
     y -= m.fieldHeight() + 8;
@@ -478,8 +484,8 @@ void KVAnimView::draw()
     }
 
     // ---- the numbers of the motion ----
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_line_2d(pad, y + 5, m.W - pad, y + 5, LLColor4(1.f, 1.f, 1.f, 0.10f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_line_2d(pad, y + 5, m.W - pad, y + 5, kvpalette::veil(0.10f));
     {
         const S32 th = m.tileHeight();
         const S32 gap = 6;
@@ -498,7 +504,7 @@ void KVAnimView::draw()
     // ---- state line ----
     {
         const S32 h = m.footHeight();
-        dx_line_2d(0, y, m.W, y, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        dx_line_2d(0, y, m.W, y, kvpalette::veil(0.10f));
         std::string line;
         LLColor4 dot = kGood;
         if (!mi.ready) { line = kvtr("Fetching the animation, play unlocks when it is ready"); dot = kWarn; }
@@ -506,7 +512,7 @@ void KVAnimView::draw()
         else if (local_on) { line = kvtr("Only you can see this animation"); dot = m.colA; }
         else { line = kvtr("Motion loaded"); }
         fillCircle(pad + 4.f, (F32)(y - h / 2), 3.5f, dot);
-        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, y - h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, y - h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -525,7 +531,7 @@ void KVAnimView::Impl::press(const Hit& h)
     case H_LOCAL: if (fl) { fl->play(LLSD("Locally")); } break;
     case H_WORLD: if (fl) { fl->play(LLSD("Inworld")); } break;
     case H_THEME:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     default: break;
     }

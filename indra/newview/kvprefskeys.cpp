@@ -26,15 +26,14 @@
 #include "llviewerprecompiledheaders.h"
 #include "kvlang.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvprefskeysdata.h"
 #include "kvprefspage.h"
 #include "kvuidraw.h"
 #include "llfloater.h"
-#include "llfloaterpreference.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llkeyconflict.h"
 #include "lllocalcliprect.h"
 #include "llnotificationsutil.h"
@@ -63,10 +62,10 @@ namespace
     const kvtheme::Themed kBg(0.024f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.071f, 0.125f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     constexpr S32 kPad = 14;
     constexpr S32 kGap = 10;
@@ -130,7 +129,7 @@ namespace
         return s;
     }
 
-    std::vector<std::string> wrapWords(const LLFontDX* font, const std::string& text, S32 max_w)
+    std::vector<std::string> wrapWords(const DXFont* font, const std::string& text, S32 max_w)
     {
         return kvui::wrapUtf8(font, text, max_w);
     }
@@ -305,7 +304,7 @@ bool KVKeysView::differs(S32 m, const std::string& name)
 // the keyboard map at its smallest key size, or the row of modes, whichever is wider
 S32 KVKeysView::minWidth() const
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 modes = 0;
     for (S32 m = 0; m < kModeCount; ++m) { modes += sm->getWidth(kvtr(kModes[m].title)) + 22 + 4; }
     return std::max(2 * kPad + 8 + 2 * kPad + 15 * 4 + 16 * 30, 2 * kPad + 8 + modes);
@@ -503,9 +502,12 @@ void KVKeysView::addHit(const LLRect& r, S32 kind, S32 a, S32 b)
 
 void KVKeysView::chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint)
 {
-    dx_rect_2d(r, on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on || hover ? withAlpha(tint, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, tint, true, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on || hover ? withAlpha(tint, 0.85f) : kvpalette::veil(0.14f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // a small counter-clockwise arrow: "back to the default"
@@ -538,7 +540,7 @@ S32 KVKeysView::mapHeight(S32 w) const
 // the keyboard: every key that does something in this mode lights in the colour of its function
 void KVKeysView::drawMap(S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 unit = mapUnit(w);
     const S32 gap = 4;
     const MASK want = (mLayer[0] ? MASK_SHIFT : 0) | (mLayer[1] ? MASK_CONTROL : 0) | (mLayer[2] ? MASK_ALT : 0);
@@ -571,14 +573,14 @@ void KVKeysView::drawMap(S32 x, S32 y, S32 w)
         if (lit)
         {
             fillChamfer(r, 4, withAlpha(col, pulse ? 0.65f : 0.38f), withAlpha(col, pulse ? 0.4f : 0.18f));
-            outlineChamfer(r, 4, withAlpha(mix(col, LLColor4(1.f, 1.f, 1.f, 1.f), 0.4f), pulse ? 1.f : 0.8f));
+            outlineChamfer(r, 4, withAlpha(mix(col, kvpalette::veil(1.f), 0.4f), pulse ? 1.f : 0.8f));
         }
         else
         {
-            fillChamfer(r, 4, LLColor4(1.f, 1.f, 1.f, 0.05f), LLColor4(1.f, 1.f, 1.f, 0.02f));
-            outlineChamfer(r, 4, LLColor4(1.f, 1.f, 1.f, 0.12f));
+            fillChamfer(r, 4, kvpalette::veil(0.05f), kvpalette::veil(0.02f));
+            outlineChamfer(r, 4, kvpalette::veil(0.12f));
         }
-        addText(mText, fitText(sm, cap.label, cw - 4), sm, cx + cw / 2, cy - unit / 2, lit ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, cap.label, cw - 4), sm, cx + cw / 2, cy - unit / 2, lit ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
         if (lit && over(r))
         {
             for (S32 c : bound) { tip += (tip.empty() ? "" : ", ") + std::string(kvtr(kvkeys::kCmds[c].label)); }
@@ -591,8 +593,8 @@ void KVKeysView::drawMap(S32 x, S32 y, S32 w)
 // the cards of actions, by function
 S32 KVKeysView::drawCommands(S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 row_h = mLh + 14;
     const S32 cols = std::clamp((w + kGap) / (kMinCard + kGap), 1, 3);
     const S32 unit = (w - (cols - 1) * kGap) / cols;
@@ -626,7 +628,7 @@ S32 KVKeysView::drawCommands(S32 x, S32 y, S32 w)
     }
     if (plans.empty())
     {
-        addText(mText, kvtr("No action or key matches the search."), LLFontDX::getFontSansSerifBig(), x + w / 2, y - 40, kMute, LLFontDX::HCENTER);
+        addText(mText, kvtr("No action or key matches the search."), DXFont::getFontSansSerifBig(), x + w / 2, y - 40, kMute, DXFont::HCENTER);
         return 90;
     }
 
@@ -638,10 +640,10 @@ S32 KVKeysView::drawCommands(S32 x, S32 y, S32 w)
         const kvkeys::Group& grp = kvkeys::kGroups[p.group];
         const LLColor4 tint = fromRgb(grp.color);
         const LLRect r(cx, cy, cx + unit, cy - p.h);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillChamfer(r, 6, mix(kGlass, tint, 0.09f), mix(kGlass, tint, 0.04f));
         outlineChamfer(r, 6, withAlpha(tint, 0.26f));
-        addText(mText, kvtr(grp.title), bold, cx + kPad, cy - 8, mix(tint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
+        addText(mText, kvtr(grp.title), bold, cx + kPad, cy - 8, mix(tint, kvpalette::veil(1.f), 0.45f));
         S32 ry = cy - 8 - (mBh + 8);
         for (S32 c : p.cmds)
         {
@@ -659,7 +661,7 @@ S32 KVKeysView::drawCommands(S32 x, S32 y, S32 w)
             if (custom && assignable)
             {
                 const LLRect ir(right - 14, mid + 8, right + 2, mid - 8);
-                dx_rect_2d(ir, over(ir) ? LLColor4(1.f, 1.f, 1.f, 0.1f) : LLColor4(0.f, 0.f, 0.f, 0.f), true);
+                dx_rect_2d(ir, over(ir) ? kvpalette::veil(0.1f) : LLColor4(0.f, 0.f, 0.f, 0.f), true);
                 resetIcon(right - 6, mid, over(ir));
                 addHit(ir, H_RESET, c);
                 right -= 20;
@@ -684,13 +686,13 @@ S32 KVKeysView::drawCommands(S32 x, S32 y, S32 w)
                 const LLRect cr(right - cw, mid + (mLh + 8) / 2, right, mid - (mLh + 8) / 2);
                 const bool editing = !mEditCmd.empty() && mEditCmd == name && mEditSlot == it->first && mEditMode == mMode;
                 const bool hv = over(cr) && assignable;
-                if (add) { dx_rect_2d(cr, hv ? withAlpha(mA, 0.2f) : LLColor4(0.f, 0.f, 0.f, 0.f), true); dx_rect_2d(cr, LLColor4(1.f, 1.f, 1.f, hv ? 0.4f : 0.16f), false); }
-                else { fillChamfer(cr, 3, hv ? withAlpha(mA, 0.3f) : LLColor4(1.f, 1.f, 1.f, 0.10f), hv ? withAlpha(mA, 0.12f) : LLColor4(1.f, 1.f, 1.f, 0.04f)); outlineChamfer(cr, 3, editing ? kWarn : LLColor4(1.f, 1.f, 1.f, hv ? 0.5f : 0.24f)); }
-                addText(mText, editing ? kvtr("Press a key") : it->second, sm, (cr.mLeft + cr.mRight) / 2, mid, assignable ? (add ? kMute : kText) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                if (add) { dx_rect_2d(cr, hv ? withAlpha(mA, 0.2f) : LLColor4(0.f, 0.f, 0.f, 0.f), true); dx_rect_2d(cr, kvpalette::veil(hv ? 0.4f : 0.16f), false); }
+                else { fillChamfer(cr, 3, hv ? withAlpha(mA, 0.3f) : kvpalette::veil(0.10f), hv ? withAlpha(mA, 0.12f) : kvpalette::veil(0.04f)); outlineChamfer(cr, 3, editing ? kWarn : kvpalette::veil(hv ? 0.5f : 0.24f)); }
+                addText(mText, editing ? kvtr("Press a key") : it->second, sm, (cr.mLeft + cr.mRight) / 2, mid, assignable ? (add ? kMute : kText) : kMute, DXFont::HCENTER, DXFont::VCENTER);
                 if (assignable) { addHit(cr, H_SLOT, c, it->first); }
                 right -= cw + 4;
             }
-            addText(mText, fitText(sm, kvtr(kvkeys::kCmds[c].label), right - (cx + 20)), sm, cx + 18, mid, assignable ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, fitText(sm, kvtr(kvkeys::kCmds[c].label), right - (cx + 20)), sm, cx + 18, mid, assignable ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
             ry -= row_h;
         }
     };
@@ -721,10 +723,10 @@ S32 KVKeysView::drawCommands(S32 x, S32 y, S32 w)
 
 void KVKeysView::draw()
 {
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    themeColors(kvui::windowTheme(this), mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     mLh = std::max(sm->getLineHeight(), 10);
-    mBh = LLFontDX::getFontSansSerifBold()->getLineHeight();
+    mBh = DXFont::getFontSansSerifBold()->getLineHeight();
     ensureLoaded(mMode);
 
     const LLRect rect = getLocalRect();
@@ -732,7 +734,7 @@ void KVKeysView::draw()
     const S32 H = rect.getHeight();
     mHits.clear();
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     const S32 x = kPad;
@@ -772,7 +774,7 @@ void KVKeysView::draw()
             addHit(r, H_LAYER, k);
             right -= cw + 4;
         }
-        if (right - 6 - sm->getWidth(kvtr("Show keys with")) > cx + 8) { addText(mText, kvtr("Show keys with"), sm, right - 6, y - ch / 2, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER); }
+        if (right - 6 - sm->getWidth(kvtr("Show keys with")) > cx + 8) { addText(mText, kvtr("Show keys with"), sm, right - 6, y - ch / 2, kMute, DXFont::RIGHT, DXFont::VCENTER); }
         y -= ch + 8;
     }
     if (!mNotice.empty())
@@ -781,7 +783,7 @@ void KVKeysView::draw()
         const LLRect r(x, y, x + w, y - nh);
         dx_rect_2d(r, withAlpha(kWarn, 0.10f), true);
         dx_rect_2d(r, withAlpha(kWarn, 0.5f), false);
-        addText(mText, fitText(sm, mNotice, w - 90), sm, x + 10, y - nh / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, mNotice, w - 90), sm, x + 10, y - nh / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         if (!mUndo.empty())
         {
             const S32 uw = sm->getWidth(kvtr("Undo")) + 20;
@@ -815,7 +817,7 @@ void KVKeysView::draw()
         const S32 legend_h = legend_lines * (mLh + 6) + 6;
         const S32 total = 8 + title_h + map_h + legend_h + 4;
         const LLRect card(x, y, x + w, y - total);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const LLColor4 tint = fromRgb(0xFFB454);
         fillChamfer(card, 6, mix(kGlass, tint, 0.07f), mix(kGlass, tint, 0.03f));
         outlineChamfer(card, 6, withAlpha(tint, 0.24f));
@@ -825,8 +827,8 @@ void KVKeysView::draw()
         if (mLayer[2]) { layers += (layers.empty() ? "" : "+") + std::string("Alt"); }
         if (mLayer[0]) { layers += (layers.empty() ? "" : "+") + std::string("Shift"); }
         if (!layers.empty()) { sub = kvtrf("[MODE], with [KEYS]", { { "[MODE]", sub }, { "[KEYS]", layers } }); }
-        addText(mText, kvtr("Keyboard map"), LLFontDX::getFontSansSerifBold(), x + kPad, y - 8, mix(tint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
-        addText(mText, sub, sm, x + w - kPad, y - 8, kMute, LLFontDX::RIGHT);
+        addText(mText, kvtr("Keyboard map"), DXFont::getFontSansSerifBold(), x + kPad, y - 8, mix(tint, kvpalette::veil(1.f), 0.45f));
+        addText(mText, sub, sm, x + w - kPad, y - 8, kMute, DXFont::RIGHT);
         drawMap(x, y - 8 - title_h, w);
         {
             S32 lx = x + kPad;
@@ -853,8 +855,8 @@ void KVKeysView::draw()
         {
             const std::string head = kvtr("Keys as controller buttons") + (mFoldOpen ? "  -" : "  +");
             const LLRect fr(x, y, x + w, y - (mLh + 12));
-            addText(mText, head, LLFontDX::getFontSansSerifBold(), x + 4, y - (mLh + 12) / 2, over(fr) ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-            addText(mText, "scripts that read a game controller can be sent a key press as a button", sm, x + w, y - (mLh + 12) / 2, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(mText, head, DXFont::getFontSansSerifBold(), x + 4, y - (mLh + 12) / 2, over(fr) ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
+            addText(mText, "scripts that read a game controller can be sent a key press as a button", sm, x + w, y - (mLh + 12) / 2, kMute, DXFont::RIGHT, DXFont::VCENTER);
             addHit(fr, H_FOLD);
             y -= mLh + 16;
             if (mFoldOpen)
@@ -869,12 +871,12 @@ void KVKeysView::draw()
                     const S32 cx = x + col * cw;
                     const S32 cy = y - rowi * (mLh + 12);
                     const LLRect cr(cx + 70, cy - 2, cx + cw - 8, cy - mLh - 10);
-                    addText(mText, kvtrf("Button [NUMBER]", { { "[NUMBER]", llformat("%d", n) } }), sm, cx + 6, cy - (mLh + 12) / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                    addText(mText, kvtrf("Button [NUMBER]", { { "[NUMBER]", llformat("%d", n) } }), sm, cx + 6, cy - (mLh + 12) / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
                     const std::string s = h.getControl(name, 0).isEmpty() ? std::string("+") : h.getControlString(name, 0);
                     const bool hv = over(cr);
-                    fillChamfer(cr, 3, hv ? withAlpha(mA, 0.3f) : LLColor4(1.f, 1.f, 1.f, 0.08f), LLColor4(1.f, 1.f, 1.f, 0.03f));
-                    outlineChamfer(cr, 3, LLColor4(1.f, 1.f, 1.f, hv ? 0.5f : 0.2f));
-                    addText(mText, s, sm, (cr.mLeft + cr.mRight) / 2, (cr.mTop + cr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                    fillChamfer(cr, 3, hv ? withAlpha(mA, 0.3f) : kvpalette::veil(0.08f), kvpalette::veil(0.03f));
+                    outlineChamfer(cr, 3, kvpalette::veil(hv ? 0.5f : 0.2f));
+                    addText(mText, s, sm, (cr.mLeft + cr.mRight) / 2, (cr.mTop + cr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
                     // these have no entry in the table of actions; the first of them stands for all
                     addHit(cr, H_SLOT, -1 - n, 0);
                 }
@@ -894,13 +896,13 @@ void KVKeysView::draw()
 
     if (mContentH > H)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const S32 track_h = H - 8;
         const S32 thumb_h = std::max(24, track_h * H / mContentH);
         const S32 max_scroll = std::max(1, mContentH - H);
         const S32 thumb_top = H - 4 - (track_h - thumb_h) * mScroll / max_scroll;
         const LLRect track(W - 9, H - 4, W - 1, 4);
-        dx_rect_2d(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), withAlpha(mA, over(track) || mDragging ? 0.8f : 0.5f), true);
+        kvui::scrollThumb(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), mA, over(track) || mDragging);
         addHit(track, H_SCROLL);
     }
     LLView::draw();

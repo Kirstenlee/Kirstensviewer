@@ -26,11 +26,11 @@
 #pragma once
 
 #include "kvuidraw.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llviewercontrol.h"
 #include "lltimer.h"
 #include "llui.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 #include <map>
 
@@ -44,35 +44,35 @@ namespace kvgame
 {
     using namespace kvui;
 
-    const LLColor4 kInk(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kPanel(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    static const kvtheme::Themed kInk(0.016f, 0.027f, 0.047f, 1.f);
+    static const kvtheme::Themed kPanel(0.039f, 0.067f, 0.110f, 1.f);
+    static const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    static const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    static const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    static const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    static const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    static const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     // the DISP colours: a is the accent every glow and edge uses
-    inline void accents(LLColor4& a, LLColor4& b)
+    inline void accents(const LLView* view, LLColor4& a, LLColor4& b)
     {
-        themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
+        themeColors(windowTheme(view), a, b);
     }
 
-    inline std::string dispLabel()
+    inline std::string dispLabel(const LLView* view)
     {
-        return std::string("DISP: ") + themeName(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1));
+        return std::string("DISP: ") + themeName(windowTheme(view));
     }
 
-    inline void cycleTheme()
+    inline void cycleTheme(const LLView* view)
     {
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        nextWindowTheme(view);
     }
 
     // a flat triangle
     inline void tri(F32 x1, F32 y1, F32 x2, F32 y2, F32 x3, F32 y3, const LLColor4& c)
     {
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(c.mV);
         gDX.vertex2f(x1, y1);
         gDX.vertex2f(x2, y2);
@@ -83,11 +83,11 @@ namespace kvgame
     // ---- the baize: the colour as felt, with a fine grid, scanlines and a lit rim ----
     inline void drawBaize(const LLRect& r, const LLColor4& accent)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillChamfer(r, 0, mix(kInk, accent, 0.20f), mix(kInk, accent, 0.06f));
         for (S32 y = r.mBottom + 2; y < r.mTop; y += 3)
         {
-            dx_line_2d(r.mLeft, y, r.mRight, y, LLColor4(1.f, 1.f, 1.f, 0.025f));
+            dx_line_2d(r.mLeft, y, r.mRight, y, kvpalette::veil(0.025f));
         }
         const LLColor4 grid = withAlpha(accent, 0.07f);
         for (S32 x = r.mLeft + 24; x < r.mRight; x += 24) { dx_line_2d(x, r.mTop, x, r.mBottom, grid); }
@@ -118,48 +118,51 @@ namespace kvgame
     // a number that glows: a small label over it
     inline void drawLed(TextList& text, const LLRect& r, const std::string& label, const std::string& value, const LLColor4& accent, bool warn = false)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillChamfer(r, 5, kvtheme::themed(LLColor4(0.008f, 0.024f, 0.043f, 1.f)), kvtheme::themed(LLColor4(0.012f, 0.031f, 0.051f, 1.f)));
         outlineChamfer(r, 5, withAlpha(warn ? kWarn : accent, 0.45f));
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         // the biggest font whose line fits under the label: a number too tall for its box ran over the label
-        LLFontDX* const fonts[] = { LLFontDX::getFontSansSerifBig(), LLFontDX::getFontSansSerifMedium(), LLFontDX::getFontSansSerif(), sm };
+        DXFont* const fonts[] = { DXFont::getFontSansSerifBig(), DXFont::getFontSansSerifMedium(), DXFont::getFontSansSerif(), sm };
         const S32 room = r.getHeight() - sm->getLineHeight() - 6;
-        LLFontDX* big = sm;
-        for (LLFontDX* f : fonts) { if (f->getLineHeight() <= room) { big = f; break; } }
+        DXFont* big = sm;
+        for (DXFont* f : fonts) { if (f->getLineHeight() <= room) { big = f; break; } }
         const LLColor4 col = warn ? kWarn : accent;
         addText(text, label, sm, r.mLeft + 9, r.mTop - 3, kMute);
         const S32 x = r.mLeft + 9;
         const S32 y = r.mBottom + 3;
-        addText(text, value, big, x - 1, y, withAlpha(col, 0.25f), LLFontDX::LEFT, LLFontDX::BOTTOM);
-        addText(text, value, big, x + 1, y, withAlpha(col, 0.25f), LLFontDX::LEFT, LLFontDX::BOTTOM);
-        addText(text, value, big, x, y, col, LLFontDX::LEFT, LLFontDX::BOTTOM);
+        addText(text, value, big, x - 1, y, withAlpha(col, 0.25f), DXFont::LEFT, DXFont::BOTTOM);
+        addText(text, value, big, x + 1, y, withAlpha(col, 0.25f), DXFont::LEFT, DXFont::BOTTOM);
+        addText(text, value, big, x, y, col, DXFont::LEFT, DXFont::BOTTOM);
     }
 
     // a button with cut corners; the caller keeps the hit rectangle
     inline void drawCutButton(TextList& text, const LLRect& r, const std::string& label, const LLColor4& accent, bool enabled, bool hover, bool down)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const F32 a = !enabled ? 0.05f : (down ? 0.60f : (hover ? 0.30f : 0.12f));
-        fillChamfer(r, 5, withAlpha(accent, a), withAlpha(accent, a * 0.6f));
-        outlineChamfer(r, 5, withAlpha(accent, !enabled ? 0.2f : (hover || down ? 1.f : 0.55f)));
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-        addText(text, fitText(sm, label, r.getWidth() - 8), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        if (!kvui::plate(r, accent, enabled, hover, down, false, false))
+        {
+            fillChamfer(r, 5, withAlpha(accent, a), withAlpha(accent, a * 0.6f));
+            outlineChamfer(r, 5, withAlpha(accent, !enabled ? 0.2f : (hover || down ? 1.f : 0.55f)));
+        }
+        DXFont* sm = DXFont::getFontSansSerifSmall();
+        addText(text, fitText(sm, label, r.getWidth() - 8), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
 
     // the terminal line: "> message" with a block cursor that blinks
     inline void drawTerminal(TextList& text, const LLRect& r, const std::string& message, const LLColor4& accent)
     {
-        LLFontDX* mono = LLFontDX::getFontMonospace();
+        DXFont* mono = DXFont::getFontMonospace();
         const std::string line = fitText(mono, "> " + message, r.getWidth() - 14);
         const S32 y = (r.mTop + r.mBottom) / 2;
-        addText(text, line, mono, r.mLeft + 2, y, withAlpha(accent, 0.25f), LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(text, line, mono, r.mLeft + 3, y, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, line, mono, r.mLeft + 2, y, withAlpha(accent, 0.25f), DXFont::LEFT, DXFont::VCENTER);
+        addText(text, line, mono, r.mLeft + 3, y, accent, DXFont::LEFT, DXFont::VCENTER);
         if (std::fmod(LLTimer::getElapsedSeconds(), 1.0) < 0.5)
         {
             const S32 cx = r.mLeft + 6 + mono->getWidth(line);
             const S32 ch = mono->getLineHeight() - 4;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(LLRect(cx, y + ch / 2, cx + 7, y - ch / 2), accent, true);
         }
     }
@@ -167,7 +170,7 @@ namespace kvgame
     // ---- suits: 0 spades, 1 hearts, 2 diamonds, 3 clubs; s is the half height ----
     inline void drawSuit(S32 suit, F32 cx, F32 cy, F32 s, const LLColor4& c)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         switch (suit)
         {
         case 1:    // heart
@@ -204,12 +207,12 @@ namespace kvgame
     }
 
     // ---- the original card art (skin textures cards/AS.png ... Back.png, empty_slot.png), 60 x 88 ----
-    inline LLUIImagePtr uiImage(const std::string& name)
+    inline DXUIImagePtr uiImage(const std::string& name)
     {
-        static std::map<std::string, LLUIImagePtr> cache;
+        static std::map<std::string, DXUIImagePtr> cache;
         auto it = cache.find(name);
         if (it != cache.end() && it->second.notNull()) { return it->second; }
-        LLUIImagePtr img = LLUI::getUIImage(name);
+        DXUIImagePtr img = LLUI::getUIImage(name);
         cache[name] = img;
         return img;
     }
@@ -223,53 +226,53 @@ namespace kvgame
 
     inline void drawImageIn(const LLRect& r, const std::string& name)
     {
-        LLUIImagePtr img = uiImage(name);
+        DXUIImagePtr img = uiImage(name);
         if (img.notNull()) { img->draw(r.mLeft, r.mBottom, r.getWidth(), r.getHeight()); }
     }
 
     // a face-up card from the original art; a lit edge when it is hovered or selected
     inline void drawCardImage(const LLRect& r, S32 rank, S32 suit, bool selected, bool hover)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         drawImageIn(r, cardImageName(rank, suit));
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         if (selected) { dx_rect_2d(LLRect(r.mLeft - 1, r.mTop + 1, r.mRight + 1, r.mBottom - 1), kWarn, false); dx_rect_2d(r, withAlpha(kWarn, 0.6f), false); }
         else if (hover) { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.8f), false); }
     }
 
     inline void drawCardBackImage(const LLRect& r)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         drawImageIn(r, "cards/Back.png");
     }
 
     inline void drawCardSlotImage(const LLRect& r, bool hover)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         drawImageIn(r, "cards/empty_slot.png");
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         if (hover) { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.5f), false); }
     }
 
     // ---- vector cards (kept for any window that wants them): the face, the back and the empty slot ----
     inline void drawCardFace(TextList& text, const LLRect& r, S32 rank, S32 suit, const LLColor4& accent, bool selected, bool hover)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillChamfer(r, 7, kvtheme::themed(LLColor4(0.063f, 0.106f, 0.172f, 1.f)), kvtheme::themed(LLColor4(0.039f, 0.071f, 0.125f, 1.f)));
         outlineChamfer(r, 7, selected ? kWarn : (hover ? LLColor4(1.f, 1.f, 1.f, 0.95f) : withAlpha(accent, 0.75f)));
         if (selected) { outlineChamfer(LLRect(r.mLeft - 1, r.mTop + 1, r.mRight + 1, r.mBottom - 1), 8, withAlpha(kWarn, 0.5f)); }
         const LLColor4 ink = suitIsRed(suit) ? LLColor4(1.f, 0.48f, 0.57f, 1.f) : LLColor4(0.87f, 0.90f, 0.96f, 1.f);
         const F32 w = (F32)r.getWidth();
-        LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+        DXFont* bold = DXFont::getFontSansSerifBold();
         addText(text, rankText(rank), bold, r.mLeft + 5, r.mTop - 4, ink);
         drawSuit(suit, (F32)r.mLeft + 11.f, (F32)r.mTop - 5.f - (F32)bold->getLineHeight() - 6.f, w * 0.095f, ink);
         drawSuit(suit, (F32)(r.mLeft + r.mRight) / 2.f, (F32)(r.mTop + r.mBottom) / 2.f - 4.f, w * 0.22f, ink);
-        addText(text, rankText(rank), bold, r.mRight - 5, r.mBottom + 4, ink, LLFontDX::RIGHT, LLFontDX::BOTTOM);
+        addText(text, rankText(rank), bold, r.mRight - 5, r.mBottom + 4, ink, DXFont::RIGHT, DXFont::BOTTOM);
     }
 
     inline void drawCardBack(const LLRect& r, const LLColor4& accent)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillChamfer(r, 7, mix(kvtheme::themed(LLColor4(0.055f, 0.098f, 0.168f, 1.f)), accent, 0.10f), kvtheme::themed(LLColor4(0.031f, 0.063f, 0.110f, 1.f)));
         outlineChamfer(r, 7, withAlpha(accent, 0.75f));
         const LLRect in(r.mLeft + 7, r.mTop - 7, r.mRight - 7, r.mBottom + 7);
@@ -291,7 +294,7 @@ namespace kvgame
     // an empty place for a card: a dashed outline, and a faint suit (0 to 3), a recycle ring (-2) or nothing (-1)
     inline void drawEmptySlot(const LLRect& r, const LLColor4& accent, S32 hint, bool hover)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillChamfer(r, 7, LLColor4(0.f, 0.f, 0.f, 0.18f), LLColor4(0.f, 0.f, 0.f, 0.18f));
         const LLColor4 c = withAlpha(accent, hover ? 0.95f : 0.45f);
         auto dashes = [&](S32 x0, S32 y0, S32 x1, S32 y1)

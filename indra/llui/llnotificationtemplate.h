@@ -114,6 +114,9 @@ struct LLNotificationTemplate
 								cancel_text,
 								help_text,
 								ignore_text;
+		// [S24] the role of the yes and no buttons: "danger" or "caution"
+		Optional<std::string>	yes_role,
+								no_role;
 
 		TemplateRef()
 		:	name("name"),
@@ -121,7 +124,9 @@ struct LLNotificationTemplate
 			no_text("notext"),
 			cancel_text("canceltext"),
 			help_text("helptext"),
-			ignore_text("ignoretext")
+			ignore_text("ignoretext"),
+			yes_role("yesrole"),
+			no_role("norole")
 		{}
 	};
 

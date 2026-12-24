@@ -34,7 +34,7 @@
 
 #include "lluictrl.h"
 #include "llctrlselectioninterface.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llui.h"
 #include "llstring.h"   // LLWString
 #include "lleditmenuhandler.h"

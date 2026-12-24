@@ -30,9 +30,9 @@
 #include "v4color.h"
 #include "llui.h"
 #include "llinitparam.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
-class LLFontDX;
+class DXFont;
 
 class LLStyle : public LLRefCount
 {
@@ -40,14 +40,14 @@ public:
     struct Params : public LLInitParam::Block<Params>
     {
         Optional<bool>                  visible;
-        Optional<LLFontDX::ShadowType>  drop_shadow;
+        Optional<DXFont::ShadowType>  drop_shadow;
         Optional<LLUIColor>             color,
                                         readonly_color,
                                         selected_color,
                                         highlight_bg_color;
         Optional<F32>                   alpha;
-        Optional<const LLFontDX*>       font;
-        Optional<LLUIImage*>            image;
+        Optional<const DXFont*>       font;
+        Optional<DXUIImage*>            image;
         Optional<std::string>           link_href;
         Optional<bool>                  is_link;
         Optional<bool>                  draw_highlight_bg;
@@ -78,17 +78,17 @@ public:
     bool isVisible() const;
     void setVisible(bool is_visible);
 
-    LLFontDX::ShadowType getShadowType() const { return mDropShadow; }
+    DXFont::ShadowType getShadowType() const { return mDropShadow; }
 
-    void setFont(const LLFontDX* font);
-    const LLFontDX* getFont() const;
-    static const LLFontDX* getDefaultFont();
+    void setFont(const DXFont* font);
+    const DXFont* getFont() const;
+    static const DXFont* getDefaultFont();
 
     const std::string& getLinkHREF() const { return mLink; }
     void setLinkHREF(const std::string& href);
     bool isLink() const;
 
-    LLPointer<LLUIImage> getImage() const;
+    LLPointer<DXUIImage> getImage() const;
     void setImage(const LLUUID& src);
     void setImage(const std::string& name);
 
@@ -116,7 +116,7 @@ public:
     bool operator!=(const LLStyle& rhs) const { return !(*this == rhs); }
 
 public:
-    LLFontDX::ShadowType        mDropShadow;
+    DXFont::ShadowType        mDropShadow;
 
 protected:
     ~LLStyle() = default;
@@ -128,8 +128,8 @@ private:
     LLUIColor           mReadOnlyColor;
     LLUIColor           mSelectedColor;
     LLUIColor           mHighlightBgColor;
-    const LLFontDX*     mFont;
-    LLPointer<LLUIImage> mImagep;
+    const DXFont*     mFont;
+    LLPointer<DXUIImage> mImagep;
     F32                 mAlpha;
     bool                mVisible;
     bool                mIsLink;

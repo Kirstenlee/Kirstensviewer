@@ -24,39 +24,49 @@
  * $/LicenseInfo$
  */
 
+/**
+ * [S24] drawn drop-down
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 #include "llviewerprecompiledheaders.h"
 
 #include "llpanelpresetspulldown.h"
 
-#include "llviewercontrol.h"
-#include "llstatusbar.h"
-
-#include "llbutton.h"
-#include "lltabcontainer.h"
-#include "llfloater.h"
+#include "kvlang.h"
 #include "llfloaterkvprefs.h"
 #include "llfloaterreg.h"
 #include "llpresetsmanager.h"
-#include "llsliderctrl.h"
-#include "llscrolllistctrl.h"
 #include "lltrans.h"
+#include "llviewercontrol.h"
 
-///----------------------------------------------------------------------------
-/// Class LLPanelPresetsPulldown
-///----------------------------------------------------------------------------
-
-// Default constructor
+// [S24] XUI is the shell only; everything inside is drawn
 LLPanelPresetsPulldown::LLPanelPresetsPulldown()
+:   KVDropPanel(240)
 {
-    mHoverTimer.stop();
-
-    mCommitCallbackRegistrar.add("Presets.GoGraphicsPrefs", boost::bind(&LLPanelPresetsPulldown::onGraphicsButtonClick, this, _2));
-    mCommitCallbackRegistrar.add("Presets.GoAutofpsPrefs", boost::bind(&LLPanelPresetsPulldown::onAutofpsButtonClick, this, _2));
-    mCommitCallbackRegistrar.add("Presets.RowClick", boost::bind(&LLPanelPresetsPulldown::onRowClick, this, _2));
-
-    buildFromFile( "panel_presets_pulldown.xml");
+    buildFromFile("panel_presets_pulldown.xml");
 }
 
+// [LL] follow the preset list
 bool LLPanelPresetsPulldown::postBuild()
 {
     LLPresetsManager* presetsMgr = LLPresetsManager::getInstance();
@@ -69,88 +79,43 @@ bool LLPanelPresetsPulldown::postBuild()
     return LLPanelPulldown::postBuild();
 }
 
+// [S24] the names are read from disk here, not while drawing
 void LLPanelPresetsPulldown::populatePanel()
 {
     LLPresetsManager::getInstance()->loadPresetNamesFromDir(PRESETS_GRAPHIC, mPresetNames, DEFAULT_TOP);
-
-    LLScrollListCtrl* scroll = getChild<LLScrollListCtrl>("preset_list");
-
-    if (scroll && mPresetNames.begin() != mPresetNames.end())
-    {
-        scroll->clearRows();
-
-        std::string active_preset = gSavedSettings.getString("PresetGraphicActive");
-        if (active_preset == PRESETS_DEFAULT)
-        {
-            active_preset = LLTrans::getString(PRESETS_DEFAULT);
-        }
-
-        for (std::list<std::string>::const_iterator it = mPresetNames.begin(); it != mPresetNames.end(); ++it)
-        {
-            const std::string& name = *it;
-            LL_DEBUGS() << "adding '" << name << "'" << LL_ENDL;
-
-            LLSD row;
-            row["columns"][0]["column"] = "preset_name";
-            row["columns"][0]["value"] = name;
-
-            bool is_selected_preset = false;
-            if (name == active_preset)
-            {
-                row["columns"][1]["column"] = "icon";
-                row["columns"][1]["type"] = "icon";
-                row["columns"][1]["value"] = "Check_Mark";
-
-                is_selected_preset = true;
-            }
-
-            LLScrollListItem* new_item = scroll->addElement(row);
-            new_item->setSelected(is_selected_preset);
-        }
-    }
 }
 
-void LLPanelPresetsPulldown::onRowClick(const LLSD& user_data)
+// [S24] a row per preset, the one in force lit
+void LLPanelPresetsPulldown::layout()
 {
-    LLScrollListCtrl* scroll = getChild<LLScrollListCtrl>("preset_list");
+    header(kvtr("GRAPHICS PRESETS"));
 
-    if (scroll)
+    std::string active = gSavedSettings.getString("PresetGraphicActive");
+    if (active == PRESETS_DEFAULT)
     {
-        LLScrollListItem* item = scroll->getFirstSelected();
-        if (item)
-        {
-            std::string name = item->getColumn(1)->getValue().asString();
-
-            LL_DEBUGS() << "selected '" << name << "'" << LL_ENDL;
-            LLPresetsManager::getInstance()->loadPreset(PRESETS_GRAPHIC, name);
-
-            // Scroll grabbed focus, drop it to prevent selection of parent menu
-            setFocus(false);
-
-            setVisible(false);
-        }
-        else
-        {
-            LL_DEBUGS() << "none selected" << LL_ENDL;
-        }
+        active = LLTrans::getString(PRESETS_DEFAULT);
     }
-    else
+
+    const S32 max_rows = 10;
+    const S32 first = scrollFirst((S32)mPresetNames.size(), max_rows);
+    S32 row = 0;
+    for (const std::string& name : mPresetNames)
     {
-        LL_DEBUGS() << "no scroll" << LL_ENDL;
+        if (row >= first && row < first + max_rows)
+        {
+            listRow(name, name == active,
+                    [this, name]()
+                    {
+                        setVisible(false);
+                        LLPresetsManager::getInstance()->loadPreset(PRESETS_GRAPHIC, name);
+                    });
+        }
+        ++row;
     }
-}
 
-void LLPanelPresetsPulldown::onGraphicsButtonClick(const LLSD& user_data)
-{
-    // close the minicontrol, we're bringing up the big one
-    setVisible(false);
-
-    // S24 : the Graphics group of S24 Preferences
-    LLFloaterKVPrefs::openGroup("graphic");
-}
-
-void LLPanelPresetsPulldown::onAutofpsButtonClick(const LLSD& user_data)
-{
-    setVisible(false);
-    LLFloaterReg::showInstance("performance");
+    skip(4);
+    pills({ { kvtr("Preferences"), true, false,
+              [this]() { setVisible(false); LLFloaterKVPrefs::openGroup("graphic"); } },
+            { kvtr("S24 Tune-Up"), true, false,
+              [this]() { setVisible(false); LLFloaterReg::showInstance("performance"); } } });
 }

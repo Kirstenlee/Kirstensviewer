@@ -27,7 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "dxdrawpool.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llfasttimer.h"
 #include "llviewercontrol.h"
 
@@ -43,13 +43,12 @@
 #include "dxdrawpoolwater.h"
 #include "llface.h"
 #include "llviewerobjectlist.h" // For debug listing.
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "DXStateCache.h" // KRLV_TOUCHPOINT: @camtextures stencil tagging, see krlv/README.md
 #include "llspatialpartition.h"
 #include "llviewercamera.h"
 #include "dxdrawpoolwlsky.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llvoavatar.h"
 #include "llviewershadermgr.h"
 
@@ -535,7 +534,7 @@ void LLRenderPass::pushMaskBatches(U32 type, bool texture, bool batch_textures)
         {
         if (!have_last_cutoff || pparams->mAlphaMaskCutoff != last_cutoff)
         {
-            LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(pparams->mAlphaMaskCutoff);
+            DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(pparams->mAlphaMaskCutoff);
             last_cutoff = pparams->mAlphaMaskCutoff;
             have_last_cutoff = true;
         }
@@ -566,7 +565,7 @@ void LLRenderPass::pushRiggedMaskBatches(U32 type, bool texture, bool batch_text
         {
             if (!have_last_cutoff || pparams->mAlphaMaskCutoff != last_cutoff)
             {
-                LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(pparams->mAlphaMaskCutoff);
+                DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(pparams->mAlphaMaskCutoff);
                 last_cutoff = pparams->mAlphaMaskCutoff;
                 have_last_cutoff = true;
             }
@@ -589,7 +588,7 @@ void LLRenderPass::applyModelMatrix(const LLMatrix4* model_matrix)
     if (model_matrix != gDXLastMatrix)
     {
         gDXLastMatrix = model_matrix;
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.loadMatrix(gDXModelView);
         if (model_matrix)
         {
@@ -615,13 +614,13 @@ void LLRenderPass::pushBatch(LLDrawInfo& params, bool texture, bool batch_textur
     {
         if (batch_textures && params.mTextureList.size() > 1)
         {
-            // Mirrors llshadermgr.cpp's kIndexedTexRegisterBase and
+            // Mirrors DXShaderLibrary.cpp's kIndexedTexRegisterBase and
             // dxdrawpoolalpha.cpp's indexedTexRegisterBase() - keep all
             // three in lockstep. HLSL Texture2D tex0..texN-1 are fixed to
             // real t-registers at shader-compile time and shift to base t5
             // (not t0) whenever the bound shader also attaches
             // deferredUtil.hlsl (t0-t3).
-            LLHLSLShader* cur_shader = LLHLSLShader::sCurBoundShaderPtr;
+            DXShaderProgram* cur_shader = DXShaderProgram::sCurBoundShaderPtr;
             const S32 indexed_base = (cur_shader && (cur_shader->mFeatures.isDeferred || cur_shader->mFeatures.hasReflectionProbes)) ? 5 : 0;
             for (U32 i = 0; i < params.mTextureList.size(); ++i)
             {
@@ -639,25 +638,25 @@ void LLRenderPass::pushBatch(LLDrawInfo& params, bool texture, bool batch_textur
                 // effectively every shader routed through the generic pushBatch()) samples via
                 // diffuseLookup()'s tex0, which shifts to t5 whenever the shader also attaches
                 // deferredUtil.hlsl (isDeferred||hasReflectionProbes) - same indexed_base formula
-                // as the batched branch just above, mirrored in llshadermgr.cpp's
+                // as the batched branch just above, mirrored in DXShaderLibrary.cpp's
                 // kIndexedTexRegisterBase and dxdrawpoolalpha.cpp's indexedTexRegisterBase().
                 // Diffuse-only shaders (e.g. diffuseF.hlsl) have neither flag set, so this
                 // resolves to 0 for them.
-                LLHLSLShader* cur_shader = LLHLSLShader::sCurBoundShaderPtr;
+                DXShaderProgram* cur_shader = DXShaderProgram::sCurBoundShaderPtr;
                 const S32 indexed_base = (cur_shader && (cur_shader->mFeatures.isDeferred || cur_shader->mFeatures.hasReflectionProbes)) ? 5 : 0;
                 gDX.getTexUnit(indexed_base)->bindFast(params.mTexture);
                 if (params.mTextureMatrix)
                 {
                     tex_setup = true;
                     gDX.getTexUnit(indexed_base)->activate();
-                    gDX.matrixMode(LLRender::MM_TEXTURE);
+                    gDX.matrixMode(DXRender::MM_TEXTURE);
                     gDX.loadMatrix((F32*) params.mTextureMatrix->mMatrix);
                     gPipeline.mTextureMatrixOps++;
                 }
             }
             else
             {
-                gDX.getTexUnit(0)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
         }
     }
@@ -675,13 +674,13 @@ void LLRenderPass::pushBatch(LLDrawInfo& params, bool texture, bool batch_textur
     }
 
     params.mVertexBuffer->setBuffer();
-    params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+    params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
 
     if (tex_setup)
     {
-        gDX.matrixMode(LLRender::MM_TEXTURE0);
+        gDX.matrixMode(DXRender::MM_TEXTURE0);
         gDX.loadIdentity();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
     }
 }
 
@@ -696,7 +695,7 @@ void LLRenderPass::pushUntexturedBatch(LLDrawInfo& params)
     applyModelMatrix(params);
 
     params.mVertexBuffer->setBuffer();
-    params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+    params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
 }
 
 // static
@@ -724,7 +723,7 @@ bool LLRenderPass::uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo*
         return false;
     }
 
-    LLHLSLShader::sCurBoundShaderPtr->uniformMatrix3x4fv(LLViewerShaderMgr::AVATAR_MATRIX,
+    DXShaderProgram::sCurBoundShaderPtr->uniformMatrix3x4fv(LLViewerShaderMgr::AVATAR_MATRIX,
         count,
         false,
         (F32*)&(mpc.mGLMp[0]));
@@ -738,7 +737,7 @@ bool LLRenderPass::uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo*
 {
 
     llassert(skinInfo);
-    llassert(LLHLSLShader::sCurBoundShaderPtr);
+    llassert(DXShaderProgram::sCurBoundShaderPtr);
 
     if (!avatar || !skinInfo) // S24 : see the 2-arg overload
     {
@@ -759,7 +758,7 @@ bool LLRenderPass::uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo*
 
     if (!skipLastSkin)
     {
-        LLHLSLShader::sCurBoundShaderPtr->uniformMatrix3x4fv(LLViewerShaderMgr::AVATAR_MATRIX,
+        DXShaderProgram::sCurBoundShaderPtr->uniformMatrix3x4fv(LLViewerShaderMgr::AVATAR_MATRIX,
             count,
             false,
             (F32*)&(mpc.mGLMp[0]));
@@ -770,18 +769,18 @@ bool LLRenderPass::uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo*
 
 // Returns true if rendering should proceed
 //static
-bool LLRenderPass::uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo* skinInfo, const LLVOAvatar*& lastAvatar, U64& lastMeshId, const LLHLSLShader*& lastAvatarShader, bool& skipLastSkin)
+bool LLRenderPass::uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo* skinInfo, const LLVOAvatar*& lastAvatar, U64& lastMeshId, const DXShaderProgram*& lastAvatarShader, bool& skipLastSkin)
 {
 
     llassert(skinInfo);
-    llassert(LLHLSLShader::sCurBoundShaderPtr);
+    llassert(DXShaderProgram::sCurBoundShaderPtr);
 
     if (!avatar || !skinInfo) // S24 : see the 2-arg overload
     {
         return false;
     }
 
-    if (avatar == lastAvatar && skinInfo->mHash == lastMeshId && lastAvatarShader == LLHLSLShader::sCurBoundShaderPtr)
+    if (avatar == lastAvatar && skinInfo->mHash == lastMeshId && lastAvatarShader == DXShaderProgram::sCurBoundShaderPtr)
     {
         return !skipLastSkin;
     }
@@ -792,11 +791,11 @@ bool LLRenderPass::uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo*
     skipLastSkin = !bool(count);
     lastAvatar = avatar;
     lastMeshId = skinInfo->mHash;
-    lastAvatarShader = LLHLSLShader::sCurBoundShaderPtr;
+    lastAvatarShader = DXShaderProgram::sCurBoundShaderPtr;
 
     if (!skipLastSkin)
     {
-        LLHLSLShader::sCurBoundShaderPtr->uniformMatrix3x4fv(LLViewerShaderMgr::AVATAR_MATRIX,
+        DXShaderProgram::sCurBoundShaderPtr->uniformMatrix3x4fv(LLViewerShaderMgr::AVATAR_MATRIX,
             count,
             false,
             (F32*)&(mpc.mGLMp[0]));
@@ -810,7 +809,7 @@ void setup_texture_matrix(LLDrawInfo& params)
     if (params.mTextureMatrix)
     { //special case implementation of texture animation here because of special handling of textures for PBR batches
         gDX.getTexUnit(0)->activate();
-        gDX.matrixMode(LLRender::MM_TEXTURE);
+        gDX.matrixMode(DXRender::MM_TEXTURE);
         gDX.loadMatrix((F32*)params.mTextureMatrix->mMatrix);
         gPipeline.mTextureMatrixOps++;
     }
@@ -820,9 +819,9 @@ void teardown_texture_matrix(LLDrawInfo& params)
 {
     if (params.mTextureMatrix)
     {
-        gDX.matrixMode(LLRender::MM_TEXTURE0);
+        gDX.matrixMode(DXRender::MM_TEXTURE0);
         gDX.loadIdentity();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
     }
 }
 
@@ -896,7 +895,7 @@ void LLRenderPass::pushGLTFBatch(LLDrawInfo& params)
     }
 
     params.mVertexBuffer->setBuffer();
-    params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+    params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
 
     teardown_texture_matrix(params);
 }
@@ -918,7 +917,7 @@ void LLRenderPass::pushUntexturedGLTFBatch(LLDrawInfo& params)
     }
 
     params.mVertexBuffer->setBuffer();
-    params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+    params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
 }
 
 void LLRenderPass::pushRiggedGLTFBatches(U32 type, bool textured)

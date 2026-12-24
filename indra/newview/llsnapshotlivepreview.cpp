@@ -291,7 +291,7 @@ void LLSnapshotLivePreview::draw()
 		gDX.pushMatrix();
 		{
 			gDX.translatef((F32)rect.mLeft, (F32)rect.mBottom + TOP_PANEL_HEIGHT, 0.f);
-			gDX.begin(LLRender::TRIANGLES);
+			gDX.begin(DXRender::TRIANGLES);
 			{
 				gDX.texCoord2f(uv_width, uv_height);
 				gDX.vertex2i(rect.getWidth(), rect.getHeight());
@@ -358,8 +358,8 @@ void LLSnapshotLivePreview::draw()
 				S32 y1 = 0;
 				S32 y2 = gViewerWindow->getWindowHeightScaled() + TOP_PANEL_HEIGHT;
 
-				gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-				gDX.begin(LLRender::TRIANGLES);
+				gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+				gDX.begin(DXRender::TRIANGLES);
 				{
 					gDX.color4f(1.f, 1.f, 1.f, 0.f);
 					gDX.vertex2i(x1, y1);
@@ -425,7 +425,7 @@ void LLSnapshotLivePreview::draw()
 				LLRect& rect = mImageRect[old_image_index];
 				gDX.translatef((F32)rect.mLeft, (F32)rect.mBottom - ll_round(getRect().getHeight() * 2.f * (fall_interp * fall_interp)), 0.f);
 				gDX.rotatef(-45.f * fall_interp, 0.f, 0.f, 1.f);
-				gDX.begin(LLRender::TRIANGLES);
+				gDX.begin(DXRender::TRIANGLES);
 				{
 					gDX.texCoord2f(uv_width, uv_height);
 					gDX.vertex2i(rect.getWidth(), rect.getHeight());
@@ -487,10 +487,10 @@ void LLSnapshotLivePreview::drawGuides(S32 left, S32 bottom, S32 width, S32 heig
 	LLColor4 col_soft = col;
 	col_soft.mV[VW] *= 0.5f;
 
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
 	// S24: bind UI shader for 2D line/rect drawing; restore caller's shader afterward
-	LLHLSLShader* prev_shader = LLHLSLShader::sCurBoundShaderPtr;
+	DXShaderProgram* prev_shader = DXShaderProgram::sCurBoundShaderPtr;
 	gUIProgram.bind();
 
 	// Rule of thirds
@@ -939,8 +939,8 @@ void LLSnapshotLivePreview::prepareFreezeFrame()
 		mViewerImage[mCurImageIndex] = LLViewerTextureManager::getLocalTexture(scaled.get(), false);
 		LLPointer<LLViewerTexture> curr_preview_image = mViewerImage[mCurImageIndex];
 		gDX.getTexUnit(0)->bind(curr_preview_image);
-		curr_preview_image->setFilteringOption(getSnapshotType() == LLSnapshotModel::SNAPSHOT_TEXTURE ? LLTexUnit::TFO_ANISOTROPIC : LLTexUnit::TFO_POINT);
-		curr_preview_image->setAddressMode(LLTexUnit::TAM_CLAMP);
+		curr_preview_image->setFilteringOption(getSnapshotType() == LLSnapshotModel::SNAPSHOT_TEXTURE ? DXTexUnit::TFO_ANISOTROPIC : DXTexUnit::TFO_POINT);
+		curr_preview_image->setAddressMode(DXTexUnit::TAM_CLAMP);
 
 		if (gSavedSettings.getBOOL("UseFreezeFrame") && mAllowFullScreenPreview)
 		{

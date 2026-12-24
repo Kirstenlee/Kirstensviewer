@@ -235,7 +235,6 @@ public:
     void updateFolderLabel(const LLUUID& folder_id);
 
     // DEBUG ONLY:
-    static void dumpSelectionInformation(void* user_data);
 
     void openSelected();
     void unSelectAll();

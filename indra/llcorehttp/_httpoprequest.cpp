@@ -28,6 +28,8 @@
 
 #include <cstdio>
 #include <algorithm>
+#include <charconv>
+#include <climits>
 
 #include "httpcommon.h"
 #include "httphandler.h"
@@ -140,6 +142,10 @@ namespace LLCore
 		mReplyLength(0),
 		mReplyFullLength(0),
 		mReplyHeaders(),
+		mReplyRetryAfter(0),
+		mSizeDownload(0.0),
+		mTotalTime(0.0),
+		mSpeedDownload(0.0),
 		mPolicyRetries(0),
 		mPolicy503Retries(0),
 		mPolicyRetryAt(HttpTime(0)),
@@ -193,14 +199,14 @@ namespace LLCore
 
 	void HttpOpRequest::stageFromRequest(HttpService* service)
 	{
-		HttpOpRequest::ptr_t self(std::dynamic_pointer_cast<HttpOpRequest>(shared_from_this()));
+		HttpOpRequest::ptr_t self(std::static_pointer_cast<HttpOpRequest>(shared_from_this()));
 		service->getPolicy().addOp(self);			// transfers refcount
 	}
 
 
 	void HttpOpRequest::stageFromReady(HttpService* service)
 	{
-		HttpOpRequest::ptr_t self(std::dynamic_pointer_cast<HttpOpRequest>(shared_from_this()));
+		HttpOpRequest::ptr_t self(std::static_pointer_cast<HttpOpRequest>(shared_from_this()));
 		service->getTransport().addOp(self);		// transfers refcount
 	}
 
@@ -214,7 +220,8 @@ namespace LLCore
 			// (and there may not be due to protocol violations,
 			// HEAD requests, etc., see BUG-2295) Verify that what it
 			// says is consistent with the received data.
-			if (mReplyBody && mReplyBody->size() && mReplyLength != mReplyBody->size())
+			// only when the transfer succeeded; otherwise keep the real curl or HTTP error
+			if (mStatus && mReplyBody && mReplyBody->size() && mReplyLength != mReplyBody->size())
 			{
 				// Not as expected, fail the request
 				mStatus = HttpStatus(HttpStatus::LLCORE, HE_INV_CONTENT_RANGE_HDR);
@@ -263,9 +270,9 @@ namespace LLCore
 
         HttpResponse::TransferStats::ptr_t stats = std::make_shared<HttpResponse::TransferStats>();
 
-			curl_easy_getinfo(mCurlHandle, CURLINFO_SIZE_DOWNLOAD, &stats->mSizeDownload);
-			curl_easy_getinfo(mCurlHandle, CURLINFO_TOTAL_TIME, &stats->mTotalTime);
-			curl_easy_getinfo(mCurlHandle, CURLINFO_SPEED_DOWNLOAD, &stats->mSpeedDownload);
+			stats->mSizeDownload = mSizeDownload;
+			stats->mTotalTime = mTotalTime;
+			stats->mSpeedDownload = mSpeedDownload;
 
 			response->setTransferStats(stats);
 
@@ -274,13 +281,6 @@ namespace LLCore
 			response->release();
 		}
 	}
-
-	// /*static*/
-	// HttpOpRequest::ptr_t HttpOpRequest::fromHandle(HttpHandle handle)
-	// {
-	//
-	//     return boost::dynamic_pointer_cast<HttpOpRequest>((static_cast<HttpOpRequest *>(handle))->shared_from_this());
-	// }
 
 
 	HttpStatus HttpOpRequest::cancel()
@@ -293,18 +293,16 @@ namespace LLCore
 	}
 
 
-	HttpStatus HttpOpRequest::setupGet(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupGet(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		const HttpOptions::ptr_t& options,
 		const HttpHeaders::ptr_t& headers)
 	{
 		setupCommon(policy_id, url, NULL, options, headers);
 		mReqMethod = HOR_GET;
-
-		return HttpStatus();
 	}
 
-	HttpStatus HttpOpRequest::setupGetByteRange(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupGetByteRange(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		size_t offset,
 		size_t len,
@@ -319,11 +317,9 @@ namespace LLCore
 		{
 			mProcFlags |= PF_SCAN_RANGE_HEADER;
 		}
-
-		return HttpStatus();
 	}
 
-	HttpStatus HttpOpRequest::setupPost(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupPost(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		BufferArray* body,
 		const HttpOptions::ptr_t& options,
@@ -331,11 +327,9 @@ namespace LLCore
 	{
 		setupCommon(policy_id, url, body, options, headers);
 		mReqMethod = HOR_POST;
-
-		return HttpStatus();
 	}
 
-	HttpStatus HttpOpRequest::setupPut(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupPut(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		BufferArray* body,
 		const HttpOptions::ptr_t& options,
@@ -343,22 +337,18 @@ namespace LLCore
 	{
 		setupCommon(policy_id, url, body, options, headers);
 		mReqMethod = HOR_PUT;
-
-		return HttpStatus();
 	}
 
-	HttpStatus HttpOpRequest::setupDelete(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupDelete(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		const HttpOptions::ptr_t& options,
 		const HttpHeaders::ptr_t& headers)
 	{
 		setupCommon(policy_id, url, NULL, options, headers);
 		mReqMethod = HOR_DELETE;
-
-		return HttpStatus();
 	}
 
-	HttpStatus HttpOpRequest::setupPatch(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupPatch(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		BufferArray* body,
 		const HttpOptions::ptr_t& options,
@@ -366,30 +356,24 @@ namespace LLCore
 	{
 		setupCommon(policy_id, url, body, options, headers);
 		mReqMethod = HOR_PATCH;
-
-		return HttpStatus();
 	}
 
-	HttpStatus HttpOpRequest::setupCopy(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupCopy(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		const HttpOptions::ptr_t& options,
 		const HttpHeaders::ptr_t& headers)
 	{
 		setupCommon(policy_id, url, NULL, options, headers);
 		mReqMethod = HOR_COPY;
-
-		return HttpStatus();
 	}
 
-	HttpStatus HttpOpRequest::setupMove(HttpRequest::policy_t policy_id,
+	void HttpOpRequest::setupMove(HttpRequest::policy_t policy_id,
 		const std::string& url,
 		const HttpOptions::ptr_t& options,
 		const HttpHeaders::ptr_t& headers)
 	{
 		setupCommon(policy_id, url, NULL, options, headers);
 		mReqMethod = HOR_MOVE;
-
-		return HttpStatus();
 	}
 
 	void HttpOpRequest::setupCommon(HttpRequest::policy_t policy_id,
@@ -461,9 +445,12 @@ namespace LLCore
 		mReplyFullLength = 0;
 		mReplyHeaders.reset();
 		mReplyConType.clear();
-
-		// *FIXME:  better error handling later
-		HttpStatus status;
+		// per-attempt results: a retry must not inherit the previous attempt's status, Retry-After or transfer stats
+		mStatus = HttpStatus();
+		mReplyRetryAfter = 0;
+		mSizeDownload = 0.0;
+		mTotalTime = 0.0;
+		mSpeedDownload = 0.0;
 
 		// Get global and class policy options
 		HttpPolicyGlobal& gpolicy(service->getPolicy().getGlobalOptions());
@@ -542,12 +529,7 @@ namespace LLCore
     if (lastModified)
     {
         check_curl_easy_setopt(mCurlHandle, CURLOPT_TIMECONDITION, CURL_TIMECOND_IFMODSINCE);
-#if (LIBCURL_VERSION_NUM >= 0x073B00)
-        // requires curl 7.59.0
         check_curl_easy_setopt(mCurlHandle, CURLOPT_TIMEVALUE_LARGE, lastModified);
-#else
-        check_curl_easy_setopt(mCurlHandle, CURLOPT_TIMEVALUE, (long)lastModified);
-#endif
     }
 
 		// The Linksys WRT54G V5 router has an issue with frequent
@@ -599,15 +581,6 @@ namespace LLCore
 		case HOR_POST:
 		{
 			check_curl_easy_setopt(mCurlHandle, CURLOPT_POST, 1);
-			// S24: same PO_COMPRESS_RESPONSE opt-out as the GET path above.
-			if (cpolicy.mCompressResponse)
-			{
-				check_curl_easy_setopt(mCurlHandle, CURLOPT_ENCODING, "");
-			}
-			else
-			{
-				check_curl_easy_setopt(mCurlHandle, CURLOPT_ENCODING, static_cast<char*>(NULL));
-			}
 			long data_size(0);
 			if (mReqBody)
 			{
@@ -675,24 +648,9 @@ namespace LLCore
 
 			char range_line[64];
 
-#if LL_WINDOWS
 			_snprintf_s(range_line, sizeof(range_line), sizeof(range_line) - 1,
 				(mReqLength ? fmt1 : fmt2),
 				(unsigned long)mReqOffset, (unsigned long)(mReqOffset + mReqLength - 1));
-#else
-			if (mReqLength)
-			{
-				snprintf(range_line, sizeof(range_line),
-					fmt1,
-					(unsigned long)mReqOffset, (unsigned long)(mReqOffset + mReqLength - 1));
-			}
-			else
-			{
-				snprintf(range_line, sizeof(range_line),
-					fmt2,
-					(unsigned long)mReqOffset);
-			}
-#endif // LL_WINDOWS
 			range_line[sizeof(range_line) - 1] = '\0';
 			mCurlHeaders = curl_slist_append(mCurlHeaders, range_line);
 		}
@@ -772,11 +730,8 @@ namespace LLCore
 			check_curl_easy_setopt(mCurlHandle, CURLOPT_HEADERDATA, this);
 		}
 
-		if (status)
-		{
-			mCurlService = service;
-		}
-		return status;
+		mCurlService = service;
+		return HttpStatus();
 	}
 
 	size_t HttpOpRequest::writeCallback(void* data, size_t size, size_t nmemb, void* userdata)
@@ -842,7 +797,7 @@ namespace LLCore
 		else
 			return 2;
 
-		if (newPos >= op->mReqBody->size())
+		if (newPos > op->mReqBody->size())
 		{
 			LL_WARNS(LOG_CORE) << "Attempt to seek to position outside post body." << LL_ENDL;
 			return 2;
@@ -978,7 +933,7 @@ namespace LLCore
 			else
 			{
             // Ignore the unparsable.
-				LL_INFOS_ONCE(LOG_CORE) << "Problem parsing odd Content-Range header:  '"
+				LL_WARNS_ONCE(LOG_CORE) << "Problem parsing odd Content-Range header:  '"
 					<< std::string(hdr_data, wanted_hdr_size)
 					<< "'.  Ignoring."
 					<< LL_ENDL;
@@ -1047,7 +1002,6 @@ namespace LLCore
 		std::string safe_line;
 		std::string tag;
 		bool logit(false);
-		const size_t log_len((std::min)(len, size_t(256)));		// Keep things reasonable in all cases
 
 		switch (info)
 		{
@@ -1055,7 +1009,7 @@ namespace LLCore
 			if (op->mTracing >= HTTP_TRACE_CURL_HEADERS)
 			{
 				tag = "TEXT";
-				escape_libcurl_debug_data(buffer, log_len, true, safe_line);
+				escape_libcurl_debug_data(buffer, len, true, safe_line);
 				logit = true;
 			}
 			break;
@@ -1064,7 +1018,7 @@ namespace LLCore
 			if (op->mTracing >= HTTP_TRACE_CURL_HEADERS)
 			{
 				tag = "HEADERIN";
-				escape_libcurl_debug_data(buffer, log_len, true, safe_line);
+				escape_libcurl_debug_data(buffer, len, true, safe_line);
 				logit = true;
 			}
 			break;
@@ -1073,7 +1027,7 @@ namespace LLCore
 			if (op->mTracing >= HTTP_TRACE_CURL_HEADERS)
 			{
 				tag = "HEADEROUT";
-				escape_libcurl_debug_data(buffer, log_len, true, safe_line);	// Goes out as one line unlike header_in
+				escape_libcurl_debug_data(buffer, len, true, safe_line);	// Goes out as one line unlike header_in
 				logit = true;
 			}
 			break;
@@ -1085,7 +1039,7 @@ namespace LLCore
 				logit = true;
 				if (op->mTracing >= HTTP_TRACE_CURL_BODIES)
 				{
-					escape_libcurl_debug_data(buffer, log_len, false, safe_line);
+					escape_libcurl_debug_data(buffer, len, false, safe_line);
 				}
 				else
 				{
@@ -1103,7 +1057,7 @@ namespace LLCore
 				logit = true;
 				if (op->mTracing >= HTTP_TRACE_CURL_BODIES)
 				{
-					escape_libcurl_debug_data(buffer, log_len, false, safe_line);
+					escape_libcurl_debug_data(buffer, len, false, safe_line);
 				}
 				else
 				{
@@ -1178,34 +1132,45 @@ namespace
 			match = false;
 		if (match)
 		{
+			// from_chars rejects signs and values that do not fit, unlike sscanf's %u
+			const char* const end = tok + strlen(tok);
 			unsigned int lcl_first(0), lcl_last(0), lcl_len(0);
 
-#if LL_WINDOWS
-			if (3 == sscanf_s(tok, "%u-%u/%u", &lcl_first, &lcl_last, &lcl_len))
-#else
-			if (3 == sscanf(tok, "%u-%u/%u", &lcl_first, &lcl_last, &lcl_len))
-#endif // LL_WINDOWS
+			std::from_chars_result res = std::from_chars(tok, end, lcl_first);
+			if (res.ec != std::errc() || res.ptr == end || '-' != *res.ptr)
 			{
-				if (lcl_first > lcl_last || lcl_last >= lcl_len)
-					return -1;
-				*first = lcl_first;
-				*last = lcl_last;
-				*length = lcl_len;
-				return 0;
+				return 1;
 			}
-#if LL_WINDOWS
-			if (2 == sscanf_s(tok, "%u-%u/*", &lcl_first, &lcl_last))
-#else
-			if (2 == sscanf(tok, "%u-%u/*", &lcl_first, &lcl_last))
-#endif	// LL_WINDOWS
+			res = std::from_chars(res.ptr + 1, end, lcl_last);
+			if (res.ec != std::errc())
 			{
-				if (lcl_first > lcl_last)
-					return -1;
-				*first = lcl_first;
-				*last = lcl_last;
-				*length = 0;
-				return 0;
+				return 1;
 			}
+
+			// "/length" is optional ("/*" or absent leaves the length unknown)
+			bool have_length(false);
+			if (res.ptr != end && '/' == *res.ptr && res.ptr + 1 != end && '*' != res.ptr[1])
+			{
+				const std::from_chars_result len_res = std::from_chars(res.ptr + 1, end, lcl_len);
+				if (std::errc::result_out_of_range == len_res.ec || '-' == res.ptr[1])
+				{
+					return 1;
+				}
+				have_length = std::errc() == len_res.ec;
+			}
+
+			if (lcl_first > lcl_last || (have_length && lcl_last >= lcl_len))
+			{
+				return -1;
+			}
+			if (lcl_last - lcl_first == UINT_MAX)
+			{
+				return 1;       // fragment length would not fit
+			}
+			*first = lcl_first;
+			*last = lcl_last;
+			*length = lcl_len;
+			return 0;
 		}
 
 		// Header is there but badly/unexpectedly formed, try to ignore it.
@@ -1216,6 +1181,14 @@ namespace
 	{
 		char* endptr(buffer);
 		long lcl_time(strtol(buffer, &endptr, 10));
+		if (endptr != buffer)
+		{
+			// allow trailing blanks after the number
+			while (' ' == *endptr || '\t' == *endptr)
+			{
+				++endptr;
+			}
+		}
 		if (*endptr == '\0' && endptr != buffer && lcl_time > 0)
 		{
 			*time = lcl_time;
@@ -1287,7 +1260,7 @@ namespace
 	{
 		for (char c(0); (c = *str); ++str)
 		{
-			*str = tolower(c);
+			*str = static_cast<char>(tolower(static_cast<unsigned char>(c)));
 		}
 	}
 
@@ -1300,12 +1273,14 @@ namespace
 		if (*lstr)
 		{
 			char* rstr(lstr + strlen(lstr));
-			while (lstr < rstr && *--rstr)
+			while (lstr < rstr)
 			{
-				if (' ' == *rstr || '\t' == *rstr)
+				--rstr;
+				if (' ' != *rstr && '\t' != *rstr)
 				{
-					*rstr = '\0';
+					break;
 				}
+				*rstr = '\0';
 			}
 			llassert(lstr <= rstr);
 		}

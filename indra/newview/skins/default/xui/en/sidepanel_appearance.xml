@@ -52,7 +52,7 @@ width="333">
       visible="false" />
       <text
       font="SansSerifSmallBold"
-      text_color="EmphasisColor"
+      text_color="UiTextAccent"
       width="300"
       height="13"
       follows="top|left|right"
@@ -68,7 +68,7 @@ width="333">
       height="20"
       left="5"
       parse_urls="false"
-      text_color="White"
+      text_color="UiTextBright"
       top="15"
       use_ellipses="true"
       width="230"

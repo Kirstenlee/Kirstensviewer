@@ -29,13 +29,12 @@
 
 #include "lluuid.h"
 //#include "message.h"
-#include "llgl.h"
 #include "llviewertexture.h"
 #include "llui.h"
 #include <list>
 #include <unordered_set>
 #include <deque>
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 const U32 LL_IMAGE_REZ_LOSSLESS_CUTOFF = 128;
 
@@ -115,7 +114,6 @@ public:
 
     void init();
     void shutdown();
-    void dump();
     void destroyDX();
     bool isInitialized() const {return mInitialized;}
 
@@ -157,7 +155,7 @@ private:
     // Periodic deterministic greedy VRAM budget allocator, replacing the old discard-bias pressure
     // ramp. Runs on its own timer (mVRAMAllocationTimer, RenderVRAMAllocationIntervalSeconds, ~0.5s).
     // Sums every cut-eligible (BOOST_NONE) candidate's real desired GPU bytes
-    // (LLImageDX::getMipBytes()) against sVRAMAllocatorBudgetMegabytes, and if over, mandates a
+    // (DXImage::getMipBytes()) against sVRAMAllocatorBudgetMegabytes, and if over, mandates a
     // coarser mVRAMForcedDiscardLevel for the least important textures down to the softer
     // sVRAMAllocatorSoftTargetMegabytes line. Avatar bakes are fully exempt from eviction (see the
     // .cpp for why an emergency avatar tier was tried and reverted).
@@ -265,28 +263,28 @@ class LLUIImageList : public DXImageProviderInterface, public LLSingleton<LLUIIm
     LLSINGLETON_EMPTY_CTOR(LLUIImageList);
 public:
     // DXImageProviderInterface
-    /*virtual*/ LLPointer<LLUIImage> getUIImageByID(const LLUUID& id, S32 priority) override;
-    /*virtual*/ LLPointer<LLUIImage> getUIImage(const std::string& name, S32 priority) override;
+    /*virtual*/ LLPointer<DXUIImage> getUIImageByID(const LLUUID& id, S32 priority) override;
+    /*virtual*/ LLPointer<DXUIImage> getUIImage(const std::string& name, S32 priority) override;
     void cleanUp() override;
 
     bool initFromFile();
 
-    LLPointer<LLUIImage> preloadUIImage(const std::string& name, const std::string& filename, bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect, LLUIImage::EScaleStyle stype);
+    LLPointer<DXUIImage> preloadUIImage(const std::string& name, const std::string& filename, bool use_mips, const LLRect& scale_rect, const LLRect& clip_rect, DXUIImage::EScaleStyle stype);
 
     static void onUIImageLoaded( bool success, LLViewerFetchedTexture *src_vi, LLImageRaw* src, LLImageRaw* src_aux, S32 discard_level, bool final, void* userdata );
 private:
-    LLPointer<LLUIImage> loadUIImageByName(const std::string& name, const std::string& filename,
+    LLPointer<DXUIImage> loadUIImageByName(const std::string& name, const std::string& filename,
                                    bool use_mips = false, const LLRect& scale_rect = LLRect::null,
                                    const LLRect& clip_rect = LLRect::null,
                                    LLViewerTexture::EBoostLevel boost_priority = DXTextureBase::BOOST_UI,
-                                   LLUIImage::EScaleStyle = LLUIImage::SCALE_INNER);
-    LLPointer<LLUIImage> loadUIImageByID(const LLUUID& id,
+                                   DXUIImage::EScaleStyle = DXUIImage::SCALE_INNER);
+    LLPointer<DXUIImage> loadUIImageByID(const LLUUID& id,
                                  bool use_mips = false, const LLRect& scale_rect = LLRect::null,
                                  const LLRect& clip_rect = LLRect::null,
                                  LLViewerTexture::EBoostLevel boost_priority = DXTextureBase::BOOST_UI,
-                                 LLUIImage::EScaleStyle = LLUIImage::SCALE_INNER);
+                                 DXUIImage::EScaleStyle = DXUIImage::SCALE_INNER);
 
-    LLPointer<LLUIImage> loadUIImage(LLViewerFetchedTexture* imagep, const std::string& name, bool use_mips = false, const LLRect& scale_rect = LLRect::null, const LLRect& clip_rect = LLRect::null, LLUIImage::EScaleStyle = LLUIImage::SCALE_INNER);
+    LLPointer<DXUIImage> loadUIImage(LLViewerFetchedTexture* imagep, const std::string& name, bool use_mips = false, const LLRect& scale_rect = LLRect::null, const LLRect& clip_rect = LLRect::null, DXUIImage::EScaleStyle = DXUIImage::SCALE_INNER);
 
 
     struct LLUIImageLoadData
@@ -296,12 +294,12 @@ private:
         LLRect mImageClipRegion;
     };
 
-    typedef std::map< std::string, LLPointer<LLUIImage> > uuid_ui_image_map_t;
+    typedef std::map< std::string, LLPointer<DXUIImage> > uuid_ui_image_map_t;
     uuid_ui_image_map_t mUIImages;
 
     //
     //keep a copy of UI textures to prevent them to be deleted.
-    //mGLTexturep of each UI texture equals to some LLUIImage.mImage.
+    //mGLTexturep of each UI texture equals to some DXUIImage.mImage.
     std::list< LLPointer<LLViewerFetchedTexture> > mUITextureList ;
 };
 

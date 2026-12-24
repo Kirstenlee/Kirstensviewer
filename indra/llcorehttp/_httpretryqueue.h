@@ -28,6 +28,7 @@
 #define	_LLCORE_HTTP_RETRY_QUEUE_H_
 
 
+#include <algorithm>
 #include <queue>
 
 #include "_httpoprequest.h"
@@ -49,10 +50,11 @@ namespace LLCore
 
 struct HttpOpRetryCompare
 {
-	bool operator()(const HttpOpRequest::ptr_t &lhs, const HttpOpRequest::ptr_t &rhs)
-		{
-			return lhs->mPolicyRetryAt < rhs->mPolicyRetryAt;
-		}
+	// priority_queue keeps the "greatest" on top, so compare with > to have the earliest retry there
+	bool operator()(const HttpOpRequest::ptr_t &lhs, const HttpOpRequest::ptr_t &rhs) const
+	{
+		return lhs->mPolicyRetryAt > rhs->mPolicyRetryAt;
+	}
 };
 
 	
@@ -75,7 +77,13 @@ protected:
 	void operator=(const HttpRetryQueue &);		// Not defined
 
 public:
-	const container_type & get_container() const
+// restore heap order after an element was erased through get_container()
+void rebuild()
+{
+    std::make_heap(c.begin(), c.end(), comp);
+}
+
+const container_type & get_container() const
 		{
 			return c;
 		}

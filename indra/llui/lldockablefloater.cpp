@@ -225,12 +225,13 @@ void LLDockableFloater::draw()
     if (mDockControl.get() != NULL)
     {
         mDockControl.get()->repositionDockable();
-        if (isDocked())
-        {
-            mDockControl.get()->drawToungue();
-        }
     }
     LLFloater::draw();
+    // [S24] over the frame, so its shadow does not darken the tongue
+    if (mDockControl.get() != NULL && isDocked())
+    {
+        mDockControl.get()->drawToungue();
+    }
 }
 
 void LLDockableFloater::setDockControl(LLDockControl* dockControl)
@@ -239,7 +240,7 @@ void LLDockableFloater::setDockControl(LLDockControl* dockControl)
     setDocked(isDocked());
 }
 
-const LLUIImagePtr& LLDockableFloater::getDockTongue(LLDockControl::DocAt dock_side)
+const DXUIImagePtr& LLDockableFloater::getDockTongue(LLDockControl::DocAt dock_side)
 {
     switch(dock_side)
     {

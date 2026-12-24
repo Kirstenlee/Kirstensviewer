@@ -77,6 +77,7 @@ LLNotificationForm::FormButton::FormButton()
     ignore("ignore"),
     is_default("default"),
     width("width", 0),
+    role("role"),
     type("type")
 {
     // set type here so it gets serialized
@@ -1634,6 +1635,16 @@ bool LLNotifications::loadTemplates()
         {
             // replace form contents from template
             notification.form_ref.form = form_templates[notification.form_ref.form_template.name];
+            // [S24] templates are shared, so the role comes from the notification that uses one
+            {
+                const auto& used = notification.form_ref.form_template;
+                for (LLNotificationForm::FormElement& element : notification.form_ref.form.form_elements.elements)
+                {
+                    if (!element.button.isChosen()) continue;
+                    if (used.yes_role.isProvided() && element.button.index() == 0) { element.button.role = used.yes_role(); }
+                    if (used.no_role.isProvided() && element.button.index() == 1) { element.button.role = used.no_role(); }
+                }
+            }
             if(notification.form_ref.form_template.yes_text.isProvided())
             {
                 replaceFormText(notification.form_ref.form, "$yestext", notification.form_ref.form_template.yes_text);

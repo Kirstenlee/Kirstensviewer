@@ -5423,7 +5423,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 		Destinazioni
 	</string>
 	<string name="Command_Environments_Label">
-		I miei ambienti
+		Ambiente
 	</string>
 	<string name="Command_Facebook_Label">
 		Facebook
@@ -5517,7 +5517,7 @@ Prova a racchiudere il percorso dell'editor in doppie virgolette.
 		Destinazioni interessanti
 	</string>
 	<string name="Command_Environments_Tooltip">
-		I miei ambienti
+		Ambiente
 	</string>
 	<string name="Command_Facebook_Tooltip">
 		Pubblica su Facebook

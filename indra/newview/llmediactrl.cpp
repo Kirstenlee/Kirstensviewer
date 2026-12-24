@@ -40,7 +40,7 @@
 #include "llviewerwindow.h"
 #include "lldebugmessagebox.h"
 #include "llweb.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llpluginclassmedia.h"
 #include "llslurl.h"
 #include "lluictrlfactory.h"    // LLDefaultChildRegistry
@@ -62,8 +62,6 @@
 #include "lllineeditor.h"
 #include "llfloaterwebcontent.h"
 #include "llwindowshade.h"
-
-extern bool gRestoreGL;
 
 static LLDefaultChildRegistry::Register<LLMediaCtrl> r("web_browser");
 
@@ -785,7 +783,7 @@ void LLMediaCtrl::draw()
 {
     F32 alpha = getDrawContext().mAlpha;
 
-    if ( gRestoreGL == 1 || mUpdateScrolls)
+    if (mUpdateScrolls)
     {
         LLRect r = getRect();
         reshape( r.getWidth(), r.getHeight(), false );
@@ -849,7 +847,7 @@ void LLMediaCtrl::draw()
             calcOffsetsAndSize(&x_offset, &y_offset, &width, &height);
 
             // draw the browser
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             if (! media_plugin->getTextureCoordsOpenGL())
             {
                 // render using web browser reported width and height, instead of trying to invert GL scale

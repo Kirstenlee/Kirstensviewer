@@ -66,7 +66,7 @@ public:
     //The entry method to render the clients designated path
     virtual void renderPath();
     //The entry method to render the capsule bookends for the clients designated path
-    virtual void renderPathBookend( LLRender& gl, LLPathingLib::LLPLPathBookEnd type );
+    virtual void renderPathBookend( DXRender& gl, LLPathingLib::LLPLPathBookEnd type );
 
     //Method to delete any vbo's that are currently being managed by the pathing library
     virtual void cleanupVBOManager();

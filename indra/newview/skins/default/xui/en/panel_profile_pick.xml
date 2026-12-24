@@ -53,7 +53,7 @@
        font="SansSerifSmall"
        font.style="BOLD"
        length="1"
-       text_color="white"
+       text_color="UiTextBright"
        type="string"
                 >
         Title:
@@ -79,7 +79,7 @@
        font="SansSerifSmall"
        font.style="BOLD"
        length="1"
-       text_color="white"
+       text_color="UiTextBright"
        type="string"
                 >
         Description:
@@ -113,7 +113,7 @@
        font="SansSerifSmall"
        font.style="BOLD"
        length="1"
-       text_color="white"
+       text_color="UiTextBright"
        type="string"
                 >
         Location:

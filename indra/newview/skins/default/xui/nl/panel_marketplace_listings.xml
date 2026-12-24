@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Marketplace Panel" label="Marketplace"><panel name="tool_panel"><menu_button name="sort_btn" tool_tip="Opties voor weergave/sortering" label="SORT." /><button name="add_btn" label="+ NIEUWE MAP" tool_tip="Nieuwe aanbiedingsmap maken" /><button name="audit_btn" label="FOUTEN ZOEKEN" tool_tip="Controleer je marktplaatsaanbiedingen" /></panel><panel name="tab_container_panel"><filter_editor name="filter_editor" label="Marktplaatsaanbiedingen filteren" /></panel></panel>

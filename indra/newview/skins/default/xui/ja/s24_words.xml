@@ -469,39 +469,151 @@
   <word en="Home will come here" to="ホームでここを開きます" />
   <word en="Click a destination, then Teleport on its page." to="行き先をクリックし、そのページで「テレポート」を押してください。" />
   <word en="No answer from the guide." to="ガイドからの応答がありません。" />
-  <word en="SKIES" to="空" />
-  <word en="WATER" to="水" />
-  <word en="DAYS" to="日周期" />
   <word en="sky" to="空" />
   <word en="water" to="水" />
   <word en="day" to="日周期" />
+  <word en="Water" to="水" />
+  <word en="Ground" to="地上" />
+  <word en="Sky 2" to="空 2" />
+  <word en="Sky 3" to="空 3" />
+  <word en="Sky 4" to="空 4" />
+  <word en="Sun height" to="太陽の高さ" />
+  <word en="Sun direction" to="太陽の方向" />
+  <word en="Moon height" to="月の高さ" />
+  <word en="Moon direction" to="月の方向" />
+  <word en="Brightness" to="明るさ" />
+  <word en="HDR ambiance" to="HDR環境光" />
+  <word en="Haze horizon" to="地平線のもや" />
+  <word en="Haze density" to="もやの密度" />
+  <word en="Moisture" to="湿度" />
+  <word en="Droplet radius" to="水滴の半径" />
+  <word en="Ice level" to="氷の量" />
+  <word en="Density multiplier" to="密度の乗数" />
+  <word en="Distance multiplier" to="距離の乗数" />
+  <word en="Max altitude" to="最大高度" />
+  <word en="Coverage" to="雲量" />
+  <word en="Variance" to="変化量" />
+  <word en="Scroll X" to="スクロール X" />
+  <word en="Scroll Y" to="スクロール Y" />
+  <word en="Density X" to="密度 X" />
+  <word en="Density Y" to="密度 Y" />
+  <word en="Density depth" to="密度の深さ" />
+  <word en="Detail X" to="ディテール X" />
+  <word en="Detail Y" to="ディテール Y" />
+  <word en="Detail depth" to="ディテールの深さ" />
+  <word en="Sun size" to="太陽の大きさ" />
+  <word en="Moon size" to="月の大きさ" />
+  <word en="Moon brightness" to="月の明るさ" />
+  <word en="Stars" to="星" />
+  <word en="Glow size" to="グローの大きさ" />
+  <word en="Glow focus" to="グローの絞り" />
+  <word en="Fog density" to="フォグの密度" />
+  <word en="Underwater modifier" to="水中の補正" />
+  <word en="Large waves X" to="大きな波 X" />
+  <word en="Large waves Y" to="大きな波 Y" />
+  <word en="Small waves X" to="小さな波 X" />
+  <word en="Small waves Y" to="小さな波 Y" />
+  <word en="Wavelet scale X" to="さざ波の倍率 X" />
+  <word en="Wavelet scale Y" to="さざ波の倍率 Y" />
+  <word en="Wavelet scale Z" to="さざ波の倍率 Z" />
+  <word en="Fresnel scale" to="フレネルの倍率" />
+  <word en="Fresnel offset" to="フレネルのオフセット" />
+  <word en="Refraction above" to="水上の屈折" />
+  <word en="Refraction below" to="水中の屈折" />
+  <word en="Blur" to="ぼかし" />
+  <word en="What you see now" to="現在の見た目" />
+  <word en="That item could not be loaded." to="そのアイテムを読み込めませんでした。" />
+  <word en="That file is not an environment, or it is damaged." to="このファイルは環境ではないか、破損しています。" />
+  <word en="That file could not be converted." to="そのファイルを変換できませんでした。" />
+  <word en="Move [NAME] to the trash?" to="[NAME]をごみ箱に移動しますか？" />
+  <word en="Remove [NAME] from your files?" to="[NAME]をファイルから削除しますか？" />
+  <word en="Exported." to="書き出しました。" />
+  <word en="The file could not be written." to="ファイルを書き込めませんでした。" />
+  <word en="New sky" to="新しい空" />
+  <word en="New water" to="新しい水面" />
+  <word en="New day cycle" to="新しいデイサイクル" />
   <word en="That preset could not be read." to="そのプリセットは読み込めませんでした。" />
-  <word en="ENVIRONMENTS" to="環境" />
-  <word en="MY INVENTORY" to="マイ持ち物" />
-  <word en="WINDLIGHT PRESETS" to="WINDLIGHTプリセット" />
-  <word en="A restriction is stopping environment changes. You can browse, but not apply." to="制限により環境を変更できません。閲覧はできますが、適用はできません。" />
-  <word en="No presets were found." to="プリセットが見つかりません。" />
-  <word en="Nothing matches." to="一致する項目はありません。" />
-  <word en="SHOW ALL FOLDERS" to="全フォルダを表示" />
-  <word en="PREVIEW AS I BROWSE" to="閲覧しながらプレビュー" />
-  <word en="[COUNT] shown of [TOTAL]" to="[TOTAL]件中[COUNT]件を表示" />
-  <word en="APPLY TO ME" to="自分に適用" />
-  <word en="APPLY TO PARCEL" to="区画に適用" />
-  <word en="APPLY TO REGION" to="リージョンに適用" />
-  <word en="only you see it" to="自分にだけ見えます" />
-  <word en="inventory items only" to="持ち物のアイテムのみ" />
-  <word en="for the parcel" to="区画向け" />
-  <word en="not available here" to="ここでは利用不可" />
-  <word en="for the region" to="リージョン向け" />
-  <word en="MORE" to="その他" />
+  <word en="[NAME] is now your lighting." to="[NAME]を自分の光源にしました。" />
+  <word en="Saved [NAME]." to="[NAME]を保存しました。" />
+  <word en="My lighting" to="自分の光源" />
+  <word en="The item could not be saved." to="アイテムを保存できませんでした。" />
+  <word en="The parcel could not be identified." to="区画を特定できませんでした。" />
+  <word en="the whole region" to="リージョン全体" />
+  <word en="the parcel it came from" to="取得元の区画" />
+  <word en="Apply [NAME] to [WHERE]? You will also be switched back to the shared environment." to="[NAME]を[WHERE]に適用しますか？自分の表示も共有された環境に戻ります。" />
+  <word en="Sent to the land." to="土地に送信しました。" />
+  <word en="That track is full." to="このトラックはいっぱいです。" />
+  <word en="Water and ground need at least one frame." to="水面と地上には、キーフレームが1つ以上必要です。" />
+  <word en="That track is empty." to="このトラックは空です。" />
+  <word en="Track copied." to="トラックをコピーしました。" />
+  <word en="Water goes on the water track, skies on the others." to="水は水面トラックに、空はそれ以外のトラックに置きます。" />
+  <word en="This day cycle cannot be changed." to="このデイサイクルは変更できません。" />
+  <word en="Drag a sky, water or day onto a track." to="空、水、デイサイクルをトラックにドラッグしてください。" />
+  <word en="That file could not be read." to="そのファイルを読み取れませんでした。" />
+  <word en="Only items you may copy and pass on can go into a day cycle here." to="ここでは、コピーと譲渡ができるアイテムだけをデイサイクルに使えます。" />
+  <word en="ENVIRONMENT" to="環境" />
+  <word en="QUICK" to="クイック" />
+  <word en="KEEP" to="維持" />
+  <word en="KEEP AFTER RELOG" to="再ログイン後も維持" />
+  <word en="A restriction is stopping environment changes." to="制限により環境を変更できません。" />
+  <word en="ALL" to="すべて" />
+  <word en="INVENTORY" to="持ち物" />
+  <word en="PRESETS" to="プリセット" />
+  <word en="FILES" to="ファイル" />
+  <word en="SKY" to="空" />
+  <word en="WATER" to="水" />
+  <word en="DAY" to="昼" />
+  <word en="HIDE LIBRARY" to="ライブラリを隠す" />
+  <word en="MADE BY ME" to="自作のみ" />
+  <word en="IMPORT" to="インポート" />
+  <word en="EXPORT" to="エクスポート" />
+  <word en="REMOVE" to="削除" />
   <word en="NEW" to="新規" />
-  <word en="EDIT" to="編集" />
-  <word en="DELETE" to="削除" />
-  <word en="To keep a preset, import it in a New sky or water editor and save it." to="プリセットを残すには、新しい空か水のエディタで読み込んで保存してください。" />
-  <word en="USE SHARED ENVIRONMENT" to="共有環境を使う" />
-  <word en="You are seeing the shared environment." to="共有環境を表示しています。" />
-  <word en="You are seeing your own choice." to="自分で選んだ環境を表示しています。" />
-  <word en="You are seeing [NAME]." to="[NAME]を表示しています。" />
+  <word en="RENAME" to="名前変更" />
+  <word en="between frames" to="キーフレーム間" />
+  <word en="unsaved" to="未保存" />
+  <word en="BEACON" to="ビーコン" />
+  <word en="Sun position" to="太陽の位置" />
+  <word en="Moon position" to="月の位置" />
+  <word en="ADD FRAME" to="フレーム追加" />
+  <word en="DELETE FRAME" to="フレーム削除" />
+  <word en="PLAY" to="再生" />
+  <word en="PASTE" to="貼り付け" />
+  <word en="CLEAR" to="クリア" />
+  <word en="Ambient" to="環境音" />
+  <word en="Sunlight" to="太陽光" />
+  <word en="Cloud" to="雲" />
+  <word en="Fog colour" to="フォグの色" />
+  <word en="LIGHT" to="光源" />
+  <word en="ATMOSPHERE" to="大気" />
+  <word en="CLOUDS" to="雲" />
+  <word en="SUN &amp; MOON" to="太陽と月" />
+  <word en="Blue horizon" to="地平線の青み" />
+  <word en="Blue density" to="青の密度" />
+  <word en="Cloud colour" to="雲の色" />
+  <word en="Cloud image" to="雲の画像" />
+  <word en="Sun image" to="太陽の画像" />
+  <word en="Moon image" to="月の画像" />
+  <word en="FOG" to="フォグ" />
+  <word en="WAVES" to="波" />
+  <word en="SURFACE" to="表面" />
+  <word en="Normal map" to="ノーマルマップ" />
+  <word en="BACK TO SHARED" to="共有に戻す" />
+  <word en="REVERT" to="元に戻す" />
+  <word en="COMPARE" to="比較" />
+  <word en="SAVE" to="保存" />
+  <word en="SAVE AS" to="別名で保存" />
+  <word en="APPLY TO" to="適用先" />
+  <word en="ME" to="自分" />
+  <word en="PARCEL" to="区画" />
+  <word en="REGION" to="リージョン" />
+  <word en="Not yours to copy, so it cannot be saved. Start from one of your own to keep changes." to="コピー権限がないため保存できません。変更を残すには、自分のものから始めてください。" />
+  <word en="Click a frame to edit it. Drag a sky, water or day from the library onto a track." to="キーフレームをクリックして編集します。ライブラリから空、水、デイサイクルをトラックにドラッグできます。" />
+  <word en="Previewing only. Nothing is applied until you say so." to="プレビュー中です。指示するまで何も適用されません。" />
+  <word en="This is your own lighting now." to="これは現在、自分の光源です。" />
+  <word en="Nothing changes until you touch a control." to="操作するまで何も変わりません。" />
+  <word en="Save or revert first: Quick mode works on what you see." to="先に保存するか元に戻してください。クイックモードは表示中のものを操作します。" />
+  <word en="Save or revert first." to="先に保存するか元に戻してください。" />
   <word en="Sound" to="サウンド" />
   <word en="Chat" to="チャット" />
   <word en="Wait" to="待機" />
@@ -514,7 +626,6 @@
   <word en="STEPS" to="ステップ" />
   <word en="UP" to="上へ" />
   <word en="DOWN" to="下へ" />
-  <word en="REMOVE" to="削除" />
   <word en="No steps yet. Pick a step type above." to="ステップがありません。上で種類を選んでください。" />
   <word en="When" to="タイミング" />
   <word en="START" to="開始" />
@@ -529,12 +640,10 @@
   <word en="PREVIEW" to="プレビュー" />
   <word en="Stop playing" to="再生を停止" />
   <word en="Play it once" to="1回再生する" />
-  <word en="SAVE" to="保存" />
   <word en="Previewing: everything else is locked" to="プレビュー中：他の操作はできません" />
   <word en="Read only" to="読み取り専用" />
   <word en="Unsaved changes" to="未保存の変更" />
   <word en="GESTURES" to="ジェスチャー" />
-  <word en="ALL" to="すべて" />
   <word en="WITH A KEY" to="キーあり" />
   <word en="ACTIVE" ctx="gestures" to="有効" />
   <word en="Search name, chat trigger or key" to="名前、チャットトリガー、キーで検索" />
@@ -546,17 +655,19 @@
   <word en="Another active gesture uses this key" to="別の有効なジェスチャーが同じキーを使っています" />
   <word en="No gestures match." to="一致するジェスチャーはありません。" />
   <word en="No gestures yet." to="ジェスチャーはまだありません。" />
-  <word en="PLAY" to="再生" />
   <word en="stop this gesture" to="このジェスチャーを停止" />
   <word en="in world" to="ワールドで" />
+  <word en="EDIT" to="編集" />
   <word en="open the gesture editor" to="ジェスチャーエディタを開く" />
   <word en="COPY TRIGGER" to="トリガーをコピー" />
   <word en="none set" to="未設定" />
+  <word en="MORE" to="その他" />
   <word en="+ NEW GESTURE" to="+ 新規ジェスチャー" />
   <word en="Make new gesture" to="新しいジェスチャーを作成" />
   <word en="DEACTIVATE" to="無効化" />
   <word en="ACTIVATE" to="有効化" />
   <word en="Activate or deactivate the selected gestures" to="選択したジェスチャーを有効化／無効化" />
+  <word en="DELETE" to="削除" />
   <word en="Delete the selected gestures" to="選択したジェスチャーを削除" />
   <word en="[COUNT] gesture, [ACTIVE] active" to="ジェスチャー[COUNT]件、有効[ACTIVE]件" />
   <word en="[COUNT] gestures, [ACTIVE] active" to="ジェスチャー[COUNT]件、有効[ACTIVE]件" />
@@ -832,6 +943,7 @@
   <word en="OR" to="または" />
   <word en="NEWER THAN" to="より新しい" />
   <word en="OLDER THAN" to="より古い" />
+  <word en="DAYS" to="日周期" />
   <word en="HOURS" to="時間" />
   <word en="Showing all types" to="全種類を表示中" />
   <word en="Showing no types" to="どの種類も表示していません" />
@@ -1312,6 +1424,37 @@
   <word en="No log or transcripts" to="ログも記録もなし" />
   <word en="Automatic" to="自動" />
   <word en="Default" to="デフォルト" />
+  <word en="Pill" to="ピル型" />
+  <word en="Soft" to="ソフト" />
+  <word en="Classic" to="クラシック" />
+  <word en="S24 Glass" to="S24ガラス" />
+  <word en="Starship" to="スターシップ" />
+  <word en="Cyber" to="サイバー" />
+  <word en="Living centre" to="生きた中央" />
+  <word en="Clusters" to="クラスター" />
+  <word en="Glass Slate" to="グラススレート" />
+  <word en="Cut Deck" to="カットデッキ" />
+  <word en="Frameless" to="枠なし" />
+  <word en="As the design has it" to="デザインどおり" />
+  <word en="Square" to="四角" />
+  <word en="Rounded" to="角丸" />
+  <word en="Chamfer" to="面取り" />
+  <word en="Hard edge" to="くっきり" />
+  <word en="Hairline" to="極細線" />
+  <word en="Accent" to="アクセント" />
+  <word en="Gradient" to="グラデーション" />
+  <word en="Top line" to="上線" />
+  <word en="Outline" to="輪郭線" />
+  <word en="Glow" to="グロー" />
+  <word en="Line and shadow" to="線と影" />
+  <word en="Separate" to="分離" />
+  <word en="Merged" to="一体化" />
+  <word en="Strip" to="帯" />
+  <word en="Plain" to="シンプル" />
+  <word en="Follow opacity settings" to="不透明度設定に従う" />
+  <word en="Solid" to="不透明" />
+  <word en="Light glass" to="薄いガラス" />
+  <word en="Clear glass" to="透明ガラス" />
   <word en="Language (restart)" to="言語（要再起動）" />
   <word en="Time format" to="時刻の形式" />
   <word en="Content I want to access" to="アクセスするコンテンツ" />
@@ -1414,7 +1557,6 @@
   <word en="Environment" to="環境" />
   <word en="All volume" to="全体の音量" />
   <word en="Buttons" to="ボタン" />
-  <word en="Ambient" to="環境音" />
   <word en="Effects" to="効果音" />
   <word en="Music" to="音楽" />
   <word en="Media" to="メディア" />
@@ -1523,15 +1665,13 @@
   <word en="Keyboard bindings" to="キー割り当て" />
   <word en="Game controller" to="ゲームコントローラー" />
   <word en="Other devices" to="その他のデバイス" />
-  <word en="S24 skin (restart)" to="S24スキン（要再起動）" />
+  <word en="Theme" to="テーマ" />
+  <word en="A ready-made look: colours, window shapes and effects together." to="色、ウィンドウの形、効果をまとめた完成済みの外観です。" />
+  <word en="Open Theme Studio" to="テーマスタジオを開く" />
   <word en="Interface size" to="画面UIの大きさ" />
   <word en="HUD scale" to="HUDの倍率" />
   <word en="Borderless window" to="枠なしウィンドウ" />
   <word en="Enable borderless window (no titlebar/frame). Requires restart to take effect." to="枠なしウィンドウ（タイトルバー・枠なし）を有効にします。反映には再起動が必要です。" />
-  <word en="Active window opacity" to="操作中ウィンドウの不透明度" />
-  <word en="Inactive window opacity" to="非操作ウィンドウの不透明度" />
-  <word en="Name tag background opacity" to="ネームタグ背景の不透明度" />
-  <word en="Choose name tag opacity" to="ネームタグの不透明度を選択します" />
   <word en="My selection beam" to="自分の選択ビーム" />
   <word en="My chat" to="自分のチャット" />
   <word en="Other avatars" to="他のアバター" />
@@ -1647,7 +1787,6 @@
   <word en="Startup and menus" to="起動とメニュー" />
   <word en="Quality and presets" to="品質とプリセット" />
   <word en="View and avatars" to="表示とアバター" />
-  <word en="Brightness" to="明るさ" />
   <word en="Level of detail" to="描画詳細度" />
   <word en="Textures and screen" to="テクスチャと画面" />
   <word en="Lighting and shadows" to="光源と影" />
@@ -1674,7 +1813,6 @@
   <word en="Keyboard and mouse buttons" to="キーとマウスボタン" />
   <word en="Game controllers" to="ゲームコントローラー" />
   <word en="Skin and size" to="スキンと大きさ" />
-  <word en="Windows" to="ウィンドウ" />
   <word en="Chat and effects" to="チャットと効果" />
   <word en="Calls and microphone" to="通話とマイク" />
   <word en="Online status and search" to="オンライン状態と検索" />
@@ -1930,6 +2068,7 @@
   <word en="This mode is switched off, so the controller does nothing in it." to="このモードはオフのため、コントローラーは何も動作しません。" />
   <word en="Controller back at its defaults" to="コントローラーを初期設定値に戻しました" />
   <word en="No pop-up messages can be switched off." to="オフにできるポップアップメッセージはありません。" />
+  <word en="Nothing matches." to="一致する項目はありません。" />
   <word en="Shown" to="表示" />
   <word en="Hidden" to="非表示" />
   <word en="Hide all" to="すべて非表示" />
@@ -2090,7 +2229,6 @@
   <word en="HELP" to="ヘルプ" />
   <word en="LOAD FILE" to="読込" />
   <word en="SAVE FILE" to="書出し" />
-  <word en="REVERT" to="元に戻す" />
   <word en="SMALL" to="小" />
   <word en="DEFAULT" to="デフォルト" />
   <word en="MEDIUM" to="中" />
@@ -2136,7 +2274,6 @@
   <word en="Freeze frame" to="画面を静止" />
   <word en="Auto-refresh" to="自動更新" />
   <word en="DISK" to="ディスク" />
-  <word en="INVENTORY" to="持ち物" />
   <word en="E-MAIL" to="Eメール" />
   <word en="SNAPSHOT STUDIO" to="スナップショットスタジオ" />
   <word en="UPSCALED" to="拡大処理" />
@@ -2147,7 +2284,6 @@
   <word en="post to your profile feed" to="プロフィールのフィードに投稿" />
   <word en="send as e-mail" to="Eメールで送信" />
   <word en="Refresh the picture first" to="先に画像を更新してください" />
-  <word en="SAVE AS" to="別名で保存" />
   <word en="choose a file" to="ファイルを選択" />
   <word en="Ready  -  [WIDTH] x [HEIGHT]" to="準備完了  -  [WIDTH] x [HEIGHT]" />
   <word en="Rendering the picture..." to="画像を描画中..." />
@@ -2281,6 +2417,117 @@
   <word en="VRAM" to="VRAM" />
   <word en="KVRAM cache" to="KVRAMキャッシュ" />
   <word en="VRAM headroom" to="VRAM余裕" />
+  <word en="Hue" to="色相" />
+  <word en="Lightness" to="明度" />
+  <word en="Themes" to="テーマ" />
+  <word en="Windows" to="ウィンドウ" />
+  <word en="All colours" to="すべての色" />
+  <word en="Shape" to="形状" />
+  <word en="Changes show at once. Closing without Apply puts the old look back." to="変更はすぐに表示されます。適用せずに閉じると元の外観に戻ります。" />
+  <word en="Apply" to="適用" />
+  <word en="Applied. Closing now keeps this look." to="適用しました。閉じてもこの外観は保たれます。" />
+  <word en="Second accent" to="第2アクセント" />
+  <word en="Window ground" to="ウィンドウの地色" />
+  <word en="Text" to="テキスト" />
+  <word en="Dim text" to="淡い文字" />
+  <word en="Muted text" to="控えめな文字" />
+  <word en="Good" to="良好" />
+  <word en="Warning" to="警告" />
+  <word en="Error" to="エラー" />
+  <word en="Text on accent" to="アクセント上の文字" />
+  <word en="Faint washes" to="淡い塗り" />
+  <word en="Dark theme" to="ダークテーマ" />
+  <word en="Light theme" to="ライトテーマ" />
+  <word en="Base colours" to="基本色" />
+  <word en="Follow the Windows accent colour" to="Windowsのアクセントカラーに合わせる" />
+  <word en="Text and signal colours" to="文字と通知の色" />
+  <word en="Reset" to="リセット" />
+  <word en="The accents are following Windows." to="アクセントはWindowsに合わせています。" />
+  <word en="The ground is adjusted so that text stays readable." to="文字が読めるように背景色を調整しています。" />
+  <word en="Sample window" to="サンプルウィンドウ" />
+  <word en="Ordinary text" to="通常の文字" />
+  <word en="Dim text, for details" to="淡い文字（詳細用）" />
+  <word en="Muted text, for hints" to="控えめな文字（ヒント用）" />
+  <word en="A highlighted row" to="強調表示された行" />
+  <word en="Effect" to="効果" />
+  <word en="No effect" to="効果なし" />
+  <word en="Colour cycle" to="カラーサイクル" />
+  <word en="Breathe" to="呼吸" />
+  <word en="Drift" to="ドリフト" />
+  <word en="Tint window grounds too" to="ウィンドウの地色も染める" />
+  <word en="Tint older windows to match" to="従来のウィンドウも合わせる" />
+  <word en="Tint" to="色味" />
+  <word en="The skin's accent colour." to="スキンのアクセントカラーです。" />
+  <word en="Many names follow this one, so a change here spreads widely." to="多くの項目がこの色に従うため、変更は広い範囲に及びます。" />
+  <word en="Follows" to="参照元" />
+  <word en="Set by this theme" to="このテーマで設定" />
+  <word en="Not set by this theme" to="このテーマでは未設定" />
+  <word en="Flash" to="点滅" />
+  <word en="Followed by [COUNT]" to="参照している項目：[COUNT]" />
+  <word en="Chat colours" to="チャットの色" />
+  <word en="Elements" to="要素" />
+  <word en="[COUNT] colours" to="[COUNT]色" />
+  <word en="Glow on hover" to="ホバーで発光" />
+  <word en="Sleep and rise" to="隠れて浮上" />
+  <word en="Icons, floating names" to="アイコンと浮かぶ名前" />
+  <word en="Every window follows the theme." to="すべてのウィンドウがテーマに従っています。" />
+  <word en="Frame and colour" to="枠と色" />
+  <word en="Frame" to="フレーム" />
+  <word en="Colour" to="色" />
+  <word en="Window design" to="ウィンドウのデザイン" />
+  <word en="Corners" to="角" />
+  <word en="Drop shadow" to="ドロップシャドウ" />
+  <word en="Focus highlight" to="フォーカスの強調" />
+  <word en="Title bar" to="タイトルバー" />
+  <word en="Title strip" to="タイトル帯" />
+  <word en="See-through" to="透過" />
+  <word en="Frosted blur" to="すりガラスぼかし" />
+  <word en="Reset every window to the default" to="すべてのウィンドウをデフォルトに戻す" />
+  <word en="Glass" to="ガラス" />
+  <word en="Active window opacity" to="操作中ウィンドウの不透明度" />
+  <word en="Inactive window opacity" to="非操作ウィンドウの不透明度" />
+  <word en="Menu transparency" to="メニューの透明度" />
+  <word en="Name tag background opacity" to="ネームタグ背景の不透明度" />
+  <word en="Buttons, menus and bars" to="ボタン・メニュー・バー" />
+  <word en="Button style" to="ボタンのスタイル" />
+  <word en="Right-click menu" to="右クリックメニュー" />
+  <word en="Top of screen" to="画面上部" />
+  <word en="Top bar" to="上部バー" />
+  <word en="Docked bar" to="固定バー" />
+  <word en="Floating glass bar" to="フローティングガラスバー" />
+  <word en="Left toolbar" to="左ツールバー" />
+  <word en="Right toolbar" to="右ツールバー" />
+  <word en="Bottom toolbar" to="下ツールバー" />
+  <word en="Interface tone" to="画面の色調" />
+  <word en="Grayscale" to="グレースケール" />
+  <word en="Shine" to="つや" />
+  <word en="Hue shift by area" to="領域別の色相シフト" />
+  <word en="Windows and panels" to="ウィンドウとパネル" />
+  <word en="Menu bar and pie menu" to="メニューバーとパイメニュー" />
+  <word en="Buttons and icons" to="ボタンとアイコン" />
+  <word en="Text, chat and tooltips" to="文字・チャット・ツールチップ" />
+  <word en="Inventory" to="インベントリ" />
+  <word en="Map and world overlays" to="地図とワールドの重ね表示" />
+  <word en="Script editor" to="スクリプトエディター" />
+  <word en="Everything else" to="その他すべて" />
+  <word en="Windows with their own look" to="独自の外観を持つウィンドウ" />
+  <word en="Imported [NAME]." to="[NAME]をインポートしました。" />
+  <word en="Theme exported." to="テーマを書き出しました。" />
+  <word en="The theme could not be exported." to="テーマを書き出せませんでした。" />
+  <word en="Built-in" to="内蔵" />
+  <word en="Yours" to="自作" />
+  <word en="No themes were found." to="テーマが見つかりませんでした。" />
+  <word en="Applied [NAME]." to="[NAME]を適用しました。" />
+  <word en="Save as my theme" to="マイテーマとして保存" />
+  <word en="All colours (for editing by hand)" to="すべての色（手動編集用）" />
+  <word en="Import theme file" to="テーマファイルをインポート" />
+  <word en="My theme" to="マイテーマ" />
+  <word en="Export theme file" to="テーマファイルをエクスポート" />
+  <word en="Click again to delete" to="もう一度クリックで削除" />
+  <word en="Delete my theme" to="マイテーマを削除" />
+  <word en="Delete [NAME]? Click again to confirm." to="[NAME]を削除しますか？もう一度クリックして確定します。" />
+  <word en="Deleted [NAME]." to="[NAME]を削除しました。" />
+  <word en="The theme could not be deleted." to="テーマを削除できませんでした。" />
   <word en="FREE" to="自由" />
   <word en="RECEIVING THE FULL IMAGE" to="完全な画像を受信中" />
   <word en="RECEIVING" to="受信中" />
@@ -2370,7 +2617,6 @@
   <word en="[BEFORE] to [AFTER] fps measured with this change" to="この変更で [BEFORE] → [AFTER] fps を計測" />
   <word en="No clear gain here ([BEFORE] fps before, [AFTER] after)." to="明確な向上はありません（前 [BEFORE] fps、後 [AFTER]）。" />
   <word en="KEEP ANYWAY" to="それでも維持" />
-  <word en="KEEP" to="維持" />
   <word en="CHECK AGAIN" to="再確認" />
   <word en="Time to draw each person, most expensive first." to="各アバターの描画時間（負荷の高い順）。" />
   <word en="What each thing you wear costs to draw." to="身に着けている各アイテムの描画負荷。" />
@@ -2416,6 +2662,9 @@
   <word en="Dotted Line" to="点線" />
   <word en="Dashed Line" to="破線" />
   <word en="Dash-Dot Line" to="一点鎖線" />
+  <word en="512 px and up" to="512 px以上" />
+  <word en="1024 px and up" to="1024 px以上" />
+  <word en="2048 px and up" to="2048 px以上" />
   <word en="Override CPU Core Count (0=Auto)" to="CPUコア数の指定 (0=自動)" />
   <word en="Default Cores for Texture Decode" to="テクスチャデコードの既定コア数" />
   <word en="Min Cores for Decode" to="デコードの最小コア数" />
@@ -2515,7 +2764,6 @@
   <word en="Intensity factor for ambient occlusion" to="環境遮蔽の強度係数" />
   <word en="SSAO Effect Strength" to="SSAO効果の強さ" />
   <word en="Overall strength/visibility of SSAO effect" to="SSAO効果全体の強さ／見え方" />
-  <word en="Enable Bump Mapping &amp; Shiny" to="バンプマッピングと光沢を有効化" />
   <word en="Enable Glow Effects" to="グロー効果を有効化" />
   <word en="Glow Resolution (2^N)" to="グロー解像度 (2^N)" />
   <word en="Enable D3D11 Debug Layer" to="D3D11デバッグレイヤーを有効化" />
@@ -2575,27 +2823,57 @@
   <word en="Depth-write alpha threshold (1.01 = off)" to="深度書込アルファ閾値 (1.01=オフ)" />
   <word en="Alpha projector lights (max)" to="アルファ投影光源（最大）" />
   <word en="Projected lights on transparent surfaces" to="透明な面への投影光" />
+  <word en="Click through transparent areas" to="透明部分をクリックで通過" />
+  <word en="Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default." to="クリック、ホバー、着座がテクスチャの透けた部分を通り抜けて、後ろにあるものに届きます。既定はオンです。" />
+  <word en="Automatic alpha masks" to="自動アルファマスク" />
+  <word en="Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default." to="草木やフェンスのような切り抜きテクスチャを硬い輪郭で描画します。ブレンドより前後関係が正しくなります。リグ付きメッシュには影響しません。既定はオンです。" />
+  <word en="Masks on HUDs and fullbright" to="HUDとフルブライトのマスク" />
+  <word en="The same automatic masking for HUD attachments and fullbright faces. On by default." to="HUD装着物とフルブライトの面にも同じ自動マスクを適用します。既定はオンです。" />
   <word en="Enable Screen Space Reflections" to="スクリーンスペース反射を有効化" />
   <word en="SSR Ray March Iterations" to="SSRレイマーチ反復回数" />
   <word en="Number of ray marching steps. Higher = better quality but lower performance." to="レイマーチのステップ数。大きいほど高品質ですが、性能は下がります。" />
-  <word en="SSR Ray Step Size" to="SSRレイのステップ幅" />
-  <word en="Step size for ray marching. Larger = longer distance, less accuracy." to="レイマーチのステップ幅。大きいほど遠くまで届きますが、精度は下がります。" />
   <word en="SSR Distance Bias" to="SSR距離バイアス" />
-  <word en="Bias to apply when rejecting samples based on distance." to="距離に基づいてサンプルを除外するときに適用するバイアス。" />
-  <word en="SSR Glossy Samples" to="SSR光沢サンプル数" />
-  <word en="Samples for glossy reflections. Higher = smoother but slower." to="光沢反射のサンプル数。大きいほど滑らかですが、遅くなります。" />
-  <word en="SSR Adaptive Step Multiplier" to="SSR適応ステップ倍率" />
-  <word en="Multiplier for adaptive ray step sizing. Higher = faster but less accurate." to="適応型レイステップ幅の倍率。大きいほど速いですが、精度は下がります。" />
+  <word en="How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only." to="レイが面の裏側にどこまで入ってもヒットと見なすかを指定します。大きいと隙間は埋まりますが、輪郭がにじむことがあります。0は正確な交差のみです。" />
   <word en="SSR Glossiness Threshold" to="SSR光沢しきい値" />
-  <word en="Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="SSRが働く最小の光沢度。低くすると本物のスクリーンスペース反射を持つ面が増えますが、鏡面でない通常のジオメトリも大量に対象になり、GPU時間が増えます。「マテリアル」タブの反射プローブのゲートとは別物で、そちらはSSRではなくプローブに影響します。" />
+  <word en="Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="この光沢度で反射が最大の強さになります（0.70未満にはなりません）。そこから下の0.15の光沢度の幅で消えていきます。低くすると本物のスクリーンスペース反射を持つ面が増えますが、鏡面でない通常のジオメトリも大量に対象になり、GPU時間が増えます。「マテリアル」タブの反射プローブのゲートとは別物で、そちらはSSRではなくプローブに影響します。" />
   <word en="SSR Depth Reject Bias" to="SSR深度除外バイアス" />
-  <word en="Rejects screen-space reflection hits closer than this depth bias." to="この深度バイアスより近いスクリーンスペース反射のヒットを除外します。" />
+  <word en="Skips reflection rays that start closer to the camera than this distance, in metres." to="この距離（メートル）よりカメラに近い位置から始まる反射レイを省略します。" />
   <word en="SSR Miss Fill" to="SSRミス補完" />
   <word en="Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it." to="SSRが当たらない箇所に残すプローブ反射。0 = なし、1 = プローブそのまま。ヒットした箇所は常に置き換わります。" />
+  <word en="SSR Reach" to="SSR 到達距離" />
+  <word en="How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead." to="反射レイが進める距離（メートル）です。それより先は反射プローブが表示されます。" />
+  <word en="SSR Reach Fade" to="SSR 到達距離の減衰" />
+  <word en="How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster." to="到達距離の限界付近で反射が消える鋭さです。大きいほど長く保たれ、その後急に消えます。" />
+  <word en="SSR Thickness" to="SSR 厚み" />
+  <word en="How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges." to="引き伸ばされた面や傾いた面をどこまでヒットと見なすかを指定します。大きいと斜面の隙間は埋まりますが、大きすぎると輪郭がにじみます。" />
+  <word en="SSR Roughness Blur" to="SSR 粗さぼかし" />
+  <word en="How much rough surfaces blur their reflection. 0 keeps every reflection sharp." to="粗い面の反射をどれだけぼかすかを指定します。0はすべての反射が鮮明なままです。" />
+  <word en="SSR Edge Hold" to="SSR 画面端の保持" />
+  <word en="Higher keeps reflections solid closer to the screen edge; lower fades them out earlier." to="大きいほど画面の端近くまで反射が保たれ、小さいほど早く消えます。" />
+  <word en="SSR Grazing Hold" to="SSR 浅い角度の保持" />
+  <word en="Higher keeps reflections solid at glancing angles; lower fades them out earlier." to="大きいほど浅い角度でも反射が保たれ、小さいほど早く消えます。" />
+  <word en="SSR March Blend" to="SSR マーチブレンド" />
+  <word en="March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades." to="反射のヒットが消え始めるマーチのステップです。それより前のヒットは保たれ、後のヒットは薄れていきます。128では消えません。" />
+  <word en="SSR March Softness" to="SSR マーチの柔らかさ" />
+  <word en="Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend." to="「マーチブレンド」のステップ前後で減衰する幅（ステップ数）です。0はくっきり切れ、大きいほど緩やかになります。" />
+  <word en="SSR Dissolve Start" to="SSR ディゾルブ開始" />
+  <word en="March step where the distance dissolve begins. Before it reflections stay sharp and exact." to="距離ディゾルブが始まるマーチのステップです。それより前の反射は鮮明で正確なままです。" />
+  <word en="SSR Dissolve Range" to="SSR ディゾルブ範囲" />
+  <word en="Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual." to="開始後、ディゾルブがゼロから最大の強さに達するまでのマーチのステップ数です。大きいほど緩やかになります。" />
+  <word en="SSR Dissolve Gap Fill" to="SSR ディゾルブ隙間埋め" />
+  <word en="How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off." to="ディゾルブが強まるにつれ、なめらかに続く面をレイのどこまで後ろでも受け入れるかを指定し、平らな面や浅い角度の面の隙間を埋めます。0でオフです。" />
+  <word en="SSR Dissolve Blur" to="SSR ディゾルブぼかし" />
+  <word en="How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off." to="ディゾルブが強まるにつれ、遠い反射をどれだけ強くぼかすかを指定し、残った部分が形をやわらかく感じさせる程度にします。0でオフです。" />
+  <word en="SSR Neighbour Fill" to="SSR 近傍補完" />
+  <word en="Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off." to="反射レイが平らな面の裏を通って外れた場合、その面上でこのピクセル数だけ離れた隣の点が何に当たるかを調べてから、レイを再試行します。帯状の隙間を埋めます。0でオフです。" />
+  <word en="SSR Brightness" to="SSR 明るさ" />
+  <word en="Brightness boost on screen-space reflection hits." to="スクリーンスペース反射がヒットした部分の明るさを増します。" />
+  <word en="SSR Saturation" to="SSR 彩度" />
+  <word en="Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost." to="反射のヒット部分の彩度です。1は明るさの増加前の色を変えません。" />
+  <word en="SSR Highlight Pop" to="SSR ハイライト強調" />
+  <word en="Extra lift for bright light sources (lamps, screens, windows) in reflections." to="反射内の明るい光源（ランプ、画面、窓など）をさらに持ち上げます。" />
   <word en="Water SSR Iterations" to="水面SSR反復回数" />
   <word en="Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR." to="水面のレイマーチ反復回数。水面の性能向上のため、全体のSSRより少なくします。0にすると水面SSRは無効です。" />
-  <word en="Water SSR Ray Step" to="水面SSRレイステップ" />
-  <word en="Step size for water reflections. Adjust to balance distance vs accuracy." to="水面反射のステップ幅。距離と精度のバランスを調整します。" />
   <word en="Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood." to="マスタースイッチ。プローブシステムを完全に有効／無効にします。シェーダーの再構築が必要です。上級者向けのヒント: 控えめな見た目には「反射の強度」を下げ、屋内で空の色を消すには「彩度」を下げ、反射を柔らかくするにはぼかしを上げ、暗い雰囲気にするには「環境光への寄与」を下げます。" />
   <word en="Content in each reflection: sky and clouds, plus terrain, plus water, or everything." to="各反射の内容: 空と雲、それに地形、さらに水、またはすべて。" />
   <word en="Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame." to="「1回」は一度だけ撮影します。「静的」は静的な景色を更新します。「静的と動的」はアバターと動くオブジェクトも加えます。「リアルタイム」は毎フレーム撮影し直します。" />
@@ -2639,8 +2917,6 @@
   <word en="How far each reflection capture reaches. Not the view draw distance." to="各反射撮影が届く距離。画面の描画距離とは別です。" />
   <word en="Default Probe Update Period (s)" to="既定プローブの更新間隔（秒）" />
   <word en="Seconds between refreshes of the sky/default probe, which also drives ambient light." to="空／既定プローブを更新する間隔（秒）。このプローブは環境光にも使われます。" />
-  <word en="Probe Fade Weight" to="プローブのフェード量" />
-  <word en="How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change." to="空／既定プローブの更新を一度にどれだけ反映するか。1.0=瞬時に切替（従来の動作）、小さいほど空や雲の変化時の急な切り替わりが滑らかになります。" />
   <word en="Mirror Probe Distance (m)" to="ミラープローブ距離 (m)" />
   <word en="Distance at which the mirror probe is considered by the reflection scheduler." to="反射スケジューラがミラープローブを対象にする距離。" />
   <word en="SSAO Irradiance Scale" to="SSAO放射照度スケール" />
@@ -2667,7 +2943,6 @@
   <word en="Lower = sharper colour at distance. Only used while the checkbox above is on." to="低いほど遠くの色が鮮明になります。上のチェックボックスがオンのときのみ使われます。" />
   <word en="PBR: use legacy lobe, not GGX" to="PBR: GGXでなく従来ローブを使う" />
   <word en="PBR surfaces under projector lights only. Off = GGX." to="プロジェクター光源下のPBR面のみ。オフ = GGX。" />
-  <word en="Bump and shiny effects on legacy materials. Off disables them entirely." to="従来のマテリアルのバンプと光沢の効果です。オフにすると完全に無効になります。" />
   <word en="Water Metallic Factor" to="水のメタリック係数" />
   <word en="Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!" to="水の金属感を制御します。1.0=金属のような完全反射、0.35=最小値（これより低いと白飛びします）。標準ビューワでは1.0に固定されています！" />
   <word en="Water Roughness Override" to="水の粗さの指定" />
@@ -2705,7 +2980,6 @@
   <word en="Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog." to="水中の見通しを制御します。0.3=非常に透明、1.0=標準、3.0=非常に濁る。水上のフォグには影響しません。" />
   <word en="Horizon Fade Intensity" to="水平線フェードの強度" />
   <word en="Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close." to="くっきりした水と空の境界線を、大気のかすみで和らげます。0=オフ（標準の鮮明な線）。約3.0未満は暗く、約6.0超は露出過多になります。約4.0が最適です。視線の角度に応じてフェードするため、影響するのは遠くの水平線だけで、近くの水には及びません。" />
-  <word en="Theme" to="テーマ" />
   <word en="Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style." to="「実際の星座」は、様式化した見分けやすい星座の形（正確な天文データではありません）を星空に配置します。「星月夜」はゴッホ風の青と金の渦巻きスタイルです。" />
   <word en="Draw constellation lines" to="星座線を描く" />
   <word en="Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed." to="各星座の星を実際の形に結ぶ細い点線で、星図のように重ねます。再起動せず切り替えられます。" />
@@ -2769,31 +3043,7 @@
   <word en="Low (Bass)" to="低音" />
   <word en="Mid" to="中音" />
   <word en="High (Treble)" to="高音" />
-  <word en="Grayscale" to="グレースケール" />
-  <word en="Desaturates every UI element covered by this system, independent of the sliders below" to="下のスライダーとは別に、この仕組みの対象となるすべてのUI要素の彩度をなくします" />
-  <word en="1.0=neutral, &lt;1.0=flatter/lower contrast, &gt;1.0=punchier/higher contrast" to="1.0=中間、&lt;1.0=平坦で低コントラスト、&gt;1.0=くっきり高コントラスト" />
-  <word en="Shine" to="つや" />
-  <word en="Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest" to="固定の斜めのガラス風光沢ハイライトを重ねます。0=オフ、1.0=最も強い" />
-  <word en="Floaters, Panels &amp; Notifications" to="ウィンドウ・パネル・通知" />
-  <word en="Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles" to="ウィンドウの枠、パネルの背景（通知ポップアップ、音量／プルダウンパネル）、タイトルバー、サイズ変更ハンドル" />
-  <word en="Menu Bar &amp; Pie Menu" to="メニューバーとパイメニュー" />
-  <word en="Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here." to="メニューバーとパイ（円形）メニューの背景、チクレットの点滅、システムウェル。ツールバーボタンのアイコンは、ここではなく操作部品の項目です。" />
-  <word en="Buttons, Icons &amp; Controls" to="ボタン・アイコン・操作部品" />
-  <word en="Buttons, toolbar &amp; CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected." to="ボタン、ツールバーとCHUIのアイコン、スライダー、スクロールバー、進行状況バー、色見本。アバター／RLのプロフィール写真は常に保護されます。" />
-  <word en="Text, Chat &amp; Tooltips" to="文字・チャット・ツールチップ" />
-  <word en="Chat/IM text, nametags, tooltip &amp; notification text colors (notification backgrounds are under Floaters)" to="チャット／IMの文字、ネームタグ、ツールチップと通知の文字色（通知の背景はウィンドウの項目です）" />
-  <word en="Inventory, Folders &amp; Items" to="持ち物・フォルダ・アイテム" />
-  <word en="Inventory panel colors, folder &amp; item type icons, filters, outfit gallery" to="持ち物パネルの色、フォルダとアイテム種類のアイコン、フィルター、アウトフィットギャラリー" />
-  <word en="Map &amp; World Overlays" to="地図とワールド上の表示" />
-  <word en="Minimap, beacons, pathfinding, selection silhouettes" to="ミニマップ、ビーコン、パスファインディング、選択時の輪郭" />
-  <word en="Script Editor" to="スクリプトエディター" />
-  <word en="Script editor background and syntax highlighting" to="スクリプトエディターの背景と構文の色分け" />
-  <word en="Everything Else" to="その他すべて" />
-  <word en="Login screen and any other flat UI color not covered by the categories above" to="ログイン画面と、上の分類に含まれないその他の単色UI" />
-  <word en="Enable fade-in" to="フェードインを有効化" />
-  <word en="Floaters fade in smoothly over time instead of appearing instantly" to="ウィンドウが瞬時に現れず、滑らかにフェードインします" />
-  <word en="Fade-in time (seconds)" to="フェードイン時間（秒）" />
-  <word en="How long a floater takes to fade from transparent to fully visible when it opens" to="ウィンドウを開くとき、透明から完全に表示されるまでの時間" />
+  <word en="Colours, window design, chat colours and picture effects are all set there." to="色、ウィンドウのデザイン、チャットの色、画面効果はすべてそこで設定します。" />
   <word en="Enable Ground Movement Smoothing" to="地上移動の平滑化を有効化" />
   <word en="Smooth acceleration/deceleration for walking and running" to="歩行と走行の加速／減速を滑らかにします" />
   <word en="Acceleration (s)" to="加速時間（秒）" />
@@ -2828,6 +3078,14 @@
   <word en="Particle Glow" to="パーティクルの発光" />
   <word en="Use DXVK (Vulkan)" to="DXVK (Vulkan) を使う" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="D3D11/DXGIのバックエンドを、DXVK同梱のVulkan変換レイヤーに置き換えます。既定はオフ。" />
+  <word en="Grass Height Offset (m)" to="草の高さオフセット (m)" />
+  <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="すべての草を地面に対して上下させます。小さな負の値にすると葉の下の隙間が埋まります。変化は自分にだけ見えます。" />
+  <word en="Decode textures on the GPU" to="GPUでテクスチャをデコード" />
+  <word en="EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once." to="実験的機能: 512x512以上のJPEG 2000テクスチャをCPUではなくGPU (OpenCL) でデコードし、読み込み中のCPUコアの負担を減らします。問題が起きた場合はCPUに切り替えます。すぐに反映されます。" />
+  <word en="Smallest texture on the GPU" to="GPUを使う最小テクスチャ" />
+  <word en="Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point." to="この大きさ（幅 x 高さ）以上のテクスチャはGPUでデコードします。小さいものは同じ速さのCPUに任せます。1024が釣り合いの良い値です。" />
+  <word en="GPU decodes at once" to="GPUの同時デコード数" />
+  <word en="How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy." to="GPUが同時にデコードするテクスチャの数です。GPUがふさがっている間に届いた大きなテクスチャはCPUでデコードされるため、少ないほどCPUに、多いほどGPUに頼ります。2でGPUを常に稼働させられます。" />
   <word en="Reset S24 Engine to defaults" to="S24 Engine を初期値に戻す" />
   <word en="Reset every S24 Engine setting to its default. Takes effect at once." to="S24 Engine のすべての設定を初期値に戻します。すぐに反映されます。" />
   <word en="Purge Texture Cache" to="テクスチャキャッシュを削除" />
@@ -2878,9 +3136,11 @@
   <word en="Sorting" to="ソート" />
   <word en="Distance and Depth" to="距離と深度" />
   <word en="Projectors" to="プロジェクター" />
+  <word en="Picking" to="クリック判定" />
+  <word en="Automatic Masking" to="自動マスク" />
   <word en="Global" to="全体" />
   <word en="Depth and Fill" to="深度と補完" />
-  <word en="Water" to="水" />
+  <word en="Reach and Shape" to="到達距離と形状" />
   <word en="Sampling" to="サンプリング" />
   <word en="Tone" to="色調" />
   <word en="Light" to="光" />
@@ -2889,14 +3149,12 @@
   <word en="Reflection gates" to="反射ゲート" />
   <word en="Normal &amp; Specular Maps" to="法線・スペキュラマップ" />
   <word en="Projector Specular" to="プロジェクターのスペキュラ" />
-  <word en="Legacy Materials" to="従来のマテリアル" />
   <word en="Surface" to="表面" />
   <word en="Reflection" to="反射" />
   <word en="Colour tint" to="色味" />
   <word en="Motion" to="動き" />
   <word en="Depth" to="深さ" />
   <word en="Star Theme" to="星のテーマ" />
-  <word en="Stars" to="星" />
   <word en="Nebula and Meteors" to="星雲と流星" />
   <word en="2.5D Clouds" to="2.5D雲" />
   <word en="Cloud Cells" to="雲のセル" />
@@ -2904,16 +3162,14 @@
   <word en="10-band equalizer (VLC)" to="10バンドイコライザー (VLC)" />
   <word en="Stream and Engine" to="ストリームとエンジン" />
   <word en="3-band equalizer (FMOD)" to="3バンドイコライザー (FMOD)" />
-  <word en="Hue shift by area" to="領域別の色相シフト" />
-  <word en="Colour profiles" to="カラープロファイル" />
-  <word en="UI Fade-in Time" to="UIのフェードイン時間" />
-  <word en="Ground" to="地上" />
   <word en="Flight" to="飛行" />
   <word en="Flight Thresholds" to="飛行のしきい値" />
   <word en="GLTF" to="GLTF" />
   <word en="Mirrors and Cubemaps" to="ミラーとキューブマップ" />
   <word en="Selection Beam" to="選択ビーム" />
   <word en="DXVK (Vulkan Backend)" to="DXVK（Vulkanバックエンド）" />
+  <word en="Grass" to="草" />
+  <word en="GPU Texture Decode" to="GPUテクスチャデコード" />
   <word en="Caches" to="キャッシュ" />
   <word en="Shaders and Logs" to="シェーダーとログ" />
   <word en="Danger Zone" to="危険な操作" />
@@ -2992,7 +3248,6 @@
   <word en="Your time [TIME]" to="現地時間 [TIME]" />
   <word en="same from SL Time" to="SL時間と同じ" />
   <word en="[OFFSET] from SL Time" to="SL時間から[OFFSET]" />
-  <word en="DAY" to="昼" />
   <word en="NIGHT" to="夜" />
   <word en="Sec" to="秒" />
   <word en="Now" to="現在" />
@@ -3031,7 +3286,6 @@
   <word en="SHOW SELECTION" to="選択場所を表示" />
   <word en="centre the map on it" to="そこを地図の中央にする" />
   <word en="MAP EFFECTS" to="マップ効果" />
-  <word en="REGION" to="リージョン" />
   <word en="RATING" to="区分" />
   <word en="Every setting is back at its default" to="すべての設定が初期値に戻りました" />
   <word en="(detected: Class [NUMBER])" to="（検出: クラス [NUMBER]）" />
@@ -3039,7 +3293,6 @@
   <word en="Active with the FMOD engine" to="FMODエンジンで有効" />
   <word en="Bass" to="低音" />
   <word en="Treble" to="高音" />
-  <word en="Tint" to="色味" />
   <word en="Over water" to="水に重ねた色" />
   <word en="rejected" to="除外" />
   <word en="blended" to="混合" />
@@ -3051,21 +3304,6 @@
   <word en="evicting" to="退避中" />
   <word en="forced" to="強制" />
   <word en="Eviction starts at [START] MB and is forced at [FORCE] MB." to="退避は[START] MBで開始し、[FORCE] MBで強制されます。" />
-  <word en="Accent" to="アクセント" />
-  <word en="Second accent" to="第2アクセント" />
-  <word en="Window ground" to="ウィンドウの地色" />
-  <word en="Glass" to="ガラス" />
-  <word en="Paste" to="貼り付け" />
-  <word en="No effect" to="効果なし" />
-  <word en="Colour cycle" to="カラーサイクル" />
-  <word en="Breathe" to="呼吸" />
-  <word en="Drift" to="ドリフト" />
-  <word en="Tint window grounds too" to="ウィンドウの地色も染める" />
-  <word en="Follow the Windows accent colour" to="Windowsのアクセントカラーに合わせる" />
-  <word en="Tint older windows to match" to="従来のウィンドウも合わせる" />
-  <word en="The ground is darkened so that text stays readable." to="文字が読めるように地色を暗くしています。" />
-  <word en="Windows set to DISP: Auto follow this theme. Warning colours never change." to="DISP: Autoのウィンドウはこのテーマに従います。警告の色は変わりません。" />
-  <word en="Reset" to="リセット" />
   <word en="[COUNT] changed" to="[COUNT]件変更" />
   <word en="[COUNT] advanced settings hidden.  Show with Expert" to="詳細設定[COUNT]件が非表示です。「エキスパート」で表示" />
   <word en="1 advanced setting hidden.  Show with Expert" to="詳細設定1件が非表示です。「エキスパート」で表示" />
@@ -3080,7 +3318,6 @@
   <word en="[COUNT] settings differ from the defaults. Changes apply as you make them." to="[COUNT]件の設定が初期値と異なります。変更は操作と同時に反映されます。" />
   <word en="1 setting differs from the defaults. Changes apply as you make them." to="1件の設定が初期値と異なります。変更は操作と同時に反映されます。" />
   <word en="Every setting is at its default." to="すべての設定が初期値です。" />
-  <word en="Delete UI hue color profile '[NAME]'?" to="UI色相プロファイル「[NAME]」を削除しますか？" />
   <word en="[NAME] is back at its defaults" to="[NAME]を初期値に戻しました" />
   <word en="Back to the default, [VALUE]" to="初期値に戻す: [VALUE]" />
   <word en="Back to the default" to="初期値に戻す" />
@@ -3090,7 +3327,6 @@
   <word en="Take any colour seen in the main view" to="メイン画面に見える色を取得します" />
   <word en="FACE TINT" to="面の色味" />
   <word en="Take the colour tint set on an object's face" to="オブジェクトの面に設定された色味を取得します" />
-  <word en="PASTE" to="貼り付け" />
   <word en="Read a colour from the clipboard: hex, RGB or an LSL vector" to="クリップボードから色を読み取ります：16進、RGB、LSLベクトル" />
   <word en="HOVER HEIGHT" to="ホバー高さ" />
   <word en="CONVERSATIONS" to="会話" />
@@ -3124,7 +3360,6 @@
   <word en="Fastest" to="最速" />
   <word en="Faster" to="高速" />
   <word en="Balanced" to="バランス" />
-  <word en="Good" to="良好" />
   <word en="Better" to="高品質" />
   <word en="Best" to="最高品質" />
   <word en="Back to what you opened with" to="開いた時の状態に戻す" />
@@ -3233,9 +3468,6 @@
   <word en="BOTTOM BAR" to="下のバー" />
   <word en="LEFT BAR" to="左のバー" />
   <word en="RIGHT BAR" to="右のバー" />
-  <word en="Glow on hover" to="ホバーで発光" />
-  <word en="Sleep and rise" to="隠れて浮上" />
-  <word en="Icons, floating names" to="アイコンと浮かぶ名前" />
   <word en="The standard look. Always on screen." to="標準の見た目。常に表示されます。" />
   <word en="Shrinks to a thin rail until you approach." to="近づくまで細いラインに縮みます。" />
   <word en="Icons only. Names appear on hover." to="アイコンのみ。ホバーで名前を表示します。" />
@@ -3251,4 +3483,28 @@
   <word en="INCOMING CALL" to="着信" />
   <word en="CALL" ctx="title" to="ボイスコール" />
   <word en="Incoming Call" to="着信" />
+  <word en="NOW PLAYING" to="再生中" />
+  <word en="parcel" to="区画" />
+  <word en="in use" to="使用中" />
+  <word en="avatar" to="アバター" />
+  <word en="outside" to="区画外" />
+  <word en="this parcel" to="この区画" />
+  <word en="Start" to="開始" />
+  <word en="Play" to="再生" />
+  <word en="NEARBY MEDIA" to="周囲のメディア" />
+  <word en="Stop all" to="すべて停止" />
+  <word en="Start all" to="すべて開始" />
+  <word en="Less" to="簡易表示" />
+  <word en="This parcel" to="この区画" />
+  <word en="Outside" to="区画外" />
+  <word en="No media nearby" to="近くにメディアはありません" />
+  <word en="Sound and media preferences" to="サウンドとメディアの環境設定" />
+  <word en="CAMERA VIEWS" to="カメラ視点" />
+  <word en="GRAPHICS PRESETS" to="グラフィックプリセット" />
+  <word en="Click to mute or unmute" to="クリックでミュート／解除" />
+  <word en="off" to="オフ" />
+  <word en="VOLUME" to="音量" />
+  <word en="Master" to="マスター" />
+  <word en="Gesture sounds" to="ジェスチャー音" />
+  <word en="Click a name to mute it." to="名前をクリックするとミュートします。" />
 </words>

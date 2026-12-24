@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_modes"><menu_item_check name="compact_view" label="Compacte weergave" /><menu_item_check name="expanded_view" label="Uitgebreide weergave" /><menu_item_check name="IMShowTime" label="Tijd tonen" /><menu_item_check name="IMShowNamesForP2PConv" label="Namen tonen in gesprekken met één persoon" /></toggleable_menu>

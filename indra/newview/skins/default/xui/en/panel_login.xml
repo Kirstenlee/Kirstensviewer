@@ -331,7 +331,7 @@
   <text
     follows="left|top"
     font="SansSerifMedium"
-    text_color="EmphasisColor"
+    text_color="UiLink"
                height="15"
     name="forgot_password_text"
                left="60"

@@ -32,7 +32,7 @@
 #include "llstring.h"
 #include "llrect.h"
 #include "lluictrlfactory.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 // Globals
 static LLDefaultChildRegistry::Register<LLVirtualTrackball> register_virtual_trackball("sun_moon_trackball");
@@ -173,7 +173,7 @@ bool LLVirtualTrackball::postBuild()
 
 void LLVirtualTrackball::drawThumb(S32 x, S32 y, ThumbMode mode, bool upperHemi)
 {
-    LLUIImage* thumb;
+    DXUIImage* thumb;
     if (mode == ThumbMode::SUN)
     {
         if (upperHemi)

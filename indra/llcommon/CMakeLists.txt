@@ -40,7 +40,6 @@ set(llcommon_SOURCE_FILES
     llcrc.cpp
     llcriticaldamp.cpp
     lldate.cpp
-    lldeadmantimer.cpp
     lldependencies.cpp
     lldictionary.cpp
     llerror.cpp
@@ -80,7 +79,6 @@ set(llcommon_SOURCE_FILES
     llpredicate.cpp
     llprocess.cpp
     llprocessor.cpp
-    llprocinfo.cpp
     llqueuedthread.cpp
     llrand.cpp
     llrefcount.cpp
@@ -148,7 +146,6 @@ set(llcommon_HEADER_FILES
     llcrc.h
     llcriticaldamp.h
     lldate.h
-    lldeadmantimer.h
     lldefs.h
     lldependencies.h
     lldepthstack.h
@@ -200,7 +197,6 @@ set(llcommon_HEADER_FILES
     llpriqueuemap.h
     llprocess.h
     llprocessor.h
-    llprocinfo.h
     llptrto.h
     llqueuedthread.h
     llrand.h

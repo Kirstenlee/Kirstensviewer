@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="mfa_challenge"><button name="continue_btn" label="Continuer" /><button name="cancel_btn" label="Annuler" /></floater>

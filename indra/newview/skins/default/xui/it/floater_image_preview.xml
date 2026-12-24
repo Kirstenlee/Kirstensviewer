@@ -27,7 +27,7 @@ immagine come:
 
 Prova a salvare in formato targa (.tga) a 24 bit.
 	</text>
-	<check_box label="Usa compressione ottimizzata" name="lossless_check"/>
+	<check_box label="Senza perdita (128 x 128 o meno)" name="lossless_check"/>
 	<button label="Annulla" name="cancel_btn"/>
 	<button label="Carica ([AMOUNT] L$)" name="ok_btn"/>
 </floater>

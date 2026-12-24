@@ -128,7 +128,6 @@ public:
 
     void updateNetStats(); // Update network statistics for all the regions...
 
-    void printPacketsLost();
     void requestCacheMisses();
 
     // deal with map object updates in the world.
@@ -149,7 +148,6 @@ public:
     void getInfo(LLSD& info);
     U32  getNumOfActiveCachedObjects() const {return mNumOfActiveCachedObjects;}
 
-    void clearAllVisibleObjects();
 public:
     typedef std::list<LLViewerRegion*> region_list_t;
     const region_list_t& getRegionList() const { return mActiveRegionList; }

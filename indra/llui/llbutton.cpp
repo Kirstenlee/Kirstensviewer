@@ -30,6 +30,11 @@
 #define LLBUTTON_CPP
 #include "llbutton.h"
 
+#include "kvbuttonpaint.h"
+#include "kvshape.h"
+#include "llpanel.h"
+#include "lltabcontainer.h"
+
 // Linden library includes
 #include "v4color.h"
 #include "llstring.h"
@@ -43,12 +48,12 @@
 #include "llfloater.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
-#include "llfontvertexbuffer.h"
+#include "DXFont.h"
+#include "DXFontVertexBuffer.h"
 #include "llwindow.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "llnotificationsutil.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lluictrlfactory.h"
 #include "lluiusage.h"
 #include "llhelp.h"
@@ -118,7 +123,8 @@ LLButton::Params::Params()
     held_down_delay("held_down_delay"),
     button_flash_enable("button_flash_enable", false),
     button_flash_count("button_flash_count"),
-    button_flash_rate("button_flash_rate")
+    button_flash_rate("button_flash_rate"),
+	role("role")
 {
     addSynonym(is_toggle, "toggle");
     changeDefault(initial_value, LLSD(false));
@@ -158,7 +164,7 @@ LLButton::LLButton(const LLButton::Params& p)
     mImageOverlayColor(p.image_overlay_color()),
     mImageOverlayDisabledColor(p.image_overlay_disabled_color()),
     mImageOverlaySelectedColor(p.image_overlay_selected_color()),
-    mImageOverlayAlignment(LLFontDX::hAlignFromName(p.image_overlay_alignment)),
+    mImageOverlayAlignment(DXFont::hAlignFromName(p.image_overlay_alignment)),
     mImageOverlayTopPad(p.image_top_pad),
     mImageOverlayBottomPad(p.image_bottom_pad),
     mImgOverlayLabelSpace(p.imgoverlay_label_space),
@@ -189,6 +195,7 @@ LLButton::LLButton(const LLButton::Params& p)
     mHandleRightMouse(p.handle_right_mouse),
     mFlashingTimer(NULL)
 {
+	if (p.role.isProvided()) { setRole(p.role()); }
     if (p.button_flash_enable)
     {
         // If optional parameter "p.button_flash_count" is not provided, LLFlashTimer will be
@@ -686,7 +693,7 @@ namespace
     // the identical "image * vertex-tint" architecture as floater chrome (imagep->draw() below),
     // so they need the identical fix. gUIHueShiftProgram is bound ONLY for this one draw call and
     // gUIProgram is rebound immediately after.
-    void drawButtonImage(LLUIImage* image, const LLRect& rect, const LLColor4& color)
+    void drawButtonImage(DXUIImage* image, const LLRect& rect, const LLColor4& color)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftControls", 0.f);
         F32 degrees = hue_shift_degrees;
@@ -702,15 +709,74 @@ namespace
         LLUI::unbindUIEffectsShader();
     }
 
-    void drawButtonImage(LLUIImage* image, S32 x, S32 y, const LLColor4& color)
+    void drawButtonImage(DXUIImage* image, S32 x, S32 y, const LLColor4& color)
     {
         drawButtonImage(image, LLRect(x, y + image->getHeight(), x + image->getWidth(), y), color);
     }
 
-    void drawButtonImage(LLUIImage* image, S32 x, S32 y, S32 width, S32 height, const LLColor4& color)
+    void drawButtonImage(DXUIImage* image, S32 x, S32 y, S32 width, S32 height, const LLColor4& color)
     {
         drawButtonImage(image, LLRect(x, y + height, x + width, y), color);
     }
+}
+
+void LLButton::setRole(const std::string& role)
+{
+	mRole = role == "danger" ? kvbutton::ROLE_DANGER : role == "caution" ? kvbutton::ROLE_CAUTION : kvbutton::ROLE_NORMAL;
+}
+
+// [S24] which of the stock image families this button wears, and the shape that goes with it. A button whose image
+// was made invisible (it draws itself) and anything with art of its own is left alone.
+bool LLButton::classify(kvbutton::State& state) const
+{
+	if (!mScaleImage || mImageUnselected.isNull() || mImageSelected.isNull()) return false;
+	if (mImageColor.get().mV[VALPHA] <= 0.01f) return false;
+	const std::string& off = mImageUnselected->getName();
+	const std::string& on = mImageSelected->getName();
+	auto starts = [](const std::string& s, const char* prefix) { return s.compare(0, strlen(prefix), prefix) == 0; };
+
+	if (starts(off, "PushButton_"))
+	{
+		// very tall ones are picture tiles, and offer chiclets are icons
+		if (!starts(on, "PushButton_") || getRect().getHeight() > 60) return false;
+		if (on == "PushButton_On" && off != "PushButton_On") return false;
+		if (off != "PushButton_Off" && off != "PushButton_Disabled" && off != "PushButton_On") return false;
+		state.primary = off == "PushButton_On";
+		return true;
+	}
+	if (off == "SegmentedBtn_Left_Off" && starts(on, "SegmentedBtn_Left_Selected"))
+	{
+		state.joinRight = true;
+		return true;
+	}
+	if (off == "SegmentedBtn_Right_Off" && starts(on, "SegmentedBtn_Right_Selected"))
+	{
+		state.joinLeft = true;
+		return true;
+	}
+	if (off == "DropDown_Off" && on == "DropDown_On")
+	{
+		state.compact = true;
+		state.arrow = kvbutton::ARROW_DOWN;
+		return true;
+	}
+	if ((off == "ComboButton_Off" && on == "ComboButton_Selected") || off == "ComboButton_UpOff")
+	{
+		state.joinLeft = true;
+		state.compact = true;
+		state.arrow = off == "ComboButton_UpOff" ? kvbutton::ARROW_UP : kvbutton::ARROW_DOWN;
+		return true;
+	}
+	// action strips under lists use the same pictures as bottom tabs, which stay as they are
+	if (starts(off, "Toolbar_") && starts(on, "Toolbar_") && !dynamic_cast<const LLTabContainer*>(getParent()))
+	{
+		if (off == "Toolbar_Left_Off") { state.joinRight = true; }
+		else if (off == "Toolbar_Right_Off") { state.joinLeft = true; }
+		else if (off == "Toolbar_Middle_Off") { state.joinLeft = state.joinRight = true; }
+		else return false;
+		return true;
+	}
+	return false;
 }
 
 // virtual
@@ -744,9 +810,9 @@ void LLButton::draw()
     bool use_glow_effect = false;
     LLColor4 highlighting_color = LLColor4::white;
     LLColor4 glow_color = LLColor4::white;
-    LLRender::eBlendType glow_type = LLRender::BT_ADD_WITH_ALPHA;
-    LLUIImage* imagep = NULL;
-    LLUIImage* image_glow = NULL;
+    DXRender::eBlendType glow_type = DXRender::BT_ADD_WITH_ALPHA;
+    DXUIImage* imagep = NULL;
+    DXUIImage* image_glow = NULL;
 
     //  Cancel sticking of color, if the button is pressed,
     //  or when a flashing of the previously selected button is ended
@@ -828,7 +894,7 @@ void LLButton::draw()
         {
             LLColor4 flash_color = mFlashBgColor.get();
             use_glow_effect = true;
-            glow_type = LLRender::BT_ALPHA; // blend the glow
+            glow_type = DXRender::BT_ALPHA; // blend the glow
 
             if (mFlashingTimer->isCurrentlyHighlighted() || !mFlashingTimer->isFlashingInProgress())
             {
@@ -882,8 +948,22 @@ void LLButton::draw()
     if( ll::ui::SearchableControl::getHighlighted() )
         label_color = ll::ui::SearchableControl::getHighlightFontColor();
 
+    // [S24] a button still wearing stock images is drawn by kvbutton instead; custom art stays as it is
+    kvbutton::State drawn_state;
+    const bool drawn = classify(drawn_state);
+
+    // checkboxes and radios still wearing the stock pictures, in the space the picture's box took
+    const std::string stock = !mShapeGlyph && !mScaleImage && mImageUnselected.notNull() && mImageColor.get().mV[VALPHA] > 0.01f
+        ? mImageUnselected->getName() : std::string();
+    const bool is_check = stock.compare(0, 9, "Checkbox_") == 0;
+    const bool is_radio = stock.compare(0, 12, "RadioButton_") == 0;
+    kvshape::Shape arrow_shape;
+    const bool is_arrow = !mShapeGlyph && mImageUnselected.notNull() && mImageColor.get().mV[VALPHA] > 0.01f
+        && kvshape::arrow(mImageUnselected->getName(), arrow_shape);
+    const bool shape_art = mShapeGlyph || ((is_check || is_radio || is_arrow) && kvbutton::style() != kvbutton::STYLE_CLASSIC);
+
     // overlay with keyboard focus border
-    if (hasFocus() && mDrawFocusBorder)
+    if (!drawn && !shape_art && hasFocus() && mDrawFocusBorder)
     {
         drawBorder(imagep, gFocusMgr.getFocusColor() % alpha, gFocusMgr.getFocusFlashWidth());
     }
@@ -899,9 +979,72 @@ void LLButton::draw()
         mCurGlowStrength = lerp(mCurGlowStrength, 0.f, LLSmoothInterpolation::getInterpolant(0.05f));
     }
 
+    // [S24] a shape button; the hover glow doubles as its ease-in
+    bool shaped = false;
+    if (is_check || is_radio)
+    {
+        const S32 side = mImageUnselected->getWidth();
+        const S32 bottom = getRect().getHeight() - side;
+        const S32 inset = is_check ? 1 : 0;
+        kvshape::Shape shape;
+        shape.plate = is_check ? kvshape::PLATE_BOX : kvshape::PLATE_ROUND;
+        shape.on = selected || getTentative();
+        shape.glyph = getTentative() ? kvshape::GLYPH_DASH : !selected ? kvshape::GLYPH_NONE
+            : is_check ? kvshape::GLYPH_TICK : kvshape::GLYPH_DOT;
+        shape.enabled = enabled;
+        shape.pressed = pressed && mDisplayPressedState;
+        shape.focus = hasFocus() && mDrawFocusBorder;
+        shape.lit = mCurGlowStrength / llmax(mHoverGlowStrength, 0.01f);
+        shape.alpha = alpha;
+        shaped = kvshape::draw(LLRect(inset, bottom + side - inset, side - inset, bottom + inset), shape);
+    }
+    else if (is_arrow)
+    {
+        arrow_shape.enabled = enabled;
+        arrow_shape.pressed = pressed && mDisplayPressedState;
+        arrow_shape.focus = hasFocus() && mDrawFocusBorder;
+        arrow_shape.lit = mCurGlowStrength / llmax(mHoverGlowStrength, 0.01f);
+        arrow_shape.alpha = alpha;
+        shaped = kvshape::draw(getLocalRect(), arrow_shape);
+    }
+    if (mShapeGlyph)
+    {
+        kvshape::Shape shape;
+        shape.glyph = (kvshape::EGlyph)mShapeGlyph;
+        shape.enabled = enabled;
+        shape.pressed = pressed && mDisplayPressedState;
+        shape.danger = shape.glyph == kvshape::GLYPH_CLOSE;
+        shape.lit = mCurGlowStrength / llmax(mHoverGlowStrength, 0.01f);
+        shape.alpha = alpha;
+        shaped = kvshape::draw(getLocalRect(), shape);
+    }
+
     // Draw button image, if available.
     // Otherwise draw basic rectangular button.
-    if (imagep != NULL)
+    if (shaped)
+    {
+        // drawn above
+    }
+    else if (drawn)
+    {
+        kvbutton::State state = drawn_state;
+        state.enabled = enabled;
+        state.hover = mNeedsHighlight;
+        // the glow strength, already smoothed, doubles as the ease
+        state.lit = mHoverGlowStrength > 0.01f ? llclamp(mCurGlowStrength / mHoverGlowStrength, 0.f, 1.f) : -1.f;
+        state.pressed = pressed && mDisplayPressedState;
+        state.on = selected;
+        state.focus = hasFocus() && mDrawFocusBorder;
+        const LLPanel* panel = dynamic_cast<const LLPanel*>(getParent());
+        state.primary = state.primary || (panel && panel->isDefaultButton(this));
+        state.role = (kvbutton::ERole)mRole;
+        state.flash = flash && mFlashingTimer
+            && (mFlashingTimer->isCurrentlyHighlighted() || !mFlashingTimer->isFlashingInProgress());
+        if (state.flash) { state.flashColor = mFlashBgColor.get(); }
+        state.alpha = alpha;
+        kvbutton::paint(getLocalRect(), kvbutton::style(), state);
+    }
+    else if (imagep != NULL)
     {
         // apply automatic 50% alpha fade to disabled image
         LLColor4 disabled_color = mFadeWhenDisabled ? mDisabledImageColor.get() % 0.5f : mDisabledImageColor.get();
@@ -912,7 +1055,7 @@ void LLButton::draw()
             {
                 gDX.setSceneBlendType(glow_type);
                 image_glow->drawSolid(0, 0, getRect().getWidth(), getRect().getHeight(), glow_color % (mCurGlowStrength * alpha));
-                gDX.setSceneBlendType(LLRender::BT_ALPHA);
+                gDX.setSceneBlendType(DXRender::BT_ALPHA);
             }
         }
         else
@@ -923,7 +1066,7 @@ void LLButton::draw()
             {
                 gDX.setSceneBlendType(glow_type);
                 image_glow->drawSolid(0, y, glow_color % (mCurGlowStrength * alpha));
-                gDX.setSceneBlendType(LLRender::BT_ALPHA);
+                gDX.setSceneBlendType(DXRender::BT_ALPHA);
             }
         }
     }
@@ -972,46 +1115,53 @@ void LLButton::draw()
         }
         overlay_color.mV[VALPHA] *= alpha;
 
+        // [S24] a stock arrow laid over a button is a drawn mark too
+        auto draw_overlay = [&](S32 x, S32 y, S32 w, S32 h)
+        {
+            kvshape::Shape mark;
+            if (kvshape::arrow(mImageOverlay->getName(), mark))
+            {
+                mark.plate = kvshape::PLATE_NONE;
+                mark.enabled = enabled;
+                mark.alpha = alpha;
+                if (kvshape::draw(LLRect(x, y + h, x + w, y), mark)) { return; }
+            }
+            drawButtonImage(mImageOverlay, x, y, w, h, overlay_color);
+        };
+
         if (mImageOverlayRightDelta > 0)
         {
-            drawButtonImage(mImageOverlay, getRect().getWidth() - overlay_width - mImageOverlayRightDelta,
+            draw_overlay(getRect().getWidth() - overlay_width - mImageOverlayRightDelta,
                             center_y - (overlay_height / 2),
                             overlay_width,
-                            overlay_height,
-                            overlay_color);
+                            overlay_height);
         }
         else
         {
 
         switch(mImageOverlayAlignment)
         {
-        case LLFontDX::LEFT:
+        case DXFont::LEFT:
             text_left += overlay_width + mImgOverlayLabelSpace;
             text_width -= overlay_width + mImgOverlayLabelSpace;
-            drawButtonImage(mImageOverlay,
-                mLeftHPad,
+            draw_overlay(mLeftHPad,
                 center_y - (overlay_height / 2),
                 overlay_width,
-                overlay_height,
-                overlay_color);
+                overlay_height);
             break;
-        case LLFontDX::HCENTER:
-            drawButtonImage(mImageOverlay,
-                center_x - (overlay_width / 2),
+        case DXFont::HCENTER:
+            draw_overlay(center_x - (overlay_width / 2),
                 center_y - (overlay_height / 2),
                 overlay_width,
-                overlay_height,
-                overlay_color);
+                overlay_height);
             break;
-        case LLFontDX::RIGHT:
+        case DXFont::RIGHT:
             text_right -= overlay_width + mImgOverlayLabelSpace;
             text_width -= overlay_width + mImgOverlayLabelSpace;
-            drawButtonImage(mImageOverlay,
-                getRect().getWidth() - mRightHPad - overlay_width,
+            draw_overlay(getRect().getWidth() - mRightHPad - overlay_width,
                 center_y - (overlay_height / 2),
                 overlay_width,
-                overlay_height,
-                overlay_color);
+                overlay_height);
             break;
         default:
             // draw nothing
@@ -1037,13 +1187,13 @@ void LLButton::draw()
         S32 x;
         switch( mHAlign )
         {
-        case LLFontDX::RIGHT:
+        case DXFont::RIGHT:
             x = text_right;
             break;
-        case LLFontDX::HCENTER:
+        case DXFont::HCENTER:
             x = text_left + (text_width / 2);
             break;
-        case LLFontDX::LEFT:
+        case DXFont::LEFT:
         default:
             x = text_left;
             break;
@@ -1056,16 +1206,16 @@ void LLButton::draw()
 
         // *NOTE: mantipov: before mUseEllipses is implemented in EXT-279 U32_MAX has been passed as
         // max_chars.
-        // LLFontDX::render expects S32 max_chars variable but process in a separate way -1 value.
+        // DXFont::render expects S32 max_chars variable but process in a separate way -1 value.
         // Due to U32_MAX is equal to S32 -1 value I have rest this value for non-ellipses mode.
         // Not sure if it is really needed. Probably S32_MAX should be always passed as max_chars.
         mLastDrawCharsCount = mFontBuffer.render(mGLFont, label, 0,
             (F32)x,
             (F32)(getRect().getHeight() / 2 + mBottomVPad),
             label_color % alpha,
-            mHAlign, LLFontDX::VCENTER,
-            LLFontDX::NORMAL,
-            mDropShadowedText ? LLFontDX::DROP_SHADOW_SOFT : LLFontDX::NO_SHADOW,
+            mHAlign, DXFont::VCENTER,
+            DXFont::NORMAL,
+            mDropShadowedText ? DXFont::DROP_SHADOW_SOFT : DXFont::NO_SHADOW,
             S32_MAX, text_width,
             NULL, mUseEllipses, mUseFontColor);
     }
@@ -1073,7 +1223,7 @@ void LLButton::draw()
     LLUICtrl::draw();
 }
 
-void LLButton::drawBorder(LLUIImage* imagep, const LLColor4& color, S32 size)
+void LLButton::drawBorder(DXUIImage* imagep, const LLColor4& color, S32 size)
 {
     if (imagep == NULL) return;
     if (mScaleImage)
@@ -1173,9 +1323,9 @@ void LLButton::setDisabledLabelColor(const LLUIColor& c)
     mFontBuffer.reset();
 }
 
-void LLButton::setFont(const LLFontDX* font)
+void LLButton::setFont(const DXFont* font)
 {
-    mGLFont = (font ? font : LLFontDX::getFontSansSerif());
+    mGLFont = (font ? font : DXFont::getFontSansSerif());
     mFontBuffer.reset();
 }
 
@@ -1195,7 +1345,7 @@ void LLButton::setDropShadowedText(bool b)
     mFontBuffer.reset();
 }
 
-void LLButton::setImageUnselected(LLPointer<LLUIImage> image)
+void LLButton::setImageUnselected(LLPointer<DXUIImage> image)
 {
     mImageUnselected = image;
     if (mImageUnselected.isNull())
@@ -1227,11 +1377,11 @@ void LLButton::resize(const LLUIString& label)
 
             switch(mImageOverlayAlignment)
             {
-            case LLFontDX::LEFT:
-            case LLFontDX::RIGHT:
+            case DXFont::LEFT:
+            case DXFont::RIGHT:
                 min_width += overlay_width + mImgOverlayLabelSpace;
                 break;
-            case LLFontDX::HCENTER:
+            case DXFont::HCENTER:
                 min_width = llmax(min_width, overlay_width + mLeftHPad + mRightHPad);
                 break;
             default:
@@ -1251,7 +1401,7 @@ void LLButton::setImages( const std::string &image_name, const std::string &sele
     setImageSelected(LLUI::getUIImage(selected_name));
 }
 
-void LLButton::setImageSelected(LLPointer<LLUIImage> image)
+void LLButton::setImageSelected(LLPointer<DXUIImage> image)
 {
     mImageSelected = image;
 }
@@ -1266,14 +1416,14 @@ void LLButton::setColor(const LLUIColor& color)
     setImageColor(color);
 }
 
-void LLButton::setImageDisabled(LLPointer<LLUIImage> image)
+void LLButton::setImageDisabled(LLPointer<DXUIImage> image)
 {
     mImageDisabled = image;
     mDisabledImageColor = mImageColor;
     mFadeWhenDisabled = true;
 }
 
-void LLButton::setImageDisabledSelected(LLPointer<LLUIImage> image)
+void LLButton::setImageDisabledSelected(LLPointer<DXUIImage> image)
 {
     mImageDisabledSelected = image;
     mDisabledImageColor = mImageColor;
@@ -1281,27 +1431,27 @@ void LLButton::setImageDisabledSelected(LLPointer<LLUIImage> image)
     mFontBuffer.reset();
 }
 
-void LLButton::setImagePressed(LLPointer<LLUIImage> image)
+void LLButton::setImagePressed(LLPointer<DXUIImage> image)
 {
     mImagePressed = image;
 }
 
-void LLButton::setImageHoverSelected(LLPointer<LLUIImage> image)
+void LLButton::setImageHoverSelected(LLPointer<DXUIImage> image)
 {
     mImageHoverSelected = image;
 }
 
-void LLButton::setImageHoverUnselected(LLPointer<LLUIImage> image)
+void LLButton::setImageHoverUnselected(LLPointer<DXUIImage> image)
 {
     mImageHoverUnselected = image;
 }
 
-void LLButton::setImageFlash(LLPointer<LLUIImage> image)
+void LLButton::setImageFlash(LLPointer<DXUIImage> image)
 {
     mImageFlash = image;
 }
 
-void LLButton::setImageOverlay(const std::string& image_name, LLFontDX::HAlign alignment, const LLColor4& color)
+void LLButton::setImageOverlay(const std::string& image_name, DXFont::HAlign alignment, const LLColor4& color)
 {
     if (image_name.empty())
     {
@@ -1315,7 +1465,7 @@ void LLButton::setImageOverlay(const std::string& image_name, LLFontDX::HAlign a
     }
 }
 
-void LLButton::setImageOverlay(const LLUUID& image_id, LLFontDX::HAlign alignment, const LLColor4& color)
+void LLButton::setImageOverlay(const LLUUID& image_id, DXFont::HAlign alignment, const LLColor4& color)
 {
     if (image_id.isNull())
     {

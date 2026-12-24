@@ -52,10 +52,8 @@ typedef LLOctreeRoot<LLViewerOctreeEntry, LLPointer<LLViewerOctreeEntry>> Octree
 typedef LLOctreeTraveler<LLViewerOctreeEntry, LLPointer<LLViewerOctreeEntry>> OctreeTraveler;
 
 #if LL_OCTREE_PARANOIA_CHECK
-#define assert_octree_valid(x) x->validate()
 #define assert_states_valid(x) ((LLViewerOctreeGroup*) x->mSpatialPartition->mOctree->getListener(0))->checkStates()
 #else
-#define assert_octree_valid(x)
 #define assert_states_valid(x)
 #endif
 
@@ -67,8 +65,8 @@ U8* get_box_fan_indices_ptr(LLCamera* camera, const LLVector4a& center);
 // occlusion-query proxy-box path for LLOcclusionCullingGroup::doOcclusion() (this file) and
 // LLReflectionMap::doOcclusion() (llreflectionmap.cpp): bind the vertex buffer this returns, then
 // drawArrays(TRIANGLES, get_box_triangle_offset(...), 18).
-class LLVertexBuffer;
-LLVertexBuffer* dx_get_occlusion_box_vb();
+class DXVertexBuffer;
+DXVertexBuffer* dx_get_occlusion_box_vb();
 U32 get_box_triangle_offset(LLCamera* camera, const LLVector4a& center);
 
 S32 AABBSphereIntersect(const LLVector4a& min, const LLVector4a& max, const LLVector3 &origin, const F32 &rad);
@@ -415,17 +413,6 @@ protected:
 protected:
     LLCamera *mCamera;
     S32 mRes;
-};
-
-//scan the octree, output the info of each node for debug use.
-class LLViewerOctreeDebug : public OctreeTraveler
-{
-public:
-    virtual void processGroup(LLViewerOctreeGroup* group);
-    virtual void visit(const OctreeNode* branch);
-
-public:
-    static bool sInDebug;
 };
 
 #endif

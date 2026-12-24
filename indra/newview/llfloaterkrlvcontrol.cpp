@@ -24,10 +24,11 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llfloaterkrlvcontrol.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvcreator.h"
 #include "kvlang.h"
 #include "kvpickers.h"
@@ -736,12 +737,12 @@ void LLFloaterKRLVControl::dressWindow()
 void LLFloaterKRLVControl::drawDressing(const LLColor4& accent)
 {
 	using namespace kvui;
-	const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-	const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-	const LLColor4 kWarn(1.f, 0.784f, 0.341f, 1.f);
-	const LLColor4 kBad(1.f, 0.36f, 0.42f, 1.f);
-	LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-	LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+	const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+	const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+	const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+	const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
+	DXFont* sm = DXFont::getFontSansSerifSmall();
+	DXFont* bold = DXFont::getFontSansSerifSmallBold();
 	TextList text;
 
 	// where a control sits on the ground, or nothing while its page is hidden
@@ -757,7 +758,7 @@ void LLFloaterKRLVControl::drawDressing(const LLColor4& accent)
 
 	// headings follow the window colours; their text is rebuilt on a change, so not the moving effect colour
 	LLColor4 steady, steady2;
-	themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), steady, steady2, true);
+	themeColors(kvui::windowTheme(this), steady, steady2, true);
 	const LLColor4U colour(steady);
 	const U32 packed = colour.asRGBA();
 	if (packed != mHeadingColour)
@@ -778,7 +779,7 @@ void LLFloaterKRLVControl::drawDressing(const LLColor4& accent)
 	LLRect rc;
 	if (placeOf(mBanner, rc))
 	{
-		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 		dx_rect_2d(rc, withAlpha(kBad, 0.12f), true);
 		dx_rect_2d(LLRect(rc.mLeft, rc.mTop, rc.mLeft + 4, rc.mBottom), kBad, true);
 	}
@@ -789,14 +790,14 @@ void LLFloaterKRLVControl::drawDressing(const LLColor4& accent)
 		const std::string& label = on ? kvtr("KRLV ON") : kvtr("KRLV OFF");
 		LLWString wide = utf8str_to_wstring(kvtr("KRLV Control"));
 		LLWStringUtil::toUpper(wide);
-		const S32 left = 8 + bold->getWidth("S24 " + wstring_to_utf8str(wide)) + 14;
+		const S32 left = 8 + bold->getWidth(kvui::headTitle("S24 " + wstring_to_utf8str(wide))) + 14;
 		const S32 mid = mGround->getRect().getHeight() - 14;
 		const LLRect pill(left, mid + 9, left + sm->getWidth(label) + 18, mid - 9);
 		const LLColor4 tone = on ? kWarn : kDim;
-		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 		dx_rect_2d(pill, withAlpha(tone, 0.14f), true);
 		dx_rect_2d(pill, tone, false);
-		addText(text, label, sm, (pill.mLeft + pill.mRight) / 2, mid, tone, LLFontDX::HCENTER, LLFontDX::VCENTER);
+		addText(text, label, sm, (pill.mLeft + pill.mRight) / 2, mid, tone, DXFont::HCENTER, DXFont::VCENTER);
 	}
 
 	// an edge round each entry field
@@ -806,7 +807,7 @@ void LLFloaterKRLVControl::drawDressing(const LLColor4& accent)
 		if (placeOf(handle, edge))
 		{
 			edge.stretch(1);
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 			dx_rect_2d(edge, withAlpha(accent, 0.55f), false);
 		}
 	}
@@ -819,8 +820,8 @@ void LLFloaterKRLVControl::drawDressing(const LLColor4& accent)
 		S32 y = rc.mTop - step / 2;
 		for (const auto& [label, value] : mStatusRows)
 		{
-			addText(text, fitText(sm, label, column - 8), sm, rc.mLeft, y, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-			addText(text, fitText(sm, value, rc.getWidth() - column), sm, rc.mLeft + column, y, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+			addText(text, fitText(sm, label, column - 8), sm, rc.mLeft, y, kDim, DXFont::LEFT, DXFont::VCENTER);
+			addText(text, fitText(sm, value, rc.getWidth() - column), sm, rc.mLeft + column, y, kText, DXFont::LEFT, DXFont::VCENTER);
 			y -= step;
 		}
 	}

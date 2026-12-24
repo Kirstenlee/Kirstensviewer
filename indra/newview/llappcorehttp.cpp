@@ -248,7 +248,7 @@ void LLAppCoreHttp::init()
 		mHttpClasses[app_policy].mPolicy = LLCore::HttpRequest::createPolicyClass();
 		// We have run out of available HTTP policies. Adjust HTTP_POLICY_CLASS_LIMIT in _httpinternal.h
 		llassert(mHttpClasses[app_policy].mPolicy != LLCore::HttpRequest::INVALID_POLICY_ID);
-		if (!mHttpClasses[app_policy].mPolicy)
+		if (!mHttpClasses[app_policy].mPolicy || mHttpClasses[app_policy].mPolicy == LLCore::HttpRequest::INVALID_POLICY_ID)
 		{
 			// Use default policy (but don't accidentally modify default)
 			LL_WARNS("Init") << "Failed to create HTTP policy class for " << init_data[i].mUsage

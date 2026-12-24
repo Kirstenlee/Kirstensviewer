@@ -46,7 +46,7 @@ void LLViewerChat::getChatColor(const LLChat& chat, LLUIColor& r_color, F32& r_c
 {
     if(chat.mMuted)
     {
-        r_color= LLUIColorTable::instance().getColor("LtGray");
+        r_color= LLUIColorTable::instance().getColor("UiText");
     }
     else
     {
@@ -91,7 +91,7 @@ void LLViewerChat::getChatColor(const LLChat& chat, LLUIColor& r_color, F32& r_c
                 }
                 break;
             default:
-                r_color = LLUIColorTable::instance().getColor("White");
+                r_color = LLUIColorTable::instance().getColor("UiTextBright");
         }
 
         if (!chat.mPosAgent.isExactlyZero())
@@ -189,21 +189,21 @@ void LLViewerChat::getChatColor(const LLChat& chat, std::string& r_color_name, F
 
 
 //static
-LLFontDX* LLViewerChat::getChatFont()
+DXFont* LLViewerChat::getChatFont()
 {
     S32 font_size = gSavedSettings.getS32("ChatFontSize");
-    LLFontDX* fontp = NULL;
+    DXFont* fontp = NULL;
     switch(font_size)
     {
         case 0:
-            fontp = LLFontDX::getFontSansSerifSmall();
+            fontp = DXFont::getFontSansSerifSmall();
             break;
         default:
         case 1:
-            fontp = LLFontDX::getFontSansSerifMedium();
+            fontp = DXFont::getFontSansSerifMedium();
             break;
         case 2:
-            fontp = LLFontDX::getFontSansSerifBig();
+            fontp = DXFont::getFontSansSerifBig();
             break;
     }
 

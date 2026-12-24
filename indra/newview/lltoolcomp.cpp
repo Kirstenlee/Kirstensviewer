@@ -29,7 +29,6 @@
 #include "lltoolcomp.h"
 
 #include "llfloaterreg.h"
-#include "llgl.h"
 #include "indra_constants.h"
 
 #include "llmanip.h"

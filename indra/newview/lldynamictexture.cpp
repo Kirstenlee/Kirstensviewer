@@ -29,7 +29,6 @@
 #include "lldynamictexture.h"
 
 // Linden library includes
-#include "llglheaders.h"
 #include "llwindow.h"           // getPosition()
 
 // Viewer includes
@@ -37,12 +36,11 @@
 #include "llviewercamera.h"
 #include "llviewercontrol.h"
 #include "llviewertexture.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "llviewerdisplay.h"
-#include "llrender.h"
-#include "pipeline.h"
+#include "DXRender.h"
 #include "dxpipeline.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 
 #include "DXContext.h"
 
@@ -88,6 +86,7 @@ S8 LLViewerDynamicTexture::getType() const
 void LLViewerDynamicTexture::generateGLTexture()
 {
     LLViewerTexture::generateGLTexture() ;
+    mGLTexturep->setNeedsAlphaAndPickMask(false); // [S24] rendered into, not uploaded
 
     if (mComponents < 1 || mComponents > 4)
     {
@@ -95,8 +94,8 @@ void LLViewerDynamicTexture::generateGLTexture()
     }
 
     LLPointer<LLImageRaw> raw_image = new LLImageRaw(mFullWidth, mFullHeight, mComponents);
-    createGLTexture(0, raw_image, 0, true, DXTextureBase::DYNAMIC_TEX);
-    setAddressMode((mClamp) ? LLTexUnit::TAM_CLAMP : LLTexUnit::TAM_WRAP);
+    createGLTexture(0, raw_image, 0, true);
+    setAddressMode((mClamp) ? DXTexUnit::TAM_CLAMP : DXTexUnit::TAM_WRAP);
     mGLTexturep->setGLTextureCreated(false);
 }
 
@@ -117,7 +116,7 @@ void LLViewerDynamicTexture::preRender(bool clear_depth)
      //use the bottom left corner
     mOrigin.set(0, 0);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     // Set up camera
     LLViewerCamera* camera = LLViewerCamera::getInstance();
     mCamera.setOrigin(*camera);
@@ -286,8 +285,8 @@ bool LLViewerDynamicTexture::updateAllInstances()
     // chief among them) that upstream never subjects to it - generateImpostor()
     // ran with gPipeline.mRT pointed at the small, mostly-unpopulated
     // mAuxillaryRT pack instead of the real mMainRT pack it expects.
-    LLHLSLShader::unbind();
-    LLVertexBuffer::unbind();
+    DXShaderProgram::unbind();
+    DXVertexBuffer::unbind();
 
     bool result = false;
     bool ret = false ;
@@ -313,7 +312,7 @@ bool LLViewerDynamicTexture::updateAllInstances()
                 sNumRenders++;
             }
             gDX.flush();
-            LLVertexBuffer::unbind();
+            DXVertexBuffer::unbind();
             dynamicTexture->setBoundTarget(nullptr);
             dynamicTexture->postRender(result);
         };
@@ -378,24 +377,3 @@ void LLViewerDynamicTexture::destroyDX()
     }
 }
 
-//-----------------------------------------------------------------------------
-// static
-// restoreDX()
-//-----------------------------------------------------------------------------
-void LLViewerDynamicTexture::restoreDX()
-{
-    if (gDXDeviceInfo.mIsDisabled)
-    {
-        return ;
-    }
-
-    for( S32 order = 0; order < ORDER_COUNT; order++ )
-    {
-        for (instance_list_t::iterator iter = LLViewerDynamicTexture::sInstances[order].begin();
-             iter != LLViewerDynamicTexture::sInstances[order].end(); ++iter)
-        {
-            LLViewerDynamicTexture *dynamicTexture = *iter;
-            dynamicTexture->restoreGLTexture() ;
-        }
-    }
-}

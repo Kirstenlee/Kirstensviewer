@@ -101,7 +101,7 @@ private:
 	LLUIColor	mShadowDark;
 	LLUIColor	mBackgroundColor;
 	S32			mBorderWidth;
-	LLPointer<LLUIImage>	mTexture;
+	LLPointer<DXUIImage>	mTexture;
     bool        mHasKeyboardFocus;
 };
 

@@ -183,7 +183,7 @@ LLToolTip::LLToolTip(const LLToolTip::Params& p)
     params.font = p.font;
     params.use_ellipses = true;
     params.wrap = p.wrap;
-    params.font_valign = LLFontDX::VCENTER;
+    params.font_valign = DXFont::VCENTER;
     params.parse_urls = false; // disallow hyperlinks in tooltips, as they want to spawn their own explanatory tooltips
     mTextBox = LLUICtrlFactory::create<LLTextBox> (params);
     addChild(mTextBox);
@@ -195,7 +195,7 @@ LLToolTip::LLToolTip(const LLToolTip::Params& p)
         LLButton::Params icon_params;
         icon_params.name = "tooltip_info";
         LLRect icon_rect;
-        LLUIImage* imagep = p.image;
+        DXUIImage* imagep = p.image;
         TOOLTIP_ICON_SIZE = (imagep ? imagep->getWidth() : 16);
         icon_rect.setOriginAndSize(mPadding, mPadding, TOOLTIP_ICON_SIZE, TOOLTIP_ICON_SIZE);
         icon_params.rect = icon_rect;

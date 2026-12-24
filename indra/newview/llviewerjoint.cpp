@@ -31,12 +31,9 @@
 
 #include "llviewerjoint.h"
 
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llmath.h"
-#include "llglheaders.h"
 #include "llvoavatar.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 static constexpr S32 MIN_PIXEL_AREA_3PASS_HAIR = 64*64;
@@ -119,16 +116,16 @@ U32 LLViewerJoint::render( F32 pixelArea, bool first_pass, bool is_dummy )
             else
             {
                 // Render Inside (no Z buffer write)
-                // S24: LLGLCullFace RAII-guards the front-face cull direction so it always
+                // S24: DXCullFace RAII-guards the front-face cull direction so it always
                 // restores on scope exit (matching this file's own DXDepthTest pattern right
                 // below it), even on an early return/exception - a raw paired
                 // cullFace(GL_FRONT)/cullFace(GL_BACK) call left DXState::sCullFace genuinely
                 // global and un-scoped, and any interruption between the two calls silently
                 // corrupted the cull direction for every later draw call that touches the
                 // rasterizer state (including unrelated objects' shadow-map rendering, via
-                // LLRender::setPolygonOffset()).
+                // DXRender::setPolygonOffset()).
                 {
-                    LLGLCullFace cull_inside(GL_FRONT);
+                    DXCullFace cull_inside(DX_CULL_FRONT);
                     DXDepthTest gls_depth(true, false);
                     triangle_count += drawShape( pixelArea, first_pass, is_dummy  );
                 }

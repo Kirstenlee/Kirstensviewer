@@ -122,17 +122,6 @@
       <key>Value</key>
       <integer>15</integer>
     </map>
-    <key>RenderWaterSSRRayStep</key>
-    <map>
-      <key>Comment</key>
-      <string>Step size for water SSR ray marching. Larger values = longer reflection distance but lower accuracy.</string>
-      <key>Persist</key>
-      <integer>1</integer>
-      <key>Type</key>
-      <string>F32</string>
-      <key>Value</key>
-      <real>0.15</real>
-    </map>
     <key>RenderWaterShoreFadeDistance</key>
     <map>
       <key>Comment</key>

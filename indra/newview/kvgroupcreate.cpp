@@ -27,14 +27,14 @@
 
 #include "kvgroupcreate.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llagent.h"
 #include "llagentbenefits.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llgroupactions.h"
 #include "llgroupmgr.h"
 #include "llinventory.h"
@@ -72,12 +72,12 @@ namespace
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kBar(0.020f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4 kTint(0.275f, 0.941f, 0.784f, 1.f);       // the Groups tab colour
 
     constexpr S32 kNameMin = 4;
@@ -121,12 +121,12 @@ namespace
             }
             if (!ready())
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 fillChamfer(r, 0, placeholder, mix(placeholder, LLColor4(0.f, 0.f, 0.f, 1.f), 0.5f));
                 return;
             }
             dx_draw_scaled_image(r.mLeft, r.mBottom, r.getWidth(), r.getHeight(), tex, LLColor4(1.f, 1.f, 1.f, 1.f), LLRectf(0.f, 1.f, 1.f, 0.f));
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         }
     };
 }
@@ -361,31 +361,37 @@ void KVGroupCreateView::addHit(const LLRect& r, S32 kind, S32 a)
 // a card in the colour of the Groups tab, with a faint highlight along its top edge, as on the Profile
 void KVGroupCreateView::card(const LLRect& r)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     fillChamfer(r, 6, mix(kGlass, kTint, 0.09f), mix(kGlass, kTint, 0.035f));
     outlineChamfer(r, 6, withAlpha(kTint, 0.26f));
-    dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, LLColor4(1.f, 1.f, 1.f, 0.07f));
+    dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, kvpalette::veil(0.07f));
 }
 
 void KVGroupCreateView::chip(const LLRect& r, const std::string& label, bool on, bool enabled)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hover = enabled && over(r);
     const bool down = hover && lit(r);
-    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-    dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f)), false);
-    addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hover, down, on, false))
+    {
+        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : kvpalette::veil(0.05f))), true);
+        dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f)), false);
+    }
+    addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // idle faint, lit under the pointer, fully lit while pressed
 LLRect KVGroupCreateView::button(const LLRect& r, const std::string& label, bool main, bool enabled, S32 kind, S32 a)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = enabled && over(r);
     const bool down = hov && lit(r);
-    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (hov ? withAlpha(mA, 0.28f) : LLColor4(1.f, 1.f, 1.f, 0.07f)), true);
-    dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (hov ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, main ? 0.32f : 0.16f)), false);
-    addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hov, down, false, main))
+    {
+        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (hov ? withAlpha(mA, 0.28f) : kvpalette::veil(0.07f)), true);
+        dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (hov ? withAlpha(mA, 0.9f) : kvpalette::veil(main ? 0.32f : 0.16f)), false);
+    }
+    addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     if (enabled) { addHit(r, kind, a); }
     return r;
 }
@@ -465,9 +471,9 @@ void KVGroupCreateView::syncEditors(bool show, const LLRect& name_r, const LLRec
 
 void KVGroupCreateView::draw()
 {
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    themeColors(kvui::windowTheme(this), mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
     mBh = bold->getLineHeight();
     const LLRect rect = getLocalRect();
@@ -477,7 +483,7 @@ void KVGroupCreateView::draw()
     setToolTip(LLStringExplicit(std::string()));
     expirePending();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, mA, mB);
     LLLocalClipRect clip(rect);
 
@@ -487,7 +493,7 @@ void KVGroupCreateView::draw()
     const S32 cw = mW - 2 * px;
 
     // ---- the header: the Groups tab's tile and the colour chip ----
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(0, mH, mW, mH - head_h), kBar, true);
     dx_line_2d(0, mH - head_h, mW, mH - head_h, withAlpha(mA, 0.25f));
     {
@@ -496,8 +502,8 @@ void KVGroupCreateView::draw()
         dx_rect_2d(tile, withAlpha(kTint, 0.16f), true);
         dx_rect_2d(tile, withAlpha(kTint, 0.5f), false);
         shieldIcon((F32)tile.mLeft + 17.f, (F32)(tile.mTop + tile.mBottom) / 2.f, kTint);
-        addText(mText, label, sm, tile.mLeft + 32, (tile.mTop + tile.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-        const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+        addText(mText, label, sm, tile.mLeft + 32, (tile.mTop + tile.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER);
+        const S32 theme = kvui::windowTheme(this);
         const std::string tl = std::string("DISP: ") + themeName(theme);
         const S32 tw = sm->getWidth(tl) + 18;
         const S32 ty = mH - (head_h - (mLh + 8)) / 2;
@@ -518,7 +524,7 @@ void KVGroupCreateView::draw()
         const S32 h = 110;
         const LLRect c(px, y, px + cw, y - h);
         card(c);
-        addText(mText, kvtr("GROUP CREATED"), bold, c.mLeft + 12, y - 9, mix(kTint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
+        addText(mText, kvtr("GROUP CREATED"), bold, c.mLeft + 12, y - 9, mix(kTint, kvpalette::veil(1.f), 0.45f));
         addText(mText, fitText(bold, trimmedName(), cw - 24), bold, c.mLeft + 12, y - 9 - mBh - 8, kText);
         const LinkLayout lay = layoutLinked(sm, kvtr("A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them."), cw - 24);
         for (const LinkSeg& sg : lay.segs) { addText(mText, sg.text, sm, c.mLeft + 12 + sg.x, y - 9 - 2 * mBh - 14 - sg.line * (mLh + 2), kDim); }
@@ -535,15 +541,15 @@ void KVGroupCreateView::draw()
             card(LLRect(px, y, px + cw, y - h));
             mDropRect = LLRect(px + 12, y - 12, px + 12 + 72, y - 12 - 72);
             const bool dropping = over(mDropRect);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             if (mPic.id.notNull())
             {
                 mPic.draw(mDropRect, kTint);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(mDropRect, withAlpha(kTint, 0.7f), false);
                 const LLRect xr(mDropRect.mRight - 20, mDropRect.mTop - 2, mDropRect.mRight - 2, mDropRect.mTop - 20);
                 dx_rect_2d(xr, LLColor4(0.f, 0.f, 0.f, 0.6f), true);
-                addText(mText, "x", sm, (xr.mLeft + xr.mRight) / 2, (xr.mTop + xr.mBottom) / 2, over(xr) ? kBad : kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(mText, "x", sm, (xr.mLeft + xr.mRight) / 2, (xr.mTop + xr.mBottom) / 2, over(xr) ? LLColor4(1.f, 0.42f, 0.506f, 1.f) : LLColor4(0.91f, 0.93f, 0.97f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
                 addHit(xr, H_CLEARPIC);
             }
             else
@@ -571,15 +577,15 @@ void KVGroupCreateView::draw()
                 S32 hy = my + hint.lines * (mLh + 1) / 2;
                 for (const std::string& line : lines)
                 {
-                    addText(mText, line, sm, mx, hy, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                    addText(mText, line, sm, mx, hy, kDim, DXFont::HCENTER, DXFont::VCENTER);
                     hy -= mLh + 1;
                 }
-                addText(mText, fitText(sm, kvtr("(optional)"), mDropRect.getWidth() - 2), sm, mx, hy, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(mText, fitText(sm, kvtr("(optional)"), mDropRect.getWidth() - 2), sm, mx, hy, kMute, DXFont::HCENTER, DXFont::VCENTER);
             }
             const S32 x1 = mDropRect.mRight + 12;
             const S32 x2 = px + cw - 12;
             addText(mText, kvtr("Group name"), sm, x1, y - 10, kMute);
-            addText(mText, llformat("%d / %d", (S32)mName.size(), kNameMax), sm, x2, y - 10, kMute, LLFontDX::RIGHT);
+            addText(mText, llformat("%d / %d", (S32)mName.size(), kNameMax), sm, x2, y - 10, kMute, DXFont::RIGHT);
             name_r = LLRect(x1, y - 10 - (mLh + 4), x2, y - 10 - (mLh + 4) - 22);
             bool ok = false;
             bool bad = false;
@@ -588,7 +594,7 @@ void KVGroupCreateView::draw()
             key_r = LLRect(x1, name_r.mBottom - 5 - (mLh + 5), x2, name_r.mBottom - 5 - (mLh + 5) - 20);
             if (name_has_error)
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(LLRect(name_r.mLeft - 1, name_r.mTop + 1, name_r.mRight + 1, name_r.mBottom - 1), withAlpha(kBad, 0.9f), false);
             }
             y -= h + 8;
@@ -599,7 +605,7 @@ void KVGroupCreateView::draw()
             const S32 h = 88;
             card(LLRect(px, y, px + cw, y - h));
             addText(mText, kvtr("Charter"), sm, px + 12, y - 10, kMute);
-            addText(mText, llformat("%d / %d", (S32)mCharter.size(), kCharterMax), sm, px + cw - 12, y - 10, kMute, LLFontDX::RIGHT);
+            addText(mText, llformat("%d / %d", (S32)mCharter.size(), kCharterMax), sm, px + cw - 12, y - 10, kMute, DXFont::RIGHT);
             charter_r = LLRect(px + 10, y - 10 - (mLh + 4), px + cw - 10, y - 10 - (mLh + 4) - 52);
             y -= h + 8;
         }
@@ -612,7 +618,7 @@ void KVGroupCreateView::draw()
             const S32 right = px + cw - 12;
             // anyone can join
             S32 mid = y - 3 - rh / 2;
-            addText(mText, kvtr("Anyone can join"), sm, px + 12, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, kvtr("Anyone can join"), sm, px + 12, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             drawSwitch(right, mid, mOpen, kGlass, mA);
             addHit(LLRect(px + 6, y - 3, px + cw - 6, y - 3 - rh), H_OPEN);
             // a fee, with its amount beside the switch when on
@@ -634,22 +640,22 @@ void KVGroupCreateView::draw()
                 const std::string amount = llformat("L$ %d", mFeeAmt);
                 const S32 aw = std::max(60, sm->getWidth(amount) + 16);
                 const LLRect ar(sx - aw, mid + bh / 2, sx, mid - bh / 2);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(ar, LLColor4(0.f, 0.f, 0.f, 0.3f), true);
-                dx_rect_2d(ar, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-                addText(mText, amount, bold, (ar.mLeft + ar.mRight) / 2, mid, kWarn, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                dx_rect_2d(ar, kvpalette::veil(0.16f), false);
+                addText(mText, amount, bold, (ar.mLeft + ar.mRight) / 2, mid, kWarn, DXFont::HCENTER, DXFont::VCENTER);
                 sx -= aw + 4;
                 step("-10", -10);
                 label_end = sx;
             }
-            addText(mText, fitText(sm, kvtr("Charge a fee to join"), label_end - (px + 12) - 4), sm, px + 12, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, fitText(sm, kvtr("Charge a fee to join"), label_end - (px + 12) - 4), sm, px + 12, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             drawSwitch(right, mid, mFee, kGlass, mA);
             addHit(LLRect(right - 40, y - 3 - rh, right + 6, y - 3 - 2 * rh), H_FEE);
             if (!mFee) { addHit(LLRect(px + 6, y - 3 - rh, right - 44, y - 3 - 2 * rh), H_FEE); }
             // the content rating, chosen here and not asked about in a pop-up
             mid = y - 3 - 2 * rh - rh / 2;
             const S32 bw = 92;
-            addText(mText, fitText(sm, kvtr("Content rating"), right - 2 * bw - 6 - (px + 12) - 4), sm, px + 12, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, fitText(sm, kvtr("Content rating"), right - 2 * bw - 6 - (px + 12) - 4), sm, px + 12, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             const S32 bh = 24;
             for (S32 i = 1; i >= 0; --i)
             {
@@ -659,12 +665,15 @@ void KVGroupCreateView::draw()
                 const bool on = mRating == (mature ? 2 : 1);
                 const bool hov = over(r);
                 const bool down = hov && lit(r);
-                dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.30f) : (hov ? withAlpha(mA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-                dx_rect_2d(r, on || hov ? withAlpha(mA, 0.9f) : (mRating == 0 ? withAlpha(kWarn, 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.16f)), false);
+                if (!kvui::plate(r, mRating == 0 ? kWarn : mA, true, hov, down, on, mRating == 0))
+                {
+                    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.30f) : (hov ? withAlpha(mA, 0.18f) : kvpalette::veil(0.05f))), true);
+                    dx_rect_2d(r, on || hov ? withAlpha(mA, 0.9f) : (mRating == 0 ? withAlpha(kWarn, 0.7f) : kvpalette::veil(0.16f)), false);
+                }
                 const LLColor4 badge = mature ? LLColor4(0.85f, 0.64f, 0.11f, 1.f) : LLColor4(0.18f, 0.62f, 0.35f, 1.f);
                 fillCircle((F32)r.mLeft + 13.f, (F32)(r.mTop + r.mBottom) / 2.f, 8.f, badge, 20);
-                addText(mText, mature ? "M" : "G", bold, r.mLeft + 13, (r.mTop + r.mBottom) / 2, LLColor4(1.f, 1.f, 1.f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
-                addText(mText, mature ? LLTrans::getString("SIM_ACCESS_MATURE") : LLTrans::getString("SIM_ACCESS_PG"), sm, r.mLeft + 26, (r.mTop + r.mBottom) / 2, on ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mText, mature ? "M" : "G", bold, r.mLeft + 13, (r.mTop + r.mBottom) / 2, LLColor4(1.f, 1.f, 1.f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
+                addText(mText, mature ? LLTrans::getString("SIM_ACCESS_MATURE") : LLTrans::getString("SIM_ACCESS_PG"), sm, r.mLeft + 26, (r.mTop + r.mBottom) / 2, on ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
                 addHit(r, H_RATE, mature ? 2 : 1);
             }
             y -= h + 8;
@@ -676,10 +685,10 @@ void KVGroupCreateView::draw()
             card(LLRect(px, y, px + cw, y - h));
             S32 ly = y - 11;
             addText(mText, kvtr("Creating this group costs"), sm, px + 12, ly, kDim);
-            addText(mText, llformat("L$ %d", cost_now), bold, px + cw - 12, ly, kWarn, LLFontDX::RIGHT);
+            addText(mText, llformat("L$ %d", cost_now), bold, px + cw - 12, ly, kWarn, DXFont::RIGHT);
             ly -= 20;
             addText(mText, kvtr("Your balance"), sm, px + 12, ly, kDim);
-            addText(mText, llformat("L$ %d", balance_now), bold, px + cw - 12, ly, balance_now < cost_now ? kBad : kGood, LLFontDX::RIGHT);
+            addText(mText, llformat("L$ %d", balance_now), bold, px + cw - 12, ly, balance_now < cost_now ? kBad : kGood, DXFont::RIGHT);
             ly -= 23;
             // the fee of each membership level, yours highlighted
             S32 tx = px + 12;
@@ -704,9 +713,9 @@ void KVGroupCreateView::draw()
 
     // ---- the footer: what is still needed, or what went wrong, and the two buttons ----
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(0, foot_h, mW, 0), kBar, true);
-        dx_line_2d(0, foot_h, mW, foot_h, LLColor4(1.f, 1.f, 1.f, 0.1f));
+        dx_line_2d(0, foot_h, mW, foot_h, kvpalette::veil(0.1f));
         const S32 bh = mLh + 10;
         const S32 top = 10 + bh;
         S32 right = mW - 8;
@@ -750,14 +759,14 @@ void KVGroupCreateView::draw()
     // ---- the one confirmation, inside the window ----
     if (mConfirm && !mCreated)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rect, LLColor4(0.f, 0.f, 0.f, 0.66f), true);
         mHits.clear();
         const S32 w = 320;
         const S32 h = 146;
         const LLRect r((mW - w) / 2, (mH + h) / 2, (mW + w) / 2, (mH - h) / 2);
         card(r);
-        addText(mText, kvtr("CREATE THIS GROUP"), bold, r.mLeft + 14, r.mTop - 12, mix(kTint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
+        addText(mText, kvtr("CREATE THIS GROUP"), bold, r.mLeft + 14, r.mTop - 12, mix(kTint, kvpalette::veil(1.f), 0.45f));
         addText(mText, fitText(bold, trimmedName(), w - 28), bold, r.mLeft + 14, r.mTop - 12 - mBh - 6, kText);
         std::string what = mRating == 2
             ? (mOpen ? kvtr("Moderate content, anyone can join") : kvtr("Moderate content, by invitation"))
@@ -767,10 +776,10 @@ void KVGroupCreateView::draw()
         for (const LinkSeg& sg : lay.segs) { addText(mText, sg.text, sm, r.mLeft + 14 + sg.x, r.mTop - 12 - 2 * mBh - 10 - sg.line * (mLh + 2), kDim); }
         S32 ky = r.mTop - 12 - 2 * mBh - 10 - 2 * (mLh + 2) - 6;
         addText(mText, kvtr("Charged now"), sm, r.mLeft + 14, ky, kMute);
-        addText(mText, llformat("L$ %d", cost_now), bold, r.mRight - 14, ky, kWarn, LLFontDX::RIGHT);
+        addText(mText, llformat("L$ %d", cost_now), bold, r.mRight - 14, ky, kWarn, DXFont::RIGHT);
         ky -= mLh + 6;
         addText(mText, kvtr("Balance after"), sm, r.mLeft + 14, ky, kMute);
-        addText(mText, llformat("L$ %d", balance_now - cost_now), sm, r.mRight - 14, ky, kText, LLFontDX::RIGHT);
+        addText(mText, llformat("L$ %d", balance_now - cost_now), sm, r.mRight - 14, ky, kText, DXFont::RIGHT);
         const S32 bh = mLh + 10;
         const std::string pay = kvtrf("Pay L$ [AMOUNT] and create", { { "[AMOUNT]", llformat("%d", cost_now) } });
         const S32 pw = sm->getWidth(pay) + 26;
@@ -792,7 +801,7 @@ void KVGroupCreateView::activate(const Hit& h)
 {
     switch (h.kind)
     {
-    case H_THEME: gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount); break;
+    case H_THEME: kvui::nextWindowTheme(this); break;
     case H_RATE: mRating = h.a; break;
     case H_OPEN: mOpen = !mOpen; break;
     case H_FEE: mFee = !mFee; break;

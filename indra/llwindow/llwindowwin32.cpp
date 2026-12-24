@@ -51,12 +51,13 @@
 #include "llerror.h"
 #include "llexception.h"
 #include "llfasttimer.h"
-#include "llgl.h"
+#include "DXDeviceInfo.h"
+#include "threadpool.h"
 #include "llstring.h"
 #include "lldir.h"
 #include "llsdutil.h"
 #include "llsys.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llthreadsafequeue.h"
 #include "stringize.h"
 #include "llframetimer.h"
@@ -119,7 +120,6 @@ const F32   ICON_FLASH_TIME = 0.5f;
 const UINT WM_DUMMY_         = WM_USER + 0x0017; // wake window thread out of GetMessage()
 const UINT WM_POST_FUNCTION_ = WM_USER + 0x0018; // dispatch a posted std::function<void()>
 
-extern bool gDebugWindowProc;
 
 static std::thread::id sWindowThreadId;
 static std::thread::id sMainThreadId;
@@ -530,34 +530,6 @@ static bool is_thread_from_current_process(DWORD thread_id)
 	return process_id == GetCurrentProcessId();
 }
 
-HGLRC SafeCreateContext(HDC& hdc)
-{
-	__try
-	{
-		return wglCreateContext(hdc);
-	}
-	__except (EXCEPTION_EXECUTE_HANDLER)
-	{
-		return NULL;
-	}
-}
-
-GLuint SafeChoosePixelFormat(HDC& hdc, const PIXELFORMATDESCRIPTOR* ppfd)
-{
-	__try
-	{
-		return ChoosePixelFormat(hdc, ppfd);
-	}
-	__except (EXCEPTION_EXECUTE_HANDLER)
-	{
-		// convert to C++ styled exception
-		// C exception don't allow classes, so it's a regular char array
-		char integer_string[32];
-		sprintf(integer_string, "SEH, code: %lu\n", GetExceptionCode());
-		throw std::exception(integer_string);
-	}
-}
-
 //static
 bool LLWindowWin32::sIsClassRegistered = false;
 
@@ -567,7 +539,6 @@ HKL     LLWindowWin32::sWinInputLocale = 0;
 DWORD   LLWindowWin32::sWinIMEConversionMode = IME_CMODE_NATIVE;
 DWORD   LLWindowWin32::sWinIMESentenceMode = IME_SMODE_AUTOMATIC;
 LLCoordWindow LLWindowWin32::sWinIMEWindowPosition(-1,-1);
-HMODULE LLWindowWin32::sGLDLLHandle = nullptr;
 
 static HWND sWindowHandleForMessageBox = NULL;
 
@@ -1000,9 +971,6 @@ LLWindowWin32::LLWindowWin32(LLWindowCallbacks* callbacks,
 
 	mWindowThread = new LLWindowWin32Thread();
 
-    //MAINT-516 -- force a load of opengl32.dll just in case windows went sideways
-    sGLDLLHandle = LoadLibrary(L"opengl32.dll");
-
 	if (mMaxCores != 0)
 	{
 		HANDLE hProcess = GetCurrentProcess();
@@ -1196,7 +1164,6 @@ LLWindowWin32::LLWindowWin32(LLWindowCallbacks* callbacks,
 	mKeyScanCode = 0;
 	mKeyVirtualKey = 0;
 	mhDC = NULL;
-	mhRC = NULL;
 	memset(mCurrentGammaRamp, 0, sizeof(mCurrentGammaRamp));
 	memset(mPrevGammaRamp, 0, sizeof(mPrevGammaRamp));
 	mCustomGammaSet = false;
@@ -1737,22 +1704,6 @@ void LLWindowWin32::close()
 		gDXDeviceInfo.shutdownGL();
 	}
 
-	LL_DEBUGS("Window") << "Releasing Context" << LL_ENDL;
-	if (mhRC)
-	{
-		if (!wglMakeCurrent(NULL, NULL))
-		{
-			LL_WARNS("Window") << "Release of DC and RC failed" << LL_ENDL;
-		}
-
-		if (!wglDeleteContext(mhRC))
-		{
-			LL_WARNS("Window") << "Release of rendering context failed" << LL_ENDL;
-		}
-
-		mhRC = NULL;
-	}
-
 	// Restore gamma to the system values.
 	restoreGamma();
 
@@ -1984,12 +1935,6 @@ bool LLWindowWin32::switchContext(bool fullscreen, const LLCoordScreen& size, bo
 	S32 height = size.mY;
 	bool auto_show = false;
 
-	if (mhRC)
-	{
-		auto_show = true;
-		resetDisplayResolution();
-	}
-
 	if (EnumDisplaySettings(NULL, ENUM_CURRENT_SETTINGS, &dev_mode))
 	{
 		current_refresh = dev_mode.dmDisplayFrequency;
@@ -2001,22 +1946,6 @@ bool LLWindowWin32::switchContext(bool fullscreen, const LLCoordScreen& size, bo
 	mRefreshRate = current_refresh;
 
 	gDXDeviceInfo.shutdownGL();
-	//destroy gl context
-	if (mhRC)
-	{
-		if (!wglMakeCurrent(NULL, NULL))
-		{
-			LL_WARNS("Window") << "Release of DC and RC failed" << LL_ENDL;
-		}
-
-		if (!wglDeleteContext(mhRC))
-		{
-			LL_WARNS("Window") << "Release of rendering context failed" << LL_ENDL;
-		}
-
-		mhRC = NULL;
-	}
-
 	if (fullscreen)
 	{
 		mFullscreen = true;
@@ -2151,7 +2080,7 @@ bool LLWindowWin32::switchContext(bool fullscreen, const LLCoordScreen& size, bo
 	}
 
 	// S24: real DXGI-based GPU detection - see DXDeviceInfo::initGLDX()'s
-	// comment (llgl.h/.cpp): without this, LLFeatureManager silently masks
+	// comment (core/DXDeviceInfo.h/.cpp): without this, LLFeatureManager silently masks
 	// real features off with no real GPU data to work from.
 	gDXDeviceInfo.initGLDX();
 
@@ -2307,26 +2236,6 @@ void LLWindowWin32::recreateWindow(RECT window_rect, DWORD dw_ex_style, DWORD dw
     mhDC = pair.second;
 
 	sWindowHandleForMessageBox = mWindowHandle;
-}
-
-// S24: real WGL shared-context creation used to live here; both call sites
-// (switchContext()'s non-DX_RENDER #else branch, LLImageDXThread's ctor in
-// llimagedx.cpp) are GL-only and dead under DX_RENDER. Stubbed to match
-// LLWindowHeadless::createSharedContext()'s "no shared context available"
-// convention (llwindowheadless.h).
-void* LLWindowWin32::createSharedContext()
-{
-	return nullptr;
-}
-
-void LLWindowWin32::makeContextCurrent(void* contextPtr)
-{
-	wglMakeCurrent(mhDC, (HGLRC)contextPtr);
-}
-
-void LLWindowWin32::destroySharedContext(void* contextPtr)
-{
-	wglDeleteContext((HGLRC)contextPtr);
 }
 
 void LLWindowWin32::toggleVSync(bool enable_vsync)
@@ -5169,18 +5078,6 @@ F32 LLWindowWin32::getSystemUISize()
 }
 
 //static
-PROC WINAPI LLWindowWin32::getProcAddress(const char* func)
-{
-    PROC ret_func = wglGetProcAddress(func);
-    if (!ret_func && sGLDLLHandle)
-    {
-        // Try to fallback to OpenGL32.dll
-        ret_func = GetProcAddress(sGLDLLHandle, func);
-    }
-    return ret_func;
-}
-
-//static
 std::vector<std::string> LLWindowWin32::getDisplaysResolutionList()
 {
 	return sMonitorInfo.getResolutionsList();
@@ -5663,7 +5560,7 @@ void LLWindowWin32::LLWindowWin32Thread::checkDXMem()
 
     // S24: resolve the live-VRAM-query adapter by walking UP from the actual rendering
     // device (gD3D11Device) via IDXGIDevice::GetAdapter() - same technique as
-    // detectGPUChange() above and DXDeviceInfo::initGLDX() (llrender/llgl.cpp) - rather
+    // detectGPUChange() above and DXDeviceInfo::initGLDX() (DXDeviceInfo.cpp) - rather
     // than re-enumerating adapters and guessing index 0. selectHighPerformanceAdapter()
     // picks the rendering adapter by most VRAM, not by enumeration index, so a blind
     // index-0 query can silently report a different physical GPU's budget/usage on a

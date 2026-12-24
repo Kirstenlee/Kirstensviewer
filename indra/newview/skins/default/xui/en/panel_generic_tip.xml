@@ -14,7 +14,7 @@
      left="10"
      max_length="350"
      name="message"
-     text_color="white"
+     text_color="UiTextBright"
      top="10"
      use_ellipses="true"
      value=""

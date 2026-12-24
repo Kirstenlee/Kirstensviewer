@@ -198,6 +198,8 @@ LLUIColor LLUIColorTable::getColor(std::string_view name, const LLColor4& defaul
 // update user color, loaded colors are parsed on initialization
 void LLUIColorTable::setColor(std::string_view name, const LLColor4& color)
 {
+    if (auto shadow_it = mShadowed.find(name); shadow_it != mShadowed.end()) { mShadowed.erase(shadow_it); }
+    if (auto held = mThemed.find(name); held != mThemed.end()) { mThemed.erase(held); }
     // a color set here is a real user choice, so it is saved again
     if (auto transient_it = mTransientColors.find(name); transient_it != mTransientColors.end())
     {
@@ -208,6 +210,12 @@ void LLUIColorTable::setColor(std::string_view name, const LLColor4& color)
 
 void LLUIColorTable::setTransientColor(std::string_view name, const LLColor4& color)
 {
+    if (mThemed.find(name) != mThemed.end()) { return; }
+    if (!isTransient(name) && !isDefault(name))
+    {
+        const auto user_it = mUserSetColors.find(name);
+        if (user_it != mUserSetColors.end()) { mShadowed[std::string(name)] = user_it->second.get(); }
+    }
     mTransientColors.emplace(name);
     setColorInternal(name, color);
 }
@@ -271,6 +279,30 @@ void LLUIColorTable::resetToDefault(std::string_view name)
     }
 }
 
+void LLUIColorTable::setThemeColor(std::string_view name, const LLColor4& color)
+{
+    if (auto held = mThemed.find(name); held != mThemed.end()) { mThemed.erase(held); }
+    setTransientColor(name, color);
+    mThemed.emplace(name);
+}
+
+void LLUIColorTable::endTransientColor(std::string_view name)
+{
+    if (auto held = mThemed.find(name); held != mThemed.end()) { mThemed.erase(held); }
+    const auto transient_it = mTransientColors.find(name);
+    if (transient_it == mTransientColors.end()) { return; }
+    mTransientColors.erase(transient_it);
+    if (auto shadow_it = mShadowed.find(name); shadow_it != mShadowed.end())
+    {
+        setColorInternal(name, shadow_it->second);
+        mShadowed.erase(shadow_it);
+    }
+    else
+    {
+        resetToDefault(name);
+    }
+}
+
 void LLUIColorTable::resetAllToSkinDefaults()
 {
     for (const auto& user_pair : mUserSetColors)
@@ -305,7 +337,16 @@ void LLUIColorTable::saveUserSettings() const
     {
         if (mTransientColors.find(color_pair.first) != mTransientColors.end())
         {
-            continue; // S24 : derived by the UI hue shift, regenerated at every start
+            // S24 : derived colours are remade at every start; a saved colour they cover is written instead
+            const auto shadow_it = mShadowed.find(color_pair.first);
+            if (shadow_it != mShadowed.end())
+            {
+                ColorEntryParams saved_entry;
+                saved_entry.name = color_pair.first;
+                saved_entry.color.value = shadow_it->second;
+                params.color_entries.add(saved_entry);
+            }
+            continue;
         }
 
         // Compare user color value with the default value, skip if equal

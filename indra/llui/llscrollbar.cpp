@@ -25,9 +25,11 @@
  */
 
 #include "linden_common.h"
+#include "kvpalette.h"
 
 #include "llscrollbar.h"
 #include "llkvtheme.h"
+#include "kvshape.h"
 
 #include "llmath.h"
 #include "lltimer.h"
@@ -40,20 +42,20 @@
 #include "llfocusmgr.h"
 #include "llwindow.h"
 #include "llcontrol.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lluictrlfactory.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 
 namespace
 {
     // S24: same pattern as llfloater.cpp/llbutton.cpp/lliconctrl.cpp/llslider.cpp - see
     // llfloater.cpp's header comment for the full rationale. Only wraps the THUMB draws below -
-    // the TRACK uses LLUIImage::drawSolid() (gSolidColorProgram, "output
+    // the TRACK uses DXUIImage::drawSolid() (gSolidColorProgram, "output
     // vec4(color.rgb,color.a*tex0[tc0].a)"), which replaces the texture's RGB outright rather than
     // multiplying onto it, so it's already immune to the near-black-texture problem this fixes and
     // doesn't need it. Reuses the Controls category (RenderUIHueShiftControls), same as buttons/
     // sliders.
-    void drawScrollbarThumb(LLUIImage* image, const LLRect& rect, const LLColor4& color)
+    void drawScrollbarThumb(DXUIImage* image, const LLRect& rect, const LLColor4& color)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftControls", 0.f);
         F32 degrees = hue_shift_degrees;
@@ -549,7 +551,7 @@ void LLScrollbar::draw()
         const S32 inset = 4;
         // the rail
         const LLRect rail = vertical ? LLRect(inset, h - mThickness, w - inset, mThickness) : LLRect(mThickness, h - inset, w - mThickness, inset);
-        dx_rect_2d(rail, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
+        dx_rect_2d(rail, kvpalette::veil(0.05f), true);
         // the thumb
         if (getEnabled() && mThumbRect.getWidth() > 0 && mThumbRect.getHeight() > 0)
         {
@@ -614,7 +616,25 @@ void LLScrollbar::draw()
         outline_rect.stretch(2);
         // Background
 
-        if(mOrientation == HORIZONTAL)
+        // [S24] a rounded rail and thumb; the pictures below serve the Classic style
+        const bool upright = mOrientation == VERTICAL;
+        kvshape::Shape rail;
+        rail.plate = kvshape::PLATE_TRACK;
+        const LLRect rail_rect = upright ? LLRect(4, getRect().getHeight() - mThickness, getRect().getWidth() - 4, mThickness)
+                                         : LLRect(mThickness, getRect().getHeight() - 4, getRect().getWidth() - mThickness, 4);
+        if (kvshape::draw(rail_rect, rail))
+        {
+            kvshape::Shape thumb;
+            thumb.plate = kvshape::PLATE_THUMB;
+            thumb.enabled = getEnabled();
+            thumb.lit = mCurGlowStrength / llmax(mHoverGlowStrength, 0.01f);
+            thumb.focus = gFocusMgr.getKeyboardFocus() == this;
+            LLRect inner = mThumbRect;
+            if (upright) { inner.mLeft += 3; inner.mRight -= 3; }
+            else { inner.mBottom += 3; inner.mTop -= 3; }
+            kvshape::draw(inner, thumb);
+        }
+        else if(mOrientation == HORIZONTAL)
         {
             mTrackImageH->drawSolid(mThickness                              //S32 x
                                    , 0                                      //S32 y
@@ -630,9 +650,9 @@ void LLScrollbar::draw()
             drawScrollbarThumb(mThumbImageH, mThumbRect, mThumbColor.get());
             if (mCurGlowStrength > 0.01f)
             {
-                gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
+                gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
                 mThumbImageH->drawSolid(mThumbRect, LLColor4(1.f, 1.f, 1.f, mCurGlowStrength));
-                gDX.setSceneBlendType(LLRender::BT_ALPHA);
+                gDX.setSceneBlendType(DXRender::BT_ALPHA);
             }
 
         }
@@ -651,9 +671,9 @@ void LLScrollbar::draw()
             drawScrollbarThumb(mThumbImageV, mThumbRect, mThumbColor.get());
             if (mCurGlowStrength > 0.01f)
             {
-                gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
+                gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
                 mThumbImageV->drawSolid(mThumbRect, LLColor4(1.f, 1.f, 1.f, mCurGlowStrength));
-                gDX.setSceneBlendType(LLRender::BT_ALPHA);
+                gDX.setSceneBlendType(DXRender::BT_ALPHA);
             }
         }
     }

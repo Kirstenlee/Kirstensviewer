@@ -93,7 +93,7 @@
      height="24"
      left="16"
      name="info_action"
-     text_color="white"
+     text_color="UiTextBright"
      top="195"
      width="200">
         To sell this parcel:

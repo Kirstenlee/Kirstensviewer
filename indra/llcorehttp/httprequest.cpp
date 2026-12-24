@@ -136,6 +136,8 @@ HttpHandle HttpRequest::setPolicyOption(EPolicyOption opt, policy_t pclass,
         return LLCORE_HTTP_HANDLE_INVALID;
 	}
 	op->setReplyPath(mReplyQueue, handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -143,7 +145,7 @@ HttpHandle HttpRequest::setPolicyOption(EPolicyOption opt, policy_t pclass,
 	}
 	
 	mLastReqStatus = status;
-	return op->getHandle();
+	return op_handle;
 }
 
 
@@ -159,6 +161,8 @@ HttpHandle HttpRequest::setPolicyOption(EPolicyOption opt, policy_t pclass,
         return LLCORE_HTTP_HANDLE_INVALID;
 	}
 	op->setReplyPath(mReplyQueue, handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -166,7 +170,7 @@ HttpHandle HttpRequest::setPolicyOption(EPolicyOption opt, policy_t pclass,
 	}
 	
 	mLastReqStatus = status;
-	return op->getHandle();
+	return op_handle;
 }
 
 
@@ -190,12 +194,10 @@ HttpHandle HttpRequest::requestGet(policy_t policy_id,
 	HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-	if (! (status = op->setupGet(policy_id, url, options, headers)))
-	{
-		mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-	}
+	op->setupGet(policy_id, url, options, headers);
 	op->setReplyPath(mReplyQueue, user_handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -203,7 +205,7 @@ HttpHandle HttpRequest::requestGet(policy_t policy_id,
 	}
 	
 	mLastReqStatus = status;
-    return op->getHandle();
+    return op_handle;
 }
 
 
@@ -218,12 +220,10 @@ HttpHandle HttpRequest::requestGetByteRange(policy_t policy_id,
 	HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-	if (! (status = op->setupGetByteRange(policy_id, url, offset, len, options, headers)))
-	{
-		mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-	}
+	op->setupGetByteRange(policy_id, url, offset, len, options, headers);
 	op->setReplyPath(mReplyQueue, user_handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -231,7 +231,7 @@ HttpHandle HttpRequest::requestGetByteRange(policy_t policy_id,
 	}
 	
 	mLastReqStatus = status;
-	return op->getHandle();
+	return op_handle;
 }
 
 
@@ -245,12 +245,10 @@ HttpHandle HttpRequest::requestPost(policy_t policy_id,
 	HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-	if (! (status = op->setupPost(policy_id, url, body, options, headers)))
-	{
-		mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-	}
+	op->setupPost(policy_id, url, body, options, headers);
 	op->setReplyPath(mReplyQueue, user_handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -258,7 +256,7 @@ HttpHandle HttpRequest::requestPost(policy_t policy_id,
 	}
 	
 	mLastReqStatus = status;
-	return op->getHandle();
+	return op_handle;
 }
 
 
@@ -272,12 +270,10 @@ HttpHandle HttpRequest::requestPut(policy_t policy_id,
 	HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-	if (! (status = op->setupPut(policy_id, url, body, options, headers)))
-	{
-		mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-	}
+	op->setupPut(policy_id, url, body, options, headers);
 	op->setReplyPath(mReplyQueue, user_handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -285,7 +281,7 @@ HttpHandle HttpRequest::requestPut(policy_t policy_id,
 	}
 	
 	mLastReqStatus = status;
-    return op->getHandle();
+    return op_handle;
 }
 
 HttpHandle HttpRequest::requestDelete(policy_t policy_id,
@@ -297,12 +293,10 @@ HttpHandle HttpRequest::requestDelete(policy_t policy_id,
     HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-    if (!(status = op->setupDelete(policy_id, url, options, headers)))
-    {
-        mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-    }
+    op->setupDelete(policy_id, url, options, headers);
     op->setReplyPath(mReplyQueue, user_handler);
+    // the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+    const HttpHandle op_handle = op->getHandle();
     if (!(status = mRequestQueue->addOp(op)))			// transfers refcount
     {
         mLastReqStatus = status;
@@ -310,7 +304,7 @@ HttpHandle HttpRequest::requestDelete(policy_t policy_id,
     }
 
     mLastReqStatus = status;
-    return op->getHandle();
+    return op_handle;
 }
 
 HttpHandle HttpRequest::requestPatch(policy_t policy_id,
@@ -323,12 +317,10 @@ HttpHandle HttpRequest::requestPatch(policy_t policy_id,
     HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-    if (!(status = op->setupPatch(policy_id, url, body, options, headers)))
-    {
-        mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-    }
+    op->setupPatch(policy_id, url, body, options, headers);
     op->setReplyPath(mReplyQueue, user_handler);
+    // the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+    const HttpHandle op_handle = op->getHandle();
     if (!(status = mRequestQueue->addOp(op)))			// transfers refcount
     {
         mLastReqStatus = status;
@@ -336,7 +328,7 @@ HttpHandle HttpRequest::requestPatch(policy_t policy_id,
     }
 
     mLastReqStatus = status;
-    return op->getHandle();
+    return op_handle;
 }
 
 HttpHandle HttpRequest::requestCopy(policy_t policy_id,
@@ -348,12 +340,10 @@ HttpHandle HttpRequest::requestCopy(policy_t policy_id,
     HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-    if (!(status = op->setupCopy(policy_id, url, options, headers)))
-    {
-        mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-    }
+    op->setupCopy(policy_id, url, options, headers);
     op->setReplyPath(mReplyQueue, user_handler);
+    // the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+    const HttpHandle op_handle = op->getHandle();
     if (!(status = mRequestQueue->addOp(op)))			// transfers refcount
     {
         mLastReqStatus = status;
@@ -361,7 +351,7 @@ HttpHandle HttpRequest::requestCopy(policy_t policy_id,
     }
 
     mLastReqStatus = status;
-    return op->getHandle();
+    return op_handle;
 
 }
 
@@ -374,12 +364,10 @@ HttpHandle HttpRequest::requestMove(policy_t policy_id,
     HttpStatus status;
 
     HttpOpRequest::ptr_t op = std::make_shared<HttpOpRequest>();
-    if (!(status = op->setupMove(policy_id, url, options, headers)))
-    {
-        mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-    }
+    op->setupMove(policy_id, url, options, headers);
     op->setReplyPath(mReplyQueue, user_handler);
+    // the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+    const HttpHandle op_handle = op->getHandle();
     if (!(status = mRequestQueue->addOp(op)))			// transfers refcount
     {
         mLastReqStatus = status;
@@ -387,24 +375,7 @@ HttpHandle HttpRequest::requestMove(policy_t policy_id,
     }
 
     mLastReqStatus = status;
-    return op->getHandle();
-}
-
-
-HttpHandle HttpRequest::requestNoOp(HttpHandler::ptr_t user_handler)
-{
-	HttpStatus status;
-
-    HttpOperation::ptr_t op = std::make_shared<HttpOpNull>();
-	op->setReplyPath(mReplyQueue, user_handler);
-	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
-	{
-		mLastReqStatus = status;
-        return LLCORE_HTTP_HANDLE_INVALID;
-	}
-
-	mLastReqStatus = status;
-	return op->getHandle();
+    return op_handle;
 }
 
 
@@ -414,11 +385,14 @@ HttpStatus HttpRequest::update(long usecs)
 	
 	if (usecs)
 	{
+		// a local reference keeps the queue valid even if a handler callback destroys this HttpRequest
+		HttpReplyQueue::ptr_t queue(mReplyQueue);
 		const HttpTime limit(totalTime() + HttpTime(usecs));
-		while (limit >= totalTime() && (op = mReplyQueue->fetchOp()))
+		while (limit >= totalTime() && (op = queue->fetchOp()))
 		{
 			// Process operation
 			op->visitNotifier(this);
+			op->releaseReplyPath();
 		
 			// We're done with the operation
             op.reset();
@@ -441,6 +415,7 @@ HttpStatus HttpRequest::update(long usecs)
 			
 				// Process operation
 				op->visitNotifier(this);
+				op->releaseReplyPath();
 		
 				// We're done with the operation
 			}
@@ -463,6 +438,8 @@ HttpHandle HttpRequest::requestCancel(HttpHandle request, HttpHandler::ptr_t use
 
     HttpOperation::ptr_t op = std::make_shared<HttpOpCancel>(request);
 	op->setReplyPath(mReplyQueue, user_handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -470,7 +447,7 @@ HttpHandle HttpRequest::requestCancel(HttpHandle request, HttpHandler::ptr_t use
 	}
 
 	mLastReqStatus = status;
-	return op->getHandle();
+	return op_handle;
 }
 
 
@@ -530,6 +507,8 @@ HttpHandle HttpRequest::requestStopThread(HttpHandler::ptr_t user_handler)
 
     HttpOperation::ptr_t op = std::make_shared<HttpOpStop>();
 	op->setReplyPath(mReplyQueue, user_handler);
+	// the handle is created before the op is visible to the worker thread; creating it afterwards races the worker
+	const HttpHandle op_handle = op->getHandle();
 	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
 	{
 		mLastReqStatus = status;
@@ -537,27 +516,7 @@ HttpHandle HttpRequest::requestStopThread(HttpHandler::ptr_t user_handler)
 	}
 
 	mLastReqStatus = status;
-	handle = op->getHandle();
-
-	return handle;
-}
-
-
-HttpHandle HttpRequest::requestSpin(int mode)
-{
-	HttpStatus status;
-	HttpHandle handle(LLCORE_HTTP_HANDLE_INVALID);
-
-    HttpOperation::ptr_t op = std::make_shared<HttpOpSpin>(mode);
-    op->setReplyPath(mReplyQueue, HttpHandler::ptr_t());
-	if (! (status = mRequestQueue->addOp(op)))			// transfers refcount
-	{
-		mLastReqStatus = status;
-		return handle;
-	}
-
-	mLastReqStatus = status;
-	handle = op->getHandle();
+	handle = op_handle;
 
 	return handle;
 }

@@ -77,24 +77,9 @@ bool LLXmlTree::parseFile(const std::string &path, bool keep_contents)
 	return success;
 }
 
-void LLXmlTree::dump()
-{
-	if( mRoot )
-	{
-		dumpNode( mRoot, "    " );
-	}
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
-void LLXmlTree::dumpNode( LLXmlTreeNode* node, const std::string& prefix )
-{
-	node->dump( prefix );
-
-	std::string new_prefix = prefix + "    ";
-	for( LLXmlTreeNode* child = node->getFirstChild(); child; child = node->getNextChild() )
-	{
-		dumpNode( child, new_prefix );
-	}
-}
+// [S24] dumpNode() removed: it only fed LL_INFOS, which is compiled out.
 
 //////////////////////////////////////////////////////////////
 // LLXmlTreeNode
@@ -121,22 +106,7 @@ LLXmlTreeNode::~LLXmlTreeNode()
         mChildren.clear();
 }
  
-void LLXmlTreeNode::dump( const std::string& prefix )
-{
-	LL_INFOS() << prefix << mName ;
-	if( !mContents.empty() )
-	{
-		LL_CONT << " contents = \"" << mContents << "\"";
-	}
-	attribute_map_t::iterator iter;
-	for (iter=mAttributes.begin(); iter != mAttributes.end(); iter++)
-	{
-		LLStdStringHandle key = iter->first;
-		const std::string* value = iter->second;
-		LL_CONT << prefix << " " << key << "=" << (value->empty() ? "NULL" : *value);
-	}
-	LL_CONT << LL_ENDL;
-} 
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 bool LLXmlTreeNode::hasAttribute(const std::string& name)
 {
@@ -625,37 +595,13 @@ void LLXmlTreeParser::characterData(const char *s, int len)
 	}
 }
 
-void LLXmlTreeParser::processingInstruction(const char *target, const char *data)
-{
-	if( mDump )
-	{
-		LL_INFOS() << tabs() << "processingInstruction " << data << LL_ENDL;
-	}
-}
+// [S24] processingInstruction() removed: it only fed LL_INFOS, which is compiled out.
 
-void LLXmlTreeParser::comment(const char *data)
-{
-	if( mDump )
-	{
-		LL_INFOS() << tabs() << "comment " << data << LL_ENDL;
-	}
-}
+// [S24] comment() removed: it only fed LL_INFOS, which is compiled out.
 
-void LLXmlTreeParser::startCdataSection()
-{
-	if( mDump )
-	{
-		LL_INFOS() << tabs() << "startCdataSection" << LL_ENDL;
-	}
-}
+// [S24] startCdataSection() removed: it only fed LL_INFOS, which is compiled out.
 
-void LLXmlTreeParser::endCdataSection()
-{
-	if( mDump )
-	{
-		LL_INFOS() << tabs() << "endCdataSection" << LL_ENDL;
-	}
-}
+// [S24] endCdataSection() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLXmlTreeParser::defaultData(const char *s, int len)
 {
@@ -667,31 +613,7 @@ void LLXmlTreeParser::defaultData(const char *s, int len)
 	}
 }
 
-void LLXmlTreeParser::unparsedEntityDecl(
-	const char* entity_name,
-	const char* base,
-	const char* system_id,
-	const char* public_id,
-	const char* notation_name)
-{
-	if( mDump )
-	{
-		LL_INFOS() << tabs() << "unparsed entity:"			<< LL_ENDL;
-		LL_INFOS() << tabs() << "    entityName "			<< entity_name	<< LL_ENDL;
-		LL_INFOS() << tabs() << "    base "				<< base			<< LL_ENDL;
-		LL_INFOS() << tabs() << "    systemId "			<< system_id	<< LL_ENDL;
-		LL_INFOS() << tabs() << "    publicId "			<< public_id	<< LL_ENDL;
-		LL_INFOS() << tabs() << "    notationName "		<< notation_name<< LL_ENDL;
-	}
-}
+// [S24] unparsedEntityDecl() removed: it only fed LL_INFOS, which is compiled out.
 
-void test_llxmltree()
-{
-	LLXmlTree tree;
-    bool success = tree.parseFile( "test.xml" );
-	if( success )
-	{
-		tree.dump();
-	}
-}
+// [S24] test_llxmltree() removed: it only fed LL_INFOS, which is compiled out.
 

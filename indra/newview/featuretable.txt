@@ -36,7 +36,6 @@ RenderAutoMuteSurfaceAreaLimit     1	1000.0
 RenderCubeMap				1	1
 RenderFarClip				1	256
 RenderFlexTimeFactor		1	1.0
-RenderFogRatio				1	4.0
 RenderGamma					1	0
 RenderGlowResolutionPow		1	9
 RenderMaxPartCount			1	8192

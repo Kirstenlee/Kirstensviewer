@@ -178,7 +178,7 @@
 #include "llworld.h"
 #include "llworldmapmessage.h"
 #include "llxfermanager.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llappviewer.h"
 #include "llfasttimerview.h"
 #include "llfloatermap.h"
@@ -381,12 +381,6 @@ void update_texture_fetch()
 	LLAppViewer::getImageDecodeThread()->update(1); // unpauses the image thread
 	LLAppViewer::getTextureFetch()->update(1); // unpauses the texture fetch thread
 	gTextureList.updateImages(0.10f);
-
-	if (LLImageDXThread::sEnabledTextures)
-	{
-		std::shared_ptr<LL::WorkQueue> main_queue = LL::WorkQueue::getInstance("mainloop");
-		main_queue->runFor(std::chrono::milliseconds(1));
-	}
 }
 
 void set_flags_and_update_appearance()
@@ -692,12 +686,6 @@ bool idle_startup()
 			msg->setExceptionFunc(MX_WROTE_PAST_BUFFER_SIZE,
 				invalid_message_callback,
 				NULL);
-
-			if (gSavedSettings.getBOOL("LogMessages"))
-			{
-				LL_DEBUGS("AppInit") << "Message logging activated!" << LL_ENDL;
-				msg->startLogging();
-			}
 
 			// start the xfer system. by default, choke the downloads
 			// a lot...
@@ -3307,7 +3295,7 @@ void LLStartUp::fontInit()
 	set_startup_status(0.45f, msg.c_str(), gAgent.mMOTD.c_str());
 	do_startup_frame();
 
-	LLFontDX::loadDefaultFonts();
+	DXFont::loadDefaultFonts();
 }
 
 void LLStartUp::initNameCache()

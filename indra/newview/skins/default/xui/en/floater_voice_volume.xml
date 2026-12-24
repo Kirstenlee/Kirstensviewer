@@ -25,7 +25,7 @@
      name="avatar_name"
      parse_urls="false"
      top="35"
-     text_color="White"
+     text_color="UiTextBright"
      translate="false"
      use_ellipses="true"
      value="TestString PleaseIgnore"

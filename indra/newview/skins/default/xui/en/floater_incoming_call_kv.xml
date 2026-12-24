@@ -84,7 +84,7 @@
      layout="topleft"
      name="question"
      use_ellipses="true"
-     word_wrap="true" left="10" top="210" width="280" height="30" halign="center" text_color="LtGray">
+     word_wrap="true" left="10" top="210" width="280" height="30" halign="center" text_color="UiText">
      If you answer, you will be disconnected from your current voice conversation.
     </text>
 </floater>

@@ -32,16 +32,33 @@
 #include "llvoavatarself.h"
 #include "llviewershadermgr.h"
 #include "llagentcamera.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llimage.h"
 #include "lldir.h"
 #include "llcoros.h"
+#include "llfile.h"
+#include "lldate.h"
+#include "llnotificationsutil.h"
+#include "llviewercontrol.h"
 #include "lleventcoro.h"
 
 #include "DXReadback.h"
 #include "DXCubeTexture.h"
 #include "DXCubeMapFaces.h"
+
+#include "llwin32headers.h"
+#include <shlobj.h>
+
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// llequirectcapture: the 360 snapshot - six cube faces composed into one
+// equirectangular JPEG, saved to the user's snapshot folder. Nothing else is
+// written to disk.
+//
+//   [S24]  written by S24
+//
+// Sections: CAPTURE HELPERS, SAVE LOCATION, CAPTURE
 
 // True only during cubeSnapshot()'s own internal display_cube_face() call.
 extern bool gCubeSnapshot;
@@ -57,8 +74,11 @@ extern DXRenderTarget* gLastCompositedPostTarget;
 
 namespace
 {
-    // D3D11 readback is top-left-origin; LLImageRaw is bottom-up - same
-    // row-flip repack simpleSnapshot() uses.
+// +-------------------------------------------------------------------------+
+// | CAPTURE HELPERS - readback and the six-face loop                        |
+// +-------------------------------------------------------------------------+
+
+    // [S24] D3D11 readback is top-left-origin; LLImageRaw is bottom-up, so rows are flipped.
     LLPointer<LLImageRaw> readbackToRaw(ID3D11Texture2D* dx_source, U32 width, U32 height)
     {
         if (!dx_source)
@@ -85,43 +105,6 @@ namespace
                 dst_row[px * 3 + 1] = src_row[px * 4 + 1];
                 dst_row[px * 3 + 2] = src_row[px * 4 + 2];
             }
-        }
-        return raw;
-    }
-
-    bool saveToJpeg(ID3D11Texture2D* dx_source, U32 width, U32 height, const std::string& filepath)
-    {
-        LLPointer<LLImageRaw> raw = readbackToRaw(dx_source, width, height);
-        if (!raw)
-        {
-            return false;
-        }
-
-        LLPointer<LLImageFormatted> formatted = LLImageFormatted::createFromType(IMG_CODEC_JPEG);
-        if (!formatted->encode(raw, 0.0f))
-        {
-            LL_WARNS("EquirectCapture") << "encode failed for " << filepath << LL_ENDL;
-            return false;
-        }
-        return formatted->save(filepath);
-    }
-
-    // Reloads a JPEG this module already wrote, for UI preview - not used
-    // by the capture path itself.
-    LLPointer<LLImageRaw> loadJpegToRaw(const std::string& filepath)
-    {
-        LLPointer<LLImageFormatted> formatted = LLImageFormatted::createFromType(IMG_CODEC_JPEG);
-        if (!formatted->load(filepath))
-        {
-            LL_WARNS("EquirectCapture") << "load failed for " << filepath << LL_ENDL;
-            return nullptr;
-        }
-
-        LLPointer<LLImageRaw> raw = new LLImageRaw();
-        if (!formatted->decode(raw, 0.0f))
-        {
-            LL_WARNS("EquirectCapture") << "decode failed for " << filepath << LL_ENDL;
-            return nullptr;
         }
         return raw;
     }
@@ -158,9 +141,8 @@ namespace
         }
     }
 
-    // Shared 6-face capture loop for captureTestFaces() and captureEquirect().
-    // onFace(face, dx_texture) runs once per captured face; dx_texture is
-    // only valid for the duration of the call.
+    // [S24] runs onFace(face, dx_texture) for each captured face; the texture is only
+    // valid during the call.
     template <typename OnFaceFn>
     bool runCaptureLoop(U32 faceRes, const OnFaceFn& onFace)
     {
@@ -225,25 +207,60 @@ namespace
         DXPipeline::allocateScreenBuffer(gPipeline, origW, origH);
         return all_ok;
     }
-}
 
-bool LLEquirectCapture::captureTestFaces(U32 faceRes)
-{
-    bool all_saved = true;
-    bool ran = runCaptureLoop(faceRes, [&](S32 face, ID3D11Texture2D* dx_texture)
+// +-------------------------------------------------------------------------+
+// | SAVE LOCATION                                                           |
+// +-------------------------------------------------------------------------+
+
+    // [S24] the user's snapshot folder; Windows Pictures if none is chosen or it has gone.
+    std::string saveDirectory()
     {
-        std::string filename = "equirect_test_face_" + std::to_string(face) + ".jpg";
-        std::string filepath = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, filename);
-        if (!saveToJpeg(dx_texture, faceRes, faceRes, filepath))
+        const std::string chosen = LLViewerWindow::getLastSnapshotDir();
+        if (!chosen.empty() && LLFile::isdir(chosen))
         {
-            LL_WARNS("EquirectCapture") << "save failed for face " << face << LL_ENDL;
-            all_saved = false;
+            return chosen;
         }
-    });
-    return ran && all_saved;
+
+        std::string pictures;
+        PWSTR wide = nullptr;
+        if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Pictures, 0, nullptr, &wide)))
+        {
+            pictures = ll_convert<std::string>(std::wstring(wide));
+        }
+        CoTaskMemFree(wide);
+        return pictures;
+    }
+
+    // [S24] a time-stamped name that does not overwrite an earlier capture.
+    std::string savePath()
+    {
+        const std::string dir = saveDirectory();
+        if (dir.empty())
+        {
+            return std::string();
+        }
+
+        const std::string stem = dir + gDirUtilp->getDirDelimiter()
+            + gSavedPerAccountSettings.getString("SnapshotBaseName") + "_360"
+            + LLDate::now().toLocalDateString("_%Y-%m-%d_%H%M%S");
+
+        std::string path = stem + ".jpg";
+        for (S32 n = 2; LLFile::isfile(path); ++n)
+        {
+            path = stem + llformat("_%d.jpg", n);
+        }
+        return path;
+    }
 }
 
-bool LLEquirectCapture::captureEquirect(U32 faceRes, U32 outputWidth, U32 outputHeight)
+// +-------------------------------------------------------------------------+
+// | CAPTURE                                                                 |
+// +-------------------------------------------------------------------------+
+
+// [S24] captures into a cube texture, projects it and saves the result. Fills in
+// the previews from the same pass when asked.
+bool LLEquirectCapture::captureEquirect(U32 faceRes, U32 outputWidth, U32 outputHeight,
+                                        bool want_previews, Result& result)
 {
     if (outputWidth == 0 || outputHeight == 0)
     {
@@ -265,15 +282,20 @@ bool LLEquirectCapture::captureEquirect(U32 faceRes, U32 outputWidth, U32 output
         return false;
     }
 
-    bool ran = runCaptureLoop(faceRes, [&](S32 face, ID3D11Texture2D* /*dx_texture*/)
+    bool ran = runCaptureLoop(faceRes, [&](S32 face, ID3D11Texture2D* dx_texture)
     {
+        if (want_previews)
+        {
+            result.facePreview[face] = readbackToRaw(dx_texture, faceRes, faceRes);
+        }
+
         // Un-mirror this face before storing it in the cube.
         DXStateDisable blend(DX_BLEND);
         flipScratch.bindTarget();
         gFlipXProgram.bind();
         gDX.getTexUnit(0)->bind(gLastCompositedPostTarget);
         gPipeline.mScreenTriangleVB->setBuffer();
-        gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         gFlipXProgram.unbind();
         flipScratch.flush();
 
@@ -304,24 +326,44 @@ bool LLEquirectCapture::captureEquirect(U32 faceRes, U32 outputWidth, U32 output
         gEquirectProjectProgram.bind();
         gDX.getTexUnit(0)->bind(&cubeTex);
         gPipeline.mScreenTriangleVB->setBuffer();
-        gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         gEquirectProjectProgram.unbind();
         equirectTarget.flush();
     }
 
-    std::string filepath = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "equirect_capture.jpg");
-    if (!saveToJpeg(equirectTarget.getColorTexture(0), outputWidth, outputHeight, filepath))
+    LLPointer<LLImageRaw> raw = readbackToRaw(equirectTarget.getColorTexture(0), outputWidth, outputHeight);
+    if (!raw)
     {
-        LL_WARNS("EquirectCapture") << "save failed for composed equirect" << LL_ENDL;
         return false;
     }
 
+    LLPointer<LLImageFormatted> formatted = LLImageFormatted::createFromType(IMG_CODEC_JPEG);
+    const std::string filepath = savePath();
+    if (filepath.empty() || !formatted->encode(raw, 0.0f) || !formatted->save(filepath))
+    {
+        LL_WARNS("EquirectCapture") << "could not save the panorama to '" << filepath << "'" << LL_ENDL;
+        return false;
+    }
+
+    result.equirectFilePath = filepath;
+    if (want_previews)
+    {
+        result.equirectPreview = raw;
+    }
+
+    LLSD args;
+    args["FILEPATH"] = filepath;
+    LLSD payload;
+    payload["filepath"] = filepath;
+    LLNotificationsUtil::add("SnapshotSavedToComputer", args, payload.with("respond_on_mousedown", true),
+                             boost::bind(&LLViewerWindow::onSnapshotNotificationClick, _1, _2));
     return true;
 }
 
+// [S24] runs the capture on a coroutine; on_complete is called even on failure.
 void LLEquirectCapture::captureEquirectAsync(U32 faceRes, U32 outputWidth, U32 outputHeight,
-                                              bool want_previews,
-                                              const completion_signal_t::slot_type& on_complete)
+                                             bool want_previews,
+                                             const completion_signal_t::slot_type& on_complete)
 {
     LLCoros::instance().launch("EquirectCaptureCoro", [faceRes, outputWidth, outputHeight, want_previews, on_complete]()
     {
@@ -330,28 +372,10 @@ void LLEquirectCapture::captureEquirectAsync(U32 faceRes, U32 outputWidth, U32 o
         // S24 : warmUpVisibility() call disabled - see its own comment.
         // Suspected cause of a live-view geometry-corruption regression.
 
-        result.success = LLEquirectCapture::captureEquirect(faceRes, outputWidth, outputHeight);
-        result.equirectFilePath = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "equirect_capture.jpg");
-
+        result.success = LLEquirectCapture::captureEquirect(faceRes, outputWidth, outputHeight, want_previews, result);
         if (!result.success)
         {
             LL_WARNS("EquirectCapture") << "captureEquirect failed, see warnings above" << LL_ENDL;
-        }
-        else if (want_previews)
-        {
-            // Second capture pass, deliberately - keeps captureEquirect()
-            // itself untouched rather than threading raw buffers out of
-            // its capture loop. Acceptable cost for an infrequent action.
-            if (!LLEquirectCapture::captureTestFaces(faceRes))
-            {
-                LL_WARNS("EquirectCapture") << "captureTestFaces (for preview) failed, see warnings above" << LL_ENDL;
-            }
-            for (S32 face = 0; face < 6; ++face)
-            {
-                std::string filepath = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "equirect_test_face_" + std::to_string(face) + ".jpg");
-                result.facePreview[face] = loadJpegToRaw(filepath);
-            }
-            result.equirectPreview = loadJpegToRaw(result.equirectFilePath);
         }
 
         on_complete(result);

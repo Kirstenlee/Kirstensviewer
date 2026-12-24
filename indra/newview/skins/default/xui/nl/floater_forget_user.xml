@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="groups" title="ONTHOUDEN GEBRUIKERSNAMEN"><button name="forget" label="Vergeten" label_selected="Vergeten" /><check_box name="delete_data" label="Ook lokale gegevens van naam wissen" tool_tip="Verwijdert lokale bestanden: chatgeschiedenis, screenshot van de laatste sessie, browsercookies, teleportgeschiedenis, werkbalkinstellingen enz. Sommige lokale bestanden worden door meerdere grids gedeeld." /></floater>

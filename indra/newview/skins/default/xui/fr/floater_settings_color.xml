@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="settings_color" title="RÉGLAGES DES COULEURS"><filter_editor name="filter_input" label="Saisir ici le texte de la recherche" /><scroll_list name="setting_list"><scroll_list.columns name="color" label="Couleur" /></scroll_list><button name="default_btn" label="Paramètres par défaut" /><text name="color_name_txt">Nom de la couleur</text><spinner name="alpha_spinner" label="Alpha" /><check_box name="hide_default" label="Afficher les couleurs modifiées seules" /></floater>

@@ -33,15 +33,16 @@
 #include "llmath.h"
 //#include "llviewercontrol.h"
 #include "llcriticaldamp.h"
-#include "llfontdx.h"
-#include "llgl.h"
+#include "DXFont.h"
+#include "DXState.h"
+#include "DXStateScopes.h"
 #include "llui.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 //#include "llviewerimage.h"
 //#include "llviewerimagelist.h"
 //#include "llviewerwindow.h"
 #include "llsd.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llmath.h"
 
 //#include "llstartup.h"
@@ -114,24 +115,24 @@ void LLConsole::setFontSize(S32 size_index)
 {
 	if (-1 == size_index)
 	{
-		mFont = LLFontDX::getFontMonospace();
+		mFont = DXFont::getFontMonospace();
 	}
 	else if (0 == size_index)
 	{
-		mFont = LLFontDX::getFontSansSerif();
+		mFont = DXFont::getFontSansSerif();
 	}
 	else if (1 == size_index)
 	{
-		mFont = LLFontDX::getFontSansSerifBig();
+		mFont = DXFont::getFontSansSerifBig();
 	}
 	else
 	{
-		mFont = LLFontDX::getFontSansSerifHuge();
+		mFont = DXFont::getFontSansSerifHuge();
 	}
 	// Make sure the font exists
 	if (mFont == NULL)
 	{
-		mFont = LLFontDX::getFontDefault();
+		mFont = DXFont::getFontDefault();
 	}
 	
 	for(paragraph_t::iterator paragraph_it = mParagraphs.begin(); paragraph_it != mParagraphs.end(); paragraph_it++)
@@ -193,7 +194,7 @@ void LLConsole::draw()
 	{
 		mTransparentImagep = LLUI::getUIImage("transparent");
 	}
-	LLUIImagePtr imagep = mTransparentImagep;
+	DXUIImagePtr imagep = mTransparentImagep;
 
 	static LLCachedControl<F32> console_bg_opacity(*LLUI::getInstance()->mSettingGroups["config"], "ConsoleBackgroundOpacity", 0.7f);
 	F32 console_opacity = llclamp(console_bg_opacity(), 0.f, 1.f);
@@ -241,10 +242,10 @@ void LLConsole::draw()
 							(*seg_it).mColor.mV[VGREEN], 
 							(*seg_it).mColor.mV[VBLUE], 
 							(*seg_it).mColor.mV[VALPHA]*alpha),
-						LLFontDX::LEFT, 
-						LLFontDX::BASELINE,
-						LLFontDX::NORMAL,
-						LLFontDX::DROP_SHADOW,
+						DXFont::LEFT, 
+						DXFont::BASELINE,
+						DXFont::NORMAL,
+						DXFont::DROP_SHADOW,
 						S32_MAX,
 						target_width
 						);
@@ -281,7 +282,7 @@ void LLConsole::Paragraph::makeParagraphColorSegments (const LLColor4 &color)
 }
 
 //Called when a paragraph is added to the console or window is resized.
-void LLConsole::Paragraph::updateLines(F32 screen_width, const LLFontDX* font, bool force_resize)
+void LLConsole::Paragraph::updateLines(F32 screen_width, const DXFont* font, bool force_resize)
 {
 	if ( !force_resize )
 	{
@@ -326,7 +327,7 @@ void LLConsole::Paragraph::updateLines(F32 screen_width, const LLFontDX* font, b
 			skip_chars = 0;
 		}
 
-        U32 drawable = font->maxDrawableChars(mParagraphText.c_str()+paragraph_offset, screen_width, static_cast<S32>(line_end) - paragraph_offset, LLFontDX::WORD_BOUNDARY_IF_POSSIBLE);
+        U32 drawable = font->maxDrawableChars(mParagraphText.c_str()+paragraph_offset, screen_width, static_cast<S32>(line_end) - paragraph_offset, DXFont::WORD_BOUNDARY_IF_POSSIBLE);
 
 		if (drawable != 0)
 		{
@@ -376,7 +377,7 @@ void LLConsole::Paragraph::updateLines(F32 screen_width, const LLFontDX* font, b
 }
 
 //Pass in the string and the default color for this block of text.
-LLConsole::Paragraph::Paragraph (LLWString str, const LLColor4 &color, F32 add_time, const LLFontDX* font, F32 screen_width) 
+LLConsole::Paragraph::Paragraph (LLWString str, const LLColor4 &color, F32 add_time, const DXFont* font, F32 screen_width) 
 :	mParagraphText(str), mAddTime(add_time), mMaxWidth(-1)
 {
 	makeParagraphColorSegments(color);

@@ -93,6 +93,7 @@ private:
         {}
 
         LLButton* mButton;
+        std::string mRole;      // [S24] "danger", "caution" or empty
         std::string mURL;
         U32 mURLExternal;
         S32 mWidth;

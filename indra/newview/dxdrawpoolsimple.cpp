@@ -22,15 +22,39 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from lldrawpoolsimple.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2002&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #include "llviewerprecompiledheaders.h"
 
 #include "dxdrawpoolsimple.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 #include "llviewershadermgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 static LLTrace::BlockTimerStatHandle FTM_RENDER_SIMPLE_DEFERRED("Deferred Simple");
@@ -104,7 +128,7 @@ void LLDrawPoolAlphaMask::renderDeferred(S32 pass)
 // static
 void DXDrawPoolSimple::renderAlphaMaskDeferred(LLDrawPoolAlphaMask& pool, S32 pass)
 {
-    LLHLSLShader* shader = &gDeferredDiffuseAlphaMaskProgram;
+    DXShaderProgram* shader = &gDeferredDiffuseAlphaMaskProgram;
 
     // render static
     shader->bind();
@@ -131,7 +155,7 @@ void DXDrawPoolSimple::renderFullbrightAlphaMaskPostDeferred(LLDrawPoolFullbrigh
     // LL::GLTFSceneManager rendering skipped - separate, unconverted
     // subsystem, explicitly deferred (see dxdrawpoolsimple.h class comment).
 
-    LLHLSLShader* shader = nullptr;
+    DXShaderProgram* shader = nullptr;
     if (DXPipeline::sRenderingHUDs)
     {
         shader = &gHUDFullbrightAlphaMaskProgram;
@@ -168,7 +192,7 @@ void LLDrawPoolFullbright::renderPostDeferred(S32 pass)
 // static
 void DXDrawPoolSimple::renderFullbrightPostDeferred(LLDrawPoolFullbright& pool, S32 pass)
 {
-    LLHLSLShader* shader = nullptr;
+    DXShaderProgram* shader = nullptr;
     if (DXPipeline::sRenderingHUDs)
     {
         shader = &gHUDFullbrightProgram;
@@ -178,7 +202,7 @@ void DXDrawPoolSimple::renderFullbrightPostDeferred(LLDrawPoolFullbright& pool, 
         shader = &gDeferredFullbrightProgram;
     }
 
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
     // render static
     shader->bind();
@@ -199,15 +223,15 @@ void LLDrawPoolGlow::renderPostDeferred(S32 pass)
 // static
 void DXDrawPoolSimple::renderGlowPostDeferred(LLDrawPoolGlow& pool, S32 pass)
 {
-    LLHLSLShader* shader = &gDeferredEmissiveProgram;
+    DXShaderProgram* shader = &gDeferredEmissiveProgram;
 
     DXStateEnable blend(DX_BLEND);
     gDX.flush();
 
     // Biases depth via setPolygonOffset() to avoid z-fighting with the non-glow pass.
-    DXStateEnable polyOffset(GL_POLYGON_OFFSET_FILL);
+    DXStateEnable polyOffset(DX_POLYGON_OFFSET_FILL);
     gDX.setPolygonOffset(-1.0f, -1.0f);
-    gDX.setSceneBlendType(LLRender::BT_ADD);
+    gDX.setSceneBlendType(DXRender::BT_ADD);
 
     DXDepthTest depth(true, false);
     gDX.setColorWriteMask(false, true);
@@ -221,5 +245,5 @@ void DXDrawPoolSimple::renderGlowPostDeferred(LLDrawPoolGlow& pool, S32 pass)
     pool.pushRiggedBatches(LLRenderPass::PASS_GLOW_RIGGED, true, true);
 
     gDX.setColorWriteMask(true, false);
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
 }

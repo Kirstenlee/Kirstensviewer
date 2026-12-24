@@ -81,7 +81,7 @@ public:
     // General guidance for UBOs is to statically allocate all of these fields to make your life ever so slightly easier.
     // Then set a "max" value for the number of probes you'll ever have, and use that to index into the arrays.
     // We do this with refmapCount.  The shaders will just pick up on it there.
-    // This data structure should _always_ match what's in deferred/reflectionProbeF.glsl.
+    // This data structure should _always_ match what's in deferred/reflectionProbeF.hlsl.
     // The shader can and will break otherwise.
     // -Geenz 2025-03-10
     struct ReflectionProbeData
@@ -105,18 +105,18 @@ public:
         //  [i][1] - index into "refNeighbor" for probes that intersect this probe
         //  [i][2] - number of probes  that intersect this probe, or -1 for no neighbors
         //  [i][3] - priority (probe type stored in sign bit - positive for spheres, negative for boxes)
-        GLint refIndex[LL_MAX_REFLECTION_PROBE_COUNT][4];
+        S32 refIndex[LL_MAX_REFLECTION_PROBE_COUNT][4];
 
         // list of neighbor indices
-        GLint refNeighbor[4096];
+        S32 refNeighbor[4096];
 
-        GLint refBucket[256][4]; // lookup table for which index to start with for the given Z depth
+        S32 refBucket[256][4]; // lookup table for which index to start with for the given Z depth
         // numbrer of active refmaps
-        GLint refmapCount;
+        S32 refmapCount;
 
-        GLint heroShape;
-        GLint heroMipCount;
-        GLint heroProbeCount;
+        S32 heroShape;
+        S32 heroMipCount;
+        S32 heroProbeCount;
     };
 
     // allocate an environment map of the given resolution
@@ -205,8 +205,8 @@ public:
     U32 probeMemory();
 
     // glDeleteQueries is expensive, so we maintain a pool of queries
-    GLuint allocateQuery();
-    void recycleQuery(GLuint query);
+    U32 allocateQuery();
+    void recycleQuery(U32 query);
 
 private:
     friend class LLPipeline;
@@ -234,7 +234,7 @@ private:
     // bind UBO used for rendering
     void setUniforms();
 
-    std::deque<GLuint>                                    mQueryPool;
+    std::deque<U32>                                    mQueryPool;
 
     // face capture: super-sample blur, mip chain and copy into the scratch cube
     LLProbeCapture mCapture;
@@ -245,7 +245,7 @@ private:
 
 
     // vertex buffer for pushing verts to filter shaders
-    LLPointer<LLVertexBuffer> mVertexBuffer;
+    LLPointer<DXVertexBuffer> mVertexBuffer;
 
     // radiance and irradiance cube storage
     LLProbeCubeStore mCubes;

@@ -32,7 +32,7 @@
 #include "llimagetga.h"
 #include "llquantize.h"
 #include "lltexlayer.h"
-#include "lltexturemanagerbridge.h"
+#include "DXTextureBase.h"
 #include "../llui/llui.h"
 #include "llwearable.h"
 #include "llfasttimer.h"
@@ -278,11 +278,11 @@ bool LLTexLayerParamAlpha::render(S32 x, S32 y, S32 width, S32 height)
 	gDX.flush();
 	if (info->mMultiplyBlend)
 	{
-		gDX.blendFunc(LLRender::BF_DEST_ALPHA, LLRender::BF_ZERO); // Multiplication: approximates a min() function
+		gDX.blendFunc(DXRender::BF_DEST_ALPHA, DXRender::BF_ZERO); // Multiplication: approximates a min() function
 	}
 	else
 	{
-		gDX.setSceneBlendType(LLRender::BT_ADD);  // Addition: approximates a max() function
+		gDX.setSceneBlendType(DXRender::BT_ADD);  // Addition: approximates a max() function
 	}
 
 	if (!info->mStaticImageFileName.empty() && !mStaticImageInvalid)
@@ -313,8 +313,8 @@ bool LLTexLayerParamAlpha::render(S32 x, S32 y, S32 width, S32 height)
 
 			if (!mCachedProcessedTexture)
 			{
-				llassert(gTextureManagerBridgep);
-				mCachedProcessedTexture = gTextureManagerBridgep->getLocalTexture(image_tga_width, image_tga_height, 1, false);
+				llassert(gDXTextureProvider);
+				mCachedProcessedTexture = gDXTextureProvider->getLocalTexture(image_tga_width, image_tga_height, 1, false);
 
 				// We now have something in one of our caches
 				LLTexLayerSet::sHasCaches |= mCachedProcessedTexture.notNull();
@@ -342,12 +342,12 @@ bool LLTexLayerParamAlpha::render(S32 x, S32 y, S32 width, S32 height)
                     }
 					mNeedsCreateTexture = false;
 					gDX.getTexUnit(0)->bind(mCachedProcessedTexture);
-					mCachedProcessedTexture->setAddressMode(LLTexUnit::TAM_CLAMP);
+					mCachedProcessedTexture->setAddressMode(DXTexUnit::TAM_CLAMP);
 				}
 
 				gDX.getTexUnit(0)->bind(mCachedProcessedTexture);
 				dx_rect_2d_simple_tex(width, height);
-				gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+				gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 			}
 		}
 
@@ -360,7 +360,7 @@ bool LLTexLayerParamAlpha::render(S32 x, S32 y, S32 width, S32 height)
 	}
 	else
 	{
-		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 		gDX.color4f(0.f, 0.f, 0.f, effective_weight);
 		dx_rect_2d_simple(width, height);
 	}

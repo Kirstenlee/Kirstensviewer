@@ -469,39 +469,151 @@
   <word en="Home will come here" to="Hjem vil føre hertil" />
   <word en="Click a destination, then Teleport on its page." to="Klik på et rejsemål, og derefter Teleportér på dets side." />
   <word en="No answer from the guide." to="Intet svar fra guiden." />
-  <word en="SKIES" to="HIMLE" />
-  <word en="WATER" to="VAND" />
-  <word en="DAYS" to="DAGE" />
   <word en="sky" to="himmel" />
   <word en="water" to="vand" />
   <word en="day" to="dag" />
+  <word en="Water" to="Vand" />
+  <word en="Ground" to="Jorden" />
+  <word en="Sky 2" to="Himmel 2" />
+  <word en="Sky 3" to="Himmel 3" />
+  <word en="Sky 4" to="Himmel 4" />
+  <word en="Sun height" to="Solhøjde" />
+  <word en="Sun direction" to="Solretning" />
+  <word en="Moon height" to="Månehøjde" />
+  <word en="Moon direction" to="Måneretning" />
+  <word en="Brightness" to="Lysstyrke" />
+  <word en="HDR ambiance" to="HDR-omgivelseslys" />
+  <word en="Haze horizon" to="Dishorisont" />
+  <word en="Haze density" to="Distæthed" />
+  <word en="Moisture" to="Fugtighed" />
+  <word en="Droplet radius" to="Dråberadius" />
+  <word en="Ice level" to="Isniveau" />
+  <word en="Density multiplier" to="Tæthedsfaktor" />
+  <word en="Distance multiplier" to="Afstandsfaktor" />
+  <word en="Max altitude" to="Maks. højde" />
+  <word en="Coverage" to="Dækning" />
+  <word en="Variance" to="Variation" />
+  <word en="Scroll X" to="Rul X" />
+  <word en="Scroll Y" to="Rul Y" />
+  <word en="Density X" to="Tæthed X" />
+  <word en="Density Y" to="Tæthed Y" />
+  <word en="Density depth" to="Tæthedsdybde" />
+  <word en="Detail X" to="Detalje X" />
+  <word en="Detail Y" to="Detalje Y" />
+  <word en="Detail depth" to="Detaljedybde" />
+  <word en="Sun size" to="Solens størrelse" />
+  <word en="Moon size" to="Månens størrelse" />
+  <word en="Moon brightness" to="Månens lysstyrke" />
+  <word en="Stars" to="Stjerner" />
+  <word en="Glow size" to="Glødstørrelse" />
+  <word en="Glow focus" to="Glødfokus" />
+  <word en="Fog density" to="Tågetæthed" />
+  <word en="Underwater modifier" to="Faktor under vand" />
+  <word en="Large waves X" to="Store bølger X" />
+  <word en="Large waves Y" to="Store bølger Y" />
+  <word en="Small waves X" to="Små bølger X" />
+  <word en="Small waves Y" to="Små bølger Y" />
+  <word en="Wavelet scale X" to="Wavelet-skala X" />
+  <word en="Wavelet scale Y" to="Wavelet-skala Y" />
+  <word en="Wavelet scale Z" to="Wavelet-skala Z" />
+  <word en="Fresnel scale" to="Fresnel-skala" />
+  <word en="Fresnel offset" to="Fresnel-forskydning" />
+  <word en="Refraction above" to="Brydning over" />
+  <word en="Refraction below" to="Brydning under" />
+  <word en="Blur" to="Sløring" />
+  <word en="What you see now" to="Det du ser nu" />
+  <word en="That item could not be loaded." to="Det element kunne ikke indlæses." />
+  <word en="That file is not an environment, or it is damaged." to="Den fil er ikke et miljø, eller den er beskadiget." />
+  <word en="That file could not be converted." to="Den fil kunne ikke konverteres." />
+  <word en="Move [NAME] to the trash?" to="Flyt [NAME] til papirkurven?" />
+  <word en="Remove [NAME] from your files?" to="Fjern [NAME] fra dine filer?" />
+  <word en="Exported." to="Eksporteret." />
+  <word en="The file could not be written." to="Filen kunne ikke skrives." />
+  <word en="New sky" to="Ny himmel" />
+  <word en="New water" to="Nyt vand" />
+  <word en="New day cycle" to="Ny dagscyklus" />
   <word en="That preset could not be read." to="Det preset kunne ikke læses." />
-  <word en="ENVIRONMENTS" to="MILJØER" />
-  <word en="MY INVENTORY" to="MIN BEHOLDNING" />
-  <word en="WINDLIGHT PRESETS" to="WINDLIGHT-PRESETS" />
-  <word en="A restriction is stopping environment changes. You can browse, but not apply." to="En begrænsning forhindrer ændring af miljøet. Du kan se, men ikke anvende." />
-  <word en="No presets were found." to="Ingen presets fundet." />
-  <word en="Nothing matches." to="Intet matcher." />
-  <word en="SHOW ALL FOLDERS" to="VIS ALLE MAPPER" />
-  <word en="PREVIEW AS I BROWSE" to="VIS MENS JEG BLADRER" />
-  <word en="[COUNT] shown of [TOTAL]" to="[COUNT] vist af [TOTAL]" />
-  <word en="APPLY TO ME" to="ANVEND PÅ MIG" />
-  <word en="APPLY TO PARCEL" to="ANVEND PÅ PARCEL" />
-  <word en="APPLY TO REGION" to="ANVEND PÅ REGION" />
-  <word en="only you see it" to="kun du ser det" />
-  <word en="inventory items only" to="kun genstande i beholdning" />
-  <word en="for the parcel" to="for parcellen" />
-  <word en="not available here" to="ikke muligt her" />
-  <word en="for the region" to="for regionen" />
-  <word en="MORE" to="MERE" />
+  <word en="[NAME] is now your lighting." to="[NAME] er nu din belysning." />
+  <word en="Saved [NAME]." to="[NAME] gemt." />
+  <word en="My lighting" to="Min belysning" />
+  <word en="The item could not be saved." to="Elementet kunne ikke gemmes." />
+  <word en="The parcel could not be identified." to="Parcellen kunne ikke identificeres." />
+  <word en="the whole region" to="hele regionen" />
+  <word en="the parcel it came from" to="den parcel, den kom fra" />
+  <word en="Apply [NAME] to [WHERE]? You will also be switched back to the shared environment." to="Anvend [NAME] på [WHERE]? Du bliver også skiftet tilbage til det delte miljø." />
+  <word en="Sent to the land." to="Sendt til jorden." />
+  <word en="That track is full." to="Det spor er fyldt." />
+  <word en="Water and ground need at least one frame." to="Vand og jorden kræver mindst ét keyframe." />
+  <word en="That track is empty." to="Det spor er tomt." />
+  <word en="Track copied." to="Spor kopieret." />
+  <word en="Water goes on the water track, skies on the others." to="Vand skal på vandsporet, himle på de andre." />
+  <word en="This day cycle cannot be changed." to="Denne dagscyklus kan ikke ændres." />
+  <word en="Drag a sky, water or day onto a track." to="Træk en himmel, et vand eller en dag til et spor." />
+  <word en="That file could not be read." to="Den fil kunne ikke læses." />
+  <word en="Only items you may copy and pass on can go into a day cycle here." to="Kun elementer, du må kopiere og give videre, kan lægges i en dagscyklus her." />
+  <word en="ENVIRONMENT" to="MILJØ" />
+  <word en="QUICK" to="HURTIG" />
+  <word en="KEEP" to="BEHOLD" />
+  <word en="KEEP AFTER RELOG" to="BEHOLD EFTER NYT LOGIN" />
+  <word en="A restriction is stopping environment changes." to="En begrænsning forhindrer ændringer af miljøet." />
+  <word en="ALL" to="ALLE" />
+  <word en="INVENTORY" to="BEHOLDNING" />
+  <word en="PRESETS" to="PRESETS" />
+  <word en="FILES" to="FILER" />
+  <word en="SKY" to="HIMMEL" />
+  <word en="WATER" to="VAND" />
+  <word en="DAY" to="DAG" />
+  <word en="HIDE LIBRARY" to="SKJUL BIBLIOTEK" />
+  <word en="MADE BY ME" to="LAVET AF MIG" />
+  <word en="IMPORT" to="IMPORTÉR" />
+  <word en="EXPORT" to="EKSPORTÉR" />
+  <word en="REMOVE" to="FJERN" />
   <word en="NEW" to="NY" />
-  <word en="EDIT" to="REDIGÉR" />
-  <word en="DELETE" to="SLET" />
-  <word en="To keep a preset, import it in a New sky or water editor and save it." to="Vil du beholde et preset, så importér det i en Ny himmel- eller vandeditor og gem det." />
-  <word en="USE SHARED ENVIRONMENT" to="BRUG DELT MILJØ" />
-  <word en="You are seeing the shared environment." to="Du ser det delte miljø." />
-  <word en="You are seeing your own choice." to="Du ser dit eget valg." />
-  <word en="You are seeing [NAME]." to="Du ser [NAME]." />
+  <word en="RENAME" to="OMDØB" />
+  <word en="between frames" to="mellem keyframes" />
+  <word en="unsaved" to="ikke gemt" />
+  <word en="BEACON" to="PEJLELYS" />
+  <word en="Sun position" to="Solens position" />
+  <word en="Moon position" to="Månens position" />
+  <word en="ADD FRAME" to="TILFØJ KEYFRAME" />
+  <word en="DELETE FRAME" to="SLET KEYFRAME" />
+  <word en="PLAY" to="AFSPIL" />
+  <word en="PASTE" to="SÆT IND" />
+  <word en="CLEAR" to="RYD" />
+  <word en="Ambient" to="Omgivelser" />
+  <word en="Sunlight" to="Sollys" />
+  <word en="Cloud" to="Skyer" />
+  <word en="Fog colour" to="Tågefarve" />
+  <word en="LIGHT" to="LYS" />
+  <word en="ATMOSPHERE" to="ATMOSFÆRE" />
+  <word en="CLOUDS" to="SKYER" />
+  <word en="SUN &amp; MOON" to="SOL &amp; MÅNE" />
+  <word en="Blue horizon" to="Blå horisont" />
+  <word en="Blue density" to="Blå tæthed" />
+  <word en="Cloud colour" to="Skyfarve" />
+  <word en="Cloud image" to="Skybillede" />
+  <word en="Sun image" to="Solbillede" />
+  <word en="Moon image" to="Månebillede" />
+  <word en="FOG" to="TÅGE" />
+  <word en="WAVES" to="BØLGER" />
+  <word en="SURFACE" to="OVERFLADE" />
+  <word en="Normal map" to="Normalmap" />
+  <word en="BACK TO SHARED" to="TILBAGE TIL DELT" />
+  <word en="REVERT" to="TILBAGEFØR" />
+  <word en="COMPARE" to="SAMMENLIGN" />
+  <word en="SAVE" to="GEM" />
+  <word en="SAVE AS" to="GEM SOM" />
+  <word en="APPLY TO" to="ANVEND PÅ" />
+  <word en="ME" to="MIG" />
+  <word en="PARCEL" to="PARCEL" />
+  <word en="REGION" to="REGION" />
+  <word en="Not yours to copy, so it cannot be saved. Start from one of your own to keep changes." to="Du må ikke kopiere den, så den kan ikke gemmes. Start fra en af dine egne for at beholde ændringer." />
+  <word en="Click a frame to edit it. Drag a sky, water or day from the library onto a track." to="Klik på et keyframe for at redigere det. Træk en himmel, et vand eller en dag fra biblioteket til et spor." />
+  <word en="Previewing only. Nothing is applied until you say so." to="Kun forhåndsvisning. Intet anvendes, før du siger til." />
+  <word en="This is your own lighting now." to="Dette er nu din egen belysning." />
+  <word en="Nothing changes until you touch a control." to="Intet ændres, før du rører en kontrol." />
+  <word en="Save or revert first: Quick mode works on what you see." to="Gem eller tilbagefør først: Hurtig tilstand arbejder med det, du ser." />
+  <word en="Save or revert first." to="Gem eller tilbagefør først." />
   <word en="Sound" to="Lyd" />
   <word en="Chat" to="Chat" />
   <word en="Wait" to="Vent" />
@@ -514,7 +626,6 @@
   <word en="STEPS" to="TRIN" />
   <word en="UP" to="OP" />
   <word en="DOWN" to="NED" />
-  <word en="REMOVE" to="FJERN" />
   <word en="No steps yet. Pick a step type above." to="Ingen trin endnu. Vælg en trintype ovenfor." />
   <word en="When" to="Når" />
   <word en="START" to="START" />
@@ -529,12 +640,10 @@
   <word en="PREVIEW" to="EKSEMPEL" />
   <word en="Stop playing" to="Stop afspilning" />
   <word en="Play it once" to="Afspil én gang" />
-  <word en="SAVE" to="GEM" />
   <word en="Previewing: everything else is locked" to="Eksempel afspilles: alt andet er låst" />
   <word en="Read only" to="Skrivebeskyttet" />
   <word en="Unsaved changes" to="Ikke-gemte ændringer" />
   <word en="GESTURES" to="BEVÆGELSER" />
-  <word en="ALL" to="ALLE" />
   <word en="WITH A KEY" to="MED TAST" />
   <word en="ACTIVE" ctx="gestures" to="AKTIVE" />
   <word en="Search name, chat trigger or key" to="Søg på navn, chatudløser eller tast" />
@@ -546,17 +655,19 @@
   <word en="Another active gesture uses this key" to="En anden aktiv bevægelse bruger denne tast" />
   <word en="No gestures match." to="Ingen bevægelser matcher." />
   <word en="No gestures yet." to="Ingen bevægelser endnu." />
-  <word en="PLAY" to="AFSPIL" />
   <word en="stop this gesture" to="stop denne bevægelse" />
   <word en="in world" to="i verden" />
+  <word en="EDIT" to="REDIGÉR" />
   <word en="open the gesture editor" to="åbn bevægelseseditoren" />
   <word en="COPY TRIGGER" to="KOPIÉR UDLØSER" />
   <word en="none set" to="ingen angivet" />
+  <word en="MORE" to="MERE" />
   <word en="+ NEW GESTURE" to="+ NY BEVÆGELSE" />
   <word en="Make new gesture" to="Lav ny bevægelse" />
   <word en="DEACTIVATE" to="DEAKTIVÉR" />
   <word en="ACTIVATE" to="AKTIVÉR" />
   <word en="Activate or deactivate the selected gestures" to="Aktivér eller deaktivér de valgte bevægelser" />
+  <word en="DELETE" to="SLET" />
   <word en="Delete the selected gestures" to="Slet de valgte bevægelser" />
   <word en="[COUNT] gesture, [ACTIVE] active" to="[COUNT] bevægelse, [ACTIVE] aktive" />
   <word en="[COUNT] gestures, [ACTIVE] active" to="[COUNT] bevægelser, [ACTIVE] aktive" />
@@ -832,6 +943,7 @@
   <word en="OR" to="ELLER" />
   <word en="NEWER THAN" to="NYERE END" />
   <word en="OLDER THAN" to="ÆLDRE END" />
+  <word en="DAYS" to="DAGE" />
   <word en="HOURS" to="TIMER" />
   <word en="Showing all types" to="Viser alle typer" />
   <word en="Showing no types" to="Viser ingen typer" />
@@ -1312,6 +1424,37 @@
   <word en="No log or transcripts" to="Ingen log eller udskrifter" />
   <word en="Automatic" to="Automatisk" />
   <word en="Default" to="Standard" />
+  <word en="Pill" to="Pille" />
+  <word en="Soft" to="Blød" />
+  <word en="Classic" to="Klassisk" />
+  <word en="S24 Glass" to="S24 Glas" />
+  <word en="Starship" to="Rumskib" />
+  <word en="Cyber" to="Cyber" />
+  <word en="Living centre" to="Levende midte" />
+  <word en="Clusters" to="Klynger" />
+  <word en="Glass Slate" to="Glasplade" />
+  <word en="Cut Deck" to="Skåret dæk" />
+  <word en="Frameless" to="Rammeløs" />
+  <word en="As the design has it" to="Som i designet" />
+  <word en="Square" to="Firkantet" />
+  <word en="Rounded" to="Afrundet" />
+  <word en="Chamfer" to="Affaset" />
+  <word en="Hard edge" to="Hård kant" />
+  <word en="Hairline" to="Hårfin linje" />
+  <word en="Accent" to="Accent" />
+  <word en="Gradient" to="Farveforløb" />
+  <word en="Top line" to="Toplinje" />
+  <word en="Outline" to="Kontur" />
+  <word en="Glow" to="Glød" />
+  <word en="Line and shadow" to="Linje og skygge" />
+  <word en="Separate" to="Separat" />
+  <word en="Merged" to="Sammenflettet" />
+  <word en="Strip" to="Stribe" />
+  <word en="Plain" to="Enkel" />
+  <word en="Follow opacity settings" to="Følg opacitetsindstillinger" />
+  <word en="Solid" to="Dækkende" />
+  <word en="Light glass" to="Let glas" />
+  <word en="Clear glass" to="Klart glas" />
   <word en="Language (restart)" to="Sprog (genstart)" />
   <word en="Time format" to="Tidsformat" />
   <word en="Content I want to access" to="Indhold, jeg vil have adgang til" />
@@ -1414,7 +1557,6 @@
   <word en="Environment" to="Miljø" />
   <word en="All volume" to="Samlet styrke" />
   <word en="Buttons" to="Knapper" />
-  <word en="Ambient" to="Omgivelser" />
   <word en="Effects" to="Effekter" />
   <word en="Music" to="Musik" />
   <word en="Media" to="Medier" />
@@ -1523,15 +1665,13 @@
   <word en="Keyboard bindings" to="Tastebindinger" />
   <word en="Game controller" to="Spilcontroller" />
   <word en="Other devices" to="Andre enheder" />
-  <word en="S24 skin (restart)" to="S24-skin (genstart)" />
+  <word en="Theme" to="Tema" />
+  <word en="A ready-made look: colours, window shapes and effects together." to="Et færdigt udseende: farver, vinduesformer og effekter samlet." />
+  <word en="Open Theme Studio" to="Åbn Temastudio" />
   <word en="Interface size" to="UI-størrelse" />
   <word en="HUD scale" to="HUD-skala" />
   <word en="Borderless window" to="Vindue uden kant" />
   <word en="Enable borderless window (no titlebar/frame). Requires restart to take effect." to="Aktivér vindue uden kant (ingen titellinje/ramme). Kræver genstart for at træde i kraft." />
-  <word en="Active window opacity" to="Opacitet for aktivt vindue" />
-  <word en="Inactive window opacity" to="Opacitet for inaktivt vindue" />
-  <word en="Name tag background opacity" to="Opacitet for navneskiltes baggrund" />
-  <word en="Choose name tag opacity" to="Vælg navneskiltets opacitet" />
   <word en="My selection beam" to="Min markeringsstråle" />
   <word en="My chat" to="Min chat" />
   <word en="Other avatars" to="Andre avatarer" />
@@ -1647,7 +1787,6 @@
   <word en="Startup and menus" to="Opstart og menuer" />
   <word en="Quality and presets" to="Kvalitet og presets" />
   <word en="View and avatars" to="Udsyn og avatarer" />
-  <word en="Brightness" to="Lysstyrke" />
   <word en="Level of detail" to="Detaljeniveau" />
   <word en="Textures and screen" to="Teksturer og skærm" />
   <word en="Lighting and shadows" to="Lys og skygger" />
@@ -1674,7 +1813,6 @@
   <word en="Keyboard and mouse buttons" to="Tastatur og museknapper" />
   <word en="Game controllers" to="Spilcontrollere" />
   <word en="Skin and size" to="Skin og størrelse" />
-  <word en="Windows" to="Vinduer" />
   <word en="Chat and effects" to="Chat og effekter" />
   <word en="Calls and microphone" to="Opkald og mikrofon" />
   <word en="Online status and search" to="Onlinestatus og søgning" />
@@ -1930,6 +2068,7 @@
   <word en="This mode is switched off, so the controller does nothing in it." to="Denne tilstand er slået fra, så controlleren gør intet i den." />
   <word en="Controller back at its defaults" to="Controlleren er tilbage på standard" />
   <word en="No pop-up messages can be switched off." to="Ingen pop op-beskeder kan slås fra." />
+  <word en="Nothing matches." to="Intet matcher." />
   <word en="Shown" to="Vist" />
   <word en="Hidden" to="Skjult" />
   <word en="Hide all" to="Skjul alle" />
@@ -2090,7 +2229,6 @@
   <word en="HELP" to="HJÆLP" />
   <word en="LOAD FILE" to="HENT FIL" />
   <word en="SAVE FILE" to="GEM FIL" />
-  <word en="REVERT" to="TILBAGEFØR" />
   <word en="SMALL" to="LILLE" />
   <word en="DEFAULT" to="STANDARD" />
   <word en="MEDIUM" to="MELLEM" />
@@ -2136,7 +2274,6 @@
   <word en="Freeze frame" to="Frys billedet" />
   <word en="Auto-refresh" to="Opdatér automatisk" />
   <word en="DISK" to="DISK" />
-  <word en="INVENTORY" to="BEHOLDNING" />
   <word en="E-MAIL" to="E-MAIL" />
   <word en="SNAPSHOT STUDIO" to="FOTOSTUDIE" />
   <word en="UPSCALED" to="OPSKALERET" />
@@ -2147,7 +2284,6 @@
   <word en="post to your profile feed" to="læg på din profilfeed" />
   <word en="send as e-mail" to="send som e-mail" />
   <word en="Refresh the picture first" to="Opdatér billedet først" />
-  <word en="SAVE AS" to="GEM SOM" />
   <word en="choose a file" to="vælg en fil" />
   <word en="Ready  -  [WIDTH] x [HEIGHT]" to="Klar  -  [WIDTH] x [HEIGHT]" />
   <word en="Rendering the picture..." to="Gengiver billedet..." />
@@ -2281,6 +2417,117 @@
   <word en="VRAM" to="VRAM" />
   <word en="KVRAM cache" to="KVRAM-cache" />
   <word en="VRAM headroom" to="Ledig VRAM-margen" />
+  <word en="Hue" to="Farvetone" />
+  <word en="Lightness" to="Lyshed" />
+  <word en="Themes" to="Temaer" />
+  <word en="Windows" to="Vinduer" />
+  <word en="All colours" to="Alle farver" />
+  <word en="Shape" to="Form" />
+  <word en="Changes show at once. Closing without Apply puts the old look back." to="Ændringer vises med det samme. Lukker du uden at trykke Anvend, kommer det gamle udseende tilbage." />
+  <word en="Apply" to="Anvend" />
+  <word en="Applied. Closing now keeps this look." to="Anvendt. Udseendet bevares nu, når du lukker." />
+  <word en="Second accent" to="Anden accent" />
+  <word en="Window ground" to="Vinduesbaggrund" />
+  <word en="Text" to="Tekst" />
+  <word en="Dim text" to="Dæmpet tekst" />
+  <word en="Muted text" to="Svag tekst" />
+  <word en="Good" to="God" />
+  <word en="Warning" to="Advarsel" />
+  <word en="Error" to="Fejl" />
+  <word en="Text on accent" to="Tekst på accent" />
+  <word en="Faint washes" to="Svage toninger" />
+  <word en="Dark theme" to="Mørkt tema" />
+  <word en="Light theme" to="Lyst tema" />
+  <word en="Base colours" to="Grundfarver" />
+  <word en="Follow the Windows accent colour" to="Følg Windows’ accentfarve" />
+  <word en="Text and signal colours" to="Tekst- og signalfarver" />
+  <word en="Reset" to="Nulstil" />
+  <word en="The accents are following Windows." to="Accentfarverne følger Windows." />
+  <word en="The ground is adjusted so that text stays readable." to="Baggrunden justeres, så teksten forbliver læselig." />
+  <word en="Sample window" to="Eksempelvindue" />
+  <word en="Ordinary text" to="Almindelig tekst" />
+  <word en="Dim text, for details" to="Dæmpet tekst, til detaljer" />
+  <word en="Muted text, for hints" to="Svag tekst, til tips" />
+  <word en="A highlighted row" to="En fremhævet række" />
+  <word en="Effect" to="Effekt" />
+  <word en="No effect" to="Ingen effekt" />
+  <word en="Colour cycle" to="Farvecyklus" />
+  <word en="Breathe" to="Ånde" />
+  <word en="Drift" to="Glid" />
+  <word en="Tint window grounds too" to="Farv også vinduesbaggrunde" />
+  <word en="Tint older windows to match" to="Tilpas ældre vinduer" />
+  <word en="Tint" to="Farvetoning" />
+  <word en="The skin's accent colour." to="Skinnets accentfarve." />
+  <word en="Many names follow this one, so a change here spreads widely." to="Mange navne følger dette, så en ændring her slår bredt igennem." />
+  <word en="Follows" to="Følger" />
+  <word en="Set by this theme" to="Angivet af dette tema" />
+  <word en="Not set by this theme" to="Ikke angivet af dette tema" />
+  <word en="Flash" to="Blink" />
+  <word en="Followed by [COUNT]" to="Følges af [COUNT]" />
+  <word en="Chat colours" to="Chatfarver" />
+  <word en="Elements" to="Elementer" />
+  <word en="[COUNT] colours" to="[COUNT] farver" />
+  <word en="Glow on hover" to="Glød ved berøring" />
+  <word en="Sleep and rise" to="Sov og stig frem" />
+  <word en="Icons, floating names" to="Ikoner, svævende navne" />
+  <word en="Every window follows the theme." to="Alle vinduer følger temaet." />
+  <word en="Frame and colour" to="Ramme og farve" />
+  <word en="Frame" to="Ramme" />
+  <word en="Colour" to="Farve" />
+  <word en="Window design" to="Vinduesdesign" />
+  <word en="Corners" to="Hjørner" />
+  <word en="Drop shadow" to="Slagskygge" />
+  <word en="Focus highlight" to="Fokusmarkering" />
+  <word en="Title bar" to="Titellinje" />
+  <word en="Title strip" to="Titelstribe" />
+  <word en="See-through" to="Gennemsigtighed" />
+  <word en="Frosted blur" to="Matglassløring" />
+  <word en="Reset every window to the default" to="Nulstil alle vinduer til standard" />
+  <word en="Glass" to="Glas" />
+  <word en="Active window opacity" to="Opacitet for aktivt vindue" />
+  <word en="Inactive window opacity" to="Opacitet for inaktivt vindue" />
+  <word en="Menu transparency" to="Menugennemsigtighed" />
+  <word en="Name tag background opacity" to="Opacitet for navneskiltes baggrund" />
+  <word en="Buttons, menus and bars" to="Knapper, menuer og bjælker" />
+  <word en="Button style" to="Knapstil" />
+  <word en="Right-click menu" to="Højrekliksmenu" />
+  <word en="Top of screen" to="Toppen af skærmen" />
+  <word en="Top bar" to="Topbjælke" />
+  <word en="Docked bar" to="Fastgjort bjælke" />
+  <word en="Floating glass bar" to="Svævende glasbjælke" />
+  <word en="Left toolbar" to="Venstre værktøjslinje" />
+  <word en="Right toolbar" to="Højre værktøjslinje" />
+  <word en="Bottom toolbar" to="Nederste værktøjslinje" />
+  <word en="Interface tone" to="Brugerfladens tone" />
+  <word en="Grayscale" to="Gråtoner" />
+  <word en="Shine" to="Skær" />
+  <word en="Hue shift by area" to="Farveskift efter område" />
+  <word en="Windows and panels" to="Vinduer og paneler" />
+  <word en="Menu bar and pie menu" to="Menulinje og cirkelmenu" />
+  <word en="Buttons and icons" to="Knapper og ikoner" />
+  <word en="Text, chat and tooltips" to="Tekst, chat og værktøjstip" />
+  <word en="Inventory" to="Beholdning" />
+  <word en="Map and world overlays" to="Kort- og verdensoverlejringer" />
+  <word en="Script editor" to="Script-editor" />
+  <word en="Everything else" to="Alt andet" />
+  <word en="Windows with their own look" to="Vinduer med eget udseende" />
+  <word en="Imported [NAME]." to="[NAME] importeret." />
+  <word en="Theme exported." to="Temaet er eksporteret." />
+  <word en="The theme could not be exported." to="Temaet kunne ikke eksporteres." />
+  <word en="Built-in" to="Indbygget" />
+  <word en="Yours" to="Dine" />
+  <word en="No themes were found." to="Der blev ikke fundet nogen temaer." />
+  <word en="Applied [NAME]." to="[NAME] anvendt." />
+  <word en="Save as my theme" to="Gem som mit tema" />
+  <word en="All colours (for editing by hand)" to="Alle farver (til redigering i hånden)" />
+  <word en="Import theme file" to="Importér temafil" />
+  <word en="My theme" to="Mit tema" />
+  <word en="Export theme file" to="Eksportér temafil" />
+  <word en="Click again to delete" to="Klik igen for at slette" />
+  <word en="Delete my theme" to="Slet mit tema" />
+  <word en="Delete [NAME]? Click again to confirm." to="Slet [NAME]? Klik igen for at bekræfte." />
+  <word en="Deleted [NAME]." to="[NAME] slettet." />
+  <word en="The theme could not be deleted." to="Temaet kunne ikke slettes." />
   <word en="FREE" to="FRI" />
   <word en="RECEIVING THE FULL IMAGE" to="MODTAGER DET FULDE BILLEDE" />
   <word en="RECEIVING" to="MODTAGER" />
@@ -2370,7 +2617,6 @@
   <word en="[BEFORE] to [AFTER] fps measured with this change" to="[BEFORE] til [AFTER] fps målt med denne ændring" />
   <word en="No clear gain here ([BEFORE] fps before, [AFTER] after)." to="Ingen klar gevinst her ([BEFORE] fps før, [AFTER] efter)." />
   <word en="KEEP ANYWAY" to="BEHOLD ALLIGEVEL" />
-  <word en="KEEP" to="BEHOLD" />
   <word en="CHECK AGAIN" to="TJEK IGEN" />
   <word en="Time to draw each person, most expensive first." to="Tid til at tegne hver person, dyreste først." />
   <word en="What each thing you wear costs to draw." to="Hvad hver ting, du har på, koster at tegne." />
@@ -2416,6 +2662,9 @@
   <word en="Dotted Line" to="Prikket linje" />
   <word en="Dashed Line" to="Stiplet linje" />
   <word en="Dash-Dot Line" to="Streg-prik-linje" />
+  <word en="512 px and up" to="512 px og op" />
+  <word en="1024 px and up" to="1024 px og op" />
+  <word en="2048 px and up" to="2048 px og op" />
   <word en="Override CPU Core Count (0=Auto)" to="Tilsidesæt antal CPU-kerner (0=Auto)" />
   <word en="Default Cores for Texture Decode" to="Standardkerner til teksturafkodning" />
   <word en="Min Cores for Decode" to="Min. kerner til afkodning" />
@@ -2515,7 +2764,6 @@
   <word en="Intensity factor for ambient occlusion" to="Intensitetsfaktor for ambient occlusion" />
   <word en="SSAO Effect Strength" to="SSAO-effektens styrke" />
   <word en="Overall strength/visibility of SSAO effect" to="Samlet styrke/synlighed af SSAO-effekten" />
-  <word en="Enable Bump Mapping &amp; Shiny" to="Aktivér bump mapping og glans" />
   <word en="Enable Glow Effects" to="Aktivér glødeffekter" />
   <word en="Glow Resolution (2^N)" to="Glødopløsning (2^N)" />
   <word en="Enable D3D11 Debug Layer" to="Aktivér D3D11-fejlfindingslag" />
@@ -2575,27 +2823,57 @@
   <word en="Depth-write alpha threshold (1.01 = off)" to="Alfagrænse for dybdeskrivning (1.01 = fra)" />
   <word en="Alpha projector lights (max)" to="Alfa-projektørlys (maks.)" />
   <word en="Projected lights on transparent surfaces" to="Projiceret lys på transparente flader" />
+  <word en="Click through transparent areas" to="Klik gennem gennemsigtige områder" />
+  <word en="Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default." to="Klik, hover og sid går gennem de gennemsigtige dele af en tekstur til det, der er bagved. Til som standard." />
+  <word en="Automatic alpha masks" to="Automatiske alfamasker" />
+  <word en="Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default." to="Tegner udskårne teksturer som løv og hegn med skarpe kanter, hvilket sorteres bedre end blending. Rigged mesh påvirkes aldrig. Til som standard." />
+  <word en="Masks on HUDs and fullbright" to="Masker på HUD og fullbright" />
+  <word en="The same automatic masking for HUD attachments and fullbright faces. On by default." to="Samme automatiske maskering for HUD-vedhæftninger og fullbright-flader. Til som standard." />
   <word en="Enable Screen Space Reflections" to="Aktivér screen space-refleksioner" />
   <word en="SSR Ray March Iterations" to="SSR ray march-iterationer" />
   <word en="Number of ray marching steps. Higher = better quality but lower performance." to="Antal ray marching-trin. Højere = bedre kvalitet, men lavere ydelse." />
-  <word en="SSR Ray Step Size" to="SSR-trinstørrelse" />
-  <word en="Step size for ray marching. Larger = longer distance, less accuracy." to="Trinstørrelse for ray marching. Større = længere afstand, mindre nøjagtighed." />
   <word en="SSR Distance Bias" to="SSR-afstandsbias" />
-  <word en="Bias to apply when rejecting samples based on distance." to="Bias ved afvisning af samples ud fra afstand." />
-  <word en="SSR Glossy Samples" to="SSR-samples til glans" />
-  <word en="Samples for glossy reflections. Higher = smoother but slower." to="Samples til blanke refleksioner. Højere = blødere, men langsommere." />
-  <word en="SSR Adaptive Step Multiplier" to="SSR adaptiv trinmultiplikator" />
-  <word en="Multiplier for adaptive ray step sizing. Higher = faster but less accurate." to="Multiplikator for adaptiv trinstørrelse på strålen. Højere = hurtigere, men mindre nøjagtigt." />
+  <word en="How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only." to="Hvor langt bag en flade en stråle må ende og stadig tælle som træffer. Højere lukker huller, men kan tvære kanter ud; 0 accepterer kun nøjagtige krydsninger." />
   <word en="SSR Glossiness Threshold" to="SSR-grænse for glans" />
-  <word en="Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="Mindste glans, før SSR træder til. Lavere = flere flader får ægte screen space-refleksioner, men det trækker langt mere almindelig geometri (ikke spejle) med og koster mere GPU-tid. Adskilt fra refleksionssondens port på fanen Materialer, som påvirker sonder, ikke SSR." />
+  <word en="Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="Refleksioner får fuld styrke ved denne glans (aldrig under 0.70) og tones ud over de 0.15 glans derunder. Lavere = flere flader får ægte screen space-refleksioner, men det trækker langt mere almindelig (ikke spejlende) geometri med ind og koster mere GPU-tid. Adskilt fra refleksionssondens port på fanen Materialer, som påvirker sonder, ikke SSR." />
   <word en="SSR Depth Reject Bias" to="SSR-bias for dybdeafvisning" />
-  <word en="Rejects screen-space reflection hits closer than this depth bias." to="Afviser træffere i screen space-refleksioner, der er tættere end denne dybdebias." />
+  <word en="Skips reflection rays that start closer to the camera than this distance, in metres." to="Springer refleksionsstråler over, der starter tættere på kameraet end denne afstand i meter." />
   <word en="SSR Miss Fill" to="SSR-udfyldning" />
   <word en="Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it." to="Sonderefleksion, der beholdes, hvor SSR ikke rammer. 0 = ingen, 1 = fuld sonde. Træffere erstatter den altid." />
+  <word en="SSR Reach" to="SSR-rækkevidde" />
+  <word en="How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead." to="Hvor langt en refleksionsstråle kan nå, i meter. Derudover vises refleksionssonden i stedet." />
+  <word en="SSR Reach Fade" to="SSR-udtoning af rækkevidde" />
+  <word en="How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster." to="Hvor brat en refleksion toner ud nær rækkeviddegrænsen. Højere holder den fast længere og falder derefter hurtigere." />
+  <word en="SSR Thickness" to="SSR-tykkelse" />
+  <word en="How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges." to="Hvor meget en strakt eller skrå flade stadig må tælle som træffer. Højere lukker huller på skrå flader; for højt tværer kanter ud." />
+  <word en="SSR Roughness Blur" to="SSR-sløring efter ruhed" />
+  <word en="How much rough surfaces blur their reflection. 0 keeps every reflection sharp." to="Hvor meget ru flader slører deres refleksion. 0 holder alle refleksioner skarpe." />
+  <word en="SSR Edge Hold" to="SSR-kanthold" />
+  <word en="Higher keeps reflections solid closer to the screen edge; lower fades them out earlier." to="Højere holder refleksioner fulde tættere på skærmkanten; lavere toner dem ud tidligere." />
+  <word en="SSR Grazing Hold" to="SSR-hold ved flade vinkler" />
+  <word en="Higher keeps reflections solid at glancing angles; lower fades them out earlier." to="Højere holder refleksioner fulde ved flade vinkler; lavere toner dem ud tidligere." />
+  <word en="SSR March Blend" to="SSR-marchovergang" />
+  <word en="March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades." to="Marchtrin, hvor refleksionstræffere begynder at tone ud. Træffere før det forbliver fulde; træffere efter det forsvinder. 128 toner aldrig ud." />
+  <word en="SSR March Softness" to="SSR-marchblødhed" />
+  <word en="Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend." to="Bredden af udtoningen omkring trinnet for SSR-marchovergang, i marchtrin. 0 er et hårdt snit; højere er en gradvis overgang." />
+  <word en="SSR Dissolve Start" to="SSR-opløsning start" />
+  <word en="March step where the distance dissolve begins. Before it reflections stay sharp and exact." to="Marchtrin, hvor opløsningen med afstanden begynder. Før det forbliver refleksioner skarpe og præcise." />
+  <word en="SSR Dissolve Range" to="SSR-opløsning område" />
+  <word en="Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual." to="Antal marchtrin, hvor opløsningen efter starten går fra ingenting til fuld styrke. Større er mere gradvist." />
+  <word en="SSR Dissolve Gap Fill" to="SSR-opløsning hulfyld" />
+  <word en="How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off." to="Hvor meget længere bag strålen en jævnt sammenhængende flade stadig accepteres, efterhånden som opløsningen tager til, så huller på flade og strejfende flader lukkes. 0 er fra." />
+  <word en="SSR Dissolve Blur" to="SSR-opløsning sløring" />
+  <word en="How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off." to="Hvor meget mere slørede fjerne refleksioner bliver, efterhånden som opløsningen tager til, så resten læses som en blød antydning af formen. 0 er fra." />
+  <word en="SSR Neighbour Fill" to="SSR-nabofyld" />
+  <word en="Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off." to="Når en refleksionsstråle rammer forbi efter at være passeret bag en plan flade, spørges en nabopixel på fladen så mange pixel væk, hvad den rammer, og strålen prøves igen. Udfylder stribede huller; 0 er fra." />
+  <word en="SSR Brightness" to="SSR-lysstyrke" />
+  <word en="Brightness boost on screen-space reflection hits." to="Ekstra lysstyrke på træffere i screen space-refleksioner." />
+  <word en="SSR Saturation" to="SSR-mætning" />
+  <word en="Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost." to="Farvemætning af refleksionstræffere. 1 lader farven være uændret før lysstyrkeforøgelsen." />
+  <word en="SSR Highlight Pop" to="SSR-højlys" />
+  <word en="Extra lift for bright light sources (lamps, screens, windows) in reflections." to="Ekstra løft af stærke lyskilder (lamper, skærme, vinduer) i refleksioner." />
   <word en="Water SSR Iterations" to="SSR-iterationer for vand" />
   <word en="Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR." to="Ray march-iterationer for vand. Lavere end den globale SSR for bedre ydelse på vand. Sæt til 0 for at slå SSR på vand fra." />
-  <word en="Water SSR Ray Step" to="SSR-stråletrin for vand" />
-  <word en="Step size for water reflections. Adjust to balance distance vs accuracy." to="Trinstørrelse for vandrefleksioner. Justér for at afveje afstand mod nøjagtighed." />
   <word en="Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood." to="Hovedafbryder - slår hele sondesystemet helt til/fra. Kræver genopbygning af shadere! Tip til øvede: sænk Refleksionsintensitet for et diskret udtryk, sænk Mætning for at fjerne himlens farve indendørs, øg Sløring for blødere refleksioner, sænk Bidrag fra omgivende lys for en mørkere stemning." />
   <word en="Content in each reflection: sky and clouds, plus terrain, plus water, or everything." to="Indhold i hver refleksion: himmel og skyer, plus terræn, plus vand eller alt." />
   <word en="Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame." to="Én gang optager en enkelt gang. Statisk opdaterer den statiske scene. Statisk og dynamisk tilføjer avatarer og objekter i bevægelse. Realtid optager igen hver frame." />
@@ -2639,8 +2917,6 @@
   <word en="How far each reflection capture reaches. Not the view draw distance." to="Hvor langt hver refleksionsoptagelse rækker. Ikke visningens tegneafstand." />
   <word en="Default Probe Update Period (s)" to="Opdateringsinterval, standardsonde (s)" />
   <word en="Seconds between refreshes of the sky/default probe, which also drives ambient light." to="Sekunder mellem opdateringer af himmel-/standardsonden, som også styrer det omgivende lys." />
-  <word en="Probe Fade Weight" to="Vægt for sondeovergang" />
-  <word en="How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change." to="Hvor meget af hver opdatering af himmel-/standardsonden der anvendes ad gangen. 1.0=skift straks (gammel adfærd), lavere udjævner springet, når himmel/skyer ændres." />
   <word en="Mirror Probe Distance (m)" to="Afstand for spejlsonde (m)" />
   <word en="Distance at which the mirror probe is considered by the reflection scheduler." to="Afstand, hvor refleksionsplanlæggeren tager spejlsonden i betragtning." />
   <word en="SSAO Irradiance Scale" to="SSAO-skala for irradians" />
@@ -2667,7 +2943,6 @@
   <word en="Lower = sharper colour at distance. Only used while the checkbox above is on." to="Lavere = skarpere farve på afstand. Bruges kun, mens afkrydsningsfeltet ovenfor er markeret." />
   <word en="PBR: use legacy lobe, not GGX" to="PBR: brug ældre lobe, ikke GGX" />
   <word en="PBR surfaces under projector lights only. Off = GGX." to="Kun PBR-flader under projektørlys. Fra = GGX." />
-  <word en="Bump and shiny effects on legacy materials. Off disables them entirely." to="Bump- og glanseffekter på ældre materialer. Fra slår dem helt fra." />
   <word en="Water Metallic Factor" to="Metalfaktor for vand" />
   <word en="Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!" to="Styrer vandets metalpræg. 1.0=fuldt reflekterende som metal, 0.35=minimum (lavere værdier giver udbrændt hvid). HÅRDKODET til 1.0 i standardvieweren!" />
   <word en="Water Roughness Override" to="Tilsidesæt vandets ruhed" />
@@ -2705,7 +2980,6 @@
   <word en="Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog." to="Styrer sigtbarheden under vand. 0.3=krystalklart, 1.0=normalt, 3.0=meget grumset. Påvirker ikke tåge over vand." />
   <word en="Horizon Fade Intensity" to="Horisontudtoning" />
   <word en="Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close." to="Blødgør den hårde horisontlinje mellem vand og himmel med atmosfærisk dis. 0=fra (standardens skarpe linje). Under ~3.0 virker mørkt, over ~6.0 overeksponerer - ~4.0 er det ideelle. Udtones efter synsvinkel, så kun den fjerne horisont påvirkes, ikke vandet tæt på." />
-  <word en="Theme" to="Tema" />
   <word en="Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style." to="Virkelige stjernebilleder placerer stiliserede, genkendelige former af stjernebilleder (ikke præcise astronomiske data) blandt stjernerne. Stjernenat er en blå/gylden hvirvelstil inspireret af Van Gogh." />
   <word en="Draw constellation lines" to="Tegn stjernebilledernes linjer" />
   <word en="Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed." to="Tynde prikkede linjer, der forbinder stjernerne i hvert stjernebillede til dets rigtige form - et stjernekort-overlay. Slås til/fra direkte, ingen genstart nødvendig." />
@@ -2769,31 +3043,7 @@
   <word en="Low (Bass)" to="Lav (bas)" />
   <word en="Mid" to="Mellem" />
   <word en="High (Treble)" to="Høj (diskant)" />
-  <word en="Grayscale" to="Gråtoner" />
-  <word en="Desaturates every UI element covered by this system, independent of the sliders below" to="Fjerner farven fra alle UI-elementer omfattet af dette system, uafhængigt af skyderne nedenfor" />
-  <word en="1.0=neutral, &lt;1.0=flatter/lower contrast, &gt;1.0=punchier/higher contrast" to="1.0=neutral, &lt;1.0=fladere/lavere kontrast, &gt;1.0=mere slagkraftig/højere kontrast" />
-  <word en="Shine" to="Skær" />
-  <word en="Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest" to="Fast diagonalt højlys som glasskær. 0=fra, 1.0=kraftigst" />
-  <word en="Floaters, Panels &amp; Notifications" to="Vinduer, paneler og notifikationer" />
-  <word en="Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles" to="Vinduesrammer, panelbaggrunde (notifikationsbokse, lydstyrke-/rullepaneler), titellinjer, håndtag til størrelse" />
-  <word en="Menu Bar &amp; Pie Menu" to="Menulinje og cirkelmenu" />
-  <word en="Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here." to="Baggrunde for menulinje og cirkelmenu (pie), blinkende chiclets, systembrønd. Værktøjslinjens knapikoner findes under Knapper, ikoner og styring, ikke her." />
-  <word en="Buttons, Icons &amp; Controls" to="Knapper, ikoner og styring" />
-  <word en="Buttons, toolbar &amp; CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected." to="Knapper, ikoner på værktøjslinje og CHUI, skydere, rullepaneler, statuslinjer, farveprøver. Profilfotos for avatar/RL er altid beskyttet." />
-  <word en="Text, Chat &amp; Tooltips" to="Tekst, chat og værktøjstip" />
-  <word en="Chat/IM text, nametags, tooltip &amp; notification text colors (notification backgrounds are under Floaters)" to="Tekst i chat/IM, navneskilte, tekstfarver i værktøjstip og notifikationer (notifikationers baggrunde findes under Vinduer, paneler og notifikationer)" />
-  <word en="Inventory, Folders &amp; Items" to="Beholdning, mapper og genstande" />
-  <word en="Inventory panel colors, folder &amp; item type icons, filters, outfit gallery" to="Farver i beholdningspanelet, ikoner for mapper og genstandstyper, filtre, galleri med sæt" />
-  <word en="Map &amp; World Overlays" to="Kort og lag i verden" />
-  <word en="Minimap, beacons, pathfinding, selection silhouettes" to="Minikort, pejlelys, pathfinding, markeringssilhuetter" />
-  <word en="Script Editor" to="Scripteditor" />
-  <word en="Script editor background and syntax highlighting" to="Scripteditorens baggrund og syntaksfremhævning" />
-  <word en="Everything Else" to="Alt andet" />
-  <word en="Login screen and any other flat UI color not covered by the categories above" to="Loginskærmen og alle andre flade UI-farver, der ikke er dækket af kategorierne ovenfor" />
-  <word en="Enable fade-in" to="Aktivér indtoning" />
-  <word en="Floaters fade in smoothly over time instead of appearing instantly" to="Vinduer toner blødt ind i stedet for at dukke op med det samme" />
-  <word en="Fade-in time (seconds)" to="Indtoningstid (sekunder)" />
-  <word en="How long a floater takes to fade from transparent to fully visible when it opens" to="Hvor lang tid et vindue er om at tone fra gennemsigtigt til helt synligt, når det åbnes" />
+  <word en="Colours, window design, chat colours and picture effects are all set there." to="Farver, vinduesdesign, chatfarver og billedeffekter indstilles alle dér." />
   <word en="Enable Ground Movement Smoothing" to="Aktivér udjævnet bevægelse på jorden" />
   <word en="Smooth acceleration/deceleration for walking and running" to="Jævn acceleration/opbremsning ved gang og løb" />
   <word en="Acceleration (s)" to="Acceleration (s)" />
@@ -2828,6 +3078,14 @@
   <word en="Particle Glow" to="Partikelglød" />
   <word en="Use DXVK (Vulkan)" to="Brug DXVK (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="Udskifter D3D11/DXGI-backenden med DXVK's medfølgende Vulkan-oversættelseslag. Slået fra som standard." />
+  <word en="Grass Height Offset (m)" to="Græshøjde-forskydning (m)" />
+  <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Hæver eller sænker alt græs i forhold til jorden. En lille negativ værdi lukker hullet under stråene. Kun du ser ændringen." />
+  <word en="Decode textures on the GPU" to="Afkod teksturer på GPU'en" />
+  <word en="EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once." to="EKSPERIMENTEL: afkoder JPEG 2000-teksturer på 512x512 og større på GPU'en (OpenCL) i stedet for CPU'en, hvilket frigør CPU-kerner, mens teksturer indlæses. Falder tilbage til CPU'en ved ethvert problem. Virker med det samme." />
+  <word en="Smallest texture on the GPU" to="Mindste tekstur på GPU'en" />
+  <word en="Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point." to="Teksturer på mindst denne størrelse (bredde x højde) afkodes på GPU'en; mindre bliver på CPU'en, hvor de er lige så hurtige. 1024 er balancepunktet." />
+  <word en="GPU decodes at once" to="GPU-afkodninger ad gangen" />
+  <word en="How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy." to="Hvor mange teksturer GPU'en afkoder samtidig. En stor tekstur, der ankommer, mens GPU'en er fyldt, afkodes på CPU'en, så et lavere tal læner sig mod CPU'en og et højere mod GPU'en. 2 holder GPU'en beskæftiget." />
   <word en="Reset S24 Engine to defaults" to="Nulstil S24 Engine til standard" />
   <word en="Reset every S24 Engine setting to its default. Takes effect at once." to="Nulstil alle indstillinger i S24 Engine til standard. Virker straks." />
   <word en="Purge Texture Cache" to="Ryd teksturcache" />
@@ -2878,9 +3136,11 @@
   <word en="Sorting" to="Sortering" />
   <word en="Distance and Depth" to="Afstand og dybde" />
   <word en="Projectors" to="Projektører" />
+  <word en="Picking" to="Udpegning" />
+  <word en="Automatic Masking" to="Automatisk maskering" />
   <word en="Global" to="Global" />
   <word en="Depth and Fill" to="Dybde og udfyldning" />
-  <word en="Water" to="Vand" />
+  <word en="Reach and Shape" to="Rækkevidde og form" />
   <word en="Sampling" to="Sampling" />
   <word en="Tone" to="Tone" />
   <word en="Light" to="Lys" />
@@ -2889,14 +3149,12 @@
   <word en="Reflection gates" to="Refleksionsporte" />
   <word en="Normal &amp; Specular Maps" to="Normal og specular maps" />
   <word en="Projector Specular" to="Projektørspejling" />
-  <word en="Legacy Materials" to="Ældre materialer" />
   <word en="Surface" to="Overflade" />
   <word en="Reflection" to="Refleksion" />
   <word en="Colour tint" to="Farvetoning" />
   <word en="Motion" to="Bevægelse" />
   <word en="Depth" to="Dybde" />
   <word en="Star Theme" to="Stjernetema" />
-  <word en="Stars" to="Stjerner" />
   <word en="Nebula and Meteors" to="Stjernetåger og meteorer" />
   <word en="2.5D Clouds" to="2.5D-skyer" />
   <word en="Cloud Cells" to="Skyceller" />
@@ -2904,16 +3162,14 @@
   <word en="10-band equalizer (VLC)" to="10-bånds equalizer (VLC)" />
   <word en="Stream and Engine" to="Stream og motor" />
   <word en="3-band equalizer (FMOD)" to="3-bånds equalizer (FMOD)" />
-  <word en="Hue shift by area" to="Farveskift efter område" />
-  <word en="Colour profiles" to="Farveprofiler" />
-  <word en="UI Fade-in Time" to="UI-indtoningstid" />
-  <word en="Ground" to="Jorden" />
   <word en="Flight" to="Flyvning" />
   <word en="Flight Thresholds" to="Tærskler for flyvning" />
   <word en="GLTF" to="GLTF" />
   <word en="Mirrors and Cubemaps" to="Spejle og cubemaps" />
   <word en="Selection Beam" to="Markeringsstråle" />
   <word en="DXVK (Vulkan Backend)" to="DXVK (Vulkan-backend)" />
+  <word en="Grass" to="Græs" />
+  <word en="GPU Texture Decode" to="GPU-teksturafkodning" />
   <word en="Caches" to="Caches" />
   <word en="Shaders and Logs" to="Shadere og logfiler" />
   <word en="Danger Zone" to="Farezone" />
@@ -2992,7 +3248,6 @@
   <word en="Your time [TIME]" to="Din tid [TIME]" />
   <word en="same from SL Time" to="samme som SL-tid" />
   <word en="[OFFSET] from SL Time" to="[OFFSET] fra SL-tid" />
-  <word en="DAY" to="DAG" />
   <word en="NIGHT" to="NAT" />
   <word en="Sec" to="Sek" />
   <word en="Now" to="Nu" />
@@ -3031,7 +3286,6 @@
   <word en="SHOW SELECTION" to="VIS DET VALGTE" />
   <word en="centre the map on it" to="centrér kortet på det" />
   <word en="MAP EFFECTS" to="KORTEFFEKTER" />
-  <word en="REGION" to="REGION" />
   <word en="RATING" to="VURDERING" />
   <word en="Every setting is back at its default" to="Alle indstillinger er tilbage på standard" />
   <word en="(detected: Class [NUMBER])" to="(registreret: klasse [NUMBER])" />
@@ -3039,7 +3293,6 @@
   <word en="Active with the FMOD engine" to="Aktiv med FMOD-motoren" />
   <word en="Bass" to="Bas" />
   <word en="Treble" to="Diskant" />
-  <word en="Tint" to="Farvetoning" />
   <word en="Over water" to="Over vand" />
   <word en="rejected" to="afvist" />
   <word en="blended" to="blandet" />
@@ -3051,21 +3304,6 @@
   <word en="evicting" to="udsmider" />
   <word en="forced" to="tvunget" />
   <word en="Eviction starts at [START] MB and is forced at [FORCE] MB." to="Udsmidning starter ved [START] MB og tvinges ved [FORCE] MB." />
-  <word en="Accent" to="Accent" />
-  <word en="Second accent" to="Anden accent" />
-  <word en="Window ground" to="Vinduesbaggrund" />
-  <word en="Glass" to="Glas" />
-  <word en="Paste" to="Indsæt" />
-  <word en="No effect" to="Ingen effekt" />
-  <word en="Colour cycle" to="Farvecyklus" />
-  <word en="Breathe" to="Ånde" />
-  <word en="Drift" to="Glid" />
-  <word en="Tint window grounds too" to="Farv også vinduesbaggrunde" />
-  <word en="Follow the Windows accent colour" to="Følg Windows’ accentfarve" />
-  <word en="Tint older windows to match" to="Tilpas ældre vinduer" />
-  <word en="The ground is darkened so that text stays readable." to="Baggrunden gøres mørkere, så teksten forbliver læselig." />
-  <word en="Windows set to DISP: Auto follow this theme. Warning colours never change." to="Vinduer på DISP: Auto følger dette tema. Advarselsfarver ændres aldrig." />
-  <word en="Reset" to="Nulstil" />
   <word en="[COUNT] changed" to="[COUNT] ændret" />
   <word en="[COUNT] advanced settings hidden.  Show with Expert" to="[COUNT] avancerede indstillinger skjult.  Vis med Ekspert" />
   <word en="1 advanced setting hidden.  Show with Expert" to="1 avanceret indstilling skjult.  Vis med Ekspert" />
@@ -3080,7 +3318,6 @@
   <word en="[COUNT] settings differ from the defaults. Changes apply as you make them." to="[COUNT] indstillinger afviger fra standard. Ændringer anvendes straks." />
   <word en="1 setting differs from the defaults. Changes apply as you make them." to="1 indstilling afviger fra standard. Ændringer anvendes straks." />
   <word en="Every setting is at its default." to="Alle indstillinger er på standard." />
-  <word en="Delete UI hue color profile '[NAME]'?" to="Slet farvetoneprofilen '[NAME]' for brugerfladen?" />
   <word en="[NAME] is back at its defaults" to="[NAME] er tilbage på standard" />
   <word en="Back to the default, [VALUE]" to="Tilbage til standard, [VALUE]" />
   <word en="Back to the default" to="Tilbage til standard" />
@@ -3090,7 +3327,6 @@
   <word en="Take any colour seen in the main view" to="Tag en farve, der ses i hovedvisningen" />
   <word en="FACE TINT" to="FLADEFARVE" />
   <word en="Take the colour tint set on an object's face" to="Tag farvetonen, der er sat på et objekts flade" />
-  <word en="PASTE" to="SÆT IND" />
   <word en="Read a colour from the clipboard: hex, RGB or an LSL vector" to="Læs en farve fra udklipsholderen: hex, RGB eller en LSL-vektor" />
   <word en="HOVER HEIGHT" to="SVÆVEHØJDE" />
   <word en="CONVERSATIONS" to="SAMTALER" />
@@ -3124,7 +3360,6 @@
   <word en="Fastest" to="Hurtigst" />
   <word en="Faster" to="Hurtigere" />
   <word en="Balanced" to="Balanceret" />
-  <word en="Good" to="God" />
   <word en="Better" to="Bedre" />
   <word en="Best" to="Bedst" />
   <word en="Back to what you opened with" to="Tilbage til det, du åbnede med" />
@@ -3233,9 +3468,6 @@
   <word en="BOTTOM BAR" to="NEDERSTE" />
   <word en="LEFT BAR" to="VENSTRE" />
   <word en="RIGHT BAR" to="HØJRE" />
-  <word en="Glow on hover" to="Glød ved berøring" />
-  <word en="Sleep and rise" to="Sov og stig frem" />
-  <word en="Icons, floating names" to="Ikoner, svævende navne" />
   <word en="The standard look. Always on screen." to="Standardudseendet. Altid på skærmen." />
   <word en="Shrinks to a thin rail until you approach." to="Skrumper til en tynd skinne, indtil du nærmer dig." />
   <word en="Icons only. Names appear on hover." to="Kun ikoner. Navne vises ved berøring." />
@@ -3251,4 +3483,28 @@
   <word en="INCOMING CALL" to="INDGÅENDE OPKALD" />
   <word en="CALL" ctx="title" to="OPKALD" />
   <word en="Incoming Call" to="Indgående opkald" />
+  <word en="NOW PLAYING" to="AFSPILLES NU" />
+  <word en="parcel" to="parcel" />
+  <word en="in use" to="i brug" />
+  <word en="avatar" to="avatar" />
+  <word en="outside" to="udenfor" />
+  <word en="this parcel" to="denne parcel" />
+  <word en="Start" to="Start" />
+  <word en="Play" to="Afspil" />
+  <word en="NEARBY MEDIA" to="MEDIER I NÆRHEDEN" />
+  <word en="Stop all" to="Stop alle" />
+  <word en="Start all" to="Start alle" />
+  <word en="Less" to="Mindre" />
+  <word en="This parcel" to="Denne parcel" />
+  <word en="Outside" to="Udenfor" />
+  <word en="No media nearby" to="Ingen medier i nærheden" />
+  <word en="Sound and media preferences" to="Indstillinger for lyd og medier" />
+  <word en="CAMERA VIEWS" to="KAMERAVINKLER" />
+  <word en="GRAPHICS PRESETS" to="GRAFIKPRESETS" />
+  <word en="Click to mute or unmute" to="Klik for at slå lyden fra eller til" />
+  <word en="off" to="fra" />
+  <word en="VOLUME" to="LYDSTYRKE" />
+  <word en="Master" to="Hovedlydstyrke" />
+  <word en="Gesture sounds" to="Bevægelseslyde" />
+  <word en="Click a name to mute it." to="Klik på et navn for at slå det fra." />
 </words>

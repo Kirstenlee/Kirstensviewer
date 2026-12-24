@@ -37,7 +37,7 @@
 #endif
 
 class LLImageRaw;
-class LLImageDX;
+class DXImage;
 class KVCacheThread;
 
 class KVRAMCache : public LLSingleton<KVRAMCache>

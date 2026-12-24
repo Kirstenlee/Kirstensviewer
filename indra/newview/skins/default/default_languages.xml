@@ -36,4 +36,7 @@
 	<label
 	 name="fr"
 	 value="Choix par défaut" />
+	<label
+	 name="nl"
+	 value="Systeemstandaard" />
 </labels>

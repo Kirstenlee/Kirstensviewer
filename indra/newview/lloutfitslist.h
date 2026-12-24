@@ -284,7 +284,7 @@ public:
     U32 getFilterGeneration() const { return mFilterGeneration; }
     void setFilterGeneration(U32 generation) { mFilterGeneration = generation; }
 
-    static LLUIImage* sFavoriteIcon;
+    static DXUIImage* sFavoriteIcon;
     static LLUIColor sFgColor;
 
  protected:

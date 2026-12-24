@@ -33,11 +33,9 @@
 
 #include "llagent.h"
 #include "lldrawable.h"
-#include "llfontdx.h"
-#include "llgl.h"
-#include "llglheaders.h"
+#include "DXFont.h"
 #include "llhudrender.h"
-#include "llrendersphere.h"
+#include "DXRenderSphere.h"
 #include "llviewercamera.h"
 #include "llvoavatar.h"
 #include "llviewercontrol.h"
@@ -249,8 +247,8 @@ void LLHUDEffectBeam::render()
     }
 
     // S24: Setup GL state for alpha blending
-    LLGLSPipelineAlpha gls_pipeline_alpha;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXPipelineAlphaState gls_pipeline_alpha;
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // Interpolate the global fade alpha
     mFadeInterp.update(time);
@@ -349,7 +347,7 @@ void LLHUDEffectBeam::render()
             gDX.color4fv(line_color.mV);
 
             // Render as triangle strip - modern, fast, driver-compatible
-            gDX.begin(LLRender::TRIANGLE_STRIP);
+            gDX.begin(DXRender::TRIANGLE_STRIP);
             gDX.vertex3fv(v1.mV);
             gDX.vertex3fv(v2.mV);
             gDX.vertex3fv(v4.mV);
@@ -400,7 +398,7 @@ void LLHUDEffectBeam::render()
             gDX.pushMatrix();
             gDX.translatef(pos_agent.mV[0], pos_agent.mV[1], pos_agent.mV[2]);
             gDX.scalef(scale, scale, scale);
-            gSphere.render();
+            gDXRenderSphere.render();
             gDX.popMatrix();
         }
     }

@@ -149,46 +149,9 @@ void checkWearableAgainstInventory(LLViewerWearable* wearable)
 	}
 }
 
-void LLAgentWearables::dump()
-{
-	LL_INFOS() << "LLAgentWearablesDump" << LL_ENDL;
-	for (S32 i = 0; i < LLWearableType::WT_COUNT; i++)
-	{
-		U32 count = getWearableCount((LLWearableType::EType)i);
-		LL_INFOS() << "Type: " << i << " count " << count << LL_ENDL;
-		for (U32 j = 0; j < count; j++)
-		{
-			LLViewerWearable* wearable = getViewerWearable((LLWearableType::EType)i, j);
-			if (wearable == NULL)
-			{
-				LL_INFOS() << "    " << j << " NULL wearable" << LL_ENDL;
-			}
-			LL_INFOS() << "    " << j << " Name " << wearable->getName()
-				<< " description " << wearable->getDescription() << LL_ENDL;
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
-		}
-	}
-}
-
-struct LLAgentDumper
-{
-	LLAgentDumper(std::string name) :
-		mName(name)
-	{
-		LL_INFOS() << LL_ENDL;
-		LL_INFOS() << "LLAgentDumper " << mName << LL_ENDL;
-		gAgentWearables.dump();
-	}
-
-	~LLAgentDumper()
-	{
-		LL_INFOS() << LL_ENDL;
-		LL_INFOS() << "~LLAgentDumper " << mName << LL_ENDL;
-		gAgentWearables.dump();
-	}
-
-	std::string mName;
-};
+// [S24] LLAgentDumper() removed: it only fed LL_INFOS, which is compiled out.
 
 LLAgentWearables::LLAgentWearables() :
 	LLWearableData(),
@@ -239,7 +202,7 @@ LLAgentWearables::AddWearableToAgentInventoryCallback::AddWearableToAgentInvento
 	mCB(cb),
 	mDescription(description)
 {
-	LL_INFOS() << "constructor" << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
 }
 
 void LLAgentWearables::AddWearableToAgentInventoryCallback::fire(const LLUUID& inv_item)
@@ -709,7 +672,7 @@ public:
 	OnWearableItemCreatedCB() :
 		mWearablesAwaitingItems(LLWearableType::WT_COUNT, NULL)
 	{
-		LL_INFOS() << "created callback" << LL_ENDL;
+	    // [S24] log-only code removed: LL_INFOS is compiled out.
 	}
 	/* virtual */ void fire(const LLUUID& inv_item)
 	{
@@ -954,7 +917,6 @@ bool LLAgentWearables::onRemoveWearableDialog(const LLSD& notification, const LL
 // Called by removeWearable() and onRemoveWearableDialog() to actually do the removal.
 void LLAgentWearables::removeWearableFinal(const LLWearableType::EType type, bool do_remove_all, U32 index)
 {
-	//LLAgentDumper dumper("removeWearable");
 	if (do_remove_all)
 	{
 		S32 max_entry = getWearableCount(type) - 1;
@@ -1152,7 +1114,6 @@ void LLAgentWearables::setWearableOutfit(const LLInventoryItem::item_array_t& it
 // User has picked "wear on avatar" from a menu.
 void LLAgentWearables::setWearableItem(LLInventoryItem* new_item, LLViewerWearable* new_wearable, bool do_append)
 {
-	//LLAgentDumper dumper("setWearableItem");
 	if (isWearingItem(new_item->getUUID()))
 	{
 		LL_WARNS() << "wearable " << new_item->getUUID() << " is already worn" << LL_ENDL;

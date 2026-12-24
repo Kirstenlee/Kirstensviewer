@@ -3251,3 +3251,338 @@ No reply from the server. Check your groups first.		El servidor no responde. Rev
 RESIDENTS IN WORLD		RESIDENTES EN EL MUNDO
 L$ PER US$		L$ POR US$
 SIGN-UPS		ALTAS
+Sky 2		Cielo 2
+Sky 3		Cielo 3
+Sky 4		Cielo 4
+Sun height		Altura del sol
+Sun direction		Dirección del sol
+Moon height		Altura de la luna
+Moon direction		Dirección de la luna
+HDR ambiance		Ambiente HDR
+Haze horizon		Horizonte de bruma
+Haze density		Densidad de bruma
+Moisture		Humedad
+Droplet radius		Radio de gota
+Ice level		Nivel de hielo
+Density multiplier		Multiplicador de densidad
+Distance multiplier		Multiplicador de distancia
+Max altitude		Altitud máxima
+Coverage		Cobertura
+Variance		Variación
+Scroll X		Desplazamiento X
+Scroll Y		Desplazamiento Y
+Density X		Densidad X
+Density Y		Densidad Y
+Density depth		Profundidad de densidad
+Detail X		Detalle X
+Detail Y		Detalle Y
+Detail depth		Profundidad de detalle
+Sun size		Tamaño del sol
+Moon size		Tamaño de la luna
+Moon brightness		Brillo de la luna
+Glow size		Tamaño del resplandor
+Glow focus		Enfoque del resplandor
+Fog density		Densidad de la niebla
+Underwater modifier		Modificador bajo el agua
+Large waves X		Olas grandes X
+Large waves Y		Olas grandes Y
+Small waves X		Olas pequeñas X
+Small waves Y		Olas pequeñas Y
+Wavelet scale X		Escala de onda X
+Wavelet scale Y		Escala de onda Y
+Wavelet scale Z		Escala de onda Z
+Fresnel scale		Escala Fresnel
+Fresnel offset		Desfase Fresnel
+Refraction above		Refracción arriba
+Refraction below		Refracción abajo
+Blur		Desenfoque
+What you see now		Lo que ves ahora
+That item could not be loaded.		No se pudo cargar ese objeto.
+That file is not an environment, or it is damaged.		Ese archivo no es un entorno o está dañado.
+That file could not be converted.		No se pudo convertir ese archivo.
+Move [NAME] to the trash?		¿Mover [NAME] a la papelera?
+Remove [NAME] from your files?		¿Quitar [NAME] de tus archivos?
+Exported.		Exportado.
+The file could not be written.		No se pudo escribir el archivo.
+New sky		Nuevo cielo
+New water		Nueva agua
+New day cycle		Nuevo ciclo del día
+[NAME] is now your lighting.		[NAME] es ahora tu iluminación.
+Saved [NAME].		Se guardó [NAME].
+My lighting		Mi iluminación
+The item could not be saved.		No se pudo guardar el objeto.
+The parcel could not be identified.		No se pudo identificar la parcela.
+the whole region		toda la región
+the parcel it came from		la parcela de origen
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		¿Aplicar [NAME] a [WHERE]? También volverás al entorno compartido.
+Sent to the land.		Enviado al terreno.
+That track is full.		Esa pista está llena.
+Water and ground need at least one frame.		El agua y el suelo necesitan al menos un fotograma.
+That track is empty.		Esa pista está vacía.
+Track copied.		Pista copiada.
+Water goes on the water track, skies on the others.		El agua va en la pista de agua; los cielos, en las demás.
+This day cycle cannot be changed.		Este ciclo del día no se puede cambiar.
+Drag a sky, water or day onto a track.		Arrastra un cielo, agua o día a una pista.
+That file could not be read.		No se pudo leer ese archivo.
+Only items you may copy and pass on can go into a day cycle here.		Aquí solo los objetos que puedas copiar y transferir pueden ir en un ciclo del día.
+ENVIRONMENT		ENTORNO
+QUICK		RÁPIDO
+KEEP AFTER RELOG		CONSERVAR AL RECONECTAR
+A restriction is stopping environment changes.		Una restricción impide cambiar el entorno.
+PRESETS		PREAJUSTES
+FILES		ARCHIVOS
+SKY		CIELO
+HIDE LIBRARY		OCULTAR BIBLIOTECA
+MADE BY ME		HECHOS POR MÍ
+IMPORT		IMPORTAR
+EXPORT		EXPORTAR
+RENAME		RENOMBRAR
+between frames		entre fotogramas
+unsaved		sin guardar
+BEACON		BALIZA
+Sun position		Posición del sol
+Moon position		Posición de la luna
+ADD FRAME		AÑADIR FOTOGRAMA
+DELETE FRAME		ELIMINAR FOTOGRAMA
+CLEAR		BORRAR
+Sunlight		Luz solar
+Cloud		Nube
+Fog colour		Color de niebla
+LIGHT		LUZ
+ATMOSPHERE		ATMÓSFERA
+CLOUDS		NUBES
+SUN & MOON		SOL Y LUNA
+Blue horizon		Horizonte azul
+Blue density		Densidad azul
+Cloud colour		Color de las nubes
+Cloud image		Imagen de nubes
+Sun image		Imagen del sol
+Moon image		Imagen de la luna
+FOG		NIEBLA
+WAVES		OLAS
+SURFACE		SUPERFICIE
+Normal map		Mapa normal
+BACK TO SHARED		VOLVER AL COMPARTIDO
+COMPARE		COMPARAR
+APPLY TO		APLICAR A
+ME		MÍ
+PARCEL		PARCELA
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		No tienes permiso para copiarlo, así que no se puede guardar. Parte de uno tuyo para conservar los cambios.
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		Haz clic en un fotograma para editarlo. Arrastra un cielo, agua o día de la biblioteca a una pista.
+Previewing only. Nothing is applied until you say so.		Solo vista previa. No se aplica nada hasta que tú lo indiques.
+This is your own lighting now.		Ahora esta es tu propia iluminación.
+Nothing changes until you touch a control.		Nada cambia hasta que toques un control.
+Save or revert first: Quick mode works on what you see.		Guarda o revierte primero: el modo rápido actúa sobre lo que ves.
+Save or revert first.		Guarda o revierte primero.
+Pill		Píldora
+Soft		Suave
+Classic		Clásico
+S24 Glass		Cristal S24
+Starship		Nave estelar
+Cyber		Cíber
+Living centre		Centro vivo
+Clusters		Grupos
+Button style		Estilo de botón
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		La forma de los botones normales, coloreados por el tema S24. Clásico conserva el aspecto propio de la skin.
+Right-click menu		Menú del clic derecho
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		Anillos de segmentos alrededor del puntero en tres estilos, o la lista desplegable clásica. Escribe con un anillo abierto para buscar una acción.
+Menu transparency		Transparencia del menú
+Higher values show more of the world through ring and list menus.		Los valores altos dejan ver más el mundo a través de los menús de anillo y de lista.
+Top of screen		Parte superior
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		Menús y controles como islas flotantes con el mundo detrás y la ubicación en una píldora, o la clásica barra sólida. Una barra de navegación acoplada recupera la barra clásica.
+512 px and up		512 px o más
+1024 px and up		1024 px o más
+2048 px and up		2048 px o más
+Click through transparent areas		Clic a través de zonas transparentes
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		Los clics, el puntero y sentarse atraviesan las partes transparentes de una textura hasta lo que hay detrás. Activado por defecto.
+Automatic alpha masks		Máscaras alfa automáticas
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		Dibuja con bordes duros las texturas recortadas, como follaje y vallas, que se ordenan mejor que con mezcla. La malla rigged nunca se ve afectada. Activado por defecto.
+Masks on HUDs and fullbright		Máscaras en HUD y brillo al máximo
+The same automatic masking for HUD attachments and fullbright faces. On by default.		El mismo enmascarado automático para los HUD puestos y las caras con brillo al máximo. Activado por defecto.
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		A qué distancia detrás de una superficie puede acabar un rayo y contar aún como impacto. Más alto cierra huecos pero puede emborronar bordes; 0 solo acepta cruces exactos.
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Los reflejos alcanzan toda su intensidad con este brillo (nunca por debajo de 0.70) y se desvanecen en los 0.15 de brillo inferiores. Más bajo = más superficies reciben reflejos reales en espacio de pantalla, pero incluye mucha más geometría corriente (no espejo) y cuesta más tiempo de GPU. Es independiente del filtro de sondas de reflejo de la pestaña Materiales, que afecta a las sondas, no a SSR.
+Skips reflection rays that start closer to the camera than this distance, in metres.		Omite los rayos de reflejo que empiezan más cerca de la cámara que esta distancia, en metros.
+SSR Reach		Alcance de SSR
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		Hasta dónde puede viajar un rayo de reflejo, en metros. Más allá se muestra la sonda de reflejo.
+SSR Reach Fade		Atenuación del alcance SSR
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		Con qué brusquedad se desvanece un reflejo cerca del límite de alcance. Más alto lo mantiene sólido más tiempo y luego cae más rápido.
+SSR Thickness		Grosor de SSR
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		Cuánto puede contar aún como impacto una superficie estirada o inclinada. Más alto cierra huecos en superficies inclinadas; demasiado alto emborrona bordes.
+SSR Roughness Blur		Desenfoque por rugosidad SSR
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		Cuánto desenfocan su reflejo las superficies rugosas. 0 mantiene nítidos todos los reflejos.
+SSR Edge Hold		Retención en bordes SSR
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		Más alto mantiene sólidos los reflejos más cerca del borde de la pantalla; más bajo los desvanece antes.
+SSR Grazing Hold		Retención rasante SSR
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		Más alto mantiene sólidos los reflejos en ángulos rasantes; más bajo los desvanece antes.
+SSR March Blend		Fundido de marcha SSR
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		Paso de marcha en el que los impactos de reflejo empiezan a desvanecerse. Los hallados antes siguen sólidos; los hallados después se desvanecen. 128 nunca desvanece.
+SSR March Softness		Suavidad de marcha SSR
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		Anchura del desvanecido en torno al paso de Fundido de marcha, en pasos de marcha. 0 es un corte brusco; más alto es una mezcla gradual.
+SSR Dissolve Start		Inicio de disolución SSR
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		Paso de marcha donde empieza la disolución por distancia. Antes de él los reflejos se mantienen nítidos y exactos.
+SSR Dissolve Range		Rango de disolución SSR
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		Número de pasos de marcha durante los que la disolución sube de nada a plena intensidad desde su inicio. Más alto es más gradual.
+SSR Dissolve Gap Fill		Relleno de huecos SSR
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		Cuánto más atrás del rayo se acepta aún una superficie de continuidad suave a medida que entra la disolución, para cerrar huecos en superficies planas y rasantes. 0 lo desactiva.
+SSR Dissolve Blur		Desenfoque de disolución SSR
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		Cuánto más borrosos se vuelven los reflejos lejanos a medida que entra la disolución, de modo que lo que queda se lee como una suave sugerencia de la forma. 0 lo desactiva.
+SSR Neighbour Fill		Relleno por vecinos SSR
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		Cuando un rayo de reflejo falla tras pasar por detrás de una superficie plana, se consulta qué impacta un píxel vecino de esa superficie a esta distancia en píxeles y se reintenta el rayo. Rellena huecos en bandas; 0 lo desactiva.
+SSR Brightness		Luminosidad SSR
+Brightness boost on screen-space reflection hits.		Aumento de brillo en los impactos de reflejos en espacio de pantalla.
+SSR Saturation		Saturación SSR
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		Saturación de color de los impactos de reflejo. 1 deja el color sin cambios antes del aumento de brillo.
+SSR Highlight Pop		Realce de luces SSR
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		Realce adicional para las fuentes de luz intensas (lámparas, pantallas, ventanas) en los reflejos.
+Grass Height Offset (m)		Altura de la hierba (m)
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		Sube o baja toda la hierba respecto al suelo. Un pequeño valor negativo cierra el hueco bajo las briznas. Solo tú ves el cambio.
+Decode textures on the GPU		Decodificar texturas en la GPU
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		EXPERIMENTAL: decodifica las texturas JPEG 2000 de 512x512 o más en la GPU (OpenCL) en lugar de la CPU, lo que libera núcleos mientras cargan. Vuelve a la CPU ante cualquier problema. Se aplica al instante.
+Smallest texture on the GPU		Textura mínima en la GPU
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		Las texturas de al menos este tamaño (ancho x alto) se decodifican en la GPU; las menores se quedan en la CPU, donde son igual de rápidas. 1024 es el punto de equilibrio.
+GPU decodes at once		Decodificaciones GPU a la vez
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		Cuántas texturas decodifica la GPU a la vez. Toda textura grande que llegue con la GPU llena se decodifica en la CPU, así que un número bajo carga la CPU y uno alto la GPU. 2 mantiene ocupada la GPU.
+Picking		Selección con el puntero
+Automatic Masking		Enmascarado automático
+Reach and Shape		Alcance y forma
+Grass		Hierba
+GPU Texture Decode		Decodificación de texturas en GPU
+NOW PLAYING		EN REPRODUCCIÓN
+parcel		parcela
+in use		en uso
+avatar		avatar
+outside		fuera
+this parcel		esta parcela
+Start		Iniciar
+Play		Reproducir
+NEARBY MEDIA		MULTIMEDIA CERCANA
+Stop all		Detener todo
+Start all		Iniciar todo
+Less		Menos
+This parcel		Esta parcela
+Outside		Fuera
+No media nearby		No hay multimedia cerca
+Sound and media preferences		Preferencias de sonido y multimedia
+CAMERA VIEWS		VISTAS DE CÁMARA
+GRAPHICS PRESETS		PREAJUSTES GRÁFICOS
+Click to mute or unmute		Clic para silenciar o activar
+off		mudo
+VOLUME		VOLUMEN
+Master		General
+Gesture sounds		Sonidos de gestos
+Click a name to mute it.		Haz clic en un nombre para silenciarlo.
+Glass Slate		Placa de cristal
+Cut Deck		Panel recortado
+Frameless		Sin marco
+As the design has it		Según el diseño
+Square		Rectas
+Rounded		Redondeadas
+Chamfer		Biseladas
+Hairline		Línea fina
+Gradient		Degradado
+Top line		Línea superior
+Outline		Contorno
+Glow		Resplandor
+Line and shadow		Línea y sombra
+Separate		Aparte
+Merged		Integrada
+Strip		Franja
+Plain		Lisa
+Follow opacity settings		Según los ajustes de opacidad
+Solid		Sólido
+Light glass		Cristal ligero
+Clear glass		Cristal transparente
+A ready-made look: colours, window shapes and effects together.		Un aspecto ya preparado: colores, formas de ventana y efectos juntos.
+Open Theme Studio		Abrir Estudio de temas
+Hue		Tono
+Lightness		Luminosidad
+Themes		Temas
+All colours		Todos los colores
+Shape		Forma
+Changes show at once. Closing without Keep puts the old look back.		Los cambios se ven al instante. Si cierras sin pulsar Conservar, vuelve el aspecto anterior.
+Keep		Conservar
+Text		Texto
+Dim text		Texto atenuado
+Muted text		Texto apagado
+Warning		Aviso
+Error		Error
+Text on accent		Texto sobre acento
+Faint washes		Veladuras tenues
+Dark		Oscuro
+Base colours		Colores base
+Text and signal colours		Colores de texto y señales
+The accents are following Windows.		Los acentos siguen a Windows.
+The ground is adjusted so that text stays readable.		El fondo se ajusta para que el texto siga siendo legible.
+Sample window		Ventana de muestra
+Ordinary text		Texto normal
+Dim text, for details		Texto atenuado, para detalles
+Muted text, for hints		Texto apagado, para sugerencias
+A highlighted row		Una fila resaltada
+Effect		Efecto
+The skin's accent colour.		El color de acento del skin.
+Many names follow this one, so a change here spreads widely.		Muchos nombres siguen a este, así que un cambio aquí se extiende mucho.
+Follows		Sigue a
+Set by this theme		Definido por este tema
+Not set by this theme		No definido por este tema
+Flash		Destellar
+Followed by [COUNT]		Seguido por [COUNT]
+Chat colours		Colores del chat
+Elements		Elementos
+[COUNT] colours		[COUNT] colores
+Every window follows the theme.		Todas las ventanas siguen el tema.
+Frame and colour		Marco y color
+Frame		Marco
+Colour		Color
+Window design		Diseño de ventana
+Corners		Esquinas
+Drop shadow		Sombra paralela
+Focus highlight		Resalte del foco
+Title bar		Barra de título
+Title strip		Franja del título
+See-through		Transparencia
+Frosted blur		Desenfoque esmerilado
+Reset every window to the default		Restablecer todas las ventanas
+Buttons, menus and bars		Botones, menús y barras
+Top bar		Barra superior
+Docked bar		Barra acoplada
+Floating glass bar		Barra de cristal flotante
+Left toolbar		Barra izquierda
+Right toolbar		Barra derecha
+Bottom toolbar		Barra inferior
+Window fade-in		Aparición de ventanas
+Windows fade in		Ventanas con fundido
+Fade-in time		Duración del fundido
+Interface tone		Tono de la interfaz
+Windows and panels		Ventanas y paneles
+Menu bar and pie menu		Menús: barra y circular
+Buttons and icons		Botones e iconos
+Text, chat and tooltips		Texto, chat y descripciones
+Inventory		Inventario
+Map and world overlays		Mapa y capas del mundo
+Script editor		Editor de scripts
+Everything else		Todo lo demás
+Windows with their own look		Ventanas con aspecto propio
+Imported [NAME].		[NAME] importado.
+Theme exported.		Tema exportado.
+The theme could not be exported.		No se pudo exportar el tema.
+Built-in		Incluido
+Yours		Tuyo
+No themes were found.		No se encontraron temas.
+Applied [NAME].		[NAME] aplicado.
+Save as my theme		Guardar como mi tema
+All colours (for editing by hand)		Todos los colores (para editar a mano)
+Import theme file		Importar archivo de tema
+My theme		Mi tema
+Export theme file		Exportar archivo de tema
+Click again to delete		Clic de nuevo para eliminar
+Delete my theme		Eliminar mi tema
+Delete [NAME]? Click again to confirm.		¿Eliminar [NAME]? Haz clic de nuevo para confirmar.
+Deleted [NAME].		[NAME] eliminado.
+The theme could not be deleted.		No se pudo eliminar el tema.
+Colours, window design, chat colours and picture effects are all set there.		Allí se ajustan los colores, el diseño de ventana, los colores del chat y los efectos de imagen.
+Light theme		Tema claro
+Dark theme		Tema oscuro
+Hard edge		Borde duro
+Apply		Aplicar
+Applied. Closing now keeps this look.		Aplicado. Al cerrar se conservará este aspecto.
+Changes show at once. Closing without Apply puts the old look back.		Los cambios se ven al momento. Si cierras sin Aplicar, vuelve el aspecto anterior.

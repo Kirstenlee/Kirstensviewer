@@ -1111,7 +1111,7 @@ void LLFloaterSnapshotBase::draw()
 			S32 offset_x = thumbnail_rect.mLeft + local_offset_x;
 			S32 offset_y = thumbnail_rect.mBottom + local_offset_y;
 
-			gDX.matrixMode(LLRender::MM_MODELVIEW);
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
 			// Apply floater transparency to the texture unless the floater is focused.
 			F32 alpha = getTransparencyType() == TT_ACTIVE ? 1.0f : getCurrentTransparency();
 			LLColor4 color = working ? LLColor4::grey4 : LLColor4::white;

@@ -28,7 +28,7 @@
 #define LL_LLLOADINGINDICATOR_H
 
 #include "lluictrl.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 // class LLLoadingIndicator
@@ -53,7 +53,7 @@ public:
 
 	struct Images : public LLInitParam::Block<Images>
 	{
-		Multiple<LLUIImage*>	image;
+		Multiple<DXUIImage*>	image;
 
 		Images()
 		:	image("image")
@@ -98,7 +98,7 @@ private:
 	S8						mCurImageIdx;
 	LLFrameTimer			mImageSwitchTimer;
 
-	std::vector<LLUIImagePtr> mImages;
+	std::vector<DXUIImagePtr> mImages;
 };
 
 #endif // LL_LLLOADINGINDICATOR_H

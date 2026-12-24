@@ -91,7 +91,7 @@ bool LLTextUtil::processUrlMatch(LLUrlMatch* match,LLTextBase* text_base, bool i
 	// output an optional icon before the Url
 	if (is_content_trusted && !match->getIcon().empty() )
 	{
-		LLUIImagePtr image = LLUI::getUIImage(match->getIcon());
+		DXUIImagePtr image = LLUI::getUIImage(match->getIcon());
 		if (image)
 		{
 			LLStyle::Params icon;

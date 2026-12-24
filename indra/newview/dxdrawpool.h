@@ -29,7 +29,7 @@
 #include "v4coloru.h"
 #include "v2math.h"
 #include "v3math.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 
 class LLFace;
 class LLViewerTexture;
@@ -37,7 +37,7 @@ class LLViewerFetchedTexture;
 class LLSpatialGroup;
 class LLDrawInfo;
 class LLVOAvatar;
-class LLHLSLShader;
+class DXShaderProgram;
 class LLMeshSkinInfo;
 
 class LLDrawPool
@@ -388,7 +388,7 @@ public:
     static bool uploadMatrixPalette(LLDrawInfo& params);
     static bool uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo* skinInfo);
     static bool uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo* skinInfo, const LLVOAvatar*& lastAvatar, U64& lastMeshId, bool& skipLastSkin);
-    static bool uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo* skinInfo, const LLVOAvatar*& lastAvatar, U64& lastMeshId, const LLHLSLShader*& lastAvatarShader, bool& skipLastSkin);
+    static bool uploadMatrixPalette(LLVOAvatar* avatar, const LLMeshSkinInfo* skinInfo, const LLVOAvatar*& lastAvatar, U64& lastMeshId, const DXShaderProgram*& lastAvatarShader, bool& skipLastSkin);
 	virtual void renderGroup(LLSpatialGroup* group, U32 type, bool texture = true);
     virtual void renderRiggedGroup(LLSpatialGroup* group, U32 type, bool texture = true);
 };

@@ -1600,11 +1600,124 @@ typedef struct {
     opj_event_mgr_t *p_manager;
     opj_mutex_t* p_manager_mutex;
     OPJ_BOOL check_pterm;
+    struct sl_gpu_capture* sl_capture; /* S24 : NULL = decode on the CPU (default) */
 } opj_t1_cblk_decode_processing_job_t;
 
 static void opj_t1_destroy_wrapper(void* t1)
 {
     opj_t1_destroy((opj_t1_t*) t1);
+}
+
+/* S24 : records one MQ code-block into the GPU capture table instead of decoding
+ * it. Blocks with nothing to decode are skipped (the GPU plane starts zeroed, as
+ * the CPU t1 buffer does); anything the GPU kernel cannot take marks the whole
+ * capture failed and the tile is decoded on the CPU. */
+static void opj_t1_sl_capture_block(const opj_t1_cblk_decode_processing_job_t* job)
+{
+    sl_gpu_capture_t* cap = (sl_gpu_capture_t*)job->sl_capture;
+    const opj_tcd_cblk_dec_t* cblk = job->cblk;
+    const opj_tcd_band_t* band = job->band;
+    const opj_tcd_tilecomp_t* tilec = job->tilec;
+    opj_mutex_t* mutex = (opj_mutex_t*)cap->lock;
+    OPJ_UINT32 w = (OPJ_UINT32)(cblk->x1 - cblk->x0);
+    OPJ_UINT32 h = (OPJ_UINT32)(cblk->y1 - cblk->y0);
+    OPJ_UINT32 i, len = 0, total = 0, copied = 0;
+    OPJ_INT32 x, y;
+    int err = SL_GPU_OK;
+    sl_gpu_block_t* rec;
+    uint8_t* dst;
+
+    if (cblk->corrupted || cblk->numchunks == 0 || cblk->real_num_segs == 0 ||
+            w == 0 || h == 0) {
+        return;
+    }
+    if (cblk->real_num_segs != 1 || cblk->numbps >= 31 || w > 64 || h > 64) {
+        err = SL_GPU_BAD_BLOCK;
+    } else if (job->tccp->cblksty != 0 || job->tccp->roishift != 0) {
+        err = SL_GPU_BAD_CODING_STYLE;
+    } else if (cblk->segs[0].real_num_passes == 0) {
+        return;
+    } else {
+        len = cblk->segs[0].len;
+        for (i = 0; i < cblk->numchunks; ++i) {
+            total += cblk->chunks[i].len;
+        }
+        if (total < len) {
+            err = SL_GPU_BAD_BLOCK;
+        }
+    }
+
+    /* same placement maths as the CPU path: Mallat layout in the component plane */
+    x = cblk->x0 - band->x0;
+    y = cblk->y0 - band->y0;
+    if (band->bandno & 1) {
+        const opj_tcd_resolution_t* pres = &tilec->resolutions[job->resno - 1];
+        x += pres->x1 - pres->x0;
+    }
+    if (band->bandno & 2) {
+        const opj_tcd_resolution_t* pres = &tilec->resolutions[job->resno - 1];
+        y += pres->y1 - pres->y0;
+    }
+
+    if (mutex) {
+        opj_mutex_lock(mutex);
+    }
+    if (err == SL_GPU_OK && cap->failed == SL_GPU_OK) {
+        len = cblk->segs[0].len;
+        if (cap->numBlocks == cap->capBlocks) {
+            uint32_t ncap = cap->capBlocks ? cap->capBlocks * 2U : 1024U;
+            sl_gpu_block_t* nb = (sl_gpu_block_t*)realloc(cap->blocks,
+                                 (size_t)ncap * sizeof(sl_gpu_block_t));
+            if (nb) {
+                cap->blocks = nb;
+                cap->capBlocks = ncap;
+            } else {
+                err = SL_GPU_NO_MEMORY;
+            }
+        }
+        if (err == SL_GPU_OK && cap->poolSize + len + 8U + 3U > cap->poolCap) {
+            size_t ncap = (cap->poolSize + len + 8U + 3U) * 2U;
+            uint8_t* np = (uint8_t*)realloc(cap->pool, ncap);
+            if (np) {
+                cap->pool = np;
+                cap->poolCap = ncap;
+            } else {
+                err = SL_GPU_NO_MEMORY;
+            }
+        }
+        if (err == SL_GPU_OK) {
+            rec = &cap->blocks[cap->numBlocks++];
+            rec->dataOff = (uint32_t)cap->poolSize;
+            rec->dataLen = len;
+            rec->passes = cblk->segs[0].real_num_passes;
+            rec->numbps = cblk->numbps;
+            rec->orient = band->bandno;
+            rec->w = w;
+            rec->h = h;
+            rec->x = (uint32_t)x;
+            rec->y = (uint32_t)y;
+            rec->comp = tilec->compno;
+            memcpy(&rec->stepBits, &band->stepsize, sizeof(rec->stepBits));
+            rec->reserved = 0;
+            dst = cap->pool + cap->poolSize;
+            for (i = 0; i < cblk->numchunks && copied < len; ++i) {
+                OPJ_UINT32 n = cblk->chunks[i].len;
+                if (n > len - copied) {
+                    n = len - copied;
+                }
+                memcpy(dst + copied, cblk->chunks[i].data, n);
+                copied += n;
+            }
+            memset(dst + len, 0xFF, 8);
+            cap->poolSize += ((size_t)len + 8U + 3U) & ~(size_t)3U;
+        }
+    }
+    if (err != SL_GPU_OK && cap->failed == SL_GPU_OK) {
+        cap->failed = err;
+    }
+    if (mutex) {
+        opj_mutex_unlock(mutex);
+    }
 }
 
 static void opj_t1_clbl_decode_processor(void* user_data, opj_tls_t* tls)
@@ -1663,6 +1776,13 @@ static void opj_t1_clbl_decode_processor(void* user_data, opj_tls_t* tls)
                           tilec->resolutions[tilec->minimum_num_resolutions - 1].x0);
 
     if (!*(job->pret)) {
+        opj_free(job);
+        return;
+    }
+
+    /* S24 : GPU capture mode - record the block, leave the decode to the GPU */
+    if (job->sl_capture) {
+        opj_t1_sl_capture_block(job);
         opj_free(job);
         return;
     }
@@ -1975,6 +2095,7 @@ void opj_t1_decode_cblks(opj_tcd_t* tcd,
                     job->p_manager_mutex = p_manager_mutex;
                     job->p_manager = p_manager;
                     job->check_pterm = check_pterm;
+                    job->sl_capture = tcd->sl_capture;
                     job->mustuse_cblkdatabuffer = opj_thread_pool_get_thread_count(tp) > 1;
                     opj_thread_pool_submit_job(tp, opj_t1_clbl_decode_processor, job);
 #ifdef DEBUG_VERBOSE

@@ -31,8 +31,7 @@
 
 // Library includes
 #include "llfloaterreg.h"
-#include "llfontdx.h"
-#include "llglheaders.h"
+#include "DXFont.h"
 
 // Viewer includes
 #include "llagentcamera.h"

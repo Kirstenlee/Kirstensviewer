@@ -716,7 +716,7 @@ This parcel is 512 m² of land.
      label="Purchase"
      layout="topleft"
      left="70"
-     name="buy_btn"
+     name="buy_btn" role="caution"
      top="480"
      width="100" />
     <check_box

@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="settings_color" title="FARVEINDSTILLINGER"><filter_editor name="filter_input" label="Filter" /><scroll_list name="setting_list"><scroll_list.columns name="color" label="Farve" /></scroll_list><button name="default_btn" label="Sæt til standard" /><text name="color_name_txt">Farvenavn</text><spinner name="alpha_spinner" label="Alfa" /><check_box name="hide_default" label="Vis kun ændrede farver" /></floater>

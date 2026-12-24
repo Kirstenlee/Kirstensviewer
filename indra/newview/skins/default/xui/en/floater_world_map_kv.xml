@@ -30,8 +30,8 @@
         </panel>
       </layout_panel>
       <layout_panel height="575" width="265" expanded_min_dim="265" name="controls_lp">
-        <panel name="layout_panel_1" height="22" width="238" follows="right|top" top="6" background_visible="true" bg_alpha_color="Black">
-          <text text_color="White" font="SansSerifLarge" type="string" length="1" follows="top|right" halign="left" height="16" layout="topleft" left="15" name="events_label" width="215">
+        <panel name="layout_panel_1" height="22" width="238" follows="right|top" top="6" background_visible="true" bg_alpha_color="UiBackdrop">
+          <text text_color="UiTextBright" font="SansSerifLarge" type="string" length="1" follows="top|right" halign="left" height="16" layout="topleft" left="15" name="events_label" width="215">
         Legend
     </text>
         </panel>
@@ -69,7 +69,7 @@
           <text name="grid_coords_label" type="string" layout="topleft" follows="top|right" top_delta="-2" left_pad="2" height="16" width="220" halign="left" length="1">
        Show grid map coordinates
      </text>
-          <button follows="top|right" height="22" image_overlay="map_home.tga" scale_image="true" label_color="White" layout="topleft" left="136" top="6" name="Go Home" tool_tip="Teleport to my home location" width="24">
+          <button follows="top|right" height="22" image_overlay="map_home.tga" scale_image="true" label_color="UiTextBright" layout="topleft" left="136" top="6" name="Go Home" tool_tip="Teleport to my home location" width="24">
             <button.commit_callback function="WMap.GoHome" />
           </button>
           <text type="string" length="1" follows="top|right" halign="left" height="13" top_delta="6" left_pad="5" layout="topleft" name="Home_label" width="70">
@@ -94,8 +94,8 @@
         Adult
     </text>
         </panel>
-        <panel follows="right|top" height="22" top_pad="0" width="238" background_visible="true" bg_alpha_color="Black_50" name="layout_panel_3">
-          <text text_color="White" font="SansSerifLarge" type="string" length="1" follows="top|right" halign="left" height="16" layout="topleft" left="15" name="find_on_map_label" top="3" width="215">
+        <panel follows="right|top" height="22" top_pad="0" width="238" background_visible="true" bg_alpha_color="UiBackdropSoft" name="layout_panel_3">
+          <text text_color="UiTextBright" font="SansSerifLarge" type="string" length="1" follows="top|right" halign="left" height="16" layout="topleft" left="15" name="find_on_map_label" top="3" width="215">
         Find on Map
     </text>
         </panel>
@@ -138,8 +138,8 @@
             <button.commit_callback function="WMap.ShowTarget" />
           </button>
         </panel>
-        <panel follows="right|bottom" height="22" top_pad="0" width="238" background_visible="true" bg_alpha_color="Black_50" name="layout_panel_5">
-          <text text_color="White" font="SansSerifLarge" type="string" length="1" follows="top|right" halign="left" height="16" layout="topleft" left="15" name="zoom_label" top="3" width="210">
+        <panel follows="right|bottom" height="22" top_pad="0" width="238" background_visible="true" bg_alpha_color="UiBackdropSoft" name="layout_panel_5">
+          <text text_color="UiTextBright" font="SansSerifLarge" type="string" length="1" follows="top|right" halign="left" height="16" layout="topleft" left="15" name="zoom_label" top="3" width="210">
         Zoom
     </text>
         </panel>

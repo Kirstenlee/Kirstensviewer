@@ -29,7 +29,7 @@
 //-----------------------------------------------------------------------------
 #include "linden_common.h"
 #include "llfasttimer.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llavatarjointmesh.h"
 #include "llavatarappearance.h"

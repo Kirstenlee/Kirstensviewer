@@ -27,14 +27,14 @@
 
 #include "kvbuild.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
 #include "llcombobox.h"
 #include "llfloatertools.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llmenugl.h"
 #include "llpanelland.h"
 #include "llradiogroup.h"
@@ -44,7 +44,7 @@
 #include "lltimer.h"
 #include "lltooltip.h"
 #include "llui.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "llviewercontrol.h"
 #include "llviewermenu.h"
 
@@ -66,10 +66,10 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kInk(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kInk = kvpalette::tone(kvpalette::T_INK);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
 
     const S32 PAD = 8;
     const S32 HEAD_TOP = 4,  HEAD_H = 22;
@@ -112,7 +112,6 @@ namespace
         "Object_Cone", "Object_Hemi_Cone", "Object_Sphere", "Object_Hemi_Sphere", "Object_Torus", "Object_Tube",
         "Object_Ring", "Object_Tree", "Object_Grass" };
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 
     // +----------------------------------------------------------------------+
     // | TOOL ICONS: line shapes in a 24 unit box, y downwards                |
@@ -124,7 +123,7 @@ namespace
         {
             std::vector<LLVector2> p, dense;
             for (const auto& q : pts) { p.emplace_back(cx + (q.first - 12.f) * unit, cy - (q.second - 12.f) * unit); }
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             densify(p, dense, 1);
             ribbon(dense, 0.9f, color);
         };
@@ -166,14 +165,14 @@ KVBuildSection::KVBuildSection(const Params& p)
 void KVBuildSection::draw()
 {
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
+    themeColors(kvui::windowTheme(this), accent, accent2);
     const LLRect rect = getLocalRect();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rect, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-    dx_rect_2d(rect, LLColor4(1.f, 1.f, 1.f, 0.13f), false);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(rect, kvpalette::veil(0.025f), true);
+    dx_rect_2d(rect, kvpalette::veil(0.13f), false);
     dx_rect_2d(LLRect(1, rect.mTop - 18, rect.mRight - 1, rect.mTop - 19), withAlpha(accent, 0.35f), true);
     TextList text;
-    addText(text, mTitle, LLFontDX::getFontSansSerifSmallBold(), 8, rect.mTop - 9, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, mTitle, DXFont::getFontSansSerifSmallBold(), 8, rect.mTop - 9, accent, DXFont::LEFT, DXFont::VCENTER);
     flushText(text);
 }
 
@@ -268,7 +267,7 @@ void KVBuildView::adoptCheckBoxes(LLView* view)
 void KVBuildView::drawCheckBoxes()
 {
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
+    themeColors(kvui::windowTheme(this), accent, accent2);
     for (const LLHandle<LLView>& handle : mCheckBoxes)
     {
         LLCheckBoxCtrl* check = static_cast<LLCheckBoxCtrl*>(handle.get());
@@ -284,21 +283,7 @@ void KVBuildView::drawCheckBoxes()
             const bool enabled = check->getEnabled() && button->getEnabled();
             const bool mixed = check->getTentative();
             const bool on = button->getToggleState();
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(tick, (on && !mixed) ? (enabled ? accent : withAlpha(accent, 0.35f)) : LLColor4(0.f, 0.f, 0.f, 0.45f), true);
-            dx_rect_2d(tick, enabled ? (on || mixed ? accent : kDim) : kMute, false);
-            const F32 x = (F32)tick.mLeft, mid = (F32)(tick.mTop + tick.mBottom) / 2.f;
-            if (mixed)
-            {
-                // the selected objects differ
-                dx_rect_2d(LLRect(tick.mLeft + 3, (S32)mid + 1, tick.mRight - 3, (S32)mid - 1), enabled ? accent : kMute, true);
-            }
-            else if (on)
-            {
-                const std::vector<LLVector2> mark = { LLVector2(x + 3.f, mid), LLVector2(x + 5.f, mid - 3.f), LLVector2(x + 10.f, mid + 3.f) };
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                ribbon(mark, 1.f, kInk);
-            }
+            kvui::tickBox(tick, on, mixed, enabled, accent, enabled ? (on || mixed ? accent : kDim) : kMute, kInk);
         }
     }
 }
@@ -366,9 +351,9 @@ void KVBuildView::draw()
     refreshCommands();
 
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
     TextList text;
@@ -378,10 +363,10 @@ void KVBuildView::draw()
     // a rect from its left edge, its distance down from the top and its size
     auto box = [&](S32 x, S32 from_top, S32 w, S32 h) { return LLRect(x, H - from_top, x + w, H - from_top - h); };
     auto over = [&](const LLRect& rc) { return mInside && rc.pointInRect(mMouseX, mMouseY); };
-    auto plain = [&]() { gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE); };
-    auto write = [&](const std::string& s, LLFontDX* font, S32 x, S32 y, const LLColor4& c, LLFontDX::HAlign align)
+    auto plain = [&]() { gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE); };
+    auto write = [&](const std::string& s, DXFont* font, S32 x, S32 y, const LLColor4& c, DXFont::HAlign align)
     {
-        addText(text, s, font, x, y, c, align, LLFontDX::VCENTER);
+        addText(text, s, font, x, y, c, align, DXFont::VCENTER);
     };
     auto hit = [&](const LLRect& rc, Action action, LLUICtrl* ctrl, const std::string& value, S32 index, const std::string& tip)
     {
@@ -398,12 +383,15 @@ void KVBuildView::draw()
     {
         const bool hov = enabled && over(rc);
         plain();
-        dx_rect_2d(rc, on ? withAlpha(accent, 0.28f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+        if (!kvui::plate(rc, accent, true, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(accent, 0.28f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.9f) : kvpalette::veil(0.16f), false);
+        }
         if (!label.empty())
         {
             write(fitText(sm, label, rc.getWidth() - 4), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2,
-                  enabled ? (on || hov ? kText : kDim) : kMute, LLFontDX::HCENTER);
+                  enabled ? (on || hov ? kText : kDim) : kMute, DXFont::HCENTER);
         }
     };
     // a check box drawn for a parked one; returns the width it used
@@ -417,16 +405,8 @@ void KVBuildView::draw()
         const bool on = ctrl->getValue().asBoolean();
         const S32 mid = (rc.mTop + rc.mBottom) / 2;
         const LLRect tick(x, mid + 6, x + 12, mid - 6);
-        plain();
-        dx_rect_2d(tick, on ? (enabled ? accent : withAlpha(accent, 0.35f)) : LLColor4(0.f, 0.f, 0.f, 0.35f), true);
-        dx_rect_2d(tick, on || (enabled && over(rc)) ? accent : kMute, false);
-        if (on)
-        {
-            const std::vector<LLVector2> mark = { LLVector2((F32)x + 3.f, (F32)mid), LLVector2((F32)x + 5.f, (F32)mid - 3.f), LLVector2((F32)x + 10.f, (F32)mid + 3.f) };
-            plain();
-            ribbon(mark, 1.f, kInk);
-        }
-        write(label, sm, x + 17, mid, enabled ? kText : kMute, LLFontDX::LEFT);
+        kvui::tickBox(tick, on, false, enabled, accent, on || (enabled && over(rc)) ? accent : kMute, kInk);
+        write(label, sm, x + 17, mid, enabled ? kText : kMute, DXFont::LEFT);
         if (enabled) { hit(rc, A_CHECK, ctrl, "", 0, ctrl->getToolTip()); }
         return rc.getWidth();
     };
@@ -462,8 +442,8 @@ void KVBuildView::draw()
     // header
     {
         const S32 mid = H - HEAD_TOP - HEAD_H / 2;
-        write("S24 " + kvtr("BUILD TOOLS"), bold, PAD, mid, accent, LLFontDX::LEFT);
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        write(kvui::headTitle("S24 " + kvtr("BUILD TOOLS")), bold, PAD, mid, accent, DXFont::LEFT);
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 dw = sm->getWidth(disp) + 16;
         const LLRect rc = box(W - PAD - dw, HEAD_TOP, dw, HEAD_H - 2);
         chip(rc, disp, false, true);
@@ -490,19 +470,22 @@ void KVBuildView::draw()
             const LLRect rc = box(PAD + i * (w + gap), RAIL_TOP, w, RAIL_H);
             const bool hov = over(rc);
             plain();
-            if (lit[i])
+            if (!kvui::plate(rc, accent, true, hov, false, false, false, lit[i]))
             {
-                fillChamfer(rc, 7, accent, accent);
-                outlineChamfer(rc, 7, LLColor4::white);
+                if (lit[i])
+                {
+                    fillChamfer(rc, 7, accent, accent);
+                    outlineChamfer(rc, 7, kvpalette::veil(1.f));
+                }
+                else
+                {
+                    fillChamfer(rc, 7, mix(kGlass, accent, hov ? 0.34f : 0.16f), mix(kGlass, accent, hov ? 0.22f : 0.09f));
+                    outlineChamfer(rc, 7, withAlpha(accent, hov ? 1.f : 0.5f));
             }
-            else
-            {
-                fillChamfer(rc, 7, mix(kGlass, accent, hov ? 0.34f : 0.16f), mix(kGlass, accent, hov ? 0.22f : 0.09f));
-                outlineChamfer(rc, 7, withAlpha(accent, hov ? 1.f : 0.5f));
             }
             const LLColor4 ink = lit[i] ? kInk : kText;
             toolIcon(i, (F32)(rc.mLeft + rc.mRight) / 2.f, (F32)rc.mTop - 15.f, 20.f, ink);
-            write(fitText(bold, kName[i], rc.getWidth() - 4), bold, (rc.mLeft + rc.mRight) / 2, rc.mBottom + 10, ink, LLFontDX::HCENTER);
+            write(fitText(bold, kName[i], rc.getWidth() - 4), bold, (rc.mLeft + rc.mRight) / 2, rc.mBottom + 10, ink, DXFont::HCENTER);
             hit(rc, A_BUTTON, buttons[i], "", 0, kTip[i]);
         }
     }
@@ -511,20 +494,20 @@ void KVBuildView::draw()
     {
         const LLRect panel = box(PAD, OPT_TOP, W - PAD * 2, OPT_H);
         plain();
-        dx_rect_2d(panel, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(panel, LLColor4(1.f, 1.f, 1.f, 0.13f), false);
+        dx_rect_2d(panel, kvpalette::veil(0.025f), true);
+        dx_rect_2d(panel, kvpalette::veil(0.13f), false);
         const S32 x = PAD + 8, w = W - PAD * 2 - 16;
         const S32 row1 = OPT_TOP + 6, row2 = row1 + ROW_H, row3 = row2 + ROW_H;
         const S32 mid2 = H - row2 - ROW_H / 2, mid3 = H - row3 - ROW_H / 2;
         if (focusing)
         {
             choices(mFloater->mRadioGroupFocus, { "radio zoom", "radio orbit", "radio pan" }, x, row1, w);
-            write(fitText(sm, kvtr("Zoom"), 50), sm, x, mid2, kDim, LLFontDX::LEFT);
+            write(fitText(sm, kvtr("Zoom"), 50), sm, x, mid2, kDim, DXFont::LEFT);
         }
         else if (moving)
         {
             choices(mFloater->mRadioGroupMove, { "radio move", "radio lift", "radio spin" }, x, row1, w);
-            write(fitText(sm, kvtr("Drag to move an object in the world."), w), sm, x, mid2, kDim, LLFontDX::LEFT);
+            write(fitText(sm, kvtr("Drag to move an object in the world."), w), sm, x, mid2, kDim, DXFont::LEFT);
         }
         else if (editing)
         {
@@ -534,7 +517,7 @@ void KVBuildView::draw()
             at += check(at, row2, "checkbox uniform") + 12;
             check(at, row2, "checkbox stretch textures");
             check(x, row3, "checkbox snap to grid");
-            write(fitText(sm, kvtr("Grid"), 30), sm, PAD + 84, mid3, kDim, LLFontDX::LEFT);
+            write(fitText(sm, kvtr("Grid"), 30), sm, PAD + 84, mid3, kDim, DXFont::LEFT);
             const LLRect rc = box(PAD + 258, row3, W - PAD * 2 - 266, ROW_H - 3);
             chip(rc, kvtr("GRID OPTIONS"), false, true);
             hit(rc, A_BUTTON, mFloater->mBtnGridOptions, "", 0, kvtr("See more grid options"));
@@ -549,7 +532,7 @@ void KVBuildView::draw()
                 const LLRect rc = box(x + (i % columns) * (cw + 3), row1 + (i / columns) * ROW_H, cw, ROW_H - 2);
                 const bool on = button->getToggleState();
                 chip(rc, "", on, true);
-                LLPointer<LLUIImage> image = LLUI::getUIImage(std::string(kShapeImages[i]) + (on ? "_Selected" : ""));
+                LLPointer<DXUIImage> image = LLUI::getUIImage(std::string(kShapeImages[i]) + (on ? "_Selected" : ""));
                 if (image.notNull())
                 {
                     image->draw((rc.mLeft + rc.mRight) / 2 - 10, (rc.mTop + rc.mBottom) / 2 - 10, 20, 20);
@@ -570,8 +553,8 @@ void KVBuildView::draw()
             const LLRect rc = box(x + w - 72, row2, 72, ROW_H - 3);
             chip(rc, kvtr("APPLY"), false, can);
             if (can) { hit(rc, A_BUTTON, mFloater->mBtnApplyToSelection, "", 0, kvtr("Modify selected land")); }
-            write(fitText(sm, kvtr("Size"), 34), sm, x, mid3, kDim, LLFontDX::LEFT);
-            write(fitText(sm, kvtr("Strength"), 56), sm, PAD + 204, mid3, kDim, LLFontDX::LEFT);
+            write(fitText(sm, kvtr("Size"), 34), sm, x, mid3, kDim, DXFont::LEFT);
+            write(fitText(sm, kvtr("Strength"), 56), sm, PAD + 204, mid3, kDim, DXFont::LEFT);
         }
     }
 
@@ -603,11 +586,14 @@ void KVBuildView::draw()
             const bool enabled = mCommands[f.command].enabled && !(f.command == C_DUPLICATE && nothing);
             const bool hov = enabled && over(rc);
             plain();
-            dx_rect_2d(rc, hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f), true);
-            dx_rect_2d(rc, hov ? withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+            if (!kvui::plate(rc, accent, true, hov, false, false, false))
+            {
+                dx_rect_2d(rc, hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f), true);
+                dx_rect_2d(rc, hov ? withAlpha(accent, 0.9f) : kvpalette::veil(0.16f), false);
+            }
             const S32 centre = (rc.mLeft + rc.mRight) / 2;
-            write(fitText(sm, kvtr(f.label), w), sm, centre, f.key[0] ? rc.mTop - 11 : (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER);
-            if (f.key[0]) { write(f.key, sm, centre, rc.mBottom + 9, enabled ? kDim : kMute, LLFontDX::HCENTER); }
+            write(fitText(sm, kvtr(f.label), w), sm, centre, f.key[0] ? rc.mTop - 11 : (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER);
+            if (f.key[0]) { write(f.key, sm, centre, rc.mBottom + 9, enabled ? kDim : kMute, DXFont::HCENTER); }
             if (enabled) { hit(rc, A_MENU, nullptr, "", f.command, kvtr(f.tip)); }
             x += w;
         }
@@ -628,7 +614,7 @@ void KVBuildView::draw()
             chip(rc, "", false, enabled);
             const F32 cx = (F32)(rc.mLeft + rc.mRight) / 2.f, cy = (F32)(rc.mTop + rc.mBottom) / 2.f, d = forward ? 4.f : -4.f;
             plain();
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             gDX.color4fv((enabled ? kText : kMute).mV);
             gDX.vertex2f(cx + d, cy);
             gDX.vertex2f(cx - d, cy + (forward ? 5.f : -5.f));
@@ -654,7 +640,7 @@ void KVBuildView::draw()
     }
 
     // the tool's own hint, as the status line had it
-    write(fitText(sm, mFloater->mTextStatus->getText(), W - PAD * 2), sm, PAD, 11, kDim, LLFontDX::LEFT);
+    write(fitText(sm, mFloater->mTextStatus->getText(), W - PAD * 2), sm, PAD, 11, kDim, DXFont::LEFT);
 
     flushText(text);
     LLView::draw();
@@ -668,8 +654,8 @@ void KVBuildView::drawOverlay()
     drawCheckBoxes();
     if (!mListOpen || mSelectButton.isEmpty()) { return; }
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 row = std::max(sm->getLineHeight(), 10) + 7;
     LLRect button;
     localRectToOtherView(mSelectButton, &button, mFloater);
@@ -677,7 +663,7 @@ void KVBuildView::drawOverlay()
     const S32 height = (C_COUNT - C_LIST_FIRST) * row + 2 * 7 + 8;
     const LLRect list(button.mRight - width, button.mBottom - 2, button.mRight, button.mBottom - 2 - height);
     TextList text;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(list, kvtheme::themed(LLColor4(0.05f, 0.08f, 0.125f, 0.98f)), true);
     dx_rect_2d(list, withAlpha(accent, 0.55f), false);
     S32 y = list.mTop - 4;
@@ -685,8 +671,8 @@ void KVBuildView::drawOverlay()
     {
         if (listBreak(i))
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(LLRect(list.mLeft + 8, y - 3, list.mRight - 8, y - 4), LLColor4(1.f, 1.f, 1.f, 0.16f), true);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(LLRect(list.mLeft + 8, y - 3, list.mRight - 8, y - 4), kvpalette::veil(0.16f), true);
             y -= 7;
         }
         const LLRect rc(list.mLeft + 3, y, list.mRight - 3, y - row);
@@ -695,18 +681,18 @@ void KVBuildView::drawOverlay()
         LLMenuItemGL* item = menuItem(command);
         if (command.enabled && rc.pointInRect(mOverX, mOverY))
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(rc, withAlpha(accent, 0.22f), true);
         }
         const S32 mid = (rc.mTop + rc.mBottom) / 2;
         if (command.checked)
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillCircle((F32)rc.mLeft + 9.f, (F32)mid, 3.5f, accent);
         }
         const std::string key = listShortcut(i);
-        addText(text, item ? item->getLabel() : std::string(command.item), sm, rc.mLeft + 20, mid, command.enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-        if (!key.empty()) { addText(text, key, sm, rc.mRight - 8, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER); }
+        addText(text, item ? item->getLabel() : std::string(command.item), sm, rc.mLeft + 20, mid, command.enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
+        if (!key.empty()) { addText(text, key, sm, rc.mRight - 8, mid, kMute, DXFont::RIGHT, DXFont::VCENTER); }
         Hit h;
         h.rect = rc;
         h.action = A_MENU;
@@ -753,7 +739,7 @@ void KVBuildView::press(const Hit& h)
         mRefreshed = 0.0;
         break;
     case A_DISP:
-        gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     default:
         break;

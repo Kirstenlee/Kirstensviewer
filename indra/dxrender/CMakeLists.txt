@@ -24,16 +24,16 @@ include_directories(
     ${LLFILESYSTEM_INCLUDE_DIRS}
     ${LLWINDOW_INCLUDE_DIRS}
     ${LLXML_INCLUDE_DIRS}
-    # so resources/*.cpp can #include core/*.h (e.g. DXShader.cpp -> DXDevice.h)
-    # and vice versa, without every file needing a relative "../core/" path.
-    # dxrender root itself must be explicit too, not just core/resources/text -
-    # root-level files could always see each other via the compiler's
-    # implicit "search the including file's own directory first" behavior,
-    # but that stopped covering the root once text/ moved one directory
-    # deeper (e.g. text/llfontdx.cpp needing the root's llimagedx.h).
+    # every dxrender folder is an include root: sources include each other by bare filename.
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/core
-    ${CMAKE_CURRENT_SOURCE_DIR}/resources
+    ${CMAKE_CURRENT_SOURCE_DIR}/device
+    ${CMAKE_CURRENT_SOURCE_DIR}/state
+    ${CMAKE_CURRENT_SOURCE_DIR}/immediate
+    ${CMAKE_CURRENT_SOURCE_DIR}/geometry
+    ${CMAKE_CURRENT_SOURCE_DIR}/textures
+    ${CMAKE_CURRENT_SOURCE_DIR}/shaders
+    ${CMAKE_CURRENT_SOURCE_DIR}/queries
+    ${CMAKE_CURRENT_SOURCE_DIR}/ui
     ${CMAKE_CURRENT_SOURCE_DIR}/text
 )
 
@@ -46,116 +46,160 @@ include_directories(SYSTEM
 # Source files
 # -------------------------------------------------------------------------
 
-set(dxrender_CORE
-    core/DXDevice.cpp
-    core/DXDeviceInfo.cpp
-    core/DXContext.cpp
-    core/DXSwapChain.cpp
-    core/DXStateCache.cpp
-    core/DXState.cpp
-    core/DXCompositionSurface.cpp
+set(dxrender_DEVICE
+    device/DXCompositionSurface.cpp
+    device/DXContext.cpp
+    device/DXDevice.cpp
+    device/DXDeviceInfo.cpp
+    device/DXSwapChain.cpp
 )
 
-set(dxrender_RESOURCES
-    resources/DXBuffer.cpp
-    resources/DXTexture.cpp
-    resources/DXCubeTexture.cpp
-    resources/DXCubeArrayTexture.cpp
-    resources/DXCubeMapFaces.cpp
-    resources/DXShader.cpp
-    resources/DXRenderTarget.cpp
-    resources/DXSampler.cpp
-    resources/DXVertexLayout.cpp
-    resources/DXUIBatch.cpp
-    resources/DXReadback.cpp
-    resources/DXRender2DUtils.cpp
-    resources/DXGpuTimer.cpp
-    resources/DXQuery.cpp
-    resources/DXOcclusionQuery.cpp
+set(dxrender_DEVICE_HEADERS
+    device/DXCompositionSurface.h
+    device/DXContext.h
+    device/DXDevice.h
+    device/DXDeviceInfo.h
+    device/DXSwapChain.h
 )
 
-# S24: the font cluster - none of these individually fit core/ (device/
-# pipeline-state plumbing) or resources/ (a GPU resource type a caller
-# creates/binds) per that split's own rule, but together they're a cohesive
-# subsystem that only sat at dxrender's root because the pre-merge llrender/
-# never had a third bucket. See project_dxrender_consolidation_design.
+set(dxrender_STATE
+    state/DXSampler.cpp
+    state/DXState.cpp
+    state/DXStateCache.cpp
+    state/DXStateScopes.cpp
+)
+
+set(dxrender_STATE_HEADERS
+    state/DXSampler.h
+    state/DXState.h
+    state/DXStateCache.h
+    state/DXStateScopes.h
+    state/DXTypes.h
+)
+
+set(dxrender_IMMEDIATE
+    immediate/DXLightState.cpp
+    immediate/DXRender.cpp
+    immediate/DXRenderImmediate.cpp
+    immediate/DXRenderMatrix.cpp
+    immediate/DXTexUnit.cpp
+)
+
+set(dxrender_IMMEDIATE_HEADERS
+    immediate/DXLightState.h
+    immediate/DXRender.h
+    immediate/DXTexUnit.h
+)
+
+set(dxrender_GEOMETRY
+    geometry/DXBuffer.cpp
+    geometry/DXRenderSphere.cpp
+    geometry/DXVertexBuffer.cpp
+    geometry/DXVertexBufferData.cpp
+    geometry/DXVertexLayout.cpp
+)
+
+set(dxrender_GEOMETRY_HEADERS
+    geometry/DXBuffer.h
+    geometry/DXRenderSphere.h
+    geometry/DXVertexBuffer.h
+    geometry/DXVertexBufferData.h
+    geometry/DXVertexLayout.h
+)
+
+set(dxrender_TEXTURES
+    textures/DXCubeArrayTexture.cpp
+    textures/DXCubeMap.cpp
+    textures/DXCubeMapFaces.cpp
+    textures/DXCubeTexture.cpp
+    textures/DXImage.cpp
+    textures/DXReadback.cpp
+    textures/DXRenderTarget.cpp
+    textures/DXTexture.cpp
+    textures/DXTextureBase.cpp
+)
+
+set(dxrender_TEXTURES_HEADERS
+    textures/DXCubeArrayTexture.h
+    textures/DXCubeMap.h
+    textures/DXCubeMapFaces.h
+    textures/DXCubeTexture.h
+    textures/DXImage.h
+    textures/DXReadback.h
+    textures/DXRenderTarget.h
+    textures/DXTexture.h
+    textures/DXTextureBase.h
+)
+
+set(dxrender_SHADERS
+    shaders/DXShader.cpp
+    shaders/DXShaderLibrary.cpp
+    shaders/DXShaderProfile.cpp
+    shaders/DXShaderProgram.cpp
+    shaders/DXShaderSource.cpp
+)
+
+set(dxrender_SHADERS_HEADERS
+    shaders/DXReservedUniforms.inl
+    shaders/DXShader.h
+    shaders/DXShaderLibrary.h
+    shaders/DXShaderProgram.h
+)
+
+set(dxrender_QUERIES
+    queries/DXGpuTimer.cpp
+    queries/DXOcclusionQuery.cpp
+    queries/DXQuery.cpp
+)
+
+set(dxrender_QUERIES_HEADERS
+    queries/DXGpuTimer.h
+    queries/DXOcclusionQuery.h
+    queries/DXQuery.h
+)
+
+set(dxrender_UI
+    ui/DXDraw2D.cpp
+    ui/DXRender2D.cpp
+    ui/DXUIBatch.cpp
+    ui/DXUIImage.cpp
+)
+
+set(dxrender_UI_HEADERS
+    ui/DXDraw2D.h
+    ui/DXRender2D.h
+    ui/DXUIBatch.h
+    ui/DXUIImage.h
+)
+
 set(dxrender_TEXT
-    text/llfontbitmapcache.cpp
-    text/llfontfreetype.cpp
-    text/llfontfreetypesvg.cpp
-    text/llfontvertexbuffer.cpp
-    text/llfontregistry.cpp
-    text/llfontdx.cpp
+    text/DXFont.cpp
+    text/DXFontBitmapCache.cpp
+    text/DXFontFreetype.cpp
+    text/DXFontFreetypeSvg.cpp
+    text/DXFontRegistry.cpp
+    text/DXFontVertexBuffer.cpp
 )
 
-# S24: absorbed from the now-retired indra/llrender/ library (root level,
-# alongside core/ and resources/ - not a llrender/ subfolder, per the move's
-# own intent: dxrender is the one truth for render components). Still
-# GL-vocabulary-named in places (llgl.cpp/llrender.cpp/LLRender/LLGL* etc.) -
-# that's a separate, later renaming effort, not part of this physical move.
-set(dxrender_LLRENDER
-    llgl.cpp
-    llhlslshader.cpp
-    lldxtexture.cpp
-    llimagedx.cpp
-    llrender.cpp
-    llrendersphere.cpp
-    llshadermgr.cpp
-    lltexturemanagerbridge.cpp
-    lluiimage.cpp
-    llvertexbuffer.cpp
-    DXCubeMap.cpp
-    DXCubeMapArray.cpp
+set(dxrender_TEXT_HEADERS
+    text/DXFont.h
+    text/DXFontBitmapCache.h
+    text/DXFontFreetype.h
+    text/DXFontFreetypeSvg.h
+    text/DXFontRegistry.h
+    text/DXFontVertexBuffer.h
 )
 
 set(dxrender_HEADER_FILES
-    core/DXDevice.h
-    core/DXDeviceInfo.h
-    core/DXContext.h
-    core/DXSwapChain.h
-    core/DXStateCache.h
-    core/DXState.h
-    core/DXTypes.h
-    core/DXCompositionSurface.h
-
-    resources/DXBuffer.h
-    resources/DXTexture.h
-    resources/DXCubeTexture.h
-    resources/DXCubeArrayTexture.h
-    resources/DXCubeMapFaces.h
-    resources/DXShader.h
-    resources/DXRenderTarget.h
-    resources/DXSampler.h
-    resources/DXVertexLayout.h
-    resources/DXUIBatch.h
-    resources/DXReadback.h
-    resources/DXRender2DUtils.h
-    resources/DXGpuTimer.h
-    resources/DXQuery.h
-    resources/DXOcclusionQuery.h
-
-    text/llfontdx.h
-    text/llfontvertexbuffer.h
-    text/llfontfreetype.h
-    text/llfontfreetypesvg.h
-    text/llfontbitmapcache.h
-    text/llfontregistry.h
-
-    llgl.h
-    llglheaders.h
-    llhlslshader.h
-    llglstates.h
-    lldxtexture.h
-    llimagedx.h
-    llrender.h
-    llrendersphere.h
-    llshadermgr.h
-    lltexturemanagerbridge.h
-    lluiimage.h
-    lluiimage.inl
-    llvertexbuffer.h
-    DXCubeMap.h
-    DXCubeMapArray.h
+    ${dxrender_DEVICE_HEADERS}
+    ${dxrender_STATE_HEADERS}
+    ${dxrender_IMMEDIATE_HEADERS}
+    ${dxrender_GEOMETRY_HEADERS}
+    ${dxrender_TEXTURES_HEADERS}
+    ${dxrender_SHADERS_HEADERS}
+    ${dxrender_QUERIES_HEADERS}
+    ${dxrender_UI_HEADERS}
+    ${dxrender_TEXT_HEADERS}
 )
 
 set_source_files_properties(${dxrender_HEADER_FILES}
@@ -163,42 +207,17 @@ set_source_files_properties(${dxrender_HEADER_FILES}
 )
 
 set(dxrender_SOURCE_FILES
-    ${dxrender_CORE}
-    ${dxrender_RESOURCES}
+    ${dxrender_DEVICE}
+    ${dxrender_STATE}
+    ${dxrender_IMMEDIATE}
+    ${dxrender_GEOMETRY}
+    ${dxrender_TEXTURES}
+    ${dxrender_SHADERS}
+    ${dxrender_QUERIES}
+    ${dxrender_UI}
     ${dxrender_TEXT}
-    ${dxrender_LLRENDER}
     ${dxrender_HEADER_FILES}
 )
-
-# -------------------------------------------------------------------------
-# Headless build (optional, mirrors LLRender)
-# -------------------------------------------------------------------------
-
-if (BUILD_HEADLESS)
-    add_library(dxrenderheadless
-        ${dxrender_SOURCE_FILES}
-    )
-
-    set_property(TARGET dxrenderheadless
-        PROPERTY COMPILE_DEFINITIONS LL_MESA=1 LL_MESA_HEADLESS=1
-    )
-
-    target_link_libraries(dxrenderheadless
-        ${LLCOMMON_LIBRARIES}
-        ${LLIMAGE_LIBRARIES}
-        ${LLMATH_LIBRARIES}
-        ${LLFILESYSTEM_LIBRARIES}
-        ${LLXML_LIBRARIES}
-        ${LLWINDOW_LIBRARIES}
-        ${FREETYPE_LIBRARIES}
-        d3d11
-        dxgi
-        d3dcompiler
-        dcomp
-    )
-
-    target_compile_options(dxrenderheadless PRIVATE "/Zc:wchar_t-")
-endif()
 
 # -------------------------------------------------------------------------
 # Main DXRender library

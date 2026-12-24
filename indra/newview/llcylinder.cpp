@@ -33,9 +33,7 @@
 #include "llmath.h"
 #include "noise.h"
 #include "v3math.h"
-#include "llvertexbuffer.h"
-#include "llgl.h"
-#include "llglheaders.h"
+#include "DXVertexBuffer.h"
 
 LLCone		gCone;
 
@@ -51,7 +49,7 @@ void LLCone::render(S32 sides)
     // backface culling. Note the first fan's hub is the origin (0,0,0), not the base
     // center - not a true flat cap, this is upstream's actual (slightly unusual but
     // proven-correct) geometry, not a cleaned-up equivalent.
-    gDX.begin(LLRender::TRIANGLE_FAN);
+    gDX.begin(DXRender::TRIANGLE_FAN);
     gDX.vertex3f(0, 0, 0);
 
     for (S32 i = 0; i < sides; i++)
@@ -65,7 +63,7 @@ void LLCone::render(S32 sides)
 
     gDX.end();
 
-    gDX.begin(LLRender::TRIANGLE_FAN);
+    gDX.begin(DXRender::TRIANGLE_FAN);
     gDX.vertex3f(0.f, 0.f, 0.5f);
     for (S32 i = 0; i < sides; i++)
     {

@@ -788,7 +788,7 @@
 	     function="BuildTool.applyToSelection"/>
     </button>
     <text
-	 text_color="LtGray_50"
+	 text_color="UiTextFaint"
 	  type="string"
 	  length="1"
 	  height="16"
@@ -803,7 +803,7 @@
 		Nothing selected.
 	</text>
 	<text
-	 text_color="LtGray_50"
+	 text_color="UiTextFaint"
 	  type="string"
 	  length="1"
 	  height="16"
@@ -819,7 +819,7 @@
     Faces selected: [FACES_STRING]
   </text>
 	<text
-	 text_color="LtGray_50"
+	 text_color="UiTextFaint"
 	  type="string"
 	  length="1"
 	  height="16"
@@ -834,7 +834,7 @@
 	  width="280">
 	</text>
     <!-- <text -->
-    <!-- text_color="LtGray_50" -->
+    <!-- text_color="UiTextFaint" -->
     <!--  type="string" -->
     <!--  length="1" -->
     <!--  height="10" -->
@@ -848,7 +848,7 @@
     <!--     Objects: [COUNT] -->
     <!-- </text> -->
     <!-- <text -->
-    <!-- text_color="LtGray_50" -->
+    <!-- text_color="UiTextFaint" -->
     <!--  type="string" -->
     <!--  length="1" -->
     <!--  follows="left|top" -->
@@ -1048,7 +1048,7 @@
             <button follows="left|top" layout="topleft" left="200" top="141" width="90" height="22"
              label="Deed"
              label_selected="Deed"
-             name="button deed"
+             name="button deed" role="danger"
              tool_tip="Deeding gives this item away with next owner permissions. Group shared objects can be deeded by a group officer."
              font="DejaVu"
              font.size="LSmall"
@@ -1153,14 +1153,14 @@ even though the user gets a free copy.
 		<panel follows="left|top" layout="topleft" left="6" top="290" width="408" height="124" background_visible="false" background_opaque="false"
          border="false"
          mouse_opaque="false"
-         bg_alpha_color="DkGray"
+         bg_alpha_color="UiSurface"
          name="perms_build"
          >
             <text follows="left|top" layout="topleft" left="8" top="2" width="392" height="16"
              type="string"
              length="1"
              word_wrap="true"
-             text_color="EmphasisColor"
+             text_color="UiTextAccent"
              name="perm_modify"
              font="DejaVu"
              font.size="LSmall" >
@@ -1214,7 +1214,7 @@ even though the user gets a free copy.
      but that's OK, this is used only for debugging. -->
             <text follows="left|top" layout="topleft" left="8" top="76" width="190" height="12"
              type="string"
-             text_color="EmphasisColor"
+             text_color="UiTextAccent"
              length="1"
              name="B:"
              font="DejaVu"
@@ -1223,7 +1223,7 @@ even though the user gets a free copy.
             </text>
             <text follows="left|top" layout="topleft" left="8" top="90" width="190" height="12"
              type="string"
-             text_color="White"
+             text_color="UiTextBright"
              length="1"
              name="O:"
              font="DejaVu"
@@ -1232,7 +1232,7 @@ even though the user gets a free copy.
             </text>
             <text follows="left|top" layout="topleft" left="8" top="104" width="190" height="12"
              type="string"
-             text_color="EmphasisColor"
+             text_color="UiTextAccent"
              length="1"
              name="G:"
              font="DejaVu"
@@ -1241,7 +1241,7 @@ even though the user gets a free copy.
             </text>
             <text follows="left|top" layout="topleft" left="206" top="76" width="190" height="12"
              type="string"
-             text_color="White"
+             text_color="UiTextBright"
              length="1"
              name="E:"
              font="DejaVu"
@@ -1250,7 +1250,7 @@ even though the user gets a free copy.
             </text>
             <text follows="left|top" layout="topleft" left="206" top="90" width="190" height="12"
              type="string"
-             text_color="EmphasisColor"
+             text_color="UiTextAccent"
              length="1"
              name="N:"
              font="DejaVu"
@@ -1259,7 +1259,7 @@ even though the user gets a free copy.
             </text>
             <text follows="left|top" layout="topleft" left="206" top="104" width="190" height="12"
              type="string"
-             text_color="White"
+             text_color="UiTextBright"
              length="1"
              name="F:"
              font="DejaVu"
@@ -1281,7 +1281,7 @@ even though the user gets a free copy.
       </text>
       <text follows="left|top" layout="topleft" left="160" top="3" width="230" height="16"
          type="string"
-         text_color="EmphasisColor"
+         text_color="UiTextAccent"
          name="pathfinding_attributes_value"
          word_wrap="false"
          font="DejaVu"
@@ -1362,7 +1362,7 @@ even though the user gets a free copy.
              max_val="512"
              min_val="-256"
              name="Pos Y"
-             text_enabled_color="EmphasisColor"
+             text_enabled_color="UiTextAccent"
              font="DejaVu"
              font.size="LSmall" />
             <spinner follows="left|top" layout="topleft" left="316" top="73" width="90" height="19" label_width="12"
@@ -1399,7 +1399,7 @@ even though the user gets a free copy.
              max_val="64"
              min_val="0.01"
              name="Scale X"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              font="DejaVu"
              font.size="LSmall" />
             <spinner follows="left|top" layout="topleft" left="222" top="97" width="90" height="19" label_width="12"
@@ -1409,7 +1409,7 @@ even though the user gets a free copy.
              max_val="64"
              min_val="0.01"
              name="Scale Y"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              font="DejaVu"
              font.size="LSmall" />
             <spinner follows="left|top" layout="topleft" left="316" top="97" width="90" height="19" label_width="12"
@@ -1419,7 +1419,7 @@ even though the user gets a free copy.
              max_val="64"
              min_val="0.01"
              name="Scale Z"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              font="DejaVu"
              font.size="LSmall" />
             <menu_button follows="left|top" layout="topleft" left="14" top="124" width="19" height="13"
@@ -1447,7 +1447,7 @@ even though the user gets a free copy.
              max_val="9999"
              min_val="-9999"
              name="Rot X"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              font="DejaVu"
              font.size="LSmall" />
             <spinner follows="left|top" layout="topleft" left="222" top="121" width="90" height="19" label_width="12"
@@ -1458,7 +1458,7 @@ even though the user gets a free copy.
              max_val="9999"
              min_val="-9999"
              name="Rot Y"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              font="DejaVu"
              font.size="LSmall" />
             <spinner follows="left|top" layout="topleft" left="316" top="121" width="90" height="19" label_width="12"
@@ -1469,7 +1469,7 @@ even though the user gets a free copy.
              max_val="9999"
              min_val="-9999"
              name="Rot Z"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              font="DejaVu"
              font.size="LSmall" />
  <!--           <text
@@ -2419,14 +2419,14 @@ even though the user gets a free copy.
         <button follows="left|top" layout="topleft" left="14" top="164" width="150" height="23"
          label="Buy Land"
          label_selected="Buy Land"
-         name="button buy land"
+         name="button buy land" role="caution"
          font="DejaVu"
          font.size="LSmall"
          pad_bottom="1" />
         <button follows="left|top" layout="topleft" left="172" top="164" width="150" height="23"
          label="Abandon Land"
          label_selected="Abandon Land"
-         name="button abandon land"
+         name="button abandon land" role="danger"
          font="DejaVu"
          font.size="LSmall"
          pad_bottom="1" />

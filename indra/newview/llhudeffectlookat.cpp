@@ -28,7 +28,7 @@
 
 #include "llhudeffectlookat.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "message.h"
 #include "llagent.h"
@@ -38,9 +38,7 @@
 #include "llviewerobjectlist.h"
 #include "llviewercontrol.h"
 #include "llvoavatarself.h"
-#include "llrendersphere.h"
 #include "llselectmgr.h"
-#include "llglheaders.h"
 #include "llxmltree.h"
 
 
@@ -534,16 +532,15 @@ void LLHUDEffectLookAt::render()
 {
     if (sDebugLookAt && mSourceObject.notNull())
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
-        //DXStateDisable gls_stencil(GL_STENCIL_TEST);
 
         LLVector3 target = mTargetPos + ((LLVOAvatar*)(LLViewerObject*)mSourceObject)->mHeadp->getWorldPosition();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
         gDX.translatef(target.mV[VX], target.mV[VY], target.mV[VZ]);
         gDX.scalef(0.3f, 0.3f, 0.3f);
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         {
             LLColor3 color = (*mAttentions)[mTargetType].mColor;
             gDX.color3f(color.mV[VRED], color.mV[VGREEN], color.mV[VBLUE]);

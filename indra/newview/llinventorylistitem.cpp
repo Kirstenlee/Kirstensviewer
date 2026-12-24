@@ -102,7 +102,7 @@ void LLPanelInventoryListItemBase::draw()
     else if (mIsFavorite && draw_star())
     {
 
-        static LLPointer<LLUIImage> fav_img = DXRender2D::getInstance()->getUIImage("Inv_Favorite_Star_Full");
+        static LLPointer<DXUIImage> fav_img = DXRender2D::getInstance()->getUIImage("Inv_Favorite_Star_Full");
         dx_draw_scaled_image(
             local_rect.getWidth() - FAVORITE_IMAGE_SIZE - FAVORITE_IMAGE_PAD, FAVORITE_IMAGE_PAD,
             FAVORITE_IMAGE_SIZE, FAVORITE_IMAGE_SIZE, fav_img->getImage());
@@ -392,7 +392,7 @@ void LLPanelInventoryListItemBase::reshapeWidgets()
     reshapeMiddleWidgets();
 }
 
-void LLPanelInventoryListItemBase::setIconImage(const LLUIImagePtr& image)
+void LLPanelInventoryListItemBase::setIconImage(const DXUIImagePtr& image)
 {
     if(image)
     {

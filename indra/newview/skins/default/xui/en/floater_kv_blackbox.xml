@@ -30,7 +30,7 @@
     label="Clear"
     layout="topleft"
     left_pad="8"
-    name="clear_btn"
+    name="clear_btn" role="caution"
     tool_tip="Forget the recorded frames and hitches (recording continues)"
     top_delta="-2"
     width="60" />
@@ -51,7 +51,7 @@
     layout="topleft"
     left_pad="10"
     name="status_text"
-    text_color="LtGray"
+    text_color="UiText"
     top_delta="3"
     width="330"
     use_ellipses="true" />
@@ -71,7 +71,7 @@
     layout="topleft"
     left="12"
     name="legend_wall"
-    text_color="White"
+    text_color="UiTextBright"
     top="222"
     width="70">
     wall
@@ -115,7 +115,7 @@
     layout="topleft"
     left_pad="4"
     name="legend_guides"
-    text_color="LtGray"
+    text_color="UiText"
     top_delta="0"
     width="270">
     guides: 60 and 30 fps, blue line = event (about the last 4 seconds)
@@ -127,7 +127,7 @@
     layout="topleft"
     left="12"
     name="summary_text"
-    text_color="White"
+    text_color="UiTextBright"
     top="242"
     use_ellipses="true"
     width="556" />
@@ -138,7 +138,7 @@
     layout="topleft"
     left="12"
     name="counters_text"
-    text_color="LtGray"
+    text_color="UiText"
     top="258"
     use_ellipses="true"
     width="556" />

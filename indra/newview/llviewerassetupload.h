@@ -62,7 +62,6 @@ public:
 
     virtual LLSD        prepareUpload();
     virtual LLSD        generatePostBody();
-    virtual void        logPreparedUpload();
     virtual LLUUID      finishUpload(LLSD &result);
 
     // return true if no further action is need

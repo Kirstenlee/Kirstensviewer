@@ -85,15 +85,6 @@ public:
 	virtual void setMinSize(U32 min_width, U32 min_height, bool enforce_immediately = true);
     virtual bool switchContext(bool fullscreen, const LLCoordScreen &size, bool enable_vsync, const LLCoordScreen * const posp = NULL) = 0;
 
-    //create a new GL context that shares a namespace with this Window's main GL context and make it current on the current thread
-    // returns a pointer to be handed back to destroySharedConext/makeContextCurrent
-    virtual void* createSharedContext() = 0;
-    //make the given context current on the current thread
-    virtual void makeContextCurrent(void* context) = 0;
-    //destroy the given context that was retrieved by createSharedContext()
-    //Must be called on the same thread that called createSharedContext()
-    virtual void destroySharedContext(void* context) = 0;
-
     virtual void toggleVSync(bool enable_vsync) = 0;
     // S24 : raises or restores the main thread's MMCSS task priority (call from the main thread)
     virtual void setMainThreadMMCSSBoost(bool high) {}
@@ -328,7 +319,6 @@ public:
 //
 // helper funcs
 //
-extern bool gDebugWindowProc;
 
 // Protocols, like "http" and "https" we support in URLs
 extern const S32 gURLProtocolWhitelistCount;

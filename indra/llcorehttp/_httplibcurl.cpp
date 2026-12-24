@@ -208,10 +208,12 @@ void HttpLibcurl::addOp(const HttpOpRequest::ptr_t &op)
 	llassert_always(mMultiHandles[op->mReqPolicy] != NULL);
 	
 	// Create standard handle
-	if (! op->prepareRequest(mService))
+	const HttpStatus prepared = op->prepareRequest(mService);
+	if (! prepared)
 	{
-		// Couldn't issue request, fail with notification
-		// *TODO:  Need failure path
+		// couldn't issue the request: deliver the failure rather than dropping the op
+		op->mStatus = prepared;
+		op->stageFromActive(mService);
 		return;
 	}
 
@@ -220,8 +222,11 @@ void HttpLibcurl::addOp(const HttpOpRequest::ptr_t &op)
 	code = curl_multi_add_handle(mMultiHandles[op->mReqPolicy], op->mCurlHandle);
 	if (CURLM_OK != code)
 	{
-		// *TODO:  Better cleanup and recovery but not much we can do here.
 		check_curl_multi_code(code);
+		mHandleCache.freeHandle(op->mCurlHandle);
+		op->mCurlHandle = NULL;
+		op->mStatus = HttpStatus(HttpStatus::EXT_CURL_MULTI, code);
+		op->stageFromActive(mService);
 		return;
 	}
 	op->mCurlActive = true;
@@ -350,6 +355,14 @@ bool HttpLibcurl::completeRequest(CURLM * multi_handle, CURL * handle, CURLcode 
 	// S24 - Simplified handle cleanup, removed useless NULL warning
 	// NULL handles here indicate internal state issues already logged elsewhere
 	// Gains: ~10-20 cycles from eliminated conditional + warning construction
+	if (handle)
+	{
+		// read while the handle is still live; visitNotifier has no handle to ask
+		curl_easy_getinfo(handle, CURLINFO_SIZE_DOWNLOAD, &op->mSizeDownload);
+		curl_easy_getinfo(handle, CURLINFO_TOTAL_TIME, &op->mTotalTime);
+		curl_easy_getinfo(handle, CURLINFO_SPEED_DOWNLOAD, &op->mSpeedDownload);
+	}
+
 	if (multi_handle && handle)
 	{
 		curl_multi_remove_handle(multi_handle, handle);

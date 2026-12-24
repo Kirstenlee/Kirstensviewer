@@ -29,7 +29,7 @@
 #include "kvlang.h"
 #include "kvuidraw.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "llagent.h"
 #include "llbuycurrencyhtml.h"
 #include "llclipboard.h"
@@ -55,18 +55,17 @@ namespace
     using namespace kvui;
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kOk(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kOk = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     // the order of the chips is LLFloaterSearch's
     const char* const kChips[] = { KVTR_NOOP("Everything"), KVTR_NOOP("People"), KVTR_NOOP("Places"), KVTR_NOOP("Groups"),
                                    KVTR_NOOP("Events"), KVTR_NOOP("Destinations"), KVTR_NOOP("Land"), KVTR_NOOP("Classifieds") };
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 
     std::string upper(const std::string& s)
     {
@@ -162,7 +161,7 @@ void KVWebFrameView::act(Action action, S32 index)
     switch (action)
     {
     case A_DISP:
-        gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     case A_BACK:    page->navigateBack(); break;
     case A_FORWARD: page->navigateForward(); break;
@@ -238,9 +237,9 @@ void KVWebFrameView::draw()
     }
 
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
@@ -253,10 +252,13 @@ void KVWebFrameView::draw()
     auto chip = [&](const LLRect& rc, const std::string& label, bool on, bool enabled, Action a, S32 index, const std::string& tip)
     {
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.85f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
-        if (!label.empty()) { addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER); }
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, accent, enabled, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.85f) : kvpalette::veil(enabled ? 0.16f : 0.08f), false);
+        }
+        if (!label.empty()) { addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER); }
         if (enabled) { mHits.push_back({ rc, a, index, tip }); }
     };
     auto widthOf = [&](const std::string& label) { return sm->getWidth(label) + 18; };
@@ -269,15 +271,15 @@ void KVWebFrameView::draw()
         if (!(control->getRect() == r)) { control->setShape(r); }
     };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
 
     // ---- the header
     S32 y = H - pad;
     {
-        addText(text, "S24 " + upper(market ? kvtr("Marketplace") : kvtr("Search")), bold, pad, y - row / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, kvui::headTitle("S24 " + upper(market ? kvtr("Marketplace") : kvtr("Search"))), bold, pad, y - row / 2, accent, DXFont::LEFT, DXFont::VCENTER);
         S32 right = W - pad;
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         chip(LLRect(right - widthOf(disp), y, right, y - row), disp, false, true, A_DISP, 0, std::string());
         right -= widthOf(disp) + 10;
         if (market && gStatusBar)
@@ -287,7 +289,7 @@ void KVWebFrameView::draw()
             right -= widthOf(buy) + 8;
             std::string amount;
             LLResMgr::getInstance()->getIntegerString(amount, gStatusBar->getBalance());
-            addText(text, "L$ " + amount, bold, right, y - row / 2, kOk, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(text, "L$ " + amount, bold, right, y - row / 2, kOk, DXFont::RIGHT, DXFont::VCENTER);
         }
         y -= row + 8;
     }
@@ -299,8 +301,8 @@ void KVWebFrameView::draw()
         auto arrow = [&](const LLRect& rc, bool left, bool enabled)
         {
             const F32 cx = (F32)(rc.mLeft + rc.mRight) / 2.f, cy = (F32)(rc.mTop + rc.mBottom) / 2.f;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.begin(DXRender::TRIANGLES);
             gDX.color4fv(enabled ? kText.mV : kMute.mV);
             gDX.vertex2f(cx + (left ? -5.f : 5.f), cy);
             gDX.vertex2f(cx + (left ? 4.f : -4.f), cy + 6.f);
@@ -335,11 +337,11 @@ void KVWebFrameView::draw()
             const LLRect where(x, y, right, y - row);
             if (where.getWidth() > 60)
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(where, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 1.f)), true);
-                dx_rect_2d(where, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
+                dx_rect_2d(where, kvpalette::veil(0.14f), false);
                 const std::string said = mTitle.empty() ? page->getCurrentNavUrl() : mTitle;
-                addText(text, fitText(sm, said, where.getWidth() - 20), sm, where.mLeft + 10, (where.mTop + where.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(text, fitText(sm, said, where.getWidth() - 20), sm, where.mLeft + 10, (where.mTop + where.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER);
             }
         }
         else
@@ -349,7 +351,7 @@ void KVWebFrameView::draw()
             right -= widthOf(label) + 4;
             const LLRect box(x, y + 1, std::max(x + 40, right), y - row - 1);
             place(searchBox(), box);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(LLRect(box.mLeft - 1, box.mTop + 1, box.mRight + 1, box.mBottom - 1), withAlpha(accent, 0.6f), false);
         }
         y -= row + 8;
@@ -380,22 +382,22 @@ void KVWebFrameView::draw()
     // ---- the page takes what is left above the footer
     const S32 foot = lh + 22;
     const LLRect frame(pad, y, W - pad, foot + 8);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(frame, withAlpha(accent, 0.45f), false);
     if (mLoading)
     {
         const F32 t = (F32)fmod(LLTimer::getElapsedSeconds().value() / 1.1, 1.0);
         const S32 w = frame.getWidth() - 2, seg = w * 2 / 5;
         const S32 x = frame.mLeft + 1 - seg + (S32)(t * (F32)(w + seg));
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(std::max(frame.mLeft + 1, x), frame.mTop - 1, std::min(frame.mRight - 1, x + seg), frame.mTop - 4), accent, true);
     }
     place(page, LLRect(frame.mLeft + 1, frame.mTop - 4, frame.mRight - 1, frame.mBottom + 1));
 
     // ---- the footer: the link under the pointer, or the state of the page
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, foot, W, foot, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, foot, W, foot, kvpalette::veil(0.10f));
         fillCircle(pad + 4.f, (F32)(foot / 2), 3.5f, mFailed ? kBad : (mLoading ? kWarn : kOk));
         S32 right = W - pad;
         if (!market)
@@ -417,7 +419,7 @@ void KVWebFrameView::draw()
                 line = kvtrf("Content ratings shown: [LIST]", { { "[LIST]", ratings } });
             }
         }
-        addText(text, fitText(sm, line, right - pad - 14), sm, pad + 14, foot / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, line, right - pad - 14), sm, pad + 14, foot / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(text);

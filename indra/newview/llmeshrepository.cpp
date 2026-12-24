@@ -39,7 +39,6 @@
 #include "llbufferstream.h"
 #include "llcallbacklist.h"
 #include "lldatapacker.h"
-#include "lldeadmantimer.h"
 #include "llfloatermodelpreview.h"
 #include "llfloaterperms.h"
 #include "llimagej2c.h"
@@ -64,7 +63,7 @@
 #include "llvovolume.h"
 #include "llworld.h"
 #include "material_codes.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llinventorymodel.h"
 #include "llfoldertype.h"
 #include "llviewerparcelmgr.h"
@@ -397,8 +396,6 @@ U32 LLMeshRepository::sCacheReads = 0;
 std::atomic<U32> LLMeshRepository::sCacheWrites = 0;
 U32 LLMeshRepository::sMaxLockHoldoffs = 0;
 
-LLDeadmanTimer LLMeshRepository::sQuiescentTimer(15.0, false);  // true -> gather cpu metrics
-
 namespace {
     // The NoOpDeletor is used when passing certain objects (generally the LLMeshUploadThread)
     // in a smart pointer below for passage into the LLCore::Http libararies.
@@ -429,12 +426,6 @@ const std::string header_lod[] =
     "high_lod"
 };
 const char * const LOG_MESH = "Mesh";
-
-// Static data and functions to measure mesh load
-// time metrics for a new region scene.
-static unsigned int metrics_teleport_start_count = 0;
-boost::signals2::connection metrics_teleport_started_signal;
-static void teleport_started();
 
 void on_new_single_inventory_upload_complete(
     LLAssetType::EType asset_type,
@@ -3347,8 +3338,6 @@ void LLMeshUploadThread::onCompleted(LLCore::HttpHandle handle, LLCore::HttpResp
 
 void LLMeshRepoThread::notifyLoadedMeshes()
 {
-    bool update_metrics(false);
-
     if (!mMutex)
     {
         return;
@@ -3378,8 +3367,6 @@ void LLMeshRepoThread::notifyLoadedMeshes()
 
     if (!mLoadedBacklog.empty())
     {
-        update_metrics = true;
-
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::microseconds(1500);
         while (!mLoadedBacklog.empty())
         {
@@ -3413,9 +3400,6 @@ void LLMeshRepoThread::notifyLoadedMeshes()
         {
             unavil_queue.swap(mUnavailableQ);
             mLoadedMutex->unlock();
-
-
-            update_metrics = true;
 
             // Process the elements free of the lock
             for (const auto& req : unavil_queue)
@@ -3485,13 +3469,6 @@ void LLMeshRepoThread::notifyLoadedMeshes()
             }
         }
     }
-
-    if (update_metrics)
-    {
-        // Ping time-to-load metrics for mesh download operations.
-        LLMeshRepository::metricsProgress(0);
-    }
-
 }
 
 S32 LLMeshRepoThread::getActualMeshLOD(const LLVolumeParams& mesh_params, S32 lod)
@@ -4239,8 +4216,6 @@ void LLMeshRepository::init()
         apr_sleep(100);
     }
 
-    metrics_teleport_started_signal = LLViewerMessage::getInstance()->setTeleportStartedCallback(teleport_started);
-
     mThread = new LLMeshRepoThread();
     mThread->start();
 }
@@ -4250,8 +4225,6 @@ void LLMeshRepository::shutdown()
     LL_INFOS(LOG_MESH) << "Shutting down mesh repository." << LL_ENDL;
     llassert(mThread != NULL);
     llassert(mThread->mSignal != NULL);
-
-    metrics_teleport_started_signal.disconnect();
 
     for (U32 i = 0; i < mUploads.size(); ++i)
     {
@@ -4300,9 +4273,6 @@ void LLMeshRepository::shutdownDecomposition()
 //called in the main thread.
 S32 LLMeshRepository::update()
 {
-    // Conditionally log a mesh metrics event
-    metricsUpdate();
-
     if(mUploadWaitList.empty())
     {
         return 0 ;
@@ -4379,9 +4349,6 @@ void LLMeshRepository::unregisterAllMeshes()
 S32 LLMeshRepository::loadMesh(LLVOVolume* vobj, const LLVolumeParams& mesh_params, S32 new_lod, S32 last_lod)
 {
     LL_RECORD_BLOCK_TIME(FTM_MESH_FETCH);
-
-    // Manage time-to-load metrics for mesh download operations.
-    metricsProgress(1);
 
     if (new_lod < 0 || new_lod >= LLVolumeLODGroup::NUM_LODS)
     {
@@ -4870,8 +4837,8 @@ void LLMeshRepository::notifyMeshUnavailable(const LLVolumeParams& mesh_params, 
                 if (obj_volume &&
                     obj_volume->getDetail() == detail &&
                     obj_volume->getParams() == mesh_params)
-                { //should force volume to find most appropriate LOD
-                    vobj->setVolume(obj_volume->getParams(), volume_lod);
+                {
+                	vobj->onMeshLODUnavailable(mesh_params, volume_lod);
                 }
             }
         }
@@ -4978,22 +4945,6 @@ LLModel::Decomposition* LLMeshRepository::getDecomposition(const LLUUID& mesh_id
     }
 
     return ret;
-}
-
-void LLMeshRepository::buildHull(const LLVolumeParams& params, S32 detail)
-{
-    LLVolume* volume = LLPrimitive::sVolumeManager->refVolume(params, detail);
-
-    if (!volume->mHullPoints)
-    {
-        //all default params
-        //execute first stage
-        //set simplify mode to retain
-        //set retain percentage to zero
-        //run second stage
-    }
-
-    LLPrimitive::sVolumeManager->unrefVolume(volume);
 }
 
 bool LLMeshRepository::hasPhysicsShape(const LLUUID& mesh_id)
@@ -6086,66 +6037,6 @@ bool LLMeshRepository::meshRezEnabled()
     static LLCachedControl<bool> mesh_enabled(gSavedSettings, "MeshEnabled");
     return mesh_enabled;
 }
-
-// Threading:  main thread only
-// static
-void LLMeshRepository::metricsStart()
-{
-    ++metrics_teleport_start_count;
-    sQuiescentTimer.start(0);
-}
-
-// Threading:  main thread only
-// static
-void LLMeshRepository::metricsStop()
-{
-    sQuiescentTimer.stop(0);
-}
-
-// Threading:  main thread only
-// static
-void LLMeshRepository::metricsProgress(unsigned int this_count)
-{
-    static bool first_start(true);
-
-    if (first_start)
-    {
-        metricsStart();
-        first_start = false;
-    }
-    sQuiescentTimer.ringBell(0, this_count);
-}
-
-// Threading:  main thread only
-// static
-void LLMeshRepository::metricsUpdate()
-{
-    F64 started, stopped;
-    U64 total_count(U64L(0)), user_cpu(U64L(0)), sys_cpu(U64L(0));
-
-    if (sQuiescentTimer.isExpired(0, started, stopped, total_count, user_cpu, sys_cpu))
-    {
-        LLSD metrics;
-
-        metrics["reason"] = "Mesh Download Quiescent";
-        metrics["scope"] = metrics_teleport_start_count > 1 ? "Teleport" : "Login";
-        metrics["start"] = started;
-        metrics["stop"] = stopped;
-        metrics["fetches"] = LLSD::Integer(total_count);
-        metrics["teleports"] = LLSD::Integer(metrics_teleport_start_count);
-        metrics["user_cpu"] = double(user_cpu) / 1.0e6;
-        metrics["sys_cpu"] = double(sys_cpu) / 1.0e6;
-        LL_INFOS(LOG_MESH) << "EventMarker " << metrics << LL_ENDL;
-    }
-}
-
-// Threading:  main thread only
-// static
-void teleport_started()
-{
-    LLMeshRepository::metricsStart();
-}
-
 
 void on_new_single_inventory_upload_complete(
     LLAssetType::EType asset_type,

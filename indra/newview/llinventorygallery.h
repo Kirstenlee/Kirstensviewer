@@ -322,7 +322,7 @@ public:
     void onFocusLost();
     void onFocusReceived();
 
-    LLFontDX* getTextFont();
+    DXFont* getTextFont();
 
     void setItemName(std::string name);
     bool isSelected() { return mSelected; }

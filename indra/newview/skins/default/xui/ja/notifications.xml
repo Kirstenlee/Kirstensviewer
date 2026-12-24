@@ -874,9 +874,6 @@ L$が不足しているので、このグループに参加することができ
 	<notification name="ChangeDeferredDebugSetting">
 		デバッグ設定の変更は、[APP_NAME]再起動後に反映されます。
 	</notification>
-	<notification name="ChangeSkin">
-		新しいスキンは、[APP_NAME]再起動後に表示されます。
-	</notification>
 	<notification name="ChangeLanguage">
 		言語の変更は、[APP_NAME]再起動後に反映されます。
 	</notification>
@@ -6694,10 +6691,9 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 「[LIST_NAME]」には[MAP_SIZE]件の項目があります。
 
 このリストを削除してもよろしいですか？
-<form name="form"><button name="DeleteList" text="削除" /><button name="Cancel" text="キャンセル" /></form></notification><notification name="SaveUIHueProfileAs" label="UIの色相プロファイルを保存">現在のUI色相スライダーの値をカラープロファイルとして保存:<form name="form"><button name="OK" text="ＯＫ" /><button name="Cancel" text="キャンセル" /></form></notification><notification name="RenameItem" label="選択したアイテムの名前変更">
 次の新しい名前を指定してください:
 [NAME]
-<form name="form"><button name="OK" text="ＯＫ" /><button name="Cancel" text="キャンセル" /></form></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="ＯＫ" /><button name="Cancel" text="キャンセル" /><button name="DeleteList" text="削除" /></form></notification><notification name="LoginPacketNeverReceivedNoTP">
 接続できません。インターネット接続か[SECOND_LIFE_GRID]に問題がある可能性があります。
 
 インターネット接続を確認して数分後にもう一度試すか、「ヘルプ」をクリックして[SUPPORT_SITE]をご覧ください。
@@ -6923,4 +6919,7 @@ RAMキャッシュの設定は、ビューワの再起動後に有効になり�
 準備ができたらログインを押してください。
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameItem" label="選択したアイテムの名前を変更">
+新しい名前を入力してください：
+[NAME]
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="キャンセル" /></form></notification></notifications>

@@ -30,9 +30,8 @@
 
 #include "llavatarnamecache.h"
 #include "llcoord.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llframetimer.h"
-#include "llgl.h"
 #include "llhost.h"
 #include "llnotificationsutil.h"
 #include "llregionflags.h"
@@ -1329,10 +1328,7 @@ void terrain_download_done(void** data, S32 status, LLExtStat ext_status)
 }
 
 
-void test_callback(const LLTSCode status)
-{
-    LL_INFOS() << "Test transfer callback returned!" << LL_ENDL;
-}
+// [S24] test_callback() removed: it only fed LL_INFOS, which is compiled out.
 
 
 void LLPanelRequestTools::sendRequest(const LLHost& host)

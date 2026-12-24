@@ -315,7 +315,7 @@
              layout="topleft"
              left_pad="2"
              right="-154"
-             name="Deed..."
+             name="Deed..." role="danger"
              tool_tip="You may only deed land if you are an officer in the selected group."
              top_delta="-2"
              width="90" />
@@ -510,7 +510,7 @@
              layout="topleft"
              left_delta="52"
 			 top_pad="5"
-             name="Buy Land..."
+             name="Buy Land..." role="caution"
              width="130" />
 			<button
              enabled="false"
@@ -540,7 +540,7 @@
              label="Buy For Group"
              layout="topleft"
              right="-154"
-             name="Buy For Group..."
+             name="Buy For Group..." role="caution"
              top_delta="0"
              width="180" />
             <button
@@ -550,7 +550,7 @@
              label="Buy Pass"
              layout="topleft"
              left_delta="-135"
-             name="Buy Pass..."
+             name="Buy Pass..." role="caution"
              tool_tip="A pass gives you temporary access to this land."
              top_delta="0"
              width="130" />
@@ -560,7 +560,7 @@
              label="Abandon Land"
              layout="topleft"
              right="-154"
-             name="Abandon Land..."
+             name="Abandon Land..." role="danger"
              top_pad="-47"
              width="180" />
             <button
@@ -569,7 +569,7 @@
              label="Reclaim Land"
              layout="topleft"
              left_delta="0"
-             name="Reclaim Land..."
+             name="Reclaim Land..." role="danger"
              top_delta="-25"
              width="180" />
         </panel>
@@ -952,7 +952,7 @@
              height="23"
              label="Return"
              layout="topleft"
-             name="ReturnOwner..."
+             name="ReturnOwner..." role="danger"
              right="-154"
              tool_tip="Return objects to their owners."
              width="119"
@@ -1000,7 +1000,7 @@
              height="23"
              label="Return"
              layout="topleft"
-             name="ReturnGroup..."
+             name="ReturnGroup..." role="danger"
              right="-154"
              tool_tip="Return objects to their owners."
              width="119"
@@ -1048,7 +1048,7 @@
              height="23"
              label="Return"
              layout="topleft"
-             name="ReturnOther..."
+             name="ReturnOther..." role="danger"
              right="-154"
              tool_tip="Return objects to their owners."
              width="119"
@@ -1132,7 +1132,7 @@
              label="Return Objects"
              layout="topleft"
              left_pad="6"
-             name="Return objects..."
+             name="Return objects..." role="danger"
              top_delta="0"
              right="-10"
              width="164" />
@@ -1222,7 +1222,7 @@ Only large parcels can be listed in search.
              type="string"
              length="1"
              follows="left|top"
-             text_color="White"
+             text_color="UiTextBright"
              height="16"
              layout="topleft"
              left="10"
@@ -1453,7 +1453,7 @@ Only large parcels can be listed in search.
              layout="topleft"
              left="20"
              name="Snapshot:"
-             text_color="White"
+             text_color="UiTextBright"
              top="225"
              width="200">
                 Snapshot:
@@ -1472,7 +1472,7 @@ Only large parcels can be listed in search.
              type="string"
              length="1"
              follows="left|top"
-             text_color="LtGray"
+             text_color="UiText"
              text_readonly_color="LabelDisabledColor"
              height="32"
              layout="topleft"
@@ -1500,7 +1500,7 @@ Only large parcels can be listed in search.
              layout="topleft"
              left="255"
              top="282"
-             text_color="White"
+             text_color="UiTextBright"
              name="landing_point"
              word_wrap="true"
              width="200">
@@ -1530,7 +1530,7 @@ Only large parcels can be listed in search.
             <text
              type="string"
              length="1"
-             text_color="White"
+             text_color="UiTextBright"
              follows="left|top"
              height="16"
              layout="topleft"

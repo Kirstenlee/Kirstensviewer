@@ -29,7 +29,7 @@
 
 #include "llf32uictrl.h"
 #include "v4color.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 class LLSlider : public LLF32UICtrl
 {
@@ -41,7 +41,7 @@ public:
         Optional<LLUIColor> thumb_outline_color,
                             thumb_center_color;
 
-        Optional<LLUIImage*>    thumb_image,
+        Optional<DXUIImage*>    thumb_image,
                                 thumb_image_pressed,
                                 thumb_image_disabled,
                                 track_image_horizontal,
@@ -86,14 +86,15 @@ private:
     bool            mVolumeSlider;
     S32             mMouseOffset;
     LLRect          mDragStartThumbRect;
+    F32             mLit{ 0.f };    // [S24] the drawn knob's ease towards lit
 
-    LLPointer<LLUIImage>    mThumbImage;
-    LLPointer<LLUIImage>    mThumbImagePressed;
-    LLPointer<LLUIImage>    mThumbImageDisabled;
-    LLPointer<LLUIImage>    mTrackImageHorizontal;
-    LLPointer<LLUIImage>    mTrackImageVertical;
-    LLPointer<LLUIImage>    mTrackHighlightHorizontalImage;
-    LLPointer<LLUIImage>    mTrackHighlightVerticalImage;
+    LLPointer<DXUIImage>    mThumbImage;
+    LLPointer<DXUIImage>    mThumbImagePressed;
+    LLPointer<DXUIImage>    mThumbImageDisabled;
+    LLPointer<DXUIImage>    mTrackImageHorizontal;
+    LLPointer<DXUIImage>    mTrackImageVertical;
+    LLPointer<DXUIImage>    mTrackHighlightHorizontalImage;
+    LLPointer<DXUIImage>    mTrackHighlightVerticalImage;
 
     const EOrientation  mOrientation;
 

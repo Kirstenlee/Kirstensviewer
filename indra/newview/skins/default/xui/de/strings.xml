@@ -5445,7 +5445,7 @@ Setzen Sie den Editorpfad in Anführungszeichen
 		Ziele
 	</string>
 	<string name="Command_Environments_Label">
-		Meine Umgebungen
+		Umgebung
 	</string>
 	<string name="Command_Facebook_Label">
 		Facebook
@@ -5541,7 +5541,7 @@ Setzen Sie den Editorpfad in Anführungszeichen
 		Ziele von Interesse
 	</string>
 	<string name="Command_Environments_Tooltip">
-		Meine Umgebungen
+		Umgebung
 	</string>
 	<string name="Command_Facebook_Tooltip">
 		Auf Facebook posten

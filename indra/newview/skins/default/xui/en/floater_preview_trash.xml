@@ -22,8 +22,8 @@
       layout="topleft"
       top="18" left="7" height="280" width="296"
       top_pad="0"
-      bg_opaque_color="DkGray2"
-      bg_alpha_color="DkGray2"
+      bg_opaque_color="UiSurfaceAlt"
+      bg_alpha_color="UiSurfaceAlt"
       background_visible="true"
       border="false"
       bevel_style="none"
@@ -68,7 +68,7 @@
               label="Empty Trash"
               layout="topleft"
               left="30"
-              name="empty_btn"
+              name="empty_btn" role="danger"
               top="0"
               width="120" />
     </layout_panel>

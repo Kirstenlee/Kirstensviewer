@@ -28,12 +28,11 @@
 
 #include "llspinctrl.h"
 
-#include "llgl.h"
 #include "llui.h"
 #include "lluiconstants.h"
 
 #include "llstring.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllineeditor.h"
 #include "llbutton.h"
 #include "lltextbox.h"

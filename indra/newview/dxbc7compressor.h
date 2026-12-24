@@ -1,5 +1,35 @@
+/**
+ * @file dxbc7compressor.h
+ * @brief OpenCL BC7 texture compressor
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 #pragma once
 #include <cstdint>
+
+#ifndef CL_TARGET_OPENCL_VERSION
+#define CL_TARGET_OPENCL_VERSION 300
+#endif
+#include <CL/cl.h>
 #include <vector>
 
 // S24: real-time BC7 encoder, mode 6 only (single subset, full 8-bit RGBA
@@ -10,7 +40,7 @@
 // kernel cache (see KVOpenCL::getComputeQueue()/getContext()).
 //
 // Lives in newview/, not dxrender/, despite producing DXGI-BC7-ready bytes
-// consumed by dxrender/resources/DXTexture.cpp - dxrender is a lower-level
+// consumed by dxrender/textures/DXTexture.cpp - dxrender is a lower-level
 // library newview links AGAINST (newview -> dxrender, never the reverse),
 // and dxrender's own CMakeLists.txt does not link OpenCL at all (only
 // newview/CMakeLists.txt does, via cmake/OpenCL.cmake, for kvopencl.cpp/
@@ -21,7 +51,7 @@
 // already does today regardless of where those bytes came from.
 //
 // This class does no D3D11 work itself and touches no LLViewerFetchedTexture/
-// LLImageDX state - it is a pure CPU-buffer-in, compressed-bytes-out compute
+// DXImage state - it is a pure CPU-buffer-in, compressed-bytes-out compute
 // utility. Safe to call from any single thread once `gCL` has been
 // initialized (see encodeMip()'s own comment) - callers on a background
 // thread should use the dedicated compute queue/kernel this class owns, not
@@ -64,6 +94,11 @@ public:
     // an error to surface to the user; this feature is a pure VRAM
     // optimization; correctness/availability must never depend on it.
     static CompressedMip encodeMip(const uint8_t* rgba8, int width, int height);
+
+    // [S24] same encode, reading the RGBA8 texels straight from device memory: `src` holds width*height*4 bytes
+    // starting at `srcOffset` (the offset must be aligned for sub-buffers; KVJ2KGpu's mips are). No CPU copy, no
+    // upload. width and height must be multiples of 4 (no padding is done here). Empty result on any failure.
+    static CompressedMip encodeMipFromBuffer(cl_mem src, size_t srcOffset, int width, int height);
 
 private:
     static bool ensureKernel();

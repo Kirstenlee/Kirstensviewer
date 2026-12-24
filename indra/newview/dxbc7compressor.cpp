@@ -1,3 +1,28 @@
+/**
+ * @file dxbc7compressor.cpp
+ * @brief OpenCL BC7 texture compressor
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 #include "llviewerprecompiledheaders.h"
 
 #include "dxbc7compressor.h"
@@ -404,5 +429,74 @@ DXBC7Compressor::CompressedMip DXBC7Compressor::encodeMip(const uint8_t* rgba8, 
     clReleaseMemObject(srcBuf);
     clReleaseMemObject(dstBuf);
 
+    return result;
+}
+
+// [S24] encodeMip() for pixels that are already in device memory (the GPU JPEG 2000 decode); same kernel, same output
+DXBC7Compressor::CompressedMip DXBC7Compressor::encodeMipFromBuffer(cl_mem src, size_t srcOffset, int width, int height)
+{
+    CompressedMip result;
+    result.width = width;
+    result.height = height;
+    result.blockWidth = width;
+    result.blockHeight = height;
+
+    if (!src || width <= 0 || height <= 0 || (width & 3) || (height & 3) || !ensureKernel())
+    {
+        return result;
+    }
+
+    cl_context ctx = gCL.getContext();
+    cl_command_queue cq = gCL.getComputeQueue();
+    if (!ctx || !cq)
+    {
+        return result;
+    }
+
+    const size_t srcBytes = (size_t)width * height * 4;
+    const size_t dstBytes = (size_t)(width / 4) * (height / 4) * 16;
+
+    cl_int err = CL_SUCCESS;
+    cl_buffer_region region = { srcOffset, srcBytes };
+    cl_mem srcBuf = clCreateSubBuffer(src, CL_MEM_READ_ONLY, CL_BUFFER_CREATE_TYPE_REGION, &region, &err);
+    if (!srcBuf || err != CL_SUCCESS)
+    {
+        return result;
+    }
+    cl_mem dstBuf = clCreateBuffer(ctx, CL_MEM_WRITE_ONLY, dstBytes, nullptr, &err);
+    if (!dstBuf || err != CL_SUCCESS)
+    {
+        clReleaseMemObject(srcBuf);
+        return result;
+    }
+
+    bool ok = false;
+    {
+        // see sKernelMutex: the args and the enqueue are one unit
+        std::lock_guard<std::mutex> lock(sKernelMutex);
+        err = CL_SUCCESS;
+        err |= clSetKernelArg(sKernel, 0, sizeof(cl_mem), &srcBuf);
+        err |= clSetKernelArg(sKernel, 1, sizeof(cl_mem), &dstBuf);
+        err |= clSetKernelArg(sKernel, 2, sizeof(int), &width);
+        err |= clSetKernelArg(sKernel, 3, sizeof(int), &height);
+        if (err == CL_SUCCESS)
+        {
+            size_t global[2] = { (size_t)(width / 4), (size_t)(height / 4) };
+            ok = clEnqueueNDRangeKernel(cq, sKernel, 2, nullptr, global, nullptr, 0, nullptr, nullptr) == CL_SUCCESS;
+        }
+    }
+
+    if (ok)
+    {
+        result.bytes.resize(dstBytes);
+        ok = clEnqueueReadBuffer(cq, dstBuf, CL_TRUE, 0, dstBytes, result.bytes.data(), 0, nullptr, nullptr) == CL_SUCCESS;
+        if (!ok)
+        {
+            result.bytes.clear();
+        }
+    }
+
+    clReleaseMemObject(srcBuf);
+    clReleaseMemObject(dstBuf);
     return result;
 }

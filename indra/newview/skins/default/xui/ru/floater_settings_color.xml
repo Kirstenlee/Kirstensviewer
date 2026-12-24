@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="settings_color" title="НАСТРОЙКИ ЦВЕТОВ"><filter_editor name="filter_input" label="Введите текст поиска" /><scroll_list name="setting_list"><scroll_list.columns name="color" label="Цвет" /></scroll_list><spinner name="alpha_spinner" label="Альфа" /><button name="default_btn" label="По умолчанию" /><text name="color_name_txt">Название цвета</text><check_box name="hide_default" label="Показывать только измененные цвета" /></floater>

@@ -27,7 +27,7 @@
    left_pad="12"
    top_delta="2"
    name="multi_folder_txt"
-   text_color="White"
+   text_color="UiTextBright"
    width="300">
    Double-click on folder in multi-folder view:
  </text>
@@ -43,7 +43,7 @@
      <radio_item
       height="18"
       label="Expands &amp; collapses folder"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       follows="left|top"
       layout="topleft"
       name="0"
@@ -52,7 +52,7 @@
       height="18"
       follows="left|top"
       label="Opens a new window"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       left_delta="0"
       name="1"
@@ -62,7 +62,7 @@
       height="18"
       follows="left|top"
       label="Switches view"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       left_delta="0"
       name="2"
@@ -88,7 +88,7 @@
    left_pad="12"
    top_delta="2"
    name="single_folder_txt"
-   text_color="White"
+   text_color="UiTextBright"
    width="300">
    Double-click on folder in single-folder view:
  </text>
@@ -104,7 +104,7 @@
      <radio_item
       height="18"
       label="Stays in current window"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       follows="left|top"
       layout="topleft"
       name="false"
@@ -113,7 +113,7 @@
       height="18"
       follows="left|top"
       label="Opens a new window"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       left_delta="0"
       name="true"
@@ -138,7 +138,7 @@
    layout="topleft"
    left_pad="13"
    name="find_original_txt"
-   text_color="White"
+   text_color="UiTextBright"
    top_delta="1"
    width="310">
    Clicking on "Show in inventory" or "Find original"
@@ -155,7 +155,7 @@
      <radio_item
       height="18"
       label="Shows item in main inventory window"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       follows="left|top"
       layout="topleft"
       name="false"
@@ -164,7 +164,7 @@
       height="18"
       follows="left|top"
       label="Opens a new single-folder window"
-      label_text.text_color="White"
+      label_text.text_color="UiTextBright"
       layout="topleft"
       left_delta="0"
       name="true"
@@ -190,7 +190,7 @@
    left_pad="12"
    top_delta="2"
    name="favorites_txt"
-   text_color="White"
+   text_color="UiTextBright"
    width="300">
    Favorites
   </text>
@@ -204,7 +204,7 @@
    height="18"
    label="Star on favorite items"
    name="favorite_star"
-   label_text.text_color="White"
+   label_text.text_color="UiTextBright"
    initial_value="false"/>
   <check_box
    control_name="InventoryFavoritesUseHollowStar"
@@ -216,7 +216,7 @@
    height="18"
    label="Star on folders containing a favorite"
    name="favorite_hollow_star"
-   label_text.text_color="White"
+   label_text.text_color="UiTextBright"
    initial_value="false"/>
   <check_box
    control_name="InventoryFavoritesColorText"
@@ -228,7 +228,7 @@
    height="18"
    label="Colored text"
    name="favorites_color"
-   label_text.text_color="White"
+   label_text.text_color="UiTextBright"
    initial_value="false"/>
   <color_swatch
    can_apply_immediately="true"
@@ -266,7 +266,7 @@
    left_pad="12"
    top_delta="2"
    name="avatar_attachment_action"
-   text_color="White"
+   text_color="UiTextBright"
    width="380">
    Pressing enter or double clicking on an avatar attachment
   </text>

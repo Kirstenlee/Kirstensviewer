@@ -33,6 +33,8 @@
 #include "lltrace.h"
 #include "lluuid.h"
 
+#include <memory>
+
 constexpr S32 MIN_IMAGE_MIP =  2; // 4x4, only used for expand/contract power of 2
 constexpr S32 MAX_IMAGE_MIP = 12; // 4096x4096
 
@@ -131,7 +133,6 @@ public:
 		TYPE_AVATAR_BAKE = 1,
 	};
 
-	virtual void dump();
 	virtual void sanityCheck();
 
 	U16 getWidth() const		{ return mWidth; }
@@ -224,6 +225,21 @@ public:
                      const U8 *data, U32 stride = 0, bool reverse_y = false);
 
     void clear(U8 r=0, U8 g=0, U8 b=0, U8 a=255);
+
+    // S24 : an opaque handle to the GPU copy of this image's pixels (the decoded mips still in OpenCL memory), set
+    // by the GPU JPEG 2000 decoder so BC7 can compress from it without a CPU copy. Dropped by every change to the
+    // pixels or the size, so a handle that is still here always describes exactly these pixels.
+    void setGpuSource(std::shared_ptr<void> source) { mGpuSource = std::move(source); }
+    const std::shared_ptr<void>& getGpuSource() const { return mGpuSource; }
+
+    // S24 : true when these pixels were decoded on the GPU (texture console); unlike the handle, this survives edits
+    void setFromGpu(bool v) { mFromGpu = v; }
+    bool isFromGpu() const { return mFromGpu; }
+
+private:
+    std::shared_ptr<void> mGpuSource;
+    bool mFromGpu = false;
+public:
 
     void verticalFlip();
 
@@ -339,7 +355,6 @@ public:
     /*virtual*/ U8* allocateData(S32 size = -1);
     /*virtual*/ U8* reallocateData(S32 size);
 
-    /*virtual*/ void dump();
     /*virtual*/ void sanityCheck();
 
     // New methods

@@ -30,7 +30,7 @@
       left_pad="5"
       right="-164"
       name="last_interaction_time_textbox"
-      text_color="LtGray_50"
+      text_color="UiTextFaint"
       value="0s"
       visible="false" 
       width="35" />

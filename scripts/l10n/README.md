@@ -3,7 +3,7 @@
 These keep the viewer's translations complete and safe. Run them from the S24 folder with Python 3.
 On Windows set `PYTHONUTF8=1` first.
 
-Languages: `da de es fr it ja pl pt ru tr zh`
+Languages: `da de es fr it ja nl pl pt ru tr zh`
 
 ## Before every release
 

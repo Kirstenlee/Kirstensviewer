@@ -28,13 +28,13 @@
 
 #include "kvdeal.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvpickers.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
 #include "llfloater.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lliconctrl.h"
 #include "llpanel.h"
 #include "lltextbox.h"
@@ -78,7 +78,7 @@ namespace
 
     void frame(const LLRect& rc, const LLColor4& fill, const LLColor4& edge)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
         dx_rect_2d(rc, edge, false);
     }
@@ -86,7 +86,7 @@ namespace
     void plainFrame(const LLView* ground, const views_t& views)
     {
         LLRect rc;
-        if (around(ground, views, false, rc)) { frame(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), LLColor4(1.f, 1.f, 1.f, 0.13f)); }
+        if (around(ground, views, false, rc)) { frame(rc, kvpalette::veil(0.025f), kvpalette::veil(0.13f)); }
     }
 
     // the left column of the buy window: fixed sides, whatever the controls in it measure
@@ -97,7 +97,7 @@ namespace
         rc.mLeft = 12;
         rc.mRight = 432;
         rc.mBottom = std::max(rc.mBottom, floor);
-        frame(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), LLColor4(1.f, 1.f, 1.f, 0.13f));
+        frame(rc, kvpalette::veil(0.025f), kvpalette::veil(0.13f));
     }
 
     void faces(KVPickView* ground, LLView* root, std::initializer_list<const char*> names, KVPickView::EFace style)
@@ -161,11 +161,11 @@ void kvdeal::dressBuy(LLFloater* floater)
             const LLRect at = icon->getRect();
             const F32 x = (F32)at.mLeft + 34.f, y = (F32)at.mTop - 24.f;
             const LLColor4 ring = error ? LLColor4(1.f, 0.824f, 0.122f, 1.f) : accent;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillCircle(x, y, 17.f, ring, 28);
             fillCircle(x, y, 15.f, kvtheme::themed(LLColor4(0.016f, 0.027f, 0.047f, 1.f)), 28);
-            addText(text, error ? std::string("!") : llformat("%d", ++number), LLFontDX::getFontSansSerifBig(), (S32)x, (S32)y, ring,
-                    LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(text, error ? std::string("!") : llformat("%d", ++number), DXFont::getFontSansSerifBig(), (S32)x, (S32)y, ring,
+                    DXFont::HCENTER, DXFont::VCENTER);
         }
         flushText(text);
     });

@@ -1,6 +1,6 @@
 /**
  * @file llkvtheme.h
- * @brief The S24 DISP accent colour, for the llui widgets that draw in the S24 style
+ * @brief The S24 accent colour, for the llui widgets that draw in the S24 style
  *
  * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
  *
@@ -26,28 +26,18 @@
 #ifndef LL_LLKVTHEME_H
 #define LL_LLKVTHEME_H
 
+#include "kvbuttonpaint.h"
 #include "llcontrol.h"
 #include "llui.h"
-#include "lluicolortable.h"
 #include "v4color.h"
 
-// the first colour of the DISP scheme (KVPrefsTheme); the same table as kvui::themeColors in the viewer
+// [S24] the theme's accent (Match Skin: the skin's emphasis colour), as windows on Auto use
 inline LLColor4 ll_kv_accent()
 {
-    const S32 index = LLUI::getInstance()->mSettingGroups["config"]->getS32("KVPrefsTheme");
-    switch (index)
-    {
-    case 1: return LLColor4(1.f, 0.706f, 0.329f, 1.f);
-    case 2: return LLColor4(0.31f, 0.89f, 0.64f, 1.f);
-    case 3: return LLColor4(1.f, 0.478f, 0.722f, 1.f);
-    case 4: return LLColor4(0.80f, 0.84f, 0.89f, 1.f);
-    default:
-    {
-        LLColor4 a = LLUIColorTable::instance().getColor("EmphasisColor").get();
-        a.mV[3] = 1.f;
-        return a;
-    }
-    }
+    LLColor4 accent, ground;
+    kvbutton::theme(accent, ground);
+    accent.mV[3] = 1.f;
+    return accent;
 }
 
 // true in the S24 Inventory mode (KVInventoryNew): popup menus and the Inventory scroll bars draw in the S24 style

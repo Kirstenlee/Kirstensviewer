@@ -469,39 +469,151 @@
   <word en="Home will come here" to="Accueil mènera ici" />
   <word en="Click a destination, then Teleport on its page." to="Cliquez sur une destination, puis sur Teleport sur sa page." />
   <word en="No answer from the guide." to="Aucune réponse du guide." />
-  <word en="SKIES" to="CIELS" />
-  <word en="WATER" to="EAU" />
-  <word en="DAYS" to="JOURS" />
   <word en="sky" to="ciel" />
   <word en="water" to="eau" />
   <word en="day" to="jour" />
+  <word en="Water" to="Eau" />
+  <word en="Ground" to="Sol" />
+  <word en="Sky 2" to="Ciel 2" />
+  <word en="Sky 3" to="Ciel 3" />
+  <word en="Sky 4" to="Ciel 4" />
+  <word en="Sun height" to="Hauteur du soleil" />
+  <word en="Sun direction" to="Direction du soleil" />
+  <word en="Moon height" to="Hauteur de la lune" />
+  <word en="Moon direction" to="Direction de la lune" />
+  <word en="Brightness" to="Luminosité" />
+  <word en="HDR ambiance" to="Ambiance HDR" />
+  <word en="Haze horizon" to="Brume à l'horizon" />
+  <word en="Haze density" to="Densité de brume" />
+  <word en="Moisture" to="Humidité" />
+  <word en="Droplet radius" to="Rayon des gouttes" />
+  <word en="Ice level" to="Niveau de glace" />
+  <word en="Density multiplier" to="Multiplic. de densité" />
+  <word en="Distance multiplier" to="Multiplic. de distance" />
+  <word en="Max altitude" to="Altitude max." />
+  <word en="Coverage" to="Couverture" />
+  <word en="Variance" to="Variance" />
+  <word en="Scroll X" to="Défilement X" />
+  <word en="Scroll Y" to="Défilement Y" />
+  <word en="Density X" to="Densité X" />
+  <word en="Density Y" to="Densité Y" />
+  <word en="Density depth" to="Profondeur densité" />
+  <word en="Detail X" to="Détail X" />
+  <word en="Detail Y" to="Détail Y" />
+  <word en="Detail depth" to="Profondeur détail" />
+  <word en="Sun size" to="Taille du soleil" />
+  <word en="Moon size" to="Taille de la lune" />
+  <word en="Moon brightness" to="Éclat de la lune" />
+  <word en="Stars" to="Étoiles" />
+  <word en="Glow size" to="Taille du halo" />
+  <word en="Glow focus" to="Focalisation du halo" />
+  <word en="Fog density" to="Densité du brouillard" />
+  <word en="Underwater modifier" to="Modif. sous l'eau" />
+  <word en="Large waves X" to="Grandes vagues X" />
+  <word en="Large waves Y" to="Grandes vagues Y" />
+  <word en="Small waves X" to="Petites vagues X" />
+  <word en="Small waves Y" to="Petites vagues Y" />
+  <word en="Wavelet scale X" to="Échelle ondelettes X" />
+  <word en="Wavelet scale Y" to="Échelle ondelettes Y" />
+  <word en="Wavelet scale Z" to="Échelle ondelettes Z" />
+  <word en="Fresnel scale" to="Échelle de Fresnel" />
+  <word en="Fresnel offset" to="Décalage de Fresnel" />
+  <word en="Refraction above" to="Réfraction au-dessus" />
+  <word en="Refraction below" to="Réfraction en dessous" />
+  <word en="Blur" to="Flou" />
+  <word en="What you see now" to="Ce que vous voyez" />
+  <word en="That item could not be loaded." to="Impossible de charger cet objet." />
+  <word en="That file is not an environment, or it is damaged." to="Ce fichier n'est pas un environnement, ou il est endommagé." />
+  <word en="That file could not be converted." to="Impossible de convertir ce fichier." />
+  <word en="Move [NAME] to the trash?" to="Placer [NAME] dans la corbeille ?" />
+  <word en="Remove [NAME] from your files?" to="Retirer [NAME] de vos fichiers ?" />
+  <word en="Exported." to="Exporté." />
+  <word en="The file could not be written." to="Impossible d'écrire le fichier." />
+  <word en="New sky" to="Nouveau ciel" />
+  <word en="New water" to="Nouvelle eau" />
+  <word en="New day cycle" to="Nouveau cycle du jour" />
   <word en="That preset could not be read." to="Ce préréglage n'a pas pu être lu." />
-  <word en="ENVIRONMENTS" to="ENVIRONNEMENTS" />
-  <word en="MY INVENTORY" to="MON INVENTAIRE" />
-  <word en="WINDLIGHT PRESETS" to="PRÉRÉGLAGES WINDLIGHT" />
-  <word en="A restriction is stopping environment changes. You can browse, but not apply." to="Une restriction empêche de changer l'environnement. Vous pouvez parcourir, mais pas appliquer." />
-  <word en="No presets were found." to="Aucun préréglage trouvé." />
-  <word en="Nothing matches." to="Aucun résultat." />
-  <word en="SHOW ALL FOLDERS" to="TOUS LES DOSSIERS" />
-  <word en="PREVIEW AS I BROWSE" to="APERÇU EN PARCOURANT" />
-  <word en="[COUNT] shown of [TOTAL]" to="[COUNT] affichés sur [TOTAL]" />
-  <word en="APPLY TO ME" to="POUR MOI" />
-  <word en="APPLY TO PARCEL" to="À LA PARCELLE" />
-  <word en="APPLY TO REGION" to="À LA RÉGION" />
-  <word en="only you see it" to="visible par vous seul" />
-  <word en="inventory items only" to="éléments d'inventaire seulement" />
-  <word en="for the parcel" to="pour la parcelle" />
-  <word en="not available here" to="non disponible ici" />
-  <word en="for the region" to="pour la région" />
-  <word en="MORE" to="PLUS" />
+  <word en="[NAME] is now your lighting." to="[NAME] est maintenant votre éclairage." />
+  <word en="Saved [NAME]." to="[NAME] enregistré." />
+  <word en="My lighting" to="Mon éclairage" />
+  <word en="The item could not be saved." to="Impossible d'enregistrer l'objet." />
+  <word en="The parcel could not be identified." to="Impossible d'identifier la parcelle." />
+  <word en="the whole region" to="toute la région" />
+  <word en="the parcel it came from" to="la parcelle d'origine" />
+  <word en="Apply [NAME] to [WHERE]? You will also be switched back to the shared environment." to="Appliquer [NAME] à [WHERE] ? Vous reviendrez aussi à l'environnement partagé." />
+  <word en="Sent to the land." to="Envoyé au terrain." />
+  <word en="That track is full." to="Cette piste est pleine." />
+  <word en="Water and ground need at least one frame." to="L'eau et le sol nécessitent au moins une image clé." />
+  <word en="That track is empty." to="Cette piste est vide." />
+  <word en="Track copied." to="Piste copiée." />
+  <word en="Water goes on the water track, skies on the others." to="L'eau va sur la piste d'eau, les ciels sur les autres." />
+  <word en="This day cycle cannot be changed." to="Ce cycle du jour ne peut pas être modifié." />
+  <word en="Drag a sky, water or day onto a track." to="Faites glisser un ciel, une eau ou un jour sur une piste." />
+  <word en="That file could not be read." to="Impossible de lire ce fichier." />
+  <word en="Only items you may copy and pass on can go into a day cycle here." to="Seuls les objets que vous pouvez copier et transmettre peuvent aller dans un cycle du jour ici." />
+  <word en="ENVIRONMENT" to="ENVIRONNEMENT" />
+  <word en="QUICK" to="RAPIDE" />
+  <word en="KEEP" to="GARDER" />
+  <word en="KEEP AFTER RELOG" to="GARDER APRÈS RECONNEXION" />
+  <word en="A restriction is stopping environment changes." to="Une restriction empêche de changer l'environnement." />
+  <word en="ALL" to="TOUT" />
+  <word en="INVENTORY" to="INVENTAIRE" />
+  <word en="PRESETS" to="PRÉRÉGLAGES" />
+  <word en="FILES" to="FICHIERS" />
+  <word en="SKY" to="CIEL" />
+  <word en="WATER" to="EAU" />
+  <word en="DAY" to="JOUR" />
+  <word en="HIDE LIBRARY" to="MASQUER BIBLIOTHÈQUE" />
+  <word en="MADE BY ME" to="CRÉÉS PAR MOI" />
+  <word en="IMPORT" to="IMPORTER" />
+  <word en="EXPORT" to="EXPORTER" />
+  <word en="REMOVE" to="SUPPRIMER" />
   <word en="NEW" to="NOUVEAU" />
-  <word en="EDIT" to="MODIFIER" />
-  <word en="DELETE" to="SUPPRIMER" />
-  <word en="To keep a preset, import it in a New sky or water editor and save it." to="Pour garder un préréglage, importez-le dans un éditeur Nouveau ciel ou eau et enregistrez-le." />
-  <word en="USE SHARED ENVIRONMENT" to="ENVIRONNEMENT PARTAGÉ" />
-  <word en="You are seeing the shared environment." to="Vous voyez l'environnement partagé." />
-  <word en="You are seeing your own choice." to="Vous voyez votre propre choix." />
-  <word en="You are seeing [NAME]." to="Vous voyez [NAME]." />
+  <word en="RENAME" to="RENOMMER" />
+  <word en="between frames" to="entre deux images clés" />
+  <word en="unsaved" to="non enregistré" />
+  <word en="BEACON" to="BALISE" />
+  <word en="Sun position" to="Position du soleil" />
+  <word en="Moon position" to="Position de la lune" />
+  <word en="ADD FRAME" to="AJOUTER IMAGE CLÉ" />
+  <word en="DELETE FRAME" to="SUPPR. IMAGE CLÉ" />
+  <word en="PLAY" to="JOUER" />
+  <word en="PASTE" to="COLLER" />
+  <word en="CLEAR" to="VIDER" />
+  <word en="Ambient" to="Ambiance" />
+  <word en="Sunlight" to="Lumière du soleil" />
+  <word en="Cloud" to="Nuages" />
+  <word en="Fog colour" to="Couleur brouillard" />
+  <word en="LIGHT" to="LUMIÈRE" />
+  <word en="ATMOSPHERE" to="ATMOSPHÈRE" />
+  <word en="CLOUDS" to="NUAGES" />
+  <word en="SUN &amp; MOON" to="SOLEIL ET LUNE" />
+  <word en="Blue horizon" to="Horizon bleu" />
+  <word en="Blue density" to="Densité du bleu" />
+  <word en="Cloud colour" to="Couleur des nuages" />
+  <word en="Cloud image" to="Image des nuages" />
+  <word en="Sun image" to="Image du soleil" />
+  <word en="Moon image" to="Image de la lune" />
+  <word en="FOG" to="BROUILLARD" />
+  <word en="WAVES" to="VAGUES" />
+  <word en="SURFACE" to="SURFACE" />
+  <word en="Normal map" to="Carte normale" />
+  <word en="BACK TO SHARED" to="RETOUR AU PARTAGÉ" />
+  <word en="REVERT" to="RÉTABLIR" />
+  <word en="COMPARE" to="COMPARER" />
+  <word en="SAVE" to="ENREGISTRER" />
+  <word en="SAVE AS" to="ENREG. SOUS" />
+  <word en="APPLY TO" to="APPLIQUER À" />
+  <word en="ME" to="MOI" />
+  <word en="PARCEL" to="PARCELLE" />
+  <word en="REGION" to="RÉGION" />
+  <word en="Not yours to copy, so it cannot be saved. Start from one of your own to keep changes." to="Vous ne pouvez pas le copier, il ne peut donc pas être enregistré. Partez d'un des vôtres pour garder les changements." />
+  <word en="Click a frame to edit it. Drag a sky, water or day from the library onto a track." to="Cliquez sur une image clé pour la modifier. Glissez un ciel, une eau ou un jour de la bibliothèque sur une piste." />
+  <word en="Previewing only. Nothing is applied until you say so." to="Aperçu seulement. Rien n'est appliqué sans votre accord." />
+  <word en="This is your own lighting now." to="C'est maintenant votre propre éclairage." />
+  <word en="Nothing changes until you touch a control." to="Rien ne change tant que vous ne touchez pas un réglage." />
+  <word en="Save or revert first: Quick mode works on what you see." to="Enregistrez ou rétablissez d'abord : le mode rapide travaille sur ce que vous voyez." />
+  <word en="Save or revert first." to="Enregistrez ou rétablissez d'abord." />
   <word en="Sound" to="Son" />
   <word en="Chat" to="Chat" />
   <word en="Wait" to="Attendre" />
@@ -514,7 +626,6 @@
   <word en="STEPS" to="ÉTAPES" />
   <word en="UP" to="HAUT" />
   <word en="DOWN" to="BAS" />
-  <word en="REMOVE" to="SUPPRIMER" />
   <word en="No steps yet. Pick a step type above." to="Aucune étape. Choisissez un type d'étape ci-dessus." />
   <word en="When" to="Quand" />
   <word en="START" to="DÉBUT" />
@@ -529,12 +640,10 @@
   <word en="PREVIEW" to="APERÇU" />
   <word en="Stop playing" to="Arrêter la lecture" />
   <word en="Play it once" to="Jouer une fois" />
-  <word en="SAVE" to="ENREGISTRER" />
   <word en="Previewing: everything else is locked" to="Aperçu en cours : tout le reste est verrouillé" />
   <word en="Read only" to="Lecture seule" />
   <word en="Unsaved changes" to="Modifications non enregistrées" />
   <word en="GESTURES" to="GESTES" />
-  <word en="ALL" to="TOUT" />
   <word en="WITH A KEY" to="AVEC TOUCHE" />
   <word en="ACTIVE" ctx="gestures" to="ACTIFS" />
   <word en="Search name, chat trigger or key" to="Chercher nom, déclencheur ou touche" />
@@ -546,17 +655,19 @@
   <word en="Another active gesture uses this key" to="Un autre geste actif utilise cette touche" />
   <word en="No gestures match." to="Aucun geste ne correspond." />
   <word en="No gestures yet." to="Aucun geste pour l'instant." />
-  <word en="PLAY" to="JOUER" />
   <word en="stop this gesture" to="arrêter ce geste" />
   <word en="in world" to="dans le monde" />
+  <word en="EDIT" to="MODIFIER" />
   <word en="open the gesture editor" to="ouvrir l'éditeur de gestes" />
   <word en="COPY TRIGGER" to="COPIER DÉCL." />
   <word en="none set" to="aucun défini" />
+  <word en="MORE" to="PLUS" />
   <word en="+ NEW GESTURE" to="+ NOUVEAU GESTE" />
   <word en="Make new gesture" to="Créer un geste" />
   <word en="DEACTIVATE" to="DÉSACTIVER" />
   <word en="ACTIVATE" to="ACTIVER" />
   <word en="Activate or deactivate the selected gestures" to="Activer ou désactiver les gestes sélectionnés" />
+  <word en="DELETE" to="SUPPRIMER" />
   <word en="Delete the selected gestures" to="Supprimer les gestes sélectionnés" />
   <word en="[COUNT] gesture, [ACTIVE] active" to="[COUNT] geste, [ACTIVE] actif(s)" />
   <word en="[COUNT] gestures, [ACTIVE] active" to="[COUNT] gestes, [ACTIVE] actif(s)" />
@@ -832,6 +943,7 @@
   <word en="OR" to="OU" />
   <word en="NEWER THAN" to="PLUS RÉCENT QUE" />
   <word en="OLDER THAN" to="PLUS ANCIEN QUE" />
+  <word en="DAYS" to="JOURS" />
   <word en="HOURS" to="HEURES" />
   <word en="Showing all types" to="Tous les types affichés" />
   <word en="Showing no types" to="Aucun type affiché" />
@@ -1312,6 +1424,37 @@
   <word en="No log or transcripts" to="Ni journal ni transcriptions" />
   <word en="Automatic" to="Automatique" />
   <word en="Default" to="Par défaut" />
+  <word en="Pill" to="Pilule" />
+  <word en="Soft" to="Doux" />
+  <word en="Classic" to="Classique" />
+  <word en="S24 Glass" to="Verre S24" />
+  <word en="Starship" to="Vaisseau spatial" />
+  <word en="Cyber" to="Cyber" />
+  <word en="Living centre" to="Centre vivant" />
+  <word en="Clusters" to="Groupes" />
+  <word en="Glass Slate" to="Ardoise de verre" />
+  <word en="Cut Deck" to="Panneau taillé" />
+  <word en="Frameless" to="Sans cadre" />
+  <word en="As the design has it" to="Selon le design" />
+  <word en="Square" to="Carrés" />
+  <word en="Rounded" to="Arrondis" />
+  <word en="Chamfer" to="Chanfreinés" />
+  <word en="Hard edge" to="Bord net" />
+  <word en="Hairline" to="Filet" />
+  <word en="Accent" to="Accent" />
+  <word en="Gradient" to="Dégradé" />
+  <word en="Top line" to="Ligne du haut" />
+  <word en="Outline" to="Contour" />
+  <word en="Glow" to="Halo" />
+  <word en="Line and shadow" to="Ligne et ombre" />
+  <word en="Separate" to="Séparée" />
+  <word en="Merged" to="Fusionnée" />
+  <word en="Strip" to="Bandeau" />
+  <word en="Plain" to="Uni" />
+  <word en="Follow opacity settings" to="Suivre les réglages d'opacité" />
+  <word en="Solid" to="Solide" />
+  <word en="Light glass" to="Verre léger" />
+  <word en="Clear glass" to="Verre transparent" />
   <word en="Language (restart)" to="Langue (redémarrage)" />
   <word en="Time format" to="Format de l'heure" />
   <word en="Content I want to access" to="Contenu auquel accéder" />
@@ -1414,7 +1557,6 @@
   <word en="Environment" to="Environnement" />
   <word en="All volume" to="Global" />
   <word en="Buttons" to="Boutons" />
-  <word en="Ambient" to="Ambiance" />
   <word en="Effects" to="Effets" />
   <word en="Music" to="Musique" />
   <word en="Media" to="Médias" />
@@ -1523,15 +1665,13 @@
   <word en="Keyboard bindings" to="Raccourcis clavier" />
   <word en="Game controller" to="Manette de jeu" />
   <word en="Other devices" to="Autres appareils" />
-  <word en="S24 skin (restart)" to="Skin S24 (redémarrage)" />
+  <word en="Theme" to="Thème" />
+  <word en="A ready-made look: colours, window shapes and effects together." to="Un style prêt à l'emploi : couleurs, formes de fenêtres et effets réunis." />
+  <word en="Open Theme Studio" to="Ouvrir le Studio de thèmes" />
   <word en="Interface size" to="Taille de l'interface" />
   <word en="HUD scale" to="Échelle du HUD" />
   <word en="Borderless window" to="Fenêtre sans bordure" />
   <word en="Enable borderless window (no titlebar/frame). Requires restart to take effect." to="Active la fenêtre sans bordure (ni barre de titre ni cadre). Nécessite un redémarrage." />
-  <word en="Active window opacity" to="Opacité de la fenêtre active" />
-  <word en="Inactive window opacity" to="Opacité des fenêtres inactives" />
-  <word en="Name tag background opacity" to="Opacité du fond des étiquettes" />
-  <word en="Choose name tag opacity" to="Choisir l'opacité des étiquettes de nom" />
   <word en="My selection beam" to="Mon faisceau de sélection" />
   <word en="My chat" to="Mon chat" />
   <word en="Other avatars" to="Autres avatars" />
@@ -1647,7 +1787,6 @@
   <word en="Startup and menus" to="Démarrage et menus" />
   <word en="Quality and presets" to="Qualité et préréglages" />
   <word en="View and avatars" to="Vue et avatars" />
-  <word en="Brightness" to="Luminosité" />
   <word en="Level of detail" to="Niveau de détail" />
   <word en="Textures and screen" to="Textures et écran" />
   <word en="Lighting and shadows" to="Éclairage et ombres" />
@@ -1674,7 +1813,6 @@
   <word en="Keyboard and mouse buttons" to="Clavier et boutons de souris" />
   <word en="Game controllers" to="Manettes de jeu" />
   <word en="Skin and size" to="Skin et taille" />
-  <word en="Windows" to="Fenêtres" />
   <word en="Chat and effects" to="Chat et effets" />
   <word en="Calls and microphone" to="Appels et microphone" />
   <word en="Online status and search" to="Statut en ligne et recherche" />
@@ -1930,6 +2068,7 @@
   <word en="This mode is switched off, so the controller does nothing in it." to="Ce mode est désactivé : la manette n'y fait rien." />
   <word en="Controller back at its defaults" to="Manette revenue aux valeurs par défaut" />
   <word en="No pop-up messages can be switched off." to="Aucun message contextuel ne peut être désactivé." />
+  <word en="Nothing matches." to="Aucun résultat." />
   <word en="Shown" to="Affichés" />
   <word en="Hidden" to="Masqués" />
   <word en="Hide all" to="Tout masquer" />
@@ -2090,7 +2229,6 @@
   <word en="HELP" to="AIDE" />
   <word en="LOAD FILE" to="CHARGER" />
   <word en="SAVE FILE" to="VERS FICHIER" />
-  <word en="REVERT" to="RÉTABLIR" />
   <word en="SMALL" to="PETITE" />
   <word en="DEFAULT" to="DÉFAUT" />
   <word en="MEDIUM" to="MOYENNE" />
@@ -2136,7 +2274,6 @@
   <word en="Freeze frame" to="Figer l'image" />
   <word en="Auto-refresh" to="Actualis. auto" />
   <word en="DISK" to="DISQUE" />
-  <word en="INVENTORY" to="INVENTAIRE" />
   <word en="E-MAIL" to="E-MAIL" />
   <word en="SNAPSHOT STUDIO" to="STUDIO PHOTO" />
   <word en="UPSCALED" to="AGRANDI" />
@@ -2147,7 +2284,6 @@
   <word en="post to your profile feed" to="publier sur votre flux de profil" />
   <word en="send as e-mail" to="envoyer par e-mail" />
   <word en="Refresh the picture first" to="Actualisez d'abord l'image" />
-  <word en="SAVE AS" to="ENREG. SOUS" />
   <word en="choose a file" to="choisir un fichier" />
   <word en="Ready  -  [WIDTH] x [HEIGHT]" to="Prêt  -  [WIDTH] x [HEIGHT]" />
   <word en="Rendering the picture..." to="Rendu de l'image..." />
@@ -2281,6 +2417,117 @@
   <word en="VRAM" to="VRAM" />
   <word en="KVRAM cache" to="Cache KVRAM" />
   <word en="VRAM headroom" to="Marge VRAM" />
+  <word en="Hue" to="Teinte" />
+  <word en="Lightness" to="Luminosité" />
+  <word en="Themes" to="Thèmes" />
+  <word en="Windows" to="Fenêtres" />
+  <word en="All colours" to="Toutes les couleurs" />
+  <word en="Shape" to="Forme" />
+  <word en="Changes show at once. Closing without Apply puts the old look back." to="Les changements sont visibles aussitôt. Fermer sans Appliquer rétablit l’ancienne apparence." />
+  <word en="Apply" to="Appliquer" />
+  <word en="Applied. Closing now keeps this look." to="Appliqué. La fermeture conservera cette apparence." />
+  <word en="Second accent" to="Second accent" />
+  <word en="Window ground" to="Fond de fenêtre" />
+  <word en="Text" to="Texte" />
+  <word en="Dim text" to="Texte atténué" />
+  <word en="Muted text" to="Texte discret" />
+  <word en="Good" to="Bon" />
+  <word en="Warning" to="Alerte" />
+  <word en="Error" to="Erreur" />
+  <word en="Text on accent" to="Texte sur accent" />
+  <word en="Faint washes" to="Voiles légers" />
+  <word en="Dark theme" to="Thème sombre" />
+  <word en="Light theme" to="Thème clair" />
+  <word en="Base colours" to="Couleurs de base" />
+  <word en="Follow the Windows accent colour" to="Suivre la couleur d’accentuation Windows" />
+  <word en="Text and signal colours" to="Couleurs du texte et des signaux" />
+  <word en="Reset" to="Rétablir" />
+  <word en="The accents are following Windows." to="Les accents suivent Windows." />
+  <word en="The ground is adjusted so that text stays readable." to="Le fond est ajusté pour que le texte reste lisible." />
+  <word en="Sample window" to="Fenêtre d'exemple" />
+  <word en="Ordinary text" to="Texte ordinaire" />
+  <word en="Dim text, for details" to="Texte atténué, pour les détails" />
+  <word en="Muted text, for hints" to="Texte discret, pour les indications" />
+  <word en="A highlighted row" to="Une ligne en surbrillance" />
+  <word en="Effect" to="Effet" />
+  <word en="No effect" to="Aucun effet" />
+  <word en="Colour cycle" to="Cycle de couleurs" />
+  <word en="Breathe" to="Respiration" />
+  <word en="Drift" to="Dérive" />
+  <word en="Tint window grounds too" to="Teinter aussi les fonds" />
+  <word en="Tint older windows to match" to="Accorder les anciennes fenêtres" />
+  <word en="Tint" to="Teinte" />
+  <word en="The skin's accent colour." to="La couleur d'accentuation du skin." />
+  <word en="Many names follow this one, so a change here spreads widely." to="De nombreux noms suivent celui-ci : un changement ici se propage largement." />
+  <word en="Follows" to="Suit" />
+  <word en="Set by this theme" to="Défini par ce thème" />
+  <word en="Not set by this theme" to="Non défini par ce thème" />
+  <word en="Flash" to="Clignoter" />
+  <word en="Followed by [COUNT]" to="Suivi par [COUNT]" />
+  <word en="Chat colours" to="Couleurs du chat" />
+  <word en="Elements" to="Éléments" />
+  <word en="[COUNT] colours" to="[COUNT] couleurs" />
+  <word en="Glow on hover" to="Halo au survol" />
+  <word en="Sleep and rise" to="Veille et retour" />
+  <word en="Icons, floating names" to="Icônes, noms flottants" />
+  <word en="Every window follows the theme." to="Toutes les fenêtres suivent le thème." />
+  <word en="Frame and colour" to="Cadre et couleur" />
+  <word en="Frame" to="Cadre" />
+  <word en="Colour" to="Couleur" />
+  <word en="Window design" to="Design des fenêtres" />
+  <word en="Corners" to="Coins" />
+  <word en="Drop shadow" to="Ombre portée" />
+  <word en="Focus highlight" to="Repère de focus" />
+  <word en="Title bar" to="Barre de titre" />
+  <word en="Title strip" to="Bandeau de titre" />
+  <word en="See-through" to="Transparence" />
+  <word en="Frosted blur" to="Flou givré" />
+  <word en="Reset every window to the default" to="Rétablir toutes les fenêtres par défaut" />
+  <word en="Glass" to="Verre" />
+  <word en="Active window opacity" to="Opacité de la fenêtre active" />
+  <word en="Inactive window opacity" to="Opacité des fenêtres inactives" />
+  <word en="Menu transparency" to="Transparence des menus" />
+  <word en="Name tag background opacity" to="Opacité du fond des étiquettes" />
+  <word en="Buttons, menus and bars" to="Boutons, menus et barres" />
+  <word en="Button style" to="Style des boutons" />
+  <word en="Right-click menu" to="Menu du clic droit" />
+  <word en="Top of screen" to="Haut de l'écran" />
+  <word en="Top bar" to="Barre supérieure" />
+  <word en="Docked bar" to="Barre ancrée" />
+  <word en="Floating glass bar" to="Barre de verre flottante" />
+  <word en="Left toolbar" to="Barre de gauche" />
+  <word en="Right toolbar" to="Barre de droite" />
+  <word en="Bottom toolbar" to="Barre du bas" />
+  <word en="Interface tone" to="Tonalité de l'interface" />
+  <word en="Grayscale" to="Niveaux de gris" />
+  <word en="Shine" to="Brillant" />
+  <word en="Hue shift by area" to="Décalage de teinte par zone" />
+  <word en="Windows and panels" to="Fenêtres et panneaux" />
+  <word en="Menu bar and pie menu" to="Barre de menus et menu radial" />
+  <word en="Buttons and icons" to="Boutons et icônes" />
+  <word en="Text, chat and tooltips" to="Texte, chat et infobulles" />
+  <word en="Inventory" to="Inventaire" />
+  <word en="Map and world overlays" to="Carte et repères du monde" />
+  <word en="Script editor" to="Éditeur de scripts" />
+  <word en="Everything else" to="Tout le reste" />
+  <word en="Windows with their own look" to="Fenêtres avec leur propre style" />
+  <word en="Imported [NAME]." to="[NAME] importé." />
+  <word en="Theme exported." to="Thème exporté." />
+  <word en="The theme could not be exported." to="Impossible d'exporter le thème." />
+  <word en="Built-in" to="Intégré" />
+  <word en="Yours" to="Perso" />
+  <word en="No themes were found." to="Aucun thème trouvé." />
+  <word en="Applied [NAME]." to="[NAME] appliqué." />
+  <word en="Save as my theme" to="Enregistrer comme mon thème" />
+  <word en="All colours (for editing by hand)" to="Toutes les couleurs (pour édition manuelle)" />
+  <word en="Import theme file" to="Importer un fichier de thème" />
+  <word en="My theme" to="Mon thème" />
+  <word en="Export theme file" to="Exporter le fichier de thème" />
+  <word en="Click again to delete" to="Cliquez encore pour supprimer" />
+  <word en="Delete my theme" to="Supprimer mon thème" />
+  <word en="Delete [NAME]? Click again to confirm." to="Supprimer [NAME] ? Cliquez encore pour confirmer." />
+  <word en="Deleted [NAME]." to="[NAME] supprimé." />
+  <word en="The theme could not be deleted." to="Impossible de supprimer le thème." />
   <word en="FREE" to="LIBRE" />
   <word en="RECEIVING THE FULL IMAGE" to="RÉCEPTION DE L'IMAGE COMPLÈTE" />
   <word en="RECEIVING" to="RÉCEPTION" />
@@ -2370,7 +2617,6 @@
   <word en="[BEFORE] to [AFTER] fps measured with this change" to="[BEFORE] à [AFTER] fps mesurés avec ce changement" />
   <word en="No clear gain here ([BEFORE] fps before, [AFTER] after)." to="Pas de gain net ici ([BEFORE] fps avant, [AFTER] après)." />
   <word en="KEEP ANYWAY" to="GARDER QUAND MÊME" />
-  <word en="KEEP" to="GARDER" />
   <word en="CHECK AGAIN" to="REVÉRIFIER" />
   <word en="Time to draw each person, most expensive first." to="Temps pour dessiner chaque personne, les plus coûteuses d'abord." />
   <word en="What each thing you wear costs to draw." to="Coût d'affichage de chaque chose que vous portez." />
@@ -2416,6 +2662,9 @@
   <word en="Dotted Line" to="Ligne pointillée" />
   <word en="Dashed Line" to="Ligne à tirets" />
   <word en="Dash-Dot Line" to="Ligne tiret-point" />
+  <word en="512 px and up" to="512 px et plus" />
+  <word en="1024 px and up" to="1024 px et plus" />
+  <word en="2048 px and up" to="2048 px et plus" />
   <word en="Override CPU Core Count (0=Auto)" to="Forcer le nb de cœurs CPU (0=auto)" />
   <word en="Default Cores for Texture Decode" to="Cœurs par défaut pour le décodage" />
   <word en="Min Cores for Decode" to="Cœurs min. pour le décodage" />
@@ -2515,7 +2764,6 @@
   <word en="Intensity factor for ambient occlusion" to="Facteur d'intensité de l'occlusion ambiante" />
   <word en="SSAO Effect Strength" to="Force de l'effet SSAO" />
   <word en="Overall strength/visibility of SSAO effect" to="Force/visibilité globale de l'effet SSAO" />
-  <word en="Enable Bump Mapping &amp; Shiny" to="Placage de relief et brillance" />
   <word en="Enable Glow Effects" to="Activer les effets de lueur" />
   <word en="Glow Resolution (2^N)" to="Résolution de la lueur (2^N)" />
   <word en="Enable D3D11 Debug Layer" to="Couche de débogage D3D11" />
@@ -2575,27 +2823,57 @@
   <word en="Depth-write alpha threshold (1.01 = off)" to="Seuil alpha d'écriture prof. (1.01 = non)" />
   <word en="Alpha projector lights (max)" to="Projecteurs sur alpha (max.)" />
   <word en="Projected lights on transparent surfaces" to="Lumières projetées sur surfaces transparentes" />
+  <word en="Click through transparent areas" to="Cliquer à travers les zones transparentes" />
+  <word en="Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default." to="Les clics, le survol et s'asseoir traversent les parties transparentes d'une texture jusqu'à ce qui est derrière. Activé par défaut." />
+  <word en="Automatic alpha masks" to="Masques alpha automatiques" />
+  <word en="Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default." to="Dessine les textures découpées, comme le feuillage et les clôtures, avec des bords nets, ce qui se trie mieux que le mélange. Le mesh riggé n'est jamais affecté. Activé par défaut." />
+  <word en="Masks on HUDs and fullbright" to="Masques sur HUD et fullbright" />
+  <word en="The same automatic masking for HUD attachments and fullbright faces. On by default." to="Le même masquage automatique pour les HUD portés et les faces fullbright. Activé par défaut." />
   <word en="Enable Screen Space Reflections" to="Réflexions en espace écran" />
   <word en="SSR Ray March Iterations" to="Itérations de ray marching SSR" />
   <word en="Number of ray marching steps. Higher = better quality but lower performance." to="Nombre de pas de ray marching. Plus élevé = meilleure qualité mais performances moindres." />
-  <word en="SSR Ray Step Size" to="Taille de pas du rayon SSR" />
-  <word en="Step size for ray marching. Larger = longer distance, less accuracy." to="Taille de pas du ray marching. Plus grand = plus longue portée, moins de précision." />
   <word en="SSR Distance Bias" to="Biais de distance SSR" />
-  <word en="Bias to apply when rejecting samples based on distance." to="Biais appliqué pour rejeter des échantillons selon la distance." />
-  <word en="SSR Glossy Samples" to="Échantillons brillants SSR" />
-  <word en="Samples for glossy reflections. Higher = smoother but slower." to="Échantillons pour les réflexions brillantes. Plus élevé = plus lisse mais plus lent." />
-  <word en="SSR Adaptive Step Multiplier" to="Multiplicateur de pas adaptatif SSR" />
-  <word en="Multiplier for adaptive ray step sizing. Higher = faster but less accurate." to="Multiplicateur du pas de rayon adaptatif. Plus élevé = plus rapide mais moins précis." />
+  <word en="How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only." to="Distance derrière une surface à laquelle un rayon peut finir et compter encore comme un impact. Plus élevé comble les trous mais peut baver les bords ; 0 n'accepte que les croisements exacts." />
   <word en="SSR Glossiness Threshold" to="Seuil de brillance SSR" />
-  <word en="Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="Brillance minimale avant que le SSR s'active. Plus bas = davantage de surfaces reçoivent de vraies réflexions en espace écran, mais bien plus de géométrie ordinaire (non miroir) est incluse, pour un coût GPU supérieur. Distinct du seuil des sondes de réflexion de l'onglet Matériaux, qui concerne les sondes, pas le SSR." />
+  <word en="Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="Les réflexions atteignent leur pleine force à cette brillance (jamais sous 0.70) et s'estompent sur les 0.15 de brillance en dessous. Plus bas = davantage de surfaces reçoivent de vraies réflexions en espace écran, mais bien plus de géométrie ordinaire (non miroir) est incluse et le coût GPU augmente. Distinct du seuil des sondes de réflexion de l'onglet Matériaux, qui concerne les sondes, pas le SSR." />
   <word en="SSR Depth Reject Bias" to="Biais de rejet en profondeur SSR" />
-  <word en="Rejects screen-space reflection hits closer than this depth bias." to="Rejette les réflexions en espace écran touchant plus près que ce biais de profondeur." />
+  <word en="Skips reflection rays that start closer to the camera than this distance, in metres." to="Ignore les rayons de réflexion qui partent à moins de cette distance de la caméra, en mètres." />
   <word en="SSR Miss Fill" to="Comblement des ratés SSR" />
   <word en="Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it." to="Réflexion de sonde conservée là où le SSR échoue. 0 = aucune, 1 = sonde complète. Les impacts la remplacent toujours." />
+  <word en="SSR Reach" to="Portée SSR" />
+  <word en="How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead." to="Distance maximale d'un rayon de réflexion, en mètres. Au-delà, la sonde de réflexion s'affiche à la place." />
+  <word en="SSR Reach Fade" to="Fondu de portée SSR" />
+  <word en="How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster." to="Netteté du fondu près de la limite de portée. Plus élevé la garde pleine plus longtemps, puis elle chute plus vite." />
+  <word en="SSR Thickness" to="Épaisseur SSR" />
+  <word en="How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges." to="Tolérance pour compter comme impact une surface étirée ou inclinée. Plus élevé comble les trous sur les surfaces inclinées ; trop élevé bave les bords." />
+  <word en="SSR Roughness Blur" to="Flou de rugosité SSR" />
+  <word en="How much rough surfaces blur their reflection. 0 keeps every reflection sharp." to="Intensité du flou des réflexions sur les surfaces rugueuses. 0 garde toutes les réflexions nettes." />
+  <word en="SSR Edge Hold" to="Tenue au bord SSR" />
+  <word en="Higher keeps reflections solid closer to the screen edge; lower fades them out earlier." to="Plus élevé garde les réflexions pleines plus près du bord de l'écran ; plus bas les estompe plus tôt." />
+  <word en="SSR Grazing Hold" to="Tenue rasante SSR" />
+  <word en="Higher keeps reflections solid at glancing angles; lower fades them out earlier." to="Plus élevé garde les réflexions pleines aux angles rasants ; plus bas les estompe plus tôt." />
+  <word en="SSR March Blend" to="Fondu de marche SSR" />
+  <word en="March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades." to="Pas de marche où les impacts de réflexion commencent à s'estomper. Ceux trouvés avant restent pleins, ceux d'après s'effacent. 128 : jamais de fondu." />
+  <word en="SSR March Softness" to="Douceur de marche SSR" />
+  <word en="Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend." to="Largeur du fondu autour du pas du Fondu de marche, en pas de marche. 0 = coupure nette ; plus élevé = mélange progressif." />
+  <word en="SSR Dissolve Start" to="Début dissolution SSR" />
+  <word en="March step where the distance dissolve begins. Before it reflections stay sharp and exact." to="Pas de marche où la dissolution avec la distance commence. Avant, les réflexions restent nettes et exactes." />
+  <word en="SSR Dissolve Range" to="Plage dissolution SSR" />
+  <word en="Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual." to="Nombre de pas de marche sur lesquels la dissolution passe de rien à sa pleine force après son début. Plus grand = plus progressif." />
+  <word en="SSR Dissolve Gap Fill" to="Comblement dissolution SSR" />
+  <word en="How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off." to="Jusqu'où derrière le rayon une surface continue et lisse reste acceptée à mesure que la dissolution progresse, pour combler les trous sur les surfaces planes et rasantes. 0 = désactivé." />
+  <word en="SSR Dissolve Blur" to="Flou de dissolution SSR" />
+  <word en="How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off." to="Flou supplémentaire des réflexions lointaines à mesure que la dissolution progresse, pour que le reste suggère doucement la forme. 0 = désactivé." />
+  <word en="SSR Neighbour Fill" to="Comblement voisin SSR" />
+  <word en="Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off." to="Quand un rayon manque sa cible après être passé derrière une surface plane, on demande à un pixel voisin de cette surface, à cette distance en pixels, ce qu'il touche, puis le rayon est relancé. Comble les bandes vides ; 0 = désactivé." />
+  <word en="SSR Brightness" to="Luminosité SSR" />
+  <word en="Brightness boost on screen-space reflection hits." to="Renforce la luminosité des réflexions en espace écran." />
+  <word en="SSR Saturation" to="Saturation SSR" />
+  <word en="Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost." to="Saturation des couleurs des réflexions. 1 laisse la couleur inchangée avant le renfort de luminosité." />
+  <word en="SSR Highlight Pop" to="Éclat des reflets SSR" />
+  <word en="Extra lift for bright light sources (lamps, screens, windows) in reflections." to="Renfort des sources lumineuses vives (lampes, écrans, fenêtres) dans les réflexions." />
   <word en="Water SSR Iterations" to="Itérations SSR de l'eau" />
   <word en="Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR." to="Itérations de ray marching pour l'eau. Moins que le SSR global pour de meilleures performances de l'eau. Mettez 0 pour désactiver le SSR de l'eau." />
-  <word en="Water SSR Ray Step" to="Pas du rayon SSR de l'eau" />
-  <word en="Step size for water reflections. Adjust to balance distance vs accuracy." to="Taille de pas des réflexions de l'eau. Ajustez l'équilibre entre distance et précision." />
   <word en="Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood." to="Interrupteur principal : active/désactive entièrement le système de sondes. Nécessite une recompilation des shaders ! Astuces d'expert : baissez Intensité des réflexions pour un effet discret, Saturation pour retirer la couleur du ciel en intérieur, augmentez Flou pour des réflexions plus douces, baissez Apport ambiant pour une atmosphère plus sombre." />
   <word en="Content in each reflection: sky and clouds, plus terrain, plus water, or everything." to="Contenu de chaque réflexion : ciel et nuages, plus le terrain, plus l'eau, ou tout." />
   <word en="Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame." to="Une fois capture une seule fois. Statique rafraîchit la scène statique. Statique et dynamique ajoute les avatars et objets en mouvement. Temps réel recapture à chaque image." />
@@ -2639,8 +2917,6 @@
   <word en="How far each reflection capture reaches. Not the view draw distance." to="Portée de chaque capture de réflexion. Ce n'est pas la limite d'affichage de la vue." />
   <word en="Default Probe Update Period (s)" to="Période de la sonde par défaut (s)" />
   <word en="Seconds between refreshes of the sky/default probe, which also drives ambient light." to="Secondes entre les rafraîchissements de la sonde ciel/par défaut, qui pilote aussi la lumière ambiante." />
-  <word en="Probe Fade Weight" to="Poids du fondu des sondes" />
-  <word en="How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change." to="Part de chaque rafraîchissement de la sonde ciel/par défaut appliquée d'un coup. 1.0=immédiat (ancien comportement), plus bas lisse le saut quand le ciel/les nuages changent." />
   <word en="Mirror Probe Distance (m)" to="Distance de la sonde miroir (m)" />
   <word en="Distance at which the mirror probe is considered by the reflection scheduler." to="Distance à laquelle la sonde miroir est prise en compte par le planificateur de réflexions." />
   <word en="SSAO Irradiance Scale" to="Échelle d'irradiance SSAO" />
@@ -2667,7 +2943,6 @@
   <word en="Lower = sharper colour at distance. Only used while the checkbox above is on." to="Plus bas = couleur plus nette à distance. Utilisé uniquement si la case ci-dessus est cochée." />
   <word en="PBR: use legacy lobe, not GGX" to="PBR : lobe ancien au lieu de GGX" />
   <word en="PBR surfaces under projector lights only. Off = GGX." to="Surfaces PBR sous projecteurs seulement. Désactivé = GGX." />
-  <word en="Bump and shiny effects on legacy materials. Off disables them entirely." to="Effets de relief et de brillance sur les anciens matériaux. Désactivé, ils sont entièrement coupés." />
   <word en="Water Metallic Factor" to="Facteur métallique de l'eau" />
   <word en="Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!" to="Contrôle l'aspect métallique de l'eau. 1.0=totalement réfléchissante comme un métal, 0.35=minimum (en dessous, l'image blanchit). CODÉ EN DUR à 1.0 dans le client d'origine !" />
   <word en="Water Roughness Override" to="Rugosité de l'eau forcée" />
@@ -2705,7 +2980,6 @@
   <word en="Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog." to="Contrôle la visibilité sous l'eau. 0.3=limpide, 1.0=normal, 3.0=très trouble. N'affecte pas la brume au-dessus de l'eau." />
   <word en="Horizon Fade Intensity" to="Fondu à l'horizon" />
   <word en="Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close." to="Adoucit la ligne d'horizon nette entre eau et ciel par une brume atmosphérique. 0=désactivé (ligne nette d'origine). En dessous de ~3.0, l'effet paraît sombre, au-dessus de ~6.0 il surexpose ; ~4.0 est idéal. Dépend de l'angle de vue : seul l'horizon lointain est affecté, pas l'eau proche." />
-  <word en="Theme" to="Thème" />
   <word en="Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style." to="Constellations réelles place parmi les étoiles des formes de constellations stylisées et reconnaissables (pas des données astronomiques précises). Nuit étoilée est un style de tourbillons bleu/or inspiré de Van Gogh." />
   <word en="Draw constellation lines" to="Tracer les constellations" />
   <word en="Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed." to="Fines lignes pointillées reliant les étoiles de chaque constellation selon sa forme réelle, comme une carte du ciel. Effet immédiat, sans redémarrage." />
@@ -2769,31 +3043,7 @@
   <word en="Low (Bass)" to="Bas (graves)" />
   <word en="Mid" to="Médium" />
   <word en="High (Treble)" to="Haut (aigus)" />
-  <word en="Grayscale" to="Niveaux de gris" />
-  <word en="Desaturates every UI element covered by this system, independent of the sliders below" to="Désature tous les éléments d'interface couverts par ce système, indépendamment des curseurs ci-dessous" />
-  <word en="1.0=neutral, &lt;1.0=flatter/lower contrast, &gt;1.0=punchier/higher contrast" to="1.0=neutre, &lt;1.0=plus plat/moins contrasté, &gt;1.0=plus percutant/plus contrasté" />
-  <word en="Shine" to="Brillant" />
-  <word en="Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest" to="Reflet diagonal fixe façon verre. 0=désactivé, 1.0=le plus fort" />
-  <word en="Floaters, Panels &amp; Notifications" to="Fenêtres, panneaux et notifications" />
-  <word en="Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles" to="Habillage des fenêtres, fonds des panneaux (notifications, panneaux de volume/déroulants), barres de titre, poignées de redimensionnement" />
-  <word en="Menu Bar &amp; Pie Menu" to="Barre de menus et menu radial" />
-  <word en="Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here." to="Fonds de la barre de menus et du menu radial, clignotement des chiclets, zone système. Les icônes de la barre d'outils sont sous Boutons, icônes et contrôles, pas ici." />
-  <word en="Buttons, Icons &amp; Controls" to="Boutons, icônes et contrôles" />
-  <word en="Buttons, toolbar &amp; CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected." to="Boutons, icônes de barre d'outils et CHUI, curseurs, barres de défilement, barres de progression, échantillons de couleur. Les photos de profil d'avatar/RL sont toujours protégées." />
-  <word en="Text, Chat &amp; Tooltips" to="Texte, chat et infobulles" />
-  <word en="Chat/IM text, nametags, tooltip &amp; notification text colors (notification backgrounds are under Floaters)" to="Couleurs du texte de chat/IM, des étiquettes de nom, des infobulles et des notifications (les fonds des notifications sont sous Fenêtres)" />
-  <word en="Inventory, Folders &amp; Items" to="Inventaire, dossiers et objets" />
-  <word en="Inventory panel colors, folder &amp; item type icons, filters, outfit gallery" to="Couleurs des panneaux d'inventaire, icônes de types de dossiers et d'objets, filtres, galerie de tenues" />
-  <word en="Map &amp; World Overlays" to="Carte et repères du monde" />
-  <word en="Minimap, beacons, pathfinding, selection silhouettes" to="Mini-carte, balises, recherche de chemin, contours de sélection" />
-  <word en="Script Editor" to="Éditeur de script" />
-  <word en="Script editor background and syntax highlighting" to="Fond de l'éditeur de script et coloration syntaxique" />
-  <word en="Everything Else" to="Tout le reste" />
-  <word en="Login screen and any other flat UI color not covered by the categories above" to="Écran de connexion et toute autre couleur unie de l'interface non couverte par les catégories ci-dessus" />
-  <word en="Enable fade-in" to="Fondu d'apparition" />
-  <word en="Floaters fade in smoothly over time instead of appearing instantly" to="Les fenêtres apparaissent en fondu au lieu de s'afficher instantanément" />
-  <word en="Fade-in time (seconds)" to="Durée du fondu (secondes)" />
-  <word en="How long a floater takes to fade from transparent to fully visible when it opens" to="Temps mis par une fenêtre pour passer de transparente à entièrement visible à l'ouverture" />
+  <word en="Colours, window design, chat colours and picture effects are all set there." to="Les couleurs, le design des fenêtres, les couleurs du chat et les effets d'image se règlent tous là." />
   <word en="Enable Ground Movement Smoothing" to="Lisser les déplacements au sol" />
   <word en="Smooth acceleration/deceleration for walking and running" to="Accélération/décélération progressive à la marche et à la course" />
   <word en="Acceleration (s)" to="Accélération (s)" />
@@ -2828,6 +3078,14 @@
   <word en="Particle Glow" to="Lueur de particules" />
   <word en="Use DXVK (Vulkan)" to="Utiliser DXVK (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="Remplace le backend D3D11/DXGI par la couche de traduction Vulkan fournie avec DXVK. Désactivé par défaut." />
+  <word en="Grass Height Offset (m)" to="Décalage hauteur herbe (m)" />
+  <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Relève ou abaisse toute l'herbe par rapport au sol. Une petite valeur négative comble l'écart sous les brins. Vous seul voyez le changement." />
+  <word en="Decode textures on the GPU" to="Décoder les textures sur le GPU" />
+  <word en="EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once." to="EXPÉRIMENTAL : décode les textures JPEG 2000 de 512x512 et plus sur le GPU (OpenCL) au lieu du CPU, ce qui libère des cœurs pendant le chargement. Repasse sur le CPU au moindre problème. Effet immédiat." />
+  <word en="Smallest texture on the GPU" to="Plus petite texture sur GPU" />
+  <word en="Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point." to="Les textures d'au moins cette taille (largeur x hauteur) sont décodées sur le GPU ; les plus petites restent sur le CPU, aussi rapide pour elles. 1024 est le point d'équilibre." />
+  <word en="GPU decodes at once" to="Décodages GPU simultanés" />
+  <word en="How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy." to="Nombre de textures que le GPU décode en même temps. Toute grosse texture arrivant quand le GPU est plein est décodée sur le CPU : un nombre bas sollicite le CPU, un nombre haut le GPU. 2 garde le GPU occupé." />
   <word en="Reset S24 Engine to defaults" to="Rétablir les réglages par défaut de S24 Engine" />
   <word en="Reset every S24 Engine setting to its default. Takes effect at once." to="Rétablit la valeur par défaut de chaque réglage S24 Engine. Effet immédiat." />
   <word en="Purge Texture Cache" to="Vider le cache des textures" />
@@ -2878,9 +3136,11 @@
   <word en="Sorting" to="Tri" />
   <word en="Distance and Depth" to="Distance et profondeur" />
   <word en="Projectors" to="Projecteurs" />
+  <word en="Picking" to="Sélection au clic" />
+  <word en="Automatic Masking" to="Masquage automatique" />
   <word en="Global" to="Global" />
   <word en="Depth and Fill" to="Profondeur et comblement" />
-  <word en="Water" to="Eau" />
+  <word en="Reach and Shape" to="Portée et forme" />
   <word en="Sampling" to="Échantillonnage" />
   <word en="Tone" to="Tonalité" />
   <word en="Light" to="Lumière" />
@@ -2889,14 +3149,12 @@
   <word en="Reflection gates" to="Seuils de réflexion" />
   <word en="Normal &amp; Specular Maps" to="Normal et specular maps" />
   <word en="Projector Specular" to="Spéculaire projecteurs" />
-  <word en="Legacy Materials" to="Anciens matériaux" />
   <word en="Surface" to="Surface" />
   <word en="Reflection" to="Réflexion" />
   <word en="Colour tint" to="Teinte de couleur" />
   <word en="Motion" to="Mouvement" />
   <word en="Depth" to="Profondeur" />
   <word en="Star Theme" to="Thème des étoiles" />
-  <word en="Stars" to="Étoiles" />
   <word en="Nebula and Meteors" to="Nébuleuses et météores" />
   <word en="2.5D Clouds" to="Nuages 2.5D" />
   <word en="Cloud Cells" to="Cellules des nuages" />
@@ -2904,16 +3162,14 @@
   <word en="10-band equalizer (VLC)" to="Égaliseur 10 bandes (VLC)" />
   <word en="Stream and Engine" to="Flux et moteur" />
   <word en="3-band equalizer (FMOD)" to="Égaliseur 3 bandes (FMOD)" />
-  <word en="Hue shift by area" to="Décalage de teinte par zone" />
-  <word en="Colour profiles" to="Profils de couleurs" />
-  <word en="UI Fade-in Time" to="Fondu de l'interface" />
-  <word en="Ground" to="Sol" />
   <word en="Flight" to="Vol" />
   <word en="Flight Thresholds" to="Seuils de vol" />
   <word en="GLTF" to="GLTF" />
   <word en="Mirrors and Cubemaps" to="Miroirs et cubemaps" />
   <word en="Selection Beam" to="Faisceau de sélection" />
   <word en="DXVK (Vulkan Backend)" to="DXVK (backend Vulkan)" />
+  <word en="Grass" to="Herbe" />
+  <word en="GPU Texture Decode" to="Décodage GPU des textures" />
   <word en="Caches" to="Caches" />
   <word en="Shaders and Logs" to="Shaders et journaux" />
   <word en="Danger Zone" to="Zone de danger" />
@@ -2992,7 +3248,6 @@
   <word en="Your time [TIME]" to="Votre heure [TIME]" />
   <word en="same from SL Time" to="même heure que SL" />
   <word en="[OFFSET] from SL Time" to="[OFFSET] / heure SL" />
-  <word en="DAY" to="JOUR" />
   <word en="NIGHT" to="NUIT" />
   <word en="Sec" to="Sec" />
   <word en="Now" to="Maint." />
@@ -3031,7 +3286,6 @@
   <word en="SHOW SELECTION" to="VOIR SÉLECTION" />
   <word en="centre the map on it" to="centrer la carte dessus" />
   <word en="MAP EFFECTS" to="EFFETS DE CARTE" />
-  <word en="REGION" to="RÉGION" />
   <word en="RATING" to="CATÉGORIE" />
   <word en="Every setting is back at its default" to="Tous les réglages sont revenus par défaut" />
   <word en="(detected: Class [NUMBER])" to="(détecté : classe [NUMBER])" />
@@ -3039,7 +3293,6 @@
   <word en="Active with the FMOD engine" to="Actif avec le moteur FMOD" />
   <word en="Bass" to="Graves" />
   <word en="Treble" to="Aigus" />
-  <word en="Tint" to="Teinte" />
   <word en="Over water" to="Sur l'eau" />
   <word en="rejected" to="rejeté" />
   <word en="blended" to="fondu" />
@@ -3051,21 +3304,6 @@
   <word en="evicting" to="éviction" />
   <word en="forced" to="forcée" />
   <word en="Eviction starts at [START] MB and is forced at [FORCE] MB." to="L'éviction commence à [START] MB et est forcée à [FORCE] MB." />
-  <word en="Accent" to="Accent" />
-  <word en="Second accent" to="Second accent" />
-  <word en="Window ground" to="Fond de fenêtre" />
-  <word en="Glass" to="Verre" />
-  <word en="Paste" to="Coller" />
-  <word en="No effect" to="Aucun effet" />
-  <word en="Colour cycle" to="Cycle de couleurs" />
-  <word en="Breathe" to="Respiration" />
-  <word en="Drift" to="Dérive" />
-  <word en="Tint window grounds too" to="Teinter aussi les fonds" />
-  <word en="Follow the Windows accent colour" to="Suivre la couleur d’accentuation Windows" />
-  <word en="Tint older windows to match" to="Accorder les anciennes fenêtres" />
-  <word en="The ground is darkened so that text stays readable." to="Le fond est assombri pour que le texte reste lisible." />
-  <word en="Windows set to DISP: Auto follow this theme. Warning colours never change." to="Les fenêtres en DISP: Auto suivent ce thème. Les couleurs d’alerte ne changent jamais." />
-  <word en="Reset" to="Rétablir" />
   <word en="[COUNT] changed" to="[COUNT] modifié(s)" />
   <word en="[COUNT] advanced settings hidden.  Show with Expert" to="[COUNT] réglages avancés masqués.  Affichez-les avec Expert" />
   <word en="1 advanced setting hidden.  Show with Expert" to="1 réglage avancé masqué.  Affichez-le avec Expert" />
@@ -3080,7 +3318,6 @@
   <word en="[COUNT] settings differ from the defaults. Changes apply as you make them." to="[COUNT] réglages diffèrent des valeurs par défaut. Les changements s'appliquent aussitôt." />
   <word en="1 setting differs from the defaults. Changes apply as you make them." to="1 réglage diffère des valeurs par défaut. Les changements s'appliquent aussitôt." />
   <word en="Every setting is at its default." to="Tous les réglages sont par défaut." />
-  <word en="Delete UI hue color profile '[NAME]'?" to="Supprimer le profil de teinte de l'interface « [NAME] » ?" />
   <word en="[NAME] is back at its defaults" to="[NAME] : valeurs par défaut rétablies" />
   <word en="Back to the default, [VALUE]" to="Revenir à la valeur par défaut, [VALUE]" />
   <word en="Back to the default" to="Revenir à la valeur par défaut" />
@@ -3090,7 +3327,6 @@
   <word en="Take any colour seen in the main view" to="Prélever une couleur visible dans la vue principale" />
   <word en="FACE TINT" to="TEINTE FACE" />
   <word en="Take the colour tint set on an object's face" to="Prélever la teinte appliquée à la face d'un objet" />
-  <word en="PASTE" to="COLLER" />
   <word en="Read a colour from the clipboard: hex, RGB or an LSL vector" to="Lire une couleur du presse-papiers : hexa, RVB ou vecteur LSL" />
   <word en="HOVER HEIGHT" to="HAUTEUR DE SURVOL" />
   <word en="CONVERSATIONS" to="CONVERSATIONS" />
@@ -3124,7 +3360,6 @@
   <word en="Fastest" to="Ultra-rapide" />
   <word en="Faster" to="Très rapide" />
   <word en="Balanced" to="Équilibré" />
-  <word en="Good" to="Bon" />
   <word en="Better" to="Supérieur" />
   <word en="Best" to="Optimal" />
   <word en="Back to what you opened with" to="Revenir à l'état d'ouverture" />
@@ -3233,9 +3468,6 @@
   <word en="BOTTOM BAR" to="BAS" />
   <word en="LEFT BAR" to="GAUCHE" />
   <word en="RIGHT BAR" to="DROITE" />
-  <word en="Glow on hover" to="Halo au survol" />
-  <word en="Sleep and rise" to="Veille et retour" />
-  <word en="Icons, floating names" to="Icônes, noms flottants" />
   <word en="The standard look. Always on screen." to="L’apparence normale. Toujours visible." />
   <word en="Shrinks to a thin rail until you approach." to="Se réduit à un fin liseré jusqu’à votre approche." />
   <word en="Icons only. Names appear on hover." to="Icônes seules. Le nom apparaît au survol." />
@@ -3251,4 +3483,28 @@
   <word en="INCOMING CALL" to="APPEL ENTRANT" />
   <word en="CALL" ctx="title" to="APPEL" />
   <word en="Incoming Call" to="Appel entrant" />
+  <word en="NOW PLAYING" to="EN COURS DE LECTURE" />
+  <word en="parcel" to="parcelle" />
+  <word en="in use" to="utilisé" />
+  <word en="avatar" to="avatar" />
+  <word en="outside" to="à l'extérieur" />
+  <word en="this parcel" to="cette parcelle" />
+  <word en="Start" to="Démarrer" />
+  <word en="Play" to="Lecture" />
+  <word en="NEARBY MEDIA" to="MÉDIAS À PROXIMITÉ" />
+  <word en="Stop all" to="Tout arrêter" />
+  <word en="Start all" to="Tout démarrer" />
+  <word en="Less" to="Moins" />
+  <word en="This parcel" to="Cette parcelle" />
+  <word en="Outside" to="À l'extérieur" />
+  <word en="No media nearby" to="Aucun média à proximité" />
+  <word en="Sound and media preferences" to="Préférences son et médias" />
+  <word en="CAMERA VIEWS" to="VUES DE LA CAMÉRA" />
+  <word en="GRAPHICS PRESETS" to="PRÉRÉGLAGES GRAPHIQUES" />
+  <word en="Click to mute or unmute" to="Cliquez pour couper ou rétablir le son" />
+  <word en="off" to="coupé" />
+  <word en="VOLUME" to="VOLUME" />
+  <word en="Master" to="Général" />
+  <word en="Gesture sounds" to="Sons des gestes" />
+  <word en="Click a name to mute it." to="Cliquez sur un nom pour le couper." />
 </words>

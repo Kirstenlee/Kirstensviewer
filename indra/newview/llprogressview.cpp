@@ -30,13 +30,11 @@
 
 #include "indra_constants.h"
 #include "llmath.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llui.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lltimer.h"
 #include "lltextbox.h"
-#include "llglheaders.h"
 
 #include "llagent.h"
 #include "llbutton.h"
@@ -254,11 +252,11 @@ void LLProgressView::drawStartTexture(F32 alpha)
             gDX.scalef(1.f, view_aspect / image_aspect, 1.f);
         }
         dx_rect_2d_simple_tex( getRect().getWidth(), getRect().getHeight() );
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     }
     else
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.color4f(0.f, 0.f, 0.f, 1.f);
         dx_rect_2d(getRect());
     }

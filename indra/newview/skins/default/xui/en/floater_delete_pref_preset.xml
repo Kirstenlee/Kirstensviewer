@@ -36,7 +36,7 @@
      layout="topleft"
      top_delta="40"
      left="20"
-     name="delete"
+     name="delete" role="danger"
      width="70"/>
     <button
      follows="top|left"

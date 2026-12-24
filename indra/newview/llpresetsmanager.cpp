@@ -34,7 +34,7 @@
 #include "lltrans.h"
 #include "lluictrlfactory.h"
 #include "llviewercontrol.h"
-#include "llfloaterpreference.h"
+#include "kvprefsactions.h"
 #include "llfloaterreg.h"
 #include "llfeaturemanager.h"
 #include "llagentcamera.h"
@@ -330,7 +330,6 @@ void LLPresetsManager::getWaterControlNames(std::vector<std::string>& names)
         "RenderWaterWindInfluence",
         "RenderWaterWindMagnitudeCap",
         "RenderWaterSSRIterations",
-        "RenderWaterSSRRayStep",
     };
     names = water_controls;
 }
@@ -362,17 +361,12 @@ bool LLPresetsManager::savePreset(const std::string& subdirectory, std::string n
 
     if (IS_GRAPHIC)
     {
-        LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-        if (instance && !createDefault)
+        if (!createDefault)
         {
             gSavedSettings.setString("PresetGraphicActive", name);
-            instance->getControlNames(name_list);
+            kvact::getGraphicsPresetSettings(name_list);
             LL_DEBUGS() << "saving preset '" << name << "'; " << name_list.size() << " names" << LL_ENDL;
             name_list.push_back("PresetGraphicActive");
-        }
-        else
-        {
-            LL_WARNS("Presets") << "preferences floater instance not found" << LL_ENDL;
         }
     }
     else if (IS_CAMERA)
@@ -554,11 +548,7 @@ void LLPresetsManager::loadPreset(const std::string& subdirectory, std::string n
         {
             gSavedSettings.setString("PresetGraphicActive", name);
 
-            LLFloaterPreference* instance = LLFloaterReg::findTypedInstance<LLFloaterPreference>("preferences");
-            if (instance)
-            {
-                instance->refreshEnabledGraphics();
-            }
+            kvact::refreshGraphics();
             triggerChangeSignal();
         }
         if(PRESETS_CAMERA == subdirectory)

@@ -109,9 +109,9 @@ bool LLCameraPresetFlatItem::postBuild()
 
     LLStyle::Params style;
     LLTextBox* name_text = getChild<LLTextBox>("preset_name");
-    LLFontDescriptor new_desc(name_text->getFont()->getFontDesc());
-    new_desc.setStyle(mIsDefaultPrest ? LLFontDX::ITALIC : LLFontDX::NORMAL);
-    LLFontDX* new_font = LLFontDX::getFont(new_desc);
+    DXFontDescriptor new_desc(name_text->getFont()->getFontDesc());
+    new_desc.setStyle(mIsDefaultPrest ? DXFont::ITALIC : DXFont::NORMAL);
+    DXFont* new_font = DXFont::getFont(new_desc);
     style.font = new_font;
     name_text->setText(mPresetName, style);
 

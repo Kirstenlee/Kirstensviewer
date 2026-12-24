@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="modal container" title="GUARDAR EL VESTUARIO"><button name="Save" label="Guardar" label_selected="Guardar" /><button name="Cancel" label="Cancelar" label_selected="Cancelar" /></floater>

@@ -32,7 +32,7 @@
 #include "llagent.h"
 #include "llaudioengine.h"
 #include "lldir.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llrand.h"
 #include "llsdserialize.h"
@@ -762,7 +762,7 @@ void KVSolitaireView::drawHud(KVFloaterSolitaire* g)
     const S32 led_w = 112;
     const S32 led_h = 36;
     const S32 led_top = 4;
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     kvgame::drawLed(mText, fromTop(mH, kBaizeLeft, led_top, led_w, led_h), kvui::fitText(sm, kvtr("SCORE"), led_w - 14), llformat("%04d", g->currentScore()), mA);
     kvgame::drawLed(mText, fromTop(mH, kBaizeLeft + led_w + 6, led_top, led_w, led_h), kvui::fitText(sm, kvtr("MOVES"), led_w - 14), llformat("%03d", g->mMoves), mA);
     const S32 secs = g->elapsedSeconds();
@@ -773,7 +773,7 @@ void KVSolitaireView::drawHud(KVFloaterSolitaire* g)
     kvgame::drawCutButton(mText, new_r, kvtr("New game"), mA, true, over(new_r), over(new_r) && mPressed);
     addHit(new_r, H_NEW);
     const LLRect chip_r = fromTop(mH, right - 112, led_top + 19, 112, 17);
-    kvgame::drawCutButton(mText, chip_r, kvgame::dispLabel(), mA, true, over(chip_r), over(chip_r) && mPressed);
+    kvgame::drawCutButton(mText, chip_r, kvgame::dispLabel(this), mA, true, over(chip_r), over(chip_r) && mPressed);
     addHit(chip_r, H_DISP);
 
     // the terminal line, under the readouts
@@ -795,7 +795,7 @@ void KVSolitaireView::drawTable(KVFloaterSolitaire* g)
     auto back = [&](const LLRect& r, bool hover)
     {
         kvgame::drawCardBackImage(r);
-        if (hover) { gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE); dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.8f), false); }
+        if (hover) { gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE); dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.8f), false); }
     };
 
     // the stock
@@ -869,19 +869,19 @@ void KVSolitaireView::drawBottom(KVFloaterSolitaire* g)
     const S32 top = kBaizeTop + kBaizeH + 8;
     const S32 led_w = 112;
     const S32 led_h = 34;
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     kvgame::drawLed(mText, fromTop(mH, kBaizeLeft, top, led_w, led_h), kvui::fitText(sm, kvtr("BEST"), led_w - 14), llformat("%04d", g->mBestScore), mA);
     kvgame::drawLed(mText, fromTop(mH, kBaizeLeft + led_w + 6, top, led_w, led_h), kvui::fitText(sm, kvtr("PLAYED"), led_w - 14), llformat("%03d", g->mGamesPlayed), mA);
     kvgame::drawLed(mText, fromTop(mH, kBaizeLeft + 2 * (led_w + 6), top, led_w, led_h), kvui::fitText(sm, kvtr("WON"), led_w - 14), llformat("%03d", g->mGamesWon), mA);
 
-    LLFontDX* mono = LLFontDX::getFontMonospace();
+    DXFont* mono = DXFont::getFontMonospace();
     const S32 y = mH - (top + led_h + 18);
-    kvui::addText(mText, kvui::fitText(mono, kvtr("CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3"), kBaizeW), mono, kBaizeLeft + 2, y, kvui::withAlpha(mA, 0.7f), LLFontDX::LEFT, LLFontDX::VCENTER);
+    kvui::addText(mText, kvui::fitText(mono, kvtr("CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3"), kBaizeW), mono, kBaizeLeft + 2, y, kvui::withAlpha(mA, 0.7f), DXFont::LEFT, DXFont::VCENTER);
 }
 
 void KVSolitaireView::draw()
 {
-    kvgame::accents(mA, mB);
+    kvgame::accents(this, mA, mB);
     const LLRect rect = getLocalRect();
     mW = rect.getWidth();
     mH = rect.getHeight();
@@ -903,7 +903,7 @@ void KVSolitaireView::draw()
     }
     mHits.clear();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     kvui::softBackdrop(rect, kvgame::kInk, mA, mB);
     LLLocalClipRect clip(rect);
 
@@ -937,7 +937,7 @@ bool KVSolitaireView::handleMouseDown(S32 x, S32 y, MASK mask)
         case H_FOUNDATION: g->onFoundationClicked(h.a); break;
         case H_TABLEAU: g->onTableauClicked(h.a, h.b); break;
         case H_NEW: g->onNewGameClicked(); break;
-        case H_DISP: kvgame::cycleTheme(); break;
+        case H_DISP: kvgame::cycleTheme(this); break;
         default: break;
         }
         return true;

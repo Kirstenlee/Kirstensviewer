@@ -28,9 +28,8 @@
 
 // library includes
 #include "llcoord.h"
-#include "llfontdx.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXFont.h"
+#include "DXRender.h"
 #include "llinventory.h"
 #include "llinventorydefines.h"
 #include "llpointer.h"
@@ -469,7 +468,7 @@ void draw_shockwave(F32 center_z, F32 t, S32 steps, LLColor4 color)
     F32 y = 0.f;
 
     LLColor4 ccol = LLColor4(1,1,1,(1.f-t)*0.25f);
-    gDX.begin(LLRender::TRIANGLE_FAN);
+    gDX.begin(DXRender::TRIANGLE_FAN);
     gDX.color4fv(ccol.mV);
     gDX.vertex3f(0.f, 0.f, center_z);
     // make sure circle is complete
@@ -501,7 +500,7 @@ void LLTracker::drawBeacon(LLVector3 pos_agent, std::string direction, LLColor4 
 
     LLColor4 c_col, col_next, col_edge, col_edge_next;
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
 
     if ("DOWN" == direction)
@@ -536,7 +535,7 @@ void LLTracker::drawBeacon(LLVector3 pos_agent, std::string direction, LLColor4 
 
     bool tracking_avatar = getTrackingStatus() == TRACKING_AVATAR;
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
 
     for (U32 i = 0; i < nRows; i++)
     {
@@ -635,8 +634,8 @@ void LLTracker::renderBeacon(LLVector3d pos_global,
 
     LLVector3 pos_agent = gAgent.getPosAgentFromGlobal(pos_global);
 
-    LLGLSTracker gls_tracker;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXStateTracker gls_tracker;
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXStateDisable cull_face(DX_CULL_FACE);
     DXDepthTest gls_depth(true, false);
 
@@ -651,7 +650,7 @@ void LLTracker::renderBeacon(LLVector3d pos_global,
     str += '\n';
     str += text;
 
-    hud_textp->setFont(LLFontDX::getFontSansSerif());
+    hud_textp->setFont(DXFont::getFontSansSerif());
     hud_textp->setZCompare(false);
     hud_textp->setColor(LLColor4(1.f, 1.f, 1.f, llmax(0.2f, llmin(1.f,(dist-FADE_DIST)/FADE_DIST))));
 

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="script_limits_my_avatar_panel" label="MIJN AVATAR"><text name="loading_text">Laden...</text><scroll_list name="scripts_list"><scroll_list.columns name="name" label="Objectnaam" /><scroll_list.columns name="urls" label="URL's" /><scroll_list.columns name="location" label="Locatie" /><scroll_list.columns name="size" label="Grootte (kb)" /></scroll_list><text name="script_memory">Scriptgebruik van avatar</text><button name="refresh_list_btn" label="Vernieuwen" /></panel>

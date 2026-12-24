@@ -233,20 +233,7 @@ void LLTeleportHistoryStorage::load()
     mHistoryChangedSignal(-1);
 }
 
-void LLTeleportHistoryStorage::dump() const
-{
-    LL_INFOS() << "Teleport history storage dump (" << mItems.size() << " items):" << LL_ENDL;
-
-    for (size_t i=0; i<mItems.size(); i++)
-    {
-        std::stringstream line;
-        line << i << ": " << mItems[i].mTitle;
-        line << " global pos: " << mItems[i].mGlobalPos;
-        line << " date: " << mItems[i].mDate;
-
-        LL_INFOS() << line.str() << LL_ENDL;
-    }
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 boost::signals2::connection LLTeleportHistoryStorage::setHistoryChangedCallback(history_callback_t cb)
 {
@@ -259,7 +246,6 @@ void LLTeleportHistoryStorage::goToItem(S32 idx)
     if (idx < 0 || idx >= (S32)mItems.size())
     {
         LL_WARNS() << "Invalid teleport history index (" << idx << ") specified" << LL_ENDL;
-        dump();
         return;
     }
 
@@ -273,7 +259,6 @@ void LLTeleportHistoryStorage::showItemOnMap(S32 idx)
     if (idx < 0 || idx >= (S32)mItems.size())
     {
         LL_WARNS() << "Invalid teleport history index (" << idx << ") specified" << LL_ENDL;
-        dump();
         return;
     }
 

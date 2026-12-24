@@ -24,83 +24,65 @@
  * $/LicenseInfo$
  */
 
+/**
+ * [S24] drawn drop-down
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 #include "llviewerprecompiledheaders.h"
 
 #include "llpanelnearbymedia.h"
 
+#include "kvlang.h"
 #include "llaudioengine.h"
 #include "llbase64.h"
-#include "llcheckboxctrl.h"
 #include "llclipboard.h"
-#include "llcombobox.h"
-#include "llresizebar.h"
-#include "llresizehandle.h"
-#include "llscrolllistctrl.h"
-#include "llscrolllistitem.h"
-#include "llscrolllistcell.h"
-#include "llslider.h"
-#include "llsliderctrl.h"
-#include "llagent.h"
-#include "llagentui.h"
-#include "llbutton.h"
-#include "lltextbox.h"
+#include "llfloaterkvprefs.h"
+#include "lltoggleablemenu.h"
+#include "llviewercontrol.h"
+#include "llvieweraudio.h"
 #include "llviewermedia.h"
+#include "llviewermediafocus.h"
+#include "llviewermenu.h"
 #include "llviewerparcelaskplay.h"
 #include "llviewerparcelmedia.h"
-#include "llviewerregion.h"
-#include "llviewermediafocus.h"
 #include "llviewerparcelmgr.h"
-#include "llparcel.h"
-#include "llpluginclassmedia.h"
-#include "llvovolume.h"
-#include "llstatusbar.h"
-#include "llsdutil.h"
-#include "lltoggleablemenu.h"
-#include "llvieweraudio.h"
-#include "llviewermenu.h"
-
-#include "llfloaterkvprefs.h"
-#include "llfloaterreg.h"
-#include "llfloaterpreference.h" // for the gear icon
-#include "lltabcontainer.h"
-
-#include <stringize.h>
-
-extern LLControlGroup gSavedSettings;
+#include "llviewerwindow.h"
 
 static const LLUUID PARCEL_MEDIA_LIST_ITEM_UUID = LLUUID("CAB5920F-E484-4233-8621-384CF373A321");
 static const LLUUID PARCEL_AUDIO_LIST_ITEM_UUID = LLUUID("DF4B020D-8A24-4B95-AB5D-CA970D694822");
 
-//
-// LLPanelNearByMedia
-//
+// +--------------------------------------------------------------------------+
+// | Setup                                                                    |
+// +--------------------------------------------------------------------------+
 
-
+// [S24] XUI holds the shell and the localised names
 LLPanelNearByMedia::LLPanelNearByMedia()
-:   mMediaList(NULL),
-      mEnableAllCtrl(NULL),
-      mDebugInfoVisible(false),
-      mParcelMediaItem(NULL),
-      mParcelAudioItem(NULL),
-      mMoreLessBtn(NULL)
+:   KVDropPanel(310)
 {
     // This is just an initial value, mParcelAudioAutoStart does not affect ParcelMediaAutoPlayEnable
     mParcelAudioAutoStart = gSavedSettings.getS32("ParcelMediaAutoPlayEnable") != 0
                             && gSavedSettings.getBOOL("MediaTentativeAutoPlay");
-
     gSavedSettings.getControl("ParcelMediaAutoPlayEnable")->getSignal()->connect(boost::bind(&LLPanelNearByMedia::handleMediaAutoPlayChanged, this, _2));
-
-    mCommitCallbackRegistrar.add("MediaListCtrl.EnableAll",     boost::bind(&LLPanelNearByMedia::onClickEnableAll, this));
-    mCommitCallbackRegistrar.add("MediaListCtrl.DisableAll",        boost::bind(&LLPanelNearByMedia::onClickDisableAll, this));
-    mCommitCallbackRegistrar.add("MediaListCtrl.GoMediaPrefs", boost::bind(&LLPanelNearByMedia::onAdvancedButtonClick, this));
-    mCommitCallbackRegistrar.add("MediaListCtrl.MoreLess", boost::bind(&LLPanelNearByMedia::onMoreLess, this));
-    mCommitCallbackRegistrar.add("SelectedMediaCtrl.Stop",      boost::bind(&LLPanelNearByMedia::onClickSelectedMediaStop, this));
-    mCommitCallbackRegistrar.add("SelectedMediaCtrl.Play",      boost::bind(&LLPanelNearByMedia::onClickSelectedMediaPlay, this));
-    mCommitCallbackRegistrar.add("SelectedMediaCtrl.Pause",     boost::bind(&LLPanelNearByMedia::onClickSelectedMediaPause, this));
-    mCommitCallbackRegistrar.add("SelectedMediaCtrl.Mute",      boost::bind(&LLPanelNearByMedia::onClickSelectedMediaMute, this));
-    mCommitCallbackRegistrar.add("SelectedMediaCtrl.Volume",    boost::bind(&LLPanelNearByMedia::onCommitSelectedMediaVolume, this));
-    mCommitCallbackRegistrar.add("SelectedMediaCtrl.Zoom",      boost::bind(&LLPanelNearByMedia::onClickSelectedMediaZoom, this));
-    mCommitCallbackRegistrar.add("SelectedMediaCtrl.Unzoom",    boost::bind(&LLPanelNearByMedia::onClickSelectedMediaUnzoom, this));
 
     // Context menu handler.
     mCommitCallbackRegistrar.add("SelectedMediaCtrl.Action",
@@ -114,78 +96,17 @@ LLPanelNearByMedia::LLPanelNearByMedia()
                                      return onMenuVisible(data);
                                  });
 
-    buildFromFile( "panel_nearby_media.xml");
+    buildFromFile("panel_nearby_media.xml");
 }
 
-LLPanelNearByMedia::~LLPanelNearByMedia()
-{
-}
-
+// [S24] names from the shell, and the right click menu
 bool LLPanelNearByMedia::postBuild()
 {
     LLPanelPulldown::postBuild();
 
-    const S32 RESIZE_BAR_THICKNESS = 6;
-    LLResizeBar::Params p;
-    p.rect = LLRect(0, RESIZE_BAR_THICKNESS, getRect().getWidth(), 0);
-    p.name = "resizebar_bottom";
-    p.min_size = getRect().getHeight();
-    p.side = LLResizeBar::BOTTOM;
-    p.resizing_view = this;
-    addChild( LLUICtrlFactory::create<LLResizeBar>(p) );
-
-    p.rect = LLRect( 0, getRect().getHeight(), RESIZE_BAR_THICKNESS, 0);
-    p.name = "resizebar_left";
-    p.min_size = getRect().getWidth();
-    p.side = LLResizeBar::LEFT;
-    addChild( LLUICtrlFactory::create<LLResizeBar>(p) );
-
-    LLResizeHandle::Params resize_handle_p;
-    resize_handle_p.rect = LLRect( 0, RESIZE_HANDLE_HEIGHT, RESIZE_HANDLE_WIDTH, 0 );
-    resize_handle_p.mouse_opaque(false);
-    resize_handle_p.min_width(getRect().getWidth());
-    resize_handle_p.min_height(getRect().getHeight());
-    resize_handle_p.corner(LLResizeHandle::LEFT_BOTTOM);
-    addChild(LLUICtrlFactory::create<LLResizeHandle>(resize_handle_p));
-
-    mNearbyMediaPanel = getChild<LLUICtrl>("nearby_media_panel");
-    mMediaList = getChild<LLScrollListCtrl>("media_list");
-    mEnableAllCtrl = getChild<LLUICtrl>("all_nearby_media_enable_btn");
-    mDisableAllCtrl = getChild<LLUICtrl>("all_nearby_media_disable_btn");
-    mShowCtrl = getChild<LLComboBox>("show_combo");
-
-    // Dynamic (selection-dependent) controls
-    mStopCtrl = getChild<LLUICtrl>("stop");
-    mPlayCtrl = getChild<LLUICtrl>("play");
-    mPauseCtrl = getChild<LLUICtrl>("pause");
-    mMuteCtrl = getChild<LLUICtrl>("mute");
-    mVolumeSliderCtrl = getChild<LLUICtrl>("volume_slider_ctrl");
-    mZoomCtrl = getChild<LLUICtrl>("zoom");
-    mUnzoomCtrl = getChild<LLUICtrl>("unzoom");
-    mVolumeSlider = getChild<LLSlider>("volume_slider");
-    mMuteBtn = getChild<LLButton>("mute_btn");
-    mMoreLessBtn = getChild<LLButton>("more_btn");
-
     mEmptyNameString = getString("empty_item_text");
     mParcelMediaName = getString("parcel_media_name");
     mParcelAudioName = getString("parcel_audio_name");
-    mPlayingString = getString("playing_suffix");
-
-    mMediaList->setDoubleClickCallback(onZoomMedia, this);
-    mMediaList->sortByColumnIndex(PROXIMITY_COLUMN, true);
-    mMediaList->sortByColumnIndex(VISIBILITY_COLUMN, false);
-
-    refreshList();
-    updateControls();
-    updateColumns();
-
-    LLView* minimized_controls = getChildView("minimized_controls");
-    mMoreRect = getRect();
-    mLessRect = getRect();
-    mLessRect.mBottom = minimized_controls->getRect().mBottom;
-
-    mMoreLessBtn->setVisible(false);
-    onMoreLess();
 
     mContextMenu = LLUICtrlFactory::getInstance()->createFromFile<LLToggleableMenu>(
         "menu_nearby_media.xml",
@@ -195,6 +116,7 @@ bool LLPanelNearByMedia::postBuild()
     return true;
 }
 
+// [LL]
 void LLPanelNearByMedia::handleMediaAutoPlayChanged(const LLSD& newvalue)
 {
     // update mParcelAudioAutoStartMode if "ParcelMediaAutoPlayEnable" changes
@@ -211,683 +133,362 @@ void LLPanelNearByMedia::handleMediaAutoPlayChanged(const LLSD& newvalue)
     inst->cancelNotification();
 }
 
-/*virtual*/
-void LLPanelNearByMedia::reshape(S32 width, S32 height, bool called_from_parent)
-{
-    LLPanelPulldown::reshape(width, height, called_from_parent);
-
-    if (mMoreLessBtn && mMoreLessBtn->getValue().asBoolean())
-    {
-        mMoreRect = getRect();
-    }
-
-}
-
-/*virtual*/
-void LLPanelNearByMedia::draw()
-{
-    // keep bottom of panel on screen
-    LLRect screen_rect = calcScreenRect();
-    if (screen_rect.mBottom < 0)
-    {
-        LLRect new_rect = getRect();
-        new_rect.mBottom += 0 - screen_rect.mBottom;
-        setShape(new_rect);
-    }
-
-    refreshList();
-    updateControls();
-
-    LLPanelPulldown::draw();
-}
-
-/*virtual*/
-bool LLPanelNearByMedia::handleHover(S32 x, S32 y, MASK mask)
-{
-    LLPanelPulldown::handleHover(x, y, mask);
-
-    // If we are hovering over this panel, make sure to clear any hovered media
-    // ID.  Note that the more general solution would be to clear this ID when
-    // the mouse leaves the in-scene view, but that proved to be problematic.
-    // See EXT-5517
-    LLViewerMediaFocus::getInstance()->clearHover();
-
-    // Always handle
-    return true;
-}
-
-bool LLPanelNearByMedia::handleRightMouseDown(S32 x, S32 y, MASK mask)
-{
-    S32 x_list, y_list;
-    localPointToOtherView(x, y, &x_list, &y_list, mMediaList);
-    if (mMoreLessBtn->getToggleState()
-        && mMediaList->pointInView(x_list, y_list))
-    {
-        LLScrollListItem* hit_item = mMediaList->hitItem(x_list, y_list);
-        bool selected = hit_item && hit_item->getSelected();
-        if (!selected)
-        {
-            selected = mMediaList->selectItemAt(x_list, y_list, mask);
-        }
-
-        if (selected && mContextMenu)
-        {
-            mContextMenu->buildDrawLabels();
-            mContextMenu->updateParent(LLMenuGL::sMenuContainer);
-            LLMenuGL::showPopup(this, mContextMenu, x, y);
-            return true;
-        }
-    }
-
-    return LLPanelPulldown::handleRightMouseDown(x, y, mask);
-}
-
-
-void LLPanelNearByMedia::onVisibilityChange(bool new_visibility)
-{
-    if (!new_visibility && mContextMenu->getVisible())
-    {
-        gMenuHolder->hideMenus();
-    }
-    LLPanelPulldown::onVisibilityChange(new_visibility);
-}
-
+// [LL]
 bool LLPanelNearByMedia::getParcelAudioAutoStart()
 {
     return mParcelAudioAutoStart;
 }
 
-LLScrollListItem* LLPanelNearByMedia::addListItem(const LLUUID &id)
+// +--------------------------------------------------------------------------+
+// | What is around                                                           |
+// +--------------------------------------------------------------------------+
+
+// [S24] the parcel's own media and music, listed first
+void LLPanelNearByMedia::addParcelItems()
 {
-    if (NULL == mMediaList) return NULL;
-
-    // Just set up the columns -- the values will be filled in by updateListItem().
-
-    LLSD row;
-    row["id"] = id;
-
-    LLSD &columns = row["columns"];
-
-    columns[CHECKBOX_COLUMN]["column"] = "media_checkbox_ctrl";
-    columns[CHECKBOX_COLUMN]["type"] = "checkbox";
-    //if(mDebugInfoVisible)
-    {
-    columns[PROXIMITY_COLUMN]["column"] = "media_proximity";
-    columns[PROXIMITY_COLUMN]["value"] = "";
-        columns[VISIBILITY_COLUMN]["column"] = "media_visibility";
-        columns[VISIBILITY_COLUMN]["value"] = "";
-        columns[CLASS_COLUMN]["column"] = "media_class";
-        columns[CLASS_COLUMN]["type"] = "text";
-        columns[CLASS_COLUMN]["value"] = "";
-    }
-    columns[NAME_COLUMN]["column"] = "media_name";
-    columns[NAME_COLUMN]["type"] = "text";
-    columns[NAME_COLUMN]["value"] = "";
-    //if(mDebugInfoVisible)
-    {
-        columns[DEBUG_COLUMN]["column"] = "media_debug";
-        columns[DEBUG_COLUMN]["type"] = "text";
-        columns[DEBUG_COLUMN]["value"] = "";
-    }
-
-    LLScrollListItem* new_item = mMediaList->addElement(row);
-    if (NULL != new_item)
-    {
-        LLScrollListCheck* scroll_list_check = dynamic_cast<LLScrollListCheck*>(new_item->getColumn(CHECKBOX_COLUMN));
-        if (scroll_list_check)
-        {
-            LLCheckBoxCtrl *check = scroll_list_check->getCheckBox();
-            check->setCommitCallback(boost::bind(&LLPanelNearByMedia::onCheckItem, this, _1, id));
-        }
-    }
-    return new_item;
-}
-
-void LLPanelNearByMedia::updateListItem(LLScrollListItem* item, LLViewerMediaImpl* impl)
-{
-    std::string item_name;
-    std::string item_tooltip;
-    std::string debug_str;
-    LLPanelNearByMedia::MediaClass media_class = MEDIA_CLASS_ALL;
-
-    getNameAndUrlHelper(impl, item_name, item_tooltip, mEmptyNameString);
-    // Focused
-    if (impl->hasFocus())
-    {
-        media_class = MEDIA_CLASS_FOCUSED;
-    }
-    // Is attached to another avatar?
-    else if (impl->isAttachedToAnotherAvatar())
-    {
-        media_class = MEDIA_CLASS_ON_OTHERS;
-    }
-    // Outside agent parcel
-    else if (!impl->isInAgentParcel())
-    {
-        media_class = MEDIA_CLASS_OUTSIDE_PARCEL;
-    }
-    else {
-        // inside parcel
-        media_class = MEDIA_CLASS_WITHIN_PARCEL;
-    }
-
-    if(mDebugInfoVisible)
-    {
-        debug_str += llformat("%g/", (float)impl->getInterest());
-
-        // proximity distance is actually distance squared -- display it as straight distance.
-        debug_str += llformat("%g/", (F32) sqrt(impl->getProximityDistance()));
-
-        //          s += llformat("%g/", (float)impl->getCPUUsage());
-        //          s += llformat("%g/", (float)impl->getApproximateTextureInterest());
-        debug_str += llformat("%g/", (float)(NULL == impl->getSomeObject()) ? 0.0 : impl->getSomeObject()->getPixelArea());
-
-        debug_str += LLPluginClassMedia::priorityToString(impl->getPriority());
-
-        if(impl->hasMedia())
-        {
-            debug_str += '@';
-        }
-        else if(impl->isPlayable())
-        {
-            debug_str += '+';
-        }
-        else if(impl->isForcedUnloaded())
-        {
-            debug_str += '!';
-        }
-    }
-
-    updateListItem(item,
-                   item_name,
-                   item_tooltip,
-                   impl->getProximity(),
-                   impl->isMediaDisabled(),
-                   impl->hasMedia(),
-                   impl->isMediaTimeBased() &&  impl->isMediaPlaying(),
-                   media_class,
-                   debug_str);
-}
-
-void LLPanelNearByMedia::updateListItem(LLScrollListItem* item,
-                                          const std::string &item_name,
-                                          const std::string &item_tooltip,
-                                          S32 proximity,
-                                          bool is_disabled,
-                                          bool has_media,
-                                          bool is_time_based_and_playing,
-                                          LLPanelNearByMedia::MediaClass media_class,
-                                          const std::string &debug_str)
-{
-    LLScrollListCell* cell = item->getColumn(PROXIMITY_COLUMN);
-    if(cell)
-    {
-        // since we are forced to sort by text, encode sort order as string
-        std::string proximity_string = STRINGIZE(proximity);
-        std::string old_proximity_string = cell->getValue().asString();
-        if(proximity_string != old_proximity_string)
-        {
-            cell->setValue(proximity_string);
-            mMediaList->setNeedsSort(true);
-        }
-    }
-
-    cell = item->getColumn(CHECKBOX_COLUMN);
-    if(cell)
-    {
-        cell->setValue(!is_disabled);
-    }
-
-    cell = item->getColumn(VISIBILITY_COLUMN);
-    if(cell)
-    {
-        S32 old_visibility = cell->getValue();
-        // *HACK ALERT: force ordering of Media before Audio before the rest of the list
-        S32 new_visibility =
-            item->getUUID() == PARCEL_MEDIA_LIST_ITEM_UUID ? 3
-            : item->getUUID() == PARCEL_AUDIO_LIST_ITEM_UUID ? 2
-            : (has_media) ? 1
-            : ((is_disabled) ? 0
-            : -1);
-        cell->setValue(STRINGIZE(new_visibility));
-        if (new_visibility != old_visibility)
-        {
-            mMediaList->setNeedsSort(true);
-        }
-    }
-
-    cell = item->getColumn(NAME_COLUMN);
-    if(cell)
-    {
-        std::string name = item_name;
-        std::string old_name = cell->getValue().asString();
-        if (has_media)
-        {
-            name += " " + mPlayingString;
-        }
-        if (name != old_name)
-        {
-            cell->setValue(name);
-        }
-        cell->setToolTip(item_tooltip);
-
-        // *TODO: Make these font styles/colors configurable via XUI
-        U8 font_style = LLFontDX::NORMAL;
-        LLColor4 cell_color = LLColor4::white;
-
-        // Only colorize by class in debug
-        if (mDebugInfoVisible)
-        {
-            switch (media_class) {
-                case MEDIA_CLASS_FOCUSED:
-                    cell_color = LLColor4::yellow;
-                    break;
-                case MEDIA_CLASS_ON_OTHERS:
-                    cell_color = LLColor4::red;
-                    break;
-                case MEDIA_CLASS_OUTSIDE_PARCEL:
-                    cell_color = LLColor4::orange;
-                    break;
-                case MEDIA_CLASS_WITHIN_PARCEL:
-                default:
-                    break;
-            }
-        }
-        if (is_disabled)
-        {
-            if (mDebugInfoVisible)
-            {
-                font_style |= LLFontDX::ITALIC;
-                cell_color = LLColor4::black;
-            }
-            else {
-                // Dim it if it is disabled
-                cell_color.setAlpha(0.25);
-            }
-        }
-        // Dim it if it isn't "showing"
-        else if (!has_media)
-        {
-            cell_color.setAlpha(0.25);
-        }
-        // Bold it if it is time-based media and it is playing
-        else if (is_time_based_and_playing)
-        {
-            if (mDebugInfoVisible) font_style |= LLFontDX::BOLD;
-        }
-        cell->setColor(cell_color);
-        LLScrollListText *text_cell = dynamic_cast<LLScrollListText*> (cell);
-        if (text_cell)
-        {
-            text_cell->setFontStyle(font_style);
-        }
-    }
-
-    cell = item->getColumn(CLASS_COLUMN);
-    if(cell)
-    {
-        // TODO: clean this up!
-        cell->setValue(STRINGIZE(media_class));
-    }
-
-    if(mDebugInfoVisible)
-    {
-        cell = item->getColumn(DEBUG_COLUMN);
-        if(cell)
-        {
-            cell->setValue(debug_str);
-        }
-    }
-}
-
-void LLPanelNearByMedia::removeListItem(const LLUUID &id)
-{
-    if (NULL == mMediaList) return;
-
-    mMediaList->deleteSingleItem(mMediaList->getItemIndex(id));
-    mMediaList->updateLayout();
-}
-
-void LLPanelNearByMedia::refreshParcelItems()
-{
-    //
-    // First add/remove the "fake" items Parcel Media and Parcel Audio.
-    // These items will have special UUIDs
-    //    PARCEL_MEDIA_LIST_ITEM_UUID
-    //    PARCEL_AUDIO_LIST_ITEM_UUID
-    //
-    // Get the filter choice.
-    const LLSD &choice_llsd = mShowCtrl->getSelectedValue();
-    MediaClass choice = (MediaClass)choice_llsd.asInteger();
     // Only show "special parcel items" if "All" or "Within" filter
     // (and if media is "enabled")
-    bool should_include = (choice == MEDIA_CLASS_ALL || choice == MEDIA_CLASS_WITHIN_PARCEL);
+    if (mFilter != MEDIA_CLASS_ALL && mFilter != MEDIA_CLASS_WITHIN_PARCEL) { return; }
+
     LLViewerMedia* media_inst = LLViewerMedia::getInstance();
-
-    // First Parcel Media: add or remove it as necessary
-    if (gSavedSettings.getBOOL("AudioStreamingMedia") && should_include && media_inst->hasParcelMedia())
+    if (gSavedSettings.getBOOL("AudioStreamingMedia") && media_inst->hasParcelMedia())
     {
-        // Yes, there is parcel media.
-        if (NULL == mParcelMediaItem)
-        {
-            mParcelMediaItem = addListItem(PARCEL_MEDIA_LIST_ITEM_UUID);
-            mMediaList->setNeedsSort(true);
-        }
+        LLViewerMediaImpl* impl = LLViewerParcelMedia::getInstance()->getParcelMedia();
+        std::string name, url;
+        getNameAndUrlHelper(impl, name, url, "");
+        const bool disabled = impl == nullptr || impl->isMediaDisabled();
+        const bool showing = impl != nullptr && !LLViewerParcelMedia::getInstance()->getURL().empty();
+        mItems.push_back({ PARCEL_MEDIA_LIST_ITEM_UUID, mParcelMediaName,
+                           (name.empty() || name == url) ? url : name + " : " + url,
+                           kvtr("parcel"), 3, -2, disabled, showing });
     }
-    else {
-        if (NULL != mParcelMediaItem) {
-            removeListItem(PARCEL_MEDIA_LIST_ITEM_UUID);
-            mParcelMediaItem = NULL;
-            mMediaList->setNeedsSort(true);
-        }
-    }
-
-    // ... then update it
-    if (NULL != mParcelMediaItem)
+    if (media_inst->hasParcelAudio() && gSavedSettings.getBOOL("AudioStreamingMusic"))
     {
-        std::string name, url, tooltip;
-        getNameAndUrlHelper(LLViewerParcelMedia::getInstance()->getParcelMedia(), name, url, "");
-        if (name.empty() || name == url)
-        {
-            tooltip = url;
-        }
-        else
-        {
-            tooltip = name + " : " + url;
-        }
-        LLViewerMediaImpl *impl = LLViewerParcelMedia::getInstance()->getParcelMedia();
-        updateListItem(mParcelMediaItem,
-                       mParcelMediaName,
-                       tooltip,
-                       -2, // Proximity closer than anything else, before Parcel Audio
-                       impl == NULL || impl->isMediaDisabled(),
-                       impl != NULL && !LLViewerParcelMedia::getInstance()->getURL().empty(),
-                       impl != NULL && impl->isMediaTimeBased() &&  impl->isMediaPlaying(),
-                       MEDIA_CLASS_ALL,
-                       "parcel media");
-    }
-
-    // Next Parcel Audio: add or remove it as necessary (don't show if disabled in prefs)
-    if (should_include && media_inst->hasParcelAudio() && gSavedSettings.getBOOL("AudioStreamingMusic"))
-    {
-        // Yes, there is parcel audio.
-        if (NULL == mParcelAudioItem)
-        {
-            mParcelAudioItem = addListItem(PARCEL_AUDIO_LIST_ITEM_UUID);
-            mMediaList->setNeedsSort(true);
-        }
-    }
-    else {
-        if (NULL != mParcelAudioItem) {
-            removeListItem(PARCEL_AUDIO_LIST_ITEM_UUID);
-            mParcelAudioItem = NULL;
-            mMediaList->setNeedsSort(true);
-        }
-    }
-
-    // ... then update it
-    if (NULL != mParcelAudioItem)
-    {
-        bool is_playing = media_inst->isParcelAudioPlaying();
-
-        std::string url;
-        url = media_inst->getParcelAudioURL();
-
-        updateListItem(mParcelAudioItem,
-                       mParcelAudioName,
-                       url,
-                       -1, // Proximity after Parcel Media, but closer than anything else
-                       (!is_playing),
-                       is_playing,
-                       is_playing,
-                       MEDIA_CLASS_ALL,
-                       "parcel audio");
+        const bool playing = media_inst->isParcelAudioPlaying();
+        mItems.push_back({ PARCEL_AUDIO_LIST_ITEM_UUID, mParcelAudioName, media_inst->getParcelAudioURL(),
+                           kvtr("parcel"), 2, -1, !playing, playing });
     }
 }
 
-void LLPanelNearByMedia::refreshList()
+// [LL] the filter choice
+bool LLPanelNearByMedia::shouldShow(LLViewerMediaImpl* impl) const
 {
-    bool all_items_deleted = false;
-
-    if(!mMediaList)
+    switch (mFilter)
     {
-        // None of this makes any sense if the media list isn't there.
-        return;
+        case MEDIA_CLASS_WITHIN_PARCEL:
+            return impl->isInAgentParcel();
+        case MEDIA_CLASS_OUTSIDE_PARCEL:
+            return !impl->isInAgentParcel();
+        case MEDIA_CLASS_ON_OTHERS:
+            return impl->isAttachedToAnotherAvatar();
+        default:
+            return true;
     }
+}
 
-    // Check whether the debug column has been shown/hidden.
-    bool debug_info_visible = gSavedSettings.getBOOL("MediaPerformanceManagerDebug");
-    if(debug_info_visible != mDebugInfoVisible)
-    {
-        mDebugInfoVisible = debug_info_visible;
+// [S24] rebuilt each frame the panel is open
+void LLPanelNearByMedia::refresh()
+{
+    mItems.clear();
+    addParcelItems();
 
-        // Clear all items so the list gets regenerated.
-        mMediaList->deleteAllItems();
-        mParcelAudioItem = NULL;
-        mParcelMediaItem = NULL;
-        all_items_deleted = true;
-
-        updateColumns();
-    }
-
-    refreshParcelItems();
-
-    // Get the canonical list from LLViewerMedia
     LLViewerMedia* media_inst = LLViewerMedia::getInstance();
-    LLViewerMedia::impl_list impls = media_inst->getPriorityList();
-    LLViewerMedia::impl_list::iterator priority_iter;
-
     U32 disabled_count = 0;
-
-    // iterate over the impl list, creating rows as necessary.
-    for(priority_iter = impls.begin(); priority_iter != impls.end(); priority_iter++)
+    for (LLViewerMediaImpl* impl : media_inst->getPriorityList())
     {
-        LLViewerMediaImpl *impl = *priority_iter;
+        if (impl->isParcelMedia()) { continue; }
+        if (impl->isMediaDisabled()) { disabled_count++; }
+        if (impl->getProximity() < 0 || !shouldShow(impl)) { continue; }
 
-        // If we just emptied out the list, every flag needs to be reset.
-        if(all_items_deleted)
-        {
-            impl->setInNearbyMediaList(false);
-        }
-
-        if (!impl->isParcelMedia())
-        {
-            LLUUID media_id = impl->getMediaTextureID();
-            S32 proximity = impl->getProximity();
-            // This is expensive (i.e. a linear search) -- don't use it here.  We now use mInNearbyMediaList instead.
-            //S32 index = mMediaList->getItemIndex(media_id);
-            if (proximity < 0 || !shouldShow(impl))
-            {
-                if (impl->getInNearbyMediaList())
-                {
-                    // There's a row for this impl -- remove it.
-                    removeListItem(media_id);
-                    impl->setInNearbyMediaList(false);
-                }
-            }
-            else
-            {
-                if (!impl->getInNearbyMediaList())
-                {
-                    // We don't have a row for this impl -- add one.
-                    addListItem(media_id);
-                    impl->setInNearbyMediaList(true);
-                }
-            }
-            // Update counts
-            if (impl->isMediaDisabled())
-            {
-                disabled_count++;
-            }
-        }
+        std::string name, url;
+        getNameAndUrlHelper(impl, name, url, mEmptyNameString);
+        const std::string where = impl->hasFocus() ? kvtr("in use")
+            : impl->isAttachedToAnotherAvatar() ? kvtr("avatar")
+            : !impl->isInAgentParcel() ? kvtr("outside")
+            : kvtr("this parcel");
+        const S32 rank = impl->hasMedia() ? 1 : impl->isMediaDisabled() ? 0 : -1;
+        mItems.push_back({ impl->getMediaTextureID(), name, url, where, rank, impl->getProximity(),
+                           impl->isMediaDisabled(), impl->hasMedia() });
     }
-    mDisableAllCtrl->setEnabled((gSavedSettings.getBOOL("AudioStreamingMusic") ||
-                                 gSavedSettings.getBOOL("AudioStreamingMedia")) &&
-                                (media_inst->isAnyMediaShowing() ||
-                                 media_inst->isParcelMediaPlaying() ||
-                                 media_inst->isParcelAudioPlaying()));
+    std::stable_sort(mItems.begin(), mItems.end(),
+                     [](const Item& a, const Item& b)
+                     { return a.rank != b.rank ? a.rank > b.rank : a.proximity < b.proximity; });
 
-    mEnableAllCtrl->setEnabled( (gSavedSettings.getBOOL("AudioStreamingMusic") ||
-                                gSavedSettings.getBOOL("AudioStreamingMedia")) &&
-                               (disabled_count > 0 ||
-                                // parcel media (if we have it, and it isn't playing, enable "start")
-                                (media_inst->hasParcelMedia() && ! media_inst->isParcelMediaPlaying()) ||
-                                // parcel audio (if we have it, and it isn't playing, enable "start")
-                                (media_inst->hasParcelAudio() && ! media_inst->isParcelAudioPlaying())));
+    const bool streaming = gSavedSettings.getBOOL("AudioStreamingMusic") || gSavedSettings.getBOOL("AudioStreamingMedia");
+    mCanStop = streaming && (media_inst->isAnyMediaShowing() ||
+                             media_inst->isParcelMediaPlaying() ||
+                             media_inst->isParcelAudioPlaying());
+    mCanStart = streaming && (disabled_count > 0 ||
+                              (media_inst->hasParcelMedia() && !media_inst->isParcelMediaPlaying()) ||
+                              (media_inst->hasParcelAudio() && !media_inst->isParcelAudioPlaying()));
 
-    // Iterate over the rows in the control, updating ones whose impl exists, and deleting ones whose impl has gone away.
-    std::vector<LLScrollListItem*> items = mMediaList->getAllData();
+    // the selection follows the media in focus or under the pointer in world
+    const LLUUID target = LLViewerMediaFocus::getInstance()->getControlsMediaID();
+    if (target.notNull()) { mSelected = target; }
+}
 
-    for (std::vector<LLScrollListItem*>::iterator item_it = items.begin();
-        item_it != items.end();
-        ++item_it)
+const LLPanelNearByMedia::Item* LLPanelNearByMedia::selected() const
+{
+    for (const Item& item : mItems)
     {
-        LLScrollListItem* item = (*item_it);
-        LLUUID row_id = item->getUUID();
+        if (item.id == mSelected) { return &item; }
+    }
+    return nullptr;
+}
 
-        if (row_id != PARCEL_MEDIA_LIST_ITEM_UUID &&
-            row_id != PARCEL_AUDIO_LIST_ITEM_UUID)
+const LLPanelNearByMedia::Item* LLPanelNearByMedia::rowAt(S32 x, S32 y) const
+{
+    for (const auto& row : mRows)
+    {
+        if (!row.first.pointInRect(x, y)) { continue; }
+        for (const Item& item : mItems)
         {
-            LLViewerMediaImpl* impl = media_inst->getMediaImplFromTextureID(row_id);
-            if(impl)
-            {
-                updateListItem(item, impl);
-            }
-            else
-            {
-                // This item's impl has been deleted -- remove the row.
-                // Removing the row won't throw off our iteration, since we have a local copy of the array.
-                // We just need to make sure we don't access this item after the delete.
-                removeListItem(row_id);
-            }
+            if (item.id == row.second) { return &item; }
         }
     }
+    return nullptr;
+}
 
-    // Set the selection to whatever media impl the media focus/hover is on.
-    // This is an experiment, and can be removed by ifdefing out these 4 lines.
-    LLUUID media_target = LLViewerMediaFocus::getInstance()->getControlsMediaID();
-    if(media_target.notNull())
+// [LL] which controls suit the selected item
+LLPanelNearByMedia::Controls LLPanelNearByMedia::controls() const
+{
+    Controls c;
+    LLViewerMedia* media_inst = LLViewerMedia::getInstance();
+    if (mSelected == PARCEL_AUDIO_LIST_ITEM_UUID)
     {
-        mMediaList->selectByID(media_target);
+        if (!media_inst->hasParcelAudio() || !gSavedSettings.getBOOL("AudioStreamingMusic")) { return c; }
+        c.any = c.time_based = true;
+        c.playing = media_inst->isParcelAudioPlaying();
+        c.muted = gSavedSettings.getBOOL("MuteMusic");
+        c.volume = gSavedSettings.getF32("AudioLevelMusic");
+        return c;
     }
-}
 
-void LLPanelNearByMedia::updateColumns()
-{
-    if (!mDebugInfoVisible)
+    const bool parcel = mSelected == PARCEL_MEDIA_LIST_ITEM_UUID;
+    LLViewerMediaImpl* impl = implOf(mSelected);
+    if (parcel)
     {
-        if (mMediaList->getColumn(CHECKBOX_COLUMN)) mMediaList->getColumn(VISIBILITY_COLUMN)->setWidth(-1);
-        if (mMediaList->getColumn(VISIBILITY_COLUMN)) mMediaList->getColumn(VISIBILITY_COLUMN)->setWidth(-1);
-        if (mMediaList->getColumn(PROXIMITY_COLUMN)) mMediaList->getColumn(PROXIMITY_COLUMN)->setWidth(-1);
-        if (mMediaList->getColumn(CLASS_COLUMN)) mMediaList->getColumn(CLASS_COLUMN)->setWidth(-1);
-        if (mMediaList->getColumn(DEBUG_COLUMN)) mMediaList->getColumn(DEBUG_COLUMN)->setWidth(-1);
+        if (!media_inst->hasParcelMedia() || !gSavedSettings.getBOOL("AudioStreamingMedia")) { return c; }
+        c.any = true;
+        if (!impl) { return c; }    // not started yet
     }
-    else {
-        if (mMediaList->getColumn(CHECKBOX_COLUMN)) mMediaList->getColumn(VISIBILITY_COLUMN)->setWidth(20);
-        if (mMediaList->getColumn(VISIBILITY_COLUMN)) mMediaList->getColumn(VISIBILITY_COLUMN)->setWidth(20);
-        if (mMediaList->getColumn(PROXIMITY_COLUMN)) mMediaList->getColumn(PROXIMITY_COLUMN)->setWidth(30);
-        if (mMediaList->getColumn(CLASS_COLUMN)) mMediaList->getColumn(CLASS_COLUMN)->setWidth(20);
-        if (mMediaList->getColumn(DEBUG_COLUMN)) mMediaList->getColumn(DEBUG_COLUMN)->setWidth(200);
+    else if (!impl || !gSavedSettings.getBOOL("AudioStreamingMedia"))
+    {
+        return c;
     }
+
+    c.any = true;
+    c.time_based = impl->isMediaTimeBased();
+    c.playing = c.time_based ? impl->isMediaPlaying()
+        : parcel ? media_inst->isParcelMediaPlaying()
+        : !impl->isMediaDisabled();
+    c.muted = impl->getVolume() == 0.f;
+    c.volume = impl->getVolume();
+    c.zoom = !parcel && !impl->isParcelMedia();
+    c.zoomed = c.time_based ? LLViewerMediaFocus::getInstance()->isZoomed()
+        : LLViewerMediaFocus::getInstance()->isZoomedOnMedia(impl->getMediaTextureID());
+    return c;
 }
 
-void LLPanelNearByMedia::onClickEnableAll()
+// +--------------------------------------------------------------------------+
+// | Drawing                                                                  |
+// +--------------------------------------------------------------------------+
+
+void LLPanelNearByMedia::drawContent()
 {
-    LLViewerMedia::getInstance()->setAllMediaEnabled(true);
+    refresh();
+    KVDropPanel::drawContent();
 }
 
-void LLPanelNearByMedia::onClickDisableAll()
+// [S24] a round start or stop button, the name and where it is
+void LLPanelNearByMedia::mediaRow(const Item& item)
 {
-    LLViewerMedia::getInstance()->setAllMediaEnabled(false);
+    const LLRect r = take(28, 2);
+    mRows.emplace_back(r, item.id);
+    if (mMore && item.id == mSelected) { fill(r, LLColor4(accent().mV[0], accent().mV[1], accent().mV[2], 0.17f)); }
+    else if (hovering(r)) { fill(r, LLColor4(1.f, 1.f, 1.f, 0.08f)); }
+
+    const LLUUID id = item.id;
+    hit(r, [this, id]() { mSelected = id; }, item.url);
+
+    const LLRect button(r.mLeft + 3, r.getCenterY() + 10, r.mLeft + 23, r.getCenterY() - 10);
+    const bool on = !item.disabled;
+    const F32 cx = (F32)button.getCenterX(), cy = (F32)button.getCenterY();
+    circle(cx, cy, 10.f, on ? LLColor4(accent().mV[0], accent().mV[1], accent().mV[2], hovering(button) ? 0.55f : 0.35f)
+                            : LLColor4(1.f, 1.f, 1.f, hovering(button) ? 0.25f : 0.12f));
+    if (on)
+    {
+        fill(LLRect((S32)cx - 3, (S32)cy + 3, (S32)cx + 3, (S32)cy - 3), ink());        // stop
+    }
+    else
+    {
+        for (S32 column = 0; column < 7; ++column)                                      // play
+        {
+            const S32 half = 4 - (column + 1) / 2;
+            fill(LLRect((S32)cx - 2 + column, (S32)cy + half + 1, (S32)cx - 1 + column, (S32)cy - half), ink());
+        }
+    }
+    const bool disabled = item.disabled;
+    hit(button, [this, id, disabled]() { setDisabled(id, !disabled); },
+        on ? kvtr("Stop") : kvtr("Start"));
+
+    const DXFont* small_font = DXFont::getFontSansSerifSmall();
+    text(item.where, small_font, r.mRight - 4, r.getCenterY(), ink(0.45f), 70, DXFont::RIGHT);
+    text(item.name, DXFont::getFontSansSerif(), r.mLeft + 30, r.getCenterY(), ink(item.showing ? 1.f : 0.50f),
+         r.getWidth() - 30 - 78);
 }
 
+// [S24] transport, zoom and volume of the selected item
+void LLPanelNearByMedia::selectedControls()
+{
+    if (!selected()) { return; }
+    const Controls c = controls();
+    if (!c.any) { return; }
+
+    separator();
+    std::vector<Pill> row;
+    row.push_back({ c.time_based && c.playing ? kvtr("Pause") : kvtr("Play"), c.time_based || !c.playing, false,
+                    [this, c]() { if (c.time_based && c.playing) { pauseSelected(); } else { playSelected(); } } });
+    row.push_back({ kvtr("Stop"), c.time_based || c.playing, false, [this]() { setDisabled(mSelected, true); } });
+    if (c.zoom)
+    {
+        row.push_back({ c.zoomed ? kvtr("Zoom out") : kvtr("Zoom"), true, c.zoomed,
+                        [this, c]()
+                        {
+                            if (c.zoomed) { LLViewerMediaFocus::getInstance()->unZoom(); }
+                            else { zoomSelected(); }
+                        } });
+    }
+    row.push_back({ kvtr("Mute"), true, c.muted, [this]() { muteSelected(); } });
+    pills(row);
+
+    const LLRect r = take(24, 6);
+    slider(LLRect(r.mLeft, r.mTop, r.mRight - 40, r.mBottom), c.volume, true,
+           [this](F32 t) { volumeSelected(t); });
+    text(llformat("%d%%", ll_round(c.volume * 100.f)), DXFont::getFontSansSerifSmall(), r.mRight, r.getCenterY(),
+         ink(0.65f), 36, DXFont::RIGHT);
+}
+
+// [S24] header, start and stop all, the list and, with More, filters and controls
+void LLPanelNearByMedia::layout()
+{
+    mRows.clear();
+    header(kvtr("NEARBY MEDIA"));
+
+    pills({ { kvtr("Stop all"), mCanStop, false, []() { LLViewerMedia::getInstance()->setAllMediaEnabled(false); } },
+            { kvtr("Start all"), mCanStart, false, []() { LLViewerMedia::getInstance()->setAllMediaEnabled(true); } },
+            { mMore ? kvtr("Less") : kvtr("More"), true, mMore, [this]() { mMore = !mMore; } } });
+
+    if (mMore)
+    {
+        auto choice = [this](const std::string& label, MediaClass media_class)
+        {
+            return Pill{ label, true, mFilter == media_class, [this, media_class]() { mFilter = media_class; } };
+        };
+        pills({ choice(kvtr("All"), MEDIA_CLASS_ALL),
+                choice(kvtr("This parcel"), MEDIA_CLASS_WITHIN_PARCEL),
+                choice(kvtr("Outside"), MEDIA_CLASS_OUTSIDE_PARCEL),
+                choice(kvtr("Avatars"), MEDIA_CLASS_ON_OTHERS) });
+    }
+    skip(6);
+
+    // the list takes what the screen allows
+    const S32 max_rows = llclamp((gViewerWindow->getWindowHeightScaled() - 320) / 30, 3, 12);
+    const S32 first = scrollFirst((S32)mItems.size(), max_rows);
+    for (S32 i = first; i < (S32)mItems.size() && i < first + max_rows; ++i)
+    {
+        mediaRow(mItems[i]);
+    }
+    if (mItems.empty()) { note(kvtr("No media nearby")); }
+
+    if (mMore) { selectedControls(); }
+
+    skip(4);
+    pills({ { kvtr("Sound and media preferences"), true, false,
+              [this]() { setVisible(false); LLFloaterKVPrefs::openGroup("audio"); } } });
+}
+
+// +--------------------------------------------------------------------------+
+// | Mouse                                                                    |
+// +--------------------------------------------------------------------------+
+
+// [LL] while the pointer is here no in world media is hovered (EXT-5517)
+bool LLPanelNearByMedia::handleHover(S32 x, S32 y, MASK mask)
+{
+    LLViewerMediaFocus::getInstance()->clearHover();
+    return KVDropPanel::handleHover(x, y, mask);
+}
+
+// [LL] double click zooms to the media
+bool LLPanelNearByMedia::handleDoubleClick(S32 x, S32 y, MASK mask)
+{
+    if (const Item* item = rowAt(x, y))
+    {
+        mSelected = item->id;
+        zoomSelected();
+        return true;
+    }
+    return KVDropPanel::handleDoubleClick(x, y, mask);
+}
+
+// [LL] right click menu of an item, with More open
+bool LLPanelNearByMedia::handleRightMouseDown(S32 x, S32 y, MASK mask)
+{
+    const Item* item = mMore ? rowAt(x, y) : nullptr;
+    if (item && mContextMenu)
+    {
+        mSelected = item->id;
+        mContextMenu->buildDrawLabels();
+        mContextMenu->updateParent(LLMenuGL::sMenuContainer);
+        LLMenuGL::showPopup(this, mContextMenu, x, y);
+    }
+    return true;
+}
+
+void LLPanelNearByMedia::onVisibilityChange(bool new_visibility)
+{
+    if (!new_visibility && mContextMenu && mContextMenu->getVisible())
+    {
+        gMenuHolder->hideMenus();
+    }
+    KVDropPanel::onVisibilityChange(new_visibility);
+}
+
+// +--------------------------------------------------------------------------+
+// | Actions                                                                  |
+// +--------------------------------------------------------------------------+
+
+// [S24] the impl behind a list entry; parcel music has none
+LLViewerMediaImpl* LLPanelNearByMedia::implOf(const LLUUID& id)
+{
+    if (id == PARCEL_AUDIO_LIST_ITEM_UUID) { return nullptr; }
+    if (id == PARCEL_MEDIA_LIST_ITEM_UUID) { return LLViewerParcelMedia::getInstance()->getParcelMedia(); }
+    return LLViewerMedia::getInstance()->getMediaImplFromTextureID(id);
+}
+
+// [LL]
 void LLPanelNearByMedia::onClickEnableParcelMedia()
 {
-    if ( ! LLViewerMedia::getInstance()->isParcelMediaPlaying() )
+    if (!LLViewerMedia::getInstance()->isParcelMediaPlaying())
     {
         LLViewerParcelMedia::getInstance()->play(LLViewerParcelMgr::getInstance()->getAgentParcel());
     }
 }
 
+// [LL]
 void LLPanelNearByMedia::onClickDisableParcelMedia()
 {
     // This actually unloads the impl, as opposed to "stop"ping the media
     LLViewerParcelMedia::getInstance()->stop();
 }
 
-void LLPanelNearByMedia::onCheckItem(LLUICtrl* ctrl, const LLUUID &row_id)
-{
-    LLCheckBoxCtrl* check = static_cast<LLCheckBoxCtrl*>(ctrl);
-
-    setDisabled(row_id, ! check->getValue());
-}
-
-bool LLPanelNearByMedia::setDisabled(const LLUUID &row_id, bool disabled)
-{
-    if (row_id == PARCEL_AUDIO_LIST_ITEM_UUID)
-    {
-        if (disabled)
-        {
-            onClickParcelAudioStop();
-        }
-        else
-        {
-            onClickParcelAudioPlay();
-        }
-        return true;
-    }
-    else if (row_id == PARCEL_MEDIA_LIST_ITEM_UUID)
-    {
-        if (disabled)
-        {
-            onClickDisableParcelMedia();
-        }
-        else
-        {
-            onClickEnableParcelMedia();
-        }
-        return true;
-    }
-    else {
-        LLViewerMediaImpl* impl = LLViewerMedia::getInstance()->getMediaImplFromTextureID(row_id);
-        if(impl)
-        {
-            impl->setDisabled(disabled, true);
-            return true;
-        }
-    }
-    return false;
-}
-
-//static
-void LLPanelNearByMedia::onZoomMedia(void* user_data)
-{
-    LLPanelNearByMedia* panelp = (LLPanelNearByMedia*)user_data;
-    LLUUID media_id = panelp->mMediaList->getValue().asUUID();
-
-    LLViewerMediaFocus::getInstance()->focusZoomOnMedia(media_id);
-}
-
-void LLPanelNearByMedia::onClickParcelMediaPlay()
-{
-    LLViewerParcelMedia::getInstance()->play(LLViewerParcelMgr::getInstance()->getAgentParcel());
-}
-
-void LLPanelNearByMedia::onClickParcelMediaStop()
-{
-    if (LLViewerParcelMedia::getInstance()->getParcelMedia())
-    {
-        // This stops the media playing, as opposed to unloading it like
-        // LLViewerParcelMedia::stop() does
-        LLViewerParcelMedia::getInstance()->getParcelMedia()->stop();
-    }
-}
-
+// [LL]
 void LLPanelNearByMedia::onClickParcelMediaPause()
 {
     LLViewerParcelMedia::getInstance()->pause();
 }
 
+// [LL]
 void LLPanelNearByMedia::onClickParcelAudioPlay()
 {
     // User *explicitly* started the internet stream, so keep the stream
@@ -910,6 +511,7 @@ void LLPanelNearByMedia::onClickParcelAudioPlay()
     }
 }
 
+// [LL]
 void LLPanelNearByMedia::onClickParcelAudioStop()
 {
     // User *explicitly* stopped the internet stream, so don't
@@ -925,6 +527,7 @@ void LLPanelNearByMedia::onClickParcelAudioStop()
     LLViewerAudio::getInstance()->stopInternetStreamWithAutoFade();
 }
 
+// [LL]
 void LLPanelNearByMedia::onClickParcelAudioPause()
 {
     if (!gAudiop)
@@ -937,297 +540,125 @@ void LLPanelNearByMedia::onClickParcelAudioPause()
     gAudiop->pauseInternetStream(true);
 }
 
-bool LLPanelNearByMedia::shouldShow(LLViewerMediaImpl* impl)
+// [LL] start or stop one entry
+bool LLPanelNearByMedia::setDisabled(const LLUUID& row_id, bool disabled)
 {
-    const LLSD &choice_llsd = mShowCtrl->getSelectedValue();
-    MediaClass choice = (MediaClass)choice_llsd.asInteger();
-
-    switch (choice)
+    if (row_id == PARCEL_AUDIO_LIST_ITEM_UUID)
     {
-        case MEDIA_CLASS_ALL:
-            return true;
-            break;
-        case MEDIA_CLASS_WITHIN_PARCEL:
-            return impl->isInAgentParcel();
-            break;
-        case MEDIA_CLASS_OUTSIDE_PARCEL:
-            return ! impl->isInAgentParcel();
-            break;
-        case MEDIA_CLASS_ON_OTHERS:
-            return impl->isAttachedToAnotherAvatar();
-            break;
-        default:
-            break;
+        if (disabled)
+        {
+            onClickParcelAudioStop();
+        }
+        else
+        {
+            onClickParcelAudioPlay();
+        }
+        return true;
     }
-    return true;
-}
-
-void LLPanelNearByMedia::onAdvancedButtonClick()
-{
-    // S24 : the Sound and Voice group of S24 Preferences
-    LLFloaterKVPrefs::openGroup("audio");
-}
-
-void LLPanelNearByMedia::onMoreLess()
-{
-    bool is_more = mMoreLessBtn->getToggleState();
-    mNearbyMediaPanel->setVisible(is_more);
-
-    // enable resizing when expanded
-    getChildView("resizebar_bottom")->setEnabled(is_more);
-
-    LLRect new_rect = is_more ? mMoreRect : mLessRect;
-    new_rect.translate(getRect().mRight - new_rect.mRight, getRect().mTop - new_rect.mTop);
-
-    setShape(new_rect);
-
-    mMoreLessBtn->setVisible(true);
-}
-
-void LLPanelNearByMedia::updateControls()
-{
-    LLUUID selected_media_id = mMediaList->getValue().asUUID();
-    LLViewerMedia* media_inst = LLViewerMedia::getInstance();
-
-    if (selected_media_id == PARCEL_AUDIO_LIST_ITEM_UUID)
+    if (row_id == PARCEL_MEDIA_LIST_ITEM_UUID)
     {
-        if (!media_inst->getInstance()->hasParcelAudio() || !gSavedSettings.getBOOL("AudioStreamingMusic"))
+        if (disabled)
         {
-            // disable controls if audio streaming music is disabled from preference
-            showDisabledControls();
+            onClickDisableParcelMedia();
         }
-        else {
-            showTimeBasedControls(media_inst->isParcelAudioPlaying(),
-                              false, // include_zoom
-                              false, // is_zoomed
-                              gSavedSettings.getBOOL("MuteMusic"),
-                              gSavedSettings.getF32("AudioLevelMusic") );
+        else
+        {
+            onClickEnableParcelMedia();
         }
+        return true;
     }
-    else if (selected_media_id == PARCEL_MEDIA_LIST_ITEM_UUID)
+    if (LLViewerMediaImpl* impl = LLViewerMedia::getInstance()->getMediaImplFromTextureID(row_id))
     {
-        if (!media_inst->hasParcelMedia() || !gSavedSettings.getBOOL("AudioStreamingMedia"))
-        {
-            // disable controls if audio streaming media is disabled from preference
-            showDisabledControls();
-        }
-        else {
-            LLViewerMediaImpl* impl = LLViewerParcelMedia::getInstance()->getParcelMedia();
-            if (NULL == impl)
-            {
-                // Just means it hasn't started yet
-                showBasicControls(false, false, false, false, 0);
-            }
-            else if (impl->isMediaTimeBased())
-            {
-                showTimeBasedControls(impl->isMediaPlaying(),
-                                      false, // include_zoom
-                                      false, // is_zoomed
-                                      impl->getVolume() == 0.0,
-                                      impl->getVolume() );
-            }
-            else {
-                // non-time-based parcel media
-                showBasicControls(media_inst->isParcelMediaPlaying(),
-                                  false,
-                                  false,
-                                  impl->getVolume() == 0.0,
-                                  impl->getVolume());
-            }
-        }
+        impl->setDisabled(disabled, true);
+        return true;
     }
-    else {
-        LLViewerMediaImpl* impl = media_inst->getMediaImplFromTextureID(selected_media_id);
-
-        if (NULL == impl || !gSavedSettings.getBOOL("AudioStreamingMedia"))
-        {
-            showDisabledControls();
-        }
-        else {
-            if (impl->isMediaTimeBased())
-            {
-                showTimeBasedControls(impl->isMediaPlaying(),
-                                      ! impl->isParcelMedia(),  // include_zoom
-                                      LLViewerMediaFocus::getInstance()->isZoomed(),
-                                      impl->getVolume() == 0.0,
-                                      impl->getVolume());
-            }
-            else {
-                showBasicControls(!impl->isMediaDisabled(),
-                                  ! impl->isParcelMedia(),  // include_zoom
-                                  LLViewerMediaFocus::getInstance()->isZoomedOnMedia(impl->getMediaTextureID()),
-                                  impl->getVolume() == 0.0,
-                                  impl->getVolume());
-            }
-        }
-    }
+    return false;
 }
 
-void LLPanelNearByMedia::showBasicControls(bool playing, bool include_zoom, bool is_zoomed, bool muted, F32 volume)
+// [LL] play, which also resumes paused time based media
+void LLPanelNearByMedia::playSelected()
 {
-    mStopCtrl->setVisible(playing);
-    mPlayCtrl->setVisible(!playing);
-    mPauseCtrl->setVisible(false);
-    mVolumeSliderCtrl->setVisible(true);
-    mMuteCtrl->setVisible(true);
-    mMuteBtn->setValue(muted);
-    mVolumeSlider->setValue(volume);
-    mZoomCtrl->setVisible(include_zoom && !is_zoomed);
-    mUnzoomCtrl->setVisible(include_zoom && is_zoomed);
-    mStopCtrl->setEnabled(true);
-    mZoomCtrl->setEnabled(true);
-}
-
-void LLPanelNearByMedia::showTimeBasedControls(bool playing, bool include_zoom, bool is_zoomed, bool muted, F32 volume)
-{
-    mStopCtrl->setVisible(true);
-    mPlayCtrl->setVisible(!playing);
-    mPauseCtrl->setVisible(playing);
-    mMuteCtrl->setVisible(true);
-    mVolumeSliderCtrl->setVisible(true);
-    mZoomCtrl->setVisible(include_zoom);
-    mZoomCtrl->setVisible(include_zoom && !is_zoomed);
-    mUnzoomCtrl->setVisible(include_zoom && is_zoomed);
-    mStopCtrl->setEnabled(true);
-    mZoomCtrl->setEnabled(true);
-    mMuteBtn->setValue(muted);
-    mVolumeSlider->setValue(volume);
-}
-
-void LLPanelNearByMedia::showDisabledControls()
-{
-    mStopCtrl->setVisible(true);
-    mPlayCtrl->setVisible(false);
-    mPauseCtrl->setVisible(false);
-    mMuteCtrl->setVisible(false);
-    mVolumeSliderCtrl->setVisible(false);
-    mZoomCtrl->setVisible(true);
-    mUnzoomCtrl->setVisible(false);
-    mStopCtrl->setEnabled(false);
-    mZoomCtrl->setEnabled(false);
-}
-
-void LLPanelNearByMedia::onClickSelectedMediaStop()
-{
-    setDisabled(mMediaList->getValue().asUUID(), true);
-}
-
-void LLPanelNearByMedia::onClickSelectedMediaPlay()
-{
-    LLUUID selected_media_id = mMediaList->getValue().asUUID();
-
     // First enable it
-    setDisabled(selected_media_id, false);
+    setDisabled(mSelected, false);
 
-    // Special code to make play "unpause" if time-based and playing
-    if (selected_media_id != PARCEL_AUDIO_LIST_ITEM_UUID)
+    if (LLViewerMediaImpl* impl = implOf(mSelected))
     {
-        LLViewerMediaImpl *impl = (selected_media_id == PARCEL_MEDIA_LIST_ITEM_UUID) ?
-            ((LLViewerMediaImpl*)LLViewerParcelMedia::getInstance()->getParcelMedia()) : LLViewerMedia::getInstance()->getMediaImplFromTextureID(selected_media_id);
-        if (NULL != impl)
+        if (impl->isMediaTimeBased() && impl->isMediaPaused())
         {
-            if (impl->isMediaTimeBased() && impl->isMediaPaused())
-            {
-                // Aha!  It's really time-based media that's paused, so unpause
-                impl->play();
-                return;
-            }
-            else if (impl->isParcelMedia())
-            {
-                LLViewerParcelMedia::getInstance()->play(LLViewerParcelMgr::getInstance()->getAgentParcel());
-            }
+            impl->play();
+        }
+        else if (impl->isParcelMedia())
+        {
+            LLViewerParcelMedia::getInstance()->play(LLViewerParcelMgr::getInstance()->getAgentParcel());
         }
     }
 }
 
-void LLPanelNearByMedia::onClickSelectedMediaPause()
+// [LL]
+void LLPanelNearByMedia::pauseSelected()
 {
-    LLUUID selected_media_id = mMediaList->getValue().asUUID();
-    if (selected_media_id == PARCEL_AUDIO_LIST_ITEM_UUID)
+    if (mSelected == PARCEL_AUDIO_LIST_ITEM_UUID)
     {
         onClickParcelAudioPause();
     }
-    else if (selected_media_id == PARCEL_MEDIA_LIST_ITEM_UUID)
+    else if (mSelected == PARCEL_MEDIA_LIST_ITEM_UUID)
     {
         onClickParcelMediaPause();
     }
-    else {
-        LLViewerMediaImpl* impl = LLViewerMedia::getInstance()->getMediaImplFromTextureID(selected_media_id);
-        if (NULL != impl && impl->isMediaTimeBased() && impl->isMediaPlaying())
+    else
+    {
+        LLViewerMediaImpl* impl = implOf(mSelected);
+        if (impl && impl->isMediaTimeBased() && impl->isMediaPlaying())
         {
             impl->pause();
         }
     }
 }
 
-void LLPanelNearByMedia::onClickSelectedMediaMute()
+// [LL]
+void LLPanelNearByMedia::muteSelected()
 {
-    LLUUID selected_media_id = mMediaList->getValue().asUUID();
-    if (selected_media_id == PARCEL_AUDIO_LIST_ITEM_UUID)
+    if (mSelected == PARCEL_AUDIO_LIST_ITEM_UUID)
     {
-        gSavedSettings.setBOOL("MuteMusic", mMuteBtn->getValue());
+        gSavedSettings.setBOOL("MuteMusic", !gSavedSettings.getBOOL("MuteMusic"));
     }
-    else {
-        LLViewerMediaImpl* impl = (selected_media_id == PARCEL_MEDIA_LIST_ITEM_UUID) ?
-            ((LLViewerMediaImpl*)LLViewerParcelMedia::getInstance()->getParcelMedia()) : LLViewerMedia::getInstance()->getMediaImplFromTextureID(selected_media_id);
-        if (NULL != impl)
-        {
-            F32 volume = impl->getVolume();
-            if(volume > 0.0)
-            {
-                impl->setMute(true);
-            }
-            else if (mVolumeSlider->getValueF32() == 0.0)
-            {
-                impl->setMute(false);
-                mVolumeSlider->setValue(impl->getVolume());
-            }
-            else
-            {
-                impl->setVolume(mVolumeSlider->getValueF32());
-            }
-        }
-    }
-}
-
-void LLPanelNearByMedia::onCommitSelectedMediaVolume()
-{
-    LLUUID selected_media_id = mMediaList->getValue().asUUID();
-    if (selected_media_id == PARCEL_AUDIO_LIST_ITEM_UUID)
+    else if (LLViewerMediaImpl* impl = implOf(mSelected))
     {
-        F32 vol = mVolumeSlider->getValueF32();
-        gSavedSettings.setF32("AudioLevelMusic", vol);
-    }
-    else {
-        LLViewerMediaImpl* impl = (selected_media_id == PARCEL_MEDIA_LIST_ITEM_UUID) ?
-            ((LLViewerMediaImpl*)LLViewerParcelMedia::getInstance()->getParcelMedia()) : LLViewerMedia::getInstance()->getMediaImplFromTextureID(selected_media_id);
-        if (NULL != impl)
-        {
-            impl->setVolume(mVolumeSlider->getValueF32());
-        }
+        impl->setMute(impl->getVolume() > 0.f);
     }
 }
 
-void LLPanelNearByMedia::onClickSelectedMediaZoom()
+// [LL]
+void LLPanelNearByMedia::volumeSelected(F32 volume)
 {
-    LLUUID selected_media_id = mMediaList->getValue().asUUID();
-    if (selected_media_id == PARCEL_AUDIO_LIST_ITEM_UUID || selected_media_id == PARCEL_MEDIA_LIST_ITEM_UUID)
-        return;
-    LLViewerMediaFocus::getInstance()->focusZoomOnMedia(selected_media_id);
+    if (mSelected == PARCEL_AUDIO_LIST_ITEM_UUID)
+    {
+        gSavedSettings.setF32("AudioLevelMusic", volume);
+    }
+    else if (LLViewerMediaImpl* impl = implOf(mSelected))
+    {
+        impl->setVolume(volume);
+    }
 }
 
-void LLPanelNearByMedia::onClickSelectedMediaUnzoom()
+// [LL] parcel media has nothing to zoom to
+void LLPanelNearByMedia::zoomSelected()
 {
-    LLViewerMediaFocus::getInstance()->unZoom();
+    if (mSelected == PARCEL_AUDIO_LIST_ITEM_UUID || mSelected == PARCEL_MEDIA_LIST_ITEM_UUID) { return; }
+
+    LLViewerMediaFocus::getInstance()->focusZoomOnMedia(mSelected);
 }
 
+// [LL] copy the address, or the text of a data address
 void LLPanelNearByMedia::onMenuAction(const LLSD& userdata)
 {
     const std::string command_name = userdata.asString();
+    const Item* item = selected();
+    std::string url = item ? item->url : std::string();
+
     if ("copy_url" == command_name)
     {
         LLClipboard::instance().reset();
-        std::string url = getSelectedUrl();
 
         if (!url.empty())
         {
@@ -1237,7 +668,6 @@ void LLPanelNearByMedia::onMenuAction(const LLSD& userdata)
     else if ("copy_data" == command_name)
     {
         LLClipboard::instance().reset();
-        std::string url = getSelectedUrl();
         static const std::string encoding_specifier = "base64,";
         size_t pos = url.find(encoding_specifier);
         if (pos != std::string::npos)
@@ -1254,25 +684,23 @@ void LLPanelNearByMedia::onMenuAction(const LLSD& userdata)
     }
 }
 
+// [LL]
 bool LLPanelNearByMedia::onMenuVisible(const LLSD& userdata)
 {
-    const std::string command_name = userdata.asString();
-    if ("copy_data" == command_name)
+    if (userdata.asString() == "copy_data")
     {
-        std::string url = getSelectedUrl();
-        if (url.rfind("data:", 0) == 0)
-        {
-            // might be a a good idea to permit text/html only
-            return true;
-        }
+        const Item* item = selected();
+        // might be a a good idea to permit text/html only
+        return item && item->url.rfind("data:", 0) == 0;
     }
     return false;
 }
 
 // static
-void LLPanelNearByMedia::getNameAndUrlHelper(LLViewerMediaImpl* impl, std::string& name, std::string & url, const std::string &defaultName)
+// [LL] the name to show, falling back to the address
+void LLPanelNearByMedia::getNameAndUrlHelper(LLViewerMediaImpl* impl, std::string& name, std::string& url, const std::string& defaultName)
 {
-    if (NULL == impl) return;
+    if (nullptr == impl) return;
 
     name = impl->getName();
     url = impl->getCurrentMediaURL();   // This is the URL the media impl actually has loaded
@@ -1293,28 +721,3 @@ void LLPanelNearByMedia::getNameAndUrlHelper(LLViewerMediaImpl* impl, std::strin
         name = defaultName;
     }
 }
-
-std::string LLPanelNearByMedia::getSelectedUrl()
-{
-    std::string url;
-    LLUUID selected_media_id = mMediaList->getValue().asUUID();
-    if (selected_media_id == PARCEL_AUDIO_LIST_ITEM_UUID)
-    {
-        url = LLViewerMedia::getInstance()->getParcelAudioURL();
-    }
-    else if (selected_media_id == PARCEL_MEDIA_LIST_ITEM_UUID)
-    {
-        url = LLViewerParcelMedia::getInstance()->getURL();
-    }
-    else
-    {
-        LLViewerMediaImpl* impl = LLViewerMedia::getInstance()->getMediaImplFromTextureID(selected_media_id);
-        if (NULL != impl)
-        {
-            std::string name;
-            getNameAndUrlHelper(impl, name, url, mEmptyNameString);
-        }
-    }
-    return url;
-}
-

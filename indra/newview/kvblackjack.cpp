@@ -28,13 +28,13 @@
 
 #include "kvblackjack.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvgamedraw.h"
 #include "llagent.h"
 #include "llaudioengine.h"
 #include "lldir.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llrand.h"
 #include "llsdserialize.h"
@@ -478,10 +478,10 @@ void KVBlackjackView::button(const LLRect& r, const std::string& label, bool ena
 
 void KVBlackjackView::glowNumber(const std::string& value, S32 x, S32 y)
 {
-    LLFontDX* huge = LLFontDX::getFontSansSerifHuge();
-    kvui::addText(mText, value, huge, x - 1, y, kvui::withAlpha(mA, 0.25f), LLFontDX::RIGHT, LLFontDX::TOP);
-    kvui::addText(mText, value, huge, x + 1, y, kvui::withAlpha(mA, 0.25f), LLFontDX::RIGHT, LLFontDX::TOP);
-    kvui::addText(mText, value, huge, x, y, mA, LLFontDX::RIGHT, LLFontDX::TOP);
+    DXFont* huge = DXFont::getFontSansSerifHuge();
+    kvui::addText(mText, value, huge, x - 1, y, kvui::withAlpha(mA, 0.25f), DXFont::RIGHT, DXFont::TOP);
+    kvui::addText(mText, value, huge, x + 1, y, kvui::withAlpha(mA, 0.25f), DXFont::RIGHT, DXFont::TOP);
+    kvui::addText(mText, value, huge, x, y, mA, DXFont::RIGHT, DXFont::TOP);
 }
 
 // one hand in a row of 60 x 88 cards, 64 pixels apart; the last card of the dealer's hand shows its back while the hand is played
@@ -506,14 +506,14 @@ void KVBlackjackView::draw()
         LLView::draw();
         return;
     }
-    kvgame::accents(mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    kvgame::accents(this, mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth();
     const S32 H = rect.getHeight();
     mHits.clear();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     kvui::softBackdrop(rect, kvgame::kInk, mA, mB);
     LLLocalClipRect clip(rect);
 
@@ -531,7 +531,7 @@ void KVBlackjackView::draw()
 
     // the terminal line, with the DISP chip at its right end
     {
-        const std::string disp = kvgame::dispLabel();
+        const std::string disp = kvgame::dispLabel(this);
         const S32 cw = sm->getWidth(disp) + 20;
         const S32 line_top = H - 46;
         const LLRect chip(W - 12 - cw, line_top, W - 12, line_top - 20);
@@ -568,7 +568,7 @@ void KVBlackjackView::draw()
         button(LLRect(x, row_top, x + widths[3], row_top - bh), kvtr("Double", "blackjack"), can_double, A_DOUBLE);
     }
     {
-        kvui::addText(mText, kvtr("BET"), sm, W - 12 - 30 - 6 - 30 - 8, row_top - bh / 2, kvgame::kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        kvui::addText(mText, kvtr("BET"), sm, W - 12 - 30 - 6 - 30 - 8, row_top - bh / 2, kvgame::kMute, DXFont::RIGHT, DXFont::VCENTER);
         button(LLRect(W - 12 - 30 - 6 - 30, row_top, W - 12 - 30 - 6, row_top - bh), "-", betting, A_BETDOWN);
         button(LLRect(W - 12 - 30, row_top, W - 12, row_top - bh), "+", betting, A_BETUP);
     }
@@ -597,7 +597,7 @@ bool KVBlackjackView::handleMouseDown(S32 x, S32 y, MASK mask)
         case A_CASH: game->onCashOutClicked(); break;
         case A_BETUP: game->onBetUp(); break;
         case A_BETDOWN: game->onBetDown(); break;
-        case A_DISP: kvgame::cycleTheme(); break;
+        case A_DISP: kvgame::cycleTheme(this); break;
         default: break;
         }
         return true;

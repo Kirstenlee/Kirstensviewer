@@ -45,7 +45,7 @@
 #include "llcombobox.h"
 #include "lldrawable.h"
 #include "dxdrawpoolavatar.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llface.h"
 #include "llfocusmgr.h"
 #include "llkeyframemotion.h"
@@ -61,7 +61,6 @@
 #include "llviewerwindow.h"
 #include "llviewermenufile.h"   // upload_new_resource()
 #include "llvoavatar.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "lluictrlfactory.h"
 #include "lltrans.h"
@@ -408,7 +407,7 @@ void LLFloaterBvhPreview::draw()
         gDX.getTexUnit(0)->bind(mAnimPreview);
 
         // [S24] V flipped: dynamic textures land mirrored (see LLViewerDynamicTexture::preRender)
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         {
             gDX.texCoord2f(0.f, 0.f);
             gDX.vertex2i(PREVIEW_HPAD, PREVIEW_TEXTURE_HEIGHT + PREVIEW_VPAD);
@@ -426,7 +425,7 @@ void LLFloaterBvhPreview::draw()
         }
         gDX.end();
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         LLVOAvatar* avatarp = mAnimPreview->getDummyAvatar();
         if (!avatarp->areAnimationsPaused())
@@ -1101,27 +1100,27 @@ bool    LLPreviewAnimation::render()
     mNeedsUpdate = false;
     LLVOAvatar* avatarp = mDummyAvatar;
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
     gDX.loadIdentity();
     gDX.ortho(0.0f, (F32)mFullWidth, 0.0f, (F32)mFullHeight, -1.0f, 1.0f);
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.loadIdentity();
 
     gUIProgram.bind();
 
     DXUIDefault def;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.color4f(0.15f, 0.2f, 0.3f, 1.f);
 
     dx_rect_2d_simple( mFullWidth, mFullHeight );
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.popMatrix();
 
     gDX.flush();
@@ -1149,7 +1148,7 @@ bool    LLPreviewAnimation::render()
     {
         avatarp->updateLOD();
 
-        LLVertexBuffer::unbind();
+        DXVertexBuffer::unbind();
         DXDepthTest gls_depth(true);
 
         LLFace* face = avatarp->mDrawable->getFace(0);

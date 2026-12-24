@@ -48,7 +48,7 @@
 
 // Stub image calls
 void DXTextureBase::setBoostLevel(S32 ) { }
-void DXTextureBase::setAddressMode(LLTexUnit::eTextureAddressMode ) { }
+void DXTextureBase::setAddressMode(DXTexUnit::eTextureAddressMode ) { }
 LLViewerFetchedTexture* LLViewerTextureManager::getFetchedTexture(const LLUUID&, FTType, bool, DXTextureBase::EBoostLevel, S8,
                                                                   DXPixelFormat, LLHost ) { return NULL; }
 

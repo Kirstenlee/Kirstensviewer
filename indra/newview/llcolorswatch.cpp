@@ -35,7 +35,7 @@
 
 // Project includes
 #include "llui.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lluiconstants.h"
 #include "llbutton.h"
 #include "llfloatercolorpicker.h"

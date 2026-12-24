@@ -64,6 +64,7 @@ namespace LLUIHueShift
     void setTheme(const Tint& tint);
     // a colour as the skin wrote it, before any shift
     bool originalColor(const std::string& name, LLColor4& color);
+    void retint(const std::string& name);    // lay the tint and hue shift back on a colour that was reset
 
     // S24: named save/load/delete for the 8 category slider values as a whole, so users can keep a
     // handful of favorite combinations rather than re-dialing sliders from scratch. Stored as a
@@ -71,10 +72,6 @@ namespace LLUIHueShift
     // this machine, like the color table itself) - deliberately NOT routed through
     // LLPresetsManager's water/graphic/camera preset system, since a profile here is just the 8
     // floats, not a full settings-file snapshot.
-    std::vector<std::string> getProfileNames();
-    bool saveProfile(const std::string& name);
-    bool loadProfile(const std::string& name);
-    bool deleteProfile(const std::string& name);
 }
 
 #endif // LL_LLUIHUESHIFT_H

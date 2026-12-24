@@ -33,18 +33,19 @@
 #include "llcontrol.h"
 #include "llinitparam.h"
 #include "llregistry.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
+#include "DXRender2D.h"
 #include "llpointer.h"
 #include "lluicolor.h"
 #include "lluicolortable.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include <boost/signals2.hpp>
 #include "llframetimer.h"
 #include "v2math.h"
 #include <limits>
 
 // for initparam specialization
-#include "llfontdx.h"
+#include "DXFont.h"
 
 class LLUUID;
 class LLWindow;
@@ -317,9 +318,9 @@ public:
 
     static LLVector2& getScaleFactor();
     static void setScaleFactor(const LLVector2& scale_factor);
-	static LLPointer<LLUIImage> getUIImageByID(const LLUUID& image_id, S32 priority = 0)
+	static LLPointer<DXUIImage> getUIImageByID(const LLUUID& image_id, S32 priority = 0)
 		{ return DXRender2D::getInstance()->getUIImageByID(image_id, priority); }
-	static LLPointer<LLUIImage> getUIImage(const std::string& name, S32 priority = 0)
+	static LLPointer<DXUIImage> getUIImage(const std::string& name, S32 priority = 0)
 		{ return DXRender2D::getInstance()->getUIImage(name, priority); }
 
 	// S24: shared entry point for every per-widget UI recolor call site (floater chrome, panel
@@ -429,42 +430,42 @@ namespace LLInitParam
 	};
 
 	template<>
-	class ParamValue<const LLFontDX*> 
-	:	public CustomParamValue<const LLFontDX* >
+	class ParamValue<const DXFont*> 
+	:	public CustomParamValue<const DXFont* >
 	{
-        typedef CustomParamValue<const LLFontDX*> super_t;
+        typedef CustomParamValue<const DXFont*> super_t;
 	public:
 		Optional<std::string>	name,
 								size,
 								style;
 
-		ParamValue(const LLFontDX* value);
+		ParamValue(const DXFont* value);
 		void updateValueFromBlock();
 		void updateBlockFromValue(bool make_block_authoritative);
 	};
 
 	template<>
-	struct TypeValues<LLFontDX::HAlign> : public TypeValuesHelper<LLFontDX::HAlign>
+	struct TypeValues<DXFont::HAlign> : public TypeValuesHelper<DXFont::HAlign>
 	{
 		static void declareValues();
 	};
 
 	template<>
-	struct TypeValues<LLFontDX::VAlign> : public TypeValuesHelper<LLFontDX::VAlign>
+	struct TypeValues<DXFont::VAlign> : public TypeValuesHelper<DXFont::VAlign>
 	{
 		static void declareValues();
 	};
 
 	template<>
-	struct TypeValues<LLFontDX::ShadowType> : public TypeValuesHelper<LLFontDX::ShadowType>
+	struct TypeValues<DXFont::ShadowType> : public TypeValuesHelper<DXFont::ShadowType>
 	{
 		static void declareValues();
 	};
 
 	template<>
-	struct ParamCompare<const LLFontDX*, false>
+	struct ParamCompare<const DXFont*, false>
 	{
-		static bool equals(const LLFontDX* a, const LLFontDX* b);
+		static bool equals(const DXFont* a, const DXFont* b);
 	};
 
 

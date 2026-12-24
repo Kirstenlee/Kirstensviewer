@@ -106,7 +106,7 @@
      label_selected="Delete"
      layout="topleft"
      left="288"
-     name="Delete"
+     name="Delete" role="danger"
      top="332"
      width="100" />
 </floater>

@@ -79,10 +79,8 @@
 			<menu_item_check label="Sonnenuntergang" name="Sunset" />
 			<menu_item_check label="Mitternacht" name="Midnight" />
 			<menu_item_check label="Gemeinsame Umgebung verwenden" name="Use Shared Environment" />
-			<menu_item_call label="Meine Umgebungen..." name="my_environs" />
-			<menu_item_call label="Persönliche Beleuchtung..." name="adjustment_tool" />
 			<menu_item_check label="Wolken pausieren" name="pause_clouds" />
-		<menu_item_check name="legacy noon" label="Mittag (alt)" /><menu_item_check name="Switch to Shared after teleport" label="Nach Teleport zu „Gemeinsam“ wechseln" /></menu>
+		<menu_item_check name="legacy noon" label="Mittag (alt)" /><menu_item_check name="Switch to Shared after teleport" label="Nach Teleport zu „Gemeinsam“ wechseln" /><menu_item_call name="kv_environment" label="Umgebung..." /></menu>
 	<menu name="Zoom menu" label="Zoomstufe"><menu_item_call name="Zoom Default" label="Standard" /><menu_item_call name="Zoom In" label="Hineinzoomen" /><menu_item_call name="Zoom Out" label="Rauszoomen" /></menu><menu_item_call name="LegacySearch" label="Alte Suche..." /><menu_item_call name="Capture 360" label="360°-Foto" /><menu_item_call name="Linden Home" label="Mein Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Ton aus-/einschalten" /><menu name="TopBarMenu" label="Obere Leiste"><menu_item_check name="TopBarShow" label="Navigations- und Favoritenleiste anzeigen" /><menu_item_check name="TopBarDocked" label="Angedockte Leiste" /><menu_item_check name="TopBarFloating" label="Schwebende Glasleiste" /><menu_item_check name="TopBarPill" label="Pille" /><menu_item_check name="TopBarFavorites" label="Favoriten in der Leiste anzeigen" /><menu_item_check name="TopBarAnimate" label="Leistenanimation" /><menu name="TopBarColour" label="Leistenfarbe"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Bernstein" /><menu_item_check name="TopBarColourGreen" label="Grün" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Mono" /></menu></menu></menu>
 	<menu label="Bauen" name="BuildTools">
 		<menu_item_check label="Bauen" name="Show Build Tools" />
@@ -333,13 +331,10 @@
 		<menu_item_call name="Reload Vertex Shader" label="Shader neu aufbauen" /><menu_item_check name="Render Avatar Cloth" label="Avatarkleidung rendern" /><menu_item_check name="Collect Font Vertex Buffers" label="Schrift-Vertexpuffer sammeln" /><menu_item_check name="Collect UI Image Vertex Buffers" label="UI-Bild-Vertexpuffer sammeln" /><menu_item_call name="Shader Cache Clear" label="Shader-Cache leeren" /><menu_item_call name="Bake BRDF LUT" label="BRDF-LUT backen" /></menu>
 		<menu label="Netzwerk" name="Network">
 			<menu_item_check label="Agent pausieren" name="AgentPause" />
-			<menu_item_call label="Meldungsprotokoll aktivieren" name="Enable Message Log" />
-			<menu_item_call label="Meldungsprotokoll deaktivieren" name="Disable Message Log" />
 			<menu_item_check label="Objektposition laut Geschwindigkeit interpolieren" name="Velocity Interpolate Objects" />
 			<menu_item_check label="Positionen der interpolierten Objekte anfragen" name="Ping Interpolate Object Positions" />
 			<menu_item_call label="Ein Paket fallenlassen" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="Geskriptete Kamera ausgeben" name="Dump Scripted Camera" />
 		<menu label="Rekorder" name="Recorder">
 			<menu_item_call label="Wiedergabe starten" name="Start Playback" />
 			<menu_item_call label="Wiedergabe stoppen" name="Stop Playback" />
@@ -350,7 +345,6 @@
 		<menu label="Welt" name="DevelopWorld">
 			<menu_item_check label="Sonnen-Override für Sim" name="Sim Sun Override" />
 			<menu_item_check label="Festgelegtes Wetter" name="Fixed Weather" />
-			<menu_item_call label="Regionsobjekt-Cache ausgeben" name="Dump Region Object Cache" />
 		<menu_item_check name="Stats Recorder File" label="Statistiken in Datei aufzeichnen" /><menu_item_check name="Interest List: 360 Mode" label="Interest-Listen im 360-Modus" /><menu_item_call name="Reset Interest Lists" label="Interest-Listen zurücksetzen" /></menu>
 		<menu label="UI" name="UI">
 			<menu_item_call label="Medienbrowser" name="Media Browser" />
@@ -360,13 +354,8 @@
 			<menu_item_call label="Fokus ausgeben" name="Dump Focus Holder" />
 			<menu_item_call label="Ausgewählte Objektinfo drucken" name="Print Selected Object Info" />
 			<menu_item_call label="Agent-Info drucken" name="Print Agent Info" />
-			<menu_item_check label="Fehler in SelectMgr beseitigen" name="Debug SelectMgr" />
-			<menu_item_check label="Fehler in Klicks beseitigen" name="Debug Clicks" />
 			<menu_item_check label="Debug-Ansichten" name="Debug Views" />
 			<menu_item_check label="Kurzinfos: Debug-Namen" name="Debug Name Tooltips" />
-			<menu_item_check label="Fehler in Maus-Events beseitigen" name="Debug Mouse Events" />
-			<menu_item_check label="Fehler in Tastatureingaben beseitigen" name="Debug Keys" />
-			<menu_item_check label="Fehler in WindowProc beseitigen" name="Debug WindowProc" />
 		<menu_item_call name="Inventory Thumbnails Helper" label="Helfer für Inventar-Miniaturbilder" /><menu_item_call name="Dump Fonts" label="Schriftarten ausgeben" /><menu_item_call name="Dump Font Textures" label="Schrifttexturen ausgeben" /><menu_item_check name="Debug Unicode" label="Unicode debuggen" /><menu_item_check name="Debug Camera Controls" label="Kamerasteuerung debuggen" /></menu>
 		<menu label="XUI" name="XUI">
 			<menu_item_call label="Farbeinstellungen neu laden" name="Reload Color Settings" />
@@ -403,7 +392,6 @@
 			<menu_item_check label="Umfang der vereinfachten Darstellung anzeigen" name="Show Impostor Extents" />
 			<menu_item_call label="Anhänge ausgeben" name="Dump Attachments" />
 			<menu_item_call label="Fehler in Avatar-Texturen beseitigen" name="Debug Avatar Textures" />
-			<menu_item_call label="Lokale Texturen ausgeben" name="Dump Local Textures" />
 		<menu name="Animation Speed" label="Animationsgeschwindigkeit"><menu_item_call name="All Animations 10 Faster" label="Alle Animationen 10 % schneller" /><menu_item_call name="All Animations 10 Slower" label="Alle Animationen 10 % langsamer" /><menu_item_call name="Reset All Animation Speed" label="Alle Animationsgeschwindigkeiten zurücksetzen" /><menu_item_check name="Slow Motion Animations" label="Animationen in Zeitlupe" /></menu><menu_item_check name="Debug Character Rez State" label="Rez-Status des Charakters debuggen" /></menu>
 		<menu_item_check label="HTTP-Texturen" name="HTTP Textures" />
 		<menu_item_call label="Bilder komprimieren" name="Compress Images" />

@@ -353,7 +353,7 @@
         height="21"
         label="Return"
         layout="topleft"
-        name="return_objects"
+        name="return_objects" role="danger"
         top_pad="-21"
         left_pad="252"
         width="95"/>
@@ -362,7 +362,7 @@
         height="21"
         label="Delete"
         layout="topleft"
-        name="delete_objects"
+        name="delete_objects" role="danger"
         top_pad="-21"
         left_pad="6"
         width="95"/>

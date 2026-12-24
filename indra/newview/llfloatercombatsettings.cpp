@@ -211,8 +211,7 @@ void LLFloaterCombatSettings::onClickOk()
             body["combat_damage_limit"] = settings.mDamageLimit;
         }
 
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body,
-            "Combat settings update posted.", "Combat settings update not posted.");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body);
     }
     else
     {

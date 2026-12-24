@@ -40,7 +40,7 @@
 
 #include "llfloater.h"
 #include "llfloaterreg.h"
-#include "llfloatereditextdaycycle.h"
+#include "kvenvironment.h"
 #include "lliconctrl.h"
 #include "llmultisliderctrl.h"
 #include "llnotificationsutil.h"
@@ -52,11 +52,11 @@
 #include "llviewerparcelmgr.h"
 
 #include "llinventorymodel.h"
+#include "krlvhandler.h"       // KRLV_TOUCHPOINT: @setenv
 
 //=========================================================================
 namespace
 {
-    const std::string FLOATER_DAY_CYCLE_EDIT("env_edit_extdaycycle");
     const std::string STRING_REGION_ENV("str_region_env");
     const std::string STRING_EMPTY_NAME("str_empty");
 }
@@ -135,13 +135,11 @@ static LLDefaultChildRegistry::Register<LLSettingsDropTarget> r("settings_drop_t
 LLPanelEnvironmentInfo::LLPanelEnvironmentInfo():
     mCurrentEnvironment(),
     mDirtyFlag(0),
-    mEditorLastParcelId(INVALID_PARCEL_ID),
     mCrossRegion(false),
     mNoSelection(false),
     mNoEnvironment(false),
     mCurEnvVersion(INVALID_PARCEL_ENVIRONMENT_VERSION),
     mSettingsFloater(),
-    mEditFloater(),
     mAllowOverride(true)
 {
 }
@@ -150,8 +148,6 @@ LLPanelEnvironmentInfo::~LLPanelEnvironmentInfo()
 {
     if (mChangeMonitor.connected())
         mChangeMonitor.disconnect();
-    if (mCommitConnection.connected())
-        mCommitConnection.disconnect();
     if (mUpdateConnection.connected())
         mUpdateConnection.disconnect();
 }
@@ -254,20 +250,6 @@ void LLPanelEnvironmentInfo::onVisibilityChange(bool new_visibility)
         }
 
         gIdleCallbacks.deleteFunction(onIdlePlay, this);
-        LLFloaterEditExtDayCycle *dayeditor = getEditFloater(false);
-        if (mCommitConnection.connected())
-            mCommitConnection.disconnect();
-
-        if (dayeditor)
-        {
-            if (dayeditor->isDirty())
-                dayeditor->refresh();
-            else
-            {
-                dayeditor->closeFloater();
-                mEditFloater.markDead();
-            }
-        }
     }
 
 }
@@ -277,7 +259,8 @@ void LLPanelEnvironmentInfo::refresh()
     if (gDisconnected)
         return;
 
-    if (!setControlsEnabled(canEdit()))
+    // KRLV_TOUCHPOINT: @setenv=n - no changing the parcel's or region's environment either
+    if (!setControlsEnabled(canEdit() && !gKRlv.isRestricted("setenv")))
         return;
 
     if (!mCurrentEnvironment)
@@ -296,7 +279,6 @@ void LLPanelEnvironmentInfo::refresh()
 
     udpateApparentTimeOfDay();
 
-    updateEditFloater(mCurrentEnvironment, canEdit());
 
     LLEnvironment::altitude_list_t altitudes = mCurrentEnvironment->mAltitudes;
 
@@ -422,62 +404,6 @@ LLFloaterSettingsPicker * LLPanelEnvironmentInfo::getSettingsPicker(bool create)
     return picker;
 }
 
-LLFloaterEditExtDayCycle * LLPanelEnvironmentInfo::getEditFloater(bool create)
-{
-    static const S32 FOURHOURS(4 * 60 * 60);
-    LLFloaterEditExtDayCycle *editor = static_cast<LLFloaterEditExtDayCycle *>(mEditFloater.get());
-
-    // Show the dialog
-    if (!editor && create)
-    {
-        LLSD params(LLSDMap(LLFloaterEditExtDayCycle::KEY_EDIT_CONTEXT, isRegion() ? LLFloaterEditExtDayCycle::CONTEXT_REGION : LLFloaterEditExtDayCycle::CONTEXT_PARCEL)
-            (LLFloaterEditExtDayCycle::KEY_DAY_LENGTH, mCurrentEnvironment ? (S32)(mCurrentEnvironment->mDayLength.value()) : FOURHOURS));
-
-        editor = (LLFloaterEditExtDayCycle *)LLFloaterReg::getInstance(FLOATER_DAY_CYCLE_EDIT, params);
-
-        if (!editor)
-            return nullptr;
-        mEditFloater = editor->getHandle();
-    }
-
-    if (editor && !mCommitConnection.connected())
-        mCommitConnection = editor->setEditCommitSignal([this](LLSettingsDay::ptr_t pday) { onEditCommitted(pday); });
-
-    return editor;
-}
-
-
-void LLPanelEnvironmentInfo::updateEditFloater(const LLEnvironment::EnvironmentInfo::ptr_t &nextenv, bool enable)
-{
-    LLFloaterEditExtDayCycle *dayeditor(getEditFloater(false));
-
-    if (!dayeditor || !dayeditor->isInVisibleChain())
-        return;
-
-    if (!nextenv || !nextenv->mDayCycle || !enable)
-    {
-        if (mCommitConnection.connected())
-            mCommitConnection.disconnect();
-
-        if (dayeditor->isDirty())
-            dayeditor->refresh();
-        else
-            dayeditor->closeFloater();
-    }
-    else if (dayeditor->getEditingAssetId() != nextenv->mDayCycle->getAssetId()
-            || mEditorLastParcelId != nextenv->mParcelId
-            || mEditorLastRegionId != nextenv->mRegionId)
-    {
-        // Ignore dirty
-        // If parcel selection changed whatever we do except saving to inventory with
-        // old settings will be invalid.
-        mEditorLastParcelId = nextenv->mParcelId;
-        mEditorLastRegionId = nextenv->mRegionId;
-
-        dayeditor->setEditDayCycle(nextenv->mDayCycle);
-    }
-}
-
 bool LLPanelEnvironmentInfo::setControlsEnabled(bool enabled)
 {
     bool is_unavailable(false);
@@ -517,7 +443,6 @@ bool LLPanelEnvironmentInfo::setControlsEnabled(bool enabled)
         mPanelEnvDisabled->setVisible(true);
         mPanelEnvAltitudes->setVisible(false);
         mPanelEnvRegionMsg->setVisible(false);
-        updateEditFloater(mCurrentEnvironment, false);
 
         return false;
     }
@@ -856,26 +781,14 @@ void LLPanelEnvironmentInfo::onBtnDefault()
         });
 }
 
+// [S24] the Environment window edits a copy and applies it back here
 void LLPanelEnvironmentInfo::onBtnEdit()
 {
-    static const S32 FOURHOURS(4 * 60 * 60);
-
-    LLFloaterEditExtDayCycle *dayeditor = getEditFloater();
-
-    LLSD params(LLSDMap(LLFloaterEditExtDayCycle::KEY_EDIT_CONTEXT, isRegion() ? LLFloaterEditExtDayCycle::VALUE_CONTEXT_REGION : LLFloaterEditExtDayCycle::VALUE_CONTEXT_PARCEL)
-            (LLFloaterEditExtDayCycle::KEY_DAY_LENGTH, mCurrentEnvironment ? (S32)(mCurrentEnvironment->mDayLength.value()) : FOURHOURS));
-
-    dayeditor->openFloater(params);
-
-    if (mCurrentEnvironment && mCurrentEnvironment->mDayCycle)
-    {
-        dayeditor->setEditDayCycle(mCurrentEnvironment->mDayCycle);
-        dayeditor->setEditName(mCurrentEnvironment->mDayCycleName);
-    }
-    else
-    {
-        dayeditor->setEditDefaultDayCycle();
-    }
+    KVFloaterEnvironment* editor = LLFloaterReg::showTypedInstance<KVFloaterEnvironment>("kv_environment");
+    if (!editor) { return; }
+    editor->editLand(isRegion(), getParcelId(),
+        mCurrentEnvironment ? mCurrentEnvironment->mDayCycle : LLSettingsDay::ptr_t(),
+        mCurrentEnvironment ? mCurrentEnvironment->mDayCycleName : std::string());
 }
 
 void LLPanelEnvironmentInfo::onBtnSelect()
@@ -1028,42 +941,6 @@ void LLPanelEnvironmentInfo::onPickerCommitted(LLUUID item_id, S32 track_num)
                 onEnvironmentReceived(that_h, parcel_id, envifo);
             }
         );
-    }
-}
-
-void LLPanelEnvironmentInfo::onEditCommitted(LLSettingsDay::ptr_t newday)
-{
-    LLEnvironment::instance().clearEnvironment(LLEnvironment::ENV_EDIT);
-    LLEnvironment::instance().updateEnvironment();
-
-    if (!newday)
-    {
-        LL_WARNS("ENVPANEL") << "Editor committed an empty day. Do nothing." << LL_ENDL;
-        return;
-    }
-
-    if (!mCurrentEnvironment)
-    {
-        // Attempting to save mid update?
-        LL_WARNS("ENVPANEL") << "Failed to apply changes from editor! Dirty state: " << mDirtyFlag << " env version: " << mCurEnvVersion << LL_ENDL;
-        return;
-    }
-
-    size_t newhash(newday->getHash());
-    size_t oldhash((mCurrentEnvironment->mDayCycle) ? mCurrentEnvironment->mDayCycle->getHash() : 0);
-
-    if (newhash != oldhash)
-    {
-        LLHandle<LLPanel> that_h = getHandle();
-        clearDirtyFlag(DIRTY_FLAG_DAYLENGTH);
-        clearDirtyFlag(DIRTY_FLAG_DAYOFFSET);
-
-        LLEnvironment::instance().updateParcel(getParcelId(),
-            newday,
-            mCurrentEnvironment ? (S32)mCurrentEnvironment->mDayLength.value() : -1,
-            mCurrentEnvironment ? (S32)mCurrentEnvironment->mDayOffset.value() : -1,
-            LLEnvironment::altitudes_vect_t(),
-            [that_h](S32 parcel_id, LLEnvironment::EnvironmentInfo::ptr_t envifo) { onEnvironmentReceived(that_h, parcel_id, envifo); });
     }
 }
 

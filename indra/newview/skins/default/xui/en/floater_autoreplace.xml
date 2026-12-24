@@ -78,7 +78,7 @@
    mouse_opaque="true"
    halign="center"
    scale_image="true"
-   name="autoreplace_delete_list"
+   name="autoreplace_delete_list" role="danger"
    label="Delete List"
    tool_tip="Delete the selected list."/>
   <scroll_list

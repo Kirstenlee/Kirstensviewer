@@ -29,7 +29,7 @@
 #include "llnamebox.h"
 
 #include "llerror.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llui.h"
 #include "llviewercontrol.h"
 #include "lluuid.h"

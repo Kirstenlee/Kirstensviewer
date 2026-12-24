@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_dir_people" label="Mensen"><string name="searching_text">Zoeken...</string><button name="Search" label="Zoeken" /><scroll_list name="results"><column name="name" label="Naam" /></scroll_list><string name="not_found_text">Niets gevonden.</string><text name="find">Voer zoektermen in:</text><button name="prev_btn" tool_tip="Vorige pagina" /><button name="next_btn" tool_tip="Volgende pagina" /></panel>

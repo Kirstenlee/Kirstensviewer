@@ -27,6 +27,8 @@
 
 #include "kvtheme.h"
 #include "kvlang.h"
+#include "kvpalette.h"
+#include "kvthemefile.h"
 #include "lluihueshift.h"
 
 #include "llframetimer.h"
@@ -67,6 +69,7 @@ namespace
 
     // zero at static initialisation: a colour asked for before the settings exist is left alone
     bool sEnabled = false;
+    U32 sPaletteFrame = 0xFFFFFFFF;     // the frame the palette was worked out in; all bits: work it out again
 
     struct Palette
     {
@@ -98,9 +101,30 @@ namespace
         return LLColor4(rgb.mV[0], rgb.mV[1], rgb.mV[2], 1.f);
     }
 
+    // [S24] an accent is lightened on a dark theme and darkened on a light one until it can be seen
     void keepReadable(LLColor4& accent, F32 floor = 0.18f)
     {
+        if (kvpalette::light())
+        {
+            for (int i = 0; i < 40 && luminance(accent) > 0.22f; ++i) { accent = lerp(accent, LLColor4::black, 0.08f); }
+            return;
+        }
         for (int i = 0; i < 40 && luminance(accent) < floor; ++i) { accent = lerp(accent, LLColor4::white, 0.08f); }
+    }
+
+    // [S24] true when the ground had to be moved to keep text readable on it
+    bool keepGround(LLColor4& ground)
+    {
+        bool moved = false;
+        const bool light = kvpalette::light();
+        for (int i = 0; i < 60 && (light ? luminance(ground) < 0.62f : luminance(ground) > 0.045f); ++i)
+        {
+            if (light) { ground = lerp(ground, LLColor4::white, 0.07f); }
+            else { ground.set(ground.mV[0] * 0.93f, ground.mV[1] * 0.93f, ground.mV[2] * 0.93f, 1.f); }
+            ground.mV[3] = 1.f;
+            moved = true;
+        }
+        return moved;
     }
 
     void resolve(Palette& p)
@@ -134,15 +158,11 @@ namespace
             p.ownAccents = true;
         }
 
-        // readability: grounds stay dark enough for light text, accents light enough to be seen on them
+        // [S24] readability: the ground stays far enough from the text, and the accents from the ground
         p.limited = false;
         LLColor4& ground = p.colors[R_GROUND];
-        for (int i = 0; i < 60 && luminance(ground) > 0.045f; ++i)
-        {
-            ground.set(ground.mV[0] * 0.93f, ground.mV[1] * 0.93f, ground.mV[2] * 0.93f, 1.f);
-            p.limited = true;
-        }
-        if (p.ownAccents)
+        p.limited = keepGround(ground);
+        if (p.ownAccents || kvpalette::light())
         {
             keepReadable(p.colors[R_ACCENT]);
             keepReadable(p.colors[R_SECOND]);
@@ -212,14 +232,11 @@ namespace
                     const LLColor4 tint(a.mV[0] * 0.28f, a.mV[1] * 0.28f, a.mV[2] * 0.28f, 1.f);
                     ground = lerp(ground, tint, strength * 0.5f);
                 }
-                for (int i = 0; i < 60 && luminance(ground) > 0.045f; ++i)
-                {
-                    ground.set(ground.mV[0] * 0.93f, ground.mV[1] * 0.93f, ground.mV[2] * 0.93f, 1.f);
-                }
+                keepGround(ground);
             }
         }
 
-        p.navy = fabsf(ground.mV[0] - kNavy.mV[0]) < 0.004f && fabsf(ground.mV[1] - kNavy.mV[1]) < 0.004f
+        p.navy = !kvpalette::light() && fabsf(ground.mV[0] - kNavy.mV[0]) < 0.004f && fabsf(ground.mV[1] - kNavy.mV[1]) < 0.004f
             && fabsf(ground.mV[2] - kNavy.mV[2]) < 0.004f;
         p.groundLevel = 1.f / level(kNavy);
     }
@@ -244,17 +261,17 @@ namespace
             tint.colour = spread < 0.16f ? 0.f : 1.f;
         }
         LLUIHueShift::setTheme(tint);
+        kvthemefile::followAccent(p.still[R_ACCENT], p.still[R_GROUND]);
     }
 
     // worked out once a frame, however many colours are asked for
     const Palette& palette()
     {
         static Palette sPalette;
-        static U32 sFrame = 0xFFFFFFFF;
         const U32 frame = LLFrameTimer::getFrameCount();
-        if (frame != sFrame)
+        if (frame != sPaletteFrame)
         {
-            sFrame = frame;
+            sPaletteFrame = frame;
             resolve(sPalette);
             tellClassicWindows(sPalette);
         }
@@ -266,7 +283,13 @@ const char* kvtheme::presetName(int preset) { return kPresets[llclamp(preset, 0,
 
 const char* kvtheme::roleSetting(int role) { return kRoleSettings[llclamp(role, 0, (int)R_COUNT - 1)]; }
 
-void kvtheme::enable() { sEnabled = true; }
+void kvtheme::enable()
+{
+    sEnabled = true;    // [S24] first: restore() paints from the saved theme, not the navy stand-in
+    kvthemefile::restore();
+}
+
+void kvtheme::settingsChanged() { sPaletteFrame = 0xFFFFFFFF; }
 
 LLColor4 kvtheme::color(int role)
 {
@@ -316,6 +339,12 @@ LLColor4 kvtheme::themed(const LLColor4& navy)
     if (p.navy) { return navy; }
     const F32 k = level(navy) * p.groundLevel;
     const LLColor4& g = p.colors[R_GROUND];
+    if (kvpalette::light())
+    {
+        // [S24] mirrored: what sat below the ground on navy is paper-bright, what was raised is a shade deeper
+        const F32 step = (level(kNavy) - level(navy)) * 0.9f;
+        return LLColor4(llclamp(g.mV[0] + step, 0.f, 1.f), llclamp(g.mV[1] + step, 0.f, 1.f), llclamp(g.mV[2] + step, 0.f, 1.f), navy.mV[3]);
+    }
     return LLColor4(llmin(g.mV[0] * k, 1.f), llmin(g.mV[1] * k, 1.f), llmin(g.mV[2] * k, 1.f), navy.mV[3]);
 }
 

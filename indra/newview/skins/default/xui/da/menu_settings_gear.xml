@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<toggleable_menu name="menu_settings_gear"><menu_item_call name="edit_settings" label="Redigér" /><menu_item_call name="paste_settings" label="Sæt ind" /><menu_item_call name="copy_uuid" label="Kopiér UUID" /><menu_item_call name="Settings Apply Local" label="Anvend kun på mig selv" /><menu_item_call name="Settings Apply Parcel" label="Anvend på parcel" /><menu_item_call name="Settings Apply Region" label="Anvend på region" /><menu_item_call name="copy_settings" label="Kopiér" /></toggleable_menu>

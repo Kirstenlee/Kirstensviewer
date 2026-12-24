@@ -56,6 +56,8 @@ protected:
 
     virtual bool childHasVisiblePopupMenu();
 
+    void drawCard();        // [S24] the glass the pop-ups stand on, then the card's contents
+
     LLFrameTimer        mCloseTimer;
     LLFrameTimer        mOpenTimer;
 };

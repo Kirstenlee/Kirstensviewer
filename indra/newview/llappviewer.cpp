@@ -82,6 +82,7 @@
 #include "lltrace.h"
 #include "lltracethreadrecorder.h"
 #include "llviewerwindow.h"
+#include "kvj2kgpu.h"
 #include "DXSwapChain.h"
 #include "llviewerdisplay.h"
 #include "llviewermedia.h"
@@ -96,11 +97,14 @@
 #include "llviewerhelp.h"
 #include "lluicolortable.h"
 #include "lluihueshift.h"
+#include "kvframemenu.h"
 #include "kvtheme.h"
+#include "kvthemefile.h"
+#include "kvbuttonpaint.h"
 #include "llurldispatcher.h"
 #include "llurlhistory.h"
-#include "llrender.h"
-#include "llvertexbuffer.h"
+#include "DXRender.h"
+#include "DXVertexBuffer.h"
 #include "llteleporthistory.h"
 #include "lltoast.h"
 #include "llsdutil_math.h"
@@ -217,7 +221,7 @@ using namespace boost::placeholders;
 // in save_settings_to_globals()
 #include "DXDevice.h"
 #include "DXShader.h"
-#include "llimagedx.h"
+#include "DXImage.h"
 #include "llbutton.h"
 #include "llstatusbar.h"
 #include "llsurface.h"
@@ -244,7 +248,6 @@ using namespace boost::placeholders;
 #include "lleventnotifier.h"
 #include "llcallbacklist.h"
 #include "lldeferredsounds.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llgesturemgr.h"
 #include "llinventorymodel.h"
@@ -310,7 +313,6 @@ static LLAppViewerListener sAppViewerListener(LLAppViewer::instance);
 //----------------------------------------------------------------------------
 // viewer.cpp - these are only used in viewer, should be easily moved.
 
-extern bool gDebugGL;
 
 ////////////////////////////////////////////////////////////
 // All from the last globals push...
@@ -319,6 +321,7 @@ F32 gSimLastTime; // Used in LLAppViewer::init and send_viewer_stats()
 F32 gSimFrames;
 
 bool gShowObjectUpdates = false;
+bool gNonInteractive = false;
 bool gUseQuickTime = true;
 
 eLastExecEvent gLastExecEvent = LAST_EXEC_NORMAL;
@@ -351,9 +354,6 @@ F32 gLogoutMaxTime = LOGOUT_REQUEST_TIME;
 
 S32 gPendingMetricsUploads = 0;
 
-// used to restore texture state after a mode switch
-LLFrameTimer	gRestoreGLTimer;
-bool gRestoreGL = false;
 bool gUseWireframe = false;
 
 U64Bytes gMemoryAllocated(0); // updated in display_stats() in llviewerdisplay.cpp
@@ -615,7 +615,7 @@ static void settings_to_globals()
 {
 	LLSurface::setTextureSize(gSavedSettings.getU32("RegionTextureSize"));
 
-	LLRender::sNsightDebugSupport = gSavedSettings.getBOOL("RenderNsightDebugSupport");
+	DXRender::sNsightDebugSupport = gSavedSettings.getBOOL("RenderNsightDebugSupport");
 	// S24: runtime toggle for the D3D11 debug/validation layer (was hardcoded
 	// on unconditionally) - see DXDevice.h's sDebugLayerEnabled comment. Must
 	// run before initWindow() (device creation) - settings_to_globals() is
@@ -643,16 +643,23 @@ static void settings_to_globals()
 	// there, no device-creation timing requirement, but kept alongside the
 	// other AGS/NVAPI feature flags for discoverability.
 	DXDevice::sDepthBoundsTestEnabled = gSavedSettings.getBOOL("RenderDepthBoundsTest");
-	// S24: LLImageDX::sCompressTextures (GL-era driver-hint compression) is
+	// S24: DXImage::sCompressTextures (GL-era driver-hint compression) is
 	// gone - RenderCompressTextures now drives the real BC7 pipeline instead
 	// (DXBC7UploadManager::requestUpgrade() reads it directly from
 	// gSavedSettings rather than caching it here).
-	// S24: LLImageDX::scheduleAsyncBuild()'s DXPool-offload master switch -
+	// S24: DXImage::scheduleAsyncBuild()'s DXPool-offload master switch -
 	// dxrender can't read gSavedSettings directly, same pattern as
 	// DXDevice::sDebugLayerEnabled above. No device-creation timing
 	// requirement (read per schedule call, not at init), but kept here
 	// alongside the other DX_RENDER feature flags for discoverability.
-	LLImageDX::sAsyncRepackEnabled = gSavedSettings.getBOOL("RenderDXAsyncTextureRepack");
+	DXImage::sAsyncRepackEnabled = gSavedSettings.getBOOL("RenderDXAsyncTextureRepack");
+	// S24: GPU JPEG 2000 decode (kvj2kgpu.cpp); live-switchable, falls back to the CPU decoder on any problem.
+	kvJ2KGpuApplySettings();
+	for (const char* key : { "KVGpuJ2KDecode", "KVGpuJ2KMinSize", "KVGpuJ2KInFlight" })
+	{
+		gSavedSettings.getControl(key)->getCommitSignal()->connect([](LLControlVariable*, const LLSD&, const LLSD&) { kvJ2KGpuApplySettings(); });
+	}
+	DXImage::sPickMaskEnabled = gSavedSettings.getBOOL("RenderAlphaPickMask");
 	LLVOVolume::sLODFactor = llclamp(gSavedSettings.getF32("RenderVolumeLODFactor"), 0.01f, MAX_LOD_FACTOR);
 	LLVOVolume::sDistanceFactor = 1.f - LLVOVolume::sLODFactor * 0.1f;
 	LLVolumeImplFlexible::sUpdateFactor = gSavedSettings.getF32("RenderFlexTimeFactor");
@@ -671,7 +678,6 @@ static void settings_to_globals()
 	gAgentPilot.setQuitAfterRuns(gSavedSettings.getBOOL("StatsQuitAfterRuns"));
 	gAgent.setHideGroupTitle(gSavedSettings.getBOOL("RenderHideGroupTitle"));
 
-	gDebugWindowProc = gSavedSettings.getBOOL("DebugWindowProc");
 	gShowObjectUpdates = gSavedSettings.getBOOL("ShowObjectUpdates");
 	LLWorldMapView::setScaleSetting(gSavedSettings.getF32("MapScale"));
 }
@@ -682,7 +688,6 @@ static void settings_modify()
 	DXPipeline::sRenderDeferred = true; // false is deprecated
 	LLVOSurfacePatch::sLODFactor = gSavedSettings.getF32("RenderTerrainLODFactor");
 	LLVOSurfacePatch::sLODFactor *= LLVOSurfacePatch::sLODFactor;  // square lod factor to get exponential range of [1,4]
-	gDebugGL = gDebugSession;
 }
 
 class LLFastTimerLogThread : public LLThread
@@ -845,9 +850,6 @@ bool LLAppViewer::init()
 
 	// initialize SSE options
 	LLVector4a::initClass();
-
-	//initialize particle index pool
-	LLVOPartGroup::initClass();
 
 	// set skin search path to default, will be overridden later
 	// this allows simple skinned file lookups to work
@@ -1079,7 +1081,6 @@ bool LLAppViewer::init()
 	//
 	// Initialize the window
 	//
-	gDXActive = true;
 	initWindow();
 	LL_INFOS("InitInfo") << "Window is initialized." << LL_ENDL;
 
@@ -1096,9 +1097,9 @@ bool LLAppViewer::init()
 	LLInitClassList::instance().fireCallbacks();
 
 	LLFolderViewItem::initClass(); // SJB: Needs to happen after initWindow(), not sure why but related to fonts
+	kvthemefile::refreshPictures(); // S24 : the theme was restored before the UI pictures existed
 
 	gDXDeviceInfo.getGLInfo(gDebugInfo);
-	gDXDeviceInfo.printGLInfoString();
 
 	// If we don't have the right GL requirements, exit.
 	// ? AG: It seems we never set mHasRequirements to false
@@ -1228,8 +1229,6 @@ bool LLAppViewer::init()
 	{
 		LLNotificationsUtil::add("CorruptedProtectedDataStore");
 	}
-
-	gDXActive = false;
 
 	if (gSavedSettings.getBOOL("QAMode") && gSavedSettings.getS32("QAModeEventHostPort") > 0)
 	{
@@ -1510,11 +1509,11 @@ bool LLAppViewer::doFrame()
 	{
 		// --- Joystick / keyboard / mouse ---
 		if (gViewerWindow
-			&& (gHeadlessClient || gViewerWindow->getWindow()->getVisible())
+			&& (DXDeviceInfo::sHeadlessClient || gViewerWindow->getWindow()->getVisible())
 			&& gViewerWindow->getActive()
 			&& !gViewerWindow->getWindow()->getMinimized()
 			&& LLStartUp::getStartupState() == STATE_STARTED
-			&& (gHeadlessClient || !gViewerWindow->getShowProgress())
+			&& (DXDeviceInfo::sHeadlessClient || !gViewerWindow->getShowProgress())
 			&& !gFocusMgr.focusLocked())
 		{
 			joystick->scanJoystick();
@@ -1547,12 +1546,10 @@ bool LLAppViewer::doFrame()
 		}
 
 		// --- Render scene ---
-		if (LLApp::isExiting() || gHeadlessClient || !gViewerWindow)
+		if (LLApp::isExiting() || DXDeviceInfo::sHeadlessClient || !gViewerWindow)
 		{
 			return !LLApp::isRunning();
 		}
-
-		gDXActive = true;
 
 		display();
 
@@ -1571,8 +1568,6 @@ bool LLAppViewer::doFrame()
 			LLFloaterSnapshot::update();
 			LLFloaterSimpleSnapshot::update();
 		}
-
-		gDXActive = false;
 
 		if (LLViewerStatsRecorder::instanceExists())
 		{
@@ -1857,7 +1852,6 @@ bool LLAppViewer::cleanup()
 	// (Deleted observers should have already removed themselves)
 	gInventory.cleanupInventory();
 
-	LLCoros::getInstance()->printActiveCoroutines();
 
 	LL_INFOS() << "Cleaning up Selections" << LL_ENDL;
 
@@ -2163,8 +2157,6 @@ bool LLAppViewer::cleanup()
 	LLCore::LLHttp::cleanup();
 
 	LLInventoryModel::waitForPendingCacheWrites();
-
-	ll_close_fail_log();
 
 	LL::GLTFSceneManager::deleteSingleton();
 	LLEnvironment::deleteSingleton();
@@ -2606,7 +2598,7 @@ bool LLAppViewer::initThreads()
 
 	// KRLV_TOUCHPOINT: lets KRLV's own idle-tick floater-gate enforcement
 	// (registerFloaterGate(), krlvhandler.cpp) close a named floater
-	// without krlv/ itself linking llui/llrender/llimage just to reach
+	// without krlv/ itself linking llui/dxrender/llimage just to reach
 	// LLFloaterReg - see krlv/README.md and KRlvFloaterCloseRequest in
 	// krlvhandler.h. Only reports true (a real closure worth logging) if
 	// the floater was actually visible - findInstance() alone returns
@@ -3795,10 +3787,14 @@ bool LLAppViewer::initConfiguration()
 
 	if (gSavedSettings.getBOOL("DebugSession"))
 	{
-		gDebugSession = true;
-		gDebugGL = true;
+		DXDevice::sDebugDX = true;
+		gValidateOctrees = true;
+	}
 
-		ll_init_fail_log(gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "test_failures.log"));
+	// S24 : only the default skin ships now; a settings file from before may still name a retired one
+	if (gSavedSettings.getString("SkinCurrent") != "default")
+	{
+		gSavedSettings.setString("SkinCurrent", "default");
 	}
 
 	const LLControlVariable* skinfolder = gSavedSettings.getControl("SkinCurrent");
@@ -3975,6 +3971,14 @@ bool LLAppViewer::initConfiguration()
 	// applying any saved RenderUIHueShift* values, see lluihueshift.h.
 	LLUIHueShift::init();
 	kvtheme::enable();
+	kvframemenu::install();    // [S24] drawn window frames
+	// [S24] drawn buttons take the theme's accent and ground; Match Skin uses the skin's emphasis colour
+	kvbutton::setThemeFunc([](LLColor4& accent, LLColor4& ground)
+	{
+		LLColor4 second;
+		if (!kvtheme::accents(accent, second)) { accent = LLUIColorTable::instance().getColor("EmphasisColor").get(); }
+		ground = kvtheme::color(kvtheme::R_GROUND);
+	});
 
 	// Let anyone else who cares know that we've populated our settings
 	// variables.
@@ -4088,7 +4092,7 @@ bool LLAppViewer::initWindow()
 	LL_INFOS("AppInit") << "Initializing window..." << LL_ENDL;
 
 	// store setting in a global for easy access and modification
-	gHeadlessClient = gSavedSettings.getBOOL("HeadlessClient");
+	DXDeviceInfo::sHeadlessClient = gSavedSettings.getBOOL("HeadlessClient");
 
 	// always start windowed
 	bool ignorePixelDepth = gSavedSettings.getBOOL("IgnorePixelDepth");
@@ -4586,11 +4590,8 @@ std::string LLAppViewer::getViewerInfoString(bool default_string) const
 
 void LLAppViewer::cleanupSavedSettings()
 {
-	gSavedSettings.setBOOL("MouseSun", false);
-
 	gSavedSettings.setBOOL("UseEnergy", true);              // force toggle to turn off, since sends message to simulator
 
-	gSavedSettings.setBOOL("DebugWindowProc", gDebugWindowProc);
 
 	gSavedSettings.setBOOL("ShowObjectUpdates", gShowObjectUpdates);
 
@@ -5947,9 +5948,6 @@ void LLAppViewer::idle()
 	// -------------------------------------------------------------------------
 	LLGLTFMaterialList::flushUpdates();  // GLTF material sync
 
-	// Texture system maintenance
-	LLImageDX::updateClass();
-    LLUIImage::updateClass();
 	// -------------------------------------------------------------------------
 	// 4. Misc. viewer systems
 	// -------------------------------------------------------------------------
@@ -6026,13 +6024,10 @@ void LLAppViewer::idle()
 	if (LLStartUp::getStartupState() < STATE_STARTED)
 	{
 		// Skip rest if idle startup returns false (essentially, no world yet)
-		gDXActive = true;
 		if (!idle_startup())
 		{
-			gDXActive = false;
 			return;
 		}
-		gDXActive = false;
 	}
 
 	// ─────────────────────────────────────────────────────────────────────────
@@ -6345,10 +6340,6 @@ void LLAppViewer::idle()
 	// This receives the agent's position in region-local coordinates.
 	LLVector3 wind_position_region;
 
-	// Local static to preserve behaviour of the original code.
-	// (The viewer historically keeps a running average here.)
-	static LLVector3 average_wind;
-
 	// Resolve region once (fills wind_position_region as a side effect)
 	LLViewerRegion* const regionp =
 		LLWorld::getInstance()->resolveRegionGlobal(
@@ -6368,10 +6359,6 @@ void LLAppViewer::idle()
 
 	// Instantaneous wind vector
 	gWindVec = wind.getVelocity(wind_position_region);
-
-	// Average wind drives water/sky motion
-	average_wind = wind.getAverage();
-	gSky.setWind(average_wind);
 
 
 	// ─────────────────────────────────────────────────────────────────────────
@@ -6474,7 +6461,6 @@ void LLAppViewer::idle()
 	// forcibly quit if it has taken too long
 	if (mQuitRequested)
 	{
-		gDXActive = true;
 		idleShutdown();
 	}
 
@@ -6516,7 +6502,6 @@ void LLAppViewer::idleShutdown()
 	if (!saved_teleport_history)
 	{
 		saved_teleport_history = true;
-		LLTeleportHistory::getInstance()->dump();
 		LLLocationHistory::getInstance()->save(); // *TODO: find a better place for doing this
 		return;
 	}
@@ -6905,7 +6890,6 @@ void LLAppViewer::disconnectViewer()
 	if (gMessageSystem)
 	{
 		LL_INFOS() << "disconnectViewer: Stopping message system" << LL_ENDL;
-		gMessageSystem->stopLogging();
 	}
 
 	//
@@ -7080,7 +7064,8 @@ void LLAppViewer::forceErrorWorkQueueCrash()
 	LL::WorkQueue::ptr_t workqueue = LL::WorkQueue::getInstance("General");
 	if (workqueue)
 	{
-		workqueue->post([]() { throw LLException("This is a deliberate crash from General Queue"); });
+		// [S24] LL_ERRS, because the queue logs and survives a thrown exception
+		workqueue->post([]() { LL_ERRS("Debug") << "This is a deliberate crash from General Queue" << LL_ENDL; });
 	}
 }
 

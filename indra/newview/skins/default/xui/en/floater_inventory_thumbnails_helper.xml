@@ -91,7 +91,7 @@
       label="Clear thumbnails from pasted items"
       layout="bottomleft"
       right="-10"
-      name="clear_thumbnails_btn"
+      name="clear_thumbnails_btn" role="caution"
       top_delta="26"
       width="235" />
 

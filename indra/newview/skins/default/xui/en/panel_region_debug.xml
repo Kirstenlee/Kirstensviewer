@@ -158,7 +158,7 @@
      label="Return"
      layout="topleft"
      left="20"
-     name="return_btn"
+     name="return_btn" role="danger"
      top="263"
      width="80" />
     <button
@@ -177,7 +177,7 @@
      label="Restart Region"
      layout="topleft"
      left_pad="155"
-     name="restart_btn"
+     name="restart_btn" role="caution"
      tool_tip="Give 2 minute countdown and restart region"
      top_delta="0"
      width="150" />

@@ -29,9 +29,7 @@
 #include "llhudeffect.h"
 
 #include "message.h"
-#include "llgl.h"
 #include "llagent.h"
-#include "llrendersphere.h"
 
 #include "llviewerobjectlist.h"
 #include "lldrawable.h"

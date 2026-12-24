@@ -25,14 +25,15 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llsetkeybinddialog.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lleventtimer.h"
 #include "lllocalcliprect.h"
 #include "lltimer.h"
@@ -499,10 +500,10 @@ namespace
 
     const kvtheme::Themed kDlgBg(0.024f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kDlgGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kDlgText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDlgDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kDlgMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kDlgWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kDlgText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDlgDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kDlgMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kDlgWarn = kvpalette::tone(kvpalette::T_WARN);
 
     enum DlgHit { DH_ALL, DH_CLEAR, DH_DEFAULT, DH_CANCEL };
 
@@ -515,7 +516,7 @@ namespace
     void dlgDisc(F32 cx, F32 cy, F32 radius, const LLColor4& color)
     {
         constexpr int kSegments = 32;
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(color.mV);
         for (int i = 0; i < kSegments; ++i)
         {
@@ -561,9 +562,12 @@ static LLDefaultChildRegistry::Register<KVKeyDialogView> r_keydlg("kv_keybind_vi
 
 void KVKeyDialogView::chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint)
 {
-    dx_rect_2d(r, on ? withAlpha(tint, 0.34f) : (hover ? withAlpha(tint, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on || hover ? withAlpha(tint, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kDlgText : kDlgDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, tint, true, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(tint, 0.34f) : (hover ? withAlpha(tint, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on || hover ? withAlpha(tint, 0.9f) : kvpalette::veil(0.16f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kDlgText : kDlgDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVKeyDialogView::draw()
@@ -575,10 +579,10 @@ void KVKeyDialogView::draw()
         return;
     }
     LLColor4 a, b;
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    themeColors(kvui::windowTheme(this), a, b);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = std::max(sm->getLineHeight(), 10);
 
     const LLRect rect = getLocalRect();
@@ -586,7 +590,7 @@ void KVKeyDialogView::draw()
     const S32 H = rect.getHeight();
     mRegions.clear();
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kDlgBg, true);
     dx_rect_2d(rect, withAlpha(a, 0.55f), false);
     const S32 pad = 16;
@@ -594,21 +598,21 @@ void KVKeyDialogView::draw()
 
     // what is being set, and in which mode
     addText(mText, "SET A KEY", sm, pad, y, kDlgMute);
-    if (!dlg->getContext().empty()) { addText(mText, dlg->getContext(), sm, W - pad, y, kDlgMute, LLFontDX::RIGHT); }
+    if (!dlg->getContext().empty()) { addText(mText, dlg->getContext(), sm, W - pad, y, kDlgMute, DXFont::RIGHT); }
     y -= lh + 6;
     addText(mText, fitText(big, dlg->getAction().empty() ? std::string("A trigger") : dlg->getAction(), W - 2 * pad), big, pad, y, kDlgText);
     y -= big->getLineHeight() + 4;
 
     // what it is now
     {
-        addText(mText, "Now", sm, pad, y - 10, kDlgMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, "Now", sm, pad, y - 10, kDlgMute, DXFont::LEFT, DXFont::VCENTER);
         const std::string cur = dlg->getCurrent().empty() ? std::string("not set") : dlg->getCurrent();
         const S32 cw = std::max(40, sm->getWidth(cur) + 18);
         const LLRect cr(pad + 36, y, pad + 36 + cw, y - 20);
         const bool empty = dlg->getCurrent().empty();
-        fillChamfer(cr, 3, empty ? LLColor4(1.f, 1.f, 1.f, 0.04f) : LLColor4(1.f, 1.f, 1.f, 0.10f), LLColor4(1.f, 1.f, 1.f, 0.03f));
+        fillChamfer(cr, 3, empty ? kvpalette::veil(0.04f) : kvpalette::veil(0.10f), kvpalette::veil(0.03f));
         outlineChamfer(cr, 3, LLColor4(1.f, 1.f, 1.f, 0.24f));
-        addText(mText, cur, sm, (cr.mLeft + cr.mRight) / 2, (cr.mTop + cr.mBottom) / 2, empty ? kDlgMute : kDlgText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, cur, sm, (cr.mLeft + cr.mRight) / 2, (cr.mTop + cr.mBottom) / 2, empty ? kDlgMute : kDlgText, DXFont::HCENTER, DXFont::VCENTER);
     }
     y -= 30;
 
@@ -620,7 +624,7 @@ void KVKeyDialogView::draw()
         fillChamfer(zone, 6, mix(kDlgGlass, a, 0.10f), mix(kDlgGlass, a, 0.04f));
         outlineChamfer(zone, 6, withAlpha(a, 0.35f + 0.4f * breath));
         const bool waiting_double = dlg->waitingForDoubleClick();
-        addText(mText, waiting_double ? "Click again for a double click" : "Press the new key", bold, (zone.mLeft + zone.mRight) / 2, zone.mTop - 14, kDlgText, LLFontDX::HCENTER);
+        addText(mText, waiting_double ? "Click again for a double click" : "Press the new key", bold, (zone.mLeft + zone.mRight) / 2, zone.mTop - 14, kDlgText, DXFont::HCENTER);
         // the modifier keys light as they are held
         static const struct { MASK mask; const char* label; } kMods[3] = { { MASK_SHIFT, "Shift" }, { MASK_CONTROL, "Ctrl" }, { MASK_ALT, "Alt" } };
         S32 total = 0;
@@ -631,12 +635,12 @@ void KVKeyDialogView::draw()
             const S32 w = sm->getWidth(m.label) + 26;
             const LLRect r(mx, zone.mTop - 38, mx + w, zone.mTop - 38 - 22);
             const bool held = (dlg->getHeldMask() & m.mask) != 0;
-            fillChamfer(r, 3, held ? withAlpha(a, 0.55f) : LLColor4(1.f, 1.f, 1.f, 0.06f), held ? withAlpha(a, 0.3f) : LLColor4(1.f, 1.f, 1.f, 0.02f));
-            outlineChamfer(r, 3, held ? withAlpha(a, 1.f) : LLColor4(1.f, 1.f, 1.f, 0.2f));
-            addText(mText, m.label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, held ? kDlgText : kDlgMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            fillChamfer(r, 3, held ? withAlpha(a, 0.55f) : kvpalette::veil(0.06f), held ? withAlpha(a, 0.3f) : kvpalette::veil(0.02f));
+            outlineChamfer(r, 3, held ? withAlpha(a, 1.f) : kvpalette::veil(0.2f));
+            addText(mText, m.label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, held ? kDlgText : kDlgMute, DXFont::HCENTER, DXFont::VCENTER);
             mx += w + 6;
         }
-        addText(mText, fitText(sm, dlg->getAllowedText(), W - 2 * pad - 20), sm, (zone.mLeft + zone.mRight) / 2, zone.mBottom + 16, kDlgDim, LLFontDX::HCENTER);
+        addText(mText, fitText(sm, dlg->getAllowedText(), W - 2 * pad - 20), sm, (zone.mLeft + zone.mRight) / 2, zone.mBottom + 16, kDlgDim, DXFont::HCENTER);
         y -= ph + 8;
     }
     // a key that belongs to a menu
@@ -645,7 +649,7 @@ void KVKeyDialogView::draw()
         const LLRect wr(pad, y, W - pad, y - (lh + 10));
         dx_rect_2d(wr, withAlpha(kDlgWarn, 0.10f), true);
         dx_rect_2d(wr, withAlpha(kDlgWarn, 0.5f), false);
-        addText(mText, fitText(sm, dlg->getWarning(), W - 2 * pad - 16), sm, wr.mLeft + 8, (wr.mTop + wr.mBottom) / 2, kDlgText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, dlg->getWarning(), W - 2 * pad - 16), sm, wr.mLeft + 8, (wr.mTop + wr.mBottom) / 2, kDlgText, DXFont::LEFT, DXFont::VCENTER);
         y -= lh + 16;
     }
 
@@ -654,8 +658,8 @@ void KVKeyDialogView::draw()
         const S32 rh = lh + 12;
         const LLRect row(pad, y, W - pad, y - rh);
         const S32 mid = y - rh / 2;
-        if (over(row)) { dx_rect_2d(row, LLColor4(1.f, 1.f, 1.f, 0.035f), true); }
-        addText(mText, "Use it in every mode", sm, pad + 6, mid, kDlgText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        if (over(row)) { dx_rect_2d(row, kvpalette::veil(0.035f), true); }
+        addText(mText, "Use it in every mode", sm, pad + 6, mid, kDlgText, DXFont::LEFT, DXFont::VCENTER);
         const bool state = dlg->applyAll();
         const S32 right = W - pad - 6;
         const S32 L = right - 34;
@@ -681,7 +685,7 @@ void KVKeyDialogView::draw()
     // the way out
     {
         const S32 ch = lh + 12;
-        addText(mText, "Esc cancels, Delete clears", sm, pad + 2, y - ch / 2, kDlgMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, "Esc cancels, Delete clears", sm, pad + 2, y - ch / 2, kDlgMute, DXFont::LEFT, DXFont::VCENTER);
         S32 right = W - pad;
         static const struct { const char* label; S32 kind; } kButtons[3] = { { "Cancel", DH_CANCEL }, { "Default", DH_DEFAULT }, { "Clear", DH_CLEAR } };
         for (const auto& btn : kButtons)

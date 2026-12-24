@@ -24,8 +24,6 @@
  * $/LicenseInfo$
  */
 
- // A "volume" is a box, cylinder, sphere, or other primitive shape.
-
 #include "llviewerprecompiledheaders.h"
 #include "dxdrawpoolalpha.h"
 
@@ -67,7 +65,6 @@
 #include "llviewertextureanim.h"
 #include "llworld.h"
 #include "llselectmgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llsdutil.h"
 #include "llmatrix4a.h"
@@ -93,6 +90,39 @@
 #include "llgltfmateriallist.h"
 #include "gltfscenemanager.h"
 
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// LLVOVolume: prims, sculpts, meshes and flexis (the "volume" shapes), plus the
+// geometry managers that batch their faces for drawing.
+//   [LL]  Linden code retained
+//   [S24] written or changed by S24
+//
+// Sections, in file order:
+//   MEDIA DATA CLIENT ADAPTER
+//   HELPERS
+//   LIFETIME
+//   SERVER UPDATES AND TEXTURE ANIMATION
+//   TEXTURE PRIORITY AND VISIBILITY
+//   VOLUME AND DRAWABLE SETUP
+//   MESH, SKIN AND SCULPT LOADING
+//   LEVEL OF DETAIL
+//   GEOMETRY REBUILD
+//   TEXTURE ENTRIES
+//   MEDIA ON A PRIM
+//   LIGHTS
+//   REFLECTION PROBES
+//   TYPE QUERIES, FLEXI AND ANIMATED MESH
+//   SILHOUETTE, RIGGING AND ATTACHMENT
+//   COMPLEXITY AND STREAMING COST
+//   PARAMETERS, SPATIAL QUERIES AND TRANSFORMS
+//   PICKING AND RIGGED VOLUME
+//   PARTITIONS AND BRIDGES
+//   BATCHING - FACE LISTS AND DRAW INFOS
+//   BATCHING - GROUP REBUILD
+//   GEOMETRY COUNT AND HUD PARTITION
+// +-------------------------------------------------------------------------+
+
 const F32 FORCE_SIMPLE_RENDER_AREA = 512.f;
 const F32 FORCE_CULL_AREA = 8.f;
 U32 JOINT_COUNT_REQUIRED_FOR_FULLRIG = 1;
@@ -102,7 +132,6 @@ bool gAnimateTextures = true;
 F32 LLVOVolume::sLODFactor = 1.f;
 F32 LLVOVolume::sLODSlopDistanceFactor = 0.5f; //Changing this to zero, effectively disables the LOD transition slop
 F32 LLVOVolume::sDistanceFactor = 1.0f;
-S32 LLVOVolume::sNumLODChanges = 0;
 S32 LLVOVolume::mRenderComplexity_last = 0;
 S32 LLVOVolume::mRenderComplexity_current = 0;
 LLPointer<LLObjectMediaDataClient> LLVOVolume::sObjectMediaClient = NULL;
@@ -110,24 +139,33 @@ LLPointer<LLObjectMediaNavigateClient> LLVOVolume::sObjectMediaNavigateClient = 
 
 extern bool gCubeSnapshot;
 
+// +-------------------------------------------------------------------------+
+// | MEDIA DATA CLIENT ADAPTER                                               |
+// +-------------------------------------------------------------------------+
+
 // Implementation class of LLMediaDataClientObject.  See llmediadataclient.h
 class LLMediaDataClientObjectImpl : public LLMediaDataClientObject
 {
 public:
+	// [LL] wraps a volume for the media data client and counts the wrapper
 	LLMediaDataClientObjectImpl(LLVOVolume* obj, bool isNew) : mObject(obj), mNew(isNew)
 	{
 		mObject->addMDCImpl();
 	}
+
+	// [LL] drops the wrapper count
 	~LLMediaDataClientObjectImpl()
 	{
 		mObject->removeMDCImpl();
 	}
 
+	// [LL] one media slot per texture entry
 	virtual U8 getMediaDataCount() const
 	{
 		return mObject->getNumTEs();
 	}
 
+	// [LL] media entry of a face as LLSD
 	virtual LLSD getMediaDataLLSD(U8 index) const
 	{
 		LLSD result;
@@ -138,8 +176,7 @@ public:
 			if (te->getMediaData() != NULL)
 			{
 				result = te->getMediaData()->asLLSD();
-				// XXX HACK: workaround bug in asLLSD() where whitelist is not set properly
-				// See DEV-41949
+				// asLLSD() can omit the whitelist; supply an empty one
 				if (!result.has(LLMediaEntry::WHITELIST_KEY))
 				{
 					result[LLMediaEntry::WHITELIST_KEY] = LLSD::emptyArray();
@@ -148,6 +185,8 @@ public:
 		}
 		return result;
 	}
+
+	// [LL] compares a URL with the face's current media URL
 	virtual bool isCurrentMediaUrl(U8 index, const std::string& url) const
 	{
 		LLTextureEntry* te = mObject->getTE(index);
@@ -161,26 +200,31 @@ public:
 		return url.empty();
 	}
 
+	// [LL] object id
 	virtual LLUUID getID() const
 	{
 		return mObject->getID();
 	}
 
+	// [LL] forwards a bounce back to the volume
 	virtual void mediaNavigateBounceBack(U8 index)
 	{
 		mObject->mediaNavigateBounceBack(index);
 	}
 
+	// [LL] true if any face has media
 	virtual bool hasMedia() const
 	{
 		return mObject->hasMedia();
 	}
 
+	// [LL] forwards fetched media data to the volume
 	virtual void updateObjectMediaData(LLSD const& data, const std::string& version_string)
 	{
 		mObject->updateObjectMediaData(data, version_string);
 	}
 
+	// [LL] request priority: media interest, else pixel area
 	virtual F64 getMediaInterest() const
 	{
 		F64 interest = mObject->getTotalMediaInterest();
@@ -188,7 +232,7 @@ public:
 		{
 			// media interest not valid yet, try pixel area
 			interest = mObject->getPixelArea();
-			// HACK: force recalculation of pixel area if interest is the "magic default" of 1024.
+			// 1024 is the uninitialised default: recalculate
 			if (interest == 1024.f)
 			{
 				const_cast<LLVOVolume*>(static_cast<LLVOVolume*>(mObject))->setPixelAreaAndAngle(gAgent);
@@ -198,20 +242,25 @@ public:
 		return interest;
 	}
 
+	// [LL] asks LLViewerMedia whether to fetch
 	virtual bool isInterestingEnough() const
 	{
 		return LLViewerMedia::getInstance()->isInterestingEnough(mObject, getMediaInterest());
 	}
 
+	// [LL] region capability URL
 	virtual std::string getCapabilityUrl(const std::string& name) const
         { return mObject->getRegion()->getCapability(name); }
 
+	// [LL] true once the object is dead
 	virtual bool isDead() const
         { return mObject->isDead(); }
 
+	// [LL] version number from the media URL string
 	virtual U32 getMediaVersion() const
         { return LLTextureEntry::getVersionFromMediaVersionString(mObject->getMediaURL()); }
 
+	// [LL] true if flagged new when queued
 	virtual bool isNew() const
         { return mNew; }
 
@@ -221,6 +270,37 @@ private:
 };
 
 
+// +-------------------------------------------------------------------------+
+// | HELPERS                                                                 |
+// +-------------------------------------------------------------------------+
+
+namespace
+{
+	// [S24] clears a texture matrix from a group's draw infos before it is deleted
+	void forget_texture_matrix(LLSpatialGroup* group, const LLMatrix4* matrix)
+	{
+		if (!group)
+		{
+			return;
+		}
+		for (auto& mask_list : group->mDrawMap)
+		{
+			for (auto& info : mask_list.second)
+			{
+				if (info->mTextureMatrix == matrix)
+				{
+					info->mTextureMatrix = nullptr;
+				}
+			}
+		}
+	}
+}
+
+// +-------------------------------------------------------------------------+
+// | LIFETIME                                                                |
+// +-------------------------------------------------------------------------+
+
+// [LL] initialises volume, LOD, skin and media state
 LLVOVolume::LLVOVolume(const LLUUID& id, const LLPCode pcode, LLViewerRegion* regionp)
 	: LLViewerObject(id, pcode, regionp),
 	mVolumeImpl(NULL)
@@ -249,12 +329,13 @@ LLVOVolume::LLVOVolume(const LLUUID& id, const LLPCode pcode, LLViewerRegion* re
 	mMediaImplList.resize(getNumTEs());
 	mLastFetchedMediaVersion = -1;
 	mServerDrawableUpdateCount = 0;
-	memset(&mIndexInTex, 0, sizeof(S32) * LLRender::NUM_VOLUME_TEXTURE_CHANNELS);
+	memset(&mIndexInTex, 0, sizeof(S32) * DXRender::NUM_VOLUME_TEXTURE_CHANNELS);
 	mMDCImplCount = 0;
 	mLastRiggingInfoLOD = -1;
 	mResetDebugText = false;
 }
 
+// [LL] frees animation and flexi objects, unregisters mesh and media
 LLVOVolume::~LLVOVolume()
 {
 	delete mTextureAnimp;
@@ -277,6 +358,7 @@ LLVOVolume::~LLVOVolume()
 	}
 }
 
+// [LL] detaches media, textures and probe before base markDead
 void LLVOVolume::markDead()
 {
 	if (!mDead)
@@ -301,12 +383,12 @@ void LLVOVolume::markDead()
 
 		if (mSculptTexture.notNull())
 		{
-			mSculptTexture->removeVolume(LLRender::SCULPT_TEX, this);
+			mSculptTexture->removeVolume(DXRender::SCULPT_TEX, this);
 		}
 
 		if (mLightTexture.notNull())
 		{
-			mLightTexture->removeVolume(LLRender::LIGHT_TEX, this);
+			mLightTexture->removeVolume(DXRender::LIGHT_TEX, this);
 		}
 
 		if (mIsHeroProbe)
@@ -318,8 +400,7 @@ void LLVOVolume::markDead()
 	LLViewerObject::markDead();
 }
 
-
-// static
+// [LL] creates the media data clients if prim media is enabled
 void LLVOVolume::initClass()
 {
 	// gSavedSettings better be around
@@ -337,20 +418,24 @@ void LLVOVolume::initClass()
 	}
 }
 
-// static
+// [LL] releases the media data clients
 void LLVOVolume::cleanupClass()
 {
 	sObjectMediaClient = NULL;
 	sObjectMediaNavigateClient = NULL;
 }
 
+// +-------------------------------------------------------------------------+
+// | SERVER UPDATES AND TEXTURE ANIMATION                                    |
+// +-------------------------------------------------------------------------+
+
+// [S24] unpacks volume, texture entry and animation data from an object update
 U32 LLVOVolume::processUpdateMessage(LLMessageSystem* mesgsys,
 	void** user_data,
 	U32 block_num, EObjectUpdateType update_type,
 	LLDataPacker* dp)
 {
 
-	LLColor4U color;
 	const S32 teDirtyBits = (TEM_CHANGE_TEXTURE | TEM_CHANGE_COLOR | TEM_CHANGE_MEDIA);
 	const bool previously_volume_changed = mVolumeChanged;
 	const bool previously_face_mapping_changed = mFaceMappingChanged;
@@ -370,18 +455,13 @@ U32 LLVOVolume::processUpdateMessage(LLMessageSystem* mesgsys,
 			sculpt_type = sculpt_params->getSculptType();
 		}
 
-		LL_DEBUGS("ObjectUpdate") << "uuid " << mID << " set sculpt_id " << sculpt_id << LL_ENDL;
 	}
 
 	if (!dp)
 	{
 		if (update_type == OUT_FULL)
 		{
-			////////////////////////////////
-			//
-			// Unpack texture animation data
-			//
-			//
+			// texture animation data
 
 			if (mesgsys->getSizeFast(_PREHASH_ObjectData, block_num, _PREHASH_TextureAnim))
 			{
@@ -407,23 +487,28 @@ U32 LLVOVolume::processUpdateMessage(LLMessageSystem* mesgsys,
 					delete mTextureAnimp;
 					mTextureAnimp = NULL;
 
-					for (S32 i = 0; i < getNumTEs(); i++)
+					// [S24] no drawable means no faces or draw entries to clear
+					if (mDrawable.notNull())
 					{
-						LLFace* facep = mDrawable->getFace(i);
-						if (facep && facep->mTextureMatrix)
+						for (S32 i = 0; i < getNumTEs(); i++)
 						{
-							// delete or reset
-							delete facep->mTextureMatrix;
-							facep->mTextureMatrix = NULL;
+							LLFace* facep = mDrawable->getFace(i);
+							if (facep && facep->mTextureMatrix)
+							{
+								// delete or reset
+								forget_texture_matrix(mDrawable->getSpatialGroup(), facep->mTextureMatrix);
+								delete facep->mTextureMatrix;
+								facep->mTextureMatrix = NULL;
+							}
 						}
-					}
 
-					DXPipeline::markTextured(gPipeline, mDrawable);
-					// S24 : cached LLDrawInfo::mTextureMatrix points at the matrix just deleted
-					if (LLSpatialGroup* group = mDrawable->getSpatialGroup())
-					{
-						group->dirtyGeom();
-						DXPipeline::markRebuild(gPipeline, group);
+						DXPipeline::markTextured(gPipeline, mDrawable);
+						// cached LLDrawInfo::mTextureMatrix points at the matrix just deleted
+						if (LLSpatialGroup* group = mDrawable->getSpatialGroup())
+						{
+							group->dirtyGeom();
+							DXPipeline::markRebuild(gPipeline, group);
+						}
 					}
 					mFaceMappingChanged = true;
 					mTexAnimMode = 0;
@@ -441,11 +526,7 @@ U32 LLVOVolume::processUpdateMessage(LLMessageSystem* mesgsys,
 			}
 		}
 
-		// Sigh, this needs to be done AFTER the volume is set as well, otherwise bad stuff happens...
-		////////////////////////////
-		//
-		// Unpack texture entry data
-		//
+		// texture entries: must be unpacked after the volume is set
 
 		S32 result = unpackTEMessage(mesgsys, _PREHASH_ObjectData, (S32)block_num);
 
@@ -517,23 +598,28 @@ U32 LLVOVolume::processUpdateMessage(LLMessageSystem* mesgsys,
 				delete mTextureAnimp;
 				mTextureAnimp = NULL;
 
-				for (S32 i = 0; i < getNumTEs(); i++)
+				// [S24] no drawable means no faces or draw entries to clear
+				if (mDrawable.notNull())
 				{
-					LLFace* facep = mDrawable->getFace(i);
-					if (facep && facep->mTextureMatrix)
+					for (S32 i = 0; i < getNumTEs(); i++)
 					{
-						// delete or reset
-						delete facep->mTextureMatrix;
-						facep->mTextureMatrix = NULL;
+						LLFace* facep = mDrawable->getFace(i);
+						if (facep && facep->mTextureMatrix)
+						{
+							// delete or reset
+							forget_texture_matrix(mDrawable->getSpatialGroup(), facep->mTextureMatrix);
+							delete facep->mTextureMatrix;
+							facep->mTextureMatrix = NULL;
+						}
 					}
-				}
 
-				DXPipeline::markTextured(gPipeline, mDrawable);
-				// S24 : cached LLDrawInfo::mTextureMatrix points at the matrix just deleted
-				if (LLSpatialGroup* group = mDrawable->getSpatialGroup())
-				{
-					group->dirtyGeom();
-					DXPipeline::markRebuild(gPipeline, group);
+					DXPipeline::markTextured(gPipeline, mDrawable);
+					// cached LLDrawInfo::mTextureMatrix points at the matrix just deleted
+					if (LLSpatialGroup* group = mDrawable->getSpatialGroup())
+					{
+						group->dirtyGeom();
+						DXPipeline::markRebuild(gPipeline, group);
+					}
 				}
 				mFaceMappingChanged = true;
 				mTexAnimMode = 0;
@@ -576,13 +662,7 @@ U32 LLVOVolume::processUpdateMessage(LLMessageSystem* mesgsys,
 			!LLTextureEntry::isMediaVersionString(mMedia->mMediaURL)))
 		{
 			// If the media changed at all, request new media data
-			LL_DEBUGS("MediaOnAPrim") << "Media update: " << getID() << ": retval=" << retval << " Media URL: " <<
-				((mMedia) ? mMedia->mMediaURL : std::string("")) << LL_ENDL;
 			requestMediaDataUpdate(retval & MEDIA_FLAGS_CHANGED);
-		}
-		else {
-			LL_INFOS("MediaOnAPrim") << "Ignoring media update for: " << getID() << " Media URL: " <<
-				((mMedia) ? mMedia->mMediaURL : std::string("")) << LL_ENDL;
 		}
 	}
 	// ...and clean up any media impls
@@ -600,10 +680,7 @@ U32 LLVOVolume::processUpdateMessage(LLMessageSystem* mesgsys,
 	return retval;
 }
 
-// Called when a volume, material, etc is updated by the server, possibly by a
-// script. If this occurs too often for this object, mark it as active so that
-// it doesn't disrupt the octree/render batches, thereby potentially causing a
-// big performance penalty.
+// [LL] makes a frequently updated object active so it stops breaking static batches
 void LLVOVolume::onDrawableUpdateFromServer()
 {
 	constexpr U32 UPDATES_UNTIL_ACTIVE = 8;
@@ -614,6 +691,7 @@ void LLVOVolume::onDrawableUpdateFromServer()
 	}
 }
 
+// [LL] builds per-face texture matrices for the current animation frame
 void LLVOVolume::animateTextures()
 {
 	if (!mDead)
@@ -668,9 +746,7 @@ void LLVOVolume::animateTextures()
 					facep->mTextureMatrix = new LLMatrix4();
 					if (facep->getVirtualSize() > MIN_TEX_ANIM_SIZE)
 					{
-						// Fix the one edge case missed in
-						// LLVOVolume::updateTextureVirtualSize when the
-						// mTextureMatrix is not yet present
+						// updateTextureVirtualSize misses a face with no matrix yet
 						DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_TCOORD);
 						LLSpatialGroup* group = mDrawable->getSpatialGroup();
 						if (group)
@@ -742,11 +818,17 @@ void LLVOVolume::animateTextures()
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | TEXTURE PRIORITY AND VISIBILITY                                         |
+// +-------------------------------------------------------------------------+
+
+// [LL] refreshes texture virtual sizes
 void LLVOVolume::updateTextures()
 {
 	updateTextureVirtualSize();
 }
 
+// [LL] drawable visible, or the wearing avatar for attachments
 bool LLVOVolume::isVisible() const
 {
 	if (mDrawable.notNull() && mDrawable->isVisible())
@@ -768,6 +850,7 @@ bool LLVOVolume::isVisible() const
 	return false;
 }
 
+// [S24] updates face pixel areas, sculpt and light texture stats, and debug text
 void LLVOVolume::updateTextureVirtualSize(bool forced)
 {
 	// Update the pixel area of all faces
@@ -803,7 +886,7 @@ void LLVOVolume::updateTextureVirtualSize(bool forced)
 
 	static LLCachedControl<bool> dont_load_textures(gSavedSettings, "TextureDisable", false);
 
-	if (dont_load_textures || LLAppViewer::getTextureFetch()->mDebugPause) // || !mDrawable->isVisible())
+	if (dont_load_textures || LLAppViewer::getTextureFetch()->mDebugPause) 
 	{
 		return;
 	}
@@ -816,11 +899,7 @@ void LLVOVolume::updateTextureVirtualSize(bool forced)
 	const S32 num_faces = mDrawable->getNumFaces();
 	F32 min_vsize = 999999999.f, max_vsize = 0.f;
 	LLViewerCamera* camera = LLViewerCamera::getInstance();
-	// S24: lazily allocated - RENDER_DEBUG_TEXTURE_PRIORITY defaults off, so
-	// constructing a real std::stringstream (locale/streambuf setup, same
-	// cost class as tonight's other dead-ostringstream fixes) unconditionally
-	// here wasted a real allocation on every call, for every object in this
-	// frame's 1/128th update bin, for a debug mode almost nobody has on.
+	// allocated only for RENDER_DEBUG_TEXTURE_PRIORITY: stream construction is costly here
 	std::unique_ptr<std::stringstream> debug_text;
 	for (S32 i = 0; i < num_faces; i++)
 	{
@@ -834,13 +913,13 @@ void LLVOVolume::updateTextureVirtualSize(bool forced)
 		U32 ch_max;
 		if (!te->getGLTFRenderMaterial())
 		{
-			ch_min = LLRender::DIFFUSE_MAP;
-			ch_max = LLRender::SPECULAR_MAP;
+			ch_min = DXRender::DIFFUSE_MAP;
+			ch_max = DXRender::SPECULAR_MAP;
 		}
 		else
 		{
-			ch_min = LLRender::BASECOLOR_MAP;
-			ch_max = LLRender::EMISSIVE_MAP;
+			ch_min = DXRender::BASECOLOR_MAP;
+			ch_max = DXRender::EMISSIVE_MAP;
 		}
 		for (U32 ch = ch_min; (!imagep && ch <= ch_max); ++ch)
 		{
@@ -885,12 +964,6 @@ void LLVOVolume::updateTextureVirtualSize(bool forced)
 					group->dirtyGeom();
 					DXPipeline::markRebuild(gPipeline, group);
 				}
-				else
-				{
-					// Fallback: ensure updates when no spatial group is assigned
-					mDrawable->updateTexture();
-					mDrawable->updateGeometry();
-				}
 			}
 		}
 
@@ -904,10 +977,6 @@ void LLVOVolume::updateTextureVirtualSize(bool forced)
 					debug_text = std::make_unique<std::stringstream>();
 				}
 				(*debug_text) << img->getDiscardLevel() << ":" << img->getDesiredDiscardLevel() << ":" << img->getWidth() << ":" << (S32)sqrtf(vsize) << ":" << (S32)sqrtf(img->getMaxVirtualSize()) << "\n";
-				/*F32 pri = img->getDecodePriority();
-				pri = llmax(pri, 0.0f);
-				if (pri < min_vsize) min_vsize = pri;
-				if (pri > max_vsize) max_vsize = pri;*/
 			}
 		}
 		else if (gPipeline.hasRenderDebugMask(LLPipeline::RENDER_DEBUG_FACE_AREA))
@@ -969,7 +1038,6 @@ void LLVOVolume::updateTextureVirtualSize(bool forced)
 	}
 	else if (gPipeline.hasRenderDebugMask(LLPipeline::RENDER_DEBUG_TEXTURE_PRIORITY))
 	{
-		//setDebugText(llformat("%.0f:%.0f", (F32) sqrt(min_vsize),(F32) sqrt(max_vsize)));
 		setDebugText(debug_text ? debug_text->str() : std::string());
 	}
 	else if (gPipeline.hasRenderDebugMask(LLPipeline::RENDER_DEBUG_FACE_AREA))
@@ -983,11 +1051,17 @@ void LLVOVolume::updateTextureVirtualSize(bool forced)
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | VOLUME AND DRAWABLE SETUP                                               |
+// +-------------------------------------------------------------------------+
+
+// [LL] true unless static
 bool LLVOVolume::isActive() const
 {
 	return !mStatic;
 }
 
+// [LL] passes the material to the base class
 bool LLVOVolume::setMaterial(const U8 material)
 {
 	bool res = LLViewerObject::setMaterial(material);
@@ -995,12 +1069,14 @@ bool LLVOVolume::setMaterial(const U8 material)
 	return res;
 }
 
+// [LL] binds a face's texture to unit 0
 void LLVOVolume::setTexture(const S32 face)
 {
 	llassert(face < getNumTEs());
 	gDX.getTexUnit(0)->bind(getTEImage(face));
 }
 
+// [LL] applies a new scale and queues a position rebuild
 void LLVOVolume::setScale(const LLVector3& scale, bool damped)
 {
 	if (scale != getScale())
@@ -1026,6 +1102,7 @@ void LLVOVolume::setScale(const LLVector3& scale, bool damped)
 	}
 }
 
+// [LL] adds a drawable face, with normal and specular maps if it has a material
 LLFace* LLVOVolume::addFace(S32 f)
 {
 	const LLTextureEntry* te = getTE(f);
@@ -1039,6 +1116,7 @@ LLFace* LLVOVolume::addFace(S32 f)
 	return mDrawable->addFace(te, imagep);
 }
 
+// [LL] allocates the drawable and its faces, registers light and probe
 LLDrawable* LLVOVolume::createDrawable(LLPipeline* pipeline)
 {
 	DXPipeline::allocDrawable(*pipeline, this);
@@ -1075,17 +1153,16 @@ LLDrawable* LLVOVolume::createDrawable(LLPipeline* pipeline)
 	return mDrawable;
 }
 
-// Inverse of gMeshRepo.loadMesh and gMeshRepo.getSkinInfo, combined into one function
-// Assume a Collada mesh never changes after being set.
+// [LL] cancels this object's pending mesh and skin requests
 void LLVOVolume::unregisterOldMeshAndSkin()
 {
+	// assumes a mesh asset never changes once set
 	if (mVolumep)
 	{
 		const LLVolumeParams& params = mVolumep->getParams();
 		if ((params.getSculptType() & LL_SCULPT_TYPE_MASK) == LL_SCULPT_TYPE_MESH)
 		{
-			// object is being deleted, so it will no longer need to request
-			// meshes.
+			// stop waiting on mesh loads
 			for (S32 lod = 0; lod != LLVolumeLODGroup::NUM_LODS; ++lod)
 			{
 				gMeshRepo.unregisterMesh(this, params, lod);
@@ -1096,7 +1173,7 @@ void LLVOVolume::unregisterOldMeshAndSkin()
 	}
 }
 
-
+// [S24] sets volume params and LOD, switches flexi, requests mesh and skin or sculpts
 bool LLVOVolume::setVolume(const LLVolumeParams& params_in, const S32 detail, bool unique_volume)
 {
 	LLVolumeParams volume_params = params_in;
@@ -1105,6 +1182,14 @@ bool LLVOVolume::setVolume(const LLVolumeParams& params_in, const S32 detail, bo
 	S32 lod = mLOD;
 
 	bool is404 = false;
+
+	// pending requests are keyed by mesh id; drop the old mesh's before it is replaced
+	if (mVolumep.notNull()
+		&& (mVolumep->getParams().getSculptType() & LL_SCULPT_TYPE_MASK) == LL_SCULPT_TYPE_MESH
+		&& mVolumep->getParams().getSculptID() != params_in.getSculptID())
+	{
+		unregisterOldMeshAndSkin();
+	}
 
 	if (isSculpted())
 	{
@@ -1235,6 +1320,7 @@ bool LLVOVolume::setVolume(const LLVolumeParams& params_in, const S32 detail, bo
 	return false;
 }
 
+// [LL] tracks the sculpt texture and registers this volume with it
 void LLVOVolume::updateSculptTexture()
 {
 	LLPointer<LLViewerFetchedTexture> old_sculpt = mSculptTexture;
@@ -1265,16 +1351,21 @@ void LLVOVolume::updateSculptTexture()
 	{
 		if (old_sculpt.notNull())
 		{
-			old_sculpt->removeVolume(LLRender::SCULPT_TEX, this);
+			old_sculpt->removeVolume(DXRender::SCULPT_TEX, this);
 		}
 		if (mSculptTexture.notNull())
 		{
-			mSculptTexture->addVolume(LLRender::SCULPT_TEX, this);
+			mSculptTexture->addVolume(DXRender::SCULPT_TEX, this);
 		}
 	}
 
 }
 
+// +-------------------------------------------------------------------------+
+// | MESH, SKIN AND SCULPT LOADING                                           |
+// +-------------------------------------------------------------------------+
+
+// [LL] marks wearer and rigged avatar complexity dirty
 void LLVOVolume::updateVisualComplexity()
 {
     LLVOAvatar* avatar = nullptr;
@@ -1299,24 +1390,12 @@ void LLVOVolume::updateVisualComplexity()
 	LLVOAvatar* rigged_avatar = getAvatar();
 	if (rigged_avatar && (rigged_avatar != avatar))
 	{
-        // This might be wrong. Control avatars update each run,
-        // due to lack of dirty mechanics, and this might be
-        // where we should implement and call
-        // markControlAvatarComplexityDirty() if !isAttachment().
+        // control avatars have no dirty tracking of their own
         rigged_avatar->markAttachmentComplexityDirty(lobj->getID());
 	}
-    /*LLVOAvatar* avatar = getAvatarAncestor();
-    if (avatar)
-    {
-        avatar->updateVisualComplexity();
-    }
-    LLVOAvatar* rigged_avatar = getAvatar();
-    if(rigged_avatar && (rigged_avatar != avatar))
-    {
-        rigged_avatar->updateVisualComplexity();
-    }*/
 }
 
+// [LL] rebuilds and applies attachment overrides once mesh data arrives
 void LLVOVolume::notifyMeshLoaded()
 {
 	mSculptChanged = true;
@@ -1347,6 +1426,7 @@ void LLVOVolume::notifyMeshLoaded()
 	updateVisualComplexity();
 }
 
+// [LL] stores skin info and treats it as a mesh load
 void LLVOVolume::notifySkinInfoLoaded(const LLMeshSkinInfo* skin)
 {
 	mSkinInfoUnavaliable = false;
@@ -1355,13 +1435,18 @@ void LLVOVolume::notifySkinInfoLoaded(const LLMeshSkinInfo* skin)
 	notifyMeshLoaded();
 }
 
+// [S24] records missing skin info and queues a rebuild
 void LLVOVolume::notifySkinInfoUnavailable()
 {
 	mSkinInfoUnavaliable = true;
 	mSkinInfo = nullptr;
-}
+	if (mDrawable.notNull())
+	{
+		DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_GEOMETRY);
+	}
+	}
 
-// sculpt replaces generate() for sculpted surfaces
+// [LL] shapes the volume from the best available sculpt image
 void LLVOVolume::sculpt()
 {
 	if (mSculptTexture.notNull())
@@ -1451,6 +1536,8 @@ void LLVOVolume::sculpt()
 			{
 				LLViewerTextureManager::sTesterp->updateGrayTextureBinding();
 			}
+
+			getVolume()->sculpt(sculpt_width, sculpt_height, sculpt_components, sculpt_data, discard_level, mSculptTexture->isMissingAsset());
 		}
 		else
 		{
@@ -1466,12 +1553,62 @@ void LLVOVolume::sculpt()
 			{
 				mSculptTexture->updateBindStatsForTester();
 			}
-		}
 
-		getVolume()->sculpt(sculpt_width, sculpt_height, sculpt_components, sculpt_data, discard_level, mSculptTexture->isMissingAsset());
+			getVolume()->sculpt(sculpt_width, sculpt_height, sculpt_components, sculpt_data, discard_level, mSculptTexture->isMissingAsset());
+		}
 	}
 }
 
+// [S24] falls back to the nearest usable mesh LOD when one fails to download
+void LLVOVolume::onMeshLODUnavailable(const LLVolumeParams& mesh_params, S32 failed_lod)
+{
+	LLVolumeMgr* volume_mgr = LLPrimitive::getVolumeManager();
+	for (S32 step = 1; step < LLVolumeLODGroup::NUM_LODS; ++step)
+	{
+		for (S32 lod : { failed_lod - step, failed_lod + step })
+		{
+			if (lod < 0 || lod >= LLVolumeLODGroup::NUM_LODS || gMeshRepo.getActualMeshLOD(mesh_params, lod) != lod)
+			{
+				continue;
+			}
+
+			LLVolume* sys_volume = volume_mgr->refVolume(mesh_params, lod);
+			if (!sys_volume)
+			{
+				continue;
+			}
+			const bool failed = sys_volume->isMeshAssetUnavaliable();
+			const bool loaded = sys_volume->isMeshAssetLoaded();
+			volume_mgr->unrefVolume(sys_volume);
+			if (failed)
+			{
+				continue;
+			}
+
+			LL_WARNS() << "Mesh " << mesh_params.getSculptID() << " detail " << failed_lod
+				<< " unavailable, using " << lod << LL_ENDL;
+			if (!loaded)
+			{
+				gMeshRepo.loadMesh(this, mesh_params, lod, -1);
+			}
+			LLPrimitive::setVolume(mesh_params, lod, mVolumeImpl && mVolumeImpl->isVolumeUnique());
+			mSculptChanged = true;
+			mFaceMappingChanged = true;
+			if (mDrawable.notNull())
+			{
+				DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_GEOMETRY);
+			}
+			return;
+		}
+	}
+	LL_WARNS() << "Mesh " << mesh_params.getSculptID() << " has no usable detail level" << LL_ENDL;
+}
+
+// +-------------------------------------------------------------------------+
+// | LEVEL OF DETAIL                                                         |
+// +-------------------------------------------------------------------------+
+
+// [LL] LOD index from distance, radius and LOD factor
 S32 LLVOVolume::computeLODDetail(F32 distance, F32 radius, F32 lod_factor)
 {
 	S32 cur_detail;
@@ -1488,6 +1625,7 @@ S32 LLVOVolume::computeLODDetail(F32 distance, F32 radius, F32 lod_factor)
 	return cur_detail;
 }
 
+// [LL] debug string of LOD radius, distances and LODs for a linkset
 std::string get_debug_object_lod_text(LLVOVolume* rootp)
 {
 	std::string cam_dist_string = "";
@@ -1528,6 +1666,7 @@ std::string get_debug_object_lod_text(LLVOVolume* rootp)
 	return result;
 }
 
+// [LL] picks the LOD from camera distance; true if it changed
 bool LLVOVolume::calcLOD()
 {
 	if (mDrawable.isNull())
@@ -1551,7 +1690,7 @@ bool LLVOVolume::calcLOD()
 	{
 		LLVOAvatar* avatar = getAvatar();
 
-		// Not sure how this can really happen, but alas it does. Better exit here than crashing.
+		// the avatar can be missing here
 		if (!avatar || !avatar->mDrawable)
 		{
 			return false;
@@ -1562,22 +1701,17 @@ bool LLVOVolume::calcLOD()
 
 		if (avatar->isControlAvatar())
 		{
-			// MAINT-7926 Handle volumes in an animated object as a special case
+			// animated object: half the animation extents diagonal
 			const LLVector3* box = avatar->getLastAnimExtents();
 			LLVector3 diag = box[1] - box[0];
 			radius = diag.magVec() * 0.5f;
-			LL_DEBUGS("DynamicBox") << avatar->getDebugName() << " diag " << diag << " radius " << radius << LL_ENDL;
 		}
 		else
 		{
-			// Volume in a rigged mesh attached to a regular avatar.
-			// Note this isn't really a radius, so distance calcs are off by factor of 2
-			//radius = avatar->getBinRadius();
-			// SL-937: add dynamic box handling for rigged mesh on regular avatars.
+			// rigged attachment: the full diagonal, deliberately 2x a true radius
 			const LLVector3* box = avatar->getLastAnimExtents();
 			LLVector3 diag = box[1] - box[0];
-			radius = diag.magVec(); // preserve old BinRadius behavior - 2x off
-			LL_DEBUGS("DynamicBox") << avatar->getDebugName() << " diag " << diag << " radius " << radius << LL_ENDL;
+			radius = diag.magVec(); 
 		}
 		if (distance <= 0.f || radius <= 0.f)
 		{
@@ -1593,9 +1727,6 @@ bool LLVOVolume::calcLOD()
 			return false;
 		}
 	}
-
-	//hold onto unmodified distance for debugging
-	//F32 debug_distance = distance;
 
 	mLODDistance = distance;
 	mLODRadius = radius;
@@ -1675,7 +1806,6 @@ bool LLVOVolume::calcLOD()
 
 	if (cur_detail != mLOD)
 	{
-		mAppAngle = ll_round((F32)atan2(mDrawable->getRadius(), mDrawable->mDistanceWRTCamera) * RAD_TO_DEG, 0.01f);
 		mLOD = cur_detail;
 
 		return true;
@@ -1684,6 +1814,7 @@ bool LLVOVolume::calcLOD()
 	return false;
 }
 
+// [LL] queues a rebuild on LOD change, else repartitions if the bin radius moved
 bool LLVOVolume::updateLOD()
 {
 	if (mDrawable.isNull())
@@ -1718,11 +1849,14 @@ bool LLVOVolume::updateLOD()
 		}
 	}
 
-	lod_changed = lod_changed || LLViewerObject::updateLOD();
-
 	return lod_changed;
 }
 
+// +-------------------------------------------------------------------------+
+// | GEOMETRY REBUILD                                                        |
+// +-------------------------------------------------------------------------+
+
+// [LL] reparents the drawable and matches active state
 bool LLVOVolume::setDrawableParent(LLDrawable* parentp)
 {
 	if (!LLViewerObject::setDrawableParent(parentp))
@@ -1749,6 +1883,7 @@ bool LLVOVolume::setDrawableParent(LLDrawable* parentp)
 	return true;
 }
 
+// [LL] sets fullbright, light and HUD flags on faces
 void LLVOVolume::updateFaceFlags()
 {
 	// There's no guarantee that getVolume()->getNumFaces() == mDrawable->getNumFaces()
@@ -1776,6 +1911,7 @@ void LLVOVolume::updateFaceFlags()
 	}
 }
 
+// [LL] reparents, queues a rebuild and calls onReparent
 bool LLVOVolume::setParent(LLViewerObject* parent)
 {
 	bool ret = false;
@@ -1794,9 +1930,10 @@ bool LLVOVolume::setParent(LLViewerObject* parent)
 	return ret;
 }
 
-// NOTE: regenFaces() MUST be followed by genTriangles()!
+// [LL] recreates or refreshes faces from the texture entries
 void LLVOVolume::regenFaces()
 {
+	// MUST be followed by genTriangles()
 	// remove existing faces
 	bool count_changed = mNumFaces != getNumTEs();
 
@@ -1842,9 +1979,9 @@ void LLVOVolume::regenFaces()
 	}
 }
 
-bool LLVOVolume::genBBoxes(bool force_global, bool should_update_octree_bounds)
+// [LL] rebuilds face bounding boxes and the drawable's spatial extents
+void LLVOVolume::genBBoxes(bool force_global, bool should_update_octree_bounds)
 {
-	bool res = true;
 
 	LLVector4a min, max;
 
@@ -1855,11 +1992,7 @@ bool LLVOVolume::genBBoxes(bool force_global, bool should_update_octree_bounds)
 
 	if (getRiggedVolume())
 	{
-		// MAINT-8264 - better to use the existing call in calling
-		// func LLVOVolume::updateGeometry() if we can detect when
-		// updates needed, set REBUILD_RIGGED accordingly.
-
-		// Without the flag, this will remove unused rigged volumes, which we are not currently very aggressive about.
+		// without the treat-as-rigged flag this releases an unused rigged volume
 		updateRiggedVolume(false);
 	}
 
@@ -1885,9 +2018,9 @@ bool LLVOVolume::genBBoxes(bool force_global, bool should_update_octree_bounds)
 		bool face_res = face->genVolumeBBoxes(*volume, i,
 			mRelativeXform,
 			(mVolumeImpl && mVolumeImpl->isVolumeGlobal()) || force_global);
-		res &= face_res; // note that this result is never used
+		face_res; 
 
-		// MAINT-8264 - ignore bboxes of ill-formed faces.
+		// ignore boxes of ill-formed faces
 		if (!face_res)
 		{
 			continue;
@@ -1951,14 +2084,10 @@ bool LLVOVolume::genBBoxes(bool force_global, bool should_update_octree_bounds)
 		updateRadius();
 		mDrawable->movePartition();
 	}
-	else
-	{
-		LL_DEBUGS("RiggedBox") << "genBBoxes failed to find any valid face boxes" << LL_ENDL;
-	}
 
-	return res;
 }
 
+// [LL] gives the flexi implementation a pre-rebuild hook
 void LLVOVolume::preRebuild()
 {
 	if (mVolumeImpl != NULL)
@@ -1967,6 +2096,7 @@ void LLVOVolume::preRebuild()
 	}
 }
 
+// [LL] builds the volume to partition space matrix and its normal matrix
 void LLVOVolume::updateRelativeXform(bool force_identity)
 {
 	if (mVolumeImpl)
@@ -2015,10 +2145,7 @@ void LLVOVolume::updateRelativeXform(bool force_identity)
 
 
 		// compute inverse transpose for normals
-		// mRelativeXformInvTrans.setRows(x_axis, y_axis, z_axis);
-		// mRelativeXformInvTrans.invert();
-		// mRelativeXformInvTrans.setRows(x_axis, y_axis, z_axis);
-		// grumble - invert is NOT a matrix invert, so we do it by hand:
+		// built by hand: invert() is not a true matrix inverse here
 
 		LLMatrix3 rot_inverse = LLMatrix3(~delta_rot);
 
@@ -2045,9 +2172,6 @@ void LLVOVolume::updateRelativeXform(bool force_identity)
 			rot *= mParent->getRotation();
 		}
 
-		//LLViewerRegion* region = getRegion();
-		//pos += region->getOriginAgent();
-
 		LLVector3 x_axis = LLVector3(scale.mV[VX], 0.f, 0.f) * rot;
 		LLVector3 y_axis = LLVector3(0.f, scale.mV[VY], 0.f) * rot;
 		LLVector3 z_axis = LLVector3(0.f, 0.f, scale.mV[VZ]) * rot;
@@ -2072,7 +2196,8 @@ void LLVOVolume::updateRelativeXform(bool force_identity)
 	}
 }
 
-bool LLVOVolume::lodOrSculptChanged(LLDrawable* drawable, bool& compiled, bool& should_update_octree_bounds)
+// [LL] re-applies the volume; regenerates faces if their count changed
+bool LLVOVolume::lodOrSculptChanged(LLDrawable* drawable, bool& should_update_octree_bounds)
 {
 	bool regen_faces = false;
 
@@ -2102,11 +2227,9 @@ bool LLVOVolume::lodOrSculptChanged(LLDrawable* drawable, bool& compiled, bool& 
 			updateVisualComplexity();
 		}
 
-		compiled = true;
 		// new_lod > old_lod breaks a feedback loop between LOD updates and
 		// bounding box updates.
 		should_update_octree_bounds = should_update_octree_bounds || mSculptChanged || new_lod > old_lod;
-		sNumLODChanges += new_num_faces;
 
 		if ((S32)getNumTEs() != getVolume()->getNumFaces())
 		{
@@ -2138,6 +2261,7 @@ bool LLVOVolume::lodOrSculptChanged(LLDrawable* drawable, bool& compiled, bool& 
 	return regen_faces;
 }
 
+// [LL] processes pending volume, face, LOD and colour changes
 bool LLVOVolume::updateGeometry(LLDrawable* drawable)
 {
 
@@ -2171,7 +2295,6 @@ bool LLVOVolume::updateGeometry(LLDrawable* drawable)
 		return true; // No update to complete
 	}
 
-	bool compiled = false;
 	// This should be true in most cases, unless we're sure no octree update is
 	// needed.
 	bool should_update_octree_bounds = bool(getRiggedVolume()) || mDrawable->isState(LLDrawable::REBUILD_POSITION) || !mDrawable->getSpatialExtents()->isFinite3();
@@ -2185,13 +2308,12 @@ bool LLVOVolume::updateGeometry(LLDrawable* drawable)
 
 		if (mVolumeChanged)
 		{
-			was_regen_faces = lodOrSculptChanged(drawable, compiled, should_update_octree_bounds);
+			was_regen_faces = lodOrSculptChanged(drawable, should_update_octree_bounds);
 			drawable->setState(LLDrawable::REBUILD_VOLUME);
 		}
 		else if (mSculptChanged || mLODChanged || mColorChanged)
 		{
-			compiled = true;
-			was_regen_faces = lodOrSculptChanged(drawable, compiled, should_update_octree_bounds);
+			was_regen_faces = lodOrSculptChanged(drawable, should_update_octree_bounds);
 		}
 
 		if (!was_regen_faces) {
@@ -2201,20 +2323,14 @@ bool LLVOVolume::updateGeometry(LLDrawable* drawable)
 	else if (mLODChanged || mSculptChanged || mColorChanged)
 	{
 		dirtySpatialGroup();
-		compiled = true;
-		lodOrSculptChanged(drawable, compiled, should_update_octree_bounds);
+		lodOrSculptChanged(drawable, should_update_octree_bounds);
 
 		if (drawable->isState(LLDrawable::REBUILD_RIGGED | LLDrawable::RIGGED))
 		{
 			updateRiggedVolume(false);
 		}
 	}
-	// it has its own drawable (it's moved) or it has changed UVs or it has changed xforms from global<->local
-	else
-	{
-		compiled = true;
-		// All it did was move or we changed the texture coordinate offset
-	}
+	// [S24] otherwise it moved, or its UVs or global/local transform changed: no volume rebuild
 
 	// Generate bounding boxes if needed, and update the object's size in the
 	// octree
@@ -2222,11 +2338,6 @@ bool LLVOVolume::updateGeometry(LLDrawable* drawable)
 
 	// Update face flags
 	updateFaceFlags();
-
-	if (compiled)
-	{
-		DXPipeline::sCompiles++;
-	}
 
 	mVolumeChanged = false;
 	mLODChanged = false;
@@ -2237,6 +2348,7 @@ bool LLVOVolume::updateGeometry(LLDrawable* drawable)
 	return LLViewerObject::updateGeometry(drawable);
 }
 
+// [LL] sizes one face from its volume face
 void LLVOVolume::updateFaceSize(S32 idx)
 {
 	if (mDrawable->getNumFaces() <= idx)
@@ -2261,6 +2373,7 @@ void LLVOVolume::updateFaceSize(S32 idx)
 	}
 }
 
+// [LL] true if unparented or parented to an avatar
 bool LLVOVolume::isRootEdit() const
 {
 	if (mParent && !((LLViewerObject*)mParent)->isAvatar())
@@ -2270,7 +2383,11 @@ bool LLVOVolume::isRootEdit() const
 	return true;
 }
 
-//virtual
+// +-------------------------------------------------------------------------+
+// | TEXTURE ENTRIES                                                         |
+// +-------------------------------------------------------------------------+
+
+// [LL] resizes texture entries and keeps the media impl list in step
 void LLVOVolume::setNumTEs(const U8 num_tes)
 {
 	const U8 old_num_tes = getNumTEs();
@@ -2310,8 +2427,7 @@ void LLVOVolume::setNumTEs(const U8 num_tes)
 	return;
 }
 
-
-//virtual
+// [LL] swaps a face image and marks face mapping changed
 void LLVOVolume::changeTEImage(S32 index, LLViewerTexture* imagep)
 {
 	bool changed = (mTEImages[index] != imagep);
@@ -2323,6 +2439,7 @@ void LLVOVolume::changeTEImage(S32 index, LLViewerTexture* imagep)
 	}
 }
 
+// [LL] sets a face image and marks face mapping changed
 void LLVOVolume::setTEImage(const U8 te, LLViewerTexture* imagep)
 {
 	bool changed = (mTEImages[te] != imagep);
@@ -2334,6 +2451,7 @@ void LLVOVolume::setTEImage(const U8 te, LLViewerTexture* imagep)
 	}
 }
 
+// [LL] sets a face texture id and isolates the object in the octree
 S32 LLVOVolume::setTETexture(const U8 te, const LLUUID& uuid)
 {
 	S32 res = LLViewerObject::setTETexture(te, uuid);
@@ -2350,11 +2468,13 @@ S32 LLVOVolume::setTETexture(const U8 te, const LLUUID& uuid)
 	return res;
 }
 
+// [LL] RGB overload of setTEColor
 S32 LLVOVolume::setTEColor(const U8 te, const LLColor3& color)
 {
 	return setTEColor(te, LLColor4(color));
 }
 
+// [LL] sets face colour; an alpha change also forces a batch rebuild
 S32 LLVOVolume::setTEColor(const U8 te, const LLColor4& color)
 {
 	S32 retval = 0;
@@ -2387,6 +2507,7 @@ S32 LLVOVolume::setTEColor(const U8 te, const LLColor4& color)
 	return  retval;
 }
 
+// [LL] sets face bumpmap
 S32 LLVOVolume::setTEBumpmap(const U8 te, const U8 bumpmap)
 {
 	S32 res = LLViewerObject::setTEBumpmap(te, bumpmap);
@@ -2398,6 +2519,7 @@ S32 LLVOVolume::setTEBumpmap(const U8 te, const U8 bumpmap)
 	return  res;
 }
 
+// [LL] sets face texture generation mode
 S32 LLVOVolume::setTETexGen(const U8 te, const U8 texgen)
 {
 	S32 res = LLViewerObject::setTETexGen(te, texgen);
@@ -2409,6 +2531,7 @@ S32 LLVOVolume::setTETexGen(const U8 te, const U8 texgen)
 	return  res;
 }
 
+// [LL] sets face media texture generation mode
 S32 LLVOVolume::setTEMediaTexGen(const U8 te, const U8 media)
 {
 	S32 res = LLViewerObject::setTEMediaTexGen(te, media);
@@ -2420,6 +2543,7 @@ S32 LLVOVolume::setTEMediaTexGen(const U8 te, const U8 media)
 	return  res;
 }
 
+// [LL] sets face shininess
 S32 LLVOVolume::setTEShiny(const U8 te, const U8 shiny)
 {
 	S32 res = LLViewerObject::setTEShiny(te, shiny);
@@ -2431,6 +2555,7 @@ S32 LLVOVolume::setTEShiny(const U8 te, const U8 shiny)
 	return  res;
 }
 
+// [LL] sets face fullbright
 S32 LLVOVolume::setTEFullbright(const U8 te, const U8 fullbright)
 {
 	S32 res = LLViewerObject::setTEFullbright(te, fullbright);
@@ -2442,6 +2567,7 @@ S32 LLVOVolume::setTEFullbright(const U8 te, const U8 fullbright)
 	return  res;
 }
 
+// [LL] sets the packed bump, shiny and fullbright byte
 S32 LLVOVolume::setTEBumpShinyFullbright(const U8 te, const U8 bump)
 {
 	S32 res = LLViewerObject::setTEBumpShinyFullbright(te, bump);
@@ -2453,6 +2579,7 @@ S32 LLVOVolume::setTEBumpShinyFullbright(const U8 te, const U8 bump)
 	return res;
 }
 
+// [LL] sets face media flags
 S32 LLVOVolume::setTEMediaFlags(const U8 te, const U8 media_flags)
 {
 	S32 res = LLViewerObject::setTEMediaFlags(te, media_flags);
@@ -2464,6 +2591,7 @@ S32 LLVOVolume::setTEMediaFlags(const U8 te, const U8 media_flags)
 	return  res;
 }
 
+// [LL] sets face glow
 S32 LLVOVolume::setTEGlow(const U8 te, const F32 glow)
 {
 	S32 res = LLViewerObject::setTEGlow(te, glow);
@@ -2479,6 +2607,7 @@ S32 LLVOVolume::setTEGlow(const U8 te, const F32 glow)
 	return  res;
 }
 
+// [LL] applies fetched material params if the face still uses that material
 void LLVOVolume::setTEMaterialParamsCallbackTE(const LLUUID& objectID, const LLMaterialID& pMaterialID, const LLMaterialPtr pMaterialParams, U32 te)
 {
 	LLVOVolume* pVol = (LLVOVolume*)gObjectList.findObject(objectID);
@@ -2496,14 +2625,11 @@ void LLVOVolume::setTEMaterialParamsCallbackTE(const LLUUID& objectID, const LLM
 	}
 }
 
+// [LL] sets face material id and requests its params
 S32 LLVOVolume::setTEMaterialID(const U8 te, const LLMaterialID& pMaterialID)
 {
 	S32 res = LLViewerObject::setTEMaterialID(te, pMaterialID);
-	LL_DEBUGS("MaterialTEs") << "te " << (S32)te << " materialid " << pMaterialID.asString() << " res " << res
-		<< (LLSelectMgr::getInstance()->getSelection()->contains(const_cast<LLVOVolume*>(this), te) ? " selected" : " not selected")
-		<< LL_ENDL;
 
-	LL_DEBUGS("MaterialTEs") << " " << pMaterialID.asString() << LL_ENDL;
 	if (res)
 	{
 		LLMaterialMgr::instance().getTE(getRegion()->getRegionID(), pMaterialID, te, boost::bind(&LLVOVolume::setTEMaterialParamsCallbackTE, getID(), _1, _2, _3));
@@ -2519,6 +2645,7 @@ S32 LLVOVolume::setTEMaterialID(const U8 te, const LLMaterialID& pMaterialID)
 	return res;
 }
 
+// [LL] sets face material params and queues a full rebuild
 S32 LLVOVolume::setTEMaterialParams(const U8 te, const LLMaterialPtr pMaterialParams)
 {
 	S32 res = LLViewerObject::setTEMaterialParams(te, pMaterialParams);
@@ -2536,6 +2663,7 @@ S32 LLVOVolume::setTEMaterialParams(const U8 te, const LLMaterialPtr pMaterialPa
 	return TEM_CHANGE_TEXTURE;
 }
 
+// [LL] sets a glTF material override and queues a full rebuild
 S32 LLVOVolume::setTEGLTFMaterialOverride(U8 te, LLGLTFMaterial* mat)
 {
 	S32 retval = LLViewerObject::setTEGLTFMaterialOverride(te, mat);
@@ -2553,7 +2681,7 @@ S32 LLVOVolume::setTEGLTFMaterialOverride(U8 te, LLGLTFMaterial* mat)
 	return retval;
 }
 
-
+// [LL] sets face texture scale
 S32 LLVOVolume::setTEScale(const U8 te, const F32 s, const F32 t)
 {
 	S32 res = LLViewerObject::setTEScale(te, s, t);
@@ -2565,6 +2693,7 @@ S32 LLVOVolume::setTEScale(const U8 te, const F32 s, const F32 t)
 	return res;
 }
 
+// [LL] sets face texture S scale
 S32 LLVOVolume::setTEScaleS(const U8 te, const F32 s)
 {
 	S32 res = LLViewerObject::setTEScaleS(te, s);
@@ -2576,6 +2705,7 @@ S32 LLVOVolume::setTEScaleS(const U8 te, const F32 s)
 	return res;
 }
 
+// [LL] sets face texture T scale
 S32 LLVOVolume::setTEScaleT(const U8 te, const F32 t)
 {
 	S32 res = LLViewerObject::setTEScaleT(te, t);
@@ -2587,6 +2717,11 @@ S32 LLVOVolume::setTEScaleT(const U8 te, const F32 t)
 	return res;
 }
 
+// +-------------------------------------------------------------------------+
+// | MEDIA ON A PRIM                                                         |
+// +-------------------------------------------------------------------------+
+
+// [LL] true if any face has media
 bool LLVOVolume::hasMedia() const
 {
 	bool result = false;
@@ -2603,6 +2738,7 @@ bool LLVOVolume::hasMedia() const
 	return result;
 }
 
+// [LL] normalised sum of a volume face's normals, in agent space
 LLVector3 LLVOVolume::getApproximateFaceNormal(U8 face_id)
 {
 	LLVolume* volume = getVolume();
@@ -2619,7 +2755,7 @@ LLVector3 LLVOVolume::getApproximateFaceNormal(U8 face_id)
 			result.add(face.mNormals[i]);
 		}
 
-		LLVector3 ret(result.getF32ptr());
+		ret.set(result.getF32ptr());
 		ret = volumeDirectionToAgent(ret);
 		ret.normVec();
 	}
@@ -2627,19 +2763,21 @@ LLVector3 LLVOVolume::getApproximateFaceNormal(U8 face_id)
 	return ret;
 }
 
+// [LL] queues a media data fetch
 void LLVOVolume::requestMediaDataUpdate(bool isNew)
 {
 	if (sObjectMediaClient)
 		sObjectMediaClient->fetchMedia(new LLMediaDataClientObjectImpl(this, isNew));
 }
 
+// [LL] true if a fetch for this object is queued
 bool LLVOVolume::isMediaDataBeingFetched() const
 {
-	// I know what I'm doing by const_casting this away: this is just
-	// a wrapper class that is only going to do a lookup.
+	// const_cast is safe: the wrapper is only used for a lookup
 	return (sObjectMediaClient) ? sObjectMediaClient->isInQueue(new LLMediaDataClientObjectImpl(const_cast<LLVOVolume*>(this), false)) : false;
 }
 
+// [LL] drops media impls on faces that no longer have media
 void LLVOVolume::cleanUpMediaImpls()
 {
 	// Iterate through our TEs and remove any Impls that are no longer used
@@ -2655,6 +2793,7 @@ void LLVOVolume::cleanUpMediaImpls()
 	}
 }
 
+// [LL] applies a media response if its version is newer
 void LLVOVolume::updateObjectMediaData(const LLSD& media_data_array, const std::string& media_version)
 {
 	// media_data_array is an array of media entry maps
@@ -2675,6 +2814,7 @@ void LLVOVolume::updateObjectMediaData(const LLSD& media_data_array, const std::
 	}
 }
 
+// [LL] updates one face's media entry and its media impl
 void LLVOVolume::syncMediaData(S32 texture_index, const LLSD& media_data, bool merge, bool ignore_agent)
 {
 	if (mDead)
@@ -2707,9 +2847,7 @@ void LLVOVolume::syncMediaData(S32 texture_index, const LLSD& media_data, bool m
 		te->mergeIntoMediaData(media_data);
 	}
 	else {
-		// XXX Question: what if the media data is undefined LLSD, but the
-		// update we got above said that we have media flags??  Here we clobber
-		// that, assuming the data from the service is more up-to-date.
+		// service data wins over local media flags, even if undefined
 		te->updateMediaData(media_data);
 	}
 
@@ -2747,6 +2885,7 @@ void LLVOVolume::syncMediaData(S32 texture_index, const LLSD& media_data, bool m
 		<< ((NULL == te->getMediaData()) ? "NULL MEDIA DATA" : ll_pretty_print_sd(te->getMediaData()->asLLSD())) << LL_ENDL;
 }
 
+// [LL] returns media to the current or home URL after a blocked navigate
 void LLVOVolume::mediaNavigateBounceBack(U8 texture_index)
 {
 	// Find the media entry for this navigate
@@ -2795,6 +2934,7 @@ void LLVOVolume::mediaNavigateBounceBack(U8 texture_index)
 	}
 }
 
+// [LL] checks anyone, group or owner media permission
 bool LLVOVolume::hasMediaPermission(const LLMediaEntry* media_entry, MediaPermType perm_type)
 {
 	// NOTE: This logic ALMOST duplicates the logic in the server (in particular, in llmediaservice.cpp).
@@ -2805,10 +2945,7 @@ bool LLVOVolume::hasMediaPermission(const LLMediaEntry* media_entry, MediaPermTy
 	// - group permissions are on, and agent_id is in the group, or
 	// - agent permissions are on, and agent_id is the owner
 
-	// *NOTE: We *used* to check for modify permissions here (i.e. permissions were
-	// granted if permModify() was true).  However, this doesn't make sense in the
-	// viewer: we don't want to show controls or allow interaction if the author
-	// has deemed it so.  See DEV-42115.
+	// modify permission deliberately does not grant media access
 
 	U8 media_perms = (perm_type == MEDIA_PERM_INTERACT) ? media_entry->getPermsInteract() : media_entry->getPermsControl();
 
@@ -2838,12 +2975,18 @@ bool LLVOVolume::hasMediaPermission(const LLMediaEntry* media_entry, MediaPermTy
 
 }
 
+// [LL] broadcasts an allowed navigate, else bounces back
 void LLVOVolume::mediaNavigated(LLViewerMediaImpl* impl, LLPluginClassMedia* plugin, std::string new_location)
 {
 	bool block_navigation = false;
 	// FIXME: if/when we allow the same media impl to be used by multiple faces, the logic here will need to be fixed
 	// to deal with multiple face indices.
 	int face_index = getFaceIndexWithMediaImpl(impl, -1);
+	if (face_index < 0)
+	{ // [S24] no face holds this media: nothing to check or broadcast
+		LL_WARNS("MediaOnAPrim") << "Navigation from media not on any face" << LL_ENDL;
+		return;
+	}
 
 	// Find the media entry for this navigate
 	LLMediaEntry* mep = NULL;
@@ -2871,7 +3014,6 @@ void LLVOVolume::mediaNavigated(LLViewerMediaImpl* impl, LLPluginClassMedia* plu
 
 	if (block_navigation)
 	{
-		LL_INFOS("MediaOnAPrim") << "blocking navigate to URI " << new_location << LL_ENDL;
 
 		// "bounce back" to the current URL from the media entry
 		mediaNavigateBounceBack(face_index);
@@ -2885,6 +3027,7 @@ void LLVOVolume::mediaNavigated(LLViewerMediaImpl* impl, LLPluginClassMedia* plu
 	}
 }
 
+// [LL] handles media location, navigate and file dialog events
 void LLVOVolume::mediaEvent(LLViewerMediaImpl* impl, LLPluginClassMedia* plugin, LLViewerMediaObserver::EMediaEvent event)
 {
 	switch (event)
@@ -2908,12 +3051,10 @@ void LLVOVolume::mediaEvent(LLViewerMediaImpl* impl, LLPluginClassMedia* plugin,
 
 		case LLViewerMediaImpl::MEDIANAVSTATE_SERVER_FIRST_LOCATION_CHANGED:
 			// This is the first location changed event after the start of a server-directed nav.  Don't broadcast it
-			LL_INFOS("MediaOnAPrim") << "   NOT broadcasting navigate (server-directed)" << LL_ENDL;
 			break;
 
 		default:
 			// This is a subsequent location-changed due to a redirect.  Don't broadcast.
-			LL_INFOS("MediaOnAPrim") << "   NOT broadcasting navigate (redirect)" << LL_ENDL;
 			break;
 		}
 	}
@@ -2937,7 +3078,6 @@ void LLVOVolume::mediaEvent(LLViewerMediaImpl* impl, LLPluginClassMedia* plugin,
 
 		case LLViewerMediaImpl::MEDIANAVSTATE_SERVER_COMPLETE_BEFORE_LOCATION_CHANGED:
 			// This is the the navigate complete event from a server-directed nav.  Don't broadcast it.
-			LL_INFOS("MediaOnAPrim") << "   NOT broadcasting navigate (server-directed)" << LL_ENDL;
 			break;
 
 		default:
@@ -2964,12 +3104,14 @@ void LLVOVolume::mediaEvent(LLViewerMediaImpl* impl, LLPluginClassMedia* plugin,
 
 }
 
+// [LL] queues an upload of this object's media data
 void LLVOVolume::sendMediaDataUpdate()
 {
 	if (sObjectMediaClient)
 		sObjectMediaClient->updateMedia(new LLMediaDataClientObjectImpl(this, false));
 }
 
+// [LL] detaches the media impl from one face
 void LLVOVolume::removeMediaImpl(S32 texture_index)
 {
 	if (mMediaImplList.size() <= (U32)texture_index || mMediaImplList[texture_index].isNull())
@@ -3011,6 +3153,7 @@ void LLVOVolume::removeMediaImpl(S32 texture_index)
 	return;
 }
 
+// [LL] attaches a media impl to one face
 void LLVOVolume::addMediaImpl(LLViewerMediaImpl* media_impl, S32 texture_index)
 {
 	if ((S32)mMediaImplList.size() < texture_index + 1)
@@ -3056,6 +3199,7 @@ void LLVOVolume::addMediaImpl(LLViewerMediaImpl* media_impl, S32 texture_index)
 	return;
 }
 
+// [LL] media impl of a face, or null
 viewer_media_t LLVOVolume::getMediaImpl(U8 face_id) const
 {
 	if (mMediaImplList.size() > face_id)
@@ -3065,6 +3209,7 @@ viewer_media_t LLVOVolume::getMediaImpl(U8 face_id) const
 	return NULL;
 }
 
+// [LL] summed media interest, boosted for focus or selection
 F64 LLVOVolume::getTotalMediaInterest() const
 {
 	// If this object is currently focused, this object has "high" interest
@@ -3075,7 +3220,7 @@ F64 LLVOVolume::getTotalMediaInterest() const
 
 	// If this object is selected, this object has "high" interest, but since
 	// there can be more than one, we still add in calculated impl interest
-	// XXX Sadly, 'contains()' doesn't take a const :(
+	// contains() is not const
 	if (LLSelectMgr::getInstance()->getSelection()->contains(const_cast<LLVOVolume*>(this)))
 		interest = F64_MAX / 2.0;
 
@@ -3093,6 +3238,7 @@ F64 LLVOVolume::getTotalMediaInterest() const
 	return interest;
 }
 
+// [LL] next face using an impl after start_face_id, or -1
 S32 LLVOVolume::getFaceIndexWithMediaImpl(const LLViewerMediaImpl* media_impl, S32 start_face_id)
 {
 	S32 end = (S32)mMediaImplList.size();
@@ -3106,8 +3252,11 @@ S32 LLVOVolume::getFaceIndexWithMediaImpl(const LLViewerMediaImpl* media_impl, S
 	return -1;
 }
 
-//----------------------------------------------------------------------------
+// +-------------------------------------------------------------------------+
+// | LIGHTS                                                                  |
+// +-------------------------------------------------------------------------+
 
+// [LL] sets or clears the projector texture
 void LLVOVolume::setLightTextureID(LLUUID id)
 {
 	LLViewerTexture* old_texturep = getLightTexture(); // same as mLightTexture, but inits if nessesary
@@ -3119,7 +3268,7 @@ void LLVOVolume::setLightTextureID(LLUUID id)
 		}
 		else if (old_texturep)
 		{
-			old_texturep->removeVolume(LLRender::LIGHT_TEX, this);
+			old_texturep->removeVolume(DXRender::LIGHT_TEX, this);
 		}
 		LLLightImageParams* param_block = getLightImageParams();
 		if (param_block && param_block->getLightTexture() != id)
@@ -3130,7 +3279,7 @@ void LLVOVolume::setLightTextureID(LLUUID id)
 		LLViewerTexture* tex = getLightTexture();
 		if (tex)
 		{
-			tex->addVolume(LLRender::LIGHT_TEX, this); // new texture
+			tex->addVolume(DXRender::LIGHT_TEX, this); // new texture
 		}
 		else
 		{
@@ -3141,7 +3290,7 @@ void LLVOVolume::setLightTextureID(LLUUID id)
 	{
 		if (old_texturep)
 		{
-			old_texturep->removeVolume(LLRender::LIGHT_TEX, this);
+			old_texturep->removeVolume(DXRender::LIGHT_TEX, this);
 		}
 		setParameterEntryInUse(LLNetworkData::PARAMS_LIGHT_IMAGE, false, true);
 		parameterChanged(LLNetworkData::PARAMS_LIGHT_IMAGE, true);
@@ -3149,6 +3298,7 @@ void LLVOVolume::setLightTextureID(LLUUID id)
 	}
 }
 
+// [LL] sets projector parameters
 void LLVOVolume::setSpotLightParams(LLVector3 params)
 {
 	LLLightImageParams* param_block = getLightImageParams();
@@ -3159,6 +3309,7 @@ void LLVOVolume::setSpotLightParams(LLVector3 params)
 	}
 }
 
+// [LL] adds or removes the light parameter block and pipeline light
 void LLVOVolume::setIsLight(bool is_light)
 {
 	bool was_light = getIsLight();
@@ -3186,11 +3337,13 @@ void LLVOVolume::setIsLight(bool is_light)
 	}
 }
 
+// [LL] sets light colour from sRGB
 void LLVOVolume::setLightSRGBColor(const LLColor3& color)
 {
 	setLightLinearColor(linearColor3(color));
 }
 
+// [LL] sets linear light colour, keeping intensity
 void LLVOVolume::setLightLinearColor(const LLColor3& color)
 {
 	LLLightParams* param_block = getLightParams();
@@ -3206,6 +3359,7 @@ void LLVOVolume::setLightLinearColor(const LLColor3& color)
 	}
 }
 
+// [LL] sets light intensity
 void LLVOVolume::setLightIntensity(F32 intensity)
 {
 	LLLightParams* param_block = getLightParams();
@@ -3219,6 +3373,7 @@ void LLVOVolume::setLightIntensity(F32 intensity)
 	}
 }
 
+// [LL] sets light radius
 void LLVOVolume::setLightRadius(F32 radius)
 {
 	LLLightParams* param_block = getLightParams();
@@ -3232,6 +3387,7 @@ void LLVOVolume::setLightRadius(F32 radius)
 	}
 }
 
+// [LL] sets light falloff
 void LLVOVolume::setLightFalloff(F32 falloff)
 {
 	LLLightParams* param_block = getLightParams();
@@ -3245,6 +3401,7 @@ void LLVOVolume::setLightFalloff(F32 falloff)
 	}
 }
 
+// [LL] sets projector cutoff
 void LLVOVolume::setLightCutoff(F32 cutoff)
 {
 	LLLightParams* param_block = getLightParams();
@@ -3258,24 +3415,26 @@ void LLVOVolume::setLightCutoff(F32 cutoff)
 	}
 }
 
-//----------------------------------------------------------------------------
-
+// [LL] true if the light block is present; refreshes the cached flag
 bool LLVOVolume::getIsLight() const
 {
 	mIsLight = getLightParams() != nullptr;
 	return mIsLight;
 }
 
+// [LL] cached light flag
 bool LLVOVolume::getIsLightFast() const
 {
 	return mIsLight;
 }
 
+// [LL] sRGB colour without intensity
 LLColor3 LLVOVolume::getLightSRGBBaseColor() const
 {
 	return srgbColor3(getLightLinearBaseColor());
 }
 
+// [LL] linear colour without intensity
 LLColor3 LLVOVolume::getLightLinearBaseColor() const
 {
 	const LLLightParams* param_block = getLightParams();
@@ -3289,6 +3448,7 @@ LLColor3 LLVOVolume::getLightLinearBaseColor() const
 	}
 }
 
+// [LL] linear colour times intensity
 LLColor3 LLVOVolume::getLightLinearColor() const
 {
 	const LLLightParams* param_block = getLightParams();
@@ -3302,6 +3462,7 @@ LLColor3 LLVOVolume::getLightLinearColor() const
 	}
 }
 
+// [LL] sRGB of colour times intensity
 LLColor3 LLVOVolume::getLightSRGBColor() const
 {
 	LLColor3 ret = getLightLinearColor();
@@ -3309,6 +3470,7 @@ LLColor3 LLVOVolume::getLightSRGBColor() const
 	return ret;
 }
 
+// [LL] projector texture id, or null
 const LLUUID& LLVOVolume::getLightTextureID() const
 {
 	const LLLightImageParams* param_block = getLightImageParams();
@@ -3320,7 +3482,7 @@ const LLUUID& LLVOVolume::getLightTextureID() const
 	return LLUUID::null;
 }
 
-
+// [LL] projector parameters, or zero
 const LLVector3& LLVOVolume::getSpotLightParams() const
 {
 	const LLLightImageParams* param_block = getLightImageParams();
@@ -3332,11 +3494,13 @@ const LLVector3& LLVOVolume::getSpotLightParams() const
 	return LLVector3::zero;
 }
 
+// [LL] last computed projector priority
 F32 LLVOVolume::getSpotLightPriority() const
 {
 	return mSpotLightPriority;
 }
 
+// [S24] ranks a projector by apparent size, demoted when outside the frustum
 void LLVOVolume::updateSpotLightPriority()
 {
 	if (gCubeSnapshot)
@@ -3361,7 +3525,7 @@ void LLVOVolume::updateSpotLightPriority()
 		mLightTexture->addTextureStats(mSpotLightPriority);
 	}
 
-	// S24: demote (not exclude) projectors outside the view frustum for shadow-slot ranking, so a
+	// demote (not exclude) projectors outside the view frustum for shadow-slot ranking, so a
 	// camera turn does not hand a slot to an off-screen light. Texture stats above keep the raw area.
 	LLVector4a center;
 	center.load3(mDrawable->getPositionAgent().mV);
@@ -3373,14 +3537,13 @@ void LLVOVolume::updateSpotLightPriority()
 	}
 }
 
+// [S24] last computed point light priority
 F32 LLVOVolume::getPointLightPriority() const
 {
 	return mPointLightPriority;
 }
 
-// S24: same screen-space-apparent-size metric as updateSpotLightPriority()
-// above, minus the cone-direction offset (a point light has no facing) -
-// see DXPipeline::setupPointLightShadow().
+// [S24] ranks a point light by apparent size for shadow slots
 void LLVOVolume::updatePointLightPriority()
 {
 	if (gCubeSnapshot)
@@ -3397,7 +3560,7 @@ void LLVOVolume::updatePointLightPriority()
 	mPointLightPriority = DXPipeline::calcPixelArea(pos, LLVector3(r, r, r), *LLViewerCamera::getInstance());
 }
 
-
+// [LL] true if the light image makes it a spotlight
 bool LLVOVolume::isLightSpotlight() const
 {
 	const LLLightImageParams* params = getLightImageParams();
@@ -3408,7 +3571,7 @@ bool LLVOVolume::isLightSpotlight() const
 	return false;
 }
 
-
+// [LL] projector texture, fetched on demand
 LLViewerTexture* LLVOVolume::getLightTexture()
 {
 	const LLUUID& id = getLightTextureID();
@@ -3428,6 +3591,7 @@ LLViewerTexture* LLVOVolume::getLightTexture()
 	return mLightTexture;
 }
 
+// [LL] intensity, 1 if not a light
 F32 LLVOVolume::getLightIntensity() const
 {
 	const LLLightParams* param_block = getLightParams();
@@ -3441,6 +3605,7 @@ F32 LLVOVolume::getLightIntensity() const
 	}
 }
 
+// [LL] radius, 0 if not a light
 F32 LLVOVolume::getLightRadius() const
 {
 	const LLLightParams* param_block = getLightParams();
@@ -3454,6 +3619,7 @@ F32 LLVOVolume::getLightRadius() const
 	}
 }
 
+// [LL] falloff times fudge factor, 0 if not a light
 F32 LLVOVolume::getLightFalloff(const F32 fudge_factor) const
 {
 	const LLLightParams* param_block = getLightParams();
@@ -3467,6 +3633,7 @@ F32 LLVOVolume::getLightFalloff(const F32 fudge_factor) const
 	}
 }
 
+// [LL] cutoff, 0 if not a light
 F32 LLVOVolume::getLightCutoff() const
 {
 	const LLLightParams* param_block = getLightParams();
@@ -3480,11 +3647,17 @@ F32 LLVOVolume::getLightCutoff() const
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | REFLECTION PROBES                                                       |
+// +-------------------------------------------------------------------------+
+
+// [LL] true if the probe parameter block is present
 bool LLVOVolume::isReflectionProbe() const
 {
 	return getReflectionProbeParams() != nullptr;
 }
 
+// [LL] toggles the probe block; true if the state changed
 bool LLVOVolume::setIsReflectionProbe(bool is_probe)
 {
 	bool was_probe = isReflectionProbe();
@@ -3505,6 +3678,7 @@ bool LLVOVolume::setIsReflectionProbe(bool is_probe)
 	return was_probe != is_probe;
 }
 
+// [LL] sets probe ambiance
 bool LLVOVolume::setReflectionProbeAmbiance(F32 ambiance)
 {
 	LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3521,6 +3695,7 @@ bool LLVOVolume::setReflectionProbeAmbiance(F32 ambiance)
 	return false;
 }
 
+// [LL] sets probe near clip
 bool LLVOVolume::setReflectionProbeNearClip(F32 near_clip)
 {
 	LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3537,6 +3712,7 @@ bool LLVOVolume::setReflectionProbeNearClip(F32 near_clip)
 	return false;
 }
 
+// [LL] sets box or sphere influence
 bool LLVOVolume::setReflectionProbeIsBox(bool is_box)
 {
 	LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3553,6 +3729,7 @@ bool LLVOVolume::setReflectionProbeIsBox(bool is_box)
 	return false;
 }
 
+// [LL] sets whether the probe renders dynamic objects
 bool LLVOVolume::setReflectionProbeIsDynamic(bool is_dynamic)
 {
 	LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3569,6 +3746,7 @@ bool LLVOVolume::setReflectionProbeIsDynamic(bool is_dynamic)
 	return false;
 }
 
+// [LL] sets mirror mode and registers with the mirror probe manager
 bool LLVOVolume::setReflectionProbeIsMirror(bool is_mirror)
 {
 	LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3576,7 +3754,6 @@ bool LLVOVolume::setReflectionProbeIsMirror(bool is_mirror)
 	{
 		if (param_block->getIsMirror() != is_mirror)
 		{
-			LL_INFOS() << "Setting reflection probe mirror to " << is_mirror << LL_ENDL;
 			param_block->setIsMirror(is_mirror);
 			parameterChanged(LLNetworkData::PARAMS_REFLECTION_PROBE, true);
 
@@ -3592,6 +3769,7 @@ bool LLVOVolume::setReflectionProbeIsMirror(bool is_mirror)
 	return false;
 }
 
+// [LL] probe ambiance, 0 if not a probe
 F32 LLVOVolume::getReflectionProbeAmbiance() const
 {
 	const LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3605,6 +3783,7 @@ F32 LLVOVolume::getReflectionProbeAmbiance() const
 	}
 }
 
+// [LL] probe near clip, 0 if not a probe
 F32 LLVOVolume::getReflectionProbeNearClip() const
 {
 	const LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3618,6 +3797,7 @@ F32 LLVOVolume::getReflectionProbeNearClip() const
 	}
 }
 
+// [LL] true for a box probe
 bool LLVOVolume::getReflectionProbeIsBox() const
 {
 	const LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3629,6 +3809,7 @@ bool LLVOVolume::getReflectionProbeIsBox() const
 	return false;
 }
 
+// [LL] true for a dynamic probe
 bool LLVOVolume::getReflectionProbeIsDynamic() const
 {
 	const LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3640,6 +3821,7 @@ bool LLVOVolume::getReflectionProbeIsDynamic() const
 	return false;
 }
 
+// [LL] true for a mirror probe
 bool LLVOVolume::getReflectionProbeIsMirror() const
 {
 	const LLReflectionProbeParams* param_block = getReflectionProbeParams();
@@ -3651,6 +3833,11 @@ bool LLVOVolume::getReflectionProbeIsMirror() const
 	return false;
 }
 
+// +-------------------------------------------------------------------------+
+// | TYPE QUERIES, FLEXI AND ANIMATED MESH                                   |
+// +-------------------------------------------------------------------------+
+
+// [LL] flexi interface id, or 0
 U32 LLVOVolume::getVolumeInterfaceID() const
 {
 	if (mVolumeImpl)
@@ -3661,25 +3848,13 @@ U32 LLVOVolume::getVolumeInterfaceID() const
 	return 0;
 }
 
+// [S24] true if flexi parameters are present
 bool LLVOVolume::isFlexible() const
 {
-	if (getFlexibleObjectData())
-	{
-		LLVolume* volume = getVolume();
-		if (volume && volume->getParams().getPathParams().getCurveType() != LL_PCODE_PATH_FLEXIBLE)
-		{
-			LLVolumeParams volume_params = getVolume()->getParams();
-			U8 profile_and_hole = volume_params.getProfileParams().getCurveType();
-			volume_params.setType(profile_and_hole, LL_PCODE_PATH_FLEXIBLE);
-		}
-		return true;
-	}
-	else
-	{
-		return false;
-	}
+	return getFlexibleObjectData() != nullptr;
 }
 
+// [LL] true if sculpt parameters are present
 bool LLVOVolume::isSculpted() const
 {
 	if (getSculptParams())
@@ -3690,6 +3865,7 @@ bool LLVOVolume::isSculpted() const
 	return false;
 }
 
+// [LL] true for a mesh sculpt type
 bool LLVOVolume::isMesh() const
 {
 	if (isSculpted())
@@ -3710,6 +3886,7 @@ bool LLVOVolume::isMesh() const
 	return false;
 }
 
+// [LL] true if light image parameters are present
 bool LLVOVolume::hasLightTexture() const
 {
 	if (getLightImageParams())
@@ -3720,31 +3897,37 @@ bool LLVOVolume::hasLightTexture() const
 	return false;
 }
 
+// [LL] flexi test from the volume path type
 bool LLVOVolume::isFlexibleFast() const
 {
 	return mVolumep && mVolumep->getParams().getPathParams().getCurveType() == LL_PCODE_PATH_FLEXIBLE;
 }
 
+// [LL] sculpt test from the volume params
 bool LLVOVolume::isSculptedFast() const
 {
 	return mVolumep && mVolumep->getParams().isSculpt();
 }
 
+// [LL] mesh test from the volume params
 bool LLVOVolume::isMeshFast() const
 {
 	return mVolumep && mVolumep->getParams().isMeshSculpt();
 }
 
+// [LL] true if skin info is held
 bool LLVOVolume::isRiggedMeshFast() const
 {
 	return mSkinInfo.notNull();
 }
 
+// [LL] cached animated object flag
 bool LLVOVolume::isAnimatedObjectFast() const
 {
 	return mIsAnimatedObject;
 }
 
+// [LL] true if vertices are not in object space (flexi or rigged)
 bool LLVOVolume::isVolumeGlobal() const
 {
 	if (mVolumeImpl)
@@ -3760,12 +3943,14 @@ bool LLVOVolume::isVolumeGlobal() const
 	return false;
 }
 
+// [LL] true for a line or flexi path
 bool LLVOVolume::canBeFlexible() const
 {
 	U8 path = getVolume()->getParams().getPathParams().getCurveType();
 	return (path == LL_PCODE_PATH_FLEXIBLE || path == LL_PCODE_PATH_LINE);
 }
 
+// [LL] switches between line and flexi paths
 bool LLVOVolume::setIsFlexible(bool is_flexible)
 {
 	bool res = false;
@@ -3811,6 +3996,7 @@ bool LLVOVolume::setIsFlexible(bool is_flexible)
 	return res;
 }
 
+// [LL] skin info, or null without a volume
 const LLMeshSkinInfo* LLVOVolume::getSkinInfo() const
 {
 	if (getVolume())
@@ -3823,13 +4009,13 @@ const LLMeshSkinInfo* LLVOVolume::getSkinInfo() const
 	}
 }
 
-// virtual
+// [LL] true if skin info is available
 bool LLVOVolume::isRiggedMesh() const
 {
 	return getSkinInfo() != nullptr;
 }
 
-//----------------------------------------------------------------------------
+// [LL] extended mesh flags, or 0
 U32 LLVOVolume::getExtendedMeshFlags() const
 {
 	const LLExtendedMeshParams* param_block = getExtendedMeshParams();
@@ -3843,12 +4029,10 @@ U32 LLVOVolume::getExtendedMeshFlags() const
 	}
 }
 
+// [LL] rebuilds and updates overrides after a flag change
 void LLVOVolume::onSetExtendedMeshFlags(U32 flags)
 {
 
-	// The isAnySelected() check was needed at one point to prevent
-	// graphics problems. These are now believed to be fixed so the
-	// check has been disabled.
 	if (/*!getRootEdit()->isAnySelected() &&*/ mDrawable.notNull())
 	{
 		// Need to trigger rebuildGeom(), which is where control avatars get created/removed
@@ -3870,6 +4054,7 @@ void LLVOVolume::onSetExtendedMeshFlags(U32 flags)
 	}
 }
 
+// [LL] stores extended mesh flags
 void LLVOVolume::setExtendedMeshFlags(U32 flags)
 {
 	U32 curr_flags = getExtendedMeshFlags();
@@ -3883,14 +4068,11 @@ void LLVOVolume::setExtendedMeshFlags(U32 flags)
 			param_block->setFlags(flags);
 		}
 		parameterChanged(LLNetworkData::PARAMS_EXTENDED_MESH, true);
-		LL_DEBUGS("AnimatedObjects") << this
-			<< " new flags " << flags << " curr_flags " << curr_flags
-			<< ", calling onSetExtendedMeshFlags()"
-			<< LL_ENDL;
 		onSetExtendedMeshFlags(flags);
 	}
 }
 
+// [LL] true if the estimated triangles are within the animated object limit
 bool LLVOVolume::canBeAnimatedObject() const
 {
 	F32 est_tris = recursiveGetEstTrianglesMax();
@@ -3901,6 +4083,7 @@ bool LLVOVolume::canBeAnimatedObject() const
 	return true;
 }
 
+// [LL] reads the root's animated mesh flag and caches it
 bool LLVOVolume::isAnimatedObject() const
 {
 	LLViewerObject* root_obj = getRootEdit();
@@ -3913,13 +4096,10 @@ bool LLVOVolume::isAnimatedObject() const
 	return mIsAnimatedObject;
 }
 
-// Called any time parenting changes for a volume. Update flags and
-// control av accordingly.  This is called after parent has been
-// changed to new_parent, but before new_parent's mChildList has changed.
-
-// virtual
+// [LL] removes a child's control avatar and refreshes the old parent's
 void LLVOVolume::onReparent(LLViewerObject* old_parent, LLViewerObject* new_parent)
 {
+	// runs after the parent is set but before its mChildList changes
 	LLVOVolume* old_volp = dynamic_cast<LLVOVolume*>(old_parent);
 
 	if (new_parent && !new_parent->isAvatar())
@@ -3945,42 +4125,23 @@ void LLVOVolume::onReparent(LLViewerObject* old_parent, LLViewerObject* new_pare
 	}
 }
 
-// This needs to be called after onReparent(), because mChildList is
-// not updated until the end of LLViewerObject::addChild()
-
-// virtual
+// [LL] restarts control avatar animations for the new linkset
 void LLVOVolume::afterReparent()
 {
-	{
-		LL_DEBUGS("AnimatedObjects") << "new child added for parent "
-			<< ((LLViewerObject*)getParent())->getID() << LL_ENDL;
-	}
-
+	// needs mChildList, updated at the end of LLViewerObject::addChild()
 	if (isAnimatedObject() && getControlAvatar())
 	{
-		LL_DEBUGS("AnimatedObjects") << "adding attachment overrides, parent is animated object "
-			<< ((LLViewerObject*)getParent())->getID() << LL_ENDL;
 
-		// MAINT-8239 - doing a full rebuild whenever parent is set
-		// makes the joint overrides load more robustly. In theory,
-		// addAttachmentOverrides should be sufficient, but in
-		// practice doing a full rebuild helps compensate for
-		// notifyMeshLoaded() not being called reliably enough.
-
-		// was: getControlAvatar()->addAttachmentOverridesForObject(this);
-		//getControlAvatar()->rebuildAttachmentOverrides();
+		// full update: notifyMeshLoaded() is not reliable enough
 		getControlAvatar()->updateAnimations();
-	}
-	else
-	{
-		LL_DEBUGS("AnimatedObjects") << "not adding overrides, parent: "
-			<< ((LLViewerObject*)getParent())->getID()
-			<< " isAnimated: " << isAnimatedObject() << " cav "
-			<< getControlAvatar() << LL_ENDL;
 	}
 }
 
-//----------------------------------------------------------------------------
+// +-------------------------------------------------------------------------+
+// | SILHOUETTE, RIGGING AND ATTACHMENT                                      |
+// +-------------------------------------------------------------------------+
+
+// [LL] merges per-face joint rigging info at the highest LOD seen
 void LLVOVolume::updateRiggingInfo()
 {
 	if (isRiggedMesh())
@@ -4010,8 +4171,7 @@ void LLVOVolume::updateRiggingInfo()
 	}
 }
 
-//----------------------------------------------------------------------------
-
+// [LL] builds selection silhouette vertices
 void LLVOVolume::generateSilhouette(LLSelectNode* nodep, const LLVector3& view_point)
 {
 	LLVolume* volume = getVolume();
@@ -4046,6 +4206,7 @@ void LLVOVolume::generateSilhouette(LLSelectNode* nodep, const LLVector3& view_p
 	}
 }
 
+// [LL] removes all drawable faces
 void LLVOVolume::deleteFaces()
 {
 	S32 face_count = mNumFaces;
@@ -4057,6 +4218,7 @@ void LLVOVolume::deleteFaces()
 	mNumFaces = 0;
 }
 
+// [LL] sets the drawable radius from the scale
 void LLVOVolume::updateRadius()
 {
 	if (mDrawable.isNull())
@@ -4068,12 +4230,13 @@ void LLVOVolume::updateRadius()
 	mDrawable->setRadius(mVObjRadius);
 }
 
-
+// [LL] true if attached to an avatar
 bool LLVOVolume::isAttachment() const
 {
 	return mAttachmentState != 0;
 }
 
+// [LL] true for HUD attachment points 31 to 38
 bool LLVOVolume::isHUDAttachment() const
 {
 	// *NOTE: we assume hud attachment points are in defined range
@@ -4083,7 +4246,7 @@ bool LLVOVolume::isHUDAttachment() const
 	return (attachment_id >= 31 && attachment_id <= 38);
 }
 
-
+// [LL] world matrix, the parent's for active children
 const LLMatrix4 LLVOVolume::getRenderMatrix() const
 {
 	if (mDrawable->isActive() && !mDrawable->isRoot())
@@ -4093,7 +4256,11 @@ const LLMatrix4 LLVOVolume::getRenderMatrix() const
 	return mDrawable->getWorldMatrix();
 }
 
-//static
+// +-------------------------------------------------------------------------+
+// | COMPLEXITY AND STREAMING COST                                           |
+// +-------------------------------------------------------------------------+
+
+// [LL] render cost of one texture from its full size
 S32 LLVOVolume::getTextureCost(const LLViewerTexture* img)
 {
 	static const U32 ARC_TEXTURE_COST = 16; // multiplier for texture resolution - performance tested
@@ -4121,22 +4288,16 @@ S32 LLVOVolume::getTextureCost(const LLViewerTexture* img)
 	return texture_cost;
 }
 
-// Returns a base cost and adds textures to passed in set.
-// total cost is returned value + 5 * size of the resulting set.
-// Cannot include cost of textures, as they may be re-used in linked
-// children, and cost should only be increased for unique textures  -Nyx
+// [LL] avatar render cost of this prim; collects its textures into the set
 U32 LLVOVolume::getRenderCost(texture_cost_t& textures) const
 {
-	/*****************************************************************
-	 * This calculation should not be modified by third party viewers,
-	 * since it is used to limit rendering and should be uniform for
-	 * everyone. If you have suggested improvements, submit them to
-	 * the official viewer for consideration.
-	 *****************************************************************/
+	// Do not change the formula: render cost must match across viewers.
+	// Total = return value + 5 * textures.size(); textures are shared by linked prims.
 
 	 // Get access to params we'll need at various points.
 	 // Skip if this is object doesn't have a volume (e.g. is an avatar).
-	if (getVolume() == NULL)
+	// [S24] ...or no drawable yet: there are no faces to count.
+	if (getVolume() == NULL || mDrawable.isNull())
 	{
 		return 0;
 	}
@@ -4395,6 +4556,7 @@ U32 LLVOVolume::getRenderCost(texture_cost_t& textures) const
 	return (U32)shame;
 }
 
+// [LL] estimated maximum mesh triangles, 0 for prims
 F32 LLVOVolume::getEstTrianglesMax() const
 {
 	if (isMeshFast() && getVolume())
@@ -4404,6 +4566,7 @@ F32 LLVOVolume::getEstTrianglesMax() const
 	return 0.f;
 }
 
+// [LL] estimated streaming triangles, 0 for prims
 F32 LLVOVolume::getEstTrianglesStreamingCost() const
 {
 	if (isMeshFast() && getVolume())
@@ -4413,6 +4576,7 @@ F32 LLVOVolume::getEstTrianglesStreamingCost() const
 	return 0.f;
 }
 
+// [LL] streaming cost, plus the animated object base on the root
 F32 LLVOVolume::getStreamingCost() const
 {
 	F32 radius = getScale().length() * 0.5f;
@@ -4448,7 +4612,7 @@ F32 LLVOVolume::getStreamingCost() const
 	}
 }
 
-// virtual
+// [LL] per-LOD cost data from the mesh repo or prim triangle counts
 bool LLVOVolume::getCostData(LLMeshCostData& costs) const
 {
 
@@ -4472,13 +4636,14 @@ bool LLVOVolume::getCostData(LLMeshCostData& costs) const
 	}
 }
 
-//static
+// [LL] rolls the per-frame peak complexity
 void LLVOVolume::updateRenderComplexity()
 {
 	mRenderComplexity_last = mRenderComplexity_current;
 	mRenderComplexity_current = 0;
 }
 
+// [LL] triangles in the current volume
 U32 LLVOVolume::getTriangleCount(S32* vcount) const
 {
 	U32 count = 0;
@@ -4491,6 +4656,7 @@ U32 LLVOVolume::getTriangleCount(S32* vcount) const
 	return count;
 }
 
+// [LL] triangles at a given LOD, requesting the mesh if needed
 U32 LLVOVolume::getLODTriangleCount(S32 lod) const
 {
 	U32 ret = 0;
@@ -4521,22 +4687,23 @@ U32 LLVOVolume::getLODTriangleCount(S32 lod) const
 	return ret;
 }
 
+// [LL] triangles at the high LOD
 U32 LLVOVolume::getHighLODTriangleCount()
 {
 	return getLODTriangleCount(LLModel::LOD_HIGH);
 }
 
-//static
-void LLVOVolume::preUpdateGeom()
-{
-	sNumLODChanges = 0;
-}
+// +-------------------------------------------------------------------------+
+// | PARAMETERS, SPATIAL QUERIES AND TRANSFORMS                              |
+// +-------------------------------------------------------------------------+
 
+// [LL] passes to the base class
 void LLVOVolume::parameterChanged(U16 param_type, bool local_origin)
 {
 	LLViewerObject::parameterChanged(param_type, local_origin);
 }
 
+// [LL] updates flexi, animated mesh, light and probe state
 void LLVOVolume::parameterChanged(U16 param_type, LLNetworkData* data, bool in_use, bool local_origin)
 {
 	LLViewerObject::parameterChanged(param_type, data, in_use, local_origin);
@@ -4571,6 +4738,7 @@ void LLVOVolume::parameterChanged(U16 param_type, LLNetworkData* data, bool in_u
 	updateReflectionProbePtr();
 }
 
+// [LL] registers or releases the sphere or mirror probe
 void LLVOVolume::updateReflectionProbePtr()
 {
 	if (isReflectionProbe())
@@ -4602,6 +4770,7 @@ void LLVOVolume::updateReflectionProbePtr()
 	}
 }
 
+// [LL] updates selection and queues a rebuild
 void LLVOVolume::setSelected(bool sel)
 {
 	LLViewerObject::setSelected(sel);
@@ -4618,10 +4787,12 @@ void LLVOVolume::setSelected(bool sel)
 	}
 }
 
+// [LL] empty; extents are set by genBBoxes
 void LLVOVolume::updateSpatialExtents(LLVector4a& newMin, LLVector4a& newMax)
 {
 }
 
+// [S24] octree bin radius by alpha, shrink-wrap or size factor
 F32 LLVOVolume::getBinRadius()
 {
 	F32 radius;
@@ -4635,18 +4806,9 @@ F32 LLVOVolume::getBinRadius()
 	S32 attachment_size_factor = llmax((S32)octree_attachment_size_factor, 1);
 	LLVector3 alpha_distance_factor = octree_alpha_distance_factor;
 
-	//const LLVector4a* ext = mDrawable->getSpatialExtents();
 
-	// Attachments are exempt from the isAnimating() shrink-wrap: that path
-	// exists to keep free-floating physics/dynamic objects (vehicles,
-	// debris) from sitting in an oversized, rarely-updated octree bin, but
-	// applying it to animating attachments (flexible/wind-swaying hair)
-	// undersizes their bin to 25% of true radius - which the shadow
-	// cascade's tight near-frustum fit then intermittently culls as the
-	// object's real extent (e.g. flowing hair) exceeds the shrunk bin.
-	// Attachments use octree_attachment_size_factor instead (below),
-	// already a distinct saved setting from octree_size_factor but never
-	// actually wired to anything until now.
+	// Animating attachments are not shrink-wrapped: an undersized bin gets them
+	// culled by the shadow cascades. They use the attachment size factor.
 	bool is_attachment = isAttachment();
 	bool shrink_wrap = mShouldShrinkWrap || (mDrawable->isAnimating() && !is_attachment);
 	bool alpha_wrap = false;
@@ -4676,8 +4838,6 @@ F32 LLVOVolume::getBinRadius()
 		radius = llmin(bounds.mV[1], bounds.mV[2]);
 		radius = llmin(radius, bounds.mV[0]);
 		radius *= 0.5f;
-		//radius *= 1.f+mDrawable->mDistanceWRTCamera*alpha_distance_factor[1];
-		//radius += mDrawable->mDistanceWRTCamera*alpha_distance_factor[0];
 	}
 	else if (shrink_wrap)
 	{
@@ -4687,12 +4847,12 @@ F32 LLVOVolume::getBinRadius()
 	{
 		F32 szf = (F32)(is_attachment ? attachment_size_factor : size_factor);
 		radius = llmax(mDrawable->getRadius(), szf);
-		//radius = llmax(radius, mDrawable->mDistanceWRTCamera * distance_factor[0]);
 	}
 
 	return llclamp(radius, 0.5f, 256.f);
 }
 
+// [LL] pivot position, from flexi if present
 const LLVector3 LLVOVolume::getPivotPositionAgent() const
 {
 	if (mVolumeImpl)
@@ -4702,6 +4862,7 @@ const LLVector3 LLVOVolume::getPivotPositionAgent() const
 	return LLViewerObject::getPivotPositionAgent();
 }
 
+// [LL] applies a region origin shift
 void LLVOVolume::onShift(const LLVector4a& shift_vector)
 {
 	if (mVolumeImpl)
@@ -4712,6 +4873,7 @@ void LLVOVolume::onShift(const LLVector4a& shift_vector)
 	updateRelativeXform();
 }
 
+// [LL] world matrix, from flexi if present
 const LLMatrix4& LLVOVolume::getWorldMatrix(LLXformMatrix* xform) const
 {
 	if (mVolumeImpl)
@@ -4721,6 +4883,7 @@ const LLMatrix4& LLVOVolume::getWorldMatrix(LLXformMatrix* xform) const
 	return xform->getWorldMatrix();
 }
 
+// [LL] shrink-wraps and flags the volume changed
 void LLVOVolume::markForUpdate()
 {
 	if (mDrawable)
@@ -4732,6 +4895,7 @@ void LLVOVolume::markForUpdate()
 	mVolumeChanged = true;
 }
 
+// [LL] agent space position to volume space
 LLVector3 LLVOVolume::agentPositionToVolume(const LLVector3& pos) const
 {
 	LLVector3 ret = pos - getRenderPosition();
@@ -4746,6 +4910,7 @@ LLVector3 LLVOVolume::agentPositionToVolume(const LLVector3& pos) const
 	return ret;
 }
 
+// [LL] agent space direction to volume space
 LLVector3 LLVOVolume::agentDirectionToVolume(const LLVector3& dir) const
 {
 	LLVector3 ret = dir * ~getRenderRotation();
@@ -4756,6 +4921,7 @@ LLVector3 LLVOVolume::agentDirectionToVolume(const LLVector3& dir) const
 	return ret;
 }
 
+// [LL] volume space position to agent space
 LLVector3 LLVOVolume::volumePositionToAgent(const LLVector3& dir) const
 {
 	LLVector3 ret = dir;
@@ -4771,6 +4937,7 @@ LLVector3 LLVOVolume::volumePositionToAgent(const LLVector3& dir) const
 	return ret;
 }
 
+// [LL] volume space direction to agent space
 LLVector3 LLVOVolume::volumeDirectionToAgent(const LLVector3& dir) const
 {
 	LLVector3 ret = dir;
@@ -4782,12 +4949,17 @@ LLVector3 LLVOVolume::volumeDirectionToAgent(const LLVector3& dir) const
 	return ret;
 }
 
+// +-------------------------------------------------------------------------+
+// | PICKING AND RIGGED VOLUME                                               |
+// +-------------------------------------------------------------------------+
 
+// [S24] ray pick against volume faces, respecting alpha masks
 bool LLVOVolume::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& end, S32 face, bool pick_transparent, bool pick_rigged, bool pick_unselectable, S32* face_hitp,
 	LLVector4a* intersection, LLVector2* tex_coord, LLVector4a* normal, LLVector4a* tangent)
 
 {
 	if (!mbCanSelect
+		|| mDrawable.isNull()
 		|| mDrawable->isDead()
 		|| !DXPipeline::hasRenderType(gPipeline, mDrawable->getRenderType()))
 	{
@@ -4884,10 +5056,14 @@ bool LLVOVolume::lineSegmentIntersect(const LLVector4a& start, const LLVector4a&
 		}
 		pick_transparent |= isHiglightedOrBeacon();
 
-		// we *probably* shouldn't care about special cursor at all, but we *definitely*
-		// don't care about special cursor for reflection probes -- makes alt-zoom
-		// go through reflection probes on vehicles
+		// ignore the special cursor on probes, so alt-zoom passes through them
 		bool special_cursor = mReflectionProbe.isNull() && specialHoverCursor();
+
+		// one skinning update for the faces picked; face octrees are built later only if needed
+		if (mDrawable->isState(LLDrawable::RIGGED))
+		{
+			updateRiggedVolume(true, face == -1 ? LLRiggedVolume::UPDATE_ALL_FACES : face, false);
+		}
 
 		for (S32 i = start_face; i < end_face; ++i)
 		{
@@ -4897,15 +5073,16 @@ bool LLVOVolume::lineSegmentIntersect(const LLVector4a& start, const LLVector4a&
 				continue;
 			}
 
-			// This calculates the bounding box of the skinned mesh from scratch. It's actually quite expensive, but not nearly as expensive as building a full octree.
-			// rebuild_face_octrees = false because an octree for this face will be built later only if needed for narrow phase picking.
-			updateRiggedVolume(true, i, false);
 			face_hit = volume->lineSegmentIntersect(local_start, local_end, i,
 				&p, &tc, &n, &tn);
 
 			if (face_hit >= 0 && mDrawable->getNumFaces() > face_hit)
 			{
 				LLFace* face = mDrawable->getFace(face_hit);
+				if (!face)
+				{
+					continue;
+				}
 
 				bool ignore_alpha = false;
 
@@ -4928,8 +5105,7 @@ bool LLVOVolume::lineSegmentIntersect(const LLVector4a& start, const LLVector4a&
 
 				bool no_texture = !face->getTexture() || !face->getTexture()->hasGLTexture();
 				bool mask = no_texture ? false : face->getTexture()->getMask(face->surfaceToTexture(tc, p, n));
-				if (face &&
-					(ignore_alpha || pick_transparent || no_texture || mask))
+				if (ignore_alpha || pick_transparent || no_texture || mask)
 				{
 					local_end = p;
 					if (face_hitp != NULL)
@@ -5001,6 +5177,7 @@ bool LLVOVolume::lineSegmentIntersect(const LLVector4a& start, const LLVector4a&
 	return ret;
 }
 
+// [LL] true for a selected, rigged attachment or animated object
 bool LLVOVolume::treatAsRigged()
 {
 	return isSelected() &&
@@ -5009,11 +5186,13 @@ bool LLVOVolume::treatAsRigged()
 		mDrawable->isState(LLDrawable::RIGGED);
 }
 
+// [LL] rigged volume, or null
 LLRiggedVolume* LLVOVolume::getRiggedVolume()
 {
 	return mRiggedVolume;
 }
 
+// [LL] drops the rigged volume and restores the transform
 void LLVOVolume::clearRiggedVolume()
 {
 	if (mRiggedVolume.notNull())
@@ -5023,6 +5202,7 @@ void LLVOVolume::clearRiggedVolume()
 	}
 }
 
+// [LL] creates and re-skins the rigged volume
 void LLVOVolume::updateRiggedVolume(bool force_treat_as_rigged, LLRiggedVolume::FaceIndex face_index, bool rebuild_face_octrees)
 {
 	//Update mRiggedVolume to match current animation frame of avatar.
@@ -5060,6 +5240,7 @@ void LLVOVolume::updateRiggedVolume(bool force_treat_as_rigged, LLRiggedVolume::
 	mRiggedVolume->update(skin, avatar, volume, face_index, rebuild_face_octrees);
 }
 
+// [S24] CPU skins the requested faces to the current pose
 void LLRiggedVolume::update(
 	const LLMeshSkinInfo* skin,
 	LLVOAvatar* avatar,
@@ -5138,37 +5319,12 @@ void LLRiggedVolume::update(
 
 		if (weight)
 		{
-			LLSkinningUtil::checkSkinWeights(weight, dst_face.mNumVertices, skin);
-
 			LLVector4a* pos = dst_face.mPositions;
 
 			if (pos && dst_face.mExtents)
 			{
 				U32 max_joints = LLSkinningUtil::getMaxJointCount();
 
-#if USE_SEPARATE_JOINT_INDICES_AND_WEIGHTS
-				if (vol_face.mJointIndices) // fast path with preconditioned joint indices
-				{
-					LLMatrix4a src[4];
-					U8* joint_indices_cursor = vol_face.mJointIndices;
-					LLVector4a* just_weights = vol_face.mJustWeights;
-					for (U32 j = 0; j < dst_face.mNumVertices; ++j)
-					{
-						LLMatrix4a final_mat;
-						F32* w = just_weights[j].getF32ptr();
-						LLSkinningUtil::getPerVertexSkinMatrixWithIndices(w, joint_indices_cursor, mat, final_mat, src);
-						joint_indices_cursor += 4;
-
-						LLVector4a& v = vol_face.mPositions[j];
-						LLVector4a t;
-						LLVector4a dst;
-						bind_shape_matrix.affineTransform(v, t);
-						final_mat.affineTransform(t, dst);
-						pos[j] = dst;
-					}
-				}
-				else
-#endif
 				{
 					for (S32 j = 0; j < dst_face.mNumVertices; ++j)
 					{
@@ -5190,7 +5346,7 @@ void LLRiggedVolume::update(
 				LLVector4a& max = dst_face.mExtents[1];
 
 				min = pos[0];
-				max = pos[1];
+				max = pos[0];
 				for (S32 j = 1; j < dst_face.mNumVertices; ++j)
 				{
 					min.setMin(min, pos[j]);
@@ -5211,6 +5367,11 @@ void LLRiggedVolume::update(
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | PARTITIONS AND BRIDGES                                                  |
+// +-------------------------------------------------------------------------+
+
+// [LL] HUD, control avatar, avatar or volume partition
 U32 LLVOVolume::getPartitionType() const
 {
 	if (isHUDAttachment())
@@ -5229,6 +5390,7 @@ U32 LLVOVolume::getPartitionType() const
 	return LLViewerRegion::PARTITION_VOLUME;
 }
 
+// [LL] sets up the static volume partition
 LLVolumePartition::LLVolumePartition(LLViewerRegion* regionp)
 	: LLSpatialPartition(LLVOVolume::VERTEX_DATA_MASK, true, regionp),
 	LLVolumeGeometryManager()
@@ -5240,6 +5402,7 @@ LLVolumePartition::LLVolumePartition(LLViewerRegion* regionp)
 	mSlopRatio = 0.25f;
 }
 
+// [LL] sets up a bridge for an active volume
 LLVolumeBridge::LLVolumeBridge(LLDrawable* drawablep, LLViewerRegion* regionp)
 	: LLSpatialBridge(drawablep, true, LLVOVolume::VERTEX_DATA_MASK, regionp),
 	LLVolumeGeometryManager()
@@ -5252,6 +5415,7 @@ LLVolumeBridge::LLVolumeBridge(LLDrawable* drawablep, LLViewerRegion* regionp)
 	mSlopRatio = 0.25f;
 }
 
+// [LL] volume bridge for the avatar partition
 LLAvatarBridge::LLAvatarBridge(LLDrawable* drawablep, LLViewerRegion* regionp)
 	: LLVolumeBridge(drawablep, regionp)
 {
@@ -5259,6 +5423,7 @@ LLAvatarBridge::LLAvatarBridge(LLDrawable* drawablep, LLViewerRegion* regionp)
 	mPartitionType = LLViewerRegion::PARTITION_AVATAR;
 }
 
+// [LL] volume bridge for the control avatar partition
 LLControlAVBridge::LLControlAVBridge(LLDrawable* drawablep, LLViewerRegion* regionp)
 	: LLVolumeBridge(drawablep, regionp)
 {
@@ -5266,6 +5431,11 @@ LLControlAVBridge::LLControlAVBridge(LLDrawable* drawablep, LLViewerRegion* regi
 	mPartitionType = LLViewerRegion::PARTITION_CONTROL_AV;
 }
 
+// +-------------------------------------------------------------------------+
+// | BATCHING - FACE LISTS AND DRAW INFOS                                    |
+// +-------------------------------------------------------------------------+
+
+// [LL] true if a face may join an indexed texture batch
 bool can_batch_texture(LLFace* facep)
 {
 	if (facep->getTextureEntry()->getBumpmap())
@@ -5307,6 +5477,7 @@ LLFace** LLVolumeGeometryManager::sNormSpecFaces[2] = { NULL };
 LLFace** LLVolumeGeometryManager::sPbrFaces[2] = { NULL };
 LLFace** LLVolumeGeometryManager::sAlphaFaces[2] = { NULL };
 
+// [LL] allocates the shared face lists for the first instance
 LLVolumeGeometryManager::LLVolumeGeometryManager()
 	: LLGeometryManager()
 {
@@ -5319,6 +5490,7 @@ LLVolumeGeometryManager::LLVolumeGeometryManager()
 	++sInstanceCount;
 }
 
+// [LL] frees the face lists with the last instance
 LLVolumeGeometryManager::~LLVolumeGeometryManager()
 {
 	llassert(sInstanceCount > 0);
@@ -5331,6 +5503,7 @@ LLVolumeGeometryManager::~LLVolumeGeometryManager()
 	}
 }
 
+// [LL] allocates the static and rigged face lists
 void LLVolumeGeometryManager::allocateFaces(U32 pMaxFaceCount)
 {
 	for (int i = 0; i < 2; ++i)
@@ -5346,6 +5519,7 @@ void LLVolumeGeometryManager::allocateFaces(U32 pMaxFaceCount)
 	}
 }
 
+// [LL] frees the face lists
 void LLVolumeGeometryManager::freeFaces()
 {
 	for (int i = 0; i < 2; ++i)
@@ -5370,11 +5544,12 @@ void LLVolumeGeometryManager::freeFaces()
 	}
 }
 
+// [S24] merges a face into the last draw info of its pass or starts a new one
 void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep, U32 type)
 {
 	if (type == LLRenderPass::PASS_ALPHA
 		&& facep->getTextureEntry()->getMaterialParams().notNull()
-		&& !facep->getVertexBuffer()->hasDataType(LLVertexBuffer::TYPE_TANGENT)
+		&& !facep->getVertexBuffer()->hasDataType(DXVertexBuffer::TYPE_TANGENT)
 		&& LLViewerShaderMgr::instance()->getShaderLevel(LLViewerShaderMgr::SHADER_OBJECT) > 1)
 	{
 		LL_WARNS_ONCE("RenderMaterials") << "Oh no! No binormals for this alpha blended face!" << LL_ENDL;
@@ -5395,8 +5570,7 @@ void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep,
 
 	if (rigged)
 	{
-		// hacky, should probably clean up -- if this face is rigged, put it in "type + 1"
-		// See LLRenderPass PASS_foo enum
+		// rigged variant of a pass is type + 1 (LLRenderPass enum)
 		passType += 1;
 	}
 	//add face to drawmap
@@ -5412,7 +5586,7 @@ void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep,
 
 	if (!fullbright &&
 		type != LLRenderPass::PASS_GLOW &&
-		!facep->getVertexBuffer()->hasDataType(LLVertexBuffer::TYPE_NORMAL))
+		!facep->getVertexBuffer()->hasDataType(DXVertexBuffer::TYPE_NORMAL))
 	{
 		llassert(false);
 		LL_WARNS() << "Non fullbright face has no normals!" << LL_ENDL;
@@ -5447,7 +5621,6 @@ void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep,
 		model_mat = &(drawable->getRegion()->mRenderMatrix);
 	}
 
-	//drawable->getVObj()->setDebugText(llformat("%d", drawable->isState(LLDrawable::ANIMATED_CHILD)));
 
 	const LLTextureEntry* te = facep->getTextureEntry();
 	U8 bump = (type == LLRenderPass::PASS_BUMP || type == LLRenderPass::PASS_POST_BUMP) ? te->getBumpmap() : 0;
@@ -5535,9 +5708,7 @@ void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep,
 		info->mModelMatrix == model_mat &&
 		info->mShaderMask == shader_mask &&
 		info->mAvatar == facep->mAvatar &&
-		// Without this, a SIM object's face and an avatar attachment's face could merge into the same
-		// LLDrawInfo (e.g. both non-rigged, otherwise batchable), defeating per-draw-call attachment
-		// filtering.
+		// keep world and attachment faces apart for per-draw attachment filtering
 		info->mAttachedToAvatar == facep->mAttachedToAvatar &&
 		info->getSkinHash() == facep->getSkinHash())
 	{
@@ -5627,7 +5798,6 @@ void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep,
 			}
 		}
 
-		// if (type == LLRenderPass::PASS_ALPHA) // always populate the draw_info ptr
 		{ //for alpha sorting
 			facep->setDrawInfo(draw_info);
 		}
@@ -5640,52 +5810,53 @@ void LLVolumeGeometryManager::registerFace(LLSpatialGroup* group, LLFace* facep,
 		draw_info->validate();
 	}
 
-	// DX alpha: record this face's range inside its batch so the alpha pool can sort faces individually.
+	// record each face's range so the alpha pool can sort faces individually
 	if (type == LLRenderPass::PASS_ALPHA || type == LLRenderPass::PASS_ALPHA_RIGGED)
 	{
+		facep->setSortBatch(info, (S32)info->mDXFaces.size());
 		info->mDXFaces.push_back(DXDrawFace{ facep, (U32)facep->getIndicesStart(), facep->getIndicesCount(),
 			facep->getGeomIndex(), (U32)facep->getGeomIndex() + facep->getGeomCount() - 1,
 			facep->getTextureEntry()->getColor().mV[3] });
 	}
 
-	llassert(info->mGLTFMaterial == nullptr || (info->mVertexBuffer->getTypeMask() & LLVertexBuffer::MAP_TANGENT) != 0);
+	llassert(info->mGLTFMaterial == nullptr || (info->mVertexBuffer->getTypeMask() & DXVertexBuffer::MAP_TANGENT) != 0);
 	llassert(type != LLPipeline::RENDER_TYPE_PASS_GLTF_PBR || info->mGLTFMaterial != nullptr);
 	llassert(type != LLPipeline::RENDER_TYPE_PASS_GLTF_PBR_RIGGED || info->mGLTFMaterial != nullptr);
 	llassert(type != LLPipeline::RENDER_TYPE_PASS_GLTF_PBR_ALPHA_MASK || info->mGLTFMaterial != nullptr);
 	llassert(type != LLPipeline::RENDER_TYPE_PASS_GLTF_PBR_ALPHA_MASK_RIGGED || info->mGLTFMaterial != nullptr);
 
-	llassert(type != LLRenderPass::PASS_BUMP || (info->mVertexBuffer->getTypeMask() & LLVertexBuffer::MAP_TANGENT) != 0);
+	llassert(type != LLRenderPass::PASS_BUMP || (info->mVertexBuffer->getTypeMask() & DXVertexBuffer::MAP_TANGENT) != 0);
 	llassert(type != LLRenderPass::PASS_NORMSPEC || info->mNormalMap.notNull());
-	llassert(type != LLRenderPass::PASS_SPECMAP || (info->mVertexBuffer->getTypeMask() & LLVertexBuffer::MAP_TEXCOORD2) != 0);
+	llassert(type != LLRenderPass::PASS_SPECMAP || (info->mVertexBuffer->getTypeMask() & DXVertexBuffer::MAP_TEXCOORD2) != 0);
 }
 
+// [LL] empty
 void LLVolumeGeometryManager::getGeometry(LLSpatialGroup* group)
 {
 
 }
 
-// add a face pointer to a list of face pointers without going over MAX_COUNT faces
+// +-------------------------------------------------------------------------+
+// | BATCHING - GROUP REBUILD                                                |
+// +-------------------------------------------------------------------------+
+
+// [S24] appends a face to the static or rigged list, dropping it when full
 template<typename T>
 static inline void add_face(T*** list, U32* count, T* face)
 {
-	if (face->isState(LLFace::RIGGED))
+	const U32 set = face->isState(LLFace::RIGGED) ? 1 : 0;
+	if (count[set] < MAX_FACE_COUNT)
 	{
-		if (count[1] < MAX_FACE_COUNT)
-		{
-			face->setDrawOrderIndex(count[1]);
-			list[1][count[1]++] = face;
-		}
+		face->setDrawOrderIndex(count[set]);
+		list[set][count[set]++] = face;
 	}
 	else
 	{
-		if (count[0] < MAX_FACE_COUNT)
-		{
-			face->setDrawOrderIndex(count[0]);
-			list[0][count[0]++] = face;
-		}
+		LL_WARNS_ONCE() << "Face dropped: group has more than " << MAX_FACE_COUNT << " faces in one list" << LL_ENDL;
 	}
 }
 
+// [S24] sorts a group's faces into lists and rebuilds its draw infos
 void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 {
 	llassert(!gCubeSnapshot);
@@ -5727,7 +5898,6 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 		vol_obj->updateVisualComplexity();
 	}
 
-	group->mGeometryBytes = 0;
 	group->mSurfaceArea = 0;
 
 	//cache object box size since it might be used for determining visibility
@@ -5745,22 +5915,12 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 	U32 normspec_count[2] = { 0 };
 	U32 pbr_count[2] = { 0 };
 
-	static LLCachedControl<S32> max_vbo_size(gSavedSettings, "RenderMaxVBOSize", 512);
 	static LLCachedControl<S32> max_node_size(gSavedSettings, "RenderMaxNodeSize", 65536);
-	U32 max_vertices = (max_vbo_size * 1024) / LLVertexBuffer::calcVertexSize(group->getSpatialPartition()->mVertexDataMask);
-	U32 max_total = (max_node_size * 1024) / LLVertexBuffer::calcVertexSize(group->getSpatialPartition()->mVertexDataMask);
-	max_vertices = llmin(max_vertices, (U32)65535);
+	U32 max_total = (max_node_size * 1024) / DXVertexBuffer::calcVertexSize(group->getSpatialPartition()->mVertexDataMask);
 
 	U32 cur_total = 0;
 
 	bool emissive = false;
-
-	//Determine if we've received skininfo that contains an
-	//alternate bind matrix - if it does then apply the translational component
-	//to the joints of the avatar.
-#if 0
-	bool pelvisGotSet = false;
-#endif
 
 	{
 
@@ -5873,6 +6033,8 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 					continue;
 				}
 
+				facep->setSortBatch(nullptr); // the draw map was cleared above
+
 				LLFetchedGLTFMaterial* gltf_mat = nullptr;
 				const LLTextureEntry* te = facep->getTextureEntry();
 				if (te)
@@ -5888,16 +6050,16 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 					// media texture that will be reused for swapping on to the pbr face
 					if (!facep->hasMedia())
 					{
-						facep->setTexture(LLRender::DIFFUSE_MAP, nullptr);
+						facep->setTexture(DXRender::DIFFUSE_MAP, nullptr);
 					}
-					facep->setTexture(LLRender::NORMAL_MAP, nullptr);
-					facep->setTexture(LLRender::SPECULAR_MAP, nullptr);
+					facep->setTexture(DXRender::NORMAL_MAP, nullptr);
+					facep->setTexture(DXRender::SPECULAR_MAP, nullptr);
 
 					// let texture streaming system know about PBR textures
-					facep->setTexture(LLRender::BASECOLOR_MAP, gltf_mat->mBaseColorTexture);
-					facep->setTexture(LLRender::GLTF_NORMAL_MAP, gltf_mat->mNormalTexture);
-					facep->setTexture(LLRender::METALLIC_ROUGHNESS_MAP, gltf_mat->mMetallicRoughnessTexture);
-					facep->setTexture(LLRender::EMISSIVE_MAP, gltf_mat->mEmissiveTexture);
+					facep->setTexture(DXRender::BASECOLOR_MAP, gltf_mat->mBaseColorTexture);
+					facep->setTexture(DXRender::GLTF_NORMAL_MAP, gltf_mat->mNormalTexture);
+					facep->setTexture(DXRender::METALLIC_ROUGHNESS_MAP, gltf_mat->mMetallicRoughnessTexture);
+					facep->setTexture(DXRender::EMISSIVE_MAP, gltf_mat->mEmissiveTexture);
 				}
 
 				//ALWAYS null out vertex buffer on rebuild -- if the face lands in a render
@@ -5935,15 +6097,16 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 					}
 				}
 
-				// Alpha attachment-order fix (AYAstorm-derived, LGPL v2.1). Deliberately outside the
-				// if(rigged)/else block above: must be set for every face regardless of rigged status,
-				// since it also captures rigid prim attachments (eyelashes, jewelry) which have no
-				// skinInfo and never take the
-				// `rigged` branch above, but are still real attachments).
+				// Alpha attachment-order fix (AYAstorm-derived, LGPL v2.1). Set for every face,
+				// rigged or not: rigid prim attachments have no skin info.
 				facep->mAttachedToAvatar = vobj->isAttachment() ? vobj->getAvatar() : nullptr;
 
 				if (cur_total > max_total || facep->getIndicesCount() <= 0 || facep->getGeomCount() <= 0)
 				{
+					if (cur_total > max_total)
+					{
+						LL_WARNS_ONCE() << "Face dropped: group is over the RenderMaxNodeSize vertex cap" << LL_ENDL;
+					}
 					facep->clearVertexBuffer();
 					continue;
 				}
@@ -5973,11 +6136,14 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 					{
 						type = LLDrawPool::POOL_GLTF_PBR;
 					}
-					else
-						if (type != LLDrawPool::POOL_ALPHA && force_simple)
-						{
-							type = LLDrawPool::POOL_SIMPLE;
-						}
+					else if (is_pbr && gltf_mat)
+					{
+						type = LLDrawPool::POOL_ALPHA; // blended glTF: the diffuse map is null, so the lookup above misses it
+					}
+					else if (type != LLDrawPool::POOL_ALPHA && force_simple)
+					{
+						type = LLDrawPool::POOL_SIMPLE;
+					}
 					facep->setPoolType(type);
 
 					if (vobj->isHUDAttachment() && !is_pbr)
@@ -6058,11 +6224,8 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 							{
 								if (gltf_mat != nullptr)
 								{
-									// In theory, we should never actually get here with alpha blending.
-									// How this is supposed to work is we check if the surface is alpha blended, and we assign it to the
-									// alpha draw pool. For rigged meshes, this apparently may not happen consistently. For now, just
-									// discard it here if the alpha is 0 (fully transparent) to achieve parity with blinn-phong materials in
-									// function.
+									// blended faces should be in the alpha pool, but rigged ones can land here:
+									// drop fully transparent ones, as blinn-phong does
 									bool should_render = true;
 									if (gltf_mat->mAlphaMode == LLGLTFMaterial::ALPHA_MODE_BLEND)
 									{
@@ -6153,27 +6316,27 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 	}
 
 	//PROCESS NON-ALPHA FACES
-	U32 simple_mask = LLVertexBuffer::MAP_TEXCOORD0 | LLVertexBuffer::MAP_NORMAL | LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_COLOR;
+	U32 simple_mask = DXVertexBuffer::MAP_TEXCOORD0 | DXVertexBuffer::MAP_NORMAL | DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_COLOR;
 	U32 alpha_mask = simple_mask | 0x80000000; //hack to give alpha verts their own VBO
-	U32 bump_mask = LLVertexBuffer::MAP_TEXCOORD0 | LLVertexBuffer::MAP_TEXCOORD1 | LLVertexBuffer::MAP_NORMAL | LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_COLOR;
-	U32 fullbright_mask = LLVertexBuffer::MAP_TEXCOORD0 | LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_COLOR;
+	U32 bump_mask = DXVertexBuffer::MAP_TEXCOORD0 | DXVertexBuffer::MAP_TEXCOORD1 | DXVertexBuffer::MAP_NORMAL | DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_COLOR;
+	U32 fullbright_mask = DXVertexBuffer::MAP_TEXCOORD0 | DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_COLOR;
 
-	U32 norm_mask = simple_mask | LLVertexBuffer::MAP_TEXCOORD1 | LLVertexBuffer::MAP_TANGENT;
-	U32 normspec_mask = norm_mask | LLVertexBuffer::MAP_TEXCOORD2;
-	U32 spec_mask = simple_mask | LLVertexBuffer::MAP_TEXCOORD2;
+	U32 norm_mask = simple_mask | DXVertexBuffer::MAP_TEXCOORD1 | DXVertexBuffer::MAP_TANGENT;
+	U32 normspec_mask = norm_mask | DXVertexBuffer::MAP_TEXCOORD2;
+	U32 spec_mask = simple_mask | DXVertexBuffer::MAP_TEXCOORD2;
 
-	U32 pbr_mask = LLVertexBuffer::MAP_TEXCOORD0 | LLVertexBuffer::MAP_NORMAL | LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_COLOR | LLVertexBuffer::MAP_TANGENT;
+	U32 pbr_mask = DXVertexBuffer::MAP_TEXCOORD0 | DXVertexBuffer::MAP_NORMAL | DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_COLOR | DXVertexBuffer::MAP_TANGENT;
 
 	if (emissive)
 	{ //emissive faces are present, include emissive byte to preserve batching
-		simple_mask = simple_mask | LLVertexBuffer::MAP_EMISSIVE;
-		alpha_mask = alpha_mask | LLVertexBuffer::MAP_EMISSIVE;
-		bump_mask = bump_mask | LLVertexBuffer::MAP_EMISSIVE;
-		fullbright_mask = fullbright_mask | LLVertexBuffer::MAP_EMISSIVE;
-		norm_mask = norm_mask | LLVertexBuffer::MAP_EMISSIVE;
-		normspec_mask = normspec_mask | LLVertexBuffer::MAP_EMISSIVE;
-		spec_mask = spec_mask | LLVertexBuffer::MAP_EMISSIVE;
-		pbr_mask = pbr_mask | LLVertexBuffer::MAP_EMISSIVE;
+		simple_mask = simple_mask | DXVertexBuffer::MAP_EMISSIVE;
+		alpha_mask = alpha_mask | DXVertexBuffer::MAP_EMISSIVE;
+		bump_mask = bump_mask | DXVertexBuffer::MAP_EMISSIVE;
+		fullbright_mask = fullbright_mask | DXVertexBuffer::MAP_EMISSIVE;
+		norm_mask = norm_mask | DXVertexBuffer::MAP_EMISSIVE;
+		normspec_mask = normspec_mask | DXVertexBuffer::MAP_EMISSIVE;
+		spec_mask = spec_mask | DXVertexBuffer::MAP_EMISSIVE;
+		pbr_mask = pbr_mask | DXVertexBuffer::MAP_EMISSIVE;
 	}
 
 	bool batch_textures = LLViewerShaderMgr::instance()->getShaderLevel(LLViewerShaderMgr::SHADER_OBJECT) > 1;
@@ -6181,18 +6344,17 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 	// add extra vertex data for deferred rendering (not necessarily for batching textures)
 	if (batch_textures)
 	{
-		bump_mask = bump_mask | LLVertexBuffer::MAP_TANGENT;
-		simple_mask = simple_mask | LLVertexBuffer::MAP_TEXTURE_INDEX;
-		alpha_mask = alpha_mask | LLVertexBuffer::MAP_TEXTURE_INDEX | LLVertexBuffer::MAP_TANGENT | LLVertexBuffer::MAP_TEXCOORD1 | LLVertexBuffer::MAP_TEXCOORD2;
-		fullbright_mask = fullbright_mask | LLVertexBuffer::MAP_TEXTURE_INDEX;
+		bump_mask = bump_mask | DXVertexBuffer::MAP_TANGENT;
+		simple_mask = simple_mask | DXVertexBuffer::MAP_TEXTURE_INDEX;
+		alpha_mask = alpha_mask | DXVertexBuffer::MAP_TEXTURE_INDEX | DXVertexBuffer::MAP_TANGENT | DXVertexBuffer::MAP_TEXCOORD1 | DXVertexBuffer::MAP_TEXCOORD2;
+		fullbright_mask = fullbright_mask | DXVertexBuffer::MAP_TEXTURE_INDEX;
 	}
 
-	group->mGeometryBytes = 0;
 
 	U32 geometryBytes = 0;
 
 	// generate render batches for static geometry
-	U32 extra_mask = LLVertexBuffer::MAP_TEXTURE_INDEX;
+	U32 extra_mask = DXVertexBuffer::MAP_TEXTURE_INDEX;
 	bool alpha_sort = true;
 	bool rigged = false;
 	for (int i = 0; i < 2; ++i) //two sets, static and rigged)
@@ -6207,11 +6369,10 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 		geometryBytes += genDrawInfo(group, pbr_mask | extra_mask, sPbrFaces[i], pbr_count[i], false, false, rigged);
 
 		// for rigged set, add weights and disable alpha sorting (rigged items use depth buffer)
-		extra_mask |= LLVertexBuffer::MAP_WEIGHT4;
+		extra_mask |= DXVertexBuffer::MAP_WEIGHT4;
 		rigged = true;
 	}
 
-	group->mGeometryBytes = geometryBytes;
 
 	{
 		//drawables have been rebuilt, clear rebuild status
@@ -6230,6 +6391,7 @@ void LLVolumeGeometryManager::rebuildGeom(LLSpatialGroup* group)
 	group->clearState(LLSpatialGroup::GEOM_DIRTY | LLSpatialGroup::ALPHA_DIRTY);
 }
 
+// [LL] rewrites vertex data in place for MESH_DIRTY groups
 void LLVolumeGeometryManager::rebuildMesh(LLSpatialGroup* group)
 {
 	llassert(group);
@@ -6239,10 +6401,7 @@ void LLVolumeGeometryManager::rebuildMesh(LLSpatialGroup* group)
 
 			group->mBuilt = 1.f;
 
-			static std::vector<LLVertexBuffer*> locked_buffer;
-			locked_buffer.resize(0);
 
-			U32 buffer_count = 0;
 
 			for (LLSpatialGroup::element_iter drawable_iter = group->getDataBegin(); drawable_iter != group->getDataEnd(); ++drawable_iter)
 			{
@@ -6270,7 +6429,7 @@ void LLVolumeGeometryManager::rebuildMesh(LLSpatialGroup* group)
 						LLFace* face = drawablep->getFace(i);
 						if (face)
 						{
-							LLVertexBuffer* buff = face->getVertexBuffer();
+							DXVertexBuffer* buff = face->getVertexBuffer();
 							if (buff)
 							{
 								if (!face->getGeometryVolume(*volume, // volume
@@ -6299,7 +6458,7 @@ void LLVolumeGeometryManager::rebuildMesh(LLSpatialGroup* group)
 			}
 
 			{
-				LLVertexBuffer::flushBuffers();
+				DXVertexBuffer::flushBuffers();
 			}
 
 			group->clearState(LLSpatialGroup::MESH_DIRTY | LLSpatialGroup::NEW_DRAWINFO);
@@ -6309,6 +6468,7 @@ void LLVolumeGeometryManager::rebuildMesh(LLSpatialGroup* group)
 
 struct CompareBatchBreaker
 {
+	// [LL] orders static faces by the state that breaks batches
 	bool operator()(const LLFace* const& lhs, const LLFace* const& rhs)
 	{
 		const LLTextureEntry* lte = lhs->getTextureEntry();
@@ -6344,6 +6504,7 @@ struct CompareBatchBreaker
 
 struct CompareBatchBreakerRigged
 {
+	// [LL] orders rigged faces by avatar and skin, then as static
 	bool operator()(const LLFace* const& lhs, const LLFace* const& rhs)
 	{
 		if (lhs->mAvatar != rhs->mAvatar)
@@ -6363,6 +6524,7 @@ struct CompareBatchBreakerRigged
 	}
 };
 
+// [S24] sorts one face list, fills vertex buffers and registers each face
 U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace** faces, U32 face_count, bool distance_sort, bool batch_textures, bool rigged)
 {
 
@@ -6370,7 +6532,7 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 
 	//calculate maximum number of vertices to store in a single buffer
 	static LLCachedControl<S32> max_vbo_size(gSavedSettings, "RenderMaxVBOSize", 512);
-	U32 max_vertices = (max_vbo_size * 1024) / LLVertexBuffer::calcVertexSize(group->getSpatialPartition()->mVertexDataMask);
+	U32 max_vertices = (max_vbo_size * 1024) / DXVertexBuffer::calcVertexSize(group->getSpatialPartition()->mVertexDataMask);
 	max_vertices = llmin(max_vertices, (U32)65535);
 
 	{
@@ -6401,11 +6563,7 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 
 	LLSpatialGroup::buffer_map_t buffer_map;
 
-	LLViewerTexture* last_tex = NULL;
-
-	S32 texture_index_channels = LLHLSLShader::sIndexedTextureChannels;
-
-	bool flexi = false;
+	S32 texture_index_channels = DXShaderProgram::sIndexedTextureChannels;
 
 	while (face_iter != end_faces)
 	{
@@ -6421,17 +6579,11 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 			tex = NULL;
 		}
 
-		if (last_tex != tex)
-		{
-			last_tex = tex;
-		}
-
 		bool bake_sunlight = DXPipeline::sBakeSunlight && facep->getDrawable()->isStatic();
 
 		U32 index_count = facep->getIndicesCount();
 		U32 geom_count = facep->getGeomCount();
 
-		flexi = flexi || facep->getViewerObject()->getVolume()->isUnique();
 
 		//sum up vertices needed for this render batch
 		LLFace** i = face_iter;
@@ -6449,10 +6601,11 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 				facep->setTextureIndex(cur_tex);
 				if (texture_count < MAX_TEXTURE_COUNT)
 				{
-					texture_list[texture_count++] = tex;
-				}
+					// distance sort clears tex; slot 0 must still hold the first face's texture
+					texture_list[texture_count++] = facep->getTexture();
+					}
 
-				if (can_batch_texture(facep))
+					if (can_batch_texture(facep))
 				{ //populate texture_list with any textures that can be batched
 				  //move i to the next unbatchable face
 					while (i != end_faces)
@@ -6468,9 +6621,9 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 
 						if (facep->getTexture() != tex)
 						{
+							bool found = false;
 							if (distance_sort)
 							{ //textures might be out of order, see if texture exists in current batch
-								bool found = false;
 								for (U32 tex_idx = 0; tex_idx < texture_count; ++tex_idx)
 								{
 									if (facep->getTexture() == texture_list[tex_idx])
@@ -6498,20 +6651,19 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 
 							tex = facep->getTexture();
 
-							if (texture_count < MAX_TEXTURE_COUNT)
+							if (!found && texture_count < MAX_TEXTURE_COUNT)
 							{
 								texture_list[texture_count++] = tex;
 							}
-						}
+							}
 
-						if (geom_count + facep->getGeomCount() > max_vertices)
+							if (geom_count + facep->getGeomCount() > max_vertices)
 						{ //cut batches on geom count too big
 							break;
 						}
 
 						++i;
 
-						flexi = flexi || facep->getViewerObject()->getVolume()->isUnique();
 
 						index_count += facep->getIndicesCount();
 						geom_count += facep->getGeomCount();
@@ -6553,16 +6705,15 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 					index_count += facep->getIndicesCount();
 					geom_count += facep->getGeomCount();
 
-					flexi = flexi || facep->getViewerObject()->getVolume()->isUnique();
 				}
 			}
 		}
 
 		//create vertex buffer
-		LLPointer<LLVertexBuffer> buffer;
+		LLPointer<DXVertexBuffer> buffer;
 
 		{
-			buffer = new LLVertexBuffer(mask);
+			buffer = new DXVertexBuffer(mask);
 			if (!buffer->allocateBuffer(geom_count, index_count))
 			{
 				LL_WARNS() << "Failed to allocate group Vertex Buffer to "
@@ -6605,6 +6756,8 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 				LL_ERRS() << "Invalid texture index." << LL_ENDL;
 			}
 
+			bool has_geometry = true;
+
 			{
 				//for debugging, set last time face was updated vs moved
 				facep->updateRebuildFlags();
@@ -6621,8 +6774,9 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 
 					U32 te_idx = facep->getTEOffset();
 
-					if (!facep->getGeometryVolume(*volume, te_idx,
-						vobj->getRelativeXform(), vobj->getRelativeXformInvTrans(), index_offset, true))
+					has_geometry = facep->getGeometryVolume(*volume, te_idx,
+						vobj->getRelativeXform(), vobj->getRelativeXformInvTrans(), index_offset, true);
+					if (!has_geometry)
 					{
 						LL_WARNS() << "Failed to get geometry for face!" << LL_ENDL;
 					}
@@ -6637,12 +6791,18 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 			index_offset += facep->getGeomCount();
 			indices_index += facep->getIndicesCount();
 
+			if (!has_geometry)
+			{
+				++face_iter;
+				continue;
+			}
+
 			//append face to appropriate render batch
 
 			bool force_simple = facep->getPixelArea() < FORCE_SIMPLE_RENDER_AREA;
 			bool fullbright = facep->isState(LLFace::FULLBRIGHT);
-			if ((mask & LLVertexBuffer::MAP_NORMAL) == 0)
-			{ //paranoia check to make sure GL doesn't try to read non-existant normals
+			if ((mask & DXVertexBuffer::MAP_NORMAL) == 0)
+			{ // no normals in this buffer: force fullbright
 				fullbright = true;
 			}
 
@@ -6752,7 +6912,7 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 					}
 					else if (use_legacy_bump)
 					{
-						llassert(mask & LLVertexBuffer::MAP_TANGENT);
+						llassert(mask & DXVertexBuffer::MAP_TANGENT);
 						// we have a material AND legacy bump settings, but no normal map
 						registerFace(group, facep, LLRenderPass::PASS_BUMP);
 					}
@@ -6794,7 +6954,7 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 
 					// HACK - this should also never happen, but sometimes we get here and the material thinks it has a specmap now
 					// even though it didn't appear to have a specmap when the face was added to the list of faces
-					if ((mask & 0x4) && !(vb_mask & LLVertexBuffer::MAP_TEXCOORD2))
+					if ((mask & 0x4) && !(vb_mask & DXVertexBuffer::MAP_TEXCOORD2))
 					{
 						mask &= ~0x4;
 					}
@@ -6885,12 +7045,12 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 					}
 					else if (use_legacy_bump)
 					{ //register in deferred bump pass
-						llassert(mask & LLVertexBuffer::MAP_TANGENT);
+						llassert(mask & DXVertexBuffer::MAP_TANGENT);
 						registerFace(group, facep, LLRenderPass::PASS_BUMP);
 					}
 					else
 					{ //register in deferred simple pass (deferred simple includes shiny)
-						llassert(mask & LLVertexBuffer::MAP_NORMAL);
+						llassert(mask & DXVertexBuffer::MAP_NORMAL);
 						registerFace(group, facep, LLRenderPass::PASS_SIMPLE);
 					}
 				}
@@ -6931,12 +7091,12 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 				{
 					if (use_legacy_bump)
 					{ //non-shiny or fullbright deferred bump
-						llassert(mask & LLVertexBuffer::MAP_TANGENT);
+						llassert(mask & DXVertexBuffer::MAP_TANGENT);
 						registerFace(group, facep, LLRenderPass::PASS_BUMP);
 					}
 					else
 					{ //all around simple
-						llassert(mask & LLVertexBuffer::MAP_NORMAL);
+						llassert(mask & DXVertexBuffer::MAP_NORMAL);
 						if (mat && mat->getDiffuseAlphaMode() == LLMaterial::DIFFUSE_ALPHA_MODE_MASK)
 						{ //material alpha mask can be respected in non-deferred
 							registerFace(group, facep, LLRenderPass::PASS_ALPHA_MASK);
@@ -6957,15 +7117,15 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 				}
 			}
 
-			//not sure why this is here, and looks like it might cause bump mapped objects to get rendered redundantly -- davep 5/11/2010
+			// may draw bump mapped HUD faces twice
 			if (!is_alpha && hud_group)
 			{
-				llassert((mask & LLVertexBuffer::MAP_NORMAL) || fullbright);
+				llassert((mask & DXVertexBuffer::MAP_NORMAL) || fullbright);
 				facep->setPoolType((fullbright) ? LLDrawPool::POOL_FULLBRIGHT : LLDrawPool::POOL_SIMPLE);
 
 				if (!force_simple && use_legacy_bump)
 				{
-					llassert(mask & LLVertexBuffer::MAP_TANGENT);
+					llassert(mask & DXVertexBuffer::MAP_TANGENT);
 					registerFace(group, facep, LLRenderPass::PASS_BUMP);
 				}
 			}
@@ -6986,15 +7146,16 @@ U32 LLVolumeGeometryManager::genDrawInfo(LLSpatialGroup* group, U32 mask, LLFace
 		}
 	}
 
-	group->mBufferMap[mask].clear();
-	for (LLSpatialGroup::buffer_texture_map_t::iterator i = buffer_map[mask].begin(); i != buffer_map[mask].end(); ++i)
-	{
-		group->mBufferMap[mask][i->first] = i->second;
-	}
+	group->mBufferMap[mask] = std::move(buffer_map[mask]);
 
 	return geometryBytes;
 }
 
+// +-------------------------------------------------------------------------+
+// | GEOMETRY COUNT AND HUD PARTITION                                        |
+// +-------------------------------------------------------------------------+
+
+// [LL] walks the group and accumulates nothing
 void LLVolumeGeometryManager::addGeometryCount(LLSpatialGroup* group, U32& vertex_count, U32& index_count)
 {
 	//for each drawable
@@ -7009,6 +7170,7 @@ void LLVolumeGeometryManager::addGeometryCount(LLSpatialGroup* group, U32& verte
 	}
 }
 
+// [LL] collects drawable faces and totals vertices and indices
 void LLGeometryManager::addGeometryCount(LLSpatialGroup* group, U32& vertex_count, U32& index_count)
 {
 
@@ -7051,6 +7213,7 @@ void LLGeometryManager::addGeometryCount(LLSpatialGroup* group, U32& vertex_coun
 	}
 }
 
+// [LL] sets up the HUD partition
 LLHUDPartition::LLHUDPartition(LLViewerRegion* regionp) : LLBridgePartition(regionp)
 {
 	mPartitionType = LLViewerRegion::PARTITION_HUD;
@@ -7059,6 +7222,7 @@ LLHUDPartition::LLHUDPartition(LLViewerRegion* regionp) : LLBridgePartition(regi
 	mLODPeriod = 1;
 }
 
+// [LL] empty; HUD objects ignore region shifts
 void LLHUDPartition::shift(const LLVector4a& offset)
 {
 	//HUD objects don't shift with region crossing.  That would be silly.

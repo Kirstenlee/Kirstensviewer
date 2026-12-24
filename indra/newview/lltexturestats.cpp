@@ -26,7 +26,7 @@
 
 #include "llviewerprecompiledheaders.h"
 
-#include "pipeline.h" 
+#include "dxpipeline.h" 
 #include "llagent.h"
 #include "lltexturefetch.h" 
 #include "lltexturestats.h"
@@ -56,8 +56,7 @@ void send_texture_stats_to_sim(const LLSD &texture_stats)
 
     if (texture_cap_url != "")
     {
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(texture_cap_url, texture_stats,
-            "Texture statistics posted to sim.", "Error posting texture statistics to sim");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(texture_cap_url, texture_stats);
     }
     else
     {

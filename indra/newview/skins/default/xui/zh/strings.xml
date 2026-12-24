@@ -5511,7 +5511,7 @@ http://secondlife.com/support 求助解決問題。
 		目的地
 	</string>
 	<string name="Command_Environments_Label">
-		我的環境
+		環境
 	</string>
 	<string name="Command_Facebook_Label">
 		臉書
@@ -5605,7 +5605,7 @@ http://secondlife.com/support 求助解決問題。
 		你可能感興趣的目的地
 	</string>
 	<string name="Command_Environments_Tooltip">
-		我的環境
+		環境
 	</string>
 	<string name="Command_Facebook_Tooltip">
 		發佈到臉書

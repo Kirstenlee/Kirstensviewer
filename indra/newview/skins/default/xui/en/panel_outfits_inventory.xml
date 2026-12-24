@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
  <panel name="Outfits"
- bg_alpha_color="DkGray"
- bg_opaque_color="DkGray"
+ bg_alpha_color="UiSurface"
+ bg_opaque_color="UiSurface"
  background_opaque="true"
  background_visible="true"
   follows="all"
@@ -56,7 +56,7 @@
            width="315" />
          <panel
            background_visible="true"
-           bg_alpha_color="DkGray"
+           bg_alpha_color="UiSurface"
            class="panel_wearing"
            filename="panel_outfits_wearing.xml"
            follows="all"

@@ -29,7 +29,6 @@
 #include "dxdrawpool.h"
 #include "dxdrawpoolpbropaque.h"
 #include "llviewershadermgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "gltfscenemanager.h"
 

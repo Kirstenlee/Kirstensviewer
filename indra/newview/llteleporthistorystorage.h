@@ -117,7 +117,6 @@ public:
 private:
 
 	void load();
-	void dump() const;
 	
 	void onTeleportHistoryChange();
 	bool compareByTitleAndGlobalPos(const LLTeleportHistoryPersistentItem& a, const LLTeleportHistoryPersistentItem& b);

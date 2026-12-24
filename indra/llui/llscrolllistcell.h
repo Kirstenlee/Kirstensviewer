@@ -28,17 +28,17 @@
 #ifndef LLSCROLLLISTCELL_H
 #define LLSCROLLLISTCELL_H
 
-#include "llfontdx.h"       // HAlign
-#include "llfontvertexbuffer.h"       // HAlign
+#include "DXFont.h"       // HAlign
+#include "DXFontVertexBuffer.h"       // HAlign
 #include "llpointer.h"      // LLPointer<>
 #include "lluistring.h"
 #include "v4color.h"
 #include "llui.h"
-#include "lldxtexture.h"
+#include "DXTextureBase.h"
 
 class LLCheckBoxCtrl;
 class LLSD;
-class LLUIImage;
+class DXUIImage;
 
 /*
  * Represents a cell in a scrollable table.
@@ -66,9 +66,9 @@ public:
         Optional<std::string>       label; // description or text
         Optional<std::string>       tool_tip;
 
-        Optional<const LLFontDX*>   font;
+        Optional<const DXFont*>   font;
         Optional<LLColor4>          font_color;
-        Optional<LLFontDX::HAlign>  font_halign;
+        Optional<DXFont::HAlign>  font_halign;
 
         Optional<LLColor4>          color;
 
@@ -82,10 +82,10 @@ public:
             alt_value("alt_value", ""),
             label("label"),
             tool_tip("tool_tip", ""),
-            font("font", LLFontDX::getFontEmojiSmall()),
+            font("font", DXFont::getFontEmojiSmall()),
             font_color("font_color", LLColor4::black),
             color("color", LLColor4::white),
-            font_halign("halign", LLFontDX::LEFT)
+            font_halign("halign", DXFont::LEFT)
         {
             addSynonym(column, "name");
             addSynonym(font_color, "font-color");
@@ -161,24 +161,24 @@ public:
 
     void            setText(const LLStringExplicit& text);
     void            setFontStyle(const U8 font_style);
-    void            setAlignment(LLFontDX::HAlign align);
+    void            setAlignment(DXFont::HAlign align);
 
 protected:
 
     LLUIString      mText;
     LLUIString      mAltText;
     S32             mTextWidth;
-    const LLFontDX* mFont;
-    LLFontVertexBuffer mFontBuffer;
+    const DXFont* mFont;
+    DXFontVertexBuffer mFontBuffer;
     LLColor4        mColor;
     LLColor4        mHighlightColor;
     U8              mUseColor;
-    LLFontDX::HAlign mFontAlignment;
+    DXFont::HAlign mFontAlignment;
     bool            mVisible;
     S32             mHighlightCount;
     S32             mHighlightOffset;
 
-    LLPointer<LLUIImage> mRoundedRectImage;
+    LLPointer<DXUIImage> mRoundedRectImage;
 
     static U32 sCount;
 };
@@ -200,9 +200,9 @@ public:
     void                setIconSize(S32 size);
 
 private:
-    LLPointer<LLUIImage>    mIcon;
+    LLPointer<DXUIImage>    mIcon;
     LLColor4                mColor;
-    LLFontDX::HAlign        mAlignment;
+    DXFont::HAlign        mAlignment;
     S32                     mIconSize;
 };
 
@@ -276,7 +276,7 @@ public:
     /*virtual*/ void    setWidth(S32 width);
 
 private:
-    LLPointer<LLUIImage>    mIcon;
+    LLPointer<DXUIImage>    mIcon;
     S32                     mPad;
 };
 

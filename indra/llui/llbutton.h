@@ -27,6 +27,7 @@
 #ifndef LL_LLBUTTON_H
 #define LL_LLBUTTON_H
 
+#include "kvbuttonpaint.h"
 #include "lluuid.h"
 #include "llbadgeowner.h"
 #include "llcontrol.h"
@@ -34,7 +35,7 @@
 #include "lluictrl.h"
 #include "v4color.h"
 #include "llframetimer.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "lluistring.h"
 
 //
@@ -54,8 +55,8 @@ S32 round_up(S32 grid, S32 value);
 
 
 class LLUICtrlFactory;
-class LLFontDX;
-class LLFontVertexBuffer;
+class DXFont;
+class DXFontVertexBuffer;
 
 //
 // Classes
@@ -77,7 +78,7 @@ public:
         Optional<bool>          use_font_color;
 
 		// images
-		Optional<LLUIImage*>	image_unselected,
+		Optional<DXUIImage*>	image_unselected,
 								image_selected,
 								image_hover_selected,
 								image_hover_unselected,
@@ -144,6 +145,9 @@ public:
 		Optional<bool>				button_flash_enable;
 		Optional<S32>				button_flash_count;
 		Optional<F32>				button_flash_rate;
+
+		// [S24] "danger" or "caution": the drawn button is red or amber
+		Optional<std::string>		role;
 
 		Params();
 	};
@@ -217,8 +221,8 @@ public:
     LLFlashTimer*   getFlashTimer() {return mFlashingTimer;}
     void            setFlashColor(const LLUIColor &color) { mFlashBgColor = color; };
 
-    void            setHAlign( LLFontDX::HAlign align )     { mHAlign = align; }
-    LLFontDX::HAlign getHAlign() const                      { return mHAlign; }
+    void            setHAlign( DXFont::HAlign align )     { mHAlign = align; }
+    DXFont::HAlign getHAlign() const                      { return mHAlign; }
     void            setLeftHPad( S32 pad )                  { mLeftHPad = pad; }
     void            setRightHPad( S32 pad )                 { mRightHPad = pad; }
 
@@ -239,15 +243,21 @@ public:
 
     void            setDisabledSelectedLabelColor( const LLUIColor& c )  { mDisabledSelectedLabelColor = c; }
 
-    void            setImageOverlay(const std::string& image_name, LLFontDX::HAlign alignment = LLFontDX::HCENTER, const LLColor4& color = LLColor4::white);
-    void            setImageOverlay(const LLUUID& image_id, LLFontDX::HAlign alignment = LLFontDX::HCENTER, const LLColor4& color = LLColor4::white);
-    LLPointer<LLUIImage> getImageOverlay() { return mImageOverlay; }
-    LLFontDX::HAlign getImageOverlayHAlign() const  { return mImageOverlayAlignment; }
+    void            setImageOverlay(const std::string& image_name, DXFont::HAlign alignment = DXFont::HCENTER, const LLColor4& color = LLColor4::white);
+    void            setImageOverlay(const LLUUID& image_id, DXFont::HAlign alignment = DXFont::HCENTER, const LLColor4& color = LLColor4::white);
+    LLPointer<DXUIImage> getImageOverlay() { return mImageOverlay; }
+    DXFont::HAlign getImageOverlayHAlign() const  { return mImageOverlayAlignment; }
 
     void            autoResize();   // resize with label of current btn state
     void            resize(const LLUIString& label); // resize with label input
     // [S24] for a button whose art is cleared and drawn elsewhere
     void setDrawFocusBorder(bool draw) { mDrawFocusBorder = draw; }
+    // [S24] "danger", "caution" or empty; only the drawn styles show it
+    void setRole(const std::string& role);
+    // [S24] a kvshape::EGlyph: the button is drawn as that shape instead of its pictures (0: none)
+    void setShapeGlyph(S32 glyph) { mShapeGlyph = glyph; }
+    // [S24] whether this button is drawn by kvbutton, and with what shape
+    bool classify(kvbutton::State& state) const;
     void            setLabel(const std::string& label);
     void            setLabel(const LLUIString& label);
     void            setLabel( const LLStringExplicit& label);
@@ -256,8 +266,8 @@ public:
     void            setLabelSelected(const LLStringExplicit& label);
     void            setDisabledLabelColor(const LLUIColor& c);
 
-    void            setFont(const LLFontDX* font);
-    const LLFontDX* getFont() const override { return mGLFont; }
+    void            setFont(const DXFont* font);
+    const DXFont* getFont() const override { return mGLFont; }
     const std::string& getText() const override { return getCurrentLabel().getString(); }
 
     S32             getLastDrawCharsCount() const { return mLastDrawCharsCount; }
@@ -271,14 +281,14 @@ public:
 
     void            setHoverGlowStrength(F32 strength) { mHoverGlowStrength = strength; }
 
-    void            setImageUnselected(LLPointer<LLUIImage> image);
-    void            setImageSelected(LLPointer<LLUIImage> image);
-    void            setImageHoverSelected(LLPointer<LLUIImage> image);
-    void            setImageHoverUnselected(LLPointer<LLUIImage> image);
-    void            setImageDisabled(LLPointer<LLUIImage> image);
-    void            setImageDisabledSelected(LLPointer<LLUIImage> image);
-    void            setImageFlash(LLPointer<LLUIImage> image);
-    void            setImagePressed(LLPointer<LLUIImage> image);
+    void            setImageUnselected(LLPointer<DXUIImage> image);
+    void            setImageSelected(LLPointer<DXUIImage> image);
+    void            setImageHoverSelected(LLPointer<DXUIImage> image);
+    void            setImageHoverUnselected(LLPointer<DXUIImage> image);
+    void            setImageDisabled(LLPointer<DXUIImage> image);
+    void            setImageDisabledSelected(LLPointer<DXUIImage> image);
+    void            setImageFlash(LLPointer<DXUIImage> image);
+    void            setImagePressed(LLPointer<DXUIImage> image);
 
     void            setCommitOnReturn(bool commit) { mCommitOnReturn = commit; }
     bool            getCommitOnReturn() const { return mCommitOnReturn; }
@@ -293,8 +303,8 @@ public:
 	void 		setAutoResize(bool auto_resize) { mAutoResize = auto_resize; }
 
 protected:
-	LLPointer<LLUIImage> getImageUnselected() const	{ return mImageUnselected; }
-	LLPointer<LLUIImage> getImageSelected() const	{ return mImageSelected; }
+	LLPointer<DXUIImage> getImageUnselected() const	{ return mImageUnselected; }
+	LLPointer<DXUIImage> getImageSelected() const	{ return mImageSelected; }
 	void getOverlayImageSize(S32& overlay_width, S32& overlay_height);
 
 	LLFrameTimer	mMouseDownTimer;
@@ -302,7 +312,7 @@ protected:
 	S32				mButtonFlashCount;
 	F32				mButtonFlashRate;
 
-	void			drawBorder(LLUIImage* imagep, const LLColor4& color, S32 size);
+	void			drawBorder(DXUIImage* imagep, const LLColor4& color, S32 size);
 	void			resetMouseDownTimer();
 
 	commit_signal_t* 			mMouseDownSignal;
@@ -315,38 +325,38 @@ protected:
 	S32							mHeldDownFrameDelay;	// frames, after which held-down callbacks get called
 	S32							mLastDrawCharsCount;
 
-	LLPointer<LLUIImage>		mImageOverlay;
-	LLFontDX::HAlign			mImageOverlayAlignment;
+	LLPointer<DXUIImage>		mImageOverlay;
+	DXFont::HAlign			mImageOverlayAlignment;
 	LLUIColor					mImageOverlayColor;
 	LLUIColor					mImageOverlaySelectedColor;
 	LLUIColor					mImageOverlayDisabledColor;
 
-	LLPointer<LLUIImage>		mImageUnselected;
+	LLPointer<DXUIImage>		mImageUnselected;
 	LLUIString					mUnselectedLabel;
 	LLUIColor					mUnselectedLabelColor;
 
-	LLPointer<LLUIImage>		mImageSelected;
+	LLPointer<DXUIImage>		mImageSelected;
 	LLUIString					mSelectedLabel;
 	LLUIColor					mSelectedLabelColor;
 
-	LLPointer<LLUIImage>		mImageHoverSelected;
+	LLPointer<DXUIImage>		mImageHoverSelected;
 
-	LLPointer<LLUIImage>		mImageHoverUnselected;
+	LLPointer<DXUIImage>		mImageHoverUnselected;
 
-	LLPointer<LLUIImage>		mImageDisabled;
+	LLPointer<DXUIImage>		mImageDisabled;
 	LLUIColor					mDisabledLabelColor;
 
-	LLPointer<LLUIImage>		mImageDisabledSelected;
+	LLPointer<DXUIImage>		mImageDisabledSelected;
 	LLUIString					mDisabledSelectedLabel;
 	LLUIColor					mDisabledSelectedLabelColor;
 
-	LLPointer<LLUIImage>		mImagePressed;
-	LLPointer<LLUIImage>		mImagePressedSelected;
+	LLPointer<DXUIImage>		mImagePressed;
+	LLPointer<DXUIImage>		mImagePressedSelected;
 
 	/* There are two ways an image can flash- by making changes in color according to flash_color attribute
 	   or by changing icon from current to the one specified in image_flash. Second way is used only if
 	   flash icon name is set in attributes(by default it isn't). First way is used otherwise. */
-	LLPointer<LLUIImage>		mImageFlash;
+	LLPointer<DXUIImage>		mImageFlash;
 
 	LLUIColor					mFlashBgColor;
 
@@ -362,7 +372,7 @@ protected:
     bool                        mUseFontColor;
 	bool						mFlashing;
 
-	LLFontDX::HAlign			mHAlign;
+	DXFont::HAlign			mHAlign;
 	S32							mLeftHPad;
 	S32							mRightHPad;
 	S32							mBottomVPad;	// under text label
@@ -383,6 +393,8 @@ protected:
 
 	F32							mHoverGlowStrength;
 	F32							mCurGlowStrength;
+	S32							mRole{ 0 };
+	S32							mShapeGlyph{ 0 };
 
 	bool						mCommitOnReturn;
     bool						mCommitOnCaptureLost;
@@ -396,8 +408,8 @@ protected:
 	bool						mHandleRightMouse;
 
 private:
-    const LLFontDX* mGLFont;
-    LLFontVertexBuffer          mFontBuffer;
+    const DXFont* mGLFont;
+    DXFontVertexBuffer          mFontBuffer;
 
 protected:
     virtual std::string _getSearchText() const override

@@ -536,7 +536,6 @@ Sind Sie sicher, dass Sie fortfahren wollen?
 Hinweis: Der Cache wird dabei gelöscht/geleert.</notification>
 	<notification name="ChangeConnectionPort">Die Port-Einstellungen werden nach einem Neustart von [APP_NAME] wirksam.</notification>
 	<notification name="ChangeDeferredDebugSetting">Die Debug-Einstellung tritt nach Neustart von [APP_NAME] in Kraft.</notification>
-	<notification name="ChangeSkin">Die neue Benutzeroberfläche wird nach einem Neustart von [APP_NAME] angezeigt.</notification>
 	<notification name="ChangeLanguage">Die Sprachänderung tritt nach Neustart von [APP_NAME] in Kraft.</notification>
 	<notification name="GoToAuctionPage">
 		Zur [SECOND_LIFE]-Webseite, um Auktionen anzuzeigen oder ein Gebot abzugeben?
@@ -3178,10 +3177,9 @@ Diese Parzelle in Besitz nehmen?
 „[LIST_NAME]“ enthält [MAP_SIZE] Einträge.
 
 Möchten Sie diese Liste wirklich löschen?
-<form name="form"><button name="DeleteList" text="Löschen" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="SaveUIHueProfileAs" label="UI-Farbtonprofil speichern">Aktuelle UI-Farbtonregler als Farbprofil speichern:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="RenameGesture" label="Geste umbenennen">Neuer Name der Geste:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="RenameLandmark" label="Landmarke umbenennen">Wählen Sie einen neuen Namen für [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="RenameItem" label="Ausgewähltes Objekt umbenennen">
 Wählen Sie einen neuen Namen für:
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="LoginCantRemoveCurUsername">Um den angemeldeten Benutzer zu vergessen, müssen Sie sich abmelden.<usetemplate name="okcancelbuttons" notext="Abbrechen" yestext="Bestätigen und abmelden" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /><button name="DeleteList" text="Löschen" /></form></notification><notification name="LoginCantRemoveCurUsername">Um den angemeldeten Benutzer zu vergessen, müssen Sie sich abmelden.<usetemplate name="okcancelbuttons" notext="Abbrechen" yestext="Bestätigen und abmelden" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 Es gibt Probleme beim Verbinden. Möglicherweise liegt ein Problem mit Ihrer Internetverbindung oder dem [SECOND_LIFE_GRID] vor.
 
 Überprüfen Sie Ihre Internetverbindung und versuchen Sie es in einigen Minuten erneut, oder klicken Sie auf „Hilfe“, um die [SUPPORT_SITE] anzuzeigen.
@@ -3433,4 +3431,7 @@ Ihr Ziel wurde auf dem Anmeldebildschirm eingetragen:
 Klicken Sie auf Anmelden, wenn Sie bereit sind.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Geste umbenennen">Neuer Gestenname:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="RenameLandmark" label="Landmarke umbenennen">Neuen Namen für [NAME] wählen<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="RenameItem" label="Ausgewähltes Objekt umbenennen">
+Neuen Namen wählen für:
+[NAME]
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification></notifications>

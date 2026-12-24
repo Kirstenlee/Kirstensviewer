@@ -96,7 +96,7 @@ private:
 	enable_signal_t*	mIsEnabledSignal;
 	enable_signal_t*	mIsRunningSignal;
 	enable_signal_t*	mIsStartingSignal;
-	LLPointer<LLUIImage>	mOriginalImageSelected,
+	LLPointer<DXUIImage>	mOriginalImageSelected,
 							mOriginalImageUnselected,
 							mOriginalImagePressed,
 							mOriginalImagePressedSelected;
@@ -238,6 +238,8 @@ public:
 	// [S24] the buttons as laid out, and a draw offset that slides the bar toward its edge (hidden: not drawn or clicked)
 	const std::list<LLToolBarButton*>& getButtons() const { return mButtons; }
 	void setSlide(S32 dx, S32 dy, bool hidden) { mSlideX = dx; mSlideY = dy; mSlideHidden = hidden; }
+	// [S24] glass dock: spaced buttons clear of the screen edge, with no skin backdrop
+	void setDock(bool dock);
 	LLCenterLayoutPanel * getCenterLayoutPanel() const { return mCenterPanel; } 
 
 	LLToolBarButton* createButton(const LLCommandId& id);
@@ -283,7 +285,8 @@ private:
 	const bool						mReadOnly;
 	const LLToolBarEnums::SideType	mSideType;
 	const bool						mWrap;
-	const S32						mPadLeft,
+	// [S24] not const: setDock() changes the spacing
+	S32								mPadLeft,
 									mPadRight,
 									mPadTop,
 									mPadBottom,
@@ -319,6 +322,8 @@ private:
 	LLToolBarButton*				mRightMouseTargetButton;
 
 	bool							mNeedsLayout;
+	bool							mDock{ false };
+	S32								mPlainTop{ 0 }, mPlainBottom{ 0 }, mPlainBetween{ 0 }, mPlainLeft{ 0 }, mPlainRight{ 0 };
 	bool							mModified;
 	S32								mSlideX{ 0 };
 	S32								mSlideY{ 0 };

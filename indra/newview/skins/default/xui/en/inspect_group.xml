@@ -27,7 +27,7 @@
      left="8"
      name="group_name"
      top="10"
-     text_color="White"
+     text_color="UiTextBright"
      translate="false"
      use_ellipses="true"
      width="175"
@@ -37,7 +37,7 @@
   <text
    follows="all"
    font="SansSerifSmall"
-   text_color="White"
+   text_color="UiTextBright"
    height="16"
    left="8"
    name="group_subtitle"
@@ -90,7 +90,7 @@ L$123 to join
    label="Leave"
    left="8"
    top="156"
-   name="leave_btn"
+   name="leave_btn" role="caution"
    width="103"
    commit_callback.function="InspectGroup.Leave"/>
   <button

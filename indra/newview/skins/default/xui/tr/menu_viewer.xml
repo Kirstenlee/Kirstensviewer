@@ -77,10 +77,8 @@
 			<menu_item_check label="Gün batımı" name="Sunset" />
 			<menu_item_check label="Gece yarısı" name="Midnight" />
 			<menu_item_check label="Ortak Ortam Kullan" name="Use Shared Environment" />
-			<menu_item_call label="Ortamlarım..." name="my_environs" />
-			<menu_item_call label="Kişisel Aydınlatma..." name="adjustment_tool" />
 			<menu_item_check label="Bulutları Duraklat" name="pause_clouds" />
-		<menu_item_check name="legacy noon" label="Öğle Vakti (Eski)" /><menu_item_check name="Switch to Shared after teleport" label="Işınlanınca Paylaşılan ortama geç" /></menu>
+		<menu_item_check name="legacy noon" label="Öğle Vakti (Eski)" /><menu_item_check name="Switch to Shared after teleport" label="Işınlanınca Paylaşılan ortama geç" /><menu_item_call name="kv_environment" label="Ortam..." /></menu>
 	<menu name="Zoom menu" label="Yakınlaştırma düzeyi"><menu_item_call name="Zoom Default" label="Varsayılan" /><menu_item_call name="Zoom In" label="Yakınlaştır" /><menu_item_call name="Zoom Out" label="Uzaklaştır" /></menu><menu_item_call name="LegacySearch" label="Eski Arama..." /><menu_item_call name="Capture 360" label="360 anlık görüntü" /><menu_item_call name="Linden Home" label="Linden Evim..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Sesi kapat/aç" /><menu name="TopBarMenu" label="Üst Çubuk"><menu_item_check name="TopBarShow" label="Gezinme ve Favoriler Çubuğunu Göster" /><menu_item_check name="TopBarDocked" label="Sabit çubuk" /><menu_item_check name="TopBarFloating" label="Yüzen cam çubuk" /><menu_item_check name="TopBarPill" label="Hap" /><menu_item_check name="TopBarFavorites" label="Favorileri çubukta göster" /><menu_item_check name="TopBarAnimate" label="Çubuk animasyonu" /><menu name="TopBarColour" label="Çubuk rengi"><menu_item_check name="TopBarColourAuto" label="Otomatik" /><menu_item_check name="TopBarColourAmber" label="Kehribar" /><menu_item_check name="TopBarColourGreen" label="Yeşil" /><menu_item_check name="TopBarColourMagenta" label="Macenta" /><menu_item_check name="TopBarColourMono" label="Tek renk" /></menu></menu></menu>
 	<menu label="İnşa Et" name="BuildTools">
 		<menu_item_check label="İnşa Et" name="Show Build Tools" />
@@ -331,13 +329,10 @@
 		<menu_item_call name="Reload Vertex Shader" label="Gölgelendiricileri Yeniden Oluştur" /><menu_item_check name="Render Avatar Cloth" label="Avatar Kumaşını İşle" /><menu_item_check name="Collect Font Vertex Buffers" label="Yazı Tipi Köşe Arabelleklerini Topla" /><menu_item_check name="Collect UI Image Vertex Buffers" label="Arayüz Görseli Köşe Arabelleklerini Topla" /><menu_item_call name="Shader Cache Clear" label="Gölgelendirici Önbelleğini Temizle" /><menu_item_call name="Bake BRDF LUT" label="BRDF LUT Hazırla" /></menu>
 		<menu label="Ağ" name="Network">
 			<menu_item_check label="Aracıyı Duraklat" name="AgentPause" />
-			<menu_item_call label="İleti Günlüğünü Etkinleştir" name="Enable Message Log" />
-			<menu_item_call label="İleti Günlüğünü Devre Dışı Bırak" name="Disable Message Log" />
 			<menu_item_check label="Nesnelerin Hızını İnterpole Edin" name="Velocity Interpolate Objects" />
 			<menu_item_check label="Nesne Konumlarını Ping İle İnterpole Edin" name="Ping Interpolate Object Positions" />
 			<menu_item_call label="Paket Bırakın" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="Komut Dosyalı Kameranın Dökümünü Al" name="Dump Scripted Camera" />
 		<menu label="Kaydedici" name="Recorder">
 			<menu_item_call label="Oynatmayı Başlat" name="Start Playback" />
 			<menu_item_call label="Oynatmayı Durdur" name="Stop Playback" />
@@ -348,7 +343,6 @@
 		<menu label="Dünya" name="DevelopWorld">
 			<menu_item_check label="Sim Güneşi Geçersiz Kıl" name="Sim Sun Override" />
 			<menu_item_check label="Sabit Hava Durumu" name="Fixed Weather" />
-			<menu_item_call label="Bölge Nesne Önbelleğinin Dökümünü Al" name="Dump Region Object Cache" />
 		<menu_item_check name="Stats Recorder File" label="İstatistikleri Dosyaya Kaydet" /><menu_item_check name="Interest List: 360 Mode" label="İlgi Listeleri 360 Modu" /><menu_item_call name="Reset Interest Lists" label="İlgi Listelerini Sıfırla" /></menu>
 		<menu label="KA" name="UI">
 			<menu_item_call label="Ortam Tarayıcı" name="Media Browser" />
@@ -358,13 +352,8 @@
 			<menu_item_call label="Odaklayıcı Tutucunun Dökümünü Al" name="Dump Focus Holder" />
 			<menu_item_call label="Seçilen Nesne Bilgisini Yazdır" name="Print Selected Object Info" />
 			<menu_item_call label="Aracı Bilgisini Yazdır" name="Print Agent Info" />
-			<menu_item_check label="SelectMgr İçin Hata Ayıklama" name="Debug SelectMgr" />
-			<menu_item_check label="Tıklamalar İçin Hata Ayıklama" name="Debug Clicks" />
 			<menu_item_check label="Görünümler için Hata Ayıklama" name="Debug Views" />
 			<menu_item_check label="Ad Araç İpuçları İçin Hata Ayıklama" name="Debug Name Tooltips" />
-			<menu_item_check label="Fare Etkinlikleri İçin Hata Ayıklama" name="Debug Mouse Events" />
-			<menu_item_check label="Anahtarlar İçin Hata Ayıklama" name="Debug Keys" />
-			<menu_item_check label="WindowProc İçin Hata Ayıklama" name="Debug WindowProc" />
 		<menu_item_call name="Inventory Thumbnails Helper" label="Envanter Küçük Resim Yardımcısı" /><menu_item_call name="Dump Fonts" label="Yazı Tiplerini Dök" /><menu_item_call name="Dump Font Textures" label="Yazı Tipi Dokularını Dök" /><menu_item_check name="Debug Unicode" label="Unicode Hata Ayıklama" /><menu_item_check name="Debug Camera Controls" label="Kamera Denetimlerinde Hata Ayıklama" /></menu>
 		<menu label="XUI" name="XUI">
 			<menu_item_call label="Renk Ayarlarını Tekrar Yükle" name="Reload Color Settings" />
@@ -407,7 +396,6 @@
 			<menu_item_check label="Düşük Grafik Özellikli Avatar Kapsamını Göster" name="Show Impostor Extents" />
 			<menu_item_call label="Aksesuarların Dökümünü Al" name="Dump Attachments" />
 			<menu_item_call label="Avatar Dokuları İçin Hata Ayıklama" name="Debug Avatar Textures" />
-			<menu_item_call label="Yerel Dokuların Dökümünü Al" name="Dump Local Textures" />
 		<menu_item_check name="Debug Character Rez State" label="Karakter Oluşma Durumunda Hata Ayıkla" /></menu>
 		<menu_item_check label="HTTP Dokuları" name="HTTP Textures" />
 		<menu_item_call label="Görüntüleri Sıkıştır" name="Compress Images" />

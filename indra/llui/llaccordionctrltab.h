@@ -34,7 +34,7 @@
 #include "llstyle.h"
 
 class LLUICtrlFactory;
-class LLUIImage;
+class DXUIImage;
 class LLButton;
 class LLTextBox;
 class LLScrollbar;
@@ -67,13 +67,13 @@ public:
 								min_height;
 
 		// Overlay images (arrows on the left)
-		Mandatory<LLUIImage*>	header_expand_img,
+		Mandatory<DXUIImage*>	header_expand_img,
 								header_expand_img_pressed,
 								header_collapse_img,
 								header_collapse_img_pressed;
 
 		// Background images for the accordion tabs
-		Mandatory<LLUIImage*>	header_image,
+		Mandatory<DXUIImage*>	header_image,
 								header_image_over,
 								header_image_pressed,
 								header_image_focused;

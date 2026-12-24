@@ -33,7 +33,7 @@
 #include "lloctree.h"
 #include "llpointer.h"
 #include "llrefcount.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "DXTypes.h"
 #include "dxdrawpool.h"
 #include "llface.h"
@@ -78,7 +78,7 @@ public:
     LLColor4U getDebugColor() const;
 
     LLDrawInfo(U16 start, U16 end, U32 count, U32 offset,
-                LLViewerTexture* image, LLVertexBuffer* buffer,
+                LLViewerTexture* image, DXVertexBuffer* buffer,
                 bool fullbright = false, U8 bump = 0);
 
 
@@ -87,7 +87,7 @@ public:
     // return mSkinHash->mHash, or 0 if mSkinHash is null
     U64 getSkinHash();
 
-    LLPointer<LLVertexBuffer> mVertexBuffer;
+    LLPointer<DXVertexBuffer> mVertexBuffer;
     U16 mStart = 0;
     U16 mEnd = 0;
     U32 mCount = 0;
@@ -125,8 +125,8 @@ public:
     F32  mEnvIntensity = 0.f;
     F32  mAlphaMaskCutoff = 0.5f;
 
-    LLRender::eBlendFactor mBlendFuncSrc = LLRender::BF_SOURCE_ALPHA;
-    LLRender::eBlendFactor  mBlendFuncDst = LLRender::BF_ONE_MINUS_SOURCE_ALPHA;
+    DXRender::eBlendFactor mBlendFuncSrc = DXRender::BF_SOURCE_ALPHA;
+    DXRender::eBlendFactor  mBlendFuncDst = DXRender::BF_ONE_MINUS_SOURCE_ALPHA;
     U8   mDiffuseAlphaMode = 0;
     U8   mBump = 0;
     U8   mShiny = 0;
@@ -138,6 +138,10 @@ public:
     bool mAlphaFaceSorted = false;
     bool mAlphaSortDepthValid = false;
     F32 mAlphaSortDepth = 0.f;
+    // particle batches have no mDXFaces: their agent-space bounds, for ordering against alpha faces
+    bool mHasParticleBounds = false;
+    LLVector3 mParticleMin;
+    LLVector3 mParticleMax;
 
     struct CompareTexture
     {
@@ -218,7 +222,7 @@ public:
     typedef std::vector<LLPointer<LLSpatialBridge> > bridge_list_t;
     typedef std::vector<LLPointer<LLDrawInfo> > drawmap_elem_t;
     typedef std::unordered_map<U32, drawmap_elem_t > draw_map_t;
-    typedef std::vector<LLPointer<LLVertexBuffer> > buffer_list_t;
+    typedef std::vector<LLPointer<DXVertexBuffer> > buffer_list_t;
     typedef std::unordered_map<LLFace*, buffer_list_t> buffer_texture_map_t;
     typedef std::unordered_map<U32, buffer_texture_map_t> buffer_map_t;
 
@@ -227,14 +231,6 @@ public:
         bool operator()(const LLSpatialGroup* const& lhs, const LLSpatialGroup* const& rhs)
         {
             return lhs->mDistance > rhs->mDistance;
-        }
-    };
-
-    struct CompareUpdateUrgency
-    {
-        bool operator()(const LLPointer<LLSpatialGroup> lhs, const LLPointer<LLSpatialGroup> rhs)
-        {
-            return lhs->getUpdateUrgency() > rhs->getUpdateUrgency();
         }
     };
 
@@ -277,23 +273,17 @@ public:
     bool isHUDGroup() const;
 
     void clearDrawMap();
-    void validate();
-    void validateDrawMap();
-
-    void setState(U32 state, S32 mode);
-    void clearState(U32 state, S32 mode);
     void clearState(U32 state)     {mState &= ~state;}
 
     LLSpatialGroup* getParent();
 
     bool addObject(LLDrawable *drawablep);
     bool removeObject(LLDrawable *drawablep, bool from_octree = false);
-    bool updateInGroup(LLDrawable *drawablep, bool immediate = false); // Update position if it's in the group
+    bool updateInGroup(LLDrawable *drawablep); // Update position if it's in the group
     void expandExtents(const LLVector4a* addingExtents, const LLXformMatrix& currentTransform);
     void shift(const LLVector4a &offset);
 
     void updateDistance(LLCamera& camera);
-    F32 getUpdateUrgency() const;
     bool changeLOD();
     void rebuildGeom();
     void rebuildMesh();
@@ -301,8 +291,6 @@ public:
     void setState(U32 state)       {mState |= state;}
     void dirtyGeom() { setState(GEOM_DIRTY); }
     void dirtyMesh() { setState(MESH_DIRTY); }
-
-    void drawObjectBox(LLColor4 col);
 
     LLDrawable* lineSegmentIntersect(const LLVector4a& start, const LLVector4a& end,
         bool pick_transparent,
@@ -341,16 +329,16 @@ protected:
     virtual ~LLSpatialGroup();
 
 public:
-    LLPointer<LLVertexBuffer> mVertexBuffer;
+    LLPointer<DXVertexBuffer> mVertexBuffer;
     draw_map_t mDrawMap;
 
     bridge_list_t mBridgeList;
     buffer_map_t mBufferMap; //used by volume buffers to attempt to reuse vertex buffers
 
     F32 mObjectBoxSize; //cached mObjectBounds[1].getLength3()
-    U32 mGeometryBytes; //used by volumes to track how many bytes of geometry data are in this node
     F32 mSurfaceArea; //used by volumes to track estimated surface area of geometry in this node
     F32 mBuilt;
+    U8 mAllocRetries = 0; // consecutive rebuilds that failed to allocate a vertex buffer
 
     F32 mDistance;
     F32 mDepth;
@@ -359,6 +347,7 @@ public:
 
     F32 mPixelArea;
     F32 mRadius;
+
 
     //used by LLVOAVatar to set render order in alpha draw pool to preserve legacy render order behavior
     LLVOAvatar* mAvatarp = nullptr;
@@ -385,7 +374,7 @@ public:
     virtual ~LLSpatialPartition();
 
     LLSpatialGroup *put(LLDrawable *drawablep, bool was_visible = false);
-    bool remove(LLDrawable *drawablep, LLSpatialGroup *curp);
+    void remove(LLDrawable *drawablep, LLSpatialGroup *curp);
 
     LLDrawable* lineSegmentIntersect(const LLVector4a& start, const LLVector4a& end,
                                      bool pick_transparent,
@@ -413,11 +402,9 @@ public:
     virtual void rebuildGeom(LLSpatialGroup* group);
     virtual void rebuildMesh(LLSpatialGroup* group);
 
-    bool visibleObjectsInFrustum(LLCamera& camera);
     /*virtual*/ S32 cull(LLCamera &camera, bool do_occlusion=false); // Cull on arbitrary frustum
-    S32 cull(LLCamera &camera, std::vector<LLDrawable *>* results, bool for_select); // Cull on arbitrary frustum
+    void cull(LLCamera &camera, std::vector<LLDrawable *>* results); // Cull on arbitrary frustum
 
-    bool isVisible(const LLVector3& v);
     bool isHUDPartition() ;
 
     LLSpatialBridge* asBridge() { return mBridge; }
@@ -425,8 +412,6 @@ public:
 
     void renderPhysicsShapes(bool depth_only);
     void renderDebug();
-    void renderIntersectingBBoxes(LLCamera* camera);
-    void restoreDX();
 
     bool getVisibleExtents(LLCamera& camera, LLVector3& visMin, LLVector3& visMax);
 
@@ -543,19 +528,18 @@ public:
     void pushBridge(LLSpatialBridge* bridge);
     void pushDrawInfo(U32 type, LLDrawInfo* draw_info);
 
-    U32 getVisibleGroupsSize()      { return mVisibleGroupsSize; }
     U32 getAlphaGroupsSize()        { return mAlphaGroupsSize; }
     U32 getRiggedAlphaGroupsSize() { return mRiggedAlphaGroupsSize; }
     U32 getDrawableGroupsSize()     { return mDrawableGroupsSize; }
     U32 getVisibleListSize()        { return mVisibleListSize; }
     U32 getVisibleBridgeSize()      { return mVisibleBridgeSize; }
-    U32 getRenderMapSize(U32 type)  { return mRenderMapSize[type]; }
 
     void assertDrawMapsEmpty();
 
 private:
 
     template <class T, class V> void pushBack(T &head, U32& count, V* val);
+    template <class T> void pushResult(std::vector<T*>& list, U32& size, U32& allocated, T**& end, T* val);
 
     U32                 mVisibleGroupsSize;
     U32                 mAlphaGroupsSize;

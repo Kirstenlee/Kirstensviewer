@@ -35,7 +35,7 @@
 #include "llbox.h"
 #include "message.h"
 #include "llview.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llui.h"
 
 // newview headers
@@ -67,7 +67,6 @@ const S32 SLOP_DIST_SQ = 4;
 bool gGrabBtnVertical = false;
 bool gGrabBtnSpin = false;
 LLTool* gGrabTransientTool = NULL;
-extern bool gDebugClicks;
 
 //
 // Methods
@@ -128,20 +127,12 @@ void LLToolGrabBase::handleDeselect()
 
 bool LLToolGrabBase::handleDoubleClick(S32 x, S32 y, MASK mask)
 {
-    if (gDebugClicks)
-    {
-        LL_INFOS() << "LLToolGrab handleDoubleClick (becoming mouseDown)" << LL_ENDL;
-    }
-
+    // [S24] log-only code removed: LL_INFOS is compiled out.
     return false;
 }
 
 bool LLToolGrabBase::handleMouseDown(S32 x, S32 y, MASK mask)
 {
-    if (gDebugClicks)
-    {
-        LL_INFOS() << "LLToolGrab handleMouseDown" << LL_ENDL;
-    }
 
     LLTool::handleMouseDown(x, y, mask);
 
@@ -202,11 +193,6 @@ bool LLToolGrabBase::handleObjectHit(const LLPickInfo& info)
 {
     mGrabPick = info;
     LLViewerObject* objectp = mGrabPick.getObject();
-
-    if (gDebugClicks)
-    {
-        LL_INFOS() << "LLToolGrab handleObjectHit " << info.mMousePt.mX << "," << info.mMousePt.mY << LL_ENDL;
-    }
 
     if (NULL == objectp) // unexpected
     {

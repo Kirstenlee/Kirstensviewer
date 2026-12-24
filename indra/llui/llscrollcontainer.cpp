@@ -29,7 +29,7 @@
 
 #include "llscrollcontainer.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 #include "llcontainerview.h"
 #include "lllocalcliprect.h"
 // #include "llfolderview.h"
@@ -42,7 +42,7 @@
 #include "llframetimer.h"
 #include "lluictrlfactory.h"
 #include "llpanel.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 
 ///----------------------------------------------------------------------------
 /// Local function declarations, constants, enums, and typedefs
@@ -516,7 +516,7 @@ void LLScrollContainer::draw()
         {
             F32 alpha = getCurrentTransparency();
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(mInnerRect, mBackgroundColor.get() % alpha);
         }
 

@@ -543,7 +543,7 @@ Maximum animation length is [MAX_LENGTH] seconds.
      height="72"
      word_wrap="true"
      top_pad="5"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      follows="top|left"
      layout="topleft"
      left="70"
@@ -559,7 +559,7 @@ We recommend BVH files exported from Poser 4.
      label="Upload (L$[AMOUNT])"
      layout="topleft"
      left="10"
-     name="ok_btn"
+     name="ok_btn" role="caution"
      width="128" />
     <button
     	top="580"

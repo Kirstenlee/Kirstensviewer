@@ -29,6 +29,7 @@
 
 // A ViewerRegion is a class that contains a bunch of objects and surfaces
 // that are in to a particular region.
+#include <deque>
 #include <string>
 #include <boost/signals2.hpp>
 
@@ -195,7 +196,6 @@ public:
 
     // Center is at the height of the water table.
     const LLVector3d &getCenterGlobal() const;
-    LLVector3 getCenterAgent() const;
 
     void setRegionNameAndZone(const std::string& name_and_zone);
     const std::string& getName() const              { return mName; }
@@ -265,10 +265,6 @@ public:
 
     void updateNetStats();
 
-    U32 getPacketsLost() const;
-
-    S32 getHttpResponderID() const;
-
     // Get/set named capability URLs for this region.
     void setSeedCapability(const std::string& url);
     S32 getNumSeedCapRetries();
@@ -287,7 +283,6 @@ public:
     void setCapabilitiesError();
     boost::signals2::connection setCapabilitiesReceivedCallback(const caps_received_signal_t::slot_type& cb);
 
-    static bool isSpecialCapabilityName(std::string_view name);
     void logActiveCapabilities() const;
 
     // Utilities to post and get via
@@ -371,7 +366,6 @@ public:
 
     // handle a full update message
     eCacheUpdateResult cacheFullUpdate(LLDataPackerBinaryBuffer &dp, U32 flags);
-    eCacheUpdateResult cacheFullUpdate(LLViewerObject* objectp, LLDataPackerBinaryBuffer &dp, U32 flags);
 
     void cacheFullUpdateGLTFOverride(const LLGLTFOverrideCacheEntry &override_data);
 
@@ -385,8 +379,6 @@ public:
     //update object cache if the object receives a full-update or terse update
     LLViewerObject* updateCacheEntry(U32 local_id, LLViewerObject* objectp);
     void findOrphans(U32 parent_id);
-    void clearCachedVisibleObjects();
-    void dumpCache  ();
     void clearVOCacheFromMemory();
 
     void unpackRegionHandshake();
@@ -420,7 +412,6 @@ public:
     void removeFromCreatedList(U32 local_id);
     void addToCreatedList(U32 local_id);
 
-    bool isPaused() const {return mPaused;}
     S32  getLastUpdate() const {return mLastUpdate;}
 
     std::string getSimHostName();
@@ -435,11 +426,10 @@ public:
 private:
     void addToVOCacheTree(LLVOCacheEntry* entry);
     LLViewerObject* addNewObject(LLVOCacheEntry* entry);
-    void killObject(LLVOCacheEntry* entry, std::vector<LLDrawable*>& delete_list); //adds entry into list if it is safe to move into cache
     void removeFromVOCacheTree(LLVOCacheEntry* entry);
     void killCacheEntry(LLVOCacheEntry* entry, bool for_rendering = false); //physically delete the cache entry
     void createVisibleObjects(F32 max_time);
-    void updateVisibleEntries(F32 max_time); //update visible entries
+    void updateVisibleEntries(); //update visible entries
 
     void addCacheMiss(U32 id, LLViewerRegion::eCacheMissType miss_type);
     void decodeBoundingInfo(LLVOCacheEntry* entry);
@@ -535,12 +525,6 @@ public:
     U32Bits mBitsIn,
             mLastBitsIn;
     U32     mLastPacketsIn;
-    U32     mPacketsOut;
-    U32     mLastPacketsOut;
-    S32     mPacketsLost;
-    S32     mLastPacketsLost;
-    U32Milliseconds     mPingDelay;
-    F32     mDeltaTime;             // Time since last measurement of lastPackets, Bits, etc
 
     U64     mRegionFlags;           // includes damage flags
     U64     mRegionProtocols;       // protocols supported by this region
@@ -569,7 +553,6 @@ public:
     bool    mSimulatorFeaturesReceived;
     bool    mReleaseNotesRequested;
     bool    mDead;  //if true, this region is in the process of deleting.
-    bool    mPaused; //pause processing the objects in the region
 
     typedef enum
     {
@@ -602,8 +585,8 @@ public:
 
     LLSD mSimulatorFeatures;
 
-    typedef std::map<U32, LLPointer<LLVOCacheEntry> >      vocache_entry_map_t;
-    static vocache_entry_map_t sRegionCacheCleanup;
+    typedef std::deque<LLPointer<LLVOCacheEntry> > vocache_entry_cleanup_t;
+    static vocache_entry_cleanup_t sRegionCacheCleanup;
 
     // the materials capability throttle
     LLFrameTimer mMaterialsCapThrottleTimer;

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="script search" title="SCRIPT DOORZOEKEN"><button name="replace_btn" label="Vervangen" label_selected="Vervangen" /><text name="txt2">Vervangen</text><button name="search_btn" label="Zoeken" label_selected="Zoeken" /><text name="txt">Zoeken</text><check_box name="case_text" label="Niet hoofdlettergevoelig" /><button name="replace_all_btn" label="Alles verv." label_selected="Alles verv." /></floater>

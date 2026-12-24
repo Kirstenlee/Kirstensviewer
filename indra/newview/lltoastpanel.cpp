@@ -202,7 +202,7 @@ bool LLCheckBoxToastPanel::setCheckBox(const std::string& check_title,
         return false;
     }
 
-    const LLFontDX* font = mCheck->getFont();
+    const DXFont* font = mCheck->getFont();
     const S32 LINE_HEIGHT = font->getLineHeight();
 
     std::vector<std::string> lines;

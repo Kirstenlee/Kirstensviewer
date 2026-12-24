@@ -365,7 +365,6 @@ class LLMessageSystem : public LLMessageSenderInterface
     LLReliablePacketParams      mReliablePacketParams;
 
     // Set this flag to true when you want *very* verbose logs.
-    std::atomic<bool>           mVerboseLog;  // S24 : read on the UDP thread
 
     F32                         mMessageFileVersionNumber;
 
@@ -746,7 +745,6 @@ public:
     bool generateDigestForWindow(char* digest, const S32 window) const;
     bool isMatchingDigestForWindow(const char* digest, const S32 window) const;
 
-    void    showCircuitInfo();
     void getCircuitInfo(LLSD& info) const;
 
     U32 getOurCircuitCode();
@@ -831,8 +829,6 @@ public:
 
     U32     getListenPort( void ) const;
 
-    void startLogging();                    // start verbose  logging
-    void stopLogging();                     // flush and close file
     void summarizeLogs(std::ostream& str);  // log statistics
 
     S32     getReceiveSize() const;

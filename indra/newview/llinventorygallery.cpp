@@ -3166,13 +3166,13 @@ void LLInventoryGalleryItem::setWorn(bool value)
     updateNameText();
 }
 
-LLFontDX* LLInventoryGalleryItem::getTextFont()
+DXFont* LLInventoryGalleryItem::getTextFont()
 {
     if(mWorn)
     {
-        return LLFontDX::getFontSansSerifSmallBold();
+        return DXFont::getFontSansSerifSmallBold();
     }
-    return mIsLink ? LLFontDX::getFontSansSerifSmallItalic() : LLFontDX::getFontSansSerifSmall();
+    return mIsLink ? DXFont::getFontSansSerifSmallItalic() : DXFont::getFontSansSerifSmall();
 }
 
 void LLInventoryGalleryItem::updateNameText()

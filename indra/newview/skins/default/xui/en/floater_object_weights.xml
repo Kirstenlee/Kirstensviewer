@@ -35,7 +35,7 @@
      layout="topleft"
      left="10"
      name="selected_text"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      top="10"
      value="SELECTED"
      width="180" />
@@ -94,7 +94,7 @@
      layout="topleft"
      left="10"
      name="weights_of_selected_text"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      top_pad="10"
      value="WEIGHTS OF SELECTED"
      width="180" />
@@ -223,7 +223,7 @@
      layout="topleft"
      left="10"
      name="land_impacts_text"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      top_pad="10"
      value="LAND IMPACTS"
      width="180" />
@@ -343,7 +343,7 @@
      layout="topleft"
      left="10"
      name="rendering_info_text"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      top_pad="10"
      value="RENDERING INFO"
      width="180" />
@@ -445,7 +445,7 @@
      layout="topleft"
      left="10"
      name="lod_triangles_text"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      top_pad="10"
      value="LOD TRIANGLES"
      width="180" />

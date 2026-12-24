@@ -28,7 +28,7 @@
 #define LL_LLAVATARJOINTMESH_H
 
 #include "llavatarjoint.h"
-#include "lldxtexture.h"
+#include "DXTextureBase.h"
 #include "llpolymesh.h"
 #include "v4color.h"
 

@@ -5428,7 +5428,7 @@ Essayez avec le chemin d'accès à l'éditeur entre guillemets doubles
 	</string>
 	<string name="Command_Destinations_Label">Destinations</string>
 	<string name="Command_Environments_Label">
-		Mes environnements
+		Environnement
 	</string>
 	<string name="Command_Facebook_Label">
 		Facebook
@@ -5524,7 +5524,7 @@ Essayez avec le chemin d'accès à l'éditeur entre guillemets doubles
 		Destinations intéressantes
 	</string>
 	<string name="Command_Environments_Tooltip">
-		Mes environnements
+		Environnement
 	</string>
 	<string name="Command_Facebook_Tooltip">
 		Publier sur Facebook

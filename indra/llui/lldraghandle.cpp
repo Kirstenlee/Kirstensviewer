@@ -37,7 +37,7 @@
 #include "llmenugl.h"
 #include "lltextbox.h"
 #include "llcontrol.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llwindow.h"
 #include "llfocusmgr.h"
 #include "lluictrlfactory.h"
@@ -106,7 +106,7 @@ void LLDragHandleTop::setTitle(const std::string& title)
 		params.initial_value(trimmed_title);
         params.font(mFont);
 		params.follows.flags(FOLLOWS_TOP | FOLLOWS_LEFT | FOLLOWS_RIGHT);
-        params.font_shadow(LLFontDX::NO_SHADOW);
+        params.font_shadow(DXFont::NO_SHADOW);
 		params.use_ellipses = true;
 		params.parse_urls = false; //cancel URL replacement in floater title
 		mTitleBox = LLUICtrlFactory::create<LLTextBox> (params);
@@ -241,7 +241,7 @@ void LLDragHandleTop::reshapeTitleBox()
 	{
 		return;
 	}
-	const LLFontDX* font = LLFontDX::getFontSansSerif();
+	const DXFont* font = DXFont::getFontSansSerif();
 	S32 title_width = getRect().getWidth();
 	title_width -= LEFT_PAD + 2 * BORDER_PAD + getButtonsRect().getWidth();
 	S32 title_height = font->getLineHeight();

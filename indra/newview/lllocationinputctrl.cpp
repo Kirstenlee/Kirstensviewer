@@ -934,7 +934,7 @@ void LLLocationInputCtrl::refreshMaturityButton()
 		return;
 
 	bool button_visible = true;
-	LLPointer<LLUIImage> rating_image = NULL;
+	LLPointer<DXUIImage> rating_image = NULL;
 	std::string rating_tooltip;
 
 	U8 sim_access = region->getSimAccess();
@@ -975,7 +975,7 @@ void LLLocationInputCtrl::refreshMaturityButton()
 
 void LLLocationInputCtrl::positionMaturityButton()
 {
-	const LLFontDX* font = mTextEntry->getFont();
+	const DXFont* font = mTextEntry->getFont();
 	if (!font)
 		return;
 
@@ -1049,7 +1049,7 @@ void LLLocationInputCtrl::enableAddLandmarkButton(bool val)
 {
 	// We don't want to disable the button because it should be click able at any time, 
 	// instead switch images.
-	LLUIImage* img = val ? mLandmarkImageOn : mLandmarkImageOff;
+	DXUIImage* img = val ? mLandmarkImageOn : mLandmarkImageOff;
 	if(img)
 	{
 		mAddLandmarkBtn->setImageUnselected(img);

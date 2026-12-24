@@ -22,6 +22,31 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from lldrawpoolwater.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2002&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 extern bool gCubeSnapshot;
@@ -36,8 +61,7 @@ extern bool gCubeSnapshot;
 #include "llviewershadermgr.h"
 #include "llenvironment.h"
 #include "llsettingswater.h"
-#include "llrender.h"
-#include "pipeline.h"
+#include "DXRender.h"
 #include "dxpipeline.h"
 #include "llviewercamera.h"
 #include "llviewercontrol.h"
@@ -49,7 +73,6 @@ LLTrace::BlockTimerStatHandle FTM_RENDER_WATER_OPAQUE("Water Opaque");
 bool LLDrawPoolWater::sSkipScreenCopy = false;
 bool LLDrawPoolWater::sNeedsReflectionUpdate = true;
 bool LLDrawPoolWater::sNeedsDistortionUpdate = true;
-F32 LLDrawPoolWater::sWaterFogEnd = 0.f;
 
 LLDrawPoolWater::LLDrawPoolWater() : LLFacePool(POOL_WATER)
 {
@@ -169,14 +192,14 @@ void DXDrawPoolWater::beginPostDeferredPass(LLDrawPoolWater& pool, S32 pass)
         dst.bindTarget();
         gCopyDepthProgram.bind();
 
-        S32 diff_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DIFFUSE_MAP);
-        S32 depth_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DEFERRED_DEPTH);
+        S32 diff_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DIFFUSE_MAP);
+        S32 depth_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DEFERRED_DEPTH);
 
         gDX.getTexUnit(diff_map)->bind(&src);
         gDX.getTexUnit(depth_map)->bind(&depth_src, true);
 
         gPipeline.mScreenTriangleVB->setBuffer();
-        gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         dst.flush();
     }
@@ -224,7 +247,7 @@ void DXDrawPoolWater::renderPostDeferred(LLDrawPoolWater& pool, S32 pass)
         light_diffuse *= (1.5f + (6.f * ground_proj_sq));
     }
 
-    LLTexUnit::eTextureFilterOptions filter_mode = has_normal_mips ? LLTexUnit::TFO_ANISOTROPIC : LLTexUnit::TFO_POINT;
+    DXTexUnit::eTextureFilterOptions filter_mode = has_normal_mips ? DXTexUnit::TFO_ANISOTROPIC : DXTexUnit::TFO_POINT;
 
     static LLCachedControl<F32> water_wave_speed(gSavedSettings, "RenderWaterWaveSpeed", 1.0f);
     static LLCachedControl<F32> water_wind_influence(gSavedSettings, "RenderWaterWindInfluence", 0.0f);
@@ -295,7 +318,7 @@ void DXDrawPoolWater::renderPostDeferred(LLDrawPoolWater& pool, S32 pass)
     }
 
     F32           phase_time = (F32) LLFrameTimer::getElapsedSeconds() * 0.5f * llmax(0.0f, (F32)water_wave_speed) * wind_speed_scale;
-    LLHLSLShader *shader     = nullptr;
+    DXShaderProgram *shader     = nullptr;
 
     // select shader (Geenz 2025-02-11): one pass now, void/region water
     // share the same shader.
@@ -337,17 +360,17 @@ void DXDrawPoolWater::renderPostDeferred(LLDrawPoolWater& pool, S32 pass)
         tex_b->setFilteringOption(filter_mode);
     }
 
-    // Both go through the LLHLSLShader::bindTexture(S32, DXRenderTarget*, ...)
-    // overload; see llhlslshader.cpp.
-    shader->bindTexture(LLShaderMgr::WATER_EXCLUSIONTEX, &gPipeline.mWaterExclusionMask);
+    // Both go through the DXShaderProgram::bindTexture(S32, DXRenderTarget*, ...)
+    // overload; see DXShaderProgram.cpp.
+    shader->bindTexture(DXShaderLibrary::WATER_EXCLUSIONTEX, &gPipeline.mWaterExclusionMask);
 
-    shader->uniform1f(LLShaderMgr::BLEND_FACTOR, blend_factor);
+    shader->uniform1f(DXShaderLibrary::BLEND_FACTOR, blend_factor);
 
     static LLCachedControl<F32> water_underwater_fog_mult_setting(gSavedSettings, "RenderWaterUnderwaterFogMult", 1.0f);
     F32 fog_mult = underwater ? llclamp((F32)water_underwater_fog_mult_setting, 0.1f, 5.0f) : 1.0f;
     F32 fog_density = pwater->getModifiedWaterFogDensity(underwater) * fog_mult;
 
-    shader->bindTexture(LLShaderMgr::WATER_SCREENTEX, &gPipeline.mWaterDis);
+    shader->bindTexture(DXShaderLibrary::WATER_SCREENTEX, &gPipeline.mWaterDis);
 
     // cube captures skip refraction: the screen copy is the main view, not what the cube sees
     static LLStaticHashedString sProbeCapture("probe_capture");
@@ -360,11 +383,11 @@ void DXDrawPoolWater::renderPostDeferred(LLDrawPoolWater& pool, S32 pass)
 
     F32 water_height = environment.getWaterHeight();
     F32 camera_height = LLViewerCamera::getInstance()->getOrigin().mV[2];
-    shader->uniform1f(LLShaderMgr::WATER_WATERHEIGHT, camera_height - water_height);
-    shader->uniform1f(LLShaderMgr::WATER_TIME, phase_time);
-    shader->uniform3fv(LLShaderMgr::WATER_EYEVEC, 1, LLViewerCamera::getInstance()->getOrigin().mV);
+    shader->uniform1f(DXShaderLibrary::WATER_WATERHEIGHT, camera_height - water_height);
+    shader->uniform1f(DXShaderLibrary::WATER_TIME, phase_time);
+    shader->uniform3fv(DXShaderLibrary::WATER_EYEVEC, 1, LLViewerCamera::getInstance()->getOrigin().mV);
 
-    shader->uniform3fv(LLShaderMgr::WATER_SPECULAR, 1, light_diffuse.mV);
+    shader->uniform3fv(DXShaderLibrary::WATER_SPECULAR, 1, light_diffuse.mV);
 
     LLVector2 wave1_dir = pwater->getWave1Dir();
     LLVector2 wave2_dir = pwater->getWave2Dir();
@@ -379,25 +402,25 @@ void DXDrawPoolWater::renderPostDeferred(LLDrawPoolWater& pool, S32 pass)
         wave1_dir = wave1_dir + (wind_dir  - wave1_dir) * wind_influence;
         wave2_dir = wave2_dir + (wind_dir2 - wave2_dir) * wind_influence;
     }
-    shader->uniform2fv(LLShaderMgr::WATER_WAVE_DIR1, 1, wave1_dir.mV);
-    shader->uniform2fv(LLShaderMgr::WATER_WAVE_DIR2, 1, wave2_dir.mV);
+    shader->uniform2fv(DXShaderLibrary::WATER_WAVE_DIR1, 1, wave1_dir.mV);
+    shader->uniform2fv(DXShaderLibrary::WATER_WAVE_DIR2, 1, wave2_dir.mV);
 
-    shader->uniform3fv(LLShaderMgr::WATER_LIGHT_DIR, 1, light_dir.mV);
+    shader->uniform3fv(DXShaderLibrary::WATER_LIGHT_DIR, 1, light_dir.mV);
 
-    shader->uniform3fv(LLShaderMgr::WATER_NORM_SCALE, 1, pwater->getNormalScale().mV);
-    shader->uniform1f(LLShaderMgr::WATER_FRESNEL_SCALE, pwater->getFresnelScale());
-    shader->uniform1f(LLShaderMgr::WATER_FRESNEL_OFFSET, pwater->getFresnelOffset());
-    shader->uniform1f(LLShaderMgr::WATER_BLUR_MULTIPLIER, fmaxf(0, pwater->getBlurMultiplier()) * 2);
+    shader->uniform3fv(DXShaderLibrary::WATER_NORM_SCALE, 1, pwater->getNormalScale().mV);
+    shader->uniform1f(DXShaderLibrary::WATER_FRESNEL_SCALE, pwater->getFresnelScale());
+    shader->uniform1f(DXShaderLibrary::WATER_FRESNEL_OFFSET, pwater->getFresnelOffset());
+    shader->uniform1f(DXShaderLibrary::WATER_BLUR_MULTIPLIER, fmaxf(0, pwater->getBlurMultiplier()) * 2);
 
     static LLCachedControl<F32> water_metallic(gSavedSettings, "RenderWaterMetallic", 1.0f);
     static LLCachedControl<F32> water_roughness_override(gSavedSettings, "RenderWaterRoughnessOverride", 0.0f);
     static LLCachedControl<F32> water_specular_intensity(gSavedSettings, "RenderWaterSpecularIntensity", 1.0f);
     static LLCachedControl<F32> water_reflection_intensity(gSavedSettings, "RenderWaterReflectionIntensity", 1.0f);
 
-    shader->uniform1f(LLShaderMgr::WATER_METALLIC, llclamp((F32)water_metallic, 0.35f, 1.0f));
-    shader->uniform1f(LLShaderMgr::WATER_ROUGHNESS_OVERRIDE, llclamp((F32)water_roughness_override, 0.0f, 0.60f));
-    shader->uniform1f(LLShaderMgr::WATER_SPECULAR_INTENSITY, llmax(0.0f, (F32)water_specular_intensity));
-    shader->uniform1f(LLShaderMgr::WATER_REFLECTION_INTENSITY, llclamp((F32)water_reflection_intensity, 0.0f, 3.0f));
+    shader->uniform1f(DXShaderLibrary::WATER_METALLIC, llclamp((F32)water_metallic, 0.35f, 1.0f));
+    shader->uniform1f(DXShaderLibrary::WATER_ROUGHNESS_OVERRIDE, llclamp((F32)water_roughness_override, 0.0f, 0.60f));
+    shader->uniform1f(DXShaderLibrary::WATER_SPECULAR_INTENSITY, llmax(0.0f, (F32)water_specular_intensity));
+    shader->uniform1f(DXShaderLibrary::WATER_REFLECTION_INTENSITY, llclamp((F32)water_reflection_intensity, 0.0f, 3.0f));
 
     static LLCachedControl<F32> water_color_tint_r(gSavedSettings, "RenderWaterColorTintR", 1.0f);
     static LLCachedControl<F32> water_color_tint_g(gSavedSettings, "RenderWaterColorTintG", 1.0f);
@@ -415,12 +438,12 @@ void DXDrawPoolWater::renderPostDeferred(LLDrawPoolWater& pool, S32 pass)
         llclamp((F32)water_color_tint_b, 0.0f, 2.0f)
     );
 
-    shader->uniform3fv(LLShaderMgr::WATER_COLOR_TINT, 1, water_color_tint.mV);
-    shader->uniform1f(LLShaderMgr::WATER_COLOR_TINT_ALPHA, llclamp((F32)water_color_tint_a, 0.0f, 1.0f));
-    shader->uniform1f(LLShaderMgr::WATER_FRESNEL_POWER, llclamp((F32)water_fresnel_power, 0.5f, 4.0f));
-    shader->uniform1f(LLShaderMgr::WATER_SHORE_FADE_DISTANCE, llmax(1.0f, (F32)water_shore_fade_distance));
-    shader->uniform1f(LLShaderMgr::WATER_REFLECTION_WARMTH, llclamp((F32)water_reflection_warmth, 0.5f, 2.0f));
-    shader->uniform1f(LLShaderMgr::WATER_COLOR_ABSORPTION_RATE, llclamp((F32)water_color_absorption_rate, 0.01f, 1.0f));
+    shader->uniform3fv(DXShaderLibrary::WATER_COLOR_TINT, 1, water_color_tint.mV);
+    shader->uniform1f(DXShaderLibrary::WATER_COLOR_TINT_ALPHA, llclamp((F32)water_color_tint_a, 0.0f, 1.0f));
+    shader->uniform1f(DXShaderLibrary::WATER_FRESNEL_POWER, llclamp((F32)water_fresnel_power, 0.5f, 4.0f));
+    shader->uniform1f(DXShaderLibrary::WATER_SHORE_FADE_DISTANCE, llmax(1.0f, (F32)water_shore_fade_distance));
+    shader->uniform1f(DXShaderLibrary::WATER_REFLECTION_WARMTH, llclamp((F32)water_reflection_warmth, 0.5f, 2.0f));
+    shader->uniform1f(DXShaderLibrary::WATER_COLOR_ABSORPTION_RATE, llclamp((F32)water_color_absorption_rate, 0.01f, 1.0f));
 
     static LLStaticHashedString sWaterHorizonFadeIntensity("waterHorizonFadeIntensity");
     shader->uniform1f(sWaterHorizonFadeIntensity, llclamp((F32)water_horizon_fade_intensity, 0.0f, 10.0f));
@@ -440,22 +463,22 @@ void DXDrawPoolWater::renderPostDeferred(LLDrawPoolWater& pool, S32 pass)
     shader->uniform1i(tonemap_type, tonemap_type_setting);
     shader->uniform1f(tonemap_mix, psky->getTonemapMix(should_auto_adjust()));
 
-    shader->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up ? 1 : 0);
+    shader->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up ? 1 : 0);
 
     // SL-15861 This was changed from getRotatedLightNorm() as it was causing
-    // lightnorm in shaders\class1\windlight\atmosphericsFuncs.glsl in have inconsistent additive lighting for 180 degrees of the FOV.
+    // lightnorm in shaders\class1\windlight\atmosphericsFuncs.hlsl in have inconsistent additive lighting for 180 degrees of the FOV.
     LLVector4 rotated_light_direction = LLEnvironment::instance().getClampedLightNorm();
     shader->uniform3fv(LLViewerShaderMgr::LIGHTNORM, 1, rotated_light_direction.mV);
 
-    shader->uniform3fv(LLShaderMgr::WL_CAMPOSLOCAL, 1, LLViewerCamera::getInstance()->getOrigin().mV);
+    shader->uniform3fv(DXShaderLibrary::WL_CAMPOSLOCAL, 1, LLViewerCamera::getInstance()->getOrigin().mV);
 
     if (LLViewerCamera::getInstance()->cameraUnderWater())
     {
-        shader->uniform1f(LLShaderMgr::WATER_REFSCALE, pwater->getScaleBelow());
+        shader->uniform1f(DXShaderLibrary::WATER_REFSCALE, pwater->getScaleBelow());
     }
     else
     {
-        shader->uniform1f(LLShaderMgr::WATER_REFSCALE, pwater->getScaleAbove());
+        shader->uniform1f(DXShaderLibrary::WATER_REFSCALE, pwater->getScaleAbove());
     }
 
     DXStateDisable cullface(DX_CULL_FACE);

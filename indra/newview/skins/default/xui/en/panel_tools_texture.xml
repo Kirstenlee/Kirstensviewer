@@ -489,7 +489,7 @@
              font="DejaVu"
              font.size="LSmall" />
 			<button follows="left|top" layout="topleft" left="110" top="208" width="90" height="20"
-			 name="delete_media"
+			 name="delete_media" role="caution"
 			 tool_tip="Delete this media texture"
 			 label="Remove"
              font="DejaVu"

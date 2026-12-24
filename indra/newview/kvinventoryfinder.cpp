@@ -27,14 +27,14 @@
 
 #include "kvinventoryfinder.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
 #include "llfolderviewitem.h"
 #include "llfolderviewmodel.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llradiogroup.h"
 #include "llspinctrl.h"
@@ -61,10 +61,10 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     enum HitKind { H_DISP = 1, H_ALL, H_NONE, H_TYPE, H_SWITCH, H_DIR, H_STEP, H_RESET, H_CLOSE };
 
@@ -184,7 +184,7 @@ S32 KVFinderView::desiredWidth()
 
 S32 KVFinderView::desiredHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->contentHeight();
 }
 
@@ -194,38 +194,44 @@ S32 KVFinderView::desiredHeight()
 
 void KVFinderView::Impl::chip(const LLRect& rc, const std::string& label, bool filled, S32 kind, S32 a, S32 b)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = kind && over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, colA, true, hov, false, filled, false))
+    {
+        dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : kvpalette::veil(0.16f), false);
+    }
+    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
     if (kind) { addHit(rc, kind, a, b); }
 }
 
 void KVFinderView::Impl::button(const LLRect& rc, const std::string& title, const std::string& sub, S32 tone, S32 kind)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLColor4 tint = tone == 2 ? kWarn : colA;
     const bool hov = over(rc);
     const bool down = hov && lit(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : 0.16f), mix(kGlass, tint, hov ? 0.20f : 0.08f));
-    outlineChamfer(rc, 8, withAlpha(tint, hov ? 1.f : 0.55f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, tint, true, hov, down, false, tone != 0))
+    {
+        fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : 0.16f), mix(kGlass, tint, hov ? 0.20f : 0.08f));
+        outlineChamfer(rc, 8, withAlpha(tint, hov ? 1.f : 0.55f));
+    }
     const S32 x = rc.mLeft + 10;
-    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, tone ? tint : kText, LLFontDX::LEFT, LLFontDX::TOP);
-    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, kDim, LLFontDX::LEFT, LLFontDX::BOTTOM);
+    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, tone ? tint : kText, DXFont::LEFT, DXFont::TOP);
+    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, kDim, DXFont::LEFT, DXFont::BOTTOM);
     addHit(rc, kind);
 }
 
 void KVFinderView::Impl::card(const LLRect& rc, const std::string& title)
 {
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
-    addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, accent, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(rc, kvpalette::veil(0.025f), true);
+    dx_rect_2d(rc, kvpalette::veil(0.10f), false);
+    addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, accent, DXFont::LEFT, DXFont::TOP);
 }
 
 // +--------------------------------------------------------------------------+
@@ -235,10 +241,10 @@ void KVFinderView::Impl::card(const LLRect& rc, const std::string& title)
 void KVFinderView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -259,7 +265,7 @@ void KVFinderView::draw()
     else if (lowered.find("favor") != std::string::npos) { m.accent = LLColor4(1.f, 0.706f, 0.329f, 1.f); }
     LLStringUtil::toUpper(name);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -270,7 +276,7 @@ void KVFinderView::draw()
     // ---- header: the S24 mark, the tab, DISP ----
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("FILTERS"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("FILTERS")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         S32 right = m.W - pad;
         const S32 dw = sm->getWidth(disp) + 16;
@@ -280,10 +286,10 @@ void KVFinderView::draw()
         {
             const S32 tw = sm->getWidth(name) + 16;
             const LLRect tr(right - tw, y - 2, right, y - h + 2);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(tr, withAlpha(m.accent, 0.14f), true);
             dx_rect_2d(tr, withAlpha(m.accent, 0.55f), false);
-            addText(m.text, name, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, m.accent, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(m.text, name, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, m.accent, DXFont::HCENTER, DXFont::VCENTER);
         }
         y -= h + 10;
     }
@@ -312,12 +318,12 @@ void KVFinderView::draw()
             const bool on = m.box(kTypes[i].box);
             if (on) { ++types_on; }
             const bool hov = m.over(tr);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(tr, on ? withAlpha(m.accent, hov ? 0.22f : 0.13f) : LLColor4(1.f, 1.f, 1.f, hov ? 0.06f : 0.025f), true);
-            dx_rect_2d(tr, on ? withAlpha(m.accent, 0.65f) : (hov ? withAlpha(m.accent, 0.60f) : LLColor4(1.f, 1.f, 1.f, 0.12f)), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(tr, on ? withAlpha(m.accent, hov ? 0.22f : 0.13f) : kvpalette::veil(hov ? 0.06f : 0.025f), true);
+            dx_rect_2d(tr, on ? withAlpha(m.accent, 0.65f) : (hov ? withAlpha(m.accent, 0.60f) : kvpalette::veil(0.12f)), false);
             const LLColor4 ic = kv_type_colour(kTypes[i].kind);
             kv_draw_type_glyph(kTypes[i].kind, tr.mLeft + 8, (tr.mTop + tr.mBottom) / 2 - 7, on ? ic : withAlpha(ic, 0.35f));
-            addText(m.text, fitText(sm, kvtr(kTypes[i].name), tr.getWidth() - 32), sm, tr.mLeft + 28, (tr.mTop + tr.mBottom) / 2, on ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, fitText(sm, kvtr(kTypes[i].name), tr.getWidth() - 32), sm, tr.mLeft + 28, (tr.mTop + tr.mBottom) / 2, on ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
             m.addHit(tr, H_TYPE, i);
         }
         y -= ch + 10;
@@ -336,16 +342,16 @@ void KVFinderView::draw()
         {
             const S32 mid = ry - m.rowH() / 2;
             const bool on = m.box(kSwitchBox[sw_of[i]]);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             drawSwitch(card.mRight - 12, mid, on, kGlass, m.colA);
             if (subs[i][0])
             {
-                addText(m.text, kvtr(labels[i]), sm, card.mLeft + 10, mid + m.lh / 2 + 1, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-                addText(m.text, fitText(sm, kvtr(subs[i]), card.getWidth() - 80), sm, card.mLeft + 10, mid - m.lh / 2 - 1, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, kvtr(labels[i]), sm, card.mLeft + 10, mid + m.lh / 2 + 1, kText, DXFont::LEFT, DXFont::VCENTER);
+                addText(m.text, fitText(sm, kvtr(subs[i]), card.getWidth() - 80), sm, card.mLeft + 10, mid - m.lh / 2 - 1, kMute, DXFont::LEFT, DXFont::VCENTER);
             }
             else
             {
-                addText(m.text, kvtr(labels[i]), sm, card.mLeft + 10, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, kvtr(labels[i]), sm, card.mLeft + 10, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             }
             m.addHit(LLRect(card.mLeft + 4, ry, card.mRight - 4, ry - m.rowH()), H_SWITCH, sw_of[i]);
             ry -= m.rowH();
@@ -369,21 +375,21 @@ void KVFinderView::draw()
         // since logoff
         {
             const S32 mid = ry - m.rowH() / 2;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             drawSwitch(card.mRight - 12, mid, since_logoff, kGlass, m.colA);
-            addText(m.text, kvtr("Since logoff"), sm, card.mLeft + 10, mid + m.lh / 2 + 1, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-            addText(m.text, fitText(sm, kvtr("Only what has arrived since you logged off"), card.getWidth() - 80), sm, card.mLeft + 10, mid - m.lh / 2 - 1, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, kvtr("Since logoff"), sm, card.mLeft + 10, mid + m.lh / 2 + 1, kText, DXFont::LEFT, DXFont::VCENTER);
+            addText(m.text, fitText(sm, kvtr("Only what has arrived since you logged off"), card.getWidth() - 80), sm, card.mLeft + 10, mid - m.lh / 2 - 1, kMute, DXFont::LEFT, DXFont::VCENTER);
             m.addHit(LLRect(card.mLeft + 4, ry, card.mRight - 4, ry - m.rowH()), H_SWITCH, SW_LOGOFF);
             ry -= m.rowH();
         }
         // OR
         {
             const S32 mid = ry - 11;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             const S32 ow = sm->getWidth(kvtr("OR"));
-            dx_line_2d(card.mLeft + 10, mid, (card.mLeft + card.mRight) / 2 - ow / 2 - 8, mid, LLColor4(1.f, 1.f, 1.f, 0.10f));
-            dx_line_2d((card.mLeft + card.mRight) / 2 + ow / 2 + 8, mid, card.mRight - 10, mid, LLColor4(1.f, 1.f, 1.f, 0.10f));
-            addText(m.text, kvtr("OR"), sm, (card.mLeft + card.mRight) / 2, mid, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            dx_line_2d(card.mLeft + 10, mid, (card.mLeft + card.mRight) / 2 - ow / 2 - 8, mid, kvpalette::veil(0.10f));
+            dx_line_2d((card.mLeft + card.mRight) / 2 + ow / 2 + 8, mid, card.mRight - 10, mid, kvpalette::veil(0.10f));
+            addText(m.text, kvtr("OR"), sm, (card.mLeft + card.mRight) / 2, mid, kMute, DXFont::HCENTER, DXFont::VCENTER);
             ry -= 22;
         }
         // newer than / older than
@@ -406,11 +412,11 @@ void KVFinderView::draw()
                 const LLRect plus(val.mRight, ry, val.mRight + bw, ry - h);
                 m.chip(minus, "-", false, H_STEP, which, -1);
                 m.chip(plus, "+", false, H_STEP, which, 1);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(val, LLColor4(1.f, 1.f, 1.f, 0.04f), true);
-                dx_rect_2d(val, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-                addText(m.text, llformat("%d", value), bold, (val.mLeft + val.mRight) / 2, (val.mTop + val.mBottom) / 2, since_logoff ? kMute : kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
-                addText(m.text, unit, sm, plus.mRight + 8, (plus.mTop + plus.mBottom) / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(val, kvpalette::veil(0.04f), true);
+                dx_rect_2d(val, kvpalette::veil(0.16f), false);
+                addText(m.text, llformat("%d", value), bold, (val.mLeft + val.mRight) / 2, (val.mTop + val.mBottom) / 2, since_logoff ? kMute : kText, DXFont::HCENTER, DXFont::VCENTER);
+                addText(m.text, unit, sm, plus.mRight + 8, (plus.mTop + plus.mBottom) / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
                 return plus.mRight + 8 + sm->getWidth(unit);
             };
             const S32 after_days = stepper(card.mLeft + 10, 0, day_count, kvtr("DAYS"));
@@ -424,9 +430,9 @@ void KVFinderView::draw()
     {
         const S32 h = m.summaryHeight();
         const LLRect sr(pad, y, pad + cw, y - h);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(sr, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(sr, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(sr, kvpalette::veil(0.025f), true);
+        dx_rect_2d(sr, kvpalette::veil(0.10f), false);
         const bool me = m.box(kSwitchBox[SW_ME]);
         const bool others = m.box(kSwitchBox[SW_OTHERS]);
         // a list of clauses, each a whole phrase of its own
@@ -462,8 +468,8 @@ void KVFinderView::draw()
             second = first.substr(cut + 1) + (second.empty() ? "" : " ") + second;
             first = first.substr(0, cut);
         }
-        addText(m.text, fitText(sm, first, max_w), sm, sr.mLeft + 10, sr.mTop - 9, kDim, LLFontDX::LEFT, LLFontDX::TOP);
-        if (!second.empty()) { addText(m.text, fitText(sm, second, max_w), sm, sr.mLeft + 10, sr.mTop - 9 - m.lh - 2, kDim, LLFontDX::LEFT, LLFontDX::TOP); }
+        addText(m.text, fitText(sm, first, max_w), sm, sr.mLeft + 10, sr.mTop - 9, kDim, DXFont::LEFT, DXFont::TOP);
+        if (!second.empty()) { addText(m.text, fitText(sm, second, max_w), sm, sr.mLeft + 10, sr.mTop - 9 - m.lh - 2, kDim, DXFont::LEFT, DXFont::TOP); }
         y -= h + 10;
     }
 
@@ -478,15 +484,15 @@ void KVFinderView::draw()
     // ---- state line ----
     {
         const S32 h = m.foot();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, h, m.W, h, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, h, m.W, h, kvpalette::veil(0.10f));
         const bool me = m.box(kSwitchBox[SW_ME]);
         const bool others = m.box(kSwitchBox[SW_OTHERS]);
         const bool none = types_on == 0 || (!me && !others);
         const bool filtered = !(types_on == kTypeCount && me && others && !since_logoff && day_count == 0 && hour_count == 0 && !m.box(kSwitchBox[SW_EMPTY]));
         const std::string line = none ? kvtr("Nothing matches this filter") : (filtered ? kvtr("The list is filtered") : kvtr("Showing everything"));
-        fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, none ? kWarn : LLColor4(0.24f, 0.86f, 0.59f, 1.f));
-        addText(m.text, line, sm, pad + 14, h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, none ? kWarn : kvpalette::tone(kvpalette::T_GOOD));
+        addText(m.text, line, sm, pad + 14, h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -507,7 +513,7 @@ void KVFinderView::Impl::press(const Hit& h)
     switch (h.kind)
     {
     case H_DISP:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_ALL: clickButton("All"); break;
     case H_NONE: clickButton("None"); break;

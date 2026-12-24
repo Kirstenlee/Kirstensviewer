@@ -70,8 +70,8 @@ std::string LLUrlEntryBase::getIcon(const std::string& url)
 LLStyle::Params LLUrlEntryBase::getStyle(const std::string& url) const
 {
 	LLStyle::Params style_params;
-	style_params.color = LLUIColorTable::instance().getColor("HTMLLinkColor");
-	style_params.readonly_color = LLUIColorTable::instance().getColor("HTMLLinkColor");
+	style_params.color.control = "HTMLLinkColor";
+	style_params.readonly_color.control = "HTMLLinkColor";
 	style_params.font.style = "UNDERLINE";
 	return style_params;
 }
@@ -722,8 +722,8 @@ std::string LLUrlEntryAgent::getLabel(const std::string& url, const LLUrlLabelCa
 LLStyle::Params LLUrlEntryAgent::getStyle(const std::string& url) const
 {
 	LLStyle::Params style_params = LLUrlEntryBase::getStyle(url);
-	style_params.color = LLUIColorTable::instance().getColor("HTMLLinkColor");
-	style_params.readonly_color = LLUIColorTable::instance().getColor("HTMLLinkColor");
+	style_params.color.control = "HTMLLinkColor";
+	style_params.readonly_color.control = "HTMLLinkColor";
 
 	return style_params;
 }
@@ -792,8 +792,8 @@ LLStyle::EUnderlineLink LLUrlEntryAgentMention::getUnderline(const std::string& 
 LLStyle::Params LLUrlEntryAgentMention::getStyle(const std::string& url) const
 {
 	LLStyle::Params style_params = LLUrlEntryAgent::getStyle(url);
-	style_params.color = LLUIColorTable::instance().getColor("ChatMentionFont");
-	style_params.readonly_color = LLUIColorTable::instance().getColor("ChatMentionFont");
+	style_params.color.control = "ChatMentionFont";
+	style_params.readonly_color.control = "ChatMentionFont";
 	style_params.font.style = "NORMAL";
 	style_params.draw_highlight_bg = true;
 	LLUUID agent_id(getIDStringFromUrl(url));
@@ -999,8 +999,8 @@ std::string LLUrlEntryGroup::getLabel(const std::string& url, const LLUrlLabelCa
 LLStyle::Params LLUrlEntryGroup::getStyle(const std::string& url) const
 {
 	LLStyle::Params style_params = LLUrlEntryBase::getStyle(url);
-	style_params.color = LLUIColorTable::instance().getColor("HTMLLinkColor");
-	style_params.readonly_color = LLUIColorTable::instance().getColor("HTMLLinkColor");
+	style_params.color.control = "HTMLLinkColor";
+	style_params.readonly_color.control = "HTMLLinkColor";
 	return style_params;
 }
 

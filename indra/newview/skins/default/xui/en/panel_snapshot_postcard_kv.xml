@@ -3,7 +3,7 @@
 <panel height="380" layout="topleft" name="panel_snapshot_postcard" width="490" follows="all">
   <panel name="state_holder" visible="false" follows="left|top" layout="topleft" left="0" top="0" height="300" width="300" background_visible="false" border="false">
     <icon follows="top|left" height="18" image_name="Snapshot_Email" layout="topleft" left="12" mouse_opaque="true" name="title_icon" top="7" width="18" />
-    <text follows="top|left|right" font="SansSerifBold" height="14" layout="topleft" left_pad="12" length="1" name="title" right="-10" text_color="white" type="string" top_delta="2">
+    <text follows="top|left|right" font="SansSerifBold" height="14" layout="topleft" left_pad="12" length="1" name="title" right="-10" text_color="UiTextBright" type="string" top_delta="2">
         E-mail
     </text>
     <view_border bevel_style="in" follows="left|top|right" height="1" left="9" layout="topleft" name="hr" right="-5" top_pad="5" />

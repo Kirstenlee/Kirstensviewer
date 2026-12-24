@@ -28,11 +28,10 @@
 
 #include "llfloatertools.h"
 
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "kvbuild.h"
 #include "kvscreenpick.h"
 #include "llcoord.h"
-//#include "llgl.h"
 
 #include "llagent.h"
 #include "llagentcamera.h"

@@ -85,10 +85,8 @@
 			<menu_item_check label="Coucher de soleil" name="Sunset" />
 			<menu_item_check label="Minuit" name="Midnight" />
 			<menu_item_check label="Utiliser l'environnement partagé" name="Use Shared Environment" />
-			<menu_item_call label="Mes environnements..." name="my_environs" />
-			<menu_item_call label="Éclairage personnel..." name="adjustment_tool" />
 			<menu_item_check label="Pause des nuages" name="pause_clouds" />
-		<menu_item_check name="legacy noon" label="Midi (ancien)" /><menu_item_check name="Switch to Shared after teleport" label="Passer au Partagé après téléportation" /></menu>
+		<menu_item_check name="legacy noon" label="Midi (ancien)" /><menu_item_check name="Switch to Shared after teleport" label="Passer au Partagé après téléportation" /><menu_item_call name="kv_environment" label="Environnement..." /></menu>
 	<menu name="Zoom menu" label="Niveau de zoom"><menu_item_call name="Zoom Default" label="Défaut" /><menu_item_call name="Zoom In" label="Zoomer en avant" /><menu_item_call name="Zoom Out" label="Zoom arrière" /></menu><menu_item_call name="LegacySearch" label="Ancienne recherche..." /><menu_item_call name="Capture 360" label="Photo 360" /><menu_item_call name="Linden Home" label="Ma Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Couper/rétablir le son" /><menu name="TopBarMenu" label="Barre supérieure"><menu_item_check name="TopBarShow" label="Afficher la barre de navigation &amp; favoris" /><menu_item_check name="TopBarDocked" label="Barre ancrée" /><menu_item_check name="TopBarFloating" label="Barre de verre flottante" /><menu_item_check name="TopBarPill" label="Pastille" /><menu_item_check name="TopBarFavorites" label="Afficher les favoris sur la barre" /><menu_item_check name="TopBarAnimate" label="Animation de la barre" /><menu name="TopBarColour" label="Couleur de la barre"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Ambre" /><menu_item_check name="TopBarColourGreen" label="Vert" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Mono" /></menu></menu></menu>
 	<menu label="Construire" name="BuildTools">
 		<menu_item_check label="Construire" name="Show Build Tools" />
@@ -339,13 +337,10 @@
 		<menu_item_call name="Reload Vertex Shader" label="Reconstruire les shaders" /><menu_item_check name="Render Avatar Cloth" label="Rendu des tissus d'avatar" /><menu_item_check name="Collect Font Vertex Buffers" label="Collecter les tampons de sommets des polices" /><menu_item_check name="Collect UI Image Vertex Buffers" label="Collecter les tampons de sommets des images UI" /><menu_item_call name="Shader Cache Clear" label="Vider le cache des shaders" /><menu_item_call name="Bake BRDF LUT" label="Précalculer la LUT BRDF" /></menu>
 		<menu label="Réseau" name="Network">
 			<menu_item_check label="Pauser l'avatar" name="AgentPause" />
-			<menu_item_call label="Activer le journal des messages" name="Enable Message Log" />
-			<menu_item_call label="Désactiver le journal des messages" name="Disable Message Log" />
 			<menu_item_check label="Objets d'interpolation de vitesse" name="Velocity Interpolate Objects" />
 			<menu_item_check label="Interpolation ping des positions des objets" name="Ping Interpolate Object Positions" />
 			<menu_item_call label="Abandonner un paquet" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="Dump caméra scriptée" name="Dump Scripted Camera" />
 		<menu label="Enregistreur" name="Recorder">
 			<menu_item_call label="Commencer la lecture" name="Start Playback" />
 			<menu_item_call label="Arrêter la lecture" name="Stop Playback" />
@@ -356,7 +351,6 @@
 		<menu label="Monde" name="DevelopWorld">
 			<menu_item_check label="Ignorer les paramètres du soleil de la sim" name="Sim Sun Override" />
 			<menu_item_check label="Météo fixe" name="Fixed Weather" />
-			<menu_item_call label="Vidage de cache d'objet de la région" name="Dump Region Object Cache" />
 		<menu_item_check name="Stats Recorder File" label="Enregistrer les stats dans un fichier" /><menu_item_check name="Interest List: 360 Mode" label="Listes d'intérêt en mode 360" /><menu_item_call name="Reset Interest Lists" label="Réinitialiser les listes d'intérêt" /></menu>
 		<menu label="Interface" name="UI">
 			<menu_item_call label="Navigateur de médias" name="Media Browser" />
@@ -366,13 +360,8 @@
 			<menu_item_call label="Dump Focus Holder" name="Dump Focus Holder" />
 			<menu_item_call label="Imprimer les infos sur l'objet sélectionné" name="Print Selected Object Info" />
 			<menu_item_call label="Imprimer les infos sur l'avatar" name="Print Agent Info" />
-			<menu_item_check label="Débogage SelectMgr" name="Debug SelectMgr" />
-			<menu_item_check label="Débogage clics" name="Debug Clicks" />
 			<menu_item_check label="Débogage des vues" name="Debug Views" />
 			<menu_item_check label="Débogage des info-bulles de noms" name="Debug Name Tooltips" />
-			<menu_item_check label="Débogage des événements de souris" name="Debug Mouse Events" />
-			<menu_item_check label="Débogage touches" name="Debug Keys" />
-			<menu_item_check label="Débogage WindowProc" name="Debug WindowProc" />
 		<menu_item_call name="Inventory Thumbnails Helper" label="Assistant de vignettes d'inventaire" /><menu_item_call name="Dump Fonts" label="Exporter les polices" /><menu_item_call name="Dump Font Textures" label="Exporter les textures de polices" /><menu_item_check name="Debug Unicode" label="Déboguer l'Unicode" /><menu_item_check name="Debug Camera Controls" label="Déboguer les commandes de caméra" /></menu>
 		<menu label="XUI" name="XUI">
 			<menu_item_call label="Recharger les paramètres de couleurs" name="Reload Color Settings" />
@@ -415,7 +404,6 @@
 			<menu_item_check label="Afficher les étendues d'imposteur" name="Show Impostor Extents" />
 			<menu_item_call label="Dump Attachments" name="Dump Attachments" />
 			<menu_item_call label="Débogage des textures des avatars" name="Debug Avatar Textures" />
-			<menu_item_call label="Dump Local Textures" name="Dump Local Textures" />
 		<menu_item_check name="Debug Character Rez State" label="Déboguer l'état de rez des avatars" /></menu>
 		<menu_item_check label="Textures HTTP" name="HTTP Textures" />
 		<menu_item_call label="Compresser les images" name="Compress Images" />

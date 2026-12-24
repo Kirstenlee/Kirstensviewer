@@ -89,7 +89,7 @@
 				<menu_item_call label="Edytuj Ustawienie..." name="edit_day_preset" />
 			</menu>
 		</menu>
-	<menu_item_call name="Events" label="Wydarzenia" /><menu name="Zoom menu" label="Poziom przybliżenia"><menu_item_call name="Zoom In" label="Przybliż" /><menu_item_call name="Zoom Out" label="Oddal" /><menu_item_call name="Zoom Default" label="Domyślny" /></menu><menu name="Environment" label="Otoczenie"><menu_item_check name="Sunrise" label="Wschód słońca" /><menu_item_check name="Noon" label="Południe" /><menu_item_check name="legacy noon" label="Południe (dawne)" /><menu_item_check name="Sunset" label="Zachód słońca" /><menu_item_check name="Midnight" label="Północ" /><menu_item_check name="Use Shared Environment" label="Użyj otoczenia współdzielonego" /><menu_item_check name="Switch to Shared after teleport" label="Po teleportacji przełącz na współdzielone" /><menu_item_call name="my_environs" label="Moje otoczenia..." /><menu_item_call name="adjustment_tool" label="Oświetlenie osobiste..." /><menu_item_check name="pause_clouds" label="Wstrzymaj chmury" /></menu><menu_item_call name="LegacySearch" label="Dawna wyszukiwarka..." /><menu_item_call name="Capture 360" label="Zdjęcie 360" /><menu_item_call name="Linden Home" label="Mój Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Wycisz/włącz dźwięk" /><menu name="TopBarMenu" label="Górny pasek"><menu_item_check name="TopBarShow" label="Pokaż pasek nawigacji i ulubionych" /><menu_item_check name="TopBarDocked" label="Pasek zadokowany" /><menu_item_check name="TopBarFloating" label="Pływający szklany pasek" /><menu_item_check name="TopBarPill" label="Pigułka" /><menu_item_check name="TopBarFavorites" label="Pokaż ulubione na pasku" /><menu_item_check name="TopBarAnimate" label="Animacja paska" /><menu name="TopBarColour" label="Kolor paska"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Bursztynowy" /><menu_item_check name="TopBarColourGreen" label="Zielony" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Monochromatyczny" /></menu></menu></menu>
+	<menu_item_call name="Events" label="Wydarzenia" /><menu name="Zoom menu" label="Poziom przybliżenia"><menu_item_call name="Zoom In" label="Przybliż" /><menu_item_call name="Zoom Out" label="Oddal" /><menu_item_call name="Zoom Default" label="Domyślny" /></menu><menu name="Environment" label="Otoczenie"><menu_item_check name="Sunrise" label="Wschód słońca" /><menu_item_check name="Noon" label="Południe" /><menu_item_check name="legacy noon" label="Południe (dawne)" /><menu_item_check name="Sunset" label="Zachód słońca" /><menu_item_check name="Midnight" label="Północ" /><menu_item_check name="Use Shared Environment" label="Użyj otoczenia współdzielonego" /><menu_item_check name="Switch to Shared after teleport" label="Po teleportacji przełącz na współdzielone" /><menu_item_call name="my_environs" label="Moje otoczenia..." /><menu_item_call name="adjustment_tool" label="Oświetlenie osobiste..." /><menu_item_check name="pause_clouds" label="Wstrzymaj chmury" /><menu_item_call name="kv_environment" label="Otoczenie..." /></menu><menu_item_call name="LegacySearch" label="Dawna wyszukiwarka..." /><menu_item_call name="Capture 360" label="Zdjęcie 360" /><menu_item_call name="Linden Home" label="Mój Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Wycisz/włącz dźwięk" /><menu name="TopBarMenu" label="Górny pasek"><menu_item_check name="TopBarShow" label="Pokaż pasek nawigacji i ulubionych" /><menu_item_check name="TopBarDocked" label="Pasek zadokowany" /><menu_item_check name="TopBarFloating" label="Pływający szklany pasek" /><menu_item_check name="TopBarPill" label="Pigułka" /><menu_item_check name="TopBarFavorites" label="Pokaż ulubione na pasku" /><menu_item_check name="TopBarAnimate" label="Animacja paska" /><menu name="TopBarColour" label="Kolor paska"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Bursztynowy" /><menu_item_check name="TopBarColourGreen" label="Zielony" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Monochromatyczny" /></menu></menu></menu>
 	<menu label="Buduj" name="BuildTools">
 		<menu_item_check label="Pokaż narzędzia budowania" name="Show Build Tools" />
 		<menu label="Wybierz narzędzie budowania" name="Select Tool">
@@ -342,13 +342,10 @@
 		<menu_item_call name="Reload Vertex Shader" label="Przebuduj shadery" /><menu_item_check name="Render Avatar Cloth" label="Renderuj tkaninę awatara" /><menu_item_check name="Collect Font Vertex Buffers" label="Zbieraj bufory wierzchołków czcionek" /><menu_item_check name="Collect UI Image Vertex Buffers" label="Zbieraj bufory wierzchołków obrazów UI" /><menu_item_call name="Shader Cache Clear" label="Wyczyść pamięć podręczną shaderów" /><menu_item_call name="Bake BRDF LUT" label="Wypal BRDF LUT" /></menu>
 		<menu label="Sieć" name="Network">
 			<menu_item_check label="Zatrzymaj awatara" name="AgentPause" />
-			<menu_item_call label="Włącz logowanie wiadomości" name="Enable Message Log" />
-			<menu_item_call label="Wyłącz logowanie wiadomości" name="Disable Message Log" />
 			<menu_item_check label="Prędkość interpolacji obiektów" name="Velocity Interpolate Objects" />
 			<menu_item_check label="Pinguj pozycje interpolowanych obiektów" name="Ping Interpolate Object Positions" />
 			<menu_item_call label="Zagub pakiet" name="Drop a Packet" shortcut="" />
 		</menu>
-		<menu_item_call label="Zrzut oskryptowanej kamery" name="Dump Scripted Camera" />
 		<menu label="Nagrywanie" name="Recorder">
 			<menu_item_call label="Rozpocznij nagrywanie zdarzeń" name="Start event recording" />
 			<menu_item_call label="Zatrzymaj nagrywanie zdarzeń" name="Stop event recording" />
@@ -362,7 +359,6 @@
 		<menu label="Świat" name="DevelopWorld">
 			<menu_item_check label="Domyślne ustawienia środowiska Regionu" name="Sim Sun Override" />
 			<menu_item_check label="Ustalona pogoda" name="Fixed Weather" />
-			<menu_item_call label="Zrzut buforu pamięci obiektów regionu" name="Dump Region Object Cache" />
 		<menu_item_check name="Stats Recorder File" label="Zapisuj statystyki do pliku" /><menu_item_check name="Interest List: 360 Mode" label="Listy zainteresowań w trybie 360" /><menu_item_call name="Reset Interest Lists" label="Zresetuj listy zainteresowań" /></menu>
 		<menu label="Interfejs" name="UI">
 			<menu_item_check label="Nowy pasek dolny" name="New Bottom Bar" />
@@ -375,13 +371,8 @@
 			<menu_item_call label="Zrzut punktu skupienia" name="Dump Focus Holder" />
 			<menu_item_call label="Listuj informacje o zaznaczonym obiekcie" name="Print Selected Object Info" />
 			<menu_item_call label="Listuj informacje o Agencie" name="Print Agent Info" />
-			<menu_item_check label="Debuguj SelectMgr" name="Debug SelectMgr" />
-			<menu_item_check label="Debuguj kliknięcia" name="Debug Clicks" />
 			<menu_item_check label="Debuguj widoki" name="Debug Views" />
 			<menu_item_check label="Debuguj chmurki dla podpowiedzi nazw" name="Debug Name Tooltips" />
-			<menu_item_check label="Debuguj zdarzenia myszy" name="Debug Mouse Events" />
-			<menu_item_check label="Debuguj klawisze" name="Debug Keys" />
-			<menu_item_check label="Debuguj procesy okien" name="Debug WindowProc" />
 		<menu_item_call name="Media Browser" label="Przeglądarka mediów" /><menu_item_call name="Inventory Thumbnails Helper" label="Pomocnik miniatur Szafy" /><menu_item_call name="Dump Fonts" label="Zrzuć czcionki" /><menu_item_call name="Dump Font Textures" label="Zrzuć tekstury czcionek" /><menu_item_check name="Debug Unicode" label="Debuguj Unicode" /><menu_item_check name="Debug Camera Controls" label="Debuguj sterowanie kamerą" /></menu>
 		<menu label="XUI/XML" name="XUI">
 			<menu_item_call label="Przeładuj ustawienia koloru" name="Reload Color Settings" />
@@ -423,7 +414,6 @@
 			<menu_item_check label="Debugowanie rotacji" name="Debug Rotation" />
 			<menu_item_call label="Zrzut przyłączonych dodatków" name="Dump Attachments" />
 			<menu_item_call label="Debugowanie tekstur awatara" name="Debug Avatar Textures" shortcut="" />
-			<menu_item_call label="Zrzut lokalnych tekstur" name="Dump Local Textures" />
 		<menu_item_check name="Debug Character Rez State" label="Debuguj stan rezzowania postaci" /><menu_item_check name="Show Bones" label="Pokaż kości" /><menu_item_check name="Show Impostor Extents" label="Pokaż zasięg impostorów" /></menu>
 		<menu_item_check label="Tekstury przez HTTP" name="HTTP Textures" />
 		<menu_item_call label="Kompresuj obrazki" name="Compress Images" />

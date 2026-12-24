@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<teleport_messages>
+	<message_set name="errors">
+		<message name="invalid_tport">
+			Je kunt maximaal 6 keer per minuut proberen te teleporteren. Als je problemen hebt, wacht dan een minuut en probeer opnieuw te teleporteren. Als het probleem blijft bestaan, log dan uit en weer in.
+		</message>
+		<message name="invalid_region_handoff">
+			Er is een probleem opgetreden bij het verwerken van je regio-oversteek. Mogelijk moet je opnieuw inloggen voordat je van regio kunt wisselen.
+Als je deze melding blijft krijgen, kijk dan op de [SUPPORT_SITE].
+		</message>
+		<message name="blocked_tport">
+			Sorry, teleporteren is momenteel geblokkeerd. Probeer het zo meteen opnieuw.
+Als je nog steeds niet kunt teleporteren, log dan uit en weer in om het probleem op te lossen.
+		</message>
+		<message name="nolandmark_tport">
+			Sorry, het systeem kon de bestemming van de landmark niet vinden.
+		</message>
+		<message name="timeout_tport">
+			Sorry, het systeem kon de teleportverbinding niet voltooien.
+Probeer het zo meteen opnieuw.
+		</message>
+		<message name="NoHelpIslandTP">
+Je kunt niet terug teleporteren naar Welcome Island.
+Ga naar &apos;Welcome Island Public&apos; om de rondleiding te herhalen.
+		</message>
+		<message name="noaccess_tport">
+			Sorry, je hebt geen toegang tot die teleportbestemming.
+		</message>
+		<message name="missing_attach_tport">
+			Je bijlagen zijn nog niet aangekomen. Wacht nog een paar seconden of log uit en weer in voordat je probeert te teleporteren.
+		</message>
+		<message name="too_many_uploads_tport">
+			De assetwachtrij in deze regio is momenteel verstopt, waardoor je teleportverzoek niet op tijd kan slagen. Probeer het over een paar minuten opnieuw of ga naar een minder druk gebied.
+		</message>
+		<message name="expired_tport">
+			Sorry, het systeem kon je teleportverzoek niet op tijd voltooien. Probeer het over een paar minuten opnieuw.
+		</message>
+		<message name="expired_region_handoff">
+			Sorry, het systeem kon je regio-oversteek niet op tijd voltooien. Probeer het over een paar minuten opnieuw.
+		</message>
+		<message name="preexisting_tport">
+			Sorry, het systeem kon je teleport niet starten. Probeer het over een paar minuten opnieuw.
+		</message>
+		<message name="no_host">
+			Kan de teleportbestemming niet vinden. De bestemming is mogelijk tijdelijk niet beschikbaar of bestaat niet meer. Probeer het over een paar minuten opnieuw.
+		</message>
+		<message name="no_inventory_host">
+			Het inventarissysteem is momenteel niet beschikbaar.
+		</message>
+    <message name="MustGetAgeRegion">
+      Je moet 18 jaar of ouder zijn om deze regio te betreden.
+    </message>
+    <message name="RegionTPSpecialUsageBlocked">
+      Kan de regio niet betreden. &apos;[REGION_NAME]&apos; is een Skill Gaming-regio en je moet aan bepaalde criteria voldoen om binnen te komen. Raadpleeg voor meer informatie de [http://wiki.secondlife.com/wiki/Linden_Lab_Official:Skill_Gaming_in_Second_Life FAQ over Skill Gaming].
+    </message>
+  </message_set>
+	<message_set name="progress">
+		<message name="sending_dest">
+			Versturen naar bestemming.
+		</message>
+		<message name="redirecting">
+			Doorsturen naar een andere locatie.
+		</message>
+		<message name="relaying">
+			Doorgeven aan bestemming.
+		</message>
+		<message name="sending_home">
+			Verzoek voor thuislocatie versturen.
+		</message>
+		<message name="sending_landmark">
+			Verzoek voor landmarklocatie versturen.
+		</message>
+		<message name="completing">
+			Teleport voltooien.
+		</message>
+		<message name="completed_from">
+			Teleport voltooid vanaf [T_SLURL]
+		</message>
+		<message name="resolving">
+			Bestemming bepalen.
+		</message>
+		<message name="contacting">
+			Verbinden met nieuwe regio.
+		</message>
+		<message name="arriving">
+			Aankomen...
+		</message>
+		<message name="requesting">
+			Teleport aanvragen...
+		</message>
+    <message name="pending">
+      Teleport in afwachting...
+    </message>
+  </message_set>
+</teleport_messages>

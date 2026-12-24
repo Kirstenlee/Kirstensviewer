@@ -127,7 +127,7 @@
         left="280"
         layout="topleft"
         follows="top|left"
-        name="btn_clear"
+        name="btn_clear" role="caution"
         label="Clear"
         width="80"
         enabled="false"/>

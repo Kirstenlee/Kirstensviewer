@@ -55,6 +55,9 @@
 #include "openjpeg/sl_optimized/sl_config.h"  // SL-specific optimizations
 #include "openjpeg/sl_optimized/sl_types.h"
 #include "openjpeg/core/openjpeg.h"  // Embedded OpenJPEG API (from openjpeg/core/openjpeg.h)
+#include "openjpeg/core/sl_gpu_capture.h"  // S24 : block table the GPU decode path captures
+#include <atomic>
+#include <vector>
 
 #pragma message("=== BUILDING WITH EMBEDDED OPENJPEG (SL-OPTIMIZED) ===")
 
@@ -315,6 +318,15 @@ static void set_tcp_rates(opj_cparameters_t* parameters, U32 num_layers = 1, F32
     }
 }
 
+// S24 : the GPU decoder, set from newview. Written rarely, read by every decode thread.
+static std::atomic<LLImageJ2COJGpuDecodeFn> sGpuDecodeFn{ nullptr };
+static std::atomic<U32> sGpuMinPixels{ 512u * 512u };
+// [S24] GPU decodes in flight. The GPU runs one decode at a time, so more than a couple would only park decode
+// threads on it while the CPU sits idle and small textures wait for a free thread (DecUpdate). Past this many,
+// a texture is decoded on the CPU instead, so the GPU and the CPU work side by side.
+static std::atomic<int> sGpuInFlight{ 0 };
+static std::atomic<int> sGpuMaxInFlight{ 2 };
+
 class JPEG2KDecode : public JPEG2KBase
 {
 public:
@@ -324,10 +336,13 @@ public:
         memset(&parameters, 0, sizeof(opj_dparameters_t));
         opj_set_default_decoder_parameters(&parameters);
         parameters.cp_reduce = discardLevel;
+        sl_gpu_capture_init(&gpuTable);
     }
 
     ~JPEG2KDecode()
     {
+        sl_gpu_capture_free(&gpuTable);
+        releaseGpuSlot();
         if (decoder)
         {
             opj_destroy_codec(decoder);
@@ -444,9 +459,12 @@ public:
         return true;
     }
 
-    bool decode(U8* data, U32 dataSize, U32* channels, U8 discard_level)
+    // [S24] allowGpu: let the GPU decoder take tier-1 and the wavelet stages (see gpuCaptured()); the image then
+    // holds no pixel data. Falls back to the plain CPU decode inside this call for any stream the GPU cannot take.
+    bool decode(U8* data, U32 dataSize, U32* channels, U8 discard_level, bool allowGpu = false)
     {
         parameters.flags &= ~OPJ_DPARAMETERS_DUMP_FLAG;
+        gpuActive = false;
         // Clean up any existing decoder/stream/image before creating new ones
         if (decoder)
         {
@@ -548,7 +566,31 @@ public:
             }
         }
 
+        // [S24] capture the code-blocks for the GPU instead of running tier-1 on the CPU. Only for big 3 and 4
+        // channel textures; small ones are as fast on the CPU.
+        releaseGpuSlot();
+        bool gpuWanted = allowGpu && sGpuDecodeFn.load() && (image->numcomps == 3 || image->numcomps == 4) &&
+            U64(image->comps[0].w) * image->comps[0].h >= sGpuMinPixels.load();
+        if (gpuWanted)
+        {
+            if (sGpuInFlight.fetch_add(1) < sGpuMaxInFlight.load())
+            {
+                gpuSlot = true;
+            }
+            else
+            {
+                sGpuInFlight.fetch_sub(1);
+                gpuWanted = false; // GPU busy: this one decodes on the CPU
+            }
+        }
+        if (gpuWanted)
+        {
+            sl_gpu_capture_reset(&gpuTable);
+            opj_sl_set_gpu_capture(decoder, &gpuTable);
+        }
+
         OPJ_BOOL decoded = opj_decode(decoder, stream, image);
+        gpuActive = gpuWanted && decoded && gpuTable.active;
 
         // count was zero.  The latter is just a sanity check before we
         // dereference the array.
@@ -567,8 +609,25 @@ public:
 
     bool isOversize() const { return oversize; }
 
+    // [S24] gives back this decode's GPU admission slot (safe to call twice)
+    void releaseGpuSlot()
+    {
+        if (gpuSlot)
+        {
+            gpuSlot = false;
+            sGpuInFlight.fetch_sub(1);
+        }
+    }
+
+    // [S24] true when the last decode() captured a block table for the GPU instead of producing pixels
+    bool gpuCaptured() const { return gpuActive; }
+    const sl_gpu_capture_t& gpuTableRef() const { return gpuTable; }
+
 private:
     bool                      oversize = false;
+    bool                      gpuActive = false;
+    bool                      gpuSlot = false;
+    sl_gpu_capture_t          gpuTable;
     opj_dparameters_t         parameters;
     opj_image_t*              image = nullptr;
     opj_codec_t*              decoder = nullptr;
@@ -908,6 +967,19 @@ LLImageJ2COJ::~LLImageJ2COJ()
 {
 }
 
+// [S24] see the header
+void LLImageJ2COJ::setGpuMaxInFlight(S32 maxInFlight)
+{
+    sGpuMaxInFlight.store(llclamp(maxInFlight, 1, 4));
+}
+
+// [S24] see the header
+void LLImageJ2COJ::setGpuDecoder(LLImageJ2COJGpuDecodeFn fn, U32 minPixels)
+{
+    sGpuMinPixels.store(minPixels);
+    sGpuDecodeFn.store(fn);
+}
+
 bool LLImageJ2COJ::initDecode(LLImageJ2C &base, LLImageRaw &raw_image, int discard_level, int* region)
 {
     base.mDiscardLevel = discard_level;
@@ -920,6 +992,69 @@ bool LLImageJ2COJ::initEncode(LLImageJ2C &base, LLImageRaw &raw_image, int block
     return false;
 }
 
+#if defined(__AVX2__)
+#include <immintrin.h>
+
+// [S24] Interleaves three or four decoded components into the raw image eight pixels at a time: rows
+// flipped, low byte kept, exactly as the scalar loop in decodeImpl() does. Returns false for any other
+// channel count so the caller uses that loop.
+static bool interleaveComponentsAVX2(const opj_image_t* image, S32 first_channel, S32 channels, U32 width, U32 height, U32 comp_width, U8* rawp)
+{
+    if (channels != 3 && channels != 4)
+    {
+        return false;
+    }
+
+    const __m256i low = _mm256_set1_epi32(0xFF);
+    const __m256i pack3 = _mm256_setr_epi8(0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, -1, -1, -1, -1,
+                                           0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, -1, -1, -1, -1);
+    const S32* src[4] = { nullptr, nullptr, nullptr, nullptr };
+    for (S32 c = 0; c < channels; c++)
+    {
+        src[c] = image->comps[first_channel + c].data;
+    }
+
+    for (U32 row = 0; row < height; row++)
+    {
+        const size_t so = (size_t)(height - 1 - row) * comp_width;
+        U8* d = rawp + (size_t)row * width * channels;
+        U32 x = 0;
+        if (channels == 4)
+        {
+            for (; x + 8 <= width; x += 8)
+            {
+                __m256i p = _mm256_and_si256(_mm256_loadu_si256((const __m256i*)(src[0] + so + x)), low);
+                p = _mm256_or_si256(p, _mm256_slli_epi32(_mm256_and_si256(_mm256_loadu_si256((const __m256i*)(src[1] + so + x)), low), 8));
+                p = _mm256_or_si256(p, _mm256_slli_epi32(_mm256_and_si256(_mm256_loadu_si256((const __m256i*)(src[2] + so + x)), low), 16));
+                p = _mm256_or_si256(p, _mm256_slli_epi32(_mm256_loadu_si256((const __m256i*)(src[3] + so + x)), 24));
+                _mm256_storeu_si256((__m256i*)(d + (size_t)x * 4), p);
+            }
+        }
+        else
+        {
+            // each block writes 28 bytes for 24 of pixel data, so stop two pixels short of the row end
+            for (; x + 10 <= width; x += 8)
+            {
+                __m256i p = _mm256_and_si256(_mm256_loadu_si256((const __m256i*)(src[0] + so + x)), low);
+                p = _mm256_or_si256(p, _mm256_slli_epi32(_mm256_and_si256(_mm256_loadu_si256((const __m256i*)(src[1] + so + x)), low), 8));
+                p = _mm256_or_si256(p, _mm256_slli_epi32(_mm256_and_si256(_mm256_loadu_si256((const __m256i*)(src[2] + so + x)), low), 16));
+                p = _mm256_shuffle_epi8(p, pack3);
+                _mm_storeu_si128((__m128i*)(d + (size_t)x * 3), _mm256_castsi256_si128(p));
+                _mm_storeu_si128((__m128i*)(d + (size_t)x * 3 + 12), _mm256_extracti128_si256(p, 1));
+            }
+        }
+        for (; x < width; x++)
+        {
+            for (S32 c = 0; c < channels; c++)
+            {
+                d[(size_t)x * channels + c] = (U8)src[c][so + x];
+            }
+        }
+    }
+    return true;
+}
+#endif
+
 bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decode_time, S32 first_channel, S32 max_channel_count)
 {
     LLImageDataLock lockIn(&base);
@@ -930,7 +1065,7 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
     U32 image_channels = 0;
     S32 data_size = base.getDataSize();
     S32 max_bytes = (base.getMaxBytes() ? base.getMaxBytes() : data_size);
-    bool decoded = decoder.decode(base.getData(), max_bytes, &image_channels, base.mDiscardLevel);
+    bool decoded = decoder.decode(base.getData(), max_bytes, &image_channels, base.mDiscardLevel, true);
 
     // [S24] hard failure: decodeChannels() drops the raw data and returns false
     if (decoder.isOversize())
@@ -972,6 +1107,61 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
 
     opj_image_t *image = decoder.getImage();
 
+    // [S24] the GPU path: tier-1 and the wavelet ran on the GPU, so the image holds no pixels. The result is
+    // rebuilt from the GPU's RGBA8 here, in the order and channel count the CPU path below produces. Any failure
+    // (device lost, unsupported stream) re-decodes the same bytes on the CPU.
+    if (decoder.gpuCaptured())
+    {
+        const sl_gpu_capture_t& table = decoder.gpuTableRef();
+        std::vector<U8> rgba;
+        LLImageJ2COJGpuDecodeFn gpuFn = sGpuDecodeFn.load();
+        const S32 gpuChannels = S32(image_channels) - first_channel;
+        const bool shapeOk = first_channel == 0 && gpuChannels == S32(table.numComps) && max_channel_count >= gpuChannels &&
+            image->comps[0].w == table.width && image->comps[0].h == table.height;
+        std::shared_ptr<void> gpuSource;
+        const bool gpuOk = gpuFn && shapeOk && gpuFn(table, rgba, gpuSource);
+        decoder.releaseGpuSlot();
+        if (gpuOk && rgba.size() == size_t(table.width) * table.height * 4)
+        {
+            const U32 width = table.width;
+            const U32 height = table.height;
+            raw_image.resize(U16(width), U16(height), S8(gpuChannels));
+            U8* dst = raw_image.getData();
+            for (U32 row = 0; row < height; row++)
+            {
+                const U8* src = rgba.data() + size_t(height - 1 - row) * width * 4;
+                U8* d = dst + size_t(row) * width * gpuChannels;
+                if (gpuChannels == 4)
+                {
+                    memcpy(d, src, size_t(width) * 4);
+                }
+                else
+                {
+                    for (U32 x = 0; x < width; x++)
+                    {
+                        d[x * 3 + 0] = src[x * 4 + 0];
+                        d[x * 3 + 1] = src[x * 4 + 1];
+                        d[x * 3 + 2] = src[x * 4 + 2];
+                    }
+                }
+            }
+            raw_image.setGpuSource(std::move(gpuSource)); // after the resize above, which drops any old handle
+            raw_image.setFromGpu(true);
+            base.setDiscardLevel(image->comps[0].factor);
+            return true; // done
+        }
+
+        // GPU could not finish: decode again on the CPU
+        LL_WARNS_ONCE("Texture") << "GPU J2K decode did not complete (shape ok " << shapeOk << "), decoding on the CPU" << LL_ENDL;
+        decoded = decoder.decode(base.getData(), max_bytes, &image_channels, base.mDiscardLevel, false);
+        if (!decoded)
+        {
+            raw_image.resize(raw_image.getWidth(), raw_image.getHeight(), S8(channels));
+            return true;
+        }
+        image = decoder.getImage();
+    }
+
     // Component buffers are allocated in an image width by height buffer.
     // The image placed in that buffer is ceil(width/2^factor) by
     // ceil(height/2^factor) and if the factor isn't zero it will be at the
@@ -1001,6 +1191,14 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
     raw_image.resize(U16(width), U16(height), S8(channels));
 
     U8 *rawp = raw_image.getData();
+
+#if defined(__AVX2__)
+    if (interleaveComponentsAVX2(image, first_channel, channels, width, height, comp_width, rawp))
+    {
+        base.setDiscardLevel(f);
+        return true; // done
+    }
+#endif
 
     // first_channel is what channel to start copying from
     // dest is what channel to copy to.  first_channel comes from the

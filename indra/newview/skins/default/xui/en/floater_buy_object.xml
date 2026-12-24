@@ -93,7 +93,7 @@
      left_delta="0"
 	 line_spacing.pixels="7"
      name="buy_text"
-     text_color="White"
+     text_color="UiTextBright"
      top_pad="5"
      use_ellipses="true"
      width="260"
@@ -110,7 +110,7 @@ Buy for L$[AMOUNT] from:
      left_delta="0"
 	 line_spacing.pixels="7"
      name="buy_name_text"
-     text_color="White"
+     text_color="UiTextBright"
      top_pad="5"
      use_ellipses="true"
      width="260">
@@ -123,7 +123,7 @@ Buy for L$[AMOUNT] from:
      label_selected="Buy"
      layout="topleft"
      left="65"
-     name="buy_btn"
+     name="buy_btn" role="caution"
      top_pad="10"
      width="100" />
     <button

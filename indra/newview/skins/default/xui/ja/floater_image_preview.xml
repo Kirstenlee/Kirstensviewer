@@ -25,7 +25,7 @@
 		画像を読み込めませんでした。
 24bitのTarga（.tga）形式で画像を保存してください。
 	</text>
-	<check_box label="可逆圧縮" name="lossless_check"/>
+	<check_box label="可逆圧縮（128×128以下）" name="lossless_check"/>
 	<button label="キャンセル" name="cancel_btn"/>
-	<button label="アップロードﾞL$[AMOUNT]" name="ok_btn"/>
+	<button label="アップロード L$[AMOUNT]" name="ok_btn"/>
 </floater>

@@ -6770,6 +6770,17 @@ void opj_j2k_decoder_set_strict_mode(opj_j2k_t *j2k, OPJ_BOOL strict)
     }
 }
 
+/* S24 : arms the GPU capture for the next decode; the table is reset here so
+ * a stale result can never be mistaken for the new one */
+void opj_j2k_sl_set_gpu_capture(opj_j2k_t *j2k, struct sl_gpu_capture* capture)
+{
+    j2k->sl_capture = capture;
+    if (capture) {
+        sl_gpu_capture_reset(capture);
+        capture->reason = SL_GPU_NOT_REQUESTED;
+    }
+}
+
 OPJ_BOOL opj_j2k_set_threads(opj_j2k_t *j2k, OPJ_UINT32 num_threads)
 {
     /* Currently we pass the thread-pool to the tcd, so we cannot re-set it */
@@ -10143,6 +10154,8 @@ OPJ_BOOL opj_j2k_decode_tile(opj_j2k_t * p_j2k,
     /* but full tile decoding is done */
     l_image_for_bounds = p_j2k->m_output_image ? p_j2k->m_output_image :
                          p_j2k->m_private_image;
+    /* S24 : hand the capture table (NULL when off) to the tile decoder */
+    p_j2k->m_tcd->sl_capture = p_j2k->sl_capture;
     if (! opj_tcd_decode_tile(p_j2k->m_tcd,
                               l_image_for_bounds->x0,
                               l_image_for_bounds->y0,

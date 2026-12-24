@@ -81,7 +81,7 @@ LLRadioGroup::Params::Params()
 
 LLRadioGroup::LLRadioGroup(const LLRadioGroup::Params& p)
 :   LLUICtrl(p),
-    mFont(p.font.isProvided() ? p.font() : LLFontDX::getFontSansSerifSmall()),
+    mFont(p.font.isProvided() ? p.font() : DXFont::getFontSansSerifSmall()),
     mSelectedIndex(-1),
     mAllowDeselect(p.allow_deselect)
 {}

@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="modal container" title="SALVAR LOOK"><button name="Save" label="Salvar" label_selected="Salvar" /><button name="Cancel" label="Cancelar" label_selected="Cancelar" /></floater>

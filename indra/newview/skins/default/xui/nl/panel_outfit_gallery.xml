@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Outfit Gallery"><text name="no_outfits_txt">Zoeken...</text><string name="no_matched_outfits_msg">Geen overeenkomende items.</string><string name="outfit_photo_string">Foto van outfit "[OUTFIT_NAME]"</string><string name="no_outfits_msg">Je hebt nog geen outfits. Probeer [secondlife:///app/search/all/ Zoeken]</string></panel>

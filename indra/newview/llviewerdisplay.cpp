@@ -51,15 +51,13 @@
 #include "llfloaterpopout.h"
 #include "llfloatertools.h"
 #include "llfocusmgr.h"
-#include "llgl.h"
-#include "llglheaders.h"
 #include "llgltfmateriallist.h"
 #include "llhudmanager.h"
 #include "llimagepng.h"
 #include "llmachineid.h"
 #include "llmemory.h"
 #include "llparcel.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llsdjson.h"
 #include "llselectmgr.h"
 #include "llsky.h"
@@ -87,7 +85,6 @@
 #include "llvoavatarself.h"
 #include "llvograss.h"
 #include "llworld.h"
-#include "pipeline.h"
 
 #include <boost/json.hpp>
 
@@ -108,7 +105,6 @@ LLPointer<LLViewerTexture> gDisconnectedImagep = nullptr;
 bool         gTeleportDisplay = false;
 LLFrameTimer gTeleportDisplayTimer;
 LLFrameTimer gTeleportArrivalTimer;
-constexpr F32 RESTORE_GL_TIME = 5.f;  // Wait this long while reloading textures before we raise the curtain
 
 bool gForceRenderLandFence = false;
 bool gDisplaySwapBuffers = false;
@@ -172,12 +168,7 @@ void display_startup()
 	// Written as branch to appease GCC which doesn't like different
 	// pointer types across ternary ops
 	//
-	if (!LLViewerFetchedTexture::sWhiteImagep.isNull())
-	{
-		LLTexUnit::sWhiteTexture = LLViewerFetchedTexture::sWhiteImagep->getTexName();
-	}
-
-	LLGLSDefault gls_default;
+DXDefaultState gls_default;
 
 	// Required for HTML update in login screen
 	static S32 frame_count = 0;
@@ -203,7 +194,7 @@ void display_startup()
 		gViewerWindow->draw();
 	gDX.flush();
 
-	LLVertexBuffer::unbind();
+	DXVertexBuffer::unbind();
 
 	if (gViewerWindow && gViewerWindow->getWindow())
 		gViewerWindow->getWindow()->swapBuffers();
@@ -493,10 +484,10 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		for_snapshot = false;
 	}
 
-	LLGLSDefault gls_default;
+	DXDefaultState gls_default;
 	DXDepthTest gls_depth(true, true, DX_LEQUAL);
 
-	LLVertexBuffer::unbind();
+	DXVertexBuffer::unbind();
 
 	DXPipeline::disableLights(gPipeline);
 
@@ -522,7 +513,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		// PROVEN-safe call site is deep inside render_ui() (below, past
 		// this early return), after a large amount of matrix/GL-state
 		// preamble (gDX.pushMatrix() of the live camera, gPipeline.
-		// renderFinalize(), HUD rendering, LLGLSDefault/DXUIDefault
+		// renderFinalize(), HUD rendering, DXDefaultState/DXUIDefault
 		// guards...) that this branch has no way to safely replicate or
 		// skip past without risking touching the very backbuffer this
 		// early-exit exists to avoid. Net effect: a popped-out floater's
@@ -588,8 +579,8 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 	// Logic for forcing window updates if we're in drone mode.
 	//
 
-	// *TODO: Investigate running display() during gHeadlessClient.  See if this early exit is needed DK 2011-02-18
-	if (gHeadlessClient)
+	// *TODO: Investigate running display() during a headless run.  See if this early exit is needed DK 2011-02-18
+	if (DXDeviceInfo::sHeadlessClient)
 	{
 		static F32 last_update_time = 0.f;
 		if ((gFrameTimeSeconds - last_update_time) > 1.f)
@@ -613,7 +604,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 
 	if (gShaderProfileFrame)
 	{
-		LLHLSLShader::initProfile();
+		DXShaderProgram::initProfile();
 	}
 
 	//DXState::verify(false);
@@ -623,7 +614,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 	// Update GL Texture statistics (used for discard logic?)
 	//
 
-	LLImageDX::updateStats(gFrameTimeSeconds);
+	DXImage::updateStats(gFrameTimeSeconds);
 
 	static LLCachedControl<S32> avatar_name_tag_mode(gSavedSettings, "AvatarNameTagMode", 1);
 	static LLCachedControl<S32> name_tag_show_group_titles(gSavedSettings, "GroupTitlesTagMode", 2 /*all group tags*/);
@@ -665,26 +656,6 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		gViewerWindow->setProgressPercent(percent_done);
 		gViewerWindow->setProgressMessage(std::string());
 	}
-	else
-		if (gRestoreGL)
-		{
-			F32 percent_done = gRestoreGLTimer.getElapsedTimeF32() * 100.f / RESTORE_GL_TIME;
-			if (percent_done > 100.f)
-			{
-				gViewerWindow->setShowProgress(false);
-				gRestoreGL = false;
-			}
-			else
-			{
-				if (LLApp::isExiting())
-				{
-					percent_done = 100.f;
-				}
-
-				gViewerWindow->setProgressPercent(percent_done);
-			}
-			gViewerWindow->setProgressMessage(std::string());
-		}
 
 	//
 	// Update the camera
@@ -801,7 +772,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 			const F32 max_geom_update_time = 0.005f * 10.f * geom_budget_dt; // 50 ms/second update time
 			DXPipeline::createObjects(gPipeline, max_geom_update_time);
 			DXPipeline::processPartitionQ(gPipeline);
-			DXPipeline::updateGeom(gPipeline, max_geom_update_time);
+			DXPipeline::updateGeom(gPipeline);
 		}
 
 		DXPipeline::updateGL(gPipeline);
@@ -810,7 +781,6 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		LLDrawable::incrementVisible();
 
 		LLSpatialGroup::sNoDelete = true;
-		LLTexUnit::sWhiteTexture = LLViewerFetchedTexture::sWhiteImagep->getTexName();
 
 		S32 occlusion = DXPipeline::sUseOcclusion;
 		if (gDepthDirty)
@@ -844,7 +814,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 				}
 				DXGpuTimer::mark(DXGpuMarker::ShadowsDone);
 
-				LLVertexBuffer::unbind();
+				DXVertexBuffer::unbind();
 
 				glm::mat4 proj = get_current_projection();
 				glm::mat4 mod = get_current_modelview();
@@ -853,9 +823,9 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 
 				set_current_projection(proj);
 				set_current_modelview(mod);
-				gDX.matrixMode(LLRender::MM_PROJECTION);
+				gDX.matrixMode(DXRender::MM_PROJECTION);
 				gDX.loadMatrix(glm::value_ptr(proj));
-				gDX.matrixMode(LLRender::MM_MODELVIEW);
+				gDX.matrixMode(DXRender::MM_MODELVIEW);
 				gDX.loadMatrix(glm::value_ptr(mod));
 				gViewerWindow->setup3DViewport();
 
@@ -918,8 +888,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 
 		gDX.setColorWriteMask(true, false); // depth-only, matches the render pass right below
 
-		if (!(LLAppViewer::instance()->logoutRequestSent() && LLAppViewer::instance()->hasSavedFinalSnapshot())
-			&& !gRestoreGL)
+		if (!(LLAppViewer::instance()->logoutRequestSent() && LLAppViewer::instance()->hasSavedFinalSnapshot()))
 		{
 				LLViewerCamera::sCurCameraID = LLViewerCamera::CAMERA_WORLD;
 
@@ -938,7 +907,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 				gOcclusionProgram.bind();
 				for (U32 i = 0; i < num_types; i++)
 				{
-					DXPipeline::renderObjects(gPipeline, types[i], LLVertexBuffer::MAP_VERTEX, false);
+					DXPipeline::renderObjects(gPipeline, types[i], DXVertexBuffer::MAP_VERTEX, false);
 				}
 
 				gOcclusionProgram.unbind();
@@ -953,9 +922,9 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 			for (S32 i = 0; i < gDXDeviceInfo.mNumTextureImageUnits; i++)
 			{ //dummy cleanup of any currently bound textures
 				// mCurrTexType never leaves TT_NONE under DX_RENDER (see
-				// LLHLSLShader::disableTexture()), so the getCurrType() gate below
+				// DXShaderProgram::disableTexture()), so the getCurrType() gate below
 				// never fires here - unbind unconditionally instead.
-				gDX.getTexUnit(i)->unbind(LLTexUnit::TT_TEXTURE); // disable() is the same unbind, so it is not repeated
+				gDX.getTexUnit(i)->unbind(DXTexUnit::TT_TEXTURE); // disable() is the same unbind, so it is not repeated
 			}
 		}
 
@@ -997,7 +966,7 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		// ctor over the object_kind_t tag ctor (fails against boost::json 1.91).
 		boost::json::value stats(boost::json::object_kind);
 		getProfileStatsContext(stats.as_object());
-		LLHLSLShader::finishProfile(stats);
+		DXShaderProgram::finishProfile(stats);
 
 		auto report_name = getProfileStatsFilename();
 		std::ofstream outf(report_name);
@@ -1087,14 +1056,13 @@ void display_cube_face()
 	llassert(!gTeleportDisplay);
 	llassert(LLStartUp::getStartupState() >= STATE_PRECACHE);
 	llassert(!LLAppViewer::instance()->logoutRequestSent());
-	llassert(!gRestoreGL);
 
 	bool rebuild = false;
 
-	LLGLSDefault gls_default;
+	DXDefaultState gls_default;
 	DXDepthTest gls_depth(true, true, DX_LEQUAL);
 
-	LLVertexBuffer::unbind();
+	DXVertexBuffer::unbind();
 
 	DXPipeline::disableLights(gPipeline);
 
@@ -1203,9 +1171,9 @@ void display_cube_face()
 
 void render_hud_attachments()
 {
-	gDX.matrixMode(LLRender::MM_PROJECTION);
+	gDX.matrixMode(DXRender::MM_PROJECTION);
 	gDX.pushMatrix();
-	gDX.matrixMode(LLRender::MM_MODELVIEW);
+	gDX.matrixMode(DXRender::MM_MODELVIEW);
 	gDX.pushMatrix();
 
 	glm::mat4 current_proj = get_current_projection();
@@ -1310,9 +1278,9 @@ void render_hud_attachments()
 		DXPipeline::sUseOcclusion = use_occlusion;
 		DXPipeline::sRenderingHUDs = false;
 	}
-	gDX.matrixMode(LLRender::MM_PROJECTION);
+	gDX.matrixMode(DXRender::MM_PROJECTION);
 	gDX.popMatrix();
-	gDX.matrixMode(LLRender::MM_MODELVIEW);
+	gDX.matrixMode(DXRender::MM_MODELVIEW);
 	gDX.popMatrix();
 
 	set_current_projection(current_proj);
@@ -1321,7 +1289,9 @@ void render_hud_attachments()
 
 LLRect get_whole_screen_region()
 {
-	LLRect whole_screen = gViewerWindow->getWorldViewRectScaled();
+	// [S24] HUD space stops below an island top bar
+	LLRect whole_screen = gViewerWindow->getHUDViewRectScaled();
+	const S32 hud_height = whole_screen.getHeight();
 
 	// apply camera zoom transform (for high res screenshots)
 	F32 zoom_factor = LLViewerCamera::getInstance()->getZoomFactor();
@@ -1330,11 +1300,11 @@ LLRect get_whole_screen_region()
 	{
 		S32 num_horizontal_tiles = llceil(zoom_factor);
 		S32 tile_width = ll_round((F32)gViewerWindow->getWorldViewWidthScaled() / zoom_factor);
-		S32 tile_height = ll_round((F32)gViewerWindow->getWorldViewHeightScaled() / zoom_factor);
+		S32 tile_height = ll_round((F32)hud_height / zoom_factor);
 		int tile_y = sub_region / num_horizontal_tiles;
 		int tile_x = sub_region - (tile_y * num_horizontal_tiles);
 
-		whole_screen.setLeftTopAndSize(tile_x * tile_width, gViewerWindow->getWorldViewHeightScaled() - (tile_y * tile_height), tile_width, tile_height);
+		whole_screen.setLeftTopAndSize(tile_x * tile_width, hud_height - (tile_y * tile_height), tile_width, tile_height);
 	}
 	return whole_screen;
 }
@@ -1347,20 +1317,22 @@ bool get_hud_matrices(const LLRect& screen_region, glm::mat4& proj, glm::mat4& m
 		LLBBox hud_bbox = gAgentAvatarp->getHUDBBox();
 
 		F32 hud_depth = llmax(1.f, hud_bbox.getExtentLocal().mV[VX] * 1.1f);
-		proj = glm::ortho(-0.5f * LLViewerCamera::getInstance()->getAspect(), 0.5f * LLViewerCamera::getInstance()->getAspect(), -0.5f, 0.5f, 0.f, hud_depth);
+		const F32 aspect_ratio = gViewerWindow->getHUDAspect();
+		const F32 hud_height = (F32)gViewerWindow->getHUDViewRectScaled().getHeight();
+		proj = glm::ortho(-0.5f * aspect_ratio, 0.5f * aspect_ratio, -0.5f, 0.5f, 0.f, hud_depth);
 		proj[2][2] = -0.01f;
 
-		F32 aspect_ratio = LLViewerCamera::getInstance()->getAspect();
-
 		F32 scale_x = (F32)gViewerWindow->getWorldViewWidthScaled() / (F32)screen_region.getWidth();
-		F32 scale_y = (F32)gViewerWindow->getWorldViewHeightScaled() / (F32)screen_region.getHeight();
+		F32 scale_y = hud_height / (F32)screen_region.getHeight();
 
 		glm::mat4 mat = glm::identity<glm::mat4>();
 		mat = glm::translate(mat,
 			glm::vec3(clamp_rescale((F32)(screen_region.getCenterX() - screen_region.mLeft), 0.f, (F32)gViewerWindow->getWorldViewWidthScaled(), 0.5f * scale_x * aspect_ratio, -0.5f * scale_x * aspect_ratio),
-				clamp_rescale((F32)(screen_region.getCenterY() - screen_region.mBottom), 0.f, (F32)gViewerWindow->getWorldViewHeightScaled(), 0.5f * scale_y, -0.5f * scale_y),
+				clamp_rescale((F32)(screen_region.getCenterY() - screen_region.mBottom), 0.f, hud_height, 0.5f * scale_y, -0.5f * scale_y),
 				0.f));
 		mat = glm::scale(mat, glm::vec3(scale_x, scale_y, 1.f));
+		// a high resolution snapshot tiles HUD space itself; the squeeze would shrink every tile
+		if (LLViewerCamera::getInstance()->getZoomFactor() <= 1.f) { proj = gViewerWindow->getHUDClipTransform() * proj; }
 		proj *= mat;
 
 		glm::mat4 tmp_model = glm::make_mat4(OGL_TO_CFR_ROTATION);
@@ -1397,11 +1369,11 @@ bool setup_hud_matrices(const LLRect& screen_region)
 	if (!result) return result;
 
 	// set up transform to keep HUD objects in front of camera
-	gDX.matrixMode(LLRender::MM_PROJECTION);
+	gDX.matrixMode(DXRender::MM_PROJECTION);
 	gDX.loadMatrix(glm::value_ptr(proj));
 	set_current_projection(proj);
 
-	gDX.matrixMode(LLRender::MM_MODELVIEW);
+	gDX.matrixMode(DXRender::MM_MODELVIEW);
 	gDX.loadMatrix(glm::value_ptr(model));
 	set_current_modelview(model);
 	return true;
@@ -1427,12 +1399,12 @@ void render_ui(F32 zoom_factor, int subfield)
 		gDX.loadMatrix((const F32*)live_modelview.mMatrix);
 		set_current_modelview(glm::make_mat4((const F32*)live_modelview.mMatrix));
 
-		gDX.matrixMode(LLRender::MM_PROJECTION);
+		gDX.matrixMode(DXRender::MM_PROJECTION);
 		gDX.pushMatrix();
 		const LLMatrix4& live_projection = LLViewerCamera::getInstance()->getProjection();
 		gDX.loadMatrix((const F32*)live_projection.mMatrix);
 		set_current_projection(glm::make_mat4((const F32*)live_projection.mMatrix));
-		gDX.matrixMode(LLRender::MM_MODELVIEW);
+		gDX.matrixMode(DXRender::MM_MODELVIEW);
 	}
 
 	// apply gamma correction and post effects
@@ -1452,10 +1424,10 @@ void render_ui(F32 zoom_factor, int subfield)
 		{
 			if (!gSnapshot)
 			{
-				gDX.matrixMode(LLRender::MM_PROJECTION);
+				gDX.matrixMode(DXRender::MM_PROJECTION);
 				gDX.popMatrix();
 				set_current_projection(saved_proj);
-				gDX.matrixMode(LLRender::MM_MODELVIEW);
+				gDX.matrixMode(DXRender::MM_MODELVIEW);
 				set_current_modelview(saved_view);
 				gDX.popMatrix();
 			}
@@ -1478,7 +1450,7 @@ void render_ui(F32 zoom_factor, int subfield)
 		render_hud_elements();
 		render_hud_attachments();
 
-		LLGLSDefault gls_default;
+		DXDefaultState gls_default;
 		DXUIDefault gls_ui;
 		{
 			DXPipeline::disableLights(gPipeline);
@@ -1529,10 +1501,10 @@ void render_ui(F32 zoom_factor, int subfield)
 
 	if (!gSnapshot)
 	{
-		gDX.matrixMode(LLRender::MM_PROJECTION);
+		gDX.matrixMode(DXRender::MM_PROJECTION);
 		gDX.popMatrix();
 		set_current_projection(saved_proj);
-		gDX.matrixMode(LLRender::MM_MODELVIEW);
+		gDX.matrixMode(DXRender::MM_MODELVIEW);
 		set_current_modelview(saved_view);
 		gDX.popMatrix();
 	}
@@ -1552,8 +1524,8 @@ void swap()
 
 void renderCoordinateAxes()
 {
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-	gDX.begin(LLRender::LINES);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+	gDX.begin(DXRender::LINES);
 	gDX.color3f(1.0f, 0.0f, 0.0f);   // i direction = X-Axis = red
 	gDX.vertex3f(0.0f, 0.0f, 0.0f);
 	gDX.vertex3f(2.0f, 0.0f, 0.0f);
@@ -1602,10 +1574,10 @@ void renderCoordinateAxes()
 void draw_axes()
 {
 	DXUIDefault gls_ui;
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	// A vertical white line at origin
 	LLVector3 v = gAgent.getPositionAgent();
-	gDX.begin(LLRender::LINES);
+	gDX.begin(DXRender::LINES);
 	gDX.color3f(1.0f, 1.0f, 1.0f);
 	gDX.vertex3f(0.0f, 0.0f, 0.0f);
 	gDX.vertex3f(0.0f, 0.0f, 40.0f);
@@ -1619,7 +1591,7 @@ void draw_axes()
 
 void render_ui_3d()
 {
-	LLGLSPipeline gls_pipeline;
+	DXPipelineState gls_pipeline;
 
 	//////////////////////////////////////
 	//
@@ -1673,6 +1645,8 @@ void render_ui_2d()
 
 	//  Menu overlays, HUD, etc
 	gViewerWindow->setup2DRender();
+	// [S24] never inherit the world pass's blend: left additive (no name tag drawn), the dark glass fills vanish
+	gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
 	F32 zoom_factor = LLViewerCamera::getInstance()->getZoomFactor();
 	S16 sub_region = LLViewerCamera::getInstance()->getZoomSubRegion();
@@ -1683,8 +1657,8 @@ void render_ui_2d()
 		int pos_y = sub_region / llceil(zoom_factor);
 		int pos_x = sub_region - (pos_y * llceil(zoom_factor));
 		// offset for this tile
-		LLFontDX::sCurOrigin.mX -= ll_round((F32)gViewerWindow->getWindowWidthScaled() * (F32)pos_x / zoom_factor);
-		LLFontDX::sCurOrigin.mY -= ll_round((F32)gViewerWindow->getWindowHeightScaled() * (F32)pos_y / zoom_factor);
+		DXFont::sCurOrigin.mX -= ll_round((F32)gViewerWindow->getWindowWidthScaled() * (F32)pos_x / zoom_factor);
+		DXFont::sCurOrigin.mY -= ll_round((F32)gViewerWindow->getWindowHeightScaled() * (F32)pos_y / zoom_factor);
 	}
 
 	// render outline for HUD
@@ -1693,7 +1667,7 @@ void render_ui_2d()
 		gUIProgram.bind();
 		gDX.pushMatrix();
 		S32 half_width = (gViewerWindow->getWorldViewWidthScaled() / 2);
-		S32 half_height = (gViewerWindow->getWorldViewHeightScaled() / 2);
+		S32 half_height = (gViewerWindow->getHUDViewRectScaled().getHeight() / 2);
 		gDX.scalef(LLUI::getScaleFactor().mV[VX], LLUI::getScaleFactor().mV[VY], 1.f);
 		gDX.translatef((F32)half_width, (F32)half_height, 0.f);
 		F32 zoom = gAgentCamera.mHUDCurZoom;
@@ -1704,13 +1678,13 @@ void render_ui_2d()
 		gUIProgram.unbind();
 	}
 
-	// RenderUIBuffer's screen-aligned UI cache relies on unconverted GL calls (LLTexUnit::bind
-	// with DXRenderTarget*, plus raw glClear()) - bypassed under DX_RENDER like LLUIImage's
+	// RenderUIBuffer's screen-aligned UI cache relies on unconverted GL calls (DXTexUnit::bind
+	// with DXRenderTarget*, plus raw glClear()) - bypassed under DX_RENDER like DXUIImage's
 	// display-list cache. Off by default; falls back to the direct-draw path either way.
 	gViewerWindow->draw();
 
 	// reset current origin for font rendering, in case of tiling render
-	LLFontDX::sCurOrigin.set(0, 0);
+	DXFont::sCurOrigin.set(0, 0);
 }
 
 void render_disconnected_background()
@@ -1758,7 +1732,7 @@ void render_disconnected_background()
 		raw->expandToPowerOfTwo();
 		gDisconnectedImagep = LLViewerTextureManager::getLocalTexture(raw.get(), false);
 		gStartTexture = gDisconnectedImagep;
-		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	}
 
 	// Make sure the progress view always fills the entire window.
@@ -1780,7 +1754,7 @@ void render_disconnected_background()
 			gDX.getTexUnit(0)->bind(gDisconnectedImagep);
 			gDX.color4f(1.f, 1.f, 1.f, 1.f);
 			dx_rect_2d_simple_tex(width, height);
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 		}
 		gDX.popMatrix();
 	}

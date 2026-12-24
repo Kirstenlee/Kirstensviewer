@@ -29,7 +29,7 @@
 #include "llavatarappearance.h"
 #include "lllocaltextureobject.h"
 #include "lltexlayer.h"
-#include "lltexturemanagerbridge.h"
+#include "DXTextureBase.h"
 #include "llvisualparam.h"
 #include "llavatarappearancedefines.h"
 #include "llwearable.h"
@@ -455,7 +455,7 @@ LLWearable::EImportResult LLWearable::importStream( std::istream& input_stream, 
                 return LLWearable::FAILURE;
         }
         LLUUID id = LLUUID(uuid_buffer);
-        DXTextureBase* image = gTextureManagerBridgep->getFetchedTexture( id );
+        DXTextureBase* image = gDXTextureProvider->getFetchedTexture( id );
         if( mTEMap.find(te) != mTEMap.end() )
         {
                 delete mTEMap[te];
@@ -604,7 +604,7 @@ void LLWearable::syncImages(te_map_t &src, te_map_t &dst)
             {
                 // there is no Local Texture Object in the source image map. Get defaults values for populating the destination image map.
                 image_id = getDefaultTextureImageID((ETextureIndex) te);
-                image = gTextureManagerBridgep->getFetchedTexture( image_id );
+                image = gDXTextureProvider->getFetchedTexture( image_id );
             }
 
             if( dst.find(te) != dst.end() )

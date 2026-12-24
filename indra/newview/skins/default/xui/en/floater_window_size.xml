@@ -105,7 +105,7 @@
      left="15"
      top_pad="5"
      width="180"
-     text_color="Yellow"
+     text_color="UiWarning"
      visible="false"
      word_wrap="true">
      Window sizing not available in borderless mode.

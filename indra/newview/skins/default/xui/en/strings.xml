@@ -4216,7 +4216,7 @@ Try enclosing path to the editor with double quotes.
   <string name="Command_Conversations_Label">Conversations</string>
   <string name="Command_Compass_Label">Compass</string>
   <string name="Command_Destinations_Label">Destinations</string>
-  <string name="Command_Environments_Label">My Environments</string>
+  <string name="Command_Environments_Label">Environment</string>
   <string name="Command_Gestures_Label">Gestures</string>
   <string name="Command_AO_Label">AO</string>
   <string name="Command_Grid_Status_Label">Grid status</string>
@@ -4249,7 +4249,7 @@ Try enclosing path to the editor with double quotes.
   <string name="Command_Conversations_Tooltip">Converse with everyone</string>
   <string name="Command_Compass_Tooltip">Compass</string>
   <string name="Command_Destinations_Tooltip">Destinations of interest</string>
-  <string name="Command_Environments_Tooltip">My Environments</string>
+  <string name="Command_Environments_Tooltip">Environment</string>
   <string name="Command_Gestures_Tooltip">Gestures for your avatar</string>
   <string name="Command_AO_Tooltip">Configure the viewer AO</string>
   <string name="Command_Grid_Status_Tooltip">Show current Grid status</string>

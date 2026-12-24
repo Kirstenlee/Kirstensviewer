@@ -28,12 +28,12 @@
 
 // File includes
 #include "lltoolmorph.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 // Library includes
 #include "llaudioengine.h"
 #include "llviewercontrol.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llwearable.h"
 #include "sound_ids.h"
 #include "v3math.h"
@@ -57,7 +57,6 @@
 #include "llviewerwearable.h"
 #include "llviewerwindow.h"
 #include "llvoavatarself.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 
@@ -225,12 +224,12 @@ bool LLVisualParamHint::render()
     gDX.pushUIMatrix();
     gDX.loadUIIdentity();
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
     gDX.loadIdentity();
     gDX.ortho(0.0f, (F32)mFullWidth, 0.0f, (F32)mFullHeight, -1.0f, 1.0f);
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.loadIdentity();
 
@@ -240,10 +239,10 @@ bool LLVisualParamHint::render()
     //DXState::verify(true);
     mBackgroundp->draw(0, 0, mFullWidth, mFullHeight);
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.popMatrix();
 
     mNeedsUpdate = false;
@@ -296,9 +295,9 @@ bool LLVisualParamHint::render()
             << LL_ENDL;
         DXDepthTest gls_depth(true, true);
         gDX.flush();
-        gDX.setSceneBlendType(LLRender::BT_REPLACE);
+        gDX.setSceneBlendType(DXRender::BT_REPLACE);
         DXPipeline::generateImpostor(gPipeline, gAgentAvatarp, true);
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
         gDX.flush();
     }
 
@@ -331,7 +330,7 @@ void LLVisualParamHint::draw(F32 alpha)
     gDX.color4f(1.f, 1.f, 1.f, alpha);
 
     DXUIDefault gls_ui;
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         // S24 : Task #256 - V flipped vs upstream's identical draw() (texCoord
         // 0/1 swapped on every vertex here vs there) to compensate for
@@ -359,7 +358,7 @@ void LLVisualParamHint::draw(F32 alpha)
     }
     gDX.end();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 }
 
 //-----------------------------------------------------------------------------

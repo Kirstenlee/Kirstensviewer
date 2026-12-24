@@ -31,7 +31,7 @@
 #include "../llui/llview.h"
 #include "llmutelist.h"
 #include "llspeakingindicatormanager.h"
-//#include "../llui/lluiimage.h"
+//#include "DXUIImage.h"
 
 class LLTextBox;
 class LLUICtrlFactory;
@@ -47,7 +47,7 @@ public:
     struct Params : public LLInitParam::Block<Params, LLView::Params>
     {
         Optional<bool>  draw_border;
-        Mandatory<LLUIImage*>   image_mute,
+        Mandatory<DXUIImage*>   image_mute,
                                 image_off,
                                 image_on,
                                 image_level_1,
@@ -149,12 +149,12 @@ private:
     bool            mIsMuted;
     bool            mIsTalking;
     bool            mShowParticipantsSpeaking;
-    LLPointer<LLUIImage> mImageMute;
-    LLPointer<LLUIImage> mImageOff;
-    LLPointer<LLUIImage> mImageOn;
-    LLPointer<LLUIImage> mImageLevel1;
-    LLPointer<LLUIImage> mImageLevel2;
-    LLPointer<LLUIImage> mImageLevel3;
+    LLPointer<DXUIImage> mImageMute;
+    LLPointer<DXUIImage> mImageOff;
+    LLPointer<DXUIImage> mImageOn;
+    LLPointer<DXUIImage> mImageLevel1;
+    LLPointer<DXUIImage> mImageLevel2;
+    LLPointer<DXUIImage> mImageLevel3;
 
     /** whether to deal with LLVoiceClient::getInstance() directly */
     bool            mAutoUpdate;

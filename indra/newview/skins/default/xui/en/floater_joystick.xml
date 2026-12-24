@@ -899,7 +899,7 @@
      label="SpaceNavigator Defaults"
      layout="topleft"
      left="359"
-     name="SpaceNavigatorDefaults"
+     name="SpaceNavigatorDefaults" role="caution"
      top="437"
      width="200" />
     <button

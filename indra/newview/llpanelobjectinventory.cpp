@@ -96,7 +96,7 @@ public:
                       U32 flags=0);
     virtual ~LLTaskInvFVBridge() {}
 
-    virtual LLFontDX::StyleFlags getLabelStyle() const { return LLFontDX::NORMAL; }
+    virtual DXFont::StyleFlags getLabelStyle() const { return DXFont::NORMAL; }
     virtual std::string getLabelSuffix() const { return LLStringUtil::null; }
 
     static LLTaskInvFVBridge* createObjectBridge(LLPanelObjectInventory* panel,
@@ -121,7 +121,7 @@ public:
     virtual time_t getCreationDate() const;
     virtual void setCreationDate(time_t creation_date_utc);
 
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void openItem();
     virtual bool canOpenItem() const { return false; }
     virtual void closeItem() {}
@@ -273,7 +273,7 @@ void LLTaskInvFVBridge::setCreationDate(time_t creation_date_utc)
 {
 }
 
-LLUIImagePtr LLTaskInvFVBridge::getIcon() const
+DXUIImagePtr LLTaskInvFVBridge::getIcon() const
 {
     const bool item_is_multi = mFlags & LLInventoryItemFlags::II_FLAGS_OBJECT_HAS_MULTIPLE_ITEMS;
 
@@ -567,7 +567,7 @@ public:
         const LLUUID& uuid,
         const std::string& name);
 
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual const std::string& getDisplayName() const;
     virtual bool isItemRenameable() const { return false; }
     // virtual bool isItemCopyable() const { return false; }
@@ -594,7 +594,7 @@ LLTaskCategoryBridge::LLTaskCategoryBridge(
 }
 
 // virtual
-LLUIImagePtr LLTaskCategoryBridge::getIcon() const
+DXUIImagePtr LLTaskCategoryBridge::getIcon() const
 {
     return LLUI::getUIImage("Inv_FolderClosed");
 }
@@ -896,13 +896,13 @@ public:
                        const std::string& name) :
         LLTaskInvFVBridge(panel, uuid, name) {}
 
-    LLUIImagePtr getIcon() const override;
+    DXUIImagePtr getIcon() const override;
 
     //static bool enableIfCopyable( void* userdata );
 };
 
 // virtual
-LLUIImagePtr LLTaskScriptBridge::getIcon() const
+DXUIImagePtr LLTaskScriptBridge::getIcon() const
 {
     // Pass the item's flags so the script subtype (e.g. SST_LUA) is honored
     // and the correct icon (Inv_Script vs Inv_Script_Luau) is selected.
@@ -1121,11 +1121,11 @@ public:
                          U32 flags) :
         LLTaskInvFVBridge(panel, uuid, name, flags) {}
 
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
 };
 
 // virtual
-LLUIImagePtr LLTaskWearableBridge::getIcon() const
+DXUIImagePtr LLTaskWearableBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(mAssetType, mInventoryType, mFlags, false );
 }
@@ -1143,12 +1143,12 @@ public:
         U32 flags) :
         LLTaskInvFVBridge(panel, uuid, name, flags) {}
 
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual LLSettingsType::type_e  getSettingsType() const;
 };
 
 // virtual
-LLUIImagePtr LLTaskSettingsBridge::getIcon() const
+DXUIImagePtr LLTaskSettingsBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(mAssetType, mInventoryType, mFlags, false);
 }
@@ -1777,12 +1777,12 @@ void LLPanelObjectInventory::draw()
 
         if (!text.empty())
         {
-            LLFontDX::getFontSansSerif()->renderUTF8(text, 0,
+            DXFont::getFontSansSerif()->renderUTF8(text, 0,
                 (S32)(getRect().getWidth() * 0.5f),
                 10,
                 LLColor4(1, 1, 1, 1),
-                LLFontDX::HCENTER,
-                LLFontDX::BOTTOM);
+                DXFont::HCENTER,
+                DXFont::BOTTOM);
         }
     }
 }

@@ -27,7 +27,7 @@
 
 #include "kvappearance.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvpickers.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
@@ -35,7 +35,7 @@
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
 #include "llfloater.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllayoutstack.h"
 #include "llradiogroup.h"
 #include "lltabcontainer.h"
@@ -47,7 +47,6 @@ namespace
 {
     using namespace kvui;
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 
     // The buttons are drawn by the ground, behind everything: a page that paints its own background would hide them
     void clearBackground(LLView* view)
@@ -81,9 +80,9 @@ namespace
         const LLFloater* floater = header->getParentByType<LLFloater>();
         if (!floater || floater->getName() != "floater_my_appearance") { return false; }
         LLColor4 accent, accent2;
-        themeColors(themeIndex(), accent, accent2);
+        themeColors(kvui::windowTheme(header), accent, accent2);
         const LLRect rc = header->getLocalRect();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, withAlpha(accent, selected ? 0.24f : (hovered ? 0.16f : 0.08f)), true);
         dx_rect_2d(LLRect(rc.mLeft, rc.mBottom + 1, rc.mRight, rc.mBottom), withAlpha(accent, 0.4f), true);
         return true;
@@ -111,9 +110,9 @@ void kvappearance::dress(LLFloater* floater)
     {
         const LLView* editor = wearable_handle.get();
         const LLView* parts = outfit_handle.get();
-        const std::string title = (editor && editor->getVisible()) ? kvtr("EDIT WEARABLE") : ((parts && parts->getVisible()) ? kvtr("EDIT OUTFIT") : "S24 " + kvtr("APPEARANCE"));
+        const std::string title = (editor && editor->getVisible()) ? kvtr("EDIT WEARABLE") : ((parts && parts->getVisible()) ? kvtr("EDIT OUTFIT") : kvui::headTitle("S24 " + kvtr("APPEARANCE")));
         TextList text;
-        addText(text, title, LLFontDX::getFontSansSerifSmallBold(), 8, ground->getLocalRect().mTop - 14, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, title, DXFont::getFontSansSerifSmallBold(), 8, ground->getLocalRect().mTop - 14, accent, DXFont::LEFT, DXFont::VCENTER);
         flushText(text);
     });
 }

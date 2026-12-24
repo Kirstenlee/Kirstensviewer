@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="window_size" title="VENSTERGROOTTE"><button name="cancel_btn" label="Annuleer" /><button name="set_btn" label="Kies" /><text name="windowsize_text">Venstergrootte instellen:</text><combo_box name="window_size_combo" tool_tip="breedte x hoogte"><combo_box.item name="item1" label="1000 x 700 (standaard)" /></combo_box><text name="borderless_warning">Venstergrootte niet beschikbaar in randloze modus.</text></floater>

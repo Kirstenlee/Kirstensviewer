@@ -28,10 +28,10 @@
 #include "kvdestinations.h"
 #include "kvlang.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llfloaterdestinations.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llmediactrl.h"
 #include "lltimer.h"
 #include "lltooltip.h"
@@ -48,12 +48,12 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kOk(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kOk = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     struct Place { const char* name; const char* path; };
     const S32 kShortCount = 6;
@@ -66,7 +66,6 @@ namespace
         { KVTR_NOOP("Education"), "learning" }, { KVTR_NOOP("Fashion & Style"), "fashion" }, { KVTR_NOOP("Shopping Events"), "shopping-events" }, { KVTR_NOOP("All Destinations"), "" } };
     const S32 kPlaceCount = (S32)(sizeof(kPlaces) / sizeof(kPlaces[0]));
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 
     std::string upper(const std::string& s)
     {
@@ -87,9 +86,9 @@ void KVDestinationsView::draw()
     LLFloaterDestinations* fl = getParentByType<LLFloaterDestinations>();
     if (!fl) { return; }
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
@@ -110,21 +109,24 @@ void KVDestinationsView::draw()
     auto chip = [&](const LLRect& rc, const std::string& label, bool on, bool enabled, Action a, S32 index, const std::string& tip)
     {
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.85f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
-        if (!label.empty()) { addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER); }
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, accent, enabled, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.85f) : kvpalette::veil(enabled ? 0.16f : 0.08f), false);
+        }
+        if (!label.empty()) { addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER); }
         if (enabled) { hit(rc, a, index, tip); }
     };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
 
     S32 y = H - pad;
     const S32 row = lh + 12;
     {
-        addText(text, "S24 " + kvtr("DESTINATIONS"), bold, pad, y - row / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        addText(text, kvui::headTitle("S24 " + kvtr("DESTINATIONS")), bold, pad, y - row / 2, accent, DXFont::LEFT, DXFont::VCENTER);
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 w = sm->getWidth(disp) + 18;
         chip(LLRect(W - pad - w, y, W - pad, y - row), disp, false, true, A_DISP, 0, std::string());
         y -= row + 8;
@@ -137,8 +139,8 @@ void KVDestinationsView::draw()
         auto arrow = [&](const LLRect& rc, bool left, bool enabled)
         {
             const F32 cx = (F32)(rc.mLeft + rc.mRight) / 2.f, cy = (F32)(rc.mTop + rc.mBottom) / 2.f;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.begin(DXRender::TRIANGLES);
             gDX.color4fv(enabled ? kText.mV : kMute.mV);
             gDX.vertex2f(cx + (left ? -5.f : 5.f), cy);
             gDX.vertex2f(cx + (left ? 4.f : -4.f), cy + 6.f);
@@ -173,13 +175,13 @@ void KVDestinationsView::draw()
         const LLRect where(x, y, right, y - row);
         if (where.getWidth() > 60)
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(where, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 1.f)), true);
-            dx_rect_2d(where, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
+            dx_rect_2d(where, kvpalette::veil(0.14f), false);
             std::string path;
             const bool guide = fl->guidePath(path);
             const std::string said = guide ? kvtrf("Destinations  >  [NAME]", { { "[NAME]", nameOf(path) } }) : fl->currentUrl();
-            addText(text, fitText(sm, said, where.getWidth() - 20), sm, where.mLeft + 10, (where.mTop + where.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(sm, said, where.getWidth() - 20), sm, where.mLeft + 10, (where.mTop + where.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         }
         y -= row + 8;
     }
@@ -209,7 +211,7 @@ void KVDestinationsView::draw()
     const S32 foot = lh + 22;
     const LLRect frame(pad, y, W - pad, foot + 8);
     const KVDestinationsState state = fl->pageState();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(frame, kGlass, true);
     dx_rect_2d(frame, withAlpha(accent, 0.45f), false);
     // a strip above the page that runs while it loads
@@ -218,7 +220,7 @@ void KVDestinationsView::draw()
         const F32 t = (F32)fmod(LLTimer::getElapsedSeconds().value() / 1.1, 1.0);
         const S32 w = frame.getWidth() - 2, seg = w * 2 / 5;
         const S32 x = frame.mLeft + 1 - seg + (S32)(t * (F32)(w + seg));
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(std::max(frame.mLeft + 1, x), frame.mTop - 1, std::min(frame.mRight - 1, x + seg), frame.mTop - 4), accent, true);
     }
     // [S24] searched for by name until found, then reached by handle
@@ -236,23 +238,23 @@ void KVDestinationsView::draw()
     if (state == KVD_FAILED)
     {
         const S32 cx = (frame.mLeft + frame.mRight) / 2, cy = (frame.mTop + frame.mBottom) / 2;
-        addText(text, kvtr("The guide did not load"), bold, cx, cy + lh + 14, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
-        addText(text, fitText(sm, kvtr("Check your connection, then reload, or open it in your browser."), frame.getWidth() - 20), sm, cx, cy + 6, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, kvtr("The guide did not load"), bold, cx, cy + lh + 14, kText, DXFont::HCENTER, DXFont::VCENTER);
+        addText(text, fitText(sm, kvtr("Check your connection, then reload, or open it in your browser."), frame.getWidth() - 20), sm, cx, cy + 6, kDim, DXFont::HCENTER, DXFont::VCENTER);
         const S32 w = sm->getWidth(kvtr("RELOAD")) + 36;
         chip(LLRect(cx - w / 2, cy - 12, cx + w / 2, cy - 12 - row), kvtr("RELOAD"), false, true, A_RELOAD, 0, std::string());
     }
 
     // the footer
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, foot, W, foot, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, foot, W, foot, kvpalette::veil(0.10f));
         fillCircle(pad + 4.f, (F32)(foot / 2), 3.5f, state == KVD_READY ? kOk : (state == KVD_LOADING ? kWarn : kBad));
         const bool is_start = fl->isStartPage();
         const std::string& pin = is_start ? kvtr("THIS IS YOUR START PAGE") : kvtr("MAKE THIS MY START PAGE");
         const S32 w = sm->getWidth(pin) + 18;
         chip(LLRect(W - pad - w, foot - 4, W - pad, 4), pin, false, !is_start && fl->canPin(), A_PIN, 0, kvtr("Home will come here"));
         const std::string& line = state == KVD_READY ? kvtr("Click a destination, then Teleport on its page.") : (state == KVD_LOADING ? kvtr("Loading...") : kvtr("No answer from the guide."));
-        addText(text, fitText(sm, line, W - pad * 3 - w - 14), sm, pad + 14, foot / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, line, W - pad * 3 - w - 14), sm, pad + 14, foot / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(text);
@@ -265,8 +267,8 @@ void KVDestinationsView::drawOverlay()
     LLFloater* fl = getParentByType<LLFloater>();
     if (!mListOpen || !fl || fl->isMinimized() || mMoreButton.isEmpty()) { return; }
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     LLRect button;
     localRectToOtherView(mMoreButton, &button, fl);
@@ -275,7 +277,7 @@ void KVDestinationsView::drawOverlay()
     const S32 row = lh + 8, col = 170;
     const LLRect list(button.mRight - col * 2 - 8, button.mBottom - 2, button.mRight, button.mBottom - 2 - rows * row - 8);
     TextList text;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(list, kvtheme::themed(LLColor4(0.05f, 0.08f, 0.125f, 0.98f)), true);
     dx_rect_2d(list, withAlpha(accent, 0.55f), false);
     for (S32 i = 0; i < count; ++i)
@@ -284,10 +286,10 @@ void KVDestinationsView::drawOverlay()
         const LLRect rc(list.mLeft + 4 + c * col, list.mTop - 4 - n * row, list.mLeft + 4 + (c + 1) * col, list.mTop - 4 - (n + 1) * row);
         if (rc.pointInRect(mOverX, mOverY))
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(rc, withAlpha(accent, 0.22f), true);
         }
-        addText(text, fitText(sm, kvtr(kPlaces[kShortCount + i].name), col - 14), sm, rc.mLeft + 10, (rc.mTop + rc.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, kvtr(kPlaces[kShortCount + i].name), col - 14), sm, rc.mLeft + 10, (rc.mTop + rc.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         Hit h;
         h.rect = rc;
         h.action = A_GO;
@@ -335,7 +337,7 @@ bool KVDestinationsView::handleMouseDown(S32 x, S32 y, MASK mask)
         if (!fl || !h.rect.pointInRect(x, y)) { continue; }
         switch (h.action)
         {
-        case A_DISP: gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount); break;
+        case A_DISP: kvui::nextWindowTheme(this); break;
         case A_BACK: fl->back(); break;
         case A_FORWARD: fl->forward(); break;
         case A_HOME: fl->goHome(); break;

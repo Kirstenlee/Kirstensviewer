@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="telehub" title="TELEHUB"><text name="status_text_connected">Telehub verbonden met object [OBJECT]</text><text name="status_text_not_connected">Geen telehub verbonden.</text><text name="help_text_connected">Klik op Ontkoppelen om te verwijderen.</text><text name="help_text_not_connected">Selecteer een object en klik op Telehub verbinden.</text><button name="connect_btn" label="Telehub verbinden" /><button name="disconnect_btn" label="Ontkoppelen" /><text name="spawn_points_text">Spawnpunten (posities, geen objecten):</text><button name="add_spawn_point_btn" label="Spawn toevoegen" /><button name="remove_spawn_point_btn" label="Spawn wissen" /><text name="spawn_point_help">
+Selecteer een object en klik op "Spawn toevoegen" om de positie te bepalen.
+Daarna kun je het object verplaatsen of verwijderen.
+Posities zijn relatief aan het midden van de telehub.
+Selecteer een item in de lijst om het inworld te markeren.
+</text></floater>

@@ -29,6 +29,9 @@
 
 #include <string>
 
+#include "stdtypes.h"
+#include "llsd.h"
+
 /// An asynchronous request and responses via XML-RPC
 class LLXMLRPCTransaction
 {
@@ -42,6 +45,9 @@ public:
     );
 
     ~LLXMLRPCTransaction();
+
+    LLXMLRPCTransaction(const LLXMLRPCTransaction&) = delete;
+    LLXMLRPCTransaction& operator=(const LLXMLRPCTransaction&) = delete;
 
     typedef enum e_status
     {

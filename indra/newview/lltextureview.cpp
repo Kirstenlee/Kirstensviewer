@@ -26,7 +26,10 @@
 
 #include "llviewerprecompiledheaders.h"
 
+#include <algorithm>
 #include <set>
+#include <unordered_set>
+#include <vector>
 
 #include "lltextureview.h"
 
@@ -35,7 +38,7 @@
 #include "lllfsthread.h"
 #include "llui.h"
 #include "llimageworker.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "lltooltip.h"
 #include "llappviewer.h"
@@ -60,6 +63,16 @@
 #include "llvoavatarself.h"
 #include "lltexlayer.h"
 
+// +--------------------------------------------------------------------------+
+// | The Texture Console (Develop > Consoles > Texture Console).              |
+// | [LL]  Linden code retained      [S24] written for S24                    |
+// | Sections: GLOBALS, TEXTURE ROW, AVATAR BAKE BAR, MEMORY BAR, VIEW        |
+// +--------------------------------------------------------------------------+
+
+// +--------------------------------------------------------------------------+
+// | GLOBALS                                                                  |
+// +--------------------------------------------------------------------------+
+
 LLTextureView *gTextureView = NULL;
 
 #define HIGH_PRIORITY 100000000.f
@@ -72,16 +85,16 @@ std::set<LLViewerFetchedTexture*> LLTextureView::sDebugImages;
 static std::string title_string1a("Tex UUID Area  DDis(Req)  DecodePri(Fetch)");
 static std::string title_string1b("Tex UUID Area  DDis(Req)  Fetch(DecodePri)");
 static std::string title_string2("State       [download]    pk/max");
-static std::string title_string3("");
 static std::string title_string4("  W x H (Dis) Mem");
 
 static S32 title_x1 = 0;
 static S32 title_x2 = 245;  // State column
-static S32 title_x3 = 440;  // pk/max pips (bar_left + bar_width + 10 = 330 + 100 + 10)
 static S32 title_x4 = 490;  // W x H column
 static S32 texture_bar_height = 8;
 
-////////////////////////////////////////////////////////////////////////////
+// +--------------------------------------------------------------------------+
+// | TEXTURE ROW - one line per listed texture                                |
+// +--------------------------------------------------------------------------+
 
 class LLTextureBar : public LLView
 {
@@ -99,6 +112,7 @@ public:
             changeDefault(mouse_opaque, false);
         }
     };
+    // [LL] one row; mImagep and mHilite are set by addBar
     LLTextureBar(const Params& p)
     :   LLView(p),
         mHilite(0),
@@ -109,7 +123,8 @@ public:
     virtual bool handleMouseDown(S32 x, S32 y, MASK mask);
     virtual LLRect getRequiredRect();   // Return the height of this object, given the set options.
 
-// Used for sorting
+    // [LL] row order by on-screen size. The cast is safe only while every child is a row: the view adds
+    // its two other bars after sorting
     struct sort
     {
         bool operator()(const LLView* i1, const LLView* i2)
@@ -129,6 +144,7 @@ public:
         }
     };
 
+    // [LL] row order by fetch priority (Ctrl+click); same cast rule as sort
     struct sort_fetch
     {
         bool operator()(const LLView* i1, const LLView* i2)
@@ -151,6 +167,7 @@ private:
     LLTextureView* mTextureView;
 };
 
+// [LL] id and sizes, state, progress, activity pips, dimensions
 void LLTextureBar::draw()
 {
     if (!mImagep)
@@ -207,11 +224,24 @@ void LLTextureBar::draw()
         mImagep->mRequestedDiscardLevel);
 
 
-    LLFontDX::getFontMonospace()->renderUTF8(tex_str, 0, title_x1, getRect().getHeight(),
-                                     color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(tex_str, 0, title_x1, getRect().getHeight(),
+                                     color, DXFont::LEFT, DXFont::TOP);
 
-    // State
-    // Hack: mirrored from lltexturefetch.cpp
+    // [S24] stays on the row after the decode, so a GPU-decoded texture can still be told apart once it is Complete
+    if (mImagep->mGpuDecoded)
+    {
+        DXFont::getFontMonospace()->renderUTF8(std::string("GPU"), 0, title_x2 - 40, getRect().getHeight(),
+                                         LLColor4(0.0f, 1.0f, 1.0f, 1.0f), DXFont::LEFT, DXFont::TOP);
+    }
+
+    // [S24] same for a fetch served by the KVRAM cache; a RAM hit passes the read states too fast to be seen there
+    if (mImagep->mRamFetched)
+    {
+        DXFont::getFontMonospace()->renderUTF8(std::string("RAM"), 0, title_x2 - 68, getRect().getHeight(),
+                                         LLColor4(1.0f, 0.84f, 0.0f, 1.0f), DXFont::LEFT, DXFont::TOP);
+    }
+
+    // State names mirror LLTextureFetchWorker::e_state (lltexturefetch.cpp), rows 0..LAST_STATE
     struct { const std::string desc; LLColor4 color; } fetch_state_desc[] = {
         { "Invalid", LLColor4(1.0f, 0.3f, 0.3f, 1.0f) },   // INVALID - Bright red
         { "Init", LLColor4(0.7f, 0.7f, 0.7f, 1.0f) }, // INIT - Light grey
@@ -227,16 +257,12 @@ void LLTextureBar::draw()
         { "CacheWrite", LLColor4(0.9f, 0.5f, 1.0f, 1.0f) },// WRITE_TO_CACHE - Bright purple
         { "WriteWait", LLColor4(1.0f, 0.6f, 0.2f, 1.0f) },// WAIT_ON_WRITE - Orange
         { "Done", LLColor4(0.6f, 0.6f, 0.6f, 1.0f) },   // DONE - Grey
-#define LAST_STATE 14
+#define LAST_STATE 13
         { "Create", LLColor4(1.0f, 0.4f, 0.9f, 1.0f) }, // LAST_STATE+1 - Bright magenta
         { "Complete", LLColor4(0.4f, 1.0f, 0.4f, 1.0f) }, // LAST_STATE+2 - Bright green (complete)
         { "Error", LLColor4(1.0f, 0.2f, 0.2f, 1.0f) }, // LAST_STATE+3 - Bright red (error)
         { "Missing", LLColor4(1.0f, 0.3f, 0.3f, 1.0f) }, // LAST_STATE+4 - Bright red (missing)
         { "Idle", LLColor4(0.6f, 0.6f, 0.6f, 0.8f) }, // LAST_STATE+5 - Dim grey
-        // Synthetic slot, not a real mState value - selected explicitly below (indexed via
-        // fetch_state_desc_size-1) rather than via LAST_STATE+N arithmetic, since those constants are
-        // already fully used and off-by-one against this array.
-        { "RamRead", LLColor4(1.0f, 0.84f, 0.0f, 1.0f) }, // KVRAMCache hit - Gold
     };
     const S32 fetch_state_desc_size = (S32)LL_ARRAY_SIZE(fetch_state_desc);
     S32 state =
@@ -247,21 +273,12 @@ void LLTextureBar::draw()
         !mImagep->mIsFetching ? LAST_STATE+5 :
         mImagep->mFetchState;
 
-    // mFetchState alone can't distinguish a KVRAMCache RAM hit from a genuine disk read (both report
-    // LOAD_FROM_TEXTURE_CACHE(2)/CACHE_POST(3)) - query the fetcher directly, but only here in this
-    // console's per-visible-texture draw path, never from the per-frame hot path.
-    if ((state == 2 || state == 3) // LOAD_FROM_TEXTURE_CACHE / CACHE_POST
-        && LLAppViewer::getTextureFetch()->isFromRamCache(mImagep->mID))
-    {
-        state = fetch_state_desc_size - 1; // "RamRead" entry, appended above
-    }
-
     state = llclamp(state,0,fetch_state_desc_size-1);
 
-    LLFontDX::getFontMonospace()->renderUTF8(fetch_state_desc[state].desc, 0, title_x2, getRect().getHeight(),
+    DXFont::getFontMonospace()->renderUTF8(fetch_state_desc[state].desc, 0, title_x2, getRect().getHeight(),
                                      fetch_state_desc[state].color,
-                                     LLFontDX::LEFT, LLFontDX::TOP);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                                     DXFont::LEFT, DXFont::TOP);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // Draw the progress bar.
     S32 bar_width = 100;
@@ -350,9 +367,7 @@ void LLTextureBar::draw()
         last_event = mImagep->getTimePassedSinceLastBound();
         if (last_event < 1.f)
         {
-            clr = mImagep->getMissed() ? 
-                LLColor4(1.0f, 0.2f, 0.2f, 1.0f) :  // Bright red for missed
-                LLColor4(1.0f, 0.4f, 0.9f, 1.0f);   // Bright magenta for bound
+            clr = LLColor4(1.0f, 0.4f, 0.9f, 1.0f);   // Bright magenta for bound
             F32 alpha = 1.f - last_event;
             clr.setAlpha(llmax(alpha, 0.3f)); // Minimum alpha for visibility
             gDX.color4fv(clr.mV);
@@ -368,13 +383,14 @@ void LLTextureBar::draw()
         {
             std::string num_str = llformat("%3dx%3d (%2d) %7d", mImagep->getWidth(), mImagep->getHeight(),
                 mImagep->getDiscardLevel(), mImagep->hasGLTexture() ? mImagep->getTextureMemory().value() : 0);
-            LLFontDX::getFontMonospace()->renderUTF8(num_str, 0, title_x4, getRect().getHeight(), color,
-                                            LLFontDX::LEFT, LLFontDX::TOP);
+            DXFont::getFontMonospace()->renderUTF8(num_str, 0, title_x4, getRect().getHeight(), color,
+                                            DXFont::LEFT, DXFont::TOP);
         }
     }
 
 }
 
+// [LL] Alt+click marks the row's texture as the fetcher's debug texture
 bool LLTextureBar::handleMouseDown(S32 x, S32 y, MASK mask)
 {
     if ((mask & (MASK_CONTROL|MASK_SHIFT|MASK_ALT)) == MASK_ALT)
@@ -385,6 +401,7 @@ bool LLTextureBar::handleMouseDown(S32 x, S32 y, MASK mask)
     return LLView::handleMouseDown(x,y,mask);
 }
 
+// [LL] row height
 LLRect LLTextureBar::getRequiredRect()
 {
     LLRect rect;
@@ -394,7 +411,9 @@ LLRect LLTextureBar::getRequiredRect()
     return rect;
 }
 
-////////////////////////////////////////////////////////////////////////////
+// +--------------------------------------------------------------------------+
+// | AVATAR BAKE BAR - only with DebugAvatarRezTime                           |
+// +--------------------------------------------------------------------------+
 
 class LLAvatarTexBar : public LLView
 {
@@ -405,11 +424,12 @@ public:
         Params()
         :   texture_view("texture_view")
         {
-            S32 line_height = LLFontDX::getFontMonospace()->getLineHeight();
+            S32 line_height = DXFont::getFontMonospace()->getLineHeight();
             changeDefault(rect, LLRect(0,0,100,line_height * 4));
         }
     };
 
+    // [LL] bake texture report for the own avatar
     LLAvatarTexBar(const Params& p)
     :   LLView(p),
         mTextureView(p.texture_view)
@@ -423,6 +443,7 @@ private:
     LLTextureView* mTextureView;
 };
 
+// [LL] one line per bake layer, then the two related debug settings
 void LLAvatarTexBar::draw()
 {
     if (!gSavedSettings.getBOOL("DebugAvatarRezTime")) return;
@@ -430,13 +451,12 @@ void LLAvatarTexBar::draw()
     LLVOAvatarSelf* avatarp = gAgentAvatarp;
     if (!avatarp) return;
 
-    const S32 line_height = LLFontDX::getFontMonospace()->getLineHeight();
+    const S32 line_height = DXFont::getFontMonospace()->getLineHeight();
     const S32 v_offset = 0;
     const S32 l_offset = 3;
 
     //----------------------------------------------------------------------------
     DXUIDefault gls_ui;
-    LLColor4 color;
 
     U32 line_num = 1;
     for (LLAvatarAppearanceDefines::LLAvatarAppearanceDictionary::BakedTextures::const_iterator baked_iter = LLAvatarAppearance::getDictionary()->getBakedTextures().begin();
@@ -452,8 +472,8 @@ void LLAvatarTexBar::draw()
         LLColor4 text_color = LLColor4::white;
 
         std::string text = layerset_buffer->dumpTextureInfo();
-        LLFontDX::getFontMonospace()->renderUTF8(text, 0, l_offset, v_offset + line_height*line_num,
-                                                 text_color, LLFontDX::LEFT, LLFontDX::TOP); //, LLFontDX::BOLD, LLFontDX::DROP_SHADOW_SOFT);
+        DXFont::getFontMonospace()->renderUTF8(text, 0, l_offset, v_offset + line_height*line_num,
+                                                 text_color, DXFont::LEFT, DXFont::TOP); //, DXFont::BOLD, DXFont::DROP_SHADOW_SOFT);
         line_num++;
     }
     const U32 texture_timeout = gSavedSettings.getU32("AvatarBakedTextureUploadTimeout");
@@ -464,19 +484,21 @@ void LLAvatarTexBar::draw()
     const std::string texture_timeout_str = texture_timeout ? llformat("%d", texture_timeout) : "Disabled";
     const std::string override_tex_discard_level_str = override_tex_discard_level ? llformat("%d",override_tex_discard_level) : "Disabled";
     std::string header_text = llformat("[ Timeout('AvatarBakedTextureUploadTimeout'):%s ] [ LOD_Override('TextureDiscardLevel'):%s ]", texture_timeout_str.c_str(), override_tex_discard_level_str.c_str());
-    LLFontDX::getFontMonospace()->renderUTF8(header_text, 0, l_offset, v_offset + line_height*line_num,
-                                             header_color, LLFontDX::LEFT, LLFontDX::TOP); //, LLFontDX::BOLD, LLFontDX::DROP_SHADOW_SOFT);
+    DXFont::getFontMonospace()->renderUTF8(header_text, 0, l_offset, v_offset + line_height*line_num,
+                                             header_color, DXFont::LEFT, DXFont::TOP); //, DXFont::BOLD, DXFont::DROP_SHADOW_SOFT);
     line_num++;
     std::string section_text = "Avatar Textures Information:";
-    LLFontDX::getFontMonospace()->renderUTF8(section_text, 0, 0, v_offset + line_height*line_num,
-                                             header_color, LLFontDX::LEFT, LLFontDX::TOP, LLFontDX::BOLD, LLFontDX::DROP_SHADOW_SOFT);
+    DXFont::getFontMonospace()->renderUTF8(section_text, 0, 0, v_offset + line_height*line_num,
+                                             header_color, DXFont::LEFT, DXFont::TOP, DXFont::BOLD, DXFont::DROP_SHADOW_SOFT);
 }
 
+// [LL] clicks are not handled here
 bool LLAvatarTexBar::handleMouseDown(S32 x, S32 y, MASK mask)
 {
     return false;
 }
 
+// [LL] no height unless the report is on
 LLRect LLAvatarTexBar::getRequiredRect()
 {
     LLRect rect;
@@ -485,7 +507,9 @@ LLRect LLAvatarTexBar::getRequiredRect()
     return rect;
 }
 
-////////////////////////////////////////////////////////////////////////////
+// +--------------------------------------------------------------------------+
+// | MEMORY BAR - totals above the rows, and the column headings              |
+// +--------------------------------------------------------------------------+
 
 class LLGLTexMemBar : public LLView
 {
@@ -496,11 +520,12 @@ public:
         Params()
         :   texture_view("texture_view")
         {
-            S32 line_height = LLFontDX::getFontMonospace()->getLineHeight();
+            S32 line_height = DXFont::getFontMonospace()->getLineHeight();
             changeDefault(rect, LLRect(0,0,0,line_height * 7));
         }
     };
 
+    // [LL] summary block at the top of the console
     LLGLTexMemBar(const Params& p)
     :   LLView(p),
         mTextureView(p.texture_view)
@@ -514,12 +539,13 @@ private:
     LLTextureView* mTextureView;
 };
 
+// [LL] memory, cache, fetch and mesh figures
 void LLGLTexMemBar::draw()
 {
     F32 cache_usage = (F32)LLAppViewer::getTextureCache()->getUsage().valueInUnits<LLUnits::Megabytes>();
     F32 cache_max_usage = (F32)LLAppViewer::getTextureCache()->getMaxUsage().valueInUnits<LLUnits::Megabytes>();
-    S32 line_height = LLFontDX::getFontMonospace()->getLineHeight();
-    S32 v_offset = 0;//(S32)((texture_bar_height + 2.2f) * mTextureView->mNumTextureBars + 2.0f);
+    S32 line_height = DXFont::getFontMonospace()->getLineHeight();
+    S32 v_offset = 0;
     F32Bytes total_texture_downloaded = gTotalTextureData;
     F32Bytes total_object_downloaded = gTotalObjectData;
     U32 total_http_requests = LLAppViewer::getTextureFetch()->getTotalNumHTTPRequests();
@@ -565,17 +591,13 @@ void LLGLTexMemBar::draw()
    F64 raw_image_bytes_MB = raw_image_bytes / (1024.0 * 1024.0);
    F64 saved_raw_image_bytes_MB = saved_raw_image_bytes / (1024.0 * 1024.0);
    F64 aux_raw_image_bytes_MB = aux_raw_image_bytes / (1024.0 * 1024.0);
-   // Real MB, matching everywhere else these bytes are reported - no more "Linden fudge factor" 2x
-   // inflation (LLViewerTexture::updateClass()'s `used` is now this exact same real sum, not a
-   // separate estimate with a tracking miss to compensate for).
-   F64 texture_bytes_alloc = LLImageDX::getTextureBytesAllocated() / 1024.0 / 1024.0;
-   F64 vertex_bytes_alloc = LLVertexBuffer::getBytesAllocated() / 1024.0 / 1024.0;
+   F64 texture_bytes_alloc = DXImage::getTextureBytesAllocated() / 1024.0 / 1024.0;
+   F64 vertex_bytes_alloc = DXVertexBuffer::getBytesAllocated() / 1024.0 / 1024.0;
    F64 render_bytes_alloc = DXRenderTarget::getBytesAllocated() / 1024.0 / 1024.0;
 
     //----------------------------------------------------------------------------
     DXUIDefault gls_ui;
     LLColor4 text_color(0.95f, 0.95f, 0.95f, 1.0f); // Brighter text for readability
-    LLColor4 header_color(0.5f, 0.9f, 1.0f, 1.0f); // Bright cyan for section headers
     LLColor4 value_color(0.7f, 1.0f, 0.7f, 1.0f);  // Light green for values
     LLColor4 warning_color(1.0f, 0.9f, 0.3f, 1.0f); // Yellow for warnings
     LLColor4 color;
@@ -589,26 +611,29 @@ void LLGLTexMemBar::draw()
 
     F32 cacheHitRate = (cacheAttempts > 0.0) ? F32((cacheHits / cacheAttempts) * 100.0f) : 0.0f;
 
-    U32 cacheReadLatMin = U32(recording.getMin(LLTextureFetch::sCacheReadLatency).value() * 1000.0f);
-    U32 cacheReadLatMed = U32(recording.getMean(LLTextureFetch::sCacheReadLatency).value() * 1000.0f);
-    U32 cacheReadLatMax = U32(recording.getMax(LLTextureFetch::sCacheReadLatency).value() * 1000.0f);
-
-    U32 texDecodeLatMin = U32(recording.getMin(LLTextureFetch::sTexDecodeLatency).value() * 1000.0f);
-    U32 texDecodeLatMed = U32(recording.getMean(LLTextureFetch::sTexDecodeLatency).value() * 1000.0f);
-    U32 texDecodeLatMax = U32(recording.getMax(LLTextureFetch::sTexDecodeLatency).value() * 1000.0f);
-
-    U32 texFetchLatMin = U32(recording.getMin(LLTextureFetch::sTexFetchLatency).value() * 1000.0f);
-    U32 texFetchLatMed = U32(recording.getMean(LLTextureFetch::sTexFetchLatency).value() * 1000.0f);
-    U32 texFetchLatMax = U32(recording.getMax(LLTextureFetch::sTexFetchLatency).value() * 1000.0f);
+    // [S24] a stat with no samples yet reads as F32_MAX or NaN, so show 0
+    auto latency_ms = [&recording](auto& stat, U32& lo, U32& mid, U32& hi)
+    {
+        lo = mid = hi = 0;
+        if (recording.hasValue(stat))
+        {
+            lo  = U32(recording.getMin(stat).value() * 1000.0f);
+            mid = U32(recording.getMean(stat).value() * 1000.0f);
+            hi  = U32(recording.getMax(stat).value() * 1000.0f);
+        }
+    };
+    U32 cacheReadLatMin, cacheReadLatMed, cacheReadLatMax;
+    U32 texDecodeLatMin, texDecodeLatMed, texDecodeLatMax;
+    U32 texFetchLatMin, texFetchLatMed, texFetchLatMax;
+    latency_ms(LLTextureFetch::sCacheReadLatency, cacheReadLatMin, cacheReadLatMed, cacheReadLatMax);
+    latency_ms(LLTextureFetch::sTexDecodeLatency, texDecodeLatMin, texDecodeLatMed, texDecodeLatMax);
+    latency_ms(LLTextureFetch::sTexFetchLatency, texFetchLatMin, texFetchLatMed, texFetchLatMax);
 
     // draw a background above first line.... no idea where the rest of the background comes from for the below text
     gDX.color4f(0.0f, 0.0f, 0.0f, 0.9f); // Darker background for better readability
     dx_rect_2d(-10, getRect().getHeight() + line_height*2 + 1, getRect().getWidth()+2, getRect().getHeight()+2);
 
-    // `used` is one deterministic figure now (LLViewerTextureList::runVRAMBudgetAllocation(), a
-    // deterministic greedy allocator - no more ramp/Bias state or "Live vs Est." mode). `budget` still
-    // has two honest sources (live DXGI vs the static fallback), worth labeling. "Cut: N/M"
-    // (candidates actually trimmed this pass) replaces the old, now-meaningless Bias figure.
+    // VRAM used against budget; "DXGI" = live budget, "Est" = static fallback; Cut = textures trimmed this pass
     {
         const F32 vram_used = LLViewerTexture::sVRAMUsedMegabytes;
         const F32 vram_budget = llmax(LLViewerTexture::sVRAMBudgetMegabytes, 1.f);
@@ -629,8 +654,8 @@ void LLGLTexMemBar::draw()
                         (S32)LLViewerTexture::sFreeVRAMMegabytes,
                         LLViewerTexture::sVRAMAllocatorLastCutCount,
                         LLViewerTexture::sVRAMAllocatorCandidateCount);
-        LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*10,
-                                                 bar_color, LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*10,
+                                                 bar_color, DXFont::LEFT, DXFont::TOP);
     }
 
     text = llformat("DownscaleQ: %u  CreateQ: %u  Tex/Vtx: %.1f/%.1f MB",
@@ -638,38 +663,33 @@ void LLGLTexMemBar::draw()
                     (U32)gTextureList.mCreateTextureList.size(),
                     texture_bytes_alloc,
                     vertex_bytes_alloc);
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*9,
-                                             text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*9,
+                                             text_color, DXFont::LEFT, DXFont::TOP);
 
     text = llformat("Sys Free: %d MB FBO: %d MB Probe#: %d Probe Mem: %d MB Cache: %.1f/%.1f MB",
-                    LLMemory::getAvailableMemKB()/1024,
+                    (S32)(LLMemory::getAvailableMemKB() / 1024),
                     (S32)(DXRenderTarget::getBytesAllocated()/(1024*1024)),
                     gPipeline.mSphereProbes.probeCount(),
                     gPipeline.mSphereProbes.probeMemory(),
                     cache_usage,
                     cache_max_usage);
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*8,
-                                             text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*8,
+                                             text_color, DXFont::LEFT, DXFont::TOP);
 
     text = llformat("Images: %d   Raw: %d (%.2f MB)  Saved: %d (%.2f MB) Aux: %d (%.2f MB)", image_count, raw_image_count, raw_image_bytes_MB,
         saved_raw_image_count, saved_raw_image_bytes_MB,
         aux_raw_image_count, aux_raw_image_bytes_MB);
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height * 7,
-        text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height * 7,
+        text_color, DXFont::LEFT, DXFont::TOP);
 
-    // NOTE: Textures/Vertex below are the exact two tracked totals that sum to
-    // "Total" (LLViewerTexture::sVRAMUsedMegabytes) - both are now real tracked
-    // bytes, not a fudge-factored estimate (see texture_bytes_alloc's comment
-    // above). Render is shown for reference but is NOT part of Total - render
-    // targets were never counted in the VRAM budget's `used` figure, before or
-    // after this session's redesign.
+    // Total counts textures and vertex data; render targets are shown but not budgeted
     text = llformat("Textures: %.2f MB  Vertex: %.2f MB  Render: %.2f MB  Total: %.2f MB",
                     texture_bytes_alloc,
                     vertex_bytes_alloc,
                     render_bytes_alloc,
                     LLViewerTexture::sVRAMUsedMegabytes);
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height * 6,
-        text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height * 6,
+        text_color, DXFont::LEFT, DXFont::TOP);
 
     U32 cache_read(0U), cache_write(0U), res_wait(0U);
     LLAppViewer::getTextureFetch()->getStateStats(&cache_read, &cache_write, &res_wait);
@@ -683,8 +703,8 @@ void LLGLTexMemBar::draw()
                     cache_read,
                     cache_write,
                     res_wait);
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*5,
-                                             text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*5,
+                                             text_color, DXFont::LEFT, DXFont::TOP);
 
     text = llformat("CacheHitRate: %3.2f Read: %d/%d/%d Decode: %d/%d/%d Fetch: %d/%d/%d",
                     cacheHitRate,
@@ -698,33 +718,33 @@ void LLGLTexMemBar::draw()
                     texFetchLatMed,
                     texFetchLatMax);
 
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*4,
-                                             text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*4,
+                                             text_color, DXFont::LEFT, DXFont::TOP);
 
     //----------------------------------------------------------------------------
 
     text = llformat("Textures: %d Fetch: %d(%d) Cache R/W: %d/%d LFS:%d RAW:%d HTP:%d DEC:%d CRE:%d ",
-                    gTextureList.getNumImages(),
-                    LLAppViewer::getTextureFetch()->getNumRequests(), LLAppViewer::getTextureFetch()->getNumDeletes(),
-                    LLAppViewer::getTextureCache()->getNumReads(), LLAppViewer::getTextureCache()->getNumWrites(),
-                    LLLFSThread::sLocal->getPending(),
-                    LLImageRaw::sRawImageCount,
-                    LLAppViewer::getTextureFetch()->getNumHTTPRequests(),
-                    LLAppViewer::getImageDecodeThread()->getPending(),
-                    gTextureList.mCreateTextureList.size());
+                    (S32)gTextureList.getNumImages(),
+                    (S32)LLAppViewer::getTextureFetch()->getNumRequests(), (S32)LLAppViewer::getTextureFetch()->getNumDeletes(),
+                    (S32)LLAppViewer::getTextureCache()->getNumReads(), (S32)LLAppViewer::getTextureCache()->getNumWrites(),
+                    (S32)LLLFSThread::sLocal->getPending(),
+                    (S32)LLImageRaw::sRawImageCount,
+                    (S32)LLAppViewer::getTextureFetch()->getNumHTTPRequests(),
+                    (S32)LLAppViewer::getImageDecodeThread()->getPending(),
+                    (S32)gTextureList.mCreateTextureList.size());
 
     x_right = 550.0f;
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0.f, (F32)(v_offset + line_height*3),
-                                             text_color, LLFontDX::LEFT, LLFontDX::TOP,
-                                             LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, S32_MAX, &x_right);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0.f, (F32)(v_offset + line_height*3),
+                                             text_color, DXFont::LEFT, DXFont::TOP,
+                                             DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, &x_right);
 
     F32Kilobits bandwidth(LLAppViewer::getTextureFetch()->getTextureBandwidth());
     F32Kilobits max_bandwidth(LLViewerThrottle::getMaxBandwidthKbps());
     color = bandwidth > max_bandwidth ? LLColor4::red : bandwidth > max_bandwidth*.75f ? LLColor4::yellow : text_color;
     color[VALPHA] = text_color[VALPHA];
     text = llformat("BW:%.0f/%.0f",bandwidth.value(), max_bandwidth.value());
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, (S32)x_right, v_offset + line_height*3,
-                                             color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, (S32)x_right, v_offset + line_height*3,
+                                             color, DXFont::LEFT, DXFont::TOP);
 
     // Mesh status line
     text = llformat("Mesh: Reqs(Tot/Htp/Big): %u/%u/%u Rtr/Err: %u/%u Cread/Cwrite: %u/%u Low/At/High: %d/%d/%d",
@@ -732,134 +752,65 @@ void LLGLTexMemBar::draw()
                     LLMeshRepository::sHTTPRetryCount, LLMeshRepository::sHTTPErrorCount,
                     (U32)LLMeshRepository::sCacheReads, (U32)LLMeshRepository::sCacheWrites,
                     LLMeshRepoThread::sRequestLowWater, LLMeshRepoThread::sRequestWaterLevel, LLMeshRepoThread::sRequestHighWater);
-    LLFontDX::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*2,
-                                             text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(text, 0, 0, v_offset + line_height*2,
+                                             text_color, DXFont::LEFT, DXFont::TOP);
 
     // Header for texture table columns
     S32 dx1 = 0;
     if (LLAppViewer::getTextureFetch()->mDebugPause)
     {
-        LLFontDX::getFontMonospace()->renderUTF8(std::string("!"), 0, title_x1, v_offset + line_height,
-                                         text_color, LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->renderUTF8(std::string("!"), 0, title_x1, v_offset + line_height,
+                                         text_color, DXFont::LEFT, DXFont::TOP);
         dx1 += 8;
     }
     if (mTextureView->mFreezeView)
     {
-        LLFontDX::getFontMonospace()->renderUTF8(std::string("*"), 0, title_x1, v_offset + line_height,
-                                         text_color, LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->renderUTF8(std::string("*"), 0, title_x1+dx1, v_offset + line_height,
+                                         text_color, DXFont::LEFT, DXFont::TOP);
         dx1 += 8;
     }
     if (mTextureView->mOrderFetch)
     {
-        LLFontDX::getFontMonospace()->renderUTF8(title_string1b, 0, title_x1+dx1, v_offset + line_height,
-                                         text_color, LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->renderUTF8(title_string1b, 0, title_x1+dx1, v_offset + line_height,
+                                         text_color, DXFont::LEFT, DXFont::TOP);
     }
     else
     {
-        LLFontDX::getFontMonospace()->renderUTF8(title_string1a, 0, title_x1+dx1, v_offset + line_height,
-                                         text_color, LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->renderUTF8(title_string1a, 0, title_x1+dx1, v_offset + line_height,
+                                         text_color, DXFont::LEFT, DXFont::TOP);
     }
 
-    LLFontDX::getFontMonospace()->renderUTF8(title_string2, 0, title_x2, v_offset + line_height,
-                                     text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(title_string2, 0, title_x2, v_offset + line_height,
+                                     text_color, DXFont::LEFT, DXFont::TOP);
 
-    LLFontDX::getFontMonospace()->renderUTF8(title_string3, 0, title_x3, v_offset + line_height,
-                                     text_color, LLFontDX::LEFT, LLFontDX::TOP);
-
-    LLFontDX::getFontMonospace()->renderUTF8(title_string4, 0, title_x4, v_offset + line_height,
-                                     text_color, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(title_string4, 0, title_x4, v_offset + line_height,
+                                     text_color, DXFont::LEFT, DXFont::TOP);
 }
 
+// [LL] clicks are not handled here
 bool LLGLTexMemBar::handleMouseDown(S32 x, S32 y, MASK mask)
 {
     return false;
 }
 
+// [LL] height of the summary block
 LLRect LLGLTexMemBar::getRequiredRect()
 {
-    // Rect height is empirically tuned, not derived from LLView anchor-semantics reasoning - that was
-    // tried twice and was backwards both times (mTop and downward-shift move together, not
-    // oppositely). Topmost content line draws at y=line_height*10; correct rect height is one LESS
-    // than that.
+    // Tuned by eye: one less than the top text line
     LLRect rect;
-    rect.mTop = LLFontDX::getFontMonospace()->getLineHeight() * 9 - 1;
+    rect.mTop = DXFont::getFontMonospace()->getLineHeight() * 9 - 1;
     return rect;
 }
 
-////////////////////////////////////////////////////////////////////////////
-class LLGLTexSizeBar
-{
-public:
-    LLGLTexSizeBar(S32 index, S32 left, S32 bottom, S32 right, S32 line_height)
-    {
-        mIndex = index ;
-        mLeft = left ;
-        mBottom = bottom ;
-        mRight = right ;
-        mLineHeight = line_height ;
-        mTopLoaded = 0 ;
-        mTopBound = 0 ;
-        mScale = 1.0f ;
-    }
+// +--------------------------------------------------------------------------+
+// | VIEW - picks, orders and lays out the rows                               |
+// +--------------------------------------------------------------------------+
 
-    void setTop(S32 loaded, S32 bound, F32 scale) {mTopLoaded = loaded ; mTopBound = bound; mScale = scale ;}
-
-    void draw();
-    bool handleHover(S32 x, S32 y, MASK mask, bool set_pick_size) ;
-
-private:
-    S32 mIndex ;
-    S32 mLeft ;
-    S32 mBottom ;
-    S32 mRight ;
-    S32 mTopLoaded ;
-    S32 mTopBound ;
-    S32 mLineHeight ;
-    F32 mScale ;
-};
-
-bool LLGLTexSizeBar::handleHover(S32 x, S32 y, MASK mask, bool set_pick_size)
-{
-    if(y > mBottom && (y < mBottom + (S32)(mTopLoaded * mScale) || y < mBottom + (S32)(mTopBound * mScale)))
-    {
-        LLImageDX::setCurTexSizebar(mIndex, set_pick_size);
-    }
-    return true ;
-}
-void LLGLTexSizeBar::draw()
-{
-    DXUIDefault gls_ui;
-
-    if(LLImageDX::sCurTexSizeBar == mIndex)
-    {
-        LLColor4 text_color(0.95f, 0.95f, 0.95f, 1.0f); // Brighter text for readability
-    LLColor4 header_color(0.4f, 0.8f, 1.0f, 1.0f); // Cyan for section headers
-    LLColor4 value_color(0.7f, 1.0f, 0.7f, 1.0f);  // Light green for values
-    LLColor4 warning_color(1.0f, 0.8f, 0.2f, 1.0f); // Yellow-orange for warnings
-        std::string text;
-
-        text = llformat("%d", mTopLoaded) ;
-        LLFontDX::getFontMonospace()->renderUTF8(text, 0, mLeft, mBottom + (S32)(mTopLoaded * mScale) + mLineHeight,
-                                     text_color, LLFontDX::LEFT, LLFontDX::TOP);
-
-        text = llformat("%d", mTopBound) ;
-        LLFontDX::getFontMonospace()->renderUTF8(text, 0, (mLeft + mRight) / 2, mBottom + (S32)(mTopBound * mScale) + mLineHeight,
-                                     text_color, LLFontDX::LEFT, LLFontDX::TOP);
-    }
-
-    LLColor4 loaded_color(1.0f, 0.0f, 0.0f, 0.75f);
-    LLColor4 bound_color(1.0f, 1.0f, 0.0f, 0.75f);
-    dx_rect_2d(mLeft, mBottom + (S32)(mTopLoaded * mScale), (mLeft + mRight) / 2, mBottom, loaded_color) ;
-    dx_rect_2d((mLeft + mRight) / 2, mBottom + (S32)(mTopBound * mScale), mRight, mBottom, bound_color) ;
-}
-////////////////////////////////////////////////////////////////////////////
-
+// [LL] starts hidden
 LLTextureView::LLTextureView(const LLTextureView::Params& p)
     :   LLContainerView(p),
         mFreezeView(false),
-        mOrderFetch(false),
-        mPrintList(false),
-        mNumTextureBars(0)
+        mOrderFetch(false)
 {
     setVisible(false);
 
@@ -868,9 +819,9 @@ LLTextureView::LLTextureView(const LLTextureView::Params& p)
     mAvatarTexBar = 0;
 }
 
+// [LL] deletes the two summary bars; rows go with the view's children
 LLTextureView::~LLTextureView()
 {
-    // Children all cleaned up by default view destructor.
     delete mGLTexMemBar;
     mGLTexMemBar = 0;
 
@@ -878,15 +829,15 @@ LLTextureView::~LLTextureView()
     mAvatarTexBar = 0;
 }
 
-typedef std::pair<F32,LLViewerFetchedTexture*> decode_pair_t;
-struct compare_decode_pair
+// [S24] a candidate row: priority, position in the texture list, texture
+struct KVListedTexture
 {
-    bool operator()(const decode_pair_t& a, const decode_pair_t& b) const
-    {
-        return a.first > b.first;
-    }
+    F32 mPri;
+    U32 mOrder;
+    LLViewerFetchedTexture* mImage;
 };
 
+// [LL] detaches and destroys a row
 struct KillView
 {
     void operator()(LLView* viewp)
@@ -896,13 +847,11 @@ struct KillView
     }
 };
 
+// [LL] unless frozen: rebuild the rows from the highest priority textures, then draw them
 void LLTextureView::draw()
 {
     if (!mFreezeView)
     {
-//      LLViewerObject *objectp;
-//      S32 te;
-
         for_each(mTextureBars.begin(), mTextureBars.end(), KillView());
         mTextureBars.clear();
 
@@ -920,13 +869,39 @@ void LLTextureView::draw()
             mAvatarTexBar = 0;
         }
 
-        typedef std::multiset<decode_pair_t, compare_decode_pair > display_list_t;
-        display_list_t display_image_list;
-
-        if (mPrintList)
+        // [S24] the textures on selected faces and on the hovered object, gathered once instead of per texture
+        std::unordered_set<const LLViewerTexture*> selected_images;
+        std::unordered_set<const LLViewerTexture*> hover_images;
+        if (!mOrderFetch)
         {
-            LL_INFOS() << "ID\tMEM\tBOOST\tPRI\tWIDTH\tHEIGHT\tDISCARD" << LL_ENDL;
+            if (LLSelectMgr::getInstance())
+            {
+                struct Collect : public LLSelectedTEFunctor
+                {
+                    std::unordered_set<const LLViewerTexture*>& mSet;
+                    Collect(std::unordered_set<const LLViewerTexture*>& set) : mSet(set) {}
+                    bool apply(LLViewerObject* object, S32 te) override
+                    {
+                        mSet.insert(object->getTEImage(te));
+                        return true;
+                    }
+                } collect(selected_images);
+                LLSelectMgr::getInstance()->getSelection()->applyToTEs(&collect, false);
+            }
+
+            LLSelectNode* hover_node = LLSelectMgr::instance().getHoverNode();
+            LLViewerObject* objectp = hover_node ? hover_node->getObject() : NULL;
+            if (objectp)
+            {
+                for (S32 i = 0; i < objectp->getNumTEs(); i++)
+                {
+                    hover_images.insert(objectp->getTEImage(i));
+                }
+            }
         }
+
+        std::vector<KVListedTexture> listed;
+        listed.reserve(gTextureList.mImageList.size());
 
         for (LLViewerTextureList::image_list_t::iterator iter = gTextureList.mImageList.begin();
              iter != gTextureList.mImageList.end(); )
@@ -939,25 +914,6 @@ void LLTextureView::draw()
 
             S32 cur_discard = imagep->getDiscardLevel();
             S32 desired_discard = imagep->mDesiredDiscardLevel;
-
-            if (mPrintList)
-            {
-                S32 tex_mem = imagep->hasGLTexture() ? imagep->getTextureMemory().value() : 0 ;
-                LL_INFOS() << imagep->getID()
-                        << "\t" << tex_mem
-                        << "\t" << imagep->getBoostLevel()
-                        << "\t" << imagep->getMaxVirtualSize()
-                        << "\t" << imagep->getWidth()
-                        << "\t" << imagep->getHeight()
-                        << "\t" << cur_discard
-                        << LL_ENDL;
-            }
-
-            if (imagep->getID() == LLAppViewer::getTextureFetch()->mDebugID)
-            {
-//              static S32 debug_count = 0;
-//              ++debug_count; // for breakpoints
-            }
 
             F32 pri;
             if (mOrderFetch)
@@ -977,44 +933,14 @@ void LLTextureView::draw()
 
             if (!mOrderFetch)
             {
-                if (pri < HIGH_PRIORITY && LLSelectMgr::getInstance())
+                if (pri < HIGH_PRIORITY && selected_images.count(imagep))
                 {
-                    struct f : public LLSelectedTEFunctor
-                    {
-                        LLViewerFetchedTexture* mImage;
-                        f(LLViewerFetchedTexture* image) : mImage(image) {}
-                        virtual bool apply(LLViewerObject* object, S32 te)
-                        {
-                            return (mImage == object->getTEImage(te));
-                        }
-                    } func(imagep);
-                    const bool firstonly = true;
-                    bool match = LLSelectMgr::getInstance()->getSelection()->applyToTEs(&func, firstonly);
-                    if (match)
-                    {
-                        pri += 3*HIGH_PRIORITY;
-                    }
+                    pri += 3*HIGH_PRIORITY;
                 }
 
-                if (pri < HIGH_PRIORITY && (cur_discard< 0 || desired_discard < cur_discard))
+                if (pri < HIGH_PRIORITY && (cur_discard< 0 || desired_discard < cur_discard) && hover_images.count(imagep))
                 {
-                    LLSelectNode* hover_node = LLSelectMgr::instance().getHoverNode();
-                    if (hover_node)
-                    {
-                        LLViewerObject *objectp = hover_node->getObject();
-                        if (objectp)
-                        {
-                            S32 tex_count = objectp->getNumTEs();
-                            for (S32 i = 0; i < tex_count; i++)
-                            {
-                                if (imagep == objectp->getTEImage(i))
-                                {
-                                    pri += 2*HIGH_PRIORITY;
-                                    break;
-                                }
-                            }
-                        }
-                    }
+                    pri += 2*HIGH_PRIORITY;
                 }
 
                 if (pri > 0.f && pri < HIGH_PRIORITY)
@@ -1029,34 +955,31 @@ void LLTextureView::draw()
 
             if (pri > 0.0f)
             {
-                display_image_list.insert(std::make_pair(pri, imagep));
+                listed.push_back({ pri, (U32)listed.size(), imagep });
             }
         }
 
-        if (mPrintList)
-        {
-            mPrintList = false;
-        }
+        // [S24] only the first max_count are ever shown, so only those are sorted; ties keep list order
+        constexpr S32 max_count = 100;
+        const auto shown = listed.begin() + llmin((S32)listed.size(), max_count);
+        std::partial_sort(listed.begin(), shown, listed.end(), [](const KVListedTexture& a, const KVListedTexture& b)
+            {
+                return a.mPri != b.mPri ? a.mPri > b.mPri : a.mOrder < b.mOrder;
+            });
 
-        static S32 max_count = 100; // S24: Doubled from 50 for 1080p+ displays with aggressive streaming
         S32 count = 0;
-        mNumTextureBars = 0 ;
-        for (display_list_t::iterator iter = display_image_list.begin();
-             iter != display_image_list.end(); iter++)
+        for (auto iter = listed.begin(); iter != shown; ++iter)
         {
-            LLViewerFetchedTexture* imagep = iter->second;
             S32 hilite = 0;
-            F32 pri = iter->first;
-            if (pri >= 1 * HIGH_PRIORITY)
+            if (iter->mPri >= 1 * HIGH_PRIORITY)
             {
-                hilite = (S32)((pri+1) / HIGH_PRIORITY) - 1;
+                hilite = (S32)((iter->mPri+1) / HIGH_PRIORITY) - 1;
             }
-            if ((hilite || count < max_count-10) && (count < max_count))
+            // the last 10 places are kept for highlighted rows
+            if (hilite || count < max_count-10)
             {
-                if (addBar(imagep, hilite))
-                {
-                    count++;
-                }
+                addBar(iter->mImage, hilite);
+                count++;
             }
         }
 
@@ -1086,33 +1009,22 @@ void LLTextureView::draw()
 
         reshape(getRect().getWidth(), getRect().getHeight(), true);
 
+        // the reshape above can move this view's bottom edge, so redo the translate the parent applied
         LLUI::popMatrix();
         LLUI::pushMatrix();
         LLUI::translate((F32)getRect().mLeft, (F32)getRect().mBottom);
-
-        for (child_list_const_iter_t child_iter = getChildList()->begin();
-             child_iter != getChildList()->end(); ++child_iter)
-        {
-            LLView *viewp = *child_iter;
-            if (viewp->getRect().mBottom < 0)
-            {
-                viewp->setVisible(false);
-            }
-        }
     }
 
     LLContainerView::draw();
-
 }
 
-bool LLTextureView::addBar(LLViewerFetchedTexture *imagep, S32 hilite)
+// [LL] adds one row for a texture
+void LLTextureView::addBar(LLViewerFetchedTexture *imagep, S32 hilite)
 {
     llassert(imagep);
 
     LLTextureBar *barp;
     LLRect r;
-
-    mNumTextureBars++;
 
     LLTextureBar::Params tbp;
     tbp.name("texture bar");
@@ -1124,16 +1036,14 @@ bool LLTextureView::addBar(LLViewerFetchedTexture *imagep, S32 hilite)
 
     addChild(barp);
     mTextureBars.push_back(barp);
-
-    return true;
 }
 
+// [LL] Shift freezes the list, Ctrl orders by fetch priority, Ctrl+Shift pauses fetching
 bool LLTextureView::handleMouseDown(S32 x, S32 y, MASK mask)
 {
     if ((mask & (MASK_CONTROL|MASK_SHIFT|MASK_ALT)) == (MASK_ALT|MASK_SHIFT))
     {
-        mPrintList = true;
-        return true;
+        return true; // no action, but must not fall through to the Shift freeze below
     }
     if ((mask & (MASK_CONTROL|MASK_SHIFT|MASK_ALT)) == (MASK_CONTROL|MASK_SHIFT))
     {
@@ -1153,14 +1063,14 @@ bool LLTextureView::handleMouseDown(S32 x, S32 y, MASK mask)
     return LLView::handleMouseDown(x,y,mask);
 }
 
+// [LL] nothing is passed on to the children
 bool LLTextureView::handleMouseUp(S32 x, S32 y, MASK mask)
 {
     return false;
 }
 
+// [LL] keys are not handled
 bool LLTextureView::handleKey(KEY key, MASK mask, bool called_from_parent)
 {
     return false;
 }
-
-

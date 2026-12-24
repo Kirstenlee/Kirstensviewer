@@ -32,7 +32,7 @@
 #include "llflatlistview.h"
 
 #include "llfocusmgr.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "llui.h"
 #include "lluicolortable.h"
 #include "llwindow.h"

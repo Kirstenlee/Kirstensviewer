@@ -49,7 +49,6 @@ public:
     bool serialize(LLDataPacker& dp) const;
     bool deserialize(LLDataPacker& dp);
 
-	void dump();
 
 	void reset();
 
@@ -140,7 +139,6 @@ public:
     virtual bool serialize(LLDataPacker& dp) const = 0;
     virtual bool deserialize(LLDataPacker& dp) = 0;
 
-	virtual void dump() = 0;
 };
 
 
@@ -162,7 +160,6 @@ public:
     virtual bool serialize(LLDataPacker& dp) const;
     virtual bool deserialize(LLDataPacker& dp);
 
-	virtual void dump();
 
 public:
 	std::string mAnimName;
@@ -185,7 +182,6 @@ public:
     virtual bool serialize(LLDataPacker& dp) const;
     virtual bool deserialize(LLDataPacker& dp);
 
-	virtual void dump();
 
 public:
 	std::string mSoundName;
@@ -208,7 +204,6 @@ public:
     virtual bool serialize(LLDataPacker& dp) const;
     virtual bool deserialize(LLDataPacker& dp);
 
-	virtual void dump();
 
 public:
 	std::string mChatText;
@@ -234,7 +229,6 @@ public:
     virtual bool serialize(LLDataPacker& dp) const;
     virtual bool deserialize(LLDataPacker& dp);
 
-	virtual void dump();
 
 public:
 	F32 mWaitSeconds;

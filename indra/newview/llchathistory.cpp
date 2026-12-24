@@ -1125,7 +1125,7 @@ protected:
     time_t              mCreationTime; // Views's time
 
     S32                 mMinUserNameWidth;
-    const LLFontDX*     mUserNameFont;
+    const DXFont*     mUserNameFont;
     LLTextBox*          mUserNameTextBox;
     LLTextBox*          mTimeBoxTextBox;
 
@@ -1156,7 +1156,7 @@ LLChatHistory::LLChatHistory(const LLChatHistory::Params& p)
     editor_params.enabled = false; // read only
     editor_params.show_context_menu = "true";
     editor_params.trusted_content = false;
-    editor_params.text_valign = LLFontDX::VAlign::VCENTER;
+    editor_params.text_valign = DXFont::VAlign::VCENTER;
     editor_params.use_color = true;
     mEditor = LLUICtrlFactory::create<LLTextEditor>(editor_params, this);
     mEditor->setIsFriendCallback(LLAvatarActions::isFriend);
@@ -1304,13 +1304,13 @@ void LLChatHistory::appendMessage(const LLChat& chat, const LLSD &args, const LL
     }
 
     F32 alpha = 1.f;
-    LLUIColor txt_color = LLUIColorTable::instance().getColor("White");
+    LLUIColor txt_color = LLUIColorTable::instance().getColor("UiTextBright");
     LLUIColor name_color(txt_color);
     LLViewerChat::getChatColor(chat, txt_color, alpha);
 
-    LLFontDX* fontp = LLViewerChat::getChatFont();
-    std::string font_name = LLFontDX::nameFromFont(fontp);
-    std::string font_size = LLFontDX::sizeFromFont(fontp);
+    DXFont* fontp = LLViewerChat::getChatFont();
+    std::string font_name = DXFont::nameFromFont(fontp);
+    std::string font_size = DXFont::sizeFromFont(fontp);
 
     LLStyle::Params body_message_params;
     body_message_params.color(txt_color);
@@ -1410,9 +1410,8 @@ void LLChatHistory::appendMessage(const LLChat& chat, const LLSD &args, const LL
                 // set the link for the object name to be the objectim SLapp
                 // (don't let object names with hyperlinks override our objectim Url)
                 LLStyle::Params link_params(body_message_params);
-                LLUIColor link_color = LLUIColorTable::instance().getColor("HTMLLinkColor");
-                link_params.color = link_color;
-                link_params.readonly_color = link_color;
+                link_params.color.control = "HTMLLinkColor";
+                link_params.readonly_color.control = "HTMLLinkColor";
                 link_params.is_link = true;
                 link_params.link_href = url;
 

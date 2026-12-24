@@ -414,7 +414,7 @@ void LLFloaterIMNearbyChat::onClickCloseBtn(bool)
     closeHostedFloater();
 }
 
-void LLFloaterIMNearbyChat::onChatFontChange(LLFontDX* fontp)
+void LLFloaterIMNearbyChat::onChatFontChange(DXFont* fontp)
 {
     // Update things with the new font whohoo
     if (mInputEditor)

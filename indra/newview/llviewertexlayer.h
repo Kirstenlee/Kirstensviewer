@@ -80,7 +80,6 @@ public:
 public:
     /*virtual*/ S8          getType() const;
     bool                    isInitialized(void) const;
-    static void             dumpTotalByteCount();
     const std::string       dumpTextureInfo() const;
     virtual void            restoreGLTexture();
     virtual void            destroyGLTexture();

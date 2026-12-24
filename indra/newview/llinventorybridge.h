@@ -106,7 +106,7 @@ public:
     virtual LLFolderType::EType getPreferredType() const;
     virtual time_t getCreationDate() const;
         virtual void setCreationDate(time_t creation_date_utc);
-    virtual LLFontDX::StyleFlags getLabelStyle() const { return LLFontDX::NORMAL; }
+    virtual DXFont::StyleFlags getLabelStyle() const { return DXFont::NORMAL; }
     virtual std::string getLabelSuffix() const { return LLStringUtil::null; }
     virtual void openItem() {}
     virtual void closeItem() {}
@@ -248,9 +248,9 @@ public:
     virtual void restoreItem();
     virtual void restoreToWorld();
     virtual void gotoItem();
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual std::string getLabelSuffix() const;
-    virtual LLFontDX::StyleFlags getLabelStyle() const;
+    virtual DXFont::StyleFlags getLabelStyle() const;
     virtual PermissionMask getPermissionMask() const;
     virtual time_t getCreationDate() const;
     virtual bool isItemRenameable() const;
@@ -259,7 +259,7 @@ public:
     virtual bool isItemCopyable(bool can_copy_as_link = true) const;
     virtual bool hasChildren() const { return false; }
     virtual bool isUpToDate() const { return true; }
-    virtual LLUIImagePtr getIconOverlay() const;
+    virtual DXUIImagePtr getIconOverlay() const;
 
     LLViewerInventoryItem* getItem() const;
     virtual const LLUUID& getThumbnailUUID() const;
@@ -299,12 +299,12 @@ public:
     virtual void restoreItem();
 
     virtual LLFolderType::EType getPreferredType() const;
-    virtual LLUIImagePtr getIcon() const;
-    virtual LLUIImagePtr getIconOpen() const;
-    virtual LLUIImagePtr getIconOverlay() const;
-    static LLUIImagePtr getIcon(LLFolderType::EType preferred_type);
+    virtual DXUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIconOpen() const;
+    virtual DXUIImagePtr getIconOverlay() const;
+    static DXUIImagePtr getIcon(LLFolderType::EType preferred_type);
     virtual std::string getLabelSuffix() const;
-    virtual LLFontDX::StyleFlags getLabelStyle() const;
+    virtual DXFont::StyleFlags getLabelStyle() const;
     virtual const LLUUID& getThumbnailUUID() const;
     virtual bool isFavorite() const;
 
@@ -393,7 +393,7 @@ protected:
     void callback_pasteFromClipboard(const LLSD& notification, const LLSD& response);
     void perform_pasteFromClipboard();
     void gatherMessage(std::string& message, S32 depth, LLError::ELevel log_level);
-    LLUIImagePtr getFolderIcon(bool is_open) const;
+    DXUIImagePtr getFolderIcon(bool is_open) const;
 
     bool                            mCallingCards;
     bool                            mWearables;
@@ -440,7 +440,7 @@ public:
     {
         mInvType = type;
     }
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void openItem();
     virtual void buildContextMenu(LLMenuGL& menu, U32 flags);
     virtual void performAction(LLInventoryModel* model, std::string action);
@@ -472,7 +472,7 @@ public:
                      U32 flags = 0x00);
     virtual void performAction(LLInventoryModel* model, std::string action);
     virtual void buildContextMenu(LLMenuGL& menu, U32 flags);
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void openItem();
 protected:
     bool mVisited;
@@ -487,7 +487,7 @@ public:
     ~LLCallingCardBridge();
     virtual std::string getLabelSuffix() const;
     //virtual const std::string& getDisplayName() const;
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void performAction(LLInventoryModel* model, std::string action);
     virtual void openItem();
     virtual void buildContextMenu(LLMenuGL& menu, U32 flags);
@@ -522,7 +522,7 @@ public:
         LLItemBridge(inventory, root, uuid) {}
     // Only suffix for gesture items, not task items, because only
     // gestures in your inventory can be active.
-    virtual LLFontDX::StyleFlags getLabelStyle() const;
+    virtual DXFont::StyleFlags getLabelStyle() const;
     virtual std::string getLabelSuffix() const;
     virtual void performAction(LLInventoryModel* model, std::string action);
     virtual void openItem();
@@ -551,7 +551,7 @@ public:
                    const LLUUID& uuid,
                    LLInventoryType::EType type,
                    U32 flags);
-    virtual LLUIImagePtr    getIcon() const;
+    virtual DXUIImagePtr    getIcon() const;
     virtual void            performAction(LLInventoryModel* model, std::string action);
     virtual void            openItem();
     virtual bool isItemWearable() const { return true; }
@@ -574,7 +574,7 @@ public:
                     LLFolderView* root,
                     const LLUUID& uuid ) :
         LLItemBridge(inventory, root, uuid) {}
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void openItem();
 };
 
@@ -587,7 +587,7 @@ public:
                      LLAssetType::EType asset_type,
                      LLInventoryType::EType inv_type,
                      LLWearableType::EType wearable_type);
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void    performAction(LLInventoryModel* model, std::string action);
     virtual void    openItem();
     virtual bool isItemWearable() const { return true; }
@@ -635,7 +635,7 @@ public:
         LLFolderView* root,
         const LLUUID& uuid) :
         LLItemBridge(inventory, root, uuid) {}
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void buildContextMenu(LLMenuGL& menu, U32 flags);
 };
 
@@ -647,7 +647,7 @@ public:
                        const LLUUID& uuid) :
         LLItemBridge(inventory, root, uuid) {}
     virtual const std::string& getPrefix() { return sPrefix; }
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void buildContextMenu(LLMenuGL& menu, U32 flags);
     virtual void performAction(LLInventoryModel* model, std::string action);
     virtual void gotoItem();
@@ -664,7 +664,7 @@ public:
         LLFolderView* root,
         const LLUUID& uuid,
         LLSettingsType::type_e settings_type);
-    virtual LLUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIcon() const;
     virtual void    performAction(LLInventoryModel* model, std::string action);
     virtual void    openItem();
     virtual bool    isMultiPreviewAllowed() { return false; }
@@ -814,16 +814,16 @@ public:
                               LLFolderView* root,
                               const LLUUID& uuid);
 
-    virtual LLUIImagePtr getIcon() const;
-    virtual LLUIImagePtr getIconOpen() const;
+    virtual DXUIImagePtr getIcon() const;
+    virtual DXUIImagePtr getIconOpen() const;
     virtual std::string getLabelSuffix() const;
-    virtual LLFontDX::StyleFlags getLabelStyle() const;
+    virtual DXFont::StyleFlags getLabelStyle() const;
     // S24 : a listing says at the right of its row whether it is listed; these rows carry no date
     std::string getKVTag(LLColor4& color) const override;
     time_t getKVDate() const override { return 0; }
 
 private:
-    LLUIImagePtr getMarketplaceFolderIcon(bool is_open) const;
+    DXUIImagePtr getMarketplaceFolderIcon(bool is_open) const;
     // Those members are mutable because they are cached variablse to speed up display, not a state variables
     mutable S32 m_depth;
     mutable S32 m_stockCountCache;

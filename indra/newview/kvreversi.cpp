@@ -623,25 +623,25 @@ void KVReversiView::cutButton(const LLRect& r, const std::string& label, S32 kin
 // a disc from the skin textures, 36 x 36 centred in its cell as the old buttons showed it; sx and sy squeeze it through a turn
 void KVReversiView::drawDisc(F32 cx, F32 cy, S32 color, F32 sx, F32 sy)
 {
-    LLUIImagePtr img = kvgame::uiImage(color == 2 ? "reversi/white_disc.png" : "reversi/black_disc.png");
+    DXUIImagePtr img = kvgame::uiImage(color == 2 ? "reversi/white_disc.png" : "reversi/black_disc.png");
     if (img.isNull()) { return; }
     const S32 w = llmax(1, (S32)(36.f * sx));
     const S32 h = llmax(1, (S32)(36.f * sy));
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     img->draw((S32)cx - w / 2, (S32)cy - h / 2, w, h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 }
 
 void KVReversiView::draw()
 {
-    kvgame::accents(mA, mB);
+    kvgame::accents(this, mA, mB);
     const LLRect rect = getLocalRect();
     mW = rect.getWidth();
     mH = rect.getHeight();
     mHits.clear();
 
     KVFloaterReversi* g = game();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     kvui::softBackdrop(rect, kvgame::kInk, mA, mB);
     LLLocalClipRect clip(rect);
     if (!g)
@@ -650,7 +650,7 @@ void KVReversiView::draw()
         return;
     }
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 human = g->mHumanColor;
 
     // the counts, and the difficulty at the right
@@ -665,7 +665,7 @@ void KVReversiView::draw()
 
     // the terminal line, with the DISP chip at its right end
     {
-        const std::string label = kvgame::dispLabel();
+        const std::string label = kvgame::dispLabel(this);
         const S32 cw = sm->getWidth(label) + 22;
         const LLRect chip = box(mW - 11 - cw, 52, cw, 20);
         std::string line = g->mStatusLine;
@@ -690,7 +690,7 @@ void KVReversiView::draw()
             {
                 for (const KVFloaterReversi::Cell& mv : g->mPlayerLegalMoves) { if (mv.first == r && mv.second == c) { legal = true; break; } }
             }
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             if (hov) { dx_rect_2d(cell, kvui::withAlpha(mA, legal ? 0.22f : 0.10f), true); }
             dx_rect_2d(cell, kvui::withAlpha(mA, hov ? 0.65f : 0.30f), false);
             const F32 cx = (F32)(cell.mLeft + cell.mRight) / 2.f;
@@ -718,7 +718,7 @@ void KVReversiView::draw()
             }
             else if (legal)
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 kvui::fillCircle(cx, cy, 9.f, kvui::withAlpha(mA, 0.20f), 20);
                 kvui::fillCircle(cx, cy, 5.f, kvui::withAlpha(mA, 0.90f), 16);
             }
@@ -755,7 +755,7 @@ bool KVReversiView::handleMouseDown(S32 x, S32 y, MASK mask)
         case H_NEW: g->onNewGameClicked(); break;
         case H_DIFF: g->onDifficultyClicked(); break;
         case H_RESET: g->onResetScoresClicked(); break;
-        case H_THEME: kvgame::cycleTheme(); break;
+        case H_THEME: kvgame::cycleTheme(this); break;
         default: break;
         }
         return true;

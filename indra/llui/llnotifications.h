@@ -191,6 +191,7 @@ public:
         Optional<std::string>   ignore;
         Optional<bool>          is_default;
         Optional<S32>           width;
+        Optional<std::string>   role;       // [S24] "danger" or "caution"
 
         Mandatory<std::string>  type;
 

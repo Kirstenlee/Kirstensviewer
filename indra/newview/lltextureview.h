@@ -51,21 +51,17 @@ public:
     bool handleKey(KEY key, MASK mask, bool called_from_parent) override;
 
     static void addDebugImage(LLViewerFetchedTexture* image) { sDebugImages.insert(image); }
-    static void removeDebugImage(LLViewerFetchedTexture* image) { sDebugImages.insert(image); }
+    static void removeDebugImage(LLViewerFetchedTexture* image) { sDebugImages.erase(image); }
     static void clearDebugImages() { sDebugImages.clear(); }
 
 private:
-    bool addBar(LLViewerFetchedTexture *image, S32 hilight = 0);
+    void addBar(LLViewerFetchedTexture *image, S32 hilite = 0);
 
 private:
     bool mFreezeView;
     bool mOrderFetch;
-    bool mPrintList;
-
-    LLTextBox *mInfoTextp;
 
     std::vector<LLTextureBar*> mTextureBars;
-    U32 mNumTextureBars;
 
     LLGLTexMemBar* mGLTexMemBar;
     LLAvatarTexBar* mAvatarTexBar;
@@ -73,7 +69,5 @@ public:
     static std::set<LLViewerFetchedTexture*> sDebugImages;
 };
 
-class LLGLTexSizeBar;
-
 extern LLTextureView *gTextureView;
-#endif // LL_TEXTURE_VIEW_H
+#endif // LL_LLTEXTUREVIEW_H

@@ -75,9 +75,9 @@ public:
     virtual std::string getSearchableUUIDString() const {return LLStringUtil::null;}
     virtual const LLUUID& getUUID() const { return mUUID; }
     virtual time_t getCreationDate() const { return 0; }
-    virtual LLPointer<LLUIImage> getIcon() const { return NULL; }
-    virtual LLPointer<LLUIImage> getOpenIcon() const { return getIcon(); }
-    virtual LLFontDX::StyleFlags getLabelStyle() const { return LLFontDX::NORMAL; }
+    virtual LLPointer<DXUIImage> getIcon() const { return NULL; }
+    virtual LLPointer<DXUIImage> getOpenIcon() const { return getIcon(); }
+    virtual DXFont::StyleFlags getLabelStyle() const { return DXFont::NORMAL; }
     virtual std::string getLabelSuffix() const { return LLStringUtil::null; }
     virtual bool isFavorite() const { return false; }
     virtual bool isAgentInventory() const { return false; }
@@ -163,7 +163,7 @@ public:
     ~LLConversationItemSession();
 
     /*virtual*/ bool hasChildren() const;
-    LLPointer<LLUIImage> getIcon() const { return nullptr; }
+    LLPointer<DXUIImage> getIcon() const { return nullptr; }
     void setSessionID(const LLUUID& session_id) { mUUID = session_id; mNeedsRefresh = true; }
     void addParticipant(LLConversationItemParticipant* participant);
     void updateName(LLConversationItemParticipant* participant);
@@ -186,7 +186,6 @@ public:
     void addVoiceOptions(menuentry_vec_t& items);
     virtual const bool getTime(F64& time) const;
 
-    void dumpDebugData(bool dump_children = false);
 
 private:
     /*virtual*/ void onAvatarNameCache(const LLAvatarName& av_name);
@@ -217,7 +216,6 @@ public:
     void updateName();  // get from the cache (do *not* fetch) and update the avatar name
     LLConversationItemSession* getParentSession();
 
-    void dumpDebugData();
     void setModeratorOptionsVisible(bool visible) { mDisplayModeratorOptions = visible; }
     void setDisplayModeratorRole(bool displayRole);
     void setGroupBanVisible(bool visible) { mDisplayGroupBanOptions = visible; }

@@ -27,12 +27,12 @@
 
 #include "llfloaterkvblackbox.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "llbutton.h"
 #include "llpanel.h"
 #include "llscrolllistctrl.h"
 #include "lltextbox.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include <algorithm>
 
@@ -213,7 +213,7 @@ void LLFloaterKVBlackbox::drawGraph()
     }
 
     const LLRect r = mGraphArea->getRect();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(r, LLColor4(0.f, 0.f, 0.f, 0.65f), true);
 
     KVBlackbox::graph(mSamples, kGraphFrames);

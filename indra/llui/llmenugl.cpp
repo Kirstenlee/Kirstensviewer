@@ -39,11 +39,12 @@
 #include "linden_common.h"
 
 #include "llmenugl.h"
+#include "kvpalette.h"
 #include "llkvtheme.h"
+#include "kvbuttonpaint.h"
 
-#include "llgl.h"
 #include "llmath.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llfocusmgr.h"
 #include "llcoord.h"
 #include "llwindow.h"
@@ -52,7 +53,7 @@
 #include "lluictrlfactory.h"
 
 #include "llbutton.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llresmgr.h"
 #include "lltrans.h"
 #include "llui.h"
@@ -479,6 +480,22 @@ bool LLMenuItemGL::handleScrollWheel( S32 x, S32 y, S32 clicks )
     return !getMenu()->isScrollable();
 }
 
+// [S24] a rounded fill with no edge, for the lit item
+static void ll_kv_menu_wash(const LLRect& rect, const LLColor4& color)
+{
+    const LLColor4 clear(color.mV[0], color.mV[1], color.mV[2], 0.f);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    kvbutton::tray(rect, kvbutton::STYLE_SOFT, color, color, clear, clear);
+}
+
+// [S24] the lit item of a glass menu: the accent row of the top bar drop-downs, clear of the rounded corners
+static void ll_kv_menu_lit(S32 width, S32 height, F32 alpha = 1.f)
+{
+    LLColor4 accent = ll_kv_accent();
+    accent.mV[3] = 0.24f * alpha;
+    ll_kv_menu_wash(LLRect(4, height, width - 4, 0), accent);
+}
+
 void LLMenuItemGL::draw( void )
 {
     // *FIX: This can be optimized by using switches. Want to avoid
@@ -490,10 +507,7 @@ void LLMenuItemGL::draw( void )
     {
         if (ll_kv_style_on())
         {
-            // S24: an accent wash and a bar on the left edge
-            const LLColor4 accent = ll_kv_accent();
-            dx_rect_2d(LLRect(0, getRect().getHeight(), getRect().getWidth(), 0), LLColor4(accent.mV[0], accent.mV[1], accent.mV[2], 0.22f), true);
-            dx_rect_2d(LLRect(0, getRect().getHeight(), 2, 0), accent, true);
+            ll_kv_menu_lit(getRect().getWidth(), getRect().getHeight());
         }
         else
         {
@@ -526,7 +540,7 @@ void LLMenuItemGL::draw( void )
     if (mBriefItem)
     {
         mFont->render( mLabel, 0, BRIEF_PAD_PIXELS / 2, 0, color,
-                       LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL);
+                       DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL);
     }
     else
     {
@@ -537,19 +551,19 @@ void LLMenuItemGL::draw( void )
         if( !mDrawBoolLabel.empty() )
         {
             mFont->render( mDrawBoolLabel.getWString(), 0, (F32)LEFT_PAD_PIXELS, y, color,
-                           LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
+                           DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
         }
         mFont->render( mLabel.getWString(), 0, (F32)LEFT_PLAIN_PIXELS, y, color,
-                       LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
+                       DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
         if( !mDrawAccelLabel.empty() )
         {
             mFont->render( mDrawAccelLabel.getWString(), 0, (F32)getRect().mRight - (F32)RIGHT_PLAIN_PIXELS, y, color,
-                           LLFontDX::RIGHT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
+                           DXFont::RIGHT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
         }
         if( !mDrawBranchLabel.empty() )
         {
             mFont->render( mDrawBranchLabel.getWString(), 0, (F32)getRect().mRight - (F32)RIGHT_PAD_PIXELS, y, color,
-                           LLFontDX::RIGHT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
+                           DXFont::RIGHT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
         }
     }
 
@@ -611,10 +625,10 @@ U32 LLMenuItemSeparatorGL::getNominalHeight( void ) const
 void LLMenuItemSeparatorGL::draw( void )
 {
     const S32 y = getRect().getHeight() / 2;
-    const S32 PAD = 6;
+    const S32 PAD = ll_kv_style_on() ? 12 : 6;
     if (ll_kv_style_on())
     {
-        dx_line_2d(PAD, y, getRect().getWidth() - PAD, y, LLColor4(1.f, 1.f, 1.f, 0.14f));
+        dx_line_2d(PAD, y, getRect().getWidth() - PAD, y, kvpalette::veil(0.14f));
         return;
     }
     gDX.color4fv( mDisabledColor.get().mV );
@@ -776,8 +790,15 @@ void LLMenuItemTearOffGL::draw()
     // disabled items can be highlighted, but shouldn't render as such
     if( getEnabled() && getHighlight() && !isBriefItem())
     {
-        gDX.color4fv( mHighlightBackground.get().mV );
-        dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0 );
+        if (ll_kv_style_on())
+        {
+            ll_kv_menu_lit(getRect().getWidth(), getRect().getHeight());
+        }
+        else
+        {
+            gDX.color4fv( mHighlightBackground.get().mV );
+            dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0 );
+        }
     }
 
     if (getEnabled())
@@ -1641,8 +1662,17 @@ void LLMenuItemBranchDownGL::draw( void )
 
     if( getHighlight() )
     {
-        gDX.color4fv( mHighlightBackground.get().mV );
-        dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0 );
+        if (ll_kv_style_on())
+        {
+            LLColor4 accent = ll_kv_accent();
+            accent.mV[3] = 0.30f;
+            ll_kv_menu_wash(LLRect(1, getRect().getHeight() - 1, getRect().getWidth() - 1, 1), accent);
+        }
+        else
+        {
+            gDX.color4fv( mHighlightBackground.get().mV );
+            dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0 );
+        }
     }
 
     LLColor4 color;
@@ -1659,7 +1689,7 @@ void LLMenuItemBranchDownGL::draw( void )
         color = mDisabledColor.get();
     }
     getFont()->render( mLabel.getWString(), 0, (F32)getRect().getWidth() / 2.f, (F32)LABEL_BOTTOM_PAD_PIXELS, color,
-                   LLFontDX::HCENTER, LLFontDX::BOTTOM, LLFontDX::NORMAL);
+                   DXFont::HCENTER, DXFont::BOTTOM, DXFont::NORMAL);
 
 
     // underline navigation key only when keyboard navigation has been initiated
@@ -2128,8 +2158,8 @@ void LLMenuGL::arrange( void )
         U32 max_height = getTornOff() ? U32_MAX: menu_region_rect.getHeight();
 
         // *FIX: create the item first and then ask for its dimensions?
-        S32 spillover_item_width = PLAIN_PAD_PIXELS + LLFontDX::getFontSansSerif()->getWidth( std::string("More") ); // *TODO: Translate
-        S32 spillover_item_height = LLFontDX::getFontSansSerif()->getLineHeight() + MENU_ITEM_PADDING;
+        S32 spillover_item_width = PLAIN_PAD_PIXELS + DXFont::getFontSansSerif()->getWidth( std::string("More") ); // *TODO: Translate
+        S32 spillover_item_height = DXFont::getFontSansSerif()->getLineHeight() + MENU_ITEM_PADDING;
 
         // Scrolling support
         item_list_t::iterator first_visible_item_iter;
@@ -3254,7 +3284,8 @@ void LLMenuGL::draw( void )
         arrange();
         mNeedsArrange = false;
     }
-    if (mDropShadowed && !mTornOff)
+    const bool glass = ll_kv_style_on() && !dynamic_cast<LLMenuBarGL*>(this);    // the menu bar keeps its own look
+    if (mDropShadowed && !mTornOff && !glass)    // a square shadow would show behind rounded corners
     {
         static LLUIColor color_drop_shadow = LLUIColorTable::instance().getColor("ColorDropShadow");
         dx_drop_shadow(0, getRect().getHeight(), getRect().getWidth(), 0,
@@ -3263,16 +3294,29 @@ void LLMenuGL::draw( void )
 
     if( mBgVisible )
     {
-        if (ll_kv_style_on() && !dynamic_cast<LLMenuBarGL*>(this))
+        // [S24] one transparency for every menu, ring or list; the menu bar is not one
+        static LLCachedControl<F32> transparency(*LLUI::getInstance()->mSettingGroups["config"], "KVMenuTransparency", 0.10f);
+        const F32 solid = 1.f - llclamp((F32)transparency, 0.f, 0.65f);
+        if (glass)
         {
-            // S24: dark glass with a thin accent edge; the menu bar itself keeps its own look
-            const LLColor4 accent = ll_kv_accent();
-            dx_rect_2d(LLRect(0, getRect().getHeight(), getRect().getWidth(), 0), LLColor4(0.027f, 0.047f, 0.082f, 0.96f), true);
-            dx_rect_2d(LLRect(0, getRect().getHeight(), getRect().getWidth(), 0), LLColor4(accent.mV[0], accent.mV[1], accent.mV[2], 0.45f), false);
+            // [S24] rounded glass: all but black with a hint of the theme's ground, the ground itself on a light theme
+            LLColor4 accent, ground;
+            kvbutton::theme(accent, ground);
+            const bool light = kvpalette::light();
+            const F32 k_top = light ? 1.f : 0.45f;
+            const F32 k_bottom = light ? 0.94f : 0.25f;
+            const LLColor4 top(ground.mV[0] * k_top, ground.mV[1] * k_top, ground.mV[2] * k_top, solid);
+            const LLColor4 bottom(ground.mV[0] * k_bottom, ground.mV[1] * k_bottom, ground.mV[2] * (light ? 0.94f : 0.27f), solid);
+            const LLColor4 edge = kvpalette::veil(0.16f);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            kvbutton::tray(LLRect(0, getRect().getHeight(), getRect().getWidth(), 0), kvbutton::STYLE_SOFT,
+                           top, bottom, edge, edge);
         }
         else
         {
-            dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0, mBackgroundColor.get() );
+            LLColor4 color = mBackgroundColor.get();
+            if (!dynamic_cast<LLMenuBarGL*>(this)) { color.mV[3] *= solid; }
+            dx_rect_2d( 0, getRect().getHeight(), getRect().getWidth(), 0, color );
         }
     }
     LLView::draw();
@@ -3280,9 +3324,14 @@ void LLMenuGL::draw( void )
 
 void LLMenuGL::drawBackground(LLMenuItemGL* itemp, F32 alpha)
 {
+    LLRect item_rect = itemp->getRect();
+    if (ll_kv_style_on())    // [S24]
+    {
+        ll_kv_menu_lit(item_rect.getWidth(), item_rect.getHeight(), alpha);
+        return;
+    }
     LLColor4 color = itemp->getHighlightBgColor() % alpha;
     gDX.color4fv( color.mV );
-    LLRect item_rect = itemp->getRect();
     dx_rect_2d( 0, item_rect.getHeight(), item_rect.getWidth(), 0);
 }
 
@@ -3618,7 +3667,13 @@ void LLMenuBarGL::arrange( void )
     for (item_iter = mItems.begin(); item_iter != mItems.end(); ++item_iter)
     {
         LLMenuItemGL* item = *item_iter;
-        if (item->getVisible())
+        if (item->getVisible() && item->isFolded())
+        {
+            // [S24] off the screen: not drawn, not clickable
+            item->setRect(LLRect(-10000, getRect().getHeight(), -10000 + (S32)item->getNominalWidth(), 0));
+            item->buildDrawLabel();
+        }
+        else if (item->getVisible())
         {
             rect.mLeft = pos;
             pos += item->getNominalWidth();
@@ -3637,7 +3692,7 @@ S32 LLMenuBarGL::getRightmostMenuEdge()
     item_list_t::reverse_iterator item_iter;
     for (item_iter = mItems.rbegin(); item_iter != mItems.rend(); ++item_iter)
     {
-        if ((*item_iter)->getVisible())
+        if ((*item_iter)->getVisible() && !(*item_iter)->isFolded())
         {
             break;
         }
@@ -4267,6 +4322,31 @@ void LLContextMenu::show(S32 x, S32 y, LLView* spawning_view)
     // See also LLMenuGL::showPopup()
     LLMenuHolderGL::sContextMenuSpawnPos.set(x,y);
 
+    // [S24] a top level world menu can open as rings instead
+    mRingOpen = false;
+    if (mRadial && !getParentMenuItem() && kvradial::style() != kvradial::STYLE_CLASSIC)
+    {
+        LLView* parent = getParent();
+        S32 centre_x, centre_y;
+        parent->screenPointToLocal(x, y, &centre_x, &centre_y);
+        const LLRect region = LLMenuGL::sMenuContainer->getMenuRect();
+        LLRect bounds, ring_rect;
+        parent->screenRectToLocal(region, &bounds);
+        if (!mRadial->open(this, centre_x, centre_y, bounds, ring_rect)) { return; }
+        setRect(ring_rect);
+        mRingOpen = mWasRing = true;
+        if (spawning_view) { mSpawningViewHandle = spawning_view->getHandle(); }
+        else { mSpawningViewHandle.markDead(); }
+        LLView::setVisible(true);
+        gFocusMgr.setKeyboardFocus(this);     // for type to find
+        return;
+    }
+    if (mWasRing)
+    {
+        mWasRing = false;
+        arrange();
+    }
+
     arrangeAndClear();
 
     S32 width = getRect().getWidth();
@@ -4325,6 +4405,12 @@ void LLContextMenu::hide()
 
     LLView::setVisible(false);
 
+    if (mRingOpen)
+    {
+        mRingOpen = false;
+        if (gFocusMgr.getKeyboardFocus() == this) { gFocusMgr.setKeyboardFocus(NULL); }
+    }
+
     if (mHoverItem)
     {
         mHoverItem->setHighlight( false );
@@ -4335,6 +4421,8 @@ void LLContextMenu::hide()
 
 bool LLContextMenu::handleHover( S32 x, S32 y, MASK mask )
 {
+    if (mRingOpen) { return mRadial->hover(x, y); }
+
     LLMenuGL::handleHover(x,y,mask);
 
     bool handled = false;
@@ -4381,6 +4469,8 @@ bool LLContextMenu::handleHover( S32 x, S32 y, MASK mask )
 
 bool LLContextMenu::handleRightMouseDown(S32 x, S32 y, MASK mask)
 {
+    if (mRingOpen) { return mRadial->contains(x, y); }
+
     bool handled = false;
 
     // The click was somewhere within our rectangle
@@ -4413,6 +4503,8 @@ bool LLContextMenu::handleRightMouseDown(S32 x, S32 y, MASK mask)
 
 bool LLContextMenu::handleRightMouseUp( S32 x, S32 y, MASK mask )
 {
+    if (mRingOpen) { return mRadial->click(this, x, y); }
+
     S32 local_x = x - getRect().mLeft;
     S32 local_y = y - getRect().mBottom;
 
@@ -4427,6 +4519,43 @@ bool LLContextMenu::handleRightMouseUp( S32 x, S32 y, MASK mask )
     mHoveredAnyItem = false;
 
     return result;
+}
+
+// [S24] ring mode: drawing and input go to the ring while it is open
+void LLContextMenu::setRadial(const kvradial::Layout& layout)
+{
+    mRadialLayout = layout;
+    mRadial = std::make_unique<KVRadialMenu>(mRadialLayout);
+}
+
+void LLContextMenu::draw()
+{
+    if (mRingOpen) { mRadial->draw(this); }
+    else { LLMenuGL::draw(); }
+}
+
+bool LLContextMenu::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    if (mRingOpen) { return mRadial->contains(x, y); }
+    return LLMenuGL::handleMouseDown(x, y, mask);
+}
+
+bool LLContextMenu::handleMouseUp(S32 x, S32 y, MASK mask)
+{
+    if (mRingOpen) { return mRadial->click(this, x, y); }
+    return LLMenuGL::handleMouseUp(x, y, mask);
+}
+
+bool LLContextMenu::handleKey(KEY key, MASK mask, bool called_from_parent)
+{
+    if (mRingOpen) { return mRadial->key(this, key, mask); }
+    return LLMenuGL::handleKey(key, mask, called_from_parent);
+}
+
+bool LLContextMenu::handleUnicodeChar(llwchar uni_char, bool called_from_parent)
+{
+    if (mRingOpen) { return mRadial->character(uni_char); }
+    return LLMenuGL::handleUnicodeChar(uni_char, called_from_parent);
 }
 
 bool LLContextMenu::addChild(LLView* view, S32 tab_group)
@@ -4447,4 +4576,149 @@ void LLContextMenu::removeChild(LLView* ctrl)
         mHoverItem = nullptr;
     }
     LLMenuGL::removeChild(ctrl);
+}
+
+// +--------------------------------------------------------------------------+
+// | NARROW MENU BAR                                                          |
+// +--------------------------------------------------------------------------+
+// [S24] for the island top bar. The More menu's entries open the bar's own menus, and are never deleted while
+// the bar lives: a branch item takes its menu with it.
+
+namespace
+{
+    // the menus that move under More, the first given up first
+    constexpr const char* FOLD_ORDER[] = { "Admin", "Deprecated", "Develop", "Advanced", "Film", "Extras",
+                                           "Help", "Build", "TopBarMenu", "World" };
+
+    // "<emoji> Label" without the emoji; a label in any script, CJK included, is left alone
+    std::string plainLabel(const std::string& label)
+    {
+        const LLWString wide = utf8str_to_wstring(label);
+        const size_t space = wide.find((llwchar)' ');
+        if (space == LLWString::npos || space == 0 || space > 3) { return label; }
+        const llwchar first = wide[0];
+        const bool symbol = (first >= 0x2100 && first < 0x2C00) || first >= 0x1F000;
+        return symbol ? wstring_to_utf8str(wide.substr(space + 1)) : label;
+    }
+}
+
+std::string LLMenuBarGL::fullLabel(LLMenuItemGL* item) const
+{
+    const auto found = mFullLabels.find(item);
+    return found == mFullLabels.end() ? item->getLabel() : found->second;
+}
+
+S32 LLMenuBarGL::widthAs(LLMenuItemGL* item, const std::string& label) const
+{
+    return (S32)item->getNominalWidth() - item->getFont()->getWidth(item->getLabel()) + item->getFont()->getWidth(label);
+}
+
+S32 LLMenuBarGL::fullWidth() const
+{
+    S32 width = 0;
+    for (LLMenuItemGL* item : mItems)
+    {
+        if (item->getVisible() && item != mMoreItem) { width += widthAs(item, fullLabel(item)); }
+    }
+    return width;
+}
+
+void LLMenuBarGL::buildMoreMenu()
+{
+    LLMenuGL::Params params;
+    params.name("kv_more");
+    params.label("More");
+    params.can_tear_off(false);
+    LLMenuGL* more = LLUICtrlFactory::create<LLMenuGL>(params);
+    const std::vector<LLMenuItemGL*> bar_items(mItems.begin(), mItems.end());
+    appendMenu(more);
+    mMoreItem = mItems.back();
+
+    for (LLMenuItemGL* item : bar_items)
+    {
+        LLMenuItemBranchGL* branch_item = dynamic_cast<LLMenuItemBranchGL*>(item);
+        LLMenuGL* branch = branch_item ? branch_item->getBranch() : nullptr;
+        if (!branch || std::find(std::begin(FOLD_ORDER), std::end(FOLD_ORDER), item->getName()) == std::end(FOLD_ORDER)) { continue; }
+
+        LLMenuItemBranchGL::Params entry;
+        entry.name = item->getName();
+        entry.label = fullLabel(item);
+        entry.branch = branch;
+        entry.visible = false;
+        entry.enabled_color = LLUIColorTable::instance().getColor("MenuItemEnabledColor");
+        entry.disabled_color = LLUIColorTable::instance().getColor("MenuItemDisabledColor");
+        entry.highlight_bg_color = LLUIColorTable::instance().getColor("MenuItemHighlightBgColor");
+        entry.highlight_fg_color = LLUIColorTable::instance().getColor("MenuItemHighlightFgColor");
+        LLMenuItemBranchGL* made = LLUICtrlFactory::create<LLMenuItemBranchGL>(entry);
+        more->addChild(made);
+        branch->setParentMenuItem(item);    // the entry claimed it on creation
+        mMoreEntries.emplace_back(item, made);
+    }
+}
+
+void LLMenuBarGL::fitWidth(S32 available)
+{
+    std::vector<LLMenuItemGL*> items;
+    for (LLMenuItemGL* item : mItems)
+    {
+        if (item->getVisible() && item != mMoreItem) { items.push_back(item); }
+    }
+
+    const bool compact = fullWidth() > available;
+    std::set<LLMenuItemGL*> fold;
+    if (compact)
+    {
+        S32 width = 0;
+        for (LLMenuItemGL* item : items) { width += widthAs(item, plainLabel(fullLabel(item))); }
+        if (width > available)
+        {
+            if (!mMoreItem) { buildMoreMenu(); }
+            width += (S32)mMoreItem->getNominalWidth();
+            for (const char* name : FOLD_ORDER)
+            {
+                if (width <= available) { break; }
+                for (LLMenuItemGL* item : items)
+                {
+                    if (item->getName() == name)
+                    {
+                        fold.insert(item);
+                        width -= widthAs(item, plainLabel(fullLabel(item)));
+                    }
+                }
+            }
+        }
+    }
+
+    bool changed = false;
+    for (LLMenuItemGL* item : mItems)
+    {
+        if (item == mMoreItem) { continue; }
+        const std::string full = fullLabel(item);
+        const std::string wanted = compact ? plainLabel(full) : full;
+        if (item->getLabel() != wanted)
+        {
+            mFullLabels[item] = full;
+            item->setLabel(wanted);
+            changed = true;
+        }
+        const bool folded = fold.count(item) > 0;
+        if (item->isFolded() != folded) { item->setFolded(folded); changed = true; }
+    }
+    if (mMoreItem)
+    {
+        if (mMoreItem->getVisible() == fold.empty()) { mMoreItem->setVisible(!fold.empty()); changed = true; }
+        for (const auto& [item, entry] : mMoreEntries)
+        {
+            const bool folded = fold.count(item) > 0;
+            if (entry->getVisible() == folded) { continue; }
+            entry->setVisible(folded);
+            LLMenuItemBranchGL* branch_item = static_cast<LLMenuItemBranchGL*>(entry);
+            if (LLMenuGL* branch = branch_item->getBranch()) { branch->setParentMenuItem(folded ? entry : item); }
+        }
+    }
+    if (changed)
+    {
+        needsArrange();
+        arrangeAndClear();
+    }
 }

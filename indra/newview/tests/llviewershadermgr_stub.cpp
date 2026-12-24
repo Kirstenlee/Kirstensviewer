@@ -26,8 +26,8 @@
 
 #include "../llviewershadermgr.h"
 
-LLShaderMgr::LLShaderMgr() {}
-LLShaderMgr::~LLShaderMgr() {}
+DXShaderLibrary::DXShaderLibrary() {}
+DXShaderLibrary::~DXShaderLibrary() {}
 
 LLViewerShaderMgr::LLViewerShaderMgr() {}
 LLViewerShaderMgr::~LLViewerShaderMgr() {}
@@ -46,5 +46,5 @@ LLViewerShaderMgr::shader_iter fake_iter;
 LLViewerShaderMgr::shader_iter LLViewerShaderMgr::beginShaders() const {return fake_iter;}
 LLViewerShaderMgr::shader_iter LLViewerShaderMgr::endShaders() const {return fake_iter;}
 
-void LLViewerShaderMgr::updateShaderUniforms(LLHLSLShader* shader) {return;}
+void LLViewerShaderMgr::updateShaderUniforms(DXShaderProgram* shader) {return;}
 std::string LLViewerShaderMgr::getShaderDirPrefix() {return "SHADER_DIR_PREFIX-";}

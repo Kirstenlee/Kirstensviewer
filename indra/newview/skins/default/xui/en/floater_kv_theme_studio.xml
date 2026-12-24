@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="true"
+ height="700"
+ layout="topleft"
+ min_height="560"
+ min_width="820"
+ name="kv_theme_studio"
+ help_topic="kv_theme_studio"
+ save_rect="true"
+ title="Theme Studio"
+ width="1000">
+
+  <kv_theme_studio_view
+   follows="all"
+   height="678"
+   layout="topleft"
+   left="0"
+   name="studio_view"
+   top="22"
+   width="1000" />
+
+  <line_editor
+   height="23"
+   layout="topleft"
+   left="10"
+   max_length_bytes="60"
+   name="name_edit"
+   top="100"
+   visible="false"
+   width="200" />
+
+  <line_editor
+   height="23"
+   layout="topleft"
+   left="10"
+   max_length_bytes="60"
+   name="search_edit"
+   top="100"
+   visible="false"
+   width="200" />
+
+</floater>

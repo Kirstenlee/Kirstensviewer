@@ -51,13 +51,13 @@ namespace kvprefs
         A_CLEARWEB,         // ask, then clear the web history and caches
         A_LOGFOLDER,        // pick a new folder for the conversation logs and transcripts
         A_CLEARLOG,         // ask, then clear the conversation log
-        A_DELTRANSCRIPTS    // ask, then delete the chat transcripts
+        A_DELTRANSCRIPTS,   // ask, then delete the chat transcripts
     };
 
-    constexpr unsigned char kFlagSkins = 1;         // the choices are the installed skins
     constexpr unsigned char kFlagReadOnly = 2;      // a text row that is only shown
     constexpr unsigned char kFlagInDevices = 4;     // the choices are the voice input devices
     constexpr unsigned char kFlagOutDevices = 8;    // the choices are the voice output devices
+    constexpr unsigned char kFlagThemes = 16;       // the choices are the theme files
 
     struct Choice
     {

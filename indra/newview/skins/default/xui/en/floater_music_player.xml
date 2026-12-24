@@ -34,7 +34,7 @@
    name="filter_entry"
    top="400"
    use_bg_color="true"
-   bg_color="0.043 0.071 0.110 1"
+   bg_color="UiFieldBg"
    text_color="0.91 0.93 0.97 1"
    cursor_color="0.21 0.82 1 1"
    width="300" />
@@ -50,7 +50,7 @@
    tool_tip="Paste an internet radio / stream URL, then press Enter"
    top="440"
    use_bg_color="true"
-   bg_color="0.043 0.071 0.110 1"
+   bg_color="UiFieldBg"
    text_color="0.91 0.93 0.97 1"
    cursor_color="0.21 0.82 1 1"
    width="300" />

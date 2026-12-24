@@ -1662,7 +1662,7 @@ void LLPanelLandObjects::processParcelObjectOwnersReply(LLMessageSystem *msg, vo
         return;
     }
 
-    const LLFontDX* FONT = LLFontDX::getFontSansSerif();
+    const DXFont* FONT = DXFont::getFontSansSerif();
 
     // Extract all of the owners.
     S32 rows = msg->getNumberOfBlocksFast(_PREHASH_Data);

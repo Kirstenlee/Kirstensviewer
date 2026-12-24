@@ -58,11 +58,11 @@ public:
     std::string getSearchableCreatorName()const override { return std::string(); }
     std::string getSearchableUUIDString() const override { return std::string(); }
 
-    LLPointer<LLUIImage> getIcon() const override { return pIcon; }
-    LLPointer<LLUIImage> getIconOpen() const override { return getIcon(); }
-    LLPointer<LLUIImage> getIconOverlay() const override { return NULL; }
+    LLPointer<DXUIImage> getIcon() const override { return pIcon; }
+    LLPointer<DXUIImage> getIconOpen() const override { return getIcon(); }
+    LLPointer<DXUIImage> getIconOverlay() const override { return NULL; }
 
-    LLFontDX::StyleFlags getLabelStyle() const override { return LLFontDX::NORMAL; }
+    DXFont::StyleFlags getLabelStyle() const override { return DXFont::NORMAL; }
     std::string getLabelSuffix() const override { return std::string(); }
 
     void openItem(void) override {}
@@ -120,7 +120,7 @@ public:
     bool isAgentInventoryRoot() const override { return false; }
 
 private:
-    LLUIImagePtr pIcon;
+    DXUIImagePtr pIcon;
     std::string mName;
     EType mItemType = TYPE_ROOT;
 

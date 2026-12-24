@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="my_environments" label="場所" title="S24 マイ環境設定"><panel name="state_holder"><check_box name="chk_days" label="日周期" /><check_box name="chk_water" label="水面" /></panel><filter_editor name="flt_search" label="環境設定を絞り込み" /><menu_button name="btn_gear" tool_tip="その他のオプション" /><menu_button name="btn_newsettings" tool_tip="新しい環境設定を作成" /></floater>

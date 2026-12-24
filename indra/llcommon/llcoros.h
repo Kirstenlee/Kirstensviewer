@@ -203,7 +203,6 @@ public:
     void setStackSize(S32 stacksize);
 
     /// diagnostic
-    void printActiveCoroutines(const std::string& when=std::string());
 
     /// get the current coro::id for those who really really care
     static coro::id get_self();

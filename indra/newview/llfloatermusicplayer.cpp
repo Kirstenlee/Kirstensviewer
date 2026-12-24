@@ -24,13 +24,14 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llfloatermusicplayer.h"
 
 #include <filesystem>
 #include <set>
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llcallbacklist.h"
 #include "lldir.h"
@@ -1128,10 +1129,10 @@ namespace
     const kvtheme::Themed kBg(0.020f, 0.027f, 0.039f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.060f, 0.085f, 1.f);
     const kvtheme::Themed kGlass(0.043f, 0.071f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
-    const LLColor4 kMute(0.38f, 0.43f, 0.50f, 1.f);
-    const LLColor4 kGood(0.37f, 0.88f, 0.54f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
     const LLColor4 kWarm(1.f, 0.78f, 0.34f, 1.f);
 
     constexpr S32 kPad = 10;
@@ -1333,39 +1334,45 @@ void KVMediaView::drawButton(const LLRect& r, bool on, bool enabled, bool lit, b
 {
     LLRect rr = r;
     if (lit) { rr.translate(0, -1); }
-    const LLColor4 c = on ? mA : LLColor4(0.58f, 0.64f, 0.72f, 1.f);
+    const LLColor4 c = on ? mA : kDim;
     const F32 a_top = !enabled ? 0.06f : (lit ? 0.07f : (hover ? 0.32f : (on ? 0.26f : 0.18f)));
-    if (hover && enabled) { fillChamfer(LLRect(rr.mLeft - 2, rr.mTop + 2, rr.mRight + 2, rr.mBottom - 2), 5, withAlpha(c, 0.10f), withAlpha(c, 0.10f)); }
-    fillChamfer(rr, 4, withAlpha(c, a_top), withAlpha(c, a_top * 0.42f));
-    outlineChamfer(rr, 4, withAlpha(c, !enabled ? 0.18f : (hover || on ? 0.85f : 0.38f)));
+    if (!kvui::plate(rr, mA, enabled, hover, lit, on, false))
+    {
+        if (hover && enabled) { fillChamfer(LLRect(rr.mLeft - 2, rr.mTop + 2, rr.mRight + 2, rr.mBottom - 2), 5, withAlpha(c, 0.10f), withAlpha(c, 0.10f)); }
+        fillChamfer(rr, 4, withAlpha(c, a_top), withAlpha(c, a_top * 0.42f));
+        outlineChamfer(rr, 4, withAlpha(c, !enabled ? 0.18f : (hover || on ? 0.85f : 0.38f)));
+    }
 }
 
 // [S24] a small labelled switch or action chip
 void KVMediaView::drawChip(const LLRect& r, const std::string& label, bool on, bool enabled, bool hover)
 {
-    dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover && enabled ? LLColor4(1.f, 1.f, 1.f, 0.10f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on ? withAlpha(mA, 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
-        !enabled ? kMute : (on ? kText : kDim), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover && enabled ? kvpalette::veil(0.10f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on ? withAlpha(mA, 0.7f) : kvpalette::veil(0.14f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
+        !enabled ? kMute : (on ? kText : kDim), DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVMediaView::drawSectionHeader(const char* name, const std::string& note, S32 index, bool open, S32 y, S32 width)
 {
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 h = std::max(26, bold->getLineHeight() + 10);
     const LLRect head(kPad, y, width - kPad, y - h);
     const S32 mid = y - h / 2;
     const LLColor4& c = index == 0 ? mA : mB;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(head.mLeft + 2, mid + 4, head.mLeft + 10, mid - 4), c, true);
-    addText(mText, name, bold, head.mLeft + 18, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, name, bold, head.mLeft + 18, mid, kText, DXFont::LEFT, DXFont::VCENTER);
     const S32 nx = head.mLeft + 18 + bold->getWidth(name) + 12;
     if (!note.empty() && nx + sm->getWidth(note) < head.mRight - 24)
     {
-        addText(mText, note, sm, nx, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, note, sm, nx, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
     }
-    addText(mText, open ? "-" : "+", bold, head.mRight - 6, mid, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+    addText(mText, open ? "-" : "+", bold, head.mRight - 6, mid, kDim, DXFont::RIGHT, DXFont::VCENTER);
     Hit hit;
     hit.rect = head;
     hit.kind = HIT_SECTION;
@@ -1472,9 +1479,9 @@ void KVMediaView::drawLevel(LLFloaterMusicPlayer& mp, const LLRect& r)
     const F32 pad = 4.f;
     auto Y = [&](F32 v) { return (F32)g.mBottom + pad + std::pow(std::clamp(v, 0.f, 1.f), 0.6f) * (F32)(h - 2 * pad); };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    gDX.begin(LLRender::LINES);
-    gDX.color4f(1.f, 1.f, 1.f, 0.06f);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    gDX.begin(DXRender::LINES);
+    gDX.color4fv(kvpalette::veil(0.06f).mV);
     for (S32 i = 1; i < 4; ++i)
     {
         const F32 y = (F32)g.mBottom + h * i / 4.f;
@@ -1502,7 +1509,7 @@ void KVMediaView::drawLevel(LLFloaterMusicPlayer& mp, const LLRect& r)
         densify(pts, dense, 2);
 
         // wash under the curve
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         for (const LLVector2& p : dense)
         {
             gDX.color4f(mB.mV[0], mB.mV[1], mB.mV[2], 0.36f);
@@ -1513,9 +1520,9 @@ void KVMediaView::drawLevel(LLFloaterMusicPlayer& mp, const LLRect& r)
         gDX.end();
 
         // average (dashed) and peak lines
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         const F32 ay = Y(avg);
-        gDX.color4f(1.f, 1.f, 1.f, 0.30f);
+        gDX.color4fv(kvpalette::veil(0.30f).mV);
         for (F32 x = (F32)g.mLeft; x < (F32)g.mRight - 4.f; x += 8.f) { gDX.vertex2f(x, ay); gDX.vertex2f(x + 4.f, ay); }
         const F32 py = Y(peak);
         gDX.color4f(mA.mV[0], mA.mV[1], mA.mV[2], 0.40f);
@@ -1527,8 +1534,8 @@ void KVMediaView::drawLevel(LLFloaterMusicPlayer& mp, const LLRect& r)
 
         // marker at the live level
         const LLVector2& e = pts.back();
-        gDX.begin(LLRender::TRIANGLES);
-        gDX.color4f(1.f, 1.f, 1.f, 0.9f);
+        gDX.begin(DXRender::TRIANGLES);
+        gDX.color4fv(kvpalette::veil(0.9f).mV);
         gDX.vertex2f((F32)g.mRight, e.mV[1]); gDX.vertex2f((F32)g.mRight - 7.f, e.mV[1] + 4.f); gDX.vertex2f((F32)g.mRight - 7.f, e.mV[1] - 4.f);
         gDX.end();
     }
@@ -1546,12 +1553,12 @@ void KVMediaView::drawLevel(LLFloaterMusicPlayer& mp, const LLRect& r)
 
         const S32 x0 = r.mRight - meter_w + c * (meter_w / 2);
         const S32 x1 = x0 + meter_w / 2 - 3;
-        dx_rect_2d(LLRect(x0, r.mTop - 2, x1, r.mBottom + 2), LLColor4(1.f, 1.f, 1.f, 0.07f), true);
+        dx_rect_2d(LLRect(x0, r.mTop - 2, x1, r.mBottom + 2), kvpalette::veil(0.07f), true);
         const F32 level = std::pow(std::clamp(mVu[c], 0.f, 1.f), 0.6f);
         const F32 top = (F32)r.mBottom + 2.f + level * (F32)(h - 4);
         // bottom to the accent, to the second accent, to warm at the top
         const F32 mid = (F32)r.mBottom + 2.f + 0.7f * (F32)(h - 4);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(mA.mV); gDX.vertex2f((F32)x0, (F32)r.mBottom + 2.f); gDX.vertex2f((F32)x1, (F32)r.mBottom + 2.f);
         const F32 m1 = std::min(top, mid);
         gDX.color4fv(mB.mV); gDX.vertex2f((F32)x0, m1); gDX.vertex2f((F32)x1, m1);
@@ -1561,26 +1568,26 @@ void KVMediaView::drawLevel(LLFloaterMusicPlayer& mp, const LLRect& r)
         }
         gDX.end();
         const F32 hy = (F32)r.mBottom + 2.f + std::pow(std::clamp(mHold[c], 0.f, 1.f), 0.6f) * (F32)(h - 4);
-        dx_rect_2d(LLRect(x0, (S32)hy + 1, x1, (S32)hy - 1), LLColor4(1.f, 1.f, 1.f, 0.95f), true);
+        dx_rect_2d(LLRect(x0, (S32)hy + 1, x1, (S32)hy - 1), kvpalette::veil(0.95f), true);
     }
 
     if (mp.isPlaying() && !available)
     {
-        addText(mText, "level meter unavailable", LLFontDX::getFontSansSerifSmall(), g.mLeft + gw / 2, (g.mTop + g.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, "level meter unavailable", DXFont::getFontSansSerifSmall(), g.mLeft + gw / 2, (g.mTop + g.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
 }
 
 // [S24] the card: where the track comes from, its title and artist, the level trace, the seek bar and the times
 S32 KVMediaView::drawNow(LLFloaterMusicPlayer& mp, S32 y, S32 width)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = mLh;
     const S32 trace_h = std::max(56, lh * 5);
     const S32 now_h = 12 + (lh + 4) + (mBigH + 2) + (lh + 4) + 8 + trace_h + 8 + 14 + (lh + 4) + 8;
 
     const LLRect box(kPad, y, width - kPad, y - now_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kvui::glassFill(kGlass), true);
     dx_rect_2d(box, withAlpha(mA, 0.30f), false);
     const S32 x0 = box.mLeft + 14;
@@ -1599,9 +1606,10 @@ S32 KVMediaView::drawNow(LLFloaterMusicPlayer& mp, S32 y, S32 width)
         LLStringUtil::toUpper(tag);
         const S32 tw = sm->getWidth(tag) + 12;
         const LLRect r(x0, ty + 1, x0 + tw, ty - lh - 2);
-        dx_rect_2d(r, withAlpha(source == "Stream" ? kGood : mA, 0.08f), true);
-        dx_rect_2d(r, withAlpha(source == "Stream" ? kGood : mA, 0.5f), false);
-        addText(mText, tag, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, source == "Stream" ? kGood : mA, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        const LLColor4 good = kvpalette::light() ? kvpalette::tone(kvpalette::T_GOOD) : kGood;
+        dx_rect_2d(r, withAlpha(source == "Stream" ? good : mA, 0.08f), true);
+        dx_rect_2d(r, withAlpha(source == "Stream" ? good : mA, 0.5f), false);
+        addText(mText, tag, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, source == "Stream" ? good : mA, DXFont::HCENTER, DXFont::VCENTER);
     }
     ty -= lh + 4;
 
@@ -1622,16 +1630,16 @@ S32 KVMediaView::drawNow(LLFloaterMusicPlayer& mp, S32 y, S32 width)
     if (mDrag == DRAG_SEEK) { f = mDragSeek; }
     {
         const S32 mid = (mSeekRect.mTop + mSeekRect.mBottom) / 2;
-        dx_rect_2d(LLRect(x0, mid + 1, x1, mid - 2), LLColor4(1.f, 1.f, 1.f, 0.12f), true);
+        dx_rect_2d(LLRect(x0, mid + 1, x1, mid - 2), kvpalette::veil(0.12f), true);
         const F32 fx = (F32)x0 + f * (F32)inner;
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(mA.mV); gDX.vertex2f((F32)x0, (F32)mid + 1.f); gDX.vertex2f((F32)x0, (F32)mid - 2.f);
         gDX.color4fv(mB.mV); gDX.vertex2f(fx, (F32)mid + 1.f); gDX.vertex2f(fx, (F32)mid - 2.f);
         gDX.end();
         if (have && len > 0.0)
         {
             fillCircle(fx, (F32)mid, 8.f, withAlpha(mA, 0.25f));
-            fillCircle(fx, (F32)mid, 5.f, LLColor4(1.f, 1.f, 1.f, 1.f));
+            fillCircle(fx, (F32)mid, 5.f, kvpalette::veil(1.f));
         }
         Hit hit;
         hit.rect = LLRect(x0 - 4, mSeekRect.mTop + 3, x1 + 4, mSeekRect.mBottom - 3);
@@ -1647,13 +1655,13 @@ S32 KVMediaView::drawNow(LLFloaterMusicPlayer& mp, S32 y, S32 width)
             const S32 tx = std::clamp(x0 + (S32)(hf * inner), x0 + tw / 2, x1 - tw / 2);
             const LLRect tr(tx - tw / 2, mSeekRect.mTop + lh + 8, tx + tw / 2, mSeekRect.mTop + 4);
             dx_rect_2d(tr, kvtheme::themed(LLColor4(0.02f, 0.035f, 0.06f, 0.95f)), true);
-            dx_rect_2d(tr, LLColor4(1.f, 1.f, 1.f, 0.22f), false);
-            addText(mText, tip, sm, tx, (tr.mTop + tr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            dx_rect_2d(tr, kvpalette::veil(0.22f), false);
+            addText(mText, tip, sm, tx, (tr.mTop + tr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
         }
     }
     ty -= 14 + 2;
     addText(mText, clockText(mDrag == DRAG_SEEK ? mDragSeek * len : pos), sm, x0, ty, kDim);
-    addText(mText, have ? (len > 0.0 ? clockText(len) : std::string("live")) : std::string("0:00"), sm, x1, ty, kDim, LLFontDX::RIGHT);
+    addText(mText, have ? (len > 0.0 ? clockText(len) : std::string("live")) : std::string("0:00"), sm, x1, ty, kDim, DXFont::RIGHT);
 
     return y - now_h - kGap;
 }
@@ -1665,7 +1673,7 @@ S32 KVMediaView::drawNow(LLFloaterMusicPlayer& mp, S32 y, S32 width)
 // [S24] shuffle, previous, play or pause, stop, next, repeat, and the volume
 S32 KVMediaView::drawTransport(LLFloaterMusicPlayer& mp, S32 y, S32 width)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool have_tracks = !mp.playlist().empty();
     const S32 row_h = 38;
     const S32 gap = 8;
@@ -1701,7 +1709,7 @@ S32 KVMediaView::drawTransport(LLFloaterMusicPlayer& mp, S32 y, S32 width)
             if (lit) { rr.translate(0, -1); }
             const LLColor4 top = b.enabled ? mix(mA, LLColor4(1.f, 1.f, 1.f, 1.f), 0.18f) : withAlpha(mA, 0.25f);
             fillChamfer(rr, 4, lit ? mix(top, LLColor4(0.f, 0.f, 0.f, 1.f), 0.3f) : top, lit ? mix(mA, LLColor4(0.f, 0.f, 0.f, 1.f), 0.45f) : mix(mA, LLColor4(0.f, 0.f, 0.f, 1.f), 0.2f));
-            outlineChamfer(rr, 4, withAlpha(mix(mA, LLColor4(1.f, 1.f, 1.f, 1.f), 0.4f), hover ? 1.f : 0.8f));
+            outlineChamfer(rr, 4, withAlpha(mix(mA, kvpalette::veil(1.f), 0.4f), hover ? 1.f : 0.8f));
         }
         else
         {
@@ -1711,7 +1719,7 @@ S32 KVMediaView::drawTransport(LLFloaterMusicPlayer& mp, S32 y, S32 width)
         // the icon, drawn so it does not depend on a font glyph
         const F32 ix = (F32)(r.mLeft + r.mRight) * 0.5f;
         const F32 iy = (F32)(r.mTop + r.mBottom) * 0.5f - (lit ? 1.f : 0.f);
-        const LLColor4 ic = is_play ? LLColor4(0.016f, 0.078f, 0.110f, 1.f) : (b.enabled ? kText : kMute);
+        const LLColor4 ic = is_play ? (kvpalette::light() ? kvpalette::tone(kvpalette::T_INK) : LLColor4(0.016f, 0.078f, 0.110f, 1.f)) : (b.enabled ? kText : kMute);
         const std::string id = b.id;
         if (id == "play" && !playing)
         {
@@ -1759,7 +1767,7 @@ S32 KVMediaView::drawTransport(LLFloaterMusicPlayer& mp, S32 y, S32 width)
             dx_triangle_2d((S32)ix - 2, (S32)iy - 8, (S32)ix - 2, (S32)iy, (S32)ix - 8, (S32)iy - 4, c, true);
             if (mp.repeatMode() == 2)
             {
-                addText(mText, "1", sm, (S32)ix, (S32)iy, mA, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(mText, "1", sm, (S32)ix, (S32)iy, mA, DXFont::HCENTER, DXFont::VCENTER);
             }
         }
 
@@ -1793,15 +1801,15 @@ S32 KVMediaView::drawTransport(LLFloaterMusicPlayer& mp, S32 y, S32 width)
         dx_triangle_2d(vx + 6, vy + 3, vx + 6, vy - 3, vx + 12, vy + 7, kDim, true);
         dx_triangle_2d(vx + 6, vy + 3, vx + 6, vy - 3, vx + 12, vy - 7, kDim, true);
         const F32 vol = mp.volume();
-        dx_rect_2d(LLRect(rail_l, vy + 1, rail_r, vy - 2), LLColor4(1.f, 1.f, 1.f, 0.14f), true);
+        dx_rect_2d(LLRect(rail_l, vy + 1, rail_r, vy - 2), kvpalette::veil(0.14f), true);
         const F32 fx = (F32)rail_l + vol * (F32)(rail_r - rail_l);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(mA.mV); gDX.vertex2f((F32)rail_l, (F32)vy + 1.f); gDX.vertex2f((F32)rail_l, (F32)vy - 2.f);
         gDX.color4fv(mB.mV); gDX.vertex2f(fx, (F32)vy + 1.f); gDX.vertex2f(fx, (F32)vy - 2.f);
         gDX.end();
         fillCircle(fx, (F32)vy, 7.f, withAlpha(mA, 0.22f));
-        fillCircle(fx, (F32)vy, 5.f, LLColor4(1.f, 1.f, 1.f, 1.f));
-        addText(mText, llformat("%d", (S32)std::lround(vol * 100.f)), sm, vend, vy, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        fillCircle(fx, (F32)vy, 5.f, kvpalette::veil(1.f));
+        addText(mText, llformat("%d", (S32)std::lround(vol * 100.f)), sm, vend, vy, kDim, DXFont::RIGHT, DXFont::VCENTER);
         Hit hit;
         hit.rect = mVolumeRect;
         hit.kind = HIT_VOLUME;
@@ -1817,8 +1825,8 @@ S32 KVMediaView::drawTransport(LLFloaterMusicPlayer& mp, S32 y, S32 width)
 
 S32 KVMediaView::drawPlaylist(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool open)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 lh = mLh;
     const S32 head_h = std::max(26, bold->getLineHeight() + 10);
     const S32 count = (S32)mp.playlist().size();
@@ -1883,7 +1891,7 @@ S32 KVMediaView::drawPlaylist(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool o
         LLLocalClipRect list_clip(LLRect(mListArea.mLeft + 1, mListArea.mTop - 1, mListArea.mRight - 1, mListArea.mBottom + 1));
         if (mRows.empty())
         {
-            addText(mListText, count ? "No track matches the filter" : "The playlist is empty", sm, (mListArea.mLeft + mListArea.mRight) / 2, mListArea.mTop - 18, kMute, LLFontDX::HCENTER);
+            addText(mListText, count ? "No track matches the filter" : "The playlist is empty", sm, (mListArea.mLeft + mListArea.mRight) / 2, mListArea.mTop - 18, kMute, DXFont::HCENTER);
         }
         const F64 now = (F64)LLTimer::getElapsedSeconds();
         S32 ry = mListArea.mTop - 1 + mListScroll;
@@ -1899,11 +1907,11 @@ S32 KVMediaView::drawPlaylist(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool o
             if (row.header)
             {
                 dx_rect_2d(r, kvtheme::themed(LLColor4(0.04f, 0.082f, 0.133f, 1.f)), true);
-                dx_line_2d(r.mLeft, r.mBottom, r.mRight, r.mBottom, LLColor4(1.f, 1.f, 1.f, 0.07f));
+                dx_line_2d(r.mLeft, r.mBottom, r.mRight, r.mBottom, kvpalette::veil(0.07f));
                 if (row.value != 0 && mp.selectedValue() == row.value) { dx_rect_2d(r, withAlpha(mA, 0.14f), true); }
-                addText(mListText, row.collapsed ? "+" : "-", sm, r.mLeft + 8, mid, mA, LLFontDX::LEFT, LLFontDX::VCENTER);
-                addText(mListText, fitText(bold, row.title, r.getWidth() - 110), bold, r.mLeft + 22, mid, mA, LLFontDX::LEFT, LLFontDX::VCENTER);
-                addText(mListText, llformat("%d track%s", row.count, row.count == 1 ? "" : "s"), sm, r.mRight - 8, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                addText(mListText, row.collapsed ? "+" : "-", sm, r.mLeft + 8, mid, mA, DXFont::LEFT, DXFont::VCENTER);
+                addText(mListText, fitText(bold, row.title, r.getWidth() - 110), bold, r.mLeft + 22, mid, mA, DXFont::LEFT, DXFont::VCENTER);
+                addText(mListText, llformat("%d track%s", row.count, row.count == 1 ? "" : "s"), sm, r.mRight - 8, mid, kMute, DXFont::RIGHT, DXFont::VCENTER);
                 Hit hit;
                 hit.rect = LLRect(r.mLeft, std::min(r.mTop, mListArea.mTop), r.mRight, std::max(r.mBottom, mListArea.mBottom));
                 hit.kind = HIT_GROUP;
@@ -1932,16 +1940,16 @@ S32 KVMediaView::drawPlaylist(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool o
                 }
                 else
                 {
-                    addText(mListText, llformat("%d", row.number), sm, r.mLeft + 26, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                    addText(mListText, llformat("%d", row.number), sm, r.mLeft + 26, mid, kMute, DXFont::RIGHT, DXFont::VCENTER);
                 }
 
                 const S32 art_w = row.artist.empty() ? 0 : std::min(r.getWidth() * 36 / 100, sm->getWidth(row.artist));
                 const S32 tx = r.mLeft + 34;
                 const S32 title_w = r.getWidth() - 34 - 10 - (art_w > 0 ? art_w + 10 : 0);
-                addText(mListText, fitText(sm, row.title, title_w), sm, tx, mid, is_cur || sel || hover ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mListText, fitText(sm, row.title, title_w), sm, tx, mid, is_cur || sel || hover ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
                 if (art_w > 0)
                 {
-                    addText(mListText, fitText(sm, row.artist, art_w), sm, r.mRight - 10, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                    addText(mListText, fitText(sm, row.artist, art_w), sm, r.mRight - 10, mid, kMute, DXFont::RIGHT, DXFont::VCENTER);
                 }
                 Hit hit;
                 hit.rect = LLRect(r.mLeft, std::min(r.mTop, mListArea.mTop), r.mRight, std::max(r.mBottom, mListArea.mBottom));
@@ -2030,8 +2038,8 @@ F32 KVMediaView::eqGainAt(S32 y) const
 
 S32 KVMediaView::drawEqualizer(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool open)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 lh = mLh;
     const S32 head_h = std::max(26, bold->getLineHeight() + 10);
 
@@ -2059,14 +2067,14 @@ S32 KVMediaView::drawEqualizer(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool 
     // On switch and a read-out of the band being changed
     {
         const LLRect box(x0 + 2, y - 2, x0 + 16, y - 16);
-        dx_rect_2d(box, mp.eqEnabled() ? withAlpha(mB, 0.25f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(box, mp.eqEnabled() ? mB : LLColor4(1.f, 1.f, 1.f, 0.3f), false);
+        dx_rect_2d(box, mp.eqEnabled() ? withAlpha(mB, 0.25f) : kvpalette::veil(0.05f), true);
+        dx_rect_2d(box, mp.eqEnabled() ? mB : kvpalette::veil(0.3f), false);
         if (mp.eqEnabled())
         {
             dx_line_2d(box.mLeft + 3, box.mTop - 7, box.mLeft + 6, box.mBottom + 3, mB);
             dx_line_2d(box.mLeft + 6, box.mBottom + 3, box.mRight - 3, box.mTop - 3, mB);
         }
-        addText(mText, "On", sm, x0 + 24, y - 9, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, "On", sm, x0 + 24, y - 9, kDim, DXFont::LEFT, DXFont::VCENTER);
         Hit hit;
         hit.rect = LLRect(x0, y, x0 + 24 + sm->getWidth("On") + 8, y - 18);
         hit.kind = HIT_EQ_ON;
@@ -2076,11 +2084,11 @@ S32 KVMediaView::drawEqualizer(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool 
         if (band >= 0)
         {
             const F32 g = mp.eqBand(band);
-            addText(mText, llformat("%s Hz   %+.1f dB", kBandLabels[band], g), sm, x1, y - 9, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(mText, llformat("%s Hz   %+.1f dB", kBandLabels[band], g), sm, x1, y - 9, kMute, DXFont::RIGHT, DXFont::VCENTER);
         }
         else
         {
-            addText(mText, "drag the points", sm, x1, y - 9, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(mText, "drag the points", sm, x1, y - 9, kMute, DXFont::RIGHT, DXFont::VCENTER);
         }
     }
     y -= 22;
@@ -2098,13 +2106,13 @@ S32 KVMediaView::drawEqualizer(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool 
         const F32 half = (F32)c.getHeight() * 0.5f - 16.f;
         auto Y = [&](F32 g) { return mid + std::clamp(g, -kEqRangeDb, kEqRangeDb) / kEqRangeDb * half; };
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        gDX.begin(LLRender::LINES);
-        gDX.color4f(1.f, 1.f, 1.f, 0.06f);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        gDX.begin(DXRender::LINES);
+        gDX.color4fv(kvpalette::veil(0.06f).mV);
         for (F32 g : { -12.f, -6.f, 6.f, 12.f }) { gDX.vertex2f((F32)c.mLeft, Y(g)); gDX.vertex2f((F32)c.mRight, Y(g)); }
         gDX.end();
-        gDX.begin(LLRender::LINES);
-        gDX.color4f(1.f, 1.f, 1.f, 0.28f);
+        gDX.begin(DXRender::LINES);
+        gDX.color4fv(kvpalette::veil(0.28f).mV);
         for (F32 x = (F32)c.mLeft; x < (F32)c.mRight - 4.f; x += 10.f) { gDX.vertex2f(x, mid); gDX.vertex2f(x + 5.f, mid); }
         gDX.end();
 
@@ -2114,7 +2122,7 @@ S32 KVMediaView::drawEqualizer(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool 
         densify(pts, dense, 6);
 
         // wash between the curve and the zero line, then the curve with its halo
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         for (const LLVector2& p : dense)
         {
             gDX.color4f(mB.mV[0], mB.mV[1], mB.mV[2], on ? 0.34f : 0.10f);
@@ -2129,9 +2137,9 @@ S32 KVMediaView::drawEqualizer(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool 
         for (S32 i = 0; i < kEqBands; ++i)
         {
             const bool active = i == mDragBand || (mDragBand < 0 && i == mHoverBand);
-            fillCircle(pts[i].mV[0], pts[i].mV[1], active ? 6.5f : 5.f, active ? LLColor4(1.f, 1.f, 1.f, 1.f) : kGlass);
+            fillCircle(pts[i].mV[0], pts[i].mV[1], active ? 6.5f : 5.f, active ? kvpalette::veil(1.f) : kGlass);
             if (!active) { fillCircle(pts[i].mV[0], pts[i].mV[1], 3.2f, line); }
-            addText(mText, kBandLabels[i], sm, (S32)X(i), c.mBottom + 3 + lh, kMute, LLFontDX::HCENTER);
+            addText(mText, kBandLabels[i], sm, (S32)X(i), c.mBottom + 3 + lh, kMute, DXFont::HCENTER);
         }
         addText(mText, "+12", sm, c.mLeft + 4, (S32)Y(12.f) - lh + 2, kMute);
         addText(mText, "-12", sm, c.mLeft + 4, (S32)Y(-12.f) + lh, kMute);
@@ -2172,16 +2180,16 @@ S32 KVMediaView::drawEqualizer(LLFloaterMusicPlayer& mp, S32 y, S32 width, bool 
         const S32 rail_l = x0 + label_w;
         const S32 rail_r = x1 - val_w;
         const S32 cy = y - 9;
-        addText(mText, "Preamp", sm, x0, cy, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, "Preamp", sm, x0, cy, kDim, DXFont::LEFT, DXFont::VCENTER);
         mPreampRect = LLRect(rail_l - 4, cy + 8, rail_r + 4, cy - 8);
-        dx_rect_2d(LLRect(rail_l, cy + 1, rail_r, cy - 2), LLColor4(1.f, 1.f, 1.f, 0.14f), true);
+        dx_rect_2d(LLRect(rail_l, cy + 1, rail_r, cy - 2), kvpalette::veil(0.14f), true);
         const F32 f = (mp.eqPreamp() + kEqRangeDb) / (2.f * kEqRangeDb);
         const F32 fx = (F32)rail_l + f * (F32)(rail_r - rail_l);
         const F32 zx = (F32)rail_l + 0.5f * (F32)(rail_r - rail_l);
         dx_rect_2d(LLRect((S32)std::min(fx, zx), cy + 1, (S32)std::max(fx, zx), cy - 2), mB, true);
         fillCircle(fx, (F32)cy, 7.f, withAlpha(mB, 0.22f));
-        fillCircle(fx, (F32)cy, 5.f, LLColor4(1.f, 1.f, 1.f, 1.f));
-        addText(mText, llformat("%+.1f dB", mp.eqPreamp()), sm, x1, cy, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        fillCircle(fx, (F32)cy, 5.f, kvpalette::veil(1.f));
+        addText(mText, llformat("%+.1f dB", mp.eqPreamp()), sm, x1, cy, kDim, DXFont::RIGHT, DXFont::VCENTER);
         Hit hit;
         hit.rect = mPreampRect;
         hit.kind = HIT_PREAMP;
@@ -2204,18 +2212,17 @@ void KVMediaView::draw()
         return;
     }
 
-    static LLCachedControl<S32> theme_pref(gSavedSettings, "KVMediaTheme", 0);
     static LLCachedControl<bool> compact_pref(gSavedSettings, "KVMediaCompact", false);
     static LLCachedControl<U32> closed_pref(gSavedSettings, "KVMediaClosedMask", 0U);
-    const S32 theme = std::clamp((S32)theme_pref, 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     const bool compact = compact_pref;
     const U32 closed_mask = closed_pref;
     themeColors(theme, mA, mB);
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
-    mBigH = LLFontDX::getFontSansSerifBig()->getLineHeight();
+    mBigH = DXFont::getFontSansSerifBig()->getLineHeight();
     mToolbarH = mLh + 12;
 
     const LLRect rect = getLocalRect();
@@ -2225,7 +2232,7 @@ void KVMediaView::draw()
     mHits.clear();
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     // scrolling content under the toolbar
@@ -2266,7 +2273,7 @@ void KVMediaView::draw()
     // toolbar on top
     {
         const LLRect bar(0, H, W, H - mToolbarH);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(bar, kvui::glassFill(kBar), true);
         dx_line_2d(0, H - mToolbarH, W, H - mToolbarH, withAlpha(mA, 0.35f));
 
@@ -2278,7 +2285,7 @@ void KVMediaView::draw()
         const S32 title_w = bold->getWidth(title) + 2 * kPad;
         if (title_w + tw + cw + 2 * kPad + 10 <= W)
         {
-            addText(mText, title, bold, kPad, H - mToolbarH / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, title, bold, kPad, H - mToolbarH / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         }
         S32 x = W - kPad;
         auto button = [&](const std::string& label, S32 w, HitKind kind, bool on)
@@ -2340,7 +2347,7 @@ bool KVMediaView::handleMouseDown(S32 x, S32 y, MASK mask)
     switch (h->kind)
     {
     case HIT_THEME:
-        gSavedSettings.setS32("KVMediaTheme", (gSavedSettings.getS32("KVMediaTheme") + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     case HIT_COMPACT:
     {

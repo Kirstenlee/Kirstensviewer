@@ -27,8 +27,8 @@
 #define LLBADGE_CPP
 #include "llbadge.h"
 
-#include "llfontdx.h"
-#include "llfontvertexbuffer.h"
+#include "DXFont.h"
+#include "DXFontVertexBuffer.h"
 #include "llscrollcontainer.h"
 #include "lluictrlfactory.h"
 
@@ -190,14 +190,14 @@ void renderBadgeBackground(F32 centerX, F32 centerY, F32 width, F32 height, cons
 {
 	gDX.pushUIMatrix();
 	gDX.loadUIIdentity();
-	gDX.setSceneBlendType(LLRender::BT_REPLACE);
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.setSceneBlendType(DXRender::BT_REPLACE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	
 	gDX.color4ubv(color.mV);
 	gDX.texCoord2i(0, 0);
 	
-	F32 x = LLFontDX::sCurOrigin.mX + centerX - width * 0.5f;
-	F32 y = LLFontDX::sCurOrigin.mY + centerY - height * 0.5f;
+	F32 x = DXFont::sCurOrigin.mX + centerX - width * 0.5f;
+	F32 y = DXFont::sCurOrigin.mY + centerY - height * 0.5f;
 	
     LLRectf screen_rect((F32)ll_round(x),
                         (F32)ll_round(y),
@@ -210,7 +210,7 @@ void renderBadgeBackground(F32 centerX, F32 centerY, F32 width, F32 height, cons
     vertices[2].set(screen_rect.mLeft,  screen_rect.mBottom, 1.0f);
     vertices[3].set(screen_rect.mRight, screen_rect.mBottom, 1.0f);
 	
-    gDX.begin(LLRender::TRIANGLE_STRIP);
+    gDX.begin(DXRender::TRIANGLE_STRIP);
 	{
 		gDX.vertexBatchPreTransformed(vertices, 4);
 	}
@@ -360,9 +360,9 @@ void LLBadge::draw()
 							badge_center_x + mLabelOffsetHoriz,
 							badge_center_y + mLabelOffsetVert,
 							mLabelColor % alpha,
-							LLFontDX::HCENTER, LLFontDX::VCENTER, // centered around the position
-							LLFontDX::NORMAL, // normal text (not bold, italics, etc.)
-							LLFontDX::DROP_SHADOW_SOFT,
+							DXFont::HCENTER, DXFont::VCENTER, // centered around the position
+							DXFont::NORMAL, // normal text (not bold, italics, etc.)
+							DXFont::DROP_SHADOW_SOFT,
 							badge_char_length, badge_pixel_length,
 							right_position_out, do_not_use_ellipses);
 		}

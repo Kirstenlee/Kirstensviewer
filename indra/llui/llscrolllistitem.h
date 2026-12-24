@@ -41,7 +41,7 @@ class LLCheckBoxCtrl;
 class LLResizeBar;
 class LLScrollListCtrl;
 class LLScrollColumnHeader;
-class LLUIImage;
+class DXUIImage;
 
 //---------------------------------------------------------------------------
 // LLScrollListItem

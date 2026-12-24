@@ -28,12 +28,10 @@
 #include "linden_common.h"
 
 #include "llstatgraph.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llmath.h"
 #include "llui.h"
-#include "llgl.h"
-#include "llglheaders.h"
 #include "lltracerecording.h"
 #include "lltracethreadrecorder.h"
 //#include "llviewercontrol.h"

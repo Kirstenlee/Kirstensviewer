@@ -30,12 +30,10 @@
 
 #include "llviewercontrol.h"
 #include "lldrawable.h"
-#include "llgl.h"
 #include "llhudtext.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llvoavatarself.h"
 #include "llvolume.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "llinventorymodel.h"
@@ -43,7 +41,6 @@
 #include "llface.h"
 #include "llvoavatar.h"
 
-#include "llglheaders.h"
 
 extern LLPipeline gPipeline;
 constexpr F32 MAX_ATTACHMENT_DIST = 3.5f; // meters
@@ -87,7 +84,7 @@ U32 LLViewerJointAttachment::drawShape( F32 pixelArea, bool first_pass, bool is_
         DXStateDisable cull_face(DX_CULL_FACE);
 
         gDX.color4f(1.f, 1.f, 1.f, 1.f);
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         {
             gDX.vertex3f(-0.1f, 0.1f, 0.f);
             gDX.vertex3f(-0.1f, -0.1f, 0.f);

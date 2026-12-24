@@ -25,7 +25,7 @@
 		Невозможно прочитать изображение.
 Попробуйте сохранить изображение как 24-битный TGA-файл (Targa).
 	</text>
-	<check_box label="Использовать сжатие без потерь" name="lossless_check"/>
+	<check_box label="Без потерь (128 x 128 или меньше)" name="lossless_check"/>
 	<button label="Отмена" name="cancel_btn"/>
 	<button label="Передать (L$[AMOUNT])" name="ok_btn"/>
 </floater>

@@ -24,11 +24,12 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 #include "kvlang.h"
 
 #include "kvchatlog.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llavataractions.h"
 #include "llavatarnamecache.h"
@@ -40,7 +41,7 @@
 #include "llfloaterconversationpreview.h"
 #include "llfloaterimcontainer.h"
 #include "llfloaterreg.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllogchat.h"
 #include "llmutelist.h"
 #include "llmenugl.h"
@@ -60,10 +61,9 @@ namespace
 {
     using namespace kvui;
 
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.40f, 0.45f, 0.52f, 1.f);
-    const LLColor4 kLine(1.f, 1.f, 1.f, 0.12f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
 
     LLHandle<LLView> sLogMenu;
     // the entry the open menu is about
@@ -320,9 +320,9 @@ void KVChatLog::draw()
     fillParent();
 
     LLColor4 accent, accent2;
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 width = getRect().getWidth(), height = getRect().getHeight();
     TextList text;
 
@@ -333,17 +333,20 @@ void KVChatLog::draw()
 
     auto line = [](const LLRect& rc)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, kLine, true);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, kvpalette::veil(0.12f), true);
     };
     auto button = [&](const LLRect& rc, const std::string& label, bool enabled, const std::string& tip, std::function<void()> press)
     {
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f), true);
-        dx_rect_2d(rc, hov ? withAlpha(accent, 0.9f) : kLine, false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, accent, true, hov, false, false, false))
+        {
+            dx_rect_2d(rc, hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f), true);
+            dx_rect_2d(rc, hov ? withAlpha(accent, 0.9f) : kvpalette::veil(0.12f), false);
+        }
         addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (hov ? kText : kDim) : kMute,
-                LLFontDX::HCENTER, LLFontDX::VCENTER);
+                DXFont::HCENTER, DXFont::VCENTER);
         if (enabled) { mHits.push_back({ rc, press, tip }); }
     };
 
@@ -373,8 +376,8 @@ void KVChatLog::draw()
         });
         right -= 84;
     }
-    addText(text, fitText(bold, mEntry.name, right - 12), bold, 8, height - 13, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-    addText(text, kvtr("Saved history, read only"), sm, 8, height - 28, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, fitText(bold, mEntry.name, right - 12), bold, 8, height - 13, kText, DXFont::LEFT, DXFont::VCENTER);
+    addText(text, kvtr("Saved history, read only"), sm, 8, height - 28, kMute, DXFont::LEFT, DXFont::VCENTER);
 
     // pager
     line(LLRect(0, 31, width, 30));
@@ -395,7 +398,7 @@ void KVChatLog::draw()
         : (loader && loader->kvLoading() ? std::string(kvtr("Loading..."))
         : (pages ? kvtrf("Page [PAGE] of [COUNT]", { { "[PAGE]", llformat("%d", page + 1) }, { "[COUNT]", llformat("%d", pages) } })
                  : kvtr("Nothing saved"))));
-    addText(text, where, sm, 160, 15, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, where, sm, 160, 15, kDim, DXFont::LEFT, DXFont::VCENTER);
 
     flushText(text);
     LLView::draw();

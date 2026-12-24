@@ -26,6 +26,10 @@
 
 #include "llinspect.h"
 
+#include "kvframe.h"
+
+#include "kvdropdown.h"
+
 #include "lltooltip.h"
 #include "llcontrol.h"  // LLCachedControl
 #include "llui.h"       // LLUI::getInstance()->mSettingsGroups
@@ -42,6 +46,14 @@ LLInspect::~LLInspect()
 {
 }
 
+// [S24] glass in place of the Inspector_Background picture, with no square shadow behind its rounded corners
+void LLInspect::drawCard()
+{
+    setBackgroundVisible(false);
+    if (!kvframe::drawPanel(getLocalRect(), getDrawContext().mAlpha)) { kvDrawGlass(getLocalRect(), getDrawContext().mAlpha); }
+    LLFloater::draw();
+}
+
 // virtual
 void LLInspect::draw()
 {
@@ -49,7 +61,7 @@ void LLInspect::draw()
     const F32 STAY_TIME = 3.f;
     if (mOpenTimer.getStarted())
     {
-        LLFloater::draw();
+        drawCard();
         if (mOpenTimer.getElapsedTimeF32() > STAY_TIME)
         {
             mOpenTimer.stop();
@@ -61,7 +73,7 @@ void LLInspect::draw()
     {
         F32 alpha = clamp_rescale(mCloseTimer.getElapsedTimeF32(), 0.f, FADE_TIME, 1.f, 0.f);
         LLViewDrawContext context(alpha);
-        LLFloater::draw();
+        drawCard();
         if (mCloseTimer.getElapsedTimeF32() > FADE_TIME)
         {
             closeFloater(false);
@@ -69,7 +81,7 @@ void LLInspect::draw()
     }
     else
     {
-        LLFloater::draw();
+        drawCard();
     }
 }
 

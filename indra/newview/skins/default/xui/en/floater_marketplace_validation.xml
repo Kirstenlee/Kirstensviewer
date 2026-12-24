@@ -45,14 +45,14 @@
      max_length="65536"
      layout="topleft"
      follows="all"
-     bg_readonly_color="0.05 0.075 0.12 1"
+     bg_readonly_color="UiFieldBg"
      text_readonly_color="0.91 0.93 0.97 1"
      top="25"
      bottom="455"
      left="20"
      right="-20"
      word_wrap="true"
- bg_writeable_color="0.05 0.075 0.12 1"
+ bg_writeable_color="UiFieldBg"
  text_color="0.91 0.93 0.97 1">
         MARKETPLACE_VALIDATION_TEXT
     </text_editor>

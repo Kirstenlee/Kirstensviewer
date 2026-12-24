@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_environment" title="S24 Omgeving"><filter_editor name="env_search" label="Zoeken" /></floater>

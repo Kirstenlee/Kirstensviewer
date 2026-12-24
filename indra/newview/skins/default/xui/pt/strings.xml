@@ -5338,7 +5338,7 @@ Tente colocar o caminho do editor entre aspas.
 		Destinos
 	</string>
 	<string name="Command_Environments_Label">
-		Meus ambientes
+		Ambiente
 	</string>
 	<string name="Command_Facebook_Label">
 		Facebook
@@ -5432,7 +5432,7 @@ Tente colocar o caminho do editor entre aspas.
 		Destinos de interesse
 	</string>
 	<string name="Command_Environments_Tooltip">
-		Meus ambientes
+		Ambiente
 	</string>
 	<string name="Command_Facebook_Tooltip">
 		Publicar no Facebook

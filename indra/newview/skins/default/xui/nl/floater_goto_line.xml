@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="script goto" title="GA NAAR REGEL"><button name="goto_btn" label="OK" label_selected="OK" /><text name="txt">Ga naar regel</text></floater>

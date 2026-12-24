@@ -32,7 +32,7 @@
 #include "llcallbackmap.h"
 #include "lluictrl.h"
 #include "llviewborder.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "lluistring.h"
 #include "v4color.h"
 #include "llbadgeholder.h"
@@ -44,7 +44,7 @@ const bool BORDER_YES = true;
 const bool BORDER_NO = false;
 
 class LLButton;
-class LLUIImage;
+class DXUIImage;
 
 /*
  * General purpose concrete view base class.
@@ -77,7 +77,7 @@ public:
                                 bg_opaque_image_overlay,
                                 bg_alpha_image_overlay;
         // opaque image is for "panel in foreground" look
-        Optional<LLUIImage*>    bg_opaque_image,
+        Optional<DXUIImage*>    bg_opaque_image,
                                 bg_alpha_image;
 
         Optional<S32>           min_width,
@@ -138,10 +138,10 @@ public:
     const LLColor4& getBackgroundColor() const { return mBgOpaqueColor; }
     void            setTransparentColor(const LLUIColor& color) { mBgAlphaColor = color; }
     const LLColor4& getTransparentColor() const { return mBgAlphaColor; }
-    void            setBackgroundImage(LLUIImage* image) { mBgOpaqueImage = image; }
-    void            setTransparentImage(LLUIImage* image) { mBgAlphaImage = image; }
-    LLPointer<LLUIImage> getBackgroundImage() const { return mBgOpaqueImage; }
-    LLPointer<LLUIImage> getTransparentImage() const { return mBgAlphaImage; }
+    void            setBackgroundImage(DXUIImage* image) { mBgOpaqueImage = image; }
+    void            setTransparentImage(DXUIImage* image) { mBgAlphaImage = image; }
+    LLPointer<DXUIImage> getBackgroundImage() const { return mBgOpaqueImage; }
+    LLPointer<DXUIImage> getTransparentImage() const { return mBgAlphaImage; }
     const LLColor4&        getBackgroundImageOverlay() { return mBgOpaqueImageOverlay; }
     const LLColor4&        getTransparentImageOverlay() { return mBgAlphaImageOverlay; }
     void            setBackgroundVisible( bool b )  { mBgVisible = b; }
@@ -149,6 +149,8 @@ public:
     void            setBackgroundOpaque(bool b)     { mBgOpaque = b; }
     bool            isBackgroundOpaque() const { return mBgOpaque; }
     void            setDefaultBtn(LLButton* btn = NULL);
+	// [S24] whether btn is the panel's default button (drawn as the primary one)
+	bool			isDefaultButton(const LLButton* btn) const { return mDefaultBtn == btn; }
     void            setDefaultBtn(std::string_view id);
     void            updateDefaultBtn();
     void            setLabel(const LLStringExplicit& label) { mLabel = label; }
@@ -244,8 +246,8 @@ private:
     LLUIColor       mBgAlphaColor;
     LLUIColor       mBgOpaqueImageOverlay;
     LLUIColor       mBgAlphaImageOverlay;
-    LLPointer<LLUIImage> mBgOpaqueImage;    // "panel in front" look
-    LLPointer<LLUIImage> mBgAlphaImage;     // "panel in back" look
+    LLPointer<DXUIImage> mBgOpaqueImage;    // "panel in front" look
+    LLPointer<DXUIImage> mBgAlphaImage;     // "panel in back" look
     LLViewBorder*   mBorder;
     LLButton*       mDefaultBtn;
     LLUIString      mLabel;

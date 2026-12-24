@@ -80,40 +80,4 @@ protected:
 	static instance_map_t sInstances;
 };
 
-class LLPanelGroups : public LLPanel, public LLOldEvents::LLSimpleListener
-{
-public:
-	LLPanelGroups();
-	virtual ~LLPanelGroups();
-
-	//LLEventListener
-	/*virtual*/ bool handleEvent(LLPointer<LLOldEvents::LLEvent> event, const LLSD& userdata);
-	
-	// clear the group list, and get a fresh set of info.
-	void reset();
-
-protected:
-	// initialize based on the type
-    bool postBuild();
-
-	// highlight_id is a group id to highlight
-	void enableButtons();
-
-	static void onGroupList(LLUICtrl* ctrl, void* userdata);
-	static void onBtnCreate(void* userdata);
-	static void onBtnActivate(void* userdata);
-	static void onBtnInfo(void* userdata);
-	static void onBtnIM(void* userdata);
-	static void onBtnLeave(void* userdata);
-	static void onBtnSearch(void* userdata);
-
-	void create();
-	void activate();
-	void info();
-	void startIM();
-	void leave();
-    void search();
-};
-
-
 #endif // LL_LLFLOATERGROUPS_H

@@ -29,8 +29,8 @@
   <panel
     background_opaque="true"
     background_visible="true"
-    bg_alpha_color="DkGray"
-    bg_opaque_color="DkGray"
+    bg_alpha_color="UiSurface"
+    bg_opaque_color="UiSurface"
     bottom="-1"
     follows="all"
     label="ESTATE MANAGERS"
@@ -102,8 +102,8 @@
   <panel
     background_opaque="true"
     background_visible="true"
-    bg_alpha_color="DkGray"
-    bg_opaque_color="DkGray"
+    bg_alpha_color="UiSurface"
+    bg_opaque_color="UiSurface"
     bottom="-1"
     follows="all"
     label="ALLOWED"
@@ -204,8 +204,8 @@
   <panel
     background_opaque="true"
     background_visible="true"
-    bg_alpha_color="DkGray"
-    bg_opaque_color="DkGray"
+    bg_alpha_color="UiSurface"
+    bg_opaque_color="UiSurface"
     bottom="-1"
     follows="all"
     label="ALLOWED GROUPS"
@@ -306,8 +306,8 @@
   <panel
     background_opaque="true"
     background_visible="true"
-    bg_alpha_color="DkGray"
-    bg_opaque_color="DkGray"
+    bg_alpha_color="UiSurface"
+    bg_opaque_color="UiSurface"
     bottom="-1"
     follows="all"
     label="BANNED"

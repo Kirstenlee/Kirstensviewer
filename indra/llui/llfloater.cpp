@@ -30,7 +30,10 @@
 #include "linden_common.h"
 #include "llviewereventrecorder.h"
 #include "llfloater.h"
-#include "DXRender2DUtils.h"
+
+#include "kvshape.h"
+#include "kvframe.h"
+#include "DXDraw2D.h"
 
 #include "llfocusmgr.h"
 
@@ -186,7 +189,7 @@ LLFloater::Params::Params()
     show_title("show_title", true),
     auto_close("auto_close", false),
     positioning("positioning", LLFloaterEnums::POSITIONING_RELATIVE),
-    header_font("header_font", LLFontDX::getFontSansSerif()),
+    header_font("header_font", DXFont::getFontSansSerif()),
     header_height("header_height", 0),
     legacy_header_height("legacy_header_height", 0),
     header_vpad("header_vpad", 7),
@@ -662,12 +665,6 @@ void LLFloater::onVisibilityChange ( bool new_visibility )
     {
         if (getHost())
             getHost()->setFloaterFlashing(this, false);
-
-        // S24: start the fade-in ramp (LLFloater::draw() reads this) every time this floater
-        // becomes visible - includes tab-switching inside a multi-floater host, which is a
-        // known, deliberately-untouched edge case (see FLOATER_FADE_IN_TIME's comment); watch
-        // for it feeling odd on tab switches during live testing.
-        mFadeInTimer.reset();
     }
     LLPanel::onVisibilityChange ( new_visibility );
 }
@@ -1764,7 +1761,9 @@ bool LLFloater::handleRightMouseDown(S32 x, S32 y, MASK mask)
 {
     bool was_minimized = mMinimized;
     bringToFront( x, y );
-    return was_minimized || LLPanel::handleRightMouseDown( x, y, mask );
+    // [S24] the title bar offers the window's frame choices, ahead of the drag handle, which takes every click
+    if (y >= getRect().getHeight() - mHeaderHeight && kvframe::openMenu(this, x, y)) { return true; }
+    return was_minimized || LLPanel::handleRightMouseDown(x, y, mask);
 }
 
 bool LLFloater::handleMiddleMouseDown(S32 x, S32 y, MASK mask)
@@ -2043,12 +2042,12 @@ namespace
     // color genuinely baked into the art.
     //
     // gUIHueShiftProgram is bound ONLY for this one draw call and gUIProgram is rebound
-    // immediately after - LLUIImage::draw() (llrender/lluiimage.inl) does NOT rebind a shader
+    // immediately after - DXUIImage::draw() (dxrender/ui/DXUIImage.h) does NOT rebind a shader
     // itself on the normal (non-cached) draw path taken by default, so whatever's bound here stays
-    // bound afterward unless explicitly restored; llrender.cpp has an assert elsewhere expecting
+    // bound afterward unless explicitly restored; DXRenderImmediate.cpp has an assert elsewhere expecting
     // gUIProgram to be the current shader during UI rendering, so leaving a different one bound
     // would be a real, if latent, hazard for whatever draws next.
-    void drawFloaterBackgroundImage(LLUIImage* image, const LLRect& rect, const LLColor4& color)
+    void drawFloaterBackgroundImage(DXUIImage* image, const LLRect& rect, const LLColor4& color)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftFloaters", 0.f);
         F32 degrees = hue_shift_degrees;
@@ -2068,26 +2067,20 @@ namespace
 // virtual
 void LLFloater::draw()
 {
-    // S24: fade-in only (see FLOATER_FADE_IN_TIME's comment, llfloater.h) - saturates at 1.0
-    // forever after the ramp completes, no separate "done" state needed. Smoothstep (not linear)
-    // for an ease-in-ease-out curve - slow start/end, faster through the middle. KVTweaks ->
-    // Interface -> "UI Fade-in Time" card exposes both controls below.
-    static LLCachedControl<bool> fade_in_enabled(*LLUI::getInstance()->mSettingGroups["config"], "UIFloaterFadeInEnabled", true);
-    static LLCachedControl<F32> fade_in_time(*LLUI::getInstance()->mSettingGroups["config"], "UIFloaterFadeInTime", FLOATER_FADE_IN_TIME);
-    F32 fade_in_mult = 1.f;
-    if (fade_in_enabled)
-    {
-        const F32 fade_in_lerp = llclamp(mFadeInTimer.getElapsedTimeF32() / llmax((F32)fade_in_time, 0.01f), 0.f, 1.f);
-        fade_in_mult = fade_in_lerp * fade_in_lerp * (3.f - 2.f * fade_in_lerp);
-    }
-
-    const F32 alpha = getCurrentTransparency() * fade_in_mult;
+    const F32 alpha = getCurrentTransparency();
 
     // S24 glass: the floater paints its whole background texture as usual, at the active or inactive window opacity, and the
     // S24 views lay their translucent ground over it, so the skin, its hue shift and the opacity settings all blend
 
+    // [S24] the drawn frame stands in for the shadow and the skin picture
+    const kvframe::Context prev_frame = kvframe::current();
+
+    // [S24] a merged or absent title is drawn by the frame, not the drag handle
+    const std::string title_mode = kvframe::titleMode(this);
+    if (mDragHandle) { mDragHandle->setTitleVisible(mShowTitle && (title_mode.empty() || title_mode == "separate")); }
+
     // draw background
-    if( isBackgroundVisible() )
+    if( isBackgroundVisible() && !kvframe::draw(this, getCurrentTransparency()) )
     {
         drawShadow(this);
 
@@ -2096,7 +2089,7 @@ void LLFloater::draw()
         S32 right = getRect().getWidth() - LLPANEL_BORDER_WIDTH;
         S32 bottom = LLPANEL_BORDER_WIDTH;
 
-        LLUIImage* image = NULL;
+        DXUIImage* image = NULL;
         LLColor4 color;
         LLColor4 overlay_color;
         if (isBackgroundOpaque())
@@ -2130,7 +2123,7 @@ void LLFloater::draw()
             {
                 static LLUIColor titlebar_focus_color = LLUIColorTable::instance().getColor("TitleBarFocusColor");
 
-                const LLFontDX* font = LLFontDX::getFontSansSerif();
+                const DXFont* font = DXFont::getFontSansSerif();
                 LLRect r = getRect();
                 dx_rect_2d_offset_local(0, r.getHeight(), r.getWidth(), r.getHeight() - font->getLineHeight() - 1,
                     titlebar_focus_color % alpha, 0, true);
@@ -2139,12 +2132,6 @@ void LLFloater::draw()
     }
 
     LLPanel::updateDefaultBtn();
-
-    // S24: scoped alpha-multiply context so every TT_DEFAULT-transparency descendant (buttons,
-    // text, panels - the common case) fades in together with the background above, for free -
-    // LLViewDrawContext merges with whatever's already on the stack (llview.h) and every such
-    // widget's own getCurrentTransparency() already reads it.
-    LLViewDrawContext fade_in_context(fade_in_mult);
 
     // S24 glass: what the S24 views draw their ground with. The first frame has no flag yet and draws opaque.
     static LLCachedControl<F32> glass_base(*LLUI::getInstance()->mSettingGroups["config"], "KVWindowGlass", 0.62f);
@@ -2163,12 +2150,34 @@ void LLFloater::draw()
     }
     else
     {
+        // [S24] with no title bar the title buttons show only under the pointer
+        std::vector<LLView*> hidden;
+        if (title_mode == "none")
+        {
+            S32 x = 0, y = 0;
+            LLUI::getInstance()->getMousePositionLocal(this, &x, &y);
+            if (!pointInView(x, y))
+            {
+                for (LLView* child : *getChildList())
+                {
+                    const std::string& name = child->getName();
+                    if (child->getVisible() && (name == "popout_btn" || (name.compare(0, 10, "llfloater_") == 0 && dynamic_cast<LLButton*>(child))))
+                    {
+                        hidden.push_back(child);
+                        child->setVisible(false);
+                    }
+                }
+            }
+        }
         // don't call LLPanel::draw() since we've implemented custom background rendering
         LLView::draw();
+        for (LLView* child : hidden) { child->setVisible(true); }
     }
+    kvframe::overlay(this);
 
     sKVGlassAlpha = prev_glass_alpha;
     sDrawingFloater = prev_drawing;
+    kvframe::restore(prev_frame);
 
     // update tearoff button for torn off floaters
     // when last host goes away
@@ -2387,9 +2396,9 @@ void LLFloater::drawConeToOwner(F32 &context_cone_opacity,
         owner_view->localRectToOtherView(owner_view->getLocalRect(), &owner_rect, this);
         LLRect local_rect = getLocalRect();
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         DXStateEnable cull_face(DX_CULL_FACE);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         {
             gDX.color4f(0.f, 0.f, 0.f, contex_cone_in_alpha * context_cone_opacity);
             gDX.vertex2i(owner_rect.mLeft, owner_rect.mTop);
@@ -2461,7 +2470,7 @@ void LLFloater::buildButtons(const Params& floater_params)
         p.rect(btn_rect);
         p.image_unselected = getButtonImage(floater_params, (EFloaterButton)i);
         // Selected, no matter if hovered or not, is "pressed"
-        LLUIImage* pressed_image = getButtonPressedImage(floater_params, (EFloaterButton)i);
+        DXUIImage* pressed_image = getButtonPressedImage(floater_params, (EFloaterButton)i);
         p.image_selected = pressed_image;
         p.image_hover_selected = pressed_image;
         // Use a glow effect when the user hovers over the button
@@ -2475,6 +2484,10 @@ void LLFloater::buildButtons(const Params& floater_params)
         p.chrome(true);
 
         LLButton* buttonp = LLUICtrlFactory::create<LLButton>(p);
+        // [S24] title buttons are drawn shapes; the pictures above serve the Classic style
+        static const kvshape::EGlyph glyphs[BUTTON_COUNT] = { kvshape::GLYPH_CLOSE, kvshape::GLYPH_RESTORE,
+            kvshape::GLYPH_MINIMISE, kvshape::GLYPH_POPOUT, kvshape::GLYPH_DOCK, kvshape::GLYPH_HELP };
+        buttonp->setShapeGlyph(glyphs[i]);
         addChild(buttonp);
         mButtons[i] = buttonp;
     }
@@ -2483,7 +2496,7 @@ void LLFloater::buildButtons(const Params& floater_params)
 }
 
 // static
-LLUIImage* LLFloater::getButtonImage(const Params& p, EFloaterButton e)
+DXUIImage* LLFloater::getButtonImage(const Params& p, EFloaterButton e)
 {
     switch(e)
     {
@@ -2504,7 +2517,7 @@ LLUIImage* LLFloater::getButtonImage(const Params& p, EFloaterButton e)
 }
 
 // static
-LLUIImage* LLFloater::getButtonPressedImage(const Params& p, EFloaterButton e)
+DXUIImage* LLFloater::getButtonPressedImage(const Params& p, EFloaterButton e)
 {
     switch(e)
     {
@@ -3138,6 +3151,10 @@ void LLFloaterView::draw()
 {
     refresh();
 
+    // [S24] frosted windows look through a copy of the screen as it was before them; only the main view takes it, as
+    // the snapshot view draws after the windows and a copy from there would feed them back into their own blur
+    if (this == gFloaterView && kvframe::takeBlurRequest()) { dx_capture_backdrop(); }
+
     // hide focused floater if in cycle mode, so that it can be drawn on top
     LLFloater* focused_floater = getFocusedFloater();
 
@@ -3495,7 +3512,8 @@ void LLFloater::initFromParams(const LLFloater::Params& p)
 
     if (mDragHandle)
     {
-        mDragHandle->setTitleVisible(p.show_title);
+        mShowTitle = p.show_title;
+        mDragHandle->setTitleVisible(mShowTitle);
     }
 }
 

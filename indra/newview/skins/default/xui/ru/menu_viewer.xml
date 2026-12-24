@@ -77,10 +77,8 @@
 			<menu_item_check label="Закат" name="Sunset" />
 			<menu_item_check label="Полночь" name="Midnight" />
 			<menu_item_check label="Использование окружающей среды" name="Use Shared Environment" />
-			<menu_item_call label="Моя среда…" name="my_environs" />
-			<menu_item_call label="Личное освещение..." name="adjustment_tool" />
 			<menu_item_check label="Приостановить движение облаков" name="pause_clouds" />
-		<menu_item_check name="legacy noon" label="Полдень (старый)" /><menu_item_check name="Switch to Shared after teleport" label="Общая среда после телепортации" /></menu>
+		<menu_item_check name="legacy noon" label="Полдень (старый)" /><menu_item_check name="Switch to Shared after teleport" label="Общая среда после телепортации" /><menu_item_call name="kv_environment" label="Окружающая среда..." /></menu>
 	<menu name="Zoom menu" label="Масштаб"><menu_item_call name="Zoom Default" label="По умолчанию" /><menu_item_call name="Zoom In" label="Приблизить" /><menu_item_call name="Zoom Out" label="Отдалить" /></menu><menu_item_call name="LegacySearch" label="Старый поиск..." /><menu_item_call name="Capture 360" label="Снимок 360°" /><menu_item_call name="Linden Home" label="Мой дом Linden..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Вкл./выкл. звук" /><menu name="TopBarMenu" label="Верхняя панель"><menu_item_check name="TopBarShow" label="Показать панель навигации и избранного" /><menu_item_check name="TopBarDocked" label="Закреплённая панель" /><menu_item_check name="TopBarFloating" label="Плавающая стеклянная панель" /><menu_item_check name="TopBarPill" label="Капсула" /><menu_item_check name="TopBarFavorites" label="Показывать избранное на панели" /><menu_item_check name="TopBarAnimate" label="Анимация панели" /><menu name="TopBarColour" label="Цвет панели"><menu_item_check name="TopBarColourAuto" label="Авто" /><menu_item_check name="TopBarColourAmber" label="Янтарный" /><menu_item_check name="TopBarColourGreen" label="Зелёный" /><menu_item_check name="TopBarColourMagenta" label="Пурпурный" /><menu_item_check name="TopBarColourMono" label="Монохром" /></menu></menu></menu>
 	<menu label="Строительство" name="BuildTools">
 		<menu_item_check label="Строительство" name="Show Build Tools" />
@@ -330,13 +328,10 @@
 		<menu_item_call name="Reload Vertex Shader" label="Перестроить шейдеры" /><menu_item_check name="Render Avatar Cloth" label="Визуализация ткани аватара" /><menu_item_check name="Collect Font Vertex Buffers" label="Собирать буферы вершин шрифтов" /><menu_item_check name="Collect UI Image Vertex Buffers" label="Собирать буферы вершин изображений интерфейса" /><menu_item_call name="Shader Cache Clear" label="Очистить кэш шейдеров" /><menu_item_call name="Bake BRDF LUT" label="Запечь BRDF LUT" /></menu>
 		<menu label="Сеть" name="Network">
 			<menu_item_check label="Приостановить клиент" name="AgentPause" />
-			<menu_item_call label="Включить журнал сообщений" name="Enable Message Log" />
-			<menu_item_call label="Отключить журнал сообщений" name="Disable Message Log" />
 			<menu_item_check label="Скорость интерполяции объектов" name="Velocity Interpolate Objects" />
 			<menu_item_check label="Прикрепить объекты для интерполяции" name="Ping Interpolate Object Positions" />
 			<menu_item_call label="Опустить пакет" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="Дамп камеры со скриптами" name="Dump Scripted Camera" />
 		<menu label="Диктофон" name="Recorder">
 			<menu_item_call label="Начать воспроизведение" name="Start Playback" />
 			<menu_item_call label="Остановить воспроизведение" name="Stop Playback" />
@@ -347,7 +342,6 @@
 		<menu label="Мир" name="DevelopWorld">
 			<menu_item_check label="Перекрытие солнца в симуляторе" name="Sim Sun Override" />
 			<menu_item_check label="Неизменная погода" name="Fixed Weather" />
-			<menu_item_call label="Вывод кэша региональных объектов" name="Dump Region Object Cache" />
 		<menu_item_check name="Stats Recorder File" label="Записывать статистику в файл" /><menu_item_check name="Interest List: 360 Mode" label="Списки интересов: режим 360" /><menu_item_call name="Reset Interest Lists" label="Сбросить списки интересов" /></menu>
 		<menu label="Интерфейс пользователя" name="UI">
 			<menu_item_call label="Браузер для просмотра медиа" name="Media Browser" />
@@ -357,13 +351,8 @@
 			<menu_item_call label="Вывод средства фокусировки" name="Dump Focus Holder" />
 			<menu_item_call label="Печать информации о выбранных объектах" name="Print Selected Object Info" />
 			<menu_item_call label="Печать информации об агенте" name="Print Agent Info" />
-			<menu_item_check label="Отладка SelectMgr" name="Debug SelectMgr" />
-			<menu_item_check label="Отладка щелчков мышью" name="Debug Clicks" />
 			<menu_item_check label="Отладка обзора" name="Debug Views" />
 			<menu_item_check label="Отладка контекстных окон к названиям" name="Debug Name Tooltips" />
-			<menu_item_check label="Отладка выполняемых с помощью мыши действий" name="Debug Mouse Events" />
-			<menu_item_check label="Отладка клавиш" name="Debug Keys" />
-			<menu_item_check label="Отладка WindowProc" name="Debug WindowProc" />
 		<menu_item_call name="Inventory Thumbnails Helper" label="Помощник по миниатюрам инвентаря" /><menu_item_call name="Dump Fonts" label="Выгрузить шрифты" /><menu_item_call name="Dump Font Textures" label="Выгрузить текстуры шрифтов" /><menu_item_check name="Debug Unicode" label="Отладка Unicode" /><menu_item_check name="Debug Camera Controls" label="Отладка управления камерой" /></menu>
 		<menu label="XUI" name="XUI">
 			<menu_item_call label="Обновить настройки цветов" name="Reload Color Settings" />
@@ -406,7 +395,6 @@
 			<menu_item_check label="Показать пределы импостера" name="Show Impostor Extents" />
 			<menu_item_call label="Вывод присоединений" name="Dump Attachments" />
 			<menu_item_call label="Отладка текстур аватара" name="Debug Avatar Textures" />
-			<menu_item_call label="Вывод локальных текстур" name="Dump Local Textures" />
 		<menu_item_check name="Debug Character Rez State" label="Отладка состояния прорисовки персонажей" /></menu>
 		<menu_item_check label="Текстуры HTTP" name="HTTP Textures" />
 		<menu_item_call label="Сжатие изображений" name="Compress Images" />

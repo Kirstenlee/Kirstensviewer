@@ -321,6 +321,7 @@ menu_viewer.xml	Me/S24 Engine	label	S24 Engine...
 menu_viewer.xml	World/Performance	label	S24 Tune-Up...
 menu_viewer.xml	World/TopBarMenu/TopBarColour/TopBarColourAuto	label	Auto
 menu_viewer.xml	World/TopBarMenu/TopBarColour/TopBarColourMagenta	label	Magenta
+menu_window_frame.xml	menu_outline/outline_accent	label	Accent
 notifications.xml	ChatterBoxSessionEventError	#text	[EVENT] [REASON]
 notifications.xml	ConfirmAddingChatParticipants/okcancelignore	yestext	Ok
 notifications.xml	CouldNotBuyCurrency	#text	[TITLE] [MESSAGE]
@@ -343,6 +344,9 @@ notifications.xml	PaymentReceived	#text	[MESSAGE]
 notifications.xml	PaymentSent	#text	[MESSAGE]
 notifications.xml	PromptMFAToken	#text	[MESSAGE]
 notifications.xml	PromptMFATokenWithSave	#text	[MESSAGE]
+notifications.xml	RenameGesture/form/OK	text	OK
+notifications.xml	RenameItem/form/OK	text	OK
+notifications.xml	RenameLandmark/form/OK	text	OK
 notifications.xml	SLM_UPDATE_FOLDER	#text	[MESSAGE]
 notifications.xml	ShareFolderConfirmation/okcancelbuttons	yestext	Ok
 notifications.xml	SystemMessage	#text	[MESSAGE]

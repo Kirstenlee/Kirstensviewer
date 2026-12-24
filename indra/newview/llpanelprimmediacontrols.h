@@ -176,8 +176,8 @@ private:
     LLLayoutStack *mMediaControlsStack;
     LLUICtrl *mLeftBookend;
     LLUICtrl *mRightBookend;
-    LLUIImage* mBackgroundImage;
-    LLUIImage* mVolumeSliderBackgroundImage;
+    DXUIImage* mBackgroundImage;
+    DXUIImage* mVolumeSliderBackgroundImage;
     LLWindowShade* mWindowShade;
     F32 mSkipStep;
     S32 mMinWidth;

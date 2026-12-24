@@ -23,7 +23,7 @@
      length="1"
      name="title"
      right="-10"
-     text_color="white"
+     text_color="UiTextBright"
      type="string"
      top_delta="3">
         Inventory
@@ -144,7 +144,7 @@ Upload cost: L$[UPLOAD_COST]
      label="Save"
      layout="topleft"
      left="10"
-     name="save_btn"
+     name="save_btn" role="caution"
      top_delta="0"
      width="97">
       <button.commit_callback

@@ -528,7 +528,6 @@ Voulez-vous vraiment continuer ?
 Remarque : cela videra le cache.</notification>
 	<notification name="ChangeConnectionPort">Les paramètres du port prendront effet après le redémarrage de [APP_NAME].</notification>
 	<notification name="ChangeDeferredDebugSetting">Le changement de paramètre de débogage sera effectué au redémarrage de [APP_NAME].</notification>
-	<notification name="ChangeSkin">Le nouveau thème apparaîtra après le redémarrage de [APP_NAME].</notification>
 	<notification name="ChangeLanguage">Le changement de langue sera effectué au redémarrage de [APP_NAME].</notification>
 	<notification name="GoToAuctionPage">
 		Aller à la page web de [SECOND_LIFE] pour voir le détail des enchères ou enchérir ?
@@ -3165,10 +3164,9 @@ Rien n'a été récupéré : une autre parcelle est maintenant sélectionnée.
 « [LIST_NAME] » contient [MAP_SIZE] entrées.
 
 Voulez-vous vraiment supprimer cette liste ?
-<form name="form"><button name="DeleteList" text="Supprimer" /><button name="Cancel" text="Annuler" /></form></notification><notification name="SaveUIHueProfileAs" label="Enregistrer le profil de teinte de l'interface">Enregistrer les curseurs de teinte actuels de l'interface comme profil de couleurs :<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="RenameGesture" label="Renommer le geste">Nouveau nom du geste :<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="RenameLandmark" label="Renommer le repère">Choisissez un nouveau nom pour [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="RenameItem" label="Renommer l'élément sélectionné">
 Choisissez un nouveau nom pour :
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="LoginCantRemoveCurUsername">Pour oublier l'utilisateur connecté, vous devez vous déconnecter.<usetemplate name="okcancelbuttons" notext="Annuler" yestext="Confirmer et se déconnecter" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /><button name="DeleteList" text="Supprimer" /></form></notification><notification name="LoginCantRemoveCurUsername">Pour oublier l'utilisateur connecté, vous devez vous déconnecter.<usetemplate name="okcancelbuttons" notext="Annuler" yestext="Confirmer et se déconnecter" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 Nous avons des difficultés à nous connecter. Il y a peut-être un problème avec votre connexion Internet ou avec [SECOND_LIFE_GRID].
 
 Vous pouvez vérifier votre connexion Internet et réessayer dans quelques minutes, ou cliquer sur Aide pour consulter [SUPPORT_SITE].
@@ -3420,4 +3418,7 @@ Votre destination a été indiquée sur l’écran de connexion :
 Cliquez sur Connexion quand vous êtes prêt.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Renommer le geste">Nouveau nom du geste :<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="RenameLandmark" label="Renommer le repère">Choisissez un nouveau nom pour [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="RenameItem" label="Renommer l'objet sélectionné">
+Choisissez un nouveau nom pour :
+[NAME]
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification></notifications>

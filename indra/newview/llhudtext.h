@@ -34,8 +34,8 @@
 #include "v4coloru.h"
 #include "v2math.h"
 #include "llrect.h"
-#include "llfontdx.h"
-#include "llfontvertexbuffer.h"
+#include "DXFont.h"
+#include "DXFontVertexBuffer.h"
 #include <set>
 #include <vector>
 
@@ -54,23 +54,23 @@ protected:
     class LLHUDTextSegment
     {
     public:
-        LLHUDTextSegment(const LLWString& text, const LLFontDX::StyleFlags style, const LLColor4& color, const LLFontDX* font)
+        LLHUDTextSegment(const LLWString& text, const DXFont::StyleFlags style, const LLColor4& color, const DXFont* font)
         :   mColor(color),
             mStyle(style),
             mText(text),
             mFont(font)
         {}
-        F32 getWidth(const LLFontDX* font);
+        F32 getWidth(const DXFont* font);
         const LLWString& getText() const { return mText; }
         void clearFontWidthMap() { mFontWidthMap.clear(); }
 
         LLColor4                mColor;
-        LLFontDX::StyleFlags    mStyle;
-        const LLFontDX*         mFont;
-        LLFontVertexBuffer      mFontBuffer;
+        DXFont::StyleFlags    mStyle;
+        const DXFont*         mFont;
+        DXFontVertexBuffer      mFontBuffer;
     private:
         LLWString               mText;
-        std::map<const LLFontDX*, F32> mFontWidthMap;
+        std::map<const DXFont*, F32> mFontWidthMap;
     };
 
 public:
@@ -93,10 +93,10 @@ public:
     void clearString();
 
     // Add text a line at a time, allowing custom formatting
-    void addLine(const std::string &text_utf8, const LLColor4& color, const LLFontDX::StyleFlags style = LLFontDX::NORMAL, const LLFontDX* font = NULL);
+    void addLine(const std::string &text_utf8, const LLColor4& color, const DXFont::StyleFlags style = DXFont::NORMAL, const DXFont* font = NULL);
 
     // Sets the default font for lines with no font specified
-    void setFont(const LLFontDX* font);
+    void setFont(const DXFont* font);
     void setColor(const LLColor4 &color);
     void setAlpha(F32 alpha);
     void setZCompare(const bool zcompare);
@@ -149,8 +149,8 @@ private:
     F32             mWidth;
     F32             mHeight;
     LLColor4U       mPickColor;
-    const LLFontDX* mFontp;
-    const LLFontDX* mBoldFontp;
+    const DXFont* mFontp;
+    const DXFont* mBoldFontp;
     LLRectf         mSoftScreenRect;
     LLVector3       mPositionAgent;
     LLVector2       mPositionOffset;

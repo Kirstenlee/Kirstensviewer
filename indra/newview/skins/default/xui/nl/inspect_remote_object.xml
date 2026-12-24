@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="inspect_remote_object"><button name="block_btn" label="Blokkeren" /><button name="map_btn" label="Kaart" /><button name="close_btn" label="Sluit" /><text name="object_owner_label">Eigenaar:</text><text name="object_name">Testobjectnaam die echt heel lang is, wat lang, niet te geloven hoe lang de naam van dit object is, echt waar.</text></floater>

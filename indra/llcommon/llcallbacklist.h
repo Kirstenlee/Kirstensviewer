@@ -63,7 +63,6 @@ public:
 	// True while executing inside callFunctions()
 	bool isInCallFunctions() const { return mInCallFunctions; }
 
-	static void test();
 
 protected:
 

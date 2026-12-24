@@ -646,7 +646,11 @@ void audio_update_stream_metadata()
 
 			LLSD args;
 			args["MESSAGE"] = notification_text;
-			LLNotificationsUtil::add("SystemMessageTip", args);
+			LLSD payload;
+			payload["kv_now_playing"] = true;
+			payload["title"] = title;
+			payload["artist"] = artist;
+			LLNotificationsUtil::add("SystemMessageTip", args, payload);
 		}
 	}
 }

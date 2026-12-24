@@ -27,13 +27,13 @@
 
 #include "kvgestures.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 #include "llbutton.h"
 #include "llclipboard.h"
 #include "llfloater.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llgesturemgr.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
@@ -55,15 +55,14 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kInk(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kOk(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kInk = kvpalette::tone(kvpalette::T_INK);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kOk = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 
     std::string lower(std::string s)
     {
@@ -203,9 +202,9 @@ void KVGesturesView::draw()
 {
     gather();
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
@@ -225,27 +224,30 @@ void KVGesturesView::draw()
     };
     auto box = [&](const LLRect& rc, const LLColor4& fill, const LLColor4& edge)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
         dx_rect_2d(rc, edge, false);
     };
     auto chip = [&](const LLRect& rc, const std::string& label, bool on, bool enabled, Action a, S32 index, const std::string& tip)
     {
         const bool hov = enabled && over(rc);
-        box(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)),
-            on || hov ? withAlpha(accent, 0.85f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f));
-        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        if (!kvui::plate(rc, accent, enabled, hov, false, on))
+        {
+            box(rc, on ? withAlpha(accent, 0.24f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)),
+                on || hov ? withAlpha(accent, 0.85f) : kvpalette::veil(enabled ? 0.16f : 0.08f));
+        }
+        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
         if (enabled) { hit(rc, a, index, tip); }
     };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
 
     const S32 row_h = lh + 12;
     S32 y = H - pad;
     {
-        addText(text, "S24 " + kvtr("GESTURES"), bold, pad, y - row_h / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        addText(text, kvui::headTitle("S24 " + kvtr("GESTURES")), bold, pad, y - row_h / 2, accent, DXFont::LEFT, DXFont::VCENTER);
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 w = sm->getWidth(disp) + 18;
         chip(LLRect(W - pad - w, y, W - pad, y - row_h), disp, false, true, A_DISP, 0, std::string());
         y -= row_h + 8;
@@ -262,7 +264,7 @@ void KVGesturesView::draw()
             right -= w + 3;
         }
         const LLRect field(pad, y, right - 3, y - row_h);
-        box(field, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 1.f)), LLColor4(1.f, 1.f, 1.f, 0.16f));
+        box(field, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 1.f)), kvpalette::veil(0.16f));
         if (LLLineEditor* search = find<LLLineEditor>("kv_search"))
         {
             LLRect r_search;
@@ -270,7 +272,7 @@ void KVGesturesView::draw()
             if (!(search->getRect() == r_search)) { search->setShape(r_search); }
             if (search->getText().empty() && !gFocusMgr.childHasKeyboardFocus(search) && gFocusMgr.getKeyboardFocus() != search)
             {
-                addText(text, fitText(sm, kvtr("Search name, chat trigger or key"), field.getWidth() - 16), sm, field.mLeft + 8, (field.mTop + field.mBottom) / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(text, fitText(sm, kvtr("Search name, chat trigger or key"), field.getWidth() - 16), sm, field.mLeft + 8, (field.mTop + field.mBottom) / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
             }
         }
         y -= row_h + 8;
@@ -290,7 +292,7 @@ void KVGesturesView::draw()
     const S32 chat_x = key_x - chat_w - 6;
     const S32 name_x = left + 30;
     const LLRect table(left, y, right, acts_top + 8);
-    box(table, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 0.8f)), LLColor4(1.f, 1.f, 1.f, 0.14f));
+    box(table, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 0.8f)), kvpalette::veil(0.14f));
     const S32 head_h = lh + 10;
     {
         static const char* const kHeads[3] = { KVTR_NOOP("Name"), KVTR_NOOP("Chat"), KVTR_NOOP("Key") };
@@ -299,12 +301,12 @@ void KVGesturesView::draw()
         for (S32 i = 0; i < 3; ++i)
         {
             const LLRect rc(xs[i], table.mTop - 1, ends[i], table.mTop - head_h);
-            addText(text, kvtr(kHeads[i]), sm, xs[i], (rc.mTop + rc.mBottom) / 2, mSort == i ? kText : (over(rc) ? accent : kDim), LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, kvtr(kHeads[i]), sm, xs[i], (rc.mTop + rc.mBottom) / 2, mSort == i ? kText : (over(rc) ? accent : kDim), DXFont::LEFT, DXFont::VCENTER);
             if (mSort == i)
             {
                 const F32 ax = (F32)(xs[i] + sm->getWidth(kvtr(kHeads[i])) + 8), ay = (F32)(rc.mTop + rc.mBottom) / 2.f;
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                gDX.begin(LLRender::TRIANGLES);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                gDX.begin(DXRender::TRIANGLES);
                 gDX.color4fv(kText.mV);
                 gDX.vertex2f(ax - 4.f, ay + 2.f);
                 gDX.vertex2f(ax + 4.f, ay + 2.f);
@@ -313,8 +315,8 @@ void KVGesturesView::draw()
             }
             hit(rc, A_SORT, i, std::string());
         }
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(left, table.mTop - head_h, right, table.mTop - head_h, LLColor4(1.f, 1.f, 1.f, 0.14f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(left, table.mTop - head_h, right, table.mTop - head_h, kvpalette::veil(0.14f));
     }
     mListRect = LLRect(left + 1, table.mTop - head_h - 1, right - 1, table.mBottom + 1);
     const S32 item_h = lh + 10;
@@ -337,13 +339,13 @@ void KVGesturesView::draw()
         const Row& row = mRows[i];
         const LLRect rc(mListRect.mLeft, mListRect.mTop - n * item_h, mListRect.mRight, mListRect.mTop - (n + 1) * item_h);
         const S32 mid = (rc.mTop + rc.mBottom) / 2;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         if (row.selected)
         {
             dx_rect_2d(rc, withAlpha(accent, 0.20f), true);
             dx_rect_2d(LLRect(rc.mLeft, rc.mTop, rc.mLeft + 3, rc.mBottom), accent, true);
         }
-        else if (over(rc)) { dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.05f), true); }
+        else if (over(rc)) { dx_rect_2d(rc, kvpalette::veil(0.05f), true); }
         // the activate box
         const LLRect check(left + 9, mid + 7, left + 22, mid - 6);
         box(check, row.active ? accent : LLColor4(0.f, 0.f, 0.f, 0.3f), row.active ? accent : kMute);
@@ -352,14 +354,14 @@ void KVGesturesView::draw()
             dx_line_2d(check.mLeft + 3, mid, check.mLeft + 5, mid - 3, kInk);
             dx_line_2d(check.mLeft + 5, mid - 3, check.mLeft + 10, mid + 4, kInk);
         }
-        LLFontDX* name_font = row.active ? bold : sm;
+        DXFont* name_font = row.active ? bold : sm;
         const std::string playing = row.playing ? " " + kvtr("(playing)") : std::string();
         const S32 name_room = chat_x - name_x - 8 - (row.playing ? sm->getWidth(playing) : 0);
         const std::string name = fitText(name_font, row.name, name_room);
-        addText(text, name, name_font, name_x, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-        if (row.playing) { addText(text, playing, sm, name_x + name_font->getWidth(name), mid, kOk, LLFontDX::LEFT, LLFontDX::VCENTER); }
-        addText(text, fitText(sm, row.trigger.empty() ? std::string("-") : row.trigger, key_x - chat_x - 8), sm, chat_x, mid, row.triggerClash ? kWarn : (row.trigger.empty() ? kMute : accent), LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(text, fitText(sm, row.key.empty() ? std::string("---") : row.key, key_w), sm, key_x, mid, row.keyClash ? kWarn : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, name, name_font, name_x, mid, kText, DXFont::LEFT, DXFont::VCENTER);
+        if (row.playing) { addText(text, playing, sm, name_x + name_font->getWidth(name), mid, kOk, DXFont::LEFT, DXFont::VCENTER); }
+        addText(text, fitText(sm, row.trigger.empty() ? std::string("-") : row.trigger, key_x - chat_x - 8), sm, chat_x, mid, row.triggerClash ? kWarn : (row.trigger.empty() ? kMute : accent), DXFont::LEFT, DXFont::VCENTER);
+        addText(text, fitText(sm, row.key.empty() ? std::string("---") : row.key, key_w), sm, key_x, mid, row.keyClash ? kWarn : kDim, DXFont::LEFT, DXFont::VCENTER);
         // later hits are asked first: the row, then the box and the clash marks on it
         hit(rc, A_ROW, i, std::string());
         hit(LLRect(check.mLeft - 4, rc.mTop, check.mRight + 4, rc.mBottom), A_BOX, i, kvtr("Activate or deactivate"));
@@ -368,13 +370,13 @@ void KVGesturesView::draw()
     }
     if (mRows.empty())
     {
-        addText(text, mTotal ? kvtr("No gestures match.") : kvtr("No gestures yet."), sm, (table.mLeft + table.mRight) / 2, (table.mTop + table.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, mTotal ? kvtr("No gestures match.") : kvtr("No gestures yet."), sm, (table.mLeft + table.mRight) / 2, (table.mTop + table.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
     if ((S32)mRows.size() > mPage)
     {
         const S32 h = std::max(16, mListRect.getHeight() * mPage / (S32)mRows.size());
         const S32 top = mListRect.mTop - (mListRect.getHeight() - h) * mScroll / std::max(1, (S32)mRows.size() - mPage);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(right + 3, top, right + 6, top - h), withAlpha(accent, 0.6f), true);
     }
 
@@ -392,11 +394,14 @@ void KVGesturesView::draw()
         {
             const LLRect rc(pad + i * (w + gap), acts_top, pad + i * (w + gap) + w, acts_top - acts_h);
             const bool hov = enabled && over(rc);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            fillChamfer(rc, 7, mix(kGlass, tint, hov ? 0.32f : (enabled ? 0.16f : 0.05f)), mix(kGlass, tint, hov ? 0.22f : (enabled ? 0.08f : 0.02f)));
-            outlineChamfer(rc, 7, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
-            addText(text, fitText(bold, title, w - 20), bold, rc.mLeft + 10, rc.mTop - 6, enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-            addText(text, fitText(sm, sub, w - 20), sm, rc.mLeft + 10, rc.mBottom + 6, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::BOTTOM);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            if (!kvui::plate(rc, tint, enabled, hov, false, false, false))
+            {
+                fillChamfer(rc, 7, mix(kGlass, tint, hov ? 0.32f : (enabled ? 0.16f : 0.05f)), mix(kGlass, tint, hov ? 0.22f : (enabled ? 0.08f : 0.02f)));
+                outlineChamfer(rc, 7, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+            }
+            addText(text, fitText(bold, title, w - 20), bold, rc.mLeft + 10, rc.mTop - 6, enabled ? kText : kMute, DXFont::LEFT, DXFont::TOP);
+            addText(text, fitText(sm, sub, w - 20), sm, rc.mLeft + 10, rc.mBottom + 6, enabled ? kDim : kMute, DXFont::LEFT, DXFont::BOTTOM);
             if (enabled) { hit(rc, a, 0, std::string()); }
         };
         button(0, stopping ? kvtr("STOP") : kvtr("PLAY"), stopping ? kvtr("stop this gesture") : kvtr("in world"), first != nullptr, A_PLAY, stopping ? kBad : accent);
@@ -433,14 +438,14 @@ void KVGesturesView::draw()
     }
     // the status line
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, foot, W, foot, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, foot, W, foot, kvpalette::veil(0.10f));
         const S32 mid = foot / 2;
         const std::string total = llformat("%d", mTotal), active = llformat("%d", mActiveCount);
         std::string line = mTotal == 1 ? kvtrf("[COUNT] gesture, [ACTIVE] active", { { "[COUNT]", total }, { "[ACTIVE]", active } })
                                        : kvtrf("[COUNT] gestures, [ACTIVE] active", { { "[COUNT]", total }, { "[ACTIVE]", active } });
         if (selected > 1) { line += ", " + kvtrf("[COUNT] selected", { { "[COUNT]", llformat("%d", selected) } }); }
-        addText(text, line, sm, pad, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, line, sm, pad, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
         S32 x = pad + sm->getWidth(line) + 8;
         S32 stop_w = 0;
         if (mPlayingCount > 0)
@@ -454,7 +459,7 @@ void KVGesturesView::draw()
             const std::string n = llformat("%d", mClashCount);
             const std::string clash = mClashCount == 1 ? kvtrf("[COUNT] shares a trigger or key", { { "[COUNT]", n } })
                                                        : kvtrf("[COUNT] share a trigger or key", { { "[COUNT]", n } });
-            addText(text, fitText(sm, clash, W - pad - stop_w - x - 8), sm, x, mid, kWarn, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(sm, clash, W - pad - stop_w - x - 8), sm, x, mid, kWarn, DXFont::LEFT, DXFont::VCENTER);
         }
     }
 
@@ -478,7 +483,7 @@ bool KVGesturesView::handleMouseDown(S32 x, S32 y, MASK mask)
         LLGestureMgr& mgr = LLGestureMgr::instance();
         switch (h.action)
         {
-        case A_DISP: gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount); break;
+        case A_DISP: kvui::nextWindowTheme(this); break;
         case A_FILTER: mFilter = h.index; mScroll = 0; break;
         case A_SORT: mSort = h.index; break;
         case A_ROW:

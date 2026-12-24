@@ -31,7 +31,7 @@
 #include "llradiogroup.h"
 #include "lltextbox.h"
 #include "llviewertexture.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "llfilepicker.h"
 #include "llviewermenufile.h"
 #include "llfile.h"
@@ -133,7 +133,7 @@ void LLFloater360Capture::onCaptureComplete(const LLEquirectCapture::Result& res
 
     mLastEquirectPath = result.equirectFilePath;
     mSaveToDiskBtn->setEnabled(true);
-    mStatusText->setText(LLStringExplicit("Capture complete."));
+    mStatusText->setText(LLStringExplicit("Saved to your snapshot folder."));
 }
 
 void LLFloater360Capture::onSaveToDisk()

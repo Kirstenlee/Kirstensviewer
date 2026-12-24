@@ -24,11 +24,12 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 #include "kvlang.h"
 
 #include "kvchatpeople.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "krlvhandler.h"
 #include "llagent.h"
@@ -40,7 +41,7 @@
 #include "llfloaterimcontainer.h"
 #include "llfloaterimsessiontab.h"
 #include "llfolderview.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llimview.h"
 #include "llmutelist.h"
 #include "lllocalcliprect.h"
@@ -60,36 +61,35 @@ namespace
 {
     using namespace kvui;
 
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.40f, 0.45f, 0.52f, 1.f);
-    const LLColor4 kAmber(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kLive(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.42f, 1.f);
-    const LLColor4 kInk(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kLine(1.f, 1.f, 1.f, 0.12f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kAmber = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kLive = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
+    const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
 
     const S32 ROW_H = 26;
     const S32 HEAD_H = 24;
 
-    LLColor4 accentColor()
+    LLColor4 accentColor(const LLView* view)
     {
-        return KVEmojiGround::accent();
+        return KVEmojiGround::accent(view);
     }
 
     void box(const LLRect& rc, const LLColor4& fill)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
     }
 
-    void disc(TextList& text, F32 x, F32 y, F32 radius, const LLUUID& id, const std::string& name, LLFontDX* font)
+    void disc(TextList& text, F32 x, F32 y, F32 radius, const LLUUID& id, const std::string& name, DXFont* font)
     {
         static const LLColor4 kHues[8] = {
             LLColor4(0.16f, 0.36f, 0.42f, 1.f), LLColor4(0.30f, 0.18f, 0.42f, 1.f), LLColor4(0.42f, 0.16f, 0.28f, 1.f),
             LLColor4(0.42f, 0.28f, 0.14f, 1.f), LLColor4(0.24f, 0.40f, 0.16f, 1.f), LLColor4(0.16f, 0.40f, 0.28f, 1.f),
             LLColor4(0.16f, 0.26f, 0.44f, 1.f), LLColor4(0.38f, 0.36f, 0.14f, 1.f) };
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillCircle(x, y, radius, kHues[id.mData[0] & 7], 28);
 
         const LLWString wide = utf8str_to_wstring(name);
@@ -105,7 +105,8 @@ namespace
             }
             start = false;
         }
-        addText(text, wstring_to_utf8str(initials), font, (S32)x, (S32)y, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, wstring_to_utf8str(initials), font, (S32)x, (S32)y,
+                kvpalette::light() ? kvpalette::defaultTone(kvpalette::T_TEXT, false) : kText, DXFont::HCENTER, DXFont::VCENTER);
     }
 
     // how you have blocked someone yourself, if you have
@@ -124,12 +125,15 @@ namespace
     void chip(TextList& text, const LLRect& rc, const std::string& label, const LLColor4& colour, bool hovered, bool enabled)
     {
         const bool hot = hovered && enabled;
-        box(rc, hot ? withAlpha(colour, 0.2f) : LLColor4(0.f, 0.f, 0.f, 0.35f));
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, hot ? withAlpha(colour, 0.9f) : kLine, false);
-        LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+        if (!kvui::plate(rc, colour, enabled, hovered, false, false, colour == kBad))
+        {
+            box(rc, hot ? withAlpha(colour, 0.2f) : LLColor4(0.f, 0.f, 0.f, 0.35f));
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(rc, hot ? withAlpha(colour, 0.9f) : kvpalette::veil(0.12f), false);
+        }
+        DXFont* font = DXFont::getFontSansSerifSmall();
         addText(text, fitText(font, label, rc.getWidth() - 4), font, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2,
-                !enabled ? kMute : (colour == kBad ? kBad : (hot ? kText : kDim)), LLFontDX::HCENTER, LLFontDX::VCENTER);
+                !enabled ? kMute : (colour == kBad ? kBad : (hot ? kText : kDim)), DXFont::HCENTER, DXFont::VCENTER);
     }
 }
 
@@ -168,7 +172,7 @@ void KVChatPeople::draw()
     LLFloaterIMContainer* im = LLFloaterIMContainer::findInstance();
     if (!floater || !im) { return; }
 
-    box(LLRect(0, getRect().getHeight(), 1, 0), kLine);
+    box(LLRect(0, getRect().getHeight(), 1, 0), kvpalette::veil(0.12f));
 
     const LLUUID session_id = floater->getKey().asUUID();
     LLIMModel::LLIMSession* session = session_id.notNull() ? LLIMModel::instance().findIMSession(session_id) : nullptr;
@@ -185,26 +189,26 @@ void KVChatPeople::draw()
 
 void KVChatPeople::drawCard(LLFloaterIMContainer* im, const LLUUID& other, const std::string& name)
 {
-    const LLColor4 accent = accentColor();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    const LLColor4 accent = accentColor(this);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 width = getRect().getWidth(), height = getRect().getHeight();
     TextList text;
 
-    addText(text, kvtr("PERSON"), bold, 8, height - 12, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, kvtr("PERSON"), bold, 8, height - 12, accent, DXFont::LEFT, DXFont::VCENTER);
     box(LLRect(0, height - HEAD_H, width, height - HEAD_H - 1), withAlpha(accent, 0.35f));
 
     const S32 mid = width / 2;
-    disc(text, (F32)mid, (F32)(height - 62), 28.f, other, name, LLFontDX::getFontSansSerifBig());
+    disc(text, (F32)mid, (F32)(height - 62), 28.f, other, name, DXFont::getFontSansSerifBig());
     const bool friends = LLAvatarTracker::instance().isBuddy(other);
     const bool online = friends && LLAvatarTracker::instance().isBuddyOnline(other);
     if (friends)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        fillCircle((F32)mid + 21.f, (F32)(height - 82), 6.f, kInk, 16);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        fillCircle((F32)mid + 21.f, (F32)(height - 82), 6.f, kBg, 16);
         fillCircle((F32)mid + 21.f, (F32)(height - 82), 4.5f, online ? kLive : kMute, 16);
     }
-    addText(text, fitText(bold, name, width - 12), bold, mid, height - 102, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    addText(text, fitText(bold, name, width - 12), bold, mid, height - 102, kText, DXFont::HCENTER, DXFont::VCENTER);
     // only friends tell us whether they are here
     const std::string blocked_here = blockedNote(other);
     const std::string standing = !friends ? kvtr("Not on your friends list")
@@ -212,7 +216,7 @@ void KVChatPeople::drawCard(LLFloaterIMContainer* im, const LLUUID& other, const
     addText(text, blocked_here.empty() ? standing
             : (blocked_here == kvtr("voice blocked") ? kvtr("Voice blocked by you")
             : (blocked_here == kvtr("text blocked") ? kvtr("Text blocked by you") : kvtr("Blocked by you"))), sm, mid, height - 116,
-            blocked_here.empty() ? kMute : kBad, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            blocked_here.empty() ? kMute : kBad, DXFont::HCENTER, DXFont::VCENTER);
 
     const uuid_vec_t one(1, other);
     S32 top = height - 128;
@@ -266,9 +270,9 @@ void KVChatPeople::drawCard(LLFloaterIMContainer* im, const LLUUID& other, const
 
 void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* floater, const LLUUID& session_id)
 {
-    const LLColor4 accent = accentColor();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    const LLColor4 accent = accentColor(this);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 width = getRect().getWidth(), height = getRect().getHeight();
     const bool nearby = session_id.isNull();
     TextList text;
@@ -276,13 +280,13 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
     LLSpeakerMgr* speakers = nearby ? static_cast<LLSpeakerMgr*>(LLLocalSpeakerMgr::getInstance())
                                     : LLIMModel::instance().getSpeakerManager(session_id);
 
-    addText(text, nearby ? kvtr("PEOPLE HERE") : kvtr("PARTICIPANTS"), bold, 8, height - 12, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, nearby ? kvtr("PEOPLE HERE") : kvtr("PARTICIPANTS"), bold, 8, height - 12, accent, DXFont::LEFT, DXFont::VCENTER);
     box(LLRect(0, height - HEAD_H, width, height - HEAD_H - 1), withAlpha(accent, 0.35f));
 
     // names, and who is about, stay out of sight while restricted
     if (gKRlv.isRestricted("shownames") || (nearby && gKRlv.isRestricted("shownearby")))
     {
-        addText(text, kvtr("Hidden by a restriction"), sm, width / 2, height - HEAD_H - 20, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, kvtr("Hidden by a restriction"), sm, width / 2, height - HEAD_H - 20, kMute, DXFont::HCENTER, DXFont::VCENTER);
         flushText(text);
         mPicked.clear();
         return;
@@ -377,7 +381,7 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
             const bool picked = mPicked.count(person.id) > 0;
             const bool hovered = over(hit);
             if (picked) { box(rc, withAlpha(accent, 0.16f)); }
-            else if (hovered) { box(rc, LLColor4(1.f, 1.f, 1.f, 0.04f)); }
+            else if (hovered) { box(rc, kvpalette::veil(0.04f)); }
 
             const F32 cy = (F32)(rc.mTop + rc.mBottom) / 2.f;
             disc(text, 15.f, cy, 10.f, person.id, person.name, sm);
@@ -389,10 +393,10 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
                 const S32 info_width = std::max(42, (S32)bold->getWidth(kvtr("INFO")) + 12);
                 const LLRect info(right - info_width, (S32)cy + 10, right, (S32)cy - 10);
                 box(info, withAlpha(accent, over(info) ? 0.75f : 0.45f));
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(info, accent, false);
-                addText(text, kvtr("INFO"), bold, (info.mLeft + info.mRight) / 2, (S32)cy, LLColor4::white,
-                        LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(text, kvtr("INFO"), bold, (info.mLeft + info.mRight) / 2, (S32)cy, kvpalette::light() ? kText : LLColor4::white,
+                        DXFont::HCENTER, DXFont::VCENTER);
                 const LLUUID id = person.id;
                 mHits.push_back({ info, [id]() { LLAvatarActions::showProfile(id); }, kvtr("Profile") });
                 right -= info_width + 4;
@@ -422,7 +426,7 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
             }
             if (!note.empty())
             {
-                addText(text, note, sm, right, (S32)cy, note_colour, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                addText(text, note, sm, right, (S32)cy, note_colour, DXFont::RIGHT, DXFont::VCENTER);
                 right -= sm->getWidth(note) + 6;
             }
             if (speaker.notNull() && speaker->mStatus == LLSpeaker::STATUS_SPEAKING)
@@ -435,7 +439,7 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
                 right -= 16;
             }
             addText(text, fitText(sm, person.name, right - 30), sm, 30, (S32)cy, person.id == gAgentID ? kDim : kText,
-                    LLFontDX::LEFT, LLFontDX::VCENTER);
+                    DXFont::LEFT, DXFont::VCENTER);
         }
         flushText(text);
     }
@@ -443,8 +447,8 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
 
     if (foot)
     {
-        box(LLRect(1, foot, width, foot - 1), kLine);
-        addText(text, kvtr("MODERATOR"), bold, 8, foot - 10, kAmber, LLFontDX::LEFT, LLFontDX::VCENTER);
+        box(LLRect(1, foot, width, foot - 1), kvpalette::veil(0.12f));
+        addText(text, kvtr("MODERATOR"), bold, 8, foot - 10, kAmber, DXFont::LEFT, DXFont::VCENTER);
 
         // the one acted on, if just one other is picked
         const LLUUID chosen = mPicked.size() == 1 && *mPicked.begin() != gAgentID ? *mPicked.begin() : LLUUID::null;
@@ -508,7 +512,7 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
                 });
             });
         }
-        addText(text, chosen.isNull() ? kvtr("Pick a person") : "", sm, width - 8, foot - 10, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(text, chosen.isNull() ? kvtr("Pick a person") : "", sm, width - 8, foot - 10, kMute, DXFont::RIGHT, DXFont::VCENTER);
     }
     flushText(text);
 }

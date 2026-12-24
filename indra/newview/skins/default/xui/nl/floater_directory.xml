@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="directory" title="Zoeken"><tab_container name="Directory Tabs"><panel name="panel_dir_groups" label="Groepen" /><panel name="panel_dir_events" label="Evenementen" /><panel name="panel_dir_people" label="Mensen" /><panel name="panel_dir_places" label="Plaatsen" /><panel name="panel_dir_land" label="Landverkoop" /><panel name="panel_dir_classified" label="Advertenties" /><panel name="panel_dir_web" label="Web" /></tab_container></floater>

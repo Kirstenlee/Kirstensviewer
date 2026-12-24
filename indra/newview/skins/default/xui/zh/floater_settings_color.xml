@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="settings_color" title="顏色設定"><filter_editor name="filter_input" label="輸入搜尋文字" /><scroll_list name="setting_list"><scroll_list.columns name="color" label="顏色" /></scroll_list><spinner name="alpha_spinner" label="半透明" /><button name="default_btn" label="回復至預設值" /><text name="color_name_txt">顏色名稱</text><check_box name="hide_default" label="僅顯示已變更的顏色" /></floater>

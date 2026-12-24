@@ -28,7 +28,6 @@
 #define LL_LLDYNAMICTEXTURE_H
 
 #include "llcamera.h"
-#include "llgl.h"
 #include "llcoord.h"
 #include "llviewertexture.h"
 #include "llcamera.h"
@@ -79,7 +78,6 @@ public:
 
     static bool updateAllInstances();
     static void destroyDX() ;
-    static void restoreDX() ;
 
     void setBoundTarget(DXRenderTarget* target) { mBoundTarget = target; }
 

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="COF Attachment"><menu_item_call name="detach" label="Losmaken" /><menu_item_call name="touch_attach" label="Aanraken" /><menu_item_call name="edit_item" label="Bewerken" /></context_menu>

@@ -68,7 +68,6 @@ class LLWindowListener;
 class LLViewerWindowListener;
 class LLVOPartGroup;
 class LLPopupView;
-class DXCubeMapArray;
 
 #define PICK_HALF_WIDTH 5
 #define PICK_DIAMETER (2 * PICK_HALF_WIDTH + 1)
@@ -265,6 +264,14 @@ public:
 
     // 3D world area in scaled pixels (via UI scale), use for most UI computations
     LLRect          getWorldViewRectScaled() const;
+    // [S24] island top bar: the world reaches the window top while HUDs keep the area below the bar.
+    // With no inset each of these equals the world view's own.
+    S32             getWorldTopInsetScaled() const  { return mWorldViewRectScaled.getHeight() - getHUDViewRectScaled().getHeight(); }
+    LLRect          getHUDViewRectScaled() const;
+    bool            isTopStripClear() const         { return mTopStripClear; }
+    S32             getHUDViewHeightRaw() const     { return llmax(mWorldViewRectRaw.getHeight() - mWorldTopInsetRaw, 1); }
+    F32             getHUDAspect() const;
+    glm::mat4       getHUDClipTransform() const;   // applied outside an ortho of HUD space
     S32             getWorldViewHeightScaled() const;
     S32             getWorldViewWidthScaled() const;
 
@@ -366,7 +373,6 @@ public:
 
     // Hide normal UI when a logon fails, re-show everything when logon is attempted again
     void            setNormalControlsVisible( bool visible );
-    void            setMenuBackgroundColor(bool god_mode = false, bool dev_grid = false);
 
     void            reshape(S32 width, S32 height);
     void            sendShapeToSim();
@@ -472,7 +478,6 @@ public:
     bool            clickPointOnSurfaceGlobal(const S32 x, const S32 y, LLViewerObject *objectp, LLVector3d &point_global) const;
 
     // Prints window implementation details
-    void            dumpState();
 
     // handle shutting down GL and bringing it back up
     void            requestResolutionUpdate();
@@ -497,7 +502,6 @@ private:
     void            destroyWindow();
     void            drawMouselookInstructions();
     void            stopGL();
-    void            restoreDX(const std::string& progress_message = LLStringUtil::null);
     void            initFonts(F32 zoom_factor = 1.f);
     void            schedulePick(LLPickInfo& pick_info);
     S32             getChatConsoleBottomPad(); // Vertical padding for child console rect, varied by bottom clutter
@@ -519,6 +523,9 @@ private:
     LLRect          mWindowRectScaled;          // whole window, scaled by UI size
     LLRect          mWorldViewRectRaw;          // area of screen for 3D world
     LLRect          mWorldViewRectScaled;       // area of screen for 3D world scaled by UI size
+    S32             mWorldTopInsetRaw = 0;      // [S24] world view height that lies behind the top bar
+    bool            mTopStripClear = false;     // [S24] the menu strip is drawn see-through
+    void            updateTopStripLook(bool clear);
     LLRootView*     mRootView;                  // a view of size mWindowRectRaw, containing all child views
     MainPanel*      mMainView;                  // a view of size mWindowRectRaw, directly containing the base elements of the ui tree
     LLView*         mFloaterSnapRegion = nullptr;
@@ -571,7 +578,6 @@ private:
     class LLDebugText* mDebugText; // Internal class for debug text
 
     bool            mResDirty;
-    bool            mStatesDirty;
 
     std::unique_ptr<LLWindowListener> mWindowListener;
     std::unique_ptr<LLViewerWindowListener> mViewerWindowListener;

@@ -35,7 +35,7 @@
 #include "v2math.h"
 #include "llrect.h"
 #include "llframetimer.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include <set>
 #include <vector>
 

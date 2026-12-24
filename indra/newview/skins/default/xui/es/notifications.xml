@@ -526,7 +526,6 @@ No se reembolsan las cuotas pagadas.
 Nota: esto vaciará la caché.</notification>
 	<notification name="ChangeConnectionPort">La configuración del puerto tendrá efecto cuando reinicies [APP_NAME].</notification>
 	<notification name="ChangeDeferredDebugSetting">El cambio de configuración del depurador se activará cuando reinicies [APP_NAME].</notification>
-	<notification name="ChangeSkin">Verás la nueva apariencia cuando reinicies [APP_NAME].</notification>
 	<notification name="ChangeLanguage">El cambio de idioma tendrá efecto cuando reinicies [APP_NAME].</notification>
 	<notification name="GoToAuctionPage">
 		¿Ir a la página web de [SECOND_LIFE] para ver los detalles de la subasta
@@ -3164,10 +3163,9 @@ No se ha reclamado nada: ahora hay otra parcela seleccionada.
 '[LIST_NAME]' contiene [MAP_SIZE] entradas.
 
 ¿Seguro que quieres eliminar esta lista?
-<form name="form"><button name="DeleteList" text="Borrar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="SaveUIHueProfileAs" label="Guardar perfil de tono de la interfaz">Guardar los controles de tono actuales de la interfaz como perfil de color:<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameGesture" label="Cambiar nombre del gesto">Nombre nuevo del gesto:<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameLandmark" label="Cambiar nombre del hito">Elige un nombre nuevo para [NAME]<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameItem" label="Cambiar nombre del elemento seleccionado">
 Elige un nombre nuevo para:
 [NAME]
-<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="LoginCantRemoveCurUsername">Para olvidar al usuario con la sesión iniciada tienes que cerrar sesión.<usetemplate name="okcancelbuttons" notext="Cancelar" yestext="Confirmar y cerrar sesión" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /><button name="DeleteList" text="Eliminar" /></form></notification><notification name="LoginCantRemoveCurUsername">Para olvidar al usuario con la sesión iniciada tienes que cerrar sesión.<usetemplate name="okcancelbuttons" notext="Cancelar" yestext="Confirmar y cerrar sesión" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 Estamos teniendo problemas para conectar. Puede que haya un problema con tu conexión a Internet o con [SECOND_LIFE_GRID].
 
 Puedes comprobar tu conexión a Internet y volver a intentarlo en unos minutos, o hacer clic en Ayuda para ver [SUPPORT_SITE].
@@ -3419,4 +3417,7 @@ Su destino se ha fijado en la pantalla de inicio de sesión:
 Pulse Iniciar sesión cuando quiera.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Renombrar gesto">Nuevo nombre del gesto:<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameLandmark" label="Renombrar hito">Elige un nuevo nombre para [NAME]<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameItem" label="Renombrar el objeto seleccionado">
+Elige un nuevo nombre para:
+[NAME]
+<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification></notifications>

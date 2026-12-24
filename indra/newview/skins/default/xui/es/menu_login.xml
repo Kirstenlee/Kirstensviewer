@@ -34,6 +34,5 @@
 			<menu_item_check label="Ninguno" name="None" />
 		</menu>
 		<menu_item_call label="Mostrar la consola de notificaciones" name="Show Notifications Console" />
-		<menu_item_call name="UI Preview Tool" label="Herramienta de previsualización  XUI" />
 	<menu_item_call name="Color Settings" label="Mostrar ajustes de color" /><menu name="Fonts" label="Fuentes"><menu_item_call name="Show Font Test" label="Mostrar prueba de fuentes" /><menu_item_call name="Dump Fonts" label="Volcar fuentes" /><menu_item_call name="Dump Font Textures" label="Volcar texturas de fuentes" /></menu></menu>
 </menu_bar>

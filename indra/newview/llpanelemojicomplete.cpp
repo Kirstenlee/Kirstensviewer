@@ -25,6 +25,7 @@
 */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llemojidictionary.h"
 #include "llemojihelper.h"
@@ -60,8 +61,8 @@ LLPanelEmojiComplete::LLPanelEmojiComplete(const LLPanelEmojiComplete::Params& p
     , mMaxVisible(p.max_visible)
     , mPadding(p.padding)
     , mSelectedImage(p.selected_image)
-    , mIconFont(LLFontDX::getFontEmojiHuge())
-    , mTextFont(LLFontDX::getFontSansSerifBig())
+    , mIconFont(DXFont::getFontEmojiHuge())
+    , mTextFont(DXFont::getFontSansSerifBig())
     , mScrollbar(nullptr)
 {
     if (mVertical)
@@ -120,8 +121,8 @@ void LLPanelEmojiComplete::draw()
     {
         LLWString text(1, mEmojis[curIdx].Character);
         mIconFont->render(text, 0, iconCenterX, iconCenterY,
-            LLColor4::white, LLFontDX::HCENTER, LLFontDX::VCENTER, LLFontDX::NORMAL,
-            LLFontDX::DROP_SHADOW_SOFT, 1);
+            LLColor4::white, DXFont::HCENTER, DXFont::VCENTER, DXFont::NORMAL,
+            DXFont::DROP_SHADOW_SOFT, 1);
         if (mVertical)
         {
             const std::string& shortCode = mEmojis[curIdx].String;
@@ -130,8 +131,8 @@ void LLPanelEmojiComplete::draw()
             if (mEmojis[curIdx].Begin)
             {
                 std::string text = shortCode.substr(0, mEmojis[curIdx].Begin);
-                mTextFont->renderUTF8(text, 0, x0, iconCenterY, LLColor4::white,
-                    LLFontDX::LEFT, LLFontDX::VCENTER, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+                mTextFont->renderUTF8(text, 0, x0, iconCenterY, kvpalette::veil(1.f),
+                    DXFont::LEFT, DXFont::VCENTER, DXFont::NORMAL, DXFont::NO_SHADOW,
                     static_cast<S32>(text.size()), (S32)x1);
                 x0 += mTextFont->getWidthF32(text);
                 x1 = textLeft + textWidth - x0;
@@ -140,7 +141,7 @@ void LLPanelEmojiComplete::draw()
             {
                 std::string text = shortCode.substr(mEmojis[curIdx].Begin, mEmojis[curIdx].End - mEmojis[curIdx].Begin);
                 mTextFont->renderUTF8(text, 0, x0, iconCenterY, LLColor4::yellow6,
-                    LLFontDX::LEFT, LLFontDX::VCENTER, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+                    DXFont::LEFT, DXFont::VCENTER, DXFont::NORMAL, DXFont::NO_SHADOW,
                     static_cast<S32>(text.size()), (S32)x1);
                 x0 += mTextFont->getWidthF32(text);
                 x1 = textLeft + textWidth - x0;
@@ -148,8 +149,8 @@ void LLPanelEmojiComplete::draw()
             if (x1 > 0 && mEmojis[curIdx].End < shortCode.size())
             {
                 std::string text = shortCode.substr(mEmojis[curIdx].End);
-                mTextFont->renderUTF8(text, 0, x0, iconCenterY, LLColor4::white,
-                    LLFontDX::LEFT, LLFontDX::VCENTER, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+                mTextFont->renderUTF8(text, 0, x0, iconCenterY, kvpalette::veil(1.f),
+                    DXFont::LEFT, DXFont::VCENTER, DXFont::NORMAL, DXFont::NO_SHADOW,
                     static_cast<S32>(text.size()), (S32)x1);
             }
             iconCenterY -= mEmojiHeight;

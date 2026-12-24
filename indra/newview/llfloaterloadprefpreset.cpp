@@ -30,7 +30,6 @@
 
 #include "llbutton.h"
 #include "llcombobox.h"
-#include "llfloaterpreference.h"
 #include "llfloaterreg.h"
 #include "llpresetsmanager.h"
 #include "llviewercontrol.h"
@@ -43,11 +42,6 @@ LLFloaterLoadPrefPreset::LLFloaterLoadPrefPreset(const LLSD &key)
 // virtual
 bool LLFloaterLoadPrefPreset::postBuild()
 {
-    LLFloaterPreference* preferences = LLFloaterReg::getTypedInstance<LLFloaterPreference>("preferences");
-    if (preferences)
-    {
-        preferences->addDependentFloater(this);
-    }
     getChild<LLButton>("ok")->setCommitCallback(boost::bind(&LLFloaterLoadPrefPreset::onBtnOk, this));
     getChild<LLButton>("cancel")->setCommitCallback(boost::bind(&LLFloaterLoadPrefPreset::onBtnCancel, this));
     LLPresetsManager::instance().setPresetListChangeCallback(boost::bind(&LLFloaterLoadPrefPreset::onPresetsListChange, this));

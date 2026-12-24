@@ -35,8 +35,7 @@
 #include "llavataractions.h"
 #include "llfloaterconversationlog.h"
 #include "llfloaterreg.h"
-#include "llfontdx.h"
-#include "llgl.h"
+#include "DXFont.h"
 #include "llrect.h"
 #include "llerror.h"
 #include "llbutton.h"
@@ -3300,7 +3299,7 @@ void LLIncomingCallDialog::processCallResponse(S32 response, const LLSD &payload
                     data["method"]     = "decline p2p voice";
                     data["session-id"] = session_id;
 
-                    LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, data, "P2P declined", "P2P decline failed.");
+                    LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, data);
                 }
             }
         }
@@ -3315,7 +3314,7 @@ void LLIncomingCallDialog::processCallResponse(S32 response, const LLSD &payload
                 data["method"]     = "decline invitation";
                 data["session-id"] = session_id;
 
-                LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, data, "Invitation declined", "Invitation decline failed.");
+                LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, data);
             }
         }
     }

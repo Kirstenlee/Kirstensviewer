@@ -89,7 +89,7 @@ void LLHUDView::drawFramingGuides()
     F32 offset_y = (height - scaled_height) / 2.0f;
 
     gDX.color4fv(color.mV);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // Push matrix and translate/scale for framing
     gDX.pushMatrix();
@@ -124,7 +124,7 @@ void LLHUDView::drawRuleOfThirds(F32 width, F32 height)
 {
     // Vertical lines at 1/3 and 2/3
     F32 third_w = width / 3.0f;
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(third_w, 0.0f);
     gDX.vertex2f(third_w, height);
     gDX.vertex2f(third_w * 2.0f, 0.0f);
@@ -133,7 +133,7 @@ void LLHUDView::drawRuleOfThirds(F32 width, F32 height)
 
     // Horizontal lines at 1/3 and 2/3
     F32 third_h = height / 3.0f;
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(0.0f, third_h);
     gDX.vertex2f(width, third_h);
     gDX.vertex2f(0.0f, third_h * 2.0f);
@@ -147,7 +147,7 @@ void LLHUDView::drawGoldenRatio(F32 width, F32 height)
     F32 golden = 0.618f;  // 1/1.618
 
     // Vertical lines
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(width * golden, 0.0f);
     gDX.vertex2f(width * golden, height);
     gDX.vertex2f(width * (1.0f - golden), 0.0f);
@@ -155,7 +155,7 @@ void LLHUDView::drawGoldenRatio(F32 width, F32 height)
     gDX.end();
 
     // Horizontal lines
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(0.0f, height * golden);
     gDX.vertex2f(width, height * golden);
     gDX.vertex2f(0.0f, height * (1.0f - golden));
@@ -169,13 +169,13 @@ void LLHUDView::drawCenterCross(F32 width, F32 height)
     F32 center_y = height / 2.0f;
 
     // Vertical center line
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(center_x, 0.0f);
     gDX.vertex2f(center_x, height);
     gDX.end();
 
     // Horizontal center line
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(0.0f, center_y);
     gDX.vertex2f(width, center_y);
     gDX.end();
@@ -187,7 +187,7 @@ void LLHUDView::drawSafeZones(F32 width, F32 height)
     F32 action_margin_w = width * 0.05f;
     F32 action_margin_h = height * 0.05f;
 
-    gDX.begin(LLRender::LINE_LOOP);
+    gDX.begin(DXRender::LINE_LOOP);
     gDX.vertex2f(action_margin_w, action_margin_h);
     gDX.vertex2f(width - action_margin_w, action_margin_h);
     gDX.vertex2f(width - action_margin_w, height - action_margin_h);
@@ -198,7 +198,7 @@ void LLHUDView::drawSafeZones(F32 width, F32 height)
     F32 title_margin_w = width * 0.1f;
     F32 title_margin_h = height * 0.1f;
 
-    gDX.begin(LLRender::LINE_LOOP);
+    gDX.begin(DXRender::LINE_LOOP);
     gDX.vertex2f(title_margin_w, title_margin_h);
     gDX.vertex2f(width - title_margin_w, title_margin_h);
     gDX.vertex2f(width - title_margin_w, height - title_margin_h);
@@ -209,13 +209,13 @@ void LLHUDView::drawSafeZones(F32 width, F32 height)
 void LLHUDView::drawDiagonal(F32 width, F32 height)
 {
     // Diagonal from bottom-left to top-right
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(0.0f, 0.0f);
     gDX.vertex2f(width, height);
     gDX.end();
 
     // Diagonal from top-left to bottom-right
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(0.0f, height);
     gDX.vertex2f(width, 0.0f);
     gDX.end();
@@ -226,14 +226,14 @@ void LLHUDView::drawTriangle(F32 width, F32 height)
     F32 center_x = width / 2.0f;
 
     // Triangle composition guide (apex at top center)
-    gDX.begin(LLRender::LINE_LOOP);
+    gDX.begin(DXRender::LINE_LOOP);
     gDX.vertex2f(center_x, height);           // Top center
     gDX.vertex2f(0.0f, 0.0f);                 // Bottom left
     gDX.vertex2f(width, 0.0f);                // Bottom right
     gDX.end();
 
     // Base line emphasis
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex2f(0.0f, height / 3.0f);
     gDX.vertex2f(width, height / 3.0f);
     gDX.end();

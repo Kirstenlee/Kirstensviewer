@@ -109,9 +109,7 @@ void LLNearbyVoiceModeration::requestMuteIndividual(const LLUUID& agent_id, bool
 
             LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(
                 cap_url,
-                body,
-                success_msg,
-                failure_msg);
+                body);
         }
     }
 }
@@ -139,9 +137,7 @@ void LLNearbyVoiceModeration::requestMuteAll(bool mute)
 
         LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(
             cap_url,
-            body,
-            success_msg,
-            failure_msg);
+            body);
     }
 }
 

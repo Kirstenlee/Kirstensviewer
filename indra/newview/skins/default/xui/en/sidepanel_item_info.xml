@@ -488,7 +488,7 @@ TestString PleaseIgnore
     layout="topleft"
           left="10"
           name="BaseMaskDebug"
-          text_color="White"
+          text_color="UiTextBright"
           top="2"
           width="130">
           B:
@@ -501,7 +501,7 @@ TestString PleaseIgnore
           layout="topleft"
           left_delta="60"
           name="OwnerMaskDebug"
-          text_color="White"
+          text_color="UiTextBright"
           top_delta="0"
           width="270">
           O:
@@ -514,7 +514,7 @@ TestString PleaseIgnore
           layout="topleft"
           left_delta="60"
           name="GroupMaskDebug"
-          text_color="White"
+          text_color="UiTextBright"
           top_delta="0"
           width="210">
           G:
@@ -527,7 +527,7 @@ TestString PleaseIgnore
       layout="topleft"
           left_delta="60"
           name="EveryoneMaskDebug"
-          text_color="White"
+          text_color="UiTextBright"
           top_delta="0"
           width="150">
           E:
@@ -540,7 +540,7 @@ TestString PleaseIgnore
          layout="topleft"
          left_delta="60"
          name="NextMaskDebug"
-         text_color="White"
+         text_color="UiTextBright"
          top_delta="0"
          width="90">
           N:

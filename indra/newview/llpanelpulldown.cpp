@@ -111,6 +111,7 @@ void LLPanelPulldown::draw()
     LLViewDrawContext context(alpha);
 
     LLPanel::draw();
+    drawContent();
 
     if (alpha == 0.f)
     {

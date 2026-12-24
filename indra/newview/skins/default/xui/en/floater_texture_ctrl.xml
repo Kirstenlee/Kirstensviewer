@@ -40,7 +40,7 @@ PICK: TEXTURE
     <text follows="left|top" layout="topleft" left="24" top="156" width="208" height="17"
      type="string"
      length="1"
-     text_color="White"
+     text_color="UiTextBright"
      font="SansSerifBig"
      halign="center"
      name="Multiple"
@@ -77,7 +77,7 @@ PICK: TEXTURE
     </text>
     <text follows="left|top" layout="topleft" left="16" top="281" width="224" height="14"
      type="string"
-     text_color="Yellow"
+     text_color="UiWarning"
      length="1"
      word_wrap="true"
      name="over_limit_lbl"
@@ -124,7 +124,7 @@ PICK: TEXTURE
     <asset_filtered_inv_panel follows="all" layout="topleft" left="260" top="109" width="284" height="209"
      allow_multi_select="false"
      bg_visible="true"
-     bg_alpha_color="DkGray2"
+     bg_alpha_color="UiSurfaceAlt"
      border="false"
      name="inventory panel"
      filter_asset_types="texture|material"/>

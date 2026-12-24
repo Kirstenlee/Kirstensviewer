@@ -168,7 +168,7 @@ const S32 EMBEDDED_ITEM_LABEL_PADDING = 2;
 class LLEmbeddedItemSegment : public LLTextSegment
 {
 public:
-    LLEmbeddedItemSegment(S32 pos, LLUIImagePtr image, LLPointer<LLInventoryItem> inv_item, LLTextEditor& editor)
+    LLEmbeddedItemSegment(S32 pos, DXUIImagePtr image, LLPointer<LLInventoryItem> inv_item, LLTextEditor& editor)
     :   LLTextSegment(pos, pos + 1),
         mImage(image),
         mLabel(utf8str_to_wstring(inv_item->getName())),
@@ -176,7 +176,7 @@ public:
         mEditor(editor)
     {
 
-        mStyle = new LLStyle(LLStyle::Params().font(LLFontDX::getFontSansSerif()));
+        mStyle = new LLStyle(LLStyle::Params().font(DXFont::getFontSansSerif()));
         mToolTip = inv_item->getName() + '\n' + inv_item->getDescription();
     }
 
@@ -244,7 +244,7 @@ public:
         const LLColor4& color = mEditor.getReadOnly() ? embedded_item_readonly_col : embedded_item_col;
 
         F32 right_x;
-        mStyle->getFont()->render(mLabel, 0, image_rect.mRight + EMBEDDED_ITEM_LABEL_PADDING, draw_rect.mTop, color, LLFontDX::LEFT, LLFontDX::TOP, LLFontDX::UNDERLINE, LLFontDX::NO_SHADOW, static_cast<S32>(mLabel.length()), S32_MAX, &right_x);
+        mStyle->getFont()->render(mLabel, 0, image_rect.mRight + EMBEDDED_ITEM_LABEL_PADDING, draw_rect.mTop, color, DXFont::LEFT, DXFont::TOP, DXFont::UNDERLINE, DXFont::NO_SHADOW, static_cast<S32>(mLabel.length()), S32_MAX, &right_x);
         return right_x;
     }
 
@@ -303,7 +303,7 @@ public:
     /*virtual*/ LLStyleConstSP      getStyle() const { return mStyle; }
 
 private:
-    LLUIImagePtr    mImage;
+    DXUIImagePtr    mImage;
     LLWString       mLabel;
     LLStyleSP       mStyle;
     std::string     mToolTip;
@@ -339,7 +339,7 @@ public:
     bool    removeEmbeddedItem( llwchar ext_char );
 
     bool    hasEmbeddedItem(llwchar ext_char); // returns true if /this/ editor has an entry for this item
-    LLUIImagePtr getItemImage(llwchar ext_char) const;
+    DXUIImagePtr getItemImage(llwchar ext_char) const;
 
     void    getEmbeddedItemList( std::vector<LLPointer<LLInventoryItem> >& items );
     void    addItems(const std::vector<LLPointer<LLInventoryItem> >& items);
@@ -555,7 +555,7 @@ bool LLEmbeddedItems::hasEmbeddedItem(llwchar ext_char)
 }
 
 
-LLUIImagePtr LLEmbeddedItems::getItemImage(llwchar ext_char) const
+DXUIImagePtr LLEmbeddedItems::getItemImage(llwchar ext_char) const
 {
     LLInventoryItem* item = getEmbeddedItemPtr(ext_char);
     if (item)
@@ -596,7 +596,7 @@ LLUIImagePtr LLEmbeddedItems::getItemImage(llwchar ext_char) const
 
         return LLUI::getUIImage(img_name);
     }
-    return LLUIImagePtr();
+    return DXUIImagePtr();
 }
 
 
@@ -1123,7 +1123,7 @@ void LLViewerTextEditor::findEmbeddedItemSegments(S32 start, S32 end)
             && mEmbeddedItemList->hasEmbeddedItem(embedded_char) )
         {
             LLInventoryItem* itemp = mEmbeddedItemList->getEmbeddedItemPtr(embedded_char);
-            LLUIImagePtr image = mEmbeddedItemList->getItemImage(embedded_char);
+            DXUIImagePtr image = mEmbeddedItemList->getItemImage(embedded_char);
             insertSegment(new LLEmbeddedItemSegment(idx, image, itemp, *this));
         }
     }

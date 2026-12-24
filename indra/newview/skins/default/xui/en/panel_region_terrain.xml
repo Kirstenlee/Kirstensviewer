@@ -486,7 +486,7 @@
      layout="topleft"
      left_pad="10"
      top_delta="0"
-     name="upload_raw_btn"
+     name="upload_raw_btn" role="caution"
      tool_tip="Available only to estate owners, not managers"
      width="160" />
     <button

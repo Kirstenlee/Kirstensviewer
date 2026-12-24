@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Search" title="S24 Zoeken"><line_editor name="kv_search" label="Zoek in Second Life en druk op Enter" /></floater>

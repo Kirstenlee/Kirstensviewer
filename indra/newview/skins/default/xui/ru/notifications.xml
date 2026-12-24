@@ -610,9 +610,6 @@
 	<notification name="ChangeDeferredDebugSetting">
 		Эта настройка отладки вступит в силу после перезапуска [APP_NAME].
 	</notification>
-	<notification name="ChangeSkin">
-		Новая кожа будет видна после перезапуска [APP_NAME].
-	</notification>
 	<notification name="ChangeLanguage">
 		Смена языка вступит в силу после перезапуска [APP_NAME].
 	</notification>
@@ -4522,10 +4519,9 @@
 Список «[LIST_NAME]» содержит записей: [MAP_SIZE].
 
 Вы действительно хотите удалить этот список?
-<form name="form"><button name="DeleteList" text="Удалить" /><button name="Cancel" text="Отмена" /></form></notification><notification name="SaveUIHueProfileAs" label="Сохранить профиль оттенков интерфейса">Сохранить текущие значения ползунков оттенка интерфейса как цветовой профиль:<form name="form"><button name="OK" text="ОК" /><button name="Cancel" text="Отмена" /></form></notification><notification name="RenameGesture" label="Переименовать жест">Новое название жеста:<form name="form"><button name="OK" text="ОК" /><button name="Cancel" text="Отмена" /></form></notification><notification name="RenameLandmark" label="Переименовать закладку">Выберите новое название для [NAME]<form name="form"><button name="OK" text="ОК" /><button name="Cancel" text="Отмена" /></form></notification><notification name="RenameItem" label="Переименовать выбранный предмет">
 Выберите новое название для:
 [NAME]
-<form name="form"><button name="OK" text="ОК" /><button name="Cancel" text="Отмена" /></form></notification><notification name="LoginCantRemoveCurUsername">Чтобы забыть пользователя, под которым выполнен вход, необходимо выйти.<usetemplate name="okcancelbuttons" notext="Отмена" yestext="Подтвердить и выйти" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="ОК" /><button name="Cancel" text="Отмена" /><button name="DeleteList" text="Удалить" /></form></notification><notification name="LoginCantRemoveCurUsername">Чтобы забыть пользователя, под которым выполнен вход, необходимо выйти.<usetemplate name="okcancelbuttons" notext="Отмена" yestext="Подтвердить и выйти" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 Возникли проблемы с подключением. Возможно, неполадка в вашем подключении к Интернету или в [SECOND_LIFE_GRID].
 
 Проверьте подключение к Интернету и повторите попытку через несколько минут или нажмите «Справка», чтобы открыть [SUPPORT_SITE].
@@ -4777,4 +4773,7 @@ BRDF LUT запечена и записана в app_settings/luts/brdflut_512.b
 Нажмите «Войти», когда будете готовы.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Переименовать жест">Новое имя жеста:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Отмена" /></form></notification><notification name="RenameLandmark" label="Переименовать закладку">Введите новое имя для [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Отмена" /></form></notification><notification name="RenameItem" label="Переименовать выбранную вещь">
+Введите новое имя для:
+[NAME]
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Отмена" /></form></notification></notifications>

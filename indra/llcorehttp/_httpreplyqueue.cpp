@@ -49,12 +49,12 @@ HttpReplyQueue::~HttpReplyQueue()
 }
 
 
-void HttpReplyQueue::addOp(const HttpReplyQueue::opPtr_t &op)
+void HttpReplyQueue::addOp(HttpReplyQueue::opPtr_t op)
 {
 	{
 		HttpScopedLock lock(mQueueMutex);
 
-		mQueue.push_back(op);
+		mQueue.push_back(std::move(op));
 	}
 }
 

@@ -100,7 +100,6 @@
 #include "llvoavatarself.h"
 #include "llvovolume.h"
 #include "llworld.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llsky.h"
@@ -115,7 +114,7 @@
 #include "lldebugmessagebox.h"
 #include "llsdutil.h"
 #include "llsdserialize.h"
-#include "llrendersphere.h"
+#include "DXRenderSphere.h"
 #include "llskinningutil.h"
 
 
@@ -833,7 +832,7 @@ LLVOAvatar::~LLVOAvatar()
     sInstances.remove(this);
 
     // S24: release this avatar's own GPU profile-query COM objects (see llvoavatar.h's
-    // mDXProfileQueries comment) - mirrors LLHLSLShader::DXProfileQueries::reset().
+    // mDXProfileQueries comment) - mirrors DXShaderProgram::DXProfileQueries::reset().
     if (mDXProfileQueries.disjoint)       { mDXProfileQueries.disjoint->Release();       mDXProfileQueries.disjoint = nullptr; }
     if (mDXProfileQueries.timestampBegin) { mDXProfileQueries.timestampBegin->Release(); mDXProfileQueries.timestampBegin = nullptr; }
     if (mDXProfileQueries.timestampEnd)   { mDXProfileQueries.timestampEnd->Release();   mDXProfileQueries.timestampEnd = nullptr; }
@@ -962,11 +961,6 @@ void LLVOAvatar::deleteLayerSetCaches(bool clearAll)
                 mBakedTextureDatas[i].mTexLayerSet->deleteCaches();
             }
         }
-        if (mBakedTextureDatas[i].mMaskTexName)
-        {
-            LLImageDX::deleteTextures(1, (GLuint*)&(mBakedTextureDatas[i].mMaskTexName));
-            mBakedTextureDatas[i].mMaskTexName = 0 ;
-        }
     }
 }
 
@@ -1055,19 +1049,6 @@ std::string LLVOAvatar::rezStatusToString(S32 rez_status)
 }
 
 //static
-void LLVOAvatar::restoreDX()
-{
-    if (!isAgentAvatarValid()) return;
-
-    gAgentAvatarp->setCompositeUpdatesEnabled(true);
-    for (U32 i = 0; i < gAgentAvatarp->mBakedTextureDatas.size(); i++)
-    {
-        gAgentAvatarp->invalidateComposite(gAgentAvatarp->getTexLayerSet(i));
-    }
-    gAgentAvatarp->updateMeshTextures();
-}
-
-//static
 void LLVOAvatar::destroyDX()
 {
     deleteCachedImages();
@@ -1098,7 +1079,6 @@ void LLVOAvatar::deleteCachedImages(bool clearAll)
         }
         LLViewerTexLayerSet::sHasCaches = false;
     }
-    LLVOAvatarSelf::deleteScratchTextures();
     LLTexLayerStaticImageList::getInstance()->deleteCachedImages();
 }
 
@@ -1504,7 +1484,7 @@ void render_sphere_and_line(const LLVector3& begin_pos, const LLVector3& end_pos
     // Draw line segment for unoccluded joint
     gDX.diffuseColor3f(visible_color[0], visible_color[1], visible_color[2]);
 
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex3fv(begin_pos.mV);
     gDX.vertex3fv(end_pos.mV);
     gDX.end();
@@ -1513,7 +1493,7 @@ void render_sphere_and_line(const LLVector3& begin_pos, const LLVector3& end_pos
     // Draw sphere representing joint pos
     gDX.pushMatrix();
     gDX.scalef(sphere_scale, sphere_scale, sphere_scale);
-    gSphere.renderDX();
+    gDXRenderSphere.renderDX();
     gDX.popMatrix();
 
     DXDepthTest depth_under(true, false, DX_GREATER);
@@ -1521,7 +1501,7 @@ void render_sphere_and_line(const LLVector3& begin_pos, const LLVector3& end_pos
     // Occluded bone portions
     gDX.diffuseColor3f(occ_color[0], occ_color[1], occ_color[2]);
 
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex3fv(begin_pos.mV);
     gDX.vertex3fv(end_pos.mV);
     gDX.end();
@@ -1529,7 +1509,7 @@ void render_sphere_and_line(const LLVector3& begin_pos, const LLVector3& end_pos
     // Draw sphere representing joint pos
     gDX.pushMatrix();
     gDX.scalef(sphere_scale, sphere_scale, sphere_scale);
-    gSphere.renderDX();
+    gDXRenderSphere.renderDX();
     gDX.popMatrix();
 }
 
@@ -1779,7 +1759,7 @@ void LLVOAvatar::renderJoints()
 
         gDX.diffuseColor3f( 1.f, 0.f, 1.f );
 
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
 
         LLVector3 v[] =
         {
@@ -2431,10 +2411,10 @@ void LLVOAvatar::updateMeshData()
             facep->setGeomIndex(0);
             facep->setIndicesIndex(0);
 
-            LLVertexBuffer* buff = facep->getVertexBuffer();
+            DXVertexBuffer* buff = facep->getVertexBuffer();
             if(!facep->getVertexBuffer())
             {
-                buff = new LLVertexBuffer(LLDrawPoolAvatar::VERTEX_DATA_MASK);
+                buff = new DXVertexBuffer(LLDrawPoolAvatar::VERTEX_DATA_MASK);
                 if (!buff->allocateBuffer(num_vertices, num_indices))
                 {
                     LL_WARNS() << "Failed to allocate Vertex Buffer for Mesh to "
@@ -2457,7 +2437,7 @@ void LLVOAvatar::updateMeshData()
                 }
                 else
                 {
-                    buff = new LLVertexBuffer(buff->getTypeMask());
+                    buff = new DXVertexBuffer(buff->getTypeMask());
                     if (!buff->allocateBuffer(num_vertices, num_indices))
                     {
                         LL_WARNS() << "Failed to allocate vertex buffer for Mesh, Substituting" << LL_ENDL;
@@ -3537,8 +3517,8 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
             }
             // trim last ", "
             line.resize( line.length() - 2 );
-            addNameTagLine(line, name_tag_color, LLFontDX::NORMAL,
-                LLFontDX::getFontSansSerifSmall());
+            addNameTagLine(line, name_tag_color, DXFont::NORMAL,
+                DXFont::getFontSansSerifSmall());
         }
         bool render_title = (sRenderGroupTitles == RENDER_GROUP_TITLE_ALWAYS) ||
                             (isSelf() && (sRenderGroupTitles == RENDER_GROUP_TITLE_SELF));
@@ -3547,8 +3527,8 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
         {
             std::string title_str = title->getString();
             LLStringFn::replace_ascii_controlchars(title_str,LL_UNKNOWN_CHAR);
-            addNameTagLine(title_str, name_tag_color, LLFontDX::NORMAL,
-                LLFontDX::getFontSansSerifSmall(), true);
+            addNameTagLine(title_str, name_tag_color, DXFont::NORMAL,
+                DXFont::getFontSansSerifSmall(), true);
         }
 
         static LLUICachedControl<bool> show_display_names("NameTagShowDisplayNames", true);
@@ -3568,29 +3548,29 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
             // Might be blank if name not available yet, that's OK
             if (show_display_names)
             {
-                addNameTagLine(av_name.getDisplayName(), name_tag_color, LLFontDX::NORMAL,
-                    LLFontDX::getFontSansSerif(), true);
+                addNameTagLine(av_name.getDisplayName(), name_tag_color, DXFont::NORMAL,
+                    DXFont::getFontSansSerif(), true);
             }
             // Suppress SLID display if display name matches exactly (ugh)
             if (show_usernames && !av_name.isDisplayNameDefault())
             {
                 // *HACK: Desaturate the color
                 LLColor4 username_color = name_tag_color * 0.83f;
-                addNameTagLine(av_name.getUserName(), username_color, LLFontDX::NORMAL,
-                    LLFontDX::getFontSansSerifSmall(), true);
+                addNameTagLine(av_name.getUserName(), username_color, DXFont::NORMAL,
+                    DXFont::getFontSansSerifSmall(), true);
             }
         }
         else
         {
-            const LLFontDX* font = LLFontDX::getFontSansSerif();
+            const DXFont* font = DXFont::getFontSansSerif();
             std::string full_name = LLCacheName::buildFullName( firstname->getString(), lastname->getString() );
-            addNameTagLine(full_name, name_tag_color, LLFontDX::NORMAL, font, true);
+            addNameTagLine(full_name, name_tag_color, DXFont::NORMAL, font, true);
         }
 
         if (show_rez_status)
         {
             std::string av_string = LLVOAvatar::rezStatusToString(mLastRezzedStatus);
-            addNameTagLine(av_string, name_tag_color, LLFontDX::NORMAL, LLFontDX::getFontSansSerifSmall(), true);
+            addNameTagLine(av_string, name_tag_color, DXFont::NORMAL, DXFont::getFontSansSerifSmall(), true);
         }
 
         mNameAway = is_away;
@@ -3606,7 +3586,7 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
 
     if (mVisibleChat)
     {
-        mNameText->setFont(LLFontDX::getFontSansSerif());
+        mNameText->setFont(DXFont::getFontSansSerif());
         mNameText->setTextAlignment(LLHUDNameTag::ALIGN_TEXT_LEFT);
         mNameText->setFadeDistance(CHAT_NORMAL_RADIUS * 2.f, 5.f);
 
@@ -3626,17 +3606,17 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
         for(; chat_iter != mChats.end(); ++chat_iter)
         {
             F32 chat_fade_amt = llclamp((F32)((LLFrameTimer::getElapsedSeconds() - chat_iter->mTime) / CHAT_FADE_TIME), 0.f, 4.f);
-            LLFontDX::StyleFlags style;
+            DXFont::StyleFlags style;
             switch(chat_iter->mChatType)
             {
             case CHAT_TYPE_WHISPER:
-                style = LLFontDX::ITALIC;
+                style = DXFont::ITALIC;
                 break;
             case CHAT_TYPE_SHOUT:
-                style = LLFontDX::BOLD;
+                style = DXFont::BOLD;
                 break;
             default:
-                style = LLFontDX::NORMAL;
+                style = DXFont::NORMAL;
                 break;
             }
             if (chat_fade_amt < 1.f)
@@ -3684,7 +3664,7 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
     }
 }
 
-void LLVOAvatar::addNameTagLine(const std::string& line, const LLColor4& color, S32 style, const LLFontDX* font, const bool use_ellipses)
+void LLVOAvatar::addNameTagLine(const std::string& line, const LLColor4& color, S32 style, const DXFont* font, const bool use_ellipses)
 {
     // extra width (NAMETAG_MAX_WIDTH) is for names only, not for chat
     llassert(mNameText);
@@ -3694,7 +3674,7 @@ void LLVOAvatar::addNameTagLine(const std::string& line, const LLColor4& color, 
     }
     else
     {
-        mNameText->addLine(line, color, (LLFontDX::StyleFlags)style, font, use_ellipses, LLHUDNameTag::NAMETAG_MAX_WIDTH);
+        mNameText->addLine(line, color, (DXFont::StyleFlags)style, font, use_ellipses, LLHUDNameTag::NAMETAG_MAX_WIDTH);
     }
     mNameIsSet |= !line.empty();
 }
@@ -4805,7 +4785,10 @@ bool LLVOAvatar::updateCharacter(LLAgent &agent)
     // Handle transitions between regular rendering, jellydoll, or invisible.
     // Can trigger skeleton reset or animation changes
     //--------------------------------------------------------------------
-    updateOverallAppearance();
+    if (on_main_thread()) // [S24] the parallel path does this before dispatch
+    {
+        updateOverallAppearance();
+    }
 
     //--------------------------------------------------------------------
     // change animation time quanta based on avatar render load
@@ -5141,7 +5124,7 @@ U32 LLVOAvatar::renderSkinned()
             LLFace * face = mDrawable->getFace(0);
             if (face)
             {
-                LLVertexBuffer* vb = face->getVertexBuffer();
+                DXVertexBuffer* vb = face->getVertexBuffer();
                 if (vb)
                 {
                     vb->unmapBuffer();
@@ -5350,10 +5333,10 @@ U32 LLVOAvatar::renderImpostor(LLColor4U color, S32 diffuse_channel)
     if (gPipeline.hasRenderDebugMask(LLPipeline::RENDER_DEBUG_IMPOSTORS))
     {
         DXStateEnable blend(DX_BLEND);
-        gDX.setSceneBlendType(LLRender::BT_ADD);
-        gDX.getTexUnit(diffuse_channel)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.setSceneBlendType(DXRender::BT_ADD);
+        gDX.getTexUnit(diffuse_channel)->unbind(DXTexUnit::TT_TEXTURE);
 
-        // gDX.begin(LLRender::QUADS);
+        // gDX.begin(DXRender::QUADS);
         // gDX.vertex3fv((pos+left-up).mV);
         // gDX.vertex3fv((pos-left-up).mV);
         // gDX.vertex3fv((pos-left+up).mV);
@@ -5361,7 +5344,7 @@ U32 LLVOAvatar::renderImpostor(LLColor4U color, S32 diffuse_channel)
         // gDX.end();
 
 
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         gDX.color4f(1.f,1.f,1.f,1.f);
         gDX.vertex3fv((pos+left-up).mV);
         gDX.vertex3fv((pos-left-up).mV);
@@ -5379,7 +5362,7 @@ U32 LLVOAvatar::renderImpostor(LLColor4U color, S32 diffuse_channel)
 
     gDX.color4ubv(color.mV);
     gDX.getTexUnit(diffuse_channel)->bind(&mImpostor);
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         // GL-vs-D3D11 texture-origin flip, same bug class as the post-fx chain's shader-side fixes.
         // This UV mapping hardcodes GL's convention (v=0 = bottom row = feet); under D3D11's top-down
@@ -10034,13 +10017,7 @@ void LLVOAvatar::onBakedTextureMasksLoaded( bool success, LLViewerFetchedTexture
                 return;
             }
 
-            U32 gl_name;
-            LLImageDX::generateTextures(1, &gl_name );
-
-            gDX.getTexUnit(0)->bindManual(LLTexUnit::TT_TEXTURE, gl_name);
-
-            // mMaskTexName is never bound/sampled - applyMorphMask() reads aux_src's raw pixel
-            // data directly, CPU-side, so no upload is needed here.
+            // applyMorphMask() reads aux_src's raw pixels CPU-side; no texture upload is needed
 
             /* if( id == head_baked->getID() )
                  if (self->mBakedTextureDatas[BAKED_HEAD].mTexLayerSet)
@@ -10063,11 +10040,6 @@ void LLVOAvatar::onBakedTextureMasksLoaded( bool success, LLViewerFetchedTexture
                         const EBakedTextureIndex baked_index = texture_dict->mBakedTextureIndex;
                         self->applyMorphMask(aux_src->getData(), aux_src->getWidth(), aux_src->getHeight(), 1, baked_index);
                         maskData->mLastDiscardLevel = discard_level;
-                        if (self->mBakedTextureDatas[baked_index].mMaskTexName)
-                        {
-                            LLImageDX::deleteTextures(1, &(self->mBakedTextureDatas[baked_index].mMaskTexName));
-                        }
-                        self->mBakedTextureDatas[baked_index].mMaskTexName = gl_name;
                         found_texture_id = true;
                         break;
                     }
@@ -10989,7 +10961,7 @@ void LLVOAvatar::idleUpdateDebugInfo()
         F32 red_level;
         F32 green_level;
         LLColor4 info_color;
-        LLFontDX::StyleFlags info_style;
+        DXFont::StyleFlags info_style;
 
         if ( !mText )
         {
@@ -11015,12 +10987,12 @@ void LLVOAvatar::idleUpdateDebugInfo()
             red_level   = llmin((F32) mVisualComplexity/(F32)max_render_cost, 1.f);
             info_color.set(red_level, green_level, 0.0, 1.0);
             info_style = (  mVisualComplexity > max_render_cost
-                          ? LLFontDX::BOLD : LLFontDX::NORMAL );
+                          ? DXFont::BOLD : DXFont::NORMAL );
         }
         else
         {
             info_color.set(LLColor4::grey);
-            info_style = LLFontDX::NORMAL;
+            info_style = DXFont::NORMAL;
         }
         mText->addLine(info_line, info_color, info_style);
 
@@ -11028,7 +11000,7 @@ void LLVOAvatar::idleUpdateDebugInfo()
         info_line = llformat("%d rank", mVisibilityRank);
         // Use grey for imposters, white for normal rendering or no impostors
         info_color.set(isImpostor() ? LLColor4::grey : (isControlAvatar() ? LLColor4::yellow : LLColor4::white));
-        info_style = LLFontDX::NORMAL;
+        info_style = DXFont::NORMAL;
         mText->addLine(info_line, info_color, info_style);
 
         // Triangle count
@@ -11047,13 +11019,13 @@ void LLVOAvatar::idleUpdateDebugInfo()
             red_level   = llmin(mAttachmentSurfaceArea/max_attachment_area, 1.f);
             info_color.set(red_level, green_level, 0.0, 1.0);
             info_style = (  mAttachmentSurfaceArea > max_attachment_area
-                          ? LLFontDX::BOLD : LLFontDX::NORMAL );
+                          ? DXFont::BOLD : DXFont::NORMAL );
 
         }
         else
         {
             info_color.set(LLColor4::grey);
-            info_style = LLFontDX::NORMAL;
+            info_style = DXFont::NORMAL;
         }
 
         mText->addLine(info_line, info_color, info_style);
@@ -11944,8 +11916,8 @@ void LLVOAvatar::placeProfileQuery()
 
 void LLVOAvatar::readProfileQuery(S32 retries)
 {
-    // S24: same disjoint+timestamp pattern as LLHLSLShader::readProfileQuery() (see its comment,
-    // llrender/llhlslshader.cpp) - non-blocking poll (D3D11_ASYNC_GETDATA_DONOTFLUSH) since this
+    // S24: same disjoint+timestamp pattern as DXShaderProgram::readProfileQuery() (see its comment,
+    // shaders/DXShaderProgram.cpp) - non-blocking poll (D3D11_ASYNC_GETDATA_DONOTFLUSH) since this
     // runs on the continuous background avatar-complexity-throttling path (llworld.cpp), which
     // must never stall a frame waiting on the GPU.
     if (!mDXProfileQueries.disjoint)

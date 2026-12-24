@@ -28,8 +28,8 @@
 
 #include "llflashtimer.h"
 #include "llview.h"
-#include "lluiimage.h"
-#include "llfontvertexbuffer.h"
+#include "DXUIImage.h"
+#include "DXFontVertexBuffer.h"
 
 class LLFolderView;
 class LLFolderViewModelItem;
@@ -54,7 +54,7 @@ class LLFolderViewItem : public LLView
 public:
     struct Params : public LLInitParam::Block<Params, LLView::Params>
     {
-        Optional<LLUIImage*>                        favorite_image,
+        Optional<DXUIImage*>                        favorite_image,
                                                     favorite_content_image,
                                                     folder_arrow_image,
                                                     selection_image;
@@ -106,10 +106,10 @@ protected:
     S32                         mLabelPaddingRight;
     LLFolderViewFolder*         mParentFolder;
     LLPointer<LLFolderViewModelItem> mViewModelItem;
-    LLFontDX::StyleFlags        mLabelStyle;
+    DXFont::StyleFlags        mLabelStyle;
     LLWString                   mLabelSuffix;
     bool                        mSuffixNeedsRefresh; //suffix and icons
-    LLUIImagePtr                mIcon,
+    DXUIImagePtr                mIcon,
                                 mIconOpen,
                                 mIconOverlay;
     S32                         mLocalIndentation;
@@ -172,8 +172,8 @@ protected:
     virtual bool isFlashing() { return false; }
     virtual void setFlashState(bool, bool) { }
 
-    static LLFontDX* getLabelFontForStyle(U8 style);
-    const LLFontDX* getLabelFont();
+    static DXFont* getLabelFontForStyle(U8 style);
+    const DXFont* getLabelFont();
 
     bool                        mIsSelected;
 
@@ -323,7 +323,7 @@ public:
     void drawOpenFolderArrow();
     void drawFavoriteIcon();
     void drawHighlight(bool showContent, bool hasKeyboardFocus, const LLUIColor& selectColor, const LLUIColor& flashColor, const LLUIColor& outlineColor, const LLUIColor& mouseOverColor);
-    void drawLabel(const LLFontDX* font, const F32 x, const F32 y, const LLColor4& color, F32 &right_x, S32 extra_right = 0);
+    void drawLabel(const DXFont* font, const F32 x, const F32 y, const LLColor4& color, F32 &right_x, S32 extra_right = 0);
     // S24 row style (LLFolderView::setKVStyle)
     void drawKVHighlight();
     void drawKVIcon(S32 icon_x, S32 rect_height, bool open);
@@ -335,17 +335,17 @@ public:
                                     std::string& tooltip_msg);
 
 private:
-    static std::map<U8, LLFontDX*> sFonts; // map of styles to fonts
+    static std::map<U8, DXFont*> sFonts; // map of styles to fonts
     static S32 sTopPad;
-    static LLUIImagePtr sFolderArrowImg;
-    static LLUIImagePtr sSelectionImg;
-    static LLUIImagePtr sFavoriteImg;
-    static LLUIImagePtr sFavoriteContentImg;
-    static LLFontDX* sSuffixFont;
+    static DXUIImagePtr sFolderArrowImg;
+    static DXUIImagePtr sSelectionImg;
+    static DXUIImagePtr sFavoriteImg;
+    static DXUIImagePtr sFavoriteContentImg;
+    static DXFont* sSuffixFont;
 
-    LLFontVertexBuffer mLabelFontBuffer;
-    LLFontVertexBuffer mSuffixFontBuffer;
-    LLFontDX* pLabelFont{nullptr};
+    DXFontVertexBuffer mLabelFontBuffer;
+    DXFontVertexBuffer mSuffixFontBuffer;
+    DXFont* pLabelFont{nullptr};
 };
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

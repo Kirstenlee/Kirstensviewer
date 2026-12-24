@@ -49,6 +49,7 @@ public:
     void draw() override;
 
 protected:
+    virtual void drawContent() {}   // [S24] drawn contents, under the same fade as the children
     LLFrameTimer mHoverTimer;
 };
 

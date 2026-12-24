@@ -28,6 +28,8 @@
 
 #include "llmodaldialog.h"
 
+#include "kvframe.h"
+
 #include "llemojihelper.h"
 #include "llfocusmgr.h"
 #include "v4color.h"
@@ -296,8 +298,12 @@ void LLModalDialog::draw()
 {
     static LLUIColor shadow_color = LLUIColorTable::instance().getColor("ColorDropShadow");
 
-    dx_drop_shadow( 0, getRect().getHeight(), getRect().getWidth(), 0,
-        shadow_color, DROP_SHADOW_FLOATER);
+    // [S24] a drawn frame brings its own shadow
+    if (kvframe::titleMode(this).empty())
+    {
+        dx_drop_shadow( 0, getRect().getHeight(), getRect().getWidth(), 0,
+            shadow_color, DROP_SHADOW_FLOATER);
+    }
 
     LLFloater::draw();
 

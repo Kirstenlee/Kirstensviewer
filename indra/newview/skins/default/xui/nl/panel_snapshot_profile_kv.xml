@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_profile"><check_box name="add_location_cb" label="Locatie meesturen" /></panel>

@@ -28,9 +28,8 @@
 #define LL_LLCYLINDER_H
 
 //#include "stdtypes.h"
-//#include "llgl.h"
 
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 
 //
 // Cones

@@ -1117,12 +1117,7 @@ void LLParcel::clearParcel()
     //mRenterList.reset();
 }
 
-void LLParcel::dump()
-{
-    LL_INFOS() << "parcel " << mLocalID << " area " << mArea << LL_ENDL;
-    LL_INFOS() << "  name <" << mName << ">" << LL_ENDL;
-    LL_INFOS() << "  desc <" << mDesc << ">" << LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 const std::string& ownership_status_to_string(LLParcel::EOwnershipStatus status)
 {

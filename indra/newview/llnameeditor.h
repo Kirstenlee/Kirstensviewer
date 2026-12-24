@@ -32,7 +32,7 @@
 #include "llview.h"
 #include "v4color.h"
 #include "llstring.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllineeditor.h"
 
 

@@ -44,7 +44,7 @@
      parse_urls="false"
      use_ellipses="true"
      name="region"
-     text_color="White"
+     text_color="UiTextBright"
      top="4"
      value="..."
      width="290" />
@@ -57,7 +57,7 @@
      parse_urls="false"
      use_ellipses="true"
      name="timestamp"
-     text_color="White"
+     text_color="UiTextBright"
      top="4"
      value="..."
      width="49" />

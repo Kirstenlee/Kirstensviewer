@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="associate listing" title="Vermelding koppelen"><button name="OK" label="OK" /><button name="Cancel" label="Annuleer" /><text name="message">Vermeldings-ID:</text><line_editor name="listing_id">Typ hier de ID</line_editor></floater>

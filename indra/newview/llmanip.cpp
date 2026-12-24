@@ -30,8 +30,7 @@
 
 #include "llmath.h"
 #include "v3math.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llprimitive.h"
 #include "DXUIBatch.h"
 #include "llview.h"
@@ -41,7 +40,7 @@
 #include "llagentcamera.h"
 #include "llviewercontrol.h"
 #include "lldrawable.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llhudrender.h"
 #include "llselectmgr.h"
 #include "llui.h"
@@ -52,10 +51,8 @@
 #include "llvoavatar.h"
 #include "llworld.h"        // for LLWorld::getInstance()
 #include "llresmgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
-#include "llglheaders.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 // Local constants...
 const S32 VERTICAL_OFFSET = 50;
 
@@ -270,8 +267,8 @@ bool LLManip::getMousePointOnPlaneGlobal(LLVector3d& point, S32 x, S32 y, LLVect
     if (mObjectSelection->getSelectType() == SELECT_TYPE_HUD)
     {
         bool result = false;
-        F32 mouse_x = ((F32)x / gViewerWindow->getWorldViewWidthScaled() - 0.5f) * LLViewerCamera::getInstance()->getAspect() / gAgentCamera.mHUDCurZoom;
-        F32 mouse_y = ((F32)y / gViewerWindow->getWorldViewHeightScaled() - 0.5f) / gAgentCamera.mHUDCurZoom;
+        F32 mouse_x = ((F32)x / gViewerWindow->getWorldViewWidthScaled() - 0.5f) * gViewerWindow->getHUDAspect() / gAgentCamera.mHUDCurZoom;
+        F32 mouse_y = ((F32)y / gViewerWindow->getHUDViewRectScaled().getHeight() - 0.5f) / gAgentCamera.mHUDCurZoom;
 
         LLVector3 origin_agent = gAgent.getPosAgentFromGlobal(origin);
         LLVector3 mouse_pos = LLVector3(0.f, -mouse_x, mouse_y);
@@ -404,12 +401,12 @@ void LLManip::renderGuidelines(bool draw_x, bool draw_y, bool draw_z)
 
         const F32 LINE_ALPHA = 0.33f;
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         if (draw_x)
         {
             gDX.color4f(1.f, 0.f, 0.f, LINE_ALPHA);
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             gDX.vertex3f( -region_size, 0.f, 0.f );
             gDX.vertex3f(  region_size, 0.f, 0.f );
             gDX.end();
@@ -418,7 +415,7 @@ void LLManip::renderGuidelines(bool draw_x, bool draw_y, bool draw_z)
         if (draw_y)
         {
             gDX.color4f(0.f, 1.f, 0.f, LINE_ALPHA);
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             gDX.vertex3f( 0.f, -region_size, 0.f );
             gDX.vertex3f( 0.f,  region_size, 0.f );
             gDX.end();
@@ -427,7 +424,7 @@ void LLManip::renderGuidelines(bool draw_x, bool draw_y, bool draw_z)
         if (draw_z)
         {
             gDX.color4f(0.f, 0.f, 1.f, LINE_ALPHA);
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             gDX.vertex3f( 0.f, 0.f, -region_size );
             gDX.vertex3f( 0.f, 0.f,  region_size );
             gDX.end();
@@ -449,9 +446,9 @@ void LLManip::renderXYZ(const LLVector3 &vec)
     // projection stack, so a modelview-only push/pop leaves the real 3D projection clobbered instead of
     // restored on return. Match the push-both convention other callers use (e.g. llviewerdisplay.cpp's
     // render_hud_attachments()).
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     // DXUIBatch's batch key (shader/topology/blend/depth) excludes the transform (see DXUIBatch.h) -
     // draws sharing a key merge into one Draw() call using whatever matrix was current at Draw() time,
@@ -459,7 +456,7 @@ void LLManip::renderXYZ(const LLVector3 &vec)
     // same key, or world-space and screen-space geometry get merged under one matrix.
     gDXUIBatch.flushPending();
     {
-        LLUIImagePtr imagep = LLUI::getUIImage("Rounded_Square");
+        DXUIImagePtr imagep = LLUI::getUIImage("Rounded_Square");
 
         // Scope ortho/viewport to getWorldViewRectRaw() (chrome-excluded), matching hud_render_text()'s
         // convention - window_center_x/y are centered on the chrome-excluded world view rect, not
@@ -470,7 +467,7 @@ void LLManip::renderXYZ(const LLVector3 &vec)
 
         // window_center_x/y are in UI-scaled units (world rect / display_scale) while the ortho above
         // is in raw pixel units - the image draw below has no internal scale awareness of its own
-        // (LLUIImage::draw() -> dx_draw_scaled_image_with_border(), verified no scale factor applied),
+        // (DXUIImage::draw() -> dx_draw_scaled_image_with_border(), verified no scale factor applied),
         // so it needs this matrix scalef() to convert its logical coordinates to raw pixels.
         const LLVector2& display_scale = gViewerWindow->getDisplayScale();
         gDX.pushMatrix();
@@ -486,7 +483,7 @@ void LLManip::renderXYZ(const LLVector3 &vec)
             LLColor4(0.f, 0.f, 0.f, 0.7f) );
 
         // S24: pop the scalef() here, BEFORE the font->render() calls below - unlike the image draw,
-        // LLFontDX::render() already multiplies every incoming x/y by its own internal sScaleX/sScaleY
+        // DXFont::render() already multiplies every incoming x/y by its own internal sScaleX/sScaleY
         // (llfontgl.cpp, set from this exact same mDisplayScale in LLViewerWindow::calcDisplayScale()/
         // initFonts()). Leaving the six render() calls inside this matrix too was applying the scale
         // factor TWICE to the text alone - invisible at exactly 100% (1.0*1.0 == 1.0), but growing
@@ -496,7 +493,7 @@ void LLManip::renderXYZ(const LLVector3 &vec)
         gDXUIBatch.flushPending();
         gDX.popMatrix();
 
-        LLFontDX* font = LLFontDX::getFontSansSerif();
+        DXFont* font = DXFont::getFontSansSerif();
         LLLocale locale(LLLocale::USER_LOCALE);
         DXDepthTest gls_depth(false);
 
@@ -504,45 +501,45 @@ void LLManip::renderXYZ(const LLVector3 &vec)
         F32 right_x;
         feedback_string = llformat("X: %.3f", vec.mV[VX]);
         font->render(utf8str_to_wstring(feedback_string), 0, window_center_x - 102.f + 1.f, (F32)(window_center_y + vertical_offset) - 2.f, LLColor4::black,
-            LLFontDX::LEFT, LLFontDX::BASELINE,
-            LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, 1000, &right_x);
+            DXFont::LEFT, DXFont::BASELINE,
+            DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, 1000, &right_x);
 
         feedback_string = llformat("Y: %.3f", vec.mV[VY]);
         font->render(utf8str_to_wstring(feedback_string), 0, window_center_x - 27.f + 1.f, (F32)(window_center_y + vertical_offset) - 2.f, LLColor4::black,
-            LLFontDX::LEFT, LLFontDX::BASELINE,
-            LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, 1000, &right_x);
+            DXFont::LEFT, DXFont::BASELINE,
+            DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, 1000, &right_x);
 
         feedback_string = llformat("Z: %.3f", vec.mV[VZ]);
         font->render(utf8str_to_wstring(feedback_string), 0, window_center_x + 48.f + 1.f, (F32)(window_center_y + vertical_offset) - 2.f, LLColor4::black,
-            LLFontDX::LEFT, LLFontDX::BASELINE,
-            LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, 1000, &right_x);
+            DXFont::LEFT, DXFont::BASELINE,
+            DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, 1000, &right_x);
 
         // render text on top
         feedback_string = llformat("X: %.3f", vec.mV[VX]);
         font->render(utf8str_to_wstring(feedback_string), 0, window_center_x - 102.f, (F32)(window_center_y + vertical_offset), LLColor4(1.f, 0.5f, 0.5f, 1.f),
-            LLFontDX::LEFT, LLFontDX::BASELINE,
-            LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, 1000, &right_x);
+            DXFont::LEFT, DXFont::BASELINE,
+            DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, 1000, &right_x);
 
         feedback_string = llformat("Y: %.3f", vec.mV[VY]);
         font->render(utf8str_to_wstring(feedback_string), 0, window_center_x - 27.f, (F32)(window_center_y + vertical_offset), LLColor4(0.5f, 1.f, 0.5f, 1.f),
-            LLFontDX::LEFT, LLFontDX::BASELINE,
-            LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, 1000, &right_x);
+            DXFont::LEFT, DXFont::BASELINE,
+            DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, 1000, &right_x);
 
         feedback_string = llformat("Z: %.3f", vec.mV[VZ]);
         font->render(utf8str_to_wstring(feedback_string), 0, window_center_x + 48.f, (F32)(window_center_y + vertical_offset), LLColor4(0.5f, 0.5f, 1.f, 1.f),
-            LLFontDX::LEFT, LLFontDX::BASELINE,
-            LLFontDX::NORMAL, LLFontDX::NO_SHADOW, S32_MAX, 1000, &right_x);
+            DXFont::LEFT, DXFont::BASELINE,
+            DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, 1000, &right_x);
 
         // Flush the 2D-space batch (image + all 6 text draws) now, while the 2D ortho matrix is still
         // current. Flushing after the matrix pops below would draw this content through whatever
         // matrix comes next instead.
         gDXUIBatch.flushPending();
     }
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.popMatrix();
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
 
     // hud_render_text() (llhudrender.cpp) computes screen position via glm::project() against the
     // separate CPU-side gDXModelView/gDXProjection cache (set_current_modelview/projection()), not
@@ -559,10 +556,10 @@ void LLManip::renderXYZ(const LLVector3 &vec)
 
 void LLManip::renderTickText(const LLVector3& pos, const std::string& text, const LLColor4 &color)
 {
-    const LLFontDX* big_fontp = LLFontDX::getFontSansSerif();
+    const DXFont* big_fontp = DXFont::getFontSansSerif();
 
     bool hud_selection = mObjectSelection->getSelectType() == SELECT_TYPE_HUD;
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     LLVector3 render_pos = pos;
     if (hud_selection)
@@ -578,9 +575,9 @@ void LLManip::renderTickText(const LLVector3& pos, const std::string& text, cons
     LLColor4 shadow_color = LLColor4::black;
     shadow_color.mV[VALPHA] = color.mV[VALPHA] * 0.5f;
     gViewerWindow->setup3DViewport(1, -1);
-    hud_render_utf8text(text, render_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,  -0.5f * big_fontp->getWidthF32(text), 3.f, shadow_color, mObjectSelection->getSelectType() == SELECT_TYPE_HUD);
+    hud_render_utf8text(text, render_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW,  -0.5f * big_fontp->getWidthF32(text), 3.f, shadow_color, mObjectSelection->getSelectType() == SELECT_TYPE_HUD);
     gViewerWindow->setup3DViewport();
-    hud_render_utf8text(text, render_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, -0.5f * big_fontp->getWidthF32(text), 3.f, color, mObjectSelection->getSelectType() == SELECT_TYPE_HUD);
+    hud_render_utf8text(text, render_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW, -0.5f * big_fontp->getWidthF32(text), 3.f, color, mObjectSelection->getSelectType() == SELECT_TYPE_HUD);
 
     gDX.popMatrix();
 }
@@ -589,8 +586,8 @@ void LLManip::renderTickValue(const LLVector3& pos, F32 value, const std::string
 {
     LLLocale locale(LLLocale::USER_LOCALE);
 
-    const LLFontDX* big_fontp = LLFontDX::getFontSansSerif();
-    const LLFontDX* small_fontp = LLFontDX::getFontSansSerifSmall();
+    const DXFont* big_fontp = DXFont::getFontSansSerif();
+    const DXFont* small_fontp = DXFont::getFontSansSerifSmall();
 
     std::string val_string;
     std::string fraction_string;
@@ -620,7 +617,7 @@ void LLManip::renderTickValue(const LLVector3& pos, F32 value, const std::string
     }
 
     bool hud_selection = mObjectSelection->getSelectType() == SELECT_TYPE_HUD;
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     {
         LLVector3 render_pos = pos;
@@ -640,12 +637,12 @@ void LLManip::renderTickValue(const LLVector3& pos, F32 value, const std::string
         {
             fraction_string = llformat("%c%02d%s", LLResMgr::getInstance()->getDecimalPoint(), fractional_portion, suffix.c_str());
 
-            hud_render_utf8text(val_string, render_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::DROP_SHADOW, -1.f * big_fontp->getWidthF32(val_string), 3.f, color, hud_selection);
-            hud_render_utf8text(fraction_string, render_pos, *small_fontp, LLFontDX::NORMAL, LLFontDX::DROP_SHADOW, 1.f, 3.f, color, hud_selection);
+            hud_render_utf8text(val_string, render_pos, *big_fontp, DXFont::NORMAL, DXFont::DROP_SHADOW, -1.f * big_fontp->getWidthF32(val_string), 3.f, color, hud_selection);
+            hud_render_utf8text(fraction_string, render_pos, *small_fontp, DXFont::NORMAL, DXFont::DROP_SHADOW, 1.f, 3.f, color, hud_selection);
         }
         else
         {
-            hud_render_utf8text(val_string, render_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::DROP_SHADOW, -0.5f * big_fontp->getWidthF32(val_string), 3.f, color, hud_selection);
+            hud_render_utf8text(val_string, render_pos, *big_fontp, DXFont::NORMAL, DXFont::DROP_SHADOW, -0.5f * big_fontp->getWidthF32(val_string), 3.f, color, hud_selection);
         }
     }
     gDX.popMatrix();

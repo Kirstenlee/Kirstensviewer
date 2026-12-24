@@ -26,7 +26,7 @@
  * $/LicenseInfo$
  */
 
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "llvolumeoctree.h"
 #include "boost/json.hpp"
 
@@ -71,17 +71,17 @@ namespace LL
 
             S32 mMaterial = -1;
             Mode mMode = Mode::TRIANGLES; // default to triangles
-            LLRender::eGeomModes mGLMode = LLRender::TRIANGLES; // for use with LLRender
+            DXRender::eGeomModes mGLMode = DXRender::TRIANGLES; // for use with DXRender
             S32 mIndices = -1;
 
-            // shader variant according to LLHLSLShader::GLTFVariant flags
+            // shader variant according to DXShaderProgram::GLTFVariant flags
             U8 mShaderVariant = 0;
 
             // vertex attribute mask
             U32 mAttributeMask = 0;
 
             // backpointer to vertex buffer (owned by Asset)
-            LLPointer<LLVertexBuffer> mVertexBuffer;
+            LLPointer<DXVertexBuffer> mVertexBuffer;
             U32 mVertexOffset = 0;
             U32 mIndexOffset = 0;
 
@@ -112,7 +112,7 @@ namespace LL
             // upload geometry to given vertex buffer
             // asserts that buffer is bound
             // asserts that buffer is valid for this primitive
-            void upload(LLVertexBuffer* buffer);
+            void upload(DXVertexBuffer* buffer);
         };
     }
 }

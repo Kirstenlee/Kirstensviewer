@@ -27,11 +27,10 @@
 #include "llviewerprecompiledheaders.h"
 #include "llvieweroctree.h"
 #include "llviewerregion.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewercontrol.h"
 #include "llappviewer.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llviewershadermgr.h"
 #include "dxdrawpoolwater.h"
 
@@ -41,7 +40,6 @@
 //static variables definitions
 //-----------------------------------------------------------------------------------
 U32 LLViewerOctreeEntryData::sCurVisible = 10; //reserve the low numbers for special use.
-bool LLViewerOctreeDebug::sInDebug = false;
 
 static LLTrace::CountStatHandle<S32> sOcclusionQueries("occlusion_queries", "Number of occlusion queries executed"),
                                      sNumObjectsOccluded("occluded_objects", "Count of objects being occluded by a query"),
@@ -106,9 +104,9 @@ U8* get_box_fan_indices_ptr(LLCamera* camera, const LLVector4a& center)
 }
 
 //create a vertex buffer for efficiently rendering cubes
-LLVertexBuffer* ll_create_cube_vb(U32 type_mask)
+DXVertexBuffer* ll_create_cube_vb(U32 type_mask)
 {
-    LLVertexBuffer* ret = new LLVertexBuffer(type_mask);
+    DXVertexBuffer* ret = new DXVertexBuffer(type_mask);
 
     ret->allocateBuffer(8, 64);
 
@@ -158,14 +156,14 @@ namespace
         { 0,6,4, 0,4,5, 0,5,1, 0,1,3, 0,3,2, 0,2,6 }, // 111
     };
 
-    LLPointer<LLVertexBuffer> sDXOcclusionBoxVB;
+    LLPointer<DXVertexBuffer> sDXOcclusionBoxVB;
 }
 
-LLVertexBuffer* dx_get_occlusion_box_vb()
+DXVertexBuffer* dx_get_occlusion_box_vb()
 {
     if (sDXOcclusionBoxVB.isNull())
     {
-        sDXOcclusionBoxVB = new LLVertexBuffer(LLVertexBuffer::MAP_VERTEX);
+        sDXOcclusionBoxVB = new DXVertexBuffer(DXVertexBuffer::MAP_VERTEX);
         sDXOcclusionBoxVB->allocateBuffer(8 * 18, 0);
         LLStrider<LLVector3> pos;
         sDXOcclusionBoxVB->getVertexStrider(pos);
@@ -862,7 +860,7 @@ U32 LLOcclusionCullingGroup::getNewOcclusionQueryObjectName()
     return DXOcclusionQuery::acquire();
 }
 
-void LLOcclusionCullingGroup::releaseOcclusionQueryObjectName(GLuint name)
+void LLOcclusionCullingGroup::releaseOcclusionQueryObjectName(U32 name)
 {
     DXOcclusionQuery::release(name);
 }
@@ -1178,7 +1176,7 @@ void LLOcclusionCullingGroup::checkOcclusion()
             // resolves a few frames later instead of stalling the thread.
             if (available)
             {
-                const GLuint query_result = (GLuint)llmin(samples, (unsigned long long)0xFFFFFFFFu);    // # samples drawn
+                const U32 query_result = (U32)llmin(samples, (unsigned long long)0xFFFFFFFFu);    // # samples drawn
 #if LL_TRACK_PENDING_OCCLUSION_QUERIES
                 sPendingQueries.erase(mOcclusionQuery[LLViewerCamera::sCurCameraID]);
 #endif
@@ -1266,11 +1264,11 @@ void LLOcclusionCullingGroup::doOcclusion(LLCamera* camera, const LLVector4a* sh
                             DXOcclusionQuery::beginQuery(mOcclusionQuery[LLViewerCamera::sCurCameraID]);
                         }
 
-                        LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+                        DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
                         llassert(shader);
 
-                        shader->uniform3fv(LLShaderMgr::BOX_CENTER, 1, bounds[0].getF32ptr());
-                        shader->uniform3f(LLShaderMgr::BOX_SIZE, bounds[1][0]+SG_OCCLUSION_FUDGE,
+                        shader->uniform3fv(DXShaderLibrary::BOX_CENTER, 1, bounds[0].getF32ptr());
+                        shader->uniform3f(DXShaderLibrary::BOX_SIZE, bounds[1][0]+SG_OCCLUSION_FUDGE,
                                                                  bounds[1][1]+SG_OCCLUSION_FUDGE,
                                                                  bounds[1][2]+OCCLUSION_FUDGE_Z);
 
@@ -1278,27 +1276,27 @@ void LLOcclusionCullingGroup::doOcclusion(LLCamera* camera, const LLVector4a* sh
                         if (!use_depth_clamp && mSpatialPartition->mDrawableType == LLPipeline::RENDER_TYPE_VOIDWATER)
                         {
 
-                            LLGLSquashToFarClip squash;
+                            DXSquashToFarClip squash;
                             if (camera->getOrigin().isExactlyZero())
                             { //origin is invalid, draw entire box
-                                dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, 0, 18);
-                                dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, b111*18, 18);
+                                dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, 0, 18);
+                                dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, b111*18, 18);
                             }
                             else
                             {
-                                dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, get_box_triangle_offset(camera, bounds[0]), 18);
+                                dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, get_box_triangle_offset(camera, bounds[0]), 18);
                             }
                         }
                         else
                         {
                             if (camera->getOrigin().isExactlyZero())
                             { //origin is invalid, draw entire box
-                                dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, 0, 18);
-                                dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, b111*18, 18);
+                                dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, 0, 18);
+                                dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, b111*18, 18);
                             }
                             else
                             {
-                                dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, get_box_triangle_offset(camera, bounds[0]), 18);
+                                dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, get_box_triangle_offset(camera, bounds[0]), 18);
                             }
                         }
 
@@ -1529,18 +1527,4 @@ void LLViewerOctreeCull::visit(const OctreeNode* branch)
     }
 }
 
-//--------------------------------------------------------------
-//class LLViewerOctreeDebug
-//virtual
-void LLViewerOctreeDebug::visit(const OctreeNode* branch)
-{
-
-    LLViewerOctreeGroup* group = (LLViewerOctreeGroup*) branch->getListener(0);
-    processGroup(group);
-}
-
-//virtual
-void LLViewerOctreeDebug::processGroup(LLViewerOctreeGroup* group)
-{
-}
 //--------------------------------------------------------------

@@ -71,7 +71,7 @@
    name="prefs_search"
    top="26"
    use_bg_color="true"
-   bg_color="0.043 0.071 0.110 1"
+   bg_color="UiFieldBg"
    text_color="0.91 0.93 0.97 1"
    cursor_color="0.21 0.82 1 1"
    width="240" />
@@ -85,7 +85,7 @@
    name="prefs_value"
    top="200"
    use_bg_color="true"
-   bg_color="0.043 0.071 0.110 1"
+   bg_color="UiFieldBg"
    text_color="0.91 0.93 0.97 1"
    cursor_color="0.21 0.82 1 1"
    visible="false"

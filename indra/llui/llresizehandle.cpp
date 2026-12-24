@@ -28,6 +28,8 @@
 
 #include "llresizehandle.h"
 
+#include "kvframe.h"
+
 #include "llfocusmgr.h"
 #include "llmath.h"
 #include "llui.h"
@@ -359,7 +361,8 @@ bool LLResizeHandle::handleHover(S32 x, S32 y, MASK mask)
 // assumes GL state is set for 2D
 void LLResizeHandle::draw()
 {
-	if( mImage.notNull() && getVisible() && (RIGHT_BOTTOM == mCorner) ) 
+	// [S24] a framed floater draws its own grip, shaped to its corner
+	if( mImage.notNull() && getVisible() && (RIGHT_BOTTOM == mCorner) && getParent() != kvframe::current().floater )
 	{
 		mImage->draw(0, 0);
 	}

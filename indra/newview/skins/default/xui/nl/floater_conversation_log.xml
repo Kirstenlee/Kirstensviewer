@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floater_conversation_log" title="GESPREKSLOGBOEK"><panel name="buttons_panel"><filter_editor name="people_filter_input" label="Mensen filteren" /><menu_button name="conversation_view_btn" tool_tip="Opties voor weergave/sortering" /><menu_button name="conversations_gear_btn" tool_tip="Acties voor geselecteerde persoon of groep" /></panel></floater>

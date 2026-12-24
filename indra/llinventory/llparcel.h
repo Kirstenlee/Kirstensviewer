@@ -339,7 +339,6 @@ public:
 	// Extend AABB to include rectangle from min to max.
 	void extendAABB(const LLVector3& box_min, const LLVector3& box_max);
 
-	void dump();
 
 	// Scans the pass list and removes any items with an expiration
 	// time earlier than "now".

@@ -299,7 +299,7 @@
                                  bottom="-1" />
                                 <panel
                                  background_visible="true"
-                                 bg_alpha_color="DkGray2"
+                                 bg_alpha_color="UiSurfaceAlt"
                                  name="chat_service_loading"
                                  follows="top|right"
                                  height="24"
@@ -410,7 +410,7 @@
                          height="20"    
                          is_expandable="true"
                          text_tentative_color="TextFgTentativeColor"
-                         bg_writeable_color="Black_50"
+                         bg_writeable_color="UiBackdropSoft"
                          name="chat_editor"
                          max_length="1023"
                          spellcheck="true"

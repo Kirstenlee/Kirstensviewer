@@ -30,7 +30,7 @@
 
 #include "llclassifiedflags.h"
 
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "message.h"
 #include "llqueryflags.h"
 

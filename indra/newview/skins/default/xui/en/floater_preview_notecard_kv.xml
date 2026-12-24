@@ -74,7 +74,7 @@
      label="Delete"
      layout="topleft"
      left="0"
-     name="Delete"
+     name="Delete" role="danger"
      top="0"
      visible="false"
      width="20" />
@@ -89,7 +89,7 @@
      layout="topleft"
      left="0"
      max_length_bytes="127"
-     bg_color="0.02 0.04 0.07 1"
+     bg_color="UiFieldBg"
      cursor_color="0.35 0.95 0.80 1"
      text_color="0.91 0.93 0.97 1"
      use_bg_color="true"

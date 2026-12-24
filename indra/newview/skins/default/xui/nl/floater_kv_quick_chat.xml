@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="kv_quick_chat" title="Q Chat"><line_editor name="chat_box" label="Typ om te chatten..." tool_tip="Druk op Enter om te zeggen, Ctrl+Enter om te roepen, ESC om te sluiten" /><button name="emoji_picker_btn" tool_tip="Emoji invoegen" /></floater>

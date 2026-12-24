@@ -238,7 +238,7 @@
       <text
        type="string"
        length="1"
-       text_color="EmphasisColor"
+       text_color="UiTextAccent"
        follows="top|left"
        halign="right"
        height="16"
@@ -252,7 +252,7 @@
       <text
        type="string"
        font="SansSerifSmall"
-       text_color="EmphasisColor"
+       text_color="UiTextAccent"
        length="1"
        follows="top|left"
        height="16"
@@ -308,7 +308,7 @@
       <text
        type="string"
        length="1"
-       text_color="LtGray_50"
+       text_color="UiTextFaint"
        follows="top|left"
        layout="topleft"
        halign="right"
@@ -322,7 +322,7 @@
       <text
        type="string"
        length="1"
-       text_color="LtGray_50"
+       text_color="UiTextFaint"
        follows="top|left"
        layout="topleft"
        halign="right"
@@ -372,7 +372,7 @@ purchase again.
        label="Buy L$ now"
        layout="topleft"
        left="151"
-       name="buy_btn"
+       name="buy_btn" role="caution"
        bottom_delta ="8"
        width="90"/>
       <button

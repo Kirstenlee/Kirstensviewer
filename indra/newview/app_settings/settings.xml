@@ -2011,28 +2011,6 @@
     <key>Value</key>
     <integer>1</integer>
   </map>
-  <key>CollectUIImageVertexBuffers</key>
-  <map>
-    <key>Comment</key>
-    <string>When enabled, images will cache vertex buffers and reuse them. When disabled, the general cache will be used with significant hash-lookup overhead, but vertices are regenerated each frame so they are always up to date. S24: defaults off - this cache causes a persistent hover-highlight flicker under DX_RENDER; the fallback path costs some hash-lookup overhead but is correct.</string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>ColorSettingsHideDefault</key>
-  <map>
-    <key>Comment</key>
-    <string>Show non-default settings only in Color Settings list</string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>ComplexityChangesPopUpDelay</key>
   <map>
     <key>Comment</key>
@@ -2583,17 +2561,6 @@
     <key>Value</key>
     <integer>0</integer>
   </map>
-  <key>DebugWindowProc</key>
-  <map>
-    <key>Comment</key>
-    <string>Log windows messages</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
 <key>DeepLTranslateAPIKey</key>
   <map>
       <key>Comment</key>
@@ -3120,7 +3087,7 @@
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>EventURL</key>
   <map>
@@ -5212,17 +5179,6 @@
     <key>Value</key>
     <real>0.79</real>
   </map>
-  <key>KVMediaTheme</key>
-  <map>
-    <key>Comment</key>
-    <string>KV Media Player: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>KVMediaCompact</key>
   <map>
     <key>Comment</key>
@@ -5289,17 +5245,6 @@
     <key>Value</key>
     <integer>-1</integer>
   </map>
-  <key>KVAboutTheme</key>
-  <map>
-    <key>Comment</key>
-    <string>About window: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>KVTweaksGroup</key>
   <map>
     <key>Comment</key>
@@ -5333,32 +5278,10 @@
     <key>Value</key>
     <boolean>0</boolean>
   </map>
-  <key>KVTweaksTheme</key>
-  <map>
-    <key>Comment</key>
-    <string>Tweaks window: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>KVGuidePage</key>
   <map>
     <key>Comment</key>
     <string>Engine Guide: the page shown (0 Home, 1 to 8 the groups of the Engine window, then Console, Troubleshooting, More Settings).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
-  <key>KVGuideTheme</key>
-  <map>
-    <key>Comment</key>
-    <string>Engine Guide: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -5718,27 +5641,148 @@
     <key>Value</key>
     <boolean>0</boolean>
   </map>
-  <key>KVPrefsTheme</key>
+    <key>KVEnvHideLibrary</key>
+    <map>
+      <key>Comment</key>
+      <string>Environment window: hide Library items</string>
+      <key>Persist</key>
+      <integer>1</integer>
+      <key>Type</key>
+      <string>Boolean</string>
+      <key>Value</key>
+      <integer>0</integer>
+    </map>
+    <key>KVEnvMineOnly</key>
+    <map>
+      <key>Comment</key>
+      <string>Environment window: list only items made by you</string>
+      <key>Persist</key>
+      <integer>1</integer>
+      <key>Type</key>
+      <string>Boolean</string>
+      <key>Value</key>
+      <integer>0</integer>
+    </map>
+  <key>KVFrameDesign</key>
   <map>
     <key>Comment</key>
-    <string>Preferences window: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <string>Window design of windows with no choice of their own (glass, cut, frameless, classic).</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
-    <string>S32</string>
+    <string>String</string>
     <key>Value</key>
-    <integer>0</integer>
+    <string>glass</string>
   </map>
-  <key>KVBenchTheme</key>
+  <key>KVFrameCorner</key>
   <map>
     <key>Comment</key>
-    <string>KV Bench: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <string>Corners of windows with no choice of their own (auto: as the window design has it).</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
-    <string>S32</string>
+    <string>String</string>
     <key>Value</key>
-    <integer>0</integer>
+    <string>auto</string>
+  </map>
+  <key>KVFrameShadow</key>
+  <map>
+    <key>Comment</key>
+    <string>Drop shadow of windows with no choice of their own (auto: as the window design has it).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>auto</string>
+  </map>
+  <key>KVFrameOutline</key>
+  <map>
+    <key>Comment</key>
+    <string>Outline of windows with no choice of their own (auto: as the window design has it).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>auto</string>
+  </map>
+  <key>KVFrameFocus</key>
+  <map>
+    <key>Comment</key>
+    <string>Focus highlight of windows with no choice of their own (auto: as the window design has it).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>auto</string>
+  </map>
+  <key>KVFrameTitle</key>
+  <map>
+    <key>Comment</key>
+    <string>Title bar of windows with no choice of their own (auto: as the window design has it).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>auto</string>
+  </map>
+  <key>KVFrameHeader</key>
+  <map>
+    <key>Comment</key>
+    <string>Title strip of windows with no choice of their own (auto: as the window design has it).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>auto</string>
+  </map>
+  <key>KVFrameOpacity</key>
+  <map>
+    <key>Comment</key>
+    <string>See-through of windows with no choice of their own (auto: as the window design has it).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>auto</string>
+  </map>
+  <key>KVFrameBlur</key>
+  <map>
+    <key>Comment</key>
+    <string>Frosted blur of windows with no choice of their own (auto: as the window design has it).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>auto</string>
+  </map>
+  <key>KVWindowFrames</key>
+  <map>
+    <key>Comment</key>
+    <string>Frame design chosen for single windows, keyed by window name; the KVFrame settings are the default.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>LLSD</string>
+    <key>Value</key>
+    <map />
+  </map>
+  <key>KVWindowThemes</key>
+  <map>
+    <key>Comment</key>
+    <string>DISP colourway of each window, keyed by window name (0 or missing is Auto, which follows the theme settings; 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>LLSD</string>
+    <key>Value</key>
+    <map />
   </map>
   <key>KVBenchCompact</key>
   <map>
@@ -5805,17 +5849,6 @@
     <string>Boolean</string>
     <key>Value</key>
     <boolean>0</boolean>
-  </map>
-  <key>KVClockTheme</key>
-  <map>
-    <key>Comment</key>
-    <string>KV World Clock: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>0</integer>
   </map>
   <key>KVClockLayoutV3</key>
   <map>
@@ -6125,17 +6158,6 @@
     <key>Value</key>
     <real>0.75</real>
   </map>
-  <key>KVRAMStatsTheme</key>
-  <map>
-    <key>Comment</key>
-    <string>RAM Cache Statistics: colour scheme chosen with the DISP button (0 Auto follows the skin's emphasis colour, 1 Amber, 2 Green, 3 Magenta, 4 Mono).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>KVRAMStatsCompact</key>
   <map>
     <key>Comment</key>
@@ -6239,6 +6261,17 @@
   <map>
     <key>Comment</key>
     <string>S24 top bar: 0 docked above the world, 1 floating glass over it, 2 pill that opens on hover</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVTopStyle</key>
+  <map>
+    <key>Comment</key>
+    <string>Top of screen. 0 - classic solid menu bar, 1 - living centre islands, 2 - cluster islands. Choosing islands turns the navigation bar into its pill; a docked navigation bar brings the classic bar back</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -6366,6 +6399,50 @@
     <string>Color4</string>
     <key>Value</key>
     <array><real>0.0431</real><real>0.0667</real><real>0.1137</real><real>1.0</real></array>
+  </map>
+  <key>KVThemeName</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: name of the theme last applied</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>S24 Reference</string>
+  </map>
+  <key>KVThemeLight</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: light theme (dark text on a light ground)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVThemeRoles</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: colour roles changed from the default</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>LLSD</string>
+    <key>Value</key>
+    <map />
+  </map>
+  <key>KVThemeColours</key>
+  <map>
+    <key>Comment</key>
+    <string>S24 theme: colors.xml names the theme overrides</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>LLSD</string>
+    <key>Value</key>
+    <map />
   </map>
   <key>KVThemeClassic</key>
   <map>
@@ -7115,17 +7192,6 @@
     <key>Value</key>
     <integer>1</integer>
   </map>
-  <key>LogMessages</key>
-  <map>
-    <key>Comment</key>
-    <string>Log network traffic</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>LogMetrics</key>
   <map>
     <key>Comment</key>
@@ -7195,7 +7261,7 @@
   <key>LoginBackdrop</key>
   <map>
     <key>Comment</key>
-    <string>S24 - Draw the animated night-sky backdrop behind the login panel. Off = the plain black login screen.</string>
+    <string>S24 - Draw the animated grid backdrop behind the login panel. Off = the plain black login screen.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -8545,17 +8611,6 @@
     <key>Value</key>
     <real>0.7</real>
   </map>
-  <key>MouseMoon</key>
-  <map>
-    <key>Comment</key>
-    <string></string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>MouseSensitivity</key>
   <map>
     <key>Comment</key>
@@ -8578,16 +8633,38 @@
     <key>Value</key>
     <integer>0</integer>
   </map>
-  <key>MouseSun</key>
+  <key>KVMenuTransparency</key>
   <map>
     <key>Comment</key>
-    <string></string>
+    <string>How see-through menus are, ring and list, 0 to 0.65; higher shows more of the world</string>
     <key>Persist</key>
-    <integer>0</integer>
+    <integer>1</integer>
     <key>Type</key>
-    <string>Boolean</string>
+    <string>F32</string>
     <key>Value</key>
-    <integer>0</integer>
+    <real>0.10</real>
+  </map>
+  <key>KVMenuStyle</key>
+  <map>
+    <key>Comment</key>
+    <string>Right-click menu in the world. 0 - classic drop-down, 1 - S24 glass rings, 2 - starship rings, 3 - cyber rings</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVButtonStyle</key>
+  <map>
+    <key>Comment</key>
+    <string>Shape of the S24 drawn buttons. 0 - classic skin images, 1 - pill, 2 - key, 3 - soft</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>1</integer>
   </map>
   <key>MouseWarpMode</key>
   <map>
@@ -10990,13 +11067,13 @@
   <key>RenderAlphaDepthWriteThreshold</key>
   <map>
     <key>Comment</key>
-    <string>Alpha faces at or above this alpha write depth, so what is behind them is hidden. 1.01 = off.</string>
+    <string>Alpha faces at or above this alpha write depth, so what is behind them is hidden. 1.01 = off (default). Lower values punch holes in foliage and hair, so it is not saved and returns to off at each login.</string>
     <key>Persist</key>
-    <integer>1</integer>
+    <integer>0</integer>
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>0.98</real>
+    <real>1.01</real>
   </map>
   <key>RenderAlphaFaceSortDistance</key>
   <map>
@@ -11145,6 +11222,17 @@
   <map>
     <key>Comment</key>
     <string>Use alpha masks where appropriate when not using the Advanced Lighting Model</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>RenderAlphaPickMask</key>
+  <map>
+    <key>Comment</key>
+    <string>Clicks and hover pass through the see-through parts of textures</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -11404,6 +11492,39 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>1</integer>
+  </map>
+  <key>KVGpuJ2KInFlight</key>
+  <map>
+    <key>Comment</key>
+    <string>S24: how many JPEG 2000 textures the GPU decodes at the same time (1-4). Big textures that arrive while the GPU is full are decoded on the CPU. Needs KVGpuJ2KDecode.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>2</integer>
+  </map>
+  <key>KVGpuJ2KMinSize</key>
+  <map>
+    <key>Comment</key>
+    <string>S24: smallest texture decoded on the GPU, as a width and height in pixels (512, 1024 or 2048): a texture needs at least that many pixels in total as a square of that side. Needs KVGpuJ2KDecode.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>1024</integer>
+  </map>
+  <key>KVGpuJ2KDecode</key>
+  <map>
+    <key>Comment</key>
+    <string>S24: EXPERIMENTAL - decode JPEG 2000 textures (512x512 and larger, 3 or 4 channels) on the GPU with OpenCL instead of the CPU. Falls back to the CPU on any problem. No restart needed.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
   </map>
   <key>RenderCompressTextures</key>
   <map>
@@ -11877,17 +11998,6 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>0</integer>
-  </map>
-  <key>RenderFogRatio</key>
-  <map>
-    <key>Comment</key>
-    <string>DEPRECATED - Distance from camera where fog reaches maximum density (fraction or multiple of far clip distance)</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>4.0</real>
   </map>
   <key>RenderGamma</key>
   <map>
@@ -13187,6 +13297,127 @@
     <key>Value</key>
     <real>500.0</real>
   </map>
+  <key>RenderSSRBrightness</key>
+  <map>
+    <key>Comment</key>
+    <string>Brightness boost on screen-space reflection hits.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.8</real>
+  </map>
+  <key>RenderSSREdgeHold</key>
+  <map>
+    <key>Comment</key>
+    <string>Screen-edge fade sharpness. Higher keeps reflections solid closer to the screen edge.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>16.0</real>
+  </map>
+  <key>RenderSSRGrazingHold</key>
+  <map>
+    <key>Comment</key>
+    <string>Glancing-angle fade sharpness. Higher keeps reflections solid at glancing angles.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>5.5</real>
+  </map>
+  <key>RenderSSRHighlightPop</key>
+  <map>
+    <key>Comment</key>
+    <string>Extra lift for bright light sources (lamps, screens, windows) in reflections.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.5</real>
+  </map>
+  <key>RenderSSRMarchBlend</key>
+  <map>
+    <key>Comment</key>
+    <string>March step where reflection hits start to fade out. 128 never fades.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>15.0</real>
+  </map>
+  <key>RenderSSRMarchSoftness</key>
+  <map>
+    <key>Comment</key>
+    <string>Width of the march-step fade, in steps. 0 is a hard cut.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>45.0</real>
+  </map>
+  <key>RenderSSRDissolveStart</key>
+  <map>
+    <key>Comment</key>
+    <string>March step where the distance dissolve begins.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>5.0</real>
+  </map>
+  <key>RenderSSRDissolveRange</key>
+  <map>
+    <key>Comment</key>
+    <string>Steps over which the dissolve ramps to full strength.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>20.0</real>
+  </map>
+  <key>RenderSSRDissolveGap</key>
+  <map>
+    <key>Comment</key>
+    <string>Extra depth allowance behind the ray for smoothly continuous surfaces as the dissolve ramps in. 0 is off.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.0</real>
+  </map>
+  <key>RenderSSRDissolveBlur</key>
+  <map>
+    <key>Comment</key>
+    <string>Extra blur at full dissolve. 0 is off.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.2</real>
+  </map>
+  <key>RenderSSRNeighbourFill</key>
+  <map>
+    <key>Comment</key>
+    <string>Pixel offset of the neighbour asked what it hits where a ray misses behind a flat surface, then the ray is retried. 0 is off.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>5.0</real>
+  </map>
   <key>RenderSSRMissFill</key>
   <map>
     <key>Comment</key>
@@ -13209,6 +13440,50 @@
     <key>Value</key>
     <integer>0</integer>
   </map>
+  <key>RenderSSRReach</key>
+  <map>
+    <key>Comment</key>
+    <string>Maximum distance in metres a screen-space reflection ray travels; beyond it the reflection probe shows instead.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>30.0</real>
+  </map>
+  <key>RenderSSRReachFade</key>
+  <map>
+    <key>Comment</key>
+    <string>Curve of the blend toward the probe reflection near the reach limit. Higher keeps SSR solid longer, then hands over faster.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>2.0</real>
+  </map>
+  <key>RenderSSRRoughnessBlur</key>
+  <map>
+    <key>Comment</key>
+    <string>Blur multiplier for rough surfaces only; mirrors stay sharp. 0 keeps every reflection sharp.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.4</real>
+  </map>
+  <key>RenderSSRSaturation</key>
+  <map>
+    <key>Comment</key>
+    <string>Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.2</real>
+  </map>
   <key>RenderSSRTemporal</key>
   <map>
     <key>Comment</key>
@@ -13219,6 +13494,17 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>1</integer>
+  </map>
+  <key>RenderSSRThickness</key>
+  <map>
+    <key>Comment</key>
+    <string>Slope allowance for continuous surfaces. Higher closes gaps on slanted surfaces; too high smears edges.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>8.0</real>
   </map>
   <key>RenderScalePercent</key>
   <map>
@@ -13242,43 +13528,10 @@
     <key>Value</key>
     <boolean>0</boolean>
   </map>
-  <key>RenderScreenSpaceReflectionAdaptiveStepMultiplier</key>
-  <map>
-    <key>Comment</key>
-    <string>Multiplier to scale adaptive stepping.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>1.6</real>
-  </map>
   <key>RenderScreenSpaceReflectionDepthRejectBias</key>
   <map>
     <key>Comment</key>
-    <string>Bias against the depth buffer before rejecting a sample.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.001</real>
-  </map>
-  <key>RenderScreenSpaceReflectionDistanceBias</key>
-  <map>
-    <key>Comment</key>
-    <string>Distance bias to apply when rejecting a potential sample.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.015</real>
-  </map>
-  <key>RenderScreenSpaceReflectionGlossThreshold</key>
-  <map>
-    <key>Comment</key>
-    <string>Minimum glossiness (1-roughness) a surface needs before Screen-Space Reflections engage. Defaults to 0 (no artificial gate) - SSR's own internal vignette falloff already fades it to zero below ~0.57, so that natural falloff is the only real limiter; a separate hard cutoff on top of it was blocking materials (e.g. PBR alpha-blend/glass, which caps at 0.7 due to a separate roughness floor) that should otherwise be able to use SSR.</string>
+    <string>Skips reflection rays that start closer to the camera than this distance, in metres.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13286,38 +13539,38 @@
     <key>Value</key>
     <real>0.0</real>
   </map>
-  <key>RenderScreenSpaceReflectionGlossySamples</key>
+  <key>RenderScreenSpaceReflectionDistanceBias</key>
   <map>
     <key>Comment</key>
-    <string>Maximum number of samples to apply for glossy SSR.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>4</integer>
-  </map>
-  <key>RenderScreenSpaceReflectionIterations</key>
-  <map>
-    <key>Comment</key>
-    <string>Number of times the ray march algorithm runs to find a potential hit.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>S32</string>
-    <key>Value</key>
-    <integer>25</integer>
-  </map>
-  <key>RenderScreenSpaceReflectionRayStep</key>
-  <map>
-    <key>Comment</key>
-    <string>How big the step is between each run.</string>
+    <string>How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
     <string>F32</string>
     <key>Value</key>
-    <real>0.1</real>
+    <real>0.0</real>
+  </map>
+  <key>RenderScreenSpaceReflectionGlossThreshold</key>
+  <map>
+    <key>Comment</key>
+    <string>Glossiness (1-roughness) at which Screen-Space Reflections reach full strength; never below 0.70. They fade out over the 0.15 of glossiness beneath it. Separate from the reflection probe gate on the Materials tab.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.0</real>
+  </map>
+  <key>RenderScreenSpaceReflectionIterations</key>
+  <map>
+    <key>Comment</key>
+    <string>March depth in notches of 4 samples along the ray (0-128). The hardware tier caps the total.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>50</integer>
   </map>
   <key>RenderScreenSpaceReflections</key>
   <map>
@@ -13990,6 +14243,17 @@
     <key>Value</key>
     <real>0.5</real>
   </map>
+  <key>KVGrassHeightOffset</key>
+  <map>
+    <key>Comment</key>
+    <string>Raises (positive) or lowers (negative) all grass relative to the ground, in metres. Limited to -0.25 to 0.25.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.0</real>
+  </map>
   <key>RenderUIBuffer</key>
   <map>
     <key>Comment</key>
@@ -14022,39 +14286,6 @@
     <string>Boolean</string>
     <key>Value</key>
     <integer>0</integer>
-  </map>
-  <key>UIFloaterFadeInEnabled</key>
-  <map>
-    <key>Comment</key>
-    <string>S24 - Floaters fade in smoothly over UIFloaterFadeInTime seconds when they open, instead of appearing instantly.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>1</integer>
-  </map>
-  <key>UIFloaterFadeInTime</key>
-  <map>
-    <key>Comment</key>
-    <string>S24 - How long, in seconds, a floater takes to fade from transparent to fully visible when it opens. Only has an effect when UIFloaterFadeInEnabled is true.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.25</real>
-  </map>
-  <key>UIColorsSkin</key>
-  <map>
-    <key>Comment</key>
-    <string>S24 - The skin the saved UI color overrides were made under. When it differs from SkinCurrent at startup, the overrides are reset to the new skin's colors.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>String</string>
-    <key>Value</key>
-    <string></string>
   </map>
   <key>RenderUIHueShiftControls</key>
   <map>
@@ -14462,17 +14693,6 @@
     <string>S32</string>
     <key>Value</key>
     <integer>15</integer>
-  </map>
-  <key>RenderWaterSSRRayStep</key>
-  <map>
-    <key>Comment</key>
-    <string>Step size for water SSR ray marching. Larger values = longer reflection distance but lower accuracy.</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.15</real>
   </map>
   <key>RenderWaterShoreFadeDistance</key>
   <map>
@@ -15842,17 +16062,6 @@
     <key>Value</key>
     <real>0.300000011921</real>
   </map>
-  <key>SkyMoonDefaultPosition</key>
-  <map>
-    <key>Comment</key>
-    <string>Default position of sun in sky (direction in world coordinates)</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Vector3</string>
-    <key>Value</key>
-    <array><real>-1.0</real><real>0.0</real><real>-0.1</real></array>
-  </map>
   <key>SkyNightColorShift</key>
   <map>
     <key>Comment</key>
@@ -15863,17 +16072,6 @@
     <string>Color3</string>
     <key>Value</key>
     <array><real>0.67</real><real>0.67</real><real>1.0</real></array>
-  </map>
-  <key>SkySunDefaultPosition</key>
-  <map>
-    <key>Comment</key>
-    <string>Default position of sun in sky (direction in world coordinates)</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Vector3</string>
-    <key>Value</key>
-    <array><real>1.0</real><real>0.0</real><real>0.1</real></array>
   </map>
   <key>SmoothFlightAccelTime</key>
   <map>
@@ -18937,28 +19135,6 @@
     <string>F32</string>
     <key>Value</key>
     <real>0.02</real>
-  </map>
-  <key>WaterGLFogDepthFloor</key>
-  <map>
-    <key>Comment</key>
-    <string>Controls how dark water gl fog can get</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.25</real>
-  </map>
-  <key>WaterGLFogDepthScale</key>
-  <map>
-    <key>Comment</key>
-    <string>Controls how quickly gl fog gets dark under water</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>50.0</real>
   </map>
   <key>WearFolderLimit</key>
   <map>

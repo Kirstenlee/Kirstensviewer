@@ -27,7 +27,7 @@
 
 #include "kvsoundpreview.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llagent.h"
@@ -35,7 +35,7 @@
 #include "llavatarnamecache.h"
 #include "llclipboard.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llinventory.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
@@ -64,12 +64,12 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     enum HitKind { H_LOCAL = 1, H_WORLD, H_THEME, H_COPY };
     enum Mode { M_IDLE = -1, M_LOCAL = 0, M_WORLD = 1 };
@@ -165,7 +165,7 @@ S32 KVSoundView::desiredWidth()
 
 S32 KVSoundView::desiredHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->contentHeight();
 }
 
@@ -202,41 +202,47 @@ bool KVSoundView::Impl::playing(F64 len) const
 
 void KVSoundView::Impl::button(const LLRect& rc, const std::string& title, const std::string& sub, bool world, bool live, bool enabled, S32 kind)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLColor4 tint = world ? kWarn : colA;
     const bool hov = enabled && over(rc);
     const bool down = hov && lit(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : (live ? 0.26f : 0.16f)), mix(kGlass, tint, hov ? 0.20f : 0.08f));
-    outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov || live ? 1.f : 0.55f) : 0.2f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, tint, enabled, hov, down, live, world))
+    {
+        fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : (live ? 0.26f : 0.16f)), mix(kGlass, tint, hov ? 0.20f : 0.08f));
+        outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov || live ? 1.f : 0.55f) : 0.2f));
+    }
     const S32 x = rc.mLeft + 10;
-    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (world ? kWarn : kText) : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::BOTTOM);
+    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (world ? kWarn : kText) : kMute, DXFont::LEFT, DXFont::TOP);
+    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, DXFont::LEFT, DXFont::BOTTOM);
     if (enabled) { addHit(rc, kind); }
 }
 
 void KVSoundView::Impl::chip(const LLRect& rc, const std::string& label, bool filled)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, colA, true, hov, false, filled, false))
+    {
+        dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : kvpalette::veil(0.16f), false);
+    }
+    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // the bars follow the sound's own signature, taken from its asset id, and a clock; a picture, not a measurement
 void KVSoundView::Impl::drawScope(const LLRect& rc, const LLInventoryItem* it, F64 len)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rc, kvtheme::themed(LLColor4(0.008f, 0.020f, 0.035f, 1.f)), true);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+    dx_rect_2d(rc, kvpalette::veil(0.10f), false);
     for (int i = 1; i < 4; ++i)
     {
         const S32 gy = rc.mBottom + rc.getHeight() * i / 4;
-        dx_line_2d(rc.mLeft + 1, gy, rc.mRight - 1, gy, LLColor4(1.f, 1.f, 1.f, 0.05f));
+        dx_line_2d(rc.mLeft + 1, gy, rc.mRight - 1, gy, kvpalette::veil(0.05f));
     }
 
     const bool on = playing(len);
@@ -266,30 +272,30 @@ void KVSoundView::Impl::drawScope(const LLRect& rc, const LLInventoryItem* it, F
         }
         const F32 hgt = std::max(2.f, amp * full);
         const F32 x0 = (F32)rc.mLeft + inner + (F32)i * (bw + gap);
-        LLColor4 c = LLColor4(1.f, 1.f, 1.f, 0.12f);
+        LLColor4 c = kvpalette::veil(0.12f);
         if (on) { c = ((F32)i / (F32)kBars <= prog) ? (mode == M_WORLD ? kWarn : colA) : withAlpha(mode == M_WORLD ? kWarn : colA, 0.40f); }
         dx_rect_2d(LLRect((S32)x0, (S32)(base + hgt), (S32)(x0 + bw), (S32)base), c, true);
     }
 
     const bool live_mode = on && mode == M_WORLD;
     std::string state = on ? (live_mode ? kvtr("PLAYING - WORLD") : kvtr("PLAYING - LOCAL")) : (audioReady() ? kvtr("READY") : kvtr("UNAVAILABLE"));
-    addText(text, state, sm, rc.mLeft + 8, rc.mTop - 6, on ? (live_mode ? kWarn : colA) : kMute, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(text, state, sm, rc.mLeft + 8, rc.mTop - 6, on ? (live_mode ? kWarn : colA) : kMute, DXFont::LEFT, DXFont::TOP);
     if (on)
     {
-        addText(text, llformat("%.1f / %s s", std::min(elapsed, span), len > 0.0 ? llformat("%.1f", len).c_str() : "--"), sm, rc.mRight - 8, rc.mTop - 6, kText, LLFontDX::RIGHT, LLFontDX::TOP);
+        addText(text, llformat("%.1f / %s s", std::min(elapsed, span), len > 0.0 ? llformat("%.1f", len).c_str() : "--"), sm, rc.mRight - 8, rc.mTop - 6, kText, DXFont::RIGHT, DXFont::TOP);
     }
     else if (!audioReady())
     {
-        addText(text, kvtr("AUDIO ENGINE OFF"), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, kvtr("AUDIO ENGINE OFF"), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
 }
 
 void KVSoundView::Impl::row(S32 y, const std::string& key, const std::string& value, bool mono)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 mid = y - metaRow() / 2;
-    addText(text, fitText(sm, key, 58), sm, pad(), mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-    addText(text, fitText(sm, value, W - pad() * 2 - 150), sm, pad() + 62, mid, mono ? kDim : kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, fitText(sm, key, 58), sm, pad(), mid, kMute, DXFont::LEFT, DXFont::VCENTER);
+    addText(text, fitText(sm, value, W - pad() * 2 - 150), sm, pad() + 62, mid, mono ? kDim : kText, DXFont::LEFT, DXFont::VCENTER);
 }
 
 // the description box is a real text box, placed by the view
@@ -311,11 +317,11 @@ void KVSoundView::Impl::syncDescription(S32 top, S32 left, S32 right)
 void KVSoundView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* big = LLFontDX::getFontSansSerif();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* big = DXFont::getFontSansSerif();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -328,7 +334,7 @@ void KVSoundView::draw()
     if (m.mode != M_IDLE && !m.playing(len)) { m.mode = M_IDLE; }
     const bool on = m.mode != M_IDLE;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -338,7 +344,7 @@ void KVSoundView::draw()
     // ---- header: the S24 mark, the type chip, DISP ----
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("SOUND"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("SOUND")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         const S32 dw = sm->getWidth(disp) + 16;
         const LLRect dispRect(m.W - pad - dw, y - 2, m.W - pad, y - h + 2);
@@ -353,11 +359,11 @@ void KVSoundView::draw()
     {
         const S32 h = m.headRow();
         const std::string name = it ? it->getName() : kvtr("Sound");
-        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         y -= h + 8;
     }
     // ---- description ----
-    addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, DXFont::LEFT, DXFont::TOP);
     y -= m.lh + 3;
     m.syncDescription(y, pad, m.W - pad);
     y -= m.fieldHeight() + 8;
@@ -378,8 +384,8 @@ void KVSoundView::draw()
     }
 
     // ---- the details ----
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_line_2d(pad, y + 5, m.W - pad, y + 5, LLColor4(1.f, 1.f, 1.f, 0.10f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_line_2d(pad, y + 5, m.W - pad, y + 5, kvpalette::veil(0.10f));
     {
         const std::string lenText = len > 0.0 ? llformat("%.1f s", len) : kvtr("known after the first play");
         m.row(y, kvtr("LENGTH"), lenText, false);
@@ -415,10 +421,10 @@ void KVSoundView::draw()
             {
                 const S32 w = sm->getWidth(names[i]) + 12;
                 const LLRect pr(x, mid + m.lh / 2 + 2, x + w, mid - m.lh / 2 - 2);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.12f) : LLColor4(1.f, 1.f, 1.f, 0.03f), true);
-                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.5f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-                addText(m.text, names[i], sm, (pr.mLeft + pr.mRight) / 2, mid, can[i] ? kGood : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.12f) : kvpalette::veil(0.03f), true);
+                dx_rect_2d(pr, can[i] ? withAlpha(kGood, 0.5f) : kvpalette::veil(0.14f), false);
+                addText(m.text, names[i], sm, (pr.mLeft + pr.mRight) / 2, mid, can[i] ? kGood : kMute, DXFont::HCENTER, DXFont::VCENTER);
                 x += w + 4;
             }
         }
@@ -428,8 +434,8 @@ void KVSoundView::draw()
     // ---- state line ----
     {
         const S32 h = m.footHeight();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, y, m.W, y, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, y, m.W, y, kvpalette::veil(0.10f));
         std::string line;
         LLColor4 dot = kGood;
         if (!m.audioReady()) { line = kvtr("Audio engine is off. Turn sound on in Preferences."); dot = kBad; }
@@ -440,7 +446,7 @@ void KVSoundView::draw()
             line = (data && (data->hasDecodedData() || data->hasLocalData())) ? kvtr("Audio engine ready, sound cached") : kvtr("Audio engine ready, loads on first play");
         }
         fillCircle(pad + 4.f, (F32)(y - h / 2), 3.5f, dot);
-        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, y - h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, y - h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -459,7 +465,7 @@ void KVSoundView::Impl::press(const Hit& h)
     case H_LOCAL: if (fl) { fl->playLocal(); } break;
     case H_WORLD: if (fl) { fl->playWorld(); } break;
     case H_THEME:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_COPY:
         if (const LLInventoryItem* it = item())

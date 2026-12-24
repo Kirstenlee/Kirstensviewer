@@ -31,7 +31,7 @@
 
 // Library includes
 #include "v3math.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llui.h"
 
 // Viewer includes

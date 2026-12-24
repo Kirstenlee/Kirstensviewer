@@ -17,7 +17,7 @@
      length="1"
      follows="left|top|right"
      font="SansSerif"
-     text_color="White"
+     text_color="UiTextBright"
      height="16"
      layout="topleft"
      left="10"

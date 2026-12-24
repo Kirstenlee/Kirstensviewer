@@ -115,9 +115,9 @@ public:
 		Optional<ControlVisibility>		controls_visibility;
 		
 		// font params
-		Optional<const LLFontDX*>		font;
-		Optional<LLFontDX::HAlign>		font_halign;
-		Optional<LLFontDX::VAlign>		font_valign;
+		Optional<const DXFont*>		font;
+		Optional<DXFont::HAlign>		font_halign;
+		Optional<DXFont::VAlign>		font_valign;
 
 		// cruft from LLXMLNode implementation
 		Ignored							type,

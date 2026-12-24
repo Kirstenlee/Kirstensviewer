@@ -536,7 +536,7 @@ void LLTextBase::drawSelectionBackground()
         std::vector<LLRect> selection_rects = getSelectionRects();
 
         // Draw the selection box (we're using a box instead of reversing the colors on the selected text).
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const LLColor4& color = mSelectedBGColor;
         F32 alpha = hasFocus() ? FOCUSED_SELECTION_BG_ALPHA : UNFOCUSED_SELECTION_BG_ALPHA;
         alpha *= getDrawContext().mAlpha;
@@ -563,13 +563,13 @@ void LLTextBase::drawSelectionBackground()
                 S32 h_delta = 0;
                 switch (mVAlign)
                 {
-                case LLFontDX::TOP:
+                case DXFont::TOP:
                     v_delta = mVisibleTextRect.mTop - content_display_rect.mTop - mVPad;
                     break;
-                case LLFontDX::VCENTER:
+                case DXFont::VCENTER:
                     v_delta = (llmax(mVisibleTextRect.getHeight() - content_display_rect.mTop, -content_display_rect.mBottom) + (mVisibleTextRect.mBottom - content_display_rect.mBottom)) / 2;
                     break;
-                case LLFontDX::BOTTOM:
+                case DXFont::BOTTOM:
                     v_delta = mVisibleTextRect.mBottom - content_display_rect.mBottom;
                     break;
                 default:
@@ -577,13 +577,13 @@ void LLTextBase::drawSelectionBackground()
                 }
                 switch (mHAlign)
                 {
-                case LLFontDX::LEFT:
+                case DXFont::LEFT:
                     h_delta = mVisibleTextRect.mLeft - content_display_rect.mLeft + mHPad;
                     break;
-                case LLFontDX::HCENTER:
+                case DXFont::HCENTER:
                     h_delta = (llmax(mVisibleTextRect.getWidth() - content_display_rect.mLeft, -content_display_rect.mRight) + (mVisibleTextRect.mRight - content_display_rect.mRight)) / 2;
                     break;
-                case LLFontDX::RIGHT:
+                case DXFont::RIGHT:
                     h_delta = mVisibleTextRect.mRight - content_display_rect.mRight;
                     break;
                 default:
@@ -605,7 +605,7 @@ void LLTextBase::drawHighlightedBackground()
         if (highlight_rects.empty())
             return;
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         LLRect content_display_rect = getVisibleDocumentRect();
 
@@ -628,13 +628,13 @@ void LLTextBase::drawHighlightedBackground()
                 S32 h_delta = 0;
                 switch (mVAlign)
                 {
-                case LLFontDX::TOP:
+                case DXFont::TOP:
                     v_delta = mVisibleTextRect.mTop - content_display_rect.mTop - mVPad;
                     break;
-                case LLFontDX::VCENTER:
+                case DXFont::VCENTER:
                     v_delta = (llmax(mVisibleTextRect.getHeight() - content_display_rect.mTop, -content_display_rect.mBottom) + (mVisibleTextRect.mBottom - content_display_rect.mBottom)) / 2;
                     break;
-                case LLFontDX::BOTTOM:
+                case DXFont::BOTTOM:
                     v_delta = mVisibleTextRect.mBottom - content_display_rect.mBottom;
                     break;
                 default:
@@ -642,13 +642,13 @@ void LLTextBase::drawHighlightedBackground()
                 }
                 switch (mHAlign)
                 {
-                case LLFontDX::LEFT:
+                case DXFont::LEFT:
                     h_delta = mVisibleTextRect.mLeft - content_display_rect.mLeft + mHPad;
                     break;
-                case LLFontDX::HCENTER:
+                case DXFont::HCENTER:
                     h_delta = (llmax(mVisibleTextRect.getWidth() - content_display_rect.mLeft, -content_display_rect.mRight) + (mVisibleTextRect.mRight - content_display_rect.mRight)) / 2;
                     break;
-                case LLFontDX::RIGHT:
+                case DXFont::RIGHT:
                     h_delta = mVisibleTextRect.mRight - content_display_rect.mRight;
                     break;
                 default:
@@ -707,7 +707,7 @@ void LLTextBase::drawCursor()
                 cursor_rect.mRight = cursor_rect.mLeft + CURSOR_THICKNESS;
             }
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
             LLColor4 cursor_color = mCursorColor.get() % alpha;
             gDX.color4fv( cursor_color.mV );
@@ -716,14 +716,14 @@ void LLTextBase::drawCursor()
 
             if (LL_KIM_OVERWRITE == gKeyboard->getInsertMode() && !hasSelection() && text[mCursorPos] != '\n')
             {
-                const LLFontDX* fontp;
+                const DXFont* fontp;
                 const LLColor4& text_color = segmentp->getColor();
                 fontp = segmentp->getStyle()->getFont();
                 fontp->render(text, mCursorPos, cursor_rect,
                     LLColor4(1.f - text_color.mV[VRED], 1.f - text_color.mV[VGREEN], 1.f - text_color.mV[VBLUE], alpha),
-                    LLFontDX::LEFT, mTextVAlign,
-                    LLFontDX::NORMAL,
-                    LLFontDX::NO_SHADOW,
+                    DXFont::LEFT, mTextVAlign,
+                    DXFont::NORMAL,
+                    DXFont::NO_SHADOW,
                     1);
             }
 
@@ -1090,7 +1090,7 @@ S32 LLTextBase::insertStringNoUndo(S32 pos, const LLWString &wstr, LLTextBase::s
                 if (!emoji_style)
                 {
                     emoji_style = new LLStyle(getStyleParams());
-                    emoji_style->setFont(LLFontDX::getFontEmojiLarge());
+                    emoji_style->setFont(DXFont::getFontEmojiLarge());
                 }
 
                 S32 new_seg_start = pos + text_kitty;
@@ -1784,11 +1784,11 @@ S32 LLTextBase::getLeftOffset(S32 width)
 {
     switch (mHAlign)
     {
-    case LLFontDX::LEFT:
+    case DXFont::LEFT:
         return mHPad;
-    case LLFontDX::HCENTER:
+    case DXFont::HCENTER:
         return mHPad + llmax(0, (mVisibleTextRect.getWidth() - width - mHPad) / 2);
-    case LLFontDX::RIGHT:
+    case DXFont::RIGHT:
         {
             // Font's rendering rounds string size, if value gets rounded
             // down last symbol might not have enough space to render,
@@ -2393,7 +2393,7 @@ const std::string& LLTextBase::getText() const
 
 // IDEVO - icons can be UI image names or UUID sent from
 // server with avatar display name
-static LLUIImagePtr image_from_icon_name(const std::string& icon_name)
+static DXUIImagePtr image_from_icon_name(const std::string& icon_name)
 {
     if (LLUUID::validate(icon_name))
     {
@@ -2555,7 +2555,7 @@ bool LLTextBase::useLabel() const
     return !getLength() && !mLabel.empty() && !hasFocus();
 }
 
-void LLTextBase::setFont(const LLFontDX* font)
+void LLTextBase::setFont(const DXFont* font)
 {
     mFont = font;
     mStyleDirty = true;
@@ -2795,7 +2795,7 @@ void LLTextBase::replaceUrl(const std::string &url,
         // becomes available
         if (style->isImage() && style->getLinkHREF() == url)
         {
-            LLUIImagePtr image = image_from_icon_name( icon );
+            DXUIImagePtr image = image_from_icon_name( icon );
             if (image)
             {
                 LLStyle::Params icon_params;
@@ -3254,16 +3254,16 @@ void LLTextBase::updateRects()
 
         switch(mVAlign)
         {
-        case LLFontDX::TOP:
+        case DXFont::TOP:
             delta_pos = llmax(mVisibleTextRect.getHeight() - mTextBoundingRect.mTop, -mTextBoundingRect.mBottom);
             break;
-        case LLFontDX::VCENTER:
+        case DXFont::VCENTER:
             delta_pos = (llmax(mVisibleTextRect.getHeight() - mTextBoundingRect.mTop, -mTextBoundingRect.mBottom) + (mVisibleTextRect.mBottom - mTextBoundingRect.mBottom)) / 2;
             break;
-        case LLFontDX::BOTTOM:
+        case DXFont::BOTTOM:
             delta_pos = mVisibleTextRect.mBottom - mTextBoundingRect.mBottom;
             break;
-        case LLFontDX::BASELINE:
+        case DXFont::BASELINE:
             // do nothing
             break;
         }
@@ -3295,12 +3295,12 @@ void LLTextBase::updateRects()
         // push doc rect to top of text widget
         switch(mVAlign)
         {
-        case LLFontDX::TOP:
+        case DXFont::TOP:
             doc_rect.translate(0, mVisibleTextRect.getHeight() - doc_rect.mTop);
             break;
-        case LLFontDX::VCENTER:
+        case DXFont::VCENTER:
             doc_rect.translate(0, (mVisibleTextRect.getHeight() - doc_rect.mTop) / 2);
-        case LLFontDX::BOTTOM:
+        case DXFont::BOTTOM:
         default:
             break;
         }
@@ -3329,16 +3329,16 @@ void LLTextBase::updateRects()
 
         switch(mVAlign)
         {
-        case LLFontDX::TOP:
+        case DXFont::TOP:
             delta_pos = llmax(mVisibleTextRect.getHeight() - mTextBoundingRect.mTop, -mTextBoundingRect.mBottom);
             break;
-        case LLFontDX::VCENTER:
+        case DXFont::VCENTER:
             delta_pos = (llmax(mVisibleTextRect.getHeight() - mTextBoundingRect.mTop, -mTextBoundingRect.mBottom) + (mVisibleTextRect.mBottom - mTextBoundingRect.mBottom)) / 2;
             break;
-        case LLFontDX::BOTTOM:
+        case DXFont::BOTTOM:
             delta_pos = mVisibleTextRect.mBottom - mTextBoundingRect.mBottom;
             break;
-        case LLFontDX::BASELINE:
+        case DXFont::BASELINE:
             // do nothing
             break;
         }
@@ -3365,12 +3365,12 @@ void LLTextBase::updateRects()
         // push doc rect to top of text widget
         switch(mVAlign)
         {
-        case LLFontDX::TOP:
+        case DXFont::TOP:
             doc_rect.translate(0, mVisibleTextRect.getHeight() - doc_rect.mTop);
             break;
-        case LLFontDX::VCENTER:
+        case DXFont::VCENTER:
             doc_rect.translate(0, (mVisibleTextRect.getHeight() - doc_rect.mTop) / 2);
-        case LLFontDX::BOTTOM:
+        case DXFont::BOTTOM:
         default:
             break;
         }
@@ -3521,14 +3521,13 @@ F32 LLTextSegment::draw(S32 start, S32 end, S32 selection_start, S32 selection_e
 bool LLTextSegment::canEdit() const { return false; }
 void LLTextSegment::unlinkFromDocument(LLTextBase*) {}
 void LLTextSegment::linkToDocument(LLTextBase*) {}
-const LLUIColor& LLTextSegment::getColor() const { static const LLUIColor white = LLUIColorTable::instance().getColor("White", LLColor4::white); return white; }
+const LLUIColor& LLTextSegment::getColor() const { static const LLUIColor white = LLUIColorTable::instance().getColor("UiTextBright", LLColor4::white); return white; }
 //void LLTextSegment::setColor(const LLUIColor &color) {}
 LLStyleConstSP LLTextSegment::getStyle() const {static LLStyleConstSP sp(new LLStyle()); return sp; }
 void LLTextSegment::setStyle(LLStyleConstSP style) {}
 void LLTextSegment::setToken( LLKeywordToken* token ) {}
 LLKeywordToken* LLTextSegment::getToken() const { return NULL; }
 void LLTextSegment::setToolTip( const std::string &msg ) {}
-void LLTextSegment::dump() const {}
 bool LLTextSegment::handleMouseDown(S32 x, S32 y, MASK mask) { return false; }
 bool LLTextSegment::handleMouseUp(S32 x, S32 y, MASK mask) { return false; }
 bool LLTextSegment::handleMiddleMouseDown(S32 x, S32 y, MASK mask) { return false; }
@@ -3594,7 +3593,7 @@ void LLNormalTextSegment::refreshFromStyle()
         mPermitsEmoji = false;
     }
 
-    LLUIImagePtr image = mStyle->getImage();
+    DXUIImagePtr image = mStyle->getImage();
     if (image.notNull())
     {
         mImageLoadedConnection = image->addLoadedCallback(boost::bind(&LLTextBase::needsReflow, &mEditor, mStart));
@@ -3642,7 +3641,7 @@ F32 LLNormalTextSegment::drawClippedSegment(S32 seg_start, S32 seg_end, S32 sele
         mFontWidthBuffer.reset();
     }
 
-    const LLFontDX* font = mStyle->getFont();
+    const DXFont* font = mStyle->getFont();
     LLColor4 color = (mEditor.getReadOnly() ? mStyle->getReadOnlyColor() : mStyle->getColor())  % (alpha * mStyle->getAlpha());
     bool use_font_buffers = useFontBuffers();
 
@@ -3659,8 +3658,8 @@ F32 LLNormalTextSegment::drawClippedSegment(S32 seg_start, S32 seg_end, S32 sele
                 text, start,
                 rect,
                 color,
-                LLFontDX::LEFT, mEditor.mTextVAlign,
-                LLFontDX::NORMAL,
+                DXFont::LEFT, mEditor.mTextVAlign,
+                DXFont::NORMAL,
                 mStyle->getShadowType(),
                 length,
                 &right_x,
@@ -3678,8 +3677,8 @@ F32 LLNormalTextSegment::drawClippedSegment(S32 seg_start, S32 seg_end, S32 sele
                 text, start,
                 rect,
                 color,
-                LLFontDX::LEFT, mEditor.mTextVAlign,
-                LLFontDX::NORMAL,
+                DXFont::LEFT, mEditor.mTextVAlign,
+                DXFont::NORMAL,
                 mStyle->getShadowType(),
                 length,
                 &right_x,
@@ -3703,9 +3702,9 @@ F32 LLNormalTextSegment::drawClippedSegment(S32 seg_start, S32 seg_end, S32 sele
                 text, start,
                 rect,
                 mStyle->getSelectedColor().get(),
-                LLFontDX::LEFT, mEditor.mTextVAlign,
-                LLFontDX::NORMAL,
-                LLFontDX::NO_SHADOW,
+                DXFont::LEFT, mEditor.mTextVAlign,
+                DXFont::NORMAL,
+                DXFont::NO_SHADOW,
                 length,
                 &right_x,
                 mEditor.getUseEllipses(),
@@ -3717,9 +3716,9 @@ F32 LLNormalTextSegment::drawClippedSegment(S32 seg_start, S32 seg_end, S32 sele
                 text, start,
                 rect,
                 mStyle->getSelectedColor().get(),
-                LLFontDX::LEFT, mEditor.mTextVAlign,
-                LLFontDX::NORMAL,
-                LLFontDX::NO_SHADOW,
+                DXFont::LEFT, mEditor.mTextVAlign,
+                DXFont::NORMAL,
+                DXFont::NO_SHADOW,
                 length,
                 &right_x,
                 mEditor.getUseEllipses(),
@@ -3740,8 +3739,8 @@ F32 LLNormalTextSegment::drawClippedSegment(S32 seg_start, S32 seg_end, S32 sele
                 text, start,
                 rect,
                 color,
-                LLFontDX::LEFT, mEditor.mTextVAlign,
-                LLFontDX::NORMAL,
+                DXFont::LEFT, mEditor.mTextVAlign,
+                DXFont::NORMAL,
                 mStyle->getShadowType(),
                 length,
                 &right_x,
@@ -3754,8 +3753,8 @@ F32 LLNormalTextSegment::drawClippedSegment(S32 seg_start, S32 seg_end, S32 sele
                 text, start,
                 rect,
                 color,
-                LLFontDX::LEFT, mEditor.mTextVAlign,
-                LLFontDX::NORMAL,
+                DXFont::LEFT, mEditor.mTextVAlign,
+                DXFont::NORMAL,
                 mStyle->getShadowType(),
                 length,
                 &right_x,
@@ -3880,7 +3879,7 @@ bool LLNormalTextSegment::getDimensionsF32(S32 first_char, S32 num_chars, F32& w
         height = mFontHeight;
 
         const LLWString &text = getWText();
-            const LLFontDX* font = mStyle->getFont();
+            const DXFont* font = mStyle->getFont();
             width += mFontWidthBuffer.getWidth(font, text.c_str(), mStart + first_char, num_chars, true);
     }
     // if last character is a newline, then return true, forcing line break
@@ -3901,7 +3900,7 @@ S32 LLNormalTextSegment::getNumChars(S32 num_pixels, S32 segment_offset, S32 lin
 {
     const LLWString &text = getWText();
 
-    LLUIImagePtr image = mStyle->getImage();
+    DXUIImagePtr image = mStyle->getImage();
     if( image.notNull())
     {
         num_pixels = llmax(0, num_pixels - image->getWidth());
@@ -3914,9 +3913,9 @@ S32 LLNormalTextSegment::getNumChars(S32 num_pixels, S32 segment_offset, S32 lin
 
     // if no character yet displayed on this line, don't require word wrapping since
     // we can just move to the next line, otherwise insist on it so we make forward progress
-    LLFontDX::EWordWrapStyle word_wrap_style = (line_offset == 0)
-        ? LLFontDX::WORD_BOUNDARY_IF_POSSIBLE
-        : LLFontDX::ONLY_WORD_BOUNDARIES;
+    DXFont::EWordWrapStyle word_wrap_style = (line_offset == 0)
+        ? DXFont::WORD_BOUNDARY_IF_POSSIBLE
+        : DXFont::ONLY_WORD_BOUNDARIES;
 
 
     S32 offsetLength = static_cast<S32>(text.length()) - (segment_offset + mStart);
@@ -3968,16 +3967,7 @@ void LLNormalTextSegment::updateLayout(const class LLTextBase& editor)
     mFontWidthBuffer.reset();
 }
 
-void LLNormalTextSegment::dump() const
-{
-    LL_INFOS() << "Segment [" <<
-//          mColor.mV[VRED] << ", " <<
-//          mColor.mV[VGREEN] << ", " <<
-//          mColor.mV[VBLUE] << "]\t[" <<
-        mStart << ", " <<
-        getEnd() << "]" <<
-        LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 /*virtual*/
 const LLWString& LLNormalTextSegment::getWText()    const
@@ -4251,7 +4241,7 @@ bool LLImageTextSegment::getDimensionsF32(S32 first_char, S32 num_chars, F32& wi
     width = 0;
     height = mStyle->getFont()->getLineHeight();
 
-    LLUIImagePtr image = mStyle->getImage();
+    DXUIImagePtr image = mStyle->getImage();
     if( num_chars>0 && image.notNull())
     {
         width += image->getWidth() + IMAGE_HPAD;
@@ -4262,7 +4252,7 @@ bool LLImageTextSegment::getDimensionsF32(S32 first_char, S32 num_chars, F32& wi
 
 S32  LLImageTextSegment::getNumChars(S32 num_pixels, S32 segment_offset, S32 line_offset, S32 max_chars, S32 line_ind) const
 {
-    LLUIImagePtr image = mStyle->getImage();
+    DXUIImagePtr image = mStyle->getImage();
 
     if (image.isNull())
     {
@@ -4299,7 +4289,7 @@ F32 LLImageTextSegment::draw(S32 start, S32 end, S32 selection_start, S32 select
     if ( (start >= 0) && (end <= mEnd - mStart))
     {
         LLColor4 color = LLColor4::white % mEditor.getDrawContext().mAlpha;
-        LLUIImagePtr image = mStyle->getImage();
+        DXUIImagePtr image = mStyle->getImage();
         if (image.notNull())
         {
             S32 style_image_height = image->getHeight();

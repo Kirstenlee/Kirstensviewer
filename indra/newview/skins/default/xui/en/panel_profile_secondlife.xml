@@ -534,7 +534,7 @@ Account: [ACCTTYPE]
        bottom="-1"
        follows="all"
        layout="topleft"
-       bg_readonly_color="Black_50"
+       bg_readonly_color="UiBackdropSoft"
        border_visible="true"
        font="SansSerifSmall"
        h_pad="2"

@@ -51,7 +51,7 @@
                type="string"
                name="unsaved_changes"
                font.style="BOLD"
-               text_color="DrYellow"
+               text_color="UiWarning"
                length="1"
                follows="left|top"
                height="10"

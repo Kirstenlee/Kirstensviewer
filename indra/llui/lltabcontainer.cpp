@@ -35,7 +35,7 @@
 #include "lltextbox.h"
 #include "llcriticaldamp.h"
 #include "lluictrlfactory.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llfloater.h"
 #include "lltrans.h"
 #include "lluiusage.h"
@@ -118,7 +118,7 @@ protected:
     LLCustomButtonIconCtrl(const Params& p)
     :   LLButton(p),
         mIcon(NULL),
-        mIconAlignment(LLFontDX::HCENTER),
+        mIconAlignment(DXFont::HCENTER),
         mIconCtrlPad(p.icon_ctrl_pad)
     {}
 
@@ -133,17 +133,17 @@ public:
 
         switch(mIconAlignment)
         {
-        case LLFontDX::LEFT:
+        case DXFont::LEFT:
             icon_rect.setLeftTopAndSize(button_rect.mLeft + mIconCtrlPad, button_rect.mTop - mIconCtrlPad,
                 icon_size, icon_size);
             setLeftHPad(icon_size + mIconCtrlPad * 2);
             break;
-        case LLFontDX::HCENTER:
+        case DXFont::HCENTER:
             icon_rect.setLeftTopAndSize(button_rect.mRight - (button_rect.getWidth() + mIconCtrlPad - icon_size)/2, button_rect.mTop - mIconCtrlPad,
                 icon_size, icon_size);
             setRightHPad(icon_size + mIconCtrlPad * 2);
             break;
-        case LLFontDX::RIGHT:
+        case DXFont::RIGHT:
             icon_rect.setLeftTopAndSize(button_rect.mRight - mIconCtrlPad - icon_size, button_rect.mTop - mIconCtrlPad,
                 icon_size, icon_size);
             setRightHPad(icon_size + mIconCtrlPad * 2);
@@ -154,7 +154,7 @@ public:
         mIcon->setRect(icon_rect);
     }
 
-    void setIcon(LLIconCtrl* icon, LLFontDX::HAlign alignment = LLFontDX::LEFT)
+    void setIcon(LLIconCtrl* icon, DXFont::HAlign alignment = DXFont::LEFT)
     {
         if(icon)
         {
@@ -178,7 +178,7 @@ public:
 
 private:
     LLIconCtrl* mIcon;
-    LLFontDX::HAlign mIconAlignment;
+    DXFont::HAlign mIconAlignment;
     S32 mIconCtrlPad;
 };
 //============================================================================
@@ -937,21 +937,21 @@ void LLTabContainer::update_images(LLTabTuple* tuple, TabParams params, LLTabCon
     {
         if (pos == LLTabContainer::TOP)
         {
-            tuple->mButton->setImageUnselected(static_cast<LLUIImage*>(params.tab_top_image_unselected));
-            tuple->mButton->setImageSelected(static_cast<LLUIImage*>(params.tab_top_image_selected));
-            tuple->mButton->setImageFlash(static_cast<LLUIImage*>(params.tab_top_image_flash));
+            tuple->mButton->setImageUnselected(static_cast<DXUIImage*>(params.tab_top_image_unselected));
+            tuple->mButton->setImageSelected(static_cast<DXUIImage*>(params.tab_top_image_selected));
+            tuple->mButton->setImageFlash(static_cast<DXUIImage*>(params.tab_top_image_flash));
         }
         else if (pos == LLTabContainer::BOTTOM)
         {
-            tuple->mButton->setImageUnselected(static_cast<LLUIImage*>(params.tab_bottom_image_unselected));
-            tuple->mButton->setImageSelected(static_cast<LLUIImage*>(params.tab_bottom_image_selected));
-            tuple->mButton->setImageFlash(static_cast<LLUIImage*>(params.tab_bottom_image_flash));
+            tuple->mButton->setImageUnselected(static_cast<DXUIImage*>(params.tab_bottom_image_unselected));
+            tuple->mButton->setImageSelected(static_cast<DXUIImage*>(params.tab_bottom_image_selected));
+            tuple->mButton->setImageFlash(static_cast<DXUIImage*>(params.tab_bottom_image_flash));
         }
         else if (pos == LLTabContainer::LEFT)
         {
-            tuple->mButton->setImageUnselected(static_cast<LLUIImage*>(params.tab_left_image_unselected));
-            tuple->mButton->setImageSelected(static_cast<LLUIImage*>(params.tab_left_image_selected));
-            tuple->mButton->setImageFlash(static_cast<LLUIImage*>(params.tab_left_image_flash));
+            tuple->mButton->setImageUnselected(static_cast<DXUIImage*>(params.tab_left_image_unselected));
+            tuple->mButton->setImageSelected(static_cast<DXUIImage*>(params.tab_left_image_selected));
+            tuple->mButton->setImageFlash(static_cast<DXUIImage*>(params.tab_left_image_flash));
         }
     }
 }
@@ -1040,8 +1040,8 @@ void LLTabContainer::addTabPanel(const TabPanelParams& panel)
 
     // Tab button
     LLRect btn_rect;  // Note: btn_rect.mLeft is just a dummy.  Will be updated in draw().
-    LLUIImage* tab_img = NULL;
-    LLUIImage* tab_selected_img = NULL;
+    DXUIImage* tab_img = NULL;
+    DXUIImage* tab_selected_img = NULL;
     S32 tab_fudge = 1;      //  To make new tab art look better, nudge buttons up 1 pel
 
     if (mIsVertical)
@@ -1688,7 +1688,7 @@ void LLTabContainer::setTabImage(LLPanel* child, std::string image_name, const L
     LLTabTuple* tuple = getTabByPanel(child);
     if( tuple )
     {
-        tuple->mButton->setImageOverlay(image_name, LLFontDX::LEFT, color);
+        tuple->mButton->setImageOverlay(image_name, DXFont::LEFT, color);
         reshapeTuple(tuple);
     }
 }
@@ -1698,7 +1698,7 @@ void LLTabContainer::setTabImage(LLPanel* child, const LLUUID& image_id, const L
     LLTabTuple* tuple = getTabByPanel(child);
     if( tuple )
     {
-        tuple->mButton->setImageOverlay(image_id, LLFontDX::LEFT, color);
+        tuple->mButton->setImageOverlay(image_id, DXFont::LEFT, color);
         reshapeTuple(tuple);
     }
 }
@@ -1806,7 +1806,7 @@ void LLTabContainer::setPanelTitle(S32 index, const std::string& title)
     {
         LLTabTuple* tuple = getTab(index);
         LLButton* tab_button = tuple->mButton;
-        const LLFontDX* fontp = LLFontDX::getFontSansSerifSmall();
+        const DXFont* fontp = DXFont::getFontSansSerifSmall();
         mTotalTabWidth -= tab_button->getRect().getWidth();
         tab_button->reshape(llclamp(fontp->getWidth(title) + tab_padding + tuple->mPadding, mMinTabWidth, mMaxTabWidth), tab_button->getRect().getHeight());
         mTotalTabWidth += tab_button->getRect().getWidth();

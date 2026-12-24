@@ -607,8 +607,7 @@ public:
     /// When the operation completes successfully they will put the success message in the log at INFO level, 
     /// If the operation fails the failure message is written to the log at WARN level.
     /// 
-    static void messageHttpGet(const std::string &url, const std::string &success = std::string(), const std::string &failure = std::string());
-    static void messageHttpPost(const std::string &url, const LLSD &postData, const std::string &success, const std::string &failure);
+    static void messageHttpPost(const std::string &url, const LLSD &postData);
 
 
 private:

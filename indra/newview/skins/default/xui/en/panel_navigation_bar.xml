@@ -173,7 +173,6 @@
              tool_tip="My Landmarks"
              top_delta="1"
              left_pad="8"
-             scale_image="false"
              image_overlay="Landmarks_overlay"
              image_hover_unselected="PushButton_Over">
            </button>
@@ -194,7 +193,7 @@
              layout="topleft"
              left="10"
 			 name="favorites_bar_label"
-			 text_color="LtGray"
+			 text_color="UiText"
 			 tool_tip="Drag Landmarks here for quick access to your favorite places in Second Life!"
 			 top="13"
 			 valign="bottom"

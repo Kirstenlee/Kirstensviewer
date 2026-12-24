@@ -27,12 +27,12 @@
 
 #include "kvwelcomepack.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 #include "llfloateravatarwelcomepack.h"
 #include "llfloatersidepanelcontainer.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llmediactrl.h"
 #include "lltimer.h"
 #include "llviewercontrol.h"
@@ -55,13 +55,12 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 }
 
 KVWelcomeView::KVWelcomeView(const Params& p)
@@ -73,12 +72,12 @@ void KVWelcomeView::draw()
 {
     LLFloater* fl = getParentByType<LLFloater>();
     if (!fl) { return; }
-    const S32 theme = themeIndex();
+    const S32 theme = kvui::windowTheme(this);
     LLColor4 accent, accent2;
     themeColors(theme, accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
@@ -90,12 +89,12 @@ void KVWelcomeView::draw()
     auto add = [&](const LLRect& rc, Action a) { Hit h; h.rect = rc; h.action = a; mHits.push_back(h); };
     auto box = [&](const LLRect& rc, const LLColor4& fill, const LLColor4& edge)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
         dx_rect_2d(rc, edge, false);
     };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
 
     const LLColor4 state_col = mState == READY ? kGood : (mState == LOADING ? kWarn : kBad);
@@ -104,18 +103,18 @@ void KVWelcomeView::draw()
     S32 y = H - pad;
     {
         const S32 h = 28;
-        addText(text, "S24 " + kvtr("WELCOME PACK"), bold, pad, y - h / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, kvui::headTitle("S24 " + kvtr("WELCOME PACK")), bold, pad, y - h / 2, accent, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         const S32 dw = sm->getWidth(disp) + 18;
         const LLRect dr(W - pad - dw, y - 3, W - pad, y - h + 3);
-        box(dr, over(dr) ? withAlpha(accent, 0.20f) : LLColor4(0.f, 0.f, 0.f, 0.35f), over(dr) ? withAlpha(accent, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f));
-        addText(text, disp, sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        box(dr, over(dr) ? withAlpha(accent, 0.20f) : LLColor4(0.f, 0.f, 0.f, 0.35f), over(dr) ? withAlpha(accent, 0.85f) : kvpalette::veil(0.16f));
+        addText(text, disp, sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
         add(dr, A_DISP);
         const std::string badge = mState == READY ? kvtr("READY") : (mState == LOADING ? kvtr("LOADING") : kvtr("OFFLINE"));
         const S32 bw = sm->getWidth(badge) + 18;
         const LLRect br(dr.mLeft - 8 - bw, dr.mTop, dr.mLeft - 8, dr.mBottom);
         box(br, withAlpha(state_col, 0.12f), withAlpha(state_col, 0.55f));
-        addText(text, badge, sm, (br.mLeft + br.mRight) / 2, (br.mTop + br.mBottom) / 2, state_col, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, badge, sm, (br.mLeft + br.mRight) / 2, (br.mTop + br.mBottom) / 2, state_col, DXFont::HCENTER, DXFont::VCENTER);
         y -= h + 6;
     }
 
@@ -124,9 +123,9 @@ void KVWelcomeView::draw()
         const std::string lead = kvtr("Pick a starting avatar");
         const std::string more = kvtr("Click one below to wear it. You can change it again at any time.");
         const S32 big_h = std::max(big->getLineHeight(), lh);
-        addText(text, fitText(big, lead, W - pad * 2), big, pad, y, kText, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, fitText(big, lead, W - pad * 2), big, pad, y, kText, DXFont::LEFT, DXFont::TOP);
         y -= big_h + 3;
-        addText(text, fitText(sm, more, W - pad * 2), sm, pad, y, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, fitText(sm, more, W - pad * 2), sm, pad, y, kDim, DXFont::LEFT, DXFont::TOP);
         y -= lh + 8;
     }
 
@@ -149,12 +148,12 @@ void KVWelcomeView::draw()
     if (mState == FAILED)
     {
         const S32 cx = (frame.mLeft + frame.mRight) / 2, cy = (frame.mTop + frame.mBottom) / 2;
-        addText(text, kvtr("The welcome pack did not load"), bold, cx, cy + lh + 14, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
-        addText(text, fitText(sm, kvtr("Check your connection, then reload. Your own outfits are still in Inventory."), frame.getWidth() - 20), sm, cx, cy + 6, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, kvtr("The welcome pack did not load"), bold, cx, cy + lh + 14, kText, DXFont::HCENTER, DXFont::VCENTER);
+        addText(text, fitText(sm, kvtr("Check your connection, then reload. Your own outfits are still in Inventory."), frame.getWidth() - 20), sm, cx, cy + 6, kDim, DXFont::HCENTER, DXFont::VCENTER);
         const S32 w = sm->getWidth(kvtr("RELOAD")) + 36;
         const LLRect rr(cx - w / 2, cy - 12, cx + w / 2, cy - 12 - (lh + 14));
         box(rr, withAlpha(accent, over(rr) ? 0.30f : 0.14f), withAlpha(accent, 0.7f));
-        addText(text, kvtr("RELOAD"), sm, cx, (rr.mTop + rr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, kvtr("RELOAD"), sm, cx, (rr.mTop + rr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
         add(rr, A_RELOAD);
     }
 
@@ -171,23 +170,26 @@ void KVWelcomeView::draw()
         {
             const LLRect rc(pad + i * (w + gap), actions_top, pad + i * (w + gap) + w, actions_top - bh);
             const bool hov = over(rc);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            fillChamfer(rc, 8, mix(kGlass, accent, hov ? 0.30f : 0.16f), mix(kGlass, accent, hov ? 0.20f : 0.08f));
-            outlineChamfer(rc, 8, withAlpha(accent, hov ? 1.f : 0.55f));
-            addText(text, fitText(bold, kvtr(kButtons[i].title), w - 20), bold, rc.mLeft + 10, rc.mTop - 7, kText, LLFontDX::LEFT, LLFontDX::TOP);
-            addText(text, fitText(sm, kvtr(kButtons[i].sub), w - 20), sm, rc.mLeft + 10, rc.mBottom + 6, kDim, LLFontDX::LEFT, LLFontDX::BOTTOM);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            if (!kvui::plate(rc, accent, true, hov, false, false, false))
+            {
+                fillChamfer(rc, 8, mix(kGlass, accent, hov ? 0.30f : 0.16f), mix(kGlass, accent, hov ? 0.20f : 0.08f));
+                outlineChamfer(rc, 8, withAlpha(accent, hov ? 1.f : 0.55f));
+            }
+            addText(text, fitText(bold, kvtr(kButtons[i].title), w - 20), bold, rc.mLeft + 10, rc.mTop - 7, kText, DXFont::LEFT, DXFont::TOP);
+            addText(text, fitText(sm, kvtr(kButtons[i].sub), w - 20), sm, rc.mLeft + 10, rc.mBottom + 6, kDim, DXFont::LEFT, DXFont::BOTTOM);
             add(rc, kButtons[i].action);
         }
     }
 
     // the state line
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, foot, W, foot, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, foot, W, foot, kvpalette::veil(0.10f));
         fillCircle(pad + 4.f, (F32)(foot / 2), 3.5f, state_col);
         const std::string& line = mState == READY ? kvtr("Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.")
                                 : (mState == LOADING ? kvtr("Connecting to the avatar picker...") : kvtr("No answer from the avatar picker."));
-        addText(text, fitText(sm, line, W - pad * 2 - 20), sm, pad + 14, foot / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, line, W - pad * 2 - 20), sm, pad + 14, foot / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(text);
@@ -201,22 +203,22 @@ void KVWelcomeView::drawOverlay()
     LLView* web = fl ? fl->findChild<LLView>("avatar_picker_contents") : nullptr;
     if (!web || fl->isMinimized()) { return; }
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLRect rc = web->getRect();
     const S32 cx = (rc.mLeft + rc.mRight) / 2, cy = (rc.mTop + rc.mBottom) / 2;
     TextList text;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rc, kGlass, true);
-    addText(text, kvtr("Fetching the avatars"), bold, cx, cy + 14, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    addText(text, kvtr("Fetching the avatars"), bold, cx, cy + 14, kText, DXFont::HCENTER, DXFont::VCENTER);
     // a bar that runs while we wait
     const S32 w = std::min(220, rc.getWidth() - 40);
     const S32 left = cx - w / 2;
     const F32 t = (F32)fmod(LLTimer::getElapsedSeconds().value() / 1.2, 1.0);
     const S32 seg = w * 2 / 5;
     const S32 x = left - seg + (S32)(t * (F32)(w + seg));
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(LLRect(left, cy - 4, left + w, cy - 7), LLColor4(1.f, 1.f, 1.f, 0.12f), true);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(LLRect(left, cy - 4, left + w, cy - 7), kvpalette::veil(0.12f), true);
     dx_rect_2d(LLRect(std::max(left, x), cy - 4, std::min(left + w, x + seg), cy - 7), accent, true);
     flushText(text);
 }
@@ -228,7 +230,7 @@ bool KVWelcomeView::handleMouseDown(S32 x, S32 y, MASK mask)
         if (!h.rect.pointInRect(x, y)) { continue; }
         switch (h.action)
         {
-        case A_DISP: gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount); break;
+        case A_DISP: kvui::nextWindowTheme(this); break;
         case A_OUTFITS: LLFloaterSidePanelContainer::showPanel("appearance", LLSD().with("type", "my_outfits")); break;
         case A_APPEARANCE: LLFloaterSidePanelContainer::showPanel("appearance", LLSD().with("type", "edit_outfit")); break;
         case A_RELOAD:

@@ -17,7 +17,7 @@
     follows="left|top|right"
     height="16"
     name="trusted_txt"
-    text_color="white"
+    text_color="UiTextBright"
     layout="topleft"
     left="16">
         Trusted source

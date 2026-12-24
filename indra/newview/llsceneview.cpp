@@ -28,7 +28,7 @@
 
 #include "llsceneview.h"
 #include "llviewerwindow.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llviewerobjectlist.h"
 #include "llviewerregion.h"
 #include "llagent.h"
@@ -74,15 +74,15 @@ void LLSceneView::draw()
     setRect(new_rect);
 
     // S24: Darker background for better contrast
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(0, getRect().getHeight(), getRect().getWidth(), 0, LLColor4(0.f, 0.f, 0.f, 0.65f));
 
     // S24: Title bar with better spacing
     LLColor4 title_color(0.2f, 0.6f, 1.0f, 1.0f);
     std::string title = "Scene Statistics - Region Objects vs Attachments";
-    S32 title_height = (S32)LLFontDX::getFontSansSerifBig()->getLineHeight();
-    LLFontDX::getFontSansSerifBig()->renderUTF8(title, 0, margin, getRect().getHeight() - margin, 
-        title_color, LLFontDX::LEFT, LLFontDX::TOP, LLFontDX::BOLD);
+    S32 title_height = (S32)DXFont::getFontSansSerifBig()->getLineHeight();
+    DXFont::getFontSansSerifBig()->renderUTF8(title, 0, margin, getRect().getHeight() - margin, 
+        title_color, DXFont::LEFT, DXFont::TOP, DXFont::BOLD);
 
     //aggregate some statistics
 
@@ -205,7 +205,7 @@ void LLSceneView::draw()
 
             F32 total = 0.f;
 
-            gDX.begin(LLRender::LINE_STRIP);
+            gDX.begin(DXRender::LINE_STRIP);
 
             for (size_t i = 0; i < count; ++i)
             {
@@ -220,7 +220,7 @@ void LLSceneView::draw()
                 {
                     gDX.end();
                     gDX.flush();
-                    gDX.begin(LLRender::LINE_STRIP);
+                    gDX.begin(DXRender::LINE_STRIP);
                 }
             }
 
@@ -232,8 +232,8 @@ void LLSceneView::draw()
             std::string label = llformat("%s Object Sizes (m) | Range: [%.1f - %.1f] | Mean: %.1f | Median: %.1f | Samples: %d",
                                             category[idx], size_domain[0], size_domain[1], total/count, size[idx][count/2], count);
 
-            LLFontDX::getFontSansSerif()->renderUTF8(label,
-                                            0 , size_rect.mLeft, size_rect.mTop+margin+2, label_color, LLFontDX::LEFT, LLFontDX::TOP);
+            DXFont::getFontSansSerif()->renderUTF8(label,
+                                            0 , size_rect.mLeft, size_rect.mTop+margin+2, label_color, DXFont::LEFT, DXFont::TOP);
 
         }
     }
@@ -271,7 +271,7 @@ void LLSceneView::draw()
 
             auto count = triangles[idx].size();
 
-            gDX.begin(LLRender::LINE_STRIP);
+            gDX.begin(DXRender::LINE_STRIP);
             //plot triangles
             for (size_t i = 0; i < count; ++i)
             {
@@ -285,7 +285,7 @@ void LLSceneView::draw()
                 {
                     gDX.end();
                     gDX.flush();
-                    gDX.begin(LLRender::LINE_STRIP);
+                    gDX.begin(DXRender::LINE_STRIP);
                 }
             }
 
@@ -305,8 +305,8 @@ void LLSceneView::draw()
             std::string label = llformat("%s Triangles | Visible: %.2f K / Total: %.2f K | Visible Geometry: %.2f KB",
                 category[idx], total_visible_triangles[idx]/1024.f, total_ktris, total_visible_bytes[idx]/1024.f);
 
-            LLFontDX::getFontSansSerif()->renderUTF8(label,
-                                            0 , tri_rect.mLeft, tri_rect.mTop+margin+2, tri_color, LLFontDX::LEFT, LLFontDX::TOP);
+            DXFont::getFontSansSerif()->renderUTF8(label,
+                                            0 , tri_rect.mLeft, tri_rect.mTop+margin+2, tri_color, DXFont::LEFT, DXFont::TOP);
 
         }
     }
@@ -346,7 +346,7 @@ void LLSceneView::draw()
 
             F32 total = 0;
 
-            gDX.begin(LLRender::LINE_STRIP);
+            gDX.begin(DXRender::LINE_STRIP);
             //plot triangles
             for (size_t i = 0; i < count; ++i)
             {
@@ -361,7 +361,7 @@ void LLSceneView::draw()
                 {
                     gDX.end();
                     gDX.flush();
-                    gDX.begin(LLRender::LINE_STRIP);
+                    gDX.begin(DXRender::LINE_STRIP);
                 }
             }
 
@@ -378,8 +378,8 @@ void LLSceneView::draw()
             std::string label = llformat("%s Streaming Cost | Range: [%.2f - %.2f] | Mean: %.2f | Total: %.2f",
                                             category[idx], streaming_domain[0], streaming_domain[1], total/count, total_streaming[idx]);
 
-            LLFontDX::getFontSansSerif()->renderUTF8(label,
-                                            0 , tri_rect.mLeft, tri_rect.mTop+margin+2, cost_color, LLFontDX::LEFT, LLFontDX::TOP);
+            DXFont::getFontSansSerif()->renderUTF8(label,
+                                            0 , tri_rect.mLeft, tri_rect.mTop+margin+2, cost_color, DXFont::LEFT, DXFont::TOP);
 
         }
     }
@@ -419,7 +419,7 @@ void LLSceneView::draw()
 
             F32 total = 0;
 
-            gDX.begin(LLRender::LINE_STRIP);
+            gDX.begin(DXRender::LINE_STRIP);
             //plot triangles
             for (size_t i = 0; i < count; ++i)
             {
@@ -434,7 +434,7 @@ void LLSceneView::draw()
                 {
                     gDX.end();
                     gDX.flush();
-                    gDX.begin(LLRender::LINE_STRIP);
+                    gDX.begin(DXRender::LINE_STRIP);
                 }
             }
 
@@ -451,8 +451,8 @@ void LLSceneView::draw()
             std::string label = llformat("%s Physics Cost | Range: [%.2f - %.2f] | Mean: %.2f | Total: %.2f",
                                             category[idx], physics_domain[0], physics_domain[1], total/count, total_physics[idx]);
 
-            LLFontDX::getFontSansSerif()->renderUTF8(label,
-                                            0 , tri_rect.mLeft, tri_rect.mTop+margin+2, phys_color, LLFontDX::LEFT, LLFontDX::TOP);
+            DXFont::getFontSansSerif()->renderUTF8(label,
+                                            0 , tri_rect.mLeft, tri_rect.mTop+margin+2, phys_color, DXFont::LEFT, DXFont::TOP);
 
         }
     }

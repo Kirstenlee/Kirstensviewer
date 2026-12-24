@@ -30,7 +30,7 @@
 #include "llpointer.h"
 #include "llviewertexture.h"
 
-class LLHLSLShader;
+class DXShaderProgram;
 class LLGLTFMaterialList;
 class LLTerrainMaterials;
 

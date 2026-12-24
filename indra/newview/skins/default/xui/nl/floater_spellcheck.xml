@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="spellcheck_floater" title="Instellingen spellingcontrole"><button name="spellcheck_remove_btn" label="Wissen" /><text name="spellcheck_active">Actief</text><check_box name="spellcheck_enable" label="Spellingcontrole aan" /><text name="spellcheck_main">Hoofdwoordenboek :</text><text name="spellcheck_additional" label="Logboeken:">Extra woordenboeken :</text><text name="spellcheck_available">Beschikbaar</text><button name="spellcheck_import_btn" label="Import..." /></floater>

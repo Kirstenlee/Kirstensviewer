@@ -41,7 +41,6 @@
 #include "llviewercamera.h"
 #include "llviewertexturelist.h"
 #include "llviewerregion.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "llworld.h"
@@ -53,15 +52,24 @@ const S32 GRASS_MAX_BLADES =    32;
 const F32 GRASS_BLADE_BASE =    0.25f;          //  Width of grass at base
 const F32 GRASS_BLADE_HEIGHT =  0.5f;           // meters
 const F32 GRASS_DISTRIBUTION_SD = 0.15f;        // empirically defined
+static const S32 GRASS_VERTS_PER_BLADE = 8;
+static const S32 GRASS_INDICES_PER_BLADE = 12;
 
-F32 exp_x[GRASS_MAX_BLADES];
-F32 exp_y[GRASS_MAX_BLADES];
-F32 rot_x[GRASS_MAX_BLADES];
-F32 rot_y[GRASS_MAX_BLADES];
-F32 dz_x [GRASS_MAX_BLADES];
-F32 dz_y [GRASS_MAX_BLADES];
+static F32 exp_x[GRASS_MAX_BLADES];
+static F32 exp_y[GRASS_MAX_BLADES];
+static F32 rot_x[GRASS_MAX_BLADES];
+static F32 rot_y[GRASS_MAX_BLADES];
+static F32 dz_x [GRASS_MAX_BLADES];
+static F32 dz_y [GRASS_MAX_BLADES];
 
-F32 w_mod[GRASS_MAX_BLADES];                    //  Factor to modulate wind movement by to randomize appearance
+static F32 w_mod[GRASS_MAX_BLADES];                    //  Factor to modulate wind movement by to randomize appearance
+
+// [S24] Metres added to the land height under every blade; negative sinks grass into the ground.
+static F32 grass_height_offset()
+{
+    static LLCachedControl<F32> offset(gSavedSettings, "KVGrassHeightOffset", 0.f);
+    return llclamp((F32)offset, -0.25f, 0.25f);
+}
 
 LLVOGrass::SpeciesMap LLVOGrass::sSpeciesTable;
 S32 LLVOGrass::sMaxGrassSpecies = 0;
@@ -72,12 +80,9 @@ LLVOGrass::LLVOGrass(const LLUUID &id, const LLPCode pcode, LLViewerRegion *regi
 {
     mPatch               = NULL;
     mLastPatchUpdateTime = 0;
-    mGrassVel.clearVec();
-    mGrassBend.clearVec();
+    mSpecies             = 0;
+    mLastHeightOffset    = 0.f;
     mbCanSelect          = true;
-
-    mBladeWindAngle      = 35.f;
-    mBWAOverlap          = 2.f;
 
     setNumTEs(1);
 
@@ -94,9 +99,13 @@ void LLVOGrass::updateSpecies()
 {
     mSpecies = getAttachmentState();
 
+    if (sSpeciesTable.empty())
+    {
+        return;
+    }
+
     if (!sSpeciesTable.count(mSpecies))
     {
-        LL_INFOS() << "Unknown grass type, substituting grass type." << LL_ENDL;
         SpeciesMap::const_iterator it = sSpeciesTable.begin();
         mSpecies = (*it).first;
     }
@@ -106,11 +115,9 @@ void LLVOGrass::updateSpecies()
 
 void LLVOGrass::initClass()
 {
-    LLVector3 pos(0.0f, 0.0f, 0.0f);
     //  Create nifty list of exponential distribution 0-1
     F32 x = 0.f;
     F32 y = 0.f;
-    F32 rot;
 
     std::string xml_filename = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS,"grass.xml");
 
@@ -133,7 +140,7 @@ void LLVOGrass::initClass()
             LL_WARNS() << "Invalid grass definition node " << grass_def->getName() << LL_ENDL;
             continue;
         }
-        F32 F32_val;
+        F32 F32_val = 1.f;
         LLUUID id;
 
         bool success{ true };
@@ -146,7 +153,7 @@ void LLVOGrass::initClass()
             continue;
         }
 
-        if (species < 0)
+        if (species < 0 || species > 255)
         {
             LL_WARNS() << "Invalid species id " << species << LL_ENDL;
             continue;
@@ -156,7 +163,7 @@ void LLVOGrass::initClass()
 
 
         static LLStdStringHandle texture_id_string = LLXmlTree::addAttributeString("texture_id");
-        grass_def->getFastAttributeUUID(texture_id_string, id);
+        success &= grass_def->getFastAttributeUUID(texture_id_string, id);
         newGrass->mTextureID = id;
 
         static LLStdStringHandle blade_sizex_string = LLXmlTree::addAttributeString("blade_size_x");
@@ -164,12 +171,13 @@ void LLVOGrass::initClass()
         newGrass->mBladeSizeX = F32_val;
 
         static LLStdStringHandle blade_sizey_string = LLXmlTree::addAttributeString("blade_size_y");
+        F32_val = 1.f;
         success &= grass_def->getFastAttributeF32(blade_sizey_string, F32_val);
         newGrass->mBladeSizeY = F32_val;
 
         if (sSpeciesTable.count(species))
         {
-            LL_INFOS() << "Grass species " << species << " already defined! Duplicate discarded." << LL_ENDL;
+            LL_WARNS() << "Grass species " << species << " already defined! Duplicate discarded." << LL_ENDL;
             delete newGrass;
             continue;
         }
@@ -210,20 +218,13 @@ void LLVOGrass::initClass()
 
     for (S32 i = 0; i < GRASS_MAX_BLADES; ++i)
     {
-        if (1)   //(i%2 == 0)           Uncomment for X blading
-        {
-            F32 u = sqrt(-2.0f * log(ll_frand()));
-            F32 v = 2.0f * F_PI * ll_frand();
+        F32 u = sqrt(-2.0f * log(ll_frand()));
+        F32 v = 2.0f * F_PI * ll_frand();
 
-            x = u * sin(v) * GRASS_DISTRIBUTION_SD;
-            y = u * cos(v) * GRASS_DISTRIBUTION_SD;
+        x = u * sin(v) * GRASS_DISTRIBUTION_SD;
+        y = u * cos(v) * GRASS_DISTRIBUTION_SD;
 
-            rot = ll_frand(F_PI);
-        }
-        else
-        {
-            rot += (F_PI*0.4f + ll_frand(0.2f*F_PI));
-        }
+        F32 rot = ll_frand(F_PI);
 
         exp_x[i] = x;
         exp_y[i] = y;
@@ -257,7 +258,6 @@ U32 LLVOGrass::processUpdateMessage(LLMessageSystem *mesgsys,
         ||(getAcceleration().lengthSquared() > 0.f)
         ||(getAngularVelocity().lengthSquared() > 0.f))
     {
-        LL_INFOS() << "ACK! Moving grass!" << LL_ENDL;
         setVelocity(LLVector3::zero);
         setAcceleration(LLVector3::zero);
         setAngularVelocity(LLVector3::zero);
@@ -294,7 +294,8 @@ void LLVOGrass::idleUpdate(LLAgent &agent, const F64 &time)
         DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_ALL);
         return;
     }
-    if (mPatch && (mLastPatchUpdateTime != mPatch->getLastUpdateTime()))
+    if ((mPatch && (mLastPatchUpdateTime != mPatch->getLastUpdateTime()))
+        || (mNumBlades && mLastHeightOffset != grass_height_offset()))
     {
         DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_VOLUME);
     }
@@ -314,14 +315,13 @@ void LLVOGrass::setPixelAreaAndAngle(LLAgent &agent)
     mAppAngle = (F32) atan2( max_scale, range) * RAD_TO_DEG;
 
     // Compute pixels per meter at the given range
-    F32 pixels_per_meter = LLViewerCamera::getInstance()->getViewHeightInPixels() / (tan(LLViewerCamera::getInstance()->getView()) * range);
+    F32 pixels_per_meter = LLViewerCamera::getInstance()->getViewHeightInPixels() / (tan(LLViewerCamera::getInstance()->getView()) * llmax(range, 0.01f));
 
     // Assume grass texture is a 5 meter by 5 meter sprite at the grass object's center
     mPixelArea = (pixels_per_meter) * (pixels_per_meter) * 25.f;
 }
 
 
-// BUG could speed this up by caching the relative_position and range calculations
 void LLVOGrass::updateTextures()
 {
     if (getTEImage(0))
@@ -356,12 +356,13 @@ bool LLVOGrass::updateLOD()
     if(!mNumBlades)
     {
         mNumBlades = GRASS_MAX_BLADES;
+        DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_ALL);
     }
 
     F32 tan_angle = 0.f;
     S32 num_blades = 0;
 
-    tan_angle = (mScale.mV[0]*mScale.mV[1])/mDrawable->mDistanceWRTCamera;
+    tan_angle = (mScale.mV[0]*mScale.mV[1])/llmax(0.01f, mDrawable->mDistanceWRTCamera);
     num_blades = llmin(GRASS_MAX_BLADES, lltrunc(tan_angle * 5));
     num_blades = llmax(1, num_blades);
     if (num_blades >= (mNumBlades << 1))
@@ -372,7 +373,7 @@ bool LLVOGrass::updateLOD()
         }
         if (face)
         {
-            face->setSize(mNumBlades*8, mNumBlades*12);
+            face->setSize(mNumBlades * GRASS_VERTS_PER_BLADE, mNumBlades * GRASS_INDICES_PER_BLADE);
         }
         DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_ALL);
     }
@@ -385,7 +386,7 @@ bool LLVOGrass::updateLOD()
 
         if (face)
         {
-            face->setSize(mNumBlades*8, mNumBlades*12);
+            face->setSize(mNumBlades * GRASS_VERTS_PER_BLADE, mNumBlades * GRASS_INDICES_PER_BLADE);
         }
         DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_ALL);
         return true;
@@ -433,7 +434,7 @@ void LLVOGrass::plantBlades()
     // This is bad, but not the end of the world.
     if (!sSpeciesTable.count(mSpecies))
     {
-        LL_INFOS() << "Unknown grass species " << mSpecies << LL_ENDL;
+        LL_WARNS_ONCE("Grass") << "Unknown grass species " << (S32)mSpecies << LL_ENDL;
         return;
     }
 
@@ -447,7 +448,7 @@ void LLVOGrass::plantBlades()
     {
         face->setTexture(getTEImage(0));
         face->setState(LLFace::GLOBAL);
-        face->setSize(mNumBlades * 8, mNumBlades * 12);
+        face->setSize(mNumBlades * GRASS_VERTS_PER_BLADE, mNumBlades * GRASS_INDICES_PER_BLADE);
         face->setVertexBuffer(NULL);
         face->setTEOffset(0);
         face->mCenterLocal = mPosition + mRegionp->getOriginAgent();
@@ -456,10 +457,8 @@ void LLVOGrass::plantBlades()
         face->mExtents[1] = ext[1];
     }
 
-    mDepth = (face->mCenterLocal - LLViewerCamera::getInstance()->getOrigin())*LLViewerCamera::getInstance()->getAtAxis();
     mDrawable->setPosition(face->mCenterLocal);
     mDrawable->movePartition();
-    DXPipeline::sCompiles++;
 }
 
 void LLVOGrass::getGeometry(S32 idx,
@@ -493,6 +492,10 @@ void LLVOGrass::getGeometry(S32 idx,
     F32 height = sSpeciesTable[mSpecies]->mBladeSizeY;
 
     U32 index_offset = face->getGeomIndex();
+    mLastHeightOffset = grass_height_offset();
+
+    const LLVector3 origin_agent = mRegionp->getOriginAgent();
+    const F32 height_offset = grass_height_offset();
 
     for (S32 i = 0;  i < mNumBlades; i++)
     {
@@ -517,8 +520,8 @@ void LLVOGrass::getGeometry(S32 idx,
 
         position.mV[0]  = mPosition.mV[VX] + x + xf;
         position.mV[1]  = mPosition.mV[VY] + y + yf;
-        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position);
-        v1 = position + mRegionp->getOriginAgent();
+        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position) + height_offset;
+        v1 = position + origin_agent;
         (*verticesp++).load3(v1.mV);
         (*verticesp++).load3(v1.mV);
 
@@ -526,14 +529,14 @@ void LLVOGrass::getGeometry(S32 idx,
         position.mV[0] += dzx;
         position.mV[1] += dzy;
         position.mV[2] += blade_height;
-        v2 = position + mRegionp->getOriginAgent();
+        v2 = position + origin_agent;
         (*verticesp++).load3(v2.mV);
         (*verticesp++).load3(v2.mV);
 
         position.mV[0]  = mPosition.mV[VX] + x - xf;
-        position.mV[1]  = mPosition.mV[VY] + y - xf;
-        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position);
-        v3 = position + mRegionp->getOriginAgent();
+        position.mV[1]  = mPosition.mV[VY] + y - yf;
+        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position) + height_offset;
+        v3 = position + origin_agent;
         (*verticesp++).load3(v3.mV);
         (*verticesp++).load3(v3.mV);
 
@@ -546,7 +549,7 @@ void LLVOGrass::getGeometry(S32 idx,
         position.mV[0] += dzx;
         position.mV[1] += dzy;
         position.mV[2] += blade_height;
-        v1 = position + mRegionp->getOriginAgent();
+        v1 = position + origin_agent;
         (*verticesp++).load3(v1.mV);
         (*verticesp++).load3(v1.mV);
 
@@ -584,10 +587,8 @@ void LLVOGrass::getGeometry(S32 idx,
         *indicesp++     = index_offset + 3;
         *indicesp++     = index_offset + 5;
         *indicesp++     = index_offset + 7;
-        index_offset   += 8;
+        index_offset   += GRASS_VERTS_PER_BLADE;
     }
-
-    DXPipeline::sCompiles++;
 }
 
 U32 LLVOGrass::getPartitionType() const
@@ -596,7 +597,7 @@ U32 LLVOGrass::getPartitionType() const
 }
 
 LLGrassPartition::LLGrassPartition(LLViewerRegion* regionp)
-: LLSpatialPartition(static_cast<U32>(DXAlphaDrawPool::VERTEX_DATA_MASK) | static_cast<U32>(LLVertexBuffer::MAP_TEXTURE_INDEX), true, regionp)
+: LLSpatialPartition(static_cast<U32>(DXAlphaDrawPool::VERTEX_DATA_MASK) | static_cast<U32>(DXVertexBuffer::MAP_TEXTURE_INDEX), true, regionp)
 {
     mDrawableType = LLPipeline::RENDER_TYPE_GRASS;
     mPartitionType = LLViewerRegion::PARTITION_GRASS;
@@ -610,6 +611,7 @@ void LLGrassPartition::addGeometryCount(LLSpatialGroup* group, U32& vertex_count
 {
     mFaceList.clear();
 
+    U32 dropped = 0;
     LLViewerCamera* camera = LLViewerCamera::getInstance();
     for (LLSpatialGroup::element_iter i = group->getDataBegin(); i != group->getDataEnd(); ++i)
     {
@@ -620,14 +622,8 @@ void LLGrassPartition::addGeometryCount(LLSpatialGroup* group, U32& vertex_count
             continue;
         }
 
-        LLAlphaObject* obj = (LLAlphaObject*) drawablep->getVObj().get();
-        obj->mDepth = 0.f;
-
-        U32 count = 0;
         for (S32 j = 0; j < drawablep->getNumFaces(); ++j)
         {
-            drawablep->updateFaceSize(j);
-
             LLFace* facep = drawablep->getFace(j);
             if ( !facep || !facep->hasGeometry())
             {
@@ -636,22 +632,23 @@ void LLGrassPartition::addGeometryCount(LLSpatialGroup* group, U32& vertex_count
 
             if ((facep->getGeomCount() + vertex_count) <= 65536)
             {
-                count++;
                 facep->mDistance = (facep->mCenterLocal - camera->getOrigin()) * camera->getAtAxis();
-                obj->mDepth += facep->mDistance;
 
                 mFaceList.push_back(facep);
                 vertex_count += facep->getGeomCount();
                 index_count += facep->getIndicesCount();
-                llassert(facep->getIndicesCount() < 65536);
             }
             else
             {
                 facep->clearVertexBuffer();
+                ++dropped;
             }
         }
+    }
 
-        obj->mDepth /= count;
+    if (dropped)
+    {
+        LL_WARNS_ONCE("Grass") << "Grass group vertex cap dropped " << dropped << " faces" << LL_ENDL;
     }
 }
 
@@ -665,7 +662,7 @@ void LLGrassPartition::getGeometry(LLSpatialGroup* group)
 
     group->clearDrawMap();
 
-    LLVertexBuffer* buffer = group->mVertexBuffer;
+    DXVertexBuffer* buffer = group->mVertexBuffer;
 
     LLStrider<U16> indicesp;
     LLStrider<LLVector4a> verticesp;
@@ -759,22 +756,26 @@ bool LLVOGrass::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& 
     LLVector4a dir;
     dir.setSub(end, start);
 
-    mPatch = mRegionp->getLand().resolvePatchRegion(getPositionRegion());
-
     LLVector3 position;
     // Create random blades of grass with gaussian distribution
     F32 x,y,xf,yf,dzx,dzy;
 
-    LLColor4U color(255,255,255,255);
-
-    F32 width  = sSpeciesTable[mSpecies]->mBladeSizeX;
-    F32 height = sSpeciesTable[mSpecies]->mBladeSizeY;
+    SpeciesMap::const_iterator species_it = sSpeciesTable.find(mSpecies);
+    if (species_it == sSpeciesTable.end())
+    {
+        return false;
+    }
+    F32 width  = species_it->second->mBladeSizeX;
+    F32 height = species_it->second->mBladeSizeY;
 
     LLVector2 tc[4];
     LLVector3 v[4];
     //LLVector3 n[4];
 
     F32 closest_t = 1.f;
+
+    const LLVector3 origin_agent = mRegionp->getOriginAgent();
+    const F32 height_offset = grass_height_offset();
 
     for (S32 i = 0;  i < mNumBlades; i++)
     {
@@ -795,20 +796,20 @@ bool LLVOGrass::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& 
 
         position.mV[0]  = mPosition.mV[VX] + x + xf;
         position.mV[1]  = mPosition.mV[VY] + y + yf;
-        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position);
-        v[0]    = v1 = position + mRegionp->getOriginAgent();
+        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position) + height_offset;
+        v[0]    = v1 = position + origin_agent;
 
 
 
         position.mV[0] += dzx;
         position.mV[1] += dzy;
         position.mV[2] += blade_height;
-        v[1]    = v2 = position + mRegionp->getOriginAgent();
+        v[1]    = v2 = position + origin_agent;
 
         position.mV[0]  = mPosition.mV[VX] + x - xf;
-        position.mV[1]  = mPosition.mV[VY] + y - xf;
-        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position);
-        v[2]    = v3 = position + mRegionp->getOriginAgent();
+        position.mV[1]  = mPosition.mV[VY] + y - yf;
+        position.mV[2]  = mRegionp->getLand().resolveHeightRegion(position) + height_offset;
+        v[2]    = v3 = position + origin_agent;
 
         LLVector3 normal1 = (v1-v2) % (v2-v3);
         normal1.normalize();
@@ -816,7 +817,7 @@ bool LLVOGrass::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& 
         position.mV[0] += dzx;
         position.mV[1] += dzy;
         position.mV[2] += blade_height;
-        v[3]    = v1 = position + mRegionp->getOriginAgent();
+        v[3]    = v1 = position + origin_agent;
 
         F32 a,b,t;
 
@@ -859,7 +860,6 @@ bool LLVOGrass::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& 
         if (hit)
         {
             if (t >= 0.f &&
-                t <= 1.f &&
                 t < closest_t)
             {
 
@@ -872,8 +872,9 @@ bool LLVOGrass::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& 
                     closest_t = t;
                     if (intersection != NULL)
                     {
-                        dir.mul(closest_t);
-                        intersection->setAdd(start, dir);
+                        LLVector4a hit_dir = dir;
+                        hit_dir.mul(closest_t);
+                        intersection->setAdd(start, hit_dir);
                     }
 
                     if (tex_coord != NULL)

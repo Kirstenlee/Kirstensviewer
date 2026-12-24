@@ -32,8 +32,7 @@
 // sampler resolves a direction to (sc, tc) on that face, with
 //   s = (sc/|ma| + 1)/2, t = (tc/|ma| + 1)/2, t increasing down the rows.
 // A texel at (x, y) with x = 2s-1 and y = 2t-1 therefore holds the direction
-// returned by cubeFaceDir(face, x, y). y is the NDC y of a negative-height
-// viewport, which puts row 0 at y = -1.
+// returned by cubeFaceDir(face, x, y), where row 0 is at y = -1.
 //
 // Capture stores each face mirrored in x (LLCoordFrame's right axis is
 // at x up, and the capture tables in DXCubeMapFaces.cpp are built on that),

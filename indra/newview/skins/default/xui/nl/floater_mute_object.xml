@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="block by name" title="OBJECT OP NAAM BLOKKEREN"><button name="OK" label="OK" /><button name="Cancel" label="Annuleer" /><line_editor name="object_name">Objectnaam</line_editor><text name="message">Een object blokkeren:</text><text name="note">* Blokkeert alleen tekst van objecten, geen geluiden</text></floater>

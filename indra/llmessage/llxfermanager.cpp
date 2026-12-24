@@ -216,21 +216,7 @@ void LLXferManager::updateHostStatus()
 
 ///////////////////////////////////////////////////////////
 
-void LLXferManager::printHostStatus()
-{
-    LLHostStatus *host_statusp = NULL;
-    if (!mOutgoingHosts.empty())
-    {
-        LL_INFOS("Xfer") << "Outgoing Xfers:" << LL_ENDL;
-
-        for (status_list_t::iterator iter = mOutgoingHosts.begin();
-             iter != mOutgoingHosts.end(); ++iter)
-        {
-            host_statusp = *iter;
-            LL_INFOS("Xfer") << "    " << host_statusp->mHost << "  active: " << host_statusp->mNumActive << "  pending: " << host_statusp->mNumPending << LL_ENDL;
-        }
-    }
-}
+// [S24] printHostStatus() removed: it only fed LL_INFOS, which is compiled out.
 
 ///////////////////////////////////////////////////////////
 

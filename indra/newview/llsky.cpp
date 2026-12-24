@@ -45,7 +45,6 @@
 #include "llviewerobjectlist.h"
 #include "llviewerobject.h"
 #include "llviewercamera.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "dxdrawpool.h"
 
@@ -67,11 +66,6 @@ LLSky gSky;
 
 LLSky::LLSky()
 {
-    // Set initial clear color to black
-    // Set fog color
-    mFogColor.mV[VRED] = mFogColor.mV[VGREEN] = mFogColor.mV[VBLUE] = 0.5f;
-    mFogColor.mV[VALPHA] = 0.0f;
-
     mLightingGeneration = 0;
     mUpdatedThisFrame = true;
 }
@@ -96,33 +90,6 @@ void LLSky::destroyDX()
     if (mVOWLSkyp.notNull())
     {
         mVOWLSkyp->cleanupGL();
-    }
-}
-
-void LLSky::restoreDX()
-{
-    if (mVOSkyp)
-    {
-        mVOSkyp->restoreDX();
-    }
-    if (mVOWLSkyp)
-    {
-        mVOWLSkyp->restoreDX();
-    }
-}
-
-void LLSky::resetVertexBuffers()
-{
-    if (gSky.mVOSkyp.notNull())
-    {
-        DXPipeline::resetVertexBuffers(gPipeline, gSky.mVOSkyp->mDrawable);
-        DXPipeline::markRebuild(gPipeline, gSky.mVOSkyp->mDrawable, LLDrawable::REBUILD_ALL);
-    }
-    if (gSky.mVOWLSkyp.notNull())
-    {
-        gSky.mVOWLSkyp->resetVertexBuffers();
-        DXPipeline::resetVertexBuffers(gPipeline, gSky.mVOWLSkyp->mDrawable);
-        DXPipeline::markRebuild(gPipeline, gSky.mVOWLSkyp->mDrawable, LLDrawable::REBUILD_ALL);
     }
 }
 
@@ -177,20 +144,6 @@ void LLSky::setSunAndMoonDirectionsCFR(const LLVector3 &sun_direction, const LLV
     }
 }
 
-void LLSky::setSunDirectionCFR(const LLVector3 &sun_direction)
-{
-    if(mVOSkyp.notNull()) {
-        mVOSkyp->setSunDirectionCFR(sun_direction);
-    }
-}
-
-void LLSky::setMoonDirectionCFR(const LLVector3 &moon_direction)
-{
-    if(mVOSkyp.notNull()) {
-        mVOSkyp->setMoonDirectionCFR(moon_direction);
-    }
-}
-
 //////////////////////////////////////////////////////////////////////
 // Public Methods
 //////////////////////////////////////////////////////////////////////
@@ -205,28 +158,9 @@ void LLSky::init()
     mVOSkyp->init();
     DXPipeline::createObject(gPipeline, mVOSkyp.get());
 
-    gSky.setFogRatio(gSavedSettings.getF32("RenderFogRatio"));
-
     mUpdatedThisFrame = true;
 }
 
-
-void LLSky::setCloudDensityAtAgent(F32 cloud_density)
-{
-    if (mVOSkyp)
-    {
-        mVOSkyp->setCloudDensity(cloud_density);
-    }
-}
-
-
-void LLSky::setWind(const LLVector3& average_wind)
-{
-    if (mVOSkyp)
-    {
-        mVOSkyp->setWind(average_wind);
-    }
-}
 
 void LLSky::addSunMoonBeacons()
 {
@@ -260,14 +194,6 @@ LLColor4 LLSky::getSkyFogColor() const
     return LLColor4(1.f, 1.f, 1.f, 1.f);
 }
 
-void LLSky::updateFog(const F32 distance)
-{
-    if (mVOSkyp)
-    {
-        mVOSkyp->updateFog(distance);
-    }
-}
-
 void LLSky::updateCull()
 {
     // *TODO: do culling for wl sky properly -Brad
@@ -282,28 +208,6 @@ void LLSky::updateSky()
     if (mVOSkyp)
     {
         mVOSkyp->updateSky();
-    }
-}
-
-
-void LLSky::setFogRatio(const F32 fog_ratio)
-{
-    if (mVOSkyp)
-    {
-        mVOSkyp->setFogRatio(fog_ratio);
-    }
-}
-
-
-F32 LLSky::getFogRatio() const
-{
-    if (mVOSkyp)
-    {
-        return mVOSkyp->getFogRatio();
-    }
-    else
-    {
-        return 0.f;
     }
 }
 

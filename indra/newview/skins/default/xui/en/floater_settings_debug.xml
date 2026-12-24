@@ -55,7 +55,7 @@
    left_pad="10"
    visible="false"
    use_ellipses="true"
-   text_color="White"
+   text_color="UiTextBright"
    width="240">
     Debug setting name
   </text>
@@ -180,7 +180,7 @@
      follows="left|top"
      layout="topleft"
      left_delta="0"
-     name="default_btn"
+     name="default_btn" role="caution"
      visible="false"
      top_pad="10"
      width="150" >

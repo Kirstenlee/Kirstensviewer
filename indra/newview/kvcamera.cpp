@@ -27,7 +27,7 @@
 
 #include "kvcamera.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llagent.h"
@@ -35,7 +35,7 @@
 #include "llfloatercamera.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llpresetsmanager.h"
 #include "lltimer.h"
@@ -67,12 +67,12 @@ namespace
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kBar(0.020f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     enum Tab { T_LENS = 0, T_PRESETS, T_GUIDES, T_REC, T_COUNT };
     const char* const kTabName[T_COUNT] = { KVTR_NOOP("Lens"), KVTR_NOOP("Presets"), KVTR_NOOP("Guides"), KVTR_NOOP("Recorder") };
@@ -173,7 +173,7 @@ struct KVCameraView::Impl
     bool lit(const LLRect& r) const { return over(r) && LLTimer::getElapsedSeconds() - pressAt < (pressed ? 2.0 : 0.18); }
     void addHit(const LLRect& r, S32 kind, S32 a = 0, const std::string& s = std::string());
     LLColor4 tabColor() const { return fromRgb(kTabColors[tab]); }
-    LLColor4 heading() const { return mix(tabColor(), LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f); }
+    LLColor4 heading() const { return mix(tabColor(), kvpalette::veil(1.f), 0.45f); }
     void card(const LLRect& r, const LLColor4& tint);
     void chip(const LLRect& r, const std::string& label, bool on, bool enabled, const LLColor4& tint);
     void button(const LLRect& r, const std::string& label, bool enabled, S32 a, const std::string& s = std::string());
@@ -253,14 +253,14 @@ void KVCameraView::Impl::readings(F32& az, F32& el, F32& dist, F32& fov)
 
 S32 KVCameraView::desiredWidth()
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     mImpl->lh = std::max(sm->getLineHeight(), 10);
     return mImpl->width();
 }
 
 S32 KVCameraView::desiredHeight()
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     mImpl->lh = std::max(sm->getLineHeight(), 10);
     return mImpl->contentHeight();
 }
@@ -293,32 +293,38 @@ void KVCameraView::Impl::addHit(const LLRect& r, S32 kind, S32 a, const std::str
 
 void KVCameraView::Impl::card(const LLRect& r, const LLColor4& tint)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     fillChamfer(r, 6, mix(kGlass, tint, 0.09f), mix(kGlass, tint, 0.035f));
     outlineChamfer(r, 6, withAlpha(tint, 0.26f));
-    dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, LLColor4(1.f, 1.f, 1.f, 0.07f));
+    dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, kvpalette::veil(0.07f));
 }
 
 void KVCameraView::Impl::chip(const LLRect& r, const std::string& label, bool on, bool enabled, const LLColor4& tint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hover = enabled && over(r);
     const bool down = hover && lit(r);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(r, down ? withAlpha(tint, 0.8f) : (on ? withAlpha(tint, 0.34f) : (hover ? withAlpha(tint, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-    dx_rect_2d(r, down ? withAlpha(tint, 1.f) : (on || hover ? withAlpha(tint, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f)), false);
-    addText(text, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(r, tint, enabled, hover, down, on, false))
+    {
+        dx_rect_2d(r, down ? withAlpha(tint, 0.8f) : (on ? withAlpha(tint, 0.34f) : (hover ? withAlpha(tint, 0.22f) : kvpalette::veil(0.05f))), true);
+        dx_rect_2d(r, down ? withAlpha(tint, 1.f) : (on || hover ? withAlpha(tint, 0.9f) : kvpalette::veil(0.16f)), false);
+    }
+    addText(text, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVCameraView::Impl::button(const LLRect& r, const std::string& label, bool enabled, S32 a, const std::string& s)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = enabled && over(r);
     const bool down = hov && lit(r);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(r, down ? withAlpha(colA, 0.8f) : (hov ? withAlpha(colA, 0.28f) : LLColor4(1.f, 1.f, 1.f, 0.07f)), true);
-    dx_rect_2d(r, down ? withAlpha(colA, 1.f) : (hov ? withAlpha(colA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.2f)), false);
-    addText(text, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(r, colA, enabled, hov, down, false, false))
+    {
+        dx_rect_2d(r, down ? withAlpha(colA, 0.8f) : (hov ? withAlpha(colA, 0.28f) : kvpalette::veil(0.07f)), true);
+        dx_rect_2d(r, down ? withAlpha(colA, 1.f) : (hov ? withAlpha(colA, 0.9f) : kvpalette::veil(0.2f)), false);
+    }
+    addText(text, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     if (enabled) { addHit(r, H_ACT, a, s); }
 }
 
@@ -413,9 +419,12 @@ void KVCameraView::Impl::glyphButton(const LLRect& r, S32 glyph, bool enabled, b
 {
     const bool hov = enabled && over(r);
     const bool down = hov && lit(r);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(r, down ? withAlpha(tint, 0.8f) : (on ? withAlpha(tint, 0.34f) : (hov ? withAlpha(tint, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.06f))), true);
-    dx_rect_2d(r, down || on || hov ? withAlpha(tint, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.2f), false);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(r, tint, true, hov, down, on, false))
+    {
+        dx_rect_2d(r, down ? withAlpha(tint, 0.8f) : (on ? withAlpha(tint, 0.34f) : (hov ? withAlpha(tint, 0.22f) : kvpalette::veil(0.06f))), true);
+        dx_rect_2d(r, down || on || hov ? withAlpha(tint, 0.9f) : kvpalette::veil(0.2f), false);
+    }
     const F32 cx = (F32)(r.mLeft + r.mRight) / 2.f;
     const F32 cy = (F32)(r.mTop + r.mBottom) / 2.f;
     const LLColor4 col = !enabled ? kMute : (glyph == 0 ? kBad : kText);
@@ -425,7 +434,7 @@ void KVCameraView::Impl::glyphButton(const LLRect& r, S32 glyph, bool enabled, b
     case 1: dx_rect_2d(LLRect((S32)cx - 3, (S32)cy + 3, (S32)cx + 4, (S32)cy - 4), col, true); break;
     case 2:
     {
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(col.mV);
         gDX.vertex2f(cx - 3.f, cy - 4.5f);
         gDX.vertex2f(cx - 3.f, cy + 4.5f);
@@ -448,23 +457,24 @@ void KVCameraView::Impl::glyphButton(const LLRect& r, S32 glyph, bool enabled, b
 // a label and its value over a track: drag it to set the value
 void KVCameraView::Impl::slider(bool paint, S32 x, S32 y, S32 w, S32 id, const std::string& label, const std::string& value, F32 f, const LLColor4& tint, S32& used)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     if (paint)
     {
         addText(text, label, sm, x + 2, y - used, kDim);
-        addText(text, value, sm, x + w - 2, y - used, tint, LLFontDX::RIGHT);
+        addText(text, value, sm, x + w - 2, y - used, tint, DXFont::RIGHT);
     }
     used += lh + 4;
     const LLRect track(x + 2, y - used - 6, x + w - 2, y - used - 12);
     if (paint)
     {
         sliderRect[id] = LLRect(x, y - used + 2, x + w, y - used - 18);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(track, LLColor4(1.f, 1.f, 1.f, 0.10f), true);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(track, kvpalette::veil(0.10f), true);
         const S32 kx = track.mLeft + (S32)(std::clamp(f, 0.f, 1.f) * (F32)track.getWidth());
         dx_rect_2d(LLRect(track.mLeft, track.mTop, kx, track.mBottom), withAlpha(tint, 0.65f), true);
         const bool hot = over(sliderRect[id]) || (drag == D_SLIDER && dragSlider == id);
-        fillCircle((F32)kx, (F32)(track.mTop + track.mBottom) / 2.f, hot ? 6.f : 5.f, tint, 16);
+        const S32 ky = (track.mTop + track.mBottom) / 2, kr = hot ? 6 : 5;
+        kvui::sliderKnob(LLRect(kx - kr, ky + kr, kx + kr, ky - kr), tint, true, hot);
         addHit(sliderRect[id], H_SLIDER, id);
     }
     used += 20;
@@ -473,7 +483,7 @@ void KVCameraView::Impl::slider(bool paint, S32 x, S32 y, S32 w, S32 id, const s
 // chips laid out in rows that wrap; returns the height used
 S32 KVCameraView::Impl::chipRow(bool paint, S32 x, S32 y, S32 w, const std::vector<std::string>& labels, S32 selected, S32 act_code, const LLColor4& tint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 cx = x;
     S32 rows = 1;
     const S32 ch = lh + 8;
@@ -505,7 +515,7 @@ void KVCameraView::Impl::drawRig(S32 top)
     dialRect = LLRect(x0, top, x0 + D, top - D);
     const LLRect zoomRect(dialRect.mRight + gp, top, dialRect.mRight + gp + zw, top - D);
     padRect = LLRect(zoomRect.mRight + gp, top, zoomRect.mRight + gp + D, top - D);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
 
     F32 az = 0.f, el = 0.f, dist = 0.f, fov = 0.f;
     readings(az, el, dist, fov);
@@ -516,27 +526,27 @@ void KVCameraView::Impl::drawRig(S32 top)
         const F32 cy = (F32)(dialRect.mTop + dialRect.mBottom) / 2.f;
         const F32 R = (F32)D / 2.f - 1.f;
         const bool hot = drag == D_DIAL || over(dialRect);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillCircle(cx, cy, R, mix(kBg, colA, 0.07f), 40);
         strokeCircle(cx, cy, R, 0.7f, withAlpha(colA, hot ? 0.9f : 0.5f));
-        strokeCircle(cx, cy, R * 0.62f, 0.5f, LLColor4(1.f, 1.f, 1.f, 0.12f));
+        strokeCircle(cx, cy, R * 0.62f, 0.5f, kvpalette::veil(0.12f));
         for (int i = 0; i < 36; ++i)
         {
             const F32 a = (F32)i * 3.14159f / 18.f;
             const bool major = (i % 9) == 0;
             const F32 r0 = R - (major ? 6.f : 3.f);
             dx_line_2d((S32)(cx + std::sin(a) * r0), (S32)(cy + std::cos(a) * r0), (S32)(cx + std::sin(a) * (R - 1.f)), (S32)(cy + std::cos(a) * (R - 1.f)),
-                major ? withAlpha(colA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.28f));
+                major ? withAlpha(colA, 0.9f) : kvpalette::veil(0.28f));
         }
         // the pointer: heading round the avatar, and how high the camera looks up or down along it
         const F32 a = az * 3.14159f / 180.f;
         const F32 rr = R * (0.30f + 0.5f * std::clamp((el + 80.f) / 160.f, 0.f, 1.f));
         ribbon({ LLVector2(cx, cy), LLVector2(cx + std::sin(a) * rr, cy + std::cos(a) * rr) }, 0.9f, withAlpha(colA, 0.9f));
         fillCircle(cx + std::sin(a) * rr, cy + std::cos(a) * rr, 3.5f, colA, 14);
-        fillCircle(cx, cy, 2.f, LLColor4(1.f, 1.f, 1.f, 0.85f), 10);
+        fillCircle(cx, cy, 2.f, kvpalette::veil(0.85f), 10);
         // the readings, in the dial itself
-        addText(text, llformat("AZ %+d", (S32)std::round(az)), sm, (S32)cx, (S32)cy - lh / 2 - 6, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
-        addText(text, llformat("EL %+d", (S32)std::round(el)), sm, (S32)cx, (S32)cy - lh / 2 - 6 - lh, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, llformat("AZ %+d", (S32)std::round(az)), sm, (S32)cx, (S32)cy - lh / 2 - 6, kDim, DXFont::HCENTER, DXFont::VCENTER);
+        addText(text, llformat("EL %+d", (S32)std::round(el)), sm, (S32)cx, (S32)cy - lh / 2 - 6 - lh, kDim, DXFont::HCENTER, DXFont::VCENTER);
         addHit(dialRect, H_DIAL);
     }
 
@@ -549,9 +559,9 @@ void KVCameraView::Impl::drawRig(S32 top)
         auto zbtn = [&](const LLRect& r, bool is_plus, S32 kind, S32 which)
         {
             const bool hov = over(r) || drag == which;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(r, hov ? withAlpha(colA, drag == which ? 0.7f : 0.25f) : LLColor4(1.f, 1.f, 1.f, 0.06f), true);
-            dx_rect_2d(r, hov ? withAlpha(colA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.2f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(r, hov ? withAlpha(colA, drag == which ? 0.7f : 0.25f) : kvpalette::veil(0.06f), true);
+            dx_rect_2d(r, hov ? withAlpha(colA, 0.9f) : kvpalette::veil(0.2f), false);
             const S32 mx = (r.mLeft + r.mRight) / 2;
             const S32 my = (r.mTop + r.mBottom) / 2;
             dx_line_2d(mx - 4, my, mx + 4, my, kText);
@@ -561,9 +571,9 @@ void KVCameraView::Impl::drawRig(S32 top)
         zbtn(plus, true, H_ZIN, D_ZIN);
         zbtn(minus, false, H_ZOUT, D_ZOUT);
         const S32 mid = (railRect.mLeft + railRect.mRight) / 2;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(LLRect(mid - 2, railRect.mTop - 3, mid + 3, railRect.mBottom + 3), LLColor4(1.f, 1.f, 1.f, 0.10f), true);
-        dx_rect_2d(LLRect(mid - 2, railRect.mTop - 3, mid + 3, railRect.mBottom + 3), LLColor4(1.f, 1.f, 1.f, 0.18f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(LLRect(mid - 2, railRect.mTop - 3, mid + 3, railRect.mBottom + 3), kvpalette::veil(0.10f), true);
+        dx_rect_2d(LLRect(mid - 2, railRect.mTop - 3, mid + 3, railRect.mBottom + 3), kvpalette::veil(0.18f), false);
         const F32 f = std::clamp(gAgentCamera.getCameraZoomFraction(), 0.f, 1.f);
         const S32 ky = railRect.mBottom + 3 + (S32)(f * (F32)(railRect.getHeight() - 6));
         dx_rect_2d(LLRect(mid - 2, railRect.mTop - 3, mid + 3, ky), withAlpha(colA, 0.45f), true);
@@ -575,14 +585,14 @@ void KVCameraView::Impl::drawRig(S32 top)
     // ---- the track pad ----
     {
         const bool hot = drag == D_PAD || over(padRect);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(padRect, mix(kBg, colA, 0.07f), true);
         for (int i = 1; i < 4; ++i)
         {
             const S32 gx = padRect.mLeft + padRect.getWidth() * i / 4;
             const S32 gy = padRect.mBottom + padRect.getHeight() * i / 4;
-            dx_line_2d(gx, padRect.mTop, gx, padRect.mBottom, LLColor4(1.f, 1.f, 1.f, i == 2 ? 0.20f : 0.08f));
-            dx_line_2d(padRect.mLeft, gy, padRect.mRight, gy, LLColor4(1.f, 1.f, 1.f, i == 2 ? 0.20f : 0.08f));
+            dx_line_2d(gx, padRect.mTop, gx, padRect.mBottom, kvpalette::veil(i == 2 ? 0.20f : 0.08f));
+            dx_line_2d(padRect.mLeft, gy, padRect.mRight, gy, kvpalette::veil(i == 2 ? 0.20f : 0.08f));
         }
         dx_rect_2d(padRect, withAlpha(colA, hot ? 0.9f : 0.5f), false);
         const S32 cx = (padRect.mLeft + padRect.mRight) / 2;
@@ -595,7 +605,7 @@ void KVCameraView::Impl::drawRig(S32 top)
             const S32 py = std::clamp(mouseY, padRect.mBottom + 4, padRect.mTop - 4);
             fillCircle((F32)px, (F32)py, 4.f, colA, 14);
         }
-        addText(text, kvtr("TRACK"), sm, cx, padRect.mBottom + 7, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, kvtr("TRACK"), sm, cx, padRect.mBottom + 7, kMute, DXFont::HCENTER, DXFont::VCENTER);
         addHit(padRect, H_PAD);
     }
 }
@@ -617,9 +627,12 @@ void KVCameraView::Impl::drawDock(S32 top)
         const bool on = i == sel;
         const bool hov = over(r);
         const bool down = hov && lit(r);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(r, down ? withAlpha(colA, 0.8f) : (on ? withAlpha(colA, 0.30f) : (hov ? withAlpha(colA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-        dx_rect_2d(r, on || hov ? withAlpha(colA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(r, colA, true, hov, down, on, false))
+        {
+            dx_rect_2d(r, down ? withAlpha(colA, 0.8f) : (on ? withAlpha(colA, 0.30f) : (hov ? withAlpha(colA, 0.18f) : kvpalette::veil(0.05f))), true);
+            dx_rect_2d(r, on || hov ? withAlpha(colA, 0.9f) : kvpalette::veil(0.16f), false);
+        }
         viewIcon(i, (F32)(r.mLeft + r.mRight) / 2.f, (F32)(r.mTop + r.mBottom) / 2.f, on || hov ? kText : kDim);
         addHit(r, H_VIEW, i);
         if (hov) { v.setToolTip(LLStringExplicit(kvtr(kViewTip[i]))); }
@@ -627,9 +640,12 @@ void KVCameraView::Impl::drawDock(S32 top)
     }
     const LLRect mr(x, top, x + more_w, top - dh);
     const bool hov = over(mr);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(mr, expanded ? withAlpha(colA, 0.22f) : (hov ? withAlpha(colA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(mr, hov || expanded ? withAlpha(colA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(mr, colA, true, hov, false, expanded, false))
+    {
+        dx_rect_2d(mr, expanded ? withAlpha(colA, 0.22f) : (hov ? withAlpha(colA, 0.18f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(mr, hov || expanded ? withAlpha(colA, 0.9f) : kvpalette::veil(0.16f), false);
+    }
     const F32 cx = (F32)(mr.mLeft + mr.mRight) / 2.f;
     const F32 cy = (F32)(mr.mTop + mr.mBottom) / 2.f;
     std::vector<LLVector2> chev;
@@ -642,9 +658,9 @@ void KVCameraView::Impl::drawDock(S32 top)
 
 void KVCameraView::Impl::drawTabs(S32 top)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 th = tabHeight();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     S32 widths[T_COUNT];
     S32 total = 0;
     for (S32 t = 0; t < T_COUNT; ++t)
@@ -662,9 +678,9 @@ void KVCameraView::Impl::drawTabs(S32 top)
         const bool sel = t == tab;
         const bool hov = over(r);
         if (sel) { dx_rect_2d(r, withAlpha(col, 0.16f), true); dx_rect_2d(r, withAlpha(col, 0.5f), false); }
-        else if (hov) { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.06f), true); }
+        else if (hov) { dx_rect_2d(r, kvpalette::veil(0.06f), true); }
         tabIcon(t, (F32)r.mLeft + 15.f, (F32)(r.mTop + r.mBottom) / 2.f, sel || hov ? col : mix(col, kDim, 0.4f), sel);
-        if (sel) { addText(text, kvtr(kTabName[t]), sm, r.mLeft + 28, (r.mTop + r.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER); }
+        if (sel) { addText(text, kvtr(kTabName[t]), sm, r.mLeft + 28, (r.mTop + r.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER); }
         addHit(r, H_TAB, t);
         x += widths[t] + gp;
     }
@@ -672,7 +688,7 @@ void KVCameraView::Impl::drawTabs(S32 top)
 
 void KVCameraView::Impl::drawFoot(S32 top)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 fh = footHeight();
     std::string msg;
     LLColor4 col = kMute;
@@ -683,13 +699,13 @@ void KVCameraView::Impl::drawFoot(S32 top)
         readings(az, el, dist, fov);
         msg = kvtrf("[DISTANCE] m  |  view [ANGLE]", { { "[DISTANCE]", llformat("%.1f", dist) }, { "[ANGLE]", llformat("%d", (S32)std::round(fov)) } });
     }
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(&v);
     const std::string tl = std::string("DISP: ") + themeName(theme);
     const S32 tw = sm->getWidth(tl) + 16;
     const LLRect tr(W - pad() - tw, top, W - pad(), top - fh);
     chip(tr, tl, false, true, colA);
     addHit(tr, H_THEME);
-    addText(text, fitText(sm, msg, tr.mLeft - pad() - 6), sm, pad() + 2, (top + top - fh) / 2, col, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, fitText(sm, msg, tr.mLeft - pad() - 6), sm, pad() + 2, (top + top - fh) / 2, col, DXFont::LEFT, DXFont::VCENTER);
 }
 
 // +--------------------------------------------------------------------------+
@@ -723,7 +739,7 @@ S32 KVCameraView::Impl::bodyFor(bool paint, S32 x, S32 y, S32 w)
 
 S32 KVCameraView::Impl::bodyLens(bool paint, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     LLViewerCamera* cam = LLViewerCamera::getInstance();
     S32 used = 0;
     const F32 lo = cam->getMinView();
@@ -779,7 +795,7 @@ S32 KVCameraView::Impl::bodyLens(bool paint, S32 x, S32 y, S32 w)
 
 S32 KVCameraView::Impl::bodyPresets(bool paint, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 used = 0;
     if (presetNames.empty())
     {
@@ -810,14 +826,14 @@ S32 KVCameraView::Impl::bodyPresets(bool paint, S32 x, S32 y, S32 w)
 
 S32 KVCameraView::Impl::bodyGuides(bool paint, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 used = 0;
     const bool on = gSavedSettings.getBOOL("CameraFramingEnabled");
     const S32 rh = lh + 12;
     if (paint)
     {
         const S32 mid = y - used - rh / 2;
-        addText(text, fitText(sm, kvtr("Show the guide on screen"), w - 44), sm, x + 2, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, kvtr("Show the guide on screen"), w - 44), sm, x + 2, mid, kText, DXFont::LEFT, DXFont::VCENTER);
         drawSwitch(x + w - 2, mid, on, kGlass, tabColor());
         addHit(LLRect(x, y - used, x + w, y - used - rh), H_ACT, A_GUIDE_ON);
     }
@@ -835,7 +851,7 @@ S32 KVCameraView::Impl::bodyGuides(bool paint, S32 x, S32 y, S32 w)
 
 S32 KVCameraView::Impl::bodyRec(bool paint, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     LLFloaterCamera* fl = floater();
     S32 used = 0;
     const LLFloaterCamera::ERecorderState state = fl ? fl->mRecorderState : LLFloaterCamera::RECORDER_STOPPED;
@@ -895,15 +911,15 @@ S32 KVCameraView::Impl::bodyRec(bool paint, S32 x, S32 y, S32 w)
         if (paint)
         {
             const LLRect tl(x + 2, y - used, x + w - 2, y - used - th);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(tl, LLColor4(0.f, 0.f, 0.f, 0.35f), true);
-            dx_rect_2d(tl, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
+            dx_rect_2d(tl, kvpalette::veil(0.14f), false);
             const F32 f = total > 0.f ? std::clamp(now_t / total, 0.f, 1.f) : 0.f;
             const S32 px = tl.mLeft + (S32)(f * (F32)tl.getWidth());
             dx_rect_2d(LLRect(tl.mLeft + 1, tl.mTop - 1, px, tl.mBottom + 1), withAlpha(state == LLFloaterCamera::RECORDER_RECORDING ? kBad : tc, 0.55f), true);
             dx_line_2d(px, tl.mTop + 2, px, tl.mBottom - 2, kText);
             addText(text, status, sm, x + 2, y - used - th - 4, scol);
-            addText(text, clock(now_t) + " / " + clock(total), sm, x + w - 2, y - used - th - 4, kDim, LLFontDX::RIGHT);
+            addText(text, clock(now_t) + " / " + clock(total), sm, x + w - 2, y - used - th - 4, kDim, DXFont::RIGHT);
         }
         used += th + 4 + lh + 8;
     }
@@ -915,10 +931,10 @@ S32 KVCameraView::Impl::bodyRec(bool paint, S32 x, S32 y, S32 w)
         if (paint)
         {
             const S32 mid = y - used - rh / 2;
-            addText(text, fitText(sm, kvtr("Loop"), w / 2 - 40), sm, x + 2, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(sm, kvtr("Loop"), w / 2 - 40), sm, x + 2, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             drawSwitch(x + w / 2 - 6, mid, loop, kGlass, tc);
             addHit(LLRect(x, y - used, x + w / 2 - 2, y - used - rh), H_ACT, A_LOOP);
-            addText(text, fitText(sm, kvtr("Smooth"), w / 2 - 40), sm, x + w / 2 + 6, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(sm, kvtr("Smooth"), w / 2 - 40), sm, x + w / 2 + 6, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             drawSwitch(x + w - 2, mid, smooth, kGlass, tc);
             addHit(LLRect(x + w / 2 + 2, y - used, x + w, y - used - rh), H_ACT, A_SMOOTH);
         }
@@ -939,9 +955,9 @@ S32 KVCameraView::Impl::bodyRec(bool paint, S32 x, S32 y, S32 w)
 void KVCameraView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -956,7 +972,7 @@ void KVCameraView::draw()
         m.presetNames.assign(names.begin(), names.end());
     }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -1141,7 +1157,7 @@ void KVCameraView::Impl::act(const Hit& h)
         gSavedSettings.setS32("KVCameraTab", tab);
         if (tab == T_PRESETS) { v.presetsChanged(); }
         break;
-    case H_THEME: gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount); break;
+    case H_THEME: kvui::nextWindowTheme(&v); break;
     case H_ACT:
         switch (h.a)
         {

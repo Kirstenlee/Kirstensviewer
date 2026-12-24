@@ -36,7 +36,6 @@
 #include "llappviewerwin32.h"
 
 #include "llthread.h"
-#include "llgl.h"
 #include "res/resource.h" // *FIX: for setting gIconResource.
 
 #include <fcntl.h>		//_O_APPEND
@@ -505,8 +504,6 @@ int APIENTRY WINMAIN(HINSTANCE hInstance,
 			LL_INFOS() << " No corruption detected." << LL_ENDL;
 		}
 #endif
-
-		gDXActive = true; // S24: renamed from gGLActive
 
 		viewer_app_ptr->cleanup();
 

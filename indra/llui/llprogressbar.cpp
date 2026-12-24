@@ -30,17 +30,16 @@
 
 #include "indra_constants.h"
 #include "llmath.h"
-#include "llgl.h"
 #include "llui.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lltimer.h"
-#include "llglheaders.h"
 
 #include "llfocusmgr.h"
+#include "kvshape.h"
 #include "lluictrlfactory.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "llcontrol.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 
 static LLDefaultChildRegistry::Register<LLProgressBar> r("progress_bar");
 
@@ -51,7 +50,7 @@ namespace
     // bar/fill images directly rather than through LLPanel/LLButton, so it needs its own copy of
     // the shader swap. Reuses the Controls category (RenderUIHueShiftControls) - same bucket as
     // sliders/scrollbars.
-    void drawProgressBarImage(LLUIImage* image, const LLRect& rect, const LLColor4& color)
+    void drawProgressBarImage(DXUIImage* image, const LLRect& rect, const LLColor4& color)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftControls", 0.f);
         F32 degrees = hue_shift_degrees;
@@ -95,6 +94,25 @@ void LLProgressBar::draw()
 	static LLTimer timer;
 	F32 alpha = getDrawContext().mAlpha;
 	
+	// [S24] stock art is drawn as a rounded rail and fill, with the same slow pulse
+	if (mImageFill && mImageFill->getName().compare(0, 11, "ProgressBar") == 0)
+	{
+		kvshape::Shape rail;
+		rail.plate = kvshape::PLATE_TRACK;
+		rail.alpha = alpha;
+		if (kvshape::draw(getLocalRect(), rail))
+		{
+			LLRect done = getLocalRect();
+			done.mRight = ll_round(getRect().getWidth() * (mPercentDone / 100.f));
+			kvshape::Shape bar;
+			bar.plate = kvshape::PLATE_THUMB;
+			bar.lit = 0.5f + 0.5f * (F32)sin(3.f * timer.getElapsedTimeF32());
+			bar.alpha = alpha;
+			if (done.getWidth() > 1) { kvshape::draw(done, bar); }
+			return;
+		}
+	}
+
     if (mImageBar) // optional according to parameters
     {
         LLColor4 image_bar_color = mColorBackground.get();

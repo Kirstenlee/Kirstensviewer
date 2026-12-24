@@ -529,7 +529,6 @@ Vuoi continuare?
 Nota: questa operazione cancellerà la cache.</notification>
 	<notification name="ChangeConnectionPort">Le impostazioni della porta avranno effetto dopo il riavvio di [APP_NAME].</notification>
 	<notification name="ChangeDeferredDebugSetting">La modifica della impostazione di debug avrà effetto dopo il riavvio di [APP_NAME].</notification>
-	<notification name="ChangeSkin">La nuova pelle comparirà dopo il riavvio di [APP_NAME].</notification>
 	<notification name="ChangeLanguage">La modifica della lingua avrà effetto dopo il riavvio di [APP_NAME].</notification>
 	<notification name="GoToAuctionPage">
 		Vai alla pagina web [SECOND_LIFE] per vedere i dettagli dell'asta oppure fai un'offerta?
@@ -3155,10 +3154,9 @@ Rivendicare questo lotto?
 '[LIST_NAME]' contiene [MAP_SIZE] voci.
 
 Vuoi davvero eliminare questo elenco?
-<form name="form"><button name="DeleteList" text="Elimina" /><button name="Cancel" text="Annulla" /></form></notification><notification name="SaveUIHueProfileAs" label="Salva profilo tonalità interfaccia">Salva i cursori di tonalità attuali dell'interfaccia come profilo colore:<form name="form"><button name="Cancel" text="Annulla" /><button name="OK" text="OK" /></form></notification><notification name="RenameGesture" label="Rinomina gesture">Nuovo nome della gesture:<form name="form"><button name="Cancel" text="Annulla" /><button name="OK" text="OK" /></form></notification><notification name="RenameLandmark" label="Rinomina punto di riferimento">Scegli un nuovo nome per [NAME]<form name="form"><button name="Cancel" text="Annulla" /><button name="OK" text="OK" /></form></notification><notification name="RenameItem" label="Rinomina elemento selezionato">
 Scegli un nuovo nome per:
 [NAME]
-<form name="form"><button name="Cancel" text="Annulla" /><button name="OK" text="OK" /></form></notification><notification name="LoginCantRemoveCurUsername">Per dimenticare l'utente connesso devi uscire.<usetemplate name="okcancelbuttons" notext="Annulla" yestext="Conferma ed esci" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="Cancel" text="Annulla" /><button name="OK" text="OK" /><button name="DeleteList" text="Elimina" /></form></notification><notification name="LoginCantRemoveCurUsername">Per dimenticare l'utente connesso devi uscire.<usetemplate name="okcancelbuttons" notext="Annulla" yestext="Conferma ed esci" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 Abbiamo problemi di connessione. Potrebbe esserci un problema con la tua connessione a Internet o con [SECOND_LIFE_GRID].
 
 Puoi controllare la connessione a Internet e riprovare tra qualche minuto, oppure fare clic su Aiuto per visitare [SUPPORT_SITE].
@@ -3415,4 +3413,7 @@ La destinazione è stata impostata nella schermata di accesso:
 Premi Accedi quando vuoi.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Rinomina gesture">Nuovo nome della gesture:<form name="form"><button name="Cancel" text="Annulla" /></form></notification><notification name="RenameLandmark" label="Rinomina punto di riferimento">Scegli un nuovo nome per [NAME]<form name="form"><button name="Cancel" text="Annulla" /></form></notification><notification name="RenameItem" label="Rinomina l'oggetto selezionato">
+Scegli un nuovo nome per:
+[NAME]
+<form name="form"><button name="Cancel" text="Annulla" /></form></notification></notifications>

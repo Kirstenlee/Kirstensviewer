@@ -32,7 +32,7 @@ Owner [OWNER]
      height="30"
      left="8"
      name="object_name"
-     text_color="White"
+     text_color="UiTextBright"
      top="6"
      use_ellipses="true"
      word_wrap="true"
@@ -56,7 +56,7 @@ owner secondlife:///app/agent/0e346d8b-4433-4d66-a6b0-fd37083abc4c/about
    halign="right"
    right="-5"
    name="price_text"
-   text_color="White"
+   text_color="UiTextBright"
    top="60"
    font_shadow="none"
    width="60">
@@ -104,7 +104,7 @@ L$30,000
    height="20"
    label="Buy"
    left="8"
-   name="buy_btn"
+   name="buy_btn" role="caution"
    top="121"
    width="80" />
   <button
@@ -112,7 +112,7 @@ L$30,000
    height="20"
    label="Pay"
    left_delta="0"
-   name="pay_btn"
+   name="pay_btn" role="caution"
    top_delta="0"
    width="80" />
   <button

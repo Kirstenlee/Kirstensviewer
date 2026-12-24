@@ -564,13 +564,6 @@ void LLTemplateMessageReader::logRanOffEndOfPacket( const LLHost& host, const S3
     //            Exception callback (MX_RAN_OFF_END_OF_PACKET) is still triggered for stats.
     //            If you need packet corruption debugging, use Wireshark - don't spam console.
 
-    // Preserved verbose logging if explicitly requested (rare debug mode)
-    if(gMessageSystem->mVerboseLog)
-    {
-        LL_INFOS() << "MSG: -> " << host << "\tREAD PAST END:\t"
-//              << mCurrentRecvPacketID << " "
-                << getMessageName() << LL_ENDL;
-    }
     gMessageSystem->callExceptionFunc(MX_RAN_OFF_END_OF_PACKET);
 }
 

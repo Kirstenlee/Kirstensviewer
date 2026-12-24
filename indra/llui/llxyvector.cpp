@@ -35,7 +35,7 @@
 #include "llrect.h"
 
 #include "lluictrlfactory.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llmath.h"
 

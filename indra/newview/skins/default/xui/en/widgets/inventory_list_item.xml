@@ -35,7 +35,7 @@
     parse_urls="false"
     use_ellipses="true"
     name="item_name"
-    text_color="white"
+    text_color="UiTextBright"
     top="4"
     value="..."
     width="359" />

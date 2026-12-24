@@ -34,11 +34,11 @@
 #include "llcontrol.h"
 #include "llui.h"
 #include "lluictrlfactory.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "llwindow.h"
 
-#include "lldxtexture.h"
-#include "DXRender2DUtils.h"
+#include "DXTextureBase.h"
+#include "DXDraw2D.h"
 
 static LLDefaultChildRegistry::Register<LLIconCtrl> r("icon");
 
@@ -51,7 +51,7 @@ namespace
     // the identical fix. Reuses the Controls category's hue value (RenderUIHueShiftControls) -
     // icons don't have their own category and are the closest sibling to buttons; a dedicated
     // category can be split out later if finer control turns out to be wanted.
-    void drawIconImage(LLUIImage* image, const LLRect& rect, const LLColor4& color)
+    void drawIconImage(DXUIImage* image, const LLRect& rect, const LLColor4& color)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftControls", 0.f);
         F32 degrees = hue_shift_degrees;

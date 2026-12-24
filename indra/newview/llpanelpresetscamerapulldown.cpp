@@ -24,36 +24,49 @@
  * $/LicenseInfo$
  */
 
+/**
+ * [S24] drawn drop-down
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 #include "llviewerprecompiledheaders.h"
 
 #include "llpanelpresetscamerapulldown.h"
 
-#include "llviewercontrol.h"
-#include "llstatusbar.h"
-
-#include "llbutton.h"
-#include "lltabcontainer.h"
+#include "kvlang.h"
 #include "llfloatercamera.h"
 #include "llfloaterreg.h"
-#include "llfloaterpreference.h"
 #include "llpresetsmanager.h"
-#include "llsliderctrl.h"
-#include "llscrolllistctrl.h"
 #include "lltrans.h"
+#include "llviewercontrol.h"
 
-///----------------------------------------------------------------------------
-/// Class LLPanelPresetsCameraPulldown
-///----------------------------------------------------------------------------
-
-// Default constructor
+// [S24] XUI is the shell only; everything inside is drawn
 LLPanelPresetsCameraPulldown::LLPanelPresetsCameraPulldown()
+:   KVDropPanel(240)
 {
-    mCommitCallbackRegistrar.add("Presets.toggleCameraFloater", boost::bind(&LLPanelPresetsCameraPulldown::onViewButtonClick, this, _2));
-    mCommitCallbackRegistrar.add("PresetsCamera.RowClick", boost::bind(&LLPanelPresetsCameraPulldown::onRowClick, this, _2));
-
-    buildFromFile( "panel_presets_camera_pulldown.xml");
+    buildFromFile("panel_presets_camera_pulldown.xml");
 }
 
+// [LL] follow the preset list
 bool LLPanelPresetsCameraPulldown::postBuild()
 {
     LLPresetsManager* presetsMgr = LLPresetsManager::getInstance();
@@ -61,92 +74,50 @@ bool LLPanelPresetsCameraPulldown::postBuild()
     {
         // Make sure there is a default preference file
         presetsMgr->createMissingDefault(PRESETS_CAMERA);
-
         presetsMgr->startWatching(PRESETS_CAMERA);
 
         presetsMgr->setPresetListChangeCameraCallback(boost::bind(&LLPanelPresetsCameraPulldown::populatePanel, this));
     }
-
     populatePanel();
 
     return LLPanelPulldown::postBuild();
 }
 
+// [S24] the names are read from disk here, not while drawing
 void LLPanelPresetsCameraPulldown::populatePanel()
 {
     LLPresetsManager::getInstance()->loadPresetNamesFromDir(PRESETS_CAMERA, mPresetNames, DEFAULT_BOTTOM);
-
-    LLScrollListCtrl* scroll = getChild<LLScrollListCtrl>("preset_camera_list");
-
-    if (scroll && mPresetNames.begin() != mPresetNames.end())
-    {
-        scroll->clearRows();
-
-        std::string active_preset = gSavedSettings.getString("PresetCameraActive");
-        if (active_preset == PRESETS_DEFAULT)
-        {
-            active_preset = LLTrans::getString(PRESETS_DEFAULT);
-        }
-
-        for (std::list<std::string>::const_iterator it = mPresetNames.begin(); it != mPresetNames.end(); ++it)
-        {
-            const std::string& name = *it;
-            LL_DEBUGS() << "adding '" << name << "'" << LL_ENDL;
-
-            LLSD row;
-            row["columns"][0]["column"] = "preset_name";
-            row["columns"][0]["value"] = name;
-
-            bool is_selected_preset = false;
-            if (name == active_preset)
-            {
-                row["columns"][1]["column"] = "icon";
-                row["columns"][1]["type"] = "icon";
-                row["columns"][1]["value"] = "Check_Mark";
-
-                is_selected_preset = true;
-            }
-
-            LLScrollListItem* new_item = scroll->addElement(row);
-            new_item->setSelected(is_selected_preset);
-        }
-    }
 }
 
-void LLPanelPresetsCameraPulldown::onRowClick(const LLSD& user_data)
+// [S24] a row per view, the one in force lit
+void LLPanelPresetsCameraPulldown::layout()
 {
-    LLScrollListCtrl* scroll = getChild<LLScrollListCtrl>("preset_camera_list");
+    header(kvtr("CAMERA VIEWS"));
 
-    if (scroll)
+    std::string active = gSavedSettings.getString("PresetCameraActive");
+    if (active == PRESETS_DEFAULT)
     {
-        LLScrollListItem* item = scroll->getFirstSelected();
-        if (item)
-        {
-            std::string name = item->getColumn(1)->getValue().asString();
-
-            LL_DEBUGS() << "selected '" << name << "'" << LL_ENDL;
-            LLFloaterCamera::switchToPreset(name);
-
-            // Scroll grabbed focus, drop it to prevent selection of parent menu
-            setFocus(false);
-
-            setVisible(false);
-        }
-        else
-        {
-            LL_DEBUGS() << "none selected" << LL_ENDL;
-        }
+        active = LLTrans::getString(PRESETS_DEFAULT);
     }
-    else
+
+    const S32 max_rows = 10;
+    const S32 first = scrollFirst((S32)mPresetNames.size(), max_rows);
+    S32 row = 0;
+    for (const std::string& name : mPresetNames)
     {
-        LL_DEBUGS() << "no scroll" << LL_ENDL;
+        if (row >= first && row < first + max_rows)
+        {
+            listRow(name, name == active,
+                    [this, name]()
+                    {
+                        setVisible(false);
+                        LLFloaterCamera::switchToPreset(name);
+                    });
+        }
+        ++row;
     }
-}
 
-void LLPanelPresetsCameraPulldown::onViewButtonClick(const LLSD& user_data)
-{
-    // close the minicontrol, we're bringing up the big one
-    setVisible(false);
-
-    LLFloaterReg::toggleInstanceOrBringToFront("camera");
+    skip(4);
+    pills({ { kvtr("Camera controls"), true, false,
+              [this]() { setVisible(false); LLFloaterReg::toggleInstanceOrBringToFront("camera"); } } });
 }

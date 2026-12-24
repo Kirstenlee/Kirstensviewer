@@ -33,7 +33,7 @@
 
 #include "llagent.h"
 #include "llhudeffect.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llui.h"
 #include "llviewercontrol.h"
 #include "llviewerobjectlist.h"

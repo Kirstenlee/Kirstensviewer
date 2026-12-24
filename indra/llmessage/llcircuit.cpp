@@ -119,17 +119,12 @@ LLCircuitData::~LLCircuitData()
     cleanupTransferConnection();
 
     // remove all pending reliable messages on this circuit
-    std::vector<TPACKETID> doomed;
     reliable_iter iter;
     reliable_iter end = mUnackedPackets.end();
     for(iter = mUnackedPackets.begin(); iter != end; ++iter)
     {
         packetp = iter->second;
         gMessageSystem->mFailedResendPackets++;
-        if(gMessageSystem->mVerboseLog)
-        {
-            doomed.push_back(packetp->mPacketID);
-        }
         if (packetp->mCallback)
         {
             packetp->mCallback(packetp->mCallbackData,LL_ERR_CIRCUIT_GONE);
@@ -148,10 +143,6 @@ LLCircuitData::~LLCircuitData()
     {
         packetp = iter->second;
         gMessageSystem->mFailedResendPackets++;
-        if(gMessageSystem->mVerboseLog)
-        {
-            doomed.push_back(packetp->mPacketID);
-        }
         if (packetp->mCallback)
         {
             packetp->mCallback(packetp->mCallbackData,LL_ERR_CIRCUIT_GONE);
@@ -164,15 +155,6 @@ LLCircuitData::~LLCircuitData()
         delete packetp;
     }
 
-    // log aborted reliable packets for this circuit.
-    if(gMessageSystem->mVerboseLog && !doomed.empty())
-    {
-        std::ostringstream str;
-        std::ostream_iterator<TPACKETID> append(str, " ");
-        str << "MSG: -> " << mHost << "\tABORTING RELIABLE:\t";
-        std::copy(doomed.begin(), doomed.end(), append);
-        LL_INFOS() << str.str() << LL_ENDL;
-    }
 }
 
 
@@ -216,13 +198,6 @@ void LLCircuitData::ackReliablePacket(TPACKETID packet_num)
 
     if (packetp)
     {
-        if (gMessageSystem->mVerboseLog)
-        {
-            std::ostringstream str;
-            str << "MSG: <- " << packetp->mHost << "\tRELIABLE ACKED:\t"
-                << packetp->mPacketID;
-            LL_INFOS() << str.str() << LL_ENDL;
-        }
         if (packetp->mCallback)
         {
             if (packetp->mTimeout < F32Seconds(0.f))   // negative timeout will always return timeout even for successful ack, for debugging
@@ -321,14 +296,6 @@ S32 LLCircuitData::resendUnackedPackets(const F64Seconds now)
 
             gMessageSystem->mResentPackets++;
 
-            if(gMessageSystem->mVerboseLog)
-            {
-                std::ostringstream str;
-                str << "MSG: -> " << packetp->mHost
-                    << "\tRESENDING RELIABLE:\t" << packetp->mPacketID;
-                LL_INFOS() << str.str() << LL_ENDL;
-            }
-
             packetp->mBuffer[0] |= LL_RESENT_FLAG;  // tag packet id as being a resend
 
             gMessageSystem->sendPacketToSocket((char *)packetp->mBuffer, packetp->mBufferLength,
@@ -379,14 +346,6 @@ S32 LLCircuitData::resendUnackedPackets(const F64Seconds now)
             //  LL_INFOS() << "Packet name " << packetp->mMessageName << LL_ENDL;
             //}
             gMessageSystem->mFailedResendPackets++;
-
-            if(gMessageSystem->mVerboseLog)
-            {
-                std::ostringstream str;
-                str << "MSG: -> " << packetp->mHost << "\tABORTING RELIABLE:\t"
-                    << packetp->mPacketID;
-                LL_INFOS() << str.str() << LL_ENDL;
-            }
 
             // Update stats
             mUnackedPacketCount--;
@@ -766,12 +725,6 @@ void LLCircuitData::checkPacketInID(TPACKETID id, bool receive_resent)
 
         if (mPotentialLostPackets.find(id) != mPotentialLostPackets.end())
         {
-            if(gMessageSystem->mVerboseLog)
-            {
-                std::ostringstream str;
-                str << "MSG: <- " << mHost << "\tRECOVERING LOST:\t" << id;
-                LL_INFOS() << str.str() << LL_ENDL;
-            }
             //          LL_INFOS() << "removing potential lost: " << id << LL_ENDL;
             mPotentialLostPackets.erase(id);
         }
@@ -784,13 +737,6 @@ void LLCircuitData::checkPacketInID(TPACKETID id, bool receive_resent)
             {
                 while (index != id)
                 {
-                    if(gMessageSystem->mVerboseLog)
-                    {
-                        std::ostringstream str;
-                        str << "MSG: <- " << mHost << "\tPACKET GAP:\t"
-                            << index;
-                        LL_INFOS() << str.str() << LL_ENDL;
-                    }
 
 //                      LL_INFOS() << "adding potential lost: " << index << LL_ENDL;
                     mPotentialLostPackets[index] = time;
@@ -802,13 +748,6 @@ void LLCircuitData::checkPacketInID(TPACKETID id, bool receive_resent)
             else
             {
                 LL_INFOS() << "packet_out_of_order - got packet " << id << " expecting " << index << " from " << mHost << LL_ENDL;
-                if(gMessageSystem->mVerboseLog)
-                {
-                    std::ostringstream str;
-                    str << "MSG: <- " << mHost << "\tPACKET GAP:\t"
-                        << id << " expected " << index;
-                    LL_INFOS() << str.str() << LL_ENDL;
-                }
             }
 
             mPacketsInID = id + 1;
@@ -1051,13 +990,6 @@ bool LLCircuitData::updateWatchDogTimers(LLMessageSystem *msgsys)
                 // let's call this one a loss!
                 mPacketsLost++;
                 gMessageSystem->mLostPackets++;
-                if (gMessageSystem->mVerboseLog)
-                {
-                    std::ostringstream str;
-                    str << "MSG: <- " << mHost << "\tLOST PACKET:\t"
-                        << (*it).first;
-                    LL_INFOS() << str.str() << LL_ENDL;
-                }
                 mPotentialLostPackets.erase(it++);
             }
             else
@@ -1227,14 +1159,6 @@ void LLCircuit::sendAcks(F32 collect_time)
             gMessageSystem->sendMessage(host);
         }
 
-        if (gMessageSystem->mVerboseLog)
-        {
-            std::ostringstream str;
-            str << "MSG: -> " << host << "\tPACKET ACKS:\t";
-            std::ostream_iterator<TPACKETID> append(str, " ");
-            std::copy(acks.begin(), acks.end(), append);
-            LL_INFOS() << str.str() << LL_ENDL;
-        }
     }
 }
 

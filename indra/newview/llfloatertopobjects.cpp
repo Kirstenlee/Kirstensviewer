@@ -31,7 +31,7 @@
 // library includes
 #include "message.h"
 #include "llavatarnamecache.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 
 #include "llagent.h"
 #include "llbutton.h"

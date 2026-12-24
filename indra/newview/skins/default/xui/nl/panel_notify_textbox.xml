@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_notify_textbox"><panel name="control_panel"><button name="ignore_btn" label="Negeren" /><button name="btn_submit" label="Verzenden" /></panel><panel name="textbox_panel"><text_editor name="message" value="bericht" /></panel></panel>

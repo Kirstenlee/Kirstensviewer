@@ -529,23 +529,7 @@ const bool LLConversationItemSession::getTime(F64& time) const
     return has_time;
 }
 
-void LLConversationItemSession::dumpDebugData(bool dump_children)
-{
-    // Session info
-    LL_INFOS() << "Merov debug : session " << this << ", uuid = " << mUUID << ", name = " << mName << ", is loaded = " << mIsLoaded << LL_ENDL;
-    // Children info
-    if (dump_children)
-    {
-        for (child_list_t::iterator iter = mChildren.begin(); iter != mChildren.end(); iter++)
-        {
-            LLConversationItemParticipant* participant = dynamic_cast<LLConversationItemParticipant*>((*iter).get());
-            if (participant)
-            {
-                participant->dumpDebugData();
-            }
-        }
-    }
-}
+// [S24] dumpDebugData() removed: it only fed LL_INFOS, which is compiled out.
 
 // should be invoked only for P2P sessions
 void LLConversationItemSession::onAvatarNameCache(const LLAvatarName& av_name)
@@ -650,10 +634,7 @@ LLConversationItemSession* LLConversationItemParticipant::getParentSession()
     return parent_session;
 }
 
-void LLConversationItemParticipant::dumpDebugData()
-{
-    LL_INFOS() << "Merov debug : participant, uuid = " << mUUID << ", name = " << mName << ", display name = " << mDisplayName << ", muted = " << isVoiceMuted() << ", moderator = " << mIsModerator << LL_ENDL;
-}
+// [S24] dumpDebugData() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLConversationItemParticipant::setDisplayModeratorRole(bool displayRole)
 {

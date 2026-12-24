@@ -469,39 +469,151 @@
   <word en="Home will come here" to="Ana Sayfa buraya gelecek" />
   <word en="Click a destination, then Teleport on its page." to="Bir hedefe tıklayın, sonra sayfasında Işınlan'a basın." />
   <word en="No answer from the guide." to="Rehberden yanıt yok." />
-  <word en="SKIES" to="GÖKYÜZLERİ" />
-  <word en="WATER" to="SU" />
-  <word en="DAYS" to="GÜNLER" />
   <word en="sky" to="gökyüzü" />
   <word en="water" to="su" />
   <word en="day" to="gün" />
+  <word en="Water" to="Su" />
+  <word en="Ground" to="Zemin" />
+  <word en="Sky 2" to="Gök 2" />
+  <word en="Sky 3" to="Gök 3" />
+  <word en="Sky 4" to="Gök 4" />
+  <word en="Sun height" to="Güneş yüksekliği" />
+  <word en="Sun direction" to="Güneş yönü" />
+  <word en="Moon height" to="Ay yüksekliği" />
+  <word en="Moon direction" to="Ay yönü" />
+  <word en="Brightness" to="Parlaklık" />
+  <word en="HDR ambiance" to="HDR ortam ışığı" />
+  <word en="Haze horizon" to="Ufuk pusu" />
+  <word en="Haze density" to="Pus yoğunluğu" />
+  <word en="Moisture" to="Nem" />
+  <word en="Droplet radius" to="Damla yarıçapı" />
+  <word en="Ice level" to="Buz düzeyi" />
+  <word en="Density multiplier" to="Yoğunluk çarpanı" />
+  <word en="Distance multiplier" to="Mesafe çarpanı" />
+  <word en="Max altitude" to="En fazla yükseklik" />
+  <word en="Coverage" to="Kapsama" />
+  <word en="Variance" to="Değişkenlik" />
+  <word en="Scroll X" to="Kaydırma X" />
+  <word en="Scroll Y" to="Kaydırma Y" />
+  <word en="Density X" to="Yoğunluk X" />
+  <word en="Density Y" to="Yoğunluk Y" />
+  <word en="Density depth" to="Yoğunluk derinliği" />
+  <word en="Detail X" to="Ayrıntı X" />
+  <word en="Detail Y" to="Ayrıntı Y" />
+  <word en="Detail depth" to="Ayrıntı derinliği" />
+  <word en="Sun size" to="Güneş boyutu" />
+  <word en="Moon size" to="Ay boyutu" />
+  <word en="Moon brightness" to="Ay parlaklığı" />
+  <word en="Stars" to="Yıldızlar" />
+  <word en="Glow size" to="Işıma boyutu" />
+  <word en="Glow focus" to="Işıma odağı" />
+  <word en="Fog density" to="Sis yoğunluğu" />
+  <word en="Underwater modifier" to="Su altı çarpanı" />
+  <word en="Large waves X" to="Büyük dalgalar X" />
+  <word en="Large waves Y" to="Büyük dalgalar Y" />
+  <word en="Small waves X" to="Küçük dalgalar X" />
+  <word en="Small waves Y" to="Küçük dalgalar Y" />
+  <word en="Wavelet scale X" to="Dalgacık ölçeği X" />
+  <word en="Wavelet scale Y" to="Dalgacık ölçeği Y" />
+  <word en="Wavelet scale Z" to="Dalgacık ölçeği Z" />
+  <word en="Fresnel scale" to="Fresnel ölçeği" />
+  <word en="Fresnel offset" to="Fresnel kayması" />
+  <word en="Refraction above" to="Su üstü kırılma" />
+  <word en="Refraction below" to="Su altı kırılma" />
+  <word en="Blur" to="Bulanıklık" />
+  <word en="What you see now" to="Şu an gördüğünüz" />
+  <word en="That item could not be loaded." to="Bu öğe yüklenemedi." />
+  <word en="That file is not an environment, or it is damaged." to="Bu dosya bir ortam değil ya da hasarlı." />
+  <word en="That file could not be converted." to="Bu dosya dönüştürülemedi." />
+  <word en="Move [NAME] to the trash?" to="[NAME] çöp kutusuna taşınsın mı?" />
+  <word en="Remove [NAME] from your files?" to="[NAME] dosyalarınızdan kaldırılsın mı?" />
+  <word en="Exported." to="Dışa aktarıldı." />
+  <word en="The file could not be written." to="Dosya yazılamadı." />
+  <word en="New sky" to="Yeni gökyüzü" />
+  <word en="New water" to="Yeni su" />
+  <word en="New day cycle" to="Yeni gün döngüsü" />
   <word en="That preset could not be read." to="Bu ön ayar okunamadı." />
-  <word en="ENVIRONMENTS" to="ORTAMLAR" />
-  <word en="MY INVENTORY" to="ENVANTERİM" />
-  <word en="WINDLIGHT PRESETS" to="WINDLIGHT ÖN AYARLARI" />
-  <word en="A restriction is stopping environment changes. You can browse, but not apply." to="Bir kısıtlama ortam değişikliklerini engelliyor. Göz atabilir ama uygulayamazsınız." />
-  <word en="No presets were found." to="Ön ayar bulunamadı." />
-  <word en="Nothing matches." to="Eşleşen bir şey yok." />
-  <word en="SHOW ALL FOLDERS" to="TÜM KLASÖRLERİ GÖSTER" />
-  <word en="PREVIEW AS I BROWSE" to="GEZERKEN ÖNİZLE" />
-  <word en="[COUNT] shown of [TOTAL]" to="[TOTAL] içinden [COUNT] gösteriliyor" />
-  <word en="APPLY TO ME" to="BANA UYGULA" />
-  <word en="APPLY TO PARCEL" to="PARSELE UYGULA" />
-  <word en="APPLY TO REGION" to="BÖLGEYE UYGULA" />
-  <word en="only you see it" to="yalnızca siz görürsünüz" />
-  <word en="inventory items only" to="yalnızca envanter öğeleri" />
-  <word en="for the parcel" to="parsel için" />
-  <word en="not available here" to="burada kullanılamaz" />
-  <word en="for the region" to="bölge için" />
-  <word en="MORE" to="DİĞER" />
+  <word en="[NAME] is now your lighting." to="[NAME] artık sizin aydınlatmanız." />
+  <word en="Saved [NAME]." to="[NAME] kaydedildi." />
+  <word en="My lighting" to="Aydınlatmam" />
+  <word en="The item could not be saved." to="Öğe kaydedilemedi." />
+  <word en="The parcel could not be identified." to="Parsel belirlenemedi." />
+  <word en="the whole region" to="tüm bölge" />
+  <word en="the parcel it came from" to="alındığı parsel" />
+  <word en="Apply [NAME] to [WHERE]? You will also be switched back to the shared environment." to="[NAME] şuraya uygulansın mı: [WHERE]? Ayrıca paylaşılan ortama geri döneceksiniz." />
+  <word en="Sent to the land." to="Araziye gönderildi." />
+  <word en="That track is full." to="Bu iz dolu." />
+  <word en="Water and ground need at least one frame." to="Su ve zemin en az bir kare gerektirir." />
+  <word en="That track is empty." to="Bu iz boş." />
+  <word en="Track copied." to="İz kopyalandı." />
+  <word en="Water goes on the water track, skies on the others." to="Su, su izine; gökyüzleri diğer izlere konur." />
+  <word en="This day cycle cannot be changed." to="Bu gün döngüsü değiştirilemez." />
+  <word en="Drag a sky, water or day onto a track." to="Bir gökyüzü, su veya günü bir ize sürükleyin." />
+  <word en="That file could not be read." to="Bu dosya okunamadı." />
+  <word en="Only items you may copy and pass on can go into a day cycle here." to="Buradaki gün döngüsüne yalnızca kopyalayabildiğiniz ve başkasına verebildiğiniz öğeler eklenebilir." />
+  <word en="ENVIRONMENT" to="ORTAM" />
+  <word en="QUICK" to="HIZLI" />
+  <word en="KEEP" to="TUT" />
+  <word en="KEEP AFTER RELOG" to="GİRİŞTE KORU" />
+  <word en="A restriction is stopping environment changes." to="Bir kısıtlama ortam değişikliklerini engelliyor." />
+  <word en="ALL" to="TÜMÜ" />
+  <word en="INVENTORY" to="ENVANTER" />
+  <word en="PRESETS" to="ÖN AYAR" />
+  <word en="FILES" to="DOSYA" />
+  <word en="SKY" to="GÖK" />
+  <word en="WATER" to="SU" />
+  <word en="DAY" to="GÜNDÜZ" />
+  <word en="HIDE LIBRARY" to="KİTAPLIĞI GİZLE" />
+  <word en="MADE BY ME" to="BENİM YAPTIKLARIM" />
+  <word en="IMPORT" to="İÇE AL" />
+  <word en="EXPORT" to="DIŞA VER" />
+  <word en="REMOVE" to="KALDIR" />
   <word en="NEW" to="YENİ" />
-  <word en="EDIT" to="DÜZENLE" />
-  <word en="DELETE" to="SİL" />
-  <word en="To keep a preset, import it in a New sky or water editor and save it." to="Ön ayarı saklamak için Yeni gökyüzü veya su düzenleyicisine aktarıp kaydedin." />
-  <word en="USE SHARED ENVIRONMENT" to="ORTAK ORTAMI KULLAN" />
-  <word en="You are seeing the shared environment." to="Ortak ortamı görüyorsunuz." />
-  <word en="You are seeing your own choice." to="Kendi seçiminizi görüyorsunuz." />
-  <word en="You are seeing [NAME]." to="Şu an gördüğünüz: [NAME]." />
+  <word en="RENAME" to="ADLANDIR" />
+  <word en="between frames" to="kareler arasında" />
+  <word en="unsaved" to="kaydedilmedi" />
+  <word en="BEACON" to="İŞARET" />
+  <word en="Sun position" to="Güneş konumu" />
+  <word en="Moon position" to="Ay konumu" />
+  <word en="ADD FRAME" to="KARE EKLE" />
+  <word en="DELETE FRAME" to="KARE SİL" />
+  <word en="PLAY" to="OYNAT" />
+  <word en="PASTE" to="YAPIŞTIR" />
+  <word en="CLEAR" to="TEMİZLE" />
+  <word en="Ambient" to="Ortam sesi" />
+  <word en="Sunlight" to="Güneş ışığı" />
+  <word en="Cloud" to="Bulut" />
+  <word en="Fog colour" to="Sis rengi" />
+  <word en="LIGHT" to="IŞIK" />
+  <word en="ATMOSPHERE" to="ATMOSFER" />
+  <word en="CLOUDS" to="BULUTLAR" />
+  <word en="SUN &amp; MOON" to="GÜNEŞ VE AY" />
+  <word en="Blue horizon" to="Mavi ufuk" />
+  <word en="Blue density" to="Mavi yoğunluğu" />
+  <word en="Cloud colour" to="Bulut rengi" />
+  <word en="Cloud image" to="Bulut görseli" />
+  <word en="Sun image" to="Güneş görseli" />
+  <word en="Moon image" to="Ay görseli" />
+  <word en="FOG" to="SİS" />
+  <word en="WAVES" to="DALGALAR" />
+  <word en="SURFACE" to="YÜZEY" />
+  <word en="Normal map" to="Normal haritası" />
+  <word en="BACK TO SHARED" to="PAYLAŞILANA DÖN" />
+  <word en="REVERT" to="GERİ ÇEVİR" />
+  <word en="COMPARE" to="KARŞILAŞTIR" />
+  <word en="SAVE" to="KAYDET" />
+  <word en="SAVE AS" to="FARKLI KAYDET" />
+  <word en="APPLY TO" to="UYGULA:" />
+  <word en="ME" to="BANA" />
+  <word en="PARCEL" to="PARSEL" />
+  <word en="REGION" to="BÖLGE" />
+  <word en="Not yours to copy, so it cannot be saved. Start from one of your own to keep changes." to="Kopyalama izniniz yok, bu yüzden kaydedilemez. Değişiklikleri saklamak için kendi öğelerinizden biriyle başlayın." />
+  <word en="Click a frame to edit it. Drag a sky, water or day from the library onto a track." to="Düzenlemek için bir kareye tıklayın. Kitaplıktan bir gökyüzü, su veya günü bir ize sürükleyin." />
+  <word en="Previewing only. Nothing is applied until you say so." to="Yalnızca önizleme. Siz istemeden hiçbir şey uygulanmaz." />
+  <word en="This is your own lighting now." to="Bu artık sizin kendi aydınlatmanız." />
+  <word en="Nothing changes until you touch a control." to="Bir denetime dokunana kadar hiçbir şey değişmez." />
+  <word en="Save or revert first: Quick mode works on what you see." to="Önce kaydedin veya geri çevirin: Hızlı mod gördüğünüz şey üzerinde çalışır." />
+  <word en="Save or revert first." to="Önce kaydedin veya geri çevirin." />
   <word en="Sound" to="Ses" />
   <word en="Chat" to="Sohbet" />
   <word en="Wait" to="Bekle" />
@@ -514,7 +626,6 @@
   <word en="STEPS" to="ADIMLAR" />
   <word en="UP" to="YUKARI" />
   <word en="DOWN" to="AŞAĞI" />
-  <word en="REMOVE" to="KALDIR" />
   <word en="No steps yet. Pick a step type above." to="Henüz adım yok. Yukarıdan bir adım türü seçin." />
   <word en="When" to="Ne zaman" />
   <word en="START" to="BAŞLAT" />
@@ -529,12 +640,10 @@
   <word en="PREVIEW" to="ÖNİZLEME" />
   <word en="Stop playing" to="Oynatmayı durdur" />
   <word en="Play it once" to="Bir kez oynat" />
-  <word en="SAVE" to="KAYDET" />
   <word en="Previewing: everything else is locked" to="Önizleme: diğer her şey kilitli" />
   <word en="Read only" to="Salt okunur" />
   <word en="Unsaved changes" to="Kaydedilmemiş değişiklikler" />
   <word en="GESTURES" to="MİMİKLER" />
-  <word en="ALL" to="TÜMÜ" />
   <word en="WITH A KEY" to="TUŞLU" />
   <word en="ACTIVE" ctx="gestures" to="ETKİN" />
   <word en="Search name, chat trigger or key" to="Ad, sohbet tetikleyicisi veya tuş ara" />
@@ -546,17 +655,19 @@
   <word en="Another active gesture uses this key" to="Başka bir etkin mimik bu tuşu kullanıyor" />
   <word en="No gestures match." to="Eşleşen mimik yok." />
   <word en="No gestures yet." to="Henüz mimik yok." />
-  <word en="PLAY" to="OYNAT" />
   <word en="stop this gesture" to="bu mimiği durdur" />
   <word en="in world" to="dünyada" />
+  <word en="EDIT" to="DÜZENLE" />
   <word en="open the gesture editor" to="mimik düzenleyicisini aç" />
   <word en="COPY TRIGGER" to="TETİĞİ KOPYALA" />
   <word en="none set" to="ayarlanmadı" />
+  <word en="MORE" to="DİĞER" />
   <word en="+ NEW GESTURE" to="+ YENİ MİMİK" />
   <word en="Make new gesture" to="Yeni mimik oluştur" />
   <word en="DEACTIVATE" to="DEVRE DIŞI" />
   <word en="ACTIVATE" to="ETKİNLEŞTİR" />
   <word en="Activate or deactivate the selected gestures" to="Seçili mimikleri etkinleştir veya devre dışı bırak" />
+  <word en="DELETE" to="SİL" />
   <word en="Delete the selected gestures" to="Seçili mimikleri sil" />
   <word en="[COUNT] gesture, [ACTIVE] active" to="[COUNT] mimik, [ACTIVE] etkin" />
   <word en="[COUNT] gestures, [ACTIVE] active" to="[COUNT] mimik, [ACTIVE] etkin" />
@@ -832,6 +943,7 @@
   <word en="OR" to="VEYA" />
   <word en="NEWER THAN" to="BUNDAN YENİ" />
   <word en="OLDER THAN" to="BUNDAN ESKİ" />
+  <word en="DAYS" to="GÜNLER" />
   <word en="HOURS" to="SAAT" />
   <word en="Showing all types" to="Tüm türler gösteriliyor" />
   <word en="Showing no types" to="Hiçbir tür gösterilmiyor" />
@@ -1312,6 +1424,37 @@
   <word en="No log or transcripts" to="Günlük ve döküm yok" />
   <word en="Automatic" to="Otomatik" />
   <word en="Default" to="Varsayılan" />
+  <word en="Pill" to="Hap" />
+  <word en="Soft" to="Yumuşak" />
+  <word en="Classic" to="Klasik" />
+  <word en="S24 Glass" to="S24 Cam" />
+  <word en="Starship" to="Yıldız gemisi" />
+  <word en="Cyber" to="Siber" />
+  <word en="Living centre" to="Canlı merkez" />
+  <word en="Clusters" to="Kümeler" />
+  <word en="Glass Slate" to="Cam levha" />
+  <word en="Cut Deck" to="Kesik deste" />
+  <word en="Frameless" to="Çerçevesiz" />
+  <word en="As the design has it" to="Tasarımdaki gibi" />
+  <word en="Square" to="Kare" />
+  <word en="Rounded" to="Yuvarlak" />
+  <word en="Chamfer" to="Pahlı" />
+  <word en="Hard edge" to="Keskin kenar" />
+  <word en="Hairline" to="Kıl çizgi" />
+  <word en="Accent" to="Vurgu" />
+  <word en="Gradient" to="Gradyan" />
+  <word en="Top line" to="Üst çizgi" />
+  <word en="Outline" to="Dış çizgi" />
+  <word en="Glow" to="Parıltı" />
+  <word en="Line and shadow" to="Çizgi ve gölge" />
+  <word en="Separate" to="Ayrı" />
+  <word en="Merged" to="Birleşik" />
+  <word en="Strip" to="Şerit" />
+  <word en="Plain" to="Sade" />
+  <word en="Follow opacity settings" to="Opaklık ayarını izle" />
+  <word en="Solid" to="Opak" />
+  <word en="Light glass" to="Hafif cam" />
+  <word en="Clear glass" to="Saydam cam" />
   <word en="Language (restart)" to="Dil (yeniden başlatın)" />
   <word en="Time format" to="Saat biçimi" />
   <word en="Content I want to access" to="Erişmek istediğim içerik" />
@@ -1414,7 +1557,6 @@
   <word en="Environment" to="Ortam" />
   <word en="All volume" to="Ana ses" />
   <word en="Buttons" to="Düğmeler" />
-  <word en="Ambient" to="Ortam sesi" />
   <word en="Effects" to="Efektler" />
   <word en="Music" to="Müzik" />
   <word en="Media" to="Medya" />
@@ -1523,15 +1665,13 @@
   <word en="Keyboard bindings" to="Klavye atamaları" />
   <word en="Game controller" to="Oyun kumandası" />
   <word en="Other devices" to="Diğer aygıtlar" />
-  <word en="S24 skin (restart)" to="S24 teması (yeniden başlatın)" />
+  <word en="Theme" to="Tema" />
+  <word en="A ready-made look: colours, window shapes and effects together." to="Hazır bir görünüm: renkler, pencere şekilleri ve efektler bir arada." />
+  <word en="Open Theme Studio" to="Tema Stüdyosunu aç" />
   <word en="Interface size" to="Arayüz boyutu" />
   <word en="HUD scale" to="HUD ölçeği" />
   <word en="Borderless window" to="Kenarlıksız pencere" />
   <word en="Enable borderless window (no titlebar/frame). Requires restart to take effect." to="Kenarlıksız pencereyi etkinleştirir (başlık çubuğu/çerçeve yok). Geçerli olması için yeniden başlatma gerekir." />
-  <word en="Active window opacity" to="Etkin pencere opaklığı" />
-  <word en="Inactive window opacity" to="Pasif pencere opaklığı" />
-  <word en="Name tag background opacity" to="Ad etiketi arka plan opaklığı" />
-  <word en="Choose name tag opacity" to="Ad etiketi opaklığını seçin" />
   <word en="My selection beam" to="Seçim ışınım" />
   <word en="My chat" to="Benim sohbetim" />
   <word en="Other avatars" to="Diğer avatarlar" />
@@ -1647,7 +1787,6 @@
   <word en="Startup and menus" to="Başlangıç ve menüler" />
   <word en="Quality and presets" to="Kalite ve ön ayarlar" />
   <word en="View and avatars" to="Görüş ve avatarlar" />
-  <word en="Brightness" to="Parlaklık" />
   <word en="Level of detail" to="Ayrıntı düzeyi" />
   <word en="Textures and screen" to="Dokular ve ekran" />
   <word en="Lighting and shadows" to="Aydınlatma ve gölgeler" />
@@ -1674,7 +1813,6 @@
   <word en="Keyboard and mouse buttons" to="Klavye ve fare düğmeleri" />
   <word en="Game controllers" to="Oyun kumandaları" />
   <word en="Skin and size" to="Tema ve boyut" />
-  <word en="Windows" to="Pencereler" />
   <word en="Chat and effects" to="Sohbet ve efektler" />
   <word en="Calls and microphone" to="Aramalar ve mikrofon" />
   <word en="Online status and search" to="Çevrimiçi durumu ve arama" />
@@ -1930,6 +2068,7 @@
   <word en="This mode is switched off, so the controller does nothing in it." to="Bu mod kapalı olduğundan kumanda bu modda hiçbir şey yapmaz." />
   <word en="Controller back at its defaults" to="Kumanda varsayılanlarına döndü" />
   <word en="No pop-up messages can be switched off." to="Hiçbir açılır ileti kapatılamaz." />
+  <word en="Nothing matches." to="Eşleşen bir şey yok." />
   <word en="Shown" to="Görünen" />
   <word en="Hidden" to="Gizli" />
   <word en="Hide all" to="Tümünü gizle" />
@@ -2090,7 +2229,6 @@
   <word en="HELP" to="YARDIM" />
   <word en="LOAD FILE" to="DOSYA YÜKLE" />
   <word en="SAVE FILE" to="DOSYA KAYDET" />
-  <word en="REVERT" to="GERİ ÇEVİR" />
   <word en="SMALL" to="KÜÇÜK" />
   <word en="DEFAULT" to="VARSAYILAN" />
   <word en="MEDIUM" to="ORTA" />
@@ -2136,7 +2274,6 @@
   <word en="Freeze frame" to="Kareyi dondur" />
   <word en="Auto-refresh" to="Otomatik yenile" />
   <word en="DISK" to="DİSK" />
-  <word en="INVENTORY" to="ENVANTER" />
   <word en="E-MAIL" to="E-POSTA" />
   <word en="SNAPSHOT STUDIO" to="ANLIK GÖRÜNTÜ STÜDYOSU" />
   <word en="UPSCALED" to="BÜYÜTÜLMÜŞ" />
@@ -2147,7 +2284,6 @@
   <word en="post to your profile feed" to="profil akışınıza gönderin" />
   <word en="send as e-mail" to="e-posta ile gönderin" />
   <word en="Refresh the picture first" to="Önce resmi yenileyin" />
-  <word en="SAVE AS" to="FARKLI KAYDET" />
   <word en="choose a file" to="dosya seçin" />
   <word en="Ready  -  [WIDTH] x [HEIGHT]" to="Hazır  -  [WIDTH] x [HEIGHT]" />
   <word en="Rendering the picture..." to="Resim işleniyor..." />
@@ -2281,6 +2417,117 @@
   <word en="VRAM" to="VRAM" />
   <word en="KVRAM cache" to="KVRAM önbelleği" />
   <word en="VRAM headroom" to="VRAM boş payı" />
+  <word en="Hue" to="Ton" />
+  <word en="Lightness" to="Açıklık" />
+  <word en="Themes" to="Temalar" />
+  <word en="Windows" to="Pencereler" />
+  <word en="All colours" to="Tüm renkler" />
+  <word en="Shape" to="Şekil" />
+  <word en="Changes show at once. Closing without Apply puts the old look back." to="Değişiklikler hemen görünür. Uygula’ya basmadan kapatırsanız eski görünüm geri gelir." />
+  <word en="Apply" to="Uygula" />
+  <word en="Applied. Closing now keeps this look." to="Uygulandı. Kapatınca bu görünüm korunur." />
+  <word en="Second accent" to="İkinci vurgu" />
+  <word en="Window ground" to="Pencere zemini" />
+  <word en="Text" to="Metin" />
+  <word en="Dim text" to="Soluk metin" />
+  <word en="Muted text" to="Silik metin" />
+  <word en="Good" to="İyi" />
+  <word en="Warning" to="Uyarı" />
+  <word en="Error" to="Hata" />
+  <word en="Text on accent" to="Vurgu üstü metin" />
+  <word en="Faint washes" to="Hafif dolgular" />
+  <word en="Dark theme" to="Koyu tema" />
+  <word en="Light theme" to="Açık tema" />
+  <word en="Base colours" to="Temel renkler" />
+  <word en="Follow the Windows accent colour" to="Windows vurgu rengini izle" />
+  <word en="Text and signal colours" to="Metin ve uyarı renkleri" />
+  <word en="Reset" to="Sıfırla" />
+  <word en="The accents are following Windows." to="Vurgu renkleri Windows'u izliyor." />
+  <word en="The ground is adjusted so that text stays readable." to="Metin okunabilir kalsın diye zemin ayarlandı." />
+  <word en="Sample window" to="Örnek pencere" />
+  <word en="Ordinary text" to="Normal metin" />
+  <word en="Dim text, for details" to="Soluk metin, ayrıntılar için" />
+  <word en="Muted text, for hints" to="Silik metin, ipuçları için" />
+  <word en="A highlighted row" to="Vurgulanmış satır" />
+  <word en="Effect" to="Efekt" />
+  <word en="No effect" to="Efekt yok" />
+  <word en="Colour cycle" to="Renk döngüsü" />
+  <word en="Breathe" to="Nefes" />
+  <word en="Drift" to="Süzülme" />
+  <word en="Tint window grounds too" to="Pencere zeminlerini de renklendir" />
+  <word en="Tint older windows to match" to="Eski pencereleri uydur" />
+  <word en="Tint" to="Renk tonu" />
+  <word en="The skin's accent colour." to="Temanın vurgu rengi." />
+  <word en="Many names follow this one, so a change here spreads widely." to="Birçok ad bunu izler; buradaki değişiklik geniş alana yayılır." />
+  <word en="Follows" to="İzlediği" />
+  <word en="Set by this theme" to="Bu temada ayarlı" />
+  <word en="Not set by this theme" to="Bu temada ayarlı değil" />
+  <word en="Flash" to="Yak söndür" />
+  <word en="Followed by [COUNT]" to="Bunu izleyen: [COUNT]" />
+  <word en="Chat colours" to="Sohbet renkleri" />
+  <word en="Elements" to="Öğeler" />
+  <word en="[COUNT] colours" to="[COUNT] renk" />
+  <word en="Glow on hover" to="Üzerine gelince parla" />
+  <word en="Sleep and rise" to="Gizlen ve yüksel" />
+  <word en="Icons, floating names" to="Simgeler, yüzen adlar" />
+  <word en="Every window follows the theme." to="Tüm pencereler temayı izliyor." />
+  <word en="Frame and colour" to="Çerçeve ve renk" />
+  <word en="Frame" to="Çerçeve" />
+  <word en="Colour" to="Renk" />
+  <word en="Window design" to="Pencere tasarımı" />
+  <word en="Corners" to="Köşeler" />
+  <word en="Drop shadow" to="Alt gölge" />
+  <word en="Focus highlight" to="Odak vurgusu" />
+  <word en="Title bar" to="Başlık çubuğu" />
+  <word en="Title strip" to="Başlık şeridi" />
+  <word en="See-through" to="Saydamlık" />
+  <word en="Frosted blur" to="Buzlu cam bulanıklığı" />
+  <word en="Reset every window to the default" to="Tüm pencereleri varsayılana döndür" />
+  <word en="Glass" to="Cam" />
+  <word en="Active window opacity" to="Etkin pencere opaklığı" />
+  <word en="Inactive window opacity" to="Pasif pencere opaklığı" />
+  <word en="Menu transparency" to="Menü saydamlığı" />
+  <word en="Name tag background opacity" to="Ad etiketi arka plan opaklığı" />
+  <word en="Buttons, menus and bars" to="Düğmeler, menüler, çubuklar" />
+  <word en="Button style" to="Düğme stili" />
+  <word en="Right-click menu" to="Sağ tık menüsü" />
+  <word en="Top of screen" to="Ekranın üstü" />
+  <word en="Top bar" to="Üst çubuk" />
+  <word en="Docked bar" to="Sabit çubuk" />
+  <word en="Floating glass bar" to="Yüzen cam çubuk" />
+  <word en="Left toolbar" to="Sol araç çubuğu" />
+  <word en="Right toolbar" to="Sağ araç çubuğu" />
+  <word en="Bottom toolbar" to="Alt araç çubuğu" />
+  <word en="Interface tone" to="Arayüz tonu" />
+  <word en="Grayscale" to="Gri tonlama" />
+  <word en="Shine" to="Parıltı" />
+  <word en="Hue shift by area" to="Alana göre ton kaydırma" />
+  <word en="Windows and panels" to="Pencereler ve paneller" />
+  <word en="Menu bar and pie menu" to="Menü çubuğu ve pasta menüsü" />
+  <word en="Buttons and icons" to="Düğmeler ve simgeler" />
+  <word en="Text, chat and tooltips" to="Metin, sohbet ve ipuçları" />
+  <word en="Inventory" to="Envanter" />
+  <word en="Map and world overlays" to="Harita ve dünya katmanları" />
+  <word en="Script editor" to="Komut dosyası düzenleyicisi" />
+  <word en="Everything else" to="Diğer her şey" />
+  <word en="Windows with their own look" to="Kendi görünümü olan pencereler" />
+  <word en="Imported [NAME]." to="[NAME] içe aktarıldı." />
+  <word en="Theme exported." to="Tema dışa aktarıldı." />
+  <word en="The theme could not be exported." to="Tema dışa aktarılamadı." />
+  <word en="Built-in" to="Yerleşik" />
+  <word en="Yours" to="Sizin" />
+  <word en="No themes were found." to="Tema bulunamadı." />
+  <word en="Applied [NAME]." to="[NAME] uygulandı." />
+  <word en="Save as my theme" to="Temam olarak kaydet" />
+  <word en="All colours (for editing by hand)" to="Tüm renkler (elle düzenlemek için)" />
+  <word en="Import theme file" to="Tema dosyası içe al" />
+  <word en="My theme" to="Temam" />
+  <word en="Export theme file" to="Tema dosyası dışa ver" />
+  <word en="Click again to delete" to="Silmek için yine tıklayın" />
+  <word en="Delete my theme" to="Temamı sil" />
+  <word en="Delete [NAME]? Click again to confirm." to="[NAME] silinsin mi? Onaylamak için yine tıklayın." />
+  <word en="Deleted [NAME]." to="[NAME] silindi." />
+  <word en="The theme could not be deleted." to="Tema silinemedi." />
   <word en="FREE" to="SERBEST" />
   <word en="RECEIVING THE FULL IMAGE" to="TAM GÖRSEL ALINIYOR" />
   <word en="RECEIVING" to="ALINIYOR" />
@@ -2370,7 +2617,6 @@
   <word en="[BEFORE] to [AFTER] fps measured with this change" to="Bu değişiklikle ölçülen: [BEFORE] yerine [AFTER] fps" />
   <word en="No clear gain here ([BEFORE] fps before, [AFTER] after)." to="Belirgin kazanç yok (önce [BEFORE] fps, sonra [AFTER])." />
   <word en="KEEP ANYWAY" to="YİNE DE TUT" />
-  <word en="KEEP" to="TUT" />
   <word en="CHECK AGAIN" to="TEKRAR DENETLE" />
   <word en="Time to draw each person, most expensive first." to="Her kişiyi çizme süresi, en pahalıdan başlayarak." />
   <word en="What each thing you wear costs to draw." to="Giydiğiniz her şeyin çizim maliyeti." />
@@ -2416,6 +2662,9 @@
   <word en="Dotted Line" to="Noktalı çizgi" />
   <word en="Dashed Line" to="Kesikli çizgi" />
   <word en="Dash-Dot Line" to="Çizgi-nokta" />
+  <word en="512 px and up" to="512 px ve üzeri" />
+  <word en="1024 px and up" to="1024 px ve üzeri" />
+  <word en="2048 px and up" to="2048 px ve üzeri" />
   <word en="Override CPU Core Count (0=Auto)" to="CPU çekirdek sayısını geçersiz kıl (0=Oto)" />
   <word en="Default Cores for Texture Decode" to="Doku çözme için varsayılan çekirdek" />
   <word en="Min Cores for Decode" to="Çözme için en az çekirdek" />
@@ -2515,7 +2764,6 @@
   <word en="Intensity factor for ambient occlusion" to="Ortam kapatma yoğunluk çarpanı" />
   <word en="SSAO Effect Strength" to="SSAO efekt gücü" />
   <word en="Overall strength/visibility of SSAO effect" to="SSAO efektinin genel gücü/görünürlüğü" />
-  <word en="Enable Bump Mapping &amp; Shiny" to="Tümsek eşleme ve parlaklığı etkinleştir" />
   <word en="Enable Glow Effects" to="Işıma efektlerini etkinleştir" />
   <word en="Glow Resolution (2^N)" to="Işıma çözünürlüğü (2^N)" />
   <word en="Enable D3D11 Debug Layer" to="D3D11 hata ayıklama katmanını etkinleştir" />
@@ -2575,27 +2823,57 @@
   <word en="Depth-write alpha threshold (1.01 = off)" to="Derinlik yazma alfa eşiği (1.01 = kapalı)" />
   <word en="Alpha projector lights (max)" to="Alfa projektör ışıkları (en çok)" />
   <word en="Projected lights on transparent surfaces" to="Saydam yüzeylerde izdüşüm ışıkları" />
+  <word en="Click through transparent areas" to="Saydam alanlardan tıklama geçsin" />
+  <word en="Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default." to="Tıklama, üzerine gelme ve oturma, dokunun saydam kısımlarından geçip arkadakine ulaşır. Varsayılan olarak açık." />
+  <word en="Automatic alpha masks" to="Otomatik alfa maskeleri" />
+  <word en="Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default." to="Yapraklar ve çitler gibi kesik dokuları sert kenarlı çizer; bu, harmanlamadan daha iyi sıralanır. Rigli mesh hiçbir zaman etkilenmez. Varsayılan olarak açık." />
+  <word en="Masks on HUDs and fullbright" to="HUD ve fullbright maskeleri" />
+  <word en="The same automatic masking for HUD attachments and fullbright faces. On by default." to="HUD eklentileri ve fullbright yüzler için aynı otomatik maskeleme. Varsayılan olarak açık." />
   <word en="Enable Screen Space Reflections" to="Ekran uzayı yansımalarını etkinleştir" />
   <word en="SSR Ray March Iterations" to="SSR ışın yürütme yinelemesi" />
   <word en="Number of ray marching steps. Higher = better quality but lower performance." to="Işın yürütme adım sayısı. Yüksek = daha iyi kalite, daha düşük performans." />
-  <word en="SSR Ray Step Size" to="SSR ışın adım boyu" />
-  <word en="Step size for ray marching. Larger = longer distance, less accuracy." to="Işın yürütme adım boyu. Büyük = daha uzun mesafe, daha az doğruluk." />
   <word en="SSR Distance Bias" to="SSR mesafe sapması" />
-  <word en="Bias to apply when rejecting samples based on distance." to="Örnekleri mesafeye göre reddederken uygulanan sapma." />
-  <word en="SSR Glossy Samples" to="SSR parlak yansıma örneği" />
-  <word en="Samples for glossy reflections. Higher = smoother but slower." to="Parlak yansımalar için örnek sayısı. Yüksek = daha pürüzsüz ama daha yavaş." />
-  <word en="SSR Adaptive Step Multiplier" to="SSR uyarlanır adım çarpanı" />
-  <word en="Multiplier for adaptive ray step sizing. Higher = faster but less accurate." to="Uyarlanır ışın adım boyu çarpanı. Yüksek = daha hızlı ama daha az doğru." />
+  <word en="How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only." to="Bir ışının yüzeyin ne kadar arkasında kalıp yine de isabet sayılabileceği. Yüksek değer boşlukları kapatır ama kenarları bulaştırabilir; 0 yalnızca tam kesişmeleri kabul eder." />
   <word en="SSR Glossiness Threshold" to="SSR cila eşiği" />
-  <word en="Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="SSR'nin devreye girmesi için en düşük cila. Düşük = daha çok yüzey gerçek ekran uzayı yansıması alır ama çok daha fazla sıradan (ayna olmayan) geometriyi de dahil eder ve GPU'ya daha çok yük bindirir. Materyaller sekmesindeki yansıma sondası eşiğinden ayrıdır; o SSR'yi değil sondaları etkiler." />
+  <word en="Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="Yansımalar bu cila değerinde tam güce ulaşır (asla 0.70 altında değil) ve altındaki 0.15'lik cila aralığında söner. Düşük = daha çok yüzey gerçek ekran uzayı yansıması alır, ama çok daha fazla sıradan (ayna olmayan) geometri de dahil olur ve GPU süresi artar. Malzemeler sekmesindeki yansıma sondası eşiğinden ayrıdır; o eşik SSR'yi değil sondaları etkiler." />
   <word en="SSR Depth Reject Bias" to="SSR derinlik red sapması" />
-  <word en="Rejects screen-space reflection hits closer than this depth bias." to="Bu derinlik sapmasından yakın ekran uzayı yansıma isabetlerini reddeder." />
+  <word en="Skips reflection rays that start closer to the camera than this distance, in metres." to="Kameraya bu mesafeden (metre) daha yakın başlayan yansıma ışınlarını atlar." />
   <word en="SSR Miss Fill" to="SSR ıskalama dolgusu" />
   <word en="Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it." to="SSR'nin ıskaladığı yerde korunan sonda yansıması. 0 = yok, 1 = tam sonda. İsabetler her zaman onun yerini alır." />
+  <word en="SSR Reach" to="SSR erimi" />
+  <word en="How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead." to="Bir yansıma ışınının gidebileceği mesafe (metre). Ötesinde yansıma sondası görünür." />
+  <word en="SSR Reach Fade" to="SSR erim sönmesi" />
+  <word en="How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster." to="Yansımanın erim sınırı yakınında ne kadar keskin söndüğü. Yüksek değer daha uzun süre dolgun tutar, sonra daha hızlı düşürür." />
+  <word en="SSR Thickness" to="SSR kalınlığı" />
+  <word en="How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges." to="Gerilmiş veya eğimli bir yüzeyin ne kadarının yine de isabet sayılabileceği. Yüksek değer eğimli yüzeylerdeki boşlukları kapatır; çok yüksek kenarları bulaştırır." />
+  <word en="SSR Roughness Blur" to="SSR pürüz bulanıklığı" />
+  <word en="How much rough surfaces blur their reflection. 0 keeps every reflection sharp." to="Pürüzlü yüzeylerin yansımayı ne kadar bulanıklaştırdığı. 0 tüm yansımaları keskin tutar." />
+  <word en="SSR Edge Hold" to="SSR kenar tutma" />
+  <word en="Higher keeps reflections solid closer to the screen edge; lower fades them out earlier." to="Yüksek değer yansımaları ekran kenarına daha yakın dolgun tutar; düşük değer daha erken söndürür." />
+  <word en="SSR Grazing Hold" to="SSR sıyırma açısı tutma" />
+  <word en="Higher keeps reflections solid at glancing angles; lower fades them out earlier." to="Yüksek değer yansımaları sıyırma açılarında dolgun tutar; düşük değer daha erken söndürür." />
+  <word en="SSR March Blend" to="SSR yürütme geçişi" />
+  <word en="March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades." to="Yansıma isabetlerinin sönmeye başladığı yürütme adımı. Öncesinde bulunanlar dolgun kalır, sonrasında bulunanlar söner. 128 hiç söndürmez." />
+  <word en="SSR March Softness" to="SSR yürütme yumuşaklığı" />
+  <word en="Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend." to="Yürütme geçişi adımı çevresindeki sönme genişliği (adım olarak). 0 keskin keser; yüksek değer kademeli geçiş yapar." />
+  <word en="SSR Dissolve Start" to="SSR çözülme başlangıcı" />
+  <word en="March step where the distance dissolve begins. Before it reflections stay sharp and exact." to="Mesafeye bağlı çözülmenin başladığı yürütme adımı. Öncesinde yansımalar keskin ve tam kalır." />
+  <word en="SSR Dissolve Range" to="SSR çözülme aralığı" />
+  <word en="Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual." to="Çözülmenin başlangıçtan sonra sıfırdan tam güce çıktığı adım sayısı. Büyük değer daha kademelidir." />
+  <word en="SSR Dissolve Gap Fill" to="SSR çözülme boşluk dolgusu" />
+  <word en="How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off." to="Çözülme arttıkça kesintisiz düzgün bir yüzeyin ışının ne kadar daha arkasında kabul edileceği; böylece düz ve sıyırma açılı yüzeylerdeki boşluklar kapanır. 0 kapalı." />
+  <word en="SSR Dissolve Blur" to="SSR çözülme bulanıklığı" />
+  <word en="How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off." to="Çözülme arttıkça uzak yansımaların ne kadar bulanıklaştığı; geriye şeklin yumuşak bir izi kalır. 0 kapalı." />
+  <word en="SSR Neighbour Fill" to="SSR komşu dolgusu" />
+  <word en="Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off." to="Bir yansıma ışını düz bir yüzeyin arkasından geçip ıskaladığında, o yüzeyde bu kadar piksel uzaktaki komşu piksele neye isabet ettiği sorulur ve ışın yeniden denenir. Bantlaşma boşluklarını doldurur; 0 kapalı." />
+  <word en="SSR Brightness" to="SSR parlaklığı" />
+  <word en="Brightness boost on screen-space reflection hits." to="Ekran uzayı yansıma isabetlerinde parlaklık artışı." />
+  <word en="SSR Saturation" to="SSR doygunluğu" />
+  <word en="Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost." to="Yansıma isabetlerinin renk doygunluğu. 1, parlaklık artışından önce rengi değiştirmez." />
+  <word en="SSR Highlight Pop" to="SSR ışık vurgusu" />
+  <word en="Extra lift for bright light sources (lamps, screens, windows) in reflections." to="Yansımalardaki parlak ışık kaynaklarına (lamba, ekran, pencere) ek vurgu." />
   <word en="Water SSR Iterations" to="Su SSR yinelemesi" />
   <word en="Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR." to="Su için ışın yürütme yinelemesi. Su performansını artırmak için genel SSR'den düşüktür. Su SSR'sini kapatmak için 0 yapın." />
-  <word en="Water SSR Ray Step" to="Su SSR ışın adımı" />
-  <word en="Step size for water reflections. Adjust to balance distance vs accuracy." to="Su yansımaları için adım boyu. Mesafe ile doğruluk dengesine göre ayarlayın." />
   <word en="Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood." to="Ana anahtar - sonda sistemini tümüyle açar/kapatır. Gölgelendiricilerin yeniden derlenmesi gerekir! Uzman ipuçları: hafif görünüm için Yansıma yoğunluğunu, iç mekânlarda gökyüzü rengini gidermek için Doygunluğu düşürün; daha yumuşak yansımalar için Bulanıklığı artırın; daha kasvetli hava için Ortam katkısını düşürün." />
   <word en="Content in each reflection: sky and clouds, plus terrain, plus water, or everything." to="Her yansımadaki içerik: gökyüzü ve bulutlar, artı arazi, artı su veya her şey." />
   <word en="Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame." to="Bir kez tek sefer yakalar. Statik, durağan sahneyi yeniler. Statik ve dinamik, avatarları ve hareketli nesneleri ekler. Gerçek zamanlı her karede yeniden yakalar." />
@@ -2639,8 +2917,6 @@
   <word en="How far each reflection capture reaches. Not the view draw distance." to="Her yansıma yakalamasının ne kadar uzağa eriştiği. Görüşün çizim mesafesi değildir." />
   <word en="Default Probe Update Period (s)" to="Varsayılan sonda güncelleme aralığı (sn)" />
   <word en="Seconds between refreshes of the sky/default probe, which also drives ambient light." to="Ortam ışığını da belirleyen gökyüzü/varsayılan sondanın yenilenmeleri arasındaki saniye." />
-  <word en="Probe Fade Weight" to="Sonda geçiş ağırlığı" />
-  <word en="How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change." to="Her gökyüzü/varsayılan sonda yenilemesinin ne kadarının bir kerede uygulanacağı. 1.0=anında geçer (eski davranış), düşük değerler gökyüzü/bulutlar değişirken sıçramayı yumuşatır." />
   <word en="Mirror Probe Distance (m)" to="Ayna sondası mesafesi (m)" />
   <word en="Distance at which the mirror probe is considered by the reflection scheduler." to="Yansıma zamanlayıcısının ayna sondasını dikkate aldığı mesafe." />
   <word en="SSAO Irradiance Scale" to="SSAO ışınım ölçeği" />
@@ -2667,7 +2943,6 @@
   <word en="Lower = sharper colour at distance. Only used while the checkbox above is on." to="Düşük = uzakta daha keskin renk. Yalnızca yukarıdaki onay kutusu açıkken kullanılır." />
   <word en="PBR: use legacy lobe, not GGX" to="PBR: GGX yerine eski lob" />
   <word en="PBR surfaces under projector lights only. Off = GGX." to="Yalnızca projektör ışığı altındaki PBR yüzeyler. Kapalı = GGX." />
-  <word en="Bump and shiny effects on legacy materials. Off disables them entirely." to="Eski materyallerdeki tümsek ve parlaklık efektleri. Kapalıyken tümüyle devre dışıdır." />
   <word en="Water Metallic Factor" to="Su metaliklik çarpanı" />
   <word en="Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!" to="Suyun metalikliğini belirler. 1.0=tam yansıtıcı metal benzeri, 0.35=en düşük (daha düşük değerler beyazlaşmaya yol açar). Standart görüntüleyicide SABİT KODLU olarak 1.0!" />
   <word en="Water Roughness Override" to="Su pürüzlülüğünü geçersiz kıl" />
@@ -2705,7 +2980,6 @@
   <word en="Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog." to="Su altı görüşünü belirler. 0.3=kristal berraklığında, 1.0=normal, 3.0=çok bulanık. Su üstündeki sisi etkilemez." />
   <word en="Horizon Fade Intensity" to="Ufuk geçiş yoğunluğu" />
   <word en="Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close." to="Sert su/gökyüzü ufuk çizgisini atmosferik pusla yumuşatır. 0=kapalı (standart net çizgi). ~3.0 altı koyu görünür, ~6.0 üstü aşırı pozlanır - ~4.0 idealdir. Görüş açısına göre solar; yakındaki suyu değil yalnızca uzak ufku etkiler." />
-  <word en="Theme" to="Tema" />
   <word en="Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style." to="Gerçek takımyıldızlar, yıldız alanına stilize, tanınabilir takımyıldız şekilleri (kesin astronomik veri değil) yerleştirir. Yıldızlı Gece, Van Gogh'tan esinlenen mavi/altın girdap tarzıdır." />
   <word en="Draw constellation lines" to="Takımyıldız çizgilerini çiz" />
   <word en="Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed." to="Her takımyıldızın yıldızlarını gerçek şekline bağlayan ince noktalı çizgiler - yıldız haritası katmanı. Anında açılıp kapanır, yeniden başlatma gerekmez." />
@@ -2769,31 +3043,7 @@
   <word en="Low (Bass)" to="Alçak (Bas)" />
   <word en="Mid" to="Orta" />
   <word en="High (Treble)" to="Yüksek (Tiz)" />
-  <word en="Grayscale" to="Gri tonlama" />
-  <word en="Desaturates every UI element covered by this system, independent of the sliders below" to="Aşağıdaki kaydırıcılardan bağımsız olarak bu sistemin kapsadığı tüm arayüz öğelerinin doygunluğunu giderir" />
-  <word en="1.0=neutral, &lt;1.0=flatter/lower contrast, &gt;1.0=punchier/higher contrast" to="1.0=nötr, &lt;1.0=daha düz/düşük kontrast, &gt;1.0=daha çarpıcı/yüksek kontrast" />
-  <word en="Shine" to="Parıltı" />
-  <word en="Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest" to="Sabit çapraz cam parıltısı katmanı. 0=kapalı, 1.0=en güçlü" />
-  <word en="Floaters, Panels &amp; Notifications" to="Pencereler, paneller ve bildirimler" />
-  <word en="Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles" to="Pencere çerçeveleri, panel arka planları (bildirim balonları, ses/açılır paneller), başlık çubukları, boyutlandırma tutamaçları" />
-  <word en="Menu Bar &amp; Pie Menu" to="Menü çubuğu ve pasta menüsü" />
-  <word en="Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here." to="Menü çubuğu ve pasta (dairesel) menü arka planları, chiclet yanıp sönmesi, sistem kutusu. Araç çubuğu düğme simgeleri burada değil, Denetimler altındadır." />
-  <word en="Buttons, Icons &amp; Controls" to="Düğmeler, simgeler, denetimler" />
-  <word en="Buttons, toolbar &amp; CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected." to="Düğmeler, araç çubuğu ve CHUI simgeleri, kaydırıcılar, kaydırma çubukları, ilerleme çubukları, renk örnekleri. Avatar/RL profil fotoğrafları her zaman korunur." />
-  <word en="Text, Chat &amp; Tooltips" to="Metin, sohbet ve ipuçları" />
-  <word en="Chat/IM text, nametags, tooltip &amp; notification text colors (notification backgrounds are under Floaters)" to="Sohbet/Aİ metni, ad etiketleri, ipucu ve bildirim metni renkleri (bildirim arka planları Pencereler altındadır)" />
-  <word en="Inventory, Folders &amp; Items" to="Envanter, klasörler ve öğeler" />
-  <word en="Inventory panel colors, folder &amp; item type icons, filters, outfit gallery" to="Envanter paneli renkleri, klasör ve öğe türü simgeleri, filtreler, kıyafet galerisi" />
-  <word en="Map &amp; World Overlays" to="Harita ve dünya katmanları" />
-  <word en="Minimap, beacons, pathfinding, selection silhouettes" to="Mini harita, işaretler, yol bulma, seçim silüetleri" />
-  <word en="Script Editor" to="Komut dosyası düzenleyicisi" />
-  <word en="Script editor background and syntax highlighting" to="Komut dosyası düzenleyicisi arka planı ve sözdizimi vurgulama" />
-  <word en="Everything Else" to="Diğer her şey" />
-  <word en="Login screen and any other flat UI color not covered by the categories above" to="Giriş ekranı ve yukarıdaki kategorilerin kapsamadığı diğer düz arayüz renkleri" />
-  <word en="Enable fade-in" to="Yavaşça belirmeyi etkinleştir" />
-  <word en="Floaters fade in smoothly over time instead of appearing instantly" to="Pencereler anında görünmek yerine zamanla yumuşakça belirir" />
-  <word en="Fade-in time (seconds)" to="Belirme süresi (saniye)" />
-  <word en="How long a floater takes to fade from transparent to fully visible when it opens" to="Bir pencerenin açılırken saydamdan tam görünür hale gelme süresi" />
+  <word en="Colours, window design, chat colours and picture effects are all set there." to="Renkler, pencere tasarımı, sohbet renkleri ve görüntü efektlerinin hepsi orada ayarlanır." />
   <word en="Enable Ground Movement Smoothing" to="Yerde hareket yumuşatmayı etkinleştir" />
   <word en="Smooth acceleration/deceleration for walking and running" to="Yürüme ve koşmada yumuşak hızlanma/yavaşlama" />
   <word en="Acceleration (s)" to="Hızlanma (sn)" />
@@ -2828,6 +3078,14 @@
   <word en="Particle Glow" to="Parçacık ışıması" />
   <word en="Use DXVK (Vulkan)" to="DXVK kullan (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="D3D11/DXGI arka ucunu DXVK ile gelen Vulkan çeviri katmanıyla değiştirir. Varsayılan olarak kapalı." />
+  <word en="Grass Height Offset (m)" to="Çim yüksekliği kayması (m)" />
+  <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Tüm çimi zemine göre yükseltir veya alçaltır. Küçük bir eksi değer çimlerin altındaki boşluğu kapatır. Değişikliği yalnızca siz görürsünüz." />
+  <word en="Decode textures on the GPU" to="Dokuları GPU'da çöz" />
+  <word en="EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once." to="DENEYSEL: 512x512 ve daha büyük JPEG 2000 dokuları CPU yerine GPU'da (OpenCL) çözer; dokular yüklenirken CPU çekirdekleri boşalır. Herhangi bir sorunda CPU'ya döner. Hemen etkili olur." />
+  <word en="Smallest texture on the GPU" to="GPU'da en küçük doku" />
+  <word en="Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point." to="En az bu büyüklükteki (genişlik x yükseklik) dokular GPU'da çözülür; daha küçükleri aynı hızda olduğu CPU'da kalır. Denge noktası 1024'tür." />
+  <word en="GPU decodes at once" to="Aynı anda GPU çözümü" />
+  <word en="How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy." to="GPU'nun aynı anda kaç doku çözdüğü. GPU doluyken gelen büyük doku CPU'da çözülür; düşük sayı CPU'ya, yüksek sayı GPU'ya yüklenir. 2, GPU'yu meşgul tutar." />
   <word en="Reset S24 Engine to defaults" to="S24 Engine'i varsayılanlara sıfırla" />
   <word en="Reset every S24 Engine setting to its default. Takes effect at once." to="Tüm S24 Engine ayarlarını varsayılanlarına sıfırlar. Hemen geçerli olur." />
   <word en="Purge Texture Cache" to="Doku önbelleğini sil" />
@@ -2878,9 +3136,11 @@
   <word en="Sorting" to="Sıralama" />
   <word en="Distance and Depth" to="Mesafe ve derinlik" />
   <word en="Projectors" to="Projektörler" />
+  <word en="Picking" to="Seçme" />
+  <word en="Automatic Masking" to="Otomatik maskeleme" />
   <word en="Global" to="Genel" />
   <word en="Depth and Fill" to="Derinlik ve dolgu" />
-  <word en="Water" to="Su" />
+  <word en="Reach and Shape" to="Erim ve şekil" />
   <word en="Sampling" to="Örnekleme" />
   <word en="Tone" to="Ton" />
   <word en="Light" to="Işık" />
@@ -2889,14 +3149,12 @@
   <word en="Reflection gates" to="Yansıma eşikleri" />
   <word en="Normal &amp; Specular Maps" to="Normal ve speküler haritalar" />
   <word en="Projector Specular" to="Projektör speküleri" />
-  <word en="Legacy Materials" to="Eski materyaller" />
   <word en="Surface" to="Yüzey" />
   <word en="Reflection" to="Yansıma" />
   <word en="Colour tint" to="Renk tonu" />
   <word en="Motion" to="Hareket" />
   <word en="Depth" to="Derinlik" />
   <word en="Star Theme" to="Yıldız teması" />
-  <word en="Stars" to="Yıldızlar" />
   <word en="Nebula and Meteors" to="Bulutsu ve meteorlar" />
   <word en="2.5D Clouds" to="2.5D bulutlar" />
   <word en="Cloud Cells" to="Bulut hücreleri" />
@@ -2904,16 +3162,14 @@
   <word en="10-band equalizer (VLC)" to="10 bantlı ekolayzır (VLC)" />
   <word en="Stream and Engine" to="Akış ve motor" />
   <word en="3-band equalizer (FMOD)" to="3 bantlı ekolayzır (FMOD)" />
-  <word en="Hue shift by area" to="Alana göre ton kaydırma" />
-  <word en="Colour profiles" to="Renk profilleri" />
-  <word en="UI Fade-in Time" to="Arayüz belirme süresi" />
-  <word en="Ground" to="Zemin" />
   <word en="Flight" to="Uçuş" />
   <word en="Flight Thresholds" to="Uçuş eşikleri" />
   <word en="GLTF" to="GLTF" />
   <word en="Mirrors and Cubemaps" to="Aynalar ve küp haritaları" />
   <word en="Selection Beam" to="Seçim ışını" />
   <word en="DXVK (Vulkan Backend)" to="DXVK (Vulkan arka ucu)" />
+  <word en="Grass" to="Çim" />
+  <word en="GPU Texture Decode" to="GPU doku çözme" />
   <word en="Caches" to="Önbellekler" />
   <word en="Shaders and Logs" to="Gölgelendiriciler ve günlükler" />
   <word en="Danger Zone" to="Tehlikeli bölge" />
@@ -2992,7 +3248,6 @@
   <word en="Your time [TIME]" to="Sizin saatiniz [TIME]" />
   <word en="same from SL Time" to="SL Saati ile aynı" />
   <word en="[OFFSET] from SL Time" to="SL Saatine göre [OFFSET]" />
-  <word en="DAY" to="GÜNDÜZ" />
   <word en="NIGHT" to="GECE" />
   <word en="Sec" to="Sn" />
   <word en="Now" to="Şimdi" />
@@ -3031,7 +3286,6 @@
   <word en="SHOW SELECTION" to="SEÇİMİ GÖSTER" />
   <word en="centre the map on it" to="haritayı ona ortala" />
   <word en="MAP EFFECTS" to="HARİTA EFEKTLERİ" />
-  <word en="REGION" to="BÖLGE" />
   <word en="RATING" to="DERECE" />
   <word en="Every setting is back at its default" to="Tüm ayarlar varsayılanında" />
   <word en="(detected: Class [NUMBER])" to="(algılanan: Sınıf [NUMBER])" />
@@ -3039,7 +3293,6 @@
   <word en="Active with the FMOD engine" to="FMOD motoruyla etkin" />
   <word en="Bass" to="Bas" />
   <word en="Treble" to="Tiz" />
-  <word en="Tint" to="Renk tonu" />
   <word en="Over water" to="Su üzerinde" />
   <word en="rejected" to="reddedilen" />
   <word en="blended" to="karışık" />
@@ -3051,21 +3304,6 @@
   <word en="evicting" to="boşaltıyor" />
   <word en="forced" to="zorlanıyor" />
   <word en="Eviction starts at [START] MB and is forced at [FORCE] MB." to="Boşaltma [START] MB'ta başlar, [FORCE] MB'ta zorlanır." />
-  <word en="Accent" to="Vurgu" />
-  <word en="Second accent" to="İkinci vurgu" />
-  <word en="Window ground" to="Pencere zemini" />
-  <word en="Glass" to="Cam" />
-  <word en="Paste" to="Yapıştır" />
-  <word en="No effect" to="Efekt yok" />
-  <word en="Colour cycle" to="Renk döngüsü" />
-  <word en="Breathe" to="Nefes" />
-  <word en="Drift" to="Süzülme" />
-  <word en="Tint window grounds too" to="Pencere zeminlerini de renklendir" />
-  <word en="Follow the Windows accent colour" to="Windows vurgu rengini izle" />
-  <word en="Tint older windows to match" to="Eski pencereleri uydur" />
-  <word en="The ground is darkened so that text stays readable." to="Metin okunabilir kalsın diye zemin koyulaştırıldı." />
-  <word en="Windows set to DISP: Auto follow this theme. Warning colours never change." to="DISP: Auto olan pencereler bu temayı izler. Uyarı renkleri hiç değişmez." />
-  <word en="Reset" to="Sıfırla" />
   <word en="[COUNT] changed" to="[COUNT] değişti" />
   <word en="[COUNT] advanced settings hidden.  Show with Expert" to="[COUNT] gelişmiş ayar gizli.  Uzman ile gösterin" />
   <word en="1 advanced setting hidden.  Show with Expert" to="1 gelişmiş ayar gizli.  Uzman ile gösterin" />
@@ -3080,7 +3318,6 @@
   <word en="[COUNT] settings differ from the defaults. Changes apply as you make them." to="[COUNT] ayar varsayılandan farklı. Değişiklikler yaptıkça uygulanır." />
   <word en="1 setting differs from the defaults. Changes apply as you make them." to="1 ayar varsayılandan farklı. Değişiklikler yaptıkça uygulanır." />
   <word en="Every setting is at its default." to="Tüm ayarlar varsayılanında." />
-  <word en="Delete UI hue color profile '[NAME]'?" to="'[NAME]' arayüz renk tonu profili silinsin mi?" />
   <word en="[NAME] is back at its defaults" to="[NAME]: varsayılanlara döndürüldü" />
   <word en="Back to the default, [VALUE]" to="Varsayılana dön: [VALUE]" />
   <word en="Back to the default" to="Varsayılana dön" />
@@ -3090,7 +3327,6 @@
   <word en="Take any colour seen in the main view" to="Ana görünümde görülen herhangi bir rengi al" />
   <word en="FACE TINT" to="YÜZ TONU" />
   <word en="Take the colour tint set on an object's face" to="Bir nesne yüzüne ayarlı renk tonunu al" />
-  <word en="PASTE" to="YAPIŞTIR" />
   <word en="Read a colour from the clipboard: hex, RGB or an LSL vector" to="Panodan renk oku: hex, RGB veya LSL vektörü" />
   <word en="HOVER HEIGHT" to="KONUM YÜKSEKLİĞİ" />
   <word en="CONVERSATIONS" to="SOHBETLER" />
@@ -3124,7 +3360,6 @@
   <word en="Fastest" to="En hızlı" />
   <word en="Faster" to="Daha hızlı" />
   <word en="Balanced" to="Dengeli" />
-  <word en="Good" to="İyi" />
   <word en="Better" to="Daha iyi" />
   <word en="Best" to="En iyi" />
   <word en="Back to what you opened with" to="Açılıştaki değere dön" />
@@ -3233,9 +3468,6 @@
   <word en="BOTTOM BAR" to="ALT ÇUBUK" />
   <word en="LEFT BAR" to="SOL ÇUBUK" />
   <word en="RIGHT BAR" to="SAĞ ÇUBUK" />
-  <word en="Glow on hover" to="Üzerine gelince parla" />
-  <word en="Sleep and rise" to="Gizlen ve yüksel" />
-  <word en="Icons, floating names" to="Simgeler, yüzen adlar" />
   <word en="The standard look. Always on screen." to="Standart görünüm. Her zaman ekranda." />
   <word en="Shrinks to a thin rail until you approach." to="Siz yaklaşana kadar ince bir çizgiye küçülür." />
   <word en="Icons only. Names appear on hover." to="Yalnızca simgeler. Ad üzerine gelince görünür." />
@@ -3251,4 +3483,28 @@
   <word en="INCOMING CALL" to="GELEN ARAMA" />
   <word en="CALL" ctx="title" to="ARAMA" />
   <word en="Incoming Call" to="Gelen Arama" />
+  <word en="NOW PLAYING" to="ŞİMDİ ÇALIYOR" />
+  <word en="parcel" to="parsel" />
+  <word en="in use" to="kullanımda" />
+  <word en="avatar" to="avatar" />
+  <word en="outside" to="dışarıda" />
+  <word en="this parcel" to="bu parsel" />
+  <word en="Start" to="Başlat" />
+  <word en="Play" to="Oynat" />
+  <word en="NEARBY MEDIA" to="YAKINDAKİ MEDYA" />
+  <word en="Stop all" to="Tümünü durdur" />
+  <word en="Start all" to="Tümünü başlat" />
+  <word en="Less" to="Daha az" />
+  <word en="This parcel" to="Bu parsel" />
+  <word en="Outside" to="Dışarıda" />
+  <word en="No media nearby" to="Yakında medya yok" />
+  <word en="Sound and media preferences" to="Ses ve medya tercihleri" />
+  <word en="CAMERA VIEWS" to="KAMERA GÖRÜNÜMLERİ" />
+  <word en="GRAPHICS PRESETS" to="GRAFİK ÖN AYARLARI" />
+  <word en="Click to mute or unmute" to="Susturmak veya açmak için tıklayın" />
+  <word en="off" to="kapalı" />
+  <word en="VOLUME" to="SES DÜZEYİ" />
+  <word en="Master" to="Ana ses" />
+  <word en="Gesture sounds" to="Jest sesleri" />
+  <word en="Click a name to mute it." to="Susturmak için bir ada tıklayın." />
 </words>

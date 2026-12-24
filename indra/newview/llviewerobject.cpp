@@ -36,7 +36,7 @@
 #include "lldatapacker.h"
 #include "llfasttimer.h"
 #include "llfloaterreg.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llframetimer.h"
 #include "llhudicon.h"
 #include "llinventory.h"
@@ -67,7 +67,6 @@
 #include "llfollowcam.h"
 #include "llhudtext.h"
 #include "llselectmgr.h"
-#include "llrendersphere.h"
 #include "lltooldraganddrop.h"
 #include "lluiavatar.h"
 #include "llviewercamera.h"
@@ -93,7 +92,6 @@
 #include "llvowater.h"
 #include "llworld.h"
 #include "llui.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewernetwork.h"
 #include "llvowlsky.h"
@@ -106,8 +104,8 @@
 #include "llcleanup.h"
 #include "llmeshrepository.h"
 #include "llgltfmateriallist.h"
-#include "llgl.h"
 #include "gltf/asset.h"
+#include "llappviewer.h"
 
 //#define DEBUG_UPDATE_TYPE
 
@@ -569,7 +567,6 @@ void LLViewerObject::initVOClasses()
     LLVOTree::initClass();
     LL_INFOS() << "Viewer Object size: " << sizeof(LLViewerObject) << LL_ENDL;
     LLVOGrass::initClass();
-    LLVOWater::initClass();
     LLVOVolume::initClass();
 
     initObjectDataMap();
@@ -578,7 +575,6 @@ void LLViewerObject::initVOClasses()
 void LLViewerObject::cleanupVOClasses()
 {
     SUBSYSTEM_CLEANUP(LLVOGrass);
-    SUBSYSTEM_CLEANUP(LLVOWater);
     SUBSYSTEM_CLEANUP(LLVOTree);
     SUBSYSTEM_CLEANUP(LLVOAvatar);
     SUBSYSTEM_CLEANUP(LLVOVolume);
@@ -5931,10 +5927,7 @@ LLViewerTexture *LLViewerObject::getTESpecularMap(const U8 face) const
     return NULL;
 }
 
-void LLViewerObject::fitFaceTexture(const U8 face)
-{
-    LL_INFOS() << "fitFaceTexture not implemented" << LL_ENDL;
-}
+// [S24] fitFaceTexture() removed: it only fed LL_INFOS, which is compiled out.
 
 LLBBox LLViewerObject::getBoundingBoxAgent() const
 {
@@ -6059,7 +6052,7 @@ void LLViewerObject::appendDebugText(const std::string &utf8text)
 void LLViewerObject::initHudText()
 {
     mText = (LLHUDText *)LLHUDObject::addHUDObject(LLHUDObject::LL_HUD_TEXT);
-    mText->setFont(LLFontDX::getFontSansSerif());
+    mText->setFont(DXFont::getFontSansSerif());
     mText->setVertAlignment(LLHUDText::ALIGN_VERT_TOP);
     mText->setMaxLines(-1);
     mText->setSourceObject(this);
@@ -7196,12 +7189,7 @@ void LLViewerObject::dirtyMesh()
     }
 }
 
-F32 LLAlphaObject::getPartSize(S32 idx)
-{
-    return 0.f;
-}
-
-void LLAlphaObject::getBlendFunc(S32 face, LLRender::eBlendFactor& src, LLRender::eBlendFactor& dst)
+void LLAlphaObject::getBlendFunc(S32 face, DXRender::eBlendFactor& src, DXRender::eBlendFactor& dst)
 {
 
 }

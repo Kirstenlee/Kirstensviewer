@@ -45,8 +45,6 @@
 // Linden library includes
 #include "lldrawable.h"
 #include "llface.h"
-#include "llgl.h"
-#include "llglheaders.h"
 #include "llquaternion.h"
 #include "llwindow.h"           // getPixelAspectRatio()
 #include "lltracerecording.h"
@@ -206,7 +204,7 @@ void LLViewerCamera::calcProjection(const F32 far_distance) const
 //static
 void LLViewerCamera::updateFrustumPlanes(LLCamera& camera, bool ortho, bool zflip, bool no_hacks)
 {
-	glm::ivec4 viewport = glm::make_vec4((GLint*)gDXViewport);
+	glm::ivec4 viewport = glm::make_vec4((S32*)gDXViewport);
 	glm::mat4 model = get_current_modelview();
 	glm::mat4 proj = get_current_projection();
 
@@ -345,7 +343,7 @@ void LLViewerCamera::setPerspective(bool for_selection,
 	float bottom = -wd2;
 
 	// Load camera view matrix
-	gDX.matrixMode(LLRender::MM_PROJECTION);
+	gDX.matrixMode(DXRender::MM_PROJECTION);
 	gDX.loadIdentity();
 
 	glm::mat4 proj_mat = glm::identity<glm::mat4>();
@@ -379,7 +377,6 @@ void LLViewerCamera::setPerspective(bool for_selection,
 		{
 			z_far = MAX_FAR_CLIP;
 		}
-		glViewport(x, y_from_bot, width, height);
 		gDXViewport[0] = x;
 		gDXViewport[1] = y_from_bot;
 		gDXViewport[2] = width;
@@ -441,7 +438,7 @@ void LLViewerCamera::setPerspective(bool for_selection,
 
 	set_current_projection(proj_mat);
 
-	gDX.matrixMode(LLRender::MM_MODELVIEW);
+	gDX.matrixMode(DXRender::MM_MODELVIEW);
 
 	glm::mat4 modelview(glm::make_mat4((F32*)OGL_TO_CFR_ROTATION));
 

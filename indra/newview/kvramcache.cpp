@@ -16,7 +16,6 @@
 #include "llviewerprecompiledheaders.h"
 #include "kvramcache.h"
 #include "kvcachethread.h"
-#include "llgl.h"
 #include "llviewercontrol.h"
 #include "lltexturecache.h"
 #include "llappviewer.h"

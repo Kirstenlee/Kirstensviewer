@@ -29,55 +29,68 @@
 
 #include "llviewerobject.h"
 #include "llviewertexture.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "v2math.h"
 
-const U32 N_RES = 16; //32          // number of subdivisions of wave tile
-const U8  WAVE_STEP     = 8;
-
-class LLSurface;
-class LLHeavenBody;
-class LLVOSky;
-class LLFace;
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// llvowater: water surface objects. LLVOWater is region and hole water,
+// LLVOVoidWater the void water beyond the region.
+//
+//   [LL]   Linden logic or structure retained
+//   [S24]  written by S24
 
 class LLVOWater : public LLStaticViewerObject
 {
 public:
-    enum
-    {
-        VERTEX_DATA_MASK =  (1 << LLVertexBuffer::TYPE_VERTEX) |
-                            (1 << LLVertexBuffer::TYPE_NORMAL) |
-                            (1 << LLVertexBuffer::TYPE_TEXCOORD0)
-    };
+    // +---------------------------------------------------------------------+
+    // | STATE                                                               |
+    // +---------------------------------------------------------------------+
 
+    // [LL] edge patch flag, set for the void water around the region.
+    void setIsEdgePatch(const bool edge_patch);
+    bool getIsEdgePatch() const { return mIsEdgePatch; }
+
+    // +---------------------------------------------------------------------+
+    // | LIFETIME                                                            |
+    // +---------------------------------------------------------------------+
+
+    // [LL] construction.
     LLVOWater(const LLUUID &id, const LLPCode pcode, LLViewerRegion *regionp);
 
-    /*virtual*/ void markDead();
+    // +---------------------------------------------------------------------+
+    // | OBJECT UPDATES                                                      |
+    // +---------------------------------------------------------------------+
 
-    // Initialize data that's only inited once per class.
-    static void initClass();
-    static void cleanupClass();
-
+    // [LL] always false, so idleUpdate() is not called.
+    /*virtual*/ bool isActive() const;
     /*virtual*/ void idleUpdate(LLAgent &agent, const F64 &time);
+    // [LL] fixed angle and area.
+    /*virtual*/ void setPixelAreaAndAngle(LLAgent &agent);
+
+    // +---------------------------------------------------------------------+
+    // | GEOMETRY AND SPATIAL EXTENTS                                        |
+    // +---------------------------------------------------------------------+
+
+    // [LL] drawable, water grid and bounds.
     /*virtual*/ LLDrawable* createDrawable(LLPipeline *pipeline);
     /*virtual*/ bool        updateGeometry(LLDrawable* drawable);
     /*virtual*/ void        updateSpatialExtents(LLVector4a& newMin, LLVector4a& newMax);
 
-    /*virtual*/ void updateTextures();
-    /*virtual*/ void setPixelAreaAndAngle(LLAgent &agent); // generate accurate apparent angle and area
+    // +---------------------------------------------------------------------+
+    // | PARTITIONS                                                          |
+    // +---------------------------------------------------------------------+
 
+    // [LL] water or void water partition.
     virtual U32 getPartitionType() const;
-
-    /*virtual*/ bool isActive() const; // Whether this object needs to do an idleUpdate.
-
-    void setIsEdgePatch(const bool edge_patch);
-    bool getIsEdgePatch() const { return mIsEdgePatch; }
 
 protected:
     bool mIsEdgePatch;
-    S32  mRenderType;
+    S32  mRenderType;   // [LL] water or void water render type
 };
 
+// [LL] void water: same grid, its own render type and partition.
 class LLVOVoidWater : public LLVOWater
 {
 public:
@@ -89,5 +102,4 @@ public:
     /*virtual*/ U32 getPartitionType() const;
 };
 
-
-#endif // LL_VOSURFACEPATCH_H
+#endif // LL_VOWATER_H

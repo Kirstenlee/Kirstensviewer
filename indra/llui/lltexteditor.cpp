@@ -30,11 +30,10 @@
 #define LLTEXTEDITOR_CPP
 #include "lltexteditor.h"
 
-#include "llfontfreetype.h" // for LLFontFreetype::FIRST_CHAR
-#include "llfontdx.h"
-#include "llgl.h"           // DXUIDefault()
+#include "DXFontFreetype.h" // for DXFontFreetype::FIRST_CHAR
+#include "DXFont.h"
 #include "lllocalcliprect.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llui.h"
 #include "lluictrlfactory.h"
 #include "llrect.h"
@@ -714,7 +713,7 @@ void LLTextEditor::insertEmoji(llwchar emoji)
 {
     LL_INFOS() << "LLTextEditor::insertEmoji(" << wchar_utf8_preview(emoji) << ")" << LL_ENDL;
     auto styleParams = LLStyle::Params();
-    styleParams.font = LLFontDX::getFontEmojiLarge();
+    styleParams.font = DXFont::getFontEmojiLarge();
     auto segment = new LLEmojiTextSegment(new LLStyle(styleParams), mCursorPos, mCursorPos + 1, *this);
     insert(mCursorPos, LLWString(1, emoji), false, segment);
     setCursorPos(mCursorPos + 1);
@@ -1675,7 +1674,7 @@ void LLTextEditor::cleanStringForPaste(LLWString & clean_string)
         for( size_t i = 0; i < len; i++ )
         {
             llwchar wc = clean_string[i];
-            if( (wc < LLFontFreetype::FIRST_CHAR) && (wc != LF) )
+            if( (wc < DXFontFreetype::FIRST_CHAR) && (wc != LF) )
             {
                 clean_string[i] = LL_UNKNOWN_CHAR;
             }

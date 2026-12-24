@@ -24,15 +24,16 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 #include "kvlang.h"
 
 #include "kvworldclock.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lltimer.h"
 #include "llui.h"
 #include "llview.h"
@@ -232,11 +233,11 @@ namespace
     const kvtheme::Themed kBg(0.020f, 0.027f, 0.039f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.060f, 0.085f, 1.f);
     const kvtheme::Themed kTileBg(0.035f, 0.047f, 0.066f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
-    const LLColor4 kMute(0.38f, 0.43f, 0.50f, 1.f);
-    const LLColor4 kGood(0.37f, 0.88f, 0.54f, 1.f);
-    const LLColor4 kAmber(1.f, 0.71f, 0.33f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kAmber = kvpalette::tone(kvpalette::T_WARN);
     const kvtheme::Themed kNight(0.055f, 0.075f, 0.16f, 1.f);
 
     constexpr S32 kPad = 10;
@@ -341,9 +342,9 @@ namespace
 
     ClockMetrics clockMetrics(const KVFloaterWorldClock& clock, S32 W, bool compact)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         const S32 lh = std::max(sm->getLineHeight(), 10);
-        const S32 huge_h = LLFontDX::getFontSansSerifHuge()->getLineHeight();
+        const S32 huge_h = DXFont::getFontSansSerifHuge()->getLineHeight();
         ClockMetrics m;
         for (size_t i = 0; i < clock.zones().size(); ++i)
         {
@@ -422,9 +423,9 @@ void KVClockView::drawStrip(const LLRect& r, const KVFloaterWorldClock::ZoneTime
     const S32 h = r.getHeight();
     if (w < 24 || h < 4) { return; }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     const LLColor4 day = mix(accent, LLColor4(1.f, 1.f, 1.f, 1.f), 0.18f);
-    gDX.begin(LLRender::TRIANGLE_STRIP);
+    gDX.begin(DXRender::TRIANGLE_STRIP);
     for (S32 i = 0; i <= 24; ++i)
     {
         const LLColor4 c = mix(kNight, withAlpha(day, 0.95f), daylight((F32)i));
@@ -444,8 +445,8 @@ void KVClockView::drawStrip(const LLRect& r, const KVFloaterWorldClock::ZoneTime
     }
 
     // hour ticks every six hours
-    gDX.begin(LLRender::LINES);
-    gDX.color4f(1.f, 1.f, 1.f, 0.10f);
+    gDX.begin(DXRender::LINES);
+    gDX.color4fv(kvpalette::veil(0.10f).mV);
     for (S32 i = 6; i < 24; i += 6)
     {
         const F32 x = (F32)r.mLeft + (F32)w * (F32)i / 24.f;
@@ -455,12 +456,12 @@ void KVClockView::drawStrip(const LLRect& r, const KVFloaterWorldClock::ZoneTime
 
     if (labels)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         for (S32 i = 0; i <= 24; i += 6)
         {
             const S32 x = r.mLeft + w * i / 24;
             addText(text, i == 24 ? "24" : llformat("%02d", i), sm, x, r.mBottom - 5, kMute,
-                i == 0 ? LLFontDX::LEFT : (i == 24 ? LLFontDX::RIGHT : LLFontDX::HCENTER));
+                i == 0 ? DXFont::LEFT : (i == 24 ? DXFont::RIGHT : DXFont::HCENTER));
         }
     }
 
@@ -468,12 +469,12 @@ void KVClockView::drawStrip(const LLRect& r, const KVFloaterWorldClock::ZoneTime
     {
         const F32 f = ((F32)t.hour + (F32)t.minute / 60.f + (F32)t.second / 3600.f) / 24.f;
         const F32 x = (F32)r.mLeft + (F32)w * f;
-        const LLColor4 mc = scrubbing ? mA : LLColor4(1.f, 1.f, 1.f, 0.95f);
-        gDX.begin(LLRender::LINES);
+        const LLColor4 mc = scrubbing ? mA : kvpalette::veil(0.95f);
+        gDX.begin(DXRender::LINES);
         gDX.color4fv(mc.mV);
         gDX.vertex2f(x, (F32)r.mTop + 1.f); gDX.vertex2f(x, (F32)r.mBottom - 1.f);
         gDX.end();
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(mc.mV);
         gDX.vertex2f(x, (F32)r.mTop - 1.f); gDX.vertex2f(x - 3.5f, (F32)r.mTop + 4.f); gDX.vertex2f(x + 3.5f, (F32)r.mTop + 4.f);
         gDX.end();
@@ -494,12 +495,12 @@ void KVClockView::drawHero(const KVFloaterWorldClock& clock, S32 zone, const LLR
     const KVFloaterWorldClock::ClockZone& z = clock.zones()[zone];
     const KVFloaterWorldClock::ZoneTime& t = clock.zoneTime(zone);
     const KVFloaterWorldClock::ZoneTime& pc = clock.pcTime();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* sm_bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* huge = LLFontDX::getFontSansSerifHuge();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* sm_bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* huge = DXFont::getFontSansSerifHuge();
     const S32 lh = mLh;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kTileBg, true);
     dx_rect_2d(box, withAlpha(mA, 0.55f), false);
 
@@ -522,17 +523,17 @@ void KVClockView::drawHero(const KVFloaterWorldClock& clock, S32 zone, const LLR
     // right-hand block: date, and this computer's time
     S32 ry = box.mTop - 9;
     const std::string date = dateText(t);
-    addText(text, date, sm_bold, x1, ry, kText, LLFontDX::RIGHT);
+    addText(text, date, sm_bold, x1, ry, kText, DXFont::RIGHT);
     ry -= lh + 3;
     if (pc.ok && t.ok)
     {
         const S32 diff = pc.utcOffsetMin - t.utcOffsetMin;
         const std::string pcs = kvtrf("Your time [TIME]", { { "[TIME]", clockText(pc, mH24, false) } });
         const S32 avail = x1 - (x0 + huge->getWidth(main) + 16);
-        addText(text, fitText(sm, pcs, avail), sm, x1, ry, kDim, LLFontDX::RIGHT);
+        addText(text, fitText(sm, pcs, avail), sm, x1, ry, kDim, DXFont::RIGHT);
         ry -= lh + 2;
         const std::string versus = diff == 0 ? kvtr("same from SL Time") : kvtrf("[OFFSET] from SL Time", { { "[OFFSET]", offsetText(diff) } });
-        addText(text, fitText(sm, versus, avail), sm, x1, ry, kMute, LLFontDX::RIGHT);
+        addText(text, fitText(sm, versus, avail), sm, x1, ry, kMute, DXFont::RIGHT);
     }
 
     const S32 strip_h = 18;
@@ -548,8 +549,8 @@ void KVClockView::drawTile(const KVFloaterWorldClock& clock, S32 zone, const LLR
     const KVFloaterWorldClock::ClockZone& z = clock.zones()[zone];
     const KVFloaterWorldClock::ZoneTime& t = clock.zoneTime(zone);
     const KVFloaterWorldClock::ZoneTime& sl = clock.zoneTime(1);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* sm_bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* sm_bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = mLh;
     const S32 x0 = box.mLeft + 8;
     const S32 x1 = box.mRight - 8;
@@ -557,7 +558,7 @@ void KVClockView::drawTile(const KVFloaterWorldClock& clock, S32 zone, const LLR
     const bool scrubbing = mPlanMin != 0;
     const bool is_day = t.ok && daylight((F32)t.hour + (F32)t.minute / 60.f) >= 0.5f;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kTileBg, true);
     dx_rect_2d(box, withAlpha(mA, 0.38f), false);
     // a short bar of the accent colour at the left edge
@@ -571,9 +572,9 @@ void KVClockView::drawTile(const KVFloaterWorldClock& clock, S32 zone, const LLR
         const S32 mid = (box.mTop + box.mBottom) / 2;
         const S32 label_w = inner * 30 / 100;
         const S32 time_w = inner * 26 / 100;
-        addText(text, fitText(sm_bold, kvtr(z.label.c_str()), label_w - 6), sm_bold, x0 + 4, mid, mA, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(text, clockText(t, mH24, mSeconds), LLFontDX::getFontSansSerifBig(), x0 + label_w, mid, time_color, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(text, off, sm, x0 + label_w + time_w, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm_bold, kvtr(z.label.c_str()), label_w - 6), sm_bold, x0 + 4, mid, mA, DXFont::LEFT, DXFont::VCENTER);
+        addText(text, clockText(t, mH24, mSeconds), DXFont::getFontSansSerifBig(), x0 + label_w, mid, time_color, DXFont::LEFT, DXFont::VCENTER);
+        addText(text, off, sm, x0 + label_w + time_w, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
         const LLRect strip(x0 + label_w + time_w + 56, mid + 4, x1, mid - 4);
         if (strip.getWidth() >= 60) { drawStrip(strip, t, mA, scrubbing, zone, text, false); }
         return;
@@ -585,17 +586,17 @@ void KVClockView::drawTile(const KVFloaterWorldClock& clock, S32 zone, const LLR
     const std::string& label = kvtr(z.label.c_str());
     const bool show_off = !off.empty() && sm_bold->getWidth(label) + off_w + 10 <= inner;
     addText(text, fitText(sm_bold, label, show_off ? inner - off_w - 10 : inner), sm_bold, x0 + 3, y, mA);
-    if (show_off) { addText(text, off, sm, x1, y, kDim, LLFontDX::RIGHT); }
+    if (show_off) { addText(text, off, sm, x1, y, kDim, DXFont::RIGHT); }
     y -= lh + 2;
 
     // the time: hours and minutes large, seconds small beside them when there is room
-    LLFontDX* main_font = LLFontDX::getFontSansSerifHuge();
+    DXFont* main_font = DXFont::getFontSansSerifHuge();
     const std::string hm = clockText(t, mH24, false);
     std::string secs;
     if (mSeconds && t.ok && mH24) { secs = llformat(":%02d", t.second); }
     if (main_font->getWidth(hm) + (secs.empty() ? 0 : sm->getWidth(secs) + 2) > inner)
     {
-        main_font = LLFontDX::getFontSansSerifBig();
+        main_font = DXFont::getFontSansSerifBig();
     }
     addText(text, hm, main_font, x0 + 3, y, time_color);
     if (!secs.empty() && main_font->getWidth(hm) + sm->getWidth(secs) + 6 <= inner)
@@ -609,7 +610,7 @@ void KVClockView::drawTile(const KVFloaterWorldClock& clock, S32 zone, const LLR
     addText(text, fitText(sm, dateText(t), inner - std::max(56, sm_bold->getWidth(day_night) + 8)), sm, x0 + 3, y, kDim);
     if (t.ok)
     {
-        addText(text, day_night, sm_bold, x1, y, is_day ? mA : kMute, LLFontDX::RIGHT);
+        addText(text, day_night, sm_bold, x1, y, is_day ? mA : kMute, DXFont::RIGHT);
     }
     y -= lh + 5;
 
@@ -630,19 +631,18 @@ void KVClockView::draw()
     static LLCachedControl<bool> pref_24h(gSavedSettings, "KVClock24h", true);
     static LLCachedControl<bool> pref_seconds(gSavedSettings, "KVClockSeconds", true);
     static LLCachedControl<bool> pref_compact(gSavedSettings, "KVClockCompact", false);
-    static LLCachedControl<S32> pref_theme(gSavedSettings, "KVClockTheme", 0);
     mH24 = pref_24h;
     mSeconds = pref_seconds;
     const bool compact = pref_compact;
-    const S32 theme_ix = std::clamp((S32)pref_theme, 0, kThemeCount - 1);
+    const S32 theme_ix = kvui::windowTheme(this);
     LLColor4 theme_b;
     themeColors(theme_ix, mA, theme_b);
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
-    mBigH = LLFontDX::getFontSansSerifBig()->getLineHeight();
-    mHugeH = LLFontDX::getFontSansSerifHuge()->getLineHeight();
+    mBigH = DXFont::getFontSansSerifBig()->getLineHeight();
+    mHugeH = DXFont::getFontSansSerifHuge()->getLineHeight();
 
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth();
@@ -662,7 +662,7 @@ void KVClockView::draw()
     }
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     const S32 toolbar_h = mToolbarH;
@@ -703,7 +703,7 @@ void KVClockView::draw()
     // ---- toolbar on top
     {
         const LLRect bar(0, H, W, H - toolbar_h);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(bar, kBar, true);
         dx_line_2d(0, H - toolbar_h, W, H - toolbar_h, withAlpha(mA, 0.35f));
 
@@ -716,22 +716,25 @@ void KVClockView::draw()
         const std::string plan_label = mPlanMin != 0 ? planText(mPlanMin) : std::string();
         if (mPinned) { btns.push_back({ kvtr("Now"), HIT_NOW, false }); }
 
-        const std::string title = "S24 " + kvtr("World Clock");
+        const std::string title = kvui::headTitle("S24 " + kvtr("World Clock"));
         const S32 title_w = bold->getWidth(title) + 2 * kPad;
         auto btn_w = [&](const Btn& b) { return sm->getWidth(b.label) + 14 + 5; };
         S32 need = kPad;
         for (const Btn& b : btns) { need += btn_w(b); }
         const bool show_title = need + title_w <= W;
-        if (show_title) { addText(mText, title, bold, kPad, H - toolbar_h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER); }
+        if (show_title) { addText(mText, title, bold, kPad, H - toolbar_h / 2, kText, DXFont::LEFT, DXFont::VCENTER); }
 
         S32 x = W - kPad;
         for (const Btn& b : btns)
         {
             const S32 bw = btn_w(b) - 5;
             const LLRect r(x - bw, H - 5, x, H - toolbar_h + 5);
-            dx_rect_2d(r, b.on ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-            dx_rect_2d(r, b.on ? withAlpha(mA, 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-            addText(mText, b.label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, b.on ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            if (!kvui::plate(r, mA, true, false, false, b.on, false))
+            {
+                dx_rect_2d(r, b.on ? withAlpha(mA, 0.22f) : kvpalette::veil(0.05f), true);
+                dx_rect_2d(r, b.on ? withAlpha(mA, 0.7f) : kvpalette::veil(0.14f), false);
+            }
+            addText(mText, b.label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, b.on ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
             Hit h;
             h.rect = r;
             h.kind = b.kind;
@@ -742,9 +745,12 @@ void KVClockView::draw()
         {
             const S32 pw = sm->getWidth(plan_label) + 16;
             const LLRect r(x - pw, H - 5, x, H - toolbar_h + 5);
-            dx_rect_2d(r, withAlpha(kAmber, 0.16f), true);
-            dx_rect_2d(r, withAlpha(kAmber, 0.7f), false);
-            addText(mText, plan_label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kAmber, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            if (!kvui::plate(r, kAmber, true, false, false, false, true))
+            {
+                dx_rect_2d(r, withAlpha(kAmber, 0.16f), true);
+                dx_rect_2d(r, withAlpha(kAmber, 0.7f), false);
+            }
+            addText(mText, plan_label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kAmber, DXFont::HCENTER, DXFont::VCENTER);
         }
         flushText(mText);
     }
@@ -815,7 +821,7 @@ bool KVClockView::handleMouseDown(S32 x, S32 y, MASK mask)
             break;
         }
         case HIT_THEME:
-            gSavedSettings.setS32("KVClockTheme", (gSavedSettings.getS32("KVClockTheme") + 1) % kThemeCount);
+            kvui::nextWindowTheme(this);
             break;
         case HIT_NOW:
             mPinned = false;
@@ -844,7 +850,7 @@ bool KVClockView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 // every row of tiles and the bottom margin
 S32 KVFloaterWorldClock::idealHeight(S32 width, bool compact) const
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 toolbar_h = std::max(sm->getLineHeight(), 10) + 12;
     const ClockMetrics m = clockMetrics(*this, width, compact);
     return toolbar_h + kPad + (m.hero_h > 0 ? m.hero_h + kGap : 0) + m.rows * (m.th + kGap) + kPad;

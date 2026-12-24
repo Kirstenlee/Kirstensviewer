@@ -126,10 +126,10 @@ public:
     }
 
     LLGLTFMaterial::TextureInfo getPBRTextureInfo();
-    LLRender::eTexIndex getTextureChannelToEdit();
-    LLRender::eTexIndex getMatTextureChannel();
-    LLRender::eTexIndex getPBRTextureChannel();
-    LLRender::eTexIndex getTextureDropChannel();
+    DXRender::eTexIndex getTextureChannelToEdit();
+    DXRender::eTexIndex getMatTextureChannel();
+    DXRender::eTexIndex getPBRTextureChannel();
+    DXRender::eTexIndex getTextureDropChannel();
     LLGLTFMaterial::TextureInfo getPBRDropChannel();
 
 protected:

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview notecard" title="NOTITIEKAART:"><button name="Delete" label="Wissen" /><button name="Edit" label="Wijzig…" /><text_editor name="Notecard Editor">Laden...</text_editor><floater.string name="no_object">Kan het object met deze notitiekaart niet vinden.</floater.string><floater.string name="not_allowed">Je hebt geen recht om deze notitiekaart te bekijken.</floater.string><floater.string name="Title">Voorbeeld notitiekaart: [NAME]</floater.string></floater>

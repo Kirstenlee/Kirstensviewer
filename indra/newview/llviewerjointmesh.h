@@ -64,7 +64,6 @@ public:
     void updateFaceData(LLFace *face, F32 pixel_area, bool damp_wind = false, bool terse_update = false) override;
     bool updateLOD(F32 pixel_area, bool activate) override;
     void updateJointGeometry() override;
-    void dump() override;
 
     bool isAnimatable() const override { return false; }
 };

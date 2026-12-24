@@ -40,17 +40,17 @@
 #include "llframetimer.h"
 
 #include "lleditmenuhandler.h"
-#include "llfontvertexbuffer.h"
+#include "DXFontVertexBuffer.h"
 #include "llspellcheckmenuhandler.h"
 #include "lluictrl.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "lluistring.h"
 #include "llviewborder.h"
 
 #include "llpreeditor.h"
 #include "lltextvalidate.h"
 
-class LLFontDX;
+class DXFont;
 class LLLineEditorRollback;
 class LLButton;
 class LLContextMenu;
@@ -82,7 +82,7 @@ public:
 
         Optional<LLViewBorder::Params>  border;
 
-        Optional<LLUIImage*>            background_image,
+        Optional<DXUIImage*>            background_image,
                                         background_image_disabled,
                                         background_image_focused;
 
@@ -238,8 +238,8 @@ public:
     const LLColor4& getReadOnlyFgColor() const  { return mReadOnlyFgColor.get(); }
     const LLColor4& getTentativeFgColor() const { return mTentativeFgColor.get(); }
 
-    const LLFontDX* getFont() const override { return mGLFont; }
-    void setFont(const LLFontDX* font);
+    const DXFont* getFont() const override { return mGLFont; }
+    void setFont(const DXFont* font);
 
     void            setIgnoreArrowKeys(bool b)      { mIgnoreArrowKeys = b; }
     void            setIgnoreTab(bool b)            { mIgnoreTab = b; }
@@ -290,8 +290,10 @@ public:
 
     void            resetContextMenu() { setContextMenu(NULL); };
 
-    void            setBgImage(LLPointer<LLUIImage> image) { mBgImage = image; }
-    void            setBgImageFocused(LLPointer<LLUIImage> image) { mBgImageFocused = image; }
+    LLPointer<DXUIImage> getBgImage() const        { return mBgImage; }        // [S24]
+    LLPointer<DXUIImage> getBgImageFocused() const { return mBgImageFocused; }
+    void            setBgImage(LLPointer<DXUIImage> image) { mBgImage = image; }
+    void            setBgImageFocused(LLPointer<DXUIImage> image) { mBgImageFocused = image; }
 
     void setShowContextMenu(bool show) { mShowContextMenu = show; }
     bool getShowContextMenu() const { return mShowContextMenu; }
@@ -344,11 +346,11 @@ protected:
     line_history_t::iterator    mCurrentHistoryLine;    // currently browsed history line
 
     LLViewBorder* mBorder;
-    const LLFontDX* mGLFont;
-    LLFontVertexBuffer mFontBufferPreSelection;
-    LLFontVertexBuffer mFontBufferSelection;
-    LLFontVertexBuffer mFontBufferPostSelection;
-    LLFontVertexBuffer mFontBufferLabel;
+    const DXFont* mGLFont;
+    DXFontVertexBuffer mFontBufferPreSelection;
+    DXFontVertexBuffer mFontBufferSelection;
+    DXFontVertexBuffer mFontBufferPostSelection;
+    DXFontVertexBuffer mFontBufferLabel;
     std::string mDefaultText;
     S32         mMaxLengthBytes;            // Max length of the UTF8 string in bytes
     S32         mMaxLengthChars;            // Maximum number of characters in the string
@@ -425,9 +427,9 @@ protected:
 
 private:
     // Instances that by default point to the statics but can be overidden in XML.
-    LLPointer<LLUIImage> mBgImage;
-    LLPointer<LLUIImage> mBgImageDisabled;
-    LLPointer<LLUIImage> mBgImageFocused;
+    LLPointer<DXUIImage> mBgImage;
+    LLPointer<DXUIImage> mBgImageDisabled;
+    LLPointer<DXUIImage> mBgImageFocused;
 
     bool        mReplaceNewlinesWithSpaces; // if false, will replace pasted newlines with paragraph symbol.
 

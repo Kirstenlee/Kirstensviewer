@@ -28,13 +28,11 @@
 
 #include "llhudrender.h"
 
-#include "llrender.h"
-#include "llgl.h"
+#include "DXRender.h"
 #include "llviewercamera.h"
 #include "v3math.h"
 #include "llquaternion.h"
-#include "llfontdx.h"
-#include "llglheaders.h"
+#include "DXFont.h"
 #include "llviewerwindow.h"
 #include "llui.h"
 
@@ -42,9 +40,9 @@
 #include <glm/gtc/type_ptr.hpp>
 
 void hud_render_utf8text(const std::string &str, const LLVector3 &pos_agent,
-                     const LLFontDX &font,
+                     const DXFont &font,
                      const U8 style,
-                     const LLFontDX::ShadowType shadow,
+                     const DXFont::ShadowType shadow,
                      const F32 x_offset, const F32 y_offset,
                      const LLColor4& color,
                      const bool orthographic)
@@ -54,9 +52,9 @@ void hud_render_utf8text(const std::string &str, const LLVector3 &pos_agent,
 }
 
 void hud_render_text(const LLWString &wstr, const LLVector3 &pos_agent,
-                    const LLFontDX &font,
+                    const DXFont &font,
                     const U8 style,
-                    const LLFontDX::ShadowType shadow,
+                    const DXFont::ShadowType shadow,
                     const F32 x_offset, const F32 y_offset,
                     const LLColor4& color,
                     const bool orthographic)
@@ -75,8 +73,9 @@ void hud_render_text(const LLWString &wstr, const LLVector3 &pos_agent,
     LLVector3 up_axis;
     if (orthographic)
     {
-        right_axis.setVec(0.f, -1.f / gViewerWindow->getWorldViewHeightScaled(), 0.f);
-        up_axis.setVec(0.f, 0.f, 1.f / gViewerWindow->getWorldViewHeightScaled());
+        const F32 hud_height = (F32)gViewerWindow->getHUDViewRectScaled().getHeight();    // [S24] one pixel of HUD space
+        right_axis.setVec(0.f, -1.f / hud_height, 0.f);
+        up_axis.setVec(0.f, 0.f, 1.f / hud_height);
     }
     else
     {
@@ -109,9 +108,9 @@ void hud_render_text(const LLWString &wstr, const LLVector3 &pos_agent,
     glm::vec3 win_coord = glm::project(glm::vec3(render_pos), get_current_modelview(), get_current_projection(), viewport);
 
     //fonts all render orthographically, set up projection``
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     LLUI::pushMatrix();
 
@@ -122,15 +121,15 @@ void hud_render_text(const LLWString &wstr, const LLVector3 &pos_agent,
     win_coord.y -= world_view_rect.mBottom;
     LLUI::loadIdentity();
     gDX.loadIdentity();
-    LLUI::translate((F32) win_coord.x*1.0f/LLFontDX::sScaleX, (F32) win_coord.y*1.0f/(LLFontDX::sScaleY), -(((F32) win_coord.z*2.f)-1.f));
+    LLUI::translate((F32) win_coord.x*1.0f/DXFont::sScaleX, (F32) win_coord.y*1.0f/(DXFont::sScaleY), -(((F32) win_coord.z*2.f)-1.f));
     F32 right_x;
 
-    font.render(wstr, 0, 0, 1, color, LLFontDX::LEFT, LLFontDX::BASELINE, style, shadow, static_cast<S32>(wstr.length()), 1000, &right_x, /*use_ellipses*/false, /*use_color*/true);
+    font.render(wstr, 0, 0, 1, color, DXFont::LEFT, DXFont::BASELINE, style, shadow, static_cast<S32>(wstr.length()), 1000, &right_x, /*use_ellipses*/false, /*use_color*/true);
 
     LLUI::popMatrix();
     gDX.popMatrix();
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
 }

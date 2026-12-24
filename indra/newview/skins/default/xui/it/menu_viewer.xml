@@ -79,10 +79,8 @@
 			<menu_item_check label="Tramonto" name="Sunset" />
 			<menu_item_check label="Mezzanotte" name="Midnight" />
 			<menu_item_check label="Utilizza ambienti condivisi" name="Use Shared Environment" />
-			<menu_item_call label="I miei ambienti..." name="my_environs" />
-			<menu_item_call label="Illuminazione personale..." name="adjustment_tool" />
 			<menu_item_check label="Ferma nuvole" name="pause_clouds" />
-		<menu_item_check name="legacy noon" label="Mezzogiorno (legacy)" /><menu_item_check name="Switch to Shared after teleport" label="Passa a Condiviso dopo il teleport" /></menu>
+		<menu_item_check name="legacy noon" label="Mezzogiorno (legacy)" /><menu_item_check name="Switch to Shared after teleport" label="Passa a Condiviso dopo il teleport" /><menu_item_call name="kv_environment" label="Ambiente..." /></menu>
 	<menu name="Zoom menu" label="Livello di zoom"><menu_item_call name="Zoom In" label="Zoom avanti" /><menu_item_call name="Zoom Out" label="Zoom indietro" /><menu_item_call name="Zoom Default" label="Predefinito" /></menu><menu_item_call name="LegacySearch" label="Ricerca legacy..." /><menu_item_call name="Capture 360" label="Istantanea a 360°" /><menu_item_call name="Linden Home" label="La mia Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="Attiva/disattiva audio" /><menu name="TopBarMenu" label="Barra superiore"><menu_item_check name="TopBarShow" label="Mostra navigazione e barra dei Preferiti" /><menu_item_check name="TopBarDocked" label="Barra ancorata" /><menu_item_check name="TopBarFloating" label="Barra di vetro mobile" /><menu_item_check name="TopBarPill" label="Pillola" /><menu_item_check name="TopBarFavorites" label="Mostra i Preferiti sulla barra" /><menu_item_check name="TopBarAnimate" label="Animazione della barra" /><menu name="TopBarColour" label="Colore della barra"><menu_item_check name="TopBarColourAuto" label="Auto" /><menu_item_check name="TopBarColourAmber" label="Ambra" /><menu_item_check name="TopBarColourGreen" label="Verde" /><menu_item_check name="TopBarColourMagenta" label="Magenta" /><menu_item_check name="TopBarColourMono" label="Mono" /></menu></menu></menu>
 	<menu label="Costruisci" name="BuildTools">
 		<menu_item_check label="Costruisci" name="Show Build Tools" />
@@ -311,18 +309,15 @@
 		<menu label="Rete" name="Network">
 			<menu_item_check label="Metti in pausa" name="AgentPause" />
 			<menu_item_call label="Lascia un pacchetto" name="Drop a Packet" />
-		<menu_item_call name="Enable Message Log" label="Attiva registro messaggi" /><menu_item_call name="Disable Message Log" label="Disattiva registro messaggi" /><menu_item_check name="Velocity Interpolate Objects" label="Interpola velocità degli oggetti" /><menu_item_check name="Ping Interpolate Object Positions" label="Interpola posizioni oggetti con il ping" /></menu>
+		<menu_item_check name="Velocity Interpolate Objects" label="Interpola velocità degli oggetti" /><menu_item_check name="Ping Interpolate Object Positions" label="Interpola posizioni oggetti con il ping" /></menu>
 		<menu label="Mondo" name="DevelopWorld">
 			<menu_item_check label="Esclusione al sole della simulazione" name="Sim Sun Override" />
 			<menu_item_check label="Clima fisso" name="Fixed Weather" />
-			<menu_item_call label="Dump della cache oggetti regione" name="Dump Region Object Cache" />
 		<menu_item_check name="Stats Recorder File" label="Registra statistiche su file" /><menu_item_check name="Interest List: 360 Mode" label="Interest list: modalità 360" /><menu_item_call name="Reset Interest Lists" label="Reimposta interest list" /></menu>
 		<menu label="Interfaccia utente" name="UI">
 			<menu_item_call label="Browser multimedia" name="Media Browser" />
 			<menu_item_call label="Stampa informazioni oggetto selezionato" name="Print Selected Object Info" />
-			<menu_item_check label="Debug clic" name="Debug Clicks" />
-			<menu_item_check label="Debug eventi mouse" name="Debug Mouse Events" />
-		<menu_item_call name="Inventory Thumbnails Helper" label="Assistente miniature inventario" /><menu_item_call name="Dump Fonts" label="Dump dei font" /><menu_item_call name="Dump Font Textures" label="Dump delle texture dei font" /><menu_item_call name="Dump SelectMgr" label="Dump di SelectMgr" /><menu_item_call name="Dump Inventory" label="Dump dell'inventario" /><menu_item_call name="Dump Timers" label="Dump dei timer" /><menu_item_call name="Dump Focus Holder" label="Dump del detentore del focus" /><menu_item_call name="Print Agent Info" label="Stampa informazioni agente" /><menu_item_check name="Debug SelectMgr" label="Debug SelectMgr" /><menu_item_check name="Debug Views" label="Debug viste" /><menu_item_check name="Debug Unicode" label="Debug Unicode" /><menu_item_check name="Debug Camera Controls" label="Debug controlli fotocamera" /><menu_item_check name="Debug Name Tooltips" label="Debug suggerimenti dei nomi" /><menu_item_check name="Debug Keys" label="Debug tasti" /><menu_item_check name="Debug WindowProc" label="Debug WindowProc" /></menu>
+		<menu_item_call name="Inventory Thumbnails Helper" label="Assistente miniature inventario" /><menu_item_call name="Dump Fonts" label="Dump dei font" /><menu_item_call name="Dump Font Textures" label="Dump delle texture dei font" /><menu_item_call name="Dump SelectMgr" label="Dump di SelectMgr" /><menu_item_call name="Dump Inventory" label="Dump dell'inventario" /><menu_item_call name="Dump Timers" label="Dump dei timer" /><menu_item_call name="Dump Focus Holder" label="Dump del detentore del focus" /><menu_item_call name="Print Agent Info" label="Stampa informazioni agente" /><menu_item_check name="Debug Views" label="Debug viste" /><menu_item_check name="Debug Unicode" label="Debug Unicode" /><menu_item_check name="Debug Camera Controls" label="Debug controlli fotocamera" /><menu_item_check name="Debug Name Tooltips" label="Debug suggerimenti dei nomi" /></menu>
 		<menu label="XUI" name="XUI">
 			<menu_item_call label="Ricarica impostazioni colori" name="Reload Color Settings" />
 			<menu_item_call label="Test Mostra Font" name="Show Font Test" />
@@ -356,7 +351,7 @@
 			<menu_item_check label="Mostra bersaglio" name="Display Agent Target" />
 			<menu_item_check label="Mostra Impostor Extents" name="Show Impostor Extents" />
 			<menu_item_call label="Debug texture dell'avatar" name="Debug Avatar Textures" />
-		<menu_item_check name="Show Look At" label="Mostra direzione dello sguardo" /><menu_item_check name="Show Point At" label="Mostra direzione di puntamento" /><menu_item_check name="Debug Joint Updates" label="Debug aggiornamenti giunti" /><menu_item_check name="Debug Character Vis" label="Debug visibilità personaggio" /><menu_item_check name="Debug Character Rez State" label="Debug stato di rez del personaggio" /><menu_item_call name="Dump Attachments" label="Dump degli accessori" /><menu_item_call name="Dump Local Textures" label="Dump delle texture locali" /></menu>
+		<menu_item_check name="Show Look At" label="Mostra direzione dello sguardo" /><menu_item_check name="Show Point At" label="Mostra direzione di puntamento" /><menu_item_check name="Debug Joint Updates" label="Debug aggiornamenti giunti" /><menu_item_check name="Debug Character Vis" label="Debug visibilità personaggio" /><menu_item_check name="Debug Character Rez State" label="Debug stato di rez del personaggio" /><menu_item_call name="Dump Attachments" label="Dump degli accessori" /></menu>
 		<menu_item_check label="Texture HTTP" name="HTTP Textures" />
 		<menu_item_call label="Attiva Visual Leak Detector" name="Enable Visual Leak Detector" />
 		<menu_item_check label="Finestra Console al prossimo lancio" name="Console Window" />
@@ -378,7 +373,6 @@
 		<menu_item_call name="Capabilities Info to Debug Console" label="Informazioni sulle capacità della console di debug" />
 		<menu_item_check name="Face Area" label="Area del viso" />
 		<menu_item_check name="Debug Pipeline" label="Accesso al debug" />
-		<menu_item_call name="Dump Scripted Camera" label="Elimina camera con script" />
 		<menu_item_check name="Show Avatar Render Info" label="Mostra le informazioni sul rendering dell'avatar" />
 		<menu_item_check name="Bounding Boxes" label="Scatole di delimitazione" />
 		<menu_item_call name="Start Playback" label="Avvia la riproduzione" />
@@ -389,24 +383,19 @@
 		<menu_item_check name="Raycast" label="Raycast" />
 		<menu_item_call name="Dump Focus Holder" label="Elimina il Supporto per la messa a fuoco" />
 		<menu_item_call name="Playback event recording" label="Riproduzione della registrazione di eventi" />
-		<menu_item_call name="Disable Message Log" label="Disattiva il registro dei messaggi" />
 		<menu_item_call name="Selected Texture Info Basis" label="Informazioni base sulla struttura selezionata" />
 		<menu_item_check name="Object-Object Occlusion" label="Occlusione oggetto-oggetto" />
 		<menu_item_check name="Output Debug Minidump" label="Uscita Debug Minidump" />
-		<menu_item_check name="Debug Keys" label="Tasti di debug" />
 		<menu_item_check name="Texture Anim" label="Struttura animalier" />
 		<menu_item_call name="FB Connect Test" label="FB Test di connessione" />
 		<menu_item_call name="Dump Timers" label="Cestina i timer" />
 		<menu_item_check name="Rull Res Textures" label="Texture a tutta risoluzione" />
-		<menu_item_call name="Dump Local Textures" label="Cestina Textures locali" />
 		<menu_item_check name="Ping Interpolate Object Positions" label="Pinga le posizioni degli oggetti inseriti" />
 		<menu_item_check name="Show Look At" label="Mostra Osserva" />
 		<menu_item_check name="Velocity Interpolate Objects" label="Velocità di interpolazione degli oggetti" />
 		<menu_item_call name="Test Female" label="Test Femminile" />
 		<menu_item_check name="FOV" label="FOV" />
-		<menu_item_check name="Debug SelectMgr" label="Debug SelectMgr" />
 		<menu_item_call name="Stop event recording" label="Interrompi la registrazione degli eventi" />
-		<menu_item_check name="Debug WindowProc" label="Debug WindowProc" />
 		<menu_item_check name="Render Batches" label="Batch di rendering" />
 		<menu_item_check name="Lights" label="Luci" />
 		<menu_item_call name="Start Record" label="Inizio registrazione" />
@@ -427,7 +416,6 @@
 		<menu_item_call name="Start event recording" label="Avvia la registrazione degli eventi" />
 		<menu_item_call name="Compress Images" label="Comprimi le immagini" />
 		<menu_item_check name="Tangent Basis" label="Base tangente" />
-		<menu_item_call name="Enable Message Log" label="Attiva il registro dei messaggi" />
 		<menu_item_check name="Show Point At" label="Mostra il punto a" />
 	<menu name="GLTF" label="GLTF"><menu_item_call name="Save As..." label="Salva con nome..." /><menu_item_call name="Edit..." label="Modifica..." /><menu_item_call name="Open..." label="Apri..." /><menu_item_call name="Upload..." label="Carica..." /></menu><menu name="DevelopTerrain" label="Terreno"><menu_item_call name="Rebuild Terrain" label="Ricostruisci terreno" /><menu_item_call name="Create Local Paintmap" label="Crea paintmap locale" /><menu_item_call name="Delete Local Paintmap" label="Elimina paintmap locale" /></menu><menu name="Video" label="Video" /><menu name="Cache" label="Cache"><menu_item_call name="Purge Disk Cache" label="Svuota cache su disco" /></menu><menu name="Recorder" label="Registratore"><menu_item_call name="Start event recording" label="Avvia registrazione eventi" /><menu_item_call name="Stop event recording" label="Ferma registrazione eventi" /><menu_item_call name="Playback event recording" label="Riproduci eventi registrati" /><menu_item_call name="Start Playback" label="Avvia riproduzione" /><menu_item_call name="Stop Playback" label="Ferma riproduzione" /><menu_item_check name="Loop Playback" label="Riproduzione ciclica" /><menu_item_call name="Start Record" label="Avvia registrazione" /><menu_item_call name="Stop Record" label="Ferma registrazione" /></menu><menu_item_call name="Compress File Test" label="Test compressione file" /></menu>
 	<menu label="Admin" name="Admin">

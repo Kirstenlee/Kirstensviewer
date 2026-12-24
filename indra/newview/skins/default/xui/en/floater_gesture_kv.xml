@@ -9,7 +9,7 @@
     </floater.string>
   <floater.string name="copy_name">Copy of [COPY_NAME]</floater.string>
   <kv_gestures_view follows="all" layout="topleft" left="0" top="22" width="470" height="558" name="gestures_view" />
-  <line_editor name="kv_search" follows="left|top" layout="topleft" left="13" top="70" width="200" height="22" tab_stop="false" commit_on_focus_lost="false" use_bg_color="true" bg_color="0.05 0.075 0.12 1" text_color="0.91 0.93 0.97 1" cursor_color="0.91 0.93 0.97 1" />
+  <line_editor name="kv_search" follows="left|top" layout="topleft" left="13" top="70" width="200" height="22" tab_stop="false" commit_on_focus_lost="false" use_bg_color="true" bg_color="UiFieldBg" text_color="0.91 0.93 0.97 1" cursor_color="0.91 0.93 0.97 1" />
   <menu_button name="gear_btn" follows="left|top" layout="topleft" left="12" top="500" width="60" height="22" menu_filename="menu_gesture_gear.xml" menu_position="topleft" tool_tip="More options" label="" />
   <panel name="state_holder" visible="false" follows="left|top" layout="topleft" left="0" top="20" width="313" height="440">
     <scroll_list bottom_delta="400" draw_heading="true" follows="all" layout="topleft" left="0" multi_select="true" top="20" name="gesture_list">

@@ -25,10 +25,10 @@
 
 #include "linden_common.h"
 #include "llviewborder.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llfocusmgr.h"
 #include "lluictrlfactory.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 static LLDefaultChildRegistry::Register<LLViewBorder> r("view_border");
 
@@ -123,7 +123,7 @@ void LLViewBorder::draw()
 
 void LLViewBorder::drawOnePixelLines()
 {
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
 	LLColor4 top_color = mHighlightLight.get();
 	LLColor4 bottom_color = mHighlightLight.get();
@@ -166,7 +166,7 @@ void LLViewBorder::drawOnePixelLines()
 
 void LLViewBorder::drawTwoPixelLines()
 {
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	
 	LLColor4 focus_color = gFocusMgr.getFocusColor();
 

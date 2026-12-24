@@ -219,7 +219,6 @@ public:
     void removeFollowCamParams(const LLUUID& source);
     void clearActiveFollowCamParams();
     bool isScriptedCameraSource(const LLUUID& source);
-    void dump();
 
 protected:
 

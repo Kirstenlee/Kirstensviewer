@@ -30,21 +30,21 @@
 
 #include "lldrawable.h"
 #include "llface.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llviewershadermgr.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llviewercontrol.h"
 #include "llviewerregion.h"
 #include "llenvironment.h"
 
 S32 LLDrawPoolTree::sDiffTex = 0;
-static LLHLSLShader* shader = NULL;
+static DXShaderProgram* shader = NULL;
 
 LLDrawPoolTree::LLDrawPoolTree(LLViewerTexture *texturep) :
     LLFacePool(POOL_TREE),
     mTexturep(texturep)
 {
-    mTexturep->setAddressMode(LLTexUnit::TAM_WRAP);
+    mTexturep->setAddressMode(DXTexUnit::TAM_WRAP);
 }
 
 //============================================
@@ -75,17 +75,17 @@ void LLDrawPoolTree::renderDeferred(S32 pass)
         iter != mDrawFace.end(); iter++)
     {
         LLFace* face = *iter;
-        LLVertexBuffer* buff = face->getVertexBuffer();
+        DXVertexBuffer* buff = face->getVertexBuffer();
 
         if (buff)
         {
             LLMatrix4* model_matrix = &(face->getDrawable()->getRegion()->mRenderMatrix);
 
-            llassert(gDX.getMatrixMode() == LLRender::MM_MODELVIEW);
+            llassert(gDX.getMatrixMode() == DXRender::MM_MODELVIEW);
             LLRenderPass::applyModelMatrix(model_matrix);
 
             buff->setBuffer();
-            buff->drawRange(LLRender::TRIANGLES, 0, buff->getNumVerts() - 1, buff->getNumIndices(), 0);
+            buff->drawRange(DXRender::TRIANGLES, 0, buff->getNumVerts() - 1, buff->getNumIndices(), 0);
         }
     }
 }
@@ -112,7 +112,7 @@ void LLDrawPoolTree::beginShadowPass(S32 pass)
     LLEnvironment& environment = LLEnvironment::instance();
 
     gDeferredTreeShadowProgram.bind();
-    gDeferredTreeShadowProgram.uniform1i(LLShaderMgr::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
+    gDeferredTreeShadowProgram.uniform1i(DXShaderLibrary::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
     gDeferredTreeShadowProgram.setMinimumAlpha(0.5f);
 }
 

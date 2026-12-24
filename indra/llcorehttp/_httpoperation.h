@@ -158,6 +158,14 @@ public:
     /// Retrieves a unique handle for this operation.
     HttpHandle getHandle();
 
+    /// Drops the user handler and reply queue references.  Called by the
+    /// consumer after notification so the handler is released on that thread,
+    /// not by whichever thread happens to drop the last reference to the op.
+    ///
+    /// Threading:  called by application thread.
+    ///
+    void releaseReplyPath();
+
     template< class OPT >
     static std::shared_ptr< OPT > fromHandle(HttpHandle handle)
     {
@@ -237,43 +245,6 @@ public:
 /// a basic loopback pattern.  It's executed immediately by
 /// the servicing thread which bounces a reply back to the
 /// caller without any further delay.
-
-class HttpOpNull : public HttpOperation
-{
-public:
-	HttpOpNull();
-	virtual ~HttpOpNull();
-
-    HttpOpNull(const HttpOpNull&) = delete;
-    HttpOpNull& operator=(const HttpOpNull&) = delete;
-
-public:
-	virtual void stageFromRequest(HttpService *);
-
-};  // end class HttpOpNull
-
-
-/// HttpOpSpin is a test-only request that puts the worker
-/// thread into a cpu spin.  Used for unit tests and cleanup
-/// evaluation.  You do not want to use this in production.
-class HttpOpSpin : public HttpOperation
-{
-public:
-	// 0 does a hard spin in the operation
-	// 1 does a soft spin continuously requeuing itself
-	HttpOpSpin(int mode);
-	virtual ~HttpOpSpin();
-
-    HttpOpSpin(const HttpOpSpin&) = delete;
-    HttpOpSpin& operator=(const HttpOpSpin&) = delete;
-
-public:
-	virtual void stageFromRequest(HttpService *);
-
-protected:
-	int			mMode;
-};  // end class HttpOpSpin
-
 
 }   // end namespace LLCore
 

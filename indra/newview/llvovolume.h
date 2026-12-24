@@ -109,15 +109,14 @@ protected:
 public:
     static      void    initClass();
     static      void    cleanupClass();
-    static      void    preUpdateGeom();
 
     enum
     {
-        VERTEX_DATA_MASK =  (1 << LLVertexBuffer::TYPE_VERTEX) |
-                            (1 << LLVertexBuffer::TYPE_NORMAL) |
-                            (1 << LLVertexBuffer::TYPE_TEXCOORD0) |
-                            (1 << LLVertexBuffer::TYPE_TEXCOORD1) |
-                            (1 << LLVertexBuffer::TYPE_COLOR)
+        VERTEX_DATA_MASK =  (1 << DXVertexBuffer::TYPE_VERTEX) |
+                            (1 << DXVertexBuffer::TYPE_NORMAL) |
+                            (1 << DXVertexBuffer::TYPE_TEXCOORD0) |
+                            (1 << DXVertexBuffer::TYPE_TEXCOORD1) |
+                            (1 << DXVertexBuffer::TYPE_COLOR)
     };
 
 public:
@@ -246,7 +245,7 @@ public:
 
                 void    updateFaceFlags();
                 void    regenFaces();
-                bool    genBBoxes(bool force_global, bool should_update_octree_bounds = true);
+                void    genBBoxes(bool force_global, bool should_update_octree_bounds = true);
                 void    preRebuild();
     virtual     void    updateSpatialExtents(LLVector4a& min, LLVector4a& max) override;
     virtual     F32     getBinRadius() override;
@@ -397,6 +396,7 @@ public:
     void notifyMeshLoaded();
     void notifySkinInfoLoaded(const LLMeshSkinInfo* skin);
     void notifySkinInfoUnavailable();
+    void onMeshLODUnavailable(const LLVolumeParams& mesh_params, S32 failed_lod);
 
     // Returns 'true' iff the media data for this object is in flight
     bool isMediaDataBeingFetched() const;
@@ -443,7 +443,7 @@ protected:
     void removeMediaImpl(S32 texture_index) ;
 
 private:
-    bool lodOrSculptChanged(LLDrawable *drawable, bool &compiled, bool &shouldUpdateOctreeBounds);
+    bool lodOrSculptChanged(LLDrawable *drawable, bool &shouldUpdateOctreeBounds);
 
 public:
 
@@ -478,7 +478,7 @@ private:
     media_list_t mMediaImplList;
     S32         mLastFetchedMediaVersion; // as fetched from the server, starts as -1
     U32         mServerDrawableUpdateCount;
-    S32 mIndexInTex[LLRender::NUM_VOLUME_TEXTURE_CHANNELS];
+    S32 mIndexInTex[DXRender::NUM_VOLUME_TEXTURE_CHANNELS];
     S32 mMDCImplCount;
 
     // cached value of getIsLight to avoid redundant map lookups
@@ -503,7 +503,6 @@ public:
     static LLPointer<LLObjectMediaDataClient> sObjectMediaClient;
     static LLPointer<LLObjectMediaNavigateClient> sObjectMediaNavigateClient;
 protected:
-    static S32 sNumLODChanges;
 
     friend class LLVolumeImplFlexible;
 };

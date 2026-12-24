@@ -41,7 +41,6 @@
 
 
 
-LLSimpleSnapshotFloaterView* gSimpleSnapshotFloaterView = NULL;
 
 const S32 LLFloaterSimpleSnapshot::THUMBNAIL_SNAPSHOT_DIM_MAX = 256;
 const S32 LLFloaterSimpleSnapshot::THUMBNAIL_SNAPSHOT_DIM_MIN = 64;
@@ -387,7 +386,7 @@ void LLFloaterSimpleSnapshot::draw()
             S32 offset_x = (local_rect.getWidth() - thumbnail_w) / 2;
             S32 offset_y = PREVIEW_OFFSET_Y;
 
-            gDX.matrixMode(LLRender::MM_MODELVIEW);
+            gDX.matrixMode(DXRender::MM_MODELVIEW);
             // Apply floater transparency to the texture unless the floater is focused.
             F32 alpha = getTransparencyType() == TT_ACTIVE ? 1.0f : getCurrentTransparency();
             LLColor4 color = working ? LLColor4::grey4 : LLColor4::white;
@@ -563,16 +562,4 @@ void LLFloaterSimpleSnapshot::saveTexture()
 
     previewp->saveTexture(true, getInventoryId().asString());
     closeFloater();
-}
-
-///----------------------------------------------------------------------------
-/// Class LLSimpleOutfitSnapshotFloaterView
-///----------------------------------------------------------------------------
-
-LLSimpleSnapshotFloaterView::LLSimpleSnapshotFloaterView(const Params& p) : LLFloaterView(p)
-{
-}
-
-LLSimpleSnapshotFloaterView::~LLSimpleSnapshotFloaterView()
-{
 }

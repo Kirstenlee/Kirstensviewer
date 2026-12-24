@@ -36,7 +36,7 @@
 #include "llsettingswater.h"
 #include "llsettingsdaycycle.h"
 
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 
 #include <boost/signals2.hpp>
 
@@ -131,10 +131,10 @@ public:
 
     void                        update(const LLViewerCamera * cam);
 
-    static void                 updateGLVariablesForSettings(LLShaderUniforms* uniforms, const LLSettingsBase::ptr_t &psetting);
+    static void                 updateGLVariablesForSettings(DXShaderUniforms* uniforms, const LLSettingsBase::ptr_t &psetting);
     
     // apply current sky settings to given shader
-    void                        updateShaderUniforms(LLHLSLShader *shader);
+    void                        updateShaderUniforms(DXShaderProgram *shader);
 
     // prepare settings to be applied to shaders (call whenever settings are updated)
     void                        updateSettingsUniforms();
@@ -242,8 +242,8 @@ public:
     void                        handleEnvironmentPush(LLSD &message);
 
     //cached uniform values from LLSD values
-    LLShaderUniforms mWaterUniforms[LLHLSLShader::SG_COUNT];
-    LLShaderUniforms mSkyUniforms[LLHLSLShader::SG_COUNT];
+    DXShaderUniforms mWaterUniforms[DXShaderProgram::SG_COUNT];
+    DXShaderUniforms mSkyUniforms[DXShaderProgram::SG_COUNT];
     // =======================================================================================
 
     class DayInstance: public std::enable_shared_from_this<DayInstance>
@@ -253,6 +253,8 @@ public:
 
         static const U32                NO_ANIMATE_SKY;
         static const U32                NO_ANIMATE_WATER;
+        static const U32                FOLLOW_SKY;     // [S24] this half is whatever the layers below show
+        static const U32                FOLLOW_WATER;
 
                                         DayInstance(EnvSelection_t env);
         virtual                         ~DayInstance() { };
@@ -337,6 +339,7 @@ public:
 
     DayInstance::ptr_t          getSelectedEnvironmentInstance();
     DayInstance::ptr_t          getSharedEnvironmentInstance();
+    DayInstance::ptr_t          getInstanceBelow(EnvSelection_t env);    // [S24]
 
     void                initSingleton();
 

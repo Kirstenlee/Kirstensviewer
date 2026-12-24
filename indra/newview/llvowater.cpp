@@ -39,60 +39,74 @@
 #include "llviewertexturelist.h"
 #include "llviewerregion.h"
 #include "llworld.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 
-///////////////////////////////////
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// llvowater: water surface objects - grid geometry, spatial extents, partitions.
+//
+//   [LL]   Linden logic or structure retained
+//   [S24]  written by S24
+//
+// Sections: STATE, LIFETIME, OBJECT UPDATES, GEOMETRY, SPATIAL EXTENTS,
+//           PARTITIONS
 
-template<class T> inline T LERP(T a, T b, F32 factor)
+// +-------------------------------------------------------------------------+
+// | STATE - per-object flags                                                |
+// +-------------------------------------------------------------------------+
+
+// [LL] edge patches are the void water around the region.
+void LLVOWater::setIsEdgePatch(const bool edge_patch)
 {
-    return a + (b - a) * factor;
+    mIsEdgePatch = edge_patch;
 }
 
+// +-------------------------------------------------------------------------+
+// | LIFETIME - construction                                                 |
+// +-------------------------------------------------------------------------+
+
+// [LL] water is not selectable; the flat 256m scale gives bounds and visibility.
 LLVOWater::LLVOWater(const LLUUID &id,
                      const LLPCode pcode,
                      LLViewerRegion *regionp) :
     LLStaticViewerObject(id, pcode, regionp),
     mRenderType(LLPipeline::RENDER_TYPE_WATER)
 {
-    // Terrain must draw during selection passes so it can block objects behind it.
     mbCanSelect = false;
-    setScale(LLVector3(256.f, 256.f, 0.f)); // Hack for setting scale for bounding boxes/visibility.
+    setScale(LLVector3(256.f, 256.f, 0.f));
 
     mIsEdgePatch = false;
 }
 
+// +-------------------------------------------------------------------------+
+// | OBJECT UPDATES - idle, pixel area, textures                             |
+// +-------------------------------------------------------------------------+
 
-void LLVOWater::markDead()
-{
-    LLViewerObject::markDead();
-}
-
-
+// [LL] water never needs an idle update.
 bool LLVOWater::isActive() const
 {
     return false;
 }
 
-
+// [LL] fixed angle and area; nothing about water depends on the real values.
 void LLVOWater::setPixelAreaAndAngle(LLAgent &agent)
 {
     mAppAngle = 50;
     mPixelArea = 500*500;
 }
 
-
-// virtual
-void LLVOWater::updateTextures()
-{
-}
-
-// Never gets called
+// [LL] not called, because isActive() is false.
 void  LLVOWater::idleUpdate(LLAgent &agent, const F64 &time)
 {
 }
 
+// +-------------------------------------------------------------------------+
+// | GEOMETRY - drawable and water grid                                      |
+// +-------------------------------------------------------------------------+
+
+// [LL] one face in the water pool.
 LLDrawable *LLVOWater::createDrawable(LLPipeline *pipeline)
 {
     DXPipeline::allocDrawable(*pipeline, this);
@@ -106,24 +120,15 @@ LLDrawable *LLVOWater::createDrawable(LLPipeline *pipeline)
     return mDrawable;
 }
 
+// [LL] builds the grid of quads in agent space; [S24] failed-allocation exit and hoisted origin.
 bool LLVOWater::updateGeometry(LLDrawable* drawable)
 {
-
-    // S24 perf
-    // Ensure at least one face exists
-    if (drawable->getNumFaces() < 1)
-    {
-        LLDrawPoolWater *poolp = (LLDrawPoolWater*) DXPipeline::getPool(gPipeline, LLDrawPool::POOL_WATER);
-        drawable->addFace(poolp, NULL);
-    }
-	// Early out if face 0 still doesn't exist
+    // [S24] createDrawable always gives the drawable its one face; nothing removes it.
     LLFace *face = drawable->getFace(0);
     if (!face)
     {
         return true;
     }
-
-   // ... rest of the geometry update ...
 
     LLStrider<LLVector3> verticesp, normalsp;
     LLStrider<LLVector2> texCoordsp;
@@ -146,19 +151,25 @@ bool LLVOWater::updateGeometry(LLDrawable* drawable)
     face->setSize(vertices_per_quad * num_quads,
                   indices_per_quad * num_quads);
 
-    LLVertexBuffer* buff = face->getVertexBuffer();
+    // [S24] Held by LLPointer so the early return below cannot leak a failed buffer.
+    LLPointer<DXVertexBuffer> buff = face->getVertexBuffer();
     if (!buff ||
         buff->getNumIndices() != face->getIndicesCount() ||
         buff->getNumVerts() != face->getGeomCount() ||
         face->getIndicesStart() != 0 ||
         face->getGeomIndex() != 0)
     {
-        buff = new LLVertexBuffer(LLDrawPoolWater::VERTEX_DATA_MASK);
+        buff = new DXVertexBuffer(LLDrawPoolWater::VERTEX_DATA_MASK);
         if (!buff->allocateBuffer(face->getGeomCount(), face->getIndicesCount()))
         {
             LL_WARNS() << "Failed to allocate Vertex Buffer on water update to "
                 << face->getGeomCount() << " vertices and "
                 << face->getIndicesCount() << " indices" << LL_ENDL;
+            // [S24] A failed buffer has no valid mapped memory; writing to it faults.
+            // Leave the face without a buffer and write nothing. The next rebuild retries.
+            face->clearVertexBuffer();
+            mDrawable->movePartition();
+            return true;
         }
         face->setIndicesIndex(0);
         face->setGeomIndex(0);
@@ -183,12 +194,16 @@ bool LLVOWater::updateGeometry(LLDrawable* drawable)
     F32 size_inv_x = 1.f / size_x;
     F32 size_inv_y = 1.f / size_y;
 
+    // [S24] getPositionAgent() scans the region list on every call; neither it nor the
+    // scale changes inside the loop, so the quad origin is computed once.
+    const LLVector3 grid_origin = getPositionAgent() - getScale() * 0.5f;
+
     for (y = 0; y < size_y; y++)
     {
         for (x = 0; x < size_x; x++)
         {
             S32 toffset = index_offset + 4*(y*size_x + x);
-            position_agent = getPositionAgent() - getScale() * 0.5f;
+            position_agent = grid_origin;
             position_agent.mV[VX] += (x + 0.5f) * step_x;
             position_agent.mV[VY] += (y + 0.5f) * step_y;
 
@@ -223,30 +238,14 @@ bool LLVOWater::updateGeometry(LLDrawable* drawable)
     buff->unmapBuffer();
 
     mDrawable->movePartition();
-    DXPipeline::sCompiles++;
     return true;
 }
 
-void LLVOWater::initClass()
-{
-}
+// +-------------------------------------------------------------------------+
+// | SPATIAL EXTENTS                                                         |
+// +-------------------------------------------------------------------------+
 
-void LLVOWater::cleanupClass()
-{
-}
-
-void setVecZ(LLVector3& v)
-{
-    v.mV[VX] = 0;
-    v.mV[VY] = 0;
-    v.mV[VZ] = 1;
-}
-
-void LLVOWater::setIsEdgePatch(const bool edge_patch)
-{
-    mIsEdgePatch = edge_patch;
-}
-
+// [LL] box of one scale around the object position.
 void LLVOWater::updateSpatialExtents(LLVector4a &newMin, LLVector4a& newMax)
 {
     LLVector4a pos;
@@ -264,6 +263,11 @@ void LLVOWater::updateSpatialExtents(LLVector4a &newMin, LLVector4a& newMax)
     mDrawable->setPositionGroup(pos);
 }
 
+// +-------------------------------------------------------------------------+
+// | PARTITIONS - water and void water                                       |
+// +-------------------------------------------------------------------------+
+
+// [LL] void water goes to its own partition.
 U32 LLVOWater::getPartitionType() const
 {
     if (mIsEdgePatch)
@@ -274,11 +278,13 @@ U32 LLVOWater::getPartitionType() const
     return LLViewerRegion::PARTITION_WATER;
 }
 
+// [LL] void water is always in the void water partition.
 U32 LLVOVoidWater::getPartitionType() const
 {
     return LLViewerRegion::PARTITION_VOIDWATER;
 }
 
+// [LL] water is culled without a far clip.
 LLWaterPartition::LLWaterPartition(LLViewerRegion* regionp)
 : LLSpatialPartition(0, false, regionp)
 {
@@ -287,6 +293,7 @@ LLWaterPartition::LLWaterPartition(LLViewerRegion* regionp)
     mPartitionType = LLViewerRegion::PARTITION_WATER;
 }
 
+// [LL] void water is also never occlusion tested.
 LLVoidWaterPartition::LLVoidWaterPartition(LLViewerRegion* regionp) : LLWaterPartition(regionp)
 {
     mOcclusionEnabled = false;

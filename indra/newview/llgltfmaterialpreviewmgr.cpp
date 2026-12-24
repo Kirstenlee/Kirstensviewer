@@ -40,7 +40,6 @@
 #include "llviewertexturelist.h"
 #include "llviewerwindow.h"
 #include "llvolumemgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 LLGLTFMaterialPreviewMgr gGLTFMaterialPreviewMgr;
@@ -272,12 +271,12 @@ PreviewSphere create_preview_sphere(LLPointer<LLFetchedGLTFMaterial>& material, 
     PreviewSphere preview_sphere;
     preview_sphere.reserve(volume->getNumFaces());
 
-    LLPointer<LLVertexBuffer> buf = new LLVertexBuffer(
-        LLVertexBuffer::MAP_VERTEX |
-        LLVertexBuffer::MAP_NORMAL |
-        LLVertexBuffer::MAP_TEXCOORD0 |
-        LLVertexBuffer::MAP_COLOR |
-        LLVertexBuffer::MAP_TANGENT
+    LLPointer<DXVertexBuffer> buf = new DXVertexBuffer(
+        DXVertexBuffer::MAP_VERTEX |
+        DXVertexBuffer::MAP_NORMAL |
+        DXVertexBuffer::MAP_TEXCOORD0 |
+        DXVertexBuffer::MAP_COLOR |
+        DXVertexBuffer::MAP_TANGENT
     );
     U32 nv = 0;
     U32 ni = 0;
@@ -346,12 +345,12 @@ void set_preview_sphere_material(PreviewSphere& preview_sphere, LLPointer<LLFetc
 
     const LLColor4U vertex_color(material->mBaseColor);
 
-    // See comments about unmapBuffer in llvertexbuffer.h
+    // See comments about unmapBuffer in DXVertexBuffer.h
     for (PreviewSpherePart& part : preview_sphere)
     {
         LLDrawInfo* info = part->mDrawInfo.get();
         info->mGLTFMaterial = material;
-        LLVertexBuffer* buf = info->mVertexBuffer.get();
+        DXVertexBuffer* buf = info->mVertexBuffer.get();
         LLStrider<LLColor4U> colors;
         const S32 count = info->mEnd - info->mStart + 1;
         buf->getColorStrider(colors, info->mStart, count);
@@ -378,17 +377,17 @@ PreviewSphere& get_preview_sphere(LLPointer<LLFetchedGLTFMaterial>& material, co
 }
 
 // Final, direct modifications to shader constants, just before render
-void fixup_shader_constants(LLHLSLShader& shader)
+void fixup_shader_constants(DXShaderProgram& shader)
 {
     // Sunlight intensity of 0 no matter what
-    shader.uniform1i(LLShaderMgr::SUN_UP_FACTOR, 1);
-    shader.uniform3fv(LLShaderMgr::SUNLIGHT_COLOR, 1, LLColor3::white.mV);
-    shader.uniform1f(LLShaderMgr::DENSITY_MULTIPLIER, 0.0f);
+    shader.uniform1i(DXShaderLibrary::SUN_UP_FACTOR, 1);
+    shader.uniform3fv(DXShaderLibrary::SUNLIGHT_COLOR, 1, LLColor3::white.mV);
+    shader.uniform1f(DXShaderLibrary::DENSITY_MULTIPLIER, 0.0f);
 
     // Ignore sun shadow (if enabled)
     for (U32 i = 0; i < 6; i++)
     {
-        const S32 channel = shader.getTextureChannel(LLShaderMgr::DEFERRED_SHADOW0+i);
+        const S32 channel = shader.getTextureChannel(DXShaderLibrary::DEFERRED_SHADOW0+i);
         if (channel != -1)
         {
             gDX.getTexUnit(channel)->bind(LLViewerFetchedTexture::sWhiteImagep, true);
@@ -488,7 +487,7 @@ bool LLGLTFPreviewTexture::render()
     // Override lights to ensure the sun is always shining from a certain direction (low graphics)
     // See also force_sun_direction_high_graphics and fixup_shader_constants
     {
-        LLLightState* light = gDX.getLight(0);
+        DXLightState* light = gDX.getLight(0);
         light->setPosition(light_dir);
         constexpr bool sun_up = true;
         light->setSunPrimary(sun_up);
@@ -513,7 +512,7 @@ bool LLGLTFPreviewTexture::render()
         screen.clearColor(0.f, 0.f, 0.f, 0.f);
         screen.clear(false, true);
 
-        LLHLSLShader& shader = gDeferredPBRAlphaProgram;
+        DXShaderProgram& shader = gDeferredPBRAlphaProgram;
 
         DXPipeline::bindDeferredShader(gPipeline, shader);
         fixup_shader_constants(shader);
@@ -535,7 +534,7 @@ bool LLGLTFPreviewTexture::render()
     DXPipeline::generateLuminance(gPipeline, &screen, &gPipeline.mLuminanceMap);
     DXPipeline::generateExposure(gPipeline, &gPipeline.mLuminanceMap, &gPipeline.mExposureMap, /*use_history = */ false);
     DXPipeline::gammaCorrect(gPipeline, &screen, &gPipeline.mPostPingMap);
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
     DXPipeline::generateGlow(gPipeline, &gPipeline.mPostPingMap);
     DXPipeline::combineGlow(gPipeline, &gPipeline.mPostPingMap, &screen);
     DXPipeline::renderDoF(gPipeline, &screen, &gPipeline.mPostPingMap);
@@ -571,13 +570,13 @@ bool LLGLTFPreviewTexture::render()
     gDeferredPostNoDoFProgram.bind();
 
     // From LLPipeline::renderFinalize: "Whatever is last in the above post processing chain should _always_ be rendered directly here.  If not, expect problems."
-    gDeferredPostNoDoFProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, final_src);
-    gDeferredPostNoDoFProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, mBoundTarget, true);
+    gDeferredPostNoDoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, final_src);
+    gDeferredPostNoDoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, mBoundTarget, true);
 
     {
         DXDepthTest depth_test(true, true, DX_ALWAYS);
         gPipeline.mScreenTriangleVB->setBuffer();
-        gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
     }
 
     gDeferredPostNoDoFProgram.unbind();

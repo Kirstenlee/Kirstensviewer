@@ -33,7 +33,7 @@
 
 class LLVOAvatar;
 class LLVOVolume;
-class LLHLSLShader;
+class DXShaderProgram;
 class LLFace;
 class LLVolume;
 class LLVolumeFace;
@@ -45,11 +45,11 @@ class LLDrawPoolAvatar : public LLFacePool
 public:
     enum
     {
-        VERTEX_DATA_MASK =  LLVertexBuffer::MAP_VERTEX |
-                            LLVertexBuffer::MAP_NORMAL |
-                            LLVertexBuffer::MAP_TEXCOORD0 |
-                            LLVertexBuffer::MAP_WEIGHT |
-                            LLVertexBuffer::MAP_CLOTHWEIGHT
+        VERTEX_DATA_MASK =  DXVertexBuffer::MAP_VERTEX |
+                            DXVertexBuffer::MAP_NORMAL |
+                            DXVertexBuffer::MAP_TEXCOORD0 |
+                            DXVertexBuffer::MAP_WEIGHT |
+                            DXVertexBuffer::MAP_CLOTHWEIGHT
     };
 
     ~LLDrawPoolAvatar();
@@ -124,7 +124,7 @@ typedef enum
     static S32 sDiffuseChannel;
     static F32 sMinimumAlpha;
 
-    static LLHLSLShader* sVertexProgram;
+    static DXShaderProgram* sVertexProgram;
 
     // S24: LLDrawPoolAvatar gets a brand-new instance per avatar (see
     // LLPipeline::findPool()'s POOL_AVATAR/POOL_CONTROL_AV "do nothing"

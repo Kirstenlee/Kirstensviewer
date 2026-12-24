@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="floater_test_button"><button name="label_color_disabled_button" label="Devre dışı" label_selected="Seçili" /><button name="highlight_color_button" label="Vurgula" /></floater>

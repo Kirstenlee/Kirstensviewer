@@ -159,18 +159,8 @@ namespace {
 
     }
 
-    void log_SLM_infos(const std::string& request, U32 status, const std::string& body)
-    {
-        if (gSavedSettings.getBOOL("MarketplaceListingsLogging"))
-        {
-            LL_INFOS("SLM") << "SLM API : Responder to " << request << ". status : " << status << ", body or description : " << body << LL_ENDL;
-        }
-    }
+    // [S24] log_SLM_infos() removed: it only fed LL_INFOS, which is compiled out.
 
-    void log_SLM_infos(const std::string& request, U32 status, const LLSD& body)
-    {
-        log_SLM_infos(request, status, std::string(ll_pretty_print_sd(body)));
-    }
 
 }
 
@@ -808,12 +798,10 @@ void LLMarketplaceData::getMerchantStatusCoro()
 
         if (httpCode == HTTP_NOT_FOUND)
         {
-            log_SLM_infos("Get /merchant", httpCode, std::string("User is not a merchant"));
             LLMarketplaceData::instance().setSLMStatus(MarketplaceStatusCodes::MARKET_PLACE_NOT_MERCHANT);
         }
         else if (httpCode == HTTP_SERVICE_UNAVAILABLE)
         {
-            log_SLM_infos("Get /merchant", httpCode, std::string("Merchant is not migrated"));
             LLMarketplaceData::instance().setSLMStatus(MarketplaceStatusCodes::MARKET_PLACE_NOT_MIGRATED_MERCHANT);
         }
         else
@@ -834,7 +822,6 @@ void LLMarketplaceData::getMerchantStatusCoro()
         return;
     }
 
-    log_SLM_infos("Get /merchant", status.getType(), std::string("User is a merchant"));
     setSLMStatus(MarketplaceStatusCodes::MARKET_PLACE_MERCHANT);
 }
 
@@ -886,7 +873,6 @@ void LLMarketplaceData::getSLMListingsCoro(LLUUID folderId)
         return;
     }
 
-    log_SLM_infos("Get /listings", static_cast<U32>(status.getType()), result);
 
     // Extract the info from the results
     for (LLSD::array_iterator it = result["listings"].beginArray();
@@ -959,7 +945,6 @@ void LLMarketplaceData::getSingleListingCoro(S32 listingId, LLUUID folderId)
         return;
     }
 
-    log_SLM_infos("Get /listings", static_cast<U32>(status.getType()), result);
 
 
     // Extract the info from the results
@@ -1032,7 +1017,6 @@ void LLMarketplaceData::createSLMListingCoro(LLUUID folderId, LLUUID versionId, 
         return;
     }
 
-    log_SLM_infos("Post /listings", status.getType(), result);
 
     if (!result.has("listings") || !result["listings"].isArray() || result["listings"].size() == 0)
     {
@@ -1105,7 +1089,6 @@ void LLMarketplaceData::updateSLMListingCoro(LLUUID folderId, S32 listingId, LLU
         return;
     }
 
-    log_SLM_infos("Put /listing", status.getType(), result);
 
     if (!result.has("listings") || !result["listings"].isArray() || result["listings"].size() == 0)
     {
@@ -1202,7 +1185,6 @@ void LLMarketplaceData::associateSLMListingCoro(LLUUID folderId, S32 listingId, 
         return;
     }
 
-    log_SLM_infos("Put /associate_inventory", status.getType(), result);
 
     for (LLSD::array_iterator it = result["listings"].beginArray();
             it != result["listings"].endArray(); ++it)
@@ -1274,7 +1256,6 @@ void LLMarketplaceData::deleteSLMListingCoro(S32 listingId)
         return;
     }
 
-    log_SLM_infos("Delete /listing", status.getType(), result);
 
     for (LLSD::array_iterator it = result["listings"].beginArray();
             it != result["listings"].endArray(); ++it)

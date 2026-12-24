@@ -33,7 +33,7 @@
      height="25"
      layout="topleft"
      left="25"
-	 text_color="EmphasisColor" 
+	 text_color="UiTextAccent" 
      name="lockout_text"
      top="80"
      use_ellipses="true"
@@ -81,7 +81,7 @@
      height="23"
      top_pad="40"
      left_delta="0"
-     name="reset_btn"
+     name="reset_btn" role="caution"
      tool_tip="Use Username as a Display Name" />
     <button
      height="23"

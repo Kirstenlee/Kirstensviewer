@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="music_player" title="Mediaspeler"><line_editor name="filter_entry" label="Filter op titel, artiest of map" /><line_editor name="url_entry" label="Plak een internetradio- of stream-URL" tool_tip="Plak een URL van internetradio / stream en druk op Enter" /></floater>

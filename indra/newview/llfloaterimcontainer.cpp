@@ -27,6 +27,7 @@
 
 #include "llviewerprecompiledheaders.h"
 #include "kvlang.h"
+#include "llconversationlog.h"
 #include "llfloaterpopout.h"
 #include "kvpickers.h"
 #include "kvchat.h"
@@ -50,7 +51,6 @@
 #include "llgroupiconctrl.h"
 #include "llflashtimer.h"
 #include "llfloateravatarpicker.h"
-#include "llfloaterpreference.h"
 #include "llfloaterreporter.h"
 #include "llimview.h"
 #include "llnotificationsutil.h"

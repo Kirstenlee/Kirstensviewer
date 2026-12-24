@@ -63,7 +63,7 @@
     </text>
     <panel
      background_visible="true"
-     bg_alpha_color="DkGray2"
+     bg_alpha_color="UiSurfaceAlt"
      name="chat_service_loading"
      follows="top|right"
      height="24"

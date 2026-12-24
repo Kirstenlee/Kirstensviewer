@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llfloatertoybox.h"
 
@@ -102,12 +103,15 @@ static LLDefaultChildRegistry::Register<KVToyboxView> r_toybox_view("kv_toybox")
 void KVToyboxView::chip(const LLRect& r, const std::string& label, bool on, EHit kind, S32 value, S32 mx, S32 my, const LLColor4& accent)
 {
     const bool over = r.pointInRect(mx, my);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(r, 5, withAlpha(accent, on ? 0.26f : (over ? 0.16f : 0.06f)), withAlpha(accent, on ? 0.14f : 0.03f));
-    outlineChamfer(r, 5, withAlpha(accent, on || over ? 0.9f : 0.35f));
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    addText(mText, fitText(sm, label, r.getWidth() - 8), sm, r.getCenterX(), r.getCenterY(), LLColor4(0.9f, 0.93f, 1.f, 1.f),
-            LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(r, accent, true, over, false, on, false))
+    {
+        fillChamfer(r, 5, withAlpha(accent, on ? 0.26f : (over ? 0.16f : 0.06f)), withAlpha(accent, on ? 0.14f : 0.03f));
+        outlineChamfer(r, 5, withAlpha(accent, on || over ? 0.9f : 0.35f));
+    }
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    addText(mText, fitText(sm, label, r.getWidth() - 8), sm, r.getCenterX(), r.getCenterY(), kvpalette::tone(kvpalette::T_TEXT),
+            DXFont::HCENTER, DXFont::VCENTER);
     mHits.push_back({ r, kind, value });
 }
 
@@ -123,15 +127,15 @@ void KVToyboxView::draw()
     LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
     const S32 W = getRect().getWidth();
     const S32 H = getRect().getHeight();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const LLColor4 muted(0.56f, 0.61f, 0.71f, 1.f);
     const S32 lh = (S32)std::lround(sm->getLineHeight());
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(LLRect(1, H - 24, W - 1, 1), kvtheme::themed(LLColor4(0.055f, 0.075f, 0.125f, 0.98f)), a, b);
 
-    addText(mText, "S24 " + kvtr("Toolbar Buttons"), bold, 20, H - 39, a, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, kvui::headTitle("S24 " + kvtr("Toolbar Buttons")), bold, 20, H - 39, a, DXFont::LEFT, DXFont::VCENTER);
     const std::string disp = std::string("DISP: ") + themeName(theme);
     const S32 dw = sm->getWidth(disp) + 20;
     chip(LLRect(W - 20 - dw, H - 28, W - 20, H - 50), disp, false, H_THEME, 0, mx, my, a);
@@ -143,7 +147,7 @@ void KVToyboxView::draw()
         if (!bar || !bar->hasButtons()) { continue; }
         LLRect r;
         bar->localRectToOtherView(bar->getLocalRect(), &r, this);
-        addText(mText, kvtr(LLFloaterToybox::groupHeading(g)), sm, r.mLeft + 2, r.mTop + 2, muted, LLFontDX::LEFT, LLFontDX::BOTTOM);
+        addText(mText, kvtr(LLFloaterToybox::groupHeading(g)), sm, r.mLeft + 2, r.mTop + 2, muted, DXFont::LEFT, DXFont::BOTTOM);
     }
 
     // the style of one bar at a time
@@ -151,9 +155,9 @@ void KVToyboxView::draw()
     {
         LLRect r;
         area->localRectToOtherView(area->getLocalRect(), &r, this);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(r.mLeft, r.mTop + 8, r.mRight, r.mTop + 7), withAlpha(a, 0.22f), true);
-        addText(mText, kvtr("BAR STYLE"), sm, r.mLeft + 2, r.mTop - 11, muted, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, kvtr("BAR STYLE"), sm, r.mLeft + 2, r.mTop - 11, muted, DXFont::LEFT, DXFont::VCENTER);
 
         const struct { const char* label; LLToolBarEnums::EToolBarLocation bar; } bars[3] =
         {
@@ -183,11 +187,11 @@ void KVToyboxView::draw()
             const LLRect card(r.mLeft + i * (cw + 8), top, r.mLeft + i * (cw + 8) + cw, top - 56);
             const bool on = current == i;
             const bool over = card.pointInRect(mx, my);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillChamfer(card, 6, withAlpha(a, on ? 0.20f : (over ? 0.12f : 0.05f)), withAlpha(a, on ? 0.08f : 0.02f));
             outlineChamfer(card, 6, withAlpha(a, on || over ? 0.9f : 0.28f));
             if (on) { dx_rect_2d(LLRect(card.mLeft + 6, card.mBottom + 2, card.mRight - 6, card.mBottom), a, true); }
-            addText(mText, fitText(bold, kvtr(titles[i]), cw - 14), bold, card.mLeft + 8, card.mTop - 6, LLColor4(0.92f, 0.95f, 1.f, 1.f));
+            addText(mText, fitText(bold, kvtr(titles[i]), cw - 14), bold, card.mLeft + 8, card.mTop - 6, kvpalette::tone(kvpalette::T_TEXT));
             std::vector<std::string> lines = wrapUtf8(sm, kvtr(notes[i]), cw - 14);
             for (S32 k = 0; k < (S32)lines.size() && k < 2; ++k)
             {
@@ -201,7 +205,7 @@ void KVToyboxView::draw()
         const std::string& label = animate ? kvtr("ANIMATION: ON") : kvtr("ANIMATION: OFF");
         chip(LLRect(r.mLeft, top - 64, r.mLeft + sm->getWidth(label) + 22, top - 86), label, animate, H_ANIMATE, 0, mx, my, a);
         addText(mText, fitText(sm, kvtr("Drag a button to a bar, or off a bar to remove it."), r.getWidth() - sm->getWidth(label) - 34), sm,
-                r.mRight, top - 75, muted, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                r.mRight, top - 75, muted, DXFont::RIGHT, DXFont::VCENTER);
     }
     flushText(mText);
 }
@@ -322,7 +326,7 @@ void LLFloaterToybox::draw()
     if (isMinimized()) { return; }
     LLColor4 a, b;
     themeColors(std::clamp(gSavedSettings.getS32("KVToolbarTheme"), 0, kThemeCount - 1), a, b);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     TextList text;
     for (LLToolBar* bar : mBars)
     {
@@ -336,10 +340,10 @@ void LLFloaterToybox::draw()
             button->localRectToOtherView(button->getLocalRect(), &r, this);
             const S32 w = std::min(sm->getWidth(tag) + 8, r.getWidth() / 2);
             const LLRect box(r.mRight - w - 3, r.mTop - 4, r.mRight - 3, r.mBottom + 4);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(box, a, true);
             addText(text, fitText(sm, tag, w - 4), sm, box.getCenterX(), box.getCenterY(), LLColor4(0.03f, 0.05f, 0.09f, 1.f),
-                    LLFontDX::HCENTER, LLFontDX::VCENTER);
+                    DXFont::HCENTER, DXFont::VCENTER);
         }
     }
     flushText(text);

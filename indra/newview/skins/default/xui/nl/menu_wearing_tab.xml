@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Wearing"><menu_item_call name="favorites_add" label="Aan favorieten toevoegen" /><menu_item_call name="favorites_remove" label="Uit favorieten verwijderen" /><menu_item_call name="detach" label="Losmaken" /><menu_item_call name="touch_attach" label="Aanraken" /><menu_item_call name="edit_item" label="Bewerken" /><menu_item_call name="take_off" label="Uitdoen" /><menu_item_call name="show_original" label="Origineel tonen" /><menu_item_call name="edit_outfit" label="Outfit bewerken" /></context_menu>

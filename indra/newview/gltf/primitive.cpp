@@ -273,7 +273,7 @@ struct MikktMesh
             }
         }
 
-        prim->mGLMode = LLRender::TRIANGLES;
+        prim->mGLMode = DXRender::TRIANGLES;
     }
 
     uint32_t GetNumFaces()
@@ -437,15 +437,15 @@ bool Primitive::prep(Asset& asset)
         }
     }
 
-    U32 mask = LLVertexBuffer::MAP_VERTEX;
+    U32 mask = DXVertexBuffer::MAP_VERTEX;
 
     mShaderVariant = 0;
 
     if (!mWeights.empty())
     {
-        mShaderVariant |= LLHLSLShader::GLTFVariant::RIGGED;
-        mask |= LLVertexBuffer::MAP_WEIGHT4;
-        mask |= LLVertexBuffer::MAP_JOINT;
+        mShaderVariant |= DXShaderProgram::GLTFVariant::RIGGED;
+        mask |= DXVertexBuffer::MAP_WEIGHT4;
+        mask |= DXVertexBuffer::MAP_JOINT;
     }
 
     if (mTexCoords0.empty())
@@ -453,11 +453,11 @@ bool Primitive::prep(Asset& asset)
         mTexCoords0.resize(mPositions.size());
     }
 
-    mask |= LLVertexBuffer::MAP_TEXCOORD0;
+    mask |= DXVertexBuffer::MAP_TEXCOORD0;
 
     if (!mTexCoords1.empty())
     {
-        mask |= LLVertexBuffer::MAP_TEXCOORD1;
+        mask |= DXVertexBuffer::MAP_TEXCOORD1;
     }
 
     if (mColors.empty())
@@ -465,7 +465,7 @@ bool Primitive::prep(Asset& asset)
         mColors.resize(mPositions.size(), LLColor4U::white);
     }
 
-    mask |= LLVertexBuffer::MAP_COLOR;
+    mask |= DXVertexBuffer::MAP_COLOR;
 
     bool unlit = false;
 
@@ -481,13 +481,13 @@ bool Primitive::prep(Asset& asset)
 
         if (material.mUnlit.mPresent)
         { // material uses KHR_materials_unlit
-            mShaderVariant |= LLHLSLShader::GLTFVariant::UNLIT;
+            mShaderVariant |= DXShaderProgram::GLTFVariant::UNLIT;
             unlit = true;
         }
 
         if (material.isMultiUV())
         {
-            mShaderVariant |= LLHLSLShader::GLTFVariant::MULTI_UV;
+            mShaderVariant |= DXShaderProgram::GLTFVariant::MULTI_UV;
         }
     }
 
@@ -498,7 +498,7 @@ bool Primitive::prep(Asset& asset)
         if (mMode == Mode::POINTS || mMode == Mode::LINES || mMode == Mode::LINE_LOOP || mMode == Mode::LINE_STRIP)
         { //no normals and no surfaces, this primitive is unlit
             mTangents.clear();
-            mShaderVariant |= LLHLSLShader::GLTFVariant::UNLIT;
+            mShaderVariant |= DXShaderProgram::GLTFVariant::UNLIT;
             unlit = true;
         }
         else
@@ -554,12 +554,12 @@ bool Primitive::prep(Asset& asset)
 
     if (!mNormals.empty())
     {
-        mask |= LLVertexBuffer::MAP_NORMAL;
+        mask |= DXVertexBuffer::MAP_NORMAL;
     }
 
     if (!mTangents.empty())
     {
-        mask |= LLVertexBuffer::MAP_TANGENT;
+        mask |= DXVertexBuffer::MAP_TANGENT;
     }
 
     mAttributeMask = mask;
@@ -569,7 +569,7 @@ bool Primitive::prep(Asset& asset)
         Material& material = asset.mMaterials[mMaterial];
         if (material.mAlphaMode == Material::AlphaMode::BLEND)
         {
-            mShaderVariant |= LLHLSLShader::GLTFVariant::ALPHA_BLEND;
+            mShaderVariant |= DXShaderProgram::GLTFVariant::ALPHA_BLEND;
         }
     }
 
@@ -578,7 +578,7 @@ bool Primitive::prep(Asset& asset)
     return true;
 }
 
-void Primitive::upload(LLVertexBuffer* buffer)
+void Primitive::upload(DXVertexBuffer* buffer)
 {
     mVertexBuffer = buffer;
     // we store these buffer sizes as S32 elsewhere
@@ -816,26 +816,26 @@ Primitive::~Primitive()
     mOctree = nullptr;
 }
 
-LLRender::eGeomModes gltf_mode_to_gl_mode(Primitive::Mode mode)
+DXRender::eGeomModes gltf_mode_to_gl_mode(Primitive::Mode mode)
 {
     switch (mode)
     {
     case Primitive::Mode::POINTS:
-        return LLRender::POINTS;
+        return DXRender::POINTS;
     case Primitive::Mode::LINES:
-        return LLRender::LINES;
+        return DXRender::LINES;
     case Primitive::Mode::LINE_LOOP:
-        return LLRender::LINE_LOOP;
+        return DXRender::LINE_LOOP;
     case Primitive::Mode::LINE_STRIP:
-        return LLRender::LINE_STRIP;
+        return DXRender::LINE_STRIP;
     case Primitive::Mode::TRIANGLES:
-        return LLRender::TRIANGLES;
+        return DXRender::TRIANGLES;
     case Primitive::Mode::TRIANGLE_STRIP:
-        return LLRender::TRIANGLE_STRIP;
+        return DXRender::TRIANGLE_STRIP;
     case Primitive::Mode::TRIANGLE_FAN:
-        return LLRender::TRIANGLE_FAN;
+        return DXRender::TRIANGLE_FAN;
     default:
-        return LLRender::TRIANGLES;
+        return DXRender::TRIANGLES;
     }
 }
 

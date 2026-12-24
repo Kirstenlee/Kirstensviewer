@@ -27,7 +27,7 @@
 
 #include "kvlandtabs.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "krlvhandler.h"        // KRLV_TOUCHPOINT: @showloc, see krlv/README.md
@@ -36,7 +36,7 @@
 #include "llfloaterreg.h"
 #include "llfloaterworldmap.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llnotifications.h"
 #include "llparcel.h"
 #include "llselectmgr.h"
@@ -58,9 +58,9 @@ namespace
 {
     using namespace kvui;
 
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kGo(0.24f, 0.86f, 0.59f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kGo = kvpalette::tone(kvpalette::T_GOOD);
 
     const S32 MAX_PLOTS = 8;
     const S32 STRIP_H = 22;
@@ -73,7 +73,6 @@ namespace
         "LandDivideWarning", "ReturnObjectsDeededToGroup", "ReturnObjectsOwnedByUser", "ReturnObjectsOwnedBySelf",
         "ReturnObjectsNotOwnedByGroup", "ReturnObjectsNotOwnedBySelf", "ReturnObjectsNotOwnedByUser" };
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
     bool locationHidden() { return gKRlv.isRestricted("showloc"); }
     bool reachable(U64 handle) { return LLWorld::getInstance()->getRegionFromHandle(handle) != nullptr; }
 
@@ -278,24 +277,27 @@ void KVLandTabs::draw()
     update();
 
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 W = getRect().getWidth(), H = getRect().getHeight();
     TextList text;
     mHits.clear();
 
-    auto plain = [&]() { gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE); };
+    auto plain = [&]() { gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE); };
     auto over = [&](const LLRect& rc) { return mInside && rc.pointInRect(mMouseX, mMouseY); };
     auto hit = [&](const LLRect& rc, Action action, S32 index, const std::string& tip) { mHits.push_back({ rc, action, index, tip }); };
     auto chip = [&](const LLRect& rc, const std::string& label, bool on, Action action, S32 index, const std::string& tip)
     {
         const bool hov = over(rc);
         plain();
-        dx_rect_2d(rc, on ? withAlpha(accent, 0.26f) : (hov ? withAlpha(accent, 0.16f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+        if (!kvui::plate(rc, accent, true, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(accent, 0.26f) : (hov ? withAlpha(accent, 0.16f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.9f) : kvpalette::veil(0.16f), false);
+        }
         addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2,
-                on || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                on || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         hit(rc, action, index, tip);
     };
 
@@ -317,14 +319,14 @@ void KVLandTabs::draw()
         const bool hov = over(rc);
         plain();
         dx_rect_2d(rc, lit ? withAlpha(accent, 0.26f) : (hov ? withAlpha(accent, 0.14f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-        dx_rect_2d(rc, lit || hov ? withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
+        dx_rect_2d(rc, lit || hov ? withAlpha(accent, 0.9f) : kvpalette::veil(0.14f), false);
         // a filled dot: in reach; a ring: too far to read or change
         fillCircle((F32)rc.mLeft + 8.f, (F32)(rc.mTop + rc.mBottom) / 2.f, 3.5f, near_enough ? kGo : withAlpha(kDim, 0.35f));
         const std::string label = hidden ? kvtr("(hidden)") : (plot.name.empty() ? plot.region : plot.name);
-        addText(text, fitText(sm, label, width - 32), sm, rc.mLeft + 15, (rc.mTop + rc.mBottom) / 2, lit ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, label, width - 32), sm, rc.mLeft + 15, (rc.mTop + rc.mBottom) / 2, lit ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
         const LLRect close(rc.mRight - 15, rc.mTop - 3, rc.mRight - 2, rc.mBottom + 3);
         addText(text, "x", sm, (close.mLeft + close.mRight) / 2, (close.mTop + close.mBottom) / 2, over(close) ? kText : withAlpha(kDim, 0.6f),
-                LLFontDX::HCENTER, LLFontDX::VCENTER);
+                DXFont::HCENTER, DXFont::VCENTER);
         hit(close, A_CLOSE, i, kvtr("Close this tab"));
         hit(rc, A_PLOT, i, hidden ? std::string() : plot.name + ", " + plot.region + llformat("  %d m\xC2\xB2", plot.area));
         x += width + 3;
@@ -339,13 +341,13 @@ void KVLandTabs::draw()
     {
         const LLRect card(40, H - STRIP_H - 40, W - 40, H - STRIP_H - 220);
         plain();
-        dx_rect_2d(card, LLColor4(1.f, 1.f, 1.f, 0.03f), true);
+        dx_rect_2d(card, kvpalette::veil(0.03f), true);
         dx_rect_2d(card, withAlpha(accent, 0.4f), false);
         const S32 left = card.mLeft + 18, inner = card.getWidth() - 36;
         S32 y = card.mTop - 24;
-        auto line = [&](const std::string& s, LLFontDX* font, const LLColor4& color)
+        auto line = [&](const std::string& s, DXFont* font, const LLColor4& color)
         {
-            addText(text, fitText(font, s, inner), font, left, y, color, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(font, s, inner), font, left, y, color, DXFont::LEFT, DXFont::VCENTER);
             y -= 22;
         };
         if (mFar >= 0)
@@ -354,7 +356,7 @@ void KVLandTabs::draw()
             line(hidden ? kvtr("(location hidden)") : plot.name, bold, kText);
             line(hidden ? std::string() : plot.region + llformat("   %d m\xC2\xB2", plot.area), sm, kText);
             const LinkLayout why = layoutLinked(sm, kvtr("You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit."), inner);
-            for (const LinkSeg& seg : why.segs) { addText(text, seg.text, sm, left + seg.x, y - seg.line * 22, kDim, LLFontDX::LEFT, LLFontDX::VCENTER); }
+            for (const LinkSeg& seg : why.segs) { addText(text, seg.text, sm, left + seg.x, y - seg.line * 22, kDim, DXFont::LEFT, DXFont::VCENTER); }
             y -= why.lines * 22;
             if (!hidden)
             {

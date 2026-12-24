@@ -31,7 +31,7 @@
 
 #include "llview.h"
 #include "llstring.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lltextbox.h"
 
 class LLNameBox

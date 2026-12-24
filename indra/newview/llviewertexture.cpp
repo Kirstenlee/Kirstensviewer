@@ -35,8 +35,6 @@
 // Library includes
 #include "llmath.h"
 #include "llerror.h"
-#include "llgl.h"
-#include "llglheaders.h"
 #include "llhost.h"
 #include "llimage.h"
 #include "llimagebmp.h"
@@ -49,18 +47,17 @@
 #include "llnotificationsutil.h"
 
 // viewer includes
-#include "llimagedx.h"
+#include "DXImage.h"
 #include "dxdrawpool.h"
 #include "lltexturefetch.h"
 #include "llviewertexturelist.h"
 #include "llviewercontrol.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llappviewer.h"
 #include "llface.h"
+#include "llspatialpartition.h"
 #include "llviewercamera.h"
 #include "lltextureentry.h"
-#include "lltexturemanagerbridge.h"
 #include "llmediaentry.h"
 #include "llvovolume.h"
 #include "llviewermedia.h"
@@ -178,7 +175,7 @@ void LLLoadedCallbackEntry::cleanUpCallbackList(LLLoadedCallbackEntry::source_ca
     }
 }
 
-LLViewerMediaTexture* LLViewerTextureManager::createMediaTexture(const LLUUID &media_id, bool usemipmaps, LLImageDX* gl_image)
+LLViewerMediaTexture* LLViewerTextureManager::createMediaTexture(const LLUUID &media_id, bool usemipmaps, DXImage* gl_image)
 {
     return new LLViewerMediaTexture(media_id, usemipmaps, gl_image);
 }
@@ -222,7 +219,7 @@ LLViewerMediaTexture* LLViewerTextureManager::findMediaTexture(const LLUUID &med
     return LLViewerMediaTexture::findMediaTexture(media_id);
 }
 
-LLViewerMediaTexture*  LLViewerTextureManager::getMediaTexture(const LLUUID& id, bool usemipmaps, LLImageDX* gl_image)
+LLViewerMediaTexture*  LLViewerTextureManager::getMediaTexture(const LLUUID& id, bool usemipmaps, DXImage* gl_image)
 {
     LLViewerMediaTexture* tex = LLViewerMediaTexture::findMediaTexture(id);
     if(!tex)
@@ -262,7 +259,6 @@ LLPointer<LLViewerTexture> LLViewerTextureManager::getLocalTexture(bool usemipma
     if(generate_gl_tex)
     {
         tex->generateGLTexture();
-        tex->setCategory(DXTextureBase::LOCAL);
     }
     return tex;
 }
@@ -272,14 +268,12 @@ LLPointer<LLViewerTexture> LLViewerTextureManager::getLocalTexture(const LLUUID&
     if(generate_gl_tex)
     {
         tex->generateGLTexture();
-        tex->setCategory(DXTextureBase::LOCAL);
     }
     return tex;
 }
 LLPointer<LLViewerTexture> LLViewerTextureManager::getLocalTexture(const LLImageRaw* raw, bool usemipmaps)
 {
     LLPointer<LLViewerTexture> tex = new LLViewerTexture(raw, usemipmaps);
-    tex->setCategory(DXTextureBase::LOCAL);
     return tex;
 }
 LLPointer<LLViewerTexture> LLViewerTextureManager::getLocalTexture(const U32 width, const U32 height, const U8 components, bool usemipmaps, bool generate_gl_tex)
@@ -288,7 +282,6 @@ LLPointer<LLViewerTexture> LLViewerTextureManager::getLocalTexture(const U32 wid
     if(generate_gl_tex)
     {
         tex->generateGLTexture();
-        tex->setCategory(DXTextureBase::LOCAL);
     }
     return tex;
 }
@@ -355,20 +348,20 @@ LLViewerFetchedTexture* LLViewerTextureManager::getFetchedTextureFromHost(const 
     return gTextureList.getImageFromHost(image_id, f_type, host);
 }
 
-// Create a bridge to the viewer texture manager.
-class LLViewerTextureManagerBridge : public LLTextureManagerBridge
+// [LL] hands the viewer's texture manager to libraries through DXTextureProvider
+class LLViewerTextureProvider : public DXTextureProvider
 {
-    /*virtual*/ LLPointer<DXTextureBase> getLocalTexture(bool usemipmaps = true, bool generate_gl_tex = true)
+    LLPointer<DXTextureBase> getLocalTexture(bool usemipmaps) override
     {
-        return LLViewerTextureManager::getLocalTexture(usemipmaps, generate_gl_tex);
+        return LLViewerTextureManager::getLocalTexture(usemipmaps);
     }
 
-    /*virtual*/ LLPointer<DXTextureBase> getLocalTexture(const U32 width, const U32 height, const U8 components, bool usemipmaps, bool generate_gl_tex = true)
+    LLPointer<DXTextureBase> getLocalTexture(const U32 width, const U32 height, const U8 components, bool usemipmaps) override
     {
-        return LLViewerTextureManager::getLocalTexture(width, height, components, usemipmaps, generate_gl_tex);
+        return LLViewerTextureManager::getLocalTexture(width, height, components, usemipmaps);
     }
 
-    /*virtual*/ DXTextureBase* getFetchedTexture(const LLUUID &image_id)
+    DXTextureBase* getFetchedTexture(const LLUUID& image_id) override
     {
         return LLViewerTextureManager::getFetchedTexture(image_id);
     }
@@ -424,7 +417,6 @@ void LLViewerTextureManager::init()
     LLViewerFetchedTexture::sDefaultImagep = LLViewerTextureManager::getFetchedTexture(IMG_DEFAULT, true, DXTextureBase::BOOST_UI);
 #endif
     LLViewerFetchedTexture::sDefaultImagep->dontDiscard();
-    LLViewerFetchedTexture::sDefaultImagep->setCategory(DXTextureBase::OTHER);
 
     image_raw = new LLImageRaw(32,32,3);
     data = image_raw->getData();
@@ -443,8 +435,7 @@ void LLViewerTextureManager::init()
 
     LLViewerTexture::initClass();
 
-    // Create a texture manager bridge.
-    gTextureManagerBridgep = new LLViewerTextureManagerBridge;
+    gDXTextureProvider = new LLViewerTextureProvider;
 
     if (LLMetricPerformanceTesterBasic::isMetricLogRequested(sTesterName) && !LLMetricPerformanceTesterBasic::getTester(sTesterName))
     {
@@ -460,16 +451,16 @@ void LLViewerTextureManager::init()
 void LLViewerTextureManager::cleanup()
 {
 
-    delete gTextureManagerBridgep;
-    LLImageDX::sDefaultGLTexture = NULL;
+    delete gDXTextureProvider;
+    gDXTextureProvider = NULL;
+    DXImage::sDefaultGLTexture = NULL;
     LLViewerTexture::sNullImagep = NULL;
     LLViewerTexture::sBlackImagep = NULL;
     LLViewerTexture::sCheckerBoardImagep = NULL;
     LLViewerFetchedTexture::sDefaultImagep = NULL;
     LLViewerFetchedTexture::sSmokeImagep = NULL;
     LLViewerFetchedTexture::sMissingAssetImagep = NULL;
-    LLTexUnit::sWhiteTexture = 0;
-    LLViewerFetchedTexture::sWhiteImagep = NULL;
+LLViewerFetchedTexture::sWhiteImagep = NULL;
 
     LLViewerFetchedTexture::sFlatNormalImagep = NULL;
     LLViewerFetchedTexture::sDefaultIrradiancePBRp = NULL;
@@ -484,7 +475,7 @@ void LLViewerTextureManager::cleanup()
 // static
 void LLViewerTexture::initClass()
 {
-    LLImageDX::sDefaultGLTexture = LLViewerFetchedTexture::sDefaultImagep->getGLTexture();
+    DXImage::sDefaultGLTexture = LLViewerFetchedTexture::sDefaultImagep->getGLTexture();
 }
 
 S32Megabytes get_render_free_main_memory_treshold()
@@ -519,8 +510,8 @@ void LLViewerTexture::updateClass()
     // RenderVRAMSoftPressureFraction control just below.
     static LLCachedControl<U32> max_vram_budget(gSavedSettings, "RenderMaxVRAMBudget", 0);
 
-    const F64 texture_bytes = (F64)LLImageDX::getTextureBytesAllocated();
-    const F64 vertex_bytes = (F64)LLVertexBuffer::getBytesAllocated();
+    const F64 texture_bytes = (F64)DXImage::getTextureBytesAllocated();
+    const F64 vertex_bytes = (F64)DXVertexBuffer::getBytesAllocated();
     const F32 used = (F32)((texture_bytes + vertex_bytes) / (1024.0 * 1024.0));
 
     // Budget still has two honest possible sources - a live DXGI figure is
@@ -814,21 +805,15 @@ void LLViewerTexture::init(bool firstinit)
     mMaxVirtualSizeResetCounter = mMaxVirtualSizeResetInterval;
     mParcelMedia = NULL;
 
-    memset(&mNumVolumes, 0, sizeof(U32)* LLRender::NUM_VOLUME_TEXTURE_CHANNELS);
-    mVolumeList[LLRender::LIGHT_TEX].clear();
-    mVolumeList[LLRender::SCULPT_TEX].clear();
+    memset(&mNumVolumes, 0, sizeof(U32)* DXRender::NUM_VOLUME_TEXTURE_CHANNELS);
+    mVolumeList[DXRender::LIGHT_TEX].clear();
+    mVolumeList[DXRender::SCULPT_TEX].clear();
 
-    for (U32 i = 0; i < LLRender::NUM_TEXTURE_CHANNELS; i++)
+    for (U32 i = 0; i < DXRender::NUM_TEXTURE_CHANNELS; i++)
     {
         mNumFaces[i] = 0;
         mFaceList[i].clear();
     }
-
-    mMainQueue  = LL::WorkQueue::getInstance("mainloop");
-    // DX_RENDER never posts to this queue (LLImageDXThread::sEnabledTextures is permanently false -
-    // see LLImageDX::initClass()); "LLImageDX" is the GL path's own thread-pool name, unused but
-    // harmless here.
-    mImageQueue = LL::WorkQueue::getInstance("LLImageDX");
 }
 
 //virtual
@@ -844,22 +829,14 @@ void LLViewerTexture::cleanup()
         LLAppViewer::getTextureFetch()->updateRequestPriority(mID, 0.f);
     }
 
-    mFaceList[LLRender::DIFFUSE_MAP].clear();
-    mFaceList[LLRender::NORMAL_MAP].clear();
-    mFaceList[LLRender::SPECULAR_MAP].clear();
-    mVolumeList[LLRender::LIGHT_TEX].clear();
-    mVolumeList[LLRender::SCULPT_TEX].clear();
+    mFaceList[DXRender::DIFFUSE_MAP].clear();
+    mFaceList[DXRender::NORMAL_MAP].clear();
+    mFaceList[DXRender::SPECULAR_MAP].clear();
+    mVolumeList[DXRender::LIGHT_TEX].clear();
+    mVolumeList[DXRender::SCULPT_TEX].clear();
 }
 
-// virtual
-void LLViewerTexture::dump()
-{
-    DXTextureBase::dump();
-
-    LL_INFOS() << "LLViewerTexture"
-            << " mID " << mID
-            << LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLViewerTexture::setBoostLevel(S32 level)
 {
@@ -979,7 +956,7 @@ void LLViewerTexture::setKnownDrawSize(S32 width, S32 height)
 //virtual
 void LLViewerTexture::addFace(U32 ch, LLFace* facep)
 {
-    llassert(ch < LLRender::NUM_TEXTURE_CHANNELS);
+    llassert(ch < DXRender::NUM_TEXTURE_CHANNELS);
 
     if(mNumFaces[ch] >= mFaceList[ch].size())
     {
@@ -994,7 +971,7 @@ void LLViewerTexture::addFace(U32 ch, LLFace* facep)
 //virtual
 void LLViewerTexture::removeFace(U32 ch, LLFace* facep)
 {
-    llassert(ch < LLRender::NUM_TEXTURE_CHANNELS);
+    llassert(ch < DXRender::NUM_TEXTURE_CHANNELS);
 
     if(mNumFaces[ch] > 1)
     {
@@ -1016,7 +993,7 @@ S32 LLViewerTexture::getTotalNumFaces() const
 {
     S32 ret = 0;
 
-    for (U32 i = 0; i < LLRender::NUM_TEXTURE_CHANNELS; ++i)
+    for (U32 i = 0; i < DXRender::NUM_TEXTURE_CHANNELS; ++i)
     {
         ret += mNumFaces[i];
     }
@@ -1026,8 +1003,8 @@ S32 LLViewerTexture::getTotalNumFaces() const
 
 S32 LLViewerTexture::getNumFaces(U32 ch) const
 {
-    llassert(ch < LLRender::NUM_TEXTURE_CHANNELS);
-    return ch < LLRender::NUM_TEXTURE_CHANNELS ? mNumFaces[ch] : 0;
+    llassert(ch < DXRender::NUM_TEXTURE_CHANNELS);
+    return ch < DXRender::NUM_TEXTURE_CHANNELS ? mNumFaces[ch] : 0;
 }
 
 
@@ -1078,7 +1055,7 @@ void LLViewerTexture::reorganizeFaceList()
         return;
     }
 
-    for (U32 i = 0; i < LLRender::NUM_TEXTURE_CHANNELS; ++i)
+    for (U32 i = 0; i < DXRender::NUM_TEXTURE_CHANNELS; ++i)
     {
         if(mNumFaces[i] + MAX_EXTRA_BUFFER_SIZE > mFaceList[i].size())
     {
@@ -1097,7 +1074,7 @@ void LLViewerTexture::reorganizeVolumeList()
     static const U32 MAX_EXTRA_BUFFER_SIZE = 4;
 
 
-    for (U32 i = 0; i < LLRender::NUM_VOLUME_TEXTURE_CHANNELS; ++i)
+    for (U32 i = 0; i < DXRender::NUM_VOLUME_TEXTURE_CHANNELS; ++i)
     {
         if (mNumVolumes[i] + MAX_EXTRA_BUFFER_SIZE > mVolumeList[i].size())
         {
@@ -1111,7 +1088,7 @@ void LLViewerTexture::reorganizeVolumeList()
     }
 
     mLastVolumeListUpdateTimer.reset();
-    for (U32 i = 0; i < LLRender::NUM_VOLUME_TEXTURE_CHANNELS; ++i)
+    for (U32 i = 0; i < DXRender::NUM_VOLUME_TEXTURE_CHANNELS; ++i)
     {
         mVolumeList[i].erase(mVolumeList[i].begin() + mNumVolumes[i], mVolumeList[i].end());
     }
@@ -1416,31 +1393,7 @@ bool LLViewerFetchedTexture::isFullyLoaded() const
 }
 
 
-// virtual
-void LLViewerFetchedTexture::dump()
-{
-    LLViewerTexture::dump();
-
-    LL_INFOS() << "Dump : " << mID
-            << ", mIsMissingAsset = " << (S32)mIsMissingAsset
-            << ", mFullWidth = " << (S32)mFullWidth
-            << ", mFullHeight = " << (S32)mFullHeight
-            << ", mOrigWidth = " << (S32)mOrigWidth
-            << ", mOrigHeight = " << (S32)mOrigHeight
-            << LL_ENDL;
-    LL_INFOS() << "     : "
-            << " mFullyLoaded = " << (S32)mFullyLoaded
-            << ", mFetchState = " << (S32)mFetchState
-            << ", mFetchPriority = " << (S32)mFetchPriority
-            << ", mDownloadProgress = " << (F32)mDownloadProgress
-            << LL_ENDL;
-    LL_INFOS() << "     : "
-            << " mHasFetcher = " << (S32)mHasFetcher
-            << ", mIsFetching = " << (S32)mIsFetching
-            << ", mIsFetched = " << (S32)mIsFetched
-            << ", mBoostLevel = " << (S32)mBoostLevel
-            << LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 ///////////////////////////////////////////////////////////////////////////////
 // ONLY called from LLViewerFetchedTextureList
@@ -1468,7 +1421,7 @@ void LLViewerFetchedTexture::addToCreateTexture()
         mGLTexturep->setComponents(mComponents);
         force_update = true;
 
-        for (U32 j = 0; j < LLRender::NUM_TEXTURE_CHANNELS; ++j)
+        for (U32 j = 0; j < DXRender::NUM_TEXTURE_CHANNELS; ++j)
         {
             llassert(mNumFaces[j] <= mFaceList[j].size());
 
@@ -1504,10 +1457,6 @@ void LLViewerFetchedTexture::addToCreateTexture()
 // ONLY called from LLViewerTextureList
 bool LLViewerFetchedTexture::preCreateTexture(S32 usename/*= 0*/)
 {
-#if LL_IMAGEDX_THREAD_CHECK
-    mGLTexturep->checkActiveThread();
-#endif
-
     if (!mNeedsCreateTexture)
     {
         destroyRawImage();
@@ -1578,7 +1527,7 @@ bool LLViewerFetchedTexture::preCreateTexture(S32 usename/*= 0*/)
         size_okay = false;
     }
 
-    if (!LLImageDX::checkSize(mRawImage->getWidth(), mRawImage->getHeight()))
+    if (!DXImage::checkSize(mRawImage->getWidth(), mRawImage->getHeight()))
     {
         // A non power-of-two image was uploaded (through a non standard client)
         LL_INFOS() << "Non power of two width or height: (" << mRawImage->getWidth() << "," << mRawImage->getHeight() << ")" << LL_ENDL;
@@ -1626,9 +1575,33 @@ bool LLViewerFetchedTexture::createTexture(S32 usename/*= 0*/)
         return false;
     }
 
-    bool res = mGLTexturep->createGLTexture(mRawDiscardLevel, mRawImage, usename, true, mBoostLevel);
+    const bool was_mask = mGLTexturep->getIsAlphaMask();
+    bool res = mGLTexturep->createGLTexture(mRawDiscardLevel, mRawImage, usename, true);
+    if (mGLTexturep->getIsAlphaMask() != was_mask)
+    {
+        rebuildForAlphaMaskChange();
+    }
 
     return res;
+}
+
+void LLViewerFetchedTexture::rebuildForAlphaMaskChange()
+{
+    const U32 ch = DXRender::DIFFUSE_MAP;
+    for (U32 i = 0; i < mNumFaces[ch]; ++i)
+    {
+        LLFace* face = mFaceList[ch][i];
+        if (!face || !face->isInAlphaPool())
+        {
+            continue;
+        }
+        LLDrawable* drawable = face->getDrawable();
+        if (LLSpatialGroup* group = drawable ? drawable->getSpatialGroup() : nullptr)
+        {
+            group->dirtyGeom();
+            DXPipeline::markRebuild(gPipeline, group);
+        }
+    }
 }
 
 void LLViewerFetchedTexture::postCreateTexture()
@@ -1637,16 +1610,12 @@ void LLViewerFetchedTexture::postCreateTexture()
     {
         return;
     }
-#if LL_IMAGEDX_THREAD_CHECK
-    mGLTexturep->checkActiveThread();
-#endif
-
     setActive();
 
     // rebuild any volumes that are using this texture for sculpts in case their LoD has changed
-    for (U32 i = 0; i < mNumVolumes[LLRender::SCULPT_TEX]; ++i)
+    for (U32 i = 0; i < mNumVolumes[DXRender::SCULPT_TEX]; ++i)
     {
-        LLVOVolume* volume = mVolumeList[LLRender::SCULPT_TEX][i];
+        LLVOVolume* volume = mVolumeList[DXRender::SCULPT_TEX][i];
         if (volume)
         {
             volume->mSculptChanged = true;
@@ -1676,10 +1645,8 @@ void LLViewerFetchedTexture::scheduleCreateTexture()
             // updateImagesCreateTextures()'s time-sliced loop
             // (llviewertexturelist.cpp) - at minimum the CPU-only pixel
             // repack (Tier 0), and for non-mipped sources, the full D3D11
-            // build too (Tier 1 Case A). Independent of the dead
-            // mainq/sEnabledTextures path below - see
-            // LLImageDX::scheduleAsyncBuild()'s own comment for why this is
-            // safe where that old (never re-enabled) path wasn't.
+            // build too (Tier 1 Case A). The texture itself is always created
+            // on the main thread - see DXImage::scheduleAsyncBuild().
             // S24 : the create loop has a ~16 ms budget, so a texture queued behind only a few others
             // is created on this same frame and the worker's build would be thrown away, after an up-front
             // copy of the whole image on the main thread. Only textures likely to wait behind a backlog
@@ -1690,85 +1657,13 @@ void LLViewerFetchedTexture::scheduleCreateTexture()
                 mGLTexturep->scheduleAsyncBuild(mRawImage);
             }
 
-#if LL_IMAGEDX_THREAD_CHECK
-            //grab a copy of the raw image data to make sure it isn't modified pending texture creation
-            U8* data = mRawImage->getData();
-            U8* data_copy = nullptr;
-            S32 size = mRawImage->getDataSize();
-            if (data != nullptr && size > 0)
-            {
-                data_copy = new U8[size];
-                memcpy(data_copy, data, size);
-            }
-#endif
+            // !!! DO NOT REMOVE !!! preCreateTexture() just cleared mNeedsCreateTexture; without this
+            // line textures are queued but never created (white UI and world).
             mNeedsCreateTexture = true;
-            // This whole path - a worker thread calling createTexture() (full DXTexture::create(),
-            // device AND context calls) off the main thread - is what crashed under task #260.
-            // Re-investigated: the SINGLETHREADED device flag wasn't even added until after that
-            // crash, so it wasn't the cause - the actual problem was calling ID3D11DeviceContext
-            // methods (UpdateSubresource/GenerateMips) from a worker while the main thread was
-            // drawing/presenting, which D3D11's threading contract never allows regardless of that
-            // flag. sEnabledTextures stays permanently false; do not re-enable this specific path.
-            // The safe replacement - repack and, for non-mipped sources, a full off-thread build via
-            // device-only calls (never context calls) - is scheduleAsyncBuild(), called from
-            // scheduleCreateTexture() above.
-            auto mainq = LLImageDXThread::sEnabledTextures ? mMainQueue.lock() : nullptr;
-            if (mainq)
+            if (!mCreatePending)
             {
-                ref();
-                mainq->postTo(
-                    mImageQueue,
-                    // work to be done on LLImageDX worker thread
-#if LL_IMAGEDX_THREAD_CHECK
-                    [this, data, data_copy, size]()
-                    {
-                        mGLTexturep->mActiveThread = LLThread::currentID();
-                        //verify data is unmodified
-                        llassert(data == mRawImage->getData());
-                        llassert(mRawImage->getDataSize() == size);
-                        llassert(memcmp(data, data_copy, size) == 0);
-#else
-                    [this]()
-                    {
-#endif
-                        //actually create the texture on a background thread
-                        createTexture();
-
-#if LL_IMAGEDX_THREAD_CHECK
-                        //verify data is unmodified
-                        llassert(data == mRawImage->getData());
-                        llassert(mRawImage->getDataSize() == size);
-                        llassert(memcmp(data, data_copy, size) == 0);
-#endif
-                    },
-                    // callback to be run on main thread
-#if LL_IMAGEDX_THREAD_CHECK
-                        [this, data, data_copy, size]()
-                    {
-                        mGLTexturep->mActiveThread = LLThread::currentID();
-                        llassert(data == mRawImage->getData());
-                        llassert(mRawImage->getDataSize() == size);
-                        llassert(memcmp(data, data_copy, size) == 0);
-                        delete[] data_copy;
-#else
-                        [this]()
-                        {
-#endif
-                        //finalize on main thread
-                        // No separate finalize needed - createTexture() above already completed the
-                        // upload on whichever thread ran it. (Stale note: DXTexture has never had a
-                        // shared_mutex in the current design - see its own class comment.)
-                        postCreateTexture();
-                        unref();
-                    });
-            }
-            else
-            {
-                if (!mCreatePending)
-                {
-                    mCreatePending = true;
-                    gTextureList.mCreateTextureList.push(this);
-                }
+                mCreatePending = true;
+                gTextureList.mCreateTextureList.push(this);
             }
         }
     }
@@ -1791,7 +1686,7 @@ void LLViewerFetchedTexture::setKnownDrawSize(S32 width, S32 height)
 
 void LLViewerFetchedTexture::setDebugText(const std::string& text)
 {
-    for (U32 i = 0; i < LLRender::NUM_TEXTURE_CHANNELS; ++i)
+    for (U32 i = 0; i < DXRender::NUM_TEXTURE_CHANNELS; ++i)
     {
         for (S32 fi = 0; fi < getNumFaces(i); ++fi)
         {
@@ -2153,6 +2048,8 @@ bool LLViewerFetchedTexture::updateFetch()
         }
         if (finished)
         {
+            mGpuDecoded = mRawImage.notNull() && mRawImage->isFromGpu();
+            mRamFetched = LLAppViewer::getTextureFetch()->isFromRamCache(getID()); // S24: while the worker still exists
             mIsFetching = false;
             mLastFetchState = -1;
             mLastPacketTimer.reset();
@@ -3287,11 +3184,12 @@ S32 LLViewerLODTexture::computeNaturalDiscardLevel() const
     return llmin(level, (S32)mLoadedCallbackDesiredDiscardLevel);
 }
 
-extern LLHLSLShader gCopyProgram;
+extern DXShaderProgram gCopyProgram;
 
 bool LLViewerLODTexture::scaleDown()
 {
-    if (mGLTexturep.isNull() || !mGLTexturep->getHasGLTexture())
+    // S24 : DXTexture::scaleDown refuses a BC7 resource, so never queue one
+    if (mGLTexturep.isNull() || !mGLTexturep->getHasGLTexture() || mGLTexturep->isGpuResourceCompressed())
     {
         return false;
     }
@@ -3374,7 +3272,7 @@ LLViewerMediaTexture* LLViewerMediaTexture::findMediaTexture(const LLUUID& media
     return media_tex;
 }
 
-LLViewerMediaTexture::LLViewerMediaTexture(const LLUUID& id, bool usemipmaps, LLImageDX* gl_image)
+LLViewerMediaTexture::LLViewerMediaTexture(const LLUUID& id, bool usemipmaps, DXImage* gl_image)
     : LLViewerTexture(id, usemipmaps),
     mMediaImplp(NULL),
     mUpdateVirtualSizeTime(0)
@@ -3395,8 +3293,6 @@ LLViewerMediaTexture::LLViewerMediaTexture(const LLUUID& id, bool usemipmaps, LL
     mIsPlaying = false;
 
     setMediaImpl();
-
-    setCategory(DXTextureBase::MEDIA);
 
     LLViewerTexture* tex = gTextureList.findImage(mID, TEX_LIST_STANDARD);
     if(tex) //this media is a parcel media for tex.
@@ -3466,7 +3362,7 @@ bool LLViewerMediaTexture::findFaces()
     LLViewerTexture* tex = gTextureList.findImage(mID, TEX_LIST_STANDARD);
     if(tex) //this media is a parcel media for tex.
     {
-        for (U32 ch = 0; ch < LLRender::NUM_TEXTURE_CHANNELS; ++ch)
+        for (U32 ch = 0; ch < DXRender::NUM_TEXTURE_CHANNELS; ++ch)
         {
             const ll_face_list_t* face_list = tex->getFaceList(ch);
             U32 end = tex->getNumFaces(ch);
@@ -3552,7 +3448,7 @@ void LLViewerMediaTexture::addMediaToFace(LLFace* facep)
         return; //no need to add the face because the media is not in playing.
     }
 
-    switchTexture(LLRender::DIFFUSE_MAP, facep);
+    switchTexture(DXRender::DIFFUSE_MAP, facep);
 }
 
 void LLViewerMediaTexture::removeMediaFromFace(LLFace* facep)
@@ -3569,7 +3465,7 @@ void LLViewerMediaTexture::removeMediaFromFace(LLFace* facep)
     }
 
     mIsPlaying = false; //set to remove the media from the face.
-    switchTexture(LLRender::DIFFUSE_MAP, facep);
+    switchTexture(DXRender::DIFFUSE_MAP, facep);
     mIsPlaying = true; //set the flag back.
 
     if(getTotalNumFaces() < 1) //no face referencing to this media
@@ -3776,12 +3672,12 @@ void LLViewerMediaTexture::setPlaying(bool playing)
         for(std::list< LLFace* >::iterator iter = mMediaFaceList.begin(); iter!= mMediaFaceList.end(); ++iter)
         {
             LLFace* facep = *iter;
-            switchTexture(LLRender::DIFFUSE_MAP, facep);
+            switchTexture(DXRender::DIFFUSE_MAP, facep);
         }
     }
     else //stop playing this media
     {
-        U32 ch = LLRender::DIFFUSE_MAP;
+        U32 ch = DXRender::DIFFUSE_MAP;
 
         llassert(mNumFaces[ch] <= mFaceList[ch].size());
         for(U32 i = mNumFaces[ch]; i; i--)
@@ -3808,7 +3704,7 @@ F32 LLViewerMediaTexture::getMaxVirtualSize()
 
     if(mIsPlaying) //media is playing
     {
-        for (U32 ch = 0; ch < LLRender::NUM_TEXTURE_CHANNELS; ++ch)
+        for (U32 ch = 0; ch < DXRender::NUM_TEXTURE_CHANNELS; ++ch)
         {
             llassert(mNumFaces[ch] <= mFaceList[ch].size());
             for(U32 i = 0; i < mNumFaces[ch]; i++)
@@ -3897,7 +3793,7 @@ void LLTexturePipelineTester::update()
         {
             //start a new fetching session
             reset();
-            mStartFetchingTime = LLImageDX::sLastFrameTime;
+            mStartFetchingTime = DXImage::sLastFrameTime;
             mPause = false;
         }
 
@@ -3905,7 +3801,7 @@ void LLTexturePipelineTester::update()
         if(mUsingDefaultTexture)
         {
             mUsingDefaultTexture = false;
-            mTotalGrayTime = LLImageDX::sLastFrameTime - mStartFetchingTime;
+            mTotalGrayTime = DXImage::sLastFrameTime - mStartFetchingTime;
         }
 
         //update the stablizing timer.
@@ -3960,7 +3856,7 @@ void LLTexturePipelineTester::outputTestRecord(LLSD *sd)
     (*sd)[currentLabel]["StartTimeLoadingSculpties"]     = (LLSD::Real)mStartTimeLoadingSculpties;
     (*sd)[currentLabel]["EndTimeLoadingSculpties"]       = (LLSD::Real)mEndTimeLoadingSculpties;
 
-    (*sd)[currentLabel]["Time"]                          = LLImageDX::sLastFrameTime;
+    (*sd)[currentLabel]["Time"]                          = DXImage::sLastFrameTime;
     (*sd)[currentLabel]["TotalBytesBound"]               = (LLSD::Integer)mLastTotalBytesUsed.value();
     (*sd)[currentLabel]["TotalBytesBoundForLargeImage"]  = (LLSD::Integer)mLastTotalBytesUsedForLargeImage.value();
     (*sd)[currentLabel]["PercentageBytesBound"]          = (LLSD::Real)(100.f * mLastTotalBytesUsed / mTotalBytesLoaded);
@@ -3998,9 +3894,9 @@ void LLTexturePipelineTester::updateTextureLoadingStats(const LLViewerFetchedTex
 
         if(mStartTimeLoadingSculpties > mEndTimeLoadingSculpties)
         {
-            mStartTimeLoadingSculpties = LLImageDX::sLastFrameTime;
+            mStartTimeLoadingSculpties = DXImage::sLastFrameTime;
         }
-        mEndTimeLoadingSculpties = LLImageDX::sLastFrameTime;
+        mEndTimeLoadingSculpties = DXImage::sLastFrameTime;
     }
 }
 
@@ -4013,9 +3909,9 @@ void LLTexturePipelineTester::setStablizingTime()
 {
     if(mStartStablizingTime <= mStartFetchingTime)
     {
-        mStartStablizingTime = LLImageDX::sLastFrameTime;
+        mStartStablizingTime = DXImage::sLastFrameTime;
     }
-    mEndStablizingTime = LLImageDX::sLastFrameTime;
+    mEndStablizingTime = DXImage::sLastFrameTime;
 }
 
 void LLTexturePipelineTester::updateStablizingTime()
@@ -4027,7 +3923,7 @@ void LLTexturePipelineTester::updateStablizingTime()
         if(t > F_ALMOST_ZERO && (t - mTotalStablizingTime) < F_ALMOST_ZERO)
         {
             //already stablized
-            mTotalStablizingTime = LLImageDX::sLastFrameTime - mStartStablizingTime;
+            mTotalStablizingTime = DXImage::sLastFrameTime - mStartStablizingTime;
 
             //cancel the timer
             mStartStablizingTime = 0.f;

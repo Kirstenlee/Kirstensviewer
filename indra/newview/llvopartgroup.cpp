@@ -30,53 +30,40 @@
 
 #include "dxdrawpoolalpha.h"
 
-#include "llfasttimer.h"
-#include "message.h"
 #include "v2math.h"
 
 #include "llagentcamera.h"
 #include "lldrawable.h"
 #include "llface.h"
-#include "llsky.h"
 #include "llviewercamera.h"
 #include "llviewerpartsim.h"
 #include "llviewerregion.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 
-extern U64MicrosecondsImplicit gFrameTime;
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// llvopartgroup: particle groups - faces, billboard quads, picking, batching.
+//
+//   [LL]   Linden logic or structure retained
+//   [S24]  written by S24
+//
+// Sections: STATE, LIFETIME, OBJECT UPDATES, PARTICLE QUERIES, FACES, QUADS,
+//           PICKING, PARTITION
 
-void LLVOPartGroup::initClass()
-{
-}
+// +-------------------------------------------------------------------------+
+// | STATE - constants                                                       |
+// +-------------------------------------------------------------------------+
 
-//static
-void LLVOPartGroup::restoreDX()
-{
+// [LL] Scales the particle count into the pixel area budget.
+const F32 MAX_PARTICLE_AREA_SCALE = 0.02f;
 
-}
+// +-------------------------------------------------------------------------+
+// | LIFETIME                                                                |
+// +-------------------------------------------------------------------------+
 
-//static
-void LLVOPartGroup::destroyDX()
-{
-}
-
-bool ll_is_part_idx_allocated(S32 idx, S32* start, S32* end)
-{
-    /*while (start < end)
-    {
-        if (*start == idx)
-        { //not allocated (in free list)
-            return false;
-        }
-        ++start;
-    }*/
-
-    //allocated (not in free list)
-    return false;
-}
-
+// [LL] One untextured, unselectable object per particle group.
 LLVOPartGroup::LLVOPartGroup(const LLUUID &id, const LLPCode pcode, LLViewerRegion *regionp)
     :   LLAlphaObject(id, pcode, regionp),
         mViewerPartGroupp(NULL)
@@ -86,16 +73,57 @@ LLVOPartGroup::LLVOPartGroup(const LLUUID &id, const LLPCode pcode, LLViewerRegi
     mbCanSelect = false;            // users can't select particle systems
 }
 
-
+// [LL] Nothing to free.
 LLVOPartGroup::~LLVOPartGroup()
 {
 }
 
+// [LL] Unlit drawable of the particle render type.
+LLDrawable* LLVOPartGroup::createDrawable(LLPipeline *pipeline)
+{
+    DXPipeline::allocDrawable(*pipeline, this);
+    mDrawable->setLit(false);
+    mDrawable->setRenderType(LLPipeline::RENDER_TYPE_PARTICLES);
+    return mDrawable;
+}
+
+// [LL] The same for HUD particles.
+LLDrawable* LLVOHUDPartGroup::createDrawable(LLPipeline *pipeline)
+{
+    DXPipeline::allocDrawable(*pipeline, this);
+    mDrawable->setLit(false);
+    mDrawable->setRenderType(LLPipeline::RENDER_TYPE_HUD_PARTICLES);
+    return mDrawable;
+}
+
+// +-------------------------------------------------------------------------+
+// | OBJECT UPDATES - idle, pixel area, bounds                               |
+// +-------------------------------------------------------------------------+
+
+// [LL] Never idle updated; the particle sim drives rebuilds.
 bool LLVOPartGroup::isActive() const
 {
     return false;
 }
 
+// [LL] Unused, see isActive.
+void LLVOPartGroup::idleUpdate(LLAgent &agent, const F64 &time)
+{
+}
+
+// [S24] Keeps the pixel area set by updateGeometry.
+void LLVOPartGroup::setPixelAreaAndAngle(LLAgent &agent)
+{
+    // [S24] Empty on purpose: the base version would overwrite mPixelArea, set in updateGeometry.
+}
+
+// [LL] Texture stats are set per face.
+void LLVOPartGroup::updateTextures()
+{
+    // Texture stats for particles need to be updated in a different way...
+}
+
+// [LL] Octree bin size follows the group box.
 F32 LLVOPartGroup::getBinRadius()
 {
     if (!mViewerPartGroupp)
@@ -105,6 +133,7 @@ F32 LLVOPartGroup::getBinRadius()
     return mViewerPartGroupp->getBoxSide();
 }
 
+// [LL] Box from the group side and largest particle.
 void LLVOPartGroup::updateSpatialExtents(LLVector4a& newMin, LLVector4a& newMax)
 {
     const LLVector3& pos_agent = getPositionAgent();
@@ -127,108 +156,89 @@ void LLVOPartGroup::updateSpatialExtents(LLVector4a& newMin, LLVector4a& newMax)
     mDrawable->setPositionGroup(p);
 }
 
-void LLVOPartGroup::idleUpdate(LLAgent &agent, const F64 &time)
+// +-------------------------------------------------------------------------+
+// | PARTICLE QUERIES                                                        |
+// +-------------------------------------------------------------------------+
+
+// [LL] Owner of the particle at a face index.
+LLUUID LLVOPartGroup::getPartOwner(S32 idx)
 {
-}
+    LLUUID ret = LLUUID::null;
 
-void LLVOPartGroup::setPixelAreaAndAngle(LLAgent &agent)
-{
-    // mPixelArea is calculated during render
-    F32 mid_scale = getMidScale();
-    F32 range = (getRenderPosition()-LLViewerCamera::getInstance()->getOrigin()).length();
-
-    if (range < 0.001f || isHUDAttachment())        // range == zero
-    {
-        mAppAngle = 180.f;
-    }
-    else
-    {
-        mAppAngle = (F32) atan2( mid_scale, range) * RAD_TO_DEG;
-    }
-}
-
-void LLVOPartGroup::updateTextures()
-{
-    // Texture stats for particles need to be updated in a different way...
-}
-
-
-LLDrawable* LLVOPartGroup::createDrawable(LLPipeline *pipeline)
-{
-    DXPipeline::allocDrawable(*pipeline, this);
-    mDrawable->setLit(false);
-    mDrawable->setRenderType(LLPipeline::RENDER_TYPE_PARTICLES);
-    return mDrawable;
-}
-
- const F32 MAX_PARTICLE_AREA_SCALE = 0.02f; // some tuned constant, limits on how much particle area to draw
-
- LLUUID LLVOPartGroup::getPartOwner(S32 idx)
- {
-     LLUUID ret = LLUUID::null;
-
-     if (mViewerPartGroupp && idx < (S32) mViewerPartGroupp->mParticles.size())
-     {
-         ret = mViewerPartGroupp->mParticles[idx]->mPartSourcep->getOwnerUUID();
-     }
-
-     return ret;
- }
-
- LLUUID LLVOPartGroup::getPartSource(S32 idx)
- {
-     LLUUID ret = LLUUID::null;
-
-     if (mViewerPartGroupp && idx < (S32) mViewerPartGroupp->mParticles.size())
-     {
-         LLViewerPart* part = mViewerPartGroupp->mParticles[idx];
-         if (part && part->mPartSourcep.notNull() &&
-             part->mPartSourcep->mSourceObjectp.notNull())
-         {
-             LLViewerObject* source = part->mPartSourcep->mSourceObjectp;
-             ret = source->getID();
-         }
-     }
-
-     return ret;
- }
-
-
-F32 LLVOPartGroup::getPartSize(S32 idx)
-{
     if (mViewerPartGroupp && idx < (S32) mViewerPartGroupp->mParticles.size())
     {
-        return mViewerPartGroupp->mParticles[idx]->mScale.mV[0];
+        ret = mViewerPartGroupp->mParticles[idx]->mPartSourcep->getOwnerUUID();
     }
 
-    return 0.f;
+    return ret;
 }
 
-void LLVOPartGroup::getBlendFunc(S32 idx, LLRender::eBlendFactor& src, LLRender::eBlendFactor& dst)
+// [LL] Source object of that particle.
+LLUUID LLVOPartGroup::getPartSource(S32 idx)
+{
+    LLUUID ret = LLUUID::null;
+
+    if (mViewerPartGroupp && idx < (S32) mViewerPartGroupp->mParticles.size())
+    {
+        LLViewerPart* part = mViewerPartGroupp->mParticles[idx];
+        if (part && part->mPartSourcep.notNull() &&
+            part->mPartSourcep->mSourceObjectp.notNull())
+        {
+            LLViewerObject* source = part->mPartSourcep->mSourceObjectp;
+            ret = source->getID();
+        }
+    }
+
+    return ret;
+}
+
+// [LL] Blend factors of that particle.
+void LLVOPartGroup::getBlendFunc(S32 idx, DXRender::eBlendFactor& src, DXRender::eBlendFactor& dst)
 {
     if (mViewerPartGroupp && idx < (S32) mViewerPartGroupp->mParticles.size())
     {
         LLViewerPart* part = mViewerPartGroupp->mParticles[idx];
-        src = (LLRender::eBlendFactor) part->mBlendFuncSource;
-        dst = (LLRender::eBlendFactor) part->mBlendFuncDest;
+        src = (DXRender::eBlendFactor) part->mBlendFuncSource;
+        dst = (DXRender::eBlendFactor) part->mBlendFuncDest;
     }
 }
 
+// [LL] Point the billboards face.
 LLVector3 LLVOPartGroup::getCameraPosition() const
 {
     return gAgentCamera.getCameraPositionAgent();
 }
 
+// [LL] Fixed HUD view point.
+LLVector3 LLVOHUDPartGroup::getCameraPosition() const
+{
+    return LLVector3(-1,0,0);
+}
+
+// [LL] World particle partition.
+U32 LLVOPartGroup::getPartitionType() const
+{
+    return LLViewerRegion::PARTITION_PARTICLE;
+}
+
+// [LL] HUD particle partition.
+U32 LLVOHUDPartGroup::getPartitionType() const
+{
+    return LLViewerRegion::PARTITION_HUD_PARTICLE;
+}
+
+// +-------------------------------------------------------------------------+
+// | FACES - one face per particle                                           |
+// +-------------------------------------------------------------------------+
+
+// [LL] Size and flag a face for each particle; tiny distant ones get none.
 bool LLVOPartGroup::updateGeometry(LLDrawable* drawable)
 {
-
-    // S24 : owning particle group is gone, this object is dead or about to be
+    // [S24] Owning particle group is gone, this object is dead or about to be
     if (!mViewerPartGroupp)
     {
         return true;
     }
-
-    dirtySpatialGroup();
 
     S32 num_parts = mViewerPartGroupp->getCount();
     LLFace *facep;
@@ -239,10 +249,8 @@ bool LLVOPartGroup::updateGeometry(LLDrawable* drawable)
         group = drawable->getSpatialGroup();
     }
 
-    if (group && group->isVisible())
-    {
-        dirtySpatialGroup();
-    }
+    // [S24] Once, after the move, so it reaches the current group.
+    dirtySpatialGroup();
 
     if (!num_parts)
     {
@@ -251,7 +259,6 @@ bool LLVOPartGroup::updateGeometry(LLDrawable* drawable)
             group->setState(LLSpatialGroup::GEOM_DIRTY);
         }
         drawable->setNumFaces(0, NULL, getTEImage(0));
-        DXPipeline::sCompiles++;
         return true;
     }
 
@@ -274,17 +281,14 @@ bool LLVOPartGroup::updateGeometry(LLDrawable* drawable)
     LLViewerPartSim::checkParticleCount(static_cast<U32>(mViewerPartGroupp->mParticles.size()));
 
     S32 count=0;
-    mDepth = 0.f;
     S32 i = 0 ;
     LLVector3 camera_agent = getCameraPosition();
 
     F32 max_scale = 0.f;
 
-
     for (i = 0 ; i < (S32)mViewerPartGroupp->mParticles.size(); i++)
     {
         const LLViewerPart *part = mViewerPartGroupp->mParticles[i];
-
 
         //remember the largest particle
         max_scale = llmax(max_scale, part->mScale.mV[0], part->mScale.mV[1]);
@@ -311,7 +315,6 @@ bool LLVOPartGroup::updateGeometry(LLDrawable* drawable)
 
         LLVector3 part_pos_agent(part->mPosAgent);
         LLVector3 at(part_pos_agent - camera_agent);
-
 
         F32 camera_dist_squared = at.lengthSquared();
         F32 inv_camera_dist_squared;
@@ -394,71 +397,14 @@ bool LLVOPartGroup::updateGeometry(LLDrawable* drawable)
     mScale.set(max_scale, max_scale, max_scale);
 
     mDrawable->movePartition();
-    DXPipeline::sCompiles++;
     return true;
 }
 
+// +-------------------------------------------------------------------------+
+// | QUADS - vertex data                                                     |
+// +-------------------------------------------------------------------------+
 
-bool LLVOPartGroup::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& end,
-                                          S32 face,
-                                          bool pick_transparent,
-                                          bool pick_rigged,
-                                          bool pick_unselectable,
-                                          S32* face_hit,
-                                          LLVector4a* intersection,
-                                          LLVector2* tex_coord,
-                                          LLVector4a* normal,
-                                          LLVector4a* bi_normal)
-{
-    LLVector4a dir;
-    dir.setSub(end, start);
-
-    F32 closest_t = 2.f;
-    bool ret = false;
-
-    if (!mViewerPartGroupp)
-    {
-        return false;
-    }
-
-    for (U32 idx = 0; idx < mViewerPartGroupp->mParticles.size(); ++idx)
-    {
-        const LLViewerPart &part = *((LLViewerPart*) (mViewerPartGroupp->mParticles[idx]));
-
-        LLVector4a v[4];
-        LLStrider<LLVector4a> verticesp;
-        verticesp = v;
-
-        getGeometry(part, verticesp);
-
-        F32 a,b,t;
-        if (LLTriangleRayIntersect(v[0], v[1], v[2], start, dir, a,b,t) ||
-            LLTriangleRayIntersect(v[1], v[3], v[2], start, dir, a,b,t))
-        {
-            if (t >= 0.f &&
-                t <= 1.f &&
-                t < closest_t)
-            {
-                ret = true;
-                closest_t = t;
-                if (face_hit)
-                {
-                    *face_hit = idx;
-                }
-
-                if (intersection)
-                {
-                    LLVector4a intersect = dir;
-                    intersect.mul(closest_t);
-                    intersection->setAdd(intersect, start);
-                }
-            }
-        }
-    }
-
-    return ret;
-}
-
+// [LL] Four corners: a ribbon segment or a camera-facing billboard.
 void LLVOPartGroup::getGeometry(const LLViewerPart& part,
                                 LLStrider<LLVector4a>& verticesp)
 {
@@ -526,10 +472,11 @@ void LLVOPartGroup::getGeometry(const LLViewerPart& part,
         LLVector4a right;
 
         right.setCross3(at, up);
-        right.normalize3fast();
+        // [S24] Checked: a particle in line with the camera gives a zero vector.
+        right.normalize3fast_checked();
 
         up.setCross3(right, at);
-        up.normalize3fast();
+        up.normalize3fast_checked();
 
         if (part.mFlags & LLPartData::LL_PART_FOLLOW_VELOCITY_MASK && !part.mVelocity.isExactlyZero())
         {
@@ -539,37 +486,37 @@ void LLVOPartGroup::getGeometry(const LLViewerPart& part,
             LLVector2 up_fracs;
             up_fracs.mV[0] = normvel.dot3(right).getF32();
             up_fracs.mV[1] = normvel.dot3(up).getF32();
-            up_fracs.normalize();
-            LLVector4a new_up;
-            LLVector4a new_right;
+            // [S24] Velocity straight along the view keeps the camera-facing basis.
+            if (up_fracs.normalize() > 0.f)
+            {
+                LLVector4a new_up;
+                LLVector4a new_right;
 
-            //new_up = up_fracs.mV[0] * right + up_fracs.mV[1]*up;
-            LLVector4a t = right;
-            t.mul(up_fracs.mV[0]);
-            new_up = up;
-            new_up.mul(up_fracs.mV[1]);
-            new_up.add(t);
+                //new_up = up_fracs.mV[0] * right + up_fracs.mV[1]*up;
+                LLVector4a t = right;
+                t.mul(up_fracs.mV[0]);
+                new_up = up;
+                new_up.mul(up_fracs.mV[1]);
+                new_up.add(t);
 
-            //new_right = up_fracs.mV[1] * right - up_fracs.mV[0]*up;
-            t = right;
-            t.mul(up_fracs.mV[1]);
-            new_right = up;
-            new_right.mul(up_fracs.mV[0]);
-            t.sub(new_right);
+                //new_right = up_fracs.mV[1] * right - up_fracs.mV[0]*up;
+                t = right;
+                t.mul(up_fracs.mV[1]);
+                new_right = up;
+                new_right.mul(up_fracs.mV[0]);
+                t.sub(new_right);
 
-            up = new_up;
-            right = t;
-            up.normalize3fast();
-            right.normalize3fast();
+                up = new_up;
+                right = t;
+                up.normalize3fast();
+                right.normalize3fast();
+            }
         }
 
         right.mul(0.5f*part.mScale.mV[0]);
         up.mul(0.5f*part.mScale.mV[1]);
 
-
-        //HACK -- the verticesp->mV[3] = 0.f here are to set the texture index to 0 (particles don't use texture batching, maybe they should)
-        // this works because there is actually a 4th float stored after the vertex position which is used as a texture index
-        // also, somebody please VECTORIZE THIS
+        // position.w carries the texture index; 0 for particles
 
         LLVector4a ppapu;
         LLVector4a ppamu;
@@ -588,8 +535,7 @@ void LLVOPartGroup::getGeometry(const LLViewerPart& part,
     }
 }
 
-
-
+// [LL] Corners, colour, glow and normals for one face.
 void LLVOPartGroup::getGeometry(S32 idx,
                                 LLStrider<LLVector4a>& verticesp,
                                 LLStrider<LLVector3>& normalsp,
@@ -603,7 +549,7 @@ void LLVOPartGroup::getGeometry(S32 idx,
         return;
     }
 
-    const LLViewerPart &part = *((LLViewerPart*) (mViewerPartGroupp->mParticles[idx]));
+    const LLViewerPart &part = *mViewerPartGroupp->mParticles[idx];
 
     getGeometry(part, verticesp);
 
@@ -636,14 +582,11 @@ void LLVOPartGroup::getGeometry(S32 idx,
     *colorsp++ = color;
     *colorsp++ = color;
 
-    //if (pglow.mV[3] || part.mGlow.mV[3])
-    { //only write glow if it is not zero
-        *emissivep++ = pglow;
-        *emissivep++ = pglow;
-        *emissivep++ = part.mGlow;
-        *emissivep++ = part.mGlow;
-    }
-
+    // always written: the buffer has an emissive stream
+    *emissivep++ = pglow;
+    *emissivep++ = pglow;
+    *emissivep++ = part.mGlow;
+    *emissivep++ = part.mGlow;
 
     if (!(part.mFlags & LLPartData::LL_PART_EMISSIVE_MASK))
     { //not fullbright, needs normal
@@ -655,13 +598,86 @@ void LLVOPartGroup::getGeometry(S32 idx,
     }
 }
 
-U32 LLVOPartGroup::getPartitionType() const
+// +-------------------------------------------------------------------------+
+// | PICKING                                                                 |
+// +-------------------------------------------------------------------------+
+
+// [LL] Nearest particle quad hit; [S24] ribbons from both sides.
+bool LLVOPartGroup::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& end,
+                                          S32 face,
+                                          bool pick_transparent,
+                                          bool pick_rigged,
+                                          bool pick_unselectable,
+                                          S32* face_hit,
+                                          LLVector4a* intersection,
+                                          LLVector2* tex_coord,
+                                          LLVector4a* normal,
+                                          LLVector4a* bi_normal)
 {
-    return LLViewerRegion::PARTITION_PARTICLE;
+    LLVector4a dir;
+    dir.setSub(end, start);
+
+    F32 closest_t = 2.f;
+    bool ret = false;
+
+    if (!mViewerPartGroupp)
+    {
+        return false;
+    }
+
+    for (U32 idx = 0; idx < mViewerPartGroupp->mParticles.size(); ++idx)
+    {
+        const LLViewerPart &part = *mViewerPartGroupp->mParticles[idx];
+
+        LLVector4a v[4];
+        LLStrider<LLVector4a> verticesp;
+        verticesp = v;
+
+        getGeometry(part, verticesp);
+
+        F32 a,b,t;
+        bool hit = LLTriangleRayIntersect(v[0], v[1], v[2], start, dir, a,b,t) ||
+            LLTriangleRayIntersect(v[1], v[3], v[2], start, dir, a,b,t);
+        // [S24] Ribbons draw from both sides, so test the reverse winding too.
+        if (!hit && (part.mFlags & LLPartData::LL_PART_RIBBON_MASK))
+        {
+            hit = LLTriangleRayIntersect(v[0], v[2], v[1], start, dir, a,b,t) ||
+                LLTriangleRayIntersect(v[1], v[2], v[3], start, dir, a,b,t);
+        }
+
+        if (hit)
+        {
+            if (t >= 0.f &&
+                t <= 1.f &&
+                t < closest_t)
+            {
+                ret = true;
+                closest_t = t;
+                if (face_hit)
+                {
+                    *face_hit = idx;
+                }
+
+                if (intersection)
+                {
+                    LLVector4a intersect = dir;
+                    intersect.mul(closest_t);
+                    intersection->setAdd(intersect, start);
+                }
+            }
+        }
+    }
+
+    return ret;
 }
 
+// +-------------------------------------------------------------------------+
+// | PARTITION - group rebuild and batching                                  |
+// +-------------------------------------------------------------------------+
+
+// [LL] Alpha pass partition.
 LLParticlePartition::LLParticlePartition(LLViewerRegion* regionp)
-: LLSpatialPartition(static_cast<U32>(DXAlphaDrawPool::VERTEX_DATA_MASK) | static_cast<U32>(LLVertexBuffer::MAP_TEXTURE_INDEX), true, regionp)
+: LLSpatialPartition(static_cast<U32>(DXAlphaDrawPool::VERTEX_DATA_MASK) | static_cast<U32>(DXVertexBuffer::MAP_TEXTURE_INDEX), true, regionp)
 {
     mRenderPass = LLRenderPass::PASS_ALPHA;
     mDrawableType = LLPipeline::RENDER_TYPE_PARTICLES;
@@ -670,6 +686,7 @@ LLParticlePartition::LLParticlePartition(LLViewerRegion* regionp)
     mLODPeriod = 1;
 }
 
+// [LL] HUD variant.
 LLHUDParticlePartition::LLHUDParticlePartition(LLViewerRegion* regionp) :
     LLParticlePartition(regionp)
 {
@@ -677,6 +694,7 @@ LLHUDParticlePartition::LLHUDParticlePartition(LLViewerRegion* regionp) :
     mPartitionType = LLViewerRegion::PARTITION_HUD_PARTICLE;
 }
 
+// [LL] Size the group buffer and fill indices and texcoords when it grows.
 void LLParticlePartition::rebuildGeom(LLSpatialGroup* group)
 {
     if (group->isDead() || !group->hasState(LLSpatialGroup::GEOM_DIRTY))
@@ -698,49 +716,58 @@ void LLParticlePartition::rebuildGeom(LLSpatialGroup* group)
 
     addGeometryCount(group, vertex_count, index_count);
 
-
     if (vertex_count > 0 && index_count > 0)
     {
         group->mBuilt = 1.f;
         if (group->mVertexBuffer.isNull() ||
             group->mVertexBuffer->getNumVerts() < vertex_count || group->mVertexBuffer->getNumIndices() < index_count)
         {
-            group->mVertexBuffer = new LLVertexBuffer(LLVOPartGroup::VERTEX_DATA_MASK);
-            group->mVertexBuffer->allocateBuffer(vertex_count, index_count);
-
-            // initialize index and texture coordinates only when buffer is reallocated
-            U16* indicesp = (U16*)group->mVertexBuffer->mapIndexBuffer(0, index_count);
-
-            U16 geom_idx = 0;
-            for (U32 i = 0; i < index_count; i += 6)
+            group->mVertexBuffer = new DXVertexBuffer(LLVOPartGroup::VERTEX_DATA_MASK);
+            // [S24] Out of memory: draw nothing rather than write through a null buffer.
+            if (!group->mVertexBuffer->allocateBuffer(vertex_count, index_count))
             {
-                *indicesp++ = geom_idx + 0;
-                *indicesp++ = geom_idx + 1;
-                *indicesp++ = geom_idx + 2;
-
-                *indicesp++ = geom_idx + 1;
-                *indicesp++ = geom_idx + 3;
-                *indicesp++ = geom_idx + 2;
-
-                geom_idx += 4;
+                LL_WARNS() << "Failed to allocate particle vertex buffer: " << vertex_count
+                    << " verts, " << index_count << " indices" << LL_ENDL;
+                group->mVertexBuffer = NULL;
+                mFaceList.clear();
             }
-
-            LLStrider<LLVector2> texcoordsp;
-
-            group->mVertexBuffer->getTexCoord0Strider(texcoordsp);
-
-            for (U32 i = 0; i < vertex_count; i += 4)
+            else
             {
-                *texcoordsp++ = LLVector2(0.f, 1.f);
-                *texcoordsp++ = LLVector2(0.f, 0.f);
-                *texcoordsp++ = LLVector2(1.f, 1.f);
-                *texcoordsp++ = LLVector2(1.f, 0.f);
-            }
+                // initialize index and texture coordinates only when buffer is reallocated
+                U16* indicesp = (U16*)group->mVertexBuffer->mapIndexBuffer(0, index_count);
 
+                U16 geom_idx = 0;
+                for (U32 i = 0; i < index_count; i += 6)
+                {
+                    *indicesp++ = geom_idx + 0;
+                    *indicesp++ = geom_idx + 1;
+                    *indicesp++ = geom_idx + 2;
+
+                    *indicesp++ = geom_idx + 1;
+                    *indicesp++ = geom_idx + 3;
+                    *indicesp++ = geom_idx + 2;
+
+                    geom_idx += 4;
+                }
+
+                LLStrider<LLVector2> texcoordsp;
+
+                group->mVertexBuffer->getTexCoord0Strider(texcoordsp);
+
+                for (U32 i = 0; i < vertex_count; i += 4)
+                {
+                    *texcoordsp++ = LLVector2(0.f, 1.f);
+                    *texcoordsp++ = LLVector2(0.f, 0.f);
+                    *texcoordsp++ = LLVector2(1.f, 1.f);
+                    *texcoordsp++ = LLVector2(1.f, 0.f);
+                }
+            }
         }
 
-
-        getGeometry(group);
+        if (group->mVertexBuffer)
+        {
+            getGeometry(group);
+        }
     }
     else
     {
@@ -752,6 +779,7 @@ void LLParticlePartition::rebuildGeom(LLSpatialGroup* group)
     group->clearState(LLSpatialGroup::GEOM_DIRTY);
 }
 
+// [LL] Count and collect the faces to draw.
 void LLParticlePartition::addGeometryCount(LLSpatialGroup* group, U32& vertex_count, U32& index_count)
 {
     mFaceList.clear();
@@ -766,10 +794,11 @@ void LLParticlePartition::addGeometryCount(LLSpatialGroup* group, U32& vertex_co
             continue;
         }
 
-        LLAlphaObject* obj = (LLAlphaObject*) drawablep->getVObj().get();
-        obj->mDepth = 0.f;
+        // [S24] A drawable rebuild can lag this group rebuild; skip faces past the live particle list.
+        LLVOPartGroup* part_obj = static_cast<LLVOPartGroup*>(drawablep->getVObj().get());
+        LLViewerPartGroup* part_group = part_obj ? part_obj->getViewerPartGroup() : nullptr;
+        const S32 part_count = part_group ? part_group->getCount() : 0;
 
-        U32 count = 0;
         for (S32 j = 0; j < drawablep->getNumFaces(); ++j)
         {
             drawablep->updateFaceSize(j);
@@ -779,31 +808,28 @@ void LLParticlePartition::addGeometryCount(LLSpatialGroup* group, U32& vertex_co
             {
                 continue;
             }
+            if ((S32)facep->getTEOffset() >= part_count)
+            {
+                continue;
+            }
 
             vertex_count += facep->getGeomCount();
             index_count += facep->getIndicesCount();
 
-            count++;
             facep->mDistance = (facep->mCenterLocal - camera->getOrigin()) * camera->getAtAxis();
-            obj->mDepth += facep->mDistance;
 
             mFaceList.push_back(facep);
             llassert(facep->getIndicesCount() < 65536);
         }
-
-        obj->mDepth /= count;
     }
 }
 
-
+// [LL] Sort, write and batch the quads; [S24] batch bounds.
 void LLParticlePartition::getGeometry(LLSpatialGroup* group)
 {
-
     std::sort(mFaceList.begin(), mFaceList.end(), LLFace::CompareDistanceGreater());
 
-    group->clearDrawMap();
-
-    LLVertexBuffer* buffer = group->mVertexBuffer;
+    DXVertexBuffer* buffer = group->mVertexBuffer;
 
     LLStrider<LLVector4a> verticesp;
     LLStrider<LLVector3> normalsp;
@@ -837,20 +863,10 @@ void LLParticlePartition::getGeometry(LLSpatialGroup* group)
         LLStrider<LLVector2> cur_tc;
         LLStrider<U16> cur_idx;
 
-
         geom_idx += 4;
         indices_idx += 6;
 
-        LLColor4U* start_glow = cur_glow.get();
-
         object->getGeometry(facep->getTEOffset(), cur_vert, cur_norm, cur_tc, cur_col, cur_glow, cur_idx);
-
-        bool has_glow = false;
-
-        if (cur_glow.get() != start_glow)
-        {
-            has_glow = true;
-        }
 
         llassert(facep->getGeomCount() == 4);
         llassert(facep->getIndicesCount() == 6);
@@ -861,18 +877,16 @@ void LLParticlePartition::getGeometry(LLSpatialGroup* group)
 
         bool batched = false;
 
-        LLRender::eBlendFactor bf_src = LLRender::BF_SOURCE_ALPHA;
-        LLRender::eBlendFactor bf_dst = LLRender::BF_ONE_MINUS_SOURCE_ALPHA;
+        DXRender::eBlendFactor bf_src = DXRender::BF_SOURCE_ALPHA;
+        DXRender::eBlendFactor bf_dst = DXRender::BF_ONE_MINUS_SOURCE_ALPHA;
 
         object->getBlendFunc(facep->getTEOffset(), bf_src, bf_dst);
-
 
         if (idx >= 0)
         {
             LLDrawInfo* info = draw_vec[idx];
 
             if (info->mTexture == facep->getTexture() &&
-                info->mHasGlow == has_glow &&
                 info->mFullbright == fullbright &&
                 info->mBlendFuncDst == bf_dst &&
                 info->mBlendFuncSrc == bf_src)
@@ -882,13 +896,6 @@ void LLParticlePartition::getGeometry(LLSpatialGroup* group)
                     batched = true;
                     info->mCount += facep->getIndicesCount();
                     info->mEnd += facep->getGeomCount();
-                }
-                else if (draw_vec[idx]->mStart == facep->getGeomIndex()+facep->getGeomCount()+1)
-                {
-                    batched = true;
-                    info->mCount += facep->getIndicesCount();
-                    info->mStart -= facep->getGeomCount();
-                    info->mOffset = facep->getIndicesStart();
                 }
             }
         }
@@ -904,36 +911,33 @@ void LLParticlePartition::getGeometry(LLSpatialGroup* group)
 
             info->mBlendFuncDst = bf_dst;
             info->mBlendFuncSrc = bf_src;
-            info->mHasGlow = has_glow;
+            info->mHasGlow = true;
             draw_vec.push_back(info);
-            //for alpha sorting
-            facep->setDrawInfo(info);
+        }
+
+        // [S24] batch bounds for the alpha pool's particle ordering; this face is always in the last batch
+        LLDrawInfo* batch = draw_vec.back();
+        LLStrider<LLVector4a> quad = verticesp + facep->getGeomIndex();
+        for (S32 v = 0; v < 4; ++v)
+        {
+            const LLVector3 p(quad[v].getF32ptr());
+            if (!batch->mHasParticleBounds)
+            {
+                batch->mParticleMin = batch->mParticleMax = p;
+                batch->mHasParticleBounds = true;
+            }
+            else
+            {
+                update_min_max(batch->mParticleMin, batch->mParticleMax, p);
+            }
         }
     }
 
     mFaceList.clear();
 }
 
+// [LL] Constant.
 F32 LLParticlePartition::calcPixelArea(LLSpatialGroup* group, LLCamera& camera)
 {
     return 1024.f;
 }
-
-U32 LLVOHUDPartGroup::getPartitionType() const
-{
-    return LLViewerRegion::PARTITION_HUD_PARTICLE;
-}
-
-LLDrawable* LLVOHUDPartGroup::createDrawable(LLPipeline *pipeline)
-{
-    DXPipeline::allocDrawable(*pipeline, this);
-    mDrawable->setLit(false);
-    mDrawable->setRenderType(LLPipeline::RENDER_TYPE_HUD_PARTICLES);
-    return mDrawable;
-}
-
-LLVector3 LLVOHUDPartGroup::getCameraPosition() const
-{
-    return LLVector3(-1,0,0);
-}
-

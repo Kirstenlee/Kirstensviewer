@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="create_landmark"><button name="ok_btn" label="OK" /><button name="cancel_btn" label="Annuleer" /><text name="name_label" value="Naam" /><string name="favorites_bar">Favorietenbalk</string><text name="title_label" value="Landmark toegevoegd" /><text name="folder_label" value="Deze landmark opslaan in:" /><text name="new_folder_textbox">[secondlife:/// Nieuwe map maken]</text><text name="notes_label" value="Mijn notities" /></floater>

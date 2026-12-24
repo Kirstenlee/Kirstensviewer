@@ -27,7 +27,7 @@
 #pragma once
 
 #include "dxdrawpool.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 // DX alpha draw pool: the LLRenderPass that owns the forward-alpha batches.
 // Rendering is done by DXDrawPoolAlpha (static helpers below).
@@ -36,10 +36,10 @@ class DXAlphaDrawPool final: public LLRenderPass
 public:
     enum
     {
-        VERTEX_DATA_MASK =  LLVertexBuffer::MAP_VERTEX |
-                            LLVertexBuffer::MAP_NORMAL |
-                            LLVertexBuffer::MAP_COLOR |
-                            LLVertexBuffer::MAP_TEXCOORD0
+        VERTEX_DATA_MASK =  DXVertexBuffer::MAP_VERTEX |
+                            DXVertexBuffer::MAP_NORMAL |
+                            DXVertexBuffer::MAP_COLOR |
+                            DXVertexBuffer::MAP_TEXCOORD0
     };
     virtual U32 getVertexDataMask() { return VERTEX_DATA_MASK; }
 
@@ -60,7 +60,7 @@ public:
 // renderAlphaHighlight()), not a from-scratch redesign. Chosen deliberately
 // over an in-place #ifdef because most of that call graph is already
 // DX-safe by composition (DXDepthTest/blendFunc/DXStateDisable/
-// LLHLSLShader::bind()+bindTexture()/LLVertexBuffer - all fixed in earlier
+// DXShaderProgram::bind()+bindTexture()/DXVertexBuffer - all fixed in earlier
 // phases) and only rigged-batch handling needed to change - see the stage 5
 // hitlist memory for the full reasoning. Understand this means the two
 // copies can and will drift on future GL-side edits/LL merges; that's an

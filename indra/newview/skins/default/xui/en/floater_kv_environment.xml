@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- The S24 Environment window: kvenvironment.cpp draws it and places these controls. -->
+<floater positioning="cascading" save_rect="true" single_instance="true" reuse_instance="true" legacy_header_height="18" can_resize="true" height="682" name="kv_environment" title="S24 Environment" layout="topleft" min_height="620" min_width="360" width="860">
+  <kv_environment_view follows="all" layout="topleft" left="0" top="22" width="860" height="660" name="environment_view" />
+  <color_swatch can_apply_immediately="true" follows="left|top" layout="topleft" name="ambient_light" label_height="0" left="10" top="30" width="56" height="32" visible="false" />
+  <color_swatch can_apply_immediately="true" follows="left|top" layout="topleft" name="sun_color" label_height="0" left="10" top="30" width="56" height="32" visible="false" />
+  <color_swatch can_apply_immediately="true" follows="left|top" layout="topleft" name="blue_horizon" label_height="0" left="10" top="30" width="56" height="32" visible="false" />
+  <color_swatch can_apply_immediately="true" follows="left|top" layout="topleft" name="blue_density" label_height="0" left="10" top="30" width="56" height="32" visible="false" />
+  <color_swatch can_apply_immediately="true" follows="left|top" layout="topleft" name="cloud_color" label_height="0" left="10" top="30" width="56" height="32" visible="false" />
+  <color_swatch can_apply_immediately="true" follows="left|top" layout="topleft" name="water_fog_color" label_height="0" left="10" top="30" width="56" height="32" visible="false" />
+  <texture_picker follows="left|top" layout="topleft" name="cloud_map" left="10" top="30" width="72" height="80" visible="false" />
+  <texture_picker follows="left|top" layout="topleft" name="sun_image" left="10" top="30" width="72" height="80" visible="false" />
+  <texture_picker follows="left|top" layout="topleft" name="moon_image" left="10" top="30" width="72" height="80" visible="false" />
+  <texture_picker follows="left|top" layout="topleft" name="water_normal_map" left="10" top="30" width="72" height="80" visible="false" />
+  <sun_moon_trackball follows="left|top" name="sun_rotation" thumb_mode="sun" layout="topleft" left="10" top="30" width="130" height="130" visible="false" />
+  <sun_moon_trackball follows="left|top" name="moon_rotation" thumb_mode="moon" layout="topleft" left="10" top="30" width="130" height="130" visible="false" />
+  <filter_editor follows="left|top" height="23" label="Search" layout="topleft" left="10" top="30" name="env_search" width="200" visible="false" />
+</floater>

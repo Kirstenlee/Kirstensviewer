@@ -1367,6 +1367,22 @@ OPJ_API OPJ_BOOL OPJ_CALLCONV opj_decoder_set_strict_mode(opj_codec_t *p_codec,
         OPJ_BOOL strict);
 
 /**
+ * S24 : opt-in GPU capture (see sl_gpu_capture.h). With a table set, tier-1 is NOT run:
+ * the tier-2 result (code-block bytes, geometry, step sizes) is recorded into the table
+ * for the GPU decoder and the image components receive no pixel data. When the stream
+ * is unsupported the table reports why and OpenJPEG decodes on the CPU as usual.
+ * Pass NULL to switch it off again. J2K codestream decompressors only.
+ *
+ * @param p_codec       decompressor handler (OPJ_CODEC_J2K)
+ * @param p_capture     table owned by the caller, or NULL
+ *
+ * @return OPJ_TRUE     if the table was armed
+ */
+struct sl_gpu_capture;
+OPJ_API OPJ_BOOL OPJ_CALLCONV opj_sl_set_gpu_capture(opj_codec_t *p_codec,
+        struct sl_gpu_capture* p_capture);
+
+/**
  * Allocates worker threads for the compressor/decompressor.
  *
  * By default, only the main thread is used. If this function is not used,

@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "llpanellogin.h"
 #include "kvloginbackdrop.h"
@@ -34,7 +35,7 @@
 
 #include "indra_constants.h"        // for key and mask constants
 #include "llfloaterreg.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llmd5.h"
 #include "v4color.h"
 
@@ -69,7 +70,6 @@
 #include "llfloaterjoin.h"
 #include "llfloatertos.h"
 #include "lltrans.h"
-#include "llglheaders.h"
 #include "llpanelloginlistener.h"
 #include "stringize.h"
 
@@ -997,8 +997,6 @@ void LLPanelLogin::loadLoginPage()
                                      login_page.path(),
                                      params));
 
-    gViewerWindow->setMenuBackgroundColor(false, !LLGridManager::getInstance()->isInProductionGrid());
-
     // [S24] the web frame's header names the grid whose page it shows
     sInstance->mWebTitle = LLGridManager::getInstance()->getGridLabel();
     // [S24] the live figures are the main grid's and are shown for no other
@@ -1507,8 +1505,8 @@ void LLPanelLogin::collapseGridPanel(bool collapse)
 namespace
 {
     const kvtheme::Themed kCardGlass(0.043f, 0.071f, 0.110f, 1.f);
-    const LLColor4 kCardText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kCardDim(0.58f, 0.64f, 0.72f, 1.f);
+    const LLColor4& kCardText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kCardDim = kvpalette::tone(kvpalette::T_DIM);
     const LLColor4 kCardEdge(0.59f, 0.71f, 0.90f, 1.f);
     constexpr F32 kCardAlpha = 0.70f;       // enough of the sky shows through, and the words stay readable over it
 
@@ -1534,7 +1532,7 @@ namespace
         const F32 L = (F32)r.mLeft;
         const F32 cy = (F32)(r.mTop + r.mBottom) * 0.5f;
         const F32 s = (F32)r.getWidth();
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(color.mV);
         // the box and the cone
         gDX.vertex2f(L + s * 0.05f, cy + s * 0.16f); gDX.vertex2f(L + s * 0.05f, cy - s * 0.16f); gDX.vertex2f(L + s * 0.28f, cy - s * 0.16f);
@@ -1580,7 +1578,7 @@ namespace
     {
         const F32 cx = (F32)r.mRight - 14.f;
         const F32 cy = (F32)(r.mTop + r.mBottom) * 0.5f;
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(color.mV);
         gDX.vertex2f(cx - 4.f, cy + 2.f);
         gDX.vertex2f(cx, cy - 3.f);
@@ -1664,8 +1662,8 @@ void LLPanelLogin::layoutCard()
     }
     mInLayout = true;
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* med = LLFontDX::getFontSansSerifMedium();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* med = DXFont::getFontSansSerifMedium();
     const S32 lh = llmax(sm->getLineHeight(), 10);
     const S32 label_h = lh + 5;                     // a label and the space under it
     const S32 block = label_h + kFieldH;            // a label and its field
@@ -1916,18 +1914,18 @@ void LLPanelLogin::drawCard()
     LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
     auto over = [&](const LLRect& r) { return r.pointInRect(mx, my); };
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     kvui::TextList text;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // the card: glass, a soft wash of the two accents in opposite corners, an edge and a line of the accents on top
     {
         const LLRect& c = mCardRect;
         const F32 L = (F32)c.mLeft, R = (F32)c.mRight, T = (F32)c.mTop, B = (F32)c.mBottom;
         dx_rect_2d(c, glass, true);
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4f(a.mV[0], a.mV[1], a.mV[2], 0.14f); gDX.vertex2f(L, T);
         gDX.color4f(a.mV[0], a.mV[1], a.mV[2], 0.f); gDX.vertex2f(L + (R - L) * 0.8f, T);
         gDX.color4f(a.mV[0], a.mV[1], a.mV[2], 0.f); gDX.vertex2f(L, T - (T - B) * 0.45f);
@@ -1936,7 +1934,7 @@ void LLPanelLogin::drawCard()
         gDX.color4f(b.mV[0], b.mV[1], b.mV[2], 0.f); gDX.vertex2f(R, B + (T - B) * 0.45f);
         gDX.end();
         dx_rect_2d(c, edge, false);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(a.mV); gDX.vertex2f(L, T); gDX.vertex2f(L, T - 2.f);
         gDX.color4fv(b.mV); gDX.vertex2f(R, T); gDX.vertex2f(R, T - 2.f);
         gDX.end();
@@ -1956,9 +1954,9 @@ void LLPanelLogin::drawCard()
         const LLRect mark(mBrandRect.mLeft, mBrandRect.mTop, mBrandRect.mLeft + h, mBrandRect.mBottom);
         kvui::fillChamfer(mark, 8, kvui::withAlpha(a, 0.40f), kvui::withAlpha(b, 0.20f));
         kvui::outlineChamfer(mark, 8, kvui::withAlpha(a, 0.75f));
-        kvui::addText(text, "S24", bold, (mark.mLeft + mark.mRight) / 2, (mark.mTop + mark.mBottom) / 2, white, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        kvui::addText(text, "S24", bold, (mark.mLeft + mark.mRight) / 2, (mark.mTop + mark.mBottom) / 2, white, DXFont::HCENTER, DXFont::VCENTER);
 
-        LLFontDX* name_font = h >= kBrandTall ? LLFontDX::getFontSansSerifHuge() : LLFontDX::getFontSansSerifBig();
+        DXFont* name_font = h >= kBrandTall ? DXFont::getFontSansSerifHuge() : DXFont::getFontSansSerifBig();
         const S32 nx = mark.mRight + 12;
         const S32 room = mBrandRect.mRight - nx;
         const S32 name_h = name_font->getLineHeight();
@@ -1972,7 +1970,7 @@ void LLPanelLogin::drawCard()
         }
         else
         {
-            kvui::addText(text, name, name_font, nx, (mBrandRect.mTop + mBrandRect.mBottom) / 2, kCardText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            kvui::addText(text, name, name_font, nx, (mBrandRect.mTop + mBrandRect.mBottom) / 2, kCardText, DXFont::LEFT, DXFont::VCENTER);
         }
     }
 
@@ -2023,7 +2021,10 @@ void LLPanelLogin::drawCard()
             top = kvui::mix(top, white, 0.14f);
             foot = kvui::mix(foot, white, 0.14f);
         }
-        kvui::fillChamfer(mLoginRect, 6, top, foot);
+        if (!kvui::plate(mLoginRect, a, enabled, hover, down, false, false, true))
+        {
+            kvui::fillChamfer(mLoginRect, 6, top, foot);
+        }
         if (mLoginBtn->hasFocus())
         {
             cardFocusRing(mLoginRect, 7);
@@ -2044,8 +2045,11 @@ void LLPanelLogin::drawCard()
     {
         const bool hover = mSignBtn->getEnabled() && over(mSignRect);
         const LLColor4 fill = kvui::withAlpha(a, hover ? 0.24f : 0.10f);
-        kvui::fillChamfer(mSignRect, 6, fill, fill);
-        kvui::outlineChamfer(mSignRect, 6, kvui::withAlpha(a, hover ? 0.90f : 0.55f));
+        if (!kvui::plate(mSignRect, a, true, hover, false, false))
+        {
+            kvui::fillChamfer(mSignRect, 6, fill, fill);
+            kvui::outlineChamfer(mSignRect, 6, kvui::withAlpha(a, hover ? 0.90f : 0.55f));
+        }
         if (mSignBtn->hasFocus())
         {
             cardFocusRing(mSignRect, 7);
@@ -2060,7 +2064,7 @@ void LLPanelLogin::drawCard()
         dx_line_2d(f.mLeft, f.mTop - mWebHeaderH, f.mRight, f.mTop - mWebHeaderH, edge);
         dx_rect_2d(f, edge, false);
         kvui::fillCircle((F32)f.mLeft + 16.f, (F32)f.mTop - (F32)mWebHeaderH * 0.5f, 3.f, a);
-        kvui::addText(text, kvui::fitText(sm, mWebTitle, f.getWidth() - 40), sm, f.mLeft + 26, f.mTop - mWebHeaderH / 2, kCardDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        kvui::addText(text, kvui::fitText(sm, mWebTitle, f.getWidth() - 40), sm, f.mLeft + 26, f.mTop - mWebHeaderH / 2, kCardDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     kvui::flushText(text);
@@ -2090,7 +2094,7 @@ void LLPanelLogin::draw()
     // [S24] the backdrop is this panel's ground; on any frame it cannot be drawn the ground is plain black, as it was
     if (!KVLoginBackdrop::draw(width, height))
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(0, height, width, 0, LLColor4(0.f, 0.f, 0.f, 1.f), true);
     }
 

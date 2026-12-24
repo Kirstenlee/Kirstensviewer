@@ -32,8 +32,7 @@
 
 #include "llmaniptranslate.h"
 
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llagent.h"
 #include "llagentcamera.h"
@@ -44,12 +43,10 @@
 #include "llcylinder.h"
 #include "lldrawable.h"
 #include "llfloatertools.h"
-#include "llfontdx.h"
-#include "llglheaders.h"
+#include "DXFont.h"
 #include "llhudrender.h"
 #include "llresmgr.h"
 #include "llselectmgr.h"
-#include "llrendersphere.h"
 #include "llstatusbar.h"
 #include "lltoolmgr.h"
 #include "llviewercamera.h"
@@ -59,7 +56,6 @@
 #include "llvoavatarself.h"
 #include "llworld.h"
 #include "llui.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "lltrans.h"
@@ -182,7 +178,7 @@ void LLManipTranslate::restoreDX()
         return ;
     }
 
-    GLuint* d = new GLuint[rez*rez];
+    U32* d = new U32[rez*rez];
 
     while (rez >= 1)
     {
@@ -837,7 +833,7 @@ void LLManipTranslate::highlightManipulators(S32 x, S32 y)
         transform *= cfr;
         LLMatrix4 window_scale;
         F32 zoom_level = 2.f * gAgentCamera.mHUDCurZoom;
-        window_scale.initAll(LLVector3(zoom_level / LLViewerCamera::getInstance()->getAspect(), zoom_level, 0.f),
+        window_scale.initAll(LLVector3(zoom_level / gViewerWindow->getHUDAspect(), zoom_level, 0.f),
             LLQuaternion::DEFAULT,
             LLVector3::zero);
         transform *= window_scale;
@@ -981,7 +977,8 @@ void LLManipTranslate::highlightManipulators(S32 x, S32 y)
     LLVector2 manip_start_2d;
     LLVector2 manip_end_2d;
     LLVector2 manip_dir;
-    LLRect world_view_rect = gViewerWindow->getWorldViewRectScaled();
+    // [S24] HUD handles are placed in HUD space
+    LLRect world_view_rect = mObjectSelection->getSelectType() == SELECT_TYPE_HUD ? gViewerWindow->getHUDViewRectScaled() : gViewerWindow->getWorldViewRectScaled();
     F32 half_width = (F32)world_view_rect.getWidth() / 2.f;
     F32 half_height = (F32)world_view_rect.getHeight() / 2.f;
     LLVector2 mousePos((F32)x - half_width, (F32)y - half_height);
@@ -1077,7 +1074,7 @@ bool LLManipTranslate::handleMouseUp(S32 x, S32 y, MASK mask)
 
 void LLManipTranslate::render()
 {
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     if (mObjectSelection->getSelectType() == SELECT_TYPE_HUD)
     {
@@ -1089,7 +1086,6 @@ void LLManipTranslate::render()
         renderGuidelines();
     }
     {
-        //DXStateDisable gls_stencil(GL_STENCIL_TEST);
         renderTranslationHandles();
         renderSnapGuides();
     }
@@ -1108,7 +1104,7 @@ void LLManipTranslate::renderSnapGuides()
     F32 max_subdivisions = sGridMaxSubdivisionLevel;//(F32)gSavedSettings.getS32("GridSubdivision");
     F32 line_alpha = gSavedSettings.getF32("GridOpacity");
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXDepthTest gls_depth(true);
     DXStateDisable gls_cull(DX_CULL_FACE);
     LLVector3 translate_axis;
@@ -1280,7 +1276,7 @@ void LLManipTranslate::renderSnapGuides()
             LLColor4 line_color = setupSnapGuideRenderPass(pass);
             DXDepthTest gls_depth(pass != 1);
 
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             {
                 LLVector3 line_start = selection_center + (mSnapOffsetMeters * mSnapOffsetAxis) + (translate_axis * (guide_size_meters * 0.5f + offset_nearest_grid_unit));
                 LLVector3 line_end = selection_center + (mSnapOffsetMeters * mSnapOffsetAxis) - (translate_axis * (guide_size_meters * 0.5f + offset_nearest_grid_unit));
@@ -1354,7 +1350,7 @@ void LLManipTranslate::renderSnapGuides()
                 LLVector3 line_start = selection_center - mSnapOffsetAxis * mSnapOffsetMeters;
                 LLVector3 line_end = selection_center + mSnapOffsetAxis * mSnapOffsetMeters;
 
-                gDX.begin(LLRender::LINES);
+                gDX.begin(DXRender::LINES);
                 {
                     gDX.color4f(line_color.mV[VRED], line_color.mV[VGREEN], line_color.mV[VBLUE], line_color.mV[VALPHA]);
 
@@ -1364,7 +1360,7 @@ void LLManipTranslate::renderSnapGuides()
                 gDX.end();
 
                 // draw snap guide arrow
-                gDX.begin(LLRender::TRIANGLES);
+                gDX.begin(DXRender::TRIANGLES);
                 {
                     gDX.color4f(line_color.mV[VRED], line_color.mV[VGREEN], line_color.mV[VBLUE], line_color.mV[VALPHA]);
 
@@ -1463,15 +1459,15 @@ void LLManipTranslate::renderSnapGuides()
                 LLVector3 selection_center_start = getSavedPivotPoint();//LLSelectMgr::getInstance()->getSavedBBoxOfSelection().getCenterAgent();
 
                 LLVector3 help_text_pos = selection_center_start + (snap_offset_meters_up * 3.f * mSnapOffsetAxis);
-                const LLFontDX* big_fontp = LLFontDX::getFontSansSerif();
+                const DXFont* big_fontp = DXFont::getFontSansSerif();
 
                 std::string help_text = LLTrans::getString("manip_hint1");
                 LLColor4 help_text_color = LLColor4::white;
                 help_text_color.mV[VALPHA] = clamp_rescale(mHelpTextTimer.getElapsedTimeF32(), sHelpTextVisibleTime, sHelpTextVisibleTime + sHelpTextFadeTime, line_alpha, 0.f);
-                hud_render_utf8text(help_text, help_text_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
+                hud_render_utf8text(help_text, help_text_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
                 help_text = LLTrans::getString("manip_hint2");
                 help_text_pos -= LLViewerCamera::getInstance()->getUpAxis() * mSnapOffsetMeters * 0.2f;
-                hud_render_utf8text(help_text, help_text_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
+                hud_render_utf8text(help_text, help_text_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
             }
         }
     }
@@ -1518,7 +1514,7 @@ void LLManipTranslate::renderSnapGuides()
             break;
         }
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         highlightIntersection(normal, selection_center, grid_rotation, inner_color);
 
         gDX.pushMatrix();
@@ -1531,7 +1527,7 @@ void LLManipTranslate::renderSnapGuides()
         F32 sz = mGridSizeMeters;
         F32 tiles = sz;
 
-        gDX.matrixMode(LLRender::MM_TEXTURE);
+        gDX.matrixMode(DXRender::MM_TEXTURE);
         gDX.pushMatrix();
         usc = 1.0f/usc;
         vsc = 1.0f/vsc;
@@ -1555,30 +1551,29 @@ void LLManipTranslate::renderSnapGuides()
             DXDepthTest gls_depth(true, false);
 
             {
-                //DXStateDisable stencil(GL_STENCIL_TEST);
                 {
                     DXDepthTest gls_depth(true, false, DX_GREATER);
                     getGridTexName(); // side effect only - ensures restoreDX() has run
-                    gDX.getTexUnit(0)->bind(sDXGridTex, LLTexUnit::TAM_WRAP, LLTexUnit::TFO_TRILINEAR);
+                    gDX.getTexUnit(0)->bind(sDXGridTex, DXTexUnit::TAM_WRAP, DXTexUnit::TFO_TRILINEAR);
                     gDX.flush();
-                    gDX.blendFunc(LLRender::BF_ZERO, LLRender::BF_ONE_MINUS_SOURCE_ALPHA);
+                    gDX.blendFunc(DXRender::BF_ZERO, DXRender::BF_ONE_MINUS_SOURCE_ALPHA);
                     renderGrid(u,v,tiles,0.9f, 0.9f, 0.9f,a*0.15f);
                     gDX.flush();
-                    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+                    gDX.setSceneBlendType(DXRender::BT_ALPHA);
                 }
 
                 {
                     //draw black overlay
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                     renderGrid(u,v,tiles,0.0f, 0.0f, 0.0f,a*0.16f);
 
                     //draw grid top
                     getGridTexName(); // side effect only - ensures restoreDX() has run
-                    gDX.getTexUnit(0)->bind(sDXGridTex, LLTexUnit::TAM_WRAP, LLTexUnit::TFO_TRILINEAR);
+                    gDX.getTexUnit(0)->bind(sDXGridTex, DXTexUnit::TAM_WRAP, DXTexUnit::TFO_TRILINEAR);
                     renderGrid(u,v,tiles,1,1,1,a);
 
                     gDX.popMatrix();
-                    gDX.matrixMode(LLRender::MM_MODELVIEW);
+                    gDX.matrixMode(DXRender::MM_MODELVIEW);
                     gDX.popMatrix();
                 }
 
@@ -1618,7 +1613,7 @@ void LLManipTranslate::renderGrid(F32 x, F32 y, F32 size, F32 r, F32 g, F32 b, F
 
     for (F32 xx = -size-d; xx < size+d; xx += d)
     {
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         for (F32 yy = -size-d; yy < size+d; yy += d)
         {
             float dx, dy, da;
@@ -1766,7 +1761,7 @@ void LLManipTranslate::renderTranslationHandles()
     mGridSizeMeters = gSavedSettings.getF32("GridDrawSize");
     mConeSize = mArrowLengthMeters / 4.f;
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     {
         gDX.translatef(selection_center.mV[VX], selection_center.mV[VY], selection_center.mV[VZ]);
@@ -1792,7 +1787,7 @@ void LLManipTranslate::renderTranslationHandles()
         relative_camera_dir.normVec();
 
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             DXStateDisable cull_face(DX_CULL_FACE);
 
             LLColor4 color1;
@@ -1835,7 +1830,7 @@ void LLManipTranslate::renderTranslationHandles()
                     color1.setVec(0.f, 1.f, 0.f, 0.6f);
                     color2.setVec(0.f, 0.f, 1.f, 0.6f);
                 }
-                gDX.begin(LLRender::TRIANGLES);
+                gDX.begin(DXRender::TRIANGLES);
                 {
                     gDX.color4fv(color1.mV);
                     gDX.vertex3f(0.f, mPlaneManipOffsetMeters * (-PLANE_TICK_SIZE * 0.25f), mPlaneManipOffsetMeters * (-PLANE_TICK_SIZE * 0.25f));
@@ -1849,7 +1844,7 @@ void LLManipTranslate::renderTranslationHandles()
                 }
                 gDX.end();
 
-                gDX.begin(LLRender::LINES);
+                gDX.begin(DXRender::LINES);
                 {
                     gDX.color4f(0.f, 0.f, 0.f, 0.3f);
                     gDX.vertex3f(0.f, mPlaneManipOffsetMeters * -PLANE_TICK_SIZE * 0.25f,  mPlaneManipOffsetMeters * -PLANE_TICK_SIZE * 0.25f);
@@ -1888,7 +1883,7 @@ void LLManipTranslate::renderTranslationHandles()
                     color2.setVec(1.f, 0.f, 0.f, 0.6f);
                 }
 
-                gDX.begin(LLRender::TRIANGLES);
+                gDX.begin(DXRender::TRIANGLES);
                 {
                     gDX.color4fv(color1.mV);
                     gDX.vertex3f(mPlaneManipOffsetMeters * (PLANE_TICK_SIZE * 0.25f), 0.f, mPlaneManipOffsetMeters * (PLANE_TICK_SIZE * 0.25f));
@@ -1902,7 +1897,7 @@ void LLManipTranslate::renderTranslationHandles()
                 }
                 gDX.end();
 
-                gDX.begin(LLRender::LINES);
+                gDX.begin(DXRender::LINES);
                 {
                     gDX.color4f(0.f, 0.f, 0.f, 0.3f);
                     gDX.vertex3f(mPlaneManipOffsetMeters * -PLANE_TICK_SIZE * 0.25f,  0.f, mPlaneManipOffsetMeters * -PLANE_TICK_SIZE * 0.25f);
@@ -1965,7 +1960,7 @@ void LLManipTranslate::renderTranslationHandles()
                         color2.setVec(0.f, 0.8f, 0.f, 0.6f);
                     }
 
-                    gDX.begin(LLRender::TRIANGLES);
+                    gDX.begin(DXRender::TRIANGLES);
                     {
                         gDX.color4fv(color1.mV);
                         gDX.vertex3fv(v0.mV);
@@ -1979,7 +1974,7 @@ void LLManipTranslate::renderTranslationHandles()
                     }
                     gDX.end();
 
-                    gDX.begin(LLRender::LINES);
+                    gDX.begin(DXRender::LINES);
                     {
                         gDX.color4f(0.f, 0.f, 0.f, 0.3f);
                         LLVector3 v12 = (v1 + v2) * .5f;
@@ -2004,7 +1999,7 @@ void LLManipTranslate::renderTranslationHandles()
             }
         }
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
             // Since we draw handles with depth testing off, we need to draw them in the
             // proper depth order.
@@ -2078,7 +2073,7 @@ void LLManipTranslate::renderTranslationHandles()
 
 void LLManipTranslate::renderArrow(S32 which_arrow, S32 selected_arrow, F32 box_size, F32 arrow_size, F32 handle_size, bool reverse_direction)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXStateEnable gls_blend(DX_BLEND);
 
     for (S32 pass = 1; pass <= 2; pass++)
@@ -2110,7 +2105,7 @@ void LLManipTranslate::renderArrow(S32 which_arrow, S32 selected_arrow, F32 box_
         LLVector3 vec;
 
         {
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
                 vec.mV[index] = box_size;
                 gDX.vertex3f(vec.mV[0], vec.mV[1], vec.mV[2]);
 

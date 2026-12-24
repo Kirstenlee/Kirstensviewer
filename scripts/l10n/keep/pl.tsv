@@ -224,6 +224,7 @@ menu_viewer.xml	Me/S24 Engine	label	S24 Engine...
 menu_viewer.xml	World/Performance	label	S24 Tune-Up...
 menu_viewer.xml	World/TopBarMenu/TopBarColour/TopBarColourAuto	label	Auto
 menu_viewer.xml	World/TopBarMenu/TopBarColour/TopBarColourMagenta	label	Magenta
+menu_window_frame.xml	menu_outline/outline_gradient	label	Gradient
 notifications.xml	AddAutoReplaceList/form/SetName	text	OK
 notifications.xml	AddFriendWithMessage/form/Offer	text	OK
 notifications.xml	AdvancedLightingConfirm/okcancelbuttons	yestext	OK

@@ -32,14 +32,13 @@
 #include "llrect.h"
 #include "llcombobox.h"
 #include "llerror.h"
-#include "llgl.h"
 #include "llimagepng.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "DXRenderTarget.h"
 #include "lllocalcliprect.h"
 #include "lllayoutstack.h"
 #include "llmath.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llsdserialize.h"
 #include "lltooltip.h"
 #include "llbutton.h"
@@ -162,7 +161,7 @@ bool LLFastTimerView::handleRightMouseDown(S32 x, S32 y, MASK mask)
 
 BlockTimerStatHandle* LLFastTimerView::getLegendID(S32 y)
 {
-    const S32 TEXT_HEIGHT = (S32)LLFontDX::getFontMonospace()->getLineHeight();
+    const S32 TEXT_HEIGHT = (S32)DXFont::getFontMonospace()->getLineHeight();
     const S32 IMPROVED_TEXT_HEIGHT = TEXT_HEIGHT + 4; // Must match drawLegend spacing
     S32 idx = (mLegendRect.mTop - y) / IMPROVED_TEXT_HEIGHT;
 
@@ -233,7 +232,7 @@ bool LLFastTimerView::handleHover(S32 x, S32 y, MASK mask)
     if(mPauseHistory && mBarRect.pointInRect(x, y))
     {
         //const S32 bars_top = mBarRect.mTop;
-        const S32 bars_top = mBarRect.mTop - ((S32)LLFontDX::getFontMonospace()->getLineHeight() + 4);
+        const S32 bars_top = mBarRect.mTop - ((S32)DXFont::getFontMonospace()->getLineHeight() + 4);
 
         mHoverBarIndex = llmin((bars_top - y) / (mBarRect.getHeight() / (MAX_VISIBLE_HISTORY + 2)) - 1,
                                 (S32)mRecording.getNumRecordedPeriods() - 1,
@@ -405,7 +404,7 @@ void LLFastTimerView::draw()
     legend_panel->localRectToOtherView(legend_panel->getLocalRect(), &mLegendRect, this);
 
     // Draw the window background
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(getLocalRect(), LLColor4(0.f, 0.f, 0.f, 0.25f));
 
     drawHelp(getRect().getHeight() - MARGIN);
@@ -443,318 +442,6 @@ void LLFastTimerView::onOpen(const LLSD& key)
 void LLFastTimerView::onClose(bool app_quitting)
 {
     setVisible(false);
-}
-
-void saveChart(const std::string& label, const char* suffix, LLImageRaw* scratch)
-{
-    // disable use of glReadPixels which messes up nVidia nSight graphics debugging
-    if (!LLRender::sNsightDebugSupport)
-    {
-        LLImageDataSharedLock lock(scratch);
-
-        //read result back into raw image
-        glReadPixels(0, 0, 1024, 512, GL_RGB, GL_UNSIGNED_BYTE, scratch->getData());
-
-        //write results to disk
-        LLPointer<LLImagePNG> result = new LLImagePNG();
-        result->encode(scratch, 0.f);
-
-        std::string ext = result->getExtension();
-        std::string filename = llformat("%s_%s.%s", label.c_str(), suffix, ext.c_str());
-
-        std::string out_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, filename);
-        result->save(out_file);
-    }
-}
-
-//static
-void LLFastTimerView::exportCharts(const std::string& base, const std::string& target)
-{
-    //allocate render target for drawing charts
-    DXRenderTarget buffer;
-    buffer.allocate(1024,512, DXGI_FORMAT_R8G8B8A8_UNORM);
-
-
-    LLSD cur;
-
-    LLSD base_data;
-
-    { //read base log into memory
-        S32 i = 0;
-        llifstream is(base.c_str());
-        while (!is.eof() && LLSDParser::PARSE_FAILURE != LLSDSerialize::fromXML(cur, is))
-        {
-            base_data[i++] = cur;
-        }
-        is.close();
-    }
-
-    LLSD cur_data;
-    std::set<std::string> chart_names;
-
-    { //read current log into memory
-        S32 i = 0;
-        llifstream is(target.c_str());
-        while (!is.eof() && LLSDParser::PARSE_FAILURE != LLSDSerialize::fromXML(cur, is))
-        {
-            cur_data[i++] = cur;
-
-            for (LLSD::map_iterator iter = cur.beginMap(); iter != cur.endMap(); ++iter)
-            {
-                std::string label = iter->first;
-                chart_names.insert(label);
-            }
-        }
-        is.close();
-    }
-
-    //allocate raw scratch space
-    LLPointer<LLImageRaw> scratch = new LLImageRaw(1024, 512, 3);
-
-    gDX.pushMatrix();
-    gDX.loadIdentity();
-    gDX.matrixMode(LLRender::MM_PROJECTION);
-    gDX.loadIdentity();
-    gDX.ortho(-0.05f, 1.05f, -0.05f, 1.05f, -1.0f, 1.0f);
-
-    //render charts
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-
-    buffer.bindTarget();
-
-    for (std::set<std::string>::iterator iter = chart_names.begin(); iter != chart_names.end(); ++iter)
-    {
-        std::string label = *iter;
-
-        LLSD::Real max_time = 0.0;
-        LLSD::Integer max_calls = 0;
-        LLSD::Real max_execution = 0.0;
-
-        std::vector<LLSD::Real> cur_execution;
-        std::vector<LLSD::Real> cur_times;
-        std::vector<LLSD::Integer> cur_calls;
-
-        std::vector<LLSD::Real> base_execution;
-        std::vector<LLSD::Real> base_times;
-        std::vector<LLSD::Integer> base_calls;
-
-        for (U32 i = 0; i < cur_data.size(); ++i)
-        {
-            LLSD::Real time = cur_data[i][label]["Time"].asReal();
-            LLSD::Integer calls = cur_data[i][label]["Calls"].asInteger();
-
-            LLSD::Real execution = 0.0;
-            if (calls > 0)
-            {
-                execution = time/calls;
-                cur_execution.push_back(execution);
-                cur_times.push_back(time);
-            }
-
-            cur_calls.push_back(calls);
-        }
-
-        for (U32 i = 0; i < base_data.size(); ++i)
-        {
-            LLSD::Real time = base_data[i][label]["Time"].asReal();
-            LLSD::Integer calls = base_data[i][label]["Calls"].asInteger();
-
-            LLSD::Real execution = 0.0;
-            if (calls > 0)
-            {
-                execution = time/calls;
-                base_execution.push_back(execution);
-                base_times.push_back(time);
-            }
-
-            base_calls.push_back(calls);
-        }
-
-        std::sort(base_calls.begin(), base_calls.end());
-        std::sort(base_times.begin(), base_times.end());
-        std::sort(base_execution.begin(), base_execution.end());
-
-        std::sort(cur_calls.begin(), cur_calls.end());
-        std::sort(cur_times.begin(), cur_times.end());
-        std::sort(cur_execution.begin(), cur_execution.end());
-
-        //remove outliers
-        const U32 OUTLIER_CUTOFF = 512;
-        if (base_times.size() > OUTLIER_CUTOFF)
-        {
-            ll_remove_outliers(base_times, 1.f);
-        }
-
-        if (base_execution.size() > OUTLIER_CUTOFF)
-        {
-            ll_remove_outliers(base_execution, 1.f);
-        }
-
-        if (cur_times.size() > OUTLIER_CUTOFF)
-        {
-            ll_remove_outliers(cur_times, 1.f);
-        }
-
-        if (cur_execution.size() > OUTLIER_CUTOFF)
-        {
-            ll_remove_outliers(cur_execution, 1.f);
-        }
-
-
-        max_time = llmax(base_times.empty() ? 0.0 : *base_times.rbegin(), cur_times.empty() ? 0.0 : *cur_times.rbegin());
-        max_calls = llmax(base_calls.empty() ? 0 : *base_calls.rbegin(), cur_calls.empty() ? 0 : *cur_calls.rbegin());
-        max_execution = llmax(base_execution.empty() ? 0.0 : *base_execution.rbegin(), cur_execution.empty() ? 0.0 : *cur_execution.rbegin());
-
-
-        LLVector3 last_p;
-
-        //====================================
-        // basic
-        //====================================
-        buffer.clear();
-
-        last_p.clear();
-
-        DXStateDisable cull(DX_CULL_FACE);
-
-        LLVector3 base_col(0, 0.7f, 0.f);
-        LLVector3 cur_col(1.f, 0.f, 0.f);
-
-        gDX.setSceneBlendType(LLRender::BT_ADD);
-
-        gDX.color3fv(base_col.mV);
-        for (U32 i = 0; i < base_times.size(); ++i)
-        {
-            gDX.begin(LLRender::TRIANGLE_STRIP);
-            gDX.vertex3fv(last_p.mV);
-            gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-            last_p.set((F32)i/(F32) base_times.size(), (F32)(base_times[i]/max_time), 0.f);
-            gDX.vertex3fv(last_p.mV);
-            gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-            gDX.end();
-        }
-
-        gDX.flush();
-
-
-        last_p.clear();
-        {
-            DXStateEnable blend(DX_BLEND);
-
-            gDX.color3fv(cur_col.mV);
-            for (U32 i = 0; i < cur_times.size(); ++i)
-            {
-                gDX.begin(LLRender::TRIANGLE_STRIP);
-                gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-                gDX.vertex3fv(last_p.mV);
-                last_p.set((F32) i / (F32) cur_times.size(), (F32)(cur_times[i]/max_time), 0.f);
-                gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-                gDX.vertex3fv(last_p.mV);
-                gDX.end();
-            }
-
-            gDX.flush();
-        }
-
-        saveChart(label, "time", scratch);
-
-        //======================================
-        // calls
-        //======================================
-        buffer.clear();
-
-        last_p.clear();
-
-        gDX.color3fv(base_col.mV);
-        for (U32 i = 0; i < base_calls.size(); ++i)
-        {
-            gDX.begin(LLRender::TRIANGLE_STRIP);
-            gDX.vertex3fv(last_p.mV);
-            gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-            last_p.set((F32) i / (F32) base_calls.size(), (F32)base_calls[i]/max_calls, 0.f);
-            gDX.vertex3fv(last_p.mV);
-            gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-            gDX.end();
-        }
-
-        gDX.flush();
-
-        {
-            DXStateEnable blend(DX_BLEND);
-            gDX.color3fv(cur_col.mV);
-            last_p.clear();
-
-            for (U32 i = 0; i < cur_calls.size(); ++i)
-            {
-                gDX.begin(LLRender::TRIANGLE_STRIP);
-                gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-                gDX.vertex3fv(last_p.mV);
-                last_p.set((F32) i / (F32) cur_calls.size(), (F32) cur_calls[i]/max_calls, 0.f);
-                gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-                gDX.vertex3fv(last_p.mV);
-                gDX.end();
-
-            }
-
-            gDX.flush();
-        }
-
-        saveChart(label, "calls", scratch);
-
-        //======================================
-        // execution
-        //======================================
-        buffer.clear();
-
-        gDX.color3fv(base_col.mV);
-        U32 count = 0;
-        U32 total_count = static_cast<U32>(base_execution.size());
-
-        last_p.clear();
-
-        for (std::vector<LLSD::Real>::iterator iter = base_execution.begin(); iter != base_execution.end(); ++iter)
-        {
-            gDX.begin(LLRender::TRIANGLE_STRIP);
-            gDX.vertex3fv(last_p.mV);
-            gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-            last_p.set((F32)count/(F32)total_count, (F32)(*iter/max_execution), 0.f);
-            gDX.vertex3fv(last_p.mV);
-            gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-            gDX.end();
-            count++;
-        }
-
-        last_p.clear();
-
-        {
-            DXStateEnable blend(DX_BLEND);
-            gDX.color3fv(cur_col.mV);
-            count = 0;
-            total_count = static_cast<U32>(cur_execution.size());
-
-            for (std::vector<LLSD::Real>::iterator iter = cur_execution.begin(); iter != cur_execution.end(); ++iter)
-            {
-                gDX.begin(LLRender::TRIANGLE_STRIP);
-                gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-                gDX.vertex3fv(last_p.mV);
-                last_p.set((F32)count/(F32)total_count, (F32)(*iter/max_execution), 0.f);
-                gDX.vertex3f(last_p.mV[0], 0.f, 0.f);
-                gDX.vertex3fv(last_p.mV);
-                gDX.end();
-                count++;
-            }
-
-            gDX.flush();
-        }
-
-        saveChart(label, "execution", scratch);
-    }
-
-    buffer.flush();
-
-    gDX.popMatrix();
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
-    gDX.popMatrix();
 }
 
 //static
@@ -907,8 +594,6 @@ void LLFastTimerView::doAnalysisDefault(std::string baseline, std::string target
             base[label]["Samples"].asInteger());
     }
 
-    exportCharts(baseline, target);
-
     os.flush();
     os.close();
 }
@@ -1011,7 +696,7 @@ void LLFastTimerView::printLineStats()
 void LLFastTimerView::drawLineGraph()
 {
     //draw line graph history
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     LLLocalClipRect clip(mGraphRect);
 
     //normalize based on last frame's maximum
@@ -1039,7 +724,7 @@ void LLFastTimerView::drawLineGraph()
 
             gDX.color4f(0.5f,0.5f,0.5f,1);
 
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             gDX.vertex2i((S32)bar, mGraphRect.mBottom);
             gDX.vertex2i((S32)bar, mGraphRect.mTop);
             gDX.end();
@@ -1072,7 +757,7 @@ void LLFastTimerView::drawLineGraph()
         }
 
         gDX.color4f(col[0], col[1], col[2], alpha);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         F32 call_scale_factor = (F32)mGraphRect.getHeight() / (F32)max_calls;
         F32 time_scale_factor = (F32)mGraphRect.getHeight() / max_time.value();
         F32 hz_scale_factor = (F32) mGraphRect.getHeight() / (1.f / max_time.value());
@@ -1141,12 +826,12 @@ void LLFastTimerView::drawLineGraph()
         S32 x = (mGraphRect.mRight + mGraphRect.mLeft)/2;
         S32 y = mGraphRect.mBottom + 8;
 
-        LLFontDX::getFontMonospace()->renderUTF8(
+        DXFont::getFontMonospace()->renderUTF8(
             mHoverID->getName(),
             0,
             x, y,
             LLColor4::white,
-            LLFontDX::LEFT, LLFontDX::BOTTOM);
+            DXFont::LEFT, DXFont::BOTTOM);
     }
 
     //display y-axis range
@@ -1164,11 +849,11 @@ void LLFastTimerView::drawLineGraph()
         break;
     }
 
-    LLFontDX* font = LLFontDX::getFontMonospace();
+    DXFont* font = DXFont::getFontMonospace();
     S32 x = mGraphRect.mRight - font->getWidth(axis_label)-5;
     S32 y = mGraphRect.mTop - font->getLineHeight();;
 
-    font->renderUTF8(axis_label, 0, x, y, LLColor4::white, LLFontDX::LEFT, LLFontDX::TOP);
+    font->renderUTF8(axis_label, 0, x, y, LLColor4::white, DXFont::LEFT, DXFont::TOP);
 }
 
 void LLFastTimerView::drawLegend()
@@ -1176,9 +861,9 @@ void LLFastTimerView::drawLegend()
     S32 dx;
     S32 x = mLegendRect.mLeft;
     S32 y = mLegendRect.mTop;
-    const S32 TEXT_HEIGHT = (S32)LLFontDX::getFontMonospace()->getLineHeight();
+    const S32 TEXT_HEIGHT = (S32)DXFont::getFontMonospace()->getLineHeight();
     const S32 IMPROVED_TEXT_HEIGHT = TEXT_HEIGHT + 4;
-    const LLFontDX* font = LLFontDX::getFontSansSerif();
+    const DXFont* font = DXFont::getFontSansSerif();
 
     {
         LLLocalClipRect clip(mLegendRect);
@@ -1307,8 +992,8 @@ void LLFastTimerView::drawLegend()
             font->renderUTF8(timer_label, 0,
                 x, y,
                 color,
-                LLFontDX::LEFT, LLFontDX::TOP,
-                is_child_of_hover_item ? LLFontDX::BOLD : LLFontDX::NORMAL);
+                DXFont::LEFT, DXFont::TOP,
+                is_child_of_hover_item ? DXFont::BOLD : DXFont::NORMAL);
 
             y -= IMPROVED_TEXT_HEIGHT;
 
@@ -1357,13 +1042,13 @@ void LLFastTimerView::generateUniqueColors()
 void LLFastTimerView::drawHelp( S32 y )
 {
     // Draw some help
-    const S32 texth = (S32)LLFontDX::getFontMonospace()->getLineHeight();
+    const S32 texth = (S32)DXFont::getFontMonospace()->getLineHeight();
 
     y -= (texth + 2);
     y -= (texth + 2);
 
-    LLFontDX::getFontMonospace()->renderUTF8(std::string("[Right-Click log selected]"),
-        0, MARGIN, y, LLColor4::white, LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->renderUTF8(std::string("[Right-Click log selected]"),
+        0, MARGIN, y, LLColor4::white, DXFont::LEFT, DXFont::TOP);
 }
 
 void LLFastTimerView::drawTicks()
@@ -1376,24 +1061,24 @@ void LLFastTimerView::drawTicks()
         S32 barw = mBarRect.getWidth();
 
         tick_label = llformat("%.1f ms |", (F32)ms.value()*.25f);
-        x = mBarRect.mLeft + barw/4 - LLFontDX::getFontMonospace()->getWidth(tick_label);
-        LLFontDX::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
-            LLFontDX::LEFT, LLFontDX::TOP);
+        x = mBarRect.mLeft + barw/4 - DXFont::getFontMonospace()->getWidth(tick_label);
+        DXFont::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
+            DXFont::LEFT, DXFont::TOP);
 
         tick_label = llformat("%.1f ms |", (F32)ms.value()*.50f);
-        x = mBarRect.mLeft + barw/2 - LLFontDX::getFontMonospace()->getWidth(tick_label);
-        LLFontDX::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
-            LLFontDX::LEFT, LLFontDX::TOP);
+        x = mBarRect.mLeft + barw/2 - DXFont::getFontMonospace()->getWidth(tick_label);
+        DXFont::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
+            DXFont::LEFT, DXFont::TOP);
 
         tick_label = llformat("%.1f ms |", (F32)ms.value()*.75f);
-        x = mBarRect.mLeft + (barw*3)/4 - LLFontDX::getFontMonospace()->getWidth(tick_label);
-        LLFontDX::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
-            LLFontDX::LEFT, LLFontDX::TOP);
+        x = mBarRect.mLeft + (barw*3)/4 - DXFont::getFontMonospace()->getWidth(tick_label);
+        DXFont::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
+            DXFont::LEFT, DXFont::TOP);
 
         tick_label = llformat( "%d ms |", (U32)ms.value());
-        x = mBarRect.mLeft + barw - LLFontDX::getFontMonospace()->getWidth(tick_label);
-        LLFontDX::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
-            LLFontDX::LEFT, LLFontDX::TOP);
+        x = mBarRect.mLeft + barw - DXFont::getFontMonospace()->getWidth(tick_label);
+        DXFont::getFontMonospace()->renderUTF8(tick_label, 0, x, mBarRect.mTop, LLColor4::white,
+            DXFont::LEFT, DXFont::TOP);
     }
 }
 
@@ -1401,7 +1086,7 @@ void LLFastTimerView::drawBorders( S32 y, const S32 x_start, S32 bar_height, S32
 {
     // Draw borders
     {
-        S32 by = y + 6 + (S32)LLFontDX::getFontMonospace()->getLineHeight();
+        S32 by = y + 6 + (S32)DXFont::getFontMonospace()->getLineHeight();
 
         //heading
         dx_rect_2d(x_start-5, by, getRect().getWidth()-5, y+5, LLColor4::grey, false);
@@ -1466,12 +1151,12 @@ void LLFastTimerView::drawBars()
     if (mTotalTimeDisplay <= (F32Seconds)0.0) return;
 
     drawTicks();
-    const S32 bars_top = mBarRect.mTop - ((S32)LLFontDX::getFontMonospace()->getLineHeight() + 4);
+    const S32 bars_top = mBarRect.mTop - ((S32)DXFont::getFontMonospace()->getLineHeight() + 4);
     drawBorders(bars_top, mBarRect.mLeft, bar_height, vpad);
 
     // Draw bars for each history entry
     // Special: 0 = show running average
-    LLPointer<LLUIImage> bar_image = LLUI::getUIImage("Rounded_Square");
+    LLPointer<DXUIImage> bar_image = LLUI::getUIImage("Rounded_Square");
 
     const S32 image_width = bar_image->getTextureWidth();
     const S32 image_height = bar_image->getTextureHeight();
@@ -1530,7 +1215,7 @@ void LLFastTimerView::drawBars()
         }
 
     }
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 }
 
 F32Seconds LLFastTimerView::updateTimerBarWidths(LLTrace::BlockTimerStatHandle* time_block, TimerBarRow& row, S32 history_index, U32& bar_index)

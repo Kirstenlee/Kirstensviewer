@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Image Preview"><combo_box name="clothing_type_combo" label="Kledingtype"><item name="Skirt" label="Rok" /><item name="Hair" label="Haar" /><item name="Image" label="Afbeelding" /><item name="FemaleHead" label="Vrouwenhoofd" /><item name="FemaleUpperBody" label="Vrouw bovenlichaam" /><item name="FemaleLowerBody" label="Vrouw onderlichaam" /><item name="MaleHead" label="Mannenhoofd" /><item name="MaleUpperBody" label="Man bovenlichaam" /><item name="MaleLowerBody" label="Man onderlichaam" /><item name="SculptedPrim" label="Gesculpte prim" /></combo_box><button name="cancel_btn" label="Annuleer" /><text name="name_label">Naam:</text><text name="description_label">Beschrijving:</text><button name="ok_btn" label="Upload (L$[AMOUNT])" /><text name="preview_label">Afbeelding bekijken als:</text><text name="bad_image_text">
+Kan de afbeelding niet lezen.
+
+Probeer de afbeelding als 24-bits Targa (.tga) op te slaan.
+</text><check_box name="lossless_check" label="Lossless (128 x 128 of kleiner)" /></floater>

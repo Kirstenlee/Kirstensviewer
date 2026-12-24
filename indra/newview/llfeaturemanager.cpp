@@ -35,7 +35,6 @@
 #include "lldir.h"
 
 #include "llsys.h"
-#include "llgl.h"
 
 #include "llappviewer.h"
 #include "dxpipeline.h"
@@ -256,7 +255,6 @@ bool LLFeatureManager::loadFeatureTables()
 	mSkippedFeatures.insert("RenderAnisotropicLevel");
 	mSkippedFeatures.insert("RenderGamma");
 	mSkippedFeatures.insert("RenderVBOEnable");
-	mSkippedFeatures.insert("RenderFogRatio");
 
 	// first table is install with app
 	std::string app_path = gDirUtilp->getAppRODataDir();
@@ -386,7 +384,7 @@ F32 logExceptionBenchmark()
 	__except (msc_exception_filter(GetExceptionCode(), GetExceptionInformation()))
 	{
 		// HACK - ensure that profiling is disabled
-		LLHLSLShader::finishProfile();
+		DXShaderProgram::finishProfile();
 
 		// convert to C++ styled exception
 		char integer_string[32];
@@ -559,7 +557,6 @@ void LLFeatureManager::applyFeatures(bool skipFeatures)
 void LLFeatureManager::setGraphicsLevel(U32 level, bool skipFeatures)
 {
 	LLViewerShaderMgr::sSkipReload = true;
-	flush_glerror(); // Whatever may have already happened (e.g., to cause us to change), don't let confuse it with new initializations.
 	applyBaseMasks();
 
 	// if we're passed an invalid level, default to "Low"

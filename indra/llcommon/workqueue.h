@@ -25,12 +25,19 @@
 namespace LL
 {
 
-/*****************************************************************************
-*   WorkQueueBase: API for WorkQueue and WorkSchedule
-*****************************************************************************/
-    /**
-     * A typical WorkQueue has a string name that can be used to find it.
-     */
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// workqueue: named queues that pass work between threads.
+//
+//   [LL]   Linden logic or structure retained
+//   [S24]  written by S24
+//
+// Sections: QUEUE BASE, WORK QUEUE, WORK SCHEDULE, REPLIES
+
+// +-------------------------------------------------------------------------+
+// | QUEUE BASE                                                              |
+// +-------------------------------------------------------------------------+
     class WorkQueueBase: public LLInstanceTracker<WorkQueueBase, std::string>
     {
     private:
@@ -42,160 +49,62 @@ namespace LL
         // for runFor()
         using TimePoint = std::chrono::steady_clock::time_point;
 
-        struct Error: public LLException
-        {
-            Error(const std::string& what): LLException(what) {}
-        };
-
-        /**
-         * You may omit the WorkQueueBase name, in which case a unique name is
-         * synthesized; for practical purposes that makes it anonymous.
-         */
+        // [LL] An empty name makes a unique one. Close the queue to release its workers.
         WorkQueueBase(const std::string& name, bool auto_shutdown);
 
         virtual ~WorkQueueBase();
 
-        /**
-         * Since the point of WorkQueue is to pass work to some other worker
-         * thread(s) asynchronously, it's important that it continue to exist
-         * until the worker thread(s) have drained it. To communicate that
-         * it's time for them to quit, close() the queue.
-         */
         virtual void close() = 0;
 
-        /**
-         * WorkQueue supports multiple producers and multiple consumers. In
-         * the general case it's misleading to test size(), since any other
-         * thread might change it the nanosecond the lock is released. On that
-         * basis, some might argue against publishing a size() method at all.
-         *
-         * But there are two specific cases in which a test based on size()
-         * might be reasonable:
-         *
-         * * If you're the only producer, noticing that size() == 0 is
-         *   meaningful.
-         * * If you're the only consumer, noticing that size() > 0 is
-         *   meaningful.
-         */
+        // [LL] size() is only meaningful to a sole producer (== 0) or consumer (> 0).
         virtual size_t size() = 0;
-        /// producer end: are we prevented from pushing any additional items?
         virtual bool isClosed() = 0;
-        /// consumer end: are we done, is the queue entirely drained?
         virtual bool done() = 0;
 
-        /*---------------------- fire and forget API -----------------------*/
-
-        /**
-         * post work, unless the queue is closed before we can post
-         */
+        // [LL] post() waits for room, tryPost() does not; both fail once closed.
         virtual bool post(const Work&) = 0;
-
-        /**
-         * post work, unless the queue is full
-         */
         virtual bool tryPost(const Work&) = 0;
 
-        /**
-         * Post work to another WorkQueue, which may or may not still exist
-         * and be open. Support any post() overload. Return true if we were
-         * able to post.
-         */
+        // [LL] post() to a queue that may no longer exist.
         template <typename... ARGS>
         static bool postMaybe(weak_t target, ARGS&&... args);
 
-        /*------------------------- handshake API --------------------------*/
-
-        /**
-         * Post work to another WorkQueue, requesting a specific callback to
-         * be run on this WorkQueue on completion. Optional final argument is
-         * TimePoint for WorkSchedule.
-         *
-         * Returns true if able to post, false if the other WorkQueue is
-         * inaccessible.
-         */
+        // [LL] Run callable on target and callback back here. False if target is gone.
         template <typename CALLABLE, typename FOLLOWUP, typename... ARGS>
         bool postTo(weak_t target, CALLABLE&& callable, FOLLOWUP&& callback,
                     ARGS&&... args);
 
-        /**
-         * Post work to another WorkQueue, blocking the calling coroutine
-         * until then, returning the result to caller on completion. Optional
-         * final argument is TimePoint for WorkSchedule.
-         *
-         * In general, we assume that each thread's default coroutine is busy
-         * servicing its WorkQueue or whatever. To try to prevent mistakes, we
-         * forbid calling waitForResult() from a thread's default coroutine.
-         */
-        template <typename CALLABLE, typename... ARGS>
-        auto waitForResult(CALLABLE&& callable, ARGS&&... args);
-
-        /*--------------------------- worker API ---------------------------*/
-
-        /**
-         * runUntilClose() pulls TimedWork items off this WorkQueue until the
-         * queue is closed, at which point it returns. This would be the
-         * typical entry point for a simple worker thread.
-         */
+        // [LL] Worker loop: returns once closed and drained.
         void runUntilClose();
 
-        /**
-         * runPending() runs all TimedWork items that are ready to run. It
-         * returns true if the queue remains open, false if the queue has been
-         * closed. This could be used by a thread whose primary purpose is to
-         * serve the queue, but also wants to do other things with its idle time.
-         */
+        // [LL] Run ready work. True while work may still arrive; false once done().
         bool runPending();
 
-        /**
-         * runOne() runs at most one ready TimedWork item -- zero if none are
-         * ready. It returns true if the queue remains open, false if the
-         * queue has been closed.
-         */
-        bool runOne();
-
-        /**
-         * runFor() runs a subset of ready TimedWork items, until the
-         * timeslice has been exceeded. It returns true if the queue remains
-         * open, false if the queue has been closed. This could be used by a
-         * busy main thread to lend a bounded few CPU cycles to this WorkQueue
-         * without risking the WorkQueue blowing out the length of any one
-         * frame.
-         */
+        // [LL] runPending() bounded by a timeslice or deadline; same return value.
         template <typename Rep, typename Period>
         bool runFor(const std::chrono::duration<Rep, Period>& timeslice)
         {
             return runUntil(TimePoint::clock::now() + timeslice);
         }
 
-        /**
-         * runUntil() is just like runFor(), only with a specific end time
-         * instead of a timeslice duration.
-         */
         bool runUntil(const TimePoint& until);
 
     protected:
+        // [LL] postTo() helpers.
         template <typename CALLABLE, typename FOLLOWUP>
         static auto makeReplyLambda(CALLABLE&& callable, FOLLOWUP&& callback);
-        /// general case: arbitrary C++ return type
         template <typename CALLABLE, typename FOLLOWUP, typename RETURNTYPE>
         struct MakeReplyLambda;
-        /// specialize for CALLABLE returning void
         template <typename CALLABLE, typename FOLLOWUP>
         struct MakeReplyLambda<CALLABLE, FOLLOWUP, void>;
 
-        /// general case: arbitrary C++ return type
-        template <typename CALLABLE, typename RETURNTYPE>
-        struct WaitForResult;
-        /// specialize for CALLABLE returning void
-        template <typename CALLABLE>
-        struct WaitForResult<CALLABLE, void>;
-
-        static void checkCoroutine(const std::string& method);
+        // [LL] Shared by the subclasses.
         static void error(const std::string& msg);
         static std::string makeName(const std::string& name);
         void callWork(const Work& work);
 
     private:
+        // [LL] Blocking and non blocking pop.
         virtual Work pop_() = 0;
         virtual bool tryPop_(Work&) = 0;
 
@@ -203,73 +112,30 @@ namespace LL
         std::string mListenerName;
     };
 
-/*****************************************************************************
-*   WorkQueue: no timestamped task support
-*****************************************************************************/
+// +-------------------------------------------------------------------------+
+// | WORK QUEUE                                                              |
+// +-------------------------------------------------------------------------+
     class WorkQueue: public LLInstanceTrackerSubclass<WorkQueue, WorkQueueBase>
     {
     private:
         using super = LLInstanceTrackerSubclass<WorkQueue, WorkQueueBase>;
 
     public:
-        /**
-         * You may omit the WorkQueue name, in which case a unique name is
-         * synthesized; for practical purposes that makes it anonymous.
-         */
+        // [LL] Bounded queue; see WorkQueueBase for the API.
         WorkQueue(const std::string& name = std::string(), size_t capacity=1024, bool auto_shutdown = true);
 
-        /**
-         * Since the point of WorkQueue is to pass work to some other worker
-         * thread(s) asynchronously, it's important that it continue to exist
-         * until the worker thread(s) have drained it. To communicate that
-         * it's time for them to quit, close() the queue.
-         */
         void close() override;
-
-        /**
-         * WorkQueue supports multiple producers and multiple consumers. In
-         * the general case it's misleading to test size(), since any other
-         * thread might change it the nanosecond the lock is released. On that
-         * basis, some might argue against publishing a size() method at all.
-         *
-         * But there are two specific cases in which a test based on size()
-         * might be reasonable:
-         *
-         * * If you're the only producer, noticing that size() == 0 is
-         *   meaningful.
-         * * If you're the only consumer, noticing that size() > 0 is
-         *   meaningful.
-         */
         size_t size() override;
-        /// producer end: are we prevented from pushing any additional items?
         bool isClosed() override;
-        /// consumer end: are we done, is the queue entirely drained?
         bool done() override;
-
-        /*---------------------- fire and forget API -----------------------*/
-
-        /**
-         * post work, unless the queue is closed before we can post
-         */
         bool post(const Work&) override;
-
-        /**
-         * post work, unless the queue is full
-         */
         bool tryPost(const Work&) override;
 
-        /**
-         * S24 : post work, waiting up to 'timeout' for the queue lock or for room.
-         * @return false if the queue is closed or the wait timed out
-         */
+        // [S24] Wait up to 'timeout' for room. False if closed or timed out.
         bool tryPostFor(const Work&, std::chrono::milliseconds timeout);
 
-        /**
-         * S24 : post work to the well-known "mainloop" queue, waiting at most a few
-         * milliseconds, so a secondary thread (e.g. a websocket I/O thread) is never
-         * held up by the main thread. A busy queue lock does not read as shutdown.
-         * @return false if the main loop queue is gone, closed or stayed busy/full
-         */
+        // [S24] Post to "mainloop" waiting at most a few milliseconds, so an I/O thread
+        // is never held by the main thread. False if gone, closed or still full.
         static bool postToMainLoop(const Work& work);
 
     private:
@@ -280,9 +146,9 @@ namespace LL
         bool tryPop_(Work&) override;
     };
 
-/*****************************************************************************
-*   WorkSchedule: add support for timestamped tasks
-*****************************************************************************/
+// +-------------------------------------------------------------------------+
+// | WORK SCHEDULE                                                           |
+// +-------------------------------------------------------------------------+
     class WorkSchedule: public LLInstanceTrackerSubclass<WorkSchedule, WorkQueueBase>
     {
     private:
@@ -296,71 +162,20 @@ namespace LL
         using TimePoint = Queue::TimePoint;
         using TimedWork = Queue::TimeTuple;
 
-        /**
-         * You may omit the WorkSchedule name, in which case a unique name is
-         * synthesized; for practical purposes that makes it anonymous.
-         */
+        // [LL] As WorkQueue, with an optional due time per item.
         WorkSchedule(const std::string& name = std::string(), size_t capacity=1024, bool auto_shutdown = true);
 
-        /**
-         * Since the point of WorkSchedule is to pass work to some other worker
-         * thread(s) asynchronously, it's important that the WorkSchedule continue
-         * to exist until the worker thread(s) have drained it. To communicate
-         * that it's time for them to quit, close() the queue.
-         */
         void close() override;
-
-        /**
-         * WorkSchedule supports multiple producers and multiple consumers. In
-         * the general case it's misleading to test size(), since any other
-         * thread might change it the nanosecond the lock is released. On that
-         * basis, some might argue against publishing a size() method at all.
-         *
-         * But there are two specific cases in which a test based on size()
-         * might be reasonable:
-         *
-         * * If you're the only producer, noticing that size() == 0 is
-         *   meaningful.
-         * * If you're the only consumer, noticing that size() > 0 is
-         *   meaningful.
-         */
         size_t size() override;
-        /// producer end: are we prevented from pushing any additional items?
         bool isClosed() override;
-        /// consumer end: are we done, is the queue entirely drained?
         bool done() override;
-
-        /*---------------------- fire and forget API -----------------------*/
-
-        /**
-         * post work, unless the queue is closed before we can post
-         */
         bool post(const Work& callable) override;
-
-        /**
-         * post work for a particular time, unless the queue is closed before
-         * we can post
-         */
         bool post(const Work& callable, const TimePoint& time);
-
-        /**
-         * post work, unless the queue is full
-         */
         bool tryPost(const Work& callable) override;
-
-        /**
-         * post work for a particular time, unless the queue is full
-         */
         bool tryPost(const Work& callable, const TimePoint& time);
 
-        /**
-         * Launch a callable returning bool that will trigger repeatedly at
-         * specified interval, until the callable returns false.
-         *
-         * If you need to signal that callable from outside, DO NOT bind a
-         * reference to a simple bool! That's not thread-safe. Instead, bind
-         * an LLCond variant, e.g. LLOneShotCond or LLBoolCond.
-         */
+        // [LL] Repeat callable every interval until it returns false. Signal it with a
+        // thread safe condition (LLOneShotCond, LLBoolCond), not a bool reference.
         template <typename Rep, typename Period, typename CALLABLE>
         bool postEvery(const std::chrono::duration<Rep, Period>& interval,
                        CALLABLE&& callable);
@@ -372,15 +187,8 @@ namespace LL
         bool tryPop_(Work&) override;
     };
 
-    /**
-     * BackJack is, in effect, a hand-rolled lambda, binding a WorkSchedule, a
-     * CALLABLE that returns bool, a TimePoint and an interval at which to
-     * relaunch it. As long as the callable continues returning true, BackJack
-     * keeps resubmitting it to the target WorkQueue.
-     */
-    // Why is BackJack a class and not a lambda? Because, unlike a lambda, a
-    // class method gets its own 'this' pointer -- which we need to resubmit
-    // the whole BackJack callable.
+    // [LL] A callable returning bool that reposts itself while it returns true. A class
+    // rather than a lambda so that it can post its own instance.
     template <typename Rep, typename Period, typename CALLABLE>
     class WorkSchedule::BackJack
     {
@@ -437,6 +245,7 @@ namespace LL
         CALLABLE mCallable;
     };
 
+    // [LL] Post the first BackJack.
     template <typename Rep, typename Period, typename CALLABLE>
     bool WorkSchedule::postEvery(const std::chrono::duration<Rep, Period>& interval,
                                  CALLABLE&& callable)
@@ -460,7 +269,10 @@ namespace LL
                  getWeak(), TimePoint::clock::now(), interval, std::move(callable)));
     }
 
-    /// general case: arbitrary C++ return type
+// +-------------------------------------------------------------------------+
+// | REPLIES - postTo and postMaybe                                          |
+// +-------------------------------------------------------------------------+
+    // [LL] Run the callable and bind its result into the follow-up.
     template <typename CALLABLE, typename FOLLOWUP, typename RETURNTYPE>
     struct WorkQueueBase::MakeReplyLambda
     {
@@ -481,7 +293,7 @@ namespace LL
         }
     };
 
-    /// specialize for CALLABLE returning void
+    // [LL] void callables: run, then post the follow-up as is.
     template <typename CALLABLE, typename FOLLOWUP>
     struct WorkQueueBase::MakeReplyLambda<CALLABLE, FOLLOWUP, void>
     {
@@ -494,6 +306,7 @@ namespace LL
         }
     };
 
+    // [LL] Pick the specialisation for the return type.
     template <typename CALLABLE, typename FOLLOWUP>
     auto WorkQueueBase::makeReplyLambda(CALLABLE&& callable, FOLLOWUP&& callback)
     {
@@ -502,6 +315,8 @@ namespace LL
             (std::move(callable), std::move(callback));
     }
 
+    // [LL] Run on the target queue, then post the follow-up back to this one. A C++
+    // exception is rethrown here; a fault means the follow-up never runs.
     template <typename CALLABLE, typename FOLLOWUP, typename... ARGS>
     bool WorkQueueBase::postTo(weak_t target, CALLABLE&& callable, FOLLOWUP&& callback,
                                ARGS&&... args)
@@ -518,8 +333,8 @@ namespace LL
         // to this originating WorkQueue.
         return tptr->post(
             [reply = super::getWeak(),
-             callable = std::move(callable),
-             callback = std::move(callback)]
+             callable = std::forward<CALLABLE>(callable),
+             callback = std::forward<FOLLOWUP>(callback)]
             () mutable
             {
                 // Use postMaybe() below in case this originating WorkQueue
@@ -549,6 +364,7 @@ namespace LL
             std::forward<ARGS>(args)...);
     }
 
+    // [LL] Post if the target still exists.
     template <typename... ARGS>
     bool WorkQueueBase::postMaybe(weak_t target, ARGS&&... args)
     {
@@ -560,86 +376,6 @@ namespace LL
         }
         // target no longer exists
         return false;
-    }
-
-    /// general case: arbitrary C++ return type
-    template <typename CALLABLE, typename RETURNTYPE>
-    struct WorkQueueBase::WaitForResult
-    {
-        template <typename... ARGS>
-        auto operator()(WorkQueueBase* self, CALLABLE&& callable, ARGS&&... args)
-        {
-            LLCoros::Promise<RETURNTYPE> promise;
-            bool posted = self->post(
-                // We dare to bind a reference to Promise because it's
-                // specifically designed for cross-thread communication.
-                [&promise, callable = std::move(callable)]()
-                mutable {
-                    try
-                    {
-                        // call the caller's callable and trigger promise with result
-                        promise.set_value(callable());
-                    }
-                    catch (...)
-                    {
-                        promise.set_exception(std::current_exception());
-                    }
-                },
-                // if caller passed a TimePoint, pass it to post()
-                std::forward<ARGS>(args)...);
-            if (! posted)
-            {
-                LLTHROW(WorkQueueBase::Closed());
-            }
-            auto future{ LLCoros::getFuture(promise) };
-            // now, on the calling thread, wait for that result
-            LLCoros::TempStatus st("waiting for WorkQueue::waitForResult()");
-            return future.get();
-        }
-    };
-
-    /// specialize for CALLABLE returning void
-    template <typename CALLABLE>
-    struct WorkQueueBase::WaitForResult<CALLABLE, void>
-    {
-        template <typename... ARGS>
-        void operator()(WorkQueueBase* self, CALLABLE&& callable, ARGS&&... args)
-        {
-            LLCoros::Promise<void> promise;
-            bool posted = self->post(
-                // &promise is designed for cross-thread access
-                [&promise, callable = std::move(callable)]()
-                mutable {
-                    try
-                    {
-                        callable();
-                        promise.set_value();
-                    }
-                    catch (...)
-                    {
-                        promise.set_exception(std::current_exception());
-                    }
-                },
-                // if caller passed a TimePoint, pass it to post()
-                std::forward<ARGS>(args)...);
-            if (! posted)
-            {
-                LLTHROW(WorkQueueBase::Closed());
-            }
-            auto future{ LLCoros::getFuture(promise) };
-            // block until set_value()
-            LLCoros::TempStatus st("waiting for void WorkQueue::waitForResult()");
-            future.get();
-        }
-    };
-
-    template <typename CALLABLE, typename... ARGS>
-    auto WorkQueueBase::waitForResult(CALLABLE&& callable, ARGS&&... args)
-    {
-        checkCoroutine("waitForResult()");
-        // derive callable's return type so we can specialize for void
-        return WaitForResult<CALLABLE, decltype(std::forward<CALLABLE>(callable)())>()
-            (this, std::forward<CALLABLE>(callable), std::forward<ARGS>(args)...);
     }
 
 } // namespace LL

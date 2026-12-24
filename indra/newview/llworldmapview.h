@@ -88,10 +88,10 @@ public:
     LLVector3d      viewPosToGlobal(S32 x,S32 y);
 
     virtual void    draw();
-    void            drawGenericItems(const LLSimInfo::item_info_list_t& items, LLUIImagePtr image);
-    void            drawGenericItem(const LLItemInfo& item, LLUIImagePtr image);
-    void            drawImage(const LLVector3d& global_pos, LLUIImagePtr image, const LLColor4& color = LLColor4::white);
-    void            drawImageStack(const LLVector3d& global_pos, LLUIImagePtr image, U32 count, F32 offset, const LLColor4& color);
+    void            drawGenericItems(const LLSimInfo::item_info_list_t& items, DXUIImagePtr image);
+    void            drawGenericItem(const LLItemInfo& item, DXUIImagePtr image);
+    void            drawImage(const LLVector3d& global_pos, DXUIImagePtr image, const LLColor4& color = LLColor4::white);
+    void            drawImageStack(const LLVector3d& global_pos, DXUIImagePtr image, U32 count, F32 offset, const LLColor4& color);
     void            drawAgents();
     void            drawItems();
     void            drawFrustum();
@@ -138,25 +138,25 @@ protected:
 public:
     LLColor4        mBackgroundColor;
 
-    static LLUIImagePtr sAvatarSmallImage;
-    static LLUIImagePtr sAvatarYouImage;
-    static LLUIImagePtr sAvatarYouLargeImage;
-    static LLUIImagePtr sAvatarLevelImage;
-    static LLUIImagePtr sAvatarAboveImage;
-    static LLUIImagePtr sAvatarBelowImage;
-    static LLUIImagePtr sAvatarUnknownImage;
+    static DXUIImagePtr sAvatarSmallImage;
+    static DXUIImagePtr sAvatarYouImage;
+    static DXUIImagePtr sAvatarYouLargeImage;
+    static DXUIImagePtr sAvatarLevelImage;
+    static DXUIImagePtr sAvatarAboveImage;
+    static DXUIImagePtr sAvatarBelowImage;
+    static DXUIImagePtr sAvatarUnknownImage;
 
-    static LLUIImagePtr sTelehubImage;
-    static LLUIImagePtr sInfohubImage;
-    static LLUIImagePtr sHomeImage;
-    static LLUIImagePtr sEventImage;
-    static LLUIImagePtr sEventMatureImage;
-    static LLUIImagePtr sEventAdultImage;
-    static LLUIImagePtr sTrackCircleImage;
-    static LLUIImagePtr sTrackArrowImage;
-    static LLUIImagePtr sClassifiedsImage;
-    static LLUIImagePtr sForSaleImage;
-    static LLUIImagePtr sForSaleAdultImage;
+    static DXUIImagePtr sTelehubImage;
+    static DXUIImagePtr sInfohubImage;
+    static DXUIImagePtr sHomeImage;
+    static DXUIImagePtr sEventImage;
+    static DXUIImagePtr sEventMatureImage;
+    static DXUIImagePtr sEventAdultImage;
+    static DXUIImagePtr sTrackCircleImage;
+    static DXUIImagePtr sTrackArrowImage;
+    static DXUIImagePtr sClassifiedsImage;
+    static DXUIImagePtr sForSaleImage;
+    static DXUIImagePtr sForSaleAdultImage;
 
     bool            mItemPicked;
 

@@ -133,7 +133,7 @@ LLViewerAlertHandler::LLViewerAlertHandler(const std::string& name, const std::s
 
 bool LLViewerAlertHandler::processNotification(const LLNotificationPtr& p, bool should_log)
 {
-    if (gHeadlessClient)
+    if (DXDeviceInfo::sHeadlessClient)
     {
         LL_INFOS("LLViewerAlertHandler") << "Alert: " << p->getName() << LL_ENDL;
     }

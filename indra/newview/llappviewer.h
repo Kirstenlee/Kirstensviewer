@@ -381,6 +381,7 @@ private:
 
 extern LLSD gDebugInfo;
 extern bool gShowObjectUpdates;
+extern bool gNonInteractive; // --noninteractive
 
 extern eLastExecEvent gLastExecEvent; // llstartup
 extern S32 gLastExecDuration; ///< the duration of the previous run in seconds (<0 indicates unknown)
@@ -412,8 +413,6 @@ extern S32 gPendingMetricsUploads;
 extern F32 gSimLastTime; 
 extern F32 gSimFrames;
 
-extern LLFrameTimer	gRestoreGLTimer;
-extern bool         gRestoreGL;
 extern bool		gUseWireframe;
 
 extern LLMemoryInfo gSysMemory;

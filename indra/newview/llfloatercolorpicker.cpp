@@ -29,7 +29,7 @@
 
 #include "llfloatercolorpicker.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvpickers.h"
 #include "kvscreenpick.h"
 #include "llfloaterpopout.h"
@@ -44,10 +44,9 @@
 #include "llworld.h"
 
 // Linden library includes
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llsys.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "v3dmath.h"
 #include "lldir.h"
 #include "llui.h"
@@ -56,11 +55,9 @@
 #include "llbutton.h"
 #include "llcombobox.h"
 #include "lluictrlfactory.h"
-#include "llgl.h"
 #include "llpointer.h"
 #include "llimage.h"
 #include "llmousehandler.h"
-#include "llglheaders.h"
 #include "llcheckboxctrl.h"
 #include "lltextbox.h"
 #include "lluiconstants.h"
@@ -163,7 +160,7 @@ void LLFloaterColorPicker::createUI ()
     }
     mRGBImage = LLViewerTextureManager::getLocalTexture( (LLImageRaw*)raw, false );
     gDX.getTexUnit(0)->bind(mRGBImage);
-    mRGBImage->setAddressMode(LLTexUnit::TAM_CLAMP);
+    mRGBImage->setAddressMode(DXTexUnit::TAM_CLAMP);
 
     // [S24] places in screen order. The entry numbers keep anything already saved in the standard 64 where it was
     std::vector<S32> entries;
@@ -571,7 +568,7 @@ void LLFloaterColorPicker::draw()
     // the cursor in the RGB section, ringed twice so that it shows on any colour
     const F32 cx = (F32)field.mLeft + (F32)mRGBViewerImageWidth * getCurH ();
     const F32 cy = (F32)field.mBottom + (F32)mRGBViewerImageHeight * getCurS ();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.color4fv(LLColor4::black.mV);
     dx_circle_2d(cx, cy, 6.f, 20, false);
     gDX.color4fv(LLColor4::white.mV);
@@ -592,7 +589,7 @@ void LLFloaterColorPicker::draw()
 
     // was and now, side by side
     const LLRect was = wasRect(), now = nowRect();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d ( was, LLColor4 ( getOrigR (), getOrigG (), getOrigB (), alpha ), true );
     const LLColor4 shown = mPreviewing ? mPreviewColor : LLColor4(getCurR(), getCurG(), getCurB(), 1.f);
     dx_rect_2d ( now, shown % alpha, true );
@@ -601,12 +598,12 @@ void LLFloaterColorPicker::draw()
     drawPalette ();
 
     kvui::TextList text;
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     auto ink = [](F32 r, F32 g, F32 b) { return (0.299f * r + 0.587f * g + 0.114f * b) > 0.55f ? LLColor4::black : LLColor4::white; };
-    kvui::addText(text, "was", sm, (was.mLeft + was.mRight) / 2, was.mBottom + 10, ink(getOrigR(), getOrigG(), getOrigB()), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    kvui::addText(text, "was", sm, (was.mLeft + was.mRight) / 2, was.mBottom + 10, ink(getOrigR(), getOrigG(), getOrigB()), DXFont::HCENTER, DXFont::VCENTER);
     kvui::addText(text, mPreviewing ? "click to take" : "now", sm, (now.mLeft + now.mRight) / 2, now.mBottom + 10,
-                  ink(shown.mV[VRED], shown.mV[VGREEN], shown.mV[VBLUE]), LLFontDX::HCENTER, LLFontDX::VCENTER);
-    kvui::addText(text, "drag \"now\" onto a cell to save it", sm, 544, mPaletteRegionTop + 13, LLColor4(0.59f, 0.64f, 0.71f, 1.f), LLFontDX::RIGHT, LLFontDX::VCENTER);
+                  ink(shown.mV[VRED], shown.mV[VGREEN], shown.mV[VBLUE]), DXFont::HCENTER, DXFont::VCENTER);
+    kvui::addText(text, "drag \"now\" onto a cell to save it", sm, 544, mPaletteRegionTop + 13, LLColor4(0.59f, 0.64f, 0.71f, 1.f), DXFont::RIGHT, DXFont::VCENTER);
     kvui::flushText(text);
 }
 
@@ -696,7 +693,7 @@ void LLFloaterColorPicker::selectCurHsl ( F32 curHIn, F32 curSIn, F32 curLIn )
 void LLFloaterColorPicker::drawPalette ()
 {
     const F32 alpha = getSwatchTransparency();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     for (S32 i = 0; i < (S32)mPalette.size(); ++i)
     {
         const LLRect cell = paletteCell(i);

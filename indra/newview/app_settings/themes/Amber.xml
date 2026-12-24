@@ -1,0 +1,86 @@
+<llsd>
+<map>
+  <!--
+    S24 theme: Amber
+    Warm amber and rose on dark umber.
+
+    Colours are red, green, blue, alpha, each 0.0 to 1.0 (divide an 0-255 value by 255).
+    Applying a theme replaces the whole look: anything left out goes back to its default.
+    To make your own, copy this file into the themes folder of your user settings and give it a new name below.
+    See README.txt beside the built-in themes.
+  -->
+  <key>name</key><string>Amber</string>
+  <key>version</key><integer>1</integer>
+  <!-- true for a light theme: dark text on a pale ground -->
+  <key>light</key><boolean>0</boolean>
+
+  <!-- Tones shared by the drawn windows and widgets -->
+  <key>roles</key><map>
+    <!-- main text -->
+    <key>Text</key><array><real>0.97</real><real>0.93</real><real>0.86</real><real>1.0</real></array>
+    <!-- secondary text, labels -->
+    <key>TextDim</key><array><real>0.73</real><real>0.66</real><real>0.56</real><real>1.0</real></array>
+    <!-- hints, disabled and section captions -->
+    <key>TextMute</key><array><real>0.52</real><real>0.45</real><real>0.37</real><real>1.0</real></array>
+    <!-- online, success -->
+    <key>Good</key><array><real>0.48</real><real>0.84</real><real>0.48</real><real>1.0</real></array>
+    <!-- caution -->
+    <key>Warn</key><array><real>1.0</real><real>0.76</real><real>0.28</real><real>1.0</real></array>
+    <!-- errors, destructive actions -->
+    <key>Bad</key><array><real>1.0</real><real>0.43</real><real>0.4</real><real>1.0</real></array>
+    <!-- the deepest shade behind drawn content (near black on dark, near white on light) -->
+    <key>Ink</key><array><real>0.047</real><real>0.03</real><real>0.014</real><real>1.0</real></array>
+    <!-- faint washes for rows, lines and panels, drawn at low alpha (white on dark, ink on light) -->
+    <key>Overlay</key><array><real>1.0</real><real>1.0</real><real>1.0</real><real>1.0</real></array>
+  </map>
+
+  <!-- Appearance settings -->
+  <key>settings</key><map>
+    <!-- Colour source. KVThemePreset: 0 = the skin's own colours, 1-6 = built-in presets, 7 = custom (the three colours below). -->
+    <!-- The viewer moves a ground or accent that would be unreadable, so keep within the limits given in README.txt. -->
+    <key>KVThemePreset</key><integer>7</integer>
+    <key>KVThemeAccent</key><array><real>1.0</real><real>0.7059</real><real>0.3294</real><real>1.0</real></array>  <!-- highlights, selection, lit buttons -->
+    <key>KVThemeSecond</key><array><real>1.0</real><real>0.4784</real><real>0.7216</real><real>1.0</real></array>  <!-- second accent, the other end of gradients -->
+    <key>KVThemeGround</key><array><real>0.102</real><real>0.0706</real><real>0.0392</real><real>1.0</real></array>  <!-- the body colour of drawn windows and bars -->
+    <!-- Older (textured) windows, buttons and menus take the hue of the accent. Strength 0-100. -->
+    <key>KVThemeClassic</key><boolean>1</boolean>
+    <key>KVThemeClassicStrength</key><integer>100</integer>
+    <key>KVThemeMatchDesktop</key><boolean>0</boolean>  <!-- true: accents come from the Windows accent colour -->
+    <!-- Effects. KVThemeEffect: 0 none, 1 colour cycle, 2 breathe, 3 drift. Speed and strength 1-10. -->
+    <key>KVThemeEffect</key><integer>0</integer>
+    <key>KVThemeSpeed</key><integer>4</integer>
+    <key>KVThemeStrength</key><integer>5</integer>
+    <key>KVThemeEffectGround</key><boolean>0</boolean>  <!-- effect also tints the grounds -->
+    <key>KVToolbarTheme</key><integer>0</integer>  <!-- toolbar colour scheme -->
+    <!-- Window shape. Design: glass, cut, frameless, classic. -->
+    <key>KVFrameDesign</key><string>glass</string>
+    <key>KVFrameCorner</key><string>round</string>  <!-- auto, square, round, chamfer -->
+    <key>KVFrameShadow</key><string>soft</string>  <!-- auto, off, hard, soft -->
+    <key>KVFrameOutline</key><string>hair</string>  <!-- auto, none, hair, accent, gradient -->
+    <key>KVFrameFocus</key><string>none</string>  <!-- auto, none, line, outline, glow, all -->
+    <key>KVFrameTitle</key><string>separate</string>  <!-- auto, separate, merged, none -->
+    <key>KVFrameHeader</key><string>bar</string>  <!-- auto, bar, plain -->
+    <key>KVFrameOpacity</key><string>glass</string>  <!-- auto, follow, solid, glass, clear -->
+    <key>KVFrameBlur</key><string>on</string>  <!-- auto, off, on -->
+    <!-- See-through. 1.0 is solid. -->
+    <key>KVWindowGlass</key><real>0.2</real>  <!-- ground laid over a textured window, 0.2-1.0 -->
+    <key>ActiveFloaterTransparency</key><real>0.92</real>  <!-- window in front -->
+    <key>InactiveFloaterTransparency</key><real>0.61</real>  <!-- windows behind -->
+    <!-- Buttons, menus and bars. -->
+    <key>KVButtonStyle</key><integer>1</integer>  <!-- 0 classic images, 1 pill, 2 key, 3 soft -->
+    <key>KVMenuStyle</key><integer>0</integer>  <!-- right-click menu: 0 classic list, 1 glass rings, 2 starship rings, 3 cyber rings -->
+    <key>KVMenuTransparency</key><real>0.13</real>  <!-- 0.0-0.65, higher shows more of the world -->
+    <key>KVToolbarStyleLeft</key><integer>2</integer>  <!-- 0 glow on hover, 1 sleep and rise, 2 icons with floating names -->
+    <key>KVToolbarStyleRight</key><integer>2</integer>
+    <key>KVToolbarStyleBottom</key><integer>0</integer>  <!-- as left -->
+    <key>KVTopBarStyle</key><integer>1</integer>  <!-- 0 docked, 1 floating glass, 2 pill that opens on hover -->
+    <key>KVTopStyle</key><integer>1</integer>  <!-- 0 classic menu bar, 1 living centre, 2 clusters -->
+    <key>ChatBubbleOpacity</key><real>0.5</real>  <!-- 0.0-1.0 -->
+  </map>
+
+  <!-- Only the colors.xml names this look has to change. None for this one: the skin's colours are used.
+       To change one, add for example:  <key>UserChatColor</key><array><real>1.0</real><real>1.0</real><real>1.0</real><real>1.0</real></array>
+       A value may also follow another name:  <key>AgentChatColor</key><string>-&gt; UserChatColor</string> -->
+  <key>colours</key><map/>
+</map>
+</llsd>

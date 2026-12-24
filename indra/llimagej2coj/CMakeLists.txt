@@ -90,6 +90,7 @@ list(APPEND llimagej2coj_HEADER_FILES
     openjpeg/core/dwt.h
     openjpeg/core/t1.h
     openjpeg/core/t1_luts.h
+    openjpeg/core/sl_gpu_capture.h
     openjpeg/core/t2.h
     openjpeg/core/mct.h
     openjpeg/core/mqc.h

@@ -78,7 +78,7 @@
     label="Reset"
     label_selected="Reset"
     layout="topleft"
-    name="Reset"
+    name="Reset" role="caution"
     left="0"
     top="0"
     visible="false"

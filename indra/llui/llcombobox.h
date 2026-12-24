@@ -39,7 +39,7 @@
 
 // Classes
 
-class LLFontDX;
+class DXFont;
 class LLViewBorder;
 
 class LLComboBox
@@ -242,7 +242,7 @@ protected:
     LLLineEditor*       mTextEntry;
     LLScrollListCtrl*   mList;
     EPreferredPosition  mListPosition;
-    LLPointer<LLUIImage>    mArrowImage;
+    LLPointer<DXUIImage>    mArrowImage;
     LLUIString          mLabel;
     bool                mHasAutocompletedText;
 

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Toolbars Popup"><menu_item_call name="Remove button" label="Deze knop verwijderen" /><menu_item_call name="Choose Buttons" label="Werkbalkknoppen..." /><menu_item_check name="icons_with_text" label="Pictogrammen en labels" /><menu_item_check name="icons_only" label="Alleen pictogrammen" /></context_menu>

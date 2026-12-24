@@ -28,8 +28,7 @@
 
 #include "llhudeffectpointat.h"
 
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llagent.h"
 #include "llagentcamera.h"
@@ -336,14 +335,13 @@ void LLHUDEffectPointAt::render()
     update();
     if (sDebugPointAt && mTargetType != POINTAT_TARGET_NONE)
     {
-        //DXStateDisable gls_stencil(GL_STENCIL_TEST);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         LLVector3 target = mTargetPos + mSourceObject->getRenderPosition();
         gDX.pushMatrix();
         gDX.translatef(target.mV[VX], target.mV[VY], target.mV[VZ]);
         gDX.scalef(0.3f, 0.3f, 0.3f);
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         {
             gDX.color3f(1.f, 0.f, 0.f);
             gDX.vertex3f(-1.f, 0.f, 0.f);

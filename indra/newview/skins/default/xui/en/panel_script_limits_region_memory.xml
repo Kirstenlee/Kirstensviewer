@@ -18,7 +18,7 @@
 	 left="10"
 	 name="script_memory"
 	 top_pad="24"
-	 text_color="White"
+	 text_color="UiTextBright"
 	 width="620">
 	   Parcel Script Memory
 	</text>
@@ -68,7 +68,7 @@
      left="10"
      name="loading_text"
      top_delta="12"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      width="620">
         Loading...
     </text>
@@ -125,7 +125,7 @@
      label="Return"
 	 visible="false"
      layout="bottomleft"
-     name="return_btn"
+     name="return_btn" role="danger"
      top="34"
      left_delta="390"
      width="100" />

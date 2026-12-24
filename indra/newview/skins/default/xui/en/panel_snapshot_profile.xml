@@ -23,7 +23,7 @@
      length="1"
      name="title"
      right="-10"
-     text_color="white"
+     text_color="UiTextBright"
      type="string"
      top_delta="4">
         Profile

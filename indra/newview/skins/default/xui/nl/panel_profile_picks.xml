@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_picks" label="Favorieten"><layout_stack name="main_stack"><layout_panel name="main_body"><text name="picks_panel_text">Laden...</text></layout_panel><layout_panel name="buttons_header"><text name="header_text">Vertel iedereen over je favoriete plekken in Second Life.</text><button name="new_btn" label="Nieuw..." tool_tip="Een nieuwe favoriet maken op de huidige locatie" /><button name="delete_btn" label="Wissen..." tool_tip="Geselecteerde favoriet verwijderen" /></layout_panel></layout_stack></panel>

@@ -57,7 +57,6 @@ public:
 	void            setAvatarObject(LLVOAvatarSelf* avatar);
 	void            createStandardWearables();
 	void            cleanup();
-	void            dump();
 
 	// LLInitClass interface
 	static void initClass();

@@ -30,7 +30,6 @@
 #include "llviewercontrol.h"
 #include "lluictrlfactory.h"
 #include "llcheckboxctrl.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 

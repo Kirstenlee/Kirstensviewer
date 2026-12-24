@@ -27,7 +27,7 @@
 
 #include <algorithm>
 #include <iterator>
-#include "llfontdx.h"   // just for StyleFlags enum
+#include "DXFont.h"   // just for StyleFlags enum
 #include "llfolderview.h"
 
 // These are grouping of inventory types.
@@ -52,10 +52,10 @@ enum EKVIconKind
     KV_ICON_LINK_FLAG = 0x100
 };
 
-class LLFontDX;
+class DXFont;
 class LLInventoryModel;
 class LLMenuGL;
-class LLUIImage;
+class DXUIImage;
 class LLUUID;
 class LLFolderViewItem;
 class LLFolderViewFolder;
@@ -163,9 +163,9 @@ public:
     virtual std::string getSearchableCreatorName()const = 0;
     virtual std::string getSearchableUUIDString() const = 0;
 
-    virtual LLPointer<LLUIImage> getIcon() const = 0;
-    virtual LLPointer<LLUIImage> getIconOpen() const { return getIcon(); }
-    virtual LLPointer<LLUIImage> getIconOverlay() const { return NULL; }
+    virtual LLPointer<DXUIImage> getIcon() const = 0;
+    virtual LLPointer<DXUIImage> getIconOpen() const { return getIcon(); }
+    virtual LLPointer<DXUIImage> getIconOverlay() const { return NULL; }
     // S24 row style: kind (EKVIconKind, optionally | KV_ICON_LINK_FLAG), creation time (0 = none), Library membership
     virtual S32 getKVIconKind() const { return KV_ICON_NONE; }
     virtual time_t getKVDate() const { return 0; }
@@ -173,7 +173,7 @@ public:
     // [S24] a short status word shown at the right of the row in the S24 style, with its colour; empty for none
     virtual std::string getKVTag(LLColor4& color) const { return std::string(); }
 
-    virtual LLFontDX::StyleFlags getLabelStyle() const = 0;
+    virtual DXFont::StyleFlags getLabelStyle() const = 0;
     virtual std::string getLabelSuffix() const = 0;
 
     virtual void openItem( void ) = 0;

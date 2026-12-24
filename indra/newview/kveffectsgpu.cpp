@@ -31,7 +31,6 @@
 #include "dxpipeline.h"
 #include "llviewercontrol.h"
 #include "llviewershadermgr.h"
-#include "pipeline.h"
 
 #include <algorithm>
 #include <random>
@@ -92,29 +91,29 @@ namespace
 {
     // [S24] one full-screen pass: dst = program(src [, second]); setup runs with the program bound, for its uniforms
     template <typename Setup>
-    void screenPass(LLPipeline& pipeline, LLHLSLShader& program, DXRenderTarget* src, DXRenderTarget* dst,
+    void screenPass(LLPipeline& pipeline, DXShaderProgram& program, DXRenderTarget* src, DXRenderTarget* dst,
         DXRenderTarget* second, Setup setup)
     {
         dst->bindTarget(false);
         program.bind();
-        program.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, false, LLTexUnit::TFO_POINT);
+        program.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, false, DXTexUnit::TFO_POINT);
         if (second)
         {
-            program.bindTexture(LLShaderMgr::ALTERNATE_DIFFUSE_MAP, second, false, LLTexUnit::TFO_POINT);
+            program.bindTexture(DXShaderLibrary::ALTERNATE_DIFFUSE_MAP, second, false, DXTexUnit::TFO_POINT);
         }
         setup(program);
 
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         program.unbind();
         dst->flush();
     }
 
     // [S24] the common case: one input, no uniforms
-    void plainPass(LLPipeline& pipeline, LLHLSLShader& program, DXRenderTarget* src, DXRenderTarget* dst)
+    void plainPass(LLPipeline& pipeline, DXShaderProgram& program, DXRenderTarget* src, DXRenderTarget* dst)
     {
-        screenPass(pipeline, program, src, dst, nullptr, [](LLHLSLShader&) {});
+        screenPass(pipeline, program, src, dst, nullptr, [](DXShaderProgram&) {});
     }
 }
 
@@ -150,7 +149,7 @@ namespace
 
         static LLStaticHashedString rgb_gain("rgb_gain");
         static LLStaticHashedString rgb_adjust("rgb_adjust");
-        screenPass(pipeline, gKVEffectProgram[KVFX_RGB_CONTROL], src, dst, nullptr, [&](LLHLSLShader& p)
+        screenPass(pipeline, gKVEffectProgram[KVFX_RGB_CONTROL], src, dst, nullptr, [&](DXShaderProgram& p)
         {
             p.uniform4f(rgb_gain, red, green, blue, boost);
             p.uniform4f(rgb_adjust, hue, saturation, contrast, gamma);
@@ -169,7 +168,7 @@ namespace
         const F32 lowVarianceThreshold = 15.f;
 
         static LLStaticHashedString cel_param("cel_param");
-        screenPass(pipeline, gKVEffectProgram[KVFX_CEL_SHADE], src, dst, nullptr, [&](LLHLSLShader& p)
+        screenPass(pipeline, gKVEffectProgram[KVFX_CEL_SHADE], src, dst, nullptr, [&](DXShaderProgram& p)
         {
             p.uniform4f(cel_param, (F32)shadeInterval, lowVarianceThreshold, 0.f, 0.f);
         });
@@ -181,7 +180,7 @@ namespace
         const F32 intensity = gSavedSettings.getF32("VignetteIntensity");
 
         static LLStaticHashedString vig_param("vig_param");
-        screenPass(pipeline, gKVEffectProgram[KVFX_VIGNETTE], src, dst, nullptr, [&](LLHLSLShader& p)
+        screenPass(pipeline, gKVEffectProgram[KVFX_VIGNETTE], src, dst, nullptr, [&](DXShaderProgram& p)
         {
             p.uniform4f(vig_param, intensity, 0.f, 0.f, 0.f);
         });
@@ -205,7 +204,7 @@ namespace
         }
 
         static LLStaticHashedString eg_param("eg_param");
-        auto setup = [&](LLHLSLShader& p)
+        auto setup = [&](DXShaderProgram& p)
         {
             p.uniform4f(eg_param, edgeSensitivity, glowIntensity, (F32)radius, 0.f);
         };
@@ -237,7 +236,7 @@ namespace
 
         static LLStaticHashedString nv_f("nv_f");
         static LLStaticHashedString nv_u("nv_u");
-        screenPass(pipeline, gKVEffectProgram[KVFX_NIGHT_VISION], src, dst, nullptr, [&](LLHLSLShader& p)
+        screenPass(pipeline, gKVEffectProgram[KVFX_NIGHT_VISION], src, dst, nullptr, [&](DXShaderProgram& p)
         {
             p.uniform4f(nv_f, greenIntensity, brightnessBoost, dimFactor, 0.f);
             const U32 nv[4] = { seed, noiseScale, 0, 0 };
@@ -257,7 +256,7 @@ namespace
         }
 
         static LLStaticHashedString mb_param("mb_param");
-        screenPass(pipeline, gKVEffectProgram[KVFX_MOTION_BLUR], src, dst, &sMotionHistory, [&](LLHLSLShader& p)
+        screenPass(pipeline, gKVEffectProgram[KVFX_MOTION_BLUR], src, dst, &sMotionHistory, [&](DXShaderProgram& p)
         {
             p.uniform4f(mb_param, blendFactor, 0.f, 0.f, 0.f);
         });

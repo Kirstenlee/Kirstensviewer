@@ -28,6 +28,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llviewercontrol.h"
+#include "kvtopbar.h"
 #include "kvblackbox.h"
 
 // Library includes
@@ -35,6 +36,7 @@
 
 // For Listeners
 #include "DXSampler.h"
+#include "DXImage.h"
 #include "llaudioengine.h"
 #include "llagent.h"
 #include "llagentcamera.h"
@@ -56,8 +58,11 @@
 #include "llvotree.h"
 #include "llvovolume.h"
 #include "llworld.h"
+#include "lldrawable.h"
+#include "llsurface.h"
+#include "llviewerregion.h"
+#include "llvowater.h"
 #include "llvlcomposition.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewerjoystick.h"
 #include "llviewerobjectlist.h"
@@ -68,10 +73,10 @@
 #include "llappviewer.h"
 #include "llvosurfacepatch.h"
 #include "llvowlsky.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llnavigationbar.h"
 #include "llnotificationsutil.h"
-#include "llfloaterpreference.h"
+#include "kvprefsactions.h"
 #include "llfloaterreg.h"
 #include "llfloatertools.h"
 #include "llpaneloutfitsinventory.h"
@@ -104,7 +109,6 @@ std::string gLastRunVersion;
 
 extern bool gResizeScreenTexture;
 extern bool gResizeShadowTexture;
-extern bool gDebugGL;
 ////////////////////////////////////////////////////////////////////////////
 // Listeners
 
@@ -158,12 +162,8 @@ static bool handleDebugQualityPerformanceChanged(const LLSD& newvalue)
     // control was set directly or after adjusting Preference setting, no need to update
     if (gSavedSettings.getU32("RenderQualityPerformance") != gSavedSettings.getU32("DebugQualityPerformance"))
     {
-        LLFloaterPreference* instance = LLFloaterReg::getTypedInstance<LLFloaterPreference>("preferences");
-        if (instance)
-        {
-            gSavedSettings.setU32("RenderQualityPerformance", newvalue.asInteger());
-            instance->onChangeQuality(newvalue);
-        }
+        gSavedSettings.setU32("RenderQualityPerformance", newvalue.asInteger());
+        kvact::setQualityLevel((U32)newvalue.asInteger());
     }
     return true;
 }
@@ -246,6 +246,17 @@ bool handleRenderTransparentWaterChanged(const LLSD& newvalue)
     if (LLWorld* world = LLWorld::getInstance())
     {
         world->updateWaterObjects();
+
+        // [S24] The grid density follows this setting. updateWaterObjects() does not
+        // rebuild a region's own water plane, so queue it here.
+        for (LLViewerRegion* regionp : world->getRegionList())
+        {
+            LLVOWater* waterp = regionp->getLand().getWaterObj();
+            if (waterp && waterp->mDrawable.notNull())
+            {
+                DXPipeline::markRebuild(gPipeline, waterp->mDrawable, LLDrawable::REBUILD_ALL);
+            }
+        }
     }
     return true;
 }
@@ -395,16 +406,6 @@ static bool handleGammaChanged(const LLSD& newvalue)
         }
     }
 
-    return true;
-}
-
-const F32 MAX_USER_FOG_RATIO = 10.f;
-const F32 MIN_USER_FOG_RATIO = 0.5f;
-
-static bool handleFogRatioChanged(const LLSD& newvalue)
-{
-    F32 fog_ratio = llmax(MIN_USER_FOG_RATIO, llmin((F32) newvalue.asReal(), MAX_USER_FOG_RATIO));
-    gSky.setFogRatio(fog_ratio);
     return true;
 }
 
@@ -859,8 +860,33 @@ void setting_setup_signal_listener(LLControlGroup& group, const std::string& set
     });
 }
 
+// [S24] face pools depend on the toggle; this only marks, the rebuild is next frame
+static bool handleAutoMaskChanged(const LLSD&)
+{
+    DXPipeline::rebuildDrawInfo(gPipeline);
+    return true;
+}
+
+static bool handleAlphaPickMaskChanged(const LLSD& newvalue)
+{
+    DXImage::sPickMaskEnabled = newvalue.asBoolean();
+    return true;
+}
+
+// [S24] the island styles carry the location on a pill below the bar, grown into the navigation bar on hover.
+// Only on leaving Classic: between island styles a floating bar chosen since is kept.
+static void handleTopStyleChanged(LLControlVariable*, const LLSD& new_val, const LLSD& old_val)
+{
+    if (new_val.asInteger() <= 0 || old_val.asInteger() > 0) { return; }
+    gSavedSettings.setS32("KVTopBarStyle", kvtopbar::STYLE_PILL);
+    gSavedSettings.setBOOL("ShowNavbarNavigationPanel", true);
+}
+
 void settings_setup_listeners()
 {
+    setting_setup_signal_listener(gSavedSettings, "RenderAlphaPickMask", handleAlphaPickMaskChanged);
+    setting_setup_signal_listener(gSavedSettings, "RenderAutoMaskAlphaDeferred", handleAutoMaskChanged);
+    setting_setup_signal_listener(gSavedSettings, "RenderAutoMaskAlphaNonDeferred", handleAutoMaskChanged);
     setting_setup_signal_listener(gSavedSettings, "FirstPersonAvatarVisible", handleRenderAvatarMouselookChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderFarClip", handleRenderFarClipChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderTerrainScale", handleTerrainScaleChanged);
@@ -898,7 +924,6 @@ void settings_setup_listeners()
     setting_setup_signal_listener(gSavedSettings, "RenderTreeLODFactor", handleTreeLODChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderFlexTimeFactor", handleFlexLODChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderGamma", handleGammaChanged);
-    setting_setup_signal_listener(gSavedSettings, "RenderFogRatio", handleFogRatioChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderMaxPartCount", handleMaxPartCountChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderDynamicLOD", handleRenderDynamicLODChanged);
     setting_setup_signal_listener(gSavedSettings, "RenderVSyncEnable", handleVSyncChanged);
@@ -1024,6 +1049,7 @@ void settings_setup_listeners()
     setting_setup_signal_listener(gSavedSettings, "AgentPause", toggle_agent_pause);
     setting_setup_signal_listener(gSavedSettings, "FreezeAnimation", toggle_freeze_animation);
     setting_setup_signal_listener(gSavedSettings, "ShowNavbarNavigationPanel", toggle_show_navigation_panel);
+    setting_get_control(gSavedSettings, "KVTopStyle")->getSignal()->connect(handleTopStyleChanged);
     setting_setup_signal_listener(gSavedSettings, "ShowObjectRenderingCost", toggle_show_object_render_cost);
     setting_setup_signal_listener(gSavedSettings, "ForceShowGrid", handleForceShowGrid);
     setting_setup_signal_listener(gSavedSettings, "RenderTransparentWater", handleRenderTransparentWaterChanged);

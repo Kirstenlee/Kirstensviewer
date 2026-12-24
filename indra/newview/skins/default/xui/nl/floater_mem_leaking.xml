@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="MemLeak" title="EEN GEHEUGENLEK SIMULEREN"><button name="close_btn" label="Sluit" /><button name="start_btn" label="Start" /><spinner name="leak_speed" label="Leksnelheid (bytes per frame):" /><spinner name="max_leak" label="Max. gelekt geheugen (MB):" /><text name="total_leaked_label">Momenteel gelekt geheugen: [SIZE] KB</text><button name="stop_btn" label="Stop" /><button name="release_btn" label="Vrijgeven" /></floater>

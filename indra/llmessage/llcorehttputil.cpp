@@ -82,15 +82,9 @@ void setPropertyMethods(BoolSettingQuery_t queryfn, BoolSettingUpdate_t updatefn
 }
 
 
-void logMessageSuccess(std::string logAuth, std::string url, std::string message)
-{
-    LL_INFOS() << logAuth << " Success '" << message << "' for " << url << LL_ENDL;
-}
+// [S24] logMessageSuccess() removed: it only fed LL_INFOS, which is compiled out.
 
-void logMessageFail(std::string logAuth, std::string url, std::string message)
-{
-    LL_INFOS("CoreHTTP") << logAuth << " Possible failure '" << message << "' for " << url << LL_ENDL;
-}
+// [S24] logMessageFail() removed: it only fed LL_INFOS, which is compiled out.
 
 //=========================================================================
 /// The HttpRequestPumper is a utility class. When constructed it will poll the
@@ -1266,14 +1260,7 @@ void HttpCoroutineAdapter::callbackHttpGet(const std::string &url, LLCore::HttpR
 }
 
 /*static*/
-void HttpCoroutineAdapter::messageHttpGet(const std::string &url, const std::string &success, const std::string &failure)
-{
-    completionCallback_t cbSuccess = (success.empty()) ? nullptr :
-        static_cast<completionCallback_t>(boost::bind(&logMessageSuccess, "HttpCoroutineAdapter", url, success));
-    completionCallback_t cbFailure = (failure.empty()) ? nullptr :
-        static_cast<completionCallback_t>(boost::bind(&logMessageFail, "HttpCoroutineAdapter", url, failure));
-    callbackHttpGet(url, cbSuccess, cbFailure);
-}
+// [S24] messageHttpGet() removed: it only fed LL_INFOS, which is compiled out.
 
 /*static*/
 void HttpCoroutineAdapter::trivialGetCoro(std::string url, LLCore::HttpRequest::policy_t policyId, completionCallback_t success, completionCallback_t failure)
@@ -1316,14 +1303,9 @@ void HttpCoroutineAdapter::callbackHttpPost(const std::string &url, LLCore::Http
 }
 
 /*static*/
-void HttpCoroutineAdapter::messageHttpPost(const std::string &url, const LLSD &postData, const std::string &success, const std::string &failure)
+void HttpCoroutineAdapter::messageHttpPost(const std::string &url, const LLSD &postData)
 {
-    completionCallback_t cbSuccess = (success.empty()) ? nullptr :
-        static_cast<completionCallback_t>(boost::bind(&logMessageSuccess, "HttpCoroutineAdapter", url, success));
-    completionCallback_t cbFailure = (failure.empty()) ? nullptr :
-        static_cast<completionCallback_t>(boost::bind(&logMessageFail, "HttpCoroutineAdapter", url, failure));
-
-    callbackHttpPost(url, postData, cbSuccess, cbFailure);
+    callbackHttpPost(url, postData);
 }
 
 /*static*/

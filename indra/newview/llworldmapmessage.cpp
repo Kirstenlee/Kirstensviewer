@@ -32,6 +32,7 @@
 #include "llworldmap.h"
 #include "llagent.h"
 #include "llfloaterworldmap.h"
+#include "llappviewer.h"
 
 constexpr U32 LAYER_FLAG = 2;
 

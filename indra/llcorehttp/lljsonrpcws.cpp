@@ -40,10 +40,7 @@
 // LLJSONRPCConnection Implementation
 //========================================================================
 
-void LLJSONRPCConnection::onOpen()
-{
-    LL_INFOS("JSONRPC") << "JSON-RPC connection opened" << LL_ENDL;
-}
+// [S24] onOpen() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLJSONRPCConnection::onClose()
 {
@@ -698,17 +695,9 @@ LLWebsocketMgr::WSConnection::ptr_t LLJSONRPCServer::connectionFactory(LLWebsock
     return connection;
 }
 
-void LLJSONRPCServer::onConnectionOpened(const LLWebsocketMgr::WSConnection::ptr_t& connection)
-{
-    LL_INFOS("JSONRPC") << "JSON-RPC client connected, total connections: "
-                        << getConnectionCount() << LL_ENDL;
-}
+// [S24] onConnectionOpened() removed: it only fed LL_INFOS, which is compiled out.
 
-void LLJSONRPCServer::onConnectionClosed(const LLWebsocketMgr::WSConnection::ptr_t& connection)
-{
-    LL_INFOS("JSONRPC") << "JSON-RPC client disconnected, total connections: "
-                        << getConnectionCount() << LL_ENDL;
-}
+// [S24] onConnectionClosed() removed: it only fed LL_INFOS, which is compiled out.
 
 bool LLJSONRPCServer::update()
 {

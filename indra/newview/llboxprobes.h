@@ -47,11 +47,11 @@ public:
         // x: unused (0), y: radiance scale, z: fade in
         LLVector4 boxRefParams[LL_MAX_REFLECTION_PROBE_COUNT];
         // [0]: cube slot in the radiance array
-        GLint boxRefIndex[LL_MAX_REFLECTION_PROBE_COUNT][4];
+        S32 boxRefIndex[LL_MAX_REFLECTION_PROBE_COUNT][4];
         // [i][0]: first boxRefIndex entry that can influence depth bucket i (1 m per bucket)
-        GLint boxRefBucket[256][4];
-        GLint boxCount;
-        GLint pad[3];
+        S32 boxRefBucket[256][4];
+        S32 boxCount;
+        S32 pad[3];
     };
 
     // Packs the box probes from maps (sorted by depth, default probe excluded) and uploads them.

@@ -28,9 +28,9 @@
 #include "lllocaltextureobject.h"
 
 #include "llimage.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lltexlayer.h"
-#include "lldxtexture.h"
+#include "DXTextureBase.h"
 #include "lluuid.h"
 #include "llwearable.h"
 

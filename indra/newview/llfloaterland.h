@@ -54,7 +54,7 @@ class LLTextBase;
 class LLTextBox;
 class LLTextEditor;
 class LLTextureCtrl;
-class LLUIImage;
+class DXUIImage;
 class LLParcelSelection;
 
 class LLPanelLandGeneral;
@@ -297,9 +297,9 @@ protected:
 	LLButton		*mBtnReturnOwnerList;
 	LLNameListCtrl	*mOwnerList;
 
-	LLPointer<LLUIImage>	mIconAvatarOnline;
-	LLPointer<LLUIImage>	mIconAvatarOffline;
-	LLPointer<LLUIImage>	mIconGroup;
+	LLPointer<DXUIImage>	mIconAvatarOnline;
+	LLPointer<DXUIImage>	mIconAvatarOffline;
+	LLPointer<DXUIImage>	mIconGroup;
 
     bool            mFirstReply;
 

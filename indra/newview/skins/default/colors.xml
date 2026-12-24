@@ -1,5 +1,90 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <colors>
+	<!-- S24 : the interface elements. A theme sets these; older names follow them. -->
+	<color
+		name="UiTextBright"
+		value="1 1 1 1" />
+	<color
+		name="UiText"
+		value="0.75 0.75 0.75 1" />
+	<color
+		name="UiTextDim"
+		value="1 1 1 0.7" />
+	<color
+		name="UiTextDisabled"
+		value="1 1 1 0.5" />
+	<color
+		name="UiTextFaint"
+		value="0.75 0.75 0.75 0.5" />
+	<color
+		name="UiTextAccent"
+		value="0.38 0.68 0.894 0.85" />
+	<color
+		name="UiLink"
+		value="0.38 0.68 0.894 0.85" />
+	<color
+		name="UiButtonText"
+		value="1 1 1 1" />
+	<color
+		name="UiButtonTextDisabled"
+		value="1 1 1 0.25" />
+	<color
+		name="UiListSelectedText"
+		value="1 1 1 1" />
+	<color
+		name="UiMenuText"
+		value="1 1 1 0.7" />
+	<color
+		name="UiMenuTextDisabled"
+		value="0.75 0.75 0.75 0.5" />
+	<color
+		name="UiMenuHighlightText"
+		value="1 1 1 1" />
+	<color
+		name="UiMenuBg"
+		value="0 0 0 0.75" />
+	<color
+		name="UiWindowBg"
+		value="0 0 0 0.6" />
+	<color
+		name="UiWindowBgFocused"
+		value="0 0 0 0.5" />
+	<color
+		name="UiPanelBg"
+		value="0 0 0 0.75" />
+	<color
+		name="UiBackdrop"
+		reference="Black" />
+	<color
+		name="UiBackdropStrong"
+		reference="Black_75" />
+	<color
+		name="UiBackdropSoft"
+		reference="Black_50" />
+	<color
+		name="UiSurface"
+		reference="DkGray" />
+	<color
+		name="UiSurfaceAlt"
+		reference="DkGray2" />
+	<color
+		name="UiSurfaceSheer"
+		reference="DkGray_66" />
+	<color
+		name="UiFieldBg"
+		value="0.035 0.05 0.085 1" />
+	<color
+		name="UiPanelBgFocused"
+		value="0 0 0 0.6" />
+	<color
+		name="UiSliderThumb"
+		value="1 1 1 1" />
+	<color
+		name="UiWarning"
+		value="1 0.86 0 1" />
+	<color
+		name="UiError"
+		value="1 0 0 1" />
 
 	<!-- Named Colors -->
 	<color
@@ -42,9 +127,6 @@
 		name="LtGray_35"
 		value="0.75 0.75 0.75 0.35" />
 	<color
-		name="LtGray_86"
-		value="0.70 0.70 0.70 .86" />
-	<color
 		name="LtGray_50"
 		value="0.75 0.75 0.75 0.50" />
 	<color
@@ -60,9 +142,6 @@
 		name="DkGray_66"
 		value="0.125 0.125 0.125 .66" />
 	<color
-		name="DkGray_86"
-		value="0.125 0.125 0.125 .86" />
-	<color
 		name="DkGray2"
 		value="0.169 0.169 0.169 1" />
 	<color
@@ -77,9 +156,6 @@
 	<color
 		name="Black_10"
 		value="0 0 0 0.1" />
-	<color
-		name="Black_25"
-		value="0 0 0 0.25" />
 	<color
 		name="Black_50"
 		value="0 0 0 0.5" />
@@ -114,9 +190,6 @@
 		name="Purple"
 		value="1 0 1 1" />
 	<color
-		name="Lime"
-		value=".8 1 .73 1" />
-	<color
 		name="LtYellow"
 		value="1 1 .79 1" />
 	<color
@@ -126,12 +199,6 @@
 		name="LtOrange"
 		value="1 .85 .73 1" />
 	<color
-		name="MdBlue"
-		value=".07 .38 .51 1" />
-	<color
-		name="DkBlue"
-		value=".06 .06 .3 1" />
-	<color
 		name="LtRed"
 		value="1 0.2 0.2 1" />
 	<color
@@ -140,12 +207,6 @@
 	<color
 		name="Red_80"
 		value="1 0 0 0.8" />
-	<color
-		name="DkRed"
-		value="0.3 0.06 0.06 1" />
-	<color
-		name="Green_80"
-		value="0 1 0 0.8" />
 	<color
 		name="Blue_80"
 		value="0 0 1 0.8" />
@@ -167,20 +228,11 @@
 
 	<color
 		name="AccordionHeaderTextColor"
-		reference="LtGray" />
+		reference="UiText" />
 	<color
 		name="AgentChatColor"
 		reference="White" />
-	<color
-		name="AlertBoxColor"
-		value="0.24 0.24 0.24 1" />
 	<!-- Same value as NotifyCautionBoxColor -->
-	<color
-		name="AlertCautionBoxColor"
-		value="1 0.82 0.46 1" />
-	<color
-		name="AlertCautionTextColor"
-		reference="LtYellow" />
 	<!-- Same reference as AvatarListItemIconOnlineColor -->
 	<color
 		name="AvatarListItemIconDefaultColor"
@@ -210,13 +262,7 @@
 		name="BadgeLabelColor"
 		reference="White" />
 	<color
-		name="ButtonBorderColor"
-		reference="Unused?" />
-	<color
 		name="ButtonCautionImageColor"
-		reference="Unused?" />
-	<color
-		name="ButtonColor"
 		reference="Unused?" />
 	<color
 		name="ButtonFlashBgColor"
@@ -226,38 +272,20 @@
 		reference="White" />
 	<color
 		name="ButtonLabelColor"
-		reference="White" />
+		reference="UiButtonText" />
 	<color
 		name="ButtonLabelDisabledColor"
-		reference="White_25" />
+		reference="UiButtonTextDisabled" />
 	<color
 		name="ButtonLabelSelectedColor"
-		reference="White" />
+		reference="UiButtonText" />
 	<color
 		name="ButtonLabelSelectedDisabledColor"
-		reference="White_25" />
-	<color
-		name="ButtonSelectedBgColor"
-		reference="Unused?" />
-	<color
-		name="ButtonSelectedColor"
-		reference="Unused?" />
-	<color
-		name="ButtonUnselectedBgColor"
-		reference="Unused?" />
+		reference="UiButtonTextDisabled" />
 	<color
 		name="ButtonUnselectedFgColor"
 		reference="Unused?" />
-	<color
-		name="ChatHistoryBgColor"
-		reference="Black_50" />
-	<color
-		name="ChatHistoryTextColor"
-		reference="LtGray" />
 	<!-- FIXED: Added missing alpha component (assumed 1.0) -->
-	<color
-		name="ChicletFlashColor"
-		value="0.114 0.1 0.65 1" />
 	<color
 		name="ColorDropShadow"
 		reference="KL2" />
@@ -585,30 +613,15 @@
 		name="FilterTextColor"
 		value="0.0 0.53 0.74 1" />
 	<color
-		name="FloaterButtonImageColor"
-		reference="LtGray" />
-	<color
 		name="FloaterDefaultBackgroundColor"
-		reference="Black_60" />
+		reference="UiWindowBg" />
 	<color
 		name="FloaterFocusBackgroundColor"
-		reference="Black_50" />
-	<color
-		name="FloaterFocusBorderColor"
-		reference="Black_50" />
-	<color
-		name="FloaterUnfocusBorderColor"
-		reference="Black_50" />
+		reference="UiWindowBgFocused" />
 	<color
 		name="FocusColor"
 		reference="EmphasisColor" />
 	<!-- FIXED: was value="White" (string used as value instead of reference) -->
-	<color
-		name="FolderViewLoadingMessageTextColor"
-		reference="White" />
-	<color
-		name="GridFocusPointColor"
-		reference="White_50" />
 	<color
 		name="GridlineBGColor"
 		value="0.92 0.92 1 0.78" />
@@ -619,41 +632,14 @@
 		name="GridlineShadowColor"
 		value="0 0 0 0.31" />
 	<color
-		name="GroupNotifyBoxColor"
-		value="0.4344 0.2456 0.9159 1" />
-	<color
 		name="GroupNotifyTextColor"
-		reference="White"/>
+		reference="UiTextBright" />
 	<color
 		name="GroupNotifyDimmedTextColor"
 		reference="LtGray" />
 	<color
-		name="GroupOverTierColor"
-		value="0.43 0.06 0.06 1" />
-	<color
 		name="HTMLLinkColor"
-		reference="EmphasisColor" />
-	<color
-		name="HealthTextColor"
-		reference="White" />
-	<color
-		name="HelpBgColor"
-		reference="Unused?" />
-	<color
-		name="HelpFgColor"
-		reference="Unused?" />
-	<color
-		name="HelpScrollHighlightColor"
-		reference="Unused?" />
-	<color
-		name="HelpScrollShadowColor"
-		reference="Unused?" />
-	<color
-		name="HelpScrollThumbColor"
-		reference="Unused?" />
-	<color
-		name="HelpScrollTrackColor"
-		reference="Unused?" />
+		reference="UiLink" />
 	<color
 		name="HighlightChildColor"
 		reference="Yellow" />
@@ -664,18 +650,6 @@
 		name="HighlightParentColor"
 		value="0.67 0.63 0.96 1" />
 	<color
-		name="IMHistoryBgColor"
-		reference="Unused?" />
-	<color
-		name="IMHistoryTextColor"
-		reference="Unused?" />
-	<color
-		name="IconDisabledColor"
-		reference="White_25" />
-	<color
-		name="IconEnabledColor"
-		reference="White" />
-	<color
 		name="InventoryBackgroundColor"
 		reference="Transparent" />
 	<color
@@ -685,14 +659,11 @@
 		name="InventoryFocusOutlineColor"
 		reference="White_25" />
 	<color
-		name="InventoryItemSuffixColor"
-		reference="White_25" />
-	<color
 		name="InventoryItemLibraryColor"
-		reference="White" />
+		reference="UiTextBright" />
 	<color
 		name="InventoryItemLinkColor"
-		reference="LtGray_50" />
+		reference="UiTextFaint" />
 	<color
 		name="InventoryMouseOverColor"
 		reference="LtGray_35" />
@@ -701,30 +672,15 @@
 		reference="EmphasisColor" />
 	<color
 		name="LabelDisabledColor"
-		reference="White_50" />
-	<color
-		name="LabelSelectedColor"
-		reference="White" />
+		reference="UiTextDisabled" />
 	<color
 		name="LabelSelectedDisabledColor"
-		reference="White_25" />
+		reference="UiButtonTextDisabled" />
 	<color
 		name="LabelTextColor"
-		reference="LtGray" />
-	<color
-		name="LoginProgressBarBgColor"
-		reference="Unused?" />
-	<color
-		name="LoginProgressBarFgColor"
-		reference="Unused?" />
-	<color
-		name="LoginProgressBoxBorderColor"
-		value="0 0.12 0.24 0" />
+		reference="UiText" />
 	<color
 		name="LoginProgressBoxCenterColor"
-		value="0 0 0 0.78" />
-	<color
-		name="LoginProgressBoxShadowColor"
 		value="0 0 0 0.78" />
 	<color
 		name="LoginProgressBoxTextColor"
@@ -735,9 +691,6 @@
 	<color
 		name="MapAvatarFriendColor"
 		reference="Yellow" />
-	<color
-		name="MapAvatarSelfColor"
-		value="0.53125 0 0.498047 1" />
 	<color
 		name="MapFrustumColor"
 		reference="White_10" />
@@ -757,17 +710,14 @@
 		name="MenuBarBgColor"
 		reference="KL" />
 	<color
-		name="MenuBarGodBgColor"
-		reference="Black_50" />
-	<color
 		name="MenuDefaultBgColor"
-		reference="Black_75" />
+		reference="UiMenuBg" />
 	<color
 		name="MenuItemDisabledColor"
-		reference="LtGray_50" />
+		reference="UiMenuTextDisabled" />
 	<color
 		name="MenuItemEnabledColor"
-		reference="White_70" />
+		reference="UiMenuText" />
 	<color
 		name="MenuItemHighlightBgColor"
 		reference="EmphasisColor_35" />
@@ -776,16 +726,10 @@
 		reference="BeaconColor" />
 	<color
 		name="MenuItemHighlightFgColor"
-		reference="White" />
-	<color
-		name="MenuNonProductionBgColor"
-		reference="Black_75" />
-	<color
-		name="MenuNonProductionGodBgColor"
-		value="0.263 0.325 0.345 1" />
+		reference="UiMenuHighlightText" />
 	<color
 		name="MenuPopupBgColor"
-		reference="Black_75" />
+		reference="UiMenuBg" />
 	<color
 		name="ModelUploaderLabels"
 		value="1 0.6 0 1" />
@@ -794,7 +738,7 @@
 		reference="Black" />
 	<color
 		name="MultiSliderThumbCenterColor"
-		reference="White" />
+		reference="UiSliderThumb" />
 	<color
 		name="MultiSliderThumbCenterSelectedColor"
 		reference="Green" />
@@ -811,9 +755,6 @@
 	<color
 		name="NameTagBackground"
 		value="0 0 0 1" />
-	<color
-		name="NameTagChat"
-		reference="White" />
 	<color
 		name="NameTagFriend"
 		value="0.447 0.784 0.663 1" />
@@ -851,17 +792,8 @@
 	<!-- FIXED: was value="LtGray" (string used as value instead of reference);
 	same value as AlertCautionBoxColor -->
 	<color
-		name="NotifyBoxColor"
-		reference="LtGray" />
-	<color
 		name="NotifyCautionBoxColor"
 		value="1 0.82 0.46 1" />
-	<color
-		name="NotifyCautionWarnColor"
-		reference="White" />
-	<color
-		name="NotifyTextColor"
-		reference="White" />
 	<color
 		name="ObjectBubbleColor"
 		reference="Black_75" />
@@ -873,19 +805,13 @@
 		reference="Red" />
 	<color
 		name="PanelDefaultBackgroundColor"
-		reference="Black_75" />
-	<color
-		name="PanelDefaultHighlightLight"
-		reference="White_50" />
+		reference="UiPanelBg" />
 	<color
 		name="PanelFocusBackgroundColor"
-		reference="Black_60" />
+		reference="UiPanelBgFocused" />
 	<color
 		name="PanelNotificationBackground"
 		value="1 0.3 0.3 0" />
-	<color
-		name="ParcelHoverColor"
-		reference="White" />
 	<color
 		name="PathfindingErrorColor"
 		reference="LtRed" />
@@ -896,15 +822,6 @@
 		name="PathfindingGoodColor"
 		reference="LtGreen" />
 	<!-- Same references as PathfindingErrorColor/WarningColor/GoodColor -->
-	<color
-		name="MaterialErrorColor"
-		reference="LtRed" />
-	<color
-		name="MaterialWarningColor"
-		reference="DrYellow" />
-	<color
-		name="MaterialGoodColor"
-		reference="LtGreen" />
 	<!-- Same reference as PathfindingCharacterBeaconColor -->
 	<color
 		name="PathfindingDefaultBeaconColor"
@@ -919,15 +836,6 @@
 		name="PathfindingCharacterBeaconColor"
 		reference="Red_80" />
 	<!-- FIXED: was value="Black_50" (string used as value instead of reference) -->
-	<color
-		name="PieMenuBgColor"
-		reference="Black_50" />
-	<color
-		name="PieMenuLineColor"
-		value="0 0 0 0.5" />
-	<color
-		name="PieMenuSelectedColor"
-		value="0.72 0.72 0.74 0.3" />
 	<color
 		name="PropertyColorAuction"
 		value="0.5 0 1 0.4" />
@@ -975,22 +883,19 @@
 		reference="EmphasisColor_35" />
 	<color
 		name="ScrollSelectedFGColor"
-		reference="White" />
+		reference="UiListSelectedText" />
 	<color
 		name="ScrollUnselectedColor"
-		reference="LtGray" />
+		reference="UiText" />
 	<color
 		name="ScrollbarThumbColor"
-		reference="White" />
+		reference="UiSliderThumb" />
 	<color
 		name="ScrollbarTrackColor"
 		reference="EmphasisColor_35" />
 	<color
 		name="SelectedOutfitTextColor"
 		reference="EmphasisColor" />
-	<color
-		name="WornOutfitTextColor"
-		value="0.54 0.73 0.87 1" />
 	<!-- S24 : was reference="KL" - KL is MenuBarBgColor's near-black 10%-alpha
 	     background wash, not a text color. Reused here for a FONT color by
 	     mistake, making search-matched menu item text render nearly invisible
@@ -998,7 +903,7 @@
 	     own hover-highlight text color for consistency. -->
 	<color
 		name="SearchableControlHighlightFontColor"
-		reference="White" />
+		reference="UiTextBright" />
 	<color
 		name="SearchableControlHighlightBgColor"
 		value="0.5 0.1 0.1 1" />
@@ -1009,17 +914,11 @@
 		name="SilhouetteParentColor"
 		reference="Yellow" />
 	<color
-		name="SliderDisabledThumbColor"
-		reference="White_25" />
-	<color
 		name="SliderThumbCenterColor"
-		reference="White" />
+		reference="UiSliderThumb" />
 	<color
 		name="SliderThumbOutlineColor"
-		reference="White" />
-	<color
-		name="SliderTrackColor"
-		reference="Unused?" />
+		reference="UiSliderThumb" />
 	<color
 		name="SpeakingColor"
 		reference="FrogGreen" />
@@ -1055,25 +954,19 @@
 		value="0.102 0.102 0.102 1" />
 	<color
 		name="TextFgReadOnlyColor"
-		reference="White_70" />
+		reference="UiTextDim" />
 	<color
 		name="TextFgTentativeColor"
 		value="0.4 0.4 0.4 1" />
 	<color
 		name="TimeTextColor"
-		reference="White" />
+		reference="UiTextBright" />
 	<color
 		name="TitleBarFocusColor"
 		reference="White_10" />
 	<color
 		name="ToastBackground"
 		value="0.3 0.3 0.3 0" />
-	<color
-		name="ToolTipBgColor"
-		value="0.937 0.89 0.655 .65" />
-	<color
-		name="ToolTipBorderColor"
-		value="0.812 0.753 0.851 1" />
 	<color
 		name="ToolTipTextColor"
 		reference="DkGray2" />
@@ -1110,18 +1003,6 @@
 		name="ChatTimestampColor"
 		reference="White" />
 	<color
-		name="MenuBarStreamingBgColor"
-		reference="DkGray" />
-	<color
-		name="MenuBarBetaBgColor"
-		reference="DkBlue" />
-	<color
-		name="MenuBarProjectBgColor"
-		reference="MdBlue" />
-	<color
-		name="MenuBarTestBgColor"
-		reference="KL" />
-	<color
 		name="MeshImportTableNormalColor"
 		value="1 1 1 1"/>
 	<color
@@ -1138,12 +1019,6 @@
 		value="0.3 0.3 0.3 .3" />
 
 	<!-- Profiles -->
-	<color
-		name="StatusUserOnline"
-		reference="White" />
-	<color
-		name="StatusUserOffline"
-		reference="LtGray_35" />
 	<!-- Groups visible in own profiles -->
 	<color
 		name="GroupVisibleInProfile"
@@ -1225,15 +1100,9 @@
 		name="OutfitGalleryItemSelected"
 		value="0.22 0.45 0.35 1" />
 	<color
-		name="OutfitGalleryItemWorn"
-		value="0.33 0.58 0.47 1" />
-	<color
 		name="OutfitGalleryItemUnselected"
 		value="0.4 0.4 0.4 1" />
 	<!-- Same value as DkGray0 (0.27 0.27 0.27 1) -->
-	<color
-		name="PanelGray"
-		value="0.27 0.27 0.27 1" />
 	<!-- Same value as DkGray0 / PanelGray (0.27 0.27 0.27 1) -->
 	<color
 		name="ChatHistoryLog"
@@ -1241,15 +1110,6 @@
 	<color
 		name="PanelDark"
 		value="0.078 0.078 0.078 1" />
-	<color
-		name="PerformanceMid"
-		value="1 0.8 0 1" />
-	<color
-		name="OutfitSnapshotMacMask"
-		value="0.115 0.115 0.115 1"/>
-	<color
-		name="OutfitSnapshotMacMask2"
-		value="0.1 0.1 0.1 1"/>
 	<color
 		name="ChatMentionFont"
 		value="0 0.20 0.20 1" />  
@@ -1273,4 +1133,10 @@
 	<color
 		name="KVSkinArtHue"
 		value="0.5778 0.0611 0.0944 1" />
+  <!-- [S24] the Classic button style, drawn by kvbutton -->
+  <color name="KVButtonClassic" value="0.07 0.16 0.21 0.9" />
+  <color name="KVButtonClassicOn" value="0.21 0.49 0.60 0.92" />
+  <color name="KVButtonClassicHover" value="0.30 0.62 0.62 0.85" />
+  <color name="KVButtonClassicDown" value="0.00 0.46 0.62 0.9" />
+  <color name="KVButtonClassicGloss" value="1 1 1 0.34" />
 </colors>

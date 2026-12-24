@@ -863,28 +863,5 @@ bool LLFollowCamMgr::isScriptedCameraSource(const LLUUID& source)
     return (found_it != mParamMap.end());
 }
 
-void LLFollowCamMgr::dump()
-{
-    S32 param_count = 0;
-    LL_INFOS() << "Scripted camera active stack" << LL_ENDL;
-    for (param_stack_t::iterator param_it = mParamStack.begin();
-        param_it != mParamStack.end();
-        ++param_it)
-    {
-             LL_INFOS() << param_count++ <<
-            " rot_limit: " << (*param_it)->getBehindnessAngle() <<
-            " rot_lag: " << (*param_it)->getBehindnessLag() <<
-            " distance: " << (*param_it)->getDistance() <<
-            " focus: " << (*param_it)->getFocus() <<
-            " foc_lag: " << (*param_it)->getFocusLag() <<
-            " foc_lock: " << ((*param_it)->getFocusLocked() ? "Y" : "N") <<
-            " foc_offset: " << (*param_it)->getFocusOffset() <<
-            " foc_thresh: " << (*param_it)->getFocusThreshold() <<
-            " pitch: " << (*param_it)->getPitch() <<
-            " pos: " << (*param_it)->getPosition() <<
-            " pos_lag: " << (*param_it)->getPositionLag() <<
-            " pos_lock: " << ((*param_it)->getPositionLocked() ? "Y" : "N") <<
-            " pos_thresh: " << (*param_it)->getPositionThreshold() << LL_ENDL;
-    }
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 

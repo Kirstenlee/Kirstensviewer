@@ -28,67 +28,11 @@
 
 class LLMenuItemGL;
 class LLView;
-class LLPanel;
-class LLTabContainer;
 
 #include "llsearchablecontrol.h"
 
 namespace ll
 {
-    namespace prefs
-    {
-        struct SearchableItem;
-        struct PanelData;
-        struct TabContainerData;
-
-        typedef std::shared_ptr< SearchableItem > SearchableItemPtr;
-        typedef std::shared_ptr< PanelData > PanelDataPtr;
-        typedef std::shared_ptr< TabContainerData > TabContainerDataPtr;
-
-        typedef std::vector< TabContainerData > tTabContainerDataList;
-        typedef std::vector< SearchableItemPtr > tSearchableItemList;
-        typedef std::vector< PanelDataPtr > tPanelDataList;
-
-        struct SearchableItem
-        {
-            LLWString mLabel;
-            LLView const *mView;
-            ll::ui::SearchableControl const *mCtrl;
-
-            std::vector< std::shared_ptr< SearchableItem >  > mChildren;
-
-            virtual ~SearchableItem();
-
-            void setNotHighlighted();
-            virtual bool hightlightAndHide( LLWString const &aFilter );
-        };
-
-        struct PanelData
-        {
-            LLPanel const *mPanel;
-            std::string mLabel;
-
-            std::vector< std::shared_ptr< SearchableItem > > mChildren;
-            std::vector< std::shared_ptr< PanelData > > mChildPanel;
-
-            virtual ~PanelData();
-
-            void setNotHighlighted();
-            virtual bool hightlightAndHide( LLWString const &aFilter );
-        };
-
-        struct TabContainerData: public PanelData
-        {
-            LLTabContainer *mTabContainer;
-            virtual bool hightlightAndHide( LLWString const &aFilter );
-        };
-
-        struct SearchData
-        {
-            TabContainerDataPtr mRootTab;
-            LLWString mLastFilter;
-        };
-    }
     namespace statusbar
     {
         struct SearchableItem;

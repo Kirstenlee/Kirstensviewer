@@ -219,7 +219,7 @@
     label_selected="Clear all toolbars"
     layout="topleft"
     left="185"
-    name="btn_clear_all"
+    name="btn_clear_all" role="caution"
     top="636"
     width="130">
     <button.commit_callback function="Toybox.ClearAll" />
@@ -231,7 +231,7 @@
     label_selected="Restore defaults"
     layout="topleft"
     left="335"
-    name="btn_restore_defaults"
+    name="btn_restore_defaults" role="caution"
     top="636"
     width="130">
     <button.commit_callback function="Toybox.RestoreDefaults" />

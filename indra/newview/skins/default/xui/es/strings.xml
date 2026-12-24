@@ -5331,7 +5331,7 @@ Inténtalo incluyendo la ruta de acceso al editor entre comillas
 		Destinos
 	</string>
 	<string name="Command_Environments_Label">
-		Mis entornos
+		Entorno
 	</string>
 	<string name="Command_Facebook_Label">
 		Facebook
@@ -5427,7 +5427,7 @@ Inténtalo incluyendo la ruta de acceso al editor entre comillas
 		Destinos de interés
 	</string>
 	<string name="Command_Environments_Tooltip">
-		Mis entornos
+		Entorno
 	</string>
 	<string name="Command_Facebook_Tooltip">
 		Publicar en Facebook

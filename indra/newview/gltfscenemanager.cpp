@@ -30,14 +30,13 @@
 #include "llviewermenufile.h"
 #include "llappviewer.h"
 #include "lltinygltfhelper.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "llselectmgr.h"
 #include "llagent.h"
 #include "llnotificationsutil.h"
 #include "llvoavatarself.h"
 #include "llvolumeoctree.h"
 #include "gltf/asset.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llviewertexturelist.h"
@@ -327,7 +326,7 @@ void GLTFSceneManager::load(const std::string& filename)
 
     if (asset->load(filename, true))
     {
-        gDebugProgram.bind(); // bind a shader to satisfy LLVertexBuffer assertions
+        gDebugProgram.bind(); // bind a shader to satisfy DXVertexBuffer assertions
         asset->updateTransforms();
 
         // hang the asset off the currently selected object, or off of the avatar if no object is selected
@@ -610,15 +609,15 @@ void GLTFSceneManager::render(bool opaque, bool rigged, bool unlit)
     U8 variant = 0;
     if (rigged)
     {
-        variant |= LLHLSLShader::GLTFVariant::RIGGED;
+        variant |= DXShaderProgram::GLTFVariant::RIGGED;
     }
     if (!opaque)
     {
-        variant |= LLHLSLShader::GLTFVariant::ALPHA_BLEND;
+        variant |= DXShaderProgram::GLTFVariant::ALPHA_BLEND;
     }
     if (unlit)
     {
-        variant |= LLHLSLShader::GLTFVariant::UNLIT;
+        variant |= DXShaderProgram::GLTFVariant::UNLIT;
     }
 
     render(variant);
@@ -633,12 +632,12 @@ void GLTFSceneManager::render(U8 variant)
     // into buckets by material and shader.
 
     // HACK -- implicitly render multi-uv variant
-    if (!(variant & LLHLSLShader::GLTFVariant::MULTI_UV))
+    if (!(variant & DXShaderProgram::GLTFVariant::MULTI_UV))
     {
-        render((U8) (variant | LLHLSLShader::GLTFVariant::MULTI_UV));
+        render((U8) (variant | DXShaderProgram::GLTFVariant::MULTI_UV));
     }
 
-    bool rigged = variant & LLHLSLShader::GLTFVariant::RIGGED;
+    bool rigged = variant & DXShaderProgram::GLTFVariant::RIGGED;
 
     // Dead-object cleanup lives in cleanupDeadObjects() — erasing here would be
     // O(n) waste in this hot loop.
@@ -695,8 +694,8 @@ void GLTFSceneManager::render(Asset& asset, U8 variant)
 
         DXStateDisable cull_face(ds == 1 ? DX_CULL_FACE : 0);
 
-        bool opaque = !(variant & LLHLSLShader::GLTFVariant::ALPHA_BLEND);
-        bool rigged = variant & LLHLSLShader::GLTFVariant::RIGGED;
+        bool opaque = !(variant & DXShaderProgram::GLTFVariant::ALPHA_BLEND);
+        bool rigged = variant & DXShaderProgram::GLTFVariant::RIGGED;
 
         bool shader_bound = false;
 
@@ -720,7 +719,7 @@ void GLTFSceneManager::render(Asset& asset, U8 variant)
 
                 // GLTFMaterials cbuffer bound at b0 (both stages), which pushes
                 // this shader's implicit $Globals to b1 — see
-                // LLRender::syncMatrices()'s reflected-slot bind in llrender.cpp,
+                // DXRender::syncMatrices()'s reflected-slot bind in DXRenderMatrix.cpp,
                 // which avoids colliding with this claim. GLTFNodes has no HLSL
                 // cbuffer yet (node-indexed lookup never ported from GLSL); bound
                 // at b2 regardless so it's ready once that lands — unread until then.
@@ -762,7 +761,7 @@ void GLTFSceneManager::render(Asset& asset, U8 variant)
             else
             {
                 LLFetchedGLTFMaterial::sDefault.bind();
-                LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::GLTF_MATERIAL_ID, -1);
+                DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::GLTF_MATERIAL_ID, -1);
             }
 
             for (auto& pdata : batches[i].mPrimitives)
@@ -787,7 +786,7 @@ void GLTFSceneManager::render(Asset& asset, U8 variant)
                 }
                 else
                 {
-                    LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::GLTF_NODE_ID, pdata.mNodeIndex);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::GLTF_NODE_ID, pdata.mNodeIndex);
                 }
 
                 {
@@ -810,22 +809,22 @@ void GLTFSceneManager::bindTexture(Asset& asset, TextureType texture_type, Textu
 
     S32 uniform[] =
     {
-        LLShaderMgr::DIFFUSE_MAP,
-        LLShaderMgr::NORMAL_MAP,
-        LLShaderMgr::METALLIC_ROUGHNESS_MAP,
-        LLShaderMgr::OCCLUSION_MAP,
-        LLShaderMgr::EMISSIVE_MAP
+        DXShaderLibrary::DIFFUSE_MAP,
+        DXShaderLibrary::NORMAL_MAP,
+        DXShaderLibrary::METALLIC_ROUGHNESS_MAP,
+        DXShaderLibrary::OCCLUSION_MAP,
+        DXShaderLibrary::EMISSIVE_MAP
     };
 
-    S32 channel = LLHLSLShader::sCurBoundShaderPtr->getTextureChannel(uniform[(U8)type_idx]);
+    S32 channel = DXShaderProgram::sCurBoundShaderPtr->getTextureChannel(uniform[(U8)type_idx]);
 
     if (channel > -1)
     {
-        // Routed through LLTexUnit::bind()/LLImageDX::setAddressMode() (both
-        // backend-agnostic) rather than raw GL calls. LLTexUnit's address mode
+        // Routed through DXTexUnit::bind()/DXImage::setAddressMode() (both
+        // backend-agnostic) rather than raw GL calls. DXTexUnit's address mode
         // is one value for both S/T, so an asymmetric glTF sampler
         // (mWrapS != mWrapT) loses that distinction — a minor, rare fidelity gap.
-        // mMagFilter is deliberately not translated: LLTexUnit sets min+mag+mip
+        // mMagFilter is deliberately not translated: DXTexUnit sets min+mag+mip
         // together, and skipping the override preserves the user's
         // graphics-quality min-filter preference for both backends.
         LLViewerTexture* tex = nullptr;
@@ -848,13 +847,13 @@ void GLTFSceneManager::bindTexture(Asset& asset, TextureType texture_type, Textu
 
         if (tex)
         {
-            LLImageDX* img = tex->getGLTexture();
+            DXImage* img = tex->getGLTexture();
             if (img)
             {
                 img->setAddressMode(
-                    (sampler && sampler->mWrapS == CLAMP_TO_EDGE) ? LLTexUnit::TAM_CLAMP :
-                    (sampler && sampler->mWrapS == MIRRORED_REPEAT) ? LLTexUnit::TAM_MIRROR :
-                    LLTexUnit::TAM_WRAP);
+                    (sampler && sampler->mWrapS == CLAMP_TO_EDGE) ? DXTexUnit::TAM_CLAMP :
+                    (sampler && sampler->mWrapS == MIRRORED_REPEAT) ? DXTexUnit::TAM_MIRROR :
+                    DXTexUnit::TAM_WRAP);
             }
 
             gDX.getTexUnit(channel)->bind(tex);
@@ -865,7 +864,7 @@ void GLTFSceneManager::bindTexture(Asset& asset, TextureType texture_type, Textu
 
 void GLTFSceneManager::bind(Asset& asset, Material& material)
 {
-    LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
 
     bindTexture(asset, TextureType::BASE_COLOR, material.mPbrMetallicRoughness.mBaseColorTexture, LLViewerFetchedTexture::sWhiteImagep);
 
@@ -877,7 +876,7 @@ void GLTFSceneManager::bind(Asset& asset, Material& material)
         bindTexture(asset, TextureType::EMISSIVE, material.mEmissiveTexture, LLViewerFetchedTexture::sWhiteImagep);
     }
 
-    shader->uniform1i(LLShaderMgr::GLTF_MATERIAL_ID, (GLint)(&material - &asset.mMaterials[0]));
+    shader->uniform1i(DXShaderLibrary::GLTF_MATERIAL_ID, (S32)(&material - &asset.mMaterials[0]));
 }
 
 LLMatrix4a inverse(const LLMatrix4a& mat)
@@ -1082,7 +1081,7 @@ void renderAssetDebug(LLViewerObject* obj, Asset* asset)
             if (gPipeline.hasRenderDebugMask(LLPipeline::RENDER_DEBUG_RAYCAST))
             {
                 gDX.flush();
-                glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+                DXWireframeScope wireframe;
 
                 // convert raycast to node local space
                 vec4 local_start = node.mAssetMatrixInv * start;
@@ -1100,7 +1099,6 @@ void renderAssetDebug(LLViewerObject* obj, Asset* asset)
                 }
 
                 gDX.flush();
-                glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
             }
 #endif
             gDX.popMatrix();
@@ -1127,8 +1125,8 @@ void GLTFSceneManager::renderDebug()
 
     DXStateDisable cullface(DX_CULL_FACE);
     DXStateEnable blend(DX_BLEND);
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXPipeline::disableLights(gPipeline);
 
     for (auto& obj : mObjects)
@@ -1170,20 +1168,20 @@ void GLTFSceneManager::renderDebug()
                     gDX.multMatrix(glm::value_ptr(node.mAssetMatrix));
                     // render x-axis red, y-axis green, z-axis blue
                     gDX.color4f(1.f, 0.f, 0.f, 0.5f);
-                    gDX.begin(LLRender::LINES);
+                    gDX.begin(DXRender::LINES);
                     gDX.vertex3f(0.f, 0.f, 0.f);
                     gDX.vertex3f(1.f, 0.f, 0.f);
                     gDX.end();
                     gDX.flush();
 
                     gDX.color4f(0.f, 1.f, 0.f, 0.5f);
-                    gDX.begin(LLRender::LINES);
+                    gDX.begin(DXRender::LINES);
                     gDX.vertex3f(0.f, 0.f, 0.f);
                     gDX.vertex3f(0.f, 1.f, 0.f);
                     gDX.end();
                     gDX.flush();
 
-                    gDX.begin(LLRender::LINES);
+                    gDX.begin(DXRender::LINES);
                     gDX.color4f(0.f, 0.f, 1.f, 0.5f);
                     gDX.vertex3f(0.f, 0.f, 0.f);
                     gDX.vertex3f(0.f, 0.f, 1.f);
@@ -1192,7 +1190,7 @@ void GLTFSceneManager::renderDebug()
 
                     // render path to child nodes cyan
                     gDX.color4f(0.f, 1.f, 1.f, 0.5f);
-                    gDX.begin(LLRender::LINES);
+                    gDX.begin(DXRender::LINES);
                     for (auto& child_idx : node.mChildren)
                     {
                         Node& child = asset->mNodes[child_idx];
@@ -1233,7 +1231,7 @@ void GLTFSceneManager::renderDebug()
                 Primitive* primitive = &asset->mMeshes[node->mMesh].mPrimitives[primitive_hit];
 
                 gDX.flush();
-                glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+                DXWireframeScope wireframe;
                 gDX.color3f(1, 0, 1);
                 drawBoxOutline(intersection, LLVector4a(0.1f, 0.1f, 0.1f, 0.f));
 
@@ -1243,7 +1241,6 @@ void GLTFSceneManager::renderDebug()
                 drawBoxOutline(listener->mBounds[0], listener->mBounds[1]);
 
                 gDX.flush();
-                glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
                 gDX.popMatrix();
             }
         }

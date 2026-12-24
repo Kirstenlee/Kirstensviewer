@@ -172,6 +172,8 @@ static OPJ_BOOL opj_tcd_mct_decode(opj_tcd_t *p_tcd,
                                    opj_event_mgr_t *p_manager);
 
 static OPJ_BOOL opj_tcd_dc_level_shift_decode(opj_tcd_t *p_tcd);
+static OPJ_BOOL opj_tcd_sl_capture_begin(opj_tcd_t *p_tcd);
+static OPJ_BOOL opj_tcd_sl_capture_end(opj_tcd_t *p_tcd);
 
 
 static OPJ_BOOL opj_tcd_dc_level_shift_encode(opj_tcd_t *p_tcd);
@@ -1542,6 +1544,119 @@ OPJ_BOOL opj_tcd_encode_tile(opj_tcd_t *p_tcd,
     return OPJ_TRUE;
 }
 
+/* S24 : GPU capture, tile level. Checks that the GPU decoder can take the whole
+ * tile and records the image description. On refusal the reason is left in the
+ * table, OPJ_FALSE comes back and the tile is decoded on the CPU as usual. */
+static OPJ_BOOL opj_tcd_sl_capture_begin(opj_tcd_t *p_tcd)
+{
+    sl_gpu_capture_t* cap = (sl_gpu_capture_t*)p_tcd->sl_capture;
+    opj_tcd_tile_t* tile = p_tcd->tcd_image->tiles;
+    opj_tcp_t* tcp = p_tcd->tcp;
+    OPJ_UINT32 compno, r, nres;
+    int why = SL_GPU_OK;
+
+    sl_gpu_capture_reset(cap);
+    cap->reason = SL_GPU_NOT_REQUESTED;
+
+    if (tile->numcomps < 1 || tile->numcomps > SL_GPU_MAXCOMP ||
+            p_tcd->used_component != NULL) {
+        why = SL_GPU_BAD_COMPONENTS;
+    } else if (!p_tcd->whole_tile_decoding || p_tcd->cp->tw != 1 ||
+               p_tcd->cp->th != 1 || p_tcd->image->x0 != 0 ||
+               p_tcd->image->y0 != 0) {
+        why = SL_GPU_BAD_GEOMETRY;
+    } else if (tcp->mct > 1 || (tcp->mct == 1 && tile->numcomps < 3)) {
+        why = SL_GPU_BAD_TRANSFORM;
+    }
+
+    nres = tile->comps[0].minimum_num_resolutions;
+    if (why == SL_GPU_OK && (nres < 1 || nres > SL_GPU_MAXRES)) {
+        why = SL_GPU_BAD_GEOMETRY;
+    }
+    for (compno = 0; why == SL_GPU_OK && compno < tile->numcomps; ++compno) {
+        const opj_tcd_tilecomp_t* tc = &tile->comps[compno];
+        const opj_tccp_t* tccp = &tcp->tccps[compno];
+        const opj_image_comp_t* ic = &p_tcd->image->comps[compno];
+        if (ic->dx != 1 || ic->dy != 1) {
+            why = SL_GPU_BAD_COMPONENTS;
+        } else if (ic->prec != 8 || ic->sgnd) {
+            why = SL_GPU_BAD_PRECISION;
+        } else if (tccp->cblksty != 0 || tccp->roishift != 0) {
+            why = SL_GPU_BAD_CODING_STYLE;
+        } else if (tccp->qmfbid != tcp->tccps[0].qmfbid) {
+            why = SL_GPU_BAD_TRANSFORM;
+        } else if (tc->x0 != 0 || tc->y0 != 0 ||
+                   tc->minimum_num_resolutions != nres ||
+                   tc->numresolutions != tile->comps[0].numresolutions) {
+            why = SL_GPU_BAD_GEOMETRY;
+        } else {
+            for (r = 0; r < nres; ++r) {
+                const opj_tcd_resolution_t* a = &tc->resolutions[r];
+                const opj_tcd_resolution_t* b = &tile->comps[0].resolutions[r];
+                if (a->x1 != b->x1 || a->y1 != b->y1 || a->x0 != 0 || a->y0 != 0) {
+                    why = SL_GPU_BAD_GEOMETRY;
+                }
+            }
+        }
+    }
+    if (why != SL_GPU_OK) {
+        cap->reason = why;
+        return OPJ_FALSE;
+    }
+
+    for (r = 0; r < nres; ++r) {
+        cap->resW[r] = (OPJ_UINT32)(tile->comps[0].resolutions[r].x1);
+        cap->resH[r] = (OPJ_UINT32)(tile->comps[0].resolutions[r].y1);
+    }
+    cap->width = cap->resW[nres - 1];
+    cap->height = cap->resH[nres - 1];
+    cap->numComps = tile->numcomps;
+    cap->numRes = nres;
+    cap->discard = tile->comps[0].numresolutions - nres;
+    cap->irreversible = (tcp->tccps[0].qmfbid == 0) ? 1U : 0U;
+    cap->mct = tcp->mct;
+    cap->precision = 8;
+    for (compno = 0; compno < tile->numcomps; ++compno) {
+        cap->dcShift[compno] = tcp->tccps[compno].m_dc_level_shift;
+    }
+    cap->lock = opj_mutex_create();
+    return OPJ_TRUE;
+}
+
+/* S24 : GPU capture, after tier-1 has run in capture mode. OPJ_TRUE = table is
+ * complete and the DWT/MCT/shift stages must be skipped; OPJ_FALSE = a block was
+ * refused, the table is emptied and the caller decodes tier-1 on the CPU. */
+static OPJ_BOOL opj_tcd_sl_capture_end(opj_tcd_t *p_tcd)
+{
+    sl_gpu_capture_t* cap = (sl_gpu_capture_t*)p_tcd->sl_capture;
+    OPJ_UINT32 compno;
+
+    if (cap->lock) {
+        opj_mutex_destroy((opj_mutex_t*)cap->lock);
+        cap->lock = NULL;
+    }
+    if (cap->failed != SL_GPU_OK) {
+        cap->active = 0;
+        cap->reason = cap->failed;
+        cap->numBlocks = 0;
+        cap->poolSize = 0;
+        return OPJ_FALSE;
+    }
+    /* the tile planes were never written: drop them so nothing can read garbage as pixels */
+    for (compno = 0; compno < p_tcd->tcd_image->tiles->numcomps; ++compno) {
+        opj_tcd_tilecomp_t* tilec = &p_tcd->tcd_image->tiles->comps[compno];
+        if (tilec->ownsData) {
+            opj_image_data_free(tilec->data);
+        }
+        tilec->data = NULL;
+        tilec->data_size = 0;
+        tilec->ownsData = OPJ_FALSE;
+    }
+    cap->active = 1;
+    cap->reason = SL_GPU_OK;
+    return OPJ_TRUE;
+}
+
 OPJ_BOOL opj_tcd_decode_tile(opj_tcd_t *p_tcd,
                              OPJ_UINT32 win_x0,
                              OPJ_UINT32 win_y0,
@@ -1718,11 +1833,33 @@ OPJ_BOOL opj_tcd_decode_tile(opj_tcd_t *p_tcd,
 
     /*------------------TIER1-----------------*/
 
+    /* S24 : opt-in GPU capture. A refused stream clears sl_capture and falls
+     * through to the normal CPU decode below. */
+    if (p_tcd->sl_capture && !opj_tcd_sl_capture_begin(p_tcd)) {
+        p_tcd->sl_capture = NULL;
+    }
+
     /* FIXME _ProfStart(PGROUP_T1); */
     if (! opj_tcd_t1_decode(p_tcd, p_manager)) {
+        if (p_tcd->sl_capture) {
+            opj_tcd_sl_capture_end(p_tcd); /* S24 : release the table lock, leave it inactive */
+            ((sl_gpu_capture_t*)p_tcd->sl_capture)->active = 0;
+        }
         return OPJ_FALSE;
     }
     /* FIXME _ProfStop(PGROUP_T1); */
+
+    /* S24 : captured - the GPU does the rest, so skip DWT, MCT and the DC shift.
+     * If a block was refused, decode tier-1 on the CPU now and carry on. */
+    if (p_tcd->sl_capture) {
+        if (opj_tcd_sl_capture_end(p_tcd)) {
+            return OPJ_TRUE;
+        }
+        p_tcd->sl_capture = NULL;
+        if (! opj_tcd_t1_decode(p_tcd, p_manager)) {
+            return OPJ_FALSE;
+        }
+    }
 
 
     /* For subtile decoding, now we know the resno_decoded, we can allocate */
@@ -2262,6 +2399,35 @@ static OPJ_BOOL opj_tcd_mct_decode(opj_tcd_t *p_tcd, opj_event_mgr_t *p_manager)
 }
 
 
+#if defined(__AVX2__)
+#include <immintrin.h>
+
+/* [S24] AVX2 body of the 9/7 DC level shift: rounds, clamps and adds the shift eight samples at a time,
+   with the same result as the scalar loop that follows it. Returns how many samples it handled. Only for
+   precisions up to 16 bits, where l_min - shift and l_max - shift cannot overflow. */
+static OPJ_UINT32 opj_tcd_dc_shift_float_avx2(OPJ_INT32 * p, OPJ_UINT32 n, OPJ_INT32 shift,
+        OPJ_INT32 l_min, OPJ_INT32 l_max)
+{
+    const __m256i vlo = _mm256_set1_epi32(l_min - shift);
+    const __m256i vhi = _mm256_set1_epi32(l_max - shift);
+    const __m256i vshift = _mm256_set1_epi32(shift);
+    const __m256i vmax = _mm256_set1_epi32(l_max);
+    const __m256 vbig = _mm256_set1_ps((OPJ_FLOAT32)INT_MAX);
+    OPJ_UINT32 i = 0;
+    for (; i + 8 <= n; i += 8) {
+        __m256 v = _mm256_loadu_ps((const float *)(p + i));
+        /* above 2^31 goes to the maximum, as the scalar > INT_MAX test does; exactly 2^31 falls through to the
+           32-bit conversion like the scalar path, so it clamps to the minimum there too */
+        __m256i big = _mm256_castps_si256(_mm256_cmp_ps(v, vbig, _CMP_GT_OQ));
+        __m256i r = _mm256_cvtps_epi32(v); /* out of range and NaN give INT_MIN, which clamps to the minimum */
+        r = _mm256_add_epi32(_mm256_min_epi32(_mm256_max_epi32(r, vlo), vhi), vshift);
+        r = _mm256_blendv_epi8(r, vmax, big);
+        _mm256_storeu_si256((__m256i *)(p + i), r);
+    }
+    return i;
+}
+#endif
+
 static OPJ_BOOL opj_tcd_dc_level_shift_decode(opj_tcd_t *p_tcd)
 {
     OPJ_UINT32 compno;
@@ -2331,7 +2497,15 @@ static OPJ_BOOL opj_tcd_dc_level_shift_decode(opj_tcd_t *p_tcd)
             }
         } else {
             for (j = 0; j < l_height; ++j) {
-                for (i = 0; i < l_width; ++i) {
+                i = 0;
+#if defined(__AVX2__)
+                if (l_img_comp->prec <= 16) {
+                    i = opj_tcd_dc_shift_float_avx2(l_current_ptr, l_width, l_tccp->m_dc_level_shift,
+                                                    l_min, l_max);
+                    l_current_ptr += i;
+                }
+#endif
+                for (; i < l_width; ++i) {
                     OPJ_FLOAT32 l_value = *((OPJ_FLOAT32 *) l_current_ptr);
                     if (l_value > (OPJ_FLOAT32)INT_MAX) {
                         *l_current_ptr = l_max;

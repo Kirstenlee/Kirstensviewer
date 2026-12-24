@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Add Wearable Gear Menu"><menu_item_check name="sort_by_most_recent" label="Sorteren op meest recent" /><menu_item_check name="sort_by_name" label="Sorteren op naam" /><menu_item_check name="sort_by_type" label="Sorteren op type" /></toggleable_menu>

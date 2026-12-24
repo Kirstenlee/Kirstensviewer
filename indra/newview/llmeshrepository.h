@@ -34,7 +34,7 @@
 #include "lluuid.h"
 #include "llviewertexture.h"
 #include "llvolume.h"
-#include "lldeadmantimer.h"
+#include "lltimer.h"
 #include "httpcommon.h"
 #include "httprequest.h"
 #include "httpoptions.h"
@@ -856,8 +856,6 @@ public:
     static std::atomic<U32> sCacheWrites;
     static U32 sMaxLockHoldoffs;                // Maximum sequential locking failures
 
-    static LLDeadmanTimer sQuiescentTimer;      // Time-to-complete-mesh-downloads after significant events
-
     // Estimated triangle count of the largest LOD
     F32 getEstTrianglesMax(LLUUID mesh_id);
     F32 getEstTrianglesStreamingCost(LLUUID mesh_id);
@@ -895,7 +893,6 @@ public:
     bool hasSkinInfo(const LLUUID& mesh_id);
     bool hasHeader(const LLUUID& mesh_id) const;
 
-    void buildHull(const LLVolumeParams& params, S32 detail);
     void buildPhysicsMesh(LLModel::Decomposition& decomp);
 
     bool meshUploadEnabled();
@@ -911,12 +908,6 @@ public:
                      LLHandle<LLWholeModelUploadObserver> upload_observer = (LLHandle<LLWholeModelUploadObserver>()));
 
     S32 getMeshSize(const LLUUID& mesh_id, S32 lod) const;
-
-    // Quiescent timer management, main thread only.
-    static void metricsStart();
-    static void metricsStop();
-    static void metricsProgress(unsigned int count);
-    static void metricsUpdate();
 
     typedef std::unordered_map<LLUUID, MeshLoadData> mesh_load_map;
     mesh_load_map mLoadingMeshes[4];

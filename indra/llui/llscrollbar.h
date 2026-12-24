@@ -53,7 +53,7 @@ public:
 		Optional<S32>					step_size;
 		Optional<S32>					thickness;
 
-		Optional<LLUIImage*>			thumb_image_vertical,
+		Optional<DXUIImage*>			thumb_image_vertical,
 										thumb_image_horizontal,
 										track_image_horizontal,
 										track_image_vertical;
@@ -157,10 +157,10 @@ private:
 
 	bool				mBGVisible;
 
-	LLUIImagePtr		mThumbImageV;
-	LLUIImagePtr		mThumbImageH;
-	LLUIImagePtr		mTrackImageV;
-	LLUIImagePtr		mTrackImageH;
+	DXUIImagePtr		mThumbImageV;
+	DXUIImagePtr		mThumbImageH;
+	DXUIImagePtr		mTrackImageV;
+	DXUIImagePtr		mTrackImageH;
 
 	S32					mThickness;
 

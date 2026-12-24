@@ -67,11 +67,6 @@ constexpr F32 CONTEXT_CONE_IN_ALPHA = 0.f;
 constexpr F32 CONTEXT_CONE_OUT_ALPHA = 1.f;
 constexpr F32 CONTEXT_CONE_FADE_TIME = .08f;
 
-// S24: fade-in only (see FLOATER_FADE_IN_TIME's use in LLFloater::draw()) - fade-out was judged
-// too hazardous for a first pass (would mean deferring closeFloater()'s final hide/destroy),
-// so floaters still close instantly. Easy to back out: this constant and its one use site.
-constexpr F32 FLOATER_FADE_IN_TIME = 0.25f;
-
 namespace LLFloaterEnums
 {
 	enum EOpenPositioning
@@ -181,7 +176,7 @@ public:
 		
 		Optional<LLFloaterEnums::EOpenPositioning>	positioning;
 		
-        Optional<const LLFontDX*> header_font;
+        Optional<const DXFont*> header_font;
 		Optional<S32>			header_height,
                                 legacy_header_height, // HACK see initFromXML()
                                 header_vpad;
@@ -190,13 +185,13 @@ public:
 								rel_y;
 
 		// Images for top-right controls
-		Optional<LLUIImage*>	close_image,
+		Optional<DXUIImage*>	close_image,
 								restore_image,
 								minimize_image,
 								tear_off_image,
 								dock_image,
 								help_image;
-		Optional<LLUIImage*>	close_pressed_image,
+		Optional<DXUIImage*>	close_pressed_image,
 								restore_pressed_image,
 								minimize_pressed_image,
 								tear_off_pressed_image,
@@ -310,6 +305,7 @@ public:
     S32             getMinWidth() const{ return mMinWidth; }
     S32             getMinHeight() const{ return mMinHeight; }
     S32             getHeaderHeight() const { return mHeaderHeight; }
+    bool            getShowTitle() const { return mShowTitle; }
 
     // S24 glass: a floater whose body is drawn by an S24 view draws only its title bar itself, and the body is see-through
     // by the Window opacity settings (active and inactive) times KVWindowGlass. The S24 views mark their floater while they draw.
@@ -453,8 +449,8 @@ private:
 
     // Images and tooltips are named in the XML, but we want to look them
     // up by index.
-    static LLUIImage*   getButtonImage(const Params& p, EFloaterButton e);
-    static LLUIImage*   getButtonPressedImage(const Params& p, EFloaterButton e);
+    static DXUIImage*   getButtonImage(const Params& p, EFloaterButton e);
+    static DXUIImage*   getButtonPressedImage(const Params& p, EFloaterButton e);
 
     /**
      * @params is_chrome - if floater is Chrome it means that floater will never get focus.
@@ -529,6 +525,7 @@ private:
     S32             mMinHeight;
     S32             mHeaderHeight;      // height in pixels of header for title, drag bar
     bool            mKVGlass = false;
+    bool            mShowTitle = true;
     S32             mLegacyHeaderHeight;// HACK see initFloaterXML()
 
     bool            mMinimized;
@@ -538,10 +535,6 @@ private:
 
     bool            mFirstLook;         // true if the _next_ time this floater is visible will be the first time in the session that it is visible.
 
-    // S24: reset to 0 whenever this floater becomes visible (onVisibilityChange()) - draw()
-    // ramps alpha 0->1 over FLOATER_FADE_IN_TIME from this timer, then it's simply ignored
-    // (saturates past 1.0 forever after, no separate "done" flag needed).
-    LLFrameTimer    mFadeInTimer;
 
     typedef std::set<LLHandle<LLFloater> > handle_set_t;
     typedef std::set<LLHandle<LLFloater> >::iterator handle_set_iter_t;

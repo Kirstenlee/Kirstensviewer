@@ -28,7 +28,7 @@
 #include "llviewerpartsource.h"
 
 #include "llviewercontrol.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llagent.h"
 #include "lldrawable.h"
@@ -38,7 +38,7 @@
 #include "llviewerobjectlist.h"
 #include "llvoavatar.h"
 #include "llworld.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "lluicolortable.h"
 
 
@@ -117,7 +117,7 @@ LLViewerPartSourceScript::LLViewerPartSourceScript(LLViewerObject *source_objp) 
     mPosAgent = mSourceObjectp->getPositionAgent();
     mImagep = LLViewerFetchedTexture::sDefaultParticleImagep;
 
-    mImagep->setAddressMode(LLTexUnit::TAM_CLAMP);
+    mImagep->setAddressMode(DXTexUnit::TAM_CLAMP);
 }
 
 
@@ -665,8 +665,8 @@ void LLViewerPartSourceSpiral::update(const F32 dt)
         part->mScale.mV[0] = 0.25f;
         part->mScale.mV[1] = 0.25f;
         part->mParameter = ll_frand(F_TWO_PI);
-        part->mBlendFuncDest = LLRender::BF_ONE_MINUS_SOURCE_ALPHA;
-        part->mBlendFuncSource = LLRender::BF_SOURCE_ALPHA;
+        part->mBlendFuncDest = DXRender::BF_ONE_MINUS_SOURCE_ALPHA;
+        part->mBlendFuncSource = DXRender::BF_SOURCE_ALPHA;
         part->mStartGlow = 0.f;
         part->mEndGlow = 0.f;
         part->mGlow = LLColor4U(0, 0, 0, 0);
@@ -861,8 +861,8 @@ void LLViewerPartSourceBeam::update(const F32 dt)
         part->mVelocity = mTargetPosAgent - mPosAgent;
 
         // S24: ADDITIVE BLENDING for bright glowing particles (not standard alpha blend)
-        part->mBlendFuncDest = LLRender::BF_ONE;  // Additive!
-        part->mBlendFuncSource = LLRender::BF_SOURCE_ALPHA;
+        part->mBlendFuncDest = DXRender::BF_ONE;  // Additive!
+        part->mBlendFuncSource = DXRender::BF_SOURCE_ALPHA;
 
         // S24: Add glow component for extra brightness
         part->mStartGlow = 0.3f;
@@ -973,8 +973,8 @@ void LLViewerPartSourceChat::update(const F32 dt)
         part->mScale.mV[0] = 0.25f;
         part->mScale.mV[1] = 0.25f;
         part->mParameter = ll_frand(F_TWO_PI);
-        part->mBlendFuncDest = LLRender::BF_ONE_MINUS_SOURCE_ALPHA;
-        part->mBlendFuncSource = LLRender::BF_SOURCE_ALPHA;
+        part->mBlendFuncDest = DXRender::BF_ONE_MINUS_SOURCE_ALPHA;
+        part->mBlendFuncSource = DXRender::BF_SOURCE_ALPHA;
         part->mStartGlow = 0.f;
         part->mEndGlow = 0.f;
         part->mGlow = LLColor4U(0, 0, 0, 0);

@@ -1,0 +1,3549 @@
+# Dutch words for text drawn by code: english<TAB>context<TAB>translation
+LOADING MOTION		BEWEGING LADEN
+PLAYING - WORLD		SPEELT - WERELD
+PLAYING - LOCAL		SPEELT - LOKAAL
+STARTING		STARTEN
+READY		KLAAR
+IN	ease	IN
+HOLD	ease	AANHOUDEN
+OUT	ease	UIT
+LOOP		HERHALEN
+ANIMATION		ANIMATIE
+Animation		Animatie
+DESCRIPTION		BESCHRIJVING
+STOP		STOP
+PLAY LOCALLY		LOKAAL AFSPELEN
+Playing on you only		Speelt alleen bij jou
+Only you can see it		Alleen jij ziet het
+PLAY IN WORLD		IN WERELD AFSPELEN
+Visible to everyone nearby		Zichtbaar voor iedereen in de buurt
+Other people can see it		Anderen kunnen het zien
+PRIORITY		PRIORITEIT
+DURATION		DUUR
+JOINTS		GEWRICHTEN
+EASE IN		SOEPEL IN
+EASE OUT		SOEPEL UIT
+YES		JA
+NO		NEE
+Fetching the animation, play unlocks when it is ready		Animatie ophalen, afspelen kan zodra ze klaar is
+Everyone nearby can see this animation		Iedereen in de buurt kan deze animatie zien
+Only you can see this animation		Alleen jij kunt deze animatie zien
+Motion loaded		Beweging geladen
+Appearance		Uiterlijk
+EDIT WEARABLE		DRAAGBAAR ITEM BEWERKEN
+EDIT OUTFIT		OUTFIT BEWERKEN
+APPEARANCE		UITERLIJK
+Math		Rekenen
+RAM		RAM
+Disk		Schijf
+Graphics		Grafisch
+Running: [TEST]...		Bezig: [TEST]...
+Done		Klaar
+Ready		Klaar
+Cores		Kernen
+[CORES] cores, [THREADS] threads		[CORES] kernen, [THREADS] threads
+[THREADS] threads		[THREADS] threads
+Memory		Geheugen
+Driver		Stuurprogramma
+Cache drive		Cacheschijf
+[DRIVE] [FREE] GB free of [TOTAL] GB		[DRIVE] [FREE] GB vrij van [TOTAL] GB
+Viewer		Viewer
+Running		Bezig
+please wait		even wachten
+[PERCENT] faster		[PERCENT] sneller
+[PERCENT] slower		[PERCENT] trager
+than the reference rig		dan de referentiepc
+than the reference rig, last run		dan de referentiepc, laatste keer
+Not run yet		Nog niet uitgevoerd
+1000 Kmarks matches the reference rig		1000 Kmarks komt overeen met de referentiepc
+Stop		Stoppen
+Run benchmark		Benchmark starten
+VSync on: capped by the display		VSync aan: begrensd door het scherm
+VSync on: this score will be capped		VSync aan: deze score wordt begrensd
+[PERCENT] vs reference		[PERCENT] t.o.v. referentie
+reference [VALUE] [UNIT]		referentie [VALUE] [UNIT]
+GRAPHICS STRESS VIEW		GRAFISCHE STRESSWEERGAVE
+HISTORY		HISTORIE
+[COUNT] run		[COUNT] keer
+[COUNT] runs		[COUNT] keer
+Run the benchmark twice to see a trend		Voer de benchmark twee keer uit voor een trend
+1000 reference		1000 referentie
+[SCORE]  best		[SCORE]  beste
+THIS COMPUTER		DEZE COMPUTER
+what was measured		wat er gemeten is
+Copy result		Resultaat kopiëren
+Click again to clear		Klik nogmaals om te wissen
+Clear history		Historie wissen
+Copied to the clipboard		Naar het klembord gekopieerd
+Compact		Compact
+Benchmark		Benchmark
+Press Deal to start a hand.		Druk op Delen om een hand te beginnen.
+Push - both blackjack.		Gelijkspel - beide blackjack.
+Blackjack! You win [AMOUNT].		Blackjack! Je wint [AMOUNT].
+Dealer has blackjack. You lose.		De dealer heeft blackjack. Je verliest.
+Your move: hit, stand, or double.		Jouw beurt: kaart, passen of verdubbelen.
+Bust! You lose.		Kapot! Je verliest.
+Bust on double! You lose.		Kapot na verdubbelen! Je verliest.
+Cashed out at [AMOUNT]. New stake: 500.		Uitbetaald bij [AMOUNT]. Nieuwe inzet: 500.
+Dealer busts with [TOTAL]. You win [AMOUNT].		De dealer gaat kapot met [TOTAL]. Je wint [AMOUNT].
+Dealer wins, [DEALER] to [YOU].		De dealer wint, [DEALER] tegen [YOU].
+You win, [YOU] to [DEALER].		Je wint, [YOU] tegen [DEALER].
+Push at [TOTAL].		Gelijkspel op [TOTAL].
+[RESULT]  (Deal for another hand.)		[RESULT]  (Delen voor een nieuwe hand.)
+Broke! Bankroll reset to 500.		Blut! Bankroll weer op 500.
+BANKROLL		BANKROLL
+BET		INZET
+BEST		BESTE
+Cash out		Uitbetalen
+DEALER		DEALER
+YOU		JIJ
+Deal	blackjack	Delen
+Hit	blackjack	Kaart
+Stand	blackjack	Passen
+Double	blackjack	Verdubbelen
+BUILD TOOLS		BOUWGEREEDSCHAP
+Window colours		Vensterkleuren
+Focus	build tool	Focus
+Move	build tool	Verplaats
+Edit	build tool	Bewerken
+Create	build tool	Maken
+Land	build tool	Land
+Focus tool (Ctrl+1)		Focusgereedschap (Ctrl+1)
+Move tool (Ctrl+2)		Verplaatsgereedschap (Ctrl+2)
+Edit tool (Ctrl+3)		Bewerkgereedschap (Ctrl+3)
+Create tool (Ctrl+4)		Maakgereedschap (Ctrl+4)
+Land tool (Ctrl+5)		Landgereedschap (Ctrl+5)
+Zoom		Zoomen
+Drag to move an object in the world.		Sleep om een object in de wereld te verplaatsen.
+Grid		Raster
+GRID OPTIONS		RASTEROPTIES
+See more grid options		Meer rasteropties bekijken
+APPLY		TOEPASSEN
+Modify selected land		Geselecteerd land aanpassen
+Size		Grootte
+Strength		Sterkte
+UNDO		ONGEDAAN
+Undo		Ongedaan maken
+REDO		OPNIEUW
+Redo		Opnieuw
+DUPLICATE		DUPLICEREN
+Duplicate the selection		De selectie dupliceren
+TAKE		NEMEN
+Take into your inventory		In je inventaris nemen
+TAKE COPY		KOPIE NEMEN
+Take a copy into your inventory		Een kopie in je inventaris nemen
+FOCUS		FOCUS
+Focus on the selection		Focussen op de selectie
+ZOOM		ZOOMEN
+Zoom to the selection		Inzoomen op de selectie
+Previous part or face (Ctrl+,)		Vorig deel of vlak (Ctrl+,)
+Next part or face (Ctrl+.)		Volgend deel of vlak (Ctrl+.)
+LINK		LINKEN
+Link (Ctrl+L)		Linken (Ctrl+L)
+UNLINK		ONTLINKEN
+Unlink (Ctrl+Shift+L)		Ontlinken (Ctrl+Shift+L)
+SELECT...		SELECTEER...
+Selection and snapping options		Opties voor selecteren en uitlijnen
+Err		Fout
+Overflow		Overloop
+VERY FUNNY!		HEEL GRAPPIG!
+L$ per US$ (live)		L$ per US$ (live)
+L$ per US$ (saved)		L$ per US$ (opgeslagen)
+regions wide		regio's breed
+regions		regio's
+from tape		van strook
+Calculator		Rekenmachine
+Tape		Strook
+SECOND LIFE CONVERSIONS		SECOND LIFE-OMREKENINGEN
+scroll for more		scroll voor meer
+TAPE		STROOK
+Clear		Wissen
+Finished calculations and conversions appear here		Voltooide berekeningen en omrekeningen verschijnen hier
+Lens		Lens
+Presets		Voorinstellingen
+Guides		Hulplijnen
+Recorder		Recorder
+TRACK		SPOOR
+Front view		Vooraanzicht
+Side view		Zijaanzicht
+Rear view		Achteraanzicht
+Object view		Objectaanzicht
+Mouselook		Mouselook
+Fewer controls		Minder knoppen
+Lens, presets, guides and the recorder		Lens, voorinstellingen, hulplijnen en recorder
+[DISTANCE] m  |  view [ANGLE]		[DISTANCE] m  |  hoek [ANGLE]
+View angle		Kijkhoek
+Wide 24		Breed 24
+Normal 60		Normaal 60
+Tele 85		Tele 85
+Heading [HEADING]   Elevation [ELEVATION]   Distance [DISTANCE] m		Koers [HEADING]   Hoogtehoek [ELEVATION]   Afstand [DISTANCE] m
+Reset camera		Camera resetten
+Precise controls		Precieze bediening
+No saved camera presets yet.		Nog geen opgeslagen cameraposities.
+Save this view...		Deze weergave opslaan...
+Manage		Beheren
+Show the guide on screen		De hulplijn op het scherm tonen
+Thirds	guide	Derden
+Golden	guide	Gulden
+Cross	guide	Kruis
+Safe	guide	Veilig
+Diagonal	guide	Diagonaal
+Triangle	guide	Driehoek
+Opacity		Dekking
+Scale		Schaal
+Record the camera. It unlocks from the avatar while recording.		De camera opnemen. Tijdens het opnemen komt ze los van de avatar.
+Stop recording or playback		Opnemen of afspelen stoppen
+Play the recorded path. The avatar can still move.		Het opgenomen pad afspelen. De avatar kan nog bewegen.
+Pause playback		Afspelen pauzeren
+Clear the recorded path		Het opgenomen pad wissen
+Recording		Opnemen
+Playing		Speelt af
+Paused		Gepauzeerd
+Loop		Herhalen
+Smooth		Vloeiend
+Camera reset		Camera gereset
+CHANGE IMAGE		AFBEELDING WIJZIGEN
+SEVERAL		MEERDERE
+FOLDER		MAP
+ITEM		ITEM
+MULTIPLE IMAGES		MEERDERE AFBEELDINGEN
+NO IMAGE YET		NOG GEEN AFBEELDING
+Each item has its own		Elk item heeft een eigen
+Drop a texture here, or pick an action below		Zet hier een textuur neer of kies hieronder een actie
+Hover an action to see what it does		Wijs een actie aan om te zien wat ze doet
+Drop a texture on the picture to use it		Sleep een textuur op de afbeelding om die te gebruiken
+mention		vermelding
+link		link
+Widen this list		Deze lijst breder maken
+ACTIVE		ACTIEF
+LOG		LOGBOEK
+Conversation log and saved history		Gesprekkenlogboek en opgeslagen historie
+Narrow this list		Deze lijst smaller maken
+PINNED		VASTGEZET
+HERE		HIER
+GROUPS AND CONFERENCES		GROEPEN EN CONFERENTIES
+PEOPLE		MENSEN
+1 person nearby		1 persoon in de buurt
+[COUNT] people nearby		[COUNT] mensen in de buurt
+Draft:		Concept:
+OWN WINDOW		EIGEN VENSTER
+UNPIN		LOSMAKEN
+PIN		VASTZETTEN
+Keep this conversation at the top of the list		Dit gesprek bovenaan de lijst houden
+Start a conversation		Een gesprek beginnen
+Sort, preferences, log and translation		Sorteren, voorkeuren, logboek en vertaling
+TALK		PRAAT
+HOLD TO SPEAK		HOUD VAST: SPREEK
+Speak with your microphone		Spreken met je microfoon
+Everyone within chat range		Iedereen binnen chatbereik
+Private conversation		Privégesprek
+Online		Online
+Offline		Offline
+Group conversation		Groepsgesprek
+Conference		Conferentie
+voice on		spraak aan
+End this conversation		Dit gesprek beëindigen
+PUT BACK		TERUGZETTEN
+CARD		KAART
+Show or hide the person's card		De kaart van deze persoon tonen of verbergen
+Show or hide the people in this conversation		De mensen in dit gesprek tonen of verbergen
+Saved history of this conversation		Opgeslagen historie van dit gesprek
+FIND		ZOEK
+Find in this conversation		Zoeken in dit gesprek
+VIEW		WEERGAVE
+How messages are shown		Hoe berichten worden getoond
+PERSON		PERSOON
+Actions on this person		Acties voor deze persoon
+ADD		ERBIJ
+Add someone to this conversation		Iemand aan dit gesprek toevoegen
+HANG UP		OPHANGEN
+CALL		BELLEN
+WHISPER		FLUISTER
+SAY		ZEG
+SHOUT		ROEP
+Enter whispers (also Shift+Enter)		Enter fluistert (ook Shift+Enter)
+Enter says		Enter zegt
+Enter shouts (also Ctrl+Enter)		Enter roept (ook Ctrl+Enter)
+TRANSLATE: ON		VERTALEN: AAN
+TRANSLATE		VERTALEN
+Translate incoming chat		Binnenkomende chat vertalen
+SEND		STUUR
+QUICK CHAT		SNELCHAT
+Esc closes		Esc sluit
+offline message		offline bericht
+Change the order		De volgorde wijzigen
+SORT: NAME		SORTEER: NAAM
+SORT: DATE		SORTEER: DATUM
+LOG WINDOW		LOGVENSTER
+The conversation log in its own window		Het gesprekkenlogboek in een eigen venster
+FRIENDS TOP		VRIENDEN EERST
+Friends listed before others		Vrienden vóór de anderen tonen
+BLOCKED		GEBLOKKEERD
+Show people you have blocked		Mensen tonen die je hebt geblokkeerd
+IM		IM
+Group		Groep
+Local		Lokaal
+OPEN FILE		BESTAND
+Open the saved transcript in your text editor		Het opgeslagen transcript openen in je teksteditor
+REPLY (IM)		ANTWOORD (IM)
+Open a conversation		Een gesprek openen
+Saved history, read only		Opgeslagen historie, alleen lezen
+< OLDER		< OUDER
+NEWER >		NIEUWER >
+History is not available		Historie is niet beschikbaar
+Open in another history window: close that to read it here		Open in een ander historievenster: sluit dat om het hier te lezen
+Loading...		Laden...
+Page [PAGE] of [COUNT]		Pagina [PAGE] van [COUNT]
+Nothing saved		Niets opgeslagen
+blocked		geblokkeerd
+voice blocked		spraak geblokt
+text blocked		tekst geblokt
+Not on your friends list		Niet in je vriendenlijst
+friend		vriend
+Voice blocked by you		Spraak door jou geblokkeerd
+Text blocked by you		Tekst door jou geblokkeerd
+Blocked by you		Door jou geblokkeerd
+PROFILE		PROFIEL
+TELEPORT		TELEPORT
+REQUEST TP		VRAAG TP
+PAY		BETALEN
+SHARE		DELEN
+MAP		KAART
+ZOOM IN		INZOOMEN
+UNFRIEND		ONTVRIENDEN
+ADD FRIEND		WORD VRIEND
+INVITE...		NODIG UIT...
+UNBLOCK		DEBLOKKEREN
+BLOCK		BLOKKEREN
+REPORT		MELDEN
+PEOPLE HERE		MENSEN HIER
+PARTICIPANTS		DEELNEMERS
+Hidden by a restriction		Verborgen door een beperking
+DISTANCE		AFSTAND
+NAME		NAAM
+RECENT		RECENT
+Change the order of the list		De volgorde van de lijst wijzigen
+INFO		INFO
+Profile		Profiel
+muted		gedempt
+mod		mod
+MODERATOR		MODERATOR
+MUTE ALL		ALLES DEMPEN
+Mute everyone's voice		De spraak van iedereen dempen
+UNMUTE ALL		DEMPEN UIT
+Allow everyone to speak		Iedereen laten spreken
+UNMUTE		DEMPEN UIT
+MUTE		DEMPEN
+The picked person's voice		De spraak van de gekozen persoon
+TEXT: OFF		TEKST: UIT
+TEXT: ON		TEKST: AAN
+Whether the picked person may type here		Of de gekozen persoon hier mag typen
+BAN...		VERBAN...
+Ban the picked person from the group		De gekozen persoon uit de groep verbannen
+Pick a person		Kies een persoon
+No place set		Geen plaats ingesteld
+You have the most classifieds you can have		Je hebt het maximale aantal advertenties
+A classified needs a title.		Een advertentie heeft een titel nodig.
+The title must start with a letter or a number.		De titel moet met een letter of cijfer beginnen.
+The least a listing can cost is L$ [PRICE].		Een vermelding kost minstens L$ [PRICE].
+You do not have L$ [PRICE] for this listing.		Je hebt geen L$ [PRICE] voor deze vermelding.
+Published		Gepubliceerd
+Saved		Opgeslagen
+Classified deleted		Advertentie verwijderd
+SELECT CLASSIFIED PICTURE		KIES AFBEELDING VOOR ADVERTENTIE
++ New		+ Nieuw
+Untitled		Naamloos
+Loading your classifieds...		Je advertenties laden...
+No classifieds yet		Nog geen advertenties
+Write one to show a place, a shop or a service in search.		Schrijf er een om een plek, winkel of dienst in de zoekfunctie te tonen.
+New classified		Nieuwe advertentie
+PICTURE AND DETAILS		AFBEELDING EN GEGEVENS
+No picture		Geen afbeelding
+Change picture		Afbeelding wijzigen
+Use parcel picture		Perceelafbeelding gebruiken
+Title		Titel
+Description		Beschrijving
+No description.		Geen beschrijving.
+WHERE IT POINTS		WAAR HIJ NAAR WIJST
+Set to my location		Mijn locatie gebruiken
+LISTING		VERMELDING
+Status		Status
+Not published yet		Nog niet gepubliceerd
+Expired		Verlopen
+Live		Actief
+Live, 1 day left		Actief, nog 1 dag
+Live, [COUNT] days left		Actief, nog [COUNT] dagen
+Listed on		Vermeld op
+Expired on		Verlopen op
+Expires		Verloopt
+Price for this listing		Prijs van deze vermelding
+Renew automatically		Automatisch verlengen
+CATEGORY		CATEGORIE
+The categories are still loading.		De categorieën worden nog geladen.
+CONTENT RATING		INHOUDSCLASSIFICATIE
+Mature regions		Volwassenenregio's
+Everyone		Iedereen
+IN SEARCH		IN ZOEKEN
+preview		voorbeeld
+PERFORMANCE		PRESTATIES
+clicks so far		klikken tot nu toe
+Teleports		Teleports
+Map clicks		Kaartklikken
+Profile clicks		Profielklikken
+Publish for L$ [PRICE]		Publiceren voor L$ [PRICE]
+Save changes		Wijzigingen opslaan
+Discard		Verwerpen
+Delete		Verwijderen
+Copy link		Link kopiëren
+Teleport		Teleporteren
+Map		Kaart
+Creator's profile		Profiel van maker
+Not published yet. It stays here until you publish or discard it.		Nog niet gepubliceerd. Blijft hier tot je publiceert of verwerpt.
+This classified has expired. Saving does not list it again.		Deze advertentie is verlopen. Opslaan plaatst haar niet opnieuw.
+PUBLISH THIS CLASSIFIED		DEZE ADVERTENTIE PUBLICEREN
+Listed for		Vermeld voor
+[COUNT] days		[COUNT] dagen
+Charged now		Nu in rekening gebracht
+Balance after		Saldo daarna
+Pay L$ [PRICE] and publish		L$ [PRICE] betalen en publiceren
+Cancel		Annuleren
+Discarded		Verworpen
+Copied classified link		Advertentielink gekopieerd
+COPIED		GEKOPIEERD
+COPY		KOPIËREN
+Resume		Hervatten
+Pause		Pauzeren
+Object Weights		Objectgewichten
+ADVANCED		GEAVANCEERD
+Grid Options		Rasteropties
+Grid units of [SIZE] m		Rastereenheden van [SIZE] m
+MATERIAL EDITOR		MATERIAALEDITOR
+LIVE  -  changes go straight onto the selected faces		LIVE  -  wijzigingen gaan direct op de geselecteerde vlakken
+MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it		MATERIAAL IN INVENTARIS  -  in de wereld verandert niets tot je het toepast
+NEW FROM FILE  -  nothing in the world changes until you apply it		NIEUW UIT BESTAND  -  in de wereld verandert niets tot je het toepast
+SAVE TO INVENTORY...		OPSLAAN IN INVENTARIS...
+Keep a copy of this material in your inventory		Een kopie van dit materiaal in je inventaris bewaren
+Buy Land		Land kopen
+BUY LAND		LAND KOPEN
+Sell Land		Land verkopen
+SELL LAND		LAND VERKOPEN
+What's Hot		Nu populair
+New		Nieuw
+Popular		Populair
+Editor's Picks		Keuze redactie
+Events		Evenementen
+Newcomers		Nieuwkomers
+Adventure & Fantasy		Avontuur en fantasy
+Anime		Anime
+Anthro / Furry		Anthro / Furry
+Art		Kunst
+Bars & Restaurants		Bars en restaurants
+Beaches		Stranden
+Cafes & Hangouts		Cafés en hangplekken
+Castles & Ruins		Kastelen en ruïnes
+Combat		Gevechten
+Discussions		Discussies
+Education		Onderwijs
+Fashion & Style		Mode en stijl
+Shopping Events		Winkelevenementen
+All Destinations		Alle bestemmingen
+DESTINATIONS		BESTEMMINGEN
+Back to the previous page		Terug naar de vorige pagina
+Forward		Vooruit
+HOME		THUIS
+Back to your start page		Terug naar je startpagina
+RELOAD		HERLADEN
+Fetch this page again		Deze pagina opnieuw ophalen
+OPEN IN BROWSER		OPEN IN BROWSER
+BROWSER		BROWSER
+Open this page in your web browser		Deze pagina in je webbrowser openen
+COPY LINK		LINK KOPIËREN
+Copy this page's address		Het adres van deze pagina kopiëren
+Destinations  >  [NAME]		Bestemmingen  >  [NAME]
+MORE CATEGORIES		MEER CATEGORIEËN
+The guide did not load		De gids is niet geladen
+Check your connection, then reload, or open it in your browser.		Controleer je verbinding en herlaad, of open de gids in je browser.
+THIS IS YOUR START PAGE		DIT IS JE STARTPAGINA
+MAKE THIS MY START PAGE		DIT MIJN STARTPAGINA MAKEN
+Home will come here		Thuis komt voortaan hier uit
+Click a destination, then Teleport on its page.		Klik op een bestemming en dan op Teleporteren op de pagina ervan.
+No answer from the guide.		Geen antwoord van de gids.
+sky		lucht
+water		water
+day		dag
+Water		Water
+Ground		Grond
+Sky 2		Lucht 2
+Sky 3		Lucht 3
+Sky 4		Lucht 4
+Sun height		Zonhoogte
+Sun direction		Zonrichting
+Moon height		Maanhoogte
+Moon direction		Maanrichting
+Brightness		Helderheid
+HDR ambiance		HDR-omgevingslicht
+Haze horizon		Heiighorizon
+Haze density		Heiigdichtheid
+Moisture		Vochtigheid
+Droplet radius		Druppelstraal
+Ice level		IJsniveau
+Density multiplier		Dichtheidsfactor
+Distance multiplier		Afstandsfactor
+Max altitude		Max. hoogte
+Coverage		Bedekking
+Variance		Variatie
+Scroll X		Scroll X
+Scroll Y		Scroll Y
+Density X		Dichtheid X
+Density Y		Dichtheid Y
+Density depth		Dichtheidsdiepte
+Detail X		Detail X
+Detail Y		Detail Y
+Detail depth		Detaildiepte
+Sun size		Zongrootte
+Moon size		Maangrootte
+Moon brightness		Maanhelderheid
+Stars		Sterren
+Glow size		Gloedgrootte
+Glow focus		Gloedfocus
+Fog density		Mistdichtheid
+Underwater modifier		Onderwaterfactor
+Large waves X		Grote golven X
+Large waves Y		Grote golven Y
+Small waves X		Kleine golven X
+Small waves Y		Kleine golven Y
+Wavelet scale X		Golfschaal X
+Wavelet scale Y		Golfschaal Y
+Wavelet scale Z		Golfschaal Z
+Fresnel scale		Fresnelschaal
+Fresnel offset		Fresnelverschuiving
+Refraction above		Breking erboven
+Refraction below		Breking eronder
+Blur		Vervaging
+What you see now		Wat je nu ziet
+That item could not be loaded.		Dat item kon niet worden geladen.
+That file is not an environment, or it is damaged.		Dat bestand is geen omgeving, of het is beschadigd.
+That file could not be converted.		Dat bestand kon niet worden omgezet.
+Move [NAME] to the trash?		[NAME] naar de prullenbak verplaatsen?
+Remove [NAME] from your files?		[NAME] uit je bestanden verwijderen?
+Exported.		Geëxporteerd.
+The file could not be written.		Het bestand kon niet worden geschreven.
+New sky		Nieuwe lucht
+New water		Nieuw water
+New day cycle		Nieuwe dagcyclus
+That preset could not be read.		Die voorinstelling kon niet worden gelezen.
+[NAME] is now your lighting.		[NAME] is nu je belichting.
+Saved [NAME].		[NAME] opgeslagen.
+My lighting		Mijn belichting
+The item could not be saved.		Het item kon niet worden opgeslagen.
+The parcel could not be identified.		Het perceel kon niet worden bepaald.
+the whole region		de hele regio
+the parcel it came from		het perceel van herkomst
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		[NAME] toepassen op [WHERE]? Je wordt ook teruggezet naar de gedeelde omgeving.
+Sent to the land.		Naar het land gestuurd.
+That track is full.		Dat spoor is vol.
+Water and ground need at least one frame.		Water en grond hebben minstens één frame nodig.
+That track is empty.		Dat spoor is leeg.
+Track copied.		Spoor gekopieerd.
+Water goes on the water track, skies on the others.		Water hoort op het waterspoor, luchten op de andere.
+This day cycle cannot be changed.		Deze dagcyclus kan niet worden gewijzigd.
+Drag a sky, water or day onto a track.		Sleep een lucht, water of dag op een spoor.
+That file could not be read.		Dat bestand kon niet worden gelezen.
+Only items you may copy and pass on can go into a day cycle here.		Alleen items die je mag kopiëren en doorgeven kunnen hier in een dagcyclus.
+ENVIRONMENT		OMGEVING
+QUICK		SNEL
+KEEP		HOUDEN
+KEEP AFTER RELOG		HOUDEN NA HERLOGIN
+A restriction is stopping environment changes.		Een beperking houdt omgevingswijzigingen tegen.
+ALL		ALLES
+INVENTORY		INVENTARIS
+PRESETS		PRESETS
+FILES		BESTANDEN
+SKY		LUCHT
+WATER		WATER
+DAY		DAG
+HIDE LIBRARY		BIBLIOTHEEK UIT
+MADE BY ME		DOOR MIJ
+IMPORT		IMPORT
+EXPORT		EXPORT
+REMOVE		WIS
+NEW		NIEUW
+RENAME		HERNOEM
+between frames		tussen frames
+unsaved		niet opgeslagen
+BEACON		BAKEN
+Sun position		Zonpositie
+Moon position		Maanpositie
+ADD FRAME		FRAME ERBIJ
+DELETE FRAME		FRAME WISSEN
+PLAY		SPEEL
+PASTE		PLAKKEN
+CLEAR		LEEGMAKEN
+Ambient		Omgevingslicht
+Sunlight		Zonlicht
+Cloud		Wolk
+Fog colour		Mistkleur
+LIGHT		LICHT
+ATMOSPHERE		ATMOSFEER
+CLOUDS		WOLKEN
+SUN & MOON		ZON EN MAAN
+Blue horizon		Blauwe horizon
+Blue density		Blauwdichtheid
+Cloud colour		Wolkkleur
+Cloud image		Wolkafbeelding
+Sun image		Zonafbeelding
+Moon image		Maanafbeelding
+FOG		MIST
+WAVES		GOLVEN
+SURFACE		OPPERVLAK
+Normal map		Normal map
+BACK TO SHARED		NAAR GEDEELDE
+REVERT		HERSTEL
+COMPARE		VERGELIJK
+SAVE		OPSLAAN
+SAVE AS		OPSLAAN ALS
+APPLY TO		TOEPASSEN OP
+ME		MIJ
+PARCEL		PERCEEL
+REGION		REGIO
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		Niet van jou om te kopiëren, dus niet op te slaan. Begin met een eigen om wijzigingen te bewaren.
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		Klik op een frame om te bewerken. Sleep een lucht, water of dag uit de bibliotheek op een spoor.
+Previewing only. Nothing is applied until you say so.		Alleen voorbeeld. Er wordt niets toegepast tot jij het zegt.
+This is your own lighting now.		Dit is nu je eigen belichting.
+Nothing changes until you touch a control.		Er verandert niets tot je een regelaar aanraakt.
+Save or revert first: Quick mode works on what you see.		Eerst opslaan of herstellen: de snelle modus werkt op wat je ziet.
+Save or revert first.		Eerst opslaan of herstellen.
+Sound		Geluid
+Chat		Chat
+Wait		Wachten
+GESTURE		GEBAAR
+UNSAVED		NIET OPGESLAGEN
+TRIGGER		TRIGGER
+Trigger word		Triggerwoord
+Replace with		Vervangen door
+Shortcut key		Sneltoets
+STEPS		STAPPEN
+UP		OMHOOG
+DOWN		OMLAAG
+No steps yet. Pick a step type above.		Nog geen stappen. Kies hierboven een staptype.
+When		Wanneer
+START		START
+Say		Zeggen
+until key is released		tot de toets wordt losgelaten
+until animations are done		tot de animaties klaar zijn
+time in seconds		tijd in seconden
+Select a step to edit its options		Selecteer een stap om de opties te bewerken
+All steps happen at the same time unless you add a Wait step.		Alle stappen gebeuren tegelijk, tenzij je een wachtstap toevoegt.
+Drop an animation or sound from Inventory on this window to add it as a step		Sleep een animatie of geluid uit je inventaris op dit venster om er een stap van te maken
+Active	gesture	Actief
+PREVIEW		VOORBEELD
+Stop playing		Stoppen
+Play it once		Eén keer afspelen
+Previewing: everything else is locked		Voorbeeld: al het andere is vergrendeld
+Read only		Alleen lezen
+Unsaved changes		Niet-opgeslagen wijzigingen
+GESTURES		GEBAREN
+WITH A KEY		MET EEN TOETS
+ACTIVE	gestures	ACTIEF
+Search name, chat trigger or key		Zoek naam, chattrigger of toets
+Name		Naam
+Key		Toets
+(playing)		(speelt)
+Activate or deactivate		Activeren of deactiveren
+Another active gesture uses this trigger		Een ander actief gebaar gebruikt deze trigger
+Another active gesture uses this key		Een ander actief gebaar gebruikt deze toets
+No gestures match.		Geen gebaren gevonden.
+No gestures yet.		Nog geen gebaren.
+stop this gesture		dit gebaar stoppen
+in world		in wereld
+EDIT		BEWERK
+open the gesture editor		de gebareneditor openen
+COPY TRIGGER		TRIGGER KOPIËREN
+none set		niet ingesteld
+MORE		MEER
++ NEW GESTURE		+ NIEUW GEBAAR
+Make new gesture		Nieuw gebaar maken
+DEACTIVATE		DEACTIVEREN
+ACTIVATE		ACTIVEREN
+Activate or deactivate the selected gestures		De geselecteerde gebaren activeren of deactiveren
+DELETE		VERWIJDEREN
+Delete the selected gestures		De geselecteerde gebaren verwijderen
+[COUNT] gesture, [ACTIVE] active		[COUNT] gebaar, [ACTIVE] actief
+[COUNT] gestures, [ACTIVE] active		[COUNT] gebaren, [ACTIVE] actief
+[COUNT] selected		[COUNT] geselecteerd
+STOP ALL ([COUNT])		ALLES STOPPEN ([COUNT])
+[COUNT] shares a trigger or key		[COUNT] deelt een trigger of toets
+[COUNT] share a trigger or key		[COUNT] delen een trigger of toets
+Working		Werkt
+Maintenance		Onderhoud
+Slow		Traag
+Partly down		Deels uit
+Down		Uit de lucht
+Unknown		Onbekend
+GRID STATUS		GRIDSTATUS
+Checking the grid...		Grid controleren...
+Asking status.secondlifegrid.net		status.secondlifegrid.net wordt bevraagd
+1 service checked		1 dienst gecontroleerd
+[COUNT] services checked		[COUNT] diensten gecontroleerd
+The status could not be read		De status kon niet worden gelezen
+Use the button below for the full page.		Gebruik de knop hieronder voor de volledige pagina.
+SERVICES		DIENSTEN
+RECENT NOTICES		RECENTE MELDINGEN
+REFRESH		VERNIEUWEN
+[BAD] of [COUNT] affected		[BAD] van [COUNT] getroffen
+1 working		1 werkt
+[COUNT] working		[COUNT] werken
+No service list.		Geen lijst met diensten.
+The notices could not be read.		De meldingen konden niet worden gelezen.
+No notices.		Geen meldingen.
+OPEN STATUS PAGE		STATUSPAGINA OPENEN
+Status page updated [WHEN]		Statuspagina bijgewerkt [WHEN]
+General		Algemeen
+People		Mensen
+Notices		Berichten
+Land & L$		Land en L$
+Experiences		Experiences
+Members		Leden
+Roles		Rollen
+Abilities		Bevoegdheden
+Banned		Verbannen
+A notice needs a subject.		Een bericht heeft een onderwerp nodig.
+Notice sent		Bericht verzonden
+The contribution could not be set		De bijdrage kon niet worden ingesteld
+Changes discarded		Wijzigingen verworpen
+Needs: [ABILITY]		Vereist: [ABILITY]
+[COUNT] member		[COUNT] lid
+[COUNT] members		[COUNT] leden
+founded by [NAME]		opgericht door [NAME]
+you are an owner		je bent eigenaar
+you are a member		je bent lid
+you are not a member		je bent geen lid
+Join		Word lid
+Active		Actief
+Activate		Activeren
+Call		Bellen
+Invite		Uitnodigen
+Save		Opslaan
+You have unsaved changes.		Je hebt niet-opgeslagen wijzigingen.
+[COUNT] role		[COUNT] rol
+[COUNT] roles		[COUNT] rollen
+Changes you make here are saved with Save.		Wijzigingen hier bewaar je met Opslaan.
+[COUNT] notice		[COUNT] bericht
+[COUNT] notices		[COUNT] berichten
+[COUNT] experience		[COUNT] experience
+[COUNT] experiences		[COUNT] experiences
+[COUNT] parcel		[COUNT] perceel
+[COUNT] parcels		[COUNT] percelen
+About		Over
+Drop a texture		Zet een textuur neer
+No charter.		Geen handvest.
+My settings		Mijn instellingen
+Title: [TITLE]		Titel: [TITLE]
+My title in this group		Mijn titel in deze groep
+(no title)		(geen titel)
+Receive group notices		Groepsberichten ontvangen
+Receive group chat		Groepschat ontvangen
+Show it in my profile		In mijn profiel tonen
+Open	membership	Open
+By invitation		Op uitnodiging
+Membership		Lidmaatschap
+Anyone can join		Iedereen kan lid worden
+Change open enrollment and fee		Open inschrijving en bijdrage wijzigen
+Charge a fee to join		Inschrijfgeld vragen
+Content rating		Inhoudsclassificatie
+Show in search		In zoeken tonen
+Change charter, picture and listing		Handvest, afbeelding en vermelding wijzigen
+[COUNT], [SHOWN] shown		[COUNT], [SHOWN] getoond
+No members to show.		Geen leden om te tonen.
+Open the People tab to load the members.		Open het tabblad Mensen om de leden te laden.
+Member		Lid
+online		online
+All members		Alle leden
+ROLES		ROLLEN
+Assign members to roles		Leden aan rollen toewijzen
+This group has no roles other than Everyone.		Deze groep heeft geen andere rollen dan Everyone.
+Confirm eject		Uitzetten bevestigen
+Eject		Uitzetten
+Confirm ban		Verbanning bevestigen
+Ban		Verbannen
+Invite people, and give them the role:		Nodig mensen uit en geef ze de rol:
+Choose people...		Mensen kiezen...
+Send invitations		Uitnodigingen versturen
+Send invitations ([COUNT])		Uitnodigingen versturen ([COUNT])
+Loading the members...		Leden laden...
+No members.		Geen leden.
+Nobody matches the filter.		Niemand voldoet aan het filter.
+Title	member title	Titel
+ABILITIES  ([COUNT])		BEVOEGDHEDEN  ([COUNT])
+[COUNT] of [TOTAL]		[COUNT] van [TOTAL]
+The owners role can always do everything		De eigenaarsrol mag altijd alles
+Needs: Change what a role can do		Vereist: wijzigen wat een rol mag
+You can only grant abilities you have yourself		Je kunt alleen bevoegdheden geven die je zelf hebt
+Copy role		Rol kopiëren
+Confirm delete		Verwijderen bevestigen
+Delete role		Rol verwijderen
+Loading the roles...		Rollen laden...
+new	role	nieuw
+New role		Nieuwe rol
+[COUNT] ability		[COUNT] bevoegdheid
+[COUNT] abilities		[COUNT] bevoegdheden
+Open a group of abilities to see which roles have each one.		Open een groep bevoegdheden om te zien welke rollen ze hebben.
+no role		geen rol
+Banned residents		Verbannen inwoners
+[COUNT] banned		[COUNT] verbannen
+Nobody is banned from this group.		Niemand is uit deze groep verbannen.
+Banned [DATE]		Verbannen op [DATE]
+Remove ban		Verbanning opheffen
+Ban someone...		Iemand verbannen...
+Past notices		Eerdere berichten
+Needs: Receive notices		Vereist: Berichten ontvangen
+You need the ability to receive notices and view the history.		Je hebt de bevoegdheid nodig om berichten te ontvangen en de historie te zien.
+Refresh		Vernieuwen
+Loading the notices...		Berichten laden...
+This group has no notices.		Deze groep heeft geen berichten.
+(no message)		(geen tekst)
+Loading the notice...		Bericht laden...
+(no subject)		(geen onderwerp)
+attachment		bijlage
+Open attachment		Bijlage openen
+New notice		Nieuw bericht
+You can send notices		Je kunt berichten sturen
+Needs: Send notices		Vereist: Berichten versturen
+Write a notice		Een bericht schrijven
+Subject		Onderwerp
+Message		Bericht
+Drop an inventory item here to attach it		Zet hier een inventarisitem neer om het mee te sturen
+Send notice		Bericht versturen
+Group experiences		Groepsexperiences
+Loading the experiences...		Experiences laden...
+This group owns no experiences.		Deze groep bezit geen experiences.
+disabled		uitgeschakeld
+suspended		opgeschort
+Open		Openen
+Summary		Overzicht
+Details		Details
+Sales		Verkopen
+Later		Later
+Earlier		Eerder
+Week starting [DATE]		Week vanaf [DATE]
+Next stipend day [DATE]		Volgende toelagedag [DATE]
+Balance		Saldo
+Credits		Bij
+Debits		Af
+Total		Totaal
+Nothing this week.		Niets deze week.
+No sales this week.		Geen verkopen deze week.
+members only		alleen leden
+Join the group to see its land and L$.		Word lid van de groep om het land en de L$ te zien.
+Land		Land
+[AREA] m2 contributed		[AREA] m2 bijgedragen
+Contributed by the members		Bijgedragen door de leden
+In use by the group		In gebruik door de groep
+Available		Beschikbaar
+The group is using more land than its members contribute.		De groep gebruikt meer land dan de leden bijdragen.
+Your contribution		Jouw bijdrage
+up to [AREA] m2		tot [AREA] m2
+Group parcels		Groepspercelen
+Loading the parcels...		Percelen laden...
+The group owns no land.		De groep bezit geen land.
+Show on map		Op kaart tonen
+Group L$		Groeps-L$
+Filter members		Leden filteren
+Ejected		Uitgezet
+Banned	done	Verbannen
+Invited [COUNT]		[COUNT] uitgenodigd
+The attachment is in your inventory		De bijlage staat in je inventaris
+The server could not create the group.		De server kon de groep niet maken.
+4 to 35 characters, no space at the start.		4 tot 35 tekens, geen spatie aan het begin.
+The name cannot start with a space.		De naam mag niet met een spatie beginnen.
+A little longer: at least 4 characters.		Iets langer: minstens 4 tekens.
+Too long: at most 35 characters.		Te lang: hoogstens 35 tekens.
+That name is fine.		Die naam is prima.
+name		naam
+rating		classificatie
+Group created		Groep gemaakt
+New group		Nieuwe groep
+GROUP CREATED		GROEP GEMAAKT
+A group with only one member is deleted, so invite people within 48 hours. Group Info opens next, where you can invite them.		Een groep met maar één lid wordt verwijderd, dus nodig binnen 48 uur mensen uit. Hierna opent Groepsinfo, waar je ze kunt uitnodigen.
+(optional)		(optioneel)
+Group name		Groepsnaam
+Charter		Handvest
+Creating this group costs		Deze groep maken kost
+Your balance		Jouw saldo
+A group with one member is deleted: invite people within 48 hours.		Een groep met één lid wordt verwijderd: nodig binnen 48 uur mensen uit.
+Open Group Info		Groepsinfo openen
+L$ [AMOUNT] charged.		L$ [AMOUNT] in rekening gebracht.
+Create group for L$ [AMOUNT]		Groep maken voor L$ [AMOUNT]
+Creating the group...		Groep wordt gemaakt...
+No reply from the server. Check your groups first.		Geen antwoord van de server. Controleer eerst je groepen.
+Still needed: [LIST]		Nog nodig: [LIST]
+Ready to create.		Klaar om te maken.
+CREATE THIS GROUP		DEZE GROEP MAKEN
+Moderate content, anyone can join		Gematigde inhoud, iedereen kan lid worden
+Moderate content, by invitation		Gematigde inhoud, op uitnodiging
+General content, anyone can join		Algemene inhoud, iedereen kan lid worden
+General content, by invitation		Algemene inhoud, op uitnodiging
+[SUMMARY], joining costs L$ [AMOUNT]		[SUMMARY], lid worden kost L$ [AMOUNT]
+Pay L$ [AMOUNT] and create		L$ [AMOUNT] betalen en maken
+Back		Terug
+RECEIVED ITEMS		ONTVANGEN ITEMS
+MARK ALL SEEN		ALLES GEZIEN
+[COUNT] NEW		[COUNT] NIEUW
+All items		Alle items
+Recent		Recent
+Worn		Gedragen
+Favourites		Favorieten
+Everything in your inventory		Alles in je inventaris
+What arrived or changed lately		Wat onlangs binnenkwam of veranderde
+What you are wearing		Wat je draagt
+Items you marked as favourites		Items die je als favoriet hebt gemarkeerd
+Creator		Maker
+Textures		Texturen
+Sounds		Geluiden
+Animations		Animaties
+Gestures		Gebaren
+Notecards		Notitiekaarten
+Objects		Objecten
+Scripts		Scripts
+Clothing		Kleding
+Landmarks		Landmarks
+Calling cards		Visitekaartjes
+Settings		Instellingen
+Materials		Materialen
+Search: [NAME]		Zoek: [NAME]
+Colour scheme of the S24 windows		Kleurenschema van de S24-vensters
+New window		Nieuw venster
+Open another Inventory window		Nog een inventarisvenster openen
+Normal		Normaal
+Roomy		Ruim
+Rows: [NAME]		Rijen: [NAME]
+Row height of the item lists		Rijhoogte van de itemlijsten
+What the search box looks in. Click to change.		Waarin het zoekveld zoekt. Klik om te wijzigen.
+Calling card		Visitekaartje
+Gesture		Gebaar
+Landmark		Landmark
+Material		Materiaal
+Notecard		Notitiekaart
+Object		Object
+Script		Script
+Texture		Textuur
+Snapshot		Foto
+FILTERS		FILTERS
+ITEM TYPES		ITEMTYPEN
+NONE		GEEN
+SHOW		TONEN
+Always show empty folders		Lege mappen altijd tonen
+Created by me		Door mij gemaakt
+Created by others		Door anderen gemaakt
+Folders with nothing in them stay in the list		Mappen zonder inhoud blijven in de lijst
+TIME		TIJD
+Since logoff		Sinds uitloggen
+Only what has arrived since you logged off		Alleen wat is binnengekomen sinds je uitlogde
+OR		OF
+NEWER THAN		NIEUWER DAN
+OLDER THAN		OUDER DAN
+DAYS		DAGEN
+HOURS		UREN
+Showing all types		Alle typen getoond
+Showing no types		Geen typen getoond
+Showing [COUNT] of [TOTAL] types		[COUNT] van [TOTAL] typen getoond
+made by anyone		door iedereen gemaakt
+made by you		door jou gemaakt
+made by others		door anderen gemaakt
+made by nobody		door niemand gemaakt
+since logoff		sinds uitloggen
+[COUNT] day		[COUNT] dag
+[COUNT] hour		[COUNT] uur
+[COUNT] hours		[COUNT] uur
+older than [TIME]		ouder dan [TIME]
+newer than [TIME]		nieuwer dan [TIME]
+empty folders shown		lege mappen getoond
+RESET		RESET
+Show everything again		Alles weer tonen
+CLOSE		SLUITEN
+Keep the filter		Het filter behouden
+Nothing matches this filter		Niets voldoet aan dit filter
+The list is filtered		De lijst is gefilterd
+Showing everything		Alles wordt getoond
+FOLDERS IN THE MULTI-FOLDER VIEW		MAPPEN IN DE MEERMAPSWEERGAVE
+Double-click on a folder		Dubbelklik op een map
+Expand and collapse		Uit- en inklappen
+Opens it where it is		Opent ze waar ze staat
+Opens the folder alone		Opent de map apart
+Switch view		Weergave wisselen
+Goes to single-folder		Gaat naar één map
+FOLDERS IN THE SINGLE-FOLDER VIEW		MAPPEN IN DE ÉÉNMAPSWEERGAVE
+Stay in this window		In dit venster blijven
+The window follows you in		Het venster volgt je erin
+Each folder gets its own		Elke map krijgt een eigen
+SHOW IN INVENTORY AND FIND ORIGINAL		TOON IN INVENTARIS EN ZOEK ORIGINEEL
+Where the item is shown		Waar het item wordt getoond
+Main window		Hoofdvenster
+Scrolls to it in the tree		Scrolt ernaartoe in de boom
+New single-folder window		Nieuw éénmapsvenster
+Opens its folder alone		Opent alleen de map ervan
+AVATAR ATTACHMENTS		AVATARBIJLAGEN
+Pressing enter or double clicking on one		Enter of dubbelklikken op een ervan
+Add (recommended)		Toevoegen (aanbevolen)
+Keeps what is on that point		Houdt wat op dat punt zit
+Wear		Dragen
+Replaces what is on that point		Vervangt wat op dat punt zit
+INVENTORY SETTINGS		INVENTARISINSTELLINGEN
+FAVORITES		FAVORIETEN
+Star on favorite items		Ster op favoriete items
+Star on folders containing a favorite		Ster op mappen met een favoriet
+Colored text		Gekleurde tekst
+My Favorite Outfit		Mijn favoriete outfit
+Folder with a favorite inside		Map met een favoriet erin
+OK		OK
+Every choice applies as you click		Elke keuze geldt zodra je klikt
+CONTENTS		INHOUD
+ORIGINAL		ORIGINEEL
+TEXTURE		TEXTUUR
+SOUND		GELUID
+CALLING CARD		VISITEKAARTJE
+LANDMARK		LANDMARK
+CLOTHING		KLEDING
+OBJECT		OBJECT
+NOTECARD		NOTITIEKAART
+SCRIPT		SCRIPT
+BODY PART		LICHAAMSDEEL
+MESH		MESH
+SETTINGS		INSTELLINGEN
+MATERIAL		MATERIAAL
+READ ONLY		ALLEEN LEZEN
+OWNER		EIGENAAR
+CREATOR		MAKER
+ACQUIRED		VERKREGEN
+EXPERIENCE		EXPERIENCE
+PERMISSIONS		RECHTEN
+YOU CAN		JIJ MAG
+MODIFY		AANPASSEN
+TRANSFER		OVERDRAGEN
+NEXT OWNER		VOLGENDE EIGENAAR
+who gets it from you		wie het van jou krijgt
+ANYONE		IEDEREEN
+can copy it, no need to ask		mag het kopiëren, zonder te vragen
+GROUP		GROEP
+share: modify, move and copy		delen: aanpassen, verplaatsen en kopiëren
+SALE		VERKOOP
+FOR SALE		TE KOOP
+PRICE  L$		PRIJS  L$
+Price is L$0: this gives it away		De prijs is L$0: zo geef je het weg
+Loading the item		Item laden
+You cannot modify this item: what is locked stays locked		Je kunt dit item niet aanpassen: wat vergrendeld is blijft vergrendeld
+Changes save as you make them		Wijzigingen worden direct opgeslagen
+About Land		Over land
+ABOUT LAND		OVER LAND
+COPY SLURL		SLURL KOPIËREN
+Copy this parcel's SLurl		De SLurl van dit perceel kopiëren
+Show this parcel on the World Map		Dit perceel op de wereldkaart tonen
+FOR SALE L$[PRICE]		TE KOOP L$[PRICE]
+NOT FOR SALE		NIET TE KOOP
+(location hidden)		(locatie verborgen)
+(hidden)		(verborgen)
+Close this tab		Dit tabblad sluiten
++ ADD		+ ERBIJ
+Add the parcel you are standing on		Het perceel toevoegen waarop je staat
+You are not in or next to this region, so this parcel cannot be read or changed from here. These are the details from your last visit.		Je bent niet in of naast deze regio, dus dit perceel kan hier niet worden gelezen of gewijzigd. Dit zijn de gegevens van je laatste bezoek.
+TELEPORT THERE		ERHEEN TELEPORTEREN
+Teleport to this parcel		Naar dit perceel teleporteren
+SHOW ON MAP		TOON OP KAART
+Show on the World Map		Op de wereldkaart tonen
+This land has changed since your last visit.		Dit land is veranderd sinds je laatste bezoek.
+No answer from the region yet.		Nog geen antwoord van de regio.
+Fetching this parcel...		Perceel ophalen...
+It may have been split, joined or replaced.		Het is mogelijk gesplitst, samengevoegd of vervangen.
+Nothing can be changed until it arrives.		Er kan niets worden gewijzigd tot het binnen is.
+SHOW WHAT IS THERE		TOON WAT ER IS
+Show the parcel now at this place and point the tab at it		Het perceel tonen dat nu op deze plek ligt en het tabblad daarop richten
+ASK AGAIN		VRAAG OPNIEUW
+Ask the region again		De regio opnieuw bevragen
+RESIDENTS IN WORLD		INWONERS ONLINE
+L$ PER US$		L$ PER US$
+SIGN-UPS		AANMELDINGEN
+SL TIME		SL-TIJD
+MARKETPLACE		MARKETPLACE
+[COUNT] listing, [LISTED] listed		[COUNT] vermelding, [LISTED] geplaatst
+[COUNT] listings, [LISTED] listed		[COUNT] vermeldingen, [LISTED] geplaatst
+MINES		MIJNEN
+New game		Nieuw spel
+Size: [SIZE]		Grootte: [SIZE]
+Level: [LEVEL]		Niveau: [LEVEL]
+BOOM		BOEM
+CLEARED		GERUIMD
+Small		Klein
+Medium		Middel
+Large		Groot
+Easy		Makkelijk
+Hard		Moeilijk
+Click to reveal, right-click or hold to flag. First click is always safe.		Klik om te onthullen, rechtsklik of houd vast om te vlaggen. De eerste klik is altijd veilig.
+Boom! Game over - New Game to try again.		Boem! Game over - Nieuw spel om opnieuw te proberen.
+You win! Time: [SECONDS]s		Gewonnen! Tijd: [SECONDS]s
+BEST [SECONDS]s		BESTE [SECONDS]s
+BEST --		BESTE --
+WALK / RUN / FLY		LOPEN / RENNEN / VLIEGEN
+Turning left		Draait naar links
+Forward	movement	Vooruit
+Turning right		Draait naar rechts
+Up	movement	Omhoog
+Stepping left		Stapt naar links
+Back	movement	Achteruit
+Stepping right		Stapt naar rechts
+Down	movement	Omlaag
+[MOVES] (until pressed again)		[MOVES] (tot je weer drukt)
+You are sitting.		Je zit.
+Flying, not moving.		Vliegt, staat stil.
+Standing still.		Staat stil.
+HOLD		VAST
+MOMENTARY		MOMENTEEL
+CAM		CAM
+CAMERA CONTROLS		CAMERABEDIENING
+CAMERA		CAMERA
+SIZE [SIZE]		GROOTTE [SIZE]
+Momentary: moves only while held		Momenteel: beweegt alleen zolang je vasthoudt
+TOG		SCH
+TOGGLE		SCHAKEL
+Toggle: press to start, press again to stop		Schakelen: druk om te starten, druk weer om te stoppen
+Camera controls		Camerabediening
+SIZE		GROOTTE
+Next window size		Volgende venstergrootte
+STAND UP		OPSTAAN
+STOP FLYING		STOP VLIEGEN
+STOP	movement	STOP
+WALK	movement	LOPEN
+RUN	movement	RENNEN
+FLY	movement	VLIEGEN
+Walking mode		Loopmodus
+Running mode		Renmodus
+Flying mode		Vliegmodus
+Turn left		Naar links draaien
+Fly forward		Vooruit vliegen
+Run forward		Vooruit rennen
+Walk forward		Vooruit lopen
+Turn right		Naar rechts draaien
+Fly up		Omhoog vliegen
+Jump		Springen
+Step left		Stap naar links
+Fly back		Achteruit vliegen
+Run back		Achteruit rennen
+Walk back		Achteruit lopen
+Step right		Stap naar rechts
+Fly down		Omlaag vliegen
+Crouch		Hurken
+TEXT		TEKST
+WRAP		TERUGLOOP
+STYLE: [NAME]		STIJL: [NAME]
+LOADING NOTECARD...		NOTITIEKAART LADEN...
+THIS NOTECARD COULD NOT BE LOADED		DEZE NOTITIEKAART KON NIET WORDEN GELADEN
+[COUNT] / [MAX] characters		[COUNT] / [MAX] tekens
+[COUNT] line		[COUNT] regel
+[COUNT] lines		[COUNT] regels
+[COUNT] embedded item		[COUNT] ingesloten item
+[COUNT] embedded items		[COUNT] ingesloten items
+unsaved changes		niet-opgeslagen wijzigingen
+saved		opgeslagen
+Nothing to save		Niets om op te slaan
+EDIT OUTSIDE		EXTERN BEWERKEN
+In your text editor		In je teksteditor
+Move it to the trash		Naar de prullenbak verplaatsen
+Not for this notecard		Niet voor deze notitiekaart
+The notecard could not be loaded		De notitiekaart kon niet worden geladen
+Fetching the notecard		Notitiekaart ophalen
+You do not have permission to edit this notecard		Je hebt geen recht om deze notitiekaart te bewerken
+You have unsaved changes		Je hebt niet-opgeslagen wijzigingen
+Notecard loaded		Notitiekaart geladen
+Nearby		In de buurt
+Friends		Vrienden
+Groups		Groepen
+Blocked		Geblokkeerd
+Distance		Afstand
+Recent speakers		Recente sprekers
+Recent arrival		Pas aangekomen
+Age		Leeftijd
+Most recent		Meest recent
+Type		Type
+SORT BY		SORTEREN OP
+RANGE		BEREIK
+People icons		Pictogrammen mensen
+Group icons		Pictogrammen groepen
+Usernames		Gebruikersnamen
+Permissions you have granted		Rechten die je hebt gegeven
+Radar		Radar
+Conversation log		Gesprekkenlogboek
+[COUNT] within [RANGE] m		[COUNT] binnen [RANGE] m
+Add friend		Vriend toevoegen
+[COUNT] of [TOTAL] online		[COUNT] van [TOTAL] online
+Create		Maken
+[COUNT] of [LIMIT] groups		[COUNT] van [LIMIT] groepen
+People you talked to or stood near lately		Mensen met wie je onlangs praatte of bij wie je stond
+Block resident		Inwoner blokkeren
+Block object		Object blokkeren
+[COUNT] of [LIMIT]		[COUNT] van [LIMIT]
+Filter groups		Groepen filteren
+Filter blocked		Geblokkeerde filteren
+Filter people		Mensen filteren
+Rotate		Draaien
+Rings		Ringen
+Parcel lines		Perceellijnen
+rings every [RANGE] m		ringen om de [RANGE] m
+Pay		Betalen
+Offer TP		TP aanbieden
+Request TP		TP vragen
+Share		Delen
+[RANGE] m away		op [RANGE] m
+account [AGE] old		account [AGE] oud
+here [TIME]		hier [TIME]
+last seen [TIME] ago		[TIME] geleden gezien
+WHAT YOU SHARE WITH THEM		WAT JE MET HEN DEELT
+See when I am online		Zien wanneer ik online ben
+See me on the map		Mij op de kaart zien
+Edit my objects		Mijn objecten bewerken
+Remove friend		Vriend verwijderen
+Invite to group		Uitnodigen voor groep
+Unblock		Deblokkeren
+Block		Blokkeren
+copy key		sleutel kopiëren
+No group is active, so no group tag shows beside your name.		Er is geen groep actief, dus er staat geen groepstag bij je naam.
+Activate none		Geen activeren
+1 member		1 lid
+Info		Info
+YOUR SETTINGS FOR THIS GROUP		JOUW INSTELLINGEN VOOR DEZE GROEP
+Leave group		Groep verlaten
+WHAT IS BLOCKED		WAT IS GEBLOKKEERD
+Voice		Spraak
+Text chat		Tekstchat
+Particles		Deeltjes
+Object sounds		Objectgeluiden
+No one is near you.		Er is niemand bij je in de buurt.
+You have no friends yet.		Je hebt nog geen vrienden.
+You are not in any groups.		Je zit in geen enkele groep.
+No one yet.		Nog niemand.
+Nobody is blocked.		Niemand is geblokkeerd.
+Nothing matches the filter.		Niets voldoet aan het filter.
+ONLINE		ONLINE
+OFFLINE		OFFLINE
+Can see when you are online		Kan zien wanneer je online bent
+Can see you on the map		Kan je op de kaart zien
+Can edit your objects		Kan je objecten bewerken
+[PERMISSION]: no		[PERMISSION]: nee
+active		actief
+sounds		geluiden
+particles		deeltjes
+text		tekst
+voice		spraak
+Resident		Inwoner
+External		Extern
+View		Bekijken
+Copied avatar key		Avatarsleutel gekopieerd
+Visited		Bezocht
+Here		Hier
+sorted by name		op naam gesorteerd
+sorted by distance		op afstand gesorteerd
+sorted by newest		op nieuwste gesorteerd
+Sorted by name		Op naam gesorteerd
+Sorted by distance		Op afstand gesorteerd
+Sorted by newest		Op nieuwste gesorteerd
+Today		Vandaag
+Yesterday		Gisteren
+Last 7 days		Afgelopen 7 dagen
+Older		Ouder
+here		hier
+Favorites		Favorieten
+finding where it is...		opzoeken waar het is...
+New folder		Nieuwe map
+Landmark the place you are in		Landmark maken van je huidige plek
+Sort		Sorteren
+All		Alles
+1 landmark		1 landmark
+[COUNT] landmarks		[COUNT] landmarks
+1 visited		1 bezocht
+[COUNT] visited		[COUNT] bezocht
+The place you are in		De plek waar je bent
+Edit		Bewerken
+Landmark this		Landmark maken
+Remove		Verwijderen
+No landmarks yet. Use + to landmark the place you are in.		Nog geen landmarks. Gebruik + voor een landmark van je huidige plek.
+No landmarks match.		Geen landmarks gevonden.
+Nothing visited yet.		Nog niets bezocht.
+Nothing visited matches.		Niets bezochts gevonden.
+Confirm clear history		Wissen bevestigen
+Folder		Map
+Visited	date line	Bezocht
+Position		Positie
+Confirm remove		Verwijderen bevestigen
+A place can be landmarked only where you are standing now		Een landmark kun je alleen maken van de plek waar je nu staat
+Waiting for the parcel...		Wachten op het perceel...
+Group owned		Van een groep
+Owner		Eigenaar
+Area		Oppervlakte
+Prims		Prims
+[USED] of [MAX]		[USED] van [MAX]
+For sale		Te koop
+No		Nee
+Fly		Vliegen
+Build		Bouwen
+Push		Duwen
+Damage		Schade
+See avatars		Avatars zien
+Safe		Veilig
+Landmark here		Landmark hier
+Parcel info		Perceelinfo
+Landmarked		Landmark gemaakt
+Search places		Plekken zoeken
+Teleporting to [NAME]		Teleporteren naar [NAME]
+Where this landmark is has not loaded yet		Waar deze landmark ligt is nog niet geladen
+Link copied		Link gekopieerd
+Landmark moved to the trash		Landmark naar de prullenbak verplaatst
+Removed from the history		Uit de historie verwijderd
+History cleared		Historie gewist
+This place is already a landmark		Deze plek is al een landmark
+Landmark created		Landmark gemaakt
+Removed from the favourites bar		Van de favorietenbalk gehaald
+Added to the favourites bar		Op de favorietenbalk gezet
+Folder created		Map gemaakt
+(none)		(geen)
+Public		Openbaar
+[AVAILABLE] available, [ALLOCATED] allocated		[AVAILABLE] beschikbaar, [ALLOCATED] toegewezen
+All residents		Alle inwoners
+Off		Uit
+On		Aan
+Can be changed		Kan worden gewijzigd
+Cannot be changed		Kan niet worden gewijzigd
+Cannot be resold		Mag niet worden doorverkocht
+Can be resold		Mag worden doorverkocht
+Not for sale		Niet te koop
+Anyone		Iedereen
+(unnamed)		(naamloos)
+[BILLABLE] of [ACTUAL] m2		[BILLABLE] van [ACTUAL] m2
+This place's details are not available from the server right now.		De gegevens van deze plek zijn nu niet beschikbaar van de server.
+Loading the details...		Gegevens laden...
+YOU ARE HERE		JE BENT HIER
+Edit landmark		Landmark bewerken
+Create pick		Pick maken
+My landmark		Mijn landmark
+Notes		Notities
+No notes.		Geen notities.
+unknown		onbekend
+Made [DATE] by [NAME]		Gemaakt op [DATE] door [NAME]
+Revert		Herstellen
+Parcel		Perceel
+[COUNT] of 8 allowed		[COUNT] van 8 toegestaan
+[AREA], traffic [TRAFFIC]		[AREA], verkeer [TRAFFIC]
+Traffic		Verkeer
+Terraform		Terraformen
+Subdivide		Opsplitsen
+Resale		Doorverkoop
+Sale to		Verkoop aan
+Region and estate		Regio en landgoed
+Region		Regio
+Rating		Classificatie
+Estate		Landgoed
+Estate rating		Classificatie landgoed
+Estate owner		Eigenaar landgoed
+No covenant for this estate.		Geen convenant voor dit landgoed.
+Loading the covenant...		Convenant laden...
+Covenant		Convenant
+PLACE		PLEK
+VISITED PLACE		BEZOCHTE PLEK
+Landmark saved		Landmark opgeslagen
+System default		Systeemstandaard
+12-hour clock		12-uursklok
+24-hour clock		24-uursklok
+General, Moderate, Adult		Algemeen, Gematigd, Volwassenen
+General and Moderate		Algemeen en Gematigd
+Show briefly		Kort tonen
+No group tags		Geen groepstags
+Only my group tag		Alleen mijn groepstag
+All group tags		Alle groepstags
+Starts local chat		Begint lokale chat
+Affects movement (i.e. WASD)		Beïnvloedt beweging (WASD)
+2 minutes		2 minuten
+5 minutes		5 minuten
+10 minutes		10 minuten
+30 minutes		30 minuten
+never		nooit
+Use the default system browser for all links		Standaard systeembrowser voor alle links
+Use the built-in browser for Second Life links only		Ingebouwde browser alleen voor Second Life-links
+Use the built-in browser for all links		Ingebouwde browser voor alle links
+No Authentication		Geen verificatie
+Username/Password		Gebruikersnaam/wachtwoord
+Do not proxy		Geen proxy
+Use HTTP Proxy		HTTP-proxy gebruiken
+Use SOCKS 5 Proxy		SOCKS 5-proxy gebruiken
+Nearby chat		Chat in de buurt
+Separate window		Apart venster
+Limit by complexity		Op complexiteit beperken
+Always show friends		Vrienden altijd tonen
+Only show friends		Alleen vrienden tonen
+Disabled		Uitgeschakeld
+FXAA		FXAA
+SMAA		SMAA
+Low		Laag
+High		Hoog
+Ultra		Ultra
+None		Geen
+Sun/Moon		Zon/maan
+Sun/Moon + Projectors		Zon/maan + projectoren
+Sky and clouds		Lucht en wolken
++ terrain		+ terrein
++ water		+ water
+Everything		Alles
+Once		Eenmalig
+Static		Statisch
+Static and dynamic		Statisch en dynamisch
+Realtime		Realtime
+1 (sky only)		1 (alleen lucht)
+Khronos Neutral		Khronos Neutral
+ACES		ACES
+Hable (Uncharted 2)		Hable (Uncharted 2)
+Uchimura		Uchimura
+ACES (Fast)		ACES (snel)
+AgX		AgX
+Camera position		Camerapositie
+Avatar position		Avatarpositie
+Never		Nooit
+Always		Altijd
+Ask		Vragen
+Worn HUDs only		Alleen gedragen HUD's
+Owned objects		Eigen objecten
+Friends' objects		Objecten van vrienden
+Group objects		Groepsobjecten
+Landowner objects		Objecten van landeigenaar
+Anyone's objects		Objecten van iedereen
+All MOAP		Alle MOAP
+Moderate		Gematigd
+Max		Max.
+Open Conversations window		Gesprekkenvenster openen
+Pop up the message		Bericht laten verschijnen
+Flash toolbar button		Werkbalkknop laten knipperen
+No action		Geen actie
+Log and transcripts		Logboek en transcripten
+Log only		Alleen logboek
+No log or transcripts		Geen logboek of transcripten
+Automatic		Automatisch
+Default		Standaard
+Pill		Pil
+Soft		Zacht
+Classic		Klassiek
+S24 Glass		S24 Glass
+Starship		Starship
+Cyber		Cyber
+Living centre		Levend midden
+Clusters		Clusters
+Language (restart)		Taal (herstart)
+Time format		Tijdnotatie
+Content I want to access		Inhoud die ik wil zien
+Show favorite locations on the login screen		Favoriete locaties op het inlogscherm tonen
+Name tags		Naamlabels
+My name		Mijn naam
+Show username, like bobsmith123		Gebruikersnaam tonen, zoals bobsmith123
+Display names		Weergavenamen
+Check to use display names in chat, IM, name tags, etc.		Vink aan om weergavenamen te gebruiken in chat, IM, naamlabels, enz.
+Highlight friends		Vrienden markeren
+Highlight the name tags of your friends		De naamlabels van je vrienden markeren
+Group titles		Groepstitels
+Pressing letter keys		Lettertoetsen indrukken
+Away timeout		Time-out bij afwezig
+Do Not Disturb response		Antwoord bij Niet storen
+Maximum bandwidth (kbps)		Maximale bandbreedte (kbps)
+Use a custom port		Een eigen poort gebruiken
+Port number		Poortnummer
+Open web links in		Weblinks openen in
+Enable JavaScript		JavaScript inschakelen
+Use an HTTP proxy for web pages		Een HTTP-proxy voor webpagina's gebruiken
+Address		Adres
+The DNS name or IP address of the HTTP proxy you would like to use.		De DNS-naam of het IP-adres van de HTTP-proxy die je wilt gebruiken.
+Port		Poort
+The port of the HTTP proxy you would like to use.		De poort van de HTTP-proxy die je wilt gebruiken.
+Use a SOCKS 5 proxy for UDP traffic		Een SOCKS 5-proxy gebruiken voor UDP-verkeer
+Host		Host
+The DNS name or IP address of the SOCKS 5 proxy you would like to use.		De DNS-naam of het IP-adres van de SOCKS 5-proxy die je wilt gebruiken.
+The port of the SOCKS 5 proxy you would like to use.		De poort van de SOCKS 5-proxy die je wilt gebruiken.
+SOCKS authentication		SOCKS-verificatie
+Other web traffic		Overig webverkeer
+SOCKS login		SOCKS-aanmelding
+Open Engine network settings		Netwerkinstellingen van de Engine openen
+Cache size (MB)		Cachegrootte (MB)
+Cache location		Cachelocatie
+Clear cache		Cache wissen
+Move cache folder...		Cachemap verplaatsen...
+Default location		Standaardlocatie
+Allow multiple viewers		Meerdere viewers toestaan
+Show grid selection at login		Gridkeuze tonen bij inloggen
+Show the Advanced menu		Het menu Advanced tonen
+Show the Develop menu		Het menu Develop tonen
+Show script errors		Scriptfouten tonen
+Show them in		Toon ze in
+Remembered usernames		Onthouden gebruikersnamen
+Default creation permissions		Standaardrechten bij maken
+Graphics quality		Grafische kwaliteit
+Save preset		Preset opslaan
+Load preset		Preset laden
+Delete preset		Preset verwijderen
+Reset to recommended		Terug naar aanbevolen
+Draw distance (m)		Zichtafstand (m)
+Avatar display		Avatarweergave
+Maximum avatar complexity		Maximale avatarcomplexiteit
+Controls at what point a visually complex avatar is drawn as a JellyDoll		Bepaalt wanneer een visueel complexe avatar als JellyDoll wordt getekend
+Maximum fully drawn avatars		Maximaal volledig getekende avatars
+Exceptions		Uitzonderingen
+S24 Tune-Up		S24 Tune-Up
+Brightness (exposure)		Helderheid (belichting)
+Terrain mesh detail		Detail terreinmesh
+Trees		Bomen
+Flexiprims		Flexiprims
+Avatar detail		Avatardetail
+Avatar physics		Avatarfysica
+Sky		Lucht
+Maximum particles		Maximaal aantal deeltjes
+Maximum texture resolution		Maximale textuurresolutie
+Maximum resolution for 'level of detail' textures		Maximale resolutie voor 'level of detail'-texturen
+Anisotropic filtering		Anisotrope filtering
+0 disables anisotropic filtering. Higher values look sharper at oblique angles but cost more GPU time		0 schakelt anisotrope filtering uit. Hogere waarden zijn scherper bij schuine hoeken maar kosten meer GPU-tijd
+BC7 texture compression		BC7-textuurcompressie
+Real-time BC7 GPU texture compression - cuts VRAM usage roughly 4:1 with minimal frame-time impact. Applies to newly-loaded/re-decoded textures, no restart needed. Experimental.		Realtime BC7-textuurcompressie op de GPU - verlaagt het VRAM-gebruik ongeveer 4:1 met minimaal effect op de frametijd. Geldt voor nieuw geladen/opnieuw gedecodeerde texturen, herstarten niet nodig. Experimenteel.
+VSync		VSync
+Synchronizes the frame rate to the refresh rate of the monitor, which results in smooth performance.		Stemt de beeldsnelheid af op de verversingssnelheid van de monitor, voor vloeiende prestaties.
+Antialiasing		Anti-aliasing
+Antialiasing quality		Kwaliteit anti-aliasing
+Sharpening (CAS, 100% scale)		Verscherping (CAS, 100% schaal)
+Sharpening at 100% Render Scale. Greyed out below 100% - use Sharpening (FSR) in S24 Engine instead.		Verscherping bij 100% renderschaal. Grijs onder 100% - gebruik dan Sharpening (FSR) in de S24 Engine.
+Maximum nearby lights		Maximaal aantal lampen dichtbij
+Transparent water		Doorzichtig water
+Ambient occlusion (SSAO)		Ambient occlusion (SSAO)
+Depth of field		Scherptediepte
+Render Depth of Field.		Scherptediepte renderen.
+HDR and emissive		HDR en emissief
+Shadows		Schaduwen
+Post process quality		Kwaliteit nabewerking
+Screen space reflections		Schermruimtereflecties
+Reflection content		Inhoud van reflecties
+Update mode		Updatemodus
+Cube slots		Cube-slots
+Box probes		Boxsondes
+Mirrors		Spiegels
+Mirror resolution		Spiegelresolutie
+Mirror update rate		Verversing van spiegels
+Tone mapper		Tonemapper
+Tone mapping mix		Mix tonemapping
+Mix between linear and tone mapped colors		Mix tussen lineaire en getonemapte kleuren
+Rendering		Rendering
+Reflections		Reflecties
+Environment		Omgeving
+All volume		Totaalvolume
+Buttons		Knoppen
+Effects		Effecten
+Music		Muziek
+Media		Media
+Mute all		Alles dempen
+Mute buttons		Knoppen dempen
+Mute ambient		Omgeving dempen
+Mute effects		Effecten dempen
+Mute music		Muziek dempen
+Mute media		Media dempen
+Mute voice		Spraak dempen
+Streaming music		Streamingmuziek
+Streaming media		Streamingmedia
+Voice chat		Spraakchat
+Mute when the window is minimized		Dempen als het venster geminimaliseerd is
+Sound theme		Geluidsthema
+The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets.		De geluiden van de interface: de standaardgeluiden van Second Life of een van de twee S24-sets.
+Hear media and sounds from		Media en geluiden horen vanaf
+Auto-play media		Media automatisch afspelen
+First click on media		Eerste klik op media
+This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones.		Deze instelling bepaalt voor welke (geladen) media niet eerst een focusklik nodig is voor je ze kunt bedienen. Klikken gaan dan direct naar de media, zonder focusklik. Elke optie omvat ook de voorgaande.
+Play media attached to other avatars		Media op andere avatars afspelen
+Uncheck this to hide media attached to other avatars nearby		Uitvinken om media op andere avatars in de buurt te verbergen
+Auto-play media on your HUD		Media op je HUD automatisch afspelen
+Uncheck this to make HUDs follow the standard media auto-play setting		Uitvinken om HUD's de gewone instelling voor automatisch afspelen te laten volgen
+Doppler effect		Dopplereffect
+How strongly moving sounds shift pitch. 1 is normal, 0 turns the Doppler effect off.		Hoe sterk bewegende geluiden van toonhoogte veranderen. 1 is normaal, 0 zet het dopplereffect uit.
+Distance falloff		Afstandsdemping
+How quickly sounds fade with distance. 1 is normal, 0 means no falloff, higher fades faster.		Hoe snel geluiden met de afstand wegsterven. 1 is normaal, 0 is geen demping, hoger sterft sneller weg.
+Underwater falloff		Demping onder water
+Distance falloff while the camera is underwater. 5 is normal.		Afstandsdemping terwijl de camera onder water is. 5 is normaal.
+Equalizer		Equalizer
+Enable voice chat		Spraakchat inschakelen
+Microphone noise suppression		Ruisonderdrukking microfoon
+Hear voice from		Spraak horen vanaf
+Move avatar lips when speaking		Avatarlippen bewegen bij het praten
+Toggle speak with the toolbar button		Spreken aan/uit met de werkbalkknop
+When in toggle mode, press and release the trigger key ONCE to switch your microphone on or off. When not in toggle mode, the microphone broadcasts your voice only while the trigger is being held down.		In schakelmodus druk je de triggertoets EEN keer in en laat je los om je microfoon aan of uit te zetten. Buiten de schakelmodus zendt de microfoon je stem alleen uit zolang je de trigger ingedrukt houdt.
+Play sounds from gestures		Geluiden van gebaren afspelen
+Check this to hear sounds from gestures		Vink aan om geluiden van gebaren te horen
+Echo cancellation		Echo-onderdrukking
+Check to enable voice echo cancellation		Vink aan om echo-onderdrukking voor spraak in te schakelen
+Automatic gain control		Automatische versterkingsregeling
+Check to enable automatic gain control		Vink aan om automatische versterkingsregeling in te schakelen
+Show voice dot above avatars		Spraakstip boven avatars tonen
+Check to show voice dot indicator above avatars		Vink aan om een spraakindicator boven avatars te tonen
+Stop capture while muted		Opname stoppen bij dempen
+Check to stop microphone capture while muted. May cause a hiss on unmute but prevents bluetooth devices always being in voice mode.		Vink aan om de microfoonopname te stoppen bij dempen. Kan sissen bij het opheffen van dempen, maar voorkomt dat bluetoothapparaten altijd in spraakmodus staan.
+Microphone		Microfoon
+Speakers or headset		Luidsprekers of headset
+Microphone level		Microfoonniveau
+New conversations window (restart)		Nieuw gesprekkenvenster (herstart)
+Off brings back the classic conversations window. Takes effect after a restart.		Uit brengt het klassieke gesprekkenvenster terug. Werkt na een herstart.
+Font size		Lettergrootte
+Bubble chat		Chatballonnen
+Auto-complete gestures in nearby chat		Gebaren automatisch aanvullen in chat in de buurt
+Typing animation when chatting		Typanimatie tijdens het chatten
+FriendIM		FriendIM
+NonFriendIM		NonFriendIM
+ConferenceIM		ConferenceIM
+GroupChat		GroupChat
+NearbyChat		NearbyChat
+ObjectIM		ObjectIM
+GroupChatIM		GroupChatIM
+NearbyChatIM		NearbyChatIM
+New conversation		Nieuw gesprek
+Incoming voice call		Inkomende spraakoproep
+Teleport offer		Teleportaanbod
+Inventory offer		Inventarisaanbod
+Chat mention		Vermelding in chat
+When I spend L$		Als ik L$ uitgeef
+When I get L$		Als ik L$ ontvang
+When friends log in or out		Als vrienden in- of uitloggen
+Pop-up messages		Pop-upberichten
+Only friends and groups can call or IM me		Alleen vrienden en groepen mogen me bellen of IM'en
+Reject unsolicited group conversations		Ongevraagde groepsgesprekken weigeren
+Declines ad-hoc and conference chat and call invites from non-friends that are not a real session of a group you have joined. It closes a griefing exploit where a bot adds you to an unsolicited group-style conversation. Real group chat from your groups, and direct IMs and calls from individuals, are never affected.		Weigert uitnodigingen voor ad-hoc- en conferentiechat en -oproepen van niet-vrienden die geen echte sessie zijn van een groep waar je lid van bent. Dit dicht een pestlek waarbij een bot je aan een ongevraagd groepsachtig gesprek toevoegt. Echte groepschat van je groepen en directe IM's en oproepen van personen worden nooit geraakt.
+Location		Locatie
+Choose folder...		Map kiezen...
+Clear log...		Logboek wissen...
+Delete transcripts...		Transcripten verwijderen...
+Translation		Vertaling
+Auto-replace		Automatisch vervangen
+Spell checking		Spellingcontrole
+Camera lag		Cameravertraging
+Smoothing		Demping
+Zoom time		Zoomtijd
+Disable camera constraints		Camerabeperkingen uitschakelen
+Removes the camera limits, so the camera can move freely in every direction, whatever the draw distance.		Haalt de cameralimieten weg, zodat de camera vrij in elke richting kan bewegen, ongeacht de zichtafstand.
+Move the camera when building		Camera verplaatsen bij het bouwen
+Use automatic camera positioning when entering and exiting edit mode		Automatische camerapositie gebruiken bij het openen en sluiten van de bewerkmodus
+Move the camera in Appearance		Camera verplaatsen bij Uiterlijk
+Use automatic camera positioning while in edit mode		Automatische camerapositie gebruiken in de bewerkmodus
+Advanced camera offsets		Geavanceerde camera-offsets
+Sensitivity		Gevoeligheid
+Invert		Omkeren
+Mouse warp		Muis terugzetten
+Controls warping of the mouse to the center of the screen during alt-zoom and mouse look.		Regelt het terugzetten van de muis naar het schermmidden tijdens alt-zoom en mouselook.
+Show me in mouselook		Mij tonen in mouselook
+Show crosshairs		Richtkruis tonen
+Vertical		Verticaal
+Horizontal		Horizontaal
+Arrow keys always move me in chat		Pijltjestoetsen bewegen me altijd tijdens chat
+Tap, tap, hold to run		Tik, tik, vasthouden om te rennen
+Hold jump or crouch to start or stop flying		Springen of hurken vasthouden om te gaan vliegen of te stoppen
+Play sound on collisions		Geluid bij botsingen
+Keyboard bindings		Toetstoewijzingen
+Game controller		Gamecontroller
+Other devices		Andere apparaten
+S24 skin (restart)		S24-skin (herstart)
+Button style		Knopstijl
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		De vorm van gewone knoppen, gekleurd door het S24-thema. Klassiek houdt het uiterlijk van de skin.
+Right-click menu		Rechtsklikmenu
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		Ringen van segmenten rond de aanwijzer in drie stijlen, of de klassieke keuzelijst. Typ terwijl een ring open is om een actie te zoeken.
+Menu transparency		Doorzichtigheid menu's
+Higher values show more of the world through ring and list menus.		Hogere waarden laten meer van de wereld door ring- en lijstmenu's zien.
+Top of screen		Bovenkant van scherm
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		Menu's en knoppen als zwevende eilanden met de wereld erachter en de locatie op een pil, of de klassieke dichte balk. Een vastgezette navigatiebalk brengt de klassieke balk terug.
+Interface size		Interfacegrootte
+HUD scale		HUD-schaal
+Borderless window		Randloos venster
+Enable borderless window (no titlebar/frame). Requires restart to take effect.		Randloos venster inschakelen (geen titelbalk/rand). Werkt pas na een herstart.
+Active window opacity		Dekking actief venster
+Inactive window opacity		Dekking inactief venster
+Name tag background opacity		Dekking achtergrond naamlabel
+Choose name tag opacity		Kies de dekking van naamlabels
+My selection beam		Mijn selectiestraal
+My chat		Mijn chat
+Other avatars		Andere avatars
+System		Systeem
+Script errors		Scriptfouten
+Direct chat		Directe chat
+Owner say		Eigenaar zegt
+Links		Links
+Mentions		Vermeldingen
+Mentions of me		Vermeldingen van mij
+Mentions of others		Vermeldingen van anderen
+Friend name highlight		Markering vriendnaam
+Name tag background		Achtergrond naamlabel
+Switch off microphone when ending calls		Microfoon uit na het beëindigen van oproepen
+Enable LookAt		LookAt inschakelen
+Enable tracking cursor position with avatar head's rotation		Cursorpositie volgen met de hoofddraaiing van de avatar
+Limit LookAt distance		LookAt-afstand beperken
+Limit the look at target's distance by restricting it around the avatar's head		De afstand van het kijkdoel beperken tot rond het hoofd van de avatar
+Show selection info pop-ups		Pop-ups met selectie-info tonen
+Display information popups when selecting objects		Infovensters tonen bij het selecteren van objecten
+Show selection beam		Selectiestraal tonen
+Display visual beam effect when grabbing or editing objects		Een zichtbare straal tonen bij het vastpakken of bewerken van objecten
+Enable Discord integration		Discord-integratie inschakelen
+Show avatar name		Avatarnaam tonen
+Show location		Locatie tonen
+Block list		Blokkeerlijst
+Clear web history		Webgeschiedenis wissen
+Field of view (deg)		Beeldhoek (gr.)
+Vertical camera field of view for DoF effect (in degrees)		Verticale beeldhoek van de camera voor het DoF-effect (in graden)
+f-number		f-getal
+Camera f-number value for DoF effect		f-getal van de camera voor het DoF-effect
+Focal length (mm)		Brandpunt (mm)
+Camera focal length for DoF effect (in millimeters)		Brandpuntsafstand van de camera voor het DoF-effect (in millimeter)
+Aspect ratio		Beeldverhouding
+Camera aspect ratio for DoF effect		Beeldverhouding van de camera voor het DoF-effect
+Focus transition (s)		Focusovergang (s)
+Time taken to alter focus from one place to the next		Tijd om de focus van de ene plek naar de andere te verleggen
+Anaglyph 3D		Anaglyf 3D
+Enable red/cyan anaglyph stereoscopic 3D rendering (opt-in)		Stereoscopische 3D-weergave rood/cyaan inschakelen (optioneel)
+Auto-adjust (recommended)		Auto-aanpassen (aanbevolen)
+Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!		Past de focusafstand automatisch aan je aandachtspunt aan terwijl je de camera beweegt - geen handmatig bijstellen nodig!
+Eye separation		Oogafstand
+Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)		Pupilafstand in meters (0.065m = 65mm typisch volwassene, bereik 50-80mm)
+3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)		Vermenigvuldiger voor de sterkte van het 3D-effect (1.0 = normaal, 0.5 = half voor grote monitors, 1.5 = versterkt)
+Manual focal distance		Handmatige focusafstand
+Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, >6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!		Convergentieafstand: NEGATIEF = sterke pop-out (vensterschending - alle objecten voor het scherm), 0m = op het scherm, 1-6m = ideaal met sterke diepte, >6m = afnemende diepte. Negatieve waarden kunnen vermoeiend zijn - gebruik ze spaarzaam voor een dramatisch effect!
+Minimum focal distance		Minimale focusafstand
+Minimum auto-focal distance: Negative = experimental window violation (convergence behind camera), 0-4m = comfortable range, 4m+ = conservative. Lower values increase pop-out effect. Default 4m is safe for most users.		Minimale autofocusafstand: negatief = experimentele vensterschending (convergentie achter de camera), 0-4m = comfortabel bereik, 4m+ = behoudend. Lagere waarden versterken de pop-out. De standaard van 4m is veilig voor de meesten.
+Focal smoothing		Focusdemping
+Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)		Vloeiendheid van de autofocusovergang (0.01=direct/schokkerig, 0.15=gebalanceerd, 0.95=zeer vloeiend/traag)
+Near clip offset		Near-clip-offset
+Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)		Offset van het nabije clipvlak in meters (geavanceerd, standaard 0.01, meestal dicht bij 0 gehouden)
+FOV multiplier		FOV-factor
+Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)		Schaalfactor van de beeldhoek voor de breedte van het stereofrustum (geen effect op convergentie - dat regelen oogafstand/focusafstand)
+Black and white		Zwart-wit
+Apply BW Render Effect.		Zwart-witeffect toepassen.
+Apply Inversion Of Render.		Omgekeerde weergave toepassen.
+Cel shade		Cel-shading
+Apply cel shading to the view.		Cel-shading op het beeld toepassen.
+Pixel interval		Pixelinterval
+Number of colours divided into cels.		Aantal kleuren verdeeld in cellen.
+Divisor		Deler
+Divides the pixel interval to set the size of each colour band.		Deelt het pixelinterval om de grootte van elke kleurband te bepalen.
+Vignette		Vignet
+Darken the edges of the view.		De randen van het beeld donkerder maken.
+Intensity		Intensiteit
+Strength of Vignette Effect.		Sterkte van het vigneteffect.
+Night vision		Nachtzicht
+Green night-vision effect.		Groen nachtzichteffect.
+Green Multiplier		Groenfactor
+Boost		Versterking
+0-100 Boost To Brightness.		0-100 extra helderheid.
+Noise scale		Ruisschaal
+How Much Noise Effect.		Hoe sterk het ruiseffect is.
+Edge glow		Randgloed
+Apply Sobel Glow Effect.		Sobel-gloedeffect toepassen.
+Edge Detection.		Randdetectie.
+Glow Intensity.		Gloedintensiteit.
+Edge blur		Randvervaging
+Edge Smoothing.		Randen verzachten.
+Motion blur		Bewegingsonscherpte
+Apply Motion Blur Effect with Frame Accumulation.		Bewegingsonscherpte toepassen met frame-accumulatie.
+Blur amount		Mate van vervaging
+0.0 = Maximum trail, 1.0 = No blur		0.0 = maximaal spoor, 1.0 = geen vervaging
+RGB twister		RGB-twister
+Adjust the red, green and blue of the view.		Het rood, groen en blauw van het beeld aanpassen.
+Red		Rood
+Adjust intensity of the red channel.		De intensiteit van het rode kanaal aanpassen.
+Green		Groen
+Adjust intensity of the green channel.		De intensiteit van het groene kanaal aanpassen.
+Blue		Blauw
+Adjust intensity of the blue channel.		De intensiteit van het blauwe kanaal aanpassen.
+Global multiplier for RGB adjustments.		Algemene factor voor RGB-aanpassingen.
+Hue rotation		Tintrotatie
+Rotate the hue of the image (0-360 degrees).		De tint van het beeld draaien (0-360 graden).
+Saturation		Verzadiging
+Adjust the saturation of the image.		De verzadiging van het beeld aanpassen.
+Contrast		Contrast
+Adjust the contrast of the image.		Het contrast van het beeld aanpassen.
+Gamma		Gamma
+Apply gamma correction to the image.		Gammacorrectie op het beeld toepassen.
+Open S24 Engine		S24 Engine openen
+Performance		Prestaties
+Language and region		Taal en regio
+Typing, away and busy		Typen, afwezig en bezet
+Bandwidth		Bandbreedte
+Web		Web
+Proxy		Proxy
+Network tuning		Netwerkafstemming
+Acknowledgement timing, plugins and the web engine are tuned in the S24 Engine, under Performance, Network.		Bevestigingstiming, plug-ins en de webengine stel je af in de S24 Engine, onder Prestaties, Netwerk.
+Texture cache		Textuurcache
+Upload folders		Uploadmappen
+Startup and menus		Opstarten en menu's
+Quality and presets		Kwaliteit en presets
+View and avatars		Beeld en avatars
+Level of detail		Detailniveau
+Textures and screen		Texturen en scherm
+Lighting and shadows		Belichting en schaduwen
+Tone mapping		Tonemapping
+Deeper in S24 Engine		Dieper in de S24 Engine
+Level of detail, shadows, reflections, water and sky have many more controls in the Engine window.		Detailniveau, schaduwen, reflecties, water en lucht hebben veel meer regelaars in het Engine-venster.
+Volume		Volume
+Interface sounds		Interfacegeluiden
+Distance and motion		Afstand en beweging
+Equalizer and engine		Equalizer en engine
+The streaming audio engine and its equalizers are in the Engine window.		De streamingaudio-engine en de equalizers vind je in het Engine-venster.
+Input and output devices		In- en uitvoerapparaten
+Display		Weergave
+Chat notifications		Chatmeldingen
+Alert sounds		Meldingsgeluiden
+Alerts		Meldingen
+Who can reach me		Wie mij kan bereiken
+Conversation logs		Gesprekkenlogboeken
+Tools		Hulpmiddelen
+Behaviour		Gedrag
+Head tracking		Hoofdvolging
+Walking and flying		Lopen en vliegen
+Clicking in the world		Klikken in de wereld
+Keyboard and mouse buttons		Toetsen en muisknoppen
+Game controllers		Gamecontrollers
+Skin and size		Skin en grootte
+Windows		Vensters
+Chat and effects		Chat en effecten
+Calls and microphone		Oproepen en microfoon
+Online status and search		Onlinestatus en zoeken
+Looking and selecting		Kijken en selecteren
+Discord		Discord
+Lists and history		Lijsten en historie
+The engine room		De machinekamer
+The S24 Engine is the deep end: CPU and memory, the RAM cache, shaders, shadows, reflections, water, sky, audio equalizers and movement, with a guide for every setting.		De S24 Engine is het diepe: CPU en geheugen, de RAM-cache, shaders, schaduwen, reflecties, water, lucht, audio-equalizers en beweging, met een gids voor elke instelling.
+You		Jij
+Network and connection		Netwerk en verbinding
+Cache and folders		Cache en mappen
+Quality		Kwaliteit
+Detail		Detail
+Mixer		Mixer
+Media and 3D sound		Media en 3D-geluid
+Chat window		Chatvenster
+Notifications		Meldingen
+Logs and tools		Logboeken en tools
+Camera		Camera
+Mouse and mouselook		Muis en mouselook
+Movement		Beweging
+Keys and controllers		Toetsen en controllers
+Interface		Interface
+Colours		Kleuren
+Who sees what		Wie ziet wat
+Camera effects		Camera-effecten
+Visual effects		Visuele effecten
+S24 Engine		S24 Engine
+Sound and Voice		Geluid en spraak
+Camera and Controls		Camera en besturing
+Privacy		Privacy
+S24 Effects		S24-effecten
+Third person		Derde persoon
+Editing avatar		Avatar bewerken
+Sitting		Zitten
+Flycam		Flycam
+[OLD] gave up that key. It now does [NEW].		[OLD] heeft die toets afgestaan. De toets doet nu [NEW].
+No action or key matches the search.		Geen actie of toets gevonden.
+Press a key		Druk een toets
+Restore defaults...		Standaard herstellen...
+Restore defaults		Standaard herstellen
+Show keys with		Toetsen tonen met
+[MODE], with [KEYS]		[MODE], met [KEYS]
+Keyboard map		Toetsenbordkaart
+Keys as controller buttons		Toetsen als controllerknoppen
+Button [NUMBER]		Knop [NUMBER]
+A key does one thing in each mode. Binding a key that is already in use moves it, and you can undo that. Controller inputs for an action are set on the Game Controller page.		Een toets doet in elke modus één ding. Een toets koppelen die al in gebruik is verplaatst die, en dat kun je ongedaan maken. Controllerinvoer voor een actie stel je in op de pagina Gamecontroller.
+Walking and turning		Lopen en draaien
+Up and down		Omhoog en omlaag
+Fly, sit and stop		Vliegen, zitten en stoppen
+Look and zoom		Kijken en zoomen
+Spin and pan		Draaien en schuiven
+Chat and voice		Chat en spraak
+Media and interaction		Media en interactie
+Editing the avatar		Avatar bewerken
+Other		Overig
+Walk to		Loop naar
+Walk to location mouse cursor points to		Loop naar de plek waar de muiscursor wijst
+Teleport to		Teleporteer naar
+Teleport to location mouse cursor points to, but not all locations allow direct teleportation so you might be teleported closer to destination instead		Teleporteer naar de plek waar de muiscursor wijst. Niet overal mag direct teleporteren, dus je kunt in plaats daarvan dichter bij het doel uitkomen
+Move Forward		Vooruit
+Move Backward		Achteruit
+Left		Links
+Right		Rechts
+Strafe Left		Zijwaarts links
+Strafe Right		Zijwaarts rechts
+Jump/Up		Springen/omhoog
+Toggle Down		Omlaag aan/uit
+Run Forward		Vooruit rennen
+Run Backward		Achteruit rennen
+Run Left		Links rennen
+Run Right		Rechts rennen
+Toggle Run		Rennen aan/uit
+Fly/Stop flying		Vliegen/stoppen
+Toggle flycam		Flycam aan/uit
+Turn flycam on or off		Flycam aan- of uitzetten
+Sit/Stand		Zitten/staan
+Stop Moving		Stoppen met bewegen
+Freeze Position		Positie bevriezen
+Lock avatar position (server-side, prevents movement)		Avatarpositie vergrendelen (op de server, voorkomt beweging)
+Freeze Animation		Animatie bevriezen
+Freeze all animations (client-side visual only, for screenshots/machinima)		Alle animaties bevriezen (alleen visueel bij jou, voor foto's/machinima)
+Look Up		Omhoog kijken
+Look Down		Omlaag kijken
+Camera Forward		Camera vooruit
+Camera Backward		Camera achteruit
+Camera Forward Fast		Camera snel vooruit
+Camera Backward Fast		Camera snel achteruit
+Camera Spin Over		Camera erover draaien
+Camera Spin Under		Camera eronder draaien
+Camera Pan Up		Camera omhoog schuiven
+Camera Pan Down		Camera omlaag schuiven
+Camera Pan Left		Camera naar links schuiven
+Camera Pan Right		Camera naar rechts schuiven
+Camera Pan In		Camera naar voren schuiven
+Camera Pan Out		Camera naar achter schuiven
+Counterclockwise		Tegen de klok in
+Camera spin around counterclockwise		Camera tegen de klok in rondom draaien
+Clockwise		Met de klok mee
+Camera spin around clockwise		Camera met de klok mee rondom draaien
+Camera Forward Sitting		Camera vooruit zittend
+Camera Backward Sitting		Camera achteruit zittend
+Camera Spin Over Sitting		Camera erover draaien zittend
+Camera Spin Under Sitting		Camera eronder draaien zittend
+Counterclockwise Sitting		Tegen de klok in zittend
+Camera spin around counterclockwise sitting		Camera tegen de klok in rondom draaien, zittend
+Clockwise Sitting		Met de klok mee zittend
+Camera spin around clockwise sitting		Camera met de klok mee rondom draaien, zittend
+Camera spin around avatar counterclockwise		Camera tegen de klok in om avatar draaien
+Camera spin around avatar clockwise		Camera met de klok mee om avatar draaien
+Camera spin over avatar		Camera over de avatar draaien
+Camera spin under avatar		Camera onder de avatar draaien
+Play/Pause Media		Media afspelen/pauzeren
+Play/Stop All Media		Alle media afspelen/stoppen
+Toggle Voice		Spraak aan/uit
+Start Chat		Chat starten
+Start Gesture		Gebaar starten
+Interact (Script LMB)		Interactie (script-LMB)
+Flycam Forward		Flycam vooruit
+Flycam Backward		Flycam achteruit
+Flycam Truck Left		Flycam schuif links
+Flycam Truck Right		Flycam schuif rechts
+Flycam Up		Flycam omhoog
+Flycam Down		Flycam omlaag
+Flycam Yaw Left		Flycam gieren links
+Flycam Yaw Right		Flycam gieren rechts
+Flycam Pitch Up		Flycam kantel omhoog
+Flycam Pitch Down		Flycam kantel omlaag
+Flycam Unroll		Flycam recht zetten
+Reset flycam roll to level		Flycamrol waterpas zetten
+Avatar		Avatar
+Mouse cursor		Muiscursor
+Strafe left/right		Zijwaarts links/rechts
+Advance forward/back		Vooruit/achteruit gaan
+Turn left/right		Links/rechts draaien
+Look up/down		Omhoog/omlaag kijken
+Fly up/down		Omhoog/omlaag vliegen
+Zoom +/-		Zoom +/-
+Scroll +/-		Scroll +/-
+Truck left/right		Schuiven links/rechts
+Dolly forward/back		Dolly voor/achter
+Pan left/right		Pan links/rechts
+Tilt up/down		Kantelen omhoog/omlaag
+Boom up/down		Kraan omhoog/omlaag
+Roll CCW/CW		Rol linksom/rechtsom
+Zoom in/out		In-/uitzoomen
+Mouse left/right		Muis links/rechts
+Mouse up/down		Muis omhoog/omlaag
+Toggle sit		Zitten aan/uit
+Toggle speak		Spreken aan/uit
+Toggle mouselook		Mouselook aan/uit
+Toggle mouse cursor		Muiscursor aan/uit
+Advance forward		Vooruit gaan
+Advance back		Achteruit gaan
+Strafe left		Zijwaarts links
+Strafe right		Zijwaarts rechts
+Zoom +		Zoom +
+Zoom -		Zoom -
+Scroll +		Scroll +
+Scroll -		Scroll -
+Mouse click left		Linkermuisklik
+Mouse click right		Rechtermuisklik
+ESC		ESC
+Zoom out		Uitzoomen
+Pan right		Pan rechts
+Pan left		Pan links
+Zoom in		Inzoomen
+Unroll		Rol recht
+Roll CCW		Rol linksom
+Roll CW		Rol rechtsom
+Orbit		Omcirkelen
+Dolly forward		Dolly vooruit
+Dolly back		Dolly achteruit
+Truck left		Schuif links
+Truck right		Schuif rechts
+Boom up		Kraan omhoog
+Boom down		Kraan omlaag
+Cursor up		Cursor omhoog
+Cursor down		Cursor omlaag
+Cursor left		Cursor links
+Cursor right		Cursor rechts
+Left stick		Linkerstick
+Right stick		Rechterstick
+Triggers		Triggers
+Left bumper		Linkerbumper
+Right bumper		Rechterbumper
+Menu		Menu
+Guide		Guide
+D-pad		D-pad
+Other buttons		Overige knoppen
+Sideways		Zijwaarts
+Press		Indrukken
+Both triggers: the left pulls one way, the right the other		Beide triggers: de linker trekt de ene kant op, de rechter de andere
+Up		Omhoog
+Paddle 1		Paddle 1
+Paddle 2		Paddle 2
+Paddle 3		Paddle 3
+Paddle 4		Paddle 4
+Touchpad		Touchpad
+Extra button 1		Extra knop 1
+Button 21		Knop 21
+Button 22		Knop 22
+Button 23		Knop 23
+Button 24		Knop 24
+Button 25		Knop 25
+Button 26		Knop 26
+Button 27		Knop 27
+Button 28		Knop 28
+Button 29		Knop 29
+Button 30		Knop 30
+Button 31		Knop 31
+Nothing		Niets
+No controller connected		Geen controller verbonden
+[NAME] mode		Modus [NAME]
+No sticks are used while sitting.		Tijdens het zitten worden geen sticks gebruikt.
+Does		Doet
+Click a part of the controller to choose it.		Klik op een deel van de controller om het te kiezen.
+[NAME] options		Opties voor [NAME]
+This mode is on		Deze modus staat aan
+Speed		Snelheid
+Fast		Snel
+Allow roll		Rollen toestaan
+Show a crosshair		Richtkruis tonen
+Hide the mouse cursor		Muiscursor verbergen
+At a glance		In één oogopslag
+Left stick press		Linkerstick indrukken
+Right stick press		Rechterstick indrukken
+D-pad up		D-pad omhoog
+D-pad down		D-pad omlaag
+D-pad left		D-pad links
+D-pad right		D-pad rechts
+Left stick sideways		Linkerstick zijwaarts
+Left stick up and down		Linkerstick op en neer
+Right stick sideways		Rechterstick zijwaarts
+Right stick up and down		Rechterstick op en neer
+Left trigger		Linkertrigger
+Right trigger		Rechtertrigger
+Both triggers		Beide triggers
+Device tuning: dead zone, offset and invert for each axis		Apparaat afstellen: dode zone, offset en omkeren per as
+Device mapping: for controllers the viewer does not know		Apparaattoewijzing: voor controllers die de viewer niet kent
+Data for scripts		Gegevens voor scripts
+Send the controller state to the region so scripts can read it		De controllerstatus naar de regio sturen zodat scripts die kunnen lezen
+Scripts see the controller as set above, not the raw device.		Scripts zien de controller zoals hierboven ingesteld, niet het ruwe apparaat.
+No controller connected.		Geen controller verbonden.
+Axis [NUMBER]		As [NUMBER]
+Dead zone		Dode zone
+Offset		Offset
+Controller calibrated		Controller gekalibreerd
+Calibrating...		Kalibreren...
+Auto calibrate		Auto-kalibratie
+Controller		Controller
+Click a part to see or change what it does		Klik op een deel om te zien of te wijzigen wat het doet
+This mode is switched off, so the controller does nothing in it.		Deze modus staat uit, dus de controller doet er niets in.
+Controller back at its defaults		Controller weer op de standaardwaarden
+No pop-up messages can be switched off.		Er kunnen geen pop-upberichten worden uitgeschakeld.
+Nothing matches.		Niets gevonden.
+Shown		Getoond
+Hidden		Verborgen
+Hide all		Alles verbergen
+Show all		Alles tonen
+Bio		Bio
+Feed		Feed
+Picks		Picks
+Classifieds		Advertenties
+Real Life		Echte leven
+Data		Data
+Charter Member		Charter Member
+Beta Tester		Bètatester
+Internal		Intern
+Complimentary		Gratis
+Beta Lifetime		Bèta levenslang
+Lifetime		Levenslang
+Beta		Bèta
+Trial		Proef
+Saved your about text		Je infotekst is opgeslagen
+Saved your real life text		Je tekst over je echte leven is opgeslagen
+Saved your notes		Je notities zijn opgeslagen
+This pick is still loading		Deze pick wordt nog geladen
+Pick created		Pick gemaakt
+Pick saved		Pick opgeslagen
+Pick deleted		Pick verwijderd
+Cannot save: the profile service is not available yet		Kan niet opslaan: de profieldienst is nog niet beschikbaar
+SELECT PHOTO		KIES FOTO
+SELECT REAL LIFE PHOTO		KIES FOTO ECHTE LEVEN
+SELECT PICK PICTURE		KIES AFBEELDING VOOR PICK
+Picture changed		Afbeelding gewijzigd
+Change		Wijzigen
+Compact size		Compact formaat
+Normal size		Normaal formaat
+Full size		Volledig formaat
+Change the colour scheme		Het kleurenschema wijzigen
+Online now		Nu online
+Born [DATE]		Geboren [DATE]
+With [NAME]		Met [NAME]
+Edit profile		Profiel bewerken
+More		Meer
+Copy		Kopiëren
+Copy SLurl		SLurl kopiëren
+Copy texture ID		Textuur-ID kopiëren
+Edit pick		Pick bewerken
+Edit classified		Advertentie bewerken
+Close		Sluiten
+Loading the profile...		Profiel laden...
+No about text.		Geen infotekst.
+About me		Over mij
+[COUNT] character		[COUNT] teken
+[COUNT] characters		[COUNT] tekens
+Account		Account
+YEARS		JAAR
+Born		Geboren
+SL birthday		SL-verjaardag
+Partner		Partner
+Not shown		Niet getoond
+[YEARS] years, [MONTHS] months		[YEARS] jaar, [MONTHS] maanden
+today		vandaag
+in [COUNT] day		over [COUNT] dag
+in [COUNT] days		over [COUNT] dagen
+Show my profile in search results		Mijn profiel in zoekresultaten tonen
+Hide my age		Mijn leeftijd verbergen
+What you share		Wat je deelt
+friend rights		vriendrechten
+They can see when I am online		Zij kunnen zien wanneer ik online ben
+They can see me on the map		Zij kunnen me op de kaart zien
+They can edit my objects		Zij kunnen mijn objecten bewerken
+Groups in common		Gezamenlijke groepen
+None.		Geen.
+[COUNT], [HIDDEN] hidden from your profile		[COUNT], [HIDDEN] verborgen op je profiel
+Not in any groups, or they are hidden.		In geen groepen, of ze zijn verborgen.
+Web feed		Webfeed
+Open externally		Extern openen
+New pick		Nieuwe pick
+No place		Geen plek
+Delete pick		Pick verwijderen
+No picks.		Geen picks.
+No classifieds.		Geen advertenties.
+No real life text.		Geen tekst over het echte leven.
+Real life		Echte leven
+Edit text		Tekst bewerken
+You have not written any notes about this person.		Je hebt nog geen notities over deze persoon geschreven.
+My notes		Mijn notities
+only you can see these		alleen jij ziet deze
+Allow Publish		Publiceren toestaan
+Mature Publish		Publiceren voor volwassenen
+Payment Identified		Betaalgegevens bekend
+Payment Transacted		Betaling gedaan
+Age Verified		Leeftijd geverifieerd
+Basic information		Basisgegevens
+Avatar ID		Avatar-ID
+Display name		Weergavenaam
+User name		Gebruikersnaam
+Legacy name		Oude naam
+Born on		Geboren op
+Account age		Accountleeftijd
+Age hidden		Leeftijd verborgen
+Yes		Ja
+Account type		Accounttype
+Caption		Bijschrift
+Flags		Vlaggen
+Raw flags		Ruwe vlaggen
+Decoded		Gedecodeerd
+Profile content		Profielinhoud
+Second Life image		Second Life-afbeelding
+About text		Infotekst
+(empty)		(leeg)
+Real life image		Afbeelding echte leven
+Real life text		Tekst echte leven
+Partner ID		Partner-ID
+Partner name		Naam partner
+Web and notes		Web en notities
+Profile URL		Profiel-URL
+Your notes		Jouw notities
+Groups ([COUNT])		Groepen ([COUNT])
+[NAME] (hidden)		[NAME] (verborgen)
+Powers		Bevoegdheden
+Picks ([COUNT])		Picks ([COUNT])
+Pick		Pick
+Snapshot ID		Foto-ID
+Classifieds ([COUNT])		Advertenties ([COUNT])
+Classified		Advertentie
+Price		Prijs
+Everything the server sends		Alles wat de server stuurt
+Copy all as text		Alles als tekst kopiëren
+Copy as JSON		Als JSON kopiëren
+Copy as Markdown		Als Markdown kopiëren
+Click any row to copy its value.		Klik op een rij om de waarde te kopiëren.
+Copy section		Sectie kopiëren
+less		minder
+more		meer
+[NAME] - profile picture		[NAME] - profielfoto
+[NAME] - real life picture		[NAME] - foto echte leven
+Copied display name		Weergavenaam gekopieerd
+Copied user name		Gebruikersnaam gekopieerd
+Copied about text		Infotekst gekopieerd
+Open in the classic profile		In het klassieke profiel openen
+Offer teleport		Teleport aanbieden
+Request teleport		Teleport vragen
+Invite to a group		Voor een groep uitnodigen
+Show on the map		Op de kaart tonen
+Report		Rapporteren
+Avatar key		Avatarsleutel
+Profile link		Profiellink
+Name and key		Naam en sleutel
+Real life picture removed		Foto uit echte leven verwijderd
+Copied [WHAT]		[WHAT] gekopieerd
+Copied all fields as text		Alle velden als tekst gekopieerd
+Copied all fields as JSON		Alle velden als JSON gekopieerd
+Copied all fields as Markdown		Alle velden als Markdown gekopieerd
+Copied SLurl		SLurl gekopieerd
+Copied texture ID		Textuur-ID gekopieerd
+Copied profile link		Profiellink gekopieerd
+Copied name and key		Naam en sleutel gekopieerd
+GO TO		GA NAAR
+INSERT		INVOEGEN
+HELP		HELP
+LOAD FILE		LADEN
+SAVE FILE		OPSLAAN
+SMALL		KLEIN
+DEFAULT		STANDAARD
+MEDIUM		MIDDEL
+LARGE		GROOT
+HUGE		ENORM
+LSL · LEGACY		LSL · OUD
+IN USE		IN GEBRUIK
+RUNNING		ACTIEF
+STOPPED		GESTOPT
+inside the object: [NAME]		in het object: [NAME]
+in your inventory: [PATH]		in je inventaris: [PATH]
+CODE		CODE
+LINES		REGELS
+THEME: [NAME]		THEMA: [NAME]
+Ln [LINE], Col [COLUMN]		Rg [LINE], Kol [COLUMN]
+read only		alleen-lezen
+COMPILER		COMPILER
+Compile and save		Compileren en opslaan
+VS Code or your editor		VS Code of je eigen editor
+Not for this script		Niet voor dit script
+Restart the script		Script herstarten
+choose an experience		kies een experience
+Compile failed: [COUNT] error		Compileren mislukt: [COUNT] fout
+Compile failed: [COUNT] errors		Compileren mislukt: [COUNT] fouten
+You do not have permission to edit this script		Je hebt geen recht om dit script te bewerken
+CAPTURE		OPNAME
+LOOK		STIJL
+OUTPUT		UITVOER
+SEQUENCE		REEKS
+THIRDS		DERDEN
+GOLDEN		GULDEN
+DIAGONALS		DIAGONALEN
+CENTRE		MIDDEN
+SAFE 16:9		VEILIG 16:9
+9:16 REEL		9:16 REEL
+1:1 SQUARE		1:1 VIERKANT
+2.39:1 CINE		2.39:1 CINE
+WINDOW		VENSTER
+as it is now		zoals het nu is
+HUDs		HUD's
+L$ balance		L$-saldo
+No post-processing		Geen nabewerking
+Freeze frame		Beeld bevriezen
+Auto-refresh		Auto-vernieuwen
+DISK		SCHIJF
+E-MAIL		E-MAIL
+SNAPSHOT STUDIO		FOTOSTUDIO
+UPSCALED		OPGESCHAALD
+TRUE DETAIL		ECHT DETAIL
+WORKING...		BEZIG...
+save to disk		op schijf opslaan
+save to inventory		in inventaris opslaan
+post to your profile feed		op je profielfeed plaatsen
+send as e-mail		als e-mail versturen
+Refresh the picture first		Vernieuw eerst de foto
+choose a file		kies een bestand
+Ready  -  [WIDTH] x [HEIGHT]		Klaar  -  [WIDTH] x [HEIGHT]
+Rendering the picture...		Foto wordt gerenderd...
+Take the picture again		Foto opnieuw nemen
+Red marks show where the picture is blown out to pure white		Rode markeringen tonen waar de foto puur wit is uitgebeten
+Hold the mouse over the picture to see its real pixels six times larger		Houd de muis boven de foto om de echte pixels zes keer groter te zien
+Show the [GUIDE] guide over the picture		De hulplijnen [GUIDE] over de foto tonen
+Take a 360 degree snapshot		Een 360-gradenfoto nemen
+Set the picture to the window as it is now		Foto instellen op het venster zoals het nu is
+Set the picture to [SIZE]		Foto instellen op [SIZE]
+GUIDES		HULPLIJNEN
+CLIP	clipping marks	CLIP
+LOUPE		LOEP
+HISTOGRAM		HISTOGRAM
+clipped [PERCENT]		geclipt [PERCENT]
+Aspect		Verhouding
+Megapixels		Megapixels
+File	snapshot size	Bestand
+DETAIL		DETAIL
+Window		Venster
+Rendered		Gerenderd
+window size, scaled		venstergrootte, geschaald
+real pixels		echte pixels
+Look		Stijl
+raw (no post)		ruw (geen nabew.)
+with post		met nabewerking
+Limit		Limiet
+window size (UI/HUD)		venstergrootte (UI/HUD)
+none	limit	geen
+Width		Breedte
+Height		Hoogte
+Keep proportions		Verhouding behouden
+Layer		Laag
+COLOUR		KLEUR
+DEPTH		DIEPTE
+FILTER		FILTER
+No Filter		Geen filter
+EXPOSURE		BELICHTING
+Exposure		Belichting
+FORMAT		INDELING
+Format is fixed for this destination.		Indeling ligt vast voor deze bestemming.
+Quality applies to JPEG.		Kwaliteit geldt voor JPEG.
+BURST		SERIE
+Shots		Opnamen
+Every (s)		Elke (s)
+Exposure bracket		Belichtingstrapje
+EV step		EV-stap
+START BURST		SERIE STARTEN
+CAMERA SWEEP		CAMERAZWENK
+SET A		A INSTELLEN
+SET B		B INSTELLEN
+Frames		Frames
+LINEAR	easing	LINEAIR
+IN	easing	IN
+OUT	easing	UIT
+IN/OUT	easing	IN/UIT
+RENDER SWEEP		ZWENK RENDEREN
+DESTINATION		BESTEMMING
+Saves to		Opslaan in
+your Pictures folder, you choose with Save As		je map Afbeeldingen, je kiest met Opslaan als
+Include location		Locatie meesturen
+To	e-mail	Aan
+Your name		Je naam
+Subject	e-mail	Onderwerp
+New deal. Click a card to select it, or click Stock to draw.		Nieuw spel. Klik op een kaart om die te kiezen, of op de stapel om te trekken.
+You win! All 52 cards home. Score: [SCORE]  (New Game to play again.)		Gewonnen! Alle 52 kaarten thuis. Score: [SCORE]  (Nieuw spel om opnieuw te spelen.)
+No moves left. [COUNT]/52 cards home ([PERCENT]). Score: [SCORE]  (New Game to play again.)		Geen zetten meer. [COUNT]/52 kaarten thuis ([PERCENT]). Score: [SCORE]  (Nieuw spel om opnieuw te spelen.)
+Card selected - click a column or foundation to move it (or click it again to deselect).		Kaart gekozen - klik op een kolom of basisstapel om te verplaatsen (of klik nogmaals om te deselecteren).
+Click a card to select it, or Stock to draw 3 (recycles when empty).		Klik op een kaart om die te kiezen, of op de stapel om er 3 te trekken (wordt hergebruikt als hij leeg is).
+SCORE		SCORE
+MOVES		ZETTEN
+PLAYED		GESPEELD
+WON		GEWONNEN
+CLICK A CARD, THEN A COLUMN  |  DOUBLE-CLICK SENDS IT UP  |  STOCK DRAWS 3		KLIK OP EEN KAART, DAN OP EEN KOLOM  |  DUBBELKLIK STUURT OMHOOG  |  STAPEL TREKT 3
+UNAVAILABLE		NIET BESCHIKBAAR
+AUDIO ENGINE OFF		AUDIO-ENGINE UIT
+Only you hear it		Alleen jij hoort het
+Everyone nearby hears it		Iedereen in de buurt hoort het
+known after the first play		bekend na eerste keer afspelen
+LENGTH		LENGTE
+ASSET		ASSET
+RIGHTS		RECHTEN
+COPY	permission	KOP
+MOD	permission	AANP
+TRANS	permission	OVERDR
+Audio engine is off. Turn sound on in Preferences.		De audio-engine is uit. Zet geluid aan in Voorkeuren.
+Triggered for everyone nearby		Afgespeeld voor iedereen in de buurt
+Playing on your machine only		Speelt alleen op jouw computer
+Audio engine ready, sound cached		Audio-engine gereed, geluid in cache
+Audio engine ready, loads on first play		Audio-engine gereed, laadt bij eerste keer afspelen
+FPS		FPS
+Frame time		Frametijd
+Worst frame		Slechtste frame
+CPU time		CPU-tijd
+GPU time		GPU-tijd
+UDP data in		UDP-data in
+Packet loss		Pakketverlies
+Ping (sim)		Ping (sim)
+Triangles		Driehoeken
+Cached objects		Objecten in cache
+New objects		Nieuwe objecten
+Object cache hits		Cachetreffers objecten
+Occlusion queries		Occlusiequery's
+Occluded objects		Afgedekte objecten
+Cache hits		Cachetreffers
+Cache read latency		Leesvertraging cache
+Images		Afbeeldingen
+Texture memory		Textuurgeheugen
+Bound memory		Gebonden geheugen
+Decode backlog		Decodeerachterstand
+Fetch requests		Ophaalverzoeken
+Packets in		Pakketten in
+Packets out		Pakketten uit
+Asset		Asset
+Layers		Lagen
+Actual in		Werkelijk in
+Actual out		Werkelijk uit
+Time dilation		Tijdvertraging
+Sim FPS		Sim-FPS
+Physics FPS		Physics-FPS
+Main agents		Hoofdagenten
+Active objects		Actieve objecten
+Active scripts		Actieve scripts
+Scripts run		Scripts uitgevoerd
+Script events		Scriptgebeurtenissen
+Sim frame time		Sim-frametijd
+Physics time		Physics-tijd
+Script time		Scripttijd
+Pending downloads		Wachtende downloads
+Process memory		Procesgeheugen
+VRAM		VRAM
+KVRAM cache		KVRAM-cache
+VRAM headroom		VRAM-ruimte
+FREE		VRIJ
+RECEIVING THE FULL IMAGE		VOLLEDIGE AFBEELDING WORDT ONTVANGEN
+RECEIVING		ONTVANGEN
+ASSET MISSING		ASSET ONTBREEKT
+ALPHA GRID		ALFARASTER
+FIT		PASSEND
+GRAY		GRIJS
+GRAY + ALPHA		GRIJS + ALFA
+full detail		volledig detail
+detail [LEVEL] of [COUNT]		detail [LEVEL] van [COUNT]
+VIEW AS		TONEN ALS
+Write the full image to a file		Volledige afbeelding naar een bestand schrijven
+Saving, receiving the image		Opslaan, afbeelding wordt ontvangen
+Asset not available		Asset niet beschikbaar
+Available when loaded		Beschikbaar na het laden
+Needs full permissions		Volledige rechten nodig
+COPY TO INVENTORY		KOPIE NAAR INVENTARIS
+Take a copy of this texture		Een kopie van deze textuur nemen
+Keep it and close		Bewaren en sluiten
+DISCARD		WEGGOOIEN
+The asset is missing or has not arrived		De asset ontbreekt of is nog niet aangekomen
+Receiving the full image to save it		Volledige afbeelding wordt ontvangen om op te slaan
+Receiving the image		Afbeelding wordt ontvangen
+File saved		Bestand opgeslagen
+From an object, take a copy to keep it		Van een object: neem een kopie om te bewaren
+Save is locked: you do not have full permissions		Opslaan vergrendeld: je hebt geen volledige rechten
+Showing a reduced detail level, the rest is still arriving		Lager detailniveau getoond, de rest komt nog binnen
+Full image loaded		Volledige afbeelding geladen
+Match Skin		Skin volgen
+Aero Navy		Aero-marine
+Graphite		Grafiet
+Amber		Amber
+Malachite		Malachiet
+Royale		Royale
+CyberDeck		CyberDeck
+Custom		Aangepast
+Shadows: sun and moon only		Schaduwen: alleen zon en maan
+Lamps stop casting shadows.		Lampen werpen geen schaduwen meer.
+Shadows off		Schaduwen uit
+Nothing casts a shadow.		Niets werpt een schaduw.
+Draw distance [FROM] m to [TO] m		Zichtafstand [FROM] m naar [TO] m
+Far scenery disappears sooner.		Verre omgeving verdwijnt eerder.
+Screen-space reflections off		SSR uit
+Water and shiny floors reflect less.		Water en glimmende vloeren spiegelen minder.
+Depth of field off		Scherptediepte uit
+The background is no longer blurred.		De achtergrond wordt niet meer vervaagd.
+Ambient occlusion off		Omgevingsocclusie uit
+Corners and creases look flatter.		Hoeken en plooien zien er vlakker uit.
+Fully draw 12 nearest avatars		12 dichtstbijzijnde avatars volledig tekenen
+Others become flat stand-ins.		Anderen worden platte plaatsvervangers.
+Fully draw 6 nearest avatars		6 dichtstbijzijnde avatars volledig tekenen
+Object detail one step down		Objectdetail een stap lager
+Distant shapes look rougher.		Verre vormen zien er ruwer uit.
+A resident		Een bewoner
+TUNE-UP		TUNE-UP
+NEARBY AVATARS		AVATARS IN DE BUURT
+MY ATTACHMENTS		MIJN BIJLAGEN
+MY HUDS		MIJN HUDS
+Stand where it feels slow, then check.		Ga staan waar het traag voelt en controleer dan.
+Updates once a second while this tab is open.		Wordt elke seconde bijgewerkt zolang dit tabblad open is.
+Trying a change: keep the view still.		Wijziging testen: houd het beeld stil.
+Checking...		Controleren...
+Nothing changes unless you ask.		Er verandert niets tenzij je erom vraagt.
+ALL GRAPHICS SETTINGS		ALLE GRAFISCHE INSTELLINGEN
+Watching your frames		Je frames worden bekeken
+Is it running slowly here?		Loopt het hier traag?
+Keep the view still for the best answer.		Houd het beeld stil voor het beste antwoord.
+The check watches for a few seconds. It changes nothing.		De controle kijkt een paar seconden mee. Ze verandert niets.
+CANCEL		ANNULEREN
+CHECK MY FRAME RATE		MIJN FRAMERATE CONTROLEREN
+Your graphics card is the limit here		Je grafische kaart is hier de grens
+It is busy for nearly all of every frame.		Die is bijna elk hele frame bezig.
+Your processor is the limit here		Je processor is hier de grens
+The graphics card waits for it. Usually many avatars or objects are in view.		De grafische kaart wacht erop. Meestal zijn er veel avatars of objecten in beeld.
+You are at your frame rate cap: [FPS] fps		Je zit op je framerate-limiet: [FPS] fps
+VSync is holding the rate. Lowering graphics would not make it faster.		VSync houdt de snelheid vast. Grafische instellingen verlagen maakt het niet sneller.
+You are already faster than your screen		Je bent al sneller dan je scherm
+There is nothing to gain by lowering graphics here.		Hier valt niets te winnen door de graphics te verlagen.
+The check could not read your frames		De controle kon je frames niet lezen
+Try it again.		Probeer het opnieuw.
+Whole frame		Heel frame
+Graphics card		Grafische kaart
+THINGS YOU COULD TRY		DIT KUN JE PROBEREN
+KEPT - UNDO		BEHOUDEN - TERUG
+TRY IT		PROBEREN
+Trying...		Proberen...
+[BEFORE] to [AFTER] fps measured with this change		[BEFORE] naar [AFTER] fps gemeten met deze wijziging
+No clear gain here ([BEFORE] fps before, [AFTER] after).		Hier geen duidelijke winst ([BEFORE] fps ervoor, [AFTER] erna).
+KEEP ANYWAY		TOCH BEHOUDEN
+CHECK AGAIN		OPNIEUW
+Time to draw each person, most expensive first.		Tijd om elke persoon te tekenen, duurste eerst.
+What each thing you wear costs to draw.		Wat elk ding dat je draagt kost om te tekenen.
+What each HUD costs to draw.		Wat elke HUD kost om te tekenen.
+EXCEPTIONS		UITZONDERINGEN
+TIME LIMIT IS ON: TURN OFF		TIJDLIMIET STAAT AAN: UITZETTEN
+You are wearing no HUDs.		Je draagt geen HUD's.
+Nothing to show yet.		Nog niets te tonen.
+DON'T DRAW		NIET TEKENEN
+ALWAYS DRAW		ALTIJD TEKENEN
+DETACH		LOSMAKEN
+Adaptive (inflow-driven)		Adaptief (instroomgestuurd)
+Original (count-based)		Origineel (op aantal)
+Auto (detected)		Auto (gedetecteerd)
+0 - Lowest		0 - Laagst
+1 - Low		1 - Laag
+2 - Medium		2 - Middel
+3 - High		3 - Hoog
+4 - Very High		4 - Zeer hoog
+5 - Ultra		5 - Ultra
+64 px		64 px
+128 px		128 px
+256 px		256 px
+512 px		512 px
+Real Constellations		Echte sterrenbeelden
+Starry Night (Van Gogh)		Sterrennacht (Van Gogh)
+Flat (Manual)		Vlak (handmatig)
+Rock		Rock
+Pop		Pop
+Jazz		Jazz
+Classical		Klassiek
+Dance		Dance
+Bass Boost		Basversterking
+Vocal Boost		Zangversterking
+Treble Boost		Hogetonenversterking
+Full Bass & Treble		Volle bas en hoge tonen
+Media Plugins (libVLC) - Better codecs, 10-band EQ, Metadata		Mediaplug-ins (libVLC) - betere codecs, 10-bands EQ, metadata
+FMOD - 3-band EQ, Metadata support		FMOD - 3-bands EQ, ondersteuning voor metadata
+Particles Only (Classic)		Alleen deeltjes (klassiek)
+Solid Line Only (Clean)		Alleen doorgetrokken lijn (strak)
+Hybrid Line + Glow (Lightsaber!)		Hybride lijn + gloed (lichtzwaard!)
+Solid Line		Doorgetrokken lijn
+Dotted Line		Stippellijn
+Dashed Line		Streepjeslijn
+Dash-Dot Line		Streep-punt-lijn
+512 px and up		512 px en hoger
+1024 px and up		1024 px en hoger
+2048 px and up		2048 px en hoger
+Override CPU Core Count (0=Auto)		Aantal CPU-cores overschrijven (0=Auto)
+Default Cores for Texture Decode		Standaardcores voor textuurdecodering
+Min Cores for Decode		Min. cores voor decoderen
+Max Cores for Decode		Max. cores voor decoderen
+CPU Process QoS		QoS van CPU-proces
+Real Windows process/thread scheduling tier, applied at launch. 0 = Eco (EcoQoS power throttling enabled - background-friendly, lower priority). 1 = Normal (default OS scheduling). 2 = High (throttling disabled, main thread and process priority boosted for best frame timing).		Echte Windows-planningsklasse voor proces/threads, toegepast bij het starten. 0 = Eco (EcoQoS-energiebeperking aan - vriendelijk op de achtergrond, lagere prioriteit). 1 = Normaal (standaardplanning van het OS). 2 = Hoog (beperking uit, prioriteit van hoofdthread en proces verhoogd voor de beste frametiming).
+Keep Background Threads Active		Achtergrondthreads actief houden
+If TRUE, keep background threads active during render		Indien TRUE: achtergrondthreads actief houden tijdens het renderen
+Main Loop Time Budget (ms)		Tijdbudget hoofdlus (ms)
+Boost Main Thread (MMCSS High)		Hoofdthread boosten (MMCSS High)
+Raises the main thread's multimedia scheduler (MMCSS Games task) priority from normal to high, so it is less likely to be pre-empted when other programs are using the CPU. Takes effect immediately. On by default: compare frame-time lows with it on and off.		Verhoogt de prioriteit van de hoofdthread in de multimediaplanner (MMCSS-taak Games) van normaal naar hoog, zodat hij minder snel wordt onderbroken als andere programma's de CPU gebruiken. Werkt direct. Standaard aan: vergelijk de frametime-lows met dit aan en uit.
+Low Latency Present (queue of 1)		Present met lage latentie (wachtrij van 1)
+Keeps one frame in the present queue instead of two: input reaches the screen a frame sooner, but there is less room to absorb a slow frame. Only affects the flip-model swap chain. Takes effect immediately. Off by default: compare frame-time lows with it on and off.		Houdt één frame in de present-wachtrij in plaats van twee: invoer komt een frame eerder op het scherm, maar er is minder ruimte om een traag frame op te vangen. Heeft alleen invloed op de flip-model-swapchain. Werkt direct. Standaard uit: vergelijk de frametime-lows met dit aan en uit.
+Max Heap Size (GB)		Max. heapgrootte (GB)
+Max VRAM Budget MB (0=Auto)		Max. VRAM-budget MB (0=Auto)
+VRAM Soft Pressure Fraction		Fractie voor zachte VRAM-druk
+Min Free RAM Threshold (MB)		Drempel min. vrij RAM (MB)
+Frames Non-Visible Objects Cached		Frames dat onzichtbare objecten in cache blijven
+Threaded Avatar Motion		Avatarbeweging in threads
+Dispatches ordinary (non-self, non-animesh) avatars' animation/motion blending across worker threads instead of the main thread. No restart needed.		Verdeelt de animatie-/bewegingsmenging van gewone avatars (niet jezelf, geen animesh) over werkthreads in plaats van de hoofdthread. Geen herstart nodig.
+Enable KVRAM Cache		KVRAM-cache inschakelen
+Enable RAM buffer for texture data received from GPU (reduces disk I/O on texture re-requests)		RAM-buffer voor textuurgegevens van de GPU inschakelen (minder schijf-I/O bij opnieuw opvragen van texturen)
+RAM Budget (User Control)		RAM-budget (door gebruiker)
+RAM allocated for texture buffer - stores textures passively received from GPU (256 MB - 4 GB in 256 MB steps)		RAM gereserveerd voor de textuurbuffer - bewaart texturen die passief van de GPU zijn ontvangen (256 MB - 4 GB in stappen van 256 MB)
+Soft Threshold (Begin)		Zachte drempel (begin)
+Start gentle RAM→Disk eviction when buffer reaches this usage level (50%-85%, always at least 5% below the hard threshold)		Begin met rustig verplaatsen van RAM naar schijf als de buffer dit gebruik bereikt (50%-85%, altijd minstens 5% onder de harde drempel)
+Hard Threshold (Force Eviction)		Harde drempel (gedwongen verwijderen)
+Force aggressive RAM→Disk eviction when buffer reaches this usage level (70%-90%). New textures are refused from here up, so the adaptive mode drains back to the soft threshold within about 10 seconds.		Forceer agressief verplaatsen van RAM naar schijf als de buffer dit gebruik bereikt (70%-90%). Vanaf hier worden nieuwe texturen geweigerd, zodat de adaptieve modus binnen ongeveer 10 seconden terugloopt naar de zachte drempel.
+Retention Time (Min. Hold Time)		Bewaartijd (min. vasthoudtijd)
+Minimum retention time - textures must be in cache this long before eligible for eviction (0.1-30 seconds in 0.1 second steps)		Minimale bewaartijd - texturen moeten zo lang in de cache zijn voordat ze verwijderd mogen worden (0,1-30 seconden in stappen van 0,1 seconde)
+Save / Pre-Load Count (0 = off)		Aantal opslaan / vooraf laden (0 = uit)
+How many textures are saved when you log off, and so the most that are pre-loaded into RAM next time (0-15000 in steps of 100). The best ones are saved first: highest priority, then most recently used. 0 = off: nothing is saved or pre-loaded and the viewer loads textures from the network or the disk cache as normal.		Hoeveel texturen bij het uitloggen worden opgeslagen, en dus hoeveel er de volgende keer hooguit vooraf in RAM worden geladen (0-15000 in stappen van 100). De beste worden eerst opgeslagen: hoogste prioriteit, daarna meest recent gebruikt. 0 = uit: er wordt niets opgeslagen of vooraf geladen en de viewer laadt texturen gewoon van het netwerk of uit de schijfcache.
+Pre-Load Timeout (Startup)		Time-out vooraf laden (opstarten)
+Hard wall-clock ceiling for warming the RAM cache from disk before the main window opens (1.0-30.0 seconds). Startup proceeds regardless once this elapses.		Harde tijdslimiet (kloktijd) voor het opwarmen van de RAM-cache vanaf schijf voordat het hoofdvenster opent (1,0-30,0 seconden). Het opstarten gaat hoe dan ook door zodra die verstreken is.
+Shutdown Flush Timeout (Logoff)		Time-out wegschrijven (uitloggen)
+Hard wall-clock ceiling for flushing RAM-resident textures to disk at logoff, before the viewer process terminates (1.0-30.0 seconds).		Harde tijdslimiet (kloktijd) voor het naar schijf schrijven van texturen in RAM bij het uitloggen, voordat het viewerproces stopt (1,0-30,0 seconden).
+Eviction Mode		Verwijdermodus
+Adaptive: eviction follows how fast textures arrive, scales its step with the cache size and drains hard when the cache is overwhelmed. Original: a fixed number of textures per second.		Adaptief: het verwijderen volgt hoe snel texturen binnenkomen, schaalt de stap mee met de cachegrootte en ruimt hard op als de cache overspoeld wordt. Origineel: een vast aantal texturen per seconde.
+Enable Debug Logging (Verbose)		Debuglogboek inschakelen (uitgebreid)
+Enable detailed logging of evictions, queries, and pressure (performance impact)		Gedetailleerd loggen van verwijderingen, query's en druk inschakelen (kost prestaties)
+Open Statistics		Statistieken openen
+Force Discard Level		Discard-niveau forceren
+Force lower-resolution textures. 0=full quality, higher=lower quality (saves VRAM)		Texturen met lagere resolutie forceren. 0=volle kwaliteit, hoger=lagere kwaliteit (bespaart VRAM)
+Force Full Resolution Textures (Ignore Discard)		Texturen op volle resolutie forceren (discard negeren)
+Always load textures at highest resolution regardless of other settings		Texturen altijd op de hoogste resolutie laden, ongeacht andere instellingen
+Max Texture Resolution		Max. textuurresolutie
+Maximum allowed texture resolution in pixels (per dimension)		Maximaal toegestane textuurresolutie in pixels (per zijde)
+HTTP Fetch Concurrency (0=Auto)		Gelijktijdige HTTP-verzoeken (0=Auto)
+Number of connections used to download textures. 0 = automatic (64), 1-64 sets it yourself.		Aantal verbindingen om texturen te downloaden. 0 = automatisch (64), met 1-64 stel je het zelf in.
+Enable HTTP Byte-Range Texture Fetching		Texturen ophalen met HTTP-byte-ranges inschakelen
+Use HTTP range requests for progressive texture loading		HTTP-range-verzoeken gebruiken om texturen stapsgewijs te laden
+Reverse Byte-Range Size		Grootte omgekeerde byte-range
+Size of reverse byte-range requests for texture headers (0=disabled)		Grootte van omgekeerde byte-range-verzoeken voor textuurheaders (0=uit)
+Max HUD Textures		Max. HUD-texturen
+Warn when HUD exceeds this many textures		Waarschuwen als een HUD meer texturen heeft dan dit
+Max HUD Oversized Textures		Max. te grote HUD-texturen
+Warn when HUD exceeds this many oversized textures		Waarschuwen als een HUD meer te grote texturen heeft dan dit
+Max HUD Texture Memory (MB)		Max. HUD-textuurgeheugen (MB)
+Warn when HUD textures exceed this memory usage		Waarschuwen als HUD-texturen meer geheugen gebruiken dan dit
+Max Bandwidth (kbps, 50 Mbps max)		Max. bandbreedte (kbps, max. 50 Mbps)
+Maximum network bandwidth in kbps. 20000-40000 suits a fast connection.		Maximale netwerkbandbreedte in kbps. 20000-40000 past bij een snelle verbinding.
+ACK Collection Time (sec)		Verzameltijd ACK (sec)
+Time to collect ACK messages before sending (affects network efficiency)		Tijd om ACK-berichten te verzamelen voor verzending (beïnvloedt de netwerkefficiëntie)
+Use Separate Thread for Plugin Reading		Aparte thread voor het lezen van plug-ins
+Offload plugin I/O to dedicated thread		Plug-in-I/O naar een eigen thread verplaatsen
+Plugin CPU Usage Limit		Limiet CPU-gebruik plug-ins
+Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)		Maximaal CPU-gebruik door plug-ins als fractie (0=uit, 0.90=90%)
+Max UI Plugin Instances		Max. UI-plug-ininstanties
+S24: caps concurrent CEF/Dullahan instances used by viewer UI (profile panels, search, marketplace, web/help browser, popout floaters) - previously unbounded. The longest-idle hidden one is unloaded first when over this limit; anything visible or focused is never evicted.		S24: beperkt het aantal gelijktijdige CEF/Dullahan-instanties voor de viewer-UI (profielpanelen, zoeken, marketplace, web-/helpbrowser, losse vensters) - voorheen onbeperkt. Boven deze limiet wordt de verborgen instantie die het langst niets doet eerst ontladen; wat zichtbaar is of focus heeft, wordt nooit verwijderd.
+Disable GPU Process for Web Content		GPU-proces voor webinhoud uitschakelen
+S24: skips CEF's GPU process for every CEF/Dullahan instance, dropping one subprocess per instance. Viewer web UI doesn't need hardware-accelerated compositing. Applies to newly-created media instances.		S24: slaat het GPU-proces van CEF over voor elke CEF/Dullahan-instantie, wat één subproces per instantie scheelt. De web-UI van de viewer heeft geen hardwarematige compositing nodig. Geldt voor nieuw aangemaakte media-instanties.
+WebView2 engine (off uses CEF)		WebView2-engine (uit = CEF)
+Uses the Edge WebView2 runtime that Windows keeps updated. Plays MP4/H.264 video on media surfaces. Takes effect after a restart.		Gebruikt de Edge WebView2-runtime die Windows bijhoudt. Speelt MP4/H.264-video af op mediavlakken. Werkt na een herstart.
+Object LOD Factor		LOD-factor objecten
+Avatar LOD Factor		LOD-factor avatars
+Terrain LOD Factor		LOD-factor terrein
+Tree LOD Factor		LOD-factor bomen
+Flexi Prim Time Factor		Tijdfactor flexi-prims
+Draw Distance (meters)		Zichtafstand (meter)
+Auto-Mute Surface Area Limit (m²)		Limiet oppervlak automatisch dempen (m²)
+Automatically mute avatars exceeding this surface area		Avatars die dit oppervlak overschrijden automatisch dempen
+Avatar Extent Refresh Period (frames)		Verversperiode avatarafmetingen (frames)
+Avatar Feathering		Randverzachting avatar
+Enable Texture Compression (BC7)		Textuurcompressie inschakelen (BC7)
+Real-time BC7 GPU texture compression (OpenCL). Uploads normally, then compresses in the background a few frames later to cut VRAM usage with minimal frame-time impact. Experimental.		Realtime BC7-textuurcompressie op de GPU (OpenCL). Uploadt normaal en comprimeert een paar frames later op de achtergrond om VRAM te besparen met minimale invloed op de frametijd. Experimenteel.
+Flush orphaned textures on teleport		Verweesde texturen wissen bij teleporteren
+Evicts textures left behind by a region-change teleport immediately instead of waiting on the slow background cleanup. Off by default -- testing linked this to avatar rendering flakiness and lower framerate in heavy scenes.		Verwijdert texturen die na een teleport naar een andere regio achterblijven direct, in plaats van te wachten op de trage opschoning op de achtergrond. Standaard uit -- bij tests bleek dit samen te hangen met haperende avatarweergave en een lagere framerate in drukke scènes.
+Render Scale (% of native)		Renderschaal (% van native)
+Sharpening (FSR, below 100% scale)		Verscherping (FSR, onder 100% schaal)
+Sharpening applied after the FSR upscale. Greyed out at 100% Render Scale - use Sharpening (CAS) in Preferences instead.		Verscherping na de FSR-opschaling. Grijs bij 100% renderschaal - gebruik dan Verscherping (CAS) in Voorkeuren.
+Tier		Niveau
+SSAO Scale		SSAO-schaal
+Base scale for screen-space ambient occlusion effect		Basisschaal voor het effect screen-space ambient occlusion
+SSAO Max Scale		SSAO max. schaal
+Maximum scale limit for SSAO effect		Maximale schaal voor het SSAO-effect
+SSAO Factor		SSAO-factor
+Intensity factor for ambient occlusion		Intensiteitsfactor voor omgevingsocclusie
+SSAO Effect Strength		Sterkte SSAO-effect
+Overall strength/visibility of SSAO effect		Algehele sterkte/zichtbaarheid van het SSAO-effect
+Enable Glow Effects		Gloei-effecten inschakelen
+Glow Resolution (2^N)		Gloeiresolutie (2^N)
+Enable D3D11 Debug Layer		D3D11-debuglaag inschakelen
+Runs full D3D11 state/shader-binding validation on every draw call, surfacing hazards as debug-output messages instead of silent wrong pixels. Real per-draw-call cost - disproportionately expensive on passes with many draw calls (e.g. shadow rendering, which redraws the scene once per cascade/spot light). Off by default - developers only, enable when testing; normal runs should get full performance.		Voert bij elke draw call volledige D3D11-validatie van status en shader-bindingen uit, zodat problemen als debugmeldingen verschijnen in plaats van stilletjes verkeerde pixels. Kost echt tijd per draw call - onevenredig duur bij passes met veel draw calls (bijv. schaduwen, die de scène per cascade/spotlicht opnieuw tekenen). Standaard uit - alleen voor ontwikkelaars, zet aan bij het testen; normaal hoor je de volle prestaties te krijgen.
+Enable DX Shader Cache		DX-shadercache inschakelen
+Caches compiled D3D11 shader bytecode to disk (shader_cache folder) instead of recompiling every shader from HLSL source on every launch. Currently limited to a small allowlist of proven-safe shaders, expanded over time. Use 'Purge Shader Cache' below to clear it if you ever suspect a stale/bad cached shader.		Bewaart gecompileerde D3D11-shaderbytecode op schijf (map shader_cache) in plaats van elke shader bij elke start opnieuw uit HLSL te compileren. Voorlopig beperkt tot een kleine lijst bewezen veilige shaders, die geleidelijk groeit. Gebruik 'Shadercache wissen' hieronder als je een verouderde/foute shader in de cache vermoedt.
+Base Transparency		Basistransparantie
+How opaque the jelly-doll ghost's body is - 0 is fully invisible, 1 is fully opaque. ~0.2 is roughly '80% transparent'.		Hoe dekkend het lichaam van de jelly-doll-geest is - 0 is volledig onzichtbaar, 1 volledig dekkend. ~0.2 is ongeveer '80% transparant'.
+Rim Glow Intensity		Intensiteit randgloed
+Strength of the glowing edge along the jelly-doll ghost's silhouette. 0 disables it entirely (flat translucent silhouette only).		Sterkte van de gloeiende rand langs het silhouet van de jelly-doll-geest. 0 zet hem helemaal uit (alleen een vlak doorschijnend silhouet).
+Rim Glow Width		Breedte randgloed
+How far the jelly-doll ghost's edge glow reaches from the silhouette boundary - higher values give a thicker glow.		Hoe ver de randgloed van de jelly-doll-geest vanaf de silhouetgrens reikt - hogere waarden geven een dikkere gloed.
+Strength of the sun's volumetric light shafts - a real raymarched effect, not a cheap screen-space streak (grown well past the original 'godrays' it started as). 0=off.		Sterkte van de volumetrische zonnestralen - een echt raymarch-effect, geen goedkope streep in schermruimte (ver uitgegroeid boven de 'godrays' waarmee het begon). 0=uit.
+Shadow Resolution Scale		Schaal schaduwresolutie
+Shadow Bias		Schaduwbias
+Adjust shadow depth bias to reduce shadow acne or peter-panning		Dieptebias van schaduwen aanpassen tegen shadow acne of peter-panning
+Shadow Offset		Schaduwverschuiving
+Offset shadow projection to fine-tune shadow positioning		Schaduwprojectie verschuiven om de positie van schaduwen fijn af te stellen
+Shadow Noise Magnitude		Sterkte schaduwruis
+Shadow Blur Kernel Scale		Schaal schaduwvervagingskernel
+Shadow Blur Distance Factor		Afstandsfactor schaduwvervaging
+Enable Dynamic Cascade Throttling		Dynamische cascadebeperking inschakelen
+When enabled, distant shadow cascades update less frequently when camera is still. Improves performance without visible quality loss. Disable for traditional fixed-rate updates.		Indien ingeschakeld worden verre schaduwcascades minder vaak bijgewerkt als de camera stilstaat. Betere prestaties zonder zichtbaar kwaliteitsverlies. Zet uit voor de klassieke vaste verversing.
+Throttle Settle Frames		Wachtframes voor beperking
+Frames to wait after camera stops before throttling activates. Higher values reduce flicker on slow systems.		Aantal frames wachten nadat de camera stilstaat voordat de beperking ingaat. Hogere waarden geven minder flikkering op trage systemen.
+Shadow Bias Error (Altitude)		Fout schaduwbias (hoogte)
+Altitude-based shadow bias adjustment		Aanpassing van de schaduwbias op basis van hoogte
+Shadow Offset Error (Altitude)		Fout schaduwverschuiving (hoogte)
+Altitude-based shadow offset adjustment		Aanpassing van de schaduwverschuiving op basis van hoogte
+Spot Shadow Bias		Bias spotschaduw
+Spot Shadow Offset		Verschuiving spotschaduw
+Tree Shadow Bias		Bias boomschaduw
+Tree Shadow Offset		Verschuiving boomschaduw
+Max Local Lights		Max. lokale lichten
+Maximum number of local lights to render (0=unlimited)		Maximaal aantal lokale lichten om te renderen (0=onbeperkt)
+Enable Attached Lights		Bevestigde lichten inschakelen
+Spotlights in Non-Deferred Mode		Spotlichten in niet-deferred modus
+⚡ HardLight Mode		⚡ HardLight-modus
+S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Lokale lichten buiten beeld doen niet meer mee in de strijd om renderprioriteit, zodat zichtbare lichten (en lichten bij je eigen avatar, die altijd behouden blijven, hoe de camera ook staat) voorrang krijgen op verre lichten buiten beeld. Maakt de belichting in complexe scènes veel stabieler. UIT = traditioneel LL-gedrag (geselecteerde lichten negeren afstand, verre lichten kunnen prioriteit afpakken).
+Spotlight Shadow Bias		Bias spotlichtschaduw
+Depth bias for spotlight shadows (reduce acne/peter-panning)		Dieptebias voor spotlichtschaduwen (tegen acne/peter-panning)
+Spotlight Shadow Offset		Verschuiving spotlichtschaduw
+Projection offset for spotlight shadows		Projectieverschuiving voor spotlichtschaduwen
+Light Hold Time (s)		Vasthoudtijd licht (s)
+Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		Minimale tijd dat een lokaal licht zijn laatste zichtbaarheidsstatus houdt voordat die mag omslaan. Dempt het resterende opflitsen bij grensgevallen aan de rand van het frustum - doet alleen echt iets als de HardLight-modus (hierboven) aanstaat. Handig op zwakkere systemen: cull agressief voor echte prestatiewinst en houd kort vast om dat zonder zichtbare flikkering te doen. 0 = direct/oorspronkelijk hard afkappen.
+Frustum Cull Margin (m)		Marge frustum-culling (m)
+Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff.		Extra speling in de wereld bovenop de boxradius van een licht voor de zichtbaarheidstest van de HardLight-modus. Grotere waarden maken dat lichten aan de rand van het beeld minder snel worden uitgesloten. 0 = precies hard afkappen.
+Min Light Radius (m)		Min. lichtradius (m)
+Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach.		Vergroot hoe ver de gloed van een klein lokaal licht reikt, tot minstens zoveel meter, zonder de echte helderheid van dichtbij te veranderen. Lost op dat kleine sierlichten (padlantaarns enz.) pas licht gaven als de camera er bijna in stond. Het extra bereik is een zachte gloed - de sterkte stel je hieronder in met Sterkte bereikgloed. 0 = oorspronkelijk gedrag, geen extra bereik.
+Reach Glow Strength		Sterkte bereikgloed
+How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0.		Hoe sterk het extra bereik van een licht (hierboven) gloeit, als fractie van de helderheid in het midden van het licht. 0 maakt het extra bereik onzichtbaar - hetzelfde beeld als Min. lichtradius = 0.
+Pointlight Shadows for Non-Projected Lights		Puntlichtschaduwen voor niet-geprojecteerde lichten
+S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default.		S24 - Realtime schaduwen voor gewone lokale punt-/omnilichten (geen projector), via een cubemap-opname met 6 vlakken. ZEER EXPERIMENTEEL: aanzienlijke GPU-kosten zolang het actief is, en naden op de vlakgrenzen van de handmatige cubemap zijn een bekende, niet volledig opgeloste beperking. Standaard uit.
+Sort mode (0 or 1)		Sorteermodus (0 of 1)
+Per-face sort distance (m)		Sorteerafstand per vlak (m)
+Depth extent factor		Factor diepte-uitgestrektheid
+Depth-write alpha threshold (1.01 = off)		Alfadrempel voor diepte schrijven (1.01 = uit)
+Alpha projector lights (max)		Projectorlichten op alfa (max.)
+Projected lights on transparent surfaces		Geprojecteerd licht op transparante oppervlakken
+Click through transparent areas		Door transparante delen heen klikken
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		Klikken, aanwijzen en zitten gaan door de doorzichtige delen van een textuur heen naar wat erachter ligt. Standaard aan.
+Automatic alpha masks		Automatische alfamaskers
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		Tekent uitgeknipte texturen zoals gebladerte en hekken met harde randen, wat beter sorteert dan mengen. Rigged mesh wordt nooit beïnvloed. Standaard aan.
+Masks on HUDs and fullbright		Maskers op HUD's en fullbright
+The same automatic masking for HUD attachments and fullbright faces. On by default.		Dezelfde automatische maskering voor HUD-bijlagen en fullbright-vlakken. Standaard aan.
+Enable Screen Space Reflections		Schermruimtereflecties inschakelen
+SSR Ray March Iterations		SSR-raymarch-iteraties
+Number of ray marching steps. Higher = better quality but lower performance.		Aantal raymarch-stappen. Hoger = betere kwaliteit maar lagere prestaties.
+SSR Distance Bias		SSR-afstandsbias
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		Hoe ver achter een oppervlak een straal mag eindigen en toch als treffer telt. Hoger dicht gaten maar kan randen uitsmeren; 0 accepteert alleen exacte kruisingen.
+SSR Glossiness Threshold		SSR-glansdrempel
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Reflecties bereiken bij deze glans hun volle sterkte (nooit onder 0,70) en vervagen over de 0,15 glans eronder. Lager = meer oppervlakken krijgen echte schermruimtereflecties, maar trekt veel meer gewone (niet-spiegelende) geometrie mee en kost meer GPU-tijd. Staat los van de drempel voor reflectiesondes op het tabblad Materialen, die geldt voor sondes, niet voor SSR.
+SSR Depth Reject Bias		SSR-bias voor diepte-afwijzing
+Skips reflection rays that start closer to the camera than this distance, in metres.		Slaat reflectiestralen over die dichter bij de camera beginnen dan deze afstand, in meters.
+SSR Miss Fill		SSR-opvulling bij missers
+Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it.		Sondereflectie die blijft waar SSR mist. 0 = geen, 1 = volle sonde. Treffers vervangen hem altijd.
+SSR Reach		SSR-bereik
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		Hoe ver een reflectiestraal kan reizen, in meters. Daarbuiten zie je de reflectiesonde.
+SSR Reach Fade		Vervaging SSR-bereik
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		Hoe scherp een reflectie vervaagt bij de grens van het bereik. Hoger houdt haar langer stevig en laat haar dan sneller wegvallen.
+SSR Thickness		SSR-dikte
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		Hoeveel een uitgerekt of schuin oppervlak nog als treffer mag tellen. Hoger dicht gaten op schuine oppervlakken; te hoog smeert randen uit.
+SSR Roughness Blur		SSR-ruwheidsvervaging
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		Hoe sterk ruwe oppervlakken hun reflectie vervagen. 0 houdt elke reflectie scherp.
+SSR Edge Hold		SSR-randbehoud
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		Hoger houdt reflecties stevig tot dichter bij de schermrand; lager laat ze eerder vervagen.
+SSR Grazing Hold		SSR-behoud bij scheren
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		Hoger houdt reflecties stevig bij scherende kijkhoeken; lager laat ze eerder vervagen.
+SSR March Blend		SSR-marsmenging
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		Marsstap waarbij reflectietreffers beginnen te vervagen. Treffers ervoor blijven stevig; treffers erna vervagen. 128 vervaagt nooit.
+SSR March Softness		Zachtheid SSR-mars
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		Breedte van de overgang rond de stap van SSR-marsmenging, in marsstappen. 0 is een harde snede; hoger is een geleidelijke overgang.
+SSR Dissolve Start		Begin SSR-oplossing
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		Marsstap waarbij het oplossen op afstand begint. Daarvóór blijven reflecties scherp en exact.
+SSR Dissolve Range		Bereik SSR-oplossing
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		Aantal marsstappen waarover het oplossen na het begin oploopt van niets tot volle sterkte. Groter is geleidelijker.
+SSR Dissolve Gap Fill		Gatvulling SSR-oplossing
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		Hoeveel verder achter de straal een vloeiend doorlopend oppervlak nog wordt geaccepteerd naarmate het oplossen toeneemt, zodat gaten op vlakke en scherende oppervlakken dichtgaan. 0 is uit.
+SSR Dissolve Blur		Vervaging SSR-oplossing
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		Hoeveel waziger verre reflecties worden naarmate het oplossen toeneemt, zodat wat overblijft een zachte suggestie van de vorm is. 0 is uit.
+SSR Neighbour Fill		SSR-buurpixelvulling
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		Waar een reflectiestraal mist nadat hij achter een vlak oppervlak is gegaan, wordt een buurpixel op dat oppervlak zoveel pixels verderop gevraagd wat hij raakt, waarna de straal opnieuw wordt geprobeerd. Vult banding-gaten; 0 is uit.
+SSR Brightness		SSR-helderheid
+Brightness boost on screen-space reflection hits.		Extra helderheid op treffers van schermruimtereflecties.
+SSR Saturation		SSR-verzadiging
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		Kleurverzadiging van reflectietreffers. 1 laat de kleur ongewijzigd vóór de extra helderheid.
+SSR Highlight Pop		SSR-glanspuntversterking
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		Extra versterking voor felle lichtbronnen (lampen, schermen, ramen) in reflecties.
+Water SSR Iterations		SSR-iteraties water
+Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR.		Raymarch-iteraties voor water. Lager dan de globale SSR voor betere waterprestaties. Zet op 0 om SSR op water uit te schakelen.
+Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood.		Hoofdschakelaar - zet het sondesysteem helemaal aan/uit. Vereist opnieuw opbouwen van shaders! Tips voor gevorderden: verlaag Reflectie-intensiteit voor een subtiel beeld, verlaag Verzadiging om hemelkleur binnen weg te halen, verhoog Vervaging voor zachtere reflecties, verlaag Omgevingsbijdrage voor een donkerdere sfeer.
+Content in each reflection: sky and clouds, plus terrain, plus water, or everything.		Inhoud van elke reflectie: lucht en wolken, plus terrein, plus water, of alles.
+Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame.		Eenmalig maakt één opname. Statisch ververst de statische scène. Statisch en dynamisch voegt avatars en bewegende objecten toe. Realtime neemt elk frame opnieuw op.
+Cube slots (max 256)		Kubusplaatsen (max. 256)
+Number of cubes held at once. The sky cube always takes one.		Aantal kubussen dat tegelijk wordt bewaard. De luchtkubus gebruikt er altijd een.
+Cube face size		Grootte kubusvlak
+Resolution of each probe cube face. Higher uses more video memory.		Resolutie van elk vlak van de sondekubus. Hoger gebruikt meer videogeheugen.
+Parallax correction (automatic)		Parallaxcorrectie (automatisch)
+Off samples automatic probes by direction only, which reads as infinitely far away.		Uit bemonstert automatische sondes alleen op richting, wat oneindig ver weg lijkt.
+Off stops box-volume probe capture and rendering. Sphere probes are unaffected.		Uit stopt opname en rendering van boxvolumesondes. Bolsondes blijven zoals ze zijn.
+Exclude avatar from Dynamic		Avatar uitsluiten bij Dynamisch
+A performance choice: keeps avatars and particles out of the master reflection cube under Static and dynamic.		Een prestatiekeuze: houdt avatars en deeltjes uit de hoofdreflectiekubus bij Statisch en dynamisch.
+Exclude avatar from Realtime		Avatar uitsluiten bij Realtime
+A performance choice: keeps avatars and particles out of the master reflection cube under Realtime.		Een prestatiekeuze: houdt avatars en deeltjes uit de hoofdreflectiekubus bij Realtime.
+Calibration (debug): swap X/Y		Kalibratie (debug): X/Y omwisselen
+Swaps the X and Y axes of the probe generator. Combine with the flips to test all 8 orientations. Off = current default.		Wisselt de X- en Y-as van de sondegenerator om. Combineer met de spiegelingen om alle 8 oriëntaties te testen. Uit = huidige standaard.
+Calibration (debug): flip X		Kalibratie (debug): X spiegelen
+Mirrors the probe generator along X. Off = current default.		Spiegelt de sondegenerator langs X. Uit = huidige standaard.
+Calibration (debug): flip Y		Kalibratie (debug): Y spiegelen
+Mirrors the probe generator along Y. Off = current default.		Spiegelt de sondegenerator langs Y. Uit = huidige standaard.
+Reflection Intensity		Reflectie-intensiteit
+Brightness: 0=off, 1=normal, 10=extreme HDR		Helderheid: 0=uit, 1=normaal, 10=extreem HDR
+Reflection Saturation		Reflectieverzadiging
+Color: 0=gray, 1=normal, 5=vivid		Kleur: 0=grijs, 1=normaal, 5=levendig
+Reflection Contrast		Reflectiecontrast
+Contrast: low=soft, 1=normal, high=dramatic		Contrast: laag=zacht, 1=normaal, hoog=dramatisch
+Tonemap Everywhere!		Overal tonemappen!
+Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour.		Oude luchten (de standaardlucht en het standaardwater van Linden, of elke lucht van vóór HDR/sondes) zetten tonemapmix en belichting normaal geforceerd uit, zonder dat je daar omheen kunt bewerken - Lindens eigen lucht is een niet-aanpasbaar bibliotheekitem. Geeft oude luchten een heel kleine waarde voor reflectiesonde-ambiance (niet bewaard/opgeslagen), net groot genoeg om tonemap en belichting vrij te geven, zonder de omgevingsverlichting merkbaar te veranderen zoals volledige automatische aanpassing van oude luchten zou doen. Standaard uit om het normale gedrag van oude Linden-lucht en -water te behouden.
+Reflection Blur		Reflectievervaging
+Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)		Vegen: 0=scherp (standaard, geen kosten), hoger=zachtere reflecties, maar met echte kosten van 16 samples per pixel, zelfs bij kleine waarden (het bruikbare bereik is klein - boven ~0.06-0.08 valt de vervaging weer uiteen in spookbeelden)
+Ambient Contribution		Omgevingsbijdrage
+Ambient: 0=dark, 1=normal (default), 10=bright glow		Omgeving: 0=donker, 1=normaal (standaard), 10=felle gloed
+Nearby Cube Ambient		Omgevingslicht nabije kubus
+How much of the soft light in shadows comes from the cube around you: 0=all from the sky, 1=all from the cube. Higher values can show a dark circle around you in open country.		Hoeveel van het zachte licht in schaduwen van de kubus om je heen komt: 0=alles van de lucht, 1=alles van de kubus. Hogere waarden kunnen in open land een donkere cirkel om je heen tonen.
+Equalize Faces		Vlakken gelijktrekken
+Blend toward this probe's own fully-averaged reflection: 0=full detail, 1=fully equalized across all 6 faces		Meng naar de volledig gemiddelde reflectie van deze sonde zelf: 0=vol detail, 1=volledig gelijk over alle 6 vlakken
+Reflection probe visibility: 100%=fully visible, 0%=fully transparent		Zichtbaarheid reflectiesonde: 100%=volledig zichtbaar, 0%=volledig transparant
+Local Light Capture Cap		Max. lokaal licht bij opname
+Caps local light level while probes are captured. Lower values reduce light bleed into reflections.		Beperkt de sterkte van lokale lichten terwijl sondes worden opgenomen. Lagere waarden geven minder doorschijnen van licht in reflecties.
+Capture far clip (m)		Verre clipafstand opname (m)
+How far each reflection capture reaches. Not the view draw distance.		Hoe ver elke reflectieopname reikt. Niet de zichtafstand van het beeld.
+Default Probe Update Period (s)		Verversperiode standaardsonde (s)
+Seconds between refreshes of the sky/default probe, which also drives ambient light.		Seconden tussen verversingen van de lucht-/standaardsonde, die ook het omgevingslicht bepaalt.
+Mirror Probe Distance (m)		Afstand spiegelsonde (m)
+Distance at which the mirror probe is considered by the reflection scheduler.		Afstand waarop de reflectieplanner rekening houdt met de spiegelsonde.
+SSAO Irradiance Scale		Schaal SSAO-instraling
+Strength of ambient occlusion applied to probe irradiance.		Sterkte van omgevingsocclusie toegepast op de instraling van sondes.
+SSAO Irradiance Max		Max. SSAO-instraling
+Upper clamp on the ambient occlusion applied to probe irradiance.		Bovengrens van de omgevingsocclusie op de instraling van sondes.
+Shadows in Captures		Schaduwen in opnamen
+Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected.		Berekent echte zonneschaduwen in opnamen van reflectie-/spiegelsondes en in 360-opnamen. Zet uit om die kosten per vlak over te slaan op momenten met veel sondes (bijv. vlak na het inloggen) - reflecties en 360-opnamen verliezen schaduwdetail, de schaduwen in het beeld zelf blijven.
+Reject below		Afwijzen onder
+Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Glans op of onder deze waarde krijgt geen reflectie. 0 schakelt de ondergrens uit. Standaard 0.65 benadert het oorspronkelijke vaste gedrag van LL.
+Accept above		Accepteren boven
+Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Glans op of boven deze waarde krijgt volle reflectie. Standaard 0.65, gelijk aan Afwijzen - een harde grens die het oorspronkelijke vaste gedrag van LL benadert; zet ze uit elkaar voor een vloeiende overgang.
+Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior.		Metallic op of onder deze waarde krijgt geen reflectie (alleen PBR). 0 schakelt de ondergrens uit. Standaard 0.65 benadert het oorspronkelijke vaste gedrag van LL.
+Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp.		Metallic op of boven deze waarde krijgt volle reflectie (alleen PBR). Standaard 0.65, gelijk aan Afwijzen - een harde grens die het oorspronkelijke vaste gedrag van LL benadert; zet ze uit elkaar voor een vloeiende overgang.
+Normal Map Scale		Schaal normaalmap
+Height-map scale used when generating normal maps from bump textures.		Schaal van de hoogtemap bij het maken van normaalmaps uit bumptexturen.
+Legacy Specular Exponent		Legacy spiegelexponent
+Specular exponent used to generate the legacy (non-PBR) specular map. Higher = sharper highlight.		Spiegelexponent voor het maken van de legacy (niet-PBR) specular map. Hoger = scherper glanspunt.
+Widen highlight, keep colour		Glanspunt verbreden, kleur houden
+Projector lights only. Off = LL behaviour. Enables the two sliders below.		Alleen projectorlichten. Uit = gedrag van LL. Schakelt de twee schuifregelaars hieronder in.
+Exponent cap		Limiet exponent
+Lower = wider highlight. Only used while the checkbox above is on.		Lager = breder glanspunt. Alleen gebruikt als het vakje hierboven aanstaat.
+Mip cap		Limiet mip
+Lower = sharper colour at distance. Only used while the checkbox above is on.		Lager = scherpere kleur op afstand. Alleen gebruikt als het vakje hierboven aanstaat.
+PBR: use legacy lobe, not GGX		PBR: legacy-lob gebruiken, niet GGX
+PBR surfaces under projector lights only. Off = GGX.		Alleen PBR-oppervlakken onder projectorlicht. Uit = GGX.
+Water Metallic Factor		Metallic-factor water
+Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!		Bepaalt hoe metaalachtig water is. 1.0=volledig reflecterend als metaal, 0.35=minimum (lagere waarden geven witte uitslag). In de standaardviewer VAST INGEBOUWD op 1.0!
+Water Roughness Override		Ruwheid water overschrijven
+Direct roughness control. 0.0=use environment blur, 0.01-0.60=override (higher values cause whiteout).		Directe regeling van de ruwheid. 0.0=vervaging van de omgeving gebruiken, 0.01-0.60=overschrijven (hogere waarden geven witte uitslag).
+Fresnel Power Curve		Curve Fresnel-macht
+HARDCODED as 2.0 in stock viewer! 1.0=soft linear, 2.0=normal, 4.0=sharp dramatic edges		In de standaardviewer VAST INGEBOUWD op 2.0! 1.0=zacht lineair, 2.0=normaal, 4.0=scherpe dramatische randen
+Global multiplier for water reflections. 1.0=default, 0.0=no reflections, 3.0=maximum mirror effect.		Algemene vermenigvuldiger voor waterreflecties. 1.0=standaard, 0.0=geen reflecties, 3.0=maximaal spiegeleffect.
+Specular Highlight Intensity		Intensiteit glanspunten
+Multiplier for sun/moon specular highlights on water. Higher=brighter sparkles.		Vermenigvuldiger voor glanspunten van zon/maan op water. Hoger=fellere schitteringen.
+Reflection Color Temperature		Kleurtemperatuur reflectie
+<1.0=cool/cold moonlight, 1.0=neutral, >1.0=warm golden hour. Artistic color grading.		<1.0=koel/koud maanlicht, 1.0=neutraal, >1.0=warm gouden uur. Artistieke kleurcorrectie.
+Gloss Gate Reject below (0=off)		Glanspoort afwijzen onder (0=uit)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it.		De EIGEN glansdrempel voor reflecties van water - los van de gedeelde op het tabblad Materialen. 0 (standaard) schakelt hem uit, het oorspronkelijke gedrag van LL - water is upstream nooit op glans afgekapt. De glans van water volgt de vervagingsvermenigvuldiger van de actieve waterpreset, geen vaste constante bij 1.0, dus een drempel die voor al het andere is afgesteld kan water terecht afkappen.
+Gloss Gate Accept above (0=off)		Glanspoort accepteren boven (0=uit)
+Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff.		De EIGEN glansdrempel voor reflecties van water - los van de gedeelde op het tabblad Materialen. 0 (standaard) schakelt hem uit, het oorspronkelijke gedrag van LL. Los van Afwijzen voor een vloeiende overgang in plaats van een harde grens.
+Red Channel		Roodkanaal
+Red tint (1.0=neutral, <1.0=less red, >1.0=more red)		Rode tint (1.0=neutraal, <1.0=minder rood, >1.0=meer rood)
+Green Channel		Groenkanaal
+Green tint (1.0=neutral, <1.0=less green, >1.0=more green). Try 1.2 for tropical turquoise!		Groene tint (1.0=neutraal, <1.0=minder groen, >1.0=meer groen). Probeer 1.2 voor tropisch turkoois!
+Blue Channel		Blauwkanaal
+Blue tint (1.0=neutral, <1.0=less blue, >1.0=more blue). Boost for deep ocean look!		Blauwe tint (1.0=neutraal, <1.0=minder blauw, >1.0=meer blauw). Verhoog voor een diepe oceaanlook!
+Tint Strength (Alpha)		Sterkte tint (alfa)
+Tint strength/opacity. 0.0=no tint effect, 1.0=full tint applied		Sterkte/dekking van de tint. 0.0=geen tinteffect, 1.0=volledige tint
+Wave Animation Speed		Snelheid golfanimatie
+0.5=slow calm water, 1.0=normal, 2.0=fast stormy chop. 0.0=freeze animation		0.5=traag kalm water, 1.0=normaal, 2.0=snelle stormachtige golfslag. 0.0=animatie bevriezen
+Live Wind Influence		Invloed van actuele wind
+Blends live simulator wind (Develop>Wind Vectors to visualize) into wave direction/speed. 0.0=ignore wind, use the EEP preset's authored waves only (default). 1.0=fully follow live wind.		Mengt de actuele wind van de simulator (zichtbaar via Develop>Wind Vectors) in de richting/snelheid van golven. 0.0=wind negeren, alleen de golven van de EEP-preset (standaard). 1.0=de actuele wind volledig volgen.
+Wind Strength Cap		Maximale windsterkte
+Ceiling on how strong live wind is allowed to push wave speed/direction, regardless of how extreme the simulator's actual wind gets. Only matters when Live Wind Influence > 0. 0.0=always treat wind as calm.		Bovengrens voor hoe sterk de actuele wind de snelheid/richting van golven mag beïnvloeden, hoe extreem de wind van de simulator ook wordt. Telt alleen als Invloed van actuele wind > 0 is. 0.0=wind altijd als windstil behandelen.
+Shore Transition Distance		Overgangsafstand kust
+HARDCODED as 60 in stock viewer! Lower=softer beach, Higher=sharper rocky coast		In de standaardviewer VAST INGEBOUWD op 60! Lager=zachter strand, hoger=scherpere rotskust
+Color Absorption Rate		Snelheid kleurabsorptie
+How fast water tint ramps in with depth. Lower=clearer shallows with a long gradient, Higher=tint appears almost immediately at the shore		Hoe snel de watertint toeneemt met de diepte. Lager=helderder ondiep water met een lang verloop, hoger=de tint verschijnt bijna meteen aan de kust
+Underwater Fog Multiplier		Vermenigvuldiger onderwatermist
+Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog.		Bepaalt het zicht onder water. 0.3=kristalhelder, 1.0=normaal, 3.0=zeer troebel. Heeft geen invloed op mist boven water.
+Horizon Fade Intensity		Intensiteit horizonvervaging
+Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close.		Verzacht de harde horizonlijn tussen water en lucht met atmosferische nevel. 0=uit (scherpe standaardlijn). Onder ~3.0 oogt donker, boven ~6.0 overbelicht - ~4.0 is ideaal. Vervaagt op kijkhoek, dus alleen de verre horizon verandert, niet water dichtbij.
+Theme		Thema
+Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style.		Echte sterrenbeelden plaatst gestileerde, herkenbare sterrenbeelden (geen precieze astronomische gegevens) tussen de sterren. Sterrennacht is een blauw-gouden wervelstijl geïnspireerd op Van Gogh.
+Draw constellation lines		Lijnen van sterrenbeelden tekenen
+Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed.		Dunne stippellijnen die de sterren van elk sterrenbeeld tot zijn echte vorm verbinden - als een sterrenkaart. Direct om te schakelen, geen herstart nodig.
+Star Glow		Sterrengloed
+0-1 scales star brightness (normal at 1.0). Above 1.0 fades in a soft colored haze halo that widens as you push it further, instead of blowing out to white.		0-1 schaalt de helderheid van sterren (normaal bij 1.0). Boven 1.0 verschijnt een zachte gekleurde halo die breder wordt naarmate je verder gaat, in plaats van uit te slaan tot wit.
+Star Density		Sterrendichtheid
+Fraction of the star field shown. 0.0=nearly empty sky, 1.0=full field. Pure visibility cull, no performance cost either way.		Deel van de sterren dat wordt getoond. 0.0=bijna lege hemel, 1.0=alle sterren. Alleen zichtbaarheid, geen prestatieverschil.
+Galactic Dust Band		Galactische stofband
+Strength of the Milky-Way-style dust band across the sky. 0.0=off, 1.0=normal, 2.0=very pronounced.		Sterkte van de Melkwegachtige stofband aan de hemel. 0.0=uit, 1.0=normaal, 2.0=zeer uitgesproken.
+Nebula Intensity		Intensiteit nevels
+Brightness/saturation of the soft colored nebula patches. 0.0=invisible, 1.0=normal, 2.0=vivid.		Helderheid/verzadiging van de zachte gekleurde nevelvlekken. 0.0=onzichtbaar, 1.0=normaal, 2.0=levendig.
+Show Nebula Patches		Nevelvlekken tonen
+Enable soft colored nebula patches in the night sky.		Zachte gekleurde nevelvlekken in de nachthemel inschakelen.
+Show Shooting Stars		Vallende sterren tonen
+Enable occasional shooting stars/meteors streaking across the sky.		Af en toe vallende sterren/meteoren langs de hemel inschakelen.
+Shooting Star Frequency		Frequentie vallende sterren
+Average shooting stars per minute. 0=effectively off, 4=occasional, 20=meteor shower.		Gemiddeld aantal vallende sterren per minuut. 0=zo goed als uit, 4=af en toe, 20=meteorenregen.
+Enable 2.5D Clouds		2,5D-wolken inschakelen
+Adds a fast thin high-cirrus deck and a slow big cumulus deck on top of the normal cloud layer, for a sense of depth.		Voegt een snelle dunne laag hoge cirrus en een trage grote laag cumulus toe boven op de gewone wolkenlaag, voor een gevoel van diepte.
+Cloud Layer Opacity		Dekking wolkenlaag
+Opacity multiplier for the extra cirrus/cumulus decks. 0.0=invisible, 1.0=normal, 2.0=very pronounced.		Dekkingsvermenigvuldiger voor de extra cirrus-/cumuluslagen. 0.0=onzichtbaar, 1.0=normaal, 2.0=zeer uitgesproken.
+Cloud Base (Height Skew)		Wolkenbasis (hoogteverschil)
+0=cirrus/cumulus read at the same apparent height as the base layer. 1=cirrus reads notably higher, cumulus notably lower. A visual skew trick, not true altitude.		0=cirrus/cumulus lijken even hoog als de basislaag. 1=cirrus lijkt duidelijk hoger, cumulus duidelijk lager. Een visuele truc, geen echte hoogte.
+Cirrus Cell Size		Celgrootte cirrus
+Cirrus deck cell-size ratio, relative to the active preset's own cloud scale. Lower=finer/wispier cells.		Verhouding van de celgrootte van de cirruslaag ten opzichte van de eigen wolkenschaal van de actieve preset. Lager=fijnere/ijlere cellen.
+Cumulus Cell Size		Celgrootte cumulus
+Cumulus deck cell-size ratio, relative to the active preset's own cloud scale. Higher=bigger/puffier cells.		Verhouding van de celgrootte van de cumuluslaag ten opzichte van de eigen wolkenschaal van de actieve preset. Hoger=grotere/pluiziger cellen.
+Cirrus Scroll Speed		Schuifsnelheid cirrus
+Cirrus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Windsnelheid van de cirruslaag, ten opzichte van de schuifsnelheid van de basiswolkenlaag.
+Cumulus Scroll Speed		Schuifsnelheid cumulus
+Cumulus deck wind-scroll speed, relative to the base cloud layer's own scroll rate.		Windsnelheid van de cumuluslaag, ten opzichte van de schuifsnelheid van de basiswolkenlaag.
+Enable 10-band equalizer (VLC engine)		10-bands equalizer inschakelen (VLC-engine)
+Enable advanced 10-band parametric equalizer with preamp (MediaPlugins/VLC streaming engine only)		Geavanceerde 10-bands parametrische equalizer met voorversterker inschakelen (alleen de streaming-engine MediaPlugins/VLC)
+Preset		Preset
+Preamp: -20 to +20 dB		Voorversterker: -20 tot +20 dB
+60Hz		60Hz
+60 Hz: -20 to +20 dB		60 Hz: -20 tot +20 dB
+170Hz		170Hz
+170 Hz: -20 to +20 dB		170 Hz: -20 tot +20 dB
+310Hz		310Hz
+310 Hz: -20 to +20 dB		310 Hz: -20 tot +20 dB
+600Hz		600Hz
+600 Hz: -20 to +20 dB		600 Hz: -20 tot +20 dB
+1kHz		1kHz
+1 kHz: -20 to +20 dB		1 kHz: -20 tot +20 dB
+3kHz		3kHz
+3 kHz: -20 to +20 dB		3 kHz: -20 tot +20 dB
+6kHz		6kHz
+6 kHz: -20 to +20 dB		6 kHz: -20 tot +20 dB
+12kHz		12kHz
+12 kHz: -20 to +20 dB		12 kHz: -20 tot +20 dB
+14kHz		14kHz
+14 kHz: -20 to +20 dB		14 kHz: -20 tot +20 dB
+16kHz		16kHz
+16 kHz: -20 to +20 dB		16 kHz: -20 tot +20 dB
+Show streaming audio metadata		Metadata van audiostreams tonen
+Display song title and artist from streaming audio (Shoutcast/Icecast) as notifications		Titel en artiest uit audiostreams (Shoutcast/Icecast) als meldingen tonen
+Streaming audio engine		Audiostreaming-engine
+Enable 3-band equalizer (FMOD engine)		3-bands equalizer inschakelen (FMOD-engine)
+Enable a 3-band equalizer to adjust bass, mid, and treble frequencies (FMOD streaming engine only)		Een 3-bands equalizer inschakelen om bas, midden en hoge tonen aan te passen (alleen de FMOD-streaming-engine)
+Low (Bass)		Laag (bas)
+Mid		Midden
+High (Treble)		Hoog (treble)
+Grayscale		Grijstinten
+Desaturates every UI element covered by this system, independent of the sliders below		Haalt de verzadiging van elk UI-element binnen dit systeem weg, los van de schuifregelaars hieronder
+1.0=neutral, <1.0=flatter/lower contrast, >1.0=punchier/higher contrast		1.0=neutraal, <1.0=vlakker/minder contrast, >1.0=krachtiger/meer contrast
+Shine		Glans
+Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest		Vaste diagonale glasglans als overlay. 0=uit, 1.0=sterkst
+Floaters, Panels & Notifications		Vensters, panelen en meldingen
+Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles		Vensterranden, paneelachtergronden (meldingen, volume-/uitklappanelen), titelbalken, formaatgrepen
+Menu Bar & Pie Menu		Menubalk en cirkelmenu
+Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here.		Achtergronden van de menubalk en het cirkelmenu (pie), knipperende chiclets, systeemvak. Pictogrammen van werkbalkknoppen staan bij Bediening, niet hier.
+Buttons, Icons & Controls		Knoppen, pictogrammen en bediening
+Buttons, toolbar & CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected.		Knoppen, pictogrammen van werkbalk en CHUI, schuifregelaars, schuifbalken, voortgangsbalken, kleurstalen. Profielfoto's van avatar/echte leven blijven altijd beschermd.
+Text, Chat & Tooltips		Tekst, chat en tooltips
+Chat/IM text, nametags, tooltip & notification text colors (notification backgrounds are under Floaters)		Tekstkleuren van chat/IM, naamlabels, tooltips en meldingen (achtergronden van meldingen staan bij Vensters)
+Inventory, Folders & Items		Inventaris, mappen en items
+Inventory panel colors, folder & item type icons, filters, outfit gallery		Kleuren van het inventarispaneel, pictogrammen van mappen en itemtypen, filters, outfitgalerij
+Map & World Overlays		Kaart en wereldoverlays
+Minimap, beacons, pathfinding, selection silhouettes		Minikaart, bakens, pathfinding, selectiesilhouetten
+Script Editor		Scripteditor
+Script editor background and syntax highlighting		Achtergrond en syntaxiskleuring van de scripteditor
+Everything Else		Al het overige
+Login screen and any other flat UI color not covered by the categories above		Inlogscherm en elke andere vlakke UI-kleur die niet onder de categorieën hierboven valt
+Enable fade-in		Infaden inschakelen
+Floaters fade in smoothly over time instead of appearing instantly		Vensters faden vloeiend in in plaats van direct te verschijnen
+Fade-in time (seconds)		Infadetijd (seconden)
+How long a floater takes to fade from transparent to fully visible when it opens		Hoe lang een venster erover doet om bij het openen van transparant naar volledig zichtbaar te gaan
+Enable Ground Movement Smoothing		Vloeiend lopen inschakelen
+Smooth acceleration/deceleration for walking and running		Vloeiend versnellen/afremmen bij lopen en rennen
+Acceleration (s)		Versnelling (s)
+Time to reach full speed when walking/running		Tijd tot volle snelheid bij lopen/rennen
+Deceleration (s)		Vertraging (s)
+Time to come to a stop when walking/running		Tijd tot stilstand bij lopen/rennen
+Enable Flight Movement Smoothing		Vloeiend vliegen inschakelen
+Smooth acceleration/deceleration for flight controls - reduces overshoot		Vloeiend versnellen/afremmen bij het vliegen - minder doorschieten
+Flight Acceleration (s)		Versnelling bij vliegen (s)
+Time to reach full flight speed		Tijd tot volle vliegsnelheid
+Flight Deceleration (s)		Vertraging bij vliegen (s)
+Time to come to a stop when flying		Tijd tot stilstand bij het vliegen
+Fast Movement (%)		Snelle beweging (%)
+Threshold to trigger fast movement (lower = more responsive)		Drempel voor snelle beweging (lager = reageert sneller)
+Min. Activation (%)		Min. activering (%)
+Dead zone before any movement starts - higher = more damping of initial boost		Dode zone voordat er beweging begint - hoger = meer demping van de eerste stoot
+Enable GLTF Support		GLTF-ondersteuning inschakelen
+WARNING: Can trigger implicit texture uploads costing L$. Setting is now persistent across restarts.		WAARSCHUWING: kan automatisch textuuruploads starten die L$ kosten. De instelling blijft nu bewaard na een herstart.
+Enable Planar Mirrors (Experimental)		Vlakke spiegels inschakelen (experimenteel)
+Enable Environment Cubemaps		Omgevingscubemaps inschakelen
+Master toggle for cube-map-based reflections (water, bump/shiny materials, sky). Applied at launch.		Hoofdschakelaar voor reflecties op basis van cubemaps (water, bump-/glansmaterialen, lucht). Toegepast bij het starten.
+Master Reflection Cube (Debug)		Hoofdreflectiekubus (debug)
+Every glossy/shiny/mirror surface samples one avatar-centred capture instead of per-location probe selection. Recommended default - refreshes fast enough under Dynamic/Realtime detail to stay locally relevant as you move. Not room-fitted, so very close reflections can look scaled/zoomed. Turn off to fall back to per-location probe selection if this misbehaves.		Elk glanzend/spiegelend oppervlak gebruikt één opname rond je avatar in plaats van sondes per locatie te kiezen. Aanbevolen standaard - ververst bij Dynamisch/Realtime snel genoeg om lokaal te blijven kloppen terwijl je beweegt. Niet op de ruimte afgestemd, dus reflecties van heel dichtbij kunnen geschaald/ingezoomd lijken. Zet uit om terug te gaan naar sondes per locatie als dit zich vreemd gedraagt.
+Master Cube Radius (m)		Radius hoofdkubus (m)
+Parallax-correction radius of the master cube's capture sphere. Default 32m is a comfortable general-purpose value; shrink further for a tight room, raise for open/expansive regions. Takes effect immediately, no restart or toggle needed.		Parallaxcorrectieradius van de opnamebol van de hoofdkubus. De standaard 32 m is een prima algemene waarde; verklein voor een krappe kamer, vergroot voor open/weidse regio's. Werkt direct, zonder herstart of omschakelen.
+Show Emoji Icons in Menu Bar		Emoji-pictogrammen in de menubalk tonen
+Display emoji icons next to menu labels. Changes take effect on next viewer restart.		Emoji-pictogrammen naast menulabels tonen. Wijzigingen gaan in na de volgende herstart van de viewer.
+Hovertext Distance (m)		Afstand zweeftekst (m)
+Hovertext Fade Distance (m)		Vervaagafstand zweeftekst (m)
+Crisp line core with customizable particle glow.		Strakke lijnkern met instelbare deeltjesgloed.
+Beam Width		Straalbreedte
+Particle Glow		Deeltjesgloed
+Use DXVK (Vulkan)		DXVK gebruiken (Vulkan)
+Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default.		Vervangt de D3D11/DXGI-backend door de meegeleverde Vulkan-vertaallaag van DXVK. Standaard uit.
+Grass Height Offset (m)		Hoogteverschuiving gras (m)
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		Verhoogt of verlaagt al het gras ten opzichte van de grond. Een kleine negatieve waarde dicht de kier onder de sprieten. Alleen jij ziet de wijziging.
+Decode textures on the GPU		Texturen op de GPU decoderen
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		EXPERIMENTEEL: decodeert JPEG 2000-texturen van 512x512 en groter op de GPU (OpenCL) in plaats van op de CPU, wat CPU-cores vrijmaakt terwijl texturen laden. Valt bij elk probleem terug op de CPU. Werkt direct.
+Smallest texture on the GPU		Kleinste textuur op de GPU
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		Texturen van minstens deze grootte (breedte x hoogte) worden op de GPU gedecodeerd; kleinere blijven op de CPU, waar ze even snel zijn. 1024 is het evenwichtspunt.
+GPU decodes at once		GPU-decoderingen tegelijk
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		Hoeveel texturen de GPU tegelijk decodeert. Een grote textuur die binnenkomt terwijl de GPU vol is, wordt op de CPU gedecodeerd, dus een lager getal leunt op de CPU en een hoger getal op de GPU. 2 houdt de GPU bezig.
+Reset S24 Engine to defaults		S24 Engine terug naar standaard
+Reset every S24 Engine setting to its default. Takes effect at once.		Elke instelling van de S24 Engine terugzetten naar de standaard. Werkt direct.
+Purge Texture Cache		Textuurcache wissen
+Clear all cached textures (restart recommended)		Alle texturen in de cache wissen (herstart aanbevolen)
+Purge Browser Data		Browsergegevens wissen
+Clear the saved web browser data (restart recommended)		De opgeslagen gegevens van de webbrowser wissen (herstart aanbevolen)
+Purge RAM Cache		RAM-cache wissen
+Clear passive texture buffer in RAM (immediate effect)		Passieve textuurbuffer in RAM leegmaken (werkt direct)
+Purge Shader Cache		Shadercache wissen
+Delete all compiled shaders for fresh rebuild (RESTART REQUIRED)		Alle gecompileerde shaders verwijderen om ze opnieuw op te bouwen (HERSTART VEREIST)
+Purge Logs		Logboeken wissen
+Delete all log files (immediate effect)		Alle logbestanden verwijderen (werkt direct)
+FACTORY RESET EVERYTHING		ALLES NAAR FABRIEKSINSTELLING
+DANGER: Purges ALL caches, ALL settings, returns to FIRST RUN state (requires restart)		GEVAAR: wist ALLE caches en ALLE instellingen, terug naar de staat van de EERSTE START (herstart vereist)
+CPU Cores		CPU-cores
+Scheduling		Planning
+Heap and VRAM		Heap en VRAM
+Free Memory		Vrij geheugen
+Threading		Threads
+KVRAM Cache		KVRAM-cache
+Budget and thresholds		Budget en drempels
+Retention		Bewaartijd
+Eviction & Diagnostics		Verwijderen en diagnose
+Discard and Resolution		Discard en resolutie
+HTTP Fetching		HTTP-ophalen
+HUD Limits		HUD-limieten
+Plugins		Plug-ins
+Web Engine		Webengine
+Level of Detail		Detailniveau
+Draw Distance		Zichtafstand
+Avatars		Avatars
+AMD FidelityFX Super Resolution (FSR)		AMD FidelityFX Super Resolution (FSR)
+Shader Hardware Tier		Hardwareniveau shaders
+SSAO		SSAO
+Materials and Glow		Materialen en gloed
+D3D11 Engine		D3D11-engine
+Jelly Doll Ghost		Jelly-doll-geest
+Volumetric Light		Volumetrisch licht
+Shadow Core		Schaduwbasis
+Filtering		Filtering
+Cascade Throttling		Cascadebeperking
+Altitude Error		Hoogtefout
+Spot and Tree		Spot en boom
+Local Lights		Lokale lichten
+Spot Shadows		Spotschaduwen
+Light Culling		Lichtculling
+K-Light (Experimental)		K-Light (experimenteel)
+Sorting		Sorteren
+Distance and Depth		Afstand en diepte
+Projectors		Projectoren
+Picking		Aanklikken
+Automatic Masking		Automatisch maskeren
+Global		Algemeen
+Depth and Fill		Diepte en vulling
+Reach and Shape		Bereik en vorm
+Sampling		Bemonstering
+Tone		Toon
+Light		Licht
+Limits		Limieten
+Ambient and AO		Omgevingslicht en AO
+Reflection gates		Reflectiedrempels
+Normal & Specular Maps		Normaal- en specularmaps
+Projector Specular		Projectorglans
+Surface		Oppervlak
+Reflection		Reflectie
+Colour tint		Kleurtint
+Motion		Beweging
+Depth		Diepte
+Star Theme		Sterrenthema
+Nebula and Meteors		Nevels en meteoren
+2.5D Clouds		2,5D-wolken
+Cloud Cells		Wolkencellen
+Cloud Motion		Wolkenbeweging
+10-band equalizer (VLC)		10-bands equalizer (VLC)
+Stream and Engine		Stream en engine
+3-band equalizer (FMOD)		3-bands equalizer (FMOD)
+Hue shift by area		Tintverschuiving per gebied
+Colour profiles		Kleurprofielen
+UI Fade-in Time		Infadetijd UI
+Flight		Vliegen
+Flight Thresholds		Vliegdrempels
+GLTF		GLTF
+Mirrors and Cubemaps		Spiegels en cubemaps
+Selection Beam		Selectiestraal
+DXVK (Vulkan Backend)		DXVK (Vulkan-backend)
+Grass		Gras
+GPU Texture Decode		Textuurdecodering op GPU
+Caches		Caches
+Shaders and Logs		Shaders en logboeken
+Danger Zone		Gevarenzone
+CPU & Memory		CPU en geheugen
+RAM Cache		RAM-cache
+Network		Netwerk
+Core		Basis
+Advanced		Geavanceerd
+Lighting		Belichting
+Alpha		Alfa
+Screen Space		Schermruimte
+Cubemap		Cubemap
+Experimental		Experimenteel
+Audio		Audio
+Places		Plaatsen
+Destinations		Bestemmingen
+Marketplace		Marketplace
+Search		Zoeken
+Buy L$		L$ kopen
+My listings		Mijn aanbod
+Received items		Ontvangen items
+Change ratings		Classificaties wijzigen
+No answer from the page.		Geen antwoord van de pagina.
+Adult		Volwassenen
+Content ratings shown: [LIST]		Getoonde inhoudsclassificaties: [LIST]
+WELCOME PACK		WELKOMSTPAKKET
+LOADING		LADEN
+Pick a starting avatar		Kies een startavatar
+Click one below to wear it. You can change it again at any time.		Klik er hieronder een aan om hem te dragen. Je kunt altijd weer wisselen.
+The welcome pack did not load		Het welkomstpakket is niet geladen
+Check your connection, then reload. Your own outfits are still in Inventory.		Controleer je verbinding en laad opnieuw. Je eigen outfits staan nog in Inventaris.
+MY OUTFITS		MIJN OUTFITS
+what you already own		wat je al bezit
+EDIT APPEARANCE		UITERLIJK BEWERKEN
+shape, skin and clothes		vorm, huid en kleding
+fetch the page again		de pagina opnieuw ophalen
+Choosing an avatar changes what you are wearing. Nothing is removed from Inventory.		Een avatar kiezen verandert wat je draagt. Er wordt niets uit je inventaris verwijderd.
+Connecting to the avatar picker...		Verbinden met de avatarkiezer...
+No answer from the avatar picker.		Geen antwoord van de avatarkiezer.
+Fetching the avatars		Avatars ophalen
+SL Time		SL-tijd
+West Coast		Westkust
+East Coast		Oostkust
+London		Londen
+Paris		Parijs
+Amsterdam		Amsterdam
+Moscow		Moskou
+Tokyo		Tokio
+Beijing		Peking
+Sydney		Sydney
+Sao Paulo		Sao Paulo
+Sun		zo
+Mon		ma
+Tue		di
+Wed		wo
+Thu		do
+Fri		vr
+Sat		za
+Jan		jan
+Feb		feb
+Mar		mrt
+Apr		apr
+May		mei
+Jun		jun
+Jul		jul
+Aug		aug
+Sep		sep
+Oct		okt
+Nov		nov
+Dec		dec
+same		gelijk
+NOW		NU
+PLAN [OFFSET]		PLAN [OFFSET]
+zone unavailable		zone niet beschikbaar
+[WEEKDAY] [DAY] [MONTH]		[WEEKDAY] [DAY] [MONTH]
+Your time [TIME]		Jouw tijd [TIME]
+same from SL Time		gelijk aan SL-tijd
+[OFFSET] from SL Time		[OFFSET] t.o.v. SL-tijd
+NIGHT		NACHT
+Sec		Sec
+Now		Nu
+World Clock		Wereldklok
+INFOHUBS		INFOHUBS
+LAND FOR SALE		LAND TE KOOP
+EVENTS		EVENEMENTEN
+GRID COORDS		GRIDCOÖRD.
+Shaded relief		Reliëfschaduw
+Contour lines		Hoogtelijnen
+Water depth		Waterdiepte
+Buildings		Gebouwen
+Sun shadows		Zonneschaduwen
+Maturity borders		Classificatiegrenzen
+Activity glow		Activiteitsgloed
+Compass ring		Kompasring
+Scan lines + vignette		Scanlijnen + vignet
+REGIONS		REGIO'S
+FRIENDS		VRIENDEN
+LANDMARKS		LANDMARKS
+LIVE DATA NEAR YOU		LIVE DATA BIJ JOU
+FLAT TILES: WHOLE GRID		VLAKKE TEGELS: HELE GRID
+GO HOME		NAAR THUIS
+MY LOCATION		MIJN LOCATIE
+EFFECTS		EFFECTEN
+Drag to move, wheel to zoom, double-click to teleport		Sleep om te bewegen, wiel om te zoomen, dubbelklik om te teleporteren
+Type a region name and press Find		Typ een regionaam en druk op Zoeken
+CLEAR TRACKING AND RESET MAP		VOLGEN WISSEN EN KAART HERSTELLEN
+Pick an online friend to find them.		Kies een online vriend om die te vinden.
+Pick a landmark to show it.		Kies een landmark om die te tonen.
+SELECTION		SELECTIE
+Nothing chosen		Niets gekozen
+to [REGION]		naar [REGION]
+choose a place		kies een plek
+to the clipboard		naar het klembord
+SHOW SELECTION		SELECTIE TONEN
+centre the map on it		de kaart erop centreren
+MAP EFFECTS		KAARTEFFECTEN
+RATING		CLASSIFICATIE
+Every setting is back at its default		Elke instelling staat weer op de standaard
+(detected: Class [NUMBER])		(gedetecteerd: klasse [NUMBER])
+Active with the media plugin engine		Actief met de media-plug-in-engine
+Active with the FMOD engine		Actief met de FMOD-engine
+Bass		Bas
+Treble		Hoge tonen
+Tint		Tint
+Over water		Boven water
+rejected		afgewezen
+blended		gemengd
+accepted		geaccepteerd
+Below the left handle: none. Above the right: all.		Onder de linkergreep: niets. Boven de rechter: alles.
+Gloss		Glans
+Metallic		Metallic
+normal		normaal
+evicting		verwijdert
+forced		gedwongen
+Eviction starts at [START] MB and is forced at [FORCE] MB.		Verwijderen begint bij [START] MB en wordt gedwongen bij [FORCE] MB.
+Accent		Accent
+Second accent		Tweede accent
+Window ground		Vensterachtergrond
+Glass		Glas
+Paste		Plakken
+No effect		Geen effect
+Colour cycle		Kleurencyclus
+Breathe		Ademen
+Drift		Zweven
+Tint window grounds too		Ook vensterachtergronden kleuren
+Follow the Windows accent colour		De accentkleur van Windows volgen
+Tint older windows to match		Oudere vensters in dezelfde tint
+The ground is darkened so that text stays readable.		De achtergrond wordt verdonkerd zodat tekst leesbaar blijft.
+Windows set to DISP: Auto follow this theme. Warning colours never change.		Vensters op DISP: Auto volgen dit thema. Waarschuwingskleuren veranderen nooit.
+Reset		Herstellen
+[COUNT] changed		[COUNT] gewijzigd
+[COUNT] advanced settings hidden.  Show with Expert		[COUNT] geavanceerde instellingen verborgen.  Toon met Expert
+1 advanced setting hidden.  Show with Expert		1 geavanceerde instelling verborgen.  Toon met Expert
+Nothing differs from the defaults.		Niets wijkt af van de standaard.
+No setting matches the search.		Geen instelling komt overeen met de zoekopdracht.
+Engine		Engine
+Expert		Expert
+Changed only ([COUNT])		Alleen gewijzigd ([COUNT])
+Changed only		Alleen gewijzigd
+Click again to reset [COUNT]		Klik nogmaals om [COUNT] te herstellen
+Reset all changed		Alle wijzigingen herstellen
+[COUNT] settings differ from the defaults. Changes apply as you make them.		[COUNT] instellingen wijken af van de standaard. Wijzigingen gelden meteen.
+1 setting differs from the defaults. Changes apply as you make them.		1 instelling wijkt af van de standaard. Wijzigingen gelden meteen.
+Every setting is at its default.		Elke instelling staat op de standaard.
+Delete UI hue color profile '[NAME]'?		UI-tintkleurprofiel '[NAME]' verwijderen?
+[NAME] is back at its defaults		[NAME] staat weer op de standaard
+Back to the default, [VALUE]		Terug naar de standaard, [VALUE]
+Back to the default		Terug naar de standaard
+Content Permissions		Inhoudsrechten
+CONTENT PERMISSIONS		INHOUDSRECHTEN
+EYEDROPPER		PIPET
+Take any colour seen in the main view		Een willekeurige kleur uit het hoofdbeeld overnemen
+FACE TINT		VLAKTINT
+Take the colour tint set on an object's face		De kleurtint van een vlak van een object overnemen
+Read a colour from the clipboard: hex, RGB or an LSL vector		Een kleur van het klembord lezen: hex, RGB of een LSL-vector
+HOVER HEIGHT		ZWEEFHOOGTE
+CONVERSATIONS		GESPREKKEN
+All categories		Alle categorieën
+not started (waiting for login)		niet gestart (wacht op inloggen)
+HMAC-SHA256, per-install key		HMAC-SHA256, sleutel per installatie
+legacy (HMAC not available)		legacy (HMAC niet beschikbaar)
+KRLV version		KRLV-versie
+RLV API version		RLV-API-versie
+Specification		Specificatie
+Tamper protection		Bescherming tegen knoeien
+Last state check		Laatste statuscontrole
+Timestamp checks		Tijdstempelcontroles
+tolerance 5 minutes, must persist 60 seconds		marge 5 minuten, moet 60 seconden aanhouden
+Owners notified by IM		Eigenaren via IM ingelicht
+Safeword		Stopwoord
+set	safeword	ingesteld
+not set	safeword	niet ingesteld
+State file signing		Ondertekening statusbestand
+KRLV Control		KRLV-bediening
+KRLV ON		KRLV AAN
+KRLV OFF		KRLV UIT
+Safeword: set. Change it below if needed.		Stopwoord: ingesteld. Wijzig het hieronder indien nodig.
+Safeword: not set. Set one now.		Stopwoord: niet ingesteld. Stel er nu een in.
+DISABLED	command state	UITGESCHAKELD
+SCRIPT	command state	SCRIPT
+ACTIVE	command state	ACTIEF
+LOCKED	command state	VERGRENDELD
+No changes to apply.		Geen wijzigingen om toe te passen.
+Applied [COUNT] change(s).		[COUNT] wijziging(en) toegepast.
+Fastest		Snelst
+Faster		Sneller
+Balanced		Gebalanceerd
+Good		Goed
+Better		Beter
+Best		Best
+Back to what you opened with		Terug naar hoe het bij openen was
+Available once you are logged in		Beschikbaar zodra je bent ingelogd
+Not loaded yet		Nog niet geladen
+no shadows		geen schaduwen
+shadows from the sun and moon		schaduwen van zon en maan
+shadows from every light		schaduwen van elk licht
+Draw distance [DISTANCE] m, [SHADOWS], up to [LIGHTS] lights.		Zichtafstand [DISTANCE] m, [SHADOWS], tot [LIGHTS] lichten.
+Mute		Dempen
+The switches under Music, Media and Voice turn each one on or off.		De schakelaars onder Muziek, Media en Spraak zetten elk ervan aan of uit.
+Friend IMs		IM's van vrienden
+Non-friend IMs		IM's van niet-vrienden
+Conference IMs		Conferentie-IM's
+Group chat		Groepschat
+Object IMs		IM's van objecten
+TELL ME WITH		MELD HET MET
+No device		Geen apparaat
+Default system device		Standaardapparaat van systeem
+Voice chat is off		Spraakchat is uit
+Turn on voice chat		Spraakchat aanzetten
+These are key bindings. The Keyboard page shows them all.		Dit zijn toetskoppelingen. De pagina Toetsenbord toont ze allemaal.
+Available once you are logged in.		Beschikbaar zodra je bent ingelogd.
+Up to date with your account.		Bijgewerkt met je account.
+Waiting for your account details...		Wachten op je accountgegevens...
+Models		Modellen
+PBR materials		PBR-materialen
+Nothing has changed since you opened Preferences.		Er is niets veranderd sinds je Voorkeuren opende.
+No preference matches the search.		Geen voorkeur komt overeen met de zoekopdracht.
+Keyboard		Toetsenbord
+Game Controller		Gamecontroller
+Pop-up Messages		Pop-upberichten
+CONTROLS		BEDIENING
+MESSAGES		BERICHTEN
+Preferences		Voorkeuren
+Changed ([COUNT])		Gewijzigd ([COUNT])
+Changed		Gewijzigd
+Revert changes		Wijzigingen terugdraaien
+[COUNT] settings changed since you opened Preferences. They are live now.		[COUNT] instellingen gewijzigd sinds je Voorkeuren opende. Ze gelden nu al.
+1 setting changed since you opened Preferences. It is live now.		1 instelling gewijzigd sinds je Voorkeuren opende. Ze geldt nu al.
+No changes since you opened Preferences.		Geen wijzigingen sinds je Voorkeuren opende.
+Back to what it was when you opened Preferences		Terug naar hoe het was toen je Voorkeuren opende
+Hits		Treffers
+Inflow		Instroom
+controller		regelaar
+count slices		telstappen
+deck [COUNT]		deck [COUNT]
+rejected [COUNT] (incomplete / corrupt)		geweigerd [COUNT] (onvolledig / beschadigd)
+disk writes pending [COUNT]		wachtende schijfschrijfacties [COUNT]
+EVICTION PRESSURE		VERWIJDERDRUK
+Hit rate		Trefferpercentage
+PRESSURE		DRUK
+TEXTURES		TEXTUREN
+INFLOW		INSTROOM
+EVICTED		VERWIJDERD
+DROPPED		GEWEIGERD
+LAST 2 MINUTES		LAATSTE 2 MINUTEN
+[SECONDS]s ago		[SECONDS]s geleden
+collecting		verzamelen
+The RAM cache is switched off		De RAM-cache is uitgeschakeld
+Turn it on with the [SETTING] setting		Zet hem aan met de instelling [SETTING]
+RAM Cache Statistics		Statistieken RAM-cache
+BASIC		BASIS
+RENDER		RENDER
+NETWORK		NETWERK
+SIMULATOR		SIMULATOR
+MEMORY		GEHEUGEN
+frame and link		frame en verbinding
+scene load		scènebelasting
+cache and queues		cache en wachtrijen
+traffic		verkeer
+region health		gezondheid regio
+process and video		proces en video
+Statistics		Statistieken
+Full		Volledig
+HITCHING		HAPERT
+ROUGH		STROEF
+SMOOTH		VLOEIEND
+[TIME] ms of a 16.7 ms frame		[TIME] ms van een frame van 16,7 ms
+no frame data		geen framedata
+typical [TYPICAL] ms    worst p95 [HIGH]    worst p99 [TOP]		normaal [TYPICAL] ms    slechtste p95 [HIGH]    slechtste p99 [TOP]
+typ [TYPICAL]  p95 [HIGH]  p99 [TOP]		norm [TYPICAL]  p95 [HIGH]  p99 [TOP]
+worst frame per sample, last [SECONDS] s		slechtste frame per meting, laatste [SECONDS] s
+[PERCENT] vs avg		[PERCENT] t.o.v. gem.
+min [VALUE]		min [VALUE]
+avg [VALUE]		gem [VALUE]
+peak [VALUE]		piek [VALUE]
+now		nu
+[SECONDS] s ago		[SECONDS] s geleden
+Media Settings		Media-instellingen
+MEDIA SETTINGS		MEDIA-INSTELLINGEN
+Upload Model		Model uploaden
+Object Contents		Inhoud object
+OBJECT CONTENTS		INHOUD OBJECT
+Default Permissions		Standaardrechten
+DEFAULT CREATION PERMISSIONS		STANDAARDRECHTEN BIJ MAKEN
+A: [FIRST]    B: [SECOND]		A: [FIRST]    B: [SECOND]
+set	camera point	ingesteld
+not set		niet ingesteld
+PLACES		PLAATSEN
+MY AVATAR		MIJN AVATAR
+VIEW AND BUILD		BEELD EN BOUWEN
+HELP AND SETTINGS		HELP EN INSTELLINGEN
+Toolbar Buttons		Werkbalkknoppen
+BAR STYLE		BALKSTIJL
+BOTTOM BAR		ONDERBALK
+LEFT BAR		LINKERBALK
+RIGHT BAR		RECHTERBALK
+Glow on hover		Gloed bij aanwijzen
+Sleep and rise		Slapen en opkomen
+Icons, floating names		Pictogrammen, zwevende namen
+The standard look. Always on screen.		Het standaarduiterlijk. Altijd in beeld.
+Shrinks to a thin rail until you approach.		Krimpt tot een dunne rail tot je dichterbij komt.
+Icons only. Names appear on hover.		Alleen pictogrammen. Namen verschijnen bij aanwijzen.
+ANIMATION: ON		ANIMATIE: AAN
+ANIMATION: OFF		ANIMATIE: UIT
+Drag a button to a bar, or off a bar to remove it.		Sleep een knop naar een balk, of van een balk af om hem te verwijderen.
+Find a button		Knop zoeken
+BOTTOM	toolbar tag	ONDER
+LEFT	toolbar tag	LINKS
+RIGHT	toolbar tag	RECHTS
+Allowed Address		Toegestaan adres
+ALLOWED ADDRESS		TOEGESTAAN ADRES
+INCOMING CALL		INKOMEND GESPREK
+CALL	title	BELLEN
+Incoming Call		Inkomend gesprek
+NOW PLAYING		NU SPEELT
+parcel		perceel
+in use		in gebruik
+avatar		avatar
+outside		buiten
+this parcel		dit perceel
+Start		Starten
+Play		Afspelen
+NEARBY MEDIA		MEDIA IN DE BUURT
+Stop all		Alles stoppen
+Start all		Alles starten
+Less		Minder
+This parcel		Dit perceel
+Outside		Buiten
+No media nearby		Geen media in de buurt
+Sound and media preferences		Voorkeuren geluid en media
+CAMERA VIEWS		CAMERASTANDPUNTEN
+GRAPHICS PRESETS		GRAFISCHE PRESETS
+Click to mute or unmute		Klik om te dempen of weer aan te zetten
+off		uit
+VOLUME		VOLUME
+Master		Hoofdvolume
+Gesture sounds		Geluiden van gebaren
+Click a name to mute it.		Klik op een naam om te dempen.
+Glass Slate		Glasplaat
+Cut Deck		Geslepen dek
+Frameless		Randloos
+As the design has it		Zoals in het ontwerp
+Square		Vierkant
+Rounded		Afgerond
+Chamfer		Afgeschuind
+Hairline		Haarlijn
+Gradient		Verloop
+Top line		Bovenlijn
+Outline		Omtrek
+Glow		Gloed
+Line and shadow		Lijn en schaduw
+Separate		Gescheiden
+Merged		Samengevoegd
+Strip		Strook
+Plain		Effen
+Follow opacity settings		Volg dekkingsinstellingen
+Solid		Dekkend
+Light glass		Licht glas
+Clear glass		Helder glas
+A ready-made look: colours, window shapes and effects together.		Een kant-en-klare stijl: kleuren, venstervormen en effecten samen.
+Open Theme Studio		Themastudio openen
+Hue		Tint
+Lightness		Lichtheid
+Themes		Thema's
+All colours		Alle kleuren
+Shape		Vorm
+Changes show at once. Closing without Keep puts the old look back.		Wijzigingen zijn direct zichtbaar. Sluiten zonder Houden zet het oude uiterlijk terug.
+Keep		Houden
+Text		Tekst
+Dim text		Gedimde tekst
+Muted text		Vage tekst
+Warning		Waarschuwing
+Error		Fout
+Text on accent		Tekst op accent
+Faint washes		Lichte waas
+Dark		Donker
+Base colours		Basiskleuren
+Text and signal colours		Tekst- en signaalkleuren
+The accents are following Windows.		De accenten volgen Windows.
+The ground is adjusted so that text stays readable.		De ondergrond wordt aangepast zodat tekst leesbaar blijft.
+Sample window		Voorbeeldvenster
+Ordinary text		Gewone tekst
+Dim text, for details		Gedimde tekst, voor details
+Muted text, for hints		Vage tekst, voor tips
+A highlighted row		Een gemarkeerde rij
+Effect		Effect
+The skin's accent colour.		De accentkleur van de skin.
+Many names follow this one, so a change here spreads widely.		Veel namen volgen deze, dus een wijziging hier werkt breed door.
+Follows		Volgt
+Set by this theme		Ingesteld door dit thema
+Not set by this theme		Niet ingesteld door dit thema
+Flash		Knipperen
+Followed by [COUNT]		Gevolgd door [COUNT]
+Chat colours		Chatkleuren
+Elements		Elementen
+[COUNT] colours		[COUNT] kleuren
+Every window follows the theme.		Elk venster volgt het thema.
+Frame and colour		Rand en kleur
+Frame		Rand
+Colour		Kleur
+Window design		Vensterontwerp
+Corners		Hoeken
+Drop shadow		Slagschaduw
+Focus highlight		Focusmarkering
+Title bar		Titelbalk
+Title strip		Titelstrook
+See-through		Doorzichtigheid
+Frosted blur		Matglasvervaging
+Reset every window to the default		Alle vensters terug naar standaard
+Buttons, menus and bars		Knoppen, menu's en balken
+Top bar		Bovenbalk
+Docked bar		Vastgezette balk
+Floating glass bar		Zwevende glazen balk
+Left toolbar		Linker werkbalk
+Right toolbar		Rechter werkbalk
+Bottom toolbar		Onderste werkbalk
+Window fade-in		Infaden van vensters
+Windows fade in		Vensters faden in
+Fade-in time		Infaadtijd
+Interface tone		Toon van de interface
+Windows and panels		Vensters en panelen
+Menu bar and pie menu		Menubalk en taartmenu
+Buttons and icons		Knoppen en pictogrammen
+Text, chat and tooltips		Tekst, chat en tooltips
+Inventory		Inventaris
+Map and world overlays		Kaart- en wereldoverlays
+Script editor		Scripteditor
+Everything else		Al het overige
+Windows with their own look		Vensters met een eigen uiterlijk
+Imported [NAME].		[NAME] geïmporteerd.
+Theme exported.		Thema geëxporteerd.
+The theme could not be exported.		Het thema kon niet worden geëxporteerd.
+Built-in		Ingebouwd
+Yours		Van jou
+No themes were found.		Geen thema's gevonden.
+Applied [NAME].		[NAME] toegepast.
+Save as my theme		Opslaan als mijn thema
+All colours (for editing by hand)		Alle kleuren (om met de hand te bewerken)
+Import theme file		Themabestand importeren
+My theme		Mijn thema
+Export theme file		Themabestand exporteren
+Click again to delete		Klik nogmaals om te verwijderen
+Delete my theme		Mijn thema verwijderen
+Delete [NAME]? Click again to confirm.		[NAME] verwijderen? Klik nogmaals om te bevestigen.
+Deleted [NAME].		[NAME] verwijderd.
+The theme could not be deleted.		Het thema kon niet worden verwijderd.
+Colours, window design, chat colours and picture effects are all set there.		Kleuren, vensterontwerp, chatkleuren en beeldeffecten stel je daar allemaal in.
+Light theme		Licht thema
+Dark theme		Donker thema
+Hard edge		Harde rand
+Apply		Toepassen
+Applied. Closing now keeps this look.		Toegepast. Bij sluiten blijft dit uiterlijk behouden.
+Changes show at once. Closing without Apply puts the old look back.		Wijzigingen zijn meteen zichtbaar. Sluiten zonder Toepassen herstelt het oude uiterlijk.

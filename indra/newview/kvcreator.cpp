@@ -27,14 +27,14 @@
 
 #include "kvcreator.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvpickers.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
 #include "llfloater.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllayoutstack.h"
 #include "llmaterialeditor.h"
 #include "llpanel.h"
@@ -53,7 +53,7 @@ namespace
 
     const S32 TITLE_BAR = 25;
     const S32 HEADING = 28;
-    const LLColor4 kAmber(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kAmber = kvpalette::tone(kvpalette::T_WARN);
 
     void adopt(KVPickView* ground, LLView* view)
     {
@@ -145,7 +145,7 @@ namespace
 
     void frame(const LLRect& rc, const LLColor4& fill, const LLColor4& edge)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(rc, fill, true);
         dx_rect_2d(rc, edge, false);
     }
@@ -187,7 +187,7 @@ namespace
                 bottom = std::min(bottom, rc.mBottom);
             }
             if (top <= bottom) { continue; }
-            frame(LLRect(5, top + 3, ground->getRect().getWidth() - 5, bottom - 3), LLColor4(1.f, 1.f, 1.f, 0.025f), LLColor4(1.f, 1.f, 1.f, 0.13f));
+            frame(LLRect(5, top + 3, ground->getRect().getWidth() - 5, bottom - 3), kvpalette::veil(0.025f), kvpalette::veil(0.13f));
         }
     }
 
@@ -317,8 +317,8 @@ void kvcreator::dressMaterial(LLFloater* floater, bool live)
                 if (const LLView* map = handle.get())
                 {
                     const LLRect rc = map->getRect();
-                    frame(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), LLColor4(1.f, 1.f, 1.f, 0.13f));
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                    frame(rc, kvpalette::veil(0.025f), kvpalette::veil(0.13f));
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                     dx_rect_2d(LLRect(rc.mLeft + 1, rc.mTop - 18, rc.mRight - 1, rc.mTop - 19), withAlpha(accent, 0.35f), true);
                 }
             }
@@ -328,7 +328,7 @@ void kvcreator::dressMaterial(LLFloater* floater, bool live)
     // which of the editor's three jobs this is
     ground->setUnderlay([ground, live, inventory](const LLColor4& accent)
     {
-        const LLColor4 colour = live ? LLColor4(0.24f, 0.86f, 0.59f, 1.f) : (inventory ? accent : kAmber);
+        const LLColor4 colour = live ? kvpalette::tone(kvpalette::T_GOOD) : (inventory ? accent : kAmber);
         const S32 top = ground->getLocalRect().mTop - HEADING;
         const LLRect rc(8, top, ground->getRect().getWidth() - 8, top - 22);
         frame(rc, withAlpha(colour, 0.14f), colour);
@@ -337,8 +337,8 @@ void kvcreator::dressMaterial(LLFloater* floater, bool live)
         const std::string& line = live ? kvtr("LIVE  -  changes go straight onto the selected faces")
             : (inventory ? kvtr("MATERIAL IN INVENTORY  -  nothing in the world changes until you apply it")
                          : kvtr("NEW FROM FILE  -  nothing in the world changes until you apply it"));
-        addText(text, fitText(LLFontDX::getFontSansSerifSmall(), line, rc.getWidth() - 28), LLFontDX::getFontSansSerifSmall(),
-                rc.mLeft + 20, (rc.mTop + rc.mBottom) / 2, LLColor4(0.91f, 0.93f, 0.97f, 1.f), LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(DXFont::getFontSansSerifSmall(), line, rc.getWidth() - 28), DXFont::getFontSansSerifSmall(),
+                rc.mLeft + 20, (rc.mTop + rc.mBottom) / 2, kvpalette::tone(kvpalette::T_TEXT), DXFont::LEFT, DXFont::VCENTER);
         flushText(text);
     });
 

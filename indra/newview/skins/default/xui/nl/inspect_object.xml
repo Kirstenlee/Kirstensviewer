@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="inspect_object"><button name="pay_btn" label="Betalen" /><string name="Touch">Aanraken</string><button name="touch_btn" label="Aanraken" /><button name="open_btn" label="Openen" /><string name="Sit">Zitten</string><button name="sit_btn" label="Zitten" /><button name="buy_btn" label="Kopen" /><button name="take_free_copy_btn" label="Neem kopie" /><button name="more_info_btn" label="Meer" /><string name="Creator">Door [CREATOR]</string><string name="CreatorAndOwner">
+Door [CREATOR]
+Eigenaar [OWNER]
+</string><string name="Price">L$[AMOUNT]</string><string name="PriceFree">Gratis!</string><text name="object_creator">
+door secondlife:///app/agent/0e346d8b-4433-4d66-a6b0-fd37083abc4c/about
+eigenaar secondlife:///app/agent/0e346d8b-4433-4d66-a6b0-fd37083abc4c/about
+</text><icon name="secure_browsing" tool_tip="Veilig browsen" /></floater>

@@ -3251,3 +3251,338 @@ No reply from the server. Check your groups first.		Сервер не отвеч
 RESIDENTS IN WORLD		ЖИТЕЛЕЙ В МИРЕ
 L$ PER US$		L$ ЗА US$
 SIGN-UPS		РЕГИСТРАЦИИ
+Sky 2		Небо 2
+Sky 3		Небо 3
+Sky 4		Небо 4
+Sun height		Высота солнца
+Sun direction		Направление солнца
+Moon height		Высота луны
+Moon direction		Направление луны
+HDR ambiance		Окружение HDR
+Haze horizon		Дымка у горизонта
+Haze density		Плотность дымки
+Moisture		Влажность
+Droplet radius		Радиус капель
+Ice level		Уровень льда
+Density multiplier		Множитель плотности
+Distance multiplier		Множ. расстояния
+Max altitude		Макс. высота
+Coverage		Покрытие
+Variance		Разброс
+Scroll X		Прокрутка X
+Scroll Y		Прокрутка Y
+Density X		Плотность X
+Density Y		Плотность Y
+Density depth		Глубина плотности
+Detail X		Детали X
+Detail Y		Детали Y
+Detail depth		Глубина деталей
+Sun size		Размер солнца
+Moon size		Размер луны
+Moon brightness		Яркость луны
+Glow size		Размер свечения
+Glow focus		Фокус свечения
+Fog density		Плотность тумана
+Underwater modifier		Множитель под водой
+Large waves X		Крупные волны X
+Large waves Y		Крупные волны Y
+Small waves X		Мелкие волны X
+Small waves Y		Мелкие волны Y
+Wavelet scale X		Масштаб ряби X
+Wavelet scale Y		Масштаб ряби Y
+Wavelet scale Z		Масштаб ряби Z
+Fresnel scale		Масштаб Френеля
+Fresnel offset		Смещение Френеля
+Refraction above		Преломление сверху
+Refraction below		Преломление снизу
+Blur		Размытие
+What you see now		То, что вы видите сейчас
+That item could not be loaded.		Не удалось загрузить этот предмет.
+That file is not an environment, or it is damaged.		Этот файл не является окружением или поврежден.
+That file could not be converted.		Не удалось преобразовать этот файл.
+Move [NAME] to the trash?		Переместить [NAME] в корзину?
+Remove [NAME] from your files?		Удалить [NAME] из ваших файлов?
+Exported.		Экспортировано.
+The file could not be written.		Не удалось записать файл.
+New sky		Новое небо
+New water		Новая вода
+New day cycle		Новый цикл дня
+[NAME] is now your lighting.		[NAME] теперь ваше освещение.
+Saved [NAME].		Сохранено: [NAME].
+My lighting		Мое освещение
+The item could not be saved.		Не удалось сохранить предмет.
+The parcel could not be identified.		Не удалось определить участок.
+the whole region		весь регион
+the parcel it came from		участок, с которого оно взято
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		Применить [NAME] к: [WHERE]? Вы также вернетесь к общему окружению.
+Sent to the land.		Отправлено на землю.
+That track is full.		Эта дорожка заполнена.
+Water and ground need at least one frame.		На дорожках воды и земли нужен хотя бы один кадр.
+That track is empty.		Эта дорожка пуста.
+Track copied.		Дорожка скопирована.
+Water goes on the water track, skies on the others.		Вода ставится на дорожку воды, небо на остальные.
+This day cycle cannot be changed.		Этот цикл дня нельзя изменить.
+Drag a sky, water or day onto a track.		Перетащите небо, воду или день на дорожку.
+That file could not be read.		Не удалось прочитать этот файл.
+Only items you may copy and pass on can go into a day cycle here.		Сюда в цикл дня можно добавить только предметы, которые вам разрешено копировать и передавать.
+ENVIRONMENT		ОКРУЖЕНИЕ
+QUICK		БЫСТРО
+KEEP AFTER RELOG		ХРАНИТЬ ПОСЛЕ ВХОДА
+A restriction is stopping environment changes.		Ограничение не дает менять окружение.
+PRESETS		НАБОРЫ
+FILES		ФАЙЛЫ
+SKY		НЕБО
+HIDE LIBRARY		БЕЗ БИБЛИОТЕКИ
+MADE BY ME		СОЗДАНО МНОЙ
+IMPORT		ИМПОРТ
+EXPORT		ЭКСПОРТ
+RENAME		ИМЯ
+between frames		между кадрами
+unsaved		не сохранено
+BEACON		МАЯК
+Sun position		Положение солнца
+Moon position		Положение луны
+ADD FRAME		ДОБАВИТЬ КАДР
+DELETE FRAME		УДАЛИТЬ КАДР
+CLEAR		ОЧИСТИТЬ
+Sunlight		Свет солнца
+Cloud		Облака
+Fog colour		Цвет тумана
+LIGHT		СВЕТ
+ATMOSPHERE		АТМОСФЕРА
+CLOUDS		ОБЛАКА
+SUN & MOON		СОЛНЦЕ И ЛУНА
+Blue horizon		Синева горизонта
+Blue density		Плотность синевы
+Cloud colour		Цвет облаков
+Cloud image		Текстура облаков
+Sun image		Текстура солнца
+Moon image		Текстура луны
+FOG		ТУМАН
+WAVES		ВОЛНЫ
+SURFACE		ПОВЕРХНОСТЬ
+Normal map		Карта нормалей
+BACK TO SHARED		К ОБЩЕМУ
+COMPARE		СРАВНИТЬ
+APPLY TO		ПРИМЕНИТЬ К
+ME		МНЕ
+PARCEL		УЧАСТОК
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		У вас нет права копирования, поэтому сохранить нельзя. Чтобы сохранить изменения, начните со своего предмета.
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		Щелкните кадр, чтобы изменить его. Перетащите небо, воду или день из библиотеки на дорожку.
+Previewing only. Nothing is applied until you say so.		Только предпросмотр. Ничего не применяется без вашей команды.
+This is your own lighting now.		Теперь это ваше личное освещение.
+Nothing changes until you touch a control.		Ничего не изменится, пока вы не тронете регулятор.
+Save or revert first: Quick mode works on what you see.		Сначала сохраните или верните: быстрый режим работает с тем, что вы видите.
+Save or revert first.		Сначала сохраните или верните.
+Pill		Капсула
+Soft		Мягкий
+Classic		Классика
+S24 Glass		Стекло S24
+Starship		Звездолет
+Cyber		Кибер
+Living centre		Живой центр
+Clusters		Группы
+Button style		Стиль кнопок
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		Форма обычных кнопок в цветах темы S24. «Классика» сохраняет вид самого скина.
+Right-click menu		Меню правой кнопки
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		Кольца из сегментов вокруг указателя в трех видах или классический раскрывающийся список. Пока кольцо открыто, набирайте текст, чтобы найти действие.
+Menu transparency		Прозрачность меню
+Higher values show more of the world through ring and list menus.		Чем выше значение, тем лучше виден мир сквозь кольцевые и списочные меню.
+Top of screen		Верх экрана
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		Меню и кнопки в виде парящих островков, за которыми виден мир, а место показано в капсуле, или классическая сплошная панель. Закрепленная панель навигации возвращает классическую.
+512 px and up		от 512 px
+1024 px and up		от 1024 px
+2048 px and up		от 2048 px
+Click through transparent areas		Щелчки сквозь прозрачные участки
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		Щелчки, наведение и посадка проходят сквозь прозрачные части текстуры к тому, что находится позади. По умолчанию включено.
+Automatic alpha masks		Авто-маски альфа
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		Рисует вырезные текстуры, например листву и заборы, с четкими краями: они сортируются лучше, чем при смешивании. Риггированный меш не затрагивается. По умолчанию включено.
+Masks on HUDs and fullbright		Маски на HUD и fullbright
+The same automatic masking for HUD attachments and fullbright faces. On by default.		Такое же авто-маскирование для HUD-вложений и граней fullbright. По умолчанию включено.
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		Насколько далеко за поверхностью может оказаться луч, чтобы это еще считалось попаданием. Больше закрывает пробелы, но может смазать края; 0 принимает только точные пересечения.
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		При этом глянце отражения достигают полной силы (не ниже 0.70) и гаснут в пределах 0.15 глянца под ним. Меньше = больше поверхностей получают настоящие экранные отражения, но захватывается намного больше обычной (незеркальной) геометрии и тратится больше времени GPU. Не связано с порогом зондов отражений на вкладке «Материалы», который влияет на зонды, а не на SSR.
+Skips reflection rays that start closer to the camera than this distance, in metres.		Пропускает лучи отражений, начинающиеся ближе к камере, чем это расстояние в метрах.
+SSR Reach		Дальность SSR
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		Как далеко может пройти луч отражения, в метрах. Дальше вместо него виден зонд отражений.
+SSR Reach Fade		Затухание дальности SSR
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		Как резко отражение гаснет у предела дальности. Больше: дольше остается плотным, потом спадает быстрее.
+SSR Thickness		Толщина SSR
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		Насколько растянутая или наклонная поверхность еще может считаться попаданием. Больше закрывает пробелы на скосах; слишком большое значение смазывает края.
+SSR Roughness Blur		Размытие шероховатости SSR
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		Насколько шероховатые поверхности размывают отражение. 0 оставляет все отражения резкими.
+SSR Edge Hold		Удержание у краев SSR
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		Больше: отражения остаются плотными ближе к краю экрана; меньше: гаснут раньше.
+SSR Grazing Hold		Скользящие углы SSR
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		Больше: отражения остаются плотными под скользящими углами; меньше: гаснут раньше.
+SSR March Blend		Переход марша SSR
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		Шаг марша, с которого попадания отражений начинают гаснуть. Найденные до него остаются плотными, после него исчезают. 128 не гаснет никогда.
+SSR March Softness		Мягкость марша SSR
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		Ширина затухания вокруг шага перехода марша, в шагах марша. 0: резкий срез; больше: плавный переход.
+SSR Dissolve Start		Начало растворения SSR
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		Шаг марша, с которого начинается растворение с расстоянием. До него отражения остаются резкими и точными.
+SSR Dissolve Range		Диапазон растворения SSR
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		Число шагов марша, за которые растворение нарастает от нуля до полной силы. Больше: плавнее.
+SSR Dissolve Gap Fill		Пробелы растворения SSR
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		Насколько дальше за лучом еще принимается гладкая непрерывная поверхность по мере нарастания растворения, чтобы закрывались пробелы на плоских и видимых вскользь поверхностях. 0: выключено.
+SSR Dissolve Blur		Размытие растворения SSR
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		Насколько сильнее размываются дальние отражения по мере растворения, чтобы оставался мягкий намек на форму. 0: выключено.
+SSR Neighbour Fill		Заполнение соседями SSR
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		Если луч отражения промахивается, пройдя за плоской поверхностью, соседний пиксель этой поверхности на таком расстоянии в пикселях проверяет, во что попадает, и луч пускается повторно. Заполняет полосы пробелов; 0: выключено.
+SSR Brightness		Яркость SSR
+Brightness boost on screen-space reflection hits.		Усиление яркости попаданий экранных отражений.
+SSR Saturation		Насыщенность SSR
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		Насыщенность цвета попаданий отражений. 1 не меняет цвет до усиления яркости.
+SSR Highlight Pop		Акцент бликов SSR
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		Дополнительная яркость для ярких источников света (лампы, экраны, окна) в отражениях.
+Grass Height Offset (m)		Смещение высоты травы (м)
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		Поднимает или опускает всю траву относительно земли. Небольшое отрицательное значение убирает зазор под травинками. Изменение видите только вы.
+Decode textures on the GPU		Декодировать текстуры на GPU
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		ЭКСПЕРИМЕНТАЛЬНО: декодирует текстуры JPEG 2000 размером 512x512 и больше на GPU (OpenCL) вместо CPU, освобождая ядра CPU во время загрузки текстур. При любой проблеме возвращается к CPU. Действует сразу.
+Smallest texture on the GPU		Мин. текстура на GPU
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		Текстуры не меньше этого размера (ширина x высота) декодируются на GPU; меньшие остаются на CPU, где это так же быстро. 1024: оптимальная точка.
+GPU decodes at once		Декодирований на GPU сразу
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		Сколько текстур GPU декодирует одновременно. Крупная текстура, пришедшая при занятом GPU, декодируется на CPU, поэтому меньшее число нагружает CPU, а большее GPU. 2 держит GPU занятым.
+Picking		Выбор мышью
+Automatic Masking		Авто-маскирование
+Reach and Shape		Дальность и форма
+Grass		Трава
+GPU Texture Decode		Декодирование на GPU
+NOW PLAYING		СЕЙЧАС ИГРАЕТ
+parcel		участок
+in use		занято
+avatar		аватар
+outside		вне участка
+this parcel		этот участок
+Start		Пуск
+Play		Играть
+NEARBY MEDIA		МЕДИА РЯДОМ
+Stop all		Стоп все
+Start all		Пуск всех
+Less		Меньше
+This parcel		Этот участок
+Outside		Вне участка
+No media nearby		Рядом нет медиа
+Sound and media preferences		Настройки звука и медиа
+CAMERA VIEWS		ВИДЫ КАМЕРЫ
+GRAPHICS PRESETS		НАБОРЫ ГРАФИКИ
+Click to mute or unmute		Щелкните: выкл./вкл. звук
+off		выкл.
+VOLUME		ГРОМКОСТЬ
+Master		Общая
+Gesture sounds		Звуки жестов
+Click a name to mute it.		Щелкните название, чтобы отключить звук.
+Glass Slate		Стеклянная пластина
+Cut Deck		Скошенная палуба
+Frameless		Без рамки
+As the design has it		Как в дизайне
+Square		Квадратные
+Rounded		Скругленные
+Chamfer		Скошенные
+Hairline		Тонкая линия
+Gradient		Градиент
+Top line		Линия сверху
+Outline		Контур
+Glow		Свечение
+Line and shadow		Линия и тень
+Separate		Отдельная
+Merged		Объединенная
+Strip		Полоса
+Plain		Простой
+Follow opacity settings		По настройкам непрозрачности
+Solid		Непрозрачное
+Light glass		Легкое стекло
+Clear glass		Прозрачное стекло
+A ready-made look: colours, window shapes and effects together.		Готовое оформление: цвета, формы окон и эффекты вместе.
+Open Theme Studio		Открыть Студию тем
+Hue		Тон
+Lightness		Светлота
+Themes		Темы
+All colours		Все цвета
+Shape		Форма
+Changes show at once. Closing without Keep puts the old look back.		Изменения видны сразу. Если закрыть без «Оставить», вернется прежний вид.
+Keep		Оставить
+Text		Текст
+Dim text		Приглушенный текст
+Muted text		Блеклый текст
+Warning		Предупреждение
+Error		Ошибка
+Text on accent		Текст на акценте
+Faint washes		Легкие заливки
+Dark		Темный
+Base colours		Базовые цвета
+Text and signal colours		Цвета текста и сигналов
+The accents are following Windows.		Акценты берутся из Windows.
+The ground is adjusted so that text stays readable.		Фон подстраивается, чтобы текст оставался читаемым.
+Sample window		Пример окна
+Ordinary text		Обычный текст
+Dim text, for details		Приглушенный текст, для деталей
+Muted text, for hints		Блеклый текст, для подсказок
+A highlighted row		Выделенная строка
+Effect		Эффект
+The skin's accent colour.		Акцентный цвет скина.
+Many names follow this one, so a change here spreads widely.		От этого цвета зависят многие названия, поэтому изменение затронет многое.
+Follows		Следует за
+Set by this theme		Задан этой темой
+Not set by this theme		Не задан этой темой
+Flash		Мигнуть
+Followed by [COUNT]		Следуют за ним: [COUNT]
+Chat colours		Цвета чата
+Elements		Элементы
+[COUNT] colours		Цветов: [COUNT]
+Every window follows the theme.		Все окна следуют теме.
+Frame and colour		Рамка и цвет
+Frame		Рамка
+Colour		Цвет
+Window design		Дизайн окна
+Corners		Углы
+Drop shadow		Тень
+Focus highlight		Подсветка фокуса
+Title bar		Строка заголовка
+Title strip		Полоса заголовка
+See-through		Прозрачность
+Frosted blur		Матовое размытие
+Reset every window to the default		Вернуть всем окнам стандартный вид
+Buttons, menus and bars		Кнопки, меню и панели
+Top bar		Верхняя панель
+Docked bar		Закрепленная панель
+Floating glass bar		Плавающая стеклянная панель
+Left toolbar		Левая панель инструментов
+Right toolbar		Правая панель инструментов
+Bottom toolbar		Нижняя панель инструментов
+Window fade-in		Плавное появление окон
+Windows fade in		Окна появляются плавно
+Fade-in time		Время появления
+Interface tone		Тон интерфейса
+Windows and panels		Окна и панели
+Menu bar and pie menu		Строка меню и круговое меню
+Buttons and icons		Кнопки и значки
+Text, chat and tooltips		Текст, чат и подсказки
+Inventory		Инвентарь
+Map and world overlays		Карта и наложения в мире
+Script editor		Редактор скриптов
+Everything else		Все остальное
+Windows with their own look		Окна со своим оформлением
+Imported [NAME].		Импортировано: [NAME].
+Theme exported.		Тема экспортирована.
+The theme could not be exported.		Не удалось экспортировать тему.
+Built-in		Встроенные
+Yours		Ваши
+No themes were found.		Темы не найдены.
+Applied [NAME].		Применено: [NAME].
+Save as my theme		Сохранить как мою тему
+All colours (for editing by hand)		Все цвета (для ручной правки)
+Import theme file		Импорт файла темы
+My theme		Моя тема
+Export theme file		Экспорт файла темы
+Click again to delete		Еще щелчок — удалить
+Delete my theme		Удалить мою тему
+Delete [NAME]? Click again to confirm.		Удалить [NAME]? Щелкните еще раз для подтверждения.
+Deleted [NAME].		Удалено: [NAME].
+The theme could not be deleted.		Не удалось удалить тему.
+Colours, window design, chat colours and picture effects are all set there.		Там настраиваются цвета, дизайн окон, цвета чата и эффекты изображения.
+Light theme		Светлая тема
+Dark theme		Тёмная тема
+Hard edge		Чёткий край
+Apply		Применить
+Applied. Closing now keeps this look.		Применено. При закрытии этот вид сохранится.
+Changes show at once. Closing without Apply puts the old look back.		Изменения видны сразу. Если закрыть без «Применить», вернётся прежний вид.

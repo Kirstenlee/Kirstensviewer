@@ -31,8 +31,7 @@
 // indra includes
 #include "llparcel.h"
 #include "llfloaterreg.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llui.h"
 #include "lluicolor.h"
 #include "v4color.h"
@@ -48,8 +47,6 @@
 #include "llviewertexturelist.h"
 #include "llselectmgr.h"
 #include "llfloatertools.h"
-#include "llglheaders.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 
@@ -87,8 +84,8 @@ LLViewerParcelOverlay::LLViewerParcelOverlay(LLViewerRegion* region, F32 region_
     // Use mipmaps = false, clamped, NEAREST filter, for sharp edges
     mImageRaw = new LLImageRaw(mParcelGridsPerEdge, mParcelGridsPerEdge, OVERLAY_IMG_COMPONENTS);
     mTexture = LLViewerTextureManager::getLocalTexture(mImageRaw.get(), false);
-    mTexture->setAddressMode(LLTexUnit::TAM_CLAMP);
-    mTexture->setFilteringOption(LLTexUnit::TFO_POINT);
+    mTexture->setAddressMode(DXTexUnit::TAM_CLAMP);
+    mTexture->setFilteringOption(DXTexUnit::TFO_POINT);
 
     //
     // Initialize the GL texture with empty data.
@@ -674,7 +671,7 @@ void LLViewerParcelOverlay::renderPropertyLines()
     F32 water_z = render_water ? land.getWaterHeight() + 0.01f : 0;
 
     DXUIDefault gls_ui; // called from pipeline
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     // S24: write_enabled explicitly false - this geometry is translucent (DXUIDefault
     // enables DX_BLEND; PropertyColor* in colors.xml are all alpha 0.4), but the
     // inherited default here left depth WRITE on. Adjacent parcel-edge triangle strips
@@ -708,7 +705,7 @@ void LLViewerParcelOverlay::renderPropertyLines()
     // surface z-fighting, not a reversed-Z or precision problem.
     pull_toward_camera.mV[VZ] += 0.01f;
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
 
     // Move to appropriate region coords
@@ -749,7 +746,7 @@ void LLViewerParcelOverlay::renderPropertyLines()
             continue;
         }
 
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
 
         gDX.color4ubv(edge.color.mV);
 
@@ -773,7 +770,7 @@ void LLViewerParcelOverlay::renderPropertyLines()
             {
                 DXDepthTest depth(true, false, DX_GREATER);
 
-            gDX.begin(LLRender::TRIANGLE_STRIP);
+            gDX.begin(DXRender::TRIANGLE_STRIP);
 
                 LLColor4U color = edge.color;
                 color.mV[VALPHA] /= 4;
@@ -794,7 +791,7 @@ void LLViewerParcelOverlay::renderPropertyLines()
 // Draw half of a single cell (no fill) in a grid drawn from left to right and from bottom to top
 void grid_2d_part_lines(const F32 left, const F32 top, const F32 right, const F32 bottom, bool has_left, bool has_bottom)
 {
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
 
     if (has_left)
     {
@@ -826,7 +823,7 @@ void LLViewerParcelOverlay::renderPropertyLinesOnMinimap(F32 scale_pixels_per_me
     F32       map_parcel_width = PARCEL_GRID_STEP_METERS * scale_pixels_per_meter;
     const S32 GRIDS_PER_EDGE   = mParcelGridsPerEdge;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.color4fv(parcel_outline_color);
     for (S32 i = 0; i <= GRIDS_PER_EDGE; i++)
     {

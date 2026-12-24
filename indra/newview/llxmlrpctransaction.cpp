@@ -60,17 +60,20 @@ static LLXMLRPCListener listener("LLXMLRPCTransaction");
 class LLXMLRPCTransaction::Handler : public LLCore::HttpHandler
 {
 public:
-    Handler(LLCore::HttpRequest::ptr_t &request, LLXMLRPCTransaction::Impl *impl);
+    explicit Handler(LLXMLRPCTransaction::Impl *impl);
 
     void onCompleted(LLCore::HttpHandle handle,
                      LLCore::HttpResponse* response) override;
 
+    // Called by ~Impl so a late completion cannot reach a destroyed Impl
+    void detach() { mImpl = nullptr; }
+
     typedef std::shared_ptr<LLXMLRPCTransaction::Handler> ptr_t;
 
 private:
+    // Valid only while the owning Impl lives; cleared by ~Impl through detach()
     LLXMLRPCTransaction::Impl *mImpl;
-    LLCore::HttpRequest::ptr_t mRequest;
-};
+    };
 
 class LLXMLRPCTransaction::Impl
 {
@@ -81,22 +84,20 @@ public:
 
 
     EStatus             mStatus;
-    CURLcode            mCurlCode;
+    CURLcode            mCurlCode = CURLE_OK;
     std::string         mStatusMessage;
     std::string         mStatusURI;
     LLCore::HttpResponse::TransferStats::ptr_t  mTransferStats;
     Handler::ptr_t      mHandler;
-    LLCore::HttpHandle  mPostH;
+    LLCore::HttpHandle  mPostH = LLCORE_HTTP_HANDLE_INVALID;
 
     std::string         mURI;
-    std::string         mProxyAddress;
 
     std::string         mResponseText;
     LLSD                mResponseData;
     bool                mHasResponse;
     bool                mResponseParsed;
 
-    std::string         mCertStore;
     LLSD                mErrorCertData;
 
     Impl
@@ -106,6 +107,8 @@ public:
         const LLSD& params,
         const LLSD& httpParams
     );
+
+    ~Impl() { if (mHandler) mHandler->detach(); }
 
     bool process();
 
@@ -117,16 +120,19 @@ private:
     bool parseValue(LLSD& target, LLXMLNodePtr source);
 };
 
-LLXMLRPCTransaction::Handler::Handler(LLCore::HttpRequest::ptr_t &request,
-        LLXMLRPCTransaction::Impl *impl) :
-    mImpl(impl),
-    mRequest(request)
+LLXMLRPCTransaction::Handler::Handler(LLXMLRPCTransaction::Impl *impl) :
+    mImpl(impl)
 {
 }
 
 void LLXMLRPCTransaction::Handler::onCompleted(LLCore::HttpHandle handle,
     LLCore::HttpResponse * response)
 {
+    if (!mImpl)
+    {
+        return;
+    }
+
     LLCore::HttpStatus status = response->getStatus();
 
     if (!status)
@@ -154,10 +160,15 @@ void LLXMLRPCTransaction::Handler::onCompleted(LLCore::HttpHandle handle,
 
     // The contents of a buffer array are potentially noncontiguous, so we
     // will need to copy them into an contiguous block of memory for XMLRPC.
+    // A 2xx reply with no body bytes has no buffer at all, so the body may be null
     LLCore::BufferArray *body = response->getBody();
-    mImpl->mResponseText.resize(body->size());
+    const size_t body_len = body ? body->size() : 0;
+    mImpl->mResponseText.resize(body_len);
 
-    body->read(0, mImpl->mResponseText.data(), body->size());
+    if (body_len)
+    {
+        body->read(0, mImpl->mResponseText.data(), body_len);
+    }
 
     // We do not do the parsing in the HTTP coroutine, since it could exhaust
     // the coroutine stack in extreme cases. Instead, we flag the data buffer
@@ -176,7 +187,7 @@ LLXMLRPCTransaction::Impl::Impl
     const LLSD& params,
     const LLSD& http_params
 )
-    : mHttpRequest()
+    : mHttpRequest(std::make_shared<LLCore::HttpRequest>())
     , mStatus(LLXMLRPCTransaction::StatusNotStarted)
     , mURI(uri)
     , mHasResponse(false)
@@ -185,12 +196,6 @@ LLXMLRPCTransaction::Impl::Impl
     LLCore::HttpOptions::ptr_t httpOpts;
     LLCore::HttpHeaders::ptr_t httpHeaders;
 
-    if (!mHttpRequest)
-    {
-        mHttpRequest = std::make_shared<LLCore::HttpRequest>();
-    }
-
-    // LLRefCounted starts with a 1 ref, so don't add a ref in the smart pointer
     httpOpts = std::make_shared<LLCore::HttpOptions>();
 
     // Delay between repeats will start from 5 sec and grow to 20 sec with each repeat
@@ -207,13 +212,11 @@ LLXMLRPCTransaction::Impl::Impl
         httpOpts->setDNSCacheTimeout(http_params["DNSCacheTimeout"].asInteger());
     }
 
-    bool vefifySSLCert = !gSavedSettings.getBOOL("NoVerifySSLCert");
-    mCertStore = gSavedSettings.getString("CertStore");
+    bool verifySSLCert = !gSavedSettings.getBOOL("NoVerifySSLCert");
 
-    httpOpts->setSSLVerifyPeer(vefifySSLCert);
-    httpOpts->setSSLVerifyHost(vefifySSLCert ? 2 : 0);
+    httpOpts->setSSLVerifyPeer(verifySSLCert);
+    httpOpts->setSSLVerifyHost(verifySSLCert ? 2 : 0);
 
-    // LLRefCounted starts with a 1 ref, so don't add a ref in the smart pointer
     httpHeaders = std::make_shared<LLCore::HttpHeaders>();
 
     // Convert string_view constants to std::string for HttpHeaders::append()
@@ -226,10 +229,6 @@ LLXMLRPCTransaction::Impl::Impl
     // Convert string_view constant to std::string for HttpHeaders::append()
     httpHeaders->append(std::string{HTTP_OUT_HEADER_USER_AGENT}, user_agent);
 
-    ///* Setting the DNS cache timeout to -1 disables it completely.
-    //This might help with bug #503 */
-    //httpOpts->setDNSCacheTimeout(-1);
-
     std::string request =
         "<?xml version=\"1.0\"?><methodCall><methodName>" + method +
         "</methodName><params><param>" + params.asXMLRPCValue() +
@@ -239,7 +238,7 @@ LLXMLRPCTransaction::Impl::Impl
 
     body->append(request.c_str(), request.size());
 
-    mHandler = std::make_shared<Handler>(mHttpRequest, this);
+    mHandler = std::make_shared<Handler>(this);
 
     mPostH = mHttpRequest->requestPost(LLCore::HttpRequest::DEFAULT_POLICY_ID,
         mURI, body.get(), httpOpts, httpHeaders, mHandler);
@@ -257,7 +256,7 @@ bool LLXMLRPCTransaction::Impl::parseResponse(LLXMLNodePtr root)
     }
 
     LLXMLNodePtr first = root->getFirstChild();
-    LLXMLNodePtr second = first->getFirstChild();
+    LLXMLNodePtr second = first ? first->getFirstChild() : LLXMLNodePtr();
     if (first && !first->getNextSibling() && second &&
         !second->getNextSibling())
     {
@@ -276,7 +275,7 @@ bool LLXMLRPCTransaction::Impl::parseResponse(LLXMLNodePtr root)
             }
         }
         else if (first->hasName("params") &&
-                 second->hasName("param") && !second->getNextSibling())
+                 second->hasName("param"))
         {
             LLXMLNodePtr third = second->getFirstChild();
             if (third && !third->getNextSibling() &&
@@ -293,18 +292,30 @@ bool LLXMLRPCTransaction::Impl::parseResponse(LLXMLNodePtr root)
 
 bool LLXMLRPCTransaction::Impl::parseValue(LLSD& target, LLXMLNodePtr src)
 {
-    return src->fromXMLRPCValue(target);
+    // llxmlnode parses numbers with std::stoi/std::stod, which throw on malformed server text
+    try
+    {
+        return src->fromXMLRPCValue(target);
+    }
+    catch (const std::exception& e)
+    {
+        LL_WARNS() << "Malformed XML-RPC value (" << e.what() << "); request URI: " << mURI << LL_ENDL;
+        target.clear();
+        return false;
+    }
 }
 
 bool LLXMLRPCTransaction::Impl::process()
 {
-    if (!mPostH || !mHttpRequest)
+    if (!mPostH)
     {
-        LL_WARNS() << "transaction failed." << LL_ENDL;
+        // requestPost was refused; report a handled error rather than leaving the status NotStarted
+        LL_WARNS() << "transaction failed; request URI: " << mURI
+                   << ", status: " << mHttpRequest->getStatus().toString() << LL_ENDL;
+        setStatus(LLXMLRPCTransaction::StatusOtherError);
         return true; //failed, quit.
     }
 
-    // S24 leaner code less verbose
     if (mHasResponse && !mResponseParsed)
     {
         LLXMLNodePtr root;
@@ -350,13 +361,8 @@ bool LLXMLRPCTransaction::Impl::process()
             break;
     }
 
-    LLCore::HttpStatus status = mHttpRequest->update(0);
-
-    status = mHttpRequest->getStatus();
-    if (!status)
-    {
-        return false;
-    }
+    // update() delivers completions: Handler::onCompleted runs inside this call
+    mHttpRequest->update(0);
 
     return false;
 }
@@ -391,7 +397,7 @@ void LLXMLRPCTransaction::Impl::setStatus(EStatus status,
                 // Usually this means that there's a problem with the login server,
                 // not with the client.  Direct user to status page.
                 mStatusMessage = LLTrans::getString("server_is_down");
-                mStatusURI = "http://status.secondlifegrid.net/";
+                mStatusURI = "https://status.secondlifegrid.net/";
         }
     }
 }
@@ -489,7 +495,7 @@ F64 LLXMLRPCTransaction::transferRate()
 {
     if (impl.mStatus != StatusComplete)
     {
-        return 0.0L;
+        return 0.0;
     }
 
     double rate_bits_per_sec = impl.mTransferStats->mSpeedDownload * 8.0;

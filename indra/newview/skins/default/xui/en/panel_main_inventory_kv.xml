@@ -249,8 +249,8 @@
        use_tab_offset="true"
        top="0">
     <inventory_panel
-     bg_opaque_color="Black_75"
-     bg_alpha_color="Black_75"
+     bg_opaque_color="UiBackdropStrong"
+     bg_alpha_color="UiBackdropStrong"
      background_visible="true"
      border="false"
      bevel_style="none"
@@ -266,8 +266,8 @@
             <folder double_click_override="true"/>
         </inventory_panel>
     <recent_inventory_panel
-     bg_opaque_color="Black_75"
-     bg_alpha_color="Black_75"
+     bg_opaque_color="UiBackdropStrong"
+     bg_alpha_color="UiBackdropStrong"
      background_visible="true"
      border="false"
      bevel_style="none"
@@ -287,8 +287,8 @@
       show_empty_message="false"
       follows="all"
       layout="topleft"
-      bg_opaque_color="Black_75"
-      bg_alpha_color="Black_75"
+      bg_opaque_color="UiBackdropStrong"
+      bg_alpha_color="UiBackdropStrong"
       background_visible="true"
          preinitialize_views="false"
       border="false"
@@ -297,8 +297,8 @@
             <folder double_click_override="true"/>
   </inventory_panel>
         <favorites_inventory_panel
-         bg_opaque_color="Black_75"
-         bg_alpha_color="Black_75"
+         bg_opaque_color="UiBackdropStrong"
+         bg_alpha_color="UiBackdropStrong"
          background_visible="true"
          border="false"
          bevel_style="none"
@@ -374,8 +374,8 @@
          height="127"
          layout="topleft"
          show_item_link_overlays="true"
-         bg_opaque_color="Black_75"
-         bg_alpha_color="Black_75"
+         bg_opaque_color="UiBackdropStrong"
+         bg_alpha_color="UiBackdropStrong"
          background_visible="true"
          border="false"
          bevel_style="none"

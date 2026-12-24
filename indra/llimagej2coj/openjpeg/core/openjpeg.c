@@ -418,6 +418,22 @@ OPJ_BOOL OPJ_CALLCONV opj_codec_set_threads(opj_codec_t *p_codec,
     return OPJ_FALSE;
 }
 
+/* S24 : arms the opt-in GPU capture; only a J2K decompressor qualifies */
+OPJ_BOOL OPJ_CALLCONV opj_sl_set_gpu_capture(opj_codec_t *p_codec,
+        struct sl_gpu_capture* p_capture)
+{
+    if (p_codec) {
+        opj_codec_private_t * l_codec = (opj_codec_private_t *) p_codec;
+        if (l_codec->is_decompressor &&
+                l_codec->opj_set_threads ==
+                (OPJ_BOOL(*)(void * p_codec, OPJ_UINT32 num_threads)) opj_j2k_set_threads) {
+            opj_j2k_sl_set_gpu_capture((opj_j2k_t*) l_codec->m_codec, p_capture);
+            return OPJ_TRUE;
+        }
+    }
+    return OPJ_FALSE;
+}
+
 OPJ_BOOL OPJ_CALLCONV opj_setup_decoder(opj_codec_t *p_codec,
                                         opj_dparameters_t *parameters
                                        )

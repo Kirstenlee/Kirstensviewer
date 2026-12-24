@@ -37,7 +37,7 @@ class LLJoint;
 class LLViewerJointMesh;
 class LLVOAvatar;
 class LLTextBox;
-class LLVertexBuffer;
+class DXVertexBuffer;
 class LLVolume;
 
 class LLImagePreviewSculpted : public LLViewerDynamicTexture
@@ -69,7 +69,7 @@ protected:
     F32         mCameraZoom;
     LLVector3   mCameraOffset;
     LLPointer<LLVolume> mVolume;
-    LLPointer<LLVertexBuffer> mVertexBuffer;
+    LLPointer<DXVertexBuffer> mVertexBuffer;
 };
 
 

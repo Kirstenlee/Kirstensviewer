@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_options"><button name="save_to_computer_btn" label="Opslaan op schijf" /><button name="save_to_inventory_btn" label="Opslaan in inventaris" /><button name="save_to_profile_btn" label="Delen op profielfeed" /><button name="save_to_email_btn" label="Via e-mail versturen" /><text name="fee_hint_lbl">De kosten hangen af van je abonnementsniveau. Hogere niveaus betalen minder.</text></panel>

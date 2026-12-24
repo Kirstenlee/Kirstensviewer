@@ -60,7 +60,7 @@ public:
 	struct Params 
 	:	public LLInitParam::Block<Params, LLComboBox::Params>
 	{
-		Optional<LLUIImage*>				icon_maturity_general,
+		Optional<DXUIImage*>				icon_maturity_general,
 											icon_maturity_adult,
 											icon_maturity_moderate,
 											add_landmark_image_enabled,
@@ -198,12 +198,12 @@ private:
 	boost::signals2::connection	mRegionCrossingSlot;
 	LLPathfindingNavMesh::navmesh_slot_t mNavMeshSlot;
 	bool mIsNavMeshDirty;
-	LLUIImage* mLandmarkImageOn;
-	LLUIImage* mLandmarkImageOff;
-	LLPointer<LLUIImage> mIconMaturityGeneral;
-	LLPointer<LLUIImage> mIconMaturityAdult;
-	LLPointer<LLUIImage> mIconMaturityModerate;
-	LLPointer<LLUIImage> mIconPathfindingDynamic;
+	DXUIImage* mLandmarkImageOn;
+	DXUIImage* mLandmarkImageOff;
+	LLPointer<DXUIImage> mIconMaturityGeneral;
+	LLPointer<DXUIImage> mIconMaturityAdult;
+	LLPointer<DXUIImage> mIconMaturityModerate;
+	LLPointer<DXUIImage> mIconPathfindingDynamic;
 
 	std::string mAddLandmarkTooltip;
 	std::string mEditLandmarkTooltip;

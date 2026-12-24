@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="url_entry"><button name="ok_btn" label="OK" /><button name="cancel_btn" label="Annuleer" /><text name="loading_label">Laden...</text><button name="clear_btn" label="Helder" /><text name="media_label">Media-URL:</text></floater>

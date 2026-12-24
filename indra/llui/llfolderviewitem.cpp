@@ -24,6 +24,7 @@
 * $/LicenseInfo$
 */
 #include "linden_common.h"
+#include "kvpalette.h"
 
 #include "llflashtimer.h"
 
@@ -33,6 +34,7 @@
 #include "llfolderviewitem.h"
 #include "llfolderview.h"
 #include "llfolderviewmodel.h"
+#include "kvshape.h"
 #include "llcallbacklist.h"
 #include "llcriticaldamp.h"
 #include "llclipboard.h"
@@ -42,7 +44,7 @@
 #include "lltrans.h"
 #include "llwindow.h"
 #include "llcontrol.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 
 ///----------------------------------------------------------------------------
 /// Class LLFolderViewItem
@@ -54,7 +56,7 @@ namespace
     // (llfloater.cpp) - see its header comment for the full rationale. Folder/item type icons
     // are drawn directly here rather than through LLIconCtrl, so they need their own copy of the
     // shader swap. Reuses the Inventory category (RenderUIHueShiftInventory).
-    void drawFolderIconImage(LLUIImage* image, S32 x, S32 y)
+    void drawFolderIconImage(DXUIImage* image, S32 x, S32 y)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftInventory", 0.f);
         F32 degrees = hue_shift_degrees;
@@ -71,6 +73,13 @@ namespace
     }
 
     // [S24] Colour of each drawn row icon kind (EKVIconKind order)
+    // [S24] the row hues are pale for a dark ground: a light theme deepens them
+    LLColor4 kvDeepen(LLColor4 c)
+    {
+        if (kvpalette::light()) { c.mV[VRED] *= 0.55f; c.mV[VGREEN] *= 0.55f; c.mV[VBLUE] *= 0.55f; }
+        return c;
+    }
+
     LLColor4 kvIconColor(S32 kind)
     {
         static const U32 rgb[KV_ICON_COUNT] = {
@@ -83,7 +92,28 @@ namespace
             kind = KV_ICON_OTHER;
         }
         const U32 c = rgb[kind];
-        return LLColor4(((c >> 16) & 0xFF) / 255.f, ((c >> 8) & 0xFF) / 255.f, (c & 0xFF) / 255.f, 1.f);
+        return kvDeepen(LLColor4(((c >> 16) & 0xFF) / 255.f, ((c >> 8) & 0xFF) / 255.f, (c & 0xFF) / 255.f, 1.f));
+    }
+
+    // [S24] Smooth line through points given from (x, y): a soft halo under a thin core
+    void kvWire(S32 x, S32 y, const std::vector<LLVector2>& pts, const LLColor4& c)
+    {
+        auto strip = [&](F32 half, F32 alpha)
+        {
+            gDX.begin(DXRender::TRIANGLE_STRIP);
+            gDX.color4f(c.mV[VRED], c.mV[VGREEN], c.mV[VBLUE], c.mV[VALPHA] * alpha);
+            for (size_t i = 0; i < pts.size(); ++i)
+            {
+                LLVector2 along = pts[i + 1 < pts.size() ? i + 1 : i] - pts[i == 0 ? 0 : i - 1];
+                if (along.normVec() < 1e-4f) { along.set(1.f, 0.f); }    // closed path: the ends meet
+                const F32 nx = -along.mV[1] * half, ny = along.mV[0] * half;
+                gDX.vertex2f(x + pts[i].mV[0] + nx, y + pts[i].mV[1] + ny);
+                gDX.vertex2f(x + pts[i].mV[0] - nx, y + pts[i].mV[1] - ny);
+            }
+            gDX.end();
+        };
+        strip(1.6f, 0.22f);
+        strip(0.8f, 1.f);
     }
 
     // [S24] Vector type glyph in a 14 px box with its bottom-left at (x, y)
@@ -101,16 +131,15 @@ namespace
         {
         case KV_ICON_FOLDER:
         case KV_ICON_OUTFIT:
-            rect(0, 10, 6, 12, c);
+            // wire folder, as on the All items tab; open shows a leaning front flap
             if (open)
             {
-                rect(0, 0, 12, 10, shade);
-                rect(2, 0, 14, 7, c);
+                kvWire(x, y, { { 12.f, 7.f }, { 12.f, 9.5f }, { 7.f, 9.5f }, { 5.5f, 11.5f }, { 1.f, 11.5f }, { 1.f, 1.5f } }, c);
+                kvWire(x, y, { { 1.f, 1.5f }, { 3.5f, 7.f }, { 14.5f, 7.f }, { 12.f, 1.5f }, { 1.f, 1.5f } }, c);
             }
             else
             {
-                rect(0, 0, 14, 10, c);
-                rect(0, 8, 14, 9, light);
+                kvWire(x, y, { { 1.f, 1.5f }, { 1.f, 11.5f }, { 5.5f, 11.5f }, { 7.f, 9.5f }, { 13.f, 9.5f }, { 13.f, 1.5f }, { 1.f, 1.5f } }, c);
             }
             break;
         case KV_ICON_TRASH:
@@ -212,7 +241,7 @@ namespace
 
         if (link)
         {
-            tri(14, 0, 8, 0, 14, 6, LLColor4(1.f, 1.f, 1.f, 0.95f));
+            tri(14, 0, 8, 0, 14, 6, kvpalette::veil(0.95f));
         }
     }
 }
@@ -231,7 +260,7 @@ LLColor4 kv_type_colour(S32 kind)
 static LLDefaultChildRegistry::Register<LLFolderViewItem> r("folder_view_item");
 
 // statics
-std::map<U8, LLFontDX*> LLFolderViewItem::sFonts; // map of styles to fonts
+std::map<U8, DXFont*> LLFolderViewItem::sFonts; // map of styles to fonts
 
 LLUIColor LLFolderViewItem::sFgColor;
 LLUIColor LLFolderViewItem::sHighlightBgColor;
@@ -243,11 +272,11 @@ LLUIColor LLFolderViewItem::sFilterTextColor;
 LLUIColor LLFolderViewItem::sSuffixColor;
 LLUIColor LLFolderViewItem::sSearchStatusColor;
 S32 LLFolderViewItem::sTopPad = 0;
-LLUIImagePtr LLFolderViewItem::sFolderArrowImg;
-LLUIImagePtr LLFolderViewItem::sSelectionImg;
-LLUIImagePtr LLFolderViewItem::sFavoriteImg;
-LLUIImagePtr LLFolderViewItem::sFavoriteContentImg;
-LLFontDX* LLFolderViewItem::sSuffixFont = nullptr;
+DXUIImagePtr LLFolderViewItem::sFolderArrowImg;
+DXUIImagePtr LLFolderViewItem::sSelectionImg;
+DXUIImagePtr LLFolderViewItem::sFavoriteImg;
+DXUIImagePtr LLFolderViewItem::sFavoriteContentImg;
+DXFont* LLFolderViewItem::sSuffixFont = nullptr;
 LLUIColor LLFolderViewItem::sFavoriteColor;
 bool LLFolderViewItem::sColorSetInitialized = false;
 
@@ -262,16 +291,16 @@ constexpr S32 FAVORITE_IMAGE_PAD = 3;
 
 
 //static
-LLFontDX* LLFolderViewItem::getLabelFontForStyle(U8 style)
+DXFont* LLFolderViewItem::getLabelFontForStyle(U8 style)
 {
-    LLFontDX* rtn = sFonts[style];
+    DXFont* rtn = sFonts[style];
     if (!rtn) // grab label font with this style, lazily
     {
-        LLFontDescriptor labelfontdesc("SansSerif", "Small", style);
-        rtn = LLFontDX::getFont(labelfontdesc);
+        DXFontDescriptor labelfontdesc("SansSerif", "Small", style);
+        rtn = DXFont::getFont(labelfontdesc);
         if (!rtn)
         {
-            rtn = LLFontDX::getFontDefault();
+            rtn = DXFont::getFontDefault();
         }
         sFonts[style] = rtn;
     }
@@ -279,7 +308,7 @@ LLFontDX* LLFolderViewItem::getLabelFontForStyle(U8 style)
 }
 
 
-const LLFontDX* LLFolderViewItem::getLabelFont()
+const DXFont* LLFolderViewItem::getLabelFont()
 {
     if (!pLabelFont)
     {
@@ -296,7 +325,7 @@ void LLFolderViewItem::initClass()
     sSelectionImg = default_params.selection_image;
     sFavoriteImg = default_params.favorite_image;
     sFavoriteContentImg = default_params.favorite_content_image;
-    sSuffixFont = getLabelFontForStyle(LLFontDX::NORMAL);
+    sSuffixFont = getLabelFontForStyle(DXFont::NORMAL);
 
     sFgColor = LLUIColorTable::instance().getColor("MenuItemEnabledColor", DEFAULT_WHITE);
     sHighlightBgColor = LLUIColorTable::instance().getColor("MenuItemHighlightBgColor", DEFAULT_WHITE);
@@ -365,7 +394,7 @@ LLFolderViewItem::LLFolderViewItem(const LLFolderViewItem::Params& p)
     mSelectPending(false),
     mIsItemCut(false),
     mCutGeneration(0),
-    mLabelStyle( LLFontDX::NORMAL ),
+    mLabelStyle( DXFont::NORMAL ),
     pLabelFont(nullptr),
     mHasVisibleChildren(false),
     mLocalIndentation(p.folder_indentation),
@@ -666,7 +695,7 @@ S32 LLFolderViewItem::arrange( S32* width, S32* height )
             // it is purely visual, so it is fine to do at our laisure
             refreshSuffix();
         }
-        mLabelWidth = getLabelXPos() + getLabelFontForStyle(mLabelStyle)->getWidth(mLabel.c_str()) + getLabelFontForStyle(LLFontDX::NORMAL)->getWidth(mLabelSuffix.c_str()) + mLabelPaddingRight;
+        mLabelWidth = getLabelXPos() + getLabelFontForStyle(mLabelStyle)->getWidth(mLabel.c_str()) + getLabelFontForStyle(DXFont::NORMAL)->getWidth(mLabelSuffix.c_str()) + mLabelPaddingRight;
         mLabelWidthDirty = false;
         if (mIsFavorite)
         {
@@ -1042,9 +1071,18 @@ void LLFolderViewItem::drawOpenFolderArrow()
         const S32 arrow_y = (mRoot && mRoot->getKVStyle())
             ? getRect().getHeight() - (mItemHeight + mArrowSize) / 2
             : getRect().getHeight() - mArrowSize - mArrowPadTop - sTopPad;
+        // [S24] the chevron turns as the folder opens
+        kvshape::Shape mark;
+        mark.plate = kvshape::PLATE_NONE;
+        mark.glyph = kvshape::GLYPH_CHEVRON;
+        mark.angle = mControlLabelRotation;
+        mark.ink = sFgColor;
+        if (!kvshape::draw(LLRect(mIndentation, arrow_y + mArrowSize, mIndentation + mArrowSize, arrow_y), mark))
+        {
         dx_draw_scaled_rotated_image(
             mIndentation, arrow_y,
             mArrowSize, mArrowSize, mControlLabelRotation, sFolderArrowImg->getImage(), sFgColor);
+        }
 
         if (shifted)
         {
@@ -1064,7 +1102,7 @@ void LLFolderViewItem::drawFavoriteIcon()
     static LLUICachedControl<bool> draw_star("InventoryFavoritesUseStar", true);
     static LLUICachedControl<bool> draw_hollow_star("InventoryFavoritesUseHollowStar", true);
 
-    LLUIImage* favorite_image = nullptr;
+    DXUIImage* favorite_image = nullptr;
     if (draw_star && mIsFavorite)
     {
         favorite_image = sFavoriteImg;
@@ -1148,7 +1186,7 @@ void LLFolderViewItem::drawHighlight(bool showContent, bool hasKeyboardFocus,
     //
     if (isHighlightAllowed())
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         // Highlight for selected but not current items
         if (!isHighlightActive() && !isFlashing())
@@ -1221,7 +1259,7 @@ void LLFolderViewItem::drawHighlight(bool showContent, bool hasKeyboardFocus,
     //
     if (mDragAndDropTarget)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(FOCUS_LEFT,
             focus_top,
             getRect().getWidth() - 2,
@@ -1248,7 +1286,7 @@ void LLFolderViewItem::drawKVHighlight()
     const S32 right = getRect().getWidth() - 2;
     const LLColor4& acc = mRoot->getKVAccent();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     if (isHighlightAllowed())
     {
         const F32 alpha = isFlashing() ? 0.34f : (isHighlightActive() ? 0.20f : 0.13f);
@@ -1257,7 +1295,7 @@ void LLFolderViewItem::drawKVHighlight()
     }
     else if (mIsMouseOverTitle)
     {
-        dx_rect_2d(1, top, right, bottom, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
+        dx_rect_2d(1, top, right, bottom, kvpalette::veil(0.05f), true);
     }
 
     if (mDragAndDropTarget)
@@ -1282,22 +1320,22 @@ void LLFolderViewItem::drawKVIcon(S32 icon_x, S32 rect_height, bool open)
     }
     const bool link = (kind & KV_ICON_LINK_FLAG) != 0;
     kind &= ~KV_ICON_LINK_FLAG;
-    LLColor4 color = (mKVLibrary == 1) ? LLColor4(0.717f, 0.608f, 1.f, 1.f) : kvIconColor(kind);
+    LLColor4 color = (mKVLibrary == 1) ? kvDeepen(LLColor4(0.717f, 0.608f, 1.f, 1.f)) : kvIconColor(kind);
     if (isFadeItem())
     {
         color.mV[VALPHA] *= 0.5f;
     }
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     kvDrawGlyph(kind, icon_x + 1, rect_height - (mItemHeight + 14) / 2, color, open, link);
 }
 
-void LLFolderViewItem::drawLabel(const LLFontDX * font, const F32 x, const F32 y, const LLColor4& color, F32 &right_x, S32 extra_right)
+void LLFolderViewItem::drawLabel(const DXFont * font, const F32 x, const F32 y, const LLColor4& color, F32 &right_x, S32 extra_right)
 {
     //--------------------------------------------------------------------------------//
     // Draw the actual label text
     //
     mLabelFontBuffer.render(font, mLabel, 0, x, y, color,
-        LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+        DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW,
         S32_MAX, getRect().getWidth() - (S32) x - mLabelPaddingRight - extra_right, &right_x, /*use_ellipses*/true);
 }
 
@@ -1306,7 +1344,7 @@ void LLFolderViewItem::draw()
     const bool show_context = (getRoot() ? getRoot()->getShowSelectionContext() : false);
     const bool filled = show_context || (getRoot() ? getRoot()->getParentPanel()->hasFocus() : false); // If we have keyboard focus, draw selection filled
 
-    const LLFontDX* font = getLabelFont();
+    const DXFont* font = getLabelFont();
     S32 line_height = font->getLineHeight();
 
     getViewModelItem()->update();
@@ -1426,15 +1464,15 @@ void LLFolderViewItem::draw()
         }
         if (mKVLibrary == 1)
         {
-            color = LLColor4(0.804f, 0.737f, 1.f, 1.f);
+            color = kvDeepen(LLColor4(0.804f, 0.737f, 1.f, 1.f));
         }
         else if (mIsFavorite && highlight_color)
         {
-            color = sFavoriteColor;
+            color = kvDeepen(sFavoriteColor);
         }
         else
         {
-            color = LLColor4(0.91f, 0.93f, 0.97f, 1.f);
+            color = kvpalette::tone(kvpalette::T_TEXT);
         }
     }
     else if (mIsSelected && filled)
@@ -1500,16 +1538,16 @@ void LLFolderViewItem::draw()
         {
             right_edge = scroll->getVisibleContentRect().getWidth() + scroll->getDocPosHorizontal() - 8;
         }
-        const LLFontDX* small_font = sSuffixFont;
+        const DXFont* small_font = sSuffixFont;
         {
             LLColor4 tag_color;
             const std::string tag = getViewModelItem()->getKVTag(tag_color);
             if (!tag.empty() && right_edge - (S32)text_left > 120)
             {
                 const S32 w = (S32)small_font->getWidthF32(tag);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 small_font->renderUTF8(tag, 0, (F32)(right_edge - w), y, tag_color,
-                    LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW);
+                    DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW);
                 right_edge -= w + 10;
                 right_reserve += w + 10;
             }
@@ -1517,9 +1555,9 @@ void LLFolderViewItem::draw()
         if (!kv_right.empty() && right_edge - (S32)text_left > 190)
         {
             const S32 w = (S32)small_font->getWidthF32(kv_right);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            small_font->renderUTF8(kv_right, 0, (F32)(right_edge - w), y, LLColor4(0.55f, 0.6f, 0.68f, 0.9f),
-                LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            small_font->renderUTF8(kv_right, 0, (F32)(right_edge - w), y, kvpalette::tone(kvpalette::T_DIM),
+                DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW);
             right_edge -= w + 10;
             right_reserve += w + 10;
         }
@@ -1527,11 +1565,11 @@ void LLFolderViewItem::draw()
         {
             const std::string mark = "LIBRARY";
             const S32 w = (S32)small_font->getWidthF32(mark);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(right_edge - w - 6, rect_height - (mItemHeight - 14) / 2, right_edge, rect_height - (mItemHeight + 14) / 2,
                 LLColor4(0.717f, 0.608f, 1.f, 0.22f), true);
-            small_font->renderUTF8(mark, 0, (F32)(right_edge - w - 3), y, LLColor4(0.804f, 0.737f, 1.f, 1.f),
-                LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW);
+            small_font->renderUTF8(mark, 0, (F32)(right_edge - w - 3), y, kvDeepen(LLColor4(0.804f, 0.737f, 1.f, 1.f)),
+                DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW);
             right_reserve += w + 12;
         }
     }
@@ -1550,19 +1588,19 @@ void LLFolderViewItem::draw()
             LLStringUtil::toLower(lower);
             if (lower.find("worn") != std::string::npos)
             {
-                suffix_color = LLColor4(0.239f, 0.863f, 0.592f, 1.f);
+                suffix_color = kvpalette::tone(kvpalette::T_GOOD);
             }
             else if (lower.find("online") != std::string::npos || lower.find("active") != std::string::npos || lower.find("new") != std::string::npos)
             {
-                suffix_color = LLColor4(1.f, 0.706f, 0.329f, 1.f);
+                suffix_color = kvpalette::tone(kvpalette::T_WARN);
             }
             else
             {
-                suffix_color = LLColor4(0.6f, 0.65f, 0.73f, 1.f);
+                suffix_color = kvpalette::tone(kvpalette::T_DIM);
             }
         }
         mSuffixFontBuffer.render(sSuffixFont, mLabelSuffix, 0, right_x, y, isFadeItem() ? color : suffix_color,
-            LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+            DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW,
             S32_MAX, S32_MAX, &right_x);
     }
 
@@ -1576,7 +1614,7 @@ void LLFolderViewItem::draw()
             F32 match_string_left = text_left + font->getWidthF32(combined_string.c_str(), 0, filter_offset + filter_string_length) - font->getWidthF32(combined_string.c_str(), filter_offset, filter_string_length);
             F32 yy = (F32)rect_height - line_height - top_pad;
             font->render(combined_string, filter_offset, match_string_left, yy,
-                sFilterTextColor, LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+                sFilterTextColor, DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW,
                 filter_string_length, S32_MAX, &right_x);
         }
         else
@@ -1587,7 +1625,7 @@ void LLFolderViewItem::draw()
                 F32 match_string_left = text_left + font->getWidthF32(mLabel.c_str(), 0, filter_offset + label_filter_length) - font->getWidthF32(mLabel.c_str(), filter_offset, label_filter_length);
                 F32 yy = (F32)rect_height - line_height - top_pad;
                 font->render(mLabel, filter_offset, match_string_left, yy,
-                    sFilterTextColor, LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+                    sFilterTextColor, DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW,
                     label_filter_length, S32_MAX, &right_x);
             }
 
@@ -1598,7 +1636,7 @@ void LLFolderViewItem::draw()
                 F32 match_string_left = text_left + font->getWidthF32(mLabel.c_str(), 0, static_cast<S32>(mLabel.size())) + sSuffixFont->getWidthF32(mLabelSuffix.c_str(), 0, suffix_offset + suffix_filter_length) - sSuffixFont->getWidthF32(mLabelSuffix.c_str(), suffix_offset, suffix_filter_length);
                 F32 yy = (F32)rect_height - sSuffixFont->getLineHeight() - top_pad;
                 sSuffixFont->render(mLabelSuffix, suffix_offset, match_string_left, yy, sFilterTextColor,
-                    LLFontDX::LEFT, LLFontDX::BOTTOM, LLFontDX::NORMAL, LLFontDX::NO_SHADOW,
+                    DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW,
                     suffix_filter_length, S32_MAX, &right_x);
             }
         }

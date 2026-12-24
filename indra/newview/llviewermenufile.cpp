@@ -1429,7 +1429,6 @@ void upload_new_resource(
     else
     {
         uploadInfo->prepareUpload();
-        uploadInfo->logPreparedUpload();
 
         LL_INFOS() << "NewAgentInventory capability not found, new agent inventory via asset system." << LL_ENDL;
         // check for adequate funds

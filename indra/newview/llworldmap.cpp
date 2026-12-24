@@ -35,7 +35,7 @@
 #include "llviewercontrol.h"
 #include "llviewertexturelist.h"
 #include "lltrans.h"
-#include "lldxtexture.h"
+#include "DXTextureBase.h"
 
 // Timers to temporise database requests
 const F32 AGENTS_UPDATE_TIMER = 60.0;			// Seconds between 2 agent requests for a region
@@ -81,7 +81,7 @@ void LLSimInfo::setLandForSaleImage (LLUUID image_id)
 	if (mMapImageID.notNull())
 	{
 		mOverlayImage = LLViewerTextureManager::getFetchedTexture(mMapImageID, FTT_DEFAULT, MIPMAP_TRUE, DXTextureBase::BOOST_MAP, LLViewerTexture::LOD_TEXTURE);
-		mOverlayImage->setAddressMode(LLTexUnit::TAM_CLAMP);
+		mOverlayImage->setAddressMode(DXTexUnit::TAM_CLAMP);
 	}
 	else
 	{
@@ -95,7 +95,7 @@ LLPointer<LLViewerFetchedTexture> LLSimInfo::getLandForSaleImage ()
 	{
 		// Fetch the image if it hasn't been done yet (unlikely but...)
 		mOverlayImage = LLViewerTextureManager::getFetchedTexture(mMapImageID, FTT_DEFAULT, MIPMAP_TRUE, DXTextureBase::BOOST_MAP, LLViewerTexture::LOD_TEXTURE);
-		mOverlayImage->setAddressMode(LLTexUnit::TAM_CLAMP);
+		mOverlayImage->setAddressMode(DXTexUnit::TAM_CLAMP);
 	}
 	if (!mOverlayImage.isNull())
 	{

@@ -27,11 +27,11 @@
 
 #include "kvnotepreview.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llinventory.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
@@ -62,12 +62,12 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     enum HitKind { H_THEME = 1, H_WRAP, H_STYLE, H_SAVE, H_EDIT, H_DELETE };
 
@@ -87,6 +87,9 @@ namespace
 
     // the editor's own limit, from the classic window
     const S32 kMaxChars = 65536;
+
+    // text and washes over a backdrop that is dark under every theme
+    LLColor4 onDark(int role) { return kvpalette::light() ? kvpalette::defaultTone(role, false) : kvpalette::tone(role); }
 
     F64 nowSec() { return LLTimer::getElapsedSeconds().value(); }
 }
@@ -142,7 +145,7 @@ struct KVNoteView::Impl
     LLPreviewNotecard* floater() { return v.getParentByType<LLPreviewNotecard>(); }
     const LLInventoryItem* item() { LLPreviewNotecard* f = floater(); return f ? f->getItem() : nullptr; }
     void button(const LLRect& rc, const std::string& title, const std::string& sub, S32 tone, bool enabled, S32 kind);
-    void chip(const LLRect& rc, const std::string& label, bool filled, S32 kind);
+    void chip(const LLRect& rc, const std::string& label, bool filled, S32 kind, bool on_card = false);
     void place(LLView* c, const LLRect& rc);
     void clickButton(const char* name);
     void press(const Hit& h);
@@ -161,7 +164,7 @@ KVNoteView::~KVNoteView()
 
 S32 KVNoteView::minimumHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->fixedHeight() + mImpl->minEditor();
 }
 
@@ -171,28 +174,36 @@ S32 KVNoteView::minimumHeight()
 
 void KVNoteView::Impl::button(const LLRect& rc, const std::string& title, const std::string& sub, S32 tone, bool enabled, S32 kind)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLColor4 tint = tone == 1 ? kGood : (tone == 2 ? kBad : colA);
     const bool hov = enabled && over(rc);
     const bool down = hov && lit(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : 0.16f), mix(kGlass, tint, hov ? 0.20f : 0.08f));
-    outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, tint, enabled, hov, down, false, tone != 0))
+    {
+        fillChamfer(rc, 8, down ? withAlpha(tint, 0.55f) : mix(kGlass, tint, hov ? 0.30f : 0.16f), mix(kGlass, tint, hov ? 0.20f : 0.08f));
+        outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+    }
     const S32 x = rc.mLeft + 10;
-    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (tone ? tint : kText) : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::BOTTOM);
+    addText(text, fitText(bold, title, rc.getWidth() - 18), bold, x, rc.mTop - 8, enabled ? (tone ? tint : kText) : kMute, DXFont::LEFT, DXFont::TOP);
+    addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, x, rc.mBottom + 7, enabled ? kDim : kMute, DXFont::LEFT, DXFont::BOTTOM);
     if (enabled) { addHit(rc, kind); }
 }
 
-void KVNoteView::Impl::chip(const LLRect& rc, const std::string& label, bool filled, S32 kind)
+void KVNoteView::Impl::chip(const LLRect& rc, const std::string& label, bool filled, S32 kind, bool on_card)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = kind && over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    const bool plated = kvui::plate(rc, colA, true, hov, false, filled, false);
+    const bool fixed = on_card && !plated;
+    if (!plated)
+    {
+        dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : (fixed ? LLColor4(1.f, 1.f, 1.f, 0.05f) : kvpalette::veil(0.05f))), true);
+        dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : (fixed ? LLColor4(1.f, 1.f, 1.f, 0.16f) : kvpalette::veil(0.16f)), false);
+    }
+    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, fixed ? onDark(filled || hov ? kvpalette::T_TEXT : kvpalette::T_DIM) : (filled || hov ? kText : kDim), DXFont::HCENTER, DXFont::VCENTER);
     if (kind) { addHit(rc, kind); }
 }
 
@@ -212,11 +223,11 @@ void KVNoteView::Impl::place(LLView* c, const LLRect& rc)
 void KVNoteView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* big = LLFontDX::getFontSansSerif();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* big = DXFont::getFontSansSerif();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -253,7 +264,7 @@ void KVNoteView::draw()
         editor->setCursorColor(style.cursor);
     }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -264,7 +275,7 @@ void KVNoteView::draw()
     // ---- header: the S24 mark, state chips, the type chip, DISP ----
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("NOTECARD"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("NOTECARD")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         S32 right = m.W - pad;
         const S32 dw = sm->getWidth(disp) + 16;
@@ -277,10 +288,10 @@ void KVNoteView::draw()
         {
             const S32 w = sm->getWidth(label) + 16;
             const LLRect fr(right - w, y - 2, right, y - h + 2);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(fr, withAlpha(tint, 0.14f), true);
             dx_rect_2d(fr, withAlpha(tint, 0.55f), false);
-            addText(m.text, label, sm, (fr.mLeft + fr.mRight) / 2, (fr.mTop + fr.mBottom) / 2, tint, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(m.text, label, sm, (fr.mLeft + fr.mRight) / 2, (fr.mTop + fr.mBottom) / 2, tint, DXFont::HCENTER, DXFont::VCENTER);
             right -= w + 8;
         };
         if (loaded && !editable) { flag(kvtr("READ ONLY"), kWarn); }
@@ -291,11 +302,11 @@ void KVNoteView::draw()
     {
         const S32 h = m.headRow();
         const std::string name = it ? it->getName() : kvtr("Notecard");
-        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(big, name, m.W - pad * 2), big, pad, y - h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         y -= h + 8;
     }
     // ---- description ----
-    addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(m.text, kvtr("DESCRIPTION"), sm, pad, y, kMute, DXFont::LEFT, DXFont::TOP);
     y -= m.lh + 3;
     m.place(desc, LLRect(pad, y, pad + cw, y - m.fieldHeight()));
     y -= m.fieldHeight() + 10;
@@ -305,7 +316,7 @@ void KVNoteView::draw()
     const S32 editor_h = std::max(m.minEditor(), y - below - m.stripHeight());
     const S32 card_h = m.stripHeight() * 2 + editor_h;
     const LLRect card(pad, y, pad + cw, y - card_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(card, style.page, true);
     dx_rect_2d(LLRect(card.mLeft, card.mTop, card.mRight, card.mTop - m.stripHeight()), style.bar, true);
     dx_rect_2d(LLRect(card.mLeft, card.mBottom + m.stripHeight(), card.mRight, card.mBottom), style.bar, true);
@@ -314,15 +325,15 @@ void KVNoteView::draw()
     // the top strip: what it is, the colour scheme and the wrap switch
     {
         const S32 h = m.stripHeight();
-        addText(m.text, kvtr("TEXT"), sm, card.mLeft + 8, y - h / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvtr("TEXT"), sm, card.mLeft + 8, y - h / 2, onDark(kvpalette::T_MUTE), DXFont::LEFT, DXFont::VCENTER);
         const bool wrap = editor && editor->getWordWrap();
         const S32 w = sm->getWidth(kvtr("WRAP")) + 16;
         const LLRect wrap_rect(card.mRight - 6 - w, y - 3, card.mRight - 6, y - h + 3);
-        m.chip(wrap_rect, kvtr("WRAP"), wrap, H_WRAP);
+        m.chip(wrap_rect, kvtr("WRAP"), wrap, H_WRAP, true);
         const std::string style_label = kvtrf("STYLE: [NAME]", { { "[NAME]", style.name } });
         const S32 sw = sm->getWidth(style_label) + 16;
-        m.chip(LLRect(wrap_rect.mLeft - 6 - sw, y - 3, wrap_rect.mLeft - 6, y - h + 3), style_label, false, H_STYLE);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        m.chip(LLRect(wrap_rect.mLeft - 6 - sw, y - 3, wrap_rect.mLeft - 6, y - h + 3), style_label, false, H_STYLE, true);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_line_2d(card.mLeft + 1, y - h, card.mRight - 1, y - h, LLColor4(1.f, 1.f, 1.f, 0.10f));
         y -= h;
     }
@@ -336,21 +347,21 @@ void KVNoteView::draw()
     }
     if (veil)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(text_rect, kvtheme::themed(LLColor4(0.01f, 0.03f, 0.05f, 0.85f)), true);
-        addText(m.text, kvtr("LOADING NOTECARD..."), bold, (text_rect.mLeft + text_rect.mRight) / 2, (text_rect.mTop + text_rect.mBottom) / 2, m.colA, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(m.text, kvtr("LOADING NOTECARD..."), bold, (text_rect.mLeft + text_rect.mRight) / 2, (text_rect.mTop + text_rect.mBottom) / 2, m.colA, DXFont::HCENTER, DXFont::VCENTER);
     }
     else if (error)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(text_rect, LLColor4(0.06f, 0.02f, 0.03f, 0.88f), true);
-        addText(m.text, fitText(bold, kvtr("THIS NOTECARD COULD NOT BE LOADED"), text_rect.getWidth() - 8), bold, (text_rect.mLeft + text_rect.mRight) / 2, (text_rect.mTop + text_rect.mBottom) / 2, kBad, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(m.text, fitText(bold, kvtr("THIS NOTECARD COULD NOT BE LOADED"), text_rect.getWidth() - 8), bold, (text_rect.mLeft + text_rect.mRight) / 2, (text_rect.mTop + text_rect.mBottom) / 2, onDark(kvpalette::T_BAD), DXFont::HCENTER, DXFont::VCENTER);
     }
     y -= editor_h;
     // the bottom strip: what has been written, and whether it is saved
     {
         const S32 h = m.stripHeight();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_line_2d(card.mLeft + 1, y, card.mRight - 1, y, LLColor4(1.f, 1.f, 1.f, 0.10f));
         const S32 mid = y - h / 2;
         S32 chars = 0, lines = 1, embedded = 0;
@@ -363,17 +374,17 @@ void KVNoteView::draw()
                 if (c >= LLTextEditor::FIRST_EMBEDDED_CHAR && c <= LLTextEditor::LAST_EMBEDDED_CHAR) { ++embedded; }
             }
         }
-        const LLColor4 count_colour = chars >= kMaxChars ? kBad : (chars > kMaxChars * 9 / 10 ? kWarn : kDim);
+        const LLColor4 count_colour = onDark(chars >= kMaxChars ? kvpalette::T_BAD : (chars > kMaxChars * 9 / 10 ? kvpalette::T_WARN : kvpalette::T_DIM));
         std::string left_text = kvtrf("[COUNT] / [MAX] characters", { { "[COUNT]", llformat("%d", chars) }, { "[MAX]", llformat("%d", kMaxChars) } });
-        addText(m.text, left_text, sm, card.mLeft + 8, mid, count_colour, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, left_text, sm, card.mLeft + 8, mid, count_colour, DXFont::LEFT, DXFont::VCENTER);
         S32 x = card.mLeft + 8 + sm->getWidth(left_text) + 14;
-        addText(m.text, lines == 1 ? kvtrf("[COUNT] line", { { "[COUNT]", "1" } }) : kvtrf("[COUNT] lines", { { "[COUNT]", llformat("%d", lines) } }), sm, x, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, lines == 1 ? kvtrf("[COUNT] line", { { "[COUNT]", "1" } }) : kvtrf("[COUNT] lines", { { "[COUNT]", llformat("%d", lines) } }), sm, x, mid, onDark(kvpalette::T_DIM), DXFont::LEFT, DXFont::VCENTER);
         x += sm->getWidth(kvtrf("[COUNT] lines", { { "[COUNT]", "000" } })) + 8;
         if (embedded > 0)
         {
-            addText(m.text, embedded == 1 ? kvtrf("[COUNT] embedded item", { { "[COUNT]", "1" } }) : kvtrf("[COUNT] embedded items", { { "[COUNT]", llformat("%d", embedded) } }), sm, x, mid, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, embedded == 1 ? kvtrf("[COUNT] embedded item", { { "[COUNT]", "1" } }) : kvtrf("[COUNT] embedded items", { { "[COUNT]", llformat("%d", embedded) } }), sm, x, mid, m.colA, DXFont::LEFT, DXFont::VCENTER);
         }
-        addText(m.text, dirty ? kvtr("unsaved changes") : kvtr("saved"), sm, card.mRight - 8, mid, dirty ? kWarn : kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(m.text, dirty ? kvtr("unsaved changes") : kvtr("saved"), sm, card.mRight - 8, mid, onDark(dirty ? kvpalette::T_WARN : kvpalette::T_MUTE), DXFont::RIGHT, DXFont::VCENTER);
         y -= h + 10;
     }
 
@@ -393,8 +404,8 @@ void KVNoteView::draw()
     // ---- state line ----
     {
         const S32 h = m.foot();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, h, m.W, h, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, h, m.W, h, kvpalette::veil(0.10f));
         std::string line;
         LLColor4 dot = kGood;
         if (error) { line = kvtr("The notecard could not be loaded"); dot = kBad; }
@@ -403,7 +414,7 @@ void KVNoteView::draw()
         else if (dirty) { line = kvtr("You have unsaved changes"); dot = kWarn; }
         else { line = kvtr("Notecard loaded"); }
         fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, dot);
-        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -428,7 +439,7 @@ void KVNoteView::Impl::press(const Hit& h)
     switch (h.kind)
     {
     case H_THEME:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_STYLE:
         gSavedSettings.setS32("KVNotecardStyle", (std::clamp(gSavedSettings.getS32("KVNotecardStyle"), 0, kStyleCount - 1) + 1) % kStyleCount);

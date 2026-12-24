@@ -27,7 +27,7 @@
 
 #include "kvinvsettings.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 #include "llbutton.h"
@@ -36,7 +36,7 @@
 #include "llfloater.h"
 #include "llfolderviewitem.h"
 #include "llfolderviewmodel.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "lltimer.h"
 #include "llviewercontrol.h"
@@ -59,9 +59,9 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
 
     enum HitKind { H_DISP = 1, H_OPT, H_SWITCH, H_SWATCH, H_OK };
 
@@ -161,20 +161,23 @@ struct KVInvSettingsView::Impl
     }
     void card(const LLRect& rc, const std::string& title)
     {
-        LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
-        addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont* bold = DXFont::getFontSansSerifSmallBold();
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, kvpalette::veil(0.025f), true);
+        dx_rect_2d(rc, kvpalette::veil(0.10f), false);
+        addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, colA, DXFont::LEFT, DXFont::TOP);
     }
     void chip(const LLRect& rc, const std::string& label, S32 kind)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         const bool hov = over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, hov ? withAlpha(colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(rc, hov ? withAlpha(colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, colA, true, hov, false, false, false))
+        {
+            dx_rect_2d(rc, hov ? withAlpha(colA, 0.22f) : kvpalette::veil(0.05f), true);
+            dx_rect_2d(rc, hov ? withAlpha(colA, 0.85f) : kvpalette::veil(0.16f), false);
+        }
+        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         addHit(rc, kind);
     }
     void group(S32 g, const LLRect& rc);
@@ -199,7 +202,7 @@ S32 KVInvSettingsView::desiredWidth()
 
 S32 KVInvSettingsView::desiredHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->contentHeight();
 }
 
@@ -209,11 +212,11 @@ S32 KVInvSettingsView::desiredHeight()
 
 void KVInvSettingsView::Impl::group(S32 g, const LLRect& rc)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const GroupInfo& gi = kGroups[g];
     card(rc, kvtr(gi.title));
-    addText(text, kvtr(gi.question), sm, rc.mLeft + 10, rc.mTop - 10 - lh - 4, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(text, kvtr(gi.question), sm, rc.mLeft + 10, rc.mTop - 10 - lh - 4, kMute, DXFont::LEFT, DXFont::TOP);
     const S32 sel = getGroup(g);
     const S32 gap = 6;
     const S32 tw = (rc.getWidth() - 20 - gap * (gi.count - 1)) / gi.count;
@@ -223,11 +226,11 @@ void KVInvSettingsView::Impl::group(S32 g, const LLRect& rc)
         const LLRect tr(rc.mLeft + 10 + i * (tw + gap), top, rc.mLeft + 10 + i * (tw + gap) + tw, top - tileH());
         const bool on = sel == i;
         const bool hov = over(tr);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(tr, on ? withAlpha(colA, 0.16f) : LLColor4(1.f, 1.f, 1.f, hov ? 0.06f : 0.02f), true);
-        dx_rect_2d(tr, on ? withAlpha(colA, 0.65f) : (hov ? withAlpha(colA, 0.60f) : LLColor4(1.f, 1.f, 1.f, 0.12f)), false);
-        addText(text, fitText(bold, kvtr(gi.opt[i].title), tr.getWidth() - 16), bold, tr.mLeft + 8, tr.mTop - 8, on ? kText : kDim, LLFontDX::LEFT, LLFontDX::TOP);
-        addText(text, fitText(sm, kvtr(gi.opt[i].sub), tr.getWidth() - 16), sm, tr.mLeft + 8, tr.mBottom + 8, kMute, LLFontDX::LEFT, LLFontDX::BOTTOM);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(tr, on ? withAlpha(colA, 0.16f) : kvpalette::veil(hov ? 0.06f : 0.02f), true);
+        dx_rect_2d(tr, on ? withAlpha(colA, 0.65f) : (hov ? withAlpha(colA, 0.60f) : kvpalette::veil(0.12f)), false);
+        addText(text, fitText(bold, kvtr(gi.opt[i].title), tr.getWidth() - 16), bold, tr.mLeft + 8, tr.mTop - 8, on ? kText : kDim, DXFont::LEFT, DXFont::TOP);
+        addText(text, fitText(sm, kvtr(gi.opt[i].sub), tr.getWidth() - 16), sm, tr.mLeft + 8, tr.mBottom + 8, kMute, DXFont::LEFT, DXFont::BOTTOM);
         addHit(tr, H_OPT, g, i);
     }
 }
@@ -235,10 +238,10 @@ void KVInvSettingsView::Impl::group(S32 g, const LLRect& rc)
 void KVInvSettingsView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -246,7 +249,7 @@ void KVInvSettingsView::draw()
     m.hits.clear();
     if (!m.floater()) { return; }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -257,7 +260,7 @@ void KVInvSettingsView::draw()
     // header: the S24 mark and DISP
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("INVENTORY SETTINGS"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("INVENTORY SETTINGS")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         const S32 dw = sm->getWidth(disp) + 16;
         m.chip(LLRect(m.W - pad - dw, y - 2, m.W - pad, y - h + 2), disp, H_DISP);
@@ -285,18 +288,18 @@ void KVInvSettingsView::draw()
         {
             on[i] = gSavedSettings.getBOOL(keys[i]);
             const S32 mid = ry - m.rowH() / 2;
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             drawSwitch(card.mRight - 12, mid, on[i], kGlass, m.colA);
-            addText(m.text, kvtr(labels[i]), sm, card.mLeft + 10, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, kvtr(labels[i]), sm, card.mLeft + 10, mid, kText, DXFont::LEFT, DXFont::VCENTER);
             m.addHit(LLRect(card.mLeft + 4, ry, card.mRight - 4, ry - m.rowH()), H_SWITCH, i);
             if (i == 2)
             {
                 // the colour, opens the classic picker; greyed while Colored text is off
                 const LLColor4 fav = LLUIColorTable::instance().getColor("InventoryFavoriteColor").get();
                 const LLRect sw(card.mRight - 12 - 34 - 14 - 44, mid + 10, card.mRight - 12 - 34 - 14, mid - 10);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(sw, on[2] ? withAlpha(fav, 1.f) : withAlpha(fav, 0.3f), true);
-                dx_rect_2d(sw, on[2] && m.over(sw) ? kText : LLColor4(1.f, 1.f, 1.f, 0.3f), false);
+                dx_rect_2d(sw, on[2] && m.over(sw) ? kText : kvpalette::veil(0.3f), false);
                 if (on[2]) { m.addHit(sw, H_SWATCH); }
             }
             ry -= m.rowH();
@@ -308,20 +311,20 @@ void KVInvSettingsView::draw()
         for (S32 i = 0; i < 2; ++i)
         {
             const LLRect pr(card.mLeft + 10, ry, card.mRight - 10, ry - ph);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(pr, LLColor4(1.f, 1.f, 1.f, 0.03f), true);
-            dx_rect_2d(pr, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(pr, kvpalette::veil(0.03f), true);
+            dx_rect_2d(pr, kvpalette::veil(0.10f), false);
             const S32 mid = (pr.mTop + pr.mBottom) / 2;
             if (i == 0)
             {
                 S32 x = pr.mLeft + 8;
                 if (on[0]) { kv_draw_type_glyph(KV_ICON_FAVORITES, x, mid - 7, kv_type_colour(KV_ICON_FAVORITES)); x += 20; }
-                addText(m.text, kvtr("My Favorite Outfit"), sm, x, mid, on[2] ? fav : kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, kvtr("My Favorite Outfit"), sm, x, mid, on[2] ? fav : kText, DXFont::LEFT, DXFont::VCENTER);
             }
             else
             {
                 kv_draw_type_glyph(KV_ICON_FOLDER, pr.mLeft + 8, mid - 7, kv_type_colour(KV_ICON_FOLDER));
-                addText(m.text, kvtr("Folder with a favorite inside"), sm, pr.mLeft + 28, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, kvtr("Folder with a favorite inside"), sm, pr.mLeft + 28, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
                 if (on[1]) { kv_draw_type_glyph(KV_ICON_FAVORITES, pr.mRight - 24, mid - 7, withAlpha(kv_type_colour(KV_ICON_FAVORITES), 0.55f)); }
             }
             ry -= ph;
@@ -342,17 +345,20 @@ void KVInvSettingsView::draw()
         const S32 bw = sm->getWidth(kvtr("OK")) + 64;
         const LLRect ok(m.W - pad - bw, y, m.W - pad, y - h);
         const bool hov = m.over(ok);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        fillChamfer(ok, 8, mix(kGlass, m.colA, hov ? 0.30f : 0.16f), mix(kGlass, m.colA, hov ? 0.20f : 0.08f));
-        outlineChamfer(ok, 8, withAlpha(m.colA, hov ? 1.f : 0.55f));
-        addText(m.text, kvtr("OK"), bold, (ok.mLeft + ok.mRight) / 2, (ok.mTop + ok.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(ok, m.colA, true, hov, false, false, true))
+        {
+            fillChamfer(ok, 8, mix(kGlass, m.colA, hov ? 0.30f : 0.16f), mix(kGlass, m.colA, hov ? 0.20f : 0.08f));
+            outlineChamfer(ok, 8, withAlpha(m.colA, hov ? 1.f : 0.55f));
+        }
+        addText(m.text, kvtr("OK"), bold, (ok.mLeft + ok.mRight) / 2, (ok.mTop + ok.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
         m.addHit(ok, H_OK);
 
         const S32 fh = m.foot();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, fh, m.W, fh, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, fh, m.W, fh, kvpalette::veil(0.10f));
         fillCircle(pad + 4.f, (F32)(fh / 2), 3.5f, LLColor4(0.24f, 0.86f, 0.59f, 1.f));
-        addText(m.text, kvtr("Every choice applies as you click"), sm, pad + 14, fh / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvtr("Every choice applies as you click"), sm, pad + 14, fh / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -368,7 +374,7 @@ void KVInvSettingsView::Impl::press(const Hit& h)
     switch (h.kind)
     {
     case H_DISP:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_OPT:
         setGroup(h.a, h.b);

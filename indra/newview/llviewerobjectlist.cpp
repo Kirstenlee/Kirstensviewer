@@ -37,7 +37,7 @@
 
 #include "message.h"
 #include "llfasttimer.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llwindow.h"       // decBusyCount()
 
 #include "llviewercontrol.h"
@@ -51,7 +51,6 @@
 #include "llnetmap.h"
 #include "llagent.h"
 #include "llagentcamera.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "lltooltip.h"
@@ -1122,6 +1121,16 @@ void LLViewerObjectList::update(LLAgent& agent)
 			avatar_pipeline_marks.resize(avatar_chunk_count);
 			avatar_audio_actions.resize(avatar_chunk_count);
 			avatar_motion_actions.resize(avatar_chunk_count);
+
+			// [S24] an appearance switch reads settings and requests textures, so it happens here on the
+			// main thread; updateCharacter() skips it on a worker
+			for (LLVOAvatar* avatarp : avatar_dispatch_list)
+			{
+				if (avatarp->isBuilt())
+				{
+					avatarp->updateOverallAppearance();
+				}
+			}
 
 			U32 avatar_remaining = avatar_chunk_count;
 			std::mutex avatar_join_mutex;

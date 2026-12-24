@@ -75,7 +75,7 @@ class LLConvexDecompositionVHACD : public LLSimpleton<LLConvexDecompositionVHACD
     {
         void Log(const char* const msg) override
         {
-            LL_INFOS("VHACD") << msg << LL_ENDL;
+            // [S24] log-only code removed: LL_INFOS is compiled out.
         }
     };
 

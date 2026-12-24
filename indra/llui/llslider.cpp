@@ -28,14 +28,15 @@
 
 #include "llslider.h"
 #include "llui.h"
+#include "llcriticaldamp.h"
+#include "kvshape.h"
 
-#include "llgl.h"
 #include "llwindow.h"
 #include "llfocusmgr.h"
 #include "llkeyboard.h"         // for the MASK constants
 #include "llcontrol.h"
 #include "lluictrlfactory.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 
 namespace
 {
@@ -46,7 +47,7 @@ namespace
     // the same architecture consistently - including track/highlight images, which are drawn with a
     // hardcoded neutral white tint (not a named table color) and so were never touched by the CPU
     // approach at all. Reuses the Controls category (RenderUIHueShiftControls), same as buttons.
-    void drawSliderImage(LLUIImage* image, const LLRect& rect, const LLColor4& color)
+    void drawSliderImage(DXUIImage* image, const LLRect& rect, const LLColor4& color)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftControls", 0.f);
         F32 degrees = hue_shift_degrees;
@@ -325,14 +326,14 @@ void LLSlider::draw()
     // Draw background and thumb.
 
     // drawing solids requires texturing be disabled
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // Track
-    LLPointer<LLUIImage>& trackImage = ( mOrientation == HORIZONTAL )
+    LLPointer<DXUIImage>& trackImage = ( mOrientation == HORIZONTAL )
         ? mTrackImageHorizontal
         : mTrackImageVertical;
 
-    LLPointer<LLUIImage>& trackHighlightImage = ( mOrientation == HORIZONTAL )
+    LLPointer<DXUIImage>& trackHighlightImage = ( mOrientation == HORIZONTAL )
         ? mTrackHighlightHorizontalImage
         : mTrackHighlightVerticalImage;
 
@@ -354,6 +355,51 @@ void LLSlider::draw()
                        getLocalRect().getCenterX() + (trackImage->getWidth() / 2),
                        0);
         highlight_rect.set(track_rect.mLeft, track_rect.mTop, track_rect.mRight, track_rect.mBottom);
+    }
+
+    // [S24] stock art is drawn: a slim rail, the filled part in the accent and a round knob. Other art keeps its pictures
+    if (trackImage.notNull() && mThumbImage.notNull() && trackImage->getName().compare(0, 11, "SliderTrack") == 0
+        && mThumbImage->getName().compare(0, 11, "SliderThumb") == 0)
+    {
+        const bool enabled = isInEnabledChain();
+        const bool across = mOrientation == HORIZONTAL;
+        const LLRect rail_rect = across ? LLRect(track_rect.mLeft, getLocalRect().getCenterY() + 2, track_rect.mRight, getLocalRect().getCenterY() - 2)
+                                        : LLRect(getLocalRect().getCenterX() - 2, track_rect.mTop, getLocalRect().getCenterX() + 2, track_rect.mBottom);
+        kvshape::Shape rail;
+        rail.plate = kvshape::PLATE_TRACK;
+        rail.alpha = alpha;
+        if (kvshape::draw(rail_rect, rail))
+        {
+            if (!trackHighlightImage.isNull() && trackHighlightImage->getName().compare(0, 11, "transparent") != 0)
+            {
+                LLRect filled = rail_rect;
+                if (across) { filled.mRight = mThumbRect.getCenterX(); }
+                else { filled.mTop = mThumbRect.getCenterY(); }
+                kvshape::Shape bar;
+                bar.plate = kvshape::PLATE_THUMB;
+                bar.enabled = enabled;
+                bar.alpha = alpha;
+                if (filled.getWidth() > 0 && filled.getHeight() > 0) { kvshape::draw(filled, bar); }
+            }
+
+            S32 mouse_x = 0, mouse_y = 0;
+            LLUI::getInstance()->getMousePositionLocal(this, &mouse_x, &mouse_y);
+            const bool hot = hasMouseCapture() || (!gFocusMgr.getMouseCapture() && mThumbRect.pointInRect(mouse_x, mouse_y));
+            mLit = lerp(mLit, hot ? 1.f : 0.f, LLSmoothInterpolation::getInterpolant(0.05f));
+
+            LLRect knob_rect = mThumbRect;
+            knob_rect.stretch(-1);
+            kvshape::Shape knob;
+            knob.plate = kvshape::PLATE_KNOB;
+            knob.enabled = enabled;
+            knob.pressed = hasMouseCapture();
+            knob.focus = hasFocus();
+            knob.lit = hasFocus() ? 1.f : mLit;
+            knob.alpha = alpha;
+            kvshape::draw(knob_rect, knob);
+            LLUICtrl::draw();
+            return;
+        }
     }
 
     LLColor4 color = isInEnabledChain() ? LLColor4::white % alpha : LLColor4::white % (0.6f * alpha);

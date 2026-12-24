@@ -48,7 +48,6 @@
 #include "llhudicon.h"
 #include "llnavigationbar.h"
 #include "llkeyboard.h"
-#include "lllineeditor.h"
 #include "llmenugl.h"
 #include "llrootview.h"
 #include "llsd.h"
@@ -58,6 +57,11 @@
 #include "llviewerregion.h"
 #include "llviewerstats.h"
 #include "llviewerwindow.h"
+#include "kvtopbar.h"
+#include "llwindow.h"
+#include "kvbuttonpaint.h"
+#include "kvpalette.h"
+#include "DXUIImage.h"
 #include "llframetimer.h"
 #include "llvoavatarself.h"
 #include "llresmgr.h"
@@ -76,7 +80,7 @@
 
 // library includes
 #include "llfloaterreg.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llrect.h"
 #include "llerror.h"
 #include "llnotificationsutil.h"
@@ -141,14 +145,238 @@ LLStatusBar::~LLStatusBar()
 //-----------------------------------------------------------------------
 
 // virtual
+// [S24] the camera, graphics and media pictures are plain white: a light theme draws them in its text colour
+void LLStatusBar::tintWhiteIcons()
+{
+    static const LLUIColor stock = LLUIColorTable::instance().getColor("ButtonImageColor");
+    const bool light = kvpalette::light();
+    const LLColor4 ink = light ? kvpalette::tone(kvpalette::T_TEXT) : LLColor4::white;
+    mIconPresetsCamera->setColor(ink);
+    mIconPresetsGraphic->setColor(ink);
+    mMediaToggle->setImageColor(light ? LLUIColor(ink) : stock);
+    mMediaToggle->setDisabledImageColor(light ? LLUIColor(ink % 0.5f) : stock);
+}
+
 void LLStatusBar::draw()
 {
     refresh();
+    tintWhiteIcons();
+    updateIslandLayout();
+    updateNarrowLayout();
+    if (mIslandStyle)
+    {
+        for (const LLRect& island : islandRects()) { kvtopbar::drawIsland(island); }
+        if (mSearchPanel && mSearchPanel->getVisible())
+        {
+            const LLColor4 fill(0.80f, 0.82f, 0.86f, 0.95f);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            kvbutton::tray(mSearchPanel->getRect(), kvbutton::STYLE_PILL, fill, fill, LLColor4(1.f, 1.f, 1.f, 0.35f), fill);
+            if (mSearchIcon && !mSearchOpen)
+            {
+                if (DXUIImagePtr glass = LLUI::getUIImage("Search"))
+                {
+                    const LLRect& r = mSearchPanel->getRect();
+                    glass->draw(r.getCenterX() - 6, r.getCenterY() - 6, 12, 12, LLColor4(0.2f, 0.22f, 0.28f, 1.f));
+                }
+            }
+        }
+    }
     LLPanel::draw();
+}
+
+namespace
+{
+    // the status controls left to right by kind, then the two net graphs: which cluster plate each sits on
+    constexpr const char* ISLAND_CONTROLS[] = { "menu_search_panel", "balance_bg", "TimeText", "presets_icon_camera",
+                                                "presets_icon_graphic", "media_toggle_btn", "volume_btn" };
+    constexpr S32 ISLAND_CLUSTER[] = { 0, 1, 2, 3, 3, 4, 4, 5, 5 };
+    constexpr S32 ISLAND_MARGIN = 16;   // from the window edges
+    constexpr S32 ISLAND_DROP = 4;      // controls move down to the middle of the taller strip
+    constexpr S32 ISLAND_APART = 16;    // extra room between clusters
+    constexpr S32 ISLAND_BUY_GAP = 4;
+    constexpr S32 ISLAND_GRAPH_TRIM = 3;
+    constexpr S32 ISLAND_SEARCH_ICON = 26;    // the search box with no room to show
+}
+
+// [S24] stretch over the taller strip and move the menus and controls into their places, or put them back
+void LLStatusBar::updateIslandLayout()
+{
+    static LLCachedControl<S32> top_style(gSavedSettings, "KVTopStyle", 0);
+    const S32 style = gViewerWindow->isTopStripClear() ? llclamp((S32)top_style, 1, 2) : 0;
+
+    // the menu bar holder fixes the classic height; the strip is taller only while islands show
+    LLView* strip = getParent();
+    LLView* menu_holder = gMenuBarView ? gMenuBarView->getParent() : nullptr;
+    if (!strip || !menu_holder) { return; }
+    const S32 top = strip->getRect().getHeight();
+    const S32 height = style ? top : menu_holder->getRect().getHeight();
+    const LLRect wanted(0, top, strip->getRect().getWidth(), top - height);
+    if (getRect() != wanted) { setShape(wanted); }
+
+    if (style == mIslandStyle) { return; }
+    mIslandStyle = style;
+    setSearchIcon(false, false);    // whole again while things are moved; the fit pass decides afresh
+
+    const bool was_islands = !mIslandShifts.empty();
+    for (const IslandShift& moved : mIslandShifts)
+    {
+        LLRect rect = moved.view->getRect();
+        rect.mTop += moved.trim_top;
+        rect.mBottom -= moved.trim_bottom;
+        rect.translate(-moved.dx, -moved.dy);
+        moved.view->setShape(rect);
+    }
+    mIslandShifts.clear();
+
+    if (mIslandViews.empty())
+    {
+        for (const char* name : ISLAND_CONTROLS) { mIslandViews.push_back(getChildView(name)); }
+        mIslandViews.push_back(mSGBandwidth);
+        mIslandViews.push_back(mSGPacketLoss);
+    }
+    if (style)
+    {
+        auto shift = [this](LLView* view, S32 dx, S32 dy, S32 trim_top, S32 trim_bottom)
+        {
+            LLRect rect = view->getRect();
+            rect.translate(dx, dy);
+            rect.mTop -= trim_top;
+            rect.mBottom += trim_bottom;
+            view->setShape(rect);
+            mIslandShifts.push_back({ view, dx, dy, trim_top, trim_bottom });
+        };
+        shift(menu_holder, ISLAND_MARGIN, -ISLAND_DROP, 0, 0);
+        for (size_t i = 0; i < mIslandViews.size(); ++i)
+        {
+            // the search box follows the balance, so it only moves down here
+            const S32 apart = style == 2 ? (5 - ISLAND_CLUSTER[i]) * ISLAND_APART : 0;
+            const S32 dx = i == 0 ? 0 : -(ISLAND_MARGIN + apart);
+            // the net graphs hang from the bottom edge, which has already dropped the whole growth; they are
+            // also cut down to sit inside their plate
+            const bool graph = mIslandViews[i] == mSGBandwidth || mIslandViews[i] == mSGPacketLoss;
+            if (graph) { shift(mIslandViews[i], dx, ISLAND_DROP, ISLAND_GRAPH_TRIM, ISLAND_GRAPH_TRIM); }
+            else { shift(mIslandViews[i], dx, i == 0 ? -ISLAND_DROP : -(ISLAND_DROP - 1), 0, 0); }    // the search pill sits a pixel lower than text
+        }
+        shift(getChildView("buyL"), -ISLAND_BUY_GAP, 0, 1, 0);
+        shift(getChildView("goShop"), 0, 0, 1, 0);
+    }
+    if (was_islands != (style != 0)) { styleIslandControls(style != 0); }
+    if (mSearchPanel->getVisible()) { updateMenuSearchPosition(); }
+}
+
+// [S24] room is what is left between the window edge and the controls
+void LLStatusBar::updateNarrowLayout()
+{
+    if (!gMenuBarView || gAgentCamera.cameraMouselook()) { return; }
+    if (!mIslandStyle) { gMenuBarView->fitWidth(S32_MAX); return; }
+
+    const bool search = mSearchPanel->getVisible();
+    if (!mSearchWidth) { mSearchWidth = mSearchPanel->getRect().getWidth(); }
+    const S32 controls_left = mIslandViews[1]->getRect().mLeft    // balance_bg, cached: no name search per frame
+                               - (mIslandStyle == 2 ? ISLAND_APART : 0);
+    const S32 room = controls_left - ISLAND_MARGIN - 48;    // plate padding and a gap between the two ends
+
+    const bool icon = search && gMenuBarView->fullWidth() > room - mSearchWidth - 12;
+    bool open = icon && mSearchOpen;
+    if (open && !gFocusMgr.childHasKeyboardFocus(mFilterEdit) && mFilterEdit->getText().empty()) { open = false; }
+    setSearchIcon(icon, open);
+
+    gMenuBarView->fitWidth(room - (search ? (icon ? ISLAND_SEARCH_ICON : mSearchWidth) + 12 : 0));
+}
+
+// opened, the box grows to the right over the balance, so the menus it searches stay in sight
+void LLStatusBar::setSearchIcon(bool icon, bool open)
+{
+    if (icon == mSearchIcon && open == mSearchOpen) { return; }
+    const bool was_open = mSearchOpen;
+    mSearchIcon = icon;
+    mSearchOpen = open;
+
+    const bool closed = icon && !open;
+    const S32 width = closed ? ISLAND_SEARCH_ICON : mSearchWidth;
+    mFilterEdit->setVisible(!closed);
+    if (open != was_open) { getChildView("balance_bg")->setVisible(!open); }
+    LLRect rect = mSearchPanel->getRect();
+    rect.mRight = rect.mLeft + width;
+    mSearchPanel->setShape(rect);
+    updateMenuSearchPosition();
+}
+
+// a pill shaped search box and a centred clock; the classic bar gets its own looks back
+void LLStatusBar::styleIslandControls(bool islands)
+{
+    mTextTime->setHAlignment(islands ? DXFont::HCENTER : DXFont::RIGHT);
+    mSearchPanel->setBackgroundVisible(!islands);
+    mFilterEdit->setFieldHidden(islands);
+}
+
+// the menus get one plate; the controls one (Living centre) or one for each kind (Clusters)
+std::vector<LLRect> LLStatusBar::islandRects()
+{
+    std::vector<LLRect> islands;
+    if (!mIslandStyle || gAgentCamera.cameraMouselook()) { return islands; }    // mouselook hides what sits on them
+
+    const S32 top = getRect().getHeight() - 2;
+    const S32 bottom = 2;
+    const bool apart = mIslandStyle == 2;
+    const S32 pad = apart ? 9 : 14;
+
+    if (gMenuBarView && gMenuBarView->getVisible())
+    {
+        LLRect menus;
+        gMenuBarView->localRectToOtherView(gMenuBarView->getLocalRect(), &menus, this);
+        islands.push_back(LLRect(llmax(menus.mLeft - 12, 2), top, menus.mRight + 12, bottom));
+    }
+
+    LLRect span[6];
+    for (size_t i = 0; i < mIslandViews.size(); ++i)
+    {
+        LLView* view = mIslandViews[i];
+        if (!view || !view->getVisible() || view->getRect().isEmpty()) { continue; }
+        LLRect& group = span[apart ? ISLAND_CLUSTER[i] : 0];
+        if (group.isEmpty()) { group = view->getRect(); }
+        else { group.unionWith(view->getRect()); }
+    }
+    for (const LLRect& group : span)
+    {
+        if (!group.isEmpty()) { islands.push_back(LLRect(group.mLeft - pad, top, llmin(group.mRight + pad, getRect().getWidth() - 2), bottom)); }
+    }
+    return islands;
+}
+
+bool LLStatusBar::onIsland(S32 x, S32 y)
+{
+    for (const LLRect& island : islandRects())
+    {
+        if (island.pointInRect(x, y)) { return true; }
+    }
+    return false;
+}
+
+// a click on a plate stays with the bar; between plates it belongs to the world
+bool LLStatusBar::handleMouseDown(S32 x, S32 y, MASK mask)
+{
+    if (mSearchIcon && !mSearchOpen && mSearchPanel->getVisible() && mSearchPanel->getRect().pointInRect(x, y))
+    {
+        setSearchIcon(true, true);
+        mFilterEdit->setFocus(true);
+        return true;
+    }
+    if (LLPanel::handleMouseDown(x, y, mask)) { return true; }
+    return onIsland(x, y);
+}
+
+bool LLStatusBar::handleHover(S32 x, S32 y, MASK mask)
+{
+    if (LLPanel::handleHover(x, y, mask)) { return true; }
+    if (!onIsland(x, y)) { return false; }
+    getWindow()->setCursor(UI_CURSOR_ARROW);
+    return true;
 }
 
 bool LLStatusBar::handleRightMouseDown(S32 x, S32 y, MASK mask)
 {
+    if (gViewerWindow->isTopStripClear() && !onIsland(x, y)) { return false; }
     show_navbar_context_menu(this,x,y);
     return true;
 }
@@ -365,7 +593,7 @@ void LLStatusBar::setVisibleForMouselook(bool visible)
     mSGBandwidth->setVisible(visible);
     mSGPacketLoss->setVisible(visible);
     mSearchPanel->setVisible(visible && gSavedSettings.getBOOL("MenuSearch"));
-    setBackgroundVisible(visible);
+    setBackgroundVisible(visible && !gViewerWindow->isTopStripClear());    // [S24] an island strip stays see-through
     mIconPresetsCamera->setVisible(visible);
     mIconPresetsGraphic->setVisible(visible);
 }
@@ -532,94 +760,53 @@ void LLStatusBar::onClickShop()
     }
 }
 
+// [S24] opens under its control
 void LLStatusBar::onMouseEnterPresetsCamera()
 {
-    LLView* popup_holder = gViewerWindow->getRootView()->getChildView("popup_holder");
-    LLIconCtrl* icon =  getChild<LLIconCtrl>( "presets_icon_camera" );
-    LLRect icon_rect = icon->getRect();
-    LLRect pulldown_rect = mPanelPresetsCameraPulldown->getRect();
-    pulldown_rect.setLeftTopAndSize(icon_rect.mLeft -
-         (pulldown_rect.getWidth() - icon_rect.getWidth()),
-                   icon_rect.mBottom,
-                   pulldown_rect.getWidth(),
-                   pulldown_rect.getHeight());
+    mPanelPresetsCameraPulldown->openUnder(getChildView("presets_icon_camera"));
 
-    pulldown_rect.translate(popup_holder->getRect().getWidth() - pulldown_rect.mRight, 0);
-    mPanelPresetsCameraPulldown->setShape(pulldown_rect);
-
-    // show the master presets pull-down
     LLUI::getInstance()->clearPopups();
     LLUI::getInstance()->addPopup(mPanelPresetsCameraPulldown);
+
     mPanelNearByMedia->setVisible(false);
     mPanelVolumePulldown->setVisible(false);
     mPanelPresetsPulldown->setVisible(false);
     mPanelPresetsCameraPulldown->setVisible(true);
 }
 
+// [S24] opens under its control
 void LLStatusBar::onMouseEnterPresets()
 {
-    LLView* popup_holder = gViewerWindow->getRootView()->getChildView("popup_holder");
-    LLIconCtrl* icon =  getChild<LLIconCtrl>( "presets_icon_graphic" );
-    LLRect icon_rect = icon->getRect();
-    LLRect pulldown_rect = mPanelPresetsPulldown->getRect();
-    pulldown_rect.setLeftTopAndSize(icon_rect.mLeft -
-         (pulldown_rect.getWidth() - icon_rect.getWidth()),
-                   icon_rect.mBottom,
-                   pulldown_rect.getWidth(),
-                   pulldown_rect.getHeight());
+    mPanelPresetsPulldown->openUnder(getChildView("presets_icon_graphic"));
 
-    pulldown_rect.translate(popup_holder->getRect().getWidth() - pulldown_rect.mRight, 0);
-    mPanelPresetsPulldown->setShape(pulldown_rect);
-
-    // show the master presets pull-down
     LLUI::getInstance()->clearPopups();
     LLUI::getInstance()->addPopup(mPanelPresetsPulldown);
+
     mPanelNearByMedia->setVisible(false);
     mPanelVolumePulldown->setVisible(false);
+    mPanelPresetsCameraPulldown->setVisible(false);
     mPanelPresetsPulldown->setVisible(true);
 }
 
+// [S24] opens under its control
 void LLStatusBar::onMouseEnterVolume()
 {
-    LLView* popup_holder = gViewerWindow->getRootView()->getChildView("popup_holder");
-    LLButton* volbtn =  getChild<LLButton>( "volume_btn" );
-    LLRect vol_btn_rect = volbtn->getRect();
-    LLRect volume_pulldown_rect = mPanelVolumePulldown->getRect();
-    volume_pulldown_rect.setLeftTopAndSize(vol_btn_rect.mLeft -
-         (volume_pulldown_rect.getWidth() - vol_btn_rect.getWidth()),
-                   vol_btn_rect.mBottom,
-                   volume_pulldown_rect.getWidth(),
-                   volume_pulldown_rect.getHeight());
+    mPanelVolumePulldown->openUnder(getChildView("volume_btn"));
 
-    volume_pulldown_rect.translate(popup_holder->getRect().getWidth() - volume_pulldown_rect.mRight, 0);
-    mPanelVolumePulldown->setShape(volume_pulldown_rect);
-
-
-    // show the master volume pull-down
     LLUI::getInstance()->clearPopups();
     LLUI::getInstance()->addPopup(mPanelVolumePulldown);
+
     mPanelPresetsCameraPulldown->setVisible(false);
     mPanelPresetsPulldown->setVisible(false);
     mPanelNearByMedia->setVisible(false);
     mPanelVolumePulldown->setVisible(true);
 }
 
+// [S24] opens under its control
 void LLStatusBar::onMouseEnterNearbyMedia()
 {
-    LLView* popup_holder = gViewerWindow->getRootView()->getChildView("popup_holder");
-    LLRect nearby_media_rect = mPanelNearByMedia->getRect();
-    LLButton* nearby_media_btn =  getChild<LLButton>( "media_toggle_btn" );
-    LLRect nearby_media_btn_rect = nearby_media_btn->getRect();
-    nearby_media_rect.setLeftTopAndSize(nearby_media_btn_rect.mLeft -
-                                        (nearby_media_rect.getWidth() - nearby_media_btn_rect.getWidth())/2,
-                                        nearby_media_btn_rect.mBottom,
-                                        nearby_media_rect.getWidth(),
-                                        nearby_media_rect.getHeight());
-    // force onscreen
-    nearby_media_rect.translate(popup_holder->getRect().getWidth() - nearby_media_rect.mRight, 0);
+    mPanelNearByMedia->openUnder(getChildView("media_toggle_btn"));
 
-    // show the master volume pull-down
-    mPanelNearByMedia->setShape(nearby_media_rect);
     LLUI::getInstance()->clearPopups();
     LLUI::getInstance()->addPopup(mPanelNearByMedia);
 
@@ -753,11 +940,12 @@ void LLStatusBar::updateMenuSearchVisibility(const LLSD& data)
 
 void LLStatusBar::updateMenuSearchPosition()
 {
-    const S32 HPAD = 12;
+    const S32 HPAD = mIslandStyle == 2 ? 12 + ISLAND_APART : 12;
     LLRect balanceRect = getChildView("balance_bg")->getRect();
     LLRect searchRect = mSearchPanel->getRect();
     S32 w = searchRect.getWidth();
-    searchRect.mLeft = balanceRect.mLeft - w - HPAD;
+    // [S24] placed as the icon or the whole box; opened from the icon it keeps the icon's left edge
+    searchRect.mLeft = balanceRect.mLeft - (mSearchIcon ? ISLAND_SEARCH_ICON : w) - HPAD;
     searchRect.mRight = searchRect.mLeft + w;
     mSearchPanel->setShape( searchRect );
 }

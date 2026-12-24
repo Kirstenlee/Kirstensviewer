@@ -53,7 +53,7 @@
      label="Clear"
      layout="topleft"
      left_pad="65"
-     name="clear_btn"
+     name="clear_btn" role="caution"
      top_delta="0"
      width="64" />
     <text

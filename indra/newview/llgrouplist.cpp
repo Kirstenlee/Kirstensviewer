@@ -568,13 +568,13 @@ void LLGroupListItem::setBold(bool bold)
 {
     // *BUG: setName() overrides the style params.
 
-    LLFontDescriptor new_desc(mGroupNameBox->getFont()->getFontDesc());
+    DXFontDescriptor new_desc(mGroupNameBox->getFont()->getFontDesc());
 
     // *NOTE dzaporozhan
-    // On Windows LLFontDX::NORMAL will not remove LLFontDX::BOLD if font
+    // On Windows DXFont::NORMAL will not remove DXFont::BOLD if font
     // is predefined as bold (SansSerifSmallBold, for example)
-    new_desc.setStyle(bold ? LLFontDX::BOLD : LLFontDX::NORMAL);
-    LLFontDX* new_font = LLFontDX::getFont(new_desc);
+    new_desc.setStyle(bold ? DXFont::BOLD : DXFont::NORMAL);
+    DXFont* new_font = DXFont::getFont(new_desc);
     mGroupNameStyle.font = new_font;
 
     // *NOTE: You cannot set the style on a text box anymore, you must

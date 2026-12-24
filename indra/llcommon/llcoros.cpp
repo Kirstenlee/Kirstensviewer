@@ -157,7 +157,6 @@ void LLCoros::cleanupSingleton()
 	// Some of the coroutines (like voice) will depend onto
 	// origin singletons, so clean coros before deleting those
 
-	printActiveCoroutines("at entry to ~LLCoros()");
 	// Other LLApp status-change listeners do things like close
 	// work queues and inject the Stop exception into pending
 	// promises, to force coroutines waiting on those things to
@@ -176,7 +175,6 @@ void LLCoros::cleanupSingleton()
 		// corutines run once
 		boost::this_fiber::yield();
 	}
-	printActiveCoroutines("after pumping");
 }
 
 std::string LLCoros::generateDistinctName(const std::string& prefix) const
@@ -251,24 +249,7 @@ void LLCoros::setStackSize(S32 stacksize)
 	mStackSize = stacksize;
 }
 
-void LLCoros::printActiveCoroutines(const std::string& when)
-{
-    LL_INFOS("LLCoros") << "Number of active coroutines " << when
-                        << ": " << CoroData::instanceCount() << LL_ENDL;
-	if (CoroData::instanceCount() > 0)
-	{
-		LL_INFOS("LLCoros") << "-------------- List of active coroutines ------------";
-		F64 time = LLTimer::getTotalSeconds();
-		for (auto& cd : CoroData::instance_snapshot())
-		{
-			F64 life_time = time - cd.mCreationTime;
-			LL_CONT << LL_NEWLINE
-				<< cd.getKey() << ' ' << cd.mStatus << " life: " << life_time;
-		}
-		LL_CONT << LL_ENDL;
-		LL_INFOS("LLCoros") << "-----------------------------------------------------" << LL_ENDL;
-	}
-}
+// [S24] printActiveCoroutines() removed: it only fed LL_INFOS, which is compiled out.
 
 std::string LLCoros::launch(const std::string& prefix, const callable_t& callable)
 {
@@ -297,7 +278,6 @@ std::string LLCoros::launch(const std::string& prefix, const callable_t& callabl
 	{
 		// Out of memory on stack allocation?
 		LLError::LLUserWarningMsg::showOutOfMemory();
-		printActiveCoroutines();
 		LL_ERRS("LLCoros") << "Bad memory allocation in LLCoros::launch(" << prefix << ")!" << LL_ENDL;
 	}
 

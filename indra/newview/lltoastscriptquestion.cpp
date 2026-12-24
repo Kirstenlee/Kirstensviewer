@@ -161,7 +161,7 @@ void LLToastScriptQuestion::createButtons()
         if ("button" == form_element["type"].asString())
         {
             LLButton::Params p;
-            const LLFontDX* font = LLFontDX::getFontSansSerif();
+            const DXFont* font = DXFont::getFontSansSerif();
             p.name(form_element["name"].asString());
             p.label(form_element["text"].asString());
             p.layout("topleft");
@@ -175,6 +175,7 @@ void LLToastScriptQuestion::createButtons()
             p.image_color(LLUIColorTable::instance().getColor("ButtonCautionImageColor"));
             p.image_color_disabled(LLUIColorTable::instance().getColor("ButtonCautionImageColor"));
 
+            p.role(std::string("caution"));     // [S24] the drawn styles ignore the image tint
             LLButton* button = LLUICtrlFactory::create<LLButton>(p);
             button->autoResize();
             getChild<LLPanel>("buttons_panel")->addChild(button);

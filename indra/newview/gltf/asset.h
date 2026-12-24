@@ -26,7 +26,7 @@
  * $/LicenseInfo$
  */
 
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "llvolumeoctree.h"
 #include "accessor.h"
 #include "primitive.h"
@@ -34,7 +34,7 @@
 #include "boost/json.hpp"
 #include "common.h"
 #include "../llviewertexture.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 
 #include "DXBuffer.h"
 
@@ -339,7 +339,7 @@ namespace LL
                 S32 mNodeIndex = INVALID_INDEX;
             };
 
-            LLPointer<LLVertexBuffer> mVertexBuffer;
+            LLPointer<DXVertexBuffer> mVertexBuffer;
             std::vector<PrimitiveData> mPrimitives;
         };
 
@@ -349,7 +349,7 @@ namespace LL
             // list of render batches
             // indexed by [material index + 1](0 is reserved for default material)
             // there should be exactly one render batch per material per variant
-            std::vector<RenderBatch> mBatches[LLHLSLShader::NUM_GLTF_VARIANTS];
+            std::vector<RenderBatch> mBatches[DXShaderProgram::NUM_GLTF_VARIANTS];
         };
 
 

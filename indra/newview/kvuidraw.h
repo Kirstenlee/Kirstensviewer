@@ -25,11 +25,16 @@
 
 #pragma once
 
-#include "DXRender2DUtils.h"
+#include "llviewercontrol.h"
+#include "DXDraw2D.h"
 #include "kvtheme.h"
+#include "kvbuttonpaint.h"
+#include "kvshape.h"
+#include "kvframe.h"
+#include "kvpalette.h"
 #include "llfloater.h"
-#include "llfontdx.h"
-#include "llrender.h"
+#include "DXFont.h"
+#include "DXRender.h"
 #include "lluicolortable.h"
 #include "v2math.h"
 #include "v4color.h"
@@ -69,7 +74,7 @@ namespace kvui
         return at;
     }
 
-    inline std::string fitText(const LLFontDX* font, const std::string& str, S32 max_w)
+    inline std::string fitText(const DXFont* font, const std::string& str, S32 max_w)
     {
         if (max_w <= 0) { return std::string(); }
         if (font->getWidth(str) <= max_w) { return str; }
@@ -101,7 +106,7 @@ namespace kvui
     }
 
     // words wrapped to a width; line breaks in the text are kept, over-long words are cut between characters
-    inline std::vector<std::string> wrapUtf8(const LLFontDX* font, const std::string& text, S32 max_w)
+    inline std::vector<std::string> wrapUtf8(const DXFont* font, const std::string& text, S32 max_w)
     {
         std::vector<std::string> lines;
         size_t start = 0;
@@ -145,17 +150,23 @@ namespace kvui
     struct TextCmd
     {
         std::string text;
-        LLFontDX* font;
+        DXFont* font;
         S32 x;
         S32 y;
         LLColor4 color;
-        LLFontDX::HAlign halign;
-        LLFontDX::VAlign valign;
+        DXFont::HAlign halign;
+        DXFont::VAlign valign;
     };
     typedef std::vector<TextCmd> TextList;
 
-    inline void addText(TextList& list, const std::string& s, LLFontDX* font, S32 x, S32 y, const LLColor4& c,
-        LLFontDX::HAlign h = LLFontDX::LEFT, LLFontDX::VAlign v = LLFontDX::TOP)
+    // [S24] a window's own "S24 ..." line, left out when its title bar already says it
+    inline std::string headTitle(const std::string& title)
+    {
+        return kvframe::mergedTitle() && title.compare(0, 4, "S24 ") == 0 ? std::string() : title;
+    }
+
+    inline void addText(TextList& list, const std::string& s, DXFont* font, S32 x, S32 y, const LLColor4& c,
+        DXFont::HAlign h = DXFont::LEFT, DXFont::VAlign v = DXFont::TOP)
     {
         TextCmd t;
         t.text = s;
@@ -203,7 +214,7 @@ namespace kvui
     inline void ribbon(const std::vector<LLVector2>& p, F32 half, const LLColor4& c)
     {
         if (p.size() < 2) { return; }
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(c.mV);
         for (size_t i = 0; i < p.size(); ++i)
         {
@@ -235,7 +246,7 @@ namespace kvui
         const F32 T = (F32)r.mTop, B = (F32)r.mBottom;
         auto col = [&](F32 y) { return mix(top, bottom, std::clamp((T - y) / std::max(1.f, T - B), 0.f, 1.f)); };
         const LLColor4 mid = col((T + B) * 0.5f);
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         for (int i = 0; i < 8; ++i)
         {
             const int j = (i + 1) % 8;
@@ -266,12 +277,15 @@ namespace kvui
         const F32 glass = base.mV[3];
         const LLColor4 top = withAlpha(mix(base, accent, 0.085f), glass);
         const LLColor4 bottom = withAlpha(mix(base, accent2, 0.065f), glass);
-        const LLColor4 middle = withAlpha(mix(base, LLColor4(0.f, 0.f, 0.f, 1.f), 0.35f), glass);
+        // [S24] the middle is pushed away from the text: darker on a dark theme, paler on a light one
+        const F32 away = kvpalette::light() ? 1.f : 0.f;
+        const LLColor4 middle = withAlpha(mix(base, LLColor4(away, away, away, 1.f), 0.35f), glass);
+        if (kvframe::ground(r, top, middle, bottom)) { return; }    // a drawn frame cuts it to its corners
         const F32 L = (F32)r.mLeft, R = (F32)r.mRight, T = (F32)r.mTop, B = (F32)r.mBottom;
         const F32 h = T - B;
         auto band = [&](F32 y0, F32 y1, const LLColor4& c0, const LLColor4& c1)
         {
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             gDX.color4fv(c0.mV); gDX.vertex2f(L, y0);
             gDX.color4fv(c0.mV); gDX.vertex2f(R, y0);
             gDX.color4fv(c1.mV); gDX.vertex2f(R, y1);
@@ -289,10 +303,31 @@ namespace kvui
     {
         F32 p[8][2];
         chamferPoints(r, c, p);
-        gDX.begin(LLRender::LINE_STRIP);
+        gDX.begin(DXRender::LINE_STRIP);
         gDX.color4fv(color.mV);
         for (int i = 0; i <= 8; ++i) { gDX.vertex2f(p[i % 8][0], p[i % 8][1]); }
         gDX.end();
+    }
+
+    // the plate of a window's own button, drawn by the shared button painter in its accent or tone. False under the
+    // Classic style, where the window keeps the plate it always had.
+    inline bool plate(const LLRect& r, const LLColor4& accent, bool enabled, bool hover, bool pressed, bool on,
+                      bool primary = false, bool solid = false, F32 alpha = 1.f)
+    {
+        const S32 style = kvbutton::style();
+        if (style == kvbutton::STYLE_CLASSIC) { return false; }
+        kvbutton::State state;
+        state.enabled = enabled;
+        state.hover = hover && enabled;
+        state.pressed = pressed;
+        state.on = on;
+        state.primary = primary;
+        state.solid = solid;
+        state.accent = accent;
+        state.accent.mV[3] = 1.f;
+        state.alpha = alpha;
+        kvbutton::paint(r, style, state);
+        return true;
     }
 
     // the DISP colour schemes of the KV windows: a pair of accent colours each. Auto follows the active skin's emphasis
@@ -326,11 +361,29 @@ namespace kvui
         }
     }
 
+    // [S24] each window keeps its own DISP colourway in KVWindowThemes, keyed by the name of the
+    // outermost floater holding the view, so embedded and docked parts follow their window. Chat
+    // tabs keep the Conversations colourway when torn off. No entry means Auto.
+    inline std::string themeWindow(const LLView* view) { return kvframe::windowKey(view); }
+
+    inline S32 windowTheme(const LLView* view)
+    {
+        const LLSD chosen = gSavedSettings.getLLSD("KVWindowThemes");
+        return std::clamp((S32)chosen[themeWindow(view)].asInteger(), 0, kThemeCount - 1);
+    }
+
+    inline void nextWindowTheme(const LLView* view)
+    {
+        LLSD chosen = gSavedSettings.getLLSD("KVWindowThemes");
+        chosen[themeWindow(view)] = (windowTheme(view) + 1) % kThemeCount;
+        gSavedSettings.setLLSD("KVWindowThemes", chosen);
+    }
+
     // a filled disc, for slider knobs and curve points
     inline void fillCircle(F32 cx, F32 cy, F32 radius, const LLColor4& color, int segments = 14)
     {
         const int kSegments = segments;
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(color.mV);
         for (int i = 0; i < kSegments; ++i)
         {
@@ -343,24 +396,53 @@ namespace kvui
         gDX.end();
     }
 
-    // an on/off switch whose right edge is at 'right' and whose middle is at 'midY': an opaque track with a rim, so no
-    // translucent edges overlap, and a round knob
-    inline void drawSwitch(S32 right, S32 midY, bool on, const LLColor4& glass, const LLColor4& accent)
+    // [S24] a small control in the window's own colours; flat rectangle if the shape shader is missing
+    inline void drawPiece(const LLRect& r, kvshape::EPlate plate, const LLColor4& fill, const LLColor4& rim,
+                          F32 alpha = 1.f, kvshape::EGlyph glyph = kvshape::GLYPH_NONE, const LLColor4& ink = LLColor4(0.f, 0.f, 0.f, 0.f))
     {
-        const LLColor4 white(1.f, 1.f, 1.f, 1.f);
+        kvshape::Shape shape;
+        shape.plate = plate;
+        shape.fill = fill;
+        shape.rim = rim;
+        shape.ink = ink;
+        shape.glyph = glyph;
+        shape.alpha = alpha;
+        shape.always = true;
+        if (!kvshape::draw(r, shape)) { dx_rect_2d(r, withAlpha(fill, fill.mV[3] * alpha), true); }
+    }
+
+    // an on/off switch whose right edge is at 'right' and whose middle is at 'midY'
+    inline void drawSwitch(S32 right, S32 midY, bool on, const LLColor4& glass, const LLColor4& accent, bool enabled = true)
+    {
+        const LLColor4 white = kvpalette::veil(1.f);     // [S24] ink on a light theme
         const S32 L = right - 34;
-        const S32 r = 8;
-        const LLColor4 track = on ? mix(glass, accent, 0.80f) : mix(glass, white, 0.17f);
-        const LLColor4 rim = on ? mix(track, white, 0.35f) : mix(track, white, 0.22f);
-        fillCircle((F32)L + r, (F32)midY, (F32)r + 1.f, rim, 32);
-        fillCircle((F32)right - r, (F32)midY, (F32)r + 1.f, rim, 32);
-        dx_rect_2d(LLRect(L + r, midY + r + 1, right - r, midY - r - 1), rim, true);
-        fillCircle((F32)L + r, (F32)midY, (F32)r, track, 32);
-        fillCircle((F32)right - r, (F32)midY, (F32)r, track, 32);
-        dx_rect_2d(LLRect(L + r, midY + r, right - r, midY - r), track, true);
-        const F32 kx = on ? (F32)right - r : (F32)L + r;
-        fillCircle(kx, (F32)midY - 0.5f, 6.6f, LLColor4(0.f, 0.f, 0.f, 0.35f), 32);
-        fillCircle(kx, (F32)midY, 5.8f, on ? white : LLColor4(0.80f, 0.85f, 0.92f, 1.f), 32);
+        const LLColor4 track = enabled ? (on ? mix(glass, accent, 0.80f) : mix(glass, white, 0.17f))
+                                       : (on ? mix(glass, accent, 0.32f) : mix(glass, white, 0.08f));
+        const LLColor4 knob = !enabled ? LLColor4(0.55f, 0.6f, 0.68f, 1.f) : on ? white : LLColor4(0.80f, 0.85f, 0.92f, 1.f);
+        drawPiece(LLRect(L - 1, midY + 9, right + 1, midY - 9), kvshape::PLATE_TRACK, track, mix(track, white, on ? 0.35f : 0.22f));
+        const S32 kx = on ? right - 8 : L + 8;
+        drawPiece(LLRect(kx - 6, midY + 6, kx + 6, midY - 6), kvshape::PLATE_KNOB, knob, LLColor4(0.f, 0.f, 0.f, enabled ? 0.35f : 0.2f));
+    }
+
+    // a slider's knob: round in a square rect, a pill in a wide one
+    inline void sliderKnob(const LLRect& r, const LLColor4& accent, bool enabled = true, bool lit = false, F32 alpha = 1.f)
+    {
+        const LLColor4 face = !enabled ? LLColor4(0.55f, 0.6f, 0.68f, 1.f) : lit ? LLColor4(1.f, 1.f, 1.f, 1.f) : LLColor4(0.88f, 0.91f, 0.96f, 1.f);
+        drawPiece(r, kvshape::PLATE_KNOB, face, withAlpha(accent, enabled ? 1.f : 0.45f), alpha);
+    }
+
+    inline void scrollThumb(const LLRect& r, const LLColor4& accent, bool hot)
+    {
+        drawPiece(r, kvshape::PLATE_THUMB, withAlpha(accent, hot ? 0.8f : 0.45f), LLColor4(0.f, 0.f, 0.f, 0.f));
+    }
+
+    // a check box; mixed shows a dash (the selection differs)
+    inline void tickBox(const LLRect& r, bool on, bool mixed, bool enabled, const LLColor4& accent, const LLColor4& rim, const LLColor4& ink)
+    {
+        const bool filled = on && !mixed;
+        const LLColor4 fill = filled ? withAlpha(accent, enabled ? 1.f : 0.35f) : LLColor4(0.f, 0.f, 0.f, 0.45f);
+        drawPiece(r, kvshape::PLATE_BOX, fill, rim, 1.f, mixed ? kvshape::GLYPH_DASH : on ? kvshape::GLYPH_TICK : kvshape::GLYPH_NONE,
+                  mixed ? (enabled ? accent : rim) : ink);
     }
 
     // ---- text with web addresses, shared by the windows that show descriptions ----
@@ -392,7 +474,7 @@ namespace kvui
     }
 
     // words wrap at the width, a word that is wider than a line is broken where it fits
-    inline LinkLayout layoutLinked(LLFontDX* font, const std::string& text, S32 max_w)
+    inline LinkLayout layoutLinked(DXFont* font, const std::string& text, S32 max_w)
     {
         LinkLayout out;
         const S32 space_w = font->getWidth(" ");

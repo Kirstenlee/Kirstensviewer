@@ -3251,3 +3251,338 @@ No reply from the server. Check your groups first.		Intet svar fra serveren. Tje
 RESIDENTS IN WORLD		BEBOERE I VERDENEN
 L$ PER US$		L$ PR. US$
 SIGN-UPS		TILMELDINGER
+Sky 2		Himmel 2
+Sky 3		Himmel 3
+Sky 4		Himmel 4
+Sun height		Solhøjde
+Sun direction		Solretning
+Moon height		Månehøjde
+Moon direction		Måneretning
+HDR ambiance		HDR-omgivelseslys
+Haze horizon		Dishorisont
+Haze density		Distæthed
+Moisture		Fugtighed
+Droplet radius		Dråberadius
+Ice level		Isniveau
+Density multiplier		Tæthedsfaktor
+Distance multiplier		Afstandsfaktor
+Max altitude		Maks. højde
+Coverage		Dækning
+Variance		Variation
+Scroll X		Rul X
+Scroll Y		Rul Y
+Density X		Tæthed X
+Density Y		Tæthed Y
+Density depth		Tæthedsdybde
+Detail X		Detalje X
+Detail Y		Detalje Y
+Detail depth		Detaljedybde
+Sun size		Solens størrelse
+Moon size		Månens størrelse
+Moon brightness		Månens lysstyrke
+Glow size		Glødstørrelse
+Glow focus		Glødfokus
+Fog density		Tågetæthed
+Underwater modifier		Faktor under vand
+Large waves X		Store bølger X
+Large waves Y		Store bølger Y
+Small waves X		Små bølger X
+Small waves Y		Små bølger Y
+Wavelet scale X		Wavelet-skala X
+Wavelet scale Y		Wavelet-skala Y
+Wavelet scale Z		Wavelet-skala Z
+Fresnel scale		Fresnel-skala
+Fresnel offset		Fresnel-forskydning
+Refraction above		Brydning over
+Refraction below		Brydning under
+Blur		Sløring
+What you see now		Det du ser nu
+That item could not be loaded.		Det element kunne ikke indlæses.
+That file is not an environment, or it is damaged.		Den fil er ikke et miljø, eller den er beskadiget.
+That file could not be converted.		Den fil kunne ikke konverteres.
+Move [NAME] to the trash?		Flyt [NAME] til papirkurven?
+Remove [NAME] from your files?		Fjern [NAME] fra dine filer?
+Exported.		Eksporteret.
+The file could not be written.		Filen kunne ikke skrives.
+New sky		Ny himmel
+New water		Nyt vand
+New day cycle		Ny dagscyklus
+[NAME] is now your lighting.		[NAME] er nu din belysning.
+Saved [NAME].		[NAME] gemt.
+My lighting		Min belysning
+The item could not be saved.		Elementet kunne ikke gemmes.
+The parcel could not be identified.		Parcellen kunne ikke identificeres.
+the whole region		hele regionen
+the parcel it came from		den parcel, den kom fra
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		Anvend [NAME] på [WHERE]? Du bliver også skiftet tilbage til det delte miljø.
+Sent to the land.		Sendt til jorden.
+That track is full.		Det spor er fyldt.
+Water and ground need at least one frame.		Vand og jorden kræver mindst ét keyframe.
+That track is empty.		Det spor er tomt.
+Track copied.		Spor kopieret.
+Water goes on the water track, skies on the others.		Vand skal på vandsporet, himle på de andre.
+This day cycle cannot be changed.		Denne dagscyklus kan ikke ændres.
+Drag a sky, water or day onto a track.		Træk en himmel, et vand eller en dag til et spor.
+That file could not be read.		Den fil kunne ikke læses.
+Only items you may copy and pass on can go into a day cycle here.		Kun elementer, du må kopiere og give videre, kan lægges i en dagscyklus her.
+ENVIRONMENT		MILJØ
+QUICK		HURTIG
+KEEP AFTER RELOG		BEHOLD EFTER NYT LOGIN
+A restriction is stopping environment changes.		En begrænsning forhindrer ændringer af miljøet.
+PRESETS		PRESETS
+FILES		FILER
+SKY		HIMMEL
+HIDE LIBRARY		SKJUL BIBLIOTEK
+MADE BY ME		LAVET AF MIG
+IMPORT		IMPORTÉR
+EXPORT		EKSPORTÉR
+RENAME		OMDØB
+between frames		mellem keyframes
+unsaved		ikke gemt
+BEACON		PEJLELYS
+Sun position		Solens position
+Moon position		Månens position
+ADD FRAME		TILFØJ KEYFRAME
+DELETE FRAME		SLET KEYFRAME
+CLEAR		RYD
+Sunlight		Sollys
+Cloud		Skyer
+Fog colour		Tågefarve
+LIGHT		LYS
+ATMOSPHERE		ATMOSFÆRE
+CLOUDS		SKYER
+SUN & MOON		SOL & MÅNE
+Blue horizon		Blå horisont
+Blue density		Blå tæthed
+Cloud colour		Skyfarve
+Cloud image		Skybillede
+Sun image		Solbillede
+Moon image		Månebillede
+FOG		TÅGE
+WAVES		BØLGER
+SURFACE		OVERFLADE
+Normal map		Normalmap
+BACK TO SHARED		TILBAGE TIL DELT
+COMPARE		SAMMENLIGN
+APPLY TO		ANVEND PÅ
+ME		MIG
+PARCEL		PARCEL
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		Du må ikke kopiere den, så den kan ikke gemmes. Start fra en af dine egne for at beholde ændringer.
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		Klik på et keyframe for at redigere det. Træk en himmel, et vand eller en dag fra biblioteket til et spor.
+Previewing only. Nothing is applied until you say so.		Kun forhåndsvisning. Intet anvendes, før du siger til.
+This is your own lighting now.		Dette er nu din egen belysning.
+Nothing changes until you touch a control.		Intet ændres, før du rører en kontrol.
+Save or revert first: Quick mode works on what you see.		Gem eller tilbagefør først: Hurtig tilstand arbejder med det, du ser.
+Save or revert first.		Gem eller tilbagefør først.
+Pill		Pille
+Soft		Blød
+Classic		Klassisk
+S24 Glass		S24 Glas
+Starship		Rumskib
+Cyber		Cyber
+Living centre		Levende midte
+Clusters		Klynger
+Button style		Knapstil
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		Formen på almindelige knapper, farvet af S24-temaet. Klassisk beholder skinnets eget udseende.
+Right-click menu		Højrekliksmenu
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		Ringe af segmenter omkring markøren i tre udgaver eller den klassiske liste. Skriv, mens en ring er åben, for at finde en handling.
+Menu transparency		Menugennemsigtighed
+Higher values show more of the world through ring and list menus.		Højere værdier viser mere af verden gennem ring- og listemenuer.
+Top of screen		Toppen af skærmen
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		Menuer og kontroller som svævende øer med verden bagved og placeringen på en pille, eller den klassiske faste bjælke. En dokket navigationslinje bringer den klassiske bjælke tilbage.
+512 px and up		512 px og op
+1024 px and up		1024 px og op
+2048 px and up		2048 px og op
+Click through transparent areas		Klik gennem gennemsigtige områder
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		Klik, hover og sid går gennem de gennemsigtige dele af en tekstur til det, der er bagved. Til som standard.
+Automatic alpha masks		Automatiske alfamasker
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		Tegner udskårne teksturer som løv og hegn med skarpe kanter, hvilket sorteres bedre end blending. Rigged mesh påvirkes aldrig. Til som standard.
+Masks on HUDs and fullbright		Masker på HUD og fullbright
+The same automatic masking for HUD attachments and fullbright faces. On by default.		Samme automatiske maskering for HUD-vedhæftninger og fullbright-flader. Til som standard.
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		Hvor langt bag en flade en stråle må ende og stadig tælle som træffer. Højere lukker huller, men kan tvære kanter ud; 0 accepterer kun nøjagtige krydsninger.
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Refleksioner får fuld styrke ved denne glans (aldrig under 0.70) og tones ud over de 0.15 glans derunder. Lavere = flere flader får ægte screen space-refleksioner, men det trækker langt mere almindelig (ikke spejlende) geometri med ind og koster mere GPU-tid. Adskilt fra refleksionssondens port på fanen Materialer, som påvirker sonder, ikke SSR.
+Skips reflection rays that start closer to the camera than this distance, in metres.		Springer refleksionsstråler over, der starter tættere på kameraet end denne afstand i meter.
+SSR Reach		SSR-rækkevidde
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		Hvor langt en refleksionsstråle kan nå, i meter. Derudover vises refleksionssonden i stedet.
+SSR Reach Fade		SSR-udtoning af rækkevidde
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		Hvor brat en refleksion toner ud nær rækkeviddegrænsen. Højere holder den fast længere og falder derefter hurtigere.
+SSR Thickness		SSR-tykkelse
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		Hvor meget en strakt eller skrå flade stadig må tælle som træffer. Højere lukker huller på skrå flader; for højt tværer kanter ud.
+SSR Roughness Blur		SSR-sløring efter ruhed
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		Hvor meget ru flader slører deres refleksion. 0 holder alle refleksioner skarpe.
+SSR Edge Hold		SSR-kanthold
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		Højere holder refleksioner fulde tættere på skærmkanten; lavere toner dem ud tidligere.
+SSR Grazing Hold		SSR-hold ved flade vinkler
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		Højere holder refleksioner fulde ved flade vinkler; lavere toner dem ud tidligere.
+SSR March Blend		SSR-marchovergang
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		Marchtrin, hvor refleksionstræffere begynder at tone ud. Træffere før det forbliver fulde; træffere efter det forsvinder. 128 toner aldrig ud.
+SSR March Softness		SSR-marchblødhed
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		Bredden af udtoningen omkring trinnet for SSR-marchovergang, i marchtrin. 0 er et hårdt snit; højere er en gradvis overgang.
+SSR Dissolve Start		SSR-opløsning start
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		Marchtrin, hvor opløsningen med afstanden begynder. Før det forbliver refleksioner skarpe og præcise.
+SSR Dissolve Range		SSR-opløsning område
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		Antal marchtrin, hvor opløsningen efter starten går fra ingenting til fuld styrke. Større er mere gradvist.
+SSR Dissolve Gap Fill		SSR-opløsning hulfyld
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		Hvor meget længere bag strålen en jævnt sammenhængende flade stadig accepteres, efterhånden som opløsningen tager til, så huller på flade og strejfende flader lukkes. 0 er fra.
+SSR Dissolve Blur		SSR-opløsning sløring
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		Hvor meget mere slørede fjerne refleksioner bliver, efterhånden som opløsningen tager til, så resten læses som en blød antydning af formen. 0 er fra.
+SSR Neighbour Fill		SSR-nabofyld
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		Når en refleksionsstråle rammer forbi efter at være passeret bag en plan flade, spørges en nabopixel på fladen så mange pixel væk, hvad den rammer, og strålen prøves igen. Udfylder stribede huller; 0 er fra.
+SSR Brightness		SSR-lysstyrke
+Brightness boost on screen-space reflection hits.		Ekstra lysstyrke på træffere i screen space-refleksioner.
+SSR Saturation		SSR-mætning
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		Farvemætning af refleksionstræffere. 1 lader farven være uændret før lysstyrkeforøgelsen.
+SSR Highlight Pop		SSR-højlys
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		Ekstra løft af stærke lyskilder (lamper, skærme, vinduer) i refleksioner.
+Grass Height Offset (m)		Græshøjde-forskydning (m)
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		Hæver eller sænker alt græs i forhold til jorden. En lille negativ værdi lukker hullet under stråene. Kun du ser ændringen.
+Decode textures on the GPU		Afkod teksturer på GPU'en
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		EKSPERIMENTEL: afkoder JPEG 2000-teksturer på 512x512 og større på GPU'en (OpenCL) i stedet for CPU'en, hvilket frigør CPU-kerner, mens teksturer indlæses. Falder tilbage til CPU'en ved ethvert problem. Virker med det samme.
+Smallest texture on the GPU		Mindste tekstur på GPU'en
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		Teksturer på mindst denne størrelse (bredde x højde) afkodes på GPU'en; mindre bliver på CPU'en, hvor de er lige så hurtige. 1024 er balancepunktet.
+GPU decodes at once		GPU-afkodninger ad gangen
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		Hvor mange teksturer GPU'en afkoder samtidig. En stor tekstur, der ankommer, mens GPU'en er fyldt, afkodes på CPU'en, så et lavere tal læner sig mod CPU'en og et højere mod GPU'en. 2 holder GPU'en beskæftiget.
+Picking		Udpegning
+Automatic Masking		Automatisk maskering
+Reach and Shape		Rækkevidde og form
+Grass		Græs
+GPU Texture Decode		GPU-teksturafkodning
+NOW PLAYING		AFSPILLES NU
+parcel		parcel
+in use		i brug
+avatar		avatar
+outside		udenfor
+this parcel		denne parcel
+Start		Start
+Play		Afspil
+NEARBY MEDIA		MEDIER I NÆRHEDEN
+Stop all		Stop alle
+Start all		Start alle
+Less		Mindre
+This parcel		Denne parcel
+Outside		Udenfor
+No media nearby		Ingen medier i nærheden
+Sound and media preferences		Indstillinger for lyd og medier
+CAMERA VIEWS		KAMERAVINKLER
+GRAPHICS PRESETS		GRAFIKPRESETS
+Click to mute or unmute		Klik for at slå lyden fra eller til
+off		fra
+VOLUME		LYDSTYRKE
+Master		Hovedlydstyrke
+Gesture sounds		Bevægelseslyde
+Click a name to mute it.		Klik på et navn for at slå det fra.
+Glass Slate		Glasplade
+Cut Deck		Skåret dæk
+Frameless		Rammeløs
+As the design has it		Som i designet
+Square		Firkantet
+Rounded		Afrundet
+Chamfer		Affaset
+Hairline		Hårfin linje
+Gradient		Farveforløb
+Top line		Toplinje
+Outline		Kontur
+Glow		Glød
+Line and shadow		Linje og skygge
+Separate		Separat
+Merged		Sammenflettet
+Strip		Stribe
+Plain		Enkel
+Follow opacity settings		Følg opacitetsindstillinger
+Solid		Dækkende
+Light glass		Let glas
+Clear glass		Klart glas
+A ready-made look: colours, window shapes and effects together.		Et færdigt udseende: farver, vinduesformer og effekter samlet.
+Open Theme Studio		Åbn Temastudio
+Hue		Farvetone
+Lightness		Lyshed
+Themes		Temaer
+All colours		Alle farver
+Shape		Form
+Changes show at once. Closing without Keep puts the old look back.		Ændringer vises med det samme. Lukker du uden Behold, vender det gamle udseende tilbage.
+Keep		Behold
+Text		Tekst
+Dim text		Dæmpet tekst
+Muted text		Svag tekst
+Warning		Advarsel
+Error		Fejl
+Text on accent		Tekst på accent
+Faint washes		Svage toninger
+Dark		Mørk
+Base colours		Grundfarver
+Text and signal colours		Tekst- og signalfarver
+The accents are following Windows.		Accentfarverne følger Windows.
+The ground is adjusted so that text stays readable.		Baggrunden justeres, så teksten forbliver læselig.
+Sample window		Eksempelvindue
+Ordinary text		Almindelig tekst
+Dim text, for details		Dæmpet tekst, til detaljer
+Muted text, for hints		Svag tekst, til tips
+A highlighted row		En fremhævet række
+Effect		Effekt
+The skin's accent colour.		Skinnets accentfarve.
+Many names follow this one, so a change here spreads widely.		Mange navne følger dette, så en ændring her slår bredt igennem.
+Follows		Følger
+Set by this theme		Angivet af dette tema
+Not set by this theme		Ikke angivet af dette tema
+Flash		Blink
+Followed by [COUNT]		Følges af [COUNT]
+Chat colours		Chatfarver
+Elements		Elementer
+[COUNT] colours		[COUNT] farver
+Every window follows the theme.		Alle vinduer følger temaet.
+Frame and colour		Ramme og farve
+Frame		Ramme
+Colour		Farve
+Window design		Vinduesdesign
+Corners		Hjørner
+Drop shadow		Slagskygge
+Focus highlight		Fokusmarkering
+Title bar		Titellinje
+Title strip		Titelstribe
+See-through		Gennemsigtighed
+Frosted blur		Matglassløring
+Reset every window to the default		Nulstil alle vinduer til standard
+Buttons, menus and bars		Knapper, menuer og bjælker
+Top bar		Topbjælke
+Docked bar		Fastgjort bjælke
+Floating glass bar		Svævende glasbjælke
+Left toolbar		Venstre værktøjslinje
+Right toolbar		Højre værktøjslinje
+Bottom toolbar		Nederste værktøjslinje
+Window fade-in		Indtoning af vinduer
+Windows fade in		Vinduer tones ind
+Fade-in time		Indtoningstid
+Interface tone		Brugerfladens tone
+Windows and panels		Vinduer og paneler
+Menu bar and pie menu		Menulinje og cirkelmenu
+Buttons and icons		Knapper og ikoner
+Text, chat and tooltips		Tekst, chat og værktøjstip
+Inventory		Beholdning
+Map and world overlays		Kort- og verdensoverlejringer
+Script editor		Script-editor
+Everything else		Alt andet
+Windows with their own look		Vinduer med eget udseende
+Imported [NAME].		[NAME] importeret.
+Theme exported.		Temaet er eksporteret.
+The theme could not be exported.		Temaet kunne ikke eksporteres.
+Built-in		Indbygget
+Yours		Dine
+No themes were found.		Der blev ikke fundet nogen temaer.
+Applied [NAME].		[NAME] anvendt.
+Save as my theme		Gem som mit tema
+All colours (for editing by hand)		Alle farver (til redigering i hånden)
+Import theme file		Importér temafil
+My theme		Mit tema
+Export theme file		Eksportér temafil
+Click again to delete		Klik igen for at slette
+Delete my theme		Slet mit tema
+Delete [NAME]? Click again to confirm.		Slet [NAME]? Klik igen for at bekræfte.
+Deleted [NAME].		[NAME] slettet.
+The theme could not be deleted.		Temaet kunne ikke slettes.
+Colours, window design, chat colours and picture effects are all set there.		Farver, vinduesdesign, chatfarver og billedeffekter indstilles alle dér.
+Light theme		Lyst tema
+Dark theme		Mørkt tema
+Hard edge		Hård kant
+Apply		Anvend
+Applied. Closing now keeps this look.		Anvendt. Udseendet bevares nu, når du lukker.
+Changes show at once. Closing without Apply puts the old look back.		Ændringer vises med det samme. Lukker du uden at trykke Anvend, kommer det gamle udseende tilbage.

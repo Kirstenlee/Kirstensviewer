@@ -128,7 +128,6 @@ void LLQueuedThread::shutdown()
 	{
         LL_WARNS() << "~LLQueuedThread() called with active requests!" << LL_ENDL;
         ms_sleep(100); // last chance for request to finish
-        printQueueStats();
 	}
 
     mRequestQueue.close();
@@ -157,15 +156,23 @@ size_t LLQueuedThread::updateQueue(F32 max_time_ms)
 	if (mThreaded)
 	{
         // schedule a call to threadedUpdate for every call to updateQueue, for threads that use it
-        if (wantsThreadedUpdate() && !isQuitting())
+        // [S24] one waiting update is enough: callers that loop on update() otherwise fill the queue,
+        // and a worker re-posting a retry to its own full queue then blocks for ever
+        if (wantsThreadedUpdate() && !isQuitting() && !mUpdateQueued.exchange(true))
         {
-            mRequestQueue.post([=, this]()
+            const bool posted = mRequestQueue.post([=, this]()
                 {
+                    // cleared first, so a call made during the update queues another one
+                    mUpdateQueued = false;
                     mIdleThread = false;
                     threadedUpdate();
                     mIdleThread = true;
                 }
             );
+            if (!posted)
+            {
+                mUpdateQueued = false;
+            }
         }
 
 		if(getPending() > 0)
@@ -247,18 +254,7 @@ void LLQueuedThread::waitOnPending(F32 max_time_sec)
 }
 
 // MAIN thread
-void LLQueuedThread::printQueueStats()
-{
-    auto size = mRequestQueue.size();
-	if (size > 0)
-	{
-		LL_INFOS() << llformat("Pending Requests:%d ", mRequestQueue.size()) << LL_ENDL;
-	}
-	else
-	{
-		LL_INFOS() << "Queued Thread Idle" << LL_ENDL;
-	}
-}
+// [S24] printQueueStats() removed: it only fed LL_INFOS, which is compiled out.
 
 // MAIN thread
 LLQueuedThread::handle_t LLQueuedThread::generateHandle()

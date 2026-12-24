@@ -93,7 +93,7 @@ protected:
 
     void sendChat( EChatType type );
     void onChatBoxCommit();
-    void onChatFontChange(LLFontDX* fontp);
+    void onChatFontChange(DXFont* fontp);
 
     /*virtual*/ void onTearOffClicked();
     /*virtual*/ void onClickCloseBtn(bool app_qutting = false);

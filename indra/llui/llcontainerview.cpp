@@ -25,12 +25,12 @@
  */
 
 #include "linden_common.h"
+#include "kvpalette.h"
 
 #include "llcontainerview.h"
 
 #include "llerror.h"
-#include "llfontdx.h"
-#include "llgl.h"
+#include "DXFont.h"
 #include "llui.h"
 #include "llstring.h"
 #include "llscrollcontainer.h"
@@ -112,7 +112,7 @@ bool LLContainerView::handleMouseUp(S32 x, S32 y, MASK mask)
 void LLContainerView::draw()
 {
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         // S24 UI: Slightly darker background (0.3 vs 0.25) for better contrast and text readability
         dx_rect_2d(0, getRect().getHeight(), getRect().getWidth(), 0, LLColor4(0.f, 0.f, 0.f, 0.3f));
@@ -121,8 +121,8 @@ void LLContainerView::draw()
     // Draw the label
     if (mShowLabel)
     {
-        LLFontDX::getFontMonospace()->render(
-            mLabel, 0, 2.f, (F32)(getRect().getHeight() - 2), LLColor4(1,1,1,1), LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->render(
+            mLabel, 0, 2.f, (F32)(getRect().getHeight() - 2), kvpalette::veil(1.f), DXFont::LEFT, DXFont::TOP);
     }
 
     LLView::draw();

@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "lldrawable.h"
+#include "DXDevice.h"
 
  // library includes
 #include "material_codes.h"
@@ -48,7 +49,6 @@
 #include "llvovolume.h"
 #include "llvosurfacepatch.h" // for debugging
 #include "llworld.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "llviewerobjectlist.h"
@@ -166,7 +166,7 @@ void LLDrawable::initClass()
 
 void LLDrawable::destroy()
 {
-	if (gDebugGL)
+	if (DXDevice::sDebugDX)
 	{
 		DXPipeline::checkReferences(gPipeline, this);
 	}

@@ -61,7 +61,7 @@
      label="Upload (L$[AMOUNT])"
      layout="topleft"
      left="35"
-     name="ok_btn"
+     name="ok_btn" role="caution"
      top_pad="15"
      width="150" />
     <button

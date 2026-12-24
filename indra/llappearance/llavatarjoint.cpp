@@ -29,10 +29,8 @@
 //-----------------------------------------------------------------------------
 #include "llavatarjoint.h"
 
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llmath.h"
-#include "llglheaders.h"
 #include "llavatarappearance.h"
 
 const F32 DEFAULT_AVATAR_JOINT_LOD = 0.0f;
@@ -198,14 +196,7 @@ bool LLAvatarJoint::updateLOD(F32 pixel_area, bool activate)
     return lod_changed;
 }
 
-void LLAvatarJoint::dump()
-{
-    for (LLJoint* child : mChildren)
-    {
-        LLAvatarJoint* joint = static_cast<LLAvatarJoint*>(child);
-        joint->dump();
-    }
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 
 void LLAvatarJoint::setMeshesToChildren()
@@ -253,7 +244,7 @@ void LLAvatarJointCollisionVolume::renderCollision()
 
     gDX.diffuseColor3f( 0.f, 0.f, 1.f );
 
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
 
     LLVector3 v[] =
     {

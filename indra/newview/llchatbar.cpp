@@ -28,7 +28,7 @@
 
 #include "llchatbar.h"
 
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llrect.h"
 #include "llerror.h"
 #include "llparcel.h"

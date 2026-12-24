@@ -212,7 +212,7 @@ bool LLToolPlacer::addObject( LLPCode pcode, S32 x, S32 y, U8 use_physics )
     case LL_PCODE_LEGACY_GRASS:
         //  Randomize size of grass patch
         scale.setVec(10.f + ll_frand(20.f), 10.f + ll_frand(20.f),  1.f + ll_frand(2.f));
-        state = rand() % LLVOGrass::sMaxGrassSpecies;
+        state = LLVOGrass::sMaxGrassSpecies > 0 ? rand() % LLVOGrass::sMaxGrassSpecies : 0;
         break;
 
 

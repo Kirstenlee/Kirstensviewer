@@ -28,14 +28,13 @@
 
 #include "llhudtext.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llagent.h"
 #include "llviewercontrol.h"
 #include "llcriticaldamp.h"
 #include "lldrawable.h"
-#include "llfontdx.h"
-#include "llglheaders.h"
+#include "DXFont.h"
 #include "llhudrender.h"
 #include "llui.h"
 #include "llviewercamera.h"
@@ -46,7 +45,7 @@
 #include "llviewerwindow.h"
 #include "llstatusbar.h"
 #include "llmenugl.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include <boost/tokenizer.hpp>
 
 const F32 HORIZONTAL_PADDING = 15.f;
@@ -72,8 +71,8 @@ LLHUDText::LLHUDText(const U8 type) :
 //          mVisibleOffScreen(false),
             mWidth(0.f),
             mHeight(0.f),
-            mFontp(LLFontDX::getFontSansSerifSmall()),
-            mBoldFontp(LLFontDX::getFontSansSerifBold()),
+            mFontp(DXFont::getFontSansSerifSmall()),
+            mBoldFontp(DXFont::getFontSansSerifBold()),
             mMass(1.f),
             mMaxLines(10),
             mOffsetY(0),
@@ -105,7 +104,6 @@ void LLHUDText::render()
     if (!mOnHUDAttachment && sDisplayText)
     {
         DXDepthTest gls_depth(true, false);
-        //DXStateDisable gls_stencil(GL_STENCIL_TEST);
         renderText();
     }
 }
@@ -129,7 +127,7 @@ void LLHUDText::renderText()
         }
     }
 
-    gDX.getTexUnit(0)->enable(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->enable(DXTexUnit::TT_TEXTURE);
 
     DXState gls_blend(DX_BLEND, true);
 
@@ -182,7 +180,7 @@ void LLHUDText::renderText()
     if (mOnHUDAttachment)
     {
         x_pixel_vec = LLVector3::y_axis / (F32)gViewerWindow->getWorldViewWidthRaw();
-        y_pixel_vec = LLVector3::z_axis / (F32)gViewerWindow->getWorldViewHeightRaw();
+        y_pixel_vec = LLVector3::z_axis / (F32)gViewerWindow->getHUDViewHeightRaw();
     }
     else
     {
@@ -223,11 +221,11 @@ void LLHUDText::renderText()
         for (std::vector<LLHUDTextSegment>::iterator segment_iter = mTextSegments.begin() + start_segment;
              segment_iter != mTextSegments.end(); ++segment_iter )
         {
-            const LLFontDX* fontp = segment_iter->mFont;
+            const DXFont* fontp = segment_iter->mFont;
             y_offset -= fontp->getLineHeight() - 1; // correction factor to match legacy font metrics
 
             U8 style = segment_iter->mStyle;
-            LLFontDX::ShadowType shadow = LLFontDX::DROP_SHADOW;
+            DXFont::ShadowType shadow = DXFont::DROP_SHADOW;
 
             F32 x_offset;
             if (mTextAlignment== ALIGN_TEXT_CENTER)
@@ -265,8 +263,8 @@ void LLHUDText::clearString()
 
 void LLHUDText::addLine(const std::string& text_utf8,
     const LLColor4& color,
-    const LLFontDX::StyleFlags style,
-    const LLFontDX* font)
+    const DXFont::StyleFlags style,
+    const DXFont* font)
 {
     LLWString wline = utf8str_to_wstring(text_utf8);
     if (!wline.empty())
@@ -309,7 +307,7 @@ void LLHUDText::addLine(const std::string& text_utf8,
                 S32 segment_length = font->maxDrawableChars(line.substr(line_length).c_str(),
                     max_pixels,
                     static_cast<S32>(line.length()),
-                    LLFontDX::WORD_BOUNDARY_IF_POSSIBLE);
+                    DXFont::WORD_BOUNDARY_IF_POSSIBLE);
 
                 LLHUDTextSegment segment(line.substr(line_length, segment_length),
                     style,
@@ -328,7 +326,7 @@ void LLHUDText::setZCompare(const bool zcompare)
     mZCompare = zcompare;
 }
 
-void LLHUDText::setFont(const LLFontDX* font)
+void LLHUDText::setFont(const DXFont* font)
 {
     mFontp = font;
 }
@@ -503,7 +501,7 @@ LLVector2 LLHUDText::updateScreenPos(LLVector2 &offset)
     {
         screen_center.mV[VY] = llclamp((F32)screen_pos_vec.mV[VY],
             (F32)bottom,
-            (F32)world_rect.mTop - mHeight);
+            (F32)(world_rect.mTop - gViewerWindow->getWorldTopInsetScaled()) - mHeight);
         mSoftScreenRect.setLeftTopAndSize(screen_center.mV[VX] - (mWidth + BUFFER_SIZE) * 0.5f,
             screen_center.mV[VY] + (mHeight + BUFFER_SIZE), mWidth + BUFFER_SIZE, mHeight + BUFFER_SIZE);
     }
@@ -511,7 +509,7 @@ LLVector2 LLHUDText::updateScreenPos(LLVector2 &offset)
     {
         screen_center.mV[VY] = llclamp((F32)screen_pos_vec.mV[VY],
             (F32)bottom + mHeight * 0.5f,
-            (F32)world_rect.mTop - mHeight * 0.5f);
+            (F32)(world_rect.mTop - gViewerWindow->getWorldTopInsetScaled()) - mHeight * 0.5f);
         mSoftScreenRect.setCenterAndSize(screen_center.mV[VX], screen_center.mV[VY], mWidth + BUFFER_SIZE, mHeight + BUFFER_SIZE);
     }
 
@@ -533,7 +531,7 @@ void LLHUDText::updateSize()
     std::vector<LLHUDTextSegment>::iterator iter = mTextSegments.begin() + start_segment;
     while (iter != mTextSegments.end())
     {
-        const LLFontDX* fontp = iter->mFont;
+        const DXFont* fontp = iter->mFont;
         height += fontp->getLineHeight() - 1; // correction factor to match legacy font metrics
         width = llmax(width, llmin(iter->getWidth(fontp), HUD_TEXT_MAX_WIDTH));
         ++iter;
@@ -623,7 +621,7 @@ void LLHUDText::renderAllHUD()
         }
     }
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
 }
 
@@ -662,9 +660,9 @@ void LLHUDText::reshape()
 
 //============================================================================
 
-F32 LLHUDText::LLHUDTextSegment::getWidth(const LLFontDX* font)
+F32 LLHUDText::LLHUDTextSegment::getWidth(const DXFont* font)
 {
-    std::map<const LLFontDX*, F32>::iterator iter = mFontWidthMap.find(font);
+    std::map<const DXFont*, F32>::iterator iter = mFontWidthMap.find(font);
     if (iter != mFontWidthMap.end())
     {
         return iter->second;

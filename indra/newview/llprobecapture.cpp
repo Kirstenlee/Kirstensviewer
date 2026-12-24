@@ -21,12 +21,37 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from llreflectionmapmanager.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2022&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2022, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #include "llviewerprecompiledheaders.h"
 #include "llprobecapture.h"
 #include "llviewershadermgr.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 
 bool LLProbeCapture::allocate(U32 resolution, U32 mip_count, bool hdr, U32 blur_scale, DXGI_FORMAT blur_format)
 {
@@ -94,14 +119,14 @@ void LLProbeCapture::resolveFace(DXRenderTarget& screen_rt, DXCubeArrayTexture& 
         gGaussianProgram.bind();
         // One output texel per tap: the blur target is mResolution * mBlurScale texels wide.
         gGaussianProgram.uniform1f(resScale, 1.f / (mResolution * mBlurScale));
-        S32 diffuseChannel = gGaussianProgram.enableTexture(LLShaderMgr::DEFERRED_DIFFUSE, LLTexUnit::TT_TEXTURE);
+        S32 diffuseChannel = gGaussianProgram.enableTexture(DXShaderLibrary::DEFERRED_DIFFUSE, DXTexUnit::TT_TEXTURE);
 
         // horizontal
         gGaussianProgram.uniform2f(direction, 1.f, 0.f);
         gDX.getTexUnit(diffuseChannel)->bind(&screen_rt);
         mBlurTarget.bindTarget();
         gPipeline.mScreenTriangleVB->setBuffer();
-        gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         mBlurTarget.flush();
 
         // vertical
@@ -109,7 +134,7 @@ void LLProbeCapture::resolveFace(DXRenderTarget& screen_rt, DXCubeArrayTexture& 
         gDX.getTexUnit(diffuseChannel)->bind(&mBlurTarget);
         screen_rt.bindTarget();
         gPipeline.mScreenTriangleVB->setBuffer();
-        gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         screen_rt.flush();
     }
 
@@ -118,7 +143,7 @@ void LLProbeCapture::resolveFace(DXRenderTarget& screen_rt, DXCubeArrayTexture& 
     S32 dst_mips = (S32)dst.getMipLevels();
 
     gReflectionMipProgram.bind();
-    S32 diffuseChannel = gReflectionMipProgram.enableTexture(LLShaderMgr::DEFERRED_DIFFUSE, LLTexUnit::TT_TEXTURE);
+    S32 diffuseChannel = gReflectionMipProgram.enableTexture(DXShaderLibrary::DEFERRED_DIFFUSE, DXTexUnit::TT_TEXTURE);
 
     for (S32 i = 0; i < (S32)mMips.size(); ++i)
     {
@@ -135,7 +160,7 @@ void LLProbeCapture::resolveFace(DXRenderTarget& screen_rt, DXCubeArrayTexture& 
         gReflectionMipProgram.uniform1f(resScale, 1.f / (mResolution * 2));
 
         gPipeline.mScreenTriangleVB->setBuffer();
-        gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         S32 mip = i - ((S32)mMips.size() - dst_mips);
         if (mip >= 0)
@@ -151,6 +176,6 @@ void LLProbeCapture::resolveFace(DXRenderTarget& screen_rt, DXCubeArrayTexture& 
     gDX.matrixMode(gDX.MM_MODELVIEW);
     gDX.popMatrix();
 
-    gDX.getTexUnit(diffuseChannel)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(diffuseChannel)->unbind(DXTexUnit::TT_TEXTURE);
     gReflectionMipProgram.unbind();
 }

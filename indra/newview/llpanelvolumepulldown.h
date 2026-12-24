@@ -25,27 +25,44 @@
  * $/LicenseInfo$
  */
 
+/**
+ * [S24] drawn drop-down
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 #ifndef LL_LLPANELVOLUMEPULLDOWN_H
 #define LL_LLPANELVOLUMEPULLDOWN_H
 
-#include "linden_common.h"
+#include "kvdropdown.h"
 
-#include "llpanelpulldown.h"
-
-class LLPanelVolumePulldown : public LLPanelPulldown
+// [S24] master and channel volumes, with the sound switches
+class LLPanelVolumePulldown : public KVDropPanel
 {
- public:
+public:
     LLPanelVolumePulldown();
-    bool postBuild() override;
 
- private:
-    void setControlFalse(const LLSD& user_data);
-    void onClickSetSounds();
-    // Disables "Allow Media to auto play" check box only when both
-    // "Streaming Music" and "Media" are unchecked. Otherwise enables it.
-    void updateCheckbox(LLUICtrl* ctrl, const LLSD& user_data);
-    void onAdvancedButtonClick(const LLSD& user_data);
+private:
+    void layout() override;
+    void channel(const std::string& name, const char* level, const char* mute, bool master);
 };
-
 
 #endif // LL_LLPANELVOLUMEPULLDOWN_H

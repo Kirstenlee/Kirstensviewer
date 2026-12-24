@@ -41,9 +41,7 @@
 #include "llviewerpartsource.h"
 #include "llvoavatar.h"
 #include "llworld.h"
-#include "llgl.h"
-#include "llglheaders.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lluicolortable.h"
 #include "llviewerwindow.h"
 #include "lldxlinewidth.h"
@@ -346,8 +344,8 @@ void LLHUDEffectSpiral::render()
         }
 
         // Set up GL rendering state for alpha blending
-        LLGLSPipelineAlpha gls_pipeline_alpha;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        DXPipelineAlphaState gls_pipeline_alpha;
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         // Ensure a shader is bound (prevents assert on cleanup).
         gDX.flush();
@@ -405,7 +403,7 @@ void LLHUDEffectSpiral::render()
         if (line_style == 0)
         {
             // SOLID LINE - simple and clean
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             emit_quad(source_pos, target_pos);
             gDX.end();
         }
@@ -437,7 +435,7 @@ void LLHUDEffectSpiral::render()
 
             S32 num_patterns = (S32)(beam_length / pattern_length);
 
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             for (S32 i = 0; i <= num_patterns; i++)
             {
                 F32 start_dist = i * pattern_length;

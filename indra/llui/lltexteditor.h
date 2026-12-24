@@ -40,7 +40,7 @@
 #include "llpreeditor.h"
 #include "llcontrol.h"
 
-class LLFontDX;
+class DXFont;
 class LLScrollbar;
 class TextCmd;
 class LLUICtrlFactory;

@@ -89,6 +89,19 @@
     #pragma warning(disable:4355)
 #endif
 
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// Simulator region: capabilities, features, and the object cache that streams
+// objects in and out of the pipeline.
+//   [LL]  Linden code retained
+//   [S24] written or changed by S24
+//
+// Cache entry states: INACTIVE (cache tree, or held by its parent) -> IN_QUEUE
+// -> WAITING (object created, no drawable yet) -> ACTIVE. A child must always be
+// held by a parent, an orphan list or a queue, else it is missing until relog.
+// +-------------------------------------------------------------------------+
+
 // When we receive a base grant of capabilities that has a different number of
 // capabilities than the original base grant received for the region, print
 // out the two lists of capabilities for analysis.
@@ -103,23 +116,38 @@ const U32 DEFAULT_MAX_REGION_WIDE_PRIM_COUNT = 15000;
 bool LLViewerRegion::sVOCacheCullingEnabled = false;
 S32  LLViewerRegion::sLastCameraUpdated = 0;
 S32  LLViewerRegion::sNewObjectCreationThrottle = -1;
-LLViewerRegion::vocache_entry_map_t LLViewerRegion::sRegionCacheCleanup;
+LLViewerRegion::vocache_entry_cleanup_t LLViewerRegion::sRegionCacheCleanup;
 
 typedef std::unordered_map<std::string, std::string, ll::string_hash, std::equal_to<>> CapabilityMap;
 
 static void log_capabilities(const CapabilityMap &capmap);
 
+// +-------------------------------------------------------------------------+
+// | HELPERS                                                                 |
+// +-------------------------------------------------------------------------+
+
 namespace
 {
-
+// [S24] records the region name in the debug info
 void newRegionEntry(LLViewerRegion& region)
 {
-    LL_INFOS("LLViewerRegion") << "Entering region [" << region.getName() << "]" << LL_ENDL;
     gDebugInfo["CurrentRegion"] = region.getName();
     LLAppViewer::instance()->writeDebugInfo();
 }
 
+// [S24] holds a child for its parent once
+void add_orphan(std::vector<U32>& orphans, U32 local_id)
+{
+    if (std::find(orphans.begin(), orphans.end(), local_id) == orphans.end())
+    {
+        orphans.push_back(local_id);
+    }
+}
 } // anonymous namespace
+
+// +-------------------------------------------------------------------------+
+// | SLURL HANDLER                                                           |
+// +-------------------------------------------------------------------------+
 
 // support for secondlife:///app/region/{REGION} SLapps
 // N.B. this is defined to work exactly like the classic secondlife://{REGION}
@@ -133,6 +161,7 @@ public:
     // requests will be throttled from a non-trusted browser
     LLRegionHandler() : LLCommandHandler("region", UNTRUSTED_THROTTLE) {}
 
+    // [LL] teleports or opens the map for a region SLURL
     bool handle(const LLSD& params, const LLSD& query_map, const std::string& grid, LLMediaCtrl* web)
     {
         // make sure that we at least have a region name
@@ -148,8 +177,8 @@ public:
         {
             url += grid + "/secondlife/";
         }
-        boost::regex name_rx("[A-Za-z0-9()_%]+");
-        boost::regex coord_rx("[0-9]+");
+        static const boost::regex name_rx("[A-Za-z0-9()_%]+");
+        static const boost::regex coord_rx("[0-9]+");
         for (size_t i = 0; i < num_params; i++)
         {
             if (i > 0)
@@ -168,10 +197,12 @@ public:
         LLURLDispatcher::dispatch(url, LLCommandHandler::NAV_TYPE_CLICKED, web, true);
         return true;
     }
-
 };
 LLRegionHandler gRegionHandler;
 
+// +-------------------------------------------------------------------------+
+// | REGION PRIVATE DATA                                                     |
+// +-------------------------------------------------------------------------+
 
 class LLViewerRegionImpl
 {
@@ -212,6 +243,7 @@ public:
     LLVLComposition *mCompositionp;     // Composition layer for the surface
 
     LLVOCacheEntry::vocache_entry_map_t   mCacheMap; //all cached entries
+    bool                                  mClearCachePending = false; // [S24] see clearVOCacheFromMemory()
     LLVOCacheEntry::vocache_entry_set_t   mActiveSet; //all active entries;
     LLVOCacheEntry::vocache_entry_set_t   mWaitingSet; //entries waiting for LLDrawable to be generated.
     std::set< LLPointer<LLViewerOctreeGroup> >      mVisibleGroups; //visible groupa
@@ -249,6 +281,11 @@ public:
     static void        requestSimulatorFeatureCoro(std::string url, U64 regionHandle);
 };
 
+// +-------------------------------------------------------------------------+
+// | CAPABILITY AND FEATURE REQUESTS - coroutines                            |
+// +-------------------------------------------------------------------------+
+
+// [LL] fetches the capability list from the seed, with retries
 void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
 {
     LLCore::HttpRequest::policy_t httpPolicy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
@@ -259,12 +296,13 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
     LLSD result;
     LLViewerRegion *regionp = NULL;
 
+    bool entry_recorded = false;
+
     // This loop is used for retrying a capabilities request.
     do
     {
         if (STATE_WORLD_INIT > LLStartUp::getStartupState())
         {
-            LL_INFOS("AppInit", "Capabilities") << "Aborting capabilities request, reason: returned to login screen" << LL_ENDL;
             return;
         }
 
@@ -281,8 +319,6 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
             return; // this error condition is not recoverable.
         }
         LLViewerRegionImpl* impl = regionp->getRegionImplNC();
-        LL_DEBUGS("AppInit", "Capabilities") << "requesting seed caps for handle " << regionHandle
-                                             << " name " << regionp->getName() << LL_ENDL;
 
         std::string url = regionp->getCapability("Seed");
         if (url.empty())
@@ -293,16 +329,18 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
         }
 
         // record that we just entered a new region
-        newRegionEntry(*regionp);
+        if (!entry_recorded)
+        {
+            newRegionEntry(*regionp);
+            entry_recorded = true;
+        }
 
         if (impl->mSeedCapAttempts > impl->mSeedCapMaxAttempts)
         {
-            // S24 REGION PERF: Capability request retry exhausted
-            // CRITICAL: This is FINAL FAILURE after 30 retry attempts - extremely rare
-            // Only occurs during severe network issues or grid downtime
-            // User will see connection failure UI - console spam adds no value
             // *TODO: Give a user pop-up about this error?
-            LL_DEBUGS("AppInit", "Capabilities") << "Failed to get seed capabilities from '" << url << "' after " << impl->mSeedCapAttempts << " attempts.  Giving up!" << LL_ENDL;
+            LL_WARNS("AppInit", "Capabilities") << "Giving up on seed capabilities for region handle " << regionHandle
+                                                << " after " << impl->mSeedCapAttempts << " attempts" << LL_ENDL;
+            regionp->setCapabilitiesError();
             return;  // this error condition is not recoverable.
         }
 
@@ -311,52 +349,28 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
         LLSD capabilityNames = LLSD::emptyArray();
         impl->buildCapabilityNames(capabilityNames);
 
-        // S24 REGION PERF: Capability request initiation
-        // CRITICAL: This executes on EVERY region load (teleport, crossing, login)
-        // LL_INFOS spam removed - normal operation doesn't need console visibility
-        // Debug logging still available via LL_DEBUGS for troubleshooting
-        LL_DEBUGS("AppInit", "Capabilities") << "Requesting seed from " << url
-                                            << " region name " << regionp->getName()
-                                            << " region id " << regionp->getRegionID()
-                                            << " handle " << regionp->getHandle()
-                                            << " (attempt #" << impl->mSeedCapAttempts + 1 << ")" << LL_ENDL;
-        LL_DEBUGS("AppInit", "Capabilities") << "Capabilities requested: " << capabilityNames << LL_ENDL;
-
         regionp = NULL;
         impl = NULL;
         result = httpAdapter->postAndSuspend(httpRequest, url, capabilityNames);
 
         if (STATE_WORLD_INIT > LLStartUp::getStartupState())
         {
-            // S24 REGION PERF: Capability request aborted - returned to login
-            // CRITICAL: This is NORMAL when user cancels login or returns to login screen
-            // Silent abort - user initiated action, no error condition
-            LL_DEBUGS("AppInit", "Capabilities") << "Aborting capabilities request, reason: returned to login screen" << LL_ENDL;
             return;
         }
 
         if (LLApp::isExiting() || gDisconnected)
         {
-            LL_DEBUGS("AppInit", "Capabilities") << "Shutting down" << LL_ENDL;
             return;
         }
 
         if (!LLWorld::instanceExists())
         {
-            // S24 REGION PERF: World instance destroyed during capability request
-            // CRITICAL: This is NORMAL during shutdown or emergency cleanup
-            // World destruction is intentional - silent handling appropriate
-            LL_DEBUGS("AppInit", "Capabilities") << "Received capabilities, but world no longer exists!" << LL_ENDL;
             return;
         }
 
         regionp = LLWorld::getInstance()->getRegionFromHandle(regionHandle);
         if (!regionp) //region was removed
         {
-            // S24 REGION PERF: Region destroyed during capability request
-            // CRITICAL: This is NORMAL during teleports, region crossings, cleanup
-            // Region removal is intentional (old region cleanup) - silent handling
-            LL_DEBUGS("AppInit", "Capabilities") << "Received capabilities for region that no longer exists!" << LL_ENDL;
             return; // this error condition is not recoverable.
         }
 
@@ -364,10 +378,6 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
 
         if (!result.isMap() || result.has("error"))
         {
-            // S24 REGION PERF: Malformed capability response - retry
-            // CRITICAL: Network errors, JSON parse failures are COMMON
-            // Automatic retry handles transient failures - silent retry
-            LL_DEBUGS("AppInit", "Capabilities") << "Malformed response" << LL_ENDL;
             ++(impl->mSeedCapAttempts);
             // setup for retry.
             continue;
@@ -377,10 +387,6 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
         LLCore::HttpStatus status = LLCoreHttpUtil::HttpCoroutineAdapter::getStatusFromLLSD(httpResults);
         if (!status)
         {
-            // S24 REGION PERF: HTTP status error - retry
-            // CRITICAL: Network errors (timeouts, 503, connection drops) are EXTREMELY COMMON
-            // Automatic retry policy handles all transient failures gracefully
-            LL_DEBUGS("AppInit", "Capabilities") << "HttpStatus error " << LL_ENDL;
             ++(impl->mSeedCapAttempts);
             // setup for retry.
             continue;
@@ -391,30 +397,15 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
 
         if (id != impl->mHttpResponderID) // region is no longer referring to this request
         {
-            // S24 REGION PERF: Stale capability response - retry
-            // CRITICAL: This is NORMAL during rapid teleports or region changes
-            // Response arrived after region moved on - silent discard and retry
-            LL_DEBUGS("AppInit", "Capabilities") << "Received results for a stale capabilities request!" << LL_ENDL;
-            ++(impl->mSeedCapAttempts);
-            // setup for retry.
-            continue;
+            return; // [S24] a newer request owns the region
         }
 
         LLSD::map_const_iterator iter;
         for (iter = result.beginMap(); iter != result.endMap(); ++iter)
         {
             regionp->setCapability(iter->first, iter->second);
-
-            LL_DEBUGS("AppInit", "Capabilities")
-                << "Capability '" << iter->first << "' is '" << iter->second << "'" << LL_ENDL;
         }
 
-#if 0
-        log_capabilities(mCapabilities);
-#endif
-
-        LL_DEBUGS("AppInit", "Capabilities", "Teleport") << "received caps for handle " << regionHandle
-                                                         << " region name " << regionp->getName() << LL_ENDL;
         regionp->setCapabilitiesReceived(true);
 
         break;
@@ -428,7 +419,7 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
     }
 }
 
-
+// [LL] repeat grant for the same seed: keeps the larger capability set
 void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
 {
     LLCore::HttpRequest::policy_t httpPolicy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
@@ -445,29 +436,18 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
         LLWorld *world_inst = LLWorld::getInstance(); // Not a singleton!
         if (!world_inst)
         {
-            // S24 REGION PERF: World instance check - base capabilities request
-            // CRITICAL: This is NORMAL during shutdown or emergency cleanup
-            // Silent handling - world destruction is intentional
-            LL_DEBUGS("AppInit", "Capabilities") << "Attempting to get capabilities, but world no longer exists!" << LL_ENDL;
             return;
         }
 
         regionp = world_inst->getRegionFromHandle(regionHandle);
         if (!regionp) //region was removed
         {
-            // S24 REGION PERF: Region removed during base capability request
-            // CRITICAL: NORMAL during teleports, cleanup - old region intentionally destroyed
-            LL_DEBUGS("AppInit", "Capabilities") << "Attempting to get capabilities for region that no longer exists!" << LL_ENDL;
             break; // this error condition is not recoverable.
         }
 
         std::string url = regionp->getCapabilityDebug("Seed");
         if (url.empty())
         {
-            // S24 REGION PERF: Missing seed capability URL
-            // CRITICAL: This is a NORMAL race condition during region initialization
-            // Seed cap arrives asynchronously - silent handling, will retry if needed
-            LL_DEBUGS("AppInit", "Capabilities") << "Failed to get seed capabilities, and can not determine url!" << LL_ENDL;
             if (regionp->getCapability("Seed").empty())
             {
                 // initial attempt failed to get this cap as well
@@ -482,11 +462,6 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
         LLSD capabilityNames = LLSD::emptyArray();
         buildCapabilityNames(capabilityNames);
 
-        // S24 REGION PERF: Second seed capability request
-        // CRITICAL: This is the BASE CAPABILITIES request after initial seed
-        // Executes on EVERY region entry - debug logging only for normal operation
-        LL_DEBUGS("AppInit", "Capabilities") << "Requesting second Seed from " << url << " for region " << regionp->getRegionID() << LL_ENDL;
-
         regionp = NULL;
         world_inst = NULL;
         result = httpAdapter->postAndSuspend(httpRequest, url, capabilityNames);
@@ -495,10 +470,8 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
         LLCore::HttpStatus status = LLCoreHttpUtil::HttpCoroutineAdapter::getStatusFromLLSD(httpResults);
         if (!status)
         {
-            // S24 REGION PERF: Base capability HTTP error
-            // CRITICAL: Network errors during base cap request are COMMON
-            // Silent handling - will fall back to degraded functionality
-            LL_DEBUGS("AppInit", "Capabilities") << "HttpStatus error " << LL_ENDL;
+            LL_WARNS("AppInit", "Capabilities") << "Second seed request failed for region handle " << regionHandle
+                                                << ": " << status.toString() << LL_ENDL;
             break;  // no retry
         }
 
@@ -510,19 +483,17 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
         world_inst = LLWorld::getInstance();
         if (!world_inst)
         {
-            // S24 REGION PERF: World destroyed during base cap response
-            // CRITICAL: NORMAL during shutdown - world intentionally destroyed
-            LL_DEBUGS("AppInit", "Capabilities") << "Received capabilities, but world no longer exists!" << LL_ENDL;
             return;
         }
 
         regionp = world_inst->getRegionFromHandle(regionHandle);
         if (!regionp) //region was removed
         {
-            // S24 REGION PERF: Region removed during base cap response
-            // CRITICAL: NORMAL during teleport cleanup - region intentionally destroyed
-            LL_DEBUGS("AppInit", "Capabilities") << "Received capabilities for region that no longer exists!" << LL_ENDL;
             break; // this error condition is not recoverable.
+        }
+        if (regionp->getCapability("Seed") != url)
+        {
+            break; // [S24] the reply belongs to a seed the region has since replaced
         }
         LLViewerRegionImpl* impl = regionp->getRegionImplNC();
 
@@ -533,24 +504,10 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
         for (iter = result.beginMap(); iter != result.endMap(); ++iter)
         {
             regionp->setCapabilityDebug(iter->first, iter->second);
-           
         }
-
-#if 0
-        log_capabilities(impl->mCapabilities);
-#endif
 
         if (impl->mCapabilities.size() != impl->mSecondCapabilitiesTracker.size())
         {
-            // S24 REGION PERF: Capability count mismatch between first and second seed
-            // CRITICAL: This is a KNOWN ISSUE (SH-3895) - happens regularly on some grids
-            // Silent handling - we automatically use the larger capability set (correct behavior)
-            // This is self-healing - no user action possible
-            LL_DEBUGS("AppInit", "Capabilities")
-                << "Sim sent duplicate base caps that differ in size from what we initially received - most likely content. "
-                << "mCapabilities == " << impl->mCapabilities.size()
-                << " mSecondCapabilitiesTracker == " << impl->mSecondCapabilitiesTracker.size()
-                << LL_ENDL;
 #ifdef DEBUG_CAPS_GRANTS
             LL_WARNS("AppInit", "Capabilities")
                 << "Initial Base capabilities: " << LL_ENDL;
@@ -571,20 +528,26 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
                 // sim. The simulator fix from SH-3895 should prevent it from happening, at least in the case of the
                 // inventory api capability grants.
 
-                // Need to clear a std::map before copying into it because old keys take precedence.
-                impl->mCapabilities.clear();
-                impl->mCapabilities = impl->mSecondCapabilitiesTracker;
+                // [S24] the tracker never holds SimulatorFeatures, so carry it across
+                std::string features_url;
+                auto features = impl->mCapabilities.find("SimulatorFeatures");
+                if (features != impl->mCapabilities.end())
+                {
+                    features_url = features->second;
+                }
+                impl->mCapabilities = std::move(impl->mSecondCapabilitiesTracker);
+                if (!features_url.empty())
+                {
+                    impl->mCapabilities["SimulatorFeatures"] = features_url;
+                }
             }
-        }
-        else
-        {
-            LL_DEBUGS("CrossingCaps") << "Sim sent multiple base cap grants with matching sizes." << LL_ENDL;
         }
         impl->mSecondCapabilitiesTracker.clear();
     }
     while (false);
 }
 
+// [LL] fetches SimulatorFeatures, with retries
 void LLViewerRegionImpl::requestSimulatorFeatureCoro(std::string url, U64 regionHandle)
 {
     LLCore::HttpRequest::policy_t httpPolicy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
@@ -601,30 +564,20 @@ void LLViewerRegionImpl::requestSimulatorFeatureCoro(std::string url, U64 region
 
         if (attemptNumber > MAX_CAP_REQUEST_ATTEMPTS)
         {
-            // S24 REGION PERF: SimulatorFeatures retry exhausted
-            // CRITICAL: This is FINAL FAILURE after 30 attempts - extremely rare
-            // Only occurs during severe grid issues or maintenance
-            // Silent handling - viewer falls back to default feature set
-            LL_DEBUGS("AppInit", "SimulatorFeatures") << "Retries count exceeded attempting to get Simulator feature from "
-                << url << LL_ENDL;
+            LL_WARNS("AppInit", "SimulatorFeatures") << "Giving up on SimulatorFeatures for region handle " << regionHandle
+                                                     << " from " << url << LL_ENDL;
             break;
         }
 
         LLWorld *world_inst = LLWorld::getInstance(); // Not a singleton!
         if (!world_inst)
         {
-            // S24 REGION PERF: World destroyed during SimulatorFeatures request
-            // CRITICAL: NORMAL during shutdown - world intentionally destroyed
-            LL_DEBUGS("AppInit", "Capabilities") << "Attempting to request Sim Feature, but world no longer exists!" << LL_ENDL;
             return;
         }
 
         regionp = world_inst->getRegionFromHandle(regionHandle);
         if (!regionp) //region was removed
         {
-            // S24 REGION PERF: Region removed during SimulatorFeatures request
-            // CRITICAL: NORMAL during teleport cleanup - region intentionally destroyed
-            LL_DEBUGS("AppInit", "SimulatorFeatures") << "Attempting to request Sim Feature for region that no longer exists!" << LL_ENDL;
             break; // this error condition is not recoverable.
         }
 
@@ -636,10 +589,6 @@ void LLViewerRegionImpl::requestSimulatorFeatureCoro(std::string url, U64 region
         LLCore::HttpStatus status = LLCoreHttpUtil::HttpCoroutineAdapter::getStatusFromLLSD(httpResults);
         if (!status)
         {
-            // S24 REGION PERF: SimulatorFeatures HTTP error - retry
-            // CRITICAL: Network errors are COMMON during region load
-            // Automatic retry handles transient failures - silent retry
-            LL_DEBUGS("AppInit", "SimulatorFeatures") << "HttpStatus error retrying" << LL_ENDL;
             continue;
         }
 
@@ -654,18 +603,12 @@ void LLViewerRegionImpl::requestSimulatorFeatureCoro(std::string url, U64 region
         world_inst = LLWorld::getInstance();
         if (!world_inst)
         {
-            // S24 REGION PERF: World destroyed during SimulatorFeatures response
-            // CRITICAL: NORMAL during shutdown - world intentionally destroyed
-            LL_DEBUGS("AppInit", "Capabilities") << "Attempting to request Sim Feature, but world no longer exists!" << LL_ENDL;
             return;
         }
 
         regionp = world_inst->getRegionFromHandle(regionHandle);
         if (!regionp) //region was removed
         {
-            // S24 REGION PERF: Region removed during SimulatorFeatures processing
-            // CRITICAL: NORMAL during teleport cleanup - region intentionally destroyed
-            LL_DEBUGS("AppInit", "SimulatorFeatures") << "Attempting to set Sim Feature for region that no longer exists!" << LL_ENDL;
             break; // this error condition is not recoverable.
         }
 
@@ -674,9 +617,13 @@ void LLViewerRegionImpl::requestSimulatorFeatureCoro(std::string url, U64 region
         break;
     }
     while (true);
-
 }
 
+// +-------------------------------------------------------------------------+
+// | LIFETIME AND OBJECT CACHE FILE                                          |
+// +-------------------------------------------------------------------------+
+
+// [LL] sets up land, parcel overlay and spatial partitions
 LLViewerRegion::LLViewerRegion(const U64 &handle,
                                const LLHost &host,
                                const U32 grids_per_region_edge,
@@ -708,7 +655,6 @@ LLViewerRegion::LLViewerRegion(const U64 &handle,
     mBitsReceived(0.f),
     mPacketsReceived(0.f),
     mDead(false),
-    mPaused(false),
     mRegionCacheHitCount(0),
     mRegionCacheMissCount(0),
     mInterestListMode(IL_MODE_DEFAULT)
@@ -762,7 +708,7 @@ LLViewerRegion::LLViewerRegion(const U64 &handle,
     setCapabilitiesReceivedCallback(boost::bind(&LLAvatarRenderInfoAccountant::scanNewRegion, _1));
 }
 
-
+// [LL] zeroes the circuit statistics
 void LLViewerRegion::initStats()
 {
     mImpl->mLastNetUpdate.reset();
@@ -770,17 +716,13 @@ void LLViewerRegion::initStats()
     mBitsIn = (U32Bits)0;
     mLastBitsIn = (U32Bits)0;
     mLastPacketsIn = 0;
-    mPacketsOut = 0;
-    mLastPacketsOut = 0;
-    mPacketsLost = 0;
-    mLastPacketsLost = 0;
-    mPingDelay = (U32Seconds)0;
     mAlive = false;                 // can become false if circuit disconnects
 }
 
 static LLTrace::BlockTimerStatHandle FTM_CLEANUP_REGION_OBJECTS("Cleanup Region Objects");
 static LLTrace::BlockTimerStatHandle FTM_SAVE_REGION_CACHE("Save Region Cache");
 
+// [LL] releases drawables, partitions and saves the object cache
 LLViewerRegion::~LLViewerRegion()
 {
     mDead = true;
@@ -804,9 +746,6 @@ LLViewerRegion::~LLViewerRegion()
     delete mParcelOverlay;
     delete mImpl->mLandp;
     delete mImpl->mEventPoll;
-#if 0
-    LLHTTPSender::clearSender(mImpl->mHost);
-#endif
     std::for_each(mImpl->mObjectPartition.begin(), mImpl->mObjectPartition.end(), DeletePointer());
 
     {
@@ -824,21 +763,25 @@ const LLHost&   LLViewerRegion::getHost() const
     return mImpl->mHost;
 }
 
+// [LL] terrain surface
 LLSurface & LLViewerRegion::getLand() const
 {
     return *mImpl->mLandp;
 }
 
+// [LL] region UUID
 const LLUUID& LLViewerRegion::getRegionID() const
 {
     return mImpl->mRegionID;
 }
 
+// [LL] sets the region UUID
 void LLViewerRegion::setRegionID(const LLUUID& region_id)
 {
     mImpl->mRegionID = region_id;
 }
 
+// [LL] reads this region's object cache and GLTF overrides
 void LLViewerRegion::loadObjectCache()
 {
     if (mCacheLoaded)
@@ -863,7 +806,7 @@ void LLViewerRegion::loadObjectCache()
     }
 }
 
-
+// [LL] writes the object cache and queues the entries for gradual release
 void LLViewerRegion::saveObjectCache()
 {
     if (!mCacheLoaded)
@@ -871,7 +814,7 @@ void LLViewerRegion::saveObjectCache()
         return;
     }
 
-    if (mImpl->mCacheMap.empty())
+    if (mImpl->mCacheMap.empty() || mImpl->mClearCachePending)
     {
         return;
     }
@@ -895,43 +838,56 @@ void LLViewerRegion::saveObjectCache()
     else
     {
         // Map of LLVOCacheEntry takes time to release, store map for cleanup on idle
-        sRegionCacheCleanup.insert(mImpl->mCacheMap.begin(), mImpl->mCacheMap.end());
+        for (const auto& cached : mImpl->mCacheMap) // [S24] local ids repeat across regions, so a queue, not a map
+        {
+            sRegionCacheCleanup.push_back(cached.second);
+        }
         mImpl->mCacheMap.clear();
         // TODO - probably need to do the same for overrides cache
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | ACCESSORS, ESTATE AND PARCEL LINES                                      |
+// +-------------------------------------------------------------------------+
+
+// [LL] unreliable message to this simulator
 void LLViewerRegion::sendMessage()
 {
     gMessageSystem->sendMessage(mImpl->mHost);
 }
 
+// [LL] reliable message to this simulator
 void LLViewerRegion::sendReliableMessage()
 {
     gMessageSystem->sendReliable(mImpl->mHost);
 }
 
+// [LL] sets the water level
 void LLViewerRegion::setWaterHeight(F32 water_level)
 {
     mImpl->mLandp->setWaterHeight(water_level);
 }
 
+// [LL] water level
 F32 LLViewerRegion::getWaterHeight() const
 {
     return mImpl->mLandp->getWaterHeight();
 }
 
+// [LL] region allows voice
 bool LLViewerRegion::isVoiceEnabled() const
 {
     return getRegionFlag(REGION_FLAGS_ALLOW_VOICE);
 }
 
+// [LL] sets the region flags
 void LLViewerRegion::setRegionFlags(U64 flags)
 {
     mRegionFlags = flags;
 }
 
-
+// [LL] places the region and moves its centre with it
 void LLViewerRegion::setOriginGlobal(const LLVector3d &origin_global)
 {
     mImpl->mOriginGlobal = origin_global;
@@ -941,46 +897,49 @@ void LLViewerRegion::setOriginGlobal(const LLVector3d &origin_global)
     calculateCenterGlobal();
 }
 
+// [LL] translation from region to agent space
 void LLViewerRegion::updateRenderMatrix()
 {
     mRenderMatrix.setTranslation(getOriginAgent());
 }
 
+// [LL] sets the simulator time dilation
 void LLViewerRegion::setTimeDilation(F32 time_dilation)
 {
     mTimeDilation = time_dilation;
 }
 
+// [LL] south-west corner, global
 const LLVector3d & LLViewerRegion::getOriginGlobal() const
 {
     return mImpl->mOriginGlobal;
 }
 
+// [LL] south-west corner, agent space
 LLVector3 LLViewerRegion::getOriginAgent() const
 {
     return gAgent.getPosAgentFromGlobal(mImpl->mOriginGlobal);
 }
 
+// [LL] centre at water height, global
 const LLVector3d & LLViewerRegion::getCenterGlobal() const
 {
     return mImpl->mCenterGlobal;
 }
 
-LLVector3 LLViewerRegion::getCenterAgent() const
-{
-    return gAgent.getPosAgentFromGlobal(mImpl->mCenterGlobal);
-}
-
+// [LL] sets the region owner
 void LLViewerRegion::setOwner(const LLUUID& owner_id)
 {
     mImpl->mOwnerID = owner_id;
 }
 
+// [LL] region owner
 const LLUUID& LLViewerRegion::getOwner() const
 {
     return mImpl->mOwnerID;
 }
 
+// [LL] splits "name|zoning"
 void LLViewerRegion::setRegionNameAndZone   (const std::string& name_zone)
 {
     std::string::size_type pipe_pos = name_zone.find('|');
@@ -1000,6 +959,7 @@ void LLViewerRegion::setRegionNameAndZone   (const std::string& name_zone)
     LLStringUtil::stripNonprintable(mZoning);
 }
 
+// [LL] god, estate manager or owner
 bool LLViewerRegion::canManageEstate() const
 {
     return gAgent.isGodlike()
@@ -1007,24 +967,24 @@ bool LLViewerRegion::canManageEstate() const
         || gAgent.getID() == getOwner();
 }
 
+// [LL] localized access level of this region
 const std::string LLViewerRegion::getSimAccessString() const
 {
     return accessToString(mSimAccess);
 }
 
+// [LL] localized product name
 std::string LLViewerRegion::getLocalizedSimProductName() const
 {
     std::string localized_spn;
     return LLTrans::findString(localized_spn, mProductName) ? localized_spn : mProductName;
 }
 
-// S24 REGION PERF: Consolidated SIM_ACCESS lookup table (C++20 constexpr data-driven design)
-// CRITICAL: Single source of truth eliminates duplication across 4 conversion functions
-// Before: 4 separate switch statements (~80 lines of duplicate logic, maintenance nightmare)
-// After: Single constexpr table + thin wrappers (~30 lines total, compile-time optimized)
-// Performance: Constexpr enables compile-time evaluation for constant inputs (zero runtime cost)
-// Maintainability: Adding new access levels requires ONE table entry vs 4+ function edits
-// C++20 features: constexpr std::string_view, std::array, constexpr algorithms
+// +-------------------------------------------------------------------------+
+// | SIM ACCESS LEVELS AND REGION INFO                                       |
+// +-------------------------------------------------------------------------+
+
+// [S24] one table for the sim access levels, shared by the conversion functions below
 
 namespace
 {
@@ -1059,23 +1019,17 @@ namespace
         return &SIM_ACCESS_TABLE[4]; // Default to SIM_ACCESS_MIN
     }
 
-    // Helper: Lookup by short string (preserves first-char micro-optimization)
+    // [S24] whole-string match; "U" means SIM_ACCESS_MIN, never SIM_ACCESS_DOWN
     static const SimAccessInfo* findAccessInfoByString(std::string_view short_str) noexcept
     {
-        if (short_str.empty())
-            return &SIM_ACCESS_TABLE[4]; // SIM_ACCESS_MIN
-
-        // Single char optimization (preserves our 10-15x speedup!)
-        char first = short_str[0];
         for (const auto& info : SIM_ACCESS_TABLE)
         {
-            if (info.short_string[0] == first)
+            if (info.access_level != SIM_ACCESS_DOWN && info.short_string == short_str)
             {
-                llassert(short_str == info.short_string); // Debug: verify full match
                 return &info;
             }
         }
-        return &SIM_ACCESS_TABLE[4]; // Unknown → SIM_ACCESS_MIN
+        return &SIM_ACCESS_TABLE[4]; // Unknown: SIM_ACCESS_MIN
     }
 } // anonymous namespace
 
@@ -1128,22 +1082,19 @@ U8 LLViewerRegion::shortStringToAccess(const std::string &sim_access)
 // static
 void LLViewerRegion::processRegionInfo(LLMessageSystem* msg, void**)
 {
-    // S24 REGION PERF: Region info processing
-    // CRITICAL: This executes on every region info update (floater opens, god tools usage)
-    // Silent operation - this is normal administrative operation
-    // send it to 'observers'
     // *TODO: switch the floaters to using LLRegionInfoModel
-    LL_DEBUGS("LLViewerRegion") << "Processing region info" << LL_ENDL;
     LLRegionInfoModel::instance().update(msg);
     LLFloaterGodTools::processRegionInfo(msg);
     LLFloaterRegionInfo::processRegionInfo(msg);
 }
 
+// [LL] identifies which cache file is valid
 void LLViewerRegion::setCacheID(const LLUUID& id)
 {
     mImpl->mCacheID = id;
 }
 
+// [LL] parcel lines in world
 void LLViewerRegion::renderPropertyLines()
 {
     if (mParcelOverlay)
@@ -1152,6 +1103,7 @@ void LLViewerRegion::renderPropertyLines()
     }
 }
 
+// [LL] parcel lines on the minimap
 void LLViewerRegion::renderPropertyLinesOnMinimap(F32 scale_pixels_per_meter, const F32 *parcel_outline_color)
 {
     if (mParcelOverlay)
@@ -1159,7 +1111,6 @@ void LLViewerRegion::renderPropertyLinesOnMinimap(F32 scale_pixels_per_meter, co
         mParcelOverlay->renderPropertyLinesOnMinimap(scale_pixels_per_meter, parcel_outline_color);
     }
 }
-
 
 // This gets called when the height field changes.
 void LLViewerRegion::dirtyHeights()
@@ -1171,10 +1122,15 @@ void LLViewerRegion::dirtyHeights()
     }
 }
 
+// [LL] rebuild all terrain patches
 void LLViewerRegion::dirtyAllPatches()
 {
     getLand().dirtyAllPatches();
 }
+
+// +-------------------------------------------------------------------------+
+// | CACHE ENTRIES - removal and state                                       |
+// +-------------------------------------------------------------------------+
 
 //physically delete the cache entry
 void LLViewerRegion::killCacheEntry(LLVOCacheEntry* entry, bool for_rendering)
@@ -1232,7 +1188,6 @@ void LLViewerRegion::killCacheEntry(LLVOCacheEntry* entry, bool for_rendering)
     entry->setState(LLVOCacheEntry::INACTIVE);
     entry->removeOctreeEntry();
     entry->setValid(false);
-
 }
 
 //physically delete the cache entry
@@ -1241,11 +1196,13 @@ void LLViewerRegion::killCacheEntry(U32 local_id)
     killCacheEntry(getCacheEntry(local_id));
 }
 
+// [LL] cached objects currently in the pipeline
 U32 LLViewerRegion::getNumOfActiveCachedObjects() const
 {
     return static_cast<U32>(mImpl->mActiveSet.size());
 }
 
+// [LL] entry now has a drawable: mark ACTIVE
 void LLViewerRegion::addActiveCacheEntry(LLVOCacheEntry* entry)
 {
     if(!entry || mDead)
@@ -1269,6 +1226,7 @@ void LLViewerRegion::addActiveCacheEntry(LLVOCacheEntry* entry)
     mImpl->mActiveSet.insert(entry);
 }
 
+// [LL] drawable gone: back to the cache tree, or held by its parent
 void LLViewerRegion::removeActiveCacheEntry(LLVOCacheEntry* entry, LLDrawable* drawablep)
 {
     if(mDead || !entry || !entry->isValid())
@@ -1300,7 +1258,7 @@ void LLViewerRegion::removeActiveCacheEntry(LLVOCacheEntry* entry, LLDrawable* d
         else //parent not in cache.
         {
             //this happens only when parent is not cacheable.
-            mOrphanMap[entry->getParentID()].push_back(entry->getLocalID());
+            add_orphan(mOrphanMap[entry->getParentID()], entry->getLocalID());
         }
     }
     else //insert to vo cache tree.
@@ -1316,6 +1274,11 @@ void LLViewerRegion::removeActiveCacheEntry(LLVOCacheEntry* entry, LLDrawable* d
     entry->setState(LLVOCacheEntry::INACTIVE);
 }
 
+// +-------------------------------------------------------------------------+
+// | CACHE CULLING AND OBJECT CREATION                                       |
+// +-------------------------------------------------------------------------+
+
+// [LL] records a visible cache octree group for this frame
 bool LLViewerRegion::addVisibleGroup(LLViewerOctreeGroup* group)
 {
     if(mDead || group->isEmpty())
@@ -1328,11 +1291,13 @@ bool LLViewerRegion::addVisibleGroup(LLViewerOctreeGroup* group)
     return true;
 }
 
+// [LL] visible cache groups this frame
 U32 LLViewerRegion::getNumOfVisibleGroups() const
 {
     return mImpl ? static_cast<U32>(mImpl->mVisibleGroups.size()) : 0;
 }
 
+// [LL] places the default reflection probe grid
 void LLViewerRegion::updateReflectionProbes(bool full_update)
 {
     if (!full_update && mReflectionMaps.empty())
@@ -1379,6 +1344,7 @@ void LLViewerRegion::updateReflectionProbes(bool full_update)
     }
 }
 
+// [LL] inserts an inactive entry into the cache octree
 void LLViewerRegion::addToVOCacheTree(LLVOCacheEntry* entry)
 {
     if(!sVOCacheCullingEnabled)
@@ -1409,6 +1375,7 @@ void LLViewerRegion::addToVOCacheTree(LLVOCacheEntry* entry)
     }
 }
 
+// [LL] takes an entry out of the cache octree
 void LLViewerRegion::removeFromVOCacheTree(LLVOCacheEntry* entry)
 {
     if(mDead || !entry || !entry->getEntry())
@@ -1459,7 +1426,8 @@ void LLViewerRegion::addVisibleChildCacheEntry(LLVOCacheEntry* parent, LLVOCache
     }
 }
 
-void LLViewerRegion::updateVisibleEntries(F32 max_time)
+// [LL] builds this frame's creation list from visible entries and groups
+void LLViewerRegion::updateVisibleEntries()
 {
     if(mDead)
     {
@@ -1560,6 +1528,7 @@ void LLViewerRegion::updateVisibleEntries(F32 max_time)
     return;
 }
 
+// [S24] creates cached objects within a count ceiling and a time slice
 void LLViewerRegion::createVisibleObjects(F32 max_time)
 {
     if(mDead)
@@ -1591,11 +1560,15 @@ void LLViewerRegion::createVisibleObjects(F32 max_time)
         if(vo_entry->getState() < LLVOCacheEntry::WAITING)
         {
             addNewObject(vo_entry);
-            has_new_obj = true;
-            ++created;
-            if (throttle > 0 && !(--throttle))
+            // [S24] only an entry that moved on counts against the throttle
+            if (vo_entry->getState() >= LLVOCacheEntry::WAITING)
             {
-                break;
+                has_new_obj = true;
+                ++created;
+                if (throttle > 0 && !(--throttle))
+                {
+                    break;
+                }
             }
             if (time_limited && created >= 4 && update_timer.getElapsedTimeF32() > slice)
             {
@@ -1609,68 +1582,9 @@ void LLViewerRegion::createVisibleObjects(F32 max_time)
     return;
 }
 
-void LLViewerRegion::clearCachedVisibleObjects()
-{
-    mImpl->mWaitingList.clear();
-    mImpl->mVisibleGroups.clear();
-
-    //reset all occluders
-    mImpl->mVOCachePartition->resetOccluders();
-    mPaused = true;
-
-    //clean visible entries
-    for(LLVOCacheEntry::vocache_entry_set_t::iterator iter = mImpl->mVisibleEntries.begin(); iter != mImpl->mVisibleEntries.end();)
-    {
-        LLVOCacheEntry* entry = *iter;
-        LLVOCacheEntry* parent = getCacheEntry(entry->getParentID());
-
-        if(!entry->getParentID() || parent) //no child or parent is cache-able
-        {
-            if(parent) //has a cache-able parent
-            {
-                parent->addChild(entry);
-            }
-
-            LLVOCacheEntry::vocache_entry_set_t::iterator next_iter = iter;
-            ++next_iter;
-            mImpl->mVisibleEntries.erase(iter);
-            iter = next_iter;
-        }
-        else //parent is not cache-able, leave it.
-        {
-            ++iter;
-        }
-    }
-
-    //remove all visible entries.
-    std::vector<LLDrawable*> delete_list;
-    for(LLVOCacheEntry::vocache_entry_set_t::iterator iter = mImpl->mActiveSet.begin();
-        iter != mImpl->mActiveSet.end(); ++iter)
-    {
-        LLVOCacheEntry* vo_entry = *iter;
-        if (!vo_entry || !vo_entry->getEntry())
-        {
-            continue;
-        }
-        LLDrawable* drawablep = (LLDrawable*)vo_entry->getEntry()->getDrawable();
-
-        if(drawablep && !drawablep->getParent())
-        {
-            delete_list.push_back(drawablep);
-        }
-    }
-
-    if(!delete_list.empty())
-    {
-        for(S32 i = 0; i < delete_list.size(); i++)
-        {
-            gObjectList.killObject(delete_list[i]->getVObj());
-        }
-        delete_list.clear();
-    }
-
-    return;
-}
+// +-------------------------------------------------------------------------+
+// | PER-FRAME UPDATE                                                        |
+// +-------------------------------------------------------------------------+
 
 //perform some necessary but very light updates.
 //to replace the function idleUpdate(...) in case there is no enough time.
@@ -1689,6 +1603,7 @@ void LLViewerRegion::lightIdleUpdate()
     mImpl->mVOCachePartition->resetOccluders();
 }
 
+// [LL] terrain, parcel overlay and cached-object creation for this frame
 void LLViewerRegion::idleUpdate(F32 max_update_time)
 {
     LLTimer update_timer;
@@ -1716,6 +1631,17 @@ void LLViewerRegion::idleUpdate(F32 max_update_time)
         mParcelOverlay->idleUpdate();
     }
 
+    if (mImpl->mClearCachePending)
+    {
+        mImpl->mClearCachePending = false;
+        mImpl->mVisibleEntries.clear();
+        mImpl->mVisibleGroups.clear();
+        mImpl->mWaitingList.clear();
+        mImpl->mWaitingSet.clear();
+        mImpl->mActiveSet.clear();
+        mImpl->mCacheMap.clear();
+    }
+
     if(!sVOCacheCullingEnabled)
     {
         return;
@@ -1724,10 +1650,6 @@ void LLViewerRegion::idleUpdate(F32 max_update_time)
     {
         return;
     }
-    if(mPaused)
-    {
-        mPaused = false; //unpause.
-    }
 
     LLViewerCamera::eCameraID old_camera_id = LLViewerCamera::sCurCameraID;
     LLViewerCamera::sCurCameraID = LLViewerCamera::CAMERA_WORLD;
@@ -1735,65 +1657,16 @@ void LLViewerRegion::idleUpdate(F32 max_update_time)
     //reset all occluders
     mImpl->mVOCachePartition->resetOccluders();
 
-    max_time = max_update_time - update_timer.getElapsedTimeF32();
-
-    updateVisibleEntries(max_time);
+    updateVisibleEntries();
     max_time = max_update_time - update_timer.getElapsedTimeF32();
 
     createVisibleObjects(max_time);
 
-    // ============================================================================
-    // S24 CUSTOM: CRITICAL - Enforce Object Derender After Region Visibility
-    // ============================================================================
-    // *** THIS IS THE KEY HOOK FOR DERENDER PERSISTENCE ACROSS REGIONS ***
-    //
-    // LIFECYCLE POSITION:
-    //   Main Loop → LLWorld::updateRegions() → region->idleUpdate() → HERE
-    //   Called EVERY FRAME for each active region, immediately after
-    //   createVisibleObjects() makes cached objects visible.
-    //
-    // WHAT THIS SOLVES:
-    //   - Relog: Objects in login region stay derendered ✓
-    //   - Teleport: Objects in destination region stay derendered ✓
-    //   - Region-cross: Objects in new region stay derendered ✓
-    //   - Return visits: Cached objects stay derendered on revisit ✓
-    //
-    // WHY HERE:
-    //   createVisibleObjects() loads objects from cache WITHOUT checking mute
-    //   status. Objects appear visible first, then this hook immediately hides
-    //   muted ones before they render a single frame.
-    //
-    // IMPLEMENTATION:
-    //   Calls LLMuteList::enforceRegionDerender(this) which:
-    //   - Walks mute list (≤1000 items)
-    //   - Checks if each muted object is in THIS region
-    //   - Applies FORCE_INVISIBLE + aggressive spatial updates
-    //   - Skips objects already invisible (performance optimization)
-    //
-    // PERFORMANCE:
-    //   - Time-fenced by existing max_update_time budget
-    //   - Region-scoped: only processes objects in THIS region
-    //   - Early exit: skips if drawable already FORCE_INVISIBLE
-    //   - Cost: O(M) where M = muted objects, not O(N) all objects
-    //
-    // MERGE NOTES:
-    //   *** DO NOT REMOVE THIS WITHOUT CONSULTING S24 TEAM ***
-    //   This is the ONLY place that handles region-cross derender persistence.
-    //   Removing it will break derender across teleports and region changes.
-    //   The mute list logic is in llmutelist.cpp where it belongs.
-    //
-    // RELATED CODE:
-    //   - llmutelist.cpp: enforceRegionDerender() - the actual derender logic
-    //   - llmutelist.cpp: loadFromFile() - handles objects in memory at load time
-    //   - llmutelist.cpp: updateAdd() - per-session manual block (proven working)
-    // ============================================================================
+    // [S24] re-applies derender (mute) after cached objects are created; must follow createVisibleObjects()
     if (!mDead)
     {
         LLMuteList::getInstance()->enforceRegionDerender(this);
     }
-    // ============================================================================
-    // END S24 CUSTOM: CRITICAL Region Derender Enforcement Hook
-    // ============================================================================
 
     mImpl->mWaitingList.clear();
     mImpl->mVisibleGroups.clear();
@@ -1808,7 +1681,7 @@ void LLViewerRegion::idleCleanup(F32 max_update_time)
     LLTimer update_timer;
     while (!sRegionCacheCleanup.empty() && (max_update_time - update_timer.getElapsedTimeF32() > 0))
     {
-        sRegionCacheCleanup.erase(sRegionCacheCleanup.begin());
+        sRegionCacheCleanup.pop_front();
     }
 }
 
@@ -1848,59 +1721,13 @@ void LLViewerRegion::calcNewObjectCreationThrottle()
     LLVOCacheEntry::updateDebugSettings();
 }
 
+// [LL] camera has not moved this frame
 bool LLViewerRegion::isViewerCameraStatic()
 {
     return sLastCameraUpdated < LLViewerOctreeEntryData::getCurrentFrame();
 }
 
-void LLViewerRegion::killObject(LLVOCacheEntry* entry, std::vector<LLDrawable*>& delete_list)
-{
-    //kill the object.
-    LLDrawable* drawablep = (LLDrawable*)entry->getEntry()->getDrawable();
-    llassert(drawablep);
-    llassert(drawablep->getRegion() == this);
-
-    if(drawablep && !drawablep->getParent())
-    {
-        LLViewerObject* v_obj = drawablep->getVObj();
-        if (v_obj->isSelected()
-            || (v_obj->flagAnimSource() && isAgentAvatarValid() && gAgentAvatarp->hasMotionFromSource(v_obj->getID())))
-        {
-            // do not remove objects user is interacting with
-            ((LLViewerOctreeEntryData*)drawablep)->setVisible();
-            return;
-        }
-        LLViewerObject::const_child_list_t& child_list = v_obj->getChildren();
-        for (LLViewerObject::child_list_t::const_iterator iter = child_list.begin();
-            iter != child_list.end(); iter++)
-        {
-            LLViewerObject* child = *iter;
-            if(child->mDrawable)
-            {
-                if( !child->mDrawable->getEntry()
-                    || !child->mDrawable->getEntry()->hasVOCacheEntry()
-                    || child->isSelected()
-                    || (child->flagAnimSource() && isAgentAvatarValid() && gAgentAvatarp->hasMotionFromSource(child->getID())))
-                {
-                    //do not remove parent if any of its children non-cacheable, animating or selected
-                    //especially for the case that an avatar sits on a cache-able object
-                    ((LLViewerOctreeEntryData*)drawablep)->setVisible();
-                    return;
-                }
-
-                LLOcclusionCullingGroup* group = (LLOcclusionCullingGroup*)child->mDrawable->getGroup();
-                if(group && group->isAnyRecentlyVisible())
-                {
-                    //set the parent visible if any of its children visible.
-                    ((LLViewerOctreeEntryData*)drawablep)->setVisible();
-                    return;
-                }
-            }
-        }
-        delete_list.push_back(drawablep);
-    }
-}
-
+// [LL] creates the viewer object for a cache entry
 LLViewerObject* LLViewerRegion::addNewObject(LLVOCacheEntry* entry)
 {
     if(!entry || !entry->getEntry())
@@ -1932,7 +1759,6 @@ LLViewerObject* LLViewerRegion::addNewObject(LLVOCacheEntry* entry)
         LLDrawable* drawablep = (LLDrawable*)entry->getEntry()->getDrawable();
         if (!drawablep || drawablep->isDead() || drawablep->getVObj().isNull())
         {
-            LL_DEBUGS("VOCache") << "Entry: " << entry->getLocalID() << " has a dead or invalid drawable; resetting to inactive." << LL_ENDL;
             mImpl->mVisibleEntries.erase(entry);
             entry->setState(LLVOCacheEntry::INACTIVE);
             return NULL;
@@ -1941,22 +1767,8 @@ LLViewerObject* LLViewerRegion::addNewObject(LLVOCacheEntry* entry)
         LLViewerRegion* old_regionp = drawablep->getRegion();
         if (old_regionp != this)
         {
-            // S24 REGION PERF / VOCache: Entry exists in two regions simultaneously
-            // CRITICAL: This is a NORMAL TRANSIENT STATE during region crossings and teleports
-            // Server will send update to resolve this automatically within milliseconds
-            // Silent handling - this is self-healing, no user action possible
-            //this object exists in two regions at the same time;
-            //this case can be safely ignored here because
-            //server should soon send update message to remove one region for this object.
-
-            LL_DEBUGS("VOCache") << "Entry: " << entry->getLocalID() << " exists in two regions at the same time." << LL_ENDL;
             return NULL;
         }
-
-        // S24 REGION PERF / VOCache: Entry in rendering but not active
-        // CRITICAL: This is a TRANSIENT STATE that self-heals automatically
-        // Entry is immediately re-added to active list (next line) - silent self-heal
-        LL_DEBUGS("VOCache") << "Entry: " << entry->getLocalID() << " in rendering pipeline but not set to be active." << LL_ENDL;
 
         //should not hit here any more, but does not hurt either, just put it back to active list
         addActiveCacheEntry(entry);
@@ -2011,26 +1823,31 @@ void LLViewerRegion::forceUpdate()
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | NEIGHBOURS, TERRAIN, STATS AND COORDINATES                              |
+// +-------------------------------------------------------------------------+
+
+// [LL] joins terrain edges with a neighbour
 void LLViewerRegion::connectNeighbor(LLViewerRegion *neighborp, U32 direction)
 {
     mImpl->mLandp->connectNeighbor(neighborp->mImpl->mLandp, direction);
 }
 
-
+// [LL] unjoins terrain edges
 void LLViewerRegion::disconnectAllNeighbors()
 {
     mImpl->mLandp->disconnectAllNeighbors();
 }
 
+// [LL] terrain composition layer
 LLVLComposition * LLViewerRegion::getComposition() const
 {
     return mImpl->mCompositionp;
 }
 
+// [LL] composition value, blended across region edges
 F32 LLViewerRegion::getCompositionXY(const S32 x, const S32 y) const
 {
-    // S24 REGION PERF: C++20 lambda helper eliminates 36 lines of triplicated blending logic
-    // Minimizes delta between adjacent regions' composition values for seamless terrain transitions
     auto blendAdjacentComposition = [](F32 our_comp, F32 adj_comp) noexcept -> F32
     {
         while (std::abs(our_comp - adj_comp) >= 1.f)
@@ -2080,6 +1897,7 @@ F32 LLViewerRegion::getCompositionXY(const S32 x, const S32 y) const
     return getComposition()->getValueScaled((F32)x, (F32)y);
 }
 
+// [LL] recomputes the centre from the origin
 void LLViewerRegion::calculateCenterGlobal()
 {
     mImpl->mCenterGlobal = mImpl->mOriginGlobal;
@@ -2088,6 +1906,7 @@ void LLViewerRegion::calculateCenterGlobal()
     mImpl->mCenterGlobal.mdV[VZ] = 0.5 * mImpl->mLandp->getMinZ() + mImpl->mLandp->getMaxZ();
 }
 
+// [LL] caches the camera distance for sorting
 void LLViewerRegion::calculateCameraDistance()
 {
     mCameraDistanceSquared = (F32)(gAgentCamera.getCameraPositionGlobal() - getCenterGlobal()).magVecSquared();
@@ -2111,13 +1930,11 @@ std::ostream& operator<<(std::ostream &s, const LLViewerRegion &region)
     return s;
 }
 
-
 // ---------------- Protected Member Functions ----------------
 
+// [LL] accumulates circuit traffic counters
 void LLViewerRegion::updateNetStats()
 {
-    F32 dt = mImpl->mLastNetUpdate.getElapsedTimeAndResetF32();
-
     LLCircuitData *cdp = gMessageSystem->mCircuitInfo.findCircuit(mImpl->mHost);
     if (!cdp || !cdp->isAlive())
     {
@@ -2126,43 +1943,18 @@ void LLViewerRegion::updateNetStats()
     }
 
     mAlive = true;
-    mDeltaTime = dt;
 
     mLastPacketsIn =    mPacketsIn;
     mLastBitsIn =       mBitsIn;
-    mLastPacketsOut =   mPacketsOut;
-    mLastPacketsLost =  mPacketsLost;
 
     mPacketsIn =                cdp->getPacketsIn();
     mBitsIn =                   8 * cdp->getBytesIn();
-    mPacketsOut =               cdp->getPacketsOut();
-    mPacketsLost =              cdp->getPacketsLost();
-    mPingDelay =                cdp->getPingDelay();
 
     mBitsReceived += mBitsIn - mLastBitsIn;
     mPacketsReceived += mPacketsIn - mLastPacketsIn;
 }
 
-
-U32 LLViewerRegion::getPacketsLost() const
-{
-    LLCircuitData *cdp = gMessageSystem->mCircuitInfo.findCircuit(mImpl->mHost);
-    if (!cdp)
-    {
-        LL_INFOS() << "LLViewerRegion::getPacketsLost couldn't find circuit for " << mImpl->mHost << LL_ENDL;
-        return 0;
-    }
-    else
-    {
-        return cdp->getPacketsLost();
-    }
-}
-
-S32 LLViewerRegion::getHttpResponderID() const
-{
-    return mImpl->mHttpResponderID;
-}
-
+// [LL] true when the point is within the region square
 bool LLViewerRegion::pointInRegionGlobal(const LLVector3d &point_global) const
 {
     LLVector3 pos_region = getPosRegionFromGlobal(point_global);
@@ -2186,6 +1978,7 @@ bool LLViewerRegion::pointInRegionGlobal(const LLVector3d &point_global) const
     return true;
 }
 
+// [LL] global to region coordinates
 LLVector3 LLViewerRegion::getPosRegionFromGlobal(const LLVector3d &point_global) const
 {
     LLVector3 pos_region;
@@ -2193,6 +1986,7 @@ LLVector3 LLViewerRegion::getPosRegionFromGlobal(const LLVector3d &point_global)
     return pos_region;
 }
 
+// [LL] region to global coordinates
 LLVector3d LLViewerRegion::getPosGlobalFromRegion(const LLVector3 &pos_region) const
 {
     LLVector3d pos_region_d;
@@ -2200,6 +1994,7 @@ LLVector3d LLViewerRegion::getPosGlobalFromRegion(const LLVector3 &pos_region) c
     return pos_region_d + mImpl->mOriginGlobal;
 }
 
+// [LL] region to agent coordinates
 LLVector3 LLViewerRegion::getPosAgentFromRegion(const LLVector3 &pos_region) const
 {
     LLVector3d pos_global = getPosGlobalFromRegion(pos_region);
@@ -2207,21 +2002,25 @@ LLVector3 LLViewerRegion::getPosAgentFromRegion(const LLVector3 &pos_region) con
     return gAgent.getPosAgentFromGlobal(pos_global);
 }
 
+// [LL] agent to region coordinates
 LLVector3 LLViewerRegion::getPosRegionFromAgent(const LLVector3 &pos_agent) const
 {
     return pos_agent - getOriginAgent();
 }
 
+// [LL] terrain height at a region position
 F32 LLViewerRegion::getLandHeightRegion(const LLVector3& region_pos)
 {
     return mImpl->mLandp->resolveHeightRegion( region_pos );
 }
 
+// [LL] circuit is up
 bool LLViewerRegion::isAlive()
 {
     return mAlive;
 }
 
+// [LL] parcel at position is owned by the agent
 bool LLViewerRegion::isOwnedSelf(const LLVector3& pos)
 {
     if (mParcelOverlay)
@@ -2243,9 +2042,6 @@ bool LLViewerRegion::isOwnedGroup(const LLVector3& pos)
     }
 }
 
-// S24 REGION PERF: C++20 constexpr position encoding helper
-// Encodes 3 U8 coordinates (x, y, z) into single U32 for coarse location tracking
-// Format: 0x00XXYYZZ - eliminates duplicate bit-shifting code
 namespace
 {
     [[nodiscard]] constexpr U32 encodeCoarsePosition(U8 x, U8 y, U8 z) noexcept
@@ -2253,6 +2049,10 @@ namespace
         return (static_cast<U32>(x) << 16) | (static_cast<U32>(y) << 8) | static_cast<U32>(z);
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | COARSE AVATAR LOCATIONS                                                 |
+// +-------------------------------------------------------------------------+
 
 // the new TCP coarse location handler node
 class CoarseLocationUpdate : public LLHTTPNode
@@ -2277,8 +2077,10 @@ public:
             return;
         }
 
-        S32 target_index = input["body"]["Index"][0]["Prey"].asInteger();
-        S32 you_index    = input["body"]["Index"][0]["You" ].asInteger();
+        // [S24] a missing index must not read as entry 0
+        const LLSD index = input["body"]["Index"][0];
+        S32 target_index = index.has("Prey") ? index["Prey"].asInteger() : -1;
+        S32 you_index    = index.has("You")  ? index["You"].asInteger()  : -1;
 
         std::vector<U32>* avatar_locs = &region->mMapAvatars;
         std::vector<LLUUID>* avatar_ids = &region->mMapAvatarIDs;
@@ -2314,13 +2116,15 @@ public:
             {
                 avatar_locs->push_back(encodeCoarsePosition(x, y, z));
 
-                if(has_agent_data) // for backwards compatibility with old message format
+                // [S24] one id per position, null where the message has none
+                LLUUID agent_id;
+                if (has_agent_data && agents_it != agents.endArray())
                 {
-                    LLUUID agent_id(agents_it->get("AgentID").asUUID());
-                    avatar_ids->push_back(agent_id);
+                    agent_id = agents_it->get("AgentID").asUUID();
                 }
+                avatar_ids->push_back(agent_id);
             }
-            if (has_agent_data)
+            if (has_agent_data && agents_it != agents.endArray())
             {
                 agents_it++;
             }
@@ -2333,11 +2137,9 @@ LLHTTPRegistration<CoarseLocationUpdate>
    gHTTPRegistrationCoarseLocationUpdate(
        "/message/CoarseLocationUpdate");
 
-
 // the deprecated coarse location handler
 void LLViewerRegion::updateCoarseLocations(LLMessageSystem* msg)
 {
-
     mMapAvatars.clear();
     mMapAvatarIDs.clear(); // only matters in a rare case but it's good to be safe.
 
@@ -2378,14 +2180,16 @@ void LLViewerRegion::updateCoarseLocations(LLMessageSystem* msg)
         if( i != agent_index)
         {
             mMapAvatars.push_back(encodeCoarsePosition(x_pos, y_pos, z_pos));
-            if(has_agent_data)
-            {
-                mMapAvatarIDs.push_back(agent_id);
-            }
+            mMapAvatarIDs.push_back(agent_id); // [S24] one id per position, null without AgentData
         }
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | SIMULATOR FEATURES                                                      |
+// +-------------------------------------------------------------------------+
+
+// [LL] region summary as LLSD
 void LLViewerRegion::getInfo(LLSD& info)
 {
     info["Region"]["Host"] = getHost().getIPandPort();
@@ -2396,42 +2200,30 @@ void LLViewerRegion::getInfo(LLSD& info)
     info["Region"]["Handle"]["y"] = (LLSD::Integer)y;
 }
 
+// [LL] starts the SimulatorFeatures request
 void LLViewerRegion::requestSimulatorFeatures()
 {
-    LL_DEBUGS("SimulatorFeatures") << "region " << getName() << " ptr " << this
-                                   << " trying to request SimulatorFeatures" << LL_ENDL;
     // kick off a request for simulator features
     std::string url = getCapability("SimulatorFeatures");
     if (!url.empty())
     {
-        std::string coroname =
-            LLCoros::instance().launch("LLViewerRegionImpl::requestSimulatorFeatureCoro",
-                                       boost::bind(&LLViewerRegionImpl::requestSimulatorFeatureCoro, url, getHandle()));
+        LLCoros::instance().launch("LLViewerRegionImpl::requestSimulatorFeatureCoro",
+                                   boost::bind(&LLViewerRegionImpl::requestSimulatorFeatureCoro, url, getHandle()));
 
         // requestSimulatorFeatures can be called from other coros,
         // launch() acts like a suspend()
         // Make sure we are still good to do
         LLCoros::checkStop();
-
-        // S24 REGION PERF: SimulatorFeatures coroutine launch
-        // CRITICAL: This executes on EVERY region entry (teleport, crossing, login)
-        // Silent launch - this is normal operation, debug logging available if needed
-        LL_DEBUGS("AppInit", "SimulatorFeatures") << "Launching " << coroname << " requesting simulator features from " << url << " for region " << getRegionID() << LL_ENDL;
-    }
-    else
-    {
-        // S24 REGION PERF: SimulatorFeatures capability not available
-        // CRITICAL: This is NORMAL on old/incompatible grids that don't support SimulatorFeatures
-        // Viewer falls back to defaults - silent fallback for compatibility
-        LL_DEBUGS("AppInit", "SimulatorFeatures") << "SimulatorFeatures cap not set" << LL_ENDL;
     }
 }
 
+// [LL] notifies when features arrive
 boost::signals2::connection LLViewerRegion::setSimulatorFeaturesReceivedCallback(const caps_received_signal_t::slot_type& cb)
 {
     return mSimulatorFeaturesReceivedSignal.connect(cb);
 }
 
+// [LL] fires the features signal once
 void LLViewerRegion::setSimulatorFeaturesReceived(bool received)
 {
     mSimulatorFeaturesReceived = received;
@@ -2442,23 +2234,21 @@ void LLViewerRegion::setSimulatorFeaturesReceived(bool received)
     }
 }
 
+// [LL] features have arrived
 bool LLViewerRegion::simulatorFeaturesReceived() const
 {
     return mSimulatorFeaturesReceived;
 }
 
+// [LL] copy of the features map
 void LLViewerRegion::getSimulatorFeatures(LLSD& sim_features) const
 {
     sim_features = mSimulatorFeatures;
-
 }
 
+// [LL] stores features and applies dependent settings on the main loop
 void LLViewerRegion::setSimulatorFeatures(const LLSD& sim_features)
 {
-    std::stringstream str;
-
-    LLSDSerialize::toPrettyXML(sim_features, str);
-    LL_INFOS() << "region " << getName() << " "  << str.str() << LL_ENDL;
     mSimulatorFeatures = sim_features;
 
     setSimulatorFeaturesReceived(true);
@@ -2534,9 +2324,12 @@ void LLViewerRegion::setSimulatorFeatures(const LLSD& sim_features)
             }
         };
 
-
     LLAppViewer::instance()->postToMainCoro(work);
 }
+
+// +-------------------------------------------------------------------------+
+// | OBJECT CACHE PROTOCOL - orphans, updates, probes, misses                |
+// +-------------------------------------------------------------------------+
 
 //this is called when the parent is not cacheable.
 //move all orphan children out of cache and insert to rendering octree.
@@ -2556,6 +2349,7 @@ void LLViewerRegion::findOrphans(U32 parent_id)
     }
 }
 
+// [LL] files a cache entry: pipeline, parent, orphan list or cache tree
 void LLViewerRegion::decodeBoundingInfo(LLVOCacheEntry* entry)
 {
     if(!sVOCacheCullingEnabled)
@@ -2650,28 +2444,24 @@ void LLViewerRegion::decodeBoundingInfo(LLVOCacheEntry* entry)
         //2, parent is not in the cache, put into the orphan list.
         if(!parent)
         {
-            if(!same_old_parent)
+            //check if parent is non-cacheable and already created
+            if(isNonCacheableObjectCreated(parent_id))
             {
-                //check if parent is non-cacheable and already created
-                if(isNonCacheableObjectCreated(parent_id))
-                {
-                    //parent is visible, so is the child.
-                    addVisibleChildCacheEntry(NULL, entry);
-                }
-                else
-                {
-                    entry->setBoundingInfo(pos, scale);
-                    mOrphanMap[parent_id].push_back(entry->getLocalID());
-                }
+                //parent is visible, so is the child.
+                addVisibleChildCacheEntry(NULL, entry);
             }
             else
             {
+                // [S24] filed even when the parent id is unchanged: a child re-sent before its killed
+                // parent was otherwise in no list and stayed missing until relog
                 entry->setBoundingInfo(pos, scale);
+                add_orphan(mOrphanMap[parent_id], entry->getLocalID());
             }
         }
         else //parent in cache.
         {
-            if(!parent->isState(LLVOCacheEntry::INACTIVE))
+            // [S24] only an ACTIVE parent can queue a child; otherwise it holds it until its drawable is created
+            if(parent->isState(LLVOCacheEntry::ACTIVE))
             {
                 //parent is visible, so is the child.
                 addVisibleChildCacheEntry(parent, entry);
@@ -2681,7 +2471,7 @@ void LLViewerRegion::decodeBoundingInfo(LLVOCacheEntry* entry)
                 entry->setBoundingInfo(pos, scale);
                 parent->addChild(entry);
 
-                if(parent->getGroup()) //re-insert parent to vo-cache tree because its bounding info changed.
+                if(parent->isState(LLVOCacheEntry::INACTIVE) && parent->getGroup()) //re-insert parent to vo-cache tree because its bounding info changed.
                 {
                     removeFromVOCacheTree(parent);
                     addToVOCacheTree(parent);
@@ -2724,6 +2514,7 @@ void LLViewerRegion::decodeBoundingInfo(LLVOCacheEntry* entry)
     return ;
 }
 
+// [LL] stores a full object update in the cache
 LLViewerRegion::eCacheUpdateResult LLViewerRegion::cacheFullUpdate(LLDataPackerBinaryBuffer &dp, U32 flags)
 {
     eCacheUpdateResult result;
@@ -2737,21 +2528,26 @@ LLViewerRegion::eCacheUpdateResult LLViewerRegion::cacheFullUpdate(LLDataPackerB
 
     if (entry)
     {
+        const bool was_valid = entry->isValid();
         entry->setValid();
 
         // we've seen this object before
         if (entry->getCRC() == crc)
         {
-            LL_DEBUGS("AnimatedObjects") << " got dupe for local_id " << local_id << LL_ENDL;
-
             // Record a hit
             entry->recordDupe();
             result = CACHE_UPDATE_DUPE;
+
+            // [S24] an entry that was invalid (killed, or loaded from disk and not yet probed) has to be
+            // queued again here, else probeCache() treats it as handled and it is missing until relog
+            if (!was_valid)
+            {
+                entry->setUpdateFlags(flags);
+                decodeBoundingInfo(entry);
+            }
         }
         else //CRC changed
         {
-            LL_DEBUGS("AnimatedObjects") << " got update for local_id " << local_id << LL_ENDL;
-
             // Update the cache entry
             entry->updateEntry(crc, dp);
 
@@ -2762,8 +2558,6 @@ LLViewerRegion::eCacheUpdateResult LLViewerRegion::cacheFullUpdate(LLDataPackerB
     }
     else
     {
-        LL_DEBUGS("AnimatedObjects") << " got first notification for local_id " << local_id << LL_ENDL;
-
         // we haven't seen this object before
         // Create new entry and add to map
         result = CACHE_UPDATE_ADDED;
@@ -2779,13 +2573,7 @@ LLViewerRegion::eCacheUpdateResult LLViewerRegion::cacheFullUpdate(LLDataPackerB
     return result;
     }
 
-LLViewerRegion::eCacheUpdateResult LLViewerRegion::cacheFullUpdate(LLViewerObject* objectp, LLDataPackerBinaryBuffer &dp, U32 flags)
-{
-    eCacheUpdateResult result = cacheFullUpdate(dp, flags);
-
-    return result;
-}
-
+// [LL] stores or clears GLTF overrides
 void LLViewerRegion::cacheFullUpdateGLTFOverride(const LLGLTFOverrideCacheEntry &override_data)
 {
     U32 local_id = override_data.mLocalId;
@@ -2799,6 +2587,7 @@ void LLViewerRegion::cacheFullUpdateGLTFOverride(const LLGLTFOverrideCacheEntry 
     }
 }
 
+// [LL] entry that has an octree record
 LLVOCacheEntry* LLViewerRegion::getCacheEntryForOctree(U32 local_id)
 {
     if(!sVOCacheCullingEnabled)
@@ -2812,6 +2601,7 @@ LLVOCacheEntry* LLViewerRegion::getCacheEntryForOctree(U32 local_id)
     return entry;
 }
 
+// [LL] entry by local id, optionally including invalid ones
 LLVOCacheEntry* LLViewerRegion::getCacheEntry(U32 local_id, bool valid)
 {
     LLVOCacheEntry::vocache_entry_map_t::iterator iter = mImpl->mCacheMap.find(local_id);
@@ -2825,6 +2615,7 @@ LLVOCacheEntry* LLViewerRegion::getCacheEntry(U32 local_id, bool valid)
     return NULL;
 }
 
+// [LL] queues an object to request from the simulator
 void LLViewerRegion::addCacheMiss(U32 id, LLViewerRegion::eCacheMissType cache_miss_type)
 {
     mRegionCacheMissCount++;
@@ -2841,6 +2632,7 @@ bool LLViewerRegion::isNonCacheableObjectCreated(U32 local_id)
     return false;
 }
 
+// [LL] forgets a non-cacheable object
 void LLViewerRegion::removeFromCreatedList(U32 local_id)
 {
     if(mImpl && local_id > 0)
@@ -2853,6 +2645,7 @@ void LLViewerRegion::removeFromCreatedList(U32 local_id)
     }
     }
 
+// [LL] remembers a non-cacheable object
 void LLViewerRegion::addToCreatedList(U32 local_id)
 {
     if(mImpl && local_id > 0)
@@ -2865,8 +2658,6 @@ void LLViewerRegion::addToCreatedList(U32 local_id)
 // AND the CRC matches. JC
 bool LLViewerRegion::probeCache(U32 local_id, U32 crc, U32 flags, U8 &cache_miss_type)
 {
-    //llassert(mCacheLoaded);  This assert failes often, changing to early-out -- davep, 2010/10/18
-
     LLVOCacheEntry* entry = getCacheEntry(local_id, false);
 
     if (entry)
@@ -2898,13 +2689,10 @@ bool LLViewerRegion::probeCache(U32 local_id, U32 crc, U32 flags, U8 &cache_miss
             entry->setValid();
             decodeBoundingInfo(entry);
 
-            //loadCacheMiscExtras(local_id, entry, crc);
-
             return true;
         }
         else
         {
-            
             addCacheMiss(local_id, CACHE_MISS_TYPE_CRC);
             cache_miss_type = CACHE_MISS_TYPE_CRC;
         }
@@ -2919,11 +2707,13 @@ bool LLViewerRegion::probeCache(U32 local_id, U32 crc, U32 flags, U8 &cache_miss
     return false;
 }
 
+// [LL] queues a full-update request
 void LLViewerRegion::addCacheMissFull(const U32 local_id)
 {
     addCacheMiss(local_id, CACHE_MISS_TYPE_TOTAL);
 }
 
+// [LL] sends the queued misses
 void LLViewerRegion::requestCacheMisses()
 {
     if (!mCacheMissList.size())
@@ -2951,8 +2741,6 @@ void LLViewerRegion::requestCacheMisses()
         msg->addU8Fast(_PREHASH_CacheMissType, (*iter).mType);
         msg->addU32Fast(_PREHASH_ID, (*iter).mID);
 
-        LL_DEBUGS("AnimatedObjects") << "Requesting cache missed object " << (*iter).mID << LL_ENDL;
-
         blocks++;
 
         if (blocks >= 255)
@@ -2976,51 +2764,19 @@ void LLViewerRegion::requestCacheMisses()
     mCacheMissList.clear();
 }
 
-void LLViewerRegion::dumpCache()
-{
-    const S32 BINS = 4;
-    S32 hit_bin[BINS];
-    S32 change_bin[BINS];
+// [S24] dumpCache() removed: it only fed LL_INFOS, which is compiled out.
 
-    S32 i;
-    for (i = 0; i < BINS; ++i)
-    {
-        hit_bin[i] = 0;
-        change_bin[i] = 0;
-    }
-
-    LLVOCacheEntry *entry;
-    for(LLVOCacheEntry::vocache_entry_map_t::iterator iter = mImpl->mCacheMap.begin(); iter != mImpl->mCacheMap.end(); ++iter)
-    {
-        entry = iter->second ;
-
-        S32 hits = entry->getHitCount();
-        S32 changes = entry->getCRCChangeCount();
-
-        hits = llclamp(hits, 0, BINS-1);
-        changes = llclamp(changes, 0, BINS-1);
-
-        hit_bin[hits]++;
-        change_bin[changes]++;
-    }
-
-    LL_INFOS() << "Count " << mImpl->mCacheMap.size() << LL_ENDL;
-    for (i = 0; i < BINS; i++)
-    {
-        LL_INFOS() << "Hits " << i << " " << hit_bin[i] << LL_ENDL;
-    }
-    for (i = 0; i < BINS; i++)
-    {
-        LL_INFOS() << "Changes " << i << " " << change_bin[i] << LL_ENDL;
-    }
-    // TODO - add overrides cache too
-}
-
+// [S24] deferred to the next idleUpdate(): can be called while the lists that point into the map are being walked
 void LLViewerRegion::clearVOCacheFromMemory()
 {
-    mImpl->mCacheMap.clear();
+    mImpl->mClearCachePending = true;
 }
 
+// +-------------------------------------------------------------------------+
+// | HANDSHAKE AND CAPABILITIES                                              |
+// +-------------------------------------------------------------------------+
+
+// [LL] applies RegionHandshake and replies
 void LLViewerRegion::unpackRegionHandshake()
 {
     LLMessageSystem *msg = gMessageSystem;
@@ -3138,7 +2894,6 @@ void LLViewerRegion::unpackRegionHandshake()
         changed |= (tmp_f32 != compp->getStartHeight(3));
         compp->setStartHeight(3, tmp_f32);
 
-
         msg->getF32("RegionInfo", "TerrainHeightRange00", tmp_f32);
         changed |= (tmp_f32 != compp->getHeightRange(0));
         compp->setHeightRange(0, tmp_f32);
@@ -3189,7 +2944,6 @@ void LLViewerRegion::unpackRegionHandshake()
             });
         }
     }
-
 
     // Now that we have the name, we can load the cache file
     // off disk.
@@ -3366,22 +3120,16 @@ void LLViewerRegionImpl::buildCapabilityNames(LLSD& capabilityNames)
     // merge conflicts.
 }
 
+// [LL] new seed: reset and request; same seed: compare grants
 void LLViewerRegion::setSeedCapability(const std::string& url)
 {
     if (getCapability("Seed") == url)
     {
         setCapabilityDebug("Seed", url);
-        // S24 REGION PERF: Duplicate seed capability received
-        // CRITICAL: This executes during region crossings when seed cap arrives multiple times
-        // This is a KNOWN RACE CONDITION during crossings - handled by comparing cap sets
-        // Silent handling - comparison logic below will detect actual differences if any
-        LL_DEBUGS("CrossingCaps") <<  "Received duplicate seed capability for " << getRegionID() << ", posting to seed " <<
-                url << LL_ENDL;
 
         //Instead of just returning we build up a second set of seed caps and compare them
         //to the "original" seed cap received and determine why there is problem!
-        std::string coroname =
-            LLCoros::instance().launch("LLEnvironmentRequest::requestBaseCapabilitiesCompleteCoro",
+        LLCoros::instance().launch("LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro",
             boost::bind(&LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro, getHandle()));
 
         // setSeedCapability can be called from other coros,
@@ -3396,28 +3144,25 @@ void LLViewerRegion::setSeedCapability(const std::string& url)
     mImpl->mEventPoll = NULL;
 
     mImpl->mCapabilities.clear();
+    mImpl->mSeedCapAttempts = 0; // [S24] the retry budget belongs to this seed
     setCapability("Seed", url);
 
-    std::string coroname =
-        LLCoros::instance().launch("LLViewerRegionImpl::requestBaseCapabilitiesCoro",
+    LLCoros::instance().launch("LLViewerRegionImpl::requestBaseCapabilitiesCoro",
         boost::bind(&LLViewerRegionImpl::requestBaseCapabilitiesCoro, getHandle()));
 
     // setSeedCapability can be called from other coros,
     // launch() acts like a suspend()
     // Make sure we are still good to do
     LLCoros::checkStop();
-
-    // S24 REGION PERF: Seed capability coroutine launch
-    // CRITICAL: This executes on EVERY region entry (teleport, crossing, login)
-    // Silent launch - normal operation, debug logging available if needed
-    LL_DEBUGS("AppInit", "Capabilities") << "Launching " << coroname << " requesting seed capabilities from " << url << " for region " << getRegionID() << LL_ENDL;
 }
 
+// [LL] retries used on the current seed
 S32 LLViewerRegion::getNumSeedCapRetries()
 {
     return mImpl->mSeedCapAttempts;
 }
 
+// [LL] stores one capability URL
 void LLViewerRegion::setCapability(const std::string& name, const std::string& url)
 {
     if(name == "EventQueueGet")
@@ -3456,6 +3201,7 @@ void LLViewerRegion::setCapability(const std::string& name, const std::string& u
     }
 }
 
+// [LL] stores a URL from the repeat grant
 void LLViewerRegion::setCapabilityDebug(const std::string& name, const std::string& url)
 {
     // Continue to not add certain caps, as we do in setCapability. This is so they match up when we check them later.
@@ -3480,6 +3226,7 @@ void LLViewerRegion::setCapabilityDebug(const std::string& name, const std::stri
     }
 }
 
+// [LL] URL from the repeat grant
 std::string LLViewerRegion::getCapabilityDebug(std::string_view name) const
 {
     CapabilityMap::const_iterator iter = mImpl->mSecondCapabilitiesTracker.find(name);
@@ -3489,11 +3236,6 @@ std::string LLViewerRegion::getCapabilityDebug(std::string_view name) const
     }
 
     return iter->second;
-}
-
-bool LLViewerRegion::isSpecialCapabilityName(std::string_view name)
-{
-    return name == "EventQueueGet" || name == "UntrustedSimulatorMessage";
 }
 
 // S24 Testing
@@ -3508,21 +3250,25 @@ std::string LLViewerRegion::getCapability(std::string_view name) const
     return iter->second;
 }
 
+// [LL] capability has been granted
 bool LLViewerRegion::isCapabilityAvailable(std::string_view name) const
 {
     return mImpl->mCapabilities.contains(name);
 }
 
+// [LL] full list has arrived
 bool LLViewerRegion::capabilitiesReceived() const
 {
     return mCapabilitiesState == CAPABILITIES_STATE_RECEIVED;
 }
 
+// [LL] request gave up
 bool LLViewerRegion::capabilitiesError() const
 {
     return mCapabilitiesState == CAPABILITIES_STATE_ERROR;
 }
 
+// [LL] marks arrival and fires the signal
 void LLViewerRegion::setCapabilitiesReceived(bool received)
 {
     mCapabilitiesState = received ? CAPABILITIES_STATE_RECEIVED : CAPABILITIES_STATE_INIT;
@@ -3543,22 +3289,25 @@ void LLViewerRegion::setCapabilitiesReceived(bool received)
     }
 }
 
+// [LL] marks the request as failed
 void LLViewerRegion::setCapabilitiesError()
 {
     mCapabilitiesState = CAPABILITIES_STATE_ERROR;
 }
 
+// [LL] notifies when capabilities arrive
 boost::signals2::connection LLViewerRegion::setCapabilitiesReceivedCallback(const caps_received_signal_t::slot_type& cb)
 {
     return mCapabilitiesReceivedSignal.connect(cb);
 }
 
+// [LL] dumps the capability list
 void LLViewerRegion::logActiveCapabilities() const
 {
     log_capabilities(mImpl->mCapabilities);
 }
 
-
+// [LL] POST to a capability
 bool LLViewerRegion::requestPostCapability(const std::string &capName, LLSD &postData, httpCallback_t cbSuccess, httpCallback_t cbFailure)
 {
     std::string url = getCapability(capName);
@@ -3574,6 +3323,7 @@ bool LLViewerRegion::requestPostCapability(const std::string &capName, LLSD &pos
     return true;
 }
 
+// [LL] GET from a capability
 bool LLViewerRegion::requestGetCapability(const std::string &capName, httpCallback_t cbSuccess, httpCallback_t cbFailure)
 {
     std::string url;
@@ -3591,6 +3341,7 @@ bool LLViewerRegion::requestGetCapability(const std::string &capName, httpCallba
     return true;
 }
 
+// [LL] DELETE on a capability
 bool LLViewerRegion::requestDelCapability(const std::string &capName, httpCallback_t cbSuccess, httpCallback_t cbFailure)
 {
     std::string url;
@@ -3607,6 +3358,7 @@ bool LLViewerRegion::requestDelCapability(const std::string &capName, httpCallba
     return true;
 }
 
+// [LL] asks for the default or 360 interest list
 void LLViewerRegion::setInterestListMode(const std::string &new_mode)
 {
     if (new_mode != mInterestListMode)
@@ -3622,38 +3374,36 @@ void LLViewerRegion::setInterestListMode(const std::string &new_mode)
 
         LLSD body;
         body["mode"] = mInterestListMode;
-        if (requestPostCapability("InterestList", body,
-                                  [](const LLSD &response) {
-                                      LL_DEBUGS("360Capture") << "InterestList capability responded: \n"
-                                          << ll_pretty_print_sd(response) << LL_ENDL;
-                                  }))
+
+        // [S24] a failed POST forgets the mode, so it can be asked for again
+        const U64 handle = getHandle();
+        const std::string mode = mInterestListMode;
+        auto on_failure = [handle, mode](const LLSD&)
         {
-            LL_DEBUGS("360Capture") << "Region " << getRegionID()
-                                    << " Successfully posted an InterestList capability request with payload: \n"
-                                    << ll_pretty_print_sd(body) << LL_ENDL;
-        }
-        else
+            LL_WARNS("360Capture") << "InterestList POST failed for mode " << mode << LL_ENDL;
+            LLViewerRegion* regionp = LLWorld::instanceExists() ? LLWorld::getInstance()->getRegionFromHandle(handle) : nullptr;
+            if (regionp && regionp->mInterestListMode == mode)
+            {
+                regionp->mInterestListMode.clear();
+            }
+        };
+
+        if (!requestPostCapability("InterestList", body, nullptr, on_failure))
         {
             LL_WARNS("360Capture") << "Region " << getRegionID()
                                    << " Unable to post an InterestList capability request with payload: \n"
                                    << ll_pretty_print_sd(body) << LL_ENDL;
+            mInterestListMode.clear();
         }
-    }
-    else
-    {
-        LL_DEBUGS("360Capture") << "Region " << getRegionID() << "No change, skipping Interest List mode POST to "
-                                << new_mode << " mode" << LL_ENDL;
     }
 }
 
-
+// [LL] clears the server's interest list
 void LLViewerRegion::resetInterestList()
 {
-    if (requestDelCapability("InterestList", [](const LLSD &response) {
-                            LL_DEBUGS("360Capture") << "InterestList capability DEL responded: \n" << ll_pretty_print_sd(response) << LL_ENDL;
-                        }))
+    if (requestDelCapability("InterestList", nullptr))
     {
-        LL_DEBUGS("360Capture") << "Region " << getRegionID() << " Successfully reset InterestList capability" << LL_ENDL;
+        mInterestListMode = IL_MODE_DEFAULT;
     }
     else
     {
@@ -3661,7 +3411,11 @@ void LLViewerRegion::resetInterestList()
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | PARTITIONS, QUERIES AND FEATURE FLAGS                                   |
+// +-------------------------------------------------------------------------+
 
+// [LL] render partition by type
 LLSpatialPartition *LLViewerRegion::getSpatialPartition(U32 type)
 {
     if (type < mImpl->mObjectPartition.size() && type < PARTITION_VO_CACHE)
@@ -3671,6 +3425,7 @@ LLSpatialPartition *LLViewerRegion::getSpatialPartition(U32 type)
     return NULL;
 }
 
+// [LL] object cache octree
 LLVOCachePartition* LLViewerRegion::getVOCachePartition()
 {
     if(PARTITION_VO_CACHE < mImpl->mObjectPartition.size())
@@ -3680,19 +3435,23 @@ LLVOCachePartition* LLViewerRegion::getVOCachePartition()
     return NULL;
 }
 
+// [LL] any box straddles a parcel boundary
 bool LLViewerRegion::objectsCrossParcel(const std::vector<LLBBox>& boxes) const
 {
     return mParcelOverlay && mParcelOverlay->encroachesOnNearbyParcel(boxes);
 }
 
+// [LL] adjacent regions
 void LLViewerRegion::getNeighboringRegions( std::vector<LLViewerRegion*>& uniqueRegions )
 {
     mImpl->mLandp->getNeighboringRegions( uniqueRegions );
 }
+// [LL] adjacent region maturity
 void LLViewerRegion::getNeighboringRegionsStatus( std::vector<S32>& regions )
 {
     mImpl->mLandp->getNeighboringRegionsStatus( regions );
 }
+// [LL] opens the server release notes
 void LLViewerRegion::showReleaseNotes()
 {
     std::string url = this->getCapability("ServerReleaseNotes");
@@ -3708,34 +3467,40 @@ void LLViewerRegion::showReleaseNotes()
     mReleaseNotesRequested = false;
 }
 
+// [LL] host and name for capability errors
 std::string LLViewerRegion::getDescription() const
 {
     return stringize(*this);
 }
 
+// [LL] feature flag
 bool LLViewerRegion::meshUploadEnabled() const
 {
     return (mSimulatorFeatures.has("MeshUploadEnabled") &&
         mSimulatorFeatures["MeshUploadEnabled"].asBoolean());
 }
 
+// [LL] feature flag
 bool LLViewerRegion::bakesOnMeshEnabled() const
 {
     return (mSimulatorFeatures.has("BakesOnMeshEnabled") &&
         mSimulatorFeatures["BakesOnMeshEnabled"].asBoolean());
 }
 
+// [LL] feature flag
 bool LLViewerRegion::dynamicPathfindingEnabled() const
 {
     return ( mSimulatorFeatures.has("DynamicPathfindingEnabled") &&
              mSimulatorFeatures["DynamicPathfindingEnabled"].asBoolean());
 }
 
+// [LL] feature flag
 bool LLViewerRegion::avatarHoverHeightEnabled() const
 {
     return ( mSimulatorFeatures.has("AvatarHoverHeightEnabled") &&
              mSimulatorFeatures["AvatarHoverHeightEnabled"].asBoolean());
 }
+// [LL] feature flag
 bool LLViewerRegion::gameControlEnabled() const
 {
     return ( mSimulatorFeatures.has("GameControlEnabled") &&
@@ -3744,6 +3509,7 @@ bool LLViewerRegion::gameControlEnabled() const
 
 /* Static Functions */
 
+// [LL] prints a capability map
 void log_capabilities(const CapabilityMap &capmap)
 {
     // Copy into sorted map for ordered output
@@ -3762,6 +3528,7 @@ void log_capabilities(const CapabilityMap &capmap)
     }
     LL_WARNS() << "log_capabilities: Dumped " << count << " entries." << LL_ENDL;
 }
+// [LL] restarts the materials request throttle
 void LLViewerRegion::resetMaterialsCapThrottle()
 {
     F32 requests_per_sec =  1.0f; // original default;
@@ -3769,42 +3536,37 @@ void LLViewerRegion::resetMaterialsCapThrottle()
         && mSimulatorFeatures["RenderMaterialsCapability"].isReal() )
     {
         requests_per_sec = (F32)mSimulatorFeatures["RenderMaterialsCapability"].asReal();
-        if ( requests_per_sec == 0.0f )
+        if (!(requests_per_sec > 0.f)) // [S24] also catches negative and NaN
         {
             requests_per_sec = 1.0f;
             LL_WARNS("Materials")
                 << "region '" << getName()
-                << "' returned zero for RenderMaterialsCapability; using default "
+                << "' returned an unusable RenderMaterialsCapability; using default "
                 << requests_per_sec << " per second"
                 << LL_ENDL;
         }
-        LL_DEBUGS("Materials") << "region '" << getName()
-                               << "' RenderMaterialsCapability " << requests_per_sec
-                               << LL_ENDL;
-    }
-    else
-    {
-        LL_DEBUGS("Materials")
-            << "region '" << getName()
-            << "' did not return RenderMaterialsCapability, using default "
-            << requests_per_sec << " per second"
-            << LL_ENDL;
     }
 
     mMaterialsCapThrottleTimer.resetWithExpiry( 1.0f / requests_per_sec );
 }
 
+// [LL] materials batch limit
 U32 LLViewerRegion::getMaxMaterialsPerTransaction() const
 {
     U32 max_entries = 50; // original hard coded default
     if (   mSimulatorFeatures.has( "MaxMaterialsPerTransaction" )
         && mSimulatorFeatures[ "MaxMaterialsPerTransaction" ].isInteger())
     {
-        max_entries = mSimulatorFeatures[ "MaxMaterialsPerTransaction" ].asInteger();
+        const S32 server_max = mSimulatorFeatures[ "MaxMaterialsPerTransaction" ].asInteger();
+        if (server_max > 0) // [S24] a negative value would wrap
+        {
+            max_entries = server_max;
+        }
     }
     return max_entries;
 }
 
+// [LL] simulator host name
 std::string LLViewerRegion::getSimHostName()
 {
     if (mSimulatorFeaturesReceived)
@@ -3814,7 +3576,7 @@ std::string LLViewerRegion::getSimHostName()
     return std::string("...");
 }
 
-
+// [LL] region uses WebRTC voice
 bool LLViewerRegion::isRegionWebRTCEnabled()
 {
     if (mSimulatorFeaturesReceived && mSimulatorFeatures.has("VoiceServerType"))
@@ -3824,6 +3586,7 @@ bool LLViewerRegion::isRegionWebRTCEnabled()
     return false;
 }
 
+// [LL] applies cached GLTF overrides to a created object
 void LLViewerRegion::applyCacheMiscExtras(LLViewerObject* obj)
 {
     llassert(obj);

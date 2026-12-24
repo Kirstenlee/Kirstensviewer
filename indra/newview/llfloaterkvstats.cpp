@@ -24,16 +24,17 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 
 #include "llfloaterkvstats.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvstats.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llui.h"
 #include "llview.h"
 #include "llviewercontrol.h"
@@ -62,13 +63,12 @@ namespace
     const kvtheme::Themed kBar(0.045f, 0.060f, 0.085f, 1.f);
     const kvtheme::Themed kTileBg(0.035f, 0.047f, 0.066f, 1.f);
     const kvtheme::Themed kGraphBg(0.024f, 0.033f, 0.048f, 1.f);
-    const LLColor4 kGrid(1.f, 1.f, 1.f, 0.045f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
-    const LLColor4 kMute(0.38f, 0.43f, 0.50f, 1.f);
-    const LLColor4 kGood(0.37f, 0.88f, 0.54f, 1.f);
-    const LLColor4 kWarn(1.f, 0.78f, 0.34f, 1.f);
-    const LLColor4 kCrit(1.f, 0.36f, 0.42f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kCrit = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4 kHitch(1.f, 0.36f, 0.42f, 0.55f);
 
     // one accent per section, in KVStatSection order
@@ -114,7 +114,7 @@ namespace
     LLColor4 withAlpha(const LLColor4& c, F32 a) { return LLColor4(c.mV[0], c.mV[1], c.mV[2], a); }
 
     // [S24] the text cut to fit max_w pixels, ending in ".." when it had to be shortened
-    std::string fitText(const LLFontDX* font, const std::string& str, S32 max_w)
+    std::string fitText(const DXFont* font, const std::string& str, S32 max_w)
     {
         if (max_w <= 0) { return std::string(); }
         if (font->getWidth(str) <= max_w) { return str; }
@@ -153,12 +153,12 @@ namespace
     struct TextCmd
     {
         std::string text;
-        LLFontDX* font;
+        DXFont* font;
         S32 x;
         S32 y;
         LLColor4 color;
-        LLFontDX::HAlign halign;
-        LLFontDX::VAlign valign;
+        DXFont::HAlign halign;
+        DXFont::VAlign valign;
     };
 
     // the numbers a tile shows for the window being displayed
@@ -214,8 +214,8 @@ private:
     void drawGraph(U32 series, const LLRect& g, const Window& w, const LLColor4& accent, bool mini);
     void drawTooltip(S32 width);
     void flushTexts(std::vector<TextCmd>& list);
-    void text(std::vector<TextCmd>& list, const std::string& s, LLFontDX* font, S32 x, S32 y, const LLColor4& c,
-        LLFontDX::HAlign h = LLFontDX::LEFT, LLFontDX::VAlign v = LLFontDX::TOP);
+    void text(std::vector<TextCmd>& list, const std::string& s, DXFont* font, S32 x, S32 y, const LLColor4& c,
+        DXFont::HAlign h = DXFont::LEFT, DXFont::VAlign v = DXFont::TOP);
     Window windowStats(U32 series) const;
     F32 windowValueAt(U32 series, F64 when) const;
 
@@ -248,8 +248,8 @@ private:
 static LLDefaultChildRegistry::Register<KVStatsView> r("kv_stats_view");
 
 // [S24] appends a text draw for later; positions are in view coordinates
-void KVStatsView::text(std::vector<TextCmd>& list, const std::string& s, LLFontDX* font, S32 x, S32 y, const LLColor4& c,
-    LLFontDX::HAlign h, LLFontDX::VAlign v)
+void KVStatsView::text(std::vector<TextCmd>& list, const std::string& s, DXFont* font, S32 x, S32 y, const LLColor4& c,
+    DXFont::HAlign h, DXFont::VAlign v)
 {
     TextCmd t;
     t.text = s;
@@ -341,7 +341,7 @@ void KVStatsView::draw()
     mGraphs.clear();
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     // scrolling content below the toolbar
@@ -379,9 +379,9 @@ void KVStatsView::draw()
 // [S24] sizes from the fonts' own line heights
 void KVStatsView::computeMetrics()
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     Metrics& m = mM;
     m.lh = std::max(sm->getLineHeight(), 10);
     m.blh = std::max(big->getLineHeight(), m.lh);
@@ -399,13 +399,13 @@ S32 KVStatsView::drawToolbar(S32 width, S32 height)
 {
     const S32 th = mM.toolbarH;
     const LLRect bar(0, height, width, height - th);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(bar, kvui::glassFill(kBar), true);
     dx_line_2d(0, height - th, width, height - th, withAlpha(kAccent[0], 0.35f));
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* title_font = LLFontDX::getFontSansSerifBold();
-    const std::string title = "S24 " + kvtr("Statistics");
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* title_font = DXFont::getFontSansSerifBold();
+    const std::string title = kvui::headTitle("S24 " + kvtr("Statistics"));
     const S32 title_w = title_font->getWidth(title) + 2 * kPad;
 
     struct Btn { std::string label; HitKind kind; S32 arg; bool on; bool gap_before; };
@@ -441,7 +441,7 @@ S32 KVStatsView::drawToolbar(S32 width, S32 height)
 
     if (chosen->title)
     {
-        text(mBarText, title, title_font, kPad, height - th / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        text(mBarText, title, title_font, kPad, height - th / 2, kText, DXFont::LEFT, DXFont::VCENTER);
     }
 
     S32 x = width - kPad;
@@ -450,9 +450,12 @@ S32 KVStatsView::drawToolbar(S32 width, S32 height)
         if (b.gap_before) { x -= 6; }
         const S32 bw = btn_w(b);
         const LLRect r(x - bw, height - 5, x, height - th + 5);
-        dx_rect_2d(r, b.on ? withAlpha(kAccent[0], 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(r, b.on ? withAlpha(kAccent[0], 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-        text(mBarText, b.label, sm, r.mLeft + bw / 2, r.mBottom + r.getHeight() / 2, b.on ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        if (!kvui::plate(r, kAccent[0], true, false, false, b.on, false))
+        {
+            dx_rect_2d(r, b.on ? withAlpha(kAccent[0], 0.22f) : kvpalette::veil(0.05f), true);
+            dx_rect_2d(r, b.on ? withAlpha(kAccent[0], 0.7f) : kvpalette::veil(0.14f), false);
+        }
+        text(mBarText, b.label, sm, r.mLeft + bw / 2, r.mBottom + r.getHeight() / 2, b.on ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         Hit h;
         h.rect = r;
         h.kind = b.kind;
@@ -472,9 +475,9 @@ S32 KVStatsView::drawHero(S32 top, S32 width)
     const S32 frame_i = KVStats::indexOf("frame");
     const S32 worst_i = KVStats::indexOf("worst");
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* huge = LLFontDX::getFontSansSerifHuge();
-    LLFontDX* sm_bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* huge = DXFont::getFontSansSerifHuge();
+    DXFont* sm_bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = mM.lh;
 
     const S32 box_w = width - 2 * kPad;
@@ -487,7 +490,7 @@ S32 KVStatsView::drawHero(S32 top, S32 width)
     if (box_w < 90 || fps_i < 0) { return top - hero_h - kGap; }
 
     const LLRect box(kPad, top, width - kPad, top - hero_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kvui::glassFill(kTileBg), true);
     dx_rect_2d(box, withAlpha(kAccent[0], 0.45f), false);
 
@@ -515,7 +518,7 @@ S32 KVStatsView::drawHero(S32 top, S32 width)
     const F32 used = std::clamp(std::isfinite(frame_ms) ? frame_ms / 16.67f : 0.f, 0.f, 1.5f);
     const S32 segs = std::clamp(bar_w / 12, 8, 28);
     const S32 seg_w = std::max(3, bar_w / segs);
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     for (S32 i = 0; i < segs; ++i)
     {
         const F32 f = (F32)(i + 1) / (F32)segs * 1.5f;
@@ -566,13 +569,13 @@ S32 KVStatsView::drawHero(S32 top, S32 width)
     const S32 n = std::clamp(bar_w / 2, 20, 120);
     const S32 sw = std::max(2, bar_w / n);
     const S32 strip_h = 12;
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     for (S32 i = 0; i < n; ++i)
     {
         const U32 total = KVStats::sampleCount();
         const S32 idx = (S32)total - n + i;
         const F32 v = (worst_i >= 0 && idx >= 0) ? KVStats::value((U32)worst_i, (U32)idx) : std::numeric_limits<F32>::quiet_NaN();
-        LLColor4 c(1.f, 1.f, 1.f, 0.05f);
+        LLColor4 c = kvpalette::veil(0.05f);
         if (std::isfinite(v)) { c = v < 22.f ? withAlpha(kAccent[0], 0.22f + std::min(1.f, v / 22.f) * 0.3f) : (v < 40.f ? withAlpha(kWarn, 0.8f) : withAlpha(kCrit, 0.9f)); }
         const S32 x0 = bar_l + i * sw, x1 = x0 + sw - 1;
         gDX.color4fv(c.mV);
@@ -604,18 +607,18 @@ S32 KVStatsView::drawSection(KVStatSection section, S32 top, S32 width)
 
     const LLColor4& acc = kAccent[si];
     const bool closed = (mClosedMask & (1u << si)) != 0;
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
 
     // header: marker, name, a note, and when collapsed the first statistic's value; the chevron sits on the right
     const LLRect head(kPad, top, width - kPad, top - mM.sectionH);
     const S32 mid = head.mTop - mM.sectionH / 2;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(head.mLeft + 2, mid + 4, head.mLeft + 10, mid - 4), acc, true);
     const S32 name_x = head.mLeft + 18;
     const std::string& name = kvtr(kSectionName[si]);
     const S32 name_w = bold->getWidth(name);
-    text(mContentText, name, bold, name_x, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    text(mContentText, name, bold, name_x, mid, kText, DXFont::LEFT, DXFont::VCENTER);
 
     const S32 right_x = head.mRight - 20;
     S32 lead_w = 0;
@@ -634,13 +637,13 @@ S32 KVStatsView::drawSection(KVStatSection section, S32 top, S32 width)
     const S32 note_w = sm->getWidth(note);
     if (note_x + note_w + 12 + lead_w <= right_x)
     {
-        text(mContentText, note, sm, note_x, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        text(mContentText, note, sm, note_x, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
     }
     if (!lead.empty())
     {
-        text(mContentText, lead, sm, right_x, mid, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        text(mContentText, lead, sm, right_x, mid, kDim, DXFont::RIGHT, DXFont::VCENTER);
     }
-    text(mContentText, closed ? "+" : "-", bold, head.mRight - 6, mid, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+    text(mContentText, closed ? "+" : "-", bold, head.mRight - 6, mid, kDim, DXFont::RIGHT, DXFont::VCENTER);
     Hit h;
     h.rect = head;
     h.kind = HIT_SECTION;
@@ -687,12 +690,12 @@ void KVStatsView::drawTile(U32 series, const LLRect& tile, const LLColor4& accen
     const bool have = std::isfinite(v);
     const int sev = severity(s, v);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(tile, kvui::glassFill(kTileBg), true);
     dx_rect_2d(tile, withAlpha(accent, 0.38f), false);
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = mM.lh;
     const S32 blh = mM.blh;
     const S32 x0 = tile.mLeft + 6;
@@ -704,9 +707,9 @@ void KVStatsView::drawTile(U32 series, const LLRect& tile, const LLColor4& accen
         const S32 mid = tile.mBottom + tile.getHeight() / 2;
         const S32 label_w = inner * 40 / 100;
         const S32 value_w = inner * 28 / 100;
-        text(mContentText, fitText(sm, s.label, label_w - 6), sm, x0, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        text(mContentText, fitText(sm, s.label, label_w - 6), sm, x0, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
         const std::string value = have ? fmtValue(v, s.decimals) + (s.unit.empty() ? "" : " " + s.unit) : std::string("--");
-        text(mContentText, fitText(sm, value, value_w - 6), sm, x0 + label_w, mid, severityColor(sev), LLFontDX::LEFT, LLFontDX::VCENTER);
+        text(mContentText, fitText(sm, value, value_w - 6), sm, x0 + label_w, mid, severityColor(sev), DXFont::LEFT, DXFont::VCENTER);
         const LLRect g(x0 + label_w + value_w, tile.mTop - 3, x1, tile.mBottom + 3);
         if (g.getWidth() >= 48)
         {
@@ -722,7 +725,7 @@ void KVStatsView::drawTile(U32 series, const LLRect& tile, const LLColor4& accen
     text(mContentText, fitText(sm, s.label, show_src ? inner - src_w - 10 : inner), sm, x0, y, kDim);
     if (show_src)
     {
-        text(mContentText, s.source, sm, x1, y, kMute, LLFontDX::RIGHT);
+        text(mContentText, s.source, sm, x1, y, kMute, DXFont::RIGHT);
     }
     y -= lh + 1;
 
@@ -747,7 +750,7 @@ void KVStatsView::drawTile(U32 series, const LLRect& tile, const LLColor4& accen
         const std::string delta = kvtrf("[PERCENT] vs avg", { { "[PERCENT]", llformat("%s%.0f%%", pct >= 0.f ? "+" : "-", std::fabs(pct)) } });
         if (used_w + 10 + sm->getWidth(delta) <= inner)
         {
-            text(mContentText, delta, sm, x1, unit_y, kMute, LLFontDX::RIGHT);
+            text(mContentText, delta, sm, x1, unit_y, kMute, DXFont::RIGHT);
         }
     }
 
@@ -768,13 +771,13 @@ void KVStatsView::drawTile(U32 series, const LLRect& tile, const LLColor4& accen
         if (all)
         {
             text(mContentText, t_min, sm, x0, fy, kMute);
-            text(mContentText, t_avg, sm, x0 + inner / 2, fy, kDim, LLFontDX::HCENTER);
+            text(mContentText, t_avg, sm, x0 + inner / 2, fy, kDim, DXFont::HCENTER);
         }
         else if (avg_peak)
         {
             text(mContentText, t_avg, sm, x0, fy, kDim);
         }
-        text(mContentText, fitText(sm, t_peak, inner), sm, x1, fy, withAlpha(accent, 0.95f), LLFontDX::RIGHT);
+        text(mContentText, fitText(sm, t_peak, inner), sm, x1, fy, withAlpha(accent, 0.95f), DXFont::RIGHT);
     }
 }
 
@@ -810,7 +813,7 @@ namespace
     void ribbon(const std::vector<LLVector2>& p, F32 half, const LLColor4& c)
     {
         if (p.size() < 2) { return; }
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(c.mV);
         for (size_t i = 0; i < p.size(); ++i)
         {
@@ -837,7 +840,7 @@ void KVStatsView::drawGraph(U32 series, const LLRect& g, const Window& w, const 
     const S32 gh = g.getHeight();
     if (gw < 12 || gh < 6) { return; }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(g, kvui::glassFill(kGraphBg), true);
 
     // axis
@@ -854,8 +857,8 @@ void KVStatsView::drawGraph(U32 series, const LLRect& g, const Window& w, const 
     // time-anchored grid (scrolls with the data) plus three level lines
     if (!mini)
     {
-        gDX.begin(LLRender::LINES);
-        gDX.color4fv(kGrid.mV);
+        gDX.begin(DXRender::LINES);
+        gDX.color4fv(kvpalette::veil(0.045f).mV);
         const F64 step = window / 8.0;
         for (F64 t = std::floor((mNow - window) / step) * step; t <= mNow; t += step)
         {
@@ -874,7 +877,7 @@ void KVStatsView::drawGraph(U32 series, const LLRect& g, const Window& w, const 
     // hitch ticks
     if (!mini)
     {
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         gDX.color4fv(kHitch.mV);
         for (const KVStats::Event& e : KVStats::hitches())
         {
@@ -913,7 +916,7 @@ void KVStatsView::drawGraph(U32 series, const LLRect& g, const Window& w, const 
     densify(pts, dense, 2);
 
     // wash under the curve
-    gDX.begin(LLRender::TRIANGLE_STRIP);
+    gDX.begin(DXRender::TRIANGLE_STRIP);
     for (const LLVector2& p : dense)
     {
         gDX.color4f(accent.mV[0], accent.mV[1], accent.mV[2], mini ? 0.26f : 0.30f);
@@ -926,7 +929,7 @@ void KVStatsView::drawGraph(U32 series, const LLRect& g, const Window& w, const 
     // average (dashed) and peak lines, and the ceiling for memory graphs
     if (!mini)
     {
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         const F32 ay = Y(w.avg);
         gDX.color4f(1.f, 1.f, 1.f, 0.30f);
         for (F32 x = (F32)g.mLeft; x < (F32)g.mRight - 4.f; x += 8.f)
@@ -957,7 +960,7 @@ void KVStatsView::drawGraph(U32 series, const LLRect& g, const Window& w, const 
     {
         const F32 y = Y(std::isfinite(w.last) ? w.last : w.avg);
         const F32 x = (F32)g.mRight;
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4f(1.f, 1.f, 1.f, 0.9f);
         gDX.vertex2f(x, y); gDX.vertex2f(x - 7.f, y + 4.f); gDX.vertex2f(x - 7.f, y - 4.f);
         gDX.end();
@@ -972,7 +975,7 @@ void KVStatsView::drawGraph(U32 series, const LLRect& g, const Window& w, const 
             {
                 const F64 frac = (F64)(mMouseX - hr.rect.mLeft) / (F64)std::max(1, hr.rect.getWidth());
                 const F32 x = (F32)g.mLeft + (F32)(frac * gw);
-                gDX.begin(LLRender::LINES);
+                gDX.begin(DXRender::LINES);
                 gDX.color4f(1.f, 1.f, 1.f, 0.55f);
                 gDX.vertex2f(x, (F32)g.mBottom); gDX.vertex2f(x, (F32)g.mTop);
                 gDX.end();
@@ -1001,15 +1004,15 @@ void KVStatsView::drawTooltip(S32 width)
         const F64 ago = mNow - when;
         const std::string age = ago < 0.5 ? kvtr("now") : kvtrf("[SECONDS] s ago", { { "[SECONDS]", std::to_string((int)std::lround(ago)) } });
         const std::string buf = llformat("%s %s   %s", std::isfinite(v) ? fmtValue(v, s.decimals).c_str() : "--", s.unit.c_str(), age.c_str());
-        LLFontDX* f = LLFontDX::getFontSansSerifSmall();
+        DXFont* f = DXFont::getFontSansSerifSmall();
         const S32 w = f->getWidth(buf) + 14;
         const S32 x = std::min(width - w - 4, mMouseX + 14);
         const S32 y = mMouseY + 22;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const LLRect box(x, y + 16, x + w, y);
         dx_rect_2d(box, kvtheme::themed(LLColor4(0.01f, 0.015f, 0.025f, 0.94f)), true);
-        dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.22f), false);
-        text(mBarText, buf, f, x + 7, y + 8, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        dx_rect_2d(box, kvpalette::veil(0.22f), false);
+        text(mBarText, buf, f, x + 7, y + 8, kText, DXFont::LEFT, DXFont::VCENTER);
         return;
     }
 }

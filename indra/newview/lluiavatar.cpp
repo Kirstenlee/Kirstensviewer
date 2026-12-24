@@ -28,7 +28,7 @@
 #include "lluiavatar.h"
 #include "llagent.h" //  Get state values from here
 #include "llviewerobjectlist.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llanimationstates.h"
 #include "llviewercontrol.h"
 #include "llmeshrepository.h"

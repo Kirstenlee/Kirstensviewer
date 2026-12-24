@@ -128,7 +128,6 @@ public:
 
     void                    save() const;
     void                    load();
-    void                    dump() const;
 
 private:
 

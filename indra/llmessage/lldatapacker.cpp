@@ -1492,10 +1492,7 @@ bool LLDataPackerAsciiBuffer::unpackUUID(LLUUID& value, const char* name)
 	return false;
 }
 
-void LLDataPackerAsciiBuffer::dump()
-{
-	LL_INFOS() << "Buffer: " << mBufferp << LL_ENDL;
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLDataPackerAsciiBuffer::writeIndentedName(const char* name)
 {

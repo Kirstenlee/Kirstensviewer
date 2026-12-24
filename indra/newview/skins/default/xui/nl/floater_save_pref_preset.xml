@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="save_pref_preset" title="Grafische preset opslaan"><button name="cancel" label="Annuleer" /><text name="Preset">Typ een naam voor de preset of kies een bestaande preset.</text></floater>

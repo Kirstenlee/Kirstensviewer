@@ -52,7 +52,7 @@ public:
     {
         Optional<LLUIColor>             color;
         Optional<bool>                  can_apply_immediately;
-        Optional<LLUIImage*>            alpha_background_image;
+        Optional<DXUIImage*>            alpha_background_image;
         Optional<commit_callback_t>     cancel_callback;
         Optional<commit_callback_t>     select_callback;
         Optional<commit_callback_t>     preview_callback;
@@ -85,7 +85,7 @@ public:
     void            setOnCancelCallback(commit_callback_t cb) { mOnCancelCallback = cb; }
     void            setOnSelectCallback(commit_callback_t cb) { mOnSelectCallback = cb; }
     void            setPreviewCallback(commit_callback_t cb) { mPreviewCallback = cb; }
-    void            setFallbackImage(LLPointer<LLUIImage> image) { mFallbackImage = image; }
+    void            setFallbackImage(LLPointer<DXUIImage> image) { mFallbackImage = image; }
 
     void            showPicker(bool take_focus);
 
@@ -114,8 +114,8 @@ protected:
     S32                     mLabelWidth,
                             mLabelHeight;
 
-    LLPointer<LLUIImage> mAlphaGradientImage;
-    LLPointer<LLUIImage> mFallbackImage;
+    LLPointer<DXUIImage> mAlphaGradientImage;
+    LLPointer<DXUIImage> mFallbackImage;
 };
 
 #endif  // LL_LLBUTTON_H

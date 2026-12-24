@@ -122,7 +122,7 @@ void LLScriptEditor::drawLineNumbers()
             {
                 const LLWString ltext = utf8str_to_wstring(llformat("%d", mLuauLanguage ? line.mLineNum + 1 : line.mLineNum));
                 bool is_cur_line = cursor_line == line.mLineNum;
-                const U8 style = is_cur_line ? LLFontDX::BOLD : LLFontDX::NORMAL;
+                const U8 style = is_cur_line ? DXFont::BOLD : DXFont::NORMAL;
                 const LLColor4& fg_color = is_cur_line ? mCursorColor : mReadOnlyFgColor;
                 getScriptFont()->render(
                                  ltext, // string to draw
@@ -130,10 +130,10 @@ void LLScriptEditor::drawLineNumbers()
                                  UI_TEXTEDITOR_LINE_NUMBER_MARGIN - 2, // x
                                  (F32)line_bottom, // y
                                  fg_color,
-                                 LLFontDX::RIGHT, // horizontal alignment
-                                 LLFontDX::BOTTOM, // vertical alignment
+                                 DXFont::RIGHT, // horizontal alignment
+                                 DXFont::BOTTOM, // vertical alignment
                                  style,
-                                 LLFontDX::NO_SHADOW,
+                                 DXFont::NO_SHADOW,
                                  S32_MAX, // max chars
                                  UI_TEXTEDITOR_LINE_NUMBER_MARGIN - 2); // max pixels
                 last_line_num = line.mLineNum;
@@ -219,7 +219,7 @@ void LLScriptEditor::drawSelectionBackground()
     {
         std::vector<LLRect> selection_rects = getSelectionRects();
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const LLColor4& color = mReadOnly ? mReadOnlyFgColor : mFgColor;
         F32 alpha = hasFocus() ? 0.7f : 0.3f;
         alpha *= getDrawContext().mAlpha;
@@ -260,10 +260,10 @@ std::string LLScriptEditor::getScriptFontSize()
     return size_name;
 }
 
-LLFontDX* LLScriptEditor::getScriptFont()
+DXFont* LLScriptEditor::getScriptFont()
 {
     std::string font_size_name = mUseDefaultFontSize ? "Monospace" : getScriptFontSize();
-    return LLFontDX::getFont(LLFontDescriptor("Monospace", font_size_name, 0));
+    return DXFont::getFont(DXFontDescriptor("Monospace", font_size_name, 0));
 }
 
 void LLScriptEditor::onFontSizeChange()

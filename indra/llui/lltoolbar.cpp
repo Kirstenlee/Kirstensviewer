@@ -647,6 +647,38 @@ int LLToolBar::getRankFromPosition(const LLCommandId& id)
 	return rank;
 }
 
+// [S24] dock spacing keeps a text bar the height it was; turning it off puts the skin's own spacing back
+void LLToolBar::setDock(bool dock)
+{
+	if (dock == mDock) return;
+	mDock = dock;
+	if (dock)
+	{
+		mPlainTop = mPadTop;
+		mPlainBottom = mPadBottom;
+		mPlainBetween = mPadBetween;
+		mPlainLeft = mPadLeft;
+		mPlainRight = mPadRight;
+		mPadTop = mPadBottom = mPadBetween = 3;
+		// an upright bar needs room for the tray's rounded ends, and stands clear of the screen edge
+		if (getOrientation(mSideType) == LLLayoutStack::VERTICAL)
+		{
+			mPadLeft = mPadRight = 3;
+			mPadTop = mPadBottom = 17;
+		}
+	}
+	else
+	{
+		mPadTop = mPlainTop;
+		mPadBottom = mPlainBottom;
+		mPadBetween = mPlainBetween;
+		mPadLeft = mPlainLeft;
+		mPadRight = mPlainRight;
+	}
+	mButtonPanel->setBackgroundVisible(!dock);
+	mNeedsLayout = true;
+}
+
 void LLToolBar::updateLayoutAsNeeded()
 {
 	if (!mNeedsLayout) return;

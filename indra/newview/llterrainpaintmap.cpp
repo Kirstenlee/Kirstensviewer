@@ -28,12 +28,12 @@
 
 
  // Other includes
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "DXRenderTarget.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 
 // newview includes
-#include "llrender.h"
+#include "DXRender.h"
 #include "llsurface.h"
 #include "llsurfacepatch.h"
 #include "llviewercamera.h"
@@ -117,10 +117,10 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
     F32 dx_matrix[16];
     camera.getDirectXTransform(dx_matrix);
     modelview *= glm::make_mat4(dx_matrix);
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.loadMatrix(glm::value_ptr(modelview));
     // Override the projection matrix from the camera
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
     gDX.loadIdentity();
     llassert(camera_origin.mV[VZ] >= surface.getMaxZ());
@@ -152,25 +152,25 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
     const U32 ni = 6 * (vert_size - 1) * (vert_size - 1);
     const U32 region_vertices = n * patch_count * patch_count;
     const U32 region_indices = ni * patch_count * patch_count;
-    if (LLHLSLShader::sCurBoundShaderPtr == nullptr)
+    if (DXShaderProgram::sCurBoundShaderPtr == nullptr)
     { // make sure a shader is bound to satisfy mVertexBuffer->setBuffer
         gDebugProgram.bind();
     }
-    if (LLHLSLShader::sCurBoundShaderPtr == nullptr)
+    if (DXShaderProgram::sCurBoundShaderPtr == nullptr)
     {
         // gDebugProgram.bind() no-ops without setting sCurBoundShaderPtr if the
-        // shader hasn't finished compiling yet (see LLHLSLShader::bind()'s
-        // isComplete() guard) - LLVertexBuffer::setupVertexBuffer() then
+        // shader hasn't finished compiling yet (see DXShaderProgram::bind()'s
+        // isComplete() guard) - DXVertexBuffer::setupVertexBuffer() then
         // unconditionally dereferences sCurBoundShaderPtr with only an
         // llassert (a no-op in Release), which is a guaranteed access
         // violation rather than a graceful failure.
         LL_WARNS() << "No shader available to bake terrain paintmap (gDebugProgram not ready) - bake skipped" << LL_ENDL;
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.popMatrix();
         scratch_target.flush();
         return false;
     }
-    LLPointer<LLVertexBuffer> buf = new LLVertexBuffer(LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_TEXCOORD1);
+    LLPointer<DXVertexBuffer> buf = new DXVertexBuffer(DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_TEXCOORD1);
     {
         buf->allocateBuffer(region_vertices, region_indices*2); // hack double index count... TODO: find a better way to indicate 32-bit indices will be used
         buf->setBuffer();
@@ -222,7 +222,7 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
                         LLVector3 pos3;
                         LLVector2 tex0_temp;
                         LLVector2 tex1_temp;
-                        patch->eval(i, j, stride, &pos3, &scratch3, &tex0_temp, &tex1_temp);
+                        patch->eval(i, j, &pos3, &scratch3, &tex0_temp, &tex1_temp);
                         (*pos++).set(pos3.mV[VX], pos3.mV[VY], pos3.mV[VZ]);
                         *tex1++ = tex1_temp;
                         vertex_total++;
@@ -240,25 +240,24 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
     // Draw the region in agent space at full resolution
     {
 
-        LLHLSLShader::unbind();
+        DXShaderProgram::unbind();
         // *NOTE: A theoretical non-PBR terrain bake program would be
         // *slightly* different, due the texture terrain shader not having an
         // alpha ramp threshold (TERRAIN_RAMP_MIX_THRESHOLD)
-        LLHLSLShader& shader = gPBRTerrainBakeProgram;
+        DXShaderProgram& shader = gPBRTerrainBakeProgram;
         shader.bind();
-        if (LLHLSLShader::sCurBoundShaderPtr == nullptr)
+        if (DXShaderProgram::sCurBoundShaderPtr == nullptr)
         {
             // gPBRTerrainBakeProgram never compiled (see RenderCanUseTerrainBakeShaders) -
             // bind() no-op'd. Same guaranteed-crash shape as the sCurBoundShaderPtr check
             // above - bail out instead of reaching buf->setBuffer() with nothing bound.
             LL_WARNS() << "gPBRTerrainBakeProgram not ready - paintmap bake skipped" << LL_ENDL;
-            gDX.matrixMode(LLRender::MM_PROJECTION);
+            gDX.matrixMode(DXRender::MM_PROJECTION);
             gDX.popMatrix();
             scratch_target.flush();
             return false;
         }
 
-        DXStateDisable stencil(GL_STENCIL_TEST);
         // S24: one combined rasterizer-state bind for both flags, not two - see
         // DXRasterizerScope's own comment (DXState.h).
         DXRasterizerScope raster(DX_SCISSOR_TEST, false, DX_CULL_FACE, true);
@@ -267,7 +266,7 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
         S32 alpha_ramp = shader.enableTexture(LLViewerShaderMgr::TERRAIN_ALPHARAMP);
         LLPointer<LLViewerTexture> alpha_ramp_texture = LLViewerTextureManager::getFetchedTexture(IMG_ALPHA_GRAD_2D);
         gDX.getTexUnit(alpha_ramp)->bind(alpha_ramp_texture);
-        gDX.getTexUnit(alpha_ramp)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+        gDX.getTexUnit(alpha_ramp)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
 
         buf->setBuffer();
         for (U32 rj = 0; rj < patch_count; ++rj)
@@ -279,24 +278,24 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
                 const U32 vertex_offset = n * patch_index;
                 llassert(index_offset + ni <= region_indices);
                 llassert(vertex_offset + n <= region_vertices);
-                buf->drawRange(LLRender::TRIANGLES, vertex_offset, vertex_offset + n - 1, ni, index_offset);
+                buf->drawRange(DXRender::TRIANGLES, vertex_offset, vertex_offset + n - 1, ni, index_offset);
             }
         }
 
         shader.disableTexture(LLViewerShaderMgr::TERRAIN_ALPHARAMP);
 
-        gDX.getTexUnit(alpha_ramp)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(alpha_ramp)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.getTexUnit(alpha_ramp)->disable();
         gDX.getTexUnit(alpha_ramp)->activate();
 
         shader.unbind();
     }
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
 
     gDX.flush();
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
     // Final step: Copy the output to the terrain paintmap
     const bool success = tex.getGLTexture()->setSubImageFromFrameBuffer(0, 0, 0, 0, dim, dim);
     if (!success)
@@ -313,7 +312,7 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
 
     scratch_target.flush();
 
-    LLHLSLShader::unbind();
+    DXShaderProgram::unbind();
 
     return success;
 }

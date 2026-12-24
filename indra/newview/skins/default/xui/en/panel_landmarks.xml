@@ -6,7 +6,7 @@
    help_topic="panel_landmarks"
    border="false"
    background_visible="true"
-   bg_alpha_color="Black_75"
+   bg_alpha_color="UiBackdropStrong"
    follows="all">
     <places_inventory_panel
       allow_multi_select="true"

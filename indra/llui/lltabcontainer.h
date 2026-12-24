@@ -59,7 +59,7 @@ public:
 
     struct TabParams : public LLInitParam::Block<TabParams>
     {
-        Optional<LLUIImage*>                tab_top_image_unselected,
+        Optional<DXUIImage*>                tab_top_image_unselected,
                                             tab_top_image_selected,
                                             tab_top_image_flash,
                                             tab_bottom_image_unselected,
@@ -93,7 +93,7 @@ public:
         /**
          * Tab label horizontal alignment
          */
-        Optional<LLFontDX::HAlign>          font_halign;
+        Optional<DXFont::HAlign>          font_halign;
 
         /**
          * Tab label ellipses
@@ -312,8 +312,8 @@ private:
 
     LLFrameTimer                    mDragAndDropDelayTimer;
 
-    LLFontDX::HAlign                mFontHalign;
-    const LLFontDX*                 mFont;
+    DXFont::HAlign                mFontHalign;
+    const DXFont*                 mFont;
 
     TabParams                       mFirstTabParams;
     TabParams                       mMiddleTabParams;

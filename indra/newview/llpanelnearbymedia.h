@@ -24,30 +24,48 @@
  * $/LicenseInfo$
  */
 
+/**
+ * [S24] drawn drop-down
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 #ifndef LL_LLPANELNEARBYMEDIA_H
 #define LL_LLPANELNEARBYMEDIA_H
 
-#include "llpanelpulldown.h"
+#include "kvdropdown.h"
+#include "lluuid.h"
 
-class LLPanelNearbyMedia;
-class LLButton;
-class LLScrollListCtrl;
-class LLSlider;
-class LLSliderCtrl;
-class LLCheckBoxCtrl;
-class LLTextBox;
 class LLToggleableMenu;
-class LLComboBox;
 class LLViewerMediaImpl;
 
-class LLPanelNearByMedia : public LLPanelPulldown
+// [S24] media playing around the avatar: start, stop and control it
+class LLPanelNearByMedia : public KVDropPanel
 {
 public:
+    LLPanelNearByMedia();
 
     bool postBuild() override;
-    void draw() override;
-    void reshape(S32 width, S32 height, bool called_from_parent) override;
     bool handleHover(S32 x, S32 y, MASK mask) override;
+    bool handleDoubleClick(S32 x, S32 y, MASK mask) override;
     bool handleRightMouseDown(S32 x, S32 y, MASK mask) override;
     void onVisibilityChange(bool new_visibility) override;
 
@@ -60,21 +78,8 @@ public:
     // to update mParcelAudioAutoStart
     void handleMediaAutoPlayChanged(const LLSD& newvalue);
 
-    LLPanelNearByMedia();
-    virtual ~LLPanelNearByMedia();
-
 private:
-
-    enum ColumnIndex {
-        CHECKBOX_COLUMN = 0,
-        PROXIMITY_COLUMN = 1,
-        VISIBILITY_COLUMN = 2,
-        CLASS_COLUMN = 3,
-        NAME_COLUMN = 4,
-        DEBUG_COLUMN = 5
-    };
-
-    // Media "class" enumeration
+    // Media "class" enumeration, also the choices of the filter
     enum MediaClass {
         MEDIA_CLASS_ALL = 0,
         MEDIA_CLASS_FOCUSED = 1,
@@ -83,99 +88,77 @@ private:
         MEDIA_CLASS_ON_OTHERS = 4
     };
 
-    // Add/remove an LLViewerMediaImpl to/from the list
-    LLScrollListItem* addListItem(const LLUUID &id);
-    void updateListItem(LLScrollListItem* item, LLViewerMediaImpl* impl);
-    void updateListItem(LLScrollListItem* item,
-                        const std::string &item_name,
-                        const std::string &item_tooltip,
-                        S32 proximity,
-                        bool is_disabled,
-                        bool has_media,
-                        bool is_time_based_and_playing,
-                        MediaClass media_class,
-                        const std::string &debug_str);
-    void removeListItem(const LLUUID &id);
+    struct Item
+    {
+        LLUUID id;
+        std::string name;
+        std::string url;
+        std::string where;
+        S32 rank;           // parcel media, parcel audio, playing, off, idle
+        S32 proximity;
+        bool disabled;
+        bool showing;
+    };
 
-    // Refresh the list in the UI
-    void refreshList();
+    // what the selected item can be told to do
+    struct Controls
+    {
+        bool any = false;           // an item that can be controlled
+        bool time_based = false;
+        bool playing = false;
+        bool zoom = false;
+        bool zoomed = false;
+        bool muted = false;
+        F32 volume = 0.f;
+    };
 
-    void refreshParcelItems();
+    void drawContent() override;
+    void layout() override;
+    void mediaRow(const Item& item);
+    void selectedControls();
 
-    // UI Callbacks
-    void onClickEnableAll();
-    void onClickDisableAll();
+    void refresh();
+    void addParcelItems();
+    bool shouldShow(LLViewerMediaImpl* impl) const;
+    Controls controls() const;
+    const Item* selected() const;
+    const Item* rowAt(S32 x, S32 y) const;
+
     void onClickEnableParcelMedia();
     void onClickDisableParcelMedia();
-    void onClickParcelMediaPlay();
-    void onClickParcelMediaStop();
     void onClickParcelMediaPause();
     void onClickParcelAudioPlay();
     void onClickParcelAudioStop();
     void onClickParcelAudioPause();
-    void onAdvancedButtonClick();
-    void onMoreLess();
 
-    void onCheckItem(LLUICtrl* ctrl, const LLUUID &row_id);
+    bool setDisabled(const LLUUID& id, bool disabled);
+    void playSelected();
+    void pauseSelected();
+    void muteSelected();
+    void volumeSelected(F32 volume);
+    void zoomSelected();
 
-    static void onZoomMedia(void* user_data);
-
-private:
-    bool setDisabled(const LLUUID &id, bool disabled);
-
-    static void getNameAndUrlHelper(LLViewerMediaImpl* impl, std::string& name, std::string & url, const std::string &defaultName);
-    std::string getSelectedUrl();
-
-    void updateColumns();
-
-    bool shouldShow(LLViewerMediaImpl* impl);
-
-    void showBasicControls(bool playing, bool include_zoom, bool is_zoomed, bool muted, F32 volume);
-    void showTimeBasedControls(bool playing, bool include_zoom, bool is_zoomed, bool muted, F32 volume);
-    void showDisabledControls();
-    void updateControls();
-
-    void onClickSelectedMediaStop();
-    void onClickSelectedMediaPlay();
-    void onClickSelectedMediaPause();
-    void onClickSelectedMediaMute();
-    void onCommitSelectedMediaVolume();
-    void onClickSelectedMediaZoom();
-    void onClickSelectedMediaUnzoom();
     void onMenuAction(const LLSD& userdata);
     bool onMenuVisible(const LLSD& userdata);
 
-    LLUICtrl*           mNearbyMediaPanel;
-    LLScrollListCtrl*       mMediaList;
-    LLUICtrl*           mEnableAllCtrl;
-    LLUICtrl*           mDisableAllCtrl;
-    LLComboBox*         mShowCtrl;
+    static LLViewerMediaImpl* implOf(const LLUUID& id);
+    static void getNameAndUrlHelper(LLViewerMediaImpl* impl, std::string& name, std::string& url, const std::string& defaultName);
 
-    // Dynamic (selection-dependent) controls
-    LLUICtrl*           mStopCtrl;
-    LLUICtrl*           mPlayCtrl;
-    LLUICtrl*           mPauseCtrl;
-    LLUICtrl*           mMuteCtrl;
-    LLUICtrl*           mVolumeSliderCtrl;
-    LLUICtrl*           mZoomCtrl;
-    LLUICtrl*           mUnzoomCtrl;
-    LLSlider*           mVolumeSlider;
-    LLButton*           mMuteBtn;
-    LLButton*           mMoreLessBtn;
+    std::vector<Item> mItems;
+    std::vector<std::pair<LLRect, LLUUID>> mRows;
+    LLUUID mSelected;
 
-    bool                mDebugInfoVisible;
-    bool                mParcelAudioAutoStart;
-    std::string         mEmptyNameString;
-    std::string         mPlayingString;
-    std::string         mParcelMediaName;
-    std::string         mParcelAudioName;
+    MediaClass mFilter = MEDIA_CLASS_ALL;
+    bool mMore = false;
+    bool mCanStart = false;
+    bool mCanStop = false;
+    bool mParcelAudioAutoStart = false;
 
-    LLRect              mMoreRect;
-    LLRect              mLessRect;
-    LLScrollListItem*   mParcelMediaItem;
-    LLScrollListItem*   mParcelAudioItem;
-    LLToggleableMenu*   mContextMenu;
+    std::string mEmptyNameString;
+    std::string mParcelMediaName;
+    std::string mParcelAudioName;
+
+    LLToggleableMenu* mContextMenu = nullptr;
 };
-
 
 #endif // LL_LLPANELNEARBYMEDIA_H

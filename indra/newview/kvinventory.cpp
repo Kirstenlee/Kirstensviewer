@@ -24,14 +24,15 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvuidraw.h"
 #include "llinventorymodelbackgroundfetch.h"
 
 #include "kvinventory.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "llbutton.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llmenubutton.h"
 #include "llmenugl.h"
 #include "lltoggleablemenu.h"
@@ -59,9 +60,9 @@ namespace
 {
     using namespace kvui;
 
-    const LLColor4 kBar(0.020f, 0.039f, 0.063f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
+    const kvtheme::Themed kBar(0.020f, 0.039f, 0.063f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
 
     enum HitKind { H_TAB, H_MODE, H_TYPE, H_THEME, H_NEWWIN, H_DENSITY };
 
@@ -162,24 +163,27 @@ void KVInventoryChrome::addHit(const LLRect& r, S32 kind, S32 a)
 // chips take the DISP colour; a type chip also carries the colour of its kind
 void KVInventoryChrome::chip(const LLRect& r, const std::string& label, bool on, const LLColor4* swatch)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hover = over(r);
     const bool down = hover && lit(r);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-    dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f)), false);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(r, mA, true, hover, down, on, false))
+    {
+        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : kvpalette::veil(0.05f))), true);
+        dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f)), false);
+    }
     S32 tx = (r.mLeft + r.mRight) / 2;
-    LLFontDX::HAlign ha = LLFontDX::HCENTER;
+    DXFont::HAlign ha = DXFont::HCENTER;
     S32 room = r.getWidth() - 6;
     if (swatch)
     {
         const S32 cy = (r.mTop + r.mBottom) / 2;
         dx_rect_2d(LLRect(r.mLeft + 6, cy + 4, r.mLeft + 14, cy - 4), on || hover ? *swatch : mix(*swatch, kDim, 0.45f), true);
         tx = r.mLeft + 19;
-        ha = LLFontDX::LEFT;
+        ha = DXFont::LEFT;
         room -= 15;
     }
-    addText(mText, fitText(sm, label, room), sm, tx, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, ha, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, label, room), sm, tx, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, ha, DXFont::VCENTER);
 }
 
 // the tab icons, drawn from a 16 x 16 box with the origin at the top left
@@ -254,8 +258,8 @@ void KVInventoryChrome::draw()
     LLPanelMainInventory* inv = panel();
     if (!inv) { return; }
 
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    themeColors(kvui::windowTheme(this), mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 chip_h = std::max(sm->getLineHeight(), 10) + 8;
 
     const LLRect pr = inv->getLocalRect();
@@ -289,7 +293,7 @@ void KVInventoryChrome::draw()
     setToolTip(LLStringExplicit(std::string()));
 
     const LLRect rect(0, mH, mW, 0);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, glassFill(kBar), true);
     dx_line_2d(0, 0, mW, 0, withAlpha(mA, 0.25f));
     LLLocalClipRect clip(rect);
@@ -301,8 +305,8 @@ void KVInventoryChrome::draw()
     {
         const S32 cy = mH - kStripH / 2;
         tabIcon(0, 20.f, (F32)cy, mA, true);
-        addText(mText, fitText(LLFontDX::getFontSansSerifBold(), inv->getLocalizedRootName(), std::max(40, mW - 160)),
-            LLFontDX::getFontSansSerifBold(), 36, cy, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, fitText(DXFont::getFontSansSerifBold(), inv->getLocalizedRootName(), std::max(40, mW - 160)),
+            DXFont::getFontSansSerifBold(), 36, cy, kText, DXFont::LEFT, DXFont::VCENTER);
         tabs_end = mW - 150;
     }
     else
@@ -317,9 +321,9 @@ void KVInventoryChrome::draw()
             const LLRect r(x, mH - 3, x + w, mH - kStripH + 4);
             const bool hov = over(r);
             if (sel) { dx_rect_2d(r, withAlpha(col, 0.16f), true); dx_rect_2d(r, withAlpha(col, 0.5f), false); }
-            else if (hov) { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.06f), true); }
+            else if (hov) { dx_rect_2d(r, kvpalette::veil(0.06f), true); }
             tabIcon(t, (F32)r.mLeft + 16.f, (F32)(r.mTop + r.mBottom) / 2.f, sel || hov ? col : mix(col, kDim, 0.4f), sel);
-            if (sel) { addText(mText, kvtr(kTabName[t]), sm, r.mLeft + 30, (r.mTop + r.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER); }
+            if (sel) { addText(mText, kvtr(kTabName[t]), sm, r.mLeft + 30, (r.mTop + r.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER); }
             addHit(r, H_TAB, t);
             if (hov) { setToolTip(LLStringExplicit(kvtr(kTabTip[t]))); }
             x += w + 3;
@@ -329,7 +333,7 @@ void KVInventoryChrome::draw()
 
     // DISP and the new window button on the right of the strip
     {
-        const std::string tl = std::string("DISP: ") + themeName(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1));
+        const std::string tl = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 tw = sm->getWidth(tl) + 18;
         const S32 top = mH - (kStripH - chip_h) / 2;
         const LLRect tr(mW - 6 - tw, top, mW - 6, top - chip_h);
@@ -436,9 +440,12 @@ void KVInventoryChrome::rowButton(LLPanelMainInventory* inv, const char* name, S
     }
     const bool lit = hov || open;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(r, open ? withAlpha(mA, 0.30f) : (hov ? withAlpha(mA, 0.20f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.05f : 0.025f)), true);
-    dx_rect_2d(r, lit ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(r, mA, enabled, hov, false, open, false))
+    {
+        dx_rect_2d(r, open ? withAlpha(mA, 0.30f) : (hov ? withAlpha(mA, 0.20f) : kvpalette::veil(enabled ? 0.05f : 0.025f)), true);
+        dx_rect_2d(r, lit ? withAlpha(mA, 0.9f) : kvpalette::veil(enabled ? 0.16f : 0.08f), false);
+    }
 
     const F32 cx = (F32)(r.mLeft + r.mRight) / 2.f;
     const F32 cy = (F32)(r.mTop + r.mBottom) / 2.f;
@@ -497,7 +504,7 @@ void KVInventoryChrome::rowButton(LLPanelMainInventory* inv, const char* name, S
     }
     if (icon == RI_EYE && inv->getKVSearchType() != 0)
     {
-        fillCircle((F32)r.mRight - 5.f, (F32)r.mTop - 5.f, 2.5f, LLColor4(1.f, 0.706f, 0.329f, 1.f), 10);
+        fillCircle((F32)r.mRight - 5.f, (F32)r.mTop - 5.f, 2.5f, kvpalette::tone(kvpalette::T_WARN), 10);
     }
 }
 
@@ -522,9 +529,9 @@ void KVInventoryChrome::drawRow(LLPanelMainInventory* inv)
             search->localRectToOtherView(search->getLocalRect(), &r, this);
             S32 mx = 0, my = 0;
             LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-            dx_rect_2d(r, search->hasFocus() || r.pointInRect(mx, my) ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(r, kvpalette::veil(0.05f), true);
+            dx_rect_2d(r, search->hasFocus() || r.pointInRect(mx, my) ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f), false);
         }
     }
 }
@@ -541,19 +548,19 @@ void KVInventoryFoot::draw()
     // the count text is the classic one, kept as the state and made clear; this foot draws it
     count->setColor(LLColor4::transparent);
     LLColor4 a, b;
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    themeColors(kvui::windowTheme(this), a, b);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const LLRect rect = getLocalRect();
     const std::string line = count->getText();
     const bool fetching = LLInventoryModelBackgroundFetch::instance().folderFetchActive();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, glassFill(kBar), true);
     dx_line_2d(0, rect.mTop - 1, rect.mRight, rect.mTop - 1, withAlpha(a, 0.25f));
     const S32 mid = (rect.mTop + rect.mBottom) / 2;
     const F32 pulse = fetching ? 0.55f + 0.45f * (F32)std::sin(LLTimer::getElapsedSeconds().value() * 5.0) : 1.f;
-    fillCircle(12.f, (F32)mid, 3.f, fetching ? LLColor4(1.f, 0.706f, 0.329f, pulse) : LLColor4(0.24f, 0.86f, 0.59f, 1.f), 10);
+    fillCircle(12.f, (F32)mid, 3.f, fetching ? withAlpha(kvpalette::tone(kvpalette::T_WARN), pulse) : kvpalette::tone(kvpalette::T_GOOD), 10);
     kvui::TextList text;
-    addText(text, fitText(sm, line, std::max(20, rect.getWidth() - 34)), sm, 22, mid, fetching ? LLColor4(1.f, 0.706f, 0.329f, 1.f) : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, fitText(sm, line, std::max(20, rect.getWidth() - 34)), sm, 22, mid, fetching ? kvpalette::tone(kvpalette::T_WARN) : kDim, DXFont::LEFT, DXFont::VCENTER);
     flushText(text);
 }
 
@@ -576,7 +583,7 @@ void KVInventoryChrome::activate(const Hit& h, LLPanelMainInventory* inv)
         break;
     }
     case H_THEME:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     case H_NEWWIN: LLPanelMainInventory::newWindow(); break;
     case H_DENSITY:

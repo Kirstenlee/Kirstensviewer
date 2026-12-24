@@ -70,6 +70,11 @@ HttpStatus HttpOpSetGet::setupSet(HttpRequest::EPolicyOption opt, HttpRequest::p
 {
 	HttpStatus status;
 
+	// sOptionDesc is indexed by opt, so reject an out-of-range option here, as the worker does
+	if (opt < HttpRequest::PO_CONNECTION_LIMIT || opt >= HttpRequest::PO_LAST)
+	{
+		return HttpStatus(HttpStatus::LLCORE, HE_INVALID_ARG);
+	}
 	if (! HttpService::sOptionDesc[opt].mIsLong)
 	{
 		return HttpStatus(HttpStatus::LLCORE, HE_INVALID_ARG);
@@ -92,6 +97,11 @@ HttpStatus HttpOpSetGet::setupSet(HttpRequest::EPolicyOption opt, HttpRequest::p
 {
 	HttpStatus status;
 
+	// sOptionDesc is indexed by opt, so reject an out-of-range option here, as the worker does
+	if (opt < HttpRequest::PO_CONNECTION_LIMIT || opt >= HttpRequest::PO_LAST)
+	{
+		return HttpStatus(HttpStatus::LLCORE, HE_INVALID_ARG);
+	}
 	if (HttpService::sOptionDesc[opt].mIsLong)
 	{
 		return HttpStatus(HttpStatus::LLCORE, HE_INVALID_ARG);

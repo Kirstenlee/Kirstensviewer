@@ -32,7 +32,6 @@
 #include "llaudioengine.h"
 #include "indra_constants.h"
 #include "llcachename.h"
-#include "llgl.h"
 #include "llnotifications.h"
 #include "llnotificationsutil.h"
 #include "llparcel.h"
@@ -72,6 +71,7 @@
 #include "llcorehttputil.h"
 
 #include "llenvironment.h"
+#include "llappviewer.h"
 
 const F32 PARCEL_BAN_LINES_DRAW_SECS_ON_COLLISION = 10.f;
 const F32 PARCEL_COLLISION_DRAW_SECS_ON_PROXIMITY = 1.f;
@@ -150,7 +150,7 @@ LLViewerParcelMgr::LLViewerParcelMgr()
     resetSegments(mCollisionSegments);
 
     // JC: Resolved a merge conflict here, eliminated
-    // mBlockedImage->setAddressMode(LLTexUnit::TAM_WRAP);
+    // mBlockedImage->setAddressMode(DXTexUnit::TAM_WRAP);
     // because it is done in llviewertexturelist.cpp
     mBlockedImage = LLViewerTextureManager::getFetchedTextureFromFile("world/NoEntryLines.png", FTT_LOCAL_FILE, true, DXTextureBase::BOOST_UI);
     mPassImage = LLViewerTextureManager::getFetchedTextureFromFile("world/NoEntryPassLines.png", FTT_LOCAL_FILE, true, DXTextureBase::BOOST_UI);
@@ -205,26 +205,7 @@ LLViewerParcelMgr::~LLViewerParcelMgr()
     sPassImage = NULL;
 }
 
-void LLViewerParcelMgr::dump()
-{
-    LL_INFOS() << "Parcel Manager Dump" << LL_ENDL;
-    LL_INFOS() << "mSelected " << S32(mSelected) << LL_ENDL;
-    LL_INFOS() << "Selected parcel: " << LL_ENDL;
-    LL_INFOS() << mWestSouth << " to " << mEastNorth << LL_ENDL;
-    mCurrentParcel->dump();
-    LL_INFOS() << "banning " << mCurrentParcel->mBanList.size() << LL_ENDL;
-
-    LLAccessEntry::map::const_iterator cit = mCurrentParcel->mBanList.begin();
-    LLAccessEntry::map::const_iterator end = mCurrentParcel->mBanList.end();
-    for ( ; cit != end; ++cit)
-    {
-        LL_INFOS() << "ban id " << (*cit).first << LL_ENDL;
-    }
-    LL_INFOS() << "Hover parcel:" << LL_ENDL;
-    mHoverParcel->dump();
-    LL_INFOS() << "Agent parcel:" << LL_ENDL;
-    mAgentParcel->dump();
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 
 LLViewerRegion* LLViewerParcelMgr::getSelectionRegion()
@@ -1373,8 +1354,7 @@ void LLViewerParcelMgr::sendParcelPropertiesUpdate(LLParcel* parcel)
             LL_INFOS("ParcelMgr") << "Sending parcel properties update via capability to: "
             << url << LL_ENDL;
 
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body,
-            "Parcel Properties sent to sim.", "Parcel Properties failed to send to sim.");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body);
     }
     else
     {

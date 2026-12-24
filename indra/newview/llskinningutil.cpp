@@ -113,29 +113,6 @@ void LLSkinningUtil::initSkinningMatrixPalette(
     }
 }
 
-void LLSkinningUtil::checkSkinWeights(LLVector4a* weights, U32 num_vertices, const LLMeshSkinInfo* skin)
-{
-    // S24 : debug-only validation removed
-}
-
-void LLSkinningUtil::scrubSkinWeights(LLVector4a* weights, U32 num_vertices, const LLMeshSkinInfo* skin)
-{
-    const S32 max_joints = static_cast<S32>(skin->mJointNames.size());
-    for (U32 j=0; j<num_vertices; j++)
-    {
-        F32 *w = weights[j].getF32ptr();
-
-        for (U32 k=0; k<4; ++k)
-        {
-            S32 i = llfloor(w[k]);
-            F32 f = w[k]-i;
-            i = llclamp(i,0,max_joints-1);
-            w[k] = i + f;
-        }
-    }
-    checkSkinWeights(weights, num_vertices, skin);
-}
-
 void LLSkinningUtil::getPerVertexSkinMatrix(
     F32* weights,
     const LLMatrix4a* mat,

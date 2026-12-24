@@ -52,7 +52,6 @@ boost::signals2::signal<LLChiclet* (const LLUUID&),
 
 LLSysWellChiclet::Params::Params()
     : button("button")
-    , unread_notifications("unread_notifications")
     , max_displayed_count("max_displayed_count", 99)
 {
     button.name = "button";
@@ -91,7 +90,6 @@ void LLSysWellChiclet::setCounter(S32 counter)
     // do nothing if the same counter is coming. EXT-3678.
     if (counter == mCounter) return;
 
-    // note same code in LLChicletNotificationCounterCtrl::setCounter(S32 counter)
     std::string s_count;
     if(counter != 0)
     {
@@ -1035,11 +1033,6 @@ bool LLChicletPanel::isAnyIMFloaterDoked()
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
-LLChicletNotificationCounterCtrl::Params::Params()
-    : max_displayed_count("max_displayed_count", 99)
-{
-}
-
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////

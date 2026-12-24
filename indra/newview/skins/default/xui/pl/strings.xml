@@ -4979,7 +4979,7 @@ Spróbuj załączyć ścieżkę do edytora w cytowaniu.
 		Cele podróży
 	</string>
 	<string name="Command_Environments_Label">
-		Otoczenia
+		Otoczenie
 	</string>
 	<string name="Command_Gestures_Label">
 		Gesty
@@ -5057,7 +5057,7 @@ Spróbuj załączyć ścieżkę do edytora w cytowaniu.
 		Punkty, jakie mogą być interesujące
 	</string>
 	<string name="Command_Environments_Tooltip">
-		Otoczenia
+		Otoczenie
 	</string>
 	<string name="Command_Gestures_Tooltip">
 		Gesty Twojego awatara

@@ -542,9 +542,6 @@ Pamiętaj: Opcja ta wyczyszcza bufor danych.
 	<notification name="ChangeDeferredDebugSetting">
 		To ustawienie debugowania zostanie zaktualizowane po restarcie aplikacji [APP_NAME].
 	</notification>
-	<notification name="ChangeSkin">
-		Nowa skórka pojawi się po restarcie aplikacji [APP_NAME].
-	</notification>
 	<notification name="ChangeLanguage">
 		Zmiana języka zadziała po restarcie [APP_NAME].
 	</notification>
@@ -4428,10 +4425,9 @@ Odzyskać tę działkę?
 Lista „[LIST_NAME]” zawiera wpisy w liczbie: [MAP_SIZE].
 
 Czy na pewno chcesz usunąć tę listę?
-<form name="form"><button name="DeleteList" text="Usuń" /><button name="Cancel" text="Anuluj" /></form></notification><notification name="SaveUIHueProfileAs" label="Zapisz profil barw interfejsu">Zapisz bieżące ustawienia suwaków barwy interfejsu jako profil kolorów:<form name="form"><button name="Cancel" text="Anuluj" /><button name="OK" text="OK" /></form></notification><notification name="RenameItem" label="Zmień nazwę wybranego przedmiotu">
 Wybierz nową nazwę dla:
 [NAME]
-<form name="form"><button name="Cancel" text="Anuluj" /><button name="OK" text="OK" /></form></notification><notification name="UsavedWearableChanges">Masz niezapisane zmiany.<usetemplate name="okcancelignore" yestext="Odrzuć" notext="Edytuj dalej" ignoretext="Potwierdź, zanim odrzucę niezapisane zmiany w częściach garderoby" /></notification><notification name="GroupLeaveConfirmMemberNoFee">
+<form name="form"><button name="Cancel" text="Anuluj" /><button name="OK" text="OK" /><button name="DeleteList" text="Usuń" /></form></notification><notification name="UsavedWearableChanges">Masz niezapisane zmiany.<usetemplate name="okcancelignore" yestext="Odrzuć" notext="Edytuj dalej" ignoretext="Potwierdź, zanim odrzucę niezapisane zmiany w częściach garderoby" /></notification><notification name="GroupLeaveConfirmMemberNoFee">
 Opuścić grupę „&lt;nolink&gt;[GROUP]&lt;/nolink&gt;”?
 Dołączenie do tej grupy nie jest obecnie płatne.
 <usetemplate name="okcancelbuttons" yestext="Opuść" notext="Anuluj" /></notification><notification name="ApplyInventoryToObject">
@@ -4644,4 +4640,7 @@ Cel został ustawiony na ekranie logowania:
 Naciśnij Zaloguj, gdy chcesz.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameItem" label="Zmień nazwę zaznaczonego obiektu">
+Wybierz nową nazwę dla:
+[NAME]
+<form name="form"><button name="Cancel" text="Anuluj" /></form></notification></notifications>

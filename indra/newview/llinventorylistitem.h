@@ -65,7 +65,7 @@ public:
     {
         Optional<LLStyle::Params>   default_style,
                                     worn_style;
-        Optional<LLUIImage*>        hover_image,
+        Optional<DXUIImage*>        hover_image,
                                     selected_image,
                                     separator_image;
         Optional<LLIconCtrl::Params>    item_icon;
@@ -185,7 +185,7 @@ protected:
     virtual void reshapeWidgets();
 
     /** set wearable type icon image */
-    void setIconImage(const LLUIImagePtr& image);
+    void setIconImage(const DXUIImagePtr& image);
 
     /** Set item title - inventory item name usually */
     void setTitle(const std::string& title,
@@ -218,10 +218,10 @@ private:
     LLIconCtrl*     mIconCtrl;
     LLTextBox*      mTitleCtrl;
 
-    LLUIImagePtr    mIconImage;
-    LLUIImagePtr    mHoverImage;
-    LLUIImagePtr    mSelectedImage;
-    LLUIImagePtr    mSeparatorImage;
+    DXUIImagePtr    mIconImage;
+    DXUIImagePtr    mHoverImage;
+    DXUIImagePtr    mSelectedImage;
+    DXUIImagePtr    mSeparatorImage;
 
     bool            mSelected = false;
     bool            mSeparatorVisible = false;

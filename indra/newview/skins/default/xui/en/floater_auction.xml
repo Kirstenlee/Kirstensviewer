@@ -74,7 +74,7 @@
      label_selected="Clear Settings"
      layout="topleft"
      left_delta="0"
-     name="reset_parcel_btn"
+     name="reset_parcel_btn" role="caution"
      top_pad="4"
      width="150">
       <button.commit_callback

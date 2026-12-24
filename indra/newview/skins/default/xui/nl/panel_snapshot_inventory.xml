@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_inventory"><button name="cancel_btn" label="Annuleer" /><text name="title">Inventaris</text><combo_box name="texture_size_combo" label="Resolutie"><combo_box.item name="CurrentWindow" label="Huidig venster" /><combo_box.item name="Custom" label="Aangepast" /><combo_box.item name="Small(128x128)" label="Klein (128x128)" /><combo_box.item name="Medium(256x256)" label="Middel (256x256)" /><combo_box.item name="Large(512x512)" label="Groot (512x512)" /><combo_box.item name="Huge(1024x1024)" label="Enorm (1024x1024)" /></combo_box><spinner name="inventory_snapshot_width" label="Br. x hoogte" /><check_box name="inventory_keep_aspect_check" label="Verhoudingen behouden" /><text name="hint_lbl">
+Kies een van de vierkante formaten om je afbeelding als textuur op te slaan.
+
+Uploadkosten: L$[UPLOAD_COST]
+</text></panel>

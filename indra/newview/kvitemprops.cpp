@@ -27,13 +27,13 @@
 
 #include "kvitemprops.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 #include "llassettype.h"
 #include "llbutton.h"
 #include "llcombobox.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llinventory.h"
 #include "llinventorymodel.h"
 #include "lllineeditor.h"
@@ -68,11 +68,11 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     enum HitKind { H_THEME = 1, H_TOGGLE, H_TYPE, H_IMAGE };
 
@@ -239,7 +239,7 @@ S32 KVItemView::desiredWidth()
 
 S32 KVItemView::desiredHeight()
 {
-    mImpl->lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    mImpl->lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     return mImpl->contentHeight(mImpl->read());
 }
 
@@ -281,21 +281,24 @@ ItemState KVItemView::Impl::read()
 
 void KVItemView::Impl::card(const LLRect& rc, const std::string& title)
 {
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
-    if (!title.empty()) { addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, colA, LLFontDX::LEFT, LLFontDX::TOP); }
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(rc, kvpalette::veil(0.025f), true);
+    dx_rect_2d(rc, kvpalette::veil(0.10f), false);
+    if (!title.empty()) { addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, colA, DXFont::LEFT, DXFont::TOP); }
 }
 
 void KVItemView::Impl::chip(const LLRect& rc, const std::string& label, bool filled, S32 kind, S32 a)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = kind && over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, colA, true, hov, false, filled, false))
+    {
+        dx_rect_2d(rc, filled ? withAlpha(colA, hov ? 0.34f : 0.2f) : (hov ? withAlpha(colA, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(rc, filled || hov ? withAlpha(colA, 0.85f) : kvpalette::veil(0.16f), false);
+    }
+    addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, filled || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
     if (kind) { addHit(rc, kind, a); }
 }
 
@@ -350,11 +353,11 @@ void KVItemView::Impl::sale(S32 index)
 void KVItemView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* mono = LLFontDX::getFontMonospace();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* mono = DXFont::getFontMonospace();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -366,7 +369,7 @@ void KVItemView::draw()
     if (!s.panel) { return; }
     m.wirePrice(s.panel);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -377,7 +380,7 @@ void KVItemView::draw()
     // ---- header: the S24 mark, the type chip, read only, DISP ----
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("ITEM"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("ITEM")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         S32 right = m.W - pad;
         const S32 dw = sm->getWidth(disp) + 16;
@@ -388,10 +391,10 @@ void KVItemView::draw()
         {
             const S32 w = sm->getWidth(kvtr("READ ONLY")) + 16;
             const LLRect ro(right - w, y - 2, right, y - h + 2);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(ro, withAlpha(kWarn, 0.14f), true);
             dx_rect_2d(ro, withAlpha(kWarn, 0.55f), false);
-            addText(m.text, kvtr("READ ONLY"), sm, (ro.mLeft + ro.mRight) / 2, (ro.mTop + ro.mBottom) / 2, kWarn, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(m.text, kvtr("READ ONLY"), sm, (ro.mLeft + ro.mRight) / 2, (ro.mTop + ro.mBottom) / 2, kWarn, DXFont::HCENTER, DXFont::VCENTER);
             right -= w + 8;
         }
         if (s.item)
@@ -417,7 +420,7 @@ void KVItemView::draw()
         const S32 fx = left + ts + 12;
         const S32 fw = card.mRight - 10 - fx;
 
-        addText(m.text, kvtr("NAME"), sm, fx, top, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(m.text, kvtr("NAME"), sm, fx, top, kMute, DXFont::LEFT, DXFont::TOP);
         const S32 name_top = top - m.lh - 3;
         m.place(m.child(s.panel, "LabelItemName"), LLRect(fx, name_top, fx + fw, name_top - m.fieldHeight()), true);
         // the small icon of the item type sits at the front of the header line of the name box
@@ -429,14 +432,14 @@ void KVItemView::draw()
         auto kv = [&](const std::string& key, const std::string& value, const char* widget)
         {
             const S32 mid = ry - m.rowH() / 2;
-            addText(m.text, fitText(sm, key, 62), sm, fx, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, fitText(sm, key, 62), sm, fx, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
             if (widget)
             {
                 m.place(m.child(s.panel, widget), LLRect(fx + 62, ry - 1, fx + fw, ry - m.rowH() + 1), true);
             }
             else
             {
-                addText(m.text, fitText(sm, value, fw - 62), sm, fx + 62, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, fitText(sm, value, fw - 62), sm, fx + 62, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
             }
             ry -= m.rowH();
         };
@@ -448,7 +451,7 @@ void KVItemView::draw()
 
         // the description, one line for an object and several for everything else
         top -= std::max(ts, m.lh + 3 + m.fieldHeight() + 8 + m.rowH() * 3) + 8;
-        addText(m.text, kvtr("DESCRIPTION"), sm, left, top, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(m.text, kvtr("DESCRIPTION"), sm, left, top, kMute, DXFont::LEFT, DXFont::TOP);
         top -= m.lh + 3;
         const S32 dh = s.descSingle ? m.fieldHeight() : m.lh * 3 + 12;
         const LLRect desc(left, top, card.mRight - 10, top - dh);
@@ -458,7 +461,7 @@ void KVItemView::draw()
         if (s.expShown)
         {
             top -= 8;
-            addText(m.text, fitText(sm, kvtr("EXPERIENCE"), 82), sm, left, top - m.rowH() / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, fitText(sm, kvtr("EXPERIENCE"), 82), sm, left, top - m.rowH() / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
             m.place(m.child(s.panel, "LabelItemExperience"), LLRect(left + 82, top, card.mRight - 10, top - m.rowH()), true);
         }
         y -= ch + 10;
@@ -474,7 +477,7 @@ void KVItemView::draw()
         // what you can do with it, from the owner's check boxes
         {
             const S32 mid = cy - (m.lh + 10) / 2;
-            addText(m.text, fitText(sm, kvtr("YOU CAN"), 62), sm, card.mLeft + 10, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, fitText(sm, kvtr("YOU CAN"), 62), sm, card.mLeft + 10, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
             S32 x = card.mLeft + 10 + 62;
             const char* const names[3] = { KVTR_NOOP("MODIFY"), KVTR_NOOP("COPY"), KVTR_NOOP("TRANSFER") };
             const char* const boxes[3] = { "CheckOwnerModify", "CheckOwnerCopy", "CheckOwnerTransfer" };
@@ -484,10 +487,10 @@ void KVItemView::draw()
                 const bool can = c && c->getValue().asBoolean();
                 const S32 w = sm->getWidth(kvtr(names[i])) + 12;
                 const LLRect pr(x, mid + m.lh / 2 + 2, x + w, mid - m.lh / 2 - 2);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(pr, can ? withAlpha(kGood, 0.12f) : LLColor4(1.f, 1.f, 1.f, 0.03f), true);
-                dx_rect_2d(pr, can ? withAlpha(kGood, 0.5f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-                addText(m.text, kvtr(names[i]), sm, (pr.mLeft + pr.mRight) / 2, mid, can ? kGood : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(pr, can ? withAlpha(kGood, 0.12f) : kvpalette::veil(0.03f), true);
+                dx_rect_2d(pr, can ? withAlpha(kGood, 0.5f) : kvpalette::veil(0.14f), false);
+                addText(m.text, kvtr(names[i]), sm, (pr.mLeft + pr.mRight) / 2, mid, can ? kGood : kMute, DXFont::HCENTER, DXFont::VCENTER);
                 x += w + 4;
             }
             cy -= m.lh + 10;
@@ -504,7 +507,7 @@ void KVItemView::draw()
             const S32 centers[3] = { c1 - 17, c2 - 17, c3 - 17 };
             for (int i = 0; i < 3; ++i)
             {
-                addText(m.text, fitText(sm, kvtr(heads[i]), colw - 2), sm, centers[i], cy - m.lh / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(m.text, fitText(sm, kvtr(heads[i]), colw - 2), sm, centers[i], cy - m.lh / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
             }
             cy -= m.lh + 6;
             const S32 rowh = m.lh + 22;
@@ -515,17 +518,17 @@ void KVItemView::draw()
                 const bool on = c->getValue().asBoolean();
                 const bool enabled = c->getEnabled();
                 const bool mixed = c->getTentative();
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 drawSwitch(rightEdge, midY, on, kGlass, enabled ? m.colA : mix(m.colA, kMute, 0.6f));
-                if (mixed) { addText(m.text, "~", sm, rightEdge - 17, midY, kBg, LLFontDX::HCENTER, LLFontDX::VCENTER); }
+                if (mixed) { addText(m.text, "~", sm, rightEdge - 17, midY, kBg, DXFont::HCENTER, DXFont::VCENTER); }
                 if (enabled) { m.addHit(LLRect(rightEdge - 36, midY + 11, rightEdge + 2, midY - 11), H_TOGGLE, index); }
             };
             auto label = [&](const std::string& title, const std::string& sub, S32 rowTop)
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_line_2d(card.mLeft + 10, rowTop, card.mRight - 10, rowTop, LLColor4(1.f, 1.f, 1.f, 0.08f));
-                addText(m.text, fitText(bold, title, c1 - 40 - (card.mLeft + 10)), bold, card.mLeft + 10, rowTop - rowh / 2 + 6, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-                addText(m.text, fitText(sm, sub, c1 - 40 - (card.mLeft + 10)), sm, card.mLeft + 10, rowTop - rowh / 2 - 7, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_line_2d(card.mLeft + 10, rowTop, card.mRight - 10, rowTop, kvpalette::veil(0.08f));
+                addText(m.text, fitText(bold, title, c1 - 40 - (card.mLeft + 10)), bold, card.mLeft + 10, rowTop - rowh / 2 + 6, kText, DXFont::LEFT, DXFont::VCENTER);
+                addText(m.text, fitText(sm, sub, c1 - 40 - (card.mLeft + 10)), sm, card.mLeft + 10, rowTop - rowh / 2 - 7, kMute, DXFont::LEFT, DXFont::VCENTER);
             };
             if (s.hasNext)
             {
@@ -572,12 +575,12 @@ void KVItemView::draw()
             const S32 mid = cy - 15;
             if (purchase)
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 const bool enabled = purchase->getEnabled();
                 drawSwitch(card.mLeft + 10 + 34, mid, for_sale, kGlass, enabled ? m.colA : mix(m.colA, kMute, 0.6f));
                 if (enabled) { m.addHit(LLRect(card.mLeft + 8, mid + 11, card.mLeft + 48, mid - 11), H_TOGGLE, T_SALE); }
             }
-            addText(m.text, kvtr("FOR SALE"), bold, card.mLeft + 10 + 34 + 10, mid, for_sale ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, kvtr("FOR SALE"), bold, card.mLeft + 10 + 34 + 10, mid, for_sale ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
             const S32 cur = combo ? combo->getValue().asInteger() : 0;
             S32 x = card.mRight - 10;
             for (int i = 2; i >= 0; --i)
@@ -588,10 +591,10 @@ void KVItemView::draw()
                 if (type_on) { m.chip(cr, kvtr(kSaleName[i]), on, H_TYPE, i); }
                 else
                 {
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                    dx_rect_2d(cr, on ? withAlpha(m.colA, 0.10f) : LLColor4(1.f, 1.f, 1.f, 0.02f), true);
-                    dx_rect_2d(cr, LLColor4(1.f, 1.f, 1.f, 0.08f), false);
-                    addText(m.text, kvtr(kSaleName[i]), sm, (cr.mLeft + cr.mRight) / 2, (cr.mTop + cr.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                    dx_rect_2d(cr, on ? withAlpha(m.colA, 0.10f) : kvpalette::veil(0.02f), true);
+                    dx_rect_2d(cr, kvpalette::veil(0.08f), false);
+                    addText(m.text, kvtr(kSaleName[i]), sm, (cr.mLeft + cr.mRight) / 2, (cr.mTop + cr.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
                 }
                 x -= w + 4;
             }
@@ -601,7 +604,7 @@ void KVItemView::draw()
         {
             const S32 ph = m.lh + 14;
             const S32 mid = cy - ph / 2;
-            addText(m.text, fitText(bold, kvtr("PRICE  L$"), 82), bold, card.mLeft + 10, mid, cost_on ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, fitText(bold, kvtr("PRICE  L$"), 82), bold, card.mLeft + 10, mid, cost_on ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
             const S32 bx = card.mLeft + 10 + 82;
             if (price)
             {
@@ -612,7 +615,7 @@ void KVItemView::draw()
             }
             if (for_sale && cost && cost->getValue().asInteger() == 0)
             {
-                addText(m.text, kvtr("Price is L$0: this gives it away"), sm, card.mRight - 10, mid, kWarn, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                addText(m.text, kvtr("Price is L$0: this gives it away"), sm, card.mRight - 10, mid, kWarn, DXFont::RIGHT, DXFont::VCENTER);
             }
         }
         y -= ch + 10;
@@ -633,7 +636,7 @@ void KVItemView::draw()
         for (int i = 0; i < 5; ++i)
         {
             LLUICtrl* c = m.ctl(s.panel, names[i]);
-            addText(m.text, c ? c->getValue().asString() : std::string(), mono, card.mLeft + 10, cy - (m.lh + 2) / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, c ? c->getValue().asString() : std::string(), mono, card.mLeft + 10, cy - (m.lh + 2) / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
             cy -= m.lh + 2;
         }
         y -= ch + 10;
@@ -642,12 +645,12 @@ void KVItemView::draw()
     // ---- state line ----
     {
         const S32 h = m.foot();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, h, m.W, h, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, h, m.W, h, kvpalette::veil(0.10f));
         const bool ro = !s.nameOn;
         const std::string line = !s.item ? kvtr("Loading the item") : (ro ? kvtr("You cannot modify this item: what is locked stays locked") : kvtr("Changes save as you make them"));
         fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, ro || !s.item ? kWarn : kGood);
-        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, line, m.W - pad * 2 - 14), sm, pad + 14, h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -663,7 +666,7 @@ void KVItemView::Impl::press(const Hit& h)
     switch (h.kind)
     {
     case H_THEME:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_TOGGLE: toggle(h.a); break;
     case H_TYPE: sale(h.a); break;

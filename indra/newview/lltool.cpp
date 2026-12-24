@@ -40,7 +40,6 @@
 #include "llagent.h"
 #include "llviewerjoystick.h"
 
-extern bool gDebugClicks;
 
 //static
 const std::string LLTool::sNameNull("null");
@@ -78,26 +77,16 @@ bool LLTool::handleAnyMouseClick(S32 x, S32 y, MASK mask, EMouseClickType clickt
 
 bool LLTool::handleMouseDown(S32 x, S32 y, MASK mask)
 {
-	if (gDebugClicks)
-	{
-		LL_INFOS() << "LLTool left mouse down" << LL_ENDL;
-	}
-	// by default, didn't handle it
-	// AGENT_CONTROL_LBUTTON_DOWN is handled by scanMouse() and scanKey()
-    // LL_INFOS() << "LLTool::handleMouseDown" << LL_ENDL;
-	return false;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
+    // not handled; the button is scanned by scanMouse() and scanKey()
+    return false;
 }
 
 bool LLTool::handleMouseUp(S32 x, S32 y, MASK mask)
 {
-	if (gDebugClicks) 
-	{
-		LL_INFOS() << "LLTool left mouse up" << LL_ENDL;
-	}
-	// by default, didn't handle it
-	// AGENT_CONTROL_LBUTTON_UP is handled by scanMouse() and scanKey()
-    // LL_INFOS() << "LLTool::handleMouseUp" << LL_ENDL;
-	return true;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
+    // the button is scanned by scanMouse() and scanKey()
+    return true;
 }
 
 bool LLTool::handleHover(S32 x, S32 y, MASK mask)

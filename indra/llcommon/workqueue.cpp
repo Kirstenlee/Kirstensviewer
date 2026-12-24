@@ -28,14 +28,27 @@
 using Mutex = LLCoros::Mutex;
 using Lock  = LLCoros::LockType;
 
-/*****************************************************************************
-*   WorkQueueBase
-*****************************************************************************/
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// workqueue: named queues that pass work between threads.
+//
+//   [LL]   Linden logic or structure retained
+//   [S24]  written by S24
+//
+// Sections: QUEUE BASE, FAULT HANDLING, DISPATCH, WORK QUEUE,
+//           WORK SCHEDULE
+
+// +-------------------------------------------------------------------------+
+// | QUEUE BASE - lifetime and run loops                                     |
+// +-------------------------------------------------------------------------+
+
+// [LL] Name the queue; auto_shutdown closes it when the app stops running.
 LL::WorkQueueBase::WorkQueueBase(const std::string& name, bool auto_shutdown)
   : super(makeName(name))
 {
     if (auto_shutdown)
-{
+    {
         // Register for "LLApp" events so we can implicitly close() on viewer shutdown
         std::string listener_name = "WorkQueue:" + getKey();
         LLEventPumps::instance().obtain("LLApp").listen(
@@ -57,14 +70,16 @@ LL::WorkQueueBase::WorkQueueBase(const std::string& name, bool auto_shutdown)
     }
 }
 
+// [LL] Drop the shutdown listener.
 LL::WorkQueueBase::~WorkQueueBase()
 {
     if (!mListenerName.empty() && !LLEventPumps::wasDeleted())
     {
         LLEventPumps::instance().obtain("LLApp").stopListening(mListenerName);
-}
+    }
 }
 
+// [LL] Block and run work until closed and drained.
 void LL::WorkQueueBase::runUntilClose()
 {
     try
@@ -79,6 +94,7 @@ void LL::WorkQueueBase::runUntilClose()
     }
 }
 
+// [LL] Run everything ready now.
 bool LL::WorkQueueBase::runPending()
 {
     for (Work work; tryPop_(work); )
@@ -88,21 +104,9 @@ bool LL::WorkQueueBase::runPending()
     return ! done();
 }
 
-bool LL::WorkQueueBase::runOne()
-{
-    Work work;
-    if (tryPop_(work))
-    {
-        callWork(work);
-    }
-    return ! done();
-}
-
+// [LL] Run ready work until the deadline.
 bool LL::WorkQueueBase::runUntil(const TimePoint& until)
 {
-    // Should we subtract some slop to allow for typical Work execution time?
-    // How much slop?
-    // runUntil() is simply a time-bounded runPending().
     for (Work work; TimePoint::clock::now() < until && tryPop_(work); )
     {
         callWork(work);
@@ -110,6 +114,7 @@ bool LL::WorkQueueBase::runUntil(const TimePoint& until)
     return ! done();
 }
 
+// [LL] A unique name for anonymous queues.
 std::string LL::WorkQueueBase::makeName(const std::string& name)
 {
     if (! name.empty())
@@ -128,40 +133,45 @@ std::string LL::WorkQueueBase::makeName(const std::string& name)
     return STRINGIZE("WorkQueue" << num);
 }
 
+// +-------------------------------------------------------------------------+
+// | FAULT HANDLING                                                          |
+// +-------------------------------------------------------------------------+
+
 namespace
 {
-
     static const U32 STATUS_MSC_EXCEPTION = 0xE06D7363; // compiler specific
 
-    // out_address is only settable here, during filter evaluation - Get
-    // ExceptionInformation()'s result is invalid once inside the __except
-    // body below, so the real fault address must be captured now or it's
-    // lost (previously was: a real access-violation crash on a background
-    // WorkQueue task converted to a bare "SEH, code: <n>" with no location,
-    // making it undiagnosable from a crash dump - see feedback_s24_workqueue_seh_graceful_failure).
+    // [S24] Which faults in queued work are caught. The fault address can only be read here.
     U32 exception_filter(U32 code, struct _EXCEPTION_POINTERS* exception_infop, void*& out_address)
     {
-         if (code == STATUS_MSC_EXCEPTION)
+        // no _resetstkoflw, so the guard page is gone: let it crash
+        if (code == EXCEPTION_STACK_OVERFLOW)
+        {
+            return EXCEPTION_CONTINUE_SEARCH;
+        }
+        if (code == STATUS_MSC_EXCEPTION)
         {
             // C++ exception, go on
             return EXCEPTION_CONTINUE_SEARCH;
         }
-        else
+        // LL_ERRS crashes by writing to a non-canonical address, reported as ~0: keep it fatal
+        if (code == EXCEPTION_ACCESS_VIOLATION && exception_infop && exception_infop->ExceptionRecord
+            && exception_infop->ExceptionRecord->NumberParameters >= 2
+            && exception_infop->ExceptionRecord->ExceptionInformation[1] == ~ULONG_PTR(0))
         {
-            // handle it, convert to std::exception
-            if (exception_infop && exception_infop->ExceptionRecord)
-            {
-                out_address = exception_infop->ExceptionRecord->ExceptionAddress;
-            }
-            return EXCEPTION_EXECUTE_HANDLER;
+            return EXCEPTION_CONTINUE_SEARCH;
         }
 
-        return EXCEPTION_CONTINUE_SEARCH;
+        if (exception_infop && exception_infop->ExceptionRecord)
+        {
+            out_address = exception_infop->ExceptionRecord->ExceptionAddress;
+        }
+        return EXCEPTION_EXECUTE_HANDLER;
     }
 
+    // [LL] Log and swallow LLContinueError. SEH and C++ handlers cannot share a function.
     void cpphandle(const LL::WorkQueueBase::Work& work)
     {
-        // SE and C++ can not coexists, thus two handlers
         try
         {
             work();
@@ -175,117 +185,115 @@ namespace
         }
     }
 
+    // [S24] Turn a structured exception into a std::exception.
     void sehandle(const LL::WorkQueueBase::Work& work)
     {
         U32 seh_code = 0;
         void* seh_address = nullptr;
         __try
         {
-            // handle stop and continue exceptions first
             cpphandle(work);
         }
         __except (seh_code = GetExceptionCode(), exception_filter(seh_code, GetExceptionInformation(), seh_address))
         {
-            // convert to C++ styled exception, with the real fault address
-            // captured above so a caught-and-logged occurrence (see
-            // callWork() below) is actually diagnosable.
+            // convert to a C++ exception carrying the fault address
             char integer_string[512];
-            sprintf(integer_string, "SEH exception 0x%08lX at address %p", seh_code, seh_address);
+            snprintf(integer_string, sizeof(integer_string), "SEH exception 0x%08lX at address %p", seh_code, seh_address);
             throw std::exception(integer_string);
         }
     }
 } // anonymous namespace
 
+// +-------------------------------------------------------------------------+
+// | DISPATCH                                                                |
+// +-------------------------------------------------------------------------+
+
+// [S24] A throwing or faulting item is logged and the loop carries on. Best effort:
+// under /EHsc a fault skips destructors, so a lock held by the item can stay held.
 void LL::WorkQueueBase::callWork(const Work& work)
 {
-    // S24: one queued work item throwing (including a genuine SEH exception
-    // like an access violation, converted to a C++ exception by sehandle()
-    // above) must not crash the whole process - log it and let the run loop
-    // (runUntilClose()/runPending()/runOne()/runUntil()) move on to the next
-    // item, same spirit as cpphandle()'s LLContinueError handling above.
     try
     {
         sehandle(work);
     }
-    catch (const std::exception& e)
+    catch (const std::exception&)
     {
-        LL_WARNS("WorkQueue") << "Unhandled exception from queued work on \""
-            << getKey() << "\": " << e.what() << LL_ENDL;
+        LOG_UNHANDLED_EXCEPTION(STRINGIZE("queued work on \"" << getKey() << "\""));
     }
 }
 
+// [LL] Fatal error for header templates.
 void LL::WorkQueueBase::error(const std::string& msg)
 {
     LL_ERRS("WorkQueue") << msg << LL_ENDL;
 }
 
-void LL::WorkQueueBase::checkCoroutine(const std::string& method)
-{
-    // By convention, the default coroutine on each thread has an empty name
-    // string. See also LLCoros::logname().
-    if (LLCoros::getName().empty())
-    {
-        LLTHROW(Error("Do not call " + method + " from a thread's default coroutine"));
-    }
-}
+// +-------------------------------------------------------------------------+
+// | WORK QUEUE - first in, first out                                        |
+// +-------------------------------------------------------------------------+
 
-/*****************************************************************************
-*   WorkQueue
-*****************************************************************************/
+// [LL] Bounded queue.
 LL::WorkQueue::WorkQueue(const std::string& name, size_t capacity, bool auto_shutdown):
     super(name, auto_shutdown),
     mQueue(capacity)
 {
 }
 
+// [LL] Stop accepting work.
 void LL::WorkQueue::close()
 {
     mQueue.close();
 }
 
+// [LL] Items waiting.
 size_t LL::WorkQueue::size()
 {
     return mQueue.size();
 }
 
+// [LL] No longer accepting work.
 bool LL::WorkQueue::isClosed()
 {
     return mQueue.isClosed();
 }
 
+// [LL] Closed and drained.
 bool LL::WorkQueue::done()
 {
     return mQueue.done();
 }
 
+// [LL] Blocks while full; false once closed.
 bool LL::WorkQueue::post(const Work& callable)
 {
     try
     {
-    return mQueue.pushIfOpen(callable);
+        return mQueue.pushIfOpen(callable);
     }
     catch (std::bad_alloc&)
     {
         LLError::LLUserWarningMsg::showOutOfMemory();
-        LL_ERRS("LLCoros") << "Bad memory allocation in WorkQueue::post" << LL_ENDL;
+        LL_ERRS("WorkQueue") << "Bad memory allocation in WorkQueue::post" << LL_ENDL;
         return false;
     }
 }
 
+// [LL] False if full or closed.
 bool LL::WorkQueue::tryPost(const Work& callable)
 {
     try
     {
-    return mQueue.tryPush(callable);
+        return mQueue.tryPush(callable);
     }
     catch (std::bad_alloc&)
     {
         LLError::LLUserWarningMsg::showOutOfMemory();
-        LL_ERRS("LLCoros") << "Bad memory allocation in WorkQueue::tryPost" << LL_ENDL;
+        LL_ERRS("WorkQueue") << "Bad memory allocation in WorkQueue::tryPost" << LL_ENDL;
         return false;
     }
 }
 
+// [S24] Wait up to timeout for room.
 bool LL::WorkQueue::tryPostFor(const Work& callable, std::chrono::milliseconds timeout)
 {
     try
@@ -295,56 +303,66 @@ bool LL::WorkQueue::tryPostFor(const Work& callable, std::chrono::milliseconds t
     catch (std::bad_alloc&)
     {
         LLError::LLUserWarningMsg::showOutOfMemory();
-        LL_ERRS("LLCoros") << "Bad memory allocation in WorkQueue::tryPostFor" << LL_ENDL;
+        LL_ERRS("WorkQueue") << "Bad memory allocation in WorkQueue::tryPostFor" << LL_ENDL;
         return false;
     }
 }
 
+// [S24] Post to the main loop without stalling the caller.
 bool LL::WorkQueue::postToMainLoop(const Work& work)
 {
     auto queue = getInstance("mainloop");
     return queue && queue->tryPostFor(work, std::chrono::milliseconds(20));
 }
 
+// [LL] Blocking pop.
 LL::WorkQueue::Work LL::WorkQueue::pop_()
 {
     return mQueue.pop();
 }
 
+// [LL] Non blocking pop.
 bool LL::WorkQueue::tryPop_(Work& work)
 {
     return mQueue.tryPop(work);
 }
 
-/*****************************************************************************
-*   WorkSchedule
-*****************************************************************************/
+// +-------------------------------------------------------------------------+
+// | WORK SCHEDULE - timestamped work                                        |
+// +-------------------------------------------------------------------------+
+
+// [LL] Bounded schedule.
 LL::WorkSchedule::WorkSchedule(const std::string& name, size_t capacity, bool auto_shutdown):
     super(name, auto_shutdown),
     mQueue(capacity)
 {
 }
 
+// [LL] Stop accepting work.
 void LL::WorkSchedule::close()
 {
     mQueue.close();
 }
 
+// [LL] Items waiting.
 size_t LL::WorkSchedule::size()
 {
     return mQueue.size();
 }
 
+// [LL] No longer accepting work.
 bool LL::WorkSchedule::isClosed()
 {
     return mQueue.isClosed();
 }
 
+// [LL] Closed and drained.
 bool LL::WorkSchedule::done()
 {
     return mQueue.done();
 }
 
+// [LL] Due now; ordered among past and future items.
 bool LL::WorkSchedule::post(const Work& callable)
 {
     // Use TimePoint::clock::now() instead of TimePoint's representation of
@@ -354,26 +372,31 @@ bool LL::WorkSchedule::post(const Work& callable)
     return post(callable, TimePoint::clock::now());
 }
 
+// [LL] Due at the given time.
 bool LL::WorkSchedule::post(const Work& callable, const TimePoint& time)
 {
     return mQueue.pushIfOpen(TimedWork(time, callable));
 }
 
+// [LL] False if full.
 bool LL::WorkSchedule::tryPost(const Work& callable)
 {
     return tryPost(callable, TimePoint::clock::now());
 }
 
+// [LL] False if full.
 bool LL::WorkSchedule::tryPost(const Work& callable, const TimePoint& time)
 {
     return mQueue.tryPush(TimedWork(time, callable));
 }
 
+// [LL] Blocking pop of the next due item.
 LL::WorkSchedule::Work LL::WorkSchedule::pop_()
 {
     return std::get<0>(mQueue.pop());
 }
 
+// [LL] Non blocking pop.
 bool LL::WorkSchedule::tryPop_(Work& work)
 {
     return mQueue.tryPop(work);

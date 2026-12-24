@@ -27,7 +27,7 @@
 
 #include "kvgestureedit.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
@@ -36,7 +36,7 @@
 #include "llfloater.h"
 #include "llfolderviewitem.h"
 #include "llfolderviewmodel.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
 #include "llmultigesture.h"
@@ -64,11 +64,11 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4 kWait(1.f, 0.616f, 0.416f, 1.f);
 
     enum HitKind { H_DISP = 1, H_LIB, H_STEP, H_TOOL, H_COMBO, H_SEG, H_CHECK, H_ACTIVE, H_PREVIEW, H_SAVE };
@@ -108,7 +108,7 @@ namespace
         case STEP_CHAT: kv_draw_type_glyph(KV_ICON_NOTECARD, x, y, c); break;
         default:
             // wait: a small clock
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillCircle((F32)x + 7.f, (F32)y + 7.f, 6.5f, c, 16);
             fillCircle((F32)x + 7.f, (F32)y + 7.f, 4.5f, kvtheme::themed(LLColor4(0.05f, 0.07f, 0.10f, 1.f)), 14);
             dx_line_2d(x + 7, y + 7, x + 7, y + 11, c);
@@ -199,54 +199,60 @@ struct KVGestureView::Impl
 
     void card(const LLRect& rc, const std::string& title)
     {
-        LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
-        addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        DXFont* bold = DXFont::getFontSansSerifSmallBold();
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, kvpalette::veil(0.025f), true);
+        dx_rect_2d(rc, kvpalette::veil(0.10f), false);
+        addText(text, title, bold, rc.mLeft + 10, rc.mTop - 10, colA, DXFont::LEFT, DXFont::TOP);
     }
     void field(const LLRect& rc, bool enabled)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, enabled ? 0.05f : 0.025f), true);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, kvpalette::veil(enabled ? 0.05f : 0.025f), true);
+        dx_rect_2d(rc, kvpalette::veil(enabled ? 0.16f : 0.08f), false);
     }
     void chip(const LLRect& rc, const std::string& label, bool on, bool enabled, S32 kind, S32 a, const LLColor4& tint)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, on ? withAlpha(tint, hov ? 0.30f : 0.18f) : (hov ? withAlpha(tint, 0.20f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.05f : 0.025f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(tint, 0.85f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
-        addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, tint, enabled, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(tint, hov ? 0.30f : 0.18f) : (hov ? withAlpha(tint, 0.20f) : kvpalette::veil(enabled ? 0.05f : 0.025f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(tint, 0.85f) : kvpalette::veil(enabled ? 0.16f : 0.08f), false);
+        }
+        addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? (on || hov ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
         if (enabled) { addHit(rc, kind, a); }
     }
     // a select box whose list is a real combo box
     void select(const LLRect& rc, const std::string& value, bool enabled, S32 which)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         const bool hov = enabled && over(rc);
         field(rc, enabled);
         if (hov)
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(rc, withAlpha(colA, 0.7f), false);
         }
-        addText(text, fitText(sm, value, rc.getWidth() - 26), sm, rc.mLeft + 8, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(text, "v", sm, rc.mRight - 10, (rc.mTop + rc.mBottom) / 2, enabled ? kDim : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, fitText(sm, value, rc.getWidth() - 26), sm, rc.mLeft + 8, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
+        addText(text, "v", sm, rc.mRight - 10, (rc.mTop + rc.mBottom) / 2, enabled ? kDim : kMute, DXFont::HCENTER, DXFont::VCENTER);
         if (enabled) { addHit(rc, H_COMBO, which); }
     }
     void button(const LLRect& rc, const std::string& title, const std::string& sub, S32 tone, bool enabled, S32 kind)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-        LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
+        DXFont* bold = DXFont::getFontSansSerifSmallBold();
         const LLColor4 tint = tone == 2 ? kBad : colA;
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        fillChamfer(rc, 8, mix(kGlass, tint, hov ? 0.30f : (enabled ? 0.16f : 0.05f)), mix(kGlass, tint, hov ? 0.20f : (enabled ? 0.08f : 0.02f)));
-        outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
-        addText(text, fitText(bold, title, rc.getWidth() - 18), bold, rc.mLeft + 12, rc.mTop - 8, enabled ? (tone ? tint : kText) : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-        addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, rc.mLeft + 12, rc.mBottom + 7, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::BOTTOM);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, tint, enabled, hov, false, false, tone != 0))
+        {
+            fillChamfer(rc, 8, mix(kGlass, tint, hov ? 0.30f : (enabled ? 0.16f : 0.05f)), mix(kGlass, tint, hov ? 0.20f : (enabled ? 0.08f : 0.02f)));
+            outlineChamfer(rc, 8, withAlpha(tint, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+        }
+        addText(text, fitText(bold, title, rc.getWidth() - 18), bold, rc.mLeft + 12, rc.mTop - 8, enabled ? (tone ? tint : kText) : kMute, DXFont::LEFT, DXFont::TOP);
+        addText(text, fitText(sm, sub, rc.getWidth() - 18), sm, rc.mLeft + 12, rc.mBottom + 7, enabled ? kDim : kMute, DXFont::LEFT, DXFont::BOTTOM);
         if (enabled) { addHit(rc, kind); }
     }
     void press(const Hit& h);
@@ -270,7 +276,7 @@ KVGestureView::~KVGestureView()
 void KVGestureView::desiredSize(S32 room_w, S32 room_h, S32& w, S32& h)
 {
     Impl& m = *mImpl;
-    m.lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    m.lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     w = kFullW;
     h = m.fullHeight();
     if (room_h >= h) { return; }
@@ -282,7 +288,7 @@ void KVGestureView::desiredSize(S32 room_w, S32 room_h, S32& w, S32& h)
 S32 KVGestureView::widerTab(S32 room_w)
 {
     Impl& m = *mImpl;
-    m.lh = std::max(LLFontDX::getFontSansSerifSmall()->getLineHeight(), 10);
+    m.lh = std::max(DXFont::getFontSansSerifSmall()->getLineHeight(), 10);
     if (m.widened || getRect().getHeight() >= m.fullHeight() || getRect().getWidth() >= kCompactLeastW || room_w < kCompactW + 8) { return 0; }
     m.widened = true;
     return kCompactW;
@@ -295,10 +301,10 @@ S32 KVGestureView::widerTab(S32 room_w)
 void KVGestureView::draw()
 {
     Impl& m = *mImpl;
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -311,7 +317,7 @@ void KVGestureView::draw()
     LLScrollListCtrl* steps = m.find<LLScrollListCtrl>("step_list");
     if (!floater || !library || !steps) { return; }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -335,26 +341,29 @@ void KVGestureView::draw()
     // header: the S24 mark, UNSAVED, DISP
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("GESTURE"), bold, pad, y - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("GESTURE")), bold, pad, y - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         const std::string disp = std::string("DISP: ") + themeName(theme);
         S32 right = m.W - pad;
         const S32 dw = sm->getWidth(disp) + 16;
         const LLRect dr(right - dw, y - 2, right, y - h + 2);
         const bool hov = m.over(dr);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(m.text, disp, sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(dr, m.colA, true, hov, false, false, false))
+        {
+            dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.22f) : kvpalette::veil(0.05f), true);
+            dx_rect_2d(dr, hov ? withAlpha(m.colA, 0.85f) : kvpalette::veil(0.16f), false);
+        }
+        addText(m.text, disp, sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         m.addHit(dr, H_DISP);
         right = dr.mLeft - 6;
         if (dirty)
         {
             const S32 uw = sm->getWidth(kvtr("UNSAVED")) + 16;
             const LLRect ur(right - uw, y - 2, right, y - h + 2);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(ur, withAlpha(kWarn, 0.12f), true);
             dx_rect_2d(ur, withAlpha(kWarn, 0.55f), false);
-            addText(m.text, kvtr("UNSAVED"), sm, (ur.mLeft + ur.mRight) / 2, (ur.mTop + ur.mBottom) / 2, kWarn, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(m.text, kvtr("UNSAVED"), sm, (ur.mLeft + ur.mRight) / 2, (ur.mTop + ur.mBottom) / 2, kWarn, DXFont::HCENTER, DXFont::VCENTER);
         }
         y -= h + 10;
     }
@@ -377,7 +386,7 @@ void KVGestureView::draw()
 
         auto label = [&](const std::string& s, S32 top, bool enabled)
         {
-            addText(m.text, fitText(sm, s, 88), sm, card.mLeft + 10, top - fh / 2, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(m.text, fitText(sm, s, 88), sm, card.mLeft + 10, top - fh / 2, enabled ? kDim : kMute, DXFont::LEFT, DXFont::VCENTER);
         };
         auto editor = [&](LLLineEditor* e, S32 top)
         {
@@ -448,12 +457,12 @@ void KVGestureView::draw()
                 const S32 w = natural > room ? (room - 3 * 6) / 4 : sm->getWidth(kvtr(kLibName[i])) + 50;
                 const LLRect cr(x, ry, x + w, ry - h);
                 const bool hov = can_add && m.over(cr);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(cr, hov ? withAlpha(stepColour(kinds[i]), 0.18f) : LLColor4(1.f, 1.f, 1.f, can_add ? 0.04f : 0.02f), true);
-                dx_rect_2d(cr, hov ? withAlpha(stepColour(kinds[i]), 0.85f) : LLColor4(1.f, 1.f, 1.f, can_add ? 0.14f : 0.07f), false);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(cr, hov ? withAlpha(stepColour(kinds[i]), 0.18f) : kvpalette::veil(can_add ? 0.04f : 0.02f), true);
+                dx_rect_2d(cr, hov ? withAlpha(stepColour(kinds[i]), 0.85f) : kvpalette::veil(can_add ? 0.14f : 0.07f), false);
                 stepGlyph(kinds[i], cr.mLeft + 8, (cr.mTop + cr.mBottom) / 2 - 7);
-                addText(m.text, fitText(sm, kvtr(kLibName[i]), w - 46), sm, cr.mLeft + 26, (cr.mTop + cr.mBottom) / 2, can_add ? (hov ? kText : kDim) : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-                addText(m.text, "+", bold, cr.mRight - 12, (cr.mTop + cr.mBottom) / 2, can_add ? m.colA : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(m.text, fitText(sm, kvtr(kLibName[i]), w - 46), sm, cr.mLeft + 26, (cr.mTop + cr.mBottom) / 2, can_add ? (hov ? kText : kDim) : kMute, DXFont::LEFT, DXFont::VCENTER);
+                addText(m.text, "+", bold, cr.mRight - 12, (cr.mTop + cr.mBottom) / 2, can_add ? m.colA : kMute, DXFont::HCENTER, DXFont::VCENTER);
                 if (can_add) { m.addHit(cr, H_LIB, i); }
                 x += w + 6;
             }
@@ -464,9 +473,9 @@ void KVGestureView::draw()
         {
             const S32 lh_total = m.listH();
             const LLRect lr(card.mLeft + 10, ry, card.mRight - 10, ry - lh_total);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(lr, LLColor4(0.f, 0.f, 0.f, 0.25f), true);
-            dx_rect_2d(lr, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+            dx_rect_2d(lr, kvpalette::veil(0.10f), false);
             if (selected != m.lastSelected)
             {
                 m.lastSelected = selected;
@@ -479,7 +488,7 @@ void KVGestureView::draw()
             m.scroll = std::clamp(m.scroll, 0, std::max(0, count - m.rows));
             if (count == 0)
             {
-                addText(m.text, fitText(sm, kvtr("No steps yet. Pick a step type above."), lr.getWidth() - 12), sm, (lr.mLeft + lr.mRight) / 2, (lr.mTop + lr.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(m.text, fitText(sm, kvtr("No steps yet. Pick a step type above."), lr.getWidth() - 12), sm, (lr.mLeft + lr.mRight) / 2, (lr.mTop + lr.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
             }
             const bool list_enabled = steps->getEnabled();
             for (S32 i = 0; i < m.rows && m.scroll + i < count; ++i)
@@ -490,17 +499,17 @@ void KVGestureView::draw()
                 const LLRect rr(lr.mLeft + 1, lr.mTop - 1 - i * m.rowH(), lr.mRight - 1, lr.mTop - 1 - (i + 1) * m.rowH());
                 const bool on = idx == selected;
                 const bool hov = list_enabled && m.over(rr);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 if (on) { dx_rect_2d(rr, withAlpha(m.colA, 0.16f), true); dx_rect_2d(LLRect(rr.mLeft, rr.mTop, rr.mLeft + 2, rr.mBottom), m.colA, true); }
-                else if (hov) { dx_rect_2d(rr, LLColor4(1.f, 1.f, 1.f, 0.05f), true); }
+                else if (hov) { dx_rect_2d(rr, kvpalette::veil(0.05f), true); }
                 const S32 mid = (rr.mTop + rr.mBottom) / 2;
-                addText(m.text, llformat("%d", idx + 1), sm, rr.mLeft + 10, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, llformat("%d", idx + 1), sm, rr.mLeft + 10, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
                 LLGestureStep* step = (LLGestureStep*)item->getUserdata();
                 const S32 type = step ? (S32)step->getType() : -1;
                 stepGlyph(type, rr.mLeft + 30, mid - 7);
                 std::string label;
                 if (const LLScrollListCell* cell = item->getColumn(0)) { label = cell->getValue().asString(); }
-                addText(m.text, fitText(sm, label, rr.getWidth() - 58 - (count > m.rows ? 10 : 0)), sm, rr.mLeft + 50, mid, on ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, fitText(sm, label, rr.getWidth() - 58 - (count > m.rows ? 10 : 0)), sm, rr.mLeft + 50, mid, on ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
                 if (list_enabled) { m.addHit(rr, H_STEP, idx); }
             }
             // a thin scroll mark when there are more steps than rows
@@ -510,7 +519,7 @@ void KVGestureView::draw()
                 const S32 track = lh_total - 4;
                 const S32 bar = std::max(12, (S32)(track * frac));
                 const S32 top = lr.mTop - 2 - (S32)((track - bar) * ((F32)m.scroll / (F32)(count - m.rows)));
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(LLRect(lr.mRight - 4, top, lr.mRight - 2, top - bar), withAlpha(m.colA, 0.6f), true);
             }
             ry -= lh_total + 8;
@@ -531,17 +540,17 @@ void KVGestureView::draw()
             S32 oy = ry;
             auto label = [&](const std::string& s, S32 top, bool enabled)
             {
-                addText(m.text, fitText(sm, s, 88), sm, card.mLeft + 10, top - fh / 2, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, fitText(sm, s, 88), sm, card.mLeft + 10, top - fh / 2, enabled ? kDim : kMute, DXFont::LEFT, DXFont::VCENTER);
             };
             auto switch_row = [&](const std::string& s, LLCheckBoxCtrl* c, S32 which, S32 top)
             {
                 const bool enabled = c && c->getEnabled();
                 const bool on = c && c->getValue().asBoolean();
                 const S32 mid = top - fh / 2;
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 drawSwitch(card.mRight - 12, mid, on, kGlass, m.colA);
                 // the seconds box shares the third row
-                addText(m.text, fitText(sm, s, card.getWidth() - (which == 2 ? 156 : 68)), sm, card.mLeft + 10, mid, enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(m.text, fitText(sm, s, card.getWidth() - (which == 2 ? 156 : 68)), sm, card.mLeft + 10, mid, enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
                 if (enabled) { m.addHit(LLRect(card.mRight - 12 - 40, top, card.mRight - 8, top - fh), H_CHECK, which); }
             };
             bool shown = true;
@@ -594,12 +603,12 @@ void KVGestureView::draw()
             }
             if (!shown)
             {
-                addText(m.text, count > 0 ? kvtr("Select a step to edit its options") : std::string(), sm, (card.mLeft + card.mRight) / 2, oy - m.optionsH() / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(m.text, count > 0 ? kvtr("Select a step to edit its options") : std::string(), sm, (card.mLeft + card.mRight) / 2, oy - m.optionsH() / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
             }
             ry -= m.optionsH() + 8;
         }
 
-        addText(m.text, fitText(sm, kvtr("All steps happen at the same time unless you add a Wait step."), card.getWidth() - 20), sm, card.mLeft + 10, ry - 2, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(m.text, fitText(sm, kvtr("All steps happen at the same time unless you add a Wait step."), card.getWidth() - 20), sm, card.mLeft + 10, ry - 2, kMute, DXFont::LEFT, DXFont::TOP);
         y -= ch + 10;
     }
 
@@ -609,9 +618,9 @@ void KVGestureView::draw()
         // [S24] compact: the hint has the rest of the left column above the buttons, and its words wrap
         const LLRect dr = m.compact ? LLRect(pad, left_y, pad + left_w, y + 10 + m.barH() + 10) : LLRect(pad, y, pad + cw, y - h);
         const std::string hint = kvtr("Drop an animation or sound from Inventory on this window to add it as a step");
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(dr, LLColor4(1.f, 1.f, 1.f, 0.02f), true);
-        dx_rect_2d(dr, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(dr, kvpalette::veil(0.02f), true);
+        dx_rect_2d(dr, kvpalette::veil(0.10f), false);
         if (m.compact && dr.getHeight() >= m.lh * 2 + 8)
         {
             std::vector<std::string> lines = wrapUtf8(sm, hint, dr.getWidth() - 16);
@@ -620,13 +629,13 @@ void KVGestureView::draw()
             S32 ty = (dr.mTop + dr.mBottom) / 2 + (S32)lines.size() * m.lh / 2;
             for (const std::string& line : lines)
             {
-                addText(m.text, line, sm, (dr.mLeft + dr.mRight) / 2, ty, kMute, LLFontDX::HCENTER, LLFontDX::TOP);
+                addText(m.text, line, sm, (dr.mLeft + dr.mRight) / 2, ty, kMute, DXFont::HCENTER, DXFont::TOP);
                 ty -= m.lh;
             }
         }
         else
         {
-            addText(m.text, fitText(sm, hint, dr.getWidth() - 16), sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(m.text, fitText(sm, hint, dr.getWidth() - 16), sm, (dr.mLeft + dr.mRight) / 2, (dr.mTop + dr.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
         }
         // compact: the buttons end level with the steps card
         y = m.compact ? y + 10 + m.barH() : y - (h + 10);
@@ -639,9 +648,9 @@ void KVGestureView::draw()
         const bool active_on = active && active->getValue().asBoolean();
         const S32 mid = y - h / 2;
         // Active
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         drawSwitch(pad + 34, mid, active_on, kGlass, m.colA);
-        addText(m.text, kvtr("Active", "gesture"), sm, pad + 34 + 10, mid, active_enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvtr("Active", "gesture"), sm, pad + 34 + 10, mid, active_enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
         if (active_enabled) { m.addHit(LLRect(pad, y, pad + 34 + 10 + sm->getWidth(kvtr("Active", "gesture")), y - h), H_ACTIVE); }
         // Preview and Save
         // [S24] in a narrow column the two buttons share what Active leaves
@@ -657,11 +666,11 @@ void KVGestureView::draw()
     // ---- state line ----
     {
         const S32 h = m.foot();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, h, m.W, h, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, h, m.W, h, kvpalette::veil(0.10f));
         const std::string line = previewing ? kvtr("Previewing: everything else is locked") : (read_only ? kvtr("Read only") : (dirty ? kvtr("Unsaved changes") : kvtr("Saved")));
-        fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, dirty || read_only ? kWarn : LLColor4(0.24f, 0.86f, 0.59f, 1.f));
-        addText(m.text, line, sm, pad + 14, h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, dirty || read_only ? kWarn : kvpalette::tone(kvpalette::T_GOOD));
+        addText(m.text, line, sm, pad + 14, h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     flushText(m.text);
@@ -677,7 +686,7 @@ void KVGestureView::Impl::press(const Hit& h)
     switch (h.kind)
     {
     case H_DISP:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_LIB:
         // pick the library row, then press Add: the same two things the classic window does

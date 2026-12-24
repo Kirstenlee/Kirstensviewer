@@ -638,6 +638,9 @@ typedef struct opj_j2k {
     /** Thread pool */
     opj_thread_pool_t* m_tp;
 
+    /** S24 : GPU capture table set through opj_sl_set_gpu_capture(); NULL = off */
+    struct sl_gpu_capture* sl_capture;
+
     /** Image width coming from JP2 IHDR box. 0 from a pure codestream */
     OPJ_UINT32 ihdr_w;
 
@@ -667,6 +670,9 @@ void opj_j2k_setup_decoder(opj_j2k_t *j2k, opj_dparameters_t *parameters);
 void opj_j2k_decoder_set_strict_mode(opj_j2k_t *j2k, OPJ_BOOL strict);
 
 OPJ_BOOL opj_j2k_set_threads(opj_j2k_t *j2k, OPJ_UINT32 num_threads);
+
+/* S24 : arms (or, with NULL, disarms) the GPU capture for the next decode */
+void opj_j2k_sl_set_gpu_capture(opj_j2k_t *j2k, struct sl_gpu_capture* capture);
 
 /**
  * Creates a J2K compression structure

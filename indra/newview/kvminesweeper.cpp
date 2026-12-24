@@ -34,7 +34,7 @@
 #include "llaudioengine.h"
 #include "lldir.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llrand.h"
 #include "llsdserialize.h"
@@ -61,10 +61,10 @@ namespace
     const F64 HOLD_SECONDS = 0.45;   // a press this long on a covered cell flags it
 
     // the header: readouts, the status line and the best time. Its height follows the small font, and the board sits under it.
-    S32 ledHeight() { return std::max(34, 2 * LLFontDX::getFontSansSerifSmall()->getLineHeight() + 10); }
+    S32 ledHeight() { return std::max(34, 2 * DXFont::getFontSansSerifSmall()->getLineHeight() + 10); }
     S32 gridTopInView()
     {
-        const S32 lh = LLFontDX::getFontSansSerifSmall()->getLineHeight();
+        const S32 lh = DXFont::getFontSansSerifSmall()->getLineHeight();
         return std::max(GRID_TOP_OFFSET - HEADER, 8 + ledHeight() + 4 + (lh + 8) + 4 + (lh + 4) + 6);
     }
 }
@@ -161,7 +161,7 @@ void KVMinesweeperView::cutButton(const LLRect& r, const std::string& label, S32
 // a flag on a pole
 void KVMinesweeperView::drawFlag(F32 cx, F32 cy)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     kvgame::tri(cx - 2.f, cy + 7.f, cx + 7.f, cy + 3.f, cx - 2.f, cy - 1.f, kvgame::kWarn);
     dx_line_2d((S32)cx - 2, (S32)cy - 7, (S32)cx - 2, (S32)cy + 7, kvgame::kText);
     dx_line_2d((S32)cx - 5, (S32)cy - 7, (S32)cx + 2, (S32)cy - 7, kvgame::kText);
@@ -170,7 +170,7 @@ void KVMinesweeperView::drawFlag(F32 cx, F32 cy)
 // a mine: a dark core with eight spikes
 void KVMinesweeperView::drawMine(F32 cx, F32 cy, const LLColor4& color)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     for (S32 i = 0; i < 8; ++i)
     {
         const F32 a = 6.2831853f * (F32)i / 8.f;
@@ -188,14 +188,14 @@ void KVMinesweeperView::drawCell(KVFloaterMinesweeper* fl, S32 row, S32 col)
     const LLRect r(full.mLeft + 1, full.mTop - 1, full.mRight - 1, full.mBottom + 1);
     const F32 cx = (F32)(full.mLeft + full.mRight) / 2.f;
     const F32 cy = (F32)(full.mTop + full.mBottom) / 2.f;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     if (!cell.revealed)
     {
         const bool hover = !fl->mGameOver && over(full);
         kvui::fillChamfer(r, 3, kvui::mix(kvgame::kPanel, mA, hover ? 0.48f : 0.30f), kvui::mix(kvgame::kPanel, mA, hover ? 0.24f : 0.10f));
         kvui::outlineChamfer(r, 3, kvui::withAlpha(mA, hover ? 0.95f : 0.50f));
-        dx_line_2d(r.mLeft + 3, r.mTop - 1, r.mRight - 3, r.mTop - 1, LLColor4(1.f, 1.f, 1.f, 0.16f));
+        dx_line_2d(r.mLeft + 3, r.mTop - 1, r.mRight - 3, r.mTop - 1, kvpalette::veil(0.16f));
         if (cell.flagged) { drawFlag(cx, cy); }
         return;
     }
@@ -208,7 +208,7 @@ void KVMinesweeperView::drawCell(KVFloaterMinesweeper* fl, S32 row, S32 col)
     }
     else if (cell.adjacent > 0)
     {
-        kvui::addText(mText, llformat("%d", cell.adjacent), LLFontDX::getFontSansSerifBold(), (S32)cx, (S32)cy, fl->numberColor(cell.adjacent), LLFontDX::HCENTER, LLFontDX::VCENTER);
+        kvui::addText(mText, llformat("%d", cell.adjacent), DXFont::getFontSansSerifBold(), (S32)cx, (S32)cy, fl->numberColor(cell.adjacent), DXFont::HCENTER, DXFont::VCENTER);
     }
 }
 
@@ -216,19 +216,19 @@ void KVMinesweeperView::draw()
 {
     KVFloaterMinesweeper* fl = owner();
     if (!fl) { return; }
-    kvgame::accents(mA, mB);
+    kvgame::accents(this, mA, mB);
     mHits.clear();
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth();
     const S32 H = rect.getHeight();
-    LLFontDX* mono = LLFontDX::getFontMonospace();
+    DXFont* mono = DXFont::getFontMonospace();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     kvui::softBackdrop(rect, kvgame::kInk, mA, mB);
     LLLocalClipRect clip(rect);
 
     // ---- the readouts on the left, the size and level in the middle and the New game button on the right ----
-    LLFontDX* small_font = LLFontDX::getFontSansSerifSmall();
+    DXFont* small_font = DXFont::getFontSansSerifSmall();
     const S32 lh = small_font->getLineHeight();
     const S32 pad = 12;
     const S32 top = H - 8;
@@ -258,13 +258,13 @@ void KVMinesweeperView::draw()
 
     // ---- under them: the DISP chip at the right with the terminal line to its left, and the best time ----
     {
-        const std::string chip = kvgame::dispLabel();
+        const std::string chip = kvgame::dispLabel(this);
         const S32 chip_w = small_font->getWidth(chip) + 18;
         const S32 row_top = top - led_h - 4;
         const S32 row_h = lh + 8;
         cutButton(LLRect(W - pad - chip_w, row_top, W - pad, row_top - row_h), chip, H_DISP);
         kvgame::drawTerminal(mText, LLRect(pad, row_top, W - pad - chip_w - 6, row_top - row_h), fl->mStatus, mA);
-        kvui::addText(mText, fl->bestLabel(), mono, pad + 2, row_top - row_h - 4 - (lh + 4) / 2, kvgame::kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        kvui::addText(mText, fl->bestLabel(), mono, pad + 2, row_top - row_h - 4 - (lh + 4) / 2, kvgame::kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     // ---- the board ----
@@ -289,7 +289,7 @@ void KVMinesweeperView::draw()
         const F32 f = mHoldFired ? 1.f : (F32)std::min(1.0, held / HOLD_SECONDS);
         const F32 cx = (F32)(hc.mLeft + hc.mRight) / 2.f;
         const F32 cy = (F32)(hc.mTop + hc.mBottom) / 2.f;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(hc.mLeft + 1, hc.mTop - 1, hc.mRight - 1, hc.mBottom + 1), kvui::withAlpha(kvgame::kWarn, 0.10f + 0.30f * f), true);
         std::vector<LLVector2> arc;
         const S32 steps = std::max(2, (S32)(24.f * f));
@@ -306,19 +306,19 @@ void KVMinesweeperView::draw()
     if (fl->mGameOver && fl->mMinesPlaced)
     {
         const bool lost = fl->mExplodedIdx >= 0;
-        LLFontDX* huge = LLFontDX::getFontSansSerifHuge();
+        DXFont* huge = DXFont::getFontSansSerifHuge();
         const std::string msg = lost ? kvtr("BOOM") : kvtr("CLEARED");
         const LLColor4 col = lost ? kvgame::kBad : kvgame::kGood;
         const S32 cx = (mGridRect.mLeft + mGridRect.mRight) / 2;
         const S32 cy = (mGridRect.mTop + mGridRect.mBottom) / 2;
         const S32 hw = huge->getWidth(msg) / 2 + 22;
         const S32 hh = huge->getLineHeight() / 2 + 8;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(cx - hw, cy + hh, cx + hw, cy - hh), LLColor4(0.f, 0.f, 0.f, 0.62f), true);
         dx_rect_2d(LLRect(cx - hw, cy + hh, cx + hw, cy - hh), kvui::withAlpha(col, 0.7f), false);
-        kvui::addText(mText, msg, huge, cx - 1, cy, kvui::withAlpha(col, 0.3f), LLFontDX::HCENTER, LLFontDX::VCENTER);
-        kvui::addText(mText, msg, huge, cx + 1, cy, kvui::withAlpha(col, 0.3f), LLFontDX::HCENTER, LLFontDX::VCENTER);
-        kvui::addText(mText, msg, huge, cx, cy, col, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        kvui::addText(mText, msg, huge, cx - 1, cy, kvui::withAlpha(col, 0.3f), DXFont::HCENTER, DXFont::VCENTER);
+        kvui::addText(mText, msg, huge, cx + 1, cy, kvui::withAlpha(col, 0.3f), DXFont::HCENTER, DXFont::VCENTER);
+        kvui::addText(mText, msg, huge, cx, cy, col, DXFont::HCENTER, DXFont::VCENTER);
         kvui::flushText(mText);
     }
     LLView::draw();
@@ -339,7 +339,7 @@ bool KVMinesweeperView::handleMouseDown(S32 x, S32 y, MASK mask)
         case H_NEW: cancelHold(); fl->onNewGameClicked(); break;
         case H_SIZE: fl->onSizeClicked(); break;
         case H_DIFF: fl->onDifficultyClicked(); break;
-        case H_DISP: kvgame::cycleTheme(); break;
+        case H_DISP: kvgame::cycleTheme(this); break;
         default: break;
         }
         return true;

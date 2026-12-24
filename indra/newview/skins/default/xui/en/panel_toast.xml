@@ -58,7 +58,7 @@
    left="20"
    name="toast_text"
    word_wrap="true"
-   text_color="White"
+   text_color="UiTextBright"
    top="5"
    translate="false"
    use_ellipses="true"

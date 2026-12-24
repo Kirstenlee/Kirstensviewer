@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="edit_shoes_panel"><panel name="accordion_panel"><accordion name="wearable_accordion"><accordion_tab name="shoes_main_tab" title="Schoenen" /></accordion></panel><panel name="avatar_shoes_color_panel"><texture_picker name="Fabric" tool_tip="Klik om een afbeelding te kiezen" label="Textuur" /><color_swatch name="Color/Tint" tool_tip="Klik om de kleurkiezer te openen" label="Kleur/tint" /></panel></panel>

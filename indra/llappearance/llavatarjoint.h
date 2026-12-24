@@ -101,7 +101,6 @@ public:
     virtual void updateFaceData(LLFace *face, F32 pixel_area, bool damp_wind = false, bool terse_update = false);
     virtual bool updateLOD(F32 pixel_area, bool activate);
     virtual void updateJointGeometry();
-    virtual void dump();
 
 
 public:

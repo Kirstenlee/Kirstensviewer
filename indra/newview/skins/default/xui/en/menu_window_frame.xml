@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="Window Frame">
+    <context_menu label="Window Design" name="menu_design">
+        <menu_item_check label="Use The Default" name="design_default">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="design|default" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="design|default" />
+        </menu_item_check>
+        <menu_item_check label="Glass Slate" name="design_glass">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="design|glass" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="design|glass" />
+        </menu_item_check>
+        <menu_item_check label="Cut Deck" name="design_cut">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="design|cut" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="design|cut" />
+        </menu_item_check>
+        <menu_item_check label="Frameless" name="design_frameless">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="design|frameless" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="design|frameless" />
+        </menu_item_check>
+        <menu_item_check label="Classic" name="design_classic">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="design|classic" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="design|classic" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="Corners" name="menu_corner">
+        <menu_item_check label="Square" name="corner_square">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="corner|square" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="corner|square" />
+        </menu_item_check>
+        <menu_item_check label="Rounded" name="corner_round">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="corner|round" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="corner|round" />
+        </menu_item_check>
+        <menu_item_check label="Chamfer" name="corner_chamfer">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="corner|chamfer" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="corner|chamfer" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="Drop Shadow" name="menu_shadow">
+        <menu_item_check label="Off" name="shadow_off">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="shadow|off" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="shadow|off" />
+        </menu_item_check>
+        <menu_item_check label="Hard" name="shadow_hard">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="shadow|hard" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="shadow|hard" />
+        </menu_item_check>
+        <menu_item_check label="Soft" name="shadow_soft">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="shadow|soft" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="shadow|soft" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="Outline" name="menu_outline">
+        <menu_item_check label="None" name="outline_none">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="outline|none" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="outline|none" />
+        </menu_item_check>
+        <menu_item_check label="Hairline" name="outline_hair">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="outline|hair" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="outline|hair" />
+        </menu_item_check>
+        <menu_item_check label="Accent" name="outline_accent">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="outline|accent" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="outline|accent" />
+        </menu_item_check>
+        <menu_item_check label="Gradient" name="outline_gradient">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="outline|gradient" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="outline|gradient" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="Focus Highlight" name="menu_focus">
+        <menu_item_check label="None" name="focus_none">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="focus|none" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="focus|none" />
+        </menu_item_check>
+        <menu_item_check label="Top Line" name="focus_line">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="focus|line" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="focus|line" />
+        </menu_item_check>
+        <menu_item_check label="Outline" name="focus_outline">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="focus|outline" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="focus|outline" />
+        </menu_item_check>
+        <menu_item_check label="Glow" name="focus_glow">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="focus|glow" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="focus|glow" />
+        </menu_item_check>
+        <menu_item_check label="Line And Shadow" name="focus_all">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="focus|all" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="focus|all" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="Title Strip" name="menu_header">
+        <menu_item_check label="Strip" name="header_bar">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="header|bar" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="header|bar" />
+        </menu_item_check>
+        <menu_item_check label="Plain" name="header_plain">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="header|plain" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="header|plain" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="See-Through" name="menu_opacity">
+        <menu_item_check label="Follow Opacity Settings" name="opacity_follow">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="opacity|follow" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="opacity|follow" />
+        </menu_item_check>
+        <menu_item_check label="Solid" name="opacity_solid">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="opacity|solid" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="opacity|solid" />
+        </menu_item_check>
+        <menu_item_check label="Light Glass" name="opacity_glass">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="opacity|glass" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="opacity|glass" />
+        </menu_item_check>
+        <menu_item_check label="Clear Glass" name="opacity_clear">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="opacity|clear" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="opacity|clear" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="Title Bar" name="menu_title">
+        <menu_item_check label="Separate" name="title_separate">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="title|separate" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="title|separate" />
+        </menu_item_check>
+        <menu_item_check label="Merged" name="title_merged">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="title|merged" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="title|merged" />
+        </menu_item_check>
+        <menu_item_check label="None" name="title_none">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="title|none" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="title|none" />
+        </menu_item_check>
+    </context_menu>
+    <context_menu label="Frosted Blur" name="menu_blur">
+        <menu_item_check label="Off" name="blur_off">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="blur|off" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="blur|off" />
+        </menu_item_check>
+        <menu_item_check label="On" name="blur_on">
+            <menu_item_check.on_check function="KVFrame.Check" parameter="blur|on" />
+            <menu_item_check.on_click function="KVFrame.Set" parameter="blur|on" />
+        </menu_item_check>
+    </context_menu>
+    <menu_item_separator />
+    <menu_item_call label="Use This Look For All Windows" name="for_all">
+        <menu_item_call.on_click function="KVFrame.ForAll" />
+    </menu_item_call>
+    <menu_item_call label="Reset This Window" name="reset">
+        <menu_item_call.on_click function="KVFrame.Reset" />
+    </menu_item_call>
+</context_menu>

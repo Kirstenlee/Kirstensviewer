@@ -27,12 +27,12 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llfloatersavecamerapreset.h"
+#include "llviewercontrol.h"
 
 #include "llagent.h"
 #include "llagentcamera.h"
 #include "llbutton.h"
 #include "llcombobox.h"
-#include "llfloaterpreference.h"
 #include "llfloaterreg.h"
 #include "lllineeditor.h"
 #include "llnotificationsutil.h"

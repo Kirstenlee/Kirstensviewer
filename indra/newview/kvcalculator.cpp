@@ -24,17 +24,18 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 #include "kvuidraw.h"
 #include "kvlang.h"
 
 #include "kvcalculator.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "indra_constants.h"
 #include "llcorehttputil.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lltimer.h"
 #include "llui.h"
 #include "llview.h"
@@ -729,10 +730,10 @@ namespace
     const kvtheme::Themed kBg(0.020f, 0.027f, 0.039f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.060f, 0.085f, 1.f);
     const kvtheme::Themed kGlass(0.043f, 0.071f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
-    const LLColor4 kMute(0.38f, 0.43f, 0.50f, 1.f);
-    const LLColor4 kGood(0.37f, 0.88f, 0.54f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
     const LLColor4 kAmber(1.f, 0.71f, 0.33f, 1.f);
     const LLColor4 kCyan(0.21f, 0.82f, 1.f, 1.f);
 
@@ -772,7 +773,7 @@ namespace
     LLColor4 withAlpha(const LLColor4& c, F32 a) { return LLColor4(c.mV[0], c.mV[1], c.mV[2], a); }
 
     // the text cut to fit max_w pixels, ending in ".." when it had to be shortened
-    std::string fitText(const LLFontDX* font, const std::string& str, S32 max_w)
+    std::string fitText(const DXFont* font, const std::string& str, S32 max_w)
     {
         if (max_w <= 0) { return std::string(); }
         if (font->getWidth(str) <= max_w) { return str; }
@@ -805,7 +806,7 @@ namespace
                 top.mV[2] + (bottom.mV[2] - top.mV[2]) * t, top.mV[3] + (bottom.mV[3] - top.mV[3]) * t);
         };
         const LLColor4 mid = col((T + B) * 0.5f);
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         for (int i = 0; i < 8; ++i)
         {
             const int j = (i + 1) % 8;
@@ -825,7 +826,7 @@ namespace
     {
         F32 p[8][2];
         chamferPoints(r, c, p);
-        gDX.begin(LLRender::LINE_STRIP);
+        gDX.begin(DXRender::LINE_STRIP);
         gDX.color4fv(color.mV);
         for (int i = 0; i <= 8; ++i) { gDX.vertex2f(p[i % 8][0], p[i % 8][1]); }
         gDX.end();
@@ -834,17 +835,17 @@ namespace
     struct TextCmd
     {
         std::string text;
-        LLFontDX* font;
+        DXFont* font;
         S32 x;
         S32 y;
         LLColor4 color;
-        LLFontDX::HAlign halign;
-        LLFontDX::VAlign valign;
+        DXFont::HAlign halign;
+        DXFont::VAlign valign;
     };
     typedef std::vector<TextCmd> TextList;
 
-    void addText(TextList& list, const std::string& s, LLFontDX* font, S32 x, S32 y, const LLColor4& c,
-        LLFontDX::HAlign h = LLFontDX::LEFT, LLFontDX::VAlign v = LLFontDX::TOP)
+    void addText(TextList& list, const std::string& s, DXFont* font, S32 x, S32 y, const LLColor4& c,
+        DXFont::HAlign h = DXFont::LEFT, DXFont::VAlign v = DXFont::TOP)
     {
         TextCmd t;
         t.text = s;
@@ -964,8 +965,8 @@ void KVCalcView::drawKey(const LLRect& r, const KeyDef& def, bool hover, bool li
     fillChamfer(rr, 4, top, bottom);
     outlineChamfer(rr, 4, border);
 
-    LLFontDX* font = (def.cat == CAT_NUM || def.cat == CAT_OP || def.cat == CAT_EQ) ? LLFontDX::getFontSansSerifBig() : LLFontDX::getFontSansSerif();
-    addText(text, def.label, font, (rr.mLeft + rr.mRight) / 2, (rr.mTop + rr.mBottom) / 2, label, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    DXFont* font = (def.cat == CAT_NUM || def.cat == CAT_OP || def.cat == CAT_EQ) ? DXFont::getFontSansSerifBig() : DXFont::getFontSansSerif();
+    addText(text, def.label, font, (rr.mLeft + rr.mRight) / 2, (rr.mTop + rr.mBottom) / 2, label, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // [S24] one frame: layout is recomputed from the view's size, the fonts and the two mode settings
@@ -983,8 +984,8 @@ void KVCalcView::draw()
     const bool tape_open = tape_pref;
     const bool compact = compact_pref;
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
 
     const LLRect rect = getLocalRect();
@@ -993,19 +994,19 @@ void KVCalcView::draw()
 
     mHits.clear();
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     // the result line takes the largest of these that fits
-    LLFontDX* const result_fonts[] = { LLFontDX::getFontSansSerifHuge(), LLFontDX::getFontSansSerifBig(), LLFontDX::getFontSansSerif(), sm };
+    DXFont* const result_fonts[] = { DXFont::getFontSansSerifHuge(), DXFont::getFontSansSerifBig(), DXFont::getFontSansSerif(), sm };
     const S32 inner_w = W - 2 * kPad - 20;
     const std::string& result_text = calc->vfdText();
-    LLFontDX* result_font = result_fonts[3];
-    for (LLFontDX* f : result_fonts)
+    DXFont* result_font = result_fonts[3];
+    for (DXFont* f : result_fonts)
     {
         if (f->getWidth(result_text) <= inner_w) { result_font = f; break; }
     }
-    const S32 result_h = LLFontDX::getFontSansSerifHuge()->getLineHeight() + 4;   // the row keeps the Huge height so the display does not jump
+    const S32 result_h = DXFont::getFontSansSerifHuge()->getLineHeight() + 4;   // the row keeps the Huge height so the display does not jump
 
     // heights of the blocks above the keys
     const S32 toolbar_h = lh + 12;
@@ -1035,15 +1036,18 @@ void KVCalcView::draw()
 
     // ---- toolbar: title, and the Compact and Tape switches
     {
-        addText(mText, "S24 " + kvtr("Calculator"), bold, kPad, y - toolbar_h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, kvui::headTitle("S24 " + kvtr("Calculator")), bold, kPad, y - toolbar_h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         S32 x = W - kPad;
         auto button = [&](const char* label, HitKind kind, bool on)
         {
             const S32 w = sm->getWidth(label) + 16;
             const LLRect r(x - w, y - 2, x, y - toolbar_h + 2);
-            dx_rect_2d(r, on ? withAlpha(kCyan, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-            dx_rect_2d(r, on ? withAlpha(kCyan, 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-            addText(mText, label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            if (!kvui::plate(r, kCyan, true, false, false, on, false))
+            {
+                dx_rect_2d(r, on ? withAlpha(kCyan, 0.22f) : kvpalette::veil(0.05f), true);
+                dx_rect_2d(r, on ? withAlpha(kCyan, 0.7f) : kvpalette::veil(0.14f), false);
+            }
+            addText(mText, label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
             Hit h;
             h.rect = r;
             h.kind = kind;
@@ -1076,8 +1080,8 @@ void KVCalcView::draw()
             dx_rect_2d(r, withAlpha(kAmber, 0.5f), false);
             // a filled dot when this session has the live rate, a hollow one for the saved rate
             const LLRect d(r.mLeft + 6, r.mTop - (r.getHeight() - 5) / 2, r.mLeft + 11, r.mTop - (r.getHeight() - 5) / 2 - 5);
-            dx_rect_2d(d, live ? kGood : withAlpha(kAmber, 0.8f), live);
-            addText(mText, chip, sm, r.mLeft + 14 + 4, (r.mTop + r.mBottom) / 2, kAmber, LLFontDX::LEFT, LLFontDX::VCENTER);
+            dx_rect_2d(d, live ? (kvpalette::light() ? kvpalette::tone(kvpalette::T_GOOD) : kGood) : withAlpha(kAmber, 0.8f), live);
+            addText(mText, chip, sm, r.mLeft + 14 + 4, (r.mTop + r.mBottom) / 2, kAmber, DXFont::LEFT, DXFont::VCENTER);
             Hit h;
             h.rect = r;
             h.kind = HIT_RATE;
@@ -1087,27 +1091,27 @@ void KVCalcView::draw()
             {
                 const char op = calc->pendingOp();
                 const std::string tag = op == '*' ? "\xc3\x97" : (op == '/' ? "\xc3\xb7" : std::string(1, op));
-                addText(mText, tag, sm, x1, (r.mTop + r.mBottom) / 2, kCyan, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                addText(mText, tag, sm, x1, (r.mTop + r.mBottom) / 2, kCyan, DXFont::RIGHT, DXFont::VCENTER);
             }
         }
         ty -= lh + 6;
 
         // expression line
-        addText(mText, fitText(sm, calc->exprLine(), inner_w), sm, x1, ty, kDim, LLFontDX::RIGHT);
+        addText(mText, fitText(sm, calc->exprLine(), inner_w), sm, x1, ty, kDim, DXFont::RIGHT);
         ty -= lh + 4;
 
         // result, with a soft glow made of faint copies around it
         const LLColor4 vfd = KVFloaterCalculator::vfdColor(calc->vfdColorIndex());
         const S32 ry = ty - (result_h - result_font->getLineHeight()) / 2;
         const LLColor4 glow = withAlpha(vfd, 0.20f);
-        addText(mText, result_text, result_font, x1 - 1, ry, glow, LLFontDX::RIGHT);
-        addText(mText, result_text, result_font, x1 + 1, ry, glow, LLFontDX::RIGHT);
-        addText(mText, result_text, result_font, x1, ry - 1, glow, LLFontDX::RIGHT);
-        addText(mText, result_text, result_font, x1, ry + 1, glow, LLFontDX::RIGHT);
-        addText(mText, result_text, result_font, x1, ry, vfd, LLFontDX::RIGHT);
+        addText(mText, result_text, result_font, x1 - 1, ry, glow, DXFont::RIGHT);
+        addText(mText, result_text, result_font, x1 + 1, ry, glow, DXFont::RIGHT);
+        addText(mText, result_text, result_font, x1, ry - 1, glow, DXFont::RIGHT);
+        addText(mText, result_text, result_font, x1, ry + 1, glow, DXFont::RIGHT);
+        addText(mText, result_text, result_font, x1, ry, vfd, DXFont::RIGHT);
         ty -= result_h;
 
-        addText(mText, fitText(sm, calc->noteText(), inner_w), sm, x1, ty, kGood, LLFontDX::RIGHT);
+        addText(mText, fitText(sm, calc->noteText(), inner_w), sm, x1, ty, kvpalette::light() ? kvpalette::tone(kvpalette::T_GOOD) : kGood, DXFont::RIGHT);
         y -= disp_h + kGap;
     }
 
@@ -1136,7 +1140,7 @@ void KVCalcView::draw()
         mConvScroll = std::clamp(mConvScroll, 0, std::max(0, mConvContentW - mConvArea.getWidth()));
         if (mConvContentW > mConvArea.getWidth())
         {
-            addText(mText, kvtr("scroll for more"), sm, W - kPad - 2, y - 1, kMute, LLFontDX::RIGHT);
+            addText(mText, kvtr("scroll for more"), sm, W - kPad - 2, y - 1, kMute, DXFont::RIGHT);
         }
 
         LLLocalClipRect conv_clip(mConvArea);
@@ -1161,12 +1165,12 @@ void KVCalcView::draw()
                 KVFloaterCalculator::convLabels(i, (mFlipMask >> i) & 1u, from, to);
                 const S32 mid_y = (r.mTop + r.mBottom) / 2;
                 const S32 fw = sm->getWidth(kvtr(from.c_str()));
-                addText(mConvText, kvtr(from.c_str()), sm, r.mLeft + 10, mid_y, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mConvText, kvtr(from.c_str()), sm, r.mLeft + 10, mid_y, kText, DXFont::LEFT, DXFont::VCENTER);
                 // arrow from the first label to the second, drawn so it does not depend on a glyph
                 const S32 ax = r.mLeft + 10 + fw + 5;
                 dx_line_2d(ax, mid_y, ax + 12, mid_y, kAmber);
                 dx_triangle_2d(ax + 13, mid_y, ax + 8, mid_y + 3, ax + 8, mid_y - 3, kAmber, true);
-                addText(mConvText, kvtr(to.c_str()), sm, ax + 20, mid_y, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mConvText, kvtr(to.c_str()), sm, ax + 20, mid_y, kText, DXFont::LEFT, DXFont::VCENTER);
                 // flip glyph: two opposed arrows
                 const S32 fx = (flip_r.mLeft + flip_r.mRight) / 2;
                 dx_line_2d(fx - 5, mid_y + 3, fx + 4, mid_y + 3, kAmber);
@@ -1216,7 +1220,7 @@ void KVCalcView::draw()
     {
         key_row(FN_ROW_1, 4);
         key_row(FN_ROW_2, 4);
-        dx_line_2d(kPad, y + kGap / 2 - 1, W - kPad, y + kGap / 2 - 1, LLColor4(1.f, 1.f, 1.f, 0.08f));
+        dx_line_2d(kPad, y + kGap / 2 - 1, W - kPad, y + kGap / 2 - 1, kvpalette::veil(0.08f));
         y -= 8;
     }
     for (int r = 0; r < 5; ++r) { key_row(MAIN_ROWS[r], 4); }
@@ -1232,9 +1236,9 @@ void KVCalcView::draw()
         {
             const S32 w = sm->getWidth(kvtr("Clear")) + 14;
             const LLRect r(box.mRight - 6 - w, box.mTop - 3, box.mRight - 6, box.mTop - lh - 7);
-            dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-            dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-            addText(mText, kvtr("Clear"), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            dx_rect_2d(r, kvpalette::veil(0.05f), true);
+            dx_rect_2d(r, kvpalette::veil(0.14f), false);
+            addText(mText, kvtr("Clear"), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kDim, DXFont::HCENTER, DXFont::VCENTER);
             Hit h;
             h.rect = r;
             h.kind = HIT_TAPE_CLEAR;
@@ -1261,8 +1265,8 @@ void KVCalcView::draw()
             if (hover) { dx_rect_2d(r, withAlpha(kCyan, 0.10f), true); }
             const std::string res = "= " + tape[i].result;
             const S32 rw = sm->getWidth(res);
-            addText(mTapeText, fitText(sm, tape[i].expr, r.getWidth() - rw - 20), sm, r.mLeft + 6, (r.mTop + r.mBottom) / 2, hover ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-            addText(mTapeText, res, sm, r.mRight - 6, (r.mTop + r.mBottom) / 2, kCyan, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(mTapeText, fitText(sm, tape[i].expr, r.getWidth() - rw - 20), sm, r.mLeft + 6, (r.mTop + r.mBottom) / 2, hover ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
+            addText(mTapeText, res, sm, r.mRight - 6, (r.mTop + r.mBottom) / 2, kCyan, DXFont::RIGHT, DXFont::VCENTER);
             Hit h;
             h.rect = LLRect(r.mLeft, std::min(r.mTop, mTapeArea.mTop), r.mRight, std::max(r.mBottom, mTapeArea.mBottom));
             h.kind = HIT_TAPE_LINE;

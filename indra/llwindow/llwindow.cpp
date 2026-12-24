@@ -38,8 +38,7 @@
 // Globals
 //
 LLSplashScreen *gSplashScreenp = NULL;
-bool gDebugClicks = false;
-bool gDebugWindowProc = false;
+// [S24] gDebugClicks and gDebugWindowProc removed with their debug menu items.
 
 const S32 gURLProtocolWhitelistCount = 5;
 const std::string gURLProtocolWhitelist[] = { "secondlife:", "http:", "https:", "data:", "mailto:" };

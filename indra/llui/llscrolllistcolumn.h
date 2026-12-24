@@ -115,7 +115,7 @@ public:
         struct Header : public LLInitParam::ChoiceBlock<Header>
         {
             Alternative<std::string>            label;
-            Alternative<LLUIImage*>         image;
+            Alternative<DXUIImage*>         image;
 
             Header()
             :   label("label"),
@@ -124,7 +124,7 @@ public:
         };
         Optional<Header>                    header;
 
-        Optional<LLFontDX::HAlign>          halign;
+        Optional<DXFont::HAlign>          halign;
 
         Params()
         :   name("name"),
@@ -132,7 +132,7 @@ public:
             sort_column("sort_column"),
             sort_direction("sort_direction"),
             sort_ascending("sort_ascending", true),
-            halign("halign", LLFontDX::LEFT)
+            halign("halign", DXFont::LEFT)
         {
             // default choice to "dynamic_width"
             changeDefault(width.dynamic_width, true);
@@ -163,7 +163,7 @@ public:
     S32                     mIndex;
     LLScrollListCtrl*       mParentCtrl;
     LLScrollColumnHeader*   mHeader;
-    LLFontDX::HAlign        mFontAlignment;
+    DXFont::HAlign        mFontAlignment;
 
 private:
     S32                     mWidth;

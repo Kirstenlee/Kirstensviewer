@@ -36,7 +36,6 @@
 #include "llviewerregion.h"
 
 #include "DXOcclusionQuery.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llviewercontrol.h"
@@ -45,6 +44,7 @@
 #include "llviewermenufile.h"
 #include "llnotificationsutil.h"
 
+#include "DXContext.h"
 #include "DXDevice.h"
 
 // Standard zlib for tinyexr decompression
@@ -59,7 +59,7 @@
 static LLTrace::BlockTimerStatHandle FTM_REFLECTION_PROBE_UPDATE("Reflection Probes");
 static LLTrace::BlockTimerStatHandle FTM_REFLECTION_PROBE_GEN("Probe Generation");
 
-LLPointer<LLImageDX> gEXRImage;
+LLPointer<DXImage> gEXRImage;
 
 void load_exr(const std::string& filename)
 {
@@ -119,7 +119,7 @@ extern bool gCubeSnapshot;
 extern bool gTeleportDisplay;
 
 // get the next highest power of two of v (or v if v is already a power of two)
-//defined in llvertexbuffer.cpp
+//defined in DXVertexBuffer.cpp
 extern U32 nhpo2(U32 v);
 
 static void touch_default_probe(LLReflectionMap* probe, bool force = false)
@@ -699,21 +699,21 @@ U32 LLSphereProbes::probeMemory()
     return (U32)((radiance_texels + irradiance_texels) * bytes_per_texel / (1024 * 1024));
 }
 
-GLuint LLSphereProbes::allocateQuery()
+U32 LLSphereProbes::allocateQuery()
 {
     if (mQueryPool.empty())
     {
-        GLuint query = 0;
+        U32 query = 0;
         DXOcclusionQuery::genQueries(1, &query);
         return query;
     }
 
-    GLuint query = mQueryPool.front();
+    U32 query = mQueryPool.front();
     mQueryPool.pop_front();
     return query;
 }
 
-void LLSphereProbes::recycleQuery(GLuint query)
+void LLSphereProbes::recycleQuery(U32 query)
 {
     mQueryPool.push_back(query);
 }
@@ -1061,19 +1061,6 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
     if (face == 5)
     {
         mCapture.getMips()[0].bindTarget();
-        // Negative-height viewport is deliberate - matches DXContext::setViewport(...,true)'s
-        // semantics. Moving this flip into radianceGenV.hlsl as a shader-side y negation instead
-        // breaks hero-probe mirror orientation.
-        {
-            D3D11_VIEWPORT vp = {};
-            vp.TopLeftX = 0.0f;
-            vp.TopLeftY = (float)mCapture.getMips()[0].getHeight();
-            vp.Width = (float)mCapture.getMips()[0].getWidth();
-            vp.Height = -(float)mCapture.getMips()[0].getHeight();
-            vp.MinDepth = 0.0f;
-            vp.MaxDepth = 1.0f;
-            gDXDevice.getContext()->RSSetViewports(1, &vp);
-        }
         static LLStaticHashedString sSourceIdx("sourceIdx");
 
         // S24: the generic (non-realtime) path writes its generated result to the PENDING slot,
@@ -1092,11 +1079,11 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
             LLProbeCubeStore::setGeneratorConvention(gRadianceGenProgram);
             mVertexBuffer->setBuffer();
 
-            S32 channel = gRadianceGenProgram.enableTexture(LLShaderMgr::REFLECTION_PROBES, LLTexUnit::TT_CUBE_MAP_ARRAY);
+            S32 channel = gRadianceGenProgram.enableTexture(DXShaderLibrary::REFLECTION_PROBES, DXTexUnit::TT_CUBE_MAP_ARRAY);
             bindRadiance(channel);
             gRadianceGenProgram.uniform1i(sSourceIdx, sourceIdx);
-            gRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
-            gRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_STRENGTH, 1.f);
+            gRadianceGenProgram.uniform1f(DXShaderLibrary::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
+            gRadianceGenProgram.uniform1f(DXShaderLibrary::REFLECTION_PROBE_STRENGTH, 1.f);
 
             U32 res = mCapture.getMips()[0].getWidth();
 
@@ -1129,18 +1116,7 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
                 if (i != mCapture.getMips().size() - 1)
                 {
                     res /= 2;
-                    {
-                        // Negative-height viewport is deliberate, matching mCapture.getMips()[0]'s viewport
-                        // above (face==5 entry) - do not "fix" to a positive height.
-                        D3D11_VIEWPORT vp = {};
-                        vp.TopLeftX = 0.0f;
-                        vp.TopLeftY = (float)res;
-                        vp.Width = (float)res;
-                        vp.Height = -(float)res;
-                        vp.MinDepth = 0.0f;
-                        vp.MaxDepth = 1.0f;
-                        gDXDevice.getContext()->RSSetViewports(1, &vp);
-                    }
+                    gDXContext.setViewport(0, 0, res, res);
                 }
             }
 
@@ -1151,11 +1127,11 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
             //generate irradiance map
             gIrradianceGenProgram.bind();
             LLProbeCubeStore::setGeneratorConvention(gIrradianceGenProgram);
-            S32 channel = gIrradianceGenProgram.enableTexture(LLShaderMgr::REFLECTION_PROBES, LLTexUnit::TT_CUBE_MAP_ARRAY);
+            S32 channel = gIrradianceGenProgram.enableTexture(DXShaderLibrary::REFLECTION_PROBES, DXTexUnit::TT_CUBE_MAP_ARRAY);
             bindRadiance(channel);
 
             gIrradianceGenProgram.uniform1i(sSourceIdx, sourceIdx);
-            gIrradianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
+            gIrradianceGenProgram.uniform1f(DXShaderLibrary::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
             // Source face width for the sample LOD. Must match the scratch cube, not a fixed size.
             static LLStaticHashedString sIrrWidth("u_width");
             gIrradianceGenProgram.uniform1i(sIrrWidth, mProbeResolution);
@@ -1174,18 +1150,7 @@ void LLSphereProbes::updateProbeFace(LLReflectionMap* probe, U32 face)
             //for (int i = start_mip; i < mCapture.getMips().size(); ++i)
             {
                 int i = start_mip;
-                {
-                    // Negative-height viewport is deliberate, matching the radiance-gen loop's viewport
-                    // above.
-                    D3D11_VIEWPORT vp = {};
-                    vp.TopLeftX = 0.0f;
-                    vp.TopLeftY = (float)mCapture.getMips()[i].getHeight();
-                    vp.Width = (float)mCapture.getMips()[i].getWidth();
-                    vp.Height = -(float)mCapture.getMips()[i].getHeight();
-                    vp.MinDepth = 0.0f;
-                    vp.MaxDepth = 1.0f;
-                    gDXDevice.getContext()->RSSetViewports(1, &vp);
-                }
+                gDXContext.setViewport(0, 0, mCapture.getMips()[i].getWidth(), mCapture.getMips()[i].getHeight());
                 for (int cf = 0; cf < 6; ++cf)
                 { // for each cube face
                     // Same per-face addressing formula as the radiance-gen loop above, hardcoded in
@@ -1430,7 +1395,7 @@ void LLSphereProbes::updateUniforms()
                     break;
                 }
 
-                GLint idx = neighbor->mProbeIndex;
+                S32 idx = neighbor->mProbeIndex;
                 if (idx == -1 || !probeUsable(neighbor) || neighbor->mCubeIndex == -1)
                 {
                     continue;
@@ -1509,9 +1474,9 @@ void LLSphereProbes::setUniforms()
     if (!DXPipeline::sReflectionProbesEnabled)
     {
         static LLStaticHashedString sProbesEnabledOff("probes_enabled");
-        if (LLHLSLShader::sCurBoundShaderPtr)
+        if (DXShaderProgram::sCurBoundShaderPtr)
         {
-            LLHLSLShader::sCurBoundShaderPtr->uniform1i(sProbesEnabledOff, 0);
+            DXShaderProgram::sCurBoundShaderPtr->uniform1i(sProbesEnabledOff, 0);
         }
         return;
     }
@@ -1524,7 +1489,7 @@ void LLSphereProbes::setUniforms()
         updateUniforms();
     }
     // Binds register(b1) in reflectionProbeF.hlsl's "cbuffer ReflectionProbes" - register(b0) is
-    // already taken by every shader's auto-generated $Globals cbuffer (llrender.cpp). Pixel-stage
+    // already taken by every shader's auto-generated $Globals cbuffer (DXRenderMatrix.cpp). Pixel-stage
     // only; nothing in the reflection-probe blend math runs in a vertex shader.
     {
         ID3D11Buffer* cb = mDXUBO.getBuffer();
@@ -1585,29 +1550,29 @@ void LLSphereProbes::setUniforms()
     static LLStaticHashedString sWaterGateGlossReject("water_reflection_gate_gloss_reject");
     static LLStaticHashedString sWaterGateGlossAccept("water_reflection_gate_gloss_accept");
 
-    LLHLSLShader::sCurBoundShaderPtr->uniform1i(sProbesEnabled, probes_enabled ? 1 : 0);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeIntensity, probe_intensity);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeSaturation, probe_saturation);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeContrast, probe_contrast);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeBlurSpread, probe_blur_spread);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeAutoParallax, probe_auto_parallax ? 1.f : 0.f);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeAmbientMultiplier, probe_ambient_mult);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeEqualize, probe_equalize);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1i(sProbesEnabled, probes_enabled ? 1 : 0);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeIntensity, probe_intensity);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeSaturation, probe_saturation);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeContrast, probe_contrast);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeBlurSpread, probe_blur_spread);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeAutoParallax, probe_auto_parallax ? 1.f : 0.f);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeAmbientMultiplier, probe_ambient_mult);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeEqualize, probe_equalize);
     // only the nearby cube and the sky are sampled while it is in use; otherwise the ambient is left alone
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sMasterAmbientShare, masterIsExclusive() ? llclamp((F32)master_ambient, 0.f, 1.f) : 1.f);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sProbeOpacity, probe_opacity);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sGateGlossReject, gate_gloss_reject);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sGateGlossAccept, gate_gloss_accept);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sGateMetallicReject, gate_metallic_reject);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sGateMetallicAccept, gate_metallic_accept);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sWaterGateGlossReject, water_gate_gloss_reject);
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sWaterGateGlossAccept, water_gate_gloss_accept);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sMasterAmbientShare, masterIsExclusive() ? llclamp((F32)master_ambient, 0.f, 1.f) : 1.f);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sProbeOpacity, probe_opacity);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sGateGlossReject, gate_gloss_reject);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sGateGlossAccept, gate_gloss_accept);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sGateMetallicReject, gate_metallic_reject);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sGateMetallicAccept, gate_metallic_accept);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sWaterGateGlossReject, water_gate_gloss_reject);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sWaterGateGlossAccept, water_gate_gloss_accept);
 
     // Upload max_probe_lod here too, not only from LLPipeline::bindDeferredShader() - any shader that
     // reaches sampleProbes()/tapRefMap() via this function alone (e.g. gDeferredPBRAlphaProgram) would
     // otherwise read a never-explicitly-set value.
     static LLStaticHashedString sMaxProbeLOD("max_probe_lod");
-    LLHLSLShader::sCurBoundShaderPtr->uniform1f(sMaxProbeLOD, mMaxProbeLOD);
+    DXShaderProgram::sCurBoundShaderPtr->uniform1f(sMaxProbeLOD, mMaxProbeLOD);
 }
 
 
@@ -1681,7 +1646,7 @@ void LLSphereProbes::bindIrradiance(S32 stage)
 
 void LLSphereProbes::unbindProbeCubes(S32 stage)
 {
-    gDX.getTexUnit(stage)->unbind(LLTexUnit::TT_CUBE_MAP_ARRAY);
+    gDX.getTexUnit(stage)->unbind(DXTexUnit::TT_CUBE_MAP_ARRAY);
 }
 
 void LLSphereProbes::initReflectionMaps()
@@ -1785,8 +1750,8 @@ void LLSphereProbes::initReflectionMaps()
 
     if (mVertexBuffer.isNull())
     {
-        U32 mask = LLVertexBuffer::MAP_VERTEX;
-        LLPointer<LLVertexBuffer> buff = new LLVertexBuffer(mask);
+        U32 mask = DXVertexBuffer::MAP_VERTEX;
+        LLPointer<DXVertexBuffer> buff = new DXVertexBuffer(mask);
         buff->allocateBuffer(4, 0);
 
         LLStrider<LLVector3> v;
@@ -1836,7 +1801,7 @@ void LLSphereProbes::cleanupQueryPool()
 {
     if (!mQueryPool.empty())
     {
-        std::vector<GLuint> queries(mQueryPool.begin(), mQueryPool.end());
+        std::vector<U32> queries(mQueryPool.begin(), mQueryPool.end());
         DXOcclusionQuery::deleteQueries(static_cast<int>(queries.size()), queries.data());
         mQueryPool.clear();
     }

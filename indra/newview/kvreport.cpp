@@ -27,7 +27,7 @@
 
 #include "kvreport.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
 #include "llcombobox.h"
@@ -58,9 +58,12 @@ namespace
         LLUI::getInstance()->getMousePositionLocal(&ground, &mx, &my);
         const bool enabled = b->getEnabled();
         const bool lit = enabled && (rc.pointInRect(mx, my) || b->getToggleState());
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        fillChamfer(rc, 5, mix(kGlass, accent, lit ? 0.34f : (enabled ? 0.16f : 0.05f)), mix(kGlass, accent, lit ? 0.22f : (enabled ? 0.08f : 0.02f)));
-        outlineChamfer(rc, 5, withAlpha(accent, enabled ? (lit ? 1.f : 0.55f) : 0.2f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, accent, enabled, lit, false, false, false))
+        {
+            fillChamfer(rc, 5, mix(kGlass, accent, lit ? 0.34f : (enabled ? 0.16f : 0.05f)), mix(kGlass, accent, lit ? 0.22f : (enabled ? 0.08f : 0.02f)));
+            outlineChamfer(rc, 5, withAlpha(accent, enabled ? (lit ? 1.f : 0.55f) : 0.2f));
+        }
     }
 }
 
@@ -74,9 +77,9 @@ void KVReportGround::draw()
     LLView* floater = getParent();
     if (!floater) { return; }
     LLColor4 accent, accent2;
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), accent, accent2);
+    themeColors(kvui::windowTheme(this), accent, accent2);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(getLocalRect(), kBg, accent, accent2);
 
     auto place = [&](const LLView* v)
@@ -93,8 +96,8 @@ void KVReportGround::draw()
         {
             LLRect rc = place(v);
             rc.stretch(1);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.18f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(rc, kvpalette::veil(0.18f), false);
         }
     }
 
@@ -114,9 +117,9 @@ void KVReportGround::draw()
                 buttonShape(*this, b, rc, accent);
                 // the arrow was part of the skin picture
                 const S32 x = rc.mRight - 12, y = (rc.mTop + rc.mBottom) / 2;
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_line_2d(x - 4, y + 2, x, y - 2, LLColor4(0.91f, 0.93f, 0.97f, 1.f));
-                dx_line_2d(x, y - 2, x + 4, y + 2, LLColor4(0.91f, 0.93f, 0.97f, 1.f));
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_line_2d(x - 4, y + 2, x, y - 2, kvpalette::tone(kvpalette::T_TEXT));
+                dx_line_2d(x, y - 2, x + 4, y + 2, kvpalette::tone(kvpalette::T_TEXT));
                 break;
             }
         }
@@ -137,9 +140,9 @@ void KVPickerGround::draw()
     LLView* floater = getParent();
     if (!floater) { return; }
     LLColor4 accent, accent2;
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), accent, accent2);
+    themeColors(kvui::windowTheme(this), accent, accent2);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(getLocalRect(), kBg, accent, accent2);
 
     auto place = [&](const LLView* v)
@@ -152,8 +155,8 @@ void KVPickerGround::draw()
     {
         LLRect rc = place(v);
         rc.stretch(1);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.18f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, kvpalette::veil(0.18f), false);
     };
 
     // the tabs: their buttons are children of the tab container, the chosen one is toggled on
@@ -170,7 +173,7 @@ void KVPickerGround::draw()
         }
         if (line > 0)
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_line_2d(1, line - 1, getRect().getWidth() - 1, line - 1, withAlpha(accent, 0.45f));
         }
     }

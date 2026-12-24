@@ -31,7 +31,6 @@
 #include "llviewerobjectlist.h"
 #include "llvosurfacepatch.h"
 #include "llsurface.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llagent.h"
 #include "llsky.h"
@@ -201,7 +200,7 @@ LLVector2 LLSurfacePatch::getTexCoords(const U32 x, const U32 y) const
 }
 
 
-void LLSurfacePatch::eval(const U32 x, const U32 y, const U32 stride, LLVector3 *vertex, LLVector3 *normal,
+void LLSurfacePatch::eval(const U32 x, const U32 y, LLVector3 *vertex, LLVector3 *normal,
                           LLVector2* tex0, LLVector2 *tex1) const
 {
     if (!mSurfacep || !mSurfacep->getRegion() || !mSurfacep->getGridsPerEdge() || !mVObjp)

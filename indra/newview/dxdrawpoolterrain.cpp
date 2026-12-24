@@ -22,6 +22,31 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from lldrawpoolterrain.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2002&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #include "llviewerprecompiledheaders.h"
@@ -44,10 +69,9 @@
 #include "llviewercamera.h"
 #include "llviewertexturelist.h" // To get alpha gradients
 #include "llworld.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llenvironment.h"
 #include "llsettingsvo.h"
 
@@ -69,11 +93,11 @@ LLDrawPoolTerrain::LLDrawPoolTerrain(LLViewerTexture *texturep) :
     sPBRDetailMode = gSavedSettings.getS32("RenderTerrainPBRDetail");
     mAlphaRampImagep = LLViewerTextureManager::getFetchedTexture(IMG_ALPHA_GRAD);
 
-    mAlphaRampImagep->setAddressMode(LLTexUnit::TAM_CLAMP);
+    mAlphaRampImagep->setAddressMode(DXTexUnit::TAM_CLAMP);
 
     m2DAlphaRampImagep = LLViewerTextureManager::getFetchedTexture(IMG_ALPHA_GRAD_2D);
 
-    m2DAlphaRampImagep->setAddressMode(LLTexUnit::TAM_CLAMP);
+    m2DAlphaRampImagep->setAddressMode(DXTexUnit::TAM_CLAMP);
 
     mTexturep->setBoostLevel(DXTextureBase::BOOST_TERRAIN);
 }
@@ -87,11 +111,11 @@ U32 LLDrawPoolTerrain::getVertexDataMask()
 {
     if (DXPipeline::sShadowRender)
     {
-        return LLVertexBuffer::MAP_VERTEX;
+        return DXVertexBuffer::MAP_VERTEX;
     }
-    else if (LLHLSLShader::sCurBoundShaderPtr)
+    else if (DXShaderProgram::sCurBoundShaderPtr)
     {
-        return VERTEX_DATA_MASK & ~(LLVertexBuffer::MAP_TEXCOORD2 | LLVertexBuffer::MAP_TEXCOORD3);
+        return VERTEX_DATA_MASK & ~(DXVertexBuffer::MAP_TEXCOORD2 | DXVertexBuffer::MAP_TEXCOORD3);
     }
     else
     {
@@ -127,11 +151,11 @@ void LLDrawPoolTerrain::beginShadowPass(S32 pass)
 {
     LL_RECORD_BLOCK_TIME(FTM_SHADOW_TERRAIN);
     LLFacePool::beginRenderPass(pass);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDeferredShadowProgram.bind();
 
     LLEnvironment& environment = LLEnvironment::instance();
-    gDeferredShadowProgram.uniform1i(LLShaderMgr::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
+    gDeferredShadowProgram.uniform1i(DXShaderLibrary::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
 }
 
 void LLDrawPoolTerrain::endShadowPass(S32 pass)
@@ -160,7 +184,7 @@ void LLDrawPoolTerrain::drawLoop()
         {
             LLFace *facep = *iter;
 
-            llassert(gDX.getMatrixMode() == LLRender::MM_MODELVIEW);
+            llassert(gDX.getMatrixMode() == DXRender::MM_MODELVIEW);
             LLRenderPass::applyModelMatrix(&facep->getDrawable()->getRegion()->mRenderMatrix);
 
             facep->renderIndexed();
@@ -199,7 +223,7 @@ LLColor3 LLDrawPoolTerrain::getDebugColor() const
 
 namespace
 {
-    LLHLSLShader* sShader = nullptr;
+    DXShaderProgram* sShader = nullptr;
 
     void drawLoop(LLDrawPoolTerrain& pool)
     {
@@ -210,7 +234,7 @@ namespace
             {
                 LLFace* facep = *iter;
 
-                llassert(gDX.getMatrixMode() == LLRender::MM_MODELVIEW);
+                llassert(gDX.getMatrixMode() == DXRender::MM_MODELVIEW);
                 LLRenderPass::applyModelMatrix(&facep->getDrawable()->getRegion()->mRenderMatrix);
 
                 facep->renderIndexed();
@@ -248,30 +272,30 @@ namespace
 
         S32 detail0 = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0);
         gDX.getTexUnit(detail0)->bind(detail_texture0p);
-        gDX.getTexUnit(detail0)->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+        gDX.getTexUnit(detail0)->setTextureAddressMode(DXTexUnit::TAM_WRAP);
         gDX.getTexUnit(detail0)->activate();
 
-        sShader->uniform4fv(LLShaderMgr::OBJECT_PLANE_S, 1, tp0.mV);
-        sShader->uniform4fv(LLShaderMgr::OBJECT_PLANE_T, 1, tp1.mV);
+        sShader->uniform4fv(DXShaderLibrary::OBJECT_PLANE_S, 1, tp0.mV);
+        sShader->uniform4fv(DXShaderLibrary::OBJECT_PLANE_T, 1, tp1.mV);
 
         S32 detail1 = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL1);
         gDX.getTexUnit(detail1)->bind(detail_texture1p);
-        gDX.getTexUnit(detail1)->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+        gDX.getTexUnit(detail1)->setTextureAddressMode(DXTexUnit::TAM_WRAP);
         gDX.getTexUnit(detail1)->activate();
 
         S32 detail2 = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL2);
         gDX.getTexUnit(detail2)->bind(detail_texture2p);
-        gDX.getTexUnit(detail2)->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+        gDX.getTexUnit(detail2)->setTextureAddressMode(DXTexUnit::TAM_WRAP);
         gDX.getTexUnit(detail2)->activate();
 
         S32 detail3 = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL3);
         gDX.getTexUnit(detail3)->bind(detail_texture3p);
-        gDX.getTexUnit(detail3)->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+        gDX.getTexUnit(detail3)->setTextureAddressMode(DXTexUnit::TAM_WRAP);
         gDX.getTexUnit(detail3)->activate();
 
         S32 alpha_ramp = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_ALPHARAMP);
         gDX.getTexUnit(alpha_ramp)->bind(pool.m2DAlphaRampImagep);
-        gDX.getTexUnit(alpha_ramp)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+        gDX.getTexUnit(alpha_ramp)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
 
         drawLoop(pool);
 
@@ -281,24 +305,24 @@ namespace
         sShader->disableTexture(LLViewerShaderMgr::TERRAIN_DETAIL2);
         sShader->disableTexture(LLViewerShaderMgr::TERRAIN_DETAIL3);
 
-        gDX.getTexUnit(alpha_ramp)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(alpha_ramp)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.getTexUnit(alpha_ramp)->disable();
         gDX.getTexUnit(alpha_ramp)->activate();
 
-        gDX.getTexUnit(detail3)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(detail3)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.getTexUnit(detail3)->disable();
         gDX.getTexUnit(detail3)->activate();
 
-        gDX.getTexUnit(detail2)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(detail2)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.getTexUnit(detail2)->disable();
         gDX.getTexUnit(detail2)->activate();
 
-        gDX.getTexUnit(detail1)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(detail1)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.getTexUnit(detail1)->disable();
         gDX.getTexUnit(detail1)->activate();
 
-        gDX.getTexUnit(detail0)->unbind(LLTexUnit::TT_TEXTURE);
-        gDX.getTexUnit(detail0)->enable(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(detail0)->unbind(DXTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(detail0)->enable(DXTexUnit::TT_TEXTURE);
         gDX.getTexUnit(detail0)->activate();
     }
 
@@ -350,14 +374,14 @@ namespace
 
             detail_basecolor[i] = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_BASE_COLOR + i);
             gDX.getTexUnit(detail_basecolor[i])->bind(detail_basecolor_texturep ? detail_basecolor_texturep : LLViewerFetchedTexture::sWhiteImagep.get());
-            gDX.getTexUnit(detail_basecolor[i])->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+            gDX.getTexUnit(detail_basecolor[i])->setTextureAddressMode(DXTexUnit::TAM_WRAP);
             gDX.getTexUnit(detail_basecolor[i])->activate();
 
             if (LLDrawPoolTerrain::sPBRDetailMode >= TERRAIN_PBR_DETAIL_NORMAL)
             {
                 detail_normal[i] = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_NORMAL + i);
                 gDX.getTexUnit(detail_normal[i])->bind(detail_normal_texturep ? detail_normal_texturep : LLViewerFetchedTexture::sFlatNormalImagep.get());
-                gDX.getTexUnit(detail_normal[i])->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+                gDX.getTexUnit(detail_normal[i])->setTextureAddressMode(DXTexUnit::TAM_WRAP);
                 gDX.getTexUnit(detail_normal[i])->activate();
             }
 
@@ -365,7 +389,7 @@ namespace
             {
                 detail_metalrough[i] = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_METALLIC_ROUGHNESS + i);
                 gDX.getTexUnit(detail_metalrough[i])->bind(detail_metalrough_texturep ? detail_metalrough_texturep : LLViewerFetchedTexture::sWhiteImagep.get());
-                gDX.getTexUnit(detail_metalrough[i])->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+                gDX.getTexUnit(detail_metalrough[i])->setTextureAddressMode(DXTexUnit::TAM_WRAP);
                 gDX.getTexUnit(detail_metalrough[i])->activate();
             }
 
@@ -373,7 +397,7 @@ namespace
             {
                 detail_emissive[i] = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_EMISSIVE + i);
                 gDX.getTexUnit(detail_emissive[i])->bind(detail_emissive_texturep ? detail_emissive_texturep : LLViewerFetchedTexture::sWhiteImagep.get());
-                gDX.getTexUnit(detail_emissive[i])->setTextureAddressMode(LLTexUnit::TAM_WRAP);
+                gDX.getTexUnit(detail_emissive[i])->setTextureAddressMode(DXTexUnit::TAM_WRAP);
                 gDX.getTexUnit(detail_emissive[i])->activate();
             }
         }
@@ -398,7 +422,7 @@ namespace
         const U32 transform_param_count = LLGLTFMaterial::TextureTransform::PACK_TIGHT_SIZE * terrain_material_count;
         constexpr U32 vec4_size = 4;
         const U32 transform_vec4_count = (transform_param_count + (vec4_size - 1)) / vec4_size;
-        sShader->uniform4fv(LLShaderMgr::TERRAIN_TEXTURE_TRANSFORMS, transform_vec4_count, (F32*)transforms_packed);
+        sShader->uniform4fv(DXShaderLibrary::TERRAIN_TEXTURE_TRANSFORMS, transform_vec4_count, (F32*)transforms_packed);
 
         //
         // Alpha ramp or paint map - blends between the 4 detail material slots
@@ -409,7 +433,7 @@ namespace
         {
             alpha_ramp = sShader->enableTexture(LLViewerShaderMgr::TERRAIN_ALPHARAMP);
             gDX.getTexUnit(alpha_ramp)->bind(pool.m2DAlphaRampImagep);
-            gDX.getTexUnit(alpha_ramp)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+            gDX.getTexUnit(alpha_ramp)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
         }
         else if (paint_type == TERRAIN_PAINT_TYPE_PBR_PAINTMAP)
         {
@@ -418,9 +442,9 @@ namespace
             // No paintmap baked yet - fall back to rendering just material slot 1.
             if (!tex_paint_map) { tex_paint_map = LLViewerTexture::sBlackImagep.get(); }
             gDX.getTexUnit(paint_map)->bind(tex_paint_map);
-            gDX.getTexUnit(paint_map)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+            gDX.getTexUnit(paint_map)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
 
-            sShader->uniform1f(LLShaderMgr::REGION_SCALE, regionp->getWidth());
+            sShader->uniform1f(DXShaderLibrary::REGION_SCALE, regionp->getWidth());
         }
 
         //
@@ -448,31 +472,31 @@ namespace
             }
             minimum_alphas[i] = min_alpha;
         }
-        sShader->uniform4fv(LLShaderMgr::TERRAIN_BASE_COLOR_FACTORS, terrain_material_count, (F32*)base_color_factors);
+        sShader->uniform4fv(DXShaderLibrary::TERRAIN_BASE_COLOR_FACTORS, terrain_material_count, (F32*)base_color_factors);
         if (LLDrawPoolTerrain::sPBRDetailMode >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
         {
-            sShader->uniform4f(LLShaderMgr::TERRAIN_METALLIC_FACTORS, metallic_factors[0], metallic_factors[1], metallic_factors[2], metallic_factors[3]);
-            sShader->uniform4f(LLShaderMgr::TERRAIN_ROUGHNESS_FACTORS, roughness_factors[0], roughness_factors[1], roughness_factors[2], roughness_factors[3]);
+            sShader->uniform4f(DXShaderLibrary::TERRAIN_METALLIC_FACTORS, metallic_factors[0], metallic_factors[1], metallic_factors[2], metallic_factors[3]);
+            sShader->uniform4f(DXShaderLibrary::TERRAIN_ROUGHNESS_FACTORS, roughness_factors[0], roughness_factors[1], roughness_factors[2], roughness_factors[3]);
         }
         if (LLDrawPoolTerrain::sPBRDetailMode >= TERRAIN_PBR_DETAIL_EMISSIVE)
         {
-            sShader->uniform3fv(LLShaderMgr::TERRAIN_EMISSIVE_COLORS, terrain_material_count, (F32*)emissive_colors);
+            sShader->uniform3fv(DXShaderLibrary::TERRAIN_EMISSIVE_COLORS, terrain_material_count, (F32*)emissive_colors);
         }
-        sShader->uniform4f(LLShaderMgr::TERRAIN_MINIMUM_ALPHAS, minimum_alphas[0], minimum_alphas[1], minimum_alphas[2], minimum_alphas[3]);
+        sShader->uniform4f(DXShaderLibrary::TERRAIN_MINIMUM_ALPHAS, minimum_alphas[0], minimum_alphas[1], minimum_alphas[2], minimum_alphas[3]);
 
         drawLoop(pool);
 
         if (paint_type == TERRAIN_PAINT_TYPE_HEIGHTMAP_WITH_NOISE)
         {
             sShader->disableTexture(LLViewerShaderMgr::TERRAIN_ALPHARAMP);
-            gDX.getTexUnit(alpha_ramp)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(alpha_ramp)->unbind(DXTexUnit::TT_TEXTURE);
             gDX.getTexUnit(alpha_ramp)->disable();
             gDX.getTexUnit(alpha_ramp)->activate();
         }
         else if (paint_type == TERRAIN_PAINT_TYPE_PBR_PAINTMAP)
         {
             sShader->disableTexture(LLViewerShaderMgr::TERRAIN_PAINTMAP);
-            gDX.getTexUnit(paint_map)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(paint_map)->unbind(DXTexUnit::TT_TEXTURE);
             gDX.getTexUnit(paint_map)->disable();
             gDX.getTexUnit(paint_map)->activate();
         }
@@ -480,14 +504,14 @@ namespace
         for (U32 i = 0; i < terrain_material_count; ++i)
         {
             sShader->disableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_BASE_COLOR + i);
-            gDX.getTexUnit(detail_basecolor[i])->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(detail_basecolor[i])->unbind(DXTexUnit::TT_TEXTURE);
             gDX.getTexUnit(detail_basecolor[i])->disable();
             gDX.getTexUnit(detail_basecolor[i])->activate();
 
             if (LLDrawPoolTerrain::sPBRDetailMode >= TERRAIN_PBR_DETAIL_NORMAL)
             {
                 sShader->disableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_NORMAL + i);
-                gDX.getTexUnit(detail_normal[i])->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(detail_normal[i])->unbind(DXTexUnit::TT_TEXTURE);
                 gDX.getTexUnit(detail_normal[i])->disable();
                 gDX.getTexUnit(detail_normal[i])->activate();
             }
@@ -495,7 +519,7 @@ namespace
             if (LLDrawPoolTerrain::sPBRDetailMode >= TERRAIN_PBR_DETAIL_METALLIC_ROUGHNESS)
             {
                 sShader->disableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_METALLIC_ROUGHNESS + i);
-                gDX.getTexUnit(detail_metalrough[i])->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(detail_metalrough[i])->unbind(DXTexUnit::TT_TEXTURE);
                 gDX.getTexUnit(detail_metalrough[i])->disable();
                 gDX.getTexUnit(detail_metalrough[i])->activate();
             }
@@ -503,7 +527,7 @@ namespace
             if (LLDrawPoolTerrain::sPBRDetailMode >= TERRAIN_PBR_DETAIL_EMISSIVE)
             {
                 sShader->disableTexture(LLViewerShaderMgr::TERRAIN_DETAIL0_EMISSIVE + i);
-                gDX.getTexUnit(detail_emissive[i])->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(detail_emissive[i])->unbind(DXTexUnit::TT_TEXTURE);
                 gDX.getTexUnit(detail_emissive[i])->disable();
                 gDX.getTexUnit(detail_emissive[i])->activate();
             }
@@ -535,7 +559,7 @@ namespace
 
     void renderOwnership(LLDrawPoolTerrain& pool)
     {
-        LLGLSPipelineAlpha gls_pipeline_alpha;
+        DXPipelineAlphaState gls_pipeline_alpha;
 
         llassert(!pool.mDrawFace.empty());
 
@@ -551,7 +575,7 @@ namespace
 
         gDX.getTexUnit(0)->bind(texturep);
 
-        gDX.matrixMode(LLRender::MM_TEXTURE);
+        gDX.matrixMode(DXRender::MM_TEXTURE);
         gDX.pushMatrix();
 
         const F32 TEXTURE_FUDGE = 257.f / 256.f;
@@ -563,20 +587,20 @@ namespace
             iter_facep->renderIndexed();
         }
 
-        gDX.matrixMode(LLRender::MM_TEXTURE);
+        gDX.matrixMode(DXRender::MM_TEXTURE);
         gDX.popMatrix();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
     }
 
     void hilightParcelOwners(LLDrawPoolTerrain& pool)
     {
-        LLHLSLShader* old_shader = sShader;
+        DXShaderProgram* old_shader = sShader;
         sShader->unbind();
         sShader = &gDeferredHighlightProgram;
         sShader->bind();
         gDX.diffuseColor4f(1, 1, 1, 1);
-        DXStateEnable polyOffset(GL_POLYGON_OFFSET_FILL);
-        // Real via LLRender::setPolygonOffset() (llrender.cpp), no #ifdef needed.
+        DXStateEnable polyOffset(DX_POLYGON_OFFSET_FILL);
+        // Real via DXRender::setPolygonOffset() (DXRender.cpp), no #ifdef needed.
         // S24: canonical LL uses (-1,-1) here, correct under standard GL depth (0=near,
         // 1=far) where a negative bias reduces stored depth = pulls the overlay toward
         // the camera. This project's depth buffer is reversed-Z (1=near, 0=far,

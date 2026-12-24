@@ -26,11 +26,11 @@
 #include "llviewerprecompiledheaders.h"
 #include "kvlang.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvprefspage.h"
 #include "kvuidraw.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llgamecontrol.h"
 #include "lllocalcliprect.h"
 #include "lltimer.h"
@@ -56,12 +56,12 @@ namespace
     const kvtheme::Themed kBg(0.024f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.071f, 0.125f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.31f, 0.89f, 0.64f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kCrit(1.f, 0.365f, 0.424f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kCrit = kvpalette::tone(kvpalette::T_BAD);
 
     constexpr S32 kPad = 14;
     constexpr S32 kGap = 10;
@@ -153,7 +153,7 @@ namespace
     void fillDisc(F32 cx, F32 cy, F32 radius, const LLColor4& color)
     {
         constexpr int kSegments = 40;
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(color.mV);
         for (int i = 0; i < kSegments; ++i)
         {
@@ -268,7 +268,6 @@ private:
     void addHit(const LLRect& r, S32 kind, S32 a = 0, S32 b = 0);
     bool over(const LLRect& r) const { return mMouseInside && r.pointInRect(mMouseX, mMouseY); }
     void chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint);
-    void drawSwitch(S32 right, S32 midY, bool state);
     void card(const LLRect& r, const LLColor4& tint);
     void drawController(const LLRect& area);
     S32 drawSelected(S32 x, S32 y, S32 w);
@@ -474,31 +473,17 @@ void KVPadView::addHit(const LLRect& r, S32 kind, S32 a, S32 b)
 
 void KVPadView::chip(const LLRect& r, const std::string& label, bool on, bool hover, const LLColor4& tint)
 {
-    dx_rect_2d(r, on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on || hover ? withAlpha(tint, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
-}
-
-void KVPadView::drawSwitch(S32 right, S32 midY, bool state)
-{
-    const S32 L = right - 34;
-    const S32 r = 8;
-    const LLColor4 track = state ? mix(kGlass, mA, 0.80f) : mix(kGlass, LLColor4(1.f, 1.f, 1.f, 1.f), 0.17f);
-    const LLColor4 rim = state ? mix(track, LLColor4(1.f, 1.f, 1.f, 1.f), 0.35f) : mix(track, LLColor4(1.f, 1.f, 1.f, 1.f), 0.22f);
-    fillDisc((F32)L + r, (F32)midY, (F32)r + 1.f, rim);
-    fillDisc((F32)right - r, (F32)midY, (F32)r + 1.f, rim);
-    dx_rect_2d(LLRect(L + r, midY + r + 1, right - r, midY - r - 1), rim, true);
-    fillDisc((F32)L + r, (F32)midY, (F32)r, track);
-    fillDisc((F32)right - r, (F32)midY, (F32)r, track);
-    dx_rect_2d(LLRect(L + r, midY + r, right - r, midY - r), track, true);
-    const F32 kx = state ? (F32)right - r : (F32)L + r;
-    fillDisc(kx, (F32)midY - 0.5f, 6.6f, LLColor4(0.f, 0.f, 0.f, 0.35f));
-    fillDisc(kx, (F32)midY, 5.8f, state ? LLColor4(1.f, 1.f, 1.f, 1.f) : LLColor4(0.80f, 0.85f, 0.92f, 1.f));
+    if (!kvui::plate(r, tint, true, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.22f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on || hover ? withAlpha(tint, 0.85f) : kvpalette::veil(0.14f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, on || hover ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVPadView::card(const LLRect& r, const LLColor4& tint)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     fillChamfer(r, 6, mix(kGlass, tint, 0.09f), mix(kGlass, tint, 0.04f));
     outlineChamfer(r, 6, withAlpha(tint, 0.26f));
 }
@@ -506,15 +491,15 @@ void KVPadView::card(const LLRect& r, const LLColor4& tint)
 // a label and a box that opens a list of choices
 S32 KVPadView::drawSelect(const std::string& label, const std::string& value, S32 x0, S32 x1, S32 y, S32 hit_kind, S32 a, S32 b)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 h = mLh + 12;
     const S32 mid = y - h / 2;
     const S32 bw = std::min(220, (x1 - x0) * 3 / 5);
     const LLRect box(x1 - bw, mid + (mLh + 6) / 2, x1, mid - (mLh + 6) / 2);
-    addText(mText, fitText(sm, label, x1 - bw - x0 - 10), sm, x0, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-    dx_rect_2d(box, over(box) ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.07f), true);
-    dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, fitText(sm, value, bw - 26), sm, box.mLeft + 8, mid, value == kvtr("Nothing") ? kMute : kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, label, x1 - bw - x0 - 10), sm, x0, mid, kText, DXFont::LEFT, DXFont::VCENTER);
+    dx_rect_2d(box, over(box) ? withAlpha(mA, 0.22f) : kvpalette::veil(0.07f), true);
+    dx_rect_2d(box, kvpalette::veil(0.14f), false);
+    addText(mText, fitText(sm, value, bw - 26), sm, box.mLeft + 8, mid, value == kvtr("Nothing") ? kMute : kText, DXFont::LEFT, DXFont::VCENTER);
     dx_triangle_2d(box.mRight - 15, mid + 2, box.mRight - 7, mid + 2, box.mRight - 11, mid - 3, kDim, true);
     addHit(box, hit_kind, a, b);
     return h;
@@ -534,7 +519,7 @@ void KVPadView::drawPopup()
 {
     mPopHits.clear();
     if (!mPopOpen) { return; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 w = mPopRect.getWidth();
     for (const Choice& c : mPopChoices) { w = std::max(w, sm->getWidth(c.label) + 30); }
     const S32 rh = mLh + 8;
@@ -549,7 +534,7 @@ void KVPadView::drawPopup()
         if (top - h < 2) { top = h + 2; }
     }
     const LLRect box(mPopRect.mRight - w, top, mPopRect.mRight, top - h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kBar, true);
     dx_rect_2d(box, withAlpha(mA, 0.65f), false);
     for (S32 k = 0; k < n; ++k)
@@ -558,7 +543,7 @@ void KVPadView::drawPopup()
         const bool cur = mPopChoices[k].value == mPopCurrent;
         if (over(r)) { dx_rect_2d(r, withAlpha(mA, 0.28f), true); }
         else if (cur) { dx_rect_2d(r, withAlpha(mA, 0.14f), true); }
-        addText(mPopText, mPopChoices[k].label, sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, cur || over(r) ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mPopText, mPopChoices[k].label, sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, cur || over(r) ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
         Hit hit;
         hit.rect = r;
         hit.kind = H_POP;
@@ -625,8 +610,8 @@ S32 KVPadView::partAt(S32 sx, S32 sy) const
 // a controller, drawn from shapes: it lights where the real one is being pressed or pushed
 void KVPadView::drawController(const LLRect& area)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const F32 scale = std::min((F32)area.getWidth() / kSheetW, (F32)area.getHeight() / kSheetH);
     const F32 ox = (F32)area.mLeft + ((F32)area.getWidth() - kSheetW * scale) * 0.5f;
     const F32 oy = (F32)area.mTop;
@@ -653,7 +638,7 @@ void KVPadView::drawController(const LLRect& area)
     auto selected = [&](S32 part) { return mPart == part; };
     auto mapped = [&](S32 part) { return !partSummary(part).empty(); };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     // the body
     {
         const F32 pts[][2] = { { 205, 140 }, { 160, 172 }, { 114, 250 }, { 94, 340 }, { 102, 392 }, { 135, 414 }, { 168, 392 }, { 215, 330 }, { 272, 304 }, { 350, 298 }, { 428, 304 },
@@ -665,7 +650,7 @@ void KVPadView::drawController(const LLRect& area)
         // the closed loop is the middle part (the points before it and after it only shape the ends)
         std::vector<LLVector2> loop(dense.begin() + 6, dense.begin() + 6 + n * 6);
         const LLColor4 body = mix(kGlass, mA, 0.06f);
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(body.mV);
         const LLVector2 c(X(350.f), Y(240.f));
         for (size_t i = 0; i < loop.size(); ++i)
@@ -682,9 +667,9 @@ void KVPadView::drawController(const LLRect& area)
     }
     auto part_fill = [&](S32 part, bool live)
     {
-        return live ? mix(kGlass, mA, 0.75f) : (selected(part) ? mix(kGlass, mA, 0.28f) : (mapped(part) ? mix(kGlass, LLColor4(1.f, 1.f, 1.f, 1.f), 0.12f) : mix(kGlass, LLColor4(1.f, 1.f, 1.f, 1.f), 0.05f)));
+        return live ? mix(kGlass, mA, 0.75f) : (selected(part) ? mix(kGlass, mA, 0.28f) : (mapped(part) ? mix(kGlass, kvpalette::veil(1.f), 0.12f) : mix(kGlass, kvpalette::veil(1.f), 0.05f)));
     };
-    auto part_edge = [&](S32 part, const LLRect& hover_rect) { return selected(part) ? withAlpha(mA, 1.f) : (over(hover_rect) ? withAlpha(mA, 0.8f) : LLColor4(1.f, 1.f, 1.f, 0.35f)); };
+    auto part_edge = [&](S32 part, const LLRect& hover_rect) { return selected(part) ? withAlpha(mA, 1.f) : (over(hover_rect) ? withAlpha(mA, 0.8f) : kvpalette::veil(0.35f)); };
 
     // triggers and bumpers
     const F32 lt = pull(LLGameControl::AXIS_LEFT_TRIGGER);
@@ -698,8 +683,8 @@ void KVPadView::drawController(const LLRect& area)
         fillChamfer(rr, 6, part_fill(P_TRIG, rt > 0.05f), part_fill(P_TRIG, rt > 0.05f));
         outlineChamfer(rr, 6, part_edge(P_TRIG, rr));
         (void)live;
-        addText(mText, "LT", sm, (lr.mLeft + lr.mRight) / 2, (lr.mTop + lr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
-        addText(mText, "RT", sm, (rr.mLeft + rr.mRight) / 2, (rr.mTop + rr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, "LT", sm, (lr.mLeft + lr.mRight) / 2, (lr.mTop + lr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
+        addText(mText, "RT", sm, (rr.mLeft + rr.mRight) / 2, (rr.mTop + rr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
     }
     {
         const LLRect lr((S32)X(kLBBox.x0), (S32)Y(kLBBox.y0), (S32)X(kLBBox.x1), (S32)Y(kLBBox.y1));
@@ -708,8 +693,8 @@ void KVPadView::drawController(const LLRect& area)
         outlineChamfer(lr, 5, part_edge(P_LB, lr));
         fillChamfer(rr, 5, part_fill(P_RB, pressed(LLGameControl::BUTTON_RIGHT_SHOULDER)), part_fill(P_RB, pressed(LLGameControl::BUTTON_RIGHT_SHOULDER)));
         outlineChamfer(rr, 5, part_edge(P_RB, rr));
-        addText(mText, "LB", sm, (lr.mLeft + lr.mRight) / 2, (lr.mTop + lr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
-        addText(mText, "RB", sm, (rr.mLeft + rr.mRight) / 2, (rr.mTop + rr.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, "LB", sm, (lr.mLeft + lr.mRight) / 2, (lr.mTop + lr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
+        addText(mText, "RB", sm, (rr.mLeft + rr.mRight) / 2, (rr.mTop + rr.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
     }
     // the sticks
     auto stick = [&](const Disc& d, S32 part, S32 ax, S32 ay, S32 button, const char* label)
@@ -720,9 +705,9 @@ void KVPadView::drawController(const LLRect& area)
         const F32 dx = axis_value(ax) * 11.f;
         const F32 dy = -axis_value(ay) * 11.f;
         const bool down = pressed(button);
-        fillDisc(X(d.x + dx), Y(d.y - dy), R(27.f), down ? mix(kGlass, mA, 0.8f) : mix(kGlass, LLColor4(1.f, 1.f, 1.f, 1.f), 0.17f));
-        ringDisc(X(d.x + dx), Y(d.y - dy), R(27.f), LLColor4(1.f, 1.f, 1.f, 0.4f));
-        addText(mText, label, sm, (S32)X(d.x + dx), (S32)Y(d.y - dy), kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        fillDisc(X(d.x + dx), Y(d.y - dy), R(27.f), down ? mix(kGlass, mA, 0.8f) : mix(kGlass, kvpalette::veil(1.f), 0.17f));
+        ringDisc(X(d.x + dx), Y(d.y - dy), R(27.f), kvpalette::veil(0.4f));
+        addText(mText, label, sm, (S32)X(d.x + dx), (S32)Y(d.y - dy), kText, DXFont::HCENTER, DXFont::VCENTER);
     };
     stick(kLSDisc, P_LS, LLGameControl::AXIS_LEFTX, LLGameControl::AXIS_LEFTY, LLGameControl::BUTTON_LEFT_STICK, "LS");
     stick(kRSDisc, P_RS, LLGameControl::AXIS_RIGHTX, LLGameControl::AXIS_RIGHTY, LLGameControl::BUTTON_RIGHT_STICK, "RS");
@@ -734,7 +719,7 @@ void KVPadView::drawController(const LLRect& area)
         const F32 cross[12][2] = { { -a, -L }, { a, -L }, { a, -a }, { L, -a }, { L, a }, { a, a }, { a, L }, { -a, L }, { -a, a }, { -L, a }, { -L, -a }, { -a, -a } };
         const bool live = pressed(LLGameControl::BUTTON_DPAD_UP) || pressed(LLGameControl::BUTTON_DPAD_DOWN) || pressed(LLGameControl::BUTTON_DPAD_LEFT) || pressed(LLGameControl::BUTTON_DPAD_RIGHT);
         const LLColor4 fill = part_fill(P_DPAD, live);
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4fv(fill.mV);
         for (int i = 1; i < 11; ++i)
         {
@@ -754,8 +739,8 @@ void KVPadView::drawController(const LLRect& area)
         const LLColor4 col = fromRgb(rgb);
         const bool down = pressed(button);
         fillDisc(X(d.x), Y(d.y), R(d.r), withAlpha(col, down ? 1.f : (mapped(part) ? 0.8f : 0.35f)));
-        ringDisc(X(d.x), Y(d.y), R(d.r), selected(part) ? LLColor4(1.f, 1.f, 1.f, 1.f) : (over(hr) ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.35f)));
-        addText(mText, label, bold, (S32)X(d.x), (S32)Y(d.y), LLColor4(0.02f, 0.06f, 0.1f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+        ringDisc(X(d.x), Y(d.y), R(d.r), selected(part) ? kvpalette::veil(1.f) : (over(hr) ? withAlpha(mA, 0.9f) : kvpalette::veil(0.35f)));
+        addText(mText, label, bold, (S32)X(d.x), (S32)Y(d.y), LLColor4(0.02f, 0.06f, 0.1f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
     };
     face(kYDisc, P_Y, LLGameControl::BUTTON_NORTH, "Y", 0xFFD166);
     face(kBDisc, P_B, LLGameControl::BUTTON_EAST, "B", 0xFF7A8A);
@@ -780,8 +765,8 @@ void KVPadView::drawController(const LLRect& area)
         const S32 sx = (S32)X(tx);
         const S32 sy = (S32)Y(ty);
         dx_line_2d((S32)X(px), (S32)Y(py), left ? sx + 4 : sx - 4, sy - 7, withAlpha(mA, 0.28f));
-        addText(mText, kvtr(kPartNames[part]), bold, sx, sy, selected(part) ? kText : mix(kDim, mA, 0.3f), left ? LLFontDX::LEFT : LLFontDX::RIGHT);
-        addText(mText, fitText(sm, sum.empty() ? std::string("not used") : sum, w), sm, sx, sy - mLh - 1, sum.empty() ? kMute : kDim, left ? LLFontDX::LEFT : LLFontDX::RIGHT);
+        addText(mText, kvtr(kPartNames[part]), bold, sx, sy, selected(part) ? kText : mix(kDim, mA, 0.3f), left ? DXFont::LEFT : DXFont::RIGHT);
+        addText(mText, fitText(sm, sum.empty() ? std::string("not used") : sum, w), sm, sx, sy - mLh - 1, sum.empty() ? kMute : kDim, left ? DXFont::LEFT : DXFont::RIGHT);
     };
     callout(P_TRIG, 190.f, 90.f, 6.f, 50.f, true);
     callout(P_LB, 180.f, 129.f, 6.f, 112.f, true);
@@ -795,7 +780,7 @@ void KVPadView::drawController(const LLRect& area)
     callout(P_X, 440.f, 222.f, 410.f, 372.f, false);
     if (!connected)
     {
-        addText(mText, kvtr("No controller connected"), bold, (S32)X(350.f), (S32)Y(432.f), kWarn, LLFontDX::HCENTER);
+        addText(mText, kvtr("No controller connected"), bold, (S32)X(350.f), (S32)Y(432.f), kWarn, DXFont::HCENTER);
     }
     (void)bold;
 }
@@ -807,8 +792,8 @@ void KVPadView::drawController(const LLRect& area)
 // the part that is chosen: each input it has, with the action it does in this mode
 S32 KVPadView::drawSelected(S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const PartInputs& pi = kPartInputs[mPart];
     const S32 row_h = mLh + 12;
     const bool axes_ok = kActions[mMode].axisCount > 0;
@@ -822,8 +807,8 @@ S32 KVPadView::drawSelected(S32 x, S32 y, S32 w)
     const S32 h = 8 + mBh + 8 + rows_h + (mLh + 6) + 8;
     const LLRect r(x, y, x + w, y - h);
     card(r, fromRgb(kPageColor));
-    addText(mText, kvtr(kPartNames[mPart]), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
-    addText(mText, kvtrf("[NAME] mode", { { "[NAME]", kvtr(kModeTitles[mMode]) } }), sm, x + w - kPad, y - 8, kMute, LLFontDX::RIGHT);
+    addText(mText, kvtr(kPartNames[mPart]), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), kvpalette::veil(1.f), 0.45f));
+    addText(mText, kvtrf("[NAME] mode", { { "[NAME]", kvtr(kModeTitles[mMode]) } }), sm, x + w - kPad, y - 8, kMute, DXFont::RIGHT);
     S32 ty = y - 8 - mBh - 8;
     const S32 x0 = x + kPad;
     const S32 x1 = x + w - kPad;
@@ -832,7 +817,7 @@ S32 KVPadView::drawSelected(S32 x, S32 y, S32 w)
         const Input& in = pi.inputs[i];
         if (in.axis && !axes_ok)
         {
-            addText(mText, kvtr("No sticks are used while sitting."), sm, x0, ty - row_h / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, kvtr("No sticks are used while sitting."), sm, x0, ty - row_h / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
             ty -= row_h;
             continue;
         }
@@ -842,10 +827,10 @@ S32 KVPadView::drawSelected(S32 x, S32 y, S32 w)
         if (in.axis && !action.empty())
         {
             const S32 mid = ty - row_h / 2;
-            addText(mText, kvtr("Invert"), sm, x0 + 14, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, kvtr("Invert"), sm, x0 + 14, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
             const bool inv = LLGameControl::getAxisInvert(modeName(), action);
             const LLRect hr(x0, ty, x1, ty - row_h);
-            drawSwitch(x1, mid, inv);
+            kvui::drawSwitch(x1, mid, inv, kGlass, mA);
             addHit(hr, H_INVERT, i);
             ty -= row_h;
         }
@@ -857,8 +842,8 @@ S32 KVPadView::drawSelected(S32 x, S32 y, S32 w)
 // the options of the mode: on or off, how fast, and for the flycam its extras
 S32 KVPadView::drawOptions(S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const std::string mode = modeName();
     const bool has_speed = mMode <= 2;
     const bool flycam = mMode == 2;
@@ -867,7 +852,7 @@ S32 KVPadView::drawOptions(S32 x, S32 y, S32 w)
     const S32 h = 8 + mBh + 8 + rows * row_h + (has_speed ? mLh : 0) + 8;
     const LLRect r(x, y, x + w, y - h);
     card(r, fromRgb(kPageColor));
-    addText(mText, kvtrf("[NAME] options", { { "[NAME]", kvtr(kModeTitles[mMode]) } }), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
+    addText(mText, kvtrf("[NAME] options", { { "[NAME]", kvtr(kModeTitles[mMode]) } }), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), kvpalette::veil(1.f), 0.45f));
     const S32 x0 = x + kPad;
     const S32 x1 = x + w - kPad;
     S32 ty = y - 8 - mBh - 8;
@@ -875,9 +860,9 @@ S32 KVPadView::drawOptions(S32 x, S32 y, S32 w)
     {
         const S32 mid = ty - row_h / 2;
         const LLRect hr(x0, ty, x1, ty - row_h);
-        if (over(hr)) { dx_rect_2d(LLRect(x0, ty - 1, x1, ty - row_h + 1), LLColor4(1.f, 1.f, 1.f, 0.035f), true); }
-        addText(mText, label, sm, x0, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-        drawSwitch(x1, mid, state);
+        if (over(hr)) { dx_rect_2d(LLRect(x0, ty - 1, x1, ty - row_h + 1), kvpalette::veil(0.035f), true); }
+        addText(mText, label, sm, x0, mid, kText, DXFont::LEFT, DXFont::VCENTER);
+        kvui::drawSwitch(x1, mid, state, kGlass, mA);
         addHit(hr, which == 100 ? H_ENABLE : H_OPTION, which);
         ty -= row_h;
     };
@@ -886,8 +871,8 @@ S32 KVPadView::drawOptions(S32 x, S32 y, S32 w)
     {
         const F32 speed = LLGameControl::getSpeedFactor(mode);
         const S32 mid = ty - row_h / 2;
-        addText(mText, kvtr("Speed"), sm, x0, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(mText, llformat("%.1fx", speed), sm, x1, mid, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, kvtr("Speed"), sm, x0, mid, kText, DXFont::LEFT, DXFont::VCENTER);
+        addText(mText, llformat("%.1fx", speed), sm, x1, mid, kDim, DXFont::RIGHT, DXFont::VCENTER);
         ty -= row_h;
         const LLRect track(x0, ty + 4, x1, ty - 14);
         const S32 L = track.mLeft + 5;
@@ -895,17 +880,16 @@ S32 KVPadView::drawOptions(S32 x, S32 y, S32 w)
         const F64 frac = std::clamp(((F64)speed - 0.5) / 1.5, 0.0, 1.0);
         const S32 kx = L + (S32)(frac * (F64)(Rr - L));
         const S32 cy = ty - 4;
-        dx_rect_2d(LLRect(L, cy + 1, Rr, cy - 2), LLColor4(1.f, 1.f, 1.f, 0.12f), true);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        dx_rect_2d(LLRect(L, cy + 1, Rr, cy - 2), kvpalette::veil(0.12f), true);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(mA.mV); gDX.vertex2f((F32)L, (F32)cy + 1.f); gDX.vertex2f((F32)L, (F32)cy - 2.f);
         gDX.color4fv(mB.mV); gDX.vertex2f((F32)kx, (F32)cy + 1.f); gDX.vertex2f((F32)kx, (F32)cy - 2.f);
         gDX.end();
         const LLRect knob(kx - 5, cy + 5, kx + 5, cy - 5);
-        fillChamfer(knob, 3, LLColor4(1.f, 1.f, 1.f, 1.f), LLColor4(0.78f, 0.84f, 0.92f, 1.f));
-        outlineChamfer(knob, 3, withAlpha(mA, 0.9f));
+        kvui::sliderKnob(knob, mA);
         addHit(track, H_SPEED);
-        addText(mText, kvtr("Slow"), sm, L, ty - 14, kMute, LLFontDX::LEFT);
-        addText(mText, kvtr("Fast"), sm, Rr, ty - 14, kMute, LLFontDX::RIGHT);
+        addText(mText, kvtr("Slow"), sm, L, ty - 14, kMute, DXFont::LEFT);
+        addText(mText, kvtr("Fast"), sm, Rr, ty - 14, kMute, DXFont::RIGHT);
         ty -= mLh + 4;
     }
     if (flycam)
@@ -919,22 +903,22 @@ S32 KVPadView::drawOptions(S32 x, S32 y, S32 w)
 
 S32 KVPadView::drawGlance(S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 row_h = mLh + 8;
     const S32 h = 8 + mBh + 6 + P_EXTRA * row_h + 8;
     const LLRect r(x, y, x + w, y - h);
     card(r, fromRgb(kPageColor));
-    addText(mText, kvtr("At a glance"), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
+    addText(mText, kvtr("At a glance"), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), kvpalette::veil(1.f), 0.45f));
     S32 ty = y - 8 - mBh - 6;
     for (S32 p = 0; p < P_EXTRA; ++p)
     {
         const LLRect rr(x + 4, ty, x + w - 4, ty - row_h);
         if (p == mPart) { dx_rect_2d(rr, withAlpha(mA, 0.14f), true); }
-        else if (over(rr)) { dx_rect_2d(rr, LLColor4(1.f, 1.f, 1.f, 0.05f), true); }
+        else if (over(rr)) { dx_rect_2d(rr, kvpalette::veil(0.05f), true); }
         const std::string sum = partSummary(p);
-        addText(mText, kvtr(kPartNames[p]), sm, x + kPad, ty - row_h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(mText, fitText(sm, sum.empty() ? std::string("not used") : sum, w - 140), sm, x + w - kPad, ty - row_h / 2, sum.empty() ? kMute : kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, kvtr(kPartNames[p]), sm, x + kPad, ty - row_h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
+        addText(mText, fitText(sm, sum.empty() ? std::string("not used") : sum, w - 140), sm, x + w - kPad, ty - row_h / 2, sum.empty() ? kMute : kDim, DXFont::RIGHT, DXFont::VCENTER);
         addHit(rr, H_PART, p);
         ty -= row_h;
     }
@@ -966,8 +950,8 @@ namespace
 // the device: how its axes are tuned, which input each physical one is taken for, and the data sent to scripts
 S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const LLColor4 tint = fromRgb(kPageColor);
     const LLGameControl::Device* dev = selectedDevice();
     const S32 top = y;
@@ -987,7 +971,7 @@ S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
         const LLRect r(x, y, x + w, y - h);
         card(r, tint);
         const LLRect hr(x, y, x + w, y - head_h);
-        addText(mText, (mFoldOpen[f] ? "- " : "+ ") + std::string(kvtr(kFoldTitles[f])), bold, x + kPad, y - head_h / 2, over(hr) ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, (mFoldOpen[f] ? "- " : "+ ") + std::string(kvtr(kFoldTitles[f])), bold, x + kPad, y - head_h / 2, over(hr) ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
         addHit(hr, H_FOLD, f);
         if (mFoldOpen[f])
         {
@@ -998,8 +982,8 @@ S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
             {
                 const S32 mid = ty - (mLh + 14) / 2;
                 const LLRect sr(x0, ty, x1, ty - (mLh + 14));
-                addText(mText, fitText(sm, kvtr("Send the controller state to the region so scripts can read it"), x1 - x0 - 50), sm, x0, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-                drawSwitch(x1, mid, LLGameControl::sendToServer());
+                addText(mText, fitText(sm, kvtr("Send the controller state to the region so scripts can read it"), x1 - x0 - 50), sm, x0, mid, kText, DXFont::LEFT, DXFont::VCENTER);
+                kvui::drawSwitch(x1, mid, LLGameControl::sendToServer(), kGlass, mA);
                 addHit(sr, H_SERVER);
                 ty -= mLh + 14;
                 addText(mText, kvtr("Scripts see the controller as set above, not the raw device."), sm, x0, ty - 3, kMute);
@@ -1016,21 +1000,21 @@ S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
                 {
                     const LLGameControl::Options::AxisOptions& ao = opt.getAxisOptions()[a];
                     const S32 line = mLh + 8;
-                    addText(mText, kvtrf("Axis [NUMBER]", { { "[NUMBER]", llformat("%d", a) } }), sm, x0, ty - line / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                    addText(mText, kvtrf("Axis [NUMBER]", { { "[NUMBER]", llformat("%d", a) } }), sm, x0, ty - line / 2, kText, DXFont::LEFT, DXFont::VCENTER);
                     // the live bar: where the axis is, with the dead zone marked
                     const S32 bar_w = (x1 - x0 - 60) * 45 / 100;
                     const LLRect bar(x0 + 60, ty - line / 2 + 3, x0 + 60 + bar_w, ty - line / 2 - 3);
-                    dx_rect_2d(bar, LLColor4(1.f, 1.f, 1.f, 0.10f), true);
+                    dx_rect_2d(bar, kvpalette::veil(0.10f), true);
                     const F32 dz = (F32)ao.mDeadZone / 32768.f;
                     dx_rect_2d(LLRect(bar.mLeft + (S32)((0.5f - dz * 0.5f) * (F32)bar_w), bar.mTop, bar.mLeft + (S32)((0.5f + dz * 0.5f) * (F32)bar_w), bar.mBottom), withAlpha(kCrit, 0.35f), true);
                     const F32 raw = (a < (S32)st.mPhysicalRawAxes.size()) ? (F32)st.mPhysicalRawAxes[a] / 32768.f : 0.f;
                     const F32 fixed = (a < (S32)st.mPhysicalFixedAxes.size()) ? (F32)st.mPhysicalFixedAxes[a] / 32768.f : 0.f;
                     const S32 rx = bar.mLeft + (S32)((0.5f + raw * 0.5f) * (F32)bar_w);
-                    dx_rect_2d(LLRect(rx - 1, bar.mTop + 2, rx + 1, bar.mBottom - 2), LLColor4(1.f, 1.f, 1.f, 0.9f), true);
-                    addText(mText, llformat("%.2f", fixed), sm, bar.mRight + 8, ty - line / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                    dx_rect_2d(LLRect(rx - 1, bar.mTop + 2, rx + 1, bar.mBottom - 2), kvpalette::veil(0.9f), true);
+                    addText(mText, llformat("%.2f", fixed), sm, bar.mRight + 8, ty - line / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
                     const S32 ix = bar.mRight + 70;
-                    addText(mText, kvtr("Invert"), sm, ix, ty - line / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-                    drawSwitch(x1, ty - line / 2, ao.mMultiplier < 0);
+                    addText(mText, kvtr("Invert"), sm, ix, ty - line / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
+                    kvui::drawSwitch(x1, ty - line / 2, ao.mMultiplier < 0, kGlass, mA);
                     addHit(LLRect(ix, ty, x1, ty - line), H_AXINV, a);
                     ty -= line;
                     const S32 sl = mLh + 10;
@@ -1040,13 +1024,13 @@ S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
                         const S32 cy = ty - sl / 2;
                         const S32 L = sx0 + 60;
                         const S32 Rr = sx0 + half - 44;
-                        addText(mText, name, sm, sx0, cy, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-                        dx_rect_2d(LLRect(L, cy + 1, Rr, cy - 2), LLColor4(1.f, 1.f, 1.f, 0.12f), true);
+                        addText(mText, name, sm, sx0, cy, kMute, DXFont::LEFT, DXFont::VCENTER);
+                        dx_rect_2d(LLRect(L, cy + 1, Rr, cy - 2), kvpalette::veil(0.12f), true);
                         const S32 kx = L + (S32)(std::clamp(frac, 0.f, 1.f) * (F32)(Rr - L));
                         dx_rect_2d(LLRect(L, cy + 1, kx, cy - 2), withAlpha(mA, 0.7f), true);
                         const LLRect knob(kx - 4, cy + 4, kx + 4, cy - 4);
-                        fillChamfer(knob, 2, LLColor4(1.f, 1.f, 1.f, 1.f), LLColor4(0.78f, 0.84f, 0.92f, 1.f));
-                        addText(mText, val, sm, sx0 + half, cy, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                        kvui::sliderKnob(knob, mA);
+                        addText(mText, val, sm, sx0 + half, cy, kDim, DXFont::RIGHT, DXFont::VCENTER);
                         addHit(LLRect(L - 4, ty, Rr + 4, ty - sl), kind, a);
                     };
                     slider(x0, kvtr("Dead zone"), (F32)ao.mDeadZone / (F32)LLGameControl::MAX_AXIS_DEAD_ZONE, llformat("%d", (S32)ao.mDeadZone), H_DZ);
@@ -1090,9 +1074,9 @@ S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
 
 void KVPadView::draw()
 {
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    themeColors(kvui::windowTheme(this), mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
     mBh = bold->getLineHeight();
     if (!mHaveOpen)
@@ -1137,7 +1121,7 @@ void KVPadView::draw()
     mHits.clear();
     mHaveDraw = false;
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     const S32 x = kPad;
@@ -1154,10 +1138,10 @@ void KVPadView::draw()
         const S32 dw = std::min(std::min(320, std::max(180, sm->getWidth(name) + 40)), std::max(120, w - buttons_w));
         const LLRect dr(x, y, x + dw, y - ch);
         const S32 dmid = (dr.mTop + dr.mBottom) / 2;
-        dx_rect_2d(dr, over(dr) ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.07f), true);
-        dx_rect_2d(dr, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
+        dx_rect_2d(dr, over(dr) ? withAlpha(mA, 0.22f) : kvpalette::veil(0.07f), true);
+        dx_rect_2d(dr, kvpalette::veil(0.14f), false);
         fillDisc((F32)dr.mLeft + 12.f, (F32)dmid, 3.5f, dev ? kGood : kMute);
-        addText(mText, fitText(sm, name, dw - 44), sm, dr.mLeft + 24, dmid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, name, dw - 44), sm, dr.mLeft + 24, dmid, kText, DXFont::LEFT, DXFont::VCENTER);
         dx_triangle_2d(dr.mRight - 15, dmid + 2, dr.mRight - 7, dmid + 2, dr.mRight - 11, dmid - 3, kDim, true);
         addHit(dr, H_DEVICE);
         S32 right = x + w;
@@ -1202,8 +1186,8 @@ void KVPadView::draw()
         left_h = 8 + title_h + area_h + 8;
         const LLRect r(x, y, x + left_w, y - left_h);
         card(r, fromRgb(kPageColor));
-        addText(mText, kvtr("Controller"), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
-        addText(mText, kvtr("Click a part to see or change what it does"), sm, x + left_w - kPad, y - 8, kMute, LLFontDX::RIGHT);
+        addText(mText, kvtr("Controller"), bold, x + kPad, y - 8, mix(fromRgb(kPageColor), kvpalette::veil(1.f), 0.45f));
+        addText(mText, kvtr("Click a part to see or change what it does"), sm, x + left_w - kPad, y - 8, kMute, DXFont::RIGHT);
         const LLRect area(x + kPad, y - 8 - title_h, x + left_w - kPad, y - 8 - title_h - area_h);
         drawController(area);
         addHit(area, H_PART, -1);
@@ -1217,7 +1201,7 @@ void KVPadView::draw()
     y = wide ? std::min(col_top - left_h - kGap, side_y) : side_y;
     if (!mode_on)
     {
-        addText(mText, kvtr("This mode is switched off, so the controller does nothing in it."), sm, x + w / 2, y + 4, kWarn, LLFontDX::HCENTER);
+        addText(mText, kvtr("This mode is switched off, so the controller does nothing in it."), sm, x + w / 2, y + 4, kWarn, DXFont::HCENTER);
         y -= mLh + 6;
     }
     y -= drawDevice(x, y, w);
@@ -1229,21 +1213,21 @@ void KVPadView::draw()
     {
         const S32 tw = sm->getWidth(mToast) + 24;
         const LLRect tr(x, 30, x + tw, 6);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(tr, kBar, true);
         dx_rect_2d(tr, withAlpha(kGood, 0.7f), false);
-        addText(mText, mToast, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, kGood, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, mToast, sm, (tr.mLeft + tr.mRight) / 2, (tr.mTop + tr.mBottom) / 2, kGood, DXFont::HCENTER, DXFont::VCENTER);
         flushText(mText);
     }
     if (mContentH > H)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const S32 track_h = H - 8;
         const S32 thumb_h = std::max(24, track_h * H / mContentH);
         const S32 max_scroll = std::max(1, mContentH - H);
         const S32 thumb_top = H - 4 - (track_h - thumb_h) * mScroll / max_scroll;
         const LLRect track(W - 9, H - 4, W - 1, 4);
-        dx_rect_2d(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), withAlpha(mA, over(track) || mDragKind == D_SCROLL ? 0.8f : 0.5f), true);
+        kvui::scrollThumb(LLRect(W - 6, thumb_top, W - 3, thumb_top - thumb_h), mA, over(track) || mDragKind == D_SCROLL);
         addHit(track, H_SCROLL);
     }
     drawPopup();

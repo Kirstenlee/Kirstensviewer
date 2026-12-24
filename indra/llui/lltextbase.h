@@ -30,7 +30,7 @@
 
 #include "v4color.h"
 #include "lleditmenuhandler.h"
-#include "llfontvertexbuffer.h"
+#include "DXFontVertexBuffer.h"
 #include "llspellcheckmenuhandler.h"
 #include "llstyle.h"
 #include "llkeywords.h"
@@ -99,7 +99,6 @@ public:
     virtual void                setToken( LLKeywordToken* token );
     virtual LLKeywordToken*     getToken() const;
     virtual void                setToolTip(const std::string& tooltip);
-    virtual void                dump() const;
 
     // LLMouseHandler interface
     /*virtual*/ bool            handleMouseDown(S32 x, S32 y, MASK mask);
@@ -151,7 +150,6 @@ public:
     /*virtual*/ void                setToken( LLKeywordToken* token )   { mToken = token; }
     /*virtual*/ LLKeywordToken*     getToken() const                    { return mToken; }
     /*virtual*/ void                setToolTip(const std::string& tooltip);
-    /*virtual*/ void                dump() const;
 
     /*virtual*/ bool                handleHover(S32 x, S32 y, MASK mask);
     /*virtual*/ bool                handleRightMouseDown(S32 x, S32 y, MASK mask);
@@ -180,10 +178,10 @@ protected:
     bool mCanEdit { true };
 
     // font rendering
-    LLFontVertexBuffer  mFontBufferPreSelection;
-    LLFontVertexBuffer  mFontBufferSelection;
-    LLFontVertexBuffer  mFontBufferPostSelection;
-    LLFontWidthBuffer   mFontWidthBuffer;
+    DXFontVertexBuffer  mFontBufferPreSelection;
+    DXFontVertexBuffer  mFontBufferSelection;
+    DXFontVertexBuffer  mFontBufferPostSelection;
+    DXFontWidthBuffer   mFontWidthBuffer;
     S32                 mLastGeneration = -1;
 };
 
@@ -384,9 +382,9 @@ public:
 
         Optional<S32>           max_text_length;
 
-        Optional<LLFontDX::ShadowType>  font_shadow;
+        Optional<DXFont::ShadowType>  font_shadow;
 
-        Optional<LLFontDX::VAlign> text_valign;
+        Optional<DXFont::VAlign> text_valign;
 
         Params();
     };
@@ -492,7 +490,7 @@ public:
      */
     void                    resetLabel();
 
-    void                    setFont(const LLFontDX* font);
+    void                    setFont(const DXFont* font);
 
     // force reflow of text
     void                    needsReflow(S32 index = 0);
@@ -505,6 +503,7 @@ public:
     void                    removeDocumentChild(LLView* view);
     const LLView*           getDocumentView() const { return mDocumentView; }
     LLRect                  getVisibleTextRect() const { return mVisibleTextRect; }
+    void                    setHAlignment(DXFont::HAlign align) { mHAlign = align; needsReflow(); }    // [S24]
     LLRect                  getTextBoundingRect();
     LLRect                  getVisibleDocumentRect() const;
 
@@ -541,7 +540,7 @@ public:
     bool                    scrolledToStart();
     bool                    scrolledToEnd();
 
-    const LLFontDX*         getFont() const override { return mFont; }
+    const DXFont*         getFont() const override { return mFont; }
 
     virtual void            copyContents(const LLTextBase* source);
     virtual void            appendLineBreakSegment(const LLStyle::Params& style_params);
@@ -719,8 +718,8 @@ protected:
     // default text style
     LLStyle::Params             mStyle;
     bool                        mStyleDirty;
-    const LLFontDX*             mFont;
-    const LLFontDX::ShadowType  mFontShadow;
+    const DXFont*             mFont;
+    const DXFont::ShadowType  mFontShadow;
 
     // colors
     LLUIColor                   mCursorColor;
@@ -756,9 +755,9 @@ protected:
     // configuration
     S32                         mHPad;              // padding on left of text
     S32                         mVPad;              // padding above text
-    LLFontDX::HAlign            mHAlign;            // horizontal alignment of the document in its entirety
-    LLFontDX::VAlign            mVAlign;            // vertical alignment of the document in its entirety
-    LLFontDX::VAlign            mTextVAlign;        // vertical alignment of a text segment within a single line of text
+    DXFont::HAlign            mHAlign;            // horizontal alignment of the document in its entirety
+    DXFont::VAlign            mVAlign;            // vertical alignment of the document in its entirety
+    DXFont::VAlign            mTextVAlign;        // vertical alignment of a text segment within a single line of text
     F32                         mLineSpacingMult;   // multiple of line height used as space for a single line of text (e.g. 1.5 to get 50% padding)
     S32                         mLineSpacingPixels; // padding between lines
     bool                        mBorderVisible;

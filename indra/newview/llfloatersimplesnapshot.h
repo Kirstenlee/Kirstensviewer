@@ -128,26 +128,4 @@ private:
     void setFinished(bool finished, bool ok = true, const std::string& msg = LLStringUtil::null) {};
 };
 
-///----------------------------------------------------------------------------
-/// Class LLSimpleOutfitSnapshotFloaterView
-///----------------------------------------------------------------------------
-
-class LLSimpleSnapshotFloaterView : public LLFloaterView
-{
-public:
-    struct Params
-        : public LLInitParam::Block<Params, LLFloaterView::Params>
-    {
-    };
-
-protected:
-    LLSimpleSnapshotFloaterView(const Params& p);
-    friend class LLUICtrlFactory;
-
-public:
-    virtual ~LLSimpleSnapshotFloaterView();
-};
-
-extern LLSimpleSnapshotFloaterView* gSimpleOutfitSnapshotFloaterView;
-
 #endif // LL_LLFLOATERSIMPLESNAPSHOT_H

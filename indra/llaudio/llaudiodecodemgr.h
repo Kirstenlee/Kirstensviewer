@@ -34,21 +34,38 @@
 #include "llframetimer.h"
 #include "llsingleton.h"
 
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// llaudiodecodemgr: turns cached ogg vorbis sounds into .dsf WAV files.
+//
+//   [LL]   Linden logic or structure retained
+//   [S24]  written by S24
+//
+// Sections: DECODE MANAGER
+
+// +-------------------------------------------------------------------------+
+// | DECODE MANAGER                                                          |
+// +-------------------------------------------------------------------------+
+
 template<class T> class LLPointer;
 class LLVorbisDecodeState;
 
+// [LL] Main thread queue of sounds waiting to be decoded.
 class LLAudioDecodeMgr : public LLSingleton<LLAudioDecodeMgr>
 {
-    LLSINGLETON(LLAudioDecodeMgr);
-    ~LLAudioDecodeMgr();
+	LLSINGLETON(LLAudioDecodeMgr);
+	~LLAudioDecodeMgr();
 public:
+	// [LL] Called each audio idle.
 	void processQueue();
-    bool addDecodeRequest(const LLUUID &uuid);
-	void addAudioRequest(const LLUUID &uuid);
-	
+
+	// [LL] Queue a cached sound; false if there is no file yet.
+	bool addDecodeRequest(const LLUUID &uuid);
+
 protected:
 	class Impl;
-    Impl* mImpl;
+	Impl* mImpl;
 };
 
 #endif

@@ -29,7 +29,7 @@
 
 #include "llfixedbuffer.h"
 #include "lluictrl.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "v4color.h"
 #include <deque>
 
@@ -112,9 +112,9 @@ public:
 	class Paragraph
 	{
 		public:
-			Paragraph (LLWString str, const LLColor4 &color, F32 add_time, const LLFontDX* font, F32 screen_width);
+			Paragraph (LLWString str, const LLColor4 &color, F32 add_time, const DXFont* font, F32 screen_width);
 			void makeParagraphColorSegments ( const LLColor4 &color);
-			void updateLines ( F32 screen_width,  const LLFontDX* font, bool force_resize=false );
+			void updateLines ( F32 screen_width,  const DXFont* font, bool force_resize=false );
 		public:
 			LLWString mParagraphText;	//The entire text of the paragraph
 			paragraph_color_segments_t	mParagraphColorSegments;
@@ -146,10 +146,10 @@ private:
 
 	F32			mLinePersistTime; // Age at which to stop drawing.
 	F32			mFadeTime; // Age at which to start fading
-	const LLFontDX*	mFont;
+	const DXFont*	mFont;
 	S32			mConsoleWidth;
 	S32			mConsoleHeight;
-	LLUIImagePtr mTransparentImagep; // S24 : resolved on first draw, not looked up by name every frame
+	DXUIImagePtr mTransparentImagep; // S24 : resolved on first draw, not looked up by name every frame
 
 };
 

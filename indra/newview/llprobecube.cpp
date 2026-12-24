@@ -25,7 +25,7 @@
 
 #include "llviewerprecompiledheaders.h"
 #include "llprobecube.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llviewercontrol.h"
 
 bool LLProbeCubeStore::allocate(U32 resolution, U32 count, bool hdr, bool reservePendingSlot)
@@ -87,7 +87,7 @@ U64 LLProbeCubeStore::memoryBytes() const
     return radiance + irradiance;
 }
 
-void LLProbeCubeStore::setGeneratorConvention(LLHLSLShader& shader)
+void LLProbeCubeStore::setGeneratorConvention(DXShaderProgram& shader)
 {
     static LLCachedControl<bool> swap_xy(gSavedSettings, "RenderCubeConvSwapXY", false);
     static LLCachedControl<bool> flip_x(gSavedSettings, "RenderCubeConvFlipX", false);

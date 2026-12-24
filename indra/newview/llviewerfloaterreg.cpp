@@ -65,14 +65,11 @@
 #include "llfloaterdestinations.h"
 #include "llfloaterdirectory.h"
 #include "llfloaterdisplayname.h"
-#include "llfloatereditextdaycycle.h"
 #include "llfloateremojipicker.h"
-#include "llfloaterenvironmentadjust.h"
 #include "llfloaterexperienceprofile.h"
 #include "llfloaterexperiences.h"
 #include "llfloaterexperiencepicker.h"
 #include "llfloaterevent.h"
-#include "llfloaterfixedenvironment.h"
 #include "llfloaterfonttest.h"
 #include "llfloaterforgetuser.h"
 #include "llfloatergesture.h"
@@ -105,6 +102,7 @@
 #include "kvblackjack.h"
 #include "kvminesweeper.h"
 #include "kvcalculator.h"
+#include "kvstudio.h"
 #include "kvreversi.h"
 #include "kvsolitaire.h"
 #include "kvworldclock.h"
@@ -113,7 +111,7 @@
 #include "llfloatermusicplayer.h"
 #include "llfloatermyscripts.h"
 #include "llfloaterkrlvcontrol.h"
-#include "llfloatermyenvironment.h"
+#include "kvenvironment.h"
 #include "llfloaterKVTweaks.h"
 #include "kvclassified.h"
 #include "kvgroup.h"
@@ -138,8 +136,7 @@
 #include "llfloaterpay.h"
 #include "kvtuneup.h"
 #include "llfloaterperms.h"
-#include "llfloaterpreference.h"
-#include "llfloaterpreferencesgraphicsadvanced.h"
+#include "llfloaterpreferenceproxy.h"
 #include "llfloaterpreferenceviewadvanced.h"
 #include "llfloaterpreviewtrash.h"
 #include "llfloaterprofile.h"
@@ -158,8 +155,8 @@
 #include "llfloaterscriptlimits.h"
 #include "llfloatersearch.h"
 #include "llfloatersellland.h"
-#include "llfloatersettingscolor.h"
 #include "llfloatersettingsdebug.h"
+#include "llsetkeybinddialog.h"
 #include "llfloatersidepanelcontainer.h"
 #include "llfloaterslapptest.h"
 #include "llfloatersnapshot.h"
@@ -171,7 +168,6 @@
 #include "llfloatertos.h"
 #include "llfloatertoybox.h"
 #include "llfloatertranslationsettings.h"
-#include "llfloateruipreview.h"
 #include "llfloaterwebcontent.h"
 #include "llfloaterwebmodal.h"
 #include "llfloatervoicevolume.h"
@@ -201,6 +197,7 @@
 // *NOTE: Please add files in alphabetical order to keep merges easy.
 
 #include "ao.h"
+#include "llappviewer.h"
 // handle secondlife:///app/openfloater/{NAME} URLs
 const std::string FLOATER_PROFILE("profile");
 class LLFloaterOpenHandler : public LLCommandHandler
@@ -269,9 +266,7 @@ public:
                 "kv_classified",
                 "add_landmark",
                 "delete_pref_preset",
-                "env_fixed_environmentent_water",
-                "env_fixed_environmentent_sky",
-                "env_edit_extdaycycle",
+                "kv_environment",
                 "font_test",
                 "forget_username",
                 "gltf_asset_editor",
@@ -385,13 +380,9 @@ void LLViewerFloaterReg::registerFloaters()
     LLFloaterReg::add("emoji_picker", "floater_emoji_picker.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterEmojiPicker>);
     LLFloaterReg::add("emoji_complete", "floater_emoji_complete.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterEmojiComplete>);
 
-    LLFloaterReg::add("env_fixed_environmentent_water", "floater_fixedenvironment.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterFixedEnvironmentWater>);
-    LLFloaterReg::add("env_fixed_environmentent_sky", "floater_fixedenvironment.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterFixedEnvironmentSky>);
 
-    LLFloaterReg::add("env_adjust_snapshot", "floater_adjust_environment.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterEnvironmentAdjust>);
 
-    LLFloaterReg::add("env_edit_extdaycycle", "floater_edit_ext_day_cycle.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterEditExtDayCycle>);
-    LLFloaterReg::add("my_environments", "floater_my_environments_kv.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterMyEnvironment>);
+    LLFloaterReg::add("kv_environment", "floater_kv_environment.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterEnvironment>);    // [S24]
 
     LLFloaterReg::add("event", "floater_event.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterEvent>);
     LLFloaterReg::add("experiences", "floater_experiences.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterExperiences>);
@@ -464,8 +455,6 @@ void LLViewerFloaterReg::registerFloaters()
     LLFloaterReg::add("performance", "floater_s24_tuneup.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterKVTuneUp>);
     LLFloaterReg::add("perms_default", "floater_perms_default.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterPermsDefault>);
     LLFloaterReg::add("places", "floater_places.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterSidePanelContainer>);
-    LLFloaterReg::add("preferences", "floater_preferences.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterPreference>);
-    LLFloaterReg::add("prefs_graphics_advanced", "floater_preferences_graphics_advanced.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterPreferenceGraphicsAdvanced>);
     LLFloaterReg::add("kv_preferences", "floater_kv_preferences.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterKVPrefs>);
     LLFloaterReg::add("kv_profile", "floater_kv_profile.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterKVProfile>);
     LLFloaterReg::add("kv_places", "floater_kv_places.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterKVPlaces>);
@@ -479,6 +468,8 @@ void LLViewerFloaterReg::registerFloaters()
     LLFloaterReg::add("kv_blackbox", "floater_kv_blackbox.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterKVBlackbox>);
     LLFloaterReg::add("kv_stats", "floater_kv_stats.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterKVStats>);
     LLFloaterReg::add("prefs_view_advanced", "floater_preferences_view_advanced.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterPreferenceViewAdvanced>);
+    // [S24] the "press a key" dialog of the key bindings
+    LLFloaterReg::add("keybind_dialog", "floater_select_key.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLSetKeyBindDialog>);
     LLFloaterReg::add("prefs_proxy", "floater_preferences_proxy.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterPreferenceProxy>);
     LLFloaterReg::add("prefs_spellchecker_import", "floater_spellcheck_import.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterSpellCheckerImport>);
     LLFloaterReg::add("prefs_translation", "floater_translation_settings.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterTranslationSettings>);
@@ -529,10 +520,10 @@ void LLViewerFloaterReg::registerFloaters()
     LLFloaterReg::add("kv_solitaire", "floater_kv_solitaire.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterSolitaire>);
     LLFloaterReg::add("kv_minesweeper", "floater_kv_minesweeper.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterMinesweeper>);
     LLFloaterReg::add("kv_worldclock", "floater_kv_worldclock.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterWorldClock>);
+    LLFloaterReg::add("kv_theme_studio", "floater_kv_theme_studio.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterThemeStudio>);
     LLFloaterReg::add("kv_calculator", "floater_kv_calculator.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterCalculator>);
     LLFloaterReg::add("kv_bench", "floater_kv_bench.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterBench>);
     LLFloaterReg::add("sell_land", "floater_sell_land.xml", &LLFloaterSellLand::buildFloater);
-    LLFloaterReg::add("settings_color", "floater_settings_color.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterSettingsColor>);
     LLFloaterReg::add("settings_debug", "floater_settings_debug.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterSettingsDebug>);
     LLFloaterReg::add("start_queue", "floater_script_queue.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterRunQueue>);
     LLFloaterReg::add("scene_load_stats", "floater_scene_load_stats.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterSceneLoadStats>);
@@ -544,7 +535,6 @@ void LLViewerFloaterReg::registerFloaters()
     LLFloaterReg::add("profile", "floater_profile.xml",(LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterProfile>);
     LLFloaterReg::add("slapp_test", "floater_test_slapp.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterSLappTest>);
 
-    LLFloaterUIPreviewUtil::registerFloater();
     LLFloaterReg::add("upload_anim_bvh", "floater_animation_bvh_preview.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterBvhPreview>, "upload");
     LLFloaterReg::add("upload_anim_anim", "floater_animation_anim_preview.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterAnimPreview>, "upload");
     LLFloaterReg::add("upload_image", "floater_image_preview.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterImagePreview>, "upload");

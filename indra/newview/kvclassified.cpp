@@ -28,7 +28,7 @@
 
 #include "kvclassified.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llagent.h"
@@ -42,7 +42,7 @@
 #include "llfloaterreg.h"
 #include "llfloaterworldmap.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
 #include "llnotificationsutil.h"
@@ -84,12 +84,12 @@ namespace
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kBar(0.020f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4 kTint(1.f, 0.54f, 0.30f, 1.f);
 
     constexpr S32 kPad = 12;
@@ -140,7 +140,7 @@ namespace
             }
             if (!ready())
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 fillChamfer(r, 0, placeholder, mix(placeholder, LLColor4(0.f, 0.f, 0.f, 1.f), 0.5f));
                 return;
             }
@@ -164,7 +164,7 @@ namespace
                 uv.mBottom = (1.f - f) * 0.5f;
             }
             dx_draw_scaled_image(r.mLeft, r.mBottom, r.getWidth(), r.getHeight(), tex, LLColor4(1.f, 1.f, 1.f, 1.f), uv);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         }
     };
 
@@ -299,7 +299,7 @@ private:
     void cardTitle(S32 x, S32 y, const std::string& title, const std::string& note, S32 right);
     void chip(const LLRect& r, const std::string& label, bool on, bool enabled);
     LLRect button(S32 right, S32 top, const std::string& label, bool main, S32 kind, bool enabled = true);
-    S32 drawLinked(const LinkLayout& lay, LLFontDX* font, S32 x, S32 y, const LLColor4& base, S32 max_lines);
+    S32 drawLinked(const LinkLayout& lay, DXFont* font, S32 x, S32 y, const LLColor4& base, S32 max_lines);
     void drawTabs();
     void drawEmpty();
     S32 cardDetails(Ad& a, S32 x, S32 y, S32 w);
@@ -447,7 +447,7 @@ void KVClassifiedView::sendClick(const char* type, const Ad& a)
     body["parcel_id"] = a.parcel;
     body["dest_pos_global"] = a.pos.getValue();
     body["region_name"] = a.sim;
-    LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body, "SearchStatTracking Click report sent.", "SearchStatTracking Click report NOT sent.");
+    LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body);
 }
 
 void KVClassifiedView::openAd(const LLUUID& creator, const LLUUID& classified, bool from_search, bool edit)
@@ -687,51 +687,57 @@ void KVClassifiedView::addHit(const LLRect& r, S32 kind, S32 a, const std::strin
 
 void KVClassifiedView::card(const LLRect& r, const LLColor4& tint)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     fillChamfer(r, 6, mix(kGlass, tint, 0.07f), mix(kGlass, tint, 0.03f));
     outlineChamfer(r, 6, withAlpha(tint, 0.22f));
 }
 
 void KVClassifiedView::cardTitle(S32 x, S32 y, const std::string& title, const std::string& note, S32 right)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     // titles arrive in capitals: upper-casing here would not work on translated (UTF-8) text
-    addText(mText, title, bold, x, y, mix(kTint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
-    if (!note.empty()) { addText(mText, note, sm, right, y, kMute, LLFontDX::RIGHT); }
+    addText(mText, title, bold, x, y, mix(kTint, kvpalette::veil(1.f), 0.45f));
+    if (!note.empty()) { addText(mText, note, sm, right, y, kMute, DXFont::RIGHT); }
 }
 
 // idle faint, lit under the pointer, fully lit while pressed; 'on' marks the chosen one of a group
 void KVClassifiedView::chip(const LLRect& r, const std::string& label, bool on, bool enabled)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hover = enabled && over(r);
     const bool down = hover && lit(r);
-    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-    dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f)), false);
-    addText(mText, fitText(sm, label, r.getWidth() - 8), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hover, down, on, false))
+    {
+        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : kvpalette::veil(0.05f))), true);
+        dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f)), false);
+    }
+    addText(mText, fitText(sm, label, r.getWidth() - 8), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // a button whose right edge is at 'right'; returns where it ended up so the next can sit to its left
 LLRect KVClassifiedView::button(S32 right, S32 top, const std::string& label, bool main, S32 kind, bool enabled)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 w = sm->getWidth(label) + 26;
     const LLRect r(right - w, top, right, top - (mLh + 10));
     const bool hov = enabled && over(r);
     const bool down = hov && lit(r);
-    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (hov ? withAlpha(mA, 0.28f) : LLColor4(1.f, 1.f, 1.f, 0.07f)), true);
-    dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (hov ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, main ? 0.32f : 0.16f)), false);
-    addText(mText, label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hov, down, false, main))
+    {
+        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (hov ? withAlpha(mA, 0.28f) : kvpalette::veil(0.07f)), true);
+        dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (hov ? withAlpha(mA, 0.9f) : kvpalette::veil(main ? 0.32f : 0.16f)), false);
+    }
+    addText(mText, label, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     if (enabled) { addHit(r, kind); }
     return r;
 }
 
 // text with its web addresses coloured, underlined and clickable
-S32 KVClassifiedView::drawLinked(const LinkLayout& lay, LLFontDX* font, S32 x, S32 y, const LLColor4& base, S32 max_lines)
+S32 KVClassifiedView::drawLinked(const LinkLayout& lay, DXFont* font, S32 x, S32 y, const LLColor4& base, S32 max_lines)
 {
     const S32 step = mLh + 2;
-    const LLColor4 link = mix(mA, LLColor4(1.f, 1.f, 1.f, 1.f), 0.25f);
+    const LLColor4 link = mix(mA, kvpalette::veil(1.f), 0.25f);
     for (const LinkSeg& sg : lay.segs)
     {
         if (sg.line >= max_lines) { break; }
@@ -744,7 +750,7 @@ S32 KVClassifiedView::drawLinked(const LinkLayout& lay, LLFontDX* font, S32 x, S
         const S32 sw = font->getWidth(sg.text);
         const LLRect r(x + sg.x, sy, x + sg.x + sw, sy - mLh);
         const bool hov = over(r);
-        const LLColor4 c = hov ? LLColor4(1.f, 1.f, 1.f, 1.f) : link;
+        const LLColor4 c = hov ? kvpalette::veil(1.f) : link;
         addText(mText, sg.text, font, x + sg.x, sy, c);
         dx_line_2d(r.mLeft, r.mBottom - 1, r.mRight, r.mBottom - 1, withAlpha(c, 0.7f));
         addHit(r, H_LINK, 0, sg.url);
@@ -755,14 +761,14 @@ S32 KVClassifiedView::drawLinked(const LinkLayout& lay, LLFontDX* font, S32 x, S
 
 void KVClassifiedView::drawTabs()
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 tabs_h = mLh + 16;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(0, mH, mW, mH - tabs_h), kBar, true);
-    dx_line_2d(0, mH - tabs_h, mW, mH - tabs_h, withAlpha(LLColor4(1.f, 1.f, 1.f, 1.f), 0.1f));
+    dx_line_2d(0, mH - tabs_h, mW, mH - tabs_h, kvpalette::veil(0.1f));
 
     // the colour scheme, the same as the other S24 windows
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     const std::string tl = std::string("DISP: ") + themeName(theme);
     const S32 tw = sm->getWidth(tl) + 18;
     const LLRect tr(mW - 6 - tw, mH - 4, mW - 6, mH - 4 - (mLh + 8));
@@ -789,16 +795,16 @@ void KVClassifiedView::drawTabs()
             dx_line_2d(r.mRight, r.mBottom, r.mRight, r.mTop, withAlpha(mA, 0.4f));
             dx_line_2d(r.mLeft, r.mTop, r.mRight, r.mTop, withAlpha(mA, 0.4f));
         }
-        else { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, hov ? 0.08f : 0.035f), true); }
+        else { dx_rect_2d(r, kvpalette::veil(hov ? 0.08f : 0.035f), true); }
         const LLColor4 dot = a.isNew ? kWarn : (!a.have ? kMute : (a.expired() ? kBad : kGood));
         fillCircle((F32)r.mLeft + 11.f, (F32)(r.mTop + r.mBottom) / 2.f, 4.f, dot, 16);
         const std::string name = a.name.empty() ? (a.have || a.isNew ? std::string(kvtr("Untitled")) : std::string("...")) : a.name;
-        addText(mText, fitText(sm, name, each - 44), sm, r.mLeft + 22, (r.mTop + r.mBottom) / 2, active ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, name, each - 44), sm, r.mLeft + 22, (r.mTop + r.mBottom) / 2, active ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
         addHit(r, H_TAB, i);
         if (active || hov)
         {
             const LLRect xr(r.mRight - 20, r.mTop - 2, r.mRight - 4, r.mBottom + 2);
-            addText(mText, "x", sm, (xr.mLeft + xr.mRight) / 2, (xr.mTop + xr.mBottom) / 2, over(xr) ? kBad : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(mText, "x", sm, (xr.mLeft + xr.mRight) / 2, (xr.mTop + xr.mBottom) / 2, over(xr) ? kBad : kMute, DXFont::HCENTER, DXFont::VCENTER);
             addHit(xr, H_TABX, i);
         }
         x += each + 2;
@@ -813,15 +819,15 @@ void KVClassifiedView::drawTabs()
 
 void KVClassifiedView::drawEmpty()
 {
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 cx = mW / 2;
     const S32 cy = (mH - (mLh + 16)) / 2 + 20;
     const bool waiting = mOwnAsked && !mOwnLoaded;
-    addText(mText, waiting ? kvtr("Loading your classifieds...") : kvtr("No classifieds yet"), bold, cx, cy, kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    addText(mText, waiting ? kvtr("Loading your classifieds...") : kvtr("No classifieds yet"), bold, cx, cy, kDim, DXFont::HCENTER, DXFont::VCENTER);
     if (!waiting)
     {
-        addText(mText, fitText(sm, kvtr("Write one to show a place, a shop or a service in search."), mW - 16), sm, cx, cy - 22, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, kvtr("Write one to show a place, a shop or a service in search."), mW - 16), sm, cx, cy - 22, kMute, DXFont::HCENTER, DXFont::VCENTER);
         const S32 w = sm->getWidth(kvtr("New classified")) + 30;
         const LLRect r(cx - w / 2, cy - 44, cx + w / 2, cy - 44 - (mLh + 10));
         chip(r, kvtr("New classified"), true, true);
@@ -835,8 +841,8 @@ void KVClassifiedView::drawEmpty()
 
 S32 KVClassifiedView::cardDetails(Ad& a, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 pic_w = 150;
     const S32 pic_h = 112;
     const bool edit = a.mine;
@@ -849,9 +855,9 @@ S32 KVClassifiedView::cardDetails(Ad& a, S32 x, S32 y, S32 w)
 
     const LLRect ir(x + 12, top, x + 12 + pic_w, top - pic_h);
     a.img.draw(ir, tintFor(a.name));
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(ir, LLColor4(1.f, 1.f, 1.f, 0.2f), false);
-    if (a.img.id.isNull()) { addText(mText, fitText(sm, kvtr("No picture"), pic_w - 6), sm, (ir.mLeft + ir.mRight) / 2, (ir.mTop + ir.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER); }
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(ir, kvpalette::veil(0.2f), false);
+    if (a.img.id.isNull()) { addText(mText, fitText(sm, kvtr("No picture"), pic_w - 6), sm, (ir.mLeft + ir.mRight) / 2, (ir.mTop + ir.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER); }
     if (edit)
     {
         const LLRect c1(ir.mLeft, ir.mBottom - 6, ir.mRight, ir.mBottom - 6 - (mLh + 8));
@@ -867,12 +873,12 @@ S32 KVClassifiedView::cardDetails(Ad& a, S32 x, S32 y, S32 w)
     if (edit)
     {
         addText(mText, kvtr("Title"), sm, x1, top, kMute);
-        addText(mText, llformat("%d / 30", (S32)a.name.length()), sm, x1 + rw, top, kMute, LLFontDX::RIGHT);
+        addText(mText, llformat("%d / 30", (S32)a.name.length()), sm, x1 + rw, top, kMute, DXFont::RIGHT);
         const S32 ty = top - (mLh + 4);
         mTitleRect = LLRect(x1, ty, x1 + rw, ty - (mLh + 10));
         const S32 dy = ty - (mLh + 10) - 10;
         addText(mText, kvtr("Description"), sm, x1, dy, kMute);
-        addText(mText, llformat("%d / 256", (S32)a.desc.length()), sm, x1 + rw, dy, kMute, LLFontDX::RIGHT);
+        addText(mText, llformat("%d / 256", (S32)a.desc.length()), sm, x1 + rw, dy, kMute, DXFont::RIGHT);
         mDescRect = LLRect(x1, dy - (mLh + 4), x1 + rw, top - content);
         mEditWanted = true;
     }
@@ -888,7 +894,7 @@ S32 KVClassifiedView::cardDetails(Ad& a, S32 x, S32 y, S32 w)
 
 S32 KVClassifiedView::cardWhere(Ad& a, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const LinkLayout lay = layoutLinked(sm, placeText(a), w - 24);
     const S32 lines = std::min(lay.lines, 2);
     const S32 h = 10 + mBh + 8 + lines * (mLh + 2) + (a.mine ? 8 + mLh + 8 : 0) + 12;
@@ -907,7 +913,7 @@ S32 KVClassifiedView::cardWhere(Ad& a, S32 x, S32 y, S32 w)
 
 S32 KVClassifiedView::cardListing(Ad& a, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool live = !a.isNew && a.have && !a.expired();
     const S32 row = mLh + 6;
     S32 rows = a.isNew ? 1 : 3;
@@ -922,7 +928,7 @@ S32 KVClassifiedView::cardListing(Ad& a, S32 x, S32 y, S32 w)
     auto kv = [&](const std::string& k, const std::string& v, const LLColor4& c)
     {
         addText(mText, k, sm, x + 14, ly, kMute);
-        addText(mText, v, sm, x + w - 14, ly, c, LLFontDX::RIGHT);
+        addText(mText, v, sm, x + w - 14, ly, c, DXFont::RIGHT);
         ly -= row;
     };
     if (a.isNew) { kv(kvtr("Status"), kvtr("Not published yet"), kWarn); }
@@ -942,7 +948,7 @@ S32 KVClassifiedView::cardListing(Ad& a, S32 x, S32 y, S32 w)
     if (bar_h)
     {
         const LLRect br(x + 14, ly + 2, x + w - 14, ly - 4);
-        dx_rect_2d(br, LLColor4(1.f, 1.f, 1.f, 0.1f), true);
+        dx_rect_2d(br, kvpalette::veil(0.1f), true);
         const F32 f = std::clamp((F32)a.daysLeft() / (F32)kListingDays, 0.f, 1.f);
         dx_rect_2d(LLRect(br.mLeft, br.mTop, br.mLeft + (S32)(f * br.getWidth()), br.mBottom), mA, true);
         ly -= 14;
@@ -966,8 +972,8 @@ S32 KVClassifiedView::cardListing(Ad& a, S32 x, S32 y, S32 w)
         const S32 pw = std::max(70, sm->getWidth(price) + 20);
         const LLRect pr(bx, ly, bx + pw, ly - (mLh + 10));
         dx_rect_2d(pr, LLColor4(0.f, 0.f, 0.f, 0.3f), true);
-        dx_rect_2d(pr, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(mText, price, LLFontDX::getFontSansSerifBold(), (pr.mLeft + pr.mRight) / 2, (pr.mTop + pr.mBottom) / 2, kWarn, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        dx_rect_2d(pr, kvpalette::veil(0.16f), false);
+        addText(mText, price, DXFont::getFontSansSerifBold(), (pr.mLeft + pr.mRight) / 2, (pr.mTop + pr.mBottom) / 2, kWarn, DXFont::HCENTER, DXFont::VCENTER);
         bx += pw + 4;
         step("+10", 10);
         step("+50", 50);
@@ -980,7 +986,7 @@ S32 KVClassifiedView::cardListing(Ad& a, S32 x, S32 y, S32 w)
     if (a.mine)
     {
         const S32 mid = ly - (mLh + 18) / 2 + 4;
-        addText(mText, kvtr("Renew automatically"), sm, x + 14, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, kvtr("Renew automatically"), sm, x + 14, mid, kText, DXFont::LEFT, DXFont::VCENTER);
         drawSwitch(x + w - 14, mid, a.renew, kGlass, mA);
         addHit(LLRect(x + 8, ly, x + w - 8, ly - (mLh + 18)), H_RENEW);
     }
@@ -989,7 +995,7 @@ S32 KVClassifiedView::cardListing(Ad& a, S32 x, S32 y, S32 w)
 
 S32 KVClassifiedView::cardCategory(Ad& a, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const auto& cats = LLClassifiedInfo::sCategories;
     const S32 n = (S32)cats.size();
     const S32 cols = 2;
@@ -1019,8 +1025,8 @@ S32 KVClassifiedView::cardCategory(Ad& a, S32 x, S32 y, S32 w)
 
 S32 KVClassifiedView::cardRating(Ad& a, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 bh = 44;
     const S32 h = 10 + mBh + 8 + bh + 12;
     card(LLRect(x, y, x + w, y - h), kTint);
@@ -1033,14 +1039,17 @@ S32 KVClassifiedView::cardRating(Ad& a, S32 x, S32 y, S32 w)
         const LLRect r(x + 12 + i * (bw + 8), y - 10 - mBh - 8, x + 12 + i * (bw + 8) + bw, y - 10 - mBh - 8 - bh);
         const bool hov = a.mine && over(r);
         const bool down = hov && lit(r);
-        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.30f) : (hov ? withAlpha(mA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-        dx_rect_2d(r, on || hov ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+        if (!kvui::plate(r, mA, true, hov, down, on, false))
+        {
+            dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.30f) : (hov ? withAlpha(mA, 0.18f) : kvpalette::veil(0.05f))), true);
+            dx_rect_2d(r, on || hov ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f), false);
+        }
         const LLColor4 badge = mature ? LLColor4(0.85f, 0.64f, 0.11f, 1.f) : LLColor4(0.18f, 0.62f, 0.35f, 1.f);
         const S32 cy = (r.mTop + r.mBottom) / 2;
         fillCircle((F32)r.mLeft + 20.f, (F32)cy, 11.f, badge, 24);
-        addText(mText, mature ? "M" : "G", bold, r.mLeft + 20, cy, LLColor4(1.f, 1.f, 1.f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
-        addText(mText, mature ? LLTrans::getString("SIM_ACCESS_MATURE") : LLTrans::getString("SIM_ACCESS_PG"), bold, r.mLeft + 38, cy + 7, on ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(mText, fitText(sm, mature ? kvtr("Mature regions") : kvtr("Everyone"), bw - 42), sm, r.mLeft + 38, cy - 8, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, mature ? "M" : "G", bold, r.mLeft + 20, cy, LLColor4(1.f, 1.f, 1.f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
+        addText(mText, mature ? LLTrans::getString("SIM_ACCESS_MATURE") : LLTrans::getString("SIM_ACCESS_PG"), bold, r.mLeft + 38, cy + 7, on ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
+        addText(mText, fitText(sm, mature ? kvtr("Mature regions") : kvtr("Everyone"), bw - 42), sm, r.mLeft + 38, cy - 8, kMute, DXFont::LEFT, DXFont::VCENTER);
         if (a.mine) { addHit(r, H_RATE, mature ? 1 : 0); }
     }
     return y - h;
@@ -1049,8 +1058,8 @@ S32 KVClassifiedView::cardRating(Ad& a, S32 x, S32 y, S32 w)
 // the card as search shows it
 S32 KVClassifiedView::cardPreview(Ad& a, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 iw = 96;
     const S32 ih = 72;
     const S32 h = 10 + mBh + 8 + ih + 12;
@@ -1058,8 +1067,8 @@ S32 KVClassifiedView::cardPreview(Ad& a, S32 x, S32 y, S32 w)
     cardTitle(x + 12, y - 8, kvtr("IN SEARCH"), kvtr("preview"), x + w - 12);
     const LLRect ir(x + 12, y - 10 - mBh - 8, x + 12 + iw, y - 10 - mBh - 8 - ih);
     a.img.draw(ir, tintFor(a.name));
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(ir, LLColor4(1.f, 1.f, 1.f, 0.2f), false);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(ir, kvpalette::veil(0.2f), false);
     const S32 tx = ir.mRight + 10;
     const S32 tr = x + w - 12 - tx;
     S32 ty = ir.mTop;
@@ -1077,8 +1086,8 @@ S32 KVClassifiedView::cardPreview(Ad& a, S32 x, S32 y, S32 w)
 
 S32 KVClassifiedView::cardStats(Ad& a, S32 x, S32 y, S32 w)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 th = mLh + 30;
     const S32 h = 10 + mBh + 8 + th + 12;
     card(LLRect(x, y, x + w, y - h), kTint);
@@ -1089,10 +1098,10 @@ S32 KVClassifiedView::cardStats(Ad& a, S32 x, S32 y, S32 w)
     for (S32 i = 0; i < 3; ++i)
     {
         const LLRect r(x + 12 + i * (tw + 6), y - 10 - mBh - 8, x + 12 + i * (tw + 6) + tw, y - 10 - mBh - 8 - th);
-        dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.12f), false);
-        addText(mText, a.haveStats ? llformat("%d", vals[i]) : std::string("-"), big, (r.mLeft + r.mRight) / 2, r.mTop - 6, kText, LLFontDX::HCENTER);
-        addText(mText, fitText(sm, kvtr(labels[i]), tw - 4), sm, (r.mLeft + r.mRight) / 2, r.mBottom + mLh + 4, kMute, LLFontDX::HCENTER);
+        dx_rect_2d(r, kvpalette::veil(0.05f), true);
+        dx_rect_2d(r, kvpalette::veil(0.12f), false);
+        addText(mText, a.haveStats ? llformat("%d", vals[i]) : std::string("-"), big, (r.mLeft + r.mRight) / 2, r.mTop - 6, kText, DXFont::HCENTER);
+        addText(mText, fitText(sm, kvtr(labels[i]), tw - 4), sm, (r.mLeft + r.mRight) / 2, r.mBottom + mLh + 4, kMute, DXFont::HCENTER);
     }
     return y - h;
 }
@@ -1103,10 +1112,10 @@ S32 KVClassifiedView::cardStats(Ad& a, S32 x, S32 y, S32 w)
 
 void KVClassifiedView::drawFooter(Ad& a, S32 foot_h)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(0, foot_h, mW, 0), kBar, true);
-    dx_line_2d(0, foot_h, mW, foot_h, LLColor4(1.f, 1.f, 1.f, 0.1f));
+    dx_line_2d(0, foot_h, mW, foot_h, kvpalette::veil(0.1f));
     const S32 top = foot_h - kPad;
     S32 right = mW - kPad;
     S32 left_limit = kPad;
@@ -1140,10 +1149,10 @@ void KVClassifiedView::drawFooter(Ad& a, S32 foot_h)
 
 void KVClassifiedView::drawConfirm(Ad& a)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     flushText(mText);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(getLocalRect(), LLColor4(0.f, 0.f, 0.f, 0.66f), true);
     mHits.clear();
     const S32 w = 400;
@@ -1151,7 +1160,7 @@ void KVClassifiedView::drawConfirm(Ad& a)
     const S32 h = 14 + mBh + 12 + (mLh + 6) + 3 * row + 14 + (mLh + 10) + 14;
     const LLRect r((mW - w) / 2, (mH + h) / 2, (mW + w) / 2, (mH - h) / 2);
     card(r, kTint);
-    addText(mText, kvtr("PUBLISH THIS CLASSIFIED"), bold, r.mLeft + 16, r.mTop - 14, mix(kTint, LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f));
+    addText(mText, kvtr("PUBLISH THIS CLASSIFIED"), bold, r.mLeft + 16, r.mTop - 14, mix(kTint, kvpalette::veil(1.f), 0.45f));
     S32 y = r.mTop - 14 - mBh - 12;
     addText(mText, fitText(bold, a.name, w - 32), bold, r.mLeft + 16, y, kText);
     y -= mLh + 6 + 4;
@@ -1159,7 +1168,7 @@ void KVClassifiedView::drawConfirm(Ad& a)
     auto kv = [&](const std::string& k, const std::string& v, const LLColor4& c)
     {
         addText(mText, k, sm, r.mLeft + 16, y, kMute);
-        addText(mText, v, sm, r.mRight - 16, y, c, LLFontDX::RIGHT);
+        addText(mText, v, sm, r.mRight - 16, y, c, DXFont::RIGHT);
         y -= row;
     };
     kv(kvtr("Listed for"), kvtrf("[COUNT] days", { { "[COUNT]", llformat("%d", kListingDays) } }), kText);
@@ -1174,13 +1183,13 @@ void KVClassifiedView::drawConfirm(Ad& a)
 void KVClassifiedView::drawToast()
 {
     if (LLTimer::getElapsedSeconds() >= mToastUntil || mToast.empty()) { return; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 w = sm->getWidth(mToast) + 28;
     const LLRect r((mW - w) / 2, 70, (mW + w) / 2, 70 - (mLh + 14));
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(r, kBar, true);
     dx_rect_2d(r, withAlpha(kGood, 0.8f), false);
-    addText(mText, mToast, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, LLColor4(0.84f, 1.f, 0.95f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    addText(mText, mToast, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kvpalette::light() ? kvpalette::tone(kvpalette::T_TEXT) : LLColor4(0.84f, 1.f, 0.95f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
     flushText(mText);
 }
 
@@ -1227,9 +1236,9 @@ void KVClassifiedView::syncEditors(Ad* a)
 
 void KVClassifiedView::draw()
 {
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    themeColors(kvui::windowTheme(this), mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
     mBh = bold->getLineHeight();
     const LLRect rect = getLocalRect();
@@ -1239,7 +1248,7 @@ void KVClassifiedView::draw()
     mEditWanted = false;
     setToolTip(LLStringExplicit(std::string()));    // a hover sets its own again below
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, mA, mB);
     LLLocalClipRect clip(rect);
 
@@ -1310,7 +1319,7 @@ void KVClassifiedView::activate(const Hit& h)
         newAd();
         break;
     case H_THEME:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     case H_LINK:
         LLWeb::loadURLExternal(h.text);

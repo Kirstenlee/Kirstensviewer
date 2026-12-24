@@ -29,7 +29,7 @@
 #include "lldynamictexture.h"
 #include "llfetchedgltfmaterial.h"
 #include "llsingleton.h"
-#include "lldxtexture.h"
+#include "DXTextureBase.h"
 
 class LLGLTFPreviewTexture : public LLViewerDynamicTexture
 {

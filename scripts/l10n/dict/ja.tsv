@@ -3251,3 +3251,338 @@ No reply from the server. Check your groups first.		サーバーから応答が�
 RESIDENTS IN WORLD		インワールドの住人
 L$ PER US$		1 US$あたりのL$
 SIGN-UPS		登録者数
+Sky 2		空 2
+Sky 3		空 3
+Sky 4		空 4
+Sun height		太陽の高さ
+Sun direction		太陽の方向
+Moon height		月の高さ
+Moon direction		月の方向
+HDR ambiance		HDR環境光
+Haze horizon		地平線のもや
+Haze density		もやの密度
+Moisture		湿度
+Droplet radius		水滴の半径
+Ice level		氷の量
+Density multiplier		密度の乗数
+Distance multiplier		距離の乗数
+Max altitude		最大高度
+Coverage		雲量
+Variance		変化量
+Scroll X		スクロール X
+Scroll Y		スクロール Y
+Density X		密度 X
+Density Y		密度 Y
+Density depth		密度の深さ
+Detail X		ディテール X
+Detail Y		ディテール Y
+Detail depth		ディテールの深さ
+Sun size		太陽の大きさ
+Moon size		月の大きさ
+Moon brightness		月の明るさ
+Glow size		グローの大きさ
+Glow focus		グローの絞り
+Fog density		フォグの密度
+Underwater modifier		水中の補正
+Large waves X		大きな波 X
+Large waves Y		大きな波 Y
+Small waves X		小さな波 X
+Small waves Y		小さな波 Y
+Wavelet scale X		さざ波の倍率 X
+Wavelet scale Y		さざ波の倍率 Y
+Wavelet scale Z		さざ波の倍率 Z
+Fresnel scale		フレネルの倍率
+Fresnel offset		フレネルのオフセット
+Refraction above		水上の屈折
+Refraction below		水中の屈折
+Blur		ぼかし
+What you see now		現在の見た目
+That item could not be loaded.		そのアイテムを読み込めませんでした。
+That file is not an environment, or it is damaged.		このファイルは環境ではないか、破損しています。
+That file could not be converted.		そのファイルを変換できませんでした。
+Move [NAME] to the trash?		[NAME]をごみ箱に移動しますか？
+Remove [NAME] from your files?		[NAME]をファイルから削除しますか？
+Exported.		書き出しました。
+The file could not be written.		ファイルを書き込めませんでした。
+New sky		新しい空
+New water		新しい水面
+New day cycle		新しいデイサイクル
+[NAME] is now your lighting.		[NAME]を自分の光源にしました。
+Saved [NAME].		[NAME]を保存しました。
+My lighting		自分の光源
+The item could not be saved.		アイテムを保存できませんでした。
+The parcel could not be identified.		区画を特定できませんでした。
+the whole region		リージョン全体
+the parcel it came from		取得元の区画
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		[NAME]を[WHERE]に適用しますか？自分の表示も共有された環境に戻ります。
+Sent to the land.		土地に送信しました。
+That track is full.		このトラックはいっぱいです。
+Water and ground need at least one frame.		水面と地上には、キーフレームが1つ以上必要です。
+That track is empty.		このトラックは空です。
+Track copied.		トラックをコピーしました。
+Water goes on the water track, skies on the others.		水は水面トラックに、空はそれ以外のトラックに置きます。
+This day cycle cannot be changed.		このデイサイクルは変更できません。
+Drag a sky, water or day onto a track.		空、水、デイサイクルをトラックにドラッグしてください。
+That file could not be read.		そのファイルを読み取れませんでした。
+Only items you may copy and pass on can go into a day cycle here.		ここでは、コピーと譲渡ができるアイテムだけをデイサイクルに使えます。
+ENVIRONMENT		環境
+QUICK		クイック
+KEEP AFTER RELOG		再ログイン後も維持
+A restriction is stopping environment changes.		制限により環境を変更できません。
+PRESETS		プリセット
+FILES		ファイル
+SKY		空
+HIDE LIBRARY		ライブラリを隠す
+MADE BY ME		自作のみ
+IMPORT		インポート
+EXPORT		エクスポート
+RENAME		名前変更
+between frames		キーフレーム間
+unsaved		未保存
+BEACON		ビーコン
+Sun position		太陽の位置
+Moon position		月の位置
+ADD FRAME		フレーム追加
+DELETE FRAME		フレーム削除
+CLEAR		クリア
+Sunlight		太陽光
+Cloud		雲
+Fog colour		フォグの色
+LIGHT		光源
+ATMOSPHERE		大気
+CLOUDS		雲
+SUN & MOON		太陽と月
+Blue horizon		地平線の青み
+Blue density		青の密度
+Cloud colour		雲の色
+Cloud image		雲の画像
+Sun image		太陽の画像
+Moon image		月の画像
+FOG		フォグ
+WAVES		波
+SURFACE		表面
+Normal map		ノーマルマップ
+BACK TO SHARED		共有に戻す
+COMPARE		比較
+APPLY TO		適用先
+ME		自分
+PARCEL		区画
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		コピー権限がないため保存できません。変更を残すには、自分のものから始めてください。
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		キーフレームをクリックして編集します。ライブラリから空、水、デイサイクルをトラックにドラッグできます。
+Previewing only. Nothing is applied until you say so.		プレビュー中です。指示するまで何も適用されません。
+This is your own lighting now.		これは現在、自分の光源です。
+Nothing changes until you touch a control.		操作するまで何も変わりません。
+Save or revert first: Quick mode works on what you see.		先に保存するか元に戻してください。クイックモードは表示中のものを操作します。
+Save or revert first.		先に保存するか元に戻してください。
+Pill		ピル型
+Soft		ソフト
+Classic		クラシック
+S24 Glass		S24ガラス
+Starship		スターシップ
+Cyber		サイバー
+Living centre		生きた中央
+Clusters		クラスター
+Button style		ボタンのスタイル
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		通常のボタンの形です。色はS24テーマに従います。クラシックはスキン本来の見た目のままです。
+Right-click menu		右クリックメニュー
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		ポインターの周りに区切りを並べたリング（3種類の見た目）か、従来のドロップダウン一覧です。リングを開いたまま文字を入力すると操作を検索できます。
+Menu transparency		メニューの透明度
+Higher values show more of the world through ring and list menus.		値を大きくするほど、リングや一覧のメニュー越しにワールドが透けて見えます。
+Top of screen		画面上部
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		メニューと操作部を、背後のワールドが見える浮島のように配置し、現在地をピル型の枠に表示します。または従来の塗りつぶしバーにします。ナビゲーションバーを固定表示すると従来のバーに戻ります。
+512 px and up		512 px以上
+1024 px and up		1024 px以上
+2048 px and up		2048 px以上
+Click through transparent areas		透明部分をクリックで通過
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		クリック、ホバー、着座がテクスチャの透けた部分を通り抜けて、後ろにあるものに届きます。既定はオンです。
+Automatic alpha masks		自動アルファマスク
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		草木やフェンスのような切り抜きテクスチャを硬い輪郭で描画します。ブレンドより前後関係が正しくなります。リグ付きメッシュには影響しません。既定はオンです。
+Masks on HUDs and fullbright		HUDとフルブライトのマスク
+The same automatic masking for HUD attachments and fullbright faces. On by default.		HUD装着物とフルブライトの面にも同じ自動マスクを適用します。既定はオンです。
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		レイが面の裏側にどこまで入ってもヒットと見なすかを指定します。大きいと隙間は埋まりますが、輪郭がにじむことがあります。0は正確な交差のみです。
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		この光沢度で反射が最大の強さになります（0.70未満にはなりません）。そこから下の0.15の光沢度の幅で消えていきます。低くすると本物のスクリーンスペース反射を持つ面が増えますが、鏡面でない通常のジオメトリも大量に対象になり、GPU時間が増えます。「マテリアル」タブの反射プローブのゲートとは別物で、そちらはSSRではなくプローブに影響します。
+Skips reflection rays that start closer to the camera than this distance, in metres.		この距離（メートル）よりカメラに近い位置から始まる反射レイを省略します。
+SSR Reach		SSR 到達距離
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		反射レイが進める距離（メートル）です。それより先は反射プローブが表示されます。
+SSR Reach Fade		SSR 到達距離の減衰
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		到達距離の限界付近で反射が消える鋭さです。大きいほど長く保たれ、その後急に消えます。
+SSR Thickness		SSR 厚み
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		引き伸ばされた面や傾いた面をどこまでヒットと見なすかを指定します。大きいと斜面の隙間は埋まりますが、大きすぎると輪郭がにじみます。
+SSR Roughness Blur		SSR 粗さぼかし
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		粗い面の反射をどれだけぼかすかを指定します。0はすべての反射が鮮明なままです。
+SSR Edge Hold		SSR 画面端の保持
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		大きいほど画面の端近くまで反射が保たれ、小さいほど早く消えます。
+SSR Grazing Hold		SSR 浅い角度の保持
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		大きいほど浅い角度でも反射が保たれ、小さいほど早く消えます。
+SSR March Blend		SSR マーチブレンド
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		反射のヒットが消え始めるマーチのステップです。それより前のヒットは保たれ、後のヒットは薄れていきます。128では消えません。
+SSR March Softness		SSR マーチの柔らかさ
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		「マーチブレンド」のステップ前後で減衰する幅（ステップ数）です。0はくっきり切れ、大きいほど緩やかになります。
+SSR Dissolve Start		SSR ディゾルブ開始
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		距離ディゾルブが始まるマーチのステップです。それより前の反射は鮮明で正確なままです。
+SSR Dissolve Range		SSR ディゾルブ範囲
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		開始後、ディゾルブがゼロから最大の強さに達するまでのマーチのステップ数です。大きいほど緩やかになります。
+SSR Dissolve Gap Fill		SSR ディゾルブ隙間埋め
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		ディゾルブが強まるにつれ、なめらかに続く面をレイのどこまで後ろでも受け入れるかを指定し、平らな面や浅い角度の面の隙間を埋めます。0でオフです。
+SSR Dissolve Blur		SSR ディゾルブぼかし
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		ディゾルブが強まるにつれ、遠い反射をどれだけ強くぼかすかを指定し、残った部分が形をやわらかく感じさせる程度にします。0でオフです。
+SSR Neighbour Fill		SSR 近傍補完
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		反射レイが平らな面の裏を通って外れた場合、その面上でこのピクセル数だけ離れた隣の点が何に当たるかを調べてから、レイを再試行します。帯状の隙間を埋めます。0でオフです。
+SSR Brightness		SSR 明るさ
+Brightness boost on screen-space reflection hits.		スクリーンスペース反射がヒットした部分の明るさを増します。
+SSR Saturation		SSR 彩度
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		反射のヒット部分の彩度です。1は明るさの増加前の色を変えません。
+SSR Highlight Pop		SSR ハイライト強調
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		反射内の明るい光源（ランプ、画面、窓など）をさらに持ち上げます。
+Grass Height Offset (m)		草の高さオフセット (m)
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		すべての草を地面に対して上下させます。小さな負の値にすると葉の下の隙間が埋まります。変化は自分にだけ見えます。
+Decode textures on the GPU		GPUでテクスチャをデコード
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		実験的機能: 512x512以上のJPEG 2000テクスチャをCPUではなくGPU (OpenCL) でデコードし、読み込み中のCPUコアの負担を減らします。問題が起きた場合はCPUに切り替えます。すぐに反映されます。
+Smallest texture on the GPU		GPUを使う最小テクスチャ
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		この大きさ（幅 x 高さ）以上のテクスチャはGPUでデコードします。小さいものは同じ速さのCPUに任せます。1024が釣り合いの良い値です。
+GPU decodes at once		GPUの同時デコード数
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		GPUが同時にデコードするテクスチャの数です。GPUがふさがっている間に届いた大きなテクスチャはCPUでデコードされるため、少ないほどCPUに、多いほどGPUに頼ります。2でGPUを常に稼働させられます。
+Picking		クリック判定
+Automatic Masking		自動マスク
+Reach and Shape		到達距離と形状
+Grass		草
+GPU Texture Decode		GPUテクスチャデコード
+NOW PLAYING		再生中
+parcel		区画
+in use		使用中
+avatar		アバター
+outside		区画外
+this parcel		この区画
+Start		開始
+Play		再生
+NEARBY MEDIA		周囲のメディア
+Stop all		すべて停止
+Start all		すべて開始
+Less		簡易表示
+This parcel		この区画
+Outside		区画外
+No media nearby		近くにメディアはありません
+Sound and media preferences		サウンドとメディアの環境設定
+CAMERA VIEWS		カメラ視点
+GRAPHICS PRESETS		グラフィックプリセット
+Click to mute or unmute		クリックでミュート／解除
+off		オフ
+VOLUME		音量
+Master		マスター
+Gesture sounds		ジェスチャー音
+Click a name to mute it.		名前をクリックするとミュートします。
+Glass Slate		グラススレート
+Cut Deck		カットデッキ
+Frameless		枠なし
+As the design has it		デザインどおり
+Square		四角
+Rounded		角丸
+Chamfer		面取り
+Hairline		極細線
+Gradient		グラデーション
+Top line		上線
+Outline		輪郭線
+Glow		グロー
+Line and shadow		線と影
+Separate		分離
+Merged		一体化
+Strip		帯
+Plain		シンプル
+Follow opacity settings		不透明度設定に従う
+Solid		不透明
+Light glass		薄いガラス
+Clear glass		透明ガラス
+A ready-made look: colours, window shapes and effects together.		色、ウィンドウの形、効果をまとめた完成済みの外観です。
+Open Theme Studio		テーマスタジオを開く
+Hue		色相
+Lightness		明度
+Themes		テーマ
+All colours		すべての色
+Shape		形状
+Changes show at once. Closing without Keep puts the old look back.		変更はすぐに反映されます。「キープ」せずに閉じると元の外観に戻ります。
+Keep		キープ
+Text		テキスト
+Dim text		淡い文字
+Muted text		控えめな文字
+Warning		警告
+Error		エラー
+Text on accent		アクセント上の文字
+Faint washes		淡い塗り
+Dark		ダーク
+Base colours		基本色
+Text and signal colours		文字と通知の色
+The accents are following Windows.		アクセントはWindowsに合わせています。
+The ground is adjusted so that text stays readable.		文字が読めるように背景色を調整しています。
+Sample window		サンプルウィンドウ
+Ordinary text		通常の文字
+Dim text, for details		淡い文字（詳細用）
+Muted text, for hints		控えめな文字（ヒント用）
+A highlighted row		強調表示された行
+Effect		効果
+The skin's accent colour.		スキンのアクセントカラーです。
+Many names follow this one, so a change here spreads widely.		多くの項目がこの色に従うため、変更は広い範囲に及びます。
+Follows		参照元
+Set by this theme		このテーマで設定
+Not set by this theme		このテーマでは未設定
+Flash		点滅
+Followed by [COUNT]		参照している項目：[COUNT]
+Chat colours		チャットの色
+Elements		要素
+[COUNT] colours		[COUNT]色
+Every window follows the theme.		すべてのウィンドウがテーマに従っています。
+Frame and colour		枠と色
+Frame		フレーム
+Colour		色
+Window design		ウィンドウのデザイン
+Corners		角
+Drop shadow		ドロップシャドウ
+Focus highlight		フォーカスの強調
+Title bar		タイトルバー
+Title strip		タイトル帯
+See-through		透過
+Frosted blur		すりガラスぼかし
+Reset every window to the default		すべてのウィンドウをデフォルトに戻す
+Buttons, menus and bars		ボタン・メニュー・バー
+Top bar		上部バー
+Docked bar		固定バー
+Floating glass bar		フローティングガラスバー
+Left toolbar		左ツールバー
+Right toolbar		右ツールバー
+Bottom toolbar		下ツールバー
+Window fade-in		ウィンドウのフェードイン
+Windows fade in		ウィンドウをフェードインする
+Fade-in time		フェードイン時間
+Interface tone		画面の色調
+Windows and panels		ウィンドウとパネル
+Menu bar and pie menu		メニューバーとパイメニュー
+Buttons and icons		ボタンとアイコン
+Text, chat and tooltips		文字・チャット・ツールチップ
+Inventory		インベントリ
+Map and world overlays		地図とワールドの重ね表示
+Script editor		スクリプトエディター
+Everything else		その他すべて
+Windows with their own look		独自の外観を持つウィンドウ
+Imported [NAME].		[NAME]をインポートしました。
+Theme exported.		テーマを書き出しました。
+The theme could not be exported.		テーマを書き出せませんでした。
+Built-in		内蔵
+Yours		自作
+No themes were found.		テーマが見つかりませんでした。
+Applied [NAME].		[NAME]を適用しました。
+Save as my theme		マイテーマとして保存
+All colours (for editing by hand)		すべての色（手動編集用）
+Import theme file		テーマファイルをインポート
+My theme		マイテーマ
+Export theme file		テーマファイルをエクスポート
+Click again to delete		もう一度クリックで削除
+Delete my theme		マイテーマを削除
+Delete [NAME]? Click again to confirm.		[NAME]を削除しますか？もう一度クリックして確定します。
+Deleted [NAME].		[NAME]を削除しました。
+The theme could not be deleted.		テーマを削除できませんでした。
+Colours, window design, chat colours and picture effects are all set there.		色、ウィンドウのデザイン、チャットの色、画面効果はすべてそこで設定します。
+Light theme		ライトテーマ
+Dark theme		ダークテーマ
+Hard edge		くっきり
+Apply		適用
+Applied. Closing now keeps this look.		適用しました。閉じてもこの外観は保たれます。
+Changes show at once. Closing without Apply puts the old look back.		変更はすぐに表示されます。適用せずに閉じると元の外観に戻ります。

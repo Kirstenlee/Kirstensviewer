@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview_anim"><button name="Inworld" label="Inworld afspelen" label_selected="Stop" tool_tip="Speel deze animatie af zodat anderen die kunnen zien" /><button name="Locally" label="Lokaal afspelen" label_selected="Stop" tool_tip="Speel deze animatie af zodat alleen jij die kunt zien" /><text name="adv_trigger">Geavanceerd</text><text name="desc txt">Beschrijving:</text><floater.string name="Title">Animatie: [NAME]</floater.string><text name="desc inworld">Anderen zien het</text><text name="desc local">Alleen jij ziet het</text><text name="AdvancedStats">
+Prioriteit: [PRIORITY]
+Duur: [DURATION]s
+Ease In: [EASE_IN]s
+Ease Out: [EASE_OUT]s
+Lus: [IS_LOOP]
+Gewrichten: [NUM_JOINTS]
+</text></floater>

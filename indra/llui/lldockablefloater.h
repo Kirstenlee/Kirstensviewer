@@ -125,7 +125,7 @@ private:
 
 protected:
     void setDockControl(LLDockControl* dockControl);
-    const LLUIImagePtr& getDockTongue(LLDockControl::DocAt dock_side = LLDockControl::TOP);
+    const DXUIImagePtr& getDockTongue(LLDockControl::DocAt dock_side = LLDockControl::TOP);
 
     // Checks if docking should be forced.
     // It may be useful e.g. if floater created in mouselook mode (see EXT-5609)
@@ -133,7 +133,7 @@ protected:
 
 private:
     std::unique_ptr<LLDockControl> mDockControl;
-    LLUIImagePtr mDockTongue;
+    DXUIImagePtr mDockTongue;
     static LLHandle<LLFloater> sInstanceHandle;
     /**
      * Provides possibility to define that dockable floaters can be docked

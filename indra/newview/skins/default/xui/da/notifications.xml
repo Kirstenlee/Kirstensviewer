@@ -229,9 +229,6 @@ Note: This will clear the cache.
 	<notification name="ChangeConnectionPort">
 		Port ændringer vil blive effektueret ved næste genstart af [APP_NAME].
 	</notification>
-	<notification name="ChangeSkin">
-		Den nye hud vil blive vist ved næste genstart af [APP_NAME].
-	</notification>
 	<notification name="ChangeLanguage">
 		Ændring af sprog vil først have effekt efter genstart af [APP_NAME].
 	</notification>
@@ -2016,10 +2013,9 @@ Saml land?
 '[LIST_NAME]' indeholder [MAP_SIZE] poster.
 
 Er du sikker på, at du vil slette denne liste?
-<form name="form"><button name="DeleteList" text="Slet" /><button name="Cancel" text="Annullér" /></form></notification><notification name="SaveUIHueProfileAs" label="Gem profil for UI-farvetone">Gem de aktuelle skydere for UI-farvetone som en farveprofil:<form name="form"><button name="OK" text="Ok" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RenameGesture" label="Omdøb bevægelse">Nyt navn til bevægelsen:<form name="form"><button name="OK" text="Ok" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RenameLandmark" label="Omdøb landemærke">Vælg et nyt navn til [NAME]<form name="form"><button name="OK" text="Ok" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RenameItem" label="Omdøb valgt genstand">
 Vælg et nyt navn til:
 [NAME]
-<form name="form"><button name="OK" text="Ok" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RemoveMultipleFromFriends">Vil du fjerne flere venner fra din venneliste?<usetemplate name="okcancelbuttons" yestext="Ok" notext="Annullér" /></notification><notification name="GodDeleteAllScriptedPublicObjectsByUser">
+<form name="form"><button name="OK" text="Ok" /><button name="Cancel" text="Annullér" /><button name="DeleteList" text="Slet" /></form></notification><notification name="RemoveMultipleFromFriends">Vil du fjerne flere venner fra din venneliste?<usetemplate name="okcancelbuttons" yestext="Ok" notext="Annullér" /></notification><notification name="GodDeleteAllScriptedPublicObjectsByUser">
 Er du sikker på, at du vil slette alle objekter med scripts, der ejes af
 ** [AVATAR_NAME] **
 på al andres land i denne region?
@@ -2920,4 +2916,7 @@ Din destination er sat på loginskærmen:
 Tryk på Log på, når du er klar.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Omdøb bevægelse">Nyt navn til bevægelsen:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RenameLandmark" label="Omdøb landemærke">Vælg et nyt navn til [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RenameItem" label="Omdøb valgte genstand">
+Vælg et nyt navn til:
+[NAME]
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annullér" /></form></notification></notifications>

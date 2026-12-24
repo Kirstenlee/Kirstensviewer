@@ -44,7 +44,6 @@
 #include "lltrans.h"
 #include "llstyle.h"
 
-#include "llglheaders.h"
 #include "llagent.h"
 #include "llavatariconctrl.h"
 #include "llinventorytype.h"
@@ -114,12 +113,12 @@ LLToastGroupNotifyPanel::LLToastGroupNotifyPanel(const LLNotificationPtr& notifi
     pMessageText->clear();
 
     LLStyle::Params style;
-    LLFontDX* subject_font = LLFontDX::getFontByName(getString("subject_font"));
+    DXFont* subject_font = DXFont::getFontByName(getString("subject_font"));
     if (subject_font)
         style.font = subject_font;
     pMessageText->appendText(subject, false, style);
 
-    LLFontDX* date_font = LLFontDX::getFontByName(getString("date_font"));
+    DXFont* date_font = DXFont::getFontByName(getString("date_font"));
     if (date_font)
         style.font = date_font;
     pMessageText->appendText(timeStr + "\n", true, style);
@@ -145,7 +144,7 @@ LLToastGroupNotifyPanel::LLToastGroupNotifyPanel(const LLNotificationPtr& notifi
         getChild<LLTextBox>("attachment")->setClickedCallback(boost::bind(
                 &LLToastGroupNotifyPanel::onClickAttachment, this));
 
-        LLUIImagePtr attachIconImg = LLInventoryIcon::getIcon(mInventoryOffer->mType,
+        DXUIImagePtr attachIconImg = LLInventoryIcon::getIcon(mInventoryOffer->mType,
                                                 LLInventoryType::IT_TEXTURE);
         pAttachIcon->setValue(attachIconImg->getName());
     }

@@ -108,7 +108,7 @@ LLButton* LLToastNotifyPanel::createButton(const LLSD& form_element, bool is_opt
         }
     }
 
-    const LLFontDX* font = LLFontDX::getFont(LLFontDescriptor(
+    const DXFont* font = DXFont::getFont(DXFontDescriptor(
         font_name, make_small_btn ? "Small" : "Medium", 0));
     p.name = name;
     p.label = text;
@@ -125,6 +125,9 @@ LLButton* LLToastNotifyPanel::createButton(const LLSD& form_element, bool is_opt
         p.image_color(LLUIColorTable::instance().getColor("ButtonCautionImageColor"));
         p.image_color_disabled(LLUIColorTable::instance().getColor("ButtonCautionImageColor"));
     }
+    // [S24] drawn buttons ignore the image tint, so they take the role instead
+    if (form_element.has("role")) { p.role(form_element["role"].asString()); }
+    else if (mIsCaution) { p.role(std::string("caution")); }
     // for the scriptdialog buttons we use fixed button size. This  is a limit!
     if (!mIsScriptDialog && font->getWidth(form_element["text"].asString()) > (mButtonWidth - 2 * HPAD))
     {
@@ -332,12 +335,12 @@ void LLToastNotifyPanel::init( LLRect rect, bool show_images )
     if (mIsCaution && !mIsTip)
     {
         mTextBox = getChild<LLTextBox>("caution_text_box");
-        mTextBox->setFont(LLFontDX::getFont(LLFontDescriptor(mIsScriptDialog ? sFontScript : sFontDefault, "Medium", LLFontDX::BOLD)));
+        mTextBox->setFont(DXFont::getFont(DXFontDescriptor(mIsScriptDialog ? sFontScript : sFontDefault, "Medium", DXFont::BOLD)));
     }
     else
     {
         mTextBox = getChild<LLTextEditor>("text_editor_box");
-        mTextBox->setFont(LLFontDX::getFont(LLFontDescriptor(mIsScriptDialog ? sFontScript : sFontDefault, "Medium", 0)));
+        mTextBox->setFont(DXFont::getFont(DXFontDescriptor(mIsScriptDialog ? sFontScript : sFontDefault, "Medium", 0)));
     }
 
     mTextBox->setMaxTextLength(LLToastPanel::MAX_TEXT_LENGTH);

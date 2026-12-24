@@ -66,6 +66,7 @@
 #include "bufferstream.h"
 #include "llcorehttputil.h"
 #include "llhttpretrypolicy.h"
+#include "llappviewer.h"
 
 LLTrace::CountStatHandle<F64> LLTextureFetch::sCacheHit("texture_cache_hit");
 LLTrace::CountStatHandle<F64> LLTextureFetch::sCacheAttempt("texture_cache_attempt");
@@ -572,7 +573,7 @@ private:
 	bool mNeedsAux;
 	bool mHaveAllData;
 	bool mInLocalCache;
-	bool mFromRamCache; // true if this fetch's LOAD_FROM_TEXTURE_CACHE/CACHE_POST was satisfied by KVRAMCache, not an actual disk read
+	std::atomic<bool> mFromRamCache; // [S24] read by the texture console without mWorkMutex; true if this fetch's LOAD_FROM_TEXTURE_CACHE/CACHE_POST was satisfied by KVRAMCache, not an actual disk read
 	bool mInCache;
 	bool                        mCanUseHTTP;
 	S32 mRetryAttempt;
@@ -3329,9 +3330,8 @@ bool LLTextureFetch::isFromRamCache(const LLUUID& id)
 	LLTextureFetchWorker* worker = getWorker(id);
 	if (worker)
 	{
-		worker->lockWorkMutex();                                        // +Mw
-		from_ram_cache = worker->mFromRamCache;
-		worker->unlockWorkMutex();                                      // -Mw
+		// [S24] no mWorkMutex: doWork holds it for a whole step and this is called from the console's draw
+		from_ram_cache = worker->mFromRamCache.load(std::memory_order_relaxed);
 	}
 
 	return from_ram_cache;
@@ -3429,24 +3429,7 @@ S32 LLTextureFetch::getLastRawImage(const LLUUID& id,
 	return decoded_discard;
 }
 
-void LLTextureFetch::dump()
-{
-	LL_INFOS(LOG_TXT) << "LLTextureFetch ACTIVE_HTTP:" << LL_ENDL;
-	for (queue_t::const_iterator iter(mHTTPTextureQueue.begin());
-		mHTTPTextureQueue.end() != iter;
-		++iter)
-	{
-        LL_INFOS(LOG_TXT) << " ID: " << (*iter) << LL_ENDL;
-	}
-
-    LL_INFOS(LOG_TXT) << "LLTextureFetch WAIT_HTTP_RESOURCE:" << LL_ENDL;
-	for (wait_http_res_queue_t::const_iterator iter(mHttpWaitResource.begin());
-		mHttpWaitResource.end() != iter;
-		++iter)
-	{
-        LL_INFOS(LOG_TXT) << " ID: " << (*iter) << LL_ENDL;
-	}
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 //////////////////////////////////////////////////////////////////////////////
 

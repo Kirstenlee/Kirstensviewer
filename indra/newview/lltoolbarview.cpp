@@ -590,7 +590,9 @@ void LLToolBarView::draw()
                                             || isToolDragged()));
     }
 
-    // Draw drop zones if drop of a tool is active
+    // [S24] the toolbar look goes under and over the skin's own buttons
+    kvtoolbar::drawUnder(this, mShowToolbars, isToolDragged());
+    // Draw drop zones if drop of a tool is active; after the tray, which would hide them
     if (isToolDragged())
     {
         static const LLUIColor drop_color = LLUIColorTable::instance().getColor( "ToolbarDropZoneColor" );
@@ -601,8 +603,6 @@ void LLToolBarView::draw()
         }
     }
 
-    // [S24] the toolbar look goes under and over the skin's own buttons
-    kvtoolbar::drawUnder(this, mShowToolbars, isToolDragged());
     LLUICtrl::draw();
     kvtoolbar::drawOver(this, mShowToolbars);
 }

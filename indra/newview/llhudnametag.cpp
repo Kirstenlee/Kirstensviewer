@@ -29,15 +29,14 @@
 
 #include "llhudnametag.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 #include "lltracerecording.h"
 
 #include "llagent.h"
 #include "llviewercontrol.h"
 #include "llcriticaldamp.h"
 #include "lldrawable.h"
-#include "llfontdx.h"
-#include "llglheaders.h"
+#include "DXFont.h"
 #include "llhudrender.h"
 #include "llui.h"
 #include "llviewercamera.h"
@@ -47,11 +46,10 @@
 #include "llviewerwindow.h"
 #include "llstatusbar.h"
 #include "llmenugl.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llvieweroctree.h"
-#include "llhlslshader.h"
-#include "llshadermgr.h"
+#include "DXShaderProgram.h"
+#include "DXShaderLibrary.h"
 #include "DXOcclusionQuery.h"
 #include <boost/tokenizer.hpp>
 
@@ -93,8 +91,8 @@ LLHUDNameTag::LLHUDNameTag(const U8 type)
 //  mScale(),
     mWidth(0.f),
     mHeight(0.f),
-    mFontp(LLFontDX::getFontSansSerifSmall()),
-    mBoldFontp(LLFontDX::getFontSansSerifBold()),
+    mFontp(DXFont::getFontSansSerifSmall()),
+    mBoldFontp(DXFont::getFontSansSerifBold()),
     mSoftScreenRect(),
     mPositionAgent(),
     mPositionOffset(),
@@ -253,7 +251,7 @@ void LLHUDNameTag::renderText()
     }
 
 
-        gDX.getTexUnit(0)->enable(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->enable(DXTexUnit::TT_TEXTURE);
 
     LLColor4 shadow_color(0.f, 0.f, 0.f, 1.f);
     F32 alpha_factor = 1.f;
@@ -321,7 +319,7 @@ void LLHUDNameTag::renderText()
     }
     DXDepthTest gls_depth(true, false, render_over_water ? DX_ALWAYS : DX_LEQUAL);
 
-    // LLUIImage::draw3D() (the background box below) draws against whatever
+    // DXUIImage::draw3D() (the background box below) draws against whatever
     // D3D11 viewport is currently bound with no reset of its own. HUD-attached
     // objects trigger a second renderGeomPostDeferred() pass that rebinds
     // render targets and resets the viewport to their own chrome-inclusive
@@ -351,7 +349,7 @@ void LLHUDNameTag::renderText()
             segment_iter != mLabelSegments.end(); ++segment_iter )
         {
             // Label segments use default font
-            const LLFontDX* fontp = (segment_iter->mStyle == LLFontDX::BOLD) ? mBoldFontp : mFontp;
+            const DXFont* fontp = (segment_iter->mStyle == DXFont::BOLD) ? mBoldFontp : mFontp;
             y_offset -= fontp->getLineHeight();
 
             F32 x_offset;
@@ -365,7 +363,7 @@ void LLHUDNameTag::renderText()
             }
 
             LLColor4 label_color(0.f, 0.f, 0.f, alpha_factor);
-            hud_render_text(segment_iter->getText(), render_position, *fontp, segment_iter->mStyle, LLFontDX::NO_SHADOW, x_offset, y_offset, label_color, false);
+            hud_render_text(segment_iter->getText(), render_position, *fontp, segment_iter->mStyle, DXFont::NO_SHADOW, x_offset, y_offset, label_color, false);
         }
     }
 
@@ -387,12 +385,12 @@ void LLHUDNameTag::renderText()
         for (std::vector<LLHUDTextSegment>::iterator segment_iter = mTextSegments.begin() + start_segment;
              segment_iter != mTextSegments.end(); ++segment_iter )
         {
-            const LLFontDX* fontp = segment_iter->mFont;
+            const DXFont* fontp = segment_iter->mFont;
             y_offset -= fontp->getLineHeight();
             y_offset -= LINE_PADDING;
 
             U8 style = segment_iter->mStyle;
-            LLFontDX::ShadowType shadow = LLFontDX::DROP_SHADOW;
+            DXFont::ShadowType shadow = DXFont::DROP_SHADOW;
 
             F32 x_offset;
             if (mTextAlignment== ALIGN_TEXT_CENTER)
@@ -437,7 +435,7 @@ void LLHUDNameTag::issueOcclusionQuery()
         return;
     }
 
-    LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
     if (!shader)
     {
         return;
@@ -452,8 +450,8 @@ void LLHUDNameTag::issueOcclusionQuery()
     // this is a presence/visibility probe, not a tight bounding volume the
     // way spatial-group occlusion culling uses its actual object bounds.
     static const F32 OCCLUSION_BOX_HALF_SIZE = 0.25f;
-    shader->uniform3fv(LLShaderMgr::BOX_CENTER, 1, mPositionAgent.mV);
-    shader->uniform3f(LLShaderMgr::BOX_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE);
+    shader->uniform3fv(DXShaderLibrary::BOX_CENTER, 1, mPositionAgent.mV);
+    shader->uniform3f(DXShaderLibrary::BOX_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE, OCCLUSION_BOX_HALF_SIZE);
 
     LLCamera* camera = LLViewerCamera::getInstance();
     LLVector4a center;
@@ -462,7 +460,7 @@ void LLHUDNameTag::issueOcclusionQuery()
 
     dx_get_occlusion_box_vb()->setBuffer();
     DXOcclusionQuery::beginQuery(mOcclusionQuery);
-    dx_get_occlusion_box_vb()->drawArrays(LLRender::TRIANGLES, offset, 18);
+    dx_get_occlusion_box_vb()->drawArrays(DXRender::TRIANGLES, offset, 18);
     DXOcclusionQuery::endQuery(mOcclusionQuery);
 
     mOcclusionQueryPending = true;
@@ -498,8 +496,8 @@ void LLHUDNameTag::clearString()
 
 void LLHUDNameTag::addLine(const std::string &text_utf8,
                         const LLColor4& color,
-                        const LLFontDX::StyleFlags style,
-                        const LLFontDX* font,
+                        const DXFont::StyleFlags style,
+                        const DXFont* font,
                         const bool use_ellipses,
                         F32 max_pixels)
 {
@@ -529,7 +527,7 @@ void LLHUDNameTag::addLine(const std::string &text_utf8,
                 // "QualityAssurance AssuresQuality1" will end up as "QualityAssurance AssuresQua..." because we are enforcing single line
                 do
                 {
-                    auto segment_length = font->maxDrawableChars(iter->substr(line_length).c_str(), max_pixels, static_cast<S32>(wline.length()), LLFontDX::ANYWHERE);
+                    auto segment_length = font->maxDrawableChars(iter->substr(line_length).c_str(), max_pixels, static_cast<S32>(wline.length()), DXFont::ANYWHERE);
                     if (segment_length + line_length < wline.length()) // since we only draw one string, line_length should be 0
                     {
                         // token does does not fit into signle line, need to draw "...".
@@ -537,7 +535,7 @@ void LLHUDNameTag::addLine(const std::string &text_utf8,
                         const LLWString dots_pad(utf8str_to_wstring(std::string("....")));
                         S32 elipses_width = (S32)font->getWidthF32(dots_pad.c_str());
                         // truncated string length
-                        segment_length = font->maxDrawableChars(iter->substr(line_length).c_str(), max_pixels - elipses_width, static_cast<S32>(wline.length()), LLFontDX::ANYWHERE);
+                        segment_length = font->maxDrawableChars(iter->substr(line_length).c_str(), max_pixels - elipses_width, static_cast<S32>(wline.length()), DXFont::ANYWHERE);
                         const LLWString dots(utf8str_to_wstring(std::string("...")));
                         LLHUDTextSegment segment(iter->substr(line_length, segment_length) + dots, style, color, font);
                         mTextSegments.push_back(segment);
@@ -558,7 +556,7 @@ void LLHUDNameTag::addLine(const std::string &text_utf8,
                 // "QualityAssurance AssuresQuality 1" will be split into two lines "QualityAssurance" and "AssuresQuality"
                 do
                 {
-                    S32 segment_length = font->maxDrawableChars(iter->substr(line_length).c_str(), max_pixels, static_cast<S32>(wline.length()), LLFontDX::WORD_BOUNDARY_IF_POSSIBLE);
+                    S32 segment_length = font->maxDrawableChars(iter->substr(line_length).c_str(), max_pixels, static_cast<S32>(wline.length()), DXFont::WORD_BOUNDARY_IF_POSSIBLE);
                     LLHUDTextSegment segment(iter->substr(line_length, segment_length), style, color, font);
                     mTextSegments.push_back(segment);
                     line_length += segment_length;
@@ -597,8 +595,8 @@ void LLHUDNameTag::addLabel(const std::string& label_utf8, F32 max_pixels)
             do
             {
                 S32 segment_length = mFontp->maxDrawableChars(iter->substr(line_length).c_str(),
-                    max_pixels, static_cast<S32>(wstr.length()), LLFontDX::WORD_BOUNDARY_IF_POSSIBLE);
-                LLHUDTextSegment segment(iter->substr(line_length, segment_length), LLFontDX::NORMAL, mColor, mFontp);
+                    max_pixels, static_cast<S32>(wstr.length()), DXFont::WORD_BOUNDARY_IF_POSSIBLE);
+                LLHUDTextSegment segment(iter->substr(line_length, segment_length), DXFont::NORMAL, mColor, mFontp);
                 mLabelSegments.push_back(segment);
                 line_length += segment_length;
             }
@@ -613,7 +611,7 @@ void LLHUDNameTag::setZCompare(const bool zcompare)
     mZCompare = zcompare;
 }
 
-void LLHUDNameTag::setFont(const LLFontDX* font)
+void LLHUDNameTag::setFont(const DXFont* font)
 {
     mFontp = font;
 }
@@ -750,7 +748,7 @@ LLVector2 LLHUDNameTag::updateScreenPos(LLVector2 &offset)
     {
         screen_center.mV[VY] = llclamp((F32)screen_pos_vec.mV[VY],
             (F32)bottom,
-            (F32)world_rect.mTop - mHeight - (F32)MENU_BAR_HEIGHT);
+            (F32)(world_rect.mTop - gViewerWindow->getWorldTopInsetScaled()) - mHeight - (F32)MENU_BAR_HEIGHT);
         mSoftScreenRect.setLeftTopAndSize(screen_center.mV[VX] - (mWidth + BUFFER_SIZE) * 0.5f,
             screen_center.mV[VY] + (mHeight + BUFFER_SIZE), mWidth + BUFFER_SIZE, mHeight + BUFFER_SIZE);
     }
@@ -758,7 +756,7 @@ LLVector2 LLHUDNameTag::updateScreenPos(LLVector2 &offset)
     {
         screen_center.mV[VY] = llclamp((F32)screen_pos_vec.mV[VY],
             (F32)bottom + mHeight * 0.5f,
-            (F32)world_rect.mTop - mHeight * 0.5f - (F32)MENU_BAR_HEIGHT);
+            (F32)(world_rect.mTop - gViewerWindow->getWorldTopInsetScaled()) - mHeight * 0.5f - (F32)MENU_BAR_HEIGHT);
         mSoftScreenRect.setCenterAndSize(screen_center.mV[VX], screen_center.mV[VY], mWidth + BUFFER_SIZE, mHeight + BUFFER_SIZE);
     }
 
@@ -781,7 +779,7 @@ void LLHUDNameTag::updateSize()
     std::vector<LLHUDTextSegment>::iterator iter = mTextSegments.begin() + start_segment;
     while (iter != mTextSegments.end())
     {
-        const LLFontDX* fontp = iter->mFont;
+        const DXFont* fontp = iter->mFont;
         height += fontp->getLineHeight();
         height += LINE_PADDING;
         width = llmax(width, llmin(iter->getWidth(fontp), NAMETAG_MAX_WIDTH));
@@ -1044,9 +1042,9 @@ void LLHUDNameTag::reshape()
 
 //============================================================================
 
-F32 LLHUDNameTag::LLHUDTextSegment::getWidth(const LLFontDX* font)
+F32 LLHUDNameTag::LLHUDTextSegment::getWidth(const DXFont* font)
 {
-    std::map<const LLFontDX*, F32>::iterator iter = mFontWidthMap.find(font);
+    std::map<const DXFont*, F32>::iterator iter = mFontWidthMap.find(font);
     if (iter != mFontWidthMap.end())
     {
         return iter->second;

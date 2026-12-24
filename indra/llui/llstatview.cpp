@@ -30,8 +30,7 @@
 
 #include "llerror.h"
 #include "llstatbar.h"
-#include "llfontdx.h"
-#include "llgl.h"
+#include "DXFont.h"
 #include "llui.h"
 
 #include "llstatbar.h"

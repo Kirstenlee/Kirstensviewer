@@ -54,9 +54,6 @@ public:
     /*virtual*/ bool setSizeImpl(LLCoordScreen size) override {return false;}
     /*virtual*/ bool setSizeImpl(LLCoordWindow size) override {return false;}
     /*virtual*/ bool switchContext(bool fullscreen, const LLCoordScreen &size, bool enable_vsync, const LLCoordScreen * const posp = NULL) override {return false;}
-    void* createSharedContext() override  { return nullptr; }
-    void makeContextCurrent(void*) override  {}
-    void destroySharedContext(void*) override  {}
     /*virtual*/ void toggleVSync(bool enable_vsync) override { }
     /*virtual*/ bool setCursorPosition(LLCoordWindow position) override {return false;}
     /*virtual*/ bool getCursorPosition(LLCoordWindow *position) override {return false;}

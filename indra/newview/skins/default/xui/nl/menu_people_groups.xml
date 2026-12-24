@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_group_plus"><menu_item_call name="Call" label="Spraakoproep" /><menu_item_call name="Activate" label="Activeren" /><menu_item_call name="View Info" label="Info bekijken" /><menu_item_call name="Chat" label="Chat" /><menu_item_call name="Leave" label="Verlaten" /></toggleable_menu>

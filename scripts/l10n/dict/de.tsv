@@ -3251,3 +3251,338 @@ No reply from the server. Check your groups first.		Keine Antwort vom Server. Pr
 RESIDENTS IN WORLD		EINWOHNER INWORLD
 L$ PER US$		L$ PRO US$
 SIGN-UPS		ANMELDUNGEN
+Sky 2		Himmel 2
+Sky 3		Himmel 3
+Sky 4		Himmel 4
+Sun height		Sonnenhöhe
+Sun direction		Sonnenrichtung
+Moon height		Mondhöhe
+Moon direction		Mondrichtung
+HDR ambiance		HDR-Umgebungslicht
+Haze horizon		Dunsthorizont
+Haze density		Dunstdichte
+Moisture		Feuchtigkeit
+Droplet radius		Tropfenradius
+Ice level		Eisanteil
+Density multiplier		Dichtefaktor
+Distance multiplier		Distanzfaktor
+Max altitude		Maximale Höhe
+Coverage		Bedeckung
+Variance		Varianz
+Scroll X		Scrollen X
+Scroll Y		Scrollen Y
+Density X		Dichte X
+Density Y		Dichte Y
+Density depth		Dichtetiefe
+Detail X		Detail X
+Detail Y		Detail Y
+Detail depth		Detailtiefe
+Sun size		Sonnengröße
+Moon size		Mondgröße
+Moon brightness		Mondhelligkeit
+Glow size		Glühgröße
+Glow focus		Glühfokus
+Fog density		Nebeldichte
+Underwater modifier		Unterwasserfaktor
+Large waves X		Große Wellen X
+Large waves Y		Große Wellen Y
+Small waves X		Kleine Wellen X
+Small waves Y		Kleine Wellen Y
+Wavelet scale X		Wavelet-Skala X
+Wavelet scale Y		Wavelet-Skala Y
+Wavelet scale Z		Wavelet-Skala Z
+Fresnel scale		Fresnel-Skala
+Fresnel offset		Fresnel-Versatz
+Refraction above		Brechung oben
+Refraction below		Brechung unten
+Blur		Unschärfe
+What you see now		Was Sie jetzt sehen
+That item could not be loaded.		Dieses Objekt konnte nicht geladen werden.
+That file is not an environment, or it is damaged.		Diese Datei ist keine Umgebung oder ist beschädigt.
+That file could not be converted.		Diese Datei konnte nicht konvertiert werden.
+Move [NAME] to the trash?		[NAME] in den Papierkorb verschieben?
+Remove [NAME] from your files?		[NAME] aus Ihren Dateien entfernen?
+Exported.		Exportiert.
+The file could not be written.		Die Datei konnte nicht geschrieben werden.
+New sky		Neuer Himmel
+New water		Neues Wasser
+New day cycle		Neuer Tageszyklus
+[NAME] is now your lighting.		[NAME] ist jetzt Ihre Beleuchtung.
+Saved [NAME].		[NAME] gespeichert.
+My lighting		Meine Beleuchtung
+The item could not be saved.		Das Objekt konnte nicht gespeichert werden.
+The parcel could not be identified.		Die Parzelle konnte nicht ermittelt werden.
+the whole region		die gesamte Region
+the parcel it came from		die Ursprungsparzelle
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		[NAME] auf [WHERE] anwenden? Sie werden außerdem wieder zur gemeinsamen Umgebung gewechselt.
+Sent to the land.		An das Land gesendet.
+That track is full.		Diese Spur ist voll.
+Water and ground need at least one frame.		Wasser und Boden brauchen mindestens einen Keyframe.
+That track is empty.		Diese Spur ist leer.
+Track copied.		Spur kopiert.
+Water goes on the water track, skies on the others.		Wasser gehört auf die Wasserspur, Himmel auf die anderen.
+This day cycle cannot be changed.		Dieser Tageszyklus kann nicht geändert werden.
+Drag a sky, water or day onto a track.		Ziehen Sie Himmel, Wasser oder Tag auf eine Spur.
+That file could not be read.		Diese Datei konnte nicht gelesen werden.
+Only items you may copy and pass on can go into a day cycle here.		Nur Objekte, die Sie kopieren und weitergeben dürfen, können hier in einen Tageszyklus.
+ENVIRONMENT		UMGEBUNG
+QUICK		SCHNELL
+KEEP AFTER RELOG		NACH NEULOGIN BEHALTEN
+A restriction is stopping environment changes.		Eine Beschränkung verhindert Umgebungsänderungen.
+PRESETS		PRESETS
+FILES		DATEIEN
+SKY		HIMMEL
+HIDE LIBRARY		BIBLIOTHEK AUS
+MADE BY ME		VON MIR
+IMPORT		IMPORTIEREN
+EXPORT		EXPORTIEREN
+RENAME		UMBENENNEN
+between frames		zwischen Keyframes
+unsaved		ungespeichert
+BEACON		MARKIERUNG
+Sun position		Sonnenposition
+Moon position		Mondposition
+ADD FRAME		KEYFRAME +
+DELETE FRAME		KEYFRAME LÖSCHEN
+CLEAR		LEEREN
+Sunlight		Sonnenlicht
+Cloud		Wolken
+Fog colour		Nebelfarbe
+LIGHT		LICHT
+ATMOSPHERE		ATMOSPHÄRE
+CLOUDS		WOLKEN
+SUN & MOON		SONNE & MOND
+Blue horizon		Blauer Horizont
+Blue density		Blaudichte
+Cloud colour		Wolkenfarbe
+Cloud image		Wolkenbild
+Sun image		Sonnenbild
+Moon image		Mondbild
+FOG		NEBEL
+WAVES		WELLEN
+SURFACE		OBERFLÄCHE
+Normal map		Normal-Map
+BACK TO SHARED		ZURÜCK ZUR GEMEINSAMEN
+COMPARE		VERGLEICHEN
+APPLY TO		ANWENDEN AUF
+ME		MICH
+PARCEL		PARZELLE
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		Sie dürfen dies nicht kopieren, daher kann es nicht gespeichert werden. Beginnen Sie mit einem eigenen, um Änderungen zu behalten.
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		Keyframe zum Bearbeiten anklicken. Himmel, Wasser oder Tag aus der Bibliothek auf eine Spur ziehen.
+Previewing only. Nothing is applied until you say so.		Nur Vorschau. Nichts wird angewendet, bis Sie es sagen.
+This is your own lighting now.		Dies ist jetzt Ihre eigene Beleuchtung.
+Nothing changes until you touch a control.		Nichts ändert sich, bis Sie einen Regler berühren.
+Save or revert first: Quick mode works on what you see.		Erst speichern oder zurücksetzen: Der Schnellmodus arbeitet mit dem, was Sie sehen.
+Save or revert first.		Erst speichern oder zurücksetzen.
+Pill		Pille
+Soft		Weich
+Classic		Klassisch
+S24 Glass		S24 Glas
+Starship		Raumschiff
+Cyber		Cyber
+Living centre		Lebendige Mitte
+Clusters		Gruppen
+Button style		Button-Stil
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		Die Form normaler Buttons, eingefärbt durch das S24-Thema. Klassisch behält das Aussehen des Skins.
+Right-click menu		Rechtsklickmenü
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		Ringe aus Segmenten um den Mauszeiger in drei Varianten, oder die klassische Liste. Bei offenem Ring tippen, um eine Aktion zu finden.
+Menu transparency		Menütransparenz
+Higher values show more of the world through ring and list menus.		Höhere Werte zeigen mehr von der Welt durch Ring- und Listenmenüs.
+Top of screen		Oberer Bildschirmrand
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		Menüs und Bedienelemente als schwebende Inseln mit der Welt dahinter und dem Standort auf einer Pille, oder die klassische feste Leiste. Eine angedockte Navigationsleiste bringt die klassische Leiste zurück.
+512 px and up		Ab 512 px
+1024 px and up		Ab 1024 px
+2048 px and up		Ab 2048 px
+Click through transparent areas		Durch transparente Bereiche klicken
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		Klicks, Hover und Hinsetzen gehen durch die durchsichtigen Teile einer Textur zu dem, was dahinter liegt. Standardmäßig an.
+Automatic alpha masks		Automatische Alphamasken
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		Zeichnet ausgeschnittene Texturen wie Laub und Zäune mit harten Kanten, was besser sortiert als Blending. Rigged Mesh ist nie betroffen. Standardmäßig an.
+Masks on HUDs and fullbright		Masken auf HUDs und Fullbright
+The same automatic masking for HUD attachments and fullbright faces. On by default.		Dieselbe automatische Maskierung für HUD-Anhänge und Fullbright-Flächen. Standardmäßig an.
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		Wie weit hinter einer Oberfläche ein Strahl enden und noch als Treffer zählen darf. Höher schließt Lücken, kann aber Kanten verschmieren; 0 akzeptiert nur exakte Schnitte.
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Reflexionen erreichen bei diesem Glanz volle Stärke (nie unter 0.70) und blenden über die 0.15 Glanz darunter aus. Niedriger = mehr Oberflächen erhalten echte Screen-Space-Reflexionen, zieht aber weit mehr gewöhnliche (nicht spiegelnde) Geometrie hinein und kostet mehr GPU-Zeit. Unabhängig vom Gate der Reflexionssonden im Reiter Materialien, das Sonden betrifft, nicht SSR.
+Skips reflection rays that start closer to the camera than this distance, in metres.		Überspringt Reflexionsstrahlen, die näher an der Kamera beginnen als dieser Abstand in Metern.
+SSR Reach		SSR-Reichweite
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		Wie weit ein Reflexionsstrahl reichen kann, in Metern. Darüber hinaus erscheint stattdessen die Reflexionssonde.
+SSR Reach Fade		SSR-Reichweiten-Fade
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		Wie abrupt eine Reflexion nahe der Reichweitengrenze ausblendet. Höher hält sie länger fest und lässt sie dann schneller abfallen.
+SSR Thickness		SSR-Dicke
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		Wie sehr eine gestreckte oder schräge Oberfläche noch als Treffer zählen darf. Höher schließt Lücken auf schrägen Flächen; zu hoch verschmiert Kanten.
+SSR Roughness Blur		SSR-Rauheitsunschärfe
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		Wie stark raue Oberflächen ihre Reflexion verwischen. 0 hält jede Reflexion scharf.
+SSR Edge Hold		SSR-Randhalt
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		Höher hält Reflexionen näher am Bildschirmrand kräftig; niedriger blendet sie früher aus.
+SSR Grazing Hold		SSR-Streifwinkelhalt
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		Höher hält Reflexionen bei flachen Blickwinkeln kräftig; niedriger blendet sie früher aus.
+SSR March Blend		SSR-March-Blende
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		March-Schritt, ab dem Reflexionstreffer auszublenden beginnen. Frühere Treffer bleiben voll; spätere verblassen. 128 blendet nie aus.
+SSR March Softness		SSR-March-Weichheit
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		Breite der Blende um den Schritt der SSR-March-Blende, in March-Schritten. 0 ist ein harter Schnitt; höher ist ein allmählicher Übergang.
+SSR Dissolve Start		SSR-Auflösen-Start
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		March-Schritt, an dem das Auflösen mit der Distanz beginnt. Davor bleiben Reflexionen scharf und exakt.
+SSR Dissolve Range		SSR-Auflösen-Bereich
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		Anzahl der March-Schritte, über die das Auflösen nach seinem Start von null auf volle Stärke ansteigt. Größer ist allmählicher.
+SSR Dissolve Gap Fill		SSR-Auflösen-Lückenfüllung
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		Wie viel weiter hinter dem Strahl eine glatt durchgehende Fläche noch akzeptiert wird, während das Auflösen zunimmt, sodass sich Lücken auf ebenen und streifend gesehenen Flächen schließen. 0 ist aus.
+SSR Dissolve Blur		SSR-Auflösen-Unschärfe
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		Wie viel unschärfer ferne Reflexionen werden, während das Auflösen zunimmt, sodass das Verbliebene als sanfte Andeutung der Form wirkt. 0 ist aus.
+SSR Neighbour Fill		SSR-Nachbarfüllung
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		Wenn ein Reflexionsstrahl nach dem Passieren hinter einer ebenen Fläche verfehlt, wird ein Nachbarpixel auf dieser Fläche, so viele Pixel entfernt, gefragt, was er trifft, und der Strahl erneut versucht. Füllt Streifenlücken; 0 ist aus.
+SSR Brightness		SSR-Helligkeit
+Brightness boost on screen-space reflection hits.		Helligkeitsanhebung für Treffer von Screen-Space-Reflexionen.
+SSR Saturation		SSR-Sättigung
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		Farbsättigung der Reflexionstreffer. 1 lässt die Farbe vor der Helligkeitsanhebung unverändert.
+SSR Highlight Pop		SSR-Glanzlichter
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		Zusätzliche Anhebung für helle Lichtquellen (Lampen, Bildschirme, Fenster) in Reflexionen.
+Grass Height Offset (m)		Grashöhen-Versatz (m)
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		Hebt oder senkt alles Gras relativ zum Boden. Ein kleiner negativer Wert schließt die Lücke unter den Halmen. Nur Sie sehen die Änderung.
+Decode textures on the GPU		Texturen auf der GPU dekodieren
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		EXPERIMENTELL: dekodiert JPEG-2000-Texturen ab 512x512 auf der GPU (OpenCL) statt auf der CPU, was beim Laden von Texturen CPU-Kerne entlastet. Fällt bei jedem Problem auf die CPU zurück. Wirkt sofort.
+Smallest texture on the GPU		Kleinste Textur auf der GPU
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		Texturen mit mindestens dieser Größe (Breite x Höhe) werden auf der GPU dekodiert; kleinere bleiben auf der CPU, wo sie ebenso schnell sind. 1024 ist der Ausgleichspunkt.
+GPU decodes at once		Gleichzeitige GPU-Dekodierungen
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		Wie viele Texturen die GPU gleichzeitig dekodiert. Jede große Textur, die bei voller GPU ankommt, wird auf der CPU dekodiert; eine niedrigere Zahl belastet also eher die CPU, eine höhere die GPU. 2 hält die GPU beschäftigt.
+Picking		Objektauswahl
+Automatic Masking		Automatische Maskierung
+Reach and Shape		Reichweite und Form
+Grass		Gras
+GPU Texture Decode		GPU-Texturdekodierung
+NOW PLAYING		JETZT LÄUFT
+parcel		Parzelle
+in use		in Benutzung
+avatar		Avatar
+outside		außerhalb
+this parcel		diese Parzelle
+Start		Starten
+Play		Abspielen
+NEARBY MEDIA		MEDIEN IN DER NÄHE
+Stop all		Alle stoppen
+Start all		Alle starten
+Less		Weniger
+This parcel		Diese Parzelle
+Outside		Außerhalb
+No media nearby		Keine Medien in der Nähe
+Sound and media preferences		Sound- und Medieneinstellungen
+CAMERA VIEWS		KAMERAANSICHTEN
+GRAPHICS PRESETS		GRAFIK-PRESETS
+Click to mute or unmute		Zum Stumm- oder Lautschalten klicken
+off		aus
+VOLUME		LAUTSTÄRKE
+Master		Gesamt
+Gesture sounds		Gestengeräusche
+Click a name to mute it.		Zum Stummschalten auf einen Namen klicken.
+Glass Slate		Glasplatte
+Cut Deck		Schnittdeck
+Frameless		Rahmenlos
+As the design has it		Wie im Design
+Square		Eckig
+Rounded		Abgerundet
+Chamfer		Abgeschrägt
+Hairline		Haarlinie
+Gradient		Verlauf
+Top line		Obere Linie
+Outline		Umriss
+Glow		Leuchten
+Line and shadow		Linie und Schatten
+Separate		Getrennt
+Merged		Verschmolzen
+Strip		Streifen
+Plain		Schlicht
+Follow opacity settings		Deckkraft-Einstellungen folgen
+Solid		Deckend
+Light glass		Leichtes Glas
+Clear glass		Klarglas
+A ready-made look: colours, window shapes and effects together.		Ein fertiger Look: Farben, Fensterformen und Effekte zusammen.
+Open Theme Studio		Themenstudio öffnen
+Hue		Farbton
+Lightness		Helligkeit
+Themes		Themen
+All colours		Alle Farben
+Shape		Form
+Changes show at once. Closing without Keep puts the old look back.		Änderungen sind sofort sichtbar. Schließen ohne „Behalten“ stellt das alte Aussehen wieder her.
+Keep		Behalten
+Text		Text
+Dim text		Gedimmter Text
+Muted text		Dezenter Text
+Warning		Warnung
+Error		Fehler
+Text on accent		Text auf Akzent
+Faint washes		Zarte Tönungen
+Dark		Dunkel
+Base colours		Grundfarben
+Text and signal colours		Text- und Signalfarben
+The accents are following Windows.		Die Akzente folgen Windows.
+The ground is adjusted so that text stays readable.		Der Untergrund wird angepasst, damit Text lesbar bleibt.
+Sample window		Beispielfenster
+Ordinary text		Normaler Text
+Dim text, for details		Gedimmter Text, für Details
+Muted text, for hints		Dezenter Text, für Hinweise
+A highlighted row		Eine hervorgehobene Zeile
+Effect		Effekt
+The skin's accent colour.		Die Akzentfarbe des Skins.
+Many names follow this one, so a change here spreads widely.		Viele Namen folgen diesem, daher wirkt sich eine Änderung hier weit aus.
+Follows		Folgt
+Set by this theme		Von diesem Thema festgelegt
+Not set by this theme		Nicht von diesem Thema festgelegt
+Flash		Blinken
+Followed by [COUNT]		Gefolgt von [COUNT]
+Chat colours		Chatfarben
+Elements		Elemente
+[COUNT] colours		[COUNT] Farben
+Every window follows the theme.		Alle Fenster folgen dem Thema.
+Frame and colour		Rahmen und Farbe
+Frame		Rahmen
+Colour		Farbe
+Window design		Fensterdesign
+Corners		Ecken
+Drop shadow		Schlagschatten
+Focus highlight		Fokushervorhebung
+Title bar		Titelleiste
+Title strip		Titelstreifen
+See-through		Durchsicht
+Frosted blur		Milchglas-Unschärfe
+Reset every window to the default		Alle Fenster auf Standard zurücksetzen
+Buttons, menus and bars		Buttons, Menüs und Leisten
+Top bar		Obere Leiste
+Docked bar		Angedockte Leiste
+Floating glass bar		Schwebende Glasleiste
+Left toolbar		Linke Werkzeugleiste
+Right toolbar		Rechte Werkzeugleiste
+Bottom toolbar		Untere Werkzeugleiste
+Window fade-in		Fenster-Einblendung
+Windows fade in		Fenster blenden ein
+Fade-in time		Einblendzeit
+Interface tone		Ton der Oberfläche
+Windows and panels		Fenster und Panels
+Menu bar and pie menu		Menüleiste und Tortenmenü
+Buttons and icons		Buttons und Symbole
+Text, chat and tooltips		Text, Chat und Tooltips
+Inventory		Inventar
+Map and world overlays		Karten- und Welt-Overlays
+Script editor		Skripteditor
+Everything else		Alles andere
+Windows with their own look		Fenster mit eigenem Aussehen
+Imported [NAME].		[NAME] importiert.
+Theme exported.		Thema exportiert.
+The theme could not be exported.		Das Thema konnte nicht exportiert werden.
+Built-in		Integriert
+Yours		Eigene
+No themes were found.		Keine Themen gefunden.
+Applied [NAME].		[NAME] angewendet.
+Save as my theme		Als mein Thema speichern
+All colours (for editing by hand)		Alle Farben (zum Bearbeiten von Hand)
+Import theme file		Themendatei importieren
+My theme		Mein Thema
+Export theme file		Themendatei exportieren
+Click again to delete		Zum Löschen erneut klicken
+Delete my theme		Mein Thema löschen
+Delete [NAME]? Click again to confirm.		[NAME] löschen? Zum Bestätigen erneut klicken.
+Deleted [NAME].		[NAME] gelöscht.
+The theme could not be deleted.		Das Thema konnte nicht gelöscht werden.
+Colours, window design, chat colours and picture effects are all set there.		Farben, Fensterdesign, Chatfarben und Bildeffekte werden alle dort eingestellt.
+Light theme		Helles Design
+Dark theme		Dunkles Design
+Hard edge		Harte Kante
+Apply		Anwenden
+Applied. Closing now keeps this look.		Angewendet. Dieses Aussehen bleibt jetzt beim Schließen erhalten.
+Changes show at once. Closing without Apply puts the old look back.		Änderungen sind sofort sichtbar. Schließen ohne Anwenden stellt das alte Aussehen wieder her.

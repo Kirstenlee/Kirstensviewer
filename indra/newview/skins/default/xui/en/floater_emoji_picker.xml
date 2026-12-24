@@ -45,7 +45,7 @@
       follows="bottom|left"
       background_visible="true"
       background_opaque="true"
-      bg_opaque_color="Black_50"
+      bg_opaque_color="UiBackdropSoft"
       tab_stop="false"
       bottom="0"
       height="2"

@@ -31,9 +31,6 @@
 #include "lluicolortable.h"
 #include "llviewercontrol.h"
 #include "v3color.h"
-#include "lldir.h"
-#include "llfile.h"
-#include "llsdserialize.h"
 
 #include <algorithm>
 #include <cmath>
@@ -75,22 +72,6 @@ namespace
         { CAT_MAP,       "RenderUIHueShiftMap" },
         { CAT_SCRIPT,    "RenderUIHueShiftScript" },
         { CAT_MISC,      "RenderUIHueShiftMisc" },
-    };
-
-    // S24: the global effect toggles (llui/llui.cpp's bindUIEffectsShader()) - not per-category
-    // hue values, so kept as a separate list, but a saved color profile needs to capture these
-    // too or it wouldn't reproduce the look the user actually had on screen when they saved it.
-    const char* kGlobalEffectSettings[] = {
-        "RenderUIContrast",
-        "RenderUIGrayscale",
-        "RenderUIShine",
-    };
-
-    // [S24] the theme, saved with a profile. A profile from before the theme has none of these: loading it turns the
-    // theme off, which gives back exactly the look it was saved with.
-    const char* kThemeSettings[] = {
-        "KVThemePreset", "KVThemeAccent", "KVThemeSecond", "KVThemeGround", "KVThemeMatchDesktop",
-        "KVThemeEffect", "KVThemeSpeed", "KVThemeStrength", "KVThemeEffectGround", "KVThemeClassic", "KVThemeClassicStrength",
     };
 
     // S24: snapshot of every UI color's ORIGINAL (skin-authored, resolved) value, captured once at
@@ -252,84 +233,6 @@ namespace
             }
         }
     }
-
-    std::string profilesFilePath()
-    {
-        return gDirUtilp->getExpandedFilename(LL_PATH_USER_SETTINGS, "ui_hue_profiles.xml");
-    }
-
-    // S24: on first run (no per-user profile file yet), seed it from the shipped app_settings
-    // copy that ships with the client - the same "copy a shipped file into the user's dir on
-    // first run" convention LLPresetsManager already uses for water presets (see its
-    // PRESETS_WATER branch, newview/llpresetsmanager.cpp), just for one combined file instead of
-    // one-file-per-preset. Never overwrites an existing user file, so a returning user's own
-    // saved/edited profiles are always left alone.
-    void seedDefaultProfilesIfMissing()
-    {
-        std::string user_path = profilesFilePath();
-        if (LLFile::isfile(user_path))
-        {
-            return;
-        }
-
-        std::string shipped_path = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "ui_hue_profiles.xml");
-        if (LLFile::isfile(shipped_path))
-        {
-            LLFile::copy(shipped_path, user_path);
-        }
-    }
-
-    LLSD loadProfilesFile();
-    bool writeProfilesFile(const LLSD& data);
-
-    // [S24] the ready-made hue profiles were tuned for the old way of recolouring and no longer match anything. One
-    // saved again since the theme arrived carries theme settings, and is the user's own: it stays.
-    void removeOutdatedProfiles()
-    {
-        LLSD data = loadProfilesFile();
-        bool changed = false;
-        for (const char* name : { "CyberDeck ( Midnight Base )", "Malachite", "Royale ( LindenX Base )", "S19 Classic",
-                                  "Stealth ( Universal )", "Vista Pro" })
-        {
-            if (data.has(name) && !data[name].has("KVThemePreset"))
-            {
-                data.erase(name);
-                changed = true;
-            }
-        }
-        if (changed)
-        {
-            writeProfilesFile(data);
-        }
-    }
-
-    // S24: returns an empty (undefined) LLSD map if the file doesn't exist yet - same "missing
-    // file is not an error" convention as LLSpellChecker's user-dictionary loader.
-    LLSD loadProfilesFile()
-    {
-        LLSD data;
-        llifstream file(profilesFilePath().c_str(), std::ios::binary);
-        if (file.is_open())
-        {
-            LLSDSerialize::fromXMLDocument(data, file);
-        }
-        if (!data.isMap())
-        {
-            data = LLSD::emptyMap();
-        }
-        return data;
-    }
-
-    bool writeProfilesFile(const LLSD& data)
-    {
-        llofstream file(profilesFilePath().c_str(), std::ios::trunc);
-        if (!file.is_open())
-        {
-            return false;
-        }
-        LLSDSerialize::toPrettyXML(data, file);
-        return true;
-    }
 } // namespace
 
 void setTheme(const Tint& tint)
@@ -355,6 +258,19 @@ void setTheme(const Tint& tint)
             applyColor(name, orig, cat, turns[cat]);
         }
     }
+}
+
+void retint(const std::string& name)
+{
+    const auto found = sOriginalColors.find(name);
+    if (found == sOriginalColors.end() || !LLUIColorTable::instance().isDefault(name)) { return; }
+    const Category cat = categorize(name);
+    F32 turns = 0.f;
+    for (const auto& cs : kCategorySettings)
+    {
+        if (cs.cat == cat) { turns = gSavedSettings.getF32(cs.setting_name) / 360.0f; }
+    }
+    if (turns != 0.f || (sTint.amount > 0.f && followsTheme(name, cat))) { applyColor(name, found->second, cat, turns); }
 }
 
 bool originalColor(const std::string& name, LLColor4& color)
@@ -388,18 +304,6 @@ void init()
     if (sInitialized)
     {
         return;
-    }
-
-    // S24 : user color overrides belong to the skin they were made under. After a skin change they
-    // would otherwise carry the previous skin's highlight and emphasis colors onto the new one
-    // (the saved hue shift writes them into colors.xml), so they are put back to the new skin's values.
-    {
-        const std::string skin = gSavedSettings.getString("SkinCurrent");
-        if (gSavedSettings.getString("UIColorsSkin") != skin)
-        {
-            LLUIColorTable::instance().resetAllToSkinDefaults();
-            gSavedSettings.setString("UIColorsSkin", skin);
-        }
     }
 
     sOriginalColors.clear();
@@ -440,112 +344,6 @@ void init()
         }
     }
 
-    seedDefaultProfilesIfMissing();
-    removeOutdatedProfiles();
-}
-
-std::vector<std::string> getProfileNames()
-{
-    std::vector<std::string> names;
-    LLSD data = loadProfilesFile();
-    for (LLSD::map_const_iterator it = data.beginMap(); it != data.endMap(); ++it)
-    {
-        names.push_back(it->first);
-    }
-    std::sort(names.begin(), names.end());
-    return names;
-}
-
-bool saveProfile(const std::string& name)
-{
-    if (name.empty())
-    {
-        return false;
-    }
-
-    LLSD profile;
-    for (const auto& cs : kCategorySettings)
-    {
-        profile[cs.setting_name] = gSavedSettings.getF32(cs.setting_name);
-    }
-    for (const char* setting_name : kGlobalEffectSettings)
-    {
-        LLControlVariable* control = gSavedSettings.getControl(setting_name);
-        if (control)
-        {
-            // S24: getValue() (not getF32()) so this stays correct regardless of the control's
-            // real type (RenderUIGrayscale is a Boolean, not F32).
-            profile[setting_name] = control->getValue();
-        }
-    }
-
-    for (const char* setting_name : kThemeSettings)
-    {
-        if (LLControlVariable* control = gSavedSettings.getControl(setting_name))
-        {
-            profile[setting_name] = control->getValue();
-        }
-    }
-
-    LLSD data = loadProfilesFile();
-    data[name] = profile;
-    return writeProfilesFile(data);
-}
-
-bool loadProfile(const std::string& name)
-{
-    LLSD data = loadProfilesFile();
-    LLSD profile = data[name];
-    if (!profile.isMap())
-    {
-        return false;
-    }
-
-    for (const auto& cs : kCategorySettings)
-    {
-        if (profile.has(cs.setting_name))
-        {
-            gSavedSettings.setF32(cs.setting_name, (F32)profile[cs.setting_name].asReal());
-        }
-    }
-    for (const char* setting_name : kGlobalEffectSettings)
-    {
-        if (profile.has(setting_name))
-        {
-            LLControlVariable* control = gSavedSettings.getControl(setting_name);
-            if (control)
-            {
-                control->setValue(profile[setting_name]);
-            }
-        }
-    }
-    const bool themed = profile.has("KVThemePreset");
-    for (const char* setting_name : kThemeSettings)
-    {
-        if (LLControlVariable* control = gSavedSettings.getControl(setting_name))
-        {
-            if (themed && profile.has(setting_name))
-            {
-                control->setValue(profile[setting_name]);
-            }
-            else if (!themed)
-            {
-                control->resetToDefault(true);
-            }
-        }
-    }
-    return true;
-}
-
-bool deleteProfile(const std::string& name)
-{
-    LLSD data = loadProfilesFile();
-    if (!data.has(name))
-    {
-        return false;
-    }
-    data.erase(name);
-    return writeProfilesFile(data);
 }
 
 } // namespace LLUIHueShift

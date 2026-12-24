@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="build options floater" title="RASTEROPTIES"><spinner name="GridResolution" label="Eenheden (meter)" /><spinner name="GridDrawSize" label="Omvang (meter)" /><check_box name="GridSubUnit" label="Subeenheden" /><text name="grid_opacity_label" tool_tip="Dekking raster">Dekking:</text></floater>

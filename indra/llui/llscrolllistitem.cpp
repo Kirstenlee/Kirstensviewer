@@ -148,7 +148,7 @@ std::string LLScrollListItem::getContentsCSV() const
 void LLScrollListItem::draw(const LLRect& rect, const LLColor4& fg_color, const LLColor4& hover_color, const LLColor4& select_color, const LLColor4& highlight_color, S32 column_padding)
 {
     // draw background rect
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     LLRect bg_rect = rect;
     // S24 : a fully transparent colour draws nothing, but each rect is a flush of the batch and a draw call, and
     // an ordinary row (not selected, hovered or striped) used to submit one every frame

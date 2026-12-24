@@ -54,7 +54,7 @@ public:
         : public LLInitParam::Block<Params, LLUICtrl::Params>
     {
         Optional<LLViewBorder::Params>	    border;
-        Optional<LLUIImage*>                image_moon_back,
+        Optional<DXUIImage*>                image_moon_back,
             image_moon_front,
             image_sphere,
             image_sun_back,
@@ -140,15 +140,15 @@ private:
     S32 mPrevX;
     S32 mPrevY;
 
-    LLUIImage*     mImgMoonBack;
-    LLUIImage*     mImgMoonFront;
-    LLUIImage*     mImgSunBack;
-    LLUIImage*     mImgSunFront;
-    LLUIImage*     mImgBtnRotTop;
-    LLUIImage*     mImgBtnRotLeft;
-    LLUIImage*     mImgBtnRotRight;
-    LLUIImage*     mImgBtnRotBottom;
-    LLUIImage*     mImgSphere;
+    DXUIImage*     mImgMoonBack;
+    DXUIImage*     mImgMoonFront;
+    DXUIImage*     mImgSunBack;
+    DXUIImage*     mImgSunFront;
+    DXUIImage*     mImgBtnRotTop;
+    DXUIImage*     mImgBtnRotLeft;
+    DXUIImage*     mImgBtnRotRight;
+    DXUIImage*     mImgBtnRotBottom;
+    DXUIImage*     mImgSphere;
 
     LLQuaternion   mValue;
     ThumbMode      mThumbMode;

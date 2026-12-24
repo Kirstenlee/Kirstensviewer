@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="my_environments" label="Luoghi" title="I miei ambienti S24"><panel name="state_holder"><check_box name="chk_days" label="Cicli" /><check_box name="chk_water" label="Acqua" /></panel><filter_editor name="flt_search" label="Filtra ambienti" /><menu_button name="btn_gear" tool_tip="Altre opzioni" /><menu_button name="btn_newsettings" tool_tip="Crea nuova impostazione" /></floater>

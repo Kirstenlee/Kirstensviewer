@@ -30,12 +30,11 @@
 
 // library includes
 #include "llmath.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "v4color.h"
 #include "llprimitive.h"
 #include "llview.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 
 // viewer includes
 #include "llagent.h"
@@ -56,9 +55,8 @@
 #include "llviewershadermgr.h"
 #include "llviewerwindow.h"
 #include "llworld.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "lldrawable.h"
-#include "llglheaders.h"
 #include "lltrans.h"
 #include "llvoavatarself.h"
 #include "llhudrender.h"
@@ -131,7 +129,7 @@ void LLManipRotate::render()
         return;
     }
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     if (mObjectSelection->getSelectType() == SELECT_TYPE_HUD)
     {
@@ -275,7 +273,6 @@ void LLManipRotate::render()
 
             DXStateEnable cull_face(DX_CULL_FACE);
             DXDepthTest gls_depth(false);
-            //DXStateDisable gls_stencil(GL_STENCIL_TEST);
 
             // First pass: centers. Second pass: sides.
             for( S32 i=0; i<2; i++ )
@@ -913,7 +910,7 @@ void LLManipRotate::renderSnapGuides()
                 LLVector3 outer_point;
                 LLVector3 text_point;
                 LLQuaternion rot(deg * DEG_TO_RAD, constraint_axis);
-                gDX.begin(LLRender::LINES);
+                gDX.begin(DXRender::LINES);
                 {
                     inner_point = (projected_snap_axis * mRadiusMeters * SNAP_GUIDE_INNER_RADIUS * rot) + center;
                     F32 tick_length = 0.f;
@@ -1091,7 +1088,7 @@ void LLManipRotate::renderSnapGuides()
                 object_axis = object_axis * SNAP_GUIDE_INNER_RADIUS * mRadiusMeters + center;
                 LLVector3 line_start = center;
 
-                gDX.begin(LLRender::LINES);
+                gDX.begin(DXRender::LINES);
                 {
                     gDX.vertex3fv(line_start.mV);
                     gDX.vertex3fv(object_axis.mV);
@@ -1099,7 +1096,7 @@ void LLManipRotate::renderSnapGuides()
                 gDX.end();
 
                 // draw snap guide arrow
-                gDX.begin(LLRender::TRIANGLES);
+                gDX.begin(DXRender::TRIANGLES);
                 {
                     LLVector3 arrow_dir;
                     LLVector3 arrow_span = (object_axis - line_start) % getConstraintAxis();
@@ -1119,7 +1116,7 @@ void LLManipRotate::renderSnapGuides()
 
                 {
                     DXDepthTest gls_depth(true);
-                    gDX.begin(LLRender::LINES);
+                    gDX.begin(DXRender::LINES);
                     {
                         gDX.vertex3fv(line_start.mV);
                         gDX.vertex3fv(object_axis.mV);
@@ -1127,7 +1124,7 @@ void LLManipRotate::renderSnapGuides()
                     gDX.end();
 
                     // draw snap guide arrow
-                    gDX.begin(LLRender::TRIANGLES);
+                    gDX.begin(DXRender::TRIANGLES);
                     {
                         LLVector3 arrow_dir;
                         LLVector3 arrow_span = (object_axis - line_start) % getConstraintAxis();
@@ -1163,15 +1160,15 @@ void LLManipRotate::renderSnapGuides()
             F32 line_alpha = gSavedSettings.getF32("GridOpacity");
 
             LLVector3 help_text_pos = selection_center_start + (mRadiusMeters * 3.f * offset_dir);
-            const LLFontDX* big_fontp = LLFontDX::getFontSansSerif();
+            const DXFont* big_fontp = DXFont::getFontSansSerif();
 
             std::string help_text =  LLTrans::getString("manip_hint1");
             LLColor4 help_text_color = LLColor4::white;
             help_text_color.mV[VALPHA] = clamp_rescale(mHelpTextTimer.getElapsedTimeF32(), sHelpTextVisibleTime, sHelpTextVisibleTime + sHelpTextFadeTime, line_alpha, 0.f);
-            hud_render_utf8text(help_text, help_text_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
+            hud_render_utf8text(help_text, help_text_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
             help_text =  LLTrans::getString("manip_hint2");
             help_text_pos -= offset_dir * mRadiusMeters * 0.4f;
-            hud_render_utf8text(help_text, help_text_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
+            hud_render_utf8text(help_text, help_text_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
         }
     }
 }
@@ -1212,8 +1209,8 @@ bool LLManipRotate::updateVisiblity()
         // x axis range is (-aspect * 0.5f, +aspect * 0.5)
         // y axis range is (-0.5, 0.5)
         // so use getWorldViewHeightRaw as scale factor when converting to pixel coordinates
-        mCenterScreen.set((S32)((0.5f - center.mV[VY]) / gAgentCamera.mHUDCurZoom * gViewerWindow->getWorldViewHeightScaled()),
-                            (S32)((center.mV[VZ] + 0.5f) / gAgentCamera.mHUDCurZoom * gViewerWindow->getWorldViewHeightScaled()));
+        mCenterScreen.set((S32)((0.5f - center.mV[VY]) / gAgentCamera.mHUDCurZoom * gViewerWindow->getHUDViewRectScaled().getHeight()),
+                            (S32)((center.mV[VZ] + 0.5f) / gAgentCamera.mHUDCurZoom * gViewerWindow->getHUDViewRectScaled().getHeight()));
         visible = true;
     }
     else
@@ -1744,8 +1741,8 @@ void LLManipRotate::mouseToRay( S32 x, S32 y, LLVector3* ray_pt, LLVector3* ray_
 {
     if (LLSelectMgr::getInstance()->getSelection()->getSelectType() == SELECT_TYPE_HUD)
     {
-        F32 mouse_x = (((F32)x / gViewerWindow->getWorldViewRectScaled().getWidth()) - 0.5f) / gAgentCamera.mHUDCurZoom;
-        F32 mouse_y = ((((F32)y) / gViewerWindow->getWorldViewRectScaled().getHeight()) - 0.5f) / gAgentCamera.mHUDCurZoom;
+        F32 mouse_x = (((F32)x / gViewerWindow->getHUDViewRectScaled().getWidth()) - 0.5f) / gAgentCamera.mHUDCurZoom;
+        F32 mouse_y = ((((F32)y) / gViewerWindow->getHUDViewRectScaled().getHeight()) - 0.5f) / gAgentCamera.mHUDCurZoom;
 
         *ray_pt = LLVector3(-1.f, -mouse_x, mouse_y);
         *ray_dir = LLVector3(1.f, 0.f, 0.f);

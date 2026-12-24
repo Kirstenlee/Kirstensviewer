@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 #include "kvlang.h"
 
 #include "kvbench.h"
@@ -44,8 +45,7 @@
 #include "llbutton.h"
 #include "lldir.h"
 #include "llpanel.h"
-#include "pipeline.h" // gPipeline
-#include "DXRender2DUtils.h" // dx_rect_2d
+#include "DXDraw2D.h" // dx_rect_2d
 #include "lltextbox.h"
 
 #include <cmath>
@@ -840,12 +840,12 @@ namespace
     const kvtheme::Themed kBg(0.020f, 0.027f, 0.039f, 1.f);
     const kvtheme::Themed kBar(0.045f, 0.060f, 0.085f, 1.f);
     const kvtheme::Themed kGlass(0.043f, 0.071f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.58f, 0.64f, 0.72f, 1.f);
-    const LLColor4 kMute(0.38f, 0.43f, 0.50f, 1.f);
-    const LLColor4 kGood(0.37f, 0.88f, 0.54f, 1.f);
-    const LLColor4 kWarn(1.f, 0.78f, 0.34f, 1.f);
-    const LLColor4 kCrit(1.f, 0.36f, 0.42f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kCrit = kvpalette::tone(kvpalette::T_BAD);
 
     constexpr S32 kPad = 10;
     constexpr S32 kGap = 8;
@@ -967,27 +967,30 @@ const Hit* KVBenchView::hitAt(S32 x, S32 y) const
 
 void KVBenchView::drawChip(const LLRect& r, const std::string& label, bool on, bool enabled, bool hover)
 {
-    dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover && enabled ? LLColor4(1.f, 1.f, 1.f, 0.10f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-    dx_rect_2d(r, on ? withAlpha(mA, 0.7f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-    addText(mText, label, LLFontDX::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
-        !enabled ? kMute : (on ? kText : kDim), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hover, false, on, false))
+    {
+        dx_rect_2d(r, on ? withAlpha(mA, 0.22f) : (hover && enabled ? kvpalette::veil(0.10f) : kvpalette::veil(0.05f)), true);
+        dx_rect_2d(r, on ? withAlpha(mA, 0.7f) : kvpalette::veil(0.14f), false);
+    }
+    addText(mText, label, DXFont::getFontSansSerifSmall(), (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2,
+        !enabled ? kMute : (on ? kText : kDim), DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVBenchView::drawSectionHeader(const char* name, const std::string& note, S32 index, bool open, S32 y, S32 width)
 {
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const LLRect head(kPad, y, width - kPad, y - mHeadH);
     const S32 mid = y - mHeadH / 2;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(head.mLeft + 2, mid + 4, head.mLeft + 10, mid - 4), index == 0 ? mB : kWarn, true);
-    addText(mText, name, bold, head.mLeft + 18, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, name, bold, head.mLeft + 18, mid, kText, DXFont::LEFT, DXFont::VCENTER);
     const S32 nx = head.mLeft + 18 + bold->getWidth(name) + 12;
     if (!note.empty() && nx + sm->getWidth(note) < head.mRight - 24)
     {
-        addText(mText, note, sm, nx, mid, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, note, sm, nx, mid, kMute, DXFont::LEFT, DXFont::VCENTER);
     }
-    addText(mText, open ? "-" : "+", bold, head.mRight - 6, mid, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+    addText(mText, open ? "-" : "+", bold, head.mRight - 6, mid, kDim, DXFont::RIGHT, DXFont::VCENTER);
     Hit hit;
     hit.rect = head;
     hit.kind = HIT_SECTION;
@@ -1012,13 +1015,13 @@ S32 KVBenchView::sectionTotalH(S32 index, bool open) const
 // the last saved run; during a run, the score so far.
 S32 KVBenchView::drawHero(const KVFloaterBench& bench, S32 y, S32 width)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* huge = LLFontDX::getFontSansSerifHuge();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* huge = DXFont::getFontSansSerifHuge();
     const S32 lh = mLh;
     const S32 hero_h = 10 + mHugeH + 10 + 12 + 4 + lh + 10;
     const LLRect box(kPad, y, width - kPad, y - hero_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(box, kGlass, true);
     dx_rect_2d(box, withAlpha(mA, 0.30f), false);
     const S32 x0 = box.mLeft + 14;
@@ -1059,29 +1062,29 @@ S32 KVBenchView::drawHero(const KVFloaterBench& bench, S32 y, S32 width)
         sub = kvtr("1000 Kmarks matches the reference rig");
     }
     const S32 verdict_w = x1 - (x0 + sw + 8 + sm->getWidth("KMARKS") + 16);
-    addText(mText, fitText(bold, title, verdict_w), bold, x1, ty + 2, tc, LLFontDX::RIGHT);
-    addText(mText, fitText(sm, sub, verdict_w), sm, x1, ty + 2 - bold->getLineHeight() - 3, kDim, LLFontDX::RIGHT);
+    addText(mText, fitText(bold, title, verdict_w), bold, x1, ty + 2, tc, DXFont::RIGHT);
+    addText(mText, fitText(sm, sub, verdict_w), sm, x1, ty + 2 - bold->getLineHeight() - 3, kDim, DXFont::RIGHT);
     ty -= mHugeH + 10;
 
     // gauge, with the reference rig's 1000 marked
     const F64 gauge_max = std::max(1500.0, kmarks * 1.15);
     const LLRect g(x0, ty, x1, ty - 12);
-    dx_rect_2d(g, LLColor4(1.f, 1.f, 1.f, 0.07f), true);
+    dx_rect_2d(g, kvpalette::veil(0.07f), true);
     const F32 f = have ? (F32)std::clamp(kmarks / gauge_max, 0.0, 1.0) : 0.f;
     const F32 fx = (F32)g.mLeft + f * (F32)g.getWidth();
     if (have)
     {
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         gDX.color4fv(mA.mV); gDX.vertex2f((F32)g.mLeft, (F32)g.mTop); gDX.vertex2f((F32)g.mLeft, (F32)g.mBottom);
         gDX.color4fv(mB.mV); gDX.vertex2f(fx, (F32)g.mTop); gDX.vertex2f(fx, (F32)g.mBottom);
         gDX.end();
     }
     const S32 rx = g.mLeft + (S32)((F64)g.getWidth() * 1000.0 / gauge_max);
-    dx_rect_2d(LLRect(rx - 1, g.mTop + 2, rx + 1, g.mBottom - 2), LLColor4(1.f, 1.f, 1.f, 0.9f), true);
+    dx_rect_2d(LLRect(rx - 1, g.mTop + 2, rx + 1, g.mBottom - 2), kvpalette::veil(0.9f), true);
     ty -= 12 + 4;
     addText(mText, "0", sm, x0, ty, kMute);
-    addText(mText, "1000", sm, std::clamp(rx, x0 + 16, x1 - 40), ty, kMute, LLFontDX::HCENTER);
-    addText(mText, llformat("%.0f", gauge_max), sm, x1, ty, kMute, LLFontDX::RIGHT);
+    addText(mText, "1000", sm, std::clamp(rx, x0 + 16, x1 - 40), ty, kMute, DXFont::HCENTER);
+    addText(mText, llformat("%.0f", gauge_max), sm, x1, ty, kMute, DXFont::RIGHT);
 
     return y - hero_h - kGap;
 }
@@ -1089,8 +1092,8 @@ S32 KVBenchView::drawHero(const KVFloaterBench& bench, S32 y, S32 width)
 // [S24] the run button, with Stop while it runs, the status, and a bar for each of the four tests
 S32 KVBenchView::drawRunRow(const KVFloaterBench& bench, S32 y, S32 width)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 x0 = kPad;
     const S32 x1 = width - kPad;
     const S32 row_h = 38;
@@ -1102,22 +1105,28 @@ S32 KVBenchView::drawRunRow(const KVFloaterBench& bench, S32 y, S32 width)
     const bool running = bench.running();
     if (running)
     {
-        fillChamfer(btn, 4, withAlpha(kCrit, hover ? 0.36f : 0.28f), withAlpha(kCrit, 0.12f));
-        outlineChamfer(btn, 4, withAlpha(kCrit, 0.75f));
+        if (!kvui::plate(btn, kCrit, true, hover, false, false, true))
+        {
+            fillChamfer(btn, 4, withAlpha(kCrit, hover ? 0.36f : 0.28f), withAlpha(kCrit, 0.12f));
+            outlineChamfer(btn, 4, withAlpha(kCrit, 0.75f));
+        }
     }
     else
     {
-        const LLColor4 top = mix(mA, LLColor4(1.f, 1.f, 1.f, 1.f), hover ? 0.28f : 0.18f);
-        fillChamfer(btn, 4, top, mix(mA, LLColor4(0.f, 0.f, 0.f, 1.f), 0.2f));
-        outlineChamfer(btn, 4, withAlpha(mix(mA, LLColor4(1.f, 1.f, 1.f, 1.f), 0.4f), 0.9f));
+        const LLColor4 top = mix(mA, kvpalette::veil(1.f), hover ? 0.28f : 0.18f);
+        if (!kvui::plate(btn, mA, true, hover, false, false, false, true))
+        {
+            fillChamfer(btn, 4, top, mix(mA, LLColor4(0.f, 0.f, 0.f, 1.f), 0.2f));
+            outlineChamfer(btn, 4, withAlpha(mix(mA, kvpalette::veil(1.f), 0.4f), 0.9f));
+        }
     }
     addText(mText, fitText(bold, running ? kvtr("Stop") : kvtr("Run benchmark"), btn.getWidth() - 8), bold, (btn.mLeft + btn.mRight) / 2, (btn.mTop + btn.mBottom) / 2,
-        running ? kText : LLColor4(0.016f, 0.078f, 0.110f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+        running ? kText : (kvpalette::light() ? kvpalette::tone(kvpalette::T_INK) : LLColor4(0.016f, 0.078f, 0.110f, 1.f)), DXFont::HCENTER, DXFont::VCENTER);
     Hit hit;
     hit.rect = btn;
     hit.kind = HIT_RUN;
     mHits.push_back(hit);
-    addText(mText, fitText(sm, status, status_w), sm, x1, (y + y - row_h) / 2, kDim, LLFontDX::RIGHT, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, status, status_w), sm, x1, (y + y - row_h) / 2, kDim, DXFont::RIGHT, DXFont::VCENTER);
     y -= row_h + 10;
 
     // one bar per test
@@ -1125,14 +1134,14 @@ S32 KVBenchView::drawRunRow(const KVFloaterBench& bench, S32 y, S32 width)
     for (S32 i = 0; i < 4; ++i)
     {
         const S32 sx = x0 + i * (seg_w + 6);
-        dx_rect_2d(LLRect(sx, y, sx + seg_w, y - 4), LLColor4(1.f, 1.f, 1.f, 0.09f), true);
+        dx_rect_2d(LLRect(sx, y, sx + seg_w, y - 4), kvpalette::veil(0.09f), true);
         F32 f = 0.f;
         if (bench.stage() == 4 || bench.stage() > i) { f = 1.f; }
         else if (bench.running() && bench.stage() == i) { f = bench.stageProgress(); }
         if (f > 0.f)
         {
             const S32 fw = std::max(1, (S32)(f * (F32)seg_w));
-            gDX.begin(LLRender::TRIANGLE_STRIP);
+            gDX.begin(DXRender::TRIANGLE_STRIP);
             gDX.color4fv(mA.mV); gDX.vertex2f((F32)sx, (F32)y); gDX.vertex2f((F32)sx, (F32)y - 4.f);
             gDX.color4fv(mB.mV); gDX.vertex2f((F32)(sx + fw), (F32)y); gDX.vertex2f((F32)(sx + fw), (F32)y - 4.f);
             gDX.end();
@@ -1145,9 +1154,9 @@ S32 KVBenchView::drawRunRow(const KVFloaterBench& bench, S32 y, S32 width)
 // middle and the comparison. The test being run is outlined and pulses.
 S32 KVBenchView::drawTiles(const KVFloaterBench& bench, S32 y, S32 width)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = mLh;
     const S32 avail = width - 2 * kPad;
     const S32 cols = avail >= 340 ? 2 : 1;
@@ -1170,7 +1179,7 @@ S32 KVBenchView::drawTiles(const KVFloaterBench& bench, S32 y, S32 width)
         const bool active = bench.running() && bench.stage() == i;
         const bool have = shown && (live ? bench.haveResult(i) : true);
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(box, kGlass, true);
         const F32 pulse = active ? 0.55f + 0.35f * (F32)std::sin(now * 5.0) : 0.38f;
         dx_rect_2d(box, withAlpha(c, pulse), false);
@@ -1181,7 +1190,7 @@ S32 KVBenchView::drawTiles(const KVFloaterBench& bench, S32 y, S32 width)
         const S32 x1 = box.mRight - 8;
         S32 ty = box.mTop - 6;
         addText(mText, kvtr(KVFloaterBench::testName(i)), bold, x0, ty, c);
-        addText(mText, have ? llformat("%d / 250", (S32)std::lround(KVFloaterBench::subScore(i, shown->value[i]))) : std::string("-- / 250"), sm, x1, ty, kDim, LLFontDX::RIGHT);
+        addText(mText, have ? llformat("%d / 250", (S32)std::lround(KVFloaterBench::subScore(i, shown->value[i]))) : std::string("-- / 250"), sm, x1, ty, kDim, DXFont::RIGHT);
         ty -= lh + 2;
 
         const std::string value = have ? formatValue(i, shown->value[i]) : (active ? std::string("...") : std::string("---"));
@@ -1190,14 +1199,14 @@ S32 KVBenchView::drawTiles(const KVFloaterBench& bench, S32 y, S32 width)
         ty -= mBigH + 2 + 6;
 
         const LLRect gauge(x0, ty, x1, ty - 6);
-        dx_rect_2d(gauge, LLColor4(1.f, 1.f, 1.f, 0.07f), true);
+        dx_rect_2d(gauge, kvpalette::veil(0.07f), true);
         if (have)
         {
             const F32 f = (F32)std::clamp(shown->value[i] / KVFloaterBench::reference(i) * 0.5, 0.0, 1.0);
             dx_rect_2d(LLRect(gauge.mLeft, gauge.mTop, gauge.mLeft + std::max(1, (S32)(f * (F32)gauge.getWidth())), gauge.mBottom), c, true);
         }
         const S32 mx = (gauge.mLeft + gauge.mRight) / 2;
-        dx_rect_2d(LLRect(mx, gauge.mTop + 2, mx + 1, gauge.mBottom - 2), LLColor4(1.f, 1.f, 1.f, 0.85f), true);
+        dx_rect_2d(LLRect(mx, gauge.mTop + 2, mx + 1, gauge.mBottom - 2), kvpalette::veil(0.85f), true);
         ty -= 6 + 3;
 
         std::string note;
@@ -1233,10 +1242,10 @@ S32 KVBenchView::drawStress(KVFloaterBench& bench, S32 y, S32 width)
 {
     const S32 h = 46;
     const LLRect strip(kPad, y, width - kPad, y - h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(strip, kGlass, true);
     dx_rect_2d(strip, withAlpha(mA, 0.22f), false);
-    addText(mText, kvtr("GRAPHICS STRESS VIEW"), LLFontDX::getFontSansSerifSmall(), strip.mLeft + 10, strip.mTop - 5, kMute);
+    addText(mText, kvtr("GRAPHICS STRESS VIEW"), DXFont::getFontSansSerifSmall(), strip.mLeft + 10, strip.mTop - 5, kMute);
     LLRect floater_rect = strip;
     floater_rect.translate(getRect().mLeft, getRect().mBottom);
     bench.setStressRect(floater_rect);
@@ -1249,7 +1258,7 @@ S32 KVBenchView::drawStress(KVFloaterBench& bench, S32 y, S32 width)
 
 S32 KVBenchView::drawHistory(const KVFloaterBench& bench, S32 y, S32 width, bool open)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 lh = mLh;
     const std::vector<KVFloaterBench::Run>& hist = bench.history();
     const std::string count = llformat("%d", (S32)hist.size());
@@ -1264,12 +1273,12 @@ S32 KVBenchView::drawHistory(const KVFloaterBench& bench, S32 y, S32 width, bool
     // the trend of the Kmarks across runs, with the reference rig's 1000 and the best run marked
     const S32 chart_h = std::max(80, lh * 7);
     const LLRect c(x0, y, x1, y - chart_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(c, kGlass, true);
     dx_rect_2d(c, withAlpha(mA, 0.22f), false);
     if (hist.size() < 2)
     {
-        addText(mText, kvtr("Run the benchmark twice to see a trend"), sm, (c.mLeft + c.mRight) / 2, (c.mTop + c.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, kvtr("Run the benchmark twice to see a trend"), sm, (c.mLeft + c.mRight) / 2, (c.mTop + c.mBottom) / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
     }
     else
     {
@@ -1281,7 +1290,7 @@ S32 KVBenchView::drawHistory(const KVFloaterBench& bench, S32 y, S32 width, bool
         auto X = [&](size_t i) { return (F32)c.mLeft + pad + (F32)(c.getWidth() - 2 * (S32)pad) * (F32)i / (F32)(hist.size() - 1); };
         auto Y = [&](F32 v) { return (F32)c.mBottom + pad + (v - bot_v) / (top_v - bot_v) * (F32)(c.getHeight() - 2 * (S32)pad); };
 
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         gDX.color4f(1.f, 1.f, 1.f, 0.06f);
         for (S32 i = 1; i < 4; ++i)
         {
@@ -1301,7 +1310,7 @@ S32 KVBenchView::drawHistory(const KVFloaterBench& bench, S32 y, S32 width, bool
             if (hist[i].kmarks > hist[best].kmarks) { best = (S32)i; }
         }
         densify(pts, dense, 4);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         for (const LLVector2& p : dense)
         {
             gDX.color4f(mB.mV[0], mB.mV[1], mB.mV[2], 0.34f);
@@ -1337,16 +1346,16 @@ S32 KVBenchView::drawHistory(const KVFloaterBench& bench, S32 y, S32 width, bool
             const KVFloaterBench::Run& r = hist[hist.size() - 1 - n];
             const S32 mid = ry - row_h / 2;
             const bool is_best = r.kmarks == best_k;
-            addText(mText, llformat("%d", (S32)hist.size() - n), sm, list.mLeft + 28, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
-            addText(mText, dateText(r.when), sm, list.mLeft + 38, mid, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, llformat("%d", (S32)hist.size() - n), sm, list.mLeft + 28, mid, kMute, DXFont::RIGHT, DXFont::VCENTER);
+            addText(mText, dateText(r.when), sm, list.mLeft + 38, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
             const std::string subs = llformat("%d / %d / %d / %d",
                 (S32)std::lround(KVFloaterBench::subScore(0, r.value[0])), (S32)std::lround(KVFloaterBench::subScore(1, r.value[1])),
                 (S32)std::lround(KVFloaterBench::subScore(2, r.value[2])), (S32)std::lround(KVFloaterBench::subScore(3, r.value[3])));
             const S32 sub_w = sm->getWidth(subs);
             const bool room = list.getWidth() > 250 + sub_w;
-            if (room) { addText(mText, subs, sm, list.mRight - 8, mid, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER); }
+            if (room) { addText(mText, subs, sm, list.mRight - 8, mid, kMute, DXFont::RIGHT, DXFont::VCENTER); }
             const std::string kmarks_text = llformat("%d", r.kmarks);
-            addText(mText, is_best ? kvtrf("[SCORE]  best", { { "[SCORE]", kmarks_text } }) : kmarks_text, sm, list.mRight - 8 - (room ? sub_w + 18 : 0), mid, is_best ? kWarn : kText, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(mText, is_best ? kvtrf("[SCORE]  best", { { "[SCORE]", kmarks_text } }) : kmarks_text, sm, list.mRight - 8 - (room ? sub_w + 18 : 0), mid, is_best ? kWarn : kText, DXFont::RIGHT, DXFont::VCENTER);
             ry -= row_h;
         }
         y -= rows * row_h + 2 + 6;
@@ -1356,7 +1365,7 @@ S32 KVBenchView::drawHistory(const KVFloaterBench& bench, S32 y, S32 width, bool
 
 S32 KVBenchView::drawSystem(const KVFloaterBench& bench, S32 y, S32 width, bool open)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     drawSectionHeader(kvtr("THIS COMPUTER").c_str(), kvtr("what was measured"), 1, open, y, width);
     y -= mHeadH;
     if (!open) { return y - kGap; }
@@ -1383,7 +1392,7 @@ S32 KVBenchView::drawSystem(const KVFloaterBench& bench, S32 y, S32 width, bool 
 
 S32 KVBenchView::drawFoot(const KVFloaterBench& bench, S32 y, S32 width)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 h = mLh + 10;
     const F64 now = (F64)LLTimer::getElapsedSeconds();
     const bool any = !bench.history().empty() || bench.stage() == 4;
@@ -1416,7 +1425,7 @@ S32 KVBenchView::drawFoot(const KVFloaterBench& bench, S32 y, S32 width)
 
     if (now < mToastUntil)
     {
-        addText(mText, kvtr("Copied to the clipboard"), sm, width - kPad, y - h / 2, kGood, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, kvtr("Copied to the clipboard"), sm, width - kPad, y - h / 2, kGood, DXFont::RIGHT, DXFont::VCENTER);
     }
     return y - h - kPad;
 }
@@ -1434,18 +1443,17 @@ void KVBenchView::draw()
         return;
     }
 
-    static LLCachedControl<S32> theme_pref(gSavedSettings, "KVBenchTheme", 0);
     static LLCachedControl<bool> compact_pref(gSavedSettings, "KVBenchCompact", false);
     static LLCachedControl<U32> closed_pref(gSavedSettings, "KVBenchClosedMask", 2U);
     const bool compact = compact_pref;
     const U32 closed_mask = closed_pref;
-    themeColors(std::clamp((S32)theme_pref, 0, kThemeCount - 1), mA, mB);
+    themeColors(kvui::windowTheme(this), mA, mB);
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
-    mBigH = LLFontDX::getFontSansSerifBig()->getLineHeight();
-    mHugeH = LLFontDX::getFontSansSerifHuge()->getLineHeight();
+    mBigH = DXFont::getFontSansSerifBig()->getLineHeight();
+    mHugeH = DXFont::getFontSansSerifHuge()->getLineHeight();
     mToolbarH = mLh + 12;
     mHeadH = std::max(26, bold->getLineHeight() + 10);
 
@@ -1456,7 +1464,7 @@ void KVBenchView::draw()
     mHits.clear();
 
     LLLocalClipRect clip(rect);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(rect, kvui::glassFill(kBg), true);
 
     S32 y = H - mToolbarH - kPad + mScroll;
@@ -1495,18 +1503,18 @@ void KVBenchView::draw()
     // toolbar on top
     {
         const LLRect bar(0, H, W, H - mToolbarH);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(bar, kBar, true);
         dx_line_2d(0, H - mToolbarH, W, H - mToolbarH, withAlpha(mA, 0.35f));
 
-        const std::string theme_label = std::string("DISP: ") + themeName(std::clamp((S32)theme_pref, 0, kThemeCount - 1));
+        const std::string theme_label = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const std::string compact_label = kvtr("Compact");
         const S32 tw = sm->getWidth(theme_label) + 16;
         const S32 cw = sm->getWidth(compact_label) + 16;
-        const std::string title = "S24 " + kvtr("Benchmark");
+        const std::string title = kvui::headTitle("S24 " + kvtr("Benchmark"));
         if (bold->getWidth(title) + 2 * kPad + tw + cw + 2 * kPad + 10 <= W)
         {
-            addText(mText, title, bold, kPad, H - mToolbarH / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, title, bold, kPad, H - mToolbarH / 2, kText, DXFont::LEFT, DXFont::VCENTER);
         }
         S32 x = W - kPad;
         auto button = [&](const std::string& label, S32 w, HitKind kind, bool on)
@@ -1550,7 +1558,7 @@ bool KVBenchView::handleMouseDown(S32 x, S32 y, MASK mask)
         else { mClearArmedUntil = now + 3.0; }
         break;
     case HIT_THEME:
-        gSavedSettings.setS32("KVBenchTheme", (gSavedSettings.getS32("KVBenchTheme") + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     case HIT_COMPACT:
     {

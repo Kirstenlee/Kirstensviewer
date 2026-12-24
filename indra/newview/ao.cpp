@@ -31,10 +31,10 @@
 #include "aoengine.h"
 #include "aoset.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
 #include "llnotificationsutil.h"
@@ -64,11 +64,11 @@ namespace
 	const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
 	const kvtheme::Themed kBar(0.020f, 0.039f, 0.063f, 1.f);
 	const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-	const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-	const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-	const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-	const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-	const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+	const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+	const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+	const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+	const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+	const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
 	enum Tab { T_EDIT = 0, T_OPT, T_COUNT };
 	const char* const kTabName[T_COUNT] = { "Editor", "Options" };
@@ -176,7 +176,7 @@ private:
 	bool over(const LLRect& r) const { return mInside && r.pointInRect(mMouseX, mMouseY); }
 	bool lit(const LLRect& r) const { return over(r) && LLTimer::getElapsedSeconds() - mPressAt < (mPressed ? 2.0 : 0.18); }
 	LLColor4 tabColor() const { return fromRgb(kTabColors[mTab]); }
-	LLColor4 heading() const { return mix(tabColor(), LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f); }
+	LLColor4 heading() const { return mix(tabColor(), kvpalette::veil(1.f), 0.45f); }
 	void card(const LLRect& r, const LLColor4& tint);
 	void chip(const LLRect& r, const std::string& label, bool on, bool enabled, const LLColor4& tint);
 	void button(const LLRect& r, const std::string& label, bool main, bool enabled);
@@ -230,9 +230,9 @@ static LLDefaultChildRegistry::Register<KVAOView> r("kv_ao_view");
 
 void KVAOView::metrics()
 {
-	LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+	DXFont* sm = DXFont::getFontSansSerifSmall();
 	mLh = std::max(sm->getLineHeight(), 10);
-	mBigLh = LLFontDX::getFontSansSerifBig()->getLineHeight();
+	mBigLh = DXFont::getFontSansSerifBig()->getLineHeight();
 }
 
 S32 KVAOView::desiredHeight()
@@ -265,34 +265,40 @@ void KVAOView::listHit(const LLRect& r, S32 kind, S32 a, const std::string& text
 
 void KVAOView::card(const LLRect& r, const LLColor4& tint)
 {
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	fillChamfer(r, 6, mix(kGlass, tint, 0.09f), mix(kGlass, tint, 0.035f));
 	outlineChamfer(r, 6, withAlpha(tint, 0.26f));
-	dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, LLColor4(1.f, 1.f, 1.f, 0.07f));
+	dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, kvpalette::veil(0.07f));
 }
 
 // chips and buttons take the DISP colour
 void KVAOView::chip(const LLRect& r, const std::string& label, bool on, bool enabled, const LLColor4& tint)
 {
-	LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+	DXFont* sm = DXFont::getFontSansSerifSmall();
 	const bool hover = enabled && over(r);
 	const bool down = hover && lit(r);
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-	dx_rect_2d(r, down ? withAlpha(tint, 0.8f) : (on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.20f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-	dx_rect_2d(r, down ? withAlpha(tint, 1.f) : (on || hover ? withAlpha(tint, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f)), false);
-	addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+	if (!kvui::plate(r, tint, enabled, hover, down, on, false))
+	{
+    	dx_rect_2d(r, down ? withAlpha(tint, 0.8f) : (on ? withAlpha(tint, 0.30f) : (hover ? withAlpha(tint, 0.20f) : kvpalette::veil(0.05f))), true);
+    	dx_rect_2d(r, down ? withAlpha(tint, 1.f) : (on || hover ? withAlpha(tint, 0.9f) : kvpalette::veil(0.16f)), false);
+	}
+	addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVAOView::button(const LLRect& r, const std::string& label, bool main, bool enabled)
 {
-	LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+	DXFont* sm = DXFont::getFontSansSerifSmall();
 	const bool hov = enabled && over(r);
 	const bool down = hov && lit(r);
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	const F32 a = !enabled ? 0.04f : (down ? 0.60f : (hov ? 0.28f : (main ? 0.13f : 0.07f)));
-	fillChamfer(r, 4, withAlpha(mA, a), withAlpha(mA, a * 0.6f));
-	outlineChamfer(r, 4, !enabled ? LLColor4(1.f, 1.f, 1.f, 0.10f) : (down || hov ? withAlpha(mA, 1.f) : (main ? withAlpha(mA, 0.6f) : LLColor4(1.f, 1.f, 1.f, 0.2f))));
-	addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+	if (!kvui::plate(r, mA, enabled, hov, down, false, main))
+	{
+    	fillChamfer(r, 4, withAlpha(mA, a), withAlpha(mA, a * 0.6f));
+    	outlineChamfer(r, 4, !enabled ? kvpalette::veil(0.10f) : (down || hov ? withAlpha(mA, 1.f) : (main ? withAlpha(mA, 0.6f) : kvpalette::veil(0.2f))));
+	}
+	addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 void KVAOView::strokeCircle(F32 cx, F32 cy, F32 radius, F32 half, const LLColor4& color)
@@ -343,7 +349,7 @@ void KVAOView::drawPower(const LLRect& r, bool on, bool enabled)
 	const F32 cy = (F32)(r.mTop + r.mBottom) / 2.f;
 	const F32 rad = (F32)r.getWidth() / 2.f - 1.f;
 	const bool hov = enabled && over(r);
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	if (on)
 	{
 		fillCircle(cx, cy, rad + 6.f, withAlpha(mA, 0.07f), 32);
@@ -365,7 +371,7 @@ void KVAOView::drawPower(const LLRect& r, bool on, bool enabled)
 // seven bars that move while the overrider is on and sit flat while it is off
 void KVAOView::drawLevel(S32 x, S32 bottom, bool live)
 {
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	const F64 t = LLTimer::getElapsedSeconds();
 	for (S32 i = 0; i < 7; ++i)
 	{
@@ -390,9 +396,9 @@ std::string KVAOView::stateName(FloaterAO* f, const AOSet::AOState* st) const
 S32 KVAOView::run(bool paint)
 {
 	FloaterAO* f = floater();
-	LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-	LLFontDX* bold = LLFontDX::getFontSansSerifBold();
-	LLFontDX* big = LLFontDX::getFontSansSerifBig();
+	DXFont* sm = DXFont::getFontSansSerifSmall();
+	DXFont* bold = DXFont::getFontSansSerifBold();
+	DXFont* big = DXFont::getFontSansSerifBig();
 	const S32 W = mW;
 	const S32 pad = 10;
 	S32 y = paint ? mH : 0;
@@ -422,9 +428,9 @@ S32 KVAOView::run(bool paint)
 		{
 			const bool en = states_ok && !reloading;
 			const bool hov = en && over(r);
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-			dx_rect_2d(r, hov ? withAlpha(mA, lit(r) ? 0.6f : 0.2f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-			dx_rect_2d(r, hov ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+			dx_rect_2d(r, hov ? withAlpha(mA, lit(r) ? 0.6f : 0.2f) : kvpalette::veil(0.05f), true);
+			dx_rect_2d(r, hov ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f), false);
 			const F32 cx = (F32)(r.mLeft + r.mRight) / 2.f;
 			const F32 cy = (F32)(r.mTop + r.mBottom) / 2.f;
 			const F32 d = left ? -1.f : 1.f;
@@ -475,12 +481,12 @@ S32 KVAOView::run(bool paint)
 		{
 			const bool en = sets_ok && !reloading;
 			const bool hov = en && over(set_btn);
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 			dx_rect_2d(set_btn, LLColor4(0.f, 0.f, 0.f, 0.35f), true);
-			dx_rect_2d(set_btn, hov || mDropdown ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+			dx_rect_2d(set_btn, hov || mDropdown ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f), false);
 			std::string label = f && f->mSetList.empty() ? f->getString("ao_no_sets_loaded") : (f ? f->mSetName : std::string());
 			if (f && f->mSelectedSet && engine.getCurrentSet() == f->mSelectedSet) { label += "  (active)"; }
-			if (!mRenaming) { addText(mText, fitText(sm, label, set_btn.getWidth() - 30), sm, set_btn.mLeft + 8, (set_btn.mTop + set_btn.mBottom) / 2, en ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER); }
+			if (!mRenaming) { addText(mText, fitText(sm, label, set_btn.getWidth() - 30), sm, set_btn.mLeft + 8, (set_btn.mTop + set_btn.mBottom) / 2, en ? kText : kMute, DXFont::LEFT, DXFont::VCENTER); }
 			const F32 cx = (F32)set_btn.mRight - 12.f;
 			const F32 cy = (F32)(set_btn.mTop + set_btn.mBottom) / 2.f;
 			ribbon({ LLVector2(cx - 3.5f, cy + 2.f), LLVector2(cx, cy - 1.5f), LLVector2(cx + 3.5f, cy + 2.f) }, 0.9f, en ? kDim : kMute);
@@ -491,9 +497,9 @@ S32 KVAOView::run(bool paint)
 		{
 			const bool en = sets_ok && !reloading;
 			const bool hov = en && over(pen);
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-			dx_rect_2d(pen, hov ? withAlpha(mA, 0.2f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-			dx_rect_2d(pen, hov ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+			dx_rect_2d(pen, hov ? withAlpha(mA, 0.2f) : kvpalette::veil(0.05f), true);
+			dx_rect_2d(pen, hov ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f), false);
 			const F32 cx = (F32)(pen.mLeft + pen.mRight) / 2.f;
 			const F32 cy = (F32)(pen.mTop + pen.mBottom) / 2.f;
 			const LLColor4 col = en ? (hov ? kText : kDim) : kMute;
@@ -504,7 +510,7 @@ S32 KVAOView::run(bool paint)
 		// the sit override, on the set that is selected
 		{
 			const bool en = sets_ok && !reloading;
-			addText(mText, "Sits", sm, sits.mLeft + 2, (sits.mTop + sits.mBottom) / 2, en ? kDim : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+			addText(mText, "Sits", sm, sits.mLeft + 2, (sits.mTop + sits.mBottom) / 2, en ? kDim : kMute, DXFont::LEFT, DXFont::VCENTER);
 			drawSwitchAt(sits.mRight - 2, (sits.mTop + sits.mBottom) / 2, f && f->mSelectedSet && f->mSelectedSet->getSitOverride(), en);
 			if (en) { addHit(sits, H_SITS); }
 			if (over(sits)) { setToolTip(LLStringExplicit("Use the sit animations of this set")); }
@@ -512,10 +518,10 @@ S32 KVAOView::run(bool paint)
 		// the arrow
 		{
 			const bool hov = over(more);
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-			dx_rect_2d(more, f && f->mMore ? withAlpha(mA, 0.22f) : (hov ? withAlpha(mA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-			dx_rect_2d(more, hov || (f && f->mMore) ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-			addText(mText, "Editor", sm, more.mLeft + 9, (more.mTop + more.mBottom) / 2, hov || (f && f->mMore) ? kText : kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+			dx_rect_2d(more, f && f->mMore ? withAlpha(mA, 0.22f) : (hov ? withAlpha(mA, 0.18f) : kvpalette::veil(0.05f)), true);
+			dx_rect_2d(more, hov || (f && f->mMore) ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f), false);
+			addText(mText, "Editor", sm, more.mLeft + 9, (more.mTop + more.mBottom) / 2, hov || (f && f->mMore) ? kText : kDim, DXFont::LEFT, DXFont::VCENTER);
 			const F32 cx = (F32)more.mRight - 13.f;
 			const F32 cy = (F32)(more.mTop + more.mBottom) / 2.f;
 			std::vector<LLVector2> chev;
@@ -534,11 +540,11 @@ S32 KVAOView::run(bool paint)
 		const S32 tab_h = 30;
 		if (paint)
 		{
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 			dx_rect_2d(LLRect(0, y + 4, W, y - tab_h - 4), kBar, true);
-			dx_line_2d(0, y + 4, W, y + 4, LLColor4(1.f, 1.f, 1.f, 0.10f));
+			dx_line_2d(0, y + 4, W, y + 4, kvpalette::veil(0.10f));
 			dx_line_2d(0, y - tab_h - 4, W, y - tab_h - 4, withAlpha(mA, 0.25f));
-			const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+			const S32 theme = kvui::windowTheme(this);
 			const std::string tl = std::string("DISP: ") + themeName(theme);
 			const S32 tw = sm->getWidth(tl) + 18;
 			const S32 ch = mLh + 8;
@@ -554,9 +560,9 @@ S32 KVAOView::run(bool paint)
 				const bool sel = t == mTab;
 				const bool hov = over(r);
 				if (sel) { dx_rect_2d(r, withAlpha(col, 0.16f), true); dx_rect_2d(r, withAlpha(col, 0.5f), false); }
-				else if (hov) { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.06f), true); }
+				else if (hov) { dx_rect_2d(r, kvpalette::veil(0.06f), true); }
 				tabIcon(t, (F32)r.mLeft + 16.f, (F32)(r.mTop + r.mBottom) / 2.f, sel || hov ? col : mix(col, kDim, 0.4f), sel);
-				if (sel) { addText(mText, kTabName[t], sm, r.mLeft + 30, (r.mTop + r.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER); }
+				if (sel) { addText(mText, kTabName[t], sm, r.mLeft + 30, (r.mTop + r.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER); }
 				addHit(r, H_TAB, t);
 				x += w + 3;
 			}
@@ -630,12 +636,12 @@ S32 KVAOView::run(bool paint)
 						const bool editing = f->mStateIndex == c.state;
 						const bool here = st && st == now_state;
 						const bool hov = states_ok && over(r);
-						gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-						dx_rect_2d(r, editing ? withAlpha(tabColor(), 0.24f) : (hov ? withAlpha(mA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-						dx_rect_2d(r, here ? kGood : (editing ? withAlpha(tabColor(), 0.9f) : (hov ? withAlpha(mA, 0.8f) : LLColor4(1.f, 1.f, 1.f, 0.16f))), false);
+						gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+						dx_rect_2d(r, editing ? withAlpha(tabColor(), 0.24f) : (hov ? withAlpha(mA, 0.18f) : kvpalette::veil(0.05f)), true);
+						dx_rect_2d(r, here ? kGood : (editing ? withAlpha(tabColor(), 0.9f) : (hov ? withAlpha(mA, 0.8f) : kvpalette::veil(0.16f))), false);
 						const LLColor4 ink = !states_ok ? kMute : (editing || hov ? kText : (count ? kDim : kMute));
-						addText(mText, c.label, sm, r.mLeft + 6, (r.mTop + r.mBottom) / 2, ink, LLFontDX::LEFT, LLFontDX::VCENTER);
-						addText(mText, count_text, sm, r.mRight - 6, (r.mTop + r.mBottom) / 2, count ? withAlpha(mA, 0.95f) : kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+						addText(mText, c.label, sm, r.mLeft + 6, (r.mTop + r.mBottom) / 2, ink, DXFont::LEFT, DXFont::VCENTER);
+						addText(mText, count_text, sm, r.mRight - 6, (r.mTop + r.mBottom) / 2, count ? withAlpha(mA, 0.95f) : kMute, DXFont::RIGHT, DXFont::VCENTER);
 						if (states_ok) { addHit(r, H_STATE, c.state); }
 					}
 					x += cw2 + 3;
@@ -655,14 +661,14 @@ S32 KVAOView::run(bool paint)
 				mList = LLRect(pad, y, pad + cw, y - list_h);
 				mListScroll = std::clamp(mListScroll, 0, std::max(0, count * kRowHeight - list_h));
 				flushText(mText);
-				gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+				gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 				dx_rect_2d(mList, LLColor4(0.f, 0.f, 0.f, 0.28f), true);
 				dx_rect_2d(mList, withAlpha(tabColor(), 0.35f), false);
 				{
 					LLLocalClipRect list_clip(mList);
 					if (count == 0)
 					{
-						addText(mText, f->getString("ao_no_animations_loaded"), sm, mList.mLeft + 10, (mList.mTop + mList.mBottom) / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+						addText(mText, f->getString("ao_no_animations_loaded"), sm, mList.mLeft + 10, (mList.mTop + mList.mBottom) / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
 					}
 					for (S32 i = 0; i < count; ++i)
 					{
@@ -673,12 +679,12 @@ S32 KVAOView::run(bool paint)
 						const bool sel = i == f->mSelectedRow;
 						const bool playing = f->mSelectedSet && f->mSelectedSet->getMotion() == st->mRemapID && st->mCurrentAnimationID == an.mAssetUUID;
 						const bool hov = states_ok && over(rr) && mList.pointInRect(mMouseX, mMouseY);
-						gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+						gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 						if (sel) { dx_rect_2d(rr, withAlpha(tabColor(), 0.20f), true); }
-						else if (hov) { dx_rect_2d(rr, LLColor4(1.f, 1.f, 1.f, 0.06f), true); }
-						dx_line_2d(rr.mLeft, rr.mBottom, rr.mRight, rr.mBottom, LLColor4(1.f, 1.f, 1.f, 0.05f));
-						addText(mText, llformat("%d", i + 1), sm, rr.mLeft + 8, (rr.mTop + rr.mBottom) / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-						addText(mText, fitText(sm, an.mName, list_w - 70), sm, rr.mLeft + 30, (rr.mTop + rr.mBottom) / 2, playing ? kGood : kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+						else if (hov) { dx_rect_2d(rr, kvpalette::veil(0.06f), true); }
+						dx_line_2d(rr.mLeft, rr.mBottom, rr.mRight, rr.mBottom, kvpalette::veil(0.05f));
+						addText(mText, llformat("%d", i + 1), sm, rr.mLeft + 8, (rr.mTop + rr.mBottom) / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
+						addText(mText, fitText(sm, an.mName, list_w - 70), sm, rr.mLeft + 30, (rr.mTop + rr.mBottom) / 2, playing ? kGood : kText, DXFont::LEFT, DXFont::VCENTER);
 						if (playing && power)
 						{
 							const F64 t = LLTimer::getElapsedSeconds();
@@ -701,7 +707,7 @@ S32 KVAOView::run(bool paint)
 					const F32 fr = (F32)mListScroll / (F32)std::max(1, count * kRowHeight - list_h);
 					const S32 thumb_top = mList.mTop - 2 - (S32)(fr * (F32)(th - thumb_h));
 					mTrack = LLRect(mList.mRight - 9, mList.mTop - 2, mList.mRight - 1, mList.mBottom + 2);
-					dx_rect_2d(LLRect(mList.mRight - 6, thumb_top, mList.mRight - 3, thumb_top - thumb_h), withAlpha(mA, over(mTrack) || mDragList ? 0.8f : 0.45f), true);
+					kvui::scrollThumb(LLRect(mList.mRight - 6, thumb_top, mList.mRight - 3, thumb_top - thumb_h), mA, over(mTrack) || mDragList);
 					addHit(mTrack, H_LISTSCROLL);
 				}
 			}
@@ -735,11 +741,11 @@ S32 KVAOView::run(bool paint)
 					const S32 sw_w = 36;
 					const S32 mid = y - bh / 2;
 					const LLRect rnd(rx - (sm->getWidth("Random") + 8 + sw_w), y, rx, y - bh);
-					addText(mText, "Random", sm, rnd.mLeft + 2, mid, cyc && cyc_en ? kDim : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+					addText(mText, "Random", sm, rnd.mLeft + 2, mid, cyc && cyc_en ? kDim : kMute, DXFont::LEFT, DXFont::VCENTER);
 					drawSwitchAt(rnd.mRight - 2, mid, st && st->mRandom, cyc && cyc_en);
 					if (cyc && cyc_en) { addHit(rnd, H_RANDOM); }
 					const LLRect cy(rnd.mLeft - 10 - (sm->getWidth("Cycle") + 8 + sw_w), y, rnd.mLeft - 10, y - bh);
-					addText(mText, "Cycle", sm, cy.mLeft + 2, mid, cyc_en ? kDim : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+					addText(mText, "Cycle", sm, cy.mLeft + 2, mid, cyc_en ? kDim : kMute, DXFont::LEFT, DXFont::VCENTER);
 					drawSwitchAt(cy.mRight - 2, mid, cyc, cyc_en);
 					if (cyc_en) { addHit(cy, H_CYCLE); }
 				}
@@ -754,7 +760,7 @@ S32 KVAOView::run(bool paint)
 					const bool cyc = st && st->mCycle;
 					const bool en = states_ok && !reloading && cyc;
 					const F32 seconds = st ? st->mCycleTime : 0.f;
-					addText(mText, "Cycle time", sm, pad + 2, y - rh / 2, en ? kDim : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+					addText(mText, "Cycle time", sm, pad + 2, y - rh / 2, en ? kDim : kMute, DXFont::LEFT, DXFont::VCENTER);
 					const S32 sx0 = pad + sm->getWidth("Cycle time") + 16;
 					const S32 step = rh - 4;
 					const LLRect plus(W - pad - step, y - 2, W - pad, y - 2 - step);
@@ -763,8 +769,8 @@ S32 KVAOView::run(bool paint)
 					const LLRect ro(minus.mLeft - 8 - ro_w, y, minus.mLeft - 8, y - rh);
 					const LLRect track(sx0, y - rh / 2 + 3, ro.mLeft - 12, y - rh / 2 - 3);
 					mSliderRect = LLRect(track.mLeft - 4, y, track.mRight + 4, y - rh);
-					gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-					dx_rect_2d(track, LLColor4(1.f, 1.f, 1.f, 0.10f), true);
+					gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+					dx_rect_2d(track, kvpalette::veil(0.10f), true);
 					const F32 fr = std::clamp(seconds / (F32)kSliderMax, 0.f, 1.f);
 					const S32 kx = track.mLeft + (S32)(fr * (F32)track.getWidth());
 					dx_rect_2d(LLRect(track.mLeft, track.mTop, kx, track.mBottom), withAlpha(en ? mA : kMute, 0.65f), true);
@@ -773,7 +779,7 @@ S32 KVAOView::run(bool paint)
 					dx_rect_2d(ro, LLColor4(0.f, 0.f, 0.f, 0.35f), true);
 					dx_rect_2d(ro, withAlpha(en ? mA : kMute, 0.35f), false);
 					const std::string readout = seconds <= 0.f ? std::string("off") : llformat("%d s", (S32)std::round(seconds));
-					addText(mText, readout, bold, (ro.mLeft + ro.mRight) / 2, (ro.mTop + ro.mBottom) / 2, en ? mA : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+					addText(mText, readout, bold, (ro.mLeft + ro.mRight) / 2, (ro.mTop + ro.mBottom) / 2, en ? mA : kMute, DXFont::HCENTER, DXFont::VCENTER);
 					button(minus, "-", false, en);
 					if (en) { addHit(minus, H_STEP, -1); }
 					button(plus, "+", false, en);
@@ -789,7 +795,7 @@ S32 KVAOView::run(bool paint)
 				{
 					mDropRect = LLRect(pad, y, pad + cw, y - dh);
 					const bool hot = LLTimer::getElapsedSeconds() < f->mDropHotUntil;
-					gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+					gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 					if (hot) { dx_rect_2d(mDropRect, withAlpha(mA, 0.14f), true); }
 					const LLColor4 dc = withAlpha(mA, hot ? 0.95f : 0.5f);
 					for (S32 t = mDropRect.mLeft; t < mDropRect.mRight; t += 8)
@@ -804,7 +810,7 @@ S32 KVAOView::run(bool paint)
 						dx_line_2d(mDropRect.mLeft, t, mDropRect.mLeft, e, dc);
 						dx_line_2d(mDropRect.mRight, t, mDropRect.mRight, e, dc);
 					}
-					addText(mText, "Drop an animation notecard or animations here", sm, (mDropRect.mLeft + mDropRect.mRight) / 2, (mDropRect.mTop + mDropRect.mBottom) / 2, hot ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+					addText(mText, "Drop an animation notecard or animations here", sm, (mDropRect.mLeft + mDropRect.mRight) / 2, (mDropRect.mTop + mDropRect.mBottom) / 2, hot ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
 				}
 				y -= dh + 10;
 			}
@@ -858,7 +864,7 @@ S32 KVAOView::run(bool paint)
 					for (const LinkSeg& sg : lay.segs) { addText(mText, sg.text, sm, row.mLeft + 6 + sg.x, oy - 4 - mLh - 3 - sg.line * (mLh + 2), kMute); }
 					drawSwitchAt(row.mRight - 6, (row.mTop + row.mBottom) / 2, on, en);
 					if (en) { addHit(row, H_OPT, o.code); }
-					if (i < 3) { gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE); dx_line_2d(row.mLeft + 6, row.mBottom, row.mRight - 6, row.mBottom, LLColor4(1.f, 1.f, 1.f, 0.07f)); }
+					if (i < 3) { gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE); dx_line_2d(row.mLeft + 6, row.mBottom, row.mRight - 6, row.mBottom, kvpalette::veil(0.07f)); }
 				}
 				oy -= heights[i];
 			}
@@ -870,11 +876,11 @@ S32 KVAOView::run(bool paint)
 		const S32 fh = mLh + 10;
 		if (paint)
 		{
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 			dx_rect_2d(LLRect(0, y + 2, W, y - fh), kBar, true);
-			dx_line_2d(0, y + 2, W, y + 2, LLColor4(1.f, 1.f, 1.f, 0.10f));
+			dx_line_2d(0, y + 2, W, y + 2, kvpalette::veil(0.10f));
 			if (reloading) { footer = "Reloading the overrider..."; }
-			addText(mText, fitText(sm, footer, W - 20), sm, 10, y - fh / 2 + 1, reloading ? kGood : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+			addText(mText, fitText(sm, footer, W - 20), sm, 10, y - fh / 2 + 1, reloading ? kGood : kMute, DXFont::LEFT, DXFont::VCENTER);
 		}
 		y -= fh;
 	}
@@ -894,7 +900,7 @@ S32 KVAOView::run(bool paint)
 // the sets, as a card under the set button
 void KVAOView::drawDropdown(FloaterAO* f, const LLRect& anchor)
 {
-	LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+	DXFont* sm = DXFont::getFontSansSerifSmall();
 	AOEngine& engine = AOEngine::instance();
 	addHit(LLRect(0, mH, mW, 0), H_DROPBG);
 	const S32 rh = mLh + 10;
@@ -902,7 +908,7 @@ void KVAOView::drawDropdown(FloaterAO* f, const LLRect& anchor)
 	const S32 shown = std::max(1, std::min(n, 8));
 	mDropScroll = std::clamp(mDropScroll, 0, std::max(0, n - shown));
 	const LLRect cardr(anchor.mLeft, anchor.mBottom - 2, anchor.mRight + 40, anchor.mBottom - 2 - shown * rh - 6);
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	fillChamfer(cardr, 4, kvtheme::themed(LLColor4(0.03f, 0.06f, 0.10f, 0.98f)), kvtheme::themed(LLColor4(0.02f, 0.045f, 0.08f, 0.98f)));
 	outlineChamfer(cardr, 4, withAlpha(mA, 0.9f));
 	addHit(cardr, H_DROPBG + 1000);
@@ -914,13 +920,13 @@ void KVAOView::drawDropdown(FloaterAO* f, const LLRect& anchor)
 		const LLRect r(cardr.mLeft + 3, cardr.mTop - 3 - i * rh, cardr.mRight - 3, cardr.mTop - 3 - (i + 1) * rh);
 		const bool sel = s->getName() == f->mSetName;
 		const bool hov = over(r);
-		gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+		gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 		if (hov) { dx_rect_2d(r, withAlpha(mA, 0.25f), true); }
 		else if (sel) { dx_rect_2d(r, withAlpha(mA, 0.12f), true); }
 		std::string label = s->getName();
 		if (s == engine.getDefaultSet()) { label += " (default)"; }
-		addText(mText, fitText(sm, label, r.getWidth() - 60), sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, sel ? mA : kText, LLFontDX::LEFT, LLFontDX::VCENTER);
-		if (s == engine.getCurrentSet()) { addText(mText, "active", sm, r.mRight - 8, (r.mTop + r.mBottom) / 2, kGood, LLFontDX::RIGHT, LLFontDX::VCENTER); }
+		addText(mText, fitText(sm, label, r.getWidth() - 60), sm, r.mLeft + 8, (r.mTop + r.mBottom) / 2, sel ? mA : kText, DXFont::LEFT, DXFont::VCENTER);
+		if (s == engine.getCurrentSet()) { addText(mText, "active", sm, r.mRight - 8, (r.mTop + r.mBottom) / 2, kGood, DXFont::RIGHT, DXFont::VCENTER); }
 		addHit(r, H_SETITEM, idx, s->getName());
 	}
 }
@@ -966,7 +972,7 @@ void KVAOView::finishRename()
 
 void KVAOView::draw()
 {
-	themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
+	themeColors(kvui::windowTheme(this), mA, mB);
 	metrics();
 	const LLRect rect = getLocalRect();
 	mW = rect.getWidth();
@@ -975,7 +981,7 @@ void KVAOView::draw()
 	setToolTip(LLStringExplicit(std::string()));
 	FloaterAO* f = floater();
 
-	gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 	softBackdrop(rect, kBg, mA, mB);
 	LLLocalClipRect clip(rect);
 	if (f)
@@ -1065,7 +1071,7 @@ void KVAOView::act(const Hit& h)
 	case H_SITS: if (f->mSelectedSet) { f->onCheckOverrideSits(!f->mSelectedSet->getSitOverride()); } break;
 	case H_MORE: if (f->mMore) { f->onClickLess(); } else { f->onClickMore(); } break;
 	case H_TAB: mTab = h.a; break;
-	case H_THEME: gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount); break;
+	case H_THEME: kvui::nextWindowTheme(this); break;
 	case H_ACTIVATE: f->onClickActivate(); break;
 	case H_DEFAULT: f->onCheckDefault(); break;
 	case H_ADD: f->onClickAdd(); break;

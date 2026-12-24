@@ -80,7 +80,7 @@ public:
 	/// through the queue.
 	///
 	/// Threading:  callable by any thread.
-    void addOp(const opPtr_t &op);
+    void addOp(opPtr_t op);
 
 	/// Fetch an operation from the head of the queue.  Returns
 	/// NULL if none exists.

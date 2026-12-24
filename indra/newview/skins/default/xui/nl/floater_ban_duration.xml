@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="ban_duration" title="Duur van verbanning"><button name="cancel_btn" label="Annuleer" /><button name="ok_btn" label="OK" /><radio_group name="ban_duration_radio"><radio_item name="always_radio" label="Altijd">Always</radio_item><radio_item name="temporary_radio" label="Tijdelijk">Temporary</radio_item></radio_group><text name="duration_textbox">Duur van verbanning:</text><text name="hours_textbox">uur.</text></floater>

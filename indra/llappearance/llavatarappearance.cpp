@@ -214,7 +214,6 @@ LLAvatarAppearance::LLAvatarAppearance(LLWearableData* wearable_data) :
         baked_data.mTexLayerSet = nullptr;  // S24 nullptr replaces NULL
         baked_data.mIsLoaded = false;
         baked_data.mIsUsed = false;
-        baked_data.mMaskTexName = 0;
         baked_data.mTextureIndex = sAvatarDictionary->bakedToLocalTextureIndex((LLAvatarAppearanceDefines::EBakedTextureIndex)i);
         ++i;
     }

@@ -24,9 +24,6 @@
 
 /*[EXTRA_CODE_HERE]*/
 
-Texture2D diffuseMap : register(t0);
-SamplerState diffuseMapSampler : register(s0);
-
 uniform float minimum_alpha;
 
 void bayerDitherDiscard(float alpha, float threshold, float4 fragCoord);
@@ -38,11 +35,14 @@ struct PSInput
     float target_pos_x : TEXCOORD1;
     float4 vertex_color : COLOR0;
     float2 vary_texcoord0 : TEXCOORD2;
+    nointerpolation int vary_texture_index : VARYTEXTUREINDEX;
 };
 
 float4 main(PSInput IN) : SV_Target
 {
-    float alpha = diffuseMap.Sample(diffuseMapSampler, IN.vary_texcoord0.xy).a;
+    // [S24] batched faces each have their own texture
+    vary_texture_index = IN.vary_texture_index;
+    float alpha = diffuseLookup(IN.vary_texcoord0.xy).a;
 
     if (alpha < minimum_alpha)
     {

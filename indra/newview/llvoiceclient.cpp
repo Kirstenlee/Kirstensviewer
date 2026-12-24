@@ -42,6 +42,7 @@
 #include "lltrans.h"
 #include "lluiusage.h"
 #include "llnearbyvoicemoderation.h"
+#include "llappviewer.h"
 
 const F32 LLVoiceClient::OVERDRIVEN_POWER_LEVEL = 0.7f;
 

@@ -28,8 +28,8 @@
 #define LL_LLTEXLAYER_H
 
 #include <deque>
-#include "llhlslshader.h"
-#include "lldxtexture.h"
+#include "DXShaderProgram.h"
+#include "DXTextureBase.h"
 #include "llavatarappearancedefines.h"
 #include "lltexlayerparams.h"
 
@@ -297,7 +297,6 @@ public:
     DXTextureBase*        getTexture(const std::string& file_name, bool is_mask);
     LLImageTGA*         getImageTGA(const std::string& file_name);
     void                deleteCachedImages();
-    void                dumpByteCount() const;
 protected:
     bool                loadImageRaw(const std::string& file_name, LLImageRaw* image_raw);
 private:

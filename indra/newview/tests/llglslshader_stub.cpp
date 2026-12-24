@@ -24,16 +24,16 @@
  * $/LicenseInfo$
  */
 
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 
-void LLHLSLShader::uniform1f(const std::string& uniform, F32 num)
+void DXShaderProgram::uniform1f(const std::string& uniform, F32 num)
 {
 }
 
-void LLHLSLShader::uniform3fv(const std::string& uniform, U32 count, const F32 *v)
+void DXShaderProgram::uniform3fv(const std::string& uniform, U32 count, const F32 *v)
 {
 }
 
-void LLHLSLShader::uniform4fv(U32 index, U32 count, const F32* v)
+void DXShaderProgram::uniform4fv(U32 index, U32 count, const F32* v)
 {
 }

@@ -32,7 +32,7 @@
 #include "lldictionary.h"
 #include "llinventorydefines.h"
 #include "llui.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "llwearabletype.h"
 #include "llinventorysettings.h"
 
@@ -50,7 +50,7 @@ class LLIconDictionary : public LLSingleton<LLIconDictionary>,
     LLSINGLETON(LLIconDictionary);
 };
 
-typedef LLPointer<LLUIImage> LLUIImagePtr;
+typedef LLPointer<DXUIImage> DXUIImagePtr;
 
 LLIconDictionary::LLIconDictionary()
 {
@@ -109,7 +109,7 @@ LLIconDictionary::LLIconDictionary()
     addEntry(LLInventoryType::ICONNAME_NONE,                    new IconEntry("NONE"));
 }
 
-LLUIImagePtr LLInventoryIcon::getIcon(LLAssetType::EType asset_type,
+DXUIImagePtr LLInventoryIcon::getIcon(LLAssetType::EType asset_type,
                                       LLInventoryType::EType inventory_type,
                                       U32 misc_flag,
                                       bool item_is_multi)
@@ -118,7 +118,7 @@ LLUIImagePtr LLInventoryIcon::getIcon(LLAssetType::EType asset_type,
     return LLUI::getUIImage(icon_name);
 }
 
-LLUIImagePtr LLInventoryIcon::getIcon(LLInventoryType::EIconName idx)
+DXUIImagePtr LLInventoryIcon::getIcon(LLInventoryType::EIconName idx)
 {
     return LLUI::getUIImage(getIconName(idx));
 }

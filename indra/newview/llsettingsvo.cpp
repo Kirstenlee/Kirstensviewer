@@ -30,7 +30,6 @@
 #include "llviewercontrol.h"
 #include "llsettingsvo.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 #include <algorithm>
@@ -39,7 +38,7 @@
 #include "llfasttimer.h"
 #include "v3colorutil.h"
 
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llviewershadermgr.h"
 
 #include "llagent.h"
@@ -362,59 +361,53 @@ void LLSettingsVOBase::getSettingsInventory(const LLUUID &inventoryId, inventory
 
 }
 
+// [S24] native environment file: the settings without their asset id and permission flags
 bool LLSettingsVOBase::exportFile(const LLSettingsBase::ptr_t &settings, const std::string &filename, LLSDSerialize::ELLSD_Serialize format)
 {
-    try
-    {
-        std::ofstream file(filename, std::ios::out | std::ios::trunc);
-        file.exceptions(std::ios_base::failbit | std::ios_base::badbit);
+    LLSD data = settings->cloneSettings();
+    data.erase(LLSettingsBase::SETTING_ASSETID);
+    data.erase(LLSettingsBase::SETTING_FLAGS);
 
-        if (!file)
-        {
-            LL_WARNS("SETTINGS") << "Unable to open '" << filename << "' for writing." << LL_ENDL;
-            return false;
-        }
-
-        LLSDSerialize::serialize(settings->getSettings(), file, format);
-    }
-    catch (const std::ios_base::failure &e)
+    llofstream file(filename.c_str(), std::ios::out | std::ios::trunc);
+    if (!file.is_open())
     {
-        LL_WARNS("SETTINGS") << "Unable to save settings to file '" << filename << "': " << e.what() << LL_ENDL;
+        LL_WARNS("SETTINGS") << "Unable to open '" << filename << "' for writing." << LL_ENDL;
         return false;
     }
-
-    return true;
+    LLSDSerialize::serialize(data, file, format);
+    file.close();
+    return !file.fail();
 }
 
+// [S24] files come from anywhere: anything that does not validate is refused, not merely logged
 LLSettingsBase::ptr_t LLSettingsVOBase::importFile(const std::string &filename)
 {
     LLSD settings;
-
-    try
+    llifstream file(filename.c_str(), std::ios::in);
+    if (!file.is_open() || !LLSDSerialize::deserialize(settings, file, LLSDSerialize::SIZE_UNLIMITED)
+        || !settings.isMap() || !settings.has(SETTING_TYPE))
     {
-        std::ifstream file(filename, std::ios::in);
-        file.exceptions(std::ios_base::failbit | std::ios_base::badbit);
-
-        if (!file)
-        {
-            LL_WARNS("SETTINGS") << "Unable to open '" << filename << "' for reading." << LL_ENDL;
-            return LLSettingsBase::ptr_t();
-        }
-
-        if (!LLSDSerialize::deserialize(settings, file, LLSDSerialize::SIZE_UNLIMITED))
-        {
-            LL_WARNS("SETTINGS") << "Unable to deserialize settings from '" << filename << "'" << LL_ENDL;
-            return LLSettingsBase::ptr_t();
-        }
-    }
-    catch (const std::ios_base::failure &e)
-    {
-        LL_WARNS("SETTINGS") << "Unable to save settings to file '" << filename << "': " << e.what() << LL_ENDL;
         return LLSettingsBase::ptr_t();
     }
+    settings.erase(LLSettingsBase::SETTING_ASSETID);
+    settings.erase(LLSettingsBase::SETTING_FLAGS);
 
+    const std::string type = settings[SETTING_TYPE].asString();
+    validation_list_t validations;
+    if (type == "sky") { validations = LLSettingsSky::validationList(); }
+    else if (type == "water") { validations = LLSettingsWater::validationList(); }
+    else if (type == "daycycle") { validations = LLSettingsDay::validationList(); }
+    else { return LLSettingsBase::ptr_t(); }
+
+    LLSD checked = llsd_clone(settings);    // validation alters what it is given
+    if (!LLSettingsBase::settingValidation(checked, validations)["success"].asBoolean())
+    {
+        LL_WARNS("SETTINGS") << "'" << filename << "' failed validation" << LL_ENDL;
+        return LLSettingsBase::ptr_t();
+    }
     return createFromLLSD(settings);
 }
+
 
 LLSettingsBase::ptr_t LLSettingsVOBase::createFromLLSD(const LLSD &settings)
 {
@@ -676,17 +669,24 @@ void LLSettingsVOSky::updateSettings()
     F32 sun_dynamic_range = llmax(sdr(), 0.0001f);
     mSceneLightStrength = 2.0f * (0.75f + sun_dynamic_range * dp);
 
-    gSky.setSunAndMoonDirectionsCFR(sun_direction, moon_direction);
-    gSky.setSunTextures(getSunTextureId(), getNextSunTextureId());
-    gSky.setMoonTextures(getMoonTextureId(), getNextMoonTextureId());
-    gSky.setCloudNoiseTextures(getCloudNoiseTextureId(), getNextCloudNoiseTextureId());
-    gSky.setBloomTextures(getBloomTextureId(), getNextBloomTextureId());
-
-    gSky.setSunScale(getSunScale());
-    gSky.setMoonScale(getMoonScale());
+    pushToWorld(*this);
 }
 
-void draw_color(LLShaderUniforms* shader, const LLColor3& col, S32 shader_key)
+// [S24] Any sky that changes pushes here, in use or not. LLEnvironment::updateSettingsUniforms
+// pushes the sky in use afterwards, so it always has the last word.
+void LLSettingsVOSky::pushToWorld(const LLSettingsSky& sky)
+{
+    gSky.setSunAndMoonDirectionsCFR(sky.getSunDirection(), sky.getMoonDirection());
+    gSky.setSunTextures(sky.getSunTextureId(), sky.getNextSunTextureId());
+    gSky.setMoonTextures(sky.getMoonTextureId(), sky.getNextMoonTextureId());
+    gSky.setCloudNoiseTextures(sky.getCloudNoiseTextureId(), sky.getNextCloudNoiseTextureId());
+    gSky.setBloomTextures(sky.getBloomTextureId(), sky.getNextBloomTextureId());
+
+    gSky.setSunScale(sky.getSunScale());
+    gSky.setMoonScale(sky.getMoonScale());
+}
+
+void draw_color(DXShaderUniforms* shader, const LLColor3& col, S32 shader_key)
 {
     // always identify as a radiance pass if desaturating irradiance is disabled
     static LLCachedControl<bool> desaturate_irradiance(gSavedSettings, "RenderDesaturateIrradiance", true);
@@ -707,8 +707,8 @@ void draw_color(LLShaderUniforms* shader, const LLColor3& col, S32 shader_key)
 
         switch (shader_key)
         {
-        case LLShaderMgr::BLUE_HORIZON:
-        case LLShaderMgr::BLUE_DENSITY:
+        case DXShaderLibrary::BLUE_HORIZON:
+        case DXShaderLibrary::BLUE_DENSITY:
             vect4 = max_vec(vect4);
             break;
         }
@@ -718,33 +718,33 @@ void draw_color(LLShaderUniforms* shader, const LLColor3& col, S32 shader_key)
     shader->uniform3fv(shader_key, LLVector3(vect4.mV));
 }
 
-inline void draw_real(LLShaderUniforms* shader, F32 value, S32 shader_key)
+inline void draw_real(DXShaderUniforms* shader, F32 value, S32 shader_key)
 {
     shader->uniform1f(shader_key, value);
 }
 
 void LLSettingsVOSky::applyToUniforms(void* ptarget)
 {
-    LLShaderUniforms* shader = &((LLShaderUniforms*)ptarget)[LLHLSLShader::SG_ANY];
+    DXShaderUniforms* shader = &((DXShaderUniforms*)ptarget)[DXShaderProgram::SG_ANY];
 
-    draw_color(shader, getAmbientColor(), LLShaderMgr::AMBIENT);
-    draw_color(shader, getBlueDensity(), LLShaderMgr::BLUE_DENSITY);
-    draw_color(shader, getBlueHorizon(), LLShaderMgr::BLUE_HORIZON);
-    draw_real(shader, getHazeDensity(), LLShaderMgr::HAZE_DENSITY);
-    draw_real(shader, getHazeHorizon(), LLShaderMgr::HAZE_HORIZON);
-    draw_real(shader, getDensityMultiplier(), LLShaderMgr::DENSITY_MULTIPLIER);
-    draw_real(shader, getDistanceMultiplier(), LLShaderMgr::DISTANCE_MULTIPLIER);
-    draw_color(shader, getCloudPosDensity2(), LLShaderMgr::CLOUD_POS_DENSITY2);
-    draw_real(shader, getCloudScale(), LLShaderMgr::CLOUD_SCALE);
-    draw_real(shader, getCloudShadow(), LLShaderMgr::CLOUD_SHADOW);
-    draw_real(shader, getCloudVariance(), LLShaderMgr::CLOUD_VARIANCE);
-    draw_color(shader, getGlow(), LLShaderMgr::GLOW);
-    draw_real(shader, getMaxY(), LLShaderMgr::MAX_Y);
-    draw_real(shader, getMoonBrightness(), LLShaderMgr::MOON_BRIGHTNESS);
-    draw_real(shader, getSkyMoistureLevel(), LLShaderMgr::MOISTURE_LEVEL);
-    draw_real(shader, getSkyDropletRadius(), LLShaderMgr::DROPLET_RADIUS);
-    draw_real(shader, getSkyIceLevel(), LLShaderMgr::ICE_LEVEL);
-    draw_real(shader, getReflectionProbeAmbiance(), LLShaderMgr::REFLECTION_PROBE_AMBIANCE);
+    draw_color(shader, getAmbientColor(), DXShaderLibrary::AMBIENT);
+    draw_color(shader, getBlueDensity(), DXShaderLibrary::BLUE_DENSITY);
+    draw_color(shader, getBlueHorizon(), DXShaderLibrary::BLUE_HORIZON);
+    draw_real(shader, getHazeDensity(), DXShaderLibrary::HAZE_DENSITY);
+    draw_real(shader, getHazeHorizon(), DXShaderLibrary::HAZE_HORIZON);
+    draw_real(shader, getDensityMultiplier(), DXShaderLibrary::DENSITY_MULTIPLIER);
+    draw_real(shader, getDistanceMultiplier(), DXShaderLibrary::DISTANCE_MULTIPLIER);
+    draw_color(shader, getCloudPosDensity2(), DXShaderLibrary::CLOUD_POS_DENSITY2);
+    draw_real(shader, getCloudScale(), DXShaderLibrary::CLOUD_SCALE);
+    draw_real(shader, getCloudShadow(), DXShaderLibrary::CLOUD_SHADOW);
+    draw_real(shader, getCloudVariance(), DXShaderLibrary::CLOUD_VARIANCE);
+    draw_color(shader, getGlow(), DXShaderLibrary::GLOW);
+    draw_real(shader, getMaxY(), DXShaderLibrary::MAX_Y);
+    draw_real(shader, getMoonBrightness(), DXShaderLibrary::MOON_BRIGHTNESS);
+    draw_real(shader, getSkyMoistureLevel(), DXShaderLibrary::MOISTURE_LEVEL);
+    draw_real(shader, getSkyDropletRadius(), DXShaderLibrary::DROPLET_RADIUS);
+    draw_real(shader, getSkyIceLevel(), DXShaderLibrary::ICE_LEVEL);
+    draw_real(shader, getReflectionProbeAmbiance(), DXShaderLibrary::REFLECTION_PROBE_AMBIANCE);
 }
 
 void LLSettingsVOSky::applySpecial(void *ptarget, bool force)
@@ -753,13 +753,13 @@ void LLSettingsVOSky::applySpecial(void *ptarget, bool force)
 
     bool irradiance_pass = gCubeSnapshot && !gPipeline.mSphereProbes.isRadiancePass();
 
-    LLShaderUniforms* shader = &((LLShaderUniforms*)ptarget)[LLHLSLShader::SG_DEFAULT];
+    DXShaderUniforms* shader = &((DXShaderUniforms*)ptarget)[DXShaderProgram::SG_DEFAULT];
     {
         shader->uniform3fv(LLViewerShaderMgr::LIGHTNORM, light_direction);
-        shader->uniform3fv(LLShaderMgr::WL_CAMPOSLOCAL, LLViewerCamera::getInstance()->getOrigin());
+        shader->uniform3fv(DXShaderLibrary::WL_CAMPOSLOCAL, LLViewerCamera::getInstance()->getOrigin());
     }
 
-    shader = &((LLShaderUniforms*)ptarget)[LLHLSLShader::SG_SKY];
+    shader = &((DXShaderUniforms*)ptarget)[DXShaderProgram::SG_SKY];
 
     shader->uniform3fv(LLViewerShaderMgr::LIGHTNORM, light_direction);
 
@@ -770,11 +770,11 @@ void LLSettingsVOSky::applySpecial(void *ptarget, bool force)
     // SL-13084 EEP added support for custom cloud textures -- flip them horizontally to match the preview of Clouds > Cloud Scroll
     // Keep in Sync!
     // * indra\newview\llsettingsvo.cpp
-    // * indra\newview\app_settings\shaders\windlight\cloudsV.glsl
-    // * indra\newview\app_settings\shaders\deferred\cloudsV.glsl
+    // * indra\newview\app_settings\shaders\windlight\cloudsV.hlsl
+    // * indra\newview\app_settings\shaders\deferred\cloudsV.hlsl
     cloud_scroll[0] = -cloud_scroll[0];
     vect_c_p_d1 += cloud_scroll;
-    shader->uniform3fv(LLShaderMgr::CLOUD_POS_DENSITY1, LLVector3(vect_c_p_d1.mV));
+    shader->uniform3fv(DXShaderLibrary::CLOUD_POS_DENSITY1, LLVector3(vect_c_p_d1.mV));
 
     LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
 
@@ -782,13 +782,13 @@ void LLSettingsVOSky::applySpecial(void *ptarget, bool force)
     LLVector3 sun_light_color = LLVector3(psky->getSunlightColor().mV);
     LLVector3 moon_light_color = LLVector3(psky->getMoonlightColor().mV);
 
-    shader->uniform3fv(LLShaderMgr::SUNLIGHT_COLOR, sun_light_color);
-    shader->uniform3fv(LLShaderMgr::MOONLIGHT_COLOR, moon_light_color);
+    shader->uniform3fv(DXShaderLibrary::SUNLIGHT_COLOR, sun_light_color);
+    shader->uniform3fv(DXShaderLibrary::MOONLIGHT_COLOR, moon_light_color);
 
-    shader->uniform3fv(LLShaderMgr::CLOUD_COLOR, LLVector3(psky->getCloudColor().mV));
+    shader->uniform3fv(DXShaderLibrary::CLOUD_COLOR, LLVector3(psky->getCloudColor().mV));
 
-    shader = &((LLShaderUniforms*)ptarget)[LLHLSLShader::SG_ANY];
-    shader->uniform1f(LLShaderMgr::SCENE_LIGHT_STRENGTH, mSceneLightStrength);
+    shader = &((DXShaderUniforms*)ptarget)[DXShaderProgram::SG_ANY];
+    shader->uniform1f(DXShaderLibrary::SCENE_LIGHT_STRENGTH, mSceneLightStrength);
 
     LLColor3 ambient(getTotalAmbient());
 
@@ -814,30 +814,30 @@ void LLSettingsVOSky::applySpecial(void *ptarget, bool force)
         psky->setTonemapMix(tonemap_mix_setting);
     }
 
-    shader->uniform1f(LLShaderMgr::SKY_SUNLIGHT_SCALE, hdr ? sunlight_hdr_scale : sunlight_scale);
-    shader->uniform1f(LLShaderMgr::SKY_AMBIENT_SCALE, ambient_scale);
-    shader->uniform1i(LLShaderMgr::CLASSIC_MODE, classic_mode);
+    shader->uniform1f(DXShaderLibrary::SKY_SUNLIGHT_SCALE, hdr ? sunlight_hdr_scale : sunlight_scale);
+    shader->uniform1f(DXShaderLibrary::SKY_AMBIENT_SCALE, ambient_scale);
+    shader->uniform1i(DXShaderLibrary::CLASSIC_MODE, classic_mode);
 
-    LLRender::sClassicMode = classic_mode;
+    DXRender::sClassicMode = classic_mode;
 
     F32 probe_ambiance = getReflectionProbeAmbiance();
 
     if (irradiance_pass)
     { // during an irradiance map update, disable ambient lighting (direct lighting only) and desaturate sky color (avoid tinting the world blue)
-        shader->uniform3fv(LLShaderMgr::AMBIENT, LLVector3::zero.mV);
+        shader->uniform3fv(DXShaderLibrary::AMBIENT, LLVector3::zero.mV);
         // S24: every other branch below explicitly sets SKY_HDR_SCALE - this one didn't, so the
         // sky/haze/atmospherics additive term (atmosphericsF.hlsl/hazeF.hlsl/softenLightF.hlsl)
         // silently kept whatever a prior MAIN-VIEW frame last uploaded to this shared uniform,
         // instead of a value consistent with this pass's own "neutral, direct-lighting-only"
         // intent. 1.f matches the same neutral baseline the final else branch below already uses.
-        shader->uniform1f(LLShaderMgr::SKY_HDR_SCALE, 1.f);
+        shader->uniform1f(DXShaderLibrary::SKY_HDR_SCALE, 1.f);
     }
     else
     {
         if (psky->getReflectionProbeAmbiance() != 0.f)
         {
-            shader->uniform3fv(LLShaderMgr::AMBIENT, LLVector3(ambient.mV));
-            shader->uniform1f(LLShaderMgr::SKY_HDR_SCALE, sqrtf(g)*2.0f); // use a modifier here so 1.0 maps to the "most desirable" default and the maximum value doesn't go off the rails
+            shader->uniform3fv(DXShaderLibrary::AMBIENT, LLVector3(ambient.mV));
+            shader->uniform1f(DXShaderLibrary::SKY_HDR_SCALE, sqrtf(g)*2.0f); // use a modifier here so 1.0 maps to the "most desirable" default and the maximum value doesn't go off the rails
 
             // Low quality setting
             if (!DXPipeline::sReflectionProbesEnabled)
@@ -845,33 +845,33 @@ void LLSettingsVOSky::applySpecial(void *ptarget, bool force)
         }
         else if (psky->canAutoAdjust() && should_auto_adjust)
         { // auto-adjust legacy sky to take advantage of probe ambiance
-            shader->uniform3fv(LLShaderMgr::AMBIENT, (ambient * auto_adjust_ambient_scale).mV);
-            shader->uniform1f(LLShaderMgr::SKY_HDR_SCALE, auto_adjust_hdr_scale);
+            shader->uniform3fv(DXShaderLibrary::AMBIENT, (ambient * auto_adjust_ambient_scale).mV);
+            shader->uniform1f(DXShaderLibrary::SKY_HDR_SCALE, auto_adjust_hdr_scale);
             LLColor3 blue_horizon = getBlueHorizon() * auto_adjust_blue_horizon_scale;
             LLColor3 blue_density = getBlueDensity() * auto_adjust_blue_density_scale;
             sun_light_color = sun_light_color * auto_adjust_sun_color_scale;
 
-            shader->uniform3fv(LLShaderMgr::SUNLIGHT_COLOR, sun_light_color.mV);
-            shader->uniform3fv(LLShaderMgr::BLUE_DENSITY, blue_density.mV);
-            shader->uniform3fv(LLShaderMgr::BLUE_HORIZON, blue_horizon.mV);
+            shader->uniform3fv(DXShaderLibrary::SUNLIGHT_COLOR, sun_light_color.mV);
+            shader->uniform3fv(DXShaderLibrary::BLUE_DENSITY, blue_density.mV);
+            shader->uniform3fv(DXShaderLibrary::BLUE_HORIZON, blue_horizon.mV);
 
             probe_ambiance = sAutoAdjustProbeAmbiance;
         }
         else
         {
-            shader->uniform1f(LLShaderMgr::SKY_HDR_SCALE, 1.f);
-            shader->uniform3fv(LLShaderMgr::AMBIENT, LLVector3(ambient.mV));
+            shader->uniform1f(DXShaderLibrary::SKY_HDR_SCALE, 1.f);
+            shader->uniform3fv(DXShaderLibrary::AMBIENT, LLVector3(ambient.mV));
         }
     }
 
-    shader->uniform1f(LLShaderMgr::REFLECTION_PROBE_AMBIANCE, probe_ambiance);
+    shader->uniform1f(DXShaderLibrary::REFLECTION_PROBE_AMBIANCE, probe_ambiance);
 
-    shader->uniform1i(LLShaderMgr::SUN_UP_FACTOR, getIsSunUp() ? 1 : 0);
-    shader->uniform1f(LLShaderMgr::SUN_MOON_GLOW_FACTOR, getSunMoonGlowFactor());
-    shader->uniform1f(LLShaderMgr::DENSITY_MULTIPLIER, getDensityMultiplier());
-    shader->uniform1f(LLShaderMgr::DISTANCE_MULTIPLIER, getDistanceMultiplier());
+    shader->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, getIsSunUp() ? 1 : 0);
+    shader->uniform1f(DXShaderLibrary::SUN_MOON_GLOW_FACTOR, getSunMoonGlowFactor());
+    shader->uniform1f(DXShaderLibrary::DENSITY_MULTIPLIER, getDensityMultiplier());
+    shader->uniform1f(DXShaderLibrary::DISTANCE_MULTIPLIER, getDistanceMultiplier());
 
-    shader->uniform1f(LLShaderMgr::GAMMA, g);
+    shader->uniform1f(DXShaderLibrary::GAMMA, g);
 }
 
 LLSettingsSky::parammapping_t LLSettingsVOSky::getParameterMap() const
@@ -884,33 +884,33 @@ LLSettingsSky::parammapping_t LLSettingsVOSky::getParameterMap() const
 
         // Todo: default 'legacy' values duplicate the ones from functions like getBlueDensity() find a better home for them
         // There is LLSettingsSky::defaults(), but it doesn't contain everything since it is geared towards creating new settings.
-        param_map[SETTING_AMBIENT] = DefaultParam(LLShaderMgr::AMBIENT, LLColor3(0.25f, 0.25f, 0.25f).getValue());
-        param_map[SETTING_BLUE_DENSITY] = DefaultParam(LLShaderMgr::BLUE_DENSITY, LLColor3(0.2447f, 0.4487f, 0.7599f).getValue());
-        param_map[SETTING_BLUE_HORIZON] = DefaultParam(LLShaderMgr::BLUE_HORIZON, LLColor3(0.4954f, 0.4954f, 0.6399f).getValue());
-        param_map[SETTING_HAZE_DENSITY] = DefaultParam(LLShaderMgr::HAZE_DENSITY, LLSD(0.7f));
-        param_map[SETTING_HAZE_HORIZON] = DefaultParam(LLShaderMgr::HAZE_HORIZON, LLSD(0.19f));
-        param_map[SETTING_DENSITY_MULTIPLIER] = DefaultParam(LLShaderMgr::DENSITY_MULTIPLIER, LLSD(0.0001f));
-        param_map[SETTING_DISTANCE_MULTIPLIER] = DefaultParam(LLShaderMgr::DISTANCE_MULTIPLIER, LLSD(0.8f));
+        param_map[SETTING_AMBIENT] = DefaultParam(DXShaderLibrary::AMBIENT, LLColor3(0.25f, 0.25f, 0.25f).getValue());
+        param_map[SETTING_BLUE_DENSITY] = DefaultParam(DXShaderLibrary::BLUE_DENSITY, LLColor3(0.2447f, 0.4487f, 0.7599f).getValue());
+        param_map[SETTING_BLUE_HORIZON] = DefaultParam(DXShaderLibrary::BLUE_HORIZON, LLColor3(0.4954f, 0.4954f, 0.6399f).getValue());
+        param_map[SETTING_HAZE_DENSITY] = DefaultParam(DXShaderLibrary::HAZE_DENSITY, LLSD(0.7f));
+        param_map[SETTING_HAZE_HORIZON] = DefaultParam(DXShaderLibrary::HAZE_HORIZON, LLSD(0.19f));
+        param_map[SETTING_DENSITY_MULTIPLIER] = DefaultParam(DXShaderLibrary::DENSITY_MULTIPLIER, LLSD(0.0001f));
+        param_map[SETTING_DISTANCE_MULTIPLIER] = DefaultParam(DXShaderLibrary::DISTANCE_MULTIPLIER, LLSD(0.8f));
 
         // Following values are always present, so we can just zero these ones, but used values from defaults()
         LLSD sky_defaults = LLSettingsSky::defaults();
 
-        param_map[SETTING_CLOUD_POS_DENSITY2] = DefaultParam(LLShaderMgr::CLOUD_POS_DENSITY2, sky_defaults[SETTING_CLOUD_POS_DENSITY2]);
-        param_map[SETTING_CLOUD_SCALE] = DefaultParam(LLShaderMgr::CLOUD_SCALE, sky_defaults[SETTING_CLOUD_SCALE]);
-        param_map[SETTING_CLOUD_SHADOW] = DefaultParam(LLShaderMgr::CLOUD_SHADOW, sky_defaults[SETTING_CLOUD_SHADOW]);
-        param_map[SETTING_CLOUD_VARIANCE] = DefaultParam(LLShaderMgr::CLOUD_VARIANCE, sky_defaults[SETTING_CLOUD_VARIANCE]);
-        param_map[SETTING_GLOW] = DefaultParam(LLShaderMgr::GLOW, sky_defaults[SETTING_GLOW]);
-        param_map[SETTING_MAX_Y] = DefaultParam(LLShaderMgr::MAX_Y, sky_defaults[SETTING_MAX_Y]);
+        param_map[SETTING_CLOUD_POS_DENSITY2] = DefaultParam(DXShaderLibrary::CLOUD_POS_DENSITY2, sky_defaults[SETTING_CLOUD_POS_DENSITY2]);
+        param_map[SETTING_CLOUD_SCALE] = DefaultParam(DXShaderLibrary::CLOUD_SCALE, sky_defaults[SETTING_CLOUD_SCALE]);
+        param_map[SETTING_CLOUD_SHADOW] = DefaultParam(DXShaderLibrary::CLOUD_SHADOW, sky_defaults[SETTING_CLOUD_SHADOW]);
+        param_map[SETTING_CLOUD_VARIANCE] = DefaultParam(DXShaderLibrary::CLOUD_VARIANCE, sky_defaults[SETTING_CLOUD_VARIANCE]);
+        param_map[SETTING_GLOW] = DefaultParam(DXShaderLibrary::GLOW, sky_defaults[SETTING_GLOW]);
+        param_map[SETTING_MAX_Y] = DefaultParam(DXShaderLibrary::MAX_Y, sky_defaults[SETTING_MAX_Y]);
 
-        //param_map[SETTING_SUNLIGHT_COLOR] = DefaultParam(LLShaderMgr::SUNLIGHT_COLOR, sky_defaults[SETTING_SUNLIGHT_COLOR]);
-        //param_map[SETTING_CLOUD_COLOR] = DefaultParam(LLShaderMgr::CLOUD_COLOR, sky_defaults[SETTING_CLOUD_COLOR]);
+        //param_map[SETTING_SUNLIGHT_COLOR] = DefaultParam(DXShaderLibrary::SUNLIGHT_COLOR, sky_defaults[SETTING_SUNLIGHT_COLOR]);
+        //param_map[SETTING_CLOUD_COLOR] = DefaultParam(DXShaderLibrary::CLOUD_COLOR, sky_defaults[SETTING_CLOUD_COLOR]);
 
-        param_map[SETTING_MOON_BRIGHTNESS] = DefaultParam(LLShaderMgr::MOON_BRIGHTNESS, sky_defaults[SETTING_MOON_BRIGHTNESS]);
-        param_map[SETTING_SKY_MOISTURE_LEVEL] = DefaultParam(LLShaderMgr::MOISTURE_LEVEL, sky_defaults[SETTING_SKY_MOISTURE_LEVEL]);
-        param_map[SETTING_SKY_DROPLET_RADIUS] = DefaultParam(LLShaderMgr::DROPLET_RADIUS, sky_defaults[SETTING_SKY_DROPLET_RADIUS]);
-        param_map[SETTING_SKY_ICE_LEVEL] = DefaultParam(LLShaderMgr::ICE_LEVEL, sky_defaults[SETTING_SKY_ICE_LEVEL]);
+        param_map[SETTING_MOON_BRIGHTNESS] = DefaultParam(DXShaderLibrary::MOON_BRIGHTNESS, sky_defaults[SETTING_MOON_BRIGHTNESS]);
+        param_map[SETTING_SKY_MOISTURE_LEVEL] = DefaultParam(DXShaderLibrary::MOISTURE_LEVEL, sky_defaults[SETTING_SKY_MOISTURE_LEVEL]);
+        param_map[SETTING_SKY_DROPLET_RADIUS] = DefaultParam(DXShaderLibrary::DROPLET_RADIUS, sky_defaults[SETTING_SKY_DROPLET_RADIUS]);
+        param_map[SETTING_SKY_ICE_LEVEL] = DefaultParam(DXShaderLibrary::ICE_LEVEL, sky_defaults[SETTING_SKY_ICE_LEVEL]);
 
-        param_map[SETTING_REFLECTION_PROBE_AMBIANCE] = DefaultParam(LLShaderMgr::REFLECTION_PROBE_AMBIANCE, sky_defaults[SETTING_REFLECTION_PROBE_AMBIANCE]);
+        param_map[SETTING_REFLECTION_PROBE_AMBIANCE] = DefaultParam(DXShaderLibrary::REFLECTION_PROBE_AMBIANCE, sky_defaults[SETTING_REFLECTION_PROBE_AMBIANCE]);
 // AdvancedAtmospherics TODO
 // Provide mappings for new shader params here
     }
@@ -1071,8 +1071,8 @@ void LLSettingsVOWater::applySpecial(void *ptarget, bool force)
 
     LLEnvironment& env = LLEnvironment::instance();
 
-    auto group = LLHLSLShader::SG_ANY;
-    LLShaderUniforms* shader = &((LLShaderUniforms*)ptarget)[group];
+    auto group = DXShaderProgram::SG_ANY;
+    DXShaderUniforms* shader = &((DXShaderUniforms*)ptarget)[group];
 
     {
         F32 water_height = env.getWaterHeight();
@@ -1112,39 +1112,39 @@ void LLSettingsVOWater::applySpecial(void *ptarget, bool force)
 
         DXDrawPoolAlpha::sWaterPlane = waterPlane;
 
-        shader->uniform4fv(LLShaderMgr::WATER_WATERPLANE, waterPlane.mV);
-        shader->uniform4fv(LLShaderMgr::CLIP_PLANE, glm::value_ptr(mirrorPlane));
+        shader->uniform4fv(DXShaderLibrary::WATER_WATERPLANE, waterPlane.mV);
+        shader->uniform4fv(DXShaderLibrary::CLIP_PLANE, glm::value_ptr(mirrorPlane));
         LLVector4 light_direction = env.getClampedLightNorm();
 
         if (gPipeline.mMirrorProbes.isMirrorPass())
         {
-            shader->uniform1f(LLShaderMgr::MIRROR_FLAG, 1);
+            shader->uniform1f(DXShaderLibrary::MIRROR_FLAG, 1);
         }
         else
         {
-            shader->uniform1f(LLShaderMgr::MIRROR_FLAG, 0);
+            shader->uniform1f(DXShaderLibrary::MIRROR_FLAG, 0);
         }
 
         F32 waterFogKS = 1.f / llmax(light_direction.mV[2], WATER_FOG_LIGHT_CLAMP);
 
-        shader->uniform1f(LLShaderMgr::WATER_FOGKS, waterFogKS);
+        shader->uniform1f(DXShaderLibrary::WATER_FOGKS, waterFogKS);
 
         F32 eyedepth = LLViewerCamera::getInstance()->getOrigin().mV[2] - water_height;
         bool underwater = (eyedepth <= 0.0f);
 
         F32 waterFogDensity = env.getCurrentWater()->getModifiedWaterFogDensity(underwater);
-        shader->uniform1f(LLShaderMgr::WATER_FOGDENSITY, waterFogDensity);
+        shader->uniform1f(DXShaderLibrary::WATER_FOGDENSITY, waterFogDensity);
 
         LLColor4 fog_color(env.getCurrentWater()->getWaterFogColor());
-        shader->uniform4fv(LLShaderMgr::WATER_FOGCOLOR, fog_color.mV);
+        shader->uniform4fv(DXShaderLibrary::WATER_FOGCOLOR, fog_color.mV);
 
-        shader->uniform3fv(LLShaderMgr::WATER_FOGCOLOR_LINEAR, linearColor3(fog_color).mV);
+        shader->uniform3fv(DXShaderLibrary::WATER_FOGCOLOR_LINEAR, linearColor3(fog_color).mV);
 
         F32 blend_factor = (F32)env.getCurrentWater()->getBlendFactor();
-        shader->uniform1f(LLShaderMgr::BLEND_FACTOR, blend_factor);
+        shader->uniform1f(DXShaderLibrary::BLEND_FACTOR, blend_factor);
 
         // update to normal lightnorm, water shader itself will use rotated lightnorm as necessary
-        shader->uniform3fv(LLShaderMgr::LIGHTNORM, light_direction.mV);
+        shader->uniform3fv(DXShaderLibrary::LIGHTNORM, light_direction.mV);
     }
 }
 
@@ -1153,12 +1153,18 @@ void LLSettingsVOWater::updateSettings()
     // base class clears dirty flag so as to not trigger recursive update
     LLSettingsBase::updateSettings();
 
+    pushToWorld(*this);
+}
+
+// [S24] As for the sky: the water in use is pushed again by updateSettingsUniforms().
+void LLSettingsVOWater::pushToWorld(const LLSettingsWater& water)
+{
     LLDrawPoolWater* pwaterpool = (LLDrawPoolWater*)DXPipeline::getPool(gPipeline, LLDrawPool::POOL_WATER);
     if (pwaterpool)
     {
-        pwaterpool->setTransparentTextures(getTransparentTextureID(), getNextTransparentTextureID());
-        pwaterpool->setOpaqueTexture(GetDefaultOpaqueTextureAssetId());
-        pwaterpool->setNormalMaps(getNormalMapID(), getNextNormalMapID());
+        pwaterpool->setTransparentTextures(water.getTransparentTextureID(), water.getNextTransparentTextureID());
+        pwaterpool->setOpaqueTexture(water.GetDefaultOpaqueTextureAssetId());
+        pwaterpool->setNormalMaps(water.getNormalMapID(), water.getNextNormalMapID());
     }
 }
 

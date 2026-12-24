@@ -105,15 +105,7 @@ bool LLLocationHistory::getMatchingItems(const std::string& substring, location_
     return result.size();
 }
 
-void LLLocationHistory::dump() const
-{
-    LL_INFOS() << "Location history dump:" << LL_ENDL;
-    int i = 0;
-    for (location_list_t::const_iterator it = mItems.begin(); it != mItems.end(); ++it, ++i)
-    {
-        LL_INFOS() << "#" << std::setw(2) << std::setfill('0') << i << ": " << it->getLocation() << LL_ENDL;
-    }
-}
+// [S24] dump() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLLocationHistory::save() const
 {

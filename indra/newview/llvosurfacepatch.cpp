@@ -32,16 +32,10 @@
 
 #include "lldrawable.h"
 #include "llface.h"
-#include "llprimitive.h"
-#include "llsky.h"
 #include "llsurfacepatch.h"
 #include "llsurface.h"
-#include "llviewerobjectlist.h"
 #include "llviewerregion.h"
-#include "llvlcomposition.h"
 #include "llvolume.h"
-#include "llvovolume.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 
@@ -49,16 +43,11 @@ F32 LLVOSurfacePatch::sLODFactor = 1.f;
 
 LLVOSurfacePatch::LLVOSurfacePatch(const LLUUID &id, const LLPCode pcode, LLViewerRegion *regionp)
     :   LLStaticViewerObject(id, pcode, regionp),
-        mDirtiedPatch(false),
         mPool(NULL),
-        mBaseComp(0),
         mPatchp(NULL),
-        mDirtyTexture(false),
-        mDirtyTerrain(false),
         mLastNorthStride(0),
         mLastEastStride(0),
-        mLastStride(0),
-        mLastLength(0)
+        mLastStride(0)
 {
     // Terrain must draw during selection passes so it can block objects behind it.
     mbCanSelect = true;
@@ -68,7 +57,6 @@ LLVOSurfacePatch::LLVOSurfacePatch(const LLUUID &id, const LLPCode pcode, LLView
 
 LLVOSurfacePatch::~LLVOSurfacePatch()
 {
-    mPatchp = NULL;
 }
 
 
@@ -115,22 +103,6 @@ LLDrawable *LLVOSurfacePatch::createDrawable(LLPipeline *pipeline)
 
     mDrawable->setRenderType(LLPipeline::RENDER_TYPE_TERRAIN);
 
-    mBaseComp = llfloor(mPatchp->getMinComposition());
-    S32 min_comp, max_comp, range;
-    min_comp = llfloor(mPatchp->getMinComposition());
-    max_comp = llceil(mPatchp->getMaxComposition());
-    range = (max_comp - min_comp);
-    range++;
-    if (range > 3)
-    {
-        if ((mPatchp->getMinComposition() - min_comp) > (max_comp - mPatchp->getMaxComposition()))
-        {
-            // The top side runs over more
-            mBaseComp++;
-        }
-        range = 3;
-    }
-
     LLFacePool *poolp = getPool();
 
     mDrawable->addFace(poolp, NULL);
@@ -152,38 +124,14 @@ bool LLVOSurfacePatch::updateGeometry(LLDrawable *drawable)
 
     dirtySpatialGroup();
 
-    S32 min_comp, max_comp, range;
-    min_comp = lltrunc(mPatchp->getMinComposition());
-    max_comp = lltrunc(ceil(mPatchp->getMaxComposition()));
-    range = (max_comp - min_comp);
-    range++;
-    S32 new_base_comp = lltrunc(mPatchp->getMinComposition());
-    if (range > 3)
-    {
-        if ((mPatchp->getMinComposition() - min_comp) > (max_comp - mPatchp->getMaxComposition()))
-        {
-            // The top side runs over more
-            new_base_comp++;
-        }
-        range = 3;
-    }
-
-    // Pick the two closest detail textures for this patch...
-    // Then create the draw pool for it.
-    // Actually, should get the average composition instead of the center.
-    mBaseComp = new_base_comp;
-
     //////////////////////////
     //
     // Figure out the strides
     //
     //
 
-    U32 patch_width, render_stride, north_stride, east_stride, length;
+    U32 render_stride, north_stride, east_stride;
     render_stride = mPatchp->getRenderStride();
-    patch_width = mPatchp->getSurface()->getGridsPerPatchEdge();
-
-    length = patch_width / render_stride;
 
     if (mPatchp->getNeighborPatch(NORTH))
     {
@@ -203,7 +151,6 @@ bool LLVOSurfacePatch::updateGeometry(LLDrawable *drawable)
         east_stride = render_stride;
     }
 
-    mLastLength = length;
     mLastStride = render_stride;
     mLastNorthStride = north_stride;
     mLastEastStride = east_stride;
@@ -228,8 +175,8 @@ void LLVOSurfacePatch::updateFaceSize(S32 idx)
         if (mLastStride)
         {
             getGeomSizesMain(mLastStride, num_vertices, num_indices);
-            getGeomSizesNorth(mLastStride, mLastNorthStride, num_vertices, num_indices);
-            getGeomSizesEast(mLastStride, mLastEastStride, num_vertices, num_indices);
+            getGeomSizesSeam(mLastStride, mLastNorthStride, num_vertices, num_indices);
+            getGeomSizesSeam(mLastStride, mLastEastStride, num_vertices, num_indices);
         }
 
         facep->setSize(num_vertices, num_indices);
@@ -241,17 +188,14 @@ bool LLVOSurfacePatch::updateLOD()
     return true;
 }
 
-void LLVOSurfacePatch::getTerrainGeometry(LLStrider<LLVector3> &verticesp,
+void LLVOSurfacePatch::getTerrainGeometry(LLFace* facep,
+                                              LLStrider<LLVector3> &verticesp,
                                               LLStrider<LLVector3> &normalsp,
                                               LLStrider<LLVector2> &texCoords0p,
                                               LLStrider<LLVector2> &texCoords1p,
                                               LLStrider<U16> &indicesp)
 {
-    LLFace* facep = mDrawable->getFace(0);
-    if (!facep)
-    {
-        return;
-    }
+    facep->mCenterAgent = mPatchp->getPointAgent(8, 8);
 
     U32 index_offset = facep->getGeomIndex();
 
@@ -311,8 +255,6 @@ void LLVOSurfacePatch::updateMainGeometry(LLFace *facep,
 
     if (num_vertices > 0)
     {
-        facep->mCenterAgent = mPatchp->getPointAgent(8, 8);
-
         // Generate patch points first
         for (j = 0; j < vert_size; j++)
         {
@@ -320,7 +262,7 @@ void LLVOSurfacePatch::updateMainGeometry(LLFace *facep,
             {
                 x = i * render_stride;
                 y = j * render_stride;
-                mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+                mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
                 verticesp++;
                 normalsp++;
                 texCoords0p++;
@@ -411,15 +353,13 @@ void LLVOSurfacePatch::updateNorthGeometry(LLFace *facep,
     {
         num_vertices = 2 * length + 1;
 
-        facep->mCenterAgent = (mPatchp->getPointAgent(8, 15) + mPatchp->getPointAgent(8, 16))*0.5f;
-
         // Main patch
         for (i = 0; i < length; i++)
         {
             x = i * render_stride;
             y = 16 - render_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -431,7 +371,7 @@ void LLVOSurfacePatch::updateNorthGeometry(LLFace *facep,
         {
             x = i * render_stride;
             y = 16;
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -459,15 +399,13 @@ void LLVOSurfacePatch::updateNorthGeometry(LLFace *facep,
         // North stride is longer (has less vertices)
         num_vertices = length + length/2 + 1;
 
-        facep->mCenterAgent = (mPatchp->getPointAgent(7, 15) + mPatchp->getPointAgent(8, 16))*0.5f;
-
         // Iterate through this patch's points
         for (i = 0; i < length; i++)
         {
             x = i * render_stride;
             y = 16 - render_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -480,7 +418,7 @@ void LLVOSurfacePatch::updateNorthGeometry(LLFace *facep,
             x = i * render_stride;
             y = 16;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -515,15 +453,13 @@ void LLVOSurfacePatch::updateNorthGeometry(LLFace *facep,
         half_length = length / 2;
         num_vertices = length + half_length + 1;
 
-        facep->mCenterAgent = (mPatchp->getPointAgent(15, 7) + mPatchp->getPointAgent(16, 8))*0.5f;
-
         // Iterate through this patch's points
         for (i = 0; i < length; i+=2)
         {
             x = i * north_stride;
             y = 16 - render_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -536,7 +472,7 @@ void LLVOSurfacePatch::updateNorthGeometry(LLFace *facep,
             x = i * north_stride;
             y = 16;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -596,15 +532,13 @@ void LLVOSurfacePatch::updateEastGeometry(LLFace *facep,
     {
         num_vertices = 2 * length + 1;
 
-        facep->mCenterAgent = (mPatchp->getPointAgent(8, 15) + mPatchp->getPointAgent(8, 16))*0.5f;
-
         // Main patch
         for (i = 0; i < length; i++)
         {
             x = 16 - render_stride;
             y = i * render_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -616,7 +550,7 @@ void LLVOSurfacePatch::updateEastGeometry(LLFace *facep,
         {
             x = 16;
             y = i * render_stride;
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -644,15 +578,13 @@ void LLVOSurfacePatch::updateEastGeometry(LLFace *facep,
         // East stride is longer (has less vertices)
         num_vertices = length + half_length + 1;
 
-        facep->mCenterAgent = (mPatchp->getPointAgent(7, 15) + mPatchp->getPointAgent(8, 16))*0.5f;
-
         // Iterate through this patch's points
         for (i = 0; i < length; i++)
         {
             x = 16 - render_stride;
             y = i * render_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -664,7 +596,7 @@ void LLVOSurfacePatch::updateEastGeometry(LLFace *facep,
             x = 16;
             y = i * render_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -698,15 +630,13 @@ void LLVOSurfacePatch::updateEastGeometry(LLFace *facep,
         half_length = length / 2;
         num_vertices = length + length/2 + 1;
 
-        facep->mCenterAgent = (mPatchp->getPointAgent(15, 7) + mPatchp->getPointAgent(16, 8))*0.5f;
-
         // Iterate through this patch's points
         for (i = 0; i < length; i+=2)
         {
             x = 16 - render_stride;
             y = i * east_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -718,7 +648,7 @@ void LLVOSurfacePatch::updateEastGeometry(LLFace *facep,
             x = 16;
             y = i * east_stride;
 
-            mPatchp->eval(x, y, render_stride, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
+            mPatchp->eval(x, y, verticesp.get(), normalsp.get(), texCoords0p.get(), texCoords1p.get());
             verticesp++;
             normalsp++;
             texCoords0p++;
@@ -764,9 +694,7 @@ void LLVOSurfacePatch::setPatch(LLSurfacePatch *patchp)
 
 void LLVOSurfacePatch::dirtyPatch()
 {
-    mDirtiedPatch = true;
     dirtyGeom();
-    mDirtyTerrain = true;
     LLVector3 center = mPatchp->getCenterRegion();
     LLSurface *surfacep = mPatchp->getSurface();
 
@@ -803,53 +731,28 @@ void LLVOSurfacePatch::getGeomSizesMain(const S32 stride, S32 &num_vertices, S32
     }
 }
 
-void LLVOSurfacePatch::getGeomSizesNorth(const S32 stride, const S32 north_stride,
-                                         S32 &num_vertices, S32 &num_indices)
-{
-    S32 patch_size = mPatchp->getSurface()->getGridsPerPatchEdge();
-    S32 length = patch_size / stride;
-    // Stride lengths are the same
-    if (north_stride == stride)
-    {
-        num_vertices += 2 * length + 1;
-        num_indices += length * 6 - 3;
-    }
-    else if (north_stride > stride)
-    {
-        // North stride is longer (has less vertices)
-        num_vertices += length + (length/2) + 1;
-        num_indices += (length/2)*9 - 3;
-    }
-    else
-    {
-        // North stride is shorter (more vertices)
-        length = patch_size / north_stride;
-        num_vertices += length + (length/2) + 1;
-        num_indices += 9*(length/2) - 3;
-    }
-}
-
-void LLVOSurfacePatch::getGeomSizesEast(const S32 stride, const S32 east_stride,
+// North and east seam strips share the same counts.
+void LLVOSurfacePatch::getGeomSizesSeam(const S32 stride, const S32 edge_stride,
                                         S32 &num_vertices, S32 &num_indices)
 {
     S32 patch_size = mPatchp->getSurface()->getGridsPerPatchEdge();
     S32 length = patch_size / stride;
     // Stride lengths are the same
-    if (east_stride == stride)
+    if (edge_stride == stride)
     {
         num_vertices += 2 * length + 1;
         num_indices += length * 6 - 3;
     }
-    else if (east_stride > stride)
+    else if (edge_stride > stride)
     {
-        // East stride is longer (has less vertices)
+        // Edge stride is longer (has less vertices)
         num_vertices += length + (length/2) + 1;
         num_indices += (length/2)*9 - 3;
     }
     else
     {
-        // East stride is shorter (more vertices)
-        length = patch_size / east_stride;
+        // Edge stride is shorter (more vertices)
+        length = patch_size / edge_stride;
         num_vertices += length + (length/2) + 1;
         num_indices += 9*(length/2) - 3;
     }
@@ -874,7 +777,7 @@ bool LLVOSurfacePatch::lineSegmentIntersect(const LLVector4a& start, const LLVec
 
     F32 plength = pdelta.length();
 
-    F32 tdelta = 1.f/plength;
+    F32 tdelta = 1.f / llmax(plength, 1.f);
 
     LLVector3 v_start(start.getF32ptr());
 
@@ -928,10 +831,9 @@ bool LLVOSurfacePatch::lineSegmentIntersect(const LLVector4a& start, const LLVec
 
                 if (intersection)
                 {
-                    F32 height = mRegionp->getLandHeightRegion(sample);
-                    if (fabsf(sample.mV[2]-height) < delta.length()*tdelta)
+                    if (fabsf(sample.mV[2]-height) < delta.length()*fabsf(tdelta))
                     {
-                        sample.mV[2] = mRegionp->getLandHeightRegion(sample);
+                        sample.mV[2] = height;
                     }
                     intersection->load3((sample + mRegionp->getOriginAgent()).mV);
                 }
@@ -985,13 +887,12 @@ LLTerrainPartition::LLTerrainPartition(LLViewerRegion* regionp)
 }
 
 // Do not add vertices; honor strict vertex count specified by strider_vertex_count
-void gen_terrain_tangents(U32                    strider_vertex_count,
-                          U32                    strider_index_count,
-                          LLStrider<LLVector3>  &verticesp,
-                          LLStrider<LLVector3>  &normalsp,
-                          LLStrider<LLVector4a> &tangentsp,
-                          LLStrider<U16>        &indicesp,
-                          F32 region_width)
+static void gen_terrain_tangents(U32                    strider_vertex_count,
+                                 U32                    strider_index_count,
+                                 LLStrider<LLVector3>  &verticesp,
+                                 LLStrider<LLVector3>  &normalsp,
+                                 LLStrider<LLVector4a> &tangentsp,
+                                 LLStrider<U16>        &indicesp)
 {
 
     LLVector4a            *vertices = new LLVector4a[strider_vertex_count];
@@ -1006,11 +907,11 @@ void gen_terrain_tangents(U32                    strider_vertex_count,
         vertices[v]  = LLVector4a(vert[0], vert[1], vert[2], 1.f);
         F32 *n       = normalsp[v].mV;
         normals[v]   = LLVector4a(n[0], n[1], n[2], 1.f);
-        tangents[v]  = tangentsp[v];
 
-        // Calculate texcoords on-the-fly using the terrain positions
-        texcoords[v].mV[VX] = verticesp[v].mV[VX] / region_width;
-        texcoords[v].mV[VY] = verticesp[v].mV[VY] / region_width;
+        // S24: planar UVs in metres. Dividing by region width put near (stride 1/2/4) triangles
+        // under LLCalculateTangentArray's degenerate-UV threshold; only tangent direction matters.
+        texcoords[v].mV[VX] = verticesp[v].mV[VX];
+        texcoords[v].mV[VY] = verticesp[v].mV[VY];
     }
     for (U32 i = 0; i < strider_index_count; ++i)
     {
@@ -1032,21 +933,21 @@ void gen_terrain_tangents(U32                    strider_vertex_count,
 void LLTerrainPartition::getGeometry(LLSpatialGroup* group)
 {
 
-    LLVertexBuffer* buffer = group->mVertexBuffer;
+    DXVertexBuffer* buffer = group->mVertexBuffer;
 
     //get vertex buffer striders
     LLStrider<LLVector3> vertices_start;
     LLStrider<LLVector3> normals_start;
     LLStrider<LLVector4a> tangents_start;
     LLStrider<LLVector2> texcoords0_start; // ownership overlay
-    LLStrider<LLVector2> texcoords2_start;
+    LLStrider<LLVector2> texcoords1_start;
     LLStrider<U16> indices_start;
 
     llassert_always(buffer->getVertexStrider(vertices_start));
     llassert_always(buffer->getNormalStrider(normals_start));
     llassert_always(buffer->getTangentStrider(tangents_start));
     llassert_always(buffer->getTexCoord0Strider(texcoords0_start));
-    llassert_always(buffer->getTexCoord1Strider(texcoords2_start));
+    llassert_always(buffer->getTexCoord1Strider(texcoords1_start));
     llassert_always(buffer->getIndexStrider(indices_start));
 
     U32 indices_index = 0;
@@ -1056,7 +957,7 @@ void LLTerrainPartition::getGeometry(LLSpatialGroup* group)
         LLStrider<LLVector3> vertices = vertices_start;
         LLStrider<LLVector3> normals = normals_start;
         LLStrider<LLVector2> texcoords0 = texcoords0_start;
-        LLStrider<LLVector2> texcoords2 = texcoords2_start;
+        LLStrider<LLVector2> texcoords1 = texcoords1_start;
         LLStrider<U16> indices = indices_start;
 
         for (std::vector<LLFace*>::iterator i = mFaceList.begin(); i != mFaceList.end(); ++i)
@@ -1067,34 +968,22 @@ void LLTerrainPartition::getGeometry(LLSpatialGroup* group)
             facep->setGeomIndex(index_offset);
             facep->setVertexBuffer(buffer);
 
-            LLVOSurfacePatch* patchp = (LLVOSurfacePatch*) facep->getViewerObject();
-            patchp->getTerrainGeometry(vertices, normals, texcoords0, texcoords2, indices);
+            LLVOSurfacePatch* patchp = static_cast<LLVOSurfacePatch*>(facep->getViewerObject());
+            patchp->getTerrainGeometry(facep, vertices, normals, texcoords0, texcoords1, indices);
 
             indices_index += facep->getIndicesCount();
             index_offset += facep->getGeomCount();
         }
     }
 
-    const bool has_tangents = tangents_start.get() != nullptr;
-    if (has_tangents)
     {
         LLStrider<LLVector3> vertices = vertices_start;
         LLStrider<LLVector3> normals = normals_start;
         LLStrider<LLVector4a> tangents = tangents_start;
         LLStrider<U16> indices = indices_start;
 
-        F32 region_width = 256.0f;
-        if (mFaceList.empty())
-        {
-            llassert(false);
-        }
-        else
-        {
-            const LLViewerRegion* regionp = mFaceList[0]->getViewerObject()->getRegion();
-            llassert(regionp == mFaceList.back()->getViewerObject()->getRegion()); // Assume this spatial group is confined to one region
-            region_width = regionp->getWidth();
-        }
-        gen_terrain_tangents(index_offset, indices_index, vertices, normals, tangents, indices, region_width);
+        llassert(!mFaceList.empty());
+        gen_terrain_tangents(index_offset, indices_index, vertices, normals, tangents, indices);
     }
 
     mFaceList.clear();

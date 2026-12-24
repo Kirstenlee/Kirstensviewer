@@ -190,28 +190,7 @@ protected:
 };
 
 
-//-----------------------------------------------------------------------------
-// LLTestMotion
-//-----------------------------------------------------------------------------
-class LLTestMotion : public LLMotion
-{
-public:
-	LLTestMotion(const LLUUID &id) : LLMotion(id){}
-	~LLTestMotion() {}
-	static LLMotion *create(const LLUUID& id) { return new LLTestMotion(id); }
-    bool getLoop() { return false; }
-	F32 getDuration() { return 0.0f; }
-	F32 getEaseInDuration() { return 0.0f; }
-	F32 getEaseOutDuration() { return 0.0f; }
-	LLJoint::JointPriority getPriority() { return LLJoint::HIGH_PRIORITY; }
-	LLMotionBlendType getBlendType() { return NORMAL_BLEND; }
-	F32 getMinPixelArea() { return 0.f; }
-	
-	LLMotionInitStatus onInitialize(LLCharacter*) { LL_INFOS() << "LLTestMotion::onInitialize()" << LL_ENDL; return STATUS_SUCCESS; }
-    bool onActivate() { LL_INFOS() << "LLTestMotion::onActivate()" << LL_ENDL; return true; }
-    bool onUpdate(F32 time, U8* joint_mask) { LL_INFOS() << "LLTestMotion::onUpdate(" << time << ")" << LL_ENDL; return true; }
-	void onDeactivate() { LL_INFOS() << "LLTestMotion::onDeactivate()" << LL_ENDL; }
-};
+// [S24] LLTestMotion() removed: it only fed LL_INFOS, which is compiled out.
 
 
 //-----------------------------------------------------------------------------

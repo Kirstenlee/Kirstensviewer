@@ -41,7 +41,7 @@ class LLColor4U;
 class LLUIColor;
 class LLVector2;
 
-class LLViewerParcelOverlay : public LLGLUpdate
+class LLViewerParcelOverlay : public DXStateUpdate
 {
 public:
     LLViewerParcelOverlay(LLViewerRegion* region, F32 region_width_meters);

@@ -47,5 +47,12 @@ private:
      * types are represented in separate classes.
      */
     LLPanelGenericTip(const LLNotificationPtr& notification);
+
+    void draw() override;       // [S24] the stream title layout
+
+private:
+    bool mNowPlaying = false;
+    std::string mTitle;
+    std::string mArtist;
 };
 #endif /* LL_PANELGENERICTIP_H */

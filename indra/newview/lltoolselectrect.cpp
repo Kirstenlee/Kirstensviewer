@@ -30,8 +30,7 @@
 #include "lltoolselectrect.h"
 
 // Library includes
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 // Viewer includes
 #include "llviewercontrol.h"
@@ -43,7 +42,6 @@
 #include "llviewerwindow.h"
 #include "llviewercamera.h"
 
-#include "llglheaders.h"
 
 // Globals
 const S32 SLOP_RADIUS = 5;
@@ -169,7 +167,7 @@ void LLToolSelectRect::draw()
         {
             gDX.color4f(1.f, 1.f, 0.f, 1.f);
         }
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(
             llmin(mDragStartX, mDragEndX),
             llmax(mDragStartY, mDragEndY),

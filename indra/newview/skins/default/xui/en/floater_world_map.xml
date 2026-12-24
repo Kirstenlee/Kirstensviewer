@@ -91,9 +91,9 @@
       follows="right|top"
       top="6"     
       background_visible="true"
-      bg_alpha_color="Black">
+      bg_alpha_color="UiBackdrop">
     <text
-     text_color="White"
+     text_color="UiTextBright"
      font="SansSerifLarge"
      type="string"
      length="1"
@@ -314,7 +314,7 @@
      height="22"
      image_overlay="map_home.tga"
      scale_image="true"
-     label_color="White"
+     label_color="UiTextBright"
      layout="topleft"
      left="136"
      top="6"
@@ -459,10 +459,10 @@
   top_pad="0"
   width="238"
   background_visible="true"
-  bg_alpha_color="Black_50"
+  bg_alpha_color="UiBackdropSoft"
   name="layout_panel_3">
     <text
-     text_color="White"
+     text_color="UiTextBright"
      font="SansSerifLarge"
      type="string"
      length="1"
@@ -731,10 +731,10 @@
   top_pad="0"
   width="238"
   background_visible="true"
-  bg_alpha_color="Black_50"
+  bg_alpha_color="UiBackdropSoft"
   name="layout_panel_5">
     <text
-     text_color="White"
+     text_color="UiTextBright"
      font="SansSerifLarge"
      type="string"
      length="1"

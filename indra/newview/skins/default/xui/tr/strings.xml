@@ -5521,7 +5521,7 @@ Düzenleyici yolunu çift tırnakla çevrelemeyi deneyin.
 		Hedef Konum
 	</string>
 	<string name="Command_Environments_Label">
-		Ortamlarım
+		Ortam
 	</string>
 	<string name="Command_Facebook_Label">
 		Facebook
@@ -5617,7 +5617,7 @@ Düzenleyici yolunu çift tırnakla çevrelemeyi deneyin.
 		İlgilendiğiniz hedef konumlar
 	</string>
 	<string name="Command_Environments_Tooltip">
-		Ortamlarım
+		Ortam
 	</string>
 	<string name="Command_Facebook_Tooltip">
 		Facebook'ta Yayınla

@@ -28,13 +28,13 @@
 
 #include "llstyle.h"
 
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llstring.h"
 #include "llui.h"
 // S24 ugh hardcoded colors consdier making this dynamic?
 LLStyle::Params::Params()
     : visible("visible", true),
-    drop_shadow("drop_shadow", LLFontDX::NO_SHADOW),
+    drop_shadow("drop_shadow", DXFont::NO_SHADOW),
     color("color", LLColor4::black),
     readonly_color("readonly_color", LLColor4::cyan2),
     selected_color("selected_color", LLColor4::black),
@@ -63,20 +63,20 @@ LLStyle::LLStyle(const LLStyle::Params& p)
     mDrawHighlightBg(p.draw_highlight_bg)
 {}
 
-void LLStyle::setFont(const LLFontDX* font)
+void LLStyle::setFont(const DXFont* font)
 {
     mFont = font;
 }
 
 
-const LLFontDX* LLStyle::getFont() const
+const DXFont* LLStyle::getFont() const
 {
     return mFont;
 }
 
-const LLFontDX* LLStyle::getDefaultFont()
+const DXFont* LLStyle::getDefaultFont()
 {
-    return LLFontDX::getFontMonospace();
+    return DXFont::getFontMonospace();
 }
 
 void LLStyle::setLinkHREF(const std::string& href)
@@ -99,7 +99,7 @@ void LLStyle::setVisible(bool is_visible)
     mVisible = is_visible;
 }
 
-LLPointer<LLUIImage> LLStyle::getImage() const
+LLPointer<DXUIImage> LLStyle::getImage() const
 {
     return mImagep;
 }

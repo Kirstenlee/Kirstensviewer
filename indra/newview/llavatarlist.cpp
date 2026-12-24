@@ -639,17 +639,3 @@ bool LLAvatarItemNameComparator::doCompare(const LLAvatarListItem* avatar_item1,
 	return std::lexicographical_compare(name1.begin(), name1.end(), name2.begin(), name2.end(),
 		[](char a, char b) { return LLStringOps::toUpper(a) < LLStringOps::toUpper(b); });
 }
-bool LLAvatarItemAgentOnTopComparator::doCompare(const LLAvatarListItem* avatar_item1, const LLAvatarListItem* avatar_item2) const
-{
-	//keep agent on top, if first is agent, 
-	//then we need to return true to elevate this id, otherwise false.
-	if(avatar_item1->getAvatarId() == gAgentID)
-	{
-		return true;
-	}
-	else if (avatar_item2->getAvatarId() == gAgentID)
-	{
-		return false;
-	}
-	return LLAvatarItemNameComparator::doCompare(avatar_item1,avatar_item2);
-}

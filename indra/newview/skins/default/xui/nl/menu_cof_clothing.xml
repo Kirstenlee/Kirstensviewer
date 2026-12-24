@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<context_menu name="COF Clothing"><menu_item_call name="edit" label="Bewerken" /><menu_item_call name="replace" label="Vervangen" /><menu_item_call name="take_off" label="Uitdoen" /></context_menu>

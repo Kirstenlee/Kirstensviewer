@@ -26,7 +26,7 @@
 
 #include "lllocalcliprect.h"
 
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llui.h"
 
 #include "DXDevice.h"
@@ -87,7 +87,7 @@ void LLScreenClipRect::updateScissorRegion()
 
     // finish any deferred calls in the old clipping region
     gDX.flush();
-    // S24: also flush gDXUIBatch's separate pending queue, not just LLRender's -
+    // S24: also flush gDXUIBatch's separate pending queue, not just DXRender's -
     // see DXUIBatch.h's top comment.
     gDXUIBatch.flushPending();
 
@@ -124,10 +124,10 @@ void LLScreenClipRect::updateScissorRegion()
 // LLLocalClipRect
 //---------------------------------------------------------------------------
 LLLocalClipRect::LLLocalClipRect(const LLRect& rect, bool enabled /* = true */)
-:   LLScreenClipRect(LLRect(rect.mLeft + LLFontDX::sCurOrigin.mX,
-                    rect.mTop + LLFontDX::sCurOrigin.mY,
-                    rect.mRight + LLFontDX::sCurOrigin.mX,
-                    rect.mBottom + LLFontDX::sCurOrigin.mY), enabled)
+:   LLScreenClipRect(LLRect(rect.mLeft + DXFont::sCurOrigin.mX,
+                    rect.mTop + DXFont::sCurOrigin.mY,
+                    rect.mRight + DXFont::sCurOrigin.mX,
+                    rect.mBottom + DXFont::sCurOrigin.mY), enabled)
 {}
 
 LLLocalClipRect::~LLLocalClipRect()

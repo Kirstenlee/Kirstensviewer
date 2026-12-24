@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="floaterpreferencesviewadvanced" title="CAMERAPOSITIE"><text name="camera_offset_lbl">Camera-offset:</text><text name="focus_offset_lbl">Focus-offset:</text><text name="offset_scale_lbl">Schaal camera-offset:</text></floater>

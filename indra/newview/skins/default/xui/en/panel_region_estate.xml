@@ -185,7 +185,7 @@
      label="Kick Resident from Estate..."
      layout="topleft"
      left="280"
-     name="kick_user_from_estate_btn"
+     name="kick_user_from_estate_btn" role="danger"
      top_delta="0"
      width="235" />
 

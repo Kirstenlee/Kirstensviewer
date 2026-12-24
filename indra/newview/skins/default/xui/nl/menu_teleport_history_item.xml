@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="Teleport History Item Menu"><menu_item_call name="Teleport" label="Teleport" /><menu_item_call name="CopyToClipboard" label="SLurl kopiëren" /><menu_item_call name="More Information" label="Bekijken" /><menu_item_call name="show_on_map" label="Op kaart tonen" /><menu_item_call name="remove_from_history" label="Uit geschiedenis verwijderen" /></toggleable_menu>

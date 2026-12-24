@@ -611,9 +611,6 @@ Not: Bu işlem önbelleği temizleyecek.
 	<notification name="ChangeDeferredDebugSetting">
 		Bu hata ayıklama ayarı değişikliği [APP_NAME] uygulamasını yeniden başlattıktan sonra geçerli olacak.
 	</notification>
-	<notification name="ChangeSkin">
-		Yeni dış katman [APP_NAME] uygulamasını yeniden başlattıktan sonra görüntülenecek.
-	</notification>
 	<notification name="ChangeLanguage">
 		Dil değişikliği, [APP_NAME] uygulamasını yeniden başlattıktan sonra geçerli olacak.
 	</notification>
@@ -4513,10 +4510,9 @@ Bu parsel geri alınsın mı?
 '[LIST_NAME]' [MAP_SIZE] giriş içeriyor.
 
 Bu listeyi silmek istediğinizden emin misiniz?
-<form name="form"><button name="DeleteList" text="Sil" /><button name="Cancel" text="İptal" /></form></notification><notification name="SaveUIHueProfileAs" label="Arayüz Renk Tonu Profilini Kaydet">Geçerli arayüz renk tonu kaydırıcılarını renk profili olarak kaydet:<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="RenameGesture" label="Mimiği Yeniden Adlandır">Yeni mimik adı:<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="RenameLandmark" label="Yer İmini Yeniden Adlandır">[NAME] için yeni bir ad seçin<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="RenameItem" label="Seçili Öğeyi Yeniden Adlandır">
 Şunun için yeni bir ad seçin:
 [NAME]
-<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="LoginCantRemoveCurUsername">Oturum açmış kullanıcıyı unutmak için oturumu kapatmanız gerekir.<usetemplate name="okcancelbuttons" notext="İptal" yestext="Onayla ve oturumu kapat" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /><button name="DeleteList" text="Sil" /></form></notification><notification name="LoginCantRemoveCurUsername">Oturum açmış kullanıcıyı unutmak için oturumu kapatmanız gerekir.<usetemplate name="okcancelbuttons" notext="İptal" yestext="Onayla ve oturumu kapat" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 Bağlanmakta sorun yaşıyoruz. İnternet bağlantınızda veya [SECOND_LIFE_GRID] tarafında bir sorun olabilir.
 
 İnternet bağlantınızı kontrol edip birkaç dakika sonra tekrar deneyebilir ya da [SUPPORT_SITE] sayfasını görüntülemek için Yardım'a tıklayabilirsiniz.
@@ -4768,4 +4764,7 @@ Hedefiniz giriş ekranında ayarlandı:
 Hazır olduğunuzda Oturum Aç düğmesine basın.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Mimiği yeniden adlandır">Yeni mimik adı:<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="RenameLandmark" label="Yer imini yeniden adlandır">[NAME] için yeni bir ad seçin<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="RenameItem" label="Seçili öğeyi yeniden adlandır">
+Şunun için yeni bir ad seçin:
+[NAME]
+<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification></notifications>

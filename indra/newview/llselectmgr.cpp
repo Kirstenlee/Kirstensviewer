@@ -35,9 +35,8 @@
 #include "llcachename.h"
 #include "llavatarnamecache.h"
 #include "lldbstrings.h"
-#include "llgl.h"
 #include "llmediaentry.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "DXDevice.h"
 #include "llnotifications.h"
 #include "llpermissions.h"
@@ -93,11 +92,9 @@
 #include "llviewerstats.h"
 #include "llvoavatarself.h"
 #include "llvovolume.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llpanelface.h"
-#include "llglheaders.h"
 #include "llinventoryobserver.h"
 
 LLViewerObject* getSelectedParentObject(LLViewerObject *object) ;
@@ -210,11 +207,10 @@ void LLSelectMgr::cleanupGlobals()
 LLSelectMgr::LLSelectMgr()
  : mHideSelectedObjects(LLCachedControl<bool>(gSavedSettings, "HideSelectedObjects", false)),
    mRenderHighlightSelections(LLCachedControl<bool>(gSavedSettings, "RenderHighlightSelections", true)),
-   mAllowSelectAvatar( LLCachedControl<bool>(gSavedSettings, "AllowSelectAvatar", false)),
-   mDebugSelectMgr(LLCachedControl<bool>(gSavedSettings, "DebugSelectMgr", false))
+   mAllowSelectAvatar( LLCachedControl<bool>(gSavedSettings, "AllowSelectAvatar", false))
 {
     mTEMode = false;
-    mTextureChannel = LLRender::DIFFUSE_MAP;
+    mTextureChannel = DXRender::DIFFUSE_MAP;
     mLastCameraPos.clearVec();
 
     sHighlightThickness = gSavedSettings.getF32("SelectionHighlightThickness");
@@ -264,7 +260,7 @@ void LLSelectMgr::clearSelections()
     mRectSelectedObjects.clear();
     mGridObjects.deleteAllNodes();
 
-    DXPipeline::setRenderHighlightTextureChannel(LLRender::DIFFUSE_MAP);
+    DXPipeline::setRenderHighlightTextureChannel(DXRender::DIFFUSE_MAP);
 }
 
 void LLSelectMgr::update()
@@ -4940,12 +4936,6 @@ void LLSelectMgr::deselectAllIfTooFar()
 
         if (select_dist_sq > deselect_dist_sq)
         {
-            if (mDebugSelectMgr)
-            {
-                LL_INFOS() << "Selection manager: auto-deselecting, select_dist = " << (F32) sqrt(select_dist_sq) << LL_ENDL;
-                LL_INFOS() << "agent pos global = " << gAgent.getPositionGlobal() << LL_ENDL;
-                LL_INFOS() << "selection pos global = " << selectionCenter << LL_ENDL;
-            }
 
             deselectAll();
         }
@@ -6467,7 +6457,7 @@ void LLSelectMgr::renderSilhouettes(bool for_hud)
     }
 
     gDX.getTexUnit(0)->bind(mSilhouetteImagep);
-    LLGLSPipelineSelection gls_select;
+    DXPipelineSelectionState gls_select;
     DXStateEnable blend(DX_BLEND);
     DXDepthTest gls_depth(true, false);
 
@@ -6478,13 +6468,14 @@ void LLSelectMgr::renderSilhouettes(bool for_hud)
         F32 cur_zoom = gAgentCamera.mHUDCurZoom;
 
         // set up transform to encompass bounding box of HUD
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.pushMatrix();
-        gDX.loadIdentity();
+        const glm::mat4 hud_clip = gViewerWindow->getHUDClipTransform();    // [S24] HUD space
+        gDX.loadMatrix(glm::value_ptr(hud_clip));
         F32 depth = llmax(1.f, hud_bbox.getExtentLocal().mV[VX] * 1.1f);
-        gDX.ortho(-0.5f * LLViewerCamera::getInstance()->getAspect(), 0.5f * LLViewerCamera::getInstance()->getAspect(), -0.5f, 0.5f, 0.f, depth);
+        gDX.ortho(-0.5f * gViewerWindow->getHUDAspect(), 0.5f * gViewerWindow->getHUDAspect(), -0.5f, 0.5f, 0.f, depth);
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
         gDX.pushUIMatrix();
         gDX.loadUIIdentity();
@@ -6535,14 +6526,14 @@ void LLSelectMgr::renderSilhouettes(bool for_hud)
 
     auto renderMeshSelection_f =[fogCfx, wireframe_selection](LLSelectNode* node, LLViewerObject* objectp, LLColor4 hlColor)
     {
-        LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+        DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
 
         if (shader)
         {
             gDebugProgram.bind();
         }
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
 
         bool is_hud_object = objectp->isHUDAttachment();
@@ -6569,7 +6560,7 @@ void LLSelectMgr::renderSilhouettes(bool for_hud)
         LLVOVolume* vobj = objectp->mDrawable->getVOVolume();
         if (vobj)
         {
-            LLVertexBuffer::unbind();
+            DXVertexBuffer::unbind();
             gDX.pushMatrix();
             gDX.multMatrix((F32*)vobj->getRelativeXform().mMatrix);
 
@@ -6722,15 +6713,15 @@ void LLSelectMgr::renderSilhouettes(bool for_hud)
 
     if (isAgentAvatarValid() && for_hud)
     {
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.popMatrix();
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.popMatrix();
         gDX.popUIMatrix();
     }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 }
 
 void LLSelectMgr::generateSilhouette(LLSelectNode* nodep, const LLVector3& view_point)
@@ -6988,7 +6979,7 @@ void LLSelectNode::saveGLTFMaterials(const uuid_vec_t& materials, const gltf_mat
     }
 }
 
-void LLSelectNode::saveTextureScaleRatios(LLRender::eTexIndex index_to_query)
+void LLSelectNode::saveTextureScaleRatios(DXRender::eTexIndex index_to_query)
 {
     mTextureScaleRatios.clear();
     mGLTFScaleRatios.clear();
@@ -7204,14 +7195,14 @@ void LLSelectNode::renderOneSilhouette(const LLColor4 &color)
     }
 
 
-    LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
 
     if (shader)
     { //use UI program for selection highlights (texture color modulated by vertex color)
         gUIProgram.bind();
     }
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.pushUIMatrix();
     gDX.loadUIIdentity();
@@ -7250,11 +7241,11 @@ void LLSelectNode::renderOneSilhouette(const LLColor4 &color)
         if (LLSelectMgr::sRenderHiddenSelections) // && gFloaterTools && LLFloater::isVisible(gFloaterTools))
         {
             gDX.flush();
-            gDX.blendFunc(LLRender::BF_SOURCE_COLOR, LLRender::BF_ONE);
+            gDX.blendFunc(DXRender::BF_SOURCE_COLOR, DXRender::BF_ONE);
 
             DXDepthTest gls_depth(true, false, DX_GEQUAL);
             gDX.flush();
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             {
                 gDX.color4f(color.mV[VRED], color.mV[VGREEN], color.mV[VBLUE], 0.4f);
 
@@ -7273,8 +7264,8 @@ void LLSelectNode::renderOneSilhouette(const LLColor4 &color)
         }
 
         gDX.flush();
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
+        gDX.begin(DXRender::TRIANGLES);
         {
             for(S32 i = 0; i < mSilhouetteVertices.size(); i+=2)
             {

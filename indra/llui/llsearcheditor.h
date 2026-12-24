@@ -51,7 +51,7 @@ public:
 									highlight_text_field;
 		Optional<commit_callback_t> keystroke_callback;
 
-		Optional<LLUIImage*>		background_image,
+		Optional<DXUIImage*>		background_image,
 									background_image_focused,
 									background_image_highlight;
 
@@ -67,6 +67,8 @@ public:
 		{}
 	};
 
+    // [S24] no text field images, for a caller that draws its own shape behind the text
+    void setFieldHidden(bool hidden);
     void setCommitOnFocusLost(bool b)   { if (mSearchEditor) mSearchEditor->setCommitOnFocusLost(b); }
 
 protected:
@@ -100,13 +102,16 @@ protected:
 	commit_callback_t mKeystrokeCallback;
 	commit_callback_t mTextChangedCallback;
 	LLLineEditor* mSearchEditor;
+	bool mFieldHidden = false;
+	LLPointer<DXUIImage> mKeptImage;
+	LLPointer<DXUIImage> mKeptImageFocused;
 	LLButton* mSearchButton;
 	LLButton* mClearButton;
 
-	LLPointer<LLUIImage> mEditorImage;
-	LLPointer<LLUIImage> mEditorImageFocused;
-	LLPointer<LLUIImage> mEditorSearchImage;
-	LLPointer<LLUIImage> mEditorSearchImageFocused;
+	LLPointer<DXUIImage> mEditorImage;
+	LLPointer<DXUIImage> mEditorImageFocused;
+	LLPointer<DXUIImage> mEditorSearchImage;
+	LLPointer<DXUIImage> mEditorSearchImageFocused;
 
 	bool mHighlightTextField;
 };

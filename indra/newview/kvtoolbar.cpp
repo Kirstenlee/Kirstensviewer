@@ -27,6 +27,7 @@
 
 #include "kvtoolbar.h"
 #include "kvuidraw.h"
+#include "kvbuttonpaint.h"
 
 #include "llagent.h"
 #include "llcommandmanager.h"
@@ -161,6 +162,12 @@ namespace
     {
         dx_rect_2d(r, c, true);
     }
+
+    // [S24] every bar is a glass dock under any of the drawn button styles
+    bool docked(LLToolBarEnums::EToolBarLocation)
+    {
+        return kvbutton::style() != kvbutton::STYLE_CLASSIC;
+    }
 }
 
 // +--------------------------------------------------------------------------+
@@ -187,6 +194,7 @@ void kvtoolbar::drawUnder(LLView* view, bool bars_shown, bool dragging)
         Bar& bar = sBars[loc];
         bar.buttons.clear();
         if (!t) { continue; }
+        t->setDock(docked(where));
 
         bool first = true;
         for (LLToolBarButton* button : t->getButtons())
@@ -245,17 +253,33 @@ void kvtoolbar::drawUnder(LLView* view, bool bars_shown, bool dragging)
             entry.hover = glow;
         }
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        // the glass tray behind the bar, while the pointer is on it
-        const F32 tray = bar.over * (1.f - eased);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        // the glass tray behind the bar, while the pointer is on it; a dock keeps its tray
+        const bool dock = docked(where);
+        const F32 tray = (dock ? 0.82f + 0.18f * bar.over : bar.over) * (1.f - eased);
         if (tray > 0.01f)
         {
-            const LLRect r = where == LLToolBarEnums::TOOLBAR_BOTTOM ? grow(bar.area, 10, 7, 10, 1)
-                : grow(bar.area, where == LLToolBarEnums::TOOLBAR_LEFT ? 1 : 7, 10, where == LLToolBarEnums::TOOLBAR_LEFT ? 7 : 1, 10);
-            fillChamfer(r, 8, kvtheme::themed(LLColor4(0.045f, 0.065f, 0.11f, 0.86f * tray)), kvtheme::themed(LLColor4(0.03f, 0.045f, 0.08f, 0.94f * tray)));
-            if (where == LLToolBarEnums::TOOLBAR_BOTTOM) { fill(LLRect(r.mLeft + 8, r.mTop, r.mRight - 8, r.mTop - 1), withAlpha(a, tray)); }
-            else if (where == LLToolBarEnums::TOOLBAR_LEFT) { fill(LLRect(r.mRight - 1, r.mTop - 8, r.mRight, r.mBottom + 8), withAlpha(a, tray)); }
-            else { fill(LLRect(r.mLeft, r.mTop - 8, r.mLeft + 1, r.mBottom + 8), withAlpha(a, tray)); }
+            const LLColor4 glass_top = kvtheme::themed(LLColor4(0.045f, 0.065f, 0.11f, 0.86f * tray));
+            const LLColor4 glass_bottom = kvtheme::themed(LLColor4(0.03f, 0.045f, 0.08f, 0.94f * tray));
+            // [S24] the drawn button styles give the tray the same ends, set far enough out to clear the end buttons
+            const S32 shape = kvbutton::style();
+            const bool shaped = shape != kvbutton::STYLE_CLASSIC;
+            const S32 reach = shaped ? 20 : 10;
+            const LLRect r = where == LLToolBarEnums::TOOLBAR_BOTTOM ? grow(bar.area, reach, dock ? 4 : 7, reach, dock ? 2 : 1)
+                : grow(bar.area, where == LLToolBarEnums::TOOLBAR_LEFT ? (dock ? 3 : 1) : (dock ? 4 : 7), dock ? 16 : reach,
+                       where == LLToolBarEnums::TOOLBAR_LEFT ? (dock ? 4 : 7) : (dock ? 3 : 1), dock ? 16 : reach);
+            if (shaped)
+            {
+                if (dock) { kvbutton::tray(r, shape, glass_top, glass_bottom, kvpalette::veil(0.16f * tray), withAlpha(a, 0.45f * tray)); }
+                else { kvbutton::tray(r, shape, glass_top, glass_bottom, withAlpha(a, tray), withAlpha(a, 0.35f * tray)); }
+            }
+            else
+            {
+                fillChamfer(r, 8, glass_top, glass_bottom);
+                if (where == LLToolBarEnums::TOOLBAR_BOTTOM) { fill(LLRect(r.mLeft + 8, r.mTop, r.mRight - 8, r.mTop - 1), withAlpha(a, tray)); }
+                else if (where == LLToolBarEnums::TOOLBAR_LEFT) { fill(LLRect(r.mRight - 1, r.mTop - 8, r.mRight, r.mBottom + 8), withAlpha(a, tray)); }
+                else { fill(LLRect(r.mLeft, r.mTop - 8, r.mLeft + 1, r.mBottom + 8), withAlpha(a, tray)); }
+            }
         }
 
         // the sleeping rail: one tick per button, taller for open ones, pulsing for ones that want attention
@@ -267,7 +291,7 @@ void kvtoolbar::drawUnder(LLView* view, bool bars_shown, bool dragging)
                 const bool flashing = entry.button->getFlashing();
                 const bool running = entry.button->getToggleState();
                 const S32 deep = flashing || running ? 5 : 3;
-                const LLColor4 c = flashing ? withAlpha(b, pulse * eased) : (running ? withAlpha(a, eased) : LLColor4(0.86f, 0.91f, 1.f, 0.42f * eased));
+                const LLColor4 c = flashing ? withAlpha(b, pulse * eased) : (running ? withAlpha(a, eased) : (kvpalette::light() ? kvpalette::veil(0.42f * eased) : LLColor4(0.86f, 0.91f, 1.f, 0.42f * eased)));
                 const LLRect& r = entry.rect;
                 if (where == LLToolBarEnums::TOOLBAR_BOTTOM) { fill(LLRect(r.mLeft + 3, deep, r.mRight - 3, 0), c); }
                 else if (where == LLToolBarEnums::TOOLBAR_LEFT) { fill(LLRect(0, r.mTop - 3, deep, r.mBottom + 3), c); }
@@ -292,7 +316,7 @@ void kvtoolbar::drawOver(LLView* view, bool bars_shown)
     const bool animate = gSavedSettings.getBOOL("KVToolbarAnimate");
     LLColor4 a, b;
     themeColors(std::clamp(gSavedSettings.getS32("KVToolbarTheme"), 0, kThemeCount - 1), a, b);
-    LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+    DXFont* font = DXFont::getFontSansSerifSmall();
     const S32 line_h = (S32)std::lround(font->getLineHeight());
     TextList text;
 
@@ -308,13 +332,14 @@ void kvtoolbar::drawOver(LLView* view, bool bars_shown)
             const LLRect& r = entry.rect;
             const bool running = entry.button->getToggleState();
             const bool flashing = entry.button->getFlashing();
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
-            if (entry.hover > 0.01f) { fill(grow(r, -1, -1, -1, -1), withAlpha(a, 0.10f * entry.hover)); }
+            const bool dock = docked(where);
+            if (!dock && entry.hover > 0.01f) { fill(grow(r, -1, -1, -1, -1), withAlpha(a, 0.10f * entry.hover)); }
 
             // the line along the screen edge: short for an open window, sweeping out to full on hover
             const F32 reach = std::max(running ? 0.56f : 0.f, entry.hover);
-            if (reach > 0.01f)
+            if (!dock && reach > 0.01f)
             {
                 const F32 alpha = std::max(running ? 0.9f : 0.f, entry.hover);
                 if (where == LLToolBarEnums::TOOLBAR_BOTTOM)
@@ -331,7 +356,7 @@ void kvtoolbar::drawOver(LLView* view, bool bars_shown)
                 }
             }
 
-            if (flashing)
+            if (!dock && flashing)
             {
                 const F32 pulse = animate ? 0.5f + 0.5f * (F32)std::sin(now * 6.0) : 1.f;
                 const LLColor4 c = withAlpha(b, 0.35f + 0.65f * pulse);
@@ -375,11 +400,11 @@ void kvtoolbar::drawOver(LLView* view, bool bars_shown)
                 }
                 left = std::clamp(left, 2, std::max(2, view->getRect().getWidth() - w - 2));
                 const LLRect bubble(left, bottom + h, left + w, bottom);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 fill(bubble, kvtheme::themed(LLColor4(0.04f, 0.06f, 0.10f, 0.96f * entry.hover)));
                 fill(LLRect(bubble.mLeft, bubble.mTop, bubble.mRight, bubble.mTop - 1), withAlpha(a, entry.hover));
-                addText(text, name, font, bubble.getCenterX(), bubble.getCenterY(), LLColor4(0.93f, 0.95f, 1.f, entry.hover),
-                        LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(text, name, font, bubble.getCenterX(), bubble.getCenterY(), withAlpha(kvpalette::tone(kvpalette::T_TEXT), entry.hover),
+                        DXFont::HCENTER, DXFont::VCENTER);
             }
         }
     }

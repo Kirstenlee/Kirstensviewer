@@ -1,6 +1,6 @@
 /**
  * @file kvloginbackdrop.cpp
- * @brief Animated night-sky backdrop behind the login panel
+ * @brief Animated backdrop behind the login panel, and its music
  *
  * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
  *
@@ -27,29 +27,25 @@
 
 #include "kvloginbackdrop.h"
 
-#include "DXRender2DUtils.h"
-#include "DXRenderTarget.h"
+#include "DXDraw2D.h"
 #include "llappviewer.h"
 #include "llaudioengine.h"
 #include "llcallbacklist.h"
 #include "lldir.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llstartup.h"
 #include "lltimer.h"
 #include "llui.h"
-#include "llvertexbuffer.h"
 #include "llviewercontrol.h"
 #include "llviewershadermgr.h"
 #include "llviewerwindow.h"
 #include "llwindow.h"
-#include "pipeline.h"
 
 // +--------------------------------------------------------------------------+
-// | KVLoginBackdrop - northern lights and stars behind the login panel       |
+// | KVLoginBackdrop - the Eldr ember grid behind the login panel             |
 // |                                                                          |
 // | Origin tags:  [S24] S24-original                                         |
-// | Sections:     STATE | LIFETIME | SKY PASS | PANEL PASS | MUSIC           |
+// | Sections:     STATE | LIFETIME | ANIMATION | PANEL PASS | MUSIC          |
 // +--------------------------------------------------------------------------+
 
 // +--------------------------------------------------------------------------+
@@ -58,27 +54,12 @@
 
 namespace
 {
-    constexpr F64 SKY_INTERVAL = 1.0 / 30.0; // seconds of animation between sky redraws
     constexpr F32 MAX_FRAME_STEP = 0.1f;     // a longer gap (window inactive or minimised, a stall) does not jump
 
-    DXRenderTarget sSky;       // the sky and curtains, smaller than the panel
     F64 sLastUpdate = 0.0;     // LLTimer::getElapsedSeconds() at the last update()
     F64 sTime = 40.0;          // animation time in seconds; only advances in update()
-    F64 sSkyTime = 0.0;        // sTime when sSky was last drawn
-    S32 sPanelWidth = 0;       // the panel in pixels, as last seen by draw()
-    S32 sPanelHeight = 0;
-    S32 sFailedWidth = 0;      // a sky size that could not be allocated; not tried again until the size changes
-    S32 sFailedHeight = 0;
     bool sAttached = false;    // the login panel exists
-    bool sReady = false;       // update() left a sky that draw() may use
-
-    // [S24] half the panel's width and a quarter of its height: the rays are fine across and soft up and down. Small
-    // panels keep more, where it costs next to nothing.
-    void skySize(S32& width, S32& height)
-    {
-        width = llmax(sPanelWidth / 2, llmin(sPanelWidth, 960));
-        height = llmax(sPanelHeight / 4, llmin(sPanelHeight, 360));
-    }
+    bool sReady = false;       // update() found draw() may paint
 }
 
 // +--------------------------------------------------------------------------+
@@ -93,23 +74,18 @@ void KVLoginBackdrop::attach()
     sLastUpdate = LLTimer::getElapsedSeconds();
 }
 
-// [S24] the login panel was destroyed: nothing is drawn or held from here on
+// [S24] the login panel was destroyed: nothing is drawn from here on
 void KVLoginBackdrop::detach()
 {
     sAttached = false;
     sReady = false;
-    sPanelWidth = 0;
-    sPanelHeight = 0;
-    sFailedWidth = 0;
-    sFailedHeight = 0;
-    sSky.release();
 }
 
 // +--------------------------------------------------------------------------+
-// | SKY PASS - before the UI, into the off-screen target                     |
+// | ANIMATION - once a frame, before the UI                                  |
 // +--------------------------------------------------------------------------+
 
-// [S24] advances the animation and redraws the sky target when it is due
+// [S24] advances the animation
 void KVLoginBackdrop::update()
 {
     if (!sAttached)
@@ -117,110 +93,42 @@ void KVLoginBackdrop::update()
         return;
     }
 
-    // this runs only on frames that are drawn, so an inactive or minimised window freezes the sky by itself
+    // this runs only on frames that are drawn, so an inactive or minimised window freezes the grid by itself
     const F64 now = LLTimer::getElapsedSeconds();
     sTime += llclamp((F32)(now - sLastUpdate), 0.f, MAX_FRAME_STEP);
     sLastUpdate = now;
 
     static LLCachedControl<bool> enabled(gSavedSettings, "LoginBackdrop", true);
-    if (!enabled
-        || !gLoginBackdropSkyProgram.isComplete()
-        || !gLoginBackdropProgram.isComplete()
-        || gPipeline.mScreenTriangleVB.isNull())
-    {
-        sReady = false;
-        sSky.release();
-        return;
-    }
-
-    if (sPanelWidth <= 0 || sPanelHeight <= 0)
-    {
-        // draw() has not reported a size yet (the panel's first frame)
-        sReady = false;
-        return;
-    }
-
-    S32 width = 0;
-    S32 height = 0;
-    skySize(width, height);
-
-    bool redraw = false;
-    if (!sSky.isComplete() || (S32)sSky.getWidth() != width || (S32)sSky.getHeight() != height)
-    {
-        sReady = false;
-        if (width == sFailedWidth && height == sFailedHeight)
-        {
-            return;
-        }
-        // half-float colour: the dark gradients need more steps than 8 bits before the panel pass dithers them
-        if (!sSky.allocate(width, height, DXGI_FORMAT_R16G16B16A16_FLOAT))
-        {
-            sSky.release();
-            sFailedWidth = width;
-            sFailedHeight = height;
-            LL_WARNS("LoginBackdrop") << "No sky target at " << width << "x" << height << ", the login panel keeps its plain ground" << LL_ENDL;
-            return;
-        }
-        redraw = true;
-    }
-
-    if (redraw || sTime - sSkyTime >= SKY_INTERVAL)
-    {
-        gDX.flush();
-        {
-            DXStateDisable blend(DX_BLEND);
-            DXDepthTest depth(false, false);
-
-            sSky.bindTarget(false);
-            gLoginBackdropSkyProgram.bind();
-
-            static LLStaticHashedString sky_param("sky_param");
-            gLoginBackdropSkyProgram.uniform4f(sky_param, (F32)sTime, (F32)sPanelWidth / (F32)sPanelHeight, 0.f, 0.f);
-
-            gPipeline.mScreenTriangleVB->setBuffer();
-            gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
-
-            gLoginBackdropSkyProgram.unbind();
-            // back to the target that was bound (the back buffer) and its viewport
-            sSky.flush();
-        }
-        sSkyTime = sTime;
-    }
-
-    sReady = true;
+    sReady = enabled && gLoginBackdropProgram.isComplete();
 }
 
 // +--------------------------------------------------------------------------+
-// | PANEL PASS - inside the UI draw, as an ordinary textured quad            |
+// | PANEL PASS - inside the UI draw, as an ordinary quad                     |
 // +--------------------------------------------------------------------------+
 
-// [S24] paints the panel's ground from the sky target; false when there is nothing to paint with
+// [S24] paints the panel's ground; false when there is nothing to paint with
 bool KVLoginBackdrop::draw(S32 width, S32 height)
 {
-    // the size in real pixels, for the next update()
-    const LLVector2& scale = LLUI::getScaleFactor();
-    sPanelWidth = ll_round((F32)width * scale.mV[VX]);
-    sPanelHeight = ll_round((F32)height * scale.mV[VY]);
-
-    if (!sReady || !sSky.isComplete() || !gLoginBackdropProgram.isComplete() || width <= 0 || height <= 0)
+    if (!sReady || !gLoginBackdropProgram.isComplete() || width <= 0 || height <= 0)
     {
         return false;
     }
 
     // geometry queued so far belongs to the shader bound now
     gDX.flush();
-    LLHLSLShader* prev_shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* prev_shader = DXShaderProgram::sCurBoundShaderPtr;
 
     gLoginBackdropProgram.bind();
 
+    // the size in real pixels, which the lines are drawn to
+    const LLVector2& scale = LLUI::getScaleFactor();
     static LLStaticHashedString backdrop_param("backdrop_param");
-    gLoginBackdropProgram.uniform4f(backdrop_param, (F32)sTime, (F32)sPanelHeight, 0.f, 0.f);
+    gLoginBackdropProgram.uniform4f(backdrop_param, (F32)sTime, (F32)height * scale.mV[VY], (F32)width * scale.mV[VX], 0.f);
 
-    gDX.getTexUnit(0)->bind(&sSky);
     gDX.color4f(1.f, 1.f, 1.f, 1.f);
     dx_rect_2d_simple_tex(width, height);
-    // submits the quad while the sky is still bound, and leaves the unit as the UI expects it
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    // submits the quad while this shader is still bound
+    gDX.flush();
 
     if (prev_shader)
     {
@@ -232,7 +140,6 @@ bool KVLoginBackdrop::draw(S32 width, S32 height)
     }
     return true;
 }
-
 // +--------------------------------------------------------------------------+
 // | MUSIC - an idle callback, only while the panel exists or the loop plays  |
 // +--------------------------------------------------------------------------+

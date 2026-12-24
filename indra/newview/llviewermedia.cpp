@@ -39,7 +39,7 @@
 #include "llfilepicker.h"
 #include "llfloaterwebcontent.h"    // for handling window close requests and geometry change requests in media browser windows.
 #include "llfocusmgr.h"
-#include "llimagedx.h"
+#include "DXImage.h"
 #include "llkeyboard.h"
 #include "lllogininstance.h"
 #include "llmarketplacefunctions.h"
@@ -51,6 +51,7 @@
 #include "llavataractions.h"
 #include "llparcel.h"
 #include "llpluginclassmedia.h"
+#include "llpluginmessageclasses.h"
 #include "llurldispatcher.h"
 #include "lluuid.h"
 #include "llversioninfo.h"
@@ -1781,7 +1782,6 @@ LLViewerMediaImpl::LLViewerMediaImpl(const LLUUID& texture_id,
 	mProximity(-1),
 	mProximityDistance(0.0f),
 	mMediaAutoPlay(false),
-	mInNearbyMediaList(false),
 	mClearCache(false),
 	mBackgroundColor(LLColor4::white),
 	mNavigateSuspended(false),
@@ -1812,12 +1812,6 @@ LLViewerMediaImpl::LLViewerMediaImpl(const LLUUID& texture_id,
 	{
 		media_tex->setMediaImpl();
 	}
-
-	mMainQueue = LL::WorkQueue::getInstance("mainloop");
-	// DX_RENDER never posts to this queue (LLImageDXThread::sEnabledMedia is permanently false - see
-	// LLImageDX::initClass()); "LLImageDX" is the GL path's own thread-pool name, unused but harmless
-	// here.
-	mTexUpdateQueue = LL::WorkQueue::getInstance("LLImageDX"); // Share work queue with tex loader.
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -3220,38 +3214,7 @@ void LLViewerMediaImpl::update()
 
 	if (preMediaTexUpdate(media_tex, data, data_width, data_height, x_pos, y_pos, width, height))
 	{
-		// Push update to worker thread
-		auto main_queue = LLImageDXThread::sEnabledMedia ? mMainQueue.lock() : nullptr;
-		if (main_queue)
-		{
-			mTextureUpdatePending = true;
-			ref();  // protect texture from deletion while active on bg queue
-			media_tex->ref();
-			main_queue->postTo(
-				mTexUpdateQueue, // Worker thread queue
-				[=, this]() // work done on update worker thread
-				{
-#if LL_IMAGEDX_THREAD_CHECK
-					media_tex->getGLTexture()->mActiveThread = LLThread::currentID();
-#endif
-					doMediaTexUpdate(media_tex, data, data_width, data_height, true);
-				},
-				[=, this]() // callback to main thread
-				{
-#if LL_IMAGEDX_THREAD_CHECK
-					media_tex->getGLTexture()->mActiveThread = LLThread::currentID();
-#endif
-					// No separate finalize needed - doMediaTexUpdate() above already completed the
-					// mutex-protected (DXTexture's shared_mutex) upload on whichever thread ran it.
-					mTextureUpdatePending = false;
-					media_tex->unref();
-					unref();
-				});
-		}
-		else
-		{
-			doMediaTexUpdate(media_tex, data, data_width, data_height, false); // otherwise, update on main thread
-		}
+		doMediaTexUpdate(media_tex, data, data_width, data_height);
 	}
 }
 
@@ -3304,7 +3267,7 @@ bool LLViewerMediaImpl::preMediaTexUpdate(LLViewerMediaTexture*& media_tex, U8*&
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
-void LLViewerMediaImpl::doMediaTexUpdate(LLViewerMediaTexture* media_tex, U8* data, S32 data_width, S32 data_height, bool sync)
+void LLViewerMediaImpl::doMediaTexUpdate(LLViewerMediaTexture* media_tex, U8* data, S32 data_width, S32 data_height)
 {
 	LLCoros::LockType lock(mLock); // don't allow media source tear-down during update
 
@@ -3321,19 +3284,9 @@ void LLViewerMediaImpl::doMediaTexUpdate(LLViewerMediaTexture* media_tex, U8* da
 	// is already the full current frame buffer, not just the dirty
 	// sub-rect (see preMediaTexUpdate()) - exactly what Map(DISCARD) needs
 	// anyway, since it invalidates the whole resource.
-	U32 tex_name = media_tex->getGLTexture()->getTexName();
 	if (!media_tex->updateDynamic(data, data_width, data_height))
 	{
 		LL_WARNS("Media") << "Failed to update media texture" << LL_ENDL;
-	}
-
-	if (sync)
-	{
-		media_tex->getGLTexture()->syncToMainThread(tex_name);
-	}
-	else
-	{
-		media_tex->getGLTexture()->syncTexName(tex_name);
 	}
 }
 
@@ -3379,16 +3332,16 @@ LLViewerMediaTexture* LLViewerMediaImpl::updateMediaImage()
 		// convert background color channels from [0.0, 1.0] to [0, 255];
 		raw->clear(int(mBackgroundColor.mV[VX] * 255.0f), int(mBackgroundColor.mV[VY] * 255.0f), int(mBackgroundColor.mV[VZ] * 255.0f), 0xff);
 
-		// the plugin protocol still names its pixel format with GL enumerants; map it to the source format here
+		// map the plugin protocol's pixel format tag to the source format
 		switch (mMediaSource->getTextureFormatPrimary())
 		{
-		case GL_BGRA:
+		case LLPLUGIN_TEXTURE_BGRA:
 			media_tex->setExplicitFormat(DXPixelFormat::BGRA8);
 			break;
-		case GL_RGBA:
+		case LLPLUGIN_TEXTURE_RGBA:
 			media_tex->setExplicitFormat(DXPixelFormat::RGBA8);
 			break;
-		case GL_RGB:
+		case LLPLUGIN_TEXTURE_RGB:
 			media_tex->setExplicitFormat(DXPixelFormat::RGB8);
 			break;
 		default:

@@ -151,8 +151,8 @@ private:
     void            updateSliderRect();
     void            reportInvalidData();
 
-    const LLFontDX* mFont;
-    const LLFontDX* mLabelFont;
+    const DXFont* mFont;
+    const DXFont* mLabelFont;
     bool            mShowText;
     bool            mCanEditText;
 

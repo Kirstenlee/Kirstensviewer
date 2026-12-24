@@ -28,9 +28,7 @@
 
 #include "llbox.h"
 
-#include "llgl.h"
-#include "llrender.h"
-#include "llglheaders.h"
+#include "DXRender.h"
 
 LLBox		gBox;
 
@@ -76,7 +74,7 @@ void LLBox::renderface(S32 which_face)
 		{7, 4, 0, 3}
     };
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         //gDX.normal3fv(&normals[which_face][0]);
         gDX.texCoord2f(1.f, 0.f);

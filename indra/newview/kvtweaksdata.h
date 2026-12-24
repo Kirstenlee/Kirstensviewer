@@ -32,12 +32,12 @@ namespace kvtweaks
     // a card with a widget draws its rows its own way; the rows are still listed in order
     enum Widget : unsigned char
     {
-        W_NONE = 0, W_EQ10, W_EQ3, W_TINT, W_PRESETS_WATER, W_GATES, W_RAM, W_MOVE, W_HUES, W_PRESETS_UI, W_THEME
+        W_NONE = 0, W_EQ10, W_EQ3, W_TINT, W_PRESETS_WATER, W_GATES, W_RAM, W_MOVE
     };
 
     enum Action : unsigned char
     {
-        A_NONE = 0, A_PURGE_TEXTURE, A_PURGE_SHADER, A_PURGE_CEF, A_PURGE_LOGS, A_PURGE_RAM, A_FACTORY, A_RAM_STATS, A_RESET_ALL
+        A_NONE = 0, A_PURGE_TEXTURE, A_PURGE_SHADER, A_PURGE_CEF, A_PURGE_LOGS, A_PURGE_RAM, A_FACTORY, A_RAM_STATS, A_RESET_ALL, A_STUDIO
     };
 
     constexpr unsigned char kFlagExpert = 1;    // debug and fine-tuning rows, shown only with Expert on

@@ -25,6 +25,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+
+#include "glm/ext/matrix_transform.hpp"
 #include "dxdrawpoolalpha.h"
 #include "llviewerwindow.h"
 #include "kvtopbar.h"
@@ -61,7 +63,7 @@
 #include "llviewquery.h"
 #include "llxmltree.h"
 #include "llslurl.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "stringize.h"
 
@@ -76,8 +78,8 @@
 #include "llassetstorage.h"
 #include "lldate.h"
 #include "llerrorcontrol.h"
-#include "llfontdx.h"
-#include "llvertexbuffer.h"
+#include "DXFont.h"
+#include "DXVertexBuffer.h"
 #include "llmousehandler.h"
 #include "llrect.h"
 #include "llsky.h"
@@ -120,14 +122,13 @@
 #include "llfloatermap.h"
 #include "llfloaternamedesc.h"
 #include "llfloaterpopout.h"
-#include "llfloaterpreference.h"
+#include "kvprefsactions.h"
 #include "llfloatersnapshot.h"
 #include "llfloatertools.h"
 #include "llfloaterworldmap.h"
 #include "llfocusmgr.h"
-#include "llfontfreetype.h"
+#include "DXFontFreetype.h"
 #include "llgesturemgr.h"
-#include "llglheaders.h"
 #include "llhudmanager.h"
 #include "llhudobject.h"
 #include "llhudview.h"
@@ -148,7 +149,7 @@
 #include "llresmgr.h"
 #include "llselectmgr.h"
 #include "llrootview.h"
-#include "llrendersphere.h"
+#include "DXRenderSphere.h"
 #include "llstartup.h"
 #include "llstatusbar.h"
 #include "llstatview.h"
@@ -193,7 +194,6 @@
 #include "llvovolume.h"
 #include "llworld.h"
 #include "llworldmapview.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llappviewer.h"
 #include "llviewerdisplay.h"
@@ -228,7 +228,6 @@
 void render_ui(F32 zoom_factor = 1.f, int subfield = 0);
 void swap();
 
-extern bool gDebugClicks;
 extern bool gDisplaySwapBuffers;
 extern bool gDepthDirty;
 extern bool gResizeScreenTexture;
@@ -731,10 +730,10 @@ public:
 				ypos += y_inc;
 			}
 
-			addText(xpos, ypos, llformat("%d Texture Binds", LLImageDX::sBindCount));
+			addText(xpos, ypos, llformat("%d Texture Binds", DXImage::sBindCount));
 			ypos += y_inc;
 
-			addText(xpos, ypos, llformat("%d Unique Textures", LLImageDX::sUniqueCount));
+			addText(xpos, ypos, llformat("%d Unique Textures", DXImage::sUniqueCount));
 			ypos += y_inc;
 
 			addText(xpos, ypos, llformat("%d/%d Objects Active", gObjectList.getNumActiveObjects(), gObjectList.getNumObjects()));
@@ -749,8 +748,8 @@ public:
 			gPipeline.mTextureMatrixOps = 0;
 			gPipeline.mMatrixOpCount = 0;
 
-			addText(xpos, ypos, llformat("UI Verts/Calls: %d/%d", LLRender::sUIVerts, LLRender::sUICalls));
-			LLRender::sUICalls = LLRender::sUIVerts = 0;
+			addText(xpos, ypos, llformat("UI Verts/Calls: %d/%d", DXRender::sUIVerts, DXRender::sUICalls));
+			DXRender::sUICalls = DXRender::sUIVerts = 0;
 			ypos += y_inc;
 
 			addText(xpos, ypos, llformat("%d/%d Nodes visible", gPipeline.mNumVisibleNodes, LLSpatialGroup::sNodeCount));
@@ -903,7 +902,7 @@ public:
 		}
 		// disable use of glReadPixels which messes up nVidia nSight graphics debugging
 		static LLCachedControl<bool> debug_show_color(gSavedSettings, "DebugShowColor", false);
-		if (debug_show_color() && !LLRender::sNsightDebugSupport)
+		if (debug_show_color() && !DXRender::sNsightDebugSupport)
 		{
 			U8 color[4];
 			LLCoordYUp coord = gViewerWindow->getCurrentMouse();
@@ -1069,8 +1068,8 @@ public:
 			iter != mLineList.end(); ++iter)
 		{
 			const Line& line = *iter;
-			LLFontDX::getFontMonospace()->renderUTF8(line.text, 0, (F32)line.x, (F32)line.y, line.color,
-				LLFontDX::LEFT, LLFontDX::TOP, LLFontDX::NORMAL, LLFontDX::NO_SHADOW);
+			DXFont::getFontMonospace()->renderUTF8(line.text, 0, (F32)line.x, (F32)line.y, line.color,
+				DXFont::LEFT, DXFont::TOP, DXFont::NORMAL, DXFont::NO_SHADOW);
 		}
 	}
 };
@@ -1170,17 +1169,11 @@ bool LLViewerWindow::handleAnyMouseClick(LLWindow* window, LLCoordYUp pos, MASK 
 			break; // COUNT and NONE
 		}
 
-		LLView::sMouseHandlerMessage.clear();
 
 		if (gMenuBarView)
 		{
 			// stop ALT-key access to menu
 			gMenuBarView->resetMenuTrigger();
-		}
-
-		if (gDebugClicks)
-		{
-			LL_INFOS() << "ViewerWindow " << buttonname << " mouse " << buttonstatestr << " at " << x << "," << y << LL_ENDL;
 		}
 
 		// Make sure we get a corresponding mouseup event, even if the mouse leaves the window
@@ -1204,10 +1197,6 @@ bool LLViewerWindow::handleAnyMouseClick(LLWindow* window, LLCoordYUp pos, MASK 
 			S32 local_x;
 			S32 local_y;
 			mouse_captor->screenPointToLocal(x, y, &local_x, &local_y);
-			if (LLView::sDebugMouseHandling)
-			{
-				LL_INFOS() << buttonname << " Mouse " << buttonstatestr << " handled by captor " << mouse_captor->getName() << LL_ENDL;
-			}
 
 			bool r = mouse_captor->handleAnyMouseClick(local_x, local_y, mask, clicktype, down);
 			if (r) {
@@ -1256,15 +1245,8 @@ bool LLViewerWindow::handleAnyMouseClick(LLWindow* window, LLCoordYUp pos, MASK 
 			LLViewerEventRecorder::instance().setMouseLocalCoords(-1, -1);
 			LLViewerEventRecorder::instance().logMouseEvent(buttonstatestr, buttonname);
 
-			if (LLView::sDebugMouseHandling)
-			{
-				LL_INFOS() << buttonname << " Mouse " << buttonstatestr << " " << LLViewerEventRecorder::instance().get_xui() << LL_ENDL;
-			}
 			return true;
-        } else if (LLView::sDebugMouseHandling)
-		{
-			LL_INFOS() << buttonname << " Mouse " << buttonstatestr << " not handled by view" << LL_ENDL;
-		}
+        }
 	}
 
 	// Do not allow tool manager to handle mouseclicks if we have disconnected
@@ -1868,7 +1850,7 @@ void LLViewerWindow::handleMenuSelect(LLWindow* window, S32 menu_item)
 bool LLViewerWindow::handlePaint(LLWindow* window, S32 x, S32 y, S32 width, S32 height)
 {
 // Windows-only build - no #ifdef needed here.
-	if (gHeadlessClient)
+	if (DXDeviceInfo::sHeadlessClient)
 	{
 		HWND window_handle = (HWND)window->getPlatformWindow();
 		PAINTSTRUCT ps;
@@ -1976,7 +1958,7 @@ bool LLViewerWindow::handleDeviceChange(LLWindow* window)
 
 bool LLViewerWindow::handleDPIChanged(LLWindow* window, F32 ui_scale_factor, S32 window_width, S32 window_height)
 {
-	LLFontDX::sResolutionGeneration++;
+	DXFont::sResolutionGeneration++;
 	if (ui_scale_factor >= MIN_UI_SCALE && ui_scale_factor <= MAX_UI_SCALE)
 	{
 		LLViewerWindow::reshape(window_width, window_height);
@@ -1992,7 +1974,7 @@ bool LLViewerWindow::handleDPIChanged(LLWindow* window, F32 ui_scale_factor, S32
 
 bool LLViewerWindow::handleDisplayChanged()
 {
-	LLFontDX::sResolutionGeneration++;
+	DXFont::sResolutionGeneration++;
 	return false;
 }
 
@@ -2044,8 +2026,7 @@ LLViewerWindow::LLViewerWindow(const Params& p)
 	mToolStored(NULL),
 	mHideCursorPermanent(false),
 	mCursorHidden(false),
-	mResDirty(false),
-	mStatesDirty(false)
+	mResDirty(false)
 {
 	// gKeyboard is still NULL, so it doesn't do LLWindowListener any good to
 	// pass its value right now. Instead, pass it a nullary function that
@@ -2091,9 +2072,9 @@ LLViewerWindow::LLViewerWindow(const Params& p)
 	mWindow = LLWindowManager::createWindow(this,
 		p.title, p.name, p.x, p.y, p.width, p.height, 0,
 		p.fullscreen,
-		gHeadlessClient,
+		DXDeviceInfo::sHeadlessClient,
 		gSavedSettings.getBOOL("RenderVSyncEnable"),
-		!gHeadlessClient,
+		!DXDeviceInfo::sHeadlessClient,
 		p.ignore_pixel_depth,
 		0,
 		max_core_count,
@@ -2150,7 +2131,7 @@ LLViewerWindow::LLViewerWindow(const Params& p)
 	mDisplayScale.setVec(llmax(1.f / mWindow->getPixelAspectRatio(), 1.f), llmax(mWindow->getPixelAspectRatio(), 1.f));
 	mDisplayScale *= ui_scale_factor;
 	LLUI::setScaleFactor(mDisplayScale);
-	LLFontDX::sResolutionGeneration++;
+	DXFont::sResolutionGeneration++;
 
 	{
 		LLCoordWindow size;
@@ -2159,12 +2140,12 @@ LLViewerWindow::LLViewerWindow(const Params& p)
 		mWindowRectScaled.set(0, ll_round((F32)size.mY / mDisplayScale.mV[VY]), ll_round((F32)size.mX / mDisplayScale.mV[VX]), 0);
 	}
 
-	LLFontManager::initClass();
+	DXFontManager::initClass();
 
 	// Init font system, load default fonts and generate basic glyphs
 	// currently it takes aprox. 0.5 sec and we would load these fonts anyway
 	// before login screen.
-	LLFontDX::initClass(gSavedSettings.getF32("FontScreenDPI"),
+	DXFont::initClass(gSavedSettings.getF32("FontScreenDPI"),
 		mDisplayScale.mV[VX],
 		mDisplayScale.mV[VY],
 		gDirUtilp->getAppRODataDir());
@@ -2176,8 +2157,8 @@ LLViewerWindow::LLViewerWindow(const Params& p)
 	LL_DEBUGS("Window") << "Loading feature tables." << LL_ENDL;
 
 	// Initialize OpenGL Renderer
-	LLVertexBuffer::initClass(mWindow);
-	LL_INFOS("RenderInit") << "LLVertexBuffer initialization done." << LL_ENDL;
+	DXVertexBuffer::initClass(mWindow);
+	LL_INFOS("RenderInit") << "DXVertexBuffer initialization done." << LL_ENDL;
 	if (!gDX.init(true))
 	{
 		LLError::LLUserWarningMsg::show(LLTrans::getString("MBVideoDrvErr"));
@@ -2203,12 +2184,7 @@ LLViewerWindow::LLViewerWindow(const Params& p)
 
 	// Init the image list.  Must happen after GL is initialized and before the images that
 	// LLViewerWindow needs are requested, as well as before LLViewerMedia starts updating images.
-	// thread_texture_loads/thread_media_updates hardcoded false: the old full off-thread
-	// DXTexture::create() path (device AND context calls on a worker) crashed under task #260 -
-	// re-investigated, it was calling ID3D11DeviceContext methods off the main thread, not a proven
-	// driver bug. Stays disabled regardless; see LLImageDX::initClass()'s DX_RENDER branch
-	// (llimagedx.cpp) and LLImageDX::scheduleAsyncBuild() for the safe replacement.
-	LLImageDX::initClass(mWindow, LLViewerTexture::MAX_GL_IMAGE_CATEGORY, false, false, false);
+	DXImage::initClass();
 	gTextureList.init();
 	LLViewerTextureManager::init();
 	gBumpImageList.init();
@@ -2272,7 +2248,7 @@ void LLViewerWindow::initBase()
 	LL_DEBUGS("AppInit") << "initializing edit menu" << LL_ENDL;
 	initialize_edit_menu();
 
-	LLFontDX::loadCommonFonts();
+	DXFont::loadCommonFonts();
 
 	// Create the floater view at the start so that other views can add children to it.
 	// (But wait to add it as a child of the root view so that it will be in front of the
@@ -2351,8 +2327,11 @@ void LLViewerWindow::initBase()
 	gDebugView->init();
 	gToolTipView = getRootView()->getChild<LLToolTipView>("tooltip view");
 
+	// [S24] the settings that act as soon as they change
+	kvact::init();
+
 	// Initialize do not disturb response message when logged in
-	LLAppViewer::instance()->setOnLoginCompletedCallback(boost::bind(&LLFloaterPreference::initDoNotDisturbResponse));
+	LLAppViewer::instance()->setOnLoginCompletedCallback(boost::bind(&kvact::initDoNotDisturbResponse));
 
 	// Add the progress bar view (startup view), which overrides everything
 	mProgressView = getRootView()->findChild<LLProgressView>("progress_view");
@@ -2592,8 +2571,8 @@ void LLViewerWindow::shutdownGL()
 	//--------------------------------------------------------
 	// Shutdown GL cleanly.  Order is very important here.
 	//--------------------------------------------------------
-	LLFontDX::destroyDefaultFonts();
-	SUBSYSTEM_CLEANUP(LLFontManager);
+	DXFont::destroyDefaultFonts();
+	SUBSYSTEM_CLEANUP(DXFontManager);
 
 	gSky.cleanup();
 
@@ -2611,9 +2590,8 @@ void LLViewerWindow::shutdownGL()
 	LLWorldMapView::cleanupTextures();
 
 	LLViewerTextureManager::cleanup();
-	SUBSYSTEM_CLEANUP(LLImageDX);
 
-	LL_INFOS() << "All textures and llimagedx images are destroyed!" << LL_ENDL;
+	LL_INFOS() << "All textures and DXImage images are destroyed!" << LL_ENDL;
 
 	LL_INFOS() << "Cleaning up select manager" << LL_ENDL;
 	LLSelectMgr::getInstance()->cleanup();
@@ -2623,9 +2601,9 @@ void LLViewerWindow::shutdownGL()
 
 	gDX.shutdown();
 
-	SUBSYSTEM_CLEANUP(LLVertexBuffer);
+	SUBSYSTEM_CLEANUP(DXVertexBuffer);
 
-	LL_INFOS() << "LLVertexBuffer cleaned." << LL_ENDL;
+	LL_INFOS() << "DXVertexBuffer cleaned." << LL_ENDL;
 }
 
 // shutdownViews() and shutdownGL() need to be called first
@@ -2721,7 +2699,7 @@ void LLViewerWindow::reshape(S32 width, S32 height)
 
 		bool display_scale_changed = mDisplayScale != LLUI::getScaleFactor();
 		LLUI::setScaleFactor(mDisplayScale);
-		LLFontDX::sResolutionGeneration++;
+		DXFont::sResolutionGeneration++;
 
 		// update our window rectangle
 		mWindowRectScaled.mRight = mWindowRectScaled.mLeft + ll_round((F32)width / mDisplayScale.mV[VX]);
@@ -2789,10 +2767,6 @@ void LLViewerWindow::setNormalControlsVisible(bool visible)
 	{
 		gMenuBarView->setVisible(visible);
 		gMenuBarView->setEnabled(visible);
-
-		// ...and set the menu color appropriately.
-		setMenuBackgroundColor(gAgent.getGodLevel() > GOD_NOT,
-			LLGridManager::getInstance()->isInProductionGrid());
 	}
 
 	if (gStatusBar)
@@ -2810,62 +2784,6 @@ void LLViewerWindow::setNormalControlsVisible(bool visible)
 		{
 			holder->setVisible(visible && gSavedSettings.getBOOL("ShowNavbarNavigationPanel") && kvtopbar::floating());
 		}
-	}
-}
-
-void LLViewerWindow::setMenuBackgroundColor(bool god_mode, bool dev_grid)
-{
-	LLSD args;
-	LLUIColor new_bg_color;
-
-	if (god_mode)
-	{
-		if (LLGridManager::getInstance()->isInProductionGrid())
-		{
-			new_bg_color = LLUIColorTable::instance().getColor("MenuBarGodBgColor");
-		}
-		else
-		{
-			new_bg_color = LLUIColorTable::instance().getColor("MenuNonProductionGodBgColor");
-		}
-	}
-	else
-	{
-		switch (LLVersionInfo::instance().getViewerMaturity())
-		{
-		case LLVersionInfo::TEST_VIEWER:
-			new_bg_color = LLUIColorTable::instance().getColor("MenuBarBgColor");
-			break;
-
-		case LLVersionInfo::PROJECT_VIEWER:
-			new_bg_color = LLUIColorTable::instance().getColor("MenuBarBgColor");
-			break;
-
-		case LLVersionInfo::BETA_VIEWER:
-			new_bg_color = LLUIColorTable::instance().getColor("MenuBarBgColor");
-			break;
-
-		case LLVersionInfo::RELEASE_VIEWER:
-			if (!LLGridManager::getInstance()->isInProductionGrid())
-			{
-				new_bg_color = LLUIColorTable::instance().getColor("MenuBarBgColor");
-			}
-			else
-			{
-				new_bg_color = LLUIColorTable::instance().getColor("MenuBarBgColor");
-			}
-			break;
-		}
-	}
-
-	if (gMenuBarView)
-	{
-		gMenuBarView->setBackgroundColor(new_bg_color);
-	}
-
-	if (gStatusBar)
-	{
-		gStatusBar->setBackgroundColor(new_bg_color);
 	}
 }
 
@@ -2894,7 +2812,7 @@ void LLViewerWindow::draw()
 	//#endif
 
 	// Reset any left-over transforms
-	gDX.matrixMode(LLRender::MM_MODELVIEW);
+	gDX.matrixMode(DXRender::MM_MODELVIEW);
 
 	gDX.loadIdentity();
 
@@ -2920,12 +2838,12 @@ void LLViewerWindow::draw()
 		gDX.loadIdentity();
 
 		microsecondsToTimecodeString(gFrameTime, text);
-		const LLFontDX* font = LLFontDX::getFontSansSerif();
+		const DXFont* font = DXFont::getFontSansSerif();
 		font->renderUTF8(text, 0,
 			ll_round((getWindowWidthScaled() / 2) - 100.f),
 			ll_round((getWindowHeightScaled() - 60.f)),
 			LLColor4(1.f, 1.f, 1.f, 1.f),
-			LLFontDX::LEFT, LLFontDX::TOP);
+			DXFont::LEFT, DXFont::TOP);
 	}
 
 	gDX.pushMatrix();
@@ -2957,7 +2875,7 @@ void LLViewerWindow::draw()
 		if (gAgentCamera.isUsingFlycam() && LLGameControl::isFlycamCrosshairEnabled())
 		{
 			// same crosshair LLToolGun draws for mouselook; flycam has no tool of its own
-			LLUIImagePtr crosshair = LLUI::getUIImage("crosshairs.tga");
+			DXUIImagePtr crosshair = LLUI::getUIImage("crosshairs.tga");
 			crosshair->draw(
 				(getWorldViewRectScaled().getWidth() - crosshair->getWidth()) / 2,
 				(getWorldViewRectScaled().getHeight() - crosshair->getHeight()) / 2);
@@ -2984,7 +2902,7 @@ void LLViewerWindow::draw()
 			S32 screen_x, screen_y;
 			top_ctrl->localPointToScreen(0, 0, &screen_x, &screen_y);
 
-			gDX.matrixMode(LLRender::MM_MODELVIEW);
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
 			LLUI::pushMatrix();
 			LLUI::translate((F32)screen_x, (F32)screen_y);
 			top_ctrl->draw();
@@ -2999,12 +2917,12 @@ void LLViewerWindow::draw()
 
 			// Used for special titles such as "Second Life - Special E3 2003 Beta"
 			const S32 DIST_FROM_TOP = 20;
-			LLFontDX::getFontSansSerifBig()->renderUTF8(
+			DXFont::getFontSansSerifBig()->renderUTF8(
 				mOverlayTitle, 0,
 				ll_round(getWindowWidthScaled() * 0.5f),
 				getWindowHeightScaled() - DIST_FROM_TOP,
 				LLColor4(1, 1, 1, 0.4f),
-				LLFontDX::HCENTER, LLFontDX::TOP);
+				DXFont::HCENTER, DXFont::TOP);
 		}
 
 		LLUI::setScaleFactor(old_scale_factor);
@@ -3398,10 +3316,6 @@ void LLViewerWindow::handleScrollWheel(S32 clicks)
 		S32 local_y;
 		mouse_captor->screenPointToLocal(mCurrentMousePoint.mX, mCurrentMousePoint.mY, &local_x, &local_y);
 		mouse_captor->handleScrollWheel(local_x, local_y, clicks);
-		if (LLView::sDebugMouseHandling)
-		{
-			LL_INFOS() << "Scroll Wheel handled by captor " << mouse_captor->getName() << LL_ENDL;
-		}
 		return;
 	}
 
@@ -3416,21 +3330,13 @@ void LLViewerWindow::handleScrollWheel(S32 clicks)
 
 	if (mRootView->handleScrollWheel(mCurrentMousePoint.mX, mCurrentMousePoint.mY, clicks))
 	{
-		if (LLView::sDebugMouseHandling)
-		{
-			LL_INFOS() << "Scroll Wheel" << LLView::sMouseHandlerMessage << LL_ENDL;
-		}
 		return;
-	}
-	else if (LLView::sDebugMouseHandling)
-	{
-		LL_INFOS() << "Scroll Wheel not handled by view" << LL_ENDL;
 	}
 
 	// Zoom the camera in and out behavior
 
 	if (top_ctrl == 0
-		&& getWorldViewRectScaled().pointInRect(mCurrentMousePoint.mX, mCurrentMousePoint.mY)
+		&& getHUDViewRectScaled().pointInRect(mCurrentMousePoint.mX, mCurrentMousePoint.mY)
 		&& gAgentCamera.isInitialized())
 		gAgentCamera.handleScrollWheel(clicks);
 
@@ -3453,10 +3359,6 @@ void LLViewerWindow::handleScrollHWheel(S32 clicks)
 		S32 local_y;
 		mouse_captor->screenPointToLocal(mCurrentMousePoint.mX, mCurrentMousePoint.mY, &local_x, &local_y);
 		mouse_captor->handleScrollHWheel(local_x, local_y, clicks);
-		if (LLView::sDebugMouseHandling)
-		{
-			LL_INFOS() << "Scroll Horizontal Wheel handled by captor " << mouse_captor->getName() << LL_ENDL;
-		}
 		return;
 	}
 
@@ -3471,15 +3373,7 @@ void LLViewerWindow::handleScrollHWheel(S32 clicks)
 
 	if (mRootView->handleScrollHWheel(mCurrentMousePoint.mX, mCurrentMousePoint.mY, clicks))
 	{
-		if (LLView::sDebugMouseHandling)
-		{
-			LL_INFOS() << "Scroll Horizontal Wheel" << LLView::sMouseHandlerMessage << LL_ENDL;
-		}
 		return;
-	}
-	else if (LLView::sDebugMouseHandling)
-	{
-		LL_INFOS() << "Scroll Horizontal Wheel not handled by view" << LL_ENDL;
 	}
 
 	return;
@@ -3606,7 +3500,6 @@ void append_xui_tooltip(LLView* viewp, LLToolTip::Params& params)
 void LLViewerWindow::updateUI()
 {
 
-	static std::string last_handle_msg;
 
 	if (gLoggedInTime.getStarted())
 	{
@@ -3635,7 +3528,6 @@ void LLViewerWindow::updateUI()
 	bool world_view_uses_full_window = gAgentCamera.cameraMouselook() || !gPipeline.hasRenderDebugFeatureMask(LLPipeline::RENDER_DEBUG_FEATURE_UI);
 	updateWorldViewRect(world_view_uses_full_window);
 
-	LLView::sMouseHandlerMessage.clear();
 
 	S32 x = mCurrentMousePoint.mX;
 	S32 y = mCurrentMousePoint.mY;
@@ -3907,10 +3799,6 @@ void LLViewerWindow::updateUI()
 			S32 local_y;
 			mouse_captor->screenPointToLocal(x, y, &local_x, &local_y);
 			handled = mouse_captor->handleHover(local_x, local_y, mask);
-			if (LLView::sDebugMouseHandling)
-			{
-				LL_INFOS() << "Hover handled by captor " << mouse_captor->getName() << LL_ENDL;
-			}
 
 			if (!handled)
 			{
@@ -3932,20 +3820,7 @@ void LLViewerWindow::updateUI()
 				// mMouseInWindow tracks *actual* mouse location
 				if (mMouseInWindow && mRootView->handleHover(x, y, mask))
 				{
-					if (LLView::sDebugMouseHandling && LLView::sMouseHandlerMessage != last_handle_msg)
-					{
-						last_handle_msg = LLView::sMouseHandlerMessage;
-						LL_INFOS() << "Hover" << LLView::sMouseHandlerMessage << LL_ENDL;
-					}
 					handled = true;
-				}
-				else if (LLView::sDebugMouseHandling)
-				{
-					if (last_handle_msg != LLStringUtil::null)
-					{
-						last_handle_msg.clear();
-						LL_INFOS() << "Hover not handled by view" << LL_ENDL;
-					}
 				}
 			}
 
@@ -4314,6 +4189,7 @@ void LLViewerWindow::updateWorldViewRect(bool use_full_window)
 	LL_RECORD_BLOCK_TIME(FTM_UPDATE_WORLD_VIEW);
 	// start off using whole window to render world
 	LLRect new_world_rect = mWindowRectRaw;
+	S32 top_inset = 0;
 
 	if (!use_full_window && mWorldViewPlaceholder.get())
 	{
@@ -4326,11 +4202,24 @@ void LLViewerWindow::updateWorldViewRect(bool use_full_window)
 		new_world_rect.mRight = ll_round((F32)new_world_rect.mRight * mDisplayScale.mV[VX]);
 		new_world_rect.mBottom = ll_round((F32)new_world_rect.mBottom * mDisplayScale.mV[VY]);
 		new_world_rect.mTop = ll_round((F32)new_world_rect.mTop * mDisplayScale.mV[VY]);
-	}
 
-	if (mWorldViewRectRaw != new_world_rect)
+		// [S24] island top bar: run the world up behind the bar. A docked navigation bar is a solid strip,
+		// so it keeps the classic layout.
+		static LLCachedControl<S32> top_style(gSavedSettings, "KVTopStyle", 0);
+		static LLCachedControl<bool> nav_on(gSavedSettings, "ShowNavbarNavigationPanel", true);
+		if (top_style > 0 && (!nav_on || kvtopbar::floating()) && LLStartUp::getStartupState() >= STATE_STARTED)
+		{
+			top_inset = llmax(mWindowRectRaw.mTop - new_world_rect.mTop, 0);
+			new_world_rect.mTop = llmax(mWindowRectRaw.mTop, new_world_rect.mTop);
+		}
+	}
+	// hidden UI and mouselook use the full window already; only the strip's own look follows the setting there
+	if (!use_full_window) { updateTopStripLook(top_inset > 0); }
+
+	if (mWorldViewRectRaw != new_world_rect || mWorldTopInsetRaw != top_inset)
 	{
 		mWorldViewRectRaw = new_world_rect;
+		mWorldTopInsetRaw = top_inset;
 		// Always request the resize, even with SSR on: DX_RENDER's SSR re-copies its scene map fresh
 		// every frame (pipeline.cpp's "ssr copy" zone) rather than persisting a history buffer across
 		// resizes, so skipping gResizeScreenTexture here (a GL-era concern) just leaves the
@@ -4347,6 +4236,49 @@ void LLViewerWindow::updateWorldViewRect(bool use_full_window)
 		// sending a signal with a new WorldView rect
 		mOnWorldViewRectUpdated(old_world_rect_scaled, mWorldViewRectScaled);
 	}
+}
+
+// [S24] a see-through, click-through menu strip for the island top bar, and the classic one back again
+void LLViewerWindow::updateTopStripLook(bool clear)
+{
+	if (!gStatusBar || !gMenuBarView || !mStatusBarContainer) { return; }
+	// asserted every frame while islands show: other code resets these behind our back (a snapshot does)
+	if (!clear && !mTopStripClear) { return; }
+	const bool changed = clear != mTopStripClear;
+	mTopStripClear = clear;
+	gMenuBarView->setBackgroundVisible(!clear);
+	gStatusBar->setBackgroundVisible(!clear);
+	gStatusBar->setMouseOpaque(!clear);
+	mStatusBarContainer->setMouseOpaque(!clear);
+	if (changed) { reshapeStatusBarContainer(); }    // not every frame: it looks its holder up by name
+}
+
+LLRect LLViewerWindow::getHUDViewRectScaled() const
+{
+	LLRect rect = mWorldViewRectScaled;
+	if (mWorldTopInsetRaw > 0)
+	{
+		rect.mTop = llmax(rect.mTop - ll_round((F32)mWorldTopInsetRaw / mDisplayScale.mV[VY]), rect.mBottom + 1);
+	}
+	return rect;
+}
+
+F32 LLViewerWindow::getHUDAspect() const
+{
+	return LLViewerCamera::getInstance()->getAspect() * (F32)mWorldViewRectRaw.getHeight() / (F32)getHUDViewHeightRaw();
+}
+
+// squeezes HUD space into the part of the viewport below the top bar: bottom edge held, top edge lowered
+glm::mat4 LLViewerWindow::getHUDClipTransform() const
+{
+	glm::mat4 transform = glm::identity<glm::mat4>();
+	if (mWorldTopInsetRaw > 0)
+	{
+		const F32 k = (F32)getHUDViewHeightRaw() / (F32)llmax(mWorldViewRectRaw.getHeight(), 1);
+		transform = glm::translate(transform, glm::vec3(0.f, k - 1.f, 0.f));
+		transform = glm::scale(transform, glm::vec3(1.f, k, 1.f));
+	}
+	return transform;
 }
 
 void LLViewerWindow::saveLastMouse(const LLCoordYUp& point)
@@ -4421,13 +4353,14 @@ void LLViewerWindow::renderSelections(bool for_gl_pick, bool pick_parcel_walls, 
 			LLBBox hud_bbox = gAgentAvatarp->getHUDBBox();
 
 			// set up transform to encompass bounding box of HUD
-			gDX.matrixMode(LLRender::MM_PROJECTION);
+			gDX.matrixMode(DXRender::MM_PROJECTION);
 			gDX.pushMatrix();
-			gDX.loadIdentity();
+			const glm::mat4 hud_clip = getHUDClipTransform();
+			gDX.loadMatrix(glm::value_ptr(hud_clip));
 			F32 depth = llmax(1.f, hud_bbox.getExtentLocal().mV[VX] * 1.1f);
-			gDX.ortho(-0.5f * LLViewerCamera::getInstance()->getAspect(), 0.5f * LLViewerCamera::getInstance()->getAspect(), -0.5f, 0.5f, 0.f, depth);
+			gDX.ortho(-0.5f * getHUDAspect(), 0.5f * getHUDAspect(), -0.5f, 0.5f, 0.f, depth);
 
-			gDX.matrixMode(LLRender::MM_MODELVIEW);
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
 			gDX.pushMatrix();
 			gDX.loadIdentity();
 			gDX.loadMatrix(OGL_TO_CFR_ROTATION);        // Load Cory's favorite reference frame
@@ -4437,11 +4370,11 @@ void LLViewerWindow::renderSelections(bool for_gl_pick, bool pick_parcel_walls, 
 		// Render light for editing
 		if (LLSelectMgr::sRenderLightRadius && LLToolMgr::getInstance()->inEdit())
 		{
-			gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+			gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 			DXStateEnable gls_blend(DX_BLEND);
 			DXStateEnable gls_cull(DX_CULL_FACE);
 			DXDepthTest gls_depth(true, false);
-			gDX.matrixMode(LLRender::MM_MODELVIEW);
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
 			gDX.pushMatrix();
 			if (selection->getSelectType() == SELECT_TYPE_HUD)
 			{
@@ -4467,16 +4400,16 @@ void LLViewerWindow::renderSelections(bool for_gl_pick, bool pick_parcel_walls, 
 						LLColor4 color(vovolume->getLightSRGBColor(), .5f);
 						gDX.color4fv(color.mV);
 
-						gSphere.render();
+						gDXRenderSphere.render();
 
 						// Render Inside
-						// S24: LLGLCullFace RAII-guards the cull direction so it always restores
-						// on scope exit - see its own comment (llgl.h) for why a raw paired
+						// S24: DXCullFace RAII-guards the cull direction so it always restores
+						// on scope exit - see its own comment (DXState.h) for why a raw paired
 						// cullFace(GL_FRONT)/cullFace(GL_BACK) call is unsafe (DXState::sCullFace
 						// is genuinely global, not scoped to this draw).
 						{
-							LLGLCullFace cull_inside(GL_FRONT);
-							gSphere.render();
+							DXCullFace cull_inside(DX_CULL_FRONT);
+							gDXRenderSphere.render();
 						}
 
 						gDX.popMatrix();
@@ -4540,10 +4473,10 @@ void LLViewerWindow::renderSelections(bool for_gl_pick, bool pick_parcel_walls, 
 		// un-setup HUD render
 		if (selection->getSelectType() == SELECT_TYPE_HUD && selection->getObjectCount())
 		{
-			gDX.matrixMode(LLRender::MM_PROJECTION);
+			gDX.matrixMode(DXRender::MM_PROJECTION);
 			gDX.popMatrix();
 
-			gDX.matrixMode(LLRender::MM_MODELVIEW);
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
 			gDX.popMatrix();
 		}
 	}
@@ -4851,11 +4784,12 @@ LLVector3 LLViewerWindow::mouseDirectionGlobal(const S32 x, const S32 y) const
 LLVector3 LLViewerWindow::mousePointHUD(const S32 x, const S32 y) const
 {
 	// find screen resolution
-	S32         height = getWorldViewHeightScaled();
+	const LLRect hud_rect = getHUDViewRectScaled();    // [S24] HUD space, not the whole world view
+	S32         height = hud_rect.getHeight();
 
-	// find world view center
-    F32         center_x = (F32)getWorldViewRectScaled().getCenterX();
-    F32         center_y = (F32)getWorldViewRectScaled().getCenterY();
+	// find HUD view center
+    F32         center_x = (F32)hud_rect.getCenterX();
+    F32         center_y = (F32)hud_rect.getCenterY();
 
 	// remap with uniform scale (1/height) so that top is -0.5, bottom is +0.5
 	F32 hud_x = -((F32)x - center_x) / height;
@@ -5735,7 +5669,7 @@ bool LLViewerWindow::rawSnapshot(LLImageRaw* raw, S32 image_width, S32 image_hei
 						) * raw->getComponents();
 
 					// disable use of glReadPixels when doing nVidia nSight graphics debugging
-					if (!LLRender::sNsightDebugSupport)
+					if (!DXRender::sNsightDebugSupport)
 					{
 						if (type == LLSnapshotModel::SNAPSHOT_TYPE_COLOR)
 						{
@@ -5760,7 +5694,7 @@ bool LLViewerWindow::rawSnapshot(LLImageRaw* raw, S32 image_width, S32 image_hei
 						}
 						else // LLSnapshotModel::SNAPSHOT_TYPE_DEPTH
 						{
-							LLPointer<LLImageRaw> depth_line_buffer = new LLImageRaw(read_width, 1, sizeof(GL_FLOAT)); // need to store floating point values
+							LLPointer<LLImageRaw> depth_line_buffer = new LLImageRaw(read_width, 1, sizeof(F32)); // need to store floating point values
 							// Depth lives on pipeline.mRT->deferredScreen (mPostPingMap/mPostPongMap,
 							// read for color above, are color-only), resized to snapshot resolution by
 							// the same allocateScreenBuffer() call as the color targets.
@@ -6171,11 +6105,11 @@ bool LLViewerWindow::cubeSnapshot(const LLVector3& origin, U32 resolution, S32 f
 	// overwriting gDX's stack with that face's camera; DX_RENDER's env_mat (LLPipeline::setEnvMat())
 	// reads that stack, so without this restore it stays stuck on the most-recently-captured cube
 	// face until the next frame's main-camera setPerspective() happens to overwrite it.
-	gDX.matrixMode(LLRender::MM_MODELVIEW);
+	gDX.matrixMode(DXRender::MM_MODELVIEW);
 	gDX.loadMatrix(glm::value_ptr(saved_mod));
-	gDX.matrixMode(LLRender::MM_PROJECTION);
+	gDX.matrixMode(DXRender::MM_PROJECTION);
 	gDX.loadMatrix(glm::value_ptr(saved_proj));
-	gDX.matrixMode(LLRender::MM_MODELVIEW);
+	gDX.matrixMode(DXRender::MM_MODELVIEW);
 
 	setup3DViewport();
 	DXPipeline::sUseOcclusion = old_occlusion;
@@ -6197,7 +6131,7 @@ void LLViewerWindow::drawMouselookInstructions()
 {
 	// Draw instructions for mouselook ("Press ESC to return to World View" partially transparent at the bottom of the screen.)
 	const std::string instructions = LLTrans::getString("LeaveMouselook");
-	const LLFontDX* font = LLFontDX::getFont(LLFontDescriptor("SansSerif", "Large", LLFontDX::BOLD));
+	const DXFont* font = DXFont::getFont(DXFontDescriptor("SansSerif", "Large", DXFont::BOLD));
 
 	//to be on top of Bottom bar when it is opened
 	const S32 INSTRUCTIONS_PAD = 50;
@@ -6207,8 +6141,8 @@ void LLViewerWindow::drawMouselookInstructions()
 		getWorldViewRectScaled().getCenterX(),
 		getWorldViewRectScaled().mBottom + INSTRUCTIONS_PAD,
 		LLColor4(1.0f, 1.0f, 1.0f, 0.5f),
-		LLFontDX::HCENTER, LLFontDX::TOP,
-		LLFontDX::NORMAL, LLFontDX::DROP_SHADOW);
+		DXFont::HCENTER, DXFont::TOP,
+		DXFont::NORMAL, DXFont::DROP_SHADOW);
 }
 
 void* LLViewerWindow::getPlatformWindow() const
@@ -6405,13 +6339,7 @@ LLProgressView* LLViewerWindow::getProgressView() const
 	return mProgressView;
 }
 
-void LLViewerWindow::dumpState()
-{
-	LL_INFOS() << "LLViewerWindow Active " << S32(mActive) << LL_ENDL;
-	LL_INFOS() << "mWindow visible " << S32(mWindow->getVisible())
-		<< " minimized " << S32(mWindow->getMinimized())
-		<< LL_ENDL;
-}
+// [S24] dumpState() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLViewerWindow::stopGL()
 {
@@ -6433,11 +6361,9 @@ void LLViewerWindow::stopGL()
 
 		gBumpImageList.destroyDX();
 
-		LLFontDX::destroyAllGL();
+		DXFont::destroyAllGL();
 
 		LLVOAvatar::destroyDX();
-
-		LLVOPartGroup::destroyDX();
 
 		LLViewerDynamicTexture::destroyDX();
 
@@ -6453,81 +6379,22 @@ void LLViewerWindow::stopGL()
 		gDXDeviceInfo.mIsDisabled = true;
 
 		//unload shader's
-		while (LLHLSLShader::sInstances.size())
+		while (DXShaderProgram::sInstances.size())
 		{
-			LLHLSLShader* shader = *(LLHLSLShader::sInstances.begin());
+			DXShaderProgram* shader = *(DXShaderProgram::sInstances.begin());
 			shader->unload();
 		}
 	}
 }
 
-void LLViewerWindow::restoreDX(const std::string& progress_message)
-{
-	llassert(false);
-	// DEPRECATED -- this is left over from when we would completely destroy and restore a GL context
-	// when switching from windowed to fullscreen.  None of this machinery has been exercised in years
-	// and is unreliable.  If we ever *do* have another use case where completely unloading and reloading
-	// everthing is necessary, requiring a viewer restart for that operation is a fine thing to do.
-	// -- davep - KL the above statement may not be 100% true...
-
-
-	//Note: --bao
-	//if not necessary, do not change the order of the function calls in this function.
-	//if change something, make sure it will not break anything.
-	//especially, be careful to put something before gTextureList.restoreDX();
-	if (gDXDeviceInfo.mIsDisabled)
-	{
-		LL_INFOS() << "Restoring GL..." << LL_ENDL;
-		gDXDeviceInfo.mIsDisabled = false;
-
-		initGLDefaults();
-		DXState::restoreDX();
-
-		// for future support of non-square pixels, and fonts that are properly stretched
-		LLFontDX::destroyDefaultFonts(); // KL I have noted a few instances of font corruption on toggling reflections...
-		initFonts();
-
-		gSky.restoreDX();
-		DXPipeline::restoreDX(gPipeline);
-		LLManipTranslate::restoreDX();
-
-		gBumpImageList.restoreDX();
-		LLViewerDynamicTexture::restoreDX();
-		LLVOAvatar::restoreDX();
-		LLVOPartGroup::restoreDX();
-
-		gResizeScreenTexture = true;
-		gWindowResized = true;
-
-		if (isAgentAvatarValid() && gAgentAvatarp->isEditingAppearance())
-		{
-			LLVisualParamHint::requestHintUpdates();
-		}
-
-		if (!progress_message.empty())
-		{
-			gRestoreGLTimer.reset();
-			gRestoreGL = true;
-			setShowProgress(true);
-			setProgressString(progress_message);
-		}
-		LL_INFOS() << "...Restoring GL done" << LL_ENDL;
-		if (!LLAppViewer::instance()->restoreErrorTrap())
-		{
-			LL_WARNS() << " Someone took over my signal/exception handler (post restoreDX)!" << LL_ENDL;
-		}
-
-	}
-}
-
 void LLViewerWindow::initFonts(F32 zoom_factor)
 {
-	LLFontDX::destroyAllGL();
+	DXFont::destroyAllGL();
 	// Initialize with possibly different zoom factor
 
-	LLFontManager::initClass();
+	DXFontManager::initClass();
 
-	LLFontDX::initClass(gSavedSettings.getF32("FontScreenDPI"),
+	DXFont::initClass(gSavedSettings.getF32("FontScreenDPI"),
 		mDisplayScale.mV[VX] * zoom_factor,
 		mDisplayScale.mV[VY] * zoom_factor,
 		gDirUtilp->getAppRODataDir());
@@ -6543,14 +6410,7 @@ static LLTrace::BlockTimerStatHandle FTM_WINDOW_CHECK_SETTINGS("Window Settings"
 void LLViewerWindow::checkSettings()
 {
 	LL_RECORD_BLOCK_TIME(FTM_WINDOW_CHECK_SETTINGS);
-	if (mStatesDirty)
-	{
-		gDX.refreshState();
-		LLViewerShaderMgr::instance()->setShaders();
-		mStatesDirty = false;
-	}
-
-	// We want to update the resolution AFTER the states getting refreshed not before.
+// We want to update the resolution AFTER the states getting refreshed not before.
 	if (mResDirty)
 	{
 		reshape(getWindowWidthRaw(), getWindowHeightRaw());
@@ -6645,7 +6505,8 @@ void LLViewerWindow::reshapeStatusBarContainer()
 	// so that it can be asked for any number of times; the 3D view is what is left below it.
 	const LLView* menu_holder = mStatusBarContainer->getChild<LLView>("menu_bar_holder");
 	const bool docked = gSavedSettings.getBOOL("ShowNavbarNavigationPanel") && !kvtopbar::floating();
-	const S32 new_height = menu_holder->getRect().getHeight() + (docked ? mNavBarContainer->getRect().getHeight() : 0);
+	// island top bar: a few pixels more, for the plates to sit around the controls
+	const S32 new_height = menu_holder->getRect().getHeight() + (docked ? mNavBarContainer->getRect().getHeight() : (mTopStripClear ? 8 : 0));
 	const S32 new_width = mStatusBarContainer->getRect().getWidth();
 	if (new_height != mStatusBarContainer->getRect().getHeight())
 	{

@@ -42,7 +42,7 @@
      layout="topleft"
      left="10"
      name="warning_body"
-     text_color="White"
+     text_color="UiTextBright"
      top_pad="6"
      width="580"
      word_wrap="true"
@@ -73,7 +73,7 @@
      left="10"
      top="20"
      width="580"
-     text_color="White">
+     text_color="UiTextBright">
       Enter your PIN to open KRLV Control
     </text>
     <line_editor
@@ -87,8 +87,8 @@
      top_pad="10"
      width="220"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
     <button
      follows="left|top"
@@ -153,7 +153,7 @@
          top_pad="12"
          width="570"
          word_wrap="true"
-         text_color="LtGray"
+         text_color="UiText"
          allow_scroll="true">
           Enabling KRLV does not restrict you by itself: restrictions only apply when an object in world issues them. Disabling stops all restrictions at once.
         </text>
@@ -169,7 +169,7 @@
          top_pad="12"
          width="570"
          word_wrap="true"
-         text_color="LtGray"
+         text_color="UiText"
          allow_scroll="true">
           About KRLV: a clean-room implementation of the RLV/RLVa restriction API for Kirstens S24. Objects in world can restrict this viewer and your avatar only after you enable KRLV and accept the warning on this floater. Your owners are told when the safeword is used, when the owner list or a protected state file changes or goes missing, and when protected settings are changed. Your safeword clears every restriction at once. Written from the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnett.
         </text>
@@ -185,7 +185,7 @@
          top_pad="10"
          width="570"
          word_wrap="true"
-         text_color="White">
+         text_color="UiTextBright">
         </text>
       </panel>
 
@@ -209,7 +209,7 @@
          left="14"
          top="14"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Command log (last 10 commands KRLV received)
         </text>
         <scroll_list
@@ -259,7 +259,7 @@
          left="14"
          top="262"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Auto-replies when a restriction drops a message
         </text>
         <text
@@ -273,7 +273,7 @@
          left="14"
          top="286"
          width="570"
-         text_color="LtGray">
+         text_color="UiText">
           Reply to a blocked IM (sent once per sender per cooldown):
         </text>
         <line_editor
@@ -287,8 +287,8 @@
          top="304"
          width="570"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <text
          name="chat_reply_label"
@@ -301,7 +301,7 @@
          left="14"
          top="334"
          width="570"
-         text_color="LtGray">
+         text_color="UiText">
           Reply to blocked chat (sent as an IM once per sender per cooldown):
         </text>
         <line_editor
@@ -315,8 +315,8 @@
          top="352"
          width="570"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <text
          name="cooldown_label"
@@ -329,7 +329,7 @@
          left="14"
          top="384"
          width="150"
-         text_color="LtGray">
+         text_color="UiText">
           Cooldown (seconds):
         </text>
         <spinner
@@ -369,7 +369,7 @@
          left="14"
          top="10"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Commands: ACTIVE = available, DISABLED = off (ignored), SCRIPT = set by a script
         </text>
         <combo_box
@@ -391,8 +391,8 @@
          width="300"
          label="Search commands"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <scroll_list
          follows="left|top"
@@ -450,7 +450,7 @@
          left="14"
          top="386"
          width="570"
-         text_color="LtGray"
+         text_color="UiText"
          word_wrap="true"
          allow_scroll="true">
           Select rows, choose a state, then Apply. Pending changes are marked with an asterisk. Owners are told when changes are applied.
@@ -478,7 +478,7 @@
          left="14"
          top="12"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Object lists (which objects KRLV listens to)
         </text>
         <text
@@ -493,7 +493,7 @@
          top="32"
          width="570"
          word_wrap="true"
-         text_color="LtGray"
+         text_color="UiText"
          allow_scroll="true">
           Open (default): your own, whitelisted and owners' objects are heard, never blacklisted ones. Closed: only whitelisted objects. An entry matches one object and its owner together.
         </text>
@@ -536,7 +536,7 @@
          left="14"
          top="148"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Whitelist (always heard)
         </text>
         <scroll_list
@@ -573,7 +573,7 @@
          left="14"
          top="288"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Blacklist (always refused, in either mode)
         </text>
         <scroll_list
@@ -622,7 +622,7 @@
          left="14"
          top="10"
          width="300"
-         text_color="White">
+         text_color="UiTextBright">
           Owners (notified by IM)
         </text>
         <text
@@ -636,7 +636,7 @@
          left="330"
          top="10"
          width="260"
-         text_color="White">
+         text_color="UiTextBright">
           Notify this owner about:
         </text>
         <scroll_list
@@ -700,7 +700,7 @@
          left="14"
          top="164"
          width="46"
-         text_color="LtGray">
+         text_color="UiText">
           Name:
         </text>
         <line_editor
@@ -713,8 +713,8 @@
          top="160"
          width="150"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <text
          name="owner_uuid_label"
@@ -727,7 +727,7 @@
          left="220"
          top="164"
          width="44"
-         text_color="LtGray">
+         text_color="UiText">
           UUID:
         </text>
         <line_editor
@@ -740,8 +740,8 @@
          top="160"
          width="224"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <button
          follows="left|top"
@@ -790,7 +790,7 @@
          left="14"
          top="258"
          width="570"
-         text_color="DrYellow"
+         text_color="UiWarning"
          word_wrap="true"
          allow_scroll="true">
           Update owner saves the name and notice choices and IMs every owner who gets owner-list notices. Removing an owner IMs that owner straight away. Test IM checks the route to the selected owner.
@@ -806,7 +806,7 @@
          left="14"
          top="312"
          width="300"
-         text_color="White">
+         text_color="UiTextBright">
           Flood limit: seconds between repeated notices
         </text>
         <spinner
@@ -833,7 +833,7 @@
          left="14"
          top="336"
          width="570"
-         text_color="LtGray"
+         text_color="UiText"
          word_wrap="true"
          allow_scroll="true">
           Repeats of the same kind of notice inside this window are held back and summarised in the next one sent, so an owner is never flooded.
@@ -861,7 +861,7 @@
          left="14"
          top="12"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Safeword (your emergency exit)
         </text>
         <text
@@ -876,7 +876,7 @@
          top_pad="6"
          width="570"
          word_wrap="true"
-         text_color="LtGray"
+         text_color="UiText"
          allow_scroll="true">
           Choose three words. Type them in order, with single spaces, in any chat or IM and every KRLV restriction is cleared, KRLV is turned off, and your owners are told. Your message still goes out. Capitals and punctuation do not matter. You can use it even while your owners cannot.
         </text>
@@ -891,7 +891,7 @@
          left="14"
          top_pad="10"
          width="570"
-         text_color="DrYellow">
+         text_color="UiWarning">
           Safeword: not set
         </text>
         <text
@@ -905,7 +905,7 @@
          left="14"
          top_pad="16"
          width="200"
-         text_color="LtGray">
+         text_color="UiText">
           New safeword (three words):
         </text>
         <line_editor
@@ -919,8 +919,8 @@
          top_pad="4"
          width="260"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <text
          name="safeword_confirm_label"
@@ -933,7 +933,7 @@
          left="14"
          top_pad="10"
          width="200"
-         text_color="LtGray">
+         text_color="UiText">
           Type it again to confirm:
         </text>
         <line_editor
@@ -947,8 +947,8 @@
          top_pad="4"
          width="260"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <button
          follows="left|top"
@@ -970,7 +970,7 @@
          left="14"
          top_pad="14"
          width="570"
-         text_color="DrYellow"
+         text_color="UiWarning"
          word_wrap="true"
          allow_scroll="true">
           Setting a new safeword replaces the old one at once. Keep it somewhere you will remember under pressure, and do not share it with anyone who should not be able to switch KRLV off.
@@ -997,7 +997,7 @@
          left="14"
          top="16"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           PIN (required on every open once set)
         </text>
         <text
@@ -1011,7 +1011,7 @@
          left="14"
          top_pad="10"
          width="150"
-         text_color="LtGray">
+         text_color="UiText">
           New PIN:
         </text>
         <line_editor
@@ -1025,8 +1025,8 @@
          top_pad="4"
          width="220"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <text
          name="pin_confirm_label"
@@ -1039,7 +1039,7 @@
          left="14"
          top_pad="10"
          width="150"
-         text_color="LtGray">
+         text_color="UiText">
           Confirm PIN:
         </text>
         <line_editor
@@ -1053,8 +1053,8 @@
          top_pad="4"
          width="220"
          use_bg_color="true"
-         bg_color="0.027 0.047 0.082 1"
-         text_color="White"
+         bg_color="UiFieldBg"
+         text_color="UiTextBright"
          cursor_color="White" />
         <button
          follows="left|top"
@@ -1077,7 +1077,7 @@
          left="14"
          top_pad="22"
          width="570"
-         text_color="White">
+         text_color="UiTextBright">
           Re-lock after minimising
         </text>
         <text
@@ -1091,7 +1091,7 @@
          left="14"
          top_pad="6"
          width="570"
-         text_color="LtGray"
+         text_color="UiText"
          allow_scroll="true"
          word_wrap="true">
           Seconds minimised before the PIN is required again (0 = never). Closing always re-locks.
@@ -1118,7 +1118,7 @@
          layout="topleft"
          left="14"
          name="lock_timeout_warning"
-         text_color="Red"
+         text_color="UiError"
          top_pad="8"
          visible="false"
          width="570"

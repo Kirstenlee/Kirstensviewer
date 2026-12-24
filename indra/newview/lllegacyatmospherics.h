@@ -241,17 +241,14 @@ public:
     ~LLAtmospherics();
 
     void init();
-    void updateFog(const F32 distance, const LLVector3& tosun);
+    void updateFog(const LLVector3& tosun);
 
     const LLHaze& getHaze() const                    { return mHaze; }
     LLHaze& getHaze()                                { return mHaze; }
     F32 getHazeConcentration() const                 { return mHazeConcentration; }
     void setHaze(const LLHaze& h)                    { mHaze = h; }
-    void setFogRatio(const F32 fog_ratio)            { mFogRatio = fog_ratio; }
 
-    F32      getFogRatio() const                     { return mFogRatio; }
     LLColor4 getFogColor() const                     { return mFogColor; }
-    LLColor4 getGLFogColor() const                   { return mGLFogCol; }
 
     void setCloudDensity(F32 cloud_density)          { mCloudDensity = cloud_density; }
     void setWind ( const LLVector3& wind )           { mWind = wind.length(); }
@@ -273,9 +270,6 @@ protected:
     LLColor3            mNightColorShift;
     F32                 mInterpVal;
     LLColor4            mFogColor;
-    LLColor4            mGLFogCol;
-    F32                 mFogRatio;
-    F32                 mWorldScale;
 };
 
 #endif

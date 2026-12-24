@@ -30,7 +30,6 @@
 #include "llvoavatarself.h"
 #include "llvoavatar.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 #include "llagent.h" //  Get state values from here
@@ -139,8 +138,6 @@ struct LocalTextureData
 //-----------------------------------------------------------------------------
 // Static Data
 //-----------------------------------------------------------------------------
-S32Bytes LLVOAvatarSelf::sScratchTexBytes(0);
-std::map< DXenum, U32*> LLVOAvatarSelf::sScratchTexNames;
 
 
 /*********************************************************************************
@@ -2799,8 +2796,7 @@ void LLVOAvatarSelf::sendHoverHeight() const
         // *TODO: - this class doesn't really do anything, could just use a base
         // class responder if nothing else gets added.
         // (comment from removed Responder)
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, update,
-            "Hover height sent to sim", "Hover height not sent to sim");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, update);
         mLastHoverOffsetSent = hover_offset;
     }
 }
@@ -2843,31 +2839,6 @@ bool LLVOAvatarSelf::needsRenderBeam()
         is_touching_or_grabbing = false;
     }
     return is_touching_or_grabbing || (getAttachmentState() & AGENT_STATE_EDITING && LLSelectMgr::getInstance()->shouldShowSelection());
-}
-
-// static
-void LLVOAvatarSelf::deleteScratchTextures()
-{
-    for(std::map< DXenum, U32*>::iterator it = sScratchTexNames.begin(), end_it = sScratchTexNames.end();
-        it != end_it;
-        ++it)
-    {
-        LLImageDX::deleteTextures(1, (U32 *)it->second );
-    }
-
-    if( sScratchTexBytes.value() )
-    {
-        LL_DEBUGS() << "Clearing Scratch Textures " << (S32Kilobytes)sScratchTexBytes << LL_ENDL;
-
-        delete_and_clear(sScratchTexNames);
-        sScratchTexBytes = S32Bytes(0);
-    }
-}
-
-// static
-void LLVOAvatarSelf::dumpScratchTextureByteCount()
-{
-    LL_INFOS() << "Scratch Texture GL: " << (sScratchTexBytes/1024) << "KB" << LL_ENDL;
 }
 
 void LLVOAvatarSelf::dumpWearableInfo(LLAPRFile& outfile)

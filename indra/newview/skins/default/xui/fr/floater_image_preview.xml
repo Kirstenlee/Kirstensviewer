@@ -26,7 +26,7 @@
 
 Sauvegardez en Targa 24 bit (.tga).
 	</text>
-	<check_box label="Utiliser une compression sans perte" name="lossless_check"/>
+	<check_box label="Sans perte (128 x 128 ou moins)" name="lossless_check"/>
 	<button label="Annuler" name="cancel_btn"/>
 	<button label="Charger ([AMOUNT] L$)" name="ok_btn"/>
 </floater>

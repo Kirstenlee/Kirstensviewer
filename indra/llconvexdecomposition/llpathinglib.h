@@ -45,7 +45,7 @@ typedef int bool32;
 #define LLCD_CALL
 #endif
 
-class LLRender;
+class DXRender;
 
 //=============================================================================
 class LLPathingLib
@@ -165,16 +165,16 @@ public:
     //The entry method to render the clients designated path
     virtual void renderPath() = 0;
     //The entry method to render the capsule bookends for the clients designated path
-    virtual void renderPathBookend( LLRender& gl, LLPathingLib::LLPLPathBookEnd type ) = 0;
+    virtual void renderPathBookend( DXRender& gl, LLPathingLib::LLPLPathBookEnd type ) = 0;
     //Renders all of the generated simple shapes (using their default transforms)
-    virtual void renderSimpleShapes( LLRender& gl, F32 regionsWaterHeight ) = 0;
+    virtual void renderSimpleShapes( DXRender& gl, F32 regionsWaterHeight ) = 0;
 
     //Method called from second life to create a capsule from properties of a character
     virtual void createPhysicsCapsuleRep( F32 length, F32 radius,  BOOL horizontal, const LLUUID& id ) = 0;
     //Removes any cached physics capsule using a list of cached uuids
     virtual void cleanupPhysicsCapsuleRepResiduals() = 0;
     //Renders a selected uuids physics rep
-    virtual void renderSimpleShapeCapsuleID( LLRender& gl, const LLUUID& id, const LLVector3& pos, const LLQuaternion& rot  ) = 0;
+    virtual void renderSimpleShapeCapsuleID( DXRender& gl, const LLUUID& id, const LLVector3& pos, const LLQuaternion& rot  ) = 0;
 
     //Method to delete any vbo's that are currently being managed by the pathing library
     virtual void cleanupVBOManager( ) = 0;

@@ -113,11 +113,14 @@
 #include "llcachename.h"
 #include "llcorehttputil.h"
 
-// Library includes from llrender project
-#include "llgl.h"
-#include "llrender.h"
+// Library includes from dxrender
+#include "DXState.h"
+#include "DXStateScopes.h"
+#include "DXImage.h"
+#include "DXDeviceInfo.h"
+#include "DXRender.h"
 
-// Library includes from llrender project
+// Library includes from dxrender
 #include "llcharacter.h"
 
 // Library includes from llui project

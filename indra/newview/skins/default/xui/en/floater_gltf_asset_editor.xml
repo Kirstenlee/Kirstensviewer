@@ -106,7 +106,7 @@
              max_val="512"
              min_val="-256"
              name="Pos Y"
-             text_enabled_color="EmphasisColor"
+             text_enabled_color="UiTextAccent"
              top_pad="3"
              width="87" />
             <spinner
@@ -162,7 +162,7 @@
              max_val="64"
              min_val="0.01"
              name="Scale X"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              top_pad="8"
              width="87" />
             <spinner
@@ -177,7 +177,7 @@
              max_val="64"
              min_val="0.01"
              name="Scale Y"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              top_pad="3"
              width="87" />
             <spinner
@@ -192,7 +192,7 @@
              max_val="64"
              min_val="0.01"
              name="Scale Z"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              top_pad="3"
              width="87" />
             <menu_button
@@ -234,7 +234,7 @@
              max_val="9999"
              min_val="-9999"
              name="Rot X"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              top_pad="8"
              width="87" />
             <spinner
@@ -250,7 +250,7 @@
              max_val="9999"
              min_val="-9999"
              name="Rot Y"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              top_pad="3"
              width="87" />
             <spinner
@@ -266,7 +266,7 @@
              max_val="9999"
              min_val="-9999"
              name="Rot Z"
-             text_enabled_color="1 1 1 1"
+             text_enabled_color="UiTextBright"
              top_pad="3"
              width="87" />
         </layout_panel>

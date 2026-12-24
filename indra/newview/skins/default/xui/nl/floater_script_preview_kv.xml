@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview lsl text" title="SCRIPT: ROTATIESCRIPT"><floater.string name="Title">Scripteditor: [NAME]</floater.string><text name="path_txt">Bestandspad</text></floater>

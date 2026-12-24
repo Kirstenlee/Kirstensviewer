@@ -149,8 +149,8 @@ protected:
     LLUIColor       mThumbCenterSelectedColor;
     LLUIColor       mDisabledThumbColor;
     LLUIColor       mTriangleColor;
-    LLUIImagePtr    mThumbImagep; //blimps on the slider, for now no 'disabled' support
-    LLUIImagePtr    mRoundedSquareImgp; //blimps on the slider, for now no 'disabled' support
+    DXUIImagePtr    mThumbImagep; //blimps on the slider, for now no 'disabled' support
+    DXUIImagePtr    mRoundedSquareImgp; //blimps on the slider, for now no 'disabled' support
 
     const EOrientation  mOrientation;
 

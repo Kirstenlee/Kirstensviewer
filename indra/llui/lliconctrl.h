@@ -30,7 +30,7 @@
 #include "lluuid.h"
 #include "v4color.h"
 #include "lluictrl.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 class LLTextBox;
 class LLUICtrlFactory;
@@ -48,7 +48,7 @@ class LLIconCtrl
 public:
     struct Params : public LLInitParam::Block<Params, LLUICtrl::Params>
     {
-        Optional<LLUIImage*>    image;
+        Optional<DXUIImage*>    image;
         Optional<LLUIColor>     color;
         Optional<bool>          use_draw_context_alpha,
                                 interactable;
@@ -80,8 +80,8 @@ public:
     std::string getImageName() const;
 
     void            setColor(const LLUIColor& color) { mColor = color; }
-    void            setImage(LLPointer<LLUIImage> image) { mImagep = image; }
-    const LLPointer<LLUIImage> getImage() { return mImagep; }
+    void            setImage(LLPointer<DXUIImage> image) { mImagep = image; }
+    const LLPointer<DXUIImage> getImage() { return mImagep; }
 
     // S24: for icons showing real user photo content (avatar profile pic, RL pic) rather than
     // decorative skin chrome - UI hue shift must never distort someone's actual photo.
@@ -106,7 +106,7 @@ private:
     void loadImage(const LLSD& value, S32 priority);
 
     LLUIColor mColor;
-    LLPointer<LLUIImage> mImagep;
+    LLPointer<DXUIImage> mImagep;
 };
 
 #endif

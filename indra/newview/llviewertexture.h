@@ -28,12 +28,12 @@
 #define LL_LLVIEWERTEXTURE_H
 
 #include "llatomic.h"
-#include "lldxtexture.h"
+#include "DXTextureBase.h"
 #include "lltimer.h"
 #include "llframetimer.h"
 #include "llhost.h"
 #include "DXTypes.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llmetricperformancetester.h"
 #include "httpcommon.h"
 #include "workqueue.h"
@@ -43,7 +43,7 @@
 #include <list>
 
 class LLFace;
-class LLImageDX ;
+class DXImage ;
 class LLImageRaw;
 class LLViewerObject;
 class LLViewerTexture;
@@ -127,7 +127,6 @@ public:
 
     virtual S8 getType() const;
     virtual bool isMissingAsset() const ;
-    virtual void dump();    // debug info to LL_INFOS()
 
     virtual bool isViewerMediaTexture() const { return false; }
 
@@ -160,7 +159,7 @@ public:
     virtual void removeFace(U32 channel, LLFace* facep) ;
     S32 getTotalNumFaces() const;
     S32 getNumFaces(U32 ch) const;
-    const ll_face_list_t* getFaceList(U32 channel) const {llassert(channel < LLRender::NUM_TEXTURE_CHANNELS); return &mFaceList[channel];}
+    const ll_face_list_t* getFaceList(U32 channel) const {llassert(channel < DXRender::NUM_TEXTURE_CHANNELS); return &mFaceList[channel];}
 
     virtual void addVolume(U32 channel, LLVOVolume* volumep);
     virtual void removeVolume(U32 channel, LLVOVolume* volumep);
@@ -205,19 +204,17 @@ protected:
     mutable S32  mMaxVirtualSizeResetInterval;
     LLFrameTimer mLastReferencedTimer;
 
-    ll_face_list_t    mFaceList[LLRender::NUM_TEXTURE_CHANNELS]; //reverse pointer pointing to the faces using this image as texture
-    U32               mNumFaces[LLRender::NUM_TEXTURE_CHANNELS];
+    ll_face_list_t    mFaceList[DXRender::NUM_TEXTURE_CHANNELS]; //reverse pointer pointing to the faces using this image as texture
+    U32               mNumFaces[DXRender::NUM_TEXTURE_CHANNELS];
     LLFrameTimer      mLastFaceListUpdateTimer ;
 
-    ll_volume_list_t  mVolumeList[LLRender::NUM_VOLUME_TEXTURE_CHANNELS];
-    U32                 mNumVolumes[LLRender::NUM_VOLUME_TEXTURE_CHANNELS];
+    ll_volume_list_t  mVolumeList[DXRender::NUM_VOLUME_TEXTURE_CHANNELS];
+    U32                 mNumVolumes[DXRender::NUM_VOLUME_TEXTURE_CHANNELS];
     LLFrameTimer      mLastVolumeListUpdateTimer;
 
     //do not use LLPointer here.
     LLViewerMediaTexture* mParcelMedia ;
 
-    LL::WorkQueue::weak_t mMainQueue;
-    LL::WorkQueue::weak_t mImageQueue;
 
 public:
     static const U32 sCurrentFileVersion;
@@ -335,7 +332,6 @@ public:
     /*virtual*/ S8 getType() const override;
     FTType getFTType() const;
     /*virtual*/ void forceImmediateUpdate() override;
-    /*virtual*/ void dump() override;
 
     // Set callbacks to get called when the image gets updated with higher
     // resolution versions.
@@ -355,6 +351,8 @@ public:
     bool preCreateTexture(S32 usename = 0);
      // ONLY call from LLViewerTextureList or ImageDX background thread
     bool createTexture(S32 usename = 0);
+    // [S24] rebuilds the alpha pool faces using this texture after its mask verdict changes
+    void rebuildForAlphaMaskChange();
     void postCreateTexture();
     void scheduleCreateTexture();
 
@@ -377,7 +375,7 @@ public:
     void setVRAMForcedDiscardLevel(S32 discard) const { mVRAMForcedDiscardLevel = (S8)discard; }
     S32 getVRAMForcedDiscardLevel() const             { return mVRAMForcedDiscardLevel; }
 
-    // mNeedsCreateTexture is the atomic (LLAtomicBool) signal that this texture's LLImageDX fields may
+    // mNeedsCreateTexture is the atomic (LLAtomicBool) signal that this texture's DXImage fields may
     // currently be getting written by a DXImageThread worker inside createGLTexture() - set before
     // scheduleCreateTexture() posts the work, cleared by postCreateTexture() on the main thread once
     // the worker's call returns. Exposed read-only so runVRAMBudgetAllocation() can skip a
@@ -462,6 +460,8 @@ public:
 
     virtual bool scaleDown() { return false; };
 
+    bool mGpuDecoded = false;       // S24: the raw image of the last finished fetch was decoded on the GPU (texture console)
+    bool mRamFetched = false;       // S24: the last finished fetch read the KVRAM cache (texture console)
     bool mCreatePending = false;    // if true, this is in gTextureList.mCreateTextureList
     mutable bool mDownScalePending = false; // if true, this is in gTextureList.mDownScaleQueue
 
@@ -617,7 +617,7 @@ protected:
     /*virtual*/ ~LLViewerMediaTexture() ;
 
 public:
-    LLViewerMediaTexture(const LLUUID& id, bool usemipmaps = true, LLImageDX* gl_image = NULL) ;
+    LLViewerMediaTexture(const LLUUID& id, bool usemipmaps = true, DXImage* gl_image = NULL) ;
 
     /*virtual*/ S8 getType() const;
     void reinit(bool usemipmaps = true);
@@ -696,12 +696,12 @@ public:
     static LLViewerFetchedTexture*    findFetchedTexture(const LLUUID& id, S32 tex_type);
     static LLViewerMediaTexture*      findMediaTexture(const LLUUID& id) ;
 
-    static LLViewerMediaTexture*      createMediaTexture(const LLUUID& id, bool usemipmaps = true, LLImageDX* gl_image = NULL) ;
+    static LLViewerMediaTexture*      createMediaTexture(const LLUUID& id, bool usemipmaps = true, DXImage* gl_image = NULL) ;
 
     //
     //"get-texture" will create a new texture if the texture does not exist.
     //
-    static LLViewerMediaTexture*      getMediaTexture(const LLUUID& id, bool usemipmaps = true, LLImageDX* gl_image = NULL) ;
+    static LLViewerMediaTexture*      getMediaTexture(const LLUUID& id, bool usemipmaps = true, DXImage* gl_image = NULL) ;
 
     static LLPointer<LLViewerTexture> getLocalTexture(bool usemipmaps = true, bool generate_gl_tex = true);
     static LLPointer<LLViewerTexture> getLocalTexture(const LLUUID& id, bool usemipmaps, bool generate_gl_tex = true) ;

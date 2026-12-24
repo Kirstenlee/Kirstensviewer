@@ -27,7 +27,7 @@
 
 #include "kvmove.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llagent.h"
@@ -36,7 +36,7 @@
 #include "llfloater.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llmoveview.h"
 #include "lltimer.h"
 #include "lltooltip.h"
@@ -61,16 +61,15 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kInk(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kGo(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kStop(1.f, 0.42f, 0.506f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kInk = kvpalette::tone(kvpalette::T_INK);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kGo = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kStop = kvpalette::tone(kvpalette::T_BAD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
 
     const F32 NUDGE_SECONDS = 0.25f;     // as the classic joystick
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
     F64 nowSec() { return LLTimer::getElapsedSeconds().value(); }
     bool sitting() { return isAgentAvatarValid() && gAgentAvatarp->isSitting(); }
 
@@ -89,7 +88,7 @@ namespace
         {
             std::vector<LLVector2> p;
             for (const auto& q : pts) { p.push_back(at(q.first, q.second)); }
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             std::vector<LLVector2> dense;
             densify(p, dense, 1);
             ribbon(dense, half, color);
@@ -104,8 +103,8 @@ namespace
         void triangle(F32 x0, F32 y0, F32 x1, F32 y1, F32 x2, F32 y2) const
         {
             const LLVector2 a = at(x0, y0), b = at(x1, y1), c = at(x2, y2);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.begin(DXRender::TRIANGLES);
             gDX.color4fv(color.mV);
             gDX.vertex2f(a.mV[0], a.mV[1]);
             gDX.vertex2f(b.mV[0], b.mV[1]);
@@ -124,7 +123,7 @@ namespace
             }
             std::vector<LLVector2> p;
             for (const auto& q : arc) { p.push_back(at(q.first, q.second)); }
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             ribbon(p, half, color);
             const F32 tx = left ? arc.back().first : arc.back().first, ty = arc.back().second;
             triangle(tx - 4.5f, ty + 1.f, tx + 4.5f, ty + 1.f, tx + (left ? 1.f : -1.f), ty - 6.f);
@@ -277,9 +276,9 @@ void KVMoveView::drive()
 void KVMoveView::draw()
 {
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
@@ -308,43 +307,49 @@ void KVMoveView::draw()
     {
         const bool hov = enabled && over(rc);
         const S32 cut = compact ? 3 : 8;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        if (lit)
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, tint, enabled, hov, false, false, false, lit))
         {
-            fillChamfer(rc, cut, tint, tint);
-            outlineChamfer(rc, cut, LLColor4::white);
-            LLRect inner = rc;
-            inner.stretch(-1);
-            outlineChamfer(inner, cut, LLColor4::white);
+            if (lit)
+            {
+                fillChamfer(rc, cut, tint, tint);
+                outlineChamfer(rc, cut, kvpalette::veil(1.f));
+                LLRect inner = rc;
+                inner.stretch(-1);
+                outlineChamfer(inner, cut, kvpalette::veil(1.f));
+            }
+            else
+            {
+                fillChamfer(rc, cut, mix(kGlass, tint, hov ? 0.34f : (enabled ? 0.16f : 0.05f)), mix(kGlass, tint, hov ? 0.22f : (enabled ? 0.09f : 0.02f)));
+                outlineChamfer(rc, cut, withAlpha(tint, enabled ? (hov ? 1.f : 0.65f) : 0.2f));
         }
-        else
-        {
-            fillChamfer(rc, cut, mix(kGlass, tint, hov ? 0.34f : (enabled ? 0.16f : 0.05f)), mix(kGlass, tint, hov ? 0.22f : (enabled ? 0.09f : 0.02f)));
-            outlineChamfer(rc, cut, withAlpha(tint, enabled ? (hov ? 1.f : 0.65f) : 0.2f));
         }
         return lit ? kInk : (enabled ? kText : withAlpha(kText, 0.3f));
     };
     auto chip = [&](const LLRect& rc, const std::string& label, bool on, Action a, const std::string& tip)
     {
         const bool hov = over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, on ? withAlpha(accent, 0.28f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(text, fitText(sm, label, rc.getWidth() - 4), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, accent, true, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(accent, 0.28f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.9f) : kvpalette::veil(0.16f), false);
+        }
+        addText(text, fitText(sm, label, rc.getWidth() - 4), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         hit(rc, a, 0, tip);
     };
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
 
     S32 top = H - pad;
     if (!compact)
     {
         const S32 h = lh + 12;
-        addText(text, "S24 " + kvtr("WALK / RUN / FLY"), bold, pad, top - h / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        addText(text, kvui::headTitle("S24 " + kvtr("WALK / RUN / FLY")), bold, pad, top - h / 2, accent, DXFont::LEFT, DXFont::VCENTER);
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 dw = sm->getWidth(disp) + 16;
-        if (pad + bold->getWidth("S24 " + kvtr("WALK / RUN / FLY")) + 10 < W - pad - dw) { chip(LLRect(W - pad - dw, top, W - pad, top - h), disp, false, A_DISP, kvtr("Window colours")); }
+        if (pad + bold->getWidth(kvui::headTitle("S24 " + kvtr("WALK / RUN / FLY"))) + 10 < W - pad - dw) { chip(LLRect(W - pad - dw, top, W - pad, top - h), disp, false, A_DISP, kvtr("Window colours")); }
         top -= h + gap;
     }
 
@@ -359,9 +364,9 @@ void KVMoveView::draw()
         if (!line.empty() && toggle) { line = kvtrf("[MOVES] (until pressed again)", { { "[MOVES]", line } }); }
         if (line.empty()) { line = sit ? kvtr("You are sitting.") : (flying ? kvtr("Flying, not moving.") : kvtr("Standing still.")); }
         const bool moving = anyActive();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         fillCircle(pad + 4.f, bottom + lh / 2.f, 4.f, moving ? kGo : withAlpha(kDim, 0.5f));
-        addText(text, fitText(sm, line, W - pad * 2 - 16), sm, pad + 14, bottom + lh / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, fitText(sm, line, W - pad * 2 - 16), sm, pad + 14, bottom + lh / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
         bottom += lh + gap + 2;
     }
     {
@@ -404,7 +409,7 @@ void KVMoveView::draw()
             {
                 const LLRect rc(pad + i * (w + gap), bottom + h, pad + i * (w + gap) + w, bottom);
                 const LLColor4 c = face(rc, false, true, wide[i].second == A_STOP ? kStop : kWarn);
-                addText(text, fitText(bold, wide[i].first, w - 6), bold, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, c, LLFontDX::HCENTER, LLFontDX::VCENTER);
+                addText(text, fitText(bold, wide[i].first, w - 6), bold, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, c, DXFont::HCENTER, DXFont::VCENTER);
                 hit(rc, wide[i].second, 0, wide[i].first);
             }
             bottom += h + gap;
@@ -431,7 +436,7 @@ void KVMoveView::draw()
             const F32 left = (F32)(rc.mLeft + rc.mRight) / 2.f - total / 2.f;
             Pen pen = { left + icon / 2.f, (F32)mid, icon / 24.f, std::max(0.9f, icon / 24.f), c };
             drawModeIcon(i, pen);
-            if (worded) { addText(text, kName[i], bold, (S32)(left + icon + 6.f), mid, c, LLFontDX::LEFT, LLFontDX::VCENTER); }
+            if (worded) { addText(text, kName[i], bold, (S32)(left + icon + 6.f), mid, c, DXFont::LEFT, DXFont::VCENTER); }
             if (enabled) { hit(rc, actions[i], 0, kTip[i]); }
         }
         bottom += h + gap;
@@ -460,8 +465,8 @@ void KVMoveView::draw()
             const F32 icon_top = (F32)(rc.mTop + rc.mBottom) / 2.f + block / 2.f;
             Pen pen = { (F32)(rc.mLeft + rc.mRight) / 2.f, icon_top - size / 2.f, size / 24.f, std::max(1.f, size / 18.f), c };
             drawDirIcon(d, pen);
-            if (worded) { addText(text, names[d], bold, (rc.mLeft + rc.mRight) / 2, (S32)(icon_top - size) - 3, c, LLFontDX::HCENTER, LLFontDX::TOP); }
-            if (keyed) { addText(text, kKeys[d], sm, (rc.mLeft + rc.mRight) / 2, (S32)(icon_top - size) - 5 - lh, mActive[d] ? kInk : kDim, LLFontDX::HCENTER, LLFontDX::TOP); }
+            if (worded) { addText(text, names[d], bold, (rc.mLeft + rc.mRight) / 2, (S32)(icon_top - size) - 3, c, DXFont::HCENTER, DXFont::TOP); }
+            if (keyed) { addText(text, kKeys[d], sm, (rc.mLeft + rc.mRight) / 2, (S32)(icon_top - size) - 5 - lh, mActive[d] ? kInk : kDim, DXFont::HCENTER, DXFont::TOP); }
             if (!sit) { hit(rc, A_DIR, d, names[d] + " (" + kKeys[d] + ")"); }
         }
     }
@@ -506,7 +511,7 @@ bool KVMoveView::handleMouseDown(S32 x, S32 y, MASK mask)
         case A_MOMENTARY: stopAll(); gSavedSettings.setBOOL("KVMoveToggle", false); break;
         case A_TOGGLE: stopAll(); gSavedSettings.setBOOL("KVMoveToggle", true); break;
         case A_CAMERA: LLFloaterReg::showInstance("camera"); break;
-        case A_DISP: gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount); break;
+        case A_DISP: kvui::nextWindowTheme(this); break;
         case A_SIZE:
             if (floater)
             {

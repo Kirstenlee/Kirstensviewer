@@ -79,7 +79,7 @@ private:
 									mAllowDoubleClickSnapping;
 	LLView*							mResizingView;
     std::function<void(void*)>    mResizeListener;
-	LLPointer<LLUIImage>			mDragHandleImage;
+	LLPointer<DXUIImage>			mDragHandleImage;
 	LLPanel *						mImagePanel;
 };
 

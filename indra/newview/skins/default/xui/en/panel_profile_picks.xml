@@ -57,7 +57,7 @@
        visible="false"
     />
       <button
-       name="delete_btn"
+       name="delete_btn" role="danger"
        label="Delete..."
        tool_tip="Delete currently selected pick"
        enabled="false"

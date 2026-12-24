@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_notes" label="Notities en privacy"><button name="notes_discard_changes" label="Negeren" /><text name="status_message" value="Maak hier notities over deze persoon. Niemand anders ziet ze." /></panel>

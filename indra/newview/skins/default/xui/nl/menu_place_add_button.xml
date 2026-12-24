@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<toggleable_menu name="menu_create"><menu_item_call name="add_landmark" label="Landmark van huidige locatie" /><menu_item_call name="add_folder" label="Map maken" /></toggleable_menu>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="HoverHeight" title="S24 Zweefhoogte"><slider name="HoverHeightSlider" label="Lengte" /><check_box name="BindCameraCheck" label="Cameraweergave koppelen" /></floater>

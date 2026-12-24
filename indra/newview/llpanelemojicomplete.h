@@ -48,7 +48,7 @@ public:
         Optional<S32>        max_visible,
                              padding;
 
-        Optional<LLUIImage*> selected_image;
+        Optional<DXUIImage*> selected_image;
 
         Params();
     };
@@ -91,9 +91,9 @@ protected:
     const bool      mVertical;
     const size_t    mMaxVisible;
     const S32       mPadding;
-    const LLUIImagePtr mSelectedImage;
-    const LLFontDX* mIconFont;
-    const LLFontDX* mTextFont;
+    const DXUIImagePtr mSelectedImage;
+    const DXFont* mIconFont;
+    const DXFont* mTextFont;
 
     std::vector<LLEmojiSearchResult> mEmojis;
     LLScrollbar*    mScrollbar;

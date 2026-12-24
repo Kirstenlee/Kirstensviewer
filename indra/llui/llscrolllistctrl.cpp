@@ -39,9 +39,10 @@
 #include "llcheckboxctrl.h"
 #include "llclipboard.h"
 #include "llfocusmgr.h"
-#include "llgl.h"               // DXUIDefault()
+#include "DXState.h"
+#include "DXStateScopes.h"
 #include "lllocalcliprect.h"
-//#include "llrender.h"
+//#include "DXRender.h"
 #include "llresmgr.h"
 #include "llscrollbar.h"
 #include "llscrolllistcell.h"
@@ -639,12 +640,12 @@ S32 LLScrollListCtrl::calcMaxContentWidth()
         if (mColumnWidthsDirty)
         {
             // update max content width for this column, by looking at all items
-            column->mMaxContentWidth = column->mHeader ? LLFontDX::getFontSansSerifSmall()->getWidth(column->mLabel.getWString().c_str()) + mColumnPadding + HEADING_TEXT_PADDING : 0;
+            column->mMaxContentWidth = column->mHeader ? DXFont::getFontSansSerifSmall()->getWidth(column->mLabel.getWString().c_str()) + mColumnPadding + HEADING_TEXT_PADDING : 0;
             for (LLScrollListItem* item : mItemList)
             {
                 if (LLScrollListCell* cellp = item->getColumn(column->mIndex))
                 {
-                    column->mMaxContentWidth = llmax(LLFontDX::getFontSansSerifSmall()->getWidth(cellp->getValue().asString()) + mColumnPadding + COLUMN_TEXT_PADDING, column->mMaxContentWidth);
+                    column->mMaxContentWidth = llmax(DXFont::getFontSansSerifSmall()->getWidth(cellp->getValue().asString()) + mColumnPadding + COLUMN_TEXT_PADDING, column->mMaxContentWidth);
                 }
             }
         }
@@ -1221,7 +1222,7 @@ LLScrollListItem* LLScrollListCtrl::addSeparator(EAddPosition pos)
     column_params.type = "icon";
     column_params.value = "menu_separator";
     column_params.color = LLColor4(0.f, 0.f, 0.f, 0.7f);
-    column_params.font_halign = LLFontDX::HCENTER;
+    column_params.font_halign = DXFont::HCENTER;
     separator_params.columns.add(column_params);
     return addRow( separator_params, pos );
 }
@@ -1611,7 +1612,7 @@ void LLScrollListCtrl::drawItems()
 
         S32 max_columns = 0;
 
-        LLColor4 highlight_color = LLColor4::white; // ex: text inside cells
+        LLColor4 highlight_color = LLUIColorTable::instance().getColor("UiListSelectedText", LLColor4::white).get(); // ex: text inside cells
         static LLUICachedControl<F32> type_ahead_timeout ("TypeAheadTimeout", 0);
         highlight_color.mV[VALPHA] = clamp_rescale(mSearchTimer.getElapsedTimeF32(), type_ahead_timeout * 0.7f, type_ahead_timeout(), 0.4f, 0.f);
 
@@ -1710,7 +1711,7 @@ void LLScrollListCtrl::draw()
     if (mBackgroundVisible)
     {
         F32 alpha = getCurrentTransparency();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(background, getEnabled() ? mBgWriteableColor.get() % alpha : mBgReadOnlyColor.get() % alpha );
     }
 
@@ -1812,7 +1813,7 @@ bool LLScrollListCtrl::handleToolTip(S32 x, S32 y, MASK mask)
             // display tooltip exactly over original cell, in same font
             LLToolTipMgr::instance().show(LLToolTip::Params()
                                         .message(hit_cell->getToolTip())
-                                        .font(LLFontDX::getFontEmojiSmall())
+                                        .font(DXFont::getFontEmojiSmall())
                                         .pos(LLCoordYUp(sticky_rect.mLeft - 5, sticky_rect.mTop + 6))
                                         .delay_time(0.2f)
                                         .sticky_rect(sticky_rect));
@@ -3294,7 +3295,7 @@ LLScrollListItem* LLScrollListCtrl::addSimpleElement(const std::string& value, E
     item_params.value(entry_id);
     item_params.columns.add()
         .value(value)
-        .font(LLFontDX::getFontEmojiSmall());
+        .font(DXFont::getFontEmojiSmall());
 
     return addRow(item_params, pos);
 }

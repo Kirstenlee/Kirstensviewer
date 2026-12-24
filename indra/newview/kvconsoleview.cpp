@@ -24,13 +24,14 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvpalette.h"
 
 #include "kvconsoleview.h"
 #include "kvdebugconsole.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "llclipboard.h"
 #include "llviewercontrol.h"
 
@@ -44,16 +45,15 @@ namespace
     using namespace kvui;
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kGood(0.37f, 0.88f, 0.54f, 1.f);
-    const LLColor4 kWarn(1.f, 0.784f, 0.341f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.48f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     const S32 MAX_LINES = 10000;
     const S32 TRIM_TO_LINES = 7500;
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
 
     std::string upper(const std::string& s)
     {
@@ -90,8 +90,8 @@ LLColor4 KVConsoleText::colorOf(Kind kind) const
     switch (kind)
     {
     case K_COMMAND: return mAccent;
-    case K_GOOD:    return kGood;
-    case K_WARN:    return kWarn;
+    case K_GOOD:    return kvpalette::light() ? kvpalette::tone(kvpalette::T_GOOD) : kGood;
+    case K_WARN:    return kvpalette::light() ? kvpalette::tone(kvpalette::T_WARN) : kWarn;
     case K_BAD:     return kBad;
     case K_LOG:     return kDim;
     default:        return kText;
@@ -223,7 +223,7 @@ void KVConsoleText::draw()
         const S32 bottom = std::max(getLocalRectFromDocIndex(to).mBottom, clip.mBottom);
         if (top <= bottom) { continue; }
         const LLColor4 color = colorOf(it->kind);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(LLRect(clip.mLeft - 8, top, clip.mRight, bottom), kvui::withAlpha(color, 0.07f), true);
         dx_rect_2d(LLRect(clip.mLeft - 8, top, clip.mLeft - 5, bottom), color, true);
     }
@@ -239,14 +239,14 @@ void KVConsoleFrame::draw()
     if (!console) { return; }
 
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
+    themeColors(kvui::windowTheme(this), accent, accent2);
     // printed text is redone when its colour changes, so it takes the theme's steady colour, not the moving one
     LLColor4 steady, steady2;
-    themeColors(themeIndex(), steady, steady2, true);
+    themeColors(kvui::windowTheme(this), steady, steady2, true);
     console->setAccent(steady);
 
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
@@ -255,7 +255,7 @@ void KVConsoleFrame::draw()
     TextList text;
     mHits.clear();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
 
     // ---- the header
@@ -265,33 +265,36 @@ void KVConsoleFrame::draw()
     {
         const LLRect rc(right - sm->getWidth(label) - 22, top, right, top - row);
         const bool hov = mInside && rc.pointInRect(mMouseX, mMouseY);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, on ? withAlpha(accent, 0.28f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.85f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on || hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, accent, true, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(accent, 0.28f) : (hov ? withAlpha(accent, 0.18f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(accent, 0.85f) : kvpalette::veil(0.16f), false);
+        }
+        addText(text, label, sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, on || hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
         mHits.push_back({ rc, action });
         right = rc.mLeft - 6;
     };
 
     if (mShowCopied && mCopied.getElapsedTimeF32() > 1.2f) { mShowCopied = false; }
-    chip(std::string("DISP: ") + themeName(themeIndex()), false, A_DISP);
+    chip(std::string("DISP: ") + themeName(kvui::windowTheme(this)), false, A_DISP);
     chip(upper(kvtr("Clear")), false, A_CLEAR);
     chip(mShowCopied ? kvtr("COPIED") : kvtr("COPY"), mShowCopied, A_COPY);
     chip(upper(console->isPaused() ? kvtr("Resume") : kvtr("Pause")), console->isPaused(), A_PAUSE);
-    addText(text, "S24 CONSOLE", bold, pad, top - row / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, "S24 CONSOLE", bold, pad, top - row / 2, accent, DXFont::LEFT, DXFont::VCENTER);
 
     const S32 rule = top - row - 5;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(0, rule + 1, W, rule), withAlpha(accent, 0.40f), true);
 
     // ---- the wells behind the output and the prompt (floater_debug_console.xml places the controls in them)
     const LLRect output(pad, rule - 5, W - pad, 40);
     dx_rect_2d(output, LLColor4(0.f, 0.f, 0.f, 0.45f), true);
-    dx_rect_2d(output, LLColor4(1.f, 1.f, 1.f, 0.12f), false);
+    dx_rect_2d(output, kvpalette::veil(0.12f), false);
     const LLRect prompt(pad + 16, 35, W - pad, 9);
     dx_rect_2d(prompt, LLColor4(0.f, 0.f, 0.f, 0.45f), true);
     dx_rect_2d(prompt, withAlpha(accent, 0.55f), false);
-    addText(text, "\xE2\x80\xBA", bold, pad + 6, (prompt.mTop + prompt.mBottom) / 2, accent, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    addText(text, "\xE2\x80\xBA", bold, pad + 6, (prompt.mTop + prompt.mBottom) / 2, accent, DXFont::HCENTER, DXFont::VCENTER);
 
     flushText(text);
 }
@@ -314,7 +317,7 @@ void KVConsoleFrame::act(Action action)
         console->clearOutput();
         break;
     case A_DISP:
-        gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount);
+        kvui::nextWindowTheme(this);
         break;
     }
 }

@@ -158,7 +158,7 @@ public:
 protected:
     F32             getOrbitRate();
     virtual void    updateSlop();
-    void            drawRotatedImage( LLPointer<LLUIImage> image, S32 rotations );
+    void            drawRotatedImage( LLPointer<DXUIImage> image, S32 rotations );
 
 protected:
     bool            mInLeft;
@@ -213,7 +213,7 @@ public:
 protected:
     F32             getOrbitRate();
     virtual void    updateSlop();
-    void            drawRotatedImage(LLPointer<LLUIImage> image, S32 rotations);
+    void            drawRotatedImage(LLPointer<DXUIImage> image, S32 rotations);
 
     bool            mInLeft;
     bool            mInTop;

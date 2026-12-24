@@ -26,7 +26,6 @@
 
 #include "llviewerprecompiledheaders.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 #include "llvowlsky.h"
@@ -141,15 +140,6 @@ inline F32 calcPhi(const U32 &i, const F32 &reciprocal_num_stacks)
     return (F_PI / 8.f) * t;
 }
 
-void LLVOWLSky::resetVertexBuffers()
-{
-    mStripsVerts.clear();
-    mStarsVerts = nullptr;
-    mFsSkyVerts = nullptr;
-
-    DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_ALL);
-}
-
 void LLVOWLSky::cleanupGL()
 {
     mStripsVerts.clear();
@@ -157,12 +147,6 @@ void LLVOWLSky::cleanupGL()
     mFsSkyVerts = nullptr;
 
     LLDrawPoolWLSky::cleanupGL();
-}
-
-void LLVOWLSky::restoreDX()
-{
-    LLDrawPoolWLSky::restoreDX();
-    DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_ALL);
 }
 
 bool LLVOWLSky::updateGeometry(LLDrawable* drawable)
@@ -173,7 +157,7 @@ bool LLVOWLSky::updateGeometry(LLDrawable* drawable)
 
     if (mFsSkyVerts.isNull())
     {
-        mFsSkyVerts = new LLVertexBuffer(LLDrawPoolWLSky::ADV_ATMO_SKY_VERTEX_DATA_MASK);
+        mFsSkyVerts = new DXVertexBuffer(LLDrawPoolWLSky::ADV_ATMO_SKY_VERTEX_DATA_MASK);
 
         if (!mFsSkyVerts->allocateBuffer(4, 6))
         {
@@ -214,7 +198,7 @@ bool LLVOWLSky::updateGeometry(LLDrawable* drawable)
 
         const U32 max_buffer_bytes = gSavedSettings.getS32("RenderMaxVBOSize")*1024;
         const U32 data_mask = LLDrawPoolWLSky::SKY_VERTEX_DATA_MASK;
-        const U32 max_verts = max_buffer_bytes / LLVertexBuffer::calcVertexSize(data_mask);
+        const U32 max_verts = max_buffer_bytes / DXVertexBuffer::calcVertexSize(data_mask);
 
         const U32 total_stacks = getNumStacks();
 
@@ -238,7 +222,7 @@ bool LLVOWLSky::updateGeometry(LLDrawable* drawable)
 
         for (U32 i = 0; i < strips_segments ;++i)
         {
-            LLVertexBuffer * segment = new LLVertexBuffer(LLDrawPoolWLSky::SKY_VERTEX_DATA_MASK);
+            DXVertexBuffer * segment = new DXVertexBuffer(LLDrawPoolWLSky::SKY_VERTEX_DATA_MASK);
             mStripsVerts[i] = segment;
 
             U32 num_stacks_this_seg = stacks_per_seg;
@@ -300,8 +284,6 @@ bool LLVOWLSky::updateGeometry(LLDrawable* drawable)
     updateStarColors();
     updateStarGeometry(drawable);
 
-    DXPipeline::sCompiles++;
-
     return true;
 }
 
@@ -314,7 +296,7 @@ void LLVOWLSky::drawStars(void)
         // Must be *6, not *4: each star is 2 triangles (6 verts, see updateStarGeometry()'s per-star
         // write loop). Nebula patches live in the highest-indexed slots, so any undercount here drops
         // them first.
-        mStarsVerts->drawArrays(LLRender::TRIANGLES, 0, getStarsNumVerts()*6);
+        mStarsVerts->drawArrays(DXRender::TRIANGLES, 0, getStarsNumVerts()*6);
     }
 }
 
@@ -341,7 +323,7 @@ void LLVOWLSky::drawShootingStars(void)
     if (mShootingStarVerts.notNull())
     {
         mShootingStarVerts->setBuffer();
-        mShootingStarVerts->drawArrays(LLRender::TRIANGLES, 0, active_count*6);
+        mShootingStarVerts->drawArrays(DXRender::TRIANGLES, 0, active_count*6);
     }
 }
 
@@ -355,9 +337,9 @@ void LLVOWLSky::drawFsSky(void)
     DXStateDisable disable_blend(DX_BLEND);
 
     mFsSkyVerts->setBuffer();
-    mFsSkyVerts->drawRange(LLRender::TRIANGLES, 0, mFsSkyVerts->getNumVerts() - 1, mFsSkyVerts->getNumIndices(), 0);
+    mFsSkyVerts->drawRange(DXRender::TRIANGLES, 0, mFsSkyVerts->getNumVerts() - 1, mFsSkyVerts->getNumIndices(), 0);
     DXPipeline::addTrianglesDrawn(gPipeline, mFsSkyVerts->getNumIndices());
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 }
 
 void LLVOWLSky::drawGalacticBandQuad(void)
@@ -368,9 +350,9 @@ void LLVOWLSky::drawGalacticBandQuad(void)
     }
 
     mFsSkyVerts->setBuffer();
-    mFsSkyVerts->drawRange(LLRender::TRIANGLES, 0, mFsSkyVerts->getNumVerts() - 1, mFsSkyVerts->getNumIndices(), 0);
+    mFsSkyVerts->drawRange(DXRender::TRIANGLES, 0, mFsSkyVerts->getNumVerts() - 1, mFsSkyVerts->getNumIndices(), 0);
     DXPipeline::addTrianglesDrawn(gPipeline, mFsSkyVerts->getNumIndices());
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 }
 
 void LLVOWLSky::drawDome(void)
@@ -382,22 +364,22 @@ void LLVOWLSky::drawDome(void)
 
     DXDepthTest gls_depth(true, false);
 
-    std::vector< LLPointer<LLVertexBuffer> >::const_iterator strips_vbo_iter, end_strips;
+    std::vector< LLPointer<DXVertexBuffer> >::const_iterator strips_vbo_iter, end_strips;
     end_strips = mStripsVerts.end();
     for(strips_vbo_iter = mStripsVerts.begin(); strips_vbo_iter != end_strips; ++strips_vbo_iter)
     {
-        LLVertexBuffer * strips_segment = strips_vbo_iter->get();
+        DXVertexBuffer * strips_segment = strips_vbo_iter->get();
 
         strips_segment->setBuffer();
 
         strips_segment->drawRange(
-            LLRender::TRIANGLE_STRIP,
+            DXRender::TRIANGLE_STRIP,
             0, strips_segment->getNumVerts()-1, strips_segment->getNumIndices(),
             0);
         DXPipeline::addTrianglesDrawn(gPipeline, strips_segment->getNumIndices());
     }
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 }
 
 // Stylized approximations of well-known constellation asterism shapes, hand-encoded as 2D offsets in
@@ -677,9 +659,9 @@ void LLVOWLSky::drawConstellationLines(void)
     // needs more than a token alpha to actually register.
     LLColor4 line_color(0.55f, 0.70f, 0.85f, 0.65f);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
 
     U32 base = 0;
     for (const auto& def : kConstellations)
@@ -869,7 +851,7 @@ bool LLVOWLSky::updateStarGeometry(LLDrawable *drawable)
 
     if (mStarsVerts.isNull())
     {
-        mStarsVerts = new LLVertexBuffer(LLDrawPoolWLSky::STAR_VERTEX_DATA_MASK);
+        mStarsVerts = new DXVertexBuffer(LLDrawPoolWLSky::STAR_VERTEX_DATA_MASK);
         if (!mStarsVerts->allocateBuffer(getStarsNumVerts()*6, 0))
         {
             LL_WARNS() << "Failed to allocate Vertex Buffer for Sky to " << getStarsNumVerts() * 6 << " vertices" << LL_ENDL;
@@ -1044,7 +1026,7 @@ bool LLVOWLSky::updateShootingStarGeometry()
 
     if (mShootingStarVerts.isNull())
     {
-        mShootingStarVerts = new LLVertexBuffer(LLDrawPoolWLSky::STAR_VERTEX_DATA_MASK);
+        mShootingStarVerts = new DXVertexBuffer(LLDrawPoolWLSky::STAR_VERTEX_DATA_MASK);
         if (!mShootingStarVerts->allocateBuffer(MAX_SHOOTING_STARS*6, 0))
         {
             LL_WARNS() << "Failed to allocate Vertex Buffer for shooting stars" << LL_ENDL;

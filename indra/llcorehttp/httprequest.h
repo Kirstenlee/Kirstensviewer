@@ -115,9 +115,9 @@ public:
 	/// Currently that limit is the default class + 1.
 	///
 	/// @return			If positive, the policy_id used to reference
-	///					the class in other methods.  If 0, requests
-	///					for classes have exceeded internal limits
-	///					or caller has tried to create a class after
+	///					the class in other methods.  If INVALID_POLICY_ID,
+	///					requests for classes have exceeded internal limits.
+	///					If 0, the caller has tried to create a class after
 	///					threads have been started.  Caller must fallback
 	///					and recover.
 	///
@@ -479,8 +479,8 @@ public:
 						  HttpHandler::ptr_t handler);
 
 
-    /// Queue a full HTTP DELETE.  Query arguments and body may
-    /// be provided.  Caller is responsible for escaping and
+    /// Queue a full HTTP DELETE.  Query arguments may be provided;
+    /// no request body is sent.  Caller is responsible for escaping and
     /// encoding and communicating the content types.
     ///
     /// @param	policy_id		@see requestGet()
@@ -517,8 +517,8 @@ public:
             const HttpHeaders::ptr_t & headers,
             HttpHandler::ptr_t user_handler);
 
-    /// Queue a full HTTP COPY.  Query arguments and body may
-    /// be provided.  Caller is responsible for escaping and
+    /// Queue a full HTTP COPY.  Query arguments may be provided;
+    /// no request body is sent.  Caller is responsible for escaping and
     /// encoding and communicating the content types.
     ///
     /// @param	policy_id		@see requestGet()
@@ -534,8 +534,8 @@ public:
             const HttpHeaders::ptr_t & headers,
             HttpHandler::ptr_t user_handler);
 
-    /// Queue a full HTTP MOVE.  Query arguments and body may
-    /// be provided.  Caller is responsible for escaping and
+    /// Queue a full HTTP MOVE.  Query arguments may be provided;
+    /// no request body is sent.  Caller is responsible for escaping and
     /// encoding and communicating the content types.
     ///
     /// @param	policy_id		@see requestGet()
@@ -550,16 +550,6 @@ public:
             const HttpOptions::ptr_t & options,
             const HttpHeaders::ptr_t & headers,
             HttpHandler::ptr_t user_handler);
-
-    /// Queue a NoOp request.
-	/// The request is queued and serviced by the working thread which
-	/// immediately processes it and returns the request to the reply
-	/// queue.
-	///
-	/// @param	handler			@see requestGet()
-	/// @return					"
-	///
-	HttpHandle requestNoOp(HttpHandler::ptr_t handler);
 
 	/// While all the heavy work is done by the worker thread, notifications
 	/// must be performed in the context of the application thread.  These
@@ -623,15 +613,6 @@ public:
 	///							is generally not useful.
 	///
 	HttpHandle requestStopThread(HttpHandler::ptr_t handler);
-
-	/// Queue a Spin request.
-	/// DEBUG/TESTING ONLY.  This puts the worker into a CPU spin for
-	/// test purposes.
-	///
-	/// @param	mode			0 for hard spin, 1 for soft spin
-	/// @return					Standard handle return cases.
-	///
-	HttpHandle requestSpin(int mode);
 
 	/// @}
 	

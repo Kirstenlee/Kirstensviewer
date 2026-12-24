@@ -117,7 +117,6 @@ public:
     U32 getLocalID() const          { return mLocalID; }
     U32 getCRC() const              { return mCRC; }
     S32 getHitCount() const         { return mHitCount; }
-    S32 getCRCChangeCount() const   { return mCRCChangeCount; }
 
     void calcSceneContribution(const LLVector4a& camera_origin, bool needs_update, U32 last_update, F32 dist_threshold);
     void setSceneContribution(F32 scene_contrib) {mSceneContrib = scene_contrib;}

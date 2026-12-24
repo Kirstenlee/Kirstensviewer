@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="script ed float" title="LSL-REFERENTIE"><combo_box name="history_combo" label="Vergrendel" /><button name="fwd_btn" label="Vooruit" /><button name="back_btn" label="Achteruit" /><check_box name="lock_check" label="Volg cursor" /></floater>

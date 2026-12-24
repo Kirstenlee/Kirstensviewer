@@ -28,7 +28,7 @@
 
 #include "llscrollingpanelparam.h"
 #include "llviewercontrol.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "llviewerjointmesh.h"
 #include "llviewervisualparam.h"
 #include "llwearable.h"
@@ -139,7 +139,7 @@ void LLScrollingPanelParam::markChanged()
     mResetBtn->setVisible(changed && mAllowModify);
     if (changed)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(0, mCompact ? 22 : 18, 4, 3, LLColor4(1.f, 0.706f, 0.329f, 1.f), true);
     }
 }

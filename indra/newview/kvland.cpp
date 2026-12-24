@@ -27,7 +27,7 @@
 
 #include "kvland.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvpickers.h"
 #include "kvuidraw.h"
@@ -39,7 +39,7 @@
 #include "llfloater.h"
 #include "llfloaterreg.h"
 #include "llfloaterworldmap.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllayoutstack.h"
 #include "llparcel.h"
 #include "llradiogroup.h"
@@ -197,15 +197,15 @@ void kvland::dress(LLFloater* floater, LLTabContainer* tabs)
 
     ground->setUnderlay([ground, frames, pages](const LLColor4& accent)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-        LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
+        DXFont* bold = DXFont::getFontSansSerifSmallBold();
         const LLRect rect = ground->getLocalRect();
         TextList text;
 
         // the header line: which parcel, how big, and whether it is for sale
         if (const LLParcel* parcel = pagesShown(pages) ? shownParcel() : nullptr)
         {
-            const S32 left = 8 + bold->getWidth("S24 " + kvtr("ABOUT LAND")) + 10;
+            const S32 left = 8 + bold->getWidth(kvui::headTitle("S24 " + kvtr("ABOUT LAND"))) + 10;
             const S32 right = rect.getWidth() - 276;
             const std::string sale = parcel->getForSale() ? kvtrf("FOR SALE L$[PRICE]", { { "[PRICE]", llformat("%d", parcel->getSalePrice()) } })
                 : kvtr("NOT FOR SALE");
@@ -213,11 +213,11 @@ void kvland::dress(LLFloater* floater, LLTabContainer* tabs)
             const std::string name = locationHidden() ? kvtr("(location hidden)") : parcel->getName();
             const std::string line = fitText(sm, name + llformat("  %d m\xC2\xB2", parcel->getArea()), std::max(0, right - left - badge - 8));
             const S32 mid = rect.mTop - 14;
-            addText(text, line, sm, left, mid, LLColor4(0.91f, 0.93f, 0.97f, 1.f), LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, line, sm, left, mid, kvpalette::tone(kvpalette::T_TEXT), DXFont::LEFT, DXFont::VCENTER);
             const LLRect rc(right - badge, mid + 9, right, mid - 9);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(rc, accent, false);
-            addText(text, sale, sm, (rc.mLeft + rc.mRight) / 2, mid, LLColor4(0.91f, 0.93f, 0.97f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(text, sale, sm, (rc.mLeft + rc.mRight) / 2, mid, kvpalette::tone(kvpalette::T_TEXT), DXFont::HCENTER, DXFont::VCENTER);
         }
 
         for (const Frame& frame : *frames)
@@ -239,9 +239,9 @@ void kvland::dress(LLFloater* floater, LLTabContainer* tabs)
             }
             if (top <= bottom) { continue; }
             const LLRect box(area.mLeft + 3, std::min(top + 2, area.mTop), area.mRight - 3, std::max(bottom - 1, area.mBottom));
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-            dx_rect_2d(box, LLColor4(1.f, 1.f, 1.f, 0.13f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(box, kvpalette::veil(0.025f), true);
+            dx_rect_2d(box, kvpalette::veil(0.13f), false);
         }
         flushText(text);
     });

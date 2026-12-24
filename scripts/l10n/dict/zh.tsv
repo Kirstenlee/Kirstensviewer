@@ -3251,3 +3251,338 @@ No reply from the server. Check your groups first.		伺服器沒有回應。請�
 RESIDENTS IN WORLD		線上居民
 L$ PER US$		每 US$ 兌 L$
 SIGN-UPS		註冊人數
+Sky 2		天空 2
+Sky 3		天空 3
+Sky 4		天空 4
+Sun height		太陽高度
+Sun direction		太陽方向
+Moon height		月亮高度
+Moon direction		月亮方向
+HDR ambiance		HDR 環境光
+Haze horizon		地平線霾
+Haze density		霾密度
+Moisture		濕度
+Droplet radius		水滴半徑
+Ice level		冰晶量
+Density multiplier		密度倍數
+Distance multiplier		距離倍數
+Max altitude		最大高度
+Coverage		覆蓋率
+Variance		變化量
+Scroll X		捲動 X
+Scroll Y		捲動 Y
+Density X		密度 X
+Density Y		密度 Y
+Density depth		密度深度
+Detail X		細節 X
+Detail Y		細節 Y
+Detail depth		細節深度
+Sun size		太陽大小
+Moon size		月亮大小
+Moon brightness		月亮亮度
+Glow size		光暈大小
+Glow focus		光暈集中度
+Fog density		霧密度
+Underwater modifier		水下修正值
+Large waves X		大波浪 X
+Large waves Y		大波浪 Y
+Small waves X		小波浪 X
+Small waves Y		小波浪 Y
+Wavelet scale X		漣漪縮放 X
+Wavelet scale Y		漣漪縮放 Y
+Wavelet scale Z		漣漪縮放 Z
+Fresnel scale		菲涅耳比例
+Fresnel offset		菲涅耳偏移
+Refraction above		水上折射
+Refraction below		水下折射
+Blur		模糊
+What you see now		目前所見
+That item could not be loaded.		無法載入該物品。
+That file is not an environment, or it is damaged.		該檔案不是環境，或已損毀。
+That file could not be converted.		無法轉換該檔案。
+Move [NAME] to the trash?		將 [NAME] 移到垃圾桶？
+Remove [NAME] from your files?		從你的檔案中移除 [NAME]？
+Exported.		已匯出。
+The file could not be written.		無法寫入檔案。
+New sky		新的天空
+New water		新的水面
+New day cycle		新的日循環
+[NAME] is now your lighting.		[NAME] 現在是你的光照。
+Saved [NAME].		已儲存 [NAME]。
+My lighting		我的光照
+The item could not be saved.		無法儲存該物品。
+The parcel could not be identified.		無法識別該地段。
+the whole region		整個地區
+the parcel it came from		其來源地段
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		要將 [NAME] 套用到[WHERE]嗎？你也會切換回共享環境。
+Sent to the land.		已傳送到土地。
+That track is full.		該軌道已滿。
+Water and ground need at least one frame.		水面與地面至少需要一個影格。
+That track is empty.		該軌道是空的。
+Track copied.		已複製軌道。
+Water goes on the water track, skies on the others.		水面放在水面軌道，天空放在其他軌道。
+This day cycle cannot be changed.		此日循環無法變更。
+Drag a sky, water or day onto a track.		將天空、水面或日循環拖到軌道上。
+That file could not be read.		無法讀取該檔案。
+Only items you may copy and pass on can go into a day cycle here.		此處只有可複製且可轉讓的物品能加入日循環。
+ENVIRONMENT		環境
+QUICK		快速
+KEEP AFTER RELOG		重新登入後保留
+A restriction is stopping environment changes.		有限制正在阻止變更環境。
+PRESETS		預設集
+FILES		檔案
+SKY		天空
+HIDE LIBRARY		隱藏資料庫
+MADE BY ME		我製作的
+IMPORT		匯入
+EXPORT		匯出
+RENAME		更名
+between frames		影格之間
+unsaved		未儲存
+BEACON		信標
+Sun position		太陽位置
+Moon position		月亮位置
+ADD FRAME		新增影格
+DELETE FRAME		刪除影格
+CLEAR		清除
+Sunlight		陽光
+Cloud		雲
+Fog colour		霧色
+LIGHT		光源
+ATMOSPHERE		大氣
+CLOUDS		雲彩
+SUN & MOON		太陽與月亮
+Blue horizon		地平線藍色
+Blue density		藍色密度
+Cloud colour		雲色
+Cloud image		雲影像
+Sun image		太陽影像
+Moon image		月亮影像
+FOG		霧氣
+WAVES		波浪
+SURFACE		表面
+Normal map		法線貼圖
+BACK TO SHARED		回到共享環境
+COMPARE		比較
+APPLY TO		套用到
+ME		我
+PARCEL		地段
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		你沒有複製權限，因此無法儲存。若要保留變更，請從你自己的項目開始。
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		點擊影格即可編輯。從資料庫將天空、水面或日循環拖到軌道上。
+Previewing only. Nothing is applied until you say so.		僅為預覽。在你確認前不會套用任何內容。
+This is your own lighting now.		這現在是你自己的光照。
+Nothing changes until you touch a control.		在你操作控制項前不會有任何變化。
+Save or revert first: Quick mode works on what you see.		請先儲存或還原：快速模式作用於你目前所見。
+Save or revert first.		請先儲存或還原。
+Pill		膠囊
+Soft		柔和
+Classic		經典
+S24 Glass		S24 玻璃
+Starship		星艦
+Cyber		賽博
+Living centre		動態中心
+Clusters		群組
+Button style		按鈕樣式
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		一般按鈕的形狀，顏色隨 S24 主題。經典保留外觀本身的樣式。
+Right-click menu		右鍵選單
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		游標周圍的扇形環（三種外觀），或經典下拉清單。環形選單開啟時可直接輸入以尋找動作。
+Menu transparency		選單透明度
+Higher values show more of the world through ring and list menus.		數值越高，透過環形與清單選單看到的世界越多。
+Top of screen		畫面頂端
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		選單與控制項呈現為浮動島狀區塊，後方可見世界，位置顯示於膠囊中；或使用經典實心列。停靠導覽列會恢復經典列。
+512 px and up		512 px 以上
+1024 px and up		1024 px 以上
+2048 px and up		2048 px 以上
+Click through transparent areas		點擊穿透透明區域
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		點擊、游標停留與坐下會穿過材質的透明部分，作用於後方的物體。預設開啟。
+Automatic alpha masks		自動 Alpha 遮罩
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		以硬邊繪製植物、柵欄等鏤空材質，排序效果優於混合。綁定骨架的網格永遠不受影響。預設開啟。
+Masks on HUDs and fullbright		HUD 與全亮的遮罩
+The same automatic masking for HUD attachments and fullbright faces. On by default.		對 HUD 附件與全亮表面套用相同的自動遮罩。預設開啟。
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		光線落在表面後方多遠仍算命中。較高可填補縫隙，但可能拖糊邊緣；0 僅接受精確交會。
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		反射在此光澤度達到完整強度（絕不低於 0.70），並在其下方 0.15 的光澤度範圍內淡出。越低則越多表面獲得真正的螢幕空間反射，但會納入遠多於此的一般（非鏡面）幾何體並耗用更多 GPU 時間。與「材料」分頁上的反射探針門檻分開，後者影響探針而非 SSR。
+Skips reflection rays that start closer to the camera than this distance, in metres.		略過起點距攝影機比此距離（公尺）更近的反射光線。
+SSR Reach		SSR 追蹤距離
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		反射光線可行進的距離（公尺）。超出部分改由反射探針顯示。
+SSR Reach Fade		SSR 距離淡出
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		反射在接近距離上限時淡出的陡峭度。較高可維持更久，之後下降得更快。
+SSR Thickness		SSR 厚度
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		拉伸或傾斜的表面有多大程度仍算命中。較高可填補斜面縫隙；過高會拖糊邊緣。
+SSR Roughness Blur		SSR 粗糙模糊
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		粗糙表面的反射模糊程度。0 讓所有反射保持清晰。
+SSR Edge Hold		SSR 邊緣保持
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		較高讓反射在靠近畫面邊緣時仍保持實在；較低則更早淡出。
+SSR Grazing Hold		SSR 掠角保持
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		較高讓反射在掠射角度仍保持實在；較低則更早淡出。
+SSR March Blend		SSR 步進混合
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		反射命中開始淡出的步進數。之前找到的命中保持實在，之後的逐漸淡去。128 永不淡出。
+SSR March Softness		SSR 步進柔和度
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		步進混合點周圍的淡化寬度（以步進數計）。0 為硬切；越高過渡越平緩。
+SSR Dissolve Start		SSR 溶解起點
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		距離溶解開始的步進數。在此之前反射保持清晰精確。
+SSR Dissolve Range		SSR 溶解範圍
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		溶解自起點起由零增至完整強度所用的步進數。越大越平緩。
+SSR Dissolve Gap Fill		SSR 溶解補縫
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		隨溶解增強，平滑連續的表面在光線後方多遠仍可接受，藉此補上平坦與掠角表面的縫隙。0 為關閉。
+SSR Dissolve Blur		SSR 溶解模糊
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		隨溶解增強，遠處反射額外模糊的程度，使殘留部分呈現柔和的形狀暗示。0 為關閉。
+SSR Neighbour Fill		SSR 鄰點填補
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		當反射光線穿過平面後方而未命中時，詢問該表面上相距此像素數的鄰點命中了什麼，再重試光線。可填補條帶縫隙；0 為關閉。
+SSR Brightness		SSR 亮度
+Brightness boost on screen-space reflection hits.		提高螢幕空間反射命中處的亮度。
+SSR Saturation		SSR 飽和度
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		反射命中處的色彩飽和度。1 表示在亮度提升前不改變顏色。
+SSR Highlight Pop		SSR 高光增強
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		額外提亮反射中的明亮光源（燈、螢幕、窗戶）。
+Grass Height Offset (m)		草高度偏移（m）
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		將所有草相對於地面升高或降低。小幅負值可消除草葉下方的空隙。僅你看得到此變更。
+Decode textures on the GPU		在 GPU 上解碼材質
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		實驗性功能：在 GPU（OpenCL）而非 CPU 上解碼 512x512 以上的 JPEG 2000 材質，讓材質載入時釋出 CPU 核心。遇到任何問題即改用 CPU。立即生效。
+Smallest texture on the GPU		使用 GPU 的最小材質
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		至少這麼大（寬 x 高）的材質在 GPU 上解碼；較小的留在 CPU，速度相同。1024 是平衡點。
+GPU decodes at once		GPU 同時解碼數
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		GPU 同時解碼的材質數量。GPU 已滿時抵達的大型材質會改由 CPU 解碼，因此數值越低越倚重 CPU，越高越倚重 GPU。2 可讓 GPU 保持忙碌。
+Picking		點選
+Automatic Masking		自動遮罩
+Reach and Shape		距離與形狀
+Grass		草地
+GPU Texture Decode		GPU 材質解碼
+NOW PLAYING		正在播放
+parcel		地段
+in use		使用中
+avatar		化身
+outside		地段外
+this parcel		此地段
+Start		開始
+Play		播放
+NEARBY MEDIA		附近媒體
+Stop all		全部停止
+Start all		全部開始
+Less		收合
+This parcel		此地段
+Outside		地段外
+No media nearby		附近沒有媒體
+Sound and media preferences		聲音與媒體偏好設定
+CAMERA VIEWS		攝影機視角
+GRAPHICS PRESETS		圖形預設集
+Click to mute or unmute		點擊即可靜音或取消靜音
+off		關閉
+VOLUME		音量
+Master		主音量
+Gesture sounds		姿勢音效
+Click a name to mute it.		點擊名稱即可靜音。
+Glass Slate		玻璃石板
+Cut Deck		切角疊層
+Frameless		無邊框
+As the design has it		依設計原樣
+Square		方形
+Rounded		圓角
+Chamfer		斜角
+Hairline		細線
+Gradient		漸層
+Top line		頂端線
+Outline		外框
+Glow		光暈
+Line and shadow		線條與陰影
+Separate		分開
+Merged		合併
+Strip		色帶
+Plain		素面
+Follow opacity settings		跟隨不透明度設定
+Solid		不透明
+Light glass		淡玻璃
+Clear glass		透明玻璃
+A ready-made look: colours, window shapes and effects together.		現成的外觀：顏色、視窗形狀與特效一次到位。
+Open Theme Studio		開啟主題工作室
+Hue		色相
+Lightness		明度
+Themes		主題
+All colours		所有顏色
+Shape		形狀
+Changes show at once. Closing without Keep puts the old look back.		變更立即生效。未按「保留」就關閉，會還原成原本的外觀。
+Keep		保留
+Text		文字
+Dim text		淡色文字
+Muted text		弱化文字
+Warning		警告
+Error		錯誤
+Text on accent		強調色上的文字
+Faint washes		淡色底紋
+Dark		深色
+Base colours		基本顏色
+Text and signal colours		文字與訊號顏色
+The accents are following Windows.		強調色正在跟隨 Windows。
+The ground is adjusted so that text stays readable.		已調整底色，讓文字保持清晰可讀。
+Sample window		範例視窗
+Ordinary text		一般文字
+Dim text, for details		淡色文字，用於詳細資訊
+Muted text, for hints		弱化文字，用於提示
+A highlighted row		突顯的列
+Effect		特效
+The skin's accent colour.		面板的強調色。
+Many names follow this one, so a change here spreads widely.		許多名稱跟隨此項，在此變更會影響很大範圍。
+Follows		跟隨
+Set by this theme		由此主題設定
+Not set by this theme		此主題未設定
+Flash		閃爍
+Followed by [COUNT]		跟隨此項：[COUNT]
+Chat colours		聊天顏色
+Elements		元素
+[COUNT] colours		[COUNT] 種顏色
+Every window follows the theme.		所有視窗都套用主題。
+Frame and colour		邊框與顏色
+Frame		邊框
+Colour		顏色
+Window design		視窗設計
+Corners		邊角
+Drop shadow		下方陰影
+Focus highlight		焦點突顯
+Title bar		標題列
+Title strip		標題色帶
+See-through		透視
+Frosted blur		毛玻璃模糊
+Reset every window to the default		將所有視窗重設為預設值
+Buttons, menus and bars		按鈕、選單與列
+Top bar		頂端列
+Docked bar		固定列
+Floating glass bar		浮動玻璃列
+Left toolbar		左側工具列
+Right toolbar		右側工具列
+Bottom toolbar		底部工具列
+Window fade-in		視窗淡入
+Windows fade in		視窗淡入顯示
+Fade-in time		淡入時間
+Interface tone		介面色調
+Windows and panels		視窗與面板
+Menu bar and pie menu		選單列與圓形選單
+Buttons and icons		按鈕與圖示
+Text, chat and tooltips		文字、聊天與工具提示
+Inventory		收納區
+Map and world overlays		地圖與虛擬世界疊加顯示
+Script editor		腳本編輯器
+Everything else		其他所有項目
+Windows with their own look		使用自訂外觀的視窗
+Imported [NAME].		已匯入 [NAME]。
+Theme exported.		主題已匯出。
+The theme could not be exported.		無法匯出主題。
+Built-in		內建
+Yours		您的
+No themes were found.		找不到任何主題。
+Applied [NAME].		已套用 [NAME]。
+Save as my theme		儲存為我的主題
+All colours (for editing by hand)		所有顏色（供手動編輯）
+Import theme file		匯入主題檔案
+My theme		我的主題
+Export theme file		匯出主題檔案
+Click again to delete		再按一次即可刪除
+Delete my theme		刪除我的主題
+Delete [NAME]? Click again to confirm.		要刪除 [NAME] 嗎？再按一次以確認。
+Deleted [NAME].		已刪除 [NAME]。
+The theme could not be deleted.		無法刪除主題。
+Colours, window design, chat colours and picture effects are all set there.		顏色、視窗設計、聊天顏色與畫面特效都在那裡設定。
+Light theme		淺色主題
+Dark theme		深色主題
+Hard edge		硬邊
+Apply		套用
+Applied. Closing now keeps this look.		已套用。現在關閉會保留此外觀。
+Changes show at once. Closing without Apply puts the old look back.		變更會立即顯示。未按「套用」就關閉會還原舊外觀。

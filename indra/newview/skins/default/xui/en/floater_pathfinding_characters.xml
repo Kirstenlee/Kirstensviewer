@@ -194,7 +194,7 @@
         height="22"
         label="Return"
         layout="topleft"
-        name="return_objects"
+        name="return_objects" role="danger"
         top_pad="-22"
         left_pad="26"
         width="94"/>
@@ -203,7 +203,7 @@
         height="22"
         label="Delete"
         layout="topleft"
-        name="delete_objects"
+        name="delete_objects" role="danger"
         top_pad="-22"
         left_pad="6"
         width="94"/>

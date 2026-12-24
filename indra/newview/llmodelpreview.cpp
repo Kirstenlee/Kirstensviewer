@@ -44,7 +44,7 @@
 #include "llmatrix4a.h"
 #include "llmeshrepository.h"
 #include "llmeshoptimizer.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llsdutil_math.h"
 #include "llskinningutil.h"
 #include "llstring.h"
@@ -60,7 +60,6 @@
 #include "llviewertexteditor.h"
 #include "llviewertexturelist.h"
 #include "llvoavatar.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 // ui controls (from floater)
@@ -1509,7 +1508,7 @@ F32 LLModelPreview::genMeshOptimizerPerModel(LLModel *base_model, LLModel *targe
         size_indices,
         combined_positions,
         size_vertices,
-        LLVertexBuffer::sTypeSize[LLVertexBuffer::TYPE_VERTEX],
+        DXVertexBuffer::sTypeSize[DXVertexBuffer::TYPE_VERTEX],
         target_indices,
         error_threshold,
         simplification_mode == MESH_OPTIMIZER_NO_TOPOLOGY,
@@ -1750,7 +1749,7 @@ F32 LLModelPreview::genMeshOptimizerPerFace(LLModel *base_model, LLModel *target
         size_indices,
         face.mPositions,
         face.mNumVertices,
-        LLVertexBuffer::sTypeSize[LLVertexBuffer::TYPE_VERTEX],
+        DXVertexBuffer::sTypeSize[DXVertexBuffer::TYPE_VERTEX],
         target_indices,
         error_threshold,
         simplification_mode == MESH_OPTIMIZER_NO_TOPOLOGY,
@@ -2337,7 +2336,7 @@ void LLModelPreview::updateStatusMessages()
     {
         has_physics_error |= PhysicsError::DEGENERATE;
         mFMP->childSetValue("physics_status_message_text", mFMP->getString("phys_status_degenerate_triangles"));
-        LLUIImagePtr img = LLUI::getUIImage("ModelImport_Status_Error");
+        DXUIImagePtr img = LLUI::getUIImage("ModelImport_Status_Error");
         degenerateIcon->setImage(img);
     }
 
@@ -2426,7 +2425,7 @@ void LLModelPreview::updateStatusMessages()
         }
 
         LLIconCtrl* icon = mFMP->getChild<LLIconCtrl>(lod_icon_name[lod]);
-        LLUIImagePtr img = LLUI::getUIImage(lod_status_image[upload_status[lod]]);
+        DXUIImagePtr img = LLUI::getUIImage(lod_status_image[upload_status[lod]]);
         icon->setVisible(true);
         icon->setImage(img);
 
@@ -2478,7 +2477,7 @@ void LLModelPreview::updateStatusMessages()
         if (physExceededVertexLimit)
         {
             mFMP->childSetValue("physics_status_message_text", mFMP->getString("phys_status_vertex_limit_exceeded"));
-            LLUIImagePtr img = LLUI::getUIImage("ModelImport_Status_Warning");
+            DXUIImagePtr img = LLUI::getUIImage("ModelImport_Status_Warning");
             physStatusIcon->setImage(img);
         }
     }
@@ -2893,18 +2892,18 @@ void LLModelPreview::genBuffers(S32 lod, bool include_skin_weights)
                 continue;
             }
 
-            LLVertexBuffer* vb = NULL;
+            DXVertexBuffer* vb = NULL;
 
 
 
-            U32 mask = LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_NORMAL | LLVertexBuffer::MAP_TEXCOORD0;
+            U32 mask = DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_NORMAL | DXVertexBuffer::MAP_TEXCOORD0;
 
             if (skinned)
             {
-                mask |= LLVertexBuffer::MAP_WEIGHT4;
+                mask |= DXVertexBuffer::MAP_WEIGHT4;
             }
 
-            vb = new LLVertexBuffer(mask);
+            vb = new DXVertexBuffer(mask);
 
             if (!vb->allocateBuffer(num_vertices, num_indices))
             {
@@ -3257,22 +3256,22 @@ bool LLModelPreview::render()
         gUIProgram.bind();
 
         //clear background to grey
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.pushMatrix();
         gDX.loadIdentity();
         gDX.ortho(0.0f, (F32)width, 0.0f, (F32)height, -1.0f, 1.0f);
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
         gDX.loadIdentity();
 
         gDX.color4fv(PREVIEW_CANVAS_COL.mV);
         dx_rect_2d_simple(width, height);
 
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.popMatrix();
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.popMatrix();
         gUIProgram.unbind();
     }
@@ -3466,11 +3465,11 @@ bool LLModelPreview::render()
         bool regen = mVertexBuffer[mPreviewLOD].empty();
         if (!regen)
         {
-            const std::vector<LLPointer<LLVertexBuffer> >& vb_vec = mVertexBuffer[mPreviewLOD].begin()->second;
+            const std::vector<LLPointer<DXVertexBuffer> >& vb_vec = mVertexBuffer[mPreviewLOD].begin()->second;
             if (!vb_vec.empty())
             {
-                const LLVertexBuffer* buff = vb_vec[0];
-                regen = buff->hasDataType(LLVertexBuffer::TYPE_WEIGHT4) != show_skin_weight;
+                const DXVertexBuffer* buff = vb_vec[0];
+                regen = buff->hasDataType(DXVertexBuffer::TYPE_WEIGHT4) != show_skin_weight;
             }
             else
             {
@@ -3535,17 +3534,17 @@ bool LLModelPreview::render()
                         gDX.diffuseColor4fv(PREVIEW_BASE_COL.mV);
                     }
 
-                    LLVertexBuffer* buffer = mVertexBuffer[mPreviewLOD][model][i];
+                    DXVertexBuffer* buffer = mVertexBuffer[mPreviewLOD][model][i];
                     buffer->setBuffer();
-                    buffer->drawRange(LLRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
+                    buffer->drawRange(DXRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
 
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                     gDX.diffuseColor4fv(PREVIEW_EDGE_COL.mV);
                     if (show_edges)
                     {
                         // glPolygonMode(GL_LINE/GL_FILL) is removed outright: no D3D11 per-draw wireframe
                         // equivalent exists (see DXStateCache::getRasterizerState()'s wireframe_enabled comment).
-                        buffer->drawRange(LLRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
+                        buffer->drawRange(DXRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
                     }
                     buffer->unmapBuffer();
                 }
@@ -3573,7 +3572,7 @@ bool LLModelPreview::render()
                     //enable alpha blending on second pass but not first pass
                     DXState blend(DX_BLEND, pass);
 
-                    gDX.blendFunc(LLRender::BF_SOURCE_ALPHA, LLRender::BF_ONE_MINUS_SOURCE_ALPHA);
+                    gDX.blendFunc(DXRender::BF_SOURCE_ALPHA, DXRender::BF_ONE_MINUS_SOURCE_ALPHA);
 
                     for (LLMeshUploadThread::instance_list_t::iterator iter = mUploadData.begin(); iter != mUploadData.end(); ++iter)
                     {
@@ -3639,7 +3638,7 @@ bool LLModelPreview::render()
                                         }
 
                                         gDX.diffuseColor4ubv(hull_colors[i].mV);
-                                        LLVertexBuffer::drawArrays(LLRender::TRIANGLES, physics.mMesh[i].mPositions);
+                                        DXVertexBuffer::drawArrays(DXRender::TRIANGLES, physics.mMesh[i].mPositions);
 
                                         if (physics_explode > 0.f)
                                         {
@@ -3660,16 +3659,16 @@ bool LLModelPreview::render()
                             {
                                 for (size_t i = 0; i < num_models; ++i)
                                 {
-                                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                                     gDX.diffuseColor4fv(PREVIEW_PSYH_FILL_COL.mV);
 
-                                    LLVertexBuffer* buffer = mVertexBuffer[LLModel::LOD_PHYSICS][model][i];
+                                    DXVertexBuffer* buffer = mVertexBuffer[LLModel::LOD_PHYSICS][model][i];
                                     buffer->setBuffer();
-                                    buffer->drawRange(LLRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
+                                    buffer->drawRange(DXRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
 
                                     gDX.diffuseColor4fv(PREVIEW_PSYH_EDGE_COL.mV);
                                     // see the show_edges block above for the glPolygonMode() rationale
-                                    buffer->drawRange(LLRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
+                                    buffer->drawRange(DXRender::TRIANGLES, 0, buffer->getNumVerts() - 1, buffer->getNumIndices(), 0);
 
                                     buffer->unmapBuffer();
                                 }
@@ -3718,7 +3717,7 @@ bool LLModelPreview::render()
                                     auto num_models = mVertexBuffer[LLModel::LOD_PHYSICS][model].size();
                                     for (size_t v = 0; v < num_models; ++v)
                                     {
-                                        LLVertexBuffer* buffer = mVertexBuffer[LLModel::LOD_PHYSICS][model][v];
+                                        DXVertexBuffer* buffer = mVertexBuffer[LLModel::LOD_PHYSICS][model][v];
                                         buffer->setBuffer();
                                         LLStrider<LLVector3> pos_strider;
                                         buffer->getVertexStrider(pos_strider, 0);
@@ -3740,13 +3739,13 @@ bool LLModelPreview::render()
                                                 // 4th index without a temporary index buffer), so route through gDX's
                                                 // own immediate-mode begin()/vertex3fv()/end() instead of an indexed
                                                 // VBO draw.
-                                                gDX.begin(LLRender::LINE_LOOP);
+                                                gDX.begin(DXRender::LINE_LOOP);
                                                 gDX.vertex3fv(v1.getF32ptr());
                                                 gDX.vertex3fv(v2.getF32ptr());
                                                 gDX.vertex3fv(v3.getF32ptr());
                                                 gDX.end();
 
-                                                gDX.begin(LLRender::POINTS);
+                                                gDX.begin(DXRender::POINTS);
                                                 gDX.vertex3fv(v1.getF32ptr());
                                                 gDX.vertex3fv(v2.getF32ptr());
                                                 gDX.vertex3fv(v3.getF32ptr());
@@ -3762,7 +3761,7 @@ bool LLModelPreview::render()
                             gDX.popMatrix();
                         }
                         DXPipeline::enableLightsPreview(gPipeline);
-                        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+                        gDX.setSceneBlendType(DXRender::BT_ALPHA);
                     }
                 }
             }
@@ -3844,7 +3843,7 @@ bool LLModelPreview::render()
                             model->mSkinInfo.updateHash();
                             LLRenderPass::uploadMatrixPalette(mPreviewAvatar, &model->mSkinInfo);
 
-                            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
                             if (show_textures)
                             {
@@ -3870,16 +3869,16 @@ bool LLModelPreview::render()
                                 gDX.diffuseColor4fv(PREVIEW_BASE_COL.mV);
                             }
 
-                            LLVertexBuffer* buffer = mVertexBuffer[mPreviewLOD][model][i];
+                            DXVertexBuffer* buffer = mVertexBuffer[mPreviewLOD][model][i];
                             buffer->setBuffer();
-                            buffer->draw(LLRender::TRIANGLES, buffer->getNumIndices(), 0);
+                            buffer->draw(DXRender::TRIANGLES, buffer->getNumIndices(), 0);
 
                             if (show_edges)
                             {
                                 // see the show_edges block above for the glPolygonMode() rationale
-                                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                                 gDX.diffuseColor4fv(PREVIEW_EDGE_COL.mV);
-                                buffer->draw(LLRender::TRIANGLES, buffer->getNumIndices(), 0);
+                                buffer->draw(DXRender::TRIANGLES, buffer->getNumIndices(), 0);
                             }
                         }
                     }
@@ -3888,7 +3887,7 @@ bool LLModelPreview::render()
 
             if (show_joint_positions)
             {
-                LLHLSLShader* shader = LLHLSLShader::sCurBoundShaderPtr;
+                DXShaderProgram* shader = DXShaderProgram::sCurBoundShaderPtr;
                 if (shader)
                 {
                     gDebugProgram.bind();
@@ -3929,7 +3928,7 @@ void LLModelPreview::renderGroundPlane(float z_offset)
 
     gDX.diffuseColor3f( 1.0f, 0.0f, 1.0f );
 
-    gDX.begin(LLRender::LINES);
+    gDX.begin(DXRender::LINES);
     gDX.vertex3fv(mGroundPlane[0].mV);
     gDX.vertex3fv(mGroundPlane[1].mV);
 

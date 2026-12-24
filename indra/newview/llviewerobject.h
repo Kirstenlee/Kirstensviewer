@@ -42,7 +42,7 @@
 #include "llquaternion.h"
 #include "v3dmath.h"
 #include "v3math.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "llbbox.h"
 #include "llrigginginfo.h"
 #include "llreflectionmap.h"
@@ -115,7 +115,7 @@ public:
 class LLViewerObject
 :   public LLPrimitive,
     public LLRefCount,
-    public LLGLUpdate
+    public DXStateUpdate
 {
 protected:
     virtual ~LLViewerObject(); // use unref()
@@ -399,7 +399,6 @@ public:
 
     bool                        isImageAlphaBlended(const U8 te) const;
 
-    void fitFaceTexture(const U8 face);
     void sendTEUpdate() const;          // Sends packed representation of all texture entry information
 
     virtual void setScale(const LLVector3 &scale, bool damped = false);
@@ -1096,9 +1095,8 @@ class LLAlphaObject : public LLViewerObject
 public:
     LLAlphaObject(const LLUUID &id, const LLPCode pcode, LLViewerRegion *regionp)
     : LLViewerObject(id,pcode,regionp)
-    { mDepth = 0.f; }
+    { }
 
-    virtual F32 getPartSize(S32 idx);
     virtual void getGeometry(S32 idx,
                                 LLStrider<LLVector4a>& verticesp,
                                 LLStrider<LLVector3>& normalsp,
@@ -1107,9 +1105,7 @@ public:
                                 LLStrider<LLColor4U>& emissivep,
                                 LLStrider<U16>& indicesp) = 0;
 
-    virtual void getBlendFunc(S32 face, LLRender::eBlendFactor& src, LLRender::eBlendFactor& dst);
-
-    F32 mDepth;
+    virtual void getBlendFunc(S32 face, DXRender::eBlendFactor& src, DXRender::eBlendFactor& dst);
 };
 
 class LLStaticViewerObject : public LLViewerObject

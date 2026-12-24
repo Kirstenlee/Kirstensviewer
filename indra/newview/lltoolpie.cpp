@@ -71,11 +71,10 @@
 #include "llworld.h"
 #include "llui.h"
 #include "llweb.h"
-#include "pipeline.h"   // setHighlightObject
+#include "dxpipeline.h"   // setHighlightObject
 #include "lluiusage.h"
 #include "llcallingcard.h"
 
-extern bool gDebugClicks;
 
 static void handle_click_action_play();
 static void handle_click_action_open_media(LLPointer<LLViewerObject> objectp);
@@ -856,10 +855,6 @@ void LLToolPie::stopClickToWalk()
 
 bool LLToolPie::handleDoubleClick(S32 x, S32 y, MASK mask)
 {
-    if (gDebugClicks)
-    {
-        LL_INFOS() << "LLToolPie handleDoubleClick (becoming mouseDown)" << LL_ENDL;
-    }
 
     if (handleMediaDblClick(mPick))
     {

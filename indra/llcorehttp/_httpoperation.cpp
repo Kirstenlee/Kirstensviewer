@@ -129,7 +129,7 @@ void HttpOperation::visitNotifier(HttpRequest *)
         return;
     }
 
-    // Create response on stack when possible, use RAII pattern
+    // reference counted: released below after the handler returns
     HttpResponse* response = new HttpResponse();
     response->setStatus(mStatus);
     mUserHandler->onCompleted(getHandle(), response);
@@ -238,6 +238,15 @@ HttpOperation::ptr_t HttpOperation::findByHandle(HttpHandle handle)
 }
 
 
+void HttpOperation::releaseReplyPath()
+{
+    HttpHandler::ptr_t handler;
+    HttpReplyQueue::ptr_t queue;
+    handler.swap(mUserHandler);
+    queue.swap(mReplyQueue);
+}
+
+
 void HttpOperation::addAsReply()
 {
     // Tracing check - branch hint for common case (tracing off)
@@ -278,66 +287,6 @@ void HttpOpStop::stageFromRequest(HttpService* service)
 
     // Queue reply for completion notification
     addAsReply();
-}
-
-
-// ==================================
-// HttpOpNull
-// ==================================
-
-
-HttpOpNull::HttpOpNull()
-    : HttpOperation()
-{}
-
-
-HttpOpNull::~HttpOpNull() = default;  // Use default for trivial destructor
-
-
-void HttpOpNull::stageFromRequest(HttpService* service)
-{
-    // No-op: This operation doesn't use libcurl ready/active queues
-    // It bounces directly to the reply queue
-    
-    // Prepare response
-    addAsReply();
-}
-
-
-// ==================================
-// HttpOpSpin
-// ==================================
-
-
-HttpOpSpin::HttpOpSpin(int mode)
-    : HttpOperation()
-    , mMode(mode)  // Initialize in member initializer list
-{}
-
-
-HttpOpSpin::~HttpOpSpin() = default;  // Use default for trivial destructor
-
-
-void HttpOpSpin::stageFromRequest(HttpService* service)
-{
-    if (mMode == 0) [[unlikely]]
-    {
-        // Spin forever - intentional infinite loop for testing/debugging
-        // WARNING: This will block the thread indefinitely
-        while (true)
-        {
-            ms_sleep(100);
-        }
-    }
-    else [[likely]]
-    {
-        // Brief backoff to allow interlock plumbing to settle
-        ms_sleep(1);
-
-        // Re-queue this operation - use move semantics
-        HttpOperation::ptr_t opptr = shared_from_this();
-        service->getRequestQueue().addOp(std::move(opptr));
-    }
 }
 
 

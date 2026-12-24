@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="my_environments" label="Steder" title="S24 Mine miljøer"><panel name="state_holder"><check_box name="chk_water" label="Vand" /></panel><filter_editor name="flt_search" label="Filtrér miljøer" /><menu_button name="btn_gear" tool_tip="Flere muligheder" /><menu_button name="btn_newsettings" tool_tip="Opret ny indstilling" /></floater>

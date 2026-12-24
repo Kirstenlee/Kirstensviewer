@@ -28,7 +28,7 @@
 #define LL_LLFACE_H
 
 #include "llstrider.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "v2math.h"
 #include "v3math.h"
 #include "v4math.h"
@@ -36,7 +36,7 @@
 #include "v4coloru.h"
 #include "llquaternion.h"
 #include "xform.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "llviewertexture.h"
 #include "lldrawable.h"
 #include "llmodel.h"
@@ -105,7 +105,7 @@ public:
     bool            calcAlignedPlanarGLTF(const LLFace* align_to, LLVector2* res_st_offset,
                                         LLVector2* res_st_scale, F32* res_st_rot, S32 gltf_info_index = 0) const;
 	bool			calcAlignedPlanarTE(const LLFace* align_to, LLVector2* st_offset,
-										LLVector2* st_scale, F32* st_rot, LLRender::eTexIndex map = LLRender::DIFFUSE_MAP) const;
+										LLVector2* st_scale, F32* st_rot, DXRender::eTexIndex map = DXRender::DIFFUSE_MAP) const;
 	
 	U32				getState()			const	{ return mState; }
 	void			setState(U32 state)			{ mState |= state; }
@@ -116,8 +116,8 @@ public:
 	F32				getVirtualSize() const { return mVSize; }
 	F32				getPixelArea() const { return mPixelArea; }
 
-	S32             getIndexInTex(U32 ch) const {llassert(ch < LLRender::NUM_TEXTURE_CHANNELS); return mIndexInTex[ch];}
-	void            setIndexInTex(U32 ch, S32 index) { llassert(ch < LLRender::NUM_TEXTURE_CHANNELS);  mIndexInTex[ch] = index ;}
+	S32             getIndexInTex(U32 ch) const {llassert(ch < DXRender::NUM_TEXTURE_CHANNELS); return mIndexInTex[ch];}
+	void            setIndexInTex(U32 ch, S32 index) { llassert(ch < DXRender::NUM_TEXTURE_CHANNELS);  mIndexInTex[ch] = index ;}
 	
 	void			setWorldMatrix(const LLMatrix4& mat);
     const LLTextureEntry* getTextureEntry() const { return mVObjp ? mVObjp->getTE(mTEOffset) : nullptr; }
@@ -129,7 +129,7 @@ public:
 	S32				getLOD()			const	{ return mVObjp.notNull() ? mVObjp->getLOD() : 0; }
 	void			setPoolType(U32 type)		{ mPoolType = type; }
 	S32				getTEOffset()       const   { return mTEOffset; }
-	LLViewerTexture*	getTexture(U32 ch = LLRender::DIFFUSE_MAP) const;
+	LLViewerTexture*	getTexture(U32 ch = DXRender::DIFFUSE_MAP) const;
 
 	void			setViewerObject(LLViewerObject* object);
 	void			setPool(LLFacePool *pool, LLViewerTexture *texturep);
@@ -200,6 +200,8 @@ public:
 	void		setGeomIndex(U16 idx); 
 	void		setIndicesIndex(S32 idx);
 	void		setDrawInfo(LLDrawInfo* draw_info);
+	// the alpha batch whose mDXFaces holds a pointer to this face
+	void		setSortBatch(LLDrawInfo* batch, S32 record = -1); // record: index this face will take in mDXFaces
 
 	F32         getTextureVirtualSize() ;
 	void        resetVirtualSize();
@@ -213,9 +215,9 @@ public:
     bool        switchTexture() ;
 
 	//vertex buffer tracking
-	void setVertexBuffer(LLVertexBuffer* buffer);
+	void setVertexBuffer(DXVertexBuffer* buffer);
 	void clearVertexBuffer(); //sets mVertexBuffer to NULL
-	LLVertexBuffer* getVertexBuffer()	const	{ return mVertexBuffer; }
+	DXVertexBuffer* getVertexBuffer()	const	{ return mVertexBuffer; }
 	S32 getRiggedIndex(U32 type) const;
 
     // used to preserve draw order of faces that are batched together. 
@@ -257,6 +259,8 @@ public:
 	LLMatrix4*	mSpecMapMatrix;
 	LLMatrix4*	mNormalMapMatrix;
 	LLDrawInfo* mDrawInfo;
+	LLDrawInfo* mSortBatch; // referenced; set only through setSortBatch()
+	S32			mSortRecord; // this face's record in mSortBatch, -1 = search for it
     LLVOAvatar* mAvatar = nullptr;
     // Broader than mAvatar above: mAvatar is only set for genuinely
     // RIGGED/skinned content (llvovolume.cpp's `rigged` condition, requires
@@ -278,8 +282,8 @@ public:
     U32 mLastTextureUpdate = 0;
 
 private:
-    LLPointer<LLVertexBuffer> mVertexBuffer;
-    LLPointer<LLVertexBuffer> mVertexBufferGLTF;
+    LLPointer<DXVertexBuffer> mVertexBuffer;
+    LLPointer<DXVertexBuffer> mVertexBufferGLTF;
 		
 	U32			mState;
 	LLFacePool*	mDrawPoolp;
@@ -291,11 +295,11 @@ private:
 	U8			mTextureIndex;		// index of texture channel to use for pseudo-atlasing
 	U32			mIndicesCount;
 	U32			mIndicesIndex;		// index into mVertexBuffer's index array
-	S32         mIndexInTex[LLRender::NUM_TEXTURE_CHANNELS];
+	S32         mIndexInTex[DXRender::NUM_TEXTURE_CHANNELS];
 
 	LLXformMatrix* mXform;
 
-	LLPointer<LLViewerTexture> mTexture[LLRender::NUM_TEXTURE_CHANNELS];
+	LLPointer<LLViewerTexture> mTexture[DXRender::NUM_TEXTURE_CHANNELS];
 
 	// mDrawablep is not supposed to be null, don't use LLPointer because
 	// mDrawablep owns LLFace and LLPointer is a good way to either cause a
@@ -359,23 +363,6 @@ public:
 		}
 	};
 
-	struct CompareBatchBreaker
-	{
-		bool operator()(const LLFace* const& lhs, const LLFace* const& rhs)
-		{
-			const LLTextureEntry* lte = lhs->getTextureEntry();
-			const LLTextureEntry* rte = rhs->getTextureEntry();
-
-			if(lhs->getTexture() != rhs->getTexture())
-			{
-				return lhs->getTexture() < rhs->getTexture();
-			}
-			else 
-			{
-				return lte->getBumpShinyFullbright() < rte->getBumpShinyFullbright();
-			}
-		}
-	};
 
 	struct CompareTextureAndGeomCount
 	{

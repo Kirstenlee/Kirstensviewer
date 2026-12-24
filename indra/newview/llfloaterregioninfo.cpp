@@ -33,7 +33,6 @@
 
 #include "lldir.h"
 #include "lldispatcher.h"
-#include "llglheaders.h"
 #include "llregionflags.h"
 #include "llstl.h"
 #include "llfilesystem.h"
@@ -1183,8 +1182,7 @@ bool LLPanelRegionGeneralInfo::sendUpdate()
         body["allow_parcel_changes"] = getChild<LLUICtrl>("allow_parcel_changes_check")->getValue();
         body["block_parcel_search"] = getChild<LLUICtrl>("block_parcel_search_check")->getValue();
 
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body,
-            "Region info update posted.", "Region info update not posted.");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, body);
     }
     else
     {
@@ -2426,7 +2424,7 @@ void LLPanelEstateInfo::updateChild(LLUICtrl* child_ctrl)
 
 bool LLPanelEstateInfo::estateUpdate(LLMessageSystem* msg)
 {
-    LL_INFOS() << "LLPanelEstateInfo::estateUpdate()" << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
     return false;
 }
 
@@ -2691,7 +2689,7 @@ bool LLPanelEstateCovenant::refreshFromRegion(LLViewerRegion* region)
 // virtual
 bool LLPanelEstateCovenant::estateUpdate(LLMessageSystem* msg)
 {
-    LL_INFOS() << "LLPanelEstateCovenant::estateUpdate()" << LL_ENDL;
+    // [S24] log-only code removed: LL_INFOS is compiled out.
     return true;
 }
 

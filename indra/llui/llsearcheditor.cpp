@@ -122,7 +122,7 @@ void LLSearchEditor::draw()
 	if (mClearButton)
 		mClearButton->setVisible(!mSearchEditor->getWText().empty());
 
-	if (mHighlightTextField)
+	if (mHighlightTextField && !mFieldHidden)
 	{	
 		if (!mSearchEditor->getWText().empty())
 		{
@@ -137,6 +137,19 @@ void LLSearchEditor::draw()
 	}
 
 	LLUICtrl::draw();
+}
+
+void LLSearchEditor::setFieldHidden(bool hidden)
+{
+    if (hidden == mFieldHidden) { return; }
+    mFieldHidden = hidden;
+    if (hidden)
+    {
+        mKeptImage = mSearchEditor->getBgImage();
+        mKeptImageFocused = mSearchEditor->getBgImageFocused();
+    }
+    mSearchEditor->setBgImage(hidden ? LLPointer<DXUIImage>() : mKeptImage);
+    mSearchEditor->setBgImageFocused(hidden ? LLPointer<DXUIImage>() : mKeptImageFocused);
 }
 
 //virtual

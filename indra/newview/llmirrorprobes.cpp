@@ -31,7 +31,6 @@
 #include "llviewercamera.h"
 #include "llspatialpartition.h"
 #include "llviewerregion.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llviewercontrol.h"
@@ -43,6 +42,7 @@
 #include "llviewerjoystick.h"
 #include "llviewermediafocus.h"
 
+#include "DXContext.h"
 #include "DXDevice.h"
 #include "DXReadback.h"
 
@@ -50,7 +50,7 @@ extern bool gCubeSnapshot;
 extern bool gTeleportDisplay;
 
 // get the next highest power of two of v (or v if v is already a power of two)
-//defined in llvertexbuffer.cpp
+//defined in DXVertexBuffer.cpp
 extern U32 nhpo2(U32 v);
 
 static void touch_default_probe(LLReflectionMap* probe)
@@ -113,7 +113,7 @@ void LLMirrorProbes::update()
         // single Mirrors enable - the actual cause of "mirrors take an eternity to enable"
         // (GLTF PBR Metallic Roughness's 16 real permutation variants + Deferred Bump were just the
         // most visible/slowest of the ~150-200 shaders needlessly getting swept up in it, not
-        // themselves special-cased). buildDXShaderHeader()'s define-reference filter (llhlslshader.cpp)
+        // themselves special-cased). buildDXShaderHeader()'s define-reference filter (DXShaderProgram.cpp)
         // already makes each shader's own on-disk cache entry correctly stable unless that shader's
         // own text actually reads a define this transition changes (HERO_PROBES, only
         // reflectionProbeF.hlsl) - the still-below setShaders() call (full GPU shader-object
@@ -150,23 +150,24 @@ void LLMirrorProbes::update()
     LLVector4a probe_pos;
     LLVector3 camera_pos = LLViewerCamera::instance().mOrigin;
     bool       probe_present = false;
-    LLQuaternion cameraOrientation = LLViewerCamera::instance().getQuaternion();
-    LLVector3    cameraDirection   = LLVector3::z_axis * cameraOrientation;
 
     if (mHeroVOList.size() > 0)
     {
         // Find our nearest hero candidate.
         float last_distance = 99999.f;
-        float camera_center_distance = 99999.f;
         mNearestHero = nullptr;
         for (auto vo : mHeroVOList)
         {
             if (vo && !vo->isDead() && vo->mDrawable.notNull() && vo->isReflectionProbe() && vo->getReflectionProbeIsBox())
             {
                 float distance = (LLViewerCamera::instance().getOrigin() - vo->getPositionAgent()).magVec();
-                float center_distance = cameraDirection * (vo->getPositionAgent() - camera_pos);
 
                 if (distance > LLViewerCamera::instance().getFar())
+                    continue;
+
+                // [S24] A mirror the camera is behind has no reflection to show.
+                const LLVector3 normal = LLVector3(0, 0, 1) * vo->mDrawable->getWorldRotation();
+                if ((camera_pos - vo->getPositionAgent()) * normal <= 0.f)
                     continue;
 
                 LLVector4a center;
@@ -177,12 +178,11 @@ void LLMirrorProbes::update()
 
                 bool visible = LLViewerCamera::instance().AABBInFrustum(center, size);
 
-                if (distance < last_distance && center_distance < camera_center_distance && visible)
+                if (distance < last_distance && visible)
                 {
                     probe_present = true;
                     mNearestHero = vo;
                     last_distance = distance;
-                    camera_center_distance = center_distance;
                 }
             }
             else
@@ -347,11 +347,11 @@ void LLMirrorProbes::generateRadiance(LLReflectionMap* probe)
             LLProbeCubeStore::setGeneratorConvention(gHeroRadianceGenProgram);
             mVertexBuffer->setBuffer();
 
-            S32 channel = gHeroRadianceGenProgram.enableTexture(LLShaderMgr::REFLECTION_PROBES, LLTexUnit::TT_CUBE_MAP_ARRAY);
+            S32 channel = gHeroRadianceGenProgram.enableTexture(DXShaderLibrary::REFLECTION_PROBES, DXTexUnit::TT_CUBE_MAP_ARRAY);
             bindRadiance(channel);
             gHeroRadianceGenProgram.uniform1i(sSourceIdx, sourceIdx);
-            gHeroRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
-            gHeroRadianceGenProgram.uniform1f(LLShaderMgr::REFLECTION_PROBE_STRENGTH, mHeroProbeStrength);
+            gHeroRadianceGenProgram.uniform1f(DXShaderLibrary::REFLECTION_PROBE_MAX_LOD, mMaxProbeLOD);
+            gHeroRadianceGenProgram.uniform1f(DXShaderLibrary::REFLECTION_PROBE_STRENGTH, mHeroProbeStrength);
 
             U32 res = mCapture.getMips()[0].getWidth();
 
@@ -388,19 +388,7 @@ void LLMirrorProbes::generateRadiance(LLReflectionMap* probe)
                 if (i != (int)mCapture.getMips().size() - 1)
                 {
                     res /= 2;
-                    // Negative height is required here - matches llsphereprobes.cpp's sibling
-                    // viewport setup. Do not "normalize" to a positive height; that breaks
-                    // hero-probe mirror orientation.
-                    {
-                        D3D11_VIEWPORT vp = {};
-                        vp.TopLeftX = 0.0f;
-                        vp.TopLeftY = (float)res;
-                        vp.Width = (float)res;
-                        vp.Height = -(float)res;
-                        vp.MinDepth = 0.0f;
-                        vp.MaxDepth = 1.0f;
-                        gDXDevice.getContext()->RSSetViewports(1, &vp);
-                    }
+                    gDXContext.setViewport(0, 0, res, res);
                 }
             }
 
@@ -471,7 +459,7 @@ void LLMirrorProbes::bindRadiance(S32 stage)
 
 void LLMirrorProbes::unbindProbeCubes(S32 stage)
 {
-    gDX.getTexUnit(stage)->unbind(LLTexUnit::TT_CUBE_MAP_ARRAY);
+    gDX.getTexUnit(stage)->unbind(DXTexUnit::TT_CUBE_MAP_ARRAY);
 }
 
 void LLMirrorProbes::initReflectionMaps()
@@ -525,8 +513,8 @@ void LLMirrorProbes::initReflectionMaps()
 
     if (mVertexBuffer.isNull())
     {
-        U32 mask = LLVertexBuffer::MAP_VERTEX;
-        LLPointer<LLVertexBuffer> buff = new LLVertexBuffer(mask);
+        U32 mask = DXVertexBuffer::MAP_VERTEX;
+        LLPointer<DXVertexBuffer> buff = new DXVertexBuffer(mask);
         buff->allocateBuffer(4, 0);
 
         LLStrider<LLVector3> v;

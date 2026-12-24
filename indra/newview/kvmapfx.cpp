@@ -27,12 +27,12 @@
 
 #include "kvmapfx.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 #include "llagent.h"
 #include "llagentcamera.h"
 #include "llenvironment.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llimage.h"
 #include "llquaternion.h"
 #include "llsurface.h"
@@ -260,7 +260,7 @@ void KVMapFx::drawRelief(LLViewerRegion* regionp, F32 left, F32 bottom, F32 righ
 
     gDX.getTexUnit(0)->bind(relief.tex);
     gDX.color4f(1.f, 1.f, 1.f, 1.f);
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     {
         gDX.texCoord2f(0.f, 1.f); gDX.vertex2f(left, top);
         gDX.texCoord2f(0.f, 0.f); gDX.vertex2f(left, bottom);
@@ -418,7 +418,7 @@ void KVMapFx::drawBuildings(const std::function<LLVector3(const LLVector3d&)>& t
     if (items.empty()) { return; }
     std::sort(items.begin(), items.end(), [](const Item& a, const Item& b) { return a.key > b.key; });
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // shadows first, on the ground
     if (shadows && !sun.night)
@@ -445,7 +445,7 @@ void KVMapFx::drawBuildings(const std::function<LLVector3(const LLVector3d&)>& t
             }
             const std::vector<P2> hull = convexHull(pts);
             if (hull.size() < 3) { continue; }
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             gDX.color4f(0.f, 0.f, 0.f, 0.32f);
             for (size_t k = 1; k + 1 < hull.size(); ++k)
             {
@@ -468,7 +468,7 @@ void KVMapFx::drawBuildings(const std::function<LLVector3(const LLVector3d&)>& t
         // the four walls; a wall faces us when its edge runs to the right on the screen
         const F32 nlx[4] = { 0.f, 1.f, 0.f, -1.f };
         const F32 nly[4] = { -1.f, 0.f, 1.f, 0.f };
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         for (S32 e = 0; e < 4; ++e)
         {
             const S32 e2 = (e + 1) & 3;
@@ -511,7 +511,7 @@ void KVMapFx::drawScreenFx(S32 W, S32 H)
 {
     if (!gSavedSettings.getBOOL("KVMapFx")) { return; }
     if (W < 40 || H < 40) { return; }
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // fine dark lines, a scan screen
     for (S32 y = 1; y < H; y += 3)
@@ -525,7 +525,7 @@ void KVMapFx::drawScreenFx(S32 W, S32 H)
     auto edge = [&](F32 x0, F32 y0, F32 x1, F32 y1, F32 x2, F32 y2, F32 x3, F32 y3)
     {
         // (x0,y0)-(x1,y1) is the dark edge, (x2,y2)-(x3,y3) the clear one
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4f(0.f, 0.f, 0.f, a); gDX.vertex2f(x0, y0);
         gDX.color4f(0.f, 0.f, 0.f, a); gDX.vertex2f(x1, y1);
         gDX.color4f(0.f, 0.f, 0.f, 0.f); gDX.vertex2f(x2, y2);
@@ -543,7 +543,7 @@ void KVMapFx::drawScreenFx(S32 W, S32 H)
 void KVMapFx::drawCompass(F32 x, F32 y, F32 radius, const LLColor4& accent)
 {
     if (radius < 40.f) { return; }
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     // the ring itself
     const S32 segs = 96;
     for (S32 i = 0; i < segs; ++i)
@@ -563,7 +563,7 @@ void KVMapFx::drawCompass(F32 x, F32 y, F32 radius, const LLColor4& accent)
             LLColor4(accent.mV[0], accent.mV[1], accent.mV[2], al));
     }
     // the pointer at north (up on the screen)
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     gDX.color4f(accent.mV[0], accent.mV[1], accent.mV[2], 0.9f);
     gDX.vertex2f(x, y + radius + 12.f);
     gDX.vertex2f(x - 6.f, y + radius + 1.f);
@@ -578,8 +578,8 @@ void KVMapFx::drawCompass(F32 x, F32 y, F32 radius, const LLColor4& accent)
 void KVMapFx::drawGlow(F32 cx, F32 cy, F32 radius, F32 strength, const LLColor4& accent)
 {
     const S32 segs = 18;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    gDX.begin(DXRender::TRIANGLES);
     for (S32 i = 0; i < segs; ++i)
     {
         const F32 a0 = F_TWO_PI * (F32)i / (F32)segs, a1 = F_TWO_PI * (F32)(i + 1) / (F32)segs;

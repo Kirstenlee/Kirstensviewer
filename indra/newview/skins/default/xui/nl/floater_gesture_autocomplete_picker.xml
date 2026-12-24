@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="gesture_autocomplete_picker" title="GEBAREN"><scroll_list name="gesture_list"><scroll_list.columns name="name" label="Naam" /><scroll_list.columns name="trigger" label="Trigger" /></scroll_list><floater.string name="showing_count">[COUNT] van [TOTAL] getoond</floater.string></floater>

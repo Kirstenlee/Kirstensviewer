@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="notification" title="MELDINGENCONSOLE"><text_editor name="payload">Laden...</text_editor><combo_box name="response" label="Antwoord" /></floater>

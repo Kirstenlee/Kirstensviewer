@@ -33,9 +33,7 @@
 
 #include "llviewercontrol.h"
 
-#include "llgl.h"
-#include "llrender.h"
-#include "llglheaders.h"
+#include "DXRender.h"
 #include "llparcel.h"
 #include "llui.h"
 
@@ -50,7 +48,6 @@
 #include "llselectmgr.h"
 #include "llhudmanager.h"
 #include "llhudtext.h"
-#include "llrendersphere.h"
 #include "llviewerobjectlist.h"
 #include "lltoolselectrect.h"
 #include "llviewerwindow.h"
@@ -61,7 +58,6 @@
 #include "llviewerregion.h"
 #include "llpreviewtexture.h"
 #include "llresmgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "llviewershadermgr.h"
@@ -121,7 +117,7 @@ void LLToolSelectRect::handleRectangleSelection(S32 x, S32 y, MASK mask)
     S32 center_y = (top + bottom) / 2;
 
     // save drawing mode
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
 
     bool limit_select_distance = gSavedSettings.getBOOL("LimitSelectDistance");
@@ -186,7 +182,7 @@ void LLToolSelectRect::handleRectangleSelection(S32 x, S32 y, MASK mask)
             {
                 if (LLSpatialPartition* part = region->getSpatialPartition(i))
                 {
-                    part->cull(*LLViewerCamera::getInstance(), &potentials, true);
+                    part->cull(*LLViewerCamera::getInstance(), &potentials);
                 }
             }
         }
@@ -236,9 +232,9 @@ void LLToolSelectRect::handleRectangleSelection(S32 x, S32 y, MASK mask)
     }
 
     // restore drawing mode
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
 
     // restore camera
     LLViewerCamera::getInstance()->setFar(old_far_plane);
@@ -256,7 +252,7 @@ void LLWind::renderVectors()
 
     F32 region_width_meters = LLWorld::getInstance()->getRegionWidthInMeters();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.pushMatrix();
     LLVector3 origin_agent;
     origin_agent = gAgent.getPosAgentFromGlobal(mOriginGlobal);
@@ -270,11 +266,11 @@ void LLWind::renderVectors()
             gDX.pushMatrix();
             gDX.translatef((F32)i * region_width_meters/mSize, (F32)j * region_width_meters/mSize, 0.f);
             gDX.color3f(0.f, 1.f, 0.f);
-            gDX.begin(LLRender::POINTS);
+            gDX.begin(DXRender::POINTS);
                 gDX.vertex3f(0.f, 0.f, 0.f);
             gDX.end();
             gDX.color3f(1.f, 0.f, 0.f);
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
                 gDX.vertex3f(x * 0.1f, y * 0.1f, 0.f);
                 gDX.vertex3f(x, y, 0.f);
             gDX.end();
@@ -292,7 +288,7 @@ void LLViewerParcelMgr::renderRect(const LLVector3d &west_south_bottom_global,
                                    const LLVector3d &east_north_top_global )
 {
     DXUIDefault gls_ui;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXDepthTest gls_depth(true);
 
     LLVector3 west_south_bottom_agent = gAgent.getPosAgentFromGlobal(west_south_bottom_global);
@@ -324,7 +320,7 @@ void LLViewerParcelMgr::renderRect(const LLVector3d &west_south_bottom_global,
     gDX.color4fv(post_color.mV);
 
     // Cheat and give this the same pick-name as land
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
 
     dxLineWidth(LLVector3(west, north, nw_bottom), LLVector3(west, north, nw_top), 1.f, post_color);
     dxLineWidth(LLVector3(east, north, ne_bottom), LLVector3(east, north, ne_top), 1.f, post_color);
@@ -334,7 +330,7 @@ void LLViewerParcelMgr::renderRect(const LLVector3d &west_south_bottom_global,
     gDX.end();
 
     gDX.color4f(1.f, 1.f, 0.f, 0.2f);
-    gDX.begin(LLRender::TRIANGLE_STRIP);
+    gDX.begin(DXRender::TRIANGLE_STRIP);
     {
         gDX.vertex3f(west, north, nw_bottom);
         gDX.vertex3f(west, north, nw_top);
@@ -457,7 +453,7 @@ void LLViewerParcelMgr::renderHighlightSegments(const U8* segments, LLViewerRegi
     bool has_segments = false;
 
     DXUIDefault gls_ui;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXDepthTest gls_depth(true);
 
     gDX.color4f(1.f, 1.f, 0.f, 0.2f);
@@ -484,7 +480,7 @@ void LLViewerParcelMgr::renderHighlightSegments(const U8* segments, LLViewerRegi
                 if (!has_segments)
                 {
                     has_segments = true;
-                    gDX.begin(LLRender::TRIANGLES);
+                    gDX.begin(DXRender::TRIANGLES);
                 }
                 renderOneSegment(x1, y1, x2, y2, PARCEL_POST_HEIGHT, SOUTH_MASK, regionp);
             }
@@ -500,7 +496,7 @@ void LLViewerParcelMgr::renderHighlightSegments(const U8* segments, LLViewerRegi
                 if (!has_segments)
                 {
                     has_segments = true;
-                    gDX.begin(LLRender::TRIANGLES);
+                    gDX.begin(DXRender::TRIANGLES);
                 }
                 renderOneSegment(x1, y1, x2, y2, PARCEL_POST_HEIGHT, WEST_MASK, regionp);
             }
@@ -556,7 +552,7 @@ void LLViewerParcelMgr::renderCollisionSegments(U8* segments, bool use_pass, LLV
         gDX.getTexUnit(0)->bind(mBlockedImage);
     }
 
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
 
     for (y = 0; y < STRIDE; y++)
     {
@@ -752,15 +748,15 @@ void LLViewerObjectList::renderObjectBeacons()
     // Both draw calls below are real triangle geometry - no per-width GL
     // state to batch around.
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         // Additive-with-alpha (same technique the night-sky stars use) so the
         // pillar adds light instead of blending toward the background,
         // staying visible against a bright sky. Reset to plain alpha right
         // after so the depth-tested cube/arrow below aren't affected.
-        gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
 
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         for (std::vector<LLDebugBeacon>::iterator iter = mDebugBeacons.begin(); iter != mDebugBeacons.end(); ++iter)
         {
             const LLDebugBeacon &debug_beacon = *iter;
@@ -775,9 +771,9 @@ void LLViewerObjectList::renderObjectBeacons()
         }
         gDX.end();
 
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         for (std::vector<LLDebugBeacon>::iterator iter = mDebugBeacons.begin(); iter != mDebugBeacons.end(); ++iter)
         {
             const LLDebugBeacon &debug_beacon = *iter;
@@ -790,10 +786,10 @@ void LLViewerObjectList::renderObjectBeacons()
     }
 
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         DXDepthTest gls_depth(true);
 
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         for (std::vector<LLDebugBeacon>::iterator iter = mDebugBeacons.begin(); iter != mDebugBeacons.end(); ++iter)
         {
             const LLDebugBeacon &debug_beacon = *iter;
@@ -801,7 +797,7 @@ void LLViewerObjectList::renderObjectBeacons()
         }
         gDX.end();
 
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         for (std::vector<LLDebugBeacon>::iterator iter = mDebugBeacons.begin(); iter != mDebugBeacons.end(); ++iter)
         {
             const LLDebugBeacon &debug_beacon = *iter;
@@ -836,7 +832,7 @@ void LLSky::renderSunMoonBeacons(const LLVector3& pos_agent, const LLVector3& di
 {
     DXUIDefault gls_ui;
     gUIProgram.bind();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     LLVector3 pos_end;
     for (S32 i = 0; i < 3; ++i)
@@ -847,11 +843,11 @@ void LLSky::renderSunMoonBeacons(const LLVector3& pos_agent, const LLVector3& di
     // Reuses draw_beacon_pillar()'s billboard-beam technique; additive blend
     // so it stays visible against the bright sky it's usually pointing across.
     color.mV[3] *= 0.5f;
-    gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
+    gDX.begin(DXRender::TRIANGLES);
     draw_beacon_pillar(pos_agent, pos_end, (F32)DXPipeline::DebugBeaconLineWidth * 1.25f, color);
     gDX.end();
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
 }
 
@@ -866,17 +862,17 @@ struct ShaderProfileHelper
 {
     ShaderProfileHelper()
     {
-        LLHLSLShader::initProfile();
+        DXShaderProgram::initProfile();
     }
     ~ShaderProfileHelper()
     {
-        LLHLSLShader::finishProfile();
+        DXShaderProgram::finishProfile();
     }
 };
 
 // Holds `size` independent real textures for the memory-bandwidth benchmark below - real
-// LLImageDX objects uploaded via createGLTexture(), not bare generated GL texture names bound
-// via LLTexUnit::bindManual(), which is a documented no-op under DX_RENDER (see
+// DXImage objects uploaded via createGLTexture(), not bare generated GL texture names bound
+// via DXTexUnit::bindManual(), which is a documented no-op under DX_RENDER (see
 // dxdrawpoolwlsky.cpp's SMAA sample-map comment for the same limitation) - a benchmark that
 // silently never actually bound its stress-test textures would just measure however fast the
 // GPU can draw with whatever happened to already be bound, not real memory bandwidth.
@@ -893,7 +889,7 @@ public:
     {
         if (texUnit)
         {
-                texUnit->unbind(LLTexUnit::TT_TEXTURE);
+                texUnit->unbind(DXTexUnit::TT_TEXTURE);
         }
     }
 
@@ -902,8 +898,8 @@ public:
     // there isn't one yet at creation time) to force real cache misses during the timed loop.
     void create(U32 index, U32 res, const U8* pixels)
     {
-        LLPointer<LLImageDX> img = new LLImageDX(res, res, 4, false);
-        img->setFilteringOption(LLTexUnit::TFO_POINT);
+        LLPointer<DXImage> img = new DXImage(res, res, 4, false);
+        img->setFilteringOption(DXTexUnit::TFO_POINT);
         img->createGLTexture(0, pixels);
         images[index] = img;
     }
@@ -918,16 +914,16 @@ public:
     }
 
 private:
-    // capture which LLTexUnit we're going to use
-    LLTexUnit* texUnit;
+    // capture which DXTexUnit we're going to use
+    DXTexUnit* texUnit;
 
-    std::vector<LLPointer<LLImageDX>> images;
+    std::vector<LLPointer<DXImage>> images;
 };
 
 class ShaderBinder
 {
 public:
-    ShaderBinder(LLHLSLShader& shader) :
+    ShaderBinder(DXShaderProgram& shader) :
         mShader(shader)
     {
         mShader.bind();
@@ -938,11 +934,11 @@ public:
     }
 
 private:
-    LLHLSLShader& mShader;
+    DXShaderProgram& mShader;
 };
 
 
-F32 shader_timer_benchmark(std::vector<DXRenderTarget> & dest, TextureHolder & texHolder, U32 textures_count, LLVertexBuffer * buff, F32 &seconds)
+F32 shader_timer_benchmark(std::vector<DXRenderTarget> & dest, TextureHolder & texHolder, U32 textures_count, DXVertexBuffer * buff, F32 &seconds)
 {
     // run GPU timer benchmark
 
@@ -953,10 +949,7 @@ F32 shader_timer_benchmark(std::vector<DXRenderTarget> & dest, TextureHolder & t
         ShaderProfileHelper initProfile;
         dest[0].bindTarget();
         gBenchmarkProgram.bind();
-        // S24: LLHLSLShader::startProfile()/stopProfile() (the generic per-bind hook this was
-        // presumably meant to ride on) has zero callers anywhere in the engine - ShaderProfileHelper
-        // alone only resets/reads the stats, nothing actually places or reads the GPU query around
-        // this draw loop. Call it explicitly here instead of relying on that dead hook.
+        // S24: ShaderProfileHelper only resets and reads the stats, so place the GPU query around the draw loop here.
         gBenchmarkProgram.placeProfileQuery();
         for (S32 c = 0; c < samples; ++c)
         {
@@ -964,7 +957,7 @@ F32 shader_timer_benchmark(std::vector<DXRenderTarget> & dest, TextureHolder & t
             {
                 texHolder.bind(i);
                 buff->setBuffer();
-                buff->drawArrays(LLRender::TRIANGLES, 0, 3);
+                buff->drawArrays(DXRender::TRIANGLES, 0, 3);
             }
         }
         // force_read: this is a one-shot explicit benchmark, not a per-frame runtime overlay - an
@@ -998,8 +991,8 @@ F32 gpu_benchmark()
         gBenchmarkProgram.mName = "Benchmark Shader";
         gBenchmarkProgram.mFeatures.attachNothing = true;
         gBenchmarkProgram.mShaderFiles.clear();
-        gBenchmarkProgram.mShaderFiles.push_back(std::make_pair("interface/benchmarkV.glsl", GL_VERTEX_SHADER));
-        gBenchmarkProgram.mShaderFiles.push_back(std::make_pair("interface/benchmarkF.glsl", GL_FRAGMENT_SHADER));
+        gBenchmarkProgram.mShaderFiles.push_back(std::make_pair("interface/benchmarkV.hlsl", DXShaderStage::Vertex));
+        gBenchmarkProgram.mShaderFiles.push_back(std::make_pair("interface/benchmarkF.hlsl", DXShaderStage::Pixel));
         gBenchmarkProgram.mShaderLevel = 1;
         if (!gBenchmarkProgram.createShader())
         {
@@ -1069,7 +1062,7 @@ F32 gpu_benchmark()
     delete [] pixels;
 
     //make a dummy triangle to draw with
-    LLPointer<LLVertexBuffer> buff = new LLVertexBuffer(LLVertexBuffer::MAP_VERTEX);
+    LLPointer<DXVertexBuffer> buff = new DXVertexBuffer(DXVertexBuffer::MAP_VERTEX);
 
     if (!buff->allocateBuffer(3, 0))
     {
@@ -1082,7 +1075,7 @@ F32 gpu_benchmark()
 
     if (! buff->getVertexStrider(v))
     {
-        LL_WARNS("Benchmark") << "GL LLVertexBuffer::getVertexStrider() returned false, "
+        LL_WARNS("Benchmark") << "GL DXVertexBuffer::getVertexStrider() returned false, "
                    << "buff->getMappedData() is"
                    << (buff->getMappedData()? " not" : "")
                    << " NULL" << LL_ENDL;
@@ -1097,7 +1090,7 @@ F32 gpu_benchmark()
 
     buff->unmapBuffer();
 
-    LLHLSLShader::unbind();
+    DXShaderProgram::unbind();
 
     // run GPU timer benchmark twice
     F32 seconds = 0;

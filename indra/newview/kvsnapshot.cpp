@@ -27,7 +27,7 @@
 
 #include "kvsnapshot.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
 #include "llbutton.h"
@@ -35,7 +35,7 @@
 #include "llcombobox.h"
 #include "llfloatersnapshot.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llimage.h"
 #include "lllineeditor.h"
 #include "lllocalcliprect.h"
@@ -71,12 +71,12 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
 
     enum HitKind { H_DISP = 1, H_GUIDE, H_TOOL, H_TAB, H_PRESET, H_LOCK, H_SWITCH, H_LAYER, H_FILTER, H_SLIDER, H_FMT, H_STEP,
                    H_BRACKET, H_ACTION, H_EASE, H_DEST, H_CAPTURE, H_SAVEAS, H_LOCATION, H_LINK360 };
@@ -253,50 +253,53 @@ struct KVSnapshotView::Impl
     // ---- drawing pieces ----
     void card(const LLRect& rc, const std::string& title)
     {
-        LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.10f), false);
-        if (!title.empty()) { addText(text, title, bold, rc.mLeft + 10, rc.mTop - 8, colA, LLFontDX::LEFT, LLFontDX::TOP); }
+        DXFont* bold = DXFont::getFontSansSerifSmallBold();
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, kvpalette::veil(0.025f), true);
+        dx_rect_2d(rc, kvpalette::veil(0.10f), false);
+        if (!title.empty()) { addText(text, title, bold, rc.mLeft + 10, rc.mTop - 8, colA, DXFont::LEFT, DXFont::TOP); }
     }
     void chip(const LLRect& rc, const std::string& label, bool on, bool enabled, S32 kind, S32 a = 0, const LLColor4* tint = nullptr)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         const LLColor4 t = tint ? *tint : colA;
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, on ? withAlpha(t, hov ? 0.30f : 0.18f) : (hov ? withAlpha(t, 0.20f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.05f : 0.025f)), true);
-        dx_rect_2d(rc, on || hov ? withAlpha(t, 0.85f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, t, enabled, hov, false, on, false))
+        {
+            dx_rect_2d(rc, on ? withAlpha(t, hov ? 0.30f : 0.18f) : (hov ? withAlpha(t, 0.20f) : kvpalette::veil(enabled ? 0.05f : 0.025f)), true);
+            dx_rect_2d(rc, on || hov ? withAlpha(t, 0.85f) : kvpalette::veil(enabled ? 0.16f : 0.08f), false);
+        }
         addText(text, fitText(sm, label, rc.getWidth() - 6), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2,
-            enabled ? (on || hov ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            enabled ? (on || hov ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
         if (enabled) { addHit(rc, kind, a); }
     }
     void switchRow(const LLRect& rc, const std::string& label, const std::string& sub, bool on, bool enabled, S32 kind, S32 a)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         const S32 mid = (rc.mTop + rc.mBottom) / 2;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         drawSwitch(rc.mRight - 4, mid, on, kGlass, colA);
         if (sub.empty())
         {
-            addText(text, label, sm, rc.mLeft + 4, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, label, sm, rc.mLeft + 4, mid, kText, DXFont::LEFT, DXFont::VCENTER);
         }
         else
         {
-            addText(text, label, sm, rc.mLeft + 4, mid + lh / 2 + 1, enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-            addText(text, fitText(sm, sub, rc.getWidth() - 56), sm, rc.mLeft + 4, mid - lh / 2 - 1, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, label, sm, rc.mLeft + 4, mid + lh / 2 + 1, enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
+            addText(text, fitText(sm, sub, rc.getWidth() - 56), sm, rc.mLeft + 4, mid - lh / 2 - 1, kMute, DXFont::LEFT, DXFont::VCENTER);
         }
         if (enabled) { addHit(rc, kind, a); }
     }
     void sliderRow(const LLRect& rc, const std::string& label, const std::string& value, F32 t, S32 id, F32 lo, F32 hi, bool enabled)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-        addText(text, label, sm, rc.mLeft, rc.mTop - 1, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-        addText(text, value, sm, rc.mRight, rc.mTop - 1, enabled ? kText : kMute, LLFontDX::RIGHT, LLFontDX::TOP);
+        DXFont* sm = DXFont::getFontSansSerifSmall();
+        addText(text, label, sm, rc.mLeft, rc.mTop - 1, enabled ? kDim : kMute, DXFont::LEFT, DXFont::TOP);
+        addText(text, value, sm, rc.mRight, rc.mTop - 1, enabled ? kText : kMute, DXFont::RIGHT, DXFont::TOP);
         const S32 y = rc.mTop - lh - 9;
         const LLRect track(rc.mLeft, y + 2, rc.mRight, y - 2);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(track, LLColor4(1.f, 1.f, 1.f, 0.10f), true);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(track, kvpalette::veil(0.10f), true);
         const S32 kx = rc.mLeft + (S32)(std::clamp(t, 0.f, 1.f) * (F32)rc.getWidth());
         dx_rect_2d(LLRect(rc.mLeft, y + 2, kx, y - 2), withAlpha(colA, enabled ? 0.8f : 0.25f), true);
         fillCircle((F32)kx, (F32)y, 5.f, enabled ? kText : kMute, 12);
@@ -312,8 +315,8 @@ struct KVSnapshotView::Impl
     }
     void stepper(const LLRect& rc, const std::string& label, const std::string& value, S32 which)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-        addText(text, label, sm, rc.mLeft, (rc.mTop + rc.mBottom) / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        DXFont* sm = DXFont::getFontSansSerifSmall();
+        addText(text, label, sm, rc.mLeft, (rc.mTop + rc.mBottom) / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
         const S32 bw = 26;
         const S32 vw = 64;
         const LLRect plus(rc.mRight - bw, rc.mTop, rc.mRight, rc.mBottom);
@@ -323,32 +326,35 @@ struct KVSnapshotView::Impl
         hits.back().b = -1;
         chip(plus, "+", false, true, H_STEP, which, nullptr);
         hits.back().b = 1;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(val, LLColor4(1.f, 1.f, 1.f, 0.04f), true);
-        dx_rect_2d(val, LLColor4(1.f, 1.f, 1.f, 0.12f), false);
-        addText(text, value, LLFontDX::getFontSansSerifSmallBold(), (val.mLeft + val.mRight) / 2, (val.mTop + val.mBottom) / 2, kText, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(val, kvpalette::veil(0.04f), true);
+        dx_rect_2d(val, kvpalette::veil(0.12f), false);
+        addText(text, value, DXFont::getFontSansSerifSmallBold(), (val.mLeft + val.mRight) / 2, (val.mTop + val.mBottom) / 2, kText, DXFont::HCENTER, DXFont::VCENTER);
     }
     void select(const LLRect& rc, const std::string& value, bool enabled, S32 kind)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, enabled ? 0.05f : 0.025f), true);
-        dx_rect_2d(rc, hov ? withAlpha(colA, 0.8f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
-        addText(text, fitText(sm, value, rc.getWidth() - 26), sm, rc.mLeft + 8, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(text, "v", sm, rc.mRight - 10, (rc.mTop + rc.mBottom) / 2, enabled ? kDim : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(rc, kvpalette::veil(enabled ? 0.05f : 0.025f), true);
+        dx_rect_2d(rc, hov ? withAlpha(colA, 0.8f) : kvpalette::veil(enabled ? 0.16f : 0.08f), false);
+        addText(text, fitText(sm, value, rc.getWidth() - 26), sm, rc.mLeft + 8, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
+        addText(text, "v", sm, rc.mRight - 10, (rc.mTop + rc.mBottom) / 2, enabled ? kDim : kMute, DXFont::HCENTER, DXFont::VCENTER);
         if (enabled) { addHit(rc, kind); }
     }
     void button(const LLRect& rc, const std::string& title, const std::string& sub, bool enabled, S32 kind, S32 a = 0)
     {
-        LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-        LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+        DXFont* sm = DXFont::getFontSansSerifSmall();
+        DXFont* bold = DXFont::getFontSansSerifBold();
         const bool hov = enabled && over(rc);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        fillChamfer(rc, 10, mix(kGlass, colA, hov ? 0.30f : (enabled ? 0.16f : 0.05f)), mix(kGlass, colA, hov ? 0.20f : (enabled ? 0.08f : 0.02f)));
-        outlineChamfer(rc, 10, withAlpha(colA, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
-        addText(text, fitText(bold, title, rc.getWidth() - 36), bold, rc.mLeft + 18, (rc.mTop + rc.mBottom) / 2 + lh / 2 + 1, enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
-        addText(text, fitText(sm, sub, rc.getWidth() - 36), sm, rc.mLeft + 18, (rc.mTop + rc.mBottom) / 2 - lh / 2 - 2, enabled ? kDim : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        if (!kvui::plate(rc, colA, enabled, hov, false, false, false))
+        {
+            fillChamfer(rc, 10, mix(kGlass, colA, hov ? 0.30f : (enabled ? 0.16f : 0.05f)), mix(kGlass, colA, hov ? 0.20f : (enabled ? 0.08f : 0.02f)));
+            outlineChamfer(rc, 10, withAlpha(colA, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+        }
+        addText(text, fitText(bold, title, rc.getWidth() - 36), bold, rc.mLeft + 18, (rc.mTop + rc.mBottom) / 2 + lh / 2 + 1, enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
+        addText(text, fitText(sm, sub, rc.getWidth() - 36), sm, rc.mLeft + 18, (rc.mTop + rc.mBottom) / 2 - lh / 2 - 2, enabled ? kDim : kMute, DXFont::LEFT, DXFont::VCENTER);
         if (enabled) { addHit(rc, kind, a); }
     }
 
@@ -507,10 +513,10 @@ void KVSnapshotView::draw()
     fitFloater();
     m.compact = fl->getRect().getWidth() < kFullW || fl->getRect().getHeight() < kFullH;
 
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     themeColors(theme, m.colA, m.colB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     m.lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     m.W = rect.getWidth();
@@ -525,7 +531,7 @@ void KVSnapshotView::draw()
         else { m.pressControl(kDestButton[m.lastDest]); }
     }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, m.colA, m.colB);
     LLLocalClipRect clip(rect);
 
@@ -545,7 +551,7 @@ void KVSnapshotView::draw()
     // header: the S24 mark, the detail badge, DISP
     {
         const S32 h = m.headRow();
-        addText(m.text, "S24 " + kvtr("SNAPSHOT STUDIO"), bold, pad, top - h / 2, m.colA, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, kvui::headTitle("S24 " + kvtr("SNAPSHOT STUDIO")), bold, pad, top - h / 2, m.colA, DXFont::LEFT, DXFont::VCENTER);
         S32 right = m.W - pad;
         const std::string disp = std::string("DISP: ") + themeName(theme);
         const S32 dw = sm->getWidth(disp) + 18;
@@ -560,10 +566,10 @@ void KVSnapshotView::draw()
             const LLColor4 bc = up ? kWarn : kGood;
             const S32 bw = sm->getWidth(badge) + 18;
             const LLRect br(right - bw, top - 4, right, top - h + 4);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(br, withAlpha(bc, 0.12f), true);
             dx_rect_2d(br, withAlpha(bc, 0.55f), false);
-            addText(m.text, badge, sm, (br.mLeft + br.mRight) / 2, (br.mTop + br.mBottom) / 2, bc, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(m.text, badge, sm, (br.mLeft + br.mRight) / 2, (br.mTop + br.mBottom) / 2, bc, DXFont::HCENTER, DXFont::VCENTER);
         }
     }
 
@@ -620,7 +626,7 @@ void KVSnapshotView::draw()
         if (working)
         {
             const F32 t = (F32)std::fmod(nowSec() * 0.7, 1.0);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             const S32 pw = (S32)(cap.getWidth() * 0.25f);
             const S32 px = cap.mLeft + (S32)((cap.getWidth() - pw) * t);
             dx_rect_2d(LLRect(px, cap.mBottom + 3, px + pw, cap.mBottom), m.colA, true);
@@ -628,8 +634,8 @@ void KVSnapshotView::draw()
     }
     {
         const S32 h = m.footH();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, h, m.W, h, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, h, m.W, h, kvpalette::veil(0.10f));
         std::string line = kvtr("Ready");
         LLColor4 dot = kGood;
         auto flagged = [&](const char* name) { LLView* c = m.find<LLView>(name); return c && c->getVisible(); };
@@ -643,7 +649,7 @@ void KVSnapshotView::draw()
         }
         else { line = kvtr("Rendering the picture..."); dot = kWarn; }
         fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, dot);
-        addText(m.text, fitText(sm, line, m.W - pad * 2 - 20), sm, pad + 14, h / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(m.text, fitText(sm, line, m.W - pad * 2 - 20), sm, pad + 14, h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
     }
 
     // tool tips for the little tools
@@ -678,8 +684,8 @@ void KVSnapshotView::draw()
 // the left column: guide tools, the picture frame, the three read-out cards
 void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top, S32 width, S32 bottom)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 right = left + width;
 
     // tools row: guides, then the read-out switches, refresh and the 360 link
@@ -689,7 +695,7 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
         // [S24] the chips run on to further rows, so none is ever left out
         const S32 h = lh + 10;
         S32 x = left;
-        addText(text, kvtr("GUIDES"), sm, x, y - h / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, kvtr("GUIDES"), sm, x, y - h / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
         x += sm->getWidth(kvtr("GUIDES")) + 8;
         auto flow = [&](const std::string& label, bool on, S32 kind, S32 a)
         {
@@ -718,7 +724,7 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
     {
         const S32 h = lh + 10;
         S32 x = left;
-        addText(text, kvtr("GUIDES"), sm, x, y - h / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(text, kvtr("GUIDES"), sm, x, y - h / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
         x += sm->getWidth(kvtr("GUIDES")) + 8;
         for (S32 i = 0; i < kGuideCount; ++i)
         {
@@ -745,9 +751,9 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
     const S32 info_h = 108;
     const S32 frame_h = std::max(compact ? 60 : 120, (y - bottom) - info_h - 8);
     const LLRect frame(left, y, right, y - frame_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(frame, LLColor4(0.f, 0.f, 0.f, 1.f), true);
-    dx_rect_2d(frame, LLColor4(1.f, 1.f, 1.f, 0.14f), false);
+    dx_rect_2d(frame, kvpalette::veil(0.14f), false);
     if (LLFloater* fl = floater())
     {
         if (LLUICtrl* ph = fl->findChild<LLUICtrl>("thumbnail_placeholder"))
@@ -761,7 +767,7 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
     }
     if (!pv || !pv->getThumbnailImage())
     {
-        addText(text, kvtr("Rendering the picture..."), sm, (frame.mLeft + frame.mRight) / 2, (frame.mTop + frame.mBottom) / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(text, kvtr("Rendering the picture..."), sm, (frame.mLeft + frame.mRight) / 2, (frame.mTop + frame.mBottom) / 2, LLColor4(0.37f, 0.42f, 0.49f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
     }
     y -= frame_h + 8;
 
@@ -777,7 +783,7 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
     card(c1, kvtr("HISTOGRAM"));
     {
         const LLRect hr(c1.mLeft + 10, c1.mTop - 10 - lh - 6, c1.mRight - 10, c1.mBottom + 10);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(hr, LLColor4(0.f, 0.f, 0.f, 0.35f), true);
         if (stats.valid)
         {
@@ -796,7 +802,7 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
                 }
             }
             // [S24] compact: the card is too narrow for this beside its title, so it goes inside the graph
-            addText(text, kvtrf("clipped [PERCENT]", { { "[PERCENT]", llformat("%.1f%%", stats.clipPercent) } }), sm, compact ? hr.mRight - 4 : c1.mRight - 10, compact ? hr.mTop - 2 : c1.mTop - 8, stats.clipPercent > 1.f ? kBad : kMute, LLFontDX::RIGHT, LLFontDX::TOP);
+            addText(text, kvtrf("clipped [PERCENT]", { { "[PERCENT]", llformat("%.1f%%", stats.clipPercent) } }), sm, compact ? hr.mRight - 4 : c1.mRight - 10, compact ? hr.mTop - 2 : c1.mTop - 8, stats.clipPercent > 1.f ? kBad : kMute, DXFont::RIGHT, DXFont::TOP);
         }
     }
 
@@ -821,8 +827,8 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
         S32 ry = c2.mTop - 10 - lh - 6;
         for (const Row& row : rows)
         {
-            addText(text, row.k, sm, c2.mLeft + 10, ry, kMute, LLFontDX::LEFT, LLFontDX::TOP);
-            addText(text, row.v, sm, c2.mRight - 10, ry, kText, LLFontDX::RIGHT, LLFontDX::TOP);
+            addText(text, row.k, sm, c2.mLeft + 10, ry, kMute, DXFont::LEFT, DXFont::TOP);
+            addText(text, row.v, sm, c2.mRight - 10, ry, kText, DXFont::RIGHT, DXFont::TOP);
             ry -= lh + 4;
         }
     }
@@ -843,8 +849,8 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
         S32 ry = c3.mTop - 10 - lh - 6;
         for (const Row& row : rows)
         {
-            addText(text, row.k, sm, c3.mLeft + 10, ry, kMute, LLFontDX::LEFT, LLFontDX::TOP);
-            addText(text, fitText(sm, row.v, c3.getWidth() - 80), sm, c3.mRight - 10, ry, row.c, LLFontDX::RIGHT, LLFontDX::TOP);
+            addText(text, row.k, sm, c3.mLeft + 10, ry, kMute, DXFont::LEFT, DXFont::TOP);
+            addText(text, fitText(sm, row.v, c3.getWidth() - 80), sm, c3.mRight - 10, ry, row.c, DXFont::RIGHT, DXFont::TOP);
             ry -= lh + 4;
         }
     }
@@ -853,7 +859,7 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
 // the right column: the tabs, the pane, the destination
 void KVSnapshotView::Impl::drawRight(S32 left, S32 top, S32 width, S32 bottom)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     S32 y = top;
     // tabs
     {
@@ -884,7 +890,7 @@ void KVSnapshotView::Impl::drawRight(S32 left, S32 top, S32 width, S32 bottom)
 
 void KVSnapshotView::Impl::drawPane(const LLRect& pane)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const F32 sc = std::clamp((F32)pane.getHeight() / 392.f, 0.88f, 1.08f);
     auto u = [sc](S32 v) { return (S32)std::lround((F32)v * sc); };
     const S32 rowH = u(lh + 12);
@@ -904,7 +910,7 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
     S32 y = pane.mTop - 8;
     if (tab == 0)
     {
-        addText(text, kvtr("SIZE"), LLFontDX::getFontSansSerifSmallBold(), left, y, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("SIZE"), DXFont::getFontSansSerifSmallBold(), left, y, colA, DXFont::LEFT, DXFont::TOP);
         y -= u(lh + 8);
         // presets, two rows of three
         const S32 gap = 5;
@@ -915,11 +921,11 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
             const S32 col = i % 3, row = i / 3;
             const LLRect pr(left + col * (pw + gap), y - row * (ph + gap), left + col * (pw + gap) + pw, y - row * (ph + gap) - ph);
             const bool hov = over(pr);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(pr, hov ? withAlpha(colA, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.04f), true);
-            dx_rect_2d(pr, hov ? withAlpha(colA, 0.8f) : LLColor4(1.f, 1.f, 1.f, 0.14f), false);
-            addText(text, fitText(LLFontDX::getFontSansSerifSmallBold(), kvtr(kPresetLabel[i]), pw - 4), LLFontDX::getFontSansSerifSmallBold(), (pr.mLeft + pr.mRight) / 2, (pr.mTop + pr.mBottom) / 2 + lh / 2 + 2, hov ? kText : kDim, LLFontDX::HCENTER, LLFontDX::VCENTER);
-            addText(text, fitText(sm, kvtr(kPresetSub[i]), pw - 4), sm, (pr.mLeft + pr.mRight) / 2, (pr.mTop + pr.mBottom) / 2 - lh / 2 - 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(pr, hov ? withAlpha(colA, 0.18f) : kvpalette::veil(0.04f), true);
+            dx_rect_2d(pr, hov ? withAlpha(colA, 0.8f) : kvpalette::veil(0.14f), false);
+            addText(text, fitText(DXFont::getFontSansSerifSmallBold(), kvtr(kPresetLabel[i]), pw - 4), DXFont::getFontSansSerifSmallBold(), (pr.mLeft + pr.mRight) / 2, (pr.mTop + pr.mBottom) / 2 + lh / 2 + 2, hov ? kText : kDim, DXFont::HCENTER, DXFont::VCENTER);
+            addText(text, fitText(sm, kvtr(kPresetSub[i]), pw - 4), sm, (pr.mLeft + pr.mRight) / 2, (pr.mTop + pr.mBottom) / 2 - lh / 2 - 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
             addHit(pr, H_PRESET, i);
         }
         y -= (ph + gap) * 2 + u(8);
@@ -933,16 +939,16 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
             LLLineEditor* he = find<LLLineEditor>("kv_h");
             const S32 fh = u(lh + 12);
             const S32 label_w = std::clamp((S32)sm->getWidth(kvtr("Width")) + 8, 44, 80);
-            addText(text, fitText(sm, kvtr("Width"), label_w - 2), sm, left, y - fh / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(sm, kvtr("Width"), label_w - 2), sm, left, y - fh / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
             const LLRect wr(left + label_w, y, left + label_w + 74, y - fh);
-            addText(text, "x", sm, wr.mRight + 8, y - fh / 2, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(text, "x", sm, wr.mRight + 8, y - fh / 2, kMute, DXFont::HCENTER, DXFont::VCENTER);
             const LLRect hr(wr.mRight + 18, y, wr.mRight + 18 + 74, y - fh);
-            addText(text, fitText(sm, kvtr("Height"), right - hr.mRight - 8), sm, hr.mRight + 8, y - fh / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(sm, kvtr("Height"), right - hr.mRight - 8), sm, hr.mRight + 8, y - fh / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
             for (const LLRect& rc : { wr, hr })
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-                dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(rc, kvpalette::veil(0.05f), true);
+                dx_rect_2d(rc, kvpalette::veil(0.16f), false);
             }
             place(we, LLRect(wr.mLeft + 1, wr.mTop - 1, wr.mRight - 1, wr.mBottom + 1));
             place(he, LLRect(hr.mLeft + 1, hr.mTop - 1, hr.mRight - 1, hr.mBottom + 1));
@@ -978,7 +984,7 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
             const bool depth = layers && layers->getValue().asString() == "depth";
             const bool enabled = layers && layers->getEnabled();
             const S32 h = rowH;
-            addText(text, kvtr("Layer"), sm, left + 4, y - h / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, kvtr("Layer"), sm, left + 4, y - h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
             const S32 sw = 84;
             chip(LLRect(right - sw * 2, y, right - sw, y - h), kvtr("COLOUR"), !depth, enabled, H_LAYER, 0);
             chip(LLRect(right - sw, y, right, y - h), kvtr("DEPTH"), depth, enabled, H_LAYER, 1);
@@ -986,7 +992,7 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
     }
     else if (tab == 1)
     {
-        addText(text, kvtr("FILTER"), LLFontDX::getFontSansSerifSmallBold(), left, y, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("FILTER"), DXFont::getFontSansSerifSmallBold(), left, y, colA, DXFont::LEFT, DXFont::TOP);
         y -= u(lh + 8);
         LLComboBox* filters = find<LLComboBox>("filters_combobox");
         if (filters) { filters->setVisible(true); }
@@ -995,12 +1001,12 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
         select(fr, filters ? filters->getSimple() : kvtr("No Filter"), filters != nullptr, H_FILTER);
         if (filters) { place(filters, LLRect(fr.mLeft, fr.mBottom + 1, fr.mLeft + 1, fr.mBottom)); }
         y -= fh + u(22);
-        addText(text, kvtr("EXPOSURE"), LLFontDX::getFontSansSerifSmallBold(), left, y, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("EXPOSURE"), DXFont::getFontSansSerifSmallBold(), left, y, colA, DXFont::LEFT, DXFont::TOP);
         y -= u(lh + 8);
         const F32 ex = gSavedSettings.getF32("RenderExposure");
         sliderRow(LLRect(left, y, right, y - 34), kvtr("Exposure"), llformat("%.2f", ex), ex / 8.f, S_EXPOSURE, 0.f, 8.f, true);
         y -= u(50);
-        addText(text, kvtr("GUIDES"), LLFontDX::getFontSansSerifSmallBold(), left, y, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("GUIDES"), DXFont::getFontSansSerifSmallBold(), left, y, colA, DXFont::LEFT, DXFont::TOP);
         y -= u(lh + 8);
         const F32 gop = gSavedSettings.getF32("SnapshotGuideOpacity");
         sliderRow(LLRect(left, y, right, y - 34), kvtr("Opacity"), llformat("%.0f%%", gop * 100.f), gop, S_GUIDEOPACITY, 0.f, 1.f, true);
@@ -1009,7 +1015,7 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
     }
     else if (tab == 2)
     {
-        addText(text, kvtr("FORMAT"), LLFontDX::getFontSansSerifSmallBold(), left, y, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("FORMAT"), DXFont::getFontSansSerifSmallBold(), left, y, colA, DXFont::LEFT, DXFont::TOP);
         y -= u(lh + 8);
         LLComboBox* fmt = find<LLComboBox>("local_format_combo");
         const S32 fmt_index = gSavedSettings.getS32("SnapshotFormat");
@@ -1029,17 +1035,17 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
         y -= u(46);
         if (!local)
         {
-            addText(text, fitText(sm, kvtr("Format is fixed for this destination."), right - left), sm, left, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+            addText(text, fitText(sm, kvtr("Format is fixed for this destination."), right - left), sm, left, y, kMute, DXFont::LEFT, DXFont::TOP);
         }
         else if (!qe)
         {
-            addText(text, fitText(sm, kvtr("Quality applies to JPEG."), right - left), sm, left, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+            addText(text, fitText(sm, kvtr("Quality applies to JPEG."), right - left), sm, left, y, kMute, DXFont::LEFT, DXFont::TOP);
         }
     }
     else
     {
         // burst
-        addText(text, kvtr("BURST"), LLFontDX::getFontSansSerifSmallBold(), left, y, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("BURST"), DXFont::getFontSansSerifSmallBold(), left, y, colA, DXFont::LEFT, DXFont::TOP);
         y -= u(lh + 8);
         const S32 sh = u(lh + 12);
         stepper(LLRect(left, y, right, y - sh), kvtr("Shots"), llformat("%d", gSavedSettings.getS32("SnapshotBurstCount")), 0);
@@ -1056,7 +1062,7 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
             y -= sh + u(22);
         }
         // camera sweep
-        addText(text, kvtr("CAMERA SWEEP"), LLFontDX::getFontSansSerifSmallBold(), left, y, colA, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("CAMERA SWEEP"), DXFont::getFontSansSerifSmallBold(), left, y, colA, DXFont::LEFT, DXFont::TOP);
         y -= u(lh + 8);
         const S32 half = (right - left - 4) / 2;
         chip(LLRect(left, y, left + half, y - sh), kvtr("SET A"), false, true, H_ACTION, 1);
@@ -1064,7 +1070,7 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
         y -= sh + u(8);
         if (LLTextBox* st = find<LLTextBox>("interp_status"))
         {
-            addText(text, st->getText(), sm, left, y, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+            addText(text, st->getText(), sm, left, y, kDim, DXFont::LEFT, DXFont::TOP);
         }
         y -= lh + u(10);
         stepper(LLRect(left, y, right, y - sh), kvtr("Frames"), llformat("%d", gSavedSettings.getS32("SnapshotInterpSteps")), 3);
@@ -1086,7 +1092,7 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
 
 void KVSnapshotView::Impl::drawDestination(const LLRect& cardRect)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     card(cardRect, kvtr("DESTINATION"));
     const S32 dest = std::max(0, currentDest());
     const S32 left = cardRect.mLeft + 10;
@@ -1121,8 +1127,8 @@ void KVSnapshotView::Impl::drawDestination(const LLRect& cardRect)
     const S32 fh = lh + 10;
     if (dest == 0)
     {
-        addText(text, kvtr("Saves to"), sm, left, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
-        addText(text, fitText(sm, LLViewerWindow::getLastSnapshotDir().empty() ? kvtr("your Pictures folder, you choose with Save As") : LLViewerWindow::getLastSnapshotDir(), right - left), sm, left, y - lh - 3, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("Saves to"), sm, left, y, kMute, DXFont::LEFT, DXFont::TOP);
+        addText(text, fitText(sm, LLViewerWindow::getLastSnapshotDir().empty() ? kvtr("your Pictures folder, you choose with Save As") : LLViewerWindow::getLastSnapshotDir(), right - left), sm, left, y - lh - 3, kDim, DXFont::LEFT, DXFont::TOP);
     }
     else if (dest == 1)
     {
@@ -1131,19 +1137,19 @@ void KVSnapshotView::Impl::drawDestination(const LLRect& cardRect)
             for (const std::string& line : wrapUtf8(sm, hint->getText(), right - left))
             {
                 if (y - lh < cardRect.mBottom) { break; }
-                addText(text, line, sm, left, y, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+                addText(text, line, sm, left, y, kDim, DXFont::LEFT, DXFont::TOP);
                 y -= lh + 1;
             }
         }
     }
     else if (dest == 2)
     {
-        addText(text, kvtr("Caption"), sm, left, y, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(text, kvtr("Caption"), sm, left, y, kMute, DXFont::LEFT, DXFont::TOP);
         y -= lh + 4;
         const LLRect cr(left, y, right, y - fh * 2 - 4);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(cr, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(cr, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(cr, kvpalette::veil(0.05f), true);
+        dx_rect_2d(cr, kvpalette::veil(0.16f), false);
         place(inActive<LLView>("caption"), LLRect(cr.mLeft + 1, cr.mTop - 1, cr.mRight - 1, cr.mBottom + 1));
         y -= fh * 2 + 12;
         LLUICtrl* loc = inActive<LLUICtrl>("add_location_cb");
@@ -1157,18 +1163,18 @@ void KVSnapshotView::Impl::drawDestination(const LLRect& cardRect)
         const F fields[3] = { { kvtr("To", "e-mail"), "to_form" }, { kvtr("Your name"), "name_form" }, { kvtr("Subject", "e-mail"), "subject_form" } };
         for (const F& f : fields)
         {
-            addText(text, fitText(sm, f.label, 68), sm, left, y - fh / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(text, fitText(sm, f.label, 68), sm, left, y - fh / 2, kMute, DXFont::LEFT, DXFont::VCENTER);
             const LLRect fr(left + 70, y, right, y - fh);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(fr, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-            dx_rect_2d(fr, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(fr, kvpalette::veil(0.05f), true);
+            dx_rect_2d(fr, kvpalette::veil(0.16f), false);
             place(inActive<LLView>(f.ctrl), LLRect(fr.mLeft + 1, fr.mTop - 1, fr.mRight - 1, fr.mBottom + 1));
             y -= fh + 3;
         }
         const LLRect mr(left, y, right, cardRect.mBottom + 8);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(mr, LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-        dx_rect_2d(mr, LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_rect_2d(mr, kvpalette::veil(0.05f), true);
+        dx_rect_2d(mr, kvpalette::veil(0.16f), false);
         place(inActive<LLView>("msg_form"), LLRect(mr.mLeft + 1, mr.mTop - 1, mr.mRight - 1, mr.mBottom + 1));
     }
 }
@@ -1183,7 +1189,7 @@ void KVSnapshotView::drawOverlay()
     LLFloaterSnapshot* fl = m.floater();
     LLSnapshotLivePreview* pv = m.preview();
     if (!fl || !pv || !pv->getThumbnailImage() || !pv->getSnapshotUpToDate()) { return; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
 
     const LLRect& ph = m.imageRect;
     const S32 tw = pv->getThumbnailWidth();
@@ -1196,7 +1202,7 @@ void KVSnapshotView::drawOverlay()
     // clipped areas: a red check over the blocks that are blown out
     if (m.showClip && m.stats.valid)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         const LLColor4 red(1.f, 0.42f, 0.506f, 0.32f);
         for (S32 by = 0; by < kBlocksY; ++by)
         {
@@ -1236,7 +1242,7 @@ void KVSnapshotView::drawOverlay()
     LLImageDataSharedLock lock(raw);
     const U8* d = raw->getData();
     const S32 comps = raw->getComponents();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(lx - 1, ly + box + 1, lx + box + 1, ly - 1), LLColor4(0.f, 0.f, 0.f, 1.f), true);
     U8 centre[3] = { 0, 0, 0 };
     for (S32 j = 0; j < N; ++j)
@@ -1257,7 +1263,7 @@ void KVSnapshotView::drawOverlay()
     const std::string info = llformat("%d, %d   #%02X%02X%02X   %d %d %d", px, py, centre[0], centre[1], centre[2], centre[0], centre[1], centre[2]);
     dx_rect_2d(LLRect(lx - 1, ly - 1, lx + box + 1, ly - 1 - (m.lh + 6)), LLColor4(0.f, 0.f, 0.f, 0.85f), true);
     TextList text;
-    addText(text, info, sm, lx + 4, ly - 4 - m.lh / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(text, info, sm, lx + 4, ly - 4 - m.lh / 2, LLColor4(0.91f, 0.93f, 0.97f, 1.f), DXFont::LEFT, DXFont::VCENTER);
     flushText(text);
 }
 
@@ -1271,7 +1277,7 @@ void KVSnapshotView::Impl::press(const Hit& h)
     switch (h.kind)
     {
     case H_DISP:
-        gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount);
+        kvui::nextWindowTheme(&v);
         break;
     case H_GUIDE:
     {

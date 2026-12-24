@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="inspect_group"><button name="view_profile_btn" label="Zie profiel" /><button name="leave_btn" label="Verlaten" /><button name="join_btn" label="Meedoen" /><string name="PrivateGroup">Privégroep</string><string name="FreeToJoin">Gratis lid worden</string><string name="CostToJoin">L$[AMOUNT] om lid te worden</string><string name="YouAreMember">Je bent lid</string><text name="group_subtitle">123 leden</text><text name="group_details">
+Een groep mensen met de taak een kamer met een eland te maken.
+Vrees de eland!  Vrees hem!  En de mangoeste ook!
+</text><text name="group_cost">L$123 om lid te worden</text></floater>

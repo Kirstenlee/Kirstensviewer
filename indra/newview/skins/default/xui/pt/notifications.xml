@@ -525,7 +525,6 @@ Tem certeza de que quer prosseguir?
 Nota: Este procedimento limpa o cache.</notification>
 	<notification name="ChangeConnectionPort">Reinicie o [APP_NAME] para ativar a reconfiguração da porta.</notification>
 	<notification name="ChangeDeferredDebugSetting">Essa alteração nas configurações de depuração será aplicada depois que você reiniciar o [APP_NAME].</notification>
-	<notification name="ChangeSkin">Reinicie o [APP_NAME] para ativar a pele nova.</notification>
 	<notification name="ChangeLanguage">Reinicie o [APP_NAME] para exibir o idioma selecionado.</notification>
 	<notification name="GoToAuctionPage">
 		Ir para a página do [SECOND_LIFE] para ver os detalhes do leilão ou fazer um lance?
@@ -3154,10 +3153,9 @@ Nada foi retomado: agora há outro lote selecionado.
 '[LIST_NAME]' contém [MAP_SIZE] entradas.
 
 Tem certeza de que deseja excluir esta lista?
-<form name="form"><button name="DeleteList" text="Excluir" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="SaveUIHueProfileAs" label="Salvar perfil de matiz da interface">Salvar os controles atuais de matiz da interface como um perfil de cores:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameGesture" label="Renomear gesto">Novo nome do gesto:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameLandmark" label="Renomear marco">Escolha um novo nome para [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameItem" label="Renomear item selecionado">
 Escolha um novo nome para:
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="LoginCantRemoveCurUsername">Para esquecer o usuário conectado, você precisa sair.<usetemplate name="okcancelbuttons" notext="Cancelar" yestext="Confirmar e sair" /></notification><notification name="LoginPacketNeverReceivedNoTP">
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /><button name="DeleteList" text="Excluir" /></form></notification><notification name="LoginCantRemoveCurUsername">Para esquecer o usuário conectado, você precisa sair.<usetemplate name="okcancelbuttons" notext="Cancelar" yestext="Confirmar e sair" /></notification><notification name="LoginPacketNeverReceivedNoTP">
 Estamos com dificuldade para conectar. Pode haver um problema com a sua conexão com a internet ou com o [SECOND_LIFE_GRID].
 
 Você pode verificar a sua conexão com a internet e tentar novamente em alguns minutos, ou clicar em Ajuda para ver o [SUPPORT_SITE].
@@ -3409,4 +3407,7 @@ Seu destino foi definido na tela de login:
 Clique em Entrar quando quiser.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-</notifications>
+<notification name="RenameGesture" label="Renomear gesto">Novo nome do gesto:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameLandmark" label="Renomear marco">Escolha um novo nome para [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameItem" label="Renomear item selecionado">
+Escolha um novo nome para:
+[NAME]
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification></notifications>

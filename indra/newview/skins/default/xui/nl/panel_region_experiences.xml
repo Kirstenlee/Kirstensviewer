@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="Experiences" label="Ervaringen"><panel.string name="estate_caption">Wijzigingen op dit tabblad gelden voor alle regio's van het landgoed.</panel.string><panel.string name="trusted_estate_text">
+Elke ervaring kan een sleutelervaring zijn.
+
+Sleutelervaringen hebben recht om op dit landgoed te draaien.
+
+Als het landgoed bovendien geen openbare toegang toestaat, mogen inwoners die aan een sleutelervaring deelnemen het landgoed betreden en blijven zolang ze in een sleutelervaring zijn.
+</panel.string><panel.string name="allowed_estate_text">
+Alleen ervaringen met bereik Land kunnen worden toegestaan.
+
+Toegestane ervaringen hebben recht om op dit landgoed te draaien.
+</panel.string><panel.string name="blocked_estate_text">
+Alleen ervaringen met bereik Grid kunnen worden geblokkeerd.
+
+Geblokkeerde ervaringen mogen niet op dit landgoed draaien.
+</panel.string><panel.string name="allowed_parcel_text">
+Alleen ervaringen met bereik Land kunnen worden toegestaan.
+
+Toegestane ervaringen hebben recht om op dit perceel te draaien als ze niet door het landgoed zijn geblokkeerd.
+</panel.string><panel.string name="blocked_parcel_text">
+Elke ervaring van inwoners kan worden geblokkeerd.
+
+Geblokkeerde ervaringen mogen niet op dit perceel draaien.
+</panel.string></panel>

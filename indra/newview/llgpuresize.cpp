@@ -26,11 +26,11 @@
 
 #include "llgpuresize.h"
 
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "DXRenderTarget.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llviewershadermgr.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 // Structure mirrors LLPipeline::generateGlow()'s two-pass ping-pong
 // (pipeline.cpp) - the established cross-backend shape for running a
@@ -60,7 +60,7 @@ bool LLGPUResize::resize(DXRenderTarget* src, DXRenderTarget* dst)
     // (srcH -> dstH) from this into dst. One-shot allocation per call -
     // this is not a hot path (snapshot capture, at most a handful of times
     // per session), matching DXReadback's own "simplicity over pooling"
-    // precedent (dxrender/resources/DXReadback.h's header comment).
+    // precedent (dxrender/textures/DXReadback.h's header comment).
     DXRenderTarget mid;
     if (!mid.allocate(dstW, srcH, DXGI_FORMAT_R8G8B8A8_UNORM, false))
     {
@@ -74,20 +74,20 @@ bool LLGPUResize::resize(DXRenderTarget* src, DXRenderTarget* dst)
     // resizeBicubic.hlsl's comment for why this must be the SOURCE of the
     // pass being run, not a fixed src/dst ratio.
     mid.bindTarget(false);
-    gResizeBicubicProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, false, LLTexUnit::TFO_POINT);
-    gResizeBicubicProgram.uniform2f(LLShaderMgr::GLOW_DELTA, 1.f / (F32)srcW, 0.f);
+    gResizeBicubicProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, false, DXTexUnit::TFO_POINT);
+    gResizeBicubicProgram.uniform2f(DXShaderLibrary::GLOW_DELTA, 1.f / (F32)srcW, 0.f);
     gPipeline.mScreenTriangleVB->setBuffer();
-    gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
     mid.flush();
 
     // Pass 2: vertical. Reads mid (height srcH), writes dst (height dstH).
     // glowDelta = 1 texel's UV step along Y in MID (this pass's actual
     // source), not src or dst.
     dst->bindTarget(false);
-    gResizeBicubicProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, &mid, false, LLTexUnit::TFO_POINT);
-    gResizeBicubicProgram.uniform2f(LLShaderMgr::GLOW_DELTA, 0.f, 1.f / (F32)srcH);
+    gResizeBicubicProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, &mid, false, DXTexUnit::TFO_POINT);
+    gResizeBicubicProgram.uniform2f(DXShaderLibrary::GLOW_DELTA, 0.f, 1.f / (F32)srcH);
     gPipeline.mScreenTriangleVB->setBuffer();
-    gPipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    gPipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
     dst->flush();
 
     gResizeBicubicProgram.unbind();

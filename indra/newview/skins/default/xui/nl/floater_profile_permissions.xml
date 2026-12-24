@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="profile_permissions"><button name="perms_btn_ok" label="OK" /><button name="perms_btn_cancel" label="Annuleer" /><text name="perm_description" value="Agent toestaan om:" /><check_box name="online_check" label="Te zien wanneer ik online ben" /><check_box name="map_check" label="Mij op de wereldkaart te vinden" /><check_box name="objects_check" label="Mijn objecten op mijn land: wijzig/wis/neem" /></floater>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="preview_sound"><button name="Sound play btn" label="Inworld afspelen" label_selected="Inworld afspelen" tool_tip="Speel dit geluid af zodat anderen het kunnen horen" /><button name="Sound audition btn" label="Lokaal afspelen" label_selected="Lokaal afspelen" tool_tip="Speel dit geluid af zodat alleen jij het kunt horen" /><text name="desc txt">Beschrijving:</text><floater.string name="Title">Geluid: [NAME]</floater.string></floater>

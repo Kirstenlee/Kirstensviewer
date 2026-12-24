@@ -457,11 +457,7 @@ void krlv_register_viewer_control_commands(KRlvHandler& handler)
         });
 
     // The environment editors preview and apply live, so they close while locked
-    handler.registerFloaterGate("setenv", "env_fixed_environmentent_sky");
-    handler.registerFloaterGate("setenv", "env_fixed_environmentent_water");
-    handler.registerFloaterGate("setenv", "env_edit_extdaycycle");
-    handler.registerFloaterGate("setenv", "env_adjust_snapshot");
-    handler.registerFloaterGate("setenv", "my_environments");
+    handler.registerFloaterGate("setenv", "kv_environment");
 
     // "@setdebug_<setting>:<value>=force" - setting name is glued onto
     // the prefix (no ":option" separator), so it's recovered from

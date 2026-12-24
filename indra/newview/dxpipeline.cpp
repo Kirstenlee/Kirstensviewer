@@ -22,6 +22,31 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from pipeline.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2005&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 // S24: must stay first - precompiled-header convention.
@@ -36,7 +61,6 @@
 #include "dxdrawpoolbump.h" // gBumpImageList - createDXBuffers()/releaseDXBuffers()
 #include "dxdrawpoolpbropaque.h"
 #include "dxdrawpoolwater.h" // LLDrawPoolWater - doWaterExclusionMask()'s pushWaterPlanes() calls
-#include "pipeline.h"
 
 // D3D11 wrapper layer
 #include "DXContext.h" // gDXContext - renderDoF()
@@ -47,11 +71,11 @@
 #include "SMAAAreaTex.h" // areaTexBytes/AREATEX_WIDTH/AREATEX_HEIGHT - createDXBuffers()
 #include "SMAASearchTex.h" // searchTexBytes/SEARCHTEX_WIDTH/SEARCHTEX_HEIGHT - createDXBuffers()
 
-// Core llrender types
+// Core dxrender types
 #include "lldrawable.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 #include "llspatialpartition.h"
-#include "llvertexbuffer.h"
+#include "DXVertexBuffer.h"
 #include "llviewershadermgr.h"
 
 // Viewer/application headers
@@ -69,7 +93,7 @@
 #include "llfloaterreg.h" // LLFloaterReg::instanceVisible("beacons") - postSort()
 #include "llfloatertelehub.h" // LLFloaterTelehub - postSort()'s telehub beacon draw
 #include "llfloatertools.h"
-#include "llfontvertexbuffer.h" // LLFontVertexBuffer/LLFontWidthBuffer - refreshCachedSettings()/init()
+#include "DXFontVertexBuffer.h" // DXFontVertexBuffer/DXFontWidthBuffer - refreshCachedSettings()/init()
 #include "llhudnametag.h" // LLHUDNameTag::shiftAll() - shiftObjects()
 #include "llhudtext.h" // LLHUDText::shiftAll() - shiftObjects()
 #include "llimagepng.h" // LLImagePNG - createDXBuffers()'s SMAA sample-map load
@@ -83,7 +107,7 @@
 #include "llsky.h" // gSky - legacy env-map fallback in bindDeferredShader()/unbindDeferredShader()
 #include "lltoolmgr.h"
 #include "lltracker.h" // LLTracker::render3D() - render_hud_elements()
-#include "llui.h" // LLUIImage::enableDisplayListsCollection() - refreshCachedSettings()/init()
+#include "llui.h"
 #include "llviewercamera.h"
 #include "llviewercontrol.h"
 #include "llviewerdisplay.h" // gDepthDirty - shiftObjects()
@@ -245,7 +269,7 @@ const F32 ALPHA_BLEND_CUTOFF = 0.598f;
 // (hair/attachments) - never for general world geometry. See the warning above.
 const F32 ALPHA_BLEND_CUTOFF_RIGGED = 0.1f;
 const F32 DEFERRED_LIGHT_FALLOFF = 0.5f;
-const U32 DEFERRED_VB_MASK = LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_TEXCOORD0 | LLVertexBuffer::MAP_TEXCOORD1;
+const U32 DEFERRED_VB_MASK = DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_TEXCOORD0 | DXVertexBuffer::MAP_TEXCOORD1;
 bool gAvatarBacklight = false;
 bool gShiftFrame = false;
 const LLMatrix4* gDXLastMatrix = NULL;
@@ -262,7 +286,7 @@ LLCullResult* sCull = NULL;
 U32 sIndicesDrawnCount = 0;
 extern U32 nhpo2(U32 v);
 // Same convention - DXPipeline::doOcclusion() needs this for its occlusion-query cube VB.
-LLVertexBuffer* ll_create_cube_vb(U32 type_mask);
+DXVertexBuffer* ll_create_cube_vb(U32 type_mask);
 // Same convention - DXPipeline::renderDebug() needs these for its occlusion/shadow-frusta
 // debug-visualization boxes.
 void drawBox(const LLVector4a& c, const LLVector4a& r);
@@ -409,12 +433,8 @@ F32 DXPipeline::RenderEdgeNormCutoff;
 bool DXPipeline::RenderMirrors;
 S32 DXPipeline::RenderScreenSpaceReflectionIterations;
 S32 DXPipeline::RenderWaterSSRIterations;
-F32 DXPipeline::RenderScreenSpaceReflectionRayStep;
-F32 DXPipeline::RenderWaterSSRRayStep;
 F32 DXPipeline::RenderScreenSpaceReflectionDistanceBias;
-S32 DXPipeline::RenderScreenSpaceReflectionGlossySamples;
 F32 DXPipeline::RenderScreenSpaceReflectionDepthRejectBias;
-F32 DXPipeline::RenderScreenSpaceReflectionAdaptiveStepMultiplier;
 F32 DXPipeline::RenderScreenSpaceReflectionGlossThreshold;
 bool    DXPipeline::sShadowRender = false;
 bool    DXPipeline::sRenderDeferred = false;
@@ -447,7 +467,7 @@ bool    DXPipeline::sRenderParticleBeacons = false;
 bool    DXPipeline::sRenderSoundBeacons = false;
 bool    DXPipeline::sRenderBeacons = false;
 bool    DXPipeline::sRenderHighlight = true;
-LLRender::eTexIndex DXPipeline::sRenderHighlightTextureChannel = LLRender::DIFFUSE_MAP;
+DXRender::eTexIndex DXPipeline::sRenderHighlightTextureChannel = DXRender::DIFFUSE_MAP;
 bool DXPipeline::RenderDelayCreation;
 bool DXPipeline::RenderAnimateRes;
 bool    DXPipeline::sAutoMaskAlphaDeferred = true;
@@ -469,7 +489,6 @@ bool DXPipeline::RenderAvatarCloth;
 bool    DXPipeline::sRenderTransparentWater = true;
 LLViewerObject* DXPipeline::sCaptureExcludeObject = nullptr;
 bool    DXPipeline::sPickAvatar = true;
-S32     DXPipeline::sCompiles = 0;
 bool    DXPipeline::sDynamicLOD = true;
 bool    DXPipeline::sRenderAttachedParticles = true;
 const U32 DXPipeline::MAX_PREVIEW_WIDTH = 512;
@@ -504,7 +523,6 @@ LLPipeline::LLPipeline() :
     mTextureMatrixOps(0),
     mNumVisibleNodes(0),
     mNumVisibleFaces(0),
-    mPoissonOffset(0),
 
     mInitialized(false),
     mShadersLoaded(false),
@@ -556,7 +574,7 @@ namespace
     // avoid blitting stale content.
     bool sScreenLitThisFrame = false;
 
-    // D3D11 has no TRIANGLE_FAN topology (llvertexbuffer.cpp's sDXMode[]
+    // D3D11 has no TRIANGLE_FAN topology (DXVertexBuffer.cpp's sDXMode[]
     // maps it to D3D11_PRIMITIVE_TOPOLOGY_UNDEFINED; drawRange()/drawArrays()
     // llassert() against that). GL's local-lights box draw relies on
     // llvieweroctree.cpp's private sOcclusionIndices fan table (8
@@ -565,7 +583,7 @@ namespace
     // cypher, standard fan-to-list expansion), same vertex order per cypher
     // as GL's fan so winding/culling matches. Built as a flat, non-indexed
     // vertex list, owned separately from GL's mCubeVB.
-    LLPointer<LLVertexBuffer> sDXBoxLightVB;
+    LLPointer<DXVertexBuffer> sDXBoxLightVB;
 
     const U8 sBoxLightTriangleIndices[8][18] =
     {
@@ -618,7 +636,7 @@ namespace
     // renderDeferred()'s DX_RENDER branch calls pushGLTFBatches() (ordinary
     // PBR-materialed prims/mesh - routes through LLFetchedGLTFMaterial::
     // bind()'s shader->uniform*()/bindTexture() calls and the same
-    // LLVertexBuffer::drawRange() chokepoint every other pool uses, already
+    // DXVertexBuffer::drawRange() chokepoint every other pool uses, already
     // DX-safe) but explicitly skips LL::GLTFSceneManager::instance().
     // render()/renderOpaque() - that's a SEPARATE mechanism, only used for
     // imported .glb/.gltf SCENE-FILE assets specifically, which calls
@@ -658,8 +676,8 @@ namespace
     // their render logic directly), LLDrawPoolAvatar is a thin dispatcher
     // into a *different* class (LLVOAvatar's renderSkinned()/
     // renderRigid()/renderImpostor()) whose actual GL calls are safe by
-    // composition once the shared primitives (LLTexUnit::bind(),
-    // LLVertexBuffer, uniform4fv's AVATAR_MATRIX handling) are fixed -
+    // composition once the shared primitives (DXTexUnit::bind(),
+    // DXVertexBuffer, uniform4fv's AVATAR_MATRIX handling) are fixed -
     // nothing pool-side needed a fresh DX-native reimplementation. Also,
     // its shader-hand-off statics (sRenderingSkinned etc.) are file-static,
     // not class members, so a separate dxdrawpoolavatar.cpp couldn't reach
@@ -693,7 +711,7 @@ namespace
     // POOL_ALPHA_PRE_WATER/POOL_ALPHA_POST_WATER -> dxdrawpoolalpha.cpp/.h.
     // POOL_FULLBRIGHT/POOL_FULLBRIGHT_ALPHA_MASK/POOL_GLOW ->
     // dxdrawpoolsimple.cpp. POOL_WATER -> dxdrawpoolwater.cpp/.h (relies on
-    // LLHLSLShader::bindTexture(S32, DXRenderTarget*, ...) for
+    // DXShaderProgram::bindTexture(S32, DXRenderTarget*, ...) for
     // WATER_SCREENTEX/WATER_EXCLUSIONTEX). POOL_GLTF_PBR/
     // POOL_GLTF_PBR_ALPHA_MASK's own renderPostDeferred() (the glow
     // sub-pass) stays GL-only, not reachable here.
@@ -733,8 +751,8 @@ namespace
 void DXPipeline::renderGeomDeferred(LLPipeline& pipeline, LLCamera& camera, bool do_occlusion)
 {
 
-    // Rigged-mesh invisibility root cause: LLRender::syncMatrices()'s
-    // DX_RENDER branch (llrender.cpp) was missing the projection_matrix
+    // Rigged-mesh invisibility root cause: DXRender::syncMatrices()'s
+    // DX_RENDER branch (DXRenderMatrix.cpp) was missing the projection_matrix
     // uniform upload; see also objectSkinV.hlsl for two related
     // matrix-layout fixes.
 
@@ -753,7 +771,7 @@ void DXPipeline::renderGeomDeferred(LLPipeline& pipeline, LLCamera& camera, bool
     // mode is a rasterizer-state CREATION-time field. Setting DXStateCache::sWireframeScopeActive
     // (rather than binding a one-off wireframe rasterizer state directly here) is deliberate: cull/
     // scissor/depth-clamp toggle constantly during normal rendering (every DXStateEnable/DXStateDisable),
-    // each one forcing LLRender::applyDXRasterizerState() to rebuild the WHOLE bundled rasterizer
+    // each one forcing DXRender::applyDXRasterizerState() to rebuild the WHOLE bundled rasterizer
     // state object - a direct RSSetState() call here gets silently clobbered back to solid fill by
     // the very first such toggle (the first drawpool), before anything actually draws wireframed.
     // The explicit applyDXRasterizerState() call forces the new scope to take effect immediately
@@ -817,7 +835,7 @@ void DXPipeline::renderGeomDeferred(LLPipeline& pipeline, LLCamera& camera, bool
     // gDXLastMatrix reset + reload mirrors GL's pre-doOcclusion() matrix
     // refresh - the occlusion proxy-box shader needs the current camera's
     // modelview bound correctly.
-    bool occlude = DXPipeline::sUseOcclusion > 1 && do_occlusion && !LLHLSLShader::sProfileEnabled && !gCubeSnapshot;
+    bool occlude = DXPipeline::sUseOcclusion > 1 && do_occlusion && !DXShaderProgram::sProfileEnabled && !gCubeSnapshot;
 
     // S24: GL calls setupHWLights() 3x/frame - here, in renderGeomPostDeferred()
     // (calcNearbyLights()+setupHWLights() below), and in renderDeferredLighting()'s
@@ -875,7 +893,7 @@ void DXPipeline::renderGeomDeferred(LLPipeline& pipeline, LLCamera& camera, bool
         S32 pass_count = poolp->getNumDeferredPasses();
         for (S32 i = 0; i < pass_count; ++i)
         {
-            LLVertexBuffer::unbind();
+            DXVertexBuffer::unbind();
             poolp->beginDeferredPass(i);
             for (auto it = iter1; it != iter2; ++it)
             {
@@ -891,7 +909,7 @@ void DXPipeline::renderGeomDeferred(LLPipeline& pipeline, LLCamera& camera, bool
         iter1 = iter2;
     }
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
     if (gUseWireframe)
     {
@@ -973,7 +991,7 @@ void DXPipeline::renderGeomPostDeferred(LLPipeline& pipeline, LLCamera& camera)
     DXPipeline::calcNearbyLights(pipeline, camera);
     DXPipeline::setupHWLights(pipeline);
 
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
     gDX.setColorWriteMask(true, false);
 
     LL_RECORD_BLOCK_TIME(FTM_POST_DEFERRED_POOLRENDER);
@@ -1023,13 +1041,13 @@ void DXPipeline::renderGeomPostDeferred(LLPipeline& pipeline, LLCamera& camera)
         // water inherits whatever model matrix the last alpha-blended
         // object drawn by POOL_ALPHA_PRE_WATER happened to leave bound.
         gDXLastMatrix = nullptr;
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.loadMatrix(gDXModelView);
 
         S32 pass_count = poolp->getNumPostDeferredPasses();
         for (S32 i = 0; i < pass_count; ++i)
         {
-            LLVertexBuffer::unbind();
+            DXVertexBuffer::unbind();
             poolp->beginPostDeferredPass(i);
             for (auto it = iter1; it != iter2; ++it)
             {
@@ -1045,7 +1063,7 @@ void DXPipeline::renderGeomPostDeferred(LLPipeline& pipeline, LLCamera& camera)
         iter1 = iter2;
     }
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
     // Restores colorWriteMask to (true,true) after it was set to
     // (true,false) at the top of this function for the alpha/fullbright/
@@ -1215,15 +1233,15 @@ namespace
             if (gDeferredPostNoDoFNoiseProgram.isComplete())
             {
                 gDeferredPostNoDoFNoiseProgram.bind();
-                gDeferredPostNoDoFNoiseProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src);
-                gDeferredPostNoDoFNoiseProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
-                gDeferredPostNoDoFNoiseProgram.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES,
+                gDeferredPostNoDoFNoiseProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src);
+                gDeferredPostNoDoFNoiseProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+                gDeferredPostNoDoFNoiseProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES,
                     (F32)src->getWidth(), (F32)src->getHeight());
 
                 {
                     DXDepthTest depth_test(true, true, DX_ALWAYS);
                     pipeline.mScreenTriangleVB->setBuffer();
-                    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
                 }
 
                 gDeferredPostNoDoFNoiseProgram.unbind();
@@ -1315,9 +1333,9 @@ namespace
                         if (gDeferredPostNoDoFNoiseProgram.isComplete())
                         {
                             gDeferredPostNoDoFNoiseProgram.bind();
-                            gDeferredPostNoDoFNoiseProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, &pipeline.mFSR1EasuBuffer);
-                            gDeferredPostNoDoFNoiseProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
-                            gDeferredPostNoDoFNoiseProgram.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES,
+                            gDeferredPostNoDoFNoiseProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, &pipeline.mFSR1EasuBuffer);
+                            gDeferredPostNoDoFNoiseProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+                            gDeferredPostNoDoFNoiseProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES,
                                 (F32)dest_w, (F32)dest_h);
 
                             // S24: write_enabled explicitly false (was true) - this is the
@@ -1336,7 +1354,7 @@ namespace
                             // presentFinal()'s matching fix just below for the full writeup.
                             DXDepthTest depth_test(true, false, DX_ALWAYS);
                             pipeline.mScreenTriangleVB->setBuffer();
-                            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
                             gDeferredPostNoDoFNoiseProgram.unbind();
                         }
@@ -1351,9 +1369,9 @@ namespace
         if (gDeferredPostNoDoFNoiseProgram.isComplete())
         {
             gDeferredPostNoDoFNoiseProgram.bind();
-            gDeferredPostNoDoFNoiseProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src);
-            gDeferredPostNoDoFNoiseProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
-            gDeferredPostNoDoFNoiseProgram.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES,
+            gDeferredPostNoDoFNoiseProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src);
+            gDeferredPostNoDoFNoiseProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+            gDeferredPostNoDoFNoiseProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES,
                 (F32)src->getWidth(), (F32)src->getHeight());
 
             {
@@ -1373,7 +1391,7 @@ namespace
                 // made the symptom disappear entirely.
                 DXDepthTest depth_test(true, false, DX_ALWAYS);
                 pipeline.mScreenTriangleVB->setBuffer();
-                pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
             }
 
             gDeferredPostNoDoFNoiseProgram.unbind();
@@ -1422,13 +1440,13 @@ namespace
 
         // This fallback binds its placeholder VS/PS via raw
         // ctx->VSSetShader()/PSSetShader() calls, bypassing
-        // LLHLSLShader::bind() - so LLHLSLShader::sCurBoundShaderPtr (which
+        // DXShaderProgram::bind() - so DXShaderProgram::sCurBoundShaderPtr (which
         // bind() uses to skip redundant VSSetShader/PSSetShader calls) never
         // learns the real bound shader changed, and the next real bind()
         // call of that same shader object would wrongly skip the rebind.
         // Calling unbind() here nulls sCurBoundShaderPtr, forcing a genuine
         // rebind next time.
-        LLHLSLShader::unbind();
+        DXShaderProgram::unbind();
     }
 }
 
@@ -1506,7 +1524,7 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
         bool legacy_gamma = (!psky || psky->getReflectionProbeAmbiance(should_auto_adjust) == 0.f);
         bool no_post = gSnapshotNoPost || legacy_gamma || (buildNoPost && gFloaterTools && gFloaterTools->isAvailable());
 
-        LLHLSLShader& gamma_shader = use_tonemap
+        DXShaderProgram& gamma_shader = use_tonemap
             ? (legacy_gamma
                 ? (no_post ? gNoPostTonemapLegacyGammaCorrectProgram : gDeferredPostTonemapLegacyGammaCorrectProgram)
                 : (no_post ? gNoPostTonemapGammaCorrectProgram : gDeferredPostTonemapGammaCorrectProgram))
@@ -1525,8 +1543,8 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
             pipeline.mPostPingMap.bindTarget(false);
 
             gamma_shader.bind();
-            gamma_shader.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, &pipeline.mRT->screen, false, LLTexUnit::TFO_POINT);
-            gamma_shader.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES, (F32)pipeline.mRT->screen.getWidth(), (F32)pipeline.mRT->screen.getHeight());
+            gamma_shader.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, &pipeline.mRT->screen, false, DXTexUnit::TFO_POINT);
+            gamma_shader.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)pipeline.mRT->screen.getWidth(), (F32)pipeline.mRT->screen.getHeight());
 
             // S24: fake godrays - sun screen position + strength, same depth source
             // gDeferredPostNoDoFNoiseProgram already uses at this same late post-process stage.
@@ -1534,7 +1552,7 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
             // tonemapping is on. 0 intensity disables it with no cost beyond the one branch inside
             // applyGodrays() (no texture samples, no depth bind cost paid for nothing - the bind
             // itself is cheap/unconditional since it's just an SRV set, not a copy).
-            gamma_shader.bindTexture(LLShaderMgr::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+            gamma_shader.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
             {
                 static LLCachedControl<F32> godray_intensity_setting(gSavedSettings, "RenderGodrayIntensity", 0.15f);
                 F32 godray_intensity = llmax(0.f, (F32)godray_intensity_setting);
@@ -1666,7 +1684,7 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
             // postDeferredGammaCorrect.hlsl does not.
             if (use_tonemap)
             {
-                gamma_shader.bindTexture(LLShaderMgr::EXPOSURE_MAP, &pipeline.mExposureMap);
+                gamma_shader.bindTexture(DXShaderLibrary::EXPOSURE_MAP, &pipeline.mExposureMap);
 
                 static LLStaticHashedString s_exposure("exposure");
                 static LLStaticHashedString s_tonemap_mix("tonemap_mix");
@@ -1678,14 +1696,14 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
             }
 
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
             gamma_shader.unbind();
             pipeline.mPostPingMap.flush();
 
             // generateGlow()/combineGlow(): uniform2f(U32,...)/uniform3f(U32,...) (GLOW_DELTA,
             // GLOW_LUM_WEIGHTS, GLOW_WARMTH_WEIGHTS, DEFERRED_SCREEN_RES) used to be a silent
-            // no-op under DX_RENDER - fixed at the source (llhlslshader.cpp) so every caller
+            // no-op under DX_RENDER - fixed at the source (DXShaderProgram.cpp) so every caller
             // benefits, not just glow.
             DXPipeline::generateGlow(pipeline, &pipeline.mPostPingMap);
 
@@ -1873,12 +1891,12 @@ void DXPipeline::presentStereoComposite(LLPipeline& pipeline)
     }
 
     gStereoAnaglyphProgram.bind();
-    // Bound via LLShaderMgr's existing DIFFUSE_MAP/ALTERNATE_DIFFUSE_MAP
-    // reserved-uniform slots (LLHLSLShader::bindTexture(S32,...)) rather
+    // Bound via DXShaderLibrary's existing DIFFUSE_MAP/ALTERNATE_DIFFUSE_MAP
+    // reserved-uniform slots (DXShaderProgram::bindTexture(S32,...)) rather
     // than a custom texture name - see stereoAnaglyphF.hlsl's comment for
     // why the string-keyed overload doesn't work under DX_RENDER.
-    gStereoAnaglyphProgram.bindTexture(LLShaderMgr::DIFFUSE_MAP, &pipeline.mStereoEyeL);
-    gStereoAnaglyphProgram.bindTexture(LLShaderMgr::ALTERNATE_DIFFUSE_MAP, &pipeline.mStereoEyeR);
+    gStereoAnaglyphProgram.bindTexture(DXShaderLibrary::DIFFUSE_MAP, &pipeline.mStereoEyeL);
+    gStereoAnaglyphProgram.bindTexture(DXShaderLibrary::ALTERNATE_DIFFUSE_MAP, &pipeline.mStereoEyeR);
 
     // True-color red/cyan default - see stereoAnaglyphF.hlsl's comment.
     // Both diagonal, so row-vs-column-major layout is a non-issue (a
@@ -1912,7 +1930,7 @@ void DXPipeline::presentStereoComposite(LLPipeline& pipeline)
         // #220's memory for the full list of deferred follow-up work.
         DXDepthTest depth_test(false, false);
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
     }
 
     gStereoAnaglyphProgram.unbind();
@@ -2047,7 +2065,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
     // neither target is in the RT bind stack here; both are allocated
     // identically (same resX/resY/screenFormat, no depth - see
     // allocateScreenBufferInternal()); the !gCubeSnapshot gate keeps every
-    // aux/hero/probe RT out of this path entirely; LLTexUnit's bind cache
+    // aux/hero/probe RT out of this path entirely; DXTexUnit's bind cache
     // keys on the raw SRV pointer so it follows the swap correctly;
     // DXRenderTarget holds raw COM pointers with no destructor, so swapping
     // them is safe - two existing call sites already use this exact pattern
@@ -2065,12 +2083,12 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
         deferred_light_target.bindTarget();
         deferred_light_target.clearColor(1.0f, 1.0f, 1.0f, 1.0f);
 
-        LLHLSLShader& sun_shader = gCubeSnapshot ? gDeferredSunProbeProgram : gDeferredSunProgram;
+        DXShaderProgram& sun_shader = gCubeSnapshot ? gDeferredSunProbeProgram : gDeferredSunProgram;
         if (sun_shader.isComplete())
         {
             DXPipeline::bindDeferredShader(pipeline, sun_shader, &deferred_light_target);
 
-            sun_shader.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES,
+            sun_shader.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES,
                 (F32)deferred_light_target.getWidth(),
                 (F32)deferred_light_target.getHeight());
 
@@ -2085,7 +2103,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
                 DXDepthTest depth(true, false, DX_ALWAYS);
                 DXStateDisable   cullface(DX_CULL_FACE);
                 pipeline.mScreenTriangleVB->setBuffer();
-                pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
             }
 
             DXPipeline::unbindDeferredShader(pipeline, sun_shader);
@@ -2151,7 +2169,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
             DXStateDisable   blend(DX_BLEND);
             DXDepthTest depth(true, false, DX_ALWAYS);
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         }
 
         screen_target->flush();
@@ -2170,7 +2188,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
             DXStateDisable   blend(DX_BLEND);
             DXDepthTest depth(true, false, DX_ALWAYS);
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         }
         deferred_light_target.flush();
         DXPipeline::unbindDeferredShader(pipeline, gDeferredBlurLightProgram);
@@ -2191,7 +2209,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
         DXPipeline::bindDeferredShader(pipeline, gDeferredTemporalResolveSSAOProgram, &deferred_light_target);
 
-        S32 history_channel = gDeferredTemporalResolveSSAOProgram.enableTexture(LLShaderMgr::DEFERRED_SSAO_HISTORY_MAP);
+        S32 history_channel = gDeferredTemporalResolveSSAOProgram.enableTexture(DXShaderLibrary::DEFERRED_SSAO_HISTORY_MAP);
         if (history_channel > -1)
         {
             gDX.getTexUnit(history_channel)->bind(&pipeline.mSSAOHistory);
@@ -2209,8 +2227,8 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
             glm::mat4 last_modelview = get_last_modelview();
             glm::mat4 inv_modelview_delta = glm::inverse(cur_modelview * glm::inverse(last_modelview));
             glm::mat4 last_projection = get_last_projection();
-            gDeferredTemporalResolveSSAOProgram.uniformMatrix4fv(LLShaderMgr::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
-            gDeferredTemporalResolveSSAOProgram.uniformMatrix4fv(LLShaderMgr::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(last_projection));
+            gDeferredTemporalResolveSSAOProgram.uniformMatrix4fv(DXShaderLibrary::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
+            gDeferredTemporalResolveSSAOProgram.uniformMatrix4fv(DXShaderLibrary::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(last_projection));
         }
 
         {
@@ -2218,7 +2236,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
             DXDepthTest depth(true, false, DX_ALWAYS);
             DXStateDisable   cullface(DX_CULL_FACE);
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         }
 
         screen_target->flush();
@@ -2230,7 +2248,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
         gCopyProgram.bind();
         gDX.getTexUnit(0)->bind(screen_target);
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         deferred_light_target.flush();
     }
 
@@ -2250,7 +2268,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
     // Opaque screen-space reflections, traced before lighting so softenLight reads them.
     DXPipeline::renderSSRPass(pipeline);
 
-    LLHLSLShader& soften_shader = gDeferredSoftenProgram;
+    DXShaderProgram& soften_shader = gDeferredSoftenProgram;
 
     // Only the soften/ambient draw itself is atmospheric-gated (matches
     // GL's real scope). When off, screen_target stays at the plain clear()
@@ -2276,10 +2294,10 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
         LLEnvironment& environment = LLEnvironment::instance();
 
-        soften_shader.uniform1i(LLShaderMgr::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
-        soften_shader.uniform3fv(LLShaderMgr::LIGHTNORM, 1, environment.getClampedLightNorm().mV);
+        soften_shader.uniform1i(DXShaderLibrary::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
+        soften_shader.uniform3fv(DXShaderLibrary::LIGHTNORM, 1, environment.getClampedLightNorm().mV);
 
-        soften_shader.uniform4fv(LLShaderMgr::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
+        soften_shader.uniform4fv(DXShaderLibrary::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
 
         {
             DXDepthTest depth(false);
@@ -2291,7 +2309,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
             // full screen blit
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         }
 
         DXPipeline::unbindDeferredShader(pipeline, soften_shader);
@@ -2366,15 +2384,15 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
             const F32 deferred_light_falloff = 0.5f;
 
             LLViewerCamera*      camera = LLViewerCamera::getInstance();
-            LLHLSLShader&        light_shader = gDeferredLightProgram;
+            DXShaderProgram&        light_shader = gDeferredLightProgram;
             LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
 
-            gDX.setSceneBlendType(LLRender::BT_ADD);
+            gDX.setSceneBlendType(DXRender::BT_ADD);
             DXPipeline::bindDeferredShader(pipeline, light_shader);
 
             if (sDXBoxLightVB.isNull())
             {
-                sDXBoxLightVB = new LLVertexBuffer(LLVertexBuffer::MAP_VERTEX);
+                sDXBoxLightVB = new DXVertexBuffer(DXVertexBuffer::MAP_VERTEX);
                 sDXBoxLightVB->allocateBuffer(8 * 18, 0);
                 LLStrider<LLVector3> pos;
                 sDXBoxLightVB->getVertexStrider(pos);
@@ -2398,7 +2416,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
             // setSceneBlendType(BT_ADD) above only sets the blend FACTORS
             // (blendFunc(ONE,ONE)) - it does not enable blending itself.
-            // LLRender::applyDXBlendState() reads DXState::isEnabled(DX_BLEND)
+            // DXRender::applyDXBlendState() reads DXState::isEnabled(DX_BLEND)
             // to decide whether to build an enabled D3D11 blend state at
             // all; if blend was left disabled by an earlier pass (e.g. the
             // ambient pass disables it for its own fullscreen draw), every
@@ -2660,13 +2678,13 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
                     U32 cypher = getBoxLightCypher(camera, center);
 
-                    light_shader.uniform3fv(LLShaderMgr::LIGHT_CENTER, 1, c);
-                    light_shader.uniform1f(LLShaderMgr::LIGHT_SIZE, s);
-                    light_shader.uniform1f(LLShaderMgr::LIGHT_FALLOFF_RADIUS, raw_radius);
-                    light_shader.uniform1f(LLShaderMgr::REACH_GLOW_STRENGTH, (F32)reach_glow_strength);
-                    light_shader.uniform3fv(LLShaderMgr::DIFFUSE_COLOR, 1, col.mV);
-                    light_shader.uniform1f(LLShaderMgr::LIGHT_FALLOFF, volume->getLightFalloff(deferred_light_falloff));
-                    light_shader.uniform1i(LLShaderMgr::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
+                    light_shader.uniform3fv(DXShaderLibrary::LIGHT_CENTER, 1, c);
+                    light_shader.uniform1f(DXShaderLibrary::LIGHT_SIZE, s);
+                    light_shader.uniform1f(DXShaderLibrary::LIGHT_FALLOFF_RADIUS, raw_radius);
+                    light_shader.uniform1f(DXShaderLibrary::REACH_GLOW_STRENGTH, (F32)reach_glow_strength);
+                    light_shader.uniform3fv(DXShaderLibrary::DIFFUSE_COLOR, 1, col.mV);
+                    light_shader.uniform1f(DXShaderLibrary::LIGHT_FALLOFF, volume->getLightFalloff(deferred_light_falloff));
+                    light_shader.uniform1i(DXShaderLibrary::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
                     DXPipeline::setupPointLightShadow(pipeline, light_shader, drawablep, volume);
 
                     gDX.syncMatrices();
@@ -2679,7 +2697,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
                         enableLightDepthBounds(depth_min, depth_max);
                     }
 
-                    sDXBoxLightVB->drawArrays(LLRender::TRIANGLES, cypher * 18, 18);
+                    sDXBoxLightVB->drawArrays(DXRender::TRIANGLES, cypher * 18, 18);
 
                     if (bounds_set)
                     {
@@ -2735,7 +2753,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
                 DXPipeline::bindDeferredShader(pipeline, gDeferredSpotLightProgram);
                 sDXBoxLightVB->setBuffer();
-                gDeferredSpotLightProgram.enableTexture(LLShaderMgr::DEFERRED_PROJECTION);
+                gDeferredSpotLightProgram.enableTexture(DXShaderLibrary::DEFERRED_PROJECTION);
 
                 for (LLDrawable* drawablep : spot_lights)
                 {
@@ -2752,11 +2770,11 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
                     LLColor3 col = volume->getLightLinearColor() * light_scale;
 
-                    gDeferredSpotLightProgram.uniform3fv(LLShaderMgr::LIGHT_CENTER, 1, c);
-                    gDeferredSpotLightProgram.uniform1f(LLShaderMgr::LIGHT_SIZE, s);
-                    gDeferredSpotLightProgram.uniform3fv(LLShaderMgr::DIFFUSE_COLOR, 1, col.mV);
-                    gDeferredSpotLightProgram.uniform1f(LLShaderMgr::LIGHT_FALLOFF, volume->getLightFalloff(deferred_light_falloff));
-                    gDeferredSpotLightProgram.uniform1i(LLShaderMgr::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
+                    gDeferredSpotLightProgram.uniform3fv(DXShaderLibrary::LIGHT_CENTER, 1, c);
+                    gDeferredSpotLightProgram.uniform1f(DXShaderLibrary::LIGHT_SIZE, s);
+                    gDeferredSpotLightProgram.uniform3fv(DXShaderLibrary::DIFFUSE_COLOR, 1, col.mV);
+                    gDeferredSpotLightProgram.uniform1f(DXShaderLibrary::LIGHT_FALLOFF, volume->getLightFalloff(deferred_light_falloff));
+                    gDeferredSpotLightProgram.uniform1i(DXShaderLibrary::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
 
                     gDX.syncMatrices();
 
@@ -2770,7 +2788,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
                         enableLightDepthBounds(depth_min, depth_max);
                     }
 
-                    sDXBoxLightVB->drawArrays(LLRender::TRIANGLES, cypher * 18, 18);
+                    sDXBoxLightVB->drawArrays(DXRender::TRIANGLES, cypher * 18, 18);
 
                     if (bounds_set)
                     {
@@ -2778,7 +2796,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
                     }
                 }
 
-                gDeferredSpotLightProgram.disableTexture(LLShaderMgr::DEFERRED_PROJECTION);
+                gDeferredSpotLightProgram.disableTexture(DXShaderLibrary::DEFERRED_PROJECTION);
                 DXPipeline::unbindDeferredShader(pipeline, gDeferredSpotLightProgram);
             }
 
@@ -2829,18 +2847,18 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
                     {
                         U32 idx = fs_count - 1;
                         DXPipeline::bindDeferredShader(pipeline, gDeferredMultiLightProgram[idx]);
-                        gDeferredMultiLightProgram[idx].uniform1i(LLShaderMgr::MULTI_LIGHT_COUNT, fs_count);
-                        gDeferredMultiLightProgram[idx].uniform4fv(LLShaderMgr::MULTI_LIGHT, fs_count, (F32*)light_arr);
-                        gDeferredMultiLightProgram[idx].uniform4fv(LLShaderMgr::MULTI_LIGHT_COL, fs_count, (F32*)col_arr);
-                        gDeferredMultiLightProgram[idx].uniform1f(LLShaderMgr::MULTI_LIGHT_FAR_Z, far_z);
-                        gDeferredMultiLightProgram[idx].uniform1fv(LLShaderMgr::MULTI_LIGHT_SHADOW_IDX, fs_count, shadow_idx_arr);
-                        gDeferredMultiLightProgram[idx].uniform1fv(LLShaderMgr::MULTI_LIGHT_FALLOFF_RADIUS, fs_count, falloff_radius_arr);
-                        gDeferredMultiLightProgram[idx].uniform1f(LLShaderMgr::REACH_GLOW_STRENGTH, (F32)reach_glow_strength);
-                        gDeferredMultiLightProgram[idx].uniform1i(LLShaderMgr::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
+                        gDeferredMultiLightProgram[idx].uniform1i(DXShaderLibrary::MULTI_LIGHT_COUNT, fs_count);
+                        gDeferredMultiLightProgram[idx].uniform4fv(DXShaderLibrary::MULTI_LIGHT, fs_count, (F32*)light_arr);
+                        gDeferredMultiLightProgram[idx].uniform4fv(DXShaderLibrary::MULTI_LIGHT_COL, fs_count, (F32*)col_arr);
+                        gDeferredMultiLightProgram[idx].uniform1f(DXShaderLibrary::MULTI_LIGHT_FAR_Z, far_z);
+                        gDeferredMultiLightProgram[idx].uniform1fv(DXShaderLibrary::MULTI_LIGHT_SHADOW_IDX, fs_count, shadow_idx_arr);
+                        gDeferredMultiLightProgram[idx].uniform1fv(DXShaderLibrary::MULTI_LIGHT_FALLOFF_RADIUS, fs_count, falloff_radius_arr);
+                        gDeferredMultiLightProgram[idx].uniform1f(DXShaderLibrary::REACH_GLOW_STRENGTH, (F32)reach_glow_strength);
+                        gDeferredMultiLightProgram[idx].uniform1i(DXShaderLibrary::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
                         far_z = 0.f;
                         fs_count = 0;
                         pipeline.mScreenTriangleVB->setBuffer();
-                        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
                         DXPipeline::unbindDeferredShader(pipeline, gDeferredMultiLightProgram[idx]);
                     }
                 }
@@ -2856,7 +2874,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
                 DXDepthTest depth(false);
 
                 DXPipeline::bindDeferredShader(pipeline, gDeferredMultiSpotLightProgram);
-                gDeferredMultiSpotLightProgram.enableTexture(LLShaderMgr::DEFERRED_PROJECTION);
+                gDeferredMultiSpotLightProgram.enableTexture(DXShaderLibrary::DEFERRED_PROJECTION);
                 pipeline.mScreenTriangleVB->setBuffer();
 
                 for (LLDrawable* drawablep : fullscreen_spot_lights)
@@ -2876,16 +2894,16 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
                     LLColor3 col = volume->getLightLinearColor() * light_scale;
 
-                    gDeferredMultiSpotLightProgram.uniform3fv(LLShaderMgr::LIGHT_CENTER, 1, tc_arr);
-                    gDeferredMultiSpotLightProgram.uniform1f(LLShaderMgr::LIGHT_SIZE, light_size_final);
-                    gDeferredMultiSpotLightProgram.uniform3fv(LLShaderMgr::DIFFUSE_COLOR, 1, col.mV);
-                    gDeferredMultiSpotLightProgram.uniform1f(LLShaderMgr::LIGHT_FALLOFF, light_falloff_final);
-                    gDeferredMultiSpotLightProgram.uniform1i(LLShaderMgr::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
+                    gDeferredMultiSpotLightProgram.uniform3fv(DXShaderLibrary::LIGHT_CENTER, 1, tc_arr);
+                    gDeferredMultiSpotLightProgram.uniform1f(DXShaderLibrary::LIGHT_SIZE, light_size_final);
+                    gDeferredMultiSpotLightProgram.uniform3fv(DXShaderLibrary::DIFFUSE_COLOR, 1, col.mV);
+                    gDeferredMultiSpotLightProgram.uniform1f(DXShaderLibrary::LIGHT_FALLOFF, light_falloff_final);
+                    gDeferredMultiSpotLightProgram.uniform1i(DXShaderLibrary::CLASSIC_MODE, (psky && psky->canAutoAdjust()) ? 1 : 0);
 
-                    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
                 }
 
-                gDeferredMultiSpotLightProgram.disableTexture(LLShaderMgr::DEFERRED_PROJECTION);
+                gDeferredMultiSpotLightProgram.disableTexture(DXShaderLibrary::DEFERRED_PROJECTION);
                 DXPipeline::unbindDeferredShader(pipeline, gDeferredMultiSpotLightProgram);
             }
         }
@@ -2962,7 +2980,7 @@ void DXPipeline::visualizeBuffers(LLPipeline& pipeline, DXRenderTarget* src, DXR
 
     dst->bindTarget();
     gDeferredBufferVisualProgram.bind();
-    gDeferredBufferVisualProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, false, LLTexUnit::TFO_BILINEAR, bufferIndex);
+    gDeferredBufferVisualProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, false, DXTexUnit::TFO_BILINEAR, bufferIndex);
 
     static LLStaticHashedString mipLevel("mipLevel");
     if (DXPipeline::RenderBufferVisualization != 4)
@@ -2974,7 +2992,7 @@ void DXPipeline::visualizeBuffers(LLPipeline& pipeline, DXRenderTarget* src, DXR
     gDeferredBufferVisualProgram.uniform1f(showBlendVertical, blend_vertical ? 1.f : 0.f);
 
     pipeline.mScreenTriangleVB->setBuffer();
-    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
     gDeferredBufferVisualProgram.unbind();
     dst->flush();
 }
@@ -2989,8 +3007,8 @@ void DXPipeline::applyKrlvCamDrawFog(LLPipeline& pipeline, DXRenderTarget* src, 
 
     gKrlvCamDrawFogProgram.bind();
 
-    gKrlvCamDrawFogProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src);
-    gKrlvCamDrawFogProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+    gKrlvCamDrawFogProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src);
+    gKrlvCamDrawFogProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
 
     static LLStaticHashedString sKrlvFogMinDist("krlv_fog_min_dist");
     static LLStaticHashedString sKrlvFogMaxDist("krlv_fog_max_dist");
@@ -3010,13 +3028,13 @@ void DXPipeline::applyKrlvCamDrawFog(LLPipeline& pipeline, DXRenderTarget* src, 
     gKrlvCamDrawFogProgram.uniform1i(sKrlvCamTexturesActive, camTexturesActive ? 1 : 0);
     if (camTexturesActive)
     {
-        gKrlvCamDrawFogProgram.bindTexture(LLShaderMgr::KRLV_CAMTEXTURES_STENCIL, &pipeline.mRT->deferredScreen, false, LLTexUnit::TFO_BILINEAR, 0, true);
+        gKrlvCamDrawFogProgram.bindTexture(DXShaderLibrary::KRLV_CAMTEXTURES_STENCIL, &pipeline.mRT->deferredScreen, false, DXTexUnit::TFO_BILINEAR, 0, true);
         LLViewerFetchedTexture* substitute = camTexturesSubstitute ? camTexturesSubstitute : LLViewerFetchedTexture::sDefaultImagep.get();
-        gKrlvCamDrawFogProgram.bindTexture(LLShaderMgr::KRLV_CAMTEXTURES_SUBSTITUTE, substitute);
+        gKrlvCamDrawFogProgram.bindTexture(DXShaderLibrary::KRLV_CAMTEXTURES_SUBSTITUTE, substitute);
     }
 
     pipeline.mScreenTriangleVB->setBuffer();
-    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
     gKrlvCamDrawFogProgram.unbind();
 
@@ -3038,15 +3056,15 @@ void DXPipeline::gammaCorrect(LLPipeline& pipeline, DXRenderTarget* src, DXRende
         static LLCachedControl<bool> should_auto_adjust(gSavedSettings, "RenderSkyAutoAdjustLegacy", false);
 
         LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
-        LLHLSLShader& shader = psky->getReflectionProbeAmbiance(should_auto_adjust) == 0.f ? gLegacyPostGammaCorrectProgram :
+        DXShaderProgram& shader = psky->getReflectionProbeAmbiance(should_auto_adjust) == 0.f ? gLegacyPostGammaCorrectProgram :
             gDeferredPostGammaCorrectProgram;
 
         shader.bind();
-        shader.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, false, LLTexUnit::TFO_POINT);
-        shader.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES, (F32)src->getWidth(), (F32)src->getHeight());
+        shader.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, false, DXTexUnit::TFO_POINT);
+        shader.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)src->getWidth(), (F32)src->getHeight());
 
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         shader.unbind();
     }
@@ -3064,7 +3082,7 @@ void DXPipeline::applyCAS(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTar
     }
 
     // S24: CASF.hlsl has no gamma variants (the old legacy-gamma program compiled to byte-identical bytecode)
-    LLHLSLShader* sharpen_shader = &gCASProgram;
+    DXShaderProgram* sharpen_shader = &gCASProgram;
 
     // Bind setup:
     dst->bindTarget();
@@ -3082,11 +3100,11 @@ void DXPipeline::applyCAS(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTar
         sharpen_shader->uniform2f(out_screen_res, (F32)dst->getWidth(), (F32)dst->getHeight());
     }
 
-    sharpen_shader->bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, false, LLTexUnit::TFO_POINT);
+    sharpen_shader->bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, false, DXTexUnit::TFO_POINT);
 
     // Draw
     pipeline.mScreenTriangleVB->setBuffer();
-    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
     sharpen_shader->unbind();
 
@@ -3109,22 +3127,22 @@ void DXPipeline::applyFXAA(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
         pipeline.mFXAAMap.bindTarget();
         pipeline.mFXAAMap.clear(true, false);
 
-        LLHLSLShader* shader = &gGlowCombineFXAAProgram;
+        DXShaderProgram* shader = &gGlowCombineFXAAProgram;
         shader->bind();
 
-        S32 channel = shader->enableTexture(LLShaderMgr::DEFERRED_DIFFUSE, LLTexUnit::TT_TEXTURE);
+        S32 channel = shader->enableTexture(DXShaderLibrary::DEFERRED_DIFFUSE, DXTexUnit::TT_TEXTURE);
         if (channel > -1)
         {
-            src->bindTexture(0, channel, LLTexUnit::TFO_BILINEAR);
+            src->bindTexture(0, channel, DXTexUnit::TFO_BILINEAR);
         }
 
         {
             DXDepthTest depth_test(true, true, DX_ALWAYS);
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         }
 
-        shader->disableTexture(LLShaderMgr::DEFERRED_DIFFUSE, LLTexUnit::TT_TEXTURE);
+        shader->disableTexture(DXShaderLibrary::DEFERRED_DIFFUSE, DXTexUnit::TT_TEXTURE);
         shader->unbind();
 
         pipeline.mFXAAMap.flush();
@@ -3137,10 +3155,10 @@ void DXPipeline::applyFXAA(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
         shader = &gFXAAProgram[fsaa_quality];
         shader->bind();
 
-        channel = shader->enableTexture(LLShaderMgr::DIFFUSE_MAP, LLTexUnit::TT_TEXTURE);
+        channel = shader->enableTexture(DXShaderLibrary::DIFFUSE_MAP, DXTexUnit::TT_TEXTURE);
         if (channel > -1)
         {
-            pipeline.mFXAAMap.bindTexture(0, channel, LLTexUnit::TFO_BILINEAR);
+            pipeline.mFXAAMap.bindTexture(0, channel, DXTexUnit::TFO_BILINEAR);
         }
 
         gDXViewport[0] = gViewerWindow->getWorldViewRectRaw().mLeft;
@@ -3157,20 +3175,20 @@ void DXPipeline::applyFXAA(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
         // RT) is redundant under DX_RENDER. Same reasoning as renderDoF()'s dst-viewport call.
         F32 scale_x = (F32)width / pipeline.mFXAAMap.getWidth();
         F32 scale_y = (F32)height / pipeline.mFXAAMap.getHeight();
-        shader->uniform2f(LLShaderMgr::FXAA_TC_SCALE, scale_x, scale_y);
-        shader->uniform2f(LLShaderMgr::FXAA_RCP_SCREEN_RES, 1.f / width * scale_x, 1.f / height * scale_y);
-        shader->uniform4f(LLShaderMgr::FXAA_RCP_FRAME_OPT, -0.5f / width * scale_x, -0.5f / height * scale_y,
+        shader->uniform2f(DXShaderLibrary::FXAA_TC_SCALE, scale_x, scale_y);
+        shader->uniform2f(DXShaderLibrary::FXAA_RCP_SCREEN_RES, 1.f / width * scale_x, 1.f / height * scale_y);
+        shader->uniform4f(DXShaderLibrary::FXAA_RCP_FRAME_OPT, -0.5f / width * scale_x, -0.5f / height * scale_y,
             0.5f / width * scale_x, 0.5f / height * scale_y);
-        shader->uniform4f(LLShaderMgr::FXAA_RCP_FRAME_OPT2, -2.f / width * scale_x, -2.f / height * scale_y,
+        shader->uniform4f(DXShaderLibrary::FXAA_RCP_FRAME_OPT2, -2.f / width * scale_x, -2.f / height * scale_y,
             2.f / width * scale_x, 2.f / height * scale_y);
 
         {
             DXDepthTest depth_test(true, true, DX_ALWAYS);
-            S32 depth_channel = shader->getTextureChannel(LLShaderMgr::DEFERRED_DEPTH);
+            S32 depth_channel = shader->getTextureChannel(DXShaderLibrary::DEFERRED_DEPTH);
             gDX.getTexUnit(depth_channel)->bind(&pipeline.mRT->deferredScreen, true);
 
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         }
 
         shader->unbind();
@@ -3195,14 +3213,14 @@ void DXPipeline::copyScreenSpaceReflections(LLPipeline& pipeline, DXRenderTarget
         dst->clear();
         gCopyDepthProgram.bind();
 
-        S32 diff_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DIFFUSE_MAP);
-        S32 depth_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DEFERRED_DEPTH);
+        S32 diff_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DIFFUSE_MAP);
+        S32 depth_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DEFERRED_DEPTH);
 
         gDX.getTexUnit(diff_map)->bind(src);
         gDX.getTexUnit(depth_map)->bind(&depth_src, true);
 
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         dst->flush();
     }
@@ -3219,20 +3237,20 @@ void DXPipeline::generateLuminance(LLPipeline& pipeline, DXRenderTarget* src, DX
         static LLCachedControl<F32> diffuse_luminance_scale(gSavedSettings, "RenderDiffuseLuminanceScale", 1.0f);
 
         S32 channel = 0;
-        channel = gLuminanceProgram.enableTexture(LLShaderMgr::DEFERRED_DIFFUSE);
-        if (channel > -1) { src->bindTexture(0, channel, LLTexUnit::TFO_POINT); }
+        channel = gLuminanceProgram.enableTexture(DXShaderLibrary::DEFERRED_DIFFUSE);
+        if (channel > -1) { src->bindTexture(0, channel, DXTexUnit::TFO_POINT); }
 
-        channel = gLuminanceProgram.enableTexture(LLShaderMgr::DEFERRED_EMISSIVE);
+        channel = gLuminanceProgram.enableTexture(DXShaderLibrary::DEFERRED_EMISSIVE);
         if (channel > -1) { pipeline.mGlow[1].bindTexture(0, channel); }
 
-        channel = gLuminanceProgram.enableTexture(LLShaderMgr::NORMAL_MAP);
-        if (channel > -1) { pipeline.mRT->deferredScreen.bindTexture(2, channel, LLTexUnit::TFO_POINT); }
+        channel = gLuminanceProgram.enableTexture(DXShaderLibrary::NORMAL_MAP);
+        if (channel > -1) { pipeline.mRT->deferredScreen.bindTexture(2, channel, DXTexUnit::TFO_POINT); }
 
         static LLStaticHashedString diffuse_luminance_scale_s("diffuse_luminance_scale");
         gLuminanceProgram.uniform1f(diffuse_luminance_scale_s, diffuse_luminance_scale);
 
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         dst->flush();
         gLuminanceProgram.unbind();
@@ -3250,25 +3268,25 @@ void DXPipeline::generateExposure(LLPipeline& pipeline, DXRenderTarget* src, DXR
             gCopyProgram.bind();
             gDX.getTexUnit(0)->bind(dst);
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
             pipeline.mLastExposure.flush();
         }
 
         dst->bindTarget();
         DXDepthTest depth(false, false);
 
-        LLHLSLShader* shader = nullptr;
+        DXShaderProgram* shader = nullptr;
         if (use_history) { shader = &gExposureProgram; }
         else { shader = &gExposureProgramNoFade; }
 
         shader->bind();
 
-        S32 channel = shader->enableTexture(LLShaderMgr::DEFERRED_EMISSIVE);
-        if (channel > -1) { src->bindTexture(0, channel, LLTexUnit::TFO_TRILINEAR); }
+        S32 channel = shader->enableTexture(DXShaderLibrary::DEFERRED_EMISSIVE);
+        if (channel > -1) { src->bindTexture(0, channel, DXTexUnit::TFO_TRILINEAR); }
 
         if (use_history)
         {
-            channel = shader->enableTexture(LLShaderMgr::EXPOSURE_MAP);
+            channel = shader->enableTexture(DXShaderLibrary::EXPOSURE_MAP);
             if (channel > -1) { pipeline.mLastExposure.bindTexture(0, channel); }
         }
 
@@ -3329,11 +3347,11 @@ void DXPipeline::generateExposure(LLPipeline& pipeline, DXRenderTarget* src, DXR
         shader->uniform4f(dynamic_exposure_params2, sky->getHDROffset(exposure_auto_adjust), exp_min, exp_max, dynamic_exposure_speed_target);
 
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         if (use_history)
         {
-            gDX.getTexUnit(channel)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(channel)->unbind(DXTexUnit::TT_TEXTURE);
         }
         shader->unbind();
         dst->flush();
@@ -3347,11 +3365,11 @@ void DXPipeline::copyRenderTarget(LLPipeline& pipeline, DXRenderTarget* src, DXR
 
     gDeferredPostNoDoFProgram.bind();
 
-    gDeferredPostNoDoFProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src);
-    gDeferredPostNoDoFProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+    gDeferredPostNoDoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src);
+    gDeferredPostNoDoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
 
     pipeline.mScreenTriangleVB->setBuffer();
-    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
     gDeferredPostNoDoFProgram.unbind();
 
@@ -3424,10 +3442,10 @@ bool DXPipeline::applyFSR1Easu(LLPipeline& pipeline, DXRenderTarget* src, U32 de
         gFSR1EasuProgram.uniform2f(out_screen_res, output_w, output_h);
     }
 
-    gFSR1EasuProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, false, LLTexUnit::TFO_BILINEAR);
+    gFSR1EasuProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, false, DXTexUnit::TFO_BILINEAR);
 
     pipeline.mScreenTriangleVB->setBuffer();
-    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
     gFSR1EasuProgram.unbind();
 
@@ -3444,7 +3462,7 @@ bool DXPipeline::applyFSR1RcasToBoundTarget(LLPipeline& pipeline, DXRenderTarget
     }
 
     // S24: RCASF.hlsl has no gamma variants (the old legacy-gamma program compiled to byte-identical bytecode)
-    LLHLSLShader* sharpen_shader = &gFSR1RcasProgram;
+    DXShaderProgram* sharpen_shader = &gFSR1RcasProgram;
 
     sharpen_shader->bind();
 
@@ -3458,10 +3476,10 @@ bool DXPipeline::applyFSR1RcasToBoundTarget(LLPipeline& pipeline, DXRenderTarget
         sharpen_shader->uniform2f(out_screen_res, (F32)src->getWidth(), (F32)src->getHeight());
     }
 
-    sharpen_shader->bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, false, LLTexUnit::TFO_POINT);
+    sharpen_shader->bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, false, DXTexUnit::TFO_POINT);
 
     pipeline.mScreenTriangleVB->setBuffer();
-    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
     sharpen_shader->unbind();
 
@@ -3482,22 +3500,22 @@ void DXPipeline::generateGlow(LLPipeline& pipeline, DXRenderTarget* src)
         LLVector3 lumWeights = DXPipeline::RenderGlowLumWeights;
         LLVector3 warmthWeights = DXPipeline::RenderGlowWarmthWeights;
 
-        gGlowExtractProgram.uniform1f(LLShaderMgr::GLOW_MIN_LUMINANCE, 9999);
-        gGlowExtractProgram.uniform1f(LLShaderMgr::GLOW_MAX_EXTRACT_ALPHA, maxAlpha);
-        gGlowExtractProgram.uniform3f(LLShaderMgr::GLOW_LUM_WEIGHTS, lumWeights.mV[0], lumWeights.mV[1],
+        gGlowExtractProgram.uniform1f(DXShaderLibrary::GLOW_MIN_LUMINANCE, 9999);
+        gGlowExtractProgram.uniform1f(DXShaderLibrary::GLOW_MAX_EXTRACT_ALPHA, maxAlpha);
+        gGlowExtractProgram.uniform3f(DXShaderLibrary::GLOW_LUM_WEIGHTS, lumWeights.mV[0], lumWeights.mV[1],
             lumWeights.mV[2]);
-        gGlowExtractProgram.uniform3f(LLShaderMgr::GLOW_WARMTH_WEIGHTS, warmthWeights.mV[0], warmthWeights.mV[1],
+        gGlowExtractProgram.uniform3f(DXShaderLibrary::GLOW_WARMTH_WEIGHTS, warmthWeights.mV[0], warmthWeights.mV[1],
             warmthWeights.mV[2]);
-        gGlowExtractProgram.uniform1f(LLShaderMgr::GLOW_WARMTH_AMOUNT, warmthAmount);
+        gGlowExtractProgram.uniform1f(DXShaderLibrary::GLOW_WARMTH_AMOUNT, warmthAmount);
 
         if (DXPipeline::RenderGlowNoise)
         {
-            S32 channel = gGlowExtractProgram.enableTexture(LLShaderMgr::GLOW_NOISE_MAP);
+            S32 channel = gGlowExtractProgram.enableTexture(DXShaderLibrary::GLOW_NOISE_MAP);
             if (channel > -1)
             {
-                gDX.getTexUnit(channel)->bind(pipeline.mDXTrueNoiseMap, LLTexUnit::TAM_WRAP, LLTexUnit::TFO_POINT);
+                gDX.getTexUnit(channel)->bind(pipeline.mDXTrueNoiseMap, DXTexUnit::TAM_WRAP, DXTexUnit::TFO_POINT);
             }
-            gGlowExtractProgram.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES,
+            gGlowExtractProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES,
                 (F32)pipeline.mGlow[2].getWidth(),
                 (F32)pipeline.mGlow[2].getHeight());
         }
@@ -3505,15 +3523,15 @@ void DXPipeline::generateGlow(LLPipeline& pipeline, DXRenderTarget* src)
         {
             DXStateEnable blend_on(DX_BLEND);
 
-            gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
+            gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
 
-            gGlowExtractProgram.bindTexture(LLShaderMgr::DIFFUSE_MAP, src);
+            gGlowExtractProgram.bindTexture(DXShaderLibrary::DIFFUSE_MAP, src);
 
             gDX.color4f(1, 1, 1, 1);
             DXPipeline::enableLightsFullbright(pipeline);
 
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
             pipeline.mGlow[2].flush();
         }
@@ -3535,7 +3553,7 @@ void DXPipeline::generateGlow(LLPipeline& pipeline, DXRenderTarget* src)
         F32 strength = DXPipeline::RenderGlowStrength;
         // S24 Version 1 - more effcient
         gGlowProgram.bind();
-        gGlowProgram.uniform1f(LLShaderMgr::GLOW_STRENGTH, strength);
+        gGlowProgram.uniform1f(DXShaderLibrary::GLOW_STRENGTH, strength);
 
         for (S32 i = 0; i < kernel; ++i)
         {
@@ -3550,18 +3568,18 @@ void DXPipeline::generateGlow(LLPipeline& pipeline, DXRenderTarget* src)
             DXRenderTarget* input =
                 (i == 0) ? &pipeline.mGlow[2] : &pipeline.mGlow[prev_pass];
 
-            gGlowProgram.bindTexture(LLShaderMgr::DIFFUSE_MAP, input);
+            gGlowProgram.bindTexture(DXShaderLibrary::DIFFUSE_MAP, input);
 
             // Horizontal on even, vertical on odd
             const bool horizontal = (pass == 0);
             gGlowProgram.uniform2f(
-                LLShaderMgr::GLOW_DELTA,
+                DXShaderLibrary::GLOW_DELTA,
                 horizontal ? delta : 0.f,
                 horizontal ? 0.f : delta
             );
 
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
             pipeline.mGlow[pass].flush();
         }
@@ -3584,11 +3602,11 @@ void DXPipeline::combineGlow(LLPipeline& pipeline, DXRenderTarget* src, DXRender
 
     gGlowCombineProgram.bind();
 
-    gGlowCombineProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src);
-    gGlowCombineProgram.bindTexture(LLShaderMgr::DEFERRED_EMISSIVE, &pipeline.mGlow[1]);
+    gGlowCombineProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src);
+    gGlowCombineProgram.bindTexture(DXShaderLibrary::DEFERRED_EMISSIVE, &pipeline.mGlow[1]);
 
     pipeline.mScreenTriangleVB->setBuffer();
-    pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+    pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
     dst->flush();
 }
@@ -3618,7 +3636,7 @@ void DXPipeline::generateSMAABuffers(LLPipeline& pipeline, DXRenderTarget* src)
         {
             // Bind setup:
             DXRenderTarget& dest = pipeline.mFXAAMap;
-            LLHLSLShader& edge_shader = gSMAAEdgeDetectProgram[fsaa_quality];
+            DXShaderProgram& edge_shader = gSMAAEdgeDetectProgram[fsaa_quality];
 
             dest.bindTarget();
             dest.clear(true, false);
@@ -3627,12 +3645,12 @@ void DXPipeline::generateSMAABuffers(LLPipeline& pipeline, DXRenderTarget* src)
             edge_shader.uniform4fv(sSmaaRTMetrics, 1, rt_metrics);
             DXPipeline::bindSMAAStaticSamplers();
 
-            S32 channel = edge_shader.enableTexture(LLShaderMgr::DEFERRED_DIFFUSE, LLTexUnit::TT_TEXTURE);
+            S32 channel = edge_shader.enableTexture(DXShaderLibrary::DEFERRED_DIFFUSE, DXTexUnit::TT_TEXTURE);
             if (channel > -1)
             {
                 if (!use_sample)
                 {
-                    src->bindTexture(0, channel, LLTexUnit::TFO_BILINEAR);
+                    src->bindTexture(0, channel, DXTexUnit::TFO_BILINEAR);
                 }
                 else
                 {
@@ -3643,30 +3661,30 @@ void DXPipeline::generateSMAABuffers(LLPipeline& pipeline, DXRenderTarget* src)
                     // is off by default, but was silently broken whenever a
                     // user turned it on. setTextureFilteringOption()/
                     // setTextureAddressMode() below are already self-guarded
-                    // DX_RENDER no-ops (llrender.cpp) - safe to call
+                    // DX_RENDER no-ops (DXTexUnit.cpp) - safe to call
                     // unconditionally, only the bind itself needs branching.
-                    gDX.getTexUnit(channel)->bind(pipeline.mDXSMAASampleMap, LLTexUnit::TAM_CLAMP, LLTexUnit::TFO_BILINEAR);
-                    gDX.getTexUnit(channel)->setTextureFilteringOption(LLTexUnit::TFO_BILINEAR);
+                    gDX.getTexUnit(channel)->bind(pipeline.mDXSMAASampleMap, DXTexUnit::TAM_CLAMP, DXTexUnit::TFO_BILINEAR);
+                    gDX.getTexUnit(channel)->setTextureFilteringOption(DXTexUnit::TFO_BILINEAR);
                 }
-                gDX.getTexUnit(channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+                gDX.getTexUnit(channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
             }
 
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
             edge_shader.unbind();
             dest.flush();
 
             if (channel > -1)
             {
-                gDX.getTexUnit(channel)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(channel)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
         }
 
         {
             // Bind setup:
             DXRenderTarget& dest = pipeline.mSMAABlendBuffer;
-            LLHLSLShader& blend_weights_shader = gSMAABlendWeightsProgram[fsaa_quality];
+            DXShaderProgram& blend_weights_shader = gSMAABlendWeightsProgram[fsaa_quality];
 
             dest.bindTarget();
             dest.clear(true, false);
@@ -3675,46 +3693,46 @@ void DXPipeline::generateSMAABuffers(LLPipeline& pipeline, DXRenderTarget* src)
             blend_weights_shader.uniform4fv(sSmaaRTMetrics, 1, rt_metrics);
             DXPipeline::bindSMAAStaticSamplers();
 
-            S32 edge_tex_channel = blend_weights_shader.enableTexture(LLShaderMgr::SMAA_EDGE_TEX, LLTexUnit::TT_TEXTURE);
+            S32 edge_tex_channel = blend_weights_shader.enableTexture(DXShaderLibrary::SMAA_EDGE_TEX, DXTexUnit::TT_TEXTURE);
             if (edge_tex_channel > -1)
             {
-                pipeline.mFXAAMap.bindTexture(0, edge_tex_channel, LLTexUnit::TFO_BILINEAR);
-                gDX.getTexUnit(edge_tex_channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+                pipeline.mFXAAMap.bindTexture(0, edge_tex_channel, DXTexUnit::TFO_BILINEAR);
+                gDX.getTexUnit(edge_tex_channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
             }
-            S32 area_tex_channel = blend_weights_shader.enableTexture(LLShaderMgr::SMAA_AREA_TEX, LLTexUnit::TT_TEXTURE);
+            S32 area_tex_channel = blend_weights_shader.enableTexture(DXShaderLibrary::SMAA_AREA_TEX, DXTexUnit::TT_TEXTURE);
             if (area_tex_channel > -1)
             {
                 // Same bindManual() no-op gap as mSMAASampleMap above, but hit unconditionally whenever
                 // RenderFSAAType==2 (not gated behind a settings toggle) - without this, SMAA's
                 // blend-weight pass silently read whatever texture happened to already be bound here.
-                gDX.getTexUnit(area_tex_channel)->bind(pipeline.mDXSMAAAreaMap, LLTexUnit::TAM_CLAMP, LLTexUnit::TFO_BILINEAR);
-                gDX.getTexUnit(area_tex_channel)->setTextureFilteringOption(LLTexUnit::TFO_BILINEAR);
-                gDX.getTexUnit(area_tex_channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+                gDX.getTexUnit(area_tex_channel)->bind(pipeline.mDXSMAAAreaMap, DXTexUnit::TAM_CLAMP, DXTexUnit::TFO_BILINEAR);
+                gDX.getTexUnit(area_tex_channel)->setTextureFilteringOption(DXTexUnit::TFO_BILINEAR);
+                gDX.getTexUnit(area_tex_channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
             }
-            S32 search_tex_channel = blend_weights_shader.enableTexture(LLShaderMgr::SMAA_SEARCH_TEX, LLTexUnit::TT_TEXTURE);
+            S32 search_tex_channel = blend_weights_shader.enableTexture(DXShaderLibrary::SMAA_SEARCH_TEX, DXTexUnit::TT_TEXTURE);
             if (search_tex_channel > -1)
             {
                 // Same bindManual() gap as mSMAAAreaMap just above.
-                gDX.getTexUnit(search_tex_channel)->bind(pipeline.mDXSMAASearchMap, LLTexUnit::TAM_CLAMP, LLTexUnit::TFO_BILINEAR);
-                gDX.getTexUnit(search_tex_channel)->setTextureFilteringOption(LLTexUnit::TFO_BILINEAR);
-                gDX.getTexUnit(search_tex_channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+                gDX.getTexUnit(search_tex_channel)->bind(pipeline.mDXSMAASearchMap, DXTexUnit::TAM_CLAMP, DXTexUnit::TFO_BILINEAR);
+                gDX.getTexUnit(search_tex_channel)->setTextureFilteringOption(DXTexUnit::TFO_BILINEAR);
+                gDX.getTexUnit(search_tex_channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
             }
 
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
             blend_weights_shader.unbind();
             dest.flush();
             if (edge_tex_channel > -1)
             {
-                gDX.getTexUnit(edge_tex_channel)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(edge_tex_channel)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
             if (area_tex_channel > -1)
             {
-                gDX.getTexUnit(area_tex_channel)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(area_tex_channel)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
             if (search_tex_channel > -1)
             {
-                gDX.getTexUnit(search_tex_channel)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(search_tex_channel)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
         }
     }
@@ -3744,7 +3762,7 @@ void DXPipeline::applySMAA(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
         {
             // Bind setup:
             DXRenderTarget* bound_target = dst;
-            LLHLSLShader& blend_shader = gSMAANeighborhoodBlendProgram[fsaa_quality];
+            DXShaderProgram& blend_shader = gSMAANeighborhoodBlendProgram[fsaa_quality];
 
             bound_target->bindTarget();
             bound_target->clear(true, false);
@@ -3753,31 +3771,31 @@ void DXPipeline::applySMAA(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
             blend_shader.uniform4fv(sSmaaRTMetrics, 1, rt_metrics);
             DXPipeline::bindSMAAStaticSamplers();
 
-            S32 diffuse_channel = blend_shader.enableTexture(LLShaderMgr::DEFERRED_DIFFUSE);
+            S32 diffuse_channel = blend_shader.enableTexture(DXShaderLibrary::DEFERRED_DIFFUSE);
             if (diffuse_channel > -1)
             {
-                src->bindTexture(0, diffuse_channel, LLTexUnit::TFO_BILINEAR);
-                gDX.getTexUnit(diffuse_channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+                src->bindTexture(0, diffuse_channel, DXTexUnit::TFO_BILINEAR);
+                gDX.getTexUnit(diffuse_channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
             }
 
-            S32 blend_channel = blend_shader.enableTexture(LLShaderMgr::SMAA_BLEND_TEX);
+            S32 blend_channel = blend_shader.enableTexture(DXShaderLibrary::SMAA_BLEND_TEX);
             if (blend_channel > -1)
             {
-                pipeline.mSMAABlendBuffer.bindTexture(0, blend_channel, LLTexUnit::TFO_BILINEAR);
+                pipeline.mSMAABlendBuffer.bindTexture(0, blend_channel, DXTexUnit::TFO_BILINEAR);
             }
 
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
             bound_target->flush();
             blend_shader.unbind();
             if (diffuse_channel > -1)
             {
-                gDX.getTexUnit(diffuse_channel)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(diffuse_channel)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
             if (blend_channel > -1)
             {
-                gDX.getTexUnit(blend_channel)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(blend_channel)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
         }
     }
@@ -3792,15 +3810,15 @@ void DXPipeline::applySMAA(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
 // ============================================================================
 
 // static
-void DXPipeline::bindLightFunc(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::bindLightFunc(LLPipeline& pipeline, DXShaderProgram& shader)
 {
-    S32 channel = shader.enableTexture(LLShaderMgr::DEFERRED_LIGHTFUNC);
+    S32 channel = shader.enableTexture(DXShaderLibrary::DEFERRED_LIGHTFUNC);
     if (channel > -1)
     {
-        gDX.getTexUnit(channel)->bind(pipeline.mDXLightFunc, LLTexUnit::TAM_CLAMP, LLTexUnit::TFO_TRILINEAR);
+        gDX.getTexUnit(channel)->bind(pipeline.mDXLightFunc, DXTexUnit::TAM_CLAMP, DXTexUnit::TFO_TRILINEAR);
     }
 
-    channel = shader.enableTexture(LLShaderMgr::DEFERRED_BRDF_LUT, LLTexUnit::TT_TEXTURE);
+    channel = shader.enableTexture(DXShaderLibrary::DEFERRED_BRDF_LUT, DXTexUnit::TT_TEXTURE);
     if (channel > -1)
     {
         pipeline.mPbrBrdfLut.bindTexture(0, channel);
@@ -3808,9 +3826,9 @@ void DXPipeline::bindLightFunc(LLPipeline& pipeline, LLHLSLShader& shader)
 }
 
 // static
-void DXPipeline::bindShadowMaps(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::bindShadowMaps(LLPipeline& pipeline, DXShaderProgram& shader)
 {
-    // DX_RENDER-only 3rd arg (see LLTexUnit::bind()): shadowUtil.hlsl declares shadowMap0-5Sampler as
+    // DX_RENDER-only 3rd arg (see DXTexUnit::bind()): shadowUtil.hlsl declares shadowMap0-5Sampler as
     // SamplerComparisonState (hardware PCF via .SampleCmp()), but this bind call always created a
     // regular filtering sampler otherwise - undefined behavior under D3D11. Ignored under GL, whose
     // equivalent (GL_TEXTURE_COMPARE_MODE) is set at shadow-target allocation time instead.
@@ -3819,7 +3837,7 @@ void DXPipeline::bindShadowMaps(LLPipeline& pipeline, LLHLSLShader& shader)
         DXRenderTarget* shadow_target = DXPipeline::getSunShadowTarget(pipeline, i);
         if (shadow_target)
         {
-            S32 channel = shader.enableTexture(LLShaderMgr::DEFERRED_SHADOW0 + i, LLTexUnit::TT_TEXTURE);
+            S32 channel = shader.enableTexture(DXShaderLibrary::DEFERRED_SHADOW0 + i, DXTexUnit::TT_TEXTURE);
             if (channel > -1)
             {
                 gDX.getTexUnit(channel)->bind(DXPipeline::getSunShadowTarget(pipeline, i), true, true);
@@ -3829,7 +3847,7 @@ void DXPipeline::bindShadowMaps(LLPipeline& pipeline, LLHLSLShader& shader)
 
     for (U32 i = 4; i < 6; i++)
     {
-        S32 channel = shader.enableTexture(LLShaderMgr::DEFERRED_SHADOW0 + i);
+        S32 channel = shader.enableTexture(DXShaderLibrary::DEFERRED_SHADOW0 + i);
         if (channel > -1)
         {
             DXRenderTarget* shadow_target = DXPipeline::getSpotShadowTarget(pipeline, i - 4);
@@ -3844,14 +3862,14 @@ void DXPipeline::bindShadowMaps(LLPipeline& pipeline, LLHLSLShader& shader)
     // registers >=16 (see pointShadowFace0-5 : register(t24-t29), shadowUtil.hlsl -
     // deliberately NOT t16-t21, which are already live registers belonging to
     // reflectionProbeF.hlsl/ssrResolveF.hlsl; see that file's comment) so
-    // LLTexUnit::bind()'s own `channel < 16` guard skips the normal coupled sampler
+    // DXTexUnit::bind()'s own `channel < 16` guard skips the normal coupled sampler
     // bind entirely (D3D11 PS sampler slots cap at 16 and are already fully committed
     // to s0-s7/s10-s15). enableTexture() is a no-op (-1) for any shader permutation
     // that doesn't declare pointShadowFaceN, so this is safe to call unconditionally.
     bool bound_any_point_face = false;
     for (U32 f = 0; f < 6; f++)
     {
-        S32 channel = shader.enableTexture(LLShaderMgr::POINT_SHADOW_FACE0 + f);
+        S32 channel = shader.enableTexture(DXShaderLibrary::POINT_SHADOW_FACE0 + f);
         if (channel > -1)
         {
             DXRenderTarget* point_shadow_target = &pipeline.mPointShadow[0][f];
@@ -3864,7 +3882,7 @@ void DXPipeline::bindShadowMaps(LLPipeline& pipeline, LLHLSLShader& shader)
     }
 
     // S24: decoupled comparison-sampler bind for pointShadowSampler (register s8) -
-    // LLTexUnit::bind() above skips its own PSSetSamplers call for channels >=16
+    // DXTexUnit::bind() above skips its own PSSetSamplers call for channels >=16
     // (D3D11 PS sampler slots cap at 16; the point-shadow face textures are bound
     // at t24-t29 for exactly this reason), so this sampler needs a direct bind
     // instead of the normal coupled SRV+sampler path. Same cached singleton
@@ -3877,7 +3895,7 @@ void DXPipeline::bindShadowMaps(LLPipeline& pipeline, LLHLSLShader& shader)
 }
 
 // static
-void DXPipeline::bindDeferredShaderFast(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::bindDeferredShaderFast(LLPipeline& pipeline, DXShaderProgram& shader)
 {
     if (shader.mCanBindFast)
     { // was previously fully bound, use fast path
@@ -3894,42 +3912,42 @@ void DXPipeline::bindDeferredShaderFast(LLPipeline& pipeline, LLHLSLShader& shad
 }
 
 // static
-void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, DXRenderTarget* light_target, DXRenderTarget* depth_target)
+void DXPipeline::bindDeferredShader(LLPipeline& pipeline, DXShaderProgram& shader, DXRenderTarget* light_target, DXRenderTarget* depth_target)
 {
     DXRenderTarget* deferred_target = &pipeline.mRT->deferredScreen;
     DXRenderTarget* deferred_light_target = &pipeline.mRT->deferredLight;
 
     shader.bind();
     S32 channel = 0;
-    channel = shader.enableTexture(LLShaderMgr::DEFERRED_DIFFUSE, LLTexUnit::TT_TEXTURE);
+    channel = shader.enableTexture(DXShaderLibrary::DEFERRED_DIFFUSE, DXTexUnit::TT_TEXTURE);
     if (channel > -1)
     {
-        deferred_target->bindTexture(0, channel, LLTexUnit::TFO_POINT); // frag_data[0]
-        gDX.getTexUnit(channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+        deferred_target->bindTexture(0, channel, DXTexUnit::TFO_POINT); // frag_data[0]
+        gDX.getTexUnit(channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
     }
 
-    channel = shader.enableTexture(LLShaderMgr::DEFERRED_SPECULAR, LLTexUnit::TT_TEXTURE);
+    channel = shader.enableTexture(DXShaderLibrary::DEFERRED_SPECULAR, DXTexUnit::TT_TEXTURE);
     if (channel > -1)
     {
-        deferred_target->bindTexture(1, channel, LLTexUnit::TFO_POINT); // frag_data[1]
-        gDX.getTexUnit(channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+        deferred_target->bindTexture(1, channel, DXTexUnit::TFO_POINT); // frag_data[1]
+        gDX.getTexUnit(channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
     }
 
-    channel = shader.enableTexture(LLShaderMgr::NORMAL_MAP, LLTexUnit::TT_TEXTURE);
+    channel = shader.enableTexture(DXShaderLibrary::NORMAL_MAP, DXTexUnit::TT_TEXTURE);
     if (channel > -1)
     {
-        deferred_target->bindTexture(2, channel, LLTexUnit::TFO_POINT); // frag_data[2]
-        gDX.getTexUnit(channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+        deferred_target->bindTexture(2, channel, DXTexUnit::TFO_POINT); // frag_data[2]
+        gDX.getTexUnit(channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
     }
 
-    channel = shader.enableTexture(LLShaderMgr::DEFERRED_EMISSIVE, LLTexUnit::TT_TEXTURE);
+    channel = shader.enableTexture(DXShaderLibrary::DEFERRED_EMISSIVE, DXTexUnit::TT_TEXTURE);
     if (channel > -1)
     {
-        deferred_target->bindTexture(3, channel, LLTexUnit::TFO_POINT); // frag_data[3]
-        gDX.getTexUnit(channel)->setTextureAddressMode(LLTexUnit::TAM_CLAMP);
+        deferred_target->bindTexture(3, channel, DXTexUnit::TFO_POINT); // frag_data[3]
+        gDX.getTexUnit(channel)->setTextureAddressMode(DXTexUnit::TAM_CLAMP);
     }
 
-    channel = shader.enableTexture(LLShaderMgr::DEFERRED_DEPTH, LLTexUnit::TT_TEXTURE);
+    channel = shader.enableTexture(DXShaderLibrary::DEFERRED_DEPTH, DXTexUnit::TT_TEXTURE);
     if (channel > -1)
     {
         if (depth_target)
@@ -3942,7 +3960,7 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
         }
     }
 
-    channel = shader.enableTexture(LLShaderMgr::EXPOSURE_MAP);
+    channel = shader.enableTexture(DXShaderLibrary::EXPOSURE_MAP);
     if (channel > -1)
     {
         gDX.getTexUnit(channel)->bind(&pipeline.mExposureMap);
@@ -3958,22 +3976,22 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
     // shader that needs them - a real reflection or per-shader-declares
     // check would need to be built from scratch, not restored.
 
-    channel = shader.enableTexture(LLShaderMgr::DEFERRED_NOISE);
+    channel = shader.enableTexture(DXShaderLibrary::DEFERRED_NOISE);
     if (channel > -1)
     {
-        gDX.getTexUnit(channel)->bind(pipeline.mDXNoiseMap, LLTexUnit::TAM_WRAP, LLTexUnit::TFO_POINT);
+        gDX.getTexUnit(channel)->bind(pipeline.mDXNoiseMap, DXTexUnit::TAM_WRAP, DXTexUnit::TFO_POINT);
     }
 
     DXPipeline::bindLightFunc(pipeline, shader);
 
 
     light_target = light_target ? light_target : deferred_light_target;
-    channel = shader.enableTexture(LLShaderMgr::DEFERRED_LIGHT, LLTexUnit::TT_TEXTURE);
+    channel = shader.enableTexture(DXShaderLibrary::DEFERRED_LIGHT, DXTexUnit::TT_TEXTURE);
     if (channel > -1)
     {
         if (light_target->isComplete())
         {
-            light_target->bindTexture(0, channel, LLTexUnit::TFO_POINT);
+            light_target->bindTexture(0, channel, DXTexUnit::TFO_POINT);
         }
         else
         {
@@ -3996,7 +4014,7 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
         mat[i + 80] = glm::value_ptr(pipeline.mSunShadowMatrix[5])[i];
     }
 
-    shader.uniformMatrix4fv(LLShaderMgr::DEFERRED_SHADOW_MATRIX, 6, false, mat);
+    shader.uniformMatrix4fv(DXShaderLibrary::DEFERRED_SHADOW_MATRIX, 6, false, mat);
 
     // S24: real-time point/omni light shadows - 6 face matrices for the 1 slot,
     // uploaded once per frame same as the sun/spot matrices above.
@@ -4008,10 +4026,10 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
             point_mat[f * 16 + i] = glm::value_ptr(pipeline.mPointShadowMatrix[0][f])[i];
         }
     }
-    shader.uniformMatrix4fv(LLShaderMgr::POINT_SHADOW_MATRIX, 6, false, point_mat);
+    shader.uniformMatrix4fv(DXShaderLibrary::POINT_SHADOW_MATRIX, 6, false, point_mat);
     static LLCachedControl<F32> point_shadow_bias(gSavedSettings, "RenderPointShadowBias", -0.0002f);
-    shader.uniform1f(LLShaderMgr::POINT_SHADOW_BIAS, point_shadow_bias);
-    shader.uniform2f(LLShaderMgr::POINT_SHADOW_RES, (F32)pipeline.mPointShadow[0][0].getWidth(), (F32)pipeline.mPointShadow[0][0].getHeight());
+    shader.uniform1f(DXShaderLibrary::POINT_SHADOW_BIAS, point_shadow_bias);
+    shader.uniform2f(DXShaderLibrary::POINT_SHADOW_RES, (F32)pipeline.mPointShadow[0][0].getWidth(), (F32)pipeline.mPointShadow[0][0].getHeight());
 
     // S24: sampleCubeShadow()'s dominant-axis face SELECTION must run in world/
     // agent space, since the 6 face matrices are built from fixed world-space
@@ -4031,7 +4049,7 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
         F32 rot[9] = { m[0], m[1], m[2],
                        m[4], m[5], m[6],
                        m[8], m[9], m[10] };
-        shader.uniformMatrix3fv(LLShaderMgr::POINT_SHADOW_INV_VIEW_ROT, 1, true, rot);
+        shader.uniformMatrix3fv(DXShaderLibrary::POINT_SHADOW_INV_VIEW_ROT, 1, true, rot);
     }
 
 
@@ -4044,7 +4062,7 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
     bool use_legacy_env_map = DXPipeline::shouldUseLegacyEnvMap();
     if (use_legacy_env_map)
     {
-        channel = shader.enableTexture(LLShaderMgr::ENVIRONMENT_MAP, LLTexUnit::TT_CUBE_MAP);
+        channel = shader.enableTexture(DXShaderLibrary::ENVIRONMENT_MAP, DXTexUnit::TT_CUBE_MAP);
         if (channel > -1)
         {
             DXCubeMap* cube_map = gSky.mVOSkyp ? gSky.mVOSkyp->getCubeMap() : NULL;
@@ -4060,7 +4078,7 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
                           m[4], m[5], m[6],
                           m[8], m[9], m[10] };
 
-            shader.uniformMatrix3fv(LLShaderMgr::DEFERRED_ENV_MAT, 1, true, mat);
+            shader.uniformMatrix3fv(DXShaderLibrary::DEFERRED_ENV_MAT, 1, true, mat);
         }
     }
 
@@ -4068,22 +4086,22 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
 
     /*if (gCubeSnapshot)
     { // we only really care about the first two values, but the shader needs increasing separation between clip planes
-        shader.uniform4f(LLShaderMgr::DEFERRED_SHADOW_CLIP, 1.f, 64.f, 128.f, 256.f);
+        shader.uniform4f(DXShaderLibrary::DEFERRED_SHADOW_CLIP, 1.f, 64.f, 128.f, 256.f);
     }
     else*/
     {
-        shader.uniform4fv(LLShaderMgr::DEFERRED_SHADOW_CLIP, 1, pipeline.mSunClipPlanes.mV);
+        shader.uniform4fv(DXShaderLibrary::DEFERRED_SHADOW_CLIP, 1, pipeline.mSunClipPlanes.mV);
     }
-    shader.uniform1f(LLShaderMgr::DEFERRED_SUN_WASH, DXPipeline::RenderDeferredSunWash);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SHADOW_NOISE, DXPipeline::RenderShadowNoise);
-    shader.uniform1f(LLShaderMgr::DEFERRED_BLUR_SIZE, DXPipeline::RenderShadowBlurSize);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SUN_WASH, DXPipeline::RenderDeferredSunWash);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SHADOW_NOISE, DXPipeline::RenderShadowNoise);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_BLUR_SIZE, DXPipeline::RenderShadowBlurSize);
 
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSAO_RADIUS, DXPipeline::RenderSSAOScale);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSAO_MAX_RADIUS, (F32)DXPipeline::RenderSSAOMaxScale);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSAO_RADIUS, DXPipeline::RenderSSAOScale);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSAO_MAX_RADIUS, (F32)DXPipeline::RenderSSAOMaxScale);
 
     F32 ssao_factor = DXPipeline::RenderSSAOFactor;
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSAO_FACTOR, ssao_factor);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSAO_FACTOR_INV, 1.0f / ssao_factor);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSAO_FACTOR, ssao_factor);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSAO_FACTOR_INV, 1.0f / ssao_factor);
 
     LLVector3 ssao_effect = DXPipeline::RenderSSAOEffect;
     F32 matrix_diag = (ssao_effect[0] + 2.0f * ssao_effect[1]) / 3.0f;
@@ -4093,30 +4111,30 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
     F32 ssao_effect_mat[] = { matrix_diag, matrix_nondiag, matrix_nondiag,
                                 matrix_nondiag, matrix_diag, matrix_nondiag,
                                 matrix_nondiag, matrix_nondiag, matrix_diag };
-    shader.uniformMatrix3fv(LLShaderMgr::DEFERRED_SSAO_EFFECT_MAT, 1, false, ssao_effect_mat);
+    shader.uniformMatrix3fv(DXShaderLibrary::DEFERRED_SSAO_EFFECT_MAT, 1, false, ssao_effect_mat);
 
     //F32 shadow_offset_error = 1.f + RenderShadowOffsetError * fabsf(LLViewerCamera::getInstance()->getOrigin().mV[2]);
     F32 shadow_bias_error = DXPipeline::RenderShadowBiasError * fabsf(LLViewerCamera::getInstance()->getOrigin().mV[2]) / 3000.f;
     F32 shadow_bias = DXPipeline::RenderShadowBias + shadow_bias_error;
 
-    shader.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES, (F32)deferred_target->getWidth(), (F32)deferred_target->getHeight());
-    shader.uniform1f(LLShaderMgr::DEFERRED_NEAR_CLIP, LLViewerCamera::getInstance()->getNear() * 2.f);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SHADOW_OFFSET, DXPipeline::RenderShadowOffset); //*shadow_offset_error);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SHADOW_BIAS, shadow_bias);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SPOT_SHADOW_OFFSET, DXPipeline::RenderSpotShadowOffset);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SPOT_SHADOW_BIAS, DXPipeline::RenderSpotShadowBias);
+    shader.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)deferred_target->getWidth(), (F32)deferred_target->getHeight());
+    shader.uniform1f(DXShaderLibrary::DEFERRED_NEAR_CLIP, LLViewerCamera::getInstance()->getNear() * 2.f);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SHADOW_OFFSET, DXPipeline::RenderShadowOffset); //*shadow_offset_error);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SHADOW_BIAS, shadow_bias);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SPOT_SHADOW_OFFSET, DXPipeline::RenderSpotShadowOffset);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SPOT_SHADOW_BIAS, DXPipeline::RenderSpotShadowBias);
 
-    shader.uniform3fv(LLShaderMgr::DEFERRED_SUN_DIR, 1, pipeline.mTransformedSunDir.mV);
-    shader.uniform3fv(LLShaderMgr::DEFERRED_MOON_DIR, 1, pipeline.mTransformedMoonDir.mV);
-    shader.uniform2f(LLShaderMgr::DEFERRED_SHADOW_RES, (F32)pipeline.mRT->shadow[0].getWidth(), (F32)pipeline.mRT->shadow[0].getHeight());
-    shader.uniform2f(LLShaderMgr::DEFERRED_PROJ_SHADOW_RES, (F32)pipeline.mSpotShadow[0].getWidth(), (F32)pipeline.mSpotShadow[0].getHeight());
-    shader.uniform1f(LLShaderMgr::DEFERRED_DEPTH_CUTOFF, DXPipeline::RenderEdgeDepthCutoff);
-    shader.uniform1f(LLShaderMgr::DEFERRED_NORM_CUTOFF, DXPipeline::RenderEdgeNormCutoff);
+    shader.uniform3fv(DXShaderLibrary::DEFERRED_SUN_DIR, 1, pipeline.mTransformedSunDir.mV);
+    shader.uniform3fv(DXShaderLibrary::DEFERRED_MOON_DIR, 1, pipeline.mTransformedMoonDir.mV);
+    shader.uniform2f(DXShaderLibrary::DEFERRED_SHADOW_RES, (F32)pipeline.mRT->shadow[0].getWidth(), (F32)pipeline.mRT->shadow[0].getHeight());
+    shader.uniform2f(DXShaderLibrary::DEFERRED_PROJ_SHADOW_RES, (F32)pipeline.mSpotShadow[0].getWidth(), (F32)pipeline.mSpotShadow[0].getHeight());
+    shader.uniform1f(DXShaderLibrary::DEFERRED_DEPTH_CUTOFF, DXPipeline::RenderEdgeDepthCutoff);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_NORM_CUTOFF, DXPipeline::RenderEdgeNormCutoff);
 
     // MODELVIEW_DELTA_MATRIX/INVERSE_MODELVIEW_DELTA_MATRIX are uploaded once, in bindReflectionProbes(shader)
     // (called earlier in this function) - do not re-upload them here too.
 
-    shader.uniform1i(LLShaderMgr::CUBE_SNAPSHOT, gCubeSnapshot ? 1 : 0);
+    shader.uniform1i(DXShaderLibrary::CUBE_SNAPSHOT, gCubeSnapshot ? 1 : 0);
 
     // S24: see the getUniformLocation() removal comment above - same
     // permanently-false gate, this upload has never actually run.
@@ -4131,45 +4149,45 @@ void DXPipeline::bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, 
         sun_diffuse *= auto_adjust_sun_color_scale;
     }
 
-    shader.uniform3fv(LLShaderMgr::SUNLIGHT_COLOR, 1, sun_diffuse.mV);
-    shader.uniform3fv(LLShaderMgr::MOONLIGHT_COLOR, 1, pipeline.mMoonDiffuse.mV);
+    shader.uniform3fv(DXShaderLibrary::SUNLIGHT_COLOR, 1, sun_diffuse.mV);
+    shader.uniform3fv(DXShaderLibrary::MOONLIGHT_COLOR, 1, pipeline.mMoonDiffuse.mV);
 
-    shader.uniform1f(LLShaderMgr::REFLECTION_PROBE_MAX_LOD, pipeline.mSphereProbes.getMaxProbeLOD());
+    shader.uniform1f(DXShaderLibrary::REFLECTION_PROBE_MAX_LOD, pipeline.mSphereProbes.getMaxProbeLOD());
 }
 
 // static
-void DXPipeline::unbindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::unbindDeferredShader(LLPipeline& pipeline, DXShaderProgram& shader)
 {
     DXRenderTarget* deferred_target = &pipeline.mRT->deferredScreen;
     DXRenderTarget* deferred_light_target = &pipeline.mRT->deferredLight;
 
-    shader.disableTexture(LLShaderMgr::NORMAL_MAP, LLTexUnit::TT_TEXTURE);
-    shader.disableTexture(LLShaderMgr::DEFERRED_DIFFUSE, LLTexUnit::TT_TEXTURE);
-    shader.disableTexture(LLShaderMgr::DEFERRED_SPECULAR, LLTexUnit::TT_TEXTURE);
-    shader.disableTexture(LLShaderMgr::DEFERRED_EMISSIVE, LLTexUnit::TT_TEXTURE);
-    shader.disableTexture(LLShaderMgr::DEFERRED_BRDF_LUT);
-    //shader.disableTexture(LLShaderMgr::DEFERRED_DEPTH, LLTexUnit::TT_TEXTURE);
-    shader.disableTexture(LLShaderMgr::DEFERRED_DEPTH, LLTexUnit::TT_TEXTURE);
-    shader.disableTexture(LLShaderMgr::DEFERRED_LIGHT, LLTexUnit::TT_TEXTURE);
-    shader.disableTexture(LLShaderMgr::DIFFUSE_MAP);
-    shader.disableTexture(LLShaderMgr::DEFERRED_BLOOM);
+    shader.disableTexture(DXShaderLibrary::NORMAL_MAP, DXTexUnit::TT_TEXTURE);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_DIFFUSE, DXTexUnit::TT_TEXTURE);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_SPECULAR, DXTexUnit::TT_TEXTURE);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_EMISSIVE, DXTexUnit::TT_TEXTURE);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_BRDF_LUT);
+    //shader.disableTexture(DXShaderLibrary::DEFERRED_DEPTH, DXTexUnit::TT_TEXTURE);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_DEPTH, DXTexUnit::TT_TEXTURE);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_LIGHT, DXTexUnit::TT_TEXTURE);
+    shader.disableTexture(DXShaderLibrary::DIFFUSE_MAP);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_BLOOM);
 
     for (U32 i = 0; i < 4; i++)
     {
-        shader.disableTexture(LLShaderMgr::DEFERRED_SHADOW0 + i);
+        shader.disableTexture(DXShaderLibrary::DEFERRED_SHADOW0 + i);
     }
 
     for (U32 i = 4; i < 6; i++)
     {
-        shader.disableTexture(LLShaderMgr::DEFERRED_SHADOW0 + i);
+        shader.disableTexture(DXShaderLibrary::DEFERRED_SHADOW0 + i);
     }
 
-    shader.disableTexture(LLShaderMgr::DEFERRED_NOISE);
-    shader.disableTexture(LLShaderMgr::DEFERRED_LIGHTFUNC);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_NOISE);
+    shader.disableTexture(DXShaderLibrary::DEFERRED_LIGHTFUNC);
 
     if (!DXPipeline::sReflectionProbesEnabled)
     {
-        S32 channel = shader.disableTexture(LLShaderMgr::ENVIRONMENT_MAP, LLTexUnit::TT_CUBE_MAP);
+        S32 channel = shader.disableTexture(DXShaderLibrary::ENVIRONMENT_MAP, DXTexUnit::TT_CUBE_MAP);
         if (channel > -1)
         {
             DXCubeMap* cube_map = gSky.mVOSkyp ? gSky.mVOSkyp->getCubeMap() : NULL;
@@ -4182,13 +4200,13 @@ void DXPipeline::unbindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader
 
     DXPipeline::unbindReflectionProbes(pipeline, shader);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.getTexUnit(0)->activate();
     shader.unbind();
 }
 
 // static
-void DXPipeline::setEnvMat(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::setEnvMat(LLPipeline& pipeline, DXShaderProgram& shader)
 {
     // Must read gDXModelView here, not gDX's own internal matrix stack (getModelviewMatrix()): that
     // stack is touched by far more systems within a single frame (shadow cascades, water reflection,
@@ -4200,11 +4218,11 @@ void DXPipeline::setEnvMat(LLPipeline& pipeline, LLHLSLShader& shader)
                     m[4], m[5], m[6],
                     m[8], m[9], m[10] };
 
-    shader.uniformMatrix3fv(LLShaderMgr::DEFERRED_ENV_MAT, 1, true, mat);
+    shader.uniformMatrix3fv(DXShaderLibrary::DEFERRED_ENV_MAT, 1, true, mat);
 }
 
 // static
-void DXPipeline::bindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::bindReflectionProbes(LLPipeline& pipeline, DXShaderProgram& shader)
 {
     //static LLCachedControl <bool> stereo(gSavedSettings,"StereoMode",false); // might be redundant now placemarker
     if (!DXPipeline::sReflectionProbesEnabled)
@@ -4212,7 +4230,7 @@ void DXPipeline::bindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader
         return;
     }
 
-    S32 channel = shader.enableTexture(LLShaderMgr::REFLECTION_PROBES, LLTexUnit::TT_CUBE_MAP_ARRAY);
+    S32 channel = shader.enableTexture(DXShaderLibrary::REFLECTION_PROBES, DXTexUnit::TT_CUBE_MAP_ARRAY);
     bool bound = false;
     if (channel > -1 && pipeline.mSphereProbes.hasProbeCubes())
     {
@@ -4220,7 +4238,7 @@ void DXPipeline::bindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader
         bound = true;
     }
 
-    channel = shader.enableTexture(LLShaderMgr::IRRADIANCE_PROBES, LLTexUnit::TT_CUBE_MAP_ARRAY);
+    channel = shader.enableTexture(DXShaderLibrary::IRRADIANCE_PROBES, DXTexUnit::TT_CUBE_MAP_ARRAY);
     if (channel > -1 && pipeline.mSphereProbes.hasProbeCubes())
     {
         pipeline.mSphereProbes.bindIrradiance(channel);
@@ -4229,7 +4247,7 @@ void DXPipeline::bindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader
 
     if (DXPipeline::RenderMirrors)
     {
-        channel = shader.enableTexture(LLShaderMgr::HERO_PROBE, LLTexUnit::TT_CUBE_MAP_ARRAY);
+        channel = shader.enableTexture(DXShaderLibrary::HERO_PROBE, DXTexUnit::TT_CUBE_MAP_ARRAY);
         if (channel > -1 && pipeline.mMirrorProbes.hasProbeCubes())
         {
             pipeline.mMirrorProbes.bindRadiance(channel);
@@ -4260,11 +4278,11 @@ void DXPipeline::bindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader
 }
 
 // static
-void DXPipeline::bindSSRUniforms(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::bindSSRUniforms(LLPipeline& pipeline, DXShaderProgram& shader)
 {
     S32 channel = -1;
 
-    channel = shader.enableTexture(LLShaderMgr::SCENE_MAP);
+    channel = shader.enableTexture(DXShaderLibrary::SCENE_MAP);
     if (channel > -1)
     {
         gDX.getTexUnit(channel)->bind(&pipeline.mSceneMap);
@@ -4274,35 +4292,53 @@ void DXPipeline::bindSSRUniforms(LLPipeline& pipeline, LLHLSLShader& shader)
     bool isWaterShader = (&shader == &gWaterProgram || &shader == &gUnderWaterProgram);
 
     S32 ssrIterations = isWaterShader ? DXPipeline::RenderWaterSSRIterations : DXPipeline::RenderScreenSpaceReflectionIterations;
-    F32 ssrRayStep = isWaterShader ? DXPipeline::RenderWaterSSRRayStep : DXPipeline::RenderScreenSpaceReflectionRayStep;
 
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_ITR_COUNT, (F32)ssrIterations);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_DIST_BIAS, DXPipeline::RenderScreenSpaceReflectionDistanceBias);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_RAY_STEP, ssrRayStep);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_GLOSSY_SAMPLES, (F32)DXPipeline::RenderScreenSpaceReflectionGlossySamples);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_REJECT_BIAS, DXPipeline::RenderScreenSpaceReflectionDepthRejectBias);
-    pipeline.mPoissonOffset++;
-
-    if (pipeline.mPoissonOffset > 128 - DXPipeline::RenderScreenSpaceReflectionGlossySamples)
-        pipeline.mPoissonOffset = 0;
-
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_NOISE_SINE, (F32)pipeline.mPoissonOffset);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_ADAPTIVE_STEP_MULT, DXPipeline::RenderScreenSpaceReflectionAdaptiveStepMultiplier);
-    shader.uniform1f(LLShaderMgr::DEFERRED_SSR_GLOSS_THRESHOLD, DXPipeline::RenderScreenSpaceReflectionGlossThreshold);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSR_ITR_COUNT, (F32)(isWaterShader ? ssrIterations * 4 : ssrIterations));   // water slider is in 16-pixel units, the march in 4-pixel notches
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSR_DIST_BIAS, DXPipeline::RenderScreenSpaceReflectionDistanceBias);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSR_REJECT_BIAS, DXPipeline::RenderScreenSpaceReflectionDepthRejectBias);
+    shader.uniform1f(DXShaderLibrary::DEFERRED_SSR_GLOSS_THRESHOLD, DXPipeline::RenderScreenSpaceReflectionGlossThreshold);
     static LLCachedControl<F32> ssr_miss_fill_setting(gSavedSettings, "RenderSSRMissFill", 0.25f);
     static LLStaticHashedString sSSRMissFill("ssr_miss_fill");
     shader.uniform1f(sSSRMissFill, ssr_miss_fill_setting);
+
+    // look and shape controls, packed (screenSpaceReflUtil.hlsl ssr_shape_a/b/c); c.w = 1 marks them as uploaded
+    static LLCachedControl<F32> ssr_reach(gSavedSettings, "RenderSSRReach", 30.f);
+    static LLCachedControl<F32> ssr_reach_fade(gSavedSettings, "RenderSSRReachFade", 2.f);
+    static LLCachedControl<F32> ssr_thickness(gSavedSettings, "RenderSSRThickness", 8.f);
+    static LLCachedControl<F32> ssr_blur(gSavedSettings, "RenderSSRRoughnessBlur", 1.4f);
+    static LLCachedControl<F32> ssr_brightness(gSavedSettings, "RenderSSRBrightness", 0.8f);
+    static LLCachedControl<F32> ssr_saturation(gSavedSettings, "RenderSSRSaturation", 1.2f);
+    static LLCachedControl<F32> ssr_highlight(gSavedSettings, "RenderSSRHighlightPop", 0.5f);
+    static LLCachedControl<F32> ssr_edge(gSavedSettings, "RenderSSREdgeHold", 16.f);
+    static LLCachedControl<F32> ssr_grazing(gSavedSettings, "RenderSSRGrazingHold", 5.5f);
+    static LLStaticHashedString sSSRShapeA("ssr_shape_a");
+    static LLStaticHashedString sSSRShapeB("ssr_shape_b");
+    static LLStaticHashedString sSSRShapeC("ssr_shape_c");
+    static LLStaticHashedString sSSRShapeD("ssr_shape_d");
+    static LLCachedControl<F32> ssr_march_blend(gSavedSettings, "RenderSSRMarchBlend", 15.f);
+    static LLCachedControl<F32> ssr_march_soft(gSavedSettings, "RenderSSRMarchSoftness", 45.f);
+    static LLCachedControl<F32> ssr_diss_gap(gSavedSettings, "RenderSSRDissolveGap", 1.f);
+    static LLCachedControl<F32> ssr_diss_blur(gSavedSettings, "RenderSSRDissolveBlur", 0.2f);
+    static LLCachedControl<F32> ssr_diss_start(gSavedSettings, "RenderSSRDissolveStart", 5.f);
+    static LLCachedControl<F32> ssr_diss_range(gSavedSettings, "RenderSSRDissolveRange", 20.f);
+    static LLCachedControl<F32> ssr_nbr(gSavedSettings, "RenderSSRNeighbourFill", 5.f);
+    static LLStaticHashedString sSSRShapeE("ssr_shape_e");
+    shader.uniform4f(sSSRShapeA, llclamp(ssr_reach(), 4.f, 60.f), llclamp(ssr_reach_fade(), 1.f, 6.f), llclamp(ssr_thickness(), 0.f, 24.f), llclamp(ssr_blur(), 0.f, 4.f));
+    shader.uniform4f(sSSRShapeB, llclamp(ssr_brightness(), 0.5f, 3.f), llclamp(ssr_saturation(), 0.f, 2.f), llclamp(ssr_highlight(), 0.f, 4.f), 0.f);
+    shader.uniform4f(sSSRShapeC, llclamp(ssr_edge(), 2.f, 64.f), llclamp(ssr_grazing(), 1.f, 12.f), 0.f, 1.f);
+    shader.uniform4f(sSSRShapeD, llclamp(ssr_march_blend(), 0.f, 128.f), llclamp(ssr_march_soft(), 0.f, 64.f), llclamp(ssr_diss_gap(), 0.f, 2.f), llclamp(ssr_diss_blur(), 0.f, 2.f));
+    shader.uniform4f(sSSRShapeE, llclamp(ssr_diss_start(), 0.f, 128.f), llclamp(ssr_diss_range(), 1.f, 128.f), llclamp(ssr_nbr(), 0.f, 16.f), 0.f);
 
     // doProbeSample()'s SSR gate is `cube_snapshot != 1 && glossiness >= ssrGlossThreshold`
     // (reflectionProbeF.hlsl). Must upload CUBE_SNAPSHOT here too, not just from bindDeferredShader() -
     // callers of this function that skip that upload leave the shader's copy holding whatever a real
     // reflection-probe capture pass last left in that constant buffer slot (reads as 1), permanently
     // defeating cube_snapshot != 1 and zeroing SSR regardless of angle/distance/glossiness.
-    shader.uniform1i(LLShaderMgr::CUBE_SNAPSHOT, gCubeSnapshot ? 1 : 0);
+    shader.uniform1i(DXShaderLibrary::CUBE_SNAPSHOT, gCubeSnapshot ? 1 : 0);
 
-    // modelview_delta/inv_modelview_delta (screenSpaceReflUtil.glsl's "transform from last camera space
-    // to current camera space") have real LLShaderMgr entries but were never uploaded from anywhere in
-    // the engine. get_current_modelview()/get_last_modelview() (llrender.cpp) are the same
+    // modelview_delta/inv_modelview_delta (screenSpaceReflUtil.hlsl's "transform from last camera space
+    // to current camera space") have real DXShaderLibrary entries but were never uploaded from anywhere in
+    // the engine. get_current_modelview()/get_last_modelview() (DXRenderMatrix.cpp) are the same
     // backend-agnostic accessors used elsewhere for this delta pattern; gDXLastModelView is captured
     // every frame by DXPipeline::renderGeomPostDeferred(), mirroring GL's own body (which never runs
     // under DX_RENDER).
@@ -4311,18 +4347,18 @@ void DXPipeline::bindSSRUniforms(LLPipeline& pipeline, LLHLSLShader& shader)
         glm::mat4 last_modelview = get_last_modelview();
         glm::mat4 modelview_delta = cur_modelview * glm::inverse(last_modelview);
         glm::mat4 inv_modelview_delta = glm::inverse(modelview_delta);
-        shader.uniformMatrix4fv(LLShaderMgr::MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(modelview_delta));
-        shader.uniformMatrix4fv(LLShaderMgr::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
+        shader.uniformMatrix4fv(DXShaderLibrary::MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(modelview_delta));
+        shader.uniformMatrix4fv(DXShaderLibrary::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
 
         // screenSpaceReflUtil.hlsl's ray march reprojects into last-frame view space via
         // inv_modelview_delta above, then needs LAST frame's projection matrix (not this frame's) to
         // turn that into a screen UV - get_last_projection(), same accessor family as
         // get_last_modelview() above.
         glm::mat4 last_projection = get_last_projection();
-        shader.uniformMatrix4fv(LLShaderMgr::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(last_projection));
+        shader.uniformMatrix4fv(DXShaderLibrary::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(last_projection));
     }
 
-    channel = shader.enableTexture(LLShaderMgr::SCENE_DEPTH);
+    channel = shader.enableTexture(DXShaderLibrary::SCENE_DEPTH);
     if (channel > -1)
     {
         gDX.getTexUnit(channel)->bind(&pipeline.mSceneMap, true);
@@ -4330,9 +4366,9 @@ void DXPipeline::bindSSRUniforms(LLPipeline& pipeline, LLHLSLShader& shader)
 }
 
 // static
-void DXPipeline::bindSSRBuffer(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::bindSSRBuffer(LLPipeline& pipeline, DXShaderProgram& shader)
 {
-    S32 channel = shader.enableTexture(LLShaderMgr::SSR_BUFFER);
+    S32 channel = shader.enableTexture(DXShaderLibrary::SSR_BUFFER);
     DXRenderTarget* source = pipeline.mSSRResolveReady ? &pipeline.mSSRResolved[pipeline.mSSRLastResolved] : &pipeline.mSSRBuffer;
     if (channel > -1 && source->isComplete())
     {
@@ -4376,7 +4412,7 @@ void DXPipeline::renderSSRPass(LLPipeline& pipeline)
         DXStateDisable   cullface(DX_CULL_FACE);
 
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
     }
 
     pipeline.mSSRBuffer.flush();
@@ -4403,12 +4439,12 @@ void DXPipeline::renderSSRResolve(LLPipeline& pipeline)
     gSSRResolveProgram.bind();
     DXPipeline::bindDeferredShader(pipeline, gSSRResolveProgram);
 
-    S32 raw_channel = gSSRResolveProgram.enableTexture(LLShaderMgr::SSR_BUFFER);
+    S32 raw_channel = gSSRResolveProgram.enableTexture(DXShaderLibrary::SSR_BUFFER);
     if (raw_channel > -1)
     {
         gDX.getTexUnit(raw_channel)->bind(&pipeline.mSSRBuffer);
     }
-    S32 history_channel = gSSRResolveProgram.enableTexture(LLShaderMgr::SSR_HISTORY);
+    S32 history_channel = gSSRResolveProgram.enableTexture(DXShaderLibrary::SSR_HISTORY);
     if (history_channel > -1)
     {
         gDX.getTexUnit(history_channel)->bind(&pipeline.mSSRResolved[prev]);
@@ -4419,8 +4455,8 @@ void DXPipeline::renderSSRResolve(LLPipeline& pipeline)
     glm::mat4 last_modelview = get_last_modelview();
     glm::mat4 modelview_delta = cur_modelview * glm::inverse(last_modelview);
     glm::mat4 inv_modelview_delta = glm::inverse(modelview_delta);
-    gSSRResolveProgram.uniformMatrix4fv(LLShaderMgr::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
-    gSSRResolveProgram.uniformMatrix4fv(LLShaderMgr::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(get_last_projection()));
+    gSSRResolveProgram.uniformMatrix4fv(DXShaderLibrary::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
+    gSSRResolveProgram.uniformMatrix4fv(DXShaderLibrary::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(get_last_projection()));
 
     static LLStaticHashedString sHistoryValid("ssr_history_valid");
     gSSRResolveProgram.uniform1i(sHistoryValid, pipeline.mSSRHistoryValid ? 1 : 0);
@@ -4431,7 +4467,7 @@ void DXPipeline::renderSSRResolve(LLPipeline& pipeline)
         DXStateDisable   cullface(DX_CULL_FACE);
 
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
     }
 
     pipeline.mSSRResolved[cur].flush();
@@ -4444,15 +4480,15 @@ void DXPipeline::renderSSRResolve(LLPipeline& pipeline)
 }
 
 // static
-void DXPipeline::unbindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader)
+void DXPipeline::unbindReflectionProbes(LLPipeline& pipeline, DXShaderProgram& shader)
 {
-    S32 channel = shader.disableTexture(LLShaderMgr::REFLECTION_PROBES, LLTexUnit::TT_CUBE_MAP);
+    S32 channel = shader.disableTexture(DXShaderLibrary::REFLECTION_PROBES, DXTexUnit::TT_CUBE_MAP);
     if (channel > -1 && pipeline.mSphereProbes.hasProbeCubes())
     {
         pipeline.mSphereProbes.unbindProbeCubes(channel);
         if (channel == 0)
         {
-            gDX.getTexUnit(channel)->enable(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(channel)->enable(DXTexUnit::TT_TEXTURE);
         }
     }
 }
@@ -4549,8 +4585,8 @@ void DXPipeline::renderAlphaObjects(LLPipeline& pipeline, bool rigged)
     // materials, so this program's own cutoff needs reasserting after
     // that - with DXShader's skip-if-unchanged uniform fix already in
     // place, a same-value reassert like this is nearly free anyway.
-    // Deliberately NOT touching the global LLHLSLShader::bind()'s own
-    // missing already-bound dedup (llhlslshader.cpp) - that omission is a
+    // Deliberately NOT touching the global DXShaderProgram::bind()'s own
+    // missing already-bound dedup (DXShaderProgram.cpp) - that omission is a
     // deliberate S24 decision because DXUIBatch can desync
     // sCurBoundShaderPtr behind its back; this loop issues no UI-batch
     // draws, so a loop-local cache here is safe on its own terms.
@@ -4584,10 +4620,10 @@ void DXPipeline::renderAlphaObjects(LLPipeline& pipeline, bool rigged)
                 if (last != GLTF)
                 {
                     gDeferredShadowGLTFAlphaBlendProgram.bind(rigged);
-                    LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up);
                     last = GLTF;
                 }
-                LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF_RIGGED);
+                DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF_RIGGED);
                 if (LLRenderPass::uploadMatrixPalette(pparams->mAvatar, pparams->mSkinInfo, lastAvatarGLTF, lastMeshIdGLTF, skipLastSkinGLTF))
                 {
                     LLRenderPass::pushGLTFBatch(*pparams);
@@ -4598,8 +4634,8 @@ void DXPipeline::renderAlphaObjects(LLPipeline& pipeline, bool rigged)
                 if (last != MASK)
                 {
                     gDeferredShadowAlphaMaskProgram.bind(rigged);
-                    LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up);
-                    LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF_RIGGED);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up);
+                    DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF_RIGGED);
                     last = MASK;
                 }
                 if (pipeline.getSimplePool()->uploadMatrixPalette(pparams->mAvatar, pparams->mSkinInfo, lastAvatar, lastMeshId, skipLastSkin))
@@ -4616,10 +4652,10 @@ void DXPipeline::renderAlphaObjects(LLPipeline& pipeline, bool rigged)
                 if (last != GLTF)
                 {
                     gDeferredShadowGLTFAlphaBlendProgram.bind(rigged);
-                    LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up);
                     last = GLTF;
                 }
-                LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF);
+                DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF);
                 LLRenderPass::pushGLTFBatch(*pparams);
             }
             else
@@ -4627,8 +4663,8 @@ void DXPipeline::renderAlphaObjects(LLPipeline& pipeline, bool rigged)
                 if (last != MASK)
                 {
                     gDeferredShadowAlphaMaskProgram.bind(rigged);
-                    LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up);
-                    LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF);
+                    DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up);
+                    DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF);
                     last = MASK;
                 }
                 pipeline.getSimplePool()->pushBatch(*pparams, true, true);
@@ -4732,16 +4768,16 @@ void DXPipeline::renderShadow(LLPipeline& pipeline, const glm::mat4& view, const
     DXPipeline::stateSort(pipeline, shadow_cam, result);
 
     //generate shadow map
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.pushMatrix();
     gDX.loadMatrix(glm::value_ptr(proj));
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.loadMatrix(glm::value_ptr(view));
 
     gDXLastMatrix = NULL;
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
 
     struct CompareVertexBuffer
@@ -4753,7 +4789,7 @@ void DXPipeline::renderShadow(LLPipeline& pipeline, const glm::mat4& view, const
     };
 
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
     for (int j = 0; j < 2; ++j) // 0 -- static, 1 -- rigged
     {
         bool rigged = j == 1;
@@ -4779,7 +4815,7 @@ void DXPipeline::renderShadow(LLPipeline& pipeline, const glm::mat4& view, const
 
         DXPipeline::renderGLTFObjects(pipeline, LLRenderPass::PASS_GLTF_PBR, false, rigged);
 
-        gDX.getTexUnit(0)->enable(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->enable(DXTexUnit::TT_TEXTURE);
     }
 
     if (DXPipeline::sUseOcclusion > 1)
@@ -4804,7 +4840,7 @@ void DXPipeline::renderShadow(LLPipeline& pipeline, const glm::mat4& view, const
             {
                 LL_RECORD_BLOCK_TIME(FTM_SHADOW_ALPHA_MASKED);
                 gDeferredShadowAlphaMaskProgram.bind(rigged);
-                LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up);
+                DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up);
                 DXPipeline::renderMaskedObjects(pipeline, LLRenderPass::PASS_ALPHA_MASK, true, true, rigged);
             }
 
@@ -4816,14 +4852,14 @@ void DXPipeline::renderShadow(LLPipeline& pipeline, const glm::mat4& view, const
             {
                 LL_RECORD_BLOCK_TIME(FTM_SHADOW_FULLBRIGHT_ALPHA_MASKED);
                 gDeferredShadowFullbrightAlphaMaskProgram.bind(rigged);
-                LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up);
+                DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up);
                 DXPipeline::renderFullbrightMaskedObjects(pipeline, LLRenderPass::PASS_FULLBRIGHT_ALPHA_MASK, true, true, rigged);
             }
 
             {
                 LL_RECORD_BLOCK_TIME(FTM_SHADOW_ALPHA_GRASS);
                 gDeferredTreeShadowProgram.bind(rigged);
-                LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF);
+                DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(ALPHA_BLEND_CUTOFF);
 
                 if (i == 0)
                 {
@@ -4843,7 +4879,7 @@ void DXPipeline::renderShadow(LLPipeline& pipeline, const glm::mat4& view, const
         {
             bool rigged = i == 1;
             gDeferredShadowGLTFAlphaMaskProgram.bind(rigged);
-            LLHLSLShader::sCurBoundShaderPtr->uniform1i(LLShaderMgr::SUN_UP_FACTOR, sun_up);
+            DXShaderProgram::sCurBoundShaderPtr->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, sun_up);
 
             gDX.loadMatrix(gDXModelView);
             gDXLastMatrix = NULL;
@@ -4870,9 +4906,9 @@ void DXPipeline::renderShadow(LLPipeline& pipeline, const glm::mat4& view, const
 
     gDX.setColorWriteMask(true, true);
 
-    gDX.matrixMode(LLRender::MM_PROJECTION);
+    gDX.matrixMode(DXRender::MM_PROJECTION);
     gDX.popMatrix();
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.popMatrix();
     gDXLastMatrix = NULL;
 
@@ -5166,11 +5202,11 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
     LL_RECORD_BLOCK_TIME(FTM_GEN_SUN_SHADOW);
 
     // S24: defensive backstop - DXState::sCullFace is a genuinely global, un-scoped rasterizer
-    // flag (see LLGLCullFace's own comment in llgl.h), so an unrelated leftover from a previous
+    // flag (see DXCullFace's own comment in DXState.h), so an unrelated leftover from a previous
     // frame/pass could otherwise silently corrupt cull direction for every object this shadow
     // pass draws (sun + spot shadows, alpha/complex geometry included). Reset to GL's own
     // default here so this pass always starts from a known-good state regardless.
-    DXState::setCullFace(GL_BACK);
+    DXState::setCullFace(DX_CULL_BACK);
 
     LLDisableOcclusionCulling no_occlusion;
 
@@ -5829,7 +5865,7 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
 
             //translate and scale to from [-1, 1] to [0, 1]
             // z-column flipped to -0.5f (was 0.5f): this matrix is a separate, independent copy of the
-            // same GL-NDC-to-stored-depth mapping kGLtoDXDepthRemap (llrender.cpp) performs for the main
+            // same GL-NDC-to-stored-depth mapping kGLtoDXDepthRemap (DXRenderMatrix.cpp) performs for the main
             // scene, hand-built here for mSunShadowMatrix. It must match the reversed-Z convention
             // (near=1.0/far=0.0) the shadow map texture itself is written with via proj[j]/syncMatrices(),
             // or the shader compares against a reference computed in the wrong convention. x/y rows are
@@ -6023,7 +6059,7 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
 
             // S24: do NOT pre-multiply proj[i+4] by ndcToTexture before using it to render -
             // proj[i+4] is what gets fed to set_current_projection()/
-            // renderShadow() below, and LLRender::syncMatrices()'s DX branch (llrender.cpp)
+            // renderShadow() below, and DXRender::syncMatrices()'s DX branch (DXRenderMatrix.cpp)
             // unconditionally applies its own kGLtoDXDepthRemap to whatever the current projection
             // is when the shadow geometry actually draws. Baking ndcToTexture in here meant the
             // rasterized depth values in the spot shadow map were computed through BOTH transforms
@@ -6117,9 +6153,9 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
         set_current_modelview(view[1]);
         set_current_projection(proj[1]);
         gDX.loadMatrix(glm::value_ptr(view[1]));
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.loadMatrix(glm::value_ptr(proj[1]));
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
     }
     gDX.setColorWriteMask(true, true);
 
@@ -6336,7 +6372,7 @@ void DXPipeline::setupAvatarLights(LLPipeline& pipeline, bool for_edit)
 
         light_pos.normalize();
 
-        LLLightState* light = gDX.getLight(1);
+        DXLightState* light = gDX.getLight(1);
 
         pipeline.getHWLightColorsMutable()[1] = diffuse;
 
@@ -6382,7 +6418,7 @@ void DXPipeline::setupAvatarLights(LLPipeline& pipeline, bool for_edit)
 
         pipeline.getHWLightColorsMutable()[1] = backlight_diffuse;
 
-        LLLightState* light = gDX.getLight(1);
+        DXLightState* light = gDX.getLight(1);
 
         light->setPosition(backlight_pos);
         light->setDiffuse(backlight_diffuse);
@@ -6396,7 +6432,7 @@ void DXPipeline::setupAvatarLights(LLPipeline& pipeline, bool for_edit)
     }
     else
     {
-        LLLightState* light = gDX.getLight(1);
+        DXLightState* light = gDX.getLight(1);
 
         pipeline.getHWLightColorsMutable()[1] = LLColor4::black;
 
@@ -6768,7 +6804,7 @@ void DXPipeline::setupHWLights(LLPipeline& pipeline)
 
         pipeline.getHWLightColorsMutable()[0] = sun_up ? pipeline.mSunDiffuse : pipeline.mMoonDiffuse;
 
-        LLLightState* light = gDX.getLight(0);
+        DXLightState* light = gDX.getLight(0);
         light->setPosition(light_dir);
 
         light->setSunPrimary(sun_up);
@@ -6874,7 +6910,7 @@ void DXPipeline::setupHWLights(LLPipeline& pipeline)
             F32 linatten = x / adjusted_radius;                         // % of brightness at radius
 
             pipeline.getHWLightColorsMutable()[cur_light] = light_color;
-            LLLightState* light_state = gDX.getLight(cur_light);
+            DXLightState* light_state = gDX.getLight(cur_light);
 
             light_state->setPosition(light_pos_gl);
             light_state->setDiffuse(light_color);
@@ -6929,7 +6965,7 @@ void DXPipeline::setupHWLights(LLPipeline& pipeline)
     for (; cur_light < 8; cur_light++)
     {
         pipeline.getHWLightColorsMutable()[cur_light] = LLColor4::black;
-        LLLightState* light = gDX.getLight(cur_light);
+        DXLightState* light = gDX.getLight(cur_light);
         light->setSunPrimary(true);
         light->setDiffuse(LLColor4::black);
         light->setAmbient(LLColor4::black);
@@ -6962,7 +6998,7 @@ void DXPipeline::enableLights(LLPipeline& pipeline, U32 mask)
     {
         for (S32 i = 0; i < 8; ++i)
         {
-            LLLightState* light = gDX.getLight(i);
+            DXLightState* light = gDX.getLight(i);
             light->disable();
             light->setDiffuse(LLColor4::black);
         }
@@ -6972,7 +7008,7 @@ void DXPipeline::enableLights(LLPipeline& pipeline, U32 mask)
     // Update only the 8 fixed-function lights
     for (S32 i = 0; i < 8; ++i)
     {
-        LLLightState* light = gDX.getLight(i);
+        DXLightState* light = gDX.getLight(i);
         const bool enabled = (mask >> i) & 1;
 
         if (enabled)
@@ -7052,7 +7088,7 @@ void DXPipeline::enableLightsPreview(LLPipeline& pipeline)
 
     LLVector4 light_pos(dir0, 0.0f);
 
-    LLLightState* light = gDX.getLight(1);
+    DXLightState* light = gDX.getLight(1);
 
     light->enable();
     light->setPosition(light_pos);
@@ -7135,7 +7171,7 @@ namespace
     // S24: per-attachment async GPU profile state for profileAvatar()'s attachment branch.
     // Replaces a force_read=true blocking GetData spin (one full CPU/GPU drain PER
     // ATTACHMENT, every 1Hz Performance-floater refresh) with the same poll-don't-block
-    // convention used everywhere else in this profiler (LLHLSLShader::readProfileQuery,
+    // convention used everywhere else in this profiler (DXShaderProgram::readProfileQuery,
     // LLVOAvatar::readProfileQuery). Keyed by attachment UUID so a 1Hz list rebuild doesn't
     // re-Begin a query that's still awaiting its previous result.
     struct AttachProfileEntry
@@ -7223,7 +7259,7 @@ void DXPipeline::profileAvatar(LLPipeline& pipeline, LLVOAvatar* avatar, bool pr
     // don't continue to profile an avatar that is known to be too slow
     llassert(!avatar->isTooSlow());
 
-    LLHLSLShader* cur_shader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* cur_shader = DXShaderProgram::sCurBoundShaderPtr;
 
     pipeline.mRT->deferredScreen.bindTarget();
     pipeline.mRT->deferredScreen.clear();
@@ -7513,7 +7549,7 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
         tdim.mV[0] = fabsf(half_height.dot3(left).getF32());
         tdim.mV[1] = fabsf(half_height.dot3(up).getF32());
 
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.pushMatrix();
 
         F32 distance = (pos - camera.getOrigin()).length();
@@ -7534,7 +7570,7 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
         set_current_projection(persp);
         gDX.loadMatrix(glm::value_ptr(persp));
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
 
         F32 dx_matrix[16] = {};
@@ -7635,7 +7671,7 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
             gDX.setColorWriteMask(false, true);
         }
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         DXDepthTest depth(true, false, DX_GREATER);
 
@@ -7643,7 +7679,7 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
 
         gDX.pushMatrix();
         gDX.loadIdentity();
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.pushMatrix();
         gDX.loadIdentity();
 
@@ -7663,7 +7699,7 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
             gDX.diffuseColor4fv(LLColor4::pink.mV);
         }
 
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         {
             gDX.vertex3f(-1.f, -1.f, clip_plane);
             gDX.vertex3f(1.f, -1.f, clip_plane);
@@ -7679,7 +7715,7 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
         gDebugProgram.unbind();
 
         gDX.popMatrix();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.popMatrix();
     }
 
@@ -7697,9 +7733,9 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
 
     if (!preview_avatar)
     {
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.popMatrix();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.popMatrix();
     }
 
@@ -7710,11 +7746,11 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
         avatar->mLastImpostorUpdateFrameTime = gFrameTimeSeconds;
     }
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 }
 
 // static
-void DXPipeline::setupSpotLight(LLPipeline& pipeline, LLHLSLShader& shader, LLDrawable* drawablep)
+void DXPipeline::setupSpotLight(LLPipeline& pipeline, DXShaderProgram& shader, LLDrawable* drawablep)
 {
     //construct frustum
     LLVOVolume* volume = drawablep->getVOVolume();
@@ -7784,13 +7820,13 @@ void DXPipeline::setupSpotLight(LLPipeline& pipeline, LLHLSLShader& shader, LLDr
     screen_to_light = trans * light_proj * screen_to_light;
 
     // Pass values to shader
-    shader.uniformMatrix4fv(LLShaderMgr::PROJECTOR_MATRIX, 1, false, glm::value_ptr(screen_to_light));
-    shader.uniform1f(LLShaderMgr::PROJECTOR_NEAR, near_clip);
-    shader.uniform3fv(LLShaderMgr::PROJECTOR_P, 1, glm::value_ptr(p1));
-    shader.uniform3fv(LLShaderMgr::PROJECTOR_N, 1, glm::value_ptr(n));
-    shader.uniform3fv(LLShaderMgr::PROJECTOR_ORIGIN, 1, glm::value_ptr(screen_origin));
-    shader.uniform1f(LLShaderMgr::PROJECTOR_RANGE, proj_range);
-    shader.uniform1f(LLShaderMgr::PROJECTOR_AMBIANCE, params.mV[2]);
+    shader.uniformMatrix4fv(DXShaderLibrary::PROJECTOR_MATRIX, 1, false, glm::value_ptr(screen_to_light));
+    shader.uniform1f(DXShaderLibrary::PROJECTOR_NEAR, near_clip);
+    shader.uniform3fv(DXShaderLibrary::PROJECTOR_P, 1, glm::value_ptr(p1));
+    shader.uniform3fv(DXShaderLibrary::PROJECTOR_N, 1, glm::value_ptr(n));
+    shader.uniform3fv(DXShaderLibrary::PROJECTOR_ORIGIN, 1, glm::value_ptr(screen_origin));
+    shader.uniform1f(DXShaderLibrary::PROJECTOR_RANGE, proj_range);
+    shader.uniform1f(DXShaderLibrary::PROJECTOR_AMBIANCE, params.mV[2]);
 
     // Projector-only specular controls. Off (0) leaves the LL lobe and mip selection unchanged.
     static LLCachedControl<bool> proj_spec_reliable(gSavedSettings, "RenderProjectorSpecularReliable", false);
@@ -7823,15 +7859,15 @@ void DXPipeline::setupSpotLight(LLPipeline& pipeline, LLHLSLShader& shader, LLDr
         }
     }
 
-    shader.uniform1i(LLShaderMgr::PROJECTOR_SHADOW_INDEX, s_idx);
+    shader.uniform1i(DXShaderLibrary::PROJECTOR_SHADOW_INDEX, s_idx);
 
     if (s_idx >= 0)
     {
-        shader.uniform1f(LLShaderMgr::PROJECTOR_SHADOW_FADE, 1.f - pipeline.mSpotLightFade[s_idx]);
+        shader.uniform1f(DXShaderLibrary::PROJECTOR_SHADOW_FADE, 1.f - pipeline.mSpotLightFade[s_idx]);
     }
     else
     {
-        shader.uniform1f(LLShaderMgr::PROJECTOR_SHADOW_FADE, 1.f);
+        shader.uniform1f(DXShaderLibrary::PROJECTOR_SHADOW_FADE, 1.f);
     }
 
     // make sure we're not already targeting the same spot light with both shadow maps
@@ -7902,7 +7938,7 @@ void DXPipeline::setupSpotLight(LLPipeline& pipeline, LLHLSLShader& shader, LLDr
         img = LLViewerFetchedTexture::sWhiteImagep;
     }
 
-    S32 channel = shader.enableTexture(LLShaderMgr::DEFERRED_PROJECTION);
+    S32 channel = shader.enableTexture(DXShaderLibrary::DEFERRED_PROJECTION);
 
     if (channel > -1)
     {
@@ -7912,9 +7948,9 @@ void DXPipeline::setupSpotLight(LLPipeline& pipeline, LLHLSLShader& shader, LLDr
 
             F32 lod_range = logf((F32)img->getWidth()) / logf(2.f);
 
-            shader.uniform1f(LLShaderMgr::PROJECTOR_FOCUS, focus);
-            shader.uniform1f(LLShaderMgr::PROJECTOR_LOD, lod_range);
-            shader.uniform1f(LLShaderMgr::PROJECTOR_AMBIENT_LOD, llclamp((proj_range - focus) / proj_range * lod_range, 0.f, 1.f));
+            shader.uniform1f(DXShaderLibrary::PROJECTOR_FOCUS, focus);
+            shader.uniform1f(DXShaderLibrary::PROJECTOR_LOD, lod_range);
+            shader.uniform1f(DXShaderLibrary::PROJECTOR_AMBIENT_LOD, llclamp((proj_range - focus) / proj_range * lod_range, 0.f, 1.f));
         }
     }
 }
@@ -7977,19 +8013,19 @@ void DXPipeline::runPointLightShadowTournament(LLPipeline& pipeline, LLDrawable*
 }
 
 // static
-void DXPipeline::setupPointLightShadow(LLPipeline& pipeline, LLHLSLShader& shader, LLDrawable* drawablep, LLVOVolume* volume)
+void DXPipeline::setupPointLightShadow(LLPipeline& pipeline, DXShaderProgram& shader, LLDrawable* drawablep, LLVOVolume* volume)
 {
     static LLCachedControl<bool> point_shadows_enabled(gSavedSettings, "RenderPointLightShadows", false);
     if (!point_shadows_enabled)
     {
-        shader.uniform1i(LLShaderMgr::POINT_SHADOW_INDEX, -1);
+        shader.uniform1i(DXShaderLibrary::POINT_SHADOW_INDEX, -1);
         return;
     }
 
     S32 s_idx = (pipeline.mShadowPointLight[0] == drawablep) ? 0 : -1;
 
-    shader.uniform1i(LLShaderMgr::POINT_SHADOW_INDEX, s_idx);
-    shader.uniform1f(LLShaderMgr::POINT_SHADOW_FADE, (s_idx >= 0) ? (1.f - pipeline.mPointLightFade[0]) : 1.f);
+    shader.uniform1i(DXShaderLibrary::POINT_SHADOW_INDEX, s_idx);
+    shader.uniform1f(DXShaderLibrary::POINT_SHADOW_FADE, (s_idx >= 0) ? (1.f - pipeline.mPointLightFade[0]) : 1.f);
 
     DXPipeline::runPointLightShadowTournament(pipeline, drawablep, volume);
 }
@@ -8569,7 +8605,7 @@ bool DXPipeline::getRenderHighlights()
 }
 
 // static
-void DXPipeline::setRenderHighlightTextureChannel(LLRender::eTexIndex channel)
+void DXPipeline::setRenderHighlightTextureChannel(DXRender::eTexIndex channel)
 {
     if (channel != DXPipeline::sRenderHighlightTextureChannel)
     {
@@ -9109,14 +9145,7 @@ void DXPipeline::unlinkDrawable(LLPipeline& pipeline, LLDrawable* drawable)
 
     if (drawablep->getSpatialGroup())
     {
-        if (!drawablep->getSpatialGroup()->getSpatialPartition()->remove(drawablep, drawablep->getSpatialGroup()))
-        {
-#ifdef LL_RELEASE_FOR_DOWNLOAD
-            LL_WARNS() << "Couldn't remove object from spatial group!" << LL_ENDL;
-#else
-            LL_ERRS() << "Couldn't remove object from spatial group!" << LL_ENDL;
-#endif
-        }
+        drawablep->getSpatialGroup()->getSpatialPartition()->remove(drawablep, drawablep->getSpatialGroup());
     }
 
     pipeline.getLightsMutable().erase(drawablep);
@@ -9391,7 +9420,7 @@ void DXPipeline::markMoved(LLPipeline& pipeline, LLDrawable* drawablep, bool dam
 }
 
 // static
-void DXPipeline::markGLRebuild(LLPipeline& pipeline, LLGLUpdate* glu)
+void DXPipeline::markGLRebuild(LLPipeline& pipeline, DXStateUpdate* glu)
 {
     if (sTLSDeferredPipelineMarks)
     {
@@ -9402,7 +9431,7 @@ void DXPipeline::markGLRebuild(LLPipeline& pipeline, LLGLUpdate* glu)
 
     if (glu && !glu->mInQ)
     {
-        LLGLUpdate::sGLQ.push_back(glu);
+        DXStateUpdate::sGLQ.push_back(glu);
         glu->mInQ = true;
     }
 }
@@ -9512,44 +9541,44 @@ void DXPipeline::doAtmospherics(LLPipeline& pipeline)
             dst.bindTarget();
             gCopyDepthProgram.bind();
 
-            S32 diff_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DIFFUSE_MAP);
-            S32 depth_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DEFERRED_DEPTH);
+            S32 diff_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DIFFUSE_MAP);
+            S32 depth_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DEFERRED_DEPTH);
 
             gDX.getTexUnit(diff_map)->bind(&src);
             gDX.getTexUnit(depth_map)->bind(&depth_src, true);
 
             gDX.setColorWriteMask(false, false);
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
             dst.flush();
             pipeline.mRT->screen.bindTarget();
         }
 
         DXStateEnable blend(DX_BLEND);
-        gDX.blendFunc(LLRender::BF_ONE, LLRender::BF_SOURCE_ALPHA, LLRender::BF_ZERO, LLRender::BF_SOURCE_ALPHA);
+        gDX.blendFunc(DXRender::BF_ONE, DXRender::BF_SOURCE_ALPHA, DXRender::BF_ZERO, DXRender::BF_SOURCE_ALPHA);
         gDX.setColorWriteMask(true, true);
 
         // apply haze
-        LLHLSLShader& haze_shader = gHazeProgram;
+        DXShaderProgram& haze_shader = gHazeProgram;
 
         DXPipeline::bindDeferredShader(pipeline, haze_shader, nullptr, &pipeline.mWaterDis);
 
         LLEnvironment& environment = LLEnvironment::instance();
-        haze_shader.uniform1i(LLShaderMgr::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
-        haze_shader.uniform3fv(LLShaderMgr::LIGHTNORM, 1, environment.getClampedLightNorm().mV);
+        haze_shader.uniform1i(DXShaderLibrary::SUN_UP_FACTOR, environment.getIsSunUp() ? 1 : 0);
+        haze_shader.uniform3fv(DXShaderLibrary::LIGHTNORM, 1, environment.getClampedLightNorm().mV);
 
-        haze_shader.uniform4fv(LLShaderMgr::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
+        haze_shader.uniform4fv(DXShaderLibrary::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
 
         DXDepthTest depth(false);
 
         // full screen blit
         pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         DXPipeline::unbindDeferredShader(pipeline, haze_shader);
 
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
     }
 }
 
@@ -9575,36 +9604,36 @@ void DXPipeline::doWaterHaze(LLPipeline& pipeline)
             dst.bindTarget();
             gCopyDepthProgram.bind();
 
-            S32 diff_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DIFFUSE_MAP);
-            S32 depth_map = gCopyDepthProgram.getTextureChannel(LLShaderMgr::DEFERRED_DEPTH);
+            S32 diff_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DIFFUSE_MAP);
+            S32 depth_map = gCopyDepthProgram.getTextureChannel(DXShaderLibrary::DEFERRED_DEPTH);
 
             gDX.getTexUnit(diff_map)->bind(&src);
             gDX.getTexUnit(depth_map)->bind(&depth_src, true);
 
             gDX.setColorWriteMask(false, false);
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
             dst.flush();
             pipeline.mRT->screen.bindTarget();
         }
 
         DXStateEnable blend(DX_BLEND);
-        gDX.blendFunc(LLRender::BF_ONE, LLRender::BF_SOURCE_ALPHA, LLRender::BF_ZERO, LLRender::BF_SOURCE_ALPHA);
+        gDX.blendFunc(DXRender::BF_ONE, DXRender::BF_SOURCE_ALPHA, DXRender::BF_ZERO, DXRender::BF_SOURCE_ALPHA);
 
         gDX.setColorWriteMask(true, true);
 
         // apply haze
-        LLHLSLShader& haze_shader = gHazeWaterProgram;
+        DXShaderProgram& haze_shader = gHazeWaterProgram;
 
         DXPipeline::bindDeferredShader(pipeline, haze_shader, nullptr, &pipeline.mWaterDis);
 
-        haze_shader.uniform4fv(LLShaderMgr::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
+        haze_shader.uniform4fv(DXShaderLibrary::WATER_WATERPLANE, 1, DXDrawPoolAlpha::sWaterPlane.mV);
 
         static LLStaticHashedString above_water_str("above_water");
         haze_shader.uniform1i(above_water_str, DXPipeline::sUnderWaterRender ? -1 : 1);
 
-        haze_shader.bindTexture(LLShaderMgr::WATER_EXCLUSIONTEX, &pipeline.mWaterExclusionMask);
+        haze_shader.bindTexture(DXShaderLibrary::WATER_EXCLUSIONTEX, &pipeline.mWaterExclusionMask);
 
         if (DXPipeline::sUnderWaterRender)
         {
@@ -9612,7 +9641,7 @@ void DXPipeline::doWaterHaze(LLPipeline& pipeline)
 
             // full screen blit
             pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
         }
         else
         {
@@ -9636,7 +9665,7 @@ void DXPipeline::doWaterHaze(LLPipeline& pipeline)
         // screen_target's alpha channel, which this pipeline uses to carry glow, not just coverage.
         DXPipeline::unbindDeferredShader(pipeline, haze_shader);
 
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
         gDX.setColorWriteMask(true, false);
     }
 }
@@ -9681,7 +9710,7 @@ void DXPipeline::doWaterExclusionMask(LLPipeline& pipeline)
     }
 
     DXDepthTest depth(true);
-    gDrawColorProgram.uniform4f(LLShaderMgr::DIFFUSE_COLOR, 1, 1, 1, 1);
+    gDrawColorProgram.uniform4f(DXShaderLibrary::DIFFUSE_COLOR, 1, 1, 1, 1);
 
     LLDrawPoolWater* pwaterpool = (LLDrawPoolWater*)DXPipeline::getPool(pipeline, LLDrawPool::POOL_WATER);
     if (pwaterpool)
@@ -9694,7 +9723,7 @@ void DXPipeline::doWaterExclusionMask(LLPipeline& pipeline)
         pwaterpool->pushWaterPlanes(1);
     }
 
-    gDrawColorProgram.uniform4f(LLShaderMgr::DIFFUSE_COLOR, 0, 0, 0, 1);
+    gDrawColorProgram.uniform4f(DXShaderLibrary::DIFFUSE_COLOR, 0, 0, 0, 1);
 
     static LLStaticHashedString waterSign("waterSign");
     gDrawColorProgram.uniform1f(waterSign, 1.f);
@@ -9761,10 +9790,8 @@ void DXPipeline::refreshCachedSettings()
 
     {
         bool enable_buffers = gSavedSettings.getBOOL("CollectFontVertexBuffers");
-        LLFontVertexBuffer::enableBufferCollection(enable_buffers);
-        LLFontWidthBuffer::enableBufferCollection(enable_buffers);
-        enable_buffers = gSavedSettings.getBOOL("CollectUIImageVertexBuffers");
-        LLUIImage::enableDisplayListsCollection(enable_buffers);
+        DXFontVertexBuffer::enableBufferCollection(enable_buffers);
+        DXFontWidthBuffer::enableBufferCollection(enable_buffers);
     }
 
     RenderDeferredSunWash = gSavedSettings.getF32("RenderDeferredSunWash");
@@ -9812,18 +9839,13 @@ void DXPipeline::refreshCachedSettings()
     CameraOffset = gSavedSettings.getBOOL("CameraOffset");
     {
         S32 hw_tier = LLFeatureManager::getInstance()->getEffectiveShaderTier();
-        S32 ssr_iter_ceiling = (hw_tier <= 1) ? 10 : (hw_tier == 2) ? 16 : 25;
-        S32 ssr_glossy_ceiling = (hw_tier <= 1) ? 1 : (hw_tier == 2) ? 2 : 4;
-        RenderScreenSpaceReflectionIterations = llmin(gSavedSettings.getS32("RenderScreenSpaceReflectionIterations"), ssr_iter_ceiling);
-        RenderScreenSpaceReflectionGlossySamples = llmin(gSavedSettings.getS32("RenderScreenSpaceReflectionGlossySamples"), ssr_glossy_ceiling);
+        S32 ssr_iter_ceiling = (hw_tier <= 1) ? 40 : (hw_tier == 2) ? 64 : 128;   // notches of 4 pixels
+        RenderScreenSpaceReflectionIterations = llmin(llclamp(gSavedSettings.getS32("RenderScreenSpaceReflectionIterations"), 0, 128), ssr_iter_ceiling);
     }
-    RenderScreenSpaceReflectionRayStep = gSavedSettings.getF32("RenderScreenSpaceReflectionRayStep");
     RenderScreenSpaceReflectionDistanceBias = gSavedSettings.getF32("RenderScreenSpaceReflectionDistanceBias");
     RenderScreenSpaceReflectionDepthRejectBias = gSavedSettings.getF32("RenderScreenSpaceReflectionDepthRejectBias");
-    RenderScreenSpaceReflectionAdaptiveStepMultiplier = gSavedSettings.getF32("RenderScreenSpaceReflectionAdaptiveStepMultiplier");
     RenderScreenSpaceReflectionGlossThreshold = gSavedSettings.getF32("RenderScreenSpaceReflectionGlossThreshold");
     RenderWaterSSRIterations = gSavedSettings.getS32("RenderWaterSSRIterations");
-    RenderWaterSSRRayStep = gSavedSettings.getF32("RenderWaterSSRRayStep");
     RenderBufferVisualization = gSavedSettings.getS32("RenderBufferVisualization");
     RenderAvatarCloth = gSavedSettings.getBOOL("RenderAvatarCloth");
 }
@@ -9913,24 +9935,6 @@ LLSpatialPartition* DXPipeline::getSpatialPartition(LLPipeline& pipeline, LLView
         }
     }
     return NULL;
-}
-
-// static
-void DXPipeline::resetVertexBuffers(LLPipeline& pipeline, LLDrawable* drawable)
-{
-    if (!drawable)
-    {
-        return;
-    }
-
-    for (S32 i = 0; i < drawable->getNumFaces(); i++)
-    {
-        LLFace* facep = drawable->getFace(i);
-        if (facep)
-        {
-            facep->clearVertexBuffer();
-        }
-    }
 }
 
 // static
@@ -10217,7 +10221,7 @@ void DXPipeline::markVisible(LLPipeline& pipeline, LLDrawable* drawablep, LLCame
 void DXPipeline::renderGeomShadow(LLPipeline& pipeline, LLCamera& camera)
 {
     DXStateEnable cull(DX_CULL_FACE);
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
     U32 cur_type = 0;
 
@@ -10247,7 +10251,7 @@ void DXPipeline::renderGeomShadow(LLPipeline& pipeline, LLCamera& camera)
             const S32 passes = poolp->getNumShadowPasses();
             for (S32 pass = 0; pass < passes; ++pass)
             {
-                LLVertexBuffer::unbind();
+                DXVertexBuffer::unbind();
                 poolp->beginShadowPass(pass);
 
                 for (auto it = iter1; it != iter2; ++it)
@@ -10256,7 +10260,7 @@ void DXPipeline::renderGeomShadow(LLPipeline& pipeline, LLCamera& camera)
                 }
 
                 poolp->endShadowPass(pass);
-                LLVertexBuffer::unbind();
+                DXVertexBuffer::unbind();
             }
         }
 
@@ -10284,7 +10288,7 @@ void DXPipeline::doOcclusion(LLPipeline& pipeline, LLCamera& camera)
 
         if (pipeline.mCubeVB.isNull())
         { //cube VB will be used for issuing occlusion queries
-            pipeline.mCubeVB = ll_create_cube_vb(LLVertexBuffer::MAP_VERTEX);
+            pipeline.mCubeVB = ll_create_cube_vb(DXVertexBuffer::MAP_VERTEX);
         }
         pipeline.mCubeVB->setBuffer();
 
@@ -10301,12 +10305,12 @@ void DXPipeline::doOcclusion(LLPipeline& pipeline, LLCamera& camera)
     if (DXPipeline::sUseOcclusion > 1 &&
         (sCull->hasOcclusionGroups() || LLVOCachePartition::sNeedsOcclusionCheck))
     {
-        LLVertexBuffer::unbind();
+        DXVertexBuffer::unbind();
 
         gDX.setColorWriteMask(false, false);
 
         DXStateDisable blend(DX_BLEND);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         DXDepthTest depth(true, false);
 
         DXStateDisable cull(DX_CULL_FACE);
@@ -10315,7 +10319,7 @@ void DXPipeline::doOcclusion(LLPipeline& pipeline, LLCamera& camera)
 
         if (pipeline.mCubeVB.isNull())
         {
-            pipeline.mCubeVB = ll_create_cube_vb(LLVertexBuffer::MAP_VERTEX);
+            pipeline.mCubeVB = ll_create_cube_vb(DXVertexBuffer::MAP_VERTEX);
         }
         pipeline.mCubeVB->setBuffer();
 
@@ -10359,7 +10363,7 @@ void DXPipeline::doOcclusion(LLPipeline& pipeline, LLCamera& camera)
 
         if (pipeline.mCubeVB.isNull())
         { //cube VB will be used for issuing occlusion queries
-            pipeline.mCubeVB = ll_create_cube_vb(LLVertexBuffer::MAP_VERTEX);
+            pipeline.mCubeVB = ll_create_cube_vb(DXVertexBuffer::MAP_VERTEX);
         }
         pipeline.mCubeVB->setBuffer();
 
@@ -10487,12 +10491,12 @@ bool DXPipeline::updateDrawableGeom(LLPipeline& pipeline, LLDrawable* drawablep)
 // static
 void DXPipeline::updateGL(LLPipeline& pipeline)
 {
-    while (!LLGLUpdate::sGLQ.empty())
+    while (!DXStateUpdate::sGLQ.empty())
     {
-        LLGLUpdate* glu = LLGLUpdate::sGLQ.front();
+        DXStateUpdate* glu = DXStateUpdate::sGLQ.front();
         glu->updateGL();
         glu->mInQ = false;
-        LLGLUpdate::sGLQ.pop_front();
+        DXStateUpdate::sGLQ.pop_front();
     }
 }
 
@@ -10575,19 +10579,8 @@ void DXPipeline::clearRebuildDrawables(LLPipeline& pipeline)
 }
 
 // static
-void DXPipeline::rebuildPriorityGroups(LLPipeline& pipeline, F32 max_dtime)
+void DXPipeline::rebuildPriorityGroups(LLPipeline& pipeline)
 {
-    // S24 : the time budget is per frame, but postSort() runs once per shadow, main and HUD pass, so each pass got
-    // its own full budget (and its own copy of the queue). Only the first call of a frame does the work; the queue
-    // is the same one for every pass, so nothing is lost.
-    static U32 s_last_rebuild_frame = U32_MAX;
-    if (s_last_rebuild_frame == (U32)gFrameCount)
-    {
-        return;
-    }
-    s_last_rebuild_frame = (U32)gFrameCount;
-
-    LLTimer update_timer;
     pipeline.assertInitialized();
 
     gMeshRepo.notifyLoadedMeshes();
@@ -10599,39 +10592,31 @@ void DXPipeline::rebuildPriorityGroups(LLPipeline& pipeline, F32 max_dtime)
 
     pipeline.mGroupQ1Locked = true;
 
-    // S24: erases each group from the queue only once it has actually been rebuilt, rather than
-    // looping then clearing the whole container unconditionally afterward. A group left queued
-    // when the time budget runs out stays flagged (markRebuild() refuses to re-queue anything
-    // already flagged) and is picked up next postSort(); clearing the container regardless of how
-    // far the loop got would drop unprocessed groups and leave them flagged forever, never rebuilt.
-    // S24 : the snapshot only has to keep the groups processed here alive until it is cleared; the groups still
-    // queued are owned by mGroupQ1. The processed prefix is moved over and erased once, not one element at a time.
-    pipeline.mGroupSaveQ1.clear();
-
-    LLSpatialGroup::sg_vector_t& queue = pipeline.mGroupQ1;
-    size_t processed = 0;
-    while (processed < queue.size())
+    // S24 : the whole queue, every call. A group left for a later frame has no draw entries for anything that has
+    // just moved into it, so whole objects disappear; do not put a time budget here.
+    for (LLSpatialGroup* group : pipeline.mGroupQ1)
     {
-        LLSpatialGroup* group = queue[processed];
         group->rebuildGeom();
         group->clearState(LLSpatialGroup::IN_BUILD_Q1);
-        ++processed;
-
-        if (update_timer.getElapsedTimeF32() >= max_dtime)
-        {
-            break;
-        }
     }
-    pipeline.mGroupSaveQ1.insert(pipeline.mGroupSaveQ1.end(),
-                                 std::make_move_iterator(queue.begin()),
-                                 std::make_move_iterator(queue.begin() + processed));
-    queue.erase(queue.begin(), queue.begin() + processed);
+
+    pipeline.mGroupSaveQ1 = std::move(pipeline.mGroupQ1);
+    pipeline.mGroupQ1.clear();
 
     pipeline.mGroupQ1Locked = false;
+
+    // markRebuild() ignores a group still flagged IN_BUILD_Q1, so re-queue any that dirtied itself while rebuilding
+    for (const LLPointer<LLSpatialGroup>& group : pipeline.mGroupSaveQ1)
+    {
+        if (group->hasState(LLSpatialGroup::GEOM_DIRTY))
+        {
+            DXPipeline::markRebuild(pipeline, group.get());
+        }
+    }
 }
 
 // static
-void DXPipeline::updateGeom(LLPipeline& pipeline, F32 max_dtime)
+void DXPipeline::updateGeom(LLPipeline& pipeline)
 {
     LL_RECORD_BLOCK_TIME(FTM_GEO_UPDATE);
     if (gCubeSnapshot)
@@ -10641,18 +10626,9 @@ void DXPipeline::updateGeom(LLPipeline& pipeline, F32 max_dtime)
 
     pipeline.assertInitialized();
 
-    // Reset per-frame metrics (currently only LLVOVolume uses this).
-    LLVOVolume::preUpdateGeom();
-
-    // S24: budgets this queue by max_dtime, the same way its sibling createObjects() (above) does,
-    // rather than draining the entire priority rebuild queue every frame regardless of size.
-    // Turning a corner and revealing a room's worth of previously-occluded geometry can queue many
-    // drawables for rebuild in the same frame; forcing all of them through in one frame produces a
-    // deep single-frame time spike. A drawable not reached this call stays in mBuildQ1 (still
-    // IN_REBUILD_Q) and is picked up next frame - safe, since anything visible-and-dirty this frame
-    // still gets force-built by postSort()'s own cull-time rebuild pass regardless.
-    LLTimer update_timer;
-
+    // [S24] The whole queue is processed every call, as in the reference viewer. A terrain patch loses its
+    // vertex buffer when its detail changes and draws nothing until it is rebuilt, so a drawable left in this
+    // queue past the frame makes that patch flicker. Never budget this queue.
     for (auto iter = pipeline.mBuildQ1.begin(); iter != pipeline.mBuildQ1.end();)
     {
         LLDrawable* drawablep = *iter;
@@ -10681,11 +10657,6 @@ void DXPipeline::updateGeom(LLPipeline& pipeline, F32 max_dtime)
         {
             ++iter;
         }
-
-        if (update_timer.getElapsedTimeF32() >= max_dtime)
-        {
-            break;
-        }
     }
 
     DXPipeline::updateMovedList(pipeline, pipeline.mMovedBridge);
@@ -10694,7 +10665,7 @@ void DXPipeline::updateGeom(LLPipeline& pipeline, F32 max_dtime)
 namespace
 {
     // Used only by renderHighlights() below.
-    inline void bindHighlightProgram(LLHLSLShader& program)
+    inline void bindHighlightProgram(DXShaderProgram& program)
     {
         if ((LLViewerShaderMgr::instance()->getShaderLevel(LLViewerShaderMgr::SHADER_INTERFACE) > 0))
         {
@@ -10703,7 +10674,7 @@ namespace
         }
     }
 
-    inline void unbindHighlightProgram(LLHLSLShader& program)
+    inline void unbindHighlightProgram(DXShaderProgram& program)
     {
         if (LLViewerShaderMgr::instance()->getShaderLevel(LLViewerShaderMgr::SHADER_INTERFACE) > 0)
         {
@@ -10754,19 +10725,19 @@ void DXPipeline::renderHighlights(LLPipeline& pipeline)
 
     // Draw 3D UI elements here (before we clear the Z buffer in POOL_HUD)
     // Render highlighted faces.
-    LLGLSPipelineAlpha gls_pipeline_alpha;
+    DXPipelineAlphaState gls_pipeline_alpha;
     DXPipeline::disableLights(pipeline);
 
     if (pipeline.hasRenderDebugFeatureMask(LLPipeline::RENDER_DEBUG_FEATURE_SELECTED))
     {
         bindHighlightProgram(gHighlightProgram);
 
-        if (DXPipeline::sRenderHighlightTextureChannel == LLRender::DIFFUSE_MAP ||
-            DXPipeline::sRenderHighlightTextureChannel == LLRender::BASECOLOR_MAP ||
-            DXPipeline::sRenderHighlightTextureChannel == LLRender::METALLIC_ROUGHNESS_MAP ||
-            DXPipeline::sRenderHighlightTextureChannel == LLRender::GLTF_NORMAL_MAP ||
-            DXPipeline::sRenderHighlightTextureChannel == LLRender::EMISSIVE_MAP ||
-            DXPipeline::sRenderHighlightTextureChannel == LLRender::NUM_TEXTURE_CHANNELS)
+        if (DXPipeline::sRenderHighlightTextureChannel == DXRender::DIFFUSE_MAP ||
+            DXPipeline::sRenderHighlightTextureChannel == DXRender::BASECOLOR_MAP ||
+            DXPipeline::sRenderHighlightTextureChannel == DXRender::METALLIC_ROUGHNESS_MAP ||
+            DXPipeline::sRenderHighlightTextureChannel == DXRender::GLTF_NORMAL_MAP ||
+            DXPipeline::sRenderHighlightTextureChannel == DXRender::EMISSIVE_MAP ||
+            DXPipeline::sRenderHighlightTextureChannel == DXRender::NUM_TEXTURE_CHANNELS)
         {
             static const LLColor4 highlight_selected_color(1.f, 1.f, 1.f, 0.5f);
             DXPipeline::renderSelectedFaces(pipeline, highlight_selected_color);
@@ -10788,14 +10759,14 @@ void DXPipeline::renderHighlights(LLPipeline& pipeline)
 
     if (pipeline.hasRenderDebugFeatureMask(LLPipeline::RENDER_DEBUG_FEATURE_SELECTED))
     {
-        if (DXPipeline::sRenderHighlightTextureChannel == LLRender::NORMAL_MAP)
+        if (DXPipeline::sRenderHighlightTextureChannel == DXRender::NORMAL_MAP)
         {
             static const LLColor4 highlight_normal_color(1.0f, 0.5f, 0.5f, 0.5f);
             bindHighlightProgram(gHighlightNormalProgram);
             DXPipeline::renderSelectedFaces(pipeline, highlight_normal_color);
             unbindHighlightProgram(gHighlightNormalProgram);
         }
-        else if (DXPipeline::sRenderHighlightTextureChannel == LLRender::SPECULAR_MAP)
+        else if (DXPipeline::sRenderHighlightTextureChannel == DXRender::SPECULAR_MAP)
         {
             static const LLColor4 highlight_specular_color(0.0f, 0.3f, 1.0f, 0.8f);
             bindHighlightProgram(gHighlightSpecularProgram);
@@ -10816,12 +10787,12 @@ void DXPipeline::renderPhysicsDisplay(LLPipeline& pipeline)
     gDX.flush();
     gDebugProgram.bind();
 
-    DXStateEnable polygon_offset_line(GL_POLYGON_OFFSET_LINE);
+    DXStateEnable polygon_offset_line(DX_POLYGON_OFFSET_LINE);
     gDX.setPolygonOffset(3.f, 3.f);
     // glPolygonMode(GL_LINE/GL_FILL) below is removed outright: no D3D11 per-draw wireframe equivalent
     // exists.
     DXStateEnable blend(DX_BLEND);
-    gDX.setSceneBlendType(LLRender::BT_ALPHA);
+    gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
     for (int pass = 0; pass < 3; ++pass)
     {
@@ -11014,7 +10985,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
                             gDX.flush();
 
                             //get rid of some z-fighting
-                            DXStateEnable polyOffset(GL_POLYGON_OFFSET_FILL);
+                            DXStateEnable polyOffset(DX_POLYGON_OFFSET_FILL);
                             gDX.setPolygonOffset(1.0f, 1.0f);
 
                             //render to depth first to avoid blending artifacts
@@ -11036,7 +11007,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
                                     gDX.flush();
                                 }
 
-                                DXStateEnable lineOffset(GL_POLYGON_OFFSET_LINE);
+                                DXStateEnable lineOffset(DX_POLYGON_OFFSET_LINE);
 
                                 F32 offset = gSavedSettings.getF32("PathfindingLineOffset");
 
@@ -11083,8 +11054,8 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
                     {   //render navmesh xray
                         F32 ambiance = gSavedSettings.getF32("PathfindingAmbiance");
 
-                        DXStateEnable lineOffset(GL_POLYGON_OFFSET_LINE);
-                        DXStateEnable polyOffset(GL_POLYGON_OFFSET_FILL);
+                        DXStateEnable lineOffset(DX_POLYGON_OFFSET_LINE);
+                        DXStateEnable polyOffset(DX_POLYGON_OFFSET_FILL);
 
                         F32 offset = gSavedSettings.getF32("PathfindingLineOffset");
                         gDX.setPolygonOffset(offset, -offset);
@@ -11139,7 +11110,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
 
         DXDepthTest depth(true, true, DX_ALWAYS);
 
-        gDX.begin(LLRender::POINTS);
+        gDX.begin(DXRender::POINTS);
         for (std::list<LLPipeline::DebugBlip>::iterator iter = pipeline.mDebugBlips.begin(); iter != pipeline.mDebugBlips.end(); )
         {
             LLPipeline::DebugBlip& blip = *iter;
@@ -11250,7 +11221,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
         DXStateEnable blend(DX_BLEND);
         DXDepthTest depth(false);
 
-        pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
         DXPipeline::unbindDeferredShader(pipeline, gReflectionProbeDisplayProgram);
     }
@@ -11263,7 +11234,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
         {
             gDebugProgram.bind();
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
             LLVector3 center(gDebugRaycastParticleIntersection.getF32ptr());
             LLVector3 size(0.1f, 0.1f, 0.1f);
@@ -11277,7 +11248,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
             p[4] = center + size.scaledVec(LLVector3(0, 0, 1));
             p[5] = center + size.scaledVec(LLVector3(0, 0, -1));
 
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             gDX.diffuseColor3f(1.f, 1.f, 0.f);
             for (U32 i = 0; i < 6; i++)
             {
@@ -11292,14 +11263,14 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
 
     if (pipeline.hasRenderDebugMask(LLPipeline::RENDER_DEBUG_SHADOW_FRUSTA) && !hud_only)
     {
-        LLVertexBuffer::unbind();
+        DXVertexBuffer::unbind();
 
         DXStateEnable blend(DX_BLEND);
         DXDepthTest depth(true, false);
         DXStateDisable cull(DX_CULL_FACE);
 
         gDX.color4f(1, 1, 1, 1);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         F32 a = 0.1f;
 
@@ -11329,7 +11300,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
 
                 gDX.color4fv(col + (i - 4) * 4);
 
-                gDX.begin(LLRender::TRIANGLE_STRIP);
+                gDX.begin(DXRender::TRIANGLE_STRIP);
                 gDX.vertex3fv(frust[0].mV); gDX.vertex3fv(frust[4].mV);
                 gDX.vertex3fv(frust[1].mV); gDX.vertex3fv(frust[5].mV);
                 gDX.vertex3fv(frust[2].mV); gDX.vertex3fv(frust[6].mV);
@@ -11337,14 +11308,14 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
                 gDX.vertex3fv(frust[0].mV); gDX.vertex3fv(frust[4].mV);
                 gDX.end();
 
-                gDX.begin(LLRender::TRIANGLE_STRIP);
+                gDX.begin(DXRender::TRIANGLE_STRIP);
                 gDX.vertex3fv(frust[0].mV);
                 gDX.vertex3fv(frust[1].mV);
                 gDX.vertex3fv(frust[3].mV);
                 gDX.vertex3fv(frust[2].mV);
                 gDX.end();
 
-                gDX.begin(LLRender::TRIANGLE_STRIP);
+                gDX.begin(DXRender::TRIANGLE_STRIP);
                 gDX.vertex3fv(frust[4].mV);
                 gDX.vertex3fv(frust[5].mV);
                 gDX.vertex3fv(frust[7].mV);
@@ -11358,7 +11329,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
                 {
                     //render visible point cloud
                     gDX.flush();
-                    gDX.begin(LLRender::POINTS);
+                    gDX.begin(DXRender::POINTS);
 
                     F32* c = col + i * 4;
                     gDX.color3fv(c);
@@ -11377,7 +11348,7 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
                     drawBoxOutline(pos, size);
 
                     //render camera frustum splits as outlines
-                    gDX.begin(LLRender::LINES);
+                    gDX.begin(DXRender::LINES);
                     gDX.vertex3fv(frust[0].mV); gDX.vertex3fv(frust[1].mV);
                     gDX.vertex3fv(frust[1].mV); gDX.vertex3fv(frust[2].mV);
                     gDX.vertex3fv(frust[2].mV); gDX.vertex3fv(frust[3].mV);
@@ -11406,11 +11377,11 @@ void DXPipeline::renderDebug(LLPipeline& pipeline)
         // Debug composition layers
         F32 x = 0.f, y = 0.f;
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         if (gAgent.getRegion())
         {
-            gDX.begin(LLRender::POINTS);
+            gDX.begin(DXRender::POINTS);
             // Draw the composition layer for the region that I'm in.
             for (x = 0; x <= 260; x++)
             {
@@ -12162,6 +12133,84 @@ void DXPipeline::forAllVisibleDrawables(LLPipeline& pipeline, void (*func)(LLDra
     forAllDrawables(sCull->beginVisibleGroups(), sCull->endVisibleGroups(), func);
 }
 
+// [S24] Rigged alpha writes depth and is not sorted per face, so avatars are drawn farthest first. The order
+// within an avatar is kept, and between avatars the last order holds until one is clearly farther.
+static void orderRiggedAlphaByAvatar(LLCullResult::sg_iterator begin, LLCullResult::sg_iterator end, const LLVector3& origin)
+{
+    constexpr F32 MARGIN = 0.5f; // metres
+    struct Owner
+    {
+        const LLVOAvatar* avatar; // compared, never dereferenced after this frame
+        F32 distance;
+    };
+    static std::vector<const LLVOAvatar*> last_order;
+    static std::vector<Owner> found;
+    static std::vector<Owner> ordered;
+    static std::unordered_map<const LLSpatialGroup*, S32> rank;
+    static std::vector<std::pair<const LLSpatialGroup*, const LLVOAvatar*>> owners;
+    found.clear();
+    ordered.clear();
+    rank.clear();
+    owners.clear();
+
+    for (LLCullResult::sg_iterator i = begin; i != end; ++i)
+    {
+        LLSpatialGroup* group = *i;
+        LLVOAvatar* avatar = nullptr;
+        auto draws = group->mDrawMap.find(LLRenderPass::PASS_ALPHA_RIGGED);
+        if (draws != group->mDrawMap.end() && !draws->second.empty())
+        {
+            avatar = draws->second[0]->mAvatar.get();
+        }
+        if (avatar && avatar->isDead())
+        {
+            avatar = nullptr;
+        }
+        owners.emplace_back(group, avatar);
+        if (avatar && std::none_of(found.begin(), found.end(), [avatar](const Owner& o) { return o.avatar == avatar; }))
+        {
+            found.push_back({ avatar, (avatar->getPositionAgent() - origin).length() });
+        }
+    }
+
+    // last frame's order first, then avatars new this frame
+    for (const LLVOAvatar* avatar : last_order)
+    {
+        auto it = std::find_if(found.begin(), found.end(), [avatar](const Owner& o) { return o.avatar == avatar; });
+        if (it != found.end())
+        {
+            ordered.push_back(*it);
+            found.erase(it);
+        }
+    }
+    ordered.insert(ordered.end(), found.begin(), found.end());
+
+    // move each avatar ahead of the first one it is clearly farther than
+    for (size_t i = 1; i < ordered.size(); ++i)
+    {
+        for (size_t j = 0; j < i; ++j)
+        {
+            if (ordered[i].distance > ordered[j].distance + MARGIN)
+            {
+                std::rotate(ordered.begin() + j, ordered.begin() + i, ordered.begin() + i + 1);
+                break;
+            }
+        }
+    }
+
+    last_order.clear();
+    for (const Owner& o : ordered)
+    {
+        last_order.push_back(o.avatar);
+    }
+    for (const auto& [group, avatar] : owners)
+    {
+        auto it = std::find(last_order.begin(), last_order.end(), avatar);
+        rank[group] = it == last_order.end() ? -1 : (S32)(it - last_order.begin());
+    }
+    std::stable_sort(begin, end, [](const LLSpatialGroup* a, const LLSpatialGroup* b) { return rank[a] < rank[b]; });
+}
+
 // S24 Version 2!
 void DXPipeline::postSort(LLPipeline& pipeline, LLCamera& camera)
 {
@@ -12206,12 +12255,7 @@ void DXPipeline::postSort(LLPipeline& pipeline, LLCamera& camera)
         // rebuild groups
         sCull->assertDrawMapsEmpty();
 
-        // S24: same per-frame time budget as updateGeom()/createObjects() (llviewerdisplay.cpp),
-        // clamped the same way - an unclamped budget scales with the raw frame gap, turning one
-        // stall into a bigger follow-on stall on the very next frame.
-        const F32 group_rebuild_dt = llmin(gFrameIntervalSeconds.value(), 1.f / 20.f);
-        const F32 max_group_rebuild_time = 0.005f * 10.f * group_rebuild_dt;
-        DXPipeline::rebuildPriorityGroups(pipeline, max_group_rebuild_time);
+        DXPipeline::rebuildPriorityGroups(pipeline);
     }
 
     // build render map
@@ -12315,6 +12359,12 @@ void DXPipeline::postSort(LLPipeline& pipeline, LLCamera& camera)
         // order rigged alpha groups by avatar attachment order
         std::sort(sCull->beginRiggedAlphaGroups(), sCull->endRiggedAlphaGroups(),
             LLSpatialGroup::CompareRenderOrder());
+
+        if (LLViewerCamera::sCurCameraID == LLViewerCamera::CAMERA_WORLD
+            && !gCubeSnapshot && !sImpostorRender && !sRenderingHUDs)
+        {
+            orderRiggedAlphaByAvatar(sCull->beginRiggedAlphaGroups(), sCull->endRiggedAlphaGroups(), camera.getOrigin());
+        }
     }
 
     // only render if the flag is set. The flag is only set if we are in edit mode or the toggle is set in the menus
@@ -12387,7 +12437,7 @@ void DXPipeline::postSort(LLPipeline& pipeline, LLCamera& camera)
         bool tex_index_changed = false;
         if (!gNonInteractive)
         {
-            LLRender::eTexIndex tex_index = DXPipeline::sRenderHighlightTextureChannel;
+            DXRender::eTexIndex tex_index = DXPipeline::sRenderHighlightTextureChannel;
             DXPipeline::setRenderHighlightTextureChannel(
                 gFloaterTools->getPanelFace()->getTextureChannelToEdit());
             tex_index_changed = (DXPipeline::sRenderHighlightTextureChannel != tex_index);
@@ -12433,7 +12483,7 @@ void DXPipeline::postSort(LLPipeline& pipeline, LLCamera& camera)
         }
     }
 
-    LLVertexBuffer::flushBuffers();
+    DXVertexBuffer::flushBuffers();
 }
 
 // ============================================================================
@@ -12544,7 +12594,6 @@ void DXPipeline::resetFrameStats(LLPipeline& pipeline)
 {
     pipeline.assertInitialized();
 
-    DXPipeline::sCompiles = 0;
     pipeline.mNumVisibleFaces = 0;
 
     if (pipeline.getOldRenderDebugMaskMutable() != pipeline.getRenderDebugMaskMutable())
@@ -12796,8 +12845,8 @@ void DXPipeline::resizeScreenTexture(LLPipeline& pipeline)
 {
     if (DXPipeline::shadersLoaded(pipeline))
     {
-        GLuint resX = gViewerWindow->getWorldViewWidthRaw();
-        GLuint resY = gViewerWindow->getWorldViewHeightRaw();
+        U32 resX = gViewerWindow->getWorldViewWidthRaw();
+        U32 resY = gViewerWindow->getWorldViewHeightRaw();
 
         // S24: doAllocateScreenBuffer() can silently degrade to FBO_SUCCESS_LOWRES on a
         // transient full-resolution allocation failure (VRAM pressure) - previously nothing
@@ -12986,7 +13035,7 @@ bool DXPipeline::allocateScreenBufferInternal(LLPipeline& pipeline, U32 resX, U3
 
         if (DXPipeline::RenderScreenSpaceReflections)
         {
-            pipeline.mSceneMap.allocate(resX, resY, screenFormat, true);
+            pipeline.mSceneMap.allocate(resX, resY, screenFormat, true, true);   // mip chain: the SSR ray-cone lobe filter
             pipeline.mSSRBuffer.allocate(resX, resY, screenFormat, false);
             pipeline.mSSRResolved[0].allocate(resX, resY, screenFormat, false);
             pipeline.mSSRResolved[1].allocate(resX, resY, screenFormat, false);
@@ -13039,7 +13088,7 @@ bool DXPipeline::allocateScreenBufferInternal(LLPipeline& pipeline, U32 resX, U3
         }
 
         // used to scale down textures
-        // See LLViwerTextureList::updateImagesCreateTextures and LLImageDX::scaleDown
+        // See LLViwerTextureList::updateImagesCreateTextures and DXImage::scaleDown
         pipeline.mDownResMap.allocate(1024, 1024, DXGI_FORMAT_R8G8B8A8_UNORM);
 
         pipeline.mBakeMap.allocate(LLAvatarAppearanceDefines::SCRATCH_TEX_WIDTH, LLAvatarAppearanceDefines::SCRATCH_TEX_HEIGHT, DXGI_FORMAT_R8G8B8A8_UNORM);
@@ -13237,25 +13286,21 @@ void DXPipeline::releaseDXBuffers(LLPipeline& pipeline)
 
     if (pipeline.mNoiseMap)
     {
-        LLImageDX::deleteTextures(1, &pipeline.mNoiseMap);
         pipeline.mNoiseMap = 0;
     }
 
     if (pipeline.mTrueNoiseMap)
     {
-        LLImageDX::deleteTextures(1, &pipeline.mTrueNoiseMap);
         pipeline.mTrueNoiseMap = 0;
     }
 
     if (pipeline.mSMAAAreaMap)
     {
-        LLImageDX::deleteTextures(1, &pipeline.mSMAAAreaMap);
         pipeline.mSMAAAreaMap = 0;
     }
 
     if (pipeline.mSMAASearchMap)
     {
-        LLImageDX::deleteTextures(1, &pipeline.mSMAASearchMap);
         pipeline.mSMAASearchMap = 0;
     }
 
@@ -13306,7 +13351,7 @@ void DXPipeline::releaseDXBuffers(LLPipeline& pipeline)
     // affect bump-map state: LLStandardBumpmap::addstandard() has zero shader-level
     // dependency in its own code, and dynamic bump entries are already lazily recreated
     // on demand per LLBumpImageList::restoreDX()'s own comment. Genuine full GL-context
-    // teardown/recovery (DXPipeline::cleanup()/destroyDX()/restoreDX()) now call
+    // teardown (DXPipeline::cleanup()/destroyDX()) now calls
     // gBumpImageList directly instead, so correctness there is unchanged.
     LLVOAvatar::resetImpostors();
 }
@@ -13406,8 +13451,8 @@ void DXPipeline::createDXBuffers(LLPipeline& pipeline)
 {
     pipeline.assertInitialized();
 
-    GLuint resX = gViewerWindow->getWorldViewWidthRaw();
-    GLuint resY = gViewerWindow->getWorldViewHeightRaw();
+    U32 resX = gViewerWindow->getWorldViewWidthRaw();
+    U32 resY = gViewerWindow->getWorldViewHeightRaw();
 
     // allocate screen space glow buffers
     const U32 glow_res = llmax(1, llmin(512, 1 << gSavedSettings.getS32("RenderGlowResolutionPow")));
@@ -13545,7 +13590,7 @@ void DXPipeline::createLUTBuffers(LLPipeline& pipeline)
         // The mag/min filter override below (GL_LINEAR/GL_NEAREST, distinct
         // from TFO_TRILINEAR) has no DX_RENDER equivalent yet - sampler
         // state is built fresh at bind time from a single filter_option
-        // enum (see LLTexUnit::bind(DXTexture&, ...)), which can't express
+        // enum (see DXTexUnit::bind(DXTexture&, ...)), which can't express
         // "linear mag, nearest min" as a separate combination. Bound with
         // TFO_TRILINEAR at this pass's bind call site instead - a real,
         // documented simplification, not a silent behavior change.
@@ -13604,9 +13649,9 @@ void DXPipeline::createLUTBuffers(LLPipeline& pipeline)
         if (gDeferredGenBrdfLutFallbackProgram.isComplete())
         {
             gDeferredGenBrdfLutFallbackProgram.bind();
-            llassert_always(LLHLSLShader::sCurBoundShaderPtr != nullptr);
+            llassert_always(DXShaderProgram::sCurBoundShaderPtr != nullptr);
 
-            gDX.begin(LLRender::TRIANGLE_STRIP);
+            gDX.begin(DXRender::TRIANGLE_STRIP);
             gDX.vertex2f(-1, -1);
             gDX.vertex2f(-1, 1);
             gDX.vertex2f(1, -1);
@@ -13668,9 +13713,9 @@ bool DXPipeline::bakeBrdfLut(LLPipeline& pipeline)
     // for whoever runs this to immediately eyeball the real LUT in the current session.
     pipeline.mPbrBrdfLut.bindTarget();
     gDeferredGenBrdfLutProgram.bind();
-    llassert_always(LLHLSLShader::sCurBoundShaderPtr != nullptr);
+    llassert_always(DXShaderProgram::sCurBoundShaderPtr != nullptr);
 
-    gDX.begin(LLRender::TRIANGLE_STRIP);
+    gDX.begin(DXRender::TRIANGLE_STRIP);
     gDX.vertex2f(-1, -1);
     gDX.vertex2f(-1, 1);
     gDX.vertex2f(1, -1);
@@ -13815,14 +13860,14 @@ void DXPipeline::init(LLPipeline& pipeline)
 
     if (pipeline.mCubeVB.isNull())
     {
-        pipeline.mCubeVB = ll_create_cube_vb(LLVertexBuffer::MAP_VERTEX);
+        pipeline.mCubeVB = ll_create_cube_vb(DXVertexBuffer::MAP_VERTEX);
     }
 
-    pipeline.mDeferredVB = new LLVertexBuffer(DEFERRED_VB_MASK);
+    pipeline.mDeferredVB = new DXVertexBuffer(DEFERRED_VB_MASK);
     pipeline.mDeferredVB->allocateBuffer(8, 0);
 
     {
-        pipeline.mScreenTriangleVB = new LLVertexBuffer(LLVertexBuffer::MAP_VERTEX);
+        pipeline.mScreenTriangleVB = new DXVertexBuffer(DXVertexBuffer::MAP_VERTEX);
         pipeline.mScreenTriangleVB->allocateBuffer(3, 0);
         LLStrider<LLVector3> vert;
         pipeline.mScreenTriangleVB->getVertexStrider(vert);
@@ -13906,14 +13951,10 @@ void DXPipeline::init(LLPipeline& pipeline)
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderAutoHideSurfaceAreaLimit");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflections");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflectionIterations");
-    DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflectionRayStep");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflectionDistanceBias");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflectionDepthRejectBias");
-    DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflectionAdaptiveStepMultiplier");
-    DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflectionGlossySamples");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderScreenSpaceReflectionGlossThreshold");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderWaterSSRIterations");
-    DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderWaterSSRRayStep");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderBufferVisualization");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderMirrors");
     DXPipeline::connectRefreshCachedSettingsSafe(pipeline, "RenderAvatarCloth");
@@ -13924,19 +13965,9 @@ void DXPipeline::init(LLPipeline& pipeline)
         cntrl_ptr->getCommitSignal()->connect([](LLControlVariable* control, const LLSD& value, const LLSD& previous)
             {
                 bool enable_buffers = control->getValue().asBoolean();
-                LLFontVertexBuffer::enableBufferCollection(enable_buffers);
-                LLFontWidthBuffer::enableBufferCollection(enable_buffers);
+                DXFontVertexBuffer::enableBufferCollection(enable_buffers);
+                DXFontWidthBuffer::enableBufferCollection(enable_buffers);
             });
-    }
-
-    cntrl_ptr = gSavedSettings.getControl("CollectUIImageVertexBuffers");
-    if (cntrl_ptr.notNull())
-    {
-        cntrl_ptr->getCommitSignal()->connect([](LLControlVariable* control, const LLSD& value, const LLSD& previous)
-        {
-            bool enable_buffers = control->getValue().asBoolean();
-            LLUIImage::enableDisplayListsCollection(enable_buffers);
-        });
     }
 }
 
@@ -14045,32 +14076,6 @@ void DXPipeline::destroyDX(LLPipeline& pipeline)
         // would be a latent crash if that's ever re-enabled without this fix.
         DXOcclusionQuery::deleteQueries(1, &pipeline.mMeshDirtyQueryObject);
         pipeline.mMeshDirtyQueryObject = 0;
-    }
-}
-
-void DXPipeline::restoreDX(LLPipeline& pipeline)
-{
-    pipeline.assertInitialized();
-
-    LLViewerShaderMgr::instance()->setShaders();
-
-    // S24: genuine full GL-context recovery (not a routine settings-driven reload) -
-    // gBumpImageList itself no longer gets restored inside createDXBuffers(), called by
-    // setShaders() above - see releaseDXBuffers()'s own comment on why.
-    gBumpImageList.restoreDX();
-
-    for (LLWorld::region_list_t::const_iterator iter = LLWorld::getInstance()->getRegionList().begin();
-        iter != LLWorld::getInstance()->getRegionList().end(); ++iter)
-    {
-        LLViewerRegion* region = *iter;
-        for (U32 i = 0; i < LLViewerRegion::NUM_PARTITIONS; i++)
-        {
-            LLSpatialPartition* part = region->getSpatialPartition(i);
-            if (part)
-            {
-                part->restoreDX();
-            }
-        }
     }
 }
 
@@ -14420,21 +14425,21 @@ void DXPipeline::renderDoF(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
 
                 gDeferredCoFProgram.bind();
 
-                gDeferredCoFProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, LLTexUnit::TFO_POINT);
-                gDeferredCoFProgram.bindTexture(LLShaderMgr::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+                gDeferredCoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, DXTexUnit::TFO_POINT);
+                gDeferredCoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
 
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DEFERRED_DEPTH_CUTOFF, DXPipeline::RenderEdgeDepthCutoff);
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DEFERRED_NORM_CUTOFF, DXPipeline::RenderEdgeNormCutoff);
-                gDeferredCoFProgram.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_FOCAL_DISTANCE, -subject_distance / 1000.f);
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_BLUR_CONSTANT, blur_constant);
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_TAN_PIXEL_ANGLE, tanf(1.f / LLDrawable::sCurPixelAngle));
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_MAGNIFICATION, magnification);
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_MAX_COF, DXPipeline::CameraMaxCoF);
-                gDeferredCoFProgram.uniform1f(LLShaderMgr::DOF_RES_SCALE, DXPipeline::CameraDoFResScale);
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DEFERRED_DEPTH_CUTOFF, DXPipeline::RenderEdgeDepthCutoff);
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DEFERRED_NORM_CUTOFF, DXPipeline::RenderEdgeNormCutoff);
+                gDeferredCoFProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DOF_FOCAL_DISTANCE, -subject_distance / 1000.f);
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DOF_BLUR_CONSTANT, blur_constant);
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DOF_TAN_PIXEL_ANGLE, tanf(1.f / LLDrawable::sCurPixelAngle));
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DOF_MAGNIFICATION, magnification);
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DOF_MAX_COF, DXPipeline::CameraMaxCoF);
+                gDeferredCoFProgram.uniform1f(DXShaderLibrary::DOF_RES_SCALE, DXPipeline::CameraDoFResScale);
 
                 pipeline.mScreenTriangleVB->setBuffer();
-                pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
                 gDeferredCoFProgram.unbind();
                 pipeline.mRT->deferredLight.flush();
             }
@@ -14456,14 +14461,14 @@ void DXPipeline::renderDoF(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
                 gDX.setColorWriteMask(true, false);
 
                 gDeferredPostProgram.bind();
-                gDeferredPostProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, &pipeline.mRT->deferredLight, LLTexUnit::TFO_POINT);
+                gDeferredPostProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, &pipeline.mRT->deferredLight, DXTexUnit::TFO_POINT);
 
-                gDeferredPostProgram.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
-                gDeferredPostProgram.uniform1f(LLShaderMgr::DOF_MAX_COF, DXPipeline::CameraMaxCoF);
-                gDeferredPostProgram.uniform1f(LLShaderMgr::DOF_RES_SCALE, DXPipeline::CameraDoFResScale);
+                gDeferredPostProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
+                gDeferredPostProgram.uniform1f(DXShaderLibrary::DOF_MAX_COF, DXPipeline::CameraMaxCoF);
+                gDeferredPostProgram.uniform1f(DXShaderLibrary::DOF_RES_SCALE, DXPipeline::CameraDoFResScale);
 
                 pipeline.mScreenTriangleVB->setBuffer();
-                pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
                 gDeferredPostProgram.unbind();
 
@@ -14477,17 +14482,17 @@ void DXPipeline::renderDoF(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
                 // exactly what this call would set anyway, so it's a no-op to skip here (unlike the
                 // half-res DoF-sampling viewport above, which genuinely differs from the default).
                 gDeferredDoFCombineProgram.bind();
-                gDeferredDoFCombineProgram.bindTexture(LLShaderMgr::DEFERRED_DIFFUSE, src, LLTexUnit::TFO_POINT);
-                gDeferredDoFCombineProgram.bindTexture(LLShaderMgr::DEFERRED_LIGHT, &pipeline.mRT->deferredLight, LLTexUnit::TFO_POINT);
+                gDeferredDoFCombineProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, DXTexUnit::TFO_POINT);
+                gDeferredDoFCombineProgram.bindTexture(DXShaderLibrary::DEFERRED_LIGHT, &pipeline.mRT->deferredLight, DXTexUnit::TFO_POINT);
 
-                gDeferredDoFCombineProgram.uniform2f(LLShaderMgr::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
-                gDeferredDoFCombineProgram.uniform1f(LLShaderMgr::DOF_MAX_COF, DXPipeline::CameraMaxCoF);
-                gDeferredDoFCombineProgram.uniform1f(LLShaderMgr::DOF_RES_SCALE, DXPipeline::CameraDoFResScale);
-                gDeferredDoFCombineProgram.uniform1f(LLShaderMgr::DOF_WIDTH, (dof_width - 1) / (F32)src->getWidth());
-                gDeferredDoFCombineProgram.uniform1f(LLShaderMgr::DOF_HEIGHT, (dof_height - 1) / (F32)src->getHeight());
+                gDeferredDoFCombineProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
+                gDeferredDoFCombineProgram.uniform1f(DXShaderLibrary::DOF_MAX_COF, DXPipeline::CameraMaxCoF);
+                gDeferredDoFCombineProgram.uniform1f(DXShaderLibrary::DOF_RES_SCALE, DXPipeline::CameraDoFResScale);
+                gDeferredDoFCombineProgram.uniform1f(DXShaderLibrary::DOF_WIDTH, (dof_width - 1) / (F32)src->getWidth());
+                gDeferredDoFCombineProgram.uniform1f(DXShaderLibrary::DOF_HEIGHT, (dof_height - 1) / (F32)src->getHeight());
 
                 pipeline.mScreenTriangleVB->setBuffer();
-                pipeline.mScreenTriangleVB->drawArrays(LLRender::TRIANGLES, 0, 3);
+                pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
 
                 gDeferredDoFCombineProgram.unbind();
 

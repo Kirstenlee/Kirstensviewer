@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="LLScrollingPanelParam"><text name="Loading...">Laden...</text><text name="Loading...2">Laden...</text><button name="reset" label="Reset" tool_tip="Zet deze schuifregelaar terug op de opgeslagen waarde" /><slider name="param slider" label="[DESC]" /></panel>

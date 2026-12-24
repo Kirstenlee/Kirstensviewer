@@ -49,16 +49,28 @@
 #include "llvovolume.h"
 #include "llworld.h"
 #include "noise.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "llnotificationsutil.h"
 #include "raytrace.h"
-#include "llhlslshader.h"
+#include "DXShaderProgram.h"
 
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// llvotree: Linden trees - species table, level of detail, mesh build, picking.
+//
+//   [LL]   Linden logic or structure retained
+//   [S24]  written by S24
+//
+// Sections: STATE, SPECIES TABLE, LIFETIME, UPDATES, DETAIL, GEOMETRY,
+//           MESH BUILDING, BOUNDS AND PICKING
+
+// +-------------------------------------------------------------------------+
+// | STATE - constants and statics                                           |
+// +-------------------------------------------------------------------------+
 extern LLPipeline gPipeline;
 
-const S32 MAX_SLICES = 32;
 const S32 LEAF_INDICES = 24;
 const S32 LEAF_VERTICES = 16;
 const F32 LEAF_LEFT = 0.52f;
@@ -81,36 +93,11 @@ F32 LLVOTree::sTreeFactor = 1.f;
 LLVOTree::SpeciesMap LLVOTree::sSpeciesTable;
 S32 LLVOTree::sMaxTreeSpecies = 0;
 
-// Tree variables and functions
+// +-------------------------------------------------------------------------+
+// | SPECIES TABLE - loaded once from trees.xml                              |
+// +-------------------------------------------------------------------------+
 
-LLVOTree::LLVOTree(const LLUUID& id, const LLPCode pcode, LLViewerRegion* regionp) :
-	LLViewerObject(id, pcode, regionp)
-{
-	mSpecies = 0;
-	mFrameCount = 0;
-	mWind = mRegionp->mWind.getVelocity(getPositionRegion());
-	mTrunkLOD = 0;
-
-	// if assert triggers, idleUpdate() needs to be revised and adjusted to new LOD levels
-	llassert(sMAX_NUM_TREE_LOD_LEVELS == LLVolumeLODGroup::NUM_LODS);
-}
-
-LLVOTree::~LLVOTree()
-{
-	if (mData)
-	{
-		delete[] mData;
-		mData = NULL;
-	}
-}
-
-//static
-bool LLVOTree::isTreeRenderingStopped()
-{
-	return LLVOTree::sTreeFactor < LLVOTree::sLODAngles[sMAX_NUM_TREE_LOD_LEVELS - 1];
-}
-
-// static
+// [LL] Read trees.xml into the species table; [S24] incomplete entries are skipped.
 void LLVOTree::initClass()
 {
 	std::string xml_filename = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "trees.xml");
@@ -133,9 +120,9 @@ void LLVOTree::initClass()
 			LL_WARNS() << "Invalid tree definition node " << tree_def->getName() << LL_ENDL;
 			continue;
 		}
-		F32 F32_val;
+		F32 F32_val = 0.f;
 		LLUUID id;
-		S32 S32_val;
+		S32 S32_val = 0;
 
 		bool success{ true };
 		S32 species;
@@ -155,6 +142,13 @@ void LLVOTree::initClass()
 		if (sSpeciesTable.count(species))
 		{
 			LL_WARNS() << "Tree species " << species << " already defined! Duplicate discarded." << LL_ENDL;
+			continue;
+		}
+
+		// [S24] mSpecies is one byte.
+		if (species > 255)
+		{
+			LL_WARNS() << "Tree species id " << species << " exceeds 255, discarded" << LL_ENDL;
 			continue;
 		}
 
@@ -178,6 +172,7 @@ void LLVOTree::initClass()
 
 		static LLStdStringHandle depth_string = LLXmlTree::addAttributeString("depth");
 		success &= tree_def->getFastAttributeS32(depth_string, S32_val);
+		success &= S32_val >= 0 && S32_val <= 255;
 		newTree->mDepth = S32_val;
 
 		static LLStdStringHandle scale_step_string = LLXmlTree::addAttributeString("scale_step");
@@ -186,6 +181,7 @@ void LLVOTree::initClass()
 
 		static LLStdStringHandle trunk_depth_string = LLXmlTree::addAttributeString("trunk_depth");
 		success &= tree_def->getFastAttributeS32(trunk_depth_string, S32_val);
+		success &= S32_val >= 0 && S32_val <= 255;
 		newTree->mTrunkDepth = S32_val;
 
 		static LLStdStringHandle branch_length_string = LLXmlTree::addAttributeString("branch_length");
@@ -236,17 +232,25 @@ void LLVOTree::initClass()
 		success &= tree_def->getFastAttributeF32(repeat_z_string, F32_val);
 		newTree->mRepeatTrunkZ = F32_val;
 
-		sSpeciesTable[species] = newTree;
-
-		if (species >= sMaxTreeSpecies) sMaxTreeSpecies = species + 1;
-
 		if (!success)
 		{
 			std::string name;
 			static LLStdStringHandle name_string = LLXmlTree::addAttributeString("name");
 			tree_def->getFastAttributeString(name_string, name);
 			LL_WARNS() << "Incomplete definition of tree " << name << LL_ENDL;
+			delete newTree;
+			continue;
 		}
+
+		sSpeciesTable[species] = newTree;
+
+		if (species >= sMaxTreeSpecies) sMaxTreeSpecies = species + 1;
+	}
+
+	// [S24] Object updates read the table without a fallback.
+	if (sSpeciesTable.empty())
+	{
+		LL_ERRS() << "No valid tree species in trees.xml" << LL_ENDL;
 	}
 
 	bool have_all_trees{ true };
@@ -269,13 +273,57 @@ void LLVOTree::initClass()
 	}
 };
 
-//static
+// [LL] Free the species table.
 void LLVOTree::cleanupClass()
 {
 	std::for_each(sSpeciesTable.begin(), sSpeciesTable.end(), DeletePairedPointer());
 	sSpeciesTable.clear();
 }
 
+// +-------------------------------------------------------------------------+
+// | LIFETIME                                                                |
+// +-------------------------------------------------------------------------+
+
+// [LL] Start with no species and the finest trunk LOD.
+LLVOTree::LLVOTree(const LLUUID& id, const LLPCode pcode, LLViewerRegion* regionp) :
+	LLViewerObject(id, pcode, regionp)
+{
+	mSpecies = 0;
+	mTrunkLOD = 0;
+
+	// if assert triggers, idleUpdate() needs to be revised and adjusted to new LOD levels
+	llassert(sMAX_NUM_TREE_LOD_LEVELS == LLVolumeLODGroup::NUM_LODS);
+}
+
+// [LL] Nothing to free; the base class owns mData.
+LLVOTree::~LLVOTree()
+{
+}
+
+// [LL] One face in the tree pool for this species texture.
+LLDrawable* LLVOTree::createDrawable(LLPipeline* pipeline)
+{
+	DXPipeline::allocDrawable(*pipeline, this);
+	mDrawable->setLit(false);
+
+	mDrawable->setRenderType(LLPipeline::RENDER_TYPE_TREE);
+
+	LLDrawPoolTree* poolp = (LLDrawPoolTree*)DXPipeline::getPool(gPipeline, LLDrawPool::POOL_TREE, mTreeImagep);
+
+	// Just a placeholder for an actual object...
+	LLFace* facep = mDrawable->addFace(poolp, mTreeImagep);
+	facep->setSize(1, 3);
+	facep->setTexture(DXRender::DIFFUSE_MAP, mTreeImagep);
+	updateRadius();
+
+	return mDrawable;
+}
+
+// +-------------------------------------------------------------------------+
+// | UPDATES - network and idle                                              |
+// +-------------------------------------------------------------------------+
+
+// [LL] Take the species from the object data and copy its parameters.
 U32 LLVOTree::processUpdateMessage(LLMessageSystem* mesgsys,
 	void** user_data,
 	U32 block_num, EObjectUpdateType update_type,
@@ -288,7 +336,6 @@ U32 LLVOTree::processUpdateMessage(LLMessageSystem* mesgsys,
 		|| (getAcceleration().lengthSquared() > 0.f)
 		|| (getAngularVelocity().lengthSquared() > 0.f))
 	{
-		LL_INFOS() << "ACK! Moving tree!" << LL_ENDL;
 		setVelocity(LLVector3::zero);
 		setAcceleration(LLVector3::zero);
 		setAngularVelocity(LLVector3::zero);
@@ -320,9 +367,9 @@ U32 LLVOTree::processUpdateMessage(LLMessageSystem* mesgsys,
 	//
 	//  Load Species-Specific data
 	//
-	static const S32 MAX_TREE_TEXTURE_VIRTURE_SIZE_RESET_INTERVAL = 32; //frames.
+	static const S32 MAX_TREE_TEXTURE_VIRTUAL_SIZE_RESET_INTERVAL = 32; //frames.
 	mTreeImagep = LLViewerTextureManager::getFetchedTexture(sSpeciesTable[mSpecies]->mTextureID, FTT_DEFAULT, true, DXTextureBase::BOOST_NONE, LLViewerTexture::LOD_TEXTURE);
-	mTreeImagep->setMaxVirtualSizeResetInterval(MAX_TREE_TEXTURE_VIRTURE_SIZE_RESET_INTERVAL); //allow to wait for at most 16 frames to reset virtual size.
+	mTreeImagep->setMaxVirtualSizeResetInterval(MAX_TREE_TEXTURE_VIRTUAL_SIZE_RESET_INTERVAL); //allow 32 frames before the virtual size resets.
 
 	mBranchLength = sSpeciesTable[mSpecies]->mBranchLength;
 	mTrunkLength = sSpeciesTable[mSpecies]->mTrunkLength;
@@ -344,9 +391,10 @@ U32 LLVOTree::processUpdateMessage(LLMessageSystem* mesgsys,
 	return retval;
 }
 
+// [LL] Pick the trunk LOD and queue a rebuild when it, or the placement, changes.
 void LLVOTree::idleUpdate(LLAgent& agent, const F64& time)
 {
-	if (mDead || !(DXPipeline::hasRenderType(gPipeline, LLPipeline::RENDER_TYPE_TREE)))
+	if (mDead || mDrawable.isNull() || !(DXPipeline::hasRenderType(gPipeline, LLPipeline::RENDER_TYPE_TREE)))
 	{
 		return;
 	}
@@ -373,7 +421,8 @@ void LLVOTree::idleUpdate(LLAgent& agent, const F64& time)
 	trunk_LOD = llmax(trunk_LOD, LLVolumeLODGroup::NUM_LODS - cur_detail - 1);
 	trunk_LOD = llmin(trunk_LOD, sMAX_NUM_TREE_LOD_LEVELS);
 
-	if (mReferenceBuffer.isNull())
+	// [S24] A hidden tree has no reference buffer by design; do not re-queue it.
+	if (mReferenceBuffer.isNull() && trunk_LOD < sMAX_NUM_TREE_LOD_LEVELS && gFrameTimeSeconds >= mAllocRetryTime)
 	{
 		DXPipeline::markRebuild(gPipeline, mDrawable, LLDrawable::REBUILD_ALL);
 	}
@@ -410,11 +459,17 @@ void LLVOTree::idleUpdate(LLAgent& agent, const F64& time)
 	mTrunkLOD = trunk_LOD;
 }
 
-void LLVOTree::render(LLAgent& agent)
+// +-------------------------------------------------------------------------+
+// | DETAIL - level of detail and textures                                   |
+// +-------------------------------------------------------------------------+
+
+// [LL] True when the tree LOD factor is too low to show any tree.
+bool LLVOTree::isTreeRenderingStopped()
 {
+	return LLVOTree::sTreeFactor < LLVOTree::sLODAngles[sMAX_NUM_TREE_LOD_LEVELS - 1];
 }
 
-// S24 tree LOD - V1
+// [S24] Screen size and view angle that drive tree LOD.
 void LLVOTree::setPixelAreaAndAngle(LLAgent& agent)
 {
 	LLVector3 center = getPositionAgent();//center of tree.
@@ -446,15 +501,9 @@ void LLVOTree::setPixelAreaAndAngle(LLAgent& agent)
 	{
 		mAppAngle = 180.f;
 	}
-
-#if 0
-	// mAppAngle is a bit of voodoo;
-	// use the one calculated LLViewerObject::setPixelAreaAndAngle above
-	// to avoid LOD miscalculations
-	mAppAngle = (F32)atan2(max_scale, range) * RAD_TO_DEG;
-#endif
 }
 
+// [LL] Debug overlay of the pixel area.
 void LLVOTree::updateTextures()
 {
 	if (mTreeImagep)
@@ -466,25 +515,11 @@ void LLVOTree::updateTextures()
 	}
 }
 
-LLDrawable* LLVOTree::createDrawable(LLPipeline* pipeline)
-{
-	DXPipeline::allocDrawable(*pipeline, this);
-	mDrawable->setLit(false);
+// +-------------------------------------------------------------------------+
+// | GEOMETRY - reference shapes and the per-tree mesh                       |
+// +-------------------------------------------------------------------------+
 
-	mDrawable->setRenderType(LLPipeline::RENDER_TYPE_TREE);
-
-	LLDrawPoolTree* poolp = (LLDrawPoolTree*)DXPipeline::getPool(gPipeline, LLDrawPool::POOL_TREE, mTreeImagep);
-
-	// Just a placeholder for an actual object...
-	LLFace* facep = mDrawable->addFace(poolp, mTreeImagep);
-	facep->setSize(1, 3);
-	facep->setTexture(LLRender::DIFFUSE_MAP, mTreeImagep);
-	updateRadius();
-
-	return mDrawable;
-}
-
-
+// [LL] Build the reference leaf and trunk shapes when missing, then the mesh.
 bool LLVOTree::updateGeometry(LLDrawable* drawable)
 {
 
@@ -499,21 +534,20 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 		return true;
 	}
 
-	if (mDrawable->getFace(0) &&
-		(mReferenceBuffer.isNull() || !mDrawable->getFace(0)->getVertexBuffer()))
+	if (drawable->getFace(0) &&
+		(mReferenceBuffer.isNull() || !drawable->getFace(0)->getVertexBuffer()))
 	{
 		const F32 SRR3 = 0.577350269f; // sqrt(1/3)
 		const F32 SRR2 = 0.707106781f; // sqrt(1/2)
 		U32 i, j;
 
-		U32 slices = MAX_SLICES;
+		U32 slices;
 
 		S32 max_indices = LEAF_INDICES;
 		S32 max_vertices = LEAF_VERTICES;
 		S32 lod;
 
 		LLFace* face = drawable->getFace(0);
-		if (!face) return true;
 
 		face->mCenterAgent = getPositionAgent();
 		face->mCenterLocal = face->mCenterAgent;
@@ -529,13 +563,14 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 			max_vertices += sLODVertexCount[lod];
 		}
 
-		mReferenceBuffer = new LLVertexBuffer(LLDrawPoolTree::VERTEX_DATA_MASK);
+		mReferenceBuffer = new DXVertexBuffer(LLDrawPoolTree::VERTEX_DATA_MASK);
 		if (!mReferenceBuffer->allocateBuffer(max_vertices, max_indices))
 		{
 			LL_WARNS() << "Failed to allocate Vertex Buffer on update to "
 				<< max_vertices << " vertices and "
 				<< max_indices << " indices" << LL_ENDL;
 			mReferenceBuffer = NULL; //unref
+			mAllocRetryTime = gFrameTimeSeconds + 5.f;
 			return true;
 		}
 
@@ -730,7 +765,6 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 			{
 				z_inc = 1.f / (slices - 3);
 			}
-			F32 radius = base_radius;
 
 			F32 x1, y1;
 			F32 noise_scale = sSpeciesTable[mSpecies]->mNoiseMag;
@@ -746,7 +780,6 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 
 			F32 start_radius;
 			F32 nangle = 0;
-			F32 height = 1.f;
 			F32 r0;
 
 			for (i = 0; i < slices; i++)
@@ -758,7 +791,7 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 				}
 				else if (i == (slices - 1))
 				{
-					z = 1.f + cap_nudge;//((i - 2) * z_inc) + cap_nudge;
+					z = 1.f + cap_nudge;
 					r0 = 0.0;
 				}
 				else
@@ -784,12 +817,12 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 					y1 = sin(angle * DEG_TO_RAD);
 					LLVector2 tc;
 					// This isn't totally accurate.  Should compute based on slope as well.
-					start_radius = r0 * (1.f + 1.2f * fabs(z - 0.66f * height) / height);
+					start_radius = r0 * (1.f + 1.2f * fabs(z - 0.66f));
 					nvec.set(cos(nangle * DEG_TO_RAD) * start_radius * nvec_scale,
 						sin(nangle * DEG_TO_RAD) * start_radius * nvec_scale,
 						z * nvec_scalez);
 					// First and last slice at 0 radius (to bring in top/bottom of structure)
-					radius = start_radius + turbulence3((F32*)&nvec.mV, (F32)fractal_depth) * noise_scale;
+					F32 radius = start_radius + turbulence3((F32*)&nvec.mV, (F32)fractal_depth) * noise_scale;
 
 					if (slices - 1 == j)
 					{
@@ -814,10 +847,6 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 				for (j = 0; j < (slices - 1); j++)
 				{
 					S32 x1_offset = j + 1;
-					if ((j + 1) == slices)
-					{
-						x1_offset = 0;
-					}
 					// Generate the matching quads
 					*(indicesp) = j + (i * slices) + sLODVertexOffset[lod];
 					llassert(*(indicesp) < (U32)max_vertices);
@@ -846,7 +875,6 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 					index_count++;
 				}
 			}
-			slices /= 2;
 		}
 
 		mReferenceBuffer->unmapBuffer();
@@ -864,27 +892,19 @@ bool LLVOTree::updateGeometry(LLDrawable* drawable)
 	return true;
 }
 
+// [LL] Bake position, rotation and scale into one vertex buffer.
 void LLVOTree::updateMesh()
 {
-	LLMatrix4 matrix;
-
-	// Translate to tree base  HACK - adjustment in Z plants tree underground
+	// Sunk 0.1 m so the trunk base sits in the ground
 	const LLVector3& pos_region = getPositionRegion();
-	//gDX.translatef(pos_agent.mV[VX], pos_agent.mV[VY], pos_agent.mV[VZ] - 0.1f);
+	// [S24] Baked into the mesh here, so idleUpdate only rebuilds on a later change.
+	mLastPosition = pos_region;
+	mLastRotation = getRotation();
 	LLMatrix4 trans_mat;
 	trans_mat.setTranslation(pos_region.mV[VX], pos_region.mV[VY], pos_region.mV[VZ] - 0.1f);
-	trans_mat *= matrix;
 
-	// Rotate to tree position and bend for current trunk/wind
-	// Note that trunk stiffness controls the amount of bend at the trunk as
-	// opposed to the crown of the tree
-	//
-	const F32 TRUNK_STIFF = 22.f;
-
-	LLQuaternion rot =
-		LLQuaternion(mTrunkBend.magVec() * TRUNK_STIFF * DEG_TO_RAD, LLVector4(mTrunkBend.mV[VX], mTrunkBend.mV[VY], 0)) *
-		LLQuaternion(90.f * DEG_TO_RAD, LLVector4(0, 0, 1)) *
-		getRotation();
+	// Base 90 degree turn, then the tree's own rotation
+	LLQuaternion rot = LLQuaternion(90.f * DEG_TO_RAD, LLVector4(0, 0, 1)) * getRotation();
 
 	LLMatrix4 rot_mat(rot);
 	rot_mat *= trans_mat;
@@ -897,13 +917,9 @@ void LLVOTree::updateMesh()
 
 	scale_mat *= rot_mat;
 
-	//  const F32 THRESH_ANGLE_FOR_BILLBOARD = 15.f;
-	//  const F32 BLEND_RANGE_FOR_BILLBOARD = 3.f;
-
-	F32 droop = mDroop + 25.f * (1.f - mTrunkBend.magVec());
+	F32 droop = mDroop + 25.f;
 
 	S32 stop_depth = 0;
-	F32 alpha = 1.0;
 
 	U32 vert_count = 0;
 	U32 index_count = 0;
@@ -912,19 +928,23 @@ void LLVOTree::updateMesh()
 
 	LLFace* facep = mDrawable->getFace(0);
 	if (!facep) return;
-	LLVertexBuffer* buff = new LLVertexBuffer(LLDrawPoolTree::VERTEX_DATA_MASK);
+	// [S24] Indices are 16 bit.
+	if (vert_count > 65536)
+	{
+		LL_WARNS() << "Tree species " << (S32)mSpecies << " needs " << vert_count
+			<< " vertices, over the 16-bit index limit; not drawn" << LL_ENDL;
+		facep->setVertexBuffer(NULL);
+		return;
+	}
+	LLPointer<DXVertexBuffer> buff = new DXVertexBuffer(LLDrawPoolTree::VERTEX_DATA_MASK);
 	if (!buff->allocateBuffer(vert_count, index_count))
 	{
 		LL_WARNS() << "Failed to allocate Vertex Buffer on mesh update to "
 			<< vert_count << " vertices and "
 			<< index_count << " indices" << LL_ENDL;
-		buff->allocateBuffer(1, 3);
-		memset((U8*)buff->getMappedData(), 0, buff->getSize());
-		memset((U8*)buff->getMappedIndices(), 0, buff->getIndicesSize());
-		facep->setSize(1, 3);
-		facep->setVertexBuffer(buff);
-		mReferenceBuffer->unmapBuffer();
-		buff->unmapBuffer();
+		// [S24] Leave no buffer behind; idleUpdate retries.
+		facep->setVertexBuffer(NULL);
+		mReferenceBuffer = NULL;
 		return;
 	}
 
@@ -943,12 +963,18 @@ void LLVOTree::updateMesh()
 	buff->getColorStrider(colors);
 	buff->getIndexStrider(indices);
 
-	genBranchPipeline(vertices, normals, tex_coords, colors, indices, idx_offset, scale_mat, mTrunkLOD, stop_depth, mDepth, mTrunkDepth, 1.0, mTwist, droop, mBranches, alpha);
+	genBranchPipeline(vertices, normals, tex_coords, colors, indices, idx_offset, scale_mat, mTrunkLOD, stop_depth, mDepth, mTrunkDepth, 1.0, mTwist, droop, mBranches);
+	llassert(idx_offset == (U16)vert_count);
 
 	mReferenceBuffer->unmapBuffer();
 	buff->unmapBuffer();
 }
 
+// +-------------------------------------------------------------------------+
+// | MESH BUILDING - recursion over trunk, branches and leaves               |
+// +-------------------------------------------------------------------------+
+
+// [LL] Copy one reference shape into the mesh, transformed.
 void LLVOTree::appendMesh(LLStrider<LLVector3>& vertices,
 	LLStrider<LLVector3>& normals,
 	LLStrider<LLVector2>& tex_coords,
@@ -997,6 +1023,7 @@ void LLVOTree::appendMesh(LLStrider<LLVector3>& vertices,
 	cur_idx += vert_count;
 }
 
+// [LL] Emit a segment, its branches and the next trunk step, or a leaf.
 void LLVOTree::genBranchPipeline(LLStrider<LLVector3>& vertices,
 	LLStrider<LLVector3>& normals,
 	LLStrider<LLVector2>& tex_coords,
@@ -1011,116 +1038,102 @@ void LLVOTree::genBranchPipeline(LLStrider<LLVector3>& vertices,
 	F32 scale,
 	F32 twist,
 	F32 droop,
-	F32 branches,
-	F32 alpha)
+	F32 branches)
 {
 	//
 	//  Generates a tree mesh by recursing, generating branches and then a 'leaf' texture.
 
-	static F32 constant_twist;
-	static F32 width = 0;
-
 	F32 length = ((trunk_depth || (scale == 1.f)) ? mTrunkLength : mBranchLength);
 	F32 aspect = ((trunk_depth || (scale == 1.f)) ? mTrunkAspect : mBranchAspect);
 
-	constant_twist = 360.f / branches;
+	const F32 constant_twist = 360.f / branches;
 
-	if (stop_level >= 0)
+	if (depth > stop_level)
 	{
-		if (depth > stop_level)
 		{
-			{
-				llassert(sLODIndexCount[trunk_LOD] > 0);
-				width = scale * length * aspect;
-				LLMatrix4 scale_mat;
-				scale_mat.mMatrix[0][0] = width;
-				scale_mat.mMatrix[1][1] = width;
-				scale_mat.mMatrix[2][2] = scale * length;
-				scale_mat *= matrix;
+			llassert(sLODIndexCount[trunk_LOD] > 0);
+			const F32 width = scale * length * aspect;
+			LLMatrix4 scale_mat;
+			scale_mat.mMatrix[0][0] = width;
+			scale_mat.mMatrix[1][1] = width;
+			scale_mat.mMatrix[2][2] = scale * length;
+			scale_mat *= matrix;
 
-				glm::mat4 norm(glm::make_mat4((F32*)scale_mat.mMatrix));
-				LLMatrix4 norm_mat = LLMatrix4(glm::value_ptr(glm::transpose(glm::inverse(norm))));
+			glm::mat4 norm(glm::make_mat4((F32*)scale_mat.mMatrix));
+			LLMatrix4 norm_mat = LLMatrix4(glm::value_ptr(glm::transpose(glm::inverse(norm))));
 
-				appendMesh(vertices, normals, tex_coords, colors, indices, index_offset, scale_mat, norm_mat,
-					sLODVertexOffset[trunk_LOD], sLODVertexCount[trunk_LOD], sLODIndexCount[trunk_LOD], sLODIndexOffset[trunk_LOD]);
-			}
-
-			// Recurse to create more branches
-			for (S32 i = 0; i < (S32)branches; i++)
-			{
-				LLMatrix4 trans_mat;
-				trans_mat.setTranslation(0, 0, scale * length);
-				trans_mat *= matrix;
-
-				LLQuaternion rot =
-					LLQuaternion(20.f * DEG_TO_RAD, LLVector4(0.f, 0.f, 1.f)) *
-					LLQuaternion(droop * DEG_TO_RAD, LLVector4(0.f, 1.f, 0.f)) *
-					LLQuaternion(((constant_twist + ((i % 2 == 0) ? twist : -twist)) * i) * DEG_TO_RAD, LLVector4(0.f, 0.f, 1.f));
-
-				LLMatrix4 rot_mat(rot);
-				rot_mat *= trans_mat;
-
-				genBranchPipeline(vertices, normals, tex_coords, colors, indices, index_offset, rot_mat, trunk_LOD, stop_level, depth - 1, 0, scale * mScaleStep, twist, droop, branches, alpha);
-			}
-			//  Recurse to continue trunk
-			if (trunk_depth)
-			{
-				LLMatrix4 trans_mat;
-				trans_mat.setTranslation(0, 0, scale * length);
-				trans_mat *= matrix;
-
-				LLMatrix4 rot_mat(70.5f * DEG_TO_RAD, LLVector4(0, 0, 1));
-				rot_mat *= trans_mat; // rotate a bit around Z when ascending
-				genBranchPipeline(vertices, normals, tex_coords, colors, indices, index_offset, rot_mat, trunk_LOD, stop_level, depth, trunk_depth - 1, scale * mScaleStep, twist, droop, branches, alpha);
-			}
+			appendMesh(vertices, normals, tex_coords, colors, indices, index_offset, scale_mat, norm_mat,
+				sLODVertexOffset[trunk_LOD], sLODVertexCount[trunk_LOD], sLODIndexCount[trunk_LOD], sLODIndexOffset[trunk_LOD]);
 		}
-		else
+
+		// Recurse to create more branches
+		for (S32 i = 0; i < (S32)branches; i++)
 		{
-			//
-			//  Append leaves as two 90 deg crossed quads with leaf textures
-			//
-			{
-				LLMatrix4 scale_mat;
-				scale_mat.mMatrix[0][0] =
-					scale_mat.mMatrix[1][1] =
-					scale_mat.mMatrix[2][2] = scale * mLeafScale;
+			LLMatrix4 trans_mat;
+			trans_mat.setTranslation(0, 0, scale * length);
+			trans_mat *= matrix;
 
-				scale_mat *= matrix;
+			LLQuaternion rot =
+				LLQuaternion(20.f * DEG_TO_RAD, LLVector4(0.f, 0.f, 1.f)) *
+				LLQuaternion(droop * DEG_TO_RAD, LLVector4(0.f, 1.f, 0.f)) *
+				LLQuaternion(((constant_twist + ((i % 2 == 0) ? twist : -twist)) * i) * DEG_TO_RAD, LLVector4(0.f, 0.f, 1.f));
 
-				glm::mat4 norm(glm::make_mat4((F32*)scale_mat.mMatrix));
-				LLMatrix4 norm_mat = LLMatrix4(glm::value_ptr(glm::transpose(glm::inverse(norm))));
+			LLMatrix4 rot_mat(rot);
+			rot_mat *= trans_mat;
 
-				appendMesh(vertices, normals, tex_coords, colors, indices, index_offset, scale_mat, norm_mat, 0, LEAF_VERTICES, LEAF_INDICES, 0);
-			}
+			genBranchPipeline(vertices, normals, tex_coords, colors, indices, index_offset, rot_mat, trunk_LOD, stop_level, depth - 1, 0, scale * mScaleStep, twist, droop, branches);
+		}
+		//  Recurse to continue trunk
+		if (trunk_depth)
+		{
+			LLMatrix4 trans_mat;
+			trans_mat.setTranslation(0, 0, scale * length);
+			trans_mat *= matrix;
+
+			LLMatrix4 rot_mat(70.5f * DEG_TO_RAD, LLVector4(0, 0, 1));
+			rot_mat *= trans_mat; // rotate a bit around Z when ascending
+			genBranchPipeline(vertices, normals, tex_coords, colors, indices, index_offset, rot_mat, trunk_LOD, stop_level, depth, trunk_depth - 1, scale * mScaleStep, twist, droop, branches);
+		}
+	}
+	else
+	{
+		//
+		//  Append leaves as two 90 deg crossed quads with leaf textures
+		//
+		{
+			LLMatrix4 scale_mat;
+			scale_mat.mMatrix[0][0] =
+				scale_mat.mMatrix[1][1] =
+				scale_mat.mMatrix[2][2] = scale * mLeafScale;
+
+			scale_mat *= matrix;
+
+			glm::mat4 norm(glm::make_mat4((F32*)scale_mat.mMatrix));
+			LLMatrix4 norm_mat = LLMatrix4(glm::value_ptr(glm::transpose(glm::inverse(norm))));
+
+			appendMesh(vertices, normals, tex_coords, colors, indices, index_offset, scale_mat, norm_mat, 0, LEAF_VERTICES, LEAF_INDICES, 0);
 		}
 	}
 }
 
+// [LL] Size the buffers; must walk exactly as genBranchPipeline does.
 void LLVOTree::calcNumVerts(U32& vert_count, U32& index_count, S32 trunk_LOD, S32 stop_level, U16 depth, U16 trunk_depth, F32 branches)
 {
-	if (stop_level >= 0)
+	if (depth > stop_level)
 	{
-		if (depth > stop_level)
+		index_count += sLODIndexCount[trunk_LOD];
+		vert_count += sLODVertexCount[trunk_LOD];
+
+		// Recurse to create more branches
+		for (S32 i = 0; i < (S32)branches; i++)
 		{
-			index_count += sLODIndexCount[trunk_LOD];
-			vert_count += sLODVertexCount[trunk_LOD];
-
-			// Recurse to create more branches
-			for (S32 i = 0; i < (S32)branches; i++)
-			{
-				calcNumVerts(vert_count, index_count, trunk_LOD, stop_level, depth - 1, 0, branches);
-			}
-
-			//  Recurse to continue trunk
-			if (trunk_depth)
-			{
-				calcNumVerts(vert_count, index_count, trunk_LOD, stop_level, depth, trunk_depth - 1, branches);
-			}
+			calcNumVerts(vert_count, index_count, trunk_LOD, stop_level, depth - 1, 0, branches);
 		}
-		else
+
+		//  Recurse to continue trunk
+		if (trunk_depth)
 		{
-			index_count += LEAF_INDICES;
-			vert_count += LEAF_VERTICES;
+			calcNumVerts(vert_count, index_count, trunk_LOD, stop_level, depth, trunk_depth - 1, branches);
 		}
 	}
 	else
@@ -1130,6 +1143,11 @@ void LLVOTree::calcNumVerts(U32& vert_count, U32& index_count, S32 trunk_LOD, S3
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | BOUNDS AND PICKING                                                      |
+// +-------------------------------------------------------------------------+
+
+// [LL] Fixed drawable radius.
 void LLVOTree::updateRadius()
 {
 	if (mDrawable.isNull())
@@ -1140,6 +1158,7 @@ void LLVOTree::updateRadius()
 	mDrawable->setRadius(32.0f);
 }
 
+// [LL] Box from billboard size and scale.
 void LLVOTree::updateSpatialExtents(LLVector4a& newMin, LLVector4a& newMax)
 {
 	F32 radius = getScale().length() * 0.05f;
@@ -1167,6 +1186,7 @@ void LLVOTree::updateSpatialExtents(LLVector4a& newMin, LLVector4a& newMax)
 	}
 }
 
+// [LL] Ray pick against a narrow volume around the trunk.
 bool LLVOTree::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& end, S32 face, bool pick_transparent, bool pick_rigged, bool pick_unselectable, S32* face_hitp,
 	LLVector4a* intersection, LLVector2* tex_coord, LLVector4a* normal, LLVector4a* tangent)
 
@@ -1210,17 +1230,24 @@ bool LLVOTree::lineSegmentIntersect(const LLVector4a& start, const LLVector4a& e
 		{
 			normal->load3(norm.mV);
 		}
+		// [S24] Clear a face index left by an object further away.
+		if (face_hitp)
+		{
+			*face_hitp = -1;
+		}
 		return true;
 	}
 
 	return false;
 }
 
+// [LL] Tree partition.
 U32 LLVOTree::getPartitionType() const
 {
 	return LLViewerRegion::PARTITION_TREE;
 }
 
+// [LL] Spatial partition for trees.
 LLTreePartition::LLTreePartition(LLViewerRegion* regionp)
 	: LLSpatialPartition(0, false, regionp)
 {

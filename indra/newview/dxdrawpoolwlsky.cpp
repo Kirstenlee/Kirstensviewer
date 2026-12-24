@@ -22,6 +22,31 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from lldrawpoolwlsky.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2007&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #include "llviewerprecompiledheaders.h"
@@ -29,13 +54,11 @@
 #include "dxdrawpoolwlsky.h"
 
 #include "llface.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llenvironment.h"
-#include "llhlslshader.h"
-#include "llgl.h"
+#include "DXShaderProgram.h"
 #include "llviewershadermgr.h"
 #include "llviewercamera.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llsky.h"
 #include "llvowlsky.h"
@@ -45,7 +68,7 @@
 
 extern bool gCubeSnapshot;
 extern bool gEquirectCapture;
-extern LLPointer<LLImageDX> gEXRImage;
+extern LLPointer<DXImage> gEXRImage;
 
 LLDrawPoolWLSky::LLDrawPoolWLSky(void) :
     LLDrawPool(POOL_WL_SKY)
@@ -90,11 +113,6 @@ void LLDrawPoolWLSky::cleanupGL()
 {
 }
 
-//static
-void LLDrawPoolWLSky::restoreDX()
-{
-}
-
 namespace
 {
     LLStaticHashedString sCamPosLocal("camPosLocal");
@@ -126,16 +144,16 @@ namespace
 
     // Galactic band basis, view-space - see renderGalacticBandDeferred()'s comment. Rotated from
     // fixed world-space constants every frame (cheap - 3 vectors) since "inv_modelview" isn't
-    // among the reserved uniforms llrender.cpp actually auto-syncs (only inv_proj is), so the
+    // among the reserved uniforms DXRenderMatrix.cpp actually auto-syncs (only inv_proj is), so the
     // shader can't recover world space from view space on its own.
     LLStaticHashedString sGalacticNormalView("galactic_normal_view");
     LLStaticHashedString sBandUView("band_u_view");
     LLStaticHashedString sBandVView("band_v_view");
 
-    LLHLSLShader* cloud_shader = nullptr;
-    LLHLSLShader* sky_shader   = nullptr;
-    LLHLSLShader* sun_shader   = nullptr;
-    LLHLSLShader* moon_shader  = nullptr;
+    DXShaderProgram* cloud_shader = nullptr;
+    DXShaderProgram* sky_shader   = nullptr;
+    DXShaderProgram* sun_shader   = nullptr;
+    DXShaderProgram* moon_shader  = nullptr;
 
     float sStarTime = 0.f;
 
@@ -154,11 +172,11 @@ namespace
     // cloud layer callers are unaffected). NOT true altitude - the dome
     // recenters on the camera every frame (see translatef() below) - this is
     // a pure visual skew to make layers read as different heights.
-    void renderDome(const LLVector3& camPosLocal, F32 camHeightLocal, LLHLSLShader* shader, F32 layer_height_skew = 1.0f)
+    void renderDome(const LLVector3& camPosLocal, F32 camHeightLocal, DXShaderProgram* shader, F32 layer_height_skew = 1.0f)
     {
         llassert_always(nullptr != shader);
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
 
         if (DXPipeline::sReflectionRender && camPosLocal.mV[2] > 256.f)
@@ -187,7 +205,7 @@ namespace
 
         gSky.mVOWLSkyp->drawDome();
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.popMatrix();
     }
 
@@ -206,7 +224,7 @@ namespace
             {
                 sky_shader = &gEnvironmentMapProgram;
                 sky_shader->bind();
-                S32 idx = sky_shader->enableTexture(LLShaderMgr::ENVIRONMENT_MAP);
+                S32 idx = sky_shader->enableTexture(DXShaderLibrary::ENVIRONMENT_MAP);
                 if (idx > -1)
                 {
                     gDX.getTexUnit(idx)->bind(gEXRImage);
@@ -220,8 +238,8 @@ namespace
                 LLMatrix3 rot;
                 rot.setRot(0.f, hdri_rotation * DEG_TO_RAD, 0.f);
 
-                sky_shader->uniform1f(LLShaderMgr::SKY_HDR_SCALE, powf(2.f, hdri_exposure));
-                sky_shader->uniformMatrix3fv(LLShaderMgr::DEFERRED_ENV_MAT, 1, false, (F32*)rot.mMatrix);
+                sky_shader->uniform1f(DXShaderLibrary::SKY_HDR_SCALE, powf(2.f, hdri_exposure));
+                sky_shader->uniformMatrix3fv(DXShaderLibrary::DEFERRED_ENV_MAT, 1, false, (F32*)rot.mMatrix);
                 sky_shader->uniform1f(hdri_split_screen, gCubeSnapshot ? 1.f : hdri_split);
             }
             else
@@ -229,17 +247,17 @@ namespace
                 sky_shader->bind();
             }
 
-            LLGLSPipelineDepthTestSkyBox sky(true, true);
+            DXPipelineDepthTestSkyBoxState sky(true, true);
 
-            sky_shader->uniform1i(LLShaderMgr::CUBE_SNAPSHOT, gCubeSnapshot ? 1 : 0);
+            sky_shader->uniform1i(DXShaderLibrary::CUBE_SNAPSHOT, gCubeSnapshot ? 1 : 0);
 
             LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
 
             LLViewerTexture* rainbow_tex = gSky.mVOSkyp->getRainbowTex();
             LLViewerTexture* halo_tex = gSky.mVOSkyp->getHaloTex();
 
-            sky_shader->bindTexture(LLShaderMgr::RAINBOW_MAP, rainbow_tex);
-            sky_shader->bindTexture(LLShaderMgr::HALO_MAP, halo_tex);
+            sky_shader->bindTexture(DXShaderLibrary::RAINBOW_MAP, rainbow_tex);
+            sky_shader->bindTexture(DXShaderLibrary::HALO_MAP, halo_tex);
 
             F32 moisture_level = (float)psky->getSkyMoistureLevel();
             F32 droplet_radius = (float)psky->getSkyDropletRadius();
@@ -251,13 +269,13 @@ namespace
                 ice_level = 0.0f;
             }
 
-            sky_shader->uniform1f(LLShaderMgr::MOISTURE_LEVEL, moisture_level);
-            sky_shader->uniform1f(LLShaderMgr::DROPLET_RADIUS, droplet_radius);
-            sky_shader->uniform1f(LLShaderMgr::ICE_LEVEL, ice_level);
+            sky_shader->uniform1f(DXShaderLibrary::MOISTURE_LEVEL, moisture_level);
+            sky_shader->uniform1f(DXShaderLibrary::DROPLET_RADIUS, droplet_radius);
+            sky_shader->uniform1f(DXShaderLibrary::ICE_LEVEL, ice_level);
 
-            sky_shader->uniform1f(LLShaderMgr::SUN_MOON_GLOW_FACTOR, psky->getSunMoonGlowFactor());
+            sky_shader->uniform1f(DXShaderLibrary::SUN_MOON_GLOW_FACTOR, psky->getSunMoonGlowFactor());
 
-            sky_shader->uniform1i(LLShaderMgr::SUN_UP_FACTOR, psky->getIsSunUp() ? 1 : 0);
+            sky_shader->uniform1i(DXShaderLibrary::SUN_UP_FACTOR, psky->getIsSunUp() ? 1 : 0);
 
             renderDome(origin, camHeightLocal, sky_shader);
 
@@ -276,7 +294,7 @@ namespace
     // Instead this is a full-screen pass: reconstruct each pixel's real camera-ray direction via
     // inv_proj (same idea stars/constellations already get right by using true unit-sphere
     // positions instead of the dome mesh). inv_proj gives a VIEW-space ray, and "inv_modelview"
-    // isn't among the reserved uniforms llrender.cpp actually auto-syncs (only inv_proj is) - so
+    // isn't among the reserved uniforms DXRenderMatrix.cpp actually auto-syncs (only inv_proj is) - so
     // the band's fixed world-space basis is rotated into view-space here, once a frame, and the
     // shader dots the view-space ray against that directly instead. depth-tests against the
     // already-rendered scene (far-plane-pinned output, see galacticBandV.hlsl) so it never paints
@@ -321,8 +339,8 @@ namespace
         modelview.rotate(LLVector4a(band_u.mV[0], band_u.mV[1], band_u.mV[2]), bu_v);
         modelview.rotate(LLVector4a(band_v.mV[0], band_v.mV[1], band_v.mV[2]), bv_v);
 
-        // Deliberately NOT LLGLSPipelineBlendSkyBox here (unlike every other sky element) - its
-        // LLGLSquashToFarClip pins the PROJECTION MATRIX to the far plane, which this pass's
+        // Deliberately NOT DXPipelineBlendSkyBoxState here (unlike every other sky element) - its
+        // DXSquashToFarClip pins the PROJECTION MATRIX to the far plane, which this pass's
         // vertex shader has no use for (it outputs SV_Position.z=0.0 itself, no dome-mesh MVP
         // involved) and which would corrupt the "inv_proj" this pass's pixel shader relies on for
         // camera-ray reconstruction (auto-synced from whatever the CURRENT projection matrix is
@@ -330,12 +348,12 @@ namespace
         DXStateEnable blend(DX_BLEND);
         DXStateDisable cull(DX_CULL_FACE);
         DXDepthTest depth(true, false, DX_LEQUAL);
-        gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
 
         gDeferredGalacticBandProgram.bind();
         gDeferredGalacticBandProgram.uniform1f(sStarDustIntensity, dust_intensity);
         gDeferredGalacticBandProgram.uniform1f(sSunElevation, sun_elevation);
-        gDeferredGalacticBandProgram.uniform1f(LLShaderMgr::WATER_TIME, (F32)LLFrameTimer::getElapsedSeconds() * 0.5f);
+        gDeferredGalacticBandProgram.uniform1f(DXShaderLibrary::WATER_TIME, (F32)LLFrameTimer::getElapsedSeconds() * 0.5f);
         gDeferredGalacticBandProgram.uniform3fv(sGalacticNormalView, 1, gn_v.getF32ptr());
         gDeferredGalacticBandProgram.uniform3fv(sBandUView, 1, bu_v.getF32ptr());
         gDeferredGalacticBandProgram.uniform3fv(sBandVView, 1, bv_v.getF32ptr());
@@ -352,8 +370,8 @@ namespace
             return;
         }
 
-        LLGLSPipelineBlendSkyBox gls_sky(true, false);
-        gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
+        DXPipelineBlendSkyBoxState gls_sky(true, false);
+        gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
 
         constexpr F32 STAR_BRIGHTNESS_SCALE = 500.0f;
         F32 star_alpha = LLEnvironment::instance().getCurrentSky()->getStarBrightness() / STAR_BRIGHTNESS_SCALE;
@@ -388,13 +406,13 @@ namespace
         if (star_tex_current && (!star_tex_next || (star_tex_current == star_tex_next)))
         {
             gDX.getTexUnit(0)->bind(star_tex_current);
-            gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
             blend_factor = 0.0f;
         }
         else if (star_tex_next && !star_tex_current)
         {
             gDX.getTexUnit(0)->bind(star_tex_next);
-            gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
             blend_factor = 0.0f;
         }
         else if (star_tex_next != star_tex_current)
@@ -423,12 +441,12 @@ namespace
 
         gDX.scalef(aspect_scale, aspect_scale, aspect_scale);
 
-        gDeferredStarProgram.uniform1f(LLShaderMgr::BLEND_FACTOR, blend_factor);
+        gDeferredStarProgram.uniform1f(DXShaderLibrary::BLEND_FACTOR, blend_factor);
         gDeferredStarProgram.uniform1f(sCustomAlpha, star_alpha);
         gDeferredStarProgram.uniform1f(sSunElevation, sun_elevation);
 
         sStarTime = (F32)LLFrameTimer::getElapsedSeconds() * 0.5f;
-        gDeferredStarProgram.uniform1f(LLShaderMgr::WATER_TIME, sStarTime);
+        gDeferredStarProgram.uniform1f(DXShaderLibrary::WATER_TIME, sStarTime);
 
         gDeferredStarProgram.uniform1f(sStarGlow, gSavedSettings.getF32("RenderStarGlow"));
         gDeferredStarProgram.uniform1f(sStarDensity, gSavedSettings.getF32("RenderStarDensity"));
@@ -438,8 +456,8 @@ namespace
 
         gSky.mVOWLSkyp->drawStars();
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
 
         gDeferredStarProgram.unbind();
 
@@ -499,8 +517,8 @@ namespace
             return;
         }
 
-        LLGLSPipelineBlendSkyBox gls_sky(true, false);
-        gDX.setSceneBlendType(LLRender::BT_ADD_WITH_ALPHA);
+        DXPipelineBlendSkyBoxState gls_sky(true, false);
+        gDX.setSceneBlendType(DXRender::BT_ADD_WITH_ALPHA);
 
         gDeferredStarShootingProgram.bind();
 
@@ -515,7 +533,7 @@ namespace
         gDX.popMatrix();
     }
 
-    void renderSkyCloudsDeferred(const LLVector3& camPosLocal, F32 camHeightLocal, LLHLSLShader* cloudshader)
+    void renderSkyCloudsDeferred(const LLVector3& camPosLocal, F32 camHeightLocal, DXShaderProgram* cloudshader)
     {
         // renderDome() (the actual geometry draw) is shared between sky
         // haze and clouds - only the bound shader/texture differs.
@@ -528,24 +546,24 @@ namespace
         {
             LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
 
-            LLGLSPipelineBlendSkyBox pipeline_state(true, true);
+            DXPipelineBlendSkyBoxState pipeline_state(true, true);
 
-            // LLGLSPipelineBlendSkyBox only toggles blending ON; it doesn't
-            // select the blend function (LLRender::blendFunc() only
+            // DXPipelineBlendSkyBoxState only toggles blending ON; it doesn't
+            // select the blend function (DXRender::blendFunc() only
             // re-applies when the factors change from the cached value).
             // Clouds draw right after the star/shooting-star passes, which
             // set BT_ADD_WITH_ALPHA - must set BT_ALPHA explicitly here or
             // clouds inherit additive blend, which corrupts the data2
             // G-buffer "is a star" flag under opaque clouds.
-            gDX.setSceneBlendType(LLRender::BT_ALPHA);
+            gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
             cloudshader->bind();
 
             LLPointer<LLViewerTexture> cloud_noise = gSky.mVOSkyp->getCloudNoiseTex();
             LLPointer<LLViewerTexture> cloud_noise_next = gSky.mVOSkyp->getCloudNoiseTexNext();
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
 
             F32 cloud_variance = psky ? (F32)psky->getCloudVariance() : 0.0f;
             F32 blend_factor = psky ? (F32)psky->getBlendFactor() : 0.0f;
@@ -559,24 +577,24 @@ namespace
             {
                 if (cloud_noise && (!cloud_noise_next || (cloud_noise == cloud_noise_next)))
                 {
-                    cloudshader->bindTexture(LLShaderMgr::CLOUD_NOISE_MAP, cloud_noise, LLTexUnit::TT_TEXTURE);
+                    cloudshader->bindTexture(DXShaderLibrary::CLOUD_NOISE_MAP, cloud_noise, DXTexUnit::TT_TEXTURE);
                     blend_factor = 0;
                 }
                 else if (cloud_noise_next && !cloud_noise)
                 {
-                    cloudshader->bindTexture(LLShaderMgr::CLOUD_NOISE_MAP, cloud_noise_next, LLTexUnit::TT_TEXTURE);
+                    cloudshader->bindTexture(DXShaderLibrary::CLOUD_NOISE_MAP, cloud_noise_next, DXTexUnit::TT_TEXTURE);
                     blend_factor = 0;
                 }
                 else if (cloud_noise_next != cloud_noise)
                 {
-                    cloudshader->bindTexture(LLShaderMgr::CLOUD_NOISE_MAP, cloud_noise, LLTexUnit::TT_TEXTURE);
-                    cloudshader->bindTexture(LLShaderMgr::CLOUD_NOISE_MAP_NEXT, cloud_noise_next, LLTexUnit::TT_TEXTURE);
+                    cloudshader->bindTexture(DXShaderLibrary::CLOUD_NOISE_MAP, cloud_noise, DXTexUnit::TT_TEXTURE);
+                    cloudshader->bindTexture(DXShaderLibrary::CLOUD_NOISE_MAP_NEXT, cloud_noise_next, DXTexUnit::TT_TEXTURE);
                 }
             }
 
-            cloudshader->uniform1f(LLShaderMgr::BLEND_FACTOR, blend_factor);
-            cloudshader->uniform1f(LLShaderMgr::CLOUD_VARIANCE, cloud_variance);
-            cloudshader->uniform1f(LLShaderMgr::SUN_MOON_GLOW_FACTOR, psky->getSunMoonGlowFactor());
+            cloudshader->uniform1f(DXShaderLibrary::BLEND_FACTOR, blend_factor);
+            cloudshader->uniform1f(DXShaderLibrary::CLOUD_VARIANCE, cloud_variance);
+            cloudshader->uniform1f(DXShaderLibrary::SUN_MOON_GLOW_FACTOR, psky->getSunMoonGlowFactor());
 
             // 2.5D cloud layers: a cheaper alternative to true raymarched
             // volumetrics. Extra "layers" are the same dome+shader redrawn
@@ -621,9 +639,9 @@ namespace
                                  base_pd1.mV[2]);
                     LLColor3 pd2(base_pd2.mV[0], base_pd2.mV[1], base_pd2.mV[2] * 0.5f);
 
-                    cloudshader->uniform1f(LLShaderMgr::CLOUD_SCALE, base_scale * cirrus_scale_ratio);
-                    cloudshader->uniform3f(LLShaderMgr::CLOUD_POS_DENSITY1, pd1.mV[0], pd1.mV[1], pd1.mV[2]);
-                    cloudshader->uniform3f(LLShaderMgr::CLOUD_POS_DENSITY2, pd2.mV[0], pd2.mV[1], pd2.mV[2]);
+                    cloudshader->uniform1f(DXShaderLibrary::CLOUD_SCALE, base_scale * cirrus_scale_ratio);
+                    cloudshader->uniform3f(DXShaderLibrary::CLOUD_POS_DENSITY1, pd1.mV[0], pd1.mV[1], pd1.mV[2]);
+                    cloudshader->uniform3f(DXShaderLibrary::CLOUD_POS_DENSITY2, pd2.mV[0], pd2.mV[1], pd2.mV[2]);
                     cloudshader->uniform3f(sCloudLayerTint, 0.97f, 0.98f, 1.05f);
                     cloudshader->uniform1f(sCloudLayerAlphaMult, layer_opacity * 0.4f);
                     renderDome(camPosLocal, camHeightLocal, cloudshader, cirrus_skew);
@@ -637,9 +655,9 @@ namespace
                                  base_pd1.mV[2]);
                     LLColor3 pd2(base_pd2.mV[0], base_pd2.mV[1], base_pd2.mV[2] * 1.15f);
 
-                    cloudshader->uniform1f(LLShaderMgr::CLOUD_SCALE, base_scale * cumulus_scale_ratio);
-                    cloudshader->uniform3f(LLShaderMgr::CLOUD_POS_DENSITY1, pd1.mV[0], pd1.mV[1], pd1.mV[2]);
-                    cloudshader->uniform3f(LLShaderMgr::CLOUD_POS_DENSITY2, pd2.mV[0], pd2.mV[1], pd2.mV[2]);
+                    cloudshader->uniform1f(DXShaderLibrary::CLOUD_SCALE, base_scale * cumulus_scale_ratio);
+                    cloudshader->uniform3f(DXShaderLibrary::CLOUD_POS_DENSITY1, pd1.mV[0], pd1.mV[1], pd1.mV[2]);
+                    cloudshader->uniform3f(DXShaderLibrary::CLOUD_POS_DENSITY2, pd2.mV[0], pd2.mV[1], pd2.mV[2]);
                     cloudshader->uniform3f(sCloudLayerTint, 1.04f, 1.01f, 0.96f);
                     cloudshader->uniform1f(sCloudLayerAlphaMult, layer_opacity * 0.75f);
                     renderDome(camPosLocal, camHeightLocal, cloudshader, cumulus_skew);
@@ -648,8 +666,8 @@ namespace
 
             cloudshader->unbind();
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
         }
     }
 
@@ -657,7 +675,7 @@ namespace
     {
         if (!gSky.mVOSkyp || use_hdri_sky()) return;
 
-        LLGLSPipelineBlendSkyBox gls_skybox(true, true); // SL-14113 we need moon to write to depth to clip stars behind
+        DXPipelineBlendSkyBoxState gls_skybox(true, true); // SL-14113 we need moon to write to depth to clip stars behind
 
         LLVector3 const& origin = LLViewerCamera::getInstance()->getOrigin();
         gDX.pushMatrix();
@@ -671,11 +689,11 @@ namespace
 
         if (gSky.mVOSkyp->getSun().getDraw() && face && face->getGeomCount())
         {
-            LLPointer<LLViewerTexture> tex_a = face->getTexture(LLRender::DIFFUSE_MAP);
-            LLPointer<LLViewerTexture> tex_b = face->getTexture(LLRender::ALTERNATE_DIFFUSE_MAP);
+            LLPointer<LLViewerTexture> tex_a = face->getTexture(DXRender::DIFFUSE_MAP);
+            LLPointer<LLViewerTexture> tex_b = face->getTexture(DXRender::ALTERNATE_DIFFUSE_MAP);
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
 
             if (tex_a || tex_b)
             {
@@ -685,29 +703,27 @@ namespace
 
                     if (tex_a && (!tex_b || (tex_a == tex_b)))
                     {
-                        sun_shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, tex_a, LLTexUnit::TT_TEXTURE);
+                        sun_shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, tex_a, DXTexUnit::TT_TEXTURE);
                         blend_factor = 0;
                     }
                     else if (tex_b && !tex_a)
                     {
-                        sun_shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, tex_b, LLTexUnit::TT_TEXTURE);
+                        sun_shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, tex_b, DXTexUnit::TT_TEXTURE);
                         blend_factor = 0;
                     }
                     else if (tex_b != tex_a)
                     {
-                        sun_shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, tex_a, LLTexUnit::TT_TEXTURE);
-                        sun_shader->bindTexture(LLShaderMgr::ALTERNATE_DIFFUSE_MAP, tex_b, LLTexUnit::TT_TEXTURE);
+                        sun_shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, tex_a, DXTexUnit::TT_TEXTURE);
+                        sun_shader->bindTexture(DXShaderLibrary::ALTERNATE_DIFFUSE_MAP, tex_b, DXTexUnit::TT_TEXTURE);
                     }
 
-                    LLColor4 color(gSky.mVOSkyp->getSun().getInterpColor());
 
-                    sun_shader->uniform4fv(LLShaderMgr::DIFFUSE_COLOR, 1, color.mV);
-                    sun_shader->uniform1f(LLShaderMgr::BLEND_FACTOR, blend_factor);
+                    sun_shader->uniform1f(DXShaderLibrary::BLEND_FACTOR, blend_factor);
 
                     face->renderIndexed();
 
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                    gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                    gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
 
                     sun_shader->unbind();
                 }
@@ -716,12 +732,11 @@ namespace
 
         face = gSky.mVOSkyp->mFace[LLVOSky::FACE_MOON];
 
-        if (gSky.mVOSkyp->getMoon().getDraw() && face && face->getTexture(LLRender::DIFFUSE_MAP) && face->getGeomCount() && moon_shader)
+        if (gSky.mVOSkyp->getMoon().getDraw() && face && face->getTexture(DXRender::DIFFUSE_MAP) && face->getGeomCount() && moon_shader)
         {
-            LLViewerTexture* tex_a = face->getTexture(LLRender::DIFFUSE_MAP);
-            LLViewerTexture* tex_b = face->getTexture(LLRender::ALTERNATE_DIFFUSE_MAP);
+            LLViewerTexture* tex_a = face->getTexture(DXRender::DIFFUSE_MAP);
+            LLViewerTexture* tex_b = face->getTexture(DXRender::ALTERNATE_DIFFUSE_MAP);
 
-            LLColor4 color(gSky.mVOSkyp->getMoon().getInterpColor());
 
             if (can_use_vertex_shaders && can_use_windlight_shaders && (tex_a || tex_b))
             {
@@ -729,30 +744,28 @@ namespace
 
                 if (tex_a && (!tex_b || (tex_a == tex_b)))
                 {
-                    moon_shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, tex_a, LLTexUnit::TT_TEXTURE);
+                    moon_shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, tex_a, DXTexUnit::TT_TEXTURE);
                 }
                 else if (tex_b && !tex_a)
                 {
-                    moon_shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, tex_b, LLTexUnit::TT_TEXTURE);
+                    moon_shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, tex_b, DXTexUnit::TT_TEXTURE);
                 }
                 else if (tex_b != tex_a)
                 {
-                    moon_shader->bindTexture(LLShaderMgr::DIFFUSE_MAP, tex_a, LLTexUnit::TT_TEXTURE);
+                    moon_shader->bindTexture(DXShaderLibrary::DIFFUSE_MAP, tex_a, DXTexUnit::TT_TEXTURE);
                 }
 
                 LLSettingsSky::ptr_t psky = LLEnvironment::instance().getCurrentSky();
 
                 F32 moon_brightness = (float)psky->getMoonBrightness();
 
-                moon_shader->uniform1f(LLShaderMgr::MOON_BRIGHTNESS, moon_brightness);
-                moon_shader->uniform3fv(LLShaderMgr::MOONLIGHT_COLOR, 1, gSky.mVOSkyp->getMoon().getColor().mV);
-                moon_shader->uniform4fv(LLShaderMgr::DIFFUSE_COLOR, 1, color.mV);
-                moon_shader->uniform3fv(LLShaderMgr::DEFERRED_MOON_DIR, 1, psky->getMoonDirection().mV);
+                moon_shader->uniform1f(DXShaderLibrary::MOON_BRIGHTNESS, moon_brightness);
+                moon_shader->uniform3fv(DXShaderLibrary::DEFERRED_MOON_DIR, 1, psky->getMoonDirection().mV);
 
                 face->renderIndexed();
 
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                gDX.getTexUnit(1)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(1)->unbind(DXTexUnit::TT_TEXTURE);
 
                 moon_shader->unbind();
             }

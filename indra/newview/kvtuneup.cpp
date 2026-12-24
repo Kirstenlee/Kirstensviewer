@@ -28,7 +28,7 @@
 
 #include "kvtuneup.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "dxpipeline.h"
 #include "kvblackbox.h"
 #include "kvuidraw.h"
@@ -37,7 +37,7 @@
 #include "llappearancemgr.h"
 #include "llfloaterkvprefs.h"
 #include "llfloaterreg.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "lllocalcliprect.h"
 #include "llmutelist.h"
 #include "llviewerobjectlist.h"
@@ -49,7 +49,6 @@
 #include "llvoavatarself.h"
 #include "llwindow.h"
 #include "llworld.h"
-#include "pipeline.h"
 
 #include <algorithm>
 #include <cmath>
@@ -69,18 +68,17 @@ namespace
 
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
 
     const F64 CHECK_SECONDS = 5.0;
     const F64 SAMPLE_SECONDS = 3.0;
     const F64 SETTLE_SECONDS = 3.0;
     const F32 GPU_LIMIT_SHARE = 0.85f;   // the card is the limit when it is busy this much of the frame
 
-    S32 themeIndex() { return std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1); }
     F64 nowSec() { return LLTimer::getElapsedSeconds().value(); }
 
     F32 median(std::vector<F32>& v)
@@ -407,35 +405,41 @@ void KVTuneUpView::gatherCosts()
 void KVTuneUpView::chip(const LLRect& rc, const std::string& label, bool on, bool enabled, S32 action, S32 index)
 {
     LLColor4 a, b;
-    themeColors(themeIndex(), a, b);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    themeColors(kvui::windowTheme(this), a, b);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = enabled && over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, on ? withAlpha(a, hov ? 0.30f : 0.20f) : (hov ? withAlpha(a, 0.20f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
-    dx_rect_2d(rc, on || hov ? withAlpha(a, 0.85f) : LLColor4(1.f, 1.f, 1.f, enabled ? 0.16f : 0.08f), false);
-    addText(mText, fitText(sm, label, rc.getWidth() - 4), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, a, enabled, hov, false, on, false))
+    {
+        dx_rect_2d(rc, on ? withAlpha(a, hov ? 0.30f : 0.20f) : (hov ? withAlpha(a, 0.20f) : LLColor4(0.f, 0.f, 0.f, 0.35f)), true);
+        dx_rect_2d(rc, on || hov ? withAlpha(a, 0.85f) : kvpalette::veil(enabled ? 0.16f : 0.08f), false);
+    }
+    addText(mText, fitText(sm, label, rc.getWidth() - 4), sm, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     if (enabled) { addHit(rc, action, index); }
 }
 
 void KVTuneUpView::button(S32 left, S32 top, const std::string& label, bool enabled, S32 action, S32 index)
 {
     LLColor4 a, b;
-    themeColors(themeIndex(), a, b);
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), a, b);
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const LLRect rc(left, top, left + bold->getWidth(label) + 28, top - (bold->getLineHeight() + 14));
     const bool hov = enabled && over(rc);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    fillChamfer(rc, 7, mix(kGlass, a, hov ? 0.34f : (enabled ? 0.18f : 0.05f)), mix(kGlass, a, hov ? 0.22f : (enabled ? 0.09f : 0.02f)));
-    outlineChamfer(rc, 7, withAlpha(a, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
-    addText(mText, label, bold, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    if (!kvui::plate(rc, a, enabled, hov, false, false, false))
+    {
+        fillChamfer(rc, 7, mix(kGlass, a, hov ? 0.34f : (enabled ? 0.18f : 0.05f)), mix(kGlass, a, hov ? 0.22f : (enabled ? 0.09f : 0.02f)));
+        outlineChamfer(rc, 7, withAlpha(a, enabled ? (hov ? 1.f : 0.55f) : 0.2f));
+    }
+    addText(mText, label, bold, (rc.mLeft + rc.mRight) / 2, (rc.mTop + rc.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     if (enabled) { addHit(rc, action, index); }
 }
 
 void KVTuneUpView::card(const LLRect& rc)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.025f), true);
-    dx_rect_2d(rc, LLColor4(1.f, 1.f, 1.f, 0.12f), false);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+    dx_rect_2d(rc, kvpalette::veil(0.025f), true);
+    dx_rect_2d(rc, kvpalette::veil(0.12f), false);
 }
 
 void KVTuneUpView::draw()
@@ -450,24 +454,24 @@ void KVTuneUpView::draw()
     }
 
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const LLRect rect = getLocalRect();
     const S32 W = rect.getWidth(), H = rect.getHeight();
     const S32 pad = 12;
     mHits.clear();
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, accent, accent2);
     LLLocalClipRect clip(rect);
 
     S32 y = H - pad;
     {
         const S32 h = 28;
-        addText(mText, "S24 " + kvtr("TUNE-UP"), bold, pad, y - h / 2, accent, LLFontDX::LEFT, LLFontDX::VCENTER);
-        const std::string disp = std::string("DISP: ") + themeName(themeIndex());
+        addText(mText, kvui::headTitle("S24 " + kvtr("TUNE-UP")), bold, pad, y - h / 2, accent, DXFont::LEFT, DXFont::VCENTER);
+        const std::string disp = std::string("DISP: ") + themeName(kvui::windowTheme(this));
         const S32 w = sm->getWidth(disp) + 18;
         chip(LLRect(W - pad - w, y - 3, W - pad, y - h + 3), disp, false, true, A_DISP);
         y -= h + 6;
@@ -492,14 +496,14 @@ void KVTuneUpView::draw()
     else { drawCosts(area); }
 
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(0, foot, W, foot, LLColor4(1.f, 1.f, 1.f, 0.10f));
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(0, foot, W, foot, kvpalette::veil(0.10f));
         std::string line = kvtr("Stand where it feels slow, then check.");
         if (mTab != T_TUNE) { line = kvtr("Updates once a second while this tab is open."); }
         else if (mTrial == R_BASE || mTrial == R_SETTLE || mTrial == R_AFTER) { line = kvtr("Trying a change: keep the view still."); }
         else if (mStage == S_CHECKING) { line = kvtr("Checking..."); }
         else if (mStage == S_RESULT) { line = kvtr("Nothing changes unless you ask."); }
-        addText(mText, line, sm, pad, foot / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+        addText(mText, line, sm, pad, foot / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
         const std::string all = kvtr("ALL GRAPHICS SETTINGS");
         const S32 w = sm->getWidth(all) + 18;
         chip(LLRect(W - pad - w, foot - 4, W - pad, 4), all, false, true, A_SETTINGS);
@@ -512,10 +516,10 @@ void KVTuneUpView::draw()
 void KVTuneUpView::drawTune(const LLRect& area)
 {
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
-    LLFontDX* big = LLFontDX::getFontSansSerifBig();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
+    DXFont* big = DXFont::getFontSansSerifBig();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const S32 bh = std::max(big->getLineHeight(), lh);
     const S32 left = area.mLeft + 12, right = area.mRight - 12;
@@ -527,15 +531,15 @@ void KVTuneUpView::drawTune(const LLRect& area)
         card(rc);
         y -= 14;
         const bool checking = mStage == S_CHECKING;
-        addText(mText, checking ? kvtr("Watching your frames") : kvtr("Is it running slowly here?"), big, left, y, kText, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(mText, checking ? kvtr("Watching your frames") : kvtr("Is it running slowly here?"), big, left, y, kText, DXFont::LEFT, DXFont::TOP);
         y -= bh + 8;
-        addText(mText, checking ? kvtr("Keep the view still for the best answer.") : kvtr("The check watches for a few seconds. It changes nothing."), sm, left, y, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(mText, checking ? kvtr("Keep the view still for the best answer.") : kvtr("The check watches for a few seconds. It changes nothing."), sm, left, y, kDim, DXFont::LEFT, DXFont::TOP);
         y -= lh + 14;
         if (checking)
         {
             const F32 t = llclamp((F32)((nowSec() - mMeter.start) / CHECK_SECONDS), 0.f, 1.f);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_rect_2d(LLRect(left, y + 6, left + 220, y + 3), LLColor4(1.f, 1.f, 1.f, 0.12f), true);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(LLRect(left, y + 6, left + 220, y + 3), kvpalette::veil(0.12f), true);
             dx_rect_2d(LLRect(left, y + 6, left + (S32)(220.f * t), y + 3), accent, true);
             button(left, y - 4, kvtr("CANCEL"), true, A_CANCEL);
         }
@@ -562,10 +566,10 @@ void KVTuneUpView::drawTune(const LLRect& area)
         card(LLRect(area.mLeft, y, area.mRight, y - h));
         S32 cy = y - 12;
         const std::string fps = llformat("%d fps", ll_round(mFps));
-        addText(mText, fitText(big, head, right - left - big->getWidth(fps) - 16), big, left, cy, kText, LLFontDX::LEFT, LLFontDX::TOP);
-        addText(mText, fps, big, right, cy, kText, LLFontDX::RIGHT, LLFontDX::TOP);
+        addText(mText, fitText(big, head, right - left - big->getWidth(fps) - 16), big, left, cy, kText, DXFont::LEFT, DXFont::TOP);
+        addText(mText, fps, big, right, cy, kText, DXFont::RIGHT, DXFont::TOP);
         cy -= bh + 6;
-        addText(mText, fitText(sm, why, right - left), sm, left, cy, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(mText, fitText(sm, why, right - left), sm, left, cy, kDim, DXFont::LEFT, DXFont::TOP);
         cy -= lh + 10;
         if (meters)
         {
@@ -574,13 +578,13 @@ void KVTuneUpView::drawTune(const LLRect& area)
             for (S32 i = 0; i < 2; ++i)
             {
                 const S32 mid = cy - lh / 2;
-                addText(mText, fitText(sm, kvtr(names[i]), 104), sm, left, mid, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mText, fitText(sm, kvtr(names[i]), 104), sm, left, mid, kText, DXFont::LEFT, DXFont::VCENTER);
                 const S32 x0 = left + 110, x1 = right - 70;
                 const S32 w = (S32)((F32)(x1 - x0) * llclamp(values[i] / mWall, 0.f, 1.f));
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(LLRect(x0, mid + 4, x1, mid - 4), LLColor4(1.f, 1.f, 1.f, 0.08f), true);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(LLRect(x0, mid + 4, x1, mid - 4), kvpalette::veil(0.08f), true);
                 dx_rect_2d(LLRect(x0, mid + 4, x0 + w, mid - 4), i == 1 && mVerdict == V_GPU ? kWarn : kMute, true);
-                addText(mText, llformat("%.1f ms", values[i]), sm, right, mid, kText, LLFontDX::RIGHT, LLFontDX::VCENTER);
+                addText(mText, llformat("%.1f ms", values[i]), sm, right, mid, kText, DXFont::RIGHT, DXFont::VCENTER);
                 cy -= lh + 6;
             }
         }
@@ -596,33 +600,33 @@ void KVTuneUpView::drawTune(const LLRect& area)
         const S32 h = 12 + lh + 8 + (S32)mSuggestions.size() * row + (mTrial == R_DONE ? result_h : 0) + 6;
         card(LLRect(area.mLeft, y, area.mRight, y - h));
         S32 cy = y - 12;
-        addText(mText, kvtr("THINGS YOU COULD TRY"), bold, left, cy, accent, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(mText, kvtr("THINGS YOU COULD TRY"), bold, left, cy, accent, DXFont::LEFT, DXFont::TOP);
         cy -= lh + 8;
         const S32 try_w = std::max(bold->getWidth(kvtr("KEPT - UNDO")), bold->getWidth(kvtr("TRY IT"))) + 28;
         for (S32 i = 0; i < (S32)mSuggestions.size(); ++i)
         {
             const Suggestion& s = mSuggestions[i];
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            dx_line_2d(left, cy, right, cy, LLColor4(1.f, 1.f, 1.f, 0.10f));
-            addText(mText, fitText(bold, s.title, right - left - try_w - 12), bold, left, cy - 8, kText, LLFontDX::LEFT, LLFontDX::TOP);
-            addText(mText, fitText(sm, s.loss, right - left - try_w - 12), sm, left, cy - 10 - lh, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_line_2d(left, cy, right, cy, kvpalette::veil(0.10f));
+            addText(mText, fitText(bold, s.title, right - left - try_w - 12), bold, left, cy - 8, kText, DXFont::LEFT, DXFont::TOP);
+            addText(mText, fitText(sm, s.loss, right - left - try_w - 12), sm, left, cy - 10 - lh, kDim, DXFont::LEFT, DXFont::TOP);
             const bool current = mTrialIndex == i;
             if (s.kept) { button(right - try_w, cy - 7, kvtr("KEPT - UNDO"), !busy, A_UNDO, i); }
-            else if (current && busy) { addText(mText, kvtr("Trying..."), sm, right, cy - row / 2, kWarn, LLFontDX::RIGHT, LLFontDX::VCENTER); }
+            else if (current && busy) { addText(mText, kvtr("Trying..."), sm, right, cy - row / 2, kWarn, DXFont::RIGHT, DXFont::VCENTER); }
             else if (!current) { button(right - bold->getWidth(kvtr("TRY IT")) - 28, cy - 7, kvtr("TRY IT"), !busy && mStage == S_RESULT, A_TRY, i); }
             cy -= row;
             if (current && mTrial == R_DONE)
             {
                 const bool gain = s.fps_after >= s.fps_before * 1.05f && s.fps_after >= s.fps_before + 1.f;
                 const LLRect box(left, cy, right, cy - result_h + 4);
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(box, gain ? withAlpha(kGood, 0.09f) : LLColor4(1.f, 1.f, 1.f, 0.03f), true);
-                dx_rect_2d(box, gain ? withAlpha(kGood, 0.45f) : LLColor4(1.f, 1.f, 1.f, 0.12f), false);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(box, gain ? withAlpha(kGood, 0.09f) : kvpalette::veil(0.03f), true);
+                dx_rect_2d(box, gain ? withAlpha(kGood, 0.45f) : kvpalette::veil(0.12f), false);
                 const std::string before = llformat("%d", ll_round(s.fps_before)), after = llformat("%d", ll_round(s.fps_after));
                 const std::string said = gain ? kvtrf("[BEFORE] to [AFTER] fps measured with this change", { { "[BEFORE]", before }, { "[AFTER]", after } })
                                               : kvtrf("No clear gain here ([BEFORE] fps before, [AFTER] after).", { { "[BEFORE]", before }, { "[AFTER]", after } });
                 const S32 kw = sm->getWidth(kvtr("KEEP ANYWAY")) + 18, uw = sm->getWidth(kvtr("UNDO")) + 18;
-                addText(mText, fitText(sm, said, box.getWidth() - kw - uw - 30), sm, box.mLeft + 8, (box.mTop + box.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mText, fitText(sm, said, box.getWidth() - kw - uw - 30), sm, box.mLeft + 8, (box.mTop + box.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER);
                 chip(LLRect(box.mRight - 6 - uw, box.mTop - 3, box.mRight - 6, box.mBottom + 3), kvtr("UNDO"), !gain, true, A_UNDO, i);
                 chip(LLRect(box.mRight - 12 - uw - kw, box.mTop - 3, box.mRight - 12 - uw, box.mBottom + 3), gain ? kvtr("KEEP") : kvtr("KEEP ANYWAY"), gain, true, A_KEEP, i);
                 cy -= result_h;
@@ -636,16 +640,16 @@ void KVTuneUpView::drawTune(const LLRect& area)
 void KVTuneUpView::drawCosts(const LLRect& area)
 {
     LLColor4 accent, accent2;
-    themeColors(themeIndex(), accent, accent2);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifSmallBold();
+    themeColors(kvui::windowTheme(this), accent, accent2);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifSmallBold();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     card(area);
     const S32 left = area.mLeft + 12, right = area.mRight - 12;
     S32 y = area.mTop - 10;
     static const char* const kTitle[T_COUNT] = { "", KVTR_NOOP("NEARBY AVATARS"), KVTR_NOOP("MY ATTACHMENTS"), KVTR_NOOP("MY HUDS") };
     static const char* const kSub[T_COUNT] = { "", KVTR_NOOP("Time to draw each person, most expensive first."), KVTR_NOOP("What each thing you wear costs to draw."), KVTR_NOOP("What each HUD costs to draw.") };
-    addText(mText, kvtr(kTitle[mTab]), bold, left, y, accent, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(mText, kvtr(kTitle[mTab]), bold, left, y, accent, DXFont::LEFT, DXFont::TOP);
     if (mTab == T_AVATARS)
     {
         const std::string ex = kvtr("EXCEPTIONS");
@@ -660,12 +664,12 @@ void KVTuneUpView::drawCosts(const LLRect& area)
         }
     }
     y -= lh + 6;
-    addText(mText, kvtr(kSub[mTab]), sm, left, y, kDim, LLFontDX::LEFT, LLFontDX::TOP);
+    addText(mText, kvtr(kSub[mTab]), sm, left, y, kDim, DXFont::LEFT, DXFont::TOP);
     y -= lh + 8;
 
     if (mCosts.empty())
     {
-        addText(mText, mTab == T_HUDS ? kvtr("You are wearing no HUDs.") : kvtr("Nothing to show yet."), sm, left, y - 10, kMute, LLFontDX::LEFT, LLFontDX::TOP);
+        addText(mText, mTab == T_HUDS ? kvtr("You are wearing no HUDs.") : kvtr("Nothing to show yet."), sm, left, y - 10, kMute, DXFont::LEFT, DXFont::TOP);
         return;
     }
     const S32 row = lh + 12;
@@ -681,13 +685,13 @@ void KVTuneUpView::drawCosts(const LLRect& area)
         const S32 i = mScroll + n;
         const Cost& c = mCosts[i];
         const S32 top = y - n * row, mid = top - row / 2;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_line_2d(left, top, right, top, LLColor4(1.f, 1.f, 1.f, 0.10f));
-        addText(mText, fitText(sm, c.name, name_right - left), sm, left, mid, c.self ? kWarn : kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        dx_line_2d(left, top, right, top, kvpalette::veil(0.10f));
+        addText(mText, fitText(sm, c.name, name_right - left), sm, left, mid, c.self ? kWarn : kText, DXFont::LEFT, DXFont::VCENTER);
         const S32 bx = name_right + 6;
-        dx_rect_2d(LLRect(bx, mid + 4, bx + bar_w, mid - 4), LLColor4(1.f, 1.f, 1.f, 0.08f), true);
+        dx_rect_2d(LLRect(bx, mid + 4, bx + bar_w, mid - 4), kvpalette::veil(0.08f), true);
         dx_rect_2d(LLRect(bx, mid + 4, bx + (S32)((F32)bar_w * llclamp(c.ms / top_ms, 0.f, 1.f)), mid - 4), i == 0 ? kWarn : kMute, true);
-        addText(mText, c.ms > 0.f ? llformat("%.2f ms", c.ms) : std::string("..."), sm, bx + bar_w + 62, mid, kText, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, c.ms > 0.f ? llformat("%.2f ms", c.ms) : std::string("..."), sm, bx + bar_w + 62, mid, kText, DXFont::RIGHT, DXFont::VCENTER);
         const S32 ct = top - 3, cb = top - row + 3;
         if (mTab == T_AVATARS)
         {
@@ -718,7 +722,7 @@ bool KVTuneUpView::handleMouseDown(S32 x, S32 y, MASK mask)
         const bool cost = i >= 0 && i < (S32)mCosts.size();
         switch (h.action)
         {
-        case A_DISP: gSavedSettings.setS32("KVPrefsTheme", (themeIndex() + 1) % kThemeCount); break;
+        case A_DISP: kvui::nextWindowTheme(this); break;
         case A_TAB:
             mTab = i;
             mScroll = 0;

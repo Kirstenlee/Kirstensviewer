@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="delete_pref_preset" title="VOORINSTELLING VERWIJDEREN"><button name="delete" label="Wissen" /><button name="cancel" label="Annuleer" /><string name="title_graphic">Grafische voorinstelling verwijderen</string><string name="title_camera">Cameravoorinstelling verwijderen</string><text name="Preset">Selecteer een voorinstelling</text></floater>

@@ -67,7 +67,6 @@
 #include "llfloaterimnearbychat.h"
 #include "llselectmgr.h"
 #include "llteleporthistory.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llfloaterreg.h"
 #include "llappviewer.h"
@@ -3342,7 +3341,7 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             {"compile_queue", "Recompile Scripts"},
             {"conversation", "Conversation Log"},
             {"destinations", "Destinations"},
-            {"env_adjust_snapshot", "Environment Adjust"},
+            {"kv_environment", "Environment"},
             {"experiences", "Experiences"},
             {"gestures", "Gestures"},
             {"god_tools", "God Tools"},
@@ -3358,7 +3357,6 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             {"marketplace_listings", "Marketplace Listings"},
             {"mem_leaking", "Memory Leaking Simulation"},
             {"move", "Move & View Controls"},
-            {"my_environments", "My Environments"},
             {"my_scripts", "My Scripts"},
             {"nearby_chat", "Nearby Chat"},
             {"notifications_console", "Notifications Console"},
@@ -3370,8 +3368,7 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
             {"kv_people", "People"},
             {"performance", "Performance"},
             {"places", "Places"},
-            {"preferences", "Preferences"},
-            {"prefs_graphics_advanced", "Graphics Preferences"},
+            {"kv_preferences", "Preferences"},
             {"profile", "My Profile"},
             {"quickchat", "Quick Chat"},
             {"debug_console", "S24 Console"},
@@ -3585,7 +3582,7 @@ void KVDebugConsole::processOpenCommand(const std::string& args)
         return;
     }
 
-    LLFloater* floater = LLFloaterReg::showInstance(floater_name, key);
+    LLFloater* floater = LLFloaterReg::showInstance(floater_name == "preferences" ? std::string("kv_preferences") : floater_name, key);
     if (floater)
     {
         mOutput->appendText(llformat("✓ Opened floater: %s\n", floater_name.c_str()), false);

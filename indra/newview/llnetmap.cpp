@@ -31,7 +31,8 @@
 #include <functional>
 #include <optional>
 #include "kvuidraw.h"
-#include "llfontdx.h"
+#include "kvpalette.h"
+#include "DXFont.h"
 #include "lltimer.h"
 
 // Library includes (should move below)
@@ -43,12 +44,11 @@
 #include "llfloaterpopout.h"
 #include "llfocusmgr.h"
 #include "lllocalcliprect.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "llresmgr.h"
 #include "llui.h"
 #include "lltooltip.h"
 
-#include "llglheaders.h"
 
 // Viewer includes
 #include "llagent.h"
@@ -103,7 +103,7 @@ namespace
     // the ground shadow of someone above or below you and the stem to where they are
     void drawPin(F32 x, F32 y, F32 lift, const LLColor4& color, F32 k)
     {
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.pushMatrix();
         gDX.translatef(x, y, 0.f);
         gDX.scalef(1.f, 0.5f * std::max(0.4f, k), 1.f);
@@ -247,7 +247,7 @@ void LLNetMap::draw()
     mLastDrawTime = draw_now;
     LLColor4 theme_accent;
     LLColor4 theme_other;
-    kvui::themeColors(llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kvui::kThemeCount - 1), theme_accent, theme_other);
+    kvui::themeColors(kvui::windowTheme(this), theme_accent, theme_other);
     const LLColor4 land_tint = kvui::mix(LLColor4(0.30f, 0.30f, 0.30f, 1.f), theme_accent, 0.55f);
 
     if (mObjectImagep.isNull())
@@ -297,12 +297,18 @@ void LLNetMap::draw()
     {
         LLLocalClipRect clip(getLocalRect());
         {
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
-            gDX.matrixMode(LLRender::MM_MODELVIEW);
+            gDX.matrixMode(DXRender::MM_MODELVIEW);
 
             // Draw background rectangle
             LLColor4 background_color = map_tinted ? kvui::mix(LLColor4(0.f, 0.f, 0.f, 1.f), theme_accent, 0.07f) : mBackgroundColor.get();
+            // [S24] a light theme: the empty map is a shade of its ground, not black
+            if (kvpalette::light())
+            {
+                const LLColor4 ground = kvtheme::stillColor(kvtheme::R_GROUND);
+                background_color = kvui::mix(LLColor4(ground.mV[0] * 0.86f, ground.mV[1] * 0.86f, ground.mV[2] * 0.86f, 1.f), theme_accent, 0.08f);
+            }
             gDX.color4fv( background_color.mV );
             dx_rect_2d(0, getRect().getHeight(), getRect().getWidth(), 0);
         }
@@ -363,7 +369,7 @@ void LLNetMap::draw()
 
             // Draw using texture.
             gDX.getTexUnit(0)->bind(regionp->getLand().getSTexture());
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             {
                 gDX.texCoord2f(0.f, 1.f);
                 gDX.vertex2f(left, top);
@@ -421,7 +427,7 @@ void LLNetMap::draw()
         F32 image_half_width = 0.5f*mObjectMapPixels;
         F32 image_half_height = 0.5f*mObjectMapPixels;
 
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         {
             gDX.texCoord2f(0.f, 1.f);
             gDX.vertex2f(map_center_agent.mV[VX] - image_half_width, image_half_height + map_center_agent.mV[VY]);
@@ -455,7 +461,7 @@ void LLNetMap::draw()
             const F32 ring_step = getRingStep(mPixelsPerMeter);
             const F32 half_diagonal = 0.5f * sqrtf((F32)(getRect().getWidth() * getRect().getWidth() + getRect().getHeight() * getRect().getHeight()));
             const LLColor4 ring_color = map_tinted ? LLColor4(theme_accent.mV[0], theme_accent.mV[1], theme_accent.mV[2], 0.34f) : LLColor4(1.f, 1.f, 1.f, 0.25f);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             S32 ring_count = 0;
             for (F32 meters = ring_step; meters * mPixelsPerMeter < half_diagonal && ring_count < 8; meters += ring_step, ++ring_count)
             {
@@ -568,7 +574,7 @@ void LLNetMap::draw()
                         const F32 a = F_TWO_PI * (F32)i / 20.f;
                         ring.push_back(LLVector2(pos_map.mV[VX] + cosf(a) * radius, pos_map.mV[VY] + sinf(a) * radius));
                     }
-                    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                     kvui::ribbon(ring, 0.7f, kvui::withAlpha(theme_accent, pulse->second * 0.9f));
                 }
                 const F32 meters = (F32)(map_avatar.position - gAgent.getPositionGlobal()).length();
@@ -634,7 +640,7 @@ void LLNetMap::draw()
         LLVector3d pos_global = gAgent.getPositionGlobal();
         pos_map = globalPosToView(pos_global);
         S32 dot_width = ll_round(mDotRadius * 2.f);
-        LLUIImagePtr you = LLWorldMapView::sAvatarYouLargeImage;
+        DXUIImagePtr you = LLWorldMapView::sAvatarYouLargeImage;
         if (you)
         {
             you->draw(ll_round(pos_map.mV[VX] - mDotRadius),
@@ -666,7 +672,7 @@ void LLNetMap::draw()
         const F32 arc_end = (horiz_fov / 2.0f) + F_PI_BY_TWO;
         const S32 steps = llmax(1, (S32)((horiz_fov * steps_per_radian) + 0.5f));
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         if (!map_cone)
         {
@@ -689,7 +695,7 @@ void LLNetMap::draw()
         // S24 : the names of the people near you, and of the one under the pointer
         if (map_names && mShowControls && !KRlv::isNearbyNameHidden())
         {
-            LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+            DXFont* font = DXFont::getFontSansSerifSmall();
             for (const Label& label : labels)
             {
                 const bool hovered = label.id == mClosestAgentToCursor;
@@ -702,7 +708,7 @@ void LLNetMap::draw()
                 const S32 lx = (S32)label.x + 7;
                 const S32 ly = (S32)label.y + 2;
                 dx_rect_2d(LLRect(lx - 2, ly + font->getLineHeight(), lx + tw + 3, ly - 1), LLColor4(0.02f, 0.04f, 0.07f, hovered ? 0.85f : 0.6f), true);
-                queueText(name, 0, (F32)lx, (F32)ly, hovered ? LLColor4::white : LLColor4(0.8f, 0.84f, 0.9f, 1.f), LLFontDX::LEFT, LLFontDX::BOTTOM);
+                queueText(name, 0, (F32)lx, (F32)ly, hovered ? LLColor4::white : LLColor4(0.8f, 0.84f, 0.9f, 1.f), DXFont::LEFT, DXFont::BOTTOM);
             }
         }
 
@@ -721,10 +727,10 @@ void LLNetMap::draw()
     // S24 : the queued text, now that the matrices are the view's own again
     if (!mQueuedText.empty())
     {
-        LLFontDX* text_font = LLFontDX::getFontSansSerifSmall();
+        DXFont* text_font = DXFont::getFontSansSerifSmall();
         for (const QText& t : mQueuedText)
         {
-            text_font->renderUTF8(t.text, 0, t.x, t.y, t.color, (LLFontDX::HAlign)t.halign, (LLFontDX::VAlign)t.valign);
+            text_font->renderUTF8(t.text, 0, t.x, t.y, t.color, (DXFont::HAlign)t.halign, (DXFont::VAlign)t.valign);
         }
         mQueuedText.clear();
     }
@@ -1380,11 +1386,11 @@ void LLNetMap::drawSweep(F32 ctr_x, F32 ctr_y, F32 tilt_k, const LLColor4& accen
     const F32 radius = 0.5f * (F32)std::max(getRect().getWidth(), getRect().getHeight()) * 1.15f;
     const S32 steps = 28;
     const F32 span = 1.1f;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.pushMatrix();
     gDX.translatef(ctr_x, ctr_y, 0.f);
     gDX.scalef(1.f, tilt_k, 1.f);
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     for (S32 i = 0; i < steps; ++i)
     {
         const F32 a0 = mSweepAngle - span * (F32)i / (F32)steps;
@@ -1403,13 +1409,13 @@ void LLNetMap::drawSweep(F32 ctr_x, F32 ctr_y, F32 tilt_k, const LLColor4& accen
 // the compass ring, the position line, the buttons that fade in over the map and the drawer of settings
 void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 lh = std::max(sm->getLineHeight(), 10);
     const S32 W = getRect().getWidth();
     const S32 H = getRect().getHeight();
     const F32 fade = mChromeAlpha;
     mChips.clear();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // the compass ring turns with the map and sits on an ellipse that follows the tilt
     {
@@ -1425,7 +1431,7 @@ void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
             const F32 u = d.x * c - d.y * s;
             const F32 v = d.x * s + d.y * c;
             const bool north = d.label[0] == 'N';
-            queueText(d.label, 0, (F32)W / 2.f + u * rx, (F32)H / 2.f + v * ry, north ? accent : LLColor4(0.85f, 0.89f, 0.95f, 0.7f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+            queueText(d.label, 0, (F32)W / 2.f + u * rx, (F32)H / 2.f + v * ry, north ? accent : (kvpalette::light() ? kvpalette::tone(kvpalette::T_TEXT) : LLColor4(0.85f, 0.89f, 0.95f, 0.7f)), DXFont::HCENTER, DXFont::VCENTER);
         }
     }
 
@@ -1440,8 +1446,13 @@ void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
         }
         const std::string right = llformat("%d nearby", nearby);
         const S32 y = lh / 2 + 5;
-        queueText(kvui::fitText(sm, left, W - sm->getWidth(right) - 24), 0, 8.f, (F32)y, LLColor4(0.92f, 0.94f, 0.98f, fade * 0.9f), LLFontDX::LEFT, LLFontDX::VCENTER);
-        queueText(right, 0, (F32)W - 8.f, (F32)y, LLColor4(0.7f, 0.76f, 0.84f, fade * 0.9f), LLFontDX::RIGHT, LLFontDX::VCENTER);
+        if (kvpalette::light())     // dark words need a pale strip over the land
+        {
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            dx_rect_2d(LLRect(0, y + lh / 2 + 3, W, y - lh / 2 - 3), kvtheme::themed(LLColor4(0.02f, 0.04f, 0.07f, 0.8f * fade)), true);
+        }
+        queueText(kvui::fitText(sm, left, W - sm->getWidth(right) - 24), 0, 8.f, (F32)y, kvpalette::light() ? kvui::withAlpha(kvpalette::tone(kvpalette::T_TEXT), fade) : LLColor4(0.92f, 0.94f, 0.98f, fade * 0.9f), DXFont::LEFT, DXFont::VCENTER);
+        queueText(right, 0, (F32)W - 8.f, (F32)y, kvpalette::light() ? kvui::withAlpha(kvpalette::tone(kvpalette::T_DIM), fade) : LLColor4(0.7f, 0.76f, 0.84f, fade * 0.9f), DXFont::RIGHT, DXFont::VCENTER);
     }
     if (fade < 0.02f) { return; }
 
@@ -1453,10 +1464,13 @@ void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
         const LLRect r(W - 6 - cs, top, W - 6, top - cs);
         top -= cs + 3;
         const bool hover = mInside && r.pointInRect(mMouseX, mMouseY);
-        dx_rect_2d(r, kvtheme::themed(LLColor4(0.02f, 0.04f, 0.07f, 0.8f * fade)), true);
-        dx_rect_2d(r, kvui::withAlpha(on || hover ? accent : LLColor4(1.f, 1.f, 1.f, 1.f), (on || hover ? 0.9f : 0.2f) * fade), false);
-        if (on) { dx_rect_2d(r, kvui::withAlpha(accent, 0.18f * fade), true); }
-        const LLColor4 col = kvui::withAlpha(on || hover ? LLColor4(1.f, 1.f, 1.f, 1.f) : LLColor4(0.7f, 0.76f, 0.84f, 1.f), fade);
+        if (!kvui::plate(r, accent, true, hover, false, on, false, false, fade))
+        {
+            dx_rect_2d(r, kvtheme::themed(LLColor4(0.02f, 0.04f, 0.07f, 0.8f * fade)), true);
+            dx_rect_2d(r, kvui::withAlpha(on || hover ? accent : LLColor4(1.f, 1.f, 1.f, 1.f), (on || hover ? 0.9f : 0.2f) * fade), false);
+            if (on) { dx_rect_2d(r, kvui::withAlpha(accent, 0.18f * fade), true); }
+        }
+        const LLColor4 col = kvui::withAlpha(on || hover ? kvpalette::tone(kvpalette::T_TEXT) : kvpalette::tone(kvpalette::T_DIM), fade);
         const S32 cx = (r.mLeft + r.mRight) / 2;
         const S32 cy = (r.mTop + r.mBottom) / 2;
         if (id == C_ZIN || id == C_ZOUT)
@@ -1470,7 +1484,7 @@ void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
         }
         else
         {
-            queueText(label, 0, (F32)cx, (F32)cy, col, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            queueText(label, 0, (F32)cx, (F32)cy, col, DXFont::HCENTER, DXFont::VCENTER);
         }
         Chip hit;
         hit.rect = r;
@@ -1515,9 +1529,12 @@ void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
                 const LLRect r(left + 8 + i * (cw + 4), y, left + 8 + i * (cw + 4) + cw, y - (rh - 3));
                 const bool on = fabsf(tilt - vals[i]) < 6.f && (i != 1 || (tilt > 10.f && tilt < 40.f));
                 const bool hover = mInside && r.pointInRect(mMouseX, mMouseY);
-                dx_rect_2d(r, on ? kvui::withAlpha(accent, 0.30f) : (hover ? kvui::withAlpha(accent, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
-                dx_rect_2d(r, on || hover ? kvui::withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-                queueText(labels[i], 0, (F32)(r.mLeft + r.mRight) / 2.f, (F32)(r.mTop + r.mBottom) / 2.f, on || hover ? LLColor4::white : LLColor4(0.7f, 0.76f, 0.84f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+                if (!kvui::plate(r, accent, true, hover, false, on, false))
+                {
+                    dx_rect_2d(r, on ? kvui::withAlpha(accent, 0.30f) : (hover ? kvui::withAlpha(accent, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f)), true);
+                    dx_rect_2d(r, on || hover ? kvui::withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+                }
+                queueText(labels[i], 0, (F32)(r.mLeft + r.mRight) / 2.f, (F32)(r.mTop + r.mBottom) / 2.f, on || hover ? kvpalette::tone(kvpalette::T_TEXT) : kvpalette::tone(kvpalette::T_DIM), DXFont::HCENTER, DXFont::VCENTER);
                 Chip hit;
                 hit.rect = r;
                 hit.id = ids[i];
@@ -1537,7 +1554,7 @@ void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
         {
             const bool on = gSavedSettings.getBOOL(row.key);
             const LLRect r(left + 8, y, right - 8, y - rh);
-            queueText(row.label, 0, (F32)r.mLeft + 2.f, (F32)(r.mTop + r.mBottom) / 2.f, LLColor4(0.9f, 0.93f, 0.97f, 1.f), LLFontDX::LEFT, LLFontDX::VCENTER);
+            queueText(row.label, 0, (F32)r.mLeft + 2.f, (F32)(r.mTop + r.mBottom) / 2.f, kvpalette::tone(kvpalette::T_TEXT), DXFont::LEFT, DXFont::VCENTER);
             kvui::drawSwitch(r.mRight - 2, (r.mTop + r.mBottom) / 2, on, glass, accent);
             Chip hit;
             hit.rect = r;
@@ -1547,14 +1564,17 @@ void LLNetMap::drawChrome(F32 tilt_k, const LLColor4& accent, S32 nearby)
         }
         // the colour scheme, the same chip every S24 window has
         {
-            const S32 theme = llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kvui::kThemeCount - 1);
+            const S32 theme = kvui::windowTheme(this);
             const std::string label = std::string("DISP: ") + kvui::themeName(theme);
             const S32 tw = sm->getWidth(label) + 16;
             const LLRect r(right - 8 - tw, y, right - 8, y - (rh - 3));
             const bool hover = mInside && r.pointInRect(mMouseX, mMouseY);
-            dx_rect_2d(r, hover ? kvui::withAlpha(accent, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
-            dx_rect_2d(r, hover ? kvui::withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
-            queueText(label, 0, (F32)(r.mLeft + r.mRight) / 2.f, (F32)(r.mTop + r.mBottom) / 2.f, hover ? LLColor4::white : LLColor4(0.7f, 0.76f, 0.84f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+            if (!kvui::plate(r, accent, true, hover, false, false, false))
+            {
+                dx_rect_2d(r, hover ? kvui::withAlpha(accent, 0.18f) : LLColor4(1.f, 1.f, 1.f, 0.05f), true);
+                dx_rect_2d(r, hover ? kvui::withAlpha(accent, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f), false);
+            }
+            queueText(label, 0, (F32)(r.mLeft + r.mRight) / 2.f, (F32)(r.mTop + r.mBottom) / 2.f, hover ? kvpalette::tone(kvpalette::T_TEXT) : kvpalette::tone(kvpalette::T_DIM), DXFont::HCENTER, DXFont::VCENTER);
             Chip hit;
             hit.rect = r;
             hit.id = C_DISP;
@@ -1594,7 +1614,7 @@ void LLNetMap::chipAction(S32 id)
     case C_NAMES: flip("MiniMapNames"); break;
     case C_SWEEP: flip("MiniMapSweep"); break;
     case C_ROT: flip("MiniMapRotate"); break;
-    case C_DISP: gSavedSettings.setS32("KVPrefsTheme", (llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kvui::kThemeCount - 1) + 1) % kvui::kThemeCount); break;
+    case C_DISP: kvui::nextWindowTheme(this); break;
     default: break;
     }
 }

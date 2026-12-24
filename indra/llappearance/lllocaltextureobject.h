@@ -28,7 +28,7 @@
 #define LL_LOCALTEXTUREOBJECT_H
 
 #include "llpointer.h"
-#include "lldxtexture.h"
+#include "DXTextureBase.h"
 
 class LLTexLayer;
 class LLTexLayerTemplate;

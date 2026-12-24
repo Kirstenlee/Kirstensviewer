@@ -77,10 +77,8 @@
 			<menu_item_check label="日落" name="Sunset" />
 			<menu_item_check label="午夜" name="Midnight" />
 			<menu_item_check label="使用共享環境" name="Use Shared Environment" />
-			<menu_item_call label="我的環境…" name="my_environs" />
-			<menu_item_call label="個人照明⋯" name="adjustment_tool" />
 			<menu_item_check label="暫停雲彩" name="pause_clouds" />
-		<menu_item_check name="legacy noon" label="正午（傳統）" /><menu_item_check name="Switch to Shared after teleport" label="瞬間傳送後切換為共享環境" /></menu>
+		<menu_item_check name="legacy noon" label="正午（傳統）" /><menu_item_check name="Switch to Shared after teleport" label="瞬間傳送後切換為共享環境" /><menu_item_call name="kv_environment" label="環境…" /></menu>
 	<menu name="Zoom menu" label="縮放層級"><menu_item_call name="Zoom Default" label="預設" /><menu_item_call name="Zoom In" label="放大" /><menu_item_call name="Zoom Out" label="縮小" /></menu><menu_item_call name="LegacySearch" label="傳統搜尋..." /><menu_item_call name="Capture 360" label="360 快照" /><menu_item_call name="Linden Home" label="我的 Linden Home..." /><menu_item_check name="Performance" label="S24 Tune-Up..." /><menu_item_check name="toggle_sound" label="靜音/取消靜音" /><menu name="TopBarMenu" label="頂端列"><menu_item_check name="TopBarShow" label="顯示導覽列和我的最愛" /><menu_item_check name="TopBarDocked" label="固定列" /><menu_item_check name="TopBarFloating" label="浮動玻璃列" /><menu_item_check name="TopBarPill" label="膠囊" /><menu_item_check name="TopBarFavorites" label="在列上顯示我的最愛" /><menu_item_check name="TopBarAnimate" label="列動畫" /><menu name="TopBarColour" label="列顏色"><menu_item_check name="TopBarColourAuto" label="自動" /><menu_item_check name="TopBarColourAmber" label="琥珀色" /><menu_item_check name="TopBarColourGreen" label="綠色" /><menu_item_check name="TopBarColourMagenta" label="洋紅色" /><menu_item_check name="TopBarColourMono" label="單色" /></menu></menu></menu>
 	<menu label="建造" name="BuildTools">
 		<menu_item_check label="建造" name="Show Build Tools" />
@@ -331,13 +329,10 @@
 		<menu_item_call name="Reload Vertex Shader" label="重建著色器" /><menu_item_check name="Render Avatar Cloth" label="呈像化身布料" /><menu_item_check name="Collect Font Vertex Buffers" label="收集字型頂點緩衝區" /><menu_item_check name="Collect UI Image Vertex Buffers" label="收集介面圖像頂點緩衝區" /><menu_item_call name="Shader Cache Clear" label="清除著色器快取" /><menu_item_call name="Bake BRDF LUT" label="烘焙 BRDF LUT" /></menu>
 		<menu label="網路" name="Network">
 			<menu_item_check label="暫停用戶" name="AgentPause" />
-			<menu_item_call label="啟用訊息記錄" name="Enable Message Log" />
-			<menu_item_call label="停用訊息記錄" name="Disable Message Log" />
 			<menu_item_check label="速度內插物件" name="Velocity Interpolate Objects" />
 			<menu_item_check label="探詢內插物件位置" name="Ping Interpolate Object Positions" />
 			<menu_item_call label="丟出一個封包" name="Drop a Packet" />
 		</menu>
-		<menu_item_call label="傾印腳本控制的攝影機" name="Dump Scripted Camera" />
 		<menu label="錄製器" name="Recorder">
 			<menu_item_call label="開始播放" name="Start Playback" />
 			<menu_item_call label="停止播放" name="Stop Playback" />
@@ -348,7 +343,6 @@
 		<menu label="世界" name="DevelopWorld">
 			<menu_item_check label="模擬器太陽設定覆蓋" name="Sim Sun Override" />
 			<menu_item_check label="固定天氣" name="Fixed Weather" />
-			<menu_item_call label="傾印地區物件快取" name="Dump Region Object Cache" />
 		<menu_item_check name="Stats Recorder File" label="將統計資料記錄到檔案" /><menu_item_check name="Interest List: 360 Mode" label="興趣清單 360 模式" /><menu_item_call name="Reset Interest Lists" label="重設興趣清單" /></menu>
 		<menu label="使用者界面" name="UI">
 			<menu_item_call label="媒體瀏覽器" name="Media Browser" />
@@ -358,13 +352,8 @@
 			<menu_item_call label="傾印焦點容器" name="Dump Focus Holder" />
 			<menu_item_call label="列印所選物件資訊" name="Print Selected Object Info" />
 			<menu_item_call label="列印用戶資訊" name="Print Agent Info" />
-			<menu_item_check label="除錯 SelectMgr" name="Debug SelectMgr" />
-			<menu_item_check label="除錯點按動作" name="Debug Clicks" />
 			<menu_item_check label="視角除錯" name="Debug Views" />
 			<menu_item_check label="除錯名稱訊息提示" name="Debug Name Tooltips" />
-			<menu_item_check label="滑鼠事件除錯" name="Debug Mouse Events" />
-			<menu_item_check label="按鍵除錯" name="Debug Keys" />
-			<menu_item_check label="除錯 WindowProc" name="Debug WindowProc" />
 		<menu_item_call name="Inventory Thumbnails Helper" label="收納區縮圖助手" /><menu_item_call name="Dump Fonts" label="傾印字型" /><menu_item_call name="Dump Font Textures" label="傾印字型材質" /><menu_item_check name="Debug Unicode" label="Unicode 除錯" /><menu_item_check name="Debug Camera Controls" label="攝影機控制除錯" /></menu>
 		<menu label="XUI" name="XUI">
 			<menu_item_call label="重新載入顏色設定" name="Reload Color Settings" />
@@ -407,7 +396,6 @@
 			<menu_item_check label="顯示假冒者的範圍" name="Show Impostor Extents" />
 			<menu_item_call label="傾印附件" name="Dump Attachments" />
 			<menu_item_call label="除錯化身材質" name="Debug Avatar Textures" />
-			<menu_item_call label="傾印本地材質" name="Dump Local Textures" />
 		<menu_item_check name="Debug Character Rez State" label="角色載入狀態除錯" /></menu>
 		<menu_item_check label="HTTP 材質" name="HTTP Textures" />
 		<menu_item_call label="壓縮圖像" name="Compress Images" />

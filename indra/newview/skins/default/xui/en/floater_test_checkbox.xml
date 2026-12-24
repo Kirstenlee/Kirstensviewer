@@ -41,7 +41,7 @@
      layout="topleft"
      left_delta="0"
      name="text_enabled_color_checkbox"
-     label_text.text_color="EmphasisColor"
+     label_text.text_color="UiTextAccent"
      top_pad="14"
      width="150" />
     <check_box

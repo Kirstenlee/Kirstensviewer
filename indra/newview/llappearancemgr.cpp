@@ -4541,22 +4541,7 @@ boost::signals2::connection LLAppearanceMgr::setAttachmentsChangedCallback(attac
     return mAttachmentsChangeSignal.connect(cb);
 }
 
-void dumpAttachmentSet(const std::set<LLUUID>& atts, const std::string& msg)
-{
-       LL_INFOS() << msg << LL_ENDL;
-       for (std::set<LLUUID>::const_iterator it = atts.begin();
-               it != atts.end();
-               ++it)
-       {
-               LLUUID item_id = *it;
-               LLViewerInventoryItem *item = gInventory.getItem(item_id);
-               if (item)
-                       LL_INFOS() << "atts " << item->getName() << LL_ENDL;
-               else
-                       LL_INFOS() << "atts " << "UNKNOWN[" << item_id.asString() << "]" << LL_ENDL;
-       }
-       LL_INFOS() << LL_ENDL;
-}
+// [S24] dumpAttachmentSet() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLAppearanceMgr::registerAttachment(const LLUUID& item_id)
 {

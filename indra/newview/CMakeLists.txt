@@ -73,6 +73,7 @@ include_directories(
     ${LLCOREHTTP_INCLUDE_DIRS}
     ${LLPHYSICS_INCLUDE_DIRS}
     ${LLIMAGE_INCLUDE_DIRS}
+    ${LLIMAGEJ2COJ_INCLUDE_DIRS}
     ${LLINVENTORY_INCLUDE_DIRS}
     ${LLMATH_INCLUDE_DIRS}
     ${LLMESHOPTIMIZER_INCLUDE_DIRS}
@@ -122,6 +123,7 @@ set(viewer_SOURCE_FILES
     kvopencl.cpp
     kvprogramcheck.cpp
     kvramcache.cpp
+    kvprefsactions.cpp
     kvprefsdata.cpp
     kvprefskeys.cpp
     kvprefspad.cpp
@@ -257,15 +259,11 @@ set(viewer_SOURCE_FILES
     llfloaterdestinations.cpp
     llfloaterdirectory.cpp
     llfloaterdisplayname.cpp
-    llfloatereditenvironmentbase.cpp
-    llfloatereditextdaycycle.cpp
     llfloateremojipicker.cpp
-    llfloaterenvironmentadjust.cpp
     llfloaterevent.cpp
     llfloaterexperiencepicker.cpp
     llfloaterexperienceprofile.cpp
     llfloaterexperiences.cpp
-    llfloaterfixedenvironment.cpp
     llfloaterfonttest.cpp
     llfloaterforgetuser.cpp
     llfloatergesture.cpp
@@ -308,7 +306,6 @@ set(viewer_SOURCE_FILES
     llfloatermusicplayer.cpp
     llfloaterkrlvcontrol.cpp
     llfloatermyscripts.cpp
-    llfloatermyenvironment.cpp
     llfloaternamedesc.cpp
     llfloaternewfeaturenotification.cpp
     llfloaternotificationsconsole.cpp
@@ -324,8 +321,7 @@ set(viewer_SOURCE_FILES
     llfloaterperms.cpp
     llfloaterpopout.cpp
     llfloaterprofile.cpp
-    llfloaterpreference.cpp
-    llfloaterpreferencesgraphicsadvanced.cpp
+    llfloaterpreferenceproxy.cpp
     llfloaterpreferenceviewadvanced.cpp
     llfloaterpreviewtrash.cpp
     llfloaterprofiletexture.cpp
@@ -369,13 +365,21 @@ set(viewer_SOURCE_FILES
     kvgridstatus.cpp
     kvdestinations.cpp
     kvgestures.cpp
-    kvenvironments.cpp
+    kvdropdown.cpp
+    kvenvironment.cpp
     kvaudiometer.cpp
     kvblackbox.cpp
     kvstats.cpp
     kvconsoleview.cpp
     kvdebugconsole.cpp
     kvtheme.cpp
+    kvthemefile.cpp
+    kvstudio.cpp
+    kvstudio_themes.cpp
+    kvstudio_colour.cpp
+    kvstudio_items.cpp
+    kvstudio_shape.cpp
+    kvframemenu.cpp
     kvblackjack.cpp
     kvminesweeper.cpp
     kvreversi.cpp
@@ -395,7 +399,6 @@ set(viewer_SOURCE_FILES
     llfloaterscriptlimits.cpp
     llfloatersearch.cpp
     llfloatersellland.cpp
-    llfloatersettingscolor.cpp
     llfloatersettingsdebug.cpp
     llfloatersidepanelcontainer.cpp
     llfloaterslapptest.cpp
@@ -409,7 +412,6 @@ set(viewer_SOURCE_FILES
     llfloatertos.cpp
     llfloatertoybox.cpp
     llfloatertranslationsettings.cpp
-    llfloateruipreview.cpp
     llfloaterurlentry.cpp
     llfloatervoicevolume.cpp
     llfloaterwebcontent.cpp
@@ -421,7 +423,6 @@ set(viewer_SOURCE_FILES
     llflycam.cpp
     llfollowcam.cpp
     llfriendcard.cpp
-    llflyoutcombobtn.cpp
     llgesturelistener.cpp
     llgesturemgr.cpp
     llgiveinventory.cpp
@@ -536,7 +537,6 @@ set(viewer_SOURCE_FILES
     lloutputmonitorctrl.cpp
     llpanelappearancetab.cpp
     llpanelavatar.cpp
-    llpanelavatartag.cpp
     llpanelcontents.cpp
     llpaneldirbrowser.cpp
     llpaneldirclassified.cpp
@@ -546,8 +546,6 @@ set(viewer_SOURCE_FILES
     llpaneldirpeople.cpp
     llpaneldirplaces.cpp
     llpaneldirweb.cpp
-    llpaneleditsky.cpp
-    llpaneleditwater.cpp
     llpaneleditwearable.cpp
     llpanelemojicomplete.cpp
     llpanelenvironment.cpp
@@ -558,7 +556,6 @@ set(viewer_SOURCE_FILES
     llpanelexperiences.cpp
     llpanelface.cpp
     llpanelgenerictip.cpp
-    llpanelhome.cpp
     llpanelland.cpp
     llpanellandaudio.cpp
     llpanellandmarkinfo.cpp
@@ -686,7 +683,6 @@ set(viewer_SOURCE_FILES
     llsurface.cpp
     llsurfacepatch.cpp
     llsyntaxid.cpp
-    llsyswellitem.cpp
     llsyswellwindow.cpp
     llteleporthistory.cpp
     llteleporthistorystorage.cpp
@@ -728,7 +724,6 @@ set(viewer_SOURCE_FILES
     lltoolselectland.cpp
     lltoolselectrect.cpp
     lltracker.cpp
-    lltrackpicker.cpp
     lltransientdockablefloater.cpp
     lltransientfloatermgr.cpp
     lltranslate.cpp
@@ -867,6 +862,7 @@ set(viewer_HEADER_FILES
     kvopencl.h
     kvprogramcheck.h
     kvramcache.h
+    kvprefsactions.h
     kvprefsdata.h
     kvprefskeysdata.h
     kvprefspage.h
@@ -1002,15 +998,11 @@ set(viewer_HEADER_FILES
     llfloaterdestinations.h
     llfloaterdirectory.h
     llfloaterdisplayname.h
-    llfloatereditenvironmentbase.h
-    llfloatereditextdaycycle.h
     llfloateremojipicker.h
-    llfloaterenvironmentadjust.h
     llfloaterevent.h
     llfloaterexperiencepicker.h
     llfloaterexperienceprofile.h
     llfloaterexperiences.h
-    llfloaterfixedenvironment.h
     llfloaterfonttest.h
     llfloaterforgetuser.h
     llfloatergesture.h
@@ -1058,7 +1050,6 @@ set(viewer_HEADER_FILES
     llfloaterkrlvcontrol.h
     llfloaterkrlvcatalog.h
     llfloatermyscripts.h
-    llfloatermyenvironment.h
     llfloaternamedesc.h
     llfloaternewfeaturenotification.h
     llfloaternotificationsconsole.h
@@ -1074,8 +1065,7 @@ set(viewer_HEADER_FILES
     llfloaterperms.h
     llfloaterpopout.h
     llfloaterprofile.h
-    llfloaterpreference.h
-    llfloaterpreferencesgraphicsadvanced.h
+    llfloaterpreferenceproxy.h
     llfloaterpreferenceviewadvanced.h
     llfloaterpreviewtrash.h
     llfloaterprofiletexture.h
@@ -1116,7 +1106,8 @@ set(viewer_HEADER_FILES
     kvgridstatus.h
     kvdestinations.h
     kvgestures.h
-    kvenvironments.h
+    kvdropdown.h
+    kvenvironment.h
     kvaudiometer.h
     kvblackbox.h
     kvstats.h
@@ -1127,6 +1118,9 @@ set(viewer_HEADER_FILES
     kvconsoleview.h
     kvdebugconsole.h
     kvtheme.h
+    kvthemefile.h
+    kvstudio.h
+    kvframemenu.h
     kvblackjack.h
     kvminesweeper.h
     kvreversi.h
@@ -1146,7 +1140,6 @@ set(viewer_HEADER_FILES
     llfloaterscriptlimits.h
     llfloatersearch.h
     llfloatersellland.h
-    llfloatersettingscolor.h
     llfloatersettingsdebug.h
     llfloatersidepanelcontainer.h
     llfloaterslapptest.h
@@ -1160,7 +1153,6 @@ set(viewer_HEADER_FILES
     llfloatertos.h
     llfloatertoybox.h
     llfloatertranslationsettings.h
-    llfloateruipreview.h
     llfloaterurlentry.h
     llfloatervoicevolume.h
     llfloaterwebcontent.h
@@ -1172,7 +1164,6 @@ set(viewer_HEADER_FILES
     llflycam.h
     llfollowcam.h
     llfriendcard.h
-    llflyoutcombobtn.h
     llgesturelistener.h
     llgesturemgr.h
     llgiveinventory.h
@@ -1275,7 +1266,6 @@ set(viewer_HEADER_FILES
     lloutputmonitorctrl.h
     llpanelappearancetab.h
     llpanelavatar.h
-    llpanelavatartag.h
     llpanelcontents.h
     llpaneldirbrowser.h
     llpaneldirclassified.h
@@ -1285,8 +1275,6 @@ set(viewer_HEADER_FILES
     llpaneldirpeople.h
     llpaneldirplaces.h
     llpaneldirweb.h
-    llpaneleditsky.h
-    llpaneleditwater.h
     llpaneleditwearable.h
     llpanelemojicomplete.h
     llpanelenvironment.h
@@ -1297,7 +1285,6 @@ set(viewer_HEADER_FILES
     llpanelexperiences.h
     llpanelface.h
     llpanelgenerictip.h
-    llpanelhome.h
     llpanelland.h
     llpanellandaudio.h
     llpanellandmarkinfo.h
@@ -1423,7 +1410,6 @@ set(viewer_HEADER_FILES
     llsurface.h
     llsurfacepatch.h
     llsyntaxid.h
-    llsyswellitem.h
     llsyswellwindow.h
     llteleporthistory.h
     llteleporthistorystorage.h
@@ -1465,7 +1451,6 @@ set(viewer_HEADER_FILES
     lltoolselectland.h
     lltoolselectrect.h
     lltracker.h
-    lltrackpicker.h
     lltransientdockablefloater.h
     lltransientfloatermgr.h
     lltranslate.h
@@ -1573,7 +1558,6 @@ set(viewer_HEADER_FILES
     llxmlrpclistener.h
     llxmlrpctransaction.h
     noise.h
-    pipeline.h
     roles_constants.h
     )
 
@@ -1686,7 +1670,6 @@ list(APPEND viewer_HEADER_FILES
     list(APPEND viewer_SOURCE_FILES ${viewer_RESOURCE_FILES})
 
     set(viewer_LIBRARIES
-        opengl32
         ${WINDOWS_LIBRARIES}
         comdlg32
         dxguid
@@ -1882,9 +1865,12 @@ if(DX_RENDER)
   # kvopencl.cpp entry above (that is the backend-agnostic OpenCL context
   # this layer runs on; this is not).
   list(APPEND viewer_SOURCE_FILES dxbc7compressor.cpp)
+  list(APPEND viewer_SOURCE_FILES kvj2kgpu.cpp)
+  list(APPEND viewer_HEADER_FILES kvj2kgpu.h)
   list(APPEND viewer_HEADER_FILES dxbc7compressor.h)
   list(APPEND viewer_SOURCE_FILES dxbc7uploadmanager.cpp)
   list(APPEND viewer_HEADER_FILES dxbc7uploadmanager.h)
+  list(APPEND viewer_HEADER_FILES dxbc7jobqueue.h)
 endif()
 
 list(APPEND viewer_SOURCE_FILES ${viewer_HEADER_FILES})

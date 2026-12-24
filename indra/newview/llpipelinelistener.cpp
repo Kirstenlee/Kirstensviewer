@@ -31,7 +31,6 @@
 
 #include "llpipelinelistener.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "stringize.h"
 #include <sstream>

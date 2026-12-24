@@ -459,8 +459,7 @@ void LLViewerParcelMedia::sendMediaNavigateMessage(const std::string& url)
         body["local-id"] = LLViewerParcelMgr::getInstance()->getAgentParcel()->getLocalID();
         body["url"] = url;
 
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(region_url, body,
-            "Media Navigation sent to sim.", "Media Navigation failed to send to sim.");
+        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(region_url, body);
     }
     else
     {

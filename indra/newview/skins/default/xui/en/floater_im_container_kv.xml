@@ -29,7 +29,7 @@
      left="0"
      top="0"
      width="760"
-     height="455"
+     height="480"
      mouse_opaque="false"
      name="chat_ground" />
     <layout_stack

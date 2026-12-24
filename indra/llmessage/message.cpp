@@ -223,7 +223,6 @@ thread_local LLMessageReader* LLMessageReaderPointer::sUdpThreadPtr = nullptr;
 void LLMessageSystem::init()
 {
     // initialize member variables
-    mVerboseLog = false;
 
     mbError = false;
     mErrorCode = 0;
@@ -1285,11 +1284,6 @@ S32 LLMessageSystem::sendMessage(const LLHost &host)
         if (mbProtected)
         {
             // yup! don't send packets to an unknown circuit
-            if(mVerboseLog)
-            {
-                LL_INFOS_ONCE("Messaging") << "MSG: -> " << host << "\tUNKNOWN CIRCUIT:\t"
-                        << mMessageBuilder->getMessageName() << LL_ENDL;
-            }
             LL_WARNS_ONCE("Messaging") << "sendMessage - Trying to send "
                     << mMessageBuilder->getMessageName() << " on unknown circuit "
                     << host << LL_ENDL;
@@ -1308,11 +1302,6 @@ S32 LLMessageSystem::sendMessage(const LLHost &host)
         if (!cdp->isAlive())
         {
             // nope. don't send to dead circuits
-            if(mVerboseLog)
-            {
-                LL_INFOS("Messaging") << "MSG: -> " << host << "\tDEAD CIRCUIT\t\t"
-                        << mMessageBuilder->getMessageName() << LL_ENDL;
-            }
             LL_WARNS("Messaging") << "sendMessage - Trying to send message "
                     << mMessageBuilder->getMessageName() << " to dead circuit "
                     << host << LL_ENDL;
@@ -1387,7 +1376,6 @@ S32 LLMessageSystem::sendMessage(const LLHost &host)
     // tack packet acks onto the end of this message
     S32 space_left = (MTUBYTES - buffer_length) / sizeof(TPACKETID); // space left for packet ids
     bool is_ack_appended = false;
-    std::vector<TPACKETID> acks;
     {
         std::lock_guard<std::mutex> lock(cdp->mDataMutex);
         S32 ack_count = (S32)cdp->mAcks.size();
@@ -1406,10 +1394,6 @@ S32 LLMessageSystem::sendMessage(const LLHost &host)
             {
                 // grab the next packet id.
                 packet_id = (*iter);
-                if(mVerboseLog)
-                {
-                    acks.push_back(packet_id);
-                }
 
                 // put it on the end of the buffer
                 packet_id = htonl(packet_id);
@@ -1457,24 +1441,6 @@ S32 LLMessageSystem::sendMessage(const LLHost &host)
         cdp->addBytesOut( (S32Bytes)buffer_length );
     }
 
-    if(mVerboseLog)
-    {
-        std::ostringstream str;
-        str << "MSG: -> " << host;
-        std::string buffer;
-        buffer = llformat( "\t%6d\t%6d\t%6d ", mSendSize, buffer_length, cdp->getPacketOutID());
-        str << buffer
-            << mMessageBuilder->getMessageName()
-            << (mSendReliable ? " reliable " : "");
-        if(is_ack_appended)
-        {
-            str << "\tACKS:\t";
-            std::ostream_iterator<TPACKETID> append(str, " ");
-            std::copy(acks.begin(), acks.end(), append);
-        }
-        LL_INFOS("Messaging") << str.str() << LL_ENDL;
-    }
-
 
     mPacketsOut++;
     mTotalBytesOut += buffer_length;
@@ -1486,35 +1452,12 @@ S32 LLMessageSystem::sendMessage(const LLHost &host)
 
 void LLMessageSystem::logMsgFromInvalidCircuit( const LLHost& host, bool recv_reliable )
 {
-    // Snapshot receiver-thread-only state before handing bookkeeping/logging
-    // off to the main thread.
-    const S32 message_bytes = mTemplateMessageReader->getMessageSize();
-    const std::string message_name = nullToEmpty(mTemplateMessageReader->getMessageName());
-    const S32 compressed_size = sIncomingCompressedSize;
-    const TPACKETID packet_id = sCurrentRecvPacketID;
-
     LL::WorkQueue::ptr_t main_queue = LL::WorkQueue::getInstance("mainloop");
     if (main_queue)
     {
         main_queue->post(
-            [this, host, message_bytes, message_name, compressed_size,
-            packet_id, recv_reliable]()
+            [this]()
         {
-            if (mVerboseLog)
-            {
-                std::ostringstream str;
-                str << "MSG: <- " << host;
-                std::string buffer;
-                buffer = llformat("\t%6d\t%6d\t%6d ", message_bytes, (compressed_size ? compressed_size : message_bytes), packet_id);
-                str << buffer
-                    << message_name
-                    << (recv_reliable ? " reliable" : "")
-                    << " REJECTED";
-                LL_INFOS("Messaging") << str.str() << LL_ENDL;
-            }
-            // nope!
-            // cout << "Rejecting unexpected message " << mCurrentMessageTemplate->mName << " from " << hex << ip << " , " << dec << port << endl;
-
             // Keep track of rejected messages as well
             noteReceivedMessage();
         });
@@ -1582,12 +1525,6 @@ void LLMessageSystem::logValidMsg(
         bool skip_packet_id_check )
 {
     // Snapshot everything needed from receiver-thread-only state
-    // (mTemplateMessageReader, thread_local counters) now, on this thread,
-    // before handing the bookkeeping/logging off to the main thread.
-    const S32 message_bytes = mTemplateMessageReader->getMessageSize();
-    // S24 : the name is only used by the verbose log, so it is not copied per packet otherwise
-    const std::string message_name = mVerboseLog ? nullToEmpty(mTemplateMessageReader->getMessageName()) : std::string();
-    const S32 compressed_size = sIncomingCompressedSize;
     const TPACKETID packet_id = sCurrentRecvPacketID;
     const S32 true_receive_size = sTrueReceiveSize;
 
@@ -1605,33 +1542,9 @@ void LLMessageSystem::logValidMsg(
         cdp->addBytesIn((S32Bytes)true_receive_size);
     }
 
-    // S24 : the count is a lock-free atomic bump on this thread. Nothing is posted to the
-    // main loop per packet any more; a log line is only built and posted while verbose
-    // message logging is on.
+    // S24 : the count is a lock-free atomic bump on this thread.
     noteReceivedMessage();
 
-    if (mVerboseLog)
-    {
-        LL::WorkQueue::ptr_t main_queue = LL::WorkQueue::getInstance("mainloop");
-        if (main_queue)
-        {
-            main_queue->post(
-                [host, message_bytes, message_name, compressed_size,
-                packet_id, recv_reliable, recv_resent, recv_acks]()
-            {
-                std::ostringstream str;
-                str << "MSG: <- " << host;
-                std::string buffer;
-                buffer = llformat("	%6d	%6d	%6d ", message_bytes, (compressed_size ? compressed_size : message_bytes), packet_id);
-                str << buffer
-                    << message_name
-                    << (recv_reliable ? " reliable" : "")
-                    << (recv_resent ? " resent" : "")
-                    << (recv_acks ? " acks" : "");
-                LL_INFOS("Messaging") << str.str() << LL_ENDL;
-            });
-        }
-    }
 }
 
 void LLMessageSystem::noteReceivedMessage()
@@ -1688,10 +1601,7 @@ void LLMessageSystem::sanityCheck()
 //  }
 }
 
-void LLMessageSystem::showCircuitInfo()
-{
-    LL_INFOS("Messaging") << mCircuitInfo << LL_ENDL;
-}
+// [S24] showCircuitInfo() removed: it only fed LL_INFOS, which is compiled out.
 
 
 void LLMessageSystem::dumpCircuitInfo()
@@ -2254,25 +2164,7 @@ void LLMessageSystem::dispatchTemplate(const std::string& msg_name,
     dispatcher.dispatch(msg_name, message, responsep);
 }
 
-static void check_for_unrecognized_messages(
-        const char* type,
-        const LLSD& map,
-        LLMessageSystem::message_template_name_map_t& templates)
-{
-    for (LLSD::map_const_iterator iter = map.beginMap(),
-            end = map.endMap();
-         iter != end; ++iter)
-    {
-        const char* name = LLMessageStringTable::getInstance()->getString(iter->first.c_str());
-
-        if (templates.find(name) == templates.end())
-        {
-            LL_INFOS("AppInit") << "    " << type
-                << " ban list contains unrecognized message "
-                << name << LL_ENDL;
-        }
-    }
-}
+// [S24] check_for_unrecognized_messages() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLMessageSystem::setMessageBans(
         const LLSD& trusted, const LLSD& untrusted)
@@ -2310,8 +2202,6 @@ void LLMessageSystem::setMessageBans(
         LL_DEBUGS("AppInit") << "    no messages banned" << LL_ENDL;
     }
 
-    check_for_unrecognized_messages("trusted", trusted, mMessageTemplates);
-    check_for_unrecognized_messages("untrusted", untrusted, mMessageTemplates);
 }
 
 S32 LLMessageSystem::sendError(
@@ -2676,26 +2566,9 @@ bool start_messaging_system(
     return true;
 }
 
-void LLMessageSystem::startLogging()
-{
-    mVerboseLog = true;
-    std::ostringstream str;
-    str << "START MESSAGE LOG" << std::endl;
-    str << "Legend:" << std::endl;
-    str << "\t<-\tincoming message" <<std::endl;
-    str << "\t->\toutgoing message" << std::endl;
-    str << "     <>        host           size    zero      id name";
-    LL_INFOS("Messaging") << str.str() << LL_ENDL;
-}
 
-void LLMessageSystem::stopLogging()
-{
-    if(mVerboseLog)
-    {
-        mVerboseLog = false;
-        LL_INFOS("Messaging") << "END MESSAGE LOG" << LL_ENDL;
-    }
-}
+
+// [S24] Message log (startLogging/stopLogging) removed: it only fed LL_INFOS.
 
 void LLMessageSystem::summarizeLogs(std::ostream& str)
 {
@@ -2797,7 +2670,6 @@ void end_messaging_system(bool print_summary)
     LLTransferTargetVFile::updateQueue(true); // shutdown LLTransferTargetVFile
     if (gMessageSystem)
     {
-        gMessageSystem->stopLogging();
 
         if (print_summary)
         {

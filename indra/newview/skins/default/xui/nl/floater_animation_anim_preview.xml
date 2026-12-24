@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="Anim Preview"><button name="cancel_btn" label="Annuleer" label_selected="Annuleer" /><text name="name_label">Naam:</text><text name="description_label">Beschrijving:</text><button name="ok_btn" label="Upload (L$[AMOUNT])" /></floater>

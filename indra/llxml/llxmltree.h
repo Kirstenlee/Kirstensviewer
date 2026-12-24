@@ -59,8 +59,6 @@ public:
 
 	LLXmlTreeNode*	getRoot() { return mRoot; }
 
-	void			dump();
-	void			dumpNode( LLXmlTreeNode* node, const std::string& prefix );
 
 	static LLStdStringHandle addAttributeString( const std::string& name)
 	{
@@ -167,7 +165,6 @@ private:
 	void			appendContents( const std::string& str );
 	void			addChild( LLXmlTreeNode* child );
 
-	void			dump( const std::string& prefix );
 
 protected:
 	typedef std::map<LLStdStringHandle, const std::string*> attribute_map_t;
@@ -208,17 +205,7 @@ protected:
 	virtual void	startElement(const char *name, const char **attributes); 
 	virtual void	endElement(const char *name);
 	virtual void	characterData(const char *s, int len);
-	virtual void	processingInstruction(const char *target, const char *data);
-	virtual void	comment(const char *data);
-	virtual void	startCdataSection();
-	virtual void	endCdataSection();
 	virtual void	defaultData(const char *s, int len);
-	virtual void	unparsedEntityDecl(
-		const char* entity_name,
-		const char* base,
-		const char* system_id,
-		const char* public_id,
-		const char* notation_name);
 
 	//template method pattern
 	virtual LLXmlTreeNode* CreateXmlTreeNode(const std::string& name, LLXmlTreeNode* parent);

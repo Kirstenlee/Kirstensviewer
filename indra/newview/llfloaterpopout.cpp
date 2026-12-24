@@ -7,6 +7,26 @@
  * (host window/thread/render target/composition surface), keyed by
  * registration name, so any number of registered floaters can be popped
  * out simultaneously and independently.
+ *
+ * Copyright (c) 2026 Kirstenlee Cinquetti (Lee Quick)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
  */
 
 #include "llviewerprecompiledheaders.h"
@@ -15,6 +35,8 @@
 #include "kvnotepreview.h"
 
 #include "llfloaterpopout.h"
+
+#include "kvshape.h"
 
 #include "llappviewer.h"
 #include "llviewerwindow.h"
@@ -25,15 +47,15 @@
 #include "llfloaterimcontainer.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llgestureautocompletehelper.h"
 #include "llhandle.h"
 #include "llkeyboard.h"
 #include "llmenugl.h"
 #include "llpanel.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "DXRenderTarget.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "lltextbox.h"
 #include "llui.h"
 #include "lluictrlfactory.h"
@@ -83,7 +105,7 @@ namespace
     // while chat renders in its own separate window instead. Chat should
     // always ride along with whatever currently hosts it (im_container
     // normally), never be independently poppable on its own.
-    const char* const POPPABLE_FLOATER_NAMES[] = { "sl_about", "im_container", "kv_stats", "kv_calculator", "kv_worldclock", "music_player", "kvram_cache_stats", "prefs_kvtweaks", "help_browser", "kv_preferences", "kv_profile", "kv_classified", "kv_people", "kv_group", "camera", "mini_map", "kv_places", "kv_solitaire", "kv_blackjack", "kv_reversi", "kv_minesweeper", "animation_overrider", "inventory", "world_map", "marketplace_listings", "marketplace_validation", "associate_listing", "moveview", "grid_status", "destinations", "gestures", "my_environments", "build", "about_land", "appearance", "object_weights", "live_material_editor", "search", "marketplace", "debug_console" };
+    const char* const POPPABLE_FLOATER_NAMES[] = { "sl_about", "im_container", "kv_stats", "kv_calculator", "kv_worldclock", "music_player", "kvram_cache_stats", "prefs_kvtweaks", "help_browser", "kv_preferences", "kv_profile", "kv_classified", "kv_people", "kv_group", "camera", "mini_map", "kv_places", "kv_solitaire", "kv_blackjack", "kv_reversi", "kv_minesweeper", "animation_overrider", "inventory", "world_map", "marketplace_listings", "marketplace_validation", "associate_listing", "moveview", "grid_status", "destinations", "gestures", "build", "about_land", "appearance", "object_weights", "live_material_editor", "search", "marketplace", "debug_console", "kv_environment" };
 
     // [S24] windows that can have several copies are named "<floater>/<key>" here; the first copy has no key
     std::string instanceName(const std::string& base, const LLSD& key)
@@ -376,6 +398,7 @@ namespace
         btn_p.image_selected(LLUI::getUIImage("tearoff_pressed.tga"));
         btn_p.image_hover_selected(LLUI::getUIImage("tearoff_pressed.tga"));
         LLButton* btn = LLUICtrlFactory::create<LLButton>(btn_p);
+        btn->setShapeGlyph(kvshape::GLYPH_POPOUT);    // [S24] drawn like the other title buttons
         floater->addChild(btn);
         return btn;
     }
@@ -462,6 +485,8 @@ namespace
         // file), so it stays clickable either way.
         popout_rect.setLeftTopAndSize(llmax(0, leftmost.mLeft - (w + 1)), leftmost.mTop, w, h);
 
+        // [S24] follows the corner with the other title buttons, so a resize carries it at once
+        btn->setFollows(FOLLOWS_TOP | FOLLOWS_RIGHT);
         if (!(popout_rect == btn->getRect()))
         {
             btn->setRect(popout_rect);
@@ -686,7 +711,7 @@ namespace
             LLButton::Params btn_p;
             btn_p.name(item.label);
             btn_p.label(item.label);
-            btn_p.font(LLFontDX::getFontSansSerifSmall());
+            btn_p.font(DXFont::getFontSansSerifSmall());
             btn_p.rect(LLRect(0, menu_h - i * ITEM_H, ITEM_W, menu_h - (i + 1) * ITEM_H));
             // LLButton::handleMouseDown() calls setFocus(true) on itself
             // whenever hasTabStop() is true (llbutton.cpp) - stealing
@@ -801,7 +826,7 @@ namespace
         const S32 MIN_ITEM_W = 60;
         const S32 MAX_ITEM_W = 260;
         const S32 MIN_ITEM_H = 16;
-        LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+        DXFont* font = DXFont::getFontSansSerifSmall();
 
         // Width/height pulled from the REAL menu item's own already-
         // arranged rect/getNominalHeight() (both public, llmenugl.h) -
@@ -908,7 +933,7 @@ namespace
             btn_p.image_color_disabled(LLColor4::transparent);
             btn_p.label_color(LLColor4::white);
             btn_p.label_color_disabled(LLColor4(0.5f, 0.5f, 0.5f, 1.f));
-            btn_p.font_halign(LLFontDX::LEFT);
+            btn_p.font_halign(DXFont::LEFT);
             LLButton* btn = LLUICtrlFactory::create<LLButton>(btn_p);
             btn->setEnabled(item->getEnabled());
 
@@ -1048,7 +1073,7 @@ namespace
         const S32 MIN_ITEM_W = 160;
         const S32 MAX_ITEM_W = 280;
         const size_t MAX_SHOWN_ROWS = 8;
-        LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+        DXFont* font = DXFont::getFontSansSerifSmall();
 
         const size_t shown = llmin(rows.size(), MAX_SHOWN_ROWS);
         const size_t total = LLGestureAutocompleteHelper::instance().total();
@@ -1624,6 +1649,13 @@ namespace
     // it regardless can crash - the caller must fall
     // back to `floater` when this returns false. The guard counter bounds
     // the walk in case of a corrupted/cyclic parent chain.
+    // [S24] a pop-out is drawn at the viewer's UI scale, as text and clipping are: floaters stay in UI units and
+    // their windows in screen pixels, converted here
+    S32 toPixelsX(S32 units) { return ll_round((F32)units * LLUI::getScaleFactor().mV[VX]); }
+    S32 toPixelsY(S32 units) { return ll_round((F32)units * LLUI::getScaleFactor().mV[VY]); }
+    S32 toUnitsX(S32 pixels) { return ll_round((F32)pixels / llmax(LLUI::getScaleFactor().mV[VX], 0.1f)); }
+    S32 toUnitsY(S32 pixels) { return ll_round((F32)pixels / llmax(LLUI::getScaleFactor().mV[VY], 0.1f)); }
+
     bool floaterPointToViewLocal(LLFloater* floater, LLView* view, S32 x, S32 y, S32* out_x, S32* out_y)
     {
         S32 offset_x = 0, offset_y = 0;
@@ -1748,7 +1780,7 @@ namespace
         }
         if (LLFloater* floater = inst.poppedFloaterHandle.get())
         {
-            floater->reshape(inst.resizedWidth, inst.resizedHeight, true);
+            floater->reshape(toUnitsX(inst.resizedWidth), toUnitsY(inst.resizedHeight), true);
         }
         // See forceFullRedrawFrames's own comment on PopoutInstance.
         inst.forceFullRedrawFrames = 3;
@@ -1782,8 +1814,8 @@ void LLFloaterPopoutManager::popOut(const std::string& name)
     }
 
     const LLRect rect = floater->getRect();
-    const U32 w = (U32)llmax(rect.getWidth(), 1);
-    const U32 h = (U32)llmax(rect.getHeight(), 1);
+    const U32 w = (U32)llmax(toPixelsX(rect.getWidth()), 1);
+    const U32 h = (U32)llmax(toPixelsY(rect.getHeight()), 1);
 
     auto& instance_ptr = sInstances[name];
     if (!instance_ptr)
@@ -1858,7 +1890,7 @@ void LLFloaterPopoutManager::popOut(const std::string& name)
     // Inventory builds and arranges its lists only while it counts as visible
     // the marketplace windows too: their folder list is an inventory list
     floater->setHostedElsewhere(name.compare(0, 9, "inventory") == 0 || name == "build" || name == "about_land" || name == "appearance" || name == "object_weights" || name == "live_material_editor"
-        || name.compare(0, 14, "preview_script") == 0 || name.compare(0, 16, "preview_notecard") == 0 || name.compare(0, 15, "material_editor") == 0 || name.compare(0, 7, "impanel") == 0 || name == "nearby_chat" || name == "im_container" || name.compare(0, 3, "kv#") == 0 || name == "destinations" || name == "search" || name == "marketplace" || name == "debug_console" || name == "my_environments" || name == "marketplace_listings" || name == "marketplace_validation" || name == "associate_listing");
+        || name.compare(0, 14, "preview_script") == 0 || name.compare(0, 16, "preview_notecard") == 0 || name.compare(0, 15, "material_editor") == 0 || name.compare(0, 7, "impanel") == 0 || name == "nearby_chat" || name == "im_container" || name.compare(0, 3, "kv#") == 0 || name == "destinations" || name == "search" || name == "marketplace" || name == "debug_console" || name == "marketplace_listings" || name == "marketplace_validation" || name == "associate_listing");
     floater->setVisible(false);
 
     // Forces one real layout pass on the floater's own children right
@@ -2166,8 +2198,8 @@ bool LLFloaterPopoutManager::floaterAtScreenPoint(S32 screen_x, S32 screen_y, LL
             return false;
         }
         floater = found;
-        local_x = pt.x;
-        local_y = flipY(pt.y, r.bottom - r.top);
+        local_x = toUnitsX(pt.x);
+        local_y = toUnitsY(flipY(pt.y, r.bottom - r.top));
         return true;
     }
     return false;
@@ -2455,7 +2487,7 @@ void LLFloaterPopoutManager::idle()
                 const LLRect rect = floater->getRect();
                 popOut(name);
                 auto mine = sInstances.find(name);
-                if (mine != sInstances.end()) { placeBeside(mine->second->hostWindow, parent_window, rect.getWidth(), rect.getHeight()); }
+                if (mine != sInstances.end()) { placeBeside(mine->second->hostWindow, parent_window, toPixelsX(rect.getWidth()), toPixelsY(rect.getHeight())); }
             }
         }
     }
@@ -2497,6 +2529,10 @@ void LLFloaterPopoutManager::idle()
         PopoutMouseEvent ev;
         while (inst.inputQueue.tryPop(ev))
         {
+            // [S24] the host window reports screen pixels
+            ev.x = toUnitsX(ev.x);
+            ev.y = toUnitsY(ev.y);
+
             // Resolved fresh every iteration, never cached across events
             // or frames - see poppedFloaterHandle's own comment for why.
             LLFloater* floater = inst.poppedFloaterHandle.get();
@@ -2931,13 +2967,16 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // keep pace with the drag in real time, and the floater itself is
         // reshaped to the same live size below so its edge-anchored
         // controls follow the window edge for the whole gesture.
-        S32 w, h;
+        S32 w, h;        // the floater, in UI units
+        S32 pw, ph;      // its window, in screen pixels
         if (drag_mode == DragMode::Resizing && inst.hostWindow)
         {
             RECT live_rect;
             GetClientRect(inst.hostWindow, &live_rect);
-            w = llmax((S32)(live_rect.right - live_rect.left), 1);
-            h = llmax((S32)(live_rect.bottom - live_rect.top), 1);
+            pw = llmax((S32)(live_rect.right - live_rect.left), 1);
+            ph = llmax((S32)(live_rect.bottom - live_rect.top), 1);
+            w = llmax(toUnitsX(pw), 1);
+            h = llmax(toUnitsY(ph), 1);
 
             // Reflow the floater to the live size every frame of the drag, the way a docked floater does: its title
             // buttons, resize handle and layout stacks are anchored to its right/top edge, so a floater left at its
@@ -2955,6 +2994,8 @@ void LLFloaterPopoutManager::renderPoppedOut()
             const LLRect rect = floater->getRect();
             w = llmax(rect.getWidth(), 1);
             h = llmax(rect.getHeight(), 1);
+            pw = llmax(toPixelsX(w), 1);
+            ph = llmax(toPixelsY(h), 1);
         }
 
         // Refreshed each frame for hostWindowProc()'s header-click test -
@@ -2962,7 +3003,7 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // the floater's own LLDragHandle, so this floater's rect position
         // itself is never touched by dragging and needs no sync back to
         // the window.
-        inst.headerHeightCache = floater->getHeaderHeight();
+        inst.headerHeightCache = toPixelsY(floater->getHeaderHeight());
         {
             S32 left = floater->getRect().getWidth();
             for (const char* name : TITLE_BUTTON_NAMES)
@@ -2972,7 +3013,7 @@ void LLFloaterPopoutManager::renderPoppedOut()
             }
             const LLButton* pop_btn = findOwnButton(floater, POPOUT_BUTTON_NAME);
             if (pop_btn && pop_btn->getVisible()) { left = llmin(left, pop_btn->getRect().mLeft); }
-            inst.buttonZoneCache = left < floater->getRect().getWidth() ? floater->getRect().getWidth() - left + 2 : 0;
+            inst.buttonZoneCache = left < floater->getRect().getWidth() ? toPixelsX(floater->getRect().getWidth() - left + 2) : 0;
         }
         inst.floaterResizableCache = floater->isResizable();
 
@@ -2983,7 +3024,7 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // the real window, its client area (and therefore every click/
         // hit-test coordinate hostWindowProc() computes) stays at whatever
         // size it was when first created.
-        ensureHostWindow(inst, (U32)w, (U32)h);
+        ensureHostWindow(inst, (U32)pw, (U32)ph);
 
         // See forceFullRedrawFrames's own comment on PopoutInstance -
         // release() resets the size to 0, which
@@ -2999,12 +3040,12 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // !offscreenAllocOk (not just a size mismatch) also forces a
         // retry - see its own comment on PopoutInstance for why a failed
         // allocate() can't be detected from getWidth()/getHeight() alone.
-        if ((S32)inst.offscreen.getWidth() != w || (S32)inst.offscreen.getHeight() != h || !inst.offscreenAllocOk)
+        if ((S32)inst.offscreen.getWidth() != pw || (S32)inst.offscreen.getHeight() != ph || !inst.offscreenAllocOk)
         {
             // B8G8R8A8 (not R8G8B8A8): DirectComposition's CreateSurface rejects R8G8B8A8_UNORM, and the
             // copy in DXCompositionSurface::update() can't convert between them, so the offscreen target
             // is allocated directly in the composition-compatible channel order
-            inst.offscreenAllocOk = inst.offscreen.allocate(w, h, DXGI_FORMAT_B8G8R8A8_UNORM, false);
+            inst.offscreenAllocOk = inst.offscreen.allocate(pw, ph, DXGI_FORMAT_B8G8R8A8_UNORM, false);
         }
 
         gDXUIBatch.flushPending();
@@ -3037,17 +3078,18 @@ void LLFloaterPopoutManager::renderPoppedOut()
         inst.offscreen.clearColor(bg_color.mV[VRED], bg_color.mV[VGREEN], bg_color.mV[VBLUE], 1.f);
         inst.offscreen.clear();
 
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.pushMatrix();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
         LLUI::pushMatrix();
 
         // Renders this floater into a target sized exactly to its own
         // rect, so its local (0,0)-(w,h) draw calls land at the target's
         // (0,0) directly - no translate needed.
-        dx_state_for_2d(w, h);
+        dx_state_for_2d(pw, ph);
         LLUI::loadIdentity();
+        gDX.scaleUI(LLUI::getScaleFactor().mV[VX], LLUI::getScaleFactor().mV[VY], 1.f);
 
         // Must bind a shader before draw()ing - gViewerWindow->
         // drawDebugText() (llviewerdisplay.cpp, called right before this
@@ -3089,31 +3131,33 @@ void LLFloaterPopoutManager::renderPoppedOut()
         // opaque backing - graph washes, faint grid lines, soft halos - leaves a partly transparent pixel and whatever
         // is behind the window bleeds through. Write alpha = 1 across the whole target as a last, alpha-only step.
         gDXUIBatch.flushPending();
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        gDX.setSceneBlendType(LLRender::BT_REPLACE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        gDX.setSceneBlendType(DXRender::BT_REPLACE);
         gDX.setColorWriteMask(false, false, false, true);
         // immediate mode, not dx_rect_2d(): that goes through the UI batch, which draws with its own blend and write
         // mask and would paint the whole window opaque white instead of touching alpha only
-        gDX.begin(LLRender::TRIANGLES);
+        gDX.begin(DXRender::TRIANGLES);
         gDX.color4f(1.f, 1.f, 1.f, 1.f);
-        gDX.vertex2f(0.f, 0.f); gDX.vertex2f((F32)w, 0.f); gDX.vertex2f((F32)w, (F32)h);
-        gDX.vertex2f(0.f, 0.f); gDX.vertex2f((F32)w, (F32)h); gDX.vertex2f(0.f, (F32)h);
+        // a unit over, as scaled sizes round; the target clips the rest
+        const F32 right = (F32)(w + 1), top = (F32)(h + 1);
+        gDX.vertex2f(0.f, 0.f); gDX.vertex2f(right, 0.f); gDX.vertex2f(right, top);
+        gDX.vertex2f(0.f, 0.f); gDX.vertex2f(right, top); gDX.vertex2f(0.f, top);
         gDX.end();
         gDX.setColorWriteMask(true, true, true, true);
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
         gUIProgram.unbind();
 
         LLUI::popMatrix();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.popMatrix();
-        gDX.matrixMode(LLRender::MM_PROJECTION);
+        gDX.matrixMode(DXRender::MM_PROJECTION);
         gDX.popMatrix();
 
         gDXUIBatch.flushPending();
 
         inst.offscreen.flush();
 
-        inst.compositionSurface.update(inst.offscreen.getColorTexture(0), (UINT)w, (UINT)h);
+        inst.compositionSurface.update(inst.offscreen.getColorTexture(0), (UINT)pw, (UINT)ph);
     }
 }

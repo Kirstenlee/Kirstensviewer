@@ -34,6 +34,7 @@
 #include "llframetimer.h"
 
 #include "llkeyboard.h"
+#include "kvradialmenu.h"
 #include "llfloater.h"
 #include "lluistring.h"
 #include "llview.h"
@@ -110,8 +111,8 @@ public:
     KEY getJumpKey() const { return mJumpKey; }
 
     // set the font used by this item.
-    void setFont(const LLFontDX* font) { mFont = font; }
-    const LLFontDX* getFont() const { return mFont; }
+    void setFont(const DXFont* font) { mFont = font; }
+    const DXFont* getFont() const { return mFont; }
 
     // returns the height in pixels for the current font.
     virtual U32 getNominalHeight( void ) const;
@@ -127,6 +128,11 @@ public:
     // change the label
     void setLabel( const LLStringExplicit& label ) { mLabel = label; }
     std::string getLabel( void ) const { return mLabel.getString(); }
+    // [S24] held back from a menu bar too narrow for it; separate from visibility, which the viewer's own
+    // settings drive
+    bool isFolded() const           { return mFolded; }
+    void setFolded(bool folded)     { mFolded = folded; }
+    bool mFolded = false;
     virtual bool setLabelArg( const std::string& key, const LLStringExplicit& text );
 
     // Get the parent menu for this item
@@ -221,7 +227,7 @@ private:
     bool mBriefItem;
 
     // Font for this item
-    const LLFontDX* mFont;
+    const DXFont* mFont;
     bool mDrawTextDisabled;
 
     KEY mJumpKey;
@@ -563,7 +569,7 @@ public:
     // add a context menu branch
     bool appendContextSubMenu(LLMenuGL *menu);
 
-    const LLFontDX *getFont() const { return mFont; }
+    const DXFont *getFont() const { return mFont; }
 
   protected:
     void createSpilloverBranch();
@@ -598,7 +604,7 @@ public:
     bool            mNeedsArrange;
 
     // Font for top menu items only
-    const LLFontDX* mFont;
+    const DXFont* mFont;
 
 private:
 
@@ -720,6 +726,18 @@ protected:
 public:
     virtual ~LLContextMenu() {}
 
+    // [S24] draw this menu as rings of segments while KVMenuStyle asks for it
+    void setRadial(const kvradial::Layout& layout);
+    /*virtual*/ void draw();
+    /*virtual*/ bool handleMouseDown(S32 x, S32 y, MASK mask);
+    /*virtual*/ bool handleMouseUp(S32 x, S32 y, MASK mask);
+    /*virtual*/ bool handleKey(KEY key, MASK mask, bool called_from_parent);
+    /*virtual*/ bool handleUnicodeChar(llwchar uni_char, bool called_from_parent);
+    /*virtual*/ bool acceptsTextInput() const { return mRingOpen; }
+    /*virtual*/ bool wantsReturnKey() const { return mRingOpen; }
+    // [S24] an entry shown or hidden while the rings are up must not resize the view to a drop-down under them
+    /*virtual*/ void arrange( void ) { if (!mRingOpen) { LLMenuGL::arrange(); } }
+
     // LLView Functionality
     // can't set visibility directly, must call show or hide
     virtual void    setVisible          (bool visible);
@@ -745,6 +763,10 @@ protected:
     LLMenuItemGL*               mHoverItem;
     LLRootHandle<LLContextMenu> mHandle;
     LLHandle<LLView>            mSpawningViewHandle;
+    kvradial::Layout                mRadialLayout;
+    std::unique_ptr<KVRadialMenu>   mRadial;
+    bool                            mRingOpen = false;      // [S24] showing as rings now
+    bool                            mWasRing = false;       // the drop-down needs arranging again
 };
 
 //-----------------------------------------------------------------------------
@@ -811,6 +833,11 @@ public:
     // Returns x position of rightmost child, usually Help menu
     S32 getRightmostMenuEdge();
 
+    // [S24] make the menus fit a width: emoji are dropped from the labels first, then the rarer menus move
+    // into a "More" menu. S32_MAX puts everything back.
+    void fitWidth(S32 available);
+    S32 fullWidth() const;      // with every menu shown and labels whole
+
     void resetMenuTrigger() { mAltKeyTrigger = false; }
 
 private:
@@ -821,6 +848,14 @@ private:
     virtual void arrange( void );
 
     void checkMenuTrigger();
+
+    std::string fullLabel(LLMenuItemGL* item) const;
+    S32 widthAs(LLMenuItemGL* item, const std::string& label) const;
+    void buildMoreMenu();
+
+    std::map<LLMenuItemGL*, std::string>                  mFullLabels;    // of items shown without their emoji
+    std::vector<std::pair<LLMenuItemGL*, LLMenuItemGL*>>  mMoreEntries;   // bar item, its entry under More
+    LLMenuItemGL*                                         mMoreItem = nullptr;
 
     std::list <LLMenuKeyboardBinding*>  mAccelerators;
     bool                        mAltKeyTrigger;

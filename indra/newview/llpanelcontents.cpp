@@ -34,7 +34,7 @@
 #include "llcombobox.h"
 #include "llfiltereditor.h"
 #include "llfloaterreg.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llinventorydefines.h"
 #include "llmaterialtable.h"
 #include "llpermissionsflags.h"

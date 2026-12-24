@@ -50,4 +50,14 @@
 #define LLPLUGIN_MESSAGE_CLASS_MEDIA_TIME "media_time"
 #define LLPLUGIN_MESSAGE_CLASS_MEDIA_TIME_VERSION "1.0"
 
+// S24: pixel format tags in the media "texture_params" message ("internalformat", "format", "type"). The values are
+// the OpenGL ones the protocol has always carried; they must not change, or the viewer and the plugins disagree.
+enum LLPluginTextureFormat : unsigned int
+{
+    LLPLUGIN_TEXTURE_UNSIGNED_BYTE = 0x1401,
+    LLPLUGIN_TEXTURE_RGB           = 0x1907,
+    LLPLUGIN_TEXTURE_RGBA          = 0x1908,
+    LLPLUGIN_TEXTURE_BGRA          = 0x80E1
+};
+
 #endif // LL_LLPLUGINMESSAGECLASSES_H

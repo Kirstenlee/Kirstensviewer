@@ -1666,7 +1666,7 @@ bool LLOutfitListSortMenu::onEnable(LLSD::String param)
 
 //////////////////// LLOutfitAccordionCtrlTab ////////////////////
 
-LLUIImage* LLOutfitAccordionCtrlTab::sFavoriteIcon;
+DXUIImage* LLOutfitAccordionCtrlTab::sFavoriteIcon;
 LLUIColor LLOutfitAccordionCtrlTab::sFgColor;
 
 void LLOutfitAccordionCtrlTab::draw()

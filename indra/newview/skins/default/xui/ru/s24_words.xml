@@ -469,39 +469,151 @@
   <word en="Home will come here" to="«Домой» будет вести сюда" />
   <word en="Click a destination, then Teleport on its page." to="Щелкните по месту, затем нажмите «Телепорт» на его странице." />
   <word en="No answer from the guide." to="Путеводитель не отвечает." />
-  <word en="SKIES" to="НЕБО" />
-  <word en="WATER" to="ВОДА" />
-  <word en="DAYS" to="ДНИ" />
   <word en="sky" to="небо" />
   <word en="water" to="вода" />
   <word en="day" to="день" />
+  <word en="Water" to="Вода" />
+  <word en="Ground" to="Земля" />
+  <word en="Sky 2" to="Небо 2" />
+  <word en="Sky 3" to="Небо 3" />
+  <word en="Sky 4" to="Небо 4" />
+  <word en="Sun height" to="Высота солнца" />
+  <word en="Sun direction" to="Направление солнца" />
+  <word en="Moon height" to="Высота луны" />
+  <word en="Moon direction" to="Направление луны" />
+  <word en="Brightness" to="Яркость" />
+  <word en="HDR ambiance" to="Окружение HDR" />
+  <word en="Haze horizon" to="Дымка у горизонта" />
+  <word en="Haze density" to="Плотность дымки" />
+  <word en="Moisture" to="Влажность" />
+  <word en="Droplet radius" to="Радиус капель" />
+  <word en="Ice level" to="Уровень льда" />
+  <word en="Density multiplier" to="Множитель плотности" />
+  <word en="Distance multiplier" to="Множ. расстояния" />
+  <word en="Max altitude" to="Макс. высота" />
+  <word en="Coverage" to="Покрытие" />
+  <word en="Variance" to="Разброс" />
+  <word en="Scroll X" to="Прокрутка X" />
+  <word en="Scroll Y" to="Прокрутка Y" />
+  <word en="Density X" to="Плотность X" />
+  <word en="Density Y" to="Плотность Y" />
+  <word en="Density depth" to="Глубина плотности" />
+  <word en="Detail X" to="Детали X" />
+  <word en="Detail Y" to="Детали Y" />
+  <word en="Detail depth" to="Глубина деталей" />
+  <word en="Sun size" to="Размер солнца" />
+  <word en="Moon size" to="Размер луны" />
+  <word en="Moon brightness" to="Яркость луны" />
+  <word en="Stars" to="Звезды" />
+  <word en="Glow size" to="Размер свечения" />
+  <word en="Glow focus" to="Фокус свечения" />
+  <word en="Fog density" to="Плотность тумана" />
+  <word en="Underwater modifier" to="Множитель под водой" />
+  <word en="Large waves X" to="Крупные волны X" />
+  <word en="Large waves Y" to="Крупные волны Y" />
+  <word en="Small waves X" to="Мелкие волны X" />
+  <word en="Small waves Y" to="Мелкие волны Y" />
+  <word en="Wavelet scale X" to="Масштаб ряби X" />
+  <word en="Wavelet scale Y" to="Масштаб ряби Y" />
+  <word en="Wavelet scale Z" to="Масштаб ряби Z" />
+  <word en="Fresnel scale" to="Масштаб Френеля" />
+  <word en="Fresnel offset" to="Смещение Френеля" />
+  <word en="Refraction above" to="Преломление сверху" />
+  <word en="Refraction below" to="Преломление снизу" />
+  <word en="Blur" to="Размытие" />
+  <word en="What you see now" to="То, что вы видите сейчас" />
+  <word en="That item could not be loaded." to="Не удалось загрузить этот предмет." />
+  <word en="That file is not an environment, or it is damaged." to="Этот файл не является окружением или поврежден." />
+  <word en="That file could not be converted." to="Не удалось преобразовать этот файл." />
+  <word en="Move [NAME] to the trash?" to="Переместить [NAME] в корзину?" />
+  <word en="Remove [NAME] from your files?" to="Удалить [NAME] из ваших файлов?" />
+  <word en="Exported." to="Экспортировано." />
+  <word en="The file could not be written." to="Не удалось записать файл." />
+  <word en="New sky" to="Новое небо" />
+  <word en="New water" to="Новая вода" />
+  <word en="New day cycle" to="Новый цикл дня" />
   <word en="That preset could not be read." to="Не удалось прочитать этот пресет." />
-  <word en="ENVIRONMENTS" to="ОКРУЖЕНИЕ" />
-  <word en="MY INVENTORY" to="МОЙ ИНВЕНТАРЬ" />
-  <word en="WINDLIGHT PRESETS" to="ПРЕСЕТЫ WINDLIGHT" />
-  <word en="A restriction is stopping environment changes. You can browse, but not apply." to="Ограничение не дает менять окружение. Просматривать можно, применять нельзя." />
-  <word en="No presets were found." to="Пресеты не найдены." />
-  <word en="Nothing matches." to="Ничего не найдено." />
-  <word en="SHOW ALL FOLDERS" to="ПОКАЗАТЬ ВСЕ ПАПКИ" />
-  <word en="PREVIEW AS I BROWSE" to="ПРОСМОТР ПРИ ВЫБОРЕ" />
-  <word en="[COUNT] shown of [TOTAL]" to="Показано [COUNT] из [TOTAL]" />
-  <word en="APPLY TO ME" to="ПРИМЕНИТЬ КО МНЕ" />
-  <word en="APPLY TO PARCEL" to="К УЧАСТКУ" />
-  <word en="APPLY TO REGION" to="К РЕГИОНУ" />
-  <word en="only you see it" to="видите только вы" />
-  <word en="inventory items only" to="только вещи инвентаря" />
-  <word en="for the parcel" to="для участка" />
-  <word en="not available here" to="здесь недоступно" />
-  <word en="for the region" to="для региона" />
-  <word en="MORE" to="ЕЩЕ" />
+  <word en="[NAME] is now your lighting." to="[NAME] теперь ваше освещение." />
+  <word en="Saved [NAME]." to="Сохранено: [NAME]." />
+  <word en="My lighting" to="Мое освещение" />
+  <word en="The item could not be saved." to="Не удалось сохранить предмет." />
+  <word en="The parcel could not be identified." to="Не удалось определить участок." />
+  <word en="the whole region" to="весь регион" />
+  <word en="the parcel it came from" to="участок, с которого оно взято" />
+  <word en="Apply [NAME] to [WHERE]? You will also be switched back to the shared environment." to="Применить [NAME] к: [WHERE]? Вы также вернетесь к общему окружению." />
+  <word en="Sent to the land." to="Отправлено на землю." />
+  <word en="That track is full." to="Эта дорожка заполнена." />
+  <word en="Water and ground need at least one frame." to="На дорожках воды и земли нужен хотя бы один кадр." />
+  <word en="That track is empty." to="Эта дорожка пуста." />
+  <word en="Track copied." to="Дорожка скопирована." />
+  <word en="Water goes on the water track, skies on the others." to="Вода ставится на дорожку воды, небо на остальные." />
+  <word en="This day cycle cannot be changed." to="Этот цикл дня нельзя изменить." />
+  <word en="Drag a sky, water or day onto a track." to="Перетащите небо, воду или день на дорожку." />
+  <word en="That file could not be read." to="Не удалось прочитать этот файл." />
+  <word en="Only items you may copy and pass on can go into a day cycle here." to="Сюда в цикл дня можно добавить только предметы, которые вам разрешено копировать и передавать." />
+  <word en="ENVIRONMENT" to="ОКРУЖЕНИЕ" />
+  <word en="QUICK" to="БЫСТРО" />
+  <word en="KEEP" to="ОСТАВИТЬ" />
+  <word en="KEEP AFTER RELOG" to="ХРАНИТЬ ПОСЛЕ ВХОДА" />
+  <word en="A restriction is stopping environment changes." to="Ограничение не дает менять окружение." />
+  <word en="ALL" to="ВСЕ" />
+  <word en="INVENTORY" to="ИНВЕНТАРЬ" />
+  <word en="PRESETS" to="НАБОРЫ" />
+  <word en="FILES" to="ФАЙЛЫ" />
+  <word en="SKY" to="НЕБО" />
+  <word en="WATER" to="ВОДА" />
+  <word en="DAY" to="ДЕНЬ" />
+  <word en="HIDE LIBRARY" to="БЕЗ БИБЛИОТЕКИ" />
+  <word en="MADE BY ME" to="СОЗДАНО МНОЙ" />
+  <word en="IMPORT" to="ИМПОРТ" />
+  <word en="EXPORT" to="ЭКСПОРТ" />
+  <word en="REMOVE" to="УДАЛИТЬ" />
   <word en="NEW" to="НОВОЕ" />
-  <word en="EDIT" to="ИЗМЕНИТЬ" />
-  <word en="DELETE" to="УДАЛИТЬ" />
-  <word en="To keep a preset, import it in a New sky or water editor and save it." to="Чтобы оставить пресет, импортируйте его в редакторе нового неба или воды и сохраните." />
-  <word en="USE SHARED ENVIRONMENT" to="ОБЩЕЕ ОКРУЖЕНИЕ" />
-  <word en="You are seeing the shared environment." to="Вы видите общее окружение." />
-  <word en="You are seeing your own choice." to="Вы видите свой выбор." />
-  <word en="You are seeing [NAME]." to="Вы видите: [NAME]." />
+  <word en="RENAME" to="ИМЯ" />
+  <word en="between frames" to="между кадрами" />
+  <word en="unsaved" to="не сохранено" />
+  <word en="BEACON" to="МАЯК" />
+  <word en="Sun position" to="Положение солнца" />
+  <word en="Moon position" to="Положение луны" />
+  <word en="ADD FRAME" to="ДОБАВИТЬ КАДР" />
+  <word en="DELETE FRAME" to="УДАЛИТЬ КАДР" />
+  <word en="PLAY" to="ИГРАТЬ" />
+  <word en="PASTE" to="ВСТАВИТЬ" />
+  <word en="CLEAR" to="ОЧИСТИТЬ" />
+  <word en="Ambient" to="Окружение" />
+  <word en="Sunlight" to="Свет солнца" />
+  <word en="Cloud" to="Облака" />
+  <word en="Fog colour" to="Цвет тумана" />
+  <word en="LIGHT" to="СВЕТ" />
+  <word en="ATMOSPHERE" to="АТМОСФЕРА" />
+  <word en="CLOUDS" to="ОБЛАКА" />
+  <word en="SUN &amp; MOON" to="СОЛНЦЕ И ЛУНА" />
+  <word en="Blue horizon" to="Синева горизонта" />
+  <word en="Blue density" to="Плотность синевы" />
+  <word en="Cloud colour" to="Цвет облаков" />
+  <word en="Cloud image" to="Текстура облаков" />
+  <word en="Sun image" to="Текстура солнца" />
+  <word en="Moon image" to="Текстура луны" />
+  <word en="FOG" to="ТУМАН" />
+  <word en="WAVES" to="ВОЛНЫ" />
+  <word en="SURFACE" to="ПОВЕРХНОСТЬ" />
+  <word en="Normal map" to="Карта нормалей" />
+  <word en="BACK TO SHARED" to="К ОБЩЕМУ" />
+  <word en="REVERT" to="ВЕРНУТЬ" />
+  <word en="COMPARE" to="СРАВНИТЬ" />
+  <word en="SAVE" to="СОХРАНИТЬ" />
+  <word en="SAVE AS" to="СОХРАНИТЬ КАК" />
+  <word en="APPLY TO" to="ПРИМЕНИТЬ К" />
+  <word en="ME" to="МНЕ" />
+  <word en="PARCEL" to="УЧАСТОК" />
+  <word en="REGION" to="РЕГИОН" />
+  <word en="Not yours to copy, so it cannot be saved. Start from one of your own to keep changes." to="У вас нет права копирования, поэтому сохранить нельзя. Чтобы сохранить изменения, начните со своего предмета." />
+  <word en="Click a frame to edit it. Drag a sky, water or day from the library onto a track." to="Щелкните кадр, чтобы изменить его. Перетащите небо, воду или день из библиотеки на дорожку." />
+  <word en="Previewing only. Nothing is applied until you say so." to="Только предпросмотр. Ничего не применяется без вашей команды." />
+  <word en="This is your own lighting now." to="Теперь это ваше личное освещение." />
+  <word en="Nothing changes until you touch a control." to="Ничего не изменится, пока вы не тронете регулятор." />
+  <word en="Save or revert first: Quick mode works on what you see." to="Сначала сохраните или верните: быстрый режим работает с тем, что вы видите." />
+  <word en="Save or revert first." to="Сначала сохраните или верните." />
   <word en="Sound" to="Звук" />
   <word en="Chat" to="Чат" />
   <word en="Wait" to="Пауза" />
@@ -514,7 +626,6 @@
   <word en="STEPS" to="ШАГИ" />
   <word en="UP" to="ВВЕРХ" />
   <word en="DOWN" to="ВНИЗ" />
-  <word en="REMOVE" to="УДАЛИТЬ" />
   <word en="No steps yet. Pick a step type above." to="Шагов пока нет. Выберите тип шага выше." />
   <word en="When" to="Когда" />
   <word en="START" to="СТАРТ" />
@@ -529,12 +640,10 @@
   <word en="PREVIEW" to="ПРОСМОТР" />
   <word en="Stop playing" to="Остановить" />
   <word en="Play it once" to="Проиграть один раз" />
-  <word en="SAVE" to="СОХРАНИТЬ" />
   <word en="Previewing: everything else is locked" to="Предпросмотр: все остальное заблокировано" />
   <word en="Read only" to="Только чтение" />
   <word en="Unsaved changes" to="Есть несохраненное" />
   <word en="GESTURES" to="ЖЕСТЫ" />
-  <word en="ALL" to="ВСЕ" />
   <word en="WITH A KEY" to="С КЛАВИШЕЙ" />
   <word en="ACTIVE" ctx="gestures" to="АКТИВНЫЕ" />
   <word en="Search name, chat trigger or key" to="Поиск по имени, триггеру чата или клавише" />
@@ -546,17 +655,19 @@
   <word en="Another active gesture uses this key" to="Эта клавиша уже у другого активного жеста" />
   <word en="No gestures match." to="Нет подходящих жестов." />
   <word en="No gestures yet." to="Жестов пока нет." />
-  <word en="PLAY" to="ИГРАТЬ" />
   <word en="stop this gesture" to="остановить этот жест" />
   <word en="in world" to="в мире" />
+  <word en="EDIT" to="ИЗМЕНИТЬ" />
   <word en="open the gesture editor" to="открыть редактор жестов" />
   <word en="COPY TRIGGER" to="КОПИР. ТРИГГЕР" />
   <word en="none set" to="не задан" />
+  <word en="MORE" to="ЕЩЕ" />
   <word en="+ NEW GESTURE" to="+ НОВЫЙ ЖЕСТ" />
   <word en="Make new gesture" to="Создать новый жест" />
   <word en="DEACTIVATE" to="ВЫКЛЮЧИТЬ" />
   <word en="ACTIVATE" to="ВКЛЮЧИТЬ" />
   <word en="Activate or deactivate the selected gestures" to="Включить или выключить выбранные жесты" />
+  <word en="DELETE" to="УДАЛИТЬ" />
   <word en="Delete the selected gestures" to="Удалить выбранные жесты" />
   <word en="[COUNT] gesture, [ACTIVE] active" to="Жестов: [COUNT], активно: [ACTIVE]" />
   <word en="[COUNT] gestures, [ACTIVE] active" to="Жестов: [COUNT], активно: [ACTIVE]" />
@@ -832,6 +943,7 @@
   <word en="OR" to="ИЛИ" />
   <word en="NEWER THAN" to="НОВЕЕ, ЧЕМ" />
   <word en="OLDER THAN" to="СТАРШЕ, ЧЕМ" />
+  <word en="DAYS" to="ДНИ" />
   <word en="HOURS" to="ЧАСЫ" />
   <word en="Showing all types" to="Показаны все типы" />
   <word en="Showing no types" to="Типы не показаны" />
@@ -1312,6 +1424,37 @@
   <word en="No log or transcripts" to="Без журнала и истории" />
   <word en="Automatic" to="Авто" />
   <word en="Default" to="По умолчанию" />
+  <word en="Pill" to="Капсула" />
+  <word en="Soft" to="Мягкий" />
+  <word en="Classic" to="Классика" />
+  <word en="S24 Glass" to="Стекло S24" />
+  <word en="Starship" to="Звездолет" />
+  <word en="Cyber" to="Кибер" />
+  <word en="Living centre" to="Живой центр" />
+  <word en="Clusters" to="Группы" />
+  <word en="Glass Slate" to="Стеклянная пластина" />
+  <word en="Cut Deck" to="Скошенная палуба" />
+  <word en="Frameless" to="Без рамки" />
+  <word en="As the design has it" to="Как в дизайне" />
+  <word en="Square" to="Квадратные" />
+  <word en="Rounded" to="Скругленные" />
+  <word en="Chamfer" to="Скошенные" />
+  <word en="Hard edge" to="Чёткий край" />
+  <word en="Hairline" to="Тонкая линия" />
+  <word en="Accent" to="Акцент" />
+  <word en="Gradient" to="Градиент" />
+  <word en="Top line" to="Линия сверху" />
+  <word en="Outline" to="Контур" />
+  <word en="Glow" to="Свечение" />
+  <word en="Line and shadow" to="Линия и тень" />
+  <word en="Separate" to="Отдельная" />
+  <word en="Merged" to="Объединенная" />
+  <word en="Strip" to="Полоса" />
+  <word en="Plain" to="Простой" />
+  <word en="Follow opacity settings" to="По настройкам непрозрачности" />
+  <word en="Solid" to="Непрозрачное" />
+  <word en="Light glass" to="Легкое стекло" />
+  <word en="Clear glass" to="Прозрачное стекло" />
   <word en="Language (restart)" to="Язык (перезапуск)" />
   <word en="Time format" to="Формат времени" />
   <word en="Content I want to access" to="Доступный мне контент" />
@@ -1414,7 +1557,6 @@
   <word en="Environment" to="Окружение" />
   <word en="All volume" to="Общая громкость" />
   <word en="Buttons" to="Кнопки" />
-  <word en="Ambient" to="Окружение" />
   <word en="Effects" to="Эффекты" />
   <word en="Music" to="Музыка" />
   <word en="Media" to="Медиа" />
@@ -1523,15 +1665,13 @@
   <word en="Keyboard bindings" to="Назначение клавиш" />
   <word en="Game controller" to="Игровой контроллер" />
   <word en="Other devices" to="Другие устройства" />
-  <word en="S24 skin (restart)" to="Скин S24 (перезапуск)" />
+  <word en="Theme" to="Тема" />
+  <word en="A ready-made look: colours, window shapes and effects together." to="Готовое оформление: цвета, формы окон и эффекты вместе." />
+  <word en="Open Theme Studio" to="Открыть Студию тем" />
   <word en="Interface size" to="Размер интерфейса" />
   <word en="HUD scale" to="Масштаб HUD" />
   <word en="Borderless window" to="Окно без рамки" />
   <word en="Enable borderless window (no titlebar/frame). Requires restart to take effect." to="Включает окно без рамки и заголовка. Требуется перезапуск." />
-  <word en="Active window opacity" to="Непрозрачность активных окон" />
-  <word en="Inactive window opacity" to="Непрозрачность неактивных окон" />
-  <word en="Name tag background opacity" to="Непрозрачность фона тегов имен" />
-  <word en="Choose name tag opacity" to="Выберите непрозрачность тегов имен" />
   <word en="My selection beam" to="Мой луч выделения" />
   <word en="My chat" to="Мой чат" />
   <word en="Other avatars" to="Другие аватары" />
@@ -1647,7 +1787,6 @@
   <word en="Startup and menus" to="Запуск и меню" />
   <word en="Quality and presets" to="Качество и наборы" />
   <word en="View and avatars" to="Обзор и аватары" />
-  <word en="Brightness" to="Яркость" />
   <word en="Level of detail" to="Уровень детализации" />
   <word en="Textures and screen" to="Текстуры и экран" />
   <word en="Lighting and shadows" to="Освещение и тени" />
@@ -1674,7 +1813,6 @@
   <word en="Keyboard and mouse buttons" to="Клавиши и кнопки мыши" />
   <word en="Game controllers" to="Игровые контроллеры" />
   <word en="Skin and size" to="Скин и размер" />
-  <word en="Windows" to="Окна" />
   <word en="Chat and effects" to="Чат и эффекты" />
   <word en="Calls and microphone" to="Звонки и микрофон" />
   <word en="Online status and search" to="Статус в сети и поиск" />
@@ -1930,6 +2068,7 @@
   <word en="This mode is switched off, so the controller does nothing in it." to="Этот режим выключен, и контроллер в нем ничего не делает." />
   <word en="Controller back at its defaults" to="Настройки контроллера по умолчанию" />
   <word en="No pop-up messages can be switched off." to="Отключаемых всплывающих сообщений нет." />
+  <word en="Nothing matches." to="Ничего не найдено." />
   <word en="Shown" to="Видимые" />
   <word en="Hidden" to="Скрытые" />
   <word en="Hide all" to="Скрыть все" />
@@ -2090,7 +2229,6 @@
   <word en="HELP" to="СПРАВКА" />
   <word en="LOAD FILE" to="ИЗ ФАЙЛА" />
   <word en="SAVE FILE" to="В ФАЙЛ" />
-  <word en="REVERT" to="ВЕРНУТЬ" />
   <word en="SMALL" to="МЕЛКИЙ" />
   <word en="DEFAULT" to="ОБЫЧНЫЙ" />
   <word en="MEDIUM" to="СРЕДНИЙ" />
@@ -2136,7 +2274,6 @@
   <word en="Freeze frame" to="Стоп-кадр" />
   <word en="Auto-refresh" to="Автообновление" />
   <word en="DISK" to="ДИСК" />
-  <word en="INVENTORY" to="ИНВЕНТАРЬ" />
   <word en="E-MAIL" to="ПОЧТА" />
   <word en="SNAPSHOT STUDIO" to="СТУДИЯ СНИМКОВ" />
   <word en="UPSCALED" to="УВЕЛИЧЕНО" />
@@ -2147,7 +2284,6 @@
   <word en="post to your profile feed" to="опубликовать в ленте профиля" />
   <word en="send as e-mail" to="отправить по почте" />
   <word en="Refresh the picture first" to="Сначала обновите картинку" />
-  <word en="SAVE AS" to="СОХРАНИТЬ КАК" />
   <word en="choose a file" to="выбрать файл" />
   <word en="Ready  -  [WIDTH] x [HEIGHT]" to="Готово  -  [WIDTH] x [HEIGHT]" />
   <word en="Rendering the picture..." to="Создание картинки..." />
@@ -2281,6 +2417,117 @@
   <word en="VRAM" to="VRAM" />
   <word en="KVRAM cache" to="Кэш KVRAM" />
   <word en="VRAM headroom" to="Запас VRAM" />
+  <word en="Hue" to="Тон" />
+  <word en="Lightness" to="Светлота" />
+  <word en="Themes" to="Темы" />
+  <word en="Windows" to="Окна" />
+  <word en="All colours" to="Все цвета" />
+  <word en="Shape" to="Форма" />
+  <word en="Changes show at once. Closing without Apply puts the old look back." to="Изменения видны сразу. Если закрыть без «Применить», вернётся прежний вид." />
+  <word en="Apply" to="Применить" />
+  <word en="Applied. Closing now keeps this look." to="Применено. При закрытии этот вид сохранится." />
+  <word en="Second accent" to="Второй акцент" />
+  <word en="Window ground" to="Фон окна" />
+  <word en="Text" to="Текст" />
+  <word en="Dim text" to="Приглушенный текст" />
+  <word en="Muted text" to="Блеклый текст" />
+  <word en="Good" to="Хорошо" />
+  <word en="Warning" to="Предупреждение" />
+  <word en="Error" to="Ошибка" />
+  <word en="Text on accent" to="Текст на акценте" />
+  <word en="Faint washes" to="Легкие заливки" />
+  <word en="Dark theme" to="Тёмная тема" />
+  <word en="Light theme" to="Светлая тема" />
+  <word en="Base colours" to="Базовые цвета" />
+  <word en="Follow the Windows accent colour" to="Брать цвет акцента Windows" />
+  <word en="Text and signal colours" to="Цвета текста и сигналов" />
+  <word en="Reset" to="Сброс" />
+  <word en="The accents are following Windows." to="Акценты берутся из Windows." />
+  <word en="The ground is adjusted so that text stays readable." to="Фон подстраивается, чтобы текст оставался читаемым." />
+  <word en="Sample window" to="Пример окна" />
+  <word en="Ordinary text" to="Обычный текст" />
+  <word en="Dim text, for details" to="Приглушенный текст, для деталей" />
+  <word en="Muted text, for hints" to="Блеклый текст, для подсказок" />
+  <word en="A highlighted row" to="Выделенная строка" />
+  <word en="Effect" to="Эффект" />
+  <word en="No effect" to="Без эффекта" />
+  <word en="Colour cycle" to="Смена цветов" />
+  <word en="Breathe" to="Дыхание" />
+  <word en="Drift" to="Дрейф" />
+  <word en="Tint window grounds too" to="Окрашивать и фон окон" />
+  <word en="Tint older windows to match" to="Подстраивать старые окна" />
+  <word en="Tint" to="Оттенок" />
+  <word en="The skin's accent colour." to="Акцентный цвет скина." />
+  <word en="Many names follow this one, so a change here spreads widely." to="От этого цвета зависят многие названия, поэтому изменение затронет многое." />
+  <word en="Follows" to="Следует за" />
+  <word en="Set by this theme" to="Задан этой темой" />
+  <word en="Not set by this theme" to="Не задан этой темой" />
+  <word en="Flash" to="Мигнуть" />
+  <word en="Followed by [COUNT]" to="Следуют за ним: [COUNT]" />
+  <word en="Chat colours" to="Цвета чата" />
+  <word en="Elements" to="Элементы" />
+  <word en="[COUNT] colours" to="Цветов: [COUNT]" />
+  <word en="Glow on hover" to="Свечение при наведении" />
+  <word en="Sleep and rise" to="Прятать и поднимать" />
+  <word en="Icons, floating names" to="Значки и всплывающие имена" />
+  <word en="Every window follows the theme." to="Все окна следуют теме." />
+  <word en="Frame and colour" to="Рамка и цвет" />
+  <word en="Frame" to="Рамка" />
+  <word en="Colour" to="Цвет" />
+  <word en="Window design" to="Дизайн окна" />
+  <word en="Corners" to="Углы" />
+  <word en="Drop shadow" to="Тень" />
+  <word en="Focus highlight" to="Подсветка фокуса" />
+  <word en="Title bar" to="Строка заголовка" />
+  <word en="Title strip" to="Полоса заголовка" />
+  <word en="See-through" to="Прозрачность" />
+  <word en="Frosted blur" to="Матовое размытие" />
+  <word en="Reset every window to the default" to="Вернуть всем окнам стандартный вид" />
+  <word en="Glass" to="Стекло" />
+  <word en="Active window opacity" to="Непрозрачность активных окон" />
+  <word en="Inactive window opacity" to="Непрозрачность неактивных окон" />
+  <word en="Menu transparency" to="Прозрачность меню" />
+  <word en="Name tag background opacity" to="Непрозрачность фона тегов имен" />
+  <word en="Buttons, menus and bars" to="Кнопки, меню и панели" />
+  <word en="Button style" to="Стиль кнопок" />
+  <word en="Right-click menu" to="Меню правой кнопки" />
+  <word en="Top of screen" to="Верх экрана" />
+  <word en="Top bar" to="Верхняя панель" />
+  <word en="Docked bar" to="Закрепленная панель" />
+  <word en="Floating glass bar" to="Плавающая стеклянная панель" />
+  <word en="Left toolbar" to="Левая панель инструментов" />
+  <word en="Right toolbar" to="Правая панель инструментов" />
+  <word en="Bottom toolbar" to="Нижняя панель инструментов" />
+  <word en="Interface tone" to="Тон интерфейса" />
+  <word en="Grayscale" to="Оттенки серого" />
+  <word en="Shine" to="Отлив" />
+  <word en="Hue shift by area" to="Сдвиг оттенка по областям" />
+  <word en="Windows and panels" to="Окна и панели" />
+  <word en="Menu bar and pie menu" to="Строка меню и круговое меню" />
+  <word en="Buttons and icons" to="Кнопки и значки" />
+  <word en="Text, chat and tooltips" to="Текст, чат и подсказки" />
+  <word en="Inventory" to="Инвентарь" />
+  <word en="Map and world overlays" to="Карта и наложения в мире" />
+  <word en="Script editor" to="Редактор скриптов" />
+  <word en="Everything else" to="Все остальное" />
+  <word en="Windows with their own look" to="Окна со своим оформлением" />
+  <word en="Imported [NAME]." to="Импортировано: [NAME]." />
+  <word en="Theme exported." to="Тема экспортирована." />
+  <word en="The theme could not be exported." to="Не удалось экспортировать тему." />
+  <word en="Built-in" to="Встроенные" />
+  <word en="Yours" to="Ваши" />
+  <word en="No themes were found." to="Темы не найдены." />
+  <word en="Applied [NAME]." to="Применено: [NAME]." />
+  <word en="Save as my theme" to="Сохранить как мою тему" />
+  <word en="All colours (for editing by hand)" to="Все цвета (для ручной правки)" />
+  <word en="Import theme file" to="Импорт файла темы" />
+  <word en="My theme" to="Моя тема" />
+  <word en="Export theme file" to="Экспорт файла темы" />
+  <word en="Click again to delete" to="Еще щелчок — удалить" />
+  <word en="Delete my theme" to="Удалить мою тему" />
+  <word en="Delete [NAME]? Click again to confirm." to="Удалить [NAME]? Щелкните еще раз для подтверждения." />
+  <word en="Deleted [NAME]." to="Удалено: [NAME]." />
+  <word en="The theme could not be deleted." to="Не удалось удалить тему." />
   <word en="FREE" to="СВОБ." />
   <word en="RECEIVING THE FULL IMAGE" to="ПОЛУЧЕНИЕ ПОЛНОЙ КАРТИНКИ" />
   <word en="RECEIVING" to="ПОЛУЧЕНИЕ" />
@@ -2370,7 +2617,6 @@
   <word en="[BEFORE] to [AFTER] fps measured with this change" to="с этим изменением измерено: было [BEFORE], стало [AFTER] fps" />
   <word en="No clear gain here ([BEFORE] fps before, [AFTER] after)." to="Явного выигрыша нет (было [BEFORE] fps, стало [AFTER])." />
   <word en="KEEP ANYWAY" to="ВСЕ РАВНО ОСТАВИТЬ" />
-  <word en="KEEP" to="ОСТАВИТЬ" />
   <word en="CHECK AGAIN" to="ПРОВЕРИТЬ СНОВА" />
   <word en="Time to draw each person, most expensive first." to="Время отрисовки каждого человека, сначала самые затратные." />
   <word en="What each thing you wear costs to draw." to="Сколько стоит отрисовка каждой надетой вещи." />
@@ -2416,6 +2662,9 @@
   <word en="Dotted Line" to="Пунктир из точек" />
   <word en="Dashed Line" to="Штриховая линия" />
   <word en="Dash-Dot Line" to="Штрихпунктирная" />
+  <word en="512 px and up" to="от 512 px" />
+  <word en="1024 px and up" to="от 1024 px" />
+  <word en="2048 px and up" to="от 2048 px" />
   <word en="Override CPU Core Count (0=Auto)" to="Число ядер CPU вручную (0=авто)" />
   <word en="Default Cores for Texture Decode" to="Ядра для декодирования текстур по умолч." />
   <word en="Min Cores for Decode" to="Мин. ядер для декодирования" />
@@ -2515,7 +2764,6 @@
   <word en="Intensity factor for ambient occlusion" to="Коэффициент интенсивности затенения" />
   <word en="SSAO Effect Strength" to="Сила эффекта SSAO" />
   <word en="Overall strength/visibility of SSAO effect" to="Общая сила и заметность эффекта SSAO" />
-  <word en="Enable Bump Mapping &amp; Shiny" to="Включить рельеф и блеск" />
   <word en="Enable Glow Effects" to="Включить эффекты свечения" />
   <word en="Glow Resolution (2^N)" to="Разрешение свечения (2^N)" />
   <word en="Enable D3D11 Debug Layer" to="Включить слой отладки D3D11" />
@@ -2575,27 +2823,57 @@
   <word en="Depth-write alpha threshold (1.01 = off)" to="Порог альфы для глубины (1.01 = выкл.)" />
   <word en="Alpha projector lights (max)" to="Проекторы на альфе (макс.)" />
   <word en="Projected lights on transparent surfaces" to="Свет проекторов на прозрачном" />
+  <word en="Click through transparent areas" to="Щелчки сквозь прозрачные участки" />
+  <word en="Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default." to="Щелчки, наведение и посадка проходят сквозь прозрачные части текстуры к тому, что находится позади. По умолчанию включено." />
+  <word en="Automatic alpha masks" to="Авто-маски альфа" />
+  <word en="Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default." to="Рисует вырезные текстуры, например листву и заборы, с четкими краями: они сортируются лучше, чем при смешивании. Риггированный меш не затрагивается. По умолчанию включено." />
+  <word en="Masks on HUDs and fullbright" to="Маски на HUD и fullbright" />
+  <word en="The same automatic masking for HUD attachments and fullbright faces. On by default." to="Такое же авто-маскирование для HUD-вложений и граней fullbright. По умолчанию включено." />
   <word en="Enable Screen Space Reflections" to="Включить экранные отражения (SSR)" />
   <word en="SSR Ray March Iterations" to="Итерации трассировки SSR" />
   <word en="Number of ray marching steps. Higher = better quality but lower performance." to="Число шагов трассировки луча. Больше = выше качество, но ниже производительность." />
-  <word en="SSR Ray Step Size" to="Размер шага луча SSR" />
-  <word en="Step size for ray marching. Larger = longer distance, less accuracy." to="Размер шага трассировки. Больше = дальше, но менее точно." />
   <word en="SSR Distance Bias" to="Смещение расстояния SSR" />
-  <word en="Bias to apply when rejecting samples based on distance." to="Смещение при отбраковке выборок по расстоянию." />
-  <word en="SSR Glossy Samples" to="Выборки глянца SSR" />
-  <word en="Samples for glossy reflections. Higher = smoother but slower." to="Выборки для глянцевых отражений. Больше = глаже, но медленнее." />
-  <word en="SSR Adaptive Step Multiplier" to="Множитель адаптивного шага SSR" />
-  <word en="Multiplier for adaptive ray step sizing. Higher = faster but less accurate." to="Множитель адаптивного размера шага луча. Больше = быстрее, но менее точно." />
+  <word en="How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only." to="Насколько далеко за поверхностью может оказаться луч, чтобы это еще считалось попаданием. Больше закрывает пробелы, но может смазать края; 0 принимает только точные пересечения." />
   <word en="SSR Glossiness Threshold" to="Порог глянца SSR" />
-  <word en="Minimum glossiness before SSR engages. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="Минимальный глянец, при котором включается SSR. Меньше = больше поверхностей получают настоящие экранные отражения, но захватывается гораздо больше обычной (не зеркальной) геометрии и растет нагрузка на GPU. Не связано с порогом зондов отражений на вкладке «Материалы», который влияет на зонды, а не на SSR." />
+  <word en="Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR." to="При этом глянце отражения достигают полной силы (не ниже 0.70) и гаснут в пределах 0.15 глянца под ним. Меньше = больше поверхностей получают настоящие экранные отражения, но захватывается намного больше обычной (незеркальной) геометрии и тратится больше времени GPU. Не связано с порогом зондов отражений на вкладке «Материалы», который влияет на зонды, а не на SSR." />
   <word en="SSR Depth Reject Bias" to="Отсев по глубине SSR" />
-  <word en="Rejects screen-space reflection hits closer than this depth bias." to="Отбрасывает попадания экранных отражений ближе этого смещения глубины." />
+  <word en="Skips reflection rays that start closer to the camera than this distance, in metres." to="Пропускает лучи отражений, начинающиеся ближе к камере, чем это расстояние в метрах." />
   <word en="SSR Miss Fill" to="Заполнение промахов SSR" />
   <word en="Probe reflection kept where SSR misses. 0 = none, 1 = full probe. Hits always replace it." to="Сколько отражения зонда остается там, где SSR промахивается. 0 = нисколько, 1 = зонд полностью. Попадания всегда заменяют его." />
+  <word en="SSR Reach" to="Дальность SSR" />
+  <word en="How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead." to="Как далеко может пройти луч отражения, в метрах. Дальше вместо него виден зонд отражений." />
+  <word en="SSR Reach Fade" to="Затухание дальности SSR" />
+  <word en="How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster." to="Как резко отражение гаснет у предела дальности. Больше: дольше остается плотным, потом спадает быстрее." />
+  <word en="SSR Thickness" to="Толщина SSR" />
+  <word en="How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges." to="Насколько растянутая или наклонная поверхность еще может считаться попаданием. Больше закрывает пробелы на скосах; слишком большое значение смазывает края." />
+  <word en="SSR Roughness Blur" to="Размытие шероховатости SSR" />
+  <word en="How much rough surfaces blur their reflection. 0 keeps every reflection sharp." to="Насколько шероховатые поверхности размывают отражение. 0 оставляет все отражения резкими." />
+  <word en="SSR Edge Hold" to="Удержание у краев SSR" />
+  <word en="Higher keeps reflections solid closer to the screen edge; lower fades them out earlier." to="Больше: отражения остаются плотными ближе к краю экрана; меньше: гаснут раньше." />
+  <word en="SSR Grazing Hold" to="Скользящие углы SSR" />
+  <word en="Higher keeps reflections solid at glancing angles; lower fades them out earlier." to="Больше: отражения остаются плотными под скользящими углами; меньше: гаснут раньше." />
+  <word en="SSR March Blend" to="Переход марша SSR" />
+  <word en="March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades." to="Шаг марша, с которого попадания отражений начинают гаснуть. Найденные до него остаются плотными, после него исчезают. 128 не гаснет никогда." />
+  <word en="SSR March Softness" to="Мягкость марша SSR" />
+  <word en="Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend." to="Ширина затухания вокруг шага перехода марша, в шагах марша. 0: резкий срез; больше: плавный переход." />
+  <word en="SSR Dissolve Start" to="Начало растворения SSR" />
+  <word en="March step where the distance dissolve begins. Before it reflections stay sharp and exact." to="Шаг марша, с которого начинается растворение с расстоянием. До него отражения остаются резкими и точными." />
+  <word en="SSR Dissolve Range" to="Диапазон растворения SSR" />
+  <word en="Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual." to="Число шагов марша, за которые растворение нарастает от нуля до полной силы. Больше: плавнее." />
+  <word en="SSR Dissolve Gap Fill" to="Пробелы растворения SSR" />
+  <word en="How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off." to="Насколько дальше за лучом еще принимается гладкая непрерывная поверхность по мере нарастания растворения, чтобы закрывались пробелы на плоских и видимых вскользь поверхностях. 0: выключено." />
+  <word en="SSR Dissolve Blur" to="Размытие растворения SSR" />
+  <word en="How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off." to="Насколько сильнее размываются дальние отражения по мере растворения, чтобы оставался мягкий намек на форму. 0: выключено." />
+  <word en="SSR Neighbour Fill" to="Заполнение соседями SSR" />
+  <word en="Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off." to="Если луч отражения промахивается, пройдя за плоской поверхностью, соседний пиксель этой поверхности на таком расстоянии в пикселях проверяет, во что попадает, и луч пускается повторно. Заполняет полосы пробелов; 0: выключено." />
+  <word en="SSR Brightness" to="Яркость SSR" />
+  <word en="Brightness boost on screen-space reflection hits." to="Усиление яркости попаданий экранных отражений." />
+  <word en="SSR Saturation" to="Насыщенность SSR" />
+  <word en="Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost." to="Насыщенность цвета попаданий отражений. 1 не меняет цвет до усиления яркости." />
+  <word en="SSR Highlight Pop" to="Акцент бликов SSR" />
+  <word en="Extra lift for bright light sources (lamps, screens, windows) in reflections." to="Дополнительная яркость для ярких источников света (лампы, экраны, окна) в отражениях." />
   <word en="Water SSR Iterations" to="Итерации SSR на воде" />
   <word en="Ray march iterations for water. Lower than global SSR to improve water performance. Set to 0 to disable water SSR." to="Итерации трассировки для воды. Меньше, чем у общего SSR, ради производительности воды. 0 отключает SSR на воде." />
-  <word en="Water SSR Ray Step" to="Шаг луча SSR на воде" />
-  <word en="Step size for water reflections. Adjust to balance distance vs accuracy." to="Размер шага отражений на воде. Подберите баланс между дальностью и точностью." />
   <word en="Master toggle - completely enables/disables probe system. Requires shader rebuild! Power user tips: lower Reflection Intensity for subtle looks, lower Saturation to remove sky colour indoors, increase Blur for softer reflections, lower Ambient Contribution for a darker mood." to="Главный переключатель - полностью включает или отключает систему зондов. Требует пересборки шейдеров! Советы опытным: уменьшите «Интенсивность отражений» для более мягкого вида, уменьшите «Насыщенность», чтобы убрать цвет неба в помещении, увеличьте размытие для более мягких отражений, уменьшите «Вклад в окружающий свет» для более мрачного настроения." />
   <word en="Content in each reflection: sky and clouds, plus terrain, plus water, or everything." to="Что есть в каждом отражении: небо и облака, плюс ландшафт, плюс вода или всё." />
   <word en="Once captures a single time. Static refreshes the static scene. Static and dynamic adds avatars and moving objects. Realtime recaptures every frame." to="«Однократно» снимает один раз. «Статичный» обновляет статичную сцену. «Статика и динамика» добавляет аватары и движущиеся объекты. «В реальном времени» переснимает каждый кадр." />
@@ -2639,8 +2917,6 @@
   <word en="How far each reflection capture reaches. Not the view draw distance." to="Как далеко достает каждый захват отражения. Это не дальность отрисовки вида." />
   <word en="Default Probe Update Period (s)" to="Период обновления зонда по умолч. (с)" />
   <word en="Seconds between refreshes of the sky/default probe, which also drives ambient light." to="Секунды между обновлениями зонда неба (по умолчанию), который задает и окружающий свет." />
-  <word en="Probe Fade Weight" to="Вес перехода зонда" />
-  <word en="How much of each sky/default probe refresh applies at once. 1.0=snap instantly (old behaviour), lower smooths out the pop as sky/clouds change." to="Какая часть каждого обновления зонда неба применяется сразу. 1.0=мгновенно (как раньше), меньше - сглаживает скачки при изменении неба и облаков." />
   <word en="Mirror Probe Distance (m)" to="Дальность зеркального зонда (м)" />
   <word en="Distance at which the mirror probe is considered by the reflection scheduler." to="Расстояние, на котором планировщик отражений учитывает зонд зеркала." />
   <word en="SSAO Irradiance Scale" to="Масштаб SSAO для облученности" />
@@ -2667,7 +2943,6 @@
   <word en="Lower = sharper colour at distance. Only used while the checkbox above is on." to="Меньше = четче цвет на расстоянии. Действует, только пока установлен флажок выше." />
   <word en="PBR: use legacy lobe, not GGX" to="PBR: старый лепесток вместо GGX" />
   <word en="PBR surfaces under projector lights only. Off = GGX." to="Только PBR-поверхности под светом проекторов. Выкл. = GGX." />
-  <word en="Bump and shiny effects on legacy materials. Off disables them entirely." to="Эффекты рельефа и блеска на старых материалах. Если выключено, они полностью отключены." />
   <word en="Water Metallic Factor" to="Металличность воды" />
   <word en="Controls water metallicness. 1.0=fully reflective metal-like, 0.35=minimum (lower values cause whiteout). HARDCODED as 1.0 in stock viewer!" to="Управляет металличностью воды. 1.0=полное отражение, как у металла, 0.35=минимум (меньшие значения дают засветку). В стандартном клиенте ЖЕСТКО задано 1.0!" />
   <word en="Water Roughness Override" to="Шероховатость воды вручную" />
@@ -2705,7 +2980,6 @@
   <word en="Controls underwater visibility. 0.3=crystal clear, 1.0=normal, 3.0=very murky. Doesn't affect above-water fog." to="Управляет видимостью под водой. 0.3=кристально чисто, 1.0=норма, 3.0=очень мутно. Не влияет на туман над водой." />
   <word en="Horizon Fade Intensity" to="Затухание горизонта" />
   <word en="Softens the hard water/sky horizon line with atmospheric haze. 0=off (stock crisp line). Below ~3.0 reads dark, above ~6.0 overexposes - ~4.0 is the sweet spot. Fades by view angle so it only affects the far horizon, not water up close." to="Смягчает резкую линию горизонта между водой и небом атмосферной дымкой. 0=выкл. (стандартная четкая линия). Ниже ~3.0 выглядит темно, выше ~6.0 - пересвет, ~4.0 - оптимум. Зависит от угла обзора, поэтому затрагивает лишь дальний горизонт, а не воду вблизи." />
-  <word en="Theme" to="Тема" />
   <word en="Real Constellations places stylized, recognizable constellation shapes (not precise astronomical data) among the field. Starry Night is a Van Gogh-inspired blue/gold swirl style." to="«Настоящие созвездия» размещает среди звезд стилизованные узнаваемые фигуры созвездий (не точные астрономические данные). «Звездная ночь» - сине-золотой вихревой стиль в духе Ван Гога." />
   <word en="Draw constellation lines" to="Рисовать линии созвездий" />
   <word en="Thin dotted lines connecting each constellation's stars into its real shape - a star-chart overlay. Live-toggle, no restart needed." to="Тонкие пунктирные линии соединяют звезды каждого созвездия в его настоящую фигуру - как на звездной карте. Переключается на ходу, без перезапуска." />
@@ -2769,31 +3043,7 @@
   <word en="Low (Bass)" to="Низкие (бас)" />
   <word en="Mid" to="Средние" />
   <word en="High (Treble)" to="Высокие (дискант)" />
-  <word en="Grayscale" to="Оттенки серого" />
-  <word en="Desaturates every UI element covered by this system, independent of the sliders below" to="Обесцвечивает все элементы интерфейса, охваченные этой системой, независимо от ползунков ниже" />
-  <word en="1.0=neutral, &lt;1.0=flatter/lower contrast, &gt;1.0=punchier/higher contrast" to="1.0=нейтрально, &lt;1.0=площе/меньше контраст, &gt;1.0=сочнее/больше контраст" />
-  <word en="Shine" to="Отлив" />
-  <word en="Fixed diagonal glass-sheen highlight overlay. 0=off, 1.0=strongest" to="Фиксированный диагональный блик в виде стеклянного отлива. 0=выкл., 1.0=самый сильный" />
-  <word en="Floaters, Panels &amp; Notifications" to="Окна, панели и уведомления" />
-  <word en="Floater window chrome, panel backgrounds (notification toasts, volume/pulldown panels), title bars, resize handles" to="Рамки окон, фон панелей (всплывающие уведомления, панели громкости и выпадающие), заголовки, ручки изменения размера" />
-  <word en="Menu Bar &amp; Pie Menu" to="Меню и круговое меню" />
-  <word en="Menu bar and pie (radial) menu backgrounds, chiclet flash, system well. Toolbar button icons are under Controls, not here." to="Фон строки меню и кругового меню, мигание значков, системный колодец. Значки кнопок панели инструментов - в разделе «Кнопки, значки и элементы»." />
-  <word en="Buttons, Icons &amp; Controls" to="Кнопки, значки и элементы" />
-  <word en="Buttons, toolbar &amp; CHUI icons, sliders, scrollbars, progress bars, color swatches. Avatar/RL profile photos are always protected." to="Кнопки, значки панели инструментов и CHUI, ползунки, полосы прокрутки, индикаторы выполнения, образцы цвета. Фото профиля аватара и реальной жизни всегда защищены." />
-  <word en="Text, Chat &amp; Tooltips" to="Текст, чат и подсказки" />
-  <word en="Chat/IM text, nametags, tooltip &amp; notification text colors (notification backgrounds are under Floaters)" to="Текст чата и IM, теги имен, цвета текста подсказок и уведомлений (фон уведомлений - в разделе «Окна, панели и уведомления»)" />
-  <word en="Inventory, Folders &amp; Items" to="Инвентарь, папки и предметы" />
-  <word en="Inventory panel colors, folder &amp; item type icons, filters, outfit gallery" to="Цвета панели инвентаря, значки папок и типов предметов, фильтры, галерея костюмов" />
-  <word en="Map &amp; World Overlays" to="Карта и наложения в мире" />
-  <word en="Minimap, beacons, pathfinding, selection silhouettes" to="Мини-карта, маяки, поиск пути, контуры выделения" />
-  <word en="Script Editor" to="Редактор скриптов" />
-  <word en="Script editor background and syntax highlighting" to="Фон редактора скриптов и подсветка синтаксиса" />
-  <word en="Everything Else" to="Всё остальное" />
-  <word en="Login screen and any other flat UI color not covered by the categories above" to="Экран входа и любые другие сплошные цвета интерфейса, не вошедшие в категории выше" />
-  <word en="Enable fade-in" to="Плавное появление" />
-  <word en="Floaters fade in smoothly over time instead of appearing instantly" to="Окна плавно проявляются со временем, а не появляются мгновенно" />
-  <word en="Fade-in time (seconds)" to="Время появления (секунды)" />
-  <word en="How long a floater takes to fade from transparent to fully visible when it opens" to="Сколько окно проявляется от прозрачного до полностью видимого при открытии" />
+  <word en="Colours, window design, chat colours and picture effects are all set there." to="Там настраиваются цвета, дизайн окон, цвета чата и эффекты изображения." />
   <word en="Enable Ground Movement Smoothing" to="Сглаживать движение по земле" />
   <word en="Smooth acceleration/deceleration for walking and running" to="Плавный разгон и торможение при ходьбе и беге" />
   <word en="Acceleration (s)" to="Разгон (с)" />
@@ -2828,6 +3078,14 @@
   <word en="Particle Glow" to="Свечение частиц" />
   <word en="Use DXVK (Vulkan)" to="Использовать DXVK (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="Заменяет бэкенд D3D11/DXGI на встроенный в DXVK слой трансляции в Vulkan. Выключено по умолчанию." />
+  <word en="Grass Height Offset (m)" to="Смещение высоты травы (м)" />
+  <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Поднимает или опускает всю траву относительно земли. Небольшое отрицательное значение убирает зазор под травинками. Изменение видите только вы." />
+  <word en="Decode textures on the GPU" to="Декодировать текстуры на GPU" />
+  <word en="EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once." to="ЭКСПЕРИМЕНТАЛЬНО: декодирует текстуры JPEG 2000 размером 512x512 и больше на GPU (OpenCL) вместо CPU, освобождая ядра CPU во время загрузки текстур. При любой проблеме возвращается к CPU. Действует сразу." />
+  <word en="Smallest texture on the GPU" to="Мин. текстура на GPU" />
+  <word en="Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point." to="Текстуры не меньше этого размера (ширина x высота) декодируются на GPU; меньшие остаются на CPU, где это так же быстро. 1024: оптимальная точка." />
+  <word en="GPU decodes at once" to="Декодирований на GPU сразу" />
+  <word en="How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy." to="Сколько текстур GPU декодирует одновременно. Крупная текстура, пришедшая при занятом GPU, декодируется на CPU, поэтому меньшее число нагружает CPU, а большее GPU. 2 держит GPU занятым." />
   <word en="Reset S24 Engine to defaults" to="Сбросить настройки S24 Engine" />
   <word en="Reset every S24 Engine setting to its default. Takes effect at once." to="Вернуть все настройки S24 Engine к значениям по умолчанию. Действует сразу." />
   <word en="Purge Texture Cache" to="Очистить кэш текстур" />
@@ -2878,9 +3136,11 @@
   <word en="Sorting" to="Сортировка" />
   <word en="Distance and Depth" to="Расстояние и глубина" />
   <word en="Projectors" to="Проекторы" />
+  <word en="Picking" to="Выбор мышью" />
+  <word en="Automatic Masking" to="Авто-маскирование" />
   <word en="Global" to="Общее" />
   <word en="Depth and Fill" to="Глубина и заполнение" />
-  <word en="Water" to="Вода" />
+  <word en="Reach and Shape" to="Дальность и форма" />
   <word en="Sampling" to="Выборки" />
   <word en="Tone" to="Тон" />
   <word en="Light" to="Свет" />
@@ -2889,14 +3149,12 @@
   <word en="Reflection gates" to="Пороги отражений" />
   <word en="Normal &amp; Specular Maps" to="Карты нормалей и блеска" />
   <word en="Projector Specular" to="Блики проекторов" />
-  <word en="Legacy Materials" to="Старые материалы" />
   <word en="Surface" to="Поверхность" />
   <word en="Reflection" to="Отражение" />
   <word en="Colour tint" to="Цветовой оттенок" />
   <word en="Motion" to="Движение" />
   <word en="Depth" to="Глубина" />
   <word en="Star Theme" to="Тема звезд" />
-  <word en="Stars" to="Звезды" />
   <word en="Nebula and Meteors" to="Туманности и метеоры" />
   <word en="2.5D Clouds" to="2.5D-облака" />
   <word en="Cloud Cells" to="Ячейки облаков" />
@@ -2904,16 +3162,14 @@
   <word en="10-band equalizer (VLC)" to="10-полосный эквалайзер (VLC)" />
   <word en="Stream and Engine" to="Поток и движок" />
   <word en="3-band equalizer (FMOD)" to="3-полосный эквалайзер (FMOD)" />
-  <word en="Hue shift by area" to="Сдвиг оттенка по областям" />
-  <word en="Colour profiles" to="Цветовые профили" />
-  <word en="UI Fade-in Time" to="Время появления окон" />
-  <word en="Ground" to="Земля" />
   <word en="Flight" to="Полет" />
   <word en="Flight Thresholds" to="Пороги полета" />
   <word en="GLTF" to="GLTF" />
   <word en="Mirrors and Cubemaps" to="Зеркала и куб-карты" />
   <word en="Selection Beam" to="Луч выделения" />
   <word en="DXVK (Vulkan Backend)" to="DXVK (бэкенд Vulkan)" />
+  <word en="Grass" to="Трава" />
+  <word en="GPU Texture Decode" to="Декодирование на GPU" />
   <word en="Caches" to="Кэши" />
   <word en="Shaders and Logs" to="Шейдеры и журналы" />
   <word en="Danger Zone" to="Опасная зона" />
@@ -2992,7 +3248,6 @@
   <word en="Your time [TIME]" to="Ваше время [TIME]" />
   <word en="same from SL Time" to="как время SL" />
   <word en="[OFFSET] from SL Time" to="[OFFSET] от времени SL" />
-  <word en="DAY" to="ДЕНЬ" />
   <word en="NIGHT" to="НОЧЬ" />
   <word en="Sec" to="Сек" />
   <word en="Now" to="Сейчас" />
@@ -3031,7 +3286,6 @@
   <word en="SHOW SELECTION" to="ПОКАЗАТЬ ВЫБРАННОЕ" />
   <word en="centre the map on it" to="центрировать карту на нем" />
   <word en="MAP EFFECTS" to="ЭФФЕКТЫ КАРТЫ" />
-  <word en="REGION" to="РЕГИОН" />
   <word en="RATING" to="РЕЙТИНГ" />
   <word en="Every setting is back at its default" to="Все настройки снова по умолчанию" />
   <word en="(detected: Class [NUMBER])" to="(определено: класс [NUMBER])" />
@@ -3039,7 +3293,6 @@
   <word en="Active with the FMOD engine" to="Работает с движком FMOD" />
   <word en="Bass" to="Бас" />
   <word en="Treble" to="Верхние" />
-  <word en="Tint" to="Оттенок" />
   <word en="Over water" to="Над водой" />
   <word en="rejected" to="отклонено" />
   <word en="blended" to="смешано" />
@@ -3051,21 +3304,6 @@
   <word en="evicting" to="вытеснение" />
   <word en="forced" to="принудит." />
   <word en="Eviction starts at [START] MB and is forced at [FORCE] MB." to="Вытеснение начинается с [START] MB и становится принудительным с [FORCE] MB." />
-  <word en="Accent" to="Акцент" />
-  <word en="Second accent" to="Второй акцент" />
-  <word en="Window ground" to="Фон окна" />
-  <word en="Glass" to="Стекло" />
-  <word en="Paste" to="Вставить" />
-  <word en="No effect" to="Без эффекта" />
-  <word en="Colour cycle" to="Смена цветов" />
-  <word en="Breathe" to="Дыхание" />
-  <word en="Drift" to="Дрейф" />
-  <word en="Tint window grounds too" to="Окрашивать и фон окон" />
-  <word en="Follow the Windows accent colour" to="Брать цвет акцента Windows" />
-  <word en="Tint older windows to match" to="Подстраивать старые окна" />
-  <word en="The ground is darkened so that text stays readable." to="Фон затемняется, чтобы текст оставался читаемым." />
-  <word en="Windows set to DISP: Auto follow this theme. Warning colours never change." to="Окна с DISP: Auto следуют этой теме. Цвета предупреждений не меняются." />
-  <word en="Reset" to="Сброс" />
   <word en="[COUNT] changed" to="Изменено: [COUNT]" />
   <word en="[COUNT] advanced settings hidden.  Show with Expert" to="Скрыто доп. настроек: [COUNT].  Показать: «Эксперт»" />
   <word en="1 advanced setting hidden.  Show with Expert" to="Скрыта 1 доп. настройка.  Показать: «Эксперт»" />
@@ -3080,7 +3318,6 @@
   <word en="[COUNT] settings differ from the defaults. Changes apply as you make them." to="Настроек, отличных от значений по умолчанию: [COUNT]. Изменения действуют сразу." />
   <word en="1 setting differs from the defaults. Changes apply as you make them." to="1 настройка отличается от значения по умолчанию. Изменения действуют сразу." />
   <word en="Every setting is at its default." to="Все настройки по умолчанию." />
-  <word en="Delete UI hue color profile '[NAME]'?" to="Удалить профиль оттенка интерфейса «[NAME]»?" />
   <word en="[NAME] is back at its defaults" to="[NAME]: восстановлены значения по умолчанию" />
   <word en="Back to the default, [VALUE]" to="Вернуть значение по умолчанию: [VALUE]" />
   <word en="Back to the default" to="Вернуть значение по умолчанию" />
@@ -3090,7 +3327,6 @@
   <word en="Take any colour seen in the main view" to="Взять любой цвет, видимый в главном окне" />
   <word en="FACE TINT" to="ОТТЕНОК ГРАНИ" />
   <word en="Take the colour tint set on an object's face" to="Взять цветовой оттенок, заданный на грани объекта" />
-  <word en="PASTE" to="ВСТАВИТЬ" />
   <word en="Read a colour from the clipboard: hex, RGB or an LSL vector" to="Прочитать цвет из буфера обмена: hex, RGB или вектор LSL" />
   <word en="HOVER HEIGHT" to="ВЫСОТА ПАРЕНИЯ" />
   <word en="CONVERSATIONS" to="ОБЩЕНИЕ" />
@@ -3124,7 +3360,6 @@
   <word en="Fastest" to="Быстрее всего" />
   <word en="Faster" to="Очень быстро" />
   <word en="Balanced" to="Баланс" />
-  <word en="Good" to="Хорошо" />
   <word en="Better" to="Лучше" />
   <word en="Best" to="Наилучшее" />
   <word en="Back to what you opened with" to="Возвращено как при открытии" />
@@ -3233,9 +3468,6 @@
   <word en="BOTTOM BAR" to="НИЖНЯЯ" />
   <word en="LEFT BAR" to="ЛЕВАЯ" />
   <word en="RIGHT BAR" to="ПРАВАЯ" />
-  <word en="Glow on hover" to="Свечение при наведении" />
-  <word en="Sleep and rise" to="Прятать и поднимать" />
-  <word en="Icons, floating names" to="Значки и всплывающие имена" />
   <word en="The standard look. Always on screen." to="Обычный вид. Всегда на экране." />
   <word en="Shrinks to a thin rail until you approach." to="Сворачивается в тонкую полосу, пока вы не приблизитесь." />
   <word en="Icons only. Names appear on hover." to="Только значки. Название появляется при наведении." />
@@ -3251,4 +3483,28 @@
   <word en="INCOMING CALL" to="ВХОДЯЩИЙ ЗВОНОК" />
   <word en="CALL" ctx="title" to="ЗВОНОК" />
   <word en="Incoming Call" to="Входящий звонок" />
+  <word en="NOW PLAYING" to="СЕЙЧАС ИГРАЕТ" />
+  <word en="parcel" to="участок" />
+  <word en="in use" to="занято" />
+  <word en="avatar" to="аватар" />
+  <word en="outside" to="вне участка" />
+  <word en="this parcel" to="этот участок" />
+  <word en="Start" to="Пуск" />
+  <word en="Play" to="Играть" />
+  <word en="NEARBY MEDIA" to="МЕДИА РЯДОМ" />
+  <word en="Stop all" to="Стоп все" />
+  <word en="Start all" to="Пуск всех" />
+  <word en="Less" to="Меньше" />
+  <word en="This parcel" to="Этот участок" />
+  <word en="Outside" to="Вне участка" />
+  <word en="No media nearby" to="Рядом нет медиа" />
+  <word en="Sound and media preferences" to="Настройки звука и медиа" />
+  <word en="CAMERA VIEWS" to="ВИДЫ КАМЕРЫ" />
+  <word en="GRAPHICS PRESETS" to="НАБОРЫ ГРАФИКИ" />
+  <word en="Click to mute or unmute" to="Щелкните: выкл./вкл. звук" />
+  <word en="off" to="выкл." />
+  <word en="VOLUME" to="ГРОМКОСТЬ" />
+  <word en="Master" to="Общая" />
+  <word en="Gesture sounds" to="Звуки жестов" />
+  <word en="Click a name to mute it." to="Щелкните название, чтобы отключить звук." />
 </words>

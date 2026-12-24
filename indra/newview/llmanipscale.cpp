@@ -32,8 +32,7 @@
 #include "llmath.h"
 #include "v3math.h"
 #include "llquaternion.h"
-#include "llgl.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "v4color.h"
 #include "llprimitive.h"
 
@@ -46,7 +45,6 @@
 #include "llcriticaldamp.h"
 #include "lldrawable.h"
 #include "llfloatertools.h"
-#include "llglheaders.h"
 #include "llselectmgr.h"
 #include "llstatusbar.h"
 #include "llui.h"
@@ -209,14 +207,14 @@ LLManipScale::~LLManipScale()
 void LLManipScale::render()
 {
     DXUIDefault gls_ui;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXDepthTest gls_depth(true);
     DXStateEnable gl_blend(DX_BLEND);
     LLBBox bbox = LLSelectMgr::getInstance()->getBBoxOfSelection();
 
     if( canAffectSelection() )
     {
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
         if (mObjectSelection->getSelectType() == SELECT_TYPE_HUD)
         {
@@ -282,7 +280,7 @@ void LLManipScale::render()
         LLVector3 pos_agent = bbox.getPositionAgent();
         LLQuaternion rot = bbox.getRotation();
 
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
         gDX.pushMatrix();
         {
             gDX.translatef(pos_agent.mV[VX], pos_agent.mV[VY], pos_agent.mV[VZ]);
@@ -293,7 +291,7 @@ void LLManipScale::render()
 
 
             {
-                DXStateEnable poly_offset(GL_POLYGON_OFFSET_FILL);
+                DXStateEnable poly_offset(DX_POLYGON_OFFSET_FILL);
                 // gDX.setPolygonOffset() is cross-backend, real under DX_RENDER (raw glPolygonOffset()
                 // has no D3D11 dispatch, so it was a silent no-op there).
                 gDX.setPolygonOffset( -2.f, -2.f);
@@ -466,7 +464,7 @@ void LLManipScale::highlightManipulators(S32 x, S32 y)
             transform *= cfr;
             LLMatrix4 window_scale;
             F32 zoom_level = 2.f * gAgentCamera.mHUDCurZoom;
-            window_scale.initAll(LLVector3(zoom_level / LLViewerCamera::getInstance()->getAspect(), zoom_level, 0.f),
+            window_scale.initAll(LLVector3(zoom_level / gViewerWindow->getHUDAspect(), zoom_level, 0.f),
                 LLQuaternion::DEFAULT,
                 LLVector3::zero);
             transform *= window_scale;
@@ -521,7 +519,8 @@ void LLManipScale::highlightManipulators(S32 x, S32 y)
             mProjectedManipulators.insert(projManipulator);
         }
 
-        LLRect world_view_rect = gViewerWindow->getWorldViewRectScaled();
+        // [S24] HUD handles are placed in HUD space
+        LLRect world_view_rect = mObjectSelection->getSelectType() == SELECT_TYPE_HUD ? gViewerWindow->getHUDViewRectScaled() : gViewerWindow->getWorldViewRectScaled();
         F32 half_width = (F32)world_view_rect.getWidth() / 2.f;
         F32 half_height = (F32)world_view_rect.getHeight() / 2.f;
         LLVector2 manip2d;
@@ -619,7 +618,7 @@ void LLManipScale::renderFaces( const LLBBox& bbox )
     {
         gDX.color4fv( default_normal_color.mV );
         DXDepthTest gls_depth(false);
-        gDX.begin(LLRender::TRIANGLE_STRIP);
+        gDX.begin(DXRender::TRIANGLE_STRIP);
         {
             gDX.vertex3f(min.mV[VX], max.mV[VY], min.mV[VZ]);
             gDX.vertex3f(max.mV[VX], max.mV[VY], min.mV[VZ]);
@@ -734,9 +733,8 @@ void LLManipScale::renderCorners( const LLBBox& bbox )
 
 void LLManipScale::renderBoxHandle( F32 x, F32 y, F32 z )
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     DXDepthTest gls_depth(false);
-    //DXStateDisable gls_stencil(GL_STENCIL_TEST);
 
     gDX.pushMatrix();
     {
@@ -1565,7 +1563,7 @@ void LLManipScale::renderSnapGuides(const LLBBox& bbox)
     {
         LLColor4 tick_color = setupSnapGuideRenderPass(pass);
 
-        gDX.begin(LLRender::LINES);
+        gDX.begin(DXRender::LINES);
         LLVector3 line_mid = mScaleCenter + (mScaleSnappedValue * mScaleDir) + (mSnapGuideDir1 * mSnapRegimeOffset);
         LLVector3 line_start = line_mid - (mScaleDir * (llmin(mScaleSnappedValue, mSnapGuideLength * 0.5f)));
         LLVector3 line_end = line_mid + (mScaleDir * llmin(max_point_on_scale_line - mScaleSnappedValue, mSnapGuideLength * 0.5f));
@@ -1623,7 +1621,7 @@ void LLManipScale::renderSnapGuides(const LLBBox& bbox)
         if (mSnapRegime != SNAP_REGIME_NONE)
         {
             // draw snap guide line
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             LLVector3 snap_line_center = bbox.localToAgent(unitVectorToLocalBBoxExtent( partToUnitVector( mManipPart ), bbox ));
 
             LLVector3 snap_line_start = snap_line_center + (mSnapGuideDir1 * mSnapRegimeOffset);
@@ -1637,7 +1635,7 @@ void LLManipScale::renderSnapGuides(const LLBBox& bbox)
             gDX.end();
 
             // draw snap guide arrow
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.begin(DXRender::TRIANGLES);
             {
                 //gGLSNoCullFaces.set();
                 gDX.color4f(1.f, 1.f, 1.f, grid_alpha);
@@ -1672,7 +1670,7 @@ void LLManipScale::renderSnapGuides(const LLBBox& bbox)
             start_tick = -(llmin(ticks_from_scale_center_1, num_ticks_per_side1));
             stop_tick = llmin(max_ticks1, num_ticks_per_side1);
 
-            gDX.begin(LLRender::LINES);
+            gDX.begin(DXRender::LINES);
             // draw first row of ticks
             for (S32 i = start_tick; i <= stop_tick; i++)
             {
@@ -1854,15 +1852,15 @@ void LLManipScale::renderSnapGuides(const LLBBox& bbox)
                 }
 
                 LLVector3 help_text_pos = selection_center_start + (mSnapRegimeOffset * 5.f * offset_dir);
-                const LLFontDX* big_fontp = LLFontDX::getFontSansSerif();
+                const DXFont* big_fontp = DXFont::getFontSansSerif();
 
                 std::string help_text = LLTrans::getString("manip_hint1");
                 LLColor4 help_text_color = LLColor4::white;
                 help_text_color.mV[VALPHA] = clamp_rescale(mHelpTextTimer.getElapsedTimeF32(), sHelpTextVisibleTime, sHelpTextVisibleTime + sHelpTextFadeTime, grid_alpha, 0.f);
-                hud_render_utf8text(help_text, help_text_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
+                hud_render_utf8text(help_text, help_text_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
                 help_text = LLTrans::getString("manip_hint2");
                 help_text_pos -= LLViewerCamera::getInstance()->getUpAxis() * mSnapRegimeOffset * 0.4f;
-                hud_render_utf8text(help_text, help_text_pos, *big_fontp, LLFontDX::NORMAL, LLFontDX::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
+                hud_render_utf8text(help_text, help_text_pos, *big_fontp, DXFont::NORMAL, DXFont::NO_SHADOW, -0.5f * big_fontp->getWidthF32(help_text), 3.f, help_text_color, false);
             }
         }
     }

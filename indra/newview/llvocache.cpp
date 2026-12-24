@@ -33,7 +33,6 @@
 #include "llviewerregion.h"
 #include "llagentcamera.h"
 #include "llsdserialize.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llworld.h" // For LLWorld::getInstance()
 //static variables
@@ -971,10 +970,6 @@ S32 LLVOCachePartition::cull(LLCamera &camera, bool do_occlusion)
     static LLCachedControl<bool> use_object_cache_occlusion(gSavedSettings,"UseObjectCacheOcclusion");
 
     if(!LLViewerRegion::sVOCacheCullingEnabled)
-    {
-        return 0;
-    }
-    if(mRegionp->isPaused())
     {
         return 0;
     }

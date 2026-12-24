@@ -235,7 +235,6 @@ public:
     ~LLJSONRPCConnection() override = default;
 
     // WebSocket connection lifecycle
-    void onOpen() override;
     void onClose() override;
     void onMessage(const std::string& message) override;
 
@@ -482,8 +481,6 @@ public:
     ~LLJSONRPCServer() override = default;
 
     // Server lifecycle callbacks
-    void onConnectionOpened(const LLWebsocketMgr::WSConnection::ptr_t& connection) override;
-    void onConnectionClosed(const LLWebsocketMgr::WSConnection::ptr_t& connection) override;
 
     /**
      * @brief Register a global method available on all connections

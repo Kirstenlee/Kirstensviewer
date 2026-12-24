@@ -50,8 +50,6 @@ public:
                                             U32 block_num,
                                             const EObjectUpdateType update_type,
                                             LLDataPacker *dp);
-    static void import(LLFILE *file, LLMessageSystem *mesgsys, const LLVector3 &pos);
-    /*virtual*/ void exportFile(LLFILE *file, const LLVector3 &position);
 
     void updateDrawable(bool force_damped);
 
@@ -100,25 +98,17 @@ public:
     typedef std::map<U32, GrassSpeciesData*> SpeciesMap;
 
     U8              mSpecies;       // Species of grass
-    F32             mBladeSizeX;
-    F32             mBladeSizeY;
 
     LLSurfacePatch           *mPatch;           //  Stores the land patch where the grass is centered
 
     U64 mLastPatchUpdateTime;
-
-    LLVector3                 mGrassBend;       // Accumulated wind (used for blowing trees)
-    LLVector3                 mGrassVel;
-    LLVector3                 mWind;
-    F32                       mBladeWindAngle;
-    F32                       mBWAOverlap;
+    F32 mLastHeightOffset;          // [S24] KVGrassHeightOffset used by the last build
 
 protected:
     ~LLVOGrass();
 
 private:
     void updateSpecies();
-    F32 mLastHeight;        // For cheap update hack
     S32 mNumBlades;
 
     static SpeciesMap sSpeciesTable;

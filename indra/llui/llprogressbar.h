@@ -29,7 +29,7 @@
 
 #include "llframetimer.h"
 #include "lluictrl.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 
 class LLProgressBar
 	: public LLUICtrl
@@ -37,7 +37,7 @@ class LLProgressBar
 public:
 	struct Params : public LLInitParam::Block<Params, LLUICtrl::Params>
 	{
-		Optional<LLUIImage*>	image_bar,
+		Optional<DXUIImage*>	image_bar,
 								image_fill;
 
 		Optional<LLUIColor>		color_bar,
@@ -56,12 +56,12 @@ public:
 private:
 	F32 mPercentDone;
 
-	LLPointer<LLUIImage>	mImageBar;
+	LLPointer<DXUIImage>	mImageBar;
 	LLUIColor	mColorBar;
 
 	LLUIColor    mColorBackground;
 	
-	LLPointer<LLUIImage>	mImageFill;
+	LLPointer<DXUIImage>	mImageFill;
 };
 
 #endif // LL_LLPROGRESSBAR_H

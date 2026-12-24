@@ -27,7 +27,7 @@
 
 #include "kvpeople.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvavatarinfocache.h"
 #include "kvlang.h"
 #include "kvuidraw.h"
@@ -42,7 +42,7 @@
 #include "llfloaterpopout.h"
 #include "llfloaterreg.h"
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llgroupactions.h"
 #include "llgroupchatmute.h"
 #include "llgroupmgr.h"
@@ -88,12 +88,12 @@ namespace
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
     const kvtheme::Themed kBar(0.020f, 0.039f, 0.063f, 1.f);
     const kvtheme::Themed kGlass(0.039f, 0.067f, 0.110f, 1.f);
-    const LLColor4 kText(0.91f, 0.93f, 0.97f, 1.f);
-    const LLColor4 kDim(0.59f, 0.64f, 0.71f, 1.f);
-    const LLColor4 kMute(0.37f, 0.42f, 0.49f, 1.f);
-    const LLColor4 kGood(0.24f, 0.86f, 0.59f, 1.f);
-    const LLColor4 kWarn(1.f, 0.706f, 0.329f, 1.f);
-    const LLColor4 kBad(1.f, 0.42f, 0.506f, 1.f);
+    const LLColor4& kText = kvpalette::tone(kvpalette::T_TEXT);
+    const LLColor4& kDim = kvpalette::tone(kvpalette::T_DIM);
+    const LLColor4& kMute = kvpalette::tone(kvpalette::T_MUTE);
+    const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
+    const LLColor4& kWarn = kvpalette::tone(kvpalette::T_WARN);
+    const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
 
     constexpr S32 kPad = 8;
     constexpr F32 kMinRange = 8.f;
@@ -185,12 +185,12 @@ namespace
             }
             if (!ready())
             {
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 fillChamfer(r, 0, placeholder, mix(placeholder, LLColor4(0.f, 0.f, 0.f, 1.f), 0.5f));
                 return;
             }
             dx_draw_scaled_image(r.mLeft, r.mBottom, r.getWidth(), r.getHeight(), tex, LLColor4(1.f, 1.f, 1.f, 1.f), LLRectf(0.f, 1.f, 1.f, 0.f));
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         }
     };
 
@@ -313,7 +313,7 @@ private:
     void chip(const LLRect& r, const std::string& label, bool on, bool enabled);
     LLRect button(const LLRect& r, const std::string& label, bool main, bool enabled, S32 kind, S32 a, const std::string& text, bool in_list = true);
     LLColor4 tabTint() const { return fromRgb(kTabColors[mTab]); }
-    LLColor4 heading() const { return mix(tabTint(), LLColor4(1.f, 1.f, 1.f, 1.f), 0.45f); }
+    LLColor4 heading() const { return mix(tabTint(), kvpalette::veil(1.f), 0.45f); }
     void card(const LLRect& r, const LLColor4& tint);
     void switchRow(S32 x, S32 top, S32 w, const std::string& label, bool on, bool enabled, S32 a, const std::string& id, S32 icon = -1);
     void permIcon(S32 which, F32 cx, F32 cy, const LLColor4& color);
@@ -711,23 +711,29 @@ void KVPeopleView::listHit(const LLRect& r, S32 kind, S32 a, const std::string& 
 
 void KVPeopleView::chip(const LLRect& r, const std::string& label, bool on, bool enabled)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hover = enabled && over(r);
     const bool down = hover && lit(r);
-    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : LLColor4(1.f, 1.f, 1.f, 0.05f))), true);
-    dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, 0.16f)), false);
-    addText(mText, fitText(sm, label, r.getWidth() - 8), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hover, down, on, false))
+    {
+        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (on ? withAlpha(mA, 0.34f) : (hover ? withAlpha(mA, 0.22f) : kvpalette::veil(0.05f))), true);
+        dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (on || hover ? withAlpha(mA, 0.9f) : kvpalette::veil(0.16f)), false);
+    }
+    addText(mText, fitText(sm, label, r.getWidth() - 8), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? (on || hover ? kText : kDim) : kMute, DXFont::HCENTER, DXFont::VCENTER);
 }
 
 // an action button: idle faint, lit under the pointer, fully lit while pressed
 LLRect KVPeopleView::button(const LLRect& r, const std::string& label, bool main, bool enabled, S32 kind, S32 a, const std::string& text, bool in_list)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const bool hov = enabled && over(r);
     const bool down = hov && lit(r);
-    dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (hov ? withAlpha(mA, 0.28f) : LLColor4(1.f, 1.f, 1.f, 0.07f)), true);
-    dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (hov ? withAlpha(mA, 0.9f) : LLColor4(1.f, 1.f, 1.f, main ? 0.32f : 0.16f)), false);
-    addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    if (!kvui::plate(r, mA, enabled, hov, down, false, main))
+    {
+        dx_rect_2d(r, down ? withAlpha(mA, 0.8f) : (hov ? withAlpha(mA, 0.28f) : kvpalette::veil(0.07f)), true);
+        dx_rect_2d(r, down ? withAlpha(mA, 1.f) : (hov ? withAlpha(mA, 0.9f) : kvpalette::veil(main ? 0.32f : 0.16f)), false);
+    }
+    addText(mText, fitText(sm, label, r.getWidth() - 6), sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, enabled ? kText : kMute, DXFont::HCENTER, DXFont::VCENTER);
     if (enabled) { if (in_list) { listHit(r, kind, a, text); } else { addHit(r, kind, a, text); } }
     return r;
 }
@@ -735,15 +741,15 @@ LLRect KVPeopleView::button(const LLRect& r, const std::string& label, bool main
 // a section's backdrop: the colour of the tab it belongs to, with a faint highlight along the top edge, as on the Profile
 void KVPeopleView::card(const LLRect& r, const LLColor4& tint)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     fillChamfer(r, 6, mix(kGlass, tint, 0.09f), mix(kGlass, tint, 0.035f));
     outlineChamfer(r, 6, withAlpha(tint, 0.26f));
-    dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, LLColor4(1.f, 1.f, 1.f, 0.07f));
+    dx_line_2d(r.mLeft + 8, r.mTop - 1, r.mRight - 8, r.mTop - 1, kvpalette::veil(0.07f));
 }
 
 void KVPeopleView::switchRow(S32 x, S32 top, S32 w, const std::string& label, bool on, bool enabled, S32 a, const std::string& id, S32 icon)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 h = mLh + 14;
     const S32 mid = top - h / 2;
     S32 text_x = x + 6;
@@ -752,7 +758,7 @@ void KVPeopleView::switchRow(S32 x, S32 top, S32 w, const std::string& label, bo
         permIcon(icon, (F32)(x + 16), (F32)mid, on && enabled ? mA : withAlpha(kMute, 0.6f));
         text_x = x + 32;
     }
-    addText(mText, label, sm, text_x, mid, enabled ? kText : kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+    addText(mText, label, sm, text_x, mid, enabled ? kText : kMute, DXFont::LEFT, DXFont::VCENTER);
     drawSwitch(x + w - 6, mid, on && enabled, kGlass, enabled ? mA : kMute);
     if (enabled) { listHit(LLRect(x, top, x + w, top - h), H_SWITCH, a, id); }
 }
@@ -929,15 +935,15 @@ S32 KVPeopleView::tabCount(S32 tab, S32 friends_online)
 
 void KVPeopleView::drawTabs(S32 top, S32 h)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(0, top, mW, top - h), kBar, true);
     dx_line_2d(0, top - h, mW, top - h, withAlpha(mA, 0.25f));
 
     S32 online = 0;
     const S32 friends = friendCount(online);
     // the colour scheme chip, the same as in every other S24 window
-    const S32 theme = std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1);
+    const S32 theme = kvui::windowTheme(this);
     const std::string tl = std::string("DISP: ") + themeName(theme);
     const S32 tw = sm->getWidth(tl) + 18;
     const LLRect tr(mW - 6 - tw, top - (h - (mLh + 8)) / 2, mW - 6, top - (h - (mLh + 8)) / 2 - (mLh + 8));
@@ -973,14 +979,14 @@ void KVPeopleView::drawTabs(S32 top, S32 h)
         const bool sel = t == mTab;
         const bool hov = over(r);
         if (sel) { dx_rect_2d(r, withAlpha(col, 0.16f), true); dx_rect_2d(r, withAlpha(col, 0.5f), false); }
-        else if (hov) { dx_rect_2d(r, LLColor4(1.f, 1.f, 1.f, 0.06f), true); }
+        else if (hov) { dx_rect_2d(r, kvpalette::veil(0.06f), true); }
         tabIcon(t, r.mLeft + 17, (r.mTop + r.mBottom) / 2, sel || hov ? col : mix(col, kDim, 0.4f), sel);
         S32 tx = r.mLeft + 32;
         if (sel)
         {
-            addText(mText, kvtr(kTabName[t]), sm, tx, (r.mTop + r.mBottom) / 2, kText, LLFontDX::LEFT, LLFontDX::VCENTER);
+            addText(mText, kvtr(kTabName[t]), sm, tx, (r.mTop + r.mBottom) / 2, kText, DXFont::LEFT, DXFont::VCENTER);
             tx += sm->getWidth(kvtr(kTabName[t])) + 6;
-            if (counts[t] > 0) { addText(mText, t == T_FRIENDS ? llformat("%d/%d", online, friends) : llformat("%d", counts[t]), sm, tx, (r.mTop + r.mBottom) / 2, kMute, LLFontDX::LEFT, LLFontDX::VCENTER); }
+            if (counts[t] > 0) { addText(mText, t == T_FRIENDS ? llformat("%d/%d", online, friends) : llformat("%d", counts[t]), sm, tx, (r.mTop + r.mBottom) / 2, kMute, DXFont::LEFT, DXFont::VCENTER); }
         }
         addHit(r, H_TAB, t);
         x += widths[t] + gap;
@@ -995,8 +1001,8 @@ namespace
 // the View panel: every sort, the range, and what to show; returns its height
 S32 KVPeopleView::drawViewPanel(S32 top, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     static const SortChip kNearby[] = { { KVTR_NOOP("Distance"), SORT_DISTANCE }, { KVTR_NOOP("Recent speakers"), SORT_SPEAKERS }, { KVTR_NOOP("Recent arrival"), SORT_ARRIVAL }, { KVTR_NOOP("Name"), SORT_NAME }, { KVTR_NOOP("Age"), SORT_AGE } };
     static const SortChip kFriends[] = { { KVTR_NOOP("Status"), SORT_STATUS }, { KVTR_NOOP("Name"), SORT_NAME } };
     static const SortChip kRecent[] = { { KVTR_NOOP("Most recent"), SORT_RECENT }, { KVTR_NOOP("Name"), SORT_NAME } };
@@ -1043,13 +1049,13 @@ S32 KVPeopleView::drawViewPanel(S32 top, bool paint)
         if (paint)
         {
             const S32 midy = y - 7;
-            dx_rect_2d(LLRect(tr.mLeft, midy + 2, tr.mRight, midy - 2), LLColor4(1.f, 1.f, 1.f, 0.14f), true);
+            dx_rect_2d(LLRect(tr.mLeft, midy + 2, tr.mRight, midy - 2), kvpalette::veil(0.14f), true);
             const F32 t = sliderFromRange(range);
             const S32 hx = tr.mLeft + (S32)(t * (F32)tr.getWidth());
             dx_rect_2d(LLRect(tr.mLeft, midy + 2, hx, midy - 2), withAlpha(mA, 0.8f), true);
             fillCircle((F32)hx, (F32)midy, 7.f, mA, 20);
             fillCircle((F32)hx, (F32)midy, 3.f, kBg, 16);
-            addText(mText, label, sm, x0 + w, midy, kText, LLFontDX::RIGHT, LLFontDX::VCENTER);
+            addText(mText, label, sm, x0 + w, midy, kText, DXFont::RIGHT, DXFont::VCENTER);
             addHit(mRangeTrack, H_RANGE);
         }
         y -= 26;
@@ -1069,7 +1075,7 @@ S32 KVPeopleView::drawViewPanel(S32 top, bool paint)
             const S32 rh = mLh + 12;
             if (paint)
             {
-                addText(mText, t.first, sm, x0 + 4, y - rh / 2, kDim, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mText, t.first, sm, x0 + 4, y - rh / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
                 drawSwitch(x0 + w - 4, y - rh / 2, t.second.second, kGlass, mA);
                 addHit(LLRect(x0, y, x0 + w, y - rh), H_TOGGLE, t.second.first);
             }
@@ -1089,10 +1095,10 @@ S32 KVPeopleView::drawViewPanel(S32 top, bool paint)
 
 void KVPeopleView::drawFooter(S32 h, std::vector<Row>& rows)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(0, h, mW, 0), kBar, true);
-    dx_line_2d(0, h, mW, h, LLColor4(1.f, 1.f, 1.f, 0.1f));
+    dx_line_2d(0, h, mW, h, kvpalette::veil(0.1f));
     const S32 top = h - 7;
     const S32 bh = mLh + 10;
     S32 x = 8;
@@ -1133,19 +1139,19 @@ void KVPeopleView::drawFooter(S32 h, std::vector<Row>& rows)
         static LLCachedControl<S32> limit(gSavedSettings, "MuteListLimit");
         msg = kvtrf("[COUNT] of [LIMIT]", { { "[COUNT]", llformat("%d", (S32)rows.size()) }, { "[LIMIT]", llformat("%d", (S32)limit()) } });
     }
-    addText(mText, fitText(sm, msg, mW - x - 10), sm, mW - 10, top - bh / 2, col, LLFontDX::RIGHT, LLFontDX::VCENTER);
+    addText(mText, fitText(sm, msg, mW - x - 10), sm, mW - 10, top - bh / 2, col, DXFont::RIGHT, DXFont::VCENTER);
 }
 
 void KVPeopleView::drawToast()
 {
     if (LLTimer::getElapsedSeconds() >= mToastUntil || mToast.empty()) { return; }
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
     const S32 w = sm->getWidth(mToast) + 28;
     const LLRect r((mW - w) / 2, mLh + 10 + 46, (mW + w) / 2, mLh + 10 + 46 - (mLh + 14));
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(r, kBar, true);
     dx_rect_2d(r, withAlpha(kGood, 0.8f), false);
-    addText(mText, mToast, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, LLColor4(0.84f, 1.f, 0.95f, 1.f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+    addText(mText, mToast, sm, (r.mLeft + r.mRight) / 2, (r.mTop + r.mBottom) / 2, kvpalette::light() ? kText : LLColor4(0.84f, 1.f, 0.95f, 1.f), DXFont::HCENTER, DXFont::VCENTER);
     flushText(mText);
 }
 
@@ -1172,8 +1178,8 @@ void KVPeopleView::syncFilter(const LLRect& bar_rect, S32 view_w)
 // the row above the map: zoom, and what the map shows
 void KVPeopleView::drawMapControls(S32 top, S32 h)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     dx_rect_2d(LLRect(0, top, mW, top - h), mix(kBg, tabTint(), 0.06f), true);
     const S32 ch = mLh + 8;
     const S32 y = top - (h - ch) / 2;
@@ -1194,7 +1200,7 @@ void KVPeopleView::drawMapControls(S32 top, S32 h)
     place(kvtr("Parcel lines"), gSavedSettings.getBOOL("MiniMapShowPropertyLines"), 4, 0);
     if (mMapPixelsPerMeter > 0.f && gSavedSettings.getBOOL("MiniMapRangeRings"))
     {
-        addText(mText, kvtrf("rings every [RANGE] m", { { "[RANGE]", llformat("%d", (S32)LLNetMap::getRingStep(mMapPixelsPerMeter)) } }), sm, mW - 10, y - ch / 2, kMute, LLFontDX::RIGHT, LLFontDX::VCENTER);
+        addText(mText, kvtrf("rings every [RANGE] m", { { "[RANGE]", llformat("%d", (S32)LLNetMap::getRingStep(mMapPixelsPerMeter)) } }), sm, mW - 10, y - ch / 2, kMute, DXFont::RIGHT, DXFont::VCENTER);
     }
 }
 
@@ -1237,8 +1243,8 @@ void KVPeopleView::syncMap(bool show)
 // what opens under the picked row; with paint false it only measures
 S32 KVPeopleView::drawExpanded(const Row& row, S32 x, S32 top, S32 w, bool paint)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     const S32 pad = 10;
     const S32 bh = mLh + 10;
     const S32 inner = w - 2 * pad;
@@ -1273,7 +1279,7 @@ S32 KVPeopleView::drawExpanded(const Row& row, S32 x, S32 top, S32 w, bool paint
                 if (!right.empty()) { right = kvtrf("account [AGE] old", { { "[AGE]", right } }); }
                 const F64 here = LLDate::now().secondsSinceEpoch() - row.arrivedAt;
                 right += (right.empty() ? "" : "   ") + kvtrf("here [TIME]", { { "[TIME]", agoText(here) } });
-                addText(mText, fitText(sm, right, inner - 90), sm, x + w - pad - 2, y - 2, kDim, LLFontDX::RIGHT);
+                addText(mText, fitText(sm, right, inner - 90), sm, x + w - pad - 2, y - 2, kDim, DXFont::RIGHT);
             }
             y -= mLh + 8;
         }
@@ -1314,7 +1320,7 @@ S32 KVPeopleView::drawExpanded(const Row& row, S32 x, S32 top, S32 w, bool paint
             {
                 LLAvatarName an;
                 const std::string user = LLAvatarNameCache::get(row.id, &an) ? an.getUserName() : std::string();
-                addText(mText, fitText(sm, user, inner - 80), sm, x + pad + 2, y - mLh / 2 - 3, kMute, LLFontDX::LEFT, LLFontDX::VCENTER);
+                addText(mText, fitText(sm, user, inner - 80), sm, x + pad + 2, y - mLh / 2 - 3, kMute, DXFont::LEFT, DXFont::VCENTER);
                 const S32 cw = sm->getWidth(kvtr("copy key")) + 18;
                 const LLRect r(x + w - pad - cw, y, x + w - pad, y - (mLh + 8));
                 chip(r, kvtr("copy key"), false, true);
@@ -1406,14 +1412,14 @@ S32 KVPeopleView::drawExpanded(const Row& row, S32 x, S32 top, S32 w, bool paint
 
 void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
 {
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mList = area;
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     if (rows.empty())
     {
         const std::string& msg = mFilter.empty() ? (mTab == T_NEARBY ? kvtr("No one is near you.") : (mTab == T_FRIENDS ? kvtr("You have no friends yet.") : (mTab == T_GROUPS ? kvtr("You are not in any groups.") : (mTab == T_RECENT ? kvtr("No one yet.") : kvtr("Nobody is blocked."))))) : kvtr("Nothing matches the filter.");
-        addText(mText, fitText(sm, msg, mW - 16), sm, mW / 2, area.mTop - 40, kMute, LLFontDX::HCENTER, LLFontDX::VCENTER);
+        addText(mText, fitText(sm, msg, mW - 16), sm, mW / 2, area.mTop - 40, kMute, DXFont::HCENTER, DXFont::VCENTER);
         mContentH = 0;
         return;
     }
@@ -1507,7 +1513,7 @@ void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
             dx_rect_2d(head, withAlpha(tabTint(), 0.18f), true);
             dx_rect_2d(head, withAlpha(tabTint(), 0.6f), false);
         }
-        else if (hov) { dx_rect_2d(head, LLColor4(1.f, 1.f, 1.f, 0.06f), true); }
+        else if (hov) { dx_rect_2d(head, kvpalette::veil(0.06f), true); }
         listHit(head, H_ROW, 0, row.key);
 
         const S32 midy = (head.mTop + head.mBottom) / 2;
@@ -1535,10 +1541,10 @@ void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
                 img.set(row.group.mInsigniaID);
                 const LLRect ir(tx, midy + 15, tx + 30, midy - 15);
                 if (row.group.mInsigniaID.notNull()) { img.draw(ir, tintFor(row.title)); }
-                else { gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE); fillChamfer(ir, 0, tintFor(row.title), mix(tintFor(row.title), LLColor4(0.f, 0.f, 0.f, 1.f), 0.5f)); }
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-                dx_rect_2d(ir, LLColor4(1.f, 1.f, 1.f, 0.2f), false);
-                if (row.group.mInsigniaID.isNull()) { addText(mText, initials(row.title), bold, (ir.mLeft + ir.mRight) / 2, midy, LLColor4(1.f, 1.f, 1.f, 0.9f), LLFontDX::HCENTER, LLFontDX::VCENTER); }
+                else { gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE); fillChamfer(ir, 0, tintFor(row.title), mix(tintFor(row.title), LLColor4(0.f, 0.f, 0.f, 1.f), 0.5f)); }
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+                dx_rect_2d(ir, kvpalette::veil(0.2f), false);
+                if (row.group.mInsigniaID.isNull()) { addText(mText, initials(row.title), bold, (ir.mLeft + ir.mRight) / 2, midy, LLColor4(1.f, 1.f, 1.f, 0.9f), DXFont::HCENTER, DXFont::VCENTER); }
                 tx += 40;
             }
         }
@@ -1547,13 +1553,13 @@ void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
             const bool object = row.mute.mType == LLMute::OBJECT;
             const LLColor4 tint = object ? LLColor4(0.36f, 0.42f, 0.48f, 1.f) : tintFor(row.title);
             fillCircle((F32)tx + 14.f, (F32)midy, 14.f, tint, 24);
-            addText(mText, object ? "#" : initials(row.title), bold, tx + 14, midy, LLColor4(1.f, 1.f, 1.f, 0.9f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(mText, object ? "#" : initials(row.title), bold, tx + 14, midy, LLColor4(1.f, 1.f, 1.f, 0.9f), DXFont::HCENTER, DXFont::VCENTER);
             tx += 38;
         }
         else if (icons)
         {
             fillCircle((F32)tx + 14.f, (F32)midy, 14.f, tintFor(row.title), 24);
-            addText(mText, initials(row.title), bold, tx + 14, midy, LLColor4(1.f, 1.f, 1.f, 0.9f), LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(mText, initials(row.title), bold, tx + 14, midy, LLColor4(1.f, 1.f, 1.f, 0.9f), DXFont::HCENTER, DXFont::VCENTER);
             fillCircle((F32)tx + 23.f, (F32)midy - 9.f, 5.f, kBg, 16);
             fillCircle((F32)tx + 23.f, (F32)midy - 9.f, 3.5f, row.online ? kGood : kMute, 16);
             tx += 38;
@@ -1572,7 +1578,7 @@ void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
             const LLRect tr(rx - tw, midy + (mLh + 6) / 2, rx, midy - (mLh + 6) / 2);
             dx_rect_2d(tr, withAlpha(c, 0.10f), true);
             dx_rect_2d(tr, withAlpha(c, 0.55f), false);
-            addText(mText, label, sm, (tr.mLeft + tr.mRight) / 2, midy, c, LLFontDX::HCENTER, LLFontDX::VCENTER);
+            addText(mText, label, sm, (tr.mLeft + tr.mRight) / 2, midy, c, DXFont::HCENTER, DXFont::VCENTER);
             rx = tr.mLeft - 4;
         };
         if (row.kind == K_PERSON)
@@ -1648,14 +1654,14 @@ void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
             const S32 t = std::clamp((S32)row.mute.mType, 0, 4);
             sub = kvtr(kTypes[t]) + (row.sub.empty() ? std::string() : "  |  " + row.sub);
         }
-        addText(mText, fitText(bold, row.title, name_w), bold, tx, midy + (sub.empty() ? mBh / 2 : mBh - 2), row.nameReady ? kText : kMute, LLFontDX::LEFT, LLFontDX::TOP);
-        if (!sub.empty()) { addText(mText, fitText(sm, sub, name_w), sm, tx, midy - 1, kMute, LLFontDX::LEFT, LLFontDX::TOP); }
+        addText(mText, fitText(bold, row.title, name_w), bold, tx, midy + (sub.empty() ? mBh / 2 : mBh - 2), row.nameReady ? kText : kMute, DXFont::LEFT, DXFont::TOP);
+        if (!sub.empty()) { addText(mText, fitText(sm, sub, name_w), sm, tx, midy - 1, kMute, DXFont::LEFT, DXFont::TOP); }
 
         if (selected)
         {
             const S32 exp_h = it.h - mRowH - 2 - 6;
             const LLRect er(head.mLeft, head.mBottom, head.mRight, head.mBottom - exp_h);
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             fillChamfer(er, 4, mix(kGlass, tabTint(), 0.15f), mix(kGlass, tabTint(), 0.07f));
             outlineChamfer(er, 4, withAlpha(tabTint(), 0.42f));
             drawExpanded(row, head.mLeft, head.mBottom, width, true);
@@ -1673,8 +1679,8 @@ void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
         const F32 f = (F32)scroll / (F32)std::max(1, mContentH - area.getHeight());
         const S32 thumb_top = area.mTop - 2 - (S32)(f * (F32)travel);
         mTrack = LLRect(area.mRight - 8, area.mTop - 2, area.mRight - 1, area.mBottom + 2);
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-        dx_rect_2d(LLRect(area.mRight - 5, thumb_top, area.mRight - 2, thumb_top - thumb_h), withAlpha(mA, over(mTrack) || mDragScroll ? 0.8f : 0.45f), true);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+        kvui::scrollThumb(LLRect(area.mRight - 5, thumb_top, area.mRight - 2, thumb_top - thumb_h), mA, over(mTrack) || mDragScroll);
         addHit(mTrack, H_SCROLL);
     }
 }
@@ -1685,9 +1691,9 @@ void KVPeopleView::drawList(const LLRect& area, std::vector<Row>& rows)
 
 void KVPeopleView::draw()
 {
-    themeColors(std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), mA, mB);
-    LLFontDX* sm = LLFontDX::getFontSansSerifSmall();
-    LLFontDX* bold = LLFontDX::getFontSansSerifBold();
+    themeColors(kvui::windowTheme(this), mA, mB);
+    DXFont* sm = DXFont::getFontSansSerifSmall();
+    DXFont* bold = DXFont::getFontSansSerifBold();
     mLh = std::max(sm->getLineHeight(), 10);
     mBh = bold->getLineHeight();
     mRowH = mLh + mBh + 10;
@@ -1716,7 +1722,7 @@ void KVPeopleView::draw()
         if (gid.notNull() && mAskedGroups.insert(gid).second) { LLGroupMgr::getInstance()->sendGroupPropertiesRequest(gid); }
     }
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     softBackdrop(rect, kBg, mA, mB);
     LLLocalClipRect clip(rect);
 
@@ -1730,7 +1736,7 @@ void KVPeopleView::draw()
     // the filter bar
     S32 y = mH - tabs_h;
     const LLRect bar(0, y, mW, y - bar_h);
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     const S32 vw = sm->getWidth(kvtr("View")) + 34;
     const LLRect vr(mW - 8 - vw, y - 4, mW - 8, y - 4 - (mLh + 8));
     chip(vr, kvtr("View") + "  v", mViewOpen, true);
@@ -1780,7 +1786,7 @@ void KVPeopleView::activate(const Hit& h)
     case H_SORT: setSort(h.a); break;
     case H_TOGGLE: toggleSetting(h.a); break;
     case H_LOG: LLFloaterReg::toggleInstance("conversation"); break;
-    case H_THEME: gSavedSettings.setS32("KVPrefsTheme", (std::clamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1) + 1) % kThemeCount); break;
+    case H_THEME: kvui::nextWindowTheme(this); break;
     case H_RANGE:
     {
         mDragRange = true;

@@ -172,7 +172,7 @@ public:
     struct Params : public LLInitParam::Block<Params, LLView::Params> { Params() {} };
 
     void draw() override;
-    static LLColor4 accent();
+    static LLColor4 accent(const LLView* view);
 
 protected:
     friend class LLUICtrlFactory;

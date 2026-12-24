@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="avatarinfo" title="Profiel"><panel name="panel_profile_view"><tab_container name="panel_profile_tabs"><panel name="panel_profile_secondlife" label="BIO" /><panel name="panel_profile_web" label="FEED" /><panel name="panel_profile_picks" label="FAVORIETEN" /><panel name="panel_profile_firstlife" label="ECHT LEVEN" /><panel name="panel_profile_notes" label="MIJN NOTITIES" /><panel name="panel_profile_metadata" label="DATA" /></tab_container></panel></floater>

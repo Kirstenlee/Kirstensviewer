@@ -240,6 +240,7 @@ typedef unsigned int OPJ_BITFIELD;
 
 #include "pi.h"
 #include "tgt.h"
+#include "sl_gpu_capture.h" /* S24 : GPU capture table (opt-in) */
 #include "tcd.h"
 #include "t1.h"
 #include "dwt.h"

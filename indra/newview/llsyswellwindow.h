@@ -30,7 +30,6 @@
 #include "llimview.h"
 #include "llnotifications.h"
 #include "llscreenchannel.h"
-#include "llsyswellitem.h"
 #include "lltransientdockablefloater.h"
 #include "llinitdestroyclass.h"
 

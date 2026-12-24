@@ -45,7 +45,7 @@
      top_pad="5"
      width="350"
  use_bg_color="true"
- bg_color="0.05 0.075 0.12 1"
+ bg_color="UiFieldBg"
  text_color="0.91 0.93 0.97 1"
  cursor_color="0.91 0.93 0.97 1">
         Type ID here

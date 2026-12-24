@@ -462,11 +462,7 @@ void LLSingletonBase::logwarns(const string_params& args)
     LL_WARNS("LLSingleton") << args << LL_ENDL;
 }
 
-//static
-void LLSingletonBase::loginfos(const string_params& args)
-{
-    LL_INFOS("LLSingleton") << args << LL_ENDL;
-}
+// [S24] loginfos() removed: it only fed LL_INFOS, which is compiled out.
 
 //static
 void LLSingletonBase::logdebugs(const string_params& args)

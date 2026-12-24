@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_group_notify"><button name="btn_ok" label="OK" /><text name="attachment" value="Bijlage" /><panel name="header"><text name="title" value="Naam afzender / groepsnaam" /></panel><text_editor name="message" value="bericht" /></panel>

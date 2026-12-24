@@ -48,7 +48,6 @@
 #include "lluuid.h"
 #include "llviewerobject.h"
 #include "llviewerobjectlist.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "v3math.h"
 #include "v4color.h"

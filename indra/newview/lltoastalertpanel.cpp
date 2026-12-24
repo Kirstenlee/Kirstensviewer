@@ -31,7 +31,8 @@
 #include "llboost.h"
 
 #include "lltoastalertpanel.h"
-#include "llfontdx.h"
+#include "kvbuttonpaint.h"
+#include "DXFont.h"
 #include "lltextbox.h"
 #include "llbutton.h"
 #include "llcheckboxctrl.h"
@@ -47,7 +48,7 @@
 #include "llviewercontrol.h" // for gSavedSettings
 #include "llweb.h"
 
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 #include "kvuidraw.h"
 
 #include <boost/algorithm/string.hpp>
@@ -70,9 +71,9 @@ static const S32 ICON_GAP = 12;
 static const S32 FRAME_RADIUS = 8;
 static const S32 PLATE_RADIUS = 6;
 static const S32 BTN_RADIUS = 4;
-static const LLColor4 kAlertBase(0.020f, 0.027f, 0.039f, 1.f);
-static const LLColor4 kAlertText(0.91f, 0.93f, 0.97f, 1.f);
-static const LLColor4 kAlertMute(0.37f, 0.42f, 0.49f, 1.f);
+static const kvtheme::Themed kAlertBase(0.020f, 0.027f, 0.039f, 1.f);
+static const LLColor4& kAlertText = kvpalette::tone(kvpalette::T_TEXT);
+static const LLColor4& kAlertMute = kvpalette::tone(kvpalette::T_MUTE);
 
 // the corner points of a rounded rectangle, counter-clockwise from the bottom left
 static void alertRoundedPoints(const LLRect& r, S32 radius, std::vector<LLVector2>& pts, F32 inset = 0.f)
@@ -106,7 +107,7 @@ static void alertRoundedFill(const LLRect& r, S32 radius, const LLColor4& top, c
     auto colour = [&](F32 y) { return kvui::mix(bottom, top, std::clamp(((y - (F32)r.mBottom) / h), 0.f, 1.f)); };
     const F32 cy = ((F32)r.mTop + (F32)r.mBottom) * 0.5f;
     const F32 cx = ((F32)r.mLeft + (F32)r.mRight) * 0.5f;
-    gDX.begin(LLRender::TRIANGLES);
+    gDX.begin(DXRender::TRIANGLES);
     for (size_t i = 0; i < pts.size(); ++i)
     {
         const LLVector2& p0 = pts[i];
@@ -125,7 +126,7 @@ static void alertRoundedOutline(const LLRect& r, S32 radius, const LLColor4& col
 {
     std::vector<LLVector2> pts;
     alertRoundedPoints(r, radius, pts, 0.5f);
-    gDX.begin(LLRender::LINE_STRIP);
+    gDX.begin(DXRender::LINE_STRIP);
     gDX.color4fv(colour.mV);
     for (size_t i = 0; i <= pts.size(); ++i)
     {
@@ -164,7 +165,7 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
         current_selection = current_selection->getParent();
     }
 
-    const LLFontDX* font = LLFontDX::getFontSansSerif();
+    const DXFont* font = DXFont::getFontSansSerif();
     const S32 LINE_HEIGHT = font->getLineHeight();
     const S32 EDITOR_HEIGHT = 20;
 
@@ -199,6 +200,7 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
             supplied_options.push_back(std::make_pair((*it)["name"].asString(), (*it)["text"].asString()));
 
             ButtonData data;
+            data.mRole = (*it)["role"].asString();
             if (option_index == mNotification->getURLOption())
             {
                 data.mURL = mNotification->getURL();
@@ -251,7 +253,7 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
     S32 sp = font->getWidth(std::string("OO"));
     S32 btn_total_width = 0;
     S32 default_size_btns = 0;
-    const LLFontDX* button_font = LLFontDX::getFontSansSerifSmallBold();
+    const DXFont* button_font = DXFont::getFontSansSerifSmallBold();
     for (size_t i = 0; i < num_options; i++)
     {
         S32 w = S32(button_font->getWidth( alertButtonText(options[i].second) ) + 0.99f) + sp + 2 * LLBUTTON_H_PAD;
@@ -438,7 +440,7 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
         bp.name(options[i].first);
         bp.rect(button_rect.setOriginAndSize( button_left, VPAD, (mButtonData[i].mWidth == 0) ? button_width : mButtonData[i].mWidth, BTN_HEIGHT ));
         bp.label(alertButtonText(options[i].second));
-        bp.font(LLFontDX::getFontSansSerifSmallBold());
+        bp.font(DXFont::getFontSansSerifSmallBold());
         bp.follows.flags(FOLLOWS_BOTTOM);
         bp.is_toggle(false);
         bp.use_ellipses(false);
@@ -458,6 +460,7 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
         {
 
             btn->setClickedCallback(boost::bind(&LLToastAlertPanel::onButtonPressed, this, _2, i));
+            btn->setRole(mButtonData[i].mRole);
 
             mButtonData[i].mButton = btn;
 
@@ -642,9 +645,9 @@ void LLToastAlertPanel::drawS24Check()
     }
     else
     {
-        themeColors(llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
+        themeColors(kvui::windowTheme(this), a, b);
     }
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     const LLRect cr = mCheck->getRect();
     const S32 line = mCheck->getFont()->getLineHeight();
     const S32 size = 16;
@@ -665,7 +668,7 @@ void LLToastAlertPanel::drawS24Check()
     // tick when on
     alertRoundedFill(box, 3, kvtheme::themed(LLColor4(0.03f, 0.05f, 0.08f, 1.f)), kvtheme::themed(LLColor4(0.03f, 0.05f, 0.08f, 1.f)));
     const LLColor4 edge = on ? a : kAlertText;
-    alertRoundedFill(box, 3, on ? withAlpha(a, 0.80f) : LLColor4(1.f, 1.f, 1.f, 0.16f), on ? withAlpha(a, 0.60f) : LLColor4(1.f, 1.f, 1.f, 0.08f));
+    alertRoundedFill(box, 3, on ? withAlpha(a, 0.80f) : kvpalette::veil(0.16f), on ? withAlpha(a, 0.60f) : kvpalette::veil(0.08f));
     alertRoundedOutline(box, 3, withAlpha(edge, 1.f));
     if (on)
     {
@@ -692,12 +695,12 @@ void LLToastAlertPanel::drawS24Frame()
     }
     else
     {
-        themeColors(llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kThemeCount - 1), a, b);
+        themeColors(kvui::windowTheme(this), a, b);
     }
 
     // rounded corners all round, like the dialog frames around it
     const LLRect rect = LLToastPanel::getLocalRect();
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     // glass: the ink is see-through, so the viewer shows faintly behind, like the tabs and cards of the other windows
     alertRoundedFill(rect, FRAME_RADIUS, withAlpha(mix(kAlertBase, a, 0.10f), 0.80f), withAlpha(mix(kAlertBase, b, 0.08f), 0.86f));
     // one outline, one pixel wide all the way round (no second line along the top)
@@ -708,15 +711,15 @@ void LLToastAlertPanel::drawS24Frame()
     const LLRect plate(HPAD, plate_top, HPAD + ICON_SIZE, plate_top - ICON_SIZE);
     alertRoundedFill(plate, PLATE_RADIUS, withAlpha(a, 0.24f), withAlpha(a, 0.10f));
     alertRoundedOutline(plate, PLATE_RADIUS, withAlpha(a, 0.70f));
-    LLFontDX::getFontSansSerifBig()->renderUTF8(mGlyph, 0, (plate.mLeft + plate.mRight) / 2, (plate.mTop + plate.mBottom) / 2 - 1,
-        a, LLFontDX::HCENTER, LLFontDX::VCENTER);
+    DXFont::getFontSansSerifBig()->renderUTF8(mGlyph, 0, (plate.mLeft + plate.mRight) / 2, (plate.mTop + plate.mBottom) / 2 - 1,
+        a, DXFont::HCENTER, DXFont::VCENTER);
 
     // the buttons: a plate under each with a clear edge, brighter for the default one, the one the pointer is on and a
     // pressed one
     S32 mx = -1, my = -1;
     LLUI::getInstance()->getMousePositionLocal(this, &mx, &my);
     // the glyph above was text, which leaves the font picture bound: plain shapes need it cleared or they do not show
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     for (const ButtonData& data : mButtonData)
     {
         LLButton* btn = data.mButton;
@@ -726,6 +729,20 @@ void LLToastAlertPanel::drawS24Frame()
         const bool hover = enabled && r.pointInRect(mx, my);
         const bool down = hover && btn->hasMouseCapture();
         const bool is_default = enabled && btn->hasFocus();
+        // [S24] under a drawn style the plate comes from the button painter, with the dialog's accent and the role
+        if (kvbutton::style() != kvbutton::STYLE_CLASSIC)
+        {
+            kvbutton::State state;
+            state.enabled = enabled;
+            state.hover = hover;
+            state.pressed = down;
+            state.primary = is_default;
+            state.accent = a;
+            state.role = data.mRole == "danger" ? kvbutton::ROLE_DANGER
+                : data.mRole == "caution" ? kvbutton::ROLE_CAUTION : kvbutton::ROLE_NORMAL;
+            kvbutton::paint(r, kvbutton::style(), state);
+            continue;
+        }
         // a glass plate in the DISP colour, like the chips of the other windows: clear tint, stronger when it is the default,
         // under the pointer or pressed
         const F32 fill = down ? 0.55f : (hover ? 0.30f : (is_default ? 0.24f : 0.12f));

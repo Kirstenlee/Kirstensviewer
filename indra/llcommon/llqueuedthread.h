@@ -27,6 +27,7 @@
 #ifndef LL_LLQUEUEDTHREAD_H
 #define LL_LLQUEUEDTHREAD_H
 
+#include <atomic>
 #include <queue>
 #include <string>
 #include <map>
@@ -145,7 +146,6 @@ public:
 
 	void waitOnPending();
 	void waitOnPending(F32 max_time_sec);
-	void printQueueStats();
 
 	virtual size_t getPending();
     bool getThreaded() { return mThreaded; }
@@ -163,6 +163,7 @@ protected:
     bool mThreaded;  // if false, run on main thread and do updates during update()
     bool mStarted;  // required when mThreaded is false to call startThread() from update()
 	LLAtomicBool mIdleThread; // request queue is empty (or we are quitting) and the thread is idle
+	std::atomic<bool> mUpdateQueued{ false }; // [S24] a threadedUpdate() call is waiting in the queue
 	
 	//typedef std::set<QueuedRequest*, queued_request_less> request_queue_t;
 	//request_queue_t mRequestQueue;

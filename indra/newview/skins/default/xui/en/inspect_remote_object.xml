@@ -23,7 +23,7 @@
    height="30"
    left="8"
    name="object_name"
-   text_color="White"
+   text_color="UiTextBright"
    top="5"
    use_ellipses="true"
    word_wrap="true"

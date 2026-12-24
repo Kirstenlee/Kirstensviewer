@@ -137,7 +137,6 @@
 // S24: Vivox removed
 #include "llworld.h"
 #include "llworldmap.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewerjoystick.h"
 #include "llfloatercamera.h"
@@ -176,8 +175,6 @@ void handle_test_load_url();
 //
 // Evil hackish imported globals
 
-extern bool gDebugClicks;
-extern bool gDebugWindowProc;
 extern bool gShaderProfileFrame;
 
 //
@@ -325,9 +322,6 @@ void request_friendship(const LLUUID& agent_id);
 void handle_selected_texture_info();
 void handle_selected_material_info();
 
-void handle_dump_followcam();
-void handle_viewer_enable_message_log();
-void handle_viewer_disable_message_log();
 
 bool enable_buy_land();
 
@@ -336,11 +330,10 @@ bool enable_buy_land();
 void handle_test_male();
 void handle_test_female();
 void handle_dump_attachments();
-void handle_dump_avatar_local_textures();
 void handle_debug_avatar_textures();
 void handle_grab_baked_texture(EBakedTextureIndex baked_tex_index);
 bool enable_grab_baked_texture(EBakedTextureIndex baked_tex_index);
-void handle_dump_region_object_cache();
+// [S24] Dump Region Object Cache and Dump Local Textures menu items removed: they printed nothing.
 void handle_reset_interest_lists();
 
 bool enable_save_into_task_inventory();
@@ -503,6 +496,97 @@ void check_merchant_status(bool force)
        gSLMMenuUpdater->checkMerchantStatus(force);
 }
 
+// [S24] ring layouts for the world right-click menus: eight fixed places each, by menu item name
+namespace
+{
+    std::string kv_metres(const LLViewerObject* object)
+    {
+        if (!object) { return std::string(); }
+        const F64 range = (object->getPositionGlobal() - gAgent.getPositionGlobal()).length();
+        return llformat("%.1f m", range);
+    }
+
+    void kv_object_title(std::string& title, std::string& sub)
+    {
+        LLSelectNode* node = LLSelectMgr::getInstance()->getSelection()->getFirstRootNode();
+        title = node && !node->mName.empty() ? node->mName : std::string("Object");
+        sub = node ? kv_metres(node->getObject()) : std::string();
+    }
+
+    void kv_avatar_title(std::string& title, std::string& sub)
+    {
+        LLVOAvatar* avatar = find_avatar_from_object(LLToolPie::getInstance()->getPick().mObjectID);
+        title = "Resident";
+        LLAvatarName av_name;
+        if (avatar && LLAvatarNameCache::get(avatar->getID(), &av_name)) { title = av_name.getDisplayName(); }
+        sub = kv_metres(avatar);
+    }
+
+    void kv_land_title(std::string& title, std::string& sub)
+    {
+        LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentOrSelectedParcel();
+        title = parcel && !parcel->getName().empty() ? parcel->getName() : std::string("Land");
+        sub = "parcel";
+    }
+
+    void kv_self_title(std::string& title, std::string& sub) { title = "You"; sub.clear(); }
+    void kv_particle_title(std::string& title, std::string& sub) { title = "Particles"; sub.clear(); }
+
+    void kv_init_radial_menus()
+    {
+        gMenuObject->setRadial({ {
+            { "Touch", "Object Touch" },
+            { "Sit", "Object Sit|Object Stand Up" },
+            { "Edit", "Edit...|EditGLTFMaterial|Build" },
+            { "Buy", "Pay...|Buy...|Open" },
+            { "Inspect", "Object Inspect|Zoom In|show_in_linksets|show_in_characters" },
+            { "Take", "Pie Object Take|Take Copy|Take combined|Take Copy combined|Take Separate|Take Copy Separate" },
+            { "Wear", "*Put On" },
+            { "Manage", "Delete|*Remove" } }, kv_object_title });
+
+        const std::vector<kvradial::Slot> other = {
+            { "Profile", "Profile..." },
+            { "IM", "Send IM...|Call" },
+            { "Friend", "Add Friend|Invite..." },
+            { "Pay", "Pay..." },
+            { "View", "Zoom In|Object Inspect|Render Avatar|Request Appearance" },
+            { "Safety", "Avatar Mute|abuse|Freeze...|Eject...|Mute Particle" },
+            { "Skeleton", "Reset Skeleton|Reset Skeleton And Animations" },
+            { "More", "Debug...|Dump XML" } };
+        gMenuAvatarOther->setRadial({ other, kv_avatar_title });
+        gMenuAttachmentOther->setRadial({ other, kv_avatar_title });
+
+        gMenuAvatarSelf->setRadial({ {
+            { "Profile", "show_avatar_profile" },
+            { "Outfit", "NowWearing|Chenge Outfit|Edit Outfit" },
+            { "Shape", "Edit Shape|Hover Height" },
+            { "Take off", "*Take Off >" },
+            { "Move", "Sit stand|Fly land" },
+            { "Stop anims", "Stop Animating My Avatar" },
+            { "Skeleton", "Reset Skeleton|Reset Skeleton And Animations" },
+            { "More", "Debug...|Dump XML|Mute Particle" } }, kv_self_title });
+
+        gMenuAttachmentSelf->setRadial({ {
+            { "Touch", "Attachment Object Touch" },
+            { "Edit", "Edit...|EditGLTFMaterial" },
+            { "Detach", "Detach|Drop" },
+            { "Outfit", "NowWearing|Change Outfit|Edit Outfit|Edit Shape|Hover Height" },
+            { "Take off", "*Take Off >" },
+            { "Move", "Sit stand|Fly land|Stop Animating My Avatar" },
+            { "Inventory", "Show original|Add to favorites|Remove from favorites" },
+            { "More", "Reset Skeleton|Reset Skeleton And Animations|Debug...|Dump XML|Mute Particle" } }, kv_self_title });
+
+        gMenuLand->setRadial({ {
+            { "About", "Place Information..." },
+            { "Sit", "Sit Here" },
+            { "Build", "Create|Edit Terrain" },
+            { "Buy", "Land Buy|Land Buy Pass" },
+            { "More", "Mute Particle" } }, kv_land_title });
+
+        gMenuMuteParticle->setRadial({ { { "Block", "Mute Particle" } }, kv_particle_title });
+    }
+}
+
 void init_menus()
 {
 
@@ -556,6 +640,8 @@ void init_menus()
     gMenuMuteParticle = LLUICtrlFactory::createFromFile<LLContextMenu>(
         "menu_mute_particle.xml", gMenuHolder, registry);
 
+    kv_init_radial_menus();
+
     ///
     /// set up the colors
     ///
@@ -572,15 +658,7 @@ void init_menus()
     LLUIColor color = LLUIColorTable::instance().getColor( "MenuPopupBgColor" );
     gPopupMenuView->setBackgroundColor( color );
 
-    // If we are not in production, use a different color to make it apparent.
-    if (LLGridManager::getInstance()->isInProductionGrid())
-    {
-        color = LLUIColorTable::instance().getColor( "MenuBarBgColor" );
-    }
-    else
-    {
-        color = LLUIColorTable::instance().getColor( "MenuBarBgColor" );
-    }
+    color = LLUIColorTable::instance().getColor( "MenuBarBgColor" );
 
     LLView* menu_stack = gViewerWindow->getMainView()->findChildView("menu_stack");
     if (!menu_stack)
@@ -614,9 +692,6 @@ void init_menus()
     gMenuBarView->setBackgroundColor( color );
 
     menu_bar_holder->addChild(gMenuBarView);
-
-    gViewerWindow->setMenuBackgroundColor(false,
-        LLGridManager::getInstance()->isInProductionGrid());
 
     // *TODO:Also fix cost in llfolderview.cpp for Inventory menus
     const std::string sound_upload_cost_str = std::to_string(LLAgentBenefitsMgr::current().getSoundUploadCost());
@@ -1137,14 +1212,7 @@ class LLAdvancedCheckWireframe : public view_listener_t
 // DUMP SCRIPTED CAMERA //
 //////////////////////////
 
-class LLAdvancedDumpScriptedCamera : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        handle_dump_followcam();
-        return true;
-}
-};
+// [S24] LLAdvancedDumpScriptedCamera() removed: it only fed LL_INFOS, which is compiled out.
 
 
 
@@ -1153,14 +1221,6 @@ class LLAdvancedDumpScriptedCamera : public view_listener_t
 //////////////////////////////
 
 
-class LLAdvancedDumpRegionObjectCache : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        handle_dump_region_object_cache();
-        return true;
-    }
-};
 
 class LLAdvancedToggleInterestList360Mode : public view_listener_t
 {
@@ -1356,23 +1416,8 @@ class LLAdvancedPrintAgentInfo : public view_listener_t
 //////////////////
 
 
-class LLAdvancedToggleDebugClicks : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        gDebugClicks = !(gDebugClicks);
-        return true;
-    }
-};
+// [S24] Debug Clicks menu toggle removed: it had no visible effect.
 
-class LLAdvancedCheckDebugClicks : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        bool new_value = gDebugClicks;
-        return new_value;
-    }
-};
 
 
 
@@ -1480,23 +1525,8 @@ class LLAdvancedCheckXUINameTooltips : public view_listener_t
 ////////////////////////
 
 
-class LLAdvancedToggleDebugMouseEvents : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        LLView::sDebugMouseHandling = !(LLView::sDebugMouseHandling);
-        return true;
-    }
-};
+// [S24] Debug MouseEvents menu toggle removed: it had no visible effect.
 
-class LLAdvancedCheckDebugMouseEvents : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        bool new_value = LLView::sDebugMouseHandling;
-        return new_value;
-    }
-};
 
 
 
@@ -1505,23 +1535,8 @@ class LLAdvancedCheckDebugMouseEvents : public view_listener_t
 ////////////////
 
 
-class LLAdvancedToggleDebugKeys : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        LLView::sDebugKeys = !(LLView::sDebugKeys);
-        return true;
-    }
-};
+// [S24] Debug Keys menu toggle removed: it had no visible effect.
 
-class LLAdvancedCheckDebugKeys : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        bool new_value = LLView::sDebugKeys;
-        return new_value;
-    }
-};
 
 
 
@@ -1530,23 +1545,8 @@ class LLAdvancedCheckDebugKeys : public view_listener_t
 ///////////////////////
 
 
-class LLAdvancedToggleDebugWindowProc : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        gDebugWindowProc = !(gDebugWindowProc);
-        return true;
-    }
-};
+// [S24] Debug WindowProc menu toggle removed: it had no visible effect.
 
-class LLAdvancedCheckDebugWindowProc : public view_listener_t
-    {
-    bool handleEvent(const LLSD& userdata)
-    {
-        bool new_value = gDebugWindowProc;
-        return new_value;
-    }
-};
 
 // ------------------------------XUI MENU ---------------------------
 
@@ -2041,41 +2041,15 @@ class LLAdvancedDebugAvatarTextures : public view_listener_t
 ////////////////////////////////
 
 
-class LLAdvancedDumpAvatarLocalTextures : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-#ifndef LL_RELEASE_FOR_DOWNLOAD
-        handle_dump_avatar_local_textures();
-#endif
-        return true;
-    }
-};
 
 #endif
 
 /////////////////
-// MESSAGE LOG //
+// [S24] Enable/Disable Message Log menu items removed.
 /////////////////
 
 
-class LLAdvancedEnableMessageLog : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        handle_viewer_enable_message_log();
-        return true;
-    }
-};
 
-class LLAdvancedDisableMessageLog : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        handle_viewer_disable_message_log();
-        return true;
-    }
-};
 
 /////////////////
 // DROP PACKET //
@@ -2128,7 +2102,7 @@ class LLAdvancedPurgeShaderCache : public view_listener_t
     bool handleEvent(const LLSD& userdata)
     {
         LLViewerShaderMgr::instance()->clearShaderCache();
-        LLShaderMgr::instance()->clearRawShaderFileCache();
+        DXShaderLibrary::instance()->clearRawShaderFileCache();
         LLViewerShaderMgr::instance()->setShaders();
         return true;
     }
@@ -4066,14 +4040,6 @@ void handle_dump_capabilities_info()
     }
 }
 
-void handle_dump_region_object_cache()
-{
-    LLViewerRegion* regionp = gAgent.getRegion();
-    if (regionp)
-    {
-        regionp->dumpCache();
-    }
-}
 
 void handle_reset_interest_lists()
 {
@@ -4223,12 +4189,6 @@ void set_god_level(U8 god_level)
 
     // inventory in items may change in god mode
     gObjectList.dirtyAllObjectInventory();
-
-        if(gViewerWindow)
-        {
-            gViewerWindow->setMenuBackgroundColor(god_level > GOD_NOT,
-            LLGridManager::getInstance()->isInProductionGrid());
-        }
 
         LLSD args;
     if(god_level > GOD_NOT)
@@ -6895,20 +6855,9 @@ void dump_inventory()
 }
 
 
-void handle_dump_followcam()
-{
-    LLFollowCamMgr::getInstance()->dump();
-}
+// [S24] handle_dump_followcam() removed: it only fed LL_INFOS, which is compiled out.
 
-void handle_viewer_enable_message_log()
-{
-    gMessageSystem->startLogging();
-}
 
-void handle_viewer_disable_message_log()
-{
-    gMessageSystem->stopLogging();
-}
 
 void handle_customize_avatar()
 {
@@ -8262,8 +8211,6 @@ class LLAdvancedClickHDRIPreview: public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
     {
-        // open personal lighting floater when previewing an HDRI (keeps HDRI from implicitly unloading when opening build tools)
-        LLFloaterReg::showInstance("env_adjust_snapshot");
         hdri_preview();
         return true;
     }
@@ -8737,21 +8684,17 @@ void reload_vertex_shader()
     // Wired to the same setShaders() call other graphics-settings-change listeners use.
     // clearRawShaderFileCache() forces loadShaderFile() to genuinely re-read every .hlsl file from
     // disk this one time (settings-triggered reloads deliberately skip this - see its own comment,
-    // llshadermgr.h), and DXShader's disk bytecode cache is keyed on the resolved HLSL text's own
+    // DXShaderLibrary.h), and DXShader's disk bytecode cache is keyed on the resolved HLSL text's own
     // content hash (see DXShader::isCacheEligible()), so this naturally recompiles anything edited
     // while anything unchanged still hits its cache entry. Rebuilds every shader (vertex+pixel
     // together, always paired under DX_RENDER), not just "vertex" ones - see the menu label
     // ("Rebuild Shaders", was "Reload Vertex Shader" - a GL-era name from when vertex/fragment
     // objects really could be reloaded independently).
     LL_WARNS("ShaderLoading") << "S24: Rebuild Shaders - reloading all shaders" << LL_ENDL;
-    LLShaderMgr::instance()->clearRawShaderFileCache();
+    DXShaderLibrary::instance()->clearRawShaderFileCache();
     LLViewerShaderMgr::instance()->setShaders();
 }
 
-void handle_dump_avatar_local_textures()
-{
-    gAgentAvatarp->dumpLocalTextures();
-}
 
 void handle_dump_timers()
 {
@@ -8822,7 +8765,6 @@ void handle_grab_baked_texture(EBakedTextureIndex baked_tex_index)
 
             active_panel->setSelection(item_id, TAKE_FOCUS_NO);
             active_panel->openSelected();
-            //LLFloaterInventory::dumpSelectionInformation((void*)view);
             // restore keyboard focus
             gFocusMgr.setKeyboardFocus(focus_ctrl);
         }
@@ -9468,7 +9410,7 @@ class LLWorldEnvSettings : public view_listener_t
     void defocusEnvFloaters()
     {
         //currently there is only one instance of each floater
-        std::vector<std::string> env_floaters_names = { "env_edit_extdaycycle", "env_fixed_environmentent_water", "env_fixed_environmentent_sky" };
+        std::vector<std::string> env_floaters_names = { "kv_environment" };
         for (std::vector<std::string>::const_iterator it = env_floaters_names.begin(); it != env_floaters_names.end(); ++it)
         {
             LLFloater* env_floater = LLFloaterReg::findTypedInstance<LLFloater>(*it);
@@ -9539,13 +9481,9 @@ class LLWorldEnvSettings : public view_listener_t
         else
                 LLEnvironment::instance().pauseCloudScroll();
         }
-        else if (event_name == "adjust_tool")
+        else if (event_name == "kv_environment")
         {
-            LLFloaterReg::showInstance("env_adjust_snapshot");
-        }
-        else if (event_name == "my_environs")
-        {
-            LLFloaterReg::showInstance("my_environments");
+            LLFloaterReg::showInstance("kv_environment");
         }
 
         return true;
@@ -9603,54 +9541,6 @@ class LLWorldEnableEnvSettings : public view_listener_t
             LL_WARNS() << "Unknown time-of-day item:  " << event_name << LL_ENDL;
         }
         return result;
-    }
-};
-
-class LLWorldEnvPreset : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-        std::string item = userdata.asString();
-
-        if (item == "new_water")
-        {
-            LLFloaterReg::showInstance("env_fixed_environmentent_water", "new");
-        }
-        else if (item == "edit_water")
-        {
-            LLFloaterReg::showInstance("env_fixed_environmentent_water", "edit");
-        }
-        else if (item == "new_sky")
-        {
-            LLFloaterReg::showInstance("env_fixed_environmentent_sky", "new");
-        }
-        else if (item == "edit_sky")
-        {
-            LLFloaterReg::showInstance("env_fixed_environmentent_sky", "edit");
-        }
-        else if (item == "new_day_cycle")
-        {
-            LLFloaterReg::showInstance("env_edit_extdaycycle", LLSDMap("edit_context", "inventory"));
-        }
-        else if (item == "edit_day_cycle")
-        {
-            LLFloaterReg::showInstance("env_edit_extdaycycle", LLSDMap("edit_context", "inventory"));
-        }
-        else
-        {
-            LL_WARNS() << "Unknown item selected" << LL_ENDL;
-        }
-
-        return true;
-    }
-};
-
-class LLWorldEnableEnvPreset : public view_listener_t
-{
-    bool handleEvent(const LLSD& userdata)
-    {
-
-        return false;
     }
 };
 
@@ -9945,8 +9835,6 @@ void initialize_menus()
 
     view_listener_t::addMenu(new LLWorldEnvSettings(), "World.EnvSettings");
     view_listener_t::addMenu(new LLWorldEnableEnvSettings(), "World.EnableEnvSettings");
-    view_listener_t::addMenu(new LLWorldEnvPreset(), "World.EnvPreset");
-    view_listener_t::addMenu(new LLWorldEnableEnvPreset(), "World.EnableEnvPreset");
     view_listener_t::addMenu(new LLWorldCheckBanLines() , "World.CheckBanLines");
     view_listener_t::addMenu(new LLWorldShowBanLines() , "World.ShowBanLines");
     commit.add("World.ToggleMasterAudio", boost::bind(&toggle_master_audio));
@@ -10049,8 +9937,6 @@ void initialize_menus()
     #endif
 
     // Advanced > World
-    view_listener_t::addMenu(new LLAdvancedDumpScriptedCamera(), "Advanced.DumpScriptedCamera");
-    view_listener_t::addMenu(new LLAdvancedDumpRegionObjectCache(), "Advanced.DumpRegionObjectCache");
     view_listener_t::addMenu(new LLAdvancedToggleStatsRecorder(), "Advanced.ToggleStatsRecorder");
     view_listener_t::addMenu(new LLAdvancedCheckStatsRecorder(), "Advanced.CheckStatsRecorder");
     view_listener_t::addMenu(new LLAdvancedToggleInterestList360Mode(), "Advanced.ToggleInterestList360Mode");
@@ -10074,8 +9960,6 @@ void initialize_menus()
     commit.add("Advanced.DumpFocusHolder", boost::bind(&handle_dump_focus) );
     view_listener_t::addMenu(new LLAdvancedPrintSelectedObjectInfo(), "Advanced.PrintSelectedObjectInfo");
     view_listener_t::addMenu(new LLAdvancedPrintAgentInfo(), "Advanced.PrintAgentInfo");
-    view_listener_t::addMenu(new LLAdvancedToggleDebugClicks(), "Advanced.ToggleDebugClicks");
-    view_listener_t::addMenu(new LLAdvancedCheckDebugClicks(), "Advanced.CheckDebugClicks");
     view_listener_t::addMenu(new LLAdvancedCheckDebugViews(), "Advanced.CheckDebugViews");
     view_listener_t::addMenu(new LLAdvancedToggleDebugViews(), "Advanced.ToggleDebugViews");
     view_listener_t::addMenu(new LLAdvancedCheckDebugUnicode(), "Advanced.CheckDebugUnicode");
@@ -10084,12 +9968,6 @@ void initialize_menus()
     view_listener_t::addMenu(new LLAdvancedToggleDebugCamera(), "Advanced.ToggleDebugCamera");
     view_listener_t::addMenu(new LLAdvancedToggleXUINameTooltips(), "Advanced.ToggleXUINameTooltips");
     view_listener_t::addMenu(new LLAdvancedCheckXUINameTooltips(), "Advanced.CheckXUINameTooltips");
-    view_listener_t::addMenu(new LLAdvancedToggleDebugMouseEvents(), "Advanced.ToggleDebugMouseEvents");
-    view_listener_t::addMenu(new LLAdvancedCheckDebugMouseEvents(), "Advanced.CheckDebugMouseEvents");
-    view_listener_t::addMenu(new LLAdvancedToggleDebugKeys(), "Advanced.ToggleDebugKeys");
-    view_listener_t::addMenu(new LLAdvancedCheckDebugKeys(), "Advanced.CheckDebugKeys");
-    view_listener_t::addMenu(new LLAdvancedToggleDebugWindowProc(), "Advanced.ToggleDebugWindowProc");
-    view_listener_t::addMenu(new LLAdvancedCheckDebugWindowProc(), "Advanced.CheckDebugWindowProc");
 
     // Advanced > XUI
     commit.add("Advanced.ReloadColorSettings", boost::bind(&LLUIColorTable::loadFromSettings, LLUIColorTable::getInstance()));
@@ -10133,10 +10011,7 @@ void initialize_menus()
     view_listener_t::addMenu(new LLAdvancedDumpAttachments(), "Advanced.DumpAttachments");
     view_listener_t::addMenu(new LLAdvancedRebakeTextures(), "Advanced.RebakeTextures");
     view_listener_t::addMenu(new LLAdvancedDebugAvatarTextures(), "Advanced.DebugAvatarTextures");
-    view_listener_t::addMenu(new LLAdvancedDumpAvatarLocalTextures(), "Advanced.DumpAvatarLocalTextures");
     // Advanced > Network
-    view_listener_t::addMenu(new LLAdvancedEnableMessageLog(), "Advanced.EnableMessageLog");
-    view_listener_t::addMenu(new LLAdvancedDisableMessageLog(), "Advanced.DisableMessageLog");
     view_listener_t::addMenu(new LLAdvancedDropPacket(), "Advanced.DropPacket");
 
     // Advanced > Cache
@@ -10187,8 +10062,8 @@ void initialize_menus()
     commit.add("Develop.ClearCache", boost::bind(&handle_cache_clear_immediately) );
 
     // Develop (Fonts debugging)
-    commit.add("Develop.Fonts.Dump", boost::bind(&LLFontDX::dumpFonts));
-    commit.add("Develop.Fonts.DumpTextures", boost::bind(&LLFontDX::dumpFontTextures));
+    commit.add("Develop.Fonts.Dump", boost::bind(&DXFont::dumpFonts));
+    commit.add("Develop.Fonts.DumpTextures", boost::bind(&DXFont::dumpFontTextures));
 
     // Admin >Object
     view_listener_t::addMenu(new LLAdminForceTakeCopy(), "Admin.ForceTakeCopy");

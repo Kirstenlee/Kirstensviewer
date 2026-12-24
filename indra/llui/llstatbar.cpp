@@ -26,13 +26,15 @@
 
 //#include "llviewerprecompiledheaders.h"
 #include "linden_common.h"
+#include "kvpalette.h"
 
 #include "llstatbar.h"
 
 #include "llmath.h"
 #include "llui.h"
-#include "llgl.h"
-#include "llfontdx.h"
+#include "DXState.h"
+#include "DXStateScopes.h"
+#include "DXFont.h"
 
 #include "lluictrlfactory.h"
 #include "lltracerecording.h"
@@ -447,7 +449,7 @@ void LLStatBar::draw()
     {
         // Draw the tick marks.
         DXUIDefault gls_ui;
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
         F32 value_scale;
         if (mCurMaxBar == mCurMinBar)
@@ -507,7 +509,7 @@ void LLStatBar::draw()
                     max_value = 0.f;
 
                 gDX.color4f(1.f, 0.f, 0.f, 1.f);
-                gDX.begin(LLRender::TRIANGLES);
+                gDX.begin(DXRender::TRIANGLES);
                 const S32 max_frame = llmin(num_frames, num_values);
                 U32 num_samples = 0;
                 for (S32 i = 1; i <= max_frame; i++)
@@ -651,8 +653,8 @@ LLRect LLStatBar::getRequiredRect()
 
 void LLStatBar::drawLabelAndValue( F32 value, std::string &label, LLRect &bar_rect, S32 decimal_digits )
 {
-    LLFontDX::getFontMonospace()->render(mLabel.getWString(), 0, 0.F, (F32)getRect().getHeight(), LLColor4(1.f, 1.f, 1.f, 1.f),
-        LLFontDX::LEFT, LLFontDX::TOP);
+    DXFont::getFontMonospace()->render(mLabel.getWString(), 0, 0.F, (F32)getRect().getHeight(), kvpalette::veil(1.f),
+        DXFont::LEFT, DXFont::TOP);
 
     std::string value_str   = !llisnan(value)
                             ? llformat("%10.*f %s", decimal_digits, value, label.c_str())
@@ -661,15 +663,15 @@ void LLStatBar::drawLabelAndValue( F32 value, std::string &label, LLRect &bar_re
     // Draw the current value.
     if (mOrientation == HORIZONTAL)
     {
-        LLFontDX::getFontMonospace()->renderUTF8(value_str, 0, bar_rect.mRight, getRect().getHeight(),
-            LLColor4(1.f, 1.f, 1.f, 1.f),
-            LLFontDX::RIGHT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->renderUTF8(value_str, 0, bar_rect.mRight, getRect().getHeight(),
+            kvpalette::veil(1.f),
+            DXFont::RIGHT, DXFont::TOP);
     }
     else
     {
-        LLFontDX::getFontMonospace()->renderUTF8(value_str, 0, bar_rect.mRight, getRect().getHeight(),
-            LLColor4(1.f, 1.f, 1.f, 1.f),
-            LLFontDX::RIGHT, LLFontDX::TOP);
+        DXFont::getFontMonospace()->renderUTF8(value_str, 0, bar_rect.mRight, getRect().getHeight(),
+            kvpalette::veil(1.f),
+            DXFont::RIGHT, DXFont::TOP);
     }
 }
 
@@ -751,27 +753,27 @@ void LLStatBar::drawTicks( F32 min, F32 max, F32 value_scale, LLRect &bar_rect )
                     if ((F64)tick_begin > (F64)last_label + MIN_LABEL_SPACING)
                     {
                         const LLWString tick_label = utf8str_to_wstring(llformat("%.*f", decimal_digits, tick_value));
-                        dx_rect_2d(bar_rect.mLeft, tick_end, bar_rect.mRight - TICK_LENGTH, tick_begin, LLColor4(1.f, 1.f, 1.f, 0.25f));
-                        LLFontDX::getFontMonospace()->render(tick_label, 0, (F32)bar_rect.mRight, (F32)tick_begin,
-                            LLColor4(1.f, 1.f, 1.f, 0.5f),
-                            LLFontDX::LEFT, LLFontDX::VCENTER);
+                        dx_rect_2d(bar_rect.mLeft, tick_end, bar_rect.mRight - TICK_LENGTH, tick_begin, kvpalette::veil(0.25f));
+                        DXFont::getFontMonospace()->render(tick_label, 0, (F32)bar_rect.mRight, (F32)tick_begin,
+                            kvpalette::veil(0.5f),
+                            DXFont::LEFT, DXFont::VCENTER);
                         last_label = tick_begin;
                     }
                     else
                     {
-                        dx_rect_2d(bar_rect.mLeft, tick_end, bar_rect.mRight - TICK_LENGTH/2, tick_begin, LLColor4(1.f, 1.f, 1.f, 0.1f));
+                        dx_rect_2d(bar_rect.mLeft, tick_end, bar_rect.mRight - TICK_LENGTH/2, tick_begin, kvpalette::veil(0.1f));
                     }
                 }
                 else
                 {
                     if ((F64)tick_begin > (F64)last_label + MIN_LABEL_SPACING)
                     {
-                        dx_rect_2d(tick_begin, bar_rect.mTop, tick_end, bar_rect.mBottom - TICK_LENGTH, LLColor4(1.f, 1.f, 1.f, 0.25f));
+                        dx_rect_2d(tick_begin, bar_rect.mTop, tick_end, bar_rect.mBottom - TICK_LENGTH, kvpalette::veil(0.25f));
 
                         if (bar_rect.getWidth() > 0)
                         {
                             const LLWString tick_label = utf8str_to_wstring(llformat("%.*f", decimal_digits, tick_value));
-                            const S32 tick_label_width = LLFontDX::getFontMonospace()->getWidth(tick_label.c_str());
+                            const S32 tick_label_width = DXFont::getFontMonospace()->getWidth(tick_label.c_str());
                             F32 label_offset = (F32)tick_label_width * ((F32)tick_begin / (F32)bar_rect.getWidth());
                             if (fits_in_s32(label_offset))
                             {
@@ -780,9 +782,9 @@ void LLStatBar::drawTicks( F32 min, F32 max, F32 value_scale, LLRect &bar_rect )
                                 if (fits_in_s32(label_position))
                                 {
                                     S32 label_pos = (S32)label_position;
-                                    LLFontDX::getFontMonospace()->render(tick_label, 0, (F32)label_pos, (F32)(bar_rect.mBottom - TICK_LENGTH),
-                                        LLColor4(1.f, 1.f, 1.f, 0.5f),
-                                        LLFontDX::LEFT, LLFontDX::TOP);
+                                    DXFont::getFontMonospace()->render(tick_label, 0, (F32)label_pos, (F32)(bar_rect.mBottom - TICK_LENGTH),
+                                        kvpalette::veil(0.5f),
+                                        DXFont::LEFT, DXFont::TOP);
                                     last_label = label_pos;
                                 }
                             }
@@ -790,7 +792,7 @@ void LLStatBar::drawTicks( F32 min, F32 max, F32 value_scale, LLRect &bar_rect )
                     }
                     else
                     {
-                        dx_rect_2d(tick_begin, bar_rect.mTop, tick_end, bar_rect.mBottom - TICK_LENGTH/2, LLColor4(1.f, 1.f, 1.f, 0.1f));
+                        dx_rect_2d(tick_begin, bar_rect.mTop, tick_end, bar_rect.mBottom - TICK_LENGTH/2, kvpalette::veil(0.1f));
                     }
                 }
             }

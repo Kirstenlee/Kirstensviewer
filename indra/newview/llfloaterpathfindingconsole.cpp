@@ -50,7 +50,6 @@
 #include "lltoolfocus.h"
 #include "llviewercontrol.h"
 #include "llviewerparcelmgr.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 #define XUI_RENDER_HEATMAP_NONE 0

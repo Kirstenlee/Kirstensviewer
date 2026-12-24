@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<role_actions>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om groepsleden toe te voegen en te verwijderen, en om nieuwe leden zonder uitnodiging te laten toetreden."
+	     name="Membership">
+		<action description="Mensen uitnodigen voor deze groep"
+		     longdescription="Nodig mensen uit voor deze groep met de knop &apos;Uitnodigen&apos; in het onderdeel Rollen &amp; leden &gt; tabblad Leden."
+		     name="member invite" value="1" />
+		<action description="Leden met de rol &apos;Everyone&apos; uit deze groep zetten"
+		     longdescription="Zet leden uit deze groep met de knop &apos;Uitzetten&apos; in het onderdeel Rollen &amp; leden &gt; tabblad Leden. Een eigenaar kan iedereen uitzetten, behalve een andere eigenaar. Als je geen eigenaar bent, kan een lid alleen uit een groep worden gezet als het uitsluitend de rol Everyone heeft en GEEN andere rollen. Om leden uit rollen te verwijderen, heb je de bevoegdheid &apos;Leden uit rollen verwijderen&apos; nodig."
+		     name="member eject" value="2" />
+    <action description="Verbanningslijst beheren"
+         longdescription="Hiermee kan het groepslid inwoners uit deze groep verbannen en de verbanning opheffen."
+         name="allow ban" value="51" />
+    <action
+		     description="&apos;Open inschrijving&apos; aan/uit en &apos;Inschrijfgeld&apos; wijzigen"
+		     longdescription="Zet &apos;Open inschrijving&apos; aan of uit om nieuwe leden zonder uitnodiging te laten toetreden, en wijzig het &apos;Inschrijfgeld&apos; in het onderdeel Algemeen."
+		     name="member options" value="3" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om groepsrollen toe te voegen, te verwijderen en te wijzigen, leden aan rollen toe te voegen en eruit te verwijderen, en bevoegdheden aan rollen toe te wijzen."
+	     name="Roles">
+		<action description="Nieuwe rollen maken"
+		     longdescription="Maak nieuwe rollen in het onderdeel Rollen &amp; leden &gt; tabblad Rollen."
+		     name="role create" value="4" />
+		<action description="Rollen verwijderen"
+		     longdescription="Verwijder rollen in het onderdeel Rollen &amp; leden &gt; tabblad Rollen."
+		     name="role delete" value="5" />
+		<action description="Rolnamen, titels en beschrijvingen wijzigen, en of rolleden openbaar zichtbaar zijn"
+		     longdescription="Wijzig rolnamen, titels en beschrijvingen, en of rolleden openbaar zichtbaar zijn. Dit doe je onderaan het onderdeel Rollen &amp; leden &gt; tabblad Rollen nadat je een rol hebt geselecteerd."
+		     name="role properties" value="6" />
+		<action description="Leden toewijzen aan de rollen van de toewijzer"
+		     longdescription="Wijs leden toe aan rollen in de lijst Toegewezen rollen (onderdeel Rollen &amp; leden &gt; tabblad Leden). Een lid met deze bevoegdheid kan alleen leden toevoegen aan een rol waar de toewijzer zelf al in zit."
+		     name="role assign member limited" value="7" />
+		<action description="Leden aan elke rol toewijzen"
+		     longdescription="Wijs leden toe aan elke rol in de lijst Toegewezen rollen (onderdeel Rollen &amp; leden &gt; tabblad Leden). *WAARSCHUWING* Elk lid in een rol met deze bevoegdheid kan zichzelf -- en elk ander lid dat geen eigenaar is -- toewijzen aan rollen met meer macht dan ze nu hebben, en zo mogelijk bijna de macht van een eigenaar krijgen. Weet zeker wat je doet voordat je deze bevoegdheid toewijst."
+		     name="role assign member" value="8" />
+		<action description="Leden uit rollen verwijderen"
+		     longdescription="Verwijder leden uit rollen in de lijst Toegewezen rollen (onderdeel Rollen &amp; leden &gt; tabblad Leden). Eigenaren kunnen niet worden verwijderd."
+		     name="role remove member" value="9" />
+		<action description="Bevoegdheden in rollen toewijzen en verwijderen"
+		     longdescription="Wijs bevoegdheden toe aan elke rol en verwijder ze in de lijst Toegestane bevoegdheden (onderdeel Rollen &amp; leden &gt; tabblad Rollen). *WAARSCHUWING* Elk lid in een rol met deze bevoegdheid kan zichzelf -- en elk ander lid dat geen eigenaar is -- alle bevoegdheden toewijzen, en zo mogelijk bijna de macht van een eigenaar krijgen. Weet zeker wat je doet voordat je deze bevoegdheid toewijst."
+		     name="role change actions" value="10" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om de identiteit van deze groep aan te passen, zoals de openbare zichtbaarheid, het handvest en het insigne."
+	     name="Group Identity">
+		<action
+		     description="Handvest, insigne en &apos;In Zoeken tonen&apos; wijzigen"
+		     longdescription="Wijzig het handvest, het insigne en &apos;In Zoeken tonen&apos;. Dit doe je in het onderdeel Algemeen."
+		     name="group change identity" value="11" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om land in het bezit van deze groep af te staan aan de groep, aan te passen en te verkopen. Om het venster Over land te openen, klik je met rechts op de grond en kies je &apos;Over land&apos;, of klik je op het &apos;i&apos;-pictogram in de navigatiebalk."
+	     name="Parcel Management">
+		<action description="Land aan de groep afstaan en land voor de groep kopen"
+		     longdescription="Sta land af aan de groep en koop land voor de groep. Dit doe je in Over land &gt; tabblad Algemeen."
+		     name="land deed" value="12" />
+		<action description="Land afstaan aan Governor Linden"
+		     longdescription="Sta land af aan Governor Linden. *WAARSCHUWING* Elk lid in een rol met deze bevoegdheid kan land van de groep afstaan in Over land &gt; tabblad Algemeen, waarna het zonder verkoop weer eigendom van Linden wordt! Weet zeker wat je doet voordat je deze bevoegdheid toewijst."
+		     name="land release" value="13" />
+		<action description="Verkoopgegevens van land instellen"
+		     longdescription="Stel de verkoopgegevens van land in. *WAARSCHUWING* Elk lid in een rol met deze bevoegdheid kan land van de groep naar eigen inzicht verkopen in Over land &gt; tabblad Algemeen! Weet zeker wat je doet voordat je deze bevoegdheid toewijst."
+		     name="land set sale info" value="14" />
+		<action description="Percelen onderverdelen en samenvoegen"
+		     longdescription="Verdeel percelen onder en voeg ze samen. Dit doe je door met rechts op de grond te klikken, &apos;Terrein bewerken&apos; te kiezen en met de muis over het land te slepen om een selectie te maken. Om te verdelen selecteer je wat je wilt afsplitsen en klik je op &apos;Onderverdelen&apos;. Om samen te voegen selecteer je twee of meer aangrenzende percelen en klik je op &apos;Samenvoegen&apos;. "
+		     name="land divide join" value="15" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om de perceelnaam en publicatie-instellingen, de zichtbaarheid in de zoekgids en de opties voor het landingspunt en teleportroutering te wijzigen."
+	     name="Parcel Identity">
+		<action description="&apos;In Zoeken tonen&apos; aan/uit en categorie instellen"
+		     longdescription="Zet &apos;In Zoeken tonen&apos; aan of uit en stel de categorie van een perceel in via Over land &gt; tabblad Opties."
+		     name="land find places" value="17" />
+		<action
+		     description="Perceelnaam, beschrijving en instelling &apos;Gematigde inhoud&apos; wijzigen"
+		     longdescription="Wijzig de perceelnaam, de beschrijving en de instelling &apos;Gematigde inhoud&apos;. Dit doe je in Over land &gt; tabblad Opties."
+		     name="land change identity" value="18" />
+		<action description="Landingspunt en teleportroutering instellen"
+		     longdescription="Op een perceel van de groep kunnen leden in een rol met deze bevoegdheid een landingspunt instellen om te bepalen waar binnenkomende teleports aankomen, en ook teleportroutering instellen voor meer controle. Dit doe je in Over land &gt; tabblad Opties."
+		     name="land set landing point" value="19" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten rechten die de perceelopties beïnvloeden, zoals &apos;Objecten maken&apos;, &apos;Terrein bewerken&apos; en de muziek- en media-instellingen."
+	     name="Parcel Settings">
+		<action description="Muziek- en media-instellingen wijzigen"
+		     longdescription="Wijzig de instellingen voor streaming muziek en video in Over land &gt; tabblad Media."
+		     name="land change media" value="20" />
+		<action description="&apos;Terrein bewerken&apos; aan/uit"
+		     longdescription="Zet &apos;Terrein bewerken&apos; aan of uit. *WAARSCHUWING* Over land &gt; tabblad Opties &gt; Terrein bewerken laat iedereen de vorm van je land veranderen en Linden-planten plaatsen en verplaatsen. Weet zeker wat je doet voordat je deze bevoegdheid toewijst. Terrein bewerken zet je aan of uit in Over land &gt; tabblad Opties."
+		     name="land edit" value="21" />
+		<action description="Diverse instellingen in Over land &gt; Opties aan/uit"
+		     longdescription="Zet &apos;Veilig (geen schade)&apos; en &apos;Vliegen&apos; aan of uit, en sta andere inwoners toe om op land van de groep: &apos;Terrein bewerken&apos;, &apos;Bouwen&apos;, &apos;Landmarks maken&apos; en &apos;Scripts uitvoeren&apos;, in Over land &gt; tabblad Opties."
+		     name="land options" value="22" />
+    <action description="Omgevingsinstellingen en dagcyclus aanpassen."
+		     longdescription="Wijzig de omgevingsinstellingen en de dagcyclus via Over land &gt; tabblad Omgeving."
+		     name="land change environment" value="46" />
+  </action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten rechten waarmee leden beperkingen op percelen van de groep kunnen omzeilen."
+	     name="Parcel Powers">
+		<action description="&apos;Terrein bewerken&apos; altijd toestaan"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen het terrein op een perceel van de groep bewerken, ook als dit is uitgeschakeld in Over land &gt; tabblad Opties."
+		     name="land allow edit land" value="23" />
+		<action description="&apos;Vliegen&apos; altijd toestaan"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen vliegen op een perceel van de groep, ook als dit is uitgeschakeld in Over land &gt; tabblad Opties."
+		     name="land allow fly" value="24" />
+		<action description="&apos;Objecten maken&apos; altijd toestaan"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen objecten maken op een perceel van de groep, ook als dit is uitgeschakeld in Over land &gt; tabblad Opties."
+		     name="land allow create" value="25" />
+		<action description="Landingspunt negeren"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen rechtstreeks naar een perceel van de groep teleporteren, ook als er een landingspunt is ingesteld in Over land &gt; tabblad Opties."
+		     name="land allow direct teleport" value="26" />
+		<action description="&apos;Thuis hier instellen&apos; toestaan op groepsland"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen menu Wereld &gt; Landmarks &gt; Thuis hier instellen gebruiken op een perceel dat aan deze groep is afgestaan."
+		     name="land allow set home" value="28" />
+		<action description="&apos;Evenementen organiseren&apos; toestaan op groepsland"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen percelen van de groep als locatie kiezen wanneer ze een evenement organiseren."
+		     name="land allow host event" value="41" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om de toegang tot percelen van de groep toe te staan of te beperken, inclusief het bevriezen en uitzetten van inwoners."
+	     name="Parcel Access">
+		<action description="Toegangslijsten van percelen beheren"
+		     longdescription="Beheer de toegangslijsten van percelen in Over land &gt; tabblad Toegang."
+		     name="land manage allowed" value="29" />
+		<action description="Verbanningslijsten van percelen beheren"
+		     longdescription="Beheer de verbanningslijsten van percelen in Over land &gt; tabblad Toegang."
+		     name="land manage banned" value="30" />
+		<action description="Instellingen &apos;Toegangspassen verkopen aan&apos; van perceel wijzigen"
+		     longdescription="Wijzig de instellingen &apos;Toegangspassen verkopen aan&apos; van een perceel in Over land &gt; tabblad Toegang."
+		     name="land manage passes" value="31" />
+		<action description="Inwoners op percelen uitzetten en bevriezen"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen een ongewenste inwoner op een perceel van de groep aanpakken door met rechts op die persoon te klikken en &apos;Uitzetten&apos; of &apos;Bevriezen&apos; te kiezen."
+		     name="land admin" value="32" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om leden objecten te laten terugsturen en Linden-planten te laten plaatsen en verplaatsen. Dit is handig voor leden om rommel op te ruimen en aan landschapsinrichting te doen, maar gebruik het wel voorzichtig, want het terugsturen van objecten kan niet ongedaan worden gemaakt."
+	     name="Parcel Content">
+		<action description="Objecten die eigendom zijn van de groep terugsturen"
+		     longdescription="Stuur objecten op percelen van de groep die eigendom zijn van de groep terug in Over land &gt; tabblad Objecten."
+		     name="land return group owned" value="48" />
+		<action description="Objecten die op de groep zijn ingesteld terugsturen"
+		     longdescription="Stuur objecten op percelen van de groep die op de groep zijn ingesteld terug in Over land &gt; tabblad Objecten."
+		     name="land return group set" value="33" />
+		<action description="Objecten die niet van de groep zijn terugsturen"
+		     longdescription="Stuur objecten op percelen van de groep die niet bij de groep horen terug in Over land &gt; tabblad Objecten."
+		     name="land return non group" value="34" />
+		<action description="Landschapsinrichting met Linden-planten"
+		     longdescription="Bevoegdheid voor landschapsinrichting om Linden-bomen, -planten en -grassen te plaatsen en te verplaatsen. Je vindt deze items in de map Bibliotheek &gt; Objecten van je inventaris, of je kunt ze maken via het menu Bouw."
+		     name="land gardening" value="35" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om objecten van de groep af te staan, aan te passen en te verkopen. Deze wijzigingen doe je in Bouwgereedschap &gt; tabblad Algemeen. Klik met rechts op een object en kies Bewerken om de instellingen te zien. "
+	     name="Object Management">
+		<action description="Objecten aan de groep afstaan"
+		     longdescription="Sta objecten af aan de groep in Bouwgereedschap &gt; tabblad Algemeen."
+		     name="object deed" value="36" />
+		<action description="Objecten van de groep manipuleren (verplaatsen, kopiëren, aanpassen)"
+		     longdescription="Manipuleer (verplaatsen, kopiëren, aanpassen) objecten van de groep in Bouwgereedschap &gt; tabblad Algemeen."
+		     name="object manipulate" value="38" />
+		<action description="Objecten van de groep te koop zetten"
+		     longdescription="Zet objecten van de groep te koop in Bouwgereedschap &gt; tabblad Algemeen."
+		     name="object set sale" value="39" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten rechten waarbij leden verplicht zijn groepslasten te betalen en groepsdividenden te ontvangen, en waarmee de toegang tot de rekeninggeschiedenis van de groep wordt beperkt."
+	     name="Accounting">
+		<action description="Groepslasten betalen en groepsdividenden ontvangen"
+		     longdescription="Leden in een rol met deze bevoegdheid betalen automatisch groepslasten en ontvangen groepsdividenden. Dit betekent dat ze een deel krijgen van de verkoop van land van de groep, dat dagelijks wordt uitgekeerd, en ook bijdragen aan zaken als de kosten voor perceelvermeldingen. "
+		     name="accounting accountable" value="40" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om leden groepsberichten te laten versturen, ontvangen en bekijken."
+	     name="Notices">
+		<action description="Berichten versturen"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen berichten versturen via het onderdeel Groep &gt; Berichten."
+		     name="notices send" value="42" />
+		<action description="Berichten ontvangen en eerdere berichten bekijken"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen berichten ontvangen en eerdere berichten bekijken in het onderdeel Groep &gt; Berichten."
+		     name="notices receive" value="43" />
+	</action_set>
+	<action_set
+	     description="Deze bevoegdheden omvatten het recht om de toegang tot groepschatsessies en groepsspraakchat toe te staan of te beperken."
+	     name="Chat">
+		<action description="Deelnemen aan groepschat"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen deelnemen aan groepschatsessies, voor tekst en spraak."
+		     name="join group chat" value="16" />
+		<action description="Deelnemen aan groepsspraakchat"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen deelnemen aan groepsspraakchatsessies.  LET OP: de bevoegdheid Deelnemen aan groepschat is vereist om toegang te krijgen tot de spraakchatsessie."
+		     name="join voice chat" value="27" />
+		<action description="Groepschat modereren"
+		     longdescription="Leden in een rol met deze bevoegdheid kunnen de toegang tot en deelname aan spraak- en tekstchatsessies van de groep beheren."
+		     name="moderate group chat" value="37" />
+	</action_set>
+  <action_set
+    description="Deze bevoegdheden omvatten het recht om ervaringen die eigendom zijn van deze groep aan te passen."
+    name="experience_tools_experience">
+    <action description="Ervaringsbeheerder"
+            longdescription="Leden in een rol met deze bevoegdheid kunnen de metagegevens van een ervaring bewerken."
+            name="experience admin"
+            value ="49" />
+    <action description="Bijdrager aan ervaring"
+            longdescription="Leden in een rol met deze bevoegdheid kunnen scripts bijdragen aan een ervaring."
+            name="experience contributor"
+            value ="50" />
+  </action_set>
+</role_actions>

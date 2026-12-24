@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<menu name="Object Icon Menu"><menu_item_call name="show_on_map" label="Toon op kaart" /><menu_item_call name="Unblock" label="Deblokkeren" /><menu_item_call name="zoom_in" label="Inzoomen" /><menu_item_call name="Object Profile" label="Objectprofiel..." /><menu_item_call name="Block" label="Blokkeren..." /><menu_item_call name="Report Abuse" label="Misbruik melden..." /><menu_item_call name="teleport_to_object" label="Teleporteren naar locatie van object" /></menu>

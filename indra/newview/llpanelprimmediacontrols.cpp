@@ -32,7 +32,7 @@
 #include "llpanel.h"
 #include "llselectmgr.h"
 #include "llmediaentry.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lldrawable.h"
 #include "llviewerwindow.h"
 #include "lluictrlfactory.h"
@@ -686,7 +686,7 @@ void LLPanelPrimMediaControls::updateShape()
 
         // keep all parts of panel on-screen
         // Area of the top of the world view to avoid putting the controls
-        window_rect.mTop -= mTopWorldViewAvoidZone;
+        window_rect.mTop -= mTopWorldViewAvoidZone + gViewerWindow->getWorldTopInsetScaled();    // [S24] clear of the top bar
         // Don't include "spacing" bookends on left & right of the media controls
         window_rect.mLeft -= mLeftBookend->getRect().getWidth();
         window_rect.mRight += mRightBookend->getRect().getWidth();

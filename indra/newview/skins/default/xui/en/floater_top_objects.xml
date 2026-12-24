@@ -59,7 +59,7 @@
      left="10"
      name="title_text"
      top="20"
-     text_color="EmphasisColor"
+     text_color="UiTextAccent"
      width="400">
         Loading...
     </text>
@@ -256,7 +256,7 @@
      layout="topleft"
      left="112"
      top_delta="0"
-     name="return_selected_btn"
+     name="return_selected_btn" role="danger"
      width="130">
       <button.commit_callback
           function="TopObjects.ReturnSelected" />
@@ -267,7 +267,7 @@
      label="Return All"
      layout="topleft"
      left_pad="10"
-     name="return_all_btn"
+     name="return_all_btn" role="danger"
      top_delta="0"
      width="130">
       <button.commit_callback

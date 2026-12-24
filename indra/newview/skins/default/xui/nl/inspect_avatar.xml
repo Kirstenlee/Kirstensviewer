@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="inspect_avatar"><slider name="volume_slider" tool_tip="Spraakvolume" /><string name="Subtitle">[AGE]</string><string name="Details">[SL_PROFILE]</string><text name="user_subtitle" value="11 maanden, 3 dagen oud" /><text name="user_details">Dit is mijn second life-beschrijving en ik vind hem echt geweldig. Maar om een of andere reden is mijn beschrijving superlang omdat ik heel graag veel praat</text></floater>

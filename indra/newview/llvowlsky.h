@@ -66,10 +66,8 @@ public:
     // unconditionally forces it off, meant for an opaque base layer) - see
     // dxdrawpoolwlsky.cpp's renderGalacticBandDeferred(), a translucent additive overlay.
     void drawGalacticBandQuad(void);
-    void resetVertexBuffers(void);
 
     void cleanupGL();
-    void restoreDX();
 
     // Per-frame shooting-star spawn/age/expire logic, called from the DX_RENDER draw path
     // (dxdrawpoolwlsky.cpp), not idleUpdate(). Cheap - fixed-size pool, no allocation on the
@@ -113,16 +111,16 @@ private:
     bool updateShootingStarGeometry();
 
 private:
-    LLPointer<LLVertexBuffer>                   mFsSkyVerts;
-    std::vector< LLPointer<LLVertexBuffer> >    mStripsVerts;
-    LLPointer<LLVertexBuffer>                   mStarsVerts;
+    LLPointer<DXVertexBuffer>                   mFsSkyVerts;
+    std::vector< LLPointer<DXVertexBuffer> >    mStripsVerts;
+    LLPointer<DXVertexBuffer>                   mStarsVerts;
 
     std::vector<LLVector3>  mStarVertices;              // Star verticies
     std::vector<LLColor4>   mStarColors;                // Star colors
     std::vector<F32>        mStarIntensities;           // Star intensities
 
     // Shooting-star pool state.
-    LLPointer<LLVertexBuffer>            mShootingStarVerts;
+    LLPointer<DXVertexBuffer>            mShootingStarVerts;
     std::vector<LLShootingStarState>     mShootingStars;
     F32                                  mNextShootingStarCheck = 0.f;
 };

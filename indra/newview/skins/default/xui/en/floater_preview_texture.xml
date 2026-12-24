@@ -121,7 +121,7 @@
          label="Discard"
          layout="topleft"
          left_pad="5"
-         name="Discard"
+         name="Discard" role="caution"
          top_delta="0"
          width="110" />
         <button

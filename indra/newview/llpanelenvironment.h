@@ -31,11 +31,12 @@
 #include "llradiogroup.h"
 #include "llcheckboxctrl.h"
 #include "llsliderctrl.h"
+#include "llmultisliderctrl.h"
+#include <boost/signals2.hpp>
 #include "llsettingsdaycycle.h"
 #include "llenvironment.h"
 #include "llparcel.h"
 #include "llsettingspicker.h"
-#include "llfloatereditextdaycycle.h"
 #include "llestateinfomodel.h"
 
 class LLViewerRegion;
@@ -131,7 +132,6 @@ protected:
 
     void                        onPickerCommitted(LLUUID item_id, std::string source);
     void                        onPickerCommitted(LLUUID item_id, S32 track_num = LLEnvironment::NO_TRACK);
-    void                        onEditCommitted(LLSettingsDay::ptr_t newday);
     void                        onDayLenOffsetMouseUp();
     void                        commitDayLenOffsetChanges(bool need_callback);
 
@@ -145,8 +145,6 @@ protected:
     std::string                 getNameForTrackIndex(U32 index);
 
     LLFloaterSettingsPicker *   getSettingsPicker(bool create = true);
-    LLFloaterEditExtDayCycle *  getEditFloater(bool create = true);
-    void                        updateEditFloater(const LLEnvironment::EnvironmentInfo::ptr_t &nextenv, bool enable);
 
     void                        setCrossRegion(bool val) { mCrossRegion = val; }
     void                        setNoSelection(bool val) { mNoSelection = val; }
@@ -214,15 +212,11 @@ protected:
 private:
     static void                     onIdlePlay(void *);
 
-    connection_t                    mCommitConnection;
     connection_t                    mChangeMonitor;
     connection_t                    mUpdateConnection;
 
     LLHandle<LLFloater>             mSettingsFloater;
-    LLHandle<LLFloater>             mEditFloater;
     S32                             mDirtyFlag;
-    S32                             mEditorLastParcelId;
-    LLUUID                          mEditorLastRegionId;
     bool                            mCrossRegion;
     bool                            mNoSelection;
     bool                            mNoEnvironment;

@@ -123,11 +123,8 @@
 			<menu_item_check label="深夜" name="Midnight" />
 			<menu_item_check label="共有された環境を使用" name="Use Shared Environment" />
 			<menu_item_separator />
-			<menu_item_call label="自分の環境…" name="my_environs" />
-			<menu_item_call label="自分の光源…" name="adjustment_tool" />
-			<menu_item_separator />
 			<menu_item_check label="雲の動きを一時停止" name="pause_clouds" />
-		<menu_item_check name="legacy noon" label="正午（従来型）" /><menu_item_check name="Switch to Shared after teleport" label="テレポート後に共有環境に切り替え" /></menu>
+		<menu_item_check name="legacy noon" label="正午（従来型）" /><menu_item_check name="Switch to Shared after teleport" label="テレポート後に共有環境に切り替え" /><menu_item_call name="kv_environment" label="環境…" /></menu>
 	<menu name="Zoom menu" label="ズームレベル"><menu_item_call name="Zoom Default" label="デフォルト" /><menu_item_call name="Zoom In" label="ズームイン" /><menu_item_call name="Zoom Out" label="ズームアウト" /></menu><menu_item_call name="LegacySearch" label="従来の検索..." /><menu_item_check name="toggle_sound" label="サウンドのミュート／解除" /><menu name="TopBarMenu" label="上部バー"><menu_item_check name="TopBarShow" label="ナビゲーションバーとお気に入りバーを表示" /><menu_item_check name="TopBarDocked" label="固定バー" /><menu_item_check name="TopBarFloating" label="フローティングガラスバー" /><menu_item_check name="TopBarPill" label="ピル型" /><menu_item_check name="TopBarFavorites" label="バーにお気に入りを表示" /><menu_item_check name="TopBarAnimate" label="バーのアニメーション" /><menu name="TopBarColour" label="バーの色"><menu_item_check name="TopBarColourAuto" label="自動" /><menu_item_check name="TopBarColourAmber" label="アンバー" /><menu_item_check name="TopBarColourGreen" label="緑" /><menu_item_check name="TopBarColourMagenta" label="マゼンタ" /><menu_item_check name="TopBarColourMono" label="モノクロ" /></menu></menu></menu>
 	<menu label="制作" name="BuildTools">
 		<menu_item_check label="制作" name="Show Build Tools" />
@@ -408,9 +405,6 @@
 		<menu label="ネットワーク" name="Network">
 			<menu_item_check label="エージェントを一時停止する" name="AgentPause" />
 			<menu_item_separator />
-			<menu_item_call label="メッセージログを有効にする" name="Enable Message Log" />
-			<menu_item_call label="メッセージログを使用不可にする" name="Disable Message Log" />
-			<menu_item_separator />
 			<menu_item_check label="速度補間オブジェクト" name="Velocity Interpolate Objects" />
 			<menu_item_check label="速度補間オブジェクトへPing" name="Ping Interpolate Object Positions" />
 			<menu_item_separator />
@@ -419,7 +413,6 @@
 		<menu label="キャッシュ" name="Cache">
 			<menu_item_call label="ディスクキャッシュをパージ" name="Purge Disk Cache" />
 		</menu>
-		<menu_item_call label="スクリプト付きカメラをダンプ" name="Dump Scripted Camera" />
 		<menu label="レコーダー" name="Recorder">
 			<menu_item_call label="イベントの記録開始" name="Start event recording" />
 			<menu_item_call label="イベントの記録停止" name="Stop event recording" />
@@ -433,7 +426,6 @@
 		<menu label="ワールド" name="DevelopWorld">
 			<menu_item_check label="シムの太陽の設定を無視する" name="Sim Sun Override" />
 			<menu_item_check label="固定された天気" name="Fixed Weather" />
-			<menu_item_call label="リージョンオブジェクトのキャッシュをダンプ" name="Dump Region Object Cache" />
 			<menu_item_call label="関心リスト：フルアップデート" name="Interest List: Full Update" />
 		<menu_item_check name="Stats Recorder File" label="統計をファイルに記録" /><menu_item_check name="Interest List: 360 Mode" label="インタレストリストの360モード" /><menu_item_call name="Reset Interest Lists" label="インタレストリストをリセット" /></menu>
 		<menu label="UI" name="UI">
@@ -444,13 +436,8 @@
 			<menu_item_call label="選択したオブジェクト情報をプリント" name="Print Selected Object Info" />
 			<menu_item_call label="エージェント情報をプリント" name="Print Agent Info" />
 			<menu_item_separator />
-			<menu_item_check label="SelectMgrのデバッグ" name="Debug SelectMgr" />
-			<menu_item_check label="ダブルクリック" name="Debug Clicks" />
 			<menu_item_check label="デバッグ表示" name="Debug Views" />
 			<menu_item_check label="デバッグ名ツールチップ" name="Debug Name Tooltips" />
-			<menu_item_check label="マウスイベントのデバッグ" name="Debug Mouse Events" />
-			<menu_item_check label="デバッグキー" name="Debug Keys" />
-			<menu_item_check label="WindowProcのデバッグ" name="Debug WindowProc" />
 		<menu_item_call name="Inventory Thumbnails Helper" label="インベントリのサムネイルヘルパー" /><menu_item_call name="Dump Fonts" label="フォントをダンプ" /><menu_item_call name="Dump Font Textures" label="フォントテクスチャをダンプ" /><menu_item_call name="Dump SelectMgr" label="SelectMgrをダンプ" /><menu_item_check name="Debug Unicode" label="Unicodeをデバッグ" /><menu_item_check name="Debug Camera Controls" label="カメラコントロールをデバッグ" /></menu>
 		<menu label="XUI" name="XUI">
 			<menu_item_call label="色の設定をリロード" name="Reload Color Settings" />
@@ -493,7 +480,6 @@
 			<menu_item_check label="インポスターの範囲を表示" name="Show Impostor Extents" />
 			<menu_item_call label="装着物のダンプ" name="Dump Attachments" />
 			<menu_item_call label="アバターのテクスチャをデバッグ" name="Debug Avatar Textures" />
-			<menu_item_call label="ローカルテクスチャをダンプ" name="Dump Local Textures" />
 		<menu_item_check name="Debug Character Rez State" label="キャラクターの読み込み状態をデバッグ" /></menu>
 		<menu_item_separator />
 		<menu_item_check label="HTTPテスクチャ" name="HTTP Textures" />

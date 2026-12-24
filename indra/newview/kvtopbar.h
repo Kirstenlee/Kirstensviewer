@@ -27,6 +27,7 @@
 #define KV_KVTOPBAR_H
 
 #include "stdtypes.h"
+#include "llrect.h"
 
 class LLView;
 
@@ -43,6 +44,7 @@ namespace kvtopbar
     F32 alpha(LLView* bar);
     void drawUnder(LLView* bar);
     void drawOver(LLView* bar);
+    void drawIsland(const LLRect& rect);   // the pill's glass, behind a group of top bar controls
 }
 
 #endif // KV_KVTOPBAR_H

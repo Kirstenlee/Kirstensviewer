@@ -3251,3 +3251,338 @@ No reply from the server. Check your groups first.		Sunucudan yanıt yok. Önce 
 RESIDENTS IN WORLD		DÜNYADAKİ SAKİNLER
 L$ PER US$		US$ BAŞINA L$
 SIGN-UPS		KAYITLAR
+Sky 2		Gök 2
+Sky 3		Gök 3
+Sky 4		Gök 4
+Sun height		Güneş yüksekliği
+Sun direction		Güneş yönü
+Moon height		Ay yüksekliği
+Moon direction		Ay yönü
+HDR ambiance		HDR ortam ışığı
+Haze horizon		Ufuk pusu
+Haze density		Pus yoğunluğu
+Moisture		Nem
+Droplet radius		Damla yarıçapı
+Ice level		Buz düzeyi
+Density multiplier		Yoğunluk çarpanı
+Distance multiplier		Mesafe çarpanı
+Max altitude		En fazla yükseklik
+Coverage		Kapsama
+Variance		Değişkenlik
+Scroll X		Kaydırma X
+Scroll Y		Kaydırma Y
+Density X		Yoğunluk X
+Density Y		Yoğunluk Y
+Density depth		Yoğunluk derinliği
+Detail X		Ayrıntı X
+Detail Y		Ayrıntı Y
+Detail depth		Ayrıntı derinliği
+Sun size		Güneş boyutu
+Moon size		Ay boyutu
+Moon brightness		Ay parlaklığı
+Glow size		Işıma boyutu
+Glow focus		Işıma odağı
+Fog density		Sis yoğunluğu
+Underwater modifier		Su altı çarpanı
+Large waves X		Büyük dalgalar X
+Large waves Y		Büyük dalgalar Y
+Small waves X		Küçük dalgalar X
+Small waves Y		Küçük dalgalar Y
+Wavelet scale X		Dalgacık ölçeği X
+Wavelet scale Y		Dalgacık ölçeği Y
+Wavelet scale Z		Dalgacık ölçeği Z
+Fresnel scale		Fresnel ölçeği
+Fresnel offset		Fresnel kayması
+Refraction above		Su üstü kırılma
+Refraction below		Su altı kırılma
+Blur		Bulanıklık
+What you see now		Şu an gördüğünüz
+That item could not be loaded.		Bu öğe yüklenemedi.
+That file is not an environment, or it is damaged.		Bu dosya bir ortam değil ya da hasarlı.
+That file could not be converted.		Bu dosya dönüştürülemedi.
+Move [NAME] to the trash?		[NAME] çöp kutusuna taşınsın mı?
+Remove [NAME] from your files?		[NAME] dosyalarınızdan kaldırılsın mı?
+Exported.		Dışa aktarıldı.
+The file could not be written.		Dosya yazılamadı.
+New sky		Yeni gökyüzü
+New water		Yeni su
+New day cycle		Yeni gün döngüsü
+[NAME] is now your lighting.		[NAME] artık sizin aydınlatmanız.
+Saved [NAME].		[NAME] kaydedildi.
+My lighting		Aydınlatmam
+The item could not be saved.		Öğe kaydedilemedi.
+The parcel could not be identified.		Parsel belirlenemedi.
+the whole region		tüm bölge
+the parcel it came from		alındığı parsel
+Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.		[NAME] şuraya uygulansın mı: [WHERE]? Ayrıca paylaşılan ortama geri döneceksiniz.
+Sent to the land.		Araziye gönderildi.
+That track is full.		Bu iz dolu.
+Water and ground need at least one frame.		Su ve zemin en az bir kare gerektirir.
+That track is empty.		Bu iz boş.
+Track copied.		İz kopyalandı.
+Water goes on the water track, skies on the others.		Su, su izine; gökyüzleri diğer izlere konur.
+This day cycle cannot be changed.		Bu gün döngüsü değiştirilemez.
+Drag a sky, water or day onto a track.		Bir gökyüzü, su veya günü bir ize sürükleyin.
+That file could not be read.		Bu dosya okunamadı.
+Only items you may copy and pass on can go into a day cycle here.		Buradaki gün döngüsüne yalnızca kopyalayabildiğiniz ve başkasına verebildiğiniz öğeler eklenebilir.
+ENVIRONMENT		ORTAM
+QUICK		HIZLI
+KEEP AFTER RELOG		GİRİŞTE KORU
+A restriction is stopping environment changes.		Bir kısıtlama ortam değişikliklerini engelliyor.
+PRESETS		ÖN AYAR
+FILES		DOSYA
+SKY		GÖK
+HIDE LIBRARY		KİTAPLIĞI GİZLE
+MADE BY ME		BENİM YAPTIKLARIM
+IMPORT		İÇE AL
+EXPORT		DIŞA VER
+RENAME		ADLANDIR
+between frames		kareler arasında
+unsaved		kaydedilmedi
+BEACON		İŞARET
+Sun position		Güneş konumu
+Moon position		Ay konumu
+ADD FRAME		KARE EKLE
+DELETE FRAME		KARE SİL
+CLEAR		TEMİZLE
+Sunlight		Güneş ışığı
+Cloud		Bulut
+Fog colour		Sis rengi
+LIGHT		IŞIK
+ATMOSPHERE		ATMOSFER
+CLOUDS		BULUTLAR
+SUN & MOON		GÜNEŞ VE AY
+Blue horizon		Mavi ufuk
+Blue density		Mavi yoğunluğu
+Cloud colour		Bulut rengi
+Cloud image		Bulut görseli
+Sun image		Güneş görseli
+Moon image		Ay görseli
+FOG		SİS
+WAVES		DALGALAR
+SURFACE		YÜZEY
+Normal map		Normal haritası
+BACK TO SHARED		PAYLAŞILANA DÖN
+COMPARE		KARŞILAŞTIR
+APPLY TO		UYGULA:
+ME		BANA
+PARCEL		PARSEL
+Not yours to copy, so it cannot be saved. Start from one of your own to keep changes.		Kopyalama izniniz yok, bu yüzden kaydedilemez. Değişiklikleri saklamak için kendi öğelerinizden biriyle başlayın.
+Click a frame to edit it. Drag a sky, water or day from the library onto a track.		Düzenlemek için bir kareye tıklayın. Kitaplıktan bir gökyüzü, su veya günü bir ize sürükleyin.
+Previewing only. Nothing is applied until you say so.		Yalnızca önizleme. Siz istemeden hiçbir şey uygulanmaz.
+This is your own lighting now.		Bu artık sizin kendi aydınlatmanız.
+Nothing changes until you touch a control.		Bir denetime dokunana kadar hiçbir şey değişmez.
+Save or revert first: Quick mode works on what you see.		Önce kaydedin veya geri çevirin: Hızlı mod gördüğünüz şey üzerinde çalışır.
+Save or revert first.		Önce kaydedin veya geri çevirin.
+Pill		Hap
+Soft		Yumuşak
+Classic		Klasik
+S24 Glass		S24 Cam
+Starship		Yıldız gemisi
+Cyber		Siber
+Living centre		Canlı merkez
+Clusters		Kümeler
+Button style		Düğme stili
+The shape of ordinary buttons, coloured by the S24 theme. Classic keeps the skin's own look.		Sıradan düğmelerin şekli, S24 temasıyla renklendirilir. Klasik, dış görünümün kendi stilini korur.
+Right-click menu		Sağ tık menüsü
+Rings of segments around the pointer in three looks, or the classic drop-down list. Type while a ring is open to find an action.		İmlecin çevresinde üç görünümlü dilimli halkalar ya da klasik açılır liste. Halka açıkken bir eylem bulmak için yazın.
+Menu transparency		Menü saydamlığı
+Higher values show more of the world through ring and list menus.		Yüksek değerler halka ve liste menülerinin ardındaki dünyayı daha fazla gösterir.
+Top of screen		Ekranın üstü
+Menus and controls as floating islands with the world behind them and the location on a pill, or the classic solid bar. A docked navigation bar brings the classic bar back.		Arkasında dünyanın göründüğü, konumun hap biçiminde yazıldığı yüzen adalar halinde menüler ve denetimler ya da klasik düz çubuk. Sabitlenmiş gezinme çubuğu klasik çubuğu geri getirir.
+512 px and up		512 px ve üzeri
+1024 px and up		1024 px ve üzeri
+2048 px and up		2048 px ve üzeri
+Click through transparent areas		Saydam alanlardan tıklama geçsin
+Clicks, hover and sit pass through the see-through parts of a texture to whatever is behind. On by default.		Tıklama, üzerine gelme ve oturma, dokunun saydam kısımlarından geçip arkadakine ulaşır. Varsayılan olarak açık.
+Automatic alpha masks		Otomatik alfa maskeleri
+Draws cut-out textures such as foliage and fences with hard edges, which sorts better than blending. Rigged mesh is never affected. On by default.		Yapraklar ve çitler gibi kesik dokuları sert kenarlı çizer; bu, harmanlamadan daha iyi sıralanır. Rigli mesh hiçbir zaman etkilenmez. Varsayılan olarak açık.
+Masks on HUDs and fullbright		HUD ve fullbright maskeleri
+The same automatic masking for HUD attachments and fullbright faces. On by default.		HUD eklentileri ve fullbright yüzler için aynı otomatik maskeleme. Varsayılan olarak açık.
+How far behind a surface a ray may end up and still count as a hit. Higher closes gaps but can smear edges; 0 accepts exact crossings only.		Bir ışının yüzeyin ne kadar arkasında kalıp yine de isabet sayılabileceği. Yüksek değer boşlukları kapatır ama kenarları bulaştırabilir; 0 yalnızca tam kesişmeleri kabul eder.
+Reflections reach full strength at this glossiness (never below 0.70) and fade out over the 0.15 of glossiness beneath it. Lower = more surfaces get real screen-space reflections, but pulls in far more ordinary (non-mirror) geometry and costs more GPU time. Separate from the reflection probe gate on the Materials tab, which affects probes, not SSR.		Yansımalar bu cila değerinde tam güce ulaşır (asla 0.70 altında değil) ve altındaki 0.15'lik cila aralığında söner. Düşük = daha çok yüzey gerçek ekran uzayı yansıması alır, ama çok daha fazla sıradan (ayna olmayan) geometri de dahil olur ve GPU süresi artar. Malzemeler sekmesindeki yansıma sondası eşiğinden ayrıdır; o eşik SSR'yi değil sondaları etkiler.
+Skips reflection rays that start closer to the camera than this distance, in metres.		Kameraya bu mesafeden (metre) daha yakın başlayan yansıma ışınlarını atlar.
+SSR Reach		SSR erimi
+How far a reflection ray can travel, in metres. Beyond it the reflection probe shows instead.		Bir yansıma ışınının gidebileceği mesafe (metre). Ötesinde yansıma sondası görünür.
+SSR Reach Fade		SSR erim sönmesi
+How sharply a reflection fades near the reach limit. Higher keeps it solid longer, then drops faster.		Yansımanın erim sınırı yakınında ne kadar keskin söndüğü. Yüksek değer daha uzun süre dolgun tutar, sonra daha hızlı düşürür.
+SSR Thickness		SSR kalınlığı
+How much a stretched or sloping surface may still count as a hit. Higher closes gaps on slanted surfaces; too high smears edges.		Gerilmiş veya eğimli bir yüzeyin ne kadarının yine de isabet sayılabileceği. Yüksek değer eğimli yüzeylerdeki boşlukları kapatır; çok yüksek kenarları bulaştırır.
+SSR Roughness Blur		SSR pürüz bulanıklığı
+How much rough surfaces blur their reflection. 0 keeps every reflection sharp.		Pürüzlü yüzeylerin yansımayı ne kadar bulanıklaştırdığı. 0 tüm yansımaları keskin tutar.
+SSR Edge Hold		SSR kenar tutma
+Higher keeps reflections solid closer to the screen edge; lower fades them out earlier.		Yüksek değer yansımaları ekran kenarına daha yakın dolgun tutar; düşük değer daha erken söndürür.
+SSR Grazing Hold		SSR sıyırma açısı tutma
+Higher keeps reflections solid at glancing angles; lower fades them out earlier.		Yüksek değer yansımaları sıyırma açılarında dolgun tutar; düşük değer daha erken söndürür.
+SSR March Blend		SSR yürütme geçişi
+March step where reflection hits start to fade out. Hits found before it stay solid; hits found after it fade away. 128 never fades.		Yansıma isabetlerinin sönmeye başladığı yürütme adımı. Öncesinde bulunanlar dolgun kalır, sonrasında bulunanlar söner. 128 hiç söndürmez.
+SSR March Softness		SSR yürütme yumuşaklığı
+Width of the fade around the March Blend step, in march steps. 0 is a hard cut; higher is a gradual blend.		Yürütme geçişi adımı çevresindeki sönme genişliği (adım olarak). 0 keskin keser; yüksek değer kademeli geçiş yapar.
+SSR Dissolve Start		SSR çözülme başlangıcı
+March step where the distance dissolve begins. Before it reflections stay sharp and exact.		Mesafeye bağlı çözülmenin başladığı yürütme adımı. Öncesinde yansımalar keskin ve tam kalır.
+SSR Dissolve Range		SSR çözülme aralığı
+Number of march steps over which the dissolve ramps from nothing to full strength after its start. Larger is more gradual.		Çözülmenin başlangıçtan sonra sıfırdan tam güce çıktığı adım sayısı. Büyük değer daha kademelidir.
+SSR Dissolve Gap Fill		SSR çözülme boşluk dolgusu
+How much further behind the ray a smoothly continuous surface is still accepted as the dissolve ramps in, so gaps on flat and grazing surfaces close up. 0 is off.		Çözülme arttıkça kesintisiz düzgün bir yüzeyin ışının ne kadar daha arkasında kabul edileceği; böylece düz ve sıyırma açılı yüzeylerdeki boşluklar kapanır. 0 kapalı.
+SSR Dissolve Blur		SSR çözülme bulanıklığı
+How much blurrier far reflections get as the dissolve ramps in, so what remains reads as a soft suggestion of the shape. 0 is off.		Çözülme arttıkça uzak yansımaların ne kadar bulanıklaştığı; geriye şeklin yumuşak bir izi kalır. 0 kapalı.
+SSR Neighbour Fill		SSR komşu dolgusu
+Where a reflection ray misses after passing behind a flat surface, a neighbouring pixel on that surface this many pixels away is asked what it hits, then the ray is retried. Fills banding gaps; 0 is off.		Bir yansıma ışını düz bir yüzeyin arkasından geçip ıskaladığında, o yüzeyde bu kadar piksel uzaktaki komşu piksele neye isabet ettiği sorulur ve ışın yeniden denenir. Bantlaşma boşluklarını doldurur; 0 kapalı.
+SSR Brightness		SSR parlaklığı
+Brightness boost on screen-space reflection hits.		Ekran uzayı yansıma isabetlerinde parlaklık artışı.
+SSR Saturation		SSR doygunluğu
+Colour saturation of reflection hits. 1 leaves the colour unchanged before the brightness boost.		Yansıma isabetlerinin renk doygunluğu. 1, parlaklık artışından önce rengi değiştirmez.
+SSR Highlight Pop		SSR ışık vurgusu
+Extra lift for bright light sources (lamps, screens, windows) in reflections.		Yansımalardaki parlak ışık kaynaklarına (lamba, ekran, pencere) ek vurgu.
+Grass Height Offset (m)		Çim yüksekliği kayması (m)
+Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change.		Tüm çimi zemine göre yükseltir veya alçaltır. Küçük bir eksi değer çimlerin altındaki boşluğu kapatır. Değişikliği yalnızca siz görürsünüz.
+Decode textures on the GPU		Dokuları GPU'da çöz
+EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once.		DENEYSEL: 512x512 ve daha büyük JPEG 2000 dokuları CPU yerine GPU'da (OpenCL) çözer; dokular yüklenirken CPU çekirdekleri boşalır. Herhangi bir sorunda CPU'ya döner. Hemen etkili olur.
+Smallest texture on the GPU		GPU'da en küçük doku
+Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point.		En az bu büyüklükteki (genişlik x yükseklik) dokular GPU'da çözülür; daha küçükleri aynı hızda olduğu CPU'da kalır. Denge noktası 1024'tür.
+GPU decodes at once		Aynı anda GPU çözümü
+How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy.		GPU'nun aynı anda kaç doku çözdüğü. GPU doluyken gelen büyük doku CPU'da çözülür; düşük sayı CPU'ya, yüksek sayı GPU'ya yüklenir. 2, GPU'yu meşgul tutar.
+Picking		Seçme
+Automatic Masking		Otomatik maskeleme
+Reach and Shape		Erim ve şekil
+Grass		Çim
+GPU Texture Decode		GPU doku çözme
+NOW PLAYING		ŞİMDİ ÇALIYOR
+parcel		parsel
+in use		kullanımda
+avatar		avatar
+outside		dışarıda
+this parcel		bu parsel
+Start		Başlat
+Play		Oynat
+NEARBY MEDIA		YAKINDAKİ MEDYA
+Stop all		Tümünü durdur
+Start all		Tümünü başlat
+Less		Daha az
+This parcel		Bu parsel
+Outside		Dışarıda
+No media nearby		Yakında medya yok
+Sound and media preferences		Ses ve medya tercihleri
+CAMERA VIEWS		KAMERA GÖRÜNÜMLERİ
+GRAPHICS PRESETS		GRAFİK ÖN AYARLARI
+Click to mute or unmute		Susturmak veya açmak için tıklayın
+off		kapalı
+VOLUME		SES DÜZEYİ
+Master		Ana ses
+Gesture sounds		Jest sesleri
+Click a name to mute it.		Susturmak için bir ada tıklayın.
+Glass Slate		Cam levha
+Cut Deck		Kesik deste
+Frameless		Çerçevesiz
+As the design has it		Tasarımdaki gibi
+Square		Kare
+Rounded		Yuvarlak
+Chamfer		Pahlı
+Hairline		Kıl çizgi
+Gradient		Gradyan
+Top line		Üst çizgi
+Outline		Dış çizgi
+Glow		Parıltı
+Line and shadow		Çizgi ve gölge
+Separate		Ayrı
+Merged		Birleşik
+Strip		Şerit
+Plain		Sade
+Follow opacity settings		Opaklık ayarını izle
+Solid		Opak
+Light glass		Hafif cam
+Clear glass		Saydam cam
+A ready-made look: colours, window shapes and effects together.		Hazır bir görünüm: renkler, pencere şekilleri ve efektler bir arada.
+Open Theme Studio		Tema Stüdyosunu aç
+Hue		Ton
+Lightness		Açıklık
+Themes		Temalar
+All colours		Tüm renkler
+Shape		Şekil
+Changes show at once. Closing without Keep puts the old look back.		Değişiklikler hemen görünür. Tut'a basmadan kapatırsanız eski görünüm geri gelir.
+Keep		Tut
+Text		Metin
+Dim text		Soluk metin
+Muted text		Silik metin
+Warning		Uyarı
+Error		Hata
+Text on accent		Vurgu üstü metin
+Faint washes		Hafif dolgular
+Dark		Koyu
+Base colours		Temel renkler
+Text and signal colours		Metin ve uyarı renkleri
+The accents are following Windows.		Vurgu renkleri Windows'u izliyor.
+The ground is adjusted so that text stays readable.		Metin okunabilir kalsın diye zemin ayarlandı.
+Sample window		Örnek pencere
+Ordinary text		Normal metin
+Dim text, for details		Soluk metin, ayrıntılar için
+Muted text, for hints		Silik metin, ipuçları için
+A highlighted row		Vurgulanmış satır
+Effect		Efekt
+The skin's accent colour.		Temanın vurgu rengi.
+Many names follow this one, so a change here spreads widely.		Birçok ad bunu izler; buradaki değişiklik geniş alana yayılır.
+Follows		İzlediği
+Set by this theme		Bu temada ayarlı
+Not set by this theme		Bu temada ayarlı değil
+Flash		Yak söndür
+Followed by [COUNT]		Bunu izleyen: [COUNT]
+Chat colours		Sohbet renkleri
+Elements		Öğeler
+[COUNT] colours		[COUNT] renk
+Every window follows the theme.		Tüm pencereler temayı izliyor.
+Frame and colour		Çerçeve ve renk
+Frame		Çerçeve
+Colour		Renk
+Window design		Pencere tasarımı
+Corners		Köşeler
+Drop shadow		Alt gölge
+Focus highlight		Odak vurgusu
+Title bar		Başlık çubuğu
+Title strip		Başlık şeridi
+See-through		Saydamlık
+Frosted blur		Buzlu cam bulanıklığı
+Reset every window to the default		Tüm pencereleri varsayılana döndür
+Buttons, menus and bars		Düğmeler, menüler, çubuklar
+Top bar		Üst çubuk
+Docked bar		Sabit çubuk
+Floating glass bar		Yüzen cam çubuk
+Left toolbar		Sol araç çubuğu
+Right toolbar		Sağ araç çubuğu
+Bottom toolbar		Alt araç çubuğu
+Window fade-in		Pencere belirme efekti
+Windows fade in		Pencereler yavaşça belirsin
+Fade-in time		Belirme süresi
+Interface tone		Arayüz tonu
+Windows and panels		Pencereler ve paneller
+Menu bar and pie menu		Menü çubuğu ve pasta menüsü
+Buttons and icons		Düğmeler ve simgeler
+Text, chat and tooltips		Metin, sohbet ve ipuçları
+Inventory		Envanter
+Map and world overlays		Harita ve dünya katmanları
+Script editor		Komut dosyası düzenleyicisi
+Everything else		Diğer her şey
+Windows with their own look		Kendi görünümü olan pencereler
+Imported [NAME].		[NAME] içe aktarıldı.
+Theme exported.		Tema dışa aktarıldı.
+The theme could not be exported.		Tema dışa aktarılamadı.
+Built-in		Yerleşik
+Yours		Sizin
+No themes were found.		Tema bulunamadı.
+Applied [NAME].		[NAME] uygulandı.
+Save as my theme		Temam olarak kaydet
+All colours (for editing by hand)		Tüm renkler (elle düzenlemek için)
+Import theme file		Tema dosyası içe al
+My theme		Temam
+Export theme file		Tema dosyası dışa ver
+Click again to delete		Silmek için yine tıklayın
+Delete my theme		Temamı sil
+Delete [NAME]? Click again to confirm.		[NAME] silinsin mi? Onaylamak için yine tıklayın.
+Deleted [NAME].		[NAME] silindi.
+The theme could not be deleted.		Tema silinemedi.
+Colours, window design, chat colours and picture effects are all set there.		Renkler, pencere tasarımı, sohbet renkleri ve görüntü efektlerinin hepsi orada ayarlanır.
+Light theme		Açık tema
+Dark theme		Koyu tema
+Hard edge		Keskin kenar
+Apply		Uygula
+Applied. Closing now keeps this look.		Uygulandı. Kapatınca bu görünüm korunur.
+Changes show at once. Closing without Apply puts the old look back.		Değişiklikler hemen görünür. Uygula’ya basmadan kapatırsanız eski görünüm geri gelir.

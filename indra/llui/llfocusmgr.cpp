@@ -381,18 +381,6 @@ void LLFocusMgr::setMouseCapture( LLMouseHandler* new_captor )
 		LLMouseHandler* old_captor = mMouseCaptor;
 		mMouseCaptor = new_captor;
 		
-		if (LLView::sDebugMouseHandling)
-		{
-			if (new_captor)
-			{
-                LL_INFOS() << "New mouse captor: " << new_captor->getName() << LL_ENDL;
-			}
-			else
-			{
-                LL_INFOS() << "New mouse captor: NULL" << LL_ENDL;
-			}
-		}
-			
 		if( old_captor )
 		{
 			old_captor->onMouseCaptureLost();

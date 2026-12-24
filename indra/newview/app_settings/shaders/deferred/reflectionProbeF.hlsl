@@ -74,8 +74,16 @@ Texture2D sceneMap : register(t19);
 // S24: tunable, not a hardcoded `glossiness >= 0.9` literal.
 // screenSpaceReflUtil.hlsl's own vignette (`clamp(glossiness*3-1.7,0,1)`) already fades
 // SSR out below ~0.567.
+#ifndef LL_SSR_GLOSS_DECLARED
+#define LL_SSR_GLOSS_DECLARED
 uniform float ssrGlossThreshold;
+#endif
 uniform float ssr_miss_fill;
+
+// [S24] SSR runs from where screenSpaceReflUtil.hlsl's soft gate starts (full strength at max(threshold, 0.70), fading over the 0.15
+// beneath it). A hard `glossiness >= threshold` test here cut pixels off before that fade could act, so at a high threshold SSR
+// flickered on and off texel to texel.
+bool ssrGlossGate(float glossiness) { return glossiness >= max(ssrGlossThreshold, 0.70) - 0.15; }
 
 // Deferred lighting reads the SSR pass result (/deferred/ssrF.hlsl) from ssrBuffer instead
 // of tracing inline. softenLight sets ssr_from_buffer per frame; forward programs leave it at 0
@@ -719,7 +727,14 @@ void sampleProbesDual(float3 pos, float3 dir, float lodA, float lodB, bool wantA
     bool tOn[4];
     float3 tCol[8];
     tType[0] = 0;         tIdx[0] = wIdx[0];  tOn[0] = have_auto && !(have_manual && wCov[1] >= 1.0);
-    tType[1] = 0;         tIdx[1] = wIdx2[0]; tOn[1] = tOn[0] && wIdx2[0] >= 0 && wCov[0] < 1.0;
+    // [S24] A smaller runner-up under a fully covering champion (the master cube inside the sky
+    // probe) is laid over it by its own coverage, instead of being cut off at half its radius.
+    bool nested = wIdx2[0] >= 0 && wCov[0] >= 1.0 && refSphere[max(wIdx2[0], 0)].w < refSphere[max(wIdx[0], 0)].w;
+    tType[1] = 0;         tIdx[1] = wIdx2[0]; tOn[1] = tOn[0] && wIdx2[0] >= 0 && (wCov[0] < 1.0 || nested);
+    if (nested)
+    {
+        wCov[0] = 1.0 - wCov2[0]; // resolveProbeTaps() then weights the runner-up by wCov2[0]
+    }
     tType[2] = wType[1];  tIdx[2] = wIdx[1];  tOn[2] = have_manual;
     tType[3] = wType2[1]; tIdx[3] = wIdx2[1]; tOn[3] = have_manual && wIdx2[1] >= 0 && wCov[1] < 1.0;
     tCol[0] = float3(0, 0, 0);
@@ -1039,7 +1054,7 @@ void doProbeSample(inout float3 ambenv, inout float3 glossenv,
     // S24: cube_snapshot != 1 avoids recursively sampling the screen during a reflection-
     // probe capture itself.
 #ifdef SSR
-    if (cube_snapshot != 1 && glossiness >= ssrGlossThreshold)
+    if (cube_snapshot != 1 && ssrGlossGate(glossiness))
     {
         // Cube sample scale before the SSR blend. A hit (ssr.a -> 1) replaces it; a miss keeps
         // this fraction of the probe reflection (RenderSSRMissFill).
@@ -1111,7 +1126,7 @@ void sampleReflectionProbesWater(inout float3 ambenv, inout float3 glossenv,
     }
 
 #ifdef SSR
-    if (cube_snapshot != 1 && glossiness >= ssrGlossThreshold)
+    if (cube_snapshot != 1 && ssrGlossGate(glossiness))
     {
         float4 ssr = float4(0, 0, 0, 0);
         if (!legacy)

@@ -23,6 +23,31 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from lldrawpoolbump.cpp of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2003&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #include "llviewerprecompiledheaders.h"
@@ -35,8 +60,7 @@
 #include "m3math.h"
 #include "m4math.h"
 #include "v4math.h"
-#include "llglheaders.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "DXCubeMap.h"
 #include "lldrawable.h"
 #include "llface.h"
@@ -44,7 +68,6 @@
 #include "llstartup.h"
 #include "llviewercamera.h"
 #include "llviewertexturelist.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llspatialpartition.h"
 #include "llviewershadermgr.h"
@@ -64,8 +87,8 @@ LLBumpImageList gBumpImageList;
 
 const S32 STD_BUMP_LATEST_FILE_VERSION = 1;
 
-const U32 VERTEX_MASK_SHINY = LLVertexBuffer::MAP_VERTEX | LLVertexBuffer::MAP_NORMAL | LLVertexBuffer::MAP_COLOR;
-const U32 VERTEX_MASK_BUMP = LLVertexBuffer::MAP_VERTEX |LLVertexBuffer::MAP_TEXCOORD0 | LLVertexBuffer::MAP_TEXCOORD1;
+const U32 VERTEX_MASK_SHINY = DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_NORMAL | DXVertexBuffer::MAP_COLOR;
+const U32 VERTEX_MASK_BUMP = DXVertexBuffer::MAP_VERTEX |DXVertexBuffer::MAP_TEXCOORD0 | DXVertexBuffer::MAP_TEXCOORD1;
 
 U32 LLDrawPoolBump::sVertexMask = VERTEX_MASK_SHINY;
 
@@ -157,8 +180,8 @@ void LLStandardBumpmap::addstandard()
         // derive a gradient - block-compression quantization error gets
         // amplified by that subtraction into visible artifacts. Opted out of
         // compression via the same allow_compression mechanism
-        // LLFontBitmapCache uses for glyph atlases (gradient-sensitive data).
-        if (LLImageDX* bump_gl_tex = gStandardBumpmapList[LLStandardBumpmap::sStandardBumpmapCount].mImage->getGLTexture())
+        // DXFontBitmapCache uses for glyph atlases (gradient-sensitive data).
+        if (DXImage* bump_gl_tex = gStandardBumpmapList[LLStandardBumpmap::sStandardBumpmapCount].mImage->getGLTexture())
         {
             bump_gl_tex->setAllowCompression(false);
         }
@@ -213,7 +236,7 @@ void LLDrawPoolBump::renderGroup(LLSpatialGroup* group, U32 type, bool texture =
         applyModelMatrix(params);
 
         params.mVertexBuffer->setBuffer();
-        params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+        params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
     }
 }
 
@@ -617,7 +640,7 @@ void LLRenderPass::pushBumpBatch(LLDrawInfo& params, bool texture, bool batch_te
         if (params.mTextureMatrix)
         {
             gDX.getTexUnit(0)->activate();
-            gDX.matrixMode(LLRender::MM_TEXTURE);
+            gDX.matrixMode(DXRender::MM_TEXTURE);
             gDX.loadMatrix((F32*) params.mTextureMatrix->mMatrix);
             gPipeline.mTextureMatrixOps++;
 
@@ -626,20 +649,20 @@ void LLRenderPass::pushBumpBatch(LLDrawInfo& params, bool texture, bool batch_te
     }
 
     params.mVertexBuffer->setBuffer();
-    params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+    params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
 
     if (tex_setup)
     {
         gDX.getTexUnit(0)->activate();
-        gDX.matrixMode(LLRender::MM_TEXTURE);
+        gDX.matrixMode(DXRender::MM_TEXTURE);
         gDX.loadIdentity();
-        gDX.matrixMode(LLRender::MM_MODELVIEW);
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
     }
 }
 
 namespace
 {
-    LLHLSLShader* shader = nullptr;
+    DXShaderProgram* shader = nullptr;
     S32 cube_channel = -1;
     S32 diffuse_channel = -1;
 
@@ -660,7 +683,7 @@ namespace
         }
 
         // bind exposure map so fullbright shader can cancel out exposure
-        S32 channel = shader->enableTexture(LLShaderMgr::EXPOSURE_MAP);
+        S32 channel = shader->enableTexture(DXShaderLibrary::EXPOSURE_MAP);
         if (channel > -1)
         {
             gDX.getTexUnit(channel)->bind(&gPipeline.mExposureMap);
@@ -686,7 +709,7 @@ namespace
         if (cube_map && use_legacy_env_map)
         {
             gDX.getTexUnit(1)->disable();
-            cube_channel = shader->enableTexture(LLViewerShaderMgr::ENVIRONMENT_MAP, LLTexUnit::TT_CUBE_MAP);
+            cube_channel = shader->enableTexture(LLViewerShaderMgr::ENVIRONMENT_MAP, DXTexUnit::TT_CUBE_MAP);
             cube_map->enableTexture(cube_channel);
             diffuse_channel = shader->enableTexture(LLViewerShaderMgr::DIFFUSE_MAP);
 
@@ -788,7 +811,7 @@ namespace
 
         shader->bind();
 
-        gDX.setSceneBlendType(LLRender::BT_MULT_X2);
+        gDX.setSceneBlendType(DXRender::BT_MULT_X2);
     }
 
     void renderBump(LLDrawPoolBump& pool)
@@ -864,8 +887,8 @@ namespace
 
     void endBump()
     {
-        LLHLSLShader::unbind();
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        DXShaderProgram::unbind();
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
     }
 }
 
@@ -895,21 +918,21 @@ void DXDrawPoolBump::renderDeferred(LLDrawPoolBump& pool, S32 pass)
 
         gDeferredBumpProgram.bind(rigged);
 
-        // bump_channel is resolved via LLHLSLShader::enableTexture()'s shader-reflection
+        // bump_channel is resolved via DXShaderProgram::enableTexture()'s shader-reflection
         // lookup (bumpF.hlsl declares bumpMap at register t1); LLDrawPoolBump::bindBumpMap()
         // (lldrawpoolbump.cpp) is backend-agnostic and does the actual per-drawinfo texture
         // selection from bump_code. diffuse_channel stays hardcoded to unit 0 below -
         // bumpF.hlsl samples diffuse at t0.
-        S32 bump_channel = LLHLSLShader::sCurBoundShaderPtr->enableTexture(LLViewerShaderMgr::BUMP_MAP);
+        S32 bump_channel = DXShaderProgram::sCurBoundShaderPtr->enableTexture(LLViewerShaderMgr::BUMP_MAP);
         if (bump_channel > -1)
         {
-            gDX.getTexUnit(bump_channel)->unbind(LLTexUnit::TT_TEXTURE);
+            gDX.getTexUnit(bump_channel)->unbind(DXTexUnit::TT_TEXTURE);
         }
 
         const LLVOAvatar* lastAvatar = nullptr;
         U64 lastMeshId = 0;
         bool skipLastSkin = false;
-        // setMinimumAlpha() (llhlslshader.cpp) does a gDX.flush() plus a uniform
+        // setMinimumAlpha() (DXShaderProgram.cpp) does a gDX.flush() plus a uniform
         // upload, so it's gated behind a last-value comparison rather than called
         // per draw item. -1.f is outside mAlphaMaskCutoff's valid [0,1] range so
         // the first item always uploads once.
@@ -923,7 +946,7 @@ void DXDrawPoolBump::renderDeferred(LLDrawPoolBump& pool, S32 pass)
             if (lastAlphaMaskCutoff != params.mAlphaMaskCutoff)
             {
                 lastAlphaMaskCutoff = params.mAlphaMaskCutoff;
-                LLHLSLShader::sCurBoundShaderPtr->setMinimumAlpha(lastAlphaMaskCutoff);
+                DXShaderProgram::sCurBoundShaderPtr->setMinimumAlpha(lastAlphaMaskCutoff);
             }
             if (bump_channel > -1)
             {
@@ -946,18 +969,18 @@ void DXDrawPoolBump::renderDeferred(LLDrawPoolBump& pool, S32 pass)
             }
             else
             {
-                gDX.getTexUnit(0)->unbindFast(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbindFast(DXTexUnit::TT_TEXTURE);
             }
 
             params.mVertexBuffer->setBuffer();
-            params.mVertexBuffer->drawRange(LLRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
+            params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
         }
 
         if (bump_channel > -1)
         {
-            LLHLSLShader::sCurBoundShaderPtr->disableTexture(LLViewerShaderMgr::BUMP_MAP);
+            DXShaderProgram::sCurBoundShaderPtr->disableTexture(LLViewerShaderMgr::BUMP_MAP);
         }
-        LLHLSLShader::sCurBoundShaderPtr->unbind();
+        DXShaderProgram::sCurBoundShaderPtr->unbind();
         gDX.getTexUnit(0)->activate();
     }
 }
@@ -1001,7 +1024,7 @@ void DXDrawPoolBump::renderPostDeferred(LLDrawPoolBump& pool, S32 pass)
         }
         else
         {
-            gDX.setSceneBlendType(LLRender::BT_ALPHA); // the state endBump() would have left
+            gDX.setSceneBlendType(DXRender::BT_ALPHA); // the state endBump() would have left
         }
     }
 }

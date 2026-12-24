@@ -40,7 +40,7 @@
 #include "lleventflags.h"
 #include "llfloaterreg.h"
 #include "llfloaterpopout.h"
-#include "llrender.h"
+#include "DXRender.h"
 #include "lltooltip.h"
 
 #include "llagent.h"
@@ -63,7 +63,6 @@
 #include "llviewerwindow.h"
 #include "lltrans.h"
 
-#include "llglheaders.h"
 
 // # Constants
 static constexpr F32 MAP_DEFAULT_SCALE = 128.f;
@@ -83,27 +82,27 @@ constexpr F32 GODLY_TELEPORT_HEIGHT = 200.f;
 constexpr F32 BIG_DOT_RADIUS = 5.f;
 bool LLWorldMapView::sHandledLastClick = false;
 
-LLUIImagePtr LLWorldMapView::sAvatarSmallImage = NULL;
-LLUIImagePtr LLWorldMapView::sAvatarYouImage = NULL;
-LLUIImagePtr LLWorldMapView::sAvatarYouLargeImage = NULL;
-LLUIImagePtr LLWorldMapView::sAvatarLevelImage = NULL;
-LLUIImagePtr LLWorldMapView::sAvatarAboveImage = NULL;
-LLUIImagePtr LLWorldMapView::sAvatarBelowImage = NULL;
-LLUIImagePtr LLWorldMapView::sAvatarUnknownImage = NULL;
+DXUIImagePtr LLWorldMapView::sAvatarSmallImage = NULL;
+DXUIImagePtr LLWorldMapView::sAvatarYouImage = NULL;
+DXUIImagePtr LLWorldMapView::sAvatarYouLargeImage = NULL;
+DXUIImagePtr LLWorldMapView::sAvatarLevelImage = NULL;
+DXUIImagePtr LLWorldMapView::sAvatarAboveImage = NULL;
+DXUIImagePtr LLWorldMapView::sAvatarBelowImage = NULL;
+DXUIImagePtr LLWorldMapView::sAvatarUnknownImage = NULL;
 
-LLUIImagePtr LLWorldMapView::sTelehubImage = NULL;
-LLUIImagePtr LLWorldMapView::sInfohubImage = NULL;
-LLUIImagePtr LLWorldMapView::sHomeImage = NULL;
-LLUIImagePtr LLWorldMapView::sEventImage = NULL;
-LLUIImagePtr LLWorldMapView::sEventMatureImage = NULL;
-LLUIImagePtr LLWorldMapView::sEventAdultImage = NULL;
+DXUIImagePtr LLWorldMapView::sTelehubImage = NULL;
+DXUIImagePtr LLWorldMapView::sInfohubImage = NULL;
+DXUIImagePtr LLWorldMapView::sHomeImage = NULL;
+DXUIImagePtr LLWorldMapView::sEventImage = NULL;
+DXUIImagePtr LLWorldMapView::sEventMatureImage = NULL;
+DXUIImagePtr LLWorldMapView::sEventAdultImage = NULL;
 
-LLUIImagePtr LLWorldMapView::sTrackCircleImage = NULL;
-LLUIImagePtr LLWorldMapView::sTrackArrowImage = NULL;
+DXUIImagePtr LLWorldMapView::sTrackCircleImage = NULL;
+DXUIImagePtr LLWorldMapView::sTrackArrowImage = NULL;
 
-LLUIImagePtr LLWorldMapView::sClassifiedsImage = NULL;
-LLUIImagePtr LLWorldMapView::sForSaleImage = NULL;
-LLUIImagePtr LLWorldMapView::sForSaleAdultImage = NULL;
+DXUIImagePtr LLWorldMapView::sClassifiedsImage = NULL;
+DXUIImagePtr LLWorldMapView::sForSaleImage = NULL;
+DXUIImagePtr LLWorldMapView::sForSaleAdultImage = NULL;
 
 S32 LLWorldMapView::sTrackingArrowX = 0;
 S32 LLWorldMapView::sTrackingArrowY = 0;
@@ -404,12 +403,12 @@ void LLWorldMapView::draw()
     S32 level = LLWorldMipmap::scaleToLevel(mMapScale);
 
     LLLocalClipRect clip(getLocalRect());
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
 
     // Draw background rectangle
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     gDX.color4fv(mBackgroundColor.mV);
     dx_rect_2d(0, height, width, 0);
 
@@ -421,7 +420,7 @@ void LLWorldMapView::draw()
     LLColor4 kv_accent;
     {
         LLColor4 other;
-        kvui::themeColors(llclamp(gSavedSettings.getS32("KVPrefsTheme"), 0, kvui::kThemeCount - 1), kv_accent, other);
+        kvui::themeColors(kvui::windowTheme(this), kv_accent, other);
     }
 
     // Draw per sim overlayed information (names, mature, offline...)
@@ -470,8 +469,8 @@ void LLWorldMapView::draw()
             // Draw a transparent red square over down sims
             gDX.color4f(0.2f, 0.0f, 0.0f, 0.4f);
 
-            gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
-            gDX.begin(LLRender::TRIANGLES);
+            gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+            gDX.begin(DXRender::TRIANGLES);
             {
                 gDX.vertex2f(left, top);
                 gDX.vertex2f(left, bottom);
@@ -497,7 +496,7 @@ void LLWorldMapView::draw()
                 {
                     gDX.getTexUnit(0)->bind(overlayimage);
                     gDX.color4f(1.f, 1.f, 1.f, 1.f);
-                    gDX.begin(LLRender::TRIANGLES);
+                    gDX.begin(DXRender::TRIANGLES);
                     {
                         gDX.texCoord2f(0.f, 1.f);
                         gDX.vertex3f(left, top, -0.5f);
@@ -544,7 +543,7 @@ void LLWorldMapView::draw()
             if (gSavedSettings.getBOOL("KVMapBorders"))
             {
                 const LLColor4 edge = info->isAdult() ? LLColor4(1.f, 0.42f, 0.506f, 0.6f) : (info->isPG() ? LLColor4(0.24f, 0.86f, 0.59f, 0.55f) : LLColor4(1.f, 0.706f, 0.329f, 0.6f));
-                gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+                gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
                 dx_rect_2d(LLRect((S32)left, (S32)top, (S32)right, (S32)bottom), edge, false);
             }
         }
@@ -553,14 +552,14 @@ void LLWorldMapView::draw()
         if (mMapScale >= DRAW_TEXT_THRESHOLD)
         {
             static LLCachedControl<bool> print_coords(gSavedSettings, "MapShowGridCoords");
-            static LLFontDX* font = LLFontDX::getFontSansSerifSmallBold();
+            static DXFont* font = DXFont::getFontSansSerifSmallBold();
 
             auto print = [&](std::string text, F32 x, F32 y, bool use_ellipses)
             {
                     font->renderUTF8(text, 0,
                         (F32)llfloor(left + x), (F32)llfloor(bottom + y),
                     LLColor4::white,
-                    LLFontDX::LEFT, LLFontDX::BASELINE, LLFontDX::NORMAL, LLFontDX::DROP_SHADOW,
+                    DXFont::LEFT, DXFont::BASELINE, DXFont::NORMAL, DXFont::DROP_SHADOW,
                     S32_MAX, //max_chars
                     (S32)mMapScale, //max_pixels
                     NULL,
@@ -632,7 +631,7 @@ void LLWorldMapView::draw()
                      true,
                      "You are here",
                      "",
-                     LLFontDX::getFontSansSerifSmall()->getLineHeight()); // offset vertically by one line, to avoid overlap with target tracking
+                     DXFont::getFontSansSerifSmall()->getLineHeight()); // offset vertically by one line, to avoid overlap with target tracking
     }
 
     // Draw the current agent viewing angle
@@ -810,11 +809,11 @@ bool LLWorldMapView::drawMipmapLevel(S32 width, S32 height, S32 level, bool load
                     // Draw the tile
                     DXUIDefault gls_ui;
                     gDX.getTexUnit(0)->bind(simimage.get());
-                    simimage->setAddressMode(LLTexUnit::TAM_CLAMP);
+                    simimage->setAddressMode(DXTexUnit::TAM_CLAMP);
 
                     gDX.color4f(1.f, 1.0f, 1.0f, 1.0f);
 
-                    gDX.begin(LLRender::TRIANGLES);
+                    gDX.begin(DXRender::TRIANGLES);
                     {
                         gDX.texCoord2f(0.f, 1.f);
                         gDX.vertex3f(left, top, 0.f);
@@ -853,7 +852,7 @@ bool LLWorldMapView::drawMipmapLevel(S32 width, S32 height, S32 level, bool load
 // Used for debug only
 void LLWorldMapView::drawTileOutline(S32 level, F32 top, F32 left, F32 bottom, F32 right)
 {
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
     if (level == 1)
         gDX.color3f(1.f, 0.f, 0.f);     // red
     else if (level == 2)
@@ -870,7 +869,7 @@ void LLWorldMapView::drawTileOutline(S32 level, F32 top, F32 left, F32 bottom, F
         gDX.color3f(1.f, 1.f, 1.f);     // white
     else
         gDX.color3f(0.f, 0.f, 0.f);     // black
-    gDX.begin(LLRender::LINE_STRIP);
+    gDX.begin(DXRender::LINE_STRIP);
         gDX.vertex2f(left, top);
         gDX.vertex2f(right, bottom);
         gDX.vertex2f(left, bottom);
@@ -882,7 +881,7 @@ void LLWorldMapView::drawTileOutline(S32 level, F32 top, F32 left, F32 bottom, F
     gDX.end();
 }
 
-void LLWorldMapView::drawGenericItems(const LLSimInfo::item_info_list_t& items, LLUIImagePtr image)
+void LLWorldMapView::drawGenericItems(const LLSimInfo::item_info_list_t& items, DXUIImagePtr image)
 {
     LLSimInfo::item_info_list_t::const_iterator e;
     for (e = items.begin(); e != items.end(); ++e)
@@ -891,13 +890,13 @@ void LLWorldMapView::drawGenericItems(const LLSimInfo::item_info_list_t& items, 
     }
 }
 
-void LLWorldMapView::drawGenericItem(const LLItemInfo& item, LLUIImagePtr image)
+void LLWorldMapView::drawGenericItem(const LLItemInfo& item, DXUIImagePtr image)
 {
     drawImage(item.getGlobalPosition(), image);
 }
 
 
-void LLWorldMapView::drawImage(const LLVector3d& global_pos, LLUIImagePtr image, const LLColor4& color)
+void LLWorldMapView::drawImage(const LLVector3d& global_pos, DXUIImagePtr image, const LLColor4& color)
 {
     LLVector3 pos_map = globalPosToView( global_pos );
     image->draw(ll_round(pos_map.mV[VX] - image->getWidth() /2.f),
@@ -905,7 +904,7 @@ void LLWorldMapView::drawImage(const LLVector3d& global_pos, LLUIImagePtr image,
                 color);
 }
 
-void LLWorldMapView::drawImageStack(const LLVector3d& global_pos, LLUIImagePtr image, U32 count, F32 offset, const LLColor4& color)
+void LLWorldMapView::drawImageStack(const LLVector3d& global_pos, DXUIImagePtr image, U32 count, F32 offset, const LLColor4& color)
 {
     LLVector3 pos_map = globalPosToView( global_pos );
     for(U32 i=0; i<count; i++)
@@ -1012,7 +1011,7 @@ void LLWorldMapView::drawFrustum()
     F32 ctr_x = ((getLocalRect().getWidth() * 0.5f + mPanX)  * LLUI::getScaleFactor().mV[VX]);
     F32 ctr_y = ((getLocalRect().getHeight() * 0.5f + mPanY) * LLUI::getScaleFactor().mV[VY]);
 
-    gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
 
     // Since we don't rotate the map, we have to rotate the frustum.
     gDX.pushMatrix();
@@ -1021,7 +1020,7 @@ void LLWorldMapView::drawFrustum()
 
         // Draw triangle with more alpha in far pixels to make it
         // fade out in distance.
-        gDX.begin( LLRender::TRIANGLES  );
+        gDX.begin( DXRender::TRIANGLES  );
         {
             // get camera look at and left axes
             LLVector3 at_axis = LLViewerCamera::instance().getAtAxis();
@@ -1085,7 +1084,7 @@ void LLWorldMapView::drawTracking(const LLVector3d& pos_global, const LLColor4& 
     LLVector3 pos_local = globalPosToView( pos_global );
     S32 x = ll_round( pos_local.mV[VX] );
     S32 y = ll_round( pos_local.mV[VY] );
-    LLFontDX* font = LLFontDX::getFontSansSerifSmall();
+    DXFont* font = DXFont::getFontSansSerifSmall();
     S32 text_x = x;
     S32 text_y = (S32)(y - sTrackCircleImage->getHeight()/2 - font->getLineHeight());
 
@@ -1126,8 +1125,8 @@ void LLWorldMapView::drawTracking(const LLVector3d& pos_global, const LLColor4& 
             wlabel, 0,
             (F32)text_x,
             (F32)text_y,
-            LLColor4::white, LLFontDX::HCENTER,
-            LLFontDX::BASELINE, LLFontDX::NORMAL, LLFontDX::DROP_SHADOW);
+            LLColor4::white, DXFont::HCENTER,
+            DXFont::BASELINE, DXFont::NORMAL, DXFont::DROP_SHADOW);
 
         if (tooltip != "")
         {
@@ -1137,8 +1136,8 @@ void LLWorldMapView::drawTracking(const LLVector3d& pos_global, const LLColor4& 
                 tooltip, 0,
                 text_x,
                 text_y,
-                LLColor4::white, LLFontDX::HCENTER,
-                LLFontDX::BASELINE, LLFontDX::NORMAL, LLFontDX::DROP_SHADOW);
+                LLColor4::white, DXFont::HCENTER,
+                DXFont::BASELINE, DXFont::NORMAL, DXFont::DROP_SHADOW);
         }
     }
 }
@@ -1231,7 +1230,7 @@ static void drawDot(F32 x_pixels, F32 y_pixels,
              const LLColor4& color,
              F32 relative_z,
              F32 dot_radius,
-             LLUIImagePtr dot_image)
+             DXUIImagePtr dot_image)
 {
     const F32 HEIGHT_THRESHOLD = 7.f;
 
@@ -1252,11 +1251,11 @@ static void drawDot(F32 x_pixels, F32 y_pixels,
         F32 top =       y_pixels + dot_radius;
         F32 bottom =    y_pixels - dot_radius;
 
-        gDX.getTexUnit(0)->unbind(LLTexUnit::TT_TEXTURE);
+        gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         gDX.color4fv( color.mV );
         F32 point = relative_z > HEIGHT_THRESHOLD ? top : bottom; // Y pos of the point of the V
         F32 back = relative_z > HEIGHT_THRESHOLD ? bottom : top; // Y pos of the ends of the V
-        gDX.begin( LLRender::LINES );
+        gDX.begin( DXRender::LINES );
             gDX.vertex2f(left, back);
             gDX.vertex2f(center, point);
             gDX.vertex2f(center, point);
@@ -1275,7 +1274,7 @@ void LLWorldMapView::drawAvatar(F32 x_pixels,
                                 bool unknown_relative_z)
 {
     const F32 HEIGHT_THRESHOLD = 7.f;
-    LLUIImagePtr dot_image = sAvatarLevelImage;
+    DXUIImagePtr dot_image = sAvatarLevelImage;
     if (unknown_relative_z && llabs(relative_z) > HEIGHT_THRESHOLD)
     {
         dot_image = sAvatarUnknownImage;
@@ -1401,7 +1400,7 @@ void LLWorldMapView::drawTrackingCircle( const LLRect& rect, S32 x, S32 y, const
         end_theta -= angle_adjust_y;
     }
 
-    gDX.matrixMode(LLRender::MM_MODELVIEW);
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
     gDX.pushMatrix();
     gDX.translatef((F32)x * LLUI::getScaleFactor().mV[VX], (F32)y * LLUI::getScaleFactor().mV[VY], 0.f);
     dx_washer_segment_2d(outer_radius, inner_radius, start_theta, end_theta, 40, color, color);

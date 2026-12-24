@@ -163,17 +163,7 @@ LLSD LLResourceUploadInfo::generatePostBody()
 	return body;
 }
 
-void LLResourceUploadInfo::logPreparedUpload()
-{
-	LL_INFOS() << "*** Uploading: " << std::endl <<
-		"Type: " << LLAssetType::lookup(mAssetType) << std::endl <<
-		"UUID: " << mAssetId.asString() << std::endl <<
-		"Name: " << mName << std::endl <<
-		"Desc: " << mDescription << std::endl <<
-		"Expected Upload Cost: " << mExpectedUploadCost << std::endl <<
-		"Folder: " << mFolderId << std::endl <<
-		"Asset Type: " << LLAssetType::lookup(mAssetType) << LL_ENDL;
-}
+// [S24] logPreparedUpload() removed: it only fed LL_INFOS, which is compiled out.
 
 LLUUID LLResourceUploadInfo::finishUpload(LLSD& result)
 {
@@ -878,7 +868,6 @@ void LLViewerAssetUpload::AssetInventoryUploadCoproc(LLCoreHttpUtil::HttpCorouti
 	httpOptions->setTimeout(LL_ASSET_UPLOAD_TIMEOUT_SEC);
 
 	LLSD result = uploadInfo->prepareUpload();
-	uploadInfo->logPreparedUpload();
 
 	if (result.has("error"))
 	{

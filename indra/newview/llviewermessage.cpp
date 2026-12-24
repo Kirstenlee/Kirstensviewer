@@ -70,7 +70,7 @@
 #include "llfloaterland.h"
 #include "llfloaterregioninfo.h"
 #include "llfloaterlandholdings.h"
-#include "llfloaterpreference.h"
+#include "kvprefsactions.h"
 #include "llfloatersidepanelcontainer.h"
 #include "llfloatersnapshot.h"
 #include "llhudeffecttrail.h"
@@ -116,7 +116,6 @@
 #include "llvoavatarself.h"
 #include "llvovolume.h"
 #include "llworld.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llfloaterworldmap.h"
 #include "llviewerdisplay.h"
@@ -134,6 +133,7 @@
 
 #include "llexperiencecache.h"
 #include "lluiusage.h"
+#include "llappviewer.h"
 
 extern void on_new_message(const LLSD& msg);
 
@@ -149,7 +149,6 @@ const F32 CAMERA_POSITION_THRESHOLD_SQUARED = 0.001f * 0.001f;
 static const U32 LLREQUEST_PERMISSION_THROTTLE_LIMIT    = 5;     // requests
 static const F32 LLREQUEST_PERMISSION_THROTTLE_INTERVAL = 10.0f; // seconds
 
-extern bool gDebugClicks;
 extern bool gShiftFrame;
 
 // function prototypes
@@ -3483,19 +3482,6 @@ void send_agent_update(bool force_send, bool send_reliable)
 
     msg->addU32Fast(_PREHASH_ControlFlags, control_flags);
 
-    if (gDebugClicks)
-    {
-            if (control_flags & AGENT_CONTROL_LBUTTON_DOWN)
-            {
-                LL_INFOS("Messaging") << "AgentUpdate left button down" << LL_ENDL;
-            }
-
-            if (control_flags & AGENT_CONTROL_LBUTTON_UP)
-            {
-                LL_INFOS("Messaging") << "AgentUpdate left button up" << LL_ENDL;
-        }
-    }
-
     if (send_reliable)
     {
         gAgent.sendReliableMessage();
@@ -6497,7 +6483,7 @@ void process_user_info_reply(LLMessageSystem* msg, void**)
     std::string dir_visibility;
     msg->getString( "UserData", "DirectoryVisibility", dir_visibility);
 
-    LLFloaterPreference::updateUserInfo(dir_visibility);
+    kvact::updateUserInfo(dir_visibility);
     LLFloaterSnapshot::setAgentEmail(email);
 }
 

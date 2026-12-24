@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="load_pref_preset" title="VOORINSTELLING LADEN"><button name="ok" label="OK" /><button name="cancel" label="Annuleer" /><text name="Preset">Selecteer een voorinstelling</text><string name="title_graphic">Grafische voorinstelling laden</string><string name="title_camera">Cameravoorinstelling laden</string></floater>

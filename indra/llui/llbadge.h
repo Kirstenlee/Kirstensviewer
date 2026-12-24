@@ -32,16 +32,16 @@
 #include "lluicolor.h"
 #include "lluictrl.h"
 #include "llstring.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 #include "llview.h"
-#include "llfontvertexbuffer.h"
+#include "DXFontVertexBuffer.h"
 
 //
 // Declarations
 //
 
-class LLFontDX;
-class LLFontVertexBuffer;
+class DXFont;
+class DXFontVertexBuffer;
 class LLScrollContainer;
 class LLUICtrlFactory;
 
@@ -98,10 +98,10 @@ public:
 	{
 		Optional< LLHandle<LLView> >	owner;	// Mandatory in code but not in xml
 		
-		Optional< LLUIImage* >			border_image;
+		Optional< DXUIImage* >			border_image;
 		Optional< LLUIColor >			border_color;
 
-		Optional< LLUIImage* >			image;
+		Optional< DXUIImage* >			image;
 		Optional< LLUIColor >			image_color;
 		
 		Optional< std::string >			label;
@@ -142,13 +142,13 @@ public:
 	void				setDrawAtParentTop(bool draw_at_top) { mDrawAtParentTop = draw_at_top;}
 
 private:
-	LLPointer< LLUIImage >	mBorderImage;
+	LLPointer< DXUIImage >	mBorderImage;
 	LLUIColor				mBorderColor;
 
-	const LLFontDX*			mGLFont;
-    LLFontVertexBuffer      mFontBuffer;
+	const DXFont*			mGLFont;
+    DXFontVertexBuffer      mFontBuffer;
 	
-	LLPointer< LLUIImage >	mImage;
+	LLPointer< DXUIImage >	mImage;
 	LLUIColor				mImageColor;
 	
 	LLUIString				mLabel;

@@ -1007,7 +1007,7 @@ LLOutfitGalleryItem::LLOutfitGalleryItem(const Params& p)
     buildFromFile("panel_outfit_gallery_item.xml");
     if (!sColorSetInitialized)
     {
-        sDefaultTextColor = LLUIColorTable::instance().getColor("White", LLColor4::white);
+        sDefaultTextColor = LLUIColorTable::instance().getColor("UiTextBright", LLColor4::white);
         sDefaultFavoriteColor = LLUIColorTable::instance().getColor("InventoryFavoriteColor", LLColor4::white);
         sColorSetInitialized = true;
     }
@@ -1063,7 +1063,7 @@ void LLOutfitGalleryItem::draw()
         const S32 HPAD = 3;
         const S32 VPAD = 6; // includes padding for text and for the image
         const S32 image_size = 14;
-        static LLPointer<LLUIImage> fav_img = DXRender2D::getInstance()->getUIImage("Inv_Favorite_Star_Full");
+        static LLPointer<DXUIImage> fav_img = DXRender2D::getInstance()->getUIImage("Inv_Favorite_Star_Full");
 
         const F32 alpha = getTransparencyType() == TT_ACTIVE ? 1.0f : getCurrentTransparency();
         dx_draw_scaled_image(
@@ -1094,8 +1094,8 @@ void LLOutfitGalleryItem::setOutfitWorn(bool value)
     std::string worn_string = getString("worn_string", worn_string_args);
     mOutfitWornText->setReadOnlyColor(sDefaultTextColor.get());
     mOutfitNameText->setReadOnlyColor(sDefaultTextColor.get());
-    mOutfitWornText->setFont(value ? LLFontDX::getFontSansSerifBold() : LLFontDX::getFontSansSerifSmall());
-    mOutfitNameText->setFont(value ? LLFontDX::getFontSansSerifBold() : LLFontDX::getFontSansSerifSmall());
+    mOutfitWornText->setFont(value ? DXFont::getFontSansSerifBold() : DXFont::getFontSansSerifSmall());
+    mOutfitNameText->setFont(value ? DXFont::getFontSansSerifBold() : DXFont::getFontSansSerifSmall());
     mOutfitWornText->setValue(value ? worn_string : "");
     mOutfitNameText->setText(mOutfitName); // refresh LLTextViewModel to pick up font changes
 

@@ -28,6 +28,10 @@
 
 #include "lltoast.h"
 
+#include "kvframe.h"
+
+#include "kvdropdown.h"
+
 #include "llbutton.h"
 #include "llfocusmgr.h"
 #include "llnotifications.h"
@@ -124,6 +128,7 @@ LLToast::LLToast(const LLToast::Params& p)
     setCanDrag(false);
 
     mWrapperPanel = getChild<LLPanel>("wrapper_panel");
+    mWrapperPanel->setBackgroundVisible(false);     // [S24] every pop-up is drawn as glass
 
     setBackgroundOpaque(true); // *TODO: obsolete
     updateTransparency();
@@ -368,26 +373,29 @@ void LLToast::insertPanel(LLPanel* panel)
 {
     mPanel = panel;
     mWrapperPanel->addChild(panel);
+
+    // [S24] the grounds these layouts paint would cover the glass and its corners; only here, as the same
+    // panels are also used inside chat history
+    panel->setBackgroundVisible(false);
+    for (const char* name : { "info_panel", "header", "im_header" })
+    {
+        if (LLPanel* part = panel->findChild<LLPanel>(name)) { part->setBackgroundVisible(false); }
+    }
     reshapeToPanel();
 }
 
 //--------------------------------------------------------------------------
 void LLToast::draw()
 {
-    LLFloater::draw();
-
-    if(!isBackgroundVisible())
+    // [S24] the glass of the top bar drop-downs, without a square shadow behind its rounded corners; a dialog that
+    // does not fade stays solid
+    if (mWrapperPanel)
     {
-        // Floater background is invisible, lets make wrapper panel look like a
-        // floater - draw shadow.
-        drawShadow(mWrapperPanel);
-
-        // Shadow will probably overlap close button, lets redraw the button
-        if(mHideBtn)
-        {
-            drawChild(mHideBtn);
-        }
+        // [S24] the default window frame; Classic keeps the plain glass
+        const F32 alpha = mCanFade ? getCurrentTransparency() : 1.f;
+        if (!kvframe::drawPanel(mWrapperPanel->getRect(), alpha)) { kvDrawGlass(mWrapperPanel->getRect(), alpha); }
     }
+    LLFloater::draw();
 }
 
 //--------------------------------------------------------------------------

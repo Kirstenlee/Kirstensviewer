@@ -88,6 +88,12 @@ public:
     // user color, so a hand-picked value is still saved.
     void setTransientColor(std::string_view name, const LLColor4& color);
 
+    // [S24] takes a session colour off again: back to the user's saved colour if it covered one, else the skin's
+    void endTransientColor(std::string_view name);
+    // [S24] a session colour a theme chose: the hue shift and theme tint leave it alone until it is ended
+    void setThemeColor(std::string_view name, const LLColor4& color);
+    bool isTransient(std::string_view name) const { return mTransientColors.find(name) != mTransientColors.end(); }
+
     // returns true if color_name exists in the table
     bool colorExists(std::string_view color_name) const;
 
@@ -118,6 +124,8 @@ private:
     void setColorInternal(std::string_view name, const LLColor4& color);
 
     string_color_map_t mLoadedColors;
+    std::set<std::string, std::less<>> mThemed;                // S24 : names a theme holds
+    std::map<std::string, LLColor4, std::less<>> mShadowed;   // S24 : saved colours a session colour covers
     std::set<std::string, std::less<>> mTransientColors;  // S24 : never written by saveUserSettings()
 	string_color_map_t mUserSetColors;
 };

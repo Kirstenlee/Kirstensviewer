@@ -103,16 +103,16 @@ public:
 
         F32 x = 4; // padding-left
         F32 y = (F32)(getRect().getHeight() / 2);
-        LLFontDX::getFontSansSerif()->render(
+        DXFont::getFontSansSerif()->render(
             mText,                           // wstr
             0,                               // begin_offset
             x,                               // x
             y,                               // y
             LLColor4::white,                 // color
-            LLFontDX::LEFT,                  // halign
-            LLFontDX::VCENTER,               // valign
-            LLFontDX::NORMAL,                // style
-            LLFontDX::DROP_SHADOW_SOFT,      // shadow
+            DXFont::LEFT,                  // halign
+            DXFont::VCENTER,               // valign
+            DXFont::NORMAL,                // style
+            DXFont::DROP_SHADOW_SOFT,      // shadow
             static_cast<S32>(mText.size())); // max_chars
     }
 
@@ -140,16 +140,16 @@ public:
 
         F32 x = (F32)(getRect().getWidth() / 2);
         F32 y = (F32)(getRect().getHeight() / 2);
-        LLFontDX::getFontEmojiLarge()->render(
+        DXFont::getFontEmojiLarge()->render(
             mChar,                      // wstr
             0,                          // begin_offset
             x,                          // x
             y,                          // y
             LLColor4::white,            // color
-            LLFontDX::HCENTER,          // halign
-            LLFontDX::VCENTER,          // valign
-            LLFontDX::NORMAL,           // style
-            LLFontDX::DROP_SHADOW_SOFT, // shadow
+            DXFont::HCENTER,          // halign
+            DXFont::VCENTER,          // valign
+            DXFont::NORMAL,           // style
+            DXFont::DROP_SHADOW_SOFT, // shadow
             1);                         // max_chars
     }
 
@@ -212,16 +212,16 @@ public:
 protected:
     void drawIcon(F32 x, F32 y, S32 max_pixels)
     {
-        LLFontDX::getFontEmojiHuge()->render(
+        DXFont::getFontEmojiHuge()->render(
             mWStr,                      // wstr
             0,                          // begin_offset
             x,                          // x
             y,                          // y
             LLColor4::white,            // color
-            LLFontDX::HCENTER,          // halign
-            LLFontDX::VCENTER,          // valign
-            LLFontDX::NORMAL,           // style
-            LLFontDX::DROP_SHADOW_SOFT, // shadow
+            DXFont::HCENTER,          // halign
+            DXFont::VCENTER,          // valign
+            DXFont::NORMAL,           // style
+            DXFont::DROP_SHADOW_SOFT, // shadow
             1,                          // max_chars
             max_pixels);                // max_pixels
     }
@@ -230,7 +230,7 @@ protected:
     {
         F32 x0 = x;
         F32 x1 = (F32)max_pixels;
-        LLFontDX* font = LLFontDX::getFontEmojiLarge();
+        DXFont* font = DXFont::getFontEmojiLarge();
         if (mBegin)
         {
             LLWString text = mTitle.substr(0, mBegin);
@@ -240,10 +240,10 @@ protected:
                 x0,                            // x
                 y,                             // y
                 color,                         // color
-                LLFontDX::LEFT,                // halign
-                LLFontDX::VCENTER,             // valign
-                LLFontDX::NORMAL,              // style
-                LLFontDX::DROP_SHADOW_SOFT,    // shadow
+                DXFont::LEFT,                // halign
+                DXFont::VCENTER,             // valign
+                DXFont::NORMAL,              // style
+                DXFont::DROP_SHADOW_SOFT,    // shadow
                 static_cast<S32>(text.size()), // max_chars
                 (S32)x1);                      // max_pixels
             F32 dx = font->getWidthF32(text.c_str());
@@ -259,10 +259,10 @@ protected:
                 x0,                            // x
                 y,                             // y
                 LLColor4::yellow6,             // color
-                LLFontDX::LEFT,                // halign
-                LLFontDX::VCENTER,             // valign
-                LLFontDX::NORMAL,              // style
-                LLFontDX::DROP_SHADOW_SOFT,    // shadow
+                DXFont::LEFT,                // halign
+                DXFont::VCENTER,             // valign
+                DXFont::NORMAL,              // style
+                DXFont::DROP_SHADOW_SOFT,    // shadow
                 static_cast<S32>(text.size()), // max_chars
                 (S32)x1);                      // max_pixels
             F32 dx = font->getWidthF32(text.c_str());
@@ -278,10 +278,10 @@ protected:
                 x0,                            // x
                 y,                             // y
                 color,                         // color
-                LLFontDX::LEFT,                // halign
-                LLFontDX::VCENTER,             // valign
-                LLFontDX::NORMAL,              // style
-                LLFontDX::DROP_SHADOW_SOFT,    // shadow
+                DXFont::LEFT,                // halign
+                DXFont::VCENTER,             // valign
+                DXFont::NORMAL,              // style
+                DXFont::DROP_SHADOW_SOFT,    // shadow
                 static_cast<S32>(text.size()), // max_chars
                 (S32)x1);                      // max_pixels
         }
@@ -327,7 +327,7 @@ bool LLFloaterEmojiPicker::postBuild()
     ground_params.mouse_opaque(false);
     KVEmojiGround* ground = LLUICtrlFactory::create<KVEmojiGround>(ground_params, this);
     sendChildToBack(ground);
-    LLColor4 badge = KVEmojiGround::accent();
+    LLColor4 badge = KVEmojiGround::accent(this);
     mBadge->setBackgroundColor(badge);
     mBadge->setTransparentColor(badge);
 
@@ -455,7 +455,7 @@ void LLFloaterEmojiPicker::fillGroups()
     mGroupButtons.clear();
 
     LLButton::Params params;
-    params.font = LLFontDX::getFontEmojiLarge();
+    params.font = DXFont::getFontEmojiLarge();
 
     LLRect rect;
     rect.mTop = mGroups->getRect().getHeight();
@@ -694,7 +694,7 @@ void LLFloaterEmojiPicker::fillEmojis(bool fromResize)
     LLRect icon_rect(0, icon_size, icon_size, 0);
 
     // [S24] the one under the pointer lights in the window colour
-    LLColor4 bg_color = KVEmojiGround::accent();
+    LLColor4 bg_color = KVEmojiGround::accent(this);
     bg_color.mV[VALPHA] = 0.35f;
 
     if (!mSelectedGroupIndex)

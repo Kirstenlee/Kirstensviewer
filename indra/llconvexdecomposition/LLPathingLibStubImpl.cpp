@@ -96,7 +96,7 @@ void LLPathingLibImpl::renderPath()
 {
 }
 
-void LLPathingLibImpl::renderPathBookend( LLRender& gl, LLPathingLib::LLPLPathBookEnd type )
+void LLPathingLibImpl::renderPathBookend( DXRender& gl, LLPathingLib::LLPLPathBookEnd type )
 {
 }
 

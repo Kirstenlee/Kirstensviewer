@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="media_settings" title="MEDIA-INSTELLINGEN"><button name="OK" label="OK" label_selected="OK" /><button name="Cancel" label="Annuleer" label_selected="Annuleer" /><button name="Apply" label="Toepassen" label_selected="Toepassen" /></floater>

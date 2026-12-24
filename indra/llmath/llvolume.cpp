@@ -98,7 +98,7 @@ constexpr F32 SKEW_MAX = 0.95f;
 constexpr F32 SCULPT_MIN_AREA = 0.002f;
 constexpr S32 SCULPT_MIN_AREA_DETAIL = 1;
 
-bool gDebugGL = false; // See settings.xml "RenderDebugGL"
+bool gValidateOctrees = false; // set by the DebugSession setting
 
 bool check_same_clock_dir(const LLVector3& pt1, const LLVector3& pt2, const LLVector3& pt3, const LLVector3& norm)
 {
@@ -6066,7 +6066,7 @@ void LLVolumeFace::createOctree(F32 scaler, const LLVector4a& center, const LLVe
 	LLVolumeOctreeRebound rebound;
 	rebound.traverse(mOctree);
 
-	if (gDebugGL)
+	if (gValidateOctrees)
 	{
 		LLVolumeOctreeValidate validate;
 		validate.traverse(mOctree);

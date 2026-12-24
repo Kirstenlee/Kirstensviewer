@@ -80,9 +80,6 @@ public:
     bool setSizeImpl(LLCoordWindow size) override;
     bool switchContext(bool fullscreen, const LLCoordScreen &size, bool enable_vsync, const LLCoordScreen * const posp = NULL) override;
     void setTitle(const std::string title) override;
-	void* createSharedContext() override;
-	void makeContextCurrent(void* context) override;
-	void destroySharedContext(void* context) override;
     void toggleVSync(bool enable_vsync) override;
     void setMainThreadMMCSSBoost(bool high) override;
     bool setCursorPosition(LLCoordWindow position) override;
@@ -142,7 +139,6 @@ public:
 
 	LLWindowCallbacks::DragNDropResult completeDragNDropRequest(const LLCoordYUp gl_coord, const MASK mask, LLWindowCallbacks::DragNDropAction action, const std::string url);
 
-    static PROC WINAPI getProcAddress(const char* func);
     static std::vector<std::string> getDisplaysResolutionList();
     static std::vector<std::string> getDynamicFallbackFontList();
     static void setDPIAwareness();
@@ -210,7 +206,6 @@ protected:
 	WCHAR* mWindowClassName;
 
 	HWND        mWindowHandle = 0;  // window handle
-	HGLRC       mhRC = 0;           // OpenGL rendering context
 	HDC         mhDC = 0;           // Windows Device context handle
 	HINSTANCE   mhInstance;     // handle to application instance
 	RECT        mOldMouseClip;  // Screen rect to which the mouse cursor was globally constrained before we changed it in clipMouse()
@@ -268,7 +263,6 @@ protected:
 
 	bool            mMouseVanish;
 
-    static HMODULE sGLDLLHandle;
 
     // Cached values of GetWindowRect and GetClientRect to be used by app thread
     void updateWindowRect();
@@ -303,7 +297,7 @@ protected:
 	void recreateWindow(RECT window_rect, DWORD dw_ex_style, DWORD dw_style);
 	void kickWindowThread(HWND windowHandle = 0);
 	// Sets up the DX11 device/swapchain for mWindowHandle. See DXDevice,
-	// DXSwapChain, DXContext (indra/dxrender/core).
+	// DXSwapChain, DXContext (indra/dxrender/device).
 	bool initDX11Context(const LLCoordScreen& size, bool enable_vsync);
 
 	friend class LLWindowManager;

@@ -32,7 +32,7 @@
 #include "llpanel.h"
 
 #include "llfocusmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llrect.h"
 #include "llerror.h"
 #include "lldir.h"
@@ -48,7 +48,7 @@
 #include "lluictrl.h"
 #include "lluictrlfactory.h"
 #include "llviewborder.h"
-#include "DXRender2DUtils.h"
+#include "DXDraw2D.h"
 
 static LLDefaultChildRegistry::Register<LLPanel> r1("panel", &LLPanel::fromXML);
 LLPanel::factory_stack_t    LLPanel::sFactoryStack;
@@ -62,7 +62,7 @@ namespace
     // which are LLFloater and so never went through that fix) needs the identical shader swap.
     // Reuses the Floaters category (RenderUIHueShiftFloaters) since LLUIHueShift already
     // buckets "Panel*" color names there.
-    void drawPanelBackgroundImage(LLUIImage* image, const LLRect& rect, const LLColor4& color)
+    void drawPanelBackgroundImage(DXUIImage* image, const LLRect& rect, const LLColor4& color)
     {
         static LLCachedControl<F32> hue_shift_degrees(*LLUI::getInstance()->mSettingGroups["config"], "RenderUIHueShiftFloaters", 0.f);
         F32 degrees = hue_shift_degrees;

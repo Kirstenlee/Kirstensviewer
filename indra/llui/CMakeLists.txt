@@ -38,6 +38,11 @@ set(llui_SOURCE_FILES
     llbadge.cpp
     llbadgeholder.cpp
     llbadgeowner.cpp
+    kvbuttonpaint.cpp
+    kvshape.cpp
+    kvpalette.cpp
+    kvframe.cpp
+    kvradialmenu.cpp
     llbutton.cpp
     llchatentry.cpp
     llchatmentionhelper.cpp
@@ -150,6 +155,11 @@ set(llui_HEADER_FILES
     llbadge.h
     llbadgeholder.h
     llbadgeowner.h
+    kvbuttonpaint.h
+    kvshape.h
+    kvpalette.h
+    kvframe.h
+    kvradialmenu.h
     llbutton.h
     llcallbackmap.h
     llchatentry.h

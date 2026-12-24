@@ -30,7 +30,7 @@
 #include "llcachename.h"
 #include "llavatarnamecache.h"
 
-#include "llfontdx.h"
+#include "DXFont.h"
 
 #include "lluuid.h"
 #include "llrect.h"

@@ -145,7 +145,7 @@
         </panel>
       </layout_panel>
       <layout_panel width="100" height="30" enabled="true" name="DeleteAllButtonPanel">
-        <button width="93" height="21" left="0" label="Delete all" follows="right" name="delete_all_button">
+        <button width="93" height="21" left="0" label="Delete all" follows="right" name="delete_all_button" role="caution">
         </button>
       </layout_panel>
     </layout_stack>

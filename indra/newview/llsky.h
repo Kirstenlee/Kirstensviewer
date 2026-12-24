@@ -50,8 +50,6 @@ public:
 
     // These directions should be in CFR coord sys (+x at, +z up, +y right)
     void setSunAndMoonDirectionsCFR(const LLVector3 &sun_direction, const LLVector3 &moon_direction);
-    void setSunDirectionCFR(const LLVector3 &sun_direction);
-    void setMoonDirectionCFR(const LLVector3 &moon_direction);
 
     void setSunTextures(const LLUUID& sun_texture, const LLUUID& sun_texture_next);
     void setMoonTextures(const LLUUID& moon_texture, const LLUUID& moon_texture_next);
@@ -63,23 +61,15 @@ public:
 
     LLColor4 getSkyFogColor() const;
 
-    void setCloudDensityAtAgent(F32 cloud_density);
-    void setWind(const LLVector3& wind);
-
-    void updateFog(const F32 distance);
     void updateCull();
     void updateSky();
 
     S32  mLightingGeneration;
     bool mUpdatedThisFrame;
 
-    void setFogRatio(const F32 fog_ratio);      // Fog distance as fraction of cull distance.
-    F32 getFogRatio() const;
     LLColor4U getFadeColor() const;
 
     void destroyDX();
-    void restoreDX();
-    void resetVertexBuffers();
 
     void addSunMoonBeacons();
     void renderSunMoonBeacons(const LLVector3& pos_agent, const LLVector3& direction, LLColor4 color);
@@ -89,7 +79,6 @@ public:
     LLPointer<LLVOWLSky>    mVOWLSkyp;
 
 protected:
-    LLColor4 mFogColor;
 };
 
 extern LLSky gSky;

@@ -41,6 +41,7 @@ namespace kvtheme
 
     // call once the settings and the skin colours are loaded; until then every colour is returned as it is
     void enable();
+    void settingsChanged();             // [S24] theme settings were just written: do not answer from this frame's cache
 
     // the theme's colour for a role, as it is used (after the readability limits)
     LLColor4 color(int role);

@@ -29,8 +29,7 @@
 #include "llmultisliderctrl.h"
 
 #include "llmath.h"
-#include "llfontdx.h"
-#include "llgl.h"
+#include "DXFont.h"
 #include "llkeyboard.h"
 #include "lllineeditor.h"
 #include "llmultislider.h"

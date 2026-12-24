@@ -44,7 +44,7 @@
      layout="topleft"
      left="13"
      name="path_txt"
-     text_color="white"
+     text_color="UiTextBright"
      top="21">
         File path
     </text>

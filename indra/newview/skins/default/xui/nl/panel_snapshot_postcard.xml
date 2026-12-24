@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<panel name="panel_snapshot_postcard"><button name="cancel_btn" label="Annuleer" /><tab_container name="postcard_tabs"><panel name="panel_postcard_settings" label="Instellingen" /><panel name="panel_postcard_message" label="Bericht" /></tab_container><string name="default_subject">Ansichtkaart van [SECOND_LIFE].</string><string name="default_message">Kijk hier eens!</string><string name="upload_message">Verzenden...</string><text name="title">E-mail</text><button name="send_btn" label="Verstuur" /></panel>

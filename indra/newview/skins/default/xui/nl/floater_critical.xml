@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="modal container"><button name="Continue" label="Doorgaan" label_selected="Doorgaan" /><text name="tos_heading">Lees het volgende bericht zorgvuldig.</text></floater>

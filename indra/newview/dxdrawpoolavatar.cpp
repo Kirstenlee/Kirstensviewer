@@ -28,7 +28,7 @@
 
 #include "dxdrawpoolavatar.h"
 #include "llskinningutil.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "llvoavatar.h"
 #include "llcharacter.h"
@@ -44,20 +44,19 @@
 #include "llviewercamera.h"
 #include "llviewerregion.h"
 #include "noise.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
 #include "llvovolume.h"
 #include "llvolume.h"
 #include "llappviewer.h"
-#include "llrendersphere.h"
+#include "DXRenderSphere.h"
 #include "llviewerpartsim.h"
 #include "llviewercontrol.h" // for gSavedSettings
 #include "llviewertexturelist.h"
 
 static U32 sShaderLevel = 0;
 
-LLHLSLShader* LLDrawPoolAvatar::sVertexProgram = NULL;
+DXShaderProgram* LLDrawPoolAvatar::sVertexProgram = NULL;
 bool    LLDrawPoolAvatar::sSkipOpaque = false;
 bool    LLDrawPoolAvatar::sSkipTransparent = false;
 S32     LLDrawPoolAvatar::sShadowPass = -1;
@@ -314,7 +313,7 @@ void LLDrawPoolAvatar::renderJellyDollGhosts()
     // expects sVertexProgram (unchanged, still &gDeferredAvatarAlphaProgram)
     // to be the actually-bound shader when it unbinds - must be restored
     // before returning.
-    LLHLSLShader* lastShader = LLHLSLShader::sCurBoundShaderPtr;
+    DXShaderProgram* lastShader = DXShaderProgram::sCurBoundShaderPtr;
 
     gDeferredJellyGhostProgram.bind();
     S32 diffuse_channel = gDeferredJellyGhostProgram.enableTexture(LLViewerShaderMgr::DIFFUSE_MAP);
@@ -344,7 +343,7 @@ void LLDrawPoolAvatar::renderJellyDollGhosts()
         // convention for alpha-blended content in this engine (matches
         // dxdrawpoolalpha.cpp's own emissive passes).
         DXStateEnable blend(DX_BLEND);
-        gDX.setSceneBlendType(LLRender::BT_ALPHA);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
         DXDepthTest depth(true, false);
 
         for (LLVOAvatar* avatarp : ghosts)
@@ -524,7 +523,7 @@ void LLDrawPoolAvatar::render(S32 pass)
 void LLDrawPoolAvatar::beginRenderPass(S32 pass)
 {
     //reset vertex buffer mappings
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
     if (DXPipeline::sImpostorRender)
     { //impostor render does not have impostors or rigid rendering
@@ -679,7 +678,7 @@ void LLDrawPoolAvatar::beginSkinned()
     {
         llassert(false); // Avatar shader shouldn't have failed if deferred shader loaded
         sVertexProgram = nullptr;
-        LLHLSLShader::unbind();
+        DXShaderProgram::unbind();
         return;
     }
 
@@ -797,7 +796,7 @@ void LLDrawPoolAvatar::renderAvatars(LLVOAvatar* single_avatar, S32 pass)
                             (F32)(pos.mV[VZ]));
              gDX.scalef(0.15f, 0.15f, 0.3f);
 
-             gSphere.renderDX();
+             gDXRenderSphere.renderDX();
 
              gDX.popMatrix();
              gDX.setColorWriteMask(true, false);

@@ -49,7 +49,7 @@ public:
         Optional<LLViewBorder::Params> border;
         Optional<LLUIColor>        border_color;
         Optional<std::string>      image_name;
-        Optional<LLUIImage*>       fallback_image;
+        Optional<DXUIImage*>       fallback_image;
         Optional<bool>             border_visible;
         Optional<bool>             interactable;
         Optional<bool>             show_loading;
@@ -88,8 +88,8 @@ private:
     LLUIColor mBorderColor;
 
     LLPointer<LLViewerFetchedTexture> mTexturep;
-    LLPointer<LLUIImage> mImagep;
-    LLPointer<LLUIImage> mFallbackImagep;
+    LLPointer<DXUIImage> mImagep;
+    LLPointer<DXUIImage> mFallbackImagep;
 };
 
 #endif

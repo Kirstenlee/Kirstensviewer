@@ -129,6 +129,9 @@ notifications.xml	PaymentReceived	#text	[MESSAGE]
 notifications.xml	PaymentSent	#text	[MESSAGE]
 notifications.xml	PromptMFAToken	#text	[MESSAGE]
 notifications.xml	PromptMFATokenWithSave	#text	[MESSAGE]
+notifications.xml	RenameGesture/form/OK	text	OK
+notifications.xml	RenameItem/form/OK	text	OK
+notifications.xml	RenameLandmark/form/OK	text	OK
 notifications.xml	SLM_UPDATE_FOLDER	#text	[MESSAGE]
 notifications.xml	SystemMessage	#text	[MESSAGE]
 notifications.xml	SystemMessageTip	#text	[MESSAGE]

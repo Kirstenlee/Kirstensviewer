@@ -27,7 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llworld.h"
-#include "llrender.h"
+#include "DXRender.h"
 
 #include "indra_constants.h"
 #include "llstl.h"
@@ -36,7 +36,6 @@
 #include "llagentcamera.h"
 #include "llviewercontrol.h"
 #include "dxdrawpool.h"
-#include "llglheaders.h"
 #include "llhttpnode.h"
 #include "llregionhandle.h"
 #include "llsky.h"
@@ -55,7 +54,6 @@
 #include "llvocache.h"
 #include "llvowater.h"
 #include "message.h"
-#include "pipeline.h"
 #include "dxpipeline.h"
 #include "llappviewer.h"        // for do_disconnect()
 #include <deque>
@@ -109,7 +107,7 @@ LLWorld::LLWorld() :
 
     mDefaultWaterTexturep = LLViewerTextureManager::getLocalTexture(raw.get(), false);
     gDX.getTexUnit(0)->bind(mDefaultWaterTexturep);
-    mDefaultWaterTexturep->setAddressMode(LLTexUnit::TAM_CLAMP);
+    mDefaultWaterTexturep->setAddressMode(DXTexUnit::TAM_CLAMP);
 
     LLViewerRegion::sVOCacheCullingEnabled = gSavedSettings.getBOOL("RequestFullRegionCache") && gSavedSettings.getBOOL("ObjectCacheEnabled");
 }
@@ -745,18 +743,6 @@ void LLWorld::updateRegions(F32 max_update_time)
     sample(sNumActiveCachedObjects, mNumOfActiveCachedObjects);
 }
 
-void LLWorld::clearAllVisibleObjects()
-{
-    for (region_list_t::iterator iter = mRegionList.begin();
-         iter != mRegionList.end(); ++iter)
-    {
-        //clear all cached visible objects.
-        (*iter)->clearCachedVisibleObjects();
-    }
-    clearHoleWaterObjects();
-    clearEdgeWaterObjects();
-}
-
 void LLWorld::updateParticles()
 {
     LLViewerPartSim::getInstance()->updateSimulation();
@@ -814,27 +800,7 @@ void LLWorld::updateNetStats()
 }
 
 
-void LLWorld::printPacketsLost()
-{
-    LL_INFOS() << "Simulators:" << LL_ENDL;
-    LL_INFOS() << "----------" << LL_ENDL;
-
-    LLCircuitData *cdp = NULL;
-    for (region_list_t::iterator iter = mActiveRegionList.begin();
-         iter != mActiveRegionList.end(); ++iter)
-    {
-        LLViewerRegion* regionp = *iter;
-        cdp = gMessageSystem->mCircuitInfo.findCircuit(regionp->getHost());
-        if (cdp)
-        {
-            LLVector3d range = regionp->getCenterGlobal() - gAgent.getPositionGlobal();
-
-            LL_INFOS() << regionp->getHost() << ", range: " << range.length()
-                    << " packets lost: " << cdp->getPacketsLost() << LL_ENDL;
-        }
-    }
-    LL_INFOS() << "Packets dropped by Packet Ring: " << gMessageSystem->getTotalNumDroppedPackets() << LL_ENDL;
-}
+// [S24] printPacketsLost() removed: it only fed LL_INFOS, which is compiled out.
 
 void LLWorld::processCoarseUpdate(LLMessageSystem* msg, void** user_data)
 {

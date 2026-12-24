@@ -60,7 +60,7 @@
 #include "lltexlayerparams.h"
 #include "llvovolume.h"
 #include "llnotificationsutil.h"
-#include "pipeline.h"
+#include "dxpipeline.h"
 #include "llmaterialmgr.h"
 #include "llimagedimensionsinfo.h"
 #include "llinventoryicon.h"
@@ -416,12 +416,12 @@ void LLLocalBitmap::replaceIDs(const LLUUID& old_id, LLUUID new_id)
 
     // processing updates per channel; makes the process scalable.
     // the only actual difference is in SetTE* call i.e. SetTETexture, SetTENormal, etc.
-    updateUserPrims(old_id, new_id, LLRender::DIFFUSE_MAP);
-    updateUserPrims(old_id, new_id, LLRender::NORMAL_MAP);
-    updateUserPrims(old_id, new_id, LLRender::SPECULAR_MAP);
+    updateUserPrims(old_id, new_id, DXRender::DIFFUSE_MAP);
+    updateUserPrims(old_id, new_id, DXRender::NORMAL_MAP);
+    updateUserPrims(old_id, new_id, DXRender::SPECULAR_MAP);
 
-    updateUserVolumes(old_id, new_id, LLRender::LIGHT_TEX);
-    updateUserVolumes(old_id, new_id, LLRender::SCULPT_TEX); // isn't there supposed to be an IMG_DEFAULT_SCULPT or something?
+    updateUserVolumes(old_id, new_id, DXRender::LIGHT_TEX);
+    updateUserVolumes(old_id, new_id, DXRender::SCULPT_TEX); // isn't there supposed to be an IMG_DEFAULT_SCULPT or something?
 
     // default safeguard image for layers
     if( new_id == IMG_DEFAULT )
@@ -527,14 +527,14 @@ void LLLocalBitmap::updateUserPrims(LLUUID old_id, LLUUID new_id, U32 channel)
                         // p.s.: switch for now, might become if - if an extra test is needed to verify before touching normalmap/specmap
                         switch(channel)
                         {
-                            case LLRender::DIFFUSE_MAP:
+                            case DXRender::DIFFUSE_MAP:
                     {
                                 object->setTETexture(face_iter, new_id);
                                 update_tex = true;
                                 break;
                             }
 
-                            case LLRender::NORMAL_MAP:
+                            case DXRender::NORMAL_MAP:
                             {
                                 object->setTENormalMap(face_iter, new_id);
                                 update_mat = true;
@@ -542,7 +542,7 @@ void LLLocalBitmap::updateUserPrims(LLUUID old_id, LLUUID new_id, U32 channel)
                                 break;
                             }
 
-                            case LLRender::SPECULAR_MAP:
+                            case DXRender::SPECULAR_MAP:
                             {
                                 object->setTESpecularMap(face_iter, new_id);
                                 update_mat = true;
@@ -577,7 +577,7 @@ void LLLocalBitmap::updateUserVolumes(LLUUID old_id, LLUUID new_id, U32 channel)
         LLVOVolume* volobjp = (*old_texture->getVolumeList(channel))[volume_iter];
         switch (channel)
     {
-            case LLRender::LIGHT_TEX:
+            case DXRender::LIGHT_TEX:
             {
                 if (volobjp->getLightTextureID() == old_id)
                 {
@@ -585,7 +585,7 @@ void LLLocalBitmap::updateUserVolumes(LLUUID old_id, LLUUID new_id, U32 channel)
                 }
                 break;
             }
-            case LLRender::SCULPT_TEX:
+            case DXRender::SCULPT_TEX:
             {
                 LLViewerObject* object = (LLViewerObject*)volobjp;
 

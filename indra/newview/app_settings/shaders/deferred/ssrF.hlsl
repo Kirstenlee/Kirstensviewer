@@ -62,7 +62,10 @@ float tapScreenSpaceReflection(int totalSamples, float2 tc, float3 viewPos, floa
 Texture2D sceneMap : register(t19);
 uniform SamplerState sceneMapSampler : register(s9);
 
+#ifndef LL_SSR_GLOSS_DECLARED
+#define LL_SSR_GLOSS_DECLARED
 uniform float ssrGlossThreshold;
+#endif
 
 struct PSInput
 {

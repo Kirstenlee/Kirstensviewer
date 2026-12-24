@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater name="whitelist_entry" title="WHITELIST-ITEM"><button name="ok_btn" label="OK" /><button name="cancel_btn" label="Annuleer" /><text name="media_label">Voer een URL of URL-patroon in om aan de lijst met toegestane domeinen toe te voegen</text><line_editor name="whitelist_entry" tool_tip="Voer een URL of URL-patroon in voor de whitelist" /></floater>

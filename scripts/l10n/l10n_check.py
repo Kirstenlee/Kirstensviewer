@@ -45,7 +45,7 @@ sys.path.insert(0, HERE)
 import l10n_fill as fill      # noqa: E402
 import l10n_words as drawn    # noqa: E402
 
-LANGS = 'da de es fr it ja pl pt ru tr zh'.split()
+LANGS = 'da de es fr it ja nl pl pt ru tr zh'.split()
 BASELINE = os.path.join(HERE, 'baseline.tsv')
 DEVELOPER = ('floater_test_', 'floater_font_test', 'floater_ui_preview')
 # radio values the code reads: a translated one breaks the window

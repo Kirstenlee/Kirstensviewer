@@ -34,13 +34,12 @@
 #include "llviewercontrol.h"
 #include "llversioninfo.h"
 
-#include "llrender.h"
+#include "DXRender.h"
 #include "llenvironment.h"
 #include "llerrorcontrol.h"
 #include "llworld.h"
 #include "llsky.h"
 
-#include "pipeline.h"
 #include "dxpipeline.h"
 
 #include "lldir.h"
@@ -85,189 +84,188 @@ S32 clamp_terrain_mapping(S32 mapping)
 }
 
 //utility shaders
-LLHLSLShader    gOcclusionProgram;
-LLHLSLShader    gSkinnedOcclusionProgram;
-LLHLSLShader    gOcclusionCubeProgram;
-LLHLSLShader    gGlowCombineProgram;
-LLHLSLShader    gReflectionMipProgram;
-LLHLSLShader    gSSRProgram;
-LLHLSLShader    gSSRResolveProgram;
-LLHLSLShader    gGaussianProgram;
-LLHLSLShader    gRadianceGenProgram;
-LLHLSLShader    gHeroRadianceGenProgram;
-LLHLSLShader    gIrradianceGenProgram;
-LLHLSLShader    gEquirectProjectProgram;
-LLHLSLShader    gFlipXProgram;
-LLHLSLShader    gLoginBackdropSkyProgram;
-LLHLSLShader    gLoginBackdropProgram;
-LLHLSLShader    gGlowCombineFXAAProgram;
-LLHLSLShader    gTwoTextureCompareProgram;
-LLHLSLShader    gOneTextureFilterProgram;
-LLHLSLShader    gDebugProgram;
-LLHLSLShader    gSkinnedDebugProgram;
-LLHLSLShader    gNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
-LLHLSLShader    gSkinnedNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
-LLHLSLShader    gClipProgram;
-LLHLSLShader    gAlphaMaskProgram;
-LLHLSLShader    gBenchmarkProgram;
-LLHLSLShader    gReflectionProbeDisplayProgram;
-LLHLSLShader    gCopyProgram;
-LLHLSLShader    gCopyDepthProgram;
-LLHLSLShader    gPBRTerrainBakeProgram;
-LLHLSLShader    gDrawColorProgram;
+DXShaderProgram    gOcclusionProgram;
+DXShaderProgram    gSkinnedOcclusionProgram;
+DXShaderProgram    gOcclusionCubeProgram;
+DXShaderProgram    gGlowCombineProgram;
+DXShaderProgram    gReflectionMipProgram;
+DXShaderProgram    gSSRProgram;
+DXShaderProgram    gSSRResolveProgram;
+DXShaderProgram    gGaussianProgram;
+DXShaderProgram    gRadianceGenProgram;
+DXShaderProgram    gHeroRadianceGenProgram;
+DXShaderProgram    gIrradianceGenProgram;
+DXShaderProgram    gEquirectProjectProgram;
+DXShaderProgram    gFlipXProgram;
+DXShaderProgram    gLoginBackdropProgram;
+DXShaderProgram    gGlowCombineFXAAProgram;
+DXShaderProgram    gTwoTextureCompareProgram;
+DXShaderProgram    gOneTextureFilterProgram;
+DXShaderProgram    gDebugProgram;
+DXShaderProgram    gSkinnedDebugProgram;
+DXShaderProgram    gNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
+DXShaderProgram    gSkinnedNormalDebugProgram[NORMAL_DEBUG_SHADER_COUNT];
+DXShaderProgram    gClipProgram;
+DXShaderProgram    gAlphaMaskProgram;
+DXShaderProgram    gBenchmarkProgram;
+DXShaderProgram    gReflectionProbeDisplayProgram;
+DXShaderProgram    gCopyProgram;
+DXShaderProgram    gCopyDepthProgram;
+DXShaderProgram    gPBRTerrainBakeProgram;
+DXShaderProgram    gDrawColorProgram;
 
 //object shaders
-LLHLSLShader        gObjectPreviewProgram;
-LLHLSLShader        gSkinnedObjectPreviewProgram;
-LLHLSLShader        gPhysicsPreviewProgram;
-LLHLSLShader        gObjectBumpProgram;
-LLHLSLShader        gSkinnedObjectBumpProgram;
-LLHLSLShader        gObjectAlphaMaskNoColorProgram;
+DXShaderProgram        gObjectPreviewProgram;
+DXShaderProgram        gSkinnedObjectPreviewProgram;
+DXShaderProgram        gPhysicsPreviewProgram;
+DXShaderProgram        gObjectBumpProgram;
+DXShaderProgram        gSkinnedObjectBumpProgram;
+DXShaderProgram        gObjectAlphaMaskNoColorProgram;
 
 //environment shaders
-LLHLSLShader        gWaterProgram;
-LLHLSLShader        gUnderWaterProgram;
+DXShaderProgram        gWaterProgram;
+DXShaderProgram        gUnderWaterProgram;
 
 //interface shaders
-LLHLSLShader        gHighlightProgram;
-LLHLSLShader        gSkinnedHighlightProgram;
-LLHLSLShader        gHighlightNormalProgram;
-LLHLSLShader        gHighlightSpecularProgram;
+DXShaderProgram        gHighlightProgram;
+DXShaderProgram        gSkinnedHighlightProgram;
+DXShaderProgram        gHighlightNormalProgram;
+DXShaderProgram        gHighlightSpecularProgram;
 
-LLHLSLShader        gDeferredHighlightProgram;
+DXShaderProgram        gDeferredHighlightProgram;
 
-LLHLSLShader        gPathfindingProgram;
-LLHLSLShader        gPathfindingNoNormalsProgram;
+DXShaderProgram        gPathfindingProgram;
+DXShaderProgram        gPathfindingNoNormalsProgram;
 
 //avatar shader handles
-LLHLSLShader        gAvatarProgram;
-LLHLSLShader        gImpostorProgram;
+DXShaderProgram        gAvatarProgram;
+DXShaderProgram        gImpostorProgram;
 
 // Effects Shaders
-LLHLSLShader            gGlowProgram;
-LLHLSLShader            gGlowExtractProgram;
-LLHLSLShader            gPostScreenSpaceReflectionProgram;
+DXShaderProgram            gGlowProgram;
+DXShaderProgram            gGlowExtractProgram;
+DXShaderProgram            gPostScreenSpaceReflectionProgram;
 
 // Deferred rendering shaders
-LLHLSLShader            gDeferredImpostorProgram;
-LLHLSLShader            gDeferredJellyGhostProgram;
-LLHLSLShader            gDeferredDiffuseProgram;
-LLHLSLShader            gDeferredDiffuseAlphaMaskProgram;
-LLHLSLShader            gDeferredSkinnedDiffuseAlphaMaskProgram;
-LLHLSLShader            gDeferredNonIndexedDiffuseAlphaMaskProgram;
-LLHLSLShader            gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram;
-LLHLSLShader            gDeferredSkinnedDiffuseProgram;
-LLHLSLShader            gDeferredSkinnedBumpProgram;
-LLHLSLShader            gDeferredBumpProgram;
-LLHLSLShader            gDeferredTerrainProgram;
-LLHLSLShader            gDeferredTreeProgram;
-LLHLSLShader            gDeferredTreeShadowProgram;
-LLHLSLShader            gDeferredSkinnedTreeShadowProgram;
-LLHLSLShader            gDeferredAvatarProgram;
-LLHLSLShader            gDeferredAvatarAlphaProgram;
-LLHLSLShader            gDeferredLightProgram;
-LLHLSLShader            gDeferredMultiLightProgram[16];
-LLHLSLShader            gDeferredSpotLightProgram;
-LLHLSLShader            gDeferredAlphaProjectorProgram;
-LLHLSLShader            gDeferredMultiSpotLightProgram;
-LLHLSLShader            gDeferredSunProgram;
-LLHLSLShader            gDeferredSunProbeProgram;
-LLHLSLShader            gHazeProgram;
-LLHLSLShader            gHazeWaterProgram;
-LLHLSLShader            gDeferredBlurLightProgram;
-LLHLSLShader            gDeferredTemporalResolveSSAOProgram;
-LLHLSLShader            gDeferredSoftenProgram;
-LLHLSLShader            gDeferredShadowProgram;
-LLHLSLShader            gDeferredSkinnedShadowProgram;
-LLHLSLShader            gDeferredShadowCubeProgram;
-LLHLSLShader            gDeferredShadowAlphaMaskProgram;
-LLHLSLShader            gDeferredSkinnedShadowAlphaMaskProgram;
-LLHLSLShader            gDeferredShadowGLTFAlphaMaskProgram;
-LLHLSLShader            gDeferredSkinnedShadowGLTFAlphaMaskProgram;
-LLHLSLShader            gDeferredShadowGLTFAlphaBlendProgram;
-LLHLSLShader            gDeferredSkinnedShadowGLTFAlphaBlendProgram;
-LLHLSLShader            gDeferredShadowFullbrightAlphaMaskProgram;
-LLHLSLShader            gDeferredSkinnedShadowFullbrightAlphaMaskProgram;
-LLHLSLShader            gDeferredAvatarShadowProgram;
-LLHLSLShader            gDeferredAvatarAlphaShadowProgram;
-LLHLSLShader            gDeferredAvatarAlphaMaskShadowProgram;
-LLHLSLShader            gDeferredAlphaProgram;
-LLHLSLShader            gHUDAlphaProgram;
-LLHLSLShader            gDeferredSkinnedAlphaProgram;
-LLHLSLShader            gDeferredAlphaImpostorProgram;
-LLHLSLShader            gDeferredSkinnedAlphaImpostorProgram;
-LLHLSLShader            gDeferredAvatarEyesProgram;
-LLHLSLShader            gDeferredFullbrightProgram;
-LLHLSLShader            gHUDFullbrightProgram;
-LLHLSLShader            gDeferredFullbrightAlphaMaskProgram;
-LLHLSLShader            gHUDFullbrightAlphaMaskProgram;
-LLHLSLShader            gDeferredFullbrightAlphaMaskAlphaProgram;
-LLHLSLShader            gHUDFullbrightAlphaMaskAlphaProgram;
-LLHLSLShader            gDeferredEmissiveProgram;
-LLHLSLShader            gDeferredSkinnedEmissiveProgram;
-LLHLSLShader            gDeferredPostProgram;
-LLHLSLShader            gDeferredCoFProgram;
-LLHLSLShader            gDeferredDoFCombineProgram;
-LLHLSLShader            gDeferredPostTonemapProgram;
-LLHLSLShader            gNoPostTonemapProgram;
-LLHLSLShader            gDeferredPostTonemapGammaCorrectProgram;
-LLHLSLShader            gNoPostTonemapGammaCorrectProgram;
-LLHLSLShader            gDeferredPostTonemapLegacyGammaCorrectProgram;
-LLHLSLShader            gNoPostTonemapLegacyGammaCorrectProgram;
-LLHLSLShader            gDeferredPostGammaCorrectProgram;
-LLHLSLShader            gLegacyPostGammaCorrectProgram;
-LLHLSLShader            gResizeBicubicProgram;
-LLHLSLShader            gExposureProgram;
-LLHLSLShader            gExposureProgramNoFade;
-LLHLSLShader            gLuminanceProgram;
-LLHLSLShader            gFXAAProgram[4];
-LLHLSLShader            gSMAAEdgeDetectProgram[4];
-LLHLSLShader            gSMAABlendWeightsProgram[4];
-LLHLSLShader            gSMAANeighborhoodBlendProgram[4];
-LLHLSLShader            gCASProgram;
-LLHLSLShader            gFSR1RcasProgram;
-LLHLSLShader            gFSR1EasuProgram;
-LLHLSLShader            gKVEffectProgram[KVFX_COUNT];
-LLHLSLShader            gDeferredPostNoDoFProgram;
-LLHLSLShader            gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
-LLHLSLShader            gDeferredPostNoDoFNoiseProgram;
-LLHLSLShader            gStereoAnaglyphProgram;
-LLHLSLShader            gDeferredWLSkyProgram;
-LLHLSLShader            gEnvironmentMapProgram;
-LLHLSLShader            gDeferredWLCloudProgram;
-LLHLSLShader            gDeferredWLSunProgram;
-LLHLSLShader            gDeferredWLMoonProgram;
-LLHLSLShader            gDeferredStarProgram;
-LLHLSLShader            gDeferredStarShootingProgram;
-LLHLSLShader            gDeferredSkyLineProgram;
-LLHLSLShader            gDeferredGalacticBandProgram;
-LLHLSLShader            gDeferredFullbrightShinyProgram;
-LLHLSLShader            gHUDFullbrightShinyProgram;
-LLHLSLShader            gDeferredSkinnedFullbrightShinyProgram;
-LLHLSLShader            gDeferredSkinnedFullbrightProgram;
-LLHLSLShader            gDeferredSkinnedFullbrightAlphaMaskProgram;
-LLHLSLShader            gDeferredSkinnedFullbrightAlphaMaskAlphaProgram;
-LLHLSLShader            gDeferredGenBrdfLutProgram;
-LLHLSLShader            gDeferredGenBrdfLutFallbackProgram;
-LLHLSLShader            gDeferredBufferVisualProgram;
+DXShaderProgram            gDeferredImpostorProgram;
+DXShaderProgram            gDeferredJellyGhostProgram;
+DXShaderProgram            gDeferredDiffuseProgram;
+DXShaderProgram            gDeferredDiffuseAlphaMaskProgram;
+DXShaderProgram            gDeferredSkinnedDiffuseAlphaMaskProgram;
+DXShaderProgram            gDeferredNonIndexedDiffuseAlphaMaskProgram;
+DXShaderProgram            gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram;
+DXShaderProgram            gDeferredSkinnedDiffuseProgram;
+DXShaderProgram            gDeferredSkinnedBumpProgram;
+DXShaderProgram            gDeferredBumpProgram;
+DXShaderProgram            gDeferredTerrainProgram;
+DXShaderProgram            gDeferredTreeProgram;
+DXShaderProgram            gDeferredTreeShadowProgram;
+DXShaderProgram            gDeferredSkinnedTreeShadowProgram;
+DXShaderProgram            gDeferredAvatarProgram;
+DXShaderProgram            gDeferredAvatarAlphaProgram;
+DXShaderProgram            gDeferredLightProgram;
+DXShaderProgram            gDeferredMultiLightProgram[16];
+DXShaderProgram            gDeferredSpotLightProgram;
+DXShaderProgram            gDeferredAlphaProjectorProgram;
+DXShaderProgram            gDeferredMultiSpotLightProgram;
+DXShaderProgram            gDeferredSunProgram;
+DXShaderProgram            gDeferredSunProbeProgram;
+DXShaderProgram            gHazeProgram;
+DXShaderProgram            gHazeWaterProgram;
+DXShaderProgram            gDeferredBlurLightProgram;
+DXShaderProgram            gDeferredTemporalResolveSSAOProgram;
+DXShaderProgram            gDeferredSoftenProgram;
+DXShaderProgram            gDeferredShadowProgram;
+DXShaderProgram            gDeferredSkinnedShadowProgram;
+DXShaderProgram            gDeferredShadowCubeProgram;
+DXShaderProgram            gDeferredShadowAlphaMaskProgram;
+DXShaderProgram            gDeferredSkinnedShadowAlphaMaskProgram;
+DXShaderProgram            gDeferredShadowGLTFAlphaMaskProgram;
+DXShaderProgram            gDeferredSkinnedShadowGLTFAlphaMaskProgram;
+DXShaderProgram            gDeferredShadowGLTFAlphaBlendProgram;
+DXShaderProgram            gDeferredSkinnedShadowGLTFAlphaBlendProgram;
+DXShaderProgram            gDeferredShadowFullbrightAlphaMaskProgram;
+DXShaderProgram            gDeferredSkinnedShadowFullbrightAlphaMaskProgram;
+DXShaderProgram            gDeferredAvatarShadowProgram;
+DXShaderProgram            gDeferredAvatarAlphaShadowProgram;
+DXShaderProgram            gDeferredAvatarAlphaMaskShadowProgram;
+DXShaderProgram            gDeferredAlphaProgram;
+DXShaderProgram            gHUDAlphaProgram;
+DXShaderProgram            gDeferredSkinnedAlphaProgram;
+DXShaderProgram            gDeferredAlphaImpostorProgram;
+DXShaderProgram            gDeferredSkinnedAlphaImpostorProgram;
+DXShaderProgram            gDeferredAvatarEyesProgram;
+DXShaderProgram            gDeferredFullbrightProgram;
+DXShaderProgram            gHUDFullbrightProgram;
+DXShaderProgram            gDeferredFullbrightAlphaMaskProgram;
+DXShaderProgram            gHUDFullbrightAlphaMaskProgram;
+DXShaderProgram            gDeferredFullbrightAlphaMaskAlphaProgram;
+DXShaderProgram            gHUDFullbrightAlphaMaskAlphaProgram;
+DXShaderProgram            gDeferredEmissiveProgram;
+DXShaderProgram            gDeferredSkinnedEmissiveProgram;
+DXShaderProgram            gDeferredPostProgram;
+DXShaderProgram            gDeferredCoFProgram;
+DXShaderProgram            gDeferredDoFCombineProgram;
+DXShaderProgram            gDeferredPostTonemapProgram;
+DXShaderProgram            gNoPostTonemapProgram;
+DXShaderProgram            gDeferredPostTonemapGammaCorrectProgram;
+DXShaderProgram            gNoPostTonemapGammaCorrectProgram;
+DXShaderProgram            gDeferredPostTonemapLegacyGammaCorrectProgram;
+DXShaderProgram            gNoPostTonemapLegacyGammaCorrectProgram;
+DXShaderProgram            gDeferredPostGammaCorrectProgram;
+DXShaderProgram            gLegacyPostGammaCorrectProgram;
+DXShaderProgram            gResizeBicubicProgram;
+DXShaderProgram            gExposureProgram;
+DXShaderProgram            gExposureProgramNoFade;
+DXShaderProgram            gLuminanceProgram;
+DXShaderProgram            gFXAAProgram[4];
+DXShaderProgram            gSMAAEdgeDetectProgram[4];
+DXShaderProgram            gSMAABlendWeightsProgram[4];
+DXShaderProgram            gSMAANeighborhoodBlendProgram[4];
+DXShaderProgram            gCASProgram;
+DXShaderProgram            gFSR1RcasProgram;
+DXShaderProgram            gFSR1EasuProgram;
+DXShaderProgram            gKVEffectProgram[KVFX_COUNT];
+DXShaderProgram            gDeferredPostNoDoFProgram;
+DXShaderProgram            gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
+DXShaderProgram            gDeferredPostNoDoFNoiseProgram;
+DXShaderProgram            gStereoAnaglyphProgram;
+DXShaderProgram            gDeferredWLSkyProgram;
+DXShaderProgram            gEnvironmentMapProgram;
+DXShaderProgram            gDeferredWLCloudProgram;
+DXShaderProgram            gDeferredWLSunProgram;
+DXShaderProgram            gDeferredWLMoonProgram;
+DXShaderProgram            gDeferredStarProgram;
+DXShaderProgram            gDeferredStarShootingProgram;
+DXShaderProgram            gDeferredSkyLineProgram;
+DXShaderProgram            gDeferredGalacticBandProgram;
+DXShaderProgram            gDeferredFullbrightShinyProgram;
+DXShaderProgram            gHUDFullbrightShinyProgram;
+DXShaderProgram            gDeferredSkinnedFullbrightShinyProgram;
+DXShaderProgram            gDeferredSkinnedFullbrightProgram;
+DXShaderProgram            gDeferredSkinnedFullbrightAlphaMaskProgram;
+DXShaderProgram            gDeferredSkinnedFullbrightAlphaMaskAlphaProgram;
+DXShaderProgram            gDeferredGenBrdfLutProgram;
+DXShaderProgram            gDeferredGenBrdfLutFallbackProgram;
+DXShaderProgram            gDeferredBufferVisualProgram;
 
 // Deferred materials shaders
-LLHLSLShader            gDeferredMaterialProgram[LLMaterial::SHADER_COUNT*2];
-LLHLSLShader            gHUDPBROpaqueProgram;
-LLHLSLShader            gPBRGlowProgram;
-LLHLSLShader            gPBRGlowSkinnedProgram;
-LLHLSLShader            gDeferredPBROpaqueProgram;
-LLHLSLShader            gDeferredSkinnedPBROpaqueProgram;
-LLHLSLShader            gHUDPBRAlphaProgram;
-LLHLSLShader            gDeferredPBRAlphaProgram;
-LLHLSLShader            gDeferredSkinnedPBRAlphaProgram;
-LLHLSLShader            gDeferredPBRTerrainProgram[TERRAIN_PAINT_TYPE_COUNT];
+DXShaderProgram            gDeferredMaterialProgram[LLMaterial::SHADER_COUNT*2];
+DXShaderProgram            gHUDPBROpaqueProgram;
+DXShaderProgram            gPBRGlowProgram;
+DXShaderProgram            gPBRGlowSkinnedProgram;
+DXShaderProgram            gDeferredPBROpaqueProgram;
+DXShaderProgram            gDeferredSkinnedPBROpaqueProgram;
+DXShaderProgram            gHUDPBRAlphaProgram;
+DXShaderProgram            gDeferredPBRAlphaProgram;
+DXShaderProgram            gDeferredSkinnedPBRAlphaProgram;
+DXShaderProgram            gDeferredPBRTerrainProgram[TERRAIN_PAINT_TYPE_COUNT];
 
-LLHLSLShader            gGLTFPBRMetallicRoughnessProgram;
+DXShaderProgram            gGLTFPBRMetallicRoughnessProgram;
 
 
 //helper for making a rigged variant of a given shader
-static bool make_rigged_variant(LLHLSLShader& shader, LLHLSLShader& riggedShader)
+static bool make_rigged_variant(DXShaderProgram& shader, DXShaderProgram& riggedShader)
 {
     riggedShader.mName = llformat("Skinned %s", shader.mName.c_str());
     riggedShader.mFeatures = shader.mFeatures;
@@ -278,12 +276,13 @@ static bool make_rigged_variant(LLHLSLShader& shader, LLHLSLShader& riggedShader
     riggedShader.mShaderFiles = shader.mShaderFiles;
     riggedShader.mShaderLevel = shader.mShaderLevel;
     riggedShader.mShaderGroup = shader.mShaderGroup;
+    riggedShader.mEmissiveInColor0 = shader.mEmissiveInColor0;
 
     shader.mRiggedVariant = &riggedShader;
     return riggedShader.createShader();
 }
 
-static void add_common_permutations(LLHLSLShader* shader)
+static void add_common_permutations(DXShaderProgram* shader)
 {
     static LLCachedControl<bool> emissive(gSavedSettings, "RenderEnableEmissiveBuffer", false);
 
@@ -294,7 +293,7 @@ static void add_common_permutations(LLHLSLShader* shader)
 }
 
 
-static bool make_gltf_variant(LLHLSLShader& shader, LLHLSLShader& variant, bool alpha_blend, bool rigged, bool unlit, bool multi_uv, bool use_sun_shadow)
+static bool make_gltf_variant(DXShaderProgram& shader, DXShaderProgram& variant, bool alpha_blend, bool rigged, bool unlit, bool multi_uv, bool use_sun_shadow)
 {
     variant.mName = shader.mName.c_str();
     variant.mFeatures = shader.mFeatures;
@@ -310,7 +309,6 @@ static bool make_gltf_variant(LLHLSLShader& shader, LLHLSLShader& variant, bool 
 
     U32 material_size = 16 * 12;
     U32 max_materials = gDXDeviceInfo.mMaxUniformBlockSize / material_size;
-    LLHLSLShader::sMaxGLTFMaterials = max_materials;
 
     variant.addPermutation("MAX_MATERIALS_PER_GLTF_OBJECT", std::to_string(max_materials));
 
@@ -356,7 +354,7 @@ static bool make_gltf_variant(LLHLSLShader& shader, LLHLSLShader& variant, bool 
         llassert(success);
 
         // Alpha Shader Hack
-        // See: LLRender::syncMatrices()
+        // See: DXRender::syncMatrices()
         variant.mFeatures.calculatesLighting = true;
         variant.mFeatures.hasLighting = true;
 
@@ -368,17 +366,16 @@ static bool make_gltf_variant(LLHLSLShader& shader, LLHLSLShader& variant, bool 
     }
 }
 
-static bool make_gltf_variants(LLHLSLShader& shader, bool use_sun_shadow)
+static bool make_gltf_variants(DXShaderProgram& shader, bool use_sun_shadow)
 {
-    shader.mFeatures.mGLTF = true;
-    shader.mGLTFVariants.resize(LLHLSLShader::NUM_GLTF_VARIANTS);
+    shader.mGLTFVariants.resize(DXShaderProgram::NUM_GLTF_VARIANTS);
 
-    for (U32 i = 0; i < LLHLSLShader::NUM_GLTF_VARIANTS; ++i)
+    for (U32 i = 0; i < DXShaderProgram::NUM_GLTF_VARIANTS; ++i)
     {
-        bool alpha_blend = i & LLHLSLShader::GLTFVariant::ALPHA_BLEND;
-        bool rigged = i & LLHLSLShader::GLTFVariant::RIGGED;
-        bool unlit = i & LLHLSLShader::GLTFVariant::UNLIT;
-        bool multi_uv = i & LLHLSLShader::GLTFVariant::MULTI_UV;
+        bool alpha_blend = i & DXShaderProgram::GLTFVariant::ALPHA_BLEND;
+        bool rigged = i & DXShaderProgram::GLTFVariant::RIGGED;
+        bool unlit = i & DXShaderProgram::GLTFVariant::UNLIT;
+        bool multi_uv = i & DXShaderProgram::GLTFVariant::MULTI_UV;
 
         if (!make_gltf_variant(shader, shader.mGLTFVariants[i], alpha_blend, rigged, unlit, multi_uv, use_sun_shadow))
         {
@@ -392,10 +389,10 @@ static bool make_gltf_variants(LLHLSLShader& shader, bool use_sun_shadow)
 #ifdef SHOW_ASSERT
 // return true if there are no redundant shaders in the given vector
 // also checks for redundant variants
-static bool no_redundant_shaders(const std::vector<LLHLSLShader*>& shaders)
+static bool no_redundant_shaders(const std::vector<DXShaderProgram*>& shaders)
 {
     std::set<std::string> names;
-    for (LLHLSLShader* shader : shaders)
+    for (DXShaderProgram* shader : shaders)
     {
         if (names.find(shader->mName) != names.end())
         {
@@ -549,7 +546,7 @@ void LLViewerShaderMgr::initAttribsAndUniforms(void)
 {
     if (mReservedAttribs.empty())
     {
-        LLShaderMgr::initAttribsAndUniforms();
+        DXShaderLibrary::initAttribsAndUniforms();
     }
 }
 
@@ -605,7 +602,7 @@ void LLViewerShaderMgr::setShaders()
     // when using indexed texture rendering, leave some texture units available for shadow and reflection maps
     static LLCachedControl<S32> reserved_texture_units(gSavedSettings, "RenderReservedTextureIndices", 14);
 
-    LLHLSLShader::sIndexedTextureChannels = 4;
+    DXShaderProgram::sIndexedTextureChannels = 4;
         //llclamp<S32>(max_texture_index, 1, gDXDeviceInfo.mNumTextureImageUnits-reserved_texture_units);
 
     reentrance = true;
@@ -669,7 +666,7 @@ void LLViewerShaderMgr::setShaders()
     }
     mMaxAvatarShaderLevel = 0;
 
-    LLVertexBuffer::unbind();
+    DXVertexBuffer::unbind();
 
     S32 light_class = 3;
     S32 interface_class = 2;
@@ -710,7 +707,6 @@ void LLViewerShaderMgr::setShaders()
         LLError::setDefaultLevel(LLError::LEVEL_DEBUG);
         loadBasicShaders();
         LLError::setDefaultLevel(lvl);
-        gDXDeviceInfo.printGLInfoString();
         LL_ERRS() << "Unable to load basic shader " << shader_name << ", verify graphics driver installed and current." << LL_ENDL;
         reentrance = false; // For hygiene only, re-try probably helps nothing
         return;
@@ -834,9 +830,9 @@ void LLViewerShaderMgr::setShaders()
 
 void LLViewerShaderMgr::unloadShaders()
 {
-    while (!LLHLSLShader::sInstances.empty())
+    while (!DXShaderProgram::sInstances.empty())
     {
-        LLHLSLShader* shader = *(LLHLSLShader::sInstances.begin());
+        DXShaderProgram* shader = *(DXShaderProgram::sInstances.begin());
         shader->unload();
     }
 
@@ -875,22 +871,22 @@ std::string LLViewerShaderMgr::loadBasicShaders()
     // (in order of shader function call depth for reference purposes, deepest level first)
 
     vector< pair<string, S32> > shaders;
-    shaders.push_back( make_pair( "windlight/atmosphericsVarsV.glsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
-    shaders.push_back( make_pair( "windlight/atmosphericsHelpersV.glsl",    mShaderLevel[SHADER_WINDLIGHT] ) );
-    shaders.push_back( make_pair( "lighting/lightFuncV.glsl",               mShaderLevel[SHADER_LIGHTING] ) );
-    shaders.push_back( make_pair( "lighting/sumLightsV.glsl",               sum_lights_class ) );
-    shaders.push_back( make_pair( "lighting/lightV.glsl",                   mShaderLevel[SHADER_LIGHTING] ) );
-    shaders.push_back( make_pair( "lighting/lightFuncSpecularV.glsl",       mShaderLevel[SHADER_LIGHTING] ) );
-    shaders.push_back( make_pair( "lighting/sumLightsSpecularV.glsl",       sum_lights_class ) );
-    shaders.push_back( make_pair( "lighting/lightSpecularV.glsl",           mShaderLevel[SHADER_LIGHTING] ) );
-    shaders.push_back( make_pair( "windlight/atmosphericsFuncs.glsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
-    shaders.push_back( make_pair( "windlight/atmosphericsV.glsl",           mShaderLevel[SHADER_WINDLIGHT] ) );
-    shaders.push_back( make_pair( "environment/srgbF.glsl",                 1 ) );
-    shaders.push_back( make_pair( "avatar/avatarSkinV.glsl",                1 ) );
-    shaders.push_back( make_pair( "avatar/objectSkinV.glsl",                1 ) );
-    shaders.push_back( make_pair( "deferred/textureUtilV.glsl",             1 ) );
-    shaders.push_back( make_pair( "objects/indexedTextureV.glsl",           1 ) );
-    shaders.push_back( make_pair( "objects/nonindexedTextureV.glsl",        1 ) );
+    shaders.push_back( make_pair( "windlight/atmosphericsVarsV.hlsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
+    shaders.push_back( make_pair( "windlight/atmosphericsHelpersV.hlsl",    mShaderLevel[SHADER_WINDLIGHT] ) );
+    shaders.push_back( make_pair( "lighting/lightFuncV.hlsl",               mShaderLevel[SHADER_LIGHTING] ) );
+    shaders.push_back( make_pair( "lighting/sumLightsV.hlsl",               sum_lights_class ) );
+    shaders.push_back( make_pair( "lighting/lightV.hlsl",                   mShaderLevel[SHADER_LIGHTING] ) );
+    shaders.push_back( make_pair( "lighting/lightFuncSpecularV.hlsl",       mShaderLevel[SHADER_LIGHTING] ) );
+    shaders.push_back( make_pair( "lighting/sumLightsSpecularV.hlsl",       sum_lights_class ) );
+    shaders.push_back( make_pair( "lighting/lightSpecularV.hlsl",           mShaderLevel[SHADER_LIGHTING] ) );
+    shaders.push_back( make_pair( "windlight/atmosphericsFuncs.hlsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
+    shaders.push_back( make_pair( "windlight/atmosphericsV.hlsl",           mShaderLevel[SHADER_WINDLIGHT] ) );
+    shaders.push_back( make_pair( "environment/srgbF.hlsl",                 1 ) );
+    shaders.push_back( make_pair( "avatar/avatarSkinV.hlsl",                1 ) );
+    shaders.push_back( make_pair( "avatar/objectSkinV.hlsl",                1 ) );
+    shaders.push_back( make_pair( "deferred/textureUtilV.hlsl",             1 ) );
+    shaders.push_back( make_pair( "objects/indexedTextureV.hlsl",           1 ) );
+    shaders.push_back( make_pair( "objects/nonindexedTextureV.hlsl",        1 ) );
 
     std::map<std::string, std::string> attribs;
     attribs["MAX_JOINTS_PER_MESH_OBJECT"] =
@@ -959,13 +955,13 @@ std::string LLViewerShaderMgr::loadBasicShaders()
         attribs["TERRAIN_PBR_DETAIL"] = llformat("%d", detail);
     }
 
-    LLHLSLShader::sGlobalDefines = attribs;
+    DXShaderProgram::sGlobalDefines = attribs;
 
     // We no longer have to bind the shaders to global glhandles, they are automatically added to a map now.
     for (U32 i = 0; i < shaders.size(); i++)
     {
-        // Note usage of GL_VERTEX_SHADER
-        if (loadShaderFile(shaders[i].first, shaders[i].second, GL_VERTEX_SHADER, &attribs) == 0)
+        // vertex stage
+        if (loadShaderFile(shaders[i].first, shaders[i].second, DXShaderStage::Vertex, &attribs) == 0)
         {
             LL_WARNS("Shader") << "Failed to load basic vertex shader " << i << ": " << shaders[i].first << LL_ENDL;
             return shaders[i].first;
@@ -978,39 +974,39 @@ std::string LLViewerShaderMgr::loadBasicShaders()
     shaders.clear();
     S32 ch = 1;
 
-    ch = llmax(LLHLSLShader::sIndexedTextureChannels, 1);
+    ch = llmax(DXShaderProgram::sIndexedTextureChannels, 1);
 
 
     std::vector<S32> index_channels;
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsVarsF.glsl",      mShaderLevel[SHADER_WINDLIGHT] ) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsHelpersF.glsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/gammaF.glsl",                 mShaderLevel[SHADER_WINDLIGHT]) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsFuncs.glsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsF.glsl",          mShaderLevel[SHADER_WINDLIGHT] ) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "environment/waterFogF.glsl",                mShaderLevel[SHADER_WATER] ) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "environment/srgbF.glsl",                    mShaderLevel[SHADER_ENVIRONMENT] ) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/deferredUtil.glsl",                    1) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/gbufferUtil.glsl",                    1) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/globalF.glsl",                          1));
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/shadowUtil.glsl",                      1) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/aoUtil.glsl",                          1) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/pbrterrainUtilF.glsl",                 1) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/tonemapUtilF.glsl",                    1) );
-    // LLShaderMgr::mFragmentShaderSourceText caches each file's resolved source once, keyed by
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsVarsF.hlsl",      mShaderLevel[SHADER_WINDLIGHT] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsHelpersF.hlsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/gammaF.hlsl",                 mShaderLevel[SHADER_WINDLIGHT]) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsFuncs.hlsl",       mShaderLevel[SHADER_WINDLIGHT] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "windlight/atmosphericsF.hlsl",          mShaderLevel[SHADER_WINDLIGHT] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "environment/waterFogF.hlsl",                mShaderLevel[SHADER_WATER] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "environment/srgbF.hlsl",                    mShaderLevel[SHADER_ENVIRONMENT] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/deferredUtil.hlsl",                    1) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/gbufferUtil.hlsl",                    1) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/globalF.hlsl",                          1));
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/shadowUtil.hlsl",                      1) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/aoUtil.hlsl",                          1) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/pbrterrainUtilF.hlsl",                 1) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/tonemapUtilF.hlsl",                    1) );
+    // DXShaderLibrary::mFragmentShaderSourceText caches each file's resolved source once, keyed by
     // bare filename, and reuses it regardless of the requesting shader's own class level. Always
     // request the highest tier (3) here so an already-compiled shader needing the higher-tier
     // body is never handed a lower-tier cached text if has_reflection_probes/ssr toggles later.
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/reflectionProbeF.glsl",                3) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/screenSpaceReflUtil.glsl",             3) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "lighting/lightNonIndexedF.glsl",                    mShaderLevel[SHADER_LIGHTING] ) );
-    index_channels.push_back(-1);    shaders.push_back( make_pair( "lighting/lightAlphaMaskNonIndexedF.glsl",                   mShaderLevel[SHADER_LIGHTING] ) );
-    index_channels.push_back(ch);    shaders.push_back( make_pair( "lighting/lightF.glsl",                  mShaderLevel[SHADER_LIGHTING] ) );
-    index_channels.push_back(ch);    shaders.push_back( make_pair( "lighting/lightAlphaMaskF.glsl",                 mShaderLevel[SHADER_LIGHTING] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/reflectionProbeF.hlsl",                3) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "deferred/screenSpaceReflUtil.hlsl",             3) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "lighting/lightNonIndexedF.hlsl",                    mShaderLevel[SHADER_LIGHTING] ) );
+    index_channels.push_back(-1);    shaders.push_back( make_pair( "lighting/lightAlphaMaskNonIndexedF.hlsl",                   mShaderLevel[SHADER_LIGHTING] ) );
+    index_channels.push_back(ch);    shaders.push_back( make_pair( "lighting/lightF.hlsl",                  mShaderLevel[SHADER_LIGHTING] ) );
+    index_channels.push_back(ch);    shaders.push_back( make_pair( "lighting/lightAlphaMaskF.hlsl",                 mShaderLevel[SHADER_LIGHTING] ) );
 
     for (U32 i = 0; i < shaders.size(); i++)
     {
-        // Note usage of GL_FRAGMENT_SHADER
-        if (loadShaderFile(shaders[i].first, shaders[i].second, GL_FRAGMENT_SHADER, &attribs, index_channels[i]) == 0)
+        // pixel stage
+        if (loadShaderFile(shaders[i].first, shaders[i].second, DXShaderStage::Pixel, &attribs, index_channels[i]) == 0)
         {
             LL_WARNS("Shader") << "Failed to load fragment shader " << shaders[i].first << LL_ENDL;
             return shaders[i].first;
@@ -1047,8 +1043,8 @@ bool LLViewerShaderMgr::loadShadersWater()
         gWaterProgram.mFeatures.hasTonemap = true;
         gWaterProgram.mFeatures.hasShadows = use_sun_shadow;
         gWaterProgram.mShaderFiles.clear();
-        gWaterProgram.mShaderFiles.push_back(make_pair("environment/waterV.glsl", GL_VERTEX_SHADER));
-        gWaterProgram.mShaderFiles.push_back(make_pair("environment/waterF.glsl", GL_FRAGMENT_SHADER));
+        gWaterProgram.mShaderFiles.push_back(make_pair("environment/waterV.hlsl", DXShaderStage::Vertex));
+        gWaterProgram.mShaderFiles.push_back(make_pair("environment/waterF.hlsl", DXShaderStage::Pixel));
         gWaterProgram.clearPermutations();
         if (DXPipeline::sRenderTransparentWater)
         {
@@ -1060,7 +1056,7 @@ bool LLViewerShaderMgr::loadShadersWater()
             gWaterProgram.addPermutation("HAS_SUN_SHADOW", "1");
         }
 
-        gWaterProgram.mShaderGroup = LLHLSLShader::SG_WATER;
+        gWaterProgram.mShaderGroup = DXShaderProgram::SG_WATER;
         gWaterProgram.mShaderLevel = mShaderLevel[SHADER_WATER];
         success = gWaterProgram.createShader();
         llassert(success);
@@ -1073,10 +1069,10 @@ bool LLViewerShaderMgr::loadShadersWater()
         gUnderWaterProgram.mFeatures.calculatesAtmospherics = true;
         gUnderWaterProgram.mFeatures.hasAtmospherics = true;
         gUnderWaterProgram.mShaderFiles.clear();
-        gUnderWaterProgram.mShaderFiles.push_back(make_pair("environment/waterV.glsl", GL_VERTEX_SHADER));
-        gUnderWaterProgram.mShaderFiles.push_back(make_pair("environment/underWaterF.glsl", GL_FRAGMENT_SHADER));
+        gUnderWaterProgram.mShaderFiles.push_back(make_pair("environment/waterV.hlsl", DXShaderStage::Vertex));
+        gUnderWaterProgram.mShaderFiles.push_back(make_pair("environment/underWaterF.hlsl", DXShaderStage::Pixel));
         gUnderWaterProgram.mShaderLevel = mShaderLevel[SHADER_WATER];
-        gUnderWaterProgram.mShaderGroup = LLHLSLShader::SG_WATER;
+        gUnderWaterProgram.mShaderGroup = DXShaderProgram::SG_WATER;
         gUnderWaterProgram.clearPermutations();
         if (DXPipeline::sRenderTransparentWater)
         {
@@ -1127,8 +1123,8 @@ bool LLViewerShaderMgr::loadShadersEffects()
     {
         gGlowProgram.mName = "Glow Shader (Post)";
         gGlowProgram.mShaderFiles.clear();
-        gGlowProgram.mShaderFiles.push_back(make_pair("effects/glowV.glsl", GL_VERTEX_SHADER));
-        gGlowProgram.mShaderFiles.push_back(make_pair("effects/glowF.glsl", GL_FRAGMENT_SHADER));
+        gGlowProgram.mShaderFiles.push_back(make_pair("effects/glowV.hlsl", DXShaderStage::Vertex));
+        gGlowProgram.mShaderFiles.push_back(make_pair("effects/glowF.hlsl", DXShaderStage::Pixel));
         gGlowProgram.mShaderLevel = mShaderLevel[SHADER_EFFECT];
         success = gGlowProgram.createShader();
         if (!success)
@@ -1144,8 +1140,8 @@ bool LLViewerShaderMgr::loadShadersEffects()
 
         gGlowExtractProgram.mName = llformat("Glow Extract Shader (Post)%s", glow_noise_label.c_str());
         gGlowExtractProgram.mShaderFiles.clear();
-        gGlowExtractProgram.mShaderFiles.push_back(make_pair("effects/glowExtractV.glsl", GL_VERTEX_SHADER));
-        gGlowExtractProgram.mShaderFiles.push_back(make_pair("effects/glowExtractF.glsl", GL_FRAGMENT_SHADER));
+        gGlowExtractProgram.mShaderFiles.push_back(make_pair("effects/glowExtractV.hlsl", DXShaderStage::Vertex));
+        gGlowExtractProgram.mShaderFiles.push_back(make_pair("effects/glowExtractF.hlsl", DXShaderStage::Pixel));
         gGlowExtractProgram.mShaderLevel = mShaderLevel[SHADER_EFFECT];
 
         if (use_glow_noise)
@@ -1301,8 +1297,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredHighlightProgram.mName = "Deferred Highlight Shader";
         gDeferredHighlightProgram.mShaderFiles.clear();
-        gDeferredHighlightProgram.mShaderFiles.push_back(make_pair("interface/highlightV.glsl", GL_VERTEX_SHADER));
-        gDeferredHighlightProgram.mShaderFiles.push_back(make_pair("deferred/highlightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredHighlightProgram.mShaderFiles.push_back(make_pair("interface/highlightV.hlsl", DXShaderStage::Vertex));
+        gDeferredHighlightProgram.mShaderFiles.push_back(make_pair("deferred/highlightF.hlsl", DXShaderStage::Pixel));
         gDeferredHighlightProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         add_common_permutations(&gDeferredHighlightProgram);
         success = gDeferredHighlightProgram.createShader();
@@ -1313,9 +1309,9 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredDiffuseProgram.mName = "Deferred Diffuse Shader";
         gDeferredDiffuseProgram.mFeatures.hasSrgb = true;
         gDeferredDiffuseProgram.mShaderFiles.clear();
-        gDeferredDiffuseProgram.mShaderFiles.push_back(make_pair("deferred/diffuseV.glsl", GL_VERTEX_SHADER));
-        gDeferredDiffuseProgram.mShaderFiles.push_back(make_pair("deferred/diffuseIndexedF.glsl", GL_FRAGMENT_SHADER));
-        gDeferredDiffuseProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredDiffuseProgram.mShaderFiles.push_back(make_pair("deferred/diffuseV.hlsl", DXShaderStage::Vertex));
+        gDeferredDiffuseProgram.mShaderFiles.push_back(make_pair("deferred/diffuseIndexedF.hlsl", DXShaderStage::Pixel));
+        gDeferredDiffuseProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gDeferredDiffuseProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         add_common_permutations(&gDeferredDiffuseProgram);
         success = make_rigged_variant(gDeferredDiffuseProgram, gDeferredSkinnedDiffuseProgram);
@@ -1326,9 +1322,9 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredDiffuseAlphaMaskProgram.mName = "Deferred Diffuse Alpha Mask Shader";
         gDeferredDiffuseAlphaMaskProgram.mShaderFiles.clear();
-        gDeferredDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseV.glsl", GL_VERTEX_SHADER));
-        gDeferredDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseAlphaMaskIndexedF.glsl", GL_FRAGMENT_SHADER));
-        gDeferredDiffuseAlphaMaskProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseV.hlsl", DXShaderStage::Vertex));
+        gDeferredDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseAlphaMaskIndexedF.hlsl", DXShaderStage::Pixel));
+        gDeferredDiffuseAlphaMaskProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gDeferredDiffuseAlphaMaskProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         add_common_permutations(&gDeferredDiffuseAlphaMaskProgram);
         success = make_rigged_variant(gDeferredDiffuseAlphaMaskProgram, gDeferredSkinnedDiffuseAlphaMaskProgram);
@@ -1339,8 +1335,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredNonIndexedDiffuseAlphaMaskProgram.mName = "Deferred Diffuse Non-Indexed Alpha Mask Shader";
         gDeferredNonIndexedDiffuseAlphaMaskProgram.mShaderFiles.clear();
-        gDeferredNonIndexedDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseV.glsl", GL_VERTEX_SHADER));
-        gDeferredNonIndexedDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseAlphaMaskF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredNonIndexedDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseV.hlsl", DXShaderStage::Vertex));
+        gDeferredNonIndexedDiffuseAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/diffuseAlphaMaskF.hlsl", DXShaderStage::Pixel));
         gDeferredNonIndexedDiffuseAlphaMaskProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         add_common_permutations(&gDeferredNonIndexedDiffuseAlphaMaskProgram);
         success = gDeferredNonIndexedDiffuseAlphaMaskProgram.createShader();
@@ -1351,8 +1347,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.mName = "Deferred Diffuse Non-Indexed Alpha Mask No Color Shader";
         gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.mShaderFiles.clear();
-        gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("deferred/diffuseNoColorV.glsl", GL_VERTEX_SHADER));
-        gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("deferred/diffuseAlphaMaskNoColorF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("deferred/diffuseNoColorV.hlsl", DXShaderStage::Vertex));
+        gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("deferred/diffuseAlphaMaskNoColorF.hlsl", DXShaderStage::Pixel));
         gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         add_common_permutations(&gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram);
         success = gDeferredNonIndexedDiffuseAlphaMaskNoColorProgram.createShader();
@@ -1363,8 +1359,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredBumpProgram.mName = "Deferred Bump Shader";
         gDeferredBumpProgram.mShaderFiles.clear();
-        gDeferredBumpProgram.mShaderFiles.push_back(make_pair("deferred/bumpV.glsl", GL_VERTEX_SHADER));
-        gDeferredBumpProgram.mShaderFiles.push_back(make_pair("deferred/bumpF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredBumpProgram.mShaderFiles.push_back(make_pair("deferred/bumpV.hlsl", DXShaderStage::Vertex));
+        gDeferredBumpProgram.mShaderFiles.push_back(make_pair("deferred/bumpF.hlsl", DXShaderStage::Pixel));
         gDeferredBumpProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         add_common_permutations(&gDeferredBumpProgram);
         success = make_rigged_variant(gDeferredBumpProgram, gDeferredSkinnedBumpProgram);
@@ -1415,8 +1411,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             U32 alpha_mode = i & 0x3;
 
             gDeferredMaterialProgram[i].mShaderFiles.clear();
-            gDeferredMaterialProgram[i].mShaderFiles.push_back(make_pair("deferred/materialV.glsl", GL_VERTEX_SHADER));
-            gDeferredMaterialProgram[i].mShaderFiles.push_back(make_pair("deferred/materialF.glsl", GL_FRAGMENT_SHADER));
+            gDeferredMaterialProgram[i].mShaderFiles.push_back(make_pair("deferred/materialV.hlsl", DXShaderStage::Vertex));
+            gDeferredMaterialProgram[i].mShaderFiles.push_back(make_pair("deferred/materialF.hlsl", DXShaderStage::Pixel));
             gDeferredMaterialProgram[i].mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
             gDeferredMaterialProgram[i].clearPermutations();
@@ -1469,7 +1465,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             // Warms the D3DCompile() bytecode disk cache for this permutation on a DXPool worker
             // thread while setup continues on the main thread - purely a speed warm-up, the real
             // createShader() loop below is unchanged either way. buildDXSource() itself stays on
-            // the main thread since it touches LLShaderMgr's shared source-text caches; only the
+            // the main thread since it touches DXShaderLibrary's shared source-text caches; only the
             // device-touching compile is unsafe to parallelize (see DXShader::prefetchVertexShader()).
             if (material_prefetch_queue && gDeferredMaterialProgram[i].buildDXSource())
             {
@@ -1556,8 +1552,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPBROpaqueProgram.mFeatures.hasSrgb = true;
 
         gDeferredPBROpaqueProgram.mShaderFiles.clear();
-        gDeferredPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueV.glsl", GL_VERTEX_SHADER));
-        gDeferredPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueV.hlsl", DXShaderStage::Vertex));
+        gDeferredPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueF.hlsl", DXShaderStage::Pixel));
         gDeferredPBROpaqueProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gDeferredPBROpaqueProgram.clearPermutations();
 
@@ -1579,8 +1575,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             gGLTFPBRMetallicRoughnessProgram.mFeatures.hasSrgb = true;
 
             gGLTFPBRMetallicRoughnessProgram.mShaderFiles.clear();
-            gGLTFPBRMetallicRoughnessProgram.mShaderFiles.push_back(make_pair("gltf/pbrmetallicroughnessV.glsl", GL_VERTEX_SHADER));
-            gGLTFPBRMetallicRoughnessProgram.mShaderFiles.push_back(make_pair("gltf/pbrmetallicroughnessF.glsl", GL_FRAGMENT_SHADER));
+            gGLTFPBRMetallicRoughnessProgram.mShaderFiles.push_back(make_pair("gltf/pbrmetallicroughnessV.hlsl", DXShaderStage::Vertex));
+            gGLTFPBRMetallicRoughnessProgram.mShaderFiles.push_back(make_pair("gltf/pbrmetallicroughnessF.hlsl", DXShaderStage::Pixel));
             gGLTFPBRMetallicRoughnessProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
             gGLTFPBRMetallicRoughnessProgram.clearPermutations();
 
@@ -1602,10 +1598,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     if (success)
     {
         gPBRGlowProgram.mName = " PBR Glow Shader";
+        gPBRGlowProgram.mEmissiveInColor0 = true;
         gPBRGlowProgram.mFeatures.hasSrgb = true;
         gPBRGlowProgram.mShaderFiles.clear();
-        gPBRGlowProgram.mShaderFiles.push_back(make_pair("deferred/pbrglowV.glsl", GL_VERTEX_SHADER));
-        gPBRGlowProgram.mShaderFiles.push_back(make_pair("deferred/pbrglowF.glsl", GL_FRAGMENT_SHADER));
+        gPBRGlowProgram.mShaderFiles.push_back(make_pair("deferred/pbrglowV.hlsl", DXShaderStage::Vertex));
+        gPBRGlowProgram.mShaderFiles.push_back(make_pair("deferred/pbrglowF.hlsl", DXShaderStage::Pixel));
         gPBRGlowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gPBRGlowProgram);
@@ -1623,8 +1620,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gHUDPBROpaqueProgram.mName = "HUD PBR Opaque Shader";
         gHUDPBROpaqueProgram.mFeatures.hasSrgb = true;
         gHUDPBROpaqueProgram.mShaderFiles.clear();
-        gHUDPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueV.glsl", GL_VERTEX_SHADER));
-        gHUDPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueF.glsl", GL_FRAGMENT_SHADER));
+        gHUDPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueV.hlsl", DXShaderStage::Vertex));
+        gHUDPBROpaqueProgram.mShaderFiles.push_back(make_pair("deferred/pbropaqueF.hlsl", DXShaderStage::Pixel));
         gHUDPBROpaqueProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gHUDPBROpaqueProgram.clearPermutations();
         gHUDPBROpaqueProgram.addPermutation("IS_HUD", "1");
@@ -1638,7 +1635,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
     if (success)
     {
-        LLHLSLShader* shader = &gDeferredPBRAlphaProgram;
+        DXShaderProgram* shader = &gDeferredPBRAlphaProgram;
         shader->mName = "Deferred PBR Alpha Shader";
 
         shader->mFeatures.calculatesLighting = false;
@@ -1653,8 +1650,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         shader->mFeatures.hasReflectionProbes = mShaderLevel[SHADER_DEFERRED];
 
         shader->mShaderFiles.clear();
-        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaV.glsl", GL_VERTEX_SHADER));
-        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaF.glsl", GL_FRAGMENT_SHADER));
+        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaV.hlsl", DXShaderStage::Vertex));
+        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaF.hlsl", DXShaderStage::Pixel));
 
         shader->clearPermutations();
 
@@ -1681,7 +1678,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         llassert(success);
 
         // Alpha Shader Hack
-        // See: LLRender::syncMatrices()
+        // See: DXRender::syncMatrices()
         shader->mFeatures.calculatesLighting = true;
         shader->mFeatures.hasLighting = true;
 
@@ -1691,14 +1688,14 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
     if (success)
     {
-        LLHLSLShader* shader = &gHUDPBRAlphaProgram;
+        DXShaderProgram* shader = &gHUDPBRAlphaProgram;
         shader->mName = "HUD PBR Alpha Shader";
 
         shader->mFeatures.hasSrgb = true;
 
         shader->mShaderFiles.clear();
-        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaV.glsl", GL_VERTEX_SHADER));
-        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaF.glsl", GL_FRAGMENT_SHADER));
+        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaV.hlsl", DXShaderStage::Vertex));
+        shader->mShaderFiles.push_back(make_pair("deferred/pbralphaF.hlsl", DXShaderStage::Pixel));
 
         shader->clearPermutations();
 
@@ -1718,7 +1715,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         const S32 mapping = clamp_terrain_mapping(gSavedSettings.getS32("RenderTerrainPBRPlanarSampleCount"));
         for (U32 paint_type = 0; paint_type < TERRAIN_PAINT_TYPE_COUNT; ++paint_type)
         {
-            LLHLSLShader* shader = &gDeferredPBRTerrainProgram[paint_type];
+            DXShaderProgram* shader = &gDeferredPBRTerrainProgram[paint_type];
             shader->mName = llformat("Deferred PBR Terrain Shader %d %s %s",
                     detail,
                     (paint_type == TERRAIN_PAINT_TYPE_PBR_PAINTMAP ? "paintmap" : "heightmap-with-noise"),
@@ -1728,12 +1725,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             shader->mFeatures.calculatesAtmospherics = true;
             shader->mFeatures.hasAtmospherics = true;
             shader->mFeatures.hasGamma = true;
-            shader->mFeatures.hasTransport = true;
             shader->mFeatures.isPBRTerrain = true;
 
             shader->mShaderFiles.clear();
-            shader->mShaderFiles.push_back(make_pair("deferred/pbrterrainV.glsl", GL_VERTEX_SHADER));
-            shader->mShaderFiles.push_back(make_pair("deferred/pbrterrainF.glsl", GL_FRAGMENT_SHADER));
+            shader->mShaderFiles.push_back(make_pair("deferred/pbrterrainV.hlsl", DXShaderStage::Vertex));
+            shader->mShaderFiles.push_back(make_pair("deferred/pbrterrainF.hlsl", DXShaderStage::Pixel));
             shader->mShaderLevel = mShaderLevel[SHADER_DEFERRED];
             shader->addPermutation("TERRAIN_PBR_DETAIL", llformat("%d", detail));
             shader->addPermutation("TERRAIN_PAINT_TYPE", llformat("%d", paint_type));
@@ -1750,8 +1746,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredTreeProgram.mName = "Deferred Tree Shader";
         gDeferredTreeProgram.mShaderFiles.clear();
-        gDeferredTreeProgram.mShaderFiles.push_back(make_pair("deferred/treeV.glsl", GL_VERTEX_SHADER));
-        gDeferredTreeProgram.mShaderFiles.push_back(make_pair("deferred/treeF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredTreeProgram.mShaderFiles.push_back(make_pair("deferred/treeV.hlsl", DXShaderStage::Vertex));
+        gDeferredTreeProgram.mShaderFiles.push_back(make_pair("deferred/treeF.hlsl", DXShaderStage::Pixel));
         gDeferredTreeProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredTreeProgram);
@@ -1763,8 +1759,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredTreeShadowProgram.mName = "Deferred Tree Shadow Shader";
         gDeferredTreeShadowProgram.mShaderFiles.clear();
-        gDeferredTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowV.glsl", GL_VERTEX_SHADER));
-        gDeferredTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowV.hlsl", DXShaderStage::Vertex));
+        gDeferredTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowF.hlsl", DXShaderStage::Pixel));
         gDeferredTreeShadowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gDeferredTreeShadowProgram.mRiggedVariant = &gDeferredSkinnedTreeShadowProgram;
         success = gDeferredTreeShadowProgram.createShader();
@@ -1776,8 +1772,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredSkinnedTreeShadowProgram.mName = "Deferred Skinned Tree Shadow Shader";
         gDeferredSkinnedTreeShadowProgram.mShaderFiles.clear();
         gDeferredSkinnedTreeShadowProgram.mFeatures.hasObjectSkinning = true;
-        gDeferredSkinnedTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowSkinnedV.glsl", GL_VERTEX_SHADER));
-        gDeferredSkinnedTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredSkinnedTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowSkinnedV.hlsl", DXShaderStage::Vertex));
+        gDeferredSkinnedTreeShadowProgram.mShaderFiles.push_back(make_pair("deferred/treeShadowF.hlsl", DXShaderStage::Pixel));
         gDeferredSkinnedTreeShadowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredSkinnedTreeShadowProgram.createShader();
         llassert(success);
@@ -1788,8 +1784,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredImpostorProgram.mName = "Deferred Impostor Shader";
         gDeferredImpostorProgram.mFeatures.hasSrgb = true;
         gDeferredImpostorProgram.mShaderFiles.clear();
-        gDeferredImpostorProgram.mShaderFiles.push_back(make_pair("deferred/impostorV.glsl", GL_VERTEX_SHADER));
-        gDeferredImpostorProgram.mShaderFiles.push_back(make_pair("deferred/impostorF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredImpostorProgram.mShaderFiles.push_back(make_pair("deferred/impostorV.hlsl", DXShaderStage::Vertex));
+        gDeferredImpostorProgram.mShaderFiles.push_back(make_pair("deferred/impostorF.hlsl", DXShaderStage::Pixel));
         gDeferredImpostorProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredImpostorProgram);
@@ -1805,8 +1801,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredJellyGhostProgram.mName = "Deferred Jelly Ghost Shader";
         gDeferredJellyGhostProgram.mFeatures.hasSrgb = true;
         gDeferredJellyGhostProgram.mShaderFiles.clear();
-        gDeferredJellyGhostProgram.mShaderFiles.push_back(make_pair("deferred/jellyGhostV.glsl", GL_VERTEX_SHADER));
-        gDeferredJellyGhostProgram.mShaderFiles.push_back(make_pair("deferred/jellyGhostF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredJellyGhostProgram.mShaderFiles.push_back(make_pair("deferred/jellyGhostV.hlsl", DXShaderStage::Vertex));
+        gDeferredJellyGhostProgram.mShaderFiles.push_back(make_pair("deferred/jellyGhostF.hlsl", DXShaderStage::Pixel));
         gDeferredJellyGhostProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredJellyGhostProgram);
@@ -1824,8 +1820,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredLightProgram.mFeatures.hasSrgb = true;
 
         gDeferredLightProgram.mShaderFiles.clear();
-        gDeferredLightProgram.mShaderFiles.push_back(make_pair("deferred/pointLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredLightProgram.mShaderFiles.push_back(make_pair("deferred/pointLightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredLightProgram.mShaderFiles.push_back(make_pair("deferred/pointLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredLightProgram.mShaderFiles.push_back(make_pair("deferred/pointLightF.hlsl", DXShaderStage::Pixel));
         gDeferredLightProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         gDeferredLightProgram.clearPermutations();
@@ -1848,8 +1844,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
             gDeferredMultiLightProgram[i].clearPermutations();
             gDeferredMultiLightProgram[i].mShaderFiles.clear();
-            gDeferredMultiLightProgram[i].mShaderFiles.push_back(make_pair("deferred/multiPointLightV.glsl", GL_VERTEX_SHADER));
-            gDeferredMultiLightProgram[i].mShaderFiles.push_back(make_pair("deferred/multiPointLightF.glsl", GL_FRAGMENT_SHADER));
+            gDeferredMultiLightProgram[i].mShaderFiles.push_back(make_pair("deferred/multiPointLightV.hlsl", DXShaderStage::Vertex));
+            gDeferredMultiLightProgram[i].mShaderFiles.push_back(make_pair("deferred/multiPointLightF.hlsl", DXShaderStage::Pixel));
             gDeferredMultiLightProgram[i].mShaderLevel = mShaderLevel[SHADER_DEFERRED];
             gDeferredMultiLightProgram[i].addPermutation("LIGHT_COUNT", llformat("%d", i+1));
 
@@ -1870,8 +1866,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredSpotLightProgram.mFeatures.hasShadows = true;
 
         gDeferredSpotLightProgram.clearPermutations();
-        gDeferredSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/pointLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/spotLightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/pointLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/spotLightF.hlsl", DXShaderStage::Pixel));
         gDeferredSpotLightProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredSpotLightProgram);
@@ -1891,8 +1887,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredMultiSpotLightProgram.clearPermutations();
         gDeferredMultiSpotLightProgram.addPermutation("MULTI_SPOTLIGHT", "1");
         gDeferredMultiSpotLightProgram.mShaderFiles.clear();
-        gDeferredMultiSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/multiPointLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredMultiSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/spotLightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredMultiSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/multiPointLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredMultiSpotLightProgram.mShaderFiles.push_back(make_pair("deferred/spotLightF.hlsl", DXShaderStage::Pixel));
         gDeferredMultiSpotLightProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredMultiSpotLightProgram);
@@ -1907,11 +1903,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         bool use_ao = gSavedSettings.getBOOL("RenderDeferredSSAO");
         if (use_ao)
         {
-            fragment = "deferred/sunLightSSAOF.glsl";
+            fragment = "deferred/sunLightSSAOF.hlsl";
         }
         else
         {
-            fragment = "deferred/sunLightF.glsl";
+            fragment = "deferred/sunLightF.hlsl";
         }
 
         gDeferredSunProgram.mName = "Deferred Sun Shader";
@@ -1920,8 +1916,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredSunProgram.mFeatures.hasAmbientOcclusion = use_ao;
 
         gDeferredSunProgram.mShaderFiles.clear();
-        gDeferredSunProgram.mShaderFiles.push_back(make_pair("deferred/sunLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredSunProgram.mShaderFiles.push_back(make_pair(fragment, GL_FRAGMENT_SHADER));
+        gDeferredSunProgram.mShaderFiles.push_back(make_pair("deferred/sunLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredSunProgram.mShaderFiles.push_back(make_pair(fragment, DXShaderStage::Pixel));
         gDeferredSunProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredSunProgram);
@@ -1937,8 +1933,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredSunProbeProgram.mFeatures.hasShadows = true;
 
         gDeferredSunProbeProgram.mShaderFiles.clear();
-        gDeferredSunProbeProgram.mShaderFiles.push_back(make_pair("deferred/sunLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredSunProbeProgram.mShaderFiles.push_back(make_pair("deferred/sunLightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredSunProbeProgram.mShaderFiles.push_back(make_pair("deferred/sunLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredSunProbeProgram.mShaderFiles.push_back(make_pair("deferred/sunLightF.hlsl", DXShaderStage::Pixel));
         gDeferredSunProbeProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredSunProbeProgram);
@@ -1953,8 +1949,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredBlurLightProgram.mFeatures.isDeferred = true;
 
         gDeferredBlurLightProgram.mShaderFiles.clear();
-        gDeferredBlurLightProgram.mShaderFiles.push_back(make_pair("deferred/blurLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredBlurLightProgram.mShaderFiles.push_back(make_pair("deferred/blurLightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredBlurLightProgram.mShaderFiles.push_back(make_pair("deferred/blurLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredBlurLightProgram.mShaderFiles.push_back(make_pair("deferred/blurLightF.hlsl", DXShaderStage::Pixel));
         gDeferredBlurLightProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredBlurLightProgram);
@@ -1972,8 +1968,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredTemporalResolveSSAOProgram.mFeatures.isDeferred = true;
 
         gDeferredTemporalResolveSSAOProgram.mShaderFiles.clear();
-        gDeferredTemporalResolveSSAOProgram.mShaderFiles.push_back(make_pair("deferred/blurLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredTemporalResolveSSAOProgram.mShaderFiles.push_back(make_pair("deferred/temporalResolveSSAOF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredTemporalResolveSSAOProgram.mShaderFiles.push_back(make_pair("deferred/blurLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredTemporalResolveSSAOProgram.mShaderFiles.push_back(make_pair("deferred/temporalResolveSSAOF.hlsl", DXShaderStage::Pixel));
         gDeferredTemporalResolveSSAOProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredTemporalResolveSSAOProgram);
@@ -1986,7 +1982,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         for (int i = 0; i < 3 && success; ++i)
         {
-            LLHLSLShader* shader = nullptr;
+            DXShaderProgram* shader = nullptr;
             bool rigged = (i == 1);
             bool hud = (i == 2);
 
@@ -2017,11 +2013,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             shader->mFeatures.hasGamma = true;
             shader->mFeatures.hasShadows = use_sun_shadow;
             shader->mFeatures.hasReflectionProbes = true;
-            shader->mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+            shader->mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
 
             shader->mShaderFiles.clear();
-            shader->mShaderFiles.push_back(make_pair("deferred/alphaV.glsl", GL_VERTEX_SHADER));
-            shader->mShaderFiles.push_back(make_pair("deferred/alphaF.glsl", GL_FRAGMENT_SHADER));
+            shader->mShaderFiles.push_back(make_pair("deferred/alphaV.hlsl", DXShaderStage::Vertex));
+            shader->mShaderFiles.push_back(make_pair("deferred/alphaF.hlsl", DXShaderStage::Pixel));
 
             shader->clearPermutations();
             shader->addPermutation("USE_VERTEX_COLOR", "1");
@@ -2057,7 +2053,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
     if (success)
     {
-        LLHLSLShader* shaders[] = {
+        DXShaderProgram* shaders[] = {
             &gDeferredAlphaImpostorProgram,
             &gDeferredSkinnedAlphaImpostorProgram
         };
@@ -2065,7 +2061,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         for (int i = 0; i < 2 && success; ++i)
         {
             bool rigged = i == 1;
-            LLHLSLShader* shader = shaders[i];
+            DXShaderProgram* shader = shaders[i];
 
             shader->mName = rigged ? "Skinned Deferred Alpha Impostor Shader" : "Deferred Alpha Impostor Shader";
 
@@ -2077,11 +2073,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             shader->mFeatures.isAlphaLighting = true;
             shader->mFeatures.hasShadows = use_sun_shadow;
             shader->mFeatures.hasReflectionProbes = true;
-            shader->mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+            shader->mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
 
             shader->mShaderFiles.clear();
-            shader->mShaderFiles.push_back(make_pair("deferred/alphaV.glsl", GL_VERTEX_SHADER));
-            shader->mShaderFiles.push_back(make_pair("deferred/alphaF.glsl", GL_FRAGMENT_SHADER));
+            shader->mShaderFiles.push_back(make_pair("deferred/alphaV.hlsl", DXShaderStage::Vertex));
+            shader->mShaderFiles.push_back(make_pair("deferred/alphaF.hlsl", DXShaderStage::Pixel));
 
             shader->clearPermutations();
             shader->addPermutation("USE_INDEXED_TEX", "1");
@@ -2126,8 +2122,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredAvatarEyesProgram.mFeatures.hasShadows = true;
 
         gDeferredAvatarEyesProgram.mShaderFiles.clear();
-        gDeferredAvatarEyesProgram.mShaderFiles.push_back(make_pair("deferred/avatarEyesV.glsl", GL_VERTEX_SHADER));
-        gDeferredAvatarEyesProgram.mShaderFiles.push_back(make_pair("deferred/diffuseF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredAvatarEyesProgram.mShaderFiles.push_back(make_pair("deferred/avatarEyesV.hlsl", DXShaderStage::Vertex));
+        gDeferredAvatarEyesProgram.mShaderFiles.push_back(make_pair("deferred/diffuseF.hlsl", DXShaderStage::Pixel));
         gDeferredAvatarEyesProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredAvatarEyesProgram);
@@ -2143,10 +2139,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredFullbrightProgram.mFeatures.hasGamma = true;
         gDeferredFullbrightProgram.mFeatures.hasAtmospherics = true;
         gDeferredFullbrightProgram.mFeatures.hasSrgb = true;
-        gDeferredFullbrightProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredFullbrightProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gDeferredFullbrightProgram.mShaderFiles.clear();
-        gDeferredFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.glsl", GL_VERTEX_SHADER));
-        gDeferredFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.hlsl", DXShaderStage::Vertex));
+        gDeferredFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.hlsl", DXShaderStage::Pixel));
         gDeferredFullbrightProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredFullbrightProgram);
@@ -2163,10 +2159,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gHUDFullbrightProgram.mFeatures.hasGamma = true;
         gHUDFullbrightProgram.mFeatures.hasAtmospherics = true;
         gHUDFullbrightProgram.mFeatures.hasSrgb = true;
-        gHUDFullbrightProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gHUDFullbrightProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gHUDFullbrightProgram.mShaderFiles.clear();
-        gHUDFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.glsl", GL_VERTEX_SHADER));
-        gHUDFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.glsl", GL_FRAGMENT_SHADER));
+        gHUDFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.hlsl", DXShaderStage::Vertex));
+        gHUDFullbrightProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.hlsl", DXShaderStage::Pixel));
         gHUDFullbrightProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gHUDFullbrightProgram.clearPermutations();
         gHUDFullbrightProgram.addPermutation("IS_HUD", "1");
@@ -2184,10 +2180,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredFullbrightAlphaMaskProgram.mFeatures.hasGamma = true;
         gDeferredFullbrightAlphaMaskProgram.mFeatures.hasAtmospherics = true;
         gDeferredFullbrightAlphaMaskProgram.mFeatures.hasSrgb = true;
-        gDeferredFullbrightAlphaMaskProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredFullbrightAlphaMaskProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gDeferredFullbrightAlphaMaskProgram.mShaderFiles.clear();
-        gDeferredFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.glsl", GL_VERTEX_SHADER));
-        gDeferredFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.hlsl", DXShaderStage::Vertex));
+        gDeferredFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.hlsl", DXShaderStage::Pixel));
         gDeferredFullbrightAlphaMaskProgram.clearPermutations();
         gDeferredFullbrightAlphaMaskProgram.addPermutation("HAS_ALPHA_MASK","1");
         gDeferredFullbrightAlphaMaskProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
@@ -2206,10 +2202,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gHUDFullbrightAlphaMaskProgram.mFeatures.hasGamma = true;
         gHUDFullbrightAlphaMaskProgram.mFeatures.hasAtmospherics = true;
         gHUDFullbrightAlphaMaskProgram.mFeatures.hasSrgb = true;
-        gHUDFullbrightAlphaMaskProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gHUDFullbrightAlphaMaskProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gHUDFullbrightAlphaMaskProgram.mShaderFiles.clear();
-        gHUDFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.glsl", GL_VERTEX_SHADER));
-        gHUDFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.glsl", GL_FRAGMENT_SHADER));
+        gHUDFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.hlsl", DXShaderStage::Vertex));
+        gHUDFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.hlsl", DXShaderStage::Pixel));
         gHUDFullbrightAlphaMaskProgram.clearPermutations();
         gHUDFullbrightAlphaMaskProgram.addPermutation("HAS_ALPHA_MASK", "1");
         gHUDFullbrightAlphaMaskProgram.addPermutation("IS_HUD", "1");
@@ -2229,10 +2225,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredFullbrightAlphaMaskAlphaProgram.mFeatures.hasAtmospherics = true;
         gDeferredFullbrightAlphaMaskAlphaProgram.mFeatures.hasSrgb = true;
         gDeferredFullbrightAlphaMaskAlphaProgram.mFeatures.isDeferred = true;
-        gDeferredFullbrightAlphaMaskAlphaProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredFullbrightAlphaMaskAlphaProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gDeferredFullbrightAlphaMaskAlphaProgram.mShaderFiles.clear();
-        gDeferredFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.glsl", GL_VERTEX_SHADER));
-        gDeferredFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.hlsl", DXShaderStage::Vertex));
+        gDeferredFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.hlsl", DXShaderStage::Pixel));
         gDeferredFullbrightAlphaMaskAlphaProgram.clearPermutations();
         gDeferredFullbrightAlphaMaskAlphaProgram.addPermutation("HAS_ALPHA_MASK", "1");
         gDeferredFullbrightAlphaMaskAlphaProgram.addPermutation("IS_ALPHA", "1");
@@ -2253,10 +2249,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gHUDFullbrightAlphaMaskAlphaProgram.mFeatures.hasAtmospherics = true;
         gHUDFullbrightAlphaMaskAlphaProgram.mFeatures.hasSrgb = true;
         gHUDFullbrightAlphaMaskAlphaProgram.mFeatures.isDeferred = true;
-        gHUDFullbrightAlphaMaskAlphaProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gHUDFullbrightAlphaMaskAlphaProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gHUDFullbrightAlphaMaskAlphaProgram.mShaderFiles.clear();
-        gHUDFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.glsl", GL_VERTEX_SHADER));
-        gHUDFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.glsl", GL_FRAGMENT_SHADER));
+        gHUDFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightV.hlsl", DXShaderStage::Vertex));
+        gHUDFullbrightAlphaMaskAlphaProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightF.hlsl", DXShaderStage::Pixel));
         gHUDFullbrightAlphaMaskAlphaProgram.clearPermutations();
         gHUDFullbrightAlphaMaskAlphaProgram.addPermutation("HAS_ALPHA_MASK", "1");
         gHUDFullbrightAlphaMaskAlphaProgram.addPermutation("IS_ALPHA", "1");
@@ -2276,10 +2272,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredFullbrightShinyProgram.mFeatures.hasAtmospherics = true;
         gDeferredFullbrightShinyProgram.mFeatures.hasGamma = true;
         gDeferredFullbrightShinyProgram.mFeatures.hasSrgb = true;
-        gDeferredFullbrightShinyProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredFullbrightShinyProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gDeferredFullbrightShinyProgram.mShaderFiles.clear();
-        gDeferredFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyV.glsl", GL_VERTEX_SHADER));
-        gDeferredFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyV.hlsl", DXShaderStage::Vertex));
+        gDeferredFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyF.hlsl", DXShaderStage::Pixel));
         gDeferredFullbrightShinyProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gDeferredFullbrightShinyProgram.mFeatures.hasReflectionProbes = true;
 
@@ -2297,10 +2293,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gHUDFullbrightShinyProgram.mFeatures.hasAtmospherics = true;
         gHUDFullbrightShinyProgram.mFeatures.hasGamma = true;
         gHUDFullbrightShinyProgram.mFeatures.hasSrgb = true;
-        gHUDFullbrightShinyProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gHUDFullbrightShinyProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gHUDFullbrightShinyProgram.mShaderFiles.clear();
-        gHUDFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyV.glsl", GL_VERTEX_SHADER));
-        gHUDFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyF.glsl", GL_FRAGMENT_SHADER));
+        gHUDFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyV.hlsl", DXShaderStage::Vertex));
+        gHUDFullbrightShinyProgram.mShaderFiles.push_back(make_pair("deferred/fullbrightShinyF.hlsl", DXShaderStage::Pixel));
         gHUDFullbrightShinyProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gHUDFullbrightShinyProgram.mFeatures.hasReflectionProbes = true;
         gHUDFullbrightShinyProgram.clearPermutations();
@@ -2315,13 +2311,14 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     if (success)
     {
         gDeferredEmissiveProgram.mName = "Deferred Emissive Shader";
+        gDeferredEmissiveProgram.mEmissiveInColor0 = true;
         gDeferredEmissiveProgram.mFeatures.calculatesAtmospherics = true;
         gDeferredEmissiveProgram.mFeatures.hasGamma = true;
         gDeferredEmissiveProgram.mFeatures.hasAtmospherics = true;
-        gDeferredEmissiveProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredEmissiveProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
         gDeferredEmissiveProgram.mShaderFiles.clear();
-        gDeferredEmissiveProgram.mShaderFiles.push_back(make_pair("deferred/emissiveV.glsl", GL_VERTEX_SHADER));
-        gDeferredEmissiveProgram.mShaderFiles.push_back(make_pair("deferred/emissiveF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredEmissiveProgram.mShaderFiles.push_back(make_pair("deferred/emissiveV.hlsl", DXShaderStage::Vertex));
+        gDeferredEmissiveProgram.mShaderFiles.push_back(make_pair("deferred/emissiveF.hlsl", DXShaderStage::Pixel));
         gDeferredEmissiveProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredEmissiveProgram);
@@ -2346,8 +2343,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
         gDeferredSoftenProgram.clearPermutations();
         add_common_permutations(&gDeferredSoftenProgram);
-        gDeferredSoftenProgram.mShaderFiles.push_back(make_pair("deferred/softenLightV.glsl", GL_VERTEX_SHADER));
-        gDeferredSoftenProgram.mShaderFiles.push_back(make_pair("deferred/softenLightF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredSoftenProgram.mShaderFiles.push_back(make_pair("deferred/softenLightV.hlsl", DXShaderStage::Vertex));
+        gDeferredSoftenProgram.mShaderFiles.push_back(make_pair("deferred/softenLightF.hlsl", DXShaderStage::Pixel));
 
         gDeferredSoftenProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
@@ -2379,8 +2376,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gHazeProgram.mFeatures.hasReflectionProbes    = mShaderLevel[SHADER_DEFERRED] > 2;
 
         gHazeProgram.clearPermutations();
-        gHazeProgram.mShaderFiles.push_back(make_pair("deferred/softenLightV.glsl", GL_VERTEX_SHADER));
-        gHazeProgram.mShaderFiles.push_back(make_pair("deferred/hazeF.glsl", GL_FRAGMENT_SHADER));
+        gHazeProgram.mShaderFiles.push_back(make_pair("deferred/softenLightV.hlsl", DXShaderStage::Vertex));
+        gHazeProgram.mShaderFiles.push_back(make_pair("deferred/hazeF.hlsl", DXShaderStage::Pixel));
 
         add_common_permutations(&gHazeProgram);
 
@@ -2395,7 +2392,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gHazeWaterProgram.mName = "Water Haze Shader";
         gHazeWaterProgram.mShaderFiles.clear();
-        gHazeWaterProgram.mShaderGroup           = LLHLSLShader::SG_WATER;
+        gHazeWaterProgram.mShaderGroup           = DXShaderProgram::SG_WATER;
         gHazeWaterProgram.mFeatures.hasSrgb                = true;
         gHazeWaterProgram.mFeatures.calculatesAtmospherics = true;
         gHazeWaterProgram.mFeatures.hasAtmospherics        = true;
@@ -2405,8 +2402,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gHazeWaterProgram.mFeatures.hasReflectionProbes    = mShaderLevel[SHADER_DEFERRED] > 2;
 
         gHazeWaterProgram.clearPermutations();
-        gHazeWaterProgram.mShaderFiles.push_back(make_pair("deferred/waterHazeV.glsl", GL_VERTEX_SHADER));
-        gHazeWaterProgram.mShaderFiles.push_back(make_pair("deferred/waterHazeF.glsl", GL_FRAGMENT_SHADER));
+        gHazeWaterProgram.mShaderFiles.push_back(make_pair("deferred/waterHazeV.hlsl", DXShaderStage::Vertex));
+        gHazeWaterProgram.mShaderFiles.push_back(make_pair("deferred/waterHazeF.hlsl", DXShaderStage::Pixel));
 
         add_common_permutations(&gHazeWaterProgram);
 
@@ -2421,8 +2418,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredShadowProgram.mName = "Deferred Shadow Shader";
         gDeferredShadowProgram.mShaderFiles.clear();
-        gDeferredShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowV.glsl", GL_VERTEX_SHADER));
-        gDeferredShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowV.hlsl", DXShaderStage::Vertex));
+        gDeferredShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowF.hlsl", DXShaderStage::Pixel));
         gDeferredShadowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gDeferredShadowProgram.mRiggedVariant = &gDeferredSkinnedShadowProgram;
         success = gDeferredShadowProgram.createShader();
@@ -2436,8 +2433,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredSkinnedShadowProgram.mFeatures.hasShadows = true;
         gDeferredSkinnedShadowProgram.mFeatures.hasObjectSkinning = true;
         gDeferredSkinnedShadowProgram.mShaderFiles.clear();
-        gDeferredSkinnedShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowSkinnedV.glsl", GL_VERTEX_SHADER));
-        gDeferredSkinnedShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredSkinnedShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowSkinnedV.hlsl", DXShaderStage::Vertex));
+        gDeferredSkinnedShadowProgram.mShaderFiles.push_back(make_pair("deferred/shadowF.hlsl", DXShaderStage::Pixel));
         gDeferredSkinnedShadowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         add_common_permutations(&gDeferredSkinnedShadowProgram);
@@ -2453,8 +2450,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredShadowCubeProgram.mFeatures.isDeferred = true;
         gDeferredShadowCubeProgram.mFeatures.hasShadows = true;
         gDeferredShadowCubeProgram.mShaderFiles.clear();
-        gDeferredShadowCubeProgram.mShaderFiles.push_back(make_pair("deferred/shadowCubeV.glsl", GL_VERTEX_SHADER));
-        gDeferredShadowCubeProgram.mShaderFiles.push_back(make_pair("deferred/shadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredShadowCubeProgram.mShaderFiles.push_back(make_pair("deferred/shadowCubeV.hlsl", DXShaderStage::Vertex));
+        gDeferredShadowCubeProgram.mShaderFiles.push_back(make_pair("deferred/shadowF.hlsl", DXShaderStage::Pixel));
         // gDeferredShadowCubeProgram.addPermutation("DEPTH_CLAMP", "1");
         gDeferredShadowCubeProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredShadowCubeProgram.createShader();
@@ -2464,11 +2461,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     if (success)
     {
         gDeferredShadowFullbrightAlphaMaskProgram.mName = "Deferred Shadow Fullbright Alpha Mask Shader";
-        gDeferredShadowFullbrightAlphaMaskProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredShadowFullbrightAlphaMaskProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
 
         gDeferredShadowFullbrightAlphaMaskProgram.mShaderFiles.clear();
-        gDeferredShadowFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskV.glsl", GL_VERTEX_SHADER));
-        gDeferredShadowFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredShadowFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskV.hlsl", DXShaderStage::Vertex));
+        gDeferredShadowFullbrightAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskF.hlsl", DXShaderStage::Pixel));
 
         gDeferredShadowFullbrightAlphaMaskProgram.clearPermutations();
         gDeferredShadowFullbrightAlphaMaskProgram.addPermutation("DEPTH_CLAMP", "1");
@@ -2485,11 +2482,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     if (success)
     {
         gDeferredShadowAlphaMaskProgram.mName = "Deferred Shadow Alpha Mask Shader";
-        gDeferredShadowAlphaMaskProgram.mFeatures.mIndexedTextureChannels = LLHLSLShader::sIndexedTextureChannels;
+        gDeferredShadowAlphaMaskProgram.mFeatures.mIndexedTextureChannels = DXShaderProgram::sIndexedTextureChannels;
 
         gDeferredShadowAlphaMaskProgram.mShaderFiles.clear();
-        gDeferredShadowAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskV.glsl", GL_VERTEX_SHADER));
-        gDeferredShadowAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredShadowAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskV.hlsl", DXShaderStage::Vertex));
+        gDeferredShadowAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/shadowAlphaMaskF.hlsl", DXShaderStage::Pixel));
         gDeferredShadowAlphaMaskProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = make_rigged_variant(gDeferredShadowAlphaMaskProgram, gDeferredSkinnedShadowAlphaMaskProgram);
         success = success && gDeferredShadowAlphaMaskProgram.createShader();
@@ -2501,8 +2498,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredShadowGLTFAlphaMaskProgram.mName = "Deferred GLTF Shadow Alpha Mask Shader";
         gDeferredShadowGLTFAlphaMaskProgram.mShaderFiles.clear();
-        gDeferredShadowGLTFAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaMaskV.glsl", GL_VERTEX_SHADER));
-        gDeferredShadowGLTFAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaMaskF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredShadowGLTFAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaMaskV.hlsl", DXShaderStage::Vertex));
+        gDeferredShadowGLTFAlphaMaskProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaMaskF.hlsl", DXShaderStage::Pixel));
         gDeferredShadowGLTFAlphaMaskProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gDeferredShadowGLTFAlphaMaskProgram.clearPermutations();
 
@@ -2517,8 +2514,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredShadowGLTFAlphaBlendProgram.mName = "Deferred GLTF Shadow Alpha Blend Shader";
         gDeferredShadowGLTFAlphaBlendProgram.mShaderFiles.clear();
-        gDeferredShadowGLTFAlphaBlendProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaMaskV.glsl", GL_VERTEX_SHADER));
-        gDeferredShadowGLTFAlphaBlendProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaBlendF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredShadowGLTFAlphaBlendProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaMaskV.hlsl", DXShaderStage::Vertex));
+        gDeferredShadowGLTFAlphaBlendProgram.mShaderFiles.push_back(make_pair("deferred/pbrShadowAlphaBlendF.hlsl", DXShaderStage::Pixel));
         gDeferredShadowGLTFAlphaBlendProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gDeferredShadowGLTFAlphaBlendProgram.clearPermutations();
 
@@ -2535,8 +2532,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredAvatarShadowProgram.mFeatures.hasSkinning = true;
 
         gDeferredAvatarShadowProgram.mShaderFiles.clear();
-        gDeferredAvatarShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarShadowV.glsl", GL_VERTEX_SHADER));
-        gDeferredAvatarShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarShadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredAvatarShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarShadowV.hlsl", DXShaderStage::Vertex));
+        gDeferredAvatarShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarShadowF.hlsl", DXShaderStage::Pixel));
         gDeferredAvatarShadowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredAvatarShadowProgram.createShader();
         llassert(success);
@@ -2547,8 +2544,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredAvatarAlphaShadowProgram.mName = "Deferred Avatar Alpha Shadow Shader";
         gDeferredAvatarAlphaShadowProgram.mFeatures.hasSkinning = true;
         gDeferredAvatarAlphaShadowProgram.mShaderFiles.clear();
-        gDeferredAvatarAlphaShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaShadowV.glsl", GL_VERTEX_SHADER));
-        gDeferredAvatarAlphaShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaShadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredAvatarAlphaShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaShadowV.hlsl", DXShaderStage::Vertex));
+        gDeferredAvatarAlphaShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaShadowF.hlsl", DXShaderStage::Pixel));
         gDeferredAvatarAlphaShadowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredAvatarAlphaShadowProgram.createShader();
         llassert(success);
@@ -2558,8 +2555,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredAvatarAlphaMaskShadowProgram.mName = "Deferred Avatar Alpha Mask Shadow Shader";
         gDeferredAvatarAlphaMaskShadowProgram.mFeatures.hasSkinning  = true;
         gDeferredAvatarAlphaMaskShadowProgram.mShaderFiles.clear();
-        gDeferredAvatarAlphaMaskShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaShadowV.glsl", GL_VERTEX_SHADER));
-        gDeferredAvatarAlphaMaskShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaMaskShadowF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredAvatarAlphaMaskShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaShadowV.hlsl", DXShaderStage::Vertex));
+        gDeferredAvatarAlphaMaskShadowProgram.mShaderFiles.push_back(make_pair("deferred/avatarAlphaMaskShadowF.hlsl", DXShaderStage::Pixel));
         gDeferredAvatarAlphaMaskShadowProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredAvatarAlphaMaskShadowProgram.createShader();
         llassert(success);
@@ -2575,8 +2572,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredTerrainProgram.mFeatures.hasGamma = true;
 
         gDeferredTerrainProgram.mShaderFiles.clear();
-        gDeferredTerrainProgram.mShaderFiles.push_back(make_pair("deferred/terrainV.glsl", GL_VERTEX_SHADER));
-        gDeferredTerrainProgram.mShaderFiles.push_back(make_pair("deferred/terrainF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredTerrainProgram.mShaderFiles.push_back(make_pair("deferred/terrainV.hlsl", DXShaderStage::Vertex));
+        gDeferredTerrainProgram.mShaderFiles.push_back(make_pair("deferred/terrainF.hlsl", DXShaderStage::Pixel));
 
         add_common_permutations(&gDeferredTerrainProgram);
 
@@ -2590,8 +2587,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredAvatarProgram.mName = "Deferred Avatar Shader";
         gDeferredAvatarProgram.mFeatures.hasSkinning = true;
         gDeferredAvatarProgram.mShaderFiles.clear();
-        gDeferredAvatarProgram.mShaderFiles.push_back(make_pair("deferred/avatarV.glsl", GL_VERTEX_SHADER));
-        gDeferredAvatarProgram.mShaderFiles.push_back(make_pair("deferred/avatarF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredAvatarProgram.mShaderFiles.push_back(make_pair("deferred/avatarV.hlsl", DXShaderStage::Vertex));
+        gDeferredAvatarProgram.mShaderFiles.push_back(make_pair("deferred/avatarF.hlsl", DXShaderStage::Pixel));
         gDeferredAvatarProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
         gDeferredAvatarProgram.clearPermutations();
@@ -2618,8 +2615,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredAvatarAlphaProgram.mFeatures.hasReflectionProbes = true;
 
         gDeferredAvatarAlphaProgram.mShaderFiles.clear();
-        gDeferredAvatarAlphaProgram.mShaderFiles.push_back(make_pair("deferred/alphaV.glsl", GL_VERTEX_SHADER));
-        gDeferredAvatarAlphaProgram.mShaderFiles.push_back(make_pair("deferred/alphaF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredAvatarAlphaProgram.mShaderFiles.push_back(make_pair("deferred/alphaV.hlsl", DXShaderStage::Vertex));
+        gDeferredAvatarAlphaProgram.mShaderFiles.push_back(make_pair("deferred/alphaF.hlsl", DXShaderStage::Pixel));
 
         gDeferredAvatarAlphaProgram.clearPermutations();
         gDeferredAvatarAlphaProgram.addPermutation("USE_DIFFUSE_TEX", "1");
@@ -2648,8 +2645,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gExposureProgram.mShaderFiles.clear();
         gExposureProgram.clearPermutations();
         gExposureProgram.addPermutation("USE_LAST_EXPOSURE", "1");
-        gExposureProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gExposureProgram.mShaderFiles.push_back(make_pair("deferred/exposureF.glsl", GL_FRAGMENT_SHADER));
+        gExposureProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gExposureProgram.mShaderFiles.push_back(make_pair("deferred/exposureF.hlsl", DXShaderStage::Pixel));
         gExposureProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gExposureProgram.createShader();
         llassert(success);
@@ -2662,8 +2659,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gExposureProgramNoFade.mFeatures.isDeferred = true;
         gExposureProgramNoFade.mShaderFiles.clear();
         gExposureProgramNoFade.clearPermutations();
-        gExposureProgramNoFade.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gExposureProgramNoFade.mShaderFiles.push_back(make_pair("deferred/exposureF.glsl", GL_FRAGMENT_SHADER));
+        gExposureProgramNoFade.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gExposureProgramNoFade.mShaderFiles.push_back(make_pair("deferred/exposureF.hlsl", DXShaderStage::Pixel));
         gExposureProgramNoFade.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gExposureProgramNoFade.createShader();
         llassert(success);
@@ -2674,8 +2671,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gLuminanceProgram.mName = "Luminance";
         gLuminanceProgram.mShaderFiles.clear();
         gLuminanceProgram.clearPermutations();
-        gLuminanceProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gLuminanceProgram.mShaderFiles.push_back(make_pair("deferred/luminanceF.glsl", GL_FRAGMENT_SHADER));
+        gLuminanceProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gLuminanceProgram.mShaderFiles.push_back(make_pair("deferred/luminanceF.hlsl", DXShaderStage::Pixel));
         gLuminanceProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gLuminanceProgram.createShader();
         llassert(success);
@@ -2688,8 +2685,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPostGammaCorrectProgram.mFeatures.isDeferred = true;
         gDeferredPostGammaCorrectProgram.mShaderFiles.clear();
         gDeferredPostGammaCorrectProgram.clearPermutations();
-        gDeferredPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredGammaCorrect.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredGammaCorrect.hlsl", DXShaderStage::Pixel));
         gDeferredPostGammaCorrectProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredPostGammaCorrectProgram.createShader();
         llassert(success);
@@ -2703,8 +2700,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gLegacyPostGammaCorrectProgram.mShaderFiles.clear();
         gLegacyPostGammaCorrectProgram.clearPermutations();
         gLegacyPostGammaCorrectProgram.addPermutation("LEGACY_GAMMA", "1");
-        gLegacyPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gLegacyPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredGammaCorrect.glsl", GL_FRAGMENT_SHADER));
+        gLegacyPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gLegacyPostGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredGammaCorrect.hlsl", DXShaderStage::Pixel));
         gLegacyPostGammaCorrectProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gLegacyPostGammaCorrectProgram.createShader();
         llassert(success);
@@ -2716,14 +2713,14 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         // mFeatures.isDeferred, and not added to mShaderList (no WindLight/environment uniforms),
         // same minimal registration as gGlowProgram.
         gResizeBicubicProgram.mName = "GPU Resize Bicubic";
-        // hasSrgb attaches srgbF.glsl's srgb_to_linear()/linear_to_srgb() so the 4 taps blend in
+        // hasSrgb attaches srgbF.hlsl's srgb_to_linear()/linear_to_srgb() so the 4 taps blend in
         // linear light instead of on the already gamma-encoded source - blending gamma-encoded
         // values directly weights mid-tones wrong.
         gResizeBicubicProgram.mFeatures.hasSrgb = true;
         gResizeBicubicProgram.mShaderFiles.clear();
         gResizeBicubicProgram.clearPermutations();
-        gResizeBicubicProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gResizeBicubicProgram.mShaderFiles.push_back(make_pair("deferred/resizeBicubic.glsl", GL_FRAGMENT_SHADER));
+        gResizeBicubicProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gResizeBicubicProgram.mShaderFiles.push_back(make_pair("deferred/resizeBicubic.hlsl", DXShaderStage::Pixel));
         gResizeBicubicProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gResizeBicubicProgram.createShader();
         llassert(success);
@@ -2737,8 +2734,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPostTonemapProgram.mFeatures.hasTonemap = true;
         gDeferredPostTonemapProgram.mShaderFiles.clear();
         gDeferredPostTonemapProgram.clearPermutations();
-        gDeferredPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.hlsl", DXShaderStage::Pixel));
         gDeferredPostTonemapProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredPostTonemapProgram.createShader();
         llassert(success);
@@ -2753,8 +2750,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gNoPostTonemapProgram.mShaderFiles.clear();
         gNoPostTonemapProgram.clearPermutations();
         gNoPostTonemapProgram.addPermutation("NO_POST", "1");
-        gNoPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gNoPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.glsl", GL_FRAGMENT_SHADER));
+        gNoPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gNoPostTonemapProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.hlsl", DXShaderStage::Pixel));
         gNoPostTonemapProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gNoPostTonemapProgram.createShader();
         llassert(success);
@@ -2769,8 +2766,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPostTonemapGammaCorrectProgram.mShaderFiles.clear();
         gDeferredPostTonemapGammaCorrectProgram.clearPermutations();
         gDeferredPostTonemapGammaCorrectProgram.addPermutation("GAMMA_CORRECT", "1");
-        gDeferredPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.hlsl", DXShaderStage::Pixel));
         gDeferredPostTonemapGammaCorrectProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredPostTonemapGammaCorrectProgram.createShader();
         llassert(success);
@@ -2786,8 +2783,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gNoPostTonemapGammaCorrectProgram.clearPermutations();
         gNoPostTonemapGammaCorrectProgram.addPermutation("GAMMA_CORRECT", "1");
         gNoPostTonemapGammaCorrectProgram.addPermutation("NO_POST", "1");
-        gNoPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gNoPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.glsl", GL_FRAGMENT_SHADER));
+        gNoPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gNoPostTonemapGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.hlsl", DXShaderStage::Pixel));
         gNoPostTonemapGammaCorrectProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gNoPostTonemapGammaCorrectProgram.createShader();
         llassert(success);
@@ -2808,8 +2805,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPostTonemapLegacyGammaCorrectProgram.clearPermutations();
         gDeferredPostTonemapLegacyGammaCorrectProgram.addPermutation("GAMMA_CORRECT", "1");
         gDeferredPostTonemapLegacyGammaCorrectProgram.addPermutation("LEGACY_GAMMA", "1");
-        gDeferredPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.hlsl", DXShaderStage::Pixel));
         gDeferredPostTonemapLegacyGammaCorrectProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredPostTonemapLegacyGammaCorrectProgram.createShader();
         llassert(success);
@@ -2826,8 +2823,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gNoPostTonemapLegacyGammaCorrectProgram.addPermutation("NO_POST", "1");
         gNoPostTonemapLegacyGammaCorrectProgram.addPermutation("GAMMA_CORRECT", "1");
         gNoPostTonemapLegacyGammaCorrectProgram.addPermutation("LEGACY_GAMMA", "1");
-        gNoPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gNoPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.glsl", GL_FRAGMENT_SHADER));
+        gNoPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gNoPostTonemapLegacyGammaCorrectProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredTonemap.hlsl", DXShaderStage::Pixel));
         gNoPostTonemapLegacyGammaCorrectProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gNoPostTonemapLegacyGammaCorrectProgram.createShader();
         llassert(success);
@@ -2848,8 +2845,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                 gFXAAProgram[i].mName = llformat("FXAA Shader (%s)", quality_pair.second.c_str());
                 gFXAAProgram[i].mFeatures.isDeferred = true;
                 gFXAAProgram[i].mShaderFiles.clear();
-                gFXAAProgram[i].mShaderFiles.push_back(make_pair("deferred/postDeferredV.glsl", GL_VERTEX_SHADER));
-                gFXAAProgram[i].mShaderFiles.push_back(make_pair("deferred/fxaaF.glsl", GL_FRAGMENT_SHADER));
+                gFXAAProgram[i].mShaderFiles.push_back(make_pair("deferred/postDeferredV.hlsl", DXShaderStage::Vertex));
+                gFXAAProgram[i].mShaderFiles.push_back(make_pair("deferred/fxaaF.hlsl", DXShaderStage::Pixel));
 
                 gFXAAProgram[i].clearPermutations();
                 gFXAAProgram[i].addPermutation("FXAA_QUALITY__PRESET", quality_pair.first);
@@ -2904,10 +2901,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                 gSMAAEdgeDetectProgram[i].addPermutations(defines);
 
                 gSMAAEdgeDetectProgram[i].mShaderFiles.clear();
-                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAAEdgeDetectF.glsl", GL_FRAGMENT_SHADER_ARB));
-                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAAEdgeDetectV.glsl", GL_VERTEX_SHADER_ARB));
-                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.glsl", GL_FRAGMENT_SHADER_ARB));
-                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.glsl", GL_VERTEX_SHADER_ARB));
+                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAAEdgeDetectF.hlsl", DXShaderStage::Pixel));
+                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAAEdgeDetectV.hlsl", DXShaderStage::Vertex));
+                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.hlsl", DXShaderStage::Pixel));
+                gSMAAEdgeDetectProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.hlsl", DXShaderStage::Vertex));
                 gSMAAEdgeDetectProgram[i].mShaderLevel = mShaderLevel[SHADER_DEFERRED];
                 success = gSMAAEdgeDetectProgram[i].createShader();
                 // llassert(success);
@@ -2930,10 +2927,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                 gSMAABlendWeightsProgram[i].addPermutations(defines);
 
                 gSMAABlendWeightsProgram[i].mShaderFiles.clear();
-                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAABlendWeightsF.glsl", GL_FRAGMENT_SHADER_ARB));
-                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAABlendWeightsV.glsl", GL_VERTEX_SHADER_ARB));
-                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.glsl", GL_FRAGMENT_SHADER_ARB));
-                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.glsl", GL_VERTEX_SHADER_ARB));
+                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAABlendWeightsF.hlsl", DXShaderStage::Pixel));
+                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAABlendWeightsV.hlsl", DXShaderStage::Vertex));
+                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.hlsl", DXShaderStage::Pixel));
+                gSMAABlendWeightsProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.hlsl", DXShaderStage::Vertex));
                 gSMAABlendWeightsProgram[i].mShaderLevel = mShaderLevel[SHADER_DEFERRED];
                 success = gSMAABlendWeightsProgram[i].createShader();
                 // llassert(success);
@@ -2956,10 +2953,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                 gSMAANeighborhoodBlendProgram[i].addPermutations(defines);
 
                 gSMAANeighborhoodBlendProgram[i].mShaderFiles.clear();
-                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAANeighborhoodBlendF.glsl", GL_FRAGMENT_SHADER_ARB));
-                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAANeighborhoodBlendV.glsl", GL_VERTEX_SHADER_ARB));
-                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.glsl", GL_FRAGMENT_SHADER_ARB));
-                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.glsl", GL_VERTEX_SHADER_ARB));
+                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAANeighborhoodBlendF.hlsl", DXShaderStage::Pixel));
+                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAANeighborhoodBlendV.hlsl", DXShaderStage::Vertex));
+                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.hlsl", DXShaderStage::Pixel));
+                gSMAANeighborhoodBlendProgram[i].mShaderFiles.push_back(make_pair("deferred/SMAA.hlsl", DXShaderStage::Vertex));
                 gSMAANeighborhoodBlendProgram[i].mShaderLevel = mShaderLevel[SHADER_DEFERRED];
                 success = gSMAANeighborhoodBlendProgram[i].createShader();
                 // llassert(success);
@@ -2991,8 +2988,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gCASProgram.mName = "Contrast Adaptive Sharpening Shader";
         gCASProgram.mFeatures.hasSrgb = true;
         gCASProgram.mShaderFiles.clear();
-        gCASProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gCASProgram.mShaderFiles.push_back(make_pair("deferred/CASF.hlsl", GL_FRAGMENT_SHADER));
+        gCASProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gCASProgram.mShaderFiles.push_back(make_pair("deferred/CASF.hlsl", DXShaderStage::Pixel));
         gCASProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gCASProgram.createShader();
         // llassert(success);
@@ -3009,8 +3006,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gFSR1RcasProgram.mName = "FSR1 RCAS Sharpening Shader";
         gFSR1RcasProgram.mFeatures.hasSrgb = true;
         gFSR1RcasProgram.mShaderFiles.clear();
-        gFSR1RcasProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gFSR1RcasProgram.mShaderFiles.push_back(make_pair("deferred/RCASF.hlsl", GL_FRAGMENT_SHADER));
+        gFSR1RcasProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gFSR1RcasProgram.mShaderFiles.push_back(make_pair("deferred/RCASF.hlsl", DXShaderStage::Pixel));
         gFSR1RcasProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gFSR1RcasProgram.createShader();
         // llassert(success);
@@ -3029,8 +3026,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gFSR1EasuProgram.mName = "FSR1 EASU Upscale Shader";
         gFSR1EasuProgram.mFeatures.hasSrgb = true;
         gFSR1EasuProgram.mShaderFiles.clear();
-        gFSR1EasuProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gFSR1EasuProgram.mShaderFiles.push_back(make_pair("deferred/EASUF.hlsl", GL_FRAGMENT_SHADER));
+        gFSR1EasuProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gFSR1EasuProgram.mShaderFiles.push_back(make_pair("deferred/EASUF.hlsl", DXShaderStage::Pixel));
         gFSR1EasuProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gFSR1EasuProgram.createShader();
         // llassert(success);
@@ -3068,11 +3065,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         };
         for (int i = 0; i < KVFX_COUNT; ++i)
         {
-            LLHLSLShader& program = gKVEffectProgram[i];
+            DXShaderProgram& program = gKVEffectProgram[i];
             program.mName = defs[i].name;
             program.mShaderFiles.clear();
-            program.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-            program.mShaderFiles.push_back(make_pair(defs[i].file, GL_FRAGMENT_SHADER));
+            program.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+            program.mShaderFiles.push_back(make_pair(defs[i].file, DXShaderStage::Pixel));
             program.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
             program.clearPermutations();
             if (defs[i].edge_stage)
@@ -3091,8 +3088,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPostProgram.mName = "Deferred Post Shader";
         gDeferredPostProgram.mFeatures.isDeferred = true;
         gDeferredPostProgram.mShaderFiles.clear();
-        gDeferredPostProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredPostProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPostProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredPostProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredF.hlsl", DXShaderStage::Pixel));
         gDeferredPostProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredPostProgram.createShader();
         llassert(success);
@@ -3103,8 +3100,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredCoFProgram.mName = "Deferred CoF Shader";
         gDeferredCoFProgram.mShaderFiles.clear();
         gDeferredCoFProgram.mFeatures.isDeferred = true;
-        gDeferredCoFProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredCoFProgram.mShaderFiles.push_back(make_pair("deferred/cofF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredCoFProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredCoFProgram.mShaderFiles.push_back(make_pair("deferred/cofF.hlsl", DXShaderStage::Pixel));
         gDeferredCoFProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredCoFProgram.createShader();
         llassert(success);
@@ -3115,8 +3112,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredDoFCombineProgram.mName = "Deferred DoFCombine Shader";
         gDeferredDoFCombineProgram.mFeatures.isDeferred = true;
         gDeferredDoFCombineProgram.mShaderFiles.clear();
-        gDeferredDoFCombineProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredDoFCombineProgram.mShaderFiles.push_back(make_pair("deferred/dofCombineF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredDoFCombineProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredDoFCombineProgram.mShaderFiles.push_back(make_pair("deferred/dofCombineF.hlsl", DXShaderStage::Pixel));
         gDeferredDoFCombineProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredDoFCombineProgram.createShader();
         llassert(success);
@@ -3127,8 +3124,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPostNoDoFProgram.mName = "Deferred Post NoDoF Shader";
         gDeferredPostNoDoFProgram.mFeatures.isDeferred = true;
         gDeferredPostNoDoFProgram.mShaderFiles.clear();
-        gDeferredPostNoDoFProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredPostNoDoFProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoDoFF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPostNoDoFProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredPostNoDoFProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoDoFF.hlsl", DXShaderStage::Pixel));
         gDeferredPostNoDoFProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredPostNoDoFProgram.createShader();
         llassert(success);
@@ -3139,8 +3136,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredPostNoDoFNoiseProgram.mName = "Deferred Post NoDoF Noise Shader";
         gDeferredPostNoDoFNoiseProgram.mFeatures.isDeferred = true;
         gDeferredPostNoDoFNoiseProgram.mShaderFiles.clear();
-        gDeferredPostNoDoFNoiseProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gDeferredPostNoDoFNoiseProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoDoFF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredPostNoDoFNoiseProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gDeferredPostNoDoFNoiseProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoDoFF.hlsl", DXShaderStage::Pixel));
 
         gDeferredPostNoDoFNoiseProgram.clearPermutations();
         gDeferredPostNoDoFNoiseProgram.addPermutation("HAS_NOISE", "1");
@@ -3160,8 +3157,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gKrlvCamDrawFogProgram.mName = "KRLV Cam Draw Fog Shader";
         gKrlvCamDrawFogProgram.mFeatures.isDeferred = true;
         gKrlvCamDrawFogProgram.mShaderFiles.clear();
-        gKrlvCamDrawFogProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gKrlvCamDrawFogProgram.mShaderFiles.push_back(make_pair("deferred/krlvCamDrawFogF.glsl", GL_FRAGMENT_SHADER));
+        gKrlvCamDrawFogProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+        gKrlvCamDrawFogProgram.mShaderFiles.push_back(make_pair("deferred/krlvCamDrawFogF.hlsl", DXShaderStage::Pixel));
         gKrlvCamDrawFogProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gKrlvCamDrawFogProgram.createShader();
         llassert(success);
@@ -3173,8 +3170,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         // (own t0/s0+t1/s1 eye textures), needs no deferredUtil.hlsl helpers.
         gStereoAnaglyphProgram.mName = "Stereo Anaglyph Composite Shader";
         gStereoAnaglyphProgram.mShaderFiles.clear();
-        gStereoAnaglyphProgram.mShaderFiles.push_back(make_pair("deferred/stereoAnaglyphV.glsl", GL_VERTEX_SHADER));
-        gStereoAnaglyphProgram.mShaderFiles.push_back(make_pair("deferred/stereoAnaglyphF.glsl", GL_FRAGMENT_SHADER));
+        gStereoAnaglyphProgram.mShaderFiles.push_back(make_pair("deferred/stereoAnaglyphV.hlsl", DXShaderStage::Vertex));
+        gStereoAnaglyphProgram.mShaderFiles.push_back(make_pair("deferred/stereoAnaglyphF.hlsl", DXShaderStage::Pixel));
 
         gStereoAnaglyphProgram.clearPermutations();
 
@@ -3195,10 +3192,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gEnvironmentMapProgram.clearPermutations();
         gEnvironmentMapProgram.addPermutation("HAS_HDRI", "1");
         add_common_permutations(&gEnvironmentMapProgram);
-        gEnvironmentMapProgram.mShaderFiles.push_back(make_pair("deferred/skyV.glsl", GL_VERTEX_SHADER));
-        gEnvironmentMapProgram.mShaderFiles.push_back(make_pair("deferred/skyF.glsl", GL_FRAGMENT_SHADER));
+        gEnvironmentMapProgram.mShaderFiles.push_back(make_pair("deferred/skyV.hlsl", DXShaderStage::Vertex));
+        gEnvironmentMapProgram.mShaderFiles.push_back(make_pair("deferred/skyF.hlsl", DXShaderStage::Pixel));
         gEnvironmentMapProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gEnvironmentMapProgram.mShaderGroup = LLHLSLShader::SG_SKY;
+        gEnvironmentMapProgram.mShaderGroup = DXShaderProgram::SG_SKY;
 
         success = gEnvironmentMapProgram.createShader();
         llassert(success);
@@ -3213,10 +3210,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredWLSkyProgram.mFeatures.hasGamma = true;
         gDeferredWLSkyProgram.mFeatures.hasSrgb = true;
 
-        gDeferredWLSkyProgram.mShaderFiles.push_back(make_pair("deferred/skyV.glsl", GL_VERTEX_SHADER));
-        gDeferredWLSkyProgram.mShaderFiles.push_back(make_pair("deferred/skyF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredWLSkyProgram.mShaderFiles.push_back(make_pair("deferred/skyV.hlsl", DXShaderStage::Vertex));
+        gDeferredWLSkyProgram.mShaderFiles.push_back(make_pair("deferred/skyF.hlsl", DXShaderStage::Pixel));
         gDeferredWLSkyProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredWLSkyProgram.mShaderGroup = LLHLSLShader::SG_SKY;
+        gDeferredWLSkyProgram.mShaderGroup = DXShaderProgram::SG_SKY;
 
         add_common_permutations(&gDeferredWLSkyProgram);
 
@@ -3233,11 +3230,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredWLCloudProgram.mFeatures.hasGamma = true;
         gDeferredWLCloudProgram.mFeatures.hasSrgb = true;
 
-        gDeferredWLCloudProgram.mShaderFiles.push_back(make_pair("deferred/cloudsV.glsl", GL_VERTEX_SHADER));
-        gDeferredWLCloudProgram.mShaderFiles.push_back(make_pair("deferred/cloudsF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredWLCloudProgram.mShaderFiles.push_back(make_pair("deferred/cloudsV.hlsl", DXShaderStage::Vertex));
+        gDeferredWLCloudProgram.mShaderFiles.push_back(make_pair("deferred/cloudsF.hlsl", DXShaderStage::Pixel));
         gDeferredWLCloudProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredWLCloudProgram.mShaderGroup = LLHLSLShader::SG_SKY;
-        gDeferredWLCloudProgram.addConstant( LLHLSLShader::SHADER_CONST_CLOUD_MOON_DEPTH ); // SL-14113
+        gDeferredWLCloudProgram.mShaderGroup = DXShaderProgram::SG_SKY;
+        gDeferredWLCloudProgram.addConstant( DXShaderProgram::SHADER_CONST_CLOUD_MOON_DEPTH ); // SL-14113
 
         add_common_permutations(&gDeferredWLCloudProgram);
 
@@ -3254,10 +3251,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredWLSunProgram.mFeatures.hasAtmospherics = true;
         gDeferredWLSunProgram.mFeatures.hasSrgb = true;
         gDeferredWLSunProgram.mShaderFiles.clear();
-        gDeferredWLSunProgram.mShaderFiles.push_back(make_pair("deferred/sunDiscV.glsl", GL_VERTEX_SHADER));
-        gDeferredWLSunProgram.mShaderFiles.push_back(make_pair("deferred/sunDiscF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredWLSunProgram.mShaderFiles.push_back(make_pair("deferred/sunDiscV.hlsl", DXShaderStage::Vertex));
+        gDeferredWLSunProgram.mShaderFiles.push_back(make_pair("deferred/sunDiscF.hlsl", DXShaderStage::Pixel));
         gDeferredWLSunProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredWLSunProgram.mShaderGroup = LLHLSLShader::SG_SKY;
+        gDeferredWLSunProgram.mShaderGroup = DXShaderProgram::SG_SKY;
 
         add_common_permutations(&gDeferredWLSunProgram);
 
@@ -3275,11 +3272,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredWLMoonProgram.mFeatures.hasSrgb = true;
 
         gDeferredWLMoonProgram.mShaderFiles.clear();
-        gDeferredWLMoonProgram.mShaderFiles.push_back(make_pair("deferred/moonV.glsl", GL_VERTEX_SHADER));
-        gDeferredWLMoonProgram.mShaderFiles.push_back(make_pair("deferred/moonF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredWLMoonProgram.mShaderFiles.push_back(make_pair("deferred/moonV.hlsl", DXShaderStage::Vertex));
+        gDeferredWLMoonProgram.mShaderFiles.push_back(make_pair("deferred/moonF.hlsl", DXShaderStage::Pixel));
         gDeferredWLMoonProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredWLMoonProgram.mShaderGroup = LLHLSLShader::SG_SKY;
-        gDeferredWLMoonProgram.addConstant( LLHLSLShader::SHADER_CONST_CLOUD_MOON_DEPTH ); // SL-14113
+        gDeferredWLMoonProgram.mShaderGroup = DXShaderProgram::SG_SKY;
+        gDeferredWLMoonProgram.addConstant( DXShaderProgram::SHADER_CONST_CLOUD_MOON_DEPTH ); // SL-14113
 
         add_common_permutations(&gDeferredWLMoonProgram);
 
@@ -3291,11 +3288,11 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     {
         gDeferredStarProgram.mName = "Deferred Star Program";
         gDeferredStarProgram.mShaderFiles.clear();
-        gDeferredStarProgram.mShaderFiles.push_back(make_pair("deferred/starsV.glsl", GL_VERTEX_SHADER));
-        gDeferredStarProgram.mShaderFiles.push_back(make_pair("deferred/starsF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredStarProgram.mShaderFiles.push_back(make_pair("deferred/starsV.hlsl", DXShaderStage::Vertex));
+        gDeferredStarProgram.mShaderFiles.push_back(make_pair("deferred/starsF.hlsl", DXShaderStage::Pixel));
         gDeferredStarProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredStarProgram.mShaderGroup = LLHLSLShader::SG_SKY;
-        gDeferredStarProgram.addConstant( LLHLSLShader::SHADER_CONST_STAR_DEPTH ); // SL-14113
+        gDeferredStarProgram.mShaderGroup = DXShaderProgram::SG_SKY;
+        gDeferredStarProgram.addConstant( DXShaderProgram::SHADER_CONST_STAR_DEPTH ); // SL-14113
 
         add_common_permutations(&gDeferredStarProgram);
 
@@ -3308,10 +3305,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         // Mirrors gDeferredStarProgram above; see starsShootingV/F.hlsl and LLVOWLSky::drawShootingStars().
         gDeferredStarShootingProgram.mName = "Deferred Shooting Star Program";
         gDeferredStarShootingProgram.mShaderFiles.clear();
-        gDeferredStarShootingProgram.mShaderFiles.push_back(make_pair("deferred/starsShootingV.glsl", GL_VERTEX_SHADER));
-        gDeferredStarShootingProgram.mShaderFiles.push_back(make_pair("deferred/starsShootingF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredStarShootingProgram.mShaderFiles.push_back(make_pair("deferred/starsShootingV.hlsl", DXShaderStage::Vertex));
+        gDeferredStarShootingProgram.mShaderFiles.push_back(make_pair("deferred/starsShootingF.hlsl", DXShaderStage::Pixel));
         gDeferredStarShootingProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredStarShootingProgram.mShaderGroup = LLHLSLShader::SG_SKY;
+        gDeferredStarShootingProgram.mShaderGroup = DXShaderProgram::SG_SKY;
 
         add_common_permutations(&gDeferredStarShootingProgram);
 
@@ -3326,10 +3323,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         // be reused here (no far-clip pin, silently clips sky-dome-distance geometry away).
         gDeferredSkyLineProgram.mName = "Deferred Sky Line Program";
         gDeferredSkyLineProgram.mShaderFiles.clear();
-        gDeferredSkyLineProgram.mShaderFiles.push_back(make_pair("deferred/skyLineV.glsl", GL_VERTEX_SHADER));
-        gDeferredSkyLineProgram.mShaderFiles.push_back(make_pair("deferred/skyLineF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredSkyLineProgram.mShaderFiles.push_back(make_pair("deferred/skyLineV.hlsl", DXShaderStage::Vertex));
+        gDeferredSkyLineProgram.mShaderFiles.push_back(make_pair("deferred/skyLineF.hlsl", DXShaderStage::Pixel));
         gDeferredSkyLineProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredSkyLineProgram.mShaderGroup = LLHLSLShader::SG_SKY;
+        gDeferredSkyLineProgram.mShaderGroup = DXShaderProgram::SG_SKY;
 
         add_common_permutations(&gDeferredSkyLineProgram);
 
@@ -3342,10 +3339,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         // Procedural galactic-dust band - see galacticBandV.hlsl's comment.
         gDeferredGalacticBandProgram.mName = "Deferred Galactic Band Program";
         gDeferredGalacticBandProgram.mShaderFiles.clear();
-        gDeferredGalacticBandProgram.mShaderFiles.push_back(make_pair("deferred/galacticBandV.glsl", GL_VERTEX_SHADER));
-        gDeferredGalacticBandProgram.mShaderFiles.push_back(make_pair("deferred/galacticBandF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredGalacticBandProgram.mShaderFiles.push_back(make_pair("deferred/galacticBandV.hlsl", DXShaderStage::Vertex));
+        gDeferredGalacticBandProgram.mShaderFiles.push_back(make_pair("deferred/galacticBandF.hlsl", DXShaderStage::Pixel));
         gDeferredGalacticBandProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        gDeferredGalacticBandProgram.mShaderGroup = LLHLSLShader::SG_SKY;
+        gDeferredGalacticBandProgram.mShaderGroup = DXShaderProgram::SG_SKY;
 
         add_common_permutations(&gDeferredGalacticBandProgram);
 
@@ -3362,8 +3359,8 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         // "don't eagerly compile a shader every user pays for but almost none need" pattern.
         gDeferredGenBrdfLutFallbackProgram.mName = "Brdf Gen Fallback Shader";
         gDeferredGenBrdfLutFallbackProgram.mShaderFiles.clear();
-        gDeferredGenBrdfLutFallbackProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutV.glsl", GL_VERTEX_SHADER));
-        gDeferredGenBrdfLutFallbackProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutFallbackF.glsl", GL_FRAGMENT_SHADER));
+        gDeferredGenBrdfLutFallbackProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutV.hlsl", DXShaderStage::Vertex));
+        gDeferredGenBrdfLutFallbackProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutFallbackF.hlsl", DXShaderStage::Pixel));
         gDeferredGenBrdfLutFallbackProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gDeferredGenBrdfLutFallbackProgram.createShader();
     }
@@ -3378,7 +3375,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
     // gPostScreenSpaceReflectionProgram is never bound/drawn anywhere on either backend (zero
     // .bind()/.isComplete() call sites, only its own creation) and caused a startup hang on its
     // driver-side compile. Simply never compiling it is safe: mName/mShaderFiles are left unset
-    // (default-constructed LLHLSLShader, isComplete() stays false, matching "never bound" reality).
+    // (default-constructed DXShaderProgram, isComplete() stays false, matching "never bound" reality).
 
     // gDeferredBufferVisualProgram's createShader() call moved out of this eager startup chain -
     // see loadShaderBufferVisualization() below.
@@ -3395,8 +3392,8 @@ bool LLViewerShaderMgr::loadShaderBufferVisualization()
 {
     gDeferredBufferVisualProgram.mName = "Deferred Buffer Visualization Shader";
     gDeferredBufferVisualProgram.mShaderFiles.clear();
-    gDeferredBufferVisualProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-    gDeferredBufferVisualProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredVisualizeBuffers.glsl", GL_FRAGMENT_SHADER));
+    gDeferredBufferVisualProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
+    gDeferredBufferVisualProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredVisualizeBuffers.hlsl", DXShaderStage::Pixel));
     gDeferredBufferVisualProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
     add_common_permutations(&gDeferredBufferVisualProgram);
@@ -3410,8 +3407,8 @@ bool LLViewerShaderMgr::loadShaderGenBrdfLut()
 {
     gDeferredGenBrdfLutProgram.mName = "Brdf Gen Shader";
     gDeferredGenBrdfLutProgram.mShaderFiles.clear();
-    gDeferredGenBrdfLutProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutV.glsl", GL_VERTEX_SHADER));
-    gDeferredGenBrdfLutProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutF.glsl", GL_FRAGMENT_SHADER));
+    gDeferredGenBrdfLutProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutV.hlsl", DXShaderStage::Vertex));
+    gDeferredGenBrdfLutProgram.mShaderFiles.push_back(make_pair("deferred/genbrdflutF.hlsl", DXShaderStage::Pixel));
     gDeferredGenBrdfLutProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
 
     return gDeferredGenBrdfLutProgram.createShader();
@@ -3425,14 +3422,14 @@ bool LLViewerShaderMgr::loadShadersObject()
     {
         gObjectBumpProgram.mName = "Bump Shader";
         gObjectBumpProgram.mShaderFiles.clear();
-        gObjectBumpProgram.mShaderFiles.push_back(make_pair("objects/bumpV.glsl", GL_VERTEX_SHADER));
-        gObjectBumpProgram.mShaderFiles.push_back(make_pair("objects/bumpF.glsl", GL_FRAGMENT_SHADER));
+        gObjectBumpProgram.mShaderFiles.push_back(make_pair("objects/bumpV.hlsl", DXShaderStage::Vertex));
+        gObjectBumpProgram.mShaderFiles.push_back(make_pair("objects/bumpF.hlsl", DXShaderStage::Pixel));
         gObjectBumpProgram.mShaderLevel = mShaderLevel[SHADER_OBJECT];
         success = make_rigged_variant(gObjectBumpProgram, gSkinnedObjectBumpProgram);
         success = success && gObjectBumpProgram.createShader();
         if (success)
         { //dxdrawpoolbump assumes "texture0" has channel 0 and "texture1" has channel 1
-            LLHLSLShader* shader[] = { &gObjectBumpProgram, &gSkinnedObjectBumpProgram };
+            DXShaderProgram* shader[] = { &gObjectBumpProgram, &gSkinnedObjectBumpProgram };
             for (int i = 0; i < 2; ++i)
             {
                 shader[i]->bind();
@@ -3453,8 +3450,8 @@ bool LLViewerShaderMgr::loadShadersObject()
         gObjectAlphaMaskNoColorProgram.mFeatures.hasLighting = true;
         gObjectAlphaMaskNoColorProgram.mFeatures.hasAlphaMask = true;
         gObjectAlphaMaskNoColorProgram.mShaderFiles.clear();
-        gObjectAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("objects/simpleNoColorV.glsl", GL_VERTEX_SHADER));
-        gObjectAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("objects/simpleF.glsl", GL_FRAGMENT_SHADER));
+        gObjectAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("objects/simpleNoColorV.hlsl", DXShaderStage::Vertex));
+        gObjectAlphaMaskNoColorProgram.mShaderFiles.push_back(make_pair("objects/simpleF.hlsl", DXShaderStage::Pixel));
         gObjectAlphaMaskNoColorProgram.mShaderLevel = mShaderLevel[SHADER_OBJECT];
         success = gObjectAlphaMaskNoColorProgram.createShader();
     }
@@ -3464,8 +3461,8 @@ bool LLViewerShaderMgr::loadShadersObject()
         gImpostorProgram.mName = "Impostor Shader";
         gImpostorProgram.mFeatures.hasSrgb = true;
         gImpostorProgram.mShaderFiles.clear();
-        gImpostorProgram.mShaderFiles.push_back(make_pair("objects/impostorV.glsl", GL_VERTEX_SHADER));
-        gImpostorProgram.mShaderFiles.push_back(make_pair("objects/impostorF.glsl", GL_FRAGMENT_SHADER));
+        gImpostorProgram.mShaderFiles.push_back(make_pair("objects/impostorV.hlsl", DXShaderStage::Vertex));
+        gImpostorProgram.mShaderFiles.push_back(make_pair("objects/impostorF.hlsl", DXShaderStage::Pixel));
         gImpostorProgram.mShaderLevel = mShaderLevel[SHADER_OBJECT];
         success = gImpostorProgram.createShader();
     }
@@ -3474,8 +3471,8 @@ bool LLViewerShaderMgr::loadShadersObject()
     {
         gObjectPreviewProgram.mName = "Object Preview Shader";
         gObjectPreviewProgram.mShaderFiles.clear();
-        gObjectPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewV.glsl", GL_VERTEX_SHADER));
-        gObjectPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewF.glsl", GL_FRAGMENT_SHADER));
+        gObjectPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewV.hlsl", DXShaderStage::Vertex));
+        gObjectPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewF.hlsl", DXShaderStage::Pixel));
         gObjectPreviewProgram.mShaderLevel = mShaderLevel[SHADER_OBJECT];
         success = make_rigged_variant(gObjectPreviewProgram, gSkinnedObjectPreviewProgram);
         success = gObjectPreviewProgram.createShader();
@@ -3492,8 +3489,8 @@ bool LLViewerShaderMgr::loadShadersObject()
         gPhysicsPreviewProgram.mFeatures.hasAtmospherics = false;
         gPhysicsPreviewProgram.mFeatures.hasLighting = false;
         gPhysicsPreviewProgram.mShaderFiles.clear();
-        gPhysicsPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewPhysicsV.glsl", GL_VERTEX_SHADER));
-        gPhysicsPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewPhysicsF.glsl", GL_FRAGMENT_SHADER));
+        gPhysicsPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewPhysicsV.hlsl", DXShaderStage::Vertex));
+        gPhysicsPreviewProgram.mShaderFiles.push_back(make_pair("objects/previewPhysicsF.hlsl", DXShaderStage::Pixel));
         gPhysicsPreviewProgram.mShaderLevel = mShaderLevel[SHADER_OBJECT];
         success = gPhysicsPreviewProgram.createShader();
         gPhysicsPreviewProgram.mFeatures.hasLighting = false;
@@ -3523,8 +3520,8 @@ bool LLViewerShaderMgr::loadShadersAvatar()
         gAvatarProgram.mFeatures.hasLighting = true;
         gAvatarProgram.mFeatures.hasAlphaMask = true;
         gAvatarProgram.mShaderFiles.clear();
-        gAvatarProgram.mShaderFiles.push_back(make_pair("avatar/avatarV.glsl", GL_VERTEX_SHADER));
-        gAvatarProgram.mShaderFiles.push_back(make_pair("avatar/avatarF.glsl", GL_FRAGMENT_SHADER));
+        gAvatarProgram.mShaderFiles.push_back(make_pair("avatar/avatarV.hlsl", DXShaderStage::Vertex));
+        gAvatarProgram.mShaderFiles.push_back(make_pair("avatar/avatarF.hlsl", DXShaderStage::Pixel));
         gAvatarProgram.mShaderLevel = mShaderLevel[SHADER_AVATAR];
         success = gAvatarProgram.createShader();
 
@@ -3556,8 +3553,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gHighlightProgram.mName = "Highlight Shader";
         gHighlightProgram.mShaderFiles.clear();
-        gHighlightProgram.mShaderFiles.push_back(make_pair("interface/highlightV.glsl", GL_VERTEX_SHADER));
-        gHighlightProgram.mShaderFiles.push_back(make_pair("interface/highlightF.glsl", GL_FRAGMENT_SHADER));
+        gHighlightProgram.mShaderFiles.push_back(make_pair("interface/highlightV.hlsl", DXShaderStage::Vertex));
+        gHighlightProgram.mShaderFiles.push_back(make_pair("interface/highlightF.hlsl", DXShaderStage::Pixel));
         gHighlightProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = make_rigged_variant(gHighlightProgram, gSkinnedHighlightProgram);
         success = success && gHighlightProgram.createShader();
@@ -3567,8 +3564,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gHighlightNormalProgram.mName = "Highlight Normals Shader";
         gHighlightNormalProgram.mShaderFiles.clear();
-        gHighlightNormalProgram.mShaderFiles.push_back(make_pair("interface/highlightNormV.glsl", GL_VERTEX_SHADER));
-        gHighlightNormalProgram.mShaderFiles.push_back(make_pair("interface/highlightF.glsl", GL_FRAGMENT_SHADER));
+        gHighlightNormalProgram.mShaderFiles.push_back(make_pair("interface/highlightNormV.hlsl", DXShaderStage::Vertex));
+        gHighlightNormalProgram.mShaderFiles.push_back(make_pair("interface/highlightF.hlsl", DXShaderStage::Pixel));
         gHighlightNormalProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gHighlightNormalProgram.createShader();
     }
@@ -3577,8 +3574,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gHighlightSpecularProgram.mName = "Highlight Spec Shader";
         gHighlightSpecularProgram.mShaderFiles.clear();
-        gHighlightSpecularProgram.mShaderFiles.push_back(make_pair("interface/highlightSpecV.glsl", GL_VERTEX_SHADER));
-        gHighlightSpecularProgram.mShaderFiles.push_back(make_pair("interface/highlightF.glsl", GL_FRAGMENT_SHADER));
+        gHighlightSpecularProgram.mShaderFiles.push_back(make_pair("interface/highlightSpecV.hlsl", DXShaderStage::Vertex));
+        gHighlightSpecularProgram.mShaderFiles.push_back(make_pair("interface/highlightF.hlsl", DXShaderStage::Pixel));
         gHighlightSpecularProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gHighlightSpecularProgram.createShader();
     }
@@ -3587,20 +3584,38 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gUIProgram.mName = "UI Shader";
         gUIProgram.mShaderFiles.clear();
-        gUIProgram.mShaderFiles.push_back(make_pair("interface/uiV.glsl", GL_VERTEX_SHADER));
-        gUIProgram.mShaderFiles.push_back(make_pair("interface/uiF.glsl", GL_FRAGMENT_SHADER));
+        gUIProgram.mShaderFiles.push_back(make_pair("interface/uiV.hlsl", DXShaderStage::Vertex));
+        gUIProgram.mShaderFiles.push_back(make_pair("interface/uiF.hlsl", DXShaderStage::Pixel));
         gUIProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gUIProgram.createShader();
     }
 
     if (success)
     {
-        // S24: uiHueShiftF.hlsl variant - see llrender/llhlslshader.h's own comment on
+        // [S24] drawn controls; if it fails to build they keep the skin's pictures, so it does not fail the set
+        gKVShapeProgram.mName = "UI Shape Shader";
+        gKVShapeProgram.mShaderFiles.clear();
+        gKVShapeProgram.mShaderFiles.push_back(make_pair("interface/kvshapeV.hlsl", DXShaderStage::Vertex));
+        gKVShapeProgram.mShaderFiles.push_back(make_pair("interface/kvshapeF.hlsl", DXShaderStage::Pixel));
+        gKVShapeProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
+        gKVShapeProgram.createShader();
+
+        gKVFrameProgram.mName = "UI Window Frame Shader";
+        gKVFrameProgram.mShaderFiles.clear();
+        gKVFrameProgram.mShaderFiles.push_back(make_pair("interface/kvshapeV.hlsl", DXShaderStage::Vertex));
+        gKVFrameProgram.mShaderFiles.push_back(make_pair("interface/kvframeF.hlsl", DXShaderStage::Pixel));
+        gKVFrameProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
+        gKVFrameProgram.createShader();
+    }
+
+    if (success)
+    {
+        // S24: uiHueShiftF.hlsl variant - see shaders/DXShaderProgram.h's own comment on
         // gUIHueShiftProgram for why this is a separate program from gUIProgram.
         gUIHueShiftProgram.mName = "UI Hue Shift Shader";
         gUIHueShiftProgram.mShaderFiles.clear();
-        gUIHueShiftProgram.mShaderFiles.push_back(make_pair("interface/uiV.glsl", GL_VERTEX_SHADER));
-        gUIHueShiftProgram.mShaderFiles.push_back(make_pair("interface/uiHueShiftF.glsl", GL_FRAGMENT_SHADER));
+        gUIHueShiftProgram.mShaderFiles.push_back(make_pair("interface/uiV.hlsl", DXShaderStage::Vertex));
+        gUIHueShiftProgram.mShaderFiles.push_back(make_pair("interface/uiHueShiftF.hlsl", DXShaderStage::Pixel));
         gUIHueShiftProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gUIHueShiftProgram.createShader();
     }
@@ -3609,8 +3624,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gPathfindingProgram.mName = "Pathfinding Shader";
         gPathfindingProgram.mShaderFiles.clear();
-        gPathfindingProgram.mShaderFiles.push_back(make_pair("interface/pathfindingV.glsl", GL_VERTEX_SHADER));
-        gPathfindingProgram.mShaderFiles.push_back(make_pair("interface/pathfindingF.glsl", GL_FRAGMENT_SHADER));
+        gPathfindingProgram.mShaderFiles.push_back(make_pair("interface/pathfindingV.hlsl", DXShaderStage::Vertex));
+        gPathfindingProgram.mShaderFiles.push_back(make_pair("interface/pathfindingF.hlsl", DXShaderStage::Pixel));
         gPathfindingProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gPathfindingProgram.createShader();
     }
@@ -3619,8 +3634,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gPathfindingNoNormalsProgram.mName = "PathfindingNoNormals Shader";
         gPathfindingNoNormalsProgram.mShaderFiles.clear();
-        gPathfindingNoNormalsProgram.mShaderFiles.push_back(make_pair("interface/pathfindingNoNormalV.glsl", GL_VERTEX_SHADER));
-        gPathfindingNoNormalsProgram.mShaderFiles.push_back(make_pair("interface/pathfindingF.glsl", GL_FRAGMENT_SHADER));
+        gPathfindingNoNormalsProgram.mShaderFiles.push_back(make_pair("interface/pathfindingNoNormalV.hlsl", DXShaderStage::Vertex));
+        gPathfindingNoNormalsProgram.mShaderFiles.push_back(make_pair("interface/pathfindingF.hlsl", DXShaderStage::Pixel));
         gPathfindingNoNormalsProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gPathfindingNoNormalsProgram.createShader();
     }
@@ -3629,8 +3644,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gGlowCombineProgram.mName = "Glow Combine Shader";
         gGlowCombineProgram.mShaderFiles.clear();
-        gGlowCombineProgram.mShaderFiles.push_back(make_pair("interface/glowcombineV.glsl", GL_VERTEX_SHADER));
-        gGlowCombineProgram.mShaderFiles.push_back(make_pair("interface/glowcombineF.glsl", GL_FRAGMENT_SHADER));
+        gGlowCombineProgram.mShaderFiles.push_back(make_pair("interface/glowcombineV.hlsl", DXShaderStage::Vertex));
+        gGlowCombineProgram.mShaderFiles.push_back(make_pair("interface/glowcombineF.hlsl", DXShaderStage::Pixel));
         gGlowCombineProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gGlowCombineProgram.createShader();
         if (success)
@@ -3646,8 +3661,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gGlowCombineFXAAProgram.mName = "Glow CombineFXAA Shader";
         gGlowCombineFXAAProgram.mShaderFiles.clear();
-        gGlowCombineFXAAProgram.mShaderFiles.push_back(make_pair("interface/glowcombineFXAAV.glsl", GL_VERTEX_SHADER));
-        gGlowCombineFXAAProgram.mShaderFiles.push_back(make_pair("interface/glowcombineFXAAF.glsl", GL_FRAGMENT_SHADER));
+        gGlowCombineFXAAProgram.mShaderFiles.push_back(make_pair("interface/glowcombineFXAAV.hlsl", DXShaderStage::Vertex));
+        gGlowCombineFXAAProgram.mShaderFiles.push_back(make_pair("interface/glowcombineFXAAF.hlsl", DXShaderStage::Pixel));
         gGlowCombineFXAAProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gGlowCombineFXAAProgram.createShader();
         if (success)
@@ -3664,8 +3679,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gTwoTextureCompareProgram.mName = "Two Texture Compare Shader";
         gTwoTextureCompareProgram.mShaderFiles.clear();
-        gTwoTextureCompareProgram.mShaderFiles.push_back(make_pair("interface/twotexturecompareV.glsl", GL_VERTEX_SHADER));
-        gTwoTextureCompareProgram.mShaderFiles.push_back(make_pair("interface/twotexturecompareF.glsl", GL_FRAGMENT_SHADER));
+        gTwoTextureCompareProgram.mShaderFiles.push_back(make_pair("interface/twotexturecompareV.hlsl", DXShaderStage::Vertex));
+        gTwoTextureCompareProgram.mShaderFiles.push_back(make_pair("interface/twotexturecompareF.hlsl", DXShaderStage::Pixel));
         gTwoTextureCompareProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gTwoTextureCompareProgram.createShader();
         if (success)
@@ -3681,8 +3696,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gOneTextureFilterProgram.mName = "One Texture Filter Shader";
         gOneTextureFilterProgram.mShaderFiles.clear();
-        gOneTextureFilterProgram.mShaderFiles.push_back(make_pair("interface/onetexturefilterV.glsl", GL_VERTEX_SHADER));
-        gOneTextureFilterProgram.mShaderFiles.push_back(make_pair("interface/onetexturefilterF.glsl", GL_FRAGMENT_SHADER));
+        gOneTextureFilterProgram.mShaderFiles.push_back(make_pair("interface/onetexturefilterV.hlsl", DXShaderStage::Vertex));
+        gOneTextureFilterProgram.mShaderFiles.push_back(make_pair("interface/onetexturefilterF.hlsl", DXShaderStage::Pixel));
         gOneTextureFilterProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gOneTextureFilterProgram.createShader();
         if (success)
@@ -3697,8 +3712,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gSolidColorProgram.mName = "Solid Color Shader";
         gSolidColorProgram.mShaderFiles.clear();
-        gSolidColorProgram.mShaderFiles.push_back(make_pair("interface/solidcolorV.glsl", GL_VERTEX_SHADER));
-        gSolidColorProgram.mShaderFiles.push_back(make_pair("interface/solidcolorF.glsl", GL_FRAGMENT_SHADER));
+        gSolidColorProgram.mShaderFiles.push_back(make_pair("interface/solidcolorV.hlsl", DXShaderStage::Vertex));
+        gSolidColorProgram.mShaderFiles.push_back(make_pair("interface/solidcolorF.hlsl", DXShaderStage::Pixel));
         gSolidColorProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gSolidColorProgram.createShader();
         if (success)
@@ -3713,8 +3728,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gOcclusionProgram.mName = "Occlusion Shader";
         gOcclusionProgram.mShaderFiles.clear();
-        gOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionV.glsl", GL_VERTEX_SHADER));
-        gOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionF.glsl", GL_FRAGMENT_SHADER));
+        gOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionV.hlsl", DXShaderStage::Vertex));
+        gOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionF.hlsl", DXShaderStage::Pixel));
         gOcclusionProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         gOcclusionProgram.mRiggedVariant = &gSkinnedOcclusionProgram;
         success = gOcclusionProgram.createShader();
@@ -3725,8 +3740,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         gSkinnedOcclusionProgram.mName = "Skinned Occlusion Shader";
         gSkinnedOcclusionProgram.mFeatures.hasObjectSkinning = true;
         gSkinnedOcclusionProgram.mShaderFiles.clear();
-        gSkinnedOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionSkinnedV.glsl", GL_VERTEX_SHADER));
-        gSkinnedOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionF.glsl", GL_FRAGMENT_SHADER));
+        gSkinnedOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionSkinnedV.hlsl", DXShaderStage::Vertex));
+        gSkinnedOcclusionProgram.mShaderFiles.push_back(make_pair("interface/occlusionF.hlsl", DXShaderStage::Pixel));
         gSkinnedOcclusionProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gSkinnedOcclusionProgram.createShader();
     }
@@ -3735,8 +3750,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gOcclusionCubeProgram.mName = "Occlusion Cube Shader";
         gOcclusionCubeProgram.mShaderFiles.clear();
-        gOcclusionCubeProgram.mShaderFiles.push_back(make_pair("interface/occlusionCubeV.glsl", GL_VERTEX_SHADER));
-        gOcclusionCubeProgram.mShaderFiles.push_back(make_pair("interface/occlusionF.glsl", GL_FRAGMENT_SHADER));
+        gOcclusionCubeProgram.mShaderFiles.push_back(make_pair("interface/occlusionCubeV.hlsl", DXShaderStage::Vertex));
+        gOcclusionCubeProgram.mShaderFiles.push_back(make_pair("interface/occlusionF.hlsl", DXShaderStage::Pixel));
         gOcclusionCubeProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gOcclusionCubeProgram.createShader();
     }
@@ -3745,8 +3760,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gDebugProgram.mName = "Debug Shader";
         gDebugProgram.mShaderFiles.clear();
-        gDebugProgram.mShaderFiles.push_back(make_pair("interface/debugV.glsl", GL_VERTEX_SHADER));
-        gDebugProgram.mShaderFiles.push_back(make_pair("interface/debugF.glsl", GL_FRAGMENT_SHADER));
+        gDebugProgram.mShaderFiles.push_back(make_pair("interface/debugV.hlsl", DXShaderStage::Vertex));
+        gDebugProgram.mShaderFiles.push_back(make_pair("interface/debugF.hlsl", DXShaderStage::Pixel));
         gDebugProgram.mRiggedVariant = &gSkinnedDebugProgram;
         gDebugProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = make_rigged_variant(gDebugProgram, gSkinnedDebugProgram);
@@ -3757,18 +3772,18 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         for (S32 variant = 0; variant < NORMAL_DEBUG_SHADER_COUNT; ++variant)
         {
-            LLHLSLShader& shader = gNormalDebugProgram[variant];
-            LLHLSLShader& skinned_shader = gSkinnedNormalDebugProgram[variant];
+            DXShaderProgram& shader = gNormalDebugProgram[variant];
+            DXShaderProgram& skinned_shader = gSkinnedNormalDebugProgram[variant];
             shader.mName = "Normal Debug Shader";
             shader.mShaderFiles.clear();
-            shader.mShaderFiles.push_back(make_pair("interface/normaldebugV.glsl", GL_VERTEX_SHADER));
+            shader.mShaderFiles.push_back(make_pair("interface/normaldebugV.hlsl", DXShaderStage::Vertex));
             // *NOTE: Geometry shaders have a reputation for being slow.
             // Consider using compute shaders instead, which have a reputation
             // for being fast. This geometry shader in particular seems to run
             // fine on my machine, but I won't vouch for this in
             // performance-critical areas.  -Cosmic,2023-09-28
-            shader.mShaderFiles.push_back(make_pair("interface/normaldebugG.glsl", GL_GEOMETRY_SHADER));
-            shader.mShaderFiles.push_back(make_pair("interface/normaldebugF.glsl", GL_FRAGMENT_SHADER));
+            shader.mShaderFiles.push_back(make_pair("interface/normaldebugG.hlsl", DXShaderStage::Geometry));
+            shader.mShaderFiles.push_back(make_pair("interface/normaldebugF.hlsl", DXShaderStage::Pixel));
             shader.mRiggedVariant = &skinned_shader;
             shader.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
             if (variant == NORMAL_DEBUG_SHADER_WITH_TANGENTS)
@@ -3784,8 +3799,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gClipProgram.mName = "Clip Shader";
         gClipProgram.mShaderFiles.clear();
-        gClipProgram.mShaderFiles.push_back(make_pair("interface/clipV.glsl", GL_VERTEX_SHADER));
-        gClipProgram.mShaderFiles.push_back(make_pair("interface/clipF.glsl", GL_FRAGMENT_SHADER));
+        gClipProgram.mShaderFiles.push_back(make_pair("interface/clipV.hlsl", DXShaderStage::Vertex));
+        gClipProgram.mShaderFiles.push_back(make_pair("interface/clipF.hlsl", DXShaderStage::Pixel));
         gClipProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gClipProgram.createShader();
     }
@@ -3794,8 +3809,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gBenchmarkProgram.mName = "Benchmark Shader";
         gBenchmarkProgram.mShaderFiles.clear();
-        gBenchmarkProgram.mShaderFiles.push_back(make_pair("interface/benchmarkV.glsl", GL_VERTEX_SHADER));
-        gBenchmarkProgram.mShaderFiles.push_back(make_pair("interface/benchmarkF.glsl", GL_FRAGMENT_SHADER));
+        gBenchmarkProgram.mShaderFiles.push_back(make_pair("interface/benchmarkV.hlsl", DXShaderStage::Vertex));
+        gBenchmarkProgram.mShaderFiles.push_back(make_pair("interface/benchmarkF.hlsl", DXShaderStage::Pixel));
         gBenchmarkProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gBenchmarkProgram.createShader();
     }
@@ -3810,8 +3825,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         gReflectionProbeDisplayProgram.mFeatures.hasGamma = true;
         gReflectionProbeDisplayProgram.mFeatures.isDeferred = true;
         gReflectionProbeDisplayProgram.mShaderFiles.clear();
-        gReflectionProbeDisplayProgram.mShaderFiles.push_back(make_pair("interface/reflectionprobeV.glsl", GL_VERTEX_SHADER));
-        gReflectionProbeDisplayProgram.mShaderFiles.push_back(make_pair("interface/reflectionprobeF.glsl", GL_FRAGMENT_SHADER));
+        gReflectionProbeDisplayProgram.mShaderFiles.push_back(make_pair("interface/reflectionprobeV.hlsl", DXShaderStage::Vertex));
+        gReflectionProbeDisplayProgram.mShaderFiles.push_back(make_pair("interface/reflectionprobeF.hlsl", DXShaderStage::Pixel));
         gReflectionProbeDisplayProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gReflectionProbeDisplayProgram.createShader();
     }
@@ -3820,8 +3835,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gCopyProgram.mName = "Copy Shader";
         gCopyProgram.mShaderFiles.clear();
-        gCopyProgram.mShaderFiles.push_back(make_pair("interface/copyV.glsl", GL_VERTEX_SHADER));
-        gCopyProgram.mShaderFiles.push_back(make_pair("interface/copyF.glsl", GL_FRAGMENT_SHADER));
+        gCopyProgram.mShaderFiles.push_back(make_pair("interface/copyV.hlsl", DXShaderStage::Vertex));
+        gCopyProgram.mShaderFiles.push_back(make_pair("interface/copyF.hlsl", DXShaderStage::Pixel));
         gCopyProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gCopyProgram.createShader();
     }
@@ -3830,8 +3845,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gCopyDepthProgram.mName = "Copy Depth Shader";
         gCopyDepthProgram.mShaderFiles.clear();
-        gCopyDepthProgram.mShaderFiles.push_back(make_pair("interface/copyV.glsl", GL_VERTEX_SHADER));
-        gCopyDepthProgram.mShaderFiles.push_back(make_pair("interface/copyF.glsl", GL_FRAGMENT_SHADER));
+        gCopyDepthProgram.mShaderFiles.push_back(make_pair("interface/copyV.hlsl", DXShaderStage::Vertex));
+        gCopyDepthProgram.mShaderFiles.push_back(make_pair("interface/copyF.hlsl", DXShaderStage::Pixel));
         gCopyDepthProgram.clearPermutations();
         gCopyDepthProgram.addPermutation("COPY_DEPTH", "1");
         gCopyDepthProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
@@ -3842,8 +3857,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gDrawColorProgram.mName = "Draw Color Shader";
         gDrawColorProgram.mShaderFiles.clear();
-        gDrawColorProgram.mShaderFiles.push_back(make_pair("objects/simpleNoAtmosV.glsl", GL_VERTEX_SHADER));
-        gDrawColorProgram.mShaderFiles.push_back(make_pair("objects/simpleColorF.glsl", GL_FRAGMENT_SHADER));
+        gDrawColorProgram.mShaderFiles.push_back(make_pair("objects/simpleNoAtmosV.hlsl", DXShaderStage::Vertex));
+        gDrawColorProgram.mShaderFiles.push_back(make_pair("objects/simpleColorF.hlsl", DXShaderStage::Pixel));
         gDrawColorProgram.clearPermutations();
         gDrawColorProgram.mShaderLevel = mShaderLevel[SHADER_OBJECT];
         success = gDrawColorProgram.createShader();
@@ -3855,10 +3870,10 @@ bool LLViewerShaderMgr::loadShadersInterface()
         // it on "LocalTerrainPaintEnabled" is unsafe: that setting starts false every session and
         // is only set true by Develop > Terrain > Create Local Paintmap, after the bake already
         // needs this shader, with nothing forcing a reload once it flips. An uncompiled shader
-        // here means LLHLSLShader::bind() silently no-ops and LLVertexBuffer::setupVertexBuffer()'s
+        // here means DXShaderProgram::bind() silently no-ops and DXVertexBuffer::setupVertexBuffer()'s
         // unguarded null sCurBoundShaderPtr deref right after crashes. It's a small utility shader,
         // so there's no cost to always compiling it.
-        LLHLSLShader* shader = &gPBRTerrainBakeProgram;
+        DXShaderProgram* shader = &gPBRTerrainBakeProgram;
         U32 bit_depth = gSavedSettings.getU32("TerrainPaintBitDepth");
         // LLTerrainPaintMap currently uses an RGB8 texture internally
         bit_depth = llclamp(bit_depth, 1, 8);
@@ -3866,8 +3881,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         shader->mFeatures.isPBRTerrain = true;
 
         shader->mShaderFiles.clear();
-        shader->mShaderFiles.push_back(make_pair("interface/pbrTerrainBakeV.glsl", GL_VERTEX_SHADER));
-        shader->mShaderFiles.push_back(make_pair("interface/pbrTerrainBakeF.glsl", GL_FRAGMENT_SHADER));
+        shader->mShaderFiles.push_back(make_pair("interface/pbrTerrainBakeV.hlsl", DXShaderStage::Vertex));
+        shader->mShaderFiles.push_back(make_pair("interface/pbrTerrainBakeF.hlsl", DXShaderStage::Pixel));
         shader->mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         const U32 value_range = (1 << bit_depth) - 1;
         shader->addPermutation("TERRAIN_PAINT_PRECISION", llformat("%d", value_range));
@@ -3886,8 +3901,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gAlphaMaskProgram.mName = "Alpha Mask Shader";
         gAlphaMaskProgram.mShaderFiles.clear();
-        gAlphaMaskProgram.mShaderFiles.push_back(make_pair("interface/alphamaskV.glsl", GL_VERTEX_SHADER));
-        gAlphaMaskProgram.mShaderFiles.push_back(make_pair("interface/alphamaskF.glsl", GL_FRAGMENT_SHADER));
+        gAlphaMaskProgram.mShaderFiles.push_back(make_pair("interface/alphamaskV.hlsl", DXShaderStage::Vertex));
+        gAlphaMaskProgram.mShaderFiles.push_back(make_pair("interface/alphamaskF.hlsl", DXShaderStage::Pixel));
         gAlphaMaskProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gAlphaMaskProgram.createShader();
     }
@@ -3900,8 +3915,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         gReflectionMipProgram.mFeatures.hasAtmospherics = true;
         gReflectionMipProgram.mFeatures.calculatesAtmospherics = true;
         gReflectionMipProgram.mShaderFiles.clear();
-        gReflectionMipProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.glsl", GL_VERTEX_SHADER));
-        gReflectionMipProgram.mShaderFiles.push_back(make_pair("interface/reflectionmipF.glsl", GL_FRAGMENT_SHADER));
+        gReflectionMipProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.hlsl", DXShaderStage::Vertex));
+        gReflectionMipProgram.mShaderFiles.push_back(make_pair("interface/reflectionmipF.hlsl", DXShaderStage::Pixel));
         gReflectionMipProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gReflectionMipProgram.createShader();
     }
@@ -3916,8 +3931,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         gGaussianProgram.mFeatures.hasAtmospherics = true;
         gGaussianProgram.mFeatures.calculatesAtmospherics = true;
         gGaussianProgram.mShaderFiles.clear();
-        gGaussianProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.glsl", GL_VERTEX_SHADER));
-        gGaussianProgram.mShaderFiles.push_back(make_pair("interface/gaussianF.glsl", GL_FRAGMENT_SHADER));
+        gGaussianProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.hlsl", DXShaderStage::Vertex));
+        gGaussianProgram.mShaderFiles.push_back(make_pair("interface/gaussianF.hlsl", DXShaderStage::Pixel));
         gGaussianProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gGaussianProgram.createShader();
     }
@@ -3931,8 +3946,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         gSSRProgram.mFeatures.hasFullGBuffer = true;
         gSSRProgram.mFeatures.hasScreenSpaceReflections = true;
         gSSRProgram.mShaderFiles.clear();
-        gSSRProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.glsl", GL_VERTEX_SHADER));
-        gSSRProgram.mShaderFiles.push_back(make_pair("deferred/ssrF.glsl", GL_FRAGMENT_SHADER));
+        gSSRProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.hlsl", DXShaderStage::Vertex));
+        gSSRProgram.mShaderFiles.push_back(make_pair("deferred/ssrF.hlsl", DXShaderStage::Pixel));
         gSSRProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         // Not part of the shared 'success' chain: if this fails, the lighting shader falls back to its
         // inline trace (see LLPipeline::bindSSRBuffer) and the remaining programs still load.
@@ -3942,8 +3957,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         gSSRResolveProgram.mName = "Screen Space Reflection Resolve Shader";
         gSSRResolveProgram.mFeatures.isDeferred = true;
         gSSRResolveProgram.mShaderFiles.clear();
-        gSSRResolveProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.glsl", GL_VERTEX_SHADER));
-        gSSRResolveProgram.mShaderFiles.push_back(make_pair("deferred/ssrResolveF.glsl", GL_FRAGMENT_SHADER));
+        gSSRResolveProgram.mShaderFiles.push_back(make_pair("interface/splattexturerectV.hlsl", DXShaderStage::Vertex));
+        gSSRResolveProgram.mShaderFiles.push_back(make_pair("deferred/ssrResolveF.hlsl", DXShaderStage::Pixel));
         gSSRResolveProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         gSSRResolveProgram.createShader();
     }
@@ -3952,8 +3967,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gRadianceGenProgram.mName = "Radiance Gen Shader";
         gRadianceGenProgram.mShaderFiles.clear();
-        gRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenV.glsl", GL_VERTEX_SHADER));
-        gRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenF.glsl", GL_FRAGMENT_SHADER));
+        gRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenV.hlsl", DXShaderStage::Vertex));
+        gRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenF.hlsl", DXShaderStage::Pixel));
         gRadianceGenProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         gRadianceGenProgram.addPermutation("PROBE_FILTER_SAMPLES", "64");
         success = gRadianceGenProgram.createShader();
@@ -3963,8 +3978,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gHeroRadianceGenProgram.mName = "Hero Radiance Gen Shader";
         gHeroRadianceGenProgram.mShaderFiles.clear();
-        gHeroRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenV.glsl", GL_VERTEX_SHADER));
-        gHeroRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenF.glsl", GL_FRAGMENT_SHADER));
+        gHeroRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenV.hlsl", DXShaderStage::Vertex));
+        gHeroRadianceGenProgram.mShaderFiles.push_back(make_pair("interface/radianceGenF.hlsl", DXShaderStage::Pixel));
         gHeroRadianceGenProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         gHeroRadianceGenProgram.addPermutation("HERO_PROBES", "1");
         gHeroRadianceGenProgram.addPermutation("PROBE_FILTER_SAMPLES", "4");
@@ -3975,8 +3990,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
     {
         gIrradianceGenProgram.mName = "Irradiance Gen Shader";
         gIrradianceGenProgram.mShaderFiles.clear();
-        gIrradianceGenProgram.mShaderFiles.push_back(make_pair("interface/irradianceGenV.glsl", GL_VERTEX_SHADER));
-        gIrradianceGenProgram.mShaderFiles.push_back(make_pair("interface/irradianceGenF.glsl", GL_FRAGMENT_SHADER));
+        gIrradianceGenProgram.mShaderFiles.push_back(make_pair("interface/irradianceGenV.hlsl", DXShaderStage::Vertex));
+        gIrradianceGenProgram.mShaderFiles.push_back(make_pair("interface/irradianceGenF.hlsl", DXShaderStage::Pixel));
         gIrradianceGenProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gIrradianceGenProgram.createShader();
     }
@@ -3987,8 +4002,8 @@ bool LLViewerShaderMgr::loadShadersInterface()
         // real TextureCube (DXCubeTexture) via hardware Sample().
         gEquirectProjectProgram.mName = "Equirect Projection Shader";
         gEquirectProjectProgram.mShaderFiles.clear();
-        gEquirectProjectProgram.mShaderFiles.push_back(make_pair("interface/equirectV.glsl", GL_VERTEX_SHADER));
-        gEquirectProjectProgram.mShaderFiles.push_back(make_pair("interface/equirectF.glsl", GL_FRAGMENT_SHADER));
+        gEquirectProjectProgram.mShaderFiles.push_back(make_pair("interface/equirectV.hlsl", DXShaderStage::Vertex));
+        gEquirectProjectProgram.mShaderFiles.push_back(make_pair("interface/equirectF.hlsl", DXShaderStage::Pixel));
         gEquirectProjectProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gEquirectProjectProgram.createShader();
     }
@@ -3999,32 +4014,24 @@ bool LLViewerShaderMgr::loadShadersInterface()
         // cube resource - see flipXF.hlsl. Reuses copyV.hlsl verbatim.
         gFlipXProgram.mName = "Flip X Shader";
         gFlipXProgram.mShaderFiles.clear();
-        gFlipXProgram.mShaderFiles.push_back(make_pair("interface/copyV.glsl", GL_VERTEX_SHADER));
-        gFlipXProgram.mShaderFiles.push_back(make_pair("interface/flipXF.glsl", GL_FRAGMENT_SHADER));
+        gFlipXProgram.mShaderFiles.push_back(make_pair("interface/copyV.hlsl", DXShaderStage::Vertex));
+        gFlipXProgram.mShaderFiles.push_back(make_pair("interface/flipXF.hlsl", DXShaderStage::Pixel));
         gFlipXProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
         success = gFlipXProgram.createShader();
     }
 
     if (success)
     {
-        // [S24] login backdrop (kvloginbackdrop.cpp). Not part of the 'success' chain: if either fails to build,
+        // [S24] login backdrop (kvloginbackdrop.cpp). Not part of the 'success' chain: if it fails to build,
         // KVLoginBackdrop::draw() returns false and the login panel keeps its plain ground.
-        gLoginBackdropSkyProgram.mName = "Login Backdrop Sky Shader";
-        gLoginBackdropSkyProgram.mShaderFiles.clear();
-        gLoginBackdropSkyProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.glsl", GL_VERTEX_SHADER));
-        gLoginBackdropSkyProgram.mShaderFiles.push_back(make_pair("interface/loginBackdropSkyF.hlsl", GL_FRAGMENT_SHADER));
-        gLoginBackdropSkyProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
-        bool backdrop_ok = gLoginBackdropSkyProgram.createShader();
-
         gLoginBackdropProgram.mName = "Login Backdrop Shader";
         gLoginBackdropProgram.mShaderFiles.clear();
-        gLoginBackdropProgram.mShaderFiles.push_back(make_pair("interface/uiV.glsl", GL_VERTEX_SHADER));
-        gLoginBackdropProgram.mShaderFiles.push_back(make_pair("interface/loginBackdropF.hlsl", GL_FRAGMENT_SHADER));
+        gLoginBackdropProgram.mShaderFiles.push_back(make_pair("interface/uiV.hlsl", DXShaderStage::Vertex));
+        gLoginBackdropProgram.mShaderFiles.push_back(make_pair("interface/loginBackdropF.hlsl", DXShaderStage::Pixel));
         gLoginBackdropProgram.mShaderLevel = mShaderLevel[SHADER_INTERFACE];
-        backdrop_ok = gLoginBackdropProgram.createShader() && backdrop_ok;
-        if (!backdrop_ok)
+        if (!gLoginBackdropProgram.createShader())
         {
-            LL_WARNS() << "Failed to create the login backdrop shaders, the login panel keeps its plain ground" << LL_ENDL;
+            LL_WARNS() << "Failed to create the login backdrop shader, the login panel keeps its plain ground" << LL_ENDL;
         }
     }
 
@@ -4046,7 +4053,7 @@ std::string LLViewerShaderMgr::getShaderDirPrefix(void)
     return gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "shaders", "");
 }
 
-void LLViewerShaderMgr::updateShaderUniforms(LLHLSLShader * shader)
+void LLViewerShaderMgr::updateShaderUniforms(DXShaderProgram * shader)
 {
     LLEnvironment::instance().updateShaderUniforms(shader);
 }
@@ -4079,8 +4086,8 @@ bool loadAlphaProjectorShader()
     gDeferredAlphaProjectorProgram.mFeatures.isAlphaLighting = true;
 
     gDeferredAlphaProjectorProgram.clearPermutations();
-    gDeferredAlphaProjectorProgram.mShaderFiles.push_back(make_pair("deferred/alphaV.glsl", GL_VERTEX_SHADER));
-    gDeferredAlphaProjectorProgram.mShaderFiles.push_back(make_pair("deferred/alphaProjectorF.glsl", GL_FRAGMENT_SHADER));
+    gDeferredAlphaProjectorProgram.mShaderFiles.push_back(make_pair("deferred/alphaV.hlsl", DXShaderStage::Vertex));
+    gDeferredAlphaProjectorProgram.mShaderFiles.push_back(make_pair("deferred/alphaProjectorF.hlsl", DXShaderStage::Pixel));
     gDeferredAlphaProjectorProgram.mShaderLevel = LLViewerShaderMgr::instance()->getShaderLevel(LLViewerShaderMgr::SHADER_DEFERRED);
 
     add_common_permutations(&gDeferredAlphaProjectorProgram);

@@ -35,14 +35,14 @@
 #include "llsky.h"
 #include "llappviewer.h"
 #include "llresmgr.h"
-#include "llfontdx.h"
+#include "DXFont.h"
 #include "llui.h"
 #include "llviewertexturelist.h"
 #include "llviewercamera.h"
 #include "llhudmanager.h"
 #include "lltoolmgr.h"
 #include "lltoolgrab.h"
-#include "lluiimage.h"
+#include "DXUIImage.h"
 // Linden library includes
 #include "llwindow.h"           // setMouseClipping()
 
@@ -105,20 +105,6 @@ bool LLToolGun::handleHover(S32 x, S32 y, MASK mask)
             LLVector3 skyward = gAgent.getReferenceUpVector();
             gAgent.rotate(mouse_sensitivity * dx, skyward.mV[VX], skyward.mV[VY], skyward.mV[VZ]);
 
-            if (gSavedSettings.getBOOL("MouseSun"))
-            {
-                LLVector3 sunpos = LLViewerCamera::getInstance()->getAtAxis();
-                gSky.setSunDirectionCFR(sunpos);
-                gSavedSettings.setVector3("SkySunDefaultPosition", LLViewerCamera::getInstance()->getAtAxis());
-            }
-
-            if (gSavedSettings.getBOOL("MouseMoon"))
-            {
-                LLVector3 moonpos = LLViewerCamera::getInstance()->getAtAxis();
-                gSky.setMoonDirectionCFR(moonpos);
-                gSavedSettings.setVector3("SkyMoonDefaultPosition", LLViewerCamera::getInstance()->getAtAxis());
-            }
-
             gViewerWindow->moveCursorToCenter();
             gViewerWindow->hideCursor();
         }
@@ -147,7 +133,7 @@ void LLToolGun::draw()
         {
             mCrosshairImage = LLUI::getUIImage("crosshairs.tga");
         }
-        const LLUIImagePtr& crosshair = mCrosshairImage;
+        const DXUIImagePtr& crosshair = mCrosshairImage;
         crosshair->draw(
             ( gViewerWindow->getWorldViewRectScaled().getWidth() - crosshair->getWidth() ) / 2,
             ( gViewerWindow->getWorldViewRectScaled().getHeight() - crosshair->getHeight() ) / 2);

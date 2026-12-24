@@ -94,7 +94,7 @@
        layout="topleft"
        left="10"
        top="0"
-       name="fastpay 1"
+       name="fastpay 1" role="caution"
        width="110" />
       <button
        height="23"
@@ -103,7 +103,7 @@
        layout="topleft"
        left="10"
        top_pad="4"
-       name="fastpay 5"
+       name="fastpay 5" role="caution"
        width="110" />
       <button
        height="23"
@@ -112,7 +112,7 @@
        layout="topleft"
        left="10"
        top_pad="4"
-       name="fastpay 10"
+       name="fastpay 10" role="caution"
        width="110" />
       <button
        height="23"
@@ -121,7 +121,7 @@
        layout="topleft"
        left="10"
        top_pad="4"
-       name="fastpay 20"
+       name="fastpay 20" role="caution"
        width="110" />
     </panel>
     <view_border
@@ -168,7 +168,7 @@
        layout="topleft"
        left="10"
        top_pad="17"
-       name="pay btn"
+       name="pay btn" role="caution"
        width="110" />
       <button
        height="23"

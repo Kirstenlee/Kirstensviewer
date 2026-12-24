@@ -2080,7 +2080,7 @@ void LLItemBridge::gotoItem()
 }
 
 // virtual
-LLUIImagePtr LLItemBridge::getIcon() const
+DXUIImagePtr LLItemBridge::getIcon() const
 {
     if (LLInventoryObject* obj = getInventoryObject())
     {
@@ -2091,7 +2091,7 @@ LLUIImagePtr LLItemBridge::getIcon() const
 }
 
 // virtual
-LLUIImagePtr LLItemBridge::getIconOverlay() const
+DXUIImagePtr LLItemBridge::getIconOverlay() const
 {
     if (getItem() && getItem()->getIsLinkType())
     {
@@ -2136,22 +2136,22 @@ void LLItemBridge::buildSearchableName() const
     }
 }
 
-LLFontDX::StyleFlags LLItemBridge::getLabelStyle() const
+DXFont::StyleFlags LLItemBridge::getLabelStyle() const
 {
-    U8 font = LLFontDX::NORMAL;
+    U8 font = DXFont::NORMAL;
     const LLViewerInventoryItem* item = getItem();
 
     if (get_is_item_worn(mUUID))
     {
        
-        font |= LLFontDX::BOLD;
+        font |= DXFont::BOLD;
     }
     else if(item && item->getIsLinkType())
     {
-        font |= LLFontDX::ITALIC;
+        font |= DXFont::ITALIC;
     }
 
-    return (LLFontDX::StyleFlags)font;
+    return (DXFont::StyleFlags)font;
 }
 
 // virtual
@@ -2526,9 +2526,9 @@ std::string LLFolderBridge::getLabelSuffix() const
     return LLInvFVBridge::getLabelSuffix() + suffix;
 }
 
-LLFontDX::StyleFlags LLFolderBridge::getLabelStyle() const
+DXFont::StyleFlags LLFolderBridge::getLabelStyle() const
 {
-    return LLFontDX::NORMAL;
+    return DXFont::NORMAL;
 }
 
 const LLUUID& LLFolderBridge::getThumbnailUUID() const
@@ -3994,29 +3994,29 @@ LLFolderType::EType LLFolderBridge::getPreferredType() const
 }
 
 // Icons for folders are based on the preferred type
-LLUIImagePtr LLFolderBridge::getIcon() const
+DXUIImagePtr LLFolderBridge::getIcon() const
 {
     return getFolderIcon(false);
 }
 
-LLUIImagePtr LLFolderBridge::getIconOpen() const
+DXUIImagePtr LLFolderBridge::getIconOpen() const
 {
     return getFolderIcon(true);
 }
 
-LLUIImagePtr LLFolderBridge::getFolderIcon(bool is_open) const
+DXUIImagePtr LLFolderBridge::getFolderIcon(bool is_open) const
 {
     LLFolderType::EType preferred_type = getPreferredType();
     return LLUI::getUIImage(LLViewerFolderType::lookupIconName(preferred_type, is_open));
 }
 
 // static : use by LLLinkFolderBridge to get the closed type icons
-LLUIImagePtr LLFolderBridge::getIcon(LLFolderType::EType preferred_type)
+DXUIImagePtr LLFolderBridge::getIcon(LLFolderType::EType preferred_type)
 {
     return LLUI::getUIImage(LLViewerFolderType::lookupIconName(preferred_type, false));
 }
 
-LLUIImagePtr LLFolderBridge::getIconOverlay() const
+DXUIImagePtr LLFolderBridge::getIconOverlay() const
 {
     if (getInventoryObject() && getInventoryObject()->getIsLinkType())
     {
@@ -5477,17 +5477,17 @@ LLFolderBridge(inventory, root, uuid)
     m_stockCountCache = COMPUTE_STOCK_NOT_EVALUATED;
 }
 
-LLUIImagePtr LLMarketplaceFolderBridge::getIcon() const
+DXUIImagePtr LLMarketplaceFolderBridge::getIcon() const
 {
     return getMarketplaceFolderIcon(false);
 }
 
-LLUIImagePtr LLMarketplaceFolderBridge::getIconOpen() const
+DXUIImagePtr LLMarketplaceFolderBridge::getIconOpen() const
 {
     return getMarketplaceFolderIcon(true);
 }
 
-LLUIImagePtr LLMarketplaceFolderBridge::getMarketplaceFolderIcon(bool is_open) const
+DXUIImagePtr LLMarketplaceFolderBridge::getMarketplaceFolderIcon(bool is_open) const
 {
     LLFolderType::EType preferred_type = getPreferredType();
     if (!LLMarketplaceData::instance().isUpdating(getUUID()))
@@ -5589,9 +5589,9 @@ std::string LLMarketplaceFolderBridge::getKVTag(LLColor4& color) const
     return "Unlisted";
 }
 
-LLFontDX::StyleFlags LLMarketplaceFolderBridge::getLabelStyle() const
+DXFont::StyleFlags LLMarketplaceFolderBridge::getLabelStyle() const
 {
-    return (LLMarketplaceData::instance().getActivationState(getUUID()) ? LLFontDX::BOLD : LLFontDX::NORMAL);
+    return (LLMarketplaceData::instance().getActivationState(getUUID()) ? DXFont::BOLD : DXFont::NORMAL);
 }
 
 
@@ -6314,7 +6314,7 @@ bool check_item(const LLUUID& item_id,
 // |        LLTextureBridge                          |
 // +=================================================+
 
-LLUIImagePtr LLTextureBridge::getIcon() const
+DXUIImagePtr LLTextureBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(LLAssetType::AT_TEXTURE, mInvType);
 }
@@ -6517,7 +6517,7 @@ LLLandmarkBridge::LLLandmarkBridge(LLInventoryPanel* inventory,
     }
 }
 
-LLUIImagePtr LLLandmarkBridge::getIcon() const
+DXUIImagePtr LLLandmarkBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(LLAssetType::AT_LANDMARK, LLInventoryType::IT_LANDMARK, mVisited, false);
 }
@@ -6785,7 +6785,7 @@ void LLCallingCardBridge::performAction(LLInventoryModel* model, std::string act
     else LLItemBridge::performAction(model, action);
 }
 
-LLUIImagePtr LLCallingCardBridge::getIcon() const
+DXUIImagePtr LLCallingCardBridge::getIcon() const
 {
     bool online = false;
     LLViewerInventoryItem* item = getItem();
@@ -7000,15 +7000,15 @@ void LLNotecardBridge::buildContextMenu(LLMenuGL& menu, U32 flags)
 // |        LLGestureBridge                          |
 // +=================================================+
 
-LLFontDX::StyleFlags LLGestureBridge::getLabelStyle() const
+DXFont::StyleFlags LLGestureBridge::getLabelStyle() const
 {
     if( LLGestureMgr::instance().isGestureActive(mUUID) )
     {
-        return LLFontDX::BOLD;
+        return DXFont::BOLD;
     }
     else
     {
-        return LLFontDX::NORMAL;
+        return DXFont::NORMAL;
     }
 }
 
@@ -7279,7 +7279,7 @@ LLObjectBridge::LLObjectBridge(LLInventoryPanel* inventory,
     mInvType = type;
 }
 
-LLUIImagePtr LLObjectBridge::getIcon() const
+DXUIImagePtr LLObjectBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(LLAssetType::AT_OBJECT, mInvType, mAttachPt, mIsMultiObject);
 }
@@ -7643,7 +7643,7 @@ bool LLObjectBridge::renameItem(const std::string& new_name)
 // |        LLLSLTextBridge                          |
 // +=================================================+
 
-LLUIImagePtr LLLSLTextBridge::getIcon() const
+DXUIImagePtr LLLSLTextBridge::getIcon() const
 {
     // Pass the item's flags so the script subtype (e.g. SST_LUA) is honored
     // and the correct icon (Inv_Script vs Inv_Script_Luau) is selected.
@@ -7701,7 +7701,7 @@ std::string LLWearableBridge::getLabelSuffix() const
     }
 }
 
-LLUIImagePtr LLWearableBridge::getIcon() const
+DXUIImagePtr LLWearableBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(mAssetType, mInvType, mWearableType, false);
 }
@@ -8034,7 +8034,7 @@ LLSettingsBridge::LLSettingsBridge(LLInventoryPanel* inventory,
 {
 }
 
-LLUIImagePtr LLSettingsBridge::getIcon() const
+DXUIImagePtr LLSettingsBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(LLAssetType::AT_SETTINGS, LLInventoryType::IT_SETTINGS, mSettingsType, false);
 }
@@ -8214,7 +8214,7 @@ void LLMaterialBridge::buildContextMenu(LLMenuGL& menu, U32 flags)
 // +=================================================+
 // For broken folder links.
 std::string LLLinkFolderBridge::sPrefix("Link: ");
-LLUIImagePtr LLLinkFolderBridge::getIcon() const
+DXUIImagePtr LLLinkFolderBridge::getIcon() const
 {
     LLFolderType::EType folder_type = LLFolderType::FT_NONE;
     const LLInventoryObject *obj = getInventoryObject();
@@ -8306,7 +8306,7 @@ void LLUnknownItemBridge::buildContextMenu(LLMenuGL& menu, U32 flags)
     hide_context_entries(menu, items, disabled_items);
 }
 
-LLUIImagePtr LLUnknownItemBridge::getIcon() const
+DXUIImagePtr LLUnknownItemBridge::getIcon() const
 {
     return LLInventoryIcon::getIcon(LLAssetType::AT_UNKNOWN, mInvType);
 }
@@ -8609,21 +8609,7 @@ public:
         LLViewerInventoryItem* item = getItem();
         if (item)
         {
-            LLSettingsType::type_e type = item->getSettingsType();
-            switch (type)
-            {
-            case LLSettingsType::ST_SKY:
-                LLFloaterReg::showInstance("env_fixed_environmentent_sky", LLSDMap("inventory_id", item->getUUID()), TAKE_FOCUS_YES);
-                break;
-            case LLSettingsType::ST_WATER:
-                LLFloaterReg::showInstance("env_fixed_environmentent_water", LLSDMap("inventory_id", item->getUUID()), TAKE_FOCUS_YES);
-                break;
-            case LLSettingsType::ST_DAYCYCLE:
-                LLFloaterReg::showInstance("env_edit_extdaycycle", LLSDMap("inventory_id", item->getUUID())("edit_context", "inventory"), TAKE_FOCUS_YES);
-                break;
-            default:
-                break;
-            }
+            LLFloaterReg::showInstance("kv_environment", LLSDMap("inventory_id", item->getUUID()), TAKE_FOCUS_YES);
         }
         LLInvFVBridgeAction::doIt();
     }

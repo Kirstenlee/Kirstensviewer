@@ -22,44 +22,715 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
+ *
+ * Portions of this file derive from pipeline.h of the Second Life Viewer and remain
+ * under the license below; everything else in this file is under the MIT
+ * license above.
+ *
+ * $LicenseInfo:firstyear=2001&license=viewerlgpl$
+ * Second Life Viewer Source Code
+ * Copyright (C) 2010, Linden Research, Inc.
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation;
+ * version 2.1 of the License only.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+ *
+ * Linden Research, Inc., 945 Battery Street, San Francisco, CA  94111  USA
+ * $/LicenseInfo$
  */
 
 #pragma once
 
-#include "llrender.h" // LLRender::eTexIndex (nested enum - needs the full class, not just a
-                       // forward declaration) - setRenderHighlightTextureChannel()
-#include "lldrawable.h" // LLDrawable::EDrawableFlags (nested enum - needs the full class, not
-                         // just a forward declaration) - markRebuild()'s default argument
-#include "v4color.h" // LLColor4 - needs the full class, not just a forward declaration, since
-                      // the relocated cached-settings statics (PreviewAmbientColor/etc.) are
-                      // by-value data members, not pointers/references
-#include "v3math.h" // LLVector3 - same reason (PreviewDirection0/RenderGlowLumWeights/etc.)
-#include "llspatialpartition.h" // LLCullResult::drawinfo_iterator/sg_iterator (nested typedefs -
-                                 // need the full class, not just a forward declaration) -
-                                 // beginRenderMap()/endRenderMap()/beginAlphaGroups()/etc.
+#include "llcamera.h"
+#include "llerror.h"
+#include "dxdrawpool.h"
+#include "llspatialpartition.h"
+#include "m4math.h"
+#include "llpointer.h"
+#include "dxdrawpoolalpha.h"
+#include "dxdrawpoolmaterials.h"
+#include "lldrawable.h"
+#include "DXRenderTarget.h"
+#include "DXTexture.h"
+#include "llsphereprobes.h"
+#include "llmirrorprobes.h"
+#include <stack>
+#include <functional>
+#include <vector>
+#include "DXRender.h"
+#include "v4color.h"
+#include "v3math.h"
 
+// +-------------------------------------------------------------------------+
+// | LEGEND                                                                  |
+// +-------------------------------------------------------------------------+
+// [S24] One header for the pipeline (pipeline.h folded in):
+//   LLPipeline  - the state: render types, targets, queues, lights, pools.
+//   DXPipeline  - the code that acts on it (dxpipeline.cpp).
+// Removed as unused: EAvatarSkinningMethod, compute_min_max(),
+// LLPipeline::findReferences() and handleShadowDetailChanged().
+
+class DXAlphaDrawPool;
+class DXShaderProgram;
 class LLCamera;
+class LLCullResult;
 class LLDrawInfo;
 class LLDrawPool;
-class LLGLUpdate;
-class LLPipeline;
+class LLFace;
+class DXStateUpdate;
+class LLSettingsSky;
 class LLSpatialGroup;
 class LLSpatialPartition;
 class LLTextureEntry;
 class LLUUID;
+class LLVOAvatar;
+class LLVOPartGroup;
 class LLVector2;
 class LLVector4a;
 class LLViewerFetchedTexture;
 class LLViewerObject;
 class LLViewerTexture;
-class LLVOAvatar;
-class LLVOPartGroup;
-struct LLDeferredPipelineMarks;
 
-// Free functions (not DXPipeline:: members). LLRayAABB() is zero-caller tree-wide, kept for
-// debug/future use.
+// +-------------------------------------------------------------------------+
+// | GLOBALS AND FREE FUNCTIONS                                              |
+// +-------------------------------------------------------------------------+
+
+// [S24] Pipeline calls made on a worker thread, replayed on the main thread.
+struct LLDeferredPipelineMarks
+{
+    std::vector<std::function<void()> > mActions;
+};
+
+// [LL] Frame profiler timers.
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_INVISIBLE;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_SHINY;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_TERRAIN;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_TREES;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_UI;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_WL_SKY;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_CHARACTERS;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_BUMP;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_FULLBRIGHT;
+extern LLTrace::BlockTimerStatHandle FTM_STATESORT;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_UI_3D;
+extern LLTrace::BlockTimerStatHandle FTM_RENDER_UI_2D;
+
+// [LL] HUD matrices for the whole screen, or one region for picking.
+bool setup_hud_matrices();
+bool setup_hud_matrices(const LLRect& screen_region);
+
+// [S24] Ray against box; kept for debug use.
 bool LLRayAABB(const LLVector3& center, const LLVector3& size, const LLVector3& origin, const LLVector3& dir, LLVector3& coord, F32 epsilon = 0);
 void render_hud_elements();
+void updateEffectMask();
+
+// +-------------------------------------------------------------------------+
+// | LLPIPELINE - state                                                      |
+// +-------------------------------------------------------------------------+
+
+class LLPipeline
+{
+public:
+
+    // +-------------------------------------------------------------------------+
+    // | LIFETIME AND INIT                                                       |
+    // +-------------------------------------------------------------------------+
+
+	LLPipeline();
+	~LLPipeline();
+
+    // [LL] Result of a screen buffer allocation.
+	typedef enum {
+		FBO_SUCCESS_FULLRES = 0,
+		FBO_SUCCESS_LOWRES,
+		FBO_FAILURE
+	} eFBOStatus;
+
+	bool isInit() { return mInitialized; };
+	bool assertInitialized() { const bool is_init = isInit(); if (!is_init) assertInitializedDoError(); return is_init; };
+
+    // +-------------------------------------------------------------------------+
+    // | LIGHT COUNT AND RENDER DEBUG MASKS                                      |
+    // +-------------------------------------------------------------------------+
+
+    S32  getLightCount() const { return static_cast<S32>(mLights.size()); }
+
+	bool hasRenderDebugFeatureMask(const U32 mask) const	{ return bool(mRenderDebugFeatureMask & mask); }
+	bool hasRenderDebugMask(const U64 mask) const			{ return bool(mRenderDebugMask & mask); }
+	void setAllRenderDebugFeatures() { mRenderDebugFeatureMask = 0xffffffff; }
+	void clearAllRenderDebugFeatures() { mRenderDebugFeatureMask = 0x0; }
+	void setAllRenderDebugDisplays() { mRenderDebugMask = 0xffffffffffffffff; }
+	void clearAllRenderDebugDisplays() { mRenderDebugMask = 0x0; }
+
+    // +-------------------------------------------------------------------------+
+    // | PROBES                                                                  |
+    // +-------------------------------------------------------------------------+
+
+    LLSphereProbes mSphereProbes;
+    LLMirrorProbes mMirrorProbes;
+
+private:
+	void assertInitializedDoError();
+public:
+
+    // +-------------------------------------------------------------------------+
+    // | ENUMS - render types and debug masks                                    |
+    // +-------------------------------------------------------------------------+
+
+	enum {GPU_CLASS_MAX = 3 };
+
+	enum LLRenderTypeMask
+	{
+		RENDER_TYPE_SKY							= LLDrawPool::POOL_SKY,
+		RENDER_TYPE_WL_SKY						= LLDrawPool::POOL_WL_SKY,
+		RENDER_TYPE_TERRAIN						= LLDrawPool::POOL_TERRAIN,
+		RENDER_TYPE_SIMPLE						= LLDrawPool::POOL_SIMPLE,
+		RENDER_TYPE_GRASS						= LLDrawPool::POOL_GRASS,
+		RENDER_TYPE_ALPHA_MASK					= LLDrawPool::POOL_ALPHA_MASK,
+		RENDER_TYPE_FULLBRIGHT_ALPHA_MASK		= LLDrawPool::POOL_FULLBRIGHT_ALPHA_MASK,
+		RENDER_TYPE_FULLBRIGHT					= LLDrawPool::POOL_FULLBRIGHT,
+		RENDER_TYPE_BUMP						= LLDrawPool::POOL_BUMP,
+		RENDER_TYPE_MATERIALS					= LLDrawPool::POOL_MATERIALS,
+		RENDER_TYPE_AVATAR						= LLDrawPool::POOL_AVATAR,
+		RENDER_TYPE_CONTROL_AV					= LLDrawPool::POOL_CONTROL_AV, // Animesh
+		RENDER_TYPE_TREE						= LLDrawPool::POOL_TREE,
+        RENDER_TYPE_WATEREXCLUSION              = LLDrawPool::POOL_WATEREXCLUSION,
+		RENDER_TYPE_VOIDWATER					= LLDrawPool::POOL_VOIDWATER,
+		RENDER_TYPE_WATER						= LLDrawPool::POOL_WATER,
+        RENDER_TYPE_GLTF_PBR                    = LLDrawPool::POOL_GLTF_PBR,
+        RENDER_TYPE_GLTF_PBR_ALPHA_MASK         = LLDrawPool::POOL_GLTF_PBR_ALPHA_MASK,
+ 		RENDER_TYPE_ALPHA						= LLDrawPool::POOL_ALPHA,
+        RENDER_TYPE_ALPHA_PRE_WATER             = LLDrawPool::POOL_ALPHA_PRE_WATER,
+        RENDER_TYPE_ALPHA_POST_WATER            = LLDrawPool::POOL_ALPHA_POST_WATER,
+		RENDER_TYPE_GLOW						= LLDrawPool::POOL_GLOW,
+		RENDER_TYPE_PASS_SIMPLE 				= LLRenderPass::PASS_SIMPLE,
+        RENDER_TYPE_PASS_SIMPLE_RIGGED = LLRenderPass::PASS_SIMPLE_RIGGED,
+		RENDER_TYPE_PASS_GRASS					= LLRenderPass::PASS_GRASS,
+		RENDER_TYPE_PASS_FULLBRIGHT				= LLRenderPass::PASS_FULLBRIGHT,
+        RENDER_TYPE_PASS_FULLBRIGHT_RIGGED = LLRenderPass::PASS_FULLBRIGHT_RIGGED,
+		RENDER_TYPE_PASS_INVISIBLE				= LLRenderPass::PASS_INVISIBLE,
+        RENDER_TYPE_PASS_INVISIBLE_RIGGED = LLRenderPass::PASS_INVISIBLE_RIGGED,
+		RENDER_TYPE_PASS_INVISI_SHINY			= LLRenderPass::PASS_INVISI_SHINY,
+        RENDER_TYPE_PASS_INVISI_SHINY_RIGGED = LLRenderPass::PASS_INVISI_SHINY_RIGGED,
+		RENDER_TYPE_PASS_FULLBRIGHT_SHINY		= LLRenderPass::PASS_FULLBRIGHT_SHINY,
+        RENDER_TYPE_PASS_FULLBRIGHT_SHINY_RIGGED = LLRenderPass::PASS_FULLBRIGHT_SHINY_RIGGED,
+		RENDER_TYPE_PASS_SHINY					= LLRenderPass::PASS_SHINY,
+        RENDER_TYPE_PASS_SHINY_RIGGED = LLRenderPass::PASS_SHINY_RIGGED,
+		RENDER_TYPE_PASS_BUMP					= LLRenderPass::PASS_BUMP,
+        RENDER_TYPE_PASS_BUMP_RIGGED = LLRenderPass::PASS_BUMP_RIGGED,
+		RENDER_TYPE_PASS_POST_BUMP				= LLRenderPass::PASS_POST_BUMP,
+        RENDER_TYPE_PASS_POST_BUMP_RIGGED = LLRenderPass::PASS_POST_BUMP_RIGGED,
+		RENDER_TYPE_PASS_GLOW					= LLRenderPass::PASS_GLOW,
+        RENDER_TYPE_PASS_GLOW_RIGGED = LLRenderPass::PASS_GLOW_RIGGED,
+        RENDER_TYPE_PASS_GLTF_GLOW = LLRenderPass::PASS_GLTF_GLOW,
+        RENDER_TYPE_PASS_GLTF_GLOW_RIGGED = LLRenderPass::PASS_GLTF_GLOW_RIGGED,
+		RENDER_TYPE_PASS_ALPHA					= LLRenderPass::PASS_ALPHA,
+		RENDER_TYPE_PASS_ALPHA_MASK				= LLRenderPass::PASS_ALPHA_MASK,
+        RENDER_TYPE_PASS_ALPHA_MASK_RIGGED = LLRenderPass::PASS_ALPHA_MASK_RIGGED,
+		RENDER_TYPE_PASS_FULLBRIGHT_ALPHA_MASK	= LLRenderPass::PASS_FULLBRIGHT_ALPHA_MASK,
+        RENDER_TYPE_PASS_FULLBRIGHT_ALPHA_MASK_RIGGED = LLRenderPass::PASS_FULLBRIGHT_ALPHA_MASK_RIGGED,
+		RENDER_TYPE_PASS_MATERIAL				= LLRenderPass::PASS_MATERIAL,
+        RENDER_TYPE_PASS_MATERIAL_RIGGED = LLRenderPass::PASS_MATERIAL_RIGGED,
+		RENDER_TYPE_PASS_MATERIAL_ALPHA			= LLRenderPass::PASS_MATERIAL_ALPHA,
+        RENDER_TYPE_PASS_MATERIAL_ALPHA_RIGGED = LLRenderPass::PASS_MATERIAL_ALPHA_RIGGED,
+		RENDER_TYPE_PASS_MATERIAL_ALPHA_MASK	= LLRenderPass::PASS_MATERIAL_ALPHA_MASK,
+        RENDER_TYPE_PASS_MATERIAL_ALPHA_MASK_RIGGED = LLRenderPass::PASS_MATERIAL_ALPHA_MASK_RIGGED,
+		RENDER_TYPE_PASS_MATERIAL_ALPHA_EMISSIVE= LLRenderPass::PASS_MATERIAL_ALPHA_EMISSIVE,
+        RENDER_TYPE_PASS_MATERIAL_ALPHA_EMISSIVE_RIGGED = LLRenderPass::PASS_MATERIAL_ALPHA_EMISSIVE_RIGGED,
+		RENDER_TYPE_PASS_SPECMAP				= LLRenderPass::PASS_SPECMAP,
+        RENDER_TYPE_PASS_SPECMAP_RIGGED = LLRenderPass::PASS_SPECMAP_RIGGED,
+		RENDER_TYPE_PASS_SPECMAP_BLEND			= LLRenderPass::PASS_SPECMAP_BLEND,
+        RENDER_TYPE_PASS_SPECMAP_BLEND_RIGGED = LLRenderPass::PASS_SPECMAP_BLEND_RIGGED,
+		RENDER_TYPE_PASS_SPECMAP_MASK			= LLRenderPass::PASS_SPECMAP_MASK,
+        RENDER_TYPE_PASS_SPECMAP_MASK_RIGGED = LLRenderPass::PASS_SPECMAP_MASK_RIGGED,
+		RENDER_TYPE_PASS_SPECMAP_EMISSIVE		= LLRenderPass::PASS_SPECMAP_EMISSIVE,
+        RENDER_TYPE_PASS_SPECMAP_EMISSIVE_RIGGED = LLRenderPass::PASS_SPECMAP_EMISSIVE_RIGGED,
+		RENDER_TYPE_PASS_NORMMAP				= LLRenderPass::PASS_NORMMAP,
+        RENDER_TYPE_PASS_NORMMAP_RIGGED = LLRenderPass::PASS_NORMMAP_RIGGED,
+		RENDER_TYPE_PASS_NORMMAP_BLEND			= LLRenderPass::PASS_NORMMAP_BLEND,
+        RENDER_TYPE_PASS_NORMMAP_BLEND_RIGGED = LLRenderPass::PASS_NORMMAP_BLEND_RIGGED,
+		RENDER_TYPE_PASS_NORMMAP_MASK			= LLRenderPass::PASS_NORMMAP_MASK,
+        RENDER_TYPE_PASS_NORMMAP_MASK_RIGGED = LLRenderPass::PASS_NORMMAP_MASK_RIGGED,
+		RENDER_TYPE_PASS_NORMMAP_EMISSIVE		= LLRenderPass::PASS_NORMMAP_EMISSIVE,
+        RENDER_TYPE_PASS_NORMMAP_EMISSIVE_RIGGED = LLRenderPass::PASS_NORMMAP_EMISSIVE_RIGGED,
+		RENDER_TYPE_PASS_NORMSPEC				= LLRenderPass::PASS_NORMSPEC,
+        RENDER_TYPE_PASS_NORMSPEC_RIGGED = LLRenderPass::PASS_NORMSPEC_RIGGED,
+		RENDER_TYPE_PASS_NORMSPEC_BLEND			= LLRenderPass::PASS_NORMSPEC_BLEND,
+        RENDER_TYPE_PASS_NORMSPEC_BLEND_RIGGED = LLRenderPass::PASS_NORMSPEC_BLEND_RIGGED,
+		RENDER_TYPE_PASS_NORMSPEC_MASK			= LLRenderPass::PASS_NORMSPEC_MASK,
+        RENDER_TYPE_PASS_NORMSPEC_MASK_RIGGED = LLRenderPass::PASS_NORMSPEC_MASK_RIGGED,
+		RENDER_TYPE_PASS_NORMSPEC_EMISSIVE		= LLRenderPass::PASS_NORMSPEC_EMISSIVE,
+        RENDER_TYPE_PASS_NORMSPEC_EMISSIVE_RIGGED = LLRenderPass::PASS_NORMSPEC_EMISSIVE_RIGGED,
+        RENDER_TYPE_PASS_GLTF_PBR                 = LLRenderPass::PASS_GLTF_PBR,
+        RENDER_TYPE_PASS_GLTF_PBR_RIGGED         = LLRenderPass::PASS_GLTF_PBR_RIGGED,
+        RENDER_TYPE_PASS_GLTF_PBR_ALPHA_MASK        = LLRenderPass::PASS_GLTF_PBR_ALPHA_MASK,
+        RENDER_TYPE_PASS_GLTF_PBR_ALPHA_MASK_RIGGED = LLRenderPass::PASS_GLTF_PBR_ALPHA_MASK_RIGGED,
+		RENDER_TYPE_HUD = LLRenderPass::NUM_RENDER_TYPES,
+		RENDER_TYPE_VOLUME,
+		RENDER_TYPE_PARTICLES,
+		RENDER_TYPE_CLOUDS,
+		RENDER_TYPE_HUD_PARTICLES,
+		NUM_RENDER_TYPES,
+		END_RENDER_TYPES = NUM_RENDER_TYPES
+	};
+
+	enum LLRenderDebugFeatureMask
+	{
+		RENDER_DEBUG_FEATURE_UI					= 0x0001,
+		RENDER_DEBUG_FEATURE_SELECTED			= 0x0002,
+		RENDER_DEBUG_FEATURE_DYNAMIC_TEXTURES	= 0x0008,
+		RENDER_DEBUG_FEATURE_FLEXIBLE			= 0x0010,
+		RENDER_DEBUG_FEATURE_FOG				= 0x0020,
+	};
+
+	enum LLRenderDebugMask: U64
+	{
+		RENDER_DEBUG_COMPOSITION		=  0x00000001,
+		RENDER_DEBUG_VERIFY				=  0x00000002,
+		RENDER_DEBUG_BBOXES				=  0x00000004,
+		RENDER_DEBUG_OCTREE				=  0x00000008,
+		RENDER_DEBUG_WIND_VECTORS		=  0x00000010,
+		RENDER_DEBUG_OCCLUSION			=  0x00000020,
+		RENDER_DEBUG_POINTS				=  0x00000040,
+		RENDER_DEBUG_TEXTURE_PRIORITY	=  0x00000080,
+		RENDER_DEBUG_TEXTURE_AREA		=  0x00000100,
+		RENDER_DEBUG_FACE_AREA			=  0x00000200,
+		RENDER_DEBUG_PARTICLES			=  0x00000400,
+		RENDER_DEBUG_GLOW				=  0x00000800, // not used
+		RENDER_DEBUG_TEXTURE_ANIM		=  0x00001000,
+		RENDER_DEBUG_LIGHTS				=  0x00002000,
+		RENDER_DEBUG_BATCH_SIZE			=  0x00004000,
+		RENDER_DEBUG_ALPHA_BINS			=  0x00008000, // not used
+		RENDER_DEBUG_RAYCAST            =  0x00010000,
+		RENDER_DEBUG_AVATAR_DRAW_INFO	=  0x00020000,
+		RENDER_DEBUG_SHADOW_FRUSTA		=  0x00040000,
+		RENDER_DEBUG_SCULPTED           =  0x00080000,
+		RENDER_DEBUG_AVATAR_VOLUME      =  0x00100000,
+		RENDER_DEBUG_AVATAR_JOINTS      =  0x00200000,
+		RENDER_DEBUG_AGENT_TARGET       =  0x00800000,
+		RENDER_DEBUG_UPDATE_TYPE		=  0x01000000,
+		RENDER_DEBUG_PHYSICS_SHAPES     =  0x02000000,
+		RENDER_DEBUG_NORMALS	        =  0x04000000,
+		RENDER_DEBUG_LOD_INFO	        =  0x08000000,
+        RENDER_DEBUG_NODES              =  0x20000000,
+		RENDER_DEBUG_TEXEL_DENSITY		=  0x40000000,
+		RENDER_DEBUG_TRIANGLE_COUNT		=  0x80000000,
+		RENDER_DEBUG_IMPOSTORS			= 0x100000000,
+        RENDER_DEBUG_REFLECTION_PROBES  = 0x200000000,
+        RENDER_DEBUG_PROBE_UPDATES      = 0x400000000,
+	};
+
+public:
+
+    // +-------------------------------------------------------------------------+
+    // | FRAME STATE - fly cam, counters                                         |
+    // +-------------------------------------------------------------------------+
+
+	LLVector3				mFlyCamPosition;
+	LLQuaternion			mFlyCamRotation;
+
+	bool					 mBackfaceCull;
+	S32						 mMatrixOpCount;
+	S32						 mTextureMatrixOps;
+	S32						 mNumVisibleNodes;
+
+	S32						 mDebugTextureUploadCost;
+	S32						 mDebugSculptUploadCost;
+	S32						 mDebugMeshUploadCost;
+
+	S32						 mNumVisibleFaces;
+
+    // +-------------------------------------------------------------------------+
+    // | RENDER TARGETS                                                          |
+    // +-------------------------------------------------------------------------+
+
+    class RenderTargetPack
+    {
+    public:
+        U32 					width = 0;
+        U32 					height = 0;
+
+        DXRenderTarget			screen;
+        DXRenderTarget			deferredScreen;
+        DXRenderTarget			deferredLight;
+
+        DXRenderTarget			shadow[4];
+    };
+
+    RenderTargetPack mMainRT;
+
+    RenderTargetPack mAuxillaryRT;
+
+    RenderTargetPack mHeroProbeRT;
+
+    RenderTargetPack* mRT;
+
+    DXRenderTarget          mSpotShadow[2];
+
+    DXRenderTarget          mPbrBrdfLut;
+    DXRenderTarget          mWaterExclusionMask;
+
+    DXRenderTarget          mSceneMap;
+
+    DXRenderTarget          mSSRBuffer;
+    DXRenderTarget          mSSRResolved[2];
+    S32                     mSSRResolveIndex = 0;   // target written this frame
+    S32                     mSSRLastResolved = 0;   // target holding the last resolved result
+    bool                    mSSRResolveReady = false;
+    bool                    mSSRHistoryValid = false;
+
+    DXRenderTarget          mLuminanceMap;
+    DXRenderTarget          mExposureMap;
+    DXRenderTarget          mLastExposure;
+
+    DXRenderTarget          mPostPingMap;
+    DXRenderTarget          mPostPongMap;
+
+    // [S24] Full resolution FSR1 EASU output; sized in presentFinal().
+    DXRenderTarget          mFSR1EasuBuffer;
+
+    // [S24] Anaglyph eyes, composed once by presentStereoComposite().
+    DXRenderTarget          mStereoEyeL;
+    DXRenderTarget          mStereoEyeR;
+
+    // [S24] Last frame's AO/shadow lightmap, blended to stop flicker.
+    DXRenderTarget          mSSAOHistory;
+
+    DXRenderTarget          mFXAAMap;
+    DXRenderTarget          mSMAABlendBuffer;
+
+    DXRenderTarget          mUIScreen;
+
+    DXRenderTarget          mDownResMap;
+
+    DXRenderTarget          mBakeMap;
+
+    // +-------------------------------------------------------------------------+
+    // | CULL RESULTS AND UTILITY BUFFERS                                        |
+    // +-------------------------------------------------------------------------+
+
+    LLCullResult            mSky;
+    LLCullResult            mReflectedObjects;
+    LLCullResult            mRefractedObjects;
+
+	LLPointer<DXVertexBuffer> mDeferredVB;
+
+    LLPointer<DXVertexBuffer> mScreenTriangleVB;
+
+	LLPointer<DXVertexBuffer> mCubeVB;
+
+    std::vector<LLReflectionMap*> mReflectionMaps;
+
+    // +-------------------------------------------------------------------------+
+    // | SHADOWS                                                                 |
+    // +-------------------------------------------------------------------------+
+
+	std::vector<LLVector3>	mShadowFrustPoints[4];
+	LLVector4				mShadowError;
+	LLVector4				mShadowFOV;
+	LLVector3				mShadowFrustOrigin[4];
+	LLCamera				mShadowCamera[8];
+	LLVector3				mShadowExtents[4][2];
+    glm::mat4               mSunShadowMatrix[6];
+    glm::mat4               mShadowModelview[6];
+    glm::mat4               mShadowProjection[6];
+    glm::mat4               mReflectionModelView;
+
+	LLPointer<LLDrawable>	mShadowSpotLight[2];
+	F32						mSpotLightFade[2];
+	LLPointer<LLDrawable>	mTargetShadowSpotLight[2];
+
+    // [S24] Point light shadows: one light, six cube faces.
+    DXRenderTarget          mPointShadow[1][6];
+    glm::mat4               mPointShadowMatrix[1][6];
+    LLPointer<LLDrawable>   mShadowPointLight[1];
+    F32                     mPointLightFade[1];
+    LLPointer<LLDrawable>   mTargetShadowPointLight[1];
+
+    // +-------------------------------------------------------------------------+
+    // | SUN, WATER, GLOW AND LOOKUP TEXTURES                                    |
+    // +-------------------------------------------------------------------------+
+
+	LLVector4				mSunClipPlanes;
+	LLVector4				mSunOrthoClipPlanes;
+	LLVector2				mScreenScale;
+
+	DXRenderTarget				mWaterDis;
+
+	DXRenderTarget				mGlow[3];
+
+	U32					mNoiseMap;
+	U32					mTrueNoiseMap;
+	U32					mLightFunc;
+
+    U32                 mSMAAAreaMap = 0;
+    U32                 mSMAASearchMap = 0;
+    U32                 mSMAASampleMap = 0;
+
+    // [S24] D3D11 textures behind the six handles above.
+    DXTexture mDXNoiseMap;
+    DXTexture mDXTrueNoiseMap;
+    DXTexture mDXLightFunc;
+    DXTexture mDXSMAAAreaMap;
+    DXTexture mDXSMAASearchMap;
+    DXTexture mDXSMAASampleMap;
+
+	LLColor4			mSunDiffuse;
+    LLColor4			mMoonDiffuse;
+	LLVector4			mSunDir;
+    LLVector4			mMoonDir;
+    bool                mNeedsShadowTargetClear;
+
+	LLVector4			mTransformedSunDir;
+    LLVector4			mTransformedMoonDir;
+
+	bool					mInitialized;
+	bool					mShadersLoaded;
+
+	U32						mTransformFeedbackPrimitives; //number of primitives expected to be generated by transform feedback
+protected:
+
+    // +-------------------------------------------------------------------------+
+    // | RENDER TYPE AND DEBUG STATE                                             |
+    // +-------------------------------------------------------------------------+
+
+	bool					mRenderTypeEnabled[NUM_RENDER_TYPES];
+	std::stack<std::string> mRenderTypeEnableStack;
+
+	U32						mRenderDebugFeatureMask;
+	U64						mRenderDebugMask;
+	U64						mOldRenderDebugMask;
+	std::stack<U32>			mRenderDebugFeatureStack;
+
+public:
+
+    // +-------------------------------------------------------------------------+
+    // | DRAWABLE QUEUES                                                         |
+    // +-------------------------------------------------------------------------+
+
+	LLDrawable::drawable_vector_t	mMovedList;
+	LLDrawable::drawable_vector_t mMovedBridge;
+	LLDrawable::drawable_vector_t	mShiftList;
+
+    // +-------------------------------------------------------------------------+
+    // | LIGHTS                                                                  |
+    // +-------------------------------------------------------------------------+
+
+	struct Light
+	{
+		Light(LLDrawable* ptr, F32 d, F32 f = 0.0f)
+			: drawable(ptr),
+			  dist(d),
+			  fade(f)
+		{}
+		LLPointer<LLDrawable> drawable;
+		F32 dist;
+		F32 fade;
+		struct compare
+		{
+			bool operator()(const Light& a, const Light& b) const
+			{
+				if ( a.dist < b.dist )
+					return true;
+				else if ( a.dist > b.dist )
+					return false;
+				else
+					return a.drawable < b.drawable;
+			}
+		};
+	};
+	typedef std::set< Light, Light::compare > light_set_t;
+protected:
+	LLDrawable::ordered_drawable_set_t	mLights;
+	light_set_t						mNearbyLights; // lights near camera
+	LLColor4						mHWLightColors[8];
+
+public:
+
+    // +-------------------------------------------------------------------------+
+    // | REBUILD QUEUES                                                          |
+    // +-------------------------------------------------------------------------+
+
+	LLDrawable::drawable_list_t 	mBuildQ1; // priority
+	LLSpatialGroup::sg_vector_t		mGroupQ1; //priority
+
+	LLSpatialGroup::sg_vector_t		mGroupSaveQ1; // a place to save mGroupQ1 until it is safe to unref
+
+	LLSpatialGroup::sg_vector_t		mMeshDirtyGroup; //groups that need rebuildMesh called
+	U32 mMeshDirtyQueryObject;
+
+	LLDrawable::drawable_list_t		mPartitionQ; //drawables that need to update their spatial partition radius
+
+	bool mGroupQ1Locked;
+
+	bool mResetVertexBuffers; //if true, clear vertex buffers on next update
+
+	LLViewerObject::vobj_list_t		mCreateQ;
+
+	LLDrawable::drawable_set_t		mRetexturedList;
+protected:
+
+    // +-------------------------------------------------------------------------+
+    // | HIGHLIGHTS                                                              |
+    // +-------------------------------------------------------------------------+
+
+	class HighlightItem
+	{
+	public:
+		const LLPointer<LLDrawable> mItem;
+		mutable F32 mFade;
+
+		HighlightItem(LLDrawable* item)
+		: mItem(item), mFade(0)
+		{
+		}
+
+		bool operator<(const HighlightItem& rhs) const
+		{
+			return mItem < rhs.mItem;
+		}
+
+		bool operator==(const HighlightItem& rhs) const
+		{
+			return mItem == rhs.mItem;
+		}
+
+		void incrFade(F32 val) const
+		{
+			mFade = llclamp(mFade+val, 0.f, 1.f);
+		}
+	};
+
+    // +-------------------------------------------------------------------------+
+    // | DRAW POOLS                                                              |
+    // +-------------------------------------------------------------------------+
+
+	struct compare_pools
+	{
+		bool operator()(const LLDrawPool* a, const LLDrawPool* b) const
+		{
+			if (!a)
+				return true;
+			else if (!b)
+				return false;
+			else
+			{
+				S32 atype = a->getType();
+				S32 btype = b->getType();
+				if (atype < btype)
+					return true;
+				else if (atype > btype)
+					return false;
+				else
+					return a->getId() < b->getId();
+			}
+		}
+	};
+ 	typedef std::set<LLDrawPool*, compare_pools > pool_set_t;
+public:
+	pool_set_t mPools;
+	LLDrawPool*	mLastRebuildPool;
+
+	std::map<uintptr_t, LLDrawPool*>	mTerrainPools;
+	std::map<uintptr_t, LLDrawPool*>	mTreePools;
+	DXAlphaDrawPool*			mAlphaPoolPreWater = nullptr;
+    DXAlphaDrawPool*            mAlphaPoolPostWater = nullptr;
+	LLDrawPool*					mSkyPool = nullptr;
+	LLDrawPool*					mTerrainPool = nullptr;
+	LLDrawPool*					mWaterPool = nullptr;
+	LLRenderPass*				mSimplePool = nullptr;
+	LLRenderPass*				mGrassPool = nullptr;
+	LLRenderPass*				mAlphaMaskPool = nullptr;
+	LLRenderPass*				mFullbrightAlphaMaskPool = nullptr;
+	LLRenderPass*				mFullbrightPool = nullptr;
+	LLDrawPool*					mGlowPool = nullptr;
+	LLDrawPool*					mBumpPool = nullptr;
+	LLDrawPool*					mMaterialsPool = nullptr;
+	LLDrawPool*					mWLSkyPool = nullptr;
+	LLDrawPool*					mPBROpaquePool = nullptr;
+    LLDrawPool*                 mPBRAlphaMaskPool = nullptr;
+protected:
+
+public:
+	std::vector<LLFace*>		mHighlightFaces;	// highlight faces on physical objects
+
+    // +-------------------------------------------------------------------------+
+    // | ACCESSORS - used by DXPipeline                                          |
+    // +-------------------------------------------------------------------------+
+
+	const pool_set_t& getPools() const { return mPools; }
+	pool_set_t& getPoolsMutable() { return mPools; }
+
+	const light_set_t& getNearbyLights() const { return mNearbyLights; }
+
+	light_set_t& getNearbyLightsMutable() { return mNearbyLights; }
+
+	const LLDrawable::ordered_drawable_set_t& getLights() const { return mLights; }
+
+	LLDrawable::ordered_drawable_set_t& getLightsMutable() { return mLights; }
+
+	LLColor4* getHWLightColorsMutable() { return mHWLightColors; }
+
+	U32& getLightMaskMutable() { return mLightMask; }
+	U32& getLightMovingMaskMutable() { return mLightMovingMask; }
+
+	bool (&getRenderTypeEnabledMutable())[NUM_RENDER_TYPES] { return mRenderTypeEnabled; }
+	const bool (&getRenderTypeEnabled() const)[NUM_RENDER_TYPES] { return mRenderTypeEnabled; }
+	std::stack<std::string>& getRenderTypeEnableStackMutable() { return mRenderTypeEnableStack; }
+
+	U64& getRenderDebugMaskMutable() { return mRenderDebugMask; }
+	U32& getRenderDebugFeatureMaskMutable() { return mRenderDebugFeatureMask; }
+	std::stack<U32>& getRenderDebugFeatureStackMutable() { return mRenderDebugFeatureStack; }
+	U64& getOldRenderDebugMaskMutable() { return mOldRenderDebugMask; }
+
+	LLRenderPass* getSimplePool() const { return mSimplePool; }
+	LLRenderPass* getAlphaMaskPool() const { return mAlphaMaskPool; }
+	LLRenderPass* getFullbrightAlphaMaskPool() const { return mFullbrightAlphaMaskPool; }
+
+    // +-------------------------------------------------------------------------+
+    // | DEBUG BLIPS, SELECTION AND LIGHT MASKS                                  |
+    // +-------------------------------------------------------------------------+
+
+	class DebugBlip
+	{
+	public:
+		LLColor4 mColor;
+		LLVector3 mPosition;
+		F32 mAge;
+
+		DebugBlip(const LLVector3& position, const LLColor4& color)
+			: mColor(color), mPosition(position), mAge(0.f)
+		{ }
+	};
+
+	std::list<DebugBlip> mDebugBlips;
+
+	std::vector<LLFace*>		mSelectedFaces;
+
+	LLPointer<LLViewerFetchedTexture>	mFaceSelectImagep;
+protected:
+	U32						mLightMask;
+	U32						mLightMovingMask;
+public:
+
+};
+
+extern LLPipeline gPipeline;
+extern const LLMatrix4* gDXLastMatrix;
+
+// +-------------------------------------------------------------------------+
+// | DXPIPELINE - the draw code, acting on an LLPipeline                     |
+// +-------------------------------------------------------------------------+
 
 // LLPipeline is the single source of truth for orchestration - culling, spatial partition
 // traversal, visibility, render-type flags; DXPipeline owns the actual draw-call issuing layer
@@ -200,10 +871,10 @@ public:
     // bindLightFunc() binds the BRDF LUT + light falloff lookup texture; bindShadowMaps() binds
     // the 4 sun cascades + 2 spot shadow maps; bindDeferredShaderFast() is
     // bindDeferredShader()'s cheap re-bind path for a shader that was already fully bound this
-    // frame (LLHLSLShader::mCanBindFast).
-    static void bindLightFunc(LLPipeline& pipeline, LLHLSLShader& shader);
-    static void bindShadowMaps(LLPipeline& pipeline, LLHLSLShader& shader);
-    static void bindDeferredShaderFast(LLPipeline& pipeline, LLHLSLShader& shader);
+    // frame (DXShaderProgram::mCanBindFast).
+    static void bindLightFunc(LLPipeline& pipeline, DXShaderProgram& shader);
+    static void bindShadowMaps(LLPipeline& pipeline, DXShaderProgram& shader);
+    static void bindDeferredShaderFast(LLPipeline& pipeline, DXShaderProgram& shader);
 
     // High external call traffic - dxdrawpoolalpha.cpp/dxdrawpoolavatar.cpp/dxdrawpoolbump.cpp/
     // dxdrawpoolmaterials.cpp/dxdrawpoolwater.cpp/gltfscenemanager.cpp/
@@ -211,18 +882,18 @@ public:
     // slow/full bind path for a deferred-pass shader - every DEFERRED_* texture channel, shadow
     // matrices, SSAO/shadow-bias uniforms, legacy env-map cubemap fallback, sun/moon color - and
     // its exact inverse teardown.
-    static void bindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader, DXRenderTarget* light_target = nullptr, DXRenderTarget* depth_target = nullptr);
-    static void unbindDeferredShader(LLPipeline& pipeline, LLHLSLShader& shader);
+    static void bindDeferredShader(LLPipeline& pipeline, DXShaderProgram& shader, DXRenderTarget* light_target = nullptr, DXRenderTarget* depth_target = nullptr);
+    static void unbindDeferredShader(LLPipeline& pipeline, DXShaderProgram& shader);
 
     // The reflection-probe + screen-space-reflection sub-cluster - bindReflectionProbes() calls
     // setEnvMat()/bindSSRUniforms() directly, and renderSSRPass()/renderSSRResolve() are the SSR
     // trace + temporal resolve pair that always run back-to-back. bindDeferredShader() calls
     // bindReflectionProbes(); unbindDeferredShader() calls unbindReflectionProbes().
-    static void setEnvMat(LLPipeline& pipeline, LLHLSLShader& shader);
-    static void bindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader);
-    static void unbindReflectionProbes(LLPipeline& pipeline, LLHLSLShader& shader);
-    static void bindSSRUniforms(LLPipeline& pipeline, LLHLSLShader& shader);
-    static void bindSSRBuffer(LLPipeline& pipeline, LLHLSLShader& shader);
+    static void setEnvMat(LLPipeline& pipeline, DXShaderProgram& shader);
+    static void bindReflectionProbes(LLPipeline& pipeline, DXShaderProgram& shader);
+    static void unbindReflectionProbes(LLPipeline& pipeline, DXShaderProgram& shader);
+    static void bindSSRUniforms(LLPipeline& pipeline, DXShaderProgram& shader);
+    static void bindSSRBuffer(LLPipeline& pipeline, DXShaderProgram& shader);
     static void renderSSRPass(LLPipeline& pipeline);
     static void renderSSRResolve(LLPipeline& pipeline);
 
@@ -303,14 +974,14 @@ public:
     // uploads its PROJECTOR_* uniforms (shadow index/fade, specular caps, projection texture +
     // focus/LOD), and runs the per-frame shadow-slot priority tournament
     // (mTargetShadowSpotLight[]) that generateSunShadow() reads back next.
-    static void setupSpotLight(LLPipeline& pipeline, LLHLSLShader& shader, LLDrawable* drawablep);
+    static void setupSpotLight(LLPipeline& pipeline, DXShaderProgram& shader, LLDrawable* drawablep);
 
     // S24: point-light analog of setupSpotLight() - uploads POINT_SHADOW_INDEX/
     // POINT_SHADOW_FADE and runs the 1-slot point-light shadow tournament
     // (mTargetShadowPointLight[]) that generatePointShadow() reads back next.
     // No projector-style screen-to-light matrix here - sampleCubeShadow()
     // (shadowUtil.hlsl) picks its own face/matrix per-pixel from point_shadow_matrix[6].
-    static void setupPointLightShadow(LLPipeline& pipeline, LLHLSLShader& shader, LLDrawable* drawablep, LLVOVolume* volume);
+    static void setupPointLightShadow(LLPipeline& pipeline, DXShaderProgram& shader, LLDrawable* drawablep, LLVOVolume* volume);
 
     // S24: the tournament half of setupPointLightShadow(), factored out so the
     // fullscreen multi-light batch path (no per-light shader to upload to) can
@@ -412,7 +1083,7 @@ public:
     static void setRenderHighlights(bool val);
     static void toggleRenderHighlights();
     static bool getRenderHighlights();
-    static void setRenderHighlightTextureChannel(LLRender::eTexIndex channel);
+    static void setRenderHighlightTextureChannel(DXRender::eTexIndex channel);
 
     // Backing storage for the beacon/highlight toggles above lives in the unified
     // static-member block under "Cached settings" below, ordered by first use like
@@ -456,7 +1127,7 @@ public:
     // directly.
     static void setDeferredMarksForThisThread(LLDeferredPipelineMarks* marks);
     static void markMoved(LLPipeline& pipeline, LLDrawable* drawablep, bool damped_motion = false);
-    static void markGLRebuild(LLPipeline& pipeline, LLGLUpdate* glu);
+    static void markGLRebuild(LLPipeline& pipeline, DXStateUpdate* glu);
     static void markPartitionMove(LLPipeline& pipeline, LLDrawable* drawable);
     static void markMeshDirty(LLPipeline& pipeline, LLSpatialGroup* group);
     static void markRebuild(LLPipeline& pipeline, LLSpatialGroup* group);
@@ -529,12 +1200,8 @@ public:
     static bool RenderMirrors;
     static S32 RenderScreenSpaceReflectionIterations;
     static S32 RenderWaterSSRIterations;
-    static F32 RenderScreenSpaceReflectionRayStep;
-    static F32 RenderWaterSSRRayStep;
     static F32 RenderScreenSpaceReflectionDistanceBias;
-    static S32 RenderScreenSpaceReflectionGlossySamples;
     static F32 RenderScreenSpaceReflectionDepthRejectBias;
-    static F32 RenderScreenSpaceReflectionAdaptiveStepMultiplier;
     static F32 RenderScreenSpaceReflectionGlossThreshold;
     static bool sShadowRender;
     static bool sRenderDeferred;
@@ -567,7 +1234,7 @@ public:
     static bool sRenderSoundBeacons;
     static bool sRenderBeacons;
     static bool sRenderHighlight;
-    static LLRender::eTexIndex sRenderHighlightTextureChannel;
+    static DXRender::eTexIndex sRenderHighlightTextureChannel;
     static bool RenderDelayCreation;
     static bool RenderAnimateRes;
     static bool sAutoMaskAlphaDeferred;
@@ -590,7 +1257,6 @@ public:
     // Object whose linked set is culled from the current reflection-probe capture (the probe's own object).
     static LLViewerObject* sCaptureExcludeObject;
     static bool sPickAvatar;
-    static S32 sCompiles;
     static bool sDynamicLOD;
     static bool sRenderAttachedParticles;
     static const U32 MAX_PREVIEW_WIDTH;
@@ -611,7 +1277,6 @@ public:
     static F32 calcPixelArea(LLVector3 center, LLVector3 size, LLCamera& camera);
     static F32 calcPixelArea(const LLVector4a& center, const LLVector4a& size, LLCamera& camera);
     static LLSpatialPartition* getSpatialPartition(LLPipeline& pipeline, LLViewerObject* vobj);
-    static void resetVertexBuffers(LLPipeline& pipeline, LLDrawable* drawable);
     static void addDebugBlip(LLPipeline& pipeline, const LLVector3& position, const LLColor4& color);
     static void addTrianglesDrawn(LLPipeline& pipeline, S32 index_count);
     static void recordTrianglesDrawn(LLPipeline& pipeline);
@@ -644,8 +1309,8 @@ public:
     static void updateGL(LLPipeline& pipeline);
     static void clearRebuildGroups(LLPipeline& pipeline);
     static void clearRebuildDrawables(LLPipeline& pipeline);
-    static void rebuildPriorityGroups(LLPipeline& pipeline, F32 max_dtime);
-    static void updateGeom(LLPipeline& pipeline, F32 max_dtime);
+    static void rebuildPriorityGroups(LLPipeline& pipeline);
+    static void updateGeom(LLPipeline& pipeline);
 
     // ================================================================================
     // Debug-visualization rendering and picking/intersection
@@ -777,7 +1442,6 @@ public:
     static void cleanup(LLPipeline& pipeline);
     static void connectRefreshCachedSettingsSafe(LLPipeline& pipeline, const std::string& name);
     static void destroyDX(LLPipeline& pipeline);
-    static void restoreDX(LLPipeline& pipeline);
 
     // ================================================================================
     // Depth of field, reference-tracking debug checks, and the last odds and ends

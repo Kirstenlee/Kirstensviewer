@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="settings_color" title="AJUSTES DE COLOR"><filter_editor name="filter_input" label="Ingresar texto de búsqueda" /><spinner name="alpha_spinner" label="Alfa" /><button name="default_btn" label="Restablecer" /><scroll_list name="setting_list"><scroll_list.columns name="color" label="Color" /></scroll_list><text name="color_name_txt">Nombre del color</text><check_box name="hide_default" label="Mostrar solo los colores cambiados" /></floater>
