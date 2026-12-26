@@ -2424,8 +2424,8 @@
   <word en="All colours" to="Все цвета" />
   <word en="Shape" to="Форма" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="Изменения видны сразу. Если закрыть без «Применить», вернётся прежний вид." />
-  <word en="Apply" to="Применить" />
   <word en="Applied. Closing now keeps this look." to="Применено. При закрытии этот вид сохранится." />
+  <word en="Apply" to="Применить" />
   <word en="Second accent" to="Второй акцент" />
   <word en="Window ground" to="Фон окна" />
   <word en="Text" to="Текст" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="Рамка" />
   <word en="Colour" to="Цвет" />
   <word en="Window design" to="Дизайн окна" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="Классический вид использует старые картинки окон, поэтому параметры ниже на него не действуют. Открепленные окна всегда прямоугольные, без тени, свечения и размытия. Матовое размытие требует полупрозрачного окна." />
   <word en="Corners" to="Углы" />
   <word en="Drop shadow" to="Тень" />
   <word en="Focus highlight" to="Подсветка фокуса" />

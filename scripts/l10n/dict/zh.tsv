@@ -3586,3 +3586,4 @@ Hard edge		硬邊
 Apply		套用
 Applied. Closing now keeps this look.		已套用。現在關閉會保留此外觀。
 Changes show at once. Closing without Apply puts the old look back.		變更會立即顯示。未按「套用」就關閉會還原舊外觀。
+Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		經典樣式使用舊的視窗圖片，因此下列選項對它無效。彈出的視窗一律為直角，沒有陰影、光暈或模糊。霧面模糊需要半透明的視窗。

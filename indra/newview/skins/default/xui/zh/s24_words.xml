@@ -2424,8 +2424,8 @@
   <word en="All colours" to="所有顏色" />
   <word en="Shape" to="形狀" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="變更會立即顯示。未按「套用」就關閉會還原舊外觀。" />
-  <word en="Apply" to="套用" />
   <word en="Applied. Closing now keeps this look." to="已套用。現在關閉會保留此外觀。" />
+  <word en="Apply" to="套用" />
   <word en="Second accent" to="第二強調色" />
   <word en="Window ground" to="視窗底色" />
   <word en="Text" to="文字" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="邊框" />
   <word en="Colour" to="顏色" />
   <word en="Window design" to="視窗設計" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="經典樣式使用舊的視窗圖片，因此下列選項對它無效。彈出的視窗一律為直角，沒有陰影、光暈或模糊。霧面模糊需要半透明的視窗。" />
   <word en="Corners" to="邊角" />
   <word en="Drop shadow" to="下方陰影" />
   <word en="Focus highlight" to="焦點突顯" />

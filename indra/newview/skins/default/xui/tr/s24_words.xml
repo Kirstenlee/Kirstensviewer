@@ -2424,8 +2424,8 @@
   <word en="All colours" to="Tüm renkler" />
   <word en="Shape" to="Şekil" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="Değişiklikler hemen görünür. Uygula’ya basmadan kapatırsanız eski görünüm geri gelir." />
-  <word en="Apply" to="Uygula" />
   <word en="Applied. Closing now keeps this look." to="Uygulandı. Kapatınca bu görünüm korunur." />
+  <word en="Apply" to="Uygula" />
   <word en="Second accent" to="İkinci vurgu" />
   <word en="Window ground" to="Pencere zemini" />
   <word en="Text" to="Metin" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="Çerçeve" />
   <word en="Colour" to="Renk" />
   <word en="Window design" to="Pencere tasarımı" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="Klasik eski pencere resimlerini kullanır, bu yüzden aşağıdaki seçenekler ona uygulanmaz. Ayrılan pencereler her zaman köşelidir; gölge, parıltı ve bulanıklık olmaz. Buzlu bulanıklık yarı saydam bir pencere gerektirir." />
   <word en="Corners" to="Köşeler" />
   <word en="Drop shadow" to="Alt gölge" />
   <word en="Focus highlight" to="Odak vurgusu" />

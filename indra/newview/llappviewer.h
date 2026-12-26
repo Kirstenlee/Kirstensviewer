@@ -117,6 +117,7 @@ public:
 
 	bool quitRequested() { return mQuitRequested; }
 	bool logoutRequestSent() { return mLogoutRequestSent; }
+	void noteSessionEnding() { mSessionEnding = true; } // [S24] Windows is ending the session
 	bool isSecondInstance() { return mSecondInstance; }
 	void writeDebugInfo(bool isStatic=true);
 
@@ -216,11 +217,8 @@ public:
     void addOnIdleCallback(const std::function<void()>& cb); // add a callback to fire (once) when idle
 
     void initGeneralThread();
-    // S24: dedicated worker pool for future CPU-only parallelized work,
-    // deliberately separate from sImageDecodeThread/gMeshRepo's thread so it
-    // never contends with texture decode or mesh loading. No-op under the GL
-    // build (mDXPool stays null); exists for DX_RENDER's single-threaded
-    // immediate-context constraint. Not yet wired to any actual work.
+    // S24: the "DXPool" worker pool. Device calls are allowed on it, immediate-context calls
+    // are not; see the definition for its users.
     void initDXPool();
 	void purgeUserDataOnExit() { mPurgeUserDataOnExit = true; }
     void purgeCefStaleCaches();  // Remove old, stale CEF cache folders
@@ -248,7 +246,6 @@ public:
 
     // Writes an error code into the error_marker file for use on next startup.
     void createErrorMarker(eLastExecEvent error_code) const;
-    bool errorMarkerExists() const;
 
     // Attempt a 'soft' quit with disconnect and saving of settings/cache.
     // Intended to be thread safe.
@@ -260,7 +257,6 @@ public:
     static void initDiscordSocial();
     static void updateDiscordActivity();
     static void updateDiscordPartyCurrentSize(int32_t size);
-    static void updateDiscordPartyMaxSize(int32_t size);
 #endif
 
 protected:
@@ -269,7 +265,6 @@ protected:
 	virtual void initConsole() {}; // Initialize OS level debugging console.
     virtual void cleanupConsole() {}; // Cleanup OS level debugging console.
 	virtual bool initHardwareTest() { return true; } // A false result indicates the app should quit.
-	virtual bool initSLURLHandler();
 	virtual bool sendURLToOtherInstance(const std::string& url);
 
 	virtual bool initParseCommandLine(LLCommandLineParser& clp) 
@@ -355,6 +350,7 @@ private:
 
 	bool mQuitRequested;				// User wants to quit, may have modified documents open.
     bool mClosingFloaters;
+	bool mSessionEnding = false;		// [S24] see noteSessionEnding()
 	bool mFactoryResetArmed;			// [S24] this session only, never persisted
 	bool mShutdownConsolePending;		// [S24] Ares console wanted, not yet shown
 	void showPendingShutdownConsole();

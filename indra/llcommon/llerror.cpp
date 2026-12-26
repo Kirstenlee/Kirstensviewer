@@ -1245,7 +1245,8 @@ namespace LLError
         std::unique_lock lock(*getLogMutex(), std::try_to_lock);
         if (!lock)
 		{
-			return false;
+			// [S24] a fatal site must still run: false here would skip the crash in LL_ENDL. Not cached.
+			return site.mLevel == LEVEL_ERROR;
 		}
 
 		Globals *g = Globals::getInstance();
@@ -1435,9 +1436,8 @@ namespace LLError
     {
         // Files Are missing, likely can't localize.
         const std::string error_string =
-            "Second Life viewer couldn't access some of the files it needs and will be closed."
-            "\n\nPlease reinstall viewer from  https://secondlife.com/support/downloads/ and "
-            "contact https://support.secondlife.com if issue persists after reinstall.";
+            "The viewer couldn't access some of the files it needs and will be closed."
+            "\n\nPlease reinstall it from https://sourceforge.net/projects/kirstensviewers/files/"; // [S24]
         sHandler("Missing Files", error_string, ERROR_MISSING_FILES);
     }
 

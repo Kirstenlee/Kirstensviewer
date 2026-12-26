@@ -2424,8 +2424,8 @@
   <word en="All colours" to="Alle farver" />
   <word en="Shape" to="Form" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="Ændringer vises med det samme. Lukker du uden at trykke Anvend, kommer det gamle udseende tilbage." />
-  <word en="Apply" to="Anvend" />
   <word en="Applied. Closing now keeps this look." to="Anvendt. Udseendet bevares nu, når du lukker." />
+  <word en="Apply" to="Anvend" />
   <word en="Second accent" to="Anden accent" />
   <word en="Window ground" to="Vinduesbaggrund" />
   <word en="Text" to="Tekst" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="Ramme" />
   <word en="Colour" to="Farve" />
   <word en="Window design" to="Vinduesdesign" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="Klassisk bruger de gamle vinduesbilleder, så valgene nedenfor gælder ikke for den. Udskilte vinduer er altid firkantede, uden skygge, skær eller sløring. Frostet sløring kræver et gennemsigtigt vindue." />
   <word en="Corners" to="Hjørner" />
   <word en="Drop shadow" to="Slagskygge" />
   <word en="Focus highlight" to="Fokusmarkering" />

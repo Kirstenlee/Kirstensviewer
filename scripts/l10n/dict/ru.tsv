@@ -3586,3 +3586,4 @@ Hard edge		Чёткий край
 Apply		Применить
 Applied. Closing now keeps this look.		Применено. При закрытии этот вид сохранится.
 Changes show at once. Closing without Apply puts the old look back.		Изменения видны сразу. Если закрыть без «Применить», вернётся прежний вид.
+Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Классический вид использует старые картинки окон, поэтому параметры ниже на него не действуют. Открепленные окна всегда прямоугольные, без тени, свечения и размытия. Матовое размытие требует полупрозрачного окна.

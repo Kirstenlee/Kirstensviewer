@@ -2424,8 +2424,8 @@
   <word en="All colours" to="Todas as cores" />
   <word en="Shape" to="Forma" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="As mudanças aparecem na hora. Fechar sem Aplicar volta à aparência anterior." />
-  <word en="Apply" to="Aplicar" />
   <word en="Applied. Closing now keeps this look." to="Aplicado. Ao fechar, esta aparência é mantida." />
+  <word en="Apply" to="Aplicar" />
   <word en="Second accent" to="Segundo destaque" />
   <word en="Window ground" to="Fundo da janela" />
   <word en="Text" to="Texto" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="Moldura" />
   <word en="Colour" to="Cor" />
   <word en="Window design" to="Design da janela" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="O Clássico usa as imagens antigas de janela, por isso as opções abaixo não se aplicam a ele. Janelas destacadas são sempre quadradas, sem sombra, brilho ou desfoque. O desfoque fosco precisa de uma janela translúcida." />
   <word en="Corners" to="Cantos" />
   <word en="Drop shadow" to="Sombra projetada" />
   <word en="Focus highlight" to="Destaque de foco" />

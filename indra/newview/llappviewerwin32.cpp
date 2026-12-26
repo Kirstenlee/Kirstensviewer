@@ -530,6 +530,7 @@ int APIENTRY WINMAIN(HINSTANCE hInstance,
 		hSession = 0;
 	}
 
+	// [S24] Not reached on a normal exit: LLAppViewer::cleanup() ends the process.
 	// (AMD AGS) We clean up, matching the NVAPI session teardown above.
 	// viewer_app_ptr->cleanup() (above, inside delete) has already torn down
 	// the D3D11 device via DXDevice::shutdown()'s agsDriverExtensionsDX11_
@@ -746,11 +747,6 @@ bool LLAppViewerWin32::initWindow()
 	gRenderPreferredCoresOverride = gSavedSettings.getString("RenderPreferredCoresOverride");
 
 	return LLAppViewer::initWindow();
-}
-
-void LLAppViewerWin32::initLoggingAndGetLastDuration()
-{
-	LLAppViewer::initLoggingAndGetLastDuration();
 }
 
 void LLAppViewerWin32::initConsole()

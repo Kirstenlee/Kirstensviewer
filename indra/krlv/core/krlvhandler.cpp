@@ -122,6 +122,22 @@ void KRlvHandler::loadAccountState()
     KRlv::loadBlacklist(mBlacklist);
     KRlv::loadObjectLists(mObjectLists);
     KRlv::loadProtectedDebugSettings(mProtectedDebugSettings);
+
+    // [S24] restriction keys saved before point names were matched without case
+    KRlvRestrictionTable lowered;
+    for (auto& row : mRestrictions)
+    {
+        std::string key = row.first;
+        for (const char* prefix : { "detach_point:", "attach_point:", "remattach_point:", "addoutfit:", "remoutfit:" })
+        {
+            if (key.compare(0, strlen(prefix), prefix) == 0) { LLStringUtil::toLower(key); break; }
+        }
+        auto& entries = lowered[key];
+        entries.insert(entries.end(), row.second.begin(), row.second.end());
+    }
+    mRestrictions.swap(lowered);
+
+    mAccountStateLoaded = true;
 }
 
 void KRlvHandler::init()
@@ -157,7 +173,11 @@ void KRlvHandler::shutdown()
     // restriction fails to survive to the next login - addRestriction()/
     // removeRestriction() already save on every mutation, this just
     // covers the case where nothing changed between them and now.
-    KRlv::saveRestrictions(mRestrictions);
+    // [S24] never before a login: the empty table would replace the saved one
+    if (mAccountStateLoaded)
+    {
+        KRlv::saveRestrictions(mRestrictions);
+    }
     gIdleCallbacks.deleteFunction(idle, this);
 }
 

@@ -94,7 +94,8 @@ namespace kvstudio
 
         // one row of choices for a setting: label at x, the choices wrapping to the right of label_w; returns the height used
         struct Choice { const char* label; LLSD value; };                               // label untranslated (KVTR_NOOP)
-        S32 choices(S32 x, S32 y, S32 w, S32 label_w, const std::string& label, const std::string& setting, const std::vector<Choice>& list);
+        S32 choices(S32 x, S32 y, S32 w, S32 label_w, const std::string& label, const std::string& setting, const std::vector<Choice>& list,
+                    std::function<void()> picked = nullptr, bool enabled = true);              // picked: after a click
 
         // a scrolling region: draws nothing itself; returns the current offset. Set content to its full height.
         S32 scrollRegion(const std::string& key, const LLRect& r, S32 content);

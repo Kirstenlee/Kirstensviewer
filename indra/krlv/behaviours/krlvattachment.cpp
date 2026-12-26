@@ -145,8 +145,9 @@ namespace
     // See file header - each named point/part gets its own key, with a
     // separate "..._all" key for the no-option ("every point"/"every
     // layer") form.
-    std::string pointKey(const std::string& prefix, const std::string& name)
+    std::string pointKey(const std::string& prefix, std::string name)
     {
+        LLStringUtil::toLower(name);    // [S24] scripts send lower case, the avatar asks with "Chest"
         return name.empty() ? (prefix + "_all") : (prefix + ":" + name);
     }
 
@@ -196,8 +197,9 @@ namespace
 
 namespace
 {
-    bool checkPointLock(const std::string& prefix, const std::string& name)
+    bool checkPointLock(const std::string& prefix, std::string name)
     {
+        LLStringUtil::toLower(name);    // [S24] to match pointKey()
         if (gKRlv.isRestricted(prefix + "_all"))
         {
             return true;

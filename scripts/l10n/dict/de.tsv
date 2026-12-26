@@ -3586,3 +3586,4 @@ Hard edge		Harte Kante
 Apply		Anwenden
 Applied. Closing now keeps this look.		Angewendet. Dieses Aussehen bleibt jetzt beim Schließen erhalten.
 Changes show at once. Closing without Apply puts the old look back.		Änderungen sind sofort sichtbar. Schließen ohne Anwenden stellt das alte Aussehen wieder her.
+Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Klassisch verwendet die alten Fensterbilder, daher gelten die Einstellungen darunter nicht dafür. Ausgekoppelte Fenster sind immer eckig, ohne Schatten, Leuchten oder Unschärfe. Die Milchglas-Unschärfe braucht ein durchsichtiges Fenster.

@@ -192,7 +192,7 @@ void LLMetricPerformanceTesterBasic::preOutputTestResults(LLSD* sd)
 
 void LLMetricPerformanceTesterBasic::postOutputTestResults(LLSD* sd)
 {
-	LLTrace::BlockTimer::pushLog(*sd);
+	LLTrace::BlockTimer::pushLog(std::move(*sd)); // [S24] hand it over, keep no reference here
 }
 
 void LLMetricPerformanceTesterBasic::outputTestResults() 

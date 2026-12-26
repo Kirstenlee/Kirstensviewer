@@ -25,6 +25,9 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include <atomic>
+#include <charconv>
+#include <cmath>
 
 #include "llappviewer.h"
 
@@ -277,16 +280,6 @@ using namespace LL;
 #include "llcoproceduremanager.h"
 #include "llviewereventrecorder.h"
 
-// *FIX: These extern globals should be cleaned up.
-// The globals either represent state/config/resource-storage of either
-// this app, or another 'component' of the viewer. App globals should be
-// moved into the app class, where as the other globals should be
-// moved out of here.
-// If a global symbol reference seems valid, it will be included
-// via header files above.
-
-//----------------------------------------------------------------------------
-// llviewernetwork.h
 #include "llviewernetwork.h"
 // define a self-registering event API object
 #include "llappviewerlistener.h"
@@ -306,16 +299,37 @@ static int32_t gDiscordPartyCurrentSize;
 static int32_t gDiscordPartyMaxSize;
 #endif
 
+// +-------------------------------------------------------------------------+
+// | LLAPPVIEWER                                                             |
+// |   LLAppViewer: the viewer application object.                           |
+// |   Start-up, settings, the per-frame main loop, idle and network work,   |
+// |   crash markers, quit and shutdown.                                     |
+// |   Also wires the KRLV hooks to the viewer systems that krlv/ cannot     |
+// |   link.                                                                 |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   GAME CONTROL AND SETTINGS SUPPORT                                     |
+// |   CONSTRUCTION                                                          |
+// |   STARTUP                                                               |
+// |   MAIN LOOP                                                             |
+// |   CLEANUP                                                               |
+// |   THREAD POOLS                                                          |
+// |   KRLV ENVIRONMENT AND HOOKS                                            |
+// |   LOGGING AND CONFIGURATION                                             |
+// |   SYSTEM AND VIEWER INFO                                                |
+// |   CACHE FILES AND DIAGNOSTICS                                           |
+// |   CRASH MARKERS                                                         |
+// |   QUIT                                                                  |
+// |   CACHE SETUP                                                           |
+// |   DISCONNECT AND NAME CACHE                                             |
+// |   IDLE AND SHUTDOWN                                                     |
+// |   NETWORK AND DISCONNECT                                                |
+// |   FORCED ERRORS                                                         |
+// |   LOGIN, METRICS AND DISCORD                                            |
+// +-------------------------------------------------------------------------+
+
 static LLAppViewerListener sAppViewerListener(LLAppViewer::instance);
-
-////// Windows-specific includes to the bottom - nasty defines in these pollute the preprocessor
-//
-//----------------------------------------------------------------------------
-// viewer.cpp - these are only used in viewer, should be easily moved.
-
-
-////////////////////////////////////////////////////////////
-// All from the last globals push...
 
 F32 gSimLastTime; // Used in LLAppViewer::init and send_viewer_stats()
 F32 gSimFrames;
@@ -382,7 +396,6 @@ const std::string MARKER_FILE_NAME("KirstensS24.exec_marker");
 const std::string START_MARKER_FILE_NAME("KirstensS24.start_marker");
 const std::string ERROR_MARKER_FILE_NAME("KirstensS24.error_marker");
 const std::string LOGOUT_MARKER_FILE_NAME("KirstensS24.logout_marker");
-static std::string gLaunchFileOnQuit;
 
 // Used on Win32 for other apps to identify our window (eg, win_setup)
 // [S24] must match LLAppViewerWin32::sWindowClass: a link given to a new copy is passed to the window of this class
@@ -393,6 +406,17 @@ const char* const VIEWER_WINDOW_CLASSNAME = "Kirstens S24";
 // List of entries from strings.xml to always replace
 static std::set<std::string> default_trans_args;
 
+// [S24] log file names, defined once; the spelling differs between them and is kept for existing logs
+static const char* const VIEWER_LOG_NAME = "KirstensS24-LOG.log";
+static const char* const VIEWER_OLD_LOG_NAME = "KirstenS24-LOG.old";
+
+// +-------------------------------------------------------------------------+
+// | GAME CONTROL AND SETTINGS SUPPORT - input message, settings file blocks |
+// |   UI callbacks                                                          |
+// +-------------------------------------------------------------------------+
+
+// [LL] Send the game controller axes and buttons to the region.
+// Trailing zeros are not packed: the server reads anything missing as zero.
 void sendGameControlData()
 {
 	LLMessageSystem* msg = gMessageSystem;
@@ -405,10 +429,8 @@ void sendGameControlData()
 	msg->addU8Fast(_PREHASH_Packet, LLGameControl::getNextPacketNum());
 	msg->addU8Fast(_PREHASH_ActionMode, state.mActionMode);
 
-	// Non-modal canonical axes/buttons: pack every available value every message,
-	// whether or not it changed since the last one (no per-field diffing). Trailing
-	// zero axes are truncated and the Buttons block is skipped entirely when zero --
-	// the server assumes anything not packed is zero -- to save bytes.
+	// Pack every value each message, no diffing. Trailing zero axes and zero button blocks are
+	// skipped to save bytes: the server assumes anything not packed is zero.
 	size_t num_axes = state.mAxes.size();
 	while (num_axes > 0 && state.mAxes[num_axes - 1] == 0)
 	{
@@ -425,11 +447,8 @@ void sendGameControlData()
 		msg->addU32Fast(_PREHASH_Flags, state.mButtons);
 	}
 
-	// Modal semantic axes/buttons: same truncation policy, except the number of
-	// axes considered depends on ActionMode -- see message_template.msg's
-	// GameControlData doc and LLGameControl::numSemanticAxesForMode() -- since the
-	// server computes its own expected axis count from the mode and zeros anything
-	// not packed.
+	// Same truncation, but the semantic axis count depends on ActionMode: the server zeros
+	// anything not packed (see numSemanticAxesForMode()).
 	size_t num_mode_axes = LLGameControl::numSemanticAxesForMode((LLGameControl::AgentControlMode)state.mActionMode);
 	while (num_mode_axes > 0 && state.mSemanticAxes[num_mode_axes - 1] == 0)
 	{
@@ -450,6 +469,7 @@ void sendGameControlData()
 	gAgent.sendMessage();
 }
 
+// [LL] List the strings.xml entries that are always substituted.
 void init_default_trans_args()
 {
 	default_trans_args.insert("SECOND_LIFE"); // World
@@ -470,6 +490,7 @@ struct SettingsFile : public LLInitParam::Block<SettingsFile>
 		persistent;
 	Optional<std::string>	file_name_setting;
 
+	// [LL] Block for one file entry in settings_files.xml.
 	SettingsFile()
 		: name("name"),
 		file_name("file_name"),
@@ -485,6 +506,7 @@ struct SettingsGroup : public LLInitParam::Block<SettingsGroup>
 	Mandatory<S32>			path_index;
 	Multiple<SettingsFile>	files;
 
+	// [LL] Block for one location group of settings files.
 	SettingsGroup()
 		: name("name"),
 		path_index("path_index"),
@@ -496,6 +518,7 @@ struct SettingsFiles : public LLInitParam::Block<SettingsFiles>
 {
 	Multiple<SettingsGroup>	groups;
 
+	// [LL] Root block of settings_files.xml.
 	SettingsFiles()
 		: groups("group")
 	{}
@@ -511,6 +534,7 @@ static const F32 METRICS_INTERVAL_QA = 30.0;
 static F32 app_metrics_interval = METRICS_INTERVAL_DEFAULT;
 static bool app_metrics_qa_mode = false;
 
+// [LL] Set Away after AFKTimeout of inactivity, once the world has started.
 void idle_afk_check()
 {
 	// Don't check AFK status during startup states
@@ -524,10 +548,7 @@ void idle_afk_check()
 	static LLCachedControl<S32> afk_timeout(gSavedSettings, "AFKTimeout", 300);
 	S32 krlvEffectiveAfkTimeout = afk_timeout();
 
-	// KRLV_TOUCHPOINT: @allowidle=n - the user can't disable automatic
-	// idle-away by setting AFKTimeout to 0; substitute the spec's own
-	// stated 30-minute default for this one comparison instead. See
-	// krlv/README.md's Unofficial section.
+	// KRLV_TOUCHPOINT: @allowidle=n - AFKTimeout 0 cannot disable idle-away; use 30 minutes.
 	if (krlvEffectiveAfkTimeout == 0 && gKRlv.isRestricted("allowidle"))
 	{
 		krlvEffectiveAfkTimeout = 1800;
@@ -549,7 +570,7 @@ void idle_afk_check()
 	}
 }
 
-// A callback set in LLAppViewer::init()
+// [LL] Play a UI sound now.
 static void ui_audio_callback(const LLUUID& uuid)
 {
 	if (gAudiop)
@@ -559,7 +580,7 @@ static void ui_audio_callback(const LLUUID& uuid)
 	}
 }
 
-// A callback set in LLAppViewer::init()
+// [LL] Queue a UI sound for later.
 static void deferred_ui_audio_callback(const LLUUID& uuid)
 {
 	if (gAudiop)
@@ -569,6 +590,7 @@ static void deferred_ui_audio_callback(const LLUUID& uuid)
 	}
 }
 
+// [LL] Insert the avatar or group icon beside a URL in a text editor.
 bool	create_text_segment_icon_from_url_match(LLUrlMatch* match, LLTextBase* base)
 {
 	if (!match || match->getSkipProfileIcon() || !base || base->getPlainText())
@@ -609,51 +631,30 @@ bool	create_text_segment_icon_from_url_match(LLUrlMatch* match, LLTextBase* base
 	return true;
 }
 
-// Use these strictly for things that are constructed at startup,
-// or for things that are performance critical.  JC
+// [LL] Copy settings into static globals at startup.
+// Device and shader switches here must be set before the window and device are created.
 static void settings_to_globals()
 {
 	LLSurface::setTextureSize(gSavedSettings.getU32("RegionTextureSize"));
 
 	DXRender::sNsightDebugSupport = gSavedSettings.getBOOL("RenderNsightDebugSupport");
-	// S24: runtime toggle for the D3D11 debug/validation layer (was hardcoded
-	// on unconditionally) - see DXDevice.h's sDebugLayerEnabled comment. Must
-	// run before initWindow() (device creation) - settings_to_globals() is
-	// called well before that in LLAppViewer::init().
+	// Must be set before initWindow() creates the device.
 	DXDevice::sDebugLayerEnabled = gSavedSettings.getBOOL("S24DXDebugLayerEnabled");
-	// S24: DX-native shader bytecode disk cache master switch - see
-	// RenderDXShaderCacheEnabled's comment (settings.xml) and DXShader.h's
-	// sShaderCacheEnabled comment. Must run before DXPipeline::init(gPipeline)'s shader
-	// compilation, same timing requirement as sDebugLayerEnabled above.
+	// Must be set before DXPipeline::init() compiles shaders.
 	DXShader::sShaderCacheEnabled = gSavedSettings.getBOOL("RenderDXShaderCacheEnabled");
 	DXShader::sAuditEnabled = gSavedSettings.getBOOL("DXShaderAudit");
 	DXSampler::setMaxAnisotropy(gSavedSettings.getS32("RenderAnisotropicLevel"));
-	// S24: AMD AGS device-creation extension params - read by DXDevice.cpp's
-	// own-device-creation branch and llwindowwin32.cpp's
-	// selectHighPerformanceAdapter(), same "before device creation" timing
-	// requirement as sDebugLayerEnabled above (these fill in
-	// AGSDX11ExtensionParams at the agsDriverExtensionsDX11_CreateDevice
-	// call sites). RenderAgsBreadcrumbMarkers is a troubleshooting-only
-	// toggle, default off; RenderAgsAsyncShaderCompile is a real benefit,
-	// default on.
+	// AGS extension params, read at device creation, so set before it.
 	DXDevice::sAgsAsyncShaderCompileEnabled = gSavedSettings.getBOOL("RenderAgsAsyncShaderCompile");
 	DXDevice::sAgsBreadcrumbMarkerCount = gSavedSettings.getBOOL("RenderAgsBreadcrumbMarkers") ? 64 : 0;
-	// S24: Depth Bounds Test for the local-light pass (DXPipeline::
-	// renderDeferredLighting(), newview/dxpipeline.cpp) - read per-frame
-	// there, no device-creation timing requirement, but kept alongside the
-	// other AGS/NVAPI feature flags for discoverability.
+	// Read per frame by the local-light pass.
 	DXDevice::sDepthBoundsTestEnabled = gSavedSettings.getBOOL("RenderDepthBoundsTest");
-	// S24: DXImage::sCompressTextures (GL-era driver-hint compression) is
-	// gone - RenderCompressTextures now drives the real BC7 pipeline instead
-	// (DXBC7UploadManager::requestUpgrade() reads it directly from
-	// gSavedSettings rather than caching it here).
-	// S24: DXImage::scheduleAsyncBuild()'s DXPool-offload master switch -
-	// dxrender can't read gSavedSettings directly, same pattern as
-	// DXDevice::sDebugLayerEnabled above. No device-creation timing
-	// requirement (read per schedule call, not at init), but kept here
-	// alongside the other DX_RENDER feature flags for discoverability.
+	// dxrender cannot read gSavedSettings, so the switch is pushed to it.
 	DXImage::sAsyncRepackEnabled = gSavedSettings.getBOOL("RenderDXAsyncTextureRepack");
-	// S24: GPU JPEG 2000 decode (kvj2kgpu.cpp); live-switchable, falls back to the CPU decoder on any problem.
+	// [S24] both flags are read on every use, so follow later changes too
+	gSavedSettings.getControl("RenderDepthBoundsTest")->getCommitSignal()->connect([](LLControlVariable*, const LLSD& value, const LLSD&) { DXDevice::sDepthBoundsTestEnabled = value.asBoolean(); });
+	gSavedSettings.getControl("RenderDXAsyncTextureRepack")->getCommitSignal()->connect([](LLControlVariable*, const LLSD& value, const LLSD&) { DXImage::sAsyncRepackEnabled = value.asBoolean(); });
+	// GPU J2K decode; live-switchable, falls back to the CPU decoder.
 	kvJ2KGpuApplySettings();
 	for (const char* key : { "KVGpuJ2KDecode", "KVGpuJ2KMinSize", "KVGpuJ2KInFlight" })
 	{
@@ -682,6 +683,7 @@ static void settings_to_globals()
 	LLWorldMapView::setScaleSetting(gSavedSettings.getF32("MapScale"));
 }
 
+// [LL] Apply settings that depend on system configuration.
 static void settings_modify()
 {
 	DXPipeline::sRenderTransparentWater = gSavedSettings.getBOOL("RenderTransparentWater");
@@ -690,17 +692,23 @@ static void settings_modify()
 	LLVOSurfacePatch::sLODFactor *= LLVOSurfacePatch::sLODFactor;  // square lod factor to get exponential range of [1,4]
 }
 
+// +-------------------------------------------------------------------------+
+// | CONSTRUCTION - SLURL stubs, DXVK flag, instance setup                   |
+// +-------------------------------------------------------------------------+
+
 class LLFastTimerLogThread : public LLThread
 {
 public:
 	std::string mFile;
 
+	// [LL] Open the fast timer log thread for the given test name.
 	LLFastTimerLogThread(std::string& test_name) : LLThread("fast timer log")
 	{
 		std::string file_name = test_name + std::string(".slp");
 		mFile = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, file_name);
 	}
 
+	// [LL] Append timer data to the log every 32 ms until the app quits.
 	void run()
 	{
 		llofstream os(mFile.c_str());
@@ -712,26 +720,19 @@ public:
 			ms_sleep(32);
 		}
 
+		LLTrace::BlockTimer::writeLog(os); // [S24] whatever arrived since the last pass
 		os.close();
 	}
 };
 
-//virtual
-bool LLAppViewer::initSLURLHandler()
-{
-	// does nothing unless subclassed
-	return false;
-}
-
-//virtual
+// [LL] Base handler: hands no URL to another instance.
 bool LLAppViewer::sendURLToOtherInstance(const std::string& url)
 {
 	// does nothing unless subclassed
 	return false;
 }
 
-// [S24] DXVK start-up handshake: "dxvk_starting" exists from just before window/device creation until
-// frames have been presented. Finding it at launch means that start failed, crashed or hung.
+// [S24] Path of a DXVK flag file beside the executable.
 static std::string dxvk_file(const char* name)
 {
 	return gDirUtilp->add(gDirUtilp->add(gDirUtilp->getExecutableDir(), "dxvk"), name);
@@ -750,11 +751,8 @@ LLImageDecodeThread* LLAppViewer::sImageDecodeThread = NULL;
 LLTextureFetch* LLAppViewer::sTextureFetch = NULL;
 LLPurgeDiskCacheThread* LLAppViewer::sPurgeDiskCacheThread = NULL;
 
-std::string getRuntime()
-{
-	return llformat("%.4f", (F32)LLTimer::getElapsedSeconds().value());
-}
-
+// [LL] Set up data dirs, then process crash markers: nothing may write to the logs before that.
+// Also reverts DXVK after a failed start, which must happen before the first D3D11/DXGI call.
 LLAppViewer::LLAppViewer()
 	: mMarkerFile(),
 	mLogoutMarkerFile(),
@@ -795,9 +793,7 @@ LLAppViewer::LLAppViewer()
 	gDirUtilp->initAppDirs("Kirstens S24");
 	//
 	// IMPORTANT! Do NOT put anything that will write
-	// into the log files during normal startup until AFTER
-	// we run the "program crashed last time" error handler below.
-	//
+	// Initialise dirs before anything touches files.
 	sInstance = this;
 
 	gLoggedInTime.stop();
@@ -815,11 +811,9 @@ LLAppViewer::LLAppViewer()
 	}
 
 	LLLoginInstance::instance().setPlatformInfo(gPlatform, LLOSInfo::instance().getOSVersionString(), LLOSInfo::instance().getOSStringSimple());
-
-	// Under some circumstances we want to read the static_debug_info.log file
-
 }
 
+// [LL] Remove the marker files: reaching here means the app did not hang.
 LLAppViewer::~LLAppViewer()
 {
 	delete mSettingsLocationList;
@@ -830,6 +824,11 @@ LLAppViewer::~LLAppViewer()
 
 class LLUITranslationBridge : public LLTranslationBridge
 {
+// +-------------------------------------------------------------------------+
+// | STARTUP - init and heap size                                            |
+// +-------------------------------------------------------------------------+
+
+// [LL] Translate a string for llui.
 public:
 	virtual std::string getString(const std::string& xml_desc)
 	{
@@ -839,10 +838,11 @@ public:
 
 static std::shared_future<std::string>& driverVersionFuture();
 
+// [LL] Bring up configuration, threads, UI, cache, window and input in dependency order.
+// Returns false to quit at once.
 bool LLAppViewer::init()
 {
 	setupErrorHandling(mSecondInstance);
-
 
 	// initialize the LLSettingsType translation bridge.
 	LLTranslationBridge::ptr_t trans = std::make_shared<LLUITranslationBridge>();
@@ -855,25 +855,24 @@ bool LLAppViewer::init()
 	// this allows simple skinned file lookups to work
 	gDirUtilp->setSkinFolder("default", "en");
 
-	//  initLoggingAndGetLastDuration();
-		//
-		//
-		// OK to write stuff to logs now, we've now crash reported if necessary
-		//
 	init_default_trans_args();
 
 	// inits from settings.xml and from strings.xml
 	if (!initConfiguration())
 	{
 		LL_WARNS("InitInfo") << "initConfiguration() failed." << LL_ENDL;
+		removeMarkerFiles(); // [S24] a deliberate exit, not a crash
 		// quit immediately
 		return false;
 	}
 
-	LL_INFOS("InitInfo") << "Configuration initialized." << LL_ENDL;
-
 	//set the max heap size.
 	initMaxHeapSize();
+	// [S24] the cap includes the RAM cache budget, which can change live
+	for (const char* key : { "MaxHeapSize64", "KVRAMCacheEnabled", "KVRAMCacheRAMBudgetMB" })
+	{
+		gSavedSettings.getControl(key)->getCommitSignal()->connect([](LLControlVariable*, const LLSD&, const LLSD&) { LLAppViewer::instance()->initMaxHeapSize(); });
+	}
 	LLCoros::instance().setStackSize(gSavedSettings.getS32("CoroutineStackSize"));
 
 	// Although initLoggingAndGetLastDuration() is the right place to mess with
@@ -892,8 +891,6 @@ bool LLAppViewer::init()
 	// before consumers (LLTextureFetch).
 	mAppCoreHttp.init();
 
-	LL_INFOS("InitInfo") << "LLCore::Http initialized." << LL_ENDL;
-
 	LLMachineID::init();
 
 	if (gSavedSettings.getBOOL("QAModeMetrics"))
@@ -904,10 +901,8 @@ bool LLAppViewer::init()
 	LLViewerAssetStatsFF::init();
 
 	initThreads();
-	LL_INFOS("InitInfo") << "Threads initialized." << LL_ENDL;
 
-	// Initialize settings early so that the defaults for ignorable dialogs are
-	// picked up and then correctly re-saved after launching the updater (STORM-1268).
+	// Set up early so ignorable dialog defaults are picked up and re-saved (STORM-1268).
 	LLUI::settings_map_t settings_map;
 	settings_map["config"] = &gSavedSettings;
 	settings_map["ignores"] = &gWarningSettings;
@@ -932,8 +927,6 @@ bool LLAppViewer::init()
 		}
 	}
 
-	LL_INFOS("InitInfo") << "UI initialized." << LL_ENDL;
-
 	// NOW LLUI::getLanguage() should work. gDirUtilp must know the language
 	// for this session ASAP so all the file-loading commands that follow,
 	// that use findSkinnedFilenames(), will include the localized files.
@@ -948,21 +941,6 @@ bool LLAppViewer::init()
 
 	// Setup notifications after LLUI::initClass() has been called.
 	LLNotifications::instance();
-	LL_INFOS("InitInfo") << "Notifications initialized." << LL_ENDL;
-
-	/////////////////////////////////////////////////
-	//
-	// Various introspection concerning the libs we're using - particularly
-	// the libs involved in getting to a full login screen.
-	//
-	LL_INFOS("InitInfo") << "J2C Engine is: " << LLImageJ2C::getEngineInfo() << LL_ENDL;
-	LL_INFOS("InitInfo") << "libcurl version is: " << LLCore::LLHttp::getCURLVersion() << LL_ENDL;
-
-	/////////////////////////////////////////////////
-	// OS-specific login dialogs
-	/////////////////////////////////////////////////
-
-	//test_cached_control();
 
 	// track number of times that app has run
 	mNumSessions = gSavedSettings.getS32("NumSessions");
@@ -981,8 +959,6 @@ bool LLAppViewer::init()
 	// Let code in llui access the viewer help floater
 	LLUI::getInstance()->mHelpImpl = LLViewerHelp::getInstance();
 
-	LL_INFOS("InitInfo") << "UI initialization is done." << LL_ENDL;
-
 	// Load translations for tooltips
 	LLFloater::initClass();
 	LLUrlFloaterDispatchHandler::registerInDispatcher();
@@ -993,11 +969,7 @@ bool LLAppViewer::init()
 
 	LLViewerFloaterReg::registerFloaters();
 
-	/////////////////////////////////////////////////
-	//
 	// Load settings files
-	//
-	//
 	LLGroupMgr::parseRoleActions("role_actions.xml");
 
 	LLAgent::parseTeleportMessages("teleport_strings.xml");
@@ -1018,9 +990,6 @@ bool LLAppViewer::init()
 	// Find partition serial number (Windows) or hardware serial (Mac)
 	mSerialNumber = generateSerialNumber();
 
-	// do any necessary set-up for accepting incoming SLURLs from apps
-	initSLURLHandler();
-
 	if (!initHardwareTest())
 	{
 		// Early out from user choice.
@@ -1028,7 +997,6 @@ bool LLAppViewer::init()
 		// quit immediately
 		return false;
 	}
-	LL_INFOS("InitInfo") << "Hardware test initialization done." << LL_ENDL;
 
 	if (!initCache())
 	{
@@ -1038,13 +1006,10 @@ bool LLAppViewer::init()
 		// quit immediately
 		return false;
 	}
-	LL_INFOS("InitInfo") << "Cache initialization is done." << LL_ENDL;
 
-	// S24: warm KVRAMCache from its own dedicated on-disk snapshot (written by
-	// KVRAMCache::finishShutdownFlush() at last logoff) before the window
-	// opens - no-ops immediately if KVRAMCacheEnabled is false or no snapshot
-	// exists yet.
-	if (gSavedSettings.getBOOL("KVRAMCacheEnabled") && KVRAMCache::instanceExists())
+	// Warm the RAM cache from the last session's snapshot before the window opens.
+	// [S24] the snapshot file is shared: only the first instance reads or writes it
+	if (!mSecondInstance && gSavedSettings.getBOOL("KVRAMCacheEnabled") && KVRAMCache::instanceExists())
 	{
 		KVRAMCache::getInstance()->loadFromDiskSnapshot();
 	}
@@ -1082,15 +1047,13 @@ bool LLAppViewer::init()
 	// Initialize the window
 	//
 	initWindow();
-	LL_INFOS("InitInfo") << "Window is initialized." << LL_ENDL;
 
 	// writeSystemInfo can be called after window is initialized (gViewerWindow non-null)
 	writeSystemInfo();
 
 	// initWindow also initializes the Feature List, so now we can initialize this global.
-	// S24: featuretable.txt hardcodes RenderCubeMap=1, so isFeatureAvailable() alone would
-	// ignore the KVTweaks checkbox; AND it with the saved setting so the user's choice counts.
-	// Set once at startup as a plain static bool, not an LLCachedControl, so it's not live-refreshed.
+	// featuretable.txt hardcodes RenderCubeMap=1, so also honour the saved setting.
+	// Read once at startup; not live.
 	DXCubeMap::sUseCubeMaps = gSavedSettings.getBOOL("RenderCubeMap") && LLFeatureManager::getInstance()->isFeatureAvailable("RenderCubeMap");
 
 	// call all self-registered classes
@@ -1177,9 +1140,6 @@ bool LLAppViewer::init()
 		}
 	}
 
-	// S24: old-graphics-card check disabled - avoids false positives scaring
-	// users about unsupported hardware.
-
 	// save the graphics card
 	gDebugInfo["GraphicsCard"] = LLFeatureManager::getInstance()->getGPUString();
 
@@ -1242,7 +1202,8 @@ bool LLAppViewer::init()
 	//EXT-7013 - On windows for some locale (Japanese) standard
 	//datetime formatting functions didn't support some parameters such as "weekday".
 	//Names for days and months localized in xml are also useful for Polish locale(STORM-107).
-	std::string language = gSavedSettings.getString("Language");
+	// [S24] the resolved language, so "default" counts too
+	std::string language = LLUI::getLanguage();
 	if (language == "ja" || language == "pl")
 	{
 		LLStringOps::setupWeekDaysNames(LLTrans::getString("dateTimeWeekdaysNames"));
@@ -1257,14 +1218,12 @@ bool LLAppViewer::init()
 
 	LLAgentLanguage::init();
 
-	/// Tell the Coprocedure manager how to discover and store the pool sizes
-	// what I wanted
+	// Tell the coprocedure manager how to find and store pool sizes.
 	LLCoprocedureManager::getInstance()->setPropertyMethods(
 		std::bind(&LLControlGroup::getU32, std::ref(gSavedSettings), std::placeholders::_1),
 		std::bind(&LLControlGroup::declareU32, std::ref(gSavedSettings), std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, LLControlVariable::PERSIST_ALWAYS));
 
-	// TODO: consider moving proxy initialization here or LLCopocedureManager after proxy initialization, may be implement
-	// some other protection to make sure we don't use network before initializng proxy
+	// TODO: ensure the network is not used before the proxy is initialised.
 
 	// Create IO Pump to use for HTTP Requests.
 	gServicePump = new LLPumpIO(gAPRPoolp);
@@ -1275,8 +1234,7 @@ bool LLAppViewer::init()
 
 	joystick = LLViewerJoystick::getInstance();
 	joystick->setNeedsReset(true);
-	/*----------------------------------------------------------------------*/
-	// Load User's bindings
+	// Load the user's key bindings
 	loadKeyBindings();
 
 	//LLSimpleton creations
@@ -1300,43 +1258,24 @@ bool LLAppViewer::init()
 	return true;
 }
 
+// [LL] Set the heap limit, adding the RAM cache budget plus overhead and capping at 90% of system RAM.
 void LLAppViewer::initMaxHeapSize()
 {
-	//set the max heap size.
-	//here is some info regarding to the max heap size:
-	//------------------------------------------------------------------------------------------
-	// OS       | setting | SL address bits | max manageable memory space | max heap size
-	// Win 32   | default | 32-bit          | 2GB                         | < 1.7GB
-	// Win 32   | /3G     | 32-bit          | 3GB                         | < 1.7GB or 2.7GB
-	//64-bit OS |default  | 32-bit          | 4GB                         | < 3.7GB
-	//64-bit OS |default  | 64-bit          | N/A (> 4GB)                 | N/A (> 4GB)
-	//------------------------------------------------------------------------------------------
 	F32Gigabytes max_heap_size_gb = (F32Gigabytes)gSavedSettings.getF32("MaxHeapSize64");
 
-	// S24: RAM cache allocates directly from the heap, so its size must be
-	// accounted for here to avoid OOM when the user sets a large cache size.
+	// The RAM cache allocates from the heap, so allow for its size.
 	if (gSavedSettings.getBOOL("KVRAMCacheEnabled"))
 	{
-		U32 ram_cache_mb = gSavedSettings.getU32("KVRAMCacheRAMBudgetMB");
+		// [S24] the same limits KVRAMCache applies
+		U32 ram_cache_mb = llclamp(gSavedSettings.getU32("KVRAMCacheRAMBudgetMB"), 256U, 4096U);
 
-		// Overhead calculation:
-		// - malloc fragmentation: ~20% of cache size
-		// - CacheEntry metadata: ~100MB for large caches
-		// - Hash map overhead: ~50MB
-		// - Temporary decode buffers: ~200MB
-		// Conservative estimate: 25% overhead
+		// Allow 25% for fragmentation, metadata and decode buffers.
 		F32 overhead_factor = 1.25f;
 		F32Gigabytes ram_cache_gb = (F32Gigabytes)(ram_cache_mb / 1024.0f);
 		F32Gigabytes adjusted_cache_size = ram_cache_gb * overhead_factor;
 
 		// Add cache + overhead to base heap size
 		max_heap_size_gb += adjusted_cache_size;
-
-		LL_INFOS("Memory") << "KVRAM Cache enabled, adjusting max heap size:" << LL_ENDL;
-		LL_INFOS("Memory") << "  Base heap size: " << gSavedSettings.getF32("MaxHeapSize64") << " GB" << LL_ENDL;
-		LL_INFOS("Memory") << "  RAM cache size: " << ram_cache_gb << " GB" << LL_ENDL;
-		LL_INFOS("Memory") << "  Estimated overhead: " << (adjusted_cache_size - ram_cache_gb) << " GB" << LL_ENDL;
-		LL_INFOS("Memory") << "  Adjusted heap size: " << max_heap_size_gb << " GB" << LL_ENDL;
 
 		// Sanity check: don't exceed 90% of system RAM
 		U32Kilobytes system_ram_kb = gSysMemory.getPhysicalMemoryKB();
@@ -1358,6 +1297,11 @@ void LLAppViewer::initMaxHeapSize()
 // externally visible timers
 LLTrace::BlockTimerStatHandle FTM_FRAME("Frame");
 
+// +-------------------------------------------------------------------------+
+// | MAIN LOOP - frame, texture threads, file IO                             |
+// +-------------------------------------------------------------------------+
+
+// [LL] Run one doFrame, containing LLContinueError (and bad_alloc when simulating a leak).
 bool LLAppViewer::frame()
 {
 	bool ret = false;
@@ -1402,7 +1346,8 @@ bool LLAppViewer::frame()
 	return ret;
 }
 
-
+// [LL] One main loop pass: input, coroutines, idle, render, throttling and background work.
+// Returns true when the app should exit.
 bool LLAppViewer::doFrame()
 {
 #ifdef LL_DISCORD
@@ -1412,7 +1357,6 @@ bool LLAppViewer::doFrame()
 #endif
 
 	LL_RECORD_BLOCK_TIME(FTM_FRAME);
-
 
 	if (!LLWorld::instanceExists())
 	{
@@ -1424,7 +1368,6 @@ bool LLAppViewer::doFrame()
 
 	// --- Per-frame stats / trace housekeeping ---
 	{
-
 		if (LLFloaterReg::instanceVisible("block_timers"))
 		{
 			LLTrace::BlockTimer::processTimes();
@@ -1441,7 +1384,6 @@ bool LLAppViewer::doFrame()
 
 	// --- Input / events / coroutines ---
 	{
-
 		// S24 : scheduling toggles from the KV Tweaks Scheduling card, applied live
 		{
 			static LLCachedControl<bool> mmcss_boost(gSavedSettings, "RenderMMCSSHighPriority", true);
@@ -1455,9 +1397,8 @@ bool LLAppViewer::doFrame()
 			gDXSwapChain.setMaxFrameLatency(low_latency ? 1 : 2);
 		}
 
-		// S24 : wait for a free present-queue slot before sampling input, so the frame is built against the freshest
-		// input and the render-ahead stays at two frames. Never while hidden/minimised/unfocused, where no
-		// frames are being presented at the display rate.
+		// Wait for a present-queue slot before sampling input. Never while hidden, minimised or
+		// unfocused, when frames are not presented at the display rate.
 		static LLCachedControl<bool> waitable_swap_chain(gSavedSettings, "RenderWaitableSwapChain"); // [S24]
 		if (gViewerWindow
 			&& waitable_swap_chain
@@ -1589,15 +1530,8 @@ bool LLAppViewer::doFrame()
 				ms_sleep(non_interactive_ms_sleep_time);
 			}
 
-			// S24: skip this whole throttle while a floater is popped out
-			// (LLFloaterPopoutManager, newview/llfloaterpopout.cpp) - it's
-			// a real, independent desktop window the user may still be
-			// actively using even while the main window is minimized/
-			// backgrounded, and this sleep blocks the ENTIRE main thread,
-			// including idle()'s own input dispatch and renderPoppedOut()
-			// for it - confirmed live as popped-out windows getting
-			// dragged down to the main window's own background framerate
-			// while it's minimized to the taskbar.
+			// No background throttle while a floater is popped out: this sleep blocks the whole main
+			// thread, including the popped-out window.
 			if (!LLApp::isExiting()
 				&& !LLFloaterPopoutManager::isPoppedOut()
 				&& ((gViewerWindow && !gViewerWindow->getWindow()->getVisible())
@@ -1650,7 +1584,6 @@ bool LLAppViewer::doFrame()
 			{
 				LLLFSThread::sLocal->pause();
 			}
-
 		}
 	}
 
@@ -1676,6 +1609,7 @@ bool LLAppViewer::doFrame()
 	return !LLApp::isRunning();
 }
 
+// [LL] Pump the texture cache, image decode and texture fetch threads; returns pending work.
 S32 LLAppViewer::updateTextureThreads(F32 max_time)
 {
 	size_t work_pending = 0;
@@ -1691,6 +1625,7 @@ S32 LLAppViewer::updateTextureThreads(F32 max_time)
 	return static_cast<S32>(work_pending);
 }
 
+// [LL] Block until the local file thread has no pending IO.
 void LLAppViewer::flushLFSIO()
 {
 	S32 pending = LLLFSThread::updateClass(0);
@@ -1709,6 +1644,12 @@ void LLAppViewer::flushLFSIO()
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | CLEANUP - ordered teardown                                              |
+// +-------------------------------------------------------------------------+
+
+// [LL] Tear everything down in order, then terminate the process; TerminateSelf() runs no destructors.
+// Popped-out floater threads must be shut down first, or a joinable std::thread calls std::terminate().
 bool LLAppViewer::cleanup()
 {
 	// Must run before anything else here, and definitely before process
@@ -1734,7 +1675,6 @@ bool LLAppViewer::cleanup()
 
 	if (KVRAMCache::instanceExists())
 	{
-		LL_INFOS("AppCache") << "Shutting down KVRAM Cache" << LL_ENDL;
 		KVRAMCache::getInstance()->shutdown();
 	}
 
@@ -1748,8 +1688,6 @@ bool LLAppViewer::cleanup()
 	disconnectViewer();
 	LLViewerCamera::deleteSingleton();
 
-	LL_INFOS() << "Viewer disconnected" << LL_ENDL;
-
 	if (gKeyboard)
 	{
 		gKeyboard->resetKeys();
@@ -1761,8 +1699,6 @@ bool LLAppViewer::cleanup()
 
 	LLError::logToFixedBuffer(NULL); // stop the fixed buffer recorder
 
-	LL_INFOS() << "Cleaning Up" << LL_ENDL;
-
 	// shut down mesh streamer
 	gMeshRepo.shutdown();
 
@@ -1773,7 +1709,6 @@ bool LLAppViewer::cleanup()
 		LLHUDObject::updateAll();
 		LLHUDManager::getInstance()->cleanupEffects();
 		LLHUDObject::cleanupHUDObjects();
-		LL_INFOS() << "HUD Objects cleaned up" << LL_ENDL;
 	}
 
 	LLKeyframeDataCache::clear();
@@ -1797,12 +1732,8 @@ bool LLAppViewer::cleanup()
 
 	LLCalc::cleanUp();
 
-	LL_INFOS() << "Global stuff deleted" << LL_ENDL;
-
 	if (gAudiop)
 	{
-		LL_INFOS() << "Shutting down audio" << LL_ENDL;
-
 		// be sure to stop the internet stream cleanly BEFORE destroying the interface to stop it.
 		gAudiop->stopInternetStream();
 		// shut down the streaming audio sub-subsystem first, in case it relies on not outliving the general audio subsystem.
@@ -1817,14 +1748,11 @@ bool LLAppViewer::cleanup()
 		gAudiop = NULL;
 	}
 
-	// Note: this is where LLFeatureManager::getInstance()-> used to be deleted.
-
 	// Patch up settings for next time
 	// Must do this before we delete the viewer window,
 	// such that we can suck rectangle information out of
 	// it.
 	cleanupSavedSettings();
-	LL_INFOS() << "Settings patched up" << LL_ENDL;
 
 	// delete some of the files left around in the cache.
 	removeCacheFiles("*.wav");
@@ -1835,10 +1763,6 @@ bool LLAppViewer::cleanup()
 	removeCacheFiles("*.bodypart");
 	removeCacheFiles("*.clothing");
 
-	LL_INFOS() << "Cache files removed" << LL_ENDL;
-
-	LL_INFOS() << "Shutting down Views" << LL_ENDL;
-
 	// Destroy the UI
 	if (gViewerWindow)
 		gViewerWindow->shutdownViews();
@@ -1846,20 +1770,13 @@ bool LLAppViewer::cleanup()
 	// Model previews release their decomposition handles while the UI is destroyed.
 	gMeshRepo.shutdownDecomposition();
 
-	LL_INFOS() << "Cleaning up Inventory" << LL_ENDL;
-
 	// Cleanup Inventory after the UI since it will delete any remaining observers
 	// (Deleted observers should have already removed themselves)
 	gInventory.cleanupInventory();
 
-
-	LL_INFOS() << "Cleaning up Selections" << LL_ENDL;
-
-	// Clean up selection managers after UI is destroyed, as UI may be observing them.
-	// Clean up before GL is shut down because we might be holding on to objects with texture references
+	// Clean up selection managers after the UI, which may observe them, and before the device
+	// shuts down, as they may hold texture references.
 	LLSelectMgr::cleanupGlobals();
-
-	LL_INFOS() << "Cleaning up Objects" << LL_ENDL;
 
 	LLViewerObject::cleanupVOClasses();
 
@@ -1874,14 +1791,10 @@ bool LLAppViewer::cleanup()
 	}
 	LLPrimitive::cleanupVolumeManager();
 
-	LL_INFOS() << "Additional Cleanup..." << LL_ENDL;
-
 	LLViewerParcelMgr::cleanupGlobals();
 
 	SUBSYSTEM_CLEANUP(LLWorldMapView);
 	SUBSYSTEM_CLEANUP(LLFolderViewItem);
-
-	LL_INFOS() << "Saving Data" << LL_ENDL;
 
 	// Store the time of our current logoff
 	gSavedPerAccountSettings.setU32("LastLogoff", (U32)time_corrected());
@@ -1900,21 +1813,11 @@ bool LLAppViewer::cleanup()
 
 	// PerAccountSettingsFile should be empty if no user has been logged on.
 	// *FIX:Mani This should get really saved in a "logoff" mode.
-	if (gSavedSettings.getString("PerAccountSettingsFile").empty())
-	{
-		LL_INFOS() << "Not saving per-account settings; don't know the account name yet." << LL_ENDL;
-	}
-	// Only save per account settings if the previous login succeeded, otherwise
-	// we might end up with a cleared out settings file in case a previous login
-	// failed after loading per account settings.
-	else if (!mSavePerAccountSettings)
-	{
-		LL_INFOS() << "Not saving per-account settings; last login was not successful." << LL_ENDL;
-	}
-	else
+	// [S24] only once an account is known and its login succeeded, or a failed login
+	// could save a cleared settings file
+	if (!gSavedSettings.getString("PerAccountSettingsFile").empty() && mSavePerAccountSettings)
 	{
 		gSavedPerAccountSettings.saveToFile(gSavedSettings.getString("PerAccountSettingsFile"), true);
-		LL_INFOS() << "Saved settings" << LL_ENDL;
 
 		if (LLViewerParcelAskPlay::instanceExists())
 		{
@@ -1944,7 +1847,6 @@ bool LLAppViewer::cleanup()
 
 	if (mPurgeCacheOnExit)
 	{
-		LL_INFOS() << "Purging all cache files on exit" << LL_ENDL;
 		removeCacheFiles("*.*");
 	}
 
@@ -1956,8 +1858,6 @@ bool LLAppViewer::cleanup()
 
 	// Stop the plugin read thread if it's running.
 	LLPluginProcessParent::setUseReadThread(false);
-
-	LL_INFOS() << "Shutting down Threads" << LL_ENDL;
 
 	// Let threads finish
 	LLTimer idleTimer;
@@ -1980,6 +1880,7 @@ bool LLAppViewer::cleanup()
 			LL_WARNS() << "Quitting with pending background tasks." << LL_ENDL;
 			break;
 		}
+		ms_sleep(1); // [S24] do not spin a core while the workers finish
 	}
 
 	if (mPurgeUserDataOnExit)
@@ -2009,8 +1910,6 @@ bool LLAppViewer::cleanup()
 	sTextureFetch->shutDownTextureCacheThread();
 	LLLFSThread::sLocal->shutdown();
 
-	LL_INFOS() << "Shutting down OpenGL" << LL_ENDL;
-
 	// Shut down OpenGL
 	if (gViewerWindow)
 	{
@@ -2021,12 +1920,9 @@ bool LLAppViewer::cleanup()
 		// Therefore must do this before destroying the message system.
 		delete gViewerWindow;
 		gViewerWindow = NULL;
-		LL_INFOS() << "ViewerWindow deleted" << LL_ENDL;
 	}
 
-	// S24: Ares console already up for a user quit; no LLSplashScreen during shutdown.
-
-	LL_INFOS() << "Cleaning up Keyboard & Joystick" << LL_ENDL;
+	// The Ares console is already up for a user quit; no splash screen during shutdown.
 
 	// viewer UI relies on keyboard so keep it aound until viewer UI isa gone
 	delete gKeyboard;
@@ -2040,7 +1936,6 @@ bool LLAppViewer::cleanup()
 
 	LLGameControl::terminate();
 
-	LL_INFOS() << "Shutting down message system" << LL_ENDL;
 	end_messaging_system();
 
 	// Non-LLCurl libcurl library
@@ -2075,8 +1970,6 @@ bool LLAppViewer::cleanup()
 
 	if (LLFastTimerView::sAnalyzePerformance)
 	{
-		LL_INFOS() << "Analyzing performance" << LL_ENDL;
-
 		std::string baseline_name = LLTrace::BlockTimer::sLogName + "_baseline.slp";
 		std::string current_name = LLTrace::BlockTimer::sLogName + ".slp";
 		std::string report_name = LLTrace::BlockTimer::sLogName + "_report.csv";
@@ -2089,8 +1982,6 @@ bool LLAppViewer::cleanup()
 
 	SUBSYSTEM_CLEANUP(LLMetricPerformanceTesterBasic);
 
-	LL_INFOS() << "Cleaning up Media and Textures" << LL_ENDL;
-
 	//Note:
 	//SUBSYSTEM_CLEANUP(LLViewerMedia) has to be put before gTextureList.shutdown()
 	//because some new image might be generated during cleaning up media. --bao
@@ -2100,13 +1991,9 @@ bool LLAppViewer::cleanup()
 	SUBSYSTEM_CLEANUP(LLImage);
 	SUBSYSTEM_CLEANUP(LLLFSThread);
 
-	LL_INFOS() << "Misc Cleanup" << LL_ENDL;
-
 	// [S24] set only by a confirmed factory reset quit
 	bool doFactoryReset = mFactoryResetArmed;
-	// S24: shader purge flag also read BEFORE settings cleanup - the control table is
-	// wiped a few lines down (gSavedSettings.cleanup()), and a control constructed after
-	// that point always gets its default value, never the user's actual setting.
+	// Read before gSavedSettings.cleanup(): controls made afterwards only return defaults.
 	static LLCachedControl<bool> purge_shader_cache(gSavedSettings, "RenderPurgeShaderCacheOnExit", false);
 	bool doPurgeShaderCache = purge_shader_cache;
 	if (doFactoryReset)
@@ -2124,32 +2011,13 @@ bool LLAppViewer::cleanup()
 
 	if (doPurgeShaderCache)
 	{
-		LL_INFOS("ShaderCache") << "S24: Purging shader cache on exit (RenderPurgeShaderCacheOnExit enabled)" << LL_ENDL;
 		LLViewerShaderMgr::purgeShaderCache();
 	}
 
-	// If we're exiting to launch an URL, do that here so the screen
-	// is at the right resolution before we launch IE.
-	if (!gLaunchFileOnQuit.empty())
-	{
-		LL_INFOS() << "Launch file on quit." << LL_ENDL;
-#if LL_WINDOWS
-		// Indicate an application is starting.
-		SetCursor(LoadCursor(NULL, IDC_WAIT));
-#endif
-
-		// HACK: Attempt to wait until the screen res. switch is complete.
-		ms_sleep(1000);
-
-		LLWeb::loadURLExternal(gLaunchFileOnQuit, false);
-		LL_INFOS() << "File launched." << LL_ENDL;
-	}
 	// make sure nothing uses applyProxySettings by this point.
-	LL_INFOS() << "Cleaning up LLProxy." << LL_ENDL;
 	SUBSYSTEM_CLEANUP(LLProxy);
 
-	// S24: pass the factory-reset flag captured earlier, before
-	// gSavedSettings.cleanup() destroyed it.
+	// The factory reset flag was captured before gSavedSettings.cleanup().
 	AresWin32::RunFinalSweep(false, doFactoryReset); // S24: also kills stray SLPlugin processes
 	LL_WARNS() << "All subsystems killed" << LL_ENDL;
 	Sleep(250); // Give the LOGS time to catch up! Kirstens closes down in 3 seconds!!
@@ -2167,20 +2035,12 @@ bool LLAppViewer::cleanup()
 	LLVoiceClient::deleteSingleton();
 	LLUI::deleteSingleton();
 
-	// It's not at first obvious where, in this long sequence, a generic cleanup
-	// call OUGHT to go. So let's say this: as we migrate cleanup from
-	// explicit hand-placed calls into the generic mechanism, eventually
-	// all cleanup will get subsumed into the generic call. So the calls you
-	// still see above are calls that MUST happen before the generic cleanup
-	// kicks in.
+	// Calls still above MUST happen before the generic singleton cleanup.
 
-	// S24: must happen before LLSingletonBase::deleteAll() just below, which
-	// destroys the KVRAMCache singleton itself - this is the latest safe point
-	// to wait for the shutdown flush (kicked off back in requestQuit()) and do
-	// its final clearAll(). Still lands after RunFinalSweep() and the explicit
-	// subsystem teardowns above, so the flush gets the benefit of a mostly-quiet
-	// shutdown sequence, not just whatever time elapsed before KVRAMCache::shutdown().
-	if (KVRAMCache::instanceExists())
+	// Must precede LLSingletonBase::deleteAll(), which destroys KVRAMCache:
+	// wait for the flush begun in requestQuit() and do its final clear.
+	// [S24] not for a second instance: it would save over the shared snapshot
+	if (!mSecondInstance && KVRAMCache::instanceExists())
 	{
 		KVRAMCache::getInstance()->finishShutdownFlush();
 	}
@@ -2189,16 +2049,26 @@ bool LLAppViewer::cleanup()
 	// deleteSingleton() methods.
 	LLSingletonBase::deleteAll();
 
-	LL_INFOS() << "Goodbye!" << LL_ENDL;
-
 	removeDumpDir();
 
 	// Explicit final step: the process ends here on every normal exit, so the
 	// self-kill is logged (ARES_SELF_TERMINATE) and not hidden in a sweep pass.
+	// [S24] TerminateSelf() runs no destructors: clear the markers here, or a clean quit reads as unclean next start
+	removeMarkerFiles();
+	// [S24] last thing, so its short wait is not spent on the rest of the shutdown
+	if (doFactoryReset)
+	{
+		AresWin32::SpawnFactoryResetCleanup();
+	}
 	AresWin32::TerminateSelf(0);
 	return 0;
 }
 
+// +-------------------------------------------------------------------------+
+// | THREAD POOLS - general and CPU-only workers                             |
+// +-------------------------------------------------------------------------+
+
+// [LL] Create the "General" thread pool once.
 void LLAppViewer::initGeneralThread()
 {
 	if (mGeneralThreadPool)
@@ -2210,26 +2080,9 @@ void LLAppViewer::initGeneralThread()
 	mGeneralThreadPool->start();
 }
 
-// S24: dedicated worker pool for future CPU-only work, kept separate from
-// sImageDecodeThread/gMeshRepo's thread so it never contends with texture
-// decode or mesh loading. A small fixed width (not ImageDecode's
-// cores-based formula) is deliberate for the same reason. Respects a
-// "DXPool" key in the ThreadPoolSizes LLSD setting automatically
-// (ThreadPoolBase's constructor does the lookup - see threadpool.h), same
-// as every other named ThreadPool - no override wiring needed here.
-//
-// SAFETY CONTRACT: work posted to this pool's queue
-// (LL::WorkQueue::getInstance("DXPool")->post(...), the same idiom used for
-// "General"/"mainloop" elsewhere in this codebase) must be pure CPU
-// computation only. NEVER call into D3D11/GL directly from work running
-// here - DXPipeline::markMoved()/markRebuild() and friends are confirmed NOT
-// thread-safe (raw, unlocked container pushes) without going through the
-// sTLSDeferredPipelineMarks staging guard (see LLDeferredPipelineMarks in pipeline.h).
-// Stage results into task-local data and hand them back to the main thread
-// (e.g. via LL::WorkQueue::getInstance("mainloop")) for serial application.
-//
-// Not yet wired to any actual work - the pool exists and runs, unused,
-// until the idleUpdate() parallelization design itself is built.
+// [S24] Create the "DXPool" worker pool once (size overridable via ThreadPoolSizes). Users include
+// DXImage, KVRAMCache, the texture cache, the object list and the shader manager. Work posted there
+// may make D3D11 device calls, never immediate-context calls or pipeline changes.
 void LLAppViewer::initDXPool()
 {
 	if (mDXPool)
@@ -2241,21 +2094,13 @@ void LLAppViewer::initDXPool()
 	mDXPool->start();
 }
 
+// +-------------------------------------------------------------------------+
+// | KRLV ENVIRONMENT AND HOOKS - sky settings bridge, thread and hook setup |
+// +-------------------------------------------------------------------------+
+
 namespace
 {
-	// KRLV_TOUCHPOINT support: @setenv_<setting>=force / @getenv_<setting>
-	// name<->LLSettingsSky field translation - see
-	// krlvviewercontrol.cpp's file header for the full research behind
-	// every mapping/approximation below, and krlv/README.md's Viewer
-	// Control section. Lives here (not krlv/) because krlv/ cannot link
-	// llsettingssky.h/llenvironment.h.
-
-	// Plain Second Life platform azimuth/altitude <-> direction-vector
-	// geometry - reimplemented locally (not borrowed from RLV/RLVa; this
-	// is the same math llsettingssky.cpp's own anonymous-namespace
-	// convert_azimuth_and_altitude_to_quat() uses for its legacy
-	// east_angle/sun_angle import, reimplemented independently since
-	// that function is private to that file).
+	// [S24] KRLV_TOUCHPOINT: sun/moon azimuth and altitude to a rotation.
 	LLQuaternion krlv_azimuth_altitude_to_quat(F32 azimuth, F32 altitude)
 	{
 		F32 sinTheta = sin(azimuth);
@@ -2269,19 +2114,18 @@ namespace
 		dir.mV[2] = sinPhi;
 
 		LLVector3 axis = LLVector3::x_axis % dir;
-		axis.normalize();
-		F32 angle = acos(LLVector3::x_axis * dir);
+		if (axis.normalize() == 0.f)
+		{
+			axis = LLVector3::z_axis; // [S24] parallel or opposite: any perpendicular axis will do
+		}
+		F32 angle = acos(llclamp(LLVector3::x_axis * dir, -1.f, 1.f));
 
 		LLQuaternion quat;
 		quat.setAngleAxis(angle, axis);
 		return quat;
 	}
 
-	// Inverse of the above - decomposes a live sun/moon rotation back
-	// into azimuth/altitude, used when only one of @setenv_eastangle/
-	// @setenv_sunmoonposition has been forced (the other is read from
-	// whatever the sky's CURRENT sun rotation already is, not a
-	// fabricated default).
+	// [S24] KRLV_TOUCHPOINT: rotation back to azimuth and altitude.
 	void krlv_quat_to_azimuth_altitude(const LLQuaternion& quat, F32& outAzimuth, F32& outAltitude)
 	{
 		LLVector3 dir = LLVector3::x_axis * quat;
@@ -2289,10 +2133,7 @@ namespace
 		outAzimuth = atan2(dir.mV[1], dir.mV[0]);
 	}
 
-	// Read-modify-write helper for the ~7 legacy parameter families that
-	// pack 3 independent values into one LLColor3 (r/g/b colours AND the
-	// x/y/density cloud-position fields alike - both are plain 3-float
-	// LLColor3 on LLSettingsSky).
+	// [S24] Overwrite whichever of the three colour components were forced.
 	void krlv_apply_triple(LLColor3& triple, const std::map<std::string, F32>& params,
 		const char* name0, const char* name1, const char* name2)
 	{
@@ -2304,12 +2145,15 @@ namespace
 		if (it2 != params.end()) triple.mV[2] = it2->second;
 	}
 
+	// [S24] True if any of the three named parameters was forced.
 	bool krlv_has_any(const std::map<std::string, F32>& params,
 		const char* name0, const char* name1, const char* name2)
 	{
 		return params.count(name0) || params.count(name1) || params.count(name2);
 	}
 
+	// [S24] KRLV_TOUCHPOINT: apply @setenv values to a clone of the live sky and set it as the local environment.
+	// Lives here because krlv/ cannot link the settings or environment classes.
 	void krlv_apply_forced_environment(const std::map<std::string, F32>& params)
 	{
 		if (!LLEnvironment::instanceExists())
@@ -2318,7 +2162,6 @@ namespace
 		}
 
 		LLSettingsSky::ptr_t liveSky = LLEnvironment::instance().getCurrentSky();
-		LLSettingsWater::ptr_t liveWater = LLEnvironment::instance().getCurrentWater();
 		if (!liveSky)
 		{
 			return;
@@ -2391,16 +2234,11 @@ namespace
 			sky->setCloudPosDensity2(c);
 		}
 
-		// Cloud scroll - same -10 legacy offset translateLegacySettings()
-		// itself applies when importing old Windlight assets
-		// (llsettingssky.cpp) - see krlvviewercontrol.cpp's file header
-		// for the documented range discrepancy this resolves.
+		// Cloud scroll uses the same -10 offset as translateLegacySettings().
 		if (has("cloudscrollx")) sky->setCloudScrollRateX(val("cloudscrollx") - 10.f);
 		if (has("cloudscrolly")) sky->setCloudScrollRateY(val("cloudscrolly") - 10.f);
 
-		// Glow - documented approximation (direct, unscaled passthrough;
-		// no packing formula found anywhere in this codebase's history -
-		// see krlvviewercontrol.cpp's file header).
+		// Glow: unscaled passthrough, an approximation.
 		if (has("sunglowsize") || has("sunglowfocus"))
 		{
 			LLColor3 glow = sky->getGlow();
@@ -2409,15 +2247,8 @@ namespace
 			sky->setGlow(glow);
 		}
 
-		// Sun/moon rotation - eastangle/sunmoonposition (RLV's spec names
-		// for this codebase's own internal east_angle/sun_angle legacy
-		// keys) and the "daytime" approximation both feed the same
-		// quaternion conversion, so they're handled together. Formula
-		// (azimuth = -east_angle, altitude = sun_angle, moon diametrically
-		// opposed) matches llsettingssky.cpp's own translateLegacySettings()
-		// exactly. Whichever of azimuth/altitude wasn't explicitly forced
-		// is decomposed from the sky's OWN current sun rotation, not a
-		// fabricated default.
+		// Sun/moon rotation: azimuth = -eastangle, altitude = sunmoonposition, moon opposite.
+		// Whichever is not forced comes from the sky's current sun rotation.
 		bool hasEastAngle = has("eastangle");
 		bool hasSunMoonPosition = has("sunmoonposition");
 		bool hasDaytime = has("daytime");
@@ -2432,12 +2263,7 @@ namespace
 
 			if (hasDaytime)
 			{
-				// Approximation: sine arc on altitude only (azimuth left
-				// untouched), calibrated to the spec's own unambiguous
-				// sunrise=0.25/sunset=0.75 horizon-crossing anchors - see
-				// krlvviewercontrol.cpp's file header for the documented
-				// divergence from the spec's stated midday=0.567 (this
-				// model peaks at 0.5).
+				// Approximation: sine arc on altitude, sunrise 0.25 and sunset 0.75 (peaks at 0.5).
 				const F32 daytime = val("daytime");
 				altitude = sin(F_TWO_PI * (daytime - 0.25f)) * (F_PI * 0.5f);
 			}
@@ -2448,16 +2274,13 @@ namespace
 			sky->setMoonRotation(moonQuat);
 		}
 
-		LLEnvironment::instance().setEnvironment(LLEnvironment::ENV_LOCAL, sky, liveWater);
+		// [S24] sky only: passing the water too would stop it following the parcel or region
+		LLEnvironment::instance().setEnvironment(LLEnvironment::ENV_LOCAL, sky);
 		LLEnvironment::instance().setSelectedEnvironment(LLEnvironment::ENV_LOCAL, LLEnvironment::TRANSITION_INSTANT);
 	}
 
-	// GET side of the same table - read-only, so expressed as a lookup
-	// table rather than mirrored if-chains. "eastangle"/"sunmoonposition"/
-	// "daytime" are deliberately NOT included: reading them back exactly
-	// would require inverting the SAME approximation above, which is more
-	// likely to confuse than help - @getenv_ for those 3 simply gets no
-	// reply, the same as any other genuinely unanswerable query.
+	// [S24] KRLV_TOUCHPOINT: read one @getenv value from the live sky.
+	// eastangle, sunmoonposition and daytime are deliberately unanswered.
 	bool krlv_get_live_environment_setting(const std::string& settingName, F32& outValue)
 	{
 		if (!LLEnvironment::instanceExists())
@@ -2518,6 +2341,8 @@ namespace
 	}
 }
 
+// [LL] Start image, cache, fetch and worker threads, then KRLV and every hook it needs from newview.
+// KRLV is inert until its init() here.
 bool LLAppViewer::initThreads()
 {
 	static const bool enable_threads = true;
@@ -2536,6 +2361,7 @@ bool LLAppViewer::initThreads()
 	{
 		cores = llmin(cores, (S32)max_cores);
 	}
+	cores = llmax(cores, 1); // [S24] hardware_concurrency() may return 0
 
 	U32 kvmax_cores = gSavedSettings.getU32("KVmax_cores");
 	U32 kvmin_cores = gSavedSettings.getU32("KVmin_cores");
@@ -2545,9 +2371,8 @@ bool LLAppViewer::initThreads()
 	kvmin_cores = kvmin_cores == 0 ? 2 : kvmin_cores;
 	kvdefault_cores = kvdefault_cores == 0 ? 8 : kvdefault_cores;
 
-	kvmin_cores = kvmin_cores > 0 ? kvmin_cores : 1;
-
 	kvmax_cores = llmin(kvmax_cores, cores);
+	kvmin_cores = llmin(kvmin_cores, kvmax_cores);
 	kvdefault_cores = llmin(kvdefault_cores, cores);
 
 	if (kvdefault_cores >= kvmax_cores)
@@ -2573,7 +2398,7 @@ bool LLAppViewer::initThreads()
 	// general task background thread
 	LLAppViewer::instance()->initGeneralThread();
 
-	// S24: dedicated CPU-only work pool - see initDXPool() for rationale.
+	// S24: dedicated work pool - see initDXPool() for what may run on it.
 	LLAppViewer::instance()->initDXPool();
 
 	LLAppViewer::sPurgeDiskCacheThread = new LLPurgeDiskCacheThread();
@@ -2596,13 +2421,7 @@ bool LLAppViewer::initThreads()
 	// console command) is inert until this has run.
 	KRlvHandler::instance().init();
 
-	// KRLV_TOUCHPOINT: lets KRLV's own idle-tick floater-gate enforcement
-	// (registerFloaterGate(), krlvhandler.cpp) close a named floater
-	// without krlv/ itself linking llui/dxrender/llimage just to reach
-	// LLFloaterReg - see krlv/README.md and KRlvFloaterCloseRequest in
-	// krlvhandler.h. Only reports true (a real closure worth logging) if
-	// the floater was actually visible - findInstance() alone returns
-	// non-null for an existing-but-hidden instance too.
+	// KRLV_TOUCHPOINT: close a named floater. Returns true only if it was visible.
 	KRlvHandler::instance().setFloaterCloseHook([](const std::string& name) -> bool
 	{
 		// S24 : keyed floaters (previews) never match findInstance()'s default key
@@ -2611,27 +2430,14 @@ bool LLAppViewer::initThreads()
 		return LLFloaterReg::closeVisibleInstances(name);
 	});
 
-	// KRLV_TOUCHPOINT: lets a KRLV force command (@setrot) command the
-	// avatar to rotate, without krlv/ itself linking llagent.h (newview-
-	// only) - see krlv/README.md and KRlvForceRotateRequest in
-	// krlvhandler.h.
+	// KRLV_TOUCHPOINT: @setrot
 	KRlvHandler::instance().setForceRotateHook([](const LLVector3& lookAtDirection)
 	{
 		gAgent.resetAxes(lookAtDirection);
 	});
 
-	// KRLV_TOUCHPOINT: lets @adjustheight=force adjust the avatar's hover
-	// offset, without krlv/ itself linking llvoavatarself.h/
-	// llviewercontrol.h - see krlv/README.md and
-	// KRlvForceAdjustHeightRequest in krlvhandler.h. Formula is a derived,
-	// not spec-confirmed, reading of the command's own parameter names -
-	// see krlvmovement.cpp's file header for the full reasoning. Only
-	// writes the AvatarHoverOffsetZ setting, same as
-	// LLFloaterHoverHeight::onFinalCommit() (llfloaterhoverheight.cpp) -
-	// the already-wired handleAvatarHoverOffsetChanged() listener
-	// (llviewercontrol.cpp) applies it via setHoverIfRegionEnabled(),
-	// which also respects the region-enabled check a direct
-	// setHoverOffset() call here would have bypassed.
+	// KRLV_TOUCHPOINT: @adjustheight. Writes only AvatarHoverOffsetZ, so the setting listener
+	// applies it with its region-enabled check. The formula is derived, not spec-confirmed.
 	KRlvHandler::instance().setForceAdjustHeightHook([](F32 targetPelvisToFoot, F32 factor, F32 delta)
 	{
 		if (!isAgentAvatarValid())
@@ -2641,6 +2447,10 @@ bool LLAppViewer::initThreads()
 
 		const F32 currentPelvisToFoot = gAgentAvatarp->getPelvisToFoot();
 		const F32 hoverDelta = (targetPelvisToFoot - currentPelvisToFoot) * factor + delta;
+		if (!std::isfinite(hoverDelta))
+		{
+			return; // [S24] a script's nan or inf would be saved to the offset
+		}
 
 		const F32 currentOffsetZ = gSavedPerAccountSettings.getF32("AvatarHoverOffsetZ");
 		const F32 newOffsetZ = llclamp(currentOffsetZ + hoverDelta, MIN_HOVER_Z, MAX_HOVER_Z);
@@ -2648,24 +2458,20 @@ bool LLAppViewer::initThreads()
 		gSavedPerAccountSettings.setF32("AvatarHoverOffsetZ", newOffsetZ);
 	});
 
-	// KRLV_TOUCHPOINT: lets @setcam_fov=force command the camera's FOV,
-	// and @getcam_fov read it back live, without krlv/ itself linking
-	// llviewercamera.h - see krlv/README.md and KRlvForceFovRequest/
-	// KRlvGetFovRequest in krlvhandler.h.
+	// KRLV_TOUCHPOINT: @setcam_fov / @getcam_fov
 	KRlvHandler::instance().setForceFovHook([](F32 fovRadians)
 	{
-		LLViewerCamera::getInstance()->setDefaultFOV(fovRadians);
+		if (std::isfinite(fovRadians)) // [S24] llclamp passes nan through
+		{
+			LLViewerCamera::getInstance()->setDefaultFOV(fovRadians);
+		}
 	});
 	KRlvHandler::instance().setGetFovHook([]() -> F32
 	{
 		return LLViewerCamera::getInstance()->getDefaultFOV();
 	});
 
-	// KRLV_TOUCHPOINT: lets @camdistmax=0/@camdistmin>0's Mouselook-forcing
-	// side effects (krlvcamera.cpp's pollCamDist()) actually change/read the
-	// camera mode without krlv/ itself linking llagentcamera.h - see
-	// krlv/README.md and KRlvForceMouselookRequest/
-	// KRlvGetMouselookStateRequest in krlvhandler.h.
+	// KRLV_TOUCHPOINT: Mouselook forcing for @camdistmax/@camdistmin
 	KRlvHandler::instance().setForceMouselookHook([](bool enterMouselook)
 	{
 		if (enterMouselook)
@@ -2682,20 +2488,13 @@ bool LLAppViewer::initThreads()
 		return gAgentCamera.cameraMouselook();
 	});
 
-	// KRLV_TOUCHPOINT: lets @tpto=force (global-coordinate syntax only)
-	// command a teleport without krlv/ itself linking llagent.h - see
-	// krlv/README.md and KRlvForceTeleportRequest in krlvhandler.h.
+	// KRLV_TOUCHPOINT: @tpto, global coordinates
 	KRlvHandler::instance().setForceTeleportHook([](const LLVector3d& posGlobal)
 	{
 		gAgent.teleportViaLocation(posGlobal);
 	});
 
-	// KRLV_TOUCHPOINT: lets @tpto=force's region-name+local-coordinates
-	// syntax resolve a region name to a global position without krlv/
-	// itself linking llworld.h/llviewerregion.h - see krlv/README.md and
-	// KRlvResolveRegionPositionRequest in krlvhandler.h. Only searches
-	// regions the viewer already knows about (current + loaded
-	// neighbours) - a real, documented scope limit, not a bug.
+	// KRLV_TOUCHPOINT: @tpto by region name. Only searches regions already loaded.
 	KRlvHandler::instance().setResolveRegionPositionHook([](const std::string& regionName, const LLVector3& localPos, LLVector3d& outGlobalPos) -> bool
 	{
 		for (LLViewerRegion* region : LLWorld::getInstance()->getRegionList())
@@ -2735,27 +2534,15 @@ bool LLAppViewer::initThreads()
 		return LLUUID::null;
 	});
 
-	// KRLV_TOUCHPOINT: lets @standtp poll sit-state and position every
-	// idle tick without krlv/ itself linking llagent.h/llvoavatarself.h -
-	// see krlv/README.md and KRlvGetAgentStateRequest in krlvhandler.h.
+	// KRLV_TOUCHPOINT: agent state poll for @standtp
 	KRlvHandler::instance().setGetAgentStateHook([](LLVector3d& outPositionGlobal) -> bool
 	{
 		outPositionGlobal = gAgent.getPositionGlobal();
 		return isAgentAvatarValid() && gAgentAvatarp->isSitting();
 	});
 
-	// KRLV_TOUCHPOINT: lets @detach[:attachpt]=force / @remattach[...]=force
-	// / @detachme=force force-detach an attachment (or, when the name
-	// matches a wearable-type instead of an attachment point, force-remove
-	// a clothing layer for @remoutfit:<part>=force) without krlv/ itself
-	// linking llvoavatarself.h/llappearancemgr.h - see krlv/README.md and
-	// KRlvForceDetachRequest in krlvhandler.h. Routes through
-	// LLAppearanceMgr::removeItemsFromAvatar(), the same already-gated
-	// chokepoint the ordinary (non-force) detach/remove paths use, so a
-	// force command still honours an active restriction exactly like
-	// @sit:<UUID>=force/@tpto=force already do for their own categories -
-	// see cmd_0118's own spec text ("@clear,detachme=force") for why that
-	// matters.
+	// KRLV_TOUCHPOINT: @detach, @remattach, @detachme, @remoutfit:<part>.
+	// Goes through removeItemsFromAvatar() so active restrictions still apply.
 	KRlvHandler::instance().setForceDetachHook([](const LLUUID& sourceId, const std::string& attachPointName)
 	{
 		if (!isAgentAvatarValid())
@@ -2779,7 +2566,7 @@ bool LLAppViewer::initThreads()
 			for (const auto& entry : gAgentAvatarp->mAttachmentPoints)
 			{
 				LLViewerJointAttachment* attachment = entry.second;
-				if (attachment && attachment->getName() == attachPointName)
+				if (attachment && LLStringUtil::compareInsensitive(attachment->getName(), attachPointName) == 0)
 				{
 					matchedPoint = true;
 					for (const auto& attachedObj : attachment->mAttachedObjects)
@@ -2795,11 +2582,7 @@ bool LLAppViewer::initThreads()
 
 			if (!matchedPoint)
 			{
-				// Not an attachment point - try it as a wearable-type
-				// name instead (@remoutfit:<part>=force). Only the
-				// base/first layer of a multi-layer type (jacket, ...)
-				// is removed - a documented simplification, see
-				// krlv/README.md.
+				// Not an attach point: try a wearable type. Only the first layer is removed.
 				const LLWearableType::EType type = LLWearableType::getInstance()->typeNameToType(attachPointName);
 				if (type != LLWearableType::WT_INVALID && type != LLWearableType::WT_NONE
 					&& LLAgentWearables::selfHasWearable(type))
@@ -2815,12 +2598,7 @@ bool LLAppViewer::initThreads()
 
 			if (!matchedPoint)
 			{
-				// KRLV_TOUCHPOINT: Shared Folders' @detach:<folder_name>=force
-				// - the same command name, a completely different meaning
-				// (empty a "#RLV" sub-folder rather than free an attach
-				// point/wearable-type) - see krlvattachment.cpp's file
-				// header and krlv/README.md for why this collision is
-				// resolved here rather than as a second dispatch entry.
+				// KRLV_TOUCHPOINT: else it is Shared Folders' @detach:<folder>, which shares the command name.
 				const uuid_vec_t folderIds = KRlv::resolveDetachFolderContents(attachPointName);
 				idsToRemove.insert(idsToRemove.end(), folderIds.begin(), folderIds.end());
 			}
@@ -2832,17 +2610,8 @@ bool LLAppViewer::initThreads()
 		}
 	});
 
-	// KRLV_TOUCHPOINT: bare "@remoutfit=force" (no part) - "removes
-	// everything" per the real spec, except body parts (shape/skin/hair/
-	// eyes - would leave an unrezzed avatar). Enumerates every worn
-	// wearable directly rather than looping the attach-point/wearable-
-	// type force-detach hook per type name, both to avoid its folder-name
-	// fallback misfiring on any not-currently-worn type and because this
-	// needs no attach-point-name string at all. Reuses
-	// LLAppearanceMgr::removeItemsFromAvatar() - the same chokepoint
-	// already gated per-item for @remoutfit[:part]=n and
-	// @unsharedunwear/@sharedunwear, so those restrictions still apply
-	// normally even under the bare "strip everything" form.
+	// KRLV_TOUCHPOINT: bare @remoutfit=force strips all worn layers except body parts,
+	// through removeItemsFromAvatar() so restrictions still apply.
 	KRlvHandler::instance().setForceStripHook([]()
 	{
 		if (!isAgentAvatarValid())
@@ -2874,10 +2643,7 @@ bool LLAppViewer::initThreads()
 		}
 	});
 
-	// KRLV_TOUCHPOINT: lets @getoutfit[:part]/@getattach[:attachpt] read
-	// worn-clothing/attachment occupancy without krlv/ linking
-	// llagentwearables.h/llvoavatarself.h - see krlvhandler.h's
-	// KRlvGetOutfitLayersRequest/KRlvGetAttachPointsRequest.
+	// KRLV_TOUCHPOINT: @getoutfit / @getattach
 	KRlvHandler::instance().setGetOutfitLayersHook([](const std::string& partName) -> std::string
 	{
 		if (!partName.empty())
@@ -2890,9 +2656,7 @@ bool LLAppViewer::initThreads()
 			return LLAgentWearables::selfHasWearable(type) ? "1" : "0";
 		}
 
-		// KRLV: RLVa's documented fixed reply order (not LLWearableType's
-		// own enum order) - universal has no spec position, appended past
-		// the original 16 entries as an S24 extension.
+		// RLVa's fixed reply order, not the enum order; universal is an S24 extension at the end.
 		static const LLWearableType::EType kGetOutfitOrder[] = {
 			LLWearableType::WT_GLOVES, LLWearableType::WT_JACKET, LLWearableType::WT_PANTS,
 			LLWearableType::WT_SHIRT, LLWearableType::WT_SHOES, LLWearableType::WT_SKIRT,
@@ -2920,7 +2684,7 @@ bool LLAppViewer::initThreads()
 			for (const auto& entry : gAgentAvatarp->mAttachmentPoints)
 			{
 				LLViewerJointAttachment* attachment = entry.second;
-				if (attachment && attachment->getName() == pointName)
+				if (attachment && LLStringUtil::compareInsensitive(attachment->getName(), pointName) == 0)
 				{
 					return (attachment->getNumObjects() > 0) ? "1" : "0";
 				}
@@ -2928,16 +2692,7 @@ bool LLAppViewer::initThreads()
 			return std::string();
 		}
 
-		// KRLV: RLVa's documented reply format for the no-point form
-		// starts with a literal '0' for point index 0 ("none", not a
-		// real attachable point), THEN one digit per real attachment
-		// point in order by its ATTACH_* macro value counting from 1.
-		// mAttachmentPoints is a std::map<S32,...> keyed by that same
-		// numeric point id (avatar_lad.xml's id= attribute), so its own
-		// ascending iteration already matches - the only thing missing
-		// was the leading placeholder digit, which shifted every real
-		// point's digit left by one position relative to what
-		// RLVa-aware scripts expect.
+		// RLVa format: a leading '0' for point 0 (none), then one digit per point in id order.
 		std::string reply = "0";
 		for (const auto& entry : gAgentAvatarp->mAttachmentPoints)
 		{
@@ -2947,10 +2702,7 @@ bool LLAppViewer::initThreads()
 		return reply;
 	});
 
-	// KRLV_TOUCHPOINT: lets @setgroup:<name>=force change the active
-	// group, and @getgroup read it back live, without krlv/ itself
-	// linking llagent.h/llgroupactions.h - see krlv/README.md and
-	// KRlvForceSetGroupRequest/KRlvGetGroupNameRequest in krlvhandler.h.
+	// KRLV_TOUCHPOINT: @setgroup / @getgroup
 	KRlvHandler::instance().setForceSetGroupHook([](const std::string& groupName)
 	{
 		if (groupName.empty())
@@ -2976,31 +2728,12 @@ bool LLAppViewer::initThreads()
 		return gAgent.getGroupID().isNull() ? "none" : gAgent.getGroupName();
 	});
 
-	// KRLV_TOUCHPOINT: lets @setenv_<setting>=force (and its self-healing
-	// idle-tick reapplication while @setenv is restricted) push a
-	// patched clone of the LIVE current sky into ENV_LOCAL, without
-	// krlv/ itself linking llenvironment.h/llsettingssky.h - see
-	// krlv/README.md's Viewer Control section, krlvviewercontrol.cpp's
-	// file header, and KRlvApplyForcedEnvironmentRequest/
-	// KRlvGetLiveEnvironmentSettingRequest in krlvhandler.h. All name<->
-	// field translation is the free functions defined just above
-	// initThreads() in this file.
+	// KRLV_TOUCHPOINT: @setenv apply and @getenv read (functions above initThreads()).
 	KRlvHandler::instance().setApplyForcedEnvironmentHook(krlv_apply_forced_environment);
 	KRlvHandler::instance().setGetLiveEnvironmentSettingHook(krlv_get_live_environment_setting);
 
-	// KRLV_TOUCHPOINT: the general-purpose "send a plain text instant
-	// message" primitive processInboundIM()'s manual command replies
-	// (@version, @getblacklist) are built on - and the intended
-	// foundation for a later owner-alert/tamper-notification feature,
-	// not a one-off for just those two - without krlv/ itself linking
-	// llinstantmessage.h/llagent.h. Mirrors LLIMModel::sendTypingState()/
-	// sendLeaveSession()'s own low-level send (llimview.cpp) rather than
-	// LLIMModel::sendMessage() - this deliberately does NOT create or
-	// touch any visible IM session/history, matching the spec's "neither
-	// the message nor the answer appears in the user's IM window"
-	// KRLV integrity: HMAC-SHA256 for state-file signatures, supplied here because
-	// the viewer already ships OpenSSL and krlv does not link it. Integrity only -
-	// an authentication code, not encryption.
+	// KRLV integrity: HMAC-SHA256 for state-file signatures, supplied here as krlv does not
+	// link OpenSSL. Authentication only, not encryption.
 	KRlv::setHmacSha256Hook([](const std::string& key, const std::string& data) -> std::string
 	{
 		unsigned char digest[EVP_MAX_MD_SIZE];
@@ -3020,8 +2753,8 @@ bool LLAppViewer::initThreads()
 		return hex;
 	});
 
-	// requirement for these commands. See KRlvSendImRequest in
-	// krlvhandler.h and krlv/README.md's "IM subsystem" section.
+	// KRLV_TOUCHPOINT: send a plain IM without creating or touching any IM session or history,
+	// as the spec requires for command replies (see KRlvSendImRequest).
 	KRlvHandler::instance().setSendImHook([](const LLUUID& toId, const std::string& message)
 	{
 		std::string name;
@@ -3037,16 +2770,9 @@ bool LLAppViewer::initThreads()
 		gAgent.sendReliableMessage();
 	});
 
-	// KRLV_TOUCHPOINT: Shared Folders' small family of data-fetching
-	// hooks - almost everything this category needs (path parsing,
-	// depth-first search, the whole folder-restriction scheme) is pure
-	// krlv-internal code (krlvsharedfolders.cpp) built on these few
-	// primitives, rather than one hook per command like every other
-	// category - see krlv/README.md's Shared Folders section.
-	//
-	// [S24] The top-level "#RLV" folder. Looking it up must never create it: folder
-	// lock checks run many times over, with KRLV off too, and each create before the
-	// folder arrived made another one. Only the enabled idle tick asks for creation.
+	// KRLV_TOUCHPOINT: Shared Folders data hooks.
+	// [S24] Looking up "#RLV" must never create it: lock checks run often, even with KRLV off,
+	// and each create before the folder arrived made another. Only the enabled idle tick creates it.
 	KRlvHandler::instance().setGetSharedRootHook([]() -> LLUUID
 	{
 		return gInventory.isInventoryUsable() ? gInventory.findCategoryByName(KRLV_SHARED_ROOT_FOLDER) : LLUUID::null;
@@ -3122,7 +2848,7 @@ bool LLAppViewer::initThreads()
 		for (const auto& entry : gAgentAvatarp->mAttachmentPoints)
 		{
 			LLViewerJointAttachment* attachment = entry.second;
-			if (attachment && attachment->getName() == pointOrLayerOrUuid && attachment->getNumObjects() > 0)
+			if (attachment && LLStringUtil::compareInsensitive(attachment->getName(), pointOrLayerOrUuid) == 0 && attachment->getNumObjects() > 0)
 			{
 				LLViewerObject* obj = attachment->mAttachedObjects.front();
 				if (obj)
@@ -3153,10 +2879,7 @@ bool LLAppViewer::initThreads()
 		return LLUUID::null;
 	});
 
-	// KRLV_TOUCHPOINT: @getpathnew - same resolution as the hook above,
-	// but ALL matches instead of just the first, since RLVa v2.1 lets
-	// several objects share one attachment point (or clothing layer
-	// index >0).
+	// KRLV_TOUCHPOINT: @getpathnew - as above but returns all matches.
 	KRlvHandler::instance().setResolveWornAllHook([](const std::string& pointOrLayerOrUuid) -> std::vector<LLUUID>
 	{
 		std::vector<LLUUID> result;
@@ -3168,7 +2891,7 @@ bool LLAppViewer::initThreads()
 		for (const auto& entry : gAgentAvatarp->mAttachmentPoints)
 		{
 			LLViewerJointAttachment* attachment = entry.second;
-			if (attachment && attachment->getName() == pointOrLayerOrUuid && attachment->getNumObjects() > 0)
+			if (attachment && LLStringUtil::compareInsensitive(attachment->getName(), pointOrLayerOrUuid) == 0 && attachment->getNumObjects() > 0)
 			{
 				for (const auto& obj : attachment->mAttachedObjects)
 				{
@@ -3213,10 +2936,7 @@ bool LLAppViewer::initThreads()
 		return root.notNull() && gInventory.isObjectDescendentOf(itemId, root);
 	});
 
-	// Batch wear/detach - one-line forwards to the already-gated
-	// LLAppearanceMgr entry points (see krlv/README.md's Attachments
-	// section for why calling these directly with a krlv-gathered id
-	// list needs no new gating).
+	// Batch wear/detach, through the already-gated LLAppearanceMgr calls.
 	KRlvHandler::instance().setForceWearBatchHook([](const std::vector<LLUUID>& itemIds, bool replace)
 	{
 		if (!itemIds.empty())
@@ -3236,7 +2956,11 @@ bool LLAppViewer::initThreads()
 	return true;
 }
 
-// Callback for all LL_ERROR calls
+// +-------------------------------------------------------------------------+
+// | LOGGING AND CONFIGURATION - error callbacks, settings, strings, window  |
+// +-------------------------------------------------------------------------+
+
+// [LL] On LL_ERRS, write debug info and an error marker for the next launch (an existing marker is kept).
 void errorCallback(LLError::ELevel level, const std::string& error_string)
 {
 	if (level == LLError::LEVEL_ERROR)
@@ -3247,12 +2971,6 @@ void errorCallback(LLError::ELevel level, const std::string& error_string)
 		OSMessageBox(message, LLTrans::getString("MBFatalError"), OSMB_OK);
 #endif
 
-		gDebugInfo["FatalMessage"] = error_string;
-		// We're not already crashing -- we simply *intend* to crash. Since we
-		// haven't actually trashed anything yet, we can afford to write the whole
-		// static info file.
-		LLAppViewer::instance()->writeDebugInfo();
-
 		std::string error_marker_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, ERROR_MARKER_FILE_NAME);
 		if (!LLAPRFile::isExist(error_marker_file, NULL, LL_APR_RB))
 		{
@@ -3260,10 +2978,18 @@ void errorCallback(LLError::ELevel level, const std::string& error_string)
 			// otherwise don't override existing file
 			LLAppViewer::instance()->createErrorMarker(LAST_EXEC_LLERROR_CRASH);
 		}
+
+		// [S24] after the marker, and on the main thread only: gDebugInfo is not thread safe
+		if (on_main_thread())
+		{
+			gDebugInfo["FatalMessage"] = error_string;
+			LLAppViewer::instance()->writeDebugInfo();
+		}
 	}
 }
 
-// Callback for LLError::LLUserWarningMsg
+// [LL] Before a warning box that may hang, write the matching error marker.
+// Out of memory also disconnects, as the main thread may keep running behind the box.
 void errorHandler(const std::string& title_string, const std::string& message_string, S32 code)
 {
 	// message is going to hang viewer, create marker first
@@ -3291,16 +3017,14 @@ void errorHandler(const std::string& title_string, const std::string& message_st
 	}
 }
 
+// [LL] Time the last run from the start marker and old log, then rotate and open the log files.
 void LLAppViewer::initLoggingAndGetLastDuration()
 {
-	//
 	// Set up logging defaults for the viewer
-	//
 	LLError::initForApplication(gDirUtilp->getExpandedFilename(LL_PATH_USER_SETTINGS, "")
 		, gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "")
 	);
 	LLError::addGenericRecorder(&errorCallback);
-	//LLError::setTimeFunction(getRuntime);
 
 	LLError::LLUserWarningMsg::setHandler(errorHandler);
 
@@ -3316,17 +3040,13 @@ void LLAppViewer::initLoggingAndGetLastDuration()
 	{
 		// Remove the last ".old" log file.
 		std::string old_log_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS,
-			"KirstenS24-LOG.old");
+			VIEWER_OLD_LOG_NAME);
 		LLFile::remove(old_log_file);
 
 		// Get name of the log file
 		std::string log_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS,
-			"KirstensS24-LOG.log");
-		/*
-		* Before touching any log files, compute the duration of the last run
-		* by comparing the ctime of the previous start marker file with the ctime
-		* of the last log file.
-		*/
+			VIEWER_LOG_NAME);
+		// Compute the last run's duration before touching any log file.
 		std::string start_marker_file_name = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, START_MARKER_FILE_NAME);
 		llstat start_marker_stat;
 		llstat log_file_stat;
@@ -3335,12 +3055,13 @@ void LLAppViewer::initLoggingAndGetLastDuration()
 		int log_stat_result = LLFile::stat(log_file, &log_file_stat);
 		if (0 == start_stat_result && 0 == log_stat_result)
 		{
-			int elapsed_seconds = (int)(log_file_stat.st_ctime - start_marker_stat.st_ctime);
+			// [S24] last write times: on Windows st_ctime is creation time
+			int elapsed_seconds = (int)(log_file_stat.st_mtime - start_marker_stat.st_mtime);
 			// only report a last run time if the last viewer was the same version
 			// because this stat will be counted against this version
 			if (markerIsSameVersion(start_marker_file_name))
 			{
-				gLastExecDuration = elapsed_seconds;
+				gLastExecDuration = elapsed_seconds < 0 ? -1 : elapsed_seconds;
 			}
 			else
 			{
@@ -3368,13 +3089,12 @@ void LLAppViewer::initLoggingAndGetLastDuration()
 		// Rename current log file to ".old"
 		LLFile::rename(log_file, old_log_file);
 
-		// Set the log file to SecondLife.log
+		// Start the new log
 		LLError::logToFile(log_file);
 		LL_INFOS() << "Started logging to " << log_file << LL_ENDL;
 		if (!duration_log_msg.empty())
 		{
-			// Duration stat tracking for LL telemetry - missing marker files on first run or after cleanup is normal.
-			// This is internal bookkeeping, not a user-actionable warning.
+			// Missing markers are normal on first run; not user-actionable.
 			LL_DEBUGS("MarkerFile") << duration_log_msg << LL_ENDL;
 		}
 
@@ -3387,6 +3107,7 @@ void LLAppViewer::initLoggingAndGetLastDuration()
 	}
 }
 
+// [LL] Load every settings file listed for one location; a missing required file is fatal.
 bool LLAppViewer::loadSettingsFromDirectory(const std::string& location_key,
 	bool set_defaults)
 {
@@ -3433,11 +3154,8 @@ bool LLAppViewer::loadSettingsFromDirectory(const std::string& location_key,
 				else if (!gDirUtilp->fileExists(full_settings_path)
 					&& gDirUtilp->getDirName(full_settings_path).empty())
 				{
-					// S24: file_name_setting values (e.g. ClientSettingsFile) are
-					// already-expanded absolute paths - only expand here if there's
-					// no directory component of its own, else this doubles the
-					// user_settings prefix on first run (settings.xml doesn't exist
-					// yet) and produces an unopenable path.
+					// These setting values are usually already absolute: expanding them again gives an
+					// unopenable path on first run.
 					full_settings_path = gDirUtilp->getExpandedFilename((ELLPath)path_index, full_settings_path);
 				}
 			}
@@ -3448,7 +3166,9 @@ bool LLAppViewer::loadSettingsFromDirectory(const std::string& location_key,
 			}
 
 			// Be softer for files in the user's folders, user can't just reinstall those
-			bool error_when_no_comment = !set_defaults && location_key != "User";
+			// [S24] that is every user folder location, not only "User"
+		bool error_when_no_comment = !set_defaults && location_key != "User"
+			&& location_key != "Account" && location_key != "UserSession";
 
 			if (settings_group->loadFromFile(full_settings_path, set_defaults, file.persistent, error_when_no_comment))
 			{   // success!
@@ -3464,10 +3184,10 @@ bool LLAppViewer::loadSettingsFromDirectory(const std::string& location_key,
 				}
 				else
 				{
-					// only complain if we actually have a filename at this point
-					if (!full_settings_path.empty())
+					// [S24] a missing optional file is normal, a damaged one is not
+					if (!full_settings_path.empty() && gDirUtilp->fileExists(full_settings_path))
 					{
-						LL_INFOS("Settings") << "Cannot load " << full_settings_path << " - No settings found." << LL_ENDL;
+						LL_WARNS("Settings") << "Cannot load " << full_settings_path << " - No settings found." << LL_ENDL;
 					}
 				}
 			}
@@ -3477,6 +3197,7 @@ bool LLAppViewer::loadSettingsFromDirectory(const std::string& location_key,
 	return true;
 }
 
+// [LL] Look up a settings file name in settings_files.xml.
 std::string LLAppViewer::getSettingsFilename(const std::string& location_key,
 	const std::string& file)
 {
@@ -3497,6 +3218,7 @@ std::string LLAppViewer::getSettingsFilename(const std::string& location_key,
 	return std::string();
 }
 
+// [LL] Load the UI colour table.
 void LLAppViewer::loadColorSettings()
 {
 	LLUIColorTable::instance().loadFromSettings();
@@ -3504,6 +3226,7 @@ void LLAppViewer::loadColorSettings()
 
 namespace
 {
+	// [LL] Report a bad command line; its options are ignored.
 	void handleCommandLineError(LLControlGroupCLP& clp)
 	{
 		LL_WARNS() << "Error parsing command line options. Command Line options ignored." << LL_ENDL;
@@ -3516,8 +3239,7 @@ namespace
 	}
 } // anonymous namespace
 
-// Set a named control temporarily for this session, as when set via the command line --set option.
-// Name can be specified as "<control_group>.<control_name>", with default group being Global.
+// [LL] Set a control for this session only, as --set does; the name may be Group.Name.
 bool tempSetControl(const std::string& name, const std::string& value)
 {
 	std::string name_part;
@@ -3530,24 +3252,25 @@ bool tempSetControl(const std::string& name, const std::string& value)
 	{
 		group_part = name.substr(0, pos);
 		name_part = name.substr(pos + 1);
-		LL_INFOS() << "Setting " << group_part << "." << name_part << " to " << value << LL_ENDL;
 		auto g = LLControlGroup::getInstance(group_part);
 		if (g) control = g->getControl(name_part);
 	}
 	else
 	{
-		LL_INFOS() << "Setting Global." << name << " to " << value << LL_ENDL;
 		control = gSavedSettings.getControl(name);
 	}
 
 	if (control)
 	{
 		control->setValue(value, false);
+		LL_WARNS() << "--set applied: " << name << LL_ENDL; // [S24] name only, never the value
 		return true;
 	}
 	return false;
 }
 
+// [LL] Load settings and apply the command line; returns false to exit.
+// Order: defaults, procedural values, command line selection, user files, command line overrides.
 bool LLAppViewer::initConfiguration()
 {
 	//Load settings files list
@@ -3561,15 +3284,15 @@ bool LLAppViewer::initConfiguration()
 		if (gDirUtilp->fileExists(settings_file_list))
 		{
 			LL_ERRS() << "Cannot load default configuration file settings_files.xml. "
-				<< "Please reinstall viewer from https://secondlife.com/support/downloads/ "
-				<< "and contact https://support.secondlife.com if issue persists after reinstall."
+				<< "Please reinstall the viewer from https://sourceforge.net/projects/kirstensviewers/files/ "
+				<< "if the issue persists."
 				<< LL_ENDL;
 		}
 		else
 		{
 			LL_ERRS() << "Default configuration file settings_files.xml not found. "
-				<< "Please reinstall viewer from https://secondlife.com/support/downloads/ "
-				<< "and contact https://support.secondlife.com if issue persists after reinstall."
+				<< "Please reinstall the viewer from https://sourceforge.net/projects/kirstensviewers/files/ "
+				<< "if the issue persists."
 				<< LL_ENDL;
 		}
 	}
@@ -3642,11 +3365,18 @@ bool LLAppViewer::initConfiguration()
 	// Load	it now before loading the user_settings/settings.xml
 	if (clp.hasOption("settings"))
 	{
-		std::string	user_settings_filename =
-			gDirUtilp->getExpandedFilename(LL_PATH_USER_SETTINGS,
-				clp.getOption("settings")[0]);
+		// [S24] a bare name is in the user settings folder; a path is used as given
+		std::string user_settings_filename = clp.getOption("settings")[0];
+		if (user_settings_filename.find_first_of("\\/") == std::string::npos)
+		{
+			user_settings_filename = gDirUtilp->getExpandedFilename(LL_PATH_USER_SETTINGS, user_settings_filename);
+		}
+		if (!gDirUtilp->fileExists(user_settings_filename))
+		{
+			LL_WARNS("Settings") << "Command line settings file not found: " << user_settings_filename << LL_ENDL;
+		}
 		gSavedSettings.setString("ClientSettingsFile", user_settings_filename);
-		LL_INFOS("Settings") << "Using command line specified settings filename: "
+		LL_WARNS("Settings") << "Using command line specified settings filename: "
 			<< user_settings_filename << LL_ENDL;
 	}
 
@@ -3666,8 +3396,6 @@ bool LLAppViewer::initConfiguration()
 	{
 		std::string session_settings_filename = clp.getOption("sessionsettings")[0];
 		gSavedSettings.setString("SessionSettingsFile", session_settings_filename);
-		LL_INFOS("Settings") << "Using session settings filename: "
-			<< session_settings_filename << LL_ENDL;
 	}
 	loadSettingsFromDirectory("Session");
 
@@ -3675,8 +3403,6 @@ bool LLAppViewer::initConfiguration()
 	{
 		std::string user_session_settings_filename = clp.getOption("usersessionsettings")[0];
 		gSavedSettings.setString("UserSessionSettingsFile", user_session_settings_filename);
-		LL_INFOS("Settings") << "Using user session settings filename: "
-			<< user_session_settings_filename << LL_ENDL;
 	}
 	loadSettingsFromDirectory("UserSession");
 
@@ -3687,37 +3413,7 @@ bool LLAppViewer::initConfiguration()
 		return false;
 	}
 
-	// Register the core crash option as soon as we can
-	// if we want gdb post-mortem on cores we need to be up and running
-	// ASAP or we might miss init issue etc.
-	if (gSavedSettings.getBOOL("DisableCrashLogger"))
-	{
-		LL_WARNS() << "Crashes will be handled by system, stack trace logs and crash logger are both disabled" << LL_ENDL;
-		disableCrashlogger();
-	}
-
-	gNonInteractive = gSavedSettings.getBOOL("NonInteractive");
-	// Handle initialization from settings.
-	// Start up the debugging console before handling other options.
-	if (gSavedSettings.getBOOL("ShowConsoleWindow") && !gNonInteractive)
-	{
-		initConsole();
-	}
-
-	if (clp.hasOption("help"))
-	{
-		std::ostringstream msg;
-		msg << LLTrans::getString("MBCmdLineUsg") << "\n" << clp;
-		LL_INFOS() << msg.str() << LL_ENDL;
-
-		OSMessageBox(
-			msg.str(),
-			LLStringUtil::null,
-			OSMB_OK);
-
-		return false;
-	}
-
+	// [S24] --set comes first, so that it also covers the settings read just below
 	if (clp.hasOption("set"))
 	{
 		const LLCommandLineParser::token_vector_t& set_values = clp.getOption("set");
@@ -3740,9 +3436,34 @@ bool LLAppViewer::initConfiguration()
 		}
 	}
 
-	if (clp.hasOption("logevents"))
+	// Register the core crash option as soon as we can
+	// if we want gdb post-mortem on cores we need to be up and running
+	// ASAP or we might miss init issue etc.
+	if (gSavedSettings.getBOOL("DisableCrashLogger"))
 	{
-		LLViewerEventRecorder::instance().setEventLoggingOn();
+		LL_WARNS() << "DisableCrashLogger is set; it has no effect in this viewer" << LL_ENDL;
+		disableCrashlogger();
+	}
+
+	gNonInteractive = gSavedSettings.getBOOL("NonInteractive");
+	// Handle initialization from settings.
+	// Start up the debugging console before handling other options.
+	if (gSavedSettings.getBOOL("ShowConsoleWindow") && !gNonInteractive)
+	{
+		initConsole();
+	}
+
+	if (clp.hasOption("help"))
+	{
+		std::ostringstream msg;
+		msg << LLTrans::getString("MBCmdLineUsg") << "\n" << clp;
+
+		OSMessageBox(
+			msg.str(),
+			LLStringUtil::null,
+			OSMB_OK);
+
+		return false;
 	}
 
 	std::string CmdLineChannel(gSavedSettings.getString("CmdLineChannel"));
@@ -3766,7 +3487,6 @@ bool LLAppViewer::initConfiguration()
 		LLTrace::BlockTimer::sMetricLog = true;
 		// '--logmetrics' is specified with a named test metric argument so the data gathering is done only on that test
 		// In the absence of argument, every metric would be gathered (makes for a rather slow run and hard to decipher report...)
-		LL_INFOS() << "'--logmetrics' argument : " << test_name << LL_ENDL;
 		LLTrace::BlockTimer::sLogName = test_name;
 	}
 
@@ -3797,15 +3517,11 @@ bool LLAppViewer::initConfiguration()
 		gSavedSettings.setString("SkinCurrent", "default");
 	}
 
-	const LLControlVariable* skinfolder = gSavedSettings.getControl("SkinCurrent");
-	if (skinfolder && LLStringUtil::null != skinfolder->getValue().asString())
-	{
-		// Examining "Language" may not suffice -- see LLUI::getLanguage()
-		// logic. Unfortunately LLUI::getLanguage() doesn't yet do us much
-		// good because we haven't yet called LLUI::initClass().
-		gDirUtilp->setSkinFolder(skinfolder->getValue().asString(),
-			gSavedSettings.getString("Language"));
-	}
+	// Examining "Language" may not suffice -- see LLUI::getLanguage()
+	// logic. Unfortunately LLUI::getLanguage() doesn't yet do us much
+	// good because we haven't yet called LLUI::initClass().
+	gDirUtilp->setSkinFolder(gSavedSettings.getString("SkinCurrent"),
+		gSavedSettings.getString("Language"));
 
 	if (gNonInteractive)
 	{
@@ -3913,12 +3629,9 @@ bool LLAppViewer::initConfiguration()
 	LLSplashScreen::show();
 	LLSplashScreen::update(splash_msg);
 
-	//LLVolumeMgr::initClass();
 	LLVolumeMgr* volume_manager = new LLVolumeMgr();
 	volume_manager->useMutex();	// LLApp and LLMutex magic must be manually enabled
 	LLPrimitive::setVolumeManager(volume_manager);
-
-	// Note: this is where we used to initialize gFeatureManagerp.
 
 	gStartTime = totalTime();
 
@@ -3967,8 +3680,7 @@ bool LLAppViewer::initConfiguration()
 
 	loadColorSettings();
 
-	// S24: must run after loadColorSettings() - snapshots the skin-authored color table before
-	// applying any saved RenderUIHueShift* values, see lluihueshift.h.
+	// Must follow loadColorSettings(): snapshots the skin colours before hue shifts apply.
 	LLUIHueShift::init();
 	kvtheme::enable();
 	kvframemenu::install();    // [S24] drawn window frames
@@ -3994,10 +3706,8 @@ bool LLAppViewer::initConfiguration()
 	return true; // Config was successful.
 }
 
-// The following logic is replicated in initConfiguration() (to be able to get
-// some initial strings before we've finished initializing enough to know the
-// current language) and also in init() (to initialize for real). Somehow it
-// keeps growing, necessitating a method all its own.
+// [LL] Parse strings.xml and fill the default substitutions.
+// Runs early from initConfiguration() and again from init().
 void LLAppViewer::initStrings()
 {
 	std::string strings_file = "strings.xml";
@@ -4013,9 +3723,10 @@ void LLAppViewer::initStrings()
 		{
 			llstat st;
 			int rc = LLFile::stat(strings_path_full, &st);
+			const int stat_error = errno; // [S24] rc is only -1; errno is the cause
 			if (rc != 0)
 			{
-				crash_reason = "The file '" + strings_path_full + "' failed to get status. Error code: " + std::to_string(rc);
+				crash_reason = "The file '" + strings_path_full + "' failed to get status. Error code: " + std::to_string(stat_error);
 			}
 			else if (S_ISDIR(st.st_mode))
 			{
@@ -4044,35 +3755,18 @@ void LLAppViewer::initStrings()
 	// of them, in turn, reference "[sourceid]".
 	for (const std::string& key : default_trans_args)
 	{
-		std::string brackets(key), nobrackets(key);
-		// Invalid to inspect key[0] if key is empty(). But then, the entire
-		// body of this loop is pointless if key is empty().
 		if (key.empty())
 			continue;
 
-		if (key[0] != '[')
-		{
-			// key was passed without brackets. That means that 'nobrackets'
-			// is correct but 'brackets' is not.
-			brackets = STRINGIZE('[' << brackets << ']');
-		}
-		else
-		{
-			// key was passed with brackets. That means that 'brackets' is
-			// correct but 'nobrackets' is not. Erase the left bracket.
-			nobrackets.erase(0, 1);
-			std::string::size_type length(nobrackets.length());
-			if (length && nobrackets[length - 1] == ']')
-			{
-				nobrackets.erase(length - 1);
-			}
-		}
+		// Keys are listed without brackets (see init_default_trans_args()).
+		const std::string brackets = STRINGIZE('[' << key << ']');
 		// Calling LLTrans::getString() is what embeds the other default
 		// translation strings into this one.
-		LLTrans::setDefaultArg(brackets, LLTrans::getString(nobrackets));
+		LLTrans::setDefaultArg(brackets, LLTrans::getString(key));
 	}
 }
 
+// [LL] True if there is enough RAM to start maximised.
 bool LLAppViewer::meetsRequirementsForMaximizedStart()
 {
 	bool maximizedOk = (gSysMemory.getPhysicalMemoryKB() >= U32Gigabytes(1));
@@ -4080,13 +3774,15 @@ bool LLAppViewer::meetsRequirementsForMaximizedStart()
 	return maximizedOk;
 }
 
-// virtual
+// [LL] Raise the out of disk space notification, on the main thread.
 void LLAppViewer::sendOutOfDiskSpaceNotification()
 {
 	LL_WARNS() << "Out of disk space notification requested" << LL_ENDL;
-	LLNotificationsUtil::add("OutOfDiskSpace");
+	// [S24] called from texture cache threads, and notifications are UI
+	postToMainCoro([]() { LLNotificationsUtil::add("OutOfDiskSpace"); });
 }
 
+// [LL] Create the viewer window and initialise the pipeline and view base.
 bool LLAppViewer::initWindow()
 {
 	LL_INFOS("AppInit") << "Initializing window..." << LL_ENDL;
@@ -4117,15 +3813,8 @@ bool LLAppViewer::initWindow()
 
 	LLNotificationsUI::LLNotificationManager::getInstance();
 
-	// S24: don't maximize() here (before DXPipeline::init(gPipeline)) - it snaps the
-	// window to full-screen well before there's anything to present, which
-	// occludes LLSplashScreenWin32's loading dialog behind an unpainted white
-	// DWM surface for the whole init block. Maximizing is deferred to the
-	// post-init block below instead, right before real content presents.
-
-	//
-	// Initialize GL stuff
-	//
+	// Do not maximize here: it hides the splash behind an unpainted window during init.
+	// Maximizing happens after the pipeline is initialised.
 
 	if (mForceGraphicsLevel && (LLFeatureManager::instance().isValidGraphicsLevel(*mForceGraphicsLevel)))
 	{
@@ -4174,14 +3863,17 @@ bool LLAppViewer::initWindow()
 	// Finish view initialization
 	gViewerWindow->initBase();
 
-	// show viewer window
-	//gViewerWindow->getWindow()->show();
-
 	LL_INFOS("AppInit") << "Window initialization done." << LL_ENDL;
 
 	return true;
 }
 
+// +-------------------------------------------------------------------------+
+// | SYSTEM AND VIEWER INFO - debug files, web engine, About text, saved     |
+// |   settings                                                              |
+// +-------------------------------------------------------------------------+
+
+// [LL] Write the static or dynamic debug info file; kept minimal as it runs during crashes.
 void LLAppViewer::writeDebugInfo(bool isStatic)
 {
 	//Try to do the minimum when writing data during a crash.
@@ -4197,8 +3889,7 @@ void LLAppViewer::writeDebugInfo(bool isStatic)
 		: LLSDSerialize::toPrettyXML(gDebugInfo["Dynamic"], out_file);
 }
 
-// S24 : version of the installed WebView2 (Edge) runtime, from the registry key the Evergreen
-// runtime's updater maintains ("not installed" on machines without it).
+// [S24] Installed WebView2 runtime version from the registry, or "not installed".
 static std::string get_webview2_runtime_version()
 {
 	static const wchar_t* kKey = L"SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}";
@@ -4229,8 +3920,16 @@ static std::string get_webview2_runtime_version()
 	return "not installed";
 }
 
-// [S24] The plugin's loader also honours an administrator's runtime folder override (environment or policy,
-// matched against the plugin host exe), so that counts as present even without an installed runtime.
+bool s24_use_webview2();
+
+// [S24] Version text for the engine in use; an administrator override has no registry version.
+static std::string get_webview2_display_version()
+{
+	const std::string version = get_webview2_runtime_version();
+	return (version == "not installed" && s24_use_webview2()) ? "(administrator-specified runtime)" : version;
+}
+
+// [S24] True if a WebView2 runtime is installed or an administrator override points to one.
 static bool is_webview2_runtime_available()
 {
 	if (get_webview2_runtime_version() != "not installed"
@@ -4254,15 +3953,16 @@ static bool is_webview2_runtime_available()
 	return false;
 }
 
+// [S24] True if the setting asks for WebView2 and a runtime is available. Decided on
+// first use, so one session never mixes engines; the stored setting is left alone.
 bool s24_use_webview2()
 {
-	if (!gSavedSettings.getBOOL("MediaUseWebView2"))
+	static const bool sUse = []()
 	{
-		return false;
-	}
-	// looked up once; the stored setting is left alone
-	static const bool sAvailable = []()
-	{
+		if (!gSavedSettings.getBOOL("MediaUseWebView2"))
+		{
+			return false;
+		}
 		const bool available = is_webview2_runtime_available();
 		if (!available)
 		{
@@ -4270,11 +3970,10 @@ bool s24_use_webview2()
 		}
 		return available;
 	}();
-	return sAvailable;
+	return sUse;
 }
 
-// S24 : the graphics driver version comes from WMI (slow, a few hundred ms) and cannot change while the viewer runs;
-// it is looked up once on a worker thread, started at the end of init(), with the slower DxDiag provider as the fallback.
+// [S24] Graphics driver version, looked up once on a worker thread because WMI is slow.
 static std::shared_future<std::string>& driverVersionFuture()
 {
 	static std::shared_future<std::string> sFuture = std::async(std::launch::async, []() -> std::string
@@ -4310,6 +4009,7 @@ static std::shared_future<std::string>& driverVersionFuture()
 	return sFuture;
 }
 
+// [LL] Collect version, system, settings and library details as LLSD.
 LLSD LLAppViewer::getViewerInfo() const
 {
 	// The point of having one method build an LLSD info block and the other
@@ -4365,11 +4065,7 @@ LLSD LLAppViewer::getViewerInfo() const
 	info["MEMORY_MB"] = LLSD::Integer(gSysMemory.getPhysicalMemoryKB().valueInUnits<LLUnits::Megabytes>());
 	// Moved hack adjustment to Windows memory size into llsys.cpp
 	info["OS_VERSION"] = LLOSInfo::instance().getOSString();
-	// S24: gDXDeviceInfo.mGLVendor/mGLRenderer are populated for both backends
-	// (initGL() for GL, DXDeviceInfo::initGLDX() for DX_RENDER, llgl.cpp) - use
-	// those instead of calling glGetString() directly, which would crash
-	// under DX_RENDER (no GL context exists); this floater is reachable from
-	// the Help menu at any time.
+	// Use the cached device strings; there is no GL context to query.
 	info["GRAPHICS_CARD_VENDOR"] = gDXDeviceInfo.mGLVendor;
 	info["GRAPHICS_CARD"] = gDXDeviceInfo.mGLRenderer;
 
@@ -4380,10 +4076,7 @@ LLSD LLAppViewer::getViewerInfo() const
 		info["GRAPHICS_DRIVER_VERSION"] = drvinfo;
 	}
 
-	// S24: mGLVersionString is a real driver-reported string under GL and a
-	// real D3D11 feature-level string under DX_RENDER (DXDeviceInfo::initGLDX(),
-	// llgl.cpp). Key name stays OPENGL_VERSION (matches strings.xml), though
-	// the label text was reworded to be backend-neutral.
+	// A D3D11 feature level string; the key name matches strings.xml.
 	info["OPENGL_VERSION"] = gDXDeviceInfo.mGLVersionString;
 
 	// Settings
@@ -4407,10 +4100,10 @@ LLSD LLAppViewer::getViewerInfo() const
 	if (LLVoiceClient::getInstance()->voiceEnabled())
 	{
 		LLVoiceVersionInfo version = LLVoiceClient::getInstance()->getVersion();
-		const std::string build_version = version.mBuildVersion;
 		std::ostringstream version_string;
-		if (std::equal(version.mBuildVersion.begin(), version.mBuildVersion.begin() + version.serverVersion.size(),
-			version.serverVersion.begin()))
+		// [S24] size first: std::equal would read past a shorter build version
+		if (version.serverVersion.size() <= version.mBuildVersion.size()
+			&& std::equal(version.serverVersion.begin(), version.serverVersion.end(), version.mBuildVersion.begin()))
 		{  // Normal case: Show type and build version.
 			version_string << version.voiceServerType << " " << version.mBuildVersion << std::endl;
 		}
@@ -4429,7 +4122,7 @@ LLSD LLAppViewer::getViewerInfo() const
 	if (s24_use_webview2())
 	{
 		// S24 : the web engine is the Windows-maintained WebView2 runtime, not CEF/Dullahan
-		cef_ver_codec << "WebView2 Runtime: " << get_webview2_runtime_version();
+		cef_ver_codec << "WebView2 Runtime: " << get_webview2_display_version();
 	}
 	else
 	{
@@ -4455,13 +4148,12 @@ LLSD LLAppViewer::getViewerInfo() const
 	cef_ver_codec << CHROME_VERSION_BUILD;
 	cef_ver_codec << ".";
 	cef_ver_codec << CHROME_VERSION_PATCH;
-
 	}
 
 	info["LIBCEF_VERSION"] = cef_ver_codec.str();
 	// [S24] the engine actually in use, as one line for the About window
 	info["WEB_ENGINE"] = s24_use_webview2()
-		? "WebView2 " + get_webview2_runtime_version()
+		? "WebView2 " + get_webview2_display_version()
 		: llformat("CEF (Chromium %d.%d.%d.%d)", CHROME_VERSION_MAJOR, CHROME_VERSION_MINOR, CHROME_VERSION_BUILD, CHROME_VERSION_PATCH);
 
 	std::ostringstream vlc_ver_codec;
@@ -4506,6 +4198,7 @@ LLSD LLAppViewer::getViewerInfo() const
 	return info;
 }
 
+// [LL] Format getViewerInfo() as the About/support text.
 std::string LLAppViewer::getViewerInfoString(bool default_string) const
 {
 	std::ostringstream support;
@@ -4571,10 +4264,6 @@ std::string LLAppViewer::getViewerInfoString(bool default_string) const
 	support << "\n\n" << LLTrans::getString("AboutSettings", args, default_string);
 
 	support << "\n\n" << LLTrans::getString("AboutLibs", args, default_string);
-	if (info.has("COMPILER"))
-	{
-		support << "\n" << LLTrans::getString("AboutCompiler", args, default_string);
-	}
 	if (info.has("PACKETS_IN"))
 	{
 		support << '\n' << LLTrans::getString("AboutTraffic", args, default_string);
@@ -4588,24 +4277,23 @@ std::string LLAppViewer::getViewerInfoString(bool default_string) const
 	return support.str();
 }
 
+// [LL] Store live state (window position, map scale, draw distance) into settings before saving.
 void LLAppViewer::cleanupSavedSettings()
 {
-	gSavedSettings.setBOOL("UseEnergy", true);              // force toggle to turn off, since sends message to simulator
-
-
 	gSavedSettings.setBOOL("ShowObjectUpdates", gShowObjectUpdates);
 
-	if (gDebugView)
+	// [S24] the console is only shown after login, so earlier it always reads as hidden
+	if (gDebugView && LLStartUp::getStartupState() >= STATE_STARTED)
 	{
 		gSavedSettings.setBOOL("ShowDebugConsole", gDebugView->mDebugConsolep->getVisible());
 	}
 
-	// save window position if not maximized
-	// as we don't track it in callbacks
+	// [S24] the position is not tracked in callbacks; skip it when maximised, or
+	// minimised (Windows then reports -32000)
 	if (NULL != gViewerWindow)
 	{
 		bool maximized = gViewerWindow->getWindow()->getMaximized();
-		if (!maximized)
+		if (!maximized && !gViewerWindow->getWindow()->getMinimized())
 		{
 			LLCoordScreen window_pos;
 
@@ -4618,21 +4306,21 @@ void LLAppViewer::cleanupSavedSettings()
 	}
 
 	gSavedSettings.setF32("MapScale", LLWorldMapView::getScaleSetting());
-
-	// Some things are cached in LLAgent.
-	if (gAgent.isInitialized())
-	{
-		gSavedSettings.setF32("RenderFarClip", gAgentCamera.mDrawDistance);
-	}
 }
 
-// [S24] The cache can be any folder the user picked (a drive root, Documents), so outside the default folder
-// only files named the way the viewer names its own cache files are deleted from the top level.
+// +-------------------------------------------------------------------------+
+// | CACHE FILES AND DIAGNOSTICS - owned-file cleanup, system info, dump     |
+// |   files                                                                 |
+// +-------------------------------------------------------------------------+
+
+// [S24] True if the cache is in the default folder.
 static bool is_default_cache_location()
 {
 	return gDirUtilp->getCacheDir() == gDirUtilp->getCacheDir(true);
 }
 
+// [S24] True if the name is one the viewer gives its own cache files.
+// The cache may be a user folder, so anything else must be left alone.
 static bool is_viewer_cache_file(const std::string& name)
 {
 	std::string rest = name;
@@ -4663,6 +4351,7 @@ static bool is_viewer_cache_file(const std::string& name)
 		|| named("avatar_name_cache", ".xml") || named("name.", ".cache") || named("texture_list_", ".xml");
 }
 
+// [S24] Delete matching top-level cache files; outside the default folder only viewer-named ones.
 static void delete_cache_top_level_files(const std::string& mask)
 {
 	const std::string cache_dir = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, "");
@@ -4687,17 +4376,55 @@ static void delete_cache_top_level_files(const std::string& mask)
 	}
 }
 
+// [S24] Remove the syntax_<uuid> folders so a damaged one is fetched again. Outside the default
+// cache folder only the files inside them are deleted, and a folder goes only once empty.
+static void delete_syntax_cache_folders()
+{
+	const std::string cache_dir = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, "");
+	const std::string prefix = "syntax_";
+	std::vector<std::string> folders;
+	std::string name;
+	LLDirIterator iter(cache_dir, prefix + "*");
+	while (iter.next(name))
+	{
+		if (name.size() == prefix.size() + UUID_STR_LENGTH - 1 && LLUUID::validate(name.substr(prefix.size()))
+			&& LLFile::isdir(gDirUtilp->add(cache_dir, name)))
+		{
+			folders.push_back(gDirUtilp->add(cache_dir, name));
+		}
+	}
+	for (const std::string& folder : folders)
+	{
+		if (is_default_cache_location())
+		{
+			gDirUtilp->deleteDirAndContents(folder);
+		}
+		else
+		{
+			gDirUtilp->deleteFilesInDir(folder, "*.xml");
+			LLFile::rmdir(folder);
+		}
+	}
+}
+
+// [LL] Delete cache files matching a mask.
 void LLAppViewer::removeCacheFiles(const std::string& file_mask)
 {
+	// [S24] the cache is shared with a running first instance
+	if (mSecondInstance)
+	{
+		return;
+	}
 	delete_cache_top_level_files(file_mask);
 }
 
+// [LL] Fill and save the system section of the debug info.
 void LLAppViewer::writeSystemInfo()
 {
 	if (!gDebugInfo.has("Dynamic"))
 		gDebugInfo["Dynamic"] = LLSD::emptyMap();
 
-	gDebugInfo["SLLog"] = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "KV-S24.old");  //LLError::logFileName();
+	gDebugInfo["SLLog"] = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, VIEWER_OLD_LOG_NAME);
 
 	gDebugInfo["ClientInfo"]["Name"] = LLVersionInfo::instance().getChannel();
 	gDebugInfo["ClientInfo"]["MajorVersion"] = LLVersionInfo::instance().getMajor();
@@ -4739,23 +4466,6 @@ void LLAppViewer::writeSystemInfo()
 		gDebugInfo["CrashHostUrl"] = crashHostUrl;
 	}
 
-	// Dump some debugging info (not for S24 this info will skew LL stats)
-	LL_INFOS("SystemInfo") << "Application: " << LLTrans::getString("APP_NAME") << LL_ENDL;
-	LL_INFOS("SystemInfo") << "Version: " << LLVersionInfo::instance().getChannelAndVersion() << LL_ENDL;
-
-	// Dump the local time and time zone
-	time_t now;
-	time(&now);
-	char tbuffer[256];		/* Flawfinder: ignore */
-	strftime(tbuffer, 256, "%Y-%m-%dT%H:%M:%S %Z", localtime(&now));
-	LL_INFOS("SystemInfo") << "Local time: " << tbuffer << LL_ENDL;
-
-	// query some system information
-	LL_INFOS("SystemInfo") << "CPU info:\n" << gSysCPU << LL_ENDL;
-	LL_INFOS("SystemInfo") << "Memory info:\n" << gSysMemory << LL_ENDL;
-	LL_INFOS("SystemInfo") << "OS: " << LLOSInfo::instance().getOSStringSimple() << LL_ENDL;
-	LL_INFOS("SystemInfo") << "OS info: " << LLOSInfo::instance() << LL_ENDL;
-
 	gDebugInfo["SettingsFilename"] = gSavedSettings.getString("ClientSettingsFile");
 	gDebugInfo["ViewerExePath"] = gDirUtilp->getExecutablePathAndName();
 	gDebugInfo["CurrentPath"] = gDirUtilp->getCurPath();
@@ -4775,44 +4485,11 @@ void LLAppViewer::writeSystemInfo()
 	writeDebugInfo(); // Save out debug_info.log early, in case of crash.
 }
 
-//For whatever reason, in Windows when using OOP server for breakpad, the callback to get the
-//name of the dump file is not getting triggered by the breakpad library.   Unfortunately they
-//also didn't see fit to provide a simple query request across the pipe to get this name either.
-//Since we are putting our output in a runtime generated directory and we know the header data in
-//the dump format, we can however use the following hack to identify our file.
-// TODO make this a member function.
-void getFileList()
-{
-	std::stringstream filenames;
+// +-------------------------------------------------------------------------+
+// | CRASH MARKERS - detect how the last run ended                           |
+// +-------------------------------------------------------------------------+
 
-	typedef std::vector<std::string> vec;
-	std::string pathname = gDirUtilp->getExpandedFilename(LL_PATH_DUMP, "");
-	vec file_vec = gDirUtilp->getFilesInDir(pathname);
-	for (vec::const_iterator iter = file_vec.begin(); iter != file_vec.end(); ++iter)
-	{
-		filenames << *iter << " ";
-		if ((iter->length() > 30) && (iter->rfind(".dmp") == (iter->length() - 4)))
-		{
-			std::string fullname = pathname + *iter;
-			llifstream fdat(fullname.c_str(), std::ifstream::binary);
-			if (fdat)
-			{
-				char buf[5];
-				fdat.read(buf, 4);
-				fdat.close();
-				if (!strncmp(buf, "MDMP", 4))
-				{
-					gDebugInfo["Dynamic"]["MinidumpPath"] = fullname;
-					break;
-				}
-			}
-		}
-	}
-	filenames << std::endl;
-	gDebugInfo["Dynamic"]["DumpDirContents"] = filenames.str();
-}
-
-// static
+// [LL] Write the viewer version into a marker file.
 void LLAppViewer::recordMarkerVersion(LLAPRFile& marker_file)
 {
 	std::string marker_version(LLVersionInfo::instance().getChannelAndVersion());
@@ -4828,41 +4505,22 @@ void LLAppViewer::recordMarkerVersion(LLAPRFile& marker_file)
 	marker_file.write(marker_version.data(), static_cast<S32>(marker_version.length()));
 }
 
+// [LL] True if the marker file was written by this version.
 bool LLAppViewer::markerIsSameVersion(const std::string& marker_name) const
 {
-	bool sameVersion = false;
-
-	std::string my_version(LLVersionInfo::instance().getChannelAndVersion());
-	char marker_data[MAX_MARKER_LENGTH];
-	S32  marker_version_length;
-
-	LLAPRFile marker_file;
-	marker_file.open(marker_name, LL_APR_RB);
-	if (marker_file.getFileHandle())
-	{
-		marker_version_length = marker_file.read(marker_data, sizeof(marker_data));
-		std::string marker_string(marker_data, marker_version_length);
-		size_t pos = marker_string.find('\n');
-		if (pos != std::string::npos)
-		{
-			marker_string = marker_string.substr(0, pos);
-		}
-		if (0 == my_version.compare(0, my_version.length(), marker_string, 0, marker_string.length()))
-		{
-			sameVersion = true;
-		}
-		LL_DEBUGS("MarkerFile") << "Compare markers for '" << marker_name << "': "
-			<< "\n   mine '" << my_version << "'"
-			<< "\n marker '" << marker_string << "'"
-			<< "\n " << (sameVersion ? "same" : "different") << " version"
-			<< LL_ENDL;
-		marker_file.close();
-	}
-	return sameVersion;
+	std::string data;
+	return getMarkerData(marker_name, data);
 }
 
+// [LL] Append this session id to the exec marker.
 void LLAppViewer::recordSessionToMarker()
 {
+	// [S24] a second instance does not own the marker
+	if (mSecondInstance || !mMarkerFile.getFileHandle())
+	{
+		return;
+	}
+
 	std::string marker_version(LLVersionInfo::instance().getChannelAndVersion());
 	std::string uuid_str = "\n" + gAgentSessionID.asString();
 	if (marker_version.length() + uuid_str.length() > MAX_MARKER_LENGTH)
@@ -4877,6 +4535,7 @@ void LLAppViewer::recordSessionToMarker()
 	mMarkerFile.write(uuid_str.data(), (S32)uuid_str.length());
 }
 
+// [LL] Session id stored in a marker.
 LLUUID LLAppViewer::getMarkerSessionId(const std::string& marker_name) const
 {
 	std::string data;
@@ -4887,6 +4546,7 @@ LLUUID LLAppViewer::getMarkerSessionId(const std::string& marker_name) const
 	return LLUUID();
 }
 
+// [LL] Error code stored in a marker; -1 if unreadable or from another version.
 S32 LLAppViewer::getMarkerErrorCode(const std::string& marker_name) const
 {
 	std::string data;
@@ -4898,12 +4558,17 @@ S32 LLAppViewer::getMarkerErrorCode(const std::string& marker_name) const
 		}
 		else
 		{
-			return std::stoi(data);
+			// [S24] a damaged marker must not throw: it is only removed after it has been read
+			const size_t first = llmin(data.find_first_not_of(" \t\r\n"), data.size());
+			S32 code = 0;
+			std::from_chars(data.data() + first, data.data() + data.size(), code);
+			return code;
 		}
 	}
 	return -1;
 }
 
+// [LL] Read a marker's data; fails if it is from another version.
 bool LLAppViewer::getMarkerData(const std::string& marker_name, std::string& data) const
 {
 	bool sameVersion = false;
@@ -4943,6 +4608,8 @@ bool LLAppViewer::getMarkerData(const std::string& marker_name, std::string& dat
 	return false;
 }
 
+// [LL] Work out how the last run ended from the exec, logout and error markers, and lock the exec marker.
+// A locked exec marker means another instance is running. Also starts logging.
 void LLAppViewer::processMarkerFiles()
 {
 	//We've got 4 things to test for here
@@ -4952,13 +4619,14 @@ void LLAppViewer::processMarkerFiles()
 	// - Other Crash (SecondLife.error_marker present)
 	// These checks should also remove these files for the last 2 cases if they currently exist
 
-	std::ostringstream marker_log_stream;
+	bool marker_found = false;
 	bool marker_is_same_version = true;
 	// first, look for the marker created at startup and deleted on a clean exit
 	mMarkerFileName = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, MARKER_FILE_NAME);
 	if (LLAPRFile::isExist(mMarkerFileName, NULL, LL_APR_RB))
 	{
 		// File exists...
+		marker_found = true;
 		// first, read it to see if it was created by the same version (we need this later)
 		marker_is_same_version = markerIsSameVersion(mMarkerFileName);
 		if (marker_is_same_version)
@@ -4967,12 +4635,11 @@ void LLAppViewer::processMarkerFiles()
 		}
 
 		// now test to see if this file is locked by a running process (try to open for write)
-		marker_log_stream << "Checking exec marker file for lock...";
-		mMarkerFile.open(mMarkerFileName, LL_APR_WB);
+		// [S24] global pool: held all session, it would keep the volatile pool from clearing
+		mMarkerFile.open(mMarkerFileName, LL_APR_WB, true);
 		apr_file_t* fMarker = mMarkerFile.getFileHandle();
 		if (!fMarker)
 		{
-			marker_log_stream << "Exec marker file open failed - assume it is locked.";
 			mSecondInstance = true; // lock means that instance is running.
 		}
 		else
@@ -4980,20 +4647,15 @@ void LLAppViewer::processMarkerFiles()
 			// We were able to open it, now try to lock it ourselves...
 			if (apr_file_lock(fMarker, APR_FLOCK_NONBLOCK | APR_FLOCK_EXCLUSIVE) != APR_SUCCESS)
 			{
-				marker_log_stream << "Locking exec marker failed.";
 				mSecondInstance = true; // lost a race? be conservative
 			}
 			else
 			{
 				// No other instances; we've locked this file now, so record our version; delete on quit.
 				recordMarkerVersion(mMarkerFile);
-				marker_log_stream << "Exec marker file existed but was not locked; rewritten.";
 			}
 		}
 		initLoggingAndGetLastDuration();
-
-		std::string marker_log_msg(marker_log_stream.str());
-		LL_INFOS("MarkerFile") << marker_log_msg << LL_ENDL;
 
 		if (mSecondInstance)
 		{
@@ -5042,13 +4704,15 @@ void LLAppViewer::processMarkerFiles()
 	// check for any last exec event report based on whether or not it happened during logout
 	// (the logout marker is created when logout begins)
 	std::string logout_marker_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, LOGOUT_MARKER_FILE_NAME);
-	if (LLAPRFile::isExist(logout_marker_file, NULL, LL_APR_RB))
+	// [S24] a second instance leaves the logout and error markers to the first
+	if (!mSecondInstance && LLAPRFile::isExist(logout_marker_file, NULL, LL_APR_RB))
 	{
+		marker_found = true;
 		if (markerIsSameVersion(logout_marker_file))
 		{
 			// Either froze, got killed or somehow crash was not caught
 			gLastExecEvent = LAST_EXEC_LOGOUT_UNKNOWN;
-			LL_INFOS("MarkerFile") << "Logout crash marker '" << logout_marker_file << "', changing LastExecEvent to LOGOUT_FROZE" << LL_ENDL;
+			LL_INFOS("MarkerFile") << "Logout crash marker '" << logout_marker_file << "', changing LastExecEvent to LOGOUT_UNKNOWN" << LL_ENDL;
 		}
 		else
 		{
@@ -5058,12 +4722,14 @@ void LLAppViewer::processMarkerFiles()
 	}
 	// and last refine based on whether or not a marker created during a non-llerr crash is found
 	std::string error_marker_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, ERROR_MARKER_FILE_NAME);
-	if (LLAPRFile::isExist(error_marker_file, NULL, LL_APR_RB))
+	if (!mSecondInstance && LLAPRFile::isExist(error_marker_file, NULL, LL_APR_RB))
 	{
+		marker_found = true;
 		S32 marker_code = getMarkerErrorCode(error_marker_file);
 		if (marker_code >= 0)
 		{
-			if (gLastExecEvent == LAST_EXEC_LOGOUT_FROZE)
+			// [S24] a logout marker alone reads as LOGOUT_UNKNOWN; an error marker beside it means the logout crashed
+			if (gLastExecEvent == LAST_EXEC_LOGOUT_UNKNOWN)
 			{
 				gLastExecEvent = LAST_EXEC_LOGOUT_CRASH;
 				LL_INFOS("MarkerFile") << "Error marker '" << error_marker_file << "' crashed, setting LastExecEvent to LOGOUT_CRASH" << LL_ENDL;
@@ -5085,8 +4751,16 @@ void LLAppViewer::processMarkerFiles()
 		}
 		LLAPRFile::remove(error_marker_file);
 	}
+
+	// [S24] the one line that says how the last run was classified
+	if (marker_found)
+	{
+		LL_WARNS("MarkerFile") << "Previous run: LastExecEvent " << (S32)gLastExecEvent
+			<< (mSecondInstance ? ", another instance is running" : "") << LL_ENDL;
+	}
 }
 
+// [LL] Remove our exec and logout markers; a second instance leaves them.
 void LLAppViewer::removeMarkerFiles()
 {
 	if (!mSecondInstance)
@@ -5119,6 +4793,7 @@ void LLAppViewer::removeMarkerFiles()
 	}
 }
 
+// [LL] On clean exit remove the dump directory, and a second instance's log.
 void LLAppViewer::removeDumpDir()
 {
 	//Call this routine only on clean exit.  Crash reporter will clean up
@@ -5137,7 +4812,21 @@ void LLAppViewer::removeDumpDir()
 	}
 }
 
-// [S24] only from points past which abortQuit() cannot stop the quit: the console has no close button
+// +-------------------------------------------------------------------------+
+// | QUIT - requests, confirmations, aborts                                  |
+// +-------------------------------------------------------------------------+
+
+namespace
+{
+	std::atomic<bool> sOutOfMemoryClaimed{ false };     // [S24] one thread runs the soft quit
+	std::atomic<bool> sOutOfMemoryAcknowledged{ false }; // [S24] its message box has been closed
+	bool sSnapshotInProgress = false; // [S24] saveFinalSnapshot() runs a frame of its own
+	bool sUploadWaitStarted = false;  // [S24] the quit is waiting on uploads
+	LLTimer sUploadWaitTimer;
+}
+
+// [S24] Show the shutdown console if one is pending.
+// Only call past the point where abortQuit() could stop the quit: the console has no close button.
 void LLAppViewer::showPendingShutdownConsole()
 {
 	if (mShutdownConsolePending)
@@ -5148,12 +4837,22 @@ void LLAppViewer::showPendingShutdownConsole()
 	}
 }
 
+// [LL] Set the app quitting, with no logout handshake.
 void LLAppViewer::forceQuit()
 {
 	showPendingShutdownConsole(); // [S24]
+	// [S24] paths that never reach idleShutdown() still save the RAM cache. Not when
+	// out of memory, or when Windows is ending the session and allows only a second.
+	if (!LLApp::isExiting() && !mSessionEnding && !sOutOfMemoryClaimed
+		&& LLStartUp::getStartupState() >= STATE_STARTED
+		&& !mSecondInstance && gSavedSettings.getBOOL("KVRAMCacheEnabled") && KVRAMCache::instanceExists())
+	{
+		KVRAMCache::getInstance()->beginShutdownFlush();
+	}
 	LLApp::setQuitting();
 }
 
+// [LL] Flush IO, send logout and _exit().
 void LLAppViewer::fastQuit(S32 error_code)
 {
 	// finish pending transfers
@@ -5170,9 +4869,11 @@ void LLAppViewer::fastQuit(S32 error_code)
 	_exit(final_error_code);
 }
 
+// [LL] Start a graceful quit: metrics, floaters, stats and RAM cache flush.
+// Quits at once if disconnected or not fully started; repeat calls are ignored.
 void LLAppViewer::requestQuit()
 {
-	LL_INFOS() << "requestQuit" << LL_ENDL;
+	LL_WARNS() << "requestQuit" << LL_ENDL;
 
 	// Quit already in progress: ignore repeats so gLogoutTimer is not reset
 	// and metrics/stats are not resent. Also covers outOfMemorySoftQuit(),
@@ -5210,10 +4911,10 @@ void LLAppViewer::requestQuit()
 	}
 
 	// Try to send metrics back to the grid
-	metricsSend(!gDisconnected);
+	metricsSend(true);
 
 	// Try to send last batch of avatar rez metrics.
-	if (!gDisconnected && isAgentAvatarValid())
+	if (isAgentAvatarValid())
 	{
 		gAgentAvatarp->updateAvatarRezMetrics(true); // force a last packet to be sent.
 	}
@@ -5240,16 +4941,9 @@ void LLAppViewer::requestQuit()
 
 	gLogoutTimer.reset();
 	mQuitRequested = true;
-
-	// S24: kick off the RAM-cache shutdown flush as early as possible, so it
-	// runs in parallel with the rest of this quit sequence instead of only
-	// getting whatever time is left once cleanup() reaches KVRAMCache::shutdown().
-	if (gSavedSettings.getBOOL("KVRAMCacheEnabled") && KVRAMCache::instanceExists())
-	{
-		KVRAMCache::getInstance()->beginShutdownFlush();
-	}
 }
 
+// [LL] Confirm dialog answer: arm the console (and factory reset) before requesting the quit.
 static bool finish_quit(const LLSD& notification, const LLSD& response)
 {
 	S32 option = LLNotificationsUtil::getSelectedOption(notification, response);
@@ -5271,6 +4965,7 @@ static bool finish_quit(const LLSD& notification, const LLSD& response)
 }
 static LLNotificationFunctorRegistration finish_quit_reg("ConfirmQuit", finish_quit);
 
+// [LL] User asked to quit: confirm first unless disconnected or on the progress screen.
 void LLAppViewer::userQuit(bool factory_reset)
 {
 	LL_WARNS() << "User requested quit" << LL_ENDL;
@@ -5305,12 +5000,14 @@ void LLAppViewer::userQuit(bool factory_reset)
 	}
 }
 
+// [LL] Force quit once the early exit notice is dismissed.
 static bool finish_early_exit(const LLSD& notification, const LLSD& response)
 {
 	LLAppViewer::instance()->forceQuit();
 	return false;
 }
 
+// [LL] Disconnect and quit after showing the named notification.
 void LLAppViewer::earlyExit(const std::string& name, const LLSD& substitutions)
 {
 	LL_WARNS() << "app_early_exit: " << name << LL_ENDL;
@@ -5318,7 +5015,7 @@ void LLAppViewer::earlyExit(const std::string& name, const LLSD& substitutions)
 	LLNotificationsUtil::add(name, substitutions, LLSD(), finish_early_exit);
 }
 
-// case where we need the viewer to exit without any need for notifications
+// [LL] Disconnect and quit with no notification.
 void LLAppViewer::earlyExitNoNotify()
 {
 	LL_WARNS() << "app_early_exit with no notification." << LL_ENDL;
@@ -5326,15 +5023,22 @@ void LLAppViewer::earlyExitNoNotify()
 	finish_early_exit(LLSD(), LLSD());
 }
 
+// [LL] Cancel a pending quit and disarm factory reset and the console.
 void LLAppViewer::abortQuit()
 {
-	LL_INFOS() << "abortQuit()" << LL_ENDL;
+	LL_WARNS() << "abortQuit()" << LL_ENDL;
 	mQuitRequested = false;
 	mClosingFloaters = false;
+	sUploadWaitStarted = false; // [S24]
 	mFactoryResetArmed = false; // [S24]
 	mShutdownConsolePending = false; // [S24]
 }
 
+// +-------------------------------------------------------------------------+
+// | CACHE SETUP - migration, versions, purge                                |
+// +-------------------------------------------------------------------------+
+
+// [LL] Once, when flagged, move the old cache files to the new location and remove the old folder.
 void LLAppViewer::migrateCacheDirectory()
 {
 	if (gSavedSettings.getBOOL("MigrateCacheDirectory"))
@@ -5379,19 +5083,15 @@ void LLAppViewer::migrateCacheDirectory()
 	}
 }
 
-//static
+// [LL] Texture cache format version; bump when the format changes.
 U32 LLAppViewer::getTextureCacheVersion()
 {
-	// Viewer texture cache version, change if the texture cache format changes.
-	// 2021-03-10 Bumping up by one to help obviate texture cache issues with
-	//            Simple Cache Viewer - see SL-14985 for more information
-	//const U32 TEXTURE_CACHE_VERSION = 8;
 	const U32 TEXTURE_CACHE_VERSION = 9;
 
 	return TEXTURE_CACHE_VERSION;
 }
 
-//static
+// [LL] Disk cache format version; bump when the format changes.
 U32 LLAppViewer::getDiskCacheVersion()
 {
 	// Viewer disk cache version introduced in Simple Cache Viewer, change if the cache format changes.
@@ -5400,7 +5100,7 @@ U32 LLAppViewer::getDiskCacheVersion()
 	return DISK_CACHE_VERSION;
 }
 
-//static
+// [LL] Object cache format version; bump when the format changes.
 U32 LLAppViewer::getObjectCacheVersion()
 {
 	// Viewer object cache version, change if object update
@@ -5410,6 +5110,7 @@ U32 LLAppViewer::getObjectCacheVersion()
 	return INDRA_OBJECT_CACHE_VERSION;
 }
 
+// [LL] Set up cache location, purges and the texture, object, disk and RAM caches.
 bool LLAppViewer::initCache()
 {
 	mPurgeCache = false;
@@ -5425,7 +5126,8 @@ bool LLAppViewer::initCache()
 	const uintmax_t MAX_CACHE_SIZE = 32768ll * MB;
 	const uintmax_t setting_cache_total_size = uintmax_t(gSavedSettings.getU32("CacheSize")) * MB;
 	const uintmax_t cache_total_size = llclamp(setting_cache_total_size, MIN_CACHE_SIZE, MAX_CACHE_SIZE);
-	const F64 disk_cache_percent = gSavedSettings.getF32("DiskCachePercentOfTotal");
+	// [S24] outside 0-100 one of the two sizes would go negative
+	const F64 disk_cache_percent = llclamp(gSavedSettings.getF32("DiskCachePercentOfTotal"), 0.f, 100.f);
 	const F64 texture_cache_percent = 100.0 - disk_cache_percent;
 
 	// note that the maximum size of this cache is defined as a percentage of the
@@ -5460,7 +5162,7 @@ bool LLAppViewer::initCache()
 			texture_cache_mismatch = true;
 		}
 
-		// S24: purge logs if requested, before the logging system opens files
+		// S24: purge logs if requested; the live log and the markers stay
 		if (gSavedSettings.getBOOL("PurgeLogsOnNextStartup"))
 		{
 			LL_INFOS("AppCache") << "S24: Startup logs purge requested" << LL_ENDL;
@@ -5469,9 +5171,15 @@ bool LLAppViewer::initCache()
 			std::string logs_dir = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, "");
 			if (LLFile::isdir(logs_dir))
 			{
-				// Delete all log files - safe because logging hasn't opened files yet
-				S32 deleted = gDirUtilp->deleteFilesInDir(logs_dir, "*");
-				LL_INFOS("AppCache") << "S24: Deleted " << deleted << " log files from " << logs_dir << LL_ENDL;
+				// [S24] one file at a time, so a locked one does not end the purge
+				const std::string live_log = gDirUtilp->getBaseFileName(LLError::logFileName());
+				for (const std::string& name : gDirUtilp->getFilesInDir(logs_dir))
+				{
+					if (name != live_log && !LLStringUtil::endsWith(name, "_marker"))
+					{
+						LLFile::remove(gDirUtilp->add(logs_dir, name));
+					}
+				}
 			}
 		}
 
@@ -5505,6 +5213,7 @@ bool LLAppViewer::initCache()
 	if (!gDirUtilp->setCacheDir(gSavedSettings.getString("CacheLocation")))
 	{
 		LL_WARNS("AppCache") << "Unable to set cache location" << LL_ENDL;
+		gDirUtilp->setCacheDir(std::string()); // [S24] default folder, not the one just purged
 		gSavedSettings.setString("CacheLocation", "");
 		gSavedSettings.setString("CacheLocationTopFolder", "");
 		gSavedSettings.setString("NewCacheLocation", "");
@@ -5517,20 +5226,10 @@ bool LLAppViewer::initCache()
 	// S24: Initialize KVRAMCache (passive texture buffer)
 	if (gSavedSettings.getBOOL("KVRAMCacheEnabled"))
 	{
-		U32 ram_cache_mb = gSavedSettings.getU32("KVRAMCacheRAMBudgetMB");
-		LL_INFOS("AppCache") << "Initializing KVRAM Cache (passive texture buffer)" << LL_ENDL;
-		LL_INFOS("AppCache") << "  RAM Cache Budget: " << ram_cache_mb << " MB" << LL_ENDL;
-		LL_INFOS("AppCache") << "  NOTE: Ensure system has sufficient RAM beyond this allocation" << LL_ENDL;
-		LL_INFOS("AppCache") << "  Recommended: 16GB+ total system RAM when cache enabled" << LL_ENDL;
-
 		KVRAMCache::getInstance()->initializeFromSettings();
 
 		// FIFO deck handles aging naturally through grace-period rotation
 		// No need for explicit region-change aging
-	}
-	else
-	{
-		LL_INFOS("AppCache") << "KVRAM Cache disabled in settings" << LL_ENDL;
 	}
 
 	if (!read_only)
@@ -5584,11 +5283,13 @@ bool LLAppViewer::initCache()
 	return true;
 }
 
+// [LL] Queue work for the main loop.
 void LLAppViewer::addOnIdleCallback(const std::function<void()>& cb)
 {
 	gMainloopWork.post(cb);
 }
 
+// [LL] Load user key bindings, falling back to the defaults.
 void LLAppViewer::loadKeyBindings()
 {
 	std::string key_bindings_file = gDirUtilp->getExpandedFilename(LL_PATH_USER_SETTINGS, "key_bindings.xml");
@@ -5605,17 +5306,8 @@ void LLAppViewer::loadKeyBindings()
 	LLUrlRegistry::instance().setKeybindingHandler(&gViewerInput);
 }
 
-// S24: deliberately a no-op, not a selective clean. CEF manages a full
-// Chrome-profile layout (<hostname>\Default\Network\Cookies) under each
-// cache folder, not a flat one - a prior version of this function deleted
-// anything not named "Cookies"/"Cookies-journal"/"Local Storage" directly
-// inside each folder, which meant the whole "Default" directory (never
-// matching that allowlist) was wiped every startup. Hostname-keying already
-// bounds the folder count to the small, stable set of domains actually
-// visited, so purging contents isn't worth the risk of guessing CEF's
-// internal layout wrong again. Left as a named function, not removed, so a
-// future real need to reclaim disk space has an obvious place to add a
-// clean scoped to CEF's documented profile folder names.
+// [LL] Deliberately a no-op: CEF keeps a nested profile layout, and selective cleaning wiped it.
+// Any future clean must be limited to CEF's documented profile folders.
 void LLAppViewer::purgeCefStaleCaches()
 {
 	// TODO: we really shouldn't use a hard coded name for the cache folder here...
@@ -5626,6 +5318,7 @@ void LLAppViewer::purgeCefStaleCaches()
 	}
 }
 
+// [LL] Purge texture, object, shader and other cache files.
 void LLAppViewer::purgeCache()
 {
 	LL_INFOS("AppCache") << "Purging Cache and Texture Cache..." << LL_ENDL;
@@ -5634,9 +5327,13 @@ void LLAppViewer::purgeCache()
 	LLViewerShaderMgr::instance()->clearShaderCache();
 	purgeCefStaleCaches();
 	removeCacheFiles("*");
+	if (!mSecondInstance)
+	{
+		delete_syntax_cache_folders();
+	}
 }
 
-//purge cache immediately, do not wait until the next login.
+// [LL] Purge the texture and object caches now rather than at next login.
 void LLAppViewer::purgeCacheImmediate()
 {
 	LL_INFOS("AppCache") << "Purging Object Cache and Texture Cache immediately..." << LL_ENDL;
@@ -5656,17 +5353,23 @@ void LLAppViewer::purgeCacheImmediate()
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | DISCONNECT AND NAME CACHE - forced logout, final snapshot, names        |
+// +-------------------------------------------------------------------------+
+
+// [LL] Application name for user text.
 std::string LLAppViewer::getSecondLifeTitle() const
 {
 	return LLTrans::getString("APP_NAME");
 }
 
+// [LL] Window title set at startup.
 std::string LLAppViewer::getWindowTitle() const
 {
 	return gWindowTitle;
 }
 
-// Callback from a dialog indicating user was logged out.
+// [LL] Logged-out dialog answer: quit if chosen.
 bool finish_disconnect(const LLSD& notification, const LLSD& response)
 {
 	S32 option = LLNotificationsUtil::getSelectedOption(notification, response);
@@ -5678,13 +5381,14 @@ bool finish_disconnect(const LLSD& notification, const LLSD& response)
 	return false;
 }
 
-// Callback from an early disconnect dialog, force an exit
+// [LL] Early disconnect dialog closed: force quit.
 bool finish_forced_disconnect(const LLSD& notification, const LLSD& response)
 {
 	LLAppViewer::instance()->forceQuit();
 	return false;
 }
 
+// [LL] Disconnect once, showing the reason; sends a simple logout if in world.
 void LLAppViewer::forceDisconnect(const std::string& mesg)
 {
 	if (gDoDisconnect)
@@ -5718,6 +5422,7 @@ void LLAppViewer::forceDisconnect(const std::string& mesg)
 	}
 }
 
+// [LL] Mangled network data: purge caches on exit, disconnect and write a minidump.
 void LLAppViewer::badNetworkHandler()
 {
 	// Dump the packet
@@ -5740,17 +5445,20 @@ void LLAppViewer::badNetworkHandler()
 		"If the problem continues, see the Tech Support FAQ at: \n"
 		"www.secondlife.com/support";
 	forceDisconnect(message.str());
-
-	LLApp::instance()->writeMiniDump();
 }
 
-// This routine may get called more than once during the shutdown process.
-// This can happen because we need to get the screenshot before the window
-// is destroyed.
+// [LL] Save the last-location screenshot once, before the window is destroyed.
 void LLAppViewer::saveFinalSnapshot()
 {
-	if (!mSavedFinalSnapshot)
+	if (!mSavedFinalSnapshot && !sSnapshotInProgress)
 	{
+		// [S24] idle() below would otherwise carry on with the quit before the capture
+		struct InProgress
+		{
+			InProgress()  { sSnapshotInProgress = true; }
+			~InProgress() { sSnapshotInProgress = false; }
+		} in_progress;
+
 		gSavedSettings.setVector3d("FocusPosOnLogout", gAgentCamera.calcFocusPositionTargetGlobal());
 		gSavedSettings.setVector3d("CameraPosOnLogout", gAgentCamera.calcCameraPositionTargetGlobal());
 		gViewerWindow->setCursor(UI_CURSOR_WAIT);
@@ -5798,6 +5506,8 @@ void LLAppViewer::saveFinalSnapshot()
 
 static const char PRODUCTION_CACHE_FORMAT_STRING[] = "%s.%s";
 static const char GRID_CACHE_FORMAT_STRING[] = "%s.%s.%s";
+
+// [LL] Name cache file path, including the grid name outside production.
 std::string get_name_cache_filename(const std::string& base_file, const std::string& extention)
 {
 	std::string filename;
@@ -5818,11 +5528,11 @@ std::string get_name_cache_filename(const std::string& base_file, const std::str
 	return filename;
 }
 
+// [LL] Import the display name and legacy name caches.
 void LLAppViewer::loadNameCache()
 {
 	// display names cache
 	std::string filename = get_name_cache_filename("avatar_name_cache", "xml");
-	LL_INFOS("AvNameCache") << filename << LL_ENDL;
 	llifstream name_cache_stream(filename.c_str());
 	if (name_cache_stream.is_open())
 	{
@@ -5841,12 +5551,16 @@ void LLAppViewer::loadNameCache()
 	llifstream cache_file(name_cache.c_str());
 	if (cache_file.is_open())
 	{
-		if (gCacheName->importFile(cache_file)) return;
+		gCacheName->importFile(cache_file);
 	}
 }
 
+// [LL] Export both name caches; skipped without a name system so stored caches are not emptied.
 void LLAppViewer::saveNameCache()
 {
+	// [S24] no name system, nothing learned: writing now would empty the stored caches
+	if (!gCacheName) { return; }
+
 	// display names cache
 	std::string filename = get_name_cache_filename("avatar_name_cache", "xml");
 	llofstream name_cache_stream(filename.c_str());
@@ -5856,14 +5570,11 @@ void LLAppViewer::saveNameCache()
 	}
 
 	// real names cache
-	if (gCacheName)
+	std::string name_cache = get_name_cache_filename("name", "cache");
+	llofstream cache_file(name_cache.c_str());
+	if (cache_file.is_open())
 	{
-		std::string name_cache = get_name_cache_filename("name", "cache");
-		llofstream cache_file(name_cache.c_str());
-		if (cache_file.is_open())
-		{
-			gCacheName->exportFile(cache_file);
-		}
+		gCacheName->exportFile(cache_file);
 	}
 }
 
@@ -5875,6 +5586,11 @@ void LLAppViewer::saveNameCache()
 */
 class LLFrameStatsTimer : public LLFrameTimer
 {
+// +-------------------------------------------------------------------------+
+// | IDLE AND SHUTDOWN - per-frame work and logout sequence                  |
+// +-------------------------------------------------------------------------+
+
+// [LL] Frame timer that starts with time already elapsed, so the first stats report is immediate.
 public:
 	LLFrameStatsTimer(F64 elapsed_already = 0.0)
 		: LLFrameTimer()
@@ -5894,37 +5610,20 @@ static LLTrace::BlockTimerStatHandle FTM_NETWORK("Network");
 static LLTrace::BlockTimerStatHandle FTM_AGENT_POSITION("Agent Position");
 static LLTrace::BlockTimerStatHandle FTM_HUD_EFFECTS("HUD Effects");
 
-///////////////////////////////////////////////////////
-// idle()
-//
-// Called every time the window is not doing anything.
-// Receive packets, update statistics, and schedule a redisplay.
-///////////////////////////////////////////////////////
-	// S24: idle() runs every frame - avoid unnecessary branching/logging here.
-
+// [LL] Per-frame work: timers, main loop queue, agent, network, objects, world, camera and audio.
+// Runs every frame, and drives idleShutdown() once a quit is requested.
 void LLAppViewer::idle()
 {
-	// ─────────────────────────────────────────────────────────────────────────
-// SECTION 1: Frame Timing & Core Updates (~0.1–0.2ms)
-// Modernised structure, identical behaviour.
-// ─────────────────────────────────────────────────────────────────────────
-
-// Frame delta timer
+	// Frame timing
 	static LLTimer sIdleTimer;
 
-	// -------------------------------------------------------------------------
-	// 1. Core timing updates
-	// -------------------------------------------------------------------------
 	LLFrameTimer::updateFrameTime();     // global frame clock
 	LLFrameTimer::updateFrameCount();    // increments global frame index
 	LLEventTimer::updateClass();         // drives event timers
 
-	// NOTE: LLApp::stepFrame() would do some of this, but LLRunner is unused.
-	// Keeping explicit calls avoids hidden behaviour changes.
+	// Explicit calls rather than LLApp::stepFrame().
 
-	// -------------------------------------------------------------------------
-	// 2. UI / animation / lifecycle updates
-	// -------------------------------------------------------------------------
+	// UI, animation and lifecycle
 	LLNotificationsUI::LLToast::updateClass();   // toast lifecycle
 	LLSmoothInterpolation::updateInterpolants(); // smooth motion
 	LLMortician::updateClass();                  // deferred deletes
@@ -5943,25 +5642,9 @@ void LLAppViewer::idle()
 	// Raw frame delta (unclamped; Section 3 handles dt sanity)
 	F32 dt_raw = sIdleTimer.getElapsedTimeAndResetF32();
 
-	// -------------------------------------------------------------------------
-	// 3. Rendering‑related state updates
-	// -------------------------------------------------------------------------
 	LLGLTFMaterialList::flushUpdates();  // GLTF material sync
 
-	// -------------------------------------------------------------------------
-	// 4. Misc. viewer systems
-	// -------------------------------------------------------------------------
-
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 2: Main Work Queue Processing (~0.5–1ms)
-	// Modernised, deterministic, and precision‑safe.
-	// ─────────────────────────────────────────────────────────────────────────
-	//
-	// We run the main-thread work queue for a bounded time slice.
-	// The user setting "MainWorkTime" is in fractional milliseconds.
-	// We convert it once per setting change, not per frame.
-	//
-
+	// Run the main-thread work queue for "MainWorkTime" milliseconds, converted only on change.
 	// Cached timeslice in nanoseconds (updated only when the setting changes)
 	static std::chrono::nanoseconds sMainWorkTimeslice{ 0 };
 
@@ -5970,7 +5653,8 @@ void LLAppViewer::idle()
 
 	// Fetch current setting
 	static LLCachedControl<F32> main_work_time(gSavedSettings, "MainWorkTime"); // [S24]
-	F32 mainWorkTimeRaw = main_work_time;
+	// [S24] never zero, or queued main-thread work would stop
+	F32 mainWorkTimeRaw = llmax((F32)main_work_time, 0.01f);
 
 	// Update cached timeslice only if the setting changed
 	if (mainWorkTimeRaw != sLastMainWorkTimeRaw)
@@ -5988,10 +5672,8 @@ void LLAppViewer::idle()
 	// Run the work queue for the configured slice
 	gMainloopWork.runFor(sMainWorkTimeslice);
 
-
-	// S24: dt is clamped only to guard against pathological spikes (debugger
-	// halts, alt-tab, driver resets), not to shape performance. gFPSClamped is
-	// smoothed for UI/telemetry only and does not affect simulation/rendering.
+	// dt is clamped only against spikes (debugger, alt-tab, driver reset).
+	// gFPSClamped is smoothed for display only.
 
 	// Reasonable dt bounds (protect against nonsense, not real frames)
 	static constexpr F32 MIN_REASONABLE_DT = 0.0005f;   // 2000 FPS ceiling
@@ -6014,13 +5696,7 @@ void LLAppViewer::idle()
 	// here.
 	LLIMProcessing::requestOfflineMessages();
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 4: Startup State Check - Early Exit Path (~0.1ms or return)
-	// ─────────────────────────────────────────────────────────────────────────
-	///////////////////////////////////
-	//
-	// Special case idle if still starting up
-	//
+	// While starting up
 	if (LLStartUp::getStartupState() < STATE_STARTED)
 	{
 		// Skip rest if idle startup returns false (essentially, no world yet)
@@ -6030,9 +5706,7 @@ void LLAppViewer::idle()
 		}
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 5: Agent State & Network Updates (~1-2ms)
-	// ─────────────────────────────────────────────────────────────────────────
+	// Agent state and network
 	F32 yaw = 0.f;				// radians
 
 	if (!gDisconnected)
@@ -6041,10 +5715,7 @@ void LLAppViewer::idle()
 		// Update spaceserver timeinfo
 		LLWorld::getInstance()->setSpaceTimeUSec(LLWorld::getInstance()->getSpaceTimeUSec() + (U64)(dt_raw * USEC_PER_SEC));
 
-		//////////////////////////////////////
-		//
 		// Update simulator agent state
-		//
 
 		static LLCachedControl<bool> rotate_right(gSavedSettings, "RotateRight"); // [S24]
 		if (rotate_right)
@@ -6103,20 +5774,10 @@ void LLAppViewer::idle()
 		send_agent_update(false);
 
 		// When appropriate, update agent location to the simulator.
-		// the agent's ephemeral ControlFlags (whether an AgentUpdate was
-		// actually sent or not) because these will be recomputed based on
-		// timing out doesn't warranty that an update will be sent,
 		gAgent.resetControlFlags();
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 6: Statistics Management (~0.1-0.5ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	//////////////////////////////////////
-	//
-	// Manage statistics
-	//
-	//
+	// Statistics
 	{
 		// Initialize the viewer_stats_timer with an already elapsed time
 		// of SEND_STATS_PERIOD so that the initial stats report will
@@ -6131,30 +5792,11 @@ void LLAppViewer::idle()
 			send_viewer_stats(include_preferences);
 			viewer_stats_timer.reset();
 		}
-
-		// S24: disabled - was spammy per-5-second debug-only logging.
-		// Print the object debugging stats
-		// static LLFrameTimer object_debug_timer;
-		// if (object_debug_timer.getElapsedTimeF32() > 5.f)
-		// {
-		// 	   object_debug_timer.reset();
-		// 	   if (gObjectList.mNumDeadObjectUpdates) { LL_INFOS() << ... }
-		// 	   if (gObjectList.mNumUnknownUpdates) { LL_INFOS() << ... }
-		// }
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 7: Network Processing (~1-2ms)
-	// ─────────────────────────────────────────────────────────────────────────
 	if (!gDisconnected)
 	{
-		////////////////////////////////////////////////
-		//
-		// Network processing
-		//
-		// NOTE: Starting at this point, we may still have pointers to "dead" objects
-		// floating throughout the various object lists.
-		//
+		// Network processing. From here the object lists may still hold dead objects.
 		idleNameCache();
 		idleNetwork();
 
@@ -6165,13 +5807,7 @@ void LLAppViewer::idle()
 		update_statistics();
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 8: UI & Event Processing (~1-2ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	//
-	// Handle the regular UI idle callbacks as well as
-	// hover callbacks
-	//
+	// UI idle and hover callbacks
 
 	{
 		// Do event notifications if necessary.  Yes, we may want to move this elsewhere.
@@ -6182,26 +5818,22 @@ void LLAppViewer::idle()
 		LLAvatarTracker::instance().idleNotifyObservers();
 	}
 
-	// S24: metricsSend() (periodic usage telemetry to LL servers) intentionally
-	// removed for privacy - do not re-add.
+	// Periodic metricsSend() telemetry was removed for privacy - do not re-add.
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 10: UI Updates (~1-2ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	// Update layonts, handle mouse events, tooltips, e t c
-	// updateUI() needs to be called even in case viewer disconected
-	// since related notification still needs handling and allows
-	// opening chat.
+	// updateUI() is needed even when disconnected, for notifications and chat.
 	gViewerWindow->updateUI();
 
 	if (gDisconnected)
 	{
+		// [S24] idleShutdown() is not reached once disconnected: finish an out of memory quit here
+		if (sOutOfMemoryAcknowledged.exchange(false))
+		{
+			forceQuit();
+		}
 		return;  // Early exit if disconnected
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 11: Teleport Processing (~varies, can be expensive)
-	// ─────────────────────────────────────────────────────────────────────────
+	// Teleport
 	if (gTeleportDisplay)
 	{
 		if (gAgent.getTeleportState() == LLAgent::TELEPORT_ARRIVING)
@@ -6221,12 +5853,7 @@ void LLAppViewer::idle()
 		return;
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 12: Agent & Camera Movement (~1-2ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	///////////////////////////////////////
 	// Agent and camera movement
-	//
 	LLCoordYUp current_mouse = gViewerWindow->getCurrentMouse();
 
 	{
@@ -6244,14 +5871,11 @@ void LLAppViewer::idle()
 	}
 
 	{
-		// S24: update independent of UI visibility so playback continues
-		// smoothly even when the UI is hidden (Ctrl+Shift+F1).
+		// Outside the UI so camera playback continues with the UI hidden.
 		LLFloaterCamera::updateCameraRecorder(gFrameDTClamped);
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 13: Object Updates & Scene Graph (~2-4ms - EXPENSIVE)
-	// ─────────────────────────────────────────────────────────────────────────
+	// Object updates
 	{
 		LL_RECORD_BLOCK_TIME(FTM_OBJECTLIST_UPDATE);
 
@@ -6262,14 +5886,7 @@ void LLAppViewer::idle()
 		}
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 14: Dead Object Cleanup (~0.5-1ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	//////////////////////////////////////
-	//
-	// Deletes objects...
-	// Has to be done after doing idleUpdates (which can kill objects)
-	//
+	// Delete dead objects; must follow idle updates, which can kill objects.
 
 	{
 		LL_RECORD_BLOCK_TIME(FTM_CLEANUP);
@@ -6281,22 +5898,9 @@ void LLAppViewer::idle()
 		LLDrawable::cleanupDeadDrawables();
 	}
 
-	//
-	// After this point, in theory we should never see a dead object
-	// in the various object/drawable lists.
-	//
+	// No dead objects should be seen past here.
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 15: HUD Effects (~0.2-0.5ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	//////////////////////////////////////
-	//
-	// Update/send HUD effects
-	//
-	// At this point, HUD effects may clean up some references to
-	// dead objects.
-	//
-
+	// HUD effects, which may still drop references to dead objects.
 	{
 		LL_RECORD_BLOCK_TIME(FTM_HUD_EFFECTS);
 		LLSelectMgr::getInstance()->updateEffects();
@@ -6304,26 +5908,14 @@ void LLAppViewer::idle()
 		LLHUDManager::getInstance()->sendEffects();
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 16: Network Data Processing (~0.5-1ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	////////////////////////////////////////
-	//
-	// Unpack layer data that we've received
-	//
+	// Unpack received layer data
 
 	{
 		LL_RECORD_BLOCK_TIME(FTM_NETWORK);
 		gVLManager.unpackData();
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 17: Surface & Region Updates (~0.5-1ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	/////////////////////////
-	//
-	// Update surfaces, and surface textures as well.
-	//
+	// Surfaces and regions
 
 	LLWorld::getInstance()->updateVisibilities();
 	{
@@ -6332,10 +5924,7 @@ void LLAppViewer::idle()
 		LLWorld::getInstance()->updateRegions(max_region_update_time);
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 18: Weather & Environmental Effects (~0.2–0.5ms)
-	// Modernised, branch‑predictor friendly, and fully valid viewer code.
-	// ─────────────────────────────────────────────────────────────────────────
+	// Wind
 
 	// This receives the agent's position in region-local coordinates.
 	LLVector3 wind_position_region;
@@ -6360,15 +5949,7 @@ void LLAppViewer::idle()
 	// Instantaneous wind vector
 	gWindVec = wind.getVelocity(wind_position_region);
 
-
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 19: World Update & Particle Systems (~1-3ms - CAN BE EXPENSIVE)
-	// ─────────────────────────────────────────────────────────────────────────
-	//////////////////////////////////////
-	//
-	// Sort and cull in the new renderer are moved to pipeline.cpp
-	// Here, particles are updated and drawables are moved.
-	//
+	// Move drawables and update particles; sort and cull are in the pipeline.
 
 	{
 		LL_RECORD_BLOCK_TIME(FTM_WORLD_UPDATE);
@@ -6377,10 +5958,7 @@ void LLAppViewer::idle()
 
 	LLWorld::getInstance()->updateParticles();
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 20: Camera Control (~0.2–0.5ms)
-	// Modernised: branch‑predictor friendly, avoids redundant virtual calls.
-	// ─────────────────────────────────────────────────────────────────────────
+	// Camera
 
 	auto& joystick = *LLViewerJoystick::getInstance();
 	const bool pilot_playing = gAgentPilot.isPlaying();
@@ -6411,10 +5989,7 @@ void LLAppViewer::idle()
 		gAgentCamera.updateCamera();
 	}
 
-
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 21: Media, Marketplace & Misc Updates (~0.5-1ms)
-	// ─────────────────────────────────────────────────────────────────────────
+	// Media and marketplace
 	// update media focus
 	LLViewerMediaFocus::getInstance()->update();
 
@@ -6422,18 +5997,13 @@ void LLAppViewer::idle()
 	LLMarketplaceInventoryImporter::update();
 	LLMarketplaceInventoryNotifications::update();
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 22: LOD Calculations (~0.5-1ms)
-	// ─────────────────────────────────────────────────────────────────────────
 	// objects and camera should be in sync, do LOD calculations now
 	{
 		LL_RECORD_BLOCK_TIME(FTM_LOD_UPDATE);
 		gObjectList.updateApparentAngles(gAgent);
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 23: Avatar Rendering & Audio (~0.5-1.5ms)
-	// ─────────────────────────────────────────────────────────────────────────
+	// Avatar render info and audio
 	// Update AV render info
 	LLAvatarRenderInfoAccountant::getInstance()->idle();
 
@@ -6453,31 +6023,25 @@ void LLAppViewer::idle()
 		}
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 24: Shutdown Processing (conditional)
-	// ─────────────────────────────────────────────────────────────────────────
-	// Handle shutdown process, for example,
-	// wait for floaters to close, send quit message,
-	// forcibly quit if it has taken too long
+	// Quit sequence
 	if (mQuitRequested)
 	{
 		idleShutdown();
 	}
-
 }
 
+// [LL] Step the quit sequence: modals, floaters, history, snapshot, uploads, logout, then force quit on reply timeout.
 void LLAppViewer::idleShutdown()
 {
-	// Wait for all modal alerts to get resolved
-	if (LLModalDialog::activeCount() > 0)
+	if (sSnapshotInProgress)
 	{
 		return;
 	}
 
-	// close IM interface
-	if (gIMMgr)
+	// Wait for all modal alerts to get resolved
+	if (LLModalDialog::activeCount() > 0)
 	{
-		gIMMgr->disconnectAllSessions();
+		return;
 	}
 
 	// Wait for all floaters to get resolved
@@ -6517,8 +6081,14 @@ void LLAppViewer::idleShutdown()
 	const F32 SHUTDOWN_UPLOAD_SAVE_TIME = 5.f;
 
 	S32 pending_uploads = gAssetStorage->getNumPendingUploads();
+	// [S24] timed from the first pending upload, not from requestQuit()
+	if (pending_uploads > 0 && !sUploadWaitStarted)
+	{
+		sUploadWaitStarted = true;
+		sUploadWaitTimer.reset();
+	}
 	if (pending_uploads > 0
-		&& gLogoutTimer.getElapsedTimeF32() < SHUTDOWN_UPLOAD_SAVE_TIME
+		&& sUploadWaitTimer.getElapsedTimeF32() < SHUTDOWN_UPLOAD_SAVE_TIME
 		&& !logoutRequestSent())
 	{
 		static S32 total_uploads = 0;
@@ -6532,8 +6102,7 @@ void LLAppViewer::idleShutdown()
 		return;
 	}
 
-	// S24: logout is not delayed waiting for telemetry uploads (that wait,
-	// up to SHUTDOWN_UPLOAD_SAVE_TIME, was removed).
+	// Logout deliberately does not wait for telemetry uploads.
 
 	// All floaters are closed.  Tell server we want to quit.
 	if (!logoutRequestSent())
@@ -6551,6 +6120,11 @@ void LLAppViewer::idleShutdown()
 		}
 
 		showPendingShutdownConsole(); // [S24] floaters resolved, logout cannot be taken back
+		// [S24] the flush runs once, so it starts only when the quit can no longer be cancelled
+		if (!mSecondInstance && gSavedSettings.getBOOL("KVRAMCacheEnabled") && KVRAMCache::instanceExists())
+		{
+			KVRAMCache::getInstance()->beginShutdownFlush();
+		}
 		sendLogoutRequest();
 
 		// Wait for a LogoutReply message
@@ -6576,6 +6150,11 @@ void LLAppViewer::idleShutdown()
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | NETWORK AND DISCONNECT - logout, markers, messages, teardown            |
+// +-------------------------------------------------------------------------+
+
+// [LL] Write the logout marker and send LogoutRequest, once.
 void LLAppViewer::sendLogoutRequest()
 {
 	if (!mLogoutRequestSent && gMessageSystem)
@@ -6592,7 +6171,6 @@ void LLAppViewer::sendLogoutRequest()
 					mLogoutMarkerFile.open(mLogoutMarkerFileName, LL_APR_WB);
 					if (mLogoutMarkerFile.getFileHandle())
 					{
-						LL_INFOS("MarkerFile") << "Created logout marker file '" << mLogoutMarkerFileName << "' " << LL_ENDL;
 						recordMarkerVersion(mLogoutMarkerFile);
 					}
 					else
@@ -6610,28 +6188,14 @@ void LLAppViewer::sendLogoutRequest()
 				LL_WARNS("MarkerFile") << "Cannot create logout marker file " << mLogoutMarkerFileName << LL_ENDL;
 			}
 		}
-		else
-		{
-			LL_INFOS("MarkerFile") << "Did not logout marker file because this is a second instance" << LL_ENDL;
-		}
 
-		LLMessageSystem* msg = gMessageSystem;
-		msg->newMessageFast(_PREHASH_LogoutRequest);
-		msg->nextBlockFast(_PREHASH_AgentData);
-		msg->addUUIDFast(_PREHASH_AgentID, gAgent.getID());
-		msg->addUUIDFast(_PREHASH_SessionID, gAgent.getSessionID());
-		gAgent.sendReliableMessage();
-
-		LL_INFOS("Agent") << "Logging out as agent: " << gAgent.getID() << " Session: " << gAgent.getSessionID() << LL_ENDL;
-
-		gLogoutTimer.reset();
-		gLogoutMaxTime = LOGOUT_REQUEST_TIME;
-		mLogoutRequestSent = true;
+		sendSimpleLogoutRequest();
 
 		LLVoiceClient::setVoiceEnabled(false);
 	}
 }
 
+// [LL] Send LogoutRequest once, without a logout marker.
 void LLAppViewer::sendSimpleLogoutRequest()
 {
 	if (!mLogoutRequestSent && gMessageSystem)
@@ -6645,14 +6209,13 @@ void LLAppViewer::sendSimpleLogoutRequest()
 		msg->addUUIDFast(_PREHASH_SessionID, gAgent.getSessionID());
 		gAgent.sendReliableMessage();
 
-		LL_INFOS("Agent") << "Logging out as agent: " << gAgent.getID() << " Session: " << gAgent.getSessionID() << LL_ENDL;
-
 		gLogoutTimer.reset();
 		gLogoutMaxTime = LOGOUT_REQUEST_TIME;
 		mLogoutRequestSent = true;
 	}
 }
 
+// [LL] Point the name cache at the region's GetDisplayNames capability.
 void LLAppViewer::updateNameLookupUrl(const LLViewerRegion* regionp)
 {
 	if (!regionp || !regionp->capabilitiesReceived())
@@ -6661,10 +6224,8 @@ void LLAppViewer::updateNameLookupUrl(const LLViewerRegion* regionp)
 	}
 
 	LLAvatarNameCache* name_cache = LLAvatarNameCache::getInstance();
-	bool had_capability = LLAvatarNameCache::getInstance()->hasNameLookupURL();
-	std::string name_lookup_url;
-	name_lookup_url.reserve(128); // avoid a memory allocation below
-	name_lookup_url = regionp->getCapability("GetDisplayNames");
+	bool had_capability = name_cache->hasNameLookupURL();
+	std::string name_lookup_url = regionp->getCapability("GetDisplayNames");
 	bool have_capability = !name_lookup_url.empty();
 	if (have_capability)
 	{
@@ -6694,11 +6255,13 @@ void LLAppViewer::updateNameLookupUrl(const LLViewerRegion* regionp)
 	}
 }
 
+// [LL] Post work to the main loop queue.
 void LLAppViewer::postToMainCoro(const LL::WorkQueue::Work& work)
 {
 	gMainloopWork.post(work);
 }
 
+// [LL] Write an error marker with the exit code for the next launch.
 void LLAppViewer::createErrorMarker(eLastExecEvent error_code) const
 {
 	if (!mSecondInstance)
@@ -6717,29 +6280,21 @@ void LLAppViewer::createErrorMarker(eLastExecEvent error_code) const
 	}
 }
 
-bool LLAppViewer::errorMarkerExists() const
-{
-	std::string error_marker_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, ERROR_MARKER_FILE_NAME);
-	return LLAPRFile::isExist(error_marker_file, NULL, LL_APR_RB);
-}
-
+// [LL] Out of memory: show the message and request a quit.
+// Called from mesh repository threads; idle() does the quitting.
 void LLAppViewer::outOfMemorySoftQuit()
 {
-	if (!mQuitRequested)
+	if (!mQuitRequested && !sOutOfMemoryClaimed.exchange(true))
 	{
-		// Todo:
-		// Find a way to free at least some memory to make it safer
-		// Pause decoding and mesh repositorie
-		getTextureCache()->pause();
-		getTextureFetch()->pause();
-		LLLFSThread::sLocal->pause();
 		gLogoutTimer.reset();
 		mQuitRequested = true;
 
 		LLError::LLUserWarningMsg::showOutOfMemory();
+		sOutOfMemoryAcknowledged = true;
 	}
 }
 
+// [LL] Process name requests once the agent has a region.
 void LLAppViewer::idleNameCache()
 {
 	// Neither old nor new name cache can function before agent has a region
@@ -6763,25 +6318,16 @@ void LLAppViewer::idleNameCache()
 	LLAvatarNameCache::getInstance()->idle();
 }
 
-//
-// Handle messages, and all message related stuff
-//
-
 constexpr F32 CHECK_MESSAGES_DEFAULT_MAX_TIME = 0.020f; // 50 ms = 50 fps (just for messages!)
 static F32 CheckMessagesMaxTime = CHECK_MESSAGES_DEFAULT_MAX_TIME;
 
-// S24: idleNetwork() runs every frame and processes all network traffic -
-// latency-critical hot path. Message processing is capped by
-// CHECK_MESSAGES_DEFAULT_MAX_TIME to avoid starving rendering.
-
+// [LL] Dispatch decoded messages within an adaptive time budget, then acks, retransmits and circuit checks.
+// Hot path: runs every frame.
 void LLAppViewer::idleNetwork()
 {
 	gObjectList.mNumNewObjects = 0;
 	S32 total_decoded = 0;
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 1: Message Processing Loop (~0.5-1.5ms)
-	// ─────────────────────────────────────────────────────────────────────────
 	{
 		LLTimer check_message_timer;
 
@@ -6795,9 +6341,7 @@ void LLAppViewer::idleNetwork()
 			// Prevent slow packets from completely destroying the frame rate.
 			if (check_message_timer.getElapsedTimeF32() >= CheckMessagesMaxTime)
 			{
-				// S24: ramp the budget only while a backlog remains, and clamp it - a
-				// sustained backlog must not inflate this into a multi-hundred-ms stall.
-				// 3.5% ~= x2 in 20 frames, capped at 80 ms
+				// Grow the budget only while a backlog remains, capped at 80 ms to avoid long stalls.
 				if (gMessageSystem->getNumDecodedPending() > (size_t)total_decoded)
 				{
 					CheckMessagesMaxTime = llmin(CheckMessagesMaxTime * 1.035f, 0.080f);
@@ -6826,10 +6370,7 @@ void LLAppViewer::idleNetwork()
 		gServicePump->pump();
 		gServicePump->callback();
 
-		// ─────────────────────────────────────────────────────────────────────────
-		// SECTION 2: ACK Processing (~0.1-0.3ms)
-		// ─────────────────────────────────────────────────────────────────────────
-		// Process message acknowledgments to track reliable delivery
+		// Process acks for reliable delivery
 		static LLCachedControl<F32> ack_collection_time(gSavedSettings, "AckCollectTime", 0.1f);
 		LockMessageChecker lmc(gMessageSystem);
 		lmc.processAcks(ack_collection_time());
@@ -6844,21 +6385,7 @@ void LLAppViewer::idleNetwork()
 		add(LLStatViewer::NUM_NEW_OBJECTS, gObjectList.mNumNewObjects);
 	}
 
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 3: Retransmit & Timeout Handling (~0.05-0.15ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	// Retransmit unacknowledged packets.
-	if (gXferManager)
-	{
-		gXferManager->retransmitUnackedPackets();
-	}
-	gAssetStorage->checkForTimeouts();
-
-	// ─────────────────────────────────────────────────────────────────────────
-	// SECTION 5: Region Circuit Health Check (~0.05-0.1ms)
-	// ─────────────────────────────────────────────────────────────────────────
-	// Check that the circuit between the viewer and the agent's current
-	// region is still alive
+	// Check the circuit to the agent's region is still alive
 	LLViewerRegion* agent_region = gAgent.getRegion();
 	if (agent_region && (LLStartUp::getStartupState() == STATE_STARTED))
 	{
@@ -6874,6 +6401,7 @@ void LLAppViewer::idleNetwork()
 	}
 }
 
+// [LL] Cache inventory and names and shut down the world and agent; safe to call twice.
 void LLAppViewer::disconnectViewer()
 {
 	// This is idempotent and also covers disconnect paths that bypass the normal logout request.
@@ -6884,22 +6412,7 @@ void LLAppViewer::disconnectViewer()
 		return;
 	}
 
-	// S24: kill network connections aggressively before cleanup - prevents
-	// hangs in the crash handler (ARES) when the viewer crashes during
-	// a failed teleport with stale network state.
-	if (gMessageSystem)
-	{
-		LL_INFOS() << "disconnectViewer: Stopping message system" << LL_ENDL;
-	}
-
-	//
-	// Cleanup after quitting.
-	//
-	// Save snapshot for next time, if we made it through initialization
-
 	LL_INFOS() << "Disconnecting viewer!" << LL_ENDL;
-
-	// Dump our frame statistics
 
 	// Remember if we were flying
 	gSavedSettings.setBOOL("FlyingAtExit", gAgent.getFlying());
@@ -6946,8 +6459,6 @@ void LLAppViewer::disconnectViewer()
 	// Also writes cached agent settings to gSavedSettings
 	gAgent.cleanup();
 
-	// This is where we used to call gObjectList.destroy() and then delete gWorldp.
-	// Now we just ask the LLWorld singleton to cleanly shut down.
 	if (LLWorld::instanceExists())
 	{
 		LLWorld::getInstance()->resetClass();
@@ -6966,11 +6477,17 @@ void LLAppViewer::disconnectViewer()
 	LLUrlEntryParcel::setDisconnected(gDisconnected);
 }
 
+// +-------------------------------------------------------------------------+
+// | FORCED ERRORS - deliberate crashes for testing                          |
+// +-------------------------------------------------------------------------+
+
+// [LL] Forced error: LL_ERRS.
 void LLAppViewer::forceErrorLLError()
 {
 	LL_ERRS() << "This is a deliberate llerror" << LL_ENDL;
 }
 
+// [LL] Forced error: LL_ERRS after a user warning box.
 void LLAppViewer::forceErrorLLErrorMsg()
 {
 	LLError::LLUserWarningMsg::show("Deliberate error");
@@ -6979,6 +6496,7 @@ void LLAppViewer::forceErrorLLErrorMsg()
 	LL_ERRS() << "This is a deliberate llerror with a message" << LL_ENDL;
 }
 
+// [LL] Forced error: breakpoint.
 void LLAppViewer::forceErrorBreakpoint()
 {
 	LL_WARNS() << "Forcing a deliberate breakpoint" << LL_ENDL;
@@ -6987,6 +6505,7 @@ void LLAppViewer::forceErrorBreakpoint()
 	return;
 }
 
+// [LL] Forced error: null write.
 void LLAppViewer::forceErrorBadMemoryAccess()
 {
 	LL_WARNS() << "Forcing a deliberate bad memory access" << LL_ENDL;
@@ -6995,6 +6514,7 @@ void LLAppViewer::forceErrorBadMemoryAccess()
 	return;
 }
 
+// [LL] Forced error: hang in an endless loop.
 void LLAppViewer::forceErrorInfiniteLoop()
 {
 	LL_WARNS() << "Forcing a deliberate infinite loop" << LL_ENDL;
@@ -7007,46 +6527,45 @@ void LLAppViewer::forceErrorInfiniteLoop()
 	{
 		if (timer_expiry.hasExpired())
 		{
-			LL_INFOS() << "Infinite loop time : " << timer_total.getElapsedSeconds() << LL_ENDL;
+			LL_WARNS() << "Infinite loop time : " << timer_total.getElapsedSeconds() << LL_ENDL;
 			timer_expiry.setTimerExpirySec(report_frequency);
 		}
 	}
-	return;
 }
 
+// [LL] Forced error: LLException.
 void LLAppViewer::forceErrorSoftwareException()
 {
 	LL_WARNS() << "Forcing a deliberate exception" << LL_ENDL;
 	LLTHROW(LLException("User selected Force Software Exception"));
 }
 
+// [LL] Forced error: OS exception (base version throws runtime_error).
 void LLAppViewer::forceErrorOSSpecificException()
 {
 	// Virtual, MacOS only
 	const std::string exception_text = "User selected Force OS Exception, Not implemented on this OS";
+	LL_WARNS() << "Forcing a deliberate OS exception" << LL_ENDL;
 	throw std::runtime_error(exception_text);
 }
 
+// [LL] Forced error: bad resource pointer into D3D11, so the crash comes from the graphics API.
 void LLAppViewer::forceErrorDriverCrash()
 {
 	LL_WARNS() << "Forcing a deliberate driver crash" << LL_ENDL;
-	// S24: glDeleteTextures(1, NULL) was the GL version of this - nothing renders
-	// through a real GL context anymore under DX_RENDER, so that call stopped
-	// actually crashing anything (forceErrorBadMemoryAccess() already covers a
-	// plain application-side null deref). Real DX11 equivalent: pass a garbage
-	// (non-null but invalid) resource pointer into a real D3D11 call, so the
-	// crash still originates from inside the graphics API/driver itself, same
-	// intent as the original.
+	// A non-null invalid pointer into a real D3D11 call, so the crash comes from the graphics API.
 	ID3D11ShaderResourceView* bogus_srv = reinterpret_cast<ID3D11ShaderResourceView*>((uintptr_t)0xDEADBEEFull);
 	gDXDevice.getContext()->PSSetShaderResources(0, 1, &bogus_srv);
 }
 
+// [LL] Forced error: throw inside a coroutine.
 void LLAppViewer::forceErrorCoroutineCrash()
 {
 	LL_WARNS() << "Forcing a crash in LLCoros" << LL_ENDL;
 	LLCoros::instance().launch("LLAppViewer::crashyCoro", [] {throw LLException("A deliberate crash from LLCoros"); });
 }
 
+// [LL] Forced error: bad write inside a coprocedure.
 void LLAppViewer::forceErrorCoroprocedureCrash()
 {
 	LL_WARNS() << "Forcing a crash in LLCoprocedureManager" << LL_ENDL;
@@ -7059,6 +6578,7 @@ void LLAppViewer::forceErrorCoroprocedureCrash()
 		});
 }
 
+// [LL] Forced error: LL_ERRS on the General queue.
 void LLAppViewer::forceErrorWorkQueueCrash()
 {
 	LL::WorkQueue::ptr_t workqueue = LL::WorkQueue::getInstance("General");
@@ -7069,6 +6589,7 @@ void LLAppViewer::forceErrorWorkQueueCrash()
 	}
 }
 
+// [LL] Forced error: LL_ERRS on a new thread.
 void LLAppViewer::forceErrorThreadCrash()
 {
 	class LLCrashTestThread : public LLThread
@@ -7089,6 +6610,7 @@ void LLAppViewer::forceErrorThreadCrash()
 	thread->start();
 }
 
+// [LL] Forced error: uncaught exception on a new thread.
 void LLAppViewer::forceExceptionThreadCrash()
 {
 	class LLCrashTestThread : public LLThread
@@ -7110,6 +6632,11 @@ void LLAppViewer::forceExceptionThreadCrash()
 	thread->start();
 }
 
+// +-------------------------------------------------------------------------+
+// | LOGIN, METRICS AND DISCORD - post-login setup and reporting             |
+// +-------------------------------------------------------------------------+
+
+// [LL] Record debug info, start chat history and allow per-account settings to be saved on logout.
 void LLAppViewer::handleLoginComplete()
 {
 	gLoggedInTime.start();
@@ -7150,33 +6677,22 @@ void LLAppViewer::handleLoginComplete()
 	writeDebugInfo();
 
 	// we logged in successfully, so save settings on logout
-	LL_INFOS() << "Login successful, per account settings will be saved on log out." << LL_ENDL;
 	mSavePerAccountSettings = true;
 }
 
-//virtual
+// [LL] Mute or unmute audio via settings.
 void LLAppViewer::setMasterSystemAudioMute(bool mute)
 {
 	gSavedSettings.setBOOL("MuteAudio", mute);
 }
 
-//virtual
+// [LL] Current mute setting.
 bool LLAppViewer::getMasterSystemAudioMute()
 {
 	return gSavedSettings.getBOOL("MuteAudio");
 }
 
-//----------------------------------------------------------------------------
-// Metrics-related methods (static and otherwise)
-//----------------------------------------------------------------------------
-
-/**
- * LLViewerAssetStats collects data on a per-region (as defined by the agent's
- * location) so we need to tell it about region changes which become a kind of
- * hidden variable/global state in the collectors.  For collectors not running
- * on the main thread, we need to send a message to move the data over safely
- * and cheaply (amortized over a run).
- */
+// [LL] Tell the asset stats collector the agent's region changed.
 void LLAppViewer::metricsUpdateRegion(U64 region_handle)
 {
 	if (0 != region_handle)
@@ -7185,10 +6701,7 @@ void LLAppViewer::metricsUpdateRegion(U64 region_handle)
 	}
 }
 
-/**
- * Attempts to start a multi-threaded metrics report to be sent back to
- * the grid for consumption.
- */
+// [LL] Send viewer asset metrics to the grid, or mark a break; the stats restart either way.
 void LLAppViewer::metricsSend(bool enable_reporting)
 {
 	if (!gViewerAssetStats)
@@ -7225,6 +6738,7 @@ void LLAppViewer::metricsSend(bool enable_reporting)
 
 #ifdef LL_DISCORD
 
+// [LL] Create the Discord client and publish the first activity.
 void LLAppViewer::initDiscordSocial()
 {
 	gDiscordPartyCurrentSize = 1;
@@ -7235,6 +6749,7 @@ void LLAppViewer::initDiscordSocial()
 	updateDiscordActivity();
 }
 
+// [LL] Publish Discord rich presence, honouring the privacy settings.
 void LLAppViewer::updateDiscordActivity()
 {
 	static LLCachedControl<bool> integration_enabled(gSavedSettings, "EnableDiscord", true);
@@ -7293,9 +6808,10 @@ void LLAppViewer::updateDiscordActivity()
 
 	std::string location = "Hidden Region";
 	static LLCachedControl<bool> show_state(gSavedSettings, "ShowDiscordActivityState", false);
-	if (show_state)
+	LLViewerRegion* region = gAgent.getRegion();     // [S24] null after a disconnect
+	if (show_state && region)
 	{
-		location = llformat("%s (%d, %d, %d)", gAgent.getRegion()->getName().c_str(), pos_x, pos_y, pos_z);
+		location = llformat("%s (%d, %d, %d)", region->getName().c_str(), pos_x, pos_y, pos_z);
 	}
 	activity.SetState(location);
 
@@ -7308,15 +6824,10 @@ void LLAppViewer::updateDiscordActivity()
 	gDiscordClient->UpdateRichPresence(activity, [](discordpp::ClientResult) {});
 }
 
+// [LL] Set the Discord party size.
 void LLAppViewer::updateDiscordPartyCurrentSize(int32_t size)
 {
 	gDiscordPartyCurrentSize = size;
-	updateDiscordActivity();
-}
-
-void LLAppViewer::updateDiscordPartyMaxSize(int32_t size)
-{
-	gDiscordPartyMaxSize = size;
 	updateDiscordActivity();
 }
 

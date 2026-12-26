@@ -1635,6 +1635,7 @@ bool LLViewerWindow::handleSessionExit(LLWindow* window)
         // Viewer received WM_ENDSESSION and app will be killed soon if it doesn't respond
         LLAppViewer* app = LLAppViewer::instance();
         app->sendSimpleLogoutRequest();
+        app->noteSessionEnding(); // [S24] no time to save the RAM cache
         app->earlyExitNoNotify();
 
         // Not viewer's fault, remove marker files so

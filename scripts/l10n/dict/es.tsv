@@ -3586,3 +3586,4 @@ Hard edge		Borde duro
 Apply		Aplicar
 Applied. Closing now keeps this look.		Aplicado. Al cerrar se conservará este aspecto.
 Changes show at once. Closing without Apply puts the old look back.		Los cambios se ven al momento. Si cierras sin Aplicar, vuelve el aspecto anterior.
+Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Clásico usa las antiguas imágenes de ventana, así que las opciones de abajo no se le aplican. Las ventanas separadas son siempre cuadradas, sin sombra, resplandor ni desenfoque. El desenfoque esmerilado necesita una ventana translúcida.

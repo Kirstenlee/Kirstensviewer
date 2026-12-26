@@ -3586,3 +3586,4 @@ Hard edge		くっきり
 Apply		適用
 Applied. Closing now keeps this look.		適用しました。閉じてもこの外観は保たれます。
 Changes show at once. Closing without Apply puts the old look back.		変更はすぐに表示されます。適用せずに閉じると元の外観に戻ります。
+Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		クラシックは従来のウィンドウ画像を使うため、下の項目は適用されません。切り離したウィンドウは常に角が四角く、影・光彩・ぼかしはありません。すりガラスのぼかしには半透明のウィンドウが必要です。

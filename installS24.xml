@@ -722,7 +722,7 @@
 	<!-- WebView2 SDK (headers + static loader) for media_plugin_webview2; the engine is the Windows-maintained runtime. -->
 	<package>
 		<type>vcpkg</type>
-		<name>webview2</name>
+		<name>webview2-sdk</name>
 		<triplet>x64-windows-static-md</triplet>
 		<args>--overlay-triplets=triplets</args>
 	</package>

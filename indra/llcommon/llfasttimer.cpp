@@ -141,7 +141,7 @@ namespace LLTrace
 	{
 		LLMutexLock lock(sLogLock);
 
-		sLogQueue.push(log);
+		sLogQueue.push(std::move(log));
 	}
 
 	void BlockTimer::setLogLock(LLMutex* lock)
@@ -358,7 +358,7 @@ namespace LLTrace
 
 			{
 				LLMutexLock lock(sLogLock);
-				sLogQueue.push(sd);
+				sLogQueue.push(std::move(sd));
 			}
 		}
 
@@ -401,12 +401,16 @@ namespace LLTrace
 	//static
 	void BlockTimer::writeLog(std::ostream& os)
 	{
-		while (!sLogQueue.empty())
+		// [S24] LLSD reference counts are not atomic: take the whole queue, then serialise unlocked
+		std::queue<LLSD> pending;
 		{
-			LLSD& sd = sLogQueue.front();
-			LLSDSerialize::toXML(sd, os);
 			LLMutexLock lock(sLogLock);
-			sLogQueue.pop();
+			pending.swap(sLogQueue);
+		}
+		while (!pending.empty())
+		{
+			LLSDSerialize::toXML(pending.front(), os);
+			pending.pop();
 		}
 	}
 

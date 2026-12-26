@@ -510,8 +510,7 @@ namespace AresWin32
         // Dialog already shown earlier in shutdown sequence
         Sleep(300);  // Brief pause after dialog appears
 
-        // S24 Factory Reset: Spawn cleanup process BEFORE killing anything
-        // This ensures the CMD process is independent and survives viewer termination
+        // S24 Factory Reset: announce it in the console
         if (g_VTModeEnabled)
         {
             AresLock lock;
@@ -534,8 +533,7 @@ namespace AresWin32
                 UpdateAresDialog("[FACTORY RESET] Complete data wipe initiated - all caches will be purged");
                 SetConsoleColor( FOREGROUND_GREEN | FOREGROUND_INTENSITY);
             }
-            Sleep(500);
-            SpawnFactoryResetCleanup();
+            Sleep(500); // LLAppViewer::cleanup() spawns the cleanup just before TerminateSelf()
         }
 
         if (g_VTModeEnabled)

@@ -2424,8 +2424,8 @@
   <word en="All colours" to="Tutti i colori" />
   <word en="Shape" to="Forma" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="Le modifiche si vedono subito. Chiudendo senza Applica torna l’aspetto precedente." />
-  <word en="Apply" to="Applica" />
   <word en="Applied. Closing now keeps this look." to="Applicato. Chiudendo ora questo aspetto resta." />
+  <word en="Apply" to="Applica" />
   <word en="Second accent" to="Secondo accento" />
   <word en="Window ground" to="Sfondo finestra" />
   <word en="Text" to="Testo" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="Cornice" />
   <word en="Colour" to="Colore" />
   <word en="Window design" to="Design delle finestre" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="Classico usa le vecchie immagini delle finestre, quindi le scelte qui sotto non valgono. Le finestre staccate sono sempre squadrate, senza ombra, bagliore o sfocatura. La sfocatura smerigliata richiede una finestra trasparente." />
   <word en="Corners" to="Angoli" />
   <word en="Drop shadow" to="Ombra esterna" />
   <word en="Focus highlight" to="Evidenziazione del focus" />

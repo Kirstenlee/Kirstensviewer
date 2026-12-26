@@ -66,7 +66,7 @@ using KRlvBehaviourHandler = std::function<bool(const KRlvCommand&, const LLUUID
 
 // KRLV: asks whoever registered the hook (llappviewer.cpp, see
 // setFloaterCloseHook()) to close a named floater right now, if it's
-// open - WITHOUT krlv/ itself linking llui/llrender/llimage just to
+// open - WITHOUT krlv/ itself linking llui/dxrender/llimage just to
 // reach LLFloaterReg (that chain is heavy). Returns true only if an
 // instance was found actually VISIBLE and got closed, false if there
 // was nothing to do - idle()'s floater-gate enforcement uses that to
@@ -826,6 +826,7 @@ private:
     KRlvGetLiveEnvironmentSettingRequest mGetLiveEnvironmentSettingHook;
     KRlvSendImRequest mSendImHook;
     std::unordered_map<std::string, KRlvManualImReplyBuilder> mManualImCommands;
+    bool mAccountStateLoaded = false; // the per-account files have been read, so they may be written back
     bool mSharedRootEnsured = false;
     F64 mSharedRootRetryAt = 0.0; // LLTimer seconds; no shared-root request before this time
 };

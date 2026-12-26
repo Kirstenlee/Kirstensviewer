@@ -2424,8 +2424,8 @@
   <word en="All colours" to="Alle Farben" />
   <word en="Shape" to="Form" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="Änderungen sind sofort sichtbar. Schließen ohne Anwenden stellt das alte Aussehen wieder her." />
-  <word en="Apply" to="Anwenden" />
   <word en="Applied. Closing now keeps this look." to="Angewendet. Dieses Aussehen bleibt jetzt beim Schließen erhalten." />
+  <word en="Apply" to="Anwenden" />
   <word en="Second accent" to="Zweiter Akzent" />
   <word en="Window ground" to="Fenstergrund" />
   <word en="Text" to="Text" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="Rahmen" />
   <word en="Colour" to="Farbe" />
   <word en="Window design" to="Fensterdesign" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="Klassisch verwendet die alten Fensterbilder, daher gelten die Einstellungen darunter nicht dafür. Ausgekoppelte Fenster sind immer eckig, ohne Schatten, Leuchten oder Unschärfe. Die Milchglas-Unschärfe braucht ein durchsichtiges Fenster." />
   <word en="Corners" to="Ecken" />
   <word en="Drop shadow" to="Schlagschatten" />
   <word en="Focus highlight" to="Fokushervorhebung" />

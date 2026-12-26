@@ -160,11 +160,12 @@ S32 kvstudio::Canvas::colourEditor(S32 x, S32 y, S32 w, const LLColor4& colour, 
     return y - at;
 }
 
-S32 kvstudio::Canvas::choices(S32 x, S32 y, S32 w, S32 label_w, const std::string& label, const std::string& setting, const std::vector<Choice>& list)
+S32 kvstudio::Canvas::choices(S32 x, S32 y, S32 w, S32 label_w, const std::string& label, const std::string& setting, const std::vector<Choice>& list,
+                                std::function<void()> picked, bool enabled)
 {
     LLControlVariable* control = gSavedSettings.getControl(setting);
     if (!control) { return 0; }
-    text(x, y - 5, label, kvpalette::tone(kvpalette::T_TEXT), false, label_w - 8);
+    text(x, y - 5, label, kvpalette::tone(enabled ? kvpalette::T_TEXT : kvpalette::T_MUTE), false, label_w - 8);
     const std::string now = control->getValue().asString();
     S32 cx = x + label_w;
     S32 cy = y;
@@ -174,10 +175,11 @@ S32 kvstudio::Canvas::choices(S32 x, S32 y, S32 w, S32 label_w, const std::strin
         const S32 bw = font()->getWidth(name) + 22;
         if (cx + bw > x + w && cx > x + label_w) { cx = x + label_w; cy -= 28; }
         const LLSD value = choice.value;
-        button(LLRect(cx, cy, cx + bw, cy - 23), name, value.asString() == now, [setting, value]()
+        button(LLRect(cx, cy, cx + bw, cy - 23), name, value.asString() == now, [setting, value, picked]()
         {
             if (LLControlVariable* v = gSavedSettings.getControl(setting)) { v->setValue(value); }
-        });
+            if (picked) { picked(); }
+        }, false, enabled);
         cx += bw + 4;
     }
     return y - (cy - 28);

@@ -323,7 +323,6 @@ void get_wstring(IDxDiagContainer* containerp, const WCHAR* wszPropName, WCHAR* 
 			break;
 		case VT_BSTR:
 			wcsncpy_s(wszPropValue, outputSize, var.bstrVal, _TRUNCATE);
-			wszPropValue[0] = L'\0';
 			break;
 		}
 	}
@@ -333,7 +332,7 @@ void get_wstring(IDxDiagContainer* containerp, const WCHAR* wszPropName, WCHAR* 
 
 std::string get_string(IDxDiagContainer* containerp, const WCHAR* wszPropName)
 {
-	WCHAR wszPropValue[256];
+	WCHAR wszPropValue[256] = {}; // [S24] stays empty if the query fails
 	get_wstring(containerp, wszPropName, wszPropValue, 256);
 
 	return ll_convert<std::string>(std::wstring(wszPropValue));

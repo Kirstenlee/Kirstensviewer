@@ -2424,8 +2424,8 @@
   <word en="All colours" to="Alle kleuren" />
   <word en="Shape" to="Vorm" />
   <word en="Changes show at once. Closing without Apply puts the old look back." to="Wijzigingen zijn meteen zichtbaar. Sluiten zonder Toepassen herstelt het oude uiterlijk." />
-  <word en="Apply" to="Toepassen" />
   <word en="Applied. Closing now keeps this look." to="Toegepast. Bij sluiten blijft dit uiterlijk behouden." />
+  <word en="Apply" to="Toepassen" />
   <word en="Second accent" to="Tweede accent" />
   <word en="Window ground" to="Vensterachtergrond" />
   <word en="Text" to="Tekst" />
@@ -2475,6 +2475,7 @@
   <word en="Frame" to="Rand" />
   <word en="Colour" to="Kleur" />
   <word en="Window design" to="Vensterontwerp" />
+  <word en="Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window." to="Klassiek gebruikt de oude vensterafbeeldingen, dus de keuzes hieronder gelden daar niet voor. Losgekoppelde vensters zijn altijd vierkant, zonder schaduw, gloed of vervaging. Matglasvervaging heeft een doorzichtig venster nodig." />
   <word en="Corners" to="Hoeken" />
   <word en="Drop shadow" to="Slagschaduw" />
   <word en="Focus highlight" to="Focusmarkering" />

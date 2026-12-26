@@ -1,7 +1,7 @@
 # -*- cmake -*-
 include_guard()
 
-# S24 : WebView2 SDK (headers + static loader) from the vcpkg "webview2" port, placed into
+# S24 : WebView2 SDK (headers + static loader) from the vcpkg "webview2-sdk" port, placed into
 # include/ and lib/release/ by scripts/DownloadAndUnpack.ps1. The engine itself is the
 # Evergreen WebView2 runtime that ships with Windows.
 set(WEBVIEW2_INCLUDE_DIR ${LIBS_PREBUILT_DIR}/include)

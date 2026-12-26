@@ -83,7 +83,7 @@ namespace
             y -= 22;
         }
 
-        void choices(S32 label_w, const char* label, const std::string& setting, const Choices& list)
+        void choices(S32 label_w, const char* label, const std::string& setting, const Choices& list, std::function<void()> picked = nullptr, bool enabled = true)
         {
             // the same wrapping Canvas::choices does, to know the height before drawing
             const S32 w = r.getWidth() - 10;
@@ -96,8 +96,17 @@ namespace
                 cx += bw + 4;
             }
             const S32 h = lines * 28;
-            if (shows(h)) { c.choices(r.mLeft, y, w, label_w, kvtr(label), setting, list); }
+            if (shows(h)) { c.choices(r.mLeft, y, w, label_w, kvtr(label), setting, list, picked, enabled); }
             y -= h;
+        }
+
+        // dimmed words over the full width
+        void note(const std::string& s)
+        {
+            const S32 w = llmin(r.getWidth() - 10, 560);
+            S32 h = ((S32)c.font()->getWidth(s) / llmax(1, w) + 2) * c.lineHeight();
+            if (shows(h)) { h = c.wrapped(r.mLeft, y, w, s, kvpalette::tone(kvpalette::T_DIM)); }
+            y -= h + 8;
         }
 
         void slider(S32 label_w, const char* label, const std::string& setting, F32 min, F32 max)
@@ -197,29 +206,41 @@ void kvstudio::drawShapePage(Canvas& c, const LLRect& r)
     col.heading(kvtr("Window design"));
     col.choices(label_w, KVTR_NOOP("Window design"), "KVFrameDesign",
                 { { KVTR_NOOP("Glass Slate"), "glass" }, { KVTR_NOOP("Cut Deck"), "cut" },
-                  { KVTR_NOOP("Frameless"), "frameless" }, { KVTR_NOOP("Classic"), "classic" } });
+                  { KVTR_NOOP("Frameless"), "frameless" }, { KVTR_NOOP("Classic"), "classic" } },
+                []()
+                {
+                    // the rows below are laid over the design: a new pick starts from the design as it is
+                    for (const char* element : { "KVFrameCorner", "KVFrameShadow", "KVFrameOutline", "KVFrameFocus",
+                                                 "KVFrameTitle", "KVFrameHeader", "KVFrameOpacity", "KVFrameBlur" })
+                    {
+                        gSavedSettings.setString(element, "auto");
+                    }
+                });
+    col.note(kvtr("Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are "
+                  "always square, with no shadow, glow or blur. Frosted blur needs a see-through window."));
+    const bool drawn = gSavedSettings.getString("KVFrameDesign") != "classic";
     col.choices(label_w, KVTR_NOOP("Corners"), "KVFrameCorner",
                 { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Square"), "square" },
-                  { KVTR_NOOP("Rounded"), "round" }, { KVTR_NOOP("Chamfer"), "chamfer" } });
+                  { KVTR_NOOP("Rounded"), "round" }, { KVTR_NOOP("Chamfer"), "chamfer" } }, nullptr, drawn);
     col.choices(label_w, KVTR_NOOP("Drop shadow"), "KVFrameShadow",
                 { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Off"), "off" },
-                  { KVTR_NOOP("Hard edge"), "hard" }, { KVTR_NOOP("Soft"), "soft" } });
+                  { KVTR_NOOP("Hard edge"), "hard" }, { KVTR_NOOP("Soft"), "soft" } }, nullptr, drawn);
     col.choices(label_w, KVTR_NOOP("Outline"), "KVFrameOutline",
                 { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("None"), "none" }, { KVTR_NOOP("Hairline"), "hair" },
-                  { KVTR_NOOP("Accent"), "accent" }, { KVTR_NOOP("Gradient"), "gradient" } });
+                  { KVTR_NOOP("Accent"), "accent" }, { KVTR_NOOP("Gradient"), "gradient" } }, nullptr, drawn);
     col.choices(label_w, KVTR_NOOP("Focus highlight"), "KVFrameFocus",
                 { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("None"), "none" }, { KVTR_NOOP("Top line"), "line" },
-                  { KVTR_NOOP("Outline"), "outline" }, { KVTR_NOOP("Glow"), "glow" }, { KVTR_NOOP("Line and shadow"), "all" } });
+                  { KVTR_NOOP("Outline"), "outline" }, { KVTR_NOOP("Glow"), "glow" }, { KVTR_NOOP("Line and shadow"), "all" } }, nullptr, drawn);
     col.choices(label_w, KVTR_NOOP("Title bar"), "KVFrameTitle",
                 { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Separate"), "separate" },
-                  { KVTR_NOOP("Merged"), "merged" }, { KVTR_NOOP("None"), "none" } });
+                  { KVTR_NOOP("Merged"), "merged" }, { KVTR_NOOP("None"), "none" } }, nullptr, drawn);
     col.choices(label_w, KVTR_NOOP("Title strip"), "KVFrameHeader",
-                { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Strip"), "bar" }, { KVTR_NOOP("Plain"), "plain" } });
+                { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Strip"), "bar" }, { KVTR_NOOP("Plain"), "plain" } }, nullptr, drawn);
     col.choices(label_w, KVTR_NOOP("See-through"), "KVFrameOpacity",
                 { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Follow opacity settings"), "follow" },
-                  { KVTR_NOOP("Solid"), "solid" }, { KVTR_NOOP("Light glass"), "glass" }, { KVTR_NOOP("Clear glass"), "clear" } });
+                  { KVTR_NOOP("Solid"), "solid" }, { KVTR_NOOP("Light glass"), "glass" }, { KVTR_NOOP("Clear glass"), "clear" } }, nullptr, drawn);
     col.choices(label_w, KVTR_NOOP("Frosted blur"), "KVFrameBlur",
-                { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Off"), "off" }, { KVTR_NOOP("On"), "on" } });
+                { { KVTR_NOOP("As the design has it"), "auto" }, { KVTR_NOOP("Off"), "off" }, { KVTR_NOOP("On"), "on" } }, nullptr, drawn);
     if (col.shows(23))
     {
         const std::string label = kvtr("Reset every window to the default");

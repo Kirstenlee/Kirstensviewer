@@ -3586,3 +3586,4 @@ Hard edge		Keskin kenar
 Apply		Uygula
 Applied. Closing now keeps this look.		Uygulandı. Kapatınca bu görünüm korunur.
 Changes show at once. Closing without Apply puts the old look back.		Değişiklikler hemen görünür. Uygula’ya basmadan kapatırsanız eski görünüm geri gelir.
+Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Klasik eski pencere resimlerini kullanır, bu yüzden aşağıdaki seçenekler ona uygulanmaz. Ayrılan pencereler her zaman köşelidir; gölge, parıltı ve bulanıklık olmaz. Buzlu bulanıklık yarı saydam bir pencere gerektirir.

@@ -1,13 +1,15 @@
 
-# Kirstens Viewer S24(8): a third-party Second Life viewer for Windows with native DirectX 11
+# Kirstens Viewer S24(9): a third-party Second Life viewer for Windows with native DirectX 11
 
-**Kirstens Viewer S24(8), codename Hradr, Build 5001, is an independent, open-source Second Life viewer for Windows, developed by Kirstenlee Cinquetti, with a native DirectX 11 renderer, a redesigned interface in 11 additional languages and optional RLVa support. It is not affiliated with or endorsed by Linden Lab.**
+**Kirstens Viewer S24(9), codename Eldr, SVN Snapshot Build 5166, is an independent, open-source Second Life viewer for Windows, developed by Kirstenlee Cinquetti, with a native DirectX 11 renderer, a redesigned interface in 12 additional languages and optional RLVa support. It is not affiliated with or endorsed by Linden Lab.**
+
+> **This is a development snapshot, not a release.** It is work in progress on the way to S24(9). The latest release is S24(8) Hradr, Build 5001.
 
 ---
 
 <p align="center">
-     <img src="https://img.shields.io/badge/release-S24(8)-blueviolet.svg" alt="S24(8) Release">
-     <img src="https://img.shields.io/badge/build-5001-green.svg" alt="Build 5001">
+     <img src="https://img.shields.io/badge/snapshot-S24(9)-blueviolet.svg" alt="S24(9) Snapshot">
+     <img src="https://img.shields.io/badge/build-5166-green.svg" alt="Build 5166">
      <img src="https://img.shields.io/badge/platform-Windows-blue.svg" alt="Platform">
      <img src="https://img.shields.io/badge/standard-C%2B%2B23-orange.svg" alt="C++23">
      <img src="https://img.shields.io/badge/renderer-DirectX%2011-9cf.svg" alt="DirectX 11">
@@ -18,6 +20,43 @@
 ## 🖥️ About This Viewer
 
 Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prioritizes fidelity, performance and compatibility with modern Windows systems, and is aimed at high-end PCs and technical users. It **requires a CPU with AVX2** and is built for modern multi-core processors.
+
+---
+
+## 🆕 New in S24(9): Build 5001 to 5166
+
+#### 🎨 A native DirectX 11 renderer
+
+- **Screen-Space Reflections reworked:** the ray is walked a pixel at a time with an exact depth test, so thin objects and far hits hold together, with one steady ray, roughness blur and new reach, shape and look controls.
+- Reflections blend the avatar reflection cube into the sky probe without a hard edge.
+- **Experimental GPU JPEG 2000 texture decode** (OpenCL), off by default, in KVTweaks, feeding BC7 straight from graphics memory.
+- **Automatic alpha masking** analyses textures and draws cut-outs as masks, and clicks pass through transparent parts of textures.
+- A restructured DirectX layer: render code split, renamed and cleared of OpenGL leftovers.
+
+#### 🪟 A rebuilt interface
+
+- **Theme Studio:** one window to create, tune, import and export themes, including **light themes**, with a theme list in Preferences. It replaces the old skins and the Color Settings editor.
+- **Window frames** with a design per window, frosted blur, and merged or absent title bars.
+- Buttons, menus, drop-downs, pop-ups, sliders, scroll bars and check boxes are now drawn by the viewer, sharp at any UI scale.
+- A **right-click ring menu** in Glass, Starship and Cyber styles with type to find, and the classic menu kept.
+- **Top bar islands:** the 3D world runs behind a see-through menu strip.
+- **One Environment window** for sky and water editing, quick lighting, the day cycle timeline and applying to parcel or region, with import, export and pop-out.
+- A new Eldr login screen with an ember grid and new music. **Dutch** added.
+
+#### ⚡ Performance
+
+- Faster texture decoding, using AVX2, with identical output.
+- A better **BC7 compression queue:** superseded jobs are cancelled, the largest textures go first, memory is capped and quitting no longer waits on the backlog.
+- Objects no longer pop in and out while the camera moves, and terrain no longer flickers while zooming.
+- Fixed a crash in transparent object sorting, linksets lost from the object cache, and many smaller faults across water, sky, terrain, grass, trees, particles, sound and networking.
+
+#### 🧰 Tools and personal touches
+
+- **360 snapshots** save to your snapshot folder or Pictures.
+- Adjustable grass height in S24 Engine.
+- Texture console shows GPU-decoded and RAM-cached textures.
+- Your own lighting, sky and water are kept after a relog.
+- Avatar limit sliders keep their saved values.
 
 ---
 
@@ -39,7 +78,7 @@ Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prio
 - **S24 Engine** for fine tuning, with its own in-viewer guide.
 - Redesigned inventory, building, land, people, profile, conversations, search, marketplace, world map, camera and appearance windows.
 - **Snapshot Studio**, and **pop-out windows** that put inventory, chats, maps, build tools and more on your desktop.
-- Themes with effects, interface sound themes, and S24 windows in 11 languages besides English: Danish, German, Spanish, French, Italian, Japanese, Polish, Portuguese, Russian, Turkish and Traditional Chinese.
+- Themes with effects, interface sound themes, and S24 windows in 12 languages besides English: Danish, German, Spanish, French, Italian, Japanese, Polish, Portuguese, Russian, Turkish, Traditional Chinese and Dutch.
 
 #### ⚡ Performance
 
@@ -75,6 +114,9 @@ the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnet
 
 ## ⬆️ Upgrading from an Earlier Version
 
+- **The old skins are gone.** Looks are now chosen as themes, in Preferences or Theme Studio.
+- The old Advanced Graphics window and the old environment editors have been removed.
+
 - New starting settings apply to new installations and factory resets, and are listed in the in-viewer guide. Settings you have saved are not changed.
 - The classic preferences, statistics bar, lag meter, scene monitor and performance windows have been replaced. **Automatic frame-rate adjustment has been removed.**
 - A **newly chosen cache folder** gets its own `S24 Cache` subfolder. Folders you already use stay where they are.
@@ -83,6 +125,8 @@ the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnet
 
 ## ⚠️ Known Issues
 
+- Some meshes may experience occasional alpha issues.
+- The light UI is a work in progress.
 - **Shader compiling on graphics cards below the minimum specification:** such a card may take a very long time, or hang, while shaders are prepared. This is a limit of the hardware.
   - *Mitigation:* S24 ships with its shaders already compiled, so a normal start does not have to build them. Settings outside that shipped set are compiled once on your computer and then cached.
 - **DXVK is experimental** (intended for Proton and Steam Deck users). It is off by default and needs a restart to switch. Window pop-out is unavailable while running on it.
@@ -129,7 +173,8 @@ false in Debug Settings.
 | 3075  | VETR     | S24.5   |
 | 3322  | LYSI     | S24.6   |
 | 3500  | MAGN     | S24.7   |
-| **5001** | **HRADR** | **S24(8) (current)** |
+| **5001** | **HRADR** | **S24(8) (current release)** |
+| 5166  | ELDR     | S24(9) SVN Snapshot |
 
 **Forked from Viewer Develop / 2026.5**
 
@@ -145,7 +190,7 @@ false in Debug Settings.
 
 
 <!-- CHECK BEFORE PUBLISHING: sign the release build, confirm with Get-AuthenticodeSignature, and correct these details if the certificate changed. -->
-**Release binaries signed:** Authenticode, verified and timestamped.
+**Release binaries are signed:** Authenticode, verified and timestamped.
 
 - Signer: Lee Quick (Open Source Developer), Certum Code Signing 2021 CA
 - Certificate serial: `42A6B2AF506CF74D014E99C3C64B2E58`

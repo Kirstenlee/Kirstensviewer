@@ -3586,3 +3586,4 @@ Hard edge		Bord net
 Apply		Appliquer
 Applied. Closing now keeps this look.		Appliqué. La fermeture conservera cette apparence.
 Changes show at once. Closing without Apply puts the old look back.		Les changements sont visibles aussitôt. Fermer sans Appliquer rétablit l’ancienne apparence.
+Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Classique utilise les anciennes images de fenêtre : les choix ci-dessous ne s’y appliquent pas. Les fenêtres détachées sont toujours carrées, sans ombre, halo ni flou. Le flou dépoli nécessite une fenêtre translucide.
