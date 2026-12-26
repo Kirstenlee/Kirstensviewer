@@ -267,7 +267,8 @@ namespace
     {
         LLVector3d pos;
         const bool isSitting = gKRlv.requestGetAgentState(pos);
-        const bool restricted = gKRlv.isRestricted("standtp");
+        // [S24] no anchor before in-world: a login-screen position is not a real one
+        const bool restricted = gKRlv.isInWorld() && gKRlv.isRestricted("standtp");
 
         if (isSitting && !sStandTpWasSitting && restricted)
         {

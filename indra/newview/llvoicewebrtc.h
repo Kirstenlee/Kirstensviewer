@@ -559,6 +559,7 @@ private:
     bool    mIsInTuningMode;
     bool    mIsProcessingChannels;
     bool    mIsCoroutineActive;
+    U32     mCoroGeneration = 0; // [S24] bumped by terminate()
 
     // These variables can last longer than WebRTC in coroutines so we need them as static
     static bool sShuttingDown;

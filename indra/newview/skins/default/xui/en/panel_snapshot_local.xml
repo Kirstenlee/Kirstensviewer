@@ -150,6 +150,10 @@
          label="BMP (Lossless)"
          name="BMP"
          value="BMP" />
+        <combo_box.item
+         label="EXR + PNG (HDR)"
+         name="EXR"
+         value="EXR" />
     </combo_box>
     <slider
      decimal_digits="0"

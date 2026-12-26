@@ -107,13 +107,14 @@ public:
 	F32 getPixelMeterRatio() const { return mPixelMeterRatio; }
 	S32 getScreenPixelArea() const { return mScreenPixelArea; }
 
-	void setZoomParameters(F32 factor, S16 subregion) { mZoomFactor = factor; mZoomSubregion = subregion; }
-	F32 getZoomFactor() const { return mZoomFactor; }
-	S16 getZoomSubRegion() const { return mZoomSubregion; }
+	// [S24] sub-pixel shift of the whole view in clip space, for woven snapshots; zero otherwise
+	void setCaptureJitter(F32 x, F32 y) { mCaptureJitterX = x; mCaptureJitterY = y; }
 	// S24 3D
 	void updateStereoValues();
 	// New unified implementation
 	void rotateToEye(S32 eye_sign);
+	// [S24] 3D snapshot: moves the frame to one eye (side +1 left, -1 right) of the given mono camera
+	void placeSnapshotEye(const LLCoordFrame& mono, const LLVector3& point_of_interest, S32 side);
 
 protected:
 	void calcProjection(const F32 far_distance) const;
@@ -132,8 +133,8 @@ protected:
 	LLVector3           mLastPointOfInterest;
 	F32                 mPixelMeterRatio; // Divide by distance from camera to get pixels per meter at that distance.
 	S32                 mScreenPixelArea; // Pixel area of entire window
-	F32                 mZoomFactor;
-	S16                 mZoomSubregion;
+	F32                 mCaptureJitterX = 0.f; // [S24]
+	F32                 mCaptureJitterY = 0.f; // [S24]
 
 	// S24 3D
 	LLVector3 mCameraTempPosition;

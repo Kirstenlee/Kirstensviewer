@@ -62,7 +62,6 @@ public:
     LLSurface(U32 type, LLViewerRegion *regionp = nullptr);
     virtual ~LLSurface();
 
-    static void initClasses(); // Do class initialization for LLSurface and its child classes.
 
     void create(const S32 surface_grid_width,
                 const S32 surface_patch_width,

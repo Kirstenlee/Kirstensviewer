@@ -138,19 +138,6 @@ LLSnapshotLivePreview* LLFloaterSnapshotBase::ImplBase::getPreviewView()
 	return previewp;
 }
 
-// virtual
-LLSnapshotModel::ESnapshotLayerType LLFloaterSnapshot::Impl::getLayerType(LLFloaterSnapshotBase* floater)
-{
-	LLSnapshotModel::ESnapshotLayerType type = LLSnapshotModel::SNAPSHOT_TYPE_COLOR;
-	LLSD value = floater->getChild<LLUICtrl>("layer_types")->getValue();
-	const std::string id = value.asString();
-	if (id == "colors")
-		type = LLSnapshotModel::SNAPSHOT_TYPE_COLOR;
-	else if (id == "depth")
-		type = LLSnapshotModel::SNAPSHOT_TYPE_DEPTH;
-	return type;
-}
-
 void LLFloaterSnapshot::Impl::setResolution(LLFloaterSnapshotBase* floater, const std::string& comboname)
 {
 	LLComboBox* combo = floater->getChild<LLComboBox>(comboname);
@@ -238,10 +225,9 @@ void LLFloaterSnapshot::Impl::updateControls(LLFloaterSnapshotBase* floater)
 {
 	LLSnapshotModel::ESnapshotType shot_type = getActiveSnapshotType(floater);
 	LLSnapshotModel::ESnapshotFormat shot_format = (LLSnapshotModel::ESnapshotFormat)gSavedSettings.getS32("SnapshotFormat");
-	LLSnapshotModel::ESnapshotLayerType layer_type = getLayerType(floater);
 
 	floater->getChild<LLComboBox>("local_format_combo")->selectNthItem(gSavedSettings.getS32("SnapshotFormat"));
-	floater->getChildView("layer_types")->setEnabled(shot_type == LLSnapshotModel::SNAPSHOT_LOCAL);
+	floater->getChildView("stereo_combo")->setEnabled(shot_type == LLSnapshotModel::SNAPSHOT_LOCAL);
 
 	LLPanelSnapshot* active_panel = getActivePanel(floater);
 	if (active_panel)
@@ -343,18 +329,12 @@ void LLFloaterSnapshot::Impl::updateControls(LLFloaterSnapshotBase* floater)
 	switch (shot_type)
 	{
 	case LLSnapshotModel::SNAPSHOT_WEB:
-		layer_type = LLSnapshotModel::SNAPSHOT_TYPE_COLOR;
-		floater->getChild<LLUICtrl>("layer_types")->setValue("colors");
 		setResolution(floater, "profile_size_combo");
 		break;
 	case LLSnapshotModel::SNAPSHOT_POSTCARD:
-		layer_type = LLSnapshotModel::SNAPSHOT_TYPE_COLOR;
-		floater->getChild<LLUICtrl>("layer_types")->setValue("colors");
 		setResolution(floater, "postcard_size_combo");
 		break;
 	case LLSnapshotModel::SNAPSHOT_TEXTURE:
-		layer_type = LLSnapshotModel::SNAPSHOT_TYPE_COLOR;
-		floater->getChild<LLUICtrl>("layer_types")->setValue("colors");
 		setResolution(floater, "texture_size_combo");
 		break;
 	case  LLSnapshotModel::SNAPSHOT_LOCAL:
@@ -370,7 +350,6 @@ void LLFloaterSnapshot::Impl::updateControls(LLFloaterSnapshotBase* floater)
 	{
 		previewp->setSnapshotType(shot_type);
 		previewp->setSnapshotFormat(shot_format);
-		previewp->setSnapshotBufferType(layer_type);
 	}
 
 	LLPanelSnapshot* current_panel = Impl::getActivePanel(floater);
@@ -755,25 +734,6 @@ void LLFloaterSnapshot::Impl::updateResolution(LLUICtrl* ctrl, void* data, bool 
 	}
 }
 
-// static
-void LLFloaterSnapshot::Impl::onCommitLayerTypes(LLUICtrl* ctrl, void* data)
-{
-	LLComboBox* combobox = (LLComboBox*)ctrl;
-
-	LLFloaterSnapshot* view = (LLFloaterSnapshot*)data;
-
-	if (view)
-	{
-		LLSnapshotLivePreview* previewp = view->getPreviewView();
-		if (previewp)
-		{
-			previewp->setSnapshotBufferType((LLSnapshotModel::ESnapshotLayerType)combobox->getCurrentIndex());
-		}
-		view->impl->checkAutoSnapshot(previewp, true);
-		previewp->updateSnapshot(true, true);
-	}
-}
-
 void LLFloaterSnapshot::Impl::onImageQualityChange(LLFloaterSnapshotBase* view, S32 quality_val)
 {
 	LLSnapshotLivePreview* previewp = getPreviewView();
@@ -974,9 +934,7 @@ bool LLFloaterSnapshot::postBuild()
 
 	((Impl*)impl)->setAspectRatioCheckboxValue(this, gSavedSettings.getBOOL("KeepAspectForSnapshot"));
 
-	childSetCommitCallback("layer_types", Impl::onCommitLayerTypes, this);
-	getChild<LLUICtrl>("layer_types")->setValue("colors");
-	getChildView("layer_types")->setEnabled(false);
+	getChildView("stereo_combo")->setEnabled(false);
 
 	mFreezeFrameCheck = getChild<LLUICtrl>("freeze_frame_check");
 	mFreezeFrameCheck->setValue(gSavedSettings.getBOOL("UseFreezeFrame"));
@@ -1735,8 +1693,7 @@ void LLFloaterSnapshot::onInterpTick()
 				filepath,
 				img_w, img_h,
 				/*show_ui*/ false, /*show_hud*/ false,
-				/*do_rebuild*/ false, /*show_balance*/ false,
-				LLSnapshotModel::SNAPSHOT_TYPE_COLOR, fmt);
+				/*do_rebuild*/ false, /*show_balance*/ false, fmt);
 
 			self->mInterpCurStep++;
 			if (self->mInterpCurStep >= self->mInterpTotalSteps)

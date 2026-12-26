@@ -214,7 +214,6 @@ DXShaderProgram            gDeferredPostTonemapLegacyGammaCorrectProgram;
 DXShaderProgram            gNoPostTonemapLegacyGammaCorrectProgram;
 DXShaderProgram            gDeferredPostGammaCorrectProgram;
 DXShaderProgram            gLegacyPostGammaCorrectProgram;
-DXShaderProgram            gResizeBicubicProgram;
 DXShaderProgram            gExposureProgram;
 DXShaderProgram            gExposureProgramNoFade;
 DXShaderProgram            gLuminanceProgram;
@@ -263,6 +262,10 @@ DXShaderProgram            gDeferredPBRTerrainProgram[TERRAIN_PAINT_TYPE_COUNT];
 
 DXShaderProgram            gGLTFPBRMetallicRoughnessProgram;
 
+
+// +-------------------------------------------------------------------------+
+// | PERMUTATION HELPERS                                                     |
+// +-------------------------------------------------------------------------+
 
 //helper for making a rigged variant of a given shader
 static bool make_rigged_variant(DXShaderProgram& shader, DXShaderProgram& riggedShader)
@@ -415,6 +418,10 @@ static bool no_redundant_shaders(const std::vector<DXShaderProgram*>& shaders)
 }
 #endif
 
+
+// +-------------------------------------------------------------------------+
+// | MANAGER LIFETIME                                                        |
+// +-------------------------------------------------------------------------+
 
 LLViewerShaderMgr::LLViewerShaderMgr() :
     mShaderLevel(SHADER_COUNT, 0),
@@ -577,6 +584,10 @@ void LLViewerShaderMgr::processDeferredShaderReload()
         setShaders();
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | SHADER LOADING                                                          |
+// +-------------------------------------------------------------------------+
 
 void LLViewerShaderMgr::setShaders()
 {
@@ -1016,6 +1027,10 @@ std::string LLViewerShaderMgr::loadBasicShaders()
     return std::string();
 }
 
+// +-------------------------------------------------------------------------+
+// | WATER AND EFFECTS                                                       |
+// +-------------------------------------------------------------------------+
+
 bool LLViewerShaderMgr::loadShadersWater()
 {
     bool success = true;
@@ -1160,6 +1175,10 @@ bool LLViewerShaderMgr::loadShadersEffects()
 
 }
 
+// +-------------------------------------------------------------------------+
+// | DEFERRED                                                                |
+// +-------------------------------------------------------------------------+
+
 bool LLViewerShaderMgr::loadShadersDeferred()
 {
     bool use_sun_shadow = mShaderLevel[SHADER_DEFERRED] > 1 &&
@@ -1227,7 +1246,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gLuminanceProgram.unload();
         gDeferredPostGammaCorrectProgram.unload();
         gLegacyPostGammaCorrectProgram.unload();
-        gResizeBicubicProgram.unload();
         gDeferredPostTonemapProgram.unload();
         gNoPostTonemapProgram.unload();
         gDeferredPostTonemapGammaCorrectProgram.unload();
@@ -1483,10 +1501,9 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                         [vs_source, debug_name, &material_prefetch_pending, &material_prefetch_mutex, &material_prefetch_cv]()
                         {
                             DXShader::prefetchVertexShader(vs_source, debug_name);
-                            {
-                                std::lock_guard<std::mutex> lk(material_prefetch_mutex);
-                                --material_prefetch_pending;
-                            }
+                            // [S24] signalled under the lock: the waiter owns the condition variable on its stack
+                            std::lock_guard<std::mutex> lk(material_prefetch_mutex);
+                            --material_prefetch_pending;
                             material_prefetch_cv.notify_one();
                         });
                     if (!posted)
@@ -1506,10 +1523,9 @@ bool LLViewerShaderMgr::loadShadersDeferred()
                         [ps_source, debug_name, &material_prefetch_pending, &material_prefetch_mutex, &material_prefetch_cv]()
                         {
                             DXShader::prefetchPixelShader(ps_source, debug_name);
-                            {
-                                std::lock_guard<std::mutex> lk(material_prefetch_mutex);
-                                --material_prefetch_pending;
-                            }
+                            // [S24] signalled under the lock: the waiter owns the condition variable on its stack
+                            std::lock_guard<std::mutex> lk(material_prefetch_mutex);
+                            --material_prefetch_pending;
                             material_prefetch_cv.notify_one();
                         });
                     if (!posted)
@@ -2709,25 +2725,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
     if (success)
     {
-        // Standalone image resize, no deferred G-buffer dependency - deliberately not
-        // mFeatures.isDeferred, and not added to mShaderList (no WindLight/environment uniforms),
-        // same minimal registration as gGlowProgram.
-        gResizeBicubicProgram.mName = "GPU Resize Bicubic";
-        // hasSrgb attaches srgbF.hlsl's srgb_to_linear()/linear_to_srgb() so the 4 taps blend in
-        // linear light instead of on the already gamma-encoded source - blending gamma-encoded
-        // values directly weights mid-tones wrong.
-        gResizeBicubicProgram.mFeatures.hasSrgb = true;
-        gResizeBicubicProgram.mShaderFiles.clear();
-        gResizeBicubicProgram.clearPermutations();
-        gResizeBicubicProgram.mShaderFiles.push_back(make_pair("deferred/postDeferredNoTCV.hlsl", DXShaderStage::Vertex));
-        gResizeBicubicProgram.mShaderFiles.push_back(make_pair("deferred/resizeBicubic.hlsl", DXShaderStage::Pixel));
-        gResizeBicubicProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-        success = gResizeBicubicProgram.createShader();
-        llassert(success);
-    }
-
-    if (success)
-    {
         gDeferredPostTonemapProgram.mName = "Deferred Tonemap Post Process";
         gDeferredPostTonemapProgram.mFeatures.hasSrgb = true;
         gDeferredPostTonemapProgram.mFeatures.isDeferred = true;
@@ -3382,6 +3379,10 @@ bool LLViewerShaderMgr::loadShadersDeferred()
 
     return success;
 }
+
+// +-------------------------------------------------------------------------+
+// | OBJECT, AVATAR AND INTERFACE                                            |
+// +-------------------------------------------------------------------------+
 
 // "Deferred Buffer Visualization Shader" (Develop > Rendering > Buffer Visualization,
 // postDeferredVisualizeBuffers.hlsl) is a debug-only feature that was being compiled eagerly

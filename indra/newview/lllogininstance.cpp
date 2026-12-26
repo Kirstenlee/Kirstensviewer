@@ -81,7 +81,6 @@ std::string construct_start_string();
 
 LLLoginInstance::LLLoginInstance() :
     mLoginModule(std::make_unique<LLLogin>()),
-    mNotifications(NULL),
     mLoginState("offline"),
     mSaveMFA(true),
     mAttemptComplete(false),

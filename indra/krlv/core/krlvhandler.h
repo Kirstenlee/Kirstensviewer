@@ -325,9 +325,15 @@ public:
     // question to reason about later.
     void init();
 
-    // Called once the account is ready (login complete). Clears all per-account state,
-    // creates the integrity key if needed, loads the per-account files and starts the tamper checks.
+    // Called before chat messages are handled. Clears all per-account state, creates the
+    // integrity key if needed and loads the per-account files.
+    void beginSession();
+    // Called once in-world: starts the tamper checks and lets enforcement that moves the
+    // avatar or camera run.
     void onLoggedIn();
+    // Called when a login attempt is abandoned: drops the state without saving it.
+    void endSession();
+    bool isInWorld() const { return mInWorld; }
     void shutdown();
 
     // KRLV: the master on/off switch - backed by gSavedSettings
@@ -782,6 +788,7 @@ private:
     // themselves, not by any touchpoint.
     void notifyRestrictionChange(const std::string& behaviour, const std::string& option, NotifyKind kind);
     void loadAccountState();
+    void saveRestrictionsIfLoaded();
 
     std::unordered_map<std::string, KRlvBehaviourHandler> mHandlers;
     std::vector<std::pair<std::string, KRlvBehaviourHandler>> mPrefixHandlers;
@@ -827,6 +834,7 @@ private:
     KRlvSendImRequest mSendImHook;
     std::unordered_map<std::string, KRlvManualImReplyBuilder> mManualImCommands;
     bool mAccountStateLoaded = false; // the per-account files have been read, so they may be written back
+    bool mInWorld = false;
     bool mSharedRootEnsured = false;
     F64 mSharedRootRetryAt = 0.0; // LLTimer seconds; no shared-root request before this time
 };

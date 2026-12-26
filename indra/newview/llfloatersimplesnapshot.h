@@ -124,7 +124,6 @@ public:
     void setStatus(EStatus status, bool ok = true, const std::string& msg = LLStringUtil::null);
 
 private:
-    LLSnapshotModel::ESnapshotLayerType getLayerType(LLFloaterSnapshotBase* floater);
     void setFinished(bool finished, bool ok = true, const std::string& msg = LLStringUtil::null) {};
 };
 

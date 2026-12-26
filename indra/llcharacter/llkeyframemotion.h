@@ -134,6 +134,9 @@ public:
 	// must return true to indicate success and be available for activation
 	virtual LLMotionInitStatus onInitialize(LLCharacter *character);
 
+	// [S24] see LLMotion::loadsAsset()
+	virtual bool loadsAsset() const { return true; }
+
 	// called when a motion is activated
 	// must return TRUE to indicate success, or else
 	// it will be deactivated

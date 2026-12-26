@@ -131,10 +131,6 @@ LLSurface::~LLSurface()
     }
 }
 
-void LLSurface::initClasses()
-{
-}
-
 void LLSurface::setRegion(LLViewerRegion *regionp)
 {
     mRegionp = regionp;

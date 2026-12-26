@@ -531,6 +531,24 @@ LLSD& LLBasicCertificate::_initLLSD()
     mLLSDInfo[CERT_EXTENDED_KEY_USAGE] = _ext_key_usage_ext(mCert);
     mLLSDInfo[CERT_SUBJECT_KEY_IDENTFIER] = _subject_key_identifier(mCert);
     mLLSDInfo[CERT_AUTHORITY_KEY_IDENTIFIER] = _authority_key_identifier(mCert);
+
+    // [S24] fingerprints shown by the certificate trust dialogs, as colon separated hex
+    auto digest = [this](const EVP_MD* type)
+    {
+        unsigned char bytes[EVP_MAX_MD_SIZE];
+        unsigned int length = 0;
+        std::string hex;
+        if (X509_digest(mCert, type, bytes, &length) == 1)
+        {
+            for (unsigned int i = 0; i < length; ++i)
+            {
+                hex += llformat(i ? ":%02X" : "%02X", bytes[i]);
+            }
+        }
+        return hex;
+    };
+    mLLSDInfo[CERT_SHA1_DIGEST] = digest(EVP_sha1());
+    mLLSDInfo[CERT_MD5_DIGEST] = digest(EVP_md5());
     return mLLSDInfo;
 }
 

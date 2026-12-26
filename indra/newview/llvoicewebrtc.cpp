@@ -346,6 +346,10 @@ void LLWebRTCVoiceClient::terminate()
     mVoiceEnabled = false;
     sShuttingDown = true; // so that coroutines won't post more work.
 
+    // [S24] the running connection coroutine is retired, so a later login can start a new one
+    ++mCoroGeneration;
+    mIsCoroutineActive = false;
+
     drainConnections();
 
     sWebRTCTerminated = true;
@@ -672,6 +676,7 @@ void LLWebRTCVoiceClient::voiceConnectionCoro()
 {
     LL_DEBUGS("Voice") << "starting" << LL_ENDL;
     mIsCoroutineActive = true;
+    const U32 generation = mCoroGeneration;
     LLCoros::set_consuming(true);
     try
     {
@@ -687,6 +692,7 @@ void LLWebRTCVoiceClient::voiceConnectionCoro()
             // voice when we're busy.
             llcoro::suspendUntilTimeout(UPDATE_THROTTLE_SECONDS);
             if (sShuttingDown) return; // 'this' migh already be invalid
+            if (generation != mCoroGeneration) return; // [S24] terminated and restarted
             bool voiceEnabled = mVoiceEnabled;
 
             if (!isAgentAvatarValid())

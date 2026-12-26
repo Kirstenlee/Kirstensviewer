@@ -50,13 +50,6 @@
 	</string>
 	<button label="YENİLE" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
-		<text name="layer_type_label">
-			Yakala:
-		</text>
-		<combo_box label="Görüntü Katmanları" name="layer_types">
-			<combo_box.item label="Renkler" name="Colors" />
-			<combo_box.item label="Derinlik" name="Depth" />
-		</combo_box>
 		<check_box label="Arayüz" name="ui_check" />
 		<check_box label="BÜG'ler" name="hud_check" />
 		<check_box label="Kare dondur (tam ekran)" name="freeze_frame_check" />

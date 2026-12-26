@@ -156,6 +156,8 @@ struct MainPanel : public LLPanel
 
 static const U32 MAX_SNAPSHOT_IMAGE_SIZE = 7680; // max snapshot image size 7680 * 7680 UHDTV2
 
+namespace KVSnapshotCapture { struct HDRImage; struct Stereo; }
+
 class LLViewerWindow : public LLWindowCallbacks
 {
 public:
@@ -389,12 +391,11 @@ public:
     // perhaps some of this should move to llfloatershapshot?  -MG
 
     bool saveSnapshot(const std::string&  filename, S32 image_width, S32 image_height, bool show_ui = true, bool show_hud = true, bool do_rebuild = false, bool show_balance = true,
-                     LLSnapshotModel::ESnapshotLayerType type = LLSnapshotModel::SNAPSHOT_TYPE_COLOR, LLSnapshotModel::ESnapshotFormat format = LLSnapshotModel::SNAPSHOT_FORMAT_BMP);
-    bool            rawSnapshot(LLImageRaw *raw, S32 image_width, S32 image_height, bool keep_window_aspect = true, bool is_texture = false,
+                     LLSnapshotModel::ESnapshotFormat format = LLSnapshotModel::SNAPSHOT_FORMAT_BMP);
+    bool            rawSnapshot(LLImageRaw *raw, S32 image_width, S32 image_height, bool keep_window_aspect = true,
                      bool show_ui = true, bool show_hud = true, bool do_rebuild = false, bool no_post = false, bool show_balance = true,
-                     LLSnapshotModel::ESnapshotLayerType type = LLSnapshotModel::SNAPSHOT_TYPE_COLOR, S32 max_size = MAX_SNAPSHOT_IMAGE_SIZE);
+                     KVSnapshotCapture::HDRImage* hdr = nullptr, const KVSnapshotCapture::Stereo* stereo = nullptr);
 
-    bool            simpleSnapshot(LLImageRaw *raw, S32 image_width, S32 image_height, const int num_render_passes);
 
 
 
@@ -408,10 +409,8 @@ public:
                       bool customCullingPlane = false, LLPlane cullingPlane = LLPlane(LLVector3(0, 0, 0), LLVector3(0, 0, 1)));
 
 
-    // special implementation of simpleSnapshot for reflection maps
-    bool            reflectionSnapshot(LLImageRaw* raw, S32 image_width, S32 image_height, const int num_render_passes);
 
-    bool            thumbnailSnapshot(LLImageRaw *raw, S32 preview_width, S32 preview_height, bool show_ui, bool show_hud, bool do_rebuild, bool no_post, LLSnapshotModel::ESnapshotLayerType type);
+    bool            thumbnailSnapshot(LLImageRaw *raw, S32 preview_width, S32 preview_height, bool show_ui, bool show_hud, bool do_rebuild, bool no_post);
     bool            isSnapshotLocSet() const;
     void            resetSnapshotLoc() const;
 
@@ -502,7 +501,7 @@ private:
     void            destroyWindow();
     void            drawMouselookInstructions();
     void            stopGL();
-    void            initFonts(F32 zoom_factor = 1.f);
+    void            initFonts();
     void            schedulePick(LLPickInfo& pick_info);
     S32             getChatConsoleBottomPad(); // Vertical padding for child console rect, varied by bottom clutter
     LLRect          getChatConsoleRect(); // Get optimal cosole rect.

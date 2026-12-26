@@ -291,6 +291,10 @@ private: //aligned members
 public:
     void            updateAppearanceMessageDebugText();
     void            updateAnimationDebugText();
+    void                    attachPending(); // [S24] attaches what was waiting for a drawable
+    bool                    isAttachDeferred() const { return mAttachDeferred; }
+    static bool             sDeferAttach; // [S24] main thread only, set while object workers run
+    bool                    mAttachDeferred = false;
     virtual void    updateDebugText();
     virtual bool    computeNeedsUpdate();
     virtual bool    updateCharacter(LLAgent &agent);

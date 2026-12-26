@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llviewermenufile.h"
+#include "kvsnapshotcapture.h"
 
 // project includes
 #include "llagent.h"
@@ -1086,21 +1087,26 @@ class LLFileTakeSnapshotToDisk : public view_listener_t
             render_hud = false;
         }
 
+        // [S24] EXR is the world only, as in the snapshot window
+        const LLSnapshotModel::ESnapshotFormat fmt = (LLSnapshotModel::ESnapshotFormat) gSavedSettings.getS32("SnapshotFormat");
+        std::shared_ptr<KVSnapshotCapture::HDRImage> hdr;
+        if (fmt == LLSnapshotModel::SNAPSHOT_FORMAT_EXR && !render_ui)
+        {
+            hdr = std::make_shared<KVSnapshotCapture::HDRImage>();
+        }
+
         if (gViewerWindow->rawSnapshot(raw,
                                        width,
                                        height,
                                        true,
-                                       false,
                                        render_ui,
                                        render_hud,
                                        false,
                                        render_no_post,
                                        render_balance,
-                                       LLSnapshotModel::SNAPSHOT_TYPE_COLOR,
-                                       high_res ? S32_MAX : MAX_SNAPSHOT_IMAGE_SIZE)) //per side
+                                       hdr.get()))
         {
             LLPointer<LLImageFormatted> formatted;
-            LLSnapshotModel::ESnapshotFormat fmt = (LLSnapshotModel::ESnapshotFormat) gSavedSettings.getS32("SnapshotFormat");
             switch (fmt)
             {
             case LLSnapshotModel::SNAPSHOT_FORMAT_JPEG:
@@ -1108,6 +1114,9 @@ class LLFileTakeSnapshotToDisk : public view_listener_t
                 break;
             default:
                 LL_WARNS() << "Unknown local snapshot format: " << fmt << LL_ENDL;
+            case LLSnapshotModel::SNAPSHOT_FORMAT_EXR:
+                formatted = hdr && !hdr->rgb.empty() ? new KVImagePNGWithEXR(hdr) : new LLImagePNG;
+                break;
             case LLSnapshotModel::SNAPSHOT_FORMAT_PNG:
                 formatted = new LLImagePNG;
                 break;

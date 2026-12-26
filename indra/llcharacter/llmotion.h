@@ -143,6 +143,12 @@ public:
 	// must return true to indicate success and be available for activation
 	virtual LLMotionInitStatus onInitialize(LLCharacter *character) = 0;
 
+	// [S24] onInitialize() result taken on the main thread, not yet applied; -1 none
+	S32 mPolledStatus = -1;
+
+	// [S24] true when onInitialize() requests or decodes an asset, which only the main thread may do
+	virtual bool loadsAsset() const { return false; }
+
 	// called per time step
 	// must return TRUE while it is active, and
 	// must return FALSE when the motion is completed.

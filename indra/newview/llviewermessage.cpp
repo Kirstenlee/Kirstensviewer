@@ -461,6 +461,14 @@ void process_logout_reply(LLMessageSystem* msg, void**)
     if((agent_id != gAgent.getID()) || (session_id != gAgent.getSessionID()))
     {
         LL_WARNS("Messaging") << "Bogus Logout Reply" << LL_ENDL;
+        return; // [S24] not ours: it must not quit the viewer
+    }
+
+    // [S24] a reply to the request a failed login sent, arriving during the next attempt
+    if (LLStartUp::getStartupState() < STATE_STARTED && !LLAppViewer::instance()->logoutRequestSent())
+    {
+        LL_WARNS("Messaging") << "Logout reply ignored: no logout was requested" << LL_ENDL;
+        return;
     }
 
     LLInventoryModel::update_map_t parents;
@@ -3018,7 +3026,6 @@ void process_agent_movement_complete(LLMessageSystem* msg, void**)
     LL_INFOS("Teleport","Messaging") << "Received ProcessAgentMovementComplete" << LL_ENDL;
 
     gShiftFrame = true;
-    gAgentMovementCompleted = true;
 
     LLUUID agent_id;
     msg->getUUIDFast(_PREHASH_AgentData, _PREHASH_AgentID, agent_id);
@@ -3028,6 +3035,8 @@ void process_agent_movement_complete(LLMessageSystem* msg, void**)
     {
 		return; // ignore messages not meant for us
     }
+
+    gAgentMovementCompleted = true; // [S24] only for our own agent and session
 
     // *TODO: check timestamp to make sure the movement compleation
     // makes sense.
@@ -5153,7 +5162,6 @@ bool attempt_standard_notification(LLMessageSystem* msgsystem)
                                         gSavedSettings.getBOOL("RenderHUDInSnapshot"),
                                         false,
                                         false,
-                                        LLSnapshotModel::SNAPSHOT_TYPE_COLOR,
                                         LLSnapshotModel::SNAPSHOT_FORMAT_PNG);
         }
 
@@ -5259,7 +5267,6 @@ static void process_special_alert_messages(const std::string & message)
                                     gSavedSettings.getBOOL("RenderHUDInSnapshot"),
                                     false,
                                     false,
-                                    LLSnapshotModel::SNAPSHOT_TYPE_COLOR,
                                     LLSnapshotModel::SNAPSHOT_FORMAT_PNG);
     }
 }

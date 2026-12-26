@@ -890,6 +890,12 @@ void DXPipeline::renderGeomDeferred(LLPipeline& pipeline, LLCamera& camera, bool
             continue;
         }
 
+        // [S24] a pool before this one may leave an object matrix loaded, and impostor cards and other
+        // world space geometry need the camera alone (same reset as renderGeomPostDeferred())
+        gDXLastMatrix = nullptr;
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
+        gDX.loadMatrix(gDXModelView);
+
         S32 pass_count = poolp->getNumDeferredPasses();
         for (S32 i = 0; i < pass_count; ++i)
         {
@@ -1279,8 +1285,7 @@ namespace
         // this reflects, runs right after the Ares shutdown console in the
         // normal quit flow - exactly the window a real device-lost crash was
         // once tied to here, though that crash's actual root cause turned
-        // out to be unrelated - see LLViewerWindow::rawSnapshot()'s oversized-
-        // snapshot guard). RenderScalePercent itself is untouched, so this is
+        // out to be unrelated). RenderScalePercent itself is untouched, so this is
         // purely a runtime skip - EASU comes back automatically next launch.
         // Falls through to the same safe path EASU's own shader-incomplete
         // case already uses.

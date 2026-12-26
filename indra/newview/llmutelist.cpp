@@ -1311,6 +1311,10 @@ bool LLRenderMuteList::saveToFile()
 
 bool LLRenderMuteList::loadFromFile()
 {
+    // [S24] the file replaces what is held, which may belong to another account
+    sVisuallyMuteSettingsMap.clear();
+    sVisuallyMuteDateMap.clear();
+
     std::string filename = gDirUtilp->getExpandedFilename(LL_PATH_PER_SL_ACCOUNT, "render_mute_settings.txt");
 
     // S24: distinguishes "doesn't exist yet" (normal for new users) from a real fopen() error.

@@ -5477,7 +5477,6 @@ void LLAppViewer::saveFinalSnapshot()
 			gSavedSettings.getBOOL("RenderHUDInSnapshot"),
 			true,
 			false,
-			LLSnapshotModel::SNAPSHOT_TYPE_COLOR,
 			LLSnapshotModel::SNAPSHOT_FORMAT_PNG);
 		mSavedFinalSnapshot = true;
 

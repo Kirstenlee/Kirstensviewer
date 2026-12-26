@@ -374,6 +374,12 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
             return; // this error condition is not recoverable.
         }
 
+        // [S24] a region recreated with a new seed must not take the old seed's response
+        if (regionp->getCapability("Seed") != url)
+        {
+            return;
+        }
+
         impl = regionp->getRegionImplNC();
 
         if (!result.isMap() || result.has("error"))

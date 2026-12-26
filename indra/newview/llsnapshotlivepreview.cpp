@@ -48,6 +48,7 @@
 #include "llnotificationsutil.h"
 #include "llslurl.h"
 #include "llsnapshotlivepreview.h"
+#include "kvsnapshotcapture.h"
 #include "lltoolfocus.h"
 #include "llviewercontrol.h"
 #include "llviewermenufile.h"   // upload_new_resource()
@@ -70,6 +71,10 @@ constexpr S32 MAX_TEXTURE_SIZE = 2048; //max upload texture size 2048 * 2048
 
 std::set<LLSnapshotLivePreview*> LLSnapshotLivePreview::sList;
 LLPointer<LLImageFormatted> LLSnapshotLivePreview::sSaveLocalImage = nullptr;
+
+// +-------------------------------------------------------------------------+
+// | SETUP                                                                   |
+// +-------------------------------------------------------------------------+
 
 LLSnapshotLivePreview::LLSnapshotLivePreview(const LLSnapshotLivePreview::Params& p)
 	: LLView(p),
@@ -94,7 +99,6 @@ LLSnapshotLivePreview::LLSnapshotLivePreview(const LLSnapshotLivePreview::Params
 	mCameraPos(LLViewerCamera::getInstance()->getOrigin()),
 	mCameraRot(LLViewerCamera::getInstance()->getQuaternion()),
 	mSnapshotActive(false),
-	mSnapshotBufferType(LLSnapshotModel::SNAPSHOT_TYPE_COLOR),
 	mFilterName(""),
 	mAllowRenderUI(true),
 	mAllowFullScreenPreview(true),
@@ -103,7 +107,6 @@ LLSnapshotLivePreview::LLSnapshotLivePreview(const LLSnapshotLivePreview::Params
 	setSnapshotQuality(gSavedSettings.getS32("SnapshotQuality"));
 	mSnapshotDelayTimer.setTimerExpirySec(0.0f);
 	mSnapshotDelayTimer.start();
-	//  gIdleCallbacks.addFunction( &LLSnapshotLivePreview::onIdle, (void*)this );
 	sList.insert(this);
 	setFollowsAll();
 	mWidth[0] = gViewerWindow->getWindowWidthRaw();
@@ -129,7 +132,6 @@ LLSnapshotLivePreview::~LLSnapshotLivePreview()
 	mPreviewImageEncoded = NULL;
 	mFormattedImage = NULL;
 
-	//  gIdleCallbacks.deleteFunction( &LLSnapshotLivePreview::onIdle, (void*)this );
 	sList.erase(this);
 	sSaveLocalImage = NULL;
 }
@@ -233,6 +235,10 @@ bool LLSnapshotLivePreview::setSnapshotQuality(S32 quality, bool set_by_user)
 	}
 	return false;
 }
+
+// +-------------------------------------------------------------------------+
+// | DRAWING                                                                 |
+// +-------------------------------------------------------------------------+
 
 void LLSnapshotLivePreview::drawPreviewRect(S32 offset_x, S32 offset_y, LLColor4 alpha_color)
 {
@@ -581,6 +587,10 @@ void LLSnapshotLivePreview::reshape(S32 width, S32 height, bool called_from_pare
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | THUMBNAILS                                                              |
+// +-------------------------------------------------------------------------+
+
 bool LLSnapshotLivePreview::setThumbnailImageSize()
 {
 	if (getWidth() < 10 || getHeight() < 10)
@@ -694,8 +704,7 @@ void LLSnapshotLivePreview::generateThumbnailImage(bool force_update)
 			mAllowRenderUI && gSavedSettings.getBOOL("RenderUIInSnapshot"),
 			gSavedSettings.getBOOL("RenderHUDInSnapshot"),
 			false,
-			gSavedSettings.getBOOL("RenderSnapshotNoPost"),
-			mSnapshotBufferType))
+			gSavedSettings.getBOOL("RenderSnapshotNoPost")))
 		{
 			raw = NULL;
 		}
@@ -775,6 +784,10 @@ LLViewerTexture* LLSnapshotLivePreview::getBigThumbnailImage()
 	return mBigThumbnailImage;
 }
 
+// +-------------------------------------------------------------------------+
+// | REFRESH                                                                 |
+// +-------------------------------------------------------------------------+
+
 // Called often. Checks whether it's time to grab a new snapshot and if so, does it.
 // Returns true if new snapshot generated, false otherwise.
 //static
@@ -805,10 +818,6 @@ bool LLSnapshotLivePreview::onIdle(void* snapshot_preview)
 	static LLCachedControl<bool> auto_snapshot(gSavedSettings, "AutoSnapshot", false);
 	static LLCachedControl<bool> freeze_time(gSavedSettings, "FreezeTime", false);
 	static LLCachedControl<bool> use_freeze_frame(gSavedSettings, "UseFreezeFrame", false);
-	static LLCachedControl<bool> render_ui(gSavedSettings, "RenderUIInSnapshot", false);
-	static LLCachedControl<bool> render_balance(gSavedSettings, "RenderBalanceInSnapshot", false);
-	static LLCachedControl<bool> render_hud(gSavedSettings, "RenderHUDInSnapshot", false);
-	static LLCachedControl<bool> render_no_post(gSavedSettings, "RenderSnapshotNoPost", false);
 
 	// If we're in freeze-frame and/or auto update mode and camera has moved, update snapshot.
 	LLVector3 new_camera_pos = LLViewerCamera::getInstance()->getOrigin();
@@ -853,24 +862,8 @@ bool LLSnapshotLivePreview::onIdle(void* snapshot_preview)
 		previewp->setImageScaled(false);
 
 		// grab the raw image
-		if (gViewerWindow->rawSnapshot(
-			previewp->mPreviewImage,
-			previewp->getWidth(),
-			previewp->getHeight(),
-			previewp->mKeepAspectRatio,//gSavedSettings.getBOOL("KeepAspectForSnapshot"),
-			previewp->getSnapshotType() == LLSnapshotModel::SNAPSHOT_TEXTURE,
-			previewp->mAllowRenderUI && render_ui,
-			render_hud,
-			false,
-			render_no_post,
-			render_balance,
-			previewp->mSnapshotBufferType,
-			previewp->getMaxImageSize()))
+		if (previewp->captureImage(false))
 		{
-			// Invalidate/delete any existing encoded image
-			previewp->mPreviewImageEncoded = NULL;
-			// Invalidate/delete any existing formatted image
-			previewp->mFormattedImage = NULL;
 			// Update the data size
 			previewp->estimateDataSize();
 
@@ -906,6 +899,155 @@ bool LLSnapshotLivePreview::onIdle(void* snapshot_preview)
 
 	return true;
 }
+
+// +-------------------------------------------------------------------------+
+// | TAKING THE PICTURE                                                      |
+// +-------------------------------------------------------------------------+
+
+void LLSnapshotLivePreview::applyFilter(LLImageRaw* image)
+{
+	if (getFilter().empty())
+	{
+		return;
+	}
+	const std::string filter_path = LLImageFiltersManager::getInstance()->getFilterPath(getFilter());
+	if (filter_path.empty())
+	{
+		LL_WARNS("Snapshot") << "Couldn't find a path to the following filter : " << getFilter() << LL_ENDL;
+		return;
+	}
+	LLImageFilter filter(filter_path);
+	filter.executeFilter(image);
+}
+
+// [S24] The 3D pair is made for the file only: the preview stays the flat picture.
+void LLSnapshotLivePreview::save3D(S32 layout, const snapshot_saved_signal_t::slot_type& success_cb, const snapshot_saved_signal_t::slot_type& failure_cb)
+{
+	static LLCachedControl<bool> render_no_post(gSavedSettings, "RenderSnapshotNoPost", false);
+
+	KVSnapshotCapture::Stereo stereo;
+	stereo.layout = layout;
+	stereo.finish_eye = [this](LLImageRaw* eye) { applyFilter(eye); };
+
+	LLPointer<LLImageRaw> pair = new LLImageRaw;
+
+	const bool was_visible = getVisible();
+	setVisible(false);
+	mSnapshotActive = true;
+	const bool captured = gViewerWindow->rawSnapshot(pair, getWidth(), getHeight(), mKeepAspectRatio,
+		false, false, false, render_no_post, false, nullptr, &stereo);
+	mSnapshotActive = false;
+	setVisible(was_visible);
+	if (!captured)
+	{
+		LL_WARNS("Snapshot") << "Could not take the 3D picture" << LL_ENDL;
+		failure_cb();
+		return;
+	}
+
+	LLPointer<LLImageFormatted> formatted;
+	switch (getSnapshotFormat())
+	{
+	case LLSnapshotModel::SNAPSHOT_FORMAT_JPEG:
+		formatted = new LLImageJPEG(mSnapshotQuality);
+		break;
+	case LLSnapshotModel::SNAPSHOT_FORMAT_BMP:
+		formatted = new LLImageBMP();
+		break;
+	default: // EXR has no 3D form
+		formatted = new LLImagePNG();
+		break;
+	}
+	formatted->enableOverSize();
+	if (!formatted->encode(pair, 0))
+	{
+		failure_cb();
+		return;
+	}
+	saveLocal(formatted, success_cb, failure_cb);
+}
+
+bool LLSnapshotLivePreview::captureImage(bool full_size)
+{
+	static LLCachedControl<bool> render_ui(gSavedSettings, "RenderUIInSnapshot", false);
+	static LLCachedControl<bool> render_balance(gSavedSettings, "RenderBalanceInSnapshot", false);
+	static LLCachedControl<bool> render_hud(gSavedSettings, "RenderHUDInSnapshot", false);
+	static LLCachedControl<bool> render_no_post(gSavedSettings, "RenderSnapshotNoPost", false);
+
+	const bool show_ui = mAllowRenderUI && render_ui;
+	S32 width = getWidth();
+	S32 height = getHeight();
+	bool keep_aspect = mKeepAspectRatio;
+	bool proxy = false;
+
+	// [S24] a picture larger than the window takes several frames: not on every camera move
+	if (!full_size && !show_ui && getSnapshotType() == LLSnapshotModel::SNAPSHOT_LOCAL)
+	{
+		const S32 window_width = gViewerWindow->getWindowWidthRaw();
+		const S32 window_height = gViewerWindow->getWindowHeightRaw();
+		if (width > window_width || height > window_height)
+		{
+			const F32 fit = llmin((F32)window_width / (F32)width, (F32)window_height / (F32)height);
+			width = llmax(1, ll_round((F32)width * fit));
+			height = llmax(1, ll_round((F32)height * fit));
+			keep_aspect = false; // cropped to shape, as the full picture is
+			proxy = true;
+		}
+	}
+
+	// [S24] HDR is only taken for the picture that gets saved
+	std::shared_ptr<KVSnapshotCapture::HDRImage> hdr;
+	if (full_size && getSnapshotFormat() == LLSnapshotModel::SNAPSHOT_FORMAT_EXR)
+	{
+		hdr = std::make_shared<KVSnapshotCapture::HDRImage>();
+	}
+
+	if (!gViewerWindow->rawSnapshot(
+		mPreviewImage,
+		width,
+		height,
+		keep_aspect,
+		show_ui,
+		render_hud,
+		false,
+		render_no_post,
+		render_balance,
+		hdr.get()))
+	{
+		return false;
+	}
+
+	mPreviewIsProxy = proxy;
+	mHDR = std::move(hdr);
+	mPreviewImageEncoded = NULL; // both belong to the previous picture
+	mFormattedImage = NULL;
+	return true;
+}
+
+S32 LLSnapshotLivePreview::fullPictureBytes(S32 preview_bytes) const
+{
+	if (!mPreviewIsProxy || mPreviewImage.isNull() || mPreviewImage->getWidth() <= 0 || mPreviewImage->getHeight() <= 0)
+	{
+		return preview_bytes;
+	}
+	const F64 scale = ((F64)getWidth() * getHeight()) / ((F64)mPreviewImage->getWidth() * mPreviewImage->getHeight());
+	return (S32)llmin((F64)preview_bytes * scale, (F64)S32_MAX);
+}
+
+void LLSnapshotLivePreview::setSnapshotType(LLSnapshotModel::ESnapshotType type)
+{
+	mSnapshotType = type;
+	// [S24] other destinations send the preview image itself, so it must be the real picture
+	if (mPreviewIsProxy && type != LLSnapshotModel::SNAPSHOT_LOCAL)
+	{
+		mPreviewIsProxy = false;
+		updateSnapshot(true);
+	}
+}
+
+// +-------------------------------------------------------------------------+
+// | SIZE AND ENCODING                                                       |
+// +-------------------------------------------------------------------------+
 
 void LLSnapshotLivePreview::prepareFreezeFrame()
 {
@@ -1068,6 +1210,7 @@ void LLSnapshotLivePreview::estimateDataSize()
 		LLSnapshotModel::ESnapshotFormat format = getSnapshotFormat();
 		switch (format)
 		{
+		case LLSnapshotModel::SNAPSHOT_FORMAT_EXR:
 		case LLSnapshotModel::SNAPSHOT_FORMAT_PNG:
 			ratio = 3.0;    // Average observed PNG compression ratio
 			break;
@@ -1080,27 +1223,14 @@ void LLSnapshotLivePreview::estimateDataSize()
 			break;
 		}
 	}
-	mDataSize = (S32)((F32)mPreviewImage->getDataSize() / ratio);
+	mDataSize = fullPictureBytes((S32)((F32)mPreviewImage->getDataSize() / ratio)); // [S24]
 }
 
 LLPointer<LLImageFormatted> LLSnapshotLivePreview::getFormattedImage()
 {
 	if (!mFormattedImage)
 	{
-		// Apply the filter to mPreviewImage
-		if (getFilter() != "")
-		{
-			std::string filter_path = LLImageFiltersManager::getInstance()->getFilterPath(getFilter());
-			if (filter_path != "")
-			{
-				LLImageFilter filter(filter_path);
-				filter.executeFilter(mPreviewImage);
-			}
-			else
-			{
-				LL_WARNS("Snapshot") << "Couldn't find a path to the following filter : " << getFilter() << LL_ENDL;
-			}
-		}
+		applyFilter(mPreviewImage);
 
 		// Create the new formatted image of the appropriate format.
 		LLSnapshotModel::ESnapshotFormat format = getSnapshotFormat();
@@ -1110,6 +1240,9 @@ LLPointer<LLImageFormatted> LLSnapshotLivePreview::getFormattedImage()
 		{
 		case LLSnapshotModel::SNAPSHOT_FORMAT_PNG:
 			mFormattedImage = new LLImagePNG();
+			break;
+		case LLSnapshotModel::SNAPSHOT_FORMAT_EXR:
+			mFormattedImage = mHDR && !mHDR->rgb.empty() ? new KVImagePNGWithEXR(mHDR) : new LLImagePNG();
 			break;
 		case LLSnapshotModel::SNAPSHOT_FORMAT_JPEG:
 			mFormattedImage = new LLImageJPEG(mSnapshotQuality);
@@ -1121,7 +1254,7 @@ LLPointer<LLImageFormatted> LLSnapshotLivePreview::getFormattedImage()
 		if (mFormattedImage->encode(mPreviewImage, 0))
 		{
 			// We can update the data size precisely at that point
-			mDataSize = mFormattedImage->getDataSize();
+			mDataSize = fullPictureBytes(mFormattedImage->getDataSize()); // [S24]
 		}
 	}
 	return mFormattedImage;
@@ -1148,6 +1281,10 @@ void LLSnapshotLivePreview::getSize(S32& w, S32& h) const
 	w = getWidth();
 	h = getHeight();
 }
+
+// +-------------------------------------------------------------------------+
+// | SAVING                                                                  |
+// +-------------------------------------------------------------------------+
 
 void LLSnapshotLivePreview::saveTexture(bool outfit_snapshot, std::string name)
 {
@@ -1220,6 +1357,32 @@ void LLSnapshotLivePreview::saveTexture(bool outfit_snapshot, std::string name)
 
 void LLSnapshotLivePreview::saveLocal(const snapshot_saved_signal_t::slot_type& success_cb, const snapshot_saved_signal_t::slot_type& failure_cb)
 {
+	// [S24] 3D is world only
+	static LLCachedControl<S32> stereo_layout(gSavedSettings, "SnapshotStereo", 0);
+	static LLCachedControl<bool> render_ui(gSavedSettings, "RenderUIInSnapshot", false);
+	if (stereo_layout != KVSnapshotCapture::STEREO_OFF && !(mAllowRenderUI && render_ui))
+	{
+		save3D(stereo_layout, success_cb, failure_cb);
+		return;
+	}
+
+	// [S24] the preview was a stand-in, or HDR is wanted: take the picture now
+	if (mPreviewIsProxy || getSnapshotFormat() == LLSnapshotModel::SNAPSHOT_FORMAT_EXR)
+	{
+		const bool was_visible = getVisible();
+		setVisible(false);
+		mSnapshotActive = true;
+		const bool captured = captureImage(true);
+		mSnapshotActive = false;
+		setVisible(was_visible);
+		if (!captured)
+		{
+			LL_WARNS("Snapshot") << "Could not take the full size picture" << LL_ENDL;
+			failure_cb();
+			return;
+		}
+	}
+
 	// Update mFormattedImage if necessary
 	getFormattedImage();
 

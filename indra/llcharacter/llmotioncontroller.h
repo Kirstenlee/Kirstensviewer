@@ -140,6 +140,10 @@ public:
 
 	// Move motions from loading to loaded
 	void updateLoadingMotions();
+
+	// [S24] main thread, before a worker updates this character: initialising may request assets and
+	// decode into shared caches. updateLoadingMotions() then only applies the result.
+	void pollLoadingMotions();
 	
 	// update motions
 	// invokes the update handlers for each active motion

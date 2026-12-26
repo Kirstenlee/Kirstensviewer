@@ -59,6 +59,10 @@ const S32 TEXTURE_FAST_CACHE_ENTRY_SIZE = TEXTURE_FAST_CACHE_DATA_SIZE + TEXTURE
 const F32 TEXTURE_LAZY_PURGE_TIME_LIMIT = .006f; // S24 PERF: 6ms - balanced for continuous background operation
 const F32 TEXTURE_PRUNING_MAX_TIME = 15.f;
 
+// +-------------------------------------------------------------------------+
+// | CACHE WORKERS                                                           |
+// +-------------------------------------------------------------------------+
+
 class LLTextureCacheWorker : public LLWorkerClass
 {
     friend class LLTextureCache;
@@ -776,6 +780,10 @@ void LLTextureCacheWorker::endWork(S32 param, bool aborted)
 
 //////////////////////////////////////////////////////////////////////////////
 
+// +-------------------------------------------------------------------------+
+// | SETUP AND FILE PATHS                                                    |
+// +-------------------------------------------------------------------------+
+
 LLTextureCache::LLTextureCache(bool threaded)
     : LLWorkerThread("TextureCache", threaded),
       mWorkersMutex(),
@@ -1084,6 +1092,10 @@ S64 LLTextureCache::initCache(ELLPath location, S64 max_size, bool texture_cache
 
 //----------------------------------------------------------------------------
 // mHeaderMutex must be locked for the following functions!
+
+// +-------------------------------------------------------------------------+
+// | HEADER ENTRIES FILE                                                     |
+// +-------------------------------------------------------------------------+
 
 LLAPRFile* LLTextureCache::openHeaderEntriesFile(bool readonly, S32 offset)
 {
@@ -1540,6 +1552,10 @@ void LLTextureCache::updatedHeaderEntriesFile()
 }
 //----------------------------------------------------------------------------
 
+// +-------------------------------------------------------------------------+
+// | LRU AND PURGE                                                           |
+// +-------------------------------------------------------------------------+
+
 // Called from either the main thread or the worker thread
 void LLTextureCache::readHeaderCache()
 {
@@ -1946,6 +1962,10 @@ void LLTextureCache::purgeTextures(bool validate)
 
 //////////////////////////////////////////////////////////////////////////////
 
+// +-------------------------------------------------------------------------+
+// | WORKERS AND HEADER ACCESS                                               |
+// +-------------------------------------------------------------------------+
+
 // call lockWorkers() first!
 LLTextureCacheWorker* LLTextureCache::getReader(handle_t handle)
 {
@@ -2008,6 +2028,7 @@ S32 LLTextureCache::setHeaderCacheEntry(const LLUUID& id, Entry& entry, S32 imag
     {
         LL_WARNS() << "Failed to set cache entry for image: " << id << LL_ENDL;
         // We couldn't write to file, switch to read only mode and clear data
+        LLMutexLock lock(&mHeaderMutex); // [S24] the pooled purge may be using the header file and maps
         setReadOnly(true);
         clearCorruptedCache(); // won't remove files due to "read only"
     }
@@ -2018,6 +2039,10 @@ S32 LLTextureCache::setHeaderCacheEntry(const LLUUID& id, Entry& entry, S32 imag
 //////////////////////////////////////////////////////////////////////////////
 
 // Calls from texture pipeline thread (i.e. LLTextureFetch)
+
+// +-------------------------------------------------------------------------+
+// | READ AND WRITE REQUESTS                                                 |
+// +-------------------------------------------------------------------------+
 
 LLTextureCache::handle_t LLTextureCache::readFromCache(const std::string& filename, const LLUUID& id,
                                                        S32 offset, S32 size, ReadResponder* responder)
@@ -2147,6 +2172,10 @@ LLTextureCache::handle_t LLTextureCache::writeToCache(const LLUUID& id,
     mWriters[handle] = worker;
     return handle;
 }
+
+// +-------------------------------------------------------------------------+
+// | FAST CACHE                                                              |
+// +-------------------------------------------------------------------------+
 
 //called in the main thread
 LLPointer<LLImageRaw> LLTextureCache::readFromFastCache(const LLUUID& id, S32& discardlevel)
@@ -2356,6 +2385,10 @@ void LLTextureCache::closeFastCache(bool forced)
     mFastCachep = NULL;
     return;
 }
+
+// +-------------------------------------------------------------------------+
+// | COMPLETION AND REMOVAL                                                  |
+// +-------------------------------------------------------------------------+
 
 bool LLTextureCache::writeComplete(handle_t handle, bool abort)
 {

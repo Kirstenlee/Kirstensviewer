@@ -70,7 +70,6 @@ public:
     LLDrawable(const LLDrawable& rhs) = delete;
     const LLDrawable& operator=(const LLDrawable& rhs) = delete;
 
-    static void initClass();
 
     LLDrawable(LLViewerObject *vobj, bool new_entry = false);
 

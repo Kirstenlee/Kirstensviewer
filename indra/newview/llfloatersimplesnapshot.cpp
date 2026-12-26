@@ -229,11 +229,6 @@ LLSnapshotModel::ESnapshotFormat LLFloaterSimpleSnapshot::Impl::getImageFormat(L
     return LLSnapshotModel::SNAPSHOT_FORMAT_PNG;
 }
 
-LLSnapshotModel::ESnapshotLayerType LLFloaterSimpleSnapshot::Impl::getLayerType(LLFloaterSnapshotBase* floater)
-{
-    return LLSnapshotModel::SNAPSHOT_TYPE_COLOR;
-}
-
 void LLFloaterSimpleSnapshot::Impl::updateControls(LLFloaterSnapshotBase* floater)
 {
     LLSnapshotLivePreview* previewp = getPreviewView();
@@ -242,7 +237,6 @@ void LLFloaterSimpleSnapshot::Impl::updateControls(LLFloaterSnapshotBase* floate
     {
         previewp->setSnapshotType(LLSnapshotModel::ESnapshotType::SNAPSHOT_TEXTURE);
         previewp->setSnapshotFormat(LLSnapshotModel::ESnapshotFormat::SNAPSHOT_FORMAT_PNG);
-        previewp->setSnapshotBufferType(LLSnapshotModel::ESnapshotLayerType::SNAPSHOT_TYPE_COLOR);
     }
 }
 

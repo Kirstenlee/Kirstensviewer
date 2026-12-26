@@ -60,6 +60,10 @@ LLTrace::CountStatHandle<> LLViewerCamera::sAngularVelocityStat("camera_angular_
 
 LLViewerCamera::eCameraID LLViewerCamera::sCurCameraID = LLViewerCamera::CAMERA_WORLD;
 
+// +-------------------------------------------------------------------------+
+// | CAMERA FRAME                                                            |
+// +-------------------------------------------------------------------------+
+
 LLViewerCamera::LLViewerCamera() : LLCamera()
 {
 	calcProjection(getFar());
@@ -68,8 +72,6 @@ LLViewerCamera::LLViewerCamera() : LLCamera()
 	mCosHalfCameraFOV = cosf(mCameraFOVDefault * 0.5f);
 	mPixelMeterRatio = 0.f;
 	mScreenPixelArea = 0;
-	mZoomFactor = 1.f;
-	mZoomSubregion = 1;
 	mAverageSpeed = 0.f;
 	mAverageAngularSpeed = 0.f;
 	// Auto-adjust smoothing - initialize to 0 to trigger auto-detection
@@ -178,6 +180,10 @@ const LLMatrix4& LLViewerCamera::getModelview() const
 	mModelviewMatrix *= cfr;
 	return mModelviewMatrix;
 }
+
+// +-------------------------------------------------------------------------+
+// | PROJECTION                                                              |
+// +-------------------------------------------------------------------------+
 
 void LLViewerCamera::calcProjection(const F32 far_distance) const
 {
@@ -383,21 +389,6 @@ void LLViewerCamera::setPerspective(bool for_selection,
 		gDXViewport[3] = height;
 	}
 
-	if (mZoomFactor > 1.f)
-	{
-		float offset = mZoomFactor - 1.f;
-		int pos_y = mZoomSubregion / llceil(mZoomFactor);
-		int pos_x = mZoomSubregion - (pos_y * llceil(mZoomFactor));
-
-		glm::mat4 translate = {};
-		translate = glm::translate(glm::vec3(offset - (F32)pos_x * 2.f, offset - (F32)pos_y * 2.f, 0.f));
-		glm::mat4 scale = {};
-		scale = glm::scale(glm::vec3(mZoomFactor, mZoomFactor, 1.f));
-
-		proj_mat = scale * proj_mat;
-		proj_mat = translate * proj_mat;
-	}
-
 	calcProjection(z_far); // Update the projection matrix cache
 	// If stereo is OFF → symmetric frustum
 	if (!stereo_enabled)
@@ -432,6 +423,12 @@ void LLViewerCamera::setPerspective(bool for_selection,
 		}
 	}
 
+	// [S24] after the frustum, so it is not overwritten
+	if (!for_selection && (mCaptureJitterX != 0.f || mCaptureJitterY != 0.f))
+	{
+		proj_mat = glm::translate(glm::vec3(mCaptureJitterX, mCaptureJitterY, 0.f)) * proj_mat;
+	}
+
 	// Load into GL
 
 	gDX.loadMatrix(glm::value_ptr(proj_mat));
@@ -464,8 +461,8 @@ void LLViewerCamera::setPerspective(bool for_selection,
 			(F32)(y_from_bot + height / 2) / (F32)gViewerWindow->getWindowHeightScaled() - 0.5f);
 	}
 
-	// if not picking and not doing a snapshot, cache various GL matrices
-	if (!for_selection && mZoomFactor == 1.f)
+	// if not picking, cache various GL matrices
+	if (!for_selection)
 	{
 		// Save GL matrices for access elsewhere in code, especially project_world_to_screen
 		set_current_modelview(modelview);
@@ -473,6 +470,10 @@ void LLViewerCamera::setPerspective(bool for_selection,
 
 	updateFrustumPlanes(*this);
 }
+
+// +-------------------------------------------------------------------------+
+// | SCREEN AND WORLD                                                        |
+// +-------------------------------------------------------------------------+
 
 // Uses the last GL matrices set in set_perspective to project a point from
 // screen coordinates to the agent's region.
@@ -755,11 +756,6 @@ LLVector3 LLViewerCamera::roundToPixel(const LLVector3& pos_agent)
 
 	LLVector3 pos_agent_rounded = getOrigin() + ray_dir * dist;
 
-	/*
-	LLVector3 pixel_x, pixel_y;
-	getPixelVectors(pos_agent_rounded, pixel_y, pixel_x);
-	pos_agent_rounded += 0.5f*pixel_x, 0.5f*pixel_y;
-	*/
 	return pos_agent_rounded;
 }
 
@@ -845,6 +841,10 @@ bool LLViewerCamera::areVertsVisible(LLViewerObject* volumep, bool all_verts)
 
 extern bool gCubeSnapshot;
 
+// +-------------------------------------------------------------------------+
+// | STEREO                                                                  |
+// +-------------------------------------------------------------------------+
+
 void LLViewerCamera::updateStereoValues()
 {
 	// get the current camera position to calculate the offsets
@@ -927,6 +927,37 @@ void LLViewerCamera::rotateToEye(S32 eye_sign)
 	// Apply camera transform
 	updateCameraLocation(new_pos, getUpAxis(), new_poi);
 }
+
+// [S24] As rotateToEye(), without smoothing or side effects on the camera's state.
+void LLViewerCamera::placeSnapshotEye(const LLCoordFrame& mono, const LLVector3& point_of_interest, S32 side)
+{
+	static LLCachedControl<bool> auto_focal_distance(gSavedSettings, "StereoAutoAdjust", true);
+	static LLCachedControl<F32> manual_focal_distance(gSavedSettings, "StereoFocalDistance", 6.0f);
+	static LLCachedControl<F32> min_focal_distance(gSavedSettings, "StereoMinFocalDistance", 4.0f);
+	static LLCachedControl<F32> eye_separation(gSavedSettings, "StereoEyeSeparation", 0.065f);
+	static LLCachedControl<F32> stereo_strength(gSavedSettings, "StereoStrength", 1.0f);
+
+	LLVector3 direction = point_of_interest - mono.getOrigin();
+	const F32 distance = direction.normVec();
+
+	F32 focal_distance = manual_focal_distance;
+	if (auto_focal_distance)
+	{
+		const F32 max_distance = llmin(gAgentCamera.mDrawDistance, 256.0f);
+		focal_distance = llclamp(distance, min_focal_distance >= 0.f ? (F32)min_focal_distance : -2.0f, max_distance);
+	}
+	else if (min_focal_distance >= 0.f)
+	{
+		focal_distance = llmax(focal_distance, (F32)min_focal_distance);
+	}
+
+	const F32 half_separation = 0.5f * eye_separation * stereo_strength * (F32)side;
+	lookAt(mono.getOrigin() + half_separation * mono.getLeftAxis(), mono.getOrigin() + direction * focal_distance, mono.getUpAxis());
+}
+
+// +-------------------------------------------------------------------------+
+// | FIELD OF VIEW                                                           |
+// +-------------------------------------------------------------------------+
 
 // changes local camera and broadcasts change
 /* virtual */ void LLViewerCamera::setView(F32 vertical_fov_rads)

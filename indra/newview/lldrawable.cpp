@@ -159,11 +159,6 @@ void LLDrawable::unload()
 }
 
 // static
-void LLDrawable::initClass()
-{
-}
-
-
 void LLDrawable::destroy()
 {
 	if (DXDevice::sDebugDX)

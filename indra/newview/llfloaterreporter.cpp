@@ -944,7 +944,7 @@ void LLFloaterReporter::takeNewSnapshot()
 
     // Take a screenshot, but don't draw this floater.
     setVisible(false);
-    if (!gViewerWindow->rawSnapshot(mImageRaw,IMAGE_WIDTH, IMAGE_HEIGHT, true, false, true /*UI*/, true, false))
+    if (!gViewerWindow->rawSnapshot(mImageRaw,IMAGE_WIDTH, IMAGE_HEIGHT, true, true /*UI*/, true, false))
     {
         LL_WARNS() << "Unable to take screenshot" << LL_ENDL;
         setVisible(true);

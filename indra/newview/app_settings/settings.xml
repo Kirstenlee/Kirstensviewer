@@ -13924,17 +13924,6 @@
     <key>Value</key>
     <real>1.0</real>
   </map>
-  <key>RenderSnapshotNativeSizeLimit</key>
-  <map>
-    <key>Comment</key>
-    <string>Snapshot resolutions above this multiple of the window size render at the capped size and get GPU-upscaled instead of natively (avoids GPU driver timeouts on large jumps).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>1.0</real>
-  </map>
   <key>RenderSnapshotNoPost</key>
   <map>
     <key>Comment</key>
@@ -16249,10 +16238,21 @@
     <key>Value</key>
     <string>Snapshot_{date}_{seq:04}</string>
   </map>
+  <key>SnapshotStereo</key>
+  <map>
+    <key>Comment</key>
+    <string>3D snapshots saved to disk (0 = off, 1 = red/cyan anaglyph, 2 = side by side, left eye on the left)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
   <key>SnapshotFormat</key>
   <map>
     <key>Comment</key>
-    <string>Save snapshots in this format (0 = PNG, 1 = JPEG, 2 = BMP)</string>
+    <string>Save snapshots in this format (0 = PNG, 1 = JPEG, 2 = BMP, 3 = EXR + PNG)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>

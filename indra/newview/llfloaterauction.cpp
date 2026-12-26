@@ -180,7 +180,6 @@ void LLFloaterAuction::onClickSnapshot(void* data)
                                               gViewerWindow->getWindowWidthScaled(),
                                               gViewerWindow->getWindowHeightScaled(),
                                               true,
-                                              false,
                                               false, //UI
                                               false, //HUD
                                               false);

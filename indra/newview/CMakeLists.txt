@@ -340,6 +340,7 @@ set(viewer_SOURCE_FILES
     kvchangeimage.cpp
     kvgestureedit.cpp
     kvsnapshot.cpp
+    kvsnapshotcapture.cpp
     kvmapfx.cpp
     kvworldmap.cpp
     kvwelcomepack.cpp
@@ -431,7 +432,6 @@ set(viewer_SOURCE_FILES
     llgltffoldermodel.cpp
     llgltfmateriallist.cpp
     llgltfmaterialpreviewmgr.cpp
-    llgpuresize.cpp
     llgroupactions.cpp
     llgroupchatmute.cpp
     llgroupiconctrl.cpp
@@ -1084,6 +1084,7 @@ set(viewer_HEADER_FILES
     kvchangeimage.h
     kvgestureedit.h
     kvsnapshot.h
+    kvsnapshotcapture.h
     kvmapfx.h
     kvworldmap.h
     kvwelcomepack.h
@@ -1171,7 +1172,6 @@ set(viewer_HEADER_FILES
     llgltffoldermodel.h
     llgltfmateriallist.h
     llgltfmaterialpreviewmgr.h
-    llgpuresize.h
     llgroupactions.h
     llgroupiconctrl.h
     llgrouplist.h

@@ -97,7 +97,7 @@ KRlvHandler::~KRlvHandler()
 {
 }
 
-void KRlvHandler::onLoggedIn()
+void KRlvHandler::beginSession()
 {
     // Per-account state must be cleared first: this is also the account-switch path.
     mRestrictions.clear();
@@ -112,7 +112,33 @@ void KRlvHandler::onLoggedIn()
     KRlv::ensureIntegrityKey();
 
     loadAccountState();
+}
+
+void KRlvHandler::onLoggedIn()
+{
+    mInWorld = true;
     KRlv::startTamperChecks();
+}
+
+void KRlvHandler::endSession()
+{
+    // [S24] not saved: the files already hold this account's state
+    mRestrictions.clear();
+    mBlacklist.clear();
+    mObjectLists = KRlv::KRlvObjectLists();
+    mProtectedDebugSettings.clear();
+    mCommandLog.clear();
+    mAccountStateLoaded = false;
+    mInWorld = false;
+}
+
+void KRlvHandler::saveRestrictionsIfLoaded()
+{
+    // [S24] a table that was never loaded must not replace the saved one
+    if (mAccountStateLoaded)
+    {
+        KRlv::saveRestrictions(mRestrictions);
+    }
 }
 
 void KRlvHandler::loadAccountState()
@@ -174,10 +200,7 @@ void KRlvHandler::shutdown()
     // removeRestriction() already save on every mutation, this just
     // covers the case where nothing changed between them and now.
     // [S24] never before a login: the empty table would replace the saved one
-    if (mAccountStateLoaded)
-    {
-        KRlv::saveRestrictions(mRestrictions);
-    }
+    saveRestrictionsIfLoaded();
     gIdleCallbacks.deleteFunction(idle, this);
 }
 
@@ -209,7 +232,7 @@ void KRlvHandler::clearScriptRestrictions(const std::string& behaviour)
 {
     if (mRestrictions.erase(behaviour) > 0)
     {
-        KRlv::saveRestrictions(mRestrictions);
+        saveRestrictionsIfLoaded();
     }
 }
 
@@ -230,14 +253,14 @@ void KRlvHandler::clearRestrictionsWithPrefix(const std::string& prefix)
     }
     if (anyErased)
     {
-        KRlv::saveRestrictions(mRestrictions);
+        saveRestrictionsIfLoaded();
     }
 }
 
 void KRlvHandler::clearAllRestrictions()
 {
     mRestrictions.clear();
-    KRlv::saveRestrictions(mRestrictions);
+    saveRestrictionsIfLoaded();
 }
 
 bool KRlvHandler::isEnabled() const
@@ -785,13 +808,13 @@ void KRlvHandler::addRestriction(const std::string& behaviour, const LLUUID& sou
             if (entry.isSecure != isSecure)
             {
                 entry.isSecure = isSecure;
-                KRlv::saveRestrictions(mRestrictions);
+                saveRestrictionsIfLoaded();
             }
             return;
         }
     }
     entries.push_back({ sourceId, option, isSecure });
-    KRlv::saveRestrictions(mRestrictions);
+    saveRestrictionsIfLoaded();
     notifyRestrictionChange(behaviour, option, NotifyKind::Added);
 }
 
@@ -825,7 +848,7 @@ void KRlvHandler::removeRestriction(const std::string& behaviour, const LLUUID& 
     {
         mRestrictions.erase(it);
     }
-    KRlv::saveRestrictions(mRestrictions);
+    saveRestrictionsIfLoaded();
     notifyRestrictionChange(behaviour, removedOption, NotifyKind::Removed);
 }
 
@@ -883,7 +906,7 @@ std::vector<std::pair<std::string, std::string>> KRlvHandler::clearRestrictionsF
     }
     if (!cleared.empty())
     {
-        KRlv::saveRestrictions(mRestrictions);
+        saveRestrictionsIfLoaded();
         for (const auto& [behaviour, option] : cleared)
         {
             notifyRestrictionChange(behaviour, option, NotifyKind::Cleared);

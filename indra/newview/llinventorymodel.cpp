@@ -823,11 +823,10 @@ void LLInventoryModel::ensureCategoryForTypeExists(LLFolderType::EType preferred
             {
                     if (new_cat_id.isNull())
                     {
-                        // S24: Changed to LL_DEBUGS - creation failure already handled by caller
-                        // This is a callback notification, not a primary error site
-                        LL_DEBUGS("Inventory")
+                        LL_WARNS("Inventory")
                             << "Failed to create folder of type " << preferred_type
                             << LL_ENDL;
+                        sPendingSystemFolders--; // [S24] a failure must not hold up login
                     }
                     else
                     {
@@ -844,8 +843,9 @@ void LLInventoryModel::ensureCategoryForTypeExists(LLFolderType::EType preferred
         {
             // S24: Changed to LL_DEBUGS - inventory not usable during init is normal
             // This fires during startup before inventory fully loads from server
-            LL_DEBUGS("Inventory") << "Can't create requested folder, type " << preferred_type
+            LL_WARNS("Inventory") << "Can't create requested folder, type " << preferred_type
                 << " because inventory is not usable yet" << LL_ENDL;
+            sPendingSystemFolders--; // [S24] nothing will call back
         }
     }
     else

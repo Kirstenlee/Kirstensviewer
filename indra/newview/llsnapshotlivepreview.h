@@ -36,6 +36,8 @@ class LLImageJPEG;
 ///----------------------------------------------------------------------------
 /// Class LLSnapshotLivePreview
 ///----------------------------------------------------------------------------
+namespace KVSnapshotCapture { struct HDRImage; }
+
 class LLSnapshotLivePreview : public LLView
 {
 	LOG_CLASS(LLSnapshotLivePreview);
@@ -94,10 +96,9 @@ public:
 	void setImageScaled(bool scaled) { mImageScaled[mCurImageIndex] = scaled; }
 	const LLVector3d& getPosTakenGlobal() const { return mPosTakenGlobal; }
 
-	void setSnapshotType(LLSnapshotModel::ESnapshotType type) { mSnapshotType = type; }
+	void setSnapshotType(LLSnapshotModel::ESnapshotType type);
 	void setSnapshotFormat(LLSnapshotModel::ESnapshotFormat format);
 	bool setSnapshotQuality(S32 quality, bool set_by_user = true);
-	void setSnapshotBufferType(LLSnapshotModel::ESnapshotLayerType type) { mSnapshotBufferType = type; }
 	void setAllowRenderUI(bool allow) { mAllowRenderUI = allow; }
 	void setAllowFullScreenPreview(bool allow) { mAllowFullScreenPreview = allow; }
 	void setFilter(std::string filter_name) { mFilterName = filter_name; }
@@ -193,10 +194,17 @@ private:
 	LLVector3                   mCameraPos;
 	LLQuaternion                mCameraRot;
 	bool                        mSnapshotActive;
-	LLSnapshotModel::ESnapshotLayerType mSnapshotBufferType;
 	std::string                 mFilterName;
 
 	static LLPointer<LLImageFormatted> sSaveLocalImage;
+
+	// [S24] A large disk snapshot is previewed at window size; the full picture is taken when it is saved
+	bool captureImage(bool full_size);
+	void applyFilter(LLImageRaw* image);
+	void save3D(S32 layout, const snapshot_saved_signal_t::slot_type& success_cb, const snapshot_saved_signal_t::slot_type& failure_cb);
+	S32  fullPictureBytes(S32 preview_bytes) const; // preview file size scaled up to the requested picture
+	bool mPreviewIsProxy = false; // mPreviewImage is that smaller stand-in
+	std::shared_ptr<KVSnapshotCapture::HDRImage> mHDR; // taken with mPreviewImage when saving EXR
 
 public:
 	static std::set<LLSnapshotLivePreview*> sList;

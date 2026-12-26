@@ -210,6 +210,7 @@ void LLExperienceLog::loadEvents()
 		setPageSize((U32)settings["PageSize"].asInteger());
 	}
 	mEvents.clear();
+	mEventsToSave.clear(); // [S24] or another account's events would be saved into this file
 	if(mMaxDays > 0 && settings.has("Events"))
 	{
 		mEvents = settings["Events"];
@@ -258,6 +259,7 @@ const LLSD& LLExperienceLog::getEvents() const
 void LLExperienceLog::clear()
 {
 	mEvents.clear();
+	mEventsToSave.clear(); // [S24] or the cleared history returns next session
 }
 
 void LLExperienceLog::setMaxDays( U32 val )

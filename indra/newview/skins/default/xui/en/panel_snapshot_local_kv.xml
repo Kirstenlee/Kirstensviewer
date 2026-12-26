@@ -27,6 +27,10 @@
       <combo_box.item label="PNG (Lossless)" name="PNG" value="PNG" />
       <combo_box.item label="JPEG" name="JPEG" value="JPEG" />
       <combo_box.item label="BMP (Lossless)" name="BMP" value="BMP" />
+        <combo_box.item
+         label="EXR + PNG (HDR)"
+         name="EXR"
+         value="EXR" />
     </combo_box>
     <slider decimal_digits="0" follows="left|top" height="15" increment="1" initial_value="75" label="Quality:" label_width="45" layout="topleft" left="10" max_val="100" name="image_quality_slider" top_pad="6" width="203" />
     <button follows="right|bottom" height="23" label="Cancel" layout="topleft" name="cancel_btn" right="-5" top="337" width="97">

@@ -55,6 +55,7 @@ namespace
     std::unordered_map<int, ID3D11SamplerState*> sCache;
     std::unordered_map<int, ID3D11SamplerState*> sComparisonCache;
     int sMaxAnisotropy = 8;
+    float sMipBias = 0.f;
 }
 
 void DXSampler::setMaxAnisotropy(int level)
@@ -63,6 +64,15 @@ void DXSampler::setMaxAnisotropy(int level)
     if (level != sMaxAnisotropy)
     {
         sMaxAnisotropy = level;
+        clear();
+    }
+}
+
+void DXSampler::setMipBias(float bias)
+{
+    if (bias != sMipBias)
+    {
+        sMipBias = bias;
         clear();
     }
 }
@@ -89,6 +99,7 @@ ID3D11SamplerState* DXSampler::getOrCreate(int address_mode, int filter_option)
     desc.AddressW = toAddressMode(address_mode);
     desc.MaxAnisotropy = anisotropic ? sMaxAnisotropy : 1;
     desc.ComparisonFunc = D3D11_COMPARISON_NEVER;
+    desc.MipLODBias = sMipBias;
     desc.MinLOD = 0;
     desc.MaxLOD = D3D11_FLOAT32_MAX;
 

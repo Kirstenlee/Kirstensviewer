@@ -140,17 +140,40 @@ LLFrameTimer gRecentFPSTime;
 LLFrameTimer gRecentMemoryTime;
 LLFrameTimer gAssetStorageLogTime;
 
+// +-------------------------------------------------------------------------+
+// | POST PROCESS, UI AND SWAP                                               |
+// +-------------------------------------------------------------------------+
+
 // Rendering stuff
-void render_ui(F32 zoom_factor = 1.f, int subfield = 0);
+void render_ui();
 void swap();
+
+// +-------------------------------------------------------------------------+
+// | HUD                                                                     |
+// +-------------------------------------------------------------------------+
+
 void render_hud_attachments();
 void render_ui_3d();
 void render_ui_2d();
 void render_disconnected_background();
+
+// +-------------------------------------------------------------------------+
+// | LIVE 3D MODE                                                            |
+// +-------------------------------------------------------------------------+
+
 void render_anaglyph();
 void render_normal();
+
+// +-------------------------------------------------------------------------+
+// | PROFILING                                                               |
+// +-------------------------------------------------------------------------+
+
 void getProfileStatsContext(boost::json::object& stats);
 std::string getProfileStatsFilename();
+
+// +-------------------------------------------------------------------------+
+// | STARTUP AND CAMERA                                                      |
+// +-------------------------------------------------------------------------+
 
 void display_startup()
 {
@@ -306,6 +329,10 @@ void render_normal()
 	return;
 }
 
+// +-------------------------------------------------------------------------+
+// | TELEPORT SCREEN                                                         |
+// +-------------------------------------------------------------------------+
+
 static void update_tp_display(bool minimized)
 {
 	static LLCachedControl<F32> teleport_arrival_delay(gSavedSettings, "TeleportArrivalDelay");
@@ -412,7 +439,6 @@ static void update_tp_display(bool minimized)
 		if (arrival_fraction > 1.f)
 		{
 			arrival_fraction = 1.f;
-			//LLFirstUse::useTeleport();
 			LL_INFOS("Teleport") << "arrival_fraction is " << arrival_fraction << " changing state to TELEPORT_NONE" << LL_ENDL;
 			gAgent.setTeleportState(LLAgent::TELEPORT_NONE);
 		}
@@ -448,15 +474,19 @@ static void update_tp_display(bool minimized)
 	}
 }
 
-// Paint the display!
-void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
-{
+// +-------------------------------------------------------------------------+
+// | MAIN FRAME                                                              |
+// +-------------------------------------------------------------------------+
 
+// Paint the display!
+void display(bool rebuild, bool for_snapshot)
+{
 
 	DXGpuTimer::beginFrame();
 
 	static LLCachedControl<bool> stereo_mode(gSavedSettings, "StereoMode"); // [S24]
-	stereo_mode ? render_anaglyph() : render_normal();
+	// [S24] snapshots place their own eyes: the live 3D view must not move the camera under them
+	stereo_mode && !for_snapshot ? render_anaglyph() : render_normal();
 	S32 mode = gViewerWindow->getMaskMode();
 
 	if (gWindowResized)
@@ -478,11 +508,6 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 	}
 
 	gSnapshot = for_snapshot;
-
-	if (DXPipeline::sRenderDeferred)
-	{ //hack to make sky show up in deferred snapshots
-		for_snapshot = false;
-	}
 
 	DXDefaultState gls_default;
 	DXDepthTest gls_depth(true, true, DX_LEQUAL);
@@ -607,7 +632,6 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		DXShaderProgram::initProfile();
 	}
 
-	//DXState::verify(false);
 	//
 	/////////////////////////////////////////////////
 	//
@@ -666,17 +690,17 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		switch (mode)
 		{
 		case MASK_MODE_LEFT:
-			LLViewerCamera::getInstance()->updateStereoValues();
-			LLViewerCamera::getInstance()->rotateToEye(-1);
-			break;
-
-		case MASK_MODE_RIGHT:
+			// [S24] rotateToEye: +1 is the left eye, the one the red filter sees
 			LLViewerCamera::getInstance()->updateStereoValues();
 			LLViewerCamera::getInstance()->rotateToEye(1);
 			break;
 
+		case MASK_MODE_RIGHT:
+			LLViewerCamera::getInstance()->updateStereoValues();
+			LLViewerCamera::getInstance()->rotateToEye(-1);
+			break;
+
 		case MASK_MODE_NONE:
-			LLViewerCamera::getInstance()->setZoomParameters(zoom_factor, subfield);
 			LLViewerCamera::getInstance()->setNear(MIN_NEAR_PLANE);
 			break;
 
@@ -805,31 +829,28 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 			// composites only at the end, so both eyes get a normal unconditional clear.
 			gDX.setColorWriteMask(true, true);
 
-			if (!for_snapshot)
+			if (gFrameCount > 1)
 			{
-				if (gFrameCount > 1 && !for_snapshot)
-				{
-					// Shadow maps are shared between stereo eyes, generated once.
-						DXPipeline::generateSunShadow(gPipeline, *LLViewerCamera::getInstance());
-				}
-				DXGpuTimer::mark(DXGpuMarker::ShadowsDone);
-
-				DXVertexBuffer::unbind();
-
-				glm::mat4 proj = get_current_projection();
-				glm::mat4 mod = get_current_modelview();
-
-				LLVOAvatar::updateImpostors();
-
-				set_current_projection(proj);
-				set_current_modelview(mod);
-				gDX.matrixMode(DXRender::MM_PROJECTION);
-				gDX.loadMatrix(glm::value_ptr(proj));
-				gDX.matrixMode(DXRender::MM_MODELVIEW);
-				gDX.loadMatrix(glm::value_ptr(mod));
-				gViewerWindow->setup3DViewport();
-
+				// Shadow maps are shared between stereo eyes, generated once.
+					DXPipeline::generateSunShadow(gPipeline, *LLViewerCamera::getInstance());
 			}
+			DXGpuTimer::mark(DXGpuMarker::ShadowsDone);
+
+			DXVertexBuffer::unbind();
+
+			glm::mat4 proj = get_current_projection();
+			glm::mat4 mod = get_current_modelview();
+
+			LLVOAvatar::updateImpostors();
+
+			set_current_projection(proj);
+			set_current_modelview(mod);
+			gDX.matrixMode(DXRender::MM_PROJECTION);
+			gDX.loadMatrix(glm::value_ptr(proj));
+			gDX.matrixMode(DXRender::MM_MODELVIEW);
+			gDX.loadMatrix(glm::value_ptr(mod));
+			gViewerWindow->setup3DViewport();
+
 		}
 
 		// Update viewer texture class
@@ -853,7 +874,6 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 		{
 			DXPipeline::rebuildPools(gPipeline);
 		}
-
 
 		DXPipeline::sUseOcclusion = occlusion;
 
@@ -939,16 +959,13 @@ void display(bool rebuild, F32 zoom_factor, int subfield, bool for_snapshot)
 
 		DXPipeline::sUnderWaterRender = false;
 
-		if (!for_snapshot)
+		// render_ui() must run on every eye's pass since its renderFinalize() call is what
+		// captures each eye into its own offscreen target (mStereoEyeL/R); render_ui() itself
+		// handles the per-eye early-return/composite split. Only swap() is gated to once per frame.
+		render_ui();
+		if (mode != MASK_MODE_LEFT)
 		{
-			// render_ui() must run on every eye's pass since its renderFinalize() call is what
-			// captures each eye into its own offscreen target (mStereoEyeL/R); render_ui() itself
-			// handles the per-eye early-return/composite split. Only swap() is gated to once per frame.
-			render_ui();
-			if (mode != MASK_MODE_LEFT)
-			{
-				swap();
-			}
+			swap();
 		}
 
 		LLSpatialGroup::sNoDelete = false;
@@ -1047,6 +1064,10 @@ std::string getProfileStatsFilename()
 	// exist -- but if we can't check its existence, what more can we do?
 	return name;
 }
+
+// +-------------------------------------------------------------------------+
+// | CUBE FACE                                                               |
+// +-------------------------------------------------------------------------+
 
 // WIP simplified copy of display() that does minimal work
 void display_cube_face()
@@ -1163,7 +1184,6 @@ void display_cube_face()
 	DXPipeline::sUnderWaterRender = false;
 
 	// Finalize scene
-	//DXPipeline::presentDeferredScreen(gPipeline);
 
 	LLSpatialGroup::sNoDelete = false;
 	DXPipeline::clearReferences(gPipeline);
@@ -1264,7 +1284,6 @@ void render_hud_attachments()
 		DXPipeline::renderGeomPostDeferred(gPipeline, hud_cam);
 
 		LLSpatialGroup::sNoDelete = false;
-		//DXPipeline::clearReferences(gPipeline);
 
 		render_hud_elements();
 
@@ -1293,19 +1312,6 @@ LLRect get_whole_screen_region()
 	LLRect whole_screen = gViewerWindow->getHUDViewRectScaled();
 	const S32 hud_height = whole_screen.getHeight();
 
-	// apply camera zoom transform (for high res screenshots)
-	F32 zoom_factor = LLViewerCamera::getInstance()->getZoomFactor();
-	S16 sub_region = LLViewerCamera::getInstance()->getZoomSubRegion();
-	if (zoom_factor > 1.f)
-	{
-		S32 num_horizontal_tiles = llceil(zoom_factor);
-		S32 tile_width = ll_round((F32)gViewerWindow->getWorldViewWidthScaled() / zoom_factor);
-		S32 tile_height = ll_round((F32)hud_height / zoom_factor);
-		int tile_y = sub_region / num_horizontal_tiles;
-		int tile_x = sub_region - (tile_y * num_horizontal_tiles);
-
-		whole_screen.setLeftTopAndSize(tile_x * tile_width, hud_height - (tile_y * tile_height), tile_width, tile_height);
-	}
 	return whole_screen;
 }
 
@@ -1331,8 +1337,7 @@ bool get_hud_matrices(const LLRect& screen_region, glm::mat4& proj, glm::mat4& m
 				clamp_rescale((F32)(screen_region.getCenterY() - screen_region.mBottom), 0.f, hud_height, 0.5f * scale_y, -0.5f * scale_y),
 				0.f));
 		mat = glm::scale(mat, glm::vec3(scale_x, scale_y, 1.f));
-		// a high resolution snapshot tiles HUD space itself; the squeeze would shrink every tile
-		if (LLViewerCamera::getInstance()->getZoomFactor() <= 1.f) { proj = gViewerWindow->getHUDClipTransform() * proj; }
+		proj = gViewerWindow->getHUDClipTransform() * proj;
 		proj *= mat;
 
 		glm::mat4 tmp_model = glm::make_mat4(OGL_TO_CFR_ROTATION);
@@ -1379,7 +1384,7 @@ bool setup_hud_matrices(const LLRect& screen_region)
 	return true;
 }
 
-void render_ui(F32 zoom_factor, int subfield)
+void render_ui()
 {
 	LL_RECORD_BLOCK_TIME(FTM_RENDER_UI);
 
@@ -1522,6 +1527,10 @@ void swap()
 	gDisplaySwapBuffers = true;
 }
 
+// +-------------------------------------------------------------------------+
+// | 3D AND 2D OVERLAYS                                                      |
+// +-------------------------------------------------------------------------+
+
 void renderCoordinateAxes()
 {
 	gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
@@ -1648,19 +1657,6 @@ void render_ui_2d()
 	// [S24] never inherit the world pass's blend: left additive (no name tag drawn), the dark glass fills vanish
 	gDX.setSceneBlendType(DXRender::BT_ALPHA);
 
-	F32 zoom_factor = LLViewerCamera::getInstance()->getZoomFactor();
-	S16 sub_region = LLViewerCamera::getInstance()->getZoomSubRegion();
-
-	if (zoom_factor > 1.f)
-	{
-		//decompose subregion number to x and y values
-		int pos_y = sub_region / llceil(zoom_factor);
-		int pos_x = sub_region - (pos_y * llceil(zoom_factor));
-		// offset for this tile
-		DXFont::sCurOrigin.mX -= ll_round((F32)gViewerWindow->getWindowWidthScaled() * (F32)pos_x / zoom_factor);
-		DXFont::sCurOrigin.mY -= ll_round((F32)gViewerWindow->getWindowHeightScaled() * (F32)pos_y / zoom_factor);
-	}
-
 	// render outline for HUD
 	if (isAgentAvatarValid() && gAgentCamera.mHUDCurZoom < 0.98f)
 	{
@@ -1702,7 +1698,6 @@ void render_disconnected_background()
 		LLPointer<LLImagePNG> image_png = new LLImagePNG;
 		if (!image_png->load(temp_str))
 		{
-			//LL_INFOS() << "Bitmap load failed" << LL_ENDL;
 			return;
 		}
 

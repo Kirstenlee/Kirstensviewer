@@ -49,6 +49,10 @@ public:
     // level baked in.
     static void setMaxAnisotropy(int level);
 
+    // Mip LOD bias for every filtering sampler; negative is sharper. Zero except
+    // while a high resolution snapshot is rendered. A change rebuilds the cache.
+    static void setMipBias(float bias);
+
     // A genuinely different D3D11 object from the regular filtering samplers
     // above - HLSL's SamplerComparisonState (shadowUtil.hlsl's
     // shadowMap0-5Sampler, sampled via .SampleCmp()/.SampleCmpLevelZero(),

@@ -188,42 +188,6 @@ bool DXReadback::writePixels(ID3D11Texture2D* dst, int x, int y, int width, int 
     return true;
 }
 
-bool DXReadback::readDepthPixels(ID3D11Texture2D* src, int x, int y, int width, int height, float* out_data)
-{
-    if (!out_data)
-    {
-        return false;
-    }
-
-    ID3D11Texture2D* staging = nullptr;
-    D3D11_MAPPED_SUBRESOURCE mapped = {};
-    if (!stageAndMap(src, x, y, width, height, &staging, &mapped))
-    {
-        return false;
-    }
-
-    // DXGI_FORMAT_D24_UNORM_S8_UINT packs one texel into 32 bits: bits
-    // 0-23 = normalized depth, bits 24-31 = stencil (discarded here) -
-    // see DXRenderTarget::allocateDepth(), the only depth format this
-    // codebase creates.
-    constexpr uint32_t DEPTH_MASK = 0x00FFFFFFu;
-    constexpr float DEPTH_SCALE = 1.0f / (float)DEPTH_MASK;
-
-    for (int row = 0; row < height; ++row)
-    {
-        const uint32_t* src_row = (const uint32_t*)((const uint8_t*)mapped.pData + (size_t)row * mapped.RowPitch);
-        float* dst_row = out_data + (size_t)row * width;
-        for (int col = 0; col < width; ++col)
-        {
-            dst_row[col] = (float)(src_row[col] & DEPTH_MASK) * DEPTH_SCALE;
-        }
-    }
-
-    gDXDevice.getContext()->Unmap(staging, 0);
-    giveBackStaging(staging);
-    return true;
-}
-
 void DXReadback::clearCache()
 {
     for (const CachedStaging& entry : sStagingCache)

@@ -78,7 +78,7 @@ namespace
     const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
 
-    enum HitKind { H_DISP = 1, H_GUIDE, H_TOOL, H_TAB, H_PRESET, H_LOCK, H_SWITCH, H_LAYER, H_FILTER, H_SLIDER, H_FMT, H_STEP,
+    enum HitKind { H_DISP = 1, H_GUIDE, H_TOOL, H_TAB, H_PRESET, H_LOCK, H_SWITCH, H_STEREO, H_FILTER, H_SLIDER, H_FMT, H_STEP,
                    H_BRACKET, H_ACTION, H_EASE, H_DEST, H_CAPTURE, H_SAVEAS, H_LOCATION, H_LINK360 };
     enum Tool { T_REFRESH = 0, T_CLIP, T_LOUPE };
     enum Slider { S_EXPOSURE = 0, S_GUIDEOPACITY, S_QUALITY };
@@ -978,16 +978,20 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
             switchRow(LLRect(left, y, right, y - h), kvtr(kSwitches[i].label), kSwitches[i].sub, gSavedSettings.getBOOL(kSwitches[i].setting), en, H_SWITCH, i);
             y -= h;
         }
-        // the layer: colour or depth, for saving to disk
+        // 3D, for saving to disk
         {
-            LLUICtrl* layers = find<LLUICtrl>("layer_types");
-            const bool depth = layers && layers->getValue().asString() == "depth";
-            const bool enabled = layers && layers->getEnabled();
+            const S32 layout = gSavedSettings.getS32("SnapshotStereo");
+            const bool enabled = currentDest() == 0 && !gSavedSettings.getBOOL("RenderUIInSnapshot");
             const S32 h = rowH;
-            addText(text, kvtr("Layer"), sm, left + 4, y - h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
-            const S32 sw = 84;
-            chip(LLRect(right - sw * 2, y, right - sw, y - h), kvtr("COLOUR"), !depth, enabled, H_LAYER, 0);
-            chip(LLRect(right - sw, y, right, y - h), kvtr("DEPTH"), depth, enabled, H_LAYER, 1);
+            static const char* const kStereo[3] = { KVTR_NOOP("OFF"), KVTR_NOOP("ANAGLYPH"), KVTR_NOOP("SIDE BY SIDE") };
+            addText(text, kvtr("3D"), sm, left + 4, y - h / 2, kText, DXFont::LEFT, DXFont::VCENTER);
+            const S32 label_w = 34;
+            const S32 sw = (right - left - label_w) / 3;
+            for (S32 i = 0; i < 3; ++i)
+            {
+                const S32 x = left + label_w + i * sw;
+                chip(LLRect(x, y, x + sw, y - h), kvtr(kStereo[i]), layout == i, enabled, H_STEREO, i);
+            }
         }
     }
     else if (tab == 1)
@@ -1020,10 +1024,10 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
         LLComboBox* fmt = find<LLComboBox>("local_format_combo");
         const S32 fmt_index = gSavedSettings.getS32("SnapshotFormat");
         const bool local = currentDest() == 0;
-        static const char* const kFmt[3] = { "PNG", "JPEG", "BMP" };
+        static const char* const kFmt[4] = { "PNG", "JPEG", "BMP", "EXR+PNG" };
         const S32 h = u(lh + 14);
-        const S32 sw = (right - left) / 3;
-        for (S32 i = 0; i < 3; ++i)
+        const S32 sw = (right - left) / 4;
+        for (S32 i = 0; i < 4; ++i)
         {
             chip(LLRect(left + i * sw, y, left + (i + 1) * sw, y - h), kFmt[i], fmt_index == i, local && fmt, H_FMT, i);
         }
@@ -1320,12 +1324,8 @@ void KVSnapshotView::Impl::press(const Hit& h)
         }
         break;
     }
-    case H_LAYER:
-        if (LLUICtrl* c = find<LLUICtrl>("layer_types"))
-        {
-            c->setValue(LLSD(h.a == 1 ? "depth" : "colors"));
-            c->onCommit();
-        }
+    case H_STEREO:
+        gSavedSettings.setS32("SnapshotStereo", h.a);
         break;
     case H_FILTER:
         if (LLComboBox* c = find<LLComboBox>("filters_combobox")) { c->showList(); }

@@ -66,9 +66,6 @@ public:
     void setLastAgentSessionId(const LLUUID& id) { mLastAgentSessionId = id; }
     void setPlatformInfo(const std::string platform, const std::string platform_version, const std::string platform_name);
 
-    void setNotificationsInterface(LLNotificationsInterface* ni) { mNotifications = ni; }
-    LLNotificationsInterface& getNotificationsInterface() const { return *mNotifications; }
-
     void saveMFAHash(LLSD const& response);
 
 private:
@@ -94,7 +91,6 @@ private:
     void attemptComplete() { mAttemptComplete = true; } // In the future an event?
 
     std::unique_ptr<LLLogin> mLoginModule;
-    LLNotificationsInterface* mNotifications;
 
     std::string mLoginState;
     LLSD mRequestData;

@@ -127,7 +127,6 @@ public:
 	void setAdvanced(bool advanced) { mAdvanced = advanced; }
 	void setSkipReshaping(bool skip) { mSkipReshaping = skip; }
 
-	virtual LLSnapshotModel::ESnapshotLayerType getLayerType(LLFloaterSnapshotBase* floater) = 0;
 	virtual void checkAutoSnapshot(LLSnapshotLivePreview* floater, bool update_thumbnail = false);
 	void setWorking(bool working);
 	virtual void setFinished(bool finished, bool ok = true, const std::string& msg = LLStringUtil::null) = 0;
@@ -230,7 +229,6 @@ public:
 
 	void applyKeepAspectCheck(LLFloaterSnapshotBase* view, bool checked);
 	void updateResolution(LLUICtrl* ctrl, void* data, bool do_update = true);
-	static void onCommitLayerTypes(LLUICtrl* ctrl, void* data);
 	void onImageQualityChange(LLFloaterSnapshotBase* view, S32 quality_val);
 	void onImageFormatChange(LLFloaterSnapshotBase* view);
 	void applyCustomResolution(LLFloaterSnapshotBase* view, S32 w, S32 h);
@@ -256,7 +254,6 @@ public:
 	void comboSetCustom(LLFloaterSnapshotBase* floater, const std::string& comboname);
 
 private:
-	/*virtual*/ LLSnapshotModel::ESnapshotLayerType getLayerType(LLFloaterSnapshotBase* floater);
 	void checkAspectRatio(LLFloaterSnapshotBase* view, S32 index);
 	void setFinished(bool finished, bool ok = true, const std::string& msg = LLStringUtil::null);
 };

@@ -347,8 +347,9 @@ namespace KRlv
 // link llagentcamera.h directly - see krlvhandler.h).
 static void pollCamDist()
 {
+    // [S24] restored restrictions must not force the camera behind the login progress screen
     F32 floorDist, ceilDist;
-    if (!KRlv::getCamDistanceBounds(floorDist, ceilDist))
+    if (!gKRlv.isInWorld() || !KRlv::getCamDistanceBounds(floorDist, ceilDist))
     {
         return;
     }

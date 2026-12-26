@@ -51,15 +51,6 @@ public:
     // Returns false on any failure (logs via LL_WARNS).
     static bool readPixels(ID3D11Texture2D* src, int x, int y, int width, int height, int bytes_per_pixel, void* out_data);
 
-    // Depth-specific variant: reads the same region from a
-    // DXGI_FORMAT_D24_UNORM_S8_UINT depth-stencil texture (the only depth
-    // format this codebase creates - see DXRenderTarget::allocateDepth())
-    // and unpacks each texel's 24-bit normalized depth into a float in
-    // [0,1] (discarding the 8-bit stencil), written to `out_data` as
-    // tightly-packed floats - matching what GL's
-    // glReadPixels(..., GL_DEPTH_COMPONENT, GL_FLOAT, ...) produces.
-    static bool readDepthPixels(ID3D11Texture2D* src, int x, int y, int width, int height, float* out_data);
-
     // Mirror of readPixels() for the opposite direction - the D3D11
     // equivalent of glTexSubImage2D(). Writes `width`x`height`
     // tightly-packed pixel data starting at (`x`,`y`) (same top-left-origin

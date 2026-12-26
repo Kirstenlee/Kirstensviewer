@@ -108,6 +108,10 @@ extern LLPipeline   gPipeline;
 // Statics for object lookup tables.
 U32 LLViewerObjectList::sSimulatorMachineIndex = 1; // Not zero deliberately, to speed up index check.
 
+// +-------------------------------------------------------------------------+
+// | LIFETIME AND ID TABLES                                                  |
+// +-------------------------------------------------------------------------+
+
 LLViewerObjectList::LLViewerObjectList()
 {
 	mCurLazyUpdateIndex = 0;
@@ -228,6 +232,10 @@ void LLViewerObjectList::setUUIDAndLocal(const LLUUID& id,
 
 S32 gFullObjectUpdates = 0;
 S32 gTerseObjectUpdates = 0;
+
+// +-------------------------------------------------------------------------+
+// | OBJECT UPDATES                                                          |
+// +-------------------------------------------------------------------------+
 
 void LLViewerObjectList::processUpdateCore(LLViewerObject* objectp,
 	void** user_data,
@@ -738,6 +746,10 @@ void LLViewerObjectList::dirtyAllObjectInventory()
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | PER FRAME UPDATE                                                        |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObjectList::updateApparentAngles(LLAgent& agent)
 {
 	S32 i;
@@ -980,6 +992,9 @@ void LLViewerObjectList::update(LLAgent& agent)
 			const size_t base_chunk = total / chunk_count;
 			const size_t extra = total % chunk_count;
 
+			// [S24] attaching can kill a duplicate object, so the avatar pass below postpones it
+			LLVOAvatar::sDeferAttach = true;
+
 			size_t start = 0;
 			for (U32 c = 0; c < chunk_count; ++c)
 			{
@@ -1064,6 +1079,17 @@ void LLViewerObjectList::update(LLAgent& agent)
 				}
 				marks.mActions.clear();
 			}
+
+			// [S24] workers are done and their marks applied: attach what the avatar pass postponed
+			LLVOAvatar::sDeferAttach = false;
+			for (std::vector<LLViewerObject*>::iterator attach_iter = idle_list.begin(); attach_iter != idle_end; ++attach_iter)
+			{
+				LLViewerObject* attach_objectp = *attach_iter;
+				if (attach_objectp->isAvatar() && !attach_objectp->isDead() && ((LLVOAvatar*)attach_objectp)->isAttachDeferred())
+				{
+					((LLVOAvatar*)attach_objectp)->attachPending();
+				}
+			}
 		}
 		else
 		{
@@ -1130,6 +1156,9 @@ void LLViewerObjectList::update(LLAgent& agent)
 				{
 					avatarp->updateOverallAppearance();
 				}
+				// [S24] likewise HUD text, and motion loading: both touch shared lists and caches
+				avatarp->updateDebugText();
+				avatarp->getMotionController().pollLoadingMotions();
 			}
 
 			U32 avatar_remaining = avatar_chunk_count;
@@ -1244,6 +1273,10 @@ void LLViewerObjectList::update(LLAgent& agent)
 	sample(LLStatViewer::NUM_OBJECTS, mObjects.size());
 	sample(LLStatViewer::NUM_ACTIVE_OBJECTS, idle_count);
 }
+
+// +-------------------------------------------------------------------------+
+// | COSTS AND PHYSICS FLAGS                                                 |
+// +-------------------------------------------------------------------------+
 
 void LLViewerObjectList::fetchObjectCosts()
 {
@@ -1507,6 +1540,10 @@ void LLViewerObjectList::fetchPhisicsFlagsCoro(std::string url)
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | REMOVAL                                                                 |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObjectList::clearDebugText()
 {
 	for (vobj_list_t::iterator iter = mObjects.begin(); iter != mObjects.end(); ++iter)
@@ -1717,6 +1754,10 @@ void LLViewerObjectList::removeFromActiveList(LLViewerObject* objectp)
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | ACTIVE LIST AND PROPERTIES                                              |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObjectList::updateActive(LLViewerObject* objectp)
 {
 
@@ -1829,6 +1870,10 @@ void LLViewerObjectList::onPhysicsFlagsFetchFailure(const LLUUID& object_id)
 	//LL_WARNS() << "Failed to fetch physics flags for object: " << object_id << LL_ENDL;
 	mPendingPhysicsFlags.erase(object_id);
 }
+
+// +-------------------------------------------------------------------------+
+// | REGION SHIFT AND MAP                                                    |
+// +-------------------------------------------------------------------------+
 
 void LLViewerObjectList::shiftObjects(const LLVector3& offset)
 {
@@ -2044,6 +2089,10 @@ void LLViewerObjectList::resetObjectBeacons()
 	mDebugBeacons.clear();
 }
 
+// +-------------------------------------------------------------------------+
+// | CREATION                                                                |
+// +-------------------------------------------------------------------------+
+
 LLViewerObject* LLViewerObjectList::createObjectViewer(const LLPCode pcode, LLViewerRegion* regionp, S32 flags)
 {
 	LLUUID fullid;
@@ -2161,6 +2210,10 @@ S32 LLViewerObjectList::findReferences(LLDrawable* drawablep) const
 	}
 	return num_refs;
 }
+
+// +-------------------------------------------------------------------------+
+// | ORPHANS                                                                 |
+// +-------------------------------------------------------------------------+
 
 void LLViewerObjectList::orphanize(LLViewerObject* childp, U32 parent_id, U32 ip, U32 port)
 {

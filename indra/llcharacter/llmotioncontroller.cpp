@@ -52,6 +52,10 @@ LLMotionRegistry LLMotionController::sRegistry;
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 
+// +-------------------------------------------------------------------------+
+// | MOTION REGISTRY                                                         |
+// +-------------------------------------------------------------------------+
+
 //-----------------------------------------------------------------------------
 // LLMotionRegistry()
 // Class Constructor
@@ -134,6 +138,10 @@ LLMotion *LLMotionRegistry::createMotion( const LLUUID &id )
 // LLMotionController class
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
+
+// +-------------------------------------------------------------------------+
+// | CONTROLLER LIFETIME                                                     |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // LLMotionController()
@@ -351,6 +359,10 @@ void LLMotionController::removeMotionInstance(LLMotion* motionp)
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | CREATE, START AND STOP                                                  |
+// +-------------------------------------------------------------------------+
+
 //-----------------------------------------------------------------------------
 // createMotion()
 //-----------------------------------------------------------------------------
@@ -377,7 +389,8 @@ LLMotion* LLMotionController::createMotion( const LLUUID &id )
 		}
 
 		// initialize the new instance
-		LLMotion::LLMotionInitStatus stat = motion->onInitialize(mCharacter);
+		// [S24] an asset motion is never initialised on a worker: held for the next main thread poll
+		LLMotion::LLMotionInitStatus stat = (sTLSDeferredMotionActions && motion->loadsAsset()) ? LLMotion::STATUS_HOLD : motion->onInitialize(mCharacter);
 		switch(stat)
 		{
 		case LLMotion::STATUS_FAILURE:
@@ -480,6 +493,10 @@ bool LLMotionController::stopMotionInstance(LLMotion* motion, bool stop_immediat
 
     return false;
 }
+
+// +-------------------------------------------------------------------------+
+// | UPDATE                                                                  |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // updateRegularMotions()
@@ -775,6 +792,21 @@ void LLMotionController::updateMotionsByType(LLMotion::LLMotionBlendType anim_ty
 }
 
 //-----------------------------------------------------------------------------
+// pollLoadingMotions()
+//-----------------------------------------------------------------------------
+void LLMotionController::pollLoadingMotions()
+{
+	for (LLMotion* motionp : mLoadingMotions)
+	{
+		// a result still waiting to be applied is kept: initialising twice would duplicate the pose
+		if (motionp && motionp->loadsAsset() && (motionp->mPolledStatus < 0 || motionp->mPolledStatus == LLMotion::STATUS_HOLD))
+		{
+			motionp->mPolledStatus = motionp->onInitialize(mCharacter);
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
 // updateLoadingMotions()
 //-----------------------------------------------------------------------------
 void LLMotionController::updateLoadingMotions()
@@ -789,7 +821,20 @@ void LLMotionController::updateLoadingMotions()
 		{
 			continue; // maybe shouldn't happen but i've seen it -MG
 		}
-		LLMotion::LLMotionInitStatus status = motionp->onInitialize(mCharacter);
+		LLMotion::LLMotionInitStatus status;
+		if (motionp->mPolledStatus >= 0)
+		{
+			status = (LLMotion::LLMotionInitStatus)motionp->mPolledStatus;
+			motionp->mPolledStatus = -1;
+		}
+		else if (sTLSDeferredMotionActions && motionp->loadsAsset())
+		{
+			continue; // [S24] left for the main thread
+		}
+		else
+		{
+			status = motionp->onInitialize(mCharacter);
+		}
 		if (status == LLMotion::STATUS_SUCCESS)
 		{
 			mLoadingMotions.erase(curiter);
@@ -950,6 +995,10 @@ void LLMotionController::updateMotionsMinimal()
 
     mHasRunOnce = true;
 }
+
+// +-------------------------------------------------------------------------+
+// | ACTIVATION AND QUERIES                                                  |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // activateMotionInstance()

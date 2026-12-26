@@ -59,7 +59,6 @@
 #include "lllocationhistory.h"
 #include "llgltfmateriallist.h"
 #include "llimageworker.h"
-#include "llregex.h"
 
 #include "llloginflags.h"
 #include "llmd5.h"
@@ -213,9 +212,31 @@
 #include "lldxhardware.h"
 #endif
 
-//
+// +-------------------------------------------------------------------------+
+// | LLSTARTUP                                                               |
+// |   Start-up and login: the state machine from launch to in-world, and    |
+// |   the helpers it uses.                                                  |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   STATE                                                                 |
+// |   STARTUP FRAME                                                         |
+// |   IDLE STARTUP                                                          |
+// |   LOGIN PANEL AND PROGRESS                                              |
+// |   SIMULATOR CALLBACKS                                                   |
+// |   OUTFIT AND SCREENSHOTS                                                |
+// |   STARTUP STATE                                                         |
+// |   RESET AND SUBSYSTEM INIT                                              |
+// |   START LOCATION AND PROXY                                              |
+// |   CERTIFICATES                                                          |
+// |   LOGIN RESPONSE                                                        |
+// +-------------------------------------------------------------------------+
+
+// +-------------------------------------------------------------------------+
+// | STATE - globals, file locals, local declarations                        |
+// +-------------------------------------------------------------------------+
+
 // exported globals
-//
 bool gAgentMovementCompleted = false;
 
 const std::string SCREEN_HOME_FILENAME = "screen_home%s.png";
@@ -223,15 +244,11 @@ const std::string SCREEN_LAST_FILENAME = "screen_last%s.png";
 
 LLPointer<LLViewerTexture> gStartTexture;
 
-//
-// Imported globals
-//
+// imported globals
 extern S32 gStartImageWidth;
 extern S32 gStartImageHeight;
 
-//
-// local globals
-//
+// file locals
 static bool gGotUseCircuitCodeAck = false;
 static std::string sInitialOutfit;
 static std::string sInitialOutfitGender;	// "male" or "female"
@@ -242,7 +259,6 @@ EStartupState LLStartUp::gStartupState = STATE_FIRST;
 LLSLURL LLStartUp::sStartSLURL;
 
 static LLPointer<LLCredential> gUserCredential;
-static std::string gDisplayName;
 static bool gRememberPassword = true;
 static bool gRememberUser = true;
 
@@ -252,6 +268,7 @@ static std::string gFirstSimSeedCap;
 static LLVector3 gAgentStartLookAt(1.0f, 0.f, 0.f);
 static std::string gAgentStartLocation = "safe";
 static bool mLoginStatePastUI = false;
+static bool show_connect_box = true;
 static bool mBenefitsSuccessfullyInit = false;
 
 const F32 STATE_AGENT_WAIT_TIMEOUT = 240; //seconds
@@ -261,21 +278,16 @@ std::unique_ptr<LLEventPump> LLStartUp::sStateWatcher(new LLEventStream("Startup
 std::unique_ptr<LLStartupListener> LLStartUp::sListener(new LLStartupListener());
 std::unique_ptr<LLViewerStats::PhaseMap> LLStartUp::sPhases(new LLViewerStats::PhaseMap);
 
-//
-// local function declaration
-//
+// local declarations
 
 void login_show();
 void login_callback(S32 option, void* userdata);
 void show_release_notes_if_required();
-void show_first_run_dialog();
-bool first_run_dialog_callback(const LLSD& notification, const LLSD& response);
 void set_startup_status(const F32 frac, const std::string& string, const std::string& msg);
 void update_tech_status(); // S24
 bool login_alert_status(const LLSD& notification, const LLSD& response);
 void use_circuit_callback(void**, S32 result);
 void register_viewer_callbacks(LLMessageSystem* msg);
-void asset_callback_nothing(const LLUUID&, LLAssetType::EType, void*, S32);
 bool callback_choose_gender(const LLSD& notification, const LLSD& response);
 void release_start_screen();
 void reset_login();
@@ -285,22 +297,30 @@ void trust_cert_done(const LLSD& notification, const LLSD& response);
 void apply_udp_blacklist(const std::string& csv);
 bool process_login_success_response();
 void on_benefits_failed_callback(const LLSD& notification, const LLSD& response);
-void transition_back_to_login_panel(const std::string& emsg);
+void transition_back_to_login_panel();
 
+// [LL] A name arrived from the cache: refresh everything that shows names.
 void callback_cache_name(const LLUUID& id, const std::string& full_name, bool is_group)
 {
 	LLNameBox::refreshAll(id, full_name, is_group);
 	LLNameEditor::refreshAll(id, full_name, is_group);
-
-	// TODO: Actually be intelligent about the refresh.
 	// For now, just brute force refresh the dialogs.
 	dialog_refresh_all();
 }
 
-//
-// exported functionality
-//
+// +-------------------------------------------------------------------------+
+// | STARTUP FRAME - progress frames, network pumping, texture work          |
+// +-------------------------------------------------------------------------+
 
+// [S24] A failure after sign-in: always land on the login panel, so autologin cannot retry forever.
+static void fail_back_to_login()
+{
+	reset_login();
+	show_connect_box = true;
+	gSavedSettings.setBOOL("AutoLogin", false);
+}
+
+// [LL] Draw a progress frame; between AGENT_SEND and PRECACHE also service the network.
 void do_startup_frame()
 {
 	// Until after STATE_AGENT_SEND we don't get very many UDP packets to poll the socket,
@@ -344,16 +364,15 @@ void do_startup_frame()
 	display_startup();
 }
 
+// [LL] Process the queued messages, then draw one progress frame.
 void pump_idle_startup_network(void)
 {
-	// while there are message to process:
-	//     process one then call display_startup()
+	// [S24] process the queued messages, then draw the progress screen once
 	{
 		std::unique_ptr<LLDecodedMessage> decoded;
 		while (gMessageSystem->tryPopDecoded(decoded))
 		{
 			gMessageSystem->dispatchDecoded(*decoded);
-			display_startup();
 
 			if (gDoDisconnect)
 			{
@@ -372,9 +391,7 @@ void pump_idle_startup_network(void)
 	display_startup();
 }
 
-//
-// local classes
-//
+// [LL] Keep texture fetch, decode and cache work moving during start-up.
 void update_texture_fetch()
 {
 	LLAppViewer::getTextureCache()->update(1); // unpauses the texture cache thread
@@ -383,6 +400,7 @@ void update_texture_fetch()
 	gTextureList.updateImages(0.10f);
 }
 
+// [LL] Apply the outfit on the main loop; safe to call from a coroutine.
 void set_flags_and_update_appearance()
 {
 	// this may be called from a coroutine but has many side effects
@@ -399,8 +417,11 @@ void set_flags_and_update_appearance()
 
 }
 
-// Returns false to skip other idle processing. Should only return
-// true when all initialization done.
+// +-------------------------------------------------------------------------+
+// | IDLE STARTUP - the state machine, one block per EStartupState           |
+// +-------------------------------------------------------------------------+
+
+// [LL] Runs each idle until in-world. Returns true only when start-up has finished.
 bool idle_startup()
 {
 	if (gViewerWindow == NULL)
@@ -420,16 +441,11 @@ bool idle_startup()
 	static F32 progress = 0.10f;
 
 	static std::string auth_desc;
-	static std::string auth_message;
 
-	static LLVector3 agent_start_position_region(10.f, 10.f, 10.f);		// default for when no space server
+	static const LLVector3 agent_start_position_region(10.f, 10.f, 10.f);		// [S24] start position until the region places the agent
 
 	// last location by default
 	static S32  agent_location_id = START_LOCATION_ID_LAST;
-
-	static bool show_connect_box = true;
-
-	//static bool stipend_since_login = false;
 
 	// HACK: These are things from the main loop that usually aren't done
 	// until initialization is complete, but need to be done here for things
@@ -499,6 +515,7 @@ bool idle_startup()
 	//note: Removing this line will cause incorrect button size in the login screen. -- bao.
 	gTextureList.updateImages(0.01f);
 
+	// [LL] FIRST: settings, messaging, audio, credentials.
 	if (STATE_FIRST == LLStartUp::getStartupState())
 	{
 		static bool first_call = true;
@@ -513,10 +530,7 @@ bool idle_startup()
 		gViewerWindow->showCursor();
 		gViewerWindow->getWindow()->setCursor(UI_CURSOR_WAIT);
 
-		/////////////////////////////////////////////////
-		//
-		// Initialize stuff that doesn't need data from simulators
-		//
+		// Set up everything that needs no simulator data.
 		std::string lastGPU = gSavedSettings.getString("LastGPUString");
 		std::string thisGPU = LLFeatureManager::getInstance()->getGPUString();
 
@@ -541,12 +555,7 @@ bool idle_startup()
 			LLNotificationsUtil::add(gViewerWindow->getInitAlert());
 		}
 
-		//-------------------------------------------------
-		// Init the SOCKS 5 proxy if the user has configured
-		// one. We need to do this early in case the user
-		// is using SOCKS for HTTP so we get the login
-		// screen and HTTP tables via SOCKS.
-		//-------------------------------------------------
+		// The SOCKS proxy starts early, so the login screen and HTTP can use it.
 		LLStartUp::startLLProxy();
 
 		gSavedSettings.setS32("LastFeatureVersion", LLFeatureManager::getInstance()->getVersion());
@@ -570,27 +579,18 @@ bool idle_startup()
 		}
 		if (!xml_ok)
 		{
-			// If XML is bad, there's a good possibility that notifications.xml is ALSO bad.
-			// If that's so, then we'll get a fatal error on attempting to load it,
-			// which will display a nontranslatable error message that says so.
-			// Otherwise, we'll display a reasonable error message that IS translatable.
+			// notifications.xml may be bad too: then a fatal, untranslated error follows.
 			LLAppViewer::instance()->earlyExit("BadInstallation");
 		}
-		//
-		// Statistics stuff
-		//
 
-		// Load autopilot and stats stuff
+		// statistics
+
 		gAgentPilot.load();
 
-		//gErrorStream.setTime(gSavedSettings.getBOOL("LogTimestamps"));
-
-		// Load the throttle settings
+		// throttle settings
 		gViewerThrottle.load();
 
-		//
-		// Initialize messaging system
-		//
+		// messaging system
 		LL_DEBUGS("AppInit") << "Initializing messaging system..." << LL_ENDL;
 
 		std::string message_template_path = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "message_template.msg");
@@ -598,16 +598,12 @@ bool idle_startup()
 		LLFILE* found_template = NULL;
 		found_template = LLFile::fopen(message_template_path, "r");		/* Flawfinder: ignore */
 
-
-		// On the windows dev builds, unpackaged, the message_template.msg
-		// file will be located in:
-		// build-vc**/newview/<config>/app_settings
+		// Unpackaged Windows builds keep it in build-vc**/newview/<config>/app_settings.
 		if (!found_template)
 		{
 			message_template_path = gDirUtilp->getExpandedFilename(LL_PATH_EXECUTABLE, "app_settings", "message_template.msg");
 			found_template = LLFile::fopen(message_template_path.c_str(), "r");		/* Flawfinder: ignore */
 		}
-
 
 		if (found_template)
 		{
@@ -621,7 +617,6 @@ bool idle_startup()
 				port = gSavedSettings.getU32("ConnectionPort");
 			}
 
-			// TODO parameterize
 			const F32 circuit_heartbeat_interval = 5;
 			const F32 circuit_timeout = 100;
 
@@ -646,8 +641,7 @@ bool idle_startup()
 				LLAppViewer::instance()->earlyExit("LoginFailedNoNetwork", LLSD().with("DIAGNOSTIC", diagnostic));
 			}
 
-			// On the windows dev builds, unpackaged, the message.xml file will
-			// be located in indra/build-vc**/newview/<config>/app_settings.
+			// Unpackaged builds keep message.xml in the same app_settings folder.
 			std::string message_path = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS, "message.xml");
 
 			if (!LLFile::isfile(message_path.c_str()))
@@ -667,8 +661,7 @@ bool idle_startup()
 
 		if (gMessageSystem && gMessageSystem->isOK())
 		{
-			// Initialize all of the callbacks in case of bad message
-			// system data
+			// Register the callbacks in case of bad message data.
 			LLMessageSystem* msg = gMessageSystem;
 			msg->setExceptionFunc(MX_UNREGISTERED_MESSAGE,
 				invalid_message_callback,
@@ -677,18 +670,12 @@ bool idle_startup()
 				invalid_message_callback,
 				NULL);
 
-			// running off end of a packet is now valid in the case
-			// when a reader has a newer message template than
-			// the sender
-			/*msg->setExceptionFunc(MX_RAN_OFF_END_OF_PACKET,
-								  invalid_message_callback,
-								  NULL);*/
+			// Running off the end of a packet is valid: a newer template may send more.
 			msg->setExceptionFunc(MX_WROTE_PAST_BUFFER_SIZE,
 				invalid_message_callback,
 				NULL);
 
-			// start the xfer system. by default, choke the downloads
-			// a lot...
+			// xfer system, downloads choked
 			const S32 VIEWER_MAX_XFER = 3;
 			start_xfer_manager();
 			gXferManager->setMaxIncomingXfers(VIEWER_MAX_XFER);
@@ -700,17 +687,11 @@ bool idle_startup()
 			}
 			gAssetStorage = new LLViewerAssetStorage(msg, gXferManager);
 
-
 			F32 dropPercent = gSavedSettings.getF32("PacketDropPercentage");
 			msg->setDropPercentage(dropPercent);
 		}
 
-        LL_INFOS("AppInit") << "Message System Initialized." << LL_ENDL;
-
-		//-------------------------------------------------
-		// Init audio, which may be needed for prefs dialog
-		// or audio cues in connection UI.
-		//-------------------------------------------------
+		// Audio: may be needed by preferences or login screen cues.
 
 		if (false == gSavedSettings.getBOOL("NoAudio"))
 		{
@@ -729,45 +710,29 @@ bool idle_startup()
 
 			if (gAudiop)
 			{
-				// S24
-				// FMOD Ex on Windows needs the window handle to stop playing audio
-				// when window is minimized. JC
+				// FMOD on Windows needs the window handle to stop audio when minimised.
 				void* window_handle = (HWND)gViewerWindow->getPlatformWindow();
 				if (gAudiop->init(window_handle, LLAppViewer::instance()->getSecondLifeTitle()))
 				{
-					// Choose streaming implementation based on user preference
-					// 0 = Media Plugins (libVLC, better codec support)
-					// 1 = FMOD (metadata support)
+					// streaming: 0 = media plugins (libVLC), 1 = FMOD (supports metadata)
 					S32 streaming_engine = gSavedSettings.getS32("StreamingAudioEngine");
 
 					if (streaming_engine == 0)
 					{
-						// Use Media Plugins (libVLC) for better codec support
-						LL_INFOS("AppInit") << "Using Media Plugins (libVLC) for streaming audio" << LL_ENDL;
 						gAudiop->setStreamingAudioImpl(new LLStreamingAudio_MediaPlugins());
 					}
 					else
 					{
-						// Use FMOD's default streaming implementation (supports metadata)
 						LLStreamingAudioInterface* stream_impl = gAudiop->createDefaultStreamingAudioImpl();
 						if (stream_impl)
 						{
-							LL_INFOS("AppInit") << "Using FMOD for streaming audio (metadata supported)" << LL_ENDL;
 							gAudiop->setStreamingAudioImpl(stream_impl);
 						}
 					}
 					gAudiop->setMuted(true);
 
-					// S24: setMuted() above only zeroes the SFX engine's own internal gain - the
-					// separate streaming (music) implementation just constructed above defaults to
-					// its own full-volume gain (1.0) and is otherwise left completely untouched
-					// until the next real audio_update_volume() call, which doesn't happen again
-					// until STATE_STARTED - i.e. after the whole login/loading sequence. Any
-					// autoplay parcel music that starts streaming before then (which does happen,
-					// mid-login) would begin at that stale full-volume gain - an audible startup
-					// blip. Force it silent now, at the earliest possible moment, so there's no
-					// window where it can play at an uncontrolled volume before real volume gets
-					// applied once the world is revealed.
+					// [S24] The stream starts at full gain and volumes are not applied until STARTED:
+					// silence it now, or autoplay parcel music blips during login.
 					gAudiop->setInternetStreamGain(0.f);
 				}
 				else
@@ -779,7 +744,7 @@ bool idle_startup()
 			}
 		}
 
-		LL_WARNS("AppInit") << "Audio Engine Initialized." << LL_ENDL;
+		LL_WARNS("AppInit") << (gAudiop ? "Audio Engine Initialized." : "Audio Engine not initialized.") << LL_ENDL;
 
 		if (LLTimer::knownBadTimer())
 		{
@@ -789,10 +754,7 @@ bool idle_startup()
 #ifdef LL_DISCORD
         LLAppViewer::initDiscordSocial();
 #endif
-		//
-        //
-		// Log on to system
-		//
+		// log on
 		if (gUserCredential.isNull())
 		{
 			gUserCredential = gLoginHandler.initializeLoginInfo();
@@ -802,7 +764,7 @@ bool idle_startup()
 		{
 			show_connect_box = true;
 		}
-		else if (gSavedSettings.getBOOL("AutoLogin"))
+		else if (gSavedSettings.getBOOL("AutoLogin") && gUserCredential->getIdentifier().has("type"))
 		{
 			// Log into last account
 			gRememberPassword = true;
@@ -825,45 +787,48 @@ bool idle_startup()
 			show_connect_box = true;
 		}
 
-		//setup map of datetime strings to codes and slt & local time offset from utc
-		// *TODO: Does this need to be here?
+		// date and time strings
 		LLStringOps::setupDatetimeInfo(false);
+
+		// [S24] a fatal error notice is up: wait at the login screen, so autologin cannot carry on
+		if (gDoDisconnect)
+		{
+			show_connect_box = true;
+		}
 
 		// Go to the next startup state
 		LLStartUp::setStartupState(STATE_BROWSER_INIT);
 		return false;
 	}
 
+	// [LL] BROWSER_INIT
 	if (STATE_BROWSER_INIT == LLStartUp::getStartupState())
 	{
 		LL_DEBUGS("AppInit") << "STATE_BROWSER_INIT" << LL_ENDL;
 		std::string msg = LLTrans::getString("LoginInitializingBrowser");
 		set_startup_status(0.03f, msg.c_str(), gAgent.mMOTD.c_str());
 		do_startup_frame();
-		// LLViewerMedia::initBrowser();
 		LLStartUp::setStartupState(STATE_LOGIN_SHOW);
 		return false;
 	}
 
-
+	// [LL] LOGIN_SHOW: put up the login panel.
 	if (STATE_LOGIN_SHOW == LLStartUp::getStartupState())
 	{
 		LL_DEBUGS("AppInit") << "Initializing Window, show_connect_box = "
 			<< show_connect_box << LL_ENDL;
 
-		// if we've gone backwards in the login state machine, to this state where we show the UI
-		// AND the debug setting to exit in this case is true, then go ahead and bail quickly
+		// Gone back to this state from a later one: quit if the debug setting says so.
 		if (mLoginStatePastUI && gSavedSettings.getBOOL("QuitOnLoginActivated"))
 		{
 			LL_DEBUGS("AppInit") << "taking QuitOnLoginActivated exit" << LL_ENDL;
-			// no requirement for notification here - just exit
 			LLAppViewer::instance()->earlyExitNoNotify();
+			return false;
 		}
 
 		gViewerWindow->getWindow()->setCursor(UI_CURSOR_ARROW);
 
-		// Login screen needs menus for preferences, but we can enter
-		// this startup phase more than once.
+		// The login screen needs menus; this state can be entered more than once.
 		if (gLoginMenuBarView == NULL)
 		{
 			LL_DEBUGS("AppInit") << "initializing menu bar" << LL_ENDL;
@@ -875,9 +840,7 @@ bool idle_startup()
 		if (show_connect_box)
 		{
 			LL_DEBUGS("AppInit") << "show_connect_box on" << LL_ENDL;
-			// Load all the name information out of the login view
-			// NOTE: Hits "Attempted getFields with no login view shown" warning, since we don't
-			// show the login view until login_show() is called below.
+			// Warns "no login view shown": login_show() is called below.
 			if (gUserCredential.isNull())
 			{
 				LL_DEBUGS("AppInit") << "loading credentials from gLoginHandler" << LL_ENDL;
@@ -891,19 +854,6 @@ bool idle_startup()
 			LLPanelLogin::populateFields(gUserCredential, gRememberUser, gRememberPassword);
 			LLPanelLogin::giveFocus();
 
-			// MAINT-3231 Show first run dialog only for Desura viewer
-			if (gSavedSettings.getString("sourceid") == "1208_desura")
-			{
-				if (gSavedSettings.getBOOL("FirstLoginThisInstall"))
-				{
-					LL_INFOS("AppInit") << "FirstLoginThisInstall, calling show_first_run_dialog()" << LL_ENDL;
-					show_first_run_dialog();
-				}
-				else
-				{
-					LL_DEBUGS("AppInit") << "FirstLoginThisInstall off" << LL_ENDL;
-				}
-			}
 			do_startup_frame();
 			LLStartUp::setStartupState(STATE_LOGIN_WAIT);		// Wait for user input
 		}
@@ -925,72 +875,57 @@ bool idle_startup()
 		// Push our window frontmost
 		gViewerWindow->getWindow()->show();
 
-		// DEV-16927.  The following code removes errant keystrokes that happen while the window is being
-		// first made visible.
-#ifdef _WIN32
-		LL_DEBUGS("AppInit") << "Processing PeekMessage" << LL_ENDL;
-		MSG msg;
-		while (PeekMessage(&msg, /*All hWnds owned by this thread */ NULL, WM_KEYFIRST, WM_KEYLAST, PM_REMOVE))
-		{
-		}
-		LL_DEBUGS("AppInit") << "PeekMessage processed" << LL_ENDL;
-#endif
 		do_startup_frame();
 		timeout.reset();
 		return false;
 	}
 
+	// [LL] LOGIN_WAIT: login_callback() moves on.
 	if (STATE_LOGIN_WAIT == LLStartUp::getStartupState())
 	{
-		// when we get to this state, we've already been past the login UI
-		// (possiblely automatically) - flag this so we can test in the
-		// STATE_LOGIN_SHOW state if we've gone backwards
+		// Past the login UI, so LOGIN_SHOW can tell that it has been gone back to.
 		mLoginStatePastUI = true;
 
-		// Don't do anything.  Wait for the login view to call the login_callback,
-		// which will push us to the next state.
-
-		// display() function will be the one to run display_startup()
-		// Sleep so we don't spin the CPU
+		// Nothing to do but wait; sleep so the CPU does not spin.
 		ms_sleep(1);
 		return false;
 	}
 
+	// [LL] LOGIN_CLEANUP: proxy, credentials, per-account settings and history, start location.
 	if (STATE_LOGIN_CLEANUP == LLStartUp::getStartupState())
 	{
-		// Post login screen, we should see if any settings have changed that may
-		// require us to either start/stop or change the socks proxy. As various communications
-		// past this point may require the proxy to be up.
+		// Settings may have changed the proxy, and later requests need it.
 		if (!LLStartUp::startLLProxy())
 		{
-			// Proxy start up failed, we should now bail the state machine
-			// startLLProxy() will have reported an error to the user
-			// already, so we just go back to the login screen. The user
-			// could then change the preferences to fix the issue.
+			// The proxy failed (already reported): back to the login screen to fix preferences.
 
-			LLStartUp::setStartupState(STATE_LOGIN_SHOW);
+			if (show_connect_box && mLoginStatePastUI)
+			{
+				// [S24] the panel is still up: keep what was typed
+				LLStartUp::setStartupState(STATE_LOGIN_WAIT);
+			}
+			else
+			{
+				// [S24] no panel to go back to: show one, so autologin cannot loop
+				show_connect_box = true;
+				gSavedSettings.setBOOL("AutoLogin", false);
+				mLoginStatePastUI = true;
+				LLStartUp::setStartupState(STATE_LOGIN_SHOW);
+			}
 			return false;
 		}
 
-		// reset the values that could have come in from a slurl
-		// DEV-42215: Make sure they're not empty -- gUserCredential
-		// might already have been set from gSavedSettings, and it's too bad
-		// to overwrite valid values with empty strings.
+		// Reset values a SLURL may have changed; never overwrite valid ones with empty.
 
 		if (show_connect_box)
 		{
-			// TODO if not use viewer auth
 			// Load all the name information out of the login view
 			LLPanelLogin::getFields(gUserCredential, gRememberUser, gRememberPassword);
-			// end TODO
 
-			// HACK: Try to make not jump on login
 			gKeyboard->resetKeys();
 		}
 
-		// when we get to this state, we've already been past the login UI
-		// (possiblely automatically) - flag this so we can test in the
-		// STATE_LOGIN_SHOW state if we've gone backwards
+		// flag that the login UI has been passed (see LOGIN_WAIT)
 		mLoginStatePastUI = true;
 
 		// save the credentials
@@ -1001,8 +936,7 @@ bool idle_startup()
 			if (gRememberUser)
 			{
 				gSecAPIHandler->addToCredentialMap("login_list", gUserCredential, gRememberPassword);
-				// Legacy viewers use this method to store user credentials, newer viewers
-				// reuse it to be compatible and to remember last session
+				// Legacy credential storage, still used to remember the last session.
 				gSecAPIHandler->saveCredential(gUserCredential, gRememberPassword);
 			}
 		}
@@ -1011,16 +945,14 @@ bool idle_startup()
 		LL_INFOS("AppInit") << "Attempting login as: " << userid << LL_ENDL;
 		gDebugInfo["LoginName"] = userid;
 
-		// create necessary directories
-		// *FIX: these mkdir's should error check
+		// necessary directories
 		gDirUtilp->setLindenUserDir(userid);
 		LLFile::mkdir(gDirUtilp->getLindenUserDir());
 
 		// As soon as directories are ready initialize notification storages
 		if (!LLPersistentNotificationStorage::instanceExists())
 		{
-			// check existance since this part of code can be reached
-			// twice due to login failures
+			// this can run twice after a login failure
 			LLPersistentNotificationStorage::initParamSingleton();
 			LLDoNotDisturbNotificationStorage::initParamSingleton();
 		}
@@ -1038,26 +970,33 @@ bool idle_startup()
 
 		// Note: can't store warnings files per account because some come up before login
 
+		// [S24] a different account than last loaded starts from the defaults
+		static std::string sSettingsUser;
+		if (!sSettingsUser.empty() && sSettingsUser != userid)
+		{
+			gSavedPerAccountSettings.resetToDefaults();
+		}
+		sSettingsUser = userid;
+
 		// Overwrite default user settings with user settings
 		LLAppViewer::instance()->loadSettingsFromDirectory("Account");
 
-		// Convert 'LogInstantMessages' into 'KeepConversationLogTranscripts' for backward compatibility (CHUI-743).
+		// LogInstantMessages becomes KeepConversationLogTranscripts (CHUI-743).
 		LLControlVariablePtr logInstantMessagesControl = gSavedPerAccountSettings.getControl("LogInstantMessages");
-		if (logInstantMessagesControl.notNull())
+		// [S24] converted once: only a saved entry counts, and it is not saved again
+		if (logInstantMessagesControl.notNull() && logInstantMessagesControl->isPersisted())
 		{
 			gSavedPerAccountSettings.setS32("KeepConversationLogTranscripts", logInstantMessagesControl->getValue() ? 2 : 1);
+			logInstantMessagesControl->setPersist(LLControlVariable::PERSIST_NO);
 		}
 
-		// Need to set the LastLogoff time here if we don't have one.  LastLogoff is used for "Recent Items" calculation
-		// and startup time is close enough if we don't have a real value.
+		// LastLogoff feeds "Recent Items": start-up time will do if there is none.
 		if (gSavedPerAccountSettings.getU32("LastLogoff") == 0)
 		{
 			gSavedPerAccountSettings.setU32("LastLogoff", (U32)time_corrected());
 		}
 
-		//Default the path if one isn't set.
-		// *NOTE: unable to check variable differ from "InstantMessageLogPath" because it was
-		// provided in pre 2.0 viewer. See EXT-6661
+		// Default the path if unset; the old variable cannot be compared (EXT-6661).
 		if (gSavedPerAccountSettings.getString("InstantMessageLogPath").empty())
 		{
 			gDirUtilp->setChatLogsDir(gDirUtilp->getOSUserAppDir());
@@ -1082,12 +1021,6 @@ bool idle_startup()
 		LLFile::mkdir(gDirUtilp->getChatLogsDir());
 		LLFile::mkdir(gDirUtilp->getPerAccountChatLogsDir());
 
-		if (show_connect_box)
-		{
-			LLSLURL slurl;
-			//LLPanelLogin::closePanel();
-		}
-
 		// Load URL History File
 		LLURLHistory::loadFile("url_history.xml");
 		// Load location history
@@ -1098,14 +1031,7 @@ bool idle_startup()
 
 		LLRenderMuteList::getInstance()->loadFromFile();
 
-		//-------------------------------------------------
-		// Handle startup progress screen
-		//-------------------------------------------------
-
-		// on startup the user can request to go to their home,
-		// their last location, or some URL "-url //sim/x/y[/z]"
-		// All accounts have both a home and a last location, and we don't support
-		// more locations than that.  Choose the appropriate one.  JC
+		// Start at home, the last location or a given URL.
 		switch (LLStartUp::getStartSLURL().getType())
 		{
 		case LLSLURL::LOCATION:
@@ -1133,44 +1059,45 @@ bool idle_startup()
 		return false;
 	}
 
+	// [LL] LOGIN_AUTH_INIT: send the login request.
 	if (STATE_LOGIN_AUTH_INIT == LLStartUp::getStartupState())
 	{
 		gDebugInfo["GridName"] = LLGridManager::getInstance()->getGridId();
 
 		// Update progress status and the display loop.
+		progress = 0.10f; // [S24] each attempt starts the bar at the same place
 		auth_desc = LLTrans::getString("LoginInProgress");
-		set_startup_status(progress, auth_desc, auth_message);
+		set_startup_status(progress, auth_desc, LLStringUtil::null);
 		progress += 0.02f;
 		do_startup_frame();
 
 		// Setting initial values...
 		LLLoginInstance* login = LLLoginInstance::getInstance();
-		login->setNotificationsInterface(LLNotifications::getInstance());
 
 		login->setSerialNumber(LLAppViewer::instance()->getSerialNumber());
 		login->setLastExecEvent(gLastExecEvent);
 		login->setLastExecDuration(gLastExecDuration);
 		login->setLastAgentSessionId(gLastAgentSessionId);
 
-		// This call to LLLoginInstance::connect() starts the
-		// authentication process.
+		// connect() starts authentication
 		login->connect(gUserCredential);
 
 		LLStartUp::setStartupState(STATE_LOGIN_CURL_UNSTUCK);
 		return false;
 	}
 
+	// [LL] LOGIN_CURL_UNSTUCK
 	if (STATE_LOGIN_CURL_UNSTUCK == LLStartUp::getStartupState())
 	{
-		// If we get here we have gotten past the potential stall
-		// in curl, so take "may appear frozen" out of progress bar. JC
+		// Past the possible curl stall: drop "may appear frozen" from the progress text.
 		auth_desc = LLTrans::getString("LoginInProgressNoFrozen");
-		set_startup_status(progress, auth_desc, auth_message);
+		set_startup_status(progress, auth_desc, LLStringUtil::null);
 
 		LLStartUp::setStartupState(STATE_LOGIN_PROCESS_RESPONSE);
 		return false;
 	}
 
+	// [LL] LOGIN_PROCESS_RESPONSE: report a failure, or read the successful response.
 	if (STATE_LOGIN_PROCESS_RESPONSE == LLStartUp::getStartupState())
 	{
 		// Generic failure message
@@ -1178,14 +1105,13 @@ bool idle_startup()
 		emsg << LLTrans::getString("LoginFailedHeader") << "\n";
 		if (LLLoginInstance::getInstance()->authFailure())
 		{
-			LL_INFOS("LLStartUp") << "Login failed, LLLoginInstance::getResponse(): "
-				<< LLLoginInstance::getInstance()->getResponse() << LL_ENDL;
 			LLSD response = LLLoginInstance::getInstance()->getResponse();
-			// Still have error conditions that may need some
-			// sort of handling - dig up specific message
+			// dig out the specific message
 			std::string reason_response = response["reason"];
 			std::string message_response = response["message"];
 			std::string message_id = response["message_id"];
+			// [S24] these two only: the whole response can carry the MFA hash
+			LL_WARNS("LLStartUp") << "Login failed: " << reason_response << " " << message_id << LL_ENDL;
 			std::string message; // actual string to show the user
 
 			bool localized_by_id = false;
@@ -1234,7 +1160,6 @@ bool idle_startup()
 
 			emsg << message;
 
-
 			if (reason_response == "key")
 			{
 				// Couldn't login because user/password is wrong
@@ -1245,12 +1170,8 @@ bool idle_startup()
 			if (reason_response == "update"
 				|| reason_response == "optional")
 			{
-				// In the case of a needed update, quit.
-				// Its either downloading or declined.
-				// If optional was skipped this case shouldn't
-				// be reached.
+				// Update needed: downloading or declined, so quit.
 
-                // S24 Not Applicable - LL_INFOS("LLStartUp") << "Forcing a quit due to update." << LL_ENDL;
 				LLLoginInstance::getInstance()->disconnect();
 				LLAppViewer::instance()->forceQuit();
 			}
@@ -1258,8 +1179,7 @@ bool idle_startup()
 			{
 				if (reason_response != "tos" && reason_response != "mfa_challenge")
 				{
-					// Don't pop up a notification in the TOS or MFA cases because
-					// the specialized floater has already scolded the user.
+					// TOS and MFA have their own floaters: no notification.
 					std::string error_code;
 					if (response.has("errorcode"))
 					{
@@ -1269,8 +1189,7 @@ bool idle_startup()
 						(error_code == "SSL_CACERT" || error_code == "SSL_PEER_CERTIFICATE") &&
 						response.has("certificate"))
 					{
-						// This was a certificate error, so grab the certificate
-						// and throw up the appropriate dialog.
+						// certificate error: show the matching dialog
 						LLPointer<LLCertificate> certificate;
 						try
 						{
@@ -1284,10 +1203,6 @@ bool idle_startup()
 
 							LLNotificationsUtil::add("GeneralCertificateErrorShort", args, response,
 								general_cert_done);
-
-							reset_login();
-							gSavedSettings.setBOOL("AutoLogin", false);
-							show_connect_box = true;
 						}
 						if (certificate)
 						{
@@ -1295,8 +1210,7 @@ bool idle_startup()
 
 							if (error_code == "SSL_CACERT")
 							{
-								// if we are handling an untrusted CA, throw up the dialog
-								// with the 'trust this CA' button.
+								// untrusted CA: the dialog with 'trust this CA'
 								LLNotificationsUtil::add("TrustCertificateError", args, response,
 									trust_cert_done);
 
@@ -1304,18 +1218,11 @@ bool idle_startup()
 							}
 							else
 							{
-								// the certificate exception returns a unique string for each type of exception.
-								// we grab this string via the LLUserAuth object, and use that to grab the localized
-								// string.
+								// the exception string names the localised text
 								args["REASON"] = LLTrans::getString(message_response);
 
 								LLNotificationsUtil::add("GeneralCertificateError", args, response,
 									general_cert_done);
-
-								reset_login();
-								gSavedSettings.setBOOL("AutoLogin", false);
-								show_connect_box = true;
-
 							}
 
 						}
@@ -1326,15 +1233,13 @@ bool idle_startup()
 					}
 					else if (!message.empty())
 					{
-						// This wasn't a certificate error, so throw up the normal
-						// notificatioin message.
+						// not a certificate error: normal notification
 						LLSD args;
 						args["ERROR_MESSAGE"] = emsg.str();
-						LL_INFOS("LLStartUp") << "Notification: " << args << LL_ENDL;
 						LLNotificationsUtil::add("ErrorMessage", args, LLSD(), login_alert_done);
 					}
 				}
-				transition_back_to_login_panel(emsg.str());
+				transition_back_to_login_panel();
 				show_connect_box = true;
 			}
 		}
@@ -1353,9 +1258,8 @@ bool idle_startup()
 			{
 				LLSD args;
 				args["ERROR_MESSAGE"] = emsg.str();
-				LL_INFOS("LLStartUp") << "Notification: " << args << LL_ENDL;
 				LLNotificationsUtil::add("ErrorMessage", args, LLSD(), login_alert_done);
-				transition_back_to_login_panel(emsg.str());
+				transition_back_to_login_panel();
 				show_connect_box = true;
 				return false;
 			}
@@ -1363,9 +1267,7 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// World Init
-	//---------------------------------------------------------------------
+	// [LL] WORLD_INIT: agent, camera, tools, the first region.
 	if (STATE_WORLD_INIT == LLStartUp::getStartupState())
 	{
 		set_startup_status(0.30f, LLTrans::getString("LoginInitializingWorld"), gAgent.mMOTD);
@@ -1374,7 +1276,7 @@ bool idle_startup()
 
 		// close login UI before world UI is initialized, if it is still visible
 		LLPanelLogin::closePanel();
-		// We should have an agent id by this point.
+		// there is an agent id by now
 		llassert(!(gAgentID == LLUUID::null));
 
 		// Finish agent initialization.  (Requires gSavedSettings, builds camera)
@@ -1382,24 +1284,15 @@ bool idle_startup()
 		do_startup_frame();
 		gAgentCamera.init();
 		do_startup_frame();
-		do_startup_frame();
 
-		// Since we connected, save off the settings so the user doesn't have to
-		// type the name/password again if we crash.
+		// Save settings now, so a crash does not lose the name and password.
 		gSavedSettings.saveToFile(gSavedSettings.getString("ClientSettingsFile"), true);
 		LLUIColorTable::instance().saveUserSettings();
 
 		do_startup_frame();
 
-		//
-		// Initialize classes w/graphics stuff.
-		//
-		LLSurface::initClasses();
-		do_startup_frame();
+		// graphics classes
 
-		do_startup_frame();
-
-		LLDrawable::initClass();
 		do_startup_frame();
 
 		LLAvatarAppearance::initClass("avatar_lad.xml", "avatar_skeleton.xml");
@@ -1408,26 +1301,21 @@ bool idle_startup()
 		LLViewerObject::initVOClasses();
 		do_startup_frame();
 
-		// Initialize all our tools.  Must be done after saved settings loaded.
-		// NOTE: This also is where gToolMgr used to be instantiated before being turned into a singleton.
+		// Tools: after the saved settings are loaded.
 		LLToolMgr::getInstance()->initTools();
 		do_startup_frame();
 
-		// Pre-load floaters, like the world map, that are slow to spawn
-		// due to XML complexity.
+		// floaters that are slow to build, such as the world map
 		gViewerWindow->initWorldUI();
 
 		do_startup_frame();
 
-		// This is where we used to initialize gWorldp. Original comment said:
 		// World initialization must be done after above window init
 
 		// User might have overridden far clip
 		LLWorld::getInstance()->setLandFarClip(gAgentCamera.mDrawDistance);
 		do_startup_frame();
-		// Before we create the first region, we need to set the agent's mOriginGlobal
-		// This is necessary because creating objects before this is set will result in a
-		// bad mPositionAgent cache.
+		// mOriginGlobal before the first region, or object positions are cached wrong.
 
 		gAgent.initOriginGlobal(from_region_handle(gFirstSimHandle));
 		do_startup_frame();
@@ -1436,18 +1324,13 @@ bool idle_startup()
 		do_startup_frame();
 
 		LLViewerRegion* regionp = LLWorld::getInstance()->getRegionFromHandle(gFirstSimHandle);
-        LL_INFOS("AppInit") << "Adding initial simulator " << regionp->getOriginGlobal() << LL_ENDL;
 
-		LL_DEBUGS("CrossingCaps") << "Calling setSeedCapability from init_idle(). Seed cap == "
-			<< gFirstSimSeedCap << LL_ENDL;
 		regionp->setSeedCapability(gFirstSimSeedCap);
-		LL_DEBUGS("AppInit") << "Waiting for seed grant ...." << LL_ENDL;
 		do_startup_frame();
 		// Set agent's initial region to be the one we just created.
 		gAgent.setRegion(regionp);
 		do_startup_frame();
-		// Set agent's initial position, which will be read by LLVOAvatar when the avatar
-		// object is created.  I think this must be done after setting the region.  JC
+		// Initial position, read when the avatar object is created; needs the region set.
 		gAgent.setPositionAgent(agent_start_position_region);
 
 		do_startup_frame();
@@ -1455,9 +1338,7 @@ bool idle_startup()
 
 		do_startup_frame();
 
-		// If logging should be enebled, turns it on and loads history from disk
-		// Note: does not happen on init of singleton because preferences can use
-		// this instance without logging in
+		// Turns logging on and loads history; not done at construction, which preferences use before login.
 		LLConversationLog::getInstance()->initLoggingState();
 
 		LLStartUp::setStartupState(STATE_MULTIMEDIA_INIT);
@@ -1465,10 +1346,7 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// Load QuickTime/GStreamer and other multimedia engines, can be slow.
-	// Do it while we're waiting on the network for our seed capability. JC
-	//---------------------------------------------------------------------
+	// [LL] MULTIMEDIA_INIT: media engines, loaded while the seed capability is on its way.
 	if (STATE_MULTIMEDIA_INIT == LLStartUp::getStartupState())
 	{
 		LLStartUp::multimediaInit();
@@ -1477,7 +1355,7 @@ bool idle_startup()
 		return false;
 	}
 
-	// Loading fonts takes several seconds
+	// [S24] FONT_INIT: progress message only, the fonts are loaded before this.
 	if (STATE_FONT_INIT == LLStartUp::getStartupState())
 	{
 		LLStartUp::fontInit();
@@ -1486,9 +1364,7 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// Wait for Seed Cap Grant
-	//---------------------------------------------------------------------
+	// [LL] SEED_GRANTED_WAIT: wait for the region capabilities.
 	if (STATE_SEED_GRANTED_WAIT == LLStartUp::getStartupState())
 	{
 		LLViewerRegion* regionp = LLWorld::getInstance()->getRegionFromHandle(gFirstSimHandle);
@@ -1516,7 +1392,7 @@ bool idle_startup()
 			msg->addUUIDFast(_PREHASH_SessionID, gAgent.getSessionID());
 			gAgent.sendReliableMessage();
 
-			reset_login();
+			fail_back_to_login();
 		}
 		else
 		{
@@ -1541,7 +1417,7 @@ bool idle_startup()
 				msg->addUUIDFast(_PREHASH_SessionID, gAgent.getSessionID());
 				gAgent.sendReliableMessage();
 
-				reset_login();
+				fail_back_to_login();
 			}
 			else if (num_retries > 0)
 			{
@@ -1558,10 +1434,7 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// Seed Capability Granted
-	// no newMessage calls should happen before this point
-	//---------------------------------------------------------------------
+	// [LL] SEED_CAP_GRANTED: message handlers, camera, sky. No newMessage calls before this.
 	if (STATE_SEED_CAP_GRANTED == LLStartUp::getStartupState())
 	{
 		do_startup_frame();
@@ -1569,8 +1442,7 @@ bool idle_startup()
 		gInventory.cancelCacheLoad();
 		LLInventoryModel::loadInventoryCacheAsync(gAgentID);
 
-		// These textures are not warrantied to be cached, so needs
-		// to happen with caps granted (textures use asset cap)
+		// Not guaranteed cached, and texture fetch needs the asset capability.
 		gTextureList.doPrefetchImages();
 
 		// will init images, should be done with caps, but before gSky.init()
@@ -1580,10 +1452,7 @@ bool idle_startup()
 		update_texture_fetch();
 		do_startup_frame();
 
-		if (gViewerWindow != NULL)
-		{   // This isn't the first logon attempt, so show the UI
-			gViewerWindow->setNormalControlsVisible(true);
-		}
+		gViewerWindow->setNormalControlsVisible(true);
 		gLoginMenuBarView->setVisible(false);
 		gLoginMenuBarView->setEnabled(false);
 		do_startup_frame();
@@ -1596,15 +1465,13 @@ bool idle_startup()
 		gDebugView->mDebugConsolep->setVisible(gSavedSettings.getBOOL("ShowDebugConsole"));
 		do_startup_frame();
 
-		//
-		// Set message handlers
-		//
-        LL_INFOS("AppInit") << "Initializing communications..." << LL_ENDL;
+		// message handlers
 
-		// register callbacks for messages. . . do this after initial handshake to make sure that we don't catch any unwanted
+		// KRLV: saved restrictions and lists load before any chat command can arrive.
+		KRlvHandler::instance().beginSession();
+
+		// after the first handshake, so unwanted messages are not caught
 		register_viewer_callbacks(gMessageSystem);
-		do_startup_frame();
-
 		do_startup_frame();
 
 		gXferManager->registerCallbacks(gMessageSystem);
@@ -1613,8 +1480,7 @@ bool idle_startup()
 		LLStartUp::initNameCache();
 		do_startup_frame();
 
-		// update the voice settings *after* gCacheName initialization
-		// so that we can construct voice UI that relies on the name cache
+		// voice settings after gCacheName: the voice UI uses names
 		if (LLVoiceClient::instanceExists())
 		{
 			LLVoiceClient::getInstance()->updateSettings();
@@ -1642,14 +1508,10 @@ bool idle_startup()
 		LLViewerStats::instance().resetStats();
 
 		do_startup_frame();
-		//
-		// Set up region and surface defaults
-        //
-		//
+		// region and surface defaults
 
 		// Sets up the parameters for the first simulator
 
-		LL_DEBUGS("AppInit") << "Initializing camera..." << LL_ENDL;
 		gFrameTime = totalTime();
 		F32Seconds last_time = gFrameTimeSeconds;
 		gFrameTimeSeconds = (gFrameTime - gStartTime);
@@ -1660,18 +1522,14 @@ bool idle_startup()
 			gFrameIntervalSeconds = 0.f;
 		}
 
-		// Make sure agent knows correct aspect ratio
-		// FOV limits depend upon aspect ratio so this needs to happen before initializing the FOV below
+		// aspect ratio first: the field of view limits depend on it
 		LLViewerCamera::getInstance()->setViewHeightInPixels(gViewerWindow->getWorldViewHeightRaw());
 		LLViewerCamera::getInstance()->setAspect(gViewerWindow->getWorldViewAspectRatio());
 		// Initialize FOV
 		LLViewerCamera::getInstance()->setDefaultFOV(gSavedSettings.getF32("CameraAngle"));
 		do_startup_frame();
 
-		// Move agent to starting location. The position handed to us by
-		// the space server is in global coordinates, but the agent frame
-		// is in region local coordinates. Therefore, we need to adjust
-		// the coordinates handed to us to fit in the local region.
+		// The server gives global coordinates; the agent frame is region local.
 
 		gAgent.setPositionAgent(agent_start_position_region);
 		gAgent.resetAxes(gAgentStartLookAt);
@@ -1679,22 +1537,13 @@ bool idle_startup()
 		gAgentCamera.resetCamera();
 		do_startup_frame();
 
-		// Initialize global class data needed for surfaces (i.e. textures)
-		LL_DEBUGS("AppInit") << "Initializing sky..." << LL_ENDL;
-		// Initialize all of the viewer object classes for the first time (doing things like texture fetches.
+		// surface data and viewer object classes
 
 		gSky.init();
 
-
 		do_startup_frame();
 
-		LL_DEBUGS("AppInit") << "Decoding images..." << LL_ENDL;
-		// For all images pre-loaded into viewer cache, init
-		// priorities and fetching using decodeAllImages.
-		// Most of the fetching and decoding likely to be done
-		// by update_texture_fetch() later, while viewer waits.
-		//
-		// Need to do this AFTER we init the sky
+		// Set priorities for the preloaded images; must follow sky init.
 		const S32 DECODE_TIME_SEC = 2;
 		for (int i = 0; i < DECODE_TIME_SEC; i++)
 		{
@@ -1707,8 +1556,6 @@ bool idle_startup()
 
 		do_startup_frame();
 
-		// JC - Do this as late as possible to increase likelihood Purify
-		// will run.
 		LLMessageSystem* msg = gMessageSystem;
 		if (!msg->mOurCircuitCode)
 		{
@@ -1718,15 +1565,10 @@ bool idle_startup()
 		gUseCircuitCallbackCalled = false;
 
 		msg->enableCircuit(gFirstSim, true);
-		// now, use the circuit info to tell simulator about us!
-		// S24: SECURITY - Removed server IP/port/circuit code from client logs
-		// Information disclosure vulnerability: Server infrastructure details should not be advertised in user-accessible logs
-		// Previous: Logged gFirstSim (IP:port) and circuit code, creating attack surface map
+		// Tell the simulator about us.
+		// [S24] SECURITY: never log the simulator IP, port or circuit code.
 		// KL : "the aggregation of excessive information is extremely bad"
-		// While attackers can discover this through network analysis, we shouldn't advertise it
-		// Aggregation of IPs + ports + circuit codes + UUIDs + assets creates complete infrastructure blueprint
-		// Complies with: Operational security best practices, data minimization principles (GDPR/CCPA), defense in depth
-		LL_DEBUGS("AppInit") << "viewer: UserLoginLocationReply() circuit enabled" << LL_ENDL;
+		gGotUseCircuitCodeAck = false; // [S24] an ack from an earlier attempt does not count
 		msg->newMessageFast(_PREHASH_UseCircuitCode);
 		msg->nextBlockFast(_PREHASH_CircuitCode);
 		msg->addU32Fast(_PREHASH_Code, msg->mOurCircuitCode);
@@ -1746,12 +1588,9 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// World Wait
-	//---------------------------------------------------------------------
+	// [LL] WORLD_WAIT: wait for the simulator to acknowledge the circuit.
 	if (STATE_WORLD_WAIT == LLStartUp::getStartupState())
 	{
-		LL_DEBUGS("AppInit") << "Waiting for simulator ack...." << LL_ENDL;
 		set_startup_status(0.59f, LLTrans::getString("LoginWaitingForRegionHandshake"), gAgent.mMOTD);
 		if (gGotUseCircuitCodeAck)
 		{
@@ -1761,22 +1600,19 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// Agent Send
-	//---------------------------------------------------------------------
+	// [LL] AGENT_SEND: tell the simulator the agent is arriving.
 	if (STATE_AGENT_SEND == LLStartUp::getStartupState())
 	{
-		LL_DEBUGS("AppInit") << "Connecting to region..." << LL_ENDL;
 		set_startup_status(0.60f, LLTrans::getString("LoginConnectingToRegion"), gAgent.mMOTD);
 		update_tech_status(); // S24: Update tech panel
 		do_startup_frame();
-		// register with the message system so it knows we're
-		// expecting this message
+		// expect this message
 		LLMessageSystem* msg = gMessageSystem;
 		msg->setHandlerFuncFast(
 			_PREHASH_AgentMovementComplete,
 			process_agent_movement_complete);
 		LLViewerRegion* regionp = gAgent.getRegion();
+		gAgentMovementCompleted = false; // [S24] wait for this attempt's reply
 		if (regionp)
 		{
 			send_complete_agent_movement(regionp->getHost());
@@ -1784,18 +1620,12 @@ bool idle_startup()
 			gCacheName->setUpstream(regionp->getHost());
 		}
 
-        // It is entirely possible that we may get the friends list _before_ we have the callbacks registered to process that.
-        // This will lead to the friends list not being processed properly and online statuses not being updated appropriately at login.
-        // So, we need to make sure that we have the callbacks registered before we get the friends list.
-        // This appears to crop up on some systems somewhere between STATE_AGENT_SEND and STATE_INVENTORY_SEND.  It's happened to me a few times now.
-        // -Geenz 2025-03-12
-		LL_INFOS() << " AvatarTracker" << LL_ENDL;
+        // Register before the friends list arrives, or online status is missed at login.
 		LLAvatarTracker::instance().registerCallbacks(gMessageSystem);
 
 		do_startup_frame();
 
-		// Create login effect
-		// But not on first login, because you can't see your avatar then
+		// login effect, not on first login (the avatar is not visible then)
 		if (!gAgent.isFirstLogin())
 		{
 			LLHUDEffectSpiral* effectp = (LLHUDEffectSpiral*)LLHUDManager::getInstance()->createViewerEffect(LLHUDObject::LL_HUD_EFFECT_POINT, true);
@@ -1811,9 +1641,7 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// Agent Wait
-	//---------------------------------------------------------------------
+	// [LL] AGENT_WAIT: wait for movement complete.
 	if (STATE_AGENT_WAIT == LLStartUp::getStartupState())
 	{
 		do_startup_frame();
@@ -1844,24 +1672,20 @@ bool idle_startup()
 			msg->addUUIDFast(_PREHASH_SessionID, gAgent.getSessionID());
 			gAgent.sendReliableMessage();
 
-			reset_login();
+			fail_back_to_login();
 		}
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// Inventory Send
-	//---------------------------------------------------------------------
+	// [LL] INVENTORY_SEND: mute list, money, language, inventory roots.
 	if (STATE_INVENTORY_SEND == LLStartUp::getStartupState())
 	{
 			do_startup_frame();
 
 		// request mute list
-		LL_INFOS() << "Requesting Mute List" << LL_ENDL;
 		LLMuteList::getInstance()->requestFromServer(gAgent.getID());
 
 		// Get L$ and ownership credit information
-        LL_INFOS() << "Requesting Money Balance" << LL_ENDL;
 		LLStatusBar::sendMoneyBalanceRequest();
 		LLBuyCurrencyHTML::checkFeatureFlag();
 
@@ -1873,7 +1697,6 @@ bool idle_startup()
 		do_startup_frame();
 		// unpack thin inventory
 		LLSD response = LLLoginInstance::getInstance()->getResponse();
-		//bool dump_buffer = false;
 
 		LLSD inv_lib_root = response["inventory-lib-root"];
 		if (inv_lib_root.isDefined())
@@ -1899,12 +1722,12 @@ bool idle_startup()
 				LLInventoryModel::loadInventoryCacheAsync(library_owner_id);
 			}
 		}
-		do_startup_frame();
 		LLStartUp::setStartupState(STATE_INVENTORY_SKEL);
 		do_startup_frame();
 		return false;
 	}
 
+	// [LL] INVENTORY_SKEL: load the inventory skeletons.
 	if (STATE_INVENTORY_SKEL == LLStartUp::getStartupState())
 	{
 
@@ -1970,9 +1793,7 @@ bool idle_startup()
 			return false;
 		}
 
-		// In case agent or library skeleton were not consumed due to
-		// have_agent_skel or have_lib_skel being false, cancel to
-		// drop and clear unused requests.
+		// cancel any skeleton request that was not consumed
 		gInventory.cancelCacheLoad();
 
 		LLStartUp::setStartupState(STATE_INVENTORY_SEND2);
@@ -1980,38 +1801,39 @@ bool idle_startup()
 		return false;
 	}
 
+	// [LL] INVENTORY_SEND2: buddy list, tutorial, inventory parent/child map.
 	if (STATE_INVENTORY_SEND2 == LLStartUp::getStartupState())
 	{
 
 			LLSD response = LLLoginInstance::getInstance()->getResponse();
 
-		LLSD inv_basic = response["inventory-basic"];
-		if (inv_basic.isDefined())
-		{
-			LL_INFOS() << "Basic inventory root folder id is " << inv_basic["folder_id"] << LL_ENDL;
-		}
-
 		LLSD buddy_list = response["buddy-list"];
 		if (buddy_list.isDefined())
 		{
 			LLAvatarTracker::buddy_map_t list;
-			LLUUID agent_id;
-			S32 has_rights = 0, given_rights = 0;
 			for (LLSD::array_const_iterator it = buddy_list.beginArray(),
 				end = buddy_list.endArray(); it != end; ++it)
 			{
+				// [S24] nothing carries between entries, and nothing is allocated for a skipped one
 				LLSD buddy_id = (*it)["buddy_id"];
-				if (buddy_id.isDefined())
+				if (!buddy_id.isDefined())
 				{
-					agent_id = buddy_id.asUUID();
+					continue;
+				}
+				const LLUUID agent_id = buddy_id.asUUID();
+				if (list.count(agent_id))
+				{
+					continue;
 				}
 
+				S32 has_rights = 0;
 				LLSD buddy_rights_has = (*it)["buddy_rights_has"];
 				if (buddy_rights_has.isDefined())
 				{
 					has_rights = buddy_rights_has.asInteger();
 				}
 
+				S32 given_rights = 0;
 				LLSD buddy_rights_given = (*it)["buddy_rights_given"];
 				if (buddy_rights_given.isDefined())
 				{
@@ -2024,7 +1846,6 @@ bool idle_startup()
 			do_startup_frame();
 		}
 
-		bool show_hud = false;
 		LLSD tutorial_setting = response["tutorial_setting"];
 		if (tutorial_setting.isDefined())
 		{
@@ -2042,10 +1863,8 @@ bool idle_startup()
 		}
 		do_startup_frame();
 
-		// Either we want to show tutorial because this is the first login
-		// to a Linden Help Island or the user quit with the tutorial
-		// visible.  JC
-		if (show_hud || gSavedSettings.getBOOL("ShowTutorial"))
+		// Show the tutorial on first login, or if it was open at quit.
+		if (gSavedSettings.getBOOL("ShowTutorial"))
 		{
 			LLFloaterReg::showInstance("hud", LLSD(), false);
 		}
@@ -2065,15 +1884,10 @@ bool idle_startup()
 		}
 		do_startup_frame();
 
-		// This method MUST be called before gInventory.findCategoryUUIDForType because of
-		// gInventory.mIsAgentInvUsable is set to true in the gInventory.buildParentChildMap.
+		// Must run before findCategoryUUIDForType: it marks the inventory usable.
 		gInventory.buildParentChildMap();
 
-		// If buildParentChildMap succeeded, inventory will now be in
-		// a usable state and gInventory.isInventoryUsable() will be
-		// true.
-
-		// if inventory is unusable, show warning.
+		// warn if the inventory is unusable
 		if (!gInventory.isInventoryUsable())
 		{
 			LLNotificationsUtil::add("InventoryUnusable");
@@ -2087,9 +1901,7 @@ bool idle_startup()
 		return false;
 	}
 
-	//---------------------------------------------------------------------
-	// STATE_INVENTORY_CALLBACKS
-	//---------------------------------------------------------------------
+	// [LL] INVENTORY_CALLBACKS: system folders, COF, inventory views.
 	if (STATE_INVENTORY_CALLBACKS == LLStartUp::getStartupState())
 	{
 		if (!LLInventoryModel::isSysFoldersReady())
@@ -2105,80 +1917,38 @@ bool idle_startup()
 		if (cof
 			&& cof->getVersion() == LLViewerInventoryCategory::VERSION_UNKNOWN)
 		{
-			// Special case, dupplicate request prevention.
-			// Cof folder will be requested via FetchCOF
-			// in appearance manager, prevent recursive fetch
+			// COF comes through FetchCOF: mark it fetching to stop a recursive fetch.
 			cof->setFetching(LLViewerInventoryCategory::FETCH_RECURSIVE);
 		}
 
-
-		// It's debatable whether this flag is a good idea - sets all
-		// bits, and in general it isn't true that inventory
-		// initialization generates all types of changes. Maybe add an
-		// INITIALIZE mask bit instead?
+		// sets every change bit, though not every kind of change happened
 		gInventory.addChangedMask(LLInventoryObserver::ALL, LLUUID::null);
 		gInventory.notifyObservers();
 
 		do_startup_frame();
 
         // set up callbacks
-        LL_INFOS() << "Registering Callbacks" << LL_ENDL;
         LLMessageSystem* msg = gMessageSystem;
-        LL_INFOS() << " Inventory" << LL_ENDL;
         LLInventoryModel::registerCallbacks(msg);
-        LL_INFOS() << " Landmark" << LL_ENDL;
         LLLandmark::registerCallbacks(msg);
         do_startup_frame();
 
         // request all group information
-        LL_INFOS() << "Requesting Agent Data" << LL_ENDL;
         gAgent.sendAgentDataUpdateRequest();
         do_startup_frame();
         // Create the inventory views
-        LL_INFOS() << "Creating Inventory Views" << LL_ENDL;
         LLFloaterReg::getInstance("inventory");
-        do_startup_frame();
 		LLStartUp::setStartupState(STATE_MISC);
 		do_startup_frame();
 
 		return false;
 	}
 
-
-	//---------------------------------------------------------------------
-	// Misc
-	//---------------------------------------------------------------------
+	// [LL] MISC: environment, gestures, window size, start location notices.
 	if (STATE_MISC == LLStartUp::getStartupState())
 	{
-		// We have a region, and just did a big inventory download.
-		// We can estimate the user's connection speed, and set their
-		// max bandwidth accordingly.  JC
 		if (gSavedSettings.getBOOL("FirstLoginThisInstall"))
 		{
-			// This is actually a pessimistic computation, because TCP may not have enough
-			// time to ramp up on the (small) default inventory file to truly measure max
-			// bandwidth. JC
-			F64 rate_bps = LLLoginInstance::getInstance()->getLastTransferRateBPS();
-			const F32 FAST_RATE_BPS = 600.f * 1024.f;
-			const F32 FASTER_RATE_BPS = 750.f * 1024.f;
-			F32 max_bandwidth = gViewerThrottle.getMaxBandwidth();
-			if (rate_bps > FASTER_RATE_BPS
-				&& rate_bps > max_bandwidth)
-			{
-				LL_DEBUGS("AppInit") << "Fast network connection, increasing max bandwidth to "
-					<< FASTER_RATE_BPS / 1024.f
-					<< " kbps" << LL_ENDL;
-				gViewerThrottle.setMaxBandwidth(FASTER_RATE_BPS / 1024.f);
-			}
-			else if (rate_bps > FAST_RATE_BPS
-				&& rate_bps > max_bandwidth)
-			{
-				LL_DEBUGS("AppInit") << "Fast network connection, increasing max bandwidth to "
-					<< FAST_RATE_BPS / 1024.f
-					<< " kbps" << LL_ENDL;
-				gViewerThrottle.setMaxBandwidth(FAST_RATE_BPS / 1024.f);
-			}
-
 			if (gSavedSettings.getBOOL("ShowHelpOnFirstLogin"))
 			{
 				gSavedSettings.setBOOL("HelpFloaterOpen", true);
@@ -2193,9 +1963,6 @@ bool idle_startup()
 
 		// Load stored local environment if needed.
 		LLEnvironment::instance().loadFromSettings();
-
-		// *TODO : Uncomment that line once the whole grid migrated to SLM and suppress it from LLAgent::handleTeleportFinished() (llagent.cpp)
-		//check_merchant_status();
 
 		do_startup_frame();
 
@@ -2218,9 +1985,7 @@ bool idle_startup()
 		init_audio();
 		do_startup_frame();
 
-		// JC: Initialize "active" gestures.  This may also trigger
-		// many gesture downloads, if this is the user's first
-		// time on this machine or -purge has been run.
+		// Activate gestures; a first run or a purge downloads many.
 		LLSD gesture_options
 			= LLLoginInstance::getInstance()->getResponse("gestures");
 		if (gesture_options.isDefined())
@@ -2231,8 +1996,7 @@ bool idle_startup()
 			for (LLSD::array_const_iterator resp_it = gesture_options.beginArray(),
 				end = gesture_options.endArray(); resp_it != end; ++resp_it)
 			{
-				// If the id is not specifed in the LLSD,
-				// the LLSD operator[]() will return a null LLUUID.
+				// a missing id comes back null
 				LLUUID item_id = (*resp_it)["item_id"];
 				LLUUID asset_id = (*resp_it)["asset_id"];
 
@@ -2244,8 +2008,7 @@ bool idle_startup()
 					LLGestureMgr::instance().activateGestureWithAsset(item_id, asset_id,
 						no_inform_server,
 						no_deactivate_similar);
-					// We need to fetch the inventory items for these gestures
-					// so we have the names to populate the UI.
+					// fetch the items so the UI has their names
 					item_ids.push_back(item_id);
 				}
 			}
@@ -2268,20 +2031,13 @@ bool idle_startup()
 		gRenderStartTime.reset();
 		gForegroundTime.reset();
 
-		// HACK: Inform simulator of window size.
-		// Do this here so it's less likely to race with RegisterNewAgent.
-		// TODO: Put this into RegisterNewAgent
-		// JC - 7/20/2002
+		// Tell the simulator the window size here, clear of RegisterNewAgent.
 		gViewerWindow->sendShapeToSim();
 
 		LLPresetsManager::getInstance()->createMissingDefault(PRESETS_CAMERA);
 		LLPresetsManager::getInstance()->createMissingDefault(PRESETS_WATER); // S24 - Water shader presets
 
-		// The reason we show the alert is because we want to
-		// reduce confusion for when you log in and your provided
-		// location is not your expected location. So, if this is
-		// your first login, then you do not have an expectation,
-		// thus, do not show this alert.
+		// Warn that the start location differs, except on first login (no expectation yet).
         if (!gAgent.isFirstLogin())
         {
             LL_INFOS() << "gAgentStartLocation : " << gAgentStartLocation << LL_ENDL;
@@ -2334,7 +2090,7 @@ bool idle_startup()
 		}
 
 		do_startup_frame();
-		//DEV-17797.  get null folder.  Any items found here moved to Lost and Found
+		// DEV-17797: items found in the null folder move to Lost and Found.
 		LLInventoryModelBackgroundFetch::instance().findLostItems();
 		do_startup_frame();
 
@@ -2343,15 +2099,13 @@ bool idle_startup()
 		return false;
 	}
 
+	// [LL] PRECACHE: wait for the world and the avatar to start loading.
 	if (STATE_PRECACHE == LLStartUp::getStartupState())
 	{
 		do_startup_frame();
 		F32 timeout_frac = timeout.getElapsedTimeF32() / PRECACHING_DELAY;
 
-		// We now have an inventory skeleton, so if this is a user's first
-		// login, we can start setting up their clothing and avatar
-		// appearance.  This helps to avoid the generic "Ruth" avatar in
-		// the orientation island tutorial experience. JC
+		// First login: set up clothing now, so the avatar is not the default for long.
 		if (gAgent.isFirstLogin()
 			&& !sInitialOutfit.empty()    // registration set up an outfit
 			&& !sInitialOutfitGender.empty() // and a gender
@@ -2361,8 +2115,7 @@ bool idle_startup()
 			// Start loading the wearables, textures, gestures
 			LLStartUp::loadInitialOutfit(sInitialOutfit, sInitialOutfitGender);
 		}
-		// If not first login, we need to fetch COF contents and
-		// compute appearance from that.
+		// otherwise appearance comes from the COF contents
 		if (isAgentAvatarValid() && !gAgent.isFirstLogin() && !gAgent.isOutfitChosen())
 		{
 			gAgentWearables.notifyLoadingStarted();
@@ -2371,8 +2124,6 @@ bool idle_startup()
 			callAfterCOFFetch(set_flags_and_update_appearance);
 		}
 
-		do_startup_frame();
-
 		// wait precache-delay and for agent's avatar or a lot longer.
 		if ((timeout_frac > 1.f) && isAgentAvatarValid())
 		{
@@ -2380,12 +2131,7 @@ bool idle_startup()
 		}
 		else if (timeout_frac > 10.f)
 		{
-			// If we exceed the wait above while isAgentAvatarValid is
-			// not true yet, we will change startup state and
-			// eventually (once avatar does get created) wind up at
-			// the gender chooser. This should occur only in very
-			// unusual circumstances, so set the timeout fairly high
-			// to minimize mistaken hits here.
+			// If the wait is exceeded with no avatar the gender chooser follows, so the timeout is high.
 			LL_WARNS() << "Wait for valid avatar state exceeded "
 				<< timeout.getElapsedTimeF32() << " will invoke gender chooser" << LL_ENDL;
 			LLStartUp::setStartupState(STATE_WEARABLES_WAIT);
@@ -2396,12 +2142,12 @@ bool idle_startup()
 			set_startup_status(0.60f + 0.30f * timeout_frac,
 				LLTrans::getString("LoginPrecaching"),
 				gAgent.mMOTD.c_str());
-			do_startup_frame();
 		}
 
 		return true;
 	}
 
+	// [LL] WEARABLES_WAIT: wait for clothing.
 	if (STATE_WEARABLES_WAIT == LLStartUp::getStartupState())
 	{
 		static LLFrameTimer wearables_timer;
@@ -2411,17 +2157,22 @@ bool idle_startup()
 
 		if (!gAgent.isOutfitChosen() && isAgentAvatarValid())
 		{
-			// No point in waiting for clothing, we don't even know
-			// what outfit we want.  Pop up a gender chooser dialog to
-			// ask and proceed to draw the world. JC
-			//
-			// *NOTE: We might hit this case even if we have an
-			// initial outfit, but if the load hasn't started
-			// already then something is wrong so fall back
-			// to generic outfits. JC
-			LLNotificationsUtil::add("WelcomeChooseSex", LLSD(), LLSD(),
-				callback_choose_gender);
-			LLStartUp::setStartupState(STATE_CLEANUP);
+			if (!gAgent.isFirstLogin())
+			{
+				// [S24] a returning avatar that arrived late keeps its outfit: load it from the COF
+				gAgentWearables.notifyLoadingStarted();
+				gAgent.setOutfitChosen(true);
+				gAgentWearables.sendDummyAgentWearablesUpdate();
+				callAfterCOFFetch(set_flags_and_update_appearance);
+			}
+			else
+			{
+				// Nothing to wait for: show the gender chooser. Also covers an initial outfit
+				// whose load never started.
+				LLNotificationsUtil::add("WelcomeChooseSex", LLSD(), LLSD(),
+					callback_choose_gender);
+				LLStartUp::setStartupState(STATE_CLEANUP);
+			}
 		}
 
 		do_startup_frame();
@@ -2439,14 +2190,9 @@ bool idle_startup()
 			&& isAgentAvatarValid()
 			&& gAgentAvatarp->isFullyLoaded())
 		{
-			// wait for avatar to be completely loaded
-			if (isAgentAvatarValid()
-				&& gAgentAvatarp->isFullyLoaded())
-			{
-				LL_DEBUGS("Avatar") << "avatar fully loaded" << LL_ENDL;
-				LLStartUp::setStartupState(STATE_CLEANUP);
-				return true;
-			}
+			// avatar is completely loaded
+			LLStartUp::setStartupState(STATE_CLEANUP);
+			return true;
 		}
 		else
 		{
@@ -2462,6 +2208,7 @@ bool idle_startup()
 		//fall through this frame to STATE_CLEANUP
 	}
 
+	// [LL] CLEANUP: final in-world setup, then STARTED.
 	if (STATE_CLEANUP == LLStartUp::getStartupState())
 	{
 		set_startup_status(1.0, "", "");
@@ -2483,13 +2230,11 @@ bool idle_startup()
 		gViewerWindow->getWindow()->resetBusyCount();
 		gViewerWindow->getWindow()->setCursor(UI_CURSOR_ARROW);
 		LL_DEBUGS("AppInit") << "Done releasing bitmap" << LL_ENDL;
-		//gViewerWindow->revealIntroPanel();
 		gViewerWindow->setStartupComplete();
 		gViewerWindow->setProgressCancelButtonVisible(false);
 		do_startup_frame();
 
-		// We're not away from keyboard, even though login might have taken
-		// a while. JC
+		// not away, even if login took a while
 		gAgent.clearAFK();
 
 		// Have the agent start watching the friends list so we can update proxies
@@ -2504,47 +2249,20 @@ bool idle_startup()
 
 		show_debug_menus(); // Debug menu visiblity and First Use trigger
 
-		// If we've got a startup URL, dispatch it
-		//LLStartUp::dispatchURL();
-
-		// Retrieve information about the land data
-		// (just accessing this the first time will fetch it,
-		// then the data is cached for the viewer's lifetime)
+		// parcel info: the first access fetches and caches it
 		LLProductInfoRequestManager::instance();
-
-		// *FIX:Mani - What do I do here?
-		// Need we really clear the Auth response data?
-		// Clean up the userauth stuff.
-		// LLUserAuth::getInstance()->reset();
 
 		LLStartUp::setStartupState(STATE_STARTED);
 		KVBlackbox::markEvent("login");
-		// KRLV: account is ready, so the per-account state files can be checked.
+		// KRLV: in-world, so enforcement that moves the avatar or camera may start.
 		KRlvHandler::instance().onLoggedIn();
 		do_startup_frame();
 
-		// ============================================================================
-		// S24 CUSTOM: Apply Object Derender at Startup Complete
-		// ============================================================================
-		// RATIONALE: Use the SAME logic that works perfectly per-session (updateAdd)
-		//            and apply it to ALL muted objects after login.
-		// WHY:       Per-session derender works flawlessly, so just replicate it!
-		// BENEFIT:   - Uses proven working code
-		//            - No complex timing/flags
-		//            - Same reliable behavior as manual block
-		// MERGE:     Keep this - it's the simple working solution.
-		// ============================================================================
+		// [S24] apply object derender to everything muted, the same way as a manual block
 		LLMuteList::getInstance()->applyObjectDerender();
-		// ============================================================================
-		// END S24 CUSTOM: Apply Object Derender at Startup Complete
-		// ============================================================================
 
-		// Unmute audio if desired and setup volumes.
-		// This is a not-uncommon crash site, so surround it with
-		// LL_INFOS() output to aid diagnosis.
-		LL_INFOS("AppInit") << "Doing first audio_update_volume..." << LL_ENDL;
+		// unmute and set volumes (not an uncommon crash site)
 		audio_update_volume();
-		LL_INFOS("AppInit") << "Done first audio_update_volume." << LL_ENDL;
 		
        	// reset keyboard focus to sane state of pointing at world
 		gFocusMgr.setKeyboardFocus(NULL);
@@ -2558,7 +2276,10 @@ bool idle_startup()
 		llassert(LLPathfindingManager::getInstance() != NULL);
 		LLPathfindingManager::getInstance()->initSystem();
 
-		gAgentAvatarp->sendHoverHeight();
+		if (isAgentAvatarValid()) // [S24]
+		{
+			gAgentAvatarp->sendHoverHeight();
+		}
 
 		// look for parcels we own
 		send_places_query(LLUUID::null,
@@ -2570,25 +2291,20 @@ bool idle_startup()
 
 		LLUIUsage::instance().clear();
 
-        // Display Avatar Welcome Pack the first time a user logs in
-        // (or clears their settings....)
+        // Avatar Welcome Pack on first login, or after settings are cleared
         if (gSavedSettings.getBOOL("FirstLoginThisInstall"))
         {
             LLFloater* avatar_welcome_pack_floater = LLFloaterReg::findInstance("avatar_welcome_pack");
             if (avatar_welcome_pack_floater != nullptr)
             {
-                // There is a (very - 1 in ~50 times) hard to repro bug where the login
-                // page is not hidden when the AWP floater is presented. This (agressive)
-                // approach to always close it seems like the best fix for now.
+                // the login page sometimes stays up behind it: always close it
                 LLPanelLogin::closePanel();
 
                 avatar_welcome_pack_floater->setVisible(true);
             }
         }
 
-        //// We're successfully logged in.
-        // 2025-06 Moved lower down in the state machine so the Avatar Welcome Pack
-        // floater display can be triggered correctly.
+        // STARTED comes late, so the Welcome Pack floater can open.
         gSavedSettings.setBOOL("FirstLoginThisInstall", false);
 
 		return true;
@@ -2597,10 +2313,11 @@ bool idle_startup()
 	return true;
 }
 
-//
-// local function definition
-//
+// +-------------------------------------------------------------------------+
+// | LOGIN PANEL AND PROGRESS - panel, release notes, status text, alerts    |
+// +-------------------------------------------------------------------------+
 
+// [LL] Show the login panel, hiding the world toolbars.
 void login_show()
 {
 	LL_INFOS("AppInit") << "Initializing Login Screen" << LL_ENDL;
@@ -2614,7 +2331,7 @@ void login_show()
 	LLPanelLogin::show(gViewerWindow->getWindowRectScaled(), login_callback, NULL);
 }
 
-// Callback for when login screen is closed.  Option 0 = connect, option 1 = quit.
+// [LL] Login panel button: option 0 is connect.
 void login_callback(S32 option, void* userdata)
 {
 	const S32 CONNECT_OPTION = 0;
@@ -2625,30 +2342,13 @@ void login_callback(S32 option, void* userdata)
 		LLStartUp::setStartupState(STATE_LOGIN_CLEANUP);
 		return;
 	}
-	else if (QUIT_OPTION == option) // *TODO: THIS CODE SEEMS TO BE UNREACHABLE!!!!! login_callback is never called with option equal to QUIT_OPTION
-	{
-		if (!gSavedSettings.getBOOL("RememberPassword"))
-		{
-			// turn off the setting and write out to disk
-			gSavedSettings.saveToFile(gSavedSettings.getString("ClientSettingsFile"), true);
-			LLUIColorTable::instance().saveUserSettings();
-		}
-
-		// Next iteration through main loop should shut down the app cleanly.
-		LLAppViewer::instance()->userQuit();
-
-		if (LLAppViewer::instance()->quitRequested())
-		{
-			LLPanelLogin::closePanel();
-		}
-		return;
-	}
 	else
 	{
 		LL_WARNS("AppInit") << "Unknown login button clicked" << LL_ENDL;
 	}
 }
 
+// [LL] Wait for the login screen to close, then show the release notes.
 void release_notes_coro(const std::string url)
 {
     if (url.empty())
@@ -2677,38 +2377,12 @@ void release_notes_coro(const std::string url)
     LLWeb::loadURLInternal(url);
 }
 
-void validate_release_notes_coro(const std::string url)
-{
-    LLVersionInfo& versionInfo(LLVersionInfo::instance());
-    const boost::regex version_regex(R"(\b\d+\.\d+\.\d+\.\d+\b)");
-
-    if (url.find(versionInfo.getVersion()) == std::string::npos // has no our build version
-        && ll_regex_search(url, version_regex)) // has any version
-    {
-        LL_INFOS() << "Received release notes url \"" << url << "\" wwith mismatching build, falling back to locally generated url" << LL_ENDL;
-        // S24 Updater only provides notes for a most recent version, if it is not
-        // the current one (which it wont be), fall back to the hardcoded URL. (Our default!)
-        LLSD info(LLAppViewer::instance()->getViewerInfo());
-        std::string alt_url = info["VIEWER_RELEASE_NOTES_URL"].asString();
-        release_notes_coro(alt_url);
-    }
-    else
-    {
-        release_notes_coro(url);
-    }
-}
-
-/**
-* Check if user is running a new version of the viewer.
-* Display the Release Notes if it's not overriden by the "UpdaterShowReleaseNotes" setting.
-*/
+// [S24] Release notes on a new version, unless UpdaterShowReleaseNotes is off.
 void show_release_notes_if_required()
 {
 	static bool release_notes_shown = false;
-	// S24: All builds use internal browser for release notes
 	if (!release_notes_shown &&
 		LLVersionInfo::instance().getChannelAndVersion() != gLastRunVersion &&
-		// Removed TEST_VIEWER filter to always show notes
 		gSavedSettings.getBOOL("UpdaterShowReleaseNotes") &&
 		!gSavedSettings.getBOOL("FirstLoginThisInstall"))
 	{
@@ -2720,26 +2394,7 @@ void show_release_notes_if_required()
 	}
 }
 
-void show_first_run_dialog()
-{
-	LLNotificationsUtil::add("FirstRun", LLSD(), LLSD(), first_run_dialog_callback);
-}
-
-bool first_run_dialog_callback(const LLSD& notification, const LLSD& response)
-{
-	S32 option = LLNotificationsUtil::getSelectedOption(notification, response);
-	if (0 == option)
-	{
-		LL_DEBUGS("AppInit") << "First run dialog cancelling" << LL_ENDL;
-		LLWeb::loadURLExternal(LLTrans::getString("create_account_url"));
-	}
-
-	LLPanelLogin::giveFocus();
-	return false;
-}
-
-
-
+// [LL] Progress bar fraction, text and message.
 void set_startup_status(const F32 frac, const std::string& string, const std::string& msg)
 {
 	gViewerWindow->setProgressPercent(frac * 100);
@@ -2748,7 +2403,7 @@ void set_startup_status(const F32 frac, const std::string& string, const std::st
 	gViewerWindow->setProgressMessage(msg);
 }
 
-// S24: Update tech status display with system info and features
+// [S24] GPU and feature lines on the progress screen.
 void update_tech_status()
 {
 	static bool gpu_info_set = false;
@@ -2758,13 +2413,12 @@ void update_tech_status()
 	if (gDXDeviceInfo.mVRAM > 0 && !gpu_info_set)
 	{
 		std::string gpu_name = gDXDeviceInfo.mGLRenderer;
-		// Trim long GPU names for display
 		if (gpu_name.length() > 35)
 		{
 			gpu_name = gpu_name.substr(0, 32) + "...";
 		}
 
-		// S24: Multi-line format using text_editor (no line limits!)
+		// text editor: no line limit
 		if (gDXDeviceInfo.mVRAM >= 4096)
 		{
 			last_status_text = llformat("✓ GPU: %s\n✓ VRAM: %dMB\n⚡ Ultra Graphics • PBR • Shadows • Water", 
@@ -2786,6 +2440,7 @@ void update_tech_status()
 	gViewerWindow->setProgressTechStatus(last_status_text);
 }
 
+// [LL] Login alert: teleport home restarts the login.
 bool login_alert_status(const LLSD& notification, const LLSD& response)
 {
 	S32 option = LLNotificationsUtil::getSelectedOption(notification, response);
@@ -2794,11 +2449,10 @@ bool login_alert_status(const LLSD& notification, const LLSD& response)
 	{
 	case 0:     // OK
 		break;
-		//  case 1:     // Help
-		//      LLWeb::loadURL(LLNotifications::instance().getGlobalString("SUPPORT_URL") );
-		//      break;
+		case 1:     // Help, not offered
+			break;
 	case 2:     // Teleport
-		// Restart the login process, starting at our home locaton
+		// restart the login at the home location
 		LLStartUp::setStartSLURL(LLSLURL(LLSLURL::SIM_LOCATION_HOME));
 		LLStartUp::setStartupState(STATE_LOGIN_CLEANUP);
 		break;
@@ -2810,6 +2464,11 @@ bool login_alert_status(const LLSD& notification, const LLSD& response)
 	return false;
 }
 
+// +-------------------------------------------------------------------------+
+// | SIMULATOR CALLBACKS - circuit result and message handlers               |
+// +-------------------------------------------------------------------------+
+
+// [LL] Result of UseCircuitCode.
 void use_circuit_callback(void**, S32 result)
 {
 	// bail if we're quitting.
@@ -2819,7 +2478,6 @@ void use_circuit_callback(void**, S32 result)
 		gUseCircuitCallbackCalled = true;
 		if (result)
 		{
-			// Make sure user knows something bad happened. JC
 			LL_WARNS("AppInit") << "Backing up to login screen!" << LL_ENDL;
 			if (gRememberPassword)
 			{
@@ -2829,7 +2487,7 @@ void use_circuit_callback(void**, S32 result)
 			{
 				LLNotificationsUtil::add("LoginPacketNeverReceivedNoTP", LLSD(), LLSD(), login_alert_status);
 			}
-			reset_login();
+			fail_back_to_login();
 		}
 		else
 		{
@@ -2838,6 +2496,7 @@ void use_circuit_callback(void**, S32 result)
 	}
 }
 
+// [LL] Register the message system handlers.
 void register_viewer_callbacks(LLMessageSystem* msg)
 {
 	msg->setHandlerFuncFast(_PREHASH_LayerData, process_layer_data);
@@ -2892,10 +2551,6 @@ void register_viewer_callbacks(LLMessageSystem* msg)
 
 	msg->setHandlerFunc("LogoutReply", process_logout_reply);
 
-	//msg->setHandlerFuncFast(_PREHASH_AddModifyAbility,
-	//					&LLAgent::processAddModifyAbility);
-	//msg->setHandlerFuncFast(_PREHASH_RemoveModifyAbility,
-	//					&LLAgent::processRemoveModifyAbility);
 	msg->setHandlerFuncFast(_PREHASH_AgentDataUpdate,
 		&LLAgent::processAgentDataUpdate);
 	msg->setHandlerFuncFast(_PREHASH_AgentGroupDataUpdate,
@@ -2935,10 +2590,6 @@ void register_viewer_callbacks(LLMessageSystem* msg)
 		LLGroupMgr::processLeaveGroupReply);
 	msg->setHandlerFuncThrdFast(_PREHASH_GroupProfileReply,
 		LLGroupMgr::processGroupPropertiesReply);
-
-	// ratings deprecated
-	// msg->setHandlerFuncFast(_PREHASH_ReputationIndividualReply,
-	//					LLFloaterRate::processReputationIndividualReply);
 
 	msg->setHandlerFunc("ScriptControlChange",
 		LLAgent::processScriptControlChange);
@@ -3015,21 +2666,19 @@ void register_viewer_callbacks(LLMessageSystem* msg)
 	msg->setHandlerFuncFast(_PREHASH_FeatureDisabled, process_feature_disabled_message);
 }
 
-void asset_callback_nothing(const LLUUID&, LLAssetType::EType, void*, S32)
-{
-	// nothing
-}
-
 const S32 OPT_CLOSED_WINDOW = -1;
 const S32 OPT_MALE = 0;
 const S32 OPT_FEMALE = 1;
 const S32 OPT_TRUST_CERT = 0;
 const S32 OPT_CANCEL_TRUST = 1;
 
+// +-------------------------------------------------------------------------+
+// | OUTFIT AND SCREENSHOTS - first outfit, screenshot names, user id        |
+// +-------------------------------------------------------------------------+
+
+// [LL] Gender chooser answer: wear that starting outfit.
 bool callback_choose_gender(const LLSD& notification, const LLSD& response)
 {
-	// These defaults are returned from the server on login.  They are set in login.xml.
-	// If no default is returned from the server, they are retrieved from settings.xml.
 
 	S32 option = LLNotification::getSelectedOption(notification, response);
 	switch (option)
@@ -3047,6 +2696,7 @@ bool callback_choose_gender(const LLSD& notification, const LLSD& response)
 	return false;
 }
 
+// [LL] Screenshot path for the logged in user.
 std::string get_screen_filename(const std::string& pattern)
 {
 	if (LLGridManager::getInstance()->isInProductionGrid())
@@ -3062,23 +2712,22 @@ std::string get_screen_filename(const std::string& pattern)
 	}
 }
 
-//static
+// [LL] Screenshot shown on the next start when going to the last location.
 std::string LLStartUp::getScreenLastFilename()
 {
 	return get_screen_filename(SCREEN_LAST_FILENAME);
 }
 
-//static
+// [LL] Screenshot shown on the next start when going home.
 std::string LLStartUp::getScreenHomeFilename()
 {
 	return get_screen_filename(SCREEN_HOME_FILENAME);
 }
 
-//static
+// [LL] Wear the named outfit from My Outfits or the Library, else standard wearables.
 void LLStartUp::loadInitialOutfit(const std::string& outfit_folder_name,
 	const std::string& gender_name)
 {
-	LL_DEBUGS() << "starting" << LL_ENDL;
 
 	// Not going through the processAgentInitialWearables path, so need to set this here.
 	LLAppearanceMgr::instance().setAttachmentInvLinkEnable(true);
@@ -3089,12 +2738,10 @@ void LLStartUp::loadInitialOutfit(const std::string& outfit_folder_name,
 	ESex gender;
 	if (gender_name == "male")
 	{
-		LL_DEBUGS() << "male" << LL_ENDL;
 		gender = SEX_MALE;
 	}
 	else
 	{
-		LL_DEBUGS() << "female" << LL_ENDL;
 		gender = SEX_FEMALE;
 	}
 
@@ -3129,34 +2776,32 @@ void LLStartUp::loadInitialOutfit(const std::string& outfit_folder_name,
 	if (cat_id.isNull())
 	{
 		// -- final fallback: create standard wearables
-		LL_DEBUGS() << "standard wearables" << LL_ENDL;
 		gAgentWearables.createStandardWearables();
 	}
 	else
 	{
 		bool do_append = false;
-		LLViewerInventoryCategory* cat = gInventory.getCategory(cat_id);
+		// [S24] the folder is looked up when the task runs: a stored pointer could be freed by then
+		auto wear = [cat_id, do_copy, do_append]()
+		{
+			LLAppearanceMgr::getInstance()->wearInventoryCategory(gInventory.getCategory(cat_id), do_copy, do_append);
+		};
 		// Need to fetch cof contents before we can wear.
 		if (do_copy)
 		{
-			callAfterCOFFetch(boost::bind(&LLAppearanceMgr::wearInventoryCategory, LLAppearanceMgr::getInstance(), cat, do_copy, do_append));
+			callAfterCOFFetch(wear);
 		}
 		else
 		{
-			callAfterCategoryLinksFetch(cat_id, boost::bind(&LLAppearanceMgr::wearInventoryCategory, LLAppearanceMgr::getInstance(), cat, do_copy, do_append));
+			callAfterCategoryLinksFetch(cat_id, wear);
 		}
-		LL_DEBUGS() << "initial outfit category id: " << cat_id << LL_ENDL;
 	}
 
 	gAgent.setOutfitChosen(true);
 	gAgentWearables.sendDummyAgentWearablesUpdate();
 }
 
-std::string& LLStartUp::getInitialOutfitName()
-{
-	return sInitialOutfit;
-}
-
+// [LL] The credential user id, empty before login.
 std::string LLStartUp::getUserId()
 {
 	if (gUserCredential.isNull())
@@ -3166,14 +2811,18 @@ std::string LLStartUp::getUserId()
 	return gUserCredential->userID();
 }
 
-// frees the bitmap
+// [LL] Free the start screen bitmap.
 void release_start_screen()
 {
 	LL_DEBUGS("AppInit") << "Releasing bitmap..." << LL_ENDL;
 	gStartTexture = NULL;
 }
 
-// static
+// +-------------------------------------------------------------------------+
+// | STARTUP STATE - names, changes, notifications                           |
+// +-------------------------------------------------------------------------+
+
+// [LL] Name of a startup state.
 std::string LLStartUp::startupStateToString(EStartupState state)
 {
 #define RTNENUM(E) case E: return #E
@@ -3209,7 +2858,7 @@ std::string LLStartUp::startupStateToString(EStartupState state)
 #undef RTNENUM
 }
 
-// static
+// [LL] Enter a state, record its phase and tell the listeners.
 void LLStartUp::setStartupState(EStartupState state)
 {
 	LL_INFOS("AppInit") << getStartupStateString() << " --> " << startupStateToString(state) << LL_ENDL;
@@ -3221,6 +2870,7 @@ void LLStartUp::setStartupState(EStartupState state)
 	postStartupState();
 }
 
+// [LL] Post the current state to the watchers.
 void LLStartUp::postStartupState()
 {
 	LLSD stateInfo;
@@ -3230,7 +2880,11 @@ void LLStartUp::postStartupState()
 	gDebugInfo["StartupState"] = getStartupStateString();
 }
 
+// +-------------------------------------------------------------------------+
+// | RESET AND SUBSYSTEM INIT - back to login, media, fonts, caches          |
+// +-------------------------------------------------------------------------+
 
+// [LL] Undo a login attempt and return to BROWSER_INIT.
 void reset_login()
 {
 	gAgentWearables.cleanup();
@@ -3240,6 +2894,7 @@ void reset_login()
 	LLWorld::getInstance()->resetClass();
 	LLAppearanceMgr::getInstance()->cleanup();
 	gInventory.cancelCacheLoad();
+	KRlvHandler::instance().endSession(); // KRLV: the account state goes with the session
 
 	if (gViewerWindow)
 	{	// Hide menus and normal buttons
@@ -3276,10 +2931,7 @@ void reset_login()
 	store->clearSertCache();
 }
 
-//---------------------------------------------------------------------------
-
-// Initialize all plug-ins except the web browser (which was initialized
-// early, before the login screen). JC
+// [LL] Media plugins, except the web browser started before the login screen.
 void LLStartUp::multimediaInit()
 {
 	LL_DEBUGS("AppInit") << "Initializing Multimedia...." << LL_ENDL;
@@ -3288,16 +2940,17 @@ void LLStartUp::multimediaInit()
 	do_startup_frame();
 }
 
+// [LL] Progress step for fonts.
 void LLStartUp::fontInit()
 {
 	LL_DEBUGS("AppInit") << "Initializing fonts...." << LL_ENDL;
 	std::string msg = LLTrans::getString("LoginInitializingFonts");
 	set_startup_status(0.45f, msg.c_str(), gAgent.mMOTD.c_str());
 	do_startup_frame();
-
-	DXFont::loadDefaultFonts();
+	// [S24] the default fonts are already loaded by DXFont::initClass()
 }
 
+// [LL] Name cache: load it once and start it.
 void LLStartUp::initNameCache()
 {
 	// Can be called multiple times
@@ -3311,14 +2964,14 @@ void LLStartUp::initNameCache()
 	// Load stored cache if possible
 	LLAppViewer::instance()->loadNameCache();
 
-	// Start cache in not-running state until we figure out if we have
-	// capabilities for display name lookup
+	// not running until display name capability is known
 	LLAvatarNameCache* cache_inst = LLAvatarNameCache::getInstance();
 	cache_inst->setUsePeopleAPI(gSavedSettings.getBOOL("UsePeopleAPI"));
 	cache_inst->setUseDisplayNames(gSavedSettings.getBOOL("UseDisplayNames"));
 	cache_inst->setUseUsernames(gSavedSettings.getBOOL("NameTagShowUsernames"));
 }
 
+// [LL] Start the experience cache.
 void LLStartUp::initExperiences()
 {
 	// Should trigger loading the cache.
@@ -3328,41 +2981,18 @@ void LLStartUp::initExperiences()
 	LLExperienceLog::instance().initialize();
 }
 
+// [LL] Shut the name cache down.
 void LLStartUp::cleanupNameCache()
 {
 	delete gCacheName;
 	gCacheName = NULL;
 }
 
-bool LLStartUp::dispatchURL()
-{
-	// ok, if we've gotten this far and have a startup URL
-	if (!getStartSLURL().isValid())
-	{
-		return false;
-	}
-	if (getStartSLURL().getType() != LLSLURL::APP)
-	{
-		// If we started with a location, but we're already
-		// at that location, don't pop dialogs open.
-		LLVector3 pos = gAgent.getPositionAgent();
-		LLVector3 slurlpos = getStartSLURL().getPosition();
-		F32 dx = pos.mV[VX] - slurlpos.mV[VX];
-		F32 dy = pos.mV[VY] - slurlpos.mV[VY];
-		const F32 SLOP = 2.f;	// meters
+// +-------------------------------------------------------------------------+
+// | START LOCATION AND PROXY                                                |
+// +-------------------------------------------------------------------------+
 
-		if (getStartSLURL().getRegion() != gAgent.getRegion()->getName()
-			|| (dx * dx > SLOP * SLOP)
-			|| (dy * dy > SLOP * SLOP))
-		{
-			LLURLDispatcher::dispatch(getStartSLURL().getSLURLString(), LLCommandHandler::NAV_TYPE_CLICKED,
-				NULL, false);
-		}
-		return true;
-	}
-	return false;
-}
-
+// [LL] Set where to log in; kept so that a failed login retries the same place.
 void LLStartUp::setStartSLURL(const LLSLURL& slurl)
 {
 	LL_DEBUGS("AppInit") << slurl.asString() << LL_ENDL;
@@ -3374,11 +3004,7 @@ void LLStartUp::setStartSLURL(const LLSLURL& slurl)
 		sStartSLURL = slurl;
 		LLPanelLogin::onUpdateStartSLURL(slurl); // updates grid if needed
 
-		// remember that this is where we wanted to log in...if the login fails,
-		// the next attempt will default to the same place.
 		gSavedSettings.setString("NextLoginLocation", new_start);
-		// following a successful login, this is cleared
-		// and the default reverts to LoginLocation
 	}
 	else
 	{
@@ -3386,21 +3012,13 @@ void LLStartUp::setStartSLURL(const LLSLURL& slurl)
 	}
 }
 
-// static
+// [LL] The requested start location.
 LLSLURL& LLStartUp::getStartSLURL()
 {
 	return sStartSLURL;
 }
 
-/**
- * Read all proxy configuration settings and set up both the HTTP proxy and
- * SOCKS proxy as needed.
- *
- * Any errors that are encountered will result in showing the user a notification.
- * When an error is encountered,
- *
- * @return Returns true if setup was successful, false if an error was encountered.
- */
+// [LL] Set up the SOCKS and HTTP proxies. False if SOCKS failed (already reported).
 bool LLStartUp::startLLProxy()
 {
 	bool proxy_ok = true;
@@ -3557,14 +3175,18 @@ bool LLStartUp::startLLProxy()
 	return proxy_ok;
 }
 
+// [LL] Shared alert close handler for login failures.
 bool login_alert_done(const LLSD& notification, const LLSD& response)
 {
 	LLPanelLogin::giveFocus();
 	return false;
 }
 
-// parse the certificate information into args for the
-// certificate notifications
+// +-------------------------------------------------------------------------+
+// | CERTIFICATES - dialog arguments and answers                             |
+// +-------------------------------------------------------------------------+
+
+// [LL] Certificate fields as notification arguments.
 LLSD transform_cert_args(LLPointer<LLCertificate> cert)
 {
 	LLSD args = LLSD::emptyMap();
@@ -3579,10 +3201,7 @@ LLSD transform_cert_args(LLPointer<LLCertificate> cert)
 		iter != cert_info.endMap();
 		iter++)
 	{
-		// key usage and extended key usage
-		// are actually arrays, and we want to format them as comma separated
-		// strings, so special case those.
-		LLSDSerialize::toXML(cert_info[iter->first], std::cout);
+		// key usage fields are arrays: join them with commas
 		if ((iter->first == std::string(CERT_KEY_USAGE)) ||
 			(iter->first == std::string(CERT_EXTENDED_KEY_USAGE)))
 		{
@@ -3613,15 +3232,13 @@ LLSD transform_cert_args(LLPointer<LLCertificate> cert)
 	return args;
 }
 
-// when we handle a cert error, give focus back to the login panel
+// [LL] Certificate error dismissed: focus the login panel.
 void general_cert_done(const LLSD& notification, const LLSD& response)
 {
-	LLStartUp::setStartupState(STATE_LOGIN_SHOW);
-	LLPanelLogin::giveFocus();
+	LLPanelLogin::giveFocus(); // [S24] the failed login has already reset the state
 }
 
-// check to see if the user wants to trust the cert.
-// if they do, add it to the cert store and
+// [LL] Trust dialog: on yes, store the certificate and retry.
 void trust_cert_done(const LLSD& notification, const LLSD& response)
 {
 	S32 option = LLNotification::getSelectedOption(notification, response);
@@ -3646,6 +3263,11 @@ void trust_cert_done(const LLSD& notification, const LLSD& response)
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | LOGIN RESPONSE - read the reply to a successful login                   |
+// +-------------------------------------------------------------------------+
+
+// [LL] Blacklist the UDP messages the grid names.
 void apply_udp_blacklist(const std::string& csv)
 {
 
@@ -3670,11 +3292,13 @@ void apply_udp_blacklist(const std::string& csv)
 
 }
 
+// [LL] Benefits failed: quit.
 void on_benefits_failed_callback(const LLSD& notification, const LLSD& response)
 {
 	LL_WARNS("Benefits") << "Failed to load benefits information" << LL_ENDL;
 }
 
+// [LL] Read account and premium package benefits.
 bool init_benefits(LLSD& response)
 {
 	bool succ = true;
@@ -3722,6 +3346,7 @@ bool init_benefits(LLSD& response)
 	return succ;
 }
 
+// [LL] Apply the response. False if a required value is missing.
 bool process_login_success_response()
 {
 	LLSD response = LLLoginInstance::getInstance()->getResponse();
@@ -3739,8 +3364,7 @@ bool process_login_success_response()
 	if (!text.empty()) gAgentID.set(text);
 	gDebugInfo["AgentID"] = text;
 
-	// Agent id needed for parcel info request in LLUrlEntryParcel
-	// to resolve parcel name.
+	// agent and session ids are needed for parcel name lookups
     LLUrlEntryBase::setAgentID(gAgentID);
 
 	text = response["session_id"].asString();
@@ -3748,29 +3372,11 @@ bool process_login_success_response()
 	gDebugInfo["SessionID"] = text;
 	LLAppViewer::instance()->recordSessionToMarker(); // S24 testing
 
-	// Session id needed for parcel info request in LLUrlEntryParcel
-	// to resolve parcel name.
 	LLUrlEntryParcel::setSessionID(gAgentSessionID);
 
 	text = response["secure_session_id"].asString();
 	if (!text.empty()) gAgent.mSecureSessionID.set(text);
 
-	// if the response contains a display name, use that,
-	// otherwise if the response contains a first and/or last name,
-	// use those.  Otherwise use the credential identifier
-
-	gDisplayName = "";
-	if (response.has("display_name"))
-	{
-		gDisplayName.assign(response["display_name"].asString());
-		if (!gDisplayName.empty())
-		{
-			// Remove quotes from string.  Login.cgi sends these to force
-			// names that look like numbers into strings.
-			LLStringUtil::replaceChar(gDisplayName, '"', ' ');
-			LLStringUtil::trim(gDisplayName);
-		}
-	}
 	std::string first_name;
 	if (response.has("first_name"))
 	{
@@ -3789,32 +3395,6 @@ bool process_login_success_response()
 			LLStringUtil::trim(last_name);
 			gAgentUsername = gAgentUsername + " " + last_name;
 		}
-	}
-
-	if (gDisplayName.empty())
-	{
-		if (response.has("first_name"))
-		{
-			gDisplayName.assign(response["first_name"].asString());
-			LLStringUtil::replaceChar(gDisplayName, '"', ' ');
-			LLStringUtil::trim(gDisplayName);
-		}
-		if (response.has("last_name"))
-		{
-			text.assign(response["last_name"].asString());
-			LLStringUtil::replaceChar(text, '"', ' ');
-			LLStringUtil::trim(text);
-			if (!gDisplayName.empty())
-			{
-				gDisplayName += " ";
-			}
-			gDisplayName += text;
-		}
-	}
-
-	if (gDisplayName.empty())
-	{
-		gDisplayName.assign(gUserCredential->asString());
 	}
 
 	// this is their actual ability to access content
@@ -3872,7 +3452,10 @@ bool process_login_success_response()
 		size_t len = look_at_str.size();
 		LLMemoryStream mstr((U8*)look_at_str.c_str(), static_cast<S32>(len));
 		LLSD sd = LLSDSerialize::fromNotation(mstr, len);
-		gAgentStartLookAt = ll_vector3_from_sd(sd);
+		if (sd.isDefined()) // [S24] an unparsable value would give a zero vector
+		{
+			gAgentStartLookAt = ll_vector3_from_sd(sd);
+		}
 	}
 
 	text = response["seed_capability"].asString();
@@ -3887,12 +3470,6 @@ bool process_login_success_response()
 			time_t now = time(NULL);
 			gUTCOffset = (S32)(server_utc_time - now);
 
-			// Print server timestamp
-			LLSD substitution;
-			substitution["datetime"] = (S32)server_utc_time;
-			std::string timeStr = "[month, datetime, slt] [day, datetime, slt] [year, datetime, slt] [hour, datetime, slt]:[min, datetime, slt]:[second, datetime, slt]";
-			LLStringUtil::format(timeStr, substitution);
-            LL_INFOS("AppInit") << "Server SLT timestamp: " << timeStr << ". Server-viewer time offset before correction: " << gUTCOffset << "s" << LL_ENDL;
 		}
 	}
 
@@ -3910,11 +3487,14 @@ bool process_login_success_response()
 		size_t len = home_location.size();
 		LLMemoryStream mstr((U8*)home_location.c_str(), static_cast<S32>(len));
 		LLSD sd = LLSDSerialize::fromNotation(mstr, len);
-		S32 region_x = sd["region_handle"][0].asInteger();
-		S32 region_y = sd["region_handle"][1].asInteger();
-		U64 region_handle = to_region_handle(region_x, region_y);
-		LLVector3 position = ll_vector3_from_sd(sd["position"]);
-		gAgent.setHomePosRegion(region_handle, position);
+		if (sd.has("region_handle") && sd.has("position")) // [S24] or home becomes region 0
+		{
+			S32 region_x = sd["region_handle"][0].asInteger();
+			S32 region_y = sd["region_handle"][1].asInteger();
+			U64 region_handle = to_region_handle(region_x, region_y);
+			LLVector3 position = ll_vector3_from_sd(sd["position"]);
+			gAgent.setHomePosRegion(region_handle, position);
+		}
 	}
 
 	gAgent.mMOTD.assign(response["message"]);
@@ -3926,7 +3506,6 @@ bool process_login_success_response()
 	if (inv_root_folder_id.notNull())
 	{
 		gInventory.setRootFolderID(inv_root_folder_id);
-		//gInventory.mock(gAgent.getInventoryRootID());
 	}
 
 	LLSD login_flags = response["login-flags"][0];
@@ -3938,30 +3517,7 @@ bool process_login_success_response()
 			gAgent.setFirstLogin(flag == "N");
 		}
 
-		/*  Flag is currently ignored by the viewer.
-		flag = login_flags["stipend_since_login"];
-		if(flag == "Y")
-		{
-			stipend_since_login = true;
-		}
-		*/
-
-		flag = login_flags["gendered"].asString();
-		if (flag == "Y")
-		{
-			// We don't care about this flag anymore; now base whether
-			// outfit is chosen on COF contents, initial outfit
-			// requested and available, etc.
-
-			//gAgent.setGenderChosen(TRUE);
-		}
-
-		bool pacific_daylight_time = false;
-		flag = login_flags["daylight_savings"].asString();
-		if (flag == "Y")
-		{
-			pacific_daylight_time = (flag == "Y");
-		}
+		const bool pacific_daylight_time = login_flags["daylight_savings"].asString() == "Y";
 
 		//setup map of datetime strings to codes and slt & local time offset from utc
 		LLStringOps::setupDatetimeInfo(pacific_daylight_time);
@@ -3981,19 +3537,15 @@ bool process_login_success_response()
 	{
 		// We got an answer from the grid -> use that for map for the current session
 		gSavedSettings.setString("CurrentMapServerURL", map_server_url);
-		LL_INFOS("LLStartUp") << "map-server-url : we got an answer from the grid : " << map_server_url << LL_ENDL;
 	}
 	else
 	{
 		// No answer from the grid -> use the default setting for current session
 		map_server_url = gSavedSettings.getString("MapServerURL");
 		gSavedSettings.setString("CurrentMapServerURL", map_server_url);
-		LL_INFOS("LLStartUp") << "map-server-url : no map-server-url answer, we use the default setting for the map : " << map_server_url << LL_ENDL;
 	}
 
-	// Default male and female avatars allowing the user to choose their avatar on first login.
-	// These may be passed up by SLE to allow choice of enterprise avatars instead of the standard
-	// "new ruth."  Not to be confused with 'initial-outfit' below
+	// Default avatars offered at first login, not the initial outfit below.
 	LLSD newuser_config = response["newuser-config"][0];
 	if (newuser_config.has("DefaultFemaleAvatar"))
 	{
@@ -4011,8 +3563,7 @@ bool process_login_success_response()
 		std::string flag = initial_outfit["folder_name"];
 		if (!flag.empty())
 		{
-			// Initial outfit is a folder in your inventory,
-			// must be an exact folder-name match.
+			// an inventory folder name, matched exactly
 			sInitialOutfit = flag;
 		}
 
@@ -4036,8 +3587,7 @@ bool process_login_success_response()
 		LL_WARNS() << "Faking first-time login with initial outfit " << sInitialOutfit << LL_ENDL;
 	}
 
-	// set the location of the Agent Appearance service, from which we can request
-	// avatar baked textures if they are supported by the current region
+	// appearance service for baked textures
 	std::string agent_appearance_url = response["agent_appearance_service"];
 	if (!agent_appearance_url.empty())
 	{
@@ -4062,8 +3612,7 @@ bool process_login_success_response()
     LLLoginInstance::getInstance()->saveMFAHash(response);
 
 	bool success = false;
-	// JC: gesture loading done below, when we have an asset system
-	// in place.  Don't delete/clear gUserCredentials until then.
+	// gestures load later; keep gUserCredential until then
 	if (gAgentID.notNull()
 		&& gAgentSessionID.notNull()
 		&& gMessageSystem->mOurCircuitCode
@@ -4072,14 +3621,24 @@ bool process_login_success_response()
 	{
 		success = true;
 	}
+	else
+	{
+		// [S24] which value is missing; the values themselves are not logged
+		LL_WARNS("LLStartUp") << "Login response incomplete. agent " << gAgentID.notNull()
+			<< " session " << gAgentSessionID.notNull()
+			<< " circuit " << (gMessageSystem->mOurCircuitCode != 0)
+			<< " first sim " << gFirstSim.isOk()
+			<< " inventory root " << gInventory.getRootFolderID().notNull() << LL_ENDL;
+	}
 	LLAppViewer* pApp = LLAppViewer::instance();
 	pApp->writeDebugInfo();     //Write our static data now that we have username, session_id, etc.
 	return success;
 }
 
-void transition_back_to_login_panel(const std::string& emsg)
+// [LL] Leave a failed login for the login screen.
+void transition_back_to_login_panel()
 {
 	// Bounce back to the login screen.
-	reset_login(); // calls LLStartUp::setStartupState( STATE_LOGIN_SHOW );
+	reset_login(); // calls LLStartUp::setStartupState( STATE_BROWSER_INIT ); [S24]
 	gSavedSettings.setBOOL("AutoLogin", false);
 }

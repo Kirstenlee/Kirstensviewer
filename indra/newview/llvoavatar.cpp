@@ -271,6 +271,10 @@ struct LLAppearanceMessageContents: public LLRefCount
 };
 
 
+// +-------------------------------------------------------------------------+
+// | STOCK MOTIONS                                                           |
+// +-------------------------------------------------------------------------+
+
 //-----------------------------------------------------------------------------
 // class LLBodyNoiseMotion
 //-----------------------------------------------------------------------------
@@ -633,6 +637,10 @@ LLPointer<LLViewerTexture> LLVOAvatar::sCloudTexture = NULL;
 // Helper functions
 //-----------------------------------------------------------------------------
 static F32 calc_bouncy_animation(F32 x);
+
+// +-------------------------------------------------------------------------+
+// | CONSTRUCTION AND TEARDOWN                                               |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // LLVOAvatar()
@@ -1083,6 +1091,10 @@ void LLVOAvatar::deleteCachedImages(bool clearAll)
 }
 
 
+// +-------------------------------------------------------------------------+
+// | CLASS AND INSTANCE SETUP                                                |
+// +-------------------------------------------------------------------------+
+
 //------------------------------------------------------------------------
 // static
 // LLVOAvatar::initClass()
@@ -1212,6 +1224,10 @@ LLTexLayerSet* LLVOAvatar::createTexLayerSet()
 {
     return new LLViewerTexLayerSet(this);
 }
+
+// +-------------------------------------------------------------------------+
+// | SPATIAL AND PICKING                                                     |
+// +-------------------------------------------------------------------------+
 
 const LLVector3 LLVOAvatar::getRenderPosition() const
 {
@@ -1988,6 +2004,10 @@ LLVOAvatar* LLVOAvatar::asAvatar()
     return this;
 }
 
+// +-------------------------------------------------------------------------+
+// | SKELETON AND MESH                                                       |
+// +-------------------------------------------------------------------------+
+
 //-----------------------------------------------------------------------------
 // LLVOAvatar::startDefaultMotions()
 //-----------------------------------------------------------------------------
@@ -2499,6 +2519,10 @@ void LLVOAvatar::updateMeshData()
 
 //------------------------------------------------------------------------
 
+// +-------------------------------------------------------------------------+
+// | SIMULATOR UPDATES                                                       |
+// +-------------------------------------------------------------------------+
+
 //------------------------------------------------------------------------
 // LLVOAvatar::processUpdateMessage()
 //------------------------------------------------------------------------
@@ -2604,6 +2628,10 @@ void LLVOAvatar::dumpAnimationState()
         }
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | IDLE UPDATE                                                             |
+// +-------------------------------------------------------------------------+
 
 //------------------------------------------------------------------------
 // idleUpdate()
@@ -2755,10 +2783,7 @@ bool LLVOAvatar::idleUpdatePreamble(LLAgent &agent, const F64 &time)
     }
 
     // attach objects that were waiting for a drawable
-    if (!mPendingAttachment.empty())
-    {
-    lazyAttach();
-    }
+    attachPending();
 
     // animate the character
     // store off last frame's root position to be consistent with camera position
@@ -3319,6 +3344,10 @@ void LLVOAvatar::idleUpdateWindEffect()
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | NAME TAG                                                                |
+// +-------------------------------------------------------------------------+
+
 void LLVOAvatar::idleUpdateNameTag(const LLVector3& root_pos_last)
 {
 
@@ -3837,6 +3866,10 @@ void LLVOAvatar::idleUpdateBelowWater()
     // S24 Animation Overrider
 }
 
+// +-------------------------------------------------------------------------+
+// | MUTING AND DEBUG TEXT                                                   |
+// +-------------------------------------------------------------------------+
+
 void LLVOAvatar::slamPosition()
 {
     gAgent.setPositionAgent(getPositionAgent());
@@ -4175,6 +4208,10 @@ void LLVOAvatar::updateDebugText()
     }
     mDebugText.clear();
 }
+
+// +-------------------------------------------------------------------------+
+// | CHARACTER UPDATE                                                        |
+// +-------------------------------------------------------------------------+
 
 //------------------------------------------------------------------------
 // updateFootstepSounds
@@ -4746,7 +4783,10 @@ bool LLVOAvatar::computeNeedsUpdate()
 //------------------------------------------------------------------------
 bool LLVOAvatar::updateCharacter(LLAgent &agent)
 {
-    updateDebugText();
+    if (on_main_thread()) // [S24] HUD text lives in shared lists: the parallel path does this before dispatch
+    {
+        updateDebugText();
+    }
 
     if (!mIsBuilt)
     {
@@ -4920,6 +4960,11 @@ void LLVOAvatar::postPelvisSetRecalc()
     computeBodySize();
     dirtyMesh(2);
 }
+
+// +-------------------------------------------------------------------------+
+// | RENDERING                                                               |
+// +-------------------------------------------------------------------------+
+
 //------------------------------------------------------------------------
 // updateVisibility()
 //------------------------------------------------------------------------
@@ -5576,6 +5621,10 @@ void LLVOAvatar::releaseOldTextures()
     mTextureIDs = new_texture_ids;
 }
 
+// +-------------------------------------------------------------------------+
+// | TEXTURES                                                                |
+// +-------------------------------------------------------------------------+
+
 void LLVOAvatar::updateTextures()
 {
     releaseOldTextures();
@@ -5822,6 +5871,10 @@ const std::string LLVOAvatar::getImageURL(const U8 te, const LLUUID &uuid)
 //-----------------------------------------------------------------------------
 // resolveHeight()
 //-----------------------------------------------------------------------------
+
+// +-------------------------------------------------------------------------+
+// | WORLD QUERIES AND ANIMATION                                             |
+// +-------------------------------------------------------------------------+
 
 void LLVOAvatar::resolveHeightAgent(const LLVector3 &in_pos_agent, LLVector3 &out_pos_agent, LLVector3 &out_norm)
 {
@@ -6268,6 +6321,10 @@ std::string LLVOAvatar::getDebugName() const
     return getID().asString();
 #endif // LL_RELEASE_WITH_DEBUG_INFO
 }
+
+// +-------------------------------------------------------------------------+
+// | JOINTS AND ATTACHMENT OVERRIDES                                         |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // getID()
@@ -6915,6 +6972,10 @@ void LLVOAvatar::removeAttachmentOverridesForObject(const LLUUID& mesh_id)
     onActiveOverrideMeshesChanged();
 }
 
+// +-------------------------------------------------------------------------+
+// | CHARACTER INTERFACE                                                     |
+// +-------------------------------------------------------------------------+
+
 //-----------------------------------------------------------------------------
 // getCharacterPosition()
 //-----------------------------------------------------------------------------
@@ -7127,6 +7188,10 @@ void LLVOAvatar::initAttachmentPoints(bool ignore_hud_joints)
         }
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | SHAPE AND GEOMETRY                                                      |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // updateVisualParams()
@@ -7431,6 +7496,10 @@ void LLVOAvatar::removeChild(LLViewerObject *childp)
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | ATTACHMENTS                                                             |
+// +-------------------------------------------------------------------------+
+
 LLViewerJointAttachment* LLVOAvatar::getTargetAttachmentPoint(LLViewerObject* viewer_object)
 {
     S32 attachmentID = ATTACHMENT_ID_FROM_STATE(viewer_object->getAttachmentState());
@@ -7591,6 +7660,24 @@ S32 LLVOAvatar::getMaxAnimatedObjectAttachments() const
 bool LLVOAvatar::canAttachMoreAnimatedObjects(U32 n) const
 {
     return (getNumAnimatedObjectAttachments() + n) <= (U32)getMaxAnimatedObjectAttachments();
+}
+
+bool LLVOAvatar::sDeferAttach = false;
+
+// [S24] lazyAttach() can kill a duplicate object, so it waits while object workers run
+void LLVOAvatar::attachPending()
+{
+    if (sDeferAttach)
+    {
+        mAttachDeferred = true;
+        return;
+    }
+
+    mAttachDeferred = false;
+    if (!mPendingAttachment.empty())
+    {
+        lazyAttach();
+    }
 }
 
 //-----------------------------------------------------------------------------
@@ -7838,6 +7925,10 @@ bool LLVOAvatar::detachObject(LLViewerObject *viewer_object)
     return false;
 }
 
+// +-------------------------------------------------------------------------+
+// | SITTING                                                                 |
+// +-------------------------------------------------------------------------+
+
 //-----------------------------------------------------------------------------
 // sitDown()
 //-----------------------------------------------------------------------------
@@ -8041,6 +8132,10 @@ S32 LLVOAvatar::getAttachmentCount() const
 
     return static_cast<S32>(count);
 }
+
+// +-------------------------------------------------------------------------+
+// | WEARABLES AND LOAD STATE                                                |
+// +-------------------------------------------------------------------------+
 
 bool LLVOAvatar::isWearingWearableType(LLWearableType::EType type) const
 {
@@ -8544,6 +8639,10 @@ bool LLVOAvatar::hasFirstFullAttachmentData() const
         || mLastCloudAttachmentCount >= (S32)mSimAttachments.size();
 }
 
+// +-------------------------------------------------------------------------+
+// | TOO COMPLEX AND TOO SLOW                                                |
+// +-------------------------------------------------------------------------+
+
 bool LLVOAvatar::isTooComplex() const
 {
     bool too_complex;
@@ -8698,6 +8797,10 @@ void LLVOAvatar::debugColorizeSubMeshes(U32 i, const LLColor4& color)
     }
 }
 
+
+// +-------------------------------------------------------------------------+
+// | BAKED TEXTURES                                                          |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // updateMeshVisibility()
@@ -9301,6 +9404,10 @@ LLBBox LLVOAvatar::getHUDBBox() const
 
     return bbox;
 }
+
+// +-------------------------------------------------------------------------+
+// | APPEARANCE MESSAGES                                                     |
+// +-------------------------------------------------------------------------+
 
 //-----------------------------------------------------------------------------
 // onFirstTEMessageReceived()
@@ -9993,6 +10100,10 @@ void LLVOAvatar::getAnimNames( std::vector<std::string>* names )
     names->push_back( "enter_away_from_keyboard_state" );
 }
 
+// +-------------------------------------------------------------------------+
+// | BAKE CALLBACKS                                                          |
+// +-------------------------------------------------------------------------+
+
 // static
 void LLVOAvatar::onBakedTextureMasksLoaded( bool success, LLViewerFetchedTexture *src_vi, LLImageRaw* src, LLImageRaw* aux_src, S32 discard_level, bool final, void* userdata )
 {
@@ -10487,6 +10598,10 @@ void LLVOAvatar::dumpArchetypeXML(const std::string& prefix, bool group_by_weara
 }
 
 
+// +-------------------------------------------------------------------------+
+// | VISIBILITY, LOD AND IMPOSTORS                                           |
+// +-------------------------------------------------------------------------+
+
 void LLVOAvatar::setVisibilityRank(U32 rank)
 {
     if (mDrawable.notNull() && !mDrawable->isDead())
@@ -10935,6 +11050,10 @@ void LLVOAvatar::updateImpostorRendering(U32 newMaxNonImpostorsValue)
     }
 }
 
+
+// +-------------------------------------------------------------------------+
+// | RENDER COMPLEXITY                                                       |
+// +-------------------------------------------------------------------------+
 
 void LLVOAvatar::idleUpdateRenderComplexity()
 {
@@ -11542,6 +11661,10 @@ void LLVOAvatar::accountRenderComplexityForObject(
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | OVERALL APPEARANCE                                                      |
+// +-------------------------------------------------------------------------+
+
 void LLVOAvatar::setVisualMuteSettings(VisualMuteSettings set)
 {
     mVisuallyMuteSetting = set;
@@ -11879,6 +12002,10 @@ bool LLVOAvatar::isTextureVisible(LLAvatarAppearanceDefines::ETextureIndex type,
     return false;
 }
 
+// +-------------------------------------------------------------------------+
+// | GPU PROFILING                                                           |
+// +-------------------------------------------------------------------------+
+
 void LLVOAvatar::placeProfileQuery()
 {
     // S24: uses a D3D11 disjoint+timestamp query pair. Each avatar owns its own instance
@@ -11961,7 +12088,6 @@ void LLVOAvatar::readProfileQuery(S32 retries)
             ? mGPURenderTime
             : lerp(mGPURenderTimeSmoothed, mGPURenderTime, S24_GPU_TIME_EMA_ALPHA);
 
-        setDebugText(llformat("%d", (S32)(mGPURenderTime * 1000.f)));
     }
     else
     { // wait until next frame

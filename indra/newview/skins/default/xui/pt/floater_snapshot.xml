@@ -50,13 +50,6 @@
 	</string>
 	<button label="ATUALIZAR" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
-		<text name="layer_type_label">
-			Capturar:
-		</text>
-		<combo_box label="Camadas da imagem" name="layer_types">
-			<combo_box.item label="Cores" name="Colors" />
-			<combo_box.item label="Profundidade" name="Depth" />
-		</combo_box>
 		<check_box label="Interface" name="ui_check" />
 		<check_box label="HUDs" name="hud_check" />
 		<check_box label="Gerar quadro (tela inteira)" name="freeze_frame_check" />

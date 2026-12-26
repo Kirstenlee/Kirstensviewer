@@ -310,9 +310,6 @@ extern DXShaderProgram         gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camd
 // Final stereo composite; see stereoAnaglyphF.hlsl.
 extern DXShaderProgram         gStereoAnaglyphProgram;
 extern DXShaderProgram         gDeferredPostGammaCorrectProgram;
-// Separable Catmull-Rom bicubic resize: one program, bound twice (horizontal then vertical)
-// via LLGPUResize::resize() (newview/llgpuresize.h); see resizeBicubic.hlsl.
-extern DXShaderProgram         gResizeBicubicProgram;
 extern DXShaderProgram         gLegacyPostGammaCorrectProgram;
 extern DXShaderProgram         gDeferredPostTonemapProgram;
 extern DXShaderProgram         gNoPostTonemapProgram;

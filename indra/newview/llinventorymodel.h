@@ -280,7 +280,7 @@ private:
     //--------------------------------------------------------------------
 public:
     static bool getIsFirstTimeInViewer2();
-    static bool  isSysFoldersReady() { return (sPendingSystemFolders == 0); }
+    static bool  isSysFoldersReady() { return (sPendingSystemFolders <= 0); } // [S24] can over-count down
 
 private:
     static bool sFirstTimeInViewer2;

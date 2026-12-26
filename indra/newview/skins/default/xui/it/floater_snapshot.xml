@@ -50,13 +50,6 @@
 	</string>
 	<button label="AGGIORNA" name="new_snapshot_btn" />
 	<panel name="advanced_options_panel">
-		<text name="layer_type_label">
-			Cattura:
-		</text>
-		<combo_box label="Layer dell'immagine" name="layer_types">
-			<combo_box.item label="Colori" name="Colors" />
-			<combo_box.item label="Profondità" name="Depth" />
-		</combo_box>
 		<check_box label="Interfaccia" name="ui_check" />
 		<check_box label="HUD" name="hud_check" />
 		<check_box label="Congela il frame (tutto schermo)" name="freeze_frame_check" />

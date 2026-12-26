@@ -26,6 +26,8 @@
 
 #include "llviewerprecompiledheaders.h"
 
+#include "llappviewer.h"  // gFrameCount
+#include "llcallbacklist.h"
 #include "llcombobox.h"
 #include "llsidetraypanelcontainer.h"
 #include "llsliderctrl.h"
@@ -117,6 +119,10 @@ LLSnapshotModel::ESnapshotFormat LLPanelSnapshotLocal::getImageFormat() const
     {
         fmt = LLSnapshotModel::SNAPSHOT_FORMAT_BMP;
     }
+    else if (id == "EXR")
+    {
+        fmt = LLSnapshotModel::SNAPSHOT_FORMAT_EXR;
+    }
 
     return fmt;
 }
@@ -167,7 +173,25 @@ void LLPanelSnapshotLocal::onSaveFlyoutCommit(LLUICtrl* ctrl)
     LLFloaterSnapshot* floater = LLFloaterSnapshot::getInstance();
 
     floater->notify(LLSD().with("set-working", true));
-    floater->saveLocal((boost::bind(&LLPanelSnapshotLocal::onLocalSaved, this)), (boost::bind(&LLPanelSnapshotLocal::onLocalCanceled, this)));
+
+    // [S24] Encoding a large picture blocks for seconds: draw the "do not close" message first.
+    const U32 start_frame = gFrameCount;
+    const LLHandle<LLPanelSnapshotLocal> handle = getDerivedHandle<LLPanelSnapshotLocal>();
+    doOnIdleRepeating([start_frame, handle]()
+        {
+            if (gFrameCount < start_frame + 2)
+            {
+                return false;
+            }
+            LLPanelSnapshotLocal* panel = handle.get();
+            LLFloaterSnapshot* floaterp = LLFloaterSnapshot::findInstance();
+            if (panel && floaterp) // gone if the window was closed meanwhile
+            {
+                floaterp->saveLocal(boost::bind(&LLPanelSnapshotLocal::onLocalSaved, panel),
+                                    boost::bind(&LLPanelSnapshotLocal::onLocalCanceled, panel));
+            }
+            return true;
+        });
 }
 
 void LLPanelSnapshotLocal::onLocalSaved()

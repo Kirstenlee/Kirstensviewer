@@ -138,6 +138,10 @@ void LLLocationHistory::load()
 {
     LL_INFOS() << "Loading location history." << LL_ENDL;
 
+    // [S24] cleared even with no file, so another account's entries never remain.
+    // Direct call of clear(), to avoid signal invocation.
+    mItems.clear();
+
     // build filename for each user
     std::string resolved_filename = gDirUtilp->getExpandedFilename(LL_PATH_PER_SL_ACCOUNT, mFilename);
     llifstream file(resolved_filename.c_str());
@@ -147,8 +151,6 @@ void LLLocationHistory::load()
         LL_WARNS() << "can't load location history from file \"" << mFilename << "\"" << LL_ENDL;
         return;
     }
-
-    mItems.clear();// need to use a direct call of clear() method to avoid signal invocation
 
     // add each line in the file to the list
     std::string line;

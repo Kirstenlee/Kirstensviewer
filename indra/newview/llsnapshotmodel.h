@@ -42,14 +42,10 @@ public:
 	{
 		SNAPSHOT_FORMAT_PNG,
 		SNAPSHOT_FORMAT_JPEG,
-		SNAPSHOT_FORMAT_BMP
+		SNAPSHOT_FORMAT_BMP,
+		SNAPSHOT_FORMAT_EXR // [S24] a PNG plus the HDR scene as .exr
 	} ESnapshotFormat;
 
-	typedef enum
-	{
-		SNAPSHOT_TYPE_COLOR,
-		SNAPSHOT_TYPE_DEPTH
-	} ESnapshotLayerType;
 };
 
 #endif // LL_LLSNAPSHOTMODEL_H

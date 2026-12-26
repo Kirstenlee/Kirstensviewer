@@ -32,7 +32,7 @@
     </string>
     <string
      name="local_progress_str">
-        Saving to Computer
+        Processing - please do not close
     </string>
  	<string
         name="profile_succeeded_str">
@@ -144,22 +144,10 @@
          width="100">
             Capture:
         </text>
-        <combo_box
-         follows="left|top|right"
-         height="23"
-         label="Image Layers"
-         layout="topleft"
-         left="30"
-         name="layer_types"
-         right="-2">
-            <combo_box.item
-             label="Colors"
-             name="Colors"
-             value="colors" />
-            <combo_box.item
-             label="Depth"
-             name="Depth"
-             value="depth" />
+        <combo_box control_name="SnapshotStereo" follows="left|top|right" height="23" label="3D" layout="topleft" left="30" name="stereo_combo" right="-2" tool_tip="3D pictures saved to disk, with the interface off">
+          <combo_box.item label="3D off" name="off" value="0" />
+          <combo_box.item label="3D anaglyph (red/cyan)" name="anaglyph" value="1" />
+          <combo_box.item label="3D side by side (double width)" name="sbs" value="2" />
         </combo_box>
         <check_box
          label="Interface"
