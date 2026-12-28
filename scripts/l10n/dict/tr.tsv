@@ -1010,18 +1010,12 @@ Shadow Offset Error (Altitude)		Gölge ofseti hatası (irtifa)
 Altitude-based shadow offset adjustment		İrtifaya bağlı gölge ofseti ayarı
 Spot Shadow Bias		Spot gölge sapması
 Spot Shadow Offset		Spot gölge ofseti
-Tree Shadow Bias		Ağaç gölge sapması
-Tree Shadow Offset		Ağaç gölge ofseti
 Max Local Lights		En fazla yerel ışık
 Maximum number of local lights to render (0=unlimited)		İşlenecek en fazla yerel ışık sayısı (0=sınırsız)
 Enable Attached Lights		Takılı ışıkları etkinleştir
 Spotlights in Non-Deferred Mode		Ertelemesiz modda spot ışıklar
 ⚡ HardLight Mode		⚡ HardLight modu
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Ekran dışındaki yerel ışıkları işleme önceliği yarışından çıkarır; böylece görünen ışıklar (ve kamera kadrajından bağımsız olarak her zaman tutulan, kendi avatarınıza yakın ışıklar) uzaktaki ekran dışı ışıklara göre öncelik alır. Karmaşık sahnelerde aydınlatma kararlılığını büyük ölçüde artırır. KAPALI = geleneksel LL davranışı (seçili ışıklar mesafeyi atlar, uzak ışıklar önceliği kapabilir).
-Spotlight Shadow Bias		Spot ışık gölge sapması
-Depth bias for spotlight shadows (reduce acne/peter-panning)		Spot ışık gölgeleri için derinlik sapması (akne/peter-panning azaltır)
-Spotlight Shadow Offset		Spot ışık gölge ofseti
-Projection offset for spotlight shadows		Spot ışık gölgeleri için izdüşüm ofseti
 Light Hold Time (s)		Işık tutma süresi (sn)
 Frustum Cull Margin (m)		Frustum ayıklama payı (m)
 Min Light Radius (m)		En küçük ışık yarıçapı (m)
@@ -1326,7 +1320,6 @@ Shadow Core		Gölge temelleri
 Filtering		Filtreleme
 Cascade Throttling		Kademe kısma
 Altitude Error		İrtifa hatası
-Spot and Tree		Spot ve ağaç
 Local Lights		Yerel ışıklar
 Spot Shadows		Spot gölgeleri
 Light Culling		Işık ayıklama
@@ -3587,3 +3580,57 @@ Apply		Uygula
 Applied. Closing now keeps this look.		Uygulandı. Kapatınca bu görünüm korunur.
 Changes show at once. Closing without Apply puts the old look back.		Değişiklikler hemen görünür. Uygula’ya basmadan kapatırsanız eski görünüm geri gelir.
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Klasik eski pencere resimlerini kullanır, bu yüzden aşağıdaki seçenekler ona uygulanmaz. Ayrılan pencereler her zaman köşelidir; gölge, parıltı ve bulanıklık olmaz. Buzlu bulanıklık yarı saydam bir pencere gerektirir.
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		Bir parselin yalnızca göğünü veya suyunu değiştirmek için önce üzerinde durun. Tam bir gün veya envanterinizdeki düzenlenmemiş bir öğe buradan uygulanabilir.
+Noise gate		Gürültü eşiği
+Jaw opening		Çene açıklığı
+Opening time		Açılma süresi
+Closing time		Kapanma süresi
+Lip sync over animations		Dudak senkronu önceliği
+Computer sound		Bilgisayar sesi
+Everyone speaking in voice. Lipsync Animation must be on.		Sesli konuşan herkes. Dudak senkronu animasyonu açık olmalı.
+Your avatar only, from the default microphone.		Yalnızca avatarınız, varsayılan mikrofondan.
+Your avatar only, from whatever the default output is playing.		Yalnızca avatarınız, varsayılan çıkışta çalan sesten.
+That audio device could not be opened.		Bu ses aygıtı açılamadı.
+Defaults		Varsayılanlar
+Only you see it. Audio is measured, never recorded or sent.		Yalnızca siz görürsünüz. Ses ölçülür; kaydedilmez, gönderilmez.
+Vocal isolation		Ses ayırma
+Open vowels (ah)		Açık ünlüler (a)
+Wide vowels (ee)		Yayık ünlüler (i)
+Round vowels (oo)		Yuvarlak ünlüler (u)
+Hissed sounds (s)		Islıklı sesler (s)
+Lip detail		Dudak ayrıntısı
+Closed lips (m b p)		Kapalı dudak (m b p)
+Teeth on lip (f v)		Dişler dudakta (f v)
+Lips forward (oo)		Dudaklar ileri (u)
+Green screen		Yeşil ekran
+The moving scene from the login screen. For presentations, not for keying.		Giriş ekranındaki hareketli sahne. Sunumlar için; renk ayıklamaya uygun değil.
+One flat colour, for keying in video software.		Video yazılımında ayıklamak için düz tek renk.
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 bu pencere dahil arayüzü gizler.
+Timecode		Zaman kodu
+Counts		Sayım
+From start		Baştan
+Time of day		Günün saati
+Frame rate		Kare hızı
+Top left		Sol üst
+Top right		Sağ üst
+Bottom left		Sol alt
+Bottom right		Sağ alt
+Bottom centre		Alt orta
+Flash and beep on start		Başlarken ışık ve bip
+Show slate		Klaketi göster
+Take		Çekim
+Reset takes		Çekimleri sıfırla
+Scene		Sahne
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Arayüz gizliyken bile Ctrl+Alt+F8 başlatır ve durdurur, Ctrl+Alt+F10 sıfırlar.
+Connect to OBS		OBS'ye bağlan
+Timecode follows recording		Zaman kodu kaydı izler
+Name files by scene and take		Dosyaları sahne ve çekimle adlandır
+Connected to OBS.		OBS'ye bağlı.
+OBS refused the password.		OBS parolayı reddetti.
+Not connected.		Bağlı değil.
+OBS does not appear to be installed.		OBS yüklü görünmüyor.
+Looking for OBS. It must be running, with its WebSocket server on.		OBS aranıyor. WebSocket sunucusu açık olarak çalışmalı.
+Stop recording		Kaydı durdur
+Start recording		Kaydı başlat
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		OBS'de: Araçlar, WebSocket Sunucu Ayarları. S24 kılavuzunda OBS Recording'e bakın.
+Password		Parola

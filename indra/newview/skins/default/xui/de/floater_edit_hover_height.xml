@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="SCHWEBEHÖHE FESTLEGEN">
 	<slider label="Höhe" name="HoverHeightSlider" />
-<check_box name="BindCameraCheck" label="Kameraansicht binden" /></floater>
+<check_box name="BindCameraCheck" label="Kameraansicht binden" /><check_box name="AutoHeightCheck" label="Auto-Höhe: Sohlen auf dem Boden halten" tool_tip="Während du stillstehst, folgt die Schwebehöhe deinem Schuhwerk und dem Boden darunter" /><slider label="Feinjustage" name="AutoHeightTrimSlider" /></floater>

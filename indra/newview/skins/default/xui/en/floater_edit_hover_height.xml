@@ -4,7 +4,7 @@
  can_minimize="true"
  can_close="true"
  can_resize="false"
- height="90"
+ height="140"
  width="420"
  layout="topleft"
  name="HoverHeight"
@@ -19,7 +19,7 @@
     left="0"
     top="0"
     width="420"
-    height="90"
+    height="140"
     mouse_opaque="false"
     name="hover_view" />
       <slider
@@ -40,4 +40,21 @@
      >
     </slider>
   <check_box control_name="HoverHeightAffectsCamera" follows="left|top" height="15" label="Bind Camera view" layout="topleft" left="10" name="BindCameraCheck" top="62" width="237"/>
+  <check_box control_name="KVAutoHeight" follows="left|top" height="15" label="Auto height: keep my soles on the floor" layout="topleft" left="10" name="AutoHeightCheck" tool_tip="While you stand still, hover height follows your footwear and the floor under it" top="86" width="380"/>
+  <slider
+     control_name="KVAutoHeightTrim"
+     decimal_digits="3"
+     follows="top|left"
+     height="15"
+     increment="0.001"
+     min_val="-0.1"
+     max_val="0.1"
+     label="Fine tune"
+     label_width="60"
+     left="10"
+     width="400"
+     layout="topleft"
+     name="AutoHeightTrimSlider"
+     top="112"
+     can_edit_text="true" />
 </floater>

@@ -238,7 +238,7 @@ namespace
         case MOON_EL: angles(sky->getMoonRotation(), az, el); return el;
         case MOON_AZ: angles(sky->getMoonRotation(), az, el); return az;
         case GAMMA: return sky->getGamma();
-        case PROBE: return sky->getReflectionProbeAmbiance(autoAdjust());
+        case PROBE: return LLSettingsSky::sTonemapEverywhere ? sky->getStoredReflectionProbeAmbiance() : sky->getReflectionProbeAmbiance(autoAdjust()); // [S24] edit the real value
         case HAZE_HORIZON: return sky->getHazeHorizon();
         case HAZE_DENSITY: return sky->getHazeDensity();
         case MOISTURE: return sky->getSkyMoistureLevel();
@@ -1365,13 +1365,29 @@ void KVEnvironmentView::applyToLand(bool region)
     }
     const LLSettingsBase::ptr_t settings = rootSettings()->buildDerivedClone();
     const std::string name = mCurrent.name;
+
+    // [S24] a lone sky or water is sent as a day built from the parcel stood on, so only that parcel may take it
+    const std::string kind = settings ? settings->getSettingsType() : std::string();
+    const bool stand_on_it = !region && asset.isNull() && (kind == "sky" || kind == "water");
+    const auto elsewhere = [parcel_id]() { const LLParcel* here = LLViewerParcelMgr::instance().getAgentParcel(); return !here || here->getLocalID() != parcel_id; };
+    if (stand_on_it && elsewhere())
+    {
+        mNote = kvtr("To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.");
+        return;
+    }
+
     LLHandle<LLView> handle = getHandle();
     const LLSD args = LLSDMap("MESSAGE", kvtrf("Apply [NAME] to [WHERE]? You will also be switched back to the shared environment.", { { "[NAME]", name }, { "[WHERE]", where } }));
     LLNotificationsUtil::add("GenericAlertYesCancel", args, LLSD(),
-        [handle, region, parcel_id, asset, flags, settings, name](const LLSD& n, const LLSD& response)
+        [handle, region, parcel_id, asset, flags, settings, name, stand_on_it, elsewhere](const LLSD& n, const LLSD& response)
     {
         // KRLV_TOUCHPOINT: @setenv=n
         if (LLNotificationsUtil::getSelectedOption(n, response) != 0 || locked()) { return; }
+        if (stand_on_it && elsewhere()) // [S24] may have walked off while the question was open
+        {
+            if (KVEnvironmentView* self = static_cast<KVEnvironmentView*>(handle.get())) { self->mNote = kvtr("To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here."); }
+            return;
+        }
         LLEnvironment& env = LLEnvironment::instance();
         const std::string type = settings ? settings->getSettingsType() : std::string();
         if (asset.notNull())

@@ -119,11 +119,11 @@ bool LLHandMotion::onActivate()
 //-----------------------------------------------------------------------------
 // LLHandMotion::onUpdate()
 //-----------------------------------------------------------------------------
-bool LLHandMotion::onUpdate(F32 time, U8* joint_mask)
+bool LLHandMotion::onUpdate(F64 time, U8* joint_mask)
 {
 	eHandPose *requestedHandPose;
 
-	F32 timeDelta = time - mLastTime;
+	F32 timeDelta = (F32)(time - mLastTime);
 	mLastTime = time;
 
 	requestedHandPose = (eHandPose *)mCharacter->getAnimationData("Hand Pose");

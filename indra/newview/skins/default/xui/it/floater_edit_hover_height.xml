@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="IMPOSTA ALTEZZA DI VOLO">
 	<slider label="Altezza" name="HoverHeightSlider" />
-<check_box name="BindCameraCheck" label="Vincola visuale telecamera" /></floater>
+<check_box name="BindCameraCheck" label="Vincola visuale telecamera" /><check_box name="AutoHeightCheck" label="Altezza automatica: suole a terra" tool_tip="Quando sei fermo, l&apos;altezza segue le calzature e il pavimento sotto" /><slider label="Ritocco" name="AutoHeightTrimSlider" /></floater>

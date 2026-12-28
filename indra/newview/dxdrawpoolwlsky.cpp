@@ -615,9 +615,6 @@ namespace
                 LLColor3 base_pd2 = psky->getCloudPosDensity2();
                 F32 base_scale = psky->getCloudScale();
 
-                LLVector2 scroll = LLEnvironment::instance().getCloudScrollDelta();
-                scroll.mV[0] = -scroll.mV[0]; // match applySpecial()'s X-flip
-
                 // Cell-size/scroll ratios are user-tunable (were hardcoded
                 // 0.55/1.7 and 1.6/0.6). Height skew is a single 0..1
                 // strength mapped to renderDome()'s layer_height_skew - see
@@ -627,6 +624,10 @@ namespace
                 F32 cumulus_scale_ratio = gSavedSettings.getF32("RenderCloudCumulusScale");
                 F32 cirrus_scroll_mult = gSavedSettings.getF32("RenderCloudCirrusScrollMult");
                 F32 cumulus_scroll_mult = gSavedSettings.getF32("RenderCloudCumulusScrollMult");
+                LLVector2 cirrus_scroll = LLEnvironment::instance().getCloudScrollDelta(cirrus_scroll_mult);
+                LLVector2 cumulus_scroll = LLEnvironment::instance().getCloudScrollDelta(cumulus_scroll_mult);
+                cirrus_scroll.mV[0] = -cirrus_scroll.mV[0]; // match applySpecial()'s X-flip
+                cumulus_scroll.mV[0] = -cumulus_scroll.mV[0];
                 F32 height_skew = gSavedSettings.getF32("RenderCloudLayerHeightSkew");
                 F32 cirrus_skew = 1.0f + height_skew * 0.6f;
                 F32 cumulus_skew = 1.0f - height_skew * 0.4f;
@@ -634,8 +635,8 @@ namespace
                 // Layer 1: high wispy cirrus - smaller cells (finer noise
                 // repeat), faster independent scroll, thin and cool-tinted.
                 {
-                    LLColor3 pd1(base_pd1.mV[0] + scroll.mV[0] * cirrus_scroll_mult,
-                                 base_pd1.mV[1] + scroll.mV[1] * cirrus_scroll_mult,
+                    LLColor3 pd1(base_pd1.mV[0] + cirrus_scroll.mV[0],
+                                 base_pd1.mV[1] + cirrus_scroll.mV[1],
                                  base_pd1.mV[2]);
                     LLColor3 pd2(base_pd2.mV[0], base_pd2.mV[1], base_pd2.mV[2] * 0.5f);
 
@@ -650,8 +651,8 @@ namespace
                 // Layer 2: big cumulus - bigger cells, slower independent
                 // scroll, denser and slightly warm-tinted (closer/lower).
                 {
-                    LLColor3 pd1(base_pd1.mV[0] + scroll.mV[0] * cumulus_scroll_mult,
-                                 base_pd1.mV[1] + scroll.mV[1] * cumulus_scroll_mult,
+                    LLColor3 pd1(base_pd1.mV[0] + cumulus_scroll.mV[0],
+                                 base_pd1.mV[1] + cumulus_scroll.mV[1],
                                  base_pd1.mV[2]);
                     LLColor3 pd2(base_pd2.mV[0], base_pd2.mV[1], base_pd2.mV[2] * 1.15f);
 

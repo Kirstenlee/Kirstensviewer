@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="false"
+ height="632"
+ layout="topleft"
+ name="kv_lipsync"
+ help_topic="kv_lipsync"
+ save_rect="true"
+ title="Lip Sync"
+ width="380">
+
+  <kv_lip_sync_view
+   follows="all"
+   height="610"
+   layout="topleft"
+   left="0"
+   name="lip_sync_view"
+   top="22"
+   width="380" />
+
+</floater>

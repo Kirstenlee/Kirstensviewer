@@ -521,6 +521,10 @@ void LLViewerFloaterReg::registerFloaters()
     LLFloaterReg::add("kv_minesweeper", "floater_kv_minesweeper.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterMinesweeper>);
     LLFloaterReg::add("kv_worldclock", "floater_kv_worldclock.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterWorldClock>);
     LLFloaterReg::add("kv_theme_studio", "floater_kv_theme_studio.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterThemeStudio>);
+    LLFloaterReg::add("kv_greenscreen", "floater_kv_greenscreen.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloater>); // [S24] drawn by KVGreenScreenView
+    LLFloaterReg::add("kv_timecode", "floater_kv_timecode.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloater>); // [S24] drawn by KVTimecodeView
+    LLFloaterReg::add("kv_obs", "floater_kv_obs.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloater>); // [S24] drawn by KVOBSView
+    LLFloaterReg::add("kv_lipsync", "floater_kv_lipsync.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloater>); // [S24] drawn by KVLipSyncView
     LLFloaterReg::add("kv_calculator", "floater_kv_calculator.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterCalculator>);
     LLFloaterReg::add("kv_bench", "floater_kv_bench.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<KVFloaterBench>);
     LLFloaterReg::add("sell_land", "floater_sell_land.xml", &LLFloaterSellLand::buildFloater);

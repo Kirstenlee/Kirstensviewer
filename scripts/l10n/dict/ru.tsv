@@ -1010,18 +1010,12 @@ Shadow Offset Error (Altitude)		Ошибка сдвига теней (высот
 Altitude-based shadow offset adjustment		Поправка сдвига теней в зависимости от высоты
 Spot Shadow Bias		Смещение spot-теней
 Spot Shadow Offset		Сдвиг spot-теней
-Tree Shadow Bias		Смещение теней деревьев
-Tree Shadow Offset		Сдвиг теней деревьев
 Max Local Lights		Макс. локальных источников
 Maximum number of local lights to render (0=unlimited)		Максимальное число отрисовываемых локальных источников света (0=без ограничений)
 Enable Attached Lights		Свет от прикрепленных объектов
 Spotlights in Non-Deferred Mode		Прожекторы в режиме без Deferred
 ⚡ HardLight Mode		⚡ Режим HardLight
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - исключает локальные источники света за кадром из борьбы за приоритет отрисовки, чтобы видимые (и ближайшие к вашему аватару, которые сохраняются всегда, независимо от кадра) имели приоритет над дальними за кадром. Резко повышает стабильность освещения в сложных сценах. ВЫКЛ = традиционное поведение LL (выбранные источники обходят расстояние, дальние могут перехватывать приоритет).
-Spotlight Shadow Bias		Смещение теней прожектора
-Depth bias for spotlight shadows (reduce acne/peter-panning)		Смещение глубины теней прожекторов (уменьшает «угри» и отрыв теней)
-Spotlight Shadow Offset		Сдвиг теней прожектора
-Projection offset for spotlight shadows		Сдвиг проекции для теней прожекторов
 Light Hold Time (s)		Время удержания света (с)
 Frustum Cull Margin (m)		Запас отсечения по пирамиде (м)
 Min Light Radius (m)		Мин. радиус света (м)
@@ -1326,7 +1320,6 @@ Shadow Core		Основы теней
 Filtering		Фильтрация
 Cascade Throttling		Прореживание каскадов
 Altitude Error		Ошибка по высоте
-Spot and Tree		Прожекторы и деревья
 Local Lights		Локальный свет
 Spot Shadows		Тени прожекторов
 Light Culling		Отсечение света
@@ -3587,3 +3580,57 @@ Apply		Применить
 Applied. Closing now keeps this look.		Применено. При закрытии этот вид сохранится.
 Changes show at once. Closing without Apply puts the old look back.		Изменения видны сразу. Если закрыть без «Применить», вернётся прежний вид.
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Классический вид использует старые картинки окон, поэтому параметры ниже на него не действуют. Открепленные окна всегда прямоугольные, без тени, свечения и размытия. Матовое размытие требует полупрозрачного окна.
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		Чтобы изменить только небо или воду участка, сначала встаньте на него. Целый день или неизменённый предмет из инвентаря можно применить отсюда.
+Noise gate		Порог шума
+Jaw opening		Открытие челюсти
+Opening time		Время открытия
+Closing time		Время закрытия
+Lip sync over animations		Приоритет синхронизации губ
+Computer sound		Звук компьютера
+Everyone speaking in voice. Lipsync Animation must be on.		Все, кто говорит голосом. Анимация губ должна быть включена.
+Your avatar only, from the default microphone.		Только ваш аватар, с микрофона по умолчанию.
+Your avatar only, from whatever the default output is playing.		Только ваш аватар, по звуку из устройства вывода по умолчанию.
+That audio device could not be opened.		Не удалось открыть это аудиоустройство.
+Defaults		По умолчанию
+Only you see it. Audio is measured, never recorded or sent.		Это видите только вы. Звук измеряется, но не записывается и не отправляется.
+Vocal isolation		Выделение голоса
+Open vowels (ah)		Открытые гласные (а)
+Wide vowels (ee)		Растянутые гласные (и)
+Round vowels (oo)		Округлые гласные (у)
+Hissed sounds (s)		Свистящие (с)
+Lip detail		Детализация губ
+Closed lips (m b p)		Сомкнутые губы (м б п)
+Teeth on lip (f v)		Зубы на губе (ф в)
+Lips forward (oo)		Губы вперёд (у)
+Green screen		Зелёный экран
+The moving scene from the login screen. For presentations, not for keying.		Анимированная сцена с экрана входа. Для презентаций, не для кеинга.
+One flat colour, for keying in video software.		Один ровный цвет для кеинга в видеоредакторе.
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 скрывает интерфейс, включая это окно.
+Timecode		Таймкод
+Counts		Счёт
+From start		От старта
+Time of day		Время суток
+Frame rate		Кадры/с
+Top left		Сверху слева
+Top right		Сверху справа
+Bottom left		Снизу слева
+Bottom right		Снизу справа
+Bottom centre		Снизу по центру
+Flash and beep on start		Вспышка и сигнал при старте
+Show slate		Показать хлопушку
+Take		Дубль
+Reset takes		Сбросить дубли
+Scene		Сцена
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 — старт и стоп, Ctrl+Alt+F10 — сброс, даже при скрытом интерфейсе.
+Connect to OBS		Подключаться к OBS
+Timecode follows recording		Таймкод следует за записью
+Name files by scene and take		Имя файла: сцена и дубль
+Connected to OBS.		Подключено к OBS.
+OBS refused the password.		OBS отклонил пароль.
+Not connected.		Нет подключения.
+OBS does not appear to be installed.		Похоже, OBS не установлен.
+Looking for OBS. It must be running, with its WebSocket server on.		Поиск OBS. Он должен быть запущен, с включённым сервером WebSocket.
+Stop recording		Остановить запись
+Start recording		Начать запись
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		В OBS: Сервис, настройки сервера WebSocket. См. руководство S24, OBS Recording.
+Password		Пароль

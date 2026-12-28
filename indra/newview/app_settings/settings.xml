@@ -3716,6 +3716,406 @@
     <key>Value</key>
     <integer>1</integer>
   </map>
+  <key>SmoothAnimation</key>
+  <map>
+    <key>Comment</key>
+    <string>Blend animations along a curve between keyframes instead of in straight lines (client-side visual only)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVGreenScreen</key>
+  <map>
+    <key>Comment</key>
+    <string>Show avatars in front of flat green, without the world, for keying in video software</string>
+    <key>Persist</key>
+    <integer>0</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVGreenScreenBackdrop</key>
+  <map>
+    <key>Comment</key>
+    <string>Green screen backdrop: 0 green, 1 blue, 2 own colour, 3 login scene</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVGreenScreenColor</key>
+  <map>
+    <key>Comment</key>
+    <string>Green screen own backdrop colour</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Color3</string>
+    <key>Value</key>
+    <array>
+      <real>1.0</real>
+      <real>0.0</real>
+      <real>1.0</real>
+    </array>
+  </map>
+  <key>KVTimecodeShow</key>
+  <map>
+    <key>Comment</key>
+    <string>Show the timecode overlay</string>
+    <key>Persist</key>
+    <integer>0</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVTimecodeSource</key>
+  <map>
+    <key>Comment</key>
+    <string>Timecode counts from start (0) or shows the time of day (1)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVTimecodeFps</key>
+  <map>
+    <key>Comment</key>
+    <string>Timecode frames per second</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>25</integer>
+  </map>
+  <key>KVTimecodePosition</key>
+  <map>
+    <key>Comment</key>
+    <string>Timecode position: 0 top left, 1 top right, 2 bottom left, 3 bottom right, 4 bottom centre</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>4</integer>
+  </map>
+  <key>KVTimecodeSize</key>
+  <map>
+    <key>Comment</key>
+    <string>Timecode size: 0 small, 1 medium, 2 large</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVTimecodeClapper</key>
+  <map>
+    <key>Comment</key>
+    <string>Flash and beep when the timecode starts</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVTimecodeSlate</key>
+  <map>
+    <key>Comment</key>
+    <string>Show the scene name and take beside the timecode</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVTimecodeScene</key>
+  <map>
+    <key>Comment</key>
+    <string>Timecode slate scene name</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string />
+  </map>
+  <key>KVTimecodeTake</key>
+  <map>
+    <key>Comment</key>
+    <string>Timecode slate take number</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVOBSEnabled</key>
+  <map>
+    <key>Comment</key>
+    <string>Connect to OBS Studio on this computer</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVOBSPort</key>
+  <map>
+    <key>Comment</key>
+    <string>OBS WebSocket server port</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string>4455</string>
+  </map>
+  <key>KVOBSPassword</key>
+  <map>
+    <key>Comment</key>
+    <string>OBS WebSocket server password</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>String</string>
+    <key>Value</key>
+    <string />
+  </map>
+  <key>KVOBSTimecode</key>
+  <map>
+    <key>Comment</key>
+    <string>Timecode starts and stops with the OBS recording</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVOBSNameTakes</key>
+  <map>
+    <key>Comment</key>
+    <string>Rename finished OBS recordings by scene and take</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>KVAutoHeight</key>
+  <map>
+    <key>Comment</key>
+    <string>Set hover height automatically so footwear meets the floor</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>KVAutoHeightTrim</key>
+  <map>
+    <key>Comment</key>
+    <string>Metres added to the automatic hover height</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.0</real>
+  </map>
+  <key>LipSyncPriority</key>
+  <map>
+    <key>Comment</key>
+    <string>Move the jaw and lips of mesh heads while speaking, above any animation (seen only by you)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>LipSyncSource</key>
+  <map>
+    <key>Comment</key>
+    <string>What drives lip sync priority: 0 voice chat, 1 microphone, 2 computer sound</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>LipSyncGain</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync sensitivity</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1</real>
+  </map>
+  <key>LipSyncGate</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync noise gate, 0 to 1</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.08</real>
+  </map>
+  <key>LipSyncJawDegrees</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync widest jaw opening in degrees</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>10.0</real>
+  </map>
+  <key>LipSyncIsolation</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync: how strongly the voice is picked out of other sound, 0 to 1</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.5</real>
+  </map>
+  <key>LipSyncAh</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync strength of open vowels (ah), 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1</real>
+  </map>
+  <key>LipSyncEe</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync strength of wide vowels (ee), 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1</real>
+  </map>
+  <key>LipSyncOo</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync strength of round vowels (oo), 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1</real>
+  </map>
+  <key>LipSyncHiss</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync strength of hissed sounds (s, sh), 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1</real>
+  </map>
+  <key>LipSyncPucker</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync how far the lips come forward on round vowels (oo), 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.0</real>
+  </map>
+  <key>LipSyncMbp</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync strength of closed lips (m, b, p), 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.0</real>
+  </map>
+  <key>LipSyncFv</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync strength of lower lip to teeth (f, v), 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.0</real>
+  </map>
+  <key>LipSyncLipDetail</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync movement of the upper and lower lips, 0 to 2, 1 is normal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>1.0</real>
+  </map>
+  <key>LipSyncAttack</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync opening time in seconds</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.04</real>
+  </map>
+  <key>LipSyncRelease</key>
+  <map>
+    <key>Comment</key>
+    <string>Lip sync closing time in seconds</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>F32</string>
+    <key>Value</key>
+    <real>0.18</real>
+  </map>
   <key>FreezeAnimation</key>
   <map>
     <key>Comment</key>
@@ -11713,28 +12113,6 @@
     <key>Value</key>
     <integer>1</integer>
   </map>
-  <key>RenderDeferredSpotShadowBias</key>
-  <map>
-    <key>Comment</key>
-    <string>Bias value for spot shadows (prevent shadow acne).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>-64.0</real>
-  </map>
-  <key>RenderDeferredSpotShadowOffset</key>
-  <map>
-    <key>Comment</key>
-    <string>Offset value for spot shadows (prevent shadow acne).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>0.8</real>
-  </map>
   <key>RenderDeferredSunWash</key>
   <map>
     <key>Comment</key>
@@ -11745,28 +12123,6 @@
     <string>F32</string>
     <key>Value</key>
     <real>0.5</real>
-  </map>
-  <key>RenderDeferredTreeShadowBias</key>
-  <map>
-    <key>Comment</key>
-    <string>Bias value for tree shadows (prevent shadow acne).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>1.0</real>
-  </map>
-  <key>RenderDeferredTreeShadowOffset</key>
-  <map>
-    <key>Comment</key>
-    <string>Offset value for tree shadows (prevent shadow acne).</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>F32</string>
-    <key>Value</key>
-    <real>1.0</real>
   </map>
   <key>RenderDelayCreation</key>
   <map>
@@ -13770,6 +14126,17 @@
     <key>Value</key>
     <integer>3</integer>
   </map>
+  <key>RenderShadowStableFit</key>
+  <map>
+    <key>Comment</key>
+    <string>Keep the sun shadow grid fixed to the world so shadow edges do not flicker as the camera moves or turns. Disable to compare with the previous fit.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
   <key>RenderShadowThrottleEnabled</key>
   <map>
     <key>Comment</key>
@@ -14169,7 +14536,7 @@
   <key>RenderTonemapEverywhere</key>
   <map>
     <key>Comment</key>
-    <string>S24 - legacy skies (Linden/stock sky and water, or any sky predating the reflection_probe_ambiance field) force tonemap mix and exposure off via LLSettingsSky::canAutoAdjust(), with no way for the user to edit around it (Linden's own sky is a no-modify library asset). When on, LLEnvironment::update() gives the current legacy sky a tiny (0.01) reflection_probe_ambiance value every frame - just large enough to flip canAutoAdjust() off and unlock tonemap/exposure/water/sharpen-shader selection uniformly, same mechanism a real HDR-capable sky already uses, without the much larger visual ambient-lighting change RenderSkyAutoAdjustLegacy's own DEFAULT_AUTO_ADJUST_PROBE_AMBIANCE (1.0) would cause. Not persisted or saved to the asset. Off by default to preserve normal legacy Linden sky/water behaviour.</string>
+    <string>Apply tone mapping and exposure to skies that do not support them (stock and pre-HDR skies, or a reflection ambiance of zero). The sky itself is not changed, so turning this off restores it.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>

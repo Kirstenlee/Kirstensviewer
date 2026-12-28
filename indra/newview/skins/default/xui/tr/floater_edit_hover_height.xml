@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="KONUM YÜKSEKLİĞİNİ AYARLA">
 	<slider label="Yükseklik" name="HoverHeightSlider" />
-<check_box name="BindCameraCheck" label="Kamera görünümünü bağla" /></floater>
+<check_box name="BindCameraCheck" label="Kamera görünümünü bağla" /><check_box name="AutoHeightCheck" label="Otomatik yükseklik: tabanlar yerde" tool_tip="Dururken yükseklik ayakkabınıza ve altındaki zemine uyar" /><slider label="İnce ayar" name="AutoHeightTrimSlider" /></floater>

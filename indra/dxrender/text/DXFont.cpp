@@ -74,6 +74,10 @@ std::vector<std::pair<LLCoordYUp, F32> > DXFont::sOriginStack;
 const F32 PAD_UVY = 0.5f; // half of vertical padding between glyphs in the glyph texture
 const F32 DROP_SHADOW_SOFT_STRENGTH = 0.3f;
 
+// +-------------------------------------------------------------------------+
+// | SETUP AND FACE LOADING                                                  |
+// +-------------------------------------------------------------------------+
+
 DXFont::DXFont()
 {
 }
@@ -117,6 +121,10 @@ S32 DXFont::getCacheGeneration() const
     const DXFontBitmapCache* font_bitmap_cache = mFontFreetype->getFontBitmapCache();
     return font_bitmap_cache->getCacheGeneration();
 }
+
+// +-------------------------------------------------------------------------+
+// | RENDERING                                                               |
+// +-------------------------------------------------------------------------+
 
 S32 DXFont::render(const LLWString &wstr, S32 begin_offset, const LLRect& rect, const LLColor4 &color, HAlign halign, VAlign valign, U8 style,
     ShadowType shadow, S32 max_chars, F32* right_x, bool use_ellipses, bool use_color) const
@@ -426,7 +434,17 @@ S32 DXFont::render(const LLWString &wstr, S32 begin_offset, F32 x, F32 y, const 
 
     std::pair<EFontGlyphType, S32> bitmap_entry = std::make_pair(EFontGlyphType::Grayscale, -1);
     S32 glyph_count = 0;
-    llwchar last_char = wstr[begin_offset];
+    // [S24] one draw per atlas page or full batch. The page is bound here every time: adding a new
+    // page binds it on the same unit in the middle of a string.
+    auto submit_queued = [&]()
+    {
+        if (glyph_count > 0)
+        {
+            bindGlyphTexture(font_bitmap_cache->getImageDX(bitmap_entry.first, bitmap_entry.second));
+            submitGlyphBatch(vertices, uvs, colors, glyph_count * 6);
+            glyph_count = 0;
+        }
+    };
     for (i = begin_offset; i < begin_offset + length; i++)
     {
         llwchar wch = wstr[i];
@@ -447,34 +465,10 @@ S32 DXFont::render(const LLWString &wstr, S32 begin_offset, F32 x, F32 y, const 
         F32 inv_height = 1.f / font_bitmap_cache->getBitmapHeight();
         // Per-glyph bitmap texture.
         std::pair<EFontGlyphType, S32> next_bitmap_entry = fgi->mBitmapEntry;
-        if (next_bitmap_entry != bitmap_entry || last_char != wch)
+        if (next_bitmap_entry != bitmap_entry)
         {
-            // Actually draw the queued glyphs before switching their texture;
-            // otherwise the queued glyphs will be taken from wrong textures.
-            if (glyph_count > 0)
-            {
-                submitGlyphBatch(vertices, uvs, colors, glyph_count * 6);
-                glyph_count = 0;
-            }
-
-            // S24 : only rebind the D3D11 SRV when the atlas page actually
-            // changed. The last_char!=wch branch below still forces the same
-            // flush/submitGlyphBatch above unchanged (whatever atlas-mutation
-            // race the comment below defends against is untouched) - this
-            // only removes a redundant rebind of the SAME texture that was
-            // firing on nearly every glyph of any non-repeating string.
-            bool bitmap_changed = (next_bitmap_entry != bitmap_entry);
+            submit_queued(); // the queued glyphs belong to the old page
             bitmap_entry = next_bitmap_entry;
-            if (bitmap_changed)
-            {
-                DXImage* font_image = font_bitmap_cache->getImageDX(bitmap_entry.first, bitmap_entry.second);
-                bindGlyphTexture(font_image);
-            }
-
-            // For some reason it's not enough to compare by bitmap_entry.
-            // Issue hits emojis, japenese and chinese glyphs, only on first run.
-            // Todo: figure it out, there might be a bug with raw image data.
-            last_char = wch;
         }
 
         if ((start_x + scaled_max_pixels) < (cur_x + fgi->mXBearing + fgi->mWidth))
@@ -506,8 +500,7 @@ S32 DXFont::render(const LLWString &wstr, S32 begin_offset, F32 x, F32 y, const 
 
         if (glyph_count >= GLYPH_BATCH_SIZE)
         {
-            submitGlyphBatch(vertices, uvs, colors, glyph_count * 6);
-            glyph_count = 0;
+            submit_queued();
         }
 
         const LLColor4U& col =
@@ -539,7 +532,7 @@ S32 DXFont::render(const LLWString &wstr, S32 begin_offset, F32 x, F32 y, const 
         cur_render_y = cur_y;
     }
 
-    submitGlyphBatch(vertices, uvs, colors, glyph_count * 6);
+    submit_queued();
 
     if (right_x)
     {
@@ -600,6 +593,10 @@ S32 DXFont::renderUTF8(const std::string &text, S32 begin_offset, S32 x, S32 y, 
 {
     return renderUTF8(text, begin_offset, (F32)x, (F32)y, color, halign, valign, style, shadow);
 }
+
+// +-------------------------------------------------------------------------+
+// | METRICS AND FITTING                                                     |
+// +-------------------------------------------------------------------------+
 
 // font metrics - override for DXFontFreetype that returns units of virtual pixels
 F32 DXFont::getAscenderHeight() const
@@ -992,6 +989,10 @@ S32 DXFont::charFromPixelOffset(const llwchar* wchars, S32 begin_offset, F32 tar
     return llmin(max_chars, pos - begin_offset);
 }
 
+// +-------------------------------------------------------------------------+
+// | CLASS LIFETIME AND LOOKUP                                               |
+// +-------------------------------------------------------------------------+
+
 const DXFontDescriptor& DXFont::getFontDesc() const
 {
     return mFontDescriptor;
@@ -1376,6 +1377,10 @@ std::string DXFont::getFontPathLocal()
     }
     return local_path;
 }
+
+// +-------------------------------------------------------------------------+
+// | GLYPH GEOMETRY                                                          |
+// +-------------------------------------------------------------------------+
 
 DXFont::DXFont(const DXFont &source)
 {

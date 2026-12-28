@@ -27,6 +27,7 @@
 #include "llviewerprecompiledheaders.h"
 #include "kvscreenpick.h"
 #include "kvloginbackdrop.h"
+#include "kvtimecode.h"
 
 #include "llviewerdisplay.h"
 #include "DXGpuTimer.h"
@@ -778,7 +779,7 @@ void display(bool rebuild, bool for_snapshot)
 
 		{
 			// update all the sky/atmospheric/water settings
-			LLEnvironment::instance().update(LLViewerCamera::getInstance());
+			LLEnvironment::instance().update();
 		}
 
 		// Merge HUD update methods
@@ -1105,7 +1106,7 @@ void display_cube_face()
 
 	{
 		// update all the sky/atmospheric/water settings
-		LLEnvironment::instance().update(LLViewerCamera::getInstance());
+		LLEnvironment::instance().update();
 	}
 
 	LLSpatialGroup::sNoDelete = true;
@@ -1495,6 +1496,10 @@ void render_ui()
 		gViewerWindow->setup2DRender();
 		gViewerWindow->updateDebugText();
 		gViewerWindow->drawDebugText();
+		if (!gSnapshot)
+		{
+			KVTimecode::draw(); // [S24] outside the interface's gate, so it stays with the interface hidden
+		}
 		// Anything still batched (debug text etc.) must draw before this scope ends / Present().
 		gDXUIBatch.flushPending();
 

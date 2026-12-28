@@ -46,6 +46,9 @@
 class LLViewerCamera;
 class LLParcel;
 
+// +-------------------------------------------------------------------------+
+// | LLENVIRONMENT                                                           |
+// +-------------------------------------------------------------------------+
 //-------------------------------------------------------------------------
 class LLEnvironment : public LLSimpleton<LLEnvironment>
 {
@@ -80,11 +83,9 @@ public:
         LLUUID                  mRegionId;
         S64Seconds              mDayLength;
         S64Seconds              mDayOffset;
-        size_t                  mDayHash;
         LLSettingsDay::ptr_t    mDayCycle;
         std::array<F32, 4>      mAltitudes;
         bool                    mIsDefault;
-        LLUUID                  mAssetId;
         bool                    mIsLegacy;
         std::string             mDayCycleName;
         namelist_t              mNameList;
@@ -118,7 +119,6 @@ public:
 
     ~LLEnvironment();
 
-    bool                        canEdit() const;
     bool                        isExtendedEnvironmentEnabled() const;
     bool                        isInventoryEnabled() const;
     bool                        canAgentUpdateParcelEnvironment() const;
@@ -129,7 +129,7 @@ public:
     LLSettingsSky::ptr_t        getCurrentSky() const;
     LLSettingsWater::ptr_t      getCurrentWater() const;
 
-    void                        update(const LLViewerCamera * cam);
+    void                        update();
 
     static void                 updateGLVariablesForSettings(DXShaderUniforms* uniforms, const LLSettingsBase::ptr_t &psetting);
     
@@ -149,7 +149,6 @@ public:
     void                        setEnvironment(EnvSelection_t env, const LLSettingsSky::ptr_t & fixed, S32 env_version = NO_VERSION) { setEnvironment(env, fixedEnvironment_t(fixed, LLSettingsWater::ptr_t()), env_version); }
     void                        setEnvironment(EnvSelection_t env, const LLSettingsWater::ptr_t & fixed, S32 env_version = NO_VERSION) { setEnvironment(env, fixedEnvironment_t(LLSettingsSky::ptr_t(), fixed), env_version); }
     void                        setEnvironment(EnvSelection_t env, const LLSettingsSky::ptr_t & fixeds, const LLSettingsWater::ptr_t & fixedw, S32 env_version = NO_VERSION) { setEnvironment(env, fixedEnvironment_t(fixeds, fixedw), env_version); }
-    void                        setEnvironment(EnvSelection_t env, const LLUUID &assetId, S32 env_version);
     void                        setEnvironment(EnvSelection_t env, const LLUUID &assetId, LLSettingsBase::Seconds transition = TRANSITION_DEFAULT, S32 env_version = NO_VERSION);
 
     void                        setSharedEnvironment();
@@ -157,19 +156,18 @@ public:
 
     static void                 logEnvironment(EnvSelection_t env, const LLSettingsBase::ptr_t &settings, S32 env_version = NO_VERSION);
 
-    void                        setCurrentEnvironmentSelection(LLEnvironment::EnvSelection_t env);
 
 
     LLSettingsDay::ptr_t        getEnvironmentDay(EnvSelection_t env);
     LLSettingsDay::Seconds      getEnvironmentDayLength(EnvSelection_t env);
     LLSettingsDay::Seconds      getEnvironmentDayOffset(EnvSelection_t env);
-    fixedEnvironment_t          getEnvironmentFixed(EnvSelection_t env, bool resolve = false);
-    LLSettingsSky::ptr_t        getEnvironmentFixedSky(EnvSelection_t env, bool resolve = false)      { return getEnvironmentFixed(env, resolve).first; };
-    LLSettingsWater::ptr_t      getEnvironmentFixedWater(EnvSelection_t env, bool resolve = false)    { return getEnvironmentFixed(env, resolve).second; };
+    fixedEnvironment_t          getEnvironmentFixed(EnvSelection_t env);
+    LLSettingsSky::ptr_t        getEnvironmentFixedSky(EnvSelection_t env)      { return getEnvironmentFixed(env).first; };
 
     void                        updateEnvironment(LLSettingsBase::Seconds transition = TRANSITION_DEFAULT, bool forced = false);
 
-    inline LLVector2            getCloudScrollDelta() const { return mCloudScrollDelta; }
+    // [S24] one period of the cloud noise; pass a layer's speed multiplier here so it wraps correctly
+    inline LLVector2            getCloudScrollDelta(F64 scale = 1.0) const { return LLVector2((F32)fmod(mCloudScrollDelta[0] * scale, 1.0), (F32)fmod(mCloudScrollDelta[1] * scale, 1.0)); }
     void                        pauseCloudScroll()          { mCloudScrollPaused = true; }
     void                        resumeCloudScroll()         { mCloudScrollPaused = false; }
     bool                        isCloudScrollPaused() const { return mCloudScrollPaused; }
@@ -191,19 +189,15 @@ public:
     LLVector3                   getMoonDirection() const;
 
     // Returns light direction converted to CFR coord system
-    LLVector4                   getLightDirectionCFR() const; // returns sun or moon depending on which is up
     LLVector4                   getSunDirectionCFR() const;
-    LLVector4                   getMoonDirectionCFR() const;
 
     // Returns light direction converted to OGL coord system
     // and clamped above -0.1f in Y to avoid render artifacts in sky shaders
     LLVector4                   getClampedLightNorm() const; // returns sun or moon depending on which is up
     LLVector4                   getClampedSunNorm() const;
-    LLVector4                   getClampedMoonNorm() const;
 
     // Returns light direction converted to OGL coord system
     // and rotated by last cam yaw needed by water rendering shaders
-    LLVector4                   getRotatedLightNorm() const;
 
     static LLSettingsWater::ptr_t createWaterFromLegacyPreset(const std::string filename, LLSD &messages);
     static LLSettingsSky::ptr_t createSkyFromLegacyPreset(const std::string filename, LLSD &messages);
@@ -214,7 +208,6 @@ public:
 
     F32                         getProgress() const                         { return (mCurrentEnvironment) ? mCurrentEnvironment->getProgress() : -1.0f; }
     F32                         getRegionProgress() const                   { return (mEnvironments[ENV_REGION]) ? mEnvironments[ENV_REGION]->getProgress() : -1.0f; }
-    void                        adjustRegionOffset(F32 adjust);     // only used on legacy regions, to better sync the viewer with other agents
 
     //-------------------------------------------
     connection_t                setEnvironmentChanged(env_changed_fn cb)    { return mSignalEnvChanged.connect(cb); }
@@ -224,7 +217,6 @@ public:
     void                        updateRegion(const LLSettingsDay::ptr_t &pday, S32 day_length, S32 day_offset, altitudes_vect_t altitudes = altitudes_vect_t(), environment_apply_fn cb = environment_apply_fn());
     void                        updateRegion(const LLSettingsSky::ptr_t &psky, S32 day_length, S32 day_offset, altitudes_vect_t altitudes = altitudes_vect_t(), environment_apply_fn cb = environment_apply_fn());
     void                        updateRegion(const LLSettingsWater::ptr_t &pwater, S32 day_length, S32 day_offset, altitudes_vect_t altitudes = altitudes_vect_t(), environment_apply_fn cb = environment_apply_fn());
-    void                        resetRegion(environment_apply_fn cb = environment_apply_fn());
     void                        requestParcel(S32 parcel_id, environment_apply_fn cb = environment_apply_fn());
     void                        updateParcel(S32 parcel_id, const LLUUID &asset_id, std::string display_name, S32 track_num, S32 day_length, S32 day_offset, U32 flags, altitudes_vect_t altitudes = altitudes_vect_t(), environment_apply_fn cb = environment_apply_fn());
     void                        updateParcel(S32 parcel_id, const LLSettingsDay::ptr_t &pday, S32 track_num, S32 day_length, S32 day_offset, altitudes_vect_t altitudes = altitudes_vect_t(), environment_apply_fn cb = environment_apply_fn());
@@ -268,7 +260,6 @@ public:
         virtual void                    setWater(const LLSettingsWater::ptr_t &pwater);
 
         void                            initialize();
-        bool                            isInitialized();
 
         void                            clear();
 
@@ -285,7 +276,6 @@ public:
 
         virtual void                    animate();
 
-        void                            setBlenders(const LLSettingsBlender::ptr_t &skyblend, const LLSettingsBlender::ptr_t &waterblend);
 
         EnvSelection_t                  getEnvironmentSelection() const { return mEnv; }
         void                            setEnvironmentSelection(EnvSelection_t env) { mEnv = env; }
@@ -309,7 +299,6 @@ public:
 
         LLSettingsDay::Seconds      mDayLength;
         LLSettingsDay::Seconds      mDayOffset;
-        S32                         mLastTrackAltitude;
 
         LLSettingsBlender::ptr_t    mBlenderSky;
         LLSettingsBlender::ptr_t    mBlenderWater;
@@ -318,7 +307,6 @@ public:
 
         U32                         mAnimateFlags;
 
-        LLSettingsBase::TrackPosition secondsToKeyframe(LLSettingsDay::Seconds seconds);
     };
 
     class DayTransition : public DayInstance
@@ -330,7 +318,12 @@ public:
         virtual bool                applyTimeDelta(const LLSettingsBase::Seconds& delta) override;
         virtual void                animate() override;
 
+        // [S24] same target, still holding what this fade set out to reach
+        bool                        isHeadingTo(const DayInstance::ptr_t &end) const { return mNextInstance == end && mEndSky == end->getSky() && mEndWater == end->getWater(); }
+
     protected:
+        LLSettingsSky::ptr_t        mEndSky;
+        LLSettingsWater::ptr_t      mEndWater;
         LLSettingsSky::ptr_t        mStartSky;
         LLSettingsWater::ptr_t      mStartWater;
         DayInstance::ptr_t          mNextInstance;
@@ -365,10 +358,8 @@ private:
 
     LLUUID                      mPushEnvironmentExpId;
 
-    static const F32            SUN_DELTA_YAW;
-    F32                         mLastCamYaw = 0.0f;
 
-    LLVector2                   mCloudScrollDelta;  // cumulative cloud delta
+    F64                         mCloudScrollDelta[2]{ 0.0, 0.0 };  // cumulative cloud delta
     bool                        mCloudScrollPaused;
 
     InstanceArray_t             mEnvironments;
@@ -386,7 +377,9 @@ private:
     env_changed_signal_t        mSignalEnvChanged;
 
     S32                         mCurrentTrack;
-    altitude_list_t             mTrackAltitudes;
+    altitude_list_t             mTrackAltitudes{ 0.f, 1000.f, 2000.f, 3000.f }; // [S24] read before any region has sent its own
+
+    void                        setCurrentTrack(S32 trackno);
 
     LLSD                        mSkyOverrides;
     LLSD                        mWaterOverrides;
@@ -450,18 +443,17 @@ private:
 
     void                        coroRequestEnvironment(S32 parcel_id, environment_apply_fn apply);
     void                        coroUpdateEnvironment(S32 parcel_id, S32 track_no, UpdateInfo::ptr_t updates, environment_apply_fn apply);
-    void                        coroResetEnvironment(S32 parcel_id, S32 track_no, environment_apply_fn apply);
+    void                        coroResetEnvironment(S32 parcel_id, environment_apply_fn apply);
 
     void                        recordEnvironment(S32 parcel_id, EnvironmentInfo::ptr_t environment, LLSettingsBase::Seconds transition);
 
     void                        onAgentPositionHasChanged(const LLVector3 &localpos);
 
     void                        onSetEnvAssetLoaded(EnvSelection_t env, LLUUID asset_id, LLSettingsBase::ptr_t settings, LLSettingsBase::Seconds transition, S32 status, S32 env_version);
-    void                        onUpdateParcelAssetLoaded(LLUUID asset_id, LLSettingsBase::ptr_t settings, S32 status, S32 parcel_id, S32 day_length, S32 day_offset, altitudes_vect_t altitudes);
 
-    void                        handleEnvironmentPushClear(LLUUID experience_id, LLSD &message, F32 transition);
-    void                        handleEnvironmentPushFull(LLUUID experience_id, LLSD &message, F32 transition);
-    void                        handleEnvironmentPushPartial(LLUUID experience_id, LLSD &message, F32 transition);
+    void                        handleEnvironmentPushClear(LLUUID experience_id, LLSD &message, LLSettingsBase::Seconds transition);
+    void                        handleEnvironmentPushFull(LLUUID experience_id, LLSD &message, LLSettingsBase::Seconds transition);
+    void                        handleEnvironmentPushPartial(LLUUID experience_id, LLSD &message, LLSettingsBase::Seconds transition);
 
     void clearExperienceEnvironment(LLUUID experience_id, LLSettingsBase::Seconds transition_time);
     void                        setExperienceEnvironment(LLUUID experience_id, LLUUID asset_id, F32 transition_time);
@@ -473,14 +465,15 @@ private:
 
 };
 
+// +-------------------------------------------------------------------------+
+// | LLTRACKBLENDERLOOPINGMANUAL                                             |
+// +-------------------------------------------------------------------------+
 class LLTrackBlenderLoopingManual : public LLSettingsBlender
 {
 public:
     LLTrackBlenderLoopingManual(const LLSettingsBase::ptr_t &target, const LLSettingsDay::ptr_t &day, S32 trackno);
 
     F64                         setPosition(const LLSettingsBase::TrackPosition& position);
-    virtual void                switchTrack(S32 trackno, const LLSettingsBase::TrackPosition& position) override;
-    S32                         getTrack() const { return mTrackNo; }
 
     typedef std::shared_ptr<LLTrackBlenderLoopingManual> ptr_t;
 protected:

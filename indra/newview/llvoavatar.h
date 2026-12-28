@@ -308,6 +308,11 @@ public:
     void            idleUpdateMisc(bool detailed_update);
     virtual void    idleUpdateAppearanceAnimation();
     void            idleUpdateLipSync(bool voice_enabled);
+public:
+    // [S24] for KVLipSync: the voice levels while speaking, and the built-in head's two mouth shapes
+    bool            getVoiceMouth(F32& ooh, F32& aah);
+    void            setMouthShapes(F32 aah, F32 ooh);
+public:
     void            idleUpdateLoadingEffect();
     void            idleUpdateWindEffect();
     void            idleUpdateNameTag(const LLVector3& root_pos_last);

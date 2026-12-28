@@ -87,6 +87,8 @@ public:
     bool hasExpired() const                         { return (sFrameTime >= mExpiry); }
 	F32  getTimeToExpireF32() const					{ return (F32)(mExpiry - sFrameTime); }
 	F32  getElapsedTimeF32() const					{ return mStarted ? (F32)(sFrameTime - mStartTime) : (F32)mStartTime; }
+	// [S24] for clocks that run for hours: F32 steps are a millisecond or more by then
+	F64  getElapsedTimeF64() const					{ return mStarted ? (F64)(sFrameTime - mStartTime) : (F64)mStartTime; }
     bool getStarted() const                         { return mStarted; }
 
 	// return the seconds since epoch when this timer will expire.

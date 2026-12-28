@@ -124,7 +124,7 @@ public:
 
         ~LLPhysicsMotion() {}
 
-        bool onUpdate(F32 time);
+        bool onUpdate(F64 time);
 
         LLPointer<LLJointState> getJointState()
         {
@@ -195,7 +195,7 @@ private:
         LLPointer<LLJointState> mJointState;
         LLCharacter *mCharacter;
 
-        F32 mLastTime;
+        F64 mLastTime;
 
         LLVisualParam* mParamCache[NUM_PARAMS];
 
@@ -451,7 +451,7 @@ F32 LLPhysicsMotion::calculateAcceleration_local(const F32 velocity_local, const
         return smoothed_acceleration_local;
 }
 
-bool LLPhysicsMotionController::onUpdate(F32 time, U8* joint_mask)
+bool LLPhysicsMotionController::onUpdate(F64 time, U8* joint_mask)
 {
     // Skip if disabled globally.
     static LLCachedControl<bool> av_physics(gSavedSettings, "AvatarPhysics");
@@ -476,7 +476,7 @@ bool LLPhysicsMotionController::onUpdate(F32 time, U8* joint_mask)
 }
 
 // Return true if character has to update visual params.
-bool LLPhysicsMotion::onUpdate(F32 time)
+bool LLPhysicsMotion::onUpdate(F64 time)
 {
         // static FILE *mFileWrite = fopen("c:\\temp\\avatar_data.txt","w");
 
@@ -493,7 +493,7 @@ bool LLPhysicsMotion::onUpdate(F32 time)
         // Get all parameters and settings
         //
 
-        const F32 time_delta = time - mLastTime;
+        const F32 time_delta = (F32)(time - mLastTime);
 
     // If less than 1FPS, we don't want to be spending time updating physics at all.
         if (time_delta > 1.0)

@@ -2796,18 +2796,12 @@
   <word en="Altitude-based shadow offset adjustment" to="高度に応じた影オフセットの調整" />
   <word en="Spot Shadow Bias" to="スポット影のバイアス" />
   <word en="Spot Shadow Offset" to="スポット影のオフセット" />
-  <word en="Tree Shadow Bias" to="木の影のバイアス" />
-  <word en="Tree Shadow Offset" to="木の影のオフセット" />
   <word en="Max Local Lights" to="ローカル光源の最大数" />
   <word en="Maximum number of local lights to render (0=unlimited)" to="描画するローカル光源の最大数 (0=無制限)" />
   <word en="Enable Attached Lights" to="装着物の光源を有効化" />
   <word en="Spotlights in Non-Deferred Mode" to="非ディファード時のスポットライト" />
   <word en="⚡ HardLight Mode" to="⚡ HardLightモード" />
   <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - 画面外のローカル光源を描画優先度の競争から除外し、見えている光源（および自分のアバター付近の光源。カメラの向きに関係なく常に維持）を、遠くの画面外の光源より優先します。複雑なシーンの光源の安定性が大幅に向上します。オフ = 従来のLLの動作（選択された光源は距離を無視し、遠くの光源が優先度を奪うことがあります）。" />
-  <word en="Spotlight Shadow Bias" to="スポットライト影のバイアス" />
-  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="スポットライトの影の深度バイアス（アクネ／ピーターパン現象を軽減）" />
-  <word en="Spotlight Shadow Offset" to="スポットライト影のオフセット" />
-  <word en="Projection offset for spotlight shadows" to="スポットライトの影の投影オフセット" />
   <word en="Light Hold Time (s)" to="光源の保持時間（秒）" />
   <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="ローカル光源が直前の表示状態を切り替えられるまで保持する最短時間です。視錐台の端のきわどい場合に残るちらつきを抑えます。実際に働くのは、HardLightモード（上）がオンのときだけです。低性能のシステムで便利です: 積極的にカリングして性能の余裕を確保し、短時間保持することで、目に見えるちらつきなしにその代償を払えます。0 = 即時／従来の即時切り替え。" />
   <word en="Frustum Cull Margin (m)" to="視錐台カリングの余白 (m)" />
@@ -2902,7 +2896,7 @@
   <word en="Reflection Contrast" to="反射のコントラスト" />
   <word en="Contrast: low=soft, 1=normal, high=dramatic" to="コントラスト: 低=柔らか、1=標準、高=劇的" />
   <word en="Tonemap Everywhere!" to="どこでもトーンマップ！" />
-  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="従来の空（Linden標準の空と水、またはHDR／プローブ対応より前の空）は通常、トーンマップの混合と露出が強制的にオフになり、編集で回避する方法もありません（Lindenの空は改変不可のライブラリアセットです）。この設定は、従来の空にごく小さな反射プローブ環境光の値（保存されません）を与え、従来の空の完全な自動調整のように環境光を目立って変えることなく、トーンマップと露出を使えるようにします。従来のLindenの空／水の通常の挙動を保つため、既定はオフです。" />
+  <word en="Apply tone mapping and exposure to skies that do not support them: stock and older skies, or a reflection ambiance of zero. While on, older skies get only a very small ambient lift instead of the legacy sky auto adjustment (the four stock skies keep it). The sky itself is not changed. On by default." to="対応していない空（標準の空や古い空、または反射アンビエンスが 0 の空）にもトーンマッピングと露出を適用します。有効な間、古い空には旧式の空の自動調整の代わりに、ごくわずかな環境光の持ち上げのみが加わります（標準の4つの空は自動調整を維持します）。空そのものは変更されません。初期設定は有効です。" />
   <word en="Reflection Blur" to="反射のぼかし" />
   <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="にじみ: 0=鮮明（既定、負荷なし）、大きいほど反射が柔らかくなりますが、小さい値でも画素ごとに16タップの実負荷がかかります（有効な範囲は狭く、約0.06-0.08を超えると、ぼかしが再び多重像に分かれ始めます）" />
   <word en="Ambient Contribution" to="環境光への寄与" />
@@ -3129,7 +3123,6 @@
   <word en="Filtering" to="フィルタリング" />
   <word en="Cascade Throttling" to="カスケード間引き" />
   <word en="Altitude Error" to="高度誤差" />
-  <word en="Spot and Tree" to="スポットと木" />
   <word en="Local Lights" to="ローカル光源" />
   <word en="Spot Shadows" to="スポット影" />
   <word en="Light Culling" to="光源カリング" />
@@ -3508,4 +3501,58 @@
   <word en="Master" to="マスター" />
   <word en="Gesture sounds" to="ジェスチャー音" />
   <word en="Click a name to mute it." to="名前をクリックするとミュートします。" />
+  <word en="To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here." to="区画の空または水面だけを変更するには、先にその区画の上に立ってください。丸一日の設定や、持ち物の未編集アイテムはここから適用できます。" />
+  <word en="Noise gate" to="ノイズゲート" />
+  <word en="Jaw opening" to="あごの開き" />
+  <word en="Opening time" to="開く時間" />
+  <word en="Closing time" to="閉じる時間" />
+  <word en="Lip sync over animations" to="リップシンクを優先" />
+  <word en="Computer sound" to="PCの音声" />
+  <word en="Everyone speaking in voice. Lipsync Animation must be on." to="ボイスで話している全員。リップシンクアニメーションをオンにしてください。" />
+  <word en="Your avatar only, from the default microphone." to="自分のアバターのみ。既定のマイクを使います。" />
+  <word en="Your avatar only, from whatever the default output is playing." to="自分のアバターのみ。既定の出力で再生中の音を使います。" />
+  <word en="That audio device could not be opened." to="このオーディオデバイスを開けませんでした。" />
+  <word en="Defaults" to="初期値" />
+  <word en="Only you see it. Audio is measured, never recorded or sent." to="表示されるのはあなただけです。音声は測定のみで、録音も送信もしません。" />
+  <word en="Vocal isolation" to="ボーカル分離" />
+  <word en="Open vowels (ah)" to="開いた母音（あ）" />
+  <word en="Wide vowels (ee)" to="横に広い母音（い）" />
+  <word en="Round vowels (oo)" to="丸い母音（う）" />
+  <word en="Hissed sounds (s)" to="歯擦音（す）" />
+  <word en="Lip detail" to="唇の細かさ" />
+  <word en="Closed lips (m b p)" to="閉じた唇（m b p）" />
+  <word en="Teeth on lip (f v)" to="下唇と歯（f v）" />
+  <word en="Lips forward (oo)" to="唇の突き出し（う）" />
+  <word en="Green screen" to="グリーンバック" />
+  <word en="The moving scene from the login screen. For presentations, not for keying." to="ログイン画面の動く背景です。プレゼン用で、合成には向きません。" />
+  <word en="One flat colour, for keying in video software." to="動画ソフトで合成するための単色です。" />
+  <word en="Ctrl+Alt+F1 hides the interface, including this window." to="Ctrl+Alt+F1 でこのウィンドウを含む画面表示を隠せます。" />
+  <word en="Timecode" to="タイムコード" />
+  <word en="Counts" to="カウント" />
+  <word en="From start" to="開始から" />
+  <word en="Time of day" to="現在時刻" />
+  <word en="Frame rate" to="フレームレート" />
+  <word en="Top left" to="左上" />
+  <word en="Top right" to="右上" />
+  <word en="Bottom left" to="左下" />
+  <word en="Bottom right" to="右下" />
+  <word en="Bottom centre" to="下中央" />
+  <word en="Flash and beep on start" to="開始時にフラッシュと音" />
+  <word en="Show slate" to="スレートを表示" />
+  <word en="Take" to="テイク" />
+  <word en="Reset takes" to="テイクをリセット" />
+  <word en="Scene" to="シーン" />
+  <word en="Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden." to="Ctrl+Alt+F8 で開始と停止、Ctrl+Alt+F10 でリセット。画面表示を隠していても使えます。" />
+  <word en="Connect to OBS" to="OBSに接続" />
+  <word en="Timecode follows recording" to="タイムコードを録画に連動" />
+  <word en="Name files by scene and take" to="シーンとテイクでファイル名" />
+  <word en="Connected to OBS." to="OBSに接続しました。" />
+  <word en="OBS refused the password." to="OBSがパスワードを拒否しました。" />
+  <word en="Not connected." to="未接続です。" />
+  <word en="OBS does not appear to be installed." to="OBSはインストールされていないようです。" />
+  <word en="Looking for OBS. It must be running, with its WebSocket server on." to="OBSを探しています。起動し、WebSocketサーバーを有効にしてください。" />
+  <word en="Stop recording" to="録画停止" />
+  <word en="Start recording" to="録画開始" />
+  <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="OBSの「ツール」→「WebSocketサーバー設定」。S24ガイドの OBS Recording も参照。" />
+  <word en="Password" to="パスワード" />
 </words>

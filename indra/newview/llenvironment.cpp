@@ -103,7 +103,6 @@ namespace
     //---------------------------------------------------------------------
     LLTrace::BlockTimerStatHandle   FTM_ENVIRONMENT_UPDATE("Update Environment Tick");
 
-    LLSettingsBase::Seconds         DEFAULT_UPDATE_THRESHOLD(10.0);
     const LLSettingsBase::Seconds   MINIMUM_SPANLENGTH(0.01f);
 
     //---------------------------------------------------------------------
@@ -191,7 +190,7 @@ namespace
     {
     public:
         LLTrackBlenderLoopingTime(const LLSettingsBase::ptr_t &target, const LLSettingsDay::ptr_t &day, S32 trackno,
-            LLSettingsBase::Seconds cyclelength, LLSettingsBase::Seconds cycleoffset, LLSettingsBase::Seconds updateThreshold) :
+            LLSettingsBase::Seconds cyclelength, LLSettingsBase::Seconds cycleoffset) :
             LLSettingsBlenderTimeDelta(target, LLSettingsBase::ptr_t(), LLSettingsBase::ptr_t(), LLSettingsBase::Seconds(1.0)),
             mDay(day),
             mTrackNo(0),
@@ -230,6 +229,10 @@ namespace
             LLSettingsBase::ptr_t pendsetting = (*bounds.first).second->buildDerivedClone();
             LLSettingsBase::TrackPosition targetpos = convert_time_to_position(now, mCycleLength) - (*bounds.first).first;
             LLSettingsBase::TrackPosition targetspan = get_wrapping_distance((*bounds.first).first, (*bounds.second).first);
+            if (targetpos < 0.f)
+            {
+                targetpos += 1.f; // [S24] before the first keyframe the bounds wrap around the day
+            }
 
             LLSettingsBase::BlendFactor blendf = calculateBlend(targetpos, targetspan);
             pendsetting->blend((*bounds.second).second, blendf);
@@ -359,9 +362,7 @@ namespace
 
         LLSettingsInjected(typename SETTINGT::ptr_t source) :
             SETTINGT(),
-            mSource(source),
-            mLastSourceHash(0),
-            mLastHash(0)
+            mSource(source)
         {}
 
         virtual ~LLSettingsInjected() {};
@@ -373,7 +374,6 @@ namespace
                 return;
             this->mSource = source;
             this->setDirtyFlag(true);
-            this->mLastSourceHash = 0;
         }
 
         virtual bool isDirty() const override { return SETTINGT::isDirty() || (this->mSource->isDirty()); }
@@ -381,7 +381,14 @@ namespace
 
         void injectSetting(const std::string keyname, LLSD value, LLUUID experience_id, F32Seconds transition)
         {
-            if (transition > 0.1)
+            // [S24] drop queued values for this key that would finish after, and so override, this one
+            const bool blend = transition > 0.1;
+            std::erase_if(mInjections, [&](const typename Injection::ptr_t &queued)
+                {
+                    return queued->mKeyName == keyname && (!blend || queued->mTimeRemaining.value() > transition.value());
+                });
+
+            if (blend)
             {
                 typename Injection::ptr_t injection = std::make_shared<Injection>(transition, keyname, value, true, experience_id);
 
@@ -406,7 +413,7 @@ namespace
                 {
                     if (transition != LLEnvironment::TRANSITION_INSTANT)
                     {
-                        typename Injection::ptr_t injection = std::make_shared<Injection>(transition, keyname, (*it)->mLastValue, false, LLUUID::null);
+                        typename Injection::ptr_t injection = std::make_shared<Injection>(transition, (*it)->mKeyName, (*it)->mLastValue, false, LLUUID::null); // [S24] keyname is empty when clearing an experience
                         injections_buf.push_front(injection);
                     }
                 }
@@ -459,8 +466,11 @@ namespace
                 settings[(*ito).first] = (*ito).second;
             }
 
-            const LLSettingsBase::stringset_t &slerps = this->getSlerpKeys();
-            const LLSettingsBase::stringset_t &skips = this->getSkipInterpolateKeys();
+            // [S24] built once per call, and only when there is something to blend
+            const bool blending = !mInjections.empty();
+            const LLSettingsBase::stringset_t slerps = blending ? this->getSlerpKeys() : LLSettingsBase::stringset_t();
+            const LLSettingsBase::stringset_t skips = blending ? this->getSkipInterpolateKeys() : LLSettingsBase::stringset_t();
+            const LLSettingsBase::parammapping_t params = blending ? this->getParameterMap() : LLSettingsBase::parammapping_t();
             const LLSettingsBase::stringset_t &specials = this->getSpecialKeys();
 
             typename injections_t::iterator it;
@@ -468,7 +478,6 @@ namespace
             {
                 std::string key_name = (*it)->mKeyName;
 
-                LLSD value = settings[key_name];
                 LLSD target = (*it)->mValue;
 
                 if ((*it)->mFirstTime)
@@ -480,45 +489,43 @@ namespace
 
                 if (mix >= 1.0)
                 {
+                    // [S24] a finished fade out needs nothing: the map already holds the source's value
                     if ((*it)->mBlendIn)
                     {
                         mOverrideValues[key_name] = target;
                         mOverrideExps[key_name] = (*it)->mExperience;
                         settings[key_name] = target;
                     }
-                    else
-                    {
-                        settings.erase(key_name);
-                    }
                 }
                 else if (specials.find(key_name) != specials.end())
                 {
-                    updateSpecial(*it, mix);
+                    updateSpecial(*it, mix, settings);
                 }
                 else if (skips.find(key_name) == skips.end())
                 {
+                    // [S24] a key the source lacks starts from its default; indexing would insert an undefined one
+                    LLSD value = target;
+                    if (settings.has(key_name))
+                    {
+                        value = settings[key_name];
+                    }
+                    else
+                    {
+                        const auto param = params.find(key_name);
+                        if (param != params.end())
+                        {
+                            value = param->second.getDefaultValue();
+                        }
+                    }
                     if (!(*it)->mBlendIn)
                         mix = 1.0 - mix;
-                    (*it)->mLastValue = this->interpolateSDValue(key_name, value, target, this->getParameterMap(), mix, skips, slerps);
+                    (*it)->mLastValue = this->interpolateSDValue(key_name, value, target, params, mix, skips, slerps);
                     settings[key_name] = (*it)->mLastValue;
                 }
             }
 
-            size_t hash = this->getHash();
-
-            if (hash != mLastHash)
-            {
-                this->setDirtyFlag(true);
-                mLastHash = hash;
-            }
-
-            it = mInjections.begin();
-            it = std::find_if(mInjections.begin(), mInjections.end(), [](const typename Injection::ptr_t &a) { return a->mTimeRemaining > 0.0f; });
-
-            if (it != mInjections.begin())
-            {
-                mInjections.erase(mInjections.begin(), mInjections.end());
-            }
+            // [S24] only the finished ones: other keys and experiences are still blending
+            std::erase_if(mInjections, [](const typename Injection::ptr_t &a) { return !(a->mTimeRemaining > 0.0f); });
             this->setSettings(settings);
         }
 
@@ -530,13 +537,12 @@ namespace
     protected:
         struct Injection
         {
-            Injection(typename LLSettingsBase::Seconds transition, const std::string &keyname, LLSD value, bool blendin, LLUUID experince, S32 index = -1) :
+            Injection(typename LLSettingsBase::Seconds transition, const std::string &keyname, LLSD value, bool blendin, LLUUID experince) :
                 mTransition(transition),
                 mTimeRemaining(transition),
                 mKeyName(keyname),
                 mValue(value),
                 mExperience(experince),
-                mIndex(index),
                 mBlendIn(blendin),
                 mFirstTime(true)
             {}
@@ -547,7 +553,6 @@ namespace
             LLSD                                mValue;
             LLSD                                mLastValue;
             LLUUID                              mExperience;
-            S32                                 mIndex;
             bool                                mBlendIn;
             bool                                mFirstTime;
 
@@ -557,8 +562,6 @@ namespace
 
         virtual void updateSettings() override
         {
-            static LLFrameTimer timer;
-
             if (!this->mSource)
                 return;
 
@@ -573,25 +576,20 @@ namespace
                 this->mSource->updateSettings();
             }
 
-            typename LLSettingsBase::Seconds delta(timer.getElapsedTimeAndResetF32());
-
-
             SETTINGT::updateSettings();
 
             if (!mInjections.empty())
                 this->setDirtyFlag(true);
         }
 
-        LLSettingsBase::stringset_t getSpecialKeys() const;
+        const LLSettingsBase::stringset_t &getSpecialKeys() const;
         void                        resetSpecial();
-        void                        updateSpecial(const typename Injection::ptr_t &injection, typename LLSettingsBase::BlendFactor mix);
+        void                        updateSpecial(const typename Injection::ptr_t &injection, typename LLSettingsBase::BlendFactor mix, LLSD &settings);
 
     private:
         typedef std::map<std::string, LLUUID>   key_to_expid_t;
         typedef std::deque<typename Injection::ptr_t>    injections_t;
 
-        size_t                      mLastSourceHash;
-        size_t                      mLastHash;
         typename SETTINGT::ptr_t    mSource;
         injections_t                mInjections;
         LLSD                        mOverrideValues;
@@ -599,7 +597,7 @@ namespace
     };
 
     template<>
-    LLSettingsBase::stringset_t LLSettingsInjected<LLSettingsVOSky>::getSpecialKeys() const
+    const LLSettingsBase::stringset_t &LLSettingsInjected<LLSettingsVOSky>::getSpecialKeys() const
     {
         static LLSettingsBase::stringset_t specialSet;
 
@@ -617,7 +615,7 @@ namespace
     }
 
     template<>
-    LLSettingsBase::stringset_t LLSettingsInjected<LLSettingsVOWater>::getSpecialKeys() const
+    const LLSettingsBase::stringset_t &LLSettingsInjected<LLSettingsVOWater>::getSpecialKeys() const
     {
         static stringset_t specialSet;
 
@@ -650,7 +648,7 @@ namespace
     }
 
     template<>
-    void LLSettingsInjected<LLSettingsVOSky>::updateSpecial(const typename LLSettingsInjected<LLSettingsVOSky>::Injection::ptr_t &injection, typename LLSettingsBase::BlendFactor mix)
+    void LLSettingsInjected<LLSettingsVOSky>::updateSpecial(const typename LLSettingsInjected<LLSettingsVOSky>::Injection::ptr_t &injection, typename LLSettingsBase::BlendFactor mix, LLSD &settings)
     {
         bool is_texture = true;
         if (injection->mKeyName == SETTING_SUN_TEXTUREID)
@@ -683,8 +681,7 @@ namespace
             is_texture = false;
             if (!injection->mBlendIn)
                 mix = 1.0 - mix;
-            stringset_t dummy;
-            LLSD settings = this->cloneSettings();
+            // [S24] into the caller's map, which it applies afterwards
             F64 value = settings[injection->mKeyName].asReal();
             if (this->getCloudNoiseTextureId().isNull())
             {
@@ -696,7 +693,6 @@ namespace
             F64 result = lerp((F32)value, (F32)injection->mValue.asReal(), (F32)mix);
             injection->mLastValue = LLSD::Real(result);
             settings[injection->mKeyName] = injection->mLastValue;
-            this->setSettings(settings);
         }
 
         // Unfortunately I don't have a per texture blend factor.  We'll just pick the one that is furthest along.
@@ -707,7 +703,7 @@ namespace
     }
 
     template<>
-    void LLSettingsInjected<LLSettingsVOWater>::updateSpecial(const typename LLSettingsInjected<LLSettingsVOWater>::Injection::ptr_t &injection, typename LLSettingsBase::BlendFactor mix)
+    void LLSettingsInjected<LLSettingsVOWater>::updateSpecial(const typename LLSettingsInjected<LLSettingsVOWater>::Injection::ptr_t &injection, typename LLSettingsBase::BlendFactor mix, LLSD &settings)
     {
         if (injection->mKeyName == SETTING_NORMAL_MAP)
         {
@@ -753,7 +749,6 @@ namespace
 
         virtual void                        animate() override;
 
-        LLEnvironment::DayInstance::ptr_t   getBaseDayInstance() const  { return mBaseDayInstance; }
         void                                setBaseDayInstance(const LLEnvironment::DayInstance::ptr_t &baseday);
 
         S32                                 countExperiencesActive() const { return static_cast<S32>(mActiveExperiences.size()); }
@@ -823,7 +818,6 @@ const S32 LLEnvironment::NO_TRACK(-1);
 const S32 LLEnvironment::NO_VERSION(-3); // For viewer sided change, like ENV_LOCAL. -3 since -1 and -2 are taken by parcel initial server/viewer version
 const S32 LLEnvironment::VERSION_CLEANUP(-4); // for cleanups
 
-const F32 LLEnvironment::SUN_DELTA_YAW(F_PI);   // 180deg
 
 
 const U32 LLEnvironment::DayInstance::NO_ANIMATE_SKY(0x01);
@@ -864,6 +858,10 @@ LLEnvironment::LLEnvironment():
     mShowMoonBeacon(false)
 {
 }
+
+// +-------------------------------------------------------------------------+
+// | LIFETIME AND CURRENT SETTINGS                                           |
+// +-------------------------------------------------------------------------+
 
 void LLEnvironment::initSingleton()
 {
@@ -923,11 +921,6 @@ void LLEnvironment::cleanupSingleton()
 LLEnvironment::~LLEnvironment()
 {
     cleanupSingleton();
-}
-
-bool LLEnvironment::canEdit() const
-{
-    return true;
 }
 
 LLSettingsSky::ptr_t LLEnvironment::getCurrentSky() const
@@ -1012,6 +1005,10 @@ bool LLEnvironment::isInventoryEnabled() const
            !gAgent.getRegionCapability("UpdateSettingsTaskInventory").empty();
 }
 
+// +-------------------------------------------------------------------------+
+// | REGION, PARCEL AND SELECTION                                            |
+// +-------------------------------------------------------------------------+
+
 void LLEnvironment::onRegionChange()
 {
 //     if (gAgent.getRegionCapability("ExperienceQuery").empty())
@@ -1027,7 +1024,15 @@ void LLEnvironment::onRegionChange()
     }
     if (!cur_region->capabilitiesReceived())
     {
-        cur_region->setCapabilitiesReceivedCallback([](const LLUUID &region_id, LLViewerRegion* regionp) {  LLEnvironment::instance().requestRegion(); });
+        // [S24] only if still there; the parcel may have changed while waiting
+        cur_region->setCapabilitiesReceivedCallback([](const LLUUID &region_id, LLViewerRegion* regionp)
+            {
+                if (regionp == gAgent.getRegion())
+                {
+                    LLEnvironment::instance().requestRegion();
+                    LLEnvironment::instance().onParcelChange();
+                }
+            });
         return;
     }
     requestRegion();
@@ -1115,6 +1120,10 @@ LLEnvironment::DayInstance::ptr_t LLEnvironment::getEnvironmentInstance(LLEnviro
 }
 
 
+// +-------------------------------------------------------------------------+
+// | SETTING ENVIRONMENTS                                                    |
+// +-------------------------------------------------------------------------+
+
 void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, const LLSettingsDay::ptr_t &pday, LLSettingsDay::Seconds daylength, LLSettingsDay::Seconds dayoffset, S32 env_version)
 {
     if ((env < ENV_EDIT) || (env >= ENV_DEFAULT))
@@ -1128,19 +1137,13 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, const LLSe
     DayInstance::ptr_t environment = getEnvironmentInstance(env, true);
 
     environment->clear();
+    environment->setSkyTrack(mCurrentTrack); // [S24] before setDay, which animates
     environment->setDay(pday, daylength, dayoffset);
-    environment->setSkyTrack(mCurrentTrack);
-    environment->animate();
 
     if (!mSignalEnvChanged.empty())
     {
         mSignalEnvChanged(env, env_version);
     }
-}
-
-void LLEnvironment::setCurrentEnvironmentSelection(LLEnvironment::EnvSelection_t env)
-{
-    mCurrentEnvironment->setEnvironmentSelection(env);
 }
 
 void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, LLEnvironment::fixedEnvironment_t fixed, S32 env_version)
@@ -1165,39 +1168,41 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, LLEnvironm
     else if (!environment->getSky() && env == ENV_LOCAL)
     {   // [S24] only the water was chosen: the sky stays live rather than being frozen as it is now
         environment->setFlags(DayInstance::FOLLOW_SKY);
+        environment->setSkyTrack(mCurrentTrack); // [S24] a new layer would otherwise force the ground track
         DayInstance::ptr_t below = getInstanceBelow(env);
         if (below && below->getSky())
         {
-            reset_probes = environment->setSky(below->getSky());
+            environment->setSky(below->getSky()); // [S24] already on screen, no probe reset
         }
     }
     else if (!environment->getSky())
     {
-        if (mCurrentEnvironment->getEnvironmentSelection() != ENV_NONE)
+        if (mCurrentEnvironment->getEnvironmentSelection() != ENV_NONE && mCurrentEnvironment->getSky()) // [S24] may be empty
         {
             // Note: This looks suspicious. Shouldn't we assign whole day if mCurrentEnvironment has whole day?
             // and then add water/sky on top
             // This looks like it will result in sky using single keyframe instead of whole day if day is present
             // when setting static water without static sky
-            reset_probes = environment->setSky(mCurrentEnvironment->getSky());
+            environment->setSky(mCurrentEnvironment->getSky()); // [S24] already on screen, no probe reset
             environment->setFlags(DayInstance::NO_ANIMATE_SKY);
         }
         else
         {
             // Environment is not properly initialized yet, but we should have environment by this point
-            DayInstance::ptr_t substitute = getEnvironmentInstance(ENV_PARCEL, true);
+            // [S24] read only: asking for one to edit would clone or create the layer
+            DayInstance::ptr_t substitute = getEnvironmentInstance(ENV_PARCEL);
             if (!substitute || !substitute->getSky())
             {
-                substitute = getEnvironmentInstance(ENV_REGION, true);
+                substitute = getEnvironmentInstance(ENV_REGION);
             }
             if (!substitute || !substitute->getSky())
             {
-                substitute = getEnvironmentInstance(ENV_DEFAULT, true);
+                substitute = getEnvironmentInstance(ENV_DEFAULT);
             }
 
             if (substitute && substitute->getSky())
             {
-                reset_probes = environment->setSky(substitute->getSky());
+                environment->setSky(substitute->getSky()); // [S24] already on screen, no probe reset
                 environment->setFlags(DayInstance::NO_ANIMATE_SKY);
             }
             else
@@ -1225,7 +1230,7 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, LLEnvironm
     }
     else if (!environment->getWater())
     {
-        if (mCurrentEnvironment->getEnvironmentSelection() != ENV_NONE)
+        if (mCurrentEnvironment->getEnvironmentSelection() != ENV_NONE && mCurrentEnvironment->getWater()) // [S24] may be empty
         {
             // Note: This looks suspicious. Shouldn't we assign whole day if mCurrentEnvironment has whole day?
             // and then add water/sky on top
@@ -1237,14 +1242,14 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, LLEnvironm
         else
         {
             // Environment is not properly initialized yet, but we should have environment by this point
-            DayInstance::ptr_t substitute = getEnvironmentInstance(ENV_PARCEL, true);
+            DayInstance::ptr_t substitute = getEnvironmentInstance(ENV_PARCEL);
             if (!substitute || !substitute->getWater())
             {
-                substitute = getEnvironmentInstance(ENV_REGION, true);
+                substitute = getEnvironmentInstance(ENV_REGION);
             }
             if (!substitute || !substitute->getWater())
             {
-                substitute = getEnvironmentInstance(ENV_DEFAULT, true);
+                substitute = getEnvironmentInstance(ENV_DEFAULT);
             }
 
             if (substitute && substitute->getWater())
@@ -1272,13 +1277,14 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, LLEnvironm
 
 void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, const LLSettingsBase::ptr_t &settings, S32 env_version)
 {
-    DayInstance::ptr_t environment = getEnvironmentInstance(env);
-
-    if (env == ENV_DEFAULT)
+    // [S24] range checked before it is used as an index
+    if (env < ENV_EDIT || env >= ENV_DEFAULT)
     {
-        LL_WARNS("ENVIRONMENT") << "Attempt to set default environment. Not allowed." << LL_ENDL;
+        LL_WARNS("ENVIRONMENT") << "Attempt to set environment " << (S32)env << ". Not allowed." << LL_ENDL;
         return;
     }
+
+    DayInstance::ptr_t environment = getEnvironmentInstance(env);
 
     if (!settings)
     {
@@ -1295,23 +1301,18 @@ void LLEnvironment::setEnvironment(LLEnvironment::EnvSelection_t env, const LLSe
             daylength = environment->getDayLength();
             dayoffset = environment->getDayOffset();
         }
-        setEnvironment(env, std::static_pointer_cast<LLSettingsDay>(settings), daylength, dayoffset);
+        setEnvironment(env, std::static_pointer_cast<LLSettingsDay>(settings), daylength, dayoffset, env_version);
     }
     else if (settings->getSettingsType() == "sky")
     {
         fixedEnvironment_t fixedenv(std::static_pointer_cast<LLSettingsSky>(settings), LLSettingsWater::ptr_t());
-        setEnvironment(env, fixedenv);
+        setEnvironment(env, fixedenv, env_version);
     }
     else if (settings->getSettingsType() == "water")
     {
         fixedEnvironment_t fixedenv(LLSettingsSky::ptr_t(), std::static_pointer_cast<LLSettingsWater>(settings));
-        setEnvironment(env, fixedenv);
+        setEnvironment(env, fixedenv, env_version);
     }
-}
-
-void LLEnvironment::setEnvironment(EnvSelection_t env, const LLUUID &assetId, S32 env_version)
-{
-    setEnvironment(env, assetId, TRANSITION_DEFAULT, env_version);
 }
 
 void LLEnvironment::setEnvironment(EnvSelection_t env,
@@ -1348,7 +1349,7 @@ void LLEnvironment::onSetEnvAssetLoaded(EnvSelection_t env,
         return;
     }
 
-    setEnvironment(env, settings);
+    setEnvironment(env, settings, env_version);
     updateEnvironment(transition);
 }
 
@@ -1369,6 +1370,10 @@ void LLEnvironment::clearEnvironment(LLEnvironment::EnvSelection_t env)
         mSignalEnvChanged(env, VERSION_CLEANUP);
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | QUERIES                                                                 |
+// +-------------------------------------------------------------------------+
 
 void LLEnvironment::logEnvironment(EnvSelection_t env, const LLSettingsBase::ptr_t &settings, S32 env_version)
 {
@@ -1448,37 +1453,8 @@ LLSettingsDay::Seconds LLEnvironment::getEnvironmentDayOffset(EnvSelection_t env
 }
 
 
-LLEnvironment::fixedEnvironment_t LLEnvironment::getEnvironmentFixed(LLEnvironment::EnvSelection_t env, bool resolve)
+LLEnvironment::fixedEnvironment_t LLEnvironment::getEnvironmentFixed(LLEnvironment::EnvSelection_t env)
 {
-    if ((env == ENV_CURRENT) || resolve)
-    {
-        fixedEnvironment_t fixed;
-        for (S32 idx = ((resolve) ? env : mSelectedEnvironment); idx < ENV_END; ++idx)
-        {
-            if (fixed.first && fixed.second)
-                break;
-
-            if (idx == ENV_EDIT)
-                continue;   // skip the edit environment.
-
-            DayInstance::ptr_t environment = getEnvironmentInstance(static_cast<EnvSelection_t>(idx));
-            if (environment)
-            {
-                if (!fixed.first)
-                    fixed.first = environment->getSky();
-                if (!fixed.second)
-                    fixed.second = environment->getWater();
-            }
-        }
-
-        if (!fixed.first || !fixed.second)
-        {
-            LL_WARNS("ENVIRONMENT") << "Can not construct complete fixed environment.  Missing Sky and/or Water." << LL_ENDL;
-        }
-
-        return fixed;
-    }
-
     if ((env < ENV_EDIT) || (env > ENV_DEFAULT))
     {
         LL_WARNS("ENVIRONMENT") << "Attempt to retrieve invalid environment selection (" << env_selection_to_string(env) << ")." << LL_ENDL;
@@ -1541,6 +1517,13 @@ void LLEnvironment::updateEnvironment(LLSettingsBase::Seconds transition, bool f
     {
         if (transition != TRANSITION_INSTANT)
         {
+            // [S24] already fading to exactly this: restarting would jolt the fade and reset the probes
+            std::shared_ptr<DayTransition> running = std::dynamic_pointer_cast<DayTransition>(mCurrentEnvironment);
+            if (!forced && running && running->isHeadingTo(pinstance))
+            {
+                return;
+            }
+
             DayInstance::ptr_t trans = std::make_shared<DayTransition>(
                 mCurrentEnvironment->getSky(), mCurrentEnvironment->getWater(), pinstance, transition);
 
@@ -1550,12 +1533,18 @@ void LLEnvironment::updateEnvironment(LLSettingsBase::Seconds transition, bool f
         }
         else
         {
+            // [S24] the replaced fade would have done this when it finished
+            gPipeline.mSphereProbes.resume();
             mCurrentEnvironment = pinstance;
         }
 
         updateSettingsUniforms();
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | LIGHT DIRECTIONS                                                        |
+// +-------------------------------------------------------------------------+
 
 LLVector4 LLEnvironment::toCFR(const LLVector3 vec) const
 {
@@ -1599,23 +1588,9 @@ LLVector3 LLEnvironment::getMoonDirection() const
     return psky->getMoonDirection();
 }
 
-LLVector4 LLEnvironment::getLightDirectionCFR() const
-{
-    LLVector3 light_direction = getLightDirection();
-    LLVector4 light_direction_cfr = toCFR(light_direction);
-    return light_direction_cfr;
-}
-
 LLVector4 LLEnvironment::getSunDirectionCFR() const
 {
     LLVector3 light_direction = getSunDirection();
-    LLVector4 light_direction_cfr = toCFR(light_direction);
-    return light_direction_cfr;
-}
-
-LLVector4 LLEnvironment::getMoonDirectionCFR() const
-{
-    LLVector3 light_direction = getMoonDirection();
     LLVector4 light_direction_cfr = toCFR(light_direction);
     return light_direction_cfr;
 }
@@ -1640,27 +1615,14 @@ LLVector4 LLEnvironment::getClampedSunNorm() const
     return toLightNorm(light_direction);
 }
 
-LLVector4 LLEnvironment::getClampedMoonNorm() const
-{
-    LLVector3 light_direction = getMoonDirection();
-    if (light_direction.mV[2] < -0.1f)
-    {
-        light_direction.mV[2] = -0.1f;
-    }
-    return toLightNorm(light_direction);
-}
-
-LLVector4 LLEnvironment::getRotatedLightNorm() const
-{
-    LLVector3 light_direction = getLightDirection();
-    light_direction *= LLQuaternion(-mLastCamYaw, LLVector3(0.f, 1.f, 0.f));
-    return toLightNorm(light_direction);
-}
-
 extern bool gCubeSnapshot;
 
+// +-------------------------------------------------------------------------+
+// | PER FRAME UPDATE                                                        |
+// +-------------------------------------------------------------------------+
+
 //-------------------------------------------------------------------------
-void LLEnvironment::update(const LLViewerCamera * cam)
+void LLEnvironment::update()
 {
     LL_RECORD_BLOCK_TIME(FTM_ENVIRONMENT_UPDATE);
     //F32Seconds now(LLDate::now().secondsSinceEpoch());
@@ -1679,35 +1641,12 @@ void LLEnvironment::update(const LLViewerCamera * cam)
         // update clouds, sun, and general
         updateCloudScroll();
 
-        // cache this for use in rotating the rotated light vec for shader param updates later...
-        mLastCamYaw = cam->getYaw() + SUN_DELTA_YAW;
     }
 
-    // S24: RenderTonemapEverywhere - legacy skies (Linden default and anything predating the EEP
-    // reflection_probe_ambiance field) force tonemap mix/exposure/HDR offset off via
-    // LLSettingsSky::canAutoAdjust() - and the end user has no way to edit that value themselves:
-    // Linden's own sky is a no-modify library asset, and the sky editor UI doesn't even offer the
-    // field until canAutoAdjust() is already false (a chicken-and-egg lock). Since the ONLY real
-    // unlock mechanism is giving the sky a genuine reflection_probe_ambiance value (confirmed live -
-    // manually adding one to an editable copy made tonemap/exposure work correctly), do that
-    // programmatically: a tiny nonzero value flips canAutoAdjust() off (unlocking every gated
-    // getter uniformly - tonemap, exposure, water, sharpen-shader selection, probes) without
-    // meaningfully changing ambient/reflection look the way the engine's own much larger
-    // DEFAULT_AUTO_ADJUST_PROBE_AMBIANCE (1.0) would. setReflectionProbeAmbiance() only marks the
-    // lightweight in-memory LLSD-regeneration flag (setLLSDDirty()), not a real edit - nothing
-    // persists, nothing gets saved back to the asset. Applied to the current, already-blended sky
-    // instance every frame (cheap - plain field writes, no disk/network), so it tracks day-cycle
-    // transitions between legacy and real-HDR skies correctly.
+    // [S24] read by the sky's own getters, so it applies to every sky at once and turning it off
+    // restores them; nothing is written into the sky
     static LLCachedControl<bool> tonemap_everywhere(gSavedSettings, "RenderTonemapEverywhere", true);
-    if (tonemap_everywhere())
-    {
-        LLSettingsSky::ptr_t psky = getCurrentSky();
-        if (psky && psky->canAutoAdjust())
-        {
-            static const F32 TONEMAP_EVERYWHERE_PROBE_AMBIANCE = 0.01f;
-            psky->setReflectionProbeAmbiance(TONEMAP_EVERYWHERE_PROBE_AMBIANCE);
-        }
-    }
+    LLSettingsSky::sTonemapEverywhere = tonemap_everywhere;
 
     updateSettingsUniforms();
 
@@ -1741,12 +1680,13 @@ void LLEnvironment::updateCloudScroll()
         LLVector2 rate = mCurrentEnvironment->getSky()->getCloudScrollRate();
         if (rate.isExactlyZero())
         {
-            mCloudScrollDelta.setZero();
+            mCloudScrollDelta[0] = mCloudScrollDelta[1] = 0.0;
         }
         else
         {
-            LLVector2 cloud_delta = static_cast<F32>(delta_t) * (mCurrentEnvironment->getSky()->getCloudScrollRate()) / 100.0;
-            mCloudScrollDelta += cloud_delta;
+            // [S24] F64: in F32 the motion coarsens over a long session
+            mCloudScrollDelta[0] += delta_t * rate.mV[0] / 100.0;
+            mCloudScrollDelta[1] += delta_t * rate.mV[1] / 100.0;
         }
     }
 
@@ -1810,9 +1750,13 @@ void LLEnvironment::updateSettingsUniforms()
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | SIMULATOR REQUESTS                                                      |
+// +-------------------------------------------------------------------------+
+
 void LLEnvironment::recordEnvironment(S32 parcel_id, LLEnvironment::EnvironmentInfo::ptr_t envinfo, LLSettingsBase::Seconds transition)
 {
-    if (!gAgent.getRegion())
+    if (!gAgent.getRegion() || !envinfo) // [S24] no info: the request failed
     {
         return;
     }
@@ -1829,22 +1773,20 @@ void LLEnvironment::recordEnvironment(S32 parcel_id, LLEnvironment::EnvironmentI
         if (!envinfo->mDayCycle)
         {
             clearEnvironment(ENV_PARCEL);
-            setEnvironment(ENV_REGION, LLSettingsDay::GetDefaultAssetId(), TRANSITION_DEFAULT, envinfo->mEnvVersion);
-            updateEnvironment();
+            setEnvironment(ENV_REGION, LLSettingsDay::GetDefaultAssetId(), transition, envinfo->mEnvVersion);
         }
         else if (envinfo->mDayCycle->isTrackEmpty(LLSettingsDay::TRACK_WATER)
                  || envinfo->mDayCycle->isTrackEmpty(LLSettingsDay::TRACK_GROUND_LEVEL))
         {
             LL_WARNS("ENVIRONMENT") << "Invalid day cycle for region" << LL_ENDL;
             clearEnvironment(ENV_PARCEL);
-            setEnvironment(ENV_REGION, LLSettingsDay::GetDefaultAssetId(), TRANSITION_DEFAULT, envinfo->mEnvVersion);
-            updateEnvironment();
+            setEnvironment(ENV_REGION, LLSettingsDay::GetDefaultAssetId(), transition, envinfo->mEnvVersion);
         }
         else
         {
             mTrackAltitudes = envinfo->mAltitudes;
             // update track selection based on new altitudes
-            mCurrentTrack = calculateSkyTrackForAltitude(gAgent.getPositionAgent().mV[VZ]);
+            setCurrentTrack(calculateSkyTrackForAltitude(gAgent.getPositionAgent().mV[VZ]));
 
             setEnvironment(ENV_REGION, envinfo->mDayCycle, envinfo->mDayLength, envinfo->mDayOffset, envinfo->mEnvVersion);
         }
@@ -1881,27 +1823,6 @@ void LLEnvironment::recordEnvironment(S32 parcel_id, LLEnvironment::EnvironmentI
     updateEnvironment(transition);
 }
 
-void LLEnvironment::adjustRegionOffset(F32 adjust)
-{
-    if (isExtendedEnvironmentEnabled())
-    {
-        LL_WARNS("ENVIRONMENT") << "Attempt to adjust region offset on EEP region.  Legacy regions only." << LL_ENDL;
-    }
-
-    if (mEnvironments[ENV_REGION])
-    {
-        F32 day_length = (F32)mEnvironments[ENV_REGION]->getDayLength();
-        F32 day_offset = (F32)mEnvironments[ENV_REGION]->getDayOffset();
-
-        F32 day_adjustment = adjust * day_length;
-
-        day_offset += day_adjustment;
-        if (day_offset < 0.0f)
-            day_offset = day_length + day_offset;
-        mEnvironments[ENV_REGION]->setDayOffset(LLSettingsBase::Seconds(day_offset));
-    }
-}
-
 //=========================================================================
 void LLEnvironment::requestRegion(environment_apply_fn cb)
 {
@@ -1935,13 +1856,22 @@ void LLEnvironment::updateRegion(const LLSettingsWater::ptr_t &pwater, S32 day_l
     updateParcel(INVALID_PARCEL_ID, pwater, day_length, day_offset, altitudes, cb);
 }
 
-void LLEnvironment::resetRegion(environment_apply_fn cb)
-{
-    resetParcel(INVALID_PARCEL_ID, cb);
-}
-
 void LLEnvironment::requestParcel(S32 parcel_id, environment_apply_fn cb)
 {
+    // [S24] until capabilities arrive the region cannot be told from a legacy one, so wait for them
+    LLViewerRegion* region = gAgent.getRegion();
+    if (region && !region->capabilitiesReceived() && !region->capabilitiesError())
+    {
+        region->setCapabilitiesReceivedCallback([parcel_id, cb](const LLUUID &region_id, LLViewerRegion* regionp)
+            {
+                if (regionp == gAgent.getRegion())
+                {
+                    LLEnvironment::instance().requestParcel(parcel_id, cb);
+                }
+            });
+        return;
+    }
+
     if (!isExtendedEnvironmentEnabled())
     {   /*TODO: When EEP is live on the entire grid, this can go away. */
         if (parcel_id == INVALID_PARCEL_ID)
@@ -1957,10 +1887,6 @@ void LLEnvironment::requestParcel(S32 parcel_id, environment_apply_fn cb)
             }
 
             LLEnvironmentRequest::initiate(cb);
-        }
-        else if (cb)
-        {
-            cb(parcel_id, EnvironmentInfo::ptr_t());
         }
 
         return;
@@ -1983,46 +1909,58 @@ void LLEnvironment::updateParcel(S32 parcel_id, const LLUUID &asset_id, std::str
         [this, parcel_id, track_num, updates, cb]() { coroUpdateEnvironment(parcel_id, track_num, updates, cb); });
 }
 
-void LLEnvironment::onUpdateParcelAssetLoaded(LLUUID asset_id, LLSettingsBase::ptr_t settings, S32 status, S32 parcel_id, S32 day_length, S32 day_offset, LLEnvironment::altitudes_vect_t altitudes)
+namespace
 {
-    if (status)
+    // [S24] the day is built from the parcel stood on; for any other it would overwrite that one's other tracks
+    bool isAgentParcelOrRegion(S32 parcel_id)
     {
-        LL_WARNS("ENVIRONMENT") << "Unable to get settings asset with id " << asset_id << "!" << LL_ENDL;
-        LLNotificationsUtil::add("FailedToLoadSettingsApply");
-        return;
+        if (parcel_id == INVALID_PARCEL_ID)
+        {
+            return true;
+        }
+        const LLParcel* parcel = LLViewerParcelMgr::instance().getAgentParcel();
+        if (parcel && parcel->getLocalID() == parcel_id)
+        {
+            return true;
+        }
+        LL_WARNS("ENVIRONMENT") << "Not on parcel " << parcel_id << ", sky or water not applied" << LL_ENDL;
+        LLNotificationsUtil::add("WLParcelApplyFail");
+        return false;
     }
-
-    LLSettingsDay::ptr_t pday;
-
-    if (settings->getSettingsType() == "daycycle")
-    {
-        pday = std::static_pointer_cast<LLSettingsDay>(settings);
-    }
-    else
-    {
-        pday = createDayCycleFromEnvironment( (parcel_id == INVALID_PARCEL_ID) ? ENV_REGION : ENV_PARCEL, settings);
-    }
-
-    if (!pday)
-    {
-        LL_WARNS("ENVIRONMENT") << "Unable to construct day around " << asset_id << "!" << LL_ENDL;
-        LLNotificationsUtil::add("FailedToBuildSettingsDay");
-        return;
-    }
-
-    updateParcel(parcel_id, pday, day_length, day_offset, altitudes);
 }
 
 void LLEnvironment::updateParcel(S32 parcel_id, const LLSettingsSky::ptr_t &psky, S32 day_length, S32 day_offset, LLEnvironment::altitudes_vect_t altitudes, environment_apply_fn cb)
 {
+    if (!isAgentParcelOrRegion(parcel_id))
+    {
+        return;
+    }
     LLSettingsDay::ptr_t pday = createDayCycleFromEnvironment((parcel_id == INVALID_PARCEL_ID) ? ENV_REGION : ENV_PARCEL, psky);
+    if (!pday)
+    {
+        // [S24] no parcel or region day loaded yet
+        LL_WARNS("ENVIRONMENT") << "No day to apply the setting to" << LL_ENDL;
+        LLNotificationsUtil::add("FailedToBuildSettingsDay");
+        return;
+    }
     pday->setFlag(psky->getFlags());
     updateParcel(parcel_id, pday, day_length, day_offset, altitudes, cb);
 }
 
 void LLEnvironment::updateParcel(S32 parcel_id, const LLSettingsWater::ptr_t &pwater, S32 day_length, S32 day_offset, LLEnvironment::altitudes_vect_t altitudes, environment_apply_fn cb)
 {
+    if (!isAgentParcelOrRegion(parcel_id))
+    {
+        return;
+    }
     LLSettingsDay::ptr_t pday = createDayCycleFromEnvironment((parcel_id == INVALID_PARCEL_ID) ? ENV_REGION : ENV_PARCEL, pwater);
+    if (!pday)
+    {
+        // [S24] no parcel or region day loaded yet
+        LL_WARNS("ENVIRONMENT") << "No day to apply the setting to" << LL_ENDL;
+        LLNotificationsUtil::add("FailedToBuildSettingsDay");
+        return;
+    }
     pday->setFlag(pwater->getFlags());
     updateParcel(parcel_id, pday, day_length, day_offset, altitudes, cb);
 }
@@ -2043,14 +1981,14 @@ void LLEnvironment::updateParcel(S32 parcel_id, const LLSettingsDay::ptr_t &pday
 void LLEnvironment::resetParcel(S32 parcel_id, environment_apply_fn cb)
 {
     LLCoros::instance().launch("LLEnvironment::coroResetEnvironment",
-        [this, parcel_id, cb]() { coroResetEnvironment(parcel_id, NO_TRACK, cb); });
+        [this, parcel_id, cb]() { coroResetEnvironment(parcel_id, cb); });
 }
 
 void LLEnvironment::coroRequestEnvironment(S32 parcel_id, LLEnvironment::environment_apply_fn apply)
 {
     LLCore::HttpRequest::policy_t httpPolicy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
     LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t
-        httpAdapter = std::make_shared<LLCoreHttpUtil::HttpCoroutineAdapter>("ResetEnvironment", httpPolicy);
+        httpAdapter = std::make_shared<LLCoreHttpUtil::HttpCoroutineAdapter>("RequestEnvironment", httpPolicy);
     LLCore::HttpRequest::ptr_t httpRequest = std::make_shared<LLCore::HttpRequest>();
 
     std::string url = gAgent.getRegionCapability("ExtEnvironment");
@@ -2075,6 +2013,11 @@ void LLEnvironment::coroRequestEnvironment(S32 parcel_id, LLEnvironment::environ
     if (!status)
     {
         LL_WARNS("ENVIRONMENT") << "Couldn't retrieve environment settings for " << ((parcel_id == INVALID_PARCEL_ID) ? ("region!") : ("parcel!")) << LL_ENDL;
+        // [S24] still answer, or the panel waiting for this stays disabled
+        if (apply && !LLApp::isExiting() && !gDisconnected)
+        {
+            LLAppViewer::instance()->postToMainCoro([=]() { apply(parcel_id, EnvironmentInfo::ptr_t()); });
+        }
     }
     else if (LLApp::isExiting() || gDisconnected)
     {
@@ -2098,12 +2041,16 @@ void LLEnvironment::coroUpdateEnvironment(S32 parcel_id, S32 track_no, UpdateInf
 {
     LLCore::HttpRequest::policy_t httpPolicy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
     LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t
-        httpAdapter = std::make_shared<LLCoreHttpUtil::HttpCoroutineAdapter>("ResetEnvironment", httpPolicy);
+        httpAdapter = std::make_shared<LLCoreHttpUtil::HttpCoroutineAdapter>("UpdateEnvironment", httpPolicy);
     LLCore::HttpRequest::ptr_t httpRequest = std::make_shared<LLCore::HttpRequest>();
 
     std::string url = gAgent.getRegionCapability("ExtEnvironment");
     if (url.empty())
+    {   // [S24] say so rather than silently doing nothing
+        LL_WARNS("ENVIRONMENT") << "No environment capability in this region" << LL_ENDL;
+        LLNotificationsUtil::add("NoEnvironmentSettings");
         return;
+    }
 
     LLSD body(LLSD::emptyMap());
     body[KEY_ENVIRONMENT] = LLSD::emptyMap();
@@ -2210,7 +2157,7 @@ void LLEnvironment::coroUpdateEnvironment(S32 parcel_id, S32 track_no, UpdateInf
     }
 }
 
-void LLEnvironment::coroResetEnvironment(S32 parcel_id, S32 track_no, environment_apply_fn apply)
+void LLEnvironment::coroResetEnvironment(S32 parcel_id, environment_apply_fn apply)
 {
     LLCore::HttpRequest::policy_t httpPolicy(LLCore::HttpRequest::DEFAULT_POLICY_ID);
     LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t
@@ -2219,25 +2166,15 @@ void LLEnvironment::coroResetEnvironment(S32 parcel_id, S32 track_no, environmen
 
     std::string url = gAgent.getRegionCapability("ExtEnvironment");
     if (url.empty())
+    {   // [S24] say so rather than silently doing nothing
+        LL_WARNS("ENVIRONMENT") << "No environment capability in this region" << LL_ENDL;
+        LLNotificationsUtil::add("NoEnvironmentSettings");
         return;
+    }
 
-    if ((parcel_id != INVALID_PARCEL_ID) || (track_no != NO_TRACK))
+    if (parcel_id != INVALID_PARCEL_ID)
     {
-        std::stringstream query;
-        query << "?";
-
-        if (parcel_id != INVALID_PARCEL_ID)
-        {
-            query << "parcelid=" << parcel_id;
-
-            if (track_no != NO_TRACK)
-                query << "&";
-        }
-        if (track_no != NO_TRACK)
-        {
-            query << "trackno=" << track_no;
-        }
-        url += query.str();
+        url += "?parcelid=" + std::to_string(parcel_id);
     }
 
     LLSD result = httpAdapter->deleteAndSuspend(httpRequest, url);
@@ -2284,7 +2221,6 @@ LLEnvironment::EnvironmentInfo::EnvironmentInfo():
     mRegionId(),
     mDayLength(0),
     mDayOffset(0),
-    mDayHash(0),
     mDayCycle(),
     mAltitudes({ { 0.0, 0.0, 0.0, 0.0 } }),
     mIsDefault(false),
@@ -2302,7 +2238,6 @@ LLEnvironment::EnvironmentInfo::ptr_t LLEnvironment::EnvironmentInfo::extract(LL
     pinfo->mIsDefault = environment.has(KEY_ISDEFAULT) ? environment[KEY_ISDEFAULT].asBoolean() : true;
     pinfo->mParcelId = environment.has(KEY_PARCELID) ? environment[KEY_PARCELID].asInteger() : INVALID_PARCEL_ID;
     pinfo->mRegionId = environment.has(KEY_REGIONID) ? environment[KEY_REGIONID].asUUID() : LLUUID::null;
-    pinfo->mIsLegacy = false;
 
     if (environment.has(KEY_TRACKALTS))
     {
@@ -2318,17 +2253,11 @@ LLEnvironment::EnvironmentInfo::ptr_t LLEnvironment::EnvironmentInfo::extract(LL
         pinfo->mDayCycle = LLSettingsVODay::buildFromEnvironmentMessage(environment[KEY_DAYCYCLE]);
         pinfo->mDayLength = LLSettingsDay::Seconds(environment.has(KEY_DAYLENGTH) ? environment[KEY_DAYLENGTH].asInteger() : -1);
         pinfo->mDayOffset = LLSettingsDay::Seconds(environment.has(KEY_DAYOFFSET) ? environment[KEY_DAYOFFSET].asInteger() : -1);
-        pinfo->mDayHash = environment.has(KEY_DAYHASH) ? environment[KEY_DAYHASH].asInteger() : 0;
     }
     else
     {
         pinfo->mDayLength = LLEnvironment::instance().getEnvironmentDayLength(ENV_REGION);
         pinfo->mDayOffset = LLEnvironment::instance().getEnvironmentDayOffset(ENV_REGION);
-    }
-
-    if (environment.has(KEY_DAYASSET))
-    {
-        pinfo->mAssetId = environment[KEY_DAYASSET].asUUID();
     }
 
     if (environment.has(KEY_DAYNAMES))
@@ -2344,11 +2273,6 @@ LLEnvironment::EnvironmentInfo::ptr_t LLEnvironment::EnvironmentInfo::extract(LL
         }
         else if (daynames.isString())
         {
-            for (std::string &name: pinfo->mNameList)
-            {
-                name.clear();
-            }
-
             pinfo->mDayCycleName = daynames.asString();
         }
     }
@@ -2391,16 +2315,18 @@ LLEnvironment::EnvironmentInfo::ptr_t LLEnvironment::EnvironmentInfo::extractLeg
     pinfo->mDayLength = LLSettingsDay::DEFAULT_DAYLENGTH;
     pinfo->mDayOffset = LLSettingsDay::DEFAULT_DAYOFFSET;
     pinfo->mDayCycle = LLSettingsVODay::buildFromLegacyMessage(pinfo->mRegionId, legacy[1], legacy[2], legacy[3]);
-    if (pinfo->mDayCycle)
-        pinfo->mDayHash = pinfo->mDayCycle->getHash();
 
-    pinfo->mAltitudes[0] = 0;
-    pinfo->mAltitudes[2] = 10001;
-    pinfo->mAltitudes[3] = 10002;
-    pinfo->mAltitudes[4] = 10003;
+    // [S24] four slots, 0 to 3
+    pinfo->mAltitudes[1] = 10001;
+    pinfo->mAltitudes[2] = 10002;
+    pinfo->mAltitudes[3] = 10003;
 
     return pinfo;
 }
+
+// +-------------------------------------------------------------------------+
+// | LEGACY CONVERSION                                                       |
+// +-------------------------------------------------------------------------+
 
 //=========================================================================
 LLSettingsWater::ptr_t LLEnvironment::createWaterFromLegacyPreset(const std::string filename, LLSD &messages)
@@ -2488,22 +2414,32 @@ LLSettingsDay::ptr_t LLEnvironment::createDayCycleFromEnvironment(EnvSelection_t
     return day;
 }
 
+// +-------------------------------------------------------------------------+
+// | ALTITUDE AND EXPERIENCE ENVIRONMENTS                                    |
+// +-------------------------------------------------------------------------+
+
 void LLEnvironment::onAgentPositionHasChanged(const LLVector3 &localpos)
 {
     S32 trackno = calculateSkyTrackForAltitude(localpos.mV[VZ]);
     if (trackno == mCurrentTrack)
         return;
 
-    mCurrentTrack = trackno;
-
     LLViewerRegion* cur_region = gAgent.getRegion();
     if (!cur_region || !cur_region->capabilitiesReceived())
     {
         // Environment not ready, environment will be updated later, don't cause 'blend' yet.
         // But keep mCurrentTrack updated in case we won't get new altitudes for some reason
+        mCurrentTrack = trackno;
         return;
     }
 
+    setCurrentTrack(trackno);
+}
+
+// [S24] every layer follows, or one left on the old track keeps showing that altitude's sky
+void LLEnvironment::setCurrentTrack(S32 trackno)
+{
+    mCurrentTrack = trackno;
     for (S32 env = ENV_LOCAL; env < ENV_DEFAULT; ++env)
     {
         if (mEnvironments[env])
@@ -2532,7 +2468,7 @@ void LLEnvironment::handleEnvironmentPush(LLSD &message)
     std::string action = message[KEY_ACTION].asString();
     LLUUID experience_id = message[KEY_EXPERIENCEID].asUUID();
     LLSD action_data = message[KEY_ACTIONDATA];
-    F32 transition_time = (F32)action_data[KEY_TRANSITIONTIME].asReal();
+    const LLSettingsBase::Seconds transition_time(action_data[KEY_TRANSITIONTIME].asReal());
 
     //TODO: Check here that the viewer thinks the experience is still valid.
 
@@ -2555,26 +2491,26 @@ void LLEnvironment::handleEnvironmentPush(LLSD &message)
     }
 }
 
-void LLEnvironment::handleEnvironmentPushClear(LLUUID experience_id, LLSD &message, F32 transition)
+void LLEnvironment::handleEnvironmentPushClear(LLUUID experience_id, LLSD &message, LLSettingsBase::Seconds transition)
 {
-    clearExperienceEnvironment(experience_id, LLSettingsBase::Seconds(transition));
+    clearExperienceEnvironment(experience_id, transition);
 }
 
-void LLEnvironment::handleEnvironmentPushFull(LLUUID experience_id, LLSD &message, F32 transition)
+void LLEnvironment::handleEnvironmentPushFull(LLUUID experience_id, LLSD &message, LLSettingsBase::Seconds transition)
 {
     LLUUID asset_id(message[KEY_ASSETID].asUUID());
 
-    setExperienceEnvironment(experience_id, asset_id, (F32)LLSettingsBase::Seconds(transition));
+    setExperienceEnvironment(experience_id, asset_id, transition);
 }
 
-void LLEnvironment::handleEnvironmentPushPartial(LLUUID experience_id, LLSD &message, F32 transition)
+void LLEnvironment::handleEnvironmentPushPartial(LLUUID experience_id, LLSD &message, LLSettingsBase::Seconds transition)
 {
     LLSD settings(message["settings"]);
 
     if (settings.isUndefined())
         return;
 
-    setExperienceEnvironment(experience_id, settings, (F32)LLSettingsBase::Seconds(transition));
+    setExperienceEnvironment(experience_id, settings, transition);
 }
 
 void LLEnvironment::clearExperienceEnvironment(LLUUID experience_id, LLSettingsBase::Seconds transition_time)
@@ -2846,12 +2782,6 @@ void LLEnvironment::DayInstance::setSkyTrack(S32 trackno)
     }
 }
 
-void LLEnvironment::DayInstance::setBlenders(const LLSettingsBlender::ptr_t &skyblend, const LLSettingsBlender::ptr_t &waterblend)
-{
-    mBlenderSky = skyblend;
-    mBlenderWater = waterblend;
-}
-
 LLSettingsBase::TrackPosition LLEnvironment::DayInstance::getProgress() const
 {
     LLSettingsBase::Seconds now(LLDate::now().secondsSinceEpoch());
@@ -2863,17 +2793,8 @@ LLSettingsBase::TrackPosition LLEnvironment::DayInstance::getProgress() const
     return convert_time_to_position(now, mDayLength);
 }
 
-LLSettingsBase::TrackPosition LLEnvironment::DayInstance::secondsToKeyframe(LLSettingsDay::Seconds seconds)
-{
-    return convert_time_to_position(seconds, mDayLength);
-}
-
 void LLEnvironment::DayInstance::animate()
 {
-    LLSettingsBase::Seconds now(LLDate::now().secondsSinceEpoch());
-
-    now += mDayOffset;
-
     if (!mDayCycle)
         return;
 
@@ -2883,14 +2804,15 @@ void LLEnvironment::DayInstance::animate()
 
         if (wtrack.empty())
         {
-            mWater.reset();
+            // [S24] never null: the transition and the setters dereference it
+            mWater = LLSettingsVOWater::buildDefaultWater();
             mBlenderWater.reset();
         }
         else
         {
             mWater = LLSettingsVOWater::buildDefaultWater();
             mBlenderWater = std::make_shared<LLTrackBlenderLoopingTime>(mWater, mDayCycle, 0,
-                mDayLength, mDayOffset, DEFAULT_UPDATE_THRESHOLD);
+                mDayLength, mDayOffset);
         }
     }
 
@@ -2901,18 +2823,22 @@ void LLEnvironment::DayInstance::animate()
 
         if (track.empty())
         {
-            mSky.reset();
+            mSky = LLSettingsVOSky::buildDefaultSky();
             mBlenderSky.reset();
         }
         else
         {
             mSky = LLSettingsVOSky::buildDefaultSky();
             mBlenderSky = std::make_shared<LLTrackBlenderLoopingTime>(mSky, mDayCycle, 1,
-                mDayLength, mDayOffset, DEFAULT_UPDATE_THRESHOLD);
+                mDayLength, mDayOffset);
             mBlenderSky->switchTrack(mSkyTrack, 0.0);
         }
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | TRANSITIONS                                                             |
+// +-------------------------------------------------------------------------+
 
 //-------------------------------------------------------------------------
 LLEnvironment::DayTransition::DayTransition(const LLSettingsSky::ptr_t &skystart,
@@ -2938,6 +2864,8 @@ bool LLEnvironment::DayTransition::applyTimeDelta(const LLSettingsBase::Seconds&
 void LLEnvironment::DayTransition::animate()
 {
     mNextInstance->animate();
+    mEndSky = mNextInstance->getSky();
+    mEndWater = mNextInstance->getWater();
 
     mWater = mStartWater->buildClone();
     mBlenderWater = std::make_shared<LLSettingsBlenderTimeDelta>(mWater, mStartWater, mNextInstance->getWater(), mTransitionTime);
@@ -2972,10 +2900,20 @@ void LLEnvironment::DayTransition::animate()
     });
 }
 
+// +-------------------------------------------------------------------------+
+// | LOCAL PERSISTENCE                                                       |
+// +-------------------------------------------------------------------------+
+
+namespace
+{
+    bool sLocalEnvLoadTried = false; // [S24] set once the saved environment has had its chance to load
+}
+
 void LLEnvironment::saveToSettings()
 {
     std::string user_dir = gDirUtilp->getLindenUserDir();
-    if (user_dir.empty())
+    // [S24] the user directory is set before login completes; quitting then must not delete the file
+    if (user_dir.empty() || !sLocalEnvLoadTried)
     {
         // not logged in
         return;
@@ -2994,8 +2932,8 @@ void LLEnvironment::saveToSettings()
             LLSettingsDay::ptr_t day = environment->getDayCycle();
             if (day)
             {
-                // [S24] the values, so that edits survive
-                env_data["day_llsd"] = day->getSettings();
+                // [S24] the values, so that edits survive; a clone also carries the permission flags
+                env_data["day_llsd"] = day->cloneSettings();
                 env_data["day_length"] = LLSD::Integer(environment->getDayLength());
                 env_data["day_offset"] = LLSD::Integer(environment->getDayOffset());
                 has_data = true;
@@ -3017,15 +2955,18 @@ void LLEnvironment::saveToSettings()
             }
 
             std::string user_filepath = user_dir + gDirUtilp->getDirDelimiter() + LOCAL_ENV_STORAGE_FILE;
-            llofstream out(user_filepath.c_str(), std::ios_base::out | std::ios_base::binary);
+            // [S24] written aside and moved into place, so a failed write leaves the previous file
+            const std::string temp_filepath = user_filepath + ".tmp";
+            llofstream out(temp_filepath.c_str(), std::ios_base::out | std::ios_base::binary);
             if (out.good())
             {
                 LLSDSerialize::toBinary(env_data, out);
-                out.close();
             }
-            else
+            out.close();
+            if (out.fail() || LLFile::rename(temp_filepath, user_filepath) != 0)
             {
-                LL_WARNS("ENVIRONMENT") << "Unable to open " << user_filepath << " for output." << LL_ENDL;
+                LL_WARNS("ENVIRONMENT") << "Unable to write " << user_filepath << LL_ENDL;
+                LLFile::remove(temp_filepath, ENOENT);
             }
         }
     }
@@ -3069,6 +3010,8 @@ void LLEnvironment::loadSkyWaterFromSettings(const LLSD &env_data, bool &valid, 
 
 bool LLEnvironment::loadFromSettings()
 {
+    sLocalEnvLoadTried = !gDirUtilp->getLindenUserDir().empty();
+
     if (!gSavedSettings.getBOOL("EnvironmentPersistAcrossLogin"))
     {
         return false;
@@ -3190,17 +3133,11 @@ LLTrackBlenderLoopingManual::LLTrackBlenderLoopingManual(const LLSettingsBase::p
         mTrackNo(trackno),
         mPosition(0.0)
 {
-    LLSettingsDay::TrackBound_t initial = getBoundingEntries(mPosition);
-
-    if (initial.first != mEndMarker)
-    {   // No frames in track
-        mInitial = (*initial.first).second;
-        mFinal = (*initial.second).second;
-
-        LLSD initSettings = mInitial->getSettings();
-        mTarget->replaceSettings(initSettings);
-    }
 }
+
+// +-------------------------------------------------------------------------+
+// | TRACK BLENDER                                                           |
+// +-------------------------------------------------------------------------+
 
 LLSettingsBase::BlendFactor LLTrackBlenderLoopingManual::setPosition(const LLSettingsBase::TrackPosition& position)
 {
@@ -3229,15 +3166,6 @@ LLSettingsBase::BlendFactor LLTrackBlenderLoopingManual::setPosition(const LLSet
 
     F64 blendf = spanPos / spanLength;
     return LLSettingsBlender::setBlendFactor(blendf);
-}
-
-void LLTrackBlenderLoopingManual::switchTrack(S32 trackno, const LLSettingsBase::TrackPosition& position)
-{
-    mTrackNo = trackno;
-
-    LLSettingsBase::TrackPosition useposition = (position < 0.0) ? (LLSettingsBase::TrackPosition)mPosition : position;
-
-    setPosition(useposition);
 }
 
 LLSettingsDay::TrackBound_t LLTrackBlenderLoopingManual::getBoundingEntries(F64 position)
@@ -3385,28 +3313,26 @@ namespace
 
     void DayInjection::clearInjections(LLUUID experience_id, LLSettingsBase::Seconds transition_time)
     {
-        if ((experience_id.isNull() && !mDayExperience.isNull()) || (experience_id == mDayExperience))
+        // [S24] decided before anything changes, so each half is animated only once
+        const bool all = experience_id.isNull();
+        const bool clear_day = (experience_id == mDayExperience) || (all && !mDayExperience.isNull());
+        bool clear_sky = (experience_id == mSkyExperience) || (all && !mSkyExperience.isNull());
+        bool clear_water = (experience_id == mWaterExperience) || (all && !mWaterExperience.isNull());
+
+        if (clear_day)
         {
             mDayExperience.setNull();
-            if (mSkyExperience == experience_id)
-                mSkyExperience.setNull();
-            if (mWaterExperience == experience_id)
-                mWaterExperience.setNull();
-
             mBaseDayInstance = LLEnvironment::instance().getSharedEnvironmentInstance();
-
-            if (mSkyExperience.isNull())
-                animateSkyChange(mBaseDayInstance->getSky(), transition_time);
-            if (mWaterExperience.isNull())
-                animateWaterChange(mBaseDayInstance->getWater(), transition_time);
+            clear_sky = clear_sky || mSkyExperience.isNull();
+            clear_water = clear_water || mWaterExperience.isNull();
         }
 
-        if ((experience_id.isNull() && !mSkyExperience.isNull()) || (experience_id == mSkyExperience))
+        if (clear_sky)
         {
             mSkyExperience.setNull();
             animateSkyChange(mBaseDayInstance->getSky(), transition_time);
         }
-        if ((experience_id.isNull() && !mWaterExperience.isNull()) || (experience_id == mWaterExperience))
+        if (clear_water)
         {
             mWaterExperience.setNull();
             animateWaterChange(mBaseDayInstance->getWater(), transition_time);
@@ -3464,7 +3390,13 @@ namespace
             url = fullurl.str();
         }
 
+        // [S24] parcel ids repeat from region to region
+        const LLUUID region_id = gAgent.getRegion() ? gAgent.getRegion()->getRegionID() : LLUUID::null;
+
         LLSD result = httpAdapter->getAndSuspend(httpRequest, url);
+        if (!gAgent.getRegion() || gAgent.getRegion()->getRegionID() != region_id)
+            return;
+
         LLSD httpResults = result[LLCoreHttpUtil::HttpCoroutineAdapter::HTTP_RESULTS];
         LLCore::HttpStatus status = LLCoreHttpUtil::HttpCoroutineAdapter::getStatusFromLLSD(httpResults);
 
@@ -3511,6 +3443,7 @@ namespace
         if (transition == LLEnvironment::TRANSITION_INSTANT)
         {
             mBlenderSky.reset();
+            gPipeline.mSphereProbes.resume(); // [S24] the dropped fade would have done this
             mInjectedSky->setSource(psky);
         }
         else
@@ -3523,6 +3456,7 @@ namespace
             gPipeline.mSphereProbes.pause((F32)transition);
             gPipeline.mSphereProbes.reset();
 
+            // [S24] applyTimeDelta removes the push layer once nothing is pending, including fade outs
             mBlenderSky = std::make_shared<LLSettingsBlenderTimeDelta>(target_sky, start_sky, psky, transition);
             mBlenderSky->setOnFinished(
                 [this, psky](LLSettingsBlender::ptr_t blender)
@@ -3532,12 +3466,6 @@ namespace
 
                     // resume updating reflection probes when done animating sky
                     gPipeline.mSphereProbes.resume();
-                    setSky(mInjectedSky);
-                    if (!mBlenderWater && (countExperiencesActive() == 0))
-                    {
-                        LLEnvironment::instance().clearEnvironment(LLEnvironment::ENV_PUSH);
-                        LLEnvironment::instance().updateEnvironment(LLEnvironment::TRANSITION_INSTANT);
-                    }
                 });
         }
     }
@@ -3556,7 +3484,17 @@ namespace
         else
         {
             LLSettingsWater::ptr_t start_Water(mInjectedWater->getSource()->buildClone());
-            LLSettingsWater::ptr_t scratch_Water(start_Water->buildClone());
+            LLSettingsWater::ptr_t scratch_Water;
+            if (start_Water)
+            {
+                scratch_Water = start_Water->buildClone();
+            }
+            if (!scratch_Water)
+            {   // [S24] a clone that fails validation is null: switch without a fade
+                mBlenderWater.reset();
+                mInjectedWater->setSource(pwater);
+                return;
+            }
             mInjectedWater->setSource(scratch_Water);
 
             mBlenderWater = std::make_shared<LLSettingsBlenderTimeDelta>(scratch_Water, start_Water, pwater, transition);
@@ -3565,12 +3503,6 @@ namespace
                 {
                     mBlenderWater.reset();
                     mInjectedWater->setSource(pwater);
-                    setWater(mInjectedWater);
-                    if (!mBlenderSky && (countExperiencesActive() == 0))
-                    {
-                        LLEnvironment::instance().clearEnvironment(LLEnvironment::ENV_PUSH);
-                        LLEnvironment::instance().updateEnvironment(LLEnvironment::TRANSITION_INSTANT);
-                    }
                 });
         }
     }
@@ -3582,9 +3514,13 @@ namespace
             LLEnvironment::EnvSelection_t base_env(mBaseDayInstance->getEnvironmentSelection());
             LLEnvironment::DayInstance::ptr_t nextbase = LLEnvironment::instance().getSharedEnvironmentInstance();
 
-            if ((base_env == LLEnvironment::ENV_NONE) || (nextbase == mBaseDayInstance) ||
-                    (!mSkyExperience.isNull() && !mWaterExperience.isNull()))
-            {   // base instance completely overridden, or not changed no transition will happen
+            if ((base_env == LLEnvironment::ENV_NONE) || (nextbase == mBaseDayInstance))
+            {   // not changed, no transition will happen
+                return;
+            }
+            if (!mSkyExperience.isNull() && !mWaterExperience.isNull())
+            {   // [S24] nothing visible changes, but clearing later must fade to the new base
+                mBaseDayInstance = nextbase;
                 return;
             }
 
@@ -3600,6 +3536,9 @@ namespace
 
     void DayInjection::onParcelChange()
     {
+        if (mActiveExperiences.empty())
+            return; // [S24] nothing to check, so no request
+
         S32 parcel_id(INVALID_PARCEL_ID);
         LLParcel* parcel = LLViewerParcelMgr::instance().getAgentParcel();
 
@@ -3637,9 +3576,9 @@ namespace
                 [this](LLSettingsBlender::ptr_t blender) {
                 mBlenderSky.reset();
 
-                if (!mBlenderSky && !mBlenderSky)
+                if (!mBlenderSky && !mBlenderWater)
                     mInjection->setBaseDayInstance(mNextInstance);
-                else
+                else if (!mInjection->isOverriddenSky()) // [S24] may have been taken over since
                     mInjection->mInjectedSky->setSource(mNextInstance->getSky());
             });
         }
@@ -3659,7 +3598,7 @@ namespace
 
                 if (!mBlenderSky && !mBlenderWater)
                     mInjection->setBaseDayInstance(mNextInstance);
-                else
+                else if (!mInjection->isOverriddenWater())
                     mInjection->mInjectedWater->setSource(mNextInstance->getWater());
             });
         }

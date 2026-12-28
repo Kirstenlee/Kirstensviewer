@@ -1010,18 +1010,12 @@ Shadow Offset Error (Altitude)		影オフセット誤差（高度）
 Altitude-based shadow offset adjustment		高度に応じた影オフセットの調整
 Spot Shadow Bias		スポット影のバイアス
 Spot Shadow Offset		スポット影のオフセット
-Tree Shadow Bias		木の影のバイアス
-Tree Shadow Offset		木の影のオフセット
 Max Local Lights		ローカル光源の最大数
 Maximum number of local lights to render (0=unlimited)		描画するローカル光源の最大数 (0=無制限)
 Enable Attached Lights		装着物の光源を有効化
 Spotlights in Non-Deferred Mode		非ディファード時のスポットライト
 ⚡ HardLight Mode		⚡ HardLightモード
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - 画面外のローカル光源を描画優先度の競争から除外し、見えている光源（および自分のアバター付近の光源。カメラの向きに関係なく常に維持）を、遠くの画面外の光源より優先します。複雑なシーンの光源の安定性が大幅に向上します。オフ = 従来のLLの動作（選択された光源は距離を無視し、遠くの光源が優先度を奪うことがあります）。
-Spotlight Shadow Bias		スポットライト影のバイアス
-Depth bias for spotlight shadows (reduce acne/peter-panning)		スポットライトの影の深度バイアス（アクネ／ピーターパン現象を軽減）
-Spotlight Shadow Offset		スポットライト影のオフセット
-Projection offset for spotlight shadows		スポットライトの影の投影オフセット
 Light Hold Time (s)		光源の保持時間（秒）
 Frustum Cull Margin (m)		視錐台カリングの余白 (m)
 Min Light Radius (m)		光源の最小半径 (m)
@@ -1326,7 +1320,6 @@ Shadow Core		影の基本
 Filtering		フィルタリング
 Cascade Throttling		カスケード間引き
 Altitude Error		高度誤差
-Spot and Tree		スポットと木
 Local Lights		ローカル光源
 Spot Shadows		スポット影
 Light Culling		光源カリング
@@ -3587,3 +3580,57 @@ Apply		適用
 Applied. Closing now keeps this look.		適用しました。閉じてもこの外観は保たれます。
 Changes show at once. Closing without Apply puts the old look back.		変更はすぐに表示されます。適用せずに閉じると元の外観に戻ります。
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		クラシックは従来のウィンドウ画像を使うため、下の項目は適用されません。切り離したウィンドウは常に角が四角く、影・光彩・ぼかしはありません。すりガラスのぼかしには半透明のウィンドウが必要です。
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		区画の空または水面だけを変更するには、先にその区画の上に立ってください。丸一日の設定や、持ち物の未編集アイテムはここから適用できます。
+Noise gate		ノイズゲート
+Jaw opening		あごの開き
+Opening time		開く時間
+Closing time		閉じる時間
+Lip sync over animations		リップシンクを優先
+Computer sound		PCの音声
+Everyone speaking in voice. Lipsync Animation must be on.		ボイスで話している全員。リップシンクアニメーションをオンにしてください。
+Your avatar only, from the default microphone.		自分のアバターのみ。既定のマイクを使います。
+Your avatar only, from whatever the default output is playing.		自分のアバターのみ。既定の出力で再生中の音を使います。
+That audio device could not be opened.		このオーディオデバイスを開けませんでした。
+Defaults		初期値
+Only you see it. Audio is measured, never recorded or sent.		表示されるのはあなただけです。音声は測定のみで、録音も送信もしません。
+Vocal isolation		ボーカル分離
+Open vowels (ah)		開いた母音（あ）
+Wide vowels (ee)		横に広い母音（い）
+Round vowels (oo)		丸い母音（う）
+Hissed sounds (s)		歯擦音（す）
+Lip detail		唇の細かさ
+Closed lips (m b p)		閉じた唇（m b p）
+Teeth on lip (f v)		下唇と歯（f v）
+Lips forward (oo)		唇の突き出し（う）
+Green screen		グリーンバック
+The moving scene from the login screen. For presentations, not for keying.		ログイン画面の動く背景です。プレゼン用で、合成には向きません。
+One flat colour, for keying in video software.		動画ソフトで合成するための単色です。
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 でこのウィンドウを含む画面表示を隠せます。
+Timecode		タイムコード
+Counts		カウント
+From start		開始から
+Time of day		現在時刻
+Frame rate		フレームレート
+Top left		左上
+Top right		右上
+Bottom left		左下
+Bottom right		右下
+Bottom centre		下中央
+Flash and beep on start		開始時にフラッシュと音
+Show slate		スレートを表示
+Take		テイク
+Reset takes		テイクをリセット
+Scene		シーン
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 で開始と停止、Ctrl+Alt+F10 でリセット。画面表示を隠していても使えます。
+Connect to OBS		OBSに接続
+Timecode follows recording		タイムコードを録画に連動
+Name files by scene and take		シーンとテイクでファイル名
+Connected to OBS.		OBSに接続しました。
+OBS refused the password.		OBSがパスワードを拒否しました。
+Not connected.		未接続です。
+OBS does not appear to be installed.		OBSはインストールされていないようです。
+Looking for OBS. It must be running, with its WebSocket server on.		OBSを探しています。起動し、WebSocketサーバーを有効にしてください。
+Stop recording		録画停止
+Start recording		録画開始
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		OBSの「ツール」→「WebSocketサーバー設定」。S24ガイドの OBS Recording も参照。
+Password		パスワード

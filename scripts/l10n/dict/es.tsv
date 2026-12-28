@@ -1010,18 +1010,12 @@ Shadow Offset Error (Altitude)		Error de desplaz. de sombra (altitud)
 Altitude-based shadow offset adjustment		Ajuste del desplazamiento de sombra según la altitud
 Spot Shadow Bias		Sesgo de sombra de focos
 Spot Shadow Offset		Desplaz. de sombra de focos
-Tree Shadow Bias		Sesgo de sombra de árboles
-Tree Shadow Offset		Desplaz. de sombra de árboles
 Max Local Lights		Máx. luces locales
 Maximum number of local lights to render (0=unlimited)		Número máximo de luces locales a renderizar (0=sin límite)
 Enable Attached Lights		Activar luces anexadas
 Spotlights in Non-Deferred Mode		Focos en modo no diferido
 ⚡ HardLight Mode		⚡ Modo HardLight
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24: excluye las luces locales fuera de pantalla de la competencia por la prioridad de renderizado, para que las visibles (y las cercanas a tu avatar, que se conservan siempre sea cual sea el encuadre) tengan prioridad sobre las lejanas fuera de pantalla. Mejora mucho la estabilidad de la iluminación en escenas complejas. DESACTIVADO = comportamiento tradicional de LL (las luces seleccionadas ignoran la distancia y las lejanas pueden quitar prioridad).
-Spotlight Shadow Bias		Sesgo sombra spotlight
-Depth bias for spotlight shadows (reduce acne/peter-panning)		Sesgo de profundidad de las sombras de focos (reduce acné/peter-panning)
-Spotlight Shadow Offset		Desplaz. sombra spotlight
-Projection offset for spotlight shadows		Desplazamiento de proyección de las sombras de focos
 Light Hold Time (s)		Retención de luz (s)
 Frustum Cull Margin (m)		Margen de descarte (m)
 Min Light Radius (m)		Radio mínimo de luz (m)
@@ -1326,7 +1320,6 @@ Shadow Core		Base de sombras
 Filtering		Filtrado
 Cascade Throttling		Regulación de cascadas
 Altitude Error		Error de altitud
-Spot and Tree		Focos y árboles
 Local Lights		Luces locales
 Spot Shadows		Sombras de focos
 Light Culling		Descarte de luces
@@ -3587,3 +3580,57 @@ Apply		Aplicar
 Applied. Closing now keeps this look.		Aplicado. Al cerrar se conservará este aspecto.
 Changes show at once. Closing without Apply puts the old look back.		Los cambios se ven al momento. Si cierras sin Aplicar, vuelve el aspecto anterior.
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Clásico usa las antiguas imágenes de ventana, así que las opciones de abajo no se le aplican. Las ventanas separadas son siempre cuadradas, sin sombra, resplandor ni desenfoque. El desenfoque esmerilado necesita una ventana translúcida.
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		Para cambiar solo el cielo o el agua de una parcela, sitúate primero en ella. Un día completo o un elemento sin editar del inventario se puede aplicar desde aquí.
+Noise gate		Puerta de ruido
+Jaw opening		Apertura de la mandíbula
+Opening time		Tiempo de apertura
+Closing time		Tiempo de cierre
+Lip sync over animations		Prioridad de sincronización labial
+Computer sound		Sonido del equipo
+Everyone speaking in voice. Lipsync Animation must be on.		Todos los que hablan por voz. La animación labial debe estar activada.
+Your avatar only, from the default microphone.		Solo tu avatar, desde el micrófono predeterminado.
+Your avatar only, from whatever the default output is playing.		Solo tu avatar, según lo que suene en la salida predeterminada.
+That audio device could not be opened.		No se pudo abrir ese dispositivo de audio.
+Defaults		Predeterminados
+Only you see it. Audio is measured, never recorded or sent.		Solo tú lo ves. El audio se mide; nunca se graba ni se envía.
+Vocal isolation		Aislamiento de voz
+Open vowels (ah)		Vocales abiertas (a)
+Wide vowels (ee)		Vocales anchas (i)
+Round vowels (oo)		Vocales redondeadas (u)
+Hissed sounds (s)		Sonidos sibilantes (s)
+Lip detail		Detalle de labios
+Closed lips (m b p)		Labios cerrados (m b p)
+Teeth on lip (f v)		Dientes en el labio (f v)
+Lips forward (oo)		Labios adelante (u)
+Green screen		Pantalla verde
+The moving scene from the login screen. For presentations, not for keying.		La escena animada de la pantalla de inicio. Para presentaciones, no para recortar.
+One flat colour, for keying in video software.		Un color liso, para recortar en un editor de vídeo.
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 oculta la interfaz, incluida esta ventana.
+Timecode		Código de tiempo
+Counts		Cuenta
+From start		Desde el inicio
+Time of day		Hora del día
+Frame rate		Fotogramas
+Top left		Arriba izq.
+Top right		Arriba der.
+Bottom left		Abajo izq.
+Bottom right		Abajo der.
+Bottom centre		Abajo centro
+Flash and beep on start		Destello y pitido al iniciar
+Show slate		Mostrar claqueta
+Take		Toma
+Reset takes		Reiniciar tomas
+Scene		Escena
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 inicia y detiene, Ctrl+Alt+F10 restablece, incluso con la interfaz oculta.
+Connect to OBS		Conectar con OBS
+Timecode follows recording		El código sigue la grabación
+Name files by scene and take		Nombrar por escena y toma
+Connected to OBS.		Conectado con OBS.
+OBS refused the password.		OBS rechazó la contraseña.
+Not connected.		Sin conexión.
+OBS does not appear to be installed.		OBS no parece estar instalado.
+Looking for OBS. It must be running, with its WebSocket server on.		Buscando OBS. Debe estar abierto, con su servidor WebSocket activado.
+Stop recording		Detener grabación
+Start recording		Iniciar grabación
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		En OBS: Herramientas, Ajustes del servidor WebSocket. Ver la guía S24, OBS Recording.
+Password		Contraseña

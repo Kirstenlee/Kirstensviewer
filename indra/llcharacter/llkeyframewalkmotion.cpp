@@ -103,16 +103,16 @@ void LLKeyframeWalkMotion::onDeactivate()
 //-----------------------------------------------------------------------------
 // LLKeyframeWalkMotion::onUpdate()
 //-----------------------------------------------------------------------------
-bool LLKeyframeWalkMotion::onUpdate(F32 time, U8* joint_mask)
+bool LLKeyframeWalkMotion::onUpdate(F64 time, U8* joint_mask)
 {
 	// compute time since last update
-	F32 deltaTime = time - mRealTimeLast;
+	F32 deltaTime = (F32)(time - mRealTimeLast);
 
 	void* speed_ptr = mCharacter->getAnimationData("Walk Speed");
 	F32 speed = (speed_ptr) ? *((F32 *)speed_ptr) : 1.f;
 
 	// adjust the passage of time accordingly
-	F32 adjusted_time = mAdjTimeLast + (deltaTime * speed);
+	F64 adjusted_time = mAdjTimeLast + (deltaTime * speed);
 
 	// save time for next update
 	mRealTimeLast = time;
@@ -196,10 +196,10 @@ bool LLWalkAdjustMotion::onActivate()
 //-----------------------------------------------------------------------------
 // LLWalkAdjustMotion::onUpdate()
 //-----------------------------------------------------------------------------
-bool LLWalkAdjustMotion::onUpdate(F32 time, U8* joint_mask)
+bool LLWalkAdjustMotion::onUpdate(F64 time, U8* joint_mask)
 {
 	// delta_time is guaranteed to be non zero
-	F32 delta_time = llclamp(time - mLastTime, TIME_EPSILON, MAX_TIME_DELTA);
+	F32 delta_time = llclamp((F32)(time - mLastTime), TIME_EPSILON, MAX_TIME_DELTA);
 	mLastTime = time;
 
 	// find the avatar motion vector in the XY plane
@@ -371,7 +371,7 @@ bool LLFlyAdjustMotion::onActivate()
 //-----------------------------------------------------------------------------
 // LLFlyAdjustMotion::onUpdate()
 //-----------------------------------------------------------------------------
-bool LLFlyAdjustMotion::onUpdate(F32 time, U8* joint_mask)
+bool LLFlyAdjustMotion::onUpdate(F64 time, U8* joint_mask)
 {
 	LLVector3 ang_vel = mCharacter->getCharacterAngularVelocity() * mCharacter->getTimeDilation();
 	F32 speed = mCharacter->getCharacterVelocity().magVec();

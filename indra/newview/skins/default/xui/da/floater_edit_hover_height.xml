@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="HoverHeight" title="S24 Hover Height"><slider name="HoverHeightSlider" label="Højde" /><check_box name="BindCameraCheck" label="Bind kameravisning" /></floater>
+<floater name="HoverHeight" title="S24 Hover Height"><slider name="HoverHeightSlider" label="Højde" /><check_box name="BindCameraCheck" label="Bind kameravisning" /><check_box name="AutoHeightCheck" label="Auto højde: hold sålerne på gulvet" tool_tip="Mens du står stille, følger svævehøjden dit fodtøj og gulvet under det" /><slider label="Finjuster" name="AutoHeightTrimSlider" /></floater>

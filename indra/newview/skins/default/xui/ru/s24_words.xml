@@ -2796,18 +2796,12 @@
   <word en="Altitude-based shadow offset adjustment" to="Поправка сдвига теней в зависимости от высоты" />
   <word en="Spot Shadow Bias" to="Смещение spot-теней" />
   <word en="Spot Shadow Offset" to="Сдвиг spot-теней" />
-  <word en="Tree Shadow Bias" to="Смещение теней деревьев" />
-  <word en="Tree Shadow Offset" to="Сдвиг теней деревьев" />
   <word en="Max Local Lights" to="Макс. локальных источников" />
   <word en="Maximum number of local lights to render (0=unlimited)" to="Максимальное число отрисовываемых локальных источников света (0=без ограничений)" />
   <word en="Enable Attached Lights" to="Свет от прикрепленных объектов" />
   <word en="Spotlights in Non-Deferred Mode" to="Прожекторы в режиме без Deferred" />
   <word en="⚡ HardLight Mode" to="⚡ Режим HardLight" />
   <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - исключает локальные источники света за кадром из борьбы за приоритет отрисовки, чтобы видимые (и ближайшие к вашему аватару, которые сохраняются всегда, независимо от кадра) имели приоритет над дальними за кадром. Резко повышает стабильность освещения в сложных сценах. ВЫКЛ = традиционное поведение LL (выбранные источники обходят расстояние, дальние могут перехватывать приоритет)." />
-  <word en="Spotlight Shadow Bias" to="Смещение теней прожектора" />
-  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="Смещение глубины теней прожекторов (уменьшает «угри» и отрыв теней)" />
-  <word en="Spotlight Shadow Offset" to="Сдвиг теней прожектора" />
-  <word en="Projection offset for spotlight shadows" to="Сдвиг проекции для теней прожекторов" />
   <word en="Light Hold Time (s)" to="Время удержания света (с)" />
   <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Минимальное время, в течение которого локальный источник сохраняет последнее состояние видимости, прежде чем его можно переключить. Сглаживает остаточные «хлопки» на краях пирамиды видимости - реально работает, только когда включен режим HardLight (выше). Полезно на слабых системах: отсекайте агрессивно ради запаса производительности и кратко удерживайте, чтобы не было видимого мерцания. 0 = мгновенно, исходное жесткое отсечение." />
   <word en="Frustum Cull Margin (m)" to="Запас отсечения по пирамиде (м)" />
@@ -2902,7 +2896,7 @@
   <word en="Reflection Contrast" to="Контраст отражений" />
   <word en="Contrast: low=soft, 1=normal, high=dramatic" to="Контраст: низкий=мягко, 1=норма, высокий=драматично" />
   <word en="Tonemap Everywhere!" to="Тонмаппинг везде!" />
-  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="Старые небеса (небо и вода Linden/стандартные или любое небо до поддержки HDR и зондов) обычно принудительно отключают смешение тонмаппинга и экспозицию, и это никак не изменить: небо Linden - объект библиотеки без права изменения. Дает старым небесам крошечное значение окружающего освещения от зондов (не сохраняется), ровно достаточное, чтобы разблокировать тонмаппинг и экспозицию, без заметного изменения окружающего света, как это сделала бы полная автонастройка старого неба. Выключено по умолчанию, чтобы сохранить обычный вид старого неба и воды Linden." />
+  <word en="Apply tone mapping and exposure to skies that do not support them: stock and older skies, or a reflection ambiance of zero. While on, older skies get only a very small ambient lift instead of the legacy sky auto adjustment (the four stock skies keep it). The sky itself is not changed. On by default." to="Применяет тонмаппинг и экспозицию к небесам, которые их не поддерживают: стандартным и старым, либо с нулевой яркостью отражений. Пока включено, старые небеса получают лишь очень небольшую добавку рассеянного света вместо автоподстройки старых небес (четыре стандартных неба её сохраняют). Само небо не изменяется. Включено по умолчанию." />
   <word en="Reflection Blur" to="Размытие отражений" />
   <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="Размазывание: 0=четко (по умолчанию, без затрат), больше=мягче отражения, но даже при малых значениях это реальные 16 выборок на пиксель (полезный диапазон мал: после ~0.06-0.08 размытие снова распадается на двойники)" />
   <word en="Ambient Contribution" to="Вклад в окружающий свет" />
@@ -3129,7 +3123,6 @@
   <word en="Filtering" to="Фильтрация" />
   <word en="Cascade Throttling" to="Прореживание каскадов" />
   <word en="Altitude Error" to="Ошибка по высоте" />
-  <word en="Spot and Tree" to="Прожекторы и деревья" />
   <word en="Local Lights" to="Локальный свет" />
   <word en="Spot Shadows" to="Тени прожекторов" />
   <word en="Light Culling" to="Отсечение света" />
@@ -3508,4 +3501,58 @@
   <word en="Master" to="Общая" />
   <word en="Gesture sounds" to="Звуки жестов" />
   <word en="Click a name to mute it." to="Щелкните название, чтобы отключить звук." />
+  <word en="To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here." to="Чтобы изменить только небо или воду участка, сначала встаньте на него. Целый день или неизменённый предмет из инвентаря можно применить отсюда." />
+  <word en="Noise gate" to="Порог шума" />
+  <word en="Jaw opening" to="Открытие челюсти" />
+  <word en="Opening time" to="Время открытия" />
+  <word en="Closing time" to="Время закрытия" />
+  <word en="Lip sync over animations" to="Приоритет синхронизации губ" />
+  <word en="Computer sound" to="Звук компьютера" />
+  <word en="Everyone speaking in voice. Lipsync Animation must be on." to="Все, кто говорит голосом. Анимация губ должна быть включена." />
+  <word en="Your avatar only, from the default microphone." to="Только ваш аватар, с микрофона по умолчанию." />
+  <word en="Your avatar only, from whatever the default output is playing." to="Только ваш аватар, по звуку из устройства вывода по умолчанию." />
+  <word en="That audio device could not be opened." to="Не удалось открыть это аудиоустройство." />
+  <word en="Defaults" to="По умолчанию" />
+  <word en="Only you see it. Audio is measured, never recorded or sent." to="Это видите только вы. Звук измеряется, но не записывается и не отправляется." />
+  <word en="Vocal isolation" to="Выделение голоса" />
+  <word en="Open vowels (ah)" to="Открытые гласные (а)" />
+  <word en="Wide vowels (ee)" to="Растянутые гласные (и)" />
+  <word en="Round vowels (oo)" to="Округлые гласные (у)" />
+  <word en="Hissed sounds (s)" to="Свистящие (с)" />
+  <word en="Lip detail" to="Детализация губ" />
+  <word en="Closed lips (m b p)" to="Сомкнутые губы (м б п)" />
+  <word en="Teeth on lip (f v)" to="Зубы на губе (ф в)" />
+  <word en="Lips forward (oo)" to="Губы вперёд (у)" />
+  <word en="Green screen" to="Зелёный экран" />
+  <word en="The moving scene from the login screen. For presentations, not for keying." to="Анимированная сцена с экрана входа. Для презентаций, не для кеинга." />
+  <word en="One flat colour, for keying in video software." to="Один ровный цвет для кеинга в видеоредакторе." />
+  <word en="Ctrl+Alt+F1 hides the interface, including this window." to="Ctrl+Alt+F1 скрывает интерфейс, включая это окно." />
+  <word en="Timecode" to="Таймкод" />
+  <word en="Counts" to="Счёт" />
+  <word en="From start" to="От старта" />
+  <word en="Time of day" to="Время суток" />
+  <word en="Frame rate" to="Кадры/с" />
+  <word en="Top left" to="Сверху слева" />
+  <word en="Top right" to="Сверху справа" />
+  <word en="Bottom left" to="Снизу слева" />
+  <word en="Bottom right" to="Снизу справа" />
+  <word en="Bottom centre" to="Снизу по центру" />
+  <word en="Flash and beep on start" to="Вспышка и сигнал при старте" />
+  <word en="Show slate" to="Показать хлопушку" />
+  <word en="Take" to="Дубль" />
+  <word en="Reset takes" to="Сбросить дубли" />
+  <word en="Scene" to="Сцена" />
+  <word en="Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden." to="Ctrl+Alt+F8 — старт и стоп, Ctrl+Alt+F10 — сброс, даже при скрытом интерфейсе." />
+  <word en="Connect to OBS" to="Подключаться к OBS" />
+  <word en="Timecode follows recording" to="Таймкод следует за записью" />
+  <word en="Name files by scene and take" to="Имя файла: сцена и дубль" />
+  <word en="Connected to OBS." to="Подключено к OBS." />
+  <word en="OBS refused the password." to="OBS отклонил пароль." />
+  <word en="Not connected." to="Нет подключения." />
+  <word en="OBS does not appear to be installed." to="Похоже, OBS не установлен." />
+  <word en="Looking for OBS. It must be running, with its WebSocket server on." to="Поиск OBS. Он должен быть запущен, с включённым сервером WebSocket." />
+  <word en="Stop recording" to="Остановить запись" />
+  <word en="Start recording" to="Начать запись" />
+  <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="В OBS: Сервис, настройки сервера WebSocket. См. руководство S24, OBS Recording." />
+  <word en="Password" to="Пароль" />
 </words>

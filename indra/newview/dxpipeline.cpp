@@ -980,8 +980,8 @@ void DXPipeline::renderGeomPostDeferred(LLPipeline& pipeline, LLCamera& camera)
     // shortcut reflection/sphere probes intentionally take.
     static LLCachedControl<S32> atmospherics_probe_level(gSavedSettings, "RenderReflectionProbeLevel", 0);
     bool low_detail_probe = atmospherics_probe_level == 0 && gCubeSnapshot && !gEquirectCapture;
-    done_atmospherics = done_atmospherics || low_detail_probe;
-    done_water_haze = done_water_haze || low_detail_probe;
+    done_atmospherics = done_atmospherics || low_detail_probe || greenScreen();   // [S24] haze would tint the hair's background
+    done_water_haze = done_water_haze || low_detail_probe || greenScreen();
 
     // Called for the main scene from DXPipeline::renderDeferredLighting()
     // (right before its own final screen_target->flush()), and for HUD
@@ -1515,10 +1515,6 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
     if (use_lit)
     {
         static LLCachedControl<bool> should_auto_adjust(gSavedSettings, "RenderSkyAutoAdjustLegacy", false);
-        // S24: narrower sibling of should_auto_adjust - only bypasses the tonemap_mix gate below
-        // (getTonemapMix()), not legacy_gamma/shader selection or CLASSIC_MODE lighting, which stay
-        // keyed off should_auto_adjust alone. See RenderTonemapEverywhere's settings.xml comment.
-        static LLCachedControl<bool> tonemap_everywhere(gSavedSettings, "RenderTonemapEverywhere", true);
         static LLCachedControl<bool> buildNoPost(gSavedSettings, "RenderDisablePostProcessing", false);
         static LLCachedControl<F32> exposure_setting(gSavedSettings, "RenderExposure", 1.f);
         static LLCachedControl<U32> tonemap_type_setting(gSavedSettings, "RenderTonemapType", 4U);
@@ -1573,6 +1569,10 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
                 // gate the ray's origin would still be computed from the SUN's (below-horizon)
                 // direction while tinted by moonlight - visually wrong, origin-mismatched to
                 // what's actually lit. Never confirmed live, caught by code inspection only.
+                if (greenScreen())
+                {
+                    godray_intensity = 0.f; // [S24] rays would light the backdrop and the hair against it
+                }
                 if (godray_intensity > 0.f && psky && psky->getIsSunUp())
                 {
                     // S24: the sun disc itself is drawn as real 3D geometry at exactly this
@@ -1697,7 +1697,7 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
                 F32 e = llclamp((F32)exposure_setting(), 0.5f, 4.f);
                 gamma_shader.uniform1f(s_exposure, e);
                 gamma_shader.uniform1i(s_tonemap_type, tonemap_type_setting);
-                gamma_shader.uniform1f(s_tonemap_mix, psky ? psky->getTonemapMix(should_auto_adjust() || tonemap_everywhere()) : 1.f);
+                gamma_shader.uniform1f(s_tonemap_mix, psky ? psky->getTonemapMix(should_auto_adjust()) : 1.f);
             }
 
             pipeline.mScreenTriangleVB->setBuffer();
@@ -1731,9 +1731,21 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
             // then exactly one of FXAA or SMAA runs per RenderFSAAType.
             if ((DXPipeline::RenderDepthOfFieldInEditMode || !LLToolMgr::getInstance()->inBuildMode()) &&
                 DXPipeline::RenderDepthOfField &&
-                !gCubeSnapshot)
+                !gCubeSnapshot && !greenScreen())
             {
                 DXPipeline::renderDoF(pipeline, sourceBuffer, targetBuffer);
+                std::swap(sourceBuffer, targetBuffer);
+            }
+
+            // [S24] green screen: effects first, then the backdrop, then anti-aliasing to smooth the avatar's edge into it
+            updateEffectMask();
+            if (greenScreen())
+            {
+                if (effectsMask != 0 && KVEffectsGPU::ready(effectsMask))
+                {
+                    KVEffectsGPU::apply(pipeline, sourceBuffer, targetBuffer, effectsMask);
+                }
+                DXPipeline::applyGreenScreen(pipeline, sourceBuffer, targetBuffer);
                 std::swap(sourceBuffer, targetBuffer);
             }
 
@@ -1796,8 +1808,7 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
             // cross-frame history, which would otherwise blend unrelated, discontinuous-orientation cube faces together
             // during a multi-face capture (360 capture, reflection probes). If a pass failed to build (logged when the
             // shaders load) the effects are skipped.
-            updateEffectMask();
-            if (effectsMask != 0 && !gCubeSnapshot && KVEffectsGPU::ready(effectsMask))
+            if (effectsMask != 0 && !gCubeSnapshot && !greenScreen() && KVEffectsGPU::ready(effectsMask))
             {
                 KVEffectsGPU::apply(pipeline, sourceBuffer, targetBuffer, effectsMask);
             }
@@ -1868,6 +1879,139 @@ void DXPipeline::presentDeferredScreen(LLPipeline& pipeline)
     // as it always was.
     gLastCompositedPostTarget = diffuse_rt;
     presentFinal(pipeline, diffuse_rt, getCurrentStereoEyeTarget(pipeline));
+}
+
+// +-------------------------------------------------------------------------+
+// | GREEN SCREEN - [S24] only the avatar culling group is drawn. Before the |
+// | see-through pass the alpha of the scene target is set to 1 where        |
+// | nothing was drawn and 0 where something was; hair blending then leaves  |
+// | how much of the backdrop shows through it. The backdrop is laid in last.|
+// +-------------------------------------------------------------------------+
+
+// static
+bool DXPipeline::greenScreen()
+{
+    static LLCachedControl<bool> enabled(gSavedSettings, "KVGreenScreen", false);
+    return enabled && !gCubeSnapshot && !sRenderingHUDs && !sImpostorRender && gGreenScreenProgram.isComplete();
+}
+
+// static
+void DXPipeline::markGreenScreen(LLPipeline& pipeline)
+{
+    DXStateDisable blend(DX_BLEND);
+    DXStateDisable cull(DX_CULL_FACE);
+    gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
+
+    gDX.flush();
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
+    gDX.pushMatrix();
+    gDX.loadIdentity();
+    gDX.matrixMode(DXRender::MM_PROJECTION);
+    gDX.pushMatrix();
+    gDX.loadIdentity();
+    gDebugProgram.bind();
+
+    static const F32 clip_plane = 0.99999f;
+    auto quad = [](F32 alpha)
+    {
+        gDX.diffuseColor4f(0.f, 0.f, 0.f, alpha);
+        gDX.begin(DXRender::TRIANGLES);
+        gDX.vertex3f(-1.f, -1.f, clip_plane);
+        gDX.vertex3f(1.f, -1.f, clip_plane);
+        gDX.vertex3f(1.f, 1.f, clip_plane);
+        gDX.vertex3f(-1.f, -1.f, clip_plane);
+        gDX.vertex3f(1.f, 1.f, clip_plane);
+        gDX.vertex3f(-1.f, 1.f, clip_plane);
+        gDX.end();
+        gDX.flush();
+    };
+
+    {   // nothing drawn here: black, so hair blends over nothing
+        DXDepthTest depth(true, false, DX_LESS);
+        gDX.setColorWriteMask(true, true);
+        quad(1.f);
+    }
+    {
+        DXDepthTest depth(true, false, DX_GREATER);
+        gDX.setColorWriteMask(false, true);
+        quad(0.f);
+    }
+
+    gDebugProgram.unbind();
+    gDX.popMatrix();
+    gDX.matrixMode(DXRender::MM_MODELVIEW);
+    gDX.popMatrix();
+    gDX.setColorWriteMask(true, false);
+}
+
+// static
+void DXPipeline::applyGreenScreen(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTarget* dst)
+{
+    static LLCachedControl<S32> backdrop(gSavedSettings, "KVGreenScreenBackdrop", 0);
+    static LLCachedControl<LLColor3> own_color(gSavedSettings, "KVGreenScreenColor", LLColor3(1.f, 0.f, 1.f));
+    const bool scene = backdrop == 3 && gLoginBackdropProgram.isComplete();
+    const LLColor3 color = backdrop == 1 ? LLColor3(0.f, 0.f, 1.f) : backdrop == 2 ? (LLColor3)own_color : LLColor3(0.f, 1.f, 0.f);
+
+    dst->bindTarget();
+    DXDepthTest depth(false, false);
+
+    if (scene)
+    {   // the login scene goes down first, as a full-screen UI quad, and the avatars are blended over it
+        DXStateDisable blend(DX_BLEND);
+        DXStateDisable cull(DX_CULL_FACE);
+        gDX.flush();
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
+        gDX.pushMatrix();
+        gDX.loadIdentity();
+        gDX.matrixMode(DXRender::MM_PROJECTION);
+        gDX.pushMatrix();
+        gDX.loadIdentity();
+
+        gLoginBackdropProgram.bind();
+        static LLStaticHashedString backdrop_param("backdrop_param");
+        const F32 seconds = 40.f + (F32)fmod(LLTimer::getElapsedSeconds(), 3600.0);
+        gLoginBackdropProgram.uniform4f(backdrop_param, seconds, (F32)dst->getHeight(), (F32)dst->getWidth(), 0.f);
+
+        gDX.color4f(1.f, 1.f, 1.f, 1.f);
+        gDX.begin(DXRender::TRIANGLES);
+        gDX.texCoord2f(0.f, 0.f); gDX.vertex2f(-1.f, -1.f);
+        gDX.texCoord2f(1.f, 0.f); gDX.vertex2f(1.f, -1.f);
+        gDX.texCoord2f(1.f, 1.f); gDX.vertex2f(1.f, 1.f);
+        gDX.texCoord2f(0.f, 0.f); gDX.vertex2f(-1.f, -1.f);
+        gDX.texCoord2f(1.f, 1.f); gDX.vertex2f(1.f, 1.f);
+        gDX.texCoord2f(0.f, 1.f); gDX.vertex2f(-1.f, 1.f);
+        gDX.end();
+        gDX.flush();
+        gLoginBackdropProgram.unbind();
+
+        gDX.popMatrix();
+        gDX.matrixMode(DXRender::MM_MODELVIEW);
+        gDX.popMatrix();
+    }
+
+    gGreenScreenProgram.bind();
+    gGreenScreenProgram.bindTexture(DXShaderLibrary::DIFFUSE_MAP, src);
+    gGreenScreenProgram.bindTexture(DXShaderLibrary::ALTERNATE_DIFFUSE_MAP, &pipeline.mRT->screen);
+
+    static LLStaticHashedString key_color("key_color");
+    gGreenScreenProgram.uniform4f(key_color, color.mV[0], color.mV[1], color.mV[2], scene ? 0.f : 1.f);
+
+    pipeline.mScreenTriangleVB->setBuffer();
+    if (scene)
+    {
+        DXStateEnable blend(DX_BLEND);
+        gDX.blendFunc(DXRender::BF_ONE, DXRender::BF_SOURCE_ALPHA);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
+        gDX.setSceneBlendType(DXRender::BT_ALPHA);
+    }
+    else
+    {
+        DXStateDisable blend(DX_BLEND);
+        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
+    }
+
+    gGreenScreenProgram.unbind();
+    dst->flush();
 }
 
 // static
@@ -1957,13 +2101,15 @@ static bool computeLightDepthBounds(const F32* world_center, F32 radius, const g
 
     glm::vec4 clip0 = proj * glm::vec4(0.f, 0.f, view_center.z + radius, 1.0f);
     glm::vec4 clip1 = proj * glm::vec4(0.f, 0.f, view_center.z - radius, 1.0f);
-    if (clip0.w == 0.f || clip1.w == 0.f)
+    // [S24] a light reaching the camera plane or behind it has no usable range: draw it unbounded
+    if (clip0.w <= 0.f || clip1.w <= 0.f)
     {
         return false;
     }
 
-    F32 z0 = clip0.z / clip0.w;
-    F32 z1 = clip1.z / clip1.w;
+    // [S24] the depth buffer is reversed, near 1 and far 0 (kGLtoDXDepthRemap), so convert from clip [-1,1]
+    F32 z0 = 0.5f - 0.5f * (clip0.z / clip0.w);
+    F32 z1 = 0.5f - 0.5f * (clip1.z / clip1.w);
     out_min = llclamp(llmin(z0, z1), 0.f, 1.f);
     out_max = llclamp(llmax(z0, z1), 0.f, 1.f);
 
@@ -2929,6 +3075,10 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
     // (not a second bindTarget() call, which would trip its "not already
     // bound" assert) to depth-test correctly against opaque geometry.
     screen_target->rebindWithDepth(true);
+    if (greenScreen())
+    {
+        DXPipeline::markGreenScreen(pipeline); // [S24]
+    }
     DXPipeline::renderGeomPostDeferred(pipeline, *LLViewerCamera::getInstance());
 
     // DXRenderTarget::flush() restores the previously-bound render target,
@@ -3302,18 +3452,13 @@ void DXPipeline::generateExposure(LLPipeline& pipeline, DXRenderTarget* src, DXR
         static LLStaticHashedString dynamic_exposure_e("dynamic_exposure_enabled");
 
         static LLCachedControl<bool> should_auto_adjust(gSavedSettings, "RenderSkyAutoAdjustLegacy", false);
-        // S24: narrower sibling of should_auto_adjust, scoped to exposure only - see
-        // RenderTonemapEverywhere's settings.xml comment and the sibling use in the gamma/tonemap
-        // pass above.
-        static LLCachedControl<bool> tonemap_everywhere(gSavedSettings, "RenderTonemapEverywhere", true);
-        const bool exposure_auto_adjust = should_auto_adjust() || tonemap_everywhere();
         static LLCachedControl<bool> dynamic_exposure_enabled(gSavedSettings, "RenderDynamicExposureEnabled", true);
         static LLCachedControl<F32> dynamic_exposure_coefficient(gSavedSettings, "RenderDynamicExposureCoefficient", 0.175f);
         static LLCachedControl<F32> dynamic_exposure_speed_error(gSavedSettings, "RenderDynamicExposureSpeedError", 0.1f);
         static LLCachedControl<F32> dynamic_exposure_speed_target(gSavedSettings, "RenderDynamicExposureSpeedTarget", 2.f);
 
         LLSettingsSky::ptr_t sky = LLEnvironment::instance().getCurrentSky();
-        F32 probe_ambiance = LLEnvironment::instance().getCurrentSky()->getReflectionProbeAmbiance(exposure_auto_adjust);
+        F32 probe_ambiance = LLEnvironment::instance().getCurrentSky()->getReflectionProbeAmbiance(should_auto_adjust);
 
         F32 exp_min = 1.f;
         F32 exp_max = 1.f;
@@ -3323,13 +3468,13 @@ void DXPipeline::generateExposure(LLPipeline& pipeline, DXRenderTarget* src, DXR
         {
             if (dynamic_exposure_enabled)
             {
-                exp_min = sky->getHDROffset(exposure_auto_adjust) - sky->getHDRMin(exposure_auto_adjust);
-                exp_max = sky->getHDROffset(exposure_auto_adjust) + sky->getHDRMax(exposure_auto_adjust);
+                exp_min = sky->getHDROffset(should_auto_adjust) - sky->getHDRMin(should_auto_adjust);
+                exp_max = sky->getHDROffset(should_auto_adjust) + sky->getHDRMax(should_auto_adjust);
             }
             else
             {
-                exp_min = sky->getHDROffset(exposure_auto_adjust);
-                exp_max = sky->getHDROffset(exposure_auto_adjust);
+                exp_min = sky->getHDROffset(should_auto_adjust);
+                exp_max = sky->getHDROffset(should_auto_adjust);
             }
         }
         else if (dynamic_exposure_enabled)
@@ -3349,7 +3494,7 @@ void DXPipeline::generateExposure(LLPipeline& pipeline, DXRenderTarget* src, DXR
         shader->uniform1f(dt, gFrameIntervalSeconds);
         shader->uniform2f(noiseVec, ll_frand() * 2.0f - 1.0f, ll_frand() * 2.0f - 1.0f);
         shader->uniform4f(dynamic_exposure_params, dynamic_exposure_coefficient, exp_min, exp_max, dynamic_exposure_speed_error);
-        shader->uniform4f(dynamic_exposure_params2, sky->getHDROffset(exposure_auto_adjust), exp_min, exp_max, dynamic_exposure_speed_target);
+        shader->uniform4f(dynamic_exposure_params2, sky->getHDROffset(should_auto_adjust), exp_min, exp_max, dynamic_exposure_speed_target);
 
         pipeline.mScreenTriangleVB->setBuffer();
         pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
@@ -5498,12 +5643,81 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
         static LLCachedControl<U32> mid_cascade_throttle(gSavedSettings, "RenderShadowMidCascadeThrottle", 2U);
         static LLCachedControl<U32> far_cascade_throttle(gSavedSettings, "RenderShadowFarCascadeThrottle", 4U);
 
+        // [S24] stable fit for the ortho fallback: a light basis fixed to the world, extents that change in
+        // held steps and a centre snapped to a texel lattice in global space, so turning or moving does
+        // not resample shadow edges. Probe captures keep the old fit and do not touch the held state.
+        static LLCachedControl<bool> stable_fit(gSavedSettings, "RenderShadowStableFit", true);
+        const bool use_stable = stable_fit && !gCubeSnapshot;
+
+        auto stable_ortho = [&](S32 j, const std::vector<LLVector3>& points)
+        {
+            static bool s_ref_x = false; // world Z cannot be the reference with the light overhead
+            static F32  s_half[4][3] = {};
+
+            const F32 overhead = fabsf(lightDir.mV[VZ]);
+            s_ref_x = overhead > 0.96f || (s_ref_x && overhead > 0.94f);
+            view[j] = look(LLVector3::zero, lightDir, s_ref_x ? LLVector3(1.f, 0.f, 0.f) : LLVector3(0.f, 0.f, 1.f));
+
+            LLVector3 lo, hi;
+            for (size_t i = 0; i < points.size(); ++i)
+            {
+                const LLVector3 p(mul_mat4_vec3(view[j], glm::vec3(points[i])));
+                if (i == 0) { lo = hi = p; }
+                update_min_max(lo, hi, p);
+            }
+
+            const F32 res[2] = { (F32)pipeline.mRT->shadow[j].getWidth(), (F32)pipeline.mRT->shadow[j].getHeight() };
+            // the lattice hangs from a point near the camera: the sun turns every frame, and measured from a
+            // distant origin that would swing the whole grid. Global, so a region crossing does not shift it.
+            static LLVector3d s_anchor;
+            const LLVector3d camera_global = gAgent.getPosGlobalFromAgent(camera.getOrigin());
+            if ((camera_global - s_anchor).magVecSquared() > 32.0 * 32.0)
+            {
+                s_anchor = camera_global;
+            }
+            const LLVector3d agent_origin = gAgent.getPosGlobalFromAgent(LLVector3::zero) - s_anchor;
+            F64 centre[3], half[3];
+            for (S32 a = 0; a < 3; ++a)
+            {
+                // held until the need outgrows it or falls well below it; steps of an eighth of an octave
+                const F32 need = llmax((hi.mV[a] - lo.mV[a]) * 0.5f, 0.5f) * (a < 2 ? 1.f + 4.f / res[a] : 1.f);
+                F32& held = s_half[j][a];
+                if (need > held || need < held * 0.84f)
+                {
+                    held = powf(2.f, ceilf(log2f(need) * 8.f) / 8.f);
+                }
+
+                const F64 offset = (F64)view[j][0][a] * agent_origin.mdV[VX] +
+                                   (F64)view[j][1][a] * agent_origin.mdV[VY] +
+                                   (F64)view[j][2][a] * agent_origin.mdV[VZ];
+                const F64 step = a < 2 ? 2.0 * held / res[a] : held * 0.125;
+                centre[a] = floor(((lo.mV[a] + hi.mV[a]) * 0.5 + offset) / step) * step - offset;
+                half[a] = a < 2 ? held : held + step;
+            }
+
+            proj[j] = glm::ortho((F32)(centre[0] - half[0]), (F32)(centre[0] + half[0]),
+                (F32)(centre[1] - half[1]), (F32)(centre[1] + half[1]),
+                (F32)-(centre[2] + half[2]), (F32)-(centre[2] - half[2]));
+        };
+
         for (S32 j = 0; j < (gCubeSnapshot ? 2 : 4); j++)
         {
             // Cascade throttling (only when camera is stationary): 0+1 (near) always update; 2 (mid)
             // and 3 (far) throttle per RenderShadowMidCascadeThrottle/RenderShadowFarCascadeThrottle.
             if (shadow_throttle_active)
             {
+                // [S24] a skipped map keeps its own matrices, but the lookup starts in this frame's view space
+                const bool skipped = (j == 2 && mid_cascade_throttle > 1 && ((gFrameCount + (U32)j) % (U32)mid_cascade_throttle) != 0) ||
+                                     (j == 3 && far_cascade_throttle > 1 && ((gFrameCount + (U32)j) % (U32)far_cascade_throttle) != 0);
+                if (skipped && use_stable)
+                {
+                    const glm::mat4 to_texture(0.5f, 0.0f, 0.0f, 0.0f,
+                        0.0f, 0.5f, 0.0f, 0.0f,
+                        0.0f, 0.0f, -0.5f, 0.0f,
+                        0.5f, 0.5f, 0.5f, 1.0f); // same as 'trans' below
+                    pipeline.mSunShadowMatrix[j] = to_texture * pipeline.mShadowProjection[j] * pipeline.mShadowModelview[j] * inv_view;
+                }
+
                 // S24 : each cascade is offset by its index, so the mid and far ones do not both fall on the same
                 // frame (every 4th frame rendered all four cascades and the others two or three, a periodic
                 // spike); the refresh interval of each cascade is unchanged
@@ -5703,9 +5917,16 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
                 { //just use ortho projection
                     pipeline.mShadowFOV.mV[j] = -1.f;
                     origin.clearVec();
-                    proj[j] = glm::ortho(min.mV[0], max.mV[0],
-                        min.mV[1], max.mV[1],
-                        -max.mV[2], -min.mV[2]);
+                    if (use_stable)
+                    {
+                        stable_ortho(j, fp);
+                    }
+                    else
+                    {
+                        proj[j] = glm::ortho(min.mV[0], max.mV[0],
+                            min.mV[1], max.mV[1],
+                            -max.mV[2], -min.mV[2]);
+                    }
                 }
                 else
                 {
@@ -5793,9 +6014,16 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
                     { //just use ortho projection
                         origin.clearVec();
                         pipeline.mShadowError.mV[j] = -1.f;
-                        proj[j] = glm::ortho(min.mV[0], max.mV[0],
-                            min.mV[1], max.mV[1],
-                            -max.mV[2], -min.mV[2]);
+                        if (use_stable)
+                        {
+                            stable_ortho(j, fp);
+                        }
+                        else
+                        {
+                            proj[j] = glm::ortho(min.mV[0], max.mV[0],
+                                min.mV[1], max.mV[1],
+                                -max.mV[2], -min.mV[2]);
+                        }
                     }
                     else
                     {
@@ -12739,7 +12967,8 @@ void DXPipeline::updateCull(LLPipeline& pipeline, LLCamera& camera, LLCullResult
 {
     LL_RECORD_BLOCK_TIME(FTM_CULL);
 
-    bool water_clip = DXPipeline::isWaterClip();
+    const bool avatars_only = greenScreen(); // [S24] the world is neither drawn nor casts shadows
+    bool water_clip = DXPipeline::isWaterClip() && !avatars_only;
 
     if (water_clip)
     {
@@ -12781,7 +13010,7 @@ void DXPipeline::updateCull(LLPipeline& pipeline, LLCamera& camera, LLCullResult
             LLSpatialPartition* part = region->getSpatialPartition(i);
             if (part)
             {
-                if (DXPipeline::hasRenderType(pipeline, part->mDrawableType))
+                if (DXPipeline::hasRenderType(pipeline, part->mDrawableType) && (!avatars_only || i == LLViewerRegion::PARTITION_AVATAR))
                 {
                     part->cull(camera);
                 }
@@ -12796,7 +13025,7 @@ void DXPipeline::updateCull(LLPipeline& pipeline, LLCamera& camera, LLCullResult
         }
     }
 
-    if (DXPipeline::hasRenderType(pipeline, LLPipeline::RENDER_TYPE_SKY) &&
+    if (!avatars_only && DXPipeline::hasRenderType(pipeline, LLPipeline::RENDER_TYPE_SKY) &&
         gSky.mVOSkyp.notNull() &&
         gSky.mVOSkyp->mDrawable.notNull())
     {
@@ -12805,7 +13034,7 @@ void DXPipeline::updateCull(LLPipeline& pipeline, LLCamera& camera, LLCullResult
         gSky.updateCull();
     }
 
-    if (DXPipeline::hasRenderType(pipeline, LLPipeline::RENDER_TYPE_WL_SKY) &&
+    if (!avatars_only && DXPipeline::hasRenderType(pipeline, LLPipeline::RENDER_TYPE_WL_SKY) &&
         DXPipeline::canUseWindLightShaders(pipeline) &&
         gSky.mVOWLSkyp.notNull() &&
         gSky.mVOWLSkyp->mDrawable.notNull())

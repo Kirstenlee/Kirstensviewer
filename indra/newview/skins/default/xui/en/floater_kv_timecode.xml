@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="false"
+ height="486"
+ layout="topleft"
+ name="kv_timecode"
+ help_topic="kv_timecode"
+ save_rect="true"
+ title="Timecode"
+ width="360">
+
+  <kv_timecode_view
+   follows="all"
+   height="464"
+   layout="topleft"
+   left="0"
+   name="timecode_view"
+   top="22"
+   width="360" />
+
+  <line_editor
+   control_name="KVTimecodeScene"
+   follows="left|bottom"
+   height="20"
+   layout="topleft"
+   left="98"
+   max_length_chars="40"
+   name="scene"
+   top="458"
+   width="248" />
+
+</floater>

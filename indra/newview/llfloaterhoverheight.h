@@ -43,7 +43,7 @@ public:
 
     void onRegionChanged();
     void onSimulatorFeaturesReceived(const LLUUID &region_id);
-    void updateEditEnabled();
+    void updateEditEnabled(bool apply_offset = true);
 
     /*virtual*/ void onClose(bool app_quitting);
     boost::signals2::connection mRegionChangedSlot;

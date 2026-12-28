@@ -818,6 +818,10 @@ public:
     // (copyRenderTarget() below) when RenderCASSharpness is 0 or either CAS shader failed to
     // compile.
     static void applyCAS(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTarget* dst);
+    // [S24] green screen: avatars in front of one flat colour, the world not drawn
+    static bool greenScreen();
+    static void markGreenScreen(LLPipeline& pipeline);
+    static void applyGreenScreen(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTarget* dst);
 
     // Falls back to a plain copy (copyRenderTarget()) when FXAA isn't the active RenderFSAAType
     // or its shader/mFXAAMap aren't ready.

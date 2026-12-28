@@ -2796,18 +2796,12 @@
   <word en="Altitude-based shadow offset adjustment" to="依高度調整陰影位移" />
   <word en="Spot Shadow Bias" to="聚光陰影偏差" />
   <word en="Spot Shadow Offset" to="聚光陰影位移" />
-  <word en="Tree Shadow Bias" to="樹木陰影偏差" />
-  <word en="Tree Shadow Offset" to="樹木陰影位移" />
   <word en="Max Local Lights" to="本地光源上限" />
   <word en="Maximum number of local lights to render (0=unlimited)" to="要呈像的本地光源最大數量（0=無限制）" />
   <word en="Enable Attached Lights" to="啟用附著燈光" />
   <word en="Spotlights in Non-Deferred Mode" to="非遞延模式的聚光燈" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight 模式" />
   <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - 讓畫面外的本地光源不再爭奪呈像優先順序，使可見光源（以及你化身附近的光源，不論攝影機取景一律保留）優先於遠處畫面外光源。大幅改善複雜場景的光照穩定度。關閉 = 傳統 LL 行為（選取的光源略過距離判斷，遠處光源可能搶走優先順序）。" />
-  <word en="Spotlight Shadow Bias" to="聚光燈陰影偏差" />
-  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="聚光燈陰影的深度偏差（減少痤瘡/漂浮）" />
-  <word en="Spotlight Shadow Offset" to="聚光燈陰影位移" />
-  <word en="Projection offset for spotlight shadows" to="聚光燈陰影的投影位移" />
   <word en="Light Hold Time (s)" to="光源保持時間（秒）" />
   <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="本地光源在允許切換可見狀態前，維持上次狀態的最短時間。平滑視錐邊緣臨界情況殘留的閃現 - 僅在啟用（上方的）HardLight 模式時才有實際作用。適合低階系統：積極剔除以換取實際效能餘裕，短暫保持以免出現可見閃爍。0 = 即時/原本的硬性切換行為。" />
   <word en="Frustum Cull Margin (m)" to="視錐剔除邊界（m）" />
@@ -2902,7 +2896,7 @@
   <word en="Reflection Contrast" to="反射對比" />
   <word en="Contrast: low=soft, 1=normal, high=dramatic" to="對比：低=柔和，1=正常，高=強烈" />
   <word en="Tonemap Everywhere!" to="處處色調映射！" />
-  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="傳統天空（Linden/內建天空與水面，或任何早於 HDR/探針支援的天空）通常會強制關閉色調映射混合與曝光，且無法透過編輯繞過 - Linden 自有的天空是不可修改的資料庫資產。此選項給傳統天空一個極小的反射探針環境光值（不保存/不儲存），僅足以解鎖色調映射與曝光，不像完整的傳統天空自動調整那樣明顯改變環境光。預設關閉，以保留一般傳統 Linden 天空/水面表現。" />
+  <word en="Apply tone mapping and exposure to skies that do not support them: stock and older skies, or a reflection ambiance of zero. While on, older skies get only a very small ambient lift instead of the legacy sky auto adjustment (the four stock skies keep it). The sky itself is not changed. On by default." to="將色調映射與曝光套用到不支援的天空：預設天空與舊版天空，或反射環境強度為零的天空。開啟時，舊版天空只會獲得極少量的環境光提升，而非舊版天空自動調整（四個預設天空仍保留該調整）。天空本身不會被變更。預設為開啟。" />
   <word en="Reflection Blur" to="反射模糊" />
   <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="抹糊：0=清晰（預設，無成本），越高反射越柔和，但即使數值小也有實際的每像素 16 次取樣成本（實用範圍很小 - 超過約 0.06-0.08 模糊又會開始分裂成殘影）" />
   <word en="Ambient Contribution" to="環境光貢獻" />
@@ -3129,7 +3123,6 @@
   <word en="Filtering" to="過濾" />
   <word en="Cascade Throttling" to="串接節流" />
   <word en="Altitude Error" to="高度誤差" />
-  <word en="Spot and Tree" to="聚光與樹木" />
   <word en="Local Lights" to="本地光源" />
   <word en="Spot Shadows" to="聚光陰影" />
   <word en="Light Culling" to="光源剔除" />
@@ -3508,4 +3501,58 @@
   <word en="Master" to="主音量" />
   <word en="Gesture sounds" to="姿勢音效" />
   <word en="Click a name to mute it." to="點擊名稱即可靜音。" />
+  <word en="To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here." to="若只要變更地段的天空或水面，請先站到該地段上。整天設定或收納區中未編輯的物品可從這裡套用。" />
+  <word en="Noise gate" to="噪音閘" />
+  <word en="Jaw opening" to="下巴開合" />
+  <word en="Opening time" to="張開時間" />
+  <word en="Closing time" to="閉合時間" />
+  <word en="Lip sync over animations" to="嘴型同步優先" />
+  <word en="Computer sound" to="電腦聲音" />
+  <word en="Everyone speaking in voice. Lipsync Animation must be on." to="所有語音發言者。必須開啟嘴型動畫。" />
+  <word en="Your avatar only, from the default microphone." to="僅您的化身，使用預設麥克風。" />
+  <word en="Your avatar only, from whatever the default output is playing." to="僅您的化身，依預設輸出正在播放的聲音。" />
+  <word en="That audio device could not be opened." to="無法開啟該音訊裝置。" />
+  <word en="Defaults" to="預設值" />
+  <word en="Only you see it. Audio is measured, never recorded or sent." to="只有您看得到。音訊僅供量測，絕不錄製或傳送。" />
+  <word en="Vocal isolation" to="人聲分離" />
+  <word en="Open vowels (ah)" to="開口母音（啊）" />
+  <word en="Wide vowels (ee)" to="扁唇母音（一）" />
+  <word en="Round vowels (oo)" to="圓唇母音（嗚）" />
+  <word en="Hissed sounds (s)" to="齒擦音（嘶）" />
+  <word en="Lip detail" to="嘴唇細節" />
+  <word en="Closed lips (m b p)" to="閉唇音（m b p）" />
+  <word en="Teeth on lip (f v)" to="唇齒音（f v）" />
+  <word en="Lips forward (oo)" to="嘟唇（嗚）" />
+  <word en="Green screen" to="綠幕" />
+  <word en="The moving scene from the login screen. For presentations, not for keying." to="登入畫面的動態場景。適合簡報，不適合去背。" />
+  <word en="One flat colour, for keying in video software." to="單一純色，供影片軟體去背。" />
+  <word en="Ctrl+Alt+F1 hides the interface, including this window." to="Ctrl+Alt+F1 可隱藏介面，包括本視窗。" />
+  <word en="Timecode" to="時間碼" />
+  <word en="Counts" to="計時" />
+  <word en="From start" to="從開始" />
+  <word en="Time of day" to="現在時間" />
+  <word en="Frame rate" to="影格率" />
+  <word en="Top left" to="左上" />
+  <word en="Top right" to="右上" />
+  <word en="Bottom left" to="左下" />
+  <word en="Bottom right" to="右下" />
+  <word en="Bottom centre" to="底部置中" />
+  <word en="Flash and beep on start" to="開始時閃白並嗶聲" />
+  <word en="Show slate" to="顯示場記板" />
+  <word en="Take" to="第幾次" />
+  <word en="Reset takes" to="重設次數" />
+  <word en="Scene" to="場景" />
+  <word en="Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden." to="Ctrl+Alt+F8 開始與停止，Ctrl+Alt+F10 重設，隱藏介面時也有效。" />
+  <word en="Connect to OBS" to="連接 OBS" />
+  <word en="Timecode follows recording" to="時間碼隨錄影啟停" />
+  <word en="Name files by scene and take" to="以場景與次數命名" />
+  <word en="Connected to OBS." to="已連接 OBS。" />
+  <word en="OBS refused the password." to="OBS 拒絕了密碼。" />
+  <word en="Not connected." to="未連接。" />
+  <word en="OBS does not appear to be installed." to="似乎未安裝 OBS。" />
+  <word en="Looking for OBS. It must be running, with its WebSocket server on." to="正在尋找 OBS。它必須執行中，並開啟 WebSocket 伺服器。" />
+  <word en="Stop recording" to="停止錄影" />
+  <word en="Start recording" to="開始錄影" />
+  <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="在 OBS：工具，WebSocket 伺服器設定。請見 S24 指南 OBS Recording。" />
+  <word en="Password" to="密碼" />
 </words>

@@ -585,7 +585,7 @@ void KVGuideView::build()
         }
         mPages.push_back(std::move(page));
     }
-    for (const char* name : { "Preferences", "Console", "Troubleshooting" })
+    for (const char* name : { "Preferences", "Console", "OBS Recording", "Troubleshooting" })
     {
         Page page;
         page.title = name;

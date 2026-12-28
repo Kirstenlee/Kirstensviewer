@@ -145,12 +145,12 @@ public:
 	// called per time step
 	// must return TRUE while it is active, and
 	// must return FALSE when the motion is completed.
-    virtual bool onUpdate(F32 time, U8* joint_mask);
+    virtual bool onUpdate(F64 time, U8* joint_mask);
 
 	// called when a motion is deactivated
 	virtual void onDeactivate();
 
-	virtual void setStopTime(F32 time);
+	virtual void setStopTime(F64 time);
 
 	static void onLoadComplete(const LLUUID& asset_uuid,
 							   LLAssetType::EType type,
@@ -280,6 +280,9 @@ public:
 	enum AssetStatus { ASSET_LOADED, ASSET_FETCHED, ASSET_NEEDS_FETCH, ASSET_FETCH_FAILED, ASSET_UNDEFINED };
 
 	enum InterpolationType { IT_STEP, IT_LINEAR, IT_SPLINE };
+
+	// [S24] curve rather than straight line between keys; set by the viewer on the main thread
+	static bool sSmoothAnimation;
 
 	//-------------------------------------------------------------------------
 	// ScaleKey
@@ -434,7 +437,7 @@ protected:
 	typedef std::list<JointConstraint*>	constraint_list_t;
 	constraint_list_t				mConstraints;
 	U32								mLastSkeletonSerialNum;
-	F32								mLastUpdateTime;
+	F64								mLastUpdateTime;
 	F32								mLastLoopedTime;
 	AssetStatus						mAssetStatus;
 

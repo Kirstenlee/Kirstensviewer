@@ -2796,18 +2796,12 @@
   <word en="Altitude-based shadow offset adjustment" to="İrtifaya bağlı gölge ofseti ayarı" />
   <word en="Spot Shadow Bias" to="Spot gölge sapması" />
   <word en="Spot Shadow Offset" to="Spot gölge ofseti" />
-  <word en="Tree Shadow Bias" to="Ağaç gölge sapması" />
-  <word en="Tree Shadow Offset" to="Ağaç gölge ofseti" />
   <word en="Max Local Lights" to="En fazla yerel ışık" />
   <word en="Maximum number of local lights to render (0=unlimited)" to="İşlenecek en fazla yerel ışık sayısı (0=sınırsız)" />
   <word en="Enable Attached Lights" to="Takılı ışıkları etkinleştir" />
   <word en="Spotlights in Non-Deferred Mode" to="Ertelemesiz modda spot ışıklar" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight modu" />
   <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Ekran dışındaki yerel ışıkları işleme önceliği yarışından çıkarır; böylece görünen ışıklar (ve kamera kadrajından bağımsız olarak her zaman tutulan, kendi avatarınıza yakın ışıklar) uzaktaki ekran dışı ışıklara göre öncelik alır. Karmaşık sahnelerde aydınlatma kararlılığını büyük ölçüde artırır. KAPALI = geleneksel LL davranışı (seçili ışıklar mesafeyi atlar, uzak ışıklar önceliği kapabilir)." />
-  <word en="Spotlight Shadow Bias" to="Spot ışık gölge sapması" />
-  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="Spot ışık gölgeleri için derinlik sapması (akne/peter-panning azaltır)" />
-  <word en="Spotlight Shadow Offset" to="Spot ışık gölge ofseti" />
-  <word en="Projection offset for spotlight shadows" to="Spot ışık gölgeleri için izdüşüm ofseti" />
   <word en="Light Hold Time (s)" to="Işık tutma süresi (sn)" />
   <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Bir yerel ışığın, değişmesine izin verilmeden önce son görünürlük durumunu koruduğu en kısa süre. Görüş piramidi kenarındaki durumlardan kalan belirip kaybolmayı yumuşatır - yalnızca HardLight modu (yukarıda) açıkken gerçekten çalışır. Düşük donanımlı sistemlerde yararlıdır: gerçek performans payı için agresif ayıklayın, görünür titreme olmadan bedelini ödemek için kısa süre tutun. 0 = anlık/özgün sert kesme davranışı." />
   <word en="Frustum Cull Margin (m)" to="Frustum ayıklama payı (m)" />
@@ -2902,7 +2896,7 @@
   <word en="Reflection Contrast" to="Yansıma kontrastı" />
   <word en="Contrast: low=soft, 1=normal, high=dramatic" to="Kontrast: düşük=yumuşak, 1=normal, yüksek=çarpıcı" />
   <word en="Tonemap Everywhere!" to="Her yerde ton eşleme!" />
-  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="Eski gökyüzleri (Linden/standart gökyüzü ve su veya HDR/sonda desteğinden eski herhangi bir gökyüzü) normalde ton eşleme karışımını ve pozlamayı zorla kapatır ve bunu düzenlemenin yolu yoktur - Linden'in kendi gökyüzü değiştirilemez bir kütüphane öğesidir. Eski gökyüzlerine, ortam aydınlatmasını eski gökyüzlerini tümüyle otomatik ayarlamanın yapacağı gibi fark edilir biçimde değiştirmeden, yalnızca ton eşleme ve pozlamayı açmaya yetecek çok küçük bir yansıma sondası ortam değeri verir (kalıcı olmaz/kaydedilmez). Normal eski Linden gökyüzü/su davranışını korumak için varsayılan olarak kapalıdır." />
+  <word en="Apply tone mapping and exposure to skies that do not support them: stock and older skies, or a reflection ambiance of zero. While on, older skies get only a very small ambient lift instead of the legacy sky auto adjustment (the four stock skies keep it). The sky itself is not changed. On by default." to="Ton eşlemeyi ve pozlamayı bunları desteklemeyen göklere uygular: standart ve eski gökler ya da yansıma ortam değeri sıfır olanlar. Açıkken eski gökler, eski gök otomatik ayarı yerine yalnızca çok küçük bir ortam ışığı artışı alır (dört standart gök bu ayarı korur). Göğün kendisi değiştirilmez. Varsayılan olarak açıktır." />
   <word en="Reflection Blur" to="Yansıma bulanıklığı" />
   <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="Leke: 0=keskin (varsayılan, maliyetsiz), yüksek=daha yumuşak yansımalar ama küçük değerlerde bile piksel başına gerçek bir 16 örnek maliyeti (yararlı aralık küçüktür - ~0.06-0.08 üzerinde bulanıklık yeniden hayalet görüntülere ayrılır)" />
   <word en="Ambient Contribution" to="Ortam katkısı" />
@@ -3129,7 +3123,6 @@
   <word en="Filtering" to="Filtreleme" />
   <word en="Cascade Throttling" to="Kademe kısma" />
   <word en="Altitude Error" to="İrtifa hatası" />
-  <word en="Spot and Tree" to="Spot ve ağaç" />
   <word en="Local Lights" to="Yerel ışıklar" />
   <word en="Spot Shadows" to="Spot gölgeleri" />
   <word en="Light Culling" to="Işık ayıklama" />
@@ -3508,4 +3501,58 @@
   <word en="Master" to="Ana ses" />
   <word en="Gesture sounds" to="Jest sesleri" />
   <word en="Click a name to mute it." to="Susturmak için bir ada tıklayın." />
+  <word en="To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here." to="Bir parselin yalnızca göğünü veya suyunu değiştirmek için önce üzerinde durun. Tam bir gün veya envanterinizdeki düzenlenmemiş bir öğe buradan uygulanabilir." />
+  <word en="Noise gate" to="Gürültü eşiği" />
+  <word en="Jaw opening" to="Çene açıklığı" />
+  <word en="Opening time" to="Açılma süresi" />
+  <word en="Closing time" to="Kapanma süresi" />
+  <word en="Lip sync over animations" to="Dudak senkronu önceliği" />
+  <word en="Computer sound" to="Bilgisayar sesi" />
+  <word en="Everyone speaking in voice. Lipsync Animation must be on." to="Sesli konuşan herkes. Dudak senkronu animasyonu açık olmalı." />
+  <word en="Your avatar only, from the default microphone." to="Yalnızca avatarınız, varsayılan mikrofondan." />
+  <word en="Your avatar only, from whatever the default output is playing." to="Yalnızca avatarınız, varsayılan çıkışta çalan sesten." />
+  <word en="That audio device could not be opened." to="Bu ses aygıtı açılamadı." />
+  <word en="Defaults" to="Varsayılanlar" />
+  <word en="Only you see it. Audio is measured, never recorded or sent." to="Yalnızca siz görürsünüz. Ses ölçülür; kaydedilmez, gönderilmez." />
+  <word en="Vocal isolation" to="Ses ayırma" />
+  <word en="Open vowels (ah)" to="Açık ünlüler (a)" />
+  <word en="Wide vowels (ee)" to="Yayık ünlüler (i)" />
+  <word en="Round vowels (oo)" to="Yuvarlak ünlüler (u)" />
+  <word en="Hissed sounds (s)" to="Islıklı sesler (s)" />
+  <word en="Lip detail" to="Dudak ayrıntısı" />
+  <word en="Closed lips (m b p)" to="Kapalı dudak (m b p)" />
+  <word en="Teeth on lip (f v)" to="Dişler dudakta (f v)" />
+  <word en="Lips forward (oo)" to="Dudaklar ileri (u)" />
+  <word en="Green screen" to="Yeşil ekran" />
+  <word en="The moving scene from the login screen. For presentations, not for keying." to="Giriş ekranındaki hareketli sahne. Sunumlar için; renk ayıklamaya uygun değil." />
+  <word en="One flat colour, for keying in video software." to="Video yazılımında ayıklamak için düz tek renk." />
+  <word en="Ctrl+Alt+F1 hides the interface, including this window." to="Ctrl+Alt+F1 bu pencere dahil arayüzü gizler." />
+  <word en="Timecode" to="Zaman kodu" />
+  <word en="Counts" to="Sayım" />
+  <word en="From start" to="Baştan" />
+  <word en="Time of day" to="Günün saati" />
+  <word en="Frame rate" to="Kare hızı" />
+  <word en="Top left" to="Sol üst" />
+  <word en="Top right" to="Sağ üst" />
+  <word en="Bottom left" to="Sol alt" />
+  <word en="Bottom right" to="Sağ alt" />
+  <word en="Bottom centre" to="Alt orta" />
+  <word en="Flash and beep on start" to="Başlarken ışık ve bip" />
+  <word en="Show slate" to="Klaketi göster" />
+  <word en="Take" to="Çekim" />
+  <word en="Reset takes" to="Çekimleri sıfırla" />
+  <word en="Scene" to="Sahne" />
+  <word en="Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden." to="Arayüz gizliyken bile Ctrl+Alt+F8 başlatır ve durdurur, Ctrl+Alt+F10 sıfırlar." />
+  <word en="Connect to OBS" to="OBS'ye bağlan" />
+  <word en="Timecode follows recording" to="Zaman kodu kaydı izler" />
+  <word en="Name files by scene and take" to="Dosyaları sahne ve çekimle adlandır" />
+  <word en="Connected to OBS." to="OBS'ye bağlı." />
+  <word en="OBS refused the password." to="OBS parolayı reddetti." />
+  <word en="Not connected." to="Bağlı değil." />
+  <word en="OBS does not appear to be installed." to="OBS yüklü görünmüyor." />
+  <word en="Looking for OBS. It must be running, with its WebSocket server on." to="OBS aranıyor. WebSocket sunucusu açık olarak çalışmalı." />
+  <word en="Stop recording" to="Kaydı durdur" />
+  <word en="Start recording" to="Kaydı başlat" />
+  <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="OBS'de: Araçlar, WebSocket Sunucu Ayarları. S24 kılavuzunda OBS Recording'e bakın." />
+  <word en="Password" to="Parola" />
 </words>

@@ -1025,18 +1025,12 @@ Shadow Offset Error (Altitude)		Błąd przesunięcia cieni (wysokość)
 Altitude-based shadow offset adjustment		Korekta przesunięcia cieni zależna od wysokości
 Spot Shadow Bias		Bias cieni spot
 Spot Shadow Offset		Przesunięcie cieni spot
-Tree Shadow Bias		Bias cieni drzew
-Tree Shadow Offset		Przesunięcie cieni drzew
 Max Local Lights		Maks. świateł lokalnych
 Maximum number of local lights to render (0=unlimited)		Maksymalna liczba renderowanych świateł lokalnych (0=bez limitu)
 Enable Attached Lights		Włącz światła z dodatków
 Spotlights in Non-Deferred Mode		Reflektory w trybie non-deferred
 ⚡ HardLight Mode		⚡ Tryb HardLight
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Wyklucza światła lokalne spoza ekranu z walki o priorytet renderowania, więc widoczne światła (oraz te blisko Twojego awatara, zawsze zachowywane niezależnie od kadru) mają pierwszeństwo przed dalekimi spoza ekranu. Znacznie poprawia stabilność oświetlenia w złożonych scenach. WYŁ. = tradycyjne zachowanie LL (zaznaczone światła pomijają odległość, dalekie mogą przejąć priorytet).
-Spotlight Shadow Bias		Bias cieni reflektorów
-Depth bias for spotlight shadows (reduce acne/peter-panning)		Bias głębi dla cieni reflektorów (ogranicza trądzik cieni i peter-panning)
-Spotlight Shadow Offset		Przesunięcie cieni reflektorów
-Projection offset for spotlight shadows		Przesunięcie projekcji dla cieni reflektorów
 Light Hold Time (s)		Czas podtrzymania światła (s)
 Frustum Cull Margin (m)		Margines odrzucania świateł (m)
 Min Light Radius (m)		Min. promień światła (m)
@@ -1341,7 +1335,6 @@ Shadow Core		Podstawy cieni
 Filtering		Filtrowanie
 Cascade Throttling		Ograniczanie kaskad
 Altitude Error		Błąd wysokości
-Spot and Tree		Reflektory i drzewa
 Local Lights		Światła lokalne
 Spot Shadows		Cienie reflektorów
 Light Culling		Odrzucanie świateł
@@ -3587,3 +3580,57 @@ Apply		Zastosuj
 Applied. Closing now keeps this look.		Zastosowano. Po zamknięciu ten wygląd zostanie.
 Changes show at once. Closing without Apply puts the old look back.		Zmiany widać od razu. Zamknięcie bez Zastosuj przywraca poprzedni wygląd.
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Klasyczny używa dawnych grafik okien, więc poniższe opcje go nie dotyczą. Okna odłączone są zawsze kanciaste, bez cienia, poświaty i rozmycia. Matowe rozmycie wymaga półprzezroczystego okna.
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		Aby zmienić tylko niebo lub wodę działki, najpierw na niej stań. Cały dzień lub niezmieniony przedmiot z szafy można zastosować stąd.
+Noise gate		Bramka szumów
+Jaw opening		Otwarcie szczęki
+Opening time		Czas otwierania
+Closing time		Czas zamykania
+Lip sync over animations		Priorytet synchronizacji ust
+Computer sound		Dźwięk komputera
+Everyone speaking in voice. Lipsync Animation must be on.		Wszyscy mówiący na czacie głosowym. Animacja ruchu ust musi być włączona.
+Your avatar only, from the default microphone.		Tylko twój awatar, z domyślnego mikrofonu.
+Your avatar only, from whatever the default output is playing.		Tylko twój awatar, z tego, co odtwarza domyślne wyjście.
+That audio device could not be opened.		Nie można otworzyć tego urządzenia audio.
+Defaults		Domyślne
+Only you see it. Audio is measured, never recorded or sent.		Widzisz to tylko ty. Dźwięk jest mierzony, nigdy nagrywany ani wysyłany.
+Vocal isolation		Izolacja wokalu
+Open vowels (ah)		Samogłoski otwarte (a)
+Wide vowels (ee)		Samogłoski szerokie (i)
+Round vowels (oo)		Samogłoski zaokrąglone (u)
+Hissed sounds (s)		Głoski syczące (s)
+Lip detail		Szczegóły warg
+Closed lips (m b p)		Zamknięte usta (m b p)
+Teeth on lip (f v)		Zęby na wardze (f w)
+Lips forward (oo)		Usta do przodu (u)
+Green screen		Zielony ekran
+The moving scene from the login screen. For presentations, not for keying.		Ruchoma scena z ekranu logowania. Do prezentacji, nie do kluczowania.
+One flat colour, for keying in video software.		Jeden jednolity kolor do kluczowania w programie wideo.
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 ukrywa interfejs, także to okno.
+Timecode		Kod czasowy
+Counts		Liczy
+From start		Od startu
+Time of day		Godzina
+Frame rate		Klatki/s
+Top left		Lewy górny
+Top right		Prawy górny
+Bottom left		Lewy dolny
+Bottom right		Prawy dolny
+Bottom centre		Dół środek
+Flash and beep on start		Błysk i sygnał na starcie
+Show slate		Pokaż klaps
+Take		Ujęcie
+Reset takes		Zeruj ujęcia
+Scene		Scena
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 uruchamia i zatrzymuje, Ctrl+Alt+F10 zeruje, także przy ukrytym interfejsie.
+Connect to OBS		Połącz z OBS
+Timecode follows recording		Kod czasowy za nagrywaniem
+Name files by scene and take		Nazwy wg sceny i ujęcia
+Connected to OBS.		Połączono z OBS.
+OBS refused the password.		OBS odrzucił hasło.
+Not connected.		Brak połączenia.
+OBS does not appear to be installed.		OBS chyba nie jest zainstalowany.
+Looking for OBS. It must be running, with its WebSocket server on.		Szukanie OBS. Musi działać z włączonym serwerem WebSocket.
+Stop recording		Zatrzymaj nagrywanie
+Start recording		Rozpocznij nagrywanie
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		W OBS: Narzędzia, Ustawienia serwera WebSocket. Zob. przewodnik S24, OBS Recording.
+Password		Hasło

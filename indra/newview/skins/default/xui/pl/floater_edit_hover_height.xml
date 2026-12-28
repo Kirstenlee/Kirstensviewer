@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="USTAW UNIESIENIE">
 	<slider label="Unieś" name="HoverHeightSlider" />
-<check_box name="BindCameraCheck" label="Powiąż widok kamery" /></floater>
+<check_box name="BindCameraCheck" label="Powiąż widok kamery" /><check_box name="AutoHeightCheck" label="Auto wysokość: podeszwy na podłodze" tool_tip="Gdy stoisz, wysokość dopasowuje się do obuwia i podłogi pod nim" /><slider label="Korekta" name="AutoHeightTrimSlider" /></floater>

@@ -25,6 +25,8 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvtimecode.h"
+#include "kvobs.h"
 #include "kvpeople.h"
 #include "dxdrawpoolalpha.h"
 
@@ -1782,6 +1784,7 @@ class LLAdvancedForceParamsToDefault : public view_listener_t
 // Utility function to set all AV time factors to the same global value
 static void set_all_animation_time_factors(F32  time_factor)
 {
+    gSavedSettings.setBOOL("SlowMotionAnimation", false); // [S24] a chosen speed replaces slow motion; first, as clearing it sets speed 1
     LLMotionController::setCurrentTimeFactor(time_factor);
     for (LLCharacter* character : LLCharacter::sInstances)
     {
@@ -9680,7 +9683,12 @@ static void register_agent_ui_callbacks()
     // Note: executes before LLToolBar::createButton and before menu builds
     LLUICtrl::EnableCallbackRegistry::Registrar& global_enable = LLUICtrl::EnableCallbackRegistry::defaultRegistrar();
     LLUICtrl::CommitCallbackRegistry::Registrar& global_commit = LLUICtrl::CommitCallbackRegistry::defaultRegistrar();
+    global_commit.add("KVTimecode.StartStop", boost::bind(&KVTimecode::startStop)); // [S24]
+    global_commit.add("KVTimecode.Reset", boost::bind(&KVTimecode::reset));
+    global_commit.add("KVOBS.ToggleRecord", boost::bind(&KVOBS::toggleRecord)); // [S24]
     global_commit.add("Agent.toggleFlying", boost::bind(&LLAgent::toggleFlying));
+    global_enable.add("KVOBS.Connected", boost::bind(&KVOBS::connected)); // [S24]
+    global_enable.add("KVOBS.Recording", boost::bind(&KVOBS::recording));
     global_enable.add("Agent.enableFlyLand", boost::bind(&enable_fly_land));
     global_commit.add("Agent.PressMicrophone", boost::bind(&LLAgent::pressMicrophone, _2));
     global_commit.add("Agent.ReleaseMicrophone", boost::bind(&LLAgent::releaseMicrophone, _2));

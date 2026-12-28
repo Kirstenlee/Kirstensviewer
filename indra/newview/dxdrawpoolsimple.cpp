@@ -228,9 +228,9 @@ void DXDrawPoolSimple::renderGlowPostDeferred(LLDrawPoolGlow& pool, S32 pass)
     DXStateEnable blend(DX_BLEND);
     gDX.flush();
 
-    // Biases depth via setPolygonOffset() to avoid z-fighting with the non-glow pass.
+    // [S24] bias towards the camera so the glow is not lost against its own surface. Depth is reversed, so positive.
     DXStateEnable polyOffset(DX_POLYGON_OFFSET_FILL);
-    gDX.setPolygonOffset(-1.0f, -1.0f);
+    gDX.setPolygonOffset(1.0f, 1.0f);
     gDX.setSceneBlendType(DXRender::BT_ADD);
 
     DXDepthTest depth(true, false);

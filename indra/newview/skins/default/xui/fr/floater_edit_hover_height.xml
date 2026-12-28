@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="S24 Hauteur de survol">
 	<slider label="Hauteur" name="HoverHeightSlider" />
-<check_box name="BindCameraCheck" label="Lier la vue de la caméra" /></floater>
+<check_box name="BindCameraCheck" label="Lier la vue de la caméra" /><check_box name="AutoHeightCheck" label="Hauteur auto : semelles au sol" tool_tip="À l&apos;arrêt, la hauteur suit vos chaussures et le sol en dessous" /><slider label="Réglage fin" name="AutoHeightTrimSlider" /></floater>

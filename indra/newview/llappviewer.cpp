@@ -193,6 +193,9 @@ using namespace boost::placeholders;
 // The files below handle dependencies from cleanup.
 #include "AresWin32.h"
 #include "llkeyframemotion.h"
+#include "kvlipsync.h"
+#include "kvobs.h"
+#include "kvautoheight.h"
 #include "llhudmanager.h"
 #include "lltoolmgr.h"
 #include "llassetstorage.h"
@@ -2032,6 +2035,8 @@ bool LLAppViewer::cleanup()
 	LLViewerStatsRecorder::deleteSingleton();
 	LLViewerEventRecorder::deleteSingleton();
 	LLWorld::deleteSingleton();
+	KVLipSync::shutdown(); // [S24] joins the audio capture thread
+	KVOBS::shutdown(); // [S24]
 	LLVoiceClient::deleteSingleton();
 	LLUI::deleteSingleton();
 
@@ -5874,12 +5879,19 @@ void LLAppViewer::idle()
 		LLFloaterCamera::updateCameraRecorder(gFrameDTClamped);
 	}
 
+	KVOBS::update(); // [S24]
+	KVAutoHeight::update(); // [S24]
+
 	// Object updates
 	{
 		LL_RECORD_BLOCK_TIME(FTM_OBJECTLIST_UPDATE);
 
 		if (!(logoutRequestSent() && hasSavedFinalSnapshot()))
 		{
+			// [S24] set before the object update: avatar updates on worker threads read it
+			static LLCachedControl<bool> smooth_animation(gSavedSettings, "SmoothAnimation", false);
+			LLKeyframeMotion::sSmoothAnimation = smooth_animation;
+
 			gObjectList.update(gAgent);
 			LL::GLTFSceneManager::instance().update();
 		}

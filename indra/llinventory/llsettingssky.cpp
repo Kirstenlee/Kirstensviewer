@@ -95,6 +95,10 @@ namespace {
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | SETTING KEYS AND DEFAULTS                                               |
+// +-------------------------------------------------------------------------+
+
 //=========================================================================
 const std::string LLSettingsSky::SETTING_AMBIENT("ambient");
 const std::string LLSettingsSky::SETTING_BLUE_DENSITY("blue_density");
@@ -166,6 +170,7 @@ const LLUUID LLSettingsSky::DEFAULT_ASSET_ID("651510b8-5f4d-8991-1592-e7eeab2a5a
 
 const F32 LLSettingsSky::DEFAULT_AUTO_ADJUST_PROBE_AMBIANCE = 1.f;
 F32 LLSettingsSky::sAutoAdjustProbeAmbiance = DEFAULT_AUTO_ADJUST_PROBE_AMBIANCE;
+bool LLSettingsSky::sTonemapEverywhere = false;
 
 static const LLUUID DEFAULT_SUN_ID("32bfbcea-24b1-fb9d-1ef9-48a28a63730f"); // dataserver
 static const LLUUID DEFAULT_MOON_ID("d07f6eed-b96a-47cd-b51d-400ad4a1c428"); // dataserver
@@ -447,6 +452,10 @@ LLSettingsSky::LLSettingsSky() :
 {
 	replaceSettings(defaults());
 }
+
+// +-------------------------------------------------------------------------+
+// | COPY AND BLEND                                                          |
+// +-------------------------------------------------------------------------+
 
 void LLSettingsSky::replaceSettings(LLSD settings)
 {
@@ -803,6 +812,10 @@ void LLSettingsSky::blend(LLSettingsBase::ptr_t& end, F64 blendf)
 	setBlendFactor(blendf);
 }
 
+// +-------------------------------------------------------------------------+
+// | VALIDATION AND DEFAULTS                                                 |
+// +-------------------------------------------------------------------------+
+
 LLSettingsSky::stringset_t LLSettingsSky::getSkipInterpolateKeys() const
 {
 	static stringset_t skipSet;
@@ -1061,6 +1074,10 @@ LLSD LLSettingsSky::defaults(const LLSettingsBase::TrackPosition& position)
 	return dfltsetting;
 }
 
+// +-------------------------------------------------------------------------+
+// | LEGACY TRANSLATION                                                      |
+// +-------------------------------------------------------------------------+
+
 LLSD LLSettingsSky::translateLegacyHazeSettings(const LLSD& legacy)
 {
 	LLSD legacyhazesettings;
@@ -1229,6 +1246,10 @@ LLSD LLSettingsSky::translateLegacySettings(const LLSD& legacy)
 
 	return newsettings;
 }
+
+// +-------------------------------------------------------------------------+
+// | LOAD, SAVE AND UPDATE                                                   |
+// +-------------------------------------------------------------------------+
 
 void LLSettingsSky::updateSettings()
 {
@@ -1422,6 +1443,10 @@ void LLSettingsSky::saveValuesToLLSD()
 	set_legacy(settings, legacy, SETTING_AMBIENT, mLegacyAmbientColor, mAmbientColor.getValue());
 }
 
+// +-------------------------------------------------------------------------+
+// | SUN, MOON AND LIGHT COLOURS                                             |
+// +-------------------------------------------------------------------------+
+
 F32 LLSettingsSky::getSunMoonGlowFactor() const
 {
 	return getIsSunUp() ? 1.0f :
@@ -1568,6 +1593,10 @@ F32 LLSettingsSky::getDistanceMultiplier() const
 	return mDistanceMultiplier;
 }
 
+// +-------------------------------------------------------------------------+
+// | ATMOSPHERE SETTERS                                                      |
+// +-------------------------------------------------------------------------+
+
 void LLSettingsSky::setPlanetRadius(F32 radius)
 {
 	mPlanetRadius = radius;
@@ -1678,6 +1707,10 @@ void LLSettingsSky::setHazeHorizon(F32 val)
 	setDirtyFlag(true);
 	setLLSDDirty();
 }
+
+// +-------------------------------------------------------------------------+
+// | LIGHT CALCULATION                                                       |
+// +-------------------------------------------------------------------------+
 
 // Get total from rayleigh and mie density values for normalization
 LLColor3 LLSettingsSky::getTotalDensity() const
@@ -1864,6 +1897,10 @@ void LLSettingsSky::calculateLightSettings() const
 	mTotalAmbient = ambient;
 }
 
+// +-------------------------------------------------------------------------+
+// | DEFAULT ASSETS                                                          |
+// +-------------------------------------------------------------------------+
+
 LLUUID LLSettingsSky::GetDefaultAssetId()
 {
 	return DEFAULT_ASSET_ID;
@@ -1904,6 +1941,10 @@ LLUUID LLSettingsSky::GetDefaultHaloTextureId()
 	return IMG_HALO;
 }
 
+// +-------------------------------------------------------------------------+
+// | ATMOSPHERE, CLOUD AND HDR ACCESS                                        |
+// +-------------------------------------------------------------------------+
+
 F32 LLSettingsSky::getPlanetRadius() const
 {
 	return mPlanetRadius;
@@ -1926,6 +1967,17 @@ F32 LLSettingsSky::getSkyIceLevel() const
 
 F32 LLSettingsSky::getReflectionProbeAmbiance(bool auto_adjust) const
 {
+	if (mCanAutoAdjust && is_known_good_stock_sky(getAssetId()))
+	{
+		return sAutoAdjustProbeAmbiance;
+	}
+
+	// [S24] the stock skies keep their auto adjusted ambiance; for others, just above zero is enough to take the HDR path without changing the ambient look
+	if (sTonemapEverywhere && (mCanAutoAdjust || mReflectionProbeAmbiance == 0.f))
+	{
+		return 0.01f;
+	}
+
 	auto_adjust = auto_adjust || is_known_good_stock_sky(getAssetId());
 	if (auto_adjust && canAutoAdjust())
 	{
@@ -2147,7 +2199,7 @@ F32 LLSettingsSky::getGamma() const
 F32 LLSettingsSky::getHDRMin(bool auto_adjust) const
 {
 	auto_adjust = auto_adjust || is_known_good_stock_sky(getAssetId());
-	if (mCanAutoAdjust && !auto_adjust)
+	if (isLegacy() && !auto_adjust)
 		return 0.f;
 
 	return mHDRMin;
@@ -2156,7 +2208,7 @@ F32 LLSettingsSky::getHDRMin(bool auto_adjust) const
 F32 LLSettingsSky::getHDRMax(bool auto_adjust) const
 {
 	auto_adjust = auto_adjust || is_known_good_stock_sky(getAssetId());
-	if (mCanAutoAdjust && !auto_adjust)
+	if (isLegacy() && !auto_adjust)
 		return 0.f;
 
 	return mHDRMax;
@@ -2165,7 +2217,7 @@ F32 LLSettingsSky::getHDRMax(bool auto_adjust) const
 F32 LLSettingsSky::getHDROffset(bool auto_adjust) const
 {
 	auto_adjust = auto_adjust || is_known_good_stock_sky(getAssetId());
-	if (mCanAutoAdjust && !auto_adjust)
+	if (isLegacy() && !auto_adjust)
 		return 1.0f;
 
 	return mHDROffset;
@@ -2174,7 +2226,7 @@ F32 LLSettingsSky::getHDROffset(bool auto_adjust) const
 F32 LLSettingsSky::getTonemapMix(bool auto_adjust) const
 {
 	auto_adjust = auto_adjust || is_known_good_stock_sky(getAssetId());
-	if (mCanAutoAdjust && !auto_adjust)
+	if (isLegacy() && !auto_adjust)
 	{
 		// legacy settings do not support tonemaping
 		return 0.0f;
@@ -2204,6 +2256,10 @@ void LLSettingsSky::setGlow(const LLColor3& val)
 	mGlow = val;
 	setLLSDDirty();
 }
+
+// +-------------------------------------------------------------------------+
+// | SUN, MOON AND STAR ACCESS                                               |
+// +-------------------------------------------------------------------------+
 
 F32 LLSettingsSky::getMaxY() const
 {
@@ -2361,5 +2417,5 @@ LLUUID LLSettingsSky::getNextBloomTextureId() const
 // if true, this sky is a candidate for auto-adjustment
 bool LLSettingsSky::canAutoAdjust() const
 {
-	return mCanAutoAdjust;
+	return isLegacy();
 }

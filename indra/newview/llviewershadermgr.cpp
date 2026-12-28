@@ -229,6 +229,7 @@ DXShaderProgram            gDeferredPostNoDoFProgram;
 DXShaderProgram            gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawmin/@camdrawmax/@camdrawalphamin/@camdrawalphamax/@camdrawcolor
 DXShaderProgram            gDeferredPostNoDoFNoiseProgram;
 DXShaderProgram            gStereoAnaglyphProgram;
+DXShaderProgram            gGreenScreenProgram; // [S24]
 DXShaderProgram            gDeferredWLSkyProgram;
 DXShaderProgram            gEnvironmentMapProgram;
 DXShaderProgram            gDeferredWLCloudProgram;
@@ -1261,6 +1262,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
             gSMAANeighborhoodBlendProgram[i].unload();
         }
         gCASProgram.unload();
+        gGreenScreenProgram.unload();
         gFSR1RcasProgram.unload();
         gFSR1EasuProgram.unload();
         for (int i = 0; i < KVFX_COUNT; ++i)
@@ -3175,6 +3177,20 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gStereoAnaglyphProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
         success = gStereoAnaglyphProgram.createShader();
         llassert(success);
+    }
+
+    if (success)
+    {   // [S24] not part of the 'success' chain: if it fails to build, the green screen simply stays off
+        gGreenScreenProgram.mName = "Green Screen Shader";
+        gGreenScreenProgram.mShaderFiles.clear();
+        gGreenScreenProgram.mShaderFiles.push_back(make_pair("deferred/stereoAnaglyphV.hlsl", DXShaderStage::Vertex));
+        gGreenScreenProgram.mShaderFiles.push_back(make_pair("deferred/greenScreenF.hlsl", DXShaderStage::Pixel));
+        gGreenScreenProgram.clearPermutations();
+        gGreenScreenProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
+        if (!gGreenScreenProgram.createShader())
+        {
+            LL_WARNS() << "Failed to create shader '" << gGreenScreenProgram.mName << "'" << LL_ENDL;
+        }
     }
 
     if (success)

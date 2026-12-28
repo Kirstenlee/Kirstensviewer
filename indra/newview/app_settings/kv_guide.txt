@@ -656,6 +656,26 @@ cmd: <command> --help
 - No remote execution: all commands are local to your viewer
 - No automated scanning: every action needs an explicit command
 
+[page OBS Recording]
+OBS Studio is a free recording program. The viewer does not include it and does not need it: these controls only drive a copy you have installed yourself, on the same computer. Until it is connected, the recording controls are greyed out.
+
+== Setting it up, once
+1. Install OBS Studio and start it.
+2. In OBS open Tools, then WebSocket Server Settings. Tick Enable WebSocket server. Note the port (normally 4455) and the password (Show Connect Info).
+3. In OBS add what you want recorded, usually a Game Capture of the viewer, and an audio capture of your desktop.
+4. In the viewer open Film, OBS Settings. Enter the port and password, then switch on Connect to OBS.
+
+== Recording
+- Film, OBS Recording (Ctrl+Alt+F11) starts and stops it, also with the interface hidden.
+- With Timecode follows recording on, each recording starts the timecode from zero as the next take, with its flash and beep once OBS is rolling, and stopping OBS stops it. This also happens if you start the recording in OBS itself.
+- With Name files by scene and take on, the finished file is renamed from the scene name in Timecode Settings and the take number, for example Beach_Take03. An existing file is never replaced.
+- With a green screen, OBS can replace the colour as it records: add a Chroma Key filter to the capture.
+
+== If it does not connect
+- OBS must be running with its WebSocket server enabled.
+- OBS refused the password: copy it again from Show Connect Info.
+- The password is kept in your viewer settings file as plain text.
+
 [page Troubleshooting]
 
 Common issues and solutions

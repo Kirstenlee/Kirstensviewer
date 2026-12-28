@@ -2796,18 +2796,12 @@
   <word en="Altitude-based shadow offset adjustment" to="Aanpassing van de schaduwverschuiving op basis van hoogte" />
   <word en="Spot Shadow Bias" to="Bias spotschaduw" />
   <word en="Spot Shadow Offset" to="Verschuiving spotschaduw" />
-  <word en="Tree Shadow Bias" to="Bias boomschaduw" />
-  <word en="Tree Shadow Offset" to="Verschuiving boomschaduw" />
   <word en="Max Local Lights" to="Max. lokale lichten" />
   <word en="Maximum number of local lights to render (0=unlimited)" to="Maximaal aantal lokale lichten om te renderen (0=onbeperkt)" />
   <word en="Enable Attached Lights" to="Bevestigde lichten inschakelen" />
   <word en="Spotlights in Non-Deferred Mode" to="Spotlichten in niet-deferred modus" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight-modus" />
   <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Lokale lichten buiten beeld doen niet meer mee in de strijd om renderprioriteit, zodat zichtbare lichten (en lichten bij je eigen avatar, die altijd behouden blijven, hoe de camera ook staat) voorrang krijgen op verre lichten buiten beeld. Maakt de belichting in complexe scènes veel stabieler. UIT = traditioneel LL-gedrag (geselecteerde lichten negeren afstand, verre lichten kunnen prioriteit afpakken)." />
-  <word en="Spotlight Shadow Bias" to="Bias spotlichtschaduw" />
-  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="Dieptebias voor spotlichtschaduwen (tegen acne/peter-panning)" />
-  <word en="Spotlight Shadow Offset" to="Verschuiving spotlichtschaduw" />
-  <word en="Projection offset for spotlight shadows" to="Projectieverschuiving voor spotlichtschaduwen" />
   <word en="Light Hold Time (s)" to="Vasthoudtijd licht (s)" />
   <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Minimale tijd dat een lokaal licht zijn laatste zichtbaarheidsstatus houdt voordat die mag omslaan. Dempt het resterende opflitsen bij grensgevallen aan de rand van het frustum - doet alleen echt iets als de HardLight-modus (hierboven) aanstaat. Handig op zwakkere systemen: cull agressief voor echte prestatiewinst en houd kort vast om dat zonder zichtbare flikkering te doen. 0 = direct/oorspronkelijk hard afkappen." />
   <word en="Frustum Cull Margin (m)" to="Marge frustum-culling (m)" />
@@ -2902,7 +2896,7 @@
   <word en="Reflection Contrast" to="Reflectiecontrast" />
   <word en="Contrast: low=soft, 1=normal, high=dramatic" to="Contrast: laag=zacht, 1=normaal, hoog=dramatisch" />
   <word en="Tonemap Everywhere!" to="Overal tonemappen!" />
-  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="Oude luchten (de standaardlucht en het standaardwater van Linden, of elke lucht van vóór HDR/sondes) zetten tonemapmix en belichting normaal geforceerd uit, zonder dat je daar omheen kunt bewerken - Lindens eigen lucht is een niet-aanpasbaar bibliotheekitem. Geeft oude luchten een heel kleine waarde voor reflectiesonde-ambiance (niet bewaard/opgeslagen), net groot genoeg om tonemap en belichting vrij te geven, zonder de omgevingsverlichting merkbaar te veranderen zoals volledige automatische aanpassing van oude luchten zou doen. Standaard uit om het normale gedrag van oude Linden-lucht en -water te behouden." />
+  <word en="Apply tone mapping and exposure to skies that do not support them: stock and older skies, or a reflection ambiance of zero. While on, older skies get only a very small ambient lift instead of the legacy sky auto adjustment (the four stock skies keep it). The sky itself is not changed. On by default." to="Past tonemapping en belichting toe op luchten die dit niet ondersteunen: standaard- en oudere luchten, of een reflectie-ambiance van nul. Zolang dit aan staat, krijgen oudere luchten slechts een heel kleine ophoging van het omgevingslicht in plaats van de automatische aanpassing van oude luchten (de vier standaardluchten behouden die). De lucht zelf wordt niet gewijzigd. Standaard aan." />
   <word en="Reflection Blur" to="Reflectievervaging" />
   <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="Vegen: 0=scherp (standaard, geen kosten), hoger=zachtere reflecties, maar met echte kosten van 16 samples per pixel, zelfs bij kleine waarden (het bruikbare bereik is klein - boven ~0.06-0.08 valt de vervaging weer uiteen in spookbeelden)" />
   <word en="Ambient Contribution" to="Omgevingsbijdrage" />
@@ -3129,7 +3123,6 @@
   <word en="Filtering" to="Filtering" />
   <word en="Cascade Throttling" to="Cascadebeperking" />
   <word en="Altitude Error" to="Hoogtefout" />
-  <word en="Spot and Tree" to="Spot en boom" />
   <word en="Local Lights" to="Lokale lichten" />
   <word en="Spot Shadows" to="Spotschaduwen" />
   <word en="Light Culling" to="Lichtculling" />
@@ -3508,4 +3501,58 @@
   <word en="Master" to="Hoofdvolume" />
   <word en="Gesture sounds" to="Geluiden van gebaren" />
   <word en="Click a name to mute it." to="Klik op een naam om te dempen." />
+  <word en="To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here." to="Ga eerst op het perceel staan om alleen de lucht of het water ervan te wijzigen. Een hele dag, of een onbewerkt item uit je inventaris, kan van hieruit worden toegepast." />
+  <word en="Noise gate" to="Ruisdrempel" />
+  <word en="Jaw opening" to="Kaakopening" />
+  <word en="Opening time" to="Openingstijd" />
+  <word en="Closing time" to="Sluittijd" />
+  <word en="Lip sync over animations" to="Voorrang voor lipsynchronisatie" />
+  <word en="Computer sound" to="Computergeluid" />
+  <word en="Everyone speaking in voice. Lipsync Animation must be on." to="Iedereen die via voice praat. Lipsynchroonanimatie moet aanstaan." />
+  <word en="Your avatar only, from the default microphone." to="Alleen jouw avatar, via de standaardmicrofoon." />
+  <word en="Your avatar only, from whatever the default output is playing." to="Alleen jouw avatar, op wat de standaarduitvoer afspeelt." />
+  <word en="That audio device could not be opened." to="Dat audioapparaat kon niet worden geopend." />
+  <word en="Defaults" to="Standaardwaarden" />
+  <word en="Only you see it. Audio is measured, never recorded or sent." to="Alleen jij ziet het. Geluid wordt gemeten, nooit opgenomen of verzonden." />
+  <word en="Vocal isolation" to="Steminisolatie" />
+  <word en="Open vowels (ah)" to="Open klinkers (a)" />
+  <word en="Wide vowels (ee)" to="Brede klinkers (ie)" />
+  <word en="Round vowels (oo)" to="Ronde klinkers (oe)" />
+  <word en="Hissed sounds (s)" to="Sisklanken (s)" />
+  <word en="Lip detail" to="Lipdetail" />
+  <word en="Closed lips (m b p)" to="Gesloten lippen (m b p)" />
+  <word en="Teeth on lip (f v)" to="Tanden op lip (f v)" />
+  <word en="Lips forward (oo)" to="Lippen vooruit (oe)" />
+  <word en="Green screen" to="Greenscreen" />
+  <word en="The moving scene from the login screen. For presentations, not for keying." to="De bewegende scène van het inlogscherm. Voor presentaties, niet om uit te knippen." />
+  <word en="One flat colour, for keying in video software." to="Eén egale kleur, om uit te knippen in videosoftware." />
+  <word en="Ctrl+Alt+F1 hides the interface, including this window." to="Ctrl+Alt+F1 verbergt de interface, ook dit venster." />
+  <word en="Timecode" to="Tijdcode" />
+  <word en="Counts" to="Telt" />
+  <word en="From start" to="Vanaf start" />
+  <word en="Time of day" to="Tijd van de dag" />
+  <word en="Frame rate" to="Beeldsnelheid" />
+  <word en="Top left" to="Linksboven" />
+  <word en="Top right" to="Rechtsboven" />
+  <word en="Bottom left" to="Linksonder" />
+  <word en="Bottom right" to="Rechtsonder" />
+  <word en="Bottom centre" to="Midden onder" />
+  <word en="Flash and beep on start" to="Flits en piep bij start" />
+  <word en="Show slate" to="Klapbord tonen" />
+  <word en="Take" to="Take" />
+  <word en="Reset takes" to="Takes resetten" />
+  <word en="Scene" to="Scène" />
+  <word en="Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden." to="Ctrl+Alt+F8 start en stopt, Ctrl+Alt+F10 reset, ook met verborgen interface." />
+  <word en="Connect to OBS" to="Verbinden met OBS" />
+  <word en="Timecode follows recording" to="Tijdcode volgt de opname" />
+  <word en="Name files by scene and take" to="Bestanden naar scène en take noemen" />
+  <word en="Connected to OBS." to="Verbonden met OBS." />
+  <word en="OBS refused the password." to="OBS weigerde het wachtwoord." />
+  <word en="Not connected." to="Niet verbonden." />
+  <word en="OBS does not appear to be installed." to="OBS lijkt niet geïnstalleerd." />
+  <word en="Looking for OBS. It must be running, with its WebSocket server on." to="OBS wordt gezocht. Het moet draaien, met de WebSocket-server aan." />
+  <word en="Stop recording" to="Opname stoppen" />
+  <word en="Start recording" to="Opname starten" />
+  <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="In OBS: Hulpmiddelen, WebSocket-serverinstellingen. Zie de S24-gids, OBS Recording." />
+  <word en="Password" to="Wachtwoord" />
 </words>

@@ -1010,18 +1010,12 @@ Shadow Offset Error (Altitude)		Fejl i skyggeforskydning (højde)
 Altitude-based shadow offset adjustment		Højdebaseret justering af skyggeforskydning
 Spot Shadow Bias		Skyggebias for spotlys
 Spot Shadow Offset		Spotskyggers offset
-Tree Shadow Bias		Skyggebias for træer
-Tree Shadow Offset		Træskyggers offset
 Max Local Lights		Maks. lokale lys
 Maximum number of local lights to render (0=unlimited)		Største antal lokale lys, der gengives (0=ubegrænset)
 Enable Attached Lights		Aktivér vedhæftede lys
 Spotlights in Non-Deferred Mode		Spotlys i ikke-udskudt tilstand
 ⚡ HardLight Mode		⚡ HardLight-tilstand
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Udelukker lokale lys uden for skærmen fra at konkurrere om gengivelsesprioritet, så synlige lys (og lys nær din egen avatar, som altid beholdes uanset kameraets udsnit) får forrang for fjerne lys uden for skærmen. Giver markant mere stabil belysning i komplekse scener. FRA = traditionel LL-adfærd (valgte lys omgår afstand, fjerne lys kan stjæle prioritet).
-Spotlight Shadow Bias		Projektørskyggers bias
-Depth bias for spotlight shadows (reduce acne/peter-panning)		Dybdebias for skygger fra spotlys (mindsker acne/peter-panning)
-Spotlight Shadow Offset		Projektørskyggers offset
-Projection offset for spotlight shadows		Projektionsforskydning for skygger fra spotlys
 Light Hold Time (s)		Holdetid for lys (s)
 Frustum Cull Margin (m)		Margen for frustum culling (m)
 Min Light Radius (m)		Min. lysradius (m)
@@ -1326,7 +1320,6 @@ Shadow Core		Skyggernes kerne
 Filtering		Filtrering
 Cascade Throttling		Kaskadedrosling
 Altitude Error		Højdefejl
-Spot and Tree		Spot og træer
 Local Lights		Lokale lys
 Spot Shadows		Spotskygger
 Light Culling		Lys-culling
@@ -3587,3 +3580,57 @@ Apply		Anvend
 Applied. Closing now keeps this look.		Anvendt. Udseendet bevares nu, når du lukker.
 Changes show at once. Closing without Apply puts the old look back.		Ændringer vises med det samme. Lukker du uden at trykke Anvend, kommer det gamle udseende tilbage.
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Klassisk bruger de gamle vinduesbilleder, så valgene nedenfor gælder ikke for den. Udskilte vinduer er altid firkantede, uden skygge, skær eller sløring. Frostet sløring kræver et gennemsigtigt vindue.
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		Stå på parcellen for kun at ændre dens himmel eller vand. En hel dag eller et uredigeret emne fra din beholdning kan anvendes herfra.
+Noise gate		Støjgrænse
+Jaw opening		Kæbeåbning
+Opening time		Åbningstid
+Closing time		Lukketid
+Lip sync over animations		Læbesynkronisering før animationer
+Computer sound		Computerlyd
+Everyone speaking in voice. Lipsync Animation must be on.		Alle, der taler i stemmechat. Læbeanimation skal være slået til.
+Your avatar only, from the default microphone.		Kun din avatar, fra standardmikrofonen.
+Your avatar only, from whatever the default output is playing.		Kun din avatar, ud fra det, standardudgangen afspiller.
+That audio device could not be opened.		Lydenheden kunne ikke åbnes.
+Defaults		Standarder
+Only you see it. Audio is measured, never recorded or sent.		Kun du ser det. Lyden måles, men optages eller sendes aldrig.
+Vocal isolation		Stemmeisolering
+Open vowels (ah)		Åbne vokaler (a)
+Wide vowels (ee)		Brede vokaler (i)
+Round vowels (oo)		Runde vokaler (u)
+Hissed sounds (s)		Hvislelyde (s)
+Lip detail		Læbedetaljer
+Closed lips (m b p)		Lukkede læber (m b p)
+Teeth on lip (f v)		Tænder mod læben (f v)
+Lips forward (oo)		Læber frem (u)
+Green screen		Green screen
+The moving scene from the login screen. For presentations, not for keying.		Den bevægelige scene fra login-skærmen. Til præsentationer, ikke til keying.
+One flat colour, for keying in video software.		Én jævn farve til keying i videoprogrammer.
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 skjuler brugerfladen, også dette vindue.
+Timecode		Tidskode
+Counts		Tæller
+From start		Fra start
+Time of day		Klokkeslæt
+Frame rate		Billedhastighed
+Top left		Øverst t.v.
+Top right		Øverst t.h.
+Bottom left		Nederst t.v.
+Bottom right		Nederst t.h.
+Bottom centre		Nederst i midten
+Flash and beep on start		Blink og bip ved start
+Show slate		Vis klaptræ
+Take		Optagelse
+Reset takes		Nulstil optagelser
+Scene		Scene
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 starter og stopper, Ctrl+Alt+F10 nulstiller, også når brugerfladen er skjult.
+Connect to OBS		Forbind til OBS
+Timecode follows recording		Tidskoden følger optagelsen
+Name files by scene and take		Navngiv filer efter scene og optagelse
+Connected to OBS.		Forbundet til OBS.
+OBS refused the password.		OBS afviste adgangskoden.
+Not connected.		Ikke forbundet.
+OBS does not appear to be installed.		OBS ser ikke ud til at være installeret.
+Looking for OBS. It must be running, with its WebSocket server on.		Søger efter OBS. Det skal køre med WebSocket-serveren slået til.
+Stop recording		Stop optagelse
+Start recording		Start optagelse
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		I OBS: Tools, WebSocket Server Settings. Se S24-guiden, OBS Recording.
+Password		Adgangskode

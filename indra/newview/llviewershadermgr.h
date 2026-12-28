@@ -309,6 +309,7 @@ extern DXShaderProgram         gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camd
 
 // Final stereo composite; see stereoAnaglyphF.hlsl.
 extern DXShaderProgram         gStereoAnaglyphProgram;
+extern DXShaderProgram         gGreenScreenProgram;
 extern DXShaderProgram         gDeferredPostGammaCorrectProgram;
 extern DXShaderProgram         gLegacyPostGammaCorrectProgram;
 extern DXShaderProgram         gDeferredPostTonemapProgram;

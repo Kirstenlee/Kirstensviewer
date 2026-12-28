@@ -103,12 +103,6 @@ void LLDrawPoolTree::endDeferredPass(S32 pass)
 void LLDrawPoolTree::beginShadowPass(S32 pass)
 {
 
-    static LLCachedControl<F32> shadow_offset(gSavedSettings, "RenderDeferredTreeShadowOffset");
-    static LLCachedControl<F32> shadow_bias(gSavedSettings, "RenderDeferredTreeShadowBias");
-    // gDX.setPolygonOffset(): LLDrawPoolTree has no DX*-specific counterpart
-    // (used under both backends), so this call is real, not dead code.
-    gDX.setPolygonOffset(shadow_offset(), shadow_bias());
-
     LLEnvironment& environment = LLEnvironment::instance();
 
     gDeferredTreeShadowProgram.bind();
@@ -123,11 +117,6 @@ void LLDrawPoolTree::renderShadow(S32 pass)
 
 void LLDrawPoolTree::endShadowPass(S32 pass)
 {
-    static LLCachedControl<F32> spot_shadow_offset(gSavedSettings, "RenderDeferredSpotShadowOffset");
-    static LLCachedControl<F32> spot_shadow_bias(gSavedSettings, "RenderDeferredSpotShadowBias");
-    // gDX.setPolygonOffset(), see beginShadowPass()'s comment. Uses
-    // LLCachedControl rather than a raw gSavedSettings lookup.
-    gDX.setPolygonOffset(spot_shadow_offset(), spot_shadow_bias());
     gDeferredTreeShadowProgram.unbind();
 }
 

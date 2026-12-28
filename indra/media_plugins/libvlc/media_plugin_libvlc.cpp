@@ -65,6 +65,7 @@ private:
 	void resetVLC();
 	void setVolume(const F64 volume);
 	void setVolumeVLC();
+	void createEqualizer();
 	void updateTitle(const char* title);
 
 	static void* lock(void* data, void** p_pixels);
@@ -80,6 +81,7 @@ private:
 	libvlc_media_t* mLibVLCMedia;
 	libvlc_media_player_t* mLibVLCMediaPlayer;
 	libvlc_equalizer_t* mLibVLCEqualizer; // S24 - 10-band equalizer
+	bool mEQEnabled; // [S24] a new player starts without it, so playMedia() needs to know
 
 	struct mLibVLCContext
 	{
@@ -104,6 +106,10 @@ private:
 	void sendMetadataUpdate();
 };
 
+// +-------------------------------------------------------------------------+
+// | SETUP AND TEARDOWN                                                      |
+// +-------------------------------------------------------------------------+
+
 ////////////////////////////////////////////////////////////////////////////////
 //
 MediaPluginLibVLC::MediaPluginLibVLC(LLPluginInstance::sendMessageFunction host_send_func, void *host_user_data) :
@@ -120,6 +126,7 @@ MediaPluginBase(host_send_func, host_user_data)
 	mLibVLCMedia = 0;
 	mLibVLCMediaPlayer = 0;
 	mLibVLCEqualizer = 0; // S24
+	mEQEnabled = false;
 
 	mCurVolume = 0.0;
 
@@ -149,6 +156,10 @@ MediaPluginLibVLC::~MediaPluginLibVLC()
 		mLibVLCEqualizer = NULL;
 	}
 }
+
+// +-------------------------------------------------------------------------+
+// | VIDEO CALLBACKS                                                         |
+// +-------------------------------------------------------------------------+
 
 /////////////////////////////////////////////////////////////////////////////////
 //
@@ -238,6 +249,10 @@ void MediaPluginLibVLC::setDurationDirty()
 
     sendMessage(message);
 }
+
+// +-------------------------------------------------------------------------+
+// | PLAYER EVENTS                                                           |
+// +-------------------------------------------------------------------------+
 
 ////////////////////////////////////////////////////////////////////////////////
 //
@@ -500,6 +515,10 @@ void MediaPluginLibVLC::eventCallbacks(const libvlc_event_t* event, void* ptr)
 	}
 }
 
+// +-------------------------------------------------------------------------+
+// | PLAYBACK                                                                |
+// +-------------------------------------------------------------------------+
+
 ////////////////////////////////////////////////////////////////////////////////
 //
 void MediaPluginLibVLC::playMedia()
@@ -630,20 +649,10 @@ void MediaPluginLibVLC::playMedia()
 	// it in mCurVolume and set it again here so that volume levels are correctly initialized
 	setVolume(mCurVolume);
 
-	// S24 - Initialize 10-band equalizer if not already created
-	if (!mLibVLCEqualizer)
+	// [S24] the player is new each time and does not inherit the equalizer
+	if (mEQEnabled && mLibVLCEqualizer)
 	{
-		mLibVLCEqualizer = libvlc_audio_equalizer_new();
-		if (mLibVLCEqualizer)
-		{
-			// VLC 10-band frequencies: 60, 170, 310, 600, 1K, 3K, 6K, 12K, 14K, 16K Hz
-			// Initialize all bands to 0 dB (flat) and preamp to 0
-			for (unsigned i = 0; i < 10; ++i)
-			{
-				libvlc_audio_equalizer_set_amp_at_index(mLibVLCEqualizer, 0.0f, i);
-			}
-			libvlc_audio_equalizer_set_preamp(mLibVLCEqualizer, 0.0f);
-		}
+		libvlc_media_player_set_equalizer(mLibVLCMediaPlayer, mLibVLCEqualizer);
 	}
 
 	setStatus(STATUS_LOADED);
@@ -749,6 +758,23 @@ void MediaPluginLibVLC::setVolume(const F64 volume)
 
 	setVolumeVLC();
 }
+
+// +-------------------------------------------------------------------------+
+// | EQUALIZER                                                               |
+// +-------------------------------------------------------------------------+
+
+// [S24] flat until the host sends its settings
+void MediaPluginLibVLC::createEqualizer()
+{
+	if (!mLibVLCEqualizer)
+	{
+		mLibVLCEqualizer = libvlc_audio_equalizer_new();
+	}
+}
+
+// +-------------------------------------------------------------------------+
+// | HOST MESSAGES                                                           |
+// +-------------------------------------------------------------------------+
 
 ////////////////////////////////////////////////////////////////////////////////
 //
@@ -932,24 +958,12 @@ void MediaPluginLibVLC::receiveMessage(const char* message_string)
 			// S24 - Equalizer init
 			else if (message_name == "eq_init")
 			{
-				if (!mLibVLCEqualizer)
-				{
-					mLibVLCEqualizer = libvlc_audio_equalizer_new();
-					if (mLibVLCEqualizer)
-					{
-						// VLC 10-band frequencies: 60, 170, 310, 600, 1K, 3K, 6K, 12K, 14K, 16K Hz
-						// Initialize all bands to 0 dB (flat)
-						for (unsigned i = 0; i < 10; ++i)
-						{
-							libvlc_audio_equalizer_set_amp_at_index(mLibVLCEqualizer, 0.0f, i);
-						}
-						libvlc_audio_equalizer_set_preamp(mLibVLCEqualizer, 0.0f);
-					}
-				}
+				createEqualizer();
 			}
 			// S24 - Equalizer cleanup
 			else if (message_name == "eq_cleanup")
 			{
+				mEQEnabled = false;
 				if (mLibVLCEqualizer)
 				{
 					if (mLibVLCMediaPlayer)
@@ -963,7 +977,9 @@ void MediaPluginLibVLC::receiveMessage(const char* message_string)
 			// S24 - Equalizer update
 			else if (message_name == "eq_update")
 			{
-				if (mLibVLCEqualizer && mLibVLCMediaPlayer)
+				// [S24] kept even with no player yet, for playMedia() to apply
+				createEqualizer();
+				if (mLibVLCEqualizer)
 				{
 					bool enabled = message_in.getValueBoolean("enabled");
 					F32 preamp = (F32)message_in.getValueReal("preamp");
@@ -981,13 +997,10 @@ void MediaPluginLibVLC::receiveMessage(const char* message_string)
 					}
 
 					// Apply or disable EQ
-					if (enabled)
+					mEQEnabled = enabled;
+					if (mLibVLCMediaPlayer)
 					{
-						libvlc_media_player_set_equalizer(mLibVLCMediaPlayer, mLibVLCEqualizer);
-					}
-					else
-					{
-						libvlc_media_player_set_equalizer(mLibVLCMediaPlayer, NULL);
+						libvlc_media_player_set_equalizer(mLibVLCMediaPlayer, enabled ? mLibVLCEqualizer : NULL);
 					}
 				}
 			}

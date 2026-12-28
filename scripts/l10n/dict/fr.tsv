@@ -1010,18 +1010,12 @@ Shadow Offset Error (Altitude)		Erreur de décalage d'ombre (altitude)
 Altitude-based shadow offset adjustment		Ajustement du décalage des ombres selon l'altitude
 Spot Shadow Bias		Biais d'ombre spot
 Spot Shadow Offset		Décalage d'ombre spot
-Tree Shadow Bias		Biais d'ombre des arbres
-Tree Shadow Offset		Décalage d'ombre des arbres
 Max Local Lights		Lumières locales max.
 Maximum number of local lights to render (0=unlimited)		Nombre maximal de lumières locales à afficher (0=illimité)
 Enable Attached Lights		Activer les lumières portées
 Spotlights in Non-Deferred Mode		Projecteurs en mode non différé
 ⚡ HardLight Mode		⚡ Mode HardLight
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Exclut les lumières locales hors écran de la compétition pour la priorité de rendu : les lumières visibles (et celles proches de votre avatar, toujours conservées quel que soit le cadrage) passent avant les lumières lointaines hors écran. Améliore fortement la stabilité de l'éclairage dans les scènes complexes. DÉSACTIVÉ = comportement LL traditionnel (les lumières sélectionnées ignorent la distance, les lumières lointaines peuvent voler la priorité).
-Spotlight Shadow Bias		Biais d'ombre des spots
-Depth bias for spotlight shadows (reduce acne/peter-panning)		Biais de profondeur des ombres des spots (réduit l'acné/le décollement)
-Spotlight Shadow Offset		Décalage d'ombre des spots
-Projection offset for spotlight shadows		Décalage de projection des ombres des spots
 Light Hold Time (s)		Maintien des lumières (s)
 Frustum Cull Margin (m)		Marge du Frustum Culling (m)
 Min Light Radius (m)		Rayon min. des lumières (m)
@@ -1326,7 +1320,6 @@ Shadow Core		Base des ombres
 Filtering		Filtrage
 Cascade Throttling		Cadence des cascades
 Altitude Error		Erreur d'altitude
-Spot and Tree		Spots et arbres
 Local Lights		Lumières locales
 Spot Shadows		Ombres des spots
 Light Culling		Élagage lumières
@@ -3587,3 +3580,57 @@ Apply		Appliquer
 Applied. Closing now keeps this look.		Appliqué. La fermeture conservera cette apparence.
 Changes show at once. Closing without Apply puts the old look back.		Les changements sont visibles aussitôt. Fermer sans Appliquer rétablit l’ancienne apparence.
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Classique utilise les anciennes images de fenêtre : les choix ci-dessous ne s’y appliquent pas. Les fenêtres détachées sont toujours carrées, sans ombre, halo ni flou. Le flou dépoli nécessite une fenêtre translucide.
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		Pour modifier uniquement le ciel ou l'eau d'une parcelle, placez-vous d'abord dessus. Une journée entière ou un élément non modifié de l'inventaire peut être appliqué d'ici.
+Noise gate		Seuil de bruit
+Jaw opening		Ouverture de la mâchoire
+Opening time		Temps d'ouverture
+Closing time		Temps de fermeture
+Lip sync over animations		Priorité à la synchro labiale
+Computer sound		Son de l'ordinateur
+Everyone speaking in voice. Lipsync Animation must be on.		Toutes les personnes qui parlent en vocal. L'animation de synchro labiale doit être activée.
+Your avatar only, from the default microphone.		Votre avatar uniquement, depuis le micro par défaut.
+Your avatar only, from whatever the default output is playing.		Votre avatar uniquement, d'après ce que joue la sortie par défaut.
+That audio device could not be opened.		Impossible d'ouvrir ce périphérique audio.
+Defaults		Par défaut
+Only you see it. Audio is measured, never recorded or sent.		Vous seul le voyez. Le son est mesuré, jamais enregistré ni envoyé.
+Vocal isolation		Isolation de la voix
+Open vowels (ah)		Voyelles ouvertes (a)
+Wide vowels (ee)		Voyelles étirées (i)
+Round vowels (oo)		Voyelles arrondies (ou)
+Hissed sounds (s)		Sons sifflants (s)
+Lip detail		Détail des lèvres
+Closed lips (m b p)		Lèvres closes (m b p)
+Teeth on lip (f v)		Dents sur la lèvre (f v)
+Lips forward (oo)		Lèvres en avant (ou)
+Green screen		Fond vert
+The moving scene from the login screen. For presentations, not for keying.		La scène animée de l'écran de connexion. Pour les présentations, pas pour l'incrustation.
+One flat colour, for keying in video software.		Une couleur unie, pour l'incrustation dans un logiciel vidéo.
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 masque l'interface, y compris cette fenêtre.
+Timecode		Timecode
+Counts		Compte
+From start		Depuis le départ
+Time of day		Heure du jour
+Frame rate		Images/s
+Top left		Haut gauche
+Top right		Haut droite
+Bottom left		Bas gauche
+Bottom right		Bas droite
+Bottom centre		Bas centre
+Flash and beep on start		Flash et bip au départ
+Show slate		Afficher le clap
+Take		Prise
+Reset takes		Réinit. les prises
+Scene		Scène
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 démarre et arrête, Ctrl+Alt+F10 remet à zéro, même interface masquée.
+Connect to OBS		Se connecter à OBS
+Timecode follows recording		Le timecode suit l'enregistrement
+Name files by scene and take		Nommer par scène et prise
+Connected to OBS.		Connecté à OBS.
+OBS refused the password.		OBS a refusé le mot de passe.
+Not connected.		Non connecté.
+OBS does not appear to be installed.		OBS ne semble pas installé.
+Looking for OBS. It must be running, with its WebSocket server on.		Recherche d'OBS. Il doit être ouvert, serveur WebSocket activé.
+Stop recording		Arrêter l'enregistrement
+Start recording		Démarrer l'enregistrement
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		Dans OBS : Outils, Paramètres du serveur WebSocket. Voir le guide S24, OBS Recording.
+Password		Mot de passe

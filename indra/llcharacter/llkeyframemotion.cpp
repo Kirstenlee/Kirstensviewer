@@ -130,6 +130,53 @@ U32 LLKeyframeMotion::JointMotionList::dumpDiagInfo()
 
 //-----------------------------------------------------------------------------
 // ScaleCurve::ScaleCurve()
+// +-------------------------------------------------------------------------+
+// | CURVE SMOOTHING                                                         |
+// +-------------------------------------------------------------------------+
+
+bool LLKeyframeMotion::sSmoothAnimation = false;
+
+namespace
+{
+	// slope at a key, from the straight slopes either side of it; flat at a turn, so the curve never overshoots
+	F32 key_slope(F32 before, F32 after, F32 gap_before, F32 gap_after)
+	{
+		if (before * after <= 0.f)
+		{
+			return 0.f;
+		}
+		const F32 w1 = 2.f * gap_after + gap_before;
+		const F32 w2 = gap_after + 2.f * gap_before;
+		return (w1 + w2) / (w1 / before + w2 / after);
+	}
+
+	// Four keys p0..p3 at t0..t3, sampled u of the way from p1 to p2. Each component is a monotone
+	// cubic. At either end of a curve there is no outer key, and the straight slope is used.
+	template <S32 N>
+	void smooth_keys(const F32* p0, const F32* p1, const F32* p2, const F32* p3,
+					 F32 t0, F32 t1, F32 t2, F32 t3, F32 u, F32* out)
+	{
+		const F32 gap = t2 - t1;
+		const F32 u2 = u * u;
+		const F32 u3 = u2 * u;
+		for (S32 i = 0; i < N; ++i)
+		{
+			const F32 straight = (p2[i] - p1[i]) / gap;
+			const F32 slope1 = p0 ? key_slope((p1[i] - p0[i]) / (t1 - t0), straight, t1 - t0, gap) : straight;
+			const F32 slope2 = p3 ? key_slope(straight, (p3[i] - p2[i]) / (t3 - t2), gap, t3 - t2) : straight;
+			out[i] = (2.f * u3 - 3.f * u2 + 1.f) * p1[i] + (u3 - 2.f * u2 + u) * gap * slope1
+				   + (3.f * u2 - 2.f * u3) * p2[i] + (u3 - u2) * gap * slope2;
+		}
+	}
+
+	// q and -q are the same rotation: take the one nearer to ref, or the curve goes the long way round
+	LLQuaternion nearest(const LLQuaternion& q, const LLQuaternion& ref)
+	{
+		const F32 dot = q.mQ[0] * ref.mQ[0] + q.mQ[1] * ref.mQ[1] + q.mQ[2] * ref.mQ[2] + q.mQ[3] * ref.mQ[3];
+		return dot < 0.f ? LLQuaternion(-q.mQ[0], -q.mQ[1], -q.mQ[2], -q.mQ[3]) : q;
+	}
+}
+
 //-----------------------------------------------------------------------------
 LLKeyframeMotion::ScaleCurve::ScaleCurve()
 {
@@ -266,7 +313,28 @@ LLQuaternion LLKeyframeMotion::RotationCurve::getValue(F32 time, F32 duration)
 		}
 
 		F32 u = (time - index_before) / (index_after - index_before);
-		value = interp(u, rot_before, rot_after);
+		if (sSmoothAnimation && mInterpolationType != IT_STEP && right != mKeys.end())
+		{
+			key_map_t::iterator next = right; ++next;
+			const bool has_prev = left != mKeys.begin();
+			const bool has_next = next != mKeys.end();
+			key_map_t::iterator prev = left;
+			if (has_prev) { --prev; }
+
+			const LLQuaternion q1 = rot_before.mRotation;
+			const LLQuaternion q2 = nearest(rot_after.mRotation, q1);
+			const LLQuaternion q0 = has_prev ? nearest(prev->second.mRotation, q1) : q1;
+			const LLQuaternion q3 = has_next ? nearest(next->second.mRotation, q2) : q2;
+
+			smooth_keys<4>(has_prev ? q0.mQ : nullptr, q1.mQ, q2.mQ, has_next ? q3.mQ : nullptr,
+						   has_prev ? prev->first : index_before, index_before, index_after,
+						   has_next ? next->first : index_after, u, value.mQ);
+			value.normalize();
+		}
+		else
+		{
+			value = interp(u, rot_before, rot_after);
+		}
 	}
 	return value;
 }
@@ -347,7 +415,23 @@ LLVector3 LLKeyframeMotion::PositionCurve::getValue(F32 time, F32 duration)
 		}
 
 		F32 u = (time - index_before) / (index_after - index_before);
-		value = interp(u, pos_before, pos_after);
+		if (sSmoothAnimation && mInterpolationType != IT_STEP && right != mKeys.end())
+		{
+			key_map_t::iterator next = right; ++next;
+			const bool has_prev = left != mKeys.begin();
+			const bool has_next = next != mKeys.end();
+			key_map_t::iterator prev = left;
+			if (has_prev) { --prev; }
+
+			smooth_keys<3>(has_prev ? prev->second.mPosition.mV : nullptr, pos_before.mPosition.mV,
+						   pos_after.mPosition.mV, has_next ? next->second.mPosition.mV : nullptr,
+						   has_prev ? prev->first : index_before, index_before, index_after,
+						   has_next ? next->first : index_after, u, value.mV);
+		}
+		else
+		{
+			value = interp(u, pos_before, pos_after);
+		}
 	}
 
 	llassert(value.isFinite());
@@ -681,7 +765,7 @@ bool LLKeyframeMotion::onActivate()
 //-----------------------------------------------------------------------------
 // LLKeyframeMotion::onUpdate()
 //-----------------------------------------------------------------------------
-bool LLKeyframeMotion::onUpdate(F32 time, U8* joint_mask)
+bool LLKeyframeMotion::onUpdate(F64 time, U8* joint_mask)
 {
 	// llassert(time >= 0.f);		// This will fire
 	time = llmax(0.f, time);
@@ -797,13 +881,13 @@ void LLKeyframeMotion::onDeactivate()
 // setStopTime()
 //-----------------------------------------------------------------------------
 // time is in seconds since character creation
-void LLKeyframeMotion::setStopTime(F32 time)
+void LLKeyframeMotion::setStopTime(F64 time)
 {
 	LLMotion::setStopTime(time);
 
 	if (mJointMotionList->mLoop && mJointMotionList->mLoopOutPoint != mJointMotionList->mDuration)
 	{
-		F32 start_loop_time = mActivationTimestamp + mJointMotionList->mLoopInPoint;
+		F64 start_loop_time = mActivationTimestamp + mJointMotionList->mLoopInPoint; // [S24] F64: absolute times
 		F32 loop_fraction_time;
 		if (mJointMotionList->mLoopOutPoint == mJointMotionList->mLoopInPoint)
 		{

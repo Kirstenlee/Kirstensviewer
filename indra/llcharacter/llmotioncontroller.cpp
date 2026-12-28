@@ -297,12 +297,12 @@ void LLMotionController::setTimeStep(F32 step)
 			 iter != mActiveMotions.end(); ++iter)
 		{
 			LLMotion* motionp = *iter;
-			F32 activation_time = motionp->mActivationTimestamp;
-			motionp->mActivationTimestamp = (F32)(llfloor(activation_time / step)) * step;
+			F64 activation_time = motionp->mActivationTimestamp;
+			motionp->mActivationTimestamp = floor(activation_time / step) * step;
             bool stopped = motionp->isStopped();
-			motionp->setStopTime((F32)(llfloor(motionp->getStopTime() / step)) * step);
+			motionp->setStopTime(floor(motionp->getStopTime() / step) * step);
 			motionp->setStopped(stopped);
-			motionp->mSendStopTimestamp = (F32)llfloor(motionp->mSendStopTimestamp / step) * step;
+			motionp->mSendStopTimestamp = floor(motionp->mSendStopTimestamp / step) * step;
 		}
 	}
 }
@@ -878,8 +878,8 @@ void LLMotionController::updateMotions(bool force_update)
     bool use_quantum = (mTimeStep != 0.f);
 
 	// Always update mPrevTimerElapsed
-	F32 cur_time = mTimer.getElapsedTimeF32();
-	F32 delta_time = cur_time - mPrevTimerElapsed;
+	F64 cur_time = mTimer.getElapsedTimeF64(); // [S24] F64 throughout: see getElapsedTimeF64()
+	F64 delta_time = cur_time - mPrevTimerElapsed;
 	mPrevTimerElapsed = cur_time;
 	mLastTime = mAnimTime;
 
@@ -889,19 +889,19 @@ void LLMotionController::updateMotions(bool force_update)
 	// Update timing info for this time step.
 	if (!mPaused)
 	{
-		F32 update_time = mAnimTime + delta_time * mTimeFactor;
+		F64 update_time = mAnimTime + delta_time * mTimeFactor;
 		if (use_quantum)
 		{
-			F32 time_interval = fmodf(update_time, mTimeStep);
+			F64 time_interval = fmod(update_time, (F64)mTimeStep);
 
 			// always animate *ahead* of actual time
-			S32 quantum_count = llmax(0, llfloor((update_time - time_interval) / mTimeStep)) + 1;
+			S32 quantum_count = llmax(0, (S32)floor((update_time - time_interval) / mTimeStep)) + 1;
 			if (quantum_count == mTimeStepCount)
 			{
 				// we're still in same time quantum as before, so just interpolate and exit
 				if (!mPaused)
 				{
-					F32 interp = time_interval / mTimeStep;
+					F32 interp = (F32)(time_interval / mTimeStep);
 					mPoseBlender.interpolate(interp - mLastInterp);
 					mLastInterp = interp;
 				}
@@ -916,7 +916,7 @@ void LLMotionController::updateMotions(bool force_update)
 			clearBlenders();
 
 			mTimeStepCount = quantum_count;
-			mAnimTime = (F32)quantum_count * mTimeStep;
+			mAnimTime = (F64)quantum_count * mTimeStep;
 			mLastInterp = 0.f;
 		}
 		else
@@ -968,8 +968,8 @@ void LLMotionController::updateMotionsMinimal()
 {
 	// S24 : keep the animation clock moving while the pose work is skipped, otherwise
 	// the avatar resumes from its old animation state (couple animations desync)
-	F32 cur_time = mTimer.getElapsedTimeF32();
-	F32 delta_time = cur_time - mPrevTimerElapsed;
+	F64 cur_time = mTimer.getElapsedTimeF64(); // [S24] F64 throughout: see getElapsedTimeF64()
+	F64 delta_time = cur_time - mPrevTimerElapsed;
 	mPrevTimerElapsed = cur_time;
 	mLastTime = mAnimTime;
 	if (!mPaused)
@@ -1003,7 +1003,7 @@ void LLMotionController::updateMotionsMinimal()
 //-----------------------------------------------------------------------------
 // activateMotionInstance()
 //-----------------------------------------------------------------------------
-bool LLMotionController::activateMotionInstance(LLMotion *motion, F32 time)
+bool LLMotionController::activateMotionInstance(LLMotion *motion, F64 time)
 {
 	// It's not clear why the getWeight() line seems to be crashing this, but
 	// hopefully this fixes it.
@@ -1179,7 +1179,7 @@ void LLMotionController::flushAllMotions()
 	{
 		motion_list_t::iterator curiter = iter++;
 		LLMotion* motionp = *curiter;
-		F32 dtime = mAnimTime - motionp->mActivationTimestamp;
+		F64 dtime = mAnimTime - motionp->mActivationTimestamp;
 		active_motions.push_back(std::make_pair(motionp->getID(),dtime));
 		motionp->deactivate(); // don't call deactivateMotionInstance() because we are going to reactivate it
 	}

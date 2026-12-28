@@ -360,6 +360,15 @@ set(viewer_SOURCE_FILES
     kvchatlog.cpp
     kvchatpeople.cpp
     kvlang.cpp
+    kvlipsync.cpp
+    kvfloaterlipsync.cpp
+    kvautoheight.cpp
+    kvfloatergreenscreen.cpp
+    kvfloaterobs.cpp
+    kvobs.cpp
+    kvobslink.cpp
+    kvfloatertimecode.cpp
+    kvtimecode.cpp
     kvappearance.cpp
     kvlandtabs.cpp
     kvscreenpick.cpp
@@ -1101,6 +1110,12 @@ set(viewer_HEADER_FILES
     kvchatlog.h
     kvchatpeople.h
     kvlang.h
+    kvautoheight.h
+    kvlipsync.h
+    kvobs.h
+    kvobslink.h
+    kvtimecode.h
+    kvlipanalysis.h
     kvappearance.h
     kvlandtabs.h
     kvscreenpick.h

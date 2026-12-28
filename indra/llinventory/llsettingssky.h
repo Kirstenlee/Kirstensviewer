@@ -106,6 +106,9 @@ public:
     static const F32 DEFAULT_AUTO_ADJUST_PROBE_AMBIANCE;
     static F32 sAutoAdjustProbeAmbiance;
 
+    // [S24] RenderTonemapEverywhere: skies without HDR are read as HDR, their own data is left alone
+    static bool sTonemapEverywhere;
+
     typedef PTR_NAMESPACE::shared_ptr<LLSettingsSky> ptr_t;
 
     //---------------------------------------------------------------------
@@ -143,6 +146,8 @@ public:
     // get the probe ambiance setting as stored in the sky settings asset
     // auto_adjust - if true and canAutoAdjust() is true, return 1.0
     F32 getReflectionProbeAmbiance(bool auto_adjust = false) const;
+    // [S24] as stored in the sky, without any override; for editing
+    F32 getStoredReflectionProbeAmbiance() const { return mReflectionProbeAmbiance; }
 
     // Return first (only) profile layer represented in LLSD
     LLSD getRayleighConfig() const;
@@ -348,6 +353,9 @@ public:
 
     // if true, this sky is a candidate for auto-adjustment
     bool canAutoAdjust() const;
+
+private:
+    bool isLegacy() const { return mCanAutoAdjust && !sTonemapEverywhere; }
 
 protected:
     static const std::string SETTING_LEGACY_EAST_ANGLE;

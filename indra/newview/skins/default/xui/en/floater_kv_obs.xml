@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<floater
+ legacy_header_height="18"
+ can_minimize="true"
+ can_resize="false"
+ height="372"
+ layout="topleft"
+ name="kv_obs"
+ help_topic="kv_obs"
+ save_rect="true"
+ title="OBS Recording"
+ width="340">
+
+  <kv_obs_view
+   follows="all"
+   height="350"
+   layout="topleft"
+   left="0"
+   name="obs_view"
+   top="22"
+   width="340" />
+
+  <line_editor
+   control_name="KVOBSPort"
+   follows="left|bottom"
+   height="20"
+   layout="topleft"
+   left="98"
+   max_length_chars="5"
+   name="port"
+   top="318"
+   width="70" />
+
+  <line_editor
+   control_name="KVOBSPassword"
+   follows="left|bottom"
+   height="20"
+   is_password="true"
+   layout="topleft"
+   left="98"
+   max_length_chars="80"
+   name="password"
+   top="344"
+   width="228" />
+
+</floater>

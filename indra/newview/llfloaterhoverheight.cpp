@@ -66,6 +66,9 @@ bool LLFloaterHoverHeight::postBuild()
     KVPickView* ground = getChild<KVPickView>("hover_view");
     ground->setTitleText(kvtr("HOVER HEIGHT"));
     ground->addCheck(getChild<LLCheckBoxCtrl>("BindCameraCheck"));
+    LLCheckBoxCtrl* auto_height = getChild<LLCheckBoxCtrl>("AutoHeightCheck");
+    ground->addCheck(auto_height);
+    auto_height->setCommitCallback([this](LLUICtrl*, const LLSD&) { updateEditEnabled(false); }); // [S24] auto height glides to the new offset itself
 
     LLSliderCtrl* sldrCtrl = getChild<LLSliderCtrl>("HoverHeightSlider");
     sldrCtrl->setMinValue(MIN_HOVER_Z);
@@ -150,14 +153,18 @@ void LLFloaterHoverHeight::onSimulatorFeaturesReceived(const LLUUID &region_id)
     }
 }
 
-void LLFloaterHoverHeight::updateEditEnabled()
+void LLFloaterHoverHeight::updateEditEnabled(bool apply_offset)
 {
     bool enabled = gAgent.getRegion() && gAgent.getRegion()->avatarHoverHeightEnabled();
+    // [S24] auto height owns the offset while it is on; only its fine tune is offered
+    const bool automatic = gSavedSettings.getBOOL("KVAutoHeight");
+    getChild<LLSliderCtrl>("AutoHeightTrimSlider")->setEnabled(enabled && automatic);
+    getChild<LLCheckBoxCtrl>("AutoHeightCheck")->setEnabled(enabled);
     LLSliderCtrl* sldrCtrl = getChild<LLSliderCtrl>("HoverHeightSlider");
-    sldrCtrl->setEnabled(enabled);
+    sldrCtrl->setEnabled(enabled && !automatic);
     if (enabled)
     {
-        syncFromPreferenceSetting(this);
+        syncFromPreferenceSetting(this, apply_offset && !automatic);
     }
 }
 

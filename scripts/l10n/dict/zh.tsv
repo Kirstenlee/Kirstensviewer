@@ -1010,18 +1010,12 @@ Shadow Offset Error (Altitude)		陰影位移誤差（高度）
 Altitude-based shadow offset adjustment		依高度調整陰影位移
 Spot Shadow Bias		聚光陰影偏差
 Spot Shadow Offset		聚光陰影位移
-Tree Shadow Bias		樹木陰影偏差
-Tree Shadow Offset		樹木陰影位移
 Max Local Lights		本地光源上限
 Maximum number of local lights to render (0=unlimited)		要呈像的本地光源最大數量（0=無限制）
 Enable Attached Lights		啟用附著燈光
 Spotlights in Non-Deferred Mode		非遞延模式的聚光燈
 ⚡ HardLight Mode		⚡ HardLight 模式
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - 讓畫面外的本地光源不再爭奪呈像優先順序，使可見光源（以及你化身附近的光源，不論攝影機取景一律保留）優先於遠處畫面外光源。大幅改善複雜場景的光照穩定度。關閉 = 傳統 LL 行為（選取的光源略過距離判斷，遠處光源可能搶走優先順序）。
-Spotlight Shadow Bias		聚光燈陰影偏差
-Depth bias for spotlight shadows (reduce acne/peter-panning)		聚光燈陰影的深度偏差（減少痤瘡/漂浮）
-Spotlight Shadow Offset		聚光燈陰影位移
-Projection offset for spotlight shadows		聚光燈陰影的投影位移
 Light Hold Time (s)		光源保持時間（秒）
 Frustum Cull Margin (m)		視錐剔除邊界（m）
 Min Light Radius (m)		光源最小半徑（m）
@@ -1326,7 +1320,6 @@ Shadow Core		陰影核心
 Filtering		過濾
 Cascade Throttling		串接節流
 Altitude Error		高度誤差
-Spot and Tree		聚光與樹木
 Local Lights		本地光源
 Spot Shadows		聚光陰影
 Light Culling		光源剔除
@@ -3587,3 +3580,57 @@ Apply		套用
 Applied. Closing now keeps this look.		已套用。現在關閉會保留此外觀。
 Changes show at once. Closing without Apply puts the old look back.		變更會立即顯示。未按「套用」就關閉會還原舊外觀。
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		經典樣式使用舊的視窗圖片，因此下列選項對它無效。彈出的視窗一律為直角，沒有陰影、光暈或模糊。霧面模糊需要半透明的視窗。
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		若只要變更地段的天空或水面，請先站到該地段上。整天設定或收納區中未編輯的物品可從這裡套用。
+Noise gate		噪音閘
+Jaw opening		下巴開合
+Opening time		張開時間
+Closing time		閉合時間
+Lip sync over animations		嘴型同步優先
+Computer sound		電腦聲音
+Everyone speaking in voice. Lipsync Animation must be on.		所有語音發言者。必須開啟嘴型動畫。
+Your avatar only, from the default microphone.		僅您的化身，使用預設麥克風。
+Your avatar only, from whatever the default output is playing.		僅您的化身，依預設輸出正在播放的聲音。
+That audio device could not be opened.		無法開啟該音訊裝置。
+Defaults		預設值
+Only you see it. Audio is measured, never recorded or sent.		只有您看得到。音訊僅供量測，絕不錄製或傳送。
+Vocal isolation		人聲分離
+Open vowels (ah)		開口母音（啊）
+Wide vowels (ee)		扁唇母音（一）
+Round vowels (oo)		圓唇母音（嗚）
+Hissed sounds (s)		齒擦音（嘶）
+Lip detail		嘴唇細節
+Closed lips (m b p)		閉唇音（m b p）
+Teeth on lip (f v)		唇齒音（f v）
+Lips forward (oo)		嘟唇（嗚）
+Green screen		綠幕
+The moving scene from the login screen. For presentations, not for keying.		登入畫面的動態場景。適合簡報，不適合去背。
+One flat colour, for keying in video software.		單一純色，供影片軟體去背。
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 可隱藏介面，包括本視窗。
+Timecode		時間碼
+Counts		計時
+From start		從開始
+Time of day		現在時間
+Frame rate		影格率
+Top left		左上
+Top right		右上
+Bottom left		左下
+Bottom right		右下
+Bottom centre		底部置中
+Flash and beep on start		開始時閃白並嗶聲
+Show slate		顯示場記板
+Take		第幾次
+Reset takes		重設次數
+Scene		場景
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 開始與停止，Ctrl+Alt+F10 重設，隱藏介面時也有效。
+Connect to OBS		連接 OBS
+Timecode follows recording		時間碼隨錄影啟停
+Name files by scene and take		以場景與次數命名
+Connected to OBS.		已連接 OBS。
+OBS refused the password.		OBS 拒絕了密碼。
+Not connected.		未連接。
+OBS does not appear to be installed.		似乎未安裝 OBS。
+Looking for OBS. It must be running, with its WebSocket server on.		正在尋找 OBS。它必須執行中，並開啟 WebSocket 伺服器。
+Stop recording		停止錄影
+Start recording		開始錄影
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		在 OBS：工具，WebSocket 伺服器設定。請見 S24 指南 OBS Recording。
+Password		密碼

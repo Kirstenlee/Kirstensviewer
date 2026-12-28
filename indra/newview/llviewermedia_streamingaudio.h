@@ -72,6 +72,11 @@ private:
 
 	// S24 - EQ state
 	bool mEQInitialized;
+	// [S24] what the current plugin was last sent; the plugin keeps it from there
+	bool mEQSent{ false };
+	bool mEQSentEnabled{ false };
+	F32 mEQSentPreamp{ 0.f };
+	F32 mEQSentBands[10]{};
 };
 
 

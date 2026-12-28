@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<floater name="HoverHeight" title="S24 Zweefhoogte"><slider name="HoverHeightSlider" label="Lengte" /><check_box name="BindCameraCheck" label="Cameraweergave koppelen" /></floater>
+<floater name="HoverHeight" title="S24 Zweefhoogte"><slider name="HoverHeightSlider" label="Lengte" /><check_box name="BindCameraCheck" label="Cameraweergave koppelen" /><check_box name="AutoHeightCheck" label="Auto hoogte: zolen op de vloer" tool_tip="Terwijl je stilstaat, volgt de zweefhoogte je schoeisel en de vloer eronder" /><slider label="Fijnafstelling" name="AutoHeightTrimSlider" /></floater>

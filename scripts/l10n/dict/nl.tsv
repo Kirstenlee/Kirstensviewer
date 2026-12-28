@@ -2671,18 +2671,12 @@ Shadow Offset Error (Altitude)		Fout schaduwverschuiving (hoogte)
 Altitude-based shadow offset adjustment		Aanpassing van de schaduwverschuiving op basis van hoogte
 Spot Shadow Bias		Bias spotschaduw
 Spot Shadow Offset		Verschuiving spotschaduw
-Tree Shadow Bias		Bias boomschaduw
-Tree Shadow Offset		Verschuiving boomschaduw
 Max Local Lights		Max. lokale lichten
 Maximum number of local lights to render (0=unlimited)		Maximaal aantal lokale lichten om te renderen (0=onbeperkt)
 Enable Attached Lights		Bevestigde lichten inschakelen
 Spotlights in Non-Deferred Mode		Spotlichten in niet-deferred modus
 ⚡ HardLight Mode		⚡ HardLight-modus
 S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority).		S24 - Lokale lichten buiten beeld doen niet meer mee in de strijd om renderprioriteit, zodat zichtbare lichten (en lichten bij je eigen avatar, die altijd behouden blijven, hoe de camera ook staat) voorrang krijgen op verre lichten buiten beeld. Maakt de belichting in complexe scènes veel stabieler. UIT = traditioneel LL-gedrag (geselecteerde lichten negeren afstand, verre lichten kunnen prioriteit afpakken).
-Spotlight Shadow Bias		Bias spotlichtschaduw
-Depth bias for spotlight shadows (reduce acne/peter-panning)		Dieptebias voor spotlichtschaduwen (tegen acne/peter-panning)
-Spotlight Shadow Offset		Verschuiving spotlichtschaduw
-Projection offset for spotlight shadows		Projectieverschuiving voor spotlichtschaduwen
 Light Hold Time (s)		Vasthoudtijd licht (s)
 Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior.		Minimale tijd dat een lokaal licht zijn laatste zichtbaarheidsstatus houdt voordat die mag omslaan. Dempt het resterende opflitsen bij grensgevallen aan de rand van het frustum - doet alleen echt iets als de HardLight-modus (hierboven) aanstaat. Handig op zwakkere systemen: cull agressief voor echte prestatiewinst en houd kort vast om dat zonder zichtbare flikkering te doen. 0 = direct/oorspronkelijk hard afkappen.
 Frustum Cull Margin (m)		Marge frustum-culling (m)
@@ -3029,7 +3023,6 @@ Shadow Core		Schaduwbasis
 Filtering		Filtering
 Cascade Throttling		Cascadebeperking
 Altitude Error		Hoogtefout
-Spot and Tree		Spot en boom
 Local Lights		Lokale lichten
 Spot Shadows		Spotschaduwen
 Light Culling		Lichtculling
@@ -3548,3 +3541,57 @@ Apply		Toepassen
 Applied. Closing now keeps this look.		Toegepast. Bij sluiten blijft dit uiterlijk behouden.
 Changes show at once. Closing without Apply puts the old look back.		Wijzigingen zijn meteen zichtbaar. Sluiten zonder Toepassen herstelt het oude uiterlijk.
 Classic uses the old window pictures, so the choices below do not apply to it. Popped-out windows are always square, with no shadow, glow or blur. Frosted blur needs a see-through window.		Klassiek gebruikt de oude vensterafbeeldingen, dus de keuzes hieronder gelden daar niet voor. Losgekoppelde vensters zijn altijd vierkant, zonder schaduw, gloed of vervaging. Matglasvervaging heeft een doorzichtig venster nodig.
+To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here.		Ga eerst op het perceel staan om alleen de lucht of het water ervan te wijzigen. Een hele dag, of een onbewerkt item uit je inventaris, kan van hieruit worden toegepast.
+Noise gate		Ruisdrempel
+Jaw opening		Kaakopening
+Opening time		Openingstijd
+Closing time		Sluittijd
+Lip sync over animations		Voorrang voor lipsynchronisatie
+Computer sound		Computergeluid
+Everyone speaking in voice. Lipsync Animation must be on.		Iedereen die via voice praat. Lipsynchroonanimatie moet aanstaan.
+Your avatar only, from the default microphone.		Alleen jouw avatar, via de standaardmicrofoon.
+Your avatar only, from whatever the default output is playing.		Alleen jouw avatar, op wat de standaarduitvoer afspeelt.
+That audio device could not be opened.		Dat audioapparaat kon niet worden geopend.
+Defaults		Standaardwaarden
+Only you see it. Audio is measured, never recorded or sent.		Alleen jij ziet het. Geluid wordt gemeten, nooit opgenomen of verzonden.
+Vocal isolation		Steminisolatie
+Open vowels (ah)		Open klinkers (a)
+Wide vowels (ee)		Brede klinkers (ie)
+Round vowels (oo)		Ronde klinkers (oe)
+Hissed sounds (s)		Sisklanken (s)
+Lip detail		Lipdetail
+Closed lips (m b p)		Gesloten lippen (m b p)
+Teeth on lip (f v)		Tanden op lip (f v)
+Lips forward (oo)		Lippen vooruit (oe)
+Green screen		Greenscreen
+The moving scene from the login screen. For presentations, not for keying.		De bewegende scène van het inlogscherm. Voor presentaties, niet om uit te knippen.
+One flat colour, for keying in video software.		Eén egale kleur, om uit te knippen in videosoftware.
+Ctrl+Alt+F1 hides the interface, including this window.		Ctrl+Alt+F1 verbergt de interface, ook dit venster.
+Timecode		Tijdcode
+Counts		Telt
+From start		Vanaf start
+Time of day		Tijd van de dag
+Frame rate		Beeldsnelheid
+Top left		Linksboven
+Top right		Rechtsboven
+Bottom left		Linksonder
+Bottom right		Rechtsonder
+Bottom centre		Midden onder
+Flash and beep on start		Flits en piep bij start
+Show slate		Klapbord tonen
+Take		Take
+Reset takes		Takes resetten
+Scene		Scène
+Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden.		Ctrl+Alt+F8 start en stopt, Ctrl+Alt+F10 reset, ook met verborgen interface.
+Connect to OBS		Verbinden met OBS
+Timecode follows recording		Tijdcode volgt de opname
+Name files by scene and take		Bestanden naar scène en take noemen
+Connected to OBS.		Verbonden met OBS.
+OBS refused the password.		OBS weigerde het wachtwoord.
+Not connected.		Niet verbonden.
+OBS does not appear to be installed.		OBS lijkt niet geïnstalleerd.
+Looking for OBS. It must be running, with its WebSocket server on.		OBS wordt gezocht. Het moet draaien, met de WebSocket-server aan.
+Stop recording		Opname stoppen
+Start recording		Opname starten
+In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording.		In OBS: Hulpmiddelen, WebSocket-serverinstellingen. Zie de S24-gids, OBS Recording.
+Password		Wachtwoord

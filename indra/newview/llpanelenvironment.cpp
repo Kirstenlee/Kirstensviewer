@@ -1022,6 +1022,12 @@ void LLPanelEnvironmentInfo::onEnvironmentReceived(S32 parcel_id, LLEnvironment:
         LL_DEBUGS("ENVPANEL") << "Have environment for parcel " << parcel_id << " expecting " << getParcelId() << ". Discarding." << LL_ENDL;
             return;
     }
+    if (!envifo)
+    {   // [S24] the request failed: enable the controls again, with no version to compare against
+        mCurEnvVersion = INVALID_PARCEL_ENVIRONMENT_VERSION;
+        refresh();
+        return;
+    }
     mCurrentEnvironment = envifo;
     clearDirtyFlag(DIRTY_FLAG_MASK);
     if (mCurrentEnvironment->mEnvVersion > INVALID_PARCEL_ENVIRONMENT_VERSION)

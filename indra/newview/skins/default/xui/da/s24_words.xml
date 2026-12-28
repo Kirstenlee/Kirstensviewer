@@ -2796,18 +2796,12 @@
   <word en="Altitude-based shadow offset adjustment" to="Højdebaseret justering af skyggeforskydning" />
   <word en="Spot Shadow Bias" to="Skyggebias for spotlys" />
   <word en="Spot Shadow Offset" to="Spotskyggers offset" />
-  <word en="Tree Shadow Bias" to="Skyggebias for træer" />
-  <word en="Tree Shadow Offset" to="Træskyggers offset" />
   <word en="Max Local Lights" to="Maks. lokale lys" />
   <word en="Maximum number of local lights to render (0=unlimited)" to="Største antal lokale lys, der gengives (0=ubegrænset)" />
   <word en="Enable Attached Lights" to="Aktivér vedhæftede lys" />
   <word en="Spotlights in Non-Deferred Mode" to="Spotlys i ikke-udskudt tilstand" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight-tilstand" />
   <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Udelukker lokale lys uden for skærmen fra at konkurrere om gengivelsesprioritet, så synlige lys (og lys nær din egen avatar, som altid beholdes uanset kameraets udsnit) får forrang for fjerne lys uden for skærmen. Giver markant mere stabil belysning i komplekse scener. FRA = traditionel LL-adfærd (valgte lys omgår afstand, fjerne lys kan stjæle prioritet)." />
-  <word en="Spotlight Shadow Bias" to="Projektørskyggers bias" />
-  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="Dybdebias for skygger fra spotlys (mindsker acne/peter-panning)" />
-  <word en="Spotlight Shadow Offset" to="Projektørskyggers offset" />
-  <word en="Projection offset for spotlight shadows" to="Projektionsforskydning for skygger fra spotlys" />
   <word en="Light Hold Time (s)" to="Holdetid for lys (s)" />
   <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Mindste tid, et lokalt lys holder sin seneste synlighed, før den må skifte. Udjævner resterende popping ved grænsetilfælde i frustummets kant - gør kun reelt noget, når HardLight-tilstand (ovenfor) er slået til. Nyttigt på svagere systemer: cull aggressivt for reelt ydelsesoverskud, og hold kortvarigt, så det ikke koster synligt flimmer. 0 = øjeblikkelig/oprindelig hård afskæring." />
   <word en="Frustum Cull Margin (m)" to="Margen for frustum culling (m)" />
@@ -2902,7 +2896,7 @@
   <word en="Reflection Contrast" to="Refleksionskontrast" />
   <word en="Contrast: low=soft, 1=normal, high=dramatic" to="Kontrast: lav=blød, 1=normal, høj=dramatisk" />
   <word en="Tonemap Everywhere!" to="Tonemap overalt!" />
-  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="Ældre himle (Lindens standardhimmel og -vand eller enhver himmel fra før HDR/sonder) tvinger normalt tonemap-blanding og eksponering fra, uden mulighed for at ændre det - Lindens egen himmel er et bibliotekselement uden ret til ændring. Giver ældre himle en meget lille værdi for sondens omgivende lys (gemmes ikke), lige nok til at låse op for tonemap og eksponering uden mærkbart at ændre den omgivende belysning, sådan som fuld autojustering af ældre himle ville. Slået fra som standard for at bevare normal adfærd for Lindens ældre himmel/vand." />
+  <word en="Apply tone mapping and exposure to skies that do not support them: stock and older skies, or a reflection ambiance of zero. While on, older skies get only a very small ambient lift instead of the legacy sky auto adjustment (the four stock skies keep it). The sky itself is not changed. On by default." to="Anvend tone mapping og eksponering på himle, der ikke understøtter det: standardhimle og ældre himle, eller en refleksionsambiance på nul. Når den er slået til, får ældre himle kun et meget lille ambient løft i stedet for den automatiske tilpasning af ældre himle (de fire standardhimle beholder den). Selve himlen ændres ikke. Slået til som standard." />
   <word en="Reflection Blur" to="Refleksionssløring" />
   <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="Udtværing: 0=skarp (standard, ingen omkostning), højere=blødere refleksioner, men en reel omkostning på 16 taps pr. pixel selv ved små værdier (det brugbare interval er lille - over ca. 0.06-0.08 begynder sløringen igen at dele sig i spøgelsesbilleder)" />
   <word en="Ambient Contribution" to="Bidrag fra omgivende lys" />
@@ -3129,7 +3123,6 @@
   <word en="Filtering" to="Filtrering" />
   <word en="Cascade Throttling" to="Kaskadedrosling" />
   <word en="Altitude Error" to="Højdefejl" />
-  <word en="Spot and Tree" to="Spot og træer" />
   <word en="Local Lights" to="Lokale lys" />
   <word en="Spot Shadows" to="Spotskygger" />
   <word en="Light Culling" to="Lys-culling" />
@@ -3508,4 +3501,58 @@
   <word en="Master" to="Hovedlydstyrke" />
   <word en="Gesture sounds" to="Bevægelseslyde" />
   <word en="Click a name to mute it." to="Klik på et navn for at slå det fra." />
+  <word en="To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here." to="Stå på parcellen for kun at ændre dens himmel eller vand. En hel dag eller et uredigeret emne fra din beholdning kan anvendes herfra." />
+  <word en="Noise gate" to="Støjgrænse" />
+  <word en="Jaw opening" to="Kæbeåbning" />
+  <word en="Opening time" to="Åbningstid" />
+  <word en="Closing time" to="Lukketid" />
+  <word en="Lip sync over animations" to="Læbesynkronisering før animationer" />
+  <word en="Computer sound" to="Computerlyd" />
+  <word en="Everyone speaking in voice. Lipsync Animation must be on." to="Alle, der taler i stemmechat. Læbeanimation skal være slået til." />
+  <word en="Your avatar only, from the default microphone." to="Kun din avatar, fra standardmikrofonen." />
+  <word en="Your avatar only, from whatever the default output is playing." to="Kun din avatar, ud fra det, standardudgangen afspiller." />
+  <word en="That audio device could not be opened." to="Lydenheden kunne ikke åbnes." />
+  <word en="Defaults" to="Standarder" />
+  <word en="Only you see it. Audio is measured, never recorded or sent." to="Kun du ser det. Lyden måles, men optages eller sendes aldrig." />
+  <word en="Vocal isolation" to="Stemmeisolering" />
+  <word en="Open vowels (ah)" to="Åbne vokaler (a)" />
+  <word en="Wide vowels (ee)" to="Brede vokaler (i)" />
+  <word en="Round vowels (oo)" to="Runde vokaler (u)" />
+  <word en="Hissed sounds (s)" to="Hvislelyde (s)" />
+  <word en="Lip detail" to="Læbedetaljer" />
+  <word en="Closed lips (m b p)" to="Lukkede læber (m b p)" />
+  <word en="Teeth on lip (f v)" to="Tænder mod læben (f v)" />
+  <word en="Lips forward (oo)" to="Læber frem (u)" />
+  <word en="Green screen" to="Green screen" />
+  <word en="The moving scene from the login screen. For presentations, not for keying." to="Den bevægelige scene fra login-skærmen. Til præsentationer, ikke til keying." />
+  <word en="One flat colour, for keying in video software." to="Én jævn farve til keying i videoprogrammer." />
+  <word en="Ctrl+Alt+F1 hides the interface, including this window." to="Ctrl+Alt+F1 skjuler brugerfladen, også dette vindue." />
+  <word en="Timecode" to="Tidskode" />
+  <word en="Counts" to="Tæller" />
+  <word en="From start" to="Fra start" />
+  <word en="Time of day" to="Klokkeslæt" />
+  <word en="Frame rate" to="Billedhastighed" />
+  <word en="Top left" to="Øverst t.v." />
+  <word en="Top right" to="Øverst t.h." />
+  <word en="Bottom left" to="Nederst t.v." />
+  <word en="Bottom right" to="Nederst t.h." />
+  <word en="Bottom centre" to="Nederst i midten" />
+  <word en="Flash and beep on start" to="Blink og bip ved start" />
+  <word en="Show slate" to="Vis klaptræ" />
+  <word en="Take" to="Optagelse" />
+  <word en="Reset takes" to="Nulstil optagelser" />
+  <word en="Scene" to="Scene" />
+  <word en="Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden." to="Ctrl+Alt+F8 starter og stopper, Ctrl+Alt+F10 nulstiller, også når brugerfladen er skjult." />
+  <word en="Connect to OBS" to="Forbind til OBS" />
+  <word en="Timecode follows recording" to="Tidskoden følger optagelsen" />
+  <word en="Name files by scene and take" to="Navngiv filer efter scene og optagelse" />
+  <word en="Connected to OBS." to="Forbundet til OBS." />
+  <word en="OBS refused the password." to="OBS afviste adgangskoden." />
+  <word en="Not connected." to="Ikke forbundet." />
+  <word en="OBS does not appear to be installed." to="OBS ser ikke ud til at være installeret." />
+  <word en="Looking for OBS. It must be running, with its WebSocket server on." to="Søger efter OBS. Det skal køre med WebSocket-serveren slået til." />
+  <word en="Stop recording" to="Stop optagelse" />
+  <word en="Start recording" to="Start optagelse" />
+  <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="I OBS: Tools, WebSocket Server Settings. Se S24-guiden, OBS Recording." />
+  <word en="Password" to="Adgangskode" />
 </words>

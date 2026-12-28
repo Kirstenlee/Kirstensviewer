@@ -2796,18 +2796,12 @@
   <word en="Altitude-based shadow offset adjustment" to="Ajustement du décalage des ombres selon l'altitude" />
   <word en="Spot Shadow Bias" to="Biais d'ombre spot" />
   <word en="Spot Shadow Offset" to="Décalage d'ombre spot" />
-  <word en="Tree Shadow Bias" to="Biais d'ombre des arbres" />
-  <word en="Tree Shadow Offset" to="Décalage d'ombre des arbres" />
   <word en="Max Local Lights" to="Lumières locales max." />
   <word en="Maximum number of local lights to render (0=unlimited)" to="Nombre maximal de lumières locales à afficher (0=illimité)" />
   <word en="Enable Attached Lights" to="Activer les lumières portées" />
   <word en="Spotlights in Non-Deferred Mode" to="Projecteurs en mode non différé" />
   <word en="⚡ HardLight Mode" to="⚡ Mode HardLight" />
   <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Exclut les lumières locales hors écran de la compétition pour la priorité de rendu : les lumières visibles (et celles proches de votre avatar, toujours conservées quel que soit le cadrage) passent avant les lumières lointaines hors écran. Améliore fortement la stabilité de l'éclairage dans les scènes complexes. DÉSACTIVÉ = comportement LL traditionnel (les lumières sélectionnées ignorent la distance, les lumières lointaines peuvent voler la priorité)." />
-  <word en="Spotlight Shadow Bias" to="Biais d'ombre des spots" />
-  <word en="Depth bias for spotlight shadows (reduce acne/peter-panning)" to="Biais de profondeur des ombres des spots (réduit l'acné/le décollement)" />
-  <word en="Spotlight Shadow Offset" to="Décalage d'ombre des spots" />
-  <word en="Projection offset for spotlight shadows" to="Décalage de projection des ombres des spots" />
   <word en="Light Hold Time (s)" to="Maintien des lumières (s)" />
   <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Durée minimale pendant laquelle une lumière locale garde son dernier état de visibilité avant de pouvoir changer. Atténue le clignotement résiduel aux bords du frustum ; n'agit que si le Mode HardLight (ci-dessus) est activé. Utile sur les systèmes modestes : élaguez agressivement pour gagner en performances, maintenez brièvement pour éviter tout scintillement. 0 = coupure instantanée/comportement d'origine." />
   <word en="Frustum Cull Margin (m)" to="Marge du Frustum Culling (m)" />
@@ -2902,7 +2896,7 @@
   <word en="Reflection Contrast" to="Contraste des réflexions" />
   <word en="Contrast: low=soft, 1=normal, high=dramatic" to="Contraste : bas=doux, 1=normal, haut=spectaculaire" />
   <word en="Tonemap Everywhere!" to="Mappage tonal partout !" />
-  <word en="Legacy skies (Linden/stock sky and water, or any sky predating HDR/probe support) normally force tonemap mix and exposure off, with no way to edit around it - Linden's own sky is a no-modify library asset. Gives legacy skies a tiny reflection-probe-ambiance value (not persisted/saved) just large enough to unlock tonemap and exposure, without noticeably changing ambient lighting the way full legacy sky auto-adjustment would. Off by default to preserve normal legacy Linden sky/water behaviour." to="Les anciens ciels (ciel et eau Linden/d'origine, ou tout ciel antérieur à la prise en charge HDR/sondes) forcent normalement le dosage du mappage tonal et l'exposition à zéro, sans moyen de contourner : le ciel de Linden est un élément de bibliothèque non modifiable. Donne aux anciens ciels une infime valeur d'ambiance de sonde de réflexion (non enregistrée), juste assez pour débloquer le mappage tonal et l'exposition, sans changer sensiblement l'éclairage ambiant comme le ferait l'ajustement automatique complet des anciens ciels. Désactivé par défaut pour préserver le comportement normal des ciels et eaux Linden anciens." />
+  <word en="Apply tone mapping and exposure to skies that do not support them: stock and older skies, or a reflection ambiance of zero. While on, older skies get only a very small ambient lift instead of the legacy sky auto adjustment (the four stock skies keep it). The sky itself is not changed. On by default." to="Applique le mappage tonal et l'exposition aux ciels qui ne les prennent pas en charge : ciels standard et anciens, ou une ambiance de réflexion nulle. Tant que l'option est active, les anciens ciels ne reçoivent qu'un très léger rehaussement ambiant au lieu de l'ajustement automatique des anciens ciels (les quatre ciels standard le conservent). Le ciel lui-même n'est pas modifié. Activé par défaut." />
   <word en="Reflection Blur" to="Flou des réflexions" />
   <word en="Smudge: 0=sharp (default, no cost), higher=softer reflections but a real per-pixel 16-tap cost even at small values (useful range is small - past ~0.06-0.08 the blur starts separating into ghosts again)" to="Estompage : 0=net (par défaut, sans coût), plus élevé=réflexions plus douces mais un coût réel de 16 prélèvements par pixel même à faible valeur (la plage utile est étroite : au-delà de ~0.06-0.08, le flou se redécompose en images fantômes)" />
   <word en="Ambient Contribution" to="Apport ambiant" />
@@ -3129,7 +3123,6 @@
   <word en="Filtering" to="Filtrage" />
   <word en="Cascade Throttling" to="Cadence des cascades" />
   <word en="Altitude Error" to="Erreur d'altitude" />
-  <word en="Spot and Tree" to="Spots et arbres" />
   <word en="Local Lights" to="Lumières locales" />
   <word en="Spot Shadows" to="Ombres des spots" />
   <word en="Light Culling" to="Élagage lumières" />
@@ -3508,4 +3501,58 @@
   <word en="Master" to="Général" />
   <word en="Gesture sounds" to="Sons des gestes" />
   <word en="Click a name to mute it." to="Cliquez sur un nom pour le couper." />
+  <word en="To change only the sky or water of a parcel, stand on it first. A whole day, or an unedited item from your inventory, can be applied from here." to="Pour modifier uniquement le ciel ou l'eau d'une parcelle, placez-vous d'abord dessus. Une journée entière ou un élément non modifié de l'inventaire peut être appliqué d'ici." />
+  <word en="Noise gate" to="Seuil de bruit" />
+  <word en="Jaw opening" to="Ouverture de la mâchoire" />
+  <word en="Opening time" to="Temps d'ouverture" />
+  <word en="Closing time" to="Temps de fermeture" />
+  <word en="Lip sync over animations" to="Priorité à la synchro labiale" />
+  <word en="Computer sound" to="Son de l'ordinateur" />
+  <word en="Everyone speaking in voice. Lipsync Animation must be on." to="Toutes les personnes qui parlent en vocal. L'animation de synchro labiale doit être activée." />
+  <word en="Your avatar only, from the default microphone." to="Votre avatar uniquement, depuis le micro par défaut." />
+  <word en="Your avatar only, from whatever the default output is playing." to="Votre avatar uniquement, d'après ce que joue la sortie par défaut." />
+  <word en="That audio device could not be opened." to="Impossible d'ouvrir ce périphérique audio." />
+  <word en="Defaults" to="Par défaut" />
+  <word en="Only you see it. Audio is measured, never recorded or sent." to="Vous seul le voyez. Le son est mesuré, jamais enregistré ni envoyé." />
+  <word en="Vocal isolation" to="Isolation de la voix" />
+  <word en="Open vowels (ah)" to="Voyelles ouvertes (a)" />
+  <word en="Wide vowels (ee)" to="Voyelles étirées (i)" />
+  <word en="Round vowels (oo)" to="Voyelles arrondies (ou)" />
+  <word en="Hissed sounds (s)" to="Sons sifflants (s)" />
+  <word en="Lip detail" to="Détail des lèvres" />
+  <word en="Closed lips (m b p)" to="Lèvres closes (m b p)" />
+  <word en="Teeth on lip (f v)" to="Dents sur la lèvre (f v)" />
+  <word en="Lips forward (oo)" to="Lèvres en avant (ou)" />
+  <word en="Green screen" to="Fond vert" />
+  <word en="The moving scene from the login screen. For presentations, not for keying." to="La scène animée de l'écran de connexion. Pour les présentations, pas pour l'incrustation." />
+  <word en="One flat colour, for keying in video software." to="Une couleur unie, pour l'incrustation dans un logiciel vidéo." />
+  <word en="Ctrl+Alt+F1 hides the interface, including this window." to="Ctrl+Alt+F1 masque l'interface, y compris cette fenêtre." />
+  <word en="Timecode" to="Timecode" />
+  <word en="Counts" to="Compte" />
+  <word en="From start" to="Depuis le départ" />
+  <word en="Time of day" to="Heure du jour" />
+  <word en="Frame rate" to="Images/s" />
+  <word en="Top left" to="Haut gauche" />
+  <word en="Top right" to="Haut droite" />
+  <word en="Bottom left" to="Bas gauche" />
+  <word en="Bottom right" to="Bas droite" />
+  <word en="Bottom centre" to="Bas centre" />
+  <word en="Flash and beep on start" to="Flash et bip au départ" />
+  <word en="Show slate" to="Afficher le clap" />
+  <word en="Take" to="Prise" />
+  <word en="Reset takes" to="Réinit. les prises" />
+  <word en="Scene" to="Scène" />
+  <word en="Ctrl+Alt+F8 starts and stops, Ctrl+Alt+F10 resets, even with the interface hidden." to="Ctrl+Alt+F8 démarre et arrête, Ctrl+Alt+F10 remet à zéro, même interface masquée." />
+  <word en="Connect to OBS" to="Se connecter à OBS" />
+  <word en="Timecode follows recording" to="Le timecode suit l'enregistrement" />
+  <word en="Name files by scene and take" to="Nommer par scène et prise" />
+  <word en="Connected to OBS." to="Connecté à OBS." />
+  <word en="OBS refused the password." to="OBS a refusé le mot de passe." />
+  <word en="Not connected." to="Non connecté." />
+  <word en="OBS does not appear to be installed." to="OBS ne semble pas installé." />
+  <word en="Looking for OBS. It must be running, with its WebSocket server on." to="Recherche d'OBS. Il doit être ouvert, serveur WebSocket activé." />
+  <word en="Stop recording" to="Arrêter l'enregistrement" />
+  <word en="Start recording" to="Démarrer l'enregistrement" />
+  <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="Dans OBS : Outils, Paramètres du serveur WebSocket. Voir le guide S24, OBS Recording." />
+  <word en="Password" to="Mot de passe" />
 </words>

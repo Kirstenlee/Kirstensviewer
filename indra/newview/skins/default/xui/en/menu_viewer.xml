@@ -2019,6 +2019,133 @@
                           function="ToggleControl"
                           parameter="FreezeAnimation" />
                       </menu_item_check>
+            <menu
+             create_jump_keys="true"
+             label="Animation Speed"
+             name="Animation Speed"
+             tear_off="true">
+                <menu_item_call
+                 label="All Animations 10% Faster"
+                 name="All Animations 10 Faster">
+                    <menu_item_call.on_click
+                     function="Advanced.AnimTenFaster" />
+                </menu_item_call>
+                <menu_item_call
+                 label="All Animations 10% Slower"
+                 name="All Animations 10 Slower">
+                    <menu_item_call.on_click
+                     function="Advanced.AnimTenSlower" />
+                </menu_item_call>
+                <menu_item_call
+                 label="Reset All Animation Speed"
+                 name="Reset All Animation Speed">
+                    <menu_item_call.on_click
+                     function="Advanced.AnimResetAll" />
+                </menu_item_call>
+                <menu_item_check
+                 label="Slow Motion Animations"
+                 name="Slow Motion Animations">
+                    <menu_item_check.on_check
+                     function="CheckControl"
+                     parameter="SlowMotionAnimation" />
+                    <menu_item_check.on_click
+                     function="ToggleControl"
+                     parameter="SlowMotionAnimation" />
+                </menu_item_check>
+            </menu>
+            <menu_item_check
+             label="Smooth Animation"
+             name="Smooth Animation">
+                <menu_item_check.on_check
+                 function="CheckControl"
+                 parameter="SmoothAnimation" />
+                <menu_item_check.on_click
+                 function="ToggleControl"
+                 parameter="SmoothAnimation" />
+            </menu_item_check>
+            <menu_item_check
+             label="Lip Sync Priority"
+             name="Lip Sync Priority">
+                <menu_item_check.on_check
+                 function="CheckControl"
+                 parameter="LipSyncPriority" />
+                <menu_item_check.on_click
+                 function="ToggleControl"
+                 parameter="LipSyncPriority" />
+            </menu_item_check>
+            <menu_item_call
+             label="Lip Sync Settings..."
+             name="Lip Sync Settings">
+                <menu_item_call.on_click
+                 function="Floater.ToggleOrBringToFront"
+                 parameter="kv_lipsync" />
+            </menu_item_call>
+            <menu_item_check
+             label="Green Screen"
+             name="Green Screen">
+                <menu_item_check.on_check
+                 function="CheckControl"
+                 parameter="KVGreenScreen" />
+                <menu_item_check.on_click
+                 function="ToggleControl"
+                 parameter="KVGreenScreen" />
+            </menu_item_check>
+            <menu_item_call
+             label="Green Screen Settings..."
+             name="Green Screen Settings">
+                <menu_item_call.on_click
+                 function="Floater.ToggleOrBringToFront"
+                 parameter="kv_greenscreen" />
+            </menu_item_call>
+            <menu_item_check
+             label="Timecode"
+             name="Timecode">
+                <menu_item_check.on_check
+                 function="CheckControl"
+                 parameter="KVTimecodeShow" />
+                <menu_item_check.on_click
+                 function="ToggleControl"
+                 parameter="KVTimecodeShow" />
+            </menu_item_check>
+            <menu_item_call
+             label="Timecode Start/Stop"
+             name="Timecode Start Stop"
+             shortcut="control|alt|F8">
+                <menu_item_call.on_click
+                 function="KVTimecode.StartStop" />
+            </menu_item_call>
+            <menu_item_call
+             label="Timecode Reset"
+             name="Timecode Reset"
+             shortcut="control|alt|F10">
+                <menu_item_call.on_click
+                 function="KVTimecode.Reset" />
+            </menu_item_call>
+            <menu_item_call
+             label="Timecode Settings..."
+             name="Timecode Settings">
+                <menu_item_call.on_click
+                 function="Floater.ToggleOrBringToFront"
+                 parameter="kv_timecode" />
+            </menu_item_call>
+            <menu_item_check
+             label="OBS Recording"
+             name="OBS Recording"
+             shortcut="control|alt|F11">
+                <menu_item_check.on_check
+                 function="KVOBS.Recording" />
+                <menu_item_check.on_enable
+                 function="KVOBS.Connected" />
+                <menu_item_check.on_click
+                 function="KVOBS.ToggleRecord" />
+            </menu_item_check>
+            <menu_item_call
+             label="OBS Settings..."
+             name="OBS Settings">
+                <menu_item_call.on_click
+                 function="Floater.ToggleOrBringToFront"
+                 parameter="kv_obs" />
+            </menu_item_call>
             <menu_item_separator/>
          <menu_item_check
          label="SpaceNavigator AutoLevel"

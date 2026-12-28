@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="ホバー高さの設定">
 	<slider label="高さ" name="HoverHeightSlider" />
-<check_box name="BindCameraCheck" label="カメラ視点を固定" /></floater>
+<check_box name="BindCameraCheck" label="カメラ視点を固定" /><check_box name="AutoHeightCheck" label="自動調整：靴底を床に合わせる" tool_tip="静止中、ホバー高さを靴と足元の床に合わせます" /><slider label="微調整" name="AutoHeightTrimSlider" /></floater>

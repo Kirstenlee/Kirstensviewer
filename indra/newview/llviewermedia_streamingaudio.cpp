@@ -35,6 +35,10 @@
 #include "llmimetypes.h"
 #include "lldir.h"
 
+// +-------------------------------------------------------------------------+
+// | SETUP AND TEARDOWN                                                      |
+// +-------------------------------------------------------------------------+
+
 LLStreamingAudio_MediaPlugins::LLStreamingAudio_MediaPlugins() :
 	mMediaPlugin(NULL),
 	mGain(1.0),
@@ -51,11 +55,18 @@ LLStreamingAudio_MediaPlugins::~LLStreamingAudio_MediaPlugins()
 	mMediaPlugin = NULL;
 }
 
+// +-------------------------------------------------------------------------+
+// | PLAYBACK                                                                |
+// +-------------------------------------------------------------------------+
+
 void LLStreamingAudio_MediaPlugins::start(const std::string& url)
 {
 	if (!mMediaPlugin) // lazy-init the underlying media plugin
 	{
 		mMediaPlugin = initializeMedia("audio/mpeg"); // assumes that whatever media implementation supports mp3 also supports vorbis.
+		// [S24] a new plugin has no equalizer yet
+		mEQInitialized = false;
+		mEQSent = false;
 		LL_INFOS() << "streaming audio mMediaPlugin is now " << mMediaPlugin << LL_ENDL;
 
 		// S24: a freshly-created plugin subprocess otherwise starts playing at its OWN internal
@@ -193,9 +204,10 @@ LLPluginClassMedia* LLStreamingAudio_MediaPlugins::initializeMedia(const std::st
 	return media_source;
 }
 
-//-----------------------------------------------------------------------
-// S24 - Metadata Support
-//-----------------------------------------------------------------------
+// +-------------------------------------------------------------------------+
+// | METADATA                                                                |
+// +-------------------------------------------------------------------------+
+
 bool LLStreamingAudio_MediaPlugins::getMetadata(std::string& title, std::string& artist)
 {
 	if (!mMediaPlugin)
@@ -219,9 +231,10 @@ bool LLStreamingAudio_MediaPlugins::getMetadata(std::string& title, std::string&
 	return !title.empty() || !artist.empty();
 }
 
-//-----------------------------------------------------------------------
-// S24 - 10-Band Equalizer Support
-//-----------------------------------------------------------------------
+// +-------------------------------------------------------------------------+
+// | EQUALIZER                                                               |
+// +-------------------------------------------------------------------------+
+
 bool LLStreamingAudio_MediaPlugins::initEqualizer()
 {
 	if (!mMediaPlugin || mEQInitialized)
@@ -247,6 +260,15 @@ void LLStreamingAudio_MediaPlugins::updateEqualizer(bool enabled, F32 preamp, co
 {
 	if (!mMediaPlugin)
 		return;
+
+	// [S24] called every frame: only a change goes to the plugin process
+	if (mEQSent && enabled == mEQSentEnabled && preamp == mEQSentPreamp && std::equal(bands, bands + 10, mEQSentBands))
+		return;
+
+	mEQSent = true;
+	mEQSentEnabled = enabled;
+	mEQSentPreamp = preamp;
+	std::copy(bands, bands + 10, mEQSentBands);
 
 	// Initialize EQ on first use
 	if (!mEQInitialized && enabled)

@@ -1264,7 +1264,8 @@ struct AlphaDrawCarry
             renderAlphaProjectors(entries);
         }
 
-        if (!depth_only)
+        // [S24] glow is added into the alpha that the green screen reads as "see-through"
+        if (!depth_only && !DXPipeline::greenScreen())
         {
             DXPipeline::enableLightsDynamic(gPipeline);
 

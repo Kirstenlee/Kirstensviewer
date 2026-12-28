@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <floater name="HoverHeight" title="設定懸浮高度">
 	<slider label="高度" name="HoverHeightSlider" />
-<check_box name="BindCameraCheck" label="綁定攝影機視角" /></floater>
+<check_box name="BindCameraCheck" label="綁定攝影機視角" /><check_box name="AutoHeightCheck" label="自動高度：鞋底貼合地面" tool_tip="站立不動時，懸浮高度依鞋子與腳下地面自動調整" /><slider label="微調" name="AutoHeightTrimSlider" /></floater>

@@ -28,6 +28,7 @@
 #include "dxdrawpoolalpha.h"
 
 #include "llvoavatar.h"
+#include "kvlipsync.h"
 
 #include <stdio.h>
 #include <ctype.h>
@@ -350,7 +351,7 @@ public:
     // called per time step
     // must return true while it is active, and
     // must return false when the motion is completed.
-    virtual bool onUpdate(F32 time, U8* joint_mask)
+    virtual bool onUpdate(F64 time, U8* joint_mask)
     {
         F32 nx[2];
         nx[0]=time*TORSO_NOISE_SPEED;
@@ -470,7 +471,7 @@ public:
     // called per time step
     // must return true while it is active, and
     // must return false when the motion is completed.
-    virtual bool onUpdate(F32 time, U8* joint_mask)
+    virtual bool onUpdate(F64 time, U8* joint_mask)
     {
         mBreatheRate = 1.f;
 
@@ -571,7 +572,7 @@ public:
     // called per time step
     // must return true while it is active, and
     // must return false when the motion is completed.
-    virtual bool onUpdate(F32 time, U8* joint_mask)
+    virtual bool onUpdate(F64 time, U8* joint_mask)
     {
         mPelvisState->setPosition(LLVector3::zero);
 
@@ -1135,6 +1136,7 @@ void LLVOAvatar::initInstance()
     if (LLCharacter::sInstances.size() == 1)
     {
         registerMotion( ANIM_AGENT_DO_NOT_DISTURB,          LLNullMotion::create );
+        registerMotion( KVLipSync::MOTION_ID,               KVLipSync::createMotion ); // [S24]
         registerMotion( ANIM_AGENT_CROUCH,                  LLKeyframeStandMotion::create );
         registerMotion( ANIM_AGENT_CROUCHWALK,              LLKeyframeWalkMotion::create );
         registerMotion( ANIM_AGENT_EXPRESS_AFRAID,          LLEmote::create );
@@ -2806,6 +2808,7 @@ void LLVOAvatar::idleUpdateRest(LLAgent &agent, const F64 &time, bool detailed_u
     if (detailed_update)
     {
         idleUpdateLipSync( voice_enabled );
+        KVLipSync::update(this); // [S24] after the voice shapes: the microphone or playback overrides them
         idleUpdateLoadingEffect();
         idleUpdateBelowWater(); // wind effect uses this
         idleUpdateWindEffect();
@@ -3184,6 +3187,30 @@ F32 LLVOAvatar::calcMorphAmount() const
     }
 
     return morph_amt;
+}
+
+bool LLVOAvatar::getVoiceMouth(F32& ooh, F32& aah)
+{
+    if (mVoiceVisualizer.isNull() || !mVoiceVisualizer->getCurrentlySpeaking())
+    {
+        return false;
+    }
+    mVoiceVisualizer->lipSyncOohAah(ooh, aah);
+    return true;
+}
+
+void LLVOAvatar::setMouthShapes(F32 aah, F32 ooh)
+{
+    if (mOohMorph)
+    {
+        mOohMorph->setWeight(mOohMorph->getMinWeight() + ooh * (mOohMorph->getMaxWeight() - mOohMorph->getMinWeight()));
+    }
+    if (mAahMorph)
+    {
+        mAahMorph->setWeight(mAahMorph->getMinWeight() + aah * (mAahMorph->getMaxWeight() - mAahMorph->getMinWeight()));
+    }
+    LLCharacter::updateVisualParams();
+    dirtyMesh();
 }
 
 void LLVOAvatar::idleUpdateLipSync(bool voice_enabled)
@@ -8002,7 +8029,10 @@ void LLVOAvatar::sitOnObject(LLViewerObject *sit_object)
 
     stopMotion(ANIM_AGENT_BODY_NOISE);
 
-    gAgentCamera.setInitSitRot(gAgent.getFrameAgent().getQuaternion());
+    if (isSelf()) // [S24] the heading is ours; others sitting must not retake it
+    {
+        gAgentCamera.setInitSitRot(gAgent.getFrameAgent().getQuaternion());
+    }
 }
 
 //-----------------------------------------------------------------------------

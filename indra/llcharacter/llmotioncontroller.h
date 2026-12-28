@@ -179,7 +179,7 @@ public:
 	void setTimeFactor(F32 time_factor);
 	F32 getTimeFactor() const { return mTimeFactor; }
 
-    F32 getAnimTime() const { return mAnimTime; }
+    F64 getAnimTime() const { return mAnimTime; }
     
 	motion_list_t& getActiveMotions() { return mActiveMotions; }
 
@@ -201,7 +201,7 @@ protected:
 	// internal operations act on motion instances directly
 	// as there can be duplicate motions per id during blending overlap
 	void deleteAllMotions();
-    bool activateMotionInstance(LLMotion *motion, F32 time);
+    bool activateMotionInstance(LLMotion *motion, F64 time);
     bool deactivateMotionInstance(LLMotion *motion);
 	void deprecateMotionInstance(LLMotion* motion);
     bool stopMotionInstance(LLMotion *motion, bool stop_imemdiate);
@@ -240,9 +240,9 @@ protected:
 	motion_set_t		mDeprecatedMotions;
 	
 	LLFrameTimer		mTimer;
-	F32					mPrevTimerElapsed;
-	F32					mAnimTime;
-	F32					mLastTime;
+	F64					mPrevTimerElapsed;
+	F64					mAnimTime;
+	F64					mLastTime;
 	bool                mHasRunOnce;
 	bool                mPaused;
 	S32					mPausedFrame;
