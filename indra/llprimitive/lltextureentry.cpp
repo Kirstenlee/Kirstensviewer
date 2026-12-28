@@ -33,6 +33,18 @@
 #include "llsdutil_math.h"
 #include "v4color.h"
 
+// +-------------------------------------------------------------------------+
+// | LLTEXTUREENTRY                                                          |
+// |   The settings of one face: texture, colour, mapping and materials.     |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   LIFETIME AND COMPARISON                                               |
+// |   SETTERS                                                               |
+// |   PACKED BYTES                                                          |
+// |   MATERIALS AND MEDIA                                                   |
+// +-------------------------------------------------------------------------+
+
 const U8 DEFAULT_BUMP_CODE = 0;  // no bump or shininess
 
 const LLTextureEntry LLTextureEntry::null;
@@ -57,6 +69,10 @@ LLTextureEntry* LLTextureEntry::newTextureEntry()
 {
 	return new LLTextureEntry();
 }
+
+// +-------------------------------------------------------------------------+
+// | LIFETIME AND COMPARISON                                                 |
+// +-------------------------------------------------------------------------+
 
 //===============================================================
 LLTextureEntry::LLTextureEntry()
@@ -335,6 +351,10 @@ LLTextureEntry* LLTextureEntry::newCopy() const
 	return new LLTextureEntry(*this);
 }
 
+// +-------------------------------------------------------------------------+
+// | SETTERS                                                                 |
+// +-------------------------------------------------------------------------+
+
 S32 LLTextureEntry::setID(const LLUUID &tex_id)
 {
 	if (mID != tex_id)
@@ -348,6 +368,12 @@ S32 LLTextureEntry::setID(const LLUUID &tex_id)
 S32 LLTextureEntry::setScale(F32 s, F32 t)
 {
 	S32 retval = 0;
+
+	// S24 : NaN or infinity off the wire is ignored, here and in the two below
+	if (!llfinite(s) || !llfinite(t))
+	{
+		return retval;
+	}
 
 	if (  (mScaleS != s)
 		||(mScaleT != t))
@@ -363,7 +389,7 @@ S32 LLTextureEntry::setScale(F32 s, F32 t)
 S32 LLTextureEntry::setScaleS(F32 s)
 {
 	S32 retval = TEM_CHANGE_NONE;
-	if (mScaleS != s)
+	if (mScaleS != s && llfinite(s))
 	{
 		mScaleS = s;
 		retval = TEM_CHANGE_TEXTURE;
@@ -374,7 +400,7 @@ S32 LLTextureEntry::setScaleS(F32 s)
 S32 LLTextureEntry::setScaleT(F32 t)
 {
 	S32 retval = TEM_CHANGE_NONE;
-	if (mScaleT != t)
+	if (mScaleT != t && llfinite(t))
 	{
 		mScaleT = t;
 		retval = TEM_CHANGE_TEXTURE;
@@ -398,16 +424,6 @@ S32 LLTextureEntry::setColor(const LLColor3 &color)
 	{
 		// This preserves alpha.
 		mColor.setVec(color);
-		return TEM_CHANGE_COLOR;
-	}
-	return TEM_CHANGE_NONE;
-}
-
-S32 LLTextureEntry::setAlpha(const F32 alpha)
-{
-    if (mColor.mV[VALPHA] != alpha)
-	{
-        mColor.mV[VALPHA] = alpha;
 		return TEM_CHANGE_COLOR;
 	}
 	return TEM_CHANGE_NONE;
@@ -459,6 +475,10 @@ S32 LLTextureEntry::setRotation(F32 theta)
 	}
 	return TEM_CHANGE_NONE;
 }
+
+// +-------------------------------------------------------------------------+
+// | PACKED BYTES                                                            |
+// +-------------------------------------------------------------------------+
 
 S32 LLTextureEntry::setBumpShinyFullbright(U8 bump)
 {
@@ -657,6 +677,10 @@ S32 LLTextureEntry::setGlow(F32 glow)
 	}
 	return TEM_CHANGE_NONE;
 }
+
+// +-------------------------------------------------------------------------+
+// | MATERIALS AND MEDIA                                                     |
+// +-------------------------------------------------------------------------+
 
 S32 LLTextureEntry::setMaterialID(const LLMaterialID& pMaterialID)
 {

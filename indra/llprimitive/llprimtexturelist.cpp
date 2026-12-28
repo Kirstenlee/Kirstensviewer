@@ -77,51 +77,6 @@ void LLPrimTextureList::clear()
 }
 
 
-// clears current entries
-// copies contents of other_list
-// this is somewhat expensive, so it must be called explicitly
-void LLPrimTextureList::copy(const LLPrimTextureList& other_list)
-{
-    // compare the sizes
-    auto this_size = mEntryList.size();
-    auto other_size = other_list.mEntryList.size();
-
-    if (this_size > other_size)
-    {
-        // remove the extra entries
-        for (size_t index = this_size; index > other_size; --index)
-        {
-            delete mEntryList[index-1];
-        }
-        mEntryList.resize(other_size);
-        this_size = other_size;
-    }
-
-    size_t index = 0;
-    // copy for the entries that already exist
-    for ( ; index < this_size; ++index)
-    {
-        delete mEntryList[index];
-        mEntryList[index] = other_list.getTexture(static_cast<U8>(index))->newCopy();
-    }
-
-    // add new entires if needed
-    for ( ; index < other_size; ++index)
-    {
-        mEntryList.push_back( other_list.getTexture(static_cast<U8>(index))->newCopy());
-    }
-}
-
-// clears current copies
-// takes contents of other_list
-// clears other_list
-void LLPrimTextureList::take(LLPrimTextureList& other_list)
-{
-    clear();
-    mEntryList = other_list.mEntryList;
-    other_list.mEntryList.clear();
-}
-
 // virtual
 // copies LLTextureEntry 'te'
 // returns TEM_CHANGE_TEXTURE if successful, otherwise TEM_CHANGE_NONE
@@ -202,15 +157,6 @@ S32 LLPrimTextureList::setColor(const U8 index, const LLColor4& color)
 	if (index < mEntryList.size())
 	{
 		return mEntryList[index]->setColor(color);
-	}
-	return TEM_CHANGE_NONE;
-}
-
-S32 LLPrimTextureList::setAlpha(const U8 index, const F32 alpha)
-{
-	if (index < mEntryList.size())
-	{
-		return mEntryList[index]->setAlpha(alpha);
 	}
 	return TEM_CHANGE_NONE;
 }
@@ -377,16 +323,6 @@ S32 LLPrimTextureList::setMaterialParams(const U8 index, const LLMaterialPtr pMa
 	return TEM_CHANGE_NONE;
 }
 
-LLMaterialPtr LLPrimTextureList::getMaterialParams(const U8 index)
-{
-	if (index < mEntryList.size())
-	{
-		return mEntryList[index]->getMaterialParams();
-	}
-	
-	return LLMaterialPtr();
-}
-
 S32 LLPrimTextureList::size() const
 {
     return static_cast<S32>(mEntryList.size());
@@ -435,15 +371,5 @@ void LLPrimTextureList::setSize(S32 new_size)
     }
 }
 
-
-void LLPrimTextureList::setAllIDs(const LLUUID& id)
-{
-	texture_list_t::iterator itr = mEntryList.begin();
-	while (itr != mEntryList.end())
-	{
-		(*itr)->setID(id);
-		++itr;
-	}
-}
 
 

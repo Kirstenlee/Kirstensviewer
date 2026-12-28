@@ -36,6 +36,23 @@
 #include "lltextureentry.h"
 #include "llprimtexturelist.h"
 
+// +-------------------------------------------------------------------------+
+// | LLPRIMITIVE                                                             |
+// |   The primitive class and the extra parameter blocks it carries.        |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   PARAMETER BASE                                                        |
+// |   LIGHT                                                                 |
+// |   REFLECTION PROBE                                                      |
+// |   FLEXI                                                                 |
+// |   SCULPT                                                                |
+// |   PROJECTOR IMAGE                                                       |
+// |   EXTENDED MESH                                                         |
+// |   RENDER MATERIALS                                                      |
+// |   PRIMITIVE                                                             |
+// +-------------------------------------------------------------------------+
+
 // Moved to stdtypes.h --JC
 // typedef U8 LLPCode;
 class LLMessageSystem;
@@ -64,8 +81,6 @@ class LLVolume;
 /**
  * exported constants
  */
-extern const F32 OBJECT_CUT_MIN;
-extern const F32 OBJECT_CUT_MAX;
 extern const F32 OBJECT_CUT_INC;
 extern const F32 OBJECT_MIN_CUT_INC;
 extern const F32 OBJECT_ROTATION_PRECISION;
@@ -85,13 +100,14 @@ extern const F32 OBJECT_MAX_HOLE_SIZE_X;
 extern const F32 OBJECT_MAX_HOLE_SIZE_Y;
 
 // Revolutions parameters.
-extern const F32 OBJECT_REV_MIN;
-extern const F32 OBJECT_REV_MAX;
-extern const F32 OBJECT_REV_INC;
 
 extern const LLUUID SCULPT_DEFAULT_TEXTURE;
 
 //============================================================================
+
+// +-------------------------------------------------------------------------+
+// | PARAMETER BASE                                                          |
+// +-------------------------------------------------------------------------+
 
 // TomY: Base class for things that pack & unpack themselves
 class LLNetworkData
@@ -119,18 +135,18 @@ public:
     virtual bool unpack(LLDataPacker &dp) = 0;
     virtual bool operator==(const LLNetworkData& data) const = 0;
     virtual void copy(const LLNetworkData& data) = 0;
-    static bool isValid(U16 param_type, U32 size);
 };
 
 extern const F32 LIGHT_MIN_RADIUS;
-extern const F32 LIGHT_DEFAULT_RADIUS;
 extern const F32 LIGHT_MAX_RADIUS;
 extern const F32 LIGHT_MIN_FALLOFF;
-extern const F32 LIGHT_DEFAULT_FALLOFF;
 extern const F32 LIGHT_MAX_FALLOFF;
 extern const F32 LIGHT_MIN_CUTOFF;
-extern const F32 LIGHT_DEFAULT_CUTOFF;
 extern const F32 LIGHT_MAX_CUTOFF;
+
+// +-------------------------------------------------------------------------+
+// | LIGHT                                                                   |
+// +-------------------------------------------------------------------------+
 
 class LLLightParams : public LLNetworkData
 {
@@ -148,9 +164,6 @@ public:
     /*virtual*/ void copy(const LLNetworkData& data);
     // LLSD implementations here are provided by Eddy Stryker.
     // NOTE: there are currently unused in protocols
-    LLSD asLLSD() const;
-    operator LLSD() const { return asLLSD(); }
-    bool fromLLSD(LLSD& sd);
 
     // set the color by gamma corrected color value
     //  color - gamma corrected color value (directly taken from an on-screen color swatch)
@@ -159,9 +172,9 @@ public:
     // set the color by linear color value
     //  color - linear color value (value as it appears in shaders)
     void setLinearColor(const LLColor4& color)	{ mColor = color; mColor.clamp(); }
-	void setRadius(F32 radius)				{ mRadius = llclamp(radius, LIGHT_MIN_RADIUS, LIGHT_MAX_RADIUS); }
-	void setFalloff(F32 falloff)			{ mFalloff = llclamp(falloff, LIGHT_MIN_FALLOFF, LIGHT_MAX_FALLOFF); }
-	void setCutoff(F32 cutoff)				{ mCutoff = llclamp(cutoff, LIGHT_MIN_CUTOFF, LIGHT_MAX_CUTOFF); }
+	void setRadius(F32 radius) { if (llfinite(radius)) { mRadius = llclamp(radius, LIGHT_MIN_RADIUS, LIGHT_MAX_RADIUS); } }
+	void setFalloff(F32 falloff) { if (llfinite(falloff)) { mFalloff = llclamp(falloff, LIGHT_MIN_FALLOFF, LIGHT_MAX_FALLOFF); } }
+	void setCutoff(F32 cutoff) { if (llfinite(cutoff)) { mCutoff = llclamp(cutoff, LIGHT_MIN_CUTOFF, LIGHT_MAX_CUTOFF); } }
 
     // get the linear space color of this light.  This value can be fed directly to shaders
     LLColor4 getLinearColor() const				{ return mColor; }
@@ -179,6 +192,10 @@ extern const F32 REFLECTION_PROBE_DEFAULT_AMBIANCE;
 extern const F32 REFLECTION_PROBE_MIN_CLIP_DISTANCE;
 extern const F32 REFLECTION_PROBE_MAX_CLIP_DISTANCE;
 extern const F32 REFLECTION_PROBE_DEFAULT_CLIP_DISTANCE;
+
+// +-------------------------------------------------------------------------+
+// | REFLECTION PROBE                                                        |
+// +-------------------------------------------------------------------------+
 
 class LLReflectionProbeParams : public LLNetworkData
 {
@@ -203,12 +220,9 @@ public:
     /*virtual*/ void copy(const LLNetworkData& data);
     // LLSD implementations here are provided by Eddy Stryker.
     // NOTE: there are currently unused in protocols
-    LLSD asLLSD() const;
-    operator LLSD() const { return asLLSD(); }
-    bool fromLLSD(LLSD& sd);
 
-    void setAmbiance(F32 ambiance) { mAmbiance = llclamp(ambiance, REFLECTION_PROBE_MIN_AMBIANCE, REFLECTION_PROBE_MAX_AMBIANCE); }
-    void setClipDistance(F32 distance) { mClipDistance = llclamp(distance, REFLECTION_PROBE_MIN_CLIP_DISTANCE, REFLECTION_PROBE_MAX_CLIP_DISTANCE); }
+    void setAmbiance(F32 ambiance) { if (llfinite(ambiance)) { mAmbiance = llclamp(ambiance, REFLECTION_PROBE_MIN_AMBIANCE, REFLECTION_PROBE_MAX_AMBIANCE); } }
+    void setClipDistance(F32 distance) { if (llfinite(distance)) { mClipDistance = llclamp(distance, REFLECTION_PROBE_MIN_CLIP_DISTANCE, REFLECTION_PROBE_MAX_CLIP_DISTANCE); } }
     void setIsBox(bool is_box);
     void setIsDynamic(bool is_dynamic);
     void setIsMirror(bool is_mirror);
@@ -258,10 +272,11 @@ extern const F32 FLEXIBLE_OBJECT_MAX_WIND_SENSITIVITY;
 
 extern const F32 FLEXIBLE_OBJECT_MAX_INTERNAL_TENSION_FORCE;
 
-extern const F32 FLEXIBLE_OBJECT_DEFAULT_LENGTH;
-extern const bool FLEXIBLE_OBJECT_DEFAULT_USING_COLLISION_SPHERE;
-extern const bool FLEXIBLE_OBJECT_DEFAULT_RENDERING_COLLISION_SPHERE;
 
+
+// +-------------------------------------------------------------------------+
+// | FLEXI                                                                   |
+// +-------------------------------------------------------------------------+
 
 class LLFlexibleObjectData : public LLNetworkData
 {
@@ -296,12 +311,13 @@ public:
     bool unpack(LLDataPacker &dp);
     bool operator==(const LLNetworkData& data) const;
 	void copy(const LLNetworkData& data);
-	LLSD asLLSD() const;
-	operator LLSD() const { return asLLSD(); }
-	bool fromLLSD(LLSD& sd);
 };// end of attributes structure
 
 
+
+// +-------------------------------------------------------------------------+
+// | SCULPT                                                                  |
+// +-------------------------------------------------------------------------+
 
 class LLSculptParams : public LLNetworkData
 {
@@ -315,14 +331,15 @@ public:
     /*virtual*/ bool unpack(LLDataPacker &dp);
 	/*virtual*/ bool operator==(const LLNetworkData& data) const;
 	/*virtual*/ void copy(const LLNetworkData& data);
-	LLSD asLLSD() const;
-	operator LLSD() const { return asLLSD(); }
-	bool fromLLSD(LLSD& sd);
 
     void setSculptTexture(const LLUUID& texture_id, U8 sculpt_type);
     const LLUUID& getSculptTexture() const  { return mSculptTexture; }
     U8 getSculptType() const                { return mSculptType; }
 };
+
+// +-------------------------------------------------------------------------+
+// | PROJECTOR IMAGE                                                         |
+// +-------------------------------------------------------------------------+
 
 class LLLightImageParams : public LLNetworkData
 {
@@ -336,9 +353,6 @@ public:
     /*virtual*/ bool unpack(LLDataPacker &dp);
     /*virtual*/ bool operator==(const LLNetworkData& data) const;
     /*virtual*/ void copy(const LLNetworkData& data);
-    LLSD asLLSD() const;
-    operator LLSD() const { return asLLSD(); }
-    bool fromLLSD(LLSD& sd);
 
     void setLightTexture(const LLUUID& id) { mLightTexture = id; }
     const LLUUID& getLightTexture() const         { return mLightTexture; }
@@ -347,6 +361,10 @@ public:
     const LLVector3& getParams() const            { return mParams; }
 
 };
+
+// +-------------------------------------------------------------------------+
+// | EXTENDED MESH                                                           |
+// +-------------------------------------------------------------------------+
 
 class LLExtendedMeshParams : public LLNetworkData
 {
@@ -361,14 +379,15 @@ public:
     /*virtual*/ bool unpack(LLDataPacker &dp);
     /*virtual*/ bool operator==(const LLNetworkData& data) const;
     /*virtual*/ void copy(const LLNetworkData& data);
-    LLSD asLLSD() const;
-    operator LLSD() const { return asLLSD(); }
-    bool fromLLSD(LLSD& sd);
 
     void setFlags(const U32& flags) { mFlags = flags; }
     U32 getFlags() const { return mFlags; }
 
 };
+
+// +-------------------------------------------------------------------------+
+// | RENDER MATERIALS                                                        |
+// +-------------------------------------------------------------------------+
 
 class LLRenderMaterialParams : public LLNetworkData
 {
@@ -394,12 +413,7 @@ public:
 };
 
 
-// This code is not naming-standards compliant. Leaving it like this for
-// now to make the connection to code in
-// 	BOOL packTEMessage(LLDataPacker &dp) const;
-// more obvious. This should be refactored to remove the duplication, at which
-// point we can fix the names as well.
-// - Vir
+// [LL] One decoded TextureEntry block, filled by parseTEMessage and applied by applyParsedTEMessage.
 struct LLTEContents
 {
 	static const U32 MAX_TES = 45;
@@ -422,6 +436,10 @@ struct LLTEContents
 	U32 size;
 	U32 face_count;
 };
+
+// +-------------------------------------------------------------------------+
+// | PRIMITIVE                                                               |
+// +-------------------------------------------------------------------------+
 
 class LLPrimitive : public LLXform
 {
@@ -450,27 +468,21 @@ public:
 	LLPrimitive();
 	virtual ~LLPrimitive();
 
-	void clearTextureList();
 
-	static LLPrimitive *createPrimitive(LLPCode p_code);
     void init_primitive(LLPCode p_code);
 
-    void setPCode(const LLPCode pcode);
     const LLVolume *getVolumeConst() const { return mVolumep; }     // HACK for Windoze confusion about ostream operator in LLVolume
     LLVolume *getVolume() const { return mVolumep; }
     virtual bool setVolume(const LLVolumeParams &volume_params, const S32 detail, bool unique_volume = false);
 
     // Modify texture entry properties
-    inline bool validTE(const U8 te_num) const;
     LLTextureEntry* getTE(const U8 te_num) const;
 
     virtual void setNumTEs(const U8 num_tes);
     virtual void setAllTESelected(bool sel);
-    virtual void setAllTETextures(const LLUUID &tex_id);
     virtual void setTE(const U8 index, const LLTextureEntry& te);
     virtual S32 setTEColor(const U8 te, const LLColor4 &color);
     virtual S32 setTEColor(const U8 te, const LLColor3 &color);
-    virtual S32 setTEAlpha(const U8 te, const F32 alpha);
     virtual S32 setTETexture(const U8 te, const LLUUID &tex_id);
     virtual S32 setTEScale (const U8 te, const F32 s, const F32 t);
     virtual S32 setTEScaleS(const U8 te, const F32 s);
@@ -493,12 +505,9 @@ public:
     virtual bool setMaterial(const U8 material); // returns true if material changed
     virtual void setTESelected(const U8 te, bool sel);
 
-    LLMaterialPtr getTEMaterialParams(const U8 index);
 
-    void copyTEs(const LLPrimitive *primitive);
     S32 packTEField(U8 *cur_ptr, U8 *data_ptr, U8 data_size, U8 last_face_index, EMsgVariableType type) const;
     bool packTEMessage(LLMessageSystem *mesgsys) const;
-    bool packTEMessage(LLDataPacker &dp) const;
     S32 unpackTEMessage(LLMessageSystem* mesgsys, char const* block_name, const S32 block_num); // Variable num of blocks
     S32 unpackTEMessage(LLDataPacker &dp);
     S32 parseTEMessage(LLMessageSystem* mesgsys, char const* block_name, const S32 block_num, LLTEContents& tec);
@@ -543,25 +552,15 @@ public:
 	const LLVector3&	getVelocity() const			{ return mVelocity; }
 	const LLVector3&	getAcceleration() const		{ return mAcceleration; }
 	U8					getNumTEs() const			{ return mTextureList.size(); }
-	U8					getExpectedNumTEs() const;
 
 	U8					getMaterial() const			{ return mMaterial; }
 	
 	void				setVolumeType(const U8 code);
 	U8					getVolumeType();
 
-	// clears existing textures
-	// copies the contents of other_list into mEntryList
-	void copyTextureList(const LLPrimTextureList& other_list);
-
-	// clears existing textures
-	// takes the contents of other_list and clears other_list
-	void takeTextureList(LLPrimTextureList& other_list);
-
     inline bool isAvatar() const;
     inline bool isSittingAvatar() const;
     inline bool isSittingAvatarOnGround() const;
-	inline bool hasBumpmap() const  { return mNumBumpmapTEs > 0;}
 	
 	void setFlags(U32 flags) { mMiscFlags = flags; }
 	void addFlags(U32 flags) { mMiscFlags |= flags; }
@@ -570,8 +569,6 @@ public:
     bool checkFlags(U32 flags) const { return (mMiscFlags & flags) != 0; }
 
 	static std::string pCodeToString(const LLPCode pcode);
-	static LLPCode legacyToPCode(const U8 legacy);
-	static U8 pCodeToLegacy(const LLPCode pcode);
 	static bool getTESTAxes(const U8 face, U32* s_axis, U32* t_axis);
 
     bool hasRenderMaterialParams() const;
@@ -580,7 +577,6 @@ public:
     inline static bool isApp(const LLPCode pcode);
 
 private:
-	void updateNumBumpmap(const U8 index, const U8 bump);
 
 protected:
 	LLPCode				mPrimitiveCode;		// Primitive code
@@ -590,8 +586,6 @@ protected:
 	LLPointer<LLVolume> mVolumep;
 	LLPrimTextureList	mTextureList;		// list of texture GUIDs, scales, offsets
 	U8					mMaterial;			// Material code
-	U8					mNumTEs;			// # of faces on the primitve	
-	U8                  mNumBumpmapTEs;     // number of bumpmap TEs.
 	U32 				mMiscFlags;			// home for misc bools
 
 public:
@@ -788,11 +782,6 @@ void LLPrimitive::setAcceleration(const F32 x, const F32 y, const F32 z)
 	}
 }
 #endif // CHECK_FOR_FINITE
-
-inline bool LLPrimitive::validTE(const U8 te_num) const
-{
-	return (mNumTEs && te_num < mNumTEs);
-}
 
 #endif
 

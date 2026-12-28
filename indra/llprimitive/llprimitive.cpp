@@ -31,22 +31,38 @@
 #include "message.h"
 #include "llprimitive.h"
 #include "llvolume.h"
-#include "legacy_object_types.h"
 #include "v4coloru.h"
 #include "llvolumemgr.h"
 #include "llstring.h"
 #include "lldatapacker.h"
-#include "llsdutil_math.h"
 #include "llprimtexturelist.h"
 #include "llmaterialid.h"
-#include "llsdutil.h"
+
+// +-------------------------------------------------------------------------+
+// | LLPRIMITIVE                                                             |
+// |   Shape, texture entries and extra parameters of a primitive,           |
+// |   and their packing to and from the simulator.                          |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   LIFETIME                                                              |
+// |   TEXTURE ENTRY SETTERS                                                 |
+// |   PCODE NAMES, SHAPE, MATERIAL                                          |
+// |   TEXTURE ENTRY MESSAGES                                                |
+// |   TEXTURE AXES                                                          |
+// |   LIGHT                                                                 |
+// |   REFLECTION PROBE                                                      |
+// |   FLEXI                                                                 |
+// |   SCULPT                                                                |
+// |   PROJECTOR IMAGE                                                       |
+// |   EXTENDED MESH                                                         |
+// |   RENDER MATERIALS                                                      |
+// +-------------------------------------------------------------------------+
 
 /**
  * exported constants
  */
 
-const F32 OBJECT_CUT_MIN = 0.f;
-const F32 OBJECT_CUT_MAX = 1.f;
 const F32 OBJECT_CUT_INC = 0.05f;
 const F32 OBJECT_MIN_CUT_INC = 0.02f;
 const F32 OBJECT_ROTATION_PRECISION = 0.05f;
@@ -66,19 +82,13 @@ const F32 OBJECT_MAX_HOLE_SIZE_X = 1.0f;
 const F32 OBJECT_MAX_HOLE_SIZE_Y = 0.5f;
 
 // Revolutions parameters.
-const F32 OBJECT_REV_MIN = 1.0f;
-const F32 OBJECT_REV_MAX = 4.0f;
-const F32 OBJECT_REV_INC = 0.1f;
 
 // lights
 const F32 LIGHT_MIN_RADIUS = 0.0f;
-const F32 LIGHT_DEFAULT_RADIUS = 5.0f;
 const F32 LIGHT_MAX_RADIUS = 20.0f;
 const F32 LIGHT_MIN_FALLOFF = 0.0f;
-const F32 LIGHT_DEFAULT_FALLOFF = 1.0f;
 const F32 LIGHT_MAX_FALLOFF = 2.0f;
 const F32 LIGHT_MIN_CUTOFF = 0.0f;
-const F32 LIGHT_DEFAULT_CUTOFF = 0.0f;
 const F32 LIGHT_MAX_CUTOFF = 180.f;
 
 // reflection probes
@@ -114,9 +124,6 @@ const F32 FLEXIBLE_OBJECT_MAX_WIND_SENSITIVITY = 10.0f;
 // I'll explain later...
 const F32 FLEXIBLE_OBJECT_MAX_INTERNAL_TENSION_FORCE = 0.99f; 
 
-const F32 FLEXIBLE_OBJECT_DEFAULT_LENGTH = 1.0f;
-const bool FLEXIBLE_OBJECT_DEFAULT_USING_COLLISION_SPHERE = false;
-const bool FLEXIBLE_OBJECT_DEFAULT_RENDERING_COLLISION_SPHERE = false;
 
 const LLUUID SCULPT_DEFAULT_TEXTURE("be293869-d0d9-0a69-5989-ad27f1946fd4"); // old inverted texture: "7595d345-a24c-e7ef-f0bd-78793792133e";
 
@@ -132,32 +139,19 @@ struct material_id_type // originally from llrendermaterialtable
         memset((void*)m_value, 0, sizeof(m_value));
     }
 
-    bool operator==(const material_id_type& other) const
-    {
-        return (memcmp(m_value, other.m_value, sizeof(m_value)) == 0);
-    }
-
-    bool operator!=(const material_id_type& other) const
-    {
-        return !operator==(other);
-    }
-
-    bool isNull() const
-    {
-        return (memcmp(m_value, s_null_id, sizeof(m_value)) == 0);
-    }
-
     U8 m_value[MATERIAL_ID_SIZE]; // server side this is MD5RAW_BYTES
 
-    static const U8 s_null_id[MATERIAL_ID_SIZE];
 };
 
-const U8 material_id_type::s_null_id[] = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
 //static 
 // LEGACY: by default we use the LLVolumeMgr::gVolumeMgr global
 // TODO -- eliminate this global from the codebase!
 LLVolumeMgr* LLPrimitive::sVolumeManager = NULL;
+
+// +-------------------------------------------------------------------------+
+// | LIFETIME                                                                |
+// +-------------------------------------------------------------------------+
 
 // static
 void LLPrimitive::setVolumeManager( LLVolumeMgr* volume_manager )
@@ -186,9 +180,7 @@ bool LLPrimitive::cleanupVolumeManager()
 //===============================================================
 LLPrimitive::LLPrimitive()
 :	mTextureList(),
-	mNumTEs(0),
-	mMiscFlags(0),
-	mNumBumpmapTEs(0)
+	mMiscFlags(0)
 {
 	mPrimitiveCode = 0;
 
@@ -210,7 +202,6 @@ LLPrimitive::LLPrimitive()
 //===============================================================
 LLPrimitive::~LLPrimitive()
 {
-	clearTextureList();
 	// Cleanup handled by volume manager
 	if (mVolumep && sVolumeManager)
 	{
@@ -219,39 +210,15 @@ LLPrimitive::~LLPrimitive()
 	mVolumep = NULL;
 }
 
-void LLPrimitive::clearTextureList()
-{
-}
-
-//===============================================================
-// static
-LLPrimitive *LLPrimitive::createPrimitive(LLPCode p_code)
-{
-	LLPrimitive *retval = new LLPrimitive();
-	
-	if (retval)
-	{
-		retval->init_primitive(p_code);
-	}
-	else
-	{
-		LL_ERRS() << "primitive allocation failed" << LL_ENDL;
-	}
-
-	return retval;
-}
-
 //===============================================================
 void LLPrimitive::init_primitive(LLPCode p_code)
 {
-	clearTextureList();
 	mPrimitiveCode = p_code;
 }
 
-void LLPrimitive::setPCode(const U8 p_code)
-{
-	mPrimitiveCode = p_code;
-}
+// +-------------------------------------------------------------------------+
+// | TEXTURE ENTRY SETTERS                                                   |
+// +-------------------------------------------------------------------------+
 
 //===============================================================
 LLTextureEntry* LLPrimitive::getTE(const U8 index) const
@@ -266,18 +233,9 @@ void LLPrimitive::setNumTEs(const U8 num_tes)
 }
 
 //===============================================================
-void  LLPrimitive::setAllTETextures(const LLUUID &tex_id)
-{
-	mTextureList.setAllIDs(tex_id);
-}
-
-//===============================================================
 void LLPrimitive::setTE(const U8 index, const LLTextureEntry& te)
 {
-	if(mTextureList.copyTexture(index, te) != TEM_CHANGE_NONE && te.getBumpmap() > 0)
-	{
-		mNumBumpmapTEs++;
-	}
+	mTextureList.copyTexture(index, te);
 }
 
 S32  LLPrimitive::setTETexture(const U8 index, const LLUUID &id)
@@ -293,11 +251,6 @@ S32  LLPrimitive::setTEColor(const U8 index, const LLColor4 &color)
 S32  LLPrimitive::setTEColor(const U8 index, const LLColor3 &color)
 {
 	return mTextureList.setColor(index, color);
-}
-
-S32  LLPrimitive::setTEAlpha(const U8 index, const F32 alpha)
-{
-	return mTextureList.setAlpha(index, alpha);
 }
 
 //===============================================================
@@ -362,15 +315,9 @@ S32 LLPrimitive::setTEMaterialParams(const U8 index, const LLMaterialPtr pMateri
 	return mTextureList.setMaterialParams(index, pMaterialParams);
 }
 
-LLMaterialPtr LLPrimitive::getTEMaterialParams(const U8 index)
-{
-	return mTextureList.getMaterialParams(index);
-}
-
 //===============================================================
 S32  LLPrimitive::setTEBumpShinyFullbright(const U8 index, const U8 bump)
 {
-	updateNumBumpmap(index, bump);
 	return mTextureList.setBumpShinyFullbright(index, bump);
 }
 
@@ -381,13 +328,11 @@ S32  LLPrimitive::setTEMediaTexGen(const U8 index, const U8 media)
 
 S32  LLPrimitive::setTEBumpmap(const U8 index, const U8 bump)
 {
-	updateNumBumpmap(index, bump);
 	return mTextureList.setBumpMap(index, bump);
 }
 
 S32  LLPrimitive::setTEBumpShiny(const U8 index, const U8 bump_shiny)
 {
-	updateNumBumpmap(index, bump_shiny);
 	return mTextureList.setBumpShiny(index, bump_shiny);
 }
 
@@ -434,198 +379,9 @@ void LLPrimitive::setTESelected(const U8 te, bool sel)
 	}
 }
 
-LLPCode LLPrimitive::legacyToPCode(const U8 legacy)
-{
-	// TODO: Should this default to something valid?
-	// Maybe volume?
-	LLPCode pcode = 0;
-
-	switch (legacy)
-	{
-		/*
-	case BOX:
-		pcode = LL_PCODE_CUBE;
-		break;
-	case CYLINDER:
-		pcode = LL_PCODE_CYLINDER;
-		break;
-	case CONE:
-		pcode = LL_PCODE_CONE;
-		break;
-	case HALF_CONE:
-		pcode = LL_PCODE_CONE_HEMI;
-		break;
-	case HALF_CYLINDER:
-		pcode = LL_PCODE_CYLINDER_HEMI;
-		break;
-	case HALF_SPHERE:
-		pcode = LL_PCODE_SPHERE_HEMI;
-		break;
-	case PRISM:
-		pcode = LL_PCODE_PRISM;
-		break;
-	case PYRAMID:
-		pcode = LL_PCODE_PYRAMID;
-		break;
-	case SPHERE:
-		pcode = LL_PCODE_SPHERE;
-		break;
-	case TETRAHEDRON:
-		pcode = LL_PCODE_TETRAHEDRON;
-		break;
-	case DEMON:
-		pcode = LL_PCODE_LEGACY_DEMON;
-		break;
-	case LSL_TEST:
-		pcode = LL_PCODE_LEGACY_LSL_TEST;
-		break;
-	case ORACLE:
-		pcode = LL_PCODE_LEGACY_ORACLE;
-		break;
-	case TEXTBUBBLE:
-		pcode = LL_PCODE_LEGACY_TEXT_BUBBLE;
-		break;
-	case ATOR:
-		pcode = LL_PCODE_LEGACY_ATOR;
-		break;
-	case BASIC_SHOT:
-		pcode = LL_PCODE_LEGACY_SHOT;
-		break;
-	case BIG_SHOT:
-		pcode = LL_PCODE_LEGACY_SHOT_BIG;
-		break;
-	case BIRD:
-		pcode = LL_PCODE_LEGACY_BIRD;
-		break;
-	case ROCK:
-		pcode = LL_PCODE_LEGACY_ROCK;
-		break;
-	case SMOKE:
-		pcode = LL_PCODE_LEGACY_SMOKE;
-		break;
-	case SPARK:
-		pcode = LL_PCODE_LEGACY_SPARK;
-		break;
-		*/
-	case PRIMITIVE_VOLUME:
-		pcode = LL_PCODE_VOLUME;
-		break;
-	case GRASS:
-		pcode = LL_PCODE_LEGACY_GRASS;
-		break;
-	case PART_SYS:
-		pcode = LL_PCODE_LEGACY_PART_SYS;
-		break;
-	case PLAYER:
-		pcode = LL_PCODE_LEGACY_AVATAR;
-		break;
-	case TREE:
-		pcode = LL_PCODE_LEGACY_TREE;
-		break;
-	case TREE_NEW:
-		pcode = LL_PCODE_TREE_NEW;
-		break;
-	default:
-		LL_WARNS() << "Unknown legacy code " << legacy << " [" << (S32)legacy << "]!" << LL_ENDL;
-	}
-
-	return pcode;
-}
-
-U8 LLPrimitive::pCodeToLegacy(const LLPCode pcode)
-{
-	U8 legacy;
-	switch (pcode)
-	{
-/*
-	case LL_PCODE_CUBE:
-		legacy = BOX;
-		break;
-	case LL_PCODE_CYLINDER:
-		legacy = CYLINDER;
-		break;
-	case LL_PCODE_CONE:
-		legacy = CONE;
-		break;
-	case LL_PCODE_CONE_HEMI:
-		legacy = HALF_CONE;
-		break;
-	case LL_PCODE_CYLINDER_HEMI:
-		legacy = HALF_CYLINDER;
-		break;
-	case LL_PCODE_SPHERE_HEMI:
-		legacy = HALF_SPHERE;
-		break;
-	case LL_PCODE_PRISM:
-		legacy = PRISM;
-		break;
-	case LL_PCODE_PYRAMID:
-		legacy = PYRAMID;
-		break;
-	case LL_PCODE_SPHERE:
-		legacy = SPHERE;
-		break;
-	case LL_PCODE_TETRAHEDRON:
-		legacy = TETRAHEDRON;
-		break;
-	case LL_PCODE_LEGACY_ATOR:
-		legacy = ATOR;
-		break;
-	case LL_PCODE_LEGACY_SHOT:
-		legacy = BASIC_SHOT;
-		break;
-	case LL_PCODE_LEGACY_SHOT_BIG:
-		legacy = BIG_SHOT;
-		break;
-	case LL_PCODE_LEGACY_BIRD:
-		legacy = BIRD;
-		break;		
-	case LL_PCODE_LEGACY_DEMON:
-		legacy = DEMON;
-		break;
-	case LL_PCODE_LEGACY_LSL_TEST:
-		legacy = LSL_TEST;
-		break;
-	case LL_PCODE_LEGACY_ORACLE:
-		legacy = ORACLE;
-		break;
-	case LL_PCODE_LEGACY_ROCK:
-		legacy = ROCK;
-		break;
-	case LL_PCODE_LEGACY_TEXT_BUBBLE:
-		legacy = TEXTBUBBLE;
-		break;
-	case LL_PCODE_LEGACY_SMOKE:
-		legacy = SMOKE;
-		break;
-	case LL_PCODE_LEGACY_SPARK:
-		legacy = SPARK;
-		break;
-*/
-	case LL_PCODE_VOLUME:
-		legacy = PRIMITIVE_VOLUME;
-		break;
-	case LL_PCODE_LEGACY_GRASS:
-		legacy = GRASS;
-		break;
-	case LL_PCODE_LEGACY_PART_SYS:
-		legacy = PART_SYS;
-		break;
-	case LL_PCODE_LEGACY_AVATAR:
-		legacy = PLAYER;
-		break;
-	case LL_PCODE_LEGACY_TREE:
-		legacy = TREE;
-		break;
-	case LL_PCODE_TREE_NEW:
-		legacy = TREE_NEW;
-		break;
-	default:
-		LL_WARNS() << "Unknown pcode " << (S32)pcode << ":" << pcode << "!" << LL_ENDL;
-		return 0;
-	}
-	return legacy;
-}
+// +-------------------------------------------------------------------------+
+// | PCODE NAMES, SHAPE, MATERIAL                                            |
+// +-------------------------------------------------------------------------+
 
 
 // static
@@ -739,37 +495,6 @@ std::string LLPrimitive::pCodeToString(const LLPCode pcode)
 }
 
 
-void LLPrimitive::copyTEs(const LLPrimitive *primitivep)
-{
-	U32 i;
-	if (primitivep->getExpectedNumTEs() != getExpectedNumTEs())
-	{
-		LL_WARNS() << "Primitives don't have same expected number of TE's" << LL_ENDL;
-	}
-	U32 num_tes = llmin(primitivep->getExpectedNumTEs(), getExpectedNumTEs());
-	if (mTextureList.size() < getExpectedNumTEs())
-	{
-		mTextureList.setSize(getExpectedNumTEs());
-	}
-	for (i = 0; i < num_tes; i++)
-	{
-		mTextureList.copyTexture(i, *(primitivep->getTE(i)));
-	}
-}
-
-S32	face_index_from_id(LLFaceID face_ID, const std::vector<LLProfile::Face>& faceArray)
-{
-	S32 i;
-	for (i = 0; i < (S32)faceArray.size(); i++)
-	{
-		if (faceArray[i].mFaceID == face_ID)
-		{
-			return i;
-		}
-	}
-	return -1;
-}
-
 bool LLPrimitive::setVolume(const LLVolumeParams &volume_params, const S32 detail, bool unique_volume)
 {
     if (NO_LOD == detail)
@@ -843,6 +568,10 @@ bool LLPrimitive::setMaterial(U8 material)
         return false;
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | TEXTURE ENTRY MESSAGES                                                  |
+// +-------------------------------------------------------------------------+
 
 S32 LLPrimitive::packTEField(U8 *cur_ptr, U8 *data_ptr, U8 data_size, U8 last_face_index, EMsgVariableType type) const
 {
@@ -1070,90 +799,6 @@ bool LLPrimitive::packTEMessage(LLMessageSystem *mesgsys) const
 }
 
 
-bool LLPrimitive::packTEMessage(LLDataPacker &dp) const
-{
-	const U32 MAX_TES = 45;
-
-	U8     image_ids[MAX_TES*16];
-	U8     colors[MAX_TES*4];
-	F32    scale_s[MAX_TES];
-	F32    scale_t[MAX_TES];
-	S16    offset_s[MAX_TES];
-	S16    offset_t[MAX_TES];
-	S16    image_rot[MAX_TES];
-	U8	   bump[MAX_TES];
-	U8	   media_flags[MAX_TES];
-    U8     glow[MAX_TES];
-	U8     material_data[MAX_TES*16];
-	
-	const U32 MAX_TE_BUFFER = 4096;
-	U8 packed_buffer[MAX_TE_BUFFER];
-	U8 *cur_ptr = packed_buffer;
-	
-	S32 last_face_index = getNumTEs() - 1;
-	
-	if (last_face_index > -1)
-	{
-		// ...if we hit the front, send one image id
-		S8 face_index;
-		LLColor4U coloru;
-		for (face_index = 0; face_index <= last_face_index; face_index++)
-		{
-			// Directly sending image_ids is not safe!
-			memcpy(&image_ids[face_index*16],getTE(face_index)->getID().mData,16);	/* Flawfinder: ignore */ 
-
-			// Cast LLColor4 to LLColor4U
-			coloru.setVec( getTE(face_index)->getColor() );
-
-			// Note:  This is an optimization to send common colors (1.f, 1.f, 1.f, 1.f)
-			// as all zeros.  However, the subtraction and addition must be done in unsigned
-			// byte space, not in float space, otherwise off-by-one errors occur. JC
-			colors[4*face_index]     = 255 - coloru.mV[0];
-			colors[4*face_index + 1] = 255 - coloru.mV[1];
-			colors[4*face_index + 2] = 255 - coloru.mV[2];
-			colors[4*face_index + 3] = 255 - coloru.mV[3];
-
-			const LLTextureEntry* te = getTE(face_index);
-			scale_s[face_index] = (F32) te->mScaleS;
-			scale_t[face_index] = (F32) te->mScaleT;
-			offset_s[face_index] = (S16) ll_round((llclamp(te->mOffsetS,-1.0f,1.0f) * (F32)0x7FFF)) ;
-			offset_t[face_index] = (S16) ll_round((llclamp(te->mOffsetT,-1.0f,1.0f) * (F32)0x7FFF)) ;
-            image_rot[face_index] = (S16) ll_round(((fmod(te->mRotation, F_TWO_PI)/F_TWO_PI) * TEXTURE_ROTATION_PACK_FACTOR));
-			bump[face_index] = te->getBumpShinyFullbright();
-			media_flags[face_index] = te->getMediaTexGen();
-            glow[face_index] = (U8) ll_round((llclamp(te->getGlow(), 0.0f, 1.0f) * (F32)0xFF));
-
-			// Directly sending material_ids is not safe!
-			memcpy(&material_data[face_index*16],getTE(face_index)->getMaterialID().get(),16);	/* Flawfinder: ignore */ 
-		}
-
-		cur_ptr += packTEField(cur_ptr, (U8 *)image_ids, sizeof(LLUUID),last_face_index, MVT_LLUUID);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)colors, 4 ,last_face_index, MVT_U8);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)scale_s, 4 ,last_face_index, MVT_F32);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)scale_t, 4 ,last_face_index, MVT_F32);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)offset_s, 2 ,last_face_index, MVT_S16Array);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)offset_t, 2 ,last_face_index, MVT_S16Array);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)image_rot, 2 ,last_face_index, MVT_S16Array);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)bump, 1 ,last_face_index, MVT_U8);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)media_flags, 1 ,last_face_index, MVT_U8);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)glow, 1 ,last_face_index, MVT_U8);
-		*cur_ptr++ = 0;
-		cur_ptr += packTEField(cur_ptr, (U8 *)material_data, 16, last_face_index, MVT_LLUUID);
-	}
-
-	dp.packBinaryData(packed_buffer, (S32)(cur_ptr - packed_buffer), "TextureEntry");
-    return true;
-}
-
 S32 LLPrimitive::parseTEMessage(LLMessageSystem* mesgsys, char const* block_name, const S32 block_num, LLTEContents& tec)
 {
 	S32 retval = 0;
@@ -1192,7 +837,6 @@ S32 LLPrimitive::parseTEMessage(LLMessageSystem* mesgsys, char const* block_name
 	tec.face_count = llmin((U32)getNumTEs(),(U32)LLTEContents::MAX_TES);
 
 	U8 *cur_ptr = tec.packed_buffer;
-    LL_DEBUGS("TEXTUREENTRY") << "Texture Entry with buffere sized: " << tec.size << LL_ENDL;
     U8 *buffer_end = tec.packed_buffer + tec.size;
 
     if (!(  unpack_TEField<LLUUID>(tec.image_data, tec.face_count, cur_ptr, buffer_end, MVT_LLUUID) &&
@@ -1207,6 +851,7 @@ S32 LLPrimitive::parseTEMessage(LLMessageSystem* mesgsys, char const* block_name
             unpack_TEField<U8>(tec.glow, tec.face_count, cur_ptr, buffer_end, MVT_U8)))
     {
         LL_WARNS("TEXTUREENTRY") << "Failure parsing Texture Entry Message due to malformed TE Field! Dropping changes on the floor. " << LL_ENDL;
+        tec.face_count = 0; // S24 : callers apply face_count entries without checking the result
         return 0;
     }
 
@@ -1326,7 +971,6 @@ S32 LLPrimitive::unpackTEMessage(LLDataPacker &dp)
 	U32 i;
 
     U8 *cur_ptr = packed_buffer;
-    LL_DEBUGS("TEXTUREENTRY") << "Texture Entry with buffer sized: " << size << LL_ENDL;
     U8 *buffer_end = packed_buffer + size;
 
     if (!(  unpack_TEField<LLUUID>(image_data, face_count, cur_ptr, buffer_end, MVT_LLUUID) &&
@@ -1380,46 +1024,10 @@ S32 LLPrimitive::unpackTEMessage(LLDataPacker &dp)
 	return retval;
 }
 
-U8	LLPrimitive::getExpectedNumTEs() const
-{
-	U8 expected_face_count = 0;
-	if (mVolumep)
-	{
-		expected_face_count = mVolumep->getNumFaces();
-	}
-	return expected_face_count;
-}
+// +-------------------------------------------------------------------------+
+// | TEXTURE AXES                                                            |
+// +-------------------------------------------------------------------------+
 
-void LLPrimitive::copyTextureList(const LLPrimTextureList& other_list)
-{
-	mTextureList.copy(other_list);
-}
-
-void LLPrimitive::takeTextureList(LLPrimTextureList& other_list)
-{
-	mTextureList.take(other_list);
-}
-
-void LLPrimitive::updateNumBumpmap(const U8 index, const U8 bump)
-{
-	LLTextureEntry* te = getTE(index);
-	if(!te)
-	{
-		return;
-	}
-
-	U8 old_bump = te->getBumpmap();	
-	if(old_bump > 0)
-	{
-		mNumBumpmapTEs--;
-	}
-	if((bump & TEM_BUMP_MASK) > 0)
-	{
-		mNumBumpmapTEs++;
-	}
-
-	return;
-}
 //============================================================================
 
 // Moved from llselectmgr.cpp
@@ -1449,33 +1057,11 @@ bool LLPrimitive::getTESTAxes(const U8 face, U32* s_axis, U32* t_axis) {
 
 //============================================================================
 
-//static
-bool LLNetworkData::isValid(U16 param_type, U32 size)
-{
-    // ew - better mechanism needed
-
-    switch(param_type)
-    {
-    case PARAMS_FLEXIBLE:
-        return (size == 16);
-    case PARAMS_LIGHT:
-        return (size == 16);
-    case PARAMS_SCULPT:
-        return (size == 17);
-    case PARAMS_LIGHT_IMAGE:
-        return (size == 28);
-    case PARAMS_EXTENDED_MESH:
-        return (size == 4);
-    case PARAMS_RENDER_MATERIAL:
-        return (size > 1);
-    case PARAMS_REFLECTION_PROBE:
-        return (size == 9);
-    }
-
-    return false;
-}
-
 //============================================================================
+
+// +-------------------------------------------------------------------------+
+// | LIGHT                                                                   |
+// +-------------------------------------------------------------------------+
 
 LLLightParams::LLLightParams()
 {
@@ -1499,22 +1085,25 @@ bool LLLightParams::pack(LLDataPacker &dp) const
 
 bool LLLightParams::unpack(LLDataPacker &dp)
 {
+    // S24 : a failed read leaves its value alone, so a short block keeps the current settings
     LLColor4U color;
-	dp.unpackColor4U(color, "color");
-	setLinearColor(LLColor4(color));
+    if (dp.unpackColor4U(color, "color"))
+    {
+        setLinearColor(LLColor4(color));
+    }
 
-	F32 radius;
-	dp.unpackF32(radius, "radius");
-	setRadius(radius);
+    F32 radius = mRadius;
+    dp.unpackF32(radius, "radius");
+    setRadius(radius);
 
-	F32 cutoff;
-	dp.unpackF32(cutoff, "cutoff");
-	setCutoff(cutoff);
+    F32 cutoff = mCutoff;
+    dp.unpackF32(cutoff, "cutoff");
+    setCutoff(cutoff);
 
-	F32 falloff;
-	dp.unpackF32(falloff, "falloff");
-	setFalloff(falloff);
-	
+    F32 falloff = mFalloff;
+    dp.unpackF32(falloff, "falloff");
+    setFalloff(falloff);
+
     return true;
 }
 
@@ -1545,50 +1134,13 @@ void LLLightParams::copy(const LLNetworkData& data)
 	mFalloff = param->mFalloff;
 }
 
-LLSD LLLightParams::asLLSD() const
-{
-	LLSD sd;
-	
-	sd["color"] = ll_sd_from_color4(getLinearColor());
-	sd["radius"] = getRadius();
-	sd["falloff"] = getFalloff();
-	sd["cutoff"] = getCutoff();
-		
-	return sd;
-}
-
-bool LLLightParams::fromLLSD(LLSD& sd)
-{
-	const char *w;
-	w = "color";
-	if (sd.has(w))
-	{
-		setLinearColor( ll_color4_from_sd(sd["color"]) );
-	} else goto fail;
-	w = "radius";
-	if (sd.has(w))
-	{
-		setRadius( (F32)sd[w].asReal() );
-	} else goto fail;
-	w = "falloff";
-	if (sd.has(w))
-	{
-		setFalloff( (F32)sd[w].asReal() );
-	} else goto fail;
-	w = "cutoff";
-	if (sd.has(w))
-	{
-		setCutoff( (F32)sd[w].asReal() );
-	} else goto fail;
-	
-	return true;
- fail:
-	return false;
-}
-
 //============================================================================
 
 //============================================================================
+
+// +-------------------------------------------------------------------------+
+// | REFLECTION PROBE                                                        |
+// +-------------------------------------------------------------------------+
 
 LLReflectionProbeParams::LLReflectionProbeParams()
 {
@@ -1605,8 +1157,9 @@ bool LLReflectionProbeParams::pack(LLDataPacker &dp) const
 
 bool LLReflectionProbeParams::unpack(LLDataPacker &dp)
 {
-    F32 ambiance;
-    F32 clip_distance;
+    // S24 : a failed read keeps the current value
+    F32 ambiance = mAmbiance;
+    F32 clip_distance = mClipDistance;
 
     dp.unpackF32(ambiance, "ambiance");
     setAmbiance(ambiance);
@@ -1650,31 +1203,6 @@ void LLReflectionProbeParams::copy(const LLNetworkData& data)
     mFlags = param->mFlags;
 }
 
-LLSD LLReflectionProbeParams::asLLSD() const
-{
-	LLSD sd;
-	sd["ambiance"] = getAmbiance();
-    sd["clip_distance"] = getClipDistance();
-    sd["flags"] = mFlags;
-	return sd;
-}
-
-bool LLReflectionProbeParams::fromLLSD(LLSD& sd)
-{
-    if (!sd.has("ambiance") ||
-        !sd.has("clip_distance") ||
-        !sd.has("flags"))
-    {
-        return false;
-    }
-
-	setAmbiance((F32)sd["ambiance"].asReal());
-    setClipDistance((F32)sd["clip_distance"].asReal());
-    mFlags = (U8) sd["flags"].asInteger();
-	
-    return true;
-}
-
 void LLReflectionProbeParams::setIsBox(bool is_box)
 {
     if (is_box)
@@ -1712,6 +1240,10 @@ void LLReflectionProbeParams::setIsMirror(bool is_mirror)
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | FLEXI                                                                   |
+// +-------------------------------------------------------------------------+
+
 //============================================================================
 LLFlexibleObjectData::LLFlexibleObjectData()
 {
@@ -1742,23 +1274,36 @@ bool LLFlexibleObjectData::pack(LLDataPacker &dp) const
 
 bool LLFlexibleObjectData::unpack(LLDataPacker &dp)
 {
-	U8 tension, friction, gravity, wind;
-	U8 bit1, bit2;
-	dp.unpackU8(tension, "tension");	bit1 = (tension >> 6) & 2;
-										mTension = ((F32)(tension&0x7f))/10.f;
-	dp.unpackU8(friction, "drag");		bit2 = (friction >> 7) & 1;
-										mAirFriction = ((F32)(friction&0x7f))/10.f;
-										mSimulateLOD = bit1 | bit2;
-	dp.unpackU8(gravity, "gravity");	mGravity = ((F32)gravity)/10.f - 10.f;
-	dp.unpackU8(wind, "wind");			mWindSensitivity = ((F32)wind)/10.f;
-	if (dp.hasNext())
-	{
-		dp.unpackVector3(mUserForce, "userforce");
-	}
-	else
-	{
-		mUserForce.setVec(0.f, 0.f, 0.f);
-	}
+    U8 tension, friction, gravity, wind;
+    // S24 : a short block keeps the current settings
+    if (!(dp.unpackU8(tension, "tension") && dp.unpackU8(friction, "drag") &&
+          dp.unpackU8(gravity, "gravity") && dp.unpackU8(wind, "wind")))
+    {
+        return true;
+    }
+
+    // simulate LOD is packed into the top bits of tension and drag
+    U8 bit1 = (tension >> 6) & 2;
+    U8 bit2 = (friction >> 7) & 1;
+    mSimulateLOD = bit1 | bit2;
+    mTension = ((F32)(tension & 0x7f)) / 10.f;
+    mAirFriction = ((F32)(friction & 0x7f)) / 10.f;
+    mGravity = ((F32)gravity) / 10.f - 10.f;
+    mWindSensitivity = ((F32)wind) / 10.f;
+
+    if (dp.hasNext())
+    {
+        dp.unpackVector3(mUserForce, "userforce");
+    }
+    else
+    {
+        mUserForce.setVec(0.f, 0.f, 0.f);
+    }
+    // S24 : NaN here would destroy the flexi mesh
+    if (!mUserForce.isFinite())
+    {
+        mUserForce.setVec(0.f, 0.f, 0.f);
+    }
     return true;
 }
 
@@ -1792,61 +1337,11 @@ void LLFlexibleObjectData::copy(const LLNetworkData& data)
 	//mRenderingCollisionSphere = flex_data->mRenderingCollisionSphere;
 }
 
-LLSD LLFlexibleObjectData::asLLSD() const
-{
-	LLSD sd;
-
-	sd["air_friction"] = getAirFriction();
-	sd["gravity"] = getGravity();
-	sd["simulate_lod"] = getSimulateLOD();
-	sd["tension"] = getTension();
-	sd["user_force"] = getUserForce().getValue();
-	sd["wind_sensitivity"] = getWindSensitivity();
-	
-	return sd;
-}
-
-bool LLFlexibleObjectData::fromLLSD(LLSD& sd)
-{
-	const char *w;
-	w = "air_friction";
-	if (sd.has(w))
-	{
-		setAirFriction( (F32)sd[w].asReal() );
-	} else goto fail;
-	w = "gravity";
-	if (sd.has(w))
-	{
-		setGravity( (F32)sd[w].asReal() );
-	} else goto fail;
-	w = "simulate_lod";
-	if (sd.has(w))
-	{
-		setSimulateLOD( sd[w].asInteger() );
-	} else goto fail;
-	w = "tension";
-	if (sd.has(w))
-	{
-		setTension( (F32)sd[w].asReal() );
-	} else goto fail;
-	w = "user_force";
-	if (sd.has(w))
-	{
-		LLVector3 user_force = ll_vector3_from_sd(sd[w], 0);
-		setUserForce( user_force );
-	} else goto fail;
-	w = "wind_sensitivity";
-	if (sd.has(w))
-	{
-		setWindSensitivity( (F32)sd[w].asReal() );
-	} else goto fail;
-	
-	return true;
- fail:
-	return false;
-}
-
 //============================================================================
+
+// +-------------------------------------------------------------------------+
+// | SCULPT                                                                  |
+// +-------------------------------------------------------------------------+
 
 LLSculptParams::LLSculptParams()
 {
@@ -1865,8 +1360,9 @@ bool LLSculptParams::pack(LLDataPacker &dp) const
 
 bool LLSculptParams::unpack(LLDataPacker &dp)
 {
-    U8 type;
-    LLUUID id;
+    // S24 : a failed read keeps the current value
+    U8 type = mSculptType;
+    LLUUID id = mSculptTexture;
     dp.unpackUUID(id, "texture");
     dp.unpackU8(type, "type");
 
@@ -1900,37 +1396,6 @@ void LLSculptParams::copy(const LLNetworkData& data)
 
 
 
-LLSD LLSculptParams::asLLSD() const
-{
-	LLSD sd;
-	
-	sd["texture"] = mSculptTexture;
-	sd["type"] = mSculptType;
-		
-	return sd;
-}
-
-bool LLSculptParams::fromLLSD(LLSD& sd)
-{
-	const char *w;
-	U8 type;
-	w = "type";
-	if (sd.has(w))
-	{
-		type = sd[w].asInteger();
-	}
-	else return false;
-
-	w = "texture";
-	if (sd.has(w))
-	{
-		setSculptTexture(sd[w], type);
-	}
-	else return false;
-
-	return true;
-}
-
 void LLSculptParams::setSculptTexture(const LLUUID& texture_id, U8 sculpt_type)
 {
 	U8 type = sculpt_type & LL_SCULPT_TYPE_MASK;
@@ -1949,6 +1414,10 @@ void LLSculptParams::setSculptTexture(const LLUUID& texture_id, U8 sculpt_type)
 
 //============================================================================
 
+// +-------------------------------------------------------------------------+
+// | PROJECTOR IMAGE                                                         |
+// +-------------------------------------------------------------------------+
+
 LLLightImageParams::LLLightImageParams()
 {
 	mType = PARAMS_LIGHT_IMAGE;
@@ -1966,7 +1435,13 @@ bool LLLightImageParams::pack(LLDataPacker &dp) const
 bool LLLightImageParams::unpack(LLDataPacker &dp)
 {
     dp.unpackUUID(mLightTexture, "texture");
+    const LLVector3 old_params = mParams;
     dp.unpackVector3(mParams, "params");
+    // S24 : NaN or infinity would reach the projector matrices
+    if (!mParams.isFinite())
+    {
+        mParams = old_params;
+    }
 
     return true;
 }
@@ -2001,29 +1476,11 @@ void LLLightImageParams::copy(const LLNetworkData& data)
 
 
 
-LLSD LLLightImageParams::asLLSD() const
-{
-	LLSD sd;
-	
-	sd["texture"] = mLightTexture;
-	sd["params"] = mParams.getValue();
-		
-	return sd;
-}
-
-bool LLLightImageParams::fromLLSD(LLSD& sd)
-{
-	if (sd.has("texture"))
-	{
-		setLightTexture( sd["texture"] );
-		setParams( LLVector3( sd["params"] ) );
-		return true;
-	} 
-	
-	return false;
-}
-
 //============================================================================
+
+// +-------------------------------------------------------------------------+
+// | EXTENDED MESH                                                           |
+// +-------------------------------------------------------------------------+
 
 LLExtendedMeshParams::LLExtendedMeshParams()
 {
@@ -2067,27 +1524,11 @@ void LLExtendedMeshParams::copy(const LLNetworkData& data)
 	mFlags = param->mFlags;
 }
 
-LLSD LLExtendedMeshParams::asLLSD() const
-{
-	LLSD sd;
-	
-	sd["flags"] = LLSD::Integer(mFlags);
-		
-	return sd;
-}
-
-bool LLExtendedMeshParams::fromLLSD(LLSD& sd)
-{
-	if (sd.has("flags"))
-	{
-		setFlags( sd["flags"].asInteger());
-		return true;
-	} 
-	
-	return false;
-}
-
 //============================================================================
+
+// +-------------------------------------------------------------------------+
+// | RENDER MATERIALS                                                        |
+// +-------------------------------------------------------------------------+
 
 LLRenderMaterialParams::LLRenderMaterialParams()
 {
@@ -2110,7 +1551,7 @@ bool LLRenderMaterialParams::pack(LLDataPacker& dp) const
 
 bool LLRenderMaterialParams::unpack(LLDataPacker& dp)
 {
-    U8 count;
+    U8 count = 0; // S24 : stays empty if the block has no count
     dp.unpackU8(count, "count");
     mEntries.resize(count);
     for (auto& entry : mEntries)

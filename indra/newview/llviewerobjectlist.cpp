@@ -467,8 +467,9 @@ void LLViewerObjectList::processObjectUpdate(LLMessageSystem* mesgsys,
 		return;
 	}
 
-	U8 compressed_dpbuffer[2048];
-	LLDataPackerBinaryBuffer compressed_dp(compressed_dpbuffer, 2048);
+	// S24 : holds the largest packet; the packer must never be told of more bytes than were copied
+	U8 compressed_dpbuffer[MAX_BUFFER_SIZE];
+	LLDataPackerBinaryBuffer compressed_dp(compressed_dpbuffer, (S32)sizeof(compressed_dpbuffer));
 	LLViewerStatsRecorder& recorder = LLViewerStatsRecorder::instance();
 
 	// S24 : the avatar culling pass is only asked for when this packet touched an avatar; the once-per-frame call
@@ -484,9 +485,10 @@ void LLViewerObjectList::processObjectUpdate(LLMessageSystem* mesgsys,
 		{
 			compressed_dp.reset();
 
-            S32 uncompressed_length = mesgsys->getSizeFast(_PREHASH_ObjectData, i, _PREHASH_Data);
+            const S32 uncompressed_length = llclamp(mesgsys->getSizeFast(_PREHASH_ObjectData, i, _PREHASH_Data),
+                                                    0, (S32)sizeof(compressed_dpbuffer));
             LL_DEBUGS("ObjectUpdate") << "got binary data from message to compressed_dpbuffer" << LL_ENDL;
-			mesgsys->getBinaryDataFast(_PREHASH_ObjectData, _PREHASH_Data, compressed_dpbuffer, 0, i, 2048);
+			mesgsys->getBinaryDataFast(_PREHASH_ObjectData, _PREHASH_Data, compressed_dpbuffer, 0, i, (S32)sizeof(compressed_dpbuffer));
 			compressed_dp.assignBuffer(compressed_dpbuffer, uncompressed_length);
 
 			if (update_type != OUT_TERSE_IMPROVED)

@@ -113,7 +113,6 @@ public:
 	S32  setID (const LLUUID &tex_id);
 	S32  setColor(const LLColor4 &color);
 	S32  setColor(const LLColor3 &color);
-	S32  setAlpha(const F32 alpha);
 	S32  setScale(F32 s, F32 t);
 	S32  setScaleS(F32 s);
 	S32  setScaleT(F32 t);
@@ -253,7 +252,7 @@ protected:
 	LLMediaEntry*		mMediaEntry;			// The media data for the face
 
 	// NOTE: when adding new data to this class, in addition to adding it to the serializers asLLSD/fromLLSD and the
-	// message packers (e.g. LLPrimitive::packTEMessage) you must also implement its copy in LLPrimitive::copyTEs()
+	// message packers (e.g. LLPrimitive::packTEMessage) check LLTextureEntry's copy constructor and assignment too
 
 	
 };

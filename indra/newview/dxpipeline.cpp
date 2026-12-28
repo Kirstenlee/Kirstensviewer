@@ -6239,7 +6239,8 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
             LLDrawable* drawable = pipeline.mShadowSpotLight[i];
 
             LLVector3 params = volume->getSpotLightParams();
-            F32 fov = params.mV[0];
+            // S24 : 0 or a half turn would divide by zero below
+            F32 fov = llclamp(params.mV[0], 0.01f, F_PI - 0.01f);
 
             //get agent->light space matrix (modelview)
             LLVector3 center = drawable->getPositionAgent();
@@ -7989,7 +7990,8 @@ void DXPipeline::setupSpotLight(LLPipeline& pipeline, DXShaderProgram& shader, L
     LLVOVolume* volume = drawablep->getVOVolume();
     LLVector3 params = volume->getSpotLightParams();
 
-    F32 fov = params.mV[0];
+    // S24 : 0 or a half turn would divide by zero below
+    F32 fov = llclamp(params.mV[0], 0.01f, F_PI - 0.01f);
     F32 focus = params.mV[1];
 
     LLVector3 pos = drawablep->getPositionAgent();

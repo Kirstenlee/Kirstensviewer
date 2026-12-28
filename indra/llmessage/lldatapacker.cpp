@@ -43,12 +43,28 @@
 #include "v4math.h"
 #include "lluuid.h"
 
+// +-------------------------------------------------------------------------+
+// | LLDATAPACKER                                                            |
+// |   Packs and unpacks message and cache data in binary or text form.      |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   BASE CLASS                                                            |
+// |   BINARY BUFFER                                                         |
+// |   TEXT BUFFER                                                           |
+// |   TEXT FILE                                                             |
+// +-------------------------------------------------------------------------+
+
  // *NOTE: there are functions below which use sscanf and rely on this
  // particular value of DP_BUFSIZE. Search for '511' (DP_BUFSIZE - 1)
  // to find them if you change this number.
 const S32 DP_BUFSIZE = 512;
 
 static char DUMMY_BUFFER[128]; /*Flawfinder: ignore*/
+
+// +-------------------------------------------------------------------------+
+// | BASE CLASS                                                              |
+// +-------------------------------------------------------------------------+
 
 LLDataPacker::LLDataPacker() : mPassFlags(0), mWriteEnabled(false)
 {
@@ -237,6 +253,10 @@ bool LLDataPacker::unpackUUIDs(LLUUID* values, S32 count, const char* name)
 // LLDataPackerBinaryBuffer implementation
 //---------------------------------------------------------------------------
 
+// +-------------------------------------------------------------------------+
+// | BINARY BUFFER                                                           |
+// +-------------------------------------------------------------------------+
+
 bool LLDataPackerBinaryBuffer::packString(const std::string& value, const char* name)
 {
 	S32 length = static_cast<S32>(value.length()) + 1;
@@ -320,6 +340,7 @@ bool LLDataPackerBinaryBuffer::unpackBinaryData(U8 *value, S32 value_size, S32 &
     if (!verifyLength(out_size, name))
 	{
 		LL_WARNS() << "LLDataPackerBinaryBuffer::unpackBinaryData would unpack invalid data, aborting!" << LL_ENDL;
+        out_size = 0; // S24 : nothing was copied
 		return false;
 	}
     S32 copy_size = llmin(out_size, value_size);
@@ -719,6 +740,10 @@ void LLDataPackerBinaryBuffer::dumpBufferToLog()
 		LL_WARNS() << "Offset:" << std::hex << cur_line * 16 << std::dec << " Data:" << line_buffer << LL_ENDL;
 	}
 }
+
+// +-------------------------------------------------------------------------+
+// | TEXT BUFFER                                                             |
+// +-------------------------------------------------------------------------+
 
 //---------------------------------------------------------------------------
 // LLDataPackerAsciiBuffer implementation
@@ -1572,6 +1597,10 @@ std::string convertF32ToString(F32 val)
 	str = buf;
 	return str;
 }
+
+// +-------------------------------------------------------------------------+
+// | TEXT FILE                                                               |
+// +-------------------------------------------------------------------------+
 
 //---------------------------------------------------------------------------
 // LLDataPackerAsciiFile implementation

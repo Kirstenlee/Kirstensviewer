@@ -59,16 +59,6 @@ public:
 
 	void clear();
 
-	// clears current entries
-	// copies contents of other_list
-	// this is somewhat expensive, so it must be called explicitly
-	void copy(const LLPrimTextureList& other_list);
-
-	// clears current copies
-	// takes contents of other_list
-	// clears other_list
-	void take(LLPrimTextureList& other_list);
-
 	// copies LLTextureEntry 'te'
 	// returns TEM_CHANGE_TEXTURE if successful, otherwise TEM_CHANGE_NONE
 	S32 copyTexture(const U8 index, const LLTextureEntry& te);
@@ -87,7 +77,6 @@ public:
 	S32 setID(const U8 index, const LLUUID& id);
 	S32 setColor(const U8 index, const LLColor3& color);
 	S32 setColor(const U8 index, const LLColor4& color);
-	S32 setAlpha(const U8 index, const F32 alpha);
 	S32 setScale(const U8 index, const F32 s, const F32 t);
 	S32 setScaleS(const U8 index, const F32 s);
 	S32 setScaleT(const U8 index, const F32 t);
@@ -107,14 +96,12 @@ public:
 	S32 setMaterialID(const U8 index, const LLMaterialID& pMaterialID);
 	S32 setMaterialParams(const U8 index, const LLMaterialPtr pMaterialParams);
 
-	LLMaterialPtr getMaterialParams(const U8 index);
 
 	S32 size() const;
 
 //	void forceResize(S32 new_size);
 	void setSize(S32 new_size);
 
-	void setAllIDs(const LLUUID& id);
 protected:
 	texture_list_t mEntryList;
 private:

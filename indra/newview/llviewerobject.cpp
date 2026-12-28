@@ -107,6 +107,38 @@
 #include "gltf/asset.h"
 #include "llappviewer.h"
 
+// +-------------------------------------------------------------------------+
+// | LLVIEWEROBJECT                                                          |
+// |   The viewer side of an in-world object: updates from the simulator,    |
+// |   motion, textures and materials, task inventory and editing.           |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   CREATION AND LIFETIME                                                 |
+// |   CLASS SETUP AND UNPACK HELPERS                                        |
+// |   SELECTION, PARENTING AND CHILDREN                                     |
+// |   SIMULATOR UPDATE MESSAGES                                             |
+// |   IDLE UPDATE AND MOTION                                                |
+// |   TASK INVENTORY                                                        |
+// |   CONTROL AVATAR                                                        |
+// |   TASK INVENTORY TRANSFER                                               |
+// |   GEOMETRY AND COSTS                                                    |
+// |   ARROWS AND NAME VALUES                                                |
+// |   POSITION AND ROTATION                                                 |
+// |   MEDIA AND SHAPE                                                       |
+// |   SENDING EDITS                                                         |
+// |   TEXTURE ENTRIES AND MATERIALS                                         |
+// |   BOUNDS, TEXT AND ICONS                                                |
+// |   PARTICLES, DRAWABLE AND SOUND                                         |
+// |   EXTRA PARAMETERS                                                      |
+// |   DRAWABLE STATE AND PERMISSIONS                                        |
+// |   FLAGS, PHYSICS AND REGION                                             |
+// |   CHILDREN AND ATTACHMENTS                                              |
+// |   PBR RENDER MATERIALS                                                  |
+// |   ASSETS AND UPDATE REQUESTS                                            |
+// |   HTTP HANDLERS                                                         |
+// +-------------------------------------------------------------------------+
+
 //#define DEBUG_UPDATE_TYPE
 
 bool        LLViewerObject::sVelocityInterpolate = true;
@@ -144,6 +176,10 @@ const S32 MAX_OBJECT_BINARY_DATA_SIZE = 60 + 16;
 
 const F64 INVENTORY_UPDATE_WAIT_TIME_DESYNC = 5; // seconds
 const F64 INVENTORY_UPDATE_WAIT_TIME_OUTDATED = 1;
+
+// +-------------------------------------------------------------------------+
+// | CREATION AND LIFETIME                                                   |
+// +-------------------------------------------------------------------------+
 
 // static
 LLViewerObject *LLViewerObject::createObject(const LLUUID &id, const LLPCode pcode, LLViewerRegion *regionp, S32 flags)
@@ -560,6 +596,10 @@ void LLViewerObject::printNameValuePairs() const
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | CLASS SETUP AND UNPACK HELPERS                                          |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObject::initVOClasses()
 {
     // Initialized shared class stuff first.
@@ -691,6 +731,10 @@ U32 LLViewerObject::unpackParentID(LLDataPackerBinaryBuffer* dp, U32& parent_id)
 
     return parent_id;
 }
+
+// +-------------------------------------------------------------------------+
+// | SELECTION, PARENTING AND CHILDREN                                       |
+// +-------------------------------------------------------------------------+
 
 // Replaces all name value pairs with data from \n delimited list
 // Does not update server
@@ -951,6 +995,10 @@ void LLViewerObject::hideExtraDisplayItems( bool hidden )
         hudIcon->setHidden( hidden );
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | SIMULATOR UPDATE MESSAGES                                               |
+// +-------------------------------------------------------------------------+
 
 U32 LLViewerObject::checkMediaURL(const std::string &media_url)
 {
@@ -1372,17 +1420,20 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
                     mesgsys->getBinaryDataFast(_PREHASH_ObjectData, _PREHASH_ExtraParams, buffer, size, block_num);
                     LLDataPackerBinaryBuffer dp(buffer, size);
 
-                    U8 num_parameters;
+                    U8 num_parameters = 0;
                     dp.unpackU8(num_parameters, "num_params");
                     U8 param_block[MAX_OBJECT_PARAMS_SIZE];
                     for (U8 param=0; param<num_parameters; ++param)
                     {
-                        U16 param_type;
-                        S32 param_size;
+                        U16 param_type = 0;
+                        S32 param_size = 0;
                         dp.unpackU16(param_type, "param_type");
-                        dp.unpackBinaryData(param_block, MAX_OBJECT_PARAMS_SIZE, param_size, "param_data");
-                        //LL_INFOS() << "Param type: " << param_type << ", Size: " << param_size << LL_ENDL;
-                        LLDataPackerBinaryBuffer dp2(param_block, param_size);
+                        if (!dp.unpackBinaryData(param_block, MAX_OBJECT_PARAMS_SIZE, param_size, "param_data"))
+                        {
+                            break;
+                        }
+                        // S24 : an oversized block is truncated but still reports its wire size
+                        LLDataPackerBinaryBuffer dp2(param_block, llmin(param_size, MAX_OBJECT_PARAMS_SIZE));
                         unpackParameterEntry(param_type, &dp2);
                     }
                     delete[] buffer;
@@ -1623,8 +1674,8 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
                     parent_id = 0;
                 }
 
-                S32 sp_size;
-                U32 size;
+                S32 sp_size = 0;
+                U32 size = 0;
                 if (value & 0x2)
                 {
                     sp_size = 1;
@@ -1635,8 +1686,10 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
                 else if (value & 0x1)
                 {
                     dp->unpackU32(size, "ScratchPadSize");
+                    // S24 : the size is off the wire, never allocate more than a packet can carry
+                    size = llmin(size, (U32)MAX_BUFFER_SIZE);
                     delete [] mData;
-                    mData = new U8[size];
+                    mData = new U8[size]();
                     dp->unpackBinaryData((U8 *)mData, size, sp_size, "PartData");
                 }
                 else
@@ -1702,17 +1755,20 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
                 }
 
                 // Unpack extra params
-                U8 num_parameters;
+                U8 num_parameters = 0;
                 dp->unpackU8(num_parameters, "num_params");
                 U8 param_block[MAX_OBJECT_PARAMS_SIZE];
                 for (U8 param=0; param<num_parameters; ++param)
                 {
-                    U16 param_type;
-                    S32 param_size;
+                    U16 param_type = 0;
+                    S32 param_size = 0;
                     dp->unpackU16(param_type, "param_type");
-                    dp->unpackBinaryData(param_block, MAX_OBJECT_PARAMS_SIZE, param_size, "param_data");
-                    //LL_INFOS() << "Param type: " << param_type << ", Size: " << param_size << LL_ENDL;
-                    LLDataPackerBinaryBuffer dp2(param_block, param_size);
+                    if (!dp->unpackBinaryData(param_block, MAX_OBJECT_PARAMS_SIZE, param_size, "param_data"))
+                    {
+                        break;
+                    }
+                    // S24 : an oversized block is truncated but still reports its wire size
+                    LLDataPackerBinaryBuffer dp2(param_block, llmin(param_size, MAX_OBJECT_PARAMS_SIZE));
                     unpackParameterEntry(param_type, &dp2);
                 }
 
@@ -2276,6 +2332,10 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
     return retval;
 }
 
+// +-------------------------------------------------------------------------+
+// | IDLE UPDATE AND MOTION                                                  |
+// +-------------------------------------------------------------------------+
+
 bool LLViewerObject::isActive() const
 {
     return true;
@@ -2512,6 +2572,10 @@ void LLViewerObject::interpolateLinearMotion(const F64SecondsImplicit& frame_tim
 }
 
 
+
+// +-------------------------------------------------------------------------+
+// | TASK INVENTORY                                                          |
+// +-------------------------------------------------------------------------+
 
 // delete an item in the inventory, but don't tell the server. This is
 // used internally by remove, update, and savescript.
@@ -3003,6 +3067,10 @@ void LLViewerObject::fetchInventoryFromCapCoro(const LLUUID task_inv)
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | CONTROL AVATAR                                                          |
+// +-------------------------------------------------------------------------+
+
 LLControlAvatar *LLViewerObject::getControlAvatar()
 {
     return getRootEdit()->mControlAvatar.get();
@@ -3131,6 +3199,10 @@ bool LLViewerObject::isAnimatedObject() const
 {
     return false;
 }
+
+// +-------------------------------------------------------------------------+
+// | TASK INVENTORY TRANSFER                                                 |
+// +-------------------------------------------------------------------------+
 
 struct LLFilenameAndTask
 {
@@ -3721,6 +3793,10 @@ void LLViewerObject::updateViewerInventoryAsset(
     doUpdateInventory(task_item, TASK_INVENTORY_ITEM_KEY, false);
 }
 
+// +-------------------------------------------------------------------------+
+// | GEOMETRY AND COSTS                                                      |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObject::setPixelAreaAndAngle(LLAgent &agent)
 {
     if (getVolume())
@@ -4182,6 +4258,10 @@ void LLViewerObject::boostTexturePriority(bool boost_children /* = true */)
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | ARROWS AND NAME VALUES                                                  |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObject::increaseArrowLength()
 {
 /* ???
@@ -4294,6 +4374,10 @@ LLNameValue *LLViewerObject::getNVPair(const std::string& name) const
         return NULL;
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | POSITION AND ROTATION                                                   |
+// +-------------------------------------------------------------------------+
 
 void LLViewerObject::updatePositionCaches() const
 {
@@ -4899,6 +4983,10 @@ bool LLViewerObject::lineSegmentBoundingBox(const LLVector4a& start, const LLVec
     return LLLineSegmentBoxIntersect(start, end, center, size);
 }
 
+// +-------------------------------------------------------------------------+
+// | MEDIA AND SHAPE                                                         |
+// +-------------------------------------------------------------------------+
+
 U8 LLViewerObject::getMediaType() const
 {
     if (mMedia)
@@ -5071,6 +5159,10 @@ void LLViewerObject::setNumTEs(const U8 num_tes)
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | SENDING EDITS                                                           |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObject::sendMaterialUpdate() const
 {
     LLViewerRegion* regionp = getRegion();
@@ -5130,6 +5222,10 @@ void LLViewerObject::sendTEUpdate() const
     LLViewerRegion *regionp = getRegion();
     msg->sendReliable( regionp->getHost() );
 }
+
+// +-------------------------------------------------------------------------+
+// | TEXTURE ENTRIES AND MATERIALS                                           |
+// +-------------------------------------------------------------------------+
 
 LLViewerTexture* LLViewerObject::getBakedTextureForMagicId(const LLUUID& id)
 {
@@ -5243,6 +5339,21 @@ bool LLViewerObject::updateTEMaterialTextures(U8 te)
     {
         mat = nullptr;
         getTE(te)->setGLTFMaterial(nullptr);
+    }
+
+    // S24 : a base material that loaded after the face was set is still the shared copy;
+    // give this face its own before avatar bakes are written into the slots
+    if (mat != nullptr && mat == getTE(te)->getGLTFMaterial())
+    {
+        for (const LLUUID& texture_id : mat->mTextureId)
+        {
+            if (LLAvatarAppearanceDefines::LLAvatarAppearanceDictionary::isBakedImageId(texture_id))
+            {
+                initRenderMaterial(te);
+                mat = (LLFetchedGLTFMaterial*) getTE(te)->getGLTFRenderMaterial();
+                break;
+            }
+        }
     }
 
     auto fetch_texture = [this](const LLUUID& id, LLPointer<LLViewerTexture>& local_bake)
@@ -5929,6 +6040,10 @@ LLViewerTexture *LLViewerObject::getTESpecularMap(const U8 face) const
 
 // [S24] fitFaceTexture() removed: it only fed LL_INFOS, which is compiled out.
 
+// +-------------------------------------------------------------------------+
+// | BOUNDS, TEXT AND ICONS                                                  |
+// +-------------------------------------------------------------------------+
+
 LLBBox LLViewerObject::getBoundingBoxAgent() const
 {
     LLVector3 position_agent;
@@ -6210,6 +6325,10 @@ bool LLViewerObject::isParticleSource() const
     return !mPartSourcep.isNull() && !mPartSourcep->isDead();
 }
 
+// +-------------------------------------------------------------------------+
+// | PARTICLES, DRAWABLE AND SOUND                                           |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObject::setParticleSource(const LLPartSysData& particle_parameters, const LLUUID& owner_id)
 {
     if (mPartSourcep)
@@ -6479,6 +6598,10 @@ void LLViewerObject::adjustAudioGain(const F32 gain)
 
 //----------------------------------------------------------------------------
 
+// +-------------------------------------------------------------------------+
+// | EXTRA PARAMETERS                                                        |
+// +-------------------------------------------------------------------------+
+
 bool LLViewerObject::unpackParameterEntry(U16 param_type, LLDataPacker *dp)
 {
     if (LLNetworkData::PARAMS_MESH == param_type)
@@ -6678,6 +6801,10 @@ void LLViewerObject::parameterChanged(U16 param_type, LLNetworkData* data, bool 
         }
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | DRAWABLE STATE AND PERMISSIONS                                          |
+// +-------------------------------------------------------------------------+
 
 void LLViewerObject::setDrawableState(U32 state, bool recursive)
 {
@@ -6922,6 +7049,10 @@ LLViewerObject::LLInventoryCallbackInfo::~LLInventoryCallbackInfo()
         mListener->clearVOInventoryListener();
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | FLAGS, PHYSICS AND REGION                                               |
+// +-------------------------------------------------------------------------+
 
 void LLViewerObject::updateVolume(const LLVolumeParams& volume_params)
 {
@@ -7206,6 +7337,10 @@ void LLStaticViewerObject::updateDrawable(bool force_damped)
     clearChanged(SHIFTED);
 }
 
+// +-------------------------------------------------------------------------+
+// | CHILDREN AND ATTACHMENTS                                                |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObject::saveUnselectedChildrenPosition(std::vector<LLVector3>& positions)
 {
     if(mChildList.empty() || !positions.empty())
@@ -7451,6 +7586,10 @@ LLVOAvatar* LLViewerObject::getAvatar() const
     return NULL;
 }
 
+// +-------------------------------------------------------------------------+
+// | PBR RENDER MATERIALS                                                    |
+// +-------------------------------------------------------------------------+
+
 bool LLViewerObject::hasRenderMaterialParams() const
 {
     return mRenderMaterialParamsInUse;
@@ -7645,6 +7784,10 @@ void LLViewerObject::setRenderMaterialIDs(const LLRenderMaterialParams* material
     }
 }
 
+// +-------------------------------------------------------------------------+
+// | ASSETS AND UPDATE REQUESTS                                              |
+// +-------------------------------------------------------------------------+
+
 void LLViewerObject::shrinkWrap()
 {
     if (!mShouldShrinkWrap)
@@ -7798,6 +7941,10 @@ void LLViewerObject::requestObjectUpdate()
         removeObjectFromPendingUpdate(this);
     }
 }
+
+// +-------------------------------------------------------------------------+
+// | HTTP HANDLERS                                                           |
+// +-------------------------------------------------------------------------+
 
 class ObjectPhysicsProperties : public LLHTTPNode
 {
