@@ -3576,9 +3576,6 @@ Czy chcesz kontynuować?
 	<global name="UnsupportedGPU">
 		- Twoja karta graficzna nie spełnia minimalnych wymagań.
 	</global>
-	<global name="UnsupportedRAM">
-		- Pamięć Twojego systemu nie spełnia minimalnych wymagań.
-	</global>
 	<global name="LLLeapUpdaterFailure">
 		Nie udało się uruchomić usługi aktualizatora [UPDATER_APP]. Sprawdź, czy przeglądarka jest poprawnie zainstalowana i czy ma niezbędne uprawnienia do uruchomienia. Jeśli nadal będziesz mieć problemy, odwiedź [SUPPORT_SITE].
 	</global>

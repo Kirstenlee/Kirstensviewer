@@ -3704,14 +3704,8 @@ Sorun yaşamaya devam ederseniz, lütfen [SUPPORT_SITE] bölümünü ziyaret edi
 	<global name="UnsupportedCPUAmount">
 		796
 	</global>
-	<global name="UnsupportedRAMAmount">
-		510
-	</global>
 	<global name="UnsupportedGPU">
 		- Grafik kartınız minimum gereksinimleri karşılamıyor.
-	</global>
-	<global name="UnsupportedRAM">
-		- Sistem belleğiniz minimum gereksinimleri karşılamıyor.
 	</global>
 	<global name="You can only set your 'Home Location' on your land or at a mainland Infohub.">
 		Bir arazi parçasına sahipseniz burayı ana konumunuz olarak ayarlayabilirsiniz.

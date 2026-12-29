@@ -27,82 +27,74 @@
 #ifndef LL_SYS_H
 #define LL_SYS_H
 
-//
-// The LLOSInfo, LLCPUInfo, and LLMemoryInfo classes are essentially
-// the same, but query different machine subsystems. Here's how you
-// use an LLCPUInfo object:
-//
-//  LLCPUInfo info;
-//  LL_INFOS() << info << LL_ENDL;
-// 
-
 #include "llsd.h"
 #include "llsingleton.h"
-#include <iosfwd>
 #include <string>
+
+// +-------------------------------------------------------------------------+
+// | LLSYS                                                                   |
+// |   What the viewer is running on, and gzip file helpers.                 |
+// |                                                                         |
+// |   [LL] Linden code kept, [S24] written for S24                          |
+// |                                                                         |
+// |   OPERATING SYSTEM                                                      |
+// |   PROCESSOR                                                             |
+// |   MEMORY                                                                |
+// |   FILE COMPRESSION                                                      |
+// +-------------------------------------------------------------------------+
+
+// +-------------------------------------------------------------------------+
+// | OPERATING SYSTEM                                                        |
+// +-------------------------------------------------------------------------+
 
 class LL_COMMON_API LLOSInfo : public LLSingleton<LLOSInfo>
 {
     LLSINGLETON(LLOSInfo);
 public:
-    void stream(std::ostream& s) const;
-
+    // [LL] Name, release, architecture and build.
     const std::string& getOSString() const;
+    // [LL] The same without the build.
     const std::string& getOSStringSimple() const;
-
+    // [LL] major.minor.build
     const std::string& getOSVersionString() const;
-
+    // [S24] Always 64.
     const S32 getOSBitness() const;
 
     S32 mMajorVer;
     S32 mMinorVer;
     S32 mBuild;
 
-    static bool is64Bit();
-
 private:
     std::string mOSString;
     std::string mOSStringSimple;
     std::string mOSVersionString;
-    S32 mOSBitness;
 };
 
+// +-------------------------------------------------------------------------+
+// | PROCESSOR                                                               |
+// +-------------------------------------------------------------------------+
 
 class LL_COMMON_API LLCPUInfo
 {
 public:
     LLCPUInfo();
-    void stream(std::ostream& s) const;
 
+    // [LL] Brand name and clock speed.
     std::string getCPUString() const;
+    // [LL] Instruction sets, for viewer statistics.
     const LLSD& getSSEVersions() const;
     const LLSD& getSIMDVersions() const;
 
-    bool hasAltivec() const;
     bool hasSSE() const;
     bool hasSSE2() const;
-    bool hasSSE3() const;
-    bool hasSSE3S() const;
-    bool hasSSE41() const;
-    bool hasSSE42() const;
-    bool hasSSE4a() const;
-    // S24: AVX is a fixed baseline requirement, not runtime-detected -
-    // always true, no CPUID/XGETBV probing needed.
-    bool hasAVX() const { return true; }
     F64 getMHz() const;
 
-    // Family is "AMD Duron" or "Intel Pentium Pro"
+    // [LL] Family is "AMD Duron" or "Intel Pentium Pro".
     const std::string& getFamily() const { return mFamily; }
 
 private:
     bool mHasSSE;
     bool mHasSSE2;
-    bool mHasSSE3;
-    bool mHasSSE3S;
-    bool mHasSSE41;
-    bool mHasSSE42;
-    bool mHasSSE4a;
-    bool mHasAltivec;
     F64 mCPUMHz;
     std::string mFamily;
     std::string mCPUString;
@@ -110,59 +102,31 @@ private:
     LLSD mSIMDVersions;
 };
 
-//=============================================================================
-//
-//  CLASS       LLMemoryInfo
+// +-------------------------------------------------------------------------+
+// | MEMORY                                                                  |
+// +-------------------------------------------------------------------------+
 
 class LL_COMMON_API LLMemoryInfo
-
-/*! @brief      Class to query the memory subsystem
-
-    @details
-        Here's how you use an LLMemoryInfo:
-
-        LLMemoryInfo info;
-<br>    LL_INFOS() << info << LL_ENDL;
-*/
 {
 public:
-    LLMemoryInfo(); ///< Default constructor
-    void stream(std::ostream& s) const; ///< output text info to s
+    LLMemoryInfo();
 
+    // [LL] Installed memory.
     U32Kilobytes getPhysicalMemoryKB() const;
-    //get the available memory in KiloBytes.
+    // [LL] Free physical memory now.
     static void getAvailableMemoryKB(U32Kilobytes& avail_mem_kb);
 
-    // Retrieve a map of memory statistics. The keys of the map are platform-
-    // dependent. The values are in kilobytes to try to avoid integer overflow.
-    LLSD getStatsMap() const;
-
-    // Re-fetch memory data (as reported by stream() and getStatsMap()) from the
-    // system. Normally this is fetched at construction time. Return (*this)
-    // to permit usage of the form:
-    // @code
-    // LLMemoryInfo info;
-    // ...
-    // info.refresh().getStatsMap();
-    // @endcode
-    LLMemoryInfo& refresh();
-
 private:
-    // set mStatsMap
-    static LLSD loadStatsMap();
-
-    // Memory stats for getStatsMap().
-    LLSD mStatsMap;
+    U32Kilobytes mPhysicalKB;
 };
 
+// +-------------------------------------------------------------------------+
+// | FILE COMPRESSION                                                        |
+// +-------------------------------------------------------------------------+
 
-LL_COMMON_API std::ostream& operator<<(std::ostream& s, const LLOSInfo& info);
-LL_COMMON_API std::ostream& operator<<(std::ostream& s, const LLCPUInfo& info);
-LL_COMMON_API std::ostream& operator<<(std::ostream& s, const LLMemoryInfo& info);
-
-// gunzip srcfile into dstfile.  Returns false on error.
+// [LL] gunzip srcfile into dstfile.  Returns false on error.
 bool LL_COMMON_API gunzip_file(const std::string& srcfile, const std::string& dstfile);
-// gzip srcfile into dstfile.  Returns false on error.
+// [LL] gzip srcfile into dstfile.  Returns false on error.
 bool LL_COMMON_API gzip_file(const std::string& srcfile, const std::string& dstfile);
 
 extern LL_COMMON_API LLMemoryInfo gSysMemory;

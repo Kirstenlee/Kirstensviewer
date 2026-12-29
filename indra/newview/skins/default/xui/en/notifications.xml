@@ -10449,17 +10449,11 @@ Do you wish to continue?
 796
   </global>
 
-  <global name="UnsupportedRAMAmount">
-510
-  </global>
 
   <global name="UnsupportedGPU">
 - Your graphics card does not meet the minimum requirements.
   </global>
 
-  <global name="UnsupportedRAM">
-- Your system memory does not meet the minimum requirements.
-  </global>
   
   <global name="LLLeapUpdaterFailure">
 Failed to launch updater service [UPDATER_APP]. Please verify the viewer is installed correctly and has the necessary permissions to run. If you continue to experience issues, please visit the [SUPPORT_SITE].

@@ -3702,14 +3702,8 @@
 	<global name="UnsupportedCPUAmount">
 		796
 	</global>
-	<global name="UnsupportedRAMAmount">
-		510
-	</global>
 	<global name="UnsupportedGPU">
 		- Графическая карта вашего компьютера не удовлетворяет минимальным требованиям.
-	</global>
-	<global name="UnsupportedRAM">
-		- Системная память вашего компьютера не удовлетворяет минимальным требованиям.
 	</global>
 	<global name="You can only set your 'Home Location' on your land or at a mainland Infohub.">
 		Если у вас есть участок земли, вы можете сделать его своим домом (домашним местоположением).

@@ -5349,14 +5349,8 @@ UDP：3478, 3479, 5060, 5062, 6250, 12000-32000
 	<global name="UnsupportedCPUAmount">
 		796
 	</global>
-	<global name="UnsupportedRAMAmount">
-		510
-	</global>
 	<global name="UnsupportedGPU">
 		－あなたのグラフィックカードは、必須動作環境の条件を満たしていません。
-	</global>
-	<global name="UnsupportedRAM">
-		－あなたのシステムメモリは、必須動作環境の条件を満たしていません。
 	</global>
 	<global name="You can only set your 'Home Location' on your land or at a mainland Infohub.">
 		自分の土地を持っている場合、そこを「ホーム」に設定できます。持っていない場合は、マップから「情報ハブ」をお探しください。

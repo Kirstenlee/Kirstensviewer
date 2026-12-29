@@ -3675,14 +3675,8 @@ SHA1 指紋：[SHA1_DIGEST]
 	<global name="UnsupportedCPUAmount">
 		796
 	</global>
-	<global name="UnsupportedRAMAmount">
-		510
-	</global>
 	<global name="UnsupportedGPU">
 		- 你的顯示卡未達系統最低配備要求。
-	</global>
-	<global name="UnsupportedRAM">
-		- 你的系統記憶體卡未達系統最低配備要求。
 	</global>
 	<global name="You can only set your 'Home Location' on your land or at a mainland Infohub.">
 		若你擁有一塊土地，你可以標記它成為你的家的位置。
